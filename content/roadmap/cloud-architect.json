@@ -41,19 +41,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-0-8-bat-dau-tai-day",
     "ten": "Bắt đầu tại đây (1/2) — Mạng là gì, Internet ra đời thế nào, và vì sao nó quan trọng với bạn",
     "nguon": "Networking for Developers · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-1-ipv4-cidr",
     "ten": "2.1 — IPv4, CIDR và chia subnet bằng tay",
     "nguon": "Networking for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=tcp-handshake",
@@ -116,30 +116,6 @@
     "ma": "PRC392c"
    },
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-2-1-storage",
-    "ten": "2.1 — Lưu trữ: S3 & EBS",
-    "nguon": "Cloud Computing · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-4-1-network-architecture",
-    "ten": "4.1 — Mạng & thiết kế well-architected",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
     "href": "/code-lab/object-storage-s3",
     "ten": "Object Storage (S3 & Cloudflare R2)",
     "nguon": "Code Lab · luyện có chấm",
@@ -148,7 +124,21 @@
   ]
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Infrastructure as Code": {
-  "body": "Infrastructure as Code (IaC) nghĩa là mô tả hạ tầng (mạng, máy chủ, cơ sở dữ liệu, quyền truy cập) bằng tệp văn bản thay vì bấm chuột trên giao diện web. Bạn lưu tệp trong Git, review như code, và chạy một lệnh để dựng hoặc cập nhật cả môi trường. Giống như thay vì mô tả bằng miệng cho thợ cách xây nhà, bạn đưa họ bản vẽ: ai cũng xây ra cùng một căn nhà.\n\nTerraform theo hướng khai báo: bạn mô tả trạng thái mong muốn, công cụ tự tính ra việc cần làm. Ansible mạnh ở cấu hình bên trong máy (cài gói, sửa tệp, khởi động dịch vụ).\n\n### Vì sao cần biết\n- Môi trường dev, staging, production giống hệt nhau, không còn \"máy này khác máy kia\".\n- Thay đổi có lịch sử, có review, có thể khôi phục; dựng lại cả hệ thống sau thảm hoạ trong thời gian ngắn.\n- Landing zone nhiều tài khoản hay hệ thống lớn không thể quản lý bằng tay.\n\n### Ý chính cần nắm\n- **Khai báo và idempotent**: chạy nhiều lần cho cùng kết quả.\n- **State** trong Terraform ghi lại tài nguyên thật đã tạo; phải lưu ở backend chung có khoá, không để trên laptop.\n- **Plan trước, apply sau**: xem trước chính xác điều sẽ thay đổi, đặc biệt các tài nguyên sẽ bị xoá.\n- **Module** gom một cụm tài nguyên có thể tái sử dụng; biến (variable) và output tách cấu hình khỏi logic.\n- **Drift**: tài nguyên bị sửa tay ngoài code làm trạng thái thật lệch khỏi code.\n- **GitOps**: Git là nguồn sự thật, thay đổi hạ tầng đi qua pull request và pipeline.\n\n```hcl\nresource \"aws_s3_bucket\" \"logs\" {\n  bucket = \"ten-bucket-duy-nhat-cua-ban\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"logs\" {\n  bucket                  = aws_s3_bucket.logs.id\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```\n\n### Lỗi hay gặp\n- Commit tệp state hoặc mật khẩu lên Git; state có thể chứa bí mật dạng văn bản thường.\n- Chạy `apply` thẳng không đọc `plan`, vô tình thay thế (xoá rồi tạo lại) một cơ sở dữ liệu.\n- Vừa dùng IaC vừa sửa tay trên console, gây drift mà không ai biết.\n\n### Tự kiểm tra\n- Hai người cùng chạy `terraform apply` một lúc thì chuyện gì xảy ra nếu không có khoá state?\n- Khác biệt giữa Terraform và Ansible về việc chúng giải quyết?"
+  "body": "Infrastructure as Code (IaC) nghĩa là mô tả hạ tầng (mạng, máy chủ, cơ sở dữ liệu, quyền truy cập) bằng tệp văn bản thay vì bấm chuột trên giao diện web. Bạn lưu tệp trong Git, review như code, và chạy một lệnh để dựng hoặc cập nhật cả môi trường. Giống như thay vì mô tả bằng miệng cho thợ cách xây nhà, bạn đưa họ bản vẽ: ai cũng xây ra cùng một căn nhà.\n\nTerraform theo hướng khai báo: bạn mô tả trạng thái mong muốn, công cụ tự tính ra việc cần làm. Ansible mạnh ở cấu hình bên trong máy (cài gói, sửa tệp, khởi động dịch vụ).\n\n### Vì sao cần biết\n- Môi trường dev, staging, production giống hệt nhau, không còn \"máy này khác máy kia\".\n- Thay đổi có lịch sử, có review, có thể khôi phục; dựng lại cả hệ thống sau thảm hoạ trong thời gian ngắn.\n- Landing zone nhiều tài khoản hay hệ thống lớn không thể quản lý bằng tay.\n\n### Ý chính cần nắm\n- **Khai báo và idempotent**: chạy nhiều lần cho cùng kết quả.\n- **State** trong Terraform ghi lại tài nguyên thật đã tạo; phải lưu ở backend chung có khoá, không để trên laptop.\n- **Plan trước, apply sau**: xem trước chính xác điều sẽ thay đổi, đặc biệt các tài nguyên sẽ bị xoá.\n- **Module** gom một cụm tài nguyên có thể tái sử dụng; biến (variable) và output tách cấu hình khỏi logic.\n- **Drift**: tài nguyên bị sửa tay ngoài code làm trạng thái thật lệch khỏi code.\n- **GitOps**: Git là nguồn sự thật, thay đổi hạ tầng đi qua pull request và pipeline.\n\n```hcl\nresource \"aws_s3_bucket\" \"logs\" {\n  bucket = \"ten-bucket-duy-nhat-cua-ban\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"logs\" {\n  bucket                  = aws_s3_bucket.logs.id\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```\n\n### Lỗi hay gặp\n- Commit tệp state hoặc mật khẩu lên Git; state có thể chứa bí mật dạng văn bản thường.\n- Chạy `apply` thẳng không đọc `plan`, vô tình thay thế (xoá rồi tạo lại) một cơ sở dữ liệu.\n- Vừa dùng IaC vừa sửa tay trên console, gây drift mà không ai biết.\n\n### Tự kiểm tra\n- Hai người cùng chạy `terraform apply` một lúc thì chuyện gì xảy ra nếu không có khoá state?\n- Khác biệt giữa Terraform và Ansible về việc chúng giải quyết?",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Infrastructure as Code là gì, lịch sử, và những sự cố do server dựng tay",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-4-vong-doi",
+    "ten": "2.4 — Vòng đời: init, plan, apply, destroy, và đọc một bản plan",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "video"
+   }
+  ]
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Kubernetes": {
   "body": "Kubernetes (K8s) là hệ thống điều phối container: bạn nói với nó \"tôi muốn ba bản sao của ứng dụng này luôn chạy\", và nó tự đặt container lên các máy, thay thế khi một cái chết, rải đều lưu lượng và cập nhật phiên bản từng bước. Hình dung một quản đốc xưởng: bạn giao chỉ tiêu, ông ấy tự điều người và máy để đạt chỉ tiêu đó.\n\nCác dịch vụ managed như EKS, AKS, GKE lo phần control plane, còn bạn lo khối lượng công việc chạy trên đó.\n\n### Vì sao cần biết\n- Đây là nền tảng điều phối phổ biến nhất; kiến trúc sư thường phải quyết định có nên dùng K8s hay chọn lựa chọn đơn giản hơn.\n- Hiểu nó giúp thiết kế co giãn, tự lành, triển khai không gián đoạn.\n\n### Ý chính cần nắm\n- **Pod**: đơn vị nhỏ nhất, gồm một hoặc vài container dùng chung mạng và lưu trữ.\n- **Deployment**: giữ số bản sao mong muốn và thực hiện rolling update, rollback.\n- **Service**: địa chỉ ổn định phía trước một tập pod luôn thay đổi; **Ingress** đưa HTTP từ ngoài vào.\n- **ConfigMap và Secret** tách cấu hình khỏi image; **requests và limits** khai báo tài nguyên CPU, bộ nhớ.\n- **Probe** (liveness, readiness) để K8s biết khi nào pod khoẻ và sẵn sàng nhận tải.\n- Mô hình reconcile: bạn khai báo trạng thái mong muốn, controller liên tục đưa trạng thái thật về đó.\n- Không phải hệ thống nào cũng cần K8s; với vài dịch vụ, nền tảng đơn giản hơn thường rẻ hơn về vận hành.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: api }\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: api } }\n  template:\n    metadata: { labels: { app: api } }\n    spec:\n      containers:\n        - name: api\n          image: registry.example.com/api:1.4.2\n          readinessProbe:\n            httpGet: { path: /healthz, port: 3000 }\n```\n\n### Lỗi hay gặp\n- Không đặt `requests/limits`, một pod ngốn hết bộ nhớ của node và kéo theo các pod khác.\n- Dùng tag `latest` nên rollout không lặp lại được.\n- Dùng K8s cho một ứng dụng nhỏ rồi tốn công vận hành hơn lợi ích nhận lại.\n\n### Tự kiểm tra\n- Một pod chết thì ai tạo pod mới, và theo cơ chế nào?\n- Readiness probe và liveness probe khác nhau ở điểm nào?",
@@ -187,40 +177,16 @@
   "body": "Bảo mật mạng là việc quyết định ai được nói chuyện với cái gì, và chứng minh điều đó. Mô hình cũ giống một lâu đài có hào nước: vào được cổng là đi lại tự do bên trong. Zero trust bỏ giả định đó: mọi yêu cầu, kể cả từ bên trong mạng, đều phải được xác thực và cấp quyền riêng.\n\nVới kiến trúc sư cloud, điều này biến thành các quyết định cụ thể: chia mạng thành vùng, mở cổng nào, dữ liệu đi qua đâu, và định danh nào được phép gọi dịch vụ nào.\n\n### Vì sao cần biết\n- Một cổng cơ sở dữ liệu mở ra Internet hoặc một mạng phẳng không phân vùng là nguồn gốc của nhiều sự cố lớn.\n- Thiết kế VPC, security group, VPN, đường kết nối riêng đều là bảo mật mạng.\n\n### Ý chính cần nắm\n- **Tường lửa**: lọc gói theo địa chỉ, cổng, giao thức; stateful thì nhớ kết nối đang mở. Nguyên tắc mặc định: chặn hết, chỉ mở thứ cần thiết.\n- **Phân vùng (segmentation)**: tách tầng web, ứng dụng, dữ liệu; vùng đệm DMZ cho thứ tiếp xúc Internet; hạn chế đường đi ngang giữa các vùng.\n- **VPN**: kênh mã hoá nối hai mạng hoặc người dùng với mạng nội bộ.\n- **IDS/IPS**: phát hiện hoặc chặn hành vi tấn công.\n- **Zero trust**: xác thực danh tính và trạng thái thiết bị cho mỗi yêu cầu, cấp quyền tối thiểu, ghi log mọi thứ.\n- **Mã hoá khi truyền** bằng TLS, kể cả giữa các dịch vụ nội bộ.\n- Cẩn thận với các tầng tường lửa chồng nhau: Docker có thể mở cổng đi vòng qua `ufw`.\n\n```bash\nsudo ufw default deny incoming\nsudo ufw allow 22/tcp      # SSH, nên giới hạn theo IP nguồn nếu được\nsudo ufw allow 443/tcp\nsudo ufw enable\nss -tlnp                   # xem những cổng thật sự đang nghe\n```\n\n### Lỗi hay gặp\n- Mở `0.0.0.0/0` cho SSH hoặc cơ sở dữ liệu \"tạm thời\" rồi quên đóng.\n- Tin rằng mạng nội bộ là an toàn nên các dịch vụ bên trong không xác thực lẫn nhau.\n- Chỉ có tường lửa vành đai, không có lớp phòng thủ nào bên trong.\n\n### Tự kiểm tra\n- Vì sao tách tầng dữ liệu vào subnet riêng làm giảm thiệt hại khi tầng web bị chiếm?\n- Zero trust khác mô hình phòng thủ vành đai ở điểm nào?",
   "lessons": [
    {
-    "href": "/courses/iao201c-introduction-to-information-assurance/learn?lessonSlug=iao201c-4-1-network-security",
-    "ten": "4.1 — An ninh mạng cơ bản",
-    "nguon": "Introduction to Information Assurance · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAO201c"
-   },
-   {
-    "href": "/courses/nwc303-network-connectivity/learn?lessonSlug=nwc303-8-1-security",
-    "ten": "8.1 — An ninh mạng cơ bản",
-    "nguon": "Network Connectivity · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "NWC303"
-   },
-   {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-5-tuong-lua",
     "ten": "9.5 — Tường lửa, và gói tin thật ra dừng ở đâu",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet",
     "ten": "12.3 — Chỉ mở đúng cổng: ss, ufw, và cách Docker đi vòng qua tường lửa của bạn",
     "nguon": "Deploy lên VPS · Chương 12",
     "kieu": "video"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-5-1-networking-security",
-    "ten": "5.1 — Mạng & bảo mật đám mây",
-    "nguon": "Cloud Computing · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
    }
   ]
  },
@@ -228,18 +194,10 @@
   "body": "Bảo mật trên cloud dựa trên một thực tế: nhà cung cấp lo an toàn của hạ tầng, còn bạn lo an toàn của những gì bạn cấu hình và triển khai trên đó. Phần lớn vụ rò rỉ dữ liệu trên cloud không đến từ kỹ thuật tấn công cao siêu mà từ cấu hình sai: bucket công khai, quyền quá rộng, bí mật nằm trong code.\n\nKhoá này đi theo ba lớp: danh tính và quyền (IAM chặt chẽ), container (image sạch, chạy không đặc quyền) và cụm Kubernetes (RBAC, chính sách mạng, quản lý bí mật).\n\n### Vì sao cần biết\n- Cấu hình sai là nguyên nhân hàng đầu của sự cố cloud, và nó là việc của người thiết kế.\n- Chuỗi cung ứng phần mềm (image, thư viện phụ thuộc) là bề mặt tấn công ngày càng được chú ý.\n\n### Ý chính cần nắm\n- **Least privilege**: cấp đúng quyền cần thiết, đúng thời gian cần thiết; ưu tiên thông tin xác thực tạm thời.\n- **Bí mật**: không đặt trong code hay image; dùng dịch vụ quản lý bí mật và xoay vòng định kỳ.\n- **Image**: dùng base image nhỏ, quét lỗ hổng bằng công cụ như Trivy hoặc Docker Scout, ghim phiên bản, theo dõi SBOM.\n- **Container**: không chạy bằng root, bỏ bớt capability, hệ file gốc chỉ đọc khi có thể; nhóm `docker` thực chất tương đương quyền root trên máy chủ.\n- **K8s**: RBAC tối thiểu, NetworkPolicy để hạn chế pod nói chuyện với pod, không dùng chế độ privileged, bật audit log.\n- **Mã hoá** dữ liệu lúc lưu và lúc truyền; bật log truy cập và cảnh báo hành vi bất thường.\n\n```yaml\nsecurityContext:\n  runAsNonRoot: true\n  readOnlyRootFilesystem: true\n  allowPrivilegeEscalation: false\n  capabilities:\n    drop: [\"ALL\"]\n```\n\n### Lỗi hay gặp\n- Gắn quyền quản trị rộng cho một role \"cho nhanh\" và không bao giờ thu hẹp lại.\n- Quét image một lần lúc build rồi không quét lại, trong khi lỗ hổng mới liên tục được công bố.\n- Lưu Secret của K8s như dữ liệu an toàn trong khi mặc định nó chỉ được mã hoá base64.\n\n### Tự kiểm tra\n- Vì sao cho một người dùng vào nhóm `docker` cũng gần như trao quyền root cho họ?\n- Mô hình trách nhiệm chia sẻ quy định phần bảo mật nào là của bạn khi dùng một máy ảo?",
   "lessons": [
    {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-5-1-networking-security",
-    "ten": "5.1 — Mạng & bảo mật đám mây",
-    "nguon": "Cloud Computing · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
-   {
     "href": "/courses/docker/learn?lessonSlug=dk-6-5-quet-chuoi-cung-ung",
     "ten": "6.5 — Quét lỗ hổng, SBOM và chuỗi cung ứng",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -251,21 +209,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-3-leo-thang",
     "ten": "13.3 — Đặc quyền: SUID, capabilities, quyền file, TOCTOU và rò qua /proc",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Cloud Architecture chuyên sâu": {
   "body": "Đây là khoá gom mọi thứ phía trước thành kỹ năng thiết kế: nhận một yêu cầu nghiệp vụ mơ hồ và biến thành một kiến trúc cụ thể, có lý do cho từng lựa chọn. Kiến trúc sư giỏi không phải người thuộc nhiều dịch vụ nhất, mà là người hỏi đúng câu hỏi (cần chịu mất bao nhiêu dữ liệu, ngừng bao lâu, ngân sách bao nhiêu) rồi chấp nhận đánh đổi một cách có ý thức.\n\n### Vì sao cần biết\n- Đây là phần phân biệt người dựng được hệ thống chạy với người thiết kế được hệ thống đáng tin, an toàn và hợp túi tiền.\n- Phỏng vấn và chứng chỉ ở cấp kiến trúc sư đều xoay quanh các tình huống đánh đổi.\n\n### Ý chính cần nắm\n- **Well-Architected Framework**: khung sáu trụ cột (vận hành, bảo mật, tin cậy, hiệu năng, chi phí, bền vững) để đánh giá mọi kiến trúc.\n- **Landing zone đa tài khoản**: tách tài khoản theo môi trường hoặc nhóm, chính sách tập trung, log và bảo mật tập trung.\n- **HA/DR**: chọn chiến lược theo RTO (ngừng tối đa chấp nhận được) và RPO (mất dữ liệu tối đa chấp nhận được).\n- **Chọn nền tảng tính toán**: VM, container, serverless, mỗi loại đổi chi phí lấy mức kiểm soát.\n- **FinOps**: gắn tag, đặt ngân sách và cảnh báo, chọn đúng cỡ, dùng cam kết hoặc dung lượng dư hợp lý.\n- **Đối chiếu đa cloud**: cùng khái niệm, khác tên dịch vụ.\n- **Chứng chỉ** như AWS Solutions Architect Associate và Professional là cách có cấu trúc để kiểm chứng kiến thức.\n\nMột cách làm việc thực tế:\n1. Làm rõ yêu cầu chức năng và phi chức năng (tải, độ trễ, tuân thủ, RTO/RPO, ngân sách).\n2. Phác thảo vài phương án và nêu rõ đánh đổi của từng phương án.\n3. Chọn một phương án, ghi lại quyết định và lý do (architecture decision record).\n4. Đánh giá lại theo sáu trụ cột và xem điểm yếu nào còn lại.\n\n### Lỗi hay gặp\n- Thiết kế quá mức cho tải chưa từng tồn tại: đa vùng, Kubernetes, hàng đợi cho một ứng dụng vài trăm người dùng.\n- Không hỏi về RTO/RPO nên chọn chiến lược khôi phục quá đắt hoặc quá yếu.\n- Quên chi phí vận hành con người khi so sánh \"tự quản\" với \"dịch vụ managed\".\n\n### Tự kiểm tra\n- Với một ứng dụng chấp nhận mất tối đa 5 phút dữ liệu và ngừng tối đa 1 giờ, bạn có cần hệ thống hoạt động đồng thời ở hai vùng không? Vì sao?\n- Hãy nêu một quyết định bạn đổi chi phí lấy độ tin cậy, và ngược lại.",
   "lessons": [
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-4-1-network-architecture",
-    "ten": "4.1 — Mạng & thiết kế well-architected",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
    {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-6-1-cloud-native",
     "ten": "6.1 — Kiến trúc cloud-native",
@@ -278,17 +228,9 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-8-1-cost-ops-trends",
-    "ten": "8.1 — Chi phí, vận hành & xu hướng",
-    "nguon": "Cloud Computing · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
@@ -311,7 +253,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-1-bon-loai-chi-so",
@@ -329,7 +271,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -337,12 +279,10 @@
   "body": "Cloud Architect là người dịch yêu cầu nghiệp vụ thành thiết kế hạ tầng: chọn dịch vụ nào, nối chúng ra sao, đặt chuẩn gì về bảo mật, chi phí, độ sẵn sàng cho cả tổ chức. Nếu lập trình viên hỏi \"viết hàm này thế nào?\" thì kiến trúc sư hỏi \"hệ thống này nên gồm những khối nào, và điều gì xảy ra khi một khối hỏng?\".\n\n### Công việc thường ngày\n- Làm việc với các bên liên quan để làm rõ yêu cầu: tải dự kiến, độ trễ, tuân thủ, ngân sách, thời gian phục hồi chấp nhận được.\n- Vẽ sơ đồ kiến trúc, so sánh phương án, ghi lại quyết định cùng lý do.\n- Đặt tiêu chuẩn chung: mẫu mạng, mô hình phân quyền, gắn tag, chính sách sao lưu.\n- Review thiết kế của các nhóm khác và hỗ trợ khi chuyển hệ thống lên cloud.\n- Theo dõi chi phí và rủi ro sau khi hệ thống chạy thật.\n\n### Cần những gì\nNền tảng Linux, mạng và container; nắm sâu ít nhất một cloud; hiểu bảo mật; đọc được hạ tầng dạng code; và kỹ năng giao tiếp, vì phần lớn công việc là thuyết phục và thống nhất với người khác.",
   "lessons": [
    {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-0-1-overview",
-    "ten": "Tổng quan: Điện toán đám mây",
-    "nguon": "Cloud Computing · Course introduction",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-0-9-bat-dau-lo-trinh",
+    "ten": "Bắt đầu tại đây (2/2) — Học xong làm được gì, nghề Cloud Architect, và vị trí khoá trong lộ trình",
+    "nguon": "Cloud Architecture · Mục 0",
+    "kieu": "video"
    },
    {
     "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-0-1-overview",
@@ -356,7 +296,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    }
@@ -369,14 +309,6 @@
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-2-1-service-deployment-models",
     "ten": "2.1 — Mô hình dịch vụ & triển khai",
     "nguon": "Cloud Computing · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-5-1-networking-security",
-    "ten": "5.1 — Mạng & bảo mật đám mây",
-    "nguon": "Cloud Computing · Chapter 5",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "CLC301c"
@@ -403,23 +335,21 @@
   "body": "Cloud không phải một cục duy nhất. Nhà cung cấp đặt hạ tầng ở nhiều nơi trên thế giới, và kiến trúc sư quyết định hệ thống của mình nằm ở đâu.\n\n- **Region**: một khu vực địa lý (ví dụ một thành phố hoặc quốc gia) chứa nhiều trung tâm dữ liệu.\n- **Availability Zone (AZ)**: một hoặc vài trung tâm dữ liệu riêng biệt trong cùng một region, có nguồn điện, làm mát, mạng độc lập, nối với nhau bằng mạng độ trễ thấp.\n- **Edge**: các điểm hiện diện (PoP) rải rộng, dùng cho CDN và DNS để đưa nội dung gần người dùng hơn.\n\n### Ý chính\n- Rải các bản sao qua **nhiều AZ** trong một region để chịu được hỏng một trung tâm dữ liệu mà vẫn nhận độ trễ thấp.\n- Dùng **nhiều region** khi cần chịu được sự cố cả khu vực, gần người dùng ở xa, hoặc tuân thủ yêu cầu lưu dữ liệu tại một quốc gia; đổi lại phức tạp hơn và đắt hơn.\n- Chọn region theo độ trễ tới người dùng, quy định về nơi lưu dữ liệu, dịch vụ có sẵn ở đó, và chi phí; không phải dịch vụ nào cũng có mặt ở mọi region.\n- Lưu lượng đi giữa AZ hoặc region có thể bị tính phí truyền dữ liệu; kiểm tra trang giá hiện hành.\n\n### Lỗi hay gặp\n- Đặt mọi thứ vào một AZ rồi gọi đó là \"có độ sẵn sàng cao\".\n- Quên rằng tên AZ ở mỗi tài khoản có thể ánh xạ khác nhau tới vị trí vật lý.",
   "lessons": [
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-4-1-network-architecture",
-    "ten": "4.1 — Mạng & thiết kế well-architected",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-2-hai-may-can-bang-tai",
     "ten": "14.2 — Hai máy sau bộ cân bằng tải: kiểm sức khoẻ, trạng thái, deploy lần lượt",
     "nguon": "Deploy lên VPS · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-3-ha-tang-toan-cau",
+    "ten": "0.3 — Hạ tầng toàn cầu: region, Availability Zone, edge location",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
     "kieu": "video"
    }
   ]
@@ -428,26 +358,22 @@
   "body": "Well-Architected Framework là bộ câu hỏi và nguyên tắc để đánh giá một kiến trúc cloud, ban đầu do AWS đưa ra, và các nhà cung cấp lớn khác cũng có khung tương tự. Nó giống danh sách kiểm tra của một giám định viên nhà cửa: không bảo bạn xây thế nào, nhưng chỉ ra các khía cạnh phải xem xét trước khi nhận bàn giao.\n\nSáu trụ cột:\n1. **Operational Excellence (vận hành)**: triển khai, giám sát, cải tiến liên tục; hạ tầng là code; thay đổi nhỏ và có thể đảo ngược.\n2. **Security (bảo mật)**: danh tính mạnh, least privilege, bảo vệ dữ liệu, ghi vết mọi hành động, tự động hoá kiểm soát.\n3. **Reliability (tin cậy)**: chịu được hỏng hóc và tự phục hồi; thiết kế cho sự cố, sao lưu, kiểm thử khôi phục, co giãn theo nhu cầu.\n4. **Performance Efficiency (hiệu năng)**: chọn đúng loại tài nguyên cho tải, theo dõi và điều chỉnh khi nhu cầu đổi.\n5. **Cost Optimization (chi phí)**: trả đúng cho thứ cần, loại bỏ lãng phí, hiểu chi phí đến từ đâu.\n6. **Sustainability (bền vững)**: giảm tác động môi trường, tận dụng tài nguyên hiệu quả.\n\n### Ý chính\n- Các trụ cột **xung đột nhau** nên kiến trúc là chuyện đánh đổi: thêm bản sao tăng độ tin cậy nhưng tăng chi phí.\n- Dùng khung như một vòng review định kỳ, không phải bài thi một lần; AWS có công cụ Well-Architected Tool để hỗ trợ.\n- Thứ tự ưu tiên giữa các trụ cột phụ thuộc vào nghiệp vụ: hệ thống thanh toán ưu tiên độ tin cậy và bảo mật hơn chi phí.\n\n### Lỗi hay gặp\n- Coi khung là checklist cứng, tick đủ ô mà không hiểu lý do.\n- Chỉ tối ưu một trụ cột (thường là chi phí) mà bỏ qua các trụ còn lại.\n\n### Tự kiểm tra\n- Một quyết định nào làm tăng độ tin cậy nhưng giảm tối ưu chi phí? Bạn chấp nhận nó khi nào?\n- Vì sao \"thiết kế để chịu sự cố\" nằm ở trụ cột tin cậy chứ không phải trụ cột vận hành?",
   "lessons": [
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-4-1-network-architecture",
-    "ten": "4.1 — Mạng & thiết kế well-architected",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-3-well-architected",
+    "ten": "13.3 — Well-Architected Framework",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-1-1-yeu-cau",
+    "ten": "1.1 — Từ yêu cầu tới quyết định kiến trúc trên cloud",
+    "nguon": "Cloud Architecture · Chương 1",
+    "kieu": "video"
    }
   ]
  },
  "Thiết kế theo Well-Architected › High Availability & Disaster Recovery (RTO/RPO)": {
   "body": "High Availability (HA) là thiết kế để hệ thống tiếp tục hoạt động khi một thành phần hỏng. Disaster Recovery (DR) là kế hoạch khôi phục sau sự cố lớn (mất cả một AZ, một region, hoặc dữ liệu bị xoá). Hai khái niệm đo lường chính:\n\n- **RTO** (Recovery Time Objective): thời gian ngừng tối đa chấp nhận được.\n- **RPO** (Recovery Point Objective): lượng dữ liệu mất tối đa chấp nhận được, tính bằng thời gian.\n\n### Bốn chiến lược DR phổ biến\nĐi từ rẻ và chậm đến đắt và nhanh:\n1. **Backup and restore**: sao lưu định kỳ, khôi phục khi cần; RTO/RPO tính bằng giờ.\n2. **Pilot light**: giữ phần lõi (thường là dữ liệu) luôn chạy ở nơi dự phòng, bật phần còn lại khi sự cố.\n3. **Warm standby**: bản thu nhỏ của toàn hệ thống luôn chạy, nâng lên khi cần.\n4. **Multi-site active/active**: chạy đầy đủ ở nhiều nơi cùng lúc; RTO/RPO gần bằng không nhưng đắt nhất.\n\n### Ý chính\n- Chọn chiến lược theo RTO/RPO mà nghiệp vụ thật sự yêu cầu, đừng chọn mặc định cái đắt nhất.\n- Nhiều AZ giải quyết hỏng một trung tâm dữ liệu; nhiều region mới giải quyết sự cố cả khu vực.\n- **Bản sao lưu chưa từng thử khôi phục thì chưa phải bản sao lưu**: kiểm thử khôi phục định kỳ.\n- Nhân bản dữ liệu bảo vệ khỏi hỏng phần cứng nhưng không bảo vệ khỏi việc xoá nhầm, vì lệnh xoá cũng được nhân bản.\n\n### Lỗi hay gặp\n- Không bao giờ diễn tập DR, đến lúc thật mới phát hiện tài liệu hướng dẫn đã lỗi thời.\n- Tính sao lưu mà quên khôi phục cấu hình, bí mật và DNS.",
   "lessons": [
-   {
-    "href": "/courses/iap301-policy-development-in-information-assurance/learn?lessonSlug=iap301-6-1-incident-bcp",
-    "ten": "6.1 — Ứng phó sự cố & liên tục kinh doanh (BCP/DRP)",
-    "nguon": "Policy Development in Information Assurance · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAP301"
-   },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-2-hai-may-can-bang-tai",
     "ten": "14.2 — Hai máy sau bộ cân bằng tải: kiểm sức khoẻ, trạng thái, deploy lần lượt",
@@ -458,41 +384,25 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-5-sao-luu",
     "ten": "7.5 — Sao lưu, khôi phục, di chuyển",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-10-3-noi-doi",
     "ten": "10.3 — Bản sao lưu HỎNG và cú phục hồi NÓI DỐI",
     "nguon": "Deploy lên VPS · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Thiết kế theo Well-Architected › Serverless vs Container vs VM": {
   "body": "Ba cách phổ biến để chạy mã trên cloud, mỗi cách đổi giữa mức kiểm soát và công vận hành:\n\n- **Máy ảo (VM)**: bạn có một hệ điều hành đầy đủ, toàn quyền cấu hình, nhưng phải tự vá, tự co giãn, tự quản. Hợp với phần mềm cũ, yêu cầu đặc biệt về hệ điều hành hoặc driver.\n- **Container**: đóng gói ứng dụng thành image, chạy trên dịch vụ container hoặc Kubernetes. Cân bằng giữa tính di động, mật độ chạy dày và mức kiểm soát. Hợp với dịch vụ chạy liên tục, kiến trúc microservices.\n- **Serverless (hàm)**: gửi hàm, nhà cung cấp lo toàn bộ hạ tầng và co giãn theo sự kiện, tính tiền theo mức dùng. Hợp với tải thất thường, xử lý theo sự kiện, tác vụ ngắn.\n\n### Cách đánh đổi\n- **Chi phí**: tải đều và cao thường rẻ hơn trên VM hoặc container; tải rất thưa hoặc đột biến thường rẻ hơn với serverless. Luôn tính thử theo số liệu hiện hành thay vì đoán.\n- **Khởi động nguội (cold start)**: hàm serverless có thể trễ ở lần gọi đầu sau lúc nghỉ; không hợp với yêu cầu độ trễ cực chặt nếu không xử lý riêng.\n- **Giới hạn**: serverless thường có giới hạn thời gian chạy, bộ nhớ, kích thước gói; kiểm tra tài liệu hiện hành.\n- **Khoá nhà cung cấp**: càng lên cao càng gắn với dịch vụ riêng của một cloud; container ít bị khoá nhất.\n- **Năng lực đội ngũ**: Kubernetes mạnh nhưng cần người vận hành; đừng chọn công nghệ vượt quá khả năng đội có.\n\n### Lỗi hay gặp\n- Chọn Kubernetes cho hệ thống nhỏ chỉ vì thịnh hành.\n- Dùng serverless cho tải nặng, chạy liên tục rồi ngạc nhiên vì hoá đơn.\n- Chia hệ thống thành quá nhiều hàm nhỏ, làm khó gỡ lỗi và theo dõi.\n\n### Tự kiểm tra\n- Một API nhận vài trăm yêu cầu mỗi ngày, hầu như không có tải ban đêm: bạn nghiêng về lựa chọn nào và vì sao?\n- Container khác máy ảo ở điểm nào về kernel?",
   "lessons": [
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-3-1-virtualization-containers",
-    "ten": "3.1 — Ảo hoá & container",
-    "nguon": "Cloud Computing · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
    {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-6-1-cloud-native",
     "ten": "6.1 — Kiến trúc cloud-native",
@@ -522,27 +432,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-1-ipv4-cidr",
     "ten": "2.1 — IPv4, CIDR và chia subnet bằng tay",
     "nguon": "Networking for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-3-nat",
     "ten": "2.3 — NAT, dải IP riêng và mạng Docker",
     "nguon": "Networking for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-2-dinh-tuyen",
     "ten": "2.2 — Bảng định tuyến, gateway và traceroute",
     "nguon": "Networking for Developers · Chương 2",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-4-1-network-architecture",
-    "ten": "4.1 — Mạng & thiết kế well-architected",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=ip-journey",
@@ -556,46 +458,44 @@
   "body": "IAM (Identity and Access Management) quyết định ai (hoặc cái gì) được làm gì trên tài nguyên nào. Nguyên tắc cốt lõi là **least privilege**: chỉ cấp đúng quyền cần để hoàn thành việc, không hơn.\n\n### Ý chính\n- **Danh tính**: người dùng, nhóm, và đặc biệt là **role** cho ứng dụng và dịch vụ; role cấp thông tin xác thực **tạm thời** thay vì khoá dài hạn nằm trong code hoặc cấu hình.\n- **Policy**: tài liệu mô tả hành động nào được phép hoặc bị từ chối, trên tài nguyên nào, trong điều kiện nào; mặc định là từ chối, và từ chối tường minh luôn thắng.\n- **MFA** cho mọi tài khoản con người, đặc biệt tài khoản có quyền quản trị; không dùng tài khoản gốc (root) cho công việc hằng ngày.\n- Bắt đầu hẹp rồi mở dần theo nhu cầu thật; xem lại quyền không dùng và gỡ bỏ định kỳ.\n- Ghi log mọi lời gọi API quan trọng để truy vết.\n\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::ten-bucket-cua-ban/bao-cao/*\"\n  }]\n}\n```\nPolicy trên chỉ cho đọc đối tượng trong một thư mục của một bucket, không cho liệt kê hay xoá.\n\n### Lỗi hay gặp\n- Cấp `*` cho hành động và tài nguyên \"cho nhanh\" rồi quên thu hẹp.\n- Commit khoá truy cập lên Git.\n- Dùng chung một tài khoản cho cả nhóm nên không biết ai làm gì.",
   "lessons": [
    {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-5-1-networking-security",
-    "ten": "5.1 — Mạng & bảo mật đám mây",
-    "nguon": "Cloud Computing · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
-   {
     "href": "/courses/authentication/learn?lessonSlug=auth-9-2-rbac",
     "ten": "9.2 — RBAC, và cái boolean rồi sẽ thành bốn mươi cái boolean",
     "nguon": "Authentication · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Mạng, Danh tính & Bảo mật › Landing zone & đa tài khoản": {
-  "body": "Khi tổ chức lớn lên, một tài khoản cloud duy nhất không còn đủ: mọi môi trường và nhóm chung một chỗ thì rủi ro lan rộng, quyền chồng chéo, hoá đơn khó chia. **Landing zone** là nền móng cho môi trường đa tài khoản: một cấu trúc có sẵn các tài khoản, chính sách bảo vệ, log và mạng chung, để các nhóm có thể xây ứng dụng trên đó an toàn ngay từ đầu.\n\nHình dung một khu đô thị được quy hoạch: có đường, điện, nước, luật xây dựng sẵn; mỗi chủ đầu tư chỉ cần xây nhà trên lô của mình.\n\n### Thành phần thường có\n- **Cấu trúc tổ chức**: nhóm tài khoản theo môi trường (production, non-production), theo nhóm hoặc theo mức rủi ro.\n- **Tài khoản chuyên dụng**: tài khoản bảo mật, tài khoản log tập trung, tài khoản mạng dùng chung.\n- **Guardrail (chính sách bảo vệ)**: quy tắc áp dụng cho cả nhóm tài khoản, ví dụ cấm tạo tài nguyên ở region không được phép hoặc cấm tắt log kiểm toán.\n- **Đăng nhập tập trung** (SSO) và phân quyền theo vai trò thay vì tạo người dùng riêng ở từng tài khoản.\n- **Log và giám sát tập trung** để đội bảo mật xem được toàn bộ.\n- **Gắn tag và quản lý chi phí** theo tài khoản và đơn vị.\n- **Dựng bằng IaC** để mọi tài khoản mới ra đời đúng chuẩn.\n\n### Vì sao tách tài khoản\nTài khoản là ranh giới cô lập mạnh nhất: một sự cố hoặc một quyền cấp sai trong tài khoản này khó lan sang tài khoản khác, và giới hạn dịch vụ cũng tính riêng theo tài khoản.\n\n### Lỗi hay gặp\n- Dồn mọi môi trường vào một tài khoản rồi cố tách bằng quy ước đặt tên.\n- Để quyền quản trị ở từng tài khoản không ai kiểm soát.\n- Không có tài khoản log riêng, nên kẻ tấn công xoá được dấu vết ngay trong tài khoản bị chiếm.\n\n### Tự kiểm tra\n- Vì sao nên lưu log kiểm toán ở một tài khoản tách biệt?\n- Guardrail khác với một policy IAM gắn cho một người dùng ở điểm nào?"
+  "body": "Khi tổ chức lớn lên, một tài khoản cloud duy nhất không còn đủ: mọi môi trường và nhóm chung một chỗ thì rủi ro lan rộng, quyền chồng chéo, hoá đơn khó chia. **Landing zone** là nền móng cho môi trường đa tài khoản: một cấu trúc có sẵn các tài khoản, chính sách bảo vệ, log và mạng chung, để các nhóm có thể xây ứng dụng trên đó an toàn ngay từ đầu.\n\nHình dung một khu đô thị được quy hoạch: có đường, điện, nước, luật xây dựng sẵn; mỗi chủ đầu tư chỉ cần xây nhà trên lô của mình.\n\n### Thành phần thường có\n- **Cấu trúc tổ chức**: nhóm tài khoản theo môi trường (production, non-production), theo nhóm hoặc theo mức rủi ro.\n- **Tài khoản chuyên dụng**: tài khoản bảo mật, tài khoản log tập trung, tài khoản mạng dùng chung.\n- **Guardrail (chính sách bảo vệ)**: quy tắc áp dụng cho cả nhóm tài khoản, ví dụ cấm tạo tài nguyên ở region không được phép hoặc cấm tắt log kiểm toán.\n- **Đăng nhập tập trung** (SSO) và phân quyền theo vai trò thay vì tạo người dùng riêng ở từng tài khoản.\n- **Log và giám sát tập trung** để đội bảo mật xem được toàn bộ.\n- **Gắn tag và quản lý chi phí** theo tài khoản và đơn vị.\n- **Dựng bằng IaC** để mọi tài khoản mới ra đời đúng chuẩn.\n\n### Vì sao tách tài khoản\nTài khoản là ranh giới cô lập mạnh nhất: một sự cố hoặc một quyền cấp sai trong tài khoản này khó lan sang tài khoản khác, và giới hạn dịch vụ cũng tính riêng theo tài khoản.\n\n### Lỗi hay gặp\n- Dồn mọi môi trường vào một tài khoản rồi cố tách bằng quy ước đặt tên.\n- Để quyền quản trị ở từng tài khoản không ai kiểm soát.\n- Không có tài khoản log riêng, nên kẻ tấn công xoá được dấu vết ngay trong tài khoản bị chiếm.\n\n### Tự kiểm tra\n- Vì sao nên lưu log kiểm toán ở một tài khoản tách biệt?\n- Guardrail khác với một policy IAM gắn cho một người dùng ở điểm nào?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-2-landing-zone",
+    "ten": "14.2 — Dựng landing zone và mạng bằng Terraform",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/aws-devops-pro/learn?lessonSlug=adp-8-2-control-tower",
+    "ten": "8.2 — Control Tower: landing zone, control và Account Factory",
+    "nguon": "AWS DevOps in Depth (DevOps Professional & CloudOps scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Chi phí, Đa cloud & Chứng chỉ › FinOps & tối ưu chi phí": {
   "body": "FinOps là thực hành quản lý chi phí cloud như trách nhiệm chung của kỹ thuật, tài chính và nghiệp vụ, chứ không phải việc của riêng bộ phận kế toán. Vì cloud tính tiền theo mức dùng, một cấu hình sai hay một tài nguyên quên tắt cũng tạo ra hoá đơn ngay lập tức.\n\n### Ý chính\n- **Hiển thị**: gắn tag (môi trường, nhóm, dự án) để biết ai tiêu tiền vào đâu; xem báo cáo chi phí theo tag.\n- **Ngân sách và cảnh báo**: đặt ngân sách và báo khi vượt ngưỡng dự báo, không chờ cuối tháng.\n- **Chọn đúng cỡ (right-sizing)**: nhiều máy dùng chưa tới một phần nhỏ CPU, hãy giảm cỡ theo số liệu giám sát.\n- **Mô hình mua**: theo nhu cầu (linh hoạt), cam kết dùng một thời gian để được giảm (reserved hoặc savings plan), dung lượng dư giá rẻ có thể bị thu hồi (spot) hợp với việc chịu được gián đoạn.\n- **Tắt thứ không dùng**: môi trường thử nghiệm ngoài giờ, ổ đĩa mồ côi, snapshot cũ, địa chỉ IP không gắn.\n- **Chi phí ẩn**: truyền dữ liệu ra ngoài và giữa vùng, số lần gọi API, lưu log; có khi lớn hơn tiền lưu trữ.\n- Mức giá và chương trình giảm giá thay đổi; luôn tra trang giá và công cụ tính chi phí hiện hành của nhà cung cấp.\n\n### Lỗi hay gặp\n- Tối ưu chi phí bằng cách cắt bớt độ tin cậy mà không nói với nghiệp vụ.\n- Mua cam kết dài hạn cho tải chưa ổn định.\n- Không gắn tag ngay từ đầu nên về sau không phân bổ được chi phí.\n\n### Tự kiểm tra\n- Tải nào hợp với spot, tải nào không?\n- Vì sao một hệ thống ít lưu trữ vẫn có thể bị hoá đơn cao do truyền dữ liệu?",
   "lessons": [
    {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-8-1-cost-ops-trends",
-    "ten": "8.1 — Chi phí, vận hành & xu hướng",
-    "nguon": "Cloud Computing · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
-   {
     "href": "/courses/object-storage/learn?lessonSlug=os-7-1-drivers",
     "ten": "7.1 — Cái gì thực sự lên hoá đơn",
     "nguon": "Object Storage (Cloudflare R2) · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/object-storage/learn?lessonSlug=os-7-3-budgets",
     "ten": "7.3 — Budget, alert, và forensic sau incident",
     "nguon": "Object Storage (Cloudflare R2) · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
@@ -609,12 +509,10 @@
   "body": "Ba nhà cung cấp lớn (AWS, Microsoft Azure, Google Cloud) có hầu hết các khái niệm giống nhau nhưng đặt tên khác. Học kỹ một cloud rồi ánh xạ sang cloud khác là cách nhanh nhất để thành người đa năng, thay vì học dàn trải từ đầu.\n\n### Bảng ánh xạ gần đúng\n- Máy ảo: EC2, Azure Virtual Machines, Compute Engine.\n- Lưu trữ đối tượng: S3, Blob Storage, Cloud Storage.\n- Cơ sở dữ liệu quan hệ managed: RDS, Azure SQL Database, Cloud SQL.\n- Hàm serverless: Lambda, Azure Functions, Cloud Functions.\n- Mạng ảo: VPC, Virtual Network, VPC (Google có VPC có phạm vi toàn cầu).\n- Kubernetes managed: EKS, AKS, GKE.\n- Danh tính: IAM, Microsoft Entra ID cùng Azure RBAC, Cloud IAM.\n\nĐây chỉ là ánh xạ gần đúng; chi tiết hành vi, hạn mức và cách tính tiền khác nhau, nên đừng giả định tương đương hoàn toàn.\n\n### Khi nào xét đa cloud\nChỉ nên làm khi có lý do rõ (yêu cầu pháp lý, chiến lược chống phụ thuộc, dịch vụ đặc thù của một nhà cung cấp, sáp nhập). Đa cloud làm tăng độ phức tạp vận hành, bảo mật và kỹ năng đội ngũ; dùng container và IaC trung lập giúp giảm khoá nhà cung cấp mà không cần chạy đồng thời nhiều cloud.",
   "lessons": [
    {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-4-1-compute-storage",
-    "ten": "4.1 — Điện toán & lưu trữ đám mây",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-6-ban-do-cloud",
+    "ten": "0.6 — Bản đồ cloud: AWS, Azure, Google Cloud, Cloudflare và VPS",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
    },
    {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-2-1-service-deployment-models",
@@ -629,14 +527,6 @@
  "Chi phí, Đa cloud & Chứng chỉ › AWS Solutions Architect (Associate / Professional)": {
   "body": "Chứng chỉ AWS Certified Solutions Architect có hai bậc chính: Associate và Professional. Associate kiểm tra khả năng thiết kế hệ thống an toàn, tin cậy, hiệu năng tốt, tối ưu chi phí bằng các dịch vụ AWS; Professional đi sâu hơn vào tình huống phức tạp như nhiều tài khoản, di chuyển hệ thống lớn, tối ưu tổ chức. Nội dung, định dạng và lệ phí thay đổi theo thời gian, vì vậy hãy xem trang chứng chỉ chính thức khi lên kế hoạch.\n\n### Cách chuẩn bị hiệu quả\n- Nắm vững các dịch vụ lõi trước: IAM, VPC, EC2, S3, RDS, load balancing, Auto Scaling.\n- Học theo trụ cột Well-Architected, vì câu hỏi thường là chọn phương án phù hợp nhất cho một yêu cầu về độ tin cậy, bảo mật hoặc chi phí.\n- Tự tay dựng hệ thống nhỏ trên tài khoản thử nghiệm có đặt ngân sách cảnh báo.\n- Làm đề mẫu để quen kiểu câu hỏi tình huống: gạch các đáp án sai rõ ràng, chú ý từ khoá như \"ít chi phí nhất\", \"ít công vận hành nhất\", \"độ sẵn sàng cao\".\n- Quản lý thời gian trong bài thi.\n\n### Lưu ý\nChứng chỉ là cách kiểm chứng kiến thức có cấu trúc, không thay thế kinh nghiệm thiết kế thật. Cách tốt nhất là kết hợp học thi với một dự án cá nhân dựng từ đầu.",
   "lessons": [
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-5-1-datalake-exam",
-    "ten": "5.1 — Data lake & chiến lược thi",
-    "nguon": "Cloud Computing · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
    {
     "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-0-1-overview",
     "ten": "Tổng quan: Điện toán đám mây trên AWS",

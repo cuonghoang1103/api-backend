@@ -341,7 +341,7 @@ const TU_VUNG: Lesson = {
   blocks: [
     {
       t: 'p',
-      text: 'Danh sách từ mới cô phát chỉ có tới Bài 7, nên Bài 8 lấy **trang ことば p.151 của sách** làm chuẩn: **81 từ** chia ba chủ đề 8-1 · 8-2 · 8-3, cộng **3 từ** in cuối trang もう{一度|いちど}{聞|き}こう p.152 ({経済|けいざい}, {結婚|けっこん}します, {素敵|すてき}) = **84 mục**. Câu ví dụ chỉ dùng từ Bài 1–8. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa, tự nói.',
+      text: 'Danh sách từ mới của môn chỉ có tới Bài 7, nên Bài 8 lấy **trang ことば p.151 của sách** làm chuẩn: **81 từ** chia ba chủ đề 8-1 · 8-2 · 8-3, cộng **3 từ** in cuối trang もう{一度|いちど}{聞|き}こう p.152 ({経済|けいざい}, {結婚|けっこん}します, {素敵|すてき}) = **84 mục**. Câu ví dụ chỉ dùng từ Bài 1–8. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa, tự nói.',
     },
     {
       t: 'note',
@@ -2434,7 +2434,7 @@ export const SACH_8: Lesson = {
       'Trang 145 · 言ってみよう số 3-2 · やってみよう · ペアで話しましょう (chủ đề 2)',
       '**Số 3-2:** A giới thiệu "người này là …, bạn / đàn em / đàn chị của tôi" → B hỏi "… là người thế nào?" → A trả lời bằng hai đặc điểm nối くて／で. Bốn thẻ: 例 Anna — bạn — vui tính / tốt bụng; ① Daniel — bạn — năng động / vui tính; ② Kim — đàn em — chăm chỉ / thông minh; ③ Linh — đàn anh — cao / đá bóng giỏi. **やってみよう:** Daniel cho xem nhiều ảnh (chó, mèo, ba chàng trai, ảnh gia đình có phụ nữ và trẻ em) — nghe xem đang nói về ảnh nào, rồi nghe lại: bạn của Daniel và chị gái Daniel là người thế nào. **ペアで話しましょう:** A có ảnh hai người bạn (キムさん: sinh viên, sống ở 上野, chăm chỉ, thông minh; 川野さん: nhân viên công ty, sống ở 横浜, vui tính, tốt bụng) — tự thêm một đặc điểm vào ô trống rồi giới thiệu; B nhìn ảnh và hỏi thật nhiều.',
       [
-        C('この{人|ひと}はキムさんです。{私|わたし}の{後輩|こうはい}です。', 'Kono hito wa Kimu-san desu. Watashi no kouhai desu.', 'Người này là Kim. Đàn em của cô.'),
+        C('この{人|ひと}はキムさんです。{私|わたし}の{後輩|こうはい}です。', 'Kono hito wa Kimu-san desu. Watashi no kouhai desu.', 'Người này là Kim. Đàn em của môn.'),
         S('へえ。キムさんはどんな{人|ひと}ですか。', 'Hee. Kimu-san wa donna hito desu ka.', 'Ồ. Kim là người thế nào ạ?'),
         C('まじめで、{頭|あたま}がいい{人|ひと}です。', 'Majime de, atama ga ii hito desu.', 'Là người chăm chỉ và thông minh.'),
         S('そうですか。キムさんはどこに{住|す}んでいますか。', 'Sou desu ka. Kimu-san wa doko ni sunde imasu ka.', 'Vậy ạ. Kim sống ở đâu ạ?'),

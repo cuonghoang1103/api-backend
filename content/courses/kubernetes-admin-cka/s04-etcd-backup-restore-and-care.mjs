@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 4 · Lesson 4.1 · etcdctl</span>
 <h2>To talk to etcd you must present three certificate files — and all three are already named in the static-pod manifests, if you know where to read</h2>
 <p class="lead">Chapter 4 is the chapter of the ledger: backing up, restoring and caring for etcd. All of it starts with one small skill many people trip on: typing an <code>etcdctl</code> command that actually answers. This lesson teaches you to connect to the etcd of a kubeadm cluster with the three certificate flags, to take the exact paths from the manifest instead of from vague memory, to read health and leader, and then to open one real key of the cluster and see how the data is actually stored.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/cka-4-1-etcdctl/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/cka-4-1-etcdctl/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>1. A one-minute recap — and where this lesson goes deeper</h3>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">lesson 1.3 — etcd</a>: etcd is a key-value store with versions (revisions), its members agree through Raft, the cluster accepts writes only while a <strong>quorum</strong> (majority) is alive, so you pick 3 or 5 members. You also saw etcd run as a static pod with its own CA, and you typed a few <code>ec …</code> commands through a ready-made alias. General TLS (certificate chains, CAs) was covered in <a href="/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi">netdev 6.3</a>.</p></div>
@@ -412,6 +413,7 @@ sudo etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etc
 <span class="eyebrow">Chương 4 · Bài 4.1 · etcdctl</span>
 <h2>Muốn nói chuyện với etcd, bạn phải xuất trình ba tệp chứng chỉ — và cả ba đã nằm sẵn trong manifest static pod, chỉ cần biết chỗ đọc</h2>
 <p class="lead">Chương 4 là chương của sổ cái: sao lưu, khôi phục, chăm sóc etcd. Mọi việc đó bắt đầu từ một kỹ năng nhỏ mà nhiều người vấp: gõ được một lệnh <code>etcdctl</code> chạy ra kết quả. Bài này dạy bạn nối vào etcd của cụm kubeadm bằng ba cờ chứng chỉ, lấy đúng đường dẫn từ manifest thay vì nhớ mang máng, đọc được sức khoẻ và leader, rồi mở một khoá của cụm để thấy dữ liệu thật sự nằm thế nào.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/cka-4-1-etcdctl/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/cka-4-1-etcdctl/</code> rồi gõ.</p></div>
 
 <h3>1. Nhắc lại trong một phút — và bài này đi sâu vào đâu</h3>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">bài 1.3 — etcd</a>: etcd là kho khoá–giá trị có phiên bản (revision), các thành viên đồng thuận bằng Raft, cụm chỉ ghi được khi còn <strong>quorum</strong> (đa số), nên chọn 3 hoặc 5 thành viên. Bạn cũng đã thấy etcd chạy như một static pod, có CA riêng, và đã gõ thử vài lệnh <code>ec …</code> bằng một alias được cho sẵn. Về TLS nói chung (chuỗi chứng chỉ, CA) bạn đã học ở <a href="/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi">netdev 6.3</a>.</p></div>
@@ -814,6 +816,7 @@ sudo etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etc
 <span class="eyebrow">Chapter 4 · Lesson 4.2 · etcd snapshots</span>
 <h2>An etcd backup is only worth something if it is consistent, verifiable, encrypted and stored off the node — taking a file is easy, keeping it trustworthy is the job</h2>
 <p class="lead">Lesson 4.1 taught you to talk to etcd. This lesson uses that skill for the most important job of a cluster administrator: taking a <strong>snapshot</strong> (a point-in-time image of the state), checking it, compressing and encrypting it, storing it off the node, running it on a schedule, and choosing <em>how often to take it</em> from an RPO number. You finish with a real backup script, a pair of systemd units, and the ability to tell "a file exists" from "a backup exists".</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/cka-4-2-snapshot/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/cka-4-2-snapshot/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>1. A one-minute recap — and where this lesson goes deeper</h3>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">lesson 4.1</a>: <code>etcdctl</code> needs <code>--endpoints</code> and three files <code>--cacert</code>, <code>--cert</code>, <code>--key</code> (two-way TLS), taken from the static-pod manifest; those three files are the "vault keys". In <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">lesson 1.3</a> you learned that etcd is the cluster's single source of truth and accepts writes only while a quorum is alive.</p></div>
@@ -1165,7 +1168,9 @@ systemd-analyze calendar '*:0/30'</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your machine you should see:</strong> <code>list-timers</code> lists <code>etcd-snapshot.timer</code> with a NEXT column <strong>near</strong> an upcoming :00 or :30 minute (off by up to ~1 minute because of <code>RandomizedDelaySec=60</code>); <code>systemd-analyze calendar</code> prints the normalized form of the expression and the next elapse time. <strong>Done when</strong> after more than 31 minutes you see one more new copy in the backup directory.</p></div>
 <h4>B6. Pull the backup to another machine and check the checksum</h4>
 <pre><code class="language-bash"># run on ANOTHER machine (your laptop or a second VM): pull the backups, do not let the node push
-scp cp1:/var/backups/etcd/etcd-*.db.gz.enc* ./etcd-backups/
+# the files are readable by root only (mode 600), so a plain scp fails: read them with sudo on cp1 and unpack here
+mkdir -p etcd-backups
+ssh cp1 "sudo sh -c 'cd /var/backups/etcd &amp;&amp; tar -cf - etcd-*.db.gz.enc*'" | tar -xf - -C etcd-backups
 (cd etcd-backups &amp;&amp; sha256sum -c etcd-*.db.gz.enc.sha256)
 # the decryption password goes to a SEPARATE place (ideally a password manager), never into etcd-backups/
 # lab shortcut: a different folder, mode 700
@@ -1177,7 +1182,7 @@ ssh cp1 sudo cat /root/.etcd-backup.pass &gt; etcd-keys/etcd.pass &amp;&amp; chm
 f=$(ls -1 etcd-*.db.gz.enc | sort -r | head -1)
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/etcd.pass -in "$f" | gunzip &gt; kiem-tra.db
 etcdutl --write-out=table snapshot status kiem-tra.db</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your machine you should see:</strong> the decryption reports no error, <code>kiem-tra.db</code> is non-empty, and <code>snapshot status</code> prints the four-column table again with the same HASH as when it was taken on the node. <strong>Done when</strong> the HASH matches. This is still not a restore — that is lesson 4.3's job. <strong>Note:</strong> <code>openssl enc</code> with AES-CBC does not authenticate (a modified file may not raise an error — only the checksum from B6 catches it); B7 uses it only because openssl exists everywhere. In real work use <code>age</code> (section 5): the private key stays on the admin machine, the node holds only the public key, and age encrypts with authentication.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your machine you should see:</strong> (this machine needs <code>etcdutl</code> too, from the same etcd release as in B1) the decryption reports no error, <code>kiem-tra.db</code> is non-empty, and <code>snapshot status</code> prints the four-column table again with the same HASH as when it was taken on the node. <strong>Done when</strong> the HASH matches. This is still not a restore — that is lesson 4.3's job. <strong>Note:</strong> <code>openssl enc</code> with AES-CBC does not authenticate (a modified file may not raise an error — only the checksum from B6 catches it); B7 uses it only because openssl exists everywhere. In real work use <code>age</code> (section 5): the private key stays on the admin machine, the node holds only the public key, and age encrypts with authentication.</p></div>
 
 <h3>9. How it breaks — incidents and the attacker's corner</h3>
 <p><strong>GitLab.com, 31 January 2017.</strong> In its post-incident report GitLab itself tells of data accidentally removed from the primary database server, and that the process of both <em>finding</em> and <em>using</em> backups "failed completely"; the <code>pg_dump</code> backup alone failed because it used version 9.2 while the database ran PostgreSQL 9.6, and replication between servers was mainly for failover, not disaster recovery. That is PostgreSQL, not etcd, but the lesson is identical: a schedule that is "green" for months proves nothing if nobody ever restored. The link-card at the end leads to the original report. Prevention on a cluster: watch the chain (section 4), alert on missing new copies, and rehearse restores regularly (lesson 4.5).</p>
@@ -1292,6 +1297,7 @@ systemctl list-timers etcd-snapshot.timer --no-pager</code></pre>
 <span class="eyebrow">Chương 4 · Bài 4.2 · Snapshot etcd</span>
 <h2>Bản sao lưu etcd chỉ có giá trị khi nó nhất quán, kiểm được, được mã hoá và nằm ngoài node — chụp một tệp thì dễ, giữ cho nó đáng tin mới là việc</h2>
 <p class="lead">Bài 4.1 dạy bạn nói chuyện được với etcd. Bài này dùng đúng kỹ năng đó cho việc quan trọng nhất của người quản trị cụm: chụp một bản <strong>snapshot</strong> (ảnh chụp trạng thái tại một thời điểm), kiểm tra nó, nén và mã hoá, cất ra khỏi node, chạy theo lịch, và chọn <em>bao lâu chụp một lần</em> từ con số RPO. Học xong bạn có một script sao lưu chạy thật, một cặp unit systemd, và biết phân biệt "đã có tệp" với "đã có bản sao lưu".</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/cka-4-2-snapshot/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/cka-4-2-snapshot/</code> rồi gõ.</p></div>
 
 <h3>1. Nhắc lại trong một phút — và bài này đi sâu vào đâu</h3>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">bài 4.1</a>: <code>etcdctl</code> cần <code>--endpoints</code> và ba tệp <code>--cacert</code>, <code>--cert</code>, <code>--key</code> (TLS hai chiều), lấy từ manifest static pod; ba tệp ấy là "chìa két". Ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">bài 1.3</a> bạn đã biết etcd là nguồn sự thật duy nhất của cụm và chỉ ghi được khi còn quorum.</p></div>
@@ -1643,7 +1649,9 @@ systemd-analyze calendar '*:0/30'</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên máy bạn, cần thấy:</strong> <code>list-timers</code> liệt kê <code>etcd-snapshot.timer</code> với cột NEXT <strong>gần</strong> mốc phút 00 hoặc 30 sắp tới (lệch tối đa ~1 phút do <code>RandomizedDelaySec=60</code>); <code>systemd-analyze calendar</code> in dạng chuẩn hoá của biểu thức và thời điểm kích hoạt kế tiếp. <strong>Đạt khi</strong> sau hơn 31 phút bạn thấy thêm một bản mới trong thư mục sao lưu.</p></div>
 <h4>B6. Kéo bản sao lưu về máy khác và kiểm checksum</h4>
 <pre><code class="language-bash"># run on ANOTHER machine (your laptop or a second VM): pull the backups, do not let the node push
-scp cp1:/var/backups/etcd/etcd-*.db.gz.enc* ./etcd-backups/
+# the files are readable by root only (mode 600), so a plain scp fails: read them with sudo on cp1 and unpack here
+mkdir -p etcd-backups
+ssh cp1 "sudo sh -c 'cd /var/backups/etcd &amp;&amp; tar -cf - etcd-*.db.gz.enc*'" | tar -xf - -C etcd-backups
 (cd etcd-backups &amp;&amp; sha256sum -c etcd-*.db.gz.enc.sha256)
 # the decryption password goes to a SEPARATE place (ideally a password manager), never into etcd-backups/
 # lab shortcut: a different folder, mode 700
@@ -1655,7 +1663,7 @@ ssh cp1 sudo cat /root/.etcd-backup.pass &gt; etcd-keys/etcd.pass &amp;&amp; chm
 f=$(ls -1 etcd-*.db.gz.enc | sort -r | head -1)
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/etcd.pass -in "$f" | gunzip &gt; kiem-tra.db
 etcdutl --write-out=table snapshot status kiem-tra.db</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên máy bạn, cần thấy:</strong> lệnh giải mã không báo lỗi, tệp <code>kiem-tra.db</code> khác rỗng, và <code>snapshot status</code> in lại bảng bốn cột với cùng HASH như lúc chụp trên node. <strong>Đạt khi</strong> HASH khớp. Đây vẫn chưa phải một cú khôi phục — đó là việc của bài 4.3. <strong>Lưu ý:</strong> <code>openssl enc</code> với AES-CBC không tự xác thực (tệp bị sửa chưa chắc báo lỗi — checksum ở B6 mới bắt được); B7 dùng nó chỉ vì openssl có sẵn mọi nơi. Trong tác vụ thật hãy dùng <code>age</code> (mục 5): khoá riêng ở máy quản trị, node chỉ giữ khoá công khai, và age mã hoá có xác thực.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên máy bạn, cần thấy:</strong> (máy này cũng cần có <code>etcdutl</code>, lấy từ cùng bản phát hành etcd như ở B1) lệnh giải mã không báo lỗi, tệp <code>kiem-tra.db</code> khác rỗng, và <code>snapshot status</code> in lại bảng bốn cột với cùng HASH như lúc chụp trên node. <strong>Đạt khi</strong> HASH khớp. Đây vẫn chưa phải một cú khôi phục — đó là việc của bài 4.3. <strong>Lưu ý:</strong> <code>openssl enc</code> với AES-CBC không tự xác thực (tệp bị sửa chưa chắc báo lỗi — checksum ở B6 mới bắt được); B7 dùng nó chỉ vì openssl có sẵn mọi nơi. Trong tác vụ thật hãy dùng <code>age</code> (mục 5): khoá riêng ở máy quản trị, node chỉ giữ khoá công khai, và age mã hoá có xác thực.</p></div>
 
 <h3>9. Hỏng thế nào — sự cố và góc kẻ xấu</h3>
 <p><strong>GitLab.com, 31/01/2017.</strong> Trong báo cáo sau sự cố, chính GitLab kể một lần xoá nhầm dữ liệu khỏi máy chủ cơ sở dữ liệu chính, và rằng quá trình <em>tìm</em> và <em>dùng</em> bản sao lưu "failed completely" (thất bại hoàn toàn); chỉ riêng việc sao lưu bằng <code>pg_dump</code> hỏng vì dùng bản 9.2 trong khi cơ sở dữ liệu chạy PostgreSQL 9.6, và bản nhân bản giữa các máy chủ chủ yếu phục vụ chuyển dự phòng chứ không phải khôi phục thảm hoạ. Đây là PostgreSQL, không phải etcd, nhưng bài học y hệt: lịch chạy "xanh" nhiều tháng không chứng minh được gì nếu chưa ai khôi phục thử. Link-card ở cuối bài dẫn tới báo cáo gốc. Cách phòng trên cụm: kiểm chuỗi (mục 4), cảnh báo khi thiếu bản mới, và diễn tập khôi phục định kỳ (bài 4.5).</p>
@@ -1779,6 +1787,7 @@ systemctl list-timers etcd-snapshot.timer --no-pager</code></pre>
 <span class="eyebrow">Chapter 4 · Lesson 4.3 · Restoring etcd</span>
 <h2>Restoring etcd means rebuilding the ledger from a snapshot into a fresh drawer and then telling kubelet where it is — and you must stop the apiserver first, or a live cluster will write over your restore</h2>
 <p class="lead">Lesson 4.2 gave you a trustworthy snapshot file. This lesson uses it to rescue a cluster: <strong>stop the apiserver</strong> (the front desk), run <code>etcdutl snapshot restore</code> into a <strong>new data directory</strong>, edit etcd's <strong>static pod manifest</strong> so it reads the new directory, then start the apiserver again. You also learn the multi-member case and — the part few people mention — <em>where resources created after the snapshot go</em>. By the end you have a restore script, a manifest checker that really ran, and commands to restore on your own three VMs.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/cka-4-3-khoi-phuc/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/cka-4-3-khoi-phuc/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>1. A one-minute recap — and where this lesson goes deeper</h3>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">lesson 4.2</a>: <code>etcdctl snapshot save</code> takes a consistent picture at one revision; <code>etcdutl snapshot status</code> checks the file; the file must be encrypted and stored off the node. In <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">lesson 4.1</a> you read the certificate paths and the data directory from the static pod manifest; in <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">lesson 1.3</a> you learned that etcd is the single source of truth and needs quorum to write.</p></div>
@@ -1873,7 +1882,7 @@ while [ -n "$(sudo crictl ps --name kube-apiserver -q)" ]; do sleep 2; done
 # Step 3. Restore into a NEW directory (keep the old one so you can go back); pass all 3 identity flags
 test ! -e "$NEW"
 sudo etcdutl snapshot restore "$SNAP" --data-dir "$NEW" &#92;
-  --name "$NAME" --initial-cluster "$CLUSTER" --initial-advertise-peer-urls "$PEER"
+  --name "$NAME" --initial-cluster "$CLUSTER" --initial-advertise-peer-urls "$PEER" --bump-revision 1000000000 --mark-compacted
 
 # Step 4. Point the etcd manifest at the new directory: change only the hostPath of volume etcd-data
 sudo cp "$MAN/etcd.yaml" "$PARK/etcd.yaml.truoc"
@@ -1975,7 +1984,7 @@ Phía node (theo mô tả hành vi của kubelet — kiểm lại bằng crictl 
 <li><strong>Certificates and kubeconfig</strong> (<code>/etc/kubernetes/pki</code>, <code>*.conf</code>) — on the node's disk, not in the snapshot. Restoring onto a new node without them, you cannot rebuild the control plane.</li>
 <li><strong>Software versions.</strong> The kubeadm-upgrade page says kubeadm writes temporary backups under <code>/etc/kubernetes/tmp</code> during an upgrade (<code>kubeadm-backup-etcd</code>, <code>kubeadm-backup-manifests</code>). Restoring a snapshot changes neither the binaries nor the control plane manifests. If an upgrade fails, kubeadm's way is to run the command again (it is idempotent — the same result however often you run it) or to restore manually from those temporary folders; do not treat a snapshot as an "undo upgrade" button.</li>
 </ul>
-<p>The etcd v3.5 page also mentions two flags of <code>snapshot restore</code>, <code>--bump-revision</code> and <code>--mark-compacted</code>, for situations where the revision must be raised after a restore. This lesson does not use them; if a component of your cluster caches by revision, read the page before deciding.</p>
+<p><strong>Do not let the revision go backwards.</strong> A plain restore returns the revision to its value at snapshot time, while controllers, kube-proxy and CNI agents on other nodes still hold caches and watches at a higher revision, so they can miss changes. The etcd recovery page therefore <em>highly recommends</em>, for Kubernetes, adding <code>--bump-revision 1000000000 --mark-compacted</code> to <code>snapshot restore</code> (the two flags go together): the first raises the revision above anything already used, the second makes every old watch fail and re-list. The script in section 5 already has them; for a multi-member cluster add exactly the same two flags to the restore command of <em>every</em> member. After the restore, a very large REVISION is therefore normal.</p>
 <p><strong>Check right after the restore — five commands, in order.</strong> Run them on the control plane (all are in the Step 4 block of section 8):</p>
 <ol>
 <li><code>kubectl get --raw='/readyz?verbose'</code> — lists each apiserver check; you need <code>[+]etcd ok</code> and a last line <code>readyz check passed</code>.</li>
@@ -2146,6 +2155,7 @@ kubectl -n kube-system get pod etcd-$(hostname)</code></pre>
 <span class="eyebrow">Chương 4 · Bài 4.3 · Khôi phục etcd</span>
 <h2>Khôi phục etcd là "dựng lại sổ cái từ bản chụp vào một ngăn kéo mới rồi chỉ lối cho kubelet" — và phải dừng apiserver trước, nếu không cụm đang sống sẽ đè lên bản khôi phục</h2>
 <p class="lead">Bài 4.2 cho bạn một tệp snapshot đáng tin. Bài này dùng nó để cứu cụm: <strong>dừng apiserver</strong> (quầy lễ tân), chạy <code>etcdutl snapshot restore</code> vào <strong>thư mục dữ liệu mới</strong>, sửa <strong>manifest static pod</strong> của etcd để nó đọc thư mục mới, rồi bật apiserver lại. Bạn cũng biết cách làm với cụm etcd nhiều thành viên, và — phần ít ai nói — <em>tài nguyên tạo sau snapshot đi đâu</em>. Học xong bạn có một script khôi phục, một công cụ kiểm manifest chạy thật, và lệnh để tự khôi phục trên 3 máy ảo của mình.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/cka-4-3-khoi-phuc/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/cka-4-3-khoi-phuc/</code> rồi gõ.</p></div>
 
 <h3>1. Nhắc lại trong một phút — và bài này đi sâu vào đâu</h3>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">bài 4.2</a>: <code>etcdctl snapshot save</code> chụp một ảnh nhất quán tại một revision; <code>etcdutl snapshot status</code> kiểm tệp; tệp phải được mã hoá và cất ngoài node. Ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">bài 4.1</a> bạn đã lấy được đường dẫn chứng chỉ và thư mục dữ liệu từ manifest static pod; ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">bài 1.3</a> bạn biết etcd là nguồn sự thật duy nhất và cần quorum để ghi.</p></div>
@@ -2240,7 +2250,7 @@ while [ -n "$(sudo crictl ps --name kube-apiserver -q)" ]; do sleep 2; done
 # B3. Khôi phục vào thư mục MỚI (thư mục cũ giữ nguyên để quay lại); truyền đủ 3 cờ định danh
 test ! -e "$NEW"
 sudo etcdutl snapshot restore "$SNAP" --data-dir "$NEW" &#92;
-  --name "$NAME" --initial-cluster "$CLUSTER" --initial-advertise-peer-urls "$PEER"
+  --name "$NAME" --initial-cluster "$CLUSTER" --initial-advertise-peer-urls "$PEER" --bump-revision 1000000000 --mark-compacted
 
 # B4. Trỏ manifest etcd sang thư mục mới: chỉ đổi hostPath của volume etcd-data
 sudo cp "$MAN/etcd.yaml" "$PARK/etcd.yaml.truoc"
@@ -2342,7 +2352,7 @@ Phía node (theo mô tả hành vi của kubelet — kiểm lại bằng crictl 
 <li><strong>Chứng chỉ và kubeconfig</strong> (<code>/etc/kubernetes/pki</code>, <code>*.conf</code>) — nằm ở đĩa node, không ở snapshot. Khôi phục trên node mới mà không có chúng thì không dựng lại được control plane.</li>
 <li><strong>Phiên bản phần mềm.</strong> Trang kubeadm-upgrade nói kubeadm ghi bản sao lưu tạm vào <code>/etc/kubernetes/tmp</code> khi nâng cấp (<code>kubeadm-backup-etcd</code>, <code>kubeadm-backup-manifests</code>). Restore snapshot không đổi tệp thực thi hay manifest control plane. Nâng cấp hỏng thì cách của kubeadm là chạy lại lệnh (nó idempotent — chạy nhiều lần cùng kết quả) hoặc khôi phục thủ công từ thư mục tạm đó; đừng coi snapshot là nút "hoàn tác nâng cấp".</li>
 </ul>
-<p>Trang etcd v3.5 còn nhắc hai cờ <code>--bump-revision</code> và <code>--mark-compacted</code> của <code>snapshot restore</code> cho tình huống cần tăng revision sau khôi phục. Bài này không dùng chúng; nếu cụm của bạn có thành phần giữ cache theo revision, hãy đọc trang trước khi quyết định.</p>
+<p><strong>Đừng để revision đi lùi.</strong> Khôi phục trơn đưa revision về giá trị lúc chụp, trong khi controller, kube-proxy và agent CNI trên các node khác vẫn giữ cache và watch ở revision cao hơn, nên có thể bỏ sót thay đổi. Vì vậy trang khôi phục của etcd <em>khuyên mạnh</em>, với Kubernetes, thêm <code>--bump-revision 1000000000 --mark-compacted</code> vào <code>snapshot restore</code> (hai cờ đi cùng nhau): cờ đầu nâng revision lên trên mọi số đã dùng, cờ sau làm mọi watch cũ báo lỗi và phải LIST lại. Script ở mục 5 đã có sẵn; với cụm nhiều thành viên, thêm đúng hai cờ này, giống hệt nhau, vào lệnh restore của <em>mọi</em> thành viên. Sau khôi phục, REVISION rất lớn vì thế là bình thường.</p>
 <p><strong>Kiểm ngay sau khôi phục — năm lệnh, theo thứ tự.</strong> Chạy trên control plane (đều có trong khối của Bước 4, mục 8):</p>
 <ol>
 <li><code>kubectl get --raw='/readyz?verbose'</code> — liệt kê từng kiểm tra của apiserver; cần <code>[+]etcd ok</code> và dòng cuối <code>readyz check passed</code>.</li>
@@ -2521,6 +2531,7 @@ kubectl -n kube-system get pod etcd-$(hostname)</code></pre>
 <span class="eyebrow">Chapter 4 · Lesson 4.4 · etcd maintenance</span>
 <h2>etcd never cleans itself: the more you write, the bigger the file — hit the quota and the whole cluster goes read-only, and the rescue is compaction then defrag, one member at a time</h2>
 <p class="lead">The last three lessons taught you to talk to etcd, take snapshots and restore. This lesson covers what nobody mentions until the night the cluster "freezes": why etcd's data file keeps growing even when the number of objects does not, what the <strong>NOSPACE alarm</strong> (the space quota is used up — the cluster only reads and deletes) is, how <strong>compaction</strong> (squeezing out history) differs from <strong>defragmentation</strong> (returning free space to the disk), why you defrag <em>one</em> member at a time, why etcd needs a <strong>fast disk</strong> (measure fsync), and which metrics deserve an alert. It has simulations that really ran, one real fsync measurement from the authoring machine, and a command sequence for your own three VMs.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/cka-4-4-bao-tri-etcd/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/cka-4-4-bao-tri-etcd/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>1. A one-minute recap — and where this lesson goes deeper</h3>
 <div class="callout ok"><p>↪ Already learned in <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">lesson 1.3</a>, <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">4.1</a> and <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">4.2</a>: etcd is the cluster's <em>master ledger</em> — every object lives under a <code>/registry/…</code> key; Raft needs a majority (quorum) of members alive to accept writes; <code>etcdctl</code> requires the three certificate flags <code>--cacert --cert --key</code>; a snapshot is a consistent copy stored off the node. This lesson does not repeat those. It answers: "how does that ledger <em>live</em> over many months?"</p></div>
@@ -2682,7 +2693,8 @@ etcd_server_has_leader == 0</code></pre>
 <li><strong>Step 1 — read the state.</strong> Run the command block in section 4 (<code>endpoint status</code>, <code>alarm list</code>, key count). Write down DB SIZE.</li>
 <li><strong>Step 2 — find the compaction flags.</strong> Open <code>/etc/kubernetes/manifests/etcd.yaml</code> and <code>kube-apiserver.yaml</code>, search for <code>auto-compaction</code> and <code>etcd-compaction-interval</code>; note whether they exist and their values.</li>
 <li><strong>Step 3 — compact by hand.</strong>
-<pre><code class="language-bash">REV=$($EC endpoint status --write-out=json | jq '.[0].Status.header.revision')
+<pre><code class="language-bash">sudo apt-get install -y jq
+REV=$($EC endpoint status --write-out=json | jq '.[0].Status.header.revision')
 echo "revision hiện tại: $REV"
 $EC compact "$REV"
 $EC endpoint status --write-out=table</code></pre>
@@ -2866,6 +2878,7 @@ kubectl delete configmap thu-ghi</code></pre>
 <span class="eyebrow">Chương 4 · Bài 4.4 · Bảo trì etcd</span>
 <h2>etcd không tự dọn mình: ghi càng nhiều, file càng phình — tới hạn mức thì cả cụm chỉ còn đọc, và cách cứu là compaction rồi defrag từng thành viên</h2>
 <p class="lead">Ba bài trước dạy bạn nói chuyện với etcd, chụp snapshot và khôi phục. Bài này dạy phần ít ai nhắc cho tới đêm cụm "đứng hình": vì sao file dữ liệu của etcd cứ lớn dần dù số đối tượng không tăng, <strong>cảnh báo NOSPACE</strong> (hết hạn mức dung lượng — cụm chỉ còn đọc và xoá) là gì, <strong>compaction</strong> (nén lịch sử) khác <strong>defragmentation</strong> (chống phân mảnh, trả chỗ trống cho đĩa) thế nào, vì sao phải defrag <em>từng</em> thành viên, vì sao etcd cần <strong>đĩa nhanh</strong> (đo fsync), và những chỉ số đáng đặt cảnh báo. Có mô phỏng chạy thật, một phép đo fsync thật trên máy soạn, và chuỗi lệnh cho 3 máy ảo của bạn.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/cka-4-4-bao-tri-etcd/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/cka-4-4-bao-tri-etcd/</code> rồi gõ.</p></div>
 
 <h3>1. Nhắc lại trong một phút — và bài này đi sâu vào đâu</h3>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-1-3-etcd">bài 1.3</a>, <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">4.1</a> và <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">4.2</a>: etcd là <em>sổ cái gốc</em> của cụm — mọi đối tượng nằm dưới khoá <code>/registry/…</code>; Raft cần quá bán (quorum) thành viên còn sống mới ghi được; <code>etcdctl</code> bắt buộc ba cờ chứng chỉ <code>--cacert --cert --key</code>; snapshot là bản chụp nhất quán cất ra ngoài node. Bài này không lặp lại các phần đó — nó trả lời câu hỏi "cái sổ cái ấy <em>sống</em> thế nào qua nhiều tháng".</p></div>
@@ -3027,7 +3040,8 @@ etcd_server_has_leader == 0</code></pre>
 <li><strong>Bước 1 — đọc trạng thái.</strong> Chạy khối lệnh ở mục 4 (<code>endpoint status</code>, <code>alarm list</code>, đếm khoá). Ghi lại DB SIZE.</li>
 <li><strong>Bước 2 — xem cờ nén.</strong> Mở <code>/etc/kubernetes/manifests/etcd.yaml</code> và <code>kube-apiserver.yaml</code>, tìm <code>auto-compaction</code> và <code>etcd-compaction-interval</code>; ghi: có hay không, giá trị gì.</li>
 <li><strong>Bước 3 — compact tay.</strong>
-<pre><code class="language-bash">REV=$($EC endpoint status --write-out=json | jq '.[0].Status.header.revision')
+<pre><code class="language-bash">sudo apt-get install -y jq
+REV=$($EC endpoint status --write-out=json | jq '.[0].Status.header.revision')
 echo "revision hiện tại: $REV"
 $EC compact "$REV"
 $EC endpoint status --write-out=table</code></pre>
@@ -3219,6 +3233,7 @@ kubectl delete configmap thu-ghi</code></pre>
 <span class="eyebrow">Chapter 4 · Lesson 4.5 · Disaster drill</span>
 <h2>A backup you have never used to rebuild a cluster is only a hope — rehearse losing the control plane until you own a real RTO number and a runbook written by your own hands</h2>
 <p class="lead">The previous four lessons gave you the pieces: reading etcd (4.1), taking snapshots (4.2), restoring (4.3), caring for it (4.4). This lesson joins them into <strong>one timed drill</strong>: the control plane node <code>cp1</code> loses its whole disk, you rebuild in the order <strong>etcd → apiserver → everything else</strong>, time each phase, then write a <strong>runbook</strong> (a step-by-step incident handbook) from what actually happened. You finish with a "what is lost, where do I restore it from" table, a tool that measures RTO/RPO, a runbook linter that really runs, and a command sequence for your own 3 virtual machines.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/cka-4-5-dien-tap/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/cka-4-5-dien-tap/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>1. A one-minute recap — and where this lesson goes deeper</h3>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">lesson 4.2</a> and <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-3-khoi-phuc">lesson 4.3</a>: <code>etcdctl snapshot save</code> takes a consistent picture, the file must be encrypted and stored off the node; <code>etcdutl snapshot restore</code> rebuilds into a NEW directory after the apiserver is stopped, and everything created after the snapshot is lost. In <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-4-bao-tri-etcd">lesson 4.4</a> you learned that etcd needs a fast disk with free space.</p></div>
@@ -3388,6 +3403,7 @@ NODE=cp1; IP=192.168.64.10
 test ! -e /var/lib/etcd || { echo "/var/lib/etcd already exists — stop, check by hand"; exit 1; }
 
 echo "[1/5] restore PKI and print the CA fingerprint (compare with the runbook)"
+sudo mkdir -p /etc/kubernetes
 sudo tar xzf "$PKI" -C /etc/kubernetes
 sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256
 
@@ -3396,7 +3412,8 @@ etcdutl snapshot status "$SNAP" --write-out=table
 
 echo "[3/5] restore etcd into /var/lib/etcd"
 sudo etcdutl snapshot restore "$SNAP" --data-dir /var/lib/etcd &#92;
-  --name "$NODE" --initial-cluster "$NODE=https://$IP:2380" --initial-advertise-peer-urls "https://$IP:2380"
+  --name "$NODE" --initial-cluster "$NODE=https://$IP:2380" --initial-advertise-peer-urls "https://$IP:2380" &#92;
+  --bump-revision 1000000000 --mark-compacted
 
 echo "[4/5] kubeadm init from the config file kept in Git"
 # Do NOT run "kubeadm reset" if init fails midway: reset also wipes the /var/lib/etcd you just restored in step 3.
@@ -3482,7 +3499,7 @@ buoc:
   - id: 5
     giaiDoan: etcd
     lam: Trả /etc/kubernetes/pki (cùng tệp phụ enc/audit trong gói) từ bản sao và so dấu vân tay CA
-    lenh: "sudo tar xzf pki.tar.gz -C /etc/kubernetes &amp;&amp; sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256"
+    lenh: "sudo mkdir -p /etc/kubernetes &amp;&amp; sudo tar xzf pki.tar.gz -C /etc/kubernetes &amp;&amp; sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256"
     dat: "dấu vân tay trùng dauVanTayCA; /etc/kubernetes/enc (nếu cụm có mã hoá Secret) đã có lại"
     toiDaPhut: 5
   - id: 6
@@ -3490,7 +3507,7 @@ buoc:
     huyDiet: true
     xacNhanTruoc: "thư mục /var/lib/etcd trên VM mới đang trống hoặc không tồn tại"
     lam: Khôi phục etcd vào /var/lib/etcd
-    lenh: "sudo etcdutl snapshot restore snap.db --data-dir /var/lib/etcd --name cp1 --initial-cluster cp1=https://192.168.64.10:2380 --initial-advertise-peer-urls https://192.168.64.10:2380"
+    lenh: "sudo etcdutl snapshot restore snap.db --data-dir /var/lib/etcd --name cp1 --initial-cluster cp1=https://192.168.64.10:2380 --initial-advertise-peer-urls https://192.168.64.10:2380 --bump-revision 1000000000 --mark-compacted"
     dat: "lệnh kết thúc không lỗi; /var/lib/etcd/member tồn tại"
     toiDaPhut: 5
   - id: 7
@@ -3572,11 +3589,14 @@ tar czf - -C /etc/kubernetes "&#36;{CAC[@]}" &#92;
 openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256
 echo "XONG pki-$NOW — remember to move $OUT_DIR/pki-$NOW.* out of the cluster"</code></pre>
 <pre><code class="language-bash"># --- T-1: prepare (on cp1, then on your host machine) ---
+sudo sh -c 'umask 077; [ -e /root/.pki-backup.pass ] || openssl rand -base64 32 &gt; /root/.pki-backup.pass'
 sudo ./sao-luu-pki.sh                              # encrypted pki backup
 sudo systemctl start etcd-snapshot.service         # etcd snapshot (built in lesson 4.2)
 # pull BOTH off cp1 and verify checksums (Linux: sha256sum; macOS: shasum -a 256)
 mkdir -p ~/kho-ngoai
-scp cp1:/var/backups/pki/pki-*.enc* cp1:/var/backups/etcd/etcd-*.enc* ~/kho-ngoai/
+ssh cp1 'sudo sh -c "cd /var/backups; tar cf - pki/pki-*.enc* etcd/etcd-*.enc*"' | tar xf - -C ~/kho-ngoai --strip-components=1
+mkdir -p ~/etcd-keys; chmod 700 ~/etcd-keys
+ssh cp1 sudo cat /root/.etcd-backup.pass &gt; ~/etcd-keys/etcd.pass; ssh cp1 sudo cat /root/.pki-backup.pass &gt; ~/etcd-keys/pki.pass; chmod 600 ~/etcd-keys/*.pass
 (cd ~/kho-ngoai &amp;&amp; sha256sum -c *.sha256)
 # the kubeadm config file must also live off cp1 (Git, lesson 2.4); sao-luu-pki.sh already packs the encryption config + audit policy
 source ./moc.sh; moc snapshot-cuoi
@@ -3608,13 +3628,16 @@ moc vm-moi
 # fetch and decrypt the copies (keep the passwords somewhere OTHER than the backups folder — lesson 4.2)
 cd ~/kho-ngoai
 sha256sum -c *.sha256
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/etcd.pass  -in etcd-*.db.gz.enc | gunzip &gt; snap.db
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/pki.pass   -in pki-*.tar.gz.enc -out pki.tar.gz
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/etcd.pass  -in "$(ls -1 etcd-*.db.gz.enc | tail -n 1)" | gunzip &gt; snap.db
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/pki.pass   -in "$(ls -1 pki-*.tar.gz.enc | tail -n 1)" -out pki.tar.gz
+# send the two files, the script, moc.sh and the config file from Git to the NEW cp1 (adjust the paths to where you keep them)
+scp snap.db pki.tar.gz cuu-cp1.sh moc.sh kubeadm-config.yaml cp1:
+rm -f pki.tar.gz   # it holds ca.key in clear text; delete it on cp1 too when the drill is over
 moc sao-luu-ve
-# Second terminal on cp1: stamp a mark automatically when etcd and the apiserver come up
+# Second terminal on cp1 (ssh cp1; source ./moc.sh): stamp a mark automatically when etcd and the apiserver come up
 until [ -n "$(sudo crictl ps --name '^etcd$' -q)" ]; do sleep 2; done; moc etcd-len
 until sudo kubectl --kubeconfig /etc/kubernetes/admin.conf get --raw=/readyz &gt;/dev/null 2&gt;&amp;1; do sleep 2; done; moc api-len
-# Main terminal: run the rescue script (shown above)
+# Main terminal: ssh cp1, then run the rescue script (shown above)
 ./cuu-cp1.sh snap.db pki.tar.gz kubeadm-config.yaml</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your cluster you should see:</strong> drill.log gradually gains the marks etcd-len and api-len; if <code>kubeadm init</code> fails, record the exact error and how you handled it in the runbook. <strong>Done when</strong> <code>/readyz</code> answers.</p></div>
 <p><strong>Phase T2: verify and measure:</strong></p>
@@ -3629,7 +3652,9 @@ sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256   #
 kubectl diff -f manifests/ ; kubectl apply -f manifests/   # re-apply what was created after the snapshot
 moc workload-ok
 sudo systemctl start etcd-snapshot.service; moc snapshot-moi
-# copy drill.log to your machine, then:  node chay/cka-4-5-dien-tap/04-do-rto.mjs drill.log</code></pre>
+# drill.log now lives on TWO machines (your host and cp1). On your host, merge them in time order, then measure:
+(cat ~/drill.log; ssh cp1 cat drill.log) | sort &gt; drill-gop.log
+node chay/cka-4-5-dien-tap/04-do-rto.mjs "$PWD/drill-gop.log"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your cluster you should see:</strong> all three nodes <code>Ready</code>; <code>SECRET-DOC-DUOC</code> is printed (<code>kubectl get secret -A</code> is readable); <code>kubectl get deployment sau-snapshot</code> reports <code>NotFound</code> (it was born after the snapshot — lesson 4.3, section 7); the CA fingerprint equals the one recorded in the runbook; <code>04-do-rto.mjs</code> prints your RTO. <strong>Done when</strong> you own a real RTO number from your own machine and have corrected at least one place in the runbook.</p></div>
 
 <h3>11. How it breaks — incidents and the attacker's corner</h3>
@@ -3756,6 +3781,7 @@ kubeadm token create --print-join-command            # combine with --control-pl
 <span class="eyebrow">Chương 4 · Bài 4.5 · Diễn tập thảm hoạ</span>
 <h2>Bản sao lưu chưa từng được dùng để dựng lại cụm thì chỉ là hy vọng — diễn tập mất control plane cho tới khi bạn có một con số RTO thật và một runbook viết từ chính tay mình</h2>
 <p class="lead">Bốn bài trước cho bạn từng mảnh: đọc etcd (4.1), chụp snapshot (4.2), khôi phục (4.3), chăm sóc (4.4). Bài này ghép chúng thành <strong>một buổi diễn tập có đồng hồ</strong>: node control plane <code>cp1</code> mất sạch đĩa, bạn dựng lại theo thứ tự <strong>etcd → apiserver → phần còn lại</strong>, bấm giờ từng giai đoạn, rồi viết <strong>runbook</strong> (sổ tay xử lý sự cố từng bước) từ những gì đã xảy ra. Học xong bạn có: bảng "mất gì, cứu từ đâu", công cụ đo RTO/RPO, bộ kiểm runbook chạy thật, và chuỗi lệnh diễn tập trên 3 máy ảo của bạn.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/cka-4-5-dien-tap/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/cka-4-5-dien-tap/</code> rồi gõ.</p></div>
 
 <h3>1. Nhắc lại trong một phút — và bài này đi sâu vào đâu</h3>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">bài 4.2</a> và <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-3-khoi-phuc">bài 4.3</a>: <code>etcdctl snapshot save</code> chụp ảnh nhất quán, tệp phải mã hoá và cất ngoài node; <code>etcdutl snapshot restore</code> dựng lại vào thư mục MỚI sau khi dừng apiserver, và mọi thứ tạo sau snapshot sẽ mất. Ở <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-4-bao-tri-etcd">bài 4.4</a> bạn biết etcd cần đĩa nhanh và còn chỗ trống.</p></div>
@@ -3925,6 +3951,7 @@ NODE=cp1; IP=192.168.64.10
 test ! -e /var/lib/etcd || { echo "/var/lib/etcd đã tồn tại — dừng, kiểm tay"; exit 1; }
 
 echo "[1/5] trả PKI và in dấu vân tay CA (so với runbook)"
+sudo mkdir -p /etc/kubernetes
 sudo tar xzf "$PKI" -C /etc/kubernetes
 sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256
 
@@ -3933,7 +3960,8 @@ etcdutl snapshot status "$SNAP" --write-out=table
 
 echo "[3/5] khôi phục etcd vào /var/lib/etcd"
 sudo etcdutl snapshot restore "$SNAP" --data-dir /var/lib/etcd &#92;
-  --name "$NODE" --initial-cluster "$NODE=https://$IP:2380" --initial-advertise-peer-urls "https://$IP:2380"
+  --name "$NODE" --initial-cluster "$NODE=https://$IP:2380" --initial-advertise-peer-urls "https://$IP:2380" &#92;
+  --bump-revision 1000000000 --mark-compacted
 
 echo "[4/5] kubeadm init từ tệp cấu hình trong Git"
 # ĐỪNG chạy "kubeadm reset" nếu init lỗi giữa chừng: reset xoá luôn /var/lib/etcd vừa khôi phục ở bước 3.
@@ -4019,7 +4047,7 @@ buoc:
   - id: 5
     giaiDoan: etcd
     lam: Trả /etc/kubernetes/pki (cùng tệp phụ enc/audit trong gói) từ bản sao và so dấu vân tay CA
-    lenh: "sudo tar xzf pki.tar.gz -C /etc/kubernetes &amp;&amp; sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256"
+    lenh: "sudo mkdir -p /etc/kubernetes &amp;&amp; sudo tar xzf pki.tar.gz -C /etc/kubernetes &amp;&amp; sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256"
     dat: "dấu vân tay trùng dauVanTayCA; /etc/kubernetes/enc (nếu cụm có mã hoá Secret) đã có lại"
     toiDaPhut: 5
   - id: 6
@@ -4027,7 +4055,7 @@ buoc:
     huyDiet: true
     xacNhanTruoc: "thư mục /var/lib/etcd trên VM mới đang trống hoặc không tồn tại"
     lam: Khôi phục etcd vào /var/lib/etcd
-    lenh: "sudo etcdutl snapshot restore snap.db --data-dir /var/lib/etcd --name cp1 --initial-cluster cp1=https://192.168.64.10:2380 --initial-advertise-peer-urls https://192.168.64.10:2380"
+    lenh: "sudo etcdutl snapshot restore snap.db --data-dir /var/lib/etcd --name cp1 --initial-cluster cp1=https://192.168.64.10:2380 --initial-advertise-peer-urls https://192.168.64.10:2380 --bump-revision 1000000000 --mark-compacted"
     dat: "lệnh kết thúc không lỗi; /var/lib/etcd/member tồn tại"
     toiDaPhut: 5
   - id: 7
@@ -4109,11 +4137,14 @@ tar czf - -C /etc/kubernetes "&#36;{CAC[@]}" &#92;
 openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256
 echo "XONG pki-$NOW — nhớ đưa $OUT_DIR/pki-$NOW.* ra ngoài cụm"</code></pre>
 <pre><code class="language-bash"># --- T-1: chuẩn bị (trên cp1, rồi trên máy host của bạn) ---
+sudo sh -c 'umask 077; [ -e /root/.pki-backup.pass ] || openssl rand -base64 32 &gt; /root/.pki-backup.pass'
 sudo ./sao-luu-pki.sh                              # bản sao pki, mã hoá
 sudo systemctl start etcd-snapshot.service         # snapshot etcd (đã dựng ở bài 4.2)
 # kéo CẢ HAI ra khỏi cp1, kiểm checksum (Linux: sha256sum; macOS: shasum -a 256)
 mkdir -p ~/kho-ngoai
-scp cp1:/var/backups/pki/pki-*.enc* cp1:/var/backups/etcd/etcd-*.enc* ~/kho-ngoai/
+ssh cp1 'sudo sh -c "cd /var/backups; tar cf - pki/pki-*.enc* etcd/etcd-*.enc*"' | tar xf - -C ~/kho-ngoai --strip-components=1
+mkdir -p ~/etcd-keys; chmod 700 ~/etcd-keys
+ssh cp1 sudo cat /root/.etcd-backup.pass &gt; ~/etcd-keys/etcd.pass; ssh cp1 sudo cat /root/.pki-backup.pass &gt; ~/etcd-keys/pki.pass; chmod 600 ~/etcd-keys/*.pass
 (cd ~/kho-ngoai &amp;&amp; sha256sum -c *.sha256)
 # tệp cấu hình kubeadm cũng phải nằm ngoài cp1 (Git, bài 2.4); sao-luu-pki.sh đã gói cả encryption config + audit policy
 source ./moc.sh; moc snapshot-cuoi
@@ -4145,13 +4176,16 @@ moc vm-moi
 # kéo và giải mã bản sao (đặt mật khẩu ở nơi KHÁC thư mục bản sao — bài 4.2)
 cd ~/kho-ngoai
 sha256sum -c *.sha256
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/etcd.pass  -in etcd-*.db.gz.enc | gunzip &gt; snap.db
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/pki.pass   -in pki-*.tar.gz.enc -out pki.tar.gz
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/etcd.pass  -in "$(ls -1 etcd-*.db.gz.enc | tail -n 1)" | gunzip &gt; snap.db
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:../etcd-keys/pki.pass   -in "$(ls -1 pki-*.tar.gz.enc | tail -n 1)" -out pki.tar.gz
+# đưa hai tệp, script, moc.sh và tệp cấu hình trong Git SANG cp1 mới (sửa đường dẫn theo chỗ bạn để)
+scp snap.db pki.tar.gz cuu-cp1.sh moc.sh kubeadm-config.yaml cp1:
+rm -f pki.tar.gz   # chứa ca.key dạng rõ; hết buổi diễn tập xoá cả bản trên cp1
 moc sao-luu-ve
-# Terminal thứ hai trên cp1: tự bấm mốc khi etcd và apiserver lên
+# Terminal thứ hai trên cp1 (ssh cp1; source ./moc.sh): tự bấm mốc khi etcd và apiserver lên
 until [ -n "$(sudo crictl ps --name '^etcd$' -q)" ]; do sleep 2; done; moc etcd-len
 until sudo kubectl --kubeconfig /etc/kubernetes/admin.conf get --raw=/readyz &gt;/dev/null 2&gt;&amp;1; do sleep 2; done; moc api-len
-# Terminal chính: chạy script cứu (nội dung ở trên)
+# Terminal chính: ssh cp1 rồi chạy script cứu (nội dung ở trên)
 ./cuu-cp1.sh snap.db pki.tar.gz kubeadm-config.yaml</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm của bạn, cần thấy:</strong> drill.log dần có các mốc etcd-len, api-len; nếu <code>kubeadm init</code> báo lỗi, ghi nguyên văn lỗi và cách bạn xử lý vào runbook. <strong>Đạt khi</strong> <code>/readyz</code> trả lời được.</p></div>
 <p><strong>Pha T2: kiểm và đo:</strong></p>
@@ -4166,7 +4200,9 @@ sudo openssl x509 -in /etc/kubernetes/pki/ca.crt -noout -fingerprint -sha256   #
 kubectl diff -f manifests/ ; kubectl apply -f manifests/   # đưa lại thứ tạo sau snapshot
 moc workload-ok
 sudo systemctl start etcd-snapshot.service; moc snapshot-moi
-# chép drill.log về máy bạn rồi:  node chay/cka-4-5-dien-tap/04-do-rto.mjs drill.log</code></pre>
+# drill.log đang nằm ở HAI máy (máy host của bạn và cp1). Trên máy host, gộp theo thứ tự giờ rồi mới đo:
+(cat ~/drill.log; ssh cp1 cat drill.log) | sort &gt; drill-gop.log
+node chay/cka-4-5-dien-tap/04-do-rto.mjs "$PWD/drill-gop.log"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm của bạn, cần thấy:</strong> cả ba node <code>Ready</code>; <code>SECRET-DOC-DUOC</code> được in (<code>kubectl get secret -A</code> đọc được); <code>kubectl get deployment sau-snapshot</code> báo <code>NotFound</code> (nó sinh ra sau snapshot — bài 4.3 mục 7); dấu vân tay CA trùng bản ghi trong runbook; <code>04-do-rto.mjs</code> in RTO của bạn. <strong>Đạt khi</strong> có một con số RTO thật từ máy bạn và ít nhất một chỗ bạn sửa lại runbook.</p></div>
 
 <h3>11. Hỏng thế nào — sự cố thật và góc kẻ xấu</h3>
@@ -4301,6 +4337,7 @@ kubeadm token create --print-join-command            # ghép với --control-pla
 <span class="eyebrow">Chapter 4 · Lesson 4.6 · Lab + Project milestone 4</span>
 <h2>The etcd backup and restore drill for the LabFlow cluster: cross-check the dossier, run the runbook on a simulated machine, then take scheduled snapshots and restore for real on three virtual machines — Project milestone 4</h2>
 <p class="lead">The five lessons of chapter 4 taught the pieces: reading etcd (4.1), taking snapshots (4.2), restoring (4.3), looking after it (4.4), drilling the loss of a control plane (4.5). This lab joins them into ONE working session: you run a 14-check cross-checker on a backup-and-restore dossier kept in Git, find 14 faults in a broken copy, push a restore runbook through a state machine, let a real kubectl generate the "canary" objects that prove a restore, read the expiry dates of a pki copy with openssl — and then do it for real on three virtual machines: scheduled snapshots, getting the copy off the node, a "delete by mistake", a restore and a stopwatch. That is Project milestone 4 of the LabFlow cluster.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/cka-4-6-lab/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/cka-4-6-lab/</code>. The program text is in Vietnamese.</p></div>
 <div class="callout ok"><p>↪ Already learned in chapter 4: <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">lesson 4.1</a> (the three certificate flags of etcdctl, reading paths from the static pod manifest), <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">lesson 4.2</a> (consistent snapshots, checking with snapshot status, encrypting and storing off the node, frequency from the RPO), <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-3-khoi-phuc">lesson 4.3</a> (stop the apiserver first; etcdutl snapshot restore into a NEW directory; change the hostPath of etcd-data; objects created after the snapshot vanish), <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-4-bao-tri-etcd">lesson 4.4</a> (quota, compaction, defrag, fsync) and <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-5-dien-tap">lesson 4.5</a> (pki and extra files live OUTSIDE the snapshot; RTO/RPO; a runbook written from a drill). This lesson does NOT teach them again: it uses all five at once, and each check names the lesson it belongs to — if you stumble, go back to exactly that lesson. The Raft mechanism behind quorum is taught in depth in the <a href="/courses/distributed-systems">distributed-systems</a> course; creating and deleting virtual machines from code is in <a href="/courses/infrastructure-as-code">infrastructure-as-code</a>.</p></div>
 
 <h3>1. The brief: the ticket for the drill</h3>
@@ -4315,7 +4352,7 @@ kubeadm token create --print-join-command            # ghép với --control-pla
 <tr><td>4.5</td><td>pki + extra files outside the snapshot, RTO, regular drills</td><td>01 R09, R13, R14; 04 pki; step G4</td></tr>
 </tbody></table>
 <div class="lz-flow"><div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Read the good dossier</span><span class="lz-d">01 runs on tot/: 14 checks, 0 faults</span></div><div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Find the faults in the broken one</span><span class="lz-d">01 on hong/: 14 faults — you write the symptom and the fix</span></div><div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Run the runbooks</span><span class="lz-d">02: a state machine runs six wrong runbooks and one right one</span></div><div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Canary + pki</span><span class="lz-d">03 real kubectl generates the canaries; 04 real openssl reads pki-copy expiry</span></div><div class="lz-step"><span class="lz-k">Step 5</span><span class="lz-t">Do it for real</span><span class="lz-d">three VMs: timer → canary → snapshot → off the node → delete by mistake → restore → stopwatch</span></div><div class="lz-step"><span class="lz-k">Step 6</span><span class="lz-t">Measure, grade, submit</span><span class="lz-d">05 grades the dossier you measured; tag moc-4</span></div></div>
-<p><strong>Requirements to run the code:</strong> Node 22 or newer, the js-yaml package (<code>npm install js-yaml</code> in your working folder), kubectl on the PATH (only the client is needed — program 03 points KUBECONFIG at an empty file so it never touches a cluster) and openssl. The code lives under <code>chay/cka-4-6-lab/…</code> of the lesson repository; keep the same layout on your machine. The output printed here ran on the authoring machine (macOS arm64, Node 26.8.1, kubectl v1.34.1 client only, openssl 4.1.0, on 10/12/2026) — your versions and dates will differ, the shape will be the same. Section 8 runs on your three virtual machines (cp1, w1, w2 — see <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-0-1-lab">lesson 0.1</a>) with the cluster built in lesson 2.6 and the backup timer of lesson 4.2.</p>
+<p><strong>Requirements to run the code:</strong> Node 22 or newer, the js-yaml package (<code>npm install js-yaml@4</code> in your working folder), kubectl on the PATH (only the client is needed — program 03 points KUBECONFIG at an empty file so it never touches a cluster) and openssl. The code lives under <code>chay/cka-4-6-lab/…</code> of the lesson repository; keep the same layout on your machine. The output printed here ran on the authoring machine (macOS arm64, Node 26.8.1, kubectl v1.34.1 client only, openssl 4.1.0, on 10/12/2026) — your versions and dates will differ, the shape will be the same. Section 8 runs on your three virtual machines (cp1, w1, w2 — see <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-0-1-lab">lesson 0.1</a>) with the cluster built in lesson 2.6 and the backup timer of lesson 4.2.</p>
 <p><strong>Three kinds of content in this lesson — do not mix them up:</strong> (1) <em>really run on the authoring machine</em>: client-only kubectl generating manifests, openssl creating certificates and reading expiry, js-yaml reading files back — these have an "output" block; (2) <em>simulations</em>: 01, 02, 05, 06 run in Node, and their first line always says they are a simulation or a static check — they are NOT etcd, kubeadm or kubectl; (3) <em>commands for you to type on three virtual machines</em> in section 8 — the authoring machine has no cluster, so there is no output, only a description of what you should see and the Done-when criterion.</p>
 <h3>✅ Required</h3>
 <ol><li>Save <code>01-kiem-ho-so.mjs</code> and the folders <code>tot/</code>, <code>hong/</code>. Write in the README (3–4 lines): what each check R01–R14 protects, which lesson of chapter 4 it belongs to, and whether it is a rule of the etcd/Kubernetes documentation or a team convention.</li>
@@ -4711,7 +4748,7 @@ sudo ./sao-luu-pki.sh                              # the script from lesson 4.5<
 <h3>15. What the interviewer will ask</h3>
 <p><strong>Question 1 (intern/fresher):</strong> "What does a Kubernetes cluster need backed up?" <em>Sample answer:</em> the cluster's data lives in etcd — back it up with <code>etcdctl snapshot save</code> using the three certificate flags; besides that you must keep pki and the extra files (encryption configuration, audit policy) separately because the snapshot does not contain them, plus the kubeadm configuration and application manifests in Git. <em>Follow-up:</em> "Why is a snapshot not enough?" — lose the CA and you can rebuild etcd but the workers no longer trust the certificates; lose the encryption configuration and the encrypted Secrets cannot be read. <em>Common mistake:</em> only saying "back up etcd", or copying the <code>/var/lib/etcd</code> directory while etcd is running instead of using a snapshot.</p>
 <p><strong>Question 2 (fresher):</strong> "How do you know a backup is usable?" <em>Sample answer:</em> restore it, with an observable test — create one object before the snapshot and one after, then after the restore check that the first is present and the second is gone. <em>Follow-up:</em> "Why do you need the object created after the snapshot?" — because it proves the cluster went back to the moment of the snapshot rather than reading old data. <em>Common mistake:</em> thinking that <code>snapshot status</code> printing a table is enough.</p>
-<p><strong>Question 3 (1–2 years):</strong> "A 3-control-plane cluster lost 2 nodes — what do you do?" <em>Sample answer:</em> quorum is lost so nothing can be written; restore from the SAME snapshot on every member, each member with its own <code>--name</code> and peer URL, a shared new token, after stopping the apiserver. If only 1 of 3 is lost you do NOT restore: remove the failed member and add a new one. Order when you do restore: (1) block writes into the old cluster — stop the apiserver on every control plane; (2) stop etcd on EVERY old member completely, even a member that is still alive, before building the new cluster; (3) restore the same snapshot on each node into a new directory; (4) start them together; (5) bring the apiserver back. Do this only when quorum is LOST; if one healthy member remains, prefer <code>member remove</code>/<code>member add</code>. <em>Follow-up:</em> "Why not restore while quorum still exists?" — a restore sends the cluster back in time and throws away newer changes for nothing. <em>Common mistake:</em> restoring one node and hoping the others catch up.</p>
+<p><strong>Question 3 (1–2 years):</strong> "A 3-control-plane cluster lost 2 nodes — what do you do?" <em>Sample answer:</em> quorum is lost so nothing can be written; restore from the SAME snapshot on every member, each member with its own <code>--name</code> and peer URL, a shared new token, after stopping the apiserver. If only 1 of 3 is lost you do NOT restore: remove the failed member and add a new one. Order when you do restore: (1) block writes into the old cluster — stop the apiserver on every control plane; (2) stop etcd on EVERY old member completely, even a member that is still alive, before building the new cluster; (3) restore the same snapshot on each node into a new directory; (4) start them together; (5) bring the apiserver back. Do this only when quorum is LOST; while quorum is still there (one lost out of three), use <code>member remove</code>/<code>member add</code> — with a single survivor out of three those commands cannot commit. <em>Follow-up:</em> "Why not restore while quorum still exists?" — a restore sends the cluster back in time and throws away newer changes for nothing. <em>Common mistake:</em> restoring one node and hoping the others catch up.</p>
 <p><strong>Question 4 (3+ years):</strong> "Design the backup and restore strategy for a bank's self-hosted cluster." <em>Sample answer:</em> start from the RPO/RTO the business sets; derive the snapshot frequency, off-cluster storage, encryption and access from them; a dossier in Git; regular drills that measure RTO; an alert when new copies are missing; GitOps to re-apply what was created after the snapshot. <em>Follow-up:</em> "What about objects created after the snapshot? And data in PersistentVolumes?" — etcd only keeps the record that points to the volume; the contents of the volume need their own backup mechanism. <em>Common mistake:</em> ignoring data outside etcd, forgetting the decryption key, and having no measured RTO.</p>
 
 <h3>16. 🚀 Extra challenges</h3>
@@ -4888,6 +4925,7 @@ until kubectl get --raw=/readyz &gt;/dev/null 2&gt;&amp;1; do sleep 2; done; ech
 <span class="eyebrow">Chương 4 · Bài 4.6 · Lab + Mốc dự án 4</span>
 <h2>Cuộc diễn tập sao lưu và khôi phục etcd của cụm LabFlow: kiểm chéo hồ sơ, chạy sổ tay trên máy mô phỏng, rồi chụp snapshot theo lịch và khôi phục thật trên ba máy ảo — Mốc dự án 4</h2>
 <p class="lead">Năm bài của chương 4 dạy từng mảnh: đọc etcd (4.1), chụp snapshot (4.2), khôi phục (4.3), chăm sóc (4.4), diễn tập mất control plane (4.5). Bài lab này ghép chúng thành MỘT buổi làm việc: bạn chạy bộ kiểm chéo 14 phép trên hồ sơ sao lưu–khôi phục nằm trong Git, tìm 14 lỗi trong bản hỏng, chạy sổ tay khôi phục qua một máy trạng thái, để kubectl thật sinh bộ "chim hoàng yến" chứng minh khôi phục, đọc hạn chứng chỉ của bản sao pki bằng openssl — rồi làm thật trên ba máy ảo: snapshot theo lịch, đưa bản sao ra khỏi node, "xoá nhầm", khôi phục và bấm giờ. Đó là Mốc dự án 4 của cụm LabFlow.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/kubernetes-admin-cka-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/cka-4-6-lab/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/cka-4-6-lab/</code> rồi gõ.</p></div>
 <div class="callout ok"><p>↪ Đã học ở chương 4: <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-1-etcdctl">bài 4.1</a> (ba cờ chứng chỉ của etcdctl, lấy đường dẫn từ manifest static pod), <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-2-snapshot">bài 4.2</a> (snapshot nhất quán, kiểm bằng snapshot status, mã hoá và cất ngoài node, tần suất theo RPO), <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-3-khoi-phuc">bài 4.3</a> (dừng apiserver trước; etcdutl snapshot restore vào thư mục MỚI; đổi hostPath của etcd-data; đối tượng tạo sau snapshot biến mất), <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-4-bao-tri-etcd">bài 4.4</a> (quota, compaction, defrag, fsync) và <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-4-5-dien-tap">bài 4.5</a> (pki và tệp phụ nằm NGOÀI snapshot; RTO/RPO; runbook từ lần diễn tập). Bài này KHÔNG giảng lại: nó dùng cả năm bài cùng lúc, và mỗi phép kiểm ghi rõ thuộc bài nào — chỗ nào lúng túng thì quay lại đúng bài đó. Cơ chế Raft đứng sau quorum sẽ học kỹ ở khoá <a href="/courses/distributed-systems">distributed-systems</a>; dựng và xoá máy ảo bằng mã sẽ học ở <a href="/courses/infrastructure-as-code">infrastructure-as-code</a>.</p></div>
 
 <h3>1. Đề bài: ticket của buổi diễn tập</h3>
@@ -4902,7 +4940,7 @@ until kubectl get --raw=/readyz &gt;/dev/null 2&gt;&amp;1; do sleep 2; done; ech
 <tr><td>4.5</td><td>pki + tệp phụ ngoài snapshot, RTO, diễn tập định kỳ</td><td>01 R09, R13, R14; 04 pki; bước G4</td></tr>
 </tbody></table>
 <div class="lz-flow"><div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Đọc hồ sơ tốt</span><span class="lz-d">01 chạy trên tot/: 14 phép kiểm, 0 lỗi</span></div><div class="lz-step"><span class="lz-k">Bước 2</span><span class="lz-t">Tìm lỗi hồ sơ hỏng</span><span class="lz-d">01 trên hong/: 14 lỗi — bạn viết triệu chứng và chỗ sửa</span></div><div class="lz-step"><span class="lz-k">Bước 3</span><span class="lz-t">Chạy sổ tay</span><span class="lz-d">02: máy trạng thái chạy sáu sổ tay sai và một sổ tay đúng</span></div><div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Canary + pki</span><span class="lz-d">03 kubectl thật sinh canary; 04 openssl thật đọc hạn bản sao pki</span></div><div class="lz-step"><span class="lz-k">Bước 5</span><span class="lz-t">Làm thật</span><span class="lz-d">ba máy ảo: timer → canary → snapshot → ra ngoài node → xoá nhầm → khôi phục → bấm giờ</span></div><div class="lz-step"><span class="lz-k">Bước 6</span><span class="lz-t">Đo, chấm, nộp</span><span class="lz-d">05 chấm hồ sơ bạn đo; tag moc-4</span></div></div>
-<p><strong>Điều kiện để chạy mã trong bài:</strong> Node 22 trở lên, gói js-yaml (<code>npm install js-yaml</code> trong thư mục làm việc), kubectl trong PATH (chỉ cần phần client — chương trình 03 đặt KUBECONFIG trỏ vào một tệp rỗng nên không đụng cụm nào) và openssl. Mã nằm ở <code>chay/cka-4-6-lab/…</code> của kho bài; ở máy bạn hãy lưu cùng cấu trúc. Output trong bài chạy trên máy soạn (macOS arm64, Node 26.8.1, kubectl v1.34.1 chỉ client, openssl 4.1.0, ngày 10/12/2026) — máy bạn sẽ khác phiên bản, ngày giờ, nhưng cùng dạng. Mục 8 chạy trên ba máy ảo của bạn (cp1, w1, w2 — xem <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-0-1-lab">bài 0.1</a>) với cụm đã dựng ở bài 2.6 và đã có timer sao lưu của bài 4.2.</p>
+<p><strong>Điều kiện để chạy mã trong bài:</strong> Node 22 trở lên, gói js-yaml (<code>npm install js-yaml@4</code> trong thư mục làm việc), kubectl trong PATH (chỉ cần phần client — chương trình 03 đặt KUBECONFIG trỏ vào một tệp rỗng nên không đụng cụm nào) và openssl. Mã nằm ở <code>chay/cka-4-6-lab/…</code> của kho bài; ở máy bạn hãy lưu cùng cấu trúc. Output trong bài chạy trên máy soạn (macOS arm64, Node 26.8.1, kubectl v1.34.1 chỉ client, openssl 4.1.0, ngày 10/12/2026) — máy bạn sẽ khác phiên bản, ngày giờ, nhưng cùng dạng. Mục 8 chạy trên ba máy ảo của bạn (cp1, w1, w2 — xem <a href="/courses/kubernetes-admin-cka/learn?lessonSlug=cka-0-1-lab">bài 0.1</a>) với cụm đã dựng ở bài 2.6 và đã có timer sao lưu của bài 4.2.</p>
 <p><strong>Ba loại nội dung trong bài này — đừng nhầm:</strong> (1) <em>chạy thật ở máy soạn</em>: kubectl client sinh manifest, openssl dựng chứng chỉ và đọc hạn, js-yaml đọc lại tệp — có khối "output"; (2) <em>mô phỏng</em>: 01, 02, 05, 06 chạy bằng Node, dòng đầu luôn ghi rõ nó là mô phỏng/kiểm tĩnh — chúng KHÔNG phải etcd, kubeadm hay kubectl; (3) <em>lệnh cho bạn gõ trên ba máy ảo</em> ở mục 8 — máy soạn không có cụm nên không có output, chỉ có mô tả điều bạn cần thấy và tiêu chí Đạt.</p>
 <h3>✅ Yêu cầu bắt buộc</h3>
 <ol><li>Lưu <code>01-kiem-ho-so.mjs</code> và thư mục <code>tot/</code>, <code>hong/</code>. Viết vào README (3–4 dòng): mỗi phép kiểm R01–R14 bảo vệ điều gì, thuộc bài nào của chương 4, và nó là luật của tài liệu etcd/Kubernetes hay quy ước của đội.</li>
@@ -5298,7 +5336,7 @@ sudo ./sao-luu-pki.sh                              # script của bài 4.5</code
 <h3>15. Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>Câu 1 (intern/fresher):</strong> "Cụm Kubernetes cần sao lưu những gì?" <em>Trả lời mẫu:</em> dữ liệu của cụm nằm ở etcd — sao lưu bằng <code>etcdctl snapshot save</code> với ba cờ chứng chỉ; ngoài ra phải cất riêng pki và các tệp phụ (cấu hình mã hoá, audit policy) vì snapshot không chứa chúng, cộng cấu hình kubeadm và manifest ứng dụng trong Git. <em>Đào sâu:</em> "Vì sao snapshot chưa đủ?" — mất CA thì dựng lại etcd được nhưng worker không còn tin chứng chỉ; mất cấu hình mã hoá thì Secret mã hoá không đọc được. <em>Lỗi hay gặp:</em> chỉ nói "backup etcd", hoặc copy thư mục <code>/var/lib/etcd</code> khi etcd đang chạy thay vì dùng snapshot.</p>
 <p><strong>Câu 2 (fresher):</strong> "Làm sao biết bản sao lưu dùng được?" <em>Trả lời mẫu:</em> khôi phục thử, và có phép thử quan sát được — tạo một đối tượng trước snapshot, một đối tượng sau, rồi sau khôi phục kiểm cái trước còn, cái sau mất. <em>Đào sâu:</em> "Vì sao cần cả đối tượng sau snapshot?" — vì nó chứng minh cụm quay về đúng thời điểm chụp, chứ không phải đang đọc dữ liệu cũ. <em>Lỗi hay gặp:</em> nghĩ <code>snapshot status</code> in ra bảng là đủ.</p>
-<p><strong>Câu 3 (1–2 năm):</strong> "Cụm 3 control plane mất 2 node thì làm gì?" <em>Trả lời mẫu:</em> mất quorum nên không ghi được; khôi phục từ CÙNG một snapshot trên mọi thành viên, mỗi thành viên có <code>--name</code> và peer URL riêng, dùng chung token mới, sau khi dừng apiserver. Còn mất 1 trên 3 thì KHÔNG restore: gỡ thành viên hỏng và thêm thành viên mới. Thứ tự khi restore: (1) chặn lưu lượng ghi vào cụm cũ — dừng apiserver ở mọi control plane; (2) dừng HẲN etcd của mọi thành viên cũ, kể cả thành viên còn sống, trước khi dựng cụm mới; (3) restore cùng snapshot trên từng node vào thư mục mới; (4) khởi động đồng loạt; (5) trả apiserver. Việc này chỉ làm khi MẤT quorum; nếu còn một thành viên khoẻ thì ưu tiên <code>member remove</code>/<code>member add</code>. <em>Đào sâu:</em> "Vì sao còn quorum thì không restore?" — restore đưa cụm về quá khứ và vứt thay đổi mới một cách vô ích. <em>Lỗi hay gặp:</em> khôi phục một node rồi mong các node kia tự đồng bộ.</p>
+<p><strong>Câu 3 (1–2 năm):</strong> "Cụm 3 control plane mất 2 node thì làm gì?" <em>Trả lời mẫu:</em> mất quorum nên không ghi được; khôi phục từ CÙNG một snapshot trên mọi thành viên, mỗi thành viên có <code>--name</code> và peer URL riêng, dùng chung token mới, sau khi dừng apiserver. Còn mất 1 trên 3 thì KHÔNG restore: gỡ thành viên hỏng và thêm thành viên mới. Thứ tự khi restore: (1) chặn lưu lượng ghi vào cụm cũ — dừng apiserver ở mọi control plane; (2) dừng HẲN etcd của mọi thành viên cũ, kể cả thành viên còn sống, trước khi dựng cụm mới; (3) restore cùng snapshot trên từng node vào thư mục mới; (4) khởi động đồng loạt; (5) trả apiserver. Việc này chỉ làm khi MẤT quorum; khi vẫn CÒN quorum (mất 1 trên 3) thì dùng <code>member remove</code>/<code>member add</code> — nếu chỉ còn 1 trên 3 thì hai lệnh đó không commit được. <em>Đào sâu:</em> "Vì sao còn quorum thì không restore?" — restore đưa cụm về quá khứ và vứt thay đổi mới một cách vô ích. <em>Lỗi hay gặp:</em> khôi phục một node rồi mong các node kia tự đồng bộ.</p>
 <p><strong>Câu 4 (3+ năm):</strong> "Thiết kế chiến lược sao lưu–khôi phục cho cụm tự host của một ngân hàng." <em>Trả lời mẫu:</em> bắt đầu từ RPO/RTO do nghiệp vụ đặt; từ đó suy ra tần suất snapshot, nơi cất ngoài cụm, mã hoá và quyền; hồ sơ trong Git; diễn tập định kỳ có đo RTO; cảnh báo khi thiếu bản mới; GitOps để áp lại những gì tạo sau snapshot. <em>Đào sâu:</em> "Đối tượng tạo sau snapshot xử lý sao? Dữ liệu trong PersistentVolume thì sao?" — etcd chỉ giữ bản ghi trỏ tới ổ, nội dung ổ cần cơ chế sao lưu riêng. <em>Lỗi hay gặp:</em> bỏ qua dữ liệu ngoài etcd, quên khoá giải mã, không có số RTO đo thật.</p>
 
 <h3>16. 🚀 Thử thách thêm</h3>
@@ -5713,7 +5751,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
             "options": [
               "Renew the etcd server certificate with kubeadm certs renew etcd-server, because the server certificate must have expired|||Gia hạn chứng chỉ server của etcd bằng kubeadm certs renew etcd-server, vì chứng chỉ server chắc đã hết hạn",
               "Replace --cert and --key with the client certificate inside admin.conf, because only the cluster CA can sign a client that etcd accepts|||Thay --cert và --key bằng chứng chỉ client trong admin.conf, vì chỉ CA cụm mới ký được một client mà etcd chấp nhận",
-              "Read --trusted-ca-file in /etc/kubernetes/manifests/etcd.yaml and give that file (the etcd CA, /etc/kubernetes/pki/etcd/ca.crt) to --cacert|||Đọc --trusted-ca-file trong /etc/kubernetes/manifests/etcd.yaml rồi đưa chính tệp đó (CA của etcd, /etc/kubernetes/pki/etcd/ca.crt) vào --cacert",
+              "Give --cacert the etcd CA, the path named by --trusted-ca-file in /etc/kubernetes/manifests/etcd.yaml|||Đưa CA của etcd vào --cacert, đường dẫn ghi ở --trusted-ca-file trong /etc/kubernetes/manifests/etcd.yaml",
               "Edit etcd.yaml so that --trusted-ca-file points at the cluster CA, so one CA file works for every tool on the node|||Sửa etcd.yaml cho --trusted-ca-file trỏ vào CA cụm, để một tệp CA dùng được cho mọi công cụ trên node"
             ],
             "correctIndex": 2,
@@ -5723,7 +5761,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
           {
             "question": "Your etcd has three members. At night you run endpoint health with --endpoints=https://127.0.0.1:2379 and it prints healthy, so you report that etcd is fine. A colleague says writes feel slow. What should you have run?|||etcd của bạn có ba thành viên. Ban đêm bạn chạy endpoint health với --endpoints=https://127.0.0.1:2379, nó in healthy nên bạn báo etcd ổn. Đồng nghiệp nói ghi dữ liệu thấy chậm. Lẽ ra bạn phải chạy gì?",
             "options": [
-              "endpoint health --cluster and endpoint status --cluster -w table, then compare the number of rows with member list and read IS LEADER, RAFT TERM and the log indexes|||endpoint health --cluster và endpoint status --cluster -w table, rồi đối chiếu số dòng với member list và đọc cột IS LEADER, RAFT TERM và các chỉ số log",
+              "The same two checks, health and status, with --cluster, then compare the rows with member list|||Cũng hai phép health và status nhưng thêm --cluster, rồi đối chiếu số dòng với member list",
               "member list alone: it shows every member, so a member that is down would be missing from the list|||chỉ member list: nó liệt kê mọi thành viên, nên một thành viên đang chết sẽ không có trong danh sách",
               "etcdctl put of a test key under /registry and then del, because a write that succeeds proves all three members are fine|||etcdctl put một khoá thử dưới /registry rồi del, vì một lần ghi thành công chứng tỏ cả ba thành viên đều ổn",
               "Nothing more: the endpoint is healthy, and the other two members would have raised an alarm if they were unwell|||Không cần gì thêm: điểm cuối này khoẻ, và hai thành viên kia sẽ phát alarm nếu chúng không ổn"
@@ -5738,7 +5776,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
               "Nothing serious: a snapshot holds the whole cluster, certificates and manifests included, so any copy of the file is enough to rebuild|||Không có gì nghiêm trọng: snapshot chứa cả cụm, kể cả chứng chỉ và manifest, nên chỉ cần còn một bản của tệp là dựng lại được",
               "It needs one more check: run etcdutl snapshot status after each save, because a good status proves the file can be restored|||Chỉ thiếu một bước kiểm: chạy etcdutl snapshot status sau mỗi lần chụp, vì status tốt chứng tỏ tệp khôi phục được",
               "It should snapshot every member each time, because one member's snapshot may miss data that the others hold|||Phải chụp từ mọi thành viên mỗi lần, vì snapshot của một thành viên có thể thiếu dữ liệu mà các thành viên khác đang giữ",
-              "The copies die with the disk, and the file lacks /etc/kubernetes/pki and the Secret encryption key: keep an encrypted copy off the node and back those files up apart|||Các bản sao chết cùng đĩa, và tệp không có /etc/kubernetes/pki lẫn khoá mã hoá Secret: phải cất một bản đã mã hoá ra ngoài node và sao lưu riêng các tệp đó"
+              "The copies die with the disk, and they also lack the CA files and the Secret encryption key|||Các bản sao chết cùng với đĩa, và chúng còn thiếu các tệp CA lẫn khoá dùng để mã hoá Secret"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5748,7 +5786,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
             "question": "The data of a one-node cluster's etcd is damaged and must come back from a snapshot. Which plan follows the Kubernetes documentation and lesson 4.3?|||Dữ liệu etcd của một cụm một node bị hỏng và phải khôi phục từ snapshot. Kế hoạch nào đúng theo tài liệu Kubernetes và bài 4.3?",
             "options": [
               "kubectl delete pod kube-apiserver-cp1 in kube-system, run etcdutl snapshot restore into /var/lib/etcd, then wait for the pods to return|||kubectl delete pod kube-apiserver-cp1 trong kube-system, chạy etcdutl snapshot restore vào /var/lib/etcd, rồi đợi các pod trở lại",
-              "Move kube-apiserver.yaml and etcd.yaml out of the manifests folder and wait until crictl shows no such containers; run etcdutl snapshot restore into a new --data-dir; point the hostPath of the etcd-data volume at it; put etcd.yaml back, then kube-apiserver.yaml; restart scheduler, controller-manager and kubelet|||Dời kube-apiserver.yaml và etcd.yaml ra khỏi thư mục manifests và đợi crictl không còn container tương ứng; chạy etcdutl snapshot restore vào --data-dir mới; trỏ hostPath của volume etcd-data vào đó; trả etcd.yaml về trước, rồi kube-apiserver.yaml; khởi động lại scheduler, controller-manager và kubelet",
+              "Stop the apiserver and etcd, restore with etcdutl into a new directory, point hostPath at it, start etcd and then the apiserver|||Dừng apiserver và etcd, khôi phục bằng etcdutl vào thư mục mới, trỏ hostPath vào đó, bật etcd rồi tới apiserver",
               "Restore into a new directory and change only the --data-dir flag of etcd to that path, leaving the volumes alone, since the flag decides where etcd reads|||Khôi phục vào một thư mục mới và chỉ đổi cờ --data-dir của etcd sang đường dẫn đó, giữ nguyên các volume, vì cờ quyết định nơi etcd đọc",
               "Run the restore while the apiserver keeps serving, so that the writes made during the restore are not lost|||Chạy khôi phục khi apiserver vẫn đang phục vụ, để những lần ghi trong lúc khôi phục không bị mất"
             ],
@@ -5762,7 +5800,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
               "Restore the snapshot only on the new cp3: it will catch up from the other two members, so the survivors keep their newer data|||Chỉ khôi phục snapshot trên cp3 mới: nó sẽ đồng bộ từ hai thành viên kia, nên các node còn sống giữ được dữ liệu mới hơn",
               "Restore on all three, but each node from the newest snapshot it holds on its own disk, so that no node loses recent data|||Khôi phục trên cả ba, nhưng mỗi node từ snapshot mới nhất nằm trên đĩa của chính nó, để không node nào mất dữ liệu gần đây",
               "Yes, restore on all three from the same snapshot: it is the only safe way to bring a dead member back into the cluster|||Đồng ý, khôi phục trên cả ba từ cùng một snapshot: đó là cách an toàn duy nhất để đưa một thành viên đã chết trở lại cụm",
-              "No: two of three is still a quorum, so restoring would throw away every change since the snapshot; remove the dead member and add a new one instead|||Không: hai trên ba vẫn là đa số, khôi phục sẽ vứt mọi thay đổi từ lúc chụp tới giờ; hãy gỡ thành viên đã chết và thêm một thành viên mới"
+              "No: two of three is still a quorum; remove the dead member and add a new one instead of restoring|||Không: hai trên ba vẫn là đa số; gỡ thành viên chết và thêm thành viên mới thay vì khôi phục"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5772,7 +5810,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
             "question": "Monitoring shows etcd alarm NOSPACE. kubectl get works, but kubectl apply fails with etcdserver: mvcc: database space exceeded. Which order of actions is right?|||Giám sát báo alarm NOSPACE của etcd. kubectl get vẫn chạy, nhưng kubectl apply lỗi etcdserver: mvcc: database space exceeded. Thứ tự hành động nào đúng?",
             "options": [
               "alarm disarm first to unlock writes, then compact the history, then defragment if the alarm comes back|||alarm disarm trước để mở lại việc ghi, rồi compact lịch sử, rồi defrag nếu alarm quay lại",
-              "compact to the current revision, defragment the members one at a time, then alarm disarm; and look for the writer that filled the file|||compact tới revision hiện tại, defrag từng thành viên một, rồi alarm disarm; và tìm cái đang ghi làm đầy file",
+              "Compact, defragment the members one at a time, then alarm disarm; and find what keeps writing|||Compact, defrag từng thành viên một, rồi alarm disarm; và tìm thứ đang ghi liên tục",
               "compact, then alarm disarm: compaction shrinks the file, so a defragment is not needed|||compact, rồi alarm disarm: compaction làm file nhỏ lại nên không cần defrag",
               "Raise --quota-backend-bytes to 16 GiB and restart etcd, so the file fits under the new limit|||Nâng --quota-backend-bytes lên 16 GiB rồi khởi động lại etcd, để file nằm gọn dưới hạn mức mới"
             ],
@@ -5783,7 +5821,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
           {
             "question": "A cluster has one control plane, cp1, and two workers. cp1's disk dies and kubectl does not answer. An encrypted snapshot is kept on another machine, and the CA files were backed up apart. What do you do, in what order?|||Một cụm có một control plane, cp1, và hai worker. Đĩa cp1 hỏng và kubectl không trả lời. Một snapshot đã mã hoá nằm trên máy khác, còn các tệp CA được sao lưu riêng. Bạn làm gì, theo thứ tự nào?",
             "options": [
-              "Confirm the worker pods still serve and freeze changes; rebuild cp1 and restore etcd from the off-node snapshot; check the apiserver at /readyz; then scheduler, controller-manager and workers; then CNI on cp1, add-ons and workloads against Git|||Xác nhận pod trên worker còn phục vụ và đóng băng thay đổi; dựng lại cp1 và khôi phục etcd từ snapshot ngoài node; kiểm apiserver ở /readyz; rồi scheduler, controller-manager và worker; rồi CNI trên cp1, add-on và workload đối chiếu với Git",
+              "Freeze changes, rebuild cp1 and restore etcd, then the apiserver, then the controllers, nodes, CNI and workloads|||Đóng băng thay đổi, dựng lại cp1 và khôi phục etcd, rồi apiserver, rồi controller, node, CNI và workload",
               "Restart the scheduler and controller-manager on the new cp1 first, since they show the most errors, then fix the apiserver and etcd behind them|||Khởi động lại scheduler và controller-manager trên cp1 mới trước, vì chúng báo nhiều lỗi nhất, rồi mới sửa apiserver và etcd phía sau",
               "Start the apiserver first because it is the front desk, then restore etcd underneath it so that kubectl works as early as possible|||Bật apiserver trước vì nó là quầy lễ tân, rồi khôi phục etcd bên dưới nó để kubectl dùng được sớm nhất có thể",
               "Reboot both workers so that they rejoin cleanly, then rebuild cp1 once the workers show NotReady and their pods have gone|||Khởi động lại cả hai worker để chúng nhập lại cho sạch, rồi dựng cp1 khi worker đã NotReady và pod của chúng đã biến mất"
@@ -5797,7 +5835,7 @@ A disarm,compact       : alarm disarm -&gt; compact (đang dùng 152, file 1000)
             "options": [
               "Yes: kubelets need the apiserver for their heartbeats, so every pod on the workers stopped the moment cp1 died|||Có: kubelet cần apiserver cho nhịp tim của chúng, nên mọi pod trên worker dừng ngay lúc cp1 chết",
               "No change of any kind: the control plane is used only when someone deploys, so nothing needed it during the outage|||Không có thay đổi nào: control plane chỉ dùng khi có người deploy, nên trong lúc hỏng không có gì cần tới nó",
-              "Pods already running kept running, but the cluster was frozen: no new pods, rollouts or scaling, a lost pod was not replaced, and no node was marked NotReady|||Pod đang chạy vẫn chạy, nhưng cụm bị đóng băng: không pod mới, không rolling update hay co giãn, pod bị mất không được thay, và không node nào bị đánh dấu NotReady",
+              "Running pods kept serving, but nothing could be created, scaled or replaced until cp1 came back|||Pod đang chạy vẫn phục vụ, nhưng không gì được tạo, co giãn hay thay thế cho tới khi cp1 trở lại",
               "Pods kept running and healed themselves: each kubelet kept the pod list and recreated any lost pod without the apiserver|||Pod vẫn chạy và tự lành: mỗi kubelet giữ danh sách pod và tạo lại bất kỳ pod nào bị mất mà không cần apiserver"
             ],
             "correctIndex": 2,

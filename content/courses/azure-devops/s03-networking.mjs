@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 3 · Lesson 3.1 · Networking</span>
 <h2>VNets, subnets and NSGs: Azure lets machines in a VNet talk to each other by default — you have to lock it down yourself</h2>
 <p class="lead">On AWS you drew a VPC, split it into subnets and wrote security groups. This lesson sets the Azure side next to it: the VNet (Virtual Network) address space, the NSG (Network Security Group) attached to a subnet or to a NIC (virtual network card), the six default rules, and peering (joining two VNets). By the end you can read an NSG, predict where a packet is allowed or dropped, and avoid the biggest trap for people coming from AWS: in Azure, machines in the same VNet are <em>allowed</em> to talk to each other from the start.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-3-1-vnet/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-3-1-vnet/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of an internship: "why can everyone in the network reach this DB?" (hypothetical)</h3>
 <p>Your lead gives you a small task: "The project VNet has three subnets: web, app, data. Find out why a machine in the web subnet can reach port 5432 on the DB, when I only want app to reach it." You open the data subnet's NSG: exactly one rule, "allow app to port 5432". You think "so web must be blocked". But web still gets in. This lesson explains why, and you will reproduce it with a program on your own machine.</p>
@@ -472,6 +473,7 @@ echo "Đã gửi lệnh xoá. Kiểm sau vài phút: az group exists --name rg-l
 <span class="eyebrow">Chương 3 · Bài 3.1 · Mạng</span>
 <h2>VNet, subnet và NSG: mạng Azure mặc định cho các máy trong VNet nói chuyện với nhau — bạn phải tự khoá</h2>
 <p class="lead">Ở AWS bạn đã vẽ VPC, chia subnet, dựng security group. Bài này đặt cạnh nhau phần Azure: không gian địa chỉ của VNet (Virtual Network — mạng ảo), NSG (Network Security Group — nhóm bảo mật mạng) gắn vào subnet hoặc vào NIC (card mạng ảo), sáu quy tắc mặc định, và peering (nối hai VNet). Học xong bạn đọc được một NSG, đoán đúng gói tin được hay bị chặn ở đâu, và biết cái bẫy lớn nhất với người từ AWS sang: trong Azure, các máy cùng VNet <em>được phép</em> nói chuyện với nhau từ đầu.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-3-1-vnet/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-3-1-vnet/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: "sao con DB này ai trong mạng cũng gọi được?" (tình huống giả định)</h3>
 <p>Anh lead giao bạn một việc nhỏ: "VNet của dự án có ba subnet web, app, data. Em xem giúp vì sao máy ở subnet web nối thẳng được cổng 5432 của DB, trong khi anh chỉ muốn app nối được." Bạn mở NSG của subnet data: có đúng một quy tắc "cho app vào cổng 5432". Bạn nghĩ "vậy web phải bị chặn chứ". Nhưng web vẫn vào được. Bài này giải thích vì sao, và bạn sẽ tự tái hiện nó bằng một chương trình chạy trên máy mình.</p>
@@ -935,6 +937,7 @@ echo "Đã gửi lệnh xoá. Kiểm sau vài phút: az group exists --name rg-l
 <span class="eyebrow">Chapter 3 · Lesson 3.2 · Networking</span>
 <h2>Private endpoints and service endpoints: pull the database into your private network — and remember that private DNS is the other half of the job</h2>
 <p class="lead">In lesson 3.1 you locked down the network between machines. But a managed database (PostgreSQL, Storage, Key Vault…) is a PaaS service (Platform as a Service — run for you by the provider), and by default it has a public name and a public address on the Internet. This lesson teaches two ways to pull it into your private network: a <strong>service endpoint</strong> (a shortcut that carries a "VNet badge") and a <strong>private endpoint</strong> (a network card of the service placed right inside your subnet), plus the part newcomers forget: <strong>private DNS</strong>. By the end you can read the three layers "name – path – door", build a PostgreSQL server reachable only through a private IP, and explain why "I created the private endpoint but the app still gets the public IP".</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-3-2-private/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-3-2-private/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of an internship: "this PostgreSQL has a public name — anyone on the Internet can knock" (hypothetical)</h3>
 <p>Your lead messages you: "The security scan says the client's project database has a public address and anyone can try passwords. Find a way to move it into the private network, but don't take the app down." You open the portal, create a private endpoint, see a green <em>Approved</em> status and report "done". That afternoon an app in another VNet (not linked to the private DNS zone) still reaches the DB through the <em>public</em> address, because the server still has a firewall rule left open from when the project was set up — for example a wide IP range, or the 0.0.0.0 value the portal calls "Allow Azure services" (lets every service running in Azure in). An app in a third VNet (linked to the private DNS zone but with no path to the VNet holding the private endpoint) times out. No error appears anywhere in the portal. Without that open rule, the app in the first VNet would get "rejected by the firewall" instead of connecting — exactly the result you will see in the lab below. This lesson explains why: creating the private endpoint is only one third of the job.</p>
@@ -1132,7 +1135,7 @@ $ az postgres flexible-server update --help
 <tr><td>Key Vault (<code>vault</code>)</td><td><code>privatelink.vaultcore.azure.net</code></td></tr>
 </tbody></table>
 <p>Sovereign clouds (government, China) use other suffixes; the full table is on the official page. Two warnings on that page are worth copying: <strong>do not override</strong> a zone that is actively used to resolve public endpoints; and <strong>do not put records for two different services in one zone</strong> — a zone linked to one service's private endpoint, if also associated with a private endpoint of a different service type, loses the first A record and causes resolution problems. One zone per service type.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — the private zone is linked, but the other resource has no private endpoint. Then what?</strong> The DNS page has a warning few people read: when a VNet is linked to a zone such as <code>privatelink.blob.core.windows.net</code> and the zone has no record for a resource (because that resource has no private endpoint yet), the private zone answers <strong>NXDOMAIN</strong> (name does not exist) — the app reports "host not found" even though that account is alive. The page names two fixes: enable "fallback to Internet" on the link — in the CLI that is <code>--resolution-policy NxDomainRedirect</code>, which makes Azure DNS fall back to public resolution when the private zone answers NXDOMAIN — or add an A record with the public IP by hand, which the page discourages because the IP can change and the record will not follow.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — the private zone is linked, but the other resource has its private endpoint in another network. Then what?</strong> The DNS page has a warning few people read: when a VNet is linked to a zone such as <code>privatelink.blob.core.windows.net</code> and the zone has no record for a resource that <em>already has a private endpoint somewhere else</em> (for example another team's storage account: their first private endpoint makes public DNS redirect the name to <code>privatelink</code>, while the A record lives in their zone), the private zone answers <strong>NXDOMAIN</strong> (name does not exist) — the app reports "host not found" even though that account is alive. The page names two fixes: enable "fallback to Internet" on the link — in the CLI that is <code>--resolution-policy NxDomainRedirect</code>, which makes Azure DNS fall back to public resolution when the private zone answers NXDOMAIN — or add an A record with the public IP by hand, which the page discourages because the IP can change and the record will not follow. A resource with no private endpoint at all is not affected: its name never goes through <code>privatelink</code>, so it still resolves to the public IP as usual.</p></div>
 
 <h3>Run it step by step 2 — simulate private DNS with a short program</h3>
 <p>The authoring machine has no Azure account, so this part is a <strong>Node simulation</strong>, not real Azure. The program below rebuilds four rules from the DNS page: a public CNAME to the privatelink name; the private zone answers only for linked VNets; a private zone with no record answers NXDOMAIN unless the link has <code>NxDomainRedirect</code>; and the hosts file beats everything. It <em>ignores</em>: TTL and caching, custom DNS, Private Resolver, NSG/UDR, region limits. The addresses 203.0.113.x and 198.51.100.x/192.0.2.x are ranges reserved for examples (RFC 5737), not real IPs. You can save the whole file as <code>02-mo-phong.mjs</code> and run it with Node 22+ on Mac, Windows or Linux.</p>
@@ -1146,7 +1149,8 @@ const congKhai = {
   [PG]: { cname: PG_PL }, [PG_PL]: { a: '203.0.113.25' },
   [BLOB]: { cname: BLOB_PL }, [BLOB_PL]: { a: '203.0.113.80' },
 };
-// Hai vùng DNS riêng; chỉ vnet-labflow được liên kết. Blob KHÔNG có private endpoint nên không có bản ghi.
+// Hai vùng DNS riêng; chỉ vnet-labflow được liên kết. Blob này là của đội khác: private endpoint nằm ở mạng của họ
+// (nên DNS công khai có CNAME sang privatelink), còn vùng của ta KHÔNG có bản ghi.
 const vung = (them = [], chinhSach = 'Default') =&gt; [
   { ten: 'privatelink.postgres.database.azure.com', banGhi: { [PG_PL]: '10.20.4.4' }, lienKet: ['vnet-labflow', ...them], chinhSach },
   { ten: 'privatelink.blob.core.windows.net', banGhi: {}, lienKet: ['vnet-labflow', ...them], chinhSach },
@@ -1249,7 +1253,7 @@ if (process.argv[2] === 'dns') {
     chính sách NxDomainRedirect: hỏi lại DNS công khai
     DNS công khai: labflowanh.privatelink.blob.core.windows.net A 203.0.113.80
     =&gt; địa chỉ: 203.0.113.80</div>
-<p>Read each block: (1) <code>vm-app</code> is in a linked VNet ⇒ the CNAME, then the private zone returns <code>10.20.4.4</code>. (2) <code>vm-spoke</code> sits in a peered VNet that is <em>not linked</em> ⇒ the private zone is never asked, and the answer is the public IP. This is exactly the bug in the opening scenario. (3) A laptop at home always gets the public IP, because private DNS does not reach outside the VNet. (4) Editing the <code>hosts</code> file gives a private IP at once, but that is only a test-time patch — in the next run you will see it still has no path. (5) and (6) illustrate the NXDOMAIN warning: the same linked zone, a Storage account with no private endpoint; the default policy answers "does not exist", while <code>NxDomainRedirect</code> falls back to public resolution.</p>
+<p>Read each block: (1) <code>vm-app</code> is in a linked VNet ⇒ the CNAME, then the private zone returns <code>10.20.4.4</code>. (2) <code>vm-spoke</code> sits in a peered VNet that is <em>not linked</em> ⇒ the private zone is never asked, and the answer is the public IP. This is exactly the bug in the opening scenario. (3) A laptop at home always gets the public IP, because private DNS does not reach outside the VNet. (4) Editing the <code>hosts</code> file gives a private IP at once, but that is only a test-time patch — in the next run you will see it still has no path. (5) and (6) illustrate the NXDOMAIN warning: the same linked zone, a Storage account whose private endpoint is in another network, so our zone has no record; the default policy answers "does not exist", while <code>NxDomainRedirect</code> falls back to public resolution.</p>
 
 <h3>Run it step by step 3 — the name is right; are the path and the door?</h3>
 <p>The same program in <code>duong</code> mode adds the other two layers: the path (same VNet or peering) and the door (status Approved, empty service firewall). The last part simulates a service endpoint: the service recognises the source by subnet (a VNet rule), not by DNS name. Also a simulation; rules follow the private-endpoint-overview and service-endpoints-overview pages.</p>
@@ -1326,6 +1330,10 @@ read -r -s -p "Mật khẩu quản trị PostgreSQL mới (không được lưu 
 az group create --name "$rg" --location "$loc" --tags "&#36;{tags[@]}"
 az network vnet create --resource-group "$rg" --name "$vnet" --location "$loc" &#92;
   --address-prefixes 10.20.0.0/16 --subnet-name snet-app --subnet-prefixes 10.20.2.0/24
+# run-command (bước 3, 5) cần máy đi ra được cổng 443 mới trả kết quả về; bản az mới có thể tạo subnet
+# "private" (không có đường ra) theo mặc định, nên bật rõ đường ra ngầm. CHỈ dùng cho lab.
+az network vnet subnet update --resource-group "$rg" --vnet-name "$vnet" --name snet-app &#92;
+  --default-outbound true --output none
 az network vnet subnet create --resource-group "$rg" --vnet-name "$vnet" &#92;
   --name snet-pe --address-prefixes 10.20.4.0/24
 
@@ -1472,7 +1480,7 @@ mã thoát: 0</div>
 <p><strong>1 (intern/fresher). What is a private endpoint?</strong> Model answer: a virtual network card placed in my subnet, carrying a private IP, connecting to exactly one PaaS resource through Private Link — the app uses a private IP and does not cross the Internet. Follow-up: "Is creating it enough to stop the DB being exposed to the Internet?" — No: the documentation says a private endpoint does not necessarily restrict public access; you must close (disable or not open) the service's public path. Common mistake: thinking that creating the private endpoint is the end of the job.</p>
 <p><strong>2 (intern/fresher). How is a service endpoint different from a private endpoint?</strong> Model answer: a service endpoint is enabled on a subnet; the service keeps its public IP and name but recognises your VNet through a VNet rule, DNS does not change, and it is not usable from on-premises; a private endpoint gives the service a private IP in your VNet and needs private DNS; Microsoft recommends Private Link. Follow-up: "After enabling a service endpoint, what happens to old firewall rules written against the public IP?" — They stop working because the source IP becomes the private IP, and open connections are closed during the switch. Common mistake: saying a service endpoint "gives the service a private IP".</p>
 <p><strong>3 (1–2 years). The app inside the VNet still resolves the DB name to a public IP even though a private endpoint exists. What do you check?</strong> Model answer: whether the app's VNet is linked to the correctly named private DNS zone (e.g. <code>privatelink.postgres.database.azure.com</code>); whether the zone has the A record for the private endpoint (the zone group); whether the VM uses custom DNS that does not forward queries to Azure's DNS; DNS caches. Follow-up: "The VNets are peered — why doesn't it resolve on its own?" — peering gives the path, the link gives the name; they are independent. Common mistake: opening the public firewall as a quick fix.</p>
-<p><strong>4 (3+ years). Design DNS for a hub-and-spoke network with many private endpoints and an on-premises network.</strong> (Terms: see the table at the top of "How companies do it".) Model answer: the privatelink zones hosted centrally in the hub, one zone per service type using the conventional names; the VNets use the DNS Private Resolver in the hub, which forwards up to Azure's DNS (168.63.129.16); on-premises has a conditional forwarder for each public zone pointing back to the resolver. Follow-up 1: "Why not put several services in one zone?" — the documentation warns that the first A record gets deleted and resolution breaks. Follow-up 2: "A zone is linked but the resource has no private endpoint — what happens?" — NXDOMAIN, fixed with <code>NxDomainRedirect</code> on the link. Common mistake: forgetting the on-premises network, or treating "a public DNS lookup works" as "it leaked".</p>
+<p><strong>4 (3+ years). Design DNS for a hub-and-spoke network with many private endpoints and an on-premises network.</strong> (Terms: see the table at the top of "How companies do it".) Model answer: the privatelink zones hosted centrally in the hub, one zone per service type using the conventional names; the VNets use the DNS Private Resolver in the hub, which forwards up to Azure's DNS (168.63.129.16); on-premises has a conditional forwarder for each public zone pointing back to the resolver. Follow-up 1: "Why not put several services in one zone?" — the documentation warns that the first A record gets deleted and resolution breaks. Follow-up 2: "A zone is linked but the resource only has a private endpoint in another network (our zone lacks the record) — what happens?" — NXDOMAIN, fixed with <code>NxDomainRedirect</code> on the link. Common mistake: forgetting the on-premises network, or treating "a public DNS lookup works" as "it leaked".</p>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
@@ -1540,6 +1548,7 @@ mã thoát: 0</div>
 <span class="eyebrow">Chương 3 · Bài 3.2 · Mạng</span>
 <h2>Private endpoint và service endpoint: kéo CSDL vào mạng riêng — và nhớ rằng DNS riêng mới là nửa còn lại của việc đó</h2>
 <p class="lead">Ở bài 3.1 bạn đã khoá mạng giữa các máy. Nhưng CSDL managed (PostgreSQL, Storage, Key Vault…) là dịch vụ PaaS (Platform as a Service — nền tảng do nhà cung cấp quản lý sẵn), và mặc định chúng có một cái tên và một địa chỉ công khai trên Internet. Bài này dạy hai cách kéo chúng vào mạng riêng của bạn: <strong>service endpoint</strong> (đường tắt có "thẻ VNet") và <strong>private endpoint</strong> (một card mạng của dịch vụ đặt ngay trong subnet của bạn), cùng phần mà người mới hay quên: <strong>DNS riêng</strong>. Học xong bạn đọc được ba lớp "tên – đường – cửa", dựng được PostgreSQL chỉ vào được qua IP riêng, và giải thích được vì sao "tạo private endpoint rồi mà app vẫn ra IP công khai".</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-3-2-private/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-3-2-private/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: "con PostgreSQL này có tên công khai — ai trên Internet cũng gõ cửa được" (tình huống giả định)</h3>
 <p>Anh lead nhắn: "Em ơi, bản quét bảo mật báo CSDL của dự án khách có địa chỉ công khai, ai cũng thử mật khẩu được. Em tìm cách đưa nó vào mạng riêng, nhưng đừng làm sập app nhé." Bạn mở portal, tạo xong một private endpoint, thấy trạng thái <em>Approved</em> màu xanh, báo "xong". Chiều đó app ở một VNet khác (chưa liên kết vùng DNS riêng) vẫn nối được DB bằng địa chỉ <em>công khai</em>, vì server còn một quy tắc tường lửa mở từ hồi dựng dự án — ví dụ cho cả một dải IP rộng, hoặc giá trị 0.0.0.0 mà portal gọi là "Allow Azure services" (cho mọi dịch vụ chạy trong Azure đi vào). App ở VNet thứ ba (đã liên kết vùng DNS riêng nhưng chưa có đường tới VNet chứa private endpoint) thì báo hết thời gian chờ. Không có lỗi nào trong portal. Nếu quy tắc mở kia không còn, app ở VNet thứ nhất sẽ nhận "bị tường lửa từ chối" thay vì nối được — đúng kết quả bạn sẽ thấy trong lab bên dưới. Bài này giải thích vì sao: tạo private endpoint chỉ là một phần ba việc.</p>
@@ -1737,7 +1746,7 @@ $ az postgres flexible-server update --help
 <tr><td>Key Vault (<code>vault</code>)</td><td><code>privatelink.vaultcore.azure.net</code></td></tr>
 </tbody></table>
 <p>Các cloud riêng (chính phủ, Trung Quốc) dùng đuôi khác; bảng đầy đủ nằm ở trang chính thức. Hai lời cảnh báo trên trang đáng chép: <strong>không ghi đè</strong> một vùng đang được dùng để phân giải endpoint công khai; và <strong>không gắn bản ghi của hai dịch vụ khác nhau vào cùng một vùng</strong> — vùng đã liên kết với private endpoint của một dịch vụ mà gắn thêm private endpoint của dịch vụ khác loại sẽ làm mất bản ghi A đầu tiên và gây lỗi phân giải. Mỗi loại dịch vụ một vùng.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — vùng riêng đã liên kết, nhưng tài nguyên kia không có private endpoint thì sao?</strong> Trang DNS có một lời cảnh báo ít người đọc: khi VNet đã liên kết với vùng như <code>privatelink.blob.core.windows.net</code> mà vùng không có bản ghi cho một tài nguyên (vì tài nguyên đó chưa có private endpoint), vùng riêng trả lời <strong>NXDOMAIN</strong> (tên không tồn tại) — app báo không tìm thấy máy chủ dù tài khoản đó vẫn sống. Trang nêu hai cách chữa: bật "fallback to Internet" trên link — trong CLI là <code>--resolution-policy NxDomainRedirect</code>, Azure DNS quay lại phân giải công khai khi vùng riêng trả NXDOMAIN — hoặc thêm tay bản ghi A mang IP công khai, cách này trang không khuyên vì IP đổi mà bản ghi không tự cập nhật.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — vùng riêng đã liên kết, nhưng tài nguyên kia có private endpoint ở mạng khác thì sao?</strong> Trang DNS có một lời cảnh báo ít người đọc: khi VNet đã liên kết với vùng như <code>privatelink.blob.core.windows.net</code> mà vùng không có bản ghi cho một tài nguyên <em>đã có private endpoint ở nơi khác</em> (ví dụ storage account của đội khác: private endpoint đầu tiên của họ làm DNS công khai chuyển tên sang <code>privatelink</code>, còn bản ghi A nằm trong vùng của họ), vùng riêng trả lời <strong>NXDOMAIN</strong> (tên không tồn tại) — app báo không tìm thấy máy chủ dù tài khoản đó vẫn sống. Trang nêu hai cách chữa: bật "fallback to Internet" trên link — trong CLI là <code>--resolution-policy NxDomainRedirect</code>, Azure DNS quay lại phân giải công khai khi vùng riêng trả NXDOMAIN — hoặc thêm tay bản ghi A mang IP công khai, cách này trang không khuyên vì IP đổi mà bản ghi không tự cập nhật. Tài nguyên chưa có private endpoint nào thì không dính bẫy này: tên của nó không đi qua <code>privatelink</code>, nên vẫn phân giải ra IP công khai như thường.</p></div>
 
 <h3>Chạy thử từng bước 2 — mô phỏng DNS riêng bằng một chương trình ngắn</h3>
 <p>Máy soạn bài không có tài khoản Azure, nên phần này là <strong>mô phỏng bằng Node</strong>, không phải Azure thật. Chương trình dưới đây dựng lại bốn quy tắc của trang DNS: CNAME công khai sang tên privatelink; vùng riêng chỉ trả lời cho VNet được liên kết; vùng riêng không có bản ghi thì trả NXDOMAIN, trừ khi link có <code>NxDomainRedirect</code>; tệp hosts thắng mọi thứ. Nó <em>bỏ qua</em>: TTL và cache, DNS tuỳ chỉnh, Private Resolver, NSG/UDR, giới hạn region. Địa chỉ 203.0.113.x và 198.51.100.x/192.0.2.x là dải dành cho ví dụ (RFC 5737), không phải IP thật. Bạn có thể lưu cả tệp này thành <code>02-mo-phong.mjs</code> và chạy bằng Node 22+ trên Mac, Windows hay Linux.</p>
@@ -1751,7 +1760,8 @@ const congKhai = {
   [PG]: { cname: PG_PL }, [PG_PL]: { a: '203.0.113.25' },
   [BLOB]: { cname: BLOB_PL }, [BLOB_PL]: { a: '203.0.113.80' },
 };
-// Hai vùng DNS riêng; chỉ vnet-labflow được liên kết. Blob KHÔNG có private endpoint nên không có bản ghi.
+// Hai vùng DNS riêng; chỉ vnet-labflow được liên kết. Blob này là của đội khác: private endpoint nằm ở mạng của họ
+// (nên DNS công khai có CNAME sang privatelink), còn vùng của ta KHÔNG có bản ghi.
 const vung = (them = [], chinhSach = 'Default') =&gt; [
   { ten: 'privatelink.postgres.database.azure.com', banGhi: { [PG_PL]: '10.20.4.4' }, lienKet: ['vnet-labflow', ...them], chinhSach },
   { ten: 'privatelink.blob.core.windows.net', banGhi: {}, lienKet: ['vnet-labflow', ...them], chinhSach },
@@ -1854,7 +1864,7 @@ if (process.argv[2] === 'dns') {
     chính sách NxDomainRedirect: hỏi lại DNS công khai
     DNS công khai: labflowanh.privatelink.blob.core.windows.net A 203.0.113.80
     =&gt; địa chỉ: 203.0.113.80</div>
-<p>Đọc từng khối: (1) <code>vm-app</code> nằm trong VNet đã liên kết ⇒ CNAME rồi vùng riêng trả <code>10.20.4.4</code>. (2) <code>vm-spoke</code> ở một VNet có peering nhưng <em>chưa liên kết</em> ⇒ vùng riêng không được hỏi, câu trả lời là IP công khai. Đây chính là lỗi trong tình huống đầu bài. (3) Laptop ở nhà luôn ra IP công khai, vì DNS riêng không với tới ngoài VNet. (4) Sửa tệp <code>hosts</code> cho ra IP riêng ngay, nhưng đó chỉ là chữa cháy cho thử nghiệm — ở khối tiếp theo bạn sẽ thấy nó vẫn không có đường tới. (5) và (6) minh hoạ cảnh báo NXDOMAIN: cùng một vùng đã liên kết, tài khoản Storage không có private endpoint; chính sách mặc định trả "không tồn tại", còn <code>NxDomainRedirect</code> cho quay về phân giải công khai.</p>
+<p>Đọc từng khối: (1) <code>vm-app</code> nằm trong VNet đã liên kết ⇒ CNAME rồi vùng riêng trả <code>10.20.4.4</code>. (2) <code>vm-spoke</code> ở một VNet có peering nhưng <em>chưa liên kết</em> ⇒ vùng riêng không được hỏi, câu trả lời là IP công khai. Đây chính là lỗi trong tình huống đầu bài. (3) Laptop ở nhà luôn ra IP công khai, vì DNS riêng không với tới ngoài VNet. (4) Sửa tệp <code>hosts</code> cho ra IP riêng ngay, nhưng đó chỉ là chữa cháy cho thử nghiệm — ở khối tiếp theo bạn sẽ thấy nó vẫn không có đường tới. (5) và (6) minh hoạ cảnh báo NXDOMAIN: cùng một vùng đã liên kết, tài khoản Storage có private endpoint ở mạng khác nên vùng của ta không có bản ghi; chính sách mặc định trả "không tồn tại", còn <code>NxDomainRedirect</code> cho quay về phân giải công khai.</p>
 
 <h3>Chạy thử từng bước 3 — tên đúng rồi, đường và cửa có đúng không?</h3>
 <p>Cùng chương trình, chế độ <code>duong</code> thêm hai lớp còn lại: đường (VNet cùng hoặc peering) và cửa (trạng thái Approved, tường lửa dịch vụ trống). Phần cuối mô phỏng service endpoint: dịch vụ nhận biết nguồn bằng subnet (luật VNet) chứ không bằng tên DNS. Cũng là mô phỏng, quy tắc theo trang private-endpoint-overview và service-endpoints-overview.</p>
@@ -1931,6 +1941,10 @@ read -r -s -p "Mật khẩu quản trị PostgreSQL mới (không được lưu 
 az group create --name "$rg" --location "$loc" --tags "&#36;{tags[@]}"
 az network vnet create --resource-group "$rg" --name "$vnet" --location "$loc" &#92;
   --address-prefixes 10.20.0.0/16 --subnet-name snet-app --subnet-prefixes 10.20.2.0/24
+# run-command (bước 3, 5) cần máy đi ra được cổng 443 mới trả kết quả về; bản az mới có thể tạo subnet
+# "private" (không có đường ra) theo mặc định, nên bật rõ đường ra ngầm. CHỈ dùng cho lab.
+az network vnet subnet update --resource-group "$rg" --vnet-name "$vnet" --name snet-app &#92;
+  --default-outbound true --output none
 az network vnet subnet create --resource-group "$rg" --vnet-name "$vnet" &#92;
   --name snet-pe --address-prefixes 10.20.4.0/24
 
@@ -2077,7 +2091,7 @@ mã thoát: 0</div>
 <p><strong>1 (intern/fresher). Private endpoint là gì?</strong> Mẫu: một card mạng ảo đặt trong subnet của mình, mang IP riêng, nối tới đúng một tài nguyên PaaS qua Private Link — app dùng IP riêng, không đi qua Internet. Đào sâu: "Tạo xong đã đủ để DB hết lộ ra Internet chưa?" — chưa: tài liệu nói private endpoint không nhất thiết hạn chế truy cập công khai; phải đóng (tắt/không mở) đường công khai của dịch vụ. Lỗi hay gặp: nghĩ tạo private endpoint là xong.</p>
 <p><strong>2 (intern/fresher). Service endpoint khác private endpoint thế nào?</strong> Mẫu: service endpoint bật ở subnet, dịch vụ vẫn có IP và tên công khai nhưng nhận ra VNet của bạn qua luật VNet, DNS không đổi, không dùng được từ on-premises; private endpoint cho dịch vụ một IP riêng trong VNet và cần DNS riêng; Microsoft khuyên dùng Private Link. Đào sâu: "Bật service endpoint xong thì tường lửa cũ ghi theo IP công khai ra sao?" — ngừng hoạt động vì IP nguồn đổi sang IP riêng, và kết nối đang mở bị đóng lúc chuyển. Lỗi hay gặp: nói service endpoint "cho dịch vụ IP riêng".</p>
 <p><strong>3 (1–2 năm). App trong VNet vẫn phân giải tên DB ra IP công khai dù đã có private endpoint. Em kiểm gì?</strong> Mẫu: VNet của app đã được liên kết với vùng DNS riêng đúng tên (ví dụ <code>privatelink.postgres.database.azure.com</code>) chưa; vùng đã có bản ghi A cho private endpoint chưa (zone group); VM có dùng DNS tuỳ chỉnh mà không chuyển truy vấn về DNS của Azure không; cache DNS. Đào sâu: "VNet đã peering rồi, sao không tự phân giải được?" — peering cho đường, liên kết cho tên; hai việc độc lập. Lỗi hay gặp: mở thêm tường lửa công khai để "chữa cháy".</p>
-<p><strong>4 (3+ năm). Thiết kế DNS cho hub-spoke có nhiều private endpoint và mạng on-premises.</strong> (Thuật ngữ: xem bảng đầu mục "Ở công ty làm thế nào".) Mẫu: các vùng privatelink đặt tập trung ở hub, mỗi loại dịch vụ một vùng theo tên quy ước; các VNet dùng DNS Private Resolver ở hub, resolver chuyển tiếp lên DNS của Azure (168.63.129.16); on-premises có conditional forwarder cho từng vùng công khai trỏ về resolver. Đào sâu 1: "Vì sao không gom nhiều dịch vụ vào một vùng?" — tài liệu cảnh báo bản ghi A đầu tiên bị xoá và gây lỗi phân giải. Đào sâu 2: "Vùng đã liên kết mà tài nguyên không có private endpoint thì sao?" — NXDOMAIN, chữa bằng <code>NxDomainRedirect</code> trên link. Lỗi hay gặp: quên mạng on-premises, hoặc coi DNS công khai tra được là "lộ".</p>
+<p><strong>4 (3+ năm). Thiết kế DNS cho hub-spoke có nhiều private endpoint và mạng on-premises.</strong> (Thuật ngữ: xem bảng đầu mục "Ở công ty làm thế nào".) Mẫu: các vùng privatelink đặt tập trung ở hub, mỗi loại dịch vụ một vùng theo tên quy ước; các VNet dùng DNS Private Resolver ở hub, resolver chuyển tiếp lên DNS của Azure (168.63.129.16); on-premises có conditional forwarder cho từng vùng công khai trỏ về resolver. Đào sâu 1: "Vì sao không gom nhiều dịch vụ vào một vùng?" — tài liệu cảnh báo bản ghi A đầu tiên bị xoá và gây lỗi phân giải. Đào sâu 2: "Vùng đã liên kết mà tài nguyên chỉ có private endpoint ở mạng khác (vùng của ta thiếu bản ghi) thì sao?" — NXDOMAIN, chữa bằng <code>NxDomainRedirect</code> trên link. Lỗi hay gặp: quên mạng on-premises, hoặc coi DNS công khai tra được là "lộ".</p>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
@@ -2442,7 +2456,7 @@ probe Http | còn trong nhóm: web-1 (khoẻ)
 <div class="pitfall co-tieu-de"><p><strong>Trap — the TCP probe is "green" but half the requests fail with 500.</strong> A Tcp probe only tries the TCP handshake, so it cannot know the application is broken inside. For web apps use an Http/Https probe pointing at a <code>/healthz</code> that really checks the important dependencies (for example the database) — but not so heavily that the probe itself brings the app down.</p></div>
 
 <h3>How does a machine behind a Standard Load Balancer reach the Internet?</h3>
-<p>The two machines in the lab below have <strong>no public IP of their own</strong>. Visitors come <em>in</em> through the LB's public IP; but when the machine itself wants to <em>call out</em> (<code>apt update</code>, download packages, call an external API, ship logs) that is a different matter, and beginners often trip on it. Azure used to quietly give a VM a "default outbound IP" so everything just worked. Microsoft is removing that implicit behaviour: with API versions released after 31 March 2026, subnets of <em>new</em> VNets are private by default (<code>defaultOutboundAccess = false</code>; the Azure portal already defaults to private), while existing VNets are not changed but Microsoft still advises not to rely on it (Default outbound access page, updated 10 September 2026). So a machine behind the LB that needs the Internet must have an <strong>explicit</strong> way out, one of three:</p>
+<p>The two machines in the lab below have <strong>no public IP of their own</strong>. Visitors come <em>in</em> through the LB's public IP; but when the machine itself wants to <em>call out</em> (<code>apt update</code>, download packages, call an external API, ship logs) that is a different matter, and beginners often trip on it. Azure used to quietly give a VM a "default outbound IP" so everything just worked. Microsoft is removing that implicit behaviour: with API versions released after 31 March 2026, subnets of <em>new</em> VNets are private by default (<code>defaultOutboundAccess = false</code>; the Azure portal already defaults to private), while existing VNets are not changed but Microsoft still advises not to rely on it (Default outbound access page, updated 10 September 2026). There is one more implicit path: a load-balancing rule on a public IP without <code>--disable-outbound-snat</code> (as in the lab below) also lets backend machines go out through the LB's IP; Microsoft rates it as not production-grade because its SNAT ports are few and fixed. So when a machine behind the LB needs the Internet, configure an <strong>explicit</strong> way out, one of three:</p>
 <ul>
 <li><strong>A NAT Gateway attached to the subnet</strong> — the tidiest and most predictable: every machine in the subnet goes out through the same fixed public IP(s), handy when a customer must put your IP on an allow list (whitelist).</li>
 <li><strong>An outbound rule on the Standard Load Balancer</strong> — uses the LB's own IP for the outbound direction; fits when you already have the LB and want no extra resource, but SNAT ports are finite so heavy outbound traffic can exhaust them.</li>
@@ -2721,7 +2735,7 @@ done
 # 4) Địa chỉ công khai của LB, rồi gọi 12 lần để xem tên máy nào trả lời
 ip=$(az network public-ip show --resource-group "$rg" --name pip-lb --query ipAddress --output tsv)
 echo "IP công khai của Load Balancer: $ip"
-for _ in $(seq 1 12); do curl -s --max-time 5 "http://$ip/"; done</code></pre>
+for _ in $(seq 1 12); do curl -s --max-time 5 "http://$ip/" || echo "(chưa có trả lời)"; done</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine is not signed in to Azure) — on your machine you should see:</strong> after a few minutes the line "IP công khai của Load Balancer: …" prints an IPv4 address; the <code>curl</code> loop (exactly 12 calls, as in <code>lab.sh</code>) prints machine names — you will usually see both <code>vm-web1</code> and <code>vm-web2</code> within those 12 calls, not necessarily alternating: Azure hashes five values and each <code>curl</code> uses a different source port. If the 12 calls show only one name, do not conclude the Load Balancer is broken: it may be coincidence (rare) or the other machine has not passed the probe yet — run another <code>curl</code> loop (for example 40 calls), then check the Health probe page. Try more: <code>az network lb probe show</code> or the Health probe page in the portal, stop the web service on one VM (<code>az vm run-command invoke … --scripts "systemctl stop web"</code>) and call again after about half a minute — only the other machine answers. <strong>Done when:</strong> you see both machine names (if 12 calls are not enough, run another <code>curl</code> loop); after stopping one, every call returns the remaining name; and you can explain why calls over one continuous keep-alive connection are answered by the same machine (see demo 2).</p></div>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Dọn lab 3.3: xoá cả resource group (xoá LB, public IP, VM, đĩa, NIC, NSG, VNet trong một lệnh).
@@ -2813,7 +2827,7 @@ az network application-gateway create -g rg-labflow-agw -n agw-labflow --locatio
   --public-ip-address pip-agw --frontend-port 80 &#92;
   --http-settings-port 80 --http-settings-protocol Http &#92;
   --servers 10.30.1.4 10.30.1.5 --priority 100 --waf-policy waf-labflow</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> the last command runs for several minutes and then prints JSON describing the gateway; in the portal the Backend health page shows <em>Healthy</em> for both machines; <code>curl http://&lt;IP of pip-agw&gt;/</code> returns a machine name. Try <code>curl "http://&lt;IP&gt;/?id=1' OR '1'='1"</code>: in Detection it still returns 200 (only logged), and after you change to <code>--mode Prevention</code> it is blocked (status 403). Done when you see two different results for the two modes. Clean up: delete the whole resource group.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> the last command runs for several minutes and then prints JSON describing the gateway; in the portal the Backend health page shows <em>Healthy</em> for both machines; <code>curl http://&lt;IP of pip-agw&gt;/</code> returns a machine name. Try <code>curl -s -o /dev/null -w "%{http_code}&#92;n" -G "http://&lt;IP&gt;/" --data-urlencode "id=1' OR '1'='1"</code>: in Detection it still returns 200 (only logged), and after you change to <code>--mode Prevention</code> it is blocked (status 403). Done when you see two different results for the two modes. Clean up: delete the whole resource group.</p></div>
 
 <h3>What if… — and the attacker's angle</h3>
 <ul>
@@ -3212,7 +3226,7 @@ probe Http | còn trong nhóm: web-1 (khoẻ)
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — probe TCP "xanh" nhưng nửa số request lỗi 500.</strong> Probe Tcp chỉ thử bắt tay TCP nên không biết ứng dụng đã hỏng bên trong. Với web, dùng probe Http/Https trỏ vào một đường dẫn <code>/healthz</code> thật sự kiểm các phụ thuộc quan trọng (ví dụ CSDL), nhưng đừng kiểm nặng tới mức chính probe làm sập app.</p></div>
 
 <h3>Máy sau Standard Load Balancer đi ra Internet bằng đường nào?</h3>
-<p>Hai máy trong lab bên dưới <strong>không có public IP riêng</strong>. Khách đi <em>vào</em> qua public IP của LB; nhưng khi chính máy đó muốn <em>gọi ra</em> (<code>apt update</code>, tải gói, gọi API bên ngoài, gửi log) thì là chuyện khác, và người mới hay vấp. Trước đây Azure âm thầm cấp cho VM một "default outbound IP" nên mọi thứ tự chạy. Microsoft đang bỏ hành vi ngầm đó: với phiên bản API phát hành sau 31/03/2026, subnet của VNet <em>mới</em> mặc định là private (<code>defaultOutboundAccess = false</code>; cổng thông tin Azure đã mặc định private), còn VNet cũ chưa bị đổi nhưng Microsoft vẫn khuyên đừng dựa vào (trang Default outbound access, cập nhật 10/09/2026). Vậy máy sau LB muốn ra Internet phải có một đường <strong>tường minh</strong>, một trong ba:</p>
+<p>Hai máy trong lab bên dưới <strong>không có public IP riêng</strong>. Khách đi <em>vào</em> qua public IP của LB; nhưng khi chính máy đó muốn <em>gọi ra</em> (<code>apt update</code>, tải gói, gọi API bên ngoài, gửi log) thì là chuyện khác, và người mới hay vấp. Trước đây Azure âm thầm cấp cho VM một "default outbound IP" nên mọi thứ tự chạy. Microsoft đang bỏ hành vi ngầm đó: với phiên bản API phát hành sau 31/03/2026, subnet của VNet <em>mới</em> mặc định là private (<code>defaultOutboundAccess = false</code>; cổng thông tin Azure đã mặc định private), còn VNet cũ chưa bị đổi nhưng Microsoft vẫn khuyên đừng dựa vào (trang Default outbound access, cập nhật 10/09/2026). Còn một đường ngầm nữa: luật cân bằng tải trên public IP mà không bật <code>--disable-outbound-snat</code> (như lab dưới đây) cũng cho máy trong backend pool đi ra bằng IP của LB; Microsoft xếp cách này vào loại không dùng cho production vì số cổng SNAT ít và cố định. Vậy khi máy sau LB cần ra Internet, hãy cấu hình một đường <strong>tường minh</strong>, một trong ba:</p>
 <ul>
 <li><strong>NAT Gateway gắn vào subnet</strong> — gọn và dễ đoán nhất: mọi máy trong subnet đi ra bằng cùng một (hoặc vài) IP công khai cố định, tiện khi khách hàng cần đưa IP của bạn vào danh sách cho phép (whitelist).</li>
 <li><strong>Outbound rule của Standard Load Balancer</strong> — dùng chính IP của LB cho chiều ra; hợp khi bạn đã có LB và không muốn thêm tài nguyên, nhưng số cổng SNAT hữu hạn nên tải ra ngoài lớn có thể cạn cổng.</li>
@@ -3491,7 +3505,7 @@ done
 # 4) Địa chỉ công khai của LB, rồi gọi 12 lần để xem tên máy nào trả lời
 ip=$(az network public-ip show --resource-group "$rg" --name pip-lb --query ipAddress --output tsv)
 echo "IP công khai của Load Balancer: $ip"
-for _ in $(seq 1 12); do curl -s --max-time 5 "http://$ip/"; done</code></pre>
+for _ in $(seq 1 12); do curl -s --max-time 5 "http://$ip/" || echo "(chưa có trả lời)"; done</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không đăng nhập Azure) — trên máy bạn, cần thấy:</strong> sau khoảng vài phút, dòng "IP công khai của Load Balancer: …" in một địa chỉ IPv4; vòng <code>curl</code> (đúng 12 lần gọi, như trong <code>lab.sh</code>) in tên máy — thường thấy cả <code>vm-web1</code> và <code>vm-web2</code> sau 12 lần gọi, không nhất thiết xen kẽ: Azure băm theo 5 thông tin, và mỗi lần <code>curl</code> dùng một cổng nguồn khác nhau. Nếu 12 lần chỉ ra một tên máy, đừng vội kết luận Load Balancer hỏng: có thể chỉ là trùng hợp (hiếm) hoặc máy kia chưa qua probe — chạy thêm một vòng <code>curl</code> (ví dụ 40 lần) rồi kiểm trang Health probe. Thử thêm: <code>az network lb probe show</code> hoặc xem trang Health probe trong portal, tắt dịch vụ web trên một VM (<code>az vm run-command invoke … --scripts "systemctl stop web"</code>) rồi gọi lại sau chừng nửa phút — chỉ còn máy kia trả lời. <strong>Đạt khi:</strong> bạn thấy cả hai tên máy (nếu 12 lần chưa đủ thì chạy thêm vòng <code>curl</code>); sau khi tắt một máy, mọi lần gọi đều ra tên máy còn lại; và bạn giải thích được vì sao lần gọi bằng một kết nối keep-alive liên tục thì cùng một máy trả lời (xem demo 2).</p></div>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Dọn lab 3.3: xoá cả resource group (xoá LB, public IP, VM, đĩa, NIC, NSG, VNet trong một lệnh).
@@ -3583,7 +3597,7 @@ az network application-gateway create -g rg-labflow-agw -n agw-labflow --locatio
   --public-ip-address pip-agw --frontend-port 80 &#92;
   --http-settings-port 80 --http-settings-protocol Http &#92;
   --servers 10.30.1.4 10.30.1.5 --priority 100 --waf-policy waf-labflow</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> lệnh cuối chạy vài phút rồi in JSON mô tả gateway; trong portal, mục Backend health báo <em>Healthy</em> cho hai máy; <code>curl http://&lt;IP của pip-agw&gt;/</code> trả tên máy. Thử <code>curl "http://&lt;IP&gt;/?id=1' OR '1'='1"</code>: ở Detection vẫn ra 200 (chỉ ghi log), sau khi đổi <code>--mode Prevention</code> thì bị chặn (mã 403). Đạt khi bạn thấy hai kết quả khác nhau ứng với hai chế độ. Dọn: xoá cả resource group.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> lệnh cuối chạy vài phút rồi in JSON mô tả gateway; trong portal, mục Backend health báo <em>Healthy</em> cho hai máy; <code>curl http://&lt;IP của pip-agw&gt;/</code> trả tên máy. Thử <code>curl -s -o /dev/null -w "%{http_code}&#92;n" -G "http://&lt;IP&gt;/" --data-urlencode "id=1' OR '1'='1"</code>: ở Detection vẫn ra 200 (chỉ ghi log), sau khi đổi <code>--mode Prevention</code> thì bị chặn (mã 403). Đạt khi bạn thấy hai kết quả khác nhau ứng với hai chế độ. Dọn: xoá cả resource group.</p></div>
 
 <h3>Nếu… thì sao — và góc kẻ xấu</h3>
 <ul>
@@ -4978,6 +4992,7 @@ mã thoát: 0</div>
 <span class="eyebrow">Chapter 3 · Lesson 3.5 · Lab and project milestone</span>
 <h2>Draw the network for LabFlow on Azure: who can call whom, which services take the private road — and let a machine check the drawing before anyone creates anything real</h2>
 <p class="lead">This lab folds the four lessons of chapter 3 into one job that looks like your first week at work: you receive a network drawing of LabFlow (VNet, subnets, NSGs, peering, private endpoints, private DNS, the customer's network), and you write a checker that lets a machine answer two questions: "is anything in this drawing wrong or too generous?" and "do the flows that must work work, and are the forbidden ones really blocked?". Part A runs on your own machine, no account needed. Part B builds real NSGs on your account and lets the checker read the real result. Part C puts the checker into a pipeline. At the end you submit Project Milestone 3.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-3-5-lab/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-3-5-lab/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>Context and the brief</h3>
 <p>A hypothetical situation. You are a DevOps intern on the LabFlow team (lab booking, equipment loans, sensor data collection). Your team lead writes: "Next week we move LabFlow into a VNet (a private virtual network inside Azure). I sketched it, but nobody dares say the sketch is right. Write me a checker: a machine reads the drawing and tells me where two subnets overlap, where an NSG opens an admin port to the Internet, where a service has a private endpoint but DNS still returns the public address. I also want it to answer 'can the web machine call the database directly?' without building it for real first. I review on Friday."</p>
@@ -5034,7 +5049,7 @@ mã thoát: 0</div>
 </table>
 
 <h3>Starter code — run it to see where it is wrong</h3>
-<p>Reuse the <code>azure-lab</code> folder from <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (it already has <code>package.json</code> and <code>js-yaml@4</code>). Create the two files below in it; their names differ from those of labs 0.2, 1.6 and 2.5, so nothing is overwritten. You need Node 22 or newer. Every name, address and service is made-up data (<code>198.51.100.x</code> and <code>203.0.113.x</code> are ranges reserved for examples, RFC 5737).</p>
+<p>Reuse the <code>azure-lab</code> folder from <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (it already has <code>package.json</code> and <code>js-yaml@4</code>). Create the six files below in it (you edit only <code>network.mjs</code>); their names differ from those of labs 0.2, 1.6 and 2.5, so nothing is overwritten. You need Node 22 or newer. Every name, address and service is made-up data (<code>198.51.100.x</code> and <code>203.0.113.x</code> are ranges reserved for examples, RFC 5737).</p>
 <p><code>network-plan.json</code> — the LabFlow drawing. <code>vnets</code> holds three VNets (<code>labflow</code> is the main network, <code>hub</code> is the shared network with a jump machine <code>hub-jump</code>, <code>sandbox</code> is a trial network); <code>nsgs</code> are the rules; <code>endpoints</code> are the "ends" you try to connect; <code>services</code> and <code>privateDnsZones</code> describe PostgreSQL and Storage reached through private endpoints; <code>needs</code> are what must work (<code>allow</code>, <code>private</code>) or must be blocked (<code>deny</code>):</p>
 <pre><code class="language-json">{
   "vnets": {
@@ -5335,6 +5350,169 @@ export function whatIfChange(plan, change) {
     problemsBefore: planProblems(plan).length, problemsAfter: planProblems(next).length,
   };
 }</code></pre>
+<p>Four more files, <strong>to copy as they are</strong> into the same folder. You only edit <code>network.mjs</code>.</p>
+<p><strong><code>check-network.mjs</code></strong> — the 38 tests. Read the test names; do not edit the tests to make them green:</p>
+<pre><code class="language-javascript">import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// usage: node check-network.mjs [network file]
+const file = process.argv[2] ?? './network.mjs';
+const m = await import(pathToFileURL(resolve(file)));
+const plan = JSON.parse(readFileSync(new URL('./network-plan.json', import.meta.url), 'utf8'));
+const E = plan.endpoints;
+const same = (a, b) =&gt; JSON.stringify(a) === JSON.stringify(b);
+const codes = (c) =&gt; m.planProblems(plan).filter((p) =&gt; p.code === c).map((p) =&gt; p.subject).sort();
+const dec = (nsg, dir, src, dst, port, vnet = 'labflow', p = plan) =&gt; m.nsgDecision(p, nsg, dir, { src, dst, port }, vnet);
+const withRules = (nsg, rules) =&gt; { const p = structuredClone(plan); p.nsgs[nsg].rules = rules; return p; };
+const tests = [
+  ['overlaps: 10.20.0.0/16 chứa 10.20.128.0/17 (địa chỉ gốc khác nhau)', () =&gt; m.overlaps('10.20.0.0/16', '10.20.128.0/17') === true],
+  ['overlaps: hai /24 liền kề không chồng', () =&gt; m.overlaps('10.20.1.0/24', '10.20.2.0/24') === false],
+  ['overlaps: /25 nằm trong /24', () =&gt; m.overlaps('10.20.4.0/24', '10.20.4.128/25') === true],
+  ['overlaps: hai /16 khác nhau không chồng', () =&gt; m.overlaps('10.20.0.0/16', '10.30.0.0/16') === false],
+  ['overlaps: hai /32 giống hệt nhau chồng', () =&gt; m.overlaps('10.20.4.4/32', '10.20.4.4/32') === true],
+  ['nsg: Internet vào web:443 được cho bởi allow-https-in', () =&gt; dec('nsg-web', 'Inbound', '198.51.100.7', '10.20.1.4', 443).rule === 'allow-https-in (100)'],
+  ['nsg: máy cùng VNet vào web:8080 được cho bởi quy tắc MẶC ĐỊNH AllowVNetInBound', () =&gt; dec('nsg-web', 'Inbound', '10.20.2.4', '10.20.1.4', 8080).rule === 'AllowVNetInBound (65000)'],
+  ['nsg: Internet vào web:22 bị DenyAllInBound', () =&gt; { const d = dec('nsg-web', 'Inbound', '198.51.100.7', '10.20.1.4', 22); return !d.allow &amp;&amp; d.rule === 'DenyAllInBound (65500)'; }],
+  ['nsg: Deny ở priority 150 thắng Allow ở priority 200 (số nhỏ đi trước)', () =&gt; {
+    const p = withRules('nsg-app', [
+      { name: 'allow-late', priority: 200, direction: 'Inbound', access: 'Allow', source: '*', ports: '22' },
+      { name: 'deny-early', priority: 150, direction: 'Inbound', access: 'Deny', source: '*', ports: '22' }]);
+    const d = dec('nsg-app', 'Inbound', '10.10.1.4', '10.20.2.4', 22, 'labflow', p); return !d.allow &amp;&amp; d.rule === 'deny-early (150)';
+  }],
+  ['nsg: chiều RA của nsg-data chặn Internet:443', () =&gt; { const d = dec('nsg-data', 'Outbound', '10.20.3.4', '198.51.100.7', 443); return !d.allow &amp;&amp; d.rule === 'deny-internet-out (100)'; }],
+  ['nsg: chiều RA của nsg-web ra Internet được cho bởi AllowInternetOutBound', () =&gt; dec('nsg-web', 'Outbound', '10.20.1.4', '198.51.100.7', 443).rule === 'AllowInternetOutBound (65001)'],
+  ['reach: Internet -&gt; web:443 qua', () =&gt; m.canReach(plan, E.internet, E['vm-web'], 443).ok === true],
+  ['reach: web -&gt; db:5432 bị chặn ở nsg-data (chiều vào)', () =&gt; { const r = m.canReach(plan, E['vm-web'], E['vm-db'], 5432); return !r.ok &amp;&amp; /nsg-data/.test(r.why); }],
+  ['reach: db -&gt; Internet:443 bị chặn ở nsg-data (chiều RA)', () =&gt; { const r = m.canReach(plan, E['vm-db'], E.internet, 443); return !r.ok &amp;&amp; /chiều ra ở nsg-data/.test(r.why); }],
+  ['reach: máy ở hub vào app:22 qua peering (theo kế hoạch hiện tại)', () =&gt; m.canReach(plan, E['hub-jump'], E['vm-app'], 22).ok === true],
+  ['reach: hai VNet cùng peering với labflow nhưng không peering với nhau thì không thông', () =&gt; m.canReach(plan, E['hub-jump'], { vnet: 'sandbox', subnet: 'snet-x', ip: '10.20.64.4' }, 22).ok === false],
+  ['dns: vm-app (labflow) hỏi labflow-pg ra địa chỉ riêng 10.20.4.4', () =&gt; same(m.resolveName(plan, 'labflow', 'labflow-pg'), { ip: '10.20.4.4', via: 'private-zone' })],
+  ['dns: vùng blob KHÔNG liên kết labflow ⇒ labflow vẫn ra địa chỉ công khai', () =&gt; same(m.resolveName(plan, 'labflow', 'labflowanh'), { ip: '203.0.113.80', via: 'public-dns' })],
+  ['dns: vùng blob liên kết hub ⇒ hub ra địa chỉ riêng', () =&gt; m.resolveName(plan, 'hub', 'labflowanh').ip === '10.20.4.5'],
+  ['dns: từ ngoài mạng (vnet null) luôn ra địa chỉ công khai', () =&gt; m.resolveName(plan, null, 'labflow-pg').ip === '203.0.113.25'],
+  ['dns: vùng đã liên kết mà thiếu bản ghi ⇒ NXDOMAIN (ip null)', () =&gt; { const p = structuredClone(plan); delete p.privateDnsZones['privatelink.postgres.database.azure.com'].records['labflow-pg']; return same(m.resolveName(p, 'labflow', 'labflow-pg'), { ip: null, via: 'nxdomain' }); }],
+  ['connect: app -&gt; labflow-pg đi đường riêng', () =&gt; { const r = m.connect(plan, E['vm-app'], 'labflow-pg', 5432); return r.ok &amp;&amp; r.path === 'private'; }],
+  ['connect: Internet -&gt; labflow-pg bị từ chối vì đường công khai đã đóng', () =&gt; { const r = m.connect(plan, E.internet, 'labflow-pg', 5432); return !r.ok &amp;&amp; /publicNetworkAccess=Disabled/.test(r.why); }],
+  ['connect: app -&gt; labflowanh đang đi đường CÔNG KHAI (vì DNS chưa liên kết, và dịch vụ còn mở)', () =&gt; { const r = m.connect(plan, E['vm-app'], 'labflowanh', 443); return r.ok &amp;&amp; r.path === 'public'; }],
+  ['problems: SUBNET_OVERLAP chỉ snet-pe + snet-tmp', () =&gt; same(codes('SUBNET_OVERLAP'), ['labflow/snet-pe+snet-tmp'])],
+  ['problems: SUBNET_OUTSIDE_VNET chỉ snet-batch', () =&gt; same(codes('SUBNET_OUTSIDE_VNET'), ['labflow/snet-batch'])],
+  ['problems: ADDRESS_OVERLAP bắt peering sandbox và khách Nagoya, không bắt Osaka/hub', () =&gt; same(codes('ADDRESS_OVERLAP'), ['labflow&lt;-&gt;sandbox', 'onPrem Khach-Nagoya'])],
+  ['problems: MGMT_PORT_FROM_INTERNET bắt allow-admin-any (nguồn *, cổng 20-30 chứa 22)', () =&gt; same(codes('MGMT_PORT_FROM_INTERNET'), ['nsg-app/allow-admin-any'])],
+  ['problems: SUBNET_WITHOUT_NSG chỉ snet-tmp (Bastion, Gateway, snet-pe được miễn)', () =&gt; same(codes('SUBNET_WITHOUT_NSG'), ['labflow/snet-tmp'])],
+  ['problems: PAAS_PUBLIC_OPEN chỉ labflowanh', () =&gt; same(codes('PAAS_PUBLIC_OPEN'), ['labflowanh'])],
+  ['problems: DNS_ZONE_NOT_LINKED chỉ labflowanh/labflow', () =&gt; same(codes('DNS_ZONE_NOT_LINKED'), ['labflowanh/labflow'])],
+  ['problems: đúng 8 phát hiện, không báo nhầm', () =&gt; m.planProblems(plan).length === 8],
+  ['problems: nguồn Internet + cổng 22 bị bắt, nguồn 10.10.1.0/24 + cổng 22 thì không', () =&gt; {
+    const bad = withRules('nsg-app', [{ name: 'r1', priority: 100, direction: 'Inbound', access: 'Allow', source: 'Internet', ports: '22' }]);
+    const good = withRules('nsg-app', [{ name: 'r1', priority: 100, direction: 'Inbound', access: 'Allow', source: '10.10.1.0/24', ports: '22' }]);
+    const n = (p) =&gt; m.planProblems(p).filter((x) =&gt; x.code === 'MGMT_PORT_FROM_INTERNET').length;
+    return n(bad) === 1 &amp;&amp; n(good) === 0;
+  }],
+  ['needs: đúng ba nhu cầu vi phạm là n6, n9, n11', () =&gt; same(m.needsReport(plan).filter((r) =&gt; !r.ok).map((r) =&gt; r.id), ['n6', 'n9', 'n11'])],
+  ['what-if: chỉ gỡ allow-admin-any làm hỏng n8 và sửa n9', () =&gt; { const r = m.whatIfChange(plan, { removeRule: ['nsg-app', 'allow-admin-any'] }); return same(r.broken, ['n8']) &amp;&amp; same(r.fixed, ['n9']); }],
+  ['what-if: gỡ allow-admin-any và thêm allow-ssh-from-hub sửa n9 mà không hỏng gì', () =&gt; {
+    const rule = { name: 'allow-ssh-from-hub', priority: 110, direction: 'Inbound', access: 'Allow', source: '10.10.1.0/24', ports: '22' };
+    const r = m.whatIfChange(plan, { removeRule: ['nsg-app', 'allow-admin-any'], addRule: ['nsg-app', rule] }); return same(r.broken, []) &amp;&amp; same(r.fixed, ['n9']);
+  }],
+  ['what-if: thêm deny-vnet-in vào nsg-web sửa n6', () =&gt; {
+    const rule = { name: 'deny-vnet-in', priority: 4000, direction: 'Inbound', access: 'Deny', source: 'VirtualNetwork', ports: '*' };
+    const r = m.whatIfChange(plan, { addRule: ['nsg-web', rule] }); return same(r.broken, []) &amp;&amp; same(r.fixed, ['n6']);
+  }],
+  ['what-if: liên kết vùng blob với labflow sửa n11', () =&gt; { const r = m.whatIfChange(plan, { linkZone: ['privatelink.blob.core.windows.net', 'labflow'] }); return same(r.fixed, ['n11']) &amp;&amp; same(r.broken, []); }],
+];
+let pass = 0;
+for (const [name, fn] of tests) {
+  let ok = false;
+  try { ok = fn() === true; } catch (e) { ok = false; }
+  if (ok) pass += 1;
+  console.log((ok ? 'PASS ' : 'FAIL ') + name);
+}
+console.log(pass + '/' + tests.length + ' passed');
+process.exitCode = pass === tests.length ? 0 : 1;</code></pre>
+<p><strong><code>report-network.mjs</code></strong> — prints the findings, the needs and four what-if changes:</p>
+<pre><code class="language-javascript">import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// usage: node report-network.mjs [network file] [plan file]
+const file = process.argv[2] ?? './network.mjs';
+const planFile = process.argv[3] ?? './network-plan.json';
+const m = await import(pathToFileURL(resolve(file)));
+const plan = JSON.parse(readFileSync(new URL(planFile, import.meta.url), 'utf8'));
+
+console.log('MÔ PHỎNG (không phải Azure thật) — quy tắc theo network-security-groups-overview (số priority nhỏ đi trước, sáu quy tắc mặc định) và private-endpoint-dns (vùng riêng chỉ có tác dụng với VNet đã liên kết)');
+console.log('Bỏ qua: NSG gắn ở NIC, ASG, service tag ngoài ba thẻ *, VirtualNetwork, Internet; bảng định tuyến, Azure Firewall, cờ peering, public IP của máy đích');
+
+console.log('&#92;n== Phát hiện trong kế hoạch');
+const problems = m.planProblems(plan);
+for (const p of problems) console.log('[' + p.code + '] ' + p.subject + ': ' + p.text);
+console.log(problems.length + ' phát hiện');
+
+console.log('&#92;n== Nhu cầu: kế hoạch cho đúng cái cần, chặn đúng cái cấm?');
+let bad = 0;
+for (const r of m.needsReport(plan)) {
+  if (!r.ok) bad += 1;
+  const route = (r.from + ' -&gt; ' + r.to + ':' + r.port).padEnd(30);
+  console.log((r.ok ? 'OK       ' : 'VI PHẠM  ') + r.id.padEnd(4) + route + ('cần ' + r.expect).padEnd(14) + 'thực ' + r.actual);
+}
+console.log(bad + ' nhu cầu vi phạm');
+
+console.log('&#92;n== Nếu thử một thay đổi (chỉ trong bộ nhớ)');
+const sshHub = { name: 'allow-ssh-from-hub', priority: 110, direction: 'Inbound', access: 'Allow', source: '10.10.1.0/24', ports: '22' };
+const denyVnet = { name: 'deny-vnet-in', priority: 4000, direction: 'Inbound', access: 'Deny', source: 'VirtualNetwork', ports: '*' };
+const tries = [
+  ['gỡ allow-admin-any', { removeRule: ['nsg-app', 'allow-admin-any'] }],
+  ['gỡ allow-admin-any + thêm allow-ssh-from-hub', { removeRule: ['nsg-app', 'allow-admin-any'], addRule: ['nsg-app', sshHub] }],
+  ['thêm deny-vnet-in vào nsg-web', { addRule: ['nsg-web', denyVnet] }],
+  ['liên kết vùng blob với labflow', { linkZone: ['privatelink.blob.core.windows.net', 'labflow'] }],
+];
+for (const [label, change] of tries) {
+  const r = m.whatIfChange(plan, change);
+  console.log(label + ' -&gt; hỏng: [' + r.broken.join(',') + ']  được sửa: [' + r.fixed.join(',') + ']  phát hiện ' + r.problemsBefore + ' -&gt; ' + r.problemsAfter);
+}</code></pre>
+<p><strong><code>audit-real-nsg.mjs</code></strong> — used in Part B, reads the JSON exported by <code>az network nsg list</code>:</p>
+<pre><code class="language-javascript">import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// usage: node audit-real-nsg.mjs &lt;nsg-list.json từ az network nsg list&gt; [network file]
+const [input, file = './network.mjs'] = process.argv.slice(2);
+if (!input) throw new Error('usage: node audit-real-nsg.mjs &lt;nsg-list.json&gt; [network file]');
+const { planProblems } = await import(pathToFileURL(resolve(file)));
+const nsgs = JSON.parse(readFileSync(input, 'utf8'));
+
+// đổi định dạng đầu ra của az (sourceAddressPrefix(es), destinationPortRange(s)) sang định dạng quy tắc của network.mjs
+const toRule = (r) =&gt; ({
+  name: r.name, priority: r.priority, direction: r.direction, access: r.access,
+  sources: r.sourceAddressPrefixes?.length ? r.sourceAddressPrefixes : [r.sourceAddressPrefix],
+  ports: (r.destinationPortRanges?.length ? r.destinationPortRanges : [r.destinationPortRange]).join(','),
+});
+const plan = { vnets: {}, nsgs: Object.fromEntries(nsgs.map((n) =&gt; [n.name, { rules: n.securityRules.map(toRule) }])) };
+console.log('MÔ PHỎNG (không phải Azure thật) — đọc tệp JSON bạn đưa vào, áp luật MGMT_PORT_FROM_INTERNET của network.mjs');
+console.log('NSG đọc được: ' + nsgs.length + ', quy tắc: ' + nsgs.reduce((a, n) =&gt; a + n.securityRules.length, 0));
+const found = planProblems(plan);
+for (const p of found) console.log('[' + p.code + '] ' + p.subject + ': ' + p.text);
+console.log(found.length + ' phát hiện');
+process.exitCode = found.length ? 1 : 0;</code></pre>
+<p><strong><code>nsg-real.sample.json</code></strong> — a hand-written sample to try <code>audit-real-nsg.mjs</code> without an account:</p>
+<pre><code class="language-json">[
+  {
+    "name": "nsg-app",
+    "securityRules": [
+      { "name": "allow-api-from-web", "priority": 100, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "10.20.1.0/24", "destinationAddressPrefix": "*", "destinationPortRange": "3000" },
+      { "name": "allow-ssh-any", "priority": 200, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "*", "destinationAddressPrefix": "*", "destinationPortRange": "22" },
+      { "name": "allow-rdp-net", "priority": 210, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefixes": ["Internet"], "destinationAddressPrefix": "*", "destinationPortRanges": ["3389", "5985"] },
+      { "name": "deny-vnet-in", "priority": 4000, "direction": "Inbound", "access": "Deny", "protocol": "*", "sourceAddressPrefix": "VirtualNetwork", "destinationAddressPrefix": "*", "destinationPortRange": "*" }
+    ]
+  },
+  {
+    "name": "nsg-data",
+    "securityRules": [
+      { "name": "allow-pg-from-app", "priority": 100, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "10.20.2.0/24", "destinationAddressPrefix": "*", "destinationPortRange": "5432" }
+    ]
+  }
+]</code></pre>
 <p>Run the checker on the starter (real run; <code>exit 1</code> is expected because functions are still wrong):</p>
 <pre><code class="language-bash">node check-network.mjs ./network.mjs</code></pre>
 <div class="out">FAIL overlaps: 10.20.0.0/16 chứa 10.20.128.0/17 (địa chỉ gốc khác nhau)
@@ -5598,7 +5776,8 @@ cleanup: ""</code></pre>
 <pre><code class="language-yaml">topic: LabFlow
 vnet: { name: vnet-labflow, space: [10.20.0.0/16] }
 subnets:
-  - { name: snet-web, cidr: 10.20.1.0/24, nsg: nsg-web, purpose: the only subnet that faces the Internet }
+  - { name: snet-agw, cidr: 10.20.5.0/24, nsg: nsg-agw, purpose: dedicated subnet of the Application Gateway }
+  - { name: snet-web, cidr: 10.20.1.0/24, nsg: nsg-web, purpose: web servers behind the Application Gateway }
   - { name: snet-app, cidr: 10.20.2.0/24, nsg: nsg-app, purpose: API and background workers }
   - { name: snet-data, cidr: 10.20.3.0/24, nsg: nsg-data, purpose: database clients and jobs }
   - { name: snet-pe, cidr: 10.20.4.0/24, nsg: none, special: private-endpoints, purpose: private endpoints of PostgreSQL and Storage }
@@ -5822,7 +6001,7 @@ echo "Đã gửi lệnh xoá $rg. Vài phút sau chạy: az group exists --name 
 </ol>
 
 <h3>✅ Reference solution (read only after you've done it)</h3>
-<p><code>network.solution.mjs</code> — same export names as <code>network.mjs</code>, so <code>check-network.mjs ./network.solution.mjs</code> works. This is only <em>one</em> way; yours may differ and still be correct if it passes all the tests. To avoid copying the whole file again, here is the result of <code>diff network.mjs network.solution.mjs</code> (real run; lines starting with <code>&lt;</code> are the starter, <code>&gt;</code> the solution):</p>
+<p><code>network.solution.mjs</code> — same export names as <code>network.mjs</code>, so <code>check-network.mjs ./network.solution.mjs</code> works. This is only <em>one</em> way; yours may differ and still be correct if it passes all the tests. To avoid copying the whole file again, here is the result of <code>diff network.mjs network.solution.mjs</code> (real run; lines starting with <code>&lt;</code> are the starter, <code>&gt;</code> the solution). To get the file itself, copy <code>network.mjs</code> to <code>network.solution.mjs</code>, then replace or add the lines marked <code>&gt;</code>:</p>
 <div class="out">17c17,18
 &lt;   return a.split('/')[0] === b.split('/')[0];
 ---
@@ -5968,6 +6147,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
 <span class="eyebrow">Chương 3 · Bài 3.5 · Lab và mốc dự án</span>
 <h2>Dựng bản vẽ mạng cho LabFlow trên Azure: ai gọi được ai, dịch vụ nào đi đường riêng — và để máy kiểm bản vẽ trước khi ai tạo gì thật</h2>
 <p class="lead">Lab này gộp bốn bài của chương 3 thành một việc giống tuần đầu đi làm: nhận một bản vẽ mạng của LabFlow (VNet, subnet, NSG, peering, private endpoint, DNS riêng, mạng của khách), rồi viết bộ kiểm để máy trả lời hai câu: "bản vẽ này có chỗ nào sai hoặc quá tay không?" và "những luồng cần chạy có chạy, những luồng cấm có bị chặn thật không?". Phần A làm trên máy bạn, không cần tài khoản. Phần B dựng NSG thật trên tài khoản của bạn rồi để bộ kiểm đọc kết quả thật. Phần C đưa bộ kiểm vào pipeline. Cuối cùng bạn nộp Mốc dự án 3.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-3-5-lab/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-3-5-lab/</code> rồi gõ.</p></div>
 
 <h3>Bối cảnh và đề bài</h3>
 <p>Một tình huống giả định. Bạn là thực tập sinh DevOps trong nhóm LabFlow (đặt phòng lab, mượn thiết bị, thu dữ liệu cảm biến). Trưởng nhóm nhắn: "Tuần sau mình đưa LabFlow vào một VNet (mạng ảo riêng trong Azure). Anh vẽ sơ bộ rồi, nhưng không ai dám bảo bản vẽ đúng. Em viết giúp anh một bộ kiểm: máy đọc bản vẽ và nói chỗ nào hai subnet chồng địa chỉ, chỗ nào NSG mở cổng quản trị ra Internet, chỗ nào dịch vụ có private endpoint mà DNS vẫn trả địa chỉ công khai. Anh cũng muốn nó trả lời được câu 'máy web có gọi thẳng được CSDL không?' mà không phải dựng thật rồi mới biết. Thứ Sáu anh duyệt."</p>
@@ -6024,7 +6204,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
 </table>
 
 <h3>Mã khởi đầu — chạy để thấy nó sai ở đâu</h3>
-<p>Dùng lại thư mục <code>azure-lab</code> dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (đã có <code>package.json</code> và <code>js-yaml@4</code>). Tạo hai tệp dưới đây trong đó; tên khác hẳn tên ở các lab 0.2, 1.6 và 2.5 nên không đè nhau. Cần Node 22 trở lên. Mọi tên, địa chỉ và dịch vụ là dữ liệu giả (<code>198.51.100.x</code> và <code>203.0.113.x</code> là các dải dành riêng cho ví dụ, RFC 5737).</p>
+<p>Dùng lại thư mục <code>azure-lab</code> dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (đã có <code>package.json</code> và <code>js-yaml@4</code>). Tạo sáu tệp dưới đây trong đó (bạn chỉ sửa <code>network.mjs</code>); tên khác hẳn tên ở các lab 0.2, 1.6 và 2.5 nên không đè nhau. Cần Node 22 trở lên. Mọi tên, địa chỉ và dịch vụ là dữ liệu giả (<code>198.51.100.x</code> và <code>203.0.113.x</code> là các dải dành riêng cho ví dụ, RFC 5737).</p>
 <p><code>network-plan.json</code> — bản vẽ của LabFlow. <code>vnets</code> là ba VNet (<code>labflow</code> là mạng chính, <code>hub</code> là mạng dùng chung có máy nhảy <code>hub-jump</code>, <code>sandbox</code> là mạng thử); <code>nsgs</code> là các quy tắc; <code>endpoints</code> là những "đầu mối" để thử gọi nhau; <code>services</code> và <code>privateDnsZones</code> mô tả PostgreSQL và Storage đi qua private endpoint; <code>needs</code> là việc phải được (<code>allow</code>, <code>private</code>) hoặc phải bị chặn (<code>deny</code>):</p>
 <pre><code class="language-json">{
   "vnets": {
@@ -6325,6 +6505,169 @@ export function whatIfChange(plan, change) {
     problemsBefore: planProblems(plan).length, problemsAfter: planProblems(next).length,
   };
 }</code></pre>
+<p>Còn bốn tệp nữa, <strong>chép nguyên văn</strong> vào cùng thư mục. Bạn chỉ sửa <code>network.mjs</code>.</p>
+<p><strong><code>check-network.mjs</code></strong> — 38 phép thử. Đọc tên phép thử; đừng sửa phép thử cho xanh:</p>
+<pre><code class="language-javascript">import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// usage: node check-network.mjs [network file]
+const file = process.argv[2] ?? './network.mjs';
+const m = await import(pathToFileURL(resolve(file)));
+const plan = JSON.parse(readFileSync(new URL('./network-plan.json', import.meta.url), 'utf8'));
+const E = plan.endpoints;
+const same = (a, b) =&gt; JSON.stringify(a) === JSON.stringify(b);
+const codes = (c) =&gt; m.planProblems(plan).filter((p) =&gt; p.code === c).map((p) =&gt; p.subject).sort();
+const dec = (nsg, dir, src, dst, port, vnet = 'labflow', p = plan) =&gt; m.nsgDecision(p, nsg, dir, { src, dst, port }, vnet);
+const withRules = (nsg, rules) =&gt; { const p = structuredClone(plan); p.nsgs[nsg].rules = rules; return p; };
+const tests = [
+  ['overlaps: 10.20.0.0/16 chứa 10.20.128.0/17 (địa chỉ gốc khác nhau)', () =&gt; m.overlaps('10.20.0.0/16', '10.20.128.0/17') === true],
+  ['overlaps: hai /24 liền kề không chồng', () =&gt; m.overlaps('10.20.1.0/24', '10.20.2.0/24') === false],
+  ['overlaps: /25 nằm trong /24', () =&gt; m.overlaps('10.20.4.0/24', '10.20.4.128/25') === true],
+  ['overlaps: hai /16 khác nhau không chồng', () =&gt; m.overlaps('10.20.0.0/16', '10.30.0.0/16') === false],
+  ['overlaps: hai /32 giống hệt nhau chồng', () =&gt; m.overlaps('10.20.4.4/32', '10.20.4.4/32') === true],
+  ['nsg: Internet vào web:443 được cho bởi allow-https-in', () =&gt; dec('nsg-web', 'Inbound', '198.51.100.7', '10.20.1.4', 443).rule === 'allow-https-in (100)'],
+  ['nsg: máy cùng VNet vào web:8080 được cho bởi quy tắc MẶC ĐỊNH AllowVNetInBound', () =&gt; dec('nsg-web', 'Inbound', '10.20.2.4', '10.20.1.4', 8080).rule === 'AllowVNetInBound (65000)'],
+  ['nsg: Internet vào web:22 bị DenyAllInBound', () =&gt; { const d = dec('nsg-web', 'Inbound', '198.51.100.7', '10.20.1.4', 22); return !d.allow &amp;&amp; d.rule === 'DenyAllInBound (65500)'; }],
+  ['nsg: Deny ở priority 150 thắng Allow ở priority 200 (số nhỏ đi trước)', () =&gt; {
+    const p = withRules('nsg-app', [
+      { name: 'allow-late', priority: 200, direction: 'Inbound', access: 'Allow', source: '*', ports: '22' },
+      { name: 'deny-early', priority: 150, direction: 'Inbound', access: 'Deny', source: '*', ports: '22' }]);
+    const d = dec('nsg-app', 'Inbound', '10.10.1.4', '10.20.2.4', 22, 'labflow', p); return !d.allow &amp;&amp; d.rule === 'deny-early (150)';
+  }],
+  ['nsg: chiều RA của nsg-data chặn Internet:443', () =&gt; { const d = dec('nsg-data', 'Outbound', '10.20.3.4', '198.51.100.7', 443); return !d.allow &amp;&amp; d.rule === 'deny-internet-out (100)'; }],
+  ['nsg: chiều RA của nsg-web ra Internet được cho bởi AllowInternetOutBound', () =&gt; dec('nsg-web', 'Outbound', '10.20.1.4', '198.51.100.7', 443).rule === 'AllowInternetOutBound (65001)'],
+  ['reach: Internet -&gt; web:443 qua', () =&gt; m.canReach(plan, E.internet, E['vm-web'], 443).ok === true],
+  ['reach: web -&gt; db:5432 bị chặn ở nsg-data (chiều vào)', () =&gt; { const r = m.canReach(plan, E['vm-web'], E['vm-db'], 5432); return !r.ok &amp;&amp; /nsg-data/.test(r.why); }],
+  ['reach: db -&gt; Internet:443 bị chặn ở nsg-data (chiều RA)', () =&gt; { const r = m.canReach(plan, E['vm-db'], E.internet, 443); return !r.ok &amp;&amp; /chiều ra ở nsg-data/.test(r.why); }],
+  ['reach: máy ở hub vào app:22 qua peering (theo kế hoạch hiện tại)', () =&gt; m.canReach(plan, E['hub-jump'], E['vm-app'], 22).ok === true],
+  ['reach: hai VNet cùng peering với labflow nhưng không peering với nhau thì không thông', () =&gt; m.canReach(plan, E['hub-jump'], { vnet: 'sandbox', subnet: 'snet-x', ip: '10.20.64.4' }, 22).ok === false],
+  ['dns: vm-app (labflow) hỏi labflow-pg ra địa chỉ riêng 10.20.4.4', () =&gt; same(m.resolveName(plan, 'labflow', 'labflow-pg'), { ip: '10.20.4.4', via: 'private-zone' })],
+  ['dns: vùng blob KHÔNG liên kết labflow ⇒ labflow vẫn ra địa chỉ công khai', () =&gt; same(m.resolveName(plan, 'labflow', 'labflowanh'), { ip: '203.0.113.80', via: 'public-dns' })],
+  ['dns: vùng blob liên kết hub ⇒ hub ra địa chỉ riêng', () =&gt; m.resolveName(plan, 'hub', 'labflowanh').ip === '10.20.4.5'],
+  ['dns: từ ngoài mạng (vnet null) luôn ra địa chỉ công khai', () =&gt; m.resolveName(plan, null, 'labflow-pg').ip === '203.0.113.25'],
+  ['dns: vùng đã liên kết mà thiếu bản ghi ⇒ NXDOMAIN (ip null)', () =&gt; { const p = structuredClone(plan); delete p.privateDnsZones['privatelink.postgres.database.azure.com'].records['labflow-pg']; return same(m.resolveName(p, 'labflow', 'labflow-pg'), { ip: null, via: 'nxdomain' }); }],
+  ['connect: app -&gt; labflow-pg đi đường riêng', () =&gt; { const r = m.connect(plan, E['vm-app'], 'labflow-pg', 5432); return r.ok &amp;&amp; r.path === 'private'; }],
+  ['connect: Internet -&gt; labflow-pg bị từ chối vì đường công khai đã đóng', () =&gt; { const r = m.connect(plan, E.internet, 'labflow-pg', 5432); return !r.ok &amp;&amp; /publicNetworkAccess=Disabled/.test(r.why); }],
+  ['connect: app -&gt; labflowanh đang đi đường CÔNG KHAI (vì DNS chưa liên kết, và dịch vụ còn mở)', () =&gt; { const r = m.connect(plan, E['vm-app'], 'labflowanh', 443); return r.ok &amp;&amp; r.path === 'public'; }],
+  ['problems: SUBNET_OVERLAP chỉ snet-pe + snet-tmp', () =&gt; same(codes('SUBNET_OVERLAP'), ['labflow/snet-pe+snet-tmp'])],
+  ['problems: SUBNET_OUTSIDE_VNET chỉ snet-batch', () =&gt; same(codes('SUBNET_OUTSIDE_VNET'), ['labflow/snet-batch'])],
+  ['problems: ADDRESS_OVERLAP bắt peering sandbox và khách Nagoya, không bắt Osaka/hub', () =&gt; same(codes('ADDRESS_OVERLAP'), ['labflow&lt;-&gt;sandbox', 'onPrem Khach-Nagoya'])],
+  ['problems: MGMT_PORT_FROM_INTERNET bắt allow-admin-any (nguồn *, cổng 20-30 chứa 22)', () =&gt; same(codes('MGMT_PORT_FROM_INTERNET'), ['nsg-app/allow-admin-any'])],
+  ['problems: SUBNET_WITHOUT_NSG chỉ snet-tmp (Bastion, Gateway, snet-pe được miễn)', () =&gt; same(codes('SUBNET_WITHOUT_NSG'), ['labflow/snet-tmp'])],
+  ['problems: PAAS_PUBLIC_OPEN chỉ labflowanh', () =&gt; same(codes('PAAS_PUBLIC_OPEN'), ['labflowanh'])],
+  ['problems: DNS_ZONE_NOT_LINKED chỉ labflowanh/labflow', () =&gt; same(codes('DNS_ZONE_NOT_LINKED'), ['labflowanh/labflow'])],
+  ['problems: đúng 8 phát hiện, không báo nhầm', () =&gt; m.planProblems(plan).length === 8],
+  ['problems: nguồn Internet + cổng 22 bị bắt, nguồn 10.10.1.0/24 + cổng 22 thì không', () =&gt; {
+    const bad = withRules('nsg-app', [{ name: 'r1', priority: 100, direction: 'Inbound', access: 'Allow', source: 'Internet', ports: '22' }]);
+    const good = withRules('nsg-app', [{ name: 'r1', priority: 100, direction: 'Inbound', access: 'Allow', source: '10.10.1.0/24', ports: '22' }]);
+    const n = (p) =&gt; m.planProblems(p).filter((x) =&gt; x.code === 'MGMT_PORT_FROM_INTERNET').length;
+    return n(bad) === 1 &amp;&amp; n(good) === 0;
+  }],
+  ['needs: đúng ba nhu cầu vi phạm là n6, n9, n11', () =&gt; same(m.needsReport(plan).filter((r) =&gt; !r.ok).map((r) =&gt; r.id), ['n6', 'n9', 'n11'])],
+  ['what-if: chỉ gỡ allow-admin-any làm hỏng n8 và sửa n9', () =&gt; { const r = m.whatIfChange(plan, { removeRule: ['nsg-app', 'allow-admin-any'] }); return same(r.broken, ['n8']) &amp;&amp; same(r.fixed, ['n9']); }],
+  ['what-if: gỡ allow-admin-any và thêm allow-ssh-from-hub sửa n9 mà không hỏng gì', () =&gt; {
+    const rule = { name: 'allow-ssh-from-hub', priority: 110, direction: 'Inbound', access: 'Allow', source: '10.10.1.0/24', ports: '22' };
+    const r = m.whatIfChange(plan, { removeRule: ['nsg-app', 'allow-admin-any'], addRule: ['nsg-app', rule] }); return same(r.broken, []) &amp;&amp; same(r.fixed, ['n9']);
+  }],
+  ['what-if: thêm deny-vnet-in vào nsg-web sửa n6', () =&gt; {
+    const rule = { name: 'deny-vnet-in', priority: 4000, direction: 'Inbound', access: 'Deny', source: 'VirtualNetwork', ports: '*' };
+    const r = m.whatIfChange(plan, { addRule: ['nsg-web', rule] }); return same(r.broken, []) &amp;&amp; same(r.fixed, ['n6']);
+  }],
+  ['what-if: liên kết vùng blob với labflow sửa n11', () =&gt; { const r = m.whatIfChange(plan, { linkZone: ['privatelink.blob.core.windows.net', 'labflow'] }); return same(r.fixed, ['n11']) &amp;&amp; same(r.broken, []); }],
+];
+let pass = 0;
+for (const [name, fn] of tests) {
+  let ok = false;
+  try { ok = fn() === true; } catch (e) { ok = false; }
+  if (ok) pass += 1;
+  console.log((ok ? 'PASS ' : 'FAIL ') + name);
+}
+console.log(pass + '/' + tests.length + ' passed');
+process.exitCode = pass === tests.length ? 0 : 1;</code></pre>
+<p><strong><code>report-network.mjs</code></strong> — in phát hiện, nhu cầu và bốn thay đổi thử trước:</p>
+<pre><code class="language-javascript">import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// usage: node report-network.mjs [network file] [plan file]
+const file = process.argv[2] ?? './network.mjs';
+const planFile = process.argv[3] ?? './network-plan.json';
+const m = await import(pathToFileURL(resolve(file)));
+const plan = JSON.parse(readFileSync(new URL(planFile, import.meta.url), 'utf8'));
+
+console.log('MÔ PHỎNG (không phải Azure thật) — quy tắc theo network-security-groups-overview (số priority nhỏ đi trước, sáu quy tắc mặc định) và private-endpoint-dns (vùng riêng chỉ có tác dụng với VNet đã liên kết)');
+console.log('Bỏ qua: NSG gắn ở NIC, ASG, service tag ngoài ba thẻ *, VirtualNetwork, Internet; bảng định tuyến, Azure Firewall, cờ peering, public IP của máy đích');
+
+console.log('&#92;n== Phát hiện trong kế hoạch');
+const problems = m.planProblems(plan);
+for (const p of problems) console.log('[' + p.code + '] ' + p.subject + ': ' + p.text);
+console.log(problems.length + ' phát hiện');
+
+console.log('&#92;n== Nhu cầu: kế hoạch cho đúng cái cần, chặn đúng cái cấm?');
+let bad = 0;
+for (const r of m.needsReport(plan)) {
+  if (!r.ok) bad += 1;
+  const route = (r.from + ' -&gt; ' + r.to + ':' + r.port).padEnd(30);
+  console.log((r.ok ? 'OK       ' : 'VI PHẠM  ') + r.id.padEnd(4) + route + ('cần ' + r.expect).padEnd(14) + 'thực ' + r.actual);
+}
+console.log(bad + ' nhu cầu vi phạm');
+
+console.log('&#92;n== Nếu thử một thay đổi (chỉ trong bộ nhớ)');
+const sshHub = { name: 'allow-ssh-from-hub', priority: 110, direction: 'Inbound', access: 'Allow', source: '10.10.1.0/24', ports: '22' };
+const denyVnet = { name: 'deny-vnet-in', priority: 4000, direction: 'Inbound', access: 'Deny', source: 'VirtualNetwork', ports: '*' };
+const tries = [
+  ['gỡ allow-admin-any', { removeRule: ['nsg-app', 'allow-admin-any'] }],
+  ['gỡ allow-admin-any + thêm allow-ssh-from-hub', { removeRule: ['nsg-app', 'allow-admin-any'], addRule: ['nsg-app', sshHub] }],
+  ['thêm deny-vnet-in vào nsg-web', { addRule: ['nsg-web', denyVnet] }],
+  ['liên kết vùng blob với labflow', { linkZone: ['privatelink.blob.core.windows.net', 'labflow'] }],
+];
+for (const [label, change] of tries) {
+  const r = m.whatIfChange(plan, change);
+  console.log(label + ' -&gt; hỏng: [' + r.broken.join(',') + ']  được sửa: [' + r.fixed.join(',') + ']  phát hiện ' + r.problemsBefore + ' -&gt; ' + r.problemsAfter);
+}</code></pre>
+<p><strong><code>audit-real-nsg.mjs</code></strong> — dùng ở Phần B, đọc JSON do <code>az network nsg list</code> xuất ra:</p>
+<pre><code class="language-javascript">import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// usage: node audit-real-nsg.mjs &lt;nsg-list.json từ az network nsg list&gt; [network file]
+const [input, file = './network.mjs'] = process.argv.slice(2);
+if (!input) throw new Error('usage: node audit-real-nsg.mjs &lt;nsg-list.json&gt; [network file]');
+const { planProblems } = await import(pathToFileURL(resolve(file)));
+const nsgs = JSON.parse(readFileSync(input, 'utf8'));
+
+// đổi định dạng đầu ra của az (sourceAddressPrefix(es), destinationPortRange(s)) sang định dạng quy tắc của network.mjs
+const toRule = (r) =&gt; ({
+  name: r.name, priority: r.priority, direction: r.direction, access: r.access,
+  sources: r.sourceAddressPrefixes?.length ? r.sourceAddressPrefixes : [r.sourceAddressPrefix],
+  ports: (r.destinationPortRanges?.length ? r.destinationPortRanges : [r.destinationPortRange]).join(','),
+});
+const plan = { vnets: {}, nsgs: Object.fromEntries(nsgs.map((n) =&gt; [n.name, { rules: n.securityRules.map(toRule) }])) };
+console.log('MÔ PHỎNG (không phải Azure thật) — đọc tệp JSON bạn đưa vào, áp luật MGMT_PORT_FROM_INTERNET của network.mjs');
+console.log('NSG đọc được: ' + nsgs.length + ', quy tắc: ' + nsgs.reduce((a, n) =&gt; a + n.securityRules.length, 0));
+const found = planProblems(plan);
+for (const p of found) console.log('[' + p.code + '] ' + p.subject + ': ' + p.text);
+console.log(found.length + ' phát hiện');
+process.exitCode = found.length ? 1 : 0;</code></pre>
+<p><strong><code>nsg-real.sample.json</code></strong> — mẫu viết tay để thử <code>audit-real-nsg.mjs</code> khi chưa có tài khoản:</p>
+<pre><code class="language-json">[
+  {
+    "name": "nsg-app",
+    "securityRules": [
+      { "name": "allow-api-from-web", "priority": 100, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "10.20.1.0/24", "destinationAddressPrefix": "*", "destinationPortRange": "3000" },
+      { "name": "allow-ssh-any", "priority": 200, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "*", "destinationAddressPrefix": "*", "destinationPortRange": "22" },
+      { "name": "allow-rdp-net", "priority": 210, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefixes": ["Internet"], "destinationAddressPrefix": "*", "destinationPortRanges": ["3389", "5985"] },
+      { "name": "deny-vnet-in", "priority": 4000, "direction": "Inbound", "access": "Deny", "protocol": "*", "sourceAddressPrefix": "VirtualNetwork", "destinationAddressPrefix": "*", "destinationPortRange": "*" }
+    ]
+  },
+  {
+    "name": "nsg-data",
+    "securityRules": [
+      { "name": "allow-pg-from-app", "priority": 100, "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "sourceAddressPrefix": "10.20.2.0/24", "destinationAddressPrefix": "*", "destinationPortRange": "5432" }
+    ]
+  }
+]</code></pre>
 <p>Chạy bộ kiểm trên bản khởi đầu (chạy thật; <code>exit 1</code> là mong đợi, vì còn hàm sai):</p>
 <pre><code class="language-bash">node check-network.mjs ./network.mjs</code></pre>
 <div class="out">FAIL overlaps: 10.20.0.0/16 chứa 10.20.128.0/17 (địa chỉ gốc khác nhau)
@@ -6588,7 +6931,8 @@ cleanup: ""</code></pre>
 <pre><code class="language-yaml">topic: LabFlow
 vnet: { name: vnet-labflow, space: [10.20.0.0/16] }
 subnets:
-  - { name: snet-web, cidr: 10.20.1.0/24, nsg: nsg-web, purpose: the only subnet that faces the Internet }
+  - { name: snet-agw, cidr: 10.20.5.0/24, nsg: nsg-agw, purpose: dedicated subnet of the Application Gateway }
+  - { name: snet-web, cidr: 10.20.1.0/24, nsg: nsg-web, purpose: web servers behind the Application Gateway }
   - { name: snet-app, cidr: 10.20.2.0/24, nsg: nsg-app, purpose: API and background workers }
   - { name: snet-data, cidr: 10.20.3.0/24, nsg: nsg-data, purpose: database clients and jobs }
   - { name: snet-pe, cidr: 10.20.4.0/24, nsg: none, special: private-endpoints, purpose: private endpoints of PostgreSQL and Storage }
@@ -6812,7 +7156,7 @@ echo "Đã gửi lệnh xoá $rg. Vài phút sau chạy: az group exists --name 
 </ol>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p><code>network.solution.mjs</code> — cùng tên export với <code>network.mjs</code>, nên <code>check-network.mjs ./network.solution.mjs</code> chạy được. Đây chỉ là <em>một</em> cách làm; cách của bạn khác mà qua đủ phép thử vẫn đúng. Để khỏi chép lại cả tệp, đây là kết quả <code>diff network.mjs network.solution.mjs</code> (chạy thật; dòng <code>&lt;</code> là bản khởi đầu, <code>&gt;</code> là lời giải):</p>
+<p><code>network.solution.mjs</code> — cùng tên export với <code>network.mjs</code>, nên <code>check-network.mjs ./network.solution.mjs</code> chạy được. Đây chỉ là <em>một</em> cách làm; cách của bạn khác mà qua đủ phép thử vẫn đúng. Để khỏi chép lại cả tệp, đây là kết quả <code>diff network.mjs network.solution.mjs</code> (chạy thật; dòng <code>&lt;</code> là bản khởi đầu, <code>&gt;</code> là lời giải). Muốn có tệp này, chép <code>network.mjs</code> thành <code>network.solution.mjs</code> rồi thay hoặc thêm các dòng đánh dấu <code>&gt;</code>:</p>
 <div class="out">17c17,18
 &lt;   return a.split('/')[0] === b.split('/')[0];
 ---
@@ -7038,7 +7382,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
             "options": [
               "It is allowed, because the subnet NSG is evaluated first and its Allow overrides the NIC NSG|||Được vào, vì NSG của subnet được duyệt trước và Allow của nó đè lên NSG của NIC",
               "It is allowed, because Azure uses the NSG with the higher priority number and 110 is higher than 100|||Được vào, vì Azure chọn NSG có số priority cao hơn và 110 lớn hơn 100",
-              "It is blocked: inbound must pass the subnet NSG and then the NIC NSG, and the NIC NSG stops it with DenyAllInBound (65500)|||Bị chặn: chiều vào phải qua NSG subnet rồi qua NSG NIC, và NSG NIC chặn nó bằng DenyAllInBound (65500)",
+              "It is blocked: inbound must also pass the NIC NSG, whose DenyAllInBound (65500) stops it|||Bị chặn: còn phải qua NSG của NIC, và DenyAllInBound (65500) ở đó chặn lại",
               "It is blocked only if you also add an explicit Deny rule on the NIC NSG; without one the default is Allow|||Chỉ bị chặn nếu bạn thêm quy tắc Deny tường minh vào NSG NIC; không có thì mặc định là Allow"
             ],
             "correctIndex": 2,
@@ -7048,9 +7392,9 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
           {
             "question": "You ran this once: az network vnet peering create --name dev-to-hub --vnet-name vnet-dev --remote-vnet vnet-hub --allow-vnet-access. Then az network vnet peering list shows the state Initiated and a VM in vnet-dev cannot reach a VM in vnet-hub. Why?|||Bạn chạy một lần: az network vnet peering create --name dev-to-hub --vnet-name vnet-dev --remote-vnet vnet-hub --allow-vnet-access. Rồi az network vnet peering list báo trạng thái Initiated và VM ở vnet-dev không gọi được VM ở vnet-hub. Vì sao?",
             "options": [
-              "Only one of the two links exists; create the mirrored link from vnet-hub to vnet-dev and the state becomes Connected|||Mới có một trong hai link; tạo link đối xứng từ vnet-hub sang vnet-dev thì trạng thái thành Connected",
+              "Only one of the two links exists; create the mirrored link from vnet-hub to vnet-dev|||Mới có một trong hai link; tạo thêm link đối xứng từ vnet-hub sang vnet-dev",
               "Azure completes the second link by itself after a few minutes; just wait for the state to change|||Azure tự hoàn tất link thứ hai sau vài phút; chỉ cần chờ trạng thái đổi",
-              "The two address spaces overlap, so the peering is half-built; delete the hub and rebuild it|||Hai không gian địa chỉ chồng nhau nên peering dựng dở; xoá hub đi dựng lại",
+              "The two address spaces overlap, so the peering is half-built; delete the hub and rebuild it|||Hai không gian địa chỉ chồng nhau nên peering mới dựng dở; phải xoá hub đi dựng lại",
               "Peering needs a VPN Gateway in each VNet before the state can leave Initiated|||Peering cần VPN Gateway ở mỗi VNet thì trạng thái mới rời được Initiated"
             ],
             "correctIndex": 0,
@@ -7063,7 +7407,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
               "Delete and recreate the peering so that DNS answers flow across it|||Xoá và tạo lại peering để câu trả lời DNS chảy qua nó",
               "Move vm-spoke into vnet-labflow, because private endpoints only work from the VNet they were created in|||Chuyển vm-spoke vào vnet-labflow, vì private endpoint chỉ dùng được từ VNet đã tạo ra nó",
               "Wait for the DNS cache (TTL) to expire; the private answer will reach the peered VNet by itself|||Chờ bộ nhớ đệm DNS (TTL) hết hạn; câu trả lời riêng sẽ tự lan sang VNet đã peering",
-              "Link the private DNS zone to vnet-spoke as well, because a private zone only answers the VNets linked to it, with or without peering|||Liên kết vùng DNS riêng với vnet-spoke nữa, vì vùng riêng chỉ trả lời các VNet đã liên kết, có peering hay không"
+              "Link the private DNS zone to vnet-spoke too; a private zone answers only linked VNets|||Liên kết vùng DNS riêng với vnet-spoke nữa; vùng riêng chỉ trả lời VNet đã liên kết"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -7073,7 +7417,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
             "question": "LabFlow's storage account has a private endpoint, the private DNS zone is linked and vm-app resolves the private IP. Yet from your laptop at home, with no VPN, the storage account's public name still answers. What is missing?|||Storage account của LabFlow đã có private endpoint, vùng DNS riêng đã liên kết, vm-app phân giải ra IP riêng. Nhưng từ laptop ở nhà, không VPN, tên công khai của storage account vẫn trả lời. Còn thiếu gì?",
             "options": [
               "Delete the private endpoint and use a service endpoint instead, because it closes the public door|||Xoá private endpoint và dùng service endpoint thay, vì nó đóng cửa công khai",
-              "Nothing at the network layer: the private endpoint only adds a private door; the public door is a separate switch (public network access or the service firewall) that you must close yourself|||Không thiếu gì ở tầng mạng: private endpoint chỉ thêm một cửa riêng; cửa công khai là công tắc riêng (public network access hoặc tường lửa của dịch vụ) bạn phải tự đóng",
+              "The public door: it is a separate switch (public network access or firewall) you must close yourself|||Cửa công khai: nó là công tắc riêng (public network access hoặc tường lửa) bạn phải tự đóng",
               "Add a Deny rule to the NSG of snet-pe, because that NSG is what protects the storage account from the Internet|||Thêm quy tắc Deny vào NSG của snet-pe, vì chính NSG đó bảo vệ storage account khỏi Internet",
               "Nothing: the public name answers only until the next DNS refresh, then the private endpoint takes over for everyone|||Không thiếu gì: tên công khai chỉ trả lời tới lần làm mới DNS kế tiếp, sau đó private endpoint tiếp quản cho tất cả"
             ],
@@ -7085,7 +7429,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
             "question": "LabFlow's API runs on AKS in one region. You must block SQL injection and XSS at the entrance and send /api to the API pods and /img to an image service, with no need for multi-region or cache at the edge. Which entrance fits best?|||API của LabFlow chạy trên AKS ở một region. Bạn cần chặn SQL injection và XSS ngay cửa vào, đồng thời gửi /api tới pod API và /img tới dịch vụ ảnh, không cần nhiều region hay cache ở rìa. Cửa vào nào hợp nhất?",
             "options": [
               "Azure Load Balancer (Standard), because it is the fastest and cheapest way in|||Azure Load Balancer (Standard), vì là đường vào nhanh và rẻ nhất",
-              "Application Gateway with a WAF (WAF_v2), a regional layer-7 gateway that reads the URL and carries the WAF policy|||Application Gateway kèm WAF (WAF_v2), cổng tầng 7 theo vùng, đọc được URL và mang chính sách WAF",
+              "Application Gateway with WAF_v2, a regional layer-7 gateway that reads the URL|||Application Gateway kèm WAF_v2, cổng tầng 7 theo vùng, đọc được URL",
               "Traffic Manager, because it routes by path and filters attacks at the DNS level|||Traffic Manager, vì nó định tuyến theo đường dẫn và lọc tấn công ở mức DNS",
               "A public IP on each node plus an NSG rule that allows 443 only|||Một public IP trên từng node cộng một quy tắc NSG chỉ cho cổng 443"
             ],
@@ -7099,7 +7443,7 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
               "Custom rules run after managed rules, so the managed rule never got the chance to block|||Custom rule chạy sau managed rule nên managed rule chưa kịp chặn",
               "The WAF is broken: a matching rule always blocks, so the policy must be recreated|||WAF bị hỏng: luật đã khớp thì luôn chặn, nên phải tạo lại chính sách",
               "The rule set is outdated; a newer version would block the request even in Detection mode|||Bộ luật đã cũ; bản mới hơn sẽ chặn request này kể cả ở chế độ Detection",
-              "Detection mode only logs matches and lets the request through; Prevention mode is the one that blocks (return 403)|||Chế độ Detection chỉ ghi lại khi khớp và cho request đi qua; chế độ Prevention mới là chế độ chặn (trả 403)"
+              "Detection mode only logs matches; only Prevention mode blocks (returns 403)|||Chế độ Detection chỉ ghi log khi khớp; Prevention mới chặn (trả 403)"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -7108,8 +7452,8 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
           {
             "question": "The NSG of vm-app has only one custom rule, allow-ssh-from-bastion (source 10.20.254.0/26, the AzureBastionSubnet, port 22, priority 100). The team believes 'now only Bastion can SSH in'. Is that true?|||NSG của vm-app chỉ có một quy tắc tự viết: allow-ssh-from-bastion (nguồn 10.20.254.0/26, tức AzureBastionSubnet, cổng 22, priority 100). Cả đội tin rằng 'giờ chỉ Bastion SSH vào được'. Đúng không?",
             "options": [
-              "Not quite: the Internet is blocked by DenyAllInBound, but another VM in the same VNet still reaches port 22 through the default AllowVnetInBound (65000); if you want Bastion only, add an explicit Deny rule (source VirtualNetwork or *, port 22) with a priority number LARGER than the Bastion allow rule (for example 4000) but SMALLER than the default 65000, so it sits after allow-ssh-from-bastion and before AllowVnetInBound|||Chưa hẳn: Internet bị DenyAllInBound chặn, nhưng VM khác cùng VNet vẫn vào được cổng 22 qua quy tắc mặc định AllowVnetInBound (65000); muốn chỉ Bastion thì thêm một quy tắc Deny tường minh (nguồn VirtualNetwork hoặc *, cổng 22) có số priority LỚN hơn quy tắc allow của Bastion (ví dụ 4000) nhưng NHỎ hơn 65000 mặc định, để nó đứng sau allow-ssh-from-bastion và trước AllowVnetInBound",
-              "Yes: any inbound rule you write turns off all the default rules, so only Bastion remains|||Đúng: hễ bạn viết quy tắc vào nào thì mọi quy tắc mặc định bị tắt, chỉ còn Bastion",
+              "Not quite: other VMs in the VNet still get in via AllowVnetInBound; add a Deny between 100 and 65000|||Chưa hẳn: VM cùng VNet vẫn vào qua AllowVnetInBound; thêm quy tắc Deny có số giữa 100 và 65000",
+              "Yes: any inbound rule you write turns off all the default rules, so only the Bastion subnet remains allowed|||Đúng: hễ bạn viết một quy tắc vào thì mọi quy tắc mặc định bị tắt hết, chỉ còn subnet của Bastion được vào",
               "No: the Internet can still reach port 22, because Bastion needs a rule with source * to work|||Sai: Internet vẫn vào được cổng 22, vì Bastion cần một quy tắc nguồn * mới chạy",
               "Yes: Bastion's own public IP is the only address Azure ever lets reach port 22 of a VM|||Đúng: IP công khai của chính Bastion là địa chỉ duy nhất Azure cho phép chạm cổng 22 của VM"
             ],
@@ -7121,8 +7465,8 @@ OK       n12 internet -&gt; labflow-pg:5432   cần deny      thực deny
             "question": "A customer's Tokyo office uses 10.20.5.0/24. Your LabFlow VNet is 10.20.0.0/16. Before creating a VPN Gateway, the lab checker prints ADDRESS_OVERLAP. What should you do first?|||Văn phòng Tokyo của khách dùng 10.20.5.0/24. VNet LabFlow của bạn là 10.20.0.0/16. Trước khi tạo VPN Gateway, bộ kiểm của lab in ADDRESS_OVERLAP. Việc đầu tiên nên làm là gì?",
             "options": [
               "Create the gateway anyway; BGP will work out which side owns 10.20.5.0/24|||Cứ tạo gateway; BGP sẽ tự phân xử bên nào sở hữu 10.20.5.0/24",
-              "Add a second GatewaySubnet inside 10.20.5.0/24 so the two networks meet in the middle|||Thêm một GatewaySubnet thứ hai trong 10.20.5.0/24 để hai mạng gặp nhau ở giữa",
-              "Stop and change the plan: two networks that overlap cannot be routed to each other, so renumber one side (or check whether address translation is acceptable) before building anything|||Dừng lại và đổi kế hoạch: hai mạng chồng địa chỉ không định tuyến sang nhau được, nên đánh số lại một bên (hoặc kiểm xem dịch địa chỉ có chấp nhận được không) rồi mới dựng gì đó",
+              "Add a second GatewaySubnet inside 10.20.5.0/24 so the two networks meet in the middle and each side keeps its range|||Thêm một GatewaySubnet thứ hai trong 10.20.5.0/24 để hai mạng gặp nhau ở giữa mà bên nào cũng giữ nguyên dải",
+              "Stop: overlapping networks cannot route to each other; renumber one side before building anything|||Dừng lại: hai mạng chồng địa chỉ không định tuyến được; đánh số lại một bên rồi mới dựng",
               "Nothing: the overlap only matters for peering, not for a VPN link|||Không cần làm gì: chồng địa chỉ chỉ quan trọng với peering, không với đường VPN"
             ],
             "correctIndex": 2,

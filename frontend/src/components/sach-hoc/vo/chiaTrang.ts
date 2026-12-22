@@ -29,6 +29,9 @@ export type Trang = {
   viTriH: number | null;
 };
 
+/** Phần tử DOM đứng đầu mỗi trang khi cả bài nằm trên MỘT trang dài (phong cách Cổ điển): mốc sau tiêu đề, hoặc khung bài tập. null = không có mốc. */
+export const mocTrang = (trang: readonly Trang[]): (string | null)[] => trang.map((t) => (t.viTriH !== null ? `vt-${t.viTriH}` : t.blocks[0] && 'id' in t.blocks[0] && t.blocks[0].id ? `bt-${t.blocks[0].id}` : null));
+
 const LUYEN = new Set<Block['t']>(['quiz', 'mcq', 'dictation', 'build', 'readkanji', 'write', 'phatam', 'essay', 'speak', 'luyenCau', 'giayViet', 'nganHang', 'thiNoiAi']);
 const NGUON = new Set<Block['t']>(['listen', 'passage']);
 export const laBaiLuyen = (b: Block) => LUYEN.has(b.t);

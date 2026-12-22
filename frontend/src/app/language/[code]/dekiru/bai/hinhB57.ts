@@ -136,7 +136,7 @@ const B5_HINH_TU: Lesson = {
         { q: '🚲 xe đạp', options: ['{自転車|じてんしゃ}', '{車|くるま}', '{電車|でんしゃ}', '{新幹線|しんかんせん}'], correct: 0, why: 'じてんしゃ = xe đạp. くるま = ô tô; でんしゃ = tàu điện (Bài 4).' },
         { q: '😂 "Bộ phim (đã) hay"', options: ['おもしろいでした。', 'おもしろかったです。', 'おもしろくなかったです。', 'つまらなかったです。'], correct: 1, why: 'イA quá khứ: bỏ い + かったです. Không bao giờ イA + でした.' },
         { q: '😑 chán, nhạt nhẽo', options: ['{楽|たの}しい', '{忙|いそが}しい', 'つまらない', '{安|やす}い'], correct: 2, why: 'つまらない ngược nghĩa với おもしろい.' },
-        { q: '💸 "Máy tính (đã) đắt"', options: ['パソコンは {高|たか}いでした。', 'パソコンは {安|やす}かったです。', 'パソコンは {高|たか}くなかったです。', 'パソコンは {高|たか}かったです。'], correct: 3, why: 'たかい → たかかったです. Đây chính là câu mẫu trong danh sách từ của cô.' },
+        { q: '💸 "Máy tính (đã) đắt"', options: ['パソコンは {高|たか}いでした。', 'パソコンは {安|やす}かったです。', 'パソコンは {高|たか}くなかったです。', 'パソコンは {高|たか}かったです。'], correct: 3, why: 'たかい → たかかったです. Đây chính là câu mẫu trong danh sách từ của môn.' },
         { q: '😩 "Đã vất vả"', options: ['{大変|たいへん}でした。', '{大変|たいへん}かったです。', '{暇|ひま}でした。', '{大変|たいへん}じゃありません。'], correct: 0, why: 'たいへん là ナA ⇒ quá khứ でした.' },
         { q: '😍 "Tôi thích anime Nhật"', options: ['アニメを {好|す}きです。', 'アニメが {好|す}きです。', 'アニメが ほしいです。', 'アニメは {嫌|きら}いです。'], correct: 1, why: 'Thích cái gì ⇒ が好きです, không dùng を.' },
         { q: '❓ tại sao', options: ['どこか', 'それから', 'どうして', 'どのくらい'], correct: 2, why: 'どうして = tại sao; trả lời bằng ～から.' },
@@ -217,7 +217,7 @@ const B5_SLIDE_1: Lesson = {
           nhan: ['{掃除|そうじ}します', 'ゲームを します'],
           dong: ['Thêm (chưa có hình): {洗濯|せんたく}します (giặt đồ)'],
           ro: ['sentaku shimasu'],
-          ghi: '掃除 (dọn dẹp) và 洗濯 (giặt giũ) là hai việc nhà cuối tuần — slide của cô có tranh riêng cho từng từ. Phòng thì dùng を: 部屋を掃除します.',
+          ghi: '掃除 (dọn dẹp) và 洗濯 (giặt giũ) là hai việc nhà cuối tuần — slide của môn có tranh riêng cho từng từ. Phòng thì dùng を: 部屋を掃除します.',
         },
         {
           tieuDe: 'ポイント 37 — Vました／Vませんでした',
@@ -731,7 +731,7 @@ const B5_SLIDE_3: Lesson = {
               ['休', 'HƯU', 'やす(み)', '{休|やす}み・{休|やす}みます'],
             ],
           },
-          ghi: 'Mười hai chữ đúng slide 漢字たまご 第5回 của cô. Nhóm cho dễ nhớ: thời gian (先 週 毎 午 後), việc làm (見 食 飲 買 物 行), nghỉ (休 = người 亻 tựa vào cây 木 để nghỉ).',
+          ghi: 'Mười hai chữ đúng slide 漢字たまご 第5回 của môn. Nhóm cho dễ nhớ: thời gian (先 週 毎 午 後), việc làm (見 食 飲 買 物 行), nghỉ (休 = người 亻 tựa vào cây 木 để nghỉ).',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',
@@ -940,7 +940,7 @@ const B6_SLIDE_1: Lesson = {
           tieuDe: '{新|あたら}しいことば ② — Mang theo gì',
           anh: ['automobile', 'admission-tickets', 'world-map', 'one-piece-swimsuit'],
           nhan: ['ドライブ', 'チケット', '{地図|ちず}', '{水着|みずぎ}'],
-          ghi: 'ドライブ = lái ô tô đi chơi: ドライブに行きます. Đi xem thì cần チケット, đi đường lạ cần 地図, đi biển cần 水着 — slide của cô cũng xếp từ theo kiểu "cần mang gì".',
+          ghi: 'ドライブ = lái ô tô đi chơi: ドライブに行きます. Đi xem thì cần チケット, đi đường lạ cần 地図, đi biển cần 水着 — slide của môn cũng xếp từ theo kiểu "cần mang gì".',
         },
         {
           tieuDe: 'ポイント 48 — V ませんか (Rủ)',
@@ -990,7 +990,7 @@ const B6_SLIDE_1: Lesson = {
               ['Sự kiện (Bài 6)', '**で**', '{横浜|よこはま}**で** {花火|はなび}が あります。'],
             ],
           },
-          ghi: 'Cùng động từ あります nhưng hai trợ từ: thứ "nằm" ở đâu ⇒ に; việc "diễn ra" ở đâu ⇒ で. Đề trắc nghiệm của cô rất thích hỏi chỗ này.',
+          ghi: 'Cùng động từ あります nhưng hai trợ từ: thứ "nằm" ở đâu ⇒ に; việc "diễn ra" ở đâu ⇒ で. Đề trắc nghiệm của môn rất thích hỏi chỗ này.',
         },
         {
           tieuDe: 'ポイント 52 — Đếm bằng ～{枚|まい}',
@@ -1198,7 +1198,7 @@ const B6_SLIDE_2: Lesson = {
           nhan: ['コーヒー', '{紅茶|こうちゃ}'],
           dong: ['コーヒーと {紅茶|こうちゃ}と どちらが {好|す}きですか。'],
           ro: ['Koohii to koucha to dochira ga suki desu ka.'],
-          ghi: 'Hai thứ ⇒ どちら (không dùng 何). Mỗi thứ đều có と theo sau: AとBと. Slide của cô cũng dùng tranh cà phê – trà để hỏi câu này.',
+          ghi: 'Hai thứ ⇒ どちら (không dùng 何). Mỗi thứ đều có と theo sau: AとBと. Slide của môn cũng dùng tranh cà phê – trà để hỏi câu này.',
         },
         {
           tieuDe: 'ポイント 56 — N の ほうが A です ／ どちらも',
@@ -1832,7 +1832,7 @@ const B7_SLIDE_2: Lesson = {
           nhan: ['いす', '{塩|しお}', 'コップ', 'お{皿|さら}'],
           dong: ['Thêm (chưa có hình): テーブル · {冷蔵庫|れいぞうこ} · {電子|でんし}レンジ · {砂糖|さとう} · しょうゆ'],
           ro: ['teeburu · reizouko · denshi renji · satou · shouyu'],
-          ghi: 'Slide của cô có tranh tủ lạnh, lò vi sóng, lọ đường, muối, xì dầu. Trong kho hình chưa có mấy thứ đó nên ghi chữ — học ở bài Từ vựng. お皿 nói lịch sự hơn 皿.',
+          ghi: 'Slide của môn có tranh tủ lạnh, lò vi sóng, lọ đường, muối, xì dầu. Trong kho hình chưa có mấy thứ đó nên ghi chữ — học ở bài Từ vựng. お皿 nói lịch sự hơn 皿.',
         },
         {
           tieuDe: '{新|あたら}しいことば ② — Bàn ăn',
@@ -1861,7 +1861,7 @@ const B7_SLIDE_2: Lesson = {
               ['3', 'します・{来|き}ます・N します', '{勉強|べんきょう}します・{掃除|そうじ}します'],
             ],
           },
-          ghi: 'Slide 「Cách chia nhóm động từ」 của cô: nhóm I = V[i]ます, nhóm II = V[e]ます. Bẫy lớn nhất: 切ります, 入ります trông như ngoại lệ nhưng là NHÓM 1.',
+          ghi: 'Slide 「Cách chia nhóm động từ」 của môn: nhóm I = V[i]ます, nhóm II = V[e]ます. Bẫy lớn nhất: 切ります, 入ります trông như ngoại lệ nhưng là NHÓM 1.',
         },
         {
           tieuDe: 'Thể て — nhóm 1',

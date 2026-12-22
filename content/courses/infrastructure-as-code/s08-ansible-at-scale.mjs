@@ -12275,14 +12275,15 @@ recap: ok=3 changed=0 skipped=0</div>
 mkdir -p group_vars/web roles/labflow/{defaults,vars,tasks,templates,files/{nginx,app}}
 npm install js-yaml@4
 node -e "console.log(require('node:crypto').randomBytes(24).toString('base64url'))" &gt; ../vault-pass-lab8
-chmod 600 ../vault-pass-lab8</code></pre>
+chmod 600 ../vault-pass-lab8
+grep -qxF 'vault-pass-*' ../.gitignore 2&gt;/dev/null || echo 'vault-pass-*' &gt;&gt; ../.gitignore</code></pre>
 <p>The folder tree once everything is typed:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Root lab8/</span><span class="lz-v">ansible.cfg · inventory.yml · site.yml · requirements.yml · hosts.json · .gitignore</span></div>
 <div class="lz-layer"><span class="lz-k">group_vars/web/</span><span class="lz-v">vars.yml (readable) · vault.yml (you create it in PR 2)</span></div>
 <div class="lz-layer"><span class="lz-k">roles/labflow/</span><span class="lz-v">defaults · vars · tasks · templates · files (compose.yml, nginx/, app/)</span></div>
 <div class="lz-layer"><span class="lz-k">Grading tools</span><span class="lz-v">vault-tool.mjs · repo.mjs · twice.mjs · grade.mjs</span></div>
-<div class="lz-layer"><span class="lz-k">Outside the repository</span><span class="lz-v">../vault-pass-lab8</span></div>
+<div class="lz-layer"><span class="lz-k">Outside the repository</span><span class="lz-v">../vault-pass-lab8 (the parent folder iac-lab is the Git repository of lesson 0.1, so the last line above adds this file to its .gitignore)</span></div>
 </div>
 <p>Configuration:</p>
 <p><strong><code>ansible.cfg</code></strong></p>
@@ -13387,14 +13388,15 @@ exit=0</div>
 mkdir -p group_vars/web roles/labflow/{defaults,vars,tasks,templates,files/{nginx,app}}
 npm install js-yaml@4
 node -e "console.log(require('node:crypto').randomBytes(24).toString('base64url'))" &gt; ../vault-pass-lab8
-chmod 600 ../vault-pass-lab8</code></pre>
+chmod 600 ../vault-pass-lab8
+grep -qxF 'vault-pass-*' ../.gitignore 2&gt;/dev/null || echo 'vault-pass-*' &gt;&gt; ../.gitignore</code></pre>
 <p>Cây thư mục sau khi gõ xong:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Gốc lab8/</span><span class="lz-v">ansible.cfg · inventory.yml · site.yml · requirements.yml · hosts.json · .gitignore</span></div>
 <div class="lz-layer"><span class="lz-k">group_vars/web/</span><span class="lz-v">vars.yml (đọc được) · vault.yml (bạn tạo ở PR 2)</span></div>
 <div class="lz-layer"><span class="lz-k">roles/labflow/</span><span class="lz-v">defaults · vars · tasks · templates · files (compose.yml, nginx/, app/)</span></div>
 <div class="lz-layer"><span class="lz-k">Công cụ chấm</span><span class="lz-v">vault-tool.mjs · repo.mjs · twice.mjs · grade.mjs</span></div>
-<div class="lz-layer"><span class="lz-k">Ngoài repo</span><span class="lz-v">../vault-pass-lab8</span></div>
+<div class="lz-layer"><span class="lz-k">Ngoài repo</span><span class="lz-v">../vault-pass-lab8 (thư mục cha iac-lab là kho Git của bài 0.1, nên dòng cuối ở trên thêm tệp này vào .gitignore của nó)</span></div>
 </div>
 <p>Phần cấu hình:</p>
 <p><strong><code>ansible.cfg</code></strong></p>
@@ -14535,9 +14537,9 @@ exit=0</div>
           {
             "question": "An nginx role has \"nginx_upstream_port: 3000\" in vars/main.yml. A teammate writes \"nginx_upstream_port: 3001\" in group_vars/web.yml and runs the play on the web group, with no -e. What happens?|||Role nginx có \"nginx_upstream_port: 3000\" trong vars/main.yml. Đồng đội ghi \"nginx_upstream_port: 3001\" vào group_vars/web.yml rồi chạy play trên nhóm web, không dùng -e. Chuyện gì xảy ra?",
             "options": [
-              "3001 is used, because group_vars is closer to the host than anything inside the role|||Dùng 3001, vì group_vars gần máy đích hơn mọi thứ nằm trong role",
+              "3001 is used, because group_vars is closer to the host than anything inside the role|||Dùng 3001, vì group_vars gần máy đích hơn mọi thứ được viết bên trong role",
               "The play stops with an error because one variable is defined in two places|||Play dừng và báo lỗi vì một biến được khai ở hai nơi",
-              "3000 is used without any error; the port belongs in the role’s defaults/main.yml|||Dùng 3000 mà không báo lỗi gì; cổng này phải nằm ở defaults/main.yml của role",
+              "3000 is used without any error; the port belongs in defaults/main.yml|||Dùng 3000 mà không báo lỗi gì; cổng này nên nằm ở defaults/main.yml",
               "3000 is used on the first run, then 3001 on later runs once facts are gathered|||Lần chạy đầu dùng 3000, các lần sau dùng 3001 khi đã thu thập facts"
             ],
             "correctIndex": 2,
@@ -14547,7 +14549,7 @@ exit=0</div>
           {
             "question": "A database password was committed in clear text. In the next commit a teammate ran ansible-vault encrypt on that file and pushed. What must happen now?|||Mật khẩu cơ sở dữ liệu đã bị commit dạng rõ. Ở commit kế tiếp, đồng đội chạy ansible-vault encrypt cho tệp đó rồi push. Bây giờ phải làm gì?",
             "options": [
-              "Treat it as leaked: change the password in the database itself, then store the new value in the vault|||Coi như đã lộ: đổi mật khẩu ngay trong cơ sở dữ liệu, rồi cất giá trị mới vào vault",
+              "Treat it as leaked: change the password in the database, then vault the new value|||Coi như đã lộ: đổi mật khẩu trong cơ sở dữ liệu, rồi cất giá trị mới vào vault",
               "Run ansible-vault rekey with a long random vault password, then push the file again|||Chạy ansible-vault rekey với mật khẩu vault dài và ngẫu nhiên, rồi push lại tệp",
               "Nothing more: the file at HEAD is encrypted and the secret scanner on the folder is clean|||Không cần gì thêm: tệp ở HEAD đã mã hoá và máy quét bí mật trên thư mục báo sạch",
               "Add no_log: true to every task that reads the password, so it cannot be recovered|||Thêm no_log: true cho mọi task đọc mật khẩu, để không ai lấy lại được nó"
@@ -14559,10 +14561,10 @@ exit=0</div>
           {
             "question": "Someone deletes the \"Enable the site\" task from an nginx role. Molecule stays green: the second converge reports changed=0 and verify expects HTTP 200 from port 80. Which change would catch this bug?|||Ai đó xoá task \"Enable the site\" khỏi role nginx. Molecule vẫn xanh: lần converge thứ hai báo changed=0, còn verify chờ HTTP 200 ở cổng 80. Sửa gì thì bắt được lỗi này?",
             "options": [
-              "Run the idempotence step twice more, so a missing task has time to show up|||Chạy thêm bước idempotence hai lần nữa, để task bị thiếu có dịp lộ ra",
+              "Run the idempotence step twice more, so that a missing task has enough time to show up|||Chạy thêm bước idempotence hai lần nữa, để task bị thiếu có đủ dịp lộ ra ngoài",
               "Make verify check that the rendered site file exists in sites-available|||Cho verify kiểm tệp site đã sinh ra có tồn tại trong sites-available",
               "Switch ansible-lint to the production profile so it reports the missing task|||Chuyển ansible-lint sang profile production để nó báo task bị thiếu",
-              "Make verify request the site by its Host name and expect an answer only that site gives|||Cho verify gọi site bằng đúng tên Host và chờ câu trả lời chỉ site đó mới đưa ra"
+              "Make verify call the site by its Host name and expect an answer only it gives|||Cho verify gọi site bằng đúng tên Host và chờ câu trả lời chỉ nó mới có"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -14597,7 +14599,7 @@ exit=0</div>
             "options": [
               "Only set any_unparsed_is_failed = True in ansible.cfg so empty lists stop the run|||Chỉ cần đặt any_unparsed_is_failed = True trong ansible.cfg để danh sách rỗng làm dừng lượt chạy",
               "Cache the inventory, so the last good host list is used whenever the token fails|||Bật cache cho inventory, để token hỏng thì vẫn dùng danh sách máy tốt gần nhất",
-              "Make the script exit non-zero on API errors, and check the expected hosts before the playbook|||Cho script thoát mã khác 0 khi API lỗi, và kiểm số máy mong đợi trước khi chạy playbook",
+              "Make the script exit non-zero on API errors, and check the host list before the run|||Cho script thoát mã khác 0 khi API lỗi, và kiểm danh sách máy trước khi chạy playbook",
               "Turn host_key_checking off so that unreachable hosts are reported as failures|||Tắt host_key_checking để máy không tới được bị báo là lỗi"
             ],
             "correctIndex": 2,
@@ -14620,7 +14622,7 @@ exit=0</div>
             "question": "You review a pull request on an inherited role. A shell task runs: echo \"vm.swappiness=10\" >> /etc/sysctl.conf. The author added changed_when: false, and the second run now shows changed=0. What do you write in the review?|||Bạn review pull request của một role nhận bàn giao. Một task shell chạy: echo \"vm.swappiness=10\" >> /etc/sysctl.conf. Tác giả thêm changed_when: false, và lần chạy hai giờ báo changed=0. Bạn ghi gì trong review?",
             "options": [
               "Approve: changed=0 on the second run is the definition of an idempotent task|||Duyệt: lần hai changed=0 chính là định nghĩa của một task idempotent",
-              "Request changes: the line is still appended every run; use a module that checks the current state|||Yêu cầu sửa: mỗi lượt vẫn nối thêm một dòng; dùng module biết kiểm trạng thái hiện có",
+              "Request changes: the line is still appended every run; use a state-aware module|||Yêu cầu sửa: mỗi lượt vẫn nối thêm một dòng; dùng module biết xem trạng thái",
               "Approve once the task is also tagged so Molecule skips it in the idempotence step|||Duyệt sau khi gắn thêm tag để Molecule bỏ qua task này ở bước idempotence",
               "Request changes: replace changed_when: false with ignore_errors: true to keep the log clean|||Yêu cầu sửa: thay changed_when: false bằng ignore_errors: true cho log sạch"
             ],

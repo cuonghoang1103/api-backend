@@ -3,20 +3,10 @@
   "body": "Python là ngôn ngữ chung của khoa học dữ liệu: gần như mọi thư viện bạn sẽ dùng sau này (NumPy, pandas, scikit-learn, PyTorch) đều có giao diện chính bằng Python. Giai đoạn này không nhằm biến bạn thành lập trình viên backend, mà để bạn đọc và viết được code đủ trôi chảy để không bị vướng khi làm phân tích.\n\n### Vì sao cần biết\nMột Data Scientist dành phần lớn thời gian viết script làm sạch dữ liệu, thử mô hình và dựng pipeline. Nếu cú pháp còn lúng túng, bạn sẽ mất sức vào chuyện `KeyError` hay vòng lặp thay vì vào câu hỏi dữ liệu.\n\n### Ý chính cần nắm\n- **Kiểu dữ liệu cơ bản**: `int`, `float`, `str`, `bool`, và bốn cấu trúc `list`, `tuple`, `dict`, `set`. Biết khi nào dùng cái nào (ví dụ `dict` để tra cứu theo khoá, `set` để loại trùng).\n- **Điều khiển luồng và hàm**: `if/elif/else`, `for`, `while`, định nghĩa hàm với tham số mặc định, trả về nhiều giá trị.\n- **Comprehension**: `[x**2 for x in nums if x > 0]` là cách viết ngắn gọn mà code dữ liệu dùng rất nhiều.\n- **Module, package và môi trường ảo**: `import`, `pip install`, `venv` — để dự án của bạn chạy lại được trên máy khác.\n- **Đọc/ghi file và xử lý lỗi**: `with open(...)`, `try/except`, đọc CSV/JSON.\n- **Nhập môn NumPy và pandas**: mảng, DataFrame, lọc và nhóm dữ liệu (sẽ đào sâu ở các bước sau).\n\n### Thử ngay\n```python\nfrom collections import Counter\n\ntext = \"to be or not to be\"\ndem = Counter(text.split())\nprint(dem.most_common(2))   # [('to', 2), ('be', 2)]\n```\nĐoạn code này đã dùng chuỗi, list, dict (Counter là một dict đặc biệt) và hàm có sẵn.\n\n### Lỗi hay gặp\n- Dùng `list` làm giá trị mặc định của tham số hàm (`def f(x=[])`): danh sách bị dùng chung giữa các lần gọi.\n- Gán `b = a` rồi tưởng đã sao chép list; thực ra hai tên trỏ cùng một đối tượng, cần `a.copy()`.\n- Cài thư viện thẳng vào Python hệ thống thay vì môi trường ảo, về sau xung đột phiên bản.\n\n### Tự kiểm tra\n1. Khác nhau giữa `list` và `tuple`, và vì sao `tuple` dùng được làm khoá của `dict`?\n2. Viết một comprehension trả về bình phương các số chẵn trong `range(10)`.\n3. Môi trường ảo giải quyết vấn đề gì?",
   "lessons": [
    {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-1-1-basics",
-    "ten": "1.1 — Python cơ bản: biến, kiểu, nhập/xuất",
-    "nguon": "Python programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-3-1-data-structures",
-    "ten": "3.1 — Cấu trúc dữ liệu: list, tuple, dict, set",
-    "nguon": "Python programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
+    "href": "/code-lab/python",
+    "ten": "Python",
+    "nguon": "Code Lab · luyện có chấm",
+    "kieu": "code-lab"
    },
    {
     "href": "/courses/apo201c-advanced-python-with-oop/learn?lessonSlug=apo201c-6-1-modules-venv",
@@ -33,12 +23,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
-   },
-   {
-    "href": "/code-lab/python",
-    "ten": "Python",
-    "nguon": "Code Lab · luyện có chấm",
-    "kieu": "code-lab"
    }
   ]
  },
@@ -46,36 +30,12 @@
   "body": "Machine Learning là toán được viết thành code: dữ liệu là ma trận, huấn luyện là tối thiểu hoá một hàm bằng đạo hàm, và dự đoán là suy luận xác suất. Bạn không cần toán ở mức nhà toán học, nhưng cần đủ để đọc hiểu công thức trong tài liệu và biết vì sao một mô hình hành xử như vậy.\n\n### Ba mảng cần học, theo thứ tự\n1. **Đại số tuyến tính**: vector, ma trận, phép nhân ma trận, chuyển vị, nghịch đảo, trị riêng/vector riêng. Một bảng dữ liệu `n` dòng, `d` cột chính là ma trận `n × d`; hồi quy tuyến tính, PCA, mạng nơ-ron đều là phép nhân ma trận.\n2. **Giải tích**: đạo hàm, đạo hàm riêng, gradient, quy tắc chuỗi. Gradient chỉ hướng làm hàm mất mát tăng nhanh nhất, nên đi ngược lại là cách mô hình học.\n3. **Xác suất**: xác suất có điều kiện, định lý Bayes, kỳ vọng, phương sai, các phân phối thường gặp (chuẩn, Bernoulli, nhị thức). Nền cho thống kê và mô hình xác suất.\n\n### Vì sao cần biết\n- Hiểu vì sao chuẩn hoá đặc trưng giúp gradient descent hội tụ nhanh hơn.\n- Hiểu hàm mất mát cross-entropy vì sao xuất hiện trong phân loại.\n- Debug khi kích thước (shape) ma trận không khớp hoặc loss thành `NaN`.\n\n### Ví dụ nhỏ\nHồi quy tuyến tính chỉ là bài toán tìm vector trọng số `w` để `X @ w` gần `y` nhất:\n```python\nimport numpy as np\n\nX = np.array([[1, 1], [1, 2], [1, 3]])   # cột đầu toàn 1 = hệ số chặn\ny = np.array([2, 3, 4])\nw, *_ = np.linalg.lstsq(X, y, rcond=None)\nprint(w)   # xấp xỉ [1. 1.]  ->  y = 1 + 1*x\n```\n\n### Lỗi hay gặp\n- Học toán như môn thi, không gắn với code; nên vừa học vừa dùng NumPy để kiểm lại từng phép tính.\n- Nhầm nhân từng phần tử (`*`) với nhân ma trận (`@`).\n- Bỏ qua trực giác hình học (vector là mũi tên, ma trận là phép biến đổi), chỉ nhớ công thức.\n\n### Tự kiểm tra\n1. Ma trận `3×4` nhân ma trận `4×2` ra kích thước nào?\n2. Gradient của hàm nhiều biến cho ta biết điều gì?\n3. Định lý Bayes dùng để làm gì?",
   "lessons": [
    {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-1-1-linear-algebra",
-    "ten": "M1.1 — Đại số tuyến tính cho ML",
-    "nguon": "Machine Learning · Module 1 — Math for ML",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-1-2-gradient-descent",
-    "ten": "M1.2 — Giải tích, gradient & gradient descent",
-    "nguon": "Machine Learning · Module 1 — Math for ML",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/maa102-linear-algebra/learn?lessonSlug=maa102-3-1-matrices",
     "ten": "3.1 — Ma trận & phép toán ma trận",
     "nguon": "Linear Algebra · Chapter 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAA102"
-   },
-   {
-    "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-3-1-bayes",
-    "ten": "3.1 — Định lý Bayes",
-    "nguon": "Introduction to Probability · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IPY111"
    }
   ]
  },
@@ -86,14 +46,6 @@
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-1-1",
     "ten": "1.1 — Khoa học dữ liệu là gì: quy trình từ câu hỏi tới quyết định",
     "nguon": "Data Science · Chương 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
-   },
-   {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-4-1-eda",
-    "ten": "4.1 — Phân tích khám phá (EDA)",
-    "nguon": "Data Science · Chapter 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
@@ -214,22 +166,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL303m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-2-cnn-cases-apps",
-    "ten": "4.2 — Kiến trúc kinh điển & ứng dụng",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-2-3-exercise",
-    "ten": "Bài tập 1 — sentiment với HuggingFace",
-    "nguon": "Deep Learning · Module 2 — Sequences & Transformers",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL303m"
    }
   ]
  },
@@ -274,14 +210,6 @@
   "body": "Đại số tuyến tính và giải tích là hai trụ toán của Machine Learning: cái đầu cho ta ngôn ngữ biểu diễn dữ liệu và mô hình, cái sau cho ta cách làm mô hình học.\n\n### Đại số tuyến tính\nMột **vector** là danh sách số, ví dụ một điểm dữ liệu với `d` đặc trưng. Một **ma trận** là bảng số, có hai cách nhìn: bảng dữ liệu (mỗi dòng một mẫu) hoặc phép biến đổi tuyến tính (kéo giãn, xoay, chiếu vector).\n- **Tích vô hướng** `a·b` đo mức \"cùng hướng\" của hai vector; nằm sau độ tương đồng cosine và mọi tầng tuyến tính của mạng nơ-ron.\n- **Nhân ma trận**: `A (m×n)` nhân `B (n×p)` ra `(m×p)`; số cột của A phải bằng số dòng của B.\n- **Nghịch đảo, định thức, hạng**: cho biết hệ phương trình có nghiệm duy nhất hay không.\n- **Trị riêng, vector riêng**: hướng mà phép biến đổi chỉ co giãn; PCA chính là tìm các hướng đó của ma trận hiệp phương sai.\n\n### Giải tích\n**Đạo hàm** là tốc độ thay đổi; với hàm nhiều biến ta có **đạo hàm riêng** và **gradient** (vector gom các đạo hàm riêng) chỉ hướng tăng nhanh nhất. **Quy tắc chuỗi** cho phép tính đạo hàm của hàm hợp, và chính nó là cốt lõi của lan truyền ngược.\n\n### Vì sao cần biết\nHuấn luyện mô hình là tìm tham số làm hàm mất mát nhỏ nhất; ta làm bằng cách đi ngược hướng gradient. Không hiểu gradient thì learning rate, loss `NaN` hay vanishing gradient chỉ còn là ma thuật.\n\n### Kiểm chứng bằng code\n```python\nimport numpy as np\n\nA = np.array([[2.0, 0.0], [0.0, 1.0]])\nvals, vecs = np.linalg.eig(A)\nprint(vals)   # [2. 1.]  -> A kéo giãn gấp đôi theo trục x\n\n# đạo hàm số của f(x) = x**2 tại x = 3 (đúng là 6)\nf = lambda x: x**2\nh = 1e-5\nprint((f(3 + h) - f(3 - h)) / (2 * h))\n```\n\n### Lỗi hay gặp\n- Nhầm `A @ B` với `A * B` (nhân từng phần tử) trong NumPy.\n- Quên rằng nhân ma trận không giao hoán: `AB` thường khác `BA`.\n- Chỉ nhớ công thức đạo hàm mà không hiểu ý nghĩa hình học (độ dốc).\n\n### Tự kiểm tra\n1. `A` có kích thước `5×3`, `B` có `3×2`; `AB` có kích thước nào?\n2. Gradient của `f(x, y) = x² + 3y` là gì?\n3. Vì sao quy tắc chuỗi quan trọng với mạng nơ-ron?",
   "lessons": [
    {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-1-1-linear-algebra",
-    "ten": "M1.1 — Đại số tuyến tính cho ML",
-    "nguon": "Machine Learning · Module 1 — Math for ML",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/maa102-linear-algebra/learn?lessonSlug=maa102-3-1-matrices",
     "ten": "3.1 — Ma trận & phép toán ma trận",
     "nguon": "Linear Algebra · Chapter 3",
@@ -296,22 +224,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAA102"
-   },
-   {
-    "href": "/courses/cal111-calculus-i/learn?lessonSlug=cal111-3-1-derivatives",
-    "ten": "3.1 — Đạo hàm & quy tắc",
-    "nguon": "Calculus I · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CAL111"
-   },
-   {
-    "href": "/courses/mac103-calculus/learn?lessonSlug=mac103-7-1-multivariable",
-    "ten": "7.1 — Hàm nhiều biến, đạo hàm riêng & gradient",
-    "nguon": "Calculus · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "MAC103"
    }
   ]
  },
@@ -319,33 +231,9 @@
   "body": "Xác suất là ngôn ngữ để nói về sự bất định, và gần như mọi mô hình học máy đều có một cách hiểu xác suất ẩn bên trong. Với Data Scientist, ba ý cần nắm chắc là xác suất có điều kiện, định lý Bayes và các phân phối thường gặp.\n\n### Ý chính\n- **Xác suất có điều kiện** `P(A|B)`: xác suất của A khi đã biết B xảy ra.\n- **Định lý Bayes**: `P(A|B) = P(B|A) · P(A) / P(B)`. Nó cho phép đảo chiều điều kiện và cập nhật niềm tin khi có bằng chứng.\n- **Biến ngẫu nhiên, kỳ vọng, phương sai**: tóm tắt giá trị trung bình và độ dao động.\n- **Phân phối quen thuộc**: Bernoulli/nhị thức (đếm thành công), Poisson (đếm sự kiện hiếm), chuẩn (đo lường có nhiễu).\n- **Luật số lớn, định lý giới hạn trung tâm**: lý do trung bình mẫu ổn định và hay xấp xỉ chuẩn.\n\n### Ví dụ: bẫy tỉ lệ nền\nMột xét nghiệm đúng 99% (cả dương và âm), bệnh chỉ chiếm 1% dân số. Người có kết quả dương tính thực sự bị bệnh với xác suất bao nhiêu?\n```python\np_benh = 0.01\np_duong_neu_benh = 0.99\np_duong_neu_khoe = 0.01\np_duong = p_duong_neu_benh * p_benh + p_duong_neu_khoe * (1 - p_benh)\nprint(p_duong_neu_benh * p_benh / p_duong)   # 0.5\n```\nChỉ khoảng 50%, không phải 99%, vì số người khoẻ rất đông nên dương tính giả cũng nhiều.\n\n### Lỗi hay gặp\n- Nhầm `P(A|B)` với `P(B|A)`.\n- Bỏ qua tỉ lệ nền (prior) khi diễn giải kết quả dương tính.",
   "lessons": [
    {
-    "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-2-1-conditional",
-    "ten": "2.1 — Xác suất có điều kiện",
-    "nguon": "Introduction to Probability · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IPY111"
-   },
-   {
     "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-ts-3-3",
     "ten": "3.3 — Quy tắc Bayes: cập nhật niềm tin theo bằng chứng",
     "nguon": "Introduction to Probability · Chương 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IPY111"
-   },
-   {
-    "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-5-1-discrete-dists",
-    "ten": "5.1 — Phân phối rời rạc quan trọng",
-    "nguon": "Introduction to Probability · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IPY111"
-   },
-   {
-    "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-7-1-continuous-dists",
-    "ten": "7.1 — Phân phối liên tục quan trọng",
-    "nguon": "Introduction to Probability · Chapter 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "IPY111"
@@ -364,44 +252,12 @@
   "body": "Hầu hết các bài toán học máy cuối cùng quy về một việc: tìm tham số làm một hàm mất mát nhỏ nhất. Tối ưu hoá là bộ công cụ để làm việc đó, và phương pháp số là cách máy tính thực hiện nó với số thực hữu hạn.\n\n### Gradient descent\nÝ tưởng: tại tham số hiện tại `θ`, tính gradient `∇L(θ)` rồi bước ngược hướng đó:\n`θ ← θ − η · ∇L(θ)`, với `η` là **learning rate**. Quá nhỏ thì học chậm, quá lớn thì dao động hoặc phân kỳ.\n\n### Các biến thể quan trọng\n- **Batch / mini-batch / stochastic (SGD)**: tính gradient trên toàn bộ dữ liệu, một lô nhỏ, hoặc một mẫu. Mini-batch là lựa chọn thực tế: nhanh, nhiễu vừa phải.\n- **Momentum**: giữ \"đà\" của các bước trước để vượt qua vùng phẳng và giảm dao động.\n- **RMSProp, Adam**: điều chỉnh bước theo từng tham số dựa trên lịch sử gradient; Adam là mặc định phổ biến khi huấn luyện mạng nơ-ron.\n- **Newton và tựa Newton** dùng thêm thông tin đạo hàm bậc hai, hội tụ nhanh hơn nhưng đắt khi số tham số lớn.\n\n### Lồi và không lồi\nVới hàm **lồi** (hồi quy tuyến tính, hồi quy logistic), mọi cực tiểu địa phương cũng là toàn cục. Mạng nơ-ron thì không lồi, có nhiều cực tiểu địa phương và điểm yên ngựa; thực tế vẫn tìm được lời giải đủ tốt.\n\n### Vấn đề số\nSố thực dấu phẩy động có sai số làm tròn. Tính `log(softmax(x))` ngây thơ có thể tràn số, nên dùng kỹ thuật ổn định như trừ giá trị lớn nhất trước khi lấy mũ.\n\n### Ví dụ gradient descent từ đầu\n```python\n# cực tiểu hoá f(w) = (w - 3)**2, đạo hàm 2*(w - 3)\nw, lr = 0.0, 0.1\nfor _ in range(50):\n    w -= lr * 2 * (w - 3)\nprint(w)   # rất gần 3\n```\nThử `lr = 1.1` và bạn sẽ thấy `w` phân kỳ.\n\n### Lỗi hay gặp\n- Không chuẩn hoá đặc trưng, làm bề mặt hàm mất mát méo và gradient descent hội tụ chậm.\n- Chọn learning rate bằng cảm tính mà không vẽ đường loss theo bước.\n- Dừng khi loss giảm chậm mà quên rằng có thể đang ở vùng phẳng chứ chưa phải cực tiểu.\n\n### Tự kiểm tra\n1. Vì sao mini-batch thường được ưu tiên hơn batch đầy đủ?\n2. Momentum giải quyết điều gì?\n3. Loss tăng vọt lên rồi thành `NaN`; nghi ngờ đầu tiên của bạn là gì?",
   "lessons": [
    {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-1-2-gradient-descent",
-    "ten": "M1.2 — Giải tích, gradient & gradient descent",
-    "nguon": "Machine Learning · Module 1 — Math for ML",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/mao303-optimization/learn?lessonSlug=mao303-4-1-gradient",
     "ten": "4.1 — Phương pháp gradient",
     "nguon": "Optimization · Chapter 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAO303"
-   },
-   {
-    "href": "/courses/cvo201-convex-optimization/learn?lessonSlug=cvo201-5-1-unconstrained",
-    "ten": "5.1 — Thuật toán không ràng buộc: gradient descent & Newton",
-    "nguon": "Convex Optimization · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CVO201"
-   },
-   {
-    "href": "/courses/cvo201-convex-optimization/learn?lessonSlug=cvo201-7-1-stochastic-sgd",
-    "ten": "7.1 — Tối ưu ngẫu nhiên & SGD cho học máy",
-    "nguon": "Convex Optimization · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CVO201"
-   },
-   {
-    "href": "/courses/mac103-calculus/learn?lessonSlug=mac103-8-1-multiple-integrals-gd",
-    "ten": "8.1 — Tích phân bội & gradient descent trong ML/robotics",
-    "nguon": "Calculus · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "MAC103"
    }
   ]
  },
@@ -536,14 +392,6 @@
     "ma": "EDA301"
    },
    {
-    "href": "/courses/ama401-advanced-methods-for-data-analysis/learn?lessonSlug=ama401-6-1-time-series",
-    "ten": "6.1 — Chuỗi thời gian: phân rã, ARIMA & dự báo",
-    "nguon": "Advanced Methods for Data Analysis · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AMA401"
-   },
-   {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-flm-b019",
     "ten": "📑 Buổi 19 — \"Chapter 6 Univariate time-series modeling and forecasting (cont)",
     "nguon": "Research Methods &amp; Quantitative Analysis · FLM 6 · Chapter 6 Univariate time-series",
@@ -631,36 +479,12 @@
   "body": "Python chiếm vị trí trung tâm trong khoa học dữ liệu nhờ cú pháp dễ đọc và hệ sinh thái thư viện khổng lồ. Bước này tập trung vào phần Python bạn dùng hằng ngày khi làm dữ liệu, không phải toàn bộ ngôn ngữ.\n\n### Ý chính\n- **Cấu trúc dữ liệu**: `list` (có thứ tự, sửa được), `tuple` (bất biến), `dict` (khoá → giá trị), `set` (không trùng). Biết độ phức tạp tra cứu: `x in set` nhanh hơn nhiều so với `x in list`.\n- **Hàm và comprehension**: chia code thành hàm nhỏ có tên rõ; `[f(x) for x in xs if cond]` thay cho vòng lặp ngắn.\n- **Module và môi trường ảo**: mỗi dự án một môi trường (`python -m venv .venv`), ghim phiên bản trong `requirements.txt` để người khác tái lập được kết quả.\n- **File và định dạng**: đọc/ghi CSV, JSON, dùng `with open(...)` để file luôn được đóng.\n- **Xử lý lỗi**: `try/except` đúng chỗ, không nuốt lỗi âm thầm.\n- **Thư viện lõi cho dữ liệu**: NumPy (mảng số), pandas (bảng), matplotlib/seaborn (vẽ), scikit-learn (mô hình).\n\n### Ví dụ tổng hợp\n```python\nimport csv\nfrom collections import defaultdict\n\ntong = defaultdict(float)\nwith open(\"don_hang.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    for dong in csv.DictReader(f):\n        tong[dong[\"khach_hang\"]] += float(dong[\"so_tien\"])\n\ntop3 = sorted(tong.items(), key=lambda kv: kv[1], reverse=True)[:3]\nprint(top3)\n```\nVòng lặp này gồm dict, hàm sắp xếp với `lambda`, và quản lý file bằng `with`.\n\n### Lỗi hay gặp\n- Không dùng môi trường ảo, rồi \"máy tôi chạy được\" nhưng máy bạn thì không.\n- Sửa list trong lúc lặp qua nó.\n- Viết vòng lặp Python thuần trên hàng triệu dòng thay vì thao tác vector hoá bằng NumPy/pandas.\n- Tên biến vô nghĩa (`df2`, `tmp`) khiến notebook không đọc nổi sau một tuần.\n\n### Tự kiểm tra\n1. Khi nào dùng `set` thay cho `list`?\n2. Vì sao nên dùng `with open(...)`?\n3. Môi trường ảo và `requirements.txt` phối hợp để làm gì?",
   "lessons": [
    {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-2-1-python-numpy-pandas",
-    "ten": "2.1 — Python cho DS (numpy & pandas)",
-    "nguon": "Data Science · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
-   },
-   {
     "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-1-1-python-basics",
     "ten": "1.1 — Python cơ bản cho phân tích kinh doanh",
     "nguon": "Python for Business Analytics · Chapter 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PBA301"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-3-1-data-structures",
-    "ten": "3.1 — Cấu trúc dữ liệu: list, tuple, dict, set",
-    "nguon": "Python programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/apo201c-advanced-python-with-oop/learn?lessonSlug=apo201c-6-1-modules-venv",
-    "ten": "6.1 — Module, package & môi trường ảo",
-    "nguon": "Advanced Python with OOP · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "APO201c"
    },
    {
     "href": "/code-lab/python",
@@ -717,14 +541,6 @@
     "ma": "PBA301"
    },
    {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-3-1-pandas",
-    "ten": "3.1 — pandas: Series/DataFrame, đọc/ghi dữ liệu",
-    "nguon": "Python for Business Analytics · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
-   {
     "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-4-1-cleaning",
     "ten": "4.1 — Làm sạch & biến đổi dữ liệu",
     "nguon": "Python for Business Analytics · Chapter 4",
@@ -763,13 +579,13 @@
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-5-gitignore",
     "ten": "1.5 — .gitignore, và thứ không bao giờ được commit",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-11-3",
@@ -812,14 +628,6 @@
   "body": "Làm sạch dữ liệu là chuẩn bị dữ liệu thô thành dạng phân tích được, và thường chiếm phần lớn thời gian của một dự án. Dữ liệu thật hầu như luôn có giá trị thiếu, trùng lặp, sai kiểu và ngoại lai; bỏ qua chúng thì \"rác vào, rác ra\" (garbage in, garbage out).\n\n### Quy trình gợi ý\n1. **Nhìn tổng quan**: kích thước, kiểu từng cột, số giá trị thiếu, mẫu vài dòng.\n2. **Sửa kiểu và định dạng**: chuỗi số thành số, ngày thành `datetime`, chuẩn hoá chữ hoa/thường, khoảng trắng.\n3. **Loại trùng lặp** theo khoá nghiệp vụ hợp lý.\n4. **Xử lý giá trị thiếu** (xem dưới).\n5. **Xử lý ngoại lai**: phát hiện rồi quyết định giữ, giới hạn (winsorize) hay loại.\n6. **Kiểm tra tính hợp lý**: tuổi âm, ngày kết thúc trước ngày bắt đầu, tổng không khớp.\n\n### Giá trị thiếu: hiểu cơ chế trước khi điền\n- **MCAR**: thiếu hoàn toàn ngẫu nhiên, bỏ dòng thường ít gây chệch.\n- **MAR**: xác suất thiếu phụ thuộc biến khác đã quan sát.\n- **MNAR**: thiếu vì chính giá trị đó (người thu nhập cao né khai thu nhập); khó nhất, cần suy nghĩ kỹ.\nĐiền bằng trung vị là cách đơn giản; nên thêm cột chỉ báo \"đã bị thiếu\" vì việc thiếu đôi khi tự nó mang thông tin.\n\n### Ví dụ pandas\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"khach_hang.csv\")\ndf = df.drop_duplicates(subset=\"ma_khach\")\ndf[\"luong\"] = pd.to_numeric(df[\"luong\"], errors=\"coerce\")\ndf[\"luong_thieu\"] = df[\"luong\"].isna()\ndf[\"luong\"] = df[\"luong\"].fillna(df[\"luong\"].median())\n\nq1, q3 = df[\"luong\"].quantile([0.25, 0.75])\niqr = q3 - q1\nngoai_lai = (df[\"luong\"] < q1 - 1.5 * iqr) | (df[\"luong\"] > q3 + 1.5 * iqr)\nprint(ngoai_lai.sum())\n```\n\n### Lỗi hay gặp\n- Tính trung vị/trung bình để điền trên toàn bộ dữ liệu trước khi chia train/test (rò rỉ); hãy học giá trị điền chỉ từ tập train.\n- Xoá ngoại lai chỉ vì \"trông lạ\"; đôi khi đó chính là hiện tượng đáng quan tâm nhất.\n- Làm sạch bằng thao tác tay trong Excel không ghi lại, nên không tái lập được.\n\n### Tự kiểm tra\n1. Vì sao phải hiểu cơ chế thiếu (MCAR/MAR/MNAR) trước khi điền?\n2. Quy tắc 1,5 × IQR xác định ngoại lai thế nào?\n3. Vì sao việc làm sạch nên nằm trong code thay vì thao tác tay?",
   "lessons": [
    {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-3-1-cleaning",
-    "ten": "3.1 — Thu thập & làm sạch dữ liệu",
-    "nguon": "Data Science · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
-   },
-   {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-3-2",
     "ten": "3.2 — Kiểu dữ liệu, bản ghi trùng và giá trị thiếu",
     "nguon": "Data Science · Chương 3",
@@ -856,14 +664,6 @@
  "Exploratory Data Analysis › Trực quan hoá (Matplotlib/Seaborn)": {
   "body": "Trực quan hoá là cách nhanh nhất để thấy phân phối, xu hướng và điểm bất thường trong dữ liệu mà bảng số che khuất. Matplotlib là thư viện vẽ nền của Python; seaborn xây trên nó và cho biểu đồ thống kê đẹp hơn với ít code hơn.\n\n### Chọn biểu đồ theo câu hỏi\n- **Phân phối của một biến số**: histogram, boxplot, biểu đồ mật độ.\n- **So sánh giữa các nhóm**: biểu đồ cột, boxplot theo nhóm.\n- **Quan hệ giữa hai biến số**: scatter plot (thêm đường hồi quy để thấy xu hướng).\n- **Thay đổi theo thời gian**: biểu đồ đường.\n- **Tương quan nhiều biến**: heatmap của ma trận tương quan.\n\n### Nguyên tắc để biểu đồ không nói dối\n- Trục cột nên bắt đầu từ 0; cắt trục làm chênh lệch nhỏ trông như lớn.\n- Gắn nhãn trục, đơn vị và tiêu đề; chú thích khi dùng nhiều màu.\n- Bớt \"mực thừa\": lưới dày, hiệu ứng 3D, quá nhiều màu.\n- Dùng bảng màu thân thiện với người mù màu.\n\n### Ví dụ\n```python\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\ndf = sns.load_dataset(\"tips\")\nfig, axes = plt.subplots(1, 2, figsize=(10, 4))\nsns.histplot(df[\"total_bill\"], kde=True, ax=axes[0])\nsns.boxplot(data=df, x=\"day\", y=\"tip\", ax=axes[1])\naxes[0].set_title(\"Phân phối hoá đơn\")\naxes[1].set_title(\"Tiền tip theo ngày\")\nplt.tight_layout()\nplt.show()\n```\n\n### Lỗi hay gặp\n- Biểu đồ tròn với quá nhiều lát, khó so sánh.\n- Hai trục tung khác thang để \"ép\" ra tương quan.\n- Chỉ nhìn trung bình mà không vẽ phân phối; hai nhóm cùng trung bình có thể khác hẳn về hình dạng.\n\n### Tự kiểm tra\n1. Chọn biểu đồ nào để so sánh phân phối thu nhập giữa ba thành phố?\n2. Vì sao cắt trục tung của biểu đồ cột là gây hiểu lầm?\n3. Seaborn làm gì mà matplotlib thuần không làm gọn bằng?",
   "lessons": [
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá với matplotlib & seaborn",
-    "nguon": "Python for Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
    {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-3",
     "ten": "4.3 — Trực quan hoá với matplotlib: chọn và dựng biểu đồ trung thực",
@@ -914,14 +714,6 @@
  "Exploratory Data Analysis › Trực quan hoá nâng cao (Advanced Visualization)": {
   "body": "Matplotlib và seaborn đủ cho biểu đồ tĩnh; khi cần người đọc **tương tác** (rê chuột xem giá trị, lọc, phóng to) thì chuyển sang thư viện như Plotly, hoặc dựng dashboard để người không biết code tự khám phá.\n\n### Ý chính\n- **Plotly** (Python) tạo biểu đồ tương tác chỉ với vài dòng, xuất ra HTML nhúng được vào báo cáo.\n- **Dashboard** gom nhiều biểu đồ cùng bộ lọc. Có thể dựng bằng code (Dash, Streamlit) hoặc công cụ BI (Power BI, Tableau).\n- **Thiết kế dashboard**: đặt chỉ số quan trọng nhất ở trên cùng, nhóm theo chủ đề, giữ số biểu đồ vừa phải, mỗi biểu đồ trả lời một câu hỏi.\n- **Kể chuyện bằng dữ liệu (data storytelling)**: bối cảnh, phát hiện chính, hành động đề xuất; một thông điệp rõ ràng thay vì mười biểu đồ.\n\n### Ví dụ\n```python\nimport plotly.express as px\n\ndf = px.data.gapminder().query(\"year == 2007\")\nfig = px.scatter(df, x=\"gdpPercap\", y=\"lifeExp\", size=\"pop\", color=\"continent\",\n                 hover_name=\"country\", log_x=True)\nfig.show()\n```\n\n### Lưu ý\nBiểu đồ tương tác không thay thế được việc chọn đúng loại biểu đồ: một biểu đồ xấu vẫn xấu dù có tooltip. Trên web, các bài hiện có tập trung vào nguyên tắc chọn biểu đồ, thiết kế dashboard và kể chuyện bằng dữ liệu; thư viện Plotly cụ thể bạn nên đọc thêm tài liệu chính thức.",
   "lessons": [
-   {
-    "href": "/courses/idv301-interactive-data-visualization-for-business-analytics/learn?lessonSlug=idv301-2-1-chart-selection",
-    "ten": "2.1 — Chọn loại biểu đồ phù hợp dữ liệu",
-    "nguon": "Interactive Data Visualization for Business Analytics · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IDV301"
-   },
    {
     "href": "/courses/idv301-interactive-data-visualization-for-business-analytics/learn?lessonSlug=idv301-7-1-dashboard-design",
     "ten": "7.1 — Thiết kế dashboard hiệu quả & tương tác: filter & drill-down",
@@ -982,14 +774,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-7-1-regression",
-    "ten": "7.1 — Hồi quy & dự báo kinh doanh cơ bản",
-    "nguon": "Python for Business Analytics · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
    }
   ]
  },
@@ -1058,14 +842,6 @@
     "ma": "DSI201"
    },
    {
-    "href": "/courses/ama401-advanced-methods-for-data-analysis/learn?lessonSlug=ama401-4-1-resampling",
-    "ten": "4.1 — Resampling: cross-validation & bootstrap",
-    "nguon": "Advanced Methods for Data Analysis · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AMA401"
-   },
-   {
     "href": "/courses/dtm301-data-mining-and-predictive-analytics/learn?lessonSlug=dtm301-7-1-model-evaluation",
     "ten": "7.1 — Đánh giá mô hình & overfitting",
     "nguon": "Data Mining and Predictive Analytics · Chapter 7",
@@ -1095,14 +871,6 @@
     "ma": "DAM311"
    },
    {
-    "href": "/courses/dam311-data-mining-i/learn?lessonSlug=dam311-7-1-clustering",
-    "ten": "7.1 — Phân cụm: k-means, phân cấp, DBSCAN",
-    "nguon": "Data mining I · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DAM311"
-   },
-   {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-9-2",
     "ten": "9.2 — Chọn k và vượt ra ngoài k-means: silhouette, phân cụm phân cấp, DBSCAN",
     "nguon": "Data Science · Chương 9",
@@ -1123,30 +891,6 @@
  "Deep Learning › Mạng Nơ-ron (Neural Networks)": {
   "body": "Mạng nơ-ron (neural network) là hàm có rất nhiều tham số học được, xếp thành các tầng. Mỗi **nơ-ron** tính tổng có trọng số của đầu vào cộng độ chệch rồi đưa qua hàm kích hoạt phi tuyến: `a = f(w·x + b)`.\n\n### Cấu trúc và dòng dữ liệu\n- **Perceptron**: một nơ-ron, mạng đơn giản nhất.\n- **Mạng nhiều tầng (MLP)**: tầng vào, một hay nhiều tầng ẩn, tầng ra. Dữ liệu đi từ vào đến ra (lan truyền tiến, *forward*).\n- **Hàm kích hoạt**: ReLU `max(0, x)` phổ biến cho tầng ẩn; sigmoid cho xác suất nhị phân; softmax cho phân loại nhiều lớp. Không có phi tuyến thì cả mạng suy biến thành một phép biến đổi tuyến tính duy nhất.\n- **Hàm mất mát**: MSE cho hồi quy, cross-entropy cho phân loại.\n- **Huấn luyện**: lặp lại forward, tính loss, lan truyền ngược (*backpropagation*) để lấy gradient, rồi cập nhật trọng số bằng gradient descent.\n\n### Vì sao sâu hơn có ích\nCác tầng sau học đặc trưng ngày càng trừu tượng dựa trên tầng trước (với ảnh: cạnh, rồi hình dạng, rồi bộ phận, rồi vật thể). Đó là \"học biểu diễn phân cấp\".\n\n### Ví dụ perceptron đơn\n```python\nimport numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)\ny = np.array([0, 0, 0, 1], dtype=float)    # hàm AND\nw, b, lr = np.zeros(2), 0.0, 0.1\nfor _ in range(20):\n    for xi, yi in zip(X, y):\n        dudoan = 1.0 if xi @ w + b > 0 else 0.0\n        w += lr * (yi - dudoan) * xi\n        b += lr * (yi - dudoan)\nprint(w, b, [1.0 if xi @ w + b > 0 else 0.0 for xi in X])   # [0.2 0.1] -0.2 [0.0, 0.0, 0.0, 1.0]\n```\nPerceptron học được AND nhưng không học được XOR; cần tầng ẩn mới giải được, đó là lý do sinh ra mạng nhiều tầng.\n\n### Lỗi hay gặp\n- Dùng sigmoid ở mọi tầng ẩn của mạng sâu, gây gradient biến mất.\n- Không chuẩn hoá đầu vào nên huấn luyện chậm và bất ổn.\n- Dùng accuracy trên tập huấn luyện để kết luận mạng \"học tốt\".\n\n### Tự kiểm tra\n1. Vì sao cần hàm kích hoạt phi tuyến?\n2. XOR cho thấy hạn chế gì của perceptron?\n3. Cross-entropy phù hợp với loại bài toán nào?",
   "lessons": [
-   {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-2-1-neural-networks",
-    "ten": "M2.1 — Mạng nơ-ron fully-connected",
-    "nguon": "Machine Learning · Module 2 — Neural networks",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-2-shallow-deep",
-    "ten": "1.2 — Mạng nông & mạng sâu",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-1-3-exercise",
-    "ten": "Bài tập 1 — perceptron đơn",
-    "nguon": "Machine Learning · Module 1 — Math for ML",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
    {
     "href": "/courses/dam321-data-mining-ii/learn?lessonSlug=dam321-5-1-neural-nets",
     "ten": "5.1 — Mạng nơ-ron & học sâu nhập môn",
@@ -1182,30 +926,6 @@
   "body": "Ba kiến trúc chuyên biệt xây trên nền mạng nơ-ron, mỗi cái khai thác cấu trúc riêng của dữ liệu.\n\n### CNN (mạng tích chập) cho ảnh\nDùng các bộ lọc (kernel) trượt trên ảnh để phát hiện cạnh, hoa văn, nhờ **chia sẻ trọng số** (cùng một bộ lọc dùng ở mọi vị trí) và tính **cục bộ**, nên ít tham số hơn mạng kết nối đầy đủ. Xếp các tầng tích chập, pooling và tầng cuối phân loại. Kiến trúc kinh điển: LeNet, VGG, ResNet (kết nối tắt giúp huấn luyện mạng rất sâu).\n\n### RNN / LSTM cho chuỗi\nXử lý chuỗi từng bước và giữ **trạng thái ẩn** làm \"bộ nhớ\". RNN thuần gặp vấn đề gradient biến mất với chuỗi dài; LSTM và GRU thêm các cổng để nhớ có chọn lọc.\n\n### Transformer\nThay vì xử lý tuần tự, dùng **self-attention**: mỗi phần tử trong chuỗi tính mức độ liên quan với mọi phần tử khác qua ba vector query, key, value. Nhờ đó xử lý song song được, nắm quan hệ xa tốt, và là nền của các mô hình ngôn ngữ lớn.\n\n### Công thức attention\n`Attention(Q, K, V) = softmax(Q Kᵀ / √d) V`: chia cho `√d` để điểm không quá lớn làm softmax bão hoà.\n\n### Khi nào dùng gì\nẢnh: CNN hoặc Vision Transformer. Văn bản: Transformer. Chuỗi cảm biến ngắn: RNN/LSTM hoặc CNN 1D còn dùng được. Thực tế thường bắt đầu từ mô hình đã huấn luyện sẵn rồi fine-tune.",
   "lessons": [
    {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-1-cnn-foundations",
-    "ten": "4.1 — Nền tảng CNN",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-5-1-rnn-lstm",
-    "ten": "5.1 — RNN, LSTM & GRU",
-    "nguon": "Deep Learning · Module 5 — Mô hình chuỗi",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-5-2-attention-transformer",
-    "ten": "5.2 — Attention & Transformer",
-    "nguon": "Deep Learning · Module 5 — Mô hình chuỗi",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
     "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-4-1-transformer-attention",
     "ten": "4.1 — Transformer & attention",
     "nguon": "Generative AI · Chapter 4",
@@ -1233,22 +953,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-3-1-bias-variance",
-    "ten": "M3.1 — Train/dev/test, bias & variance",
-    "nguon": "Machine Learning · Module 3 — Optimizing DNNs & TensorFlow",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-4-1-ml-strategy",
-    "ten": "M4.1 — ML strategy: phân tích lỗi & transfer learning",
-    "nguon": "Machine Learning · Module 4 — ML strategy",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
    }
   ]
  },
@@ -1304,14 +1008,6 @@
     "href": "/courses/mlo401-machine-learning-operations/learn?lessonSlug=mlo401-3-1-training-experiments",
     "ten": "3.1 — Huấn luyện & thử nghiệm",
     "nguon": "Machine learning operations · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "MLO401"
-   },
-   {
-    "href": "/courses/mlo401-machine-learning-operations/learn?lessonSlug=mlo401-4-1-packaging-versioning",
-    "ten": "4.1 — Đóng gói & versioning mô hình",
-    "nguon": "Machine learning operations · Chapter 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MLO401"
@@ -1373,30 +1069,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MLO401"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-5-1-datalake-exam",
-    "ten": "5.1 — Data lake & chiến lược thi",
-    "nguon": "Cloud Computing · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-1-1-what-is-cloud",
-    "ten": "1.1 — Điện toán đám mây là gì?",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-4-1-compute-storage",
-    "ten": "4.1 — Điện toán & lưu trữ đám mây",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
    }
   ]
  }

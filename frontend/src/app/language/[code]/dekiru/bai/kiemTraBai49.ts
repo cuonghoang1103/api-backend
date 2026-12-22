@@ -72,7 +72,7 @@ function kiemTra(k: KT): Lesson[] {
     minutes: 30,
     blocks: [
       RECAP(`Kiểm tra viết Bài ${n} — 40 câu · 30 phút · 0,25 điểm/câu`, [
-        'Khuôn **bài kiểm tra trên lớp** (như đề ôn giữa kỳ Bài 4–5 của cô): từ vựng · chữ Hán (đáp án nhiễu là chữ na ná) · ngữ pháp, thêm phần đọc hiểu như đề cuối kỳ.',
+        'Khuôn **bài kiểm tra trên lớp** (như đề ôn giữa kỳ Bài 4–5 của môn): từ vựng · chữ Hán (đáp án nhiễu là chữ na ná) · ngữ pháp, thêm phần đọc hiểu như đề cuối kỳ.',
         'Phần chữ Hán **không có furigana**. Làm hết một phần rồi mới bấm xem đáp án.',
         'Mục tiêu **≥ 36/40 câu (9 điểm)**. Câu sai: xem bảng cuối bài để biết ôn ポイント nào.',
         ...(k.ghi ? [k.ghi] : []),
@@ -499,7 +499,7 @@ const KT7: KT = {
 
 /* ═══════════════════ BÀI 8 (mở rộng) — gia đình, tả người, cho/nhận ═══════════════════ */
 
-const GHI_MO = 'Bài 8–9 **ngoài phạm vi đề JPD123** (hướng dẫn thi chỉ ghi Bài 4–7) — làm để chắc tay nếu cô dạy tới, và để nói câu dài hơn. Chữ Hán Bài 8–9 là **danh sách dự kiến** (chưa có slide của cô).';
+const GHI_MO = 'Bài 8–9 **ngoài phạm vi đề JPD123** (hướng dẫn thi chỉ ghi Bài 4–7) — làm để chắc tay nếu cô dạy tới, và để nói câu dài hơn. Chữ Hán Bài 8–9 là **danh sách dự kiến**.';
 
 const KT8: KT = {
   n: 8, ten: 'Gia đình · tả người · cho và nhận', pts: '72–80', ghi: GHI_MO,

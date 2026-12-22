@@ -218,7 +218,7 @@
     "href": "/courses/git/learn?lessonSlug=git-kd-6-clone-du-an",
     "ten": "KĐ.6 — Thành viên lấy dự án về: git clone một lần, đừng tải ZIP, và mở ĐÚNG thư mục đó",
     "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-0-slides",
@@ -253,7 +253,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -294,6 +294,12 @@
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
     "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Kiểm toán repo từ bên trong: đối tượng, dung lượng và sức khoẻ",
+    "nguon": "Git & GitHub · Chương 9",
+    "kieu": "lab"
    }
   ]
  },
@@ -350,7 +356,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=git-flow",
@@ -367,19 +373,19 @@
     "href": "/courses/git/learn?lessonSlug=git-1-2-commit-la-gi",
     "ten": "1.2 — Một commit thật sự là gì: ảnh chụp, mã băm & commit cha",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-4-loi-nhan-commit",
     "ten": "1.4 — Lời nhắn commit một năm sau vẫn còn dùng được",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -390,7 +396,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-5-gitignore",
     "ten": "1.5 — .gitignore, và thứ không bao giờ được commit",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -413,7 +419,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-3-push",
     "ten": "5.3 — Push: nhánh theo dõi, tag, và xoá",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=git-flow",
@@ -447,7 +453,7 @@
     "href": "/courses/git/learn?lessonSlug=git-2-2-show-va-diff",
     "ten": "2.2 — git show và so sánh hai thời điểm bất kỳ",
     "nguon": "Git & GitHub · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-2-0-slides",
@@ -464,7 +470,7 @@
     "href": "/courses/git/learn?lessonSlug=git-2-2-show-va-diff",
     "ten": "2.2 — git show và so sánh hai thời điểm bất kỳ",
     "nguon": "Git & GitHub · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -475,7 +481,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-1-ba-cai-cay",
@@ -492,7 +498,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-1-ba-cai-cay",
@@ -509,13 +515,13 @@
     "href": "/courses/git/learn?lessonSlug=git-2-2-show-va-diff",
     "ten": "2.2 — git show và so sánh hai thời điểm bất kỳ",
     "nguon": "Git & GitHub · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-2-0-slides",
@@ -578,7 +584,7 @@
     "href": "/courses/git/learn?lessonSlug=git-3-2-hai-kieu-merge",
     "ten": "3.2 — Fast-forward vs hợp nhất ba chiều",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-0-slides",
@@ -653,7 +659,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-3-push",
     "ten": "5.3 — Push: nhánh theo dõi, tag, và xoá",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -676,7 +682,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-3-push",
     "ten": "5.3 — Push: nhánh theo dõi, tag, và xoá",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -687,7 +693,7 @@
     "href": "/courses/git/learn?lessonSlug=git-7-3-phat-hanh-changelog",
     "ten": "7.3 — Phát hành, changelog & hotfix",
     "nguon": "Git & GitHub · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-16-3-phat-hanh-hotfix",
@@ -716,7 +722,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-3-push",
     "ten": "5.3 — Push: nhánh theo dõi, tag, và xoá",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=git-flow",
@@ -733,7 +739,7 @@
     "href": "/courses/git/learn?lessonSlug=git-3-4-rebase-vs-merge",
     "ten": "3.4 — Rebase vs merge: phát lại thay vì nhập vào",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-0-slides",
@@ -750,19 +756,19 @@
     "href": "/courses/git/learn?lessonSlug=git-6-3-chien-luoc-merge",
     "ten": "6.3 — Ba chiến lược merge: merge, squash, hay rebase",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-5-rebase-tuong-tac",
     "ten": "3.5 — Rebase tương tác: biên tập lịch sử của chính mình",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-7-3-phat-hanh-changelog",
     "ten": "7.3 — Phát hành, changelog & hotfix",
     "nguon": "Git & GitHub · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -773,7 +779,7 @@
     "href": "/courses/git/learn?lessonSlug=git-3-3-xung-dot",
     "ten": "3.3 — Xung đột hợp nhất: đọc và giải quyết một cách bình tĩnh",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-18-2-xung-dot-web-xml",
@@ -796,13 +802,13 @@
     "href": "/courses/git/learn?lessonSlug=git-3-2-hai-kieu-merge",
     "ten": "3.2 — Fast-forward vs hợp nhất ba chiều",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-3-xung-dot",
     "ten": "3.3 — Xung đột hợp nhất: đọc và giải quyết một cách bình tĩnh",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-0-slides",
@@ -831,7 +837,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-2-xac-thuc",
     "ten": "5.2 — Xác thực với GitHub: SSH, token, chứng chỉ",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -859,7 +865,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-3-push",
     "ten": "5.3 — Push: nhánh theo dõi, tag, và xoá",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-5-1-remote-fetch-pull",
@@ -882,19 +888,19 @@
     "href": "/courses/git/learn?lessonSlug=git-3-4-rebase-vs-merge",
     "ten": "3.4 — Rebase vs merge: phát lại thay vì nhập vào",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-5-rebase-tuong-tac",
     "ten": "3.5 — Rebase tương tác: biên tập lịch sử của chính mình",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-8-2-force-with-lease",
     "ten": "8.2 — Force-push an toàn: --force-with-lease",
     "nguon": "Git & GitHub · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -917,7 +923,7 @@
     "href": "/courses/git/learn?lessonSlug=git-4-2-reset",
     "ten": "4.2 — git reset: soft, mixed, hard",
     "nguon": "Git & GitHub · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -928,7 +934,7 @@
     "href": "/courses/git/learn?lessonSlug=git-4-3-revert",
     "ten": "4.3 — git revert: cách hoàn tác an toàn duy nhất trên lịch sử đã chia sẻ",
     "nguon": "Git & GitHub · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-18-6-hoan-tac-merge",
@@ -951,7 +957,7 @@
     "href": "/courses/git/learn?lessonSlug=git-4-5-stash",
     "ten": "4.5 — git stash: cất việc lại mà không cần commit",
     "nguon": "Git & GitHub · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-4-0-slides",
@@ -991,13 +997,13 @@
     "href": "/courses/git/learn?lessonSlug=git-2-2-show-va-diff",
     "ten": "2.2 — git show và so sánh hai thời điểm bất kỳ",
     "nguon": "Git & GitHub · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1020,7 +1026,7 @@
     "href": "/courses/git/learn?lessonSlug=git-8-2-force-with-lease",
     "ten": "8.2 — Force-push an toàn: --force-with-lease",
     "nguon": "Git & GitHub · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1031,13 +1037,13 @@
     "href": "/courses/git/learn?lessonSlug=git-3-4-rebase-vs-merge",
     "ten": "3.4 — Rebase vs merge: phát lại thay vì nhập vào",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-6-3-chien-luoc-merge",
     "ten": "6.3 — Ba chiến lược merge: merge, squash, hay rebase",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1048,7 +1054,7 @@
     "href": "/courses/git/learn?lessonSlug=git-4-5-stash",
     "ten": "4.5 — git stash: cất việc lại mà không cần commit",
     "nguon": "Git & GitHub · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1059,7 +1065,7 @@
     "href": "/courses/git/learn?lessonSlug=git-8-2-force-with-lease",
     "ten": "8.2 — Force-push an toàn: --force-with-lease",
     "nguon": "Git & GitHub · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-8-0-slides",
@@ -1071,7 +1077,7 @@
     "href": "/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh",
     "ten": "6.4 — Bảo vệ nhánh, CODEOWNERS & kiểm tra bắt buộc",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1116,13 +1122,13 @@
     "href": "/courses/git/learn?lessonSlug=git-2-4-bisect",
     "ten": "2.4 — git bisect: tìm nhị phân ra commit đã làm hỏng",
     "nguon": "Git & GitHub · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-2-5-dieu-tra-thuc-te",
     "ten": "2.5 — Một cuộc điều tra thật, từ đầu tới cuối",
     "nguon": "Git & GitHub · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1145,7 +1151,7 @@
     "href": "/courses/git/learn?lessonSlug=git-10-2-submodule-subtree",
     "ten": "10.2 — Submodule vs subtree: kho mã bên trong kho mã",
     "nguon": "Git & GitHub · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1156,7 +1162,7 @@
     "href": "/courses/git/learn?lessonSlug=git-10-3-monorepo-lfs",
     "ten": "10.3 — Monorepo, sparse-checkout & Git LFS",
     "nguon": "Git & GitHub · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-10-0-slides",
@@ -1173,19 +1179,19 @@
     "href": "/courses/git/learn?lessonSlug=git-6-3-chien-luoc-merge",
     "ten": "6.3 — Ba chiến lược merge: merge, squash, hay rebase",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-2-hai-kieu-merge",
     "ten": "3.2 — Fast-forward vs hợp nhất ba chiều",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-3-xung-dot",
     "ten": "3.3 — Xung đột hợp nhất: đọc và giải quyết một cách bình tĩnh",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1328,6 +1334,12 @@
     "ten": "10.0 — Slide Chương 10: kho mã lớn bằng hình",
     "nguon": "Git & GitHub · Chương 10",
     "kieu": "slide"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-10-3-monorepo-lfs",
+    "ten": "10.3 — Monorepo, sparse-checkout & Git LFS",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "video"
    }
   ]
  },
@@ -1507,7 +1519,7 @@
     "href": "/courses/git/learn?lessonSlug=git-kd-6-clone-du-an",
     "ten": "KĐ.6 — Thành viên lấy dự án về: git clone một lần, đừng tải ZIP, và mở ĐÚNG thư mục đó",
     "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1518,7 +1530,7 @@
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-15-0-slides",
@@ -1535,7 +1547,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -1569,7 +1581,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -1586,7 +1598,7 @@
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-15-0-slides",
@@ -1620,7 +1632,7 @@
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-15-0-slides",
@@ -1683,7 +1695,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -1700,7 +1712,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -1729,7 +1741,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1857,6 +1869,12 @@
     "ten": "11.0 — Slide Chương 11: nền tảng GitHub bằng hình",
     "nguon": "Git & GitHub · Chương 11",
     "kieu": "slide"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-1-neu-da-hoc",
+    "ten": "4.1 — Nếu đã học GitHub Actions và Bảo mật web: nhắc lại về bí mật",
+    "nguon": "Jenkins & GitLab CI · Chương 4",
+    "kieu": "video"
    }
   ]
  },
@@ -1927,7 +1945,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1944,7 +1962,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1955,7 +1973,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
@@ -1972,7 +1990,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -1989,13 +2007,19 @@
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-15-0-slides",
     "ten": "15.0 — Slide Chương 15: GitHub cho sinh viên bằng hình",
     "nguon": "Git & GitHub · Chương 15",
     "kieu": "slide"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-5-lab",
+    "ten": "5.5 — Lab: bộ tài liệu của LabFlow",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "lab"
    }
   ]
  },
@@ -2019,6 +2043,12 @@
     "ten": "18.5 — Tai nạn: tự merge không ai review",
     "nguon": "Git & GitHub · Chương 18",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
    }
   ]
  },
@@ -2029,7 +2059,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -2046,7 +2076,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-0-slides",
@@ -2080,7 +2110,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow",
     "ten": "10.3 — Quy trình Git cho công việc thật",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-13-2-quy-trinh-that",
@@ -2204,7 +2234,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -2249,7 +2279,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-16-2-sprint-mo-phong",
@@ -2266,7 +2296,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-16-2-sprint-mo-phong",
@@ -2283,7 +2313,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -2352,7 +2382,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow",
     "ten": "10.3 — Quy trình Git cho công việc thật",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2363,7 +2393,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-4-loi-nhan-commit",
     "ten": "1.4 — Lời nhắn commit một năm sau vẫn còn dùng được",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-7-1-chien-luoc-nhanh",
@@ -2380,7 +2410,13 @@
     "href": "/courses/git/learn?lessonSlug=git-1-4-loi-nhan-commit",
     "ten": "1.4 — Lời nhắn commit một năm sau vẫn còn dùng được",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
    }
   ]
  },
@@ -2420,7 +2456,7 @@
     "href": "/courses/git/learn?lessonSlug=git-6-2-review",
     "ten": "6.2 — Review: cho và nhận phản hồi",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2437,13 +2473,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-1-la-yaml",
     "ten": "1.1 — Nó là YAML, và bẫy nằm ở đó",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-2-kich-hoat",
     "ten": "1.2 — Cái gì KHỞI ĐỘNG một lần chạy",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2454,13 +2490,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-2-1-may-moi",
     "ten": "2.1 — Một job là cả một cỗ máy, và mỗi lần bạn được một cái mới",
     "nguon": "GitHub Actions · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-3-2-context",
     "ten": "3.2 — Context, và lúc nào cái nào tồn tại",
     "nguon": "GitHub Actions · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-13-1-runner-hoat-dong",
@@ -2477,19 +2513,19 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-1-che-bi-mat",
     "ten": "6.1 — Che bí mật phủ ĐÚNG chuỗi đã lưu, không phủ gì khác",
     "nguon": "GitHub Actions · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-1-cache-mua-gi",
     "ten": "5.1 — Một cái cache thật sự mua được gì",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-2-khoa-cache",
     "ten": "5.2 — Khoá, restore-keys, và tính bất biến",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2500,13 +2536,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-4-1-action-la-gi",
     "ten": "4.1 — Action là cái gì, và nó làm được gì",
     "nguon": "GitHub Actions · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-4-artifact",
     "ten": "5.4 — Artifact, và con số tôi phải đo hai lần",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2523,13 +2559,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-1-la-yaml",
     "ten": "1.1 — Nó là YAML, và bẫy nằm ở đó",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-3-doc-mot-workflow",
     "ten": "0.3 — Đọc một workflow THẬT, từng dòng một",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2540,19 +2576,19 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-2-kich-hoat",
     "ten": "1.2 — Cái gì KHỞI ĐỘNG một lần chạy",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-5-bo-loc",
     "ten": "1.5 — Bộ lọc, và 73,5% commit không chạy CI nào",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-4-merge-commit",
     "ten": "1.4 — pull_request chạy trên một commit KHÔNG nằm trên nhánh bạn",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2563,13 +2599,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-3-lich-cron",
     "ten": "1.3 — schedule, và nó THẬT SỰ trễ tới đâu",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2580,18 +2616,24 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-2-1-may-moi",
     "ten": "2.1 — Một job là cả một cỗ máy, và mỗi lần bạn được một cái mới",
     "nguon": "GitHub Actions · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-2-3-ba-nen-tang",
     "ten": "2.3 — Cùng một lệnh trên ba nền tảng",
     "nguon": "GitHub Actions · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-13-1-runner-hoat-dong",
     "ten": "13.1 — Runner làm việc thế nào: kéo việc về, tiến trình, nhật ký, và cái giá",
     "nguon": "GitHub Actions · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
+    "ten": "0.2 — Workflow, job, bước, runner",
+    "nguon": "GitHub Actions · Mục 0",
     "kieu": "video"
    }
   ]
@@ -2609,7 +2651,7 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-3-2-context",
     "ten": "3.2 — Context, và lúc nào cái nào tồn tại",
     "nguon": "GitHub Actions · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2626,13 +2668,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-1-che-bi-mat",
     "ten": "6.1 — Che bí mật phủ ĐÚNG chuỗi đã lưu, không phủ gì khác",
     "nguon": "GitHub Actions · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-2-token",
     "ten": "6.2 — GITHUB_TOKEN, và cái ranh giới nó không vượt được",
     "nguon": "GitHub Actions · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2649,13 +2691,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-1-cache-mua-gi",
     "ten": "5.1 — Một cái cache thật sự mua được gì",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-2-khoa-cache",
     "ten": "5.2 — Khoá, restore-keys, và tính bất biến",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2666,13 +2708,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-4-artifact",
     "ten": "5.4 — Artifact, và con số tôi phải đo hai lần",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-5-hoa-von",
     "ten": "5.5 — Giới hạn, thu hồi, và điểm hoà vốn",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2689,13 +2731,13 @@
     "href": "/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh",
     "ten": "6.4 — Bảo vệ nhánh, CODEOWNERS & kiểm tra bắt buộc",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-9-3-bat-buoc",
     "ten": "9.3 — Check bắt buộc và bảo vệ nhánh",
     "nguon": "Testing · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2712,13 +2754,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-4-1-action-la-gi",
     "ten": "4.1 — Action là cái gì, và nó làm được gì",
     "nguon": "GitHub Actions · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-4-2-ghim",
     "ten": "4.2 — @v4 là một CON TRỎ, không phải một phiên bản",
     "nguon": "GitHub Actions · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2729,7 +2771,7 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-1-may-toi-chay-duoc",
     "ten": "0.1 — \"Máy tôi chạy được\" KHÔNG phải một lời khẳng định kiểm chứng được",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-5-bat-dau-tai-day",
@@ -2758,19 +2800,19 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-3-1-ranh-gioi",
     "ten": "3.1 — Ranh giới: cái gì bị thay TRƯỚC khi shell nhìn thấy",
     "nguon": "GitHub Actions · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-3-3-ep-kieu",
     "ten": "3.3 — Toán tử, ép kiểu, và điều kiện hỏng theo hướng MỞ",
     "nguon": "GitHub Actions · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-3-4-ham",
     "ten": "3.4 — Hàm, và hashFiles() tái lập KHỚP CHÍNH XÁC",
     "nguon": "GitHub Actions · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2781,13 +2823,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-3-lich-cron",
     "ten": "1.3 — schedule, và nó THẬT SỰ trễ tới đâu",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-2-kich-hoat",
     "ten": "1.2 — Cái gì KHỞI ĐỘNG một lần chạy",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2810,7 +2852,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
     "ten": "11.2 — GitHub Actions: CI từ số 0",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2821,19 +2863,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -2844,13 +2886,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-nhan-webhook",
     "ten": "10.6 — Thiết kế webhook (2): bên nhận — body thô, phát lại, trả lời nhanh và thứ tự",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-10-noi-ct-work",
@@ -2879,7 +2921,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2890,7 +2932,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-3-dang-nhap-github",
@@ -2910,13 +2952,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-nhan-webhook",
     "ten": "10.6 — Thiết kế webhook (2): bên nhận — body thô, phát lại, trả lời nhanh và thứ tự",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2927,7 +2969,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-10-noi-ct-work",
@@ -2944,13 +2986,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-nhan-webhook",
     "ten": "10.6 — Thiết kế webhook (2): bên nhận — body thô, phát lại, trả lời nhanh và thứ tự",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-1-4-bam-mac-chu-ky",
@@ -2967,19 +3009,19 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-2-http-methods",
     "ten": "6.2 — HTTP method: request định làm gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2990,13 +3032,13 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-2-token",
     "ten": "6.2 — GITHUB_TOKEN, và cái ranh giới nó không vượt được",
     "nguon": "GitHub Actions · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3013,13 +3055,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-2-http-methods",
     "ten": "6.2 — HTTP method: request định làm gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3030,7 +3072,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3041,7 +3083,7 @@
     "href": "/courses/git/learn?lessonSlug=git-5-2-xac-thuc",
     "ten": "5.2 — Xác thực với GitHub: SSH, token, chứng chỉ",
     "nguon": "Git & GitHub · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi",
@@ -3067,7 +3109,7 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce",
     "ten": "8.2 — Luồng authorization code kèm PKCE, từng bước một",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3078,13 +3120,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-nhan-webhook",
     "ten": "10.6 — Thiết kế webhook (2): bên nhận — body thô, phát lại, trả lời nhanh và thứ tự",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-10-noi-ct-work",

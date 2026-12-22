@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 9 · Lesson 9.1 · Azure Pipelines for people who already know CI</span>
 <h2>If you know one CI/CD platform you already know 80% of Azure Pipelines — the rest is five places with different names and habits</h2>
 <p class="lead">This lesson translates GitHub Actions, GitLab CI and Jenkins into Azure Pipelines: what a pipeline, stage, job and step are and in which order they run, how <code>trigger</code> differs from <code>pr</code>, and how Classic differs from YAML. When you finish you can open a client's <code>azure-pipelines.yml</code>, say exactly what runs before what, and create the first pipeline for LabFlow yourself. The syntax of each feature (variables, templates, agents, service connections, environments) belongs to lessons 9.2–9.5; this lesson only draws the map.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-1-neu-da-hoc-ci/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-1-neu-da-hoc-ci/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of an internship: the client hands you a repo with <code>azure-pipelines.yml</code> (hypothetical)</h3>
 <p>You are a DevOps intern on an outsourcing project. On Monday morning the person in charge sends you a repo and says, "This pipeline has been red since yesterday, can you look?" You open the repo and see a file called <code>azure-pipelines.yml</code> — not <code>.github/workflows/</code>, not a <code>Jenkinsfile</code>. You learned GitHub Actions, so you recognise <code>steps</code> and <code>script</code>, but you also see strange words: <code>stage</code>, <code>pool</code>, <code>vmImage</code>, <code>task: NodeTool@0</code>, <code>dependsOn</code>, <code>condition</code>. There is no <code>runs-on</code> and no <code>uses:</code>.</p>
@@ -478,7 +479,7 @@ az pipelines list --output table</code></pre>
 <div class="out">Không bọc ngoặc: LỖI "bad indentation of a mapping entry" tại dòng 2, cột 30
 Bọc nháy đơn   : đọc được -&gt; "echo &#92;"báo cho đội: pipeline hỏng&#92;""
 Khối chữ |     : đọc được -&gt; "echo &#92;"báo cho đội: pipeline hỏng&#92;"&#92;n"</div>
-<div class="pitfall co-tieu-de"><p><strong>Trap — a <code>: </code> (colon + space) inside an unquoted <code>script</code> command.</strong> An innocent-looking <code>echo</code> makes the whole pipeline unreadable, and since it is a syntax error no run is created — you only see the error in the editor. How to avoid it: wrap the whole value in single quotes, or use a <code>script: |</code> block for any command that contains a colon, a <code>#</code> or nested double quotes. Same family as the YAML trap in <a href="/courses/github-actions/learn?lessonSlug=ga-1-1-la-yaml">GitHub Actions — lesson 1.1</a>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — a <code>: </code> (colon + space) inside an unquoted <code>script</code> command.</strong> An innocent-looking <code>echo</code> makes the whole pipeline unreadable, and since it is a syntax error no job ever runs — you only see a YAML error in the editor or on the pipeline page, with no step logs. How to avoid it: wrap the whole value in single quotes, or use a <code>script: |</code> block for any command that contains a colon, a <code>#</code> or nested double quotes. Same family as the YAML trap in <a href="/courses/github-actions/learn?lessonSlug=ga-1-1-la-yaml">GitHub Actions — lesson 1.1</a>.</p></div>
 
 <h3>Attacker's corner: a script fetched from the internet and run in the pipeline (Codecov, 2021)</h3>
 <p>A pipeline is a server that runs other people's commands for you, and it usually holds the keys needed to deploy. According to the official Codecov security update page (updated 15 April 2021 and later), their Bash Uploader script — which many projects downloaded and ran in a CI step — was modified to send the CI environment's environment variables out; customers were told to rotate (change) every secret that CI had touched. The lesson is not about one company but about the habit of <code>curl … | bash</code> in a <code>script:</code>.</p>
@@ -565,6 +566,7 @@ Khối chữ |     : đọc được -&gt; "echo &#92;"báo cho đội: pipeline
 <span class="eyebrow">Chương 9 · Bài 9.1 · Azure Pipelines cho người đã biết CI</span>
 <h2>Bạn đã biết một nền CI/CD thì đã biết 80% Azure Pipelines — phần còn lại là năm chỗ khác tên và khác cách</h2>
 <p class="lead">Bài này là bản dịch khung từ GitHub Actions, GitLab CI và Jenkins sang Azure Pipelines: pipeline, stage, job, step là gì và chạy theo thứ tự nào, <code>trigger</code> và <code>pr</code> khác nhau ra sao, Classic với YAML khác nhau ở đâu. Đọc xong bạn mở được một tệp <code>azure-pipelines.yml</code> của khách hàng, nói đúng cái nào chạy trước cái nào, và tự tạo pipeline đầu tiên cho LabFlow. Cú pháp từng tính năng (biến, template, agent, service connection, environment) nằm ở các bài 9.2–9.5; bài này chỉ vẽ bản đồ.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-1-neu-da-hoc-ci/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-1-neu-da-hoc-ci/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu thực tập: khách đưa repo có <code>azure-pipelines.yml</code> (tình huống giả định)</h3>
 <p>Bạn là thực tập sinh DevOps ở một dự án outsourcing. Sáng thứ Hai, anh phụ trách gửi cho bạn một repo và nói: "Pipeline này đang đỏ từ hôm qua, em xem giúp anh." Bạn mở repo, thấy một tệp <code>azure-pipelines.yml</code> chứ không phải <code>.github/workflows/</code>, cũng không phải <code>Jenkinsfile</code>. Bạn đã học GitHub Actions, bạn nhận ra <code>steps</code>, <code>script</code>, nhưng lại thấy những từ lạ: <code>stage</code>, <code>pool</code>, <code>vmImage</code>, <code>task: NodeTool@0</code>, <code>dependsOn</code>, <code>condition</code>. Không có <code>runs-on</code>, không có <code>uses:</code>.</p>
@@ -1025,7 +1027,7 @@ az pipelines list --output table</code></pre>
 <div class="out">Không bọc ngoặc: LỖI "bad indentation of a mapping entry" tại dòng 2, cột 30
 Bọc nháy đơn   : đọc được -&gt; "echo &#92;"báo cho đội: pipeline hỏng&#92;""
 Khối chữ |     : đọc được -&gt; "echo &#92;"báo cho đội: pipeline hỏng&#92;"&#92;n"</div>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — dấu <code>: </code> (hai chấm + cách) trong lệnh <code>script</code> không bọc ngoặc.</strong> Một câu <code>echo</code> nhìn vô hại làm cả pipeline không đọc được, và vì đây là lỗi cú pháp nên không có run nào được tạo — bạn chỉ thấy báo lỗi ở trình soạn. Cách tránh: bọc cả giá trị trong nháy đơn, hoặc dùng khối <code>script: |</code> cho mọi lệnh có dấu hai chấm, dấu <code>#</code> hay ngoặc kép lồng nhau. Cùng họ với bẫy YAML ở <a href="/courses/github-actions/learn?lessonSlug=ga-1-1-la-yaml">GitHub Actions — bài 1.1</a>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — dấu <code>: </code> (hai chấm + cách) trong lệnh <code>script</code> không bọc ngoặc.</strong> Một câu <code>echo</code> nhìn vô hại làm cả pipeline không đọc được, và vì đây là lỗi cú pháp nên không job nào được chạy — bạn chỉ thấy thông báo lỗi YAML ở trình soạn hoặc trên trang pipeline, không có log của bước nào. Cách tránh: bọc cả giá trị trong nháy đơn, hoặc dùng khối <code>script: |</code> cho mọi lệnh có dấu hai chấm, dấu <code>#</code> hay ngoặc kép lồng nhau. Cùng họ với bẫy YAML ở <a href="/courses/github-actions/learn?lessonSlug=ga-1-1-la-yaml">GitHub Actions — bài 1.1</a>.</p></div>
 
 <h3>Góc kẻ xấu: script lấy từ internet chạy trong pipeline (Codecov, 2021)</h3>
 <p>Pipeline là máy chủ chạy lệnh của người khác cho bạn, và thường cầm sẵn chìa khoá để deploy. Theo trang thông báo bảo mật chính thức của Codecov (cập nhật 15/04/2021 trở đi), script Bash Uploader của họ — thứ nhiều dự án tải về và chạy trong bước CI — đã bị sửa đổi để gửi biến môi trường của môi trường CI ra ngoài; khách hàng được yêu cầu xoay (đổi) toàn bộ bí mật mà CI đó từng chạm vào. Bài học không nằm ở một công ty cụ thể mà ở thói quen <code>curl … | bash</code> trong <code>script:</code>.</p>
@@ -1121,6 +1123,7 @@ Khối chữ |     : đọc được -&gt; "echo &#92;"báo cho đội: pipeline
 <span class="eyebrow">Chapter 9 · Lesson 9.2 · Pipeline YAML</span>
 <h2>One YAML file describes the whole assembly line: four tiers, three variable syntaxes, and templates so you stop copy-pasting</h2>
 <p class="lead">Lesson 9.1 gave you the map of Azure Pipelines. This lesson goes inside the <code>azure-pipelines.yml</code> file itself: how stages, jobs, steps and tasks fit together; where variables are declared and when to use a variable group; why <code>&#36;{{ }}</code>, <code>$( )</code> and <code>$[ ]</code> are three different things rather than three spellings of one thing; and how to pull the shared part into a template so three repos stop copying the same 40 lines. By the end you can write a build + test pipeline for LabFlow, read a client's unfamiliar file and know which value is substituted when, and edit a template-based file without breaking the other repos.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-2-yaml/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-2-yaml/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of the internship: three repos, three copies, and a bare <code>$(API_BASE_URL)</code> in the log (hypothetical)</h3>
 <p>You are a DevOps intern on an outsourcing project. Your lead messages you: "The client's three repos — web, API, worker — each have an <code>azure-pipelines.yml</code> that is almost the same, copied from one to another. The client wants a different Node version and I am afraid we will miss one repo. Please pull the shared part together. Also, the web pipeline prints the literal text <code>$(API_BASE_URL)</code> in its log — can you see why?"</p>
@@ -1203,7 +1206,7 @@ stages:
           - script: npm run lint
             displayName: Kiểm tra mã
           - script: &gt;-
-              npm test --
+              mkdir -p results &amp;&amp; npm test --
               --test-reporter=spec --test-reporter-destination=stdout
               --test-reporter=junit --test-reporter-destination=results/junit.xml
             displayName: Chạy kiểm thử
@@ -1451,7 +1454,7 @@ steps:
       - script: npm run lint
         displayName: Kiểm tra mã
   - script: &gt;-
-      npm test --
+      mkdir -p results &amp;&amp; npm test --
       --test-reporter=spec --test-reporter-destination=stdout
       --test-reporter=junit --test-reporter-destination=results/junit.xml
     displayName: Chạy kiểm thử
@@ -1645,7 +1648,7 @@ test('giờ kết thúc không sau giờ bắt đầu thì không hợp lệ', (
   const r = canBook([], { room: 'LAB-A', start: '2026-12-14T10:00', end: '2026-12-14T09:00' });
   assert.equal(r.ok, false);
 });</code></pre>
-<p><strong>Step 2 — Run exactly the commands the pipeline will run.</strong> In the <code>labflow</code> folder, run <code>npm install --package-lock-only</code> once to generate <code>package-lock.json</code> (the pipeline's <code>npm ci</code> needs it), then run the pipeline's three commands. The pipeline installs Node <code>22.x</code> with NodeTool, so I re-ran exactly this with Node 22 (v22.23.3, macOS arm64; your millisecond numbers will differ). The last lines print the shape of the XML file the test step really writes:</p>
+<p><strong>Step 2 — Run exactly the commands the pipeline will run.</strong> In the <code>labflow</code> folder, run <code>npm install --package-lock-only</code> once to generate <code>package-lock.json</code> (the pipeline's <code>npm ci</code> needs it) and <code>mkdir -p results</code> (the junit reporter does not create the folder; without it the test command stops with <code>ENOENT</code>, which is why the pipeline also has <code>mkdir</code> right before <code>npm test</code>), then run the pipeline's three commands. The pipeline installs Node <code>22.x</code> with NodeTool, so I re-ran exactly this with Node 22 (v22.23.3, macOS arm64; your millisecond numbers will differ). The last lines print the shape of the XML file the test step really writes:</p>
 <div class="out">$ node --version
 v22.23.3
 $ npm ci
@@ -1689,7 +1692,7 @@ results/junit.xml: 695 ký tự, 5 thẻ &lt;testcase&gt;:
   - giờ kết thúc không sau giờ bắt đầu thì không hợp lệ (0.000578 giây)</div>
 <p>Note: in my first draft I ran this with Node 26 and the XML had an extra <code>file="…"</code> attribute on every <code>&lt;testcase&gt;</code> (Node 22 has none), so the <code>junit</code> reporter's XML <em>differs between Node versions</em>. Do not treat the output of your own machine (if it runs a newer Node) as proof for the agent.</p>
 <p>The nice part: <code>node --test</code> with <code>--test-reporter=junit</code> writes an XML file that Azure DevOps can show as a Tests tab. Two reporters run together: <code>spec</code> to the screen, <code>junit</code> to a file. The golden rule of CI: the pipeline only re-runs commands you have already got working on your own machine — if it does not run on your machine, do not write the YAML yet.</p>
-<p><strong>Step 3 — Push to Azure Repos and create the pipeline.</strong> Put <code>azure-pipelines.yml</code> (the version at the top of the lesson) at the repo root, then:</p>
+<p><strong>Step 3 — Push to Azure Repos and create the pipeline.</strong> Put <code>azure-pipelines.yml</code> (the version at the top of the lesson) at the repo root, then run the commands below. <strong>If you did the lab of lesson 8.2</strong>, <code>main</code> already has branch policies and refuses a direct push: commit on a branch instead (<code>git switch -c feature/first-ci</code>, then <code>git push -u origin feature/first-ci</code>) and merge through a pull request. The script of 8.2 has also created <code>labflow-ci</code>, so skip <code>az pipelines create</code>.</p>
 <pre><code class="language-bash">git add . &amp;&amp; git commit -m "Add cut-down LabFlow and the build + test pipeline" &amp;&amp; git push origin main
 
 az pipelines create --name labflow-ci --repository LabFlow --repository-type tfsgit &#92;
@@ -1837,6 +1840,7 @@ Kho tạm 2 — YAML chỉ tham chiếu variable group + map vào env:
 <span class="eyebrow">Chương 9 · Bài 9.2 · Pipeline YAML</span>
 <h2>Một tệp YAML mô tả cả dây chuyền: bốn tầng khối, ba cú pháp biến và template để khỏi chép lại</h2>
 <p class="lead">Bài 9.1 cho bạn bản đồ Azure Pipelines. Bài này đi vào chính tệp <code>azure-pipelines.yml</code>: stage, job, step, task nối với nhau ra sao; biến khai ở đâu và variable group dùng lúc nào; vì sao <code>&#36;{{ }}</code>, <code>$( )</code> và <code>$[ ]</code> là ba thứ khác nhau chứ không phải ba cách viết một thứ; và cách tách phần chung thành template để ba repo không phải chép cùng 40 dòng. Học xong bạn viết được pipeline build + test cho LabFlow, đọc một tệp lạ của khách mà biết giá trị nào được thay lúc nào, và sửa được một tệp dùng template mà không làm hỏng các repo khác.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-2-yaml/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-2-yaml/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu thực tập: ba repo, ba bản sao, một chữ <code>$(API_BASE_URL)</code> trơ trọi (tình huống giả định)</h3>
 <p>Bạn là thực tập sinh DevOps ở một dự án outsourcing. Anh phụ trách nhắn: "Ba repo của khách — web, API, worker — đều có <code>azure-pipelines.yml</code> dài gần giống nhau, chép từ cái này sang cái kia. Khách muốn đổi phiên bản Node, mà anh sợ sửa sót một repo. Em gom phần chung lại giúp anh. À, pipeline web còn in ra nguyên chữ <code>$(API_BASE_URL)</code> trong log, em xem vì sao nhé."</p>
@@ -1919,7 +1923,7 @@ stages:
           - script: npm run lint
             displayName: Kiểm tra mã
           - script: &gt;-
-              npm test --
+              mkdir -p results &amp;&amp; npm test --
               --test-reporter=spec --test-reporter-destination=stdout
               --test-reporter=junit --test-reporter-destination=results/junit.xml
             displayName: Chạy kiểm thử
@@ -2167,7 +2171,7 @@ steps:
       - script: npm run lint
         displayName: Kiểm tra mã
   - script: &gt;-
-      npm test --
+      mkdir -p results &amp;&amp; npm test --
       --test-reporter=spec --test-reporter-destination=stdout
       --test-reporter=junit --test-reporter-destination=results/junit.xml
     displayName: Chạy kiểm thử
@@ -2361,7 +2365,7 @@ test('giờ kết thúc không sau giờ bắt đầu thì không hợp lệ', (
   const r = canBook([], { room: 'LAB-A', start: '2026-12-14T10:00', end: '2026-12-14T09:00' });
   assert.equal(r.ok, false);
 });</code></pre>
-<p><strong>Bước 2 — Chạy đúng các lệnh mà pipeline sẽ chạy.</strong> Trong thư mục <code>labflow</code>, chạy <code>npm install --package-lock-only</code> một lần để sinh <code>package-lock.json</code> (pipeline dùng <code>npm ci</code> cần tệp này), rồi chạy ba lệnh của pipeline. Pipeline cài Node <code>22.x</code> bằng NodeTool, nên tôi chạy lại đúng bằng Node 22 (v22.23.3, macOS arm64; máy bạn sẽ khác số mili-giây). Hai dòng cuối in ra hình dạng tệp XML thật mà bước test ghi:</p>
+<p><strong>Bước 2 — Chạy đúng các lệnh mà pipeline sẽ chạy.</strong> Trong thư mục <code>labflow</code>, chạy <code>npm install --package-lock-only</code> một lần để sinh <code>package-lock.json</code> (pipeline dùng <code>npm ci</code> cần tệp này) và <code>mkdir -p results</code> (reporter junit không tự tạo thư mục; thiếu nó thì lệnh test dừng với lỗi <code>ENOENT</code>, nên trong pipeline cũng có <code>mkdir</code> ngay trước <code>npm test</code>), rồi chạy ba lệnh của pipeline. Pipeline cài Node <code>22.x</code> bằng NodeTool, nên tôi chạy lại đúng bằng Node 22 (v22.23.3, macOS arm64; máy bạn sẽ khác số mili-giây). Hai dòng cuối in ra hình dạng tệp XML thật mà bước test ghi:</p>
 <div class="out">$ node --version
 v22.23.3
 $ npm ci
@@ -2405,7 +2409,7 @@ results/junit.xml: 695 ký tự, 5 thẻ &lt;testcase&gt;:
   - giờ kết thúc không sau giờ bắt đầu thì không hợp lệ (0.000578 giây)</div>
 <p>Lưu ý: ở lần soạn đầu tôi chạy bằng Node 26 và XML có thêm thuộc tính <code>file="…"</code> trên mỗi <code>&lt;testcase&gt;</code> (Node 22 không có), tức dạng XML của reporter <code>junit</code> <em>khác nhau giữa các bản Node</em>. Đừng lấy output của máy bạn (nếu là Node mới hơn) làm bằng chứng cho agent.</p>
 <p>Điểm hay: lệnh <code>node --test</code> với <code>--test-reporter=junit</code> ghi một tệp XML mà Azure DevOps có thể hiển thị thành tab Tests. Hai reporter chạy cùng lúc: <code>spec</code> ra màn hình, <code>junit</code> ra tệp. Nguyên tắc vàng của CI: pipeline chỉ chạy lại những lệnh bạn đã chạy được ở máy mình — nếu chạy máy mình chưa được thì đừng viết YAML vội.</p>
-<p><strong>Bước 3 — Đẩy lên Azure Repos và tạo pipeline.</strong> Đặt <code>azure-pipelines.yml</code> (bản ở đầu bài) vào gốc kho, rồi:</p>
+<p><strong>Bước 3 — Đẩy lên Azure Repos và tạo pipeline.</strong> Đặt <code>azure-pipelines.yml</code> (bản ở đầu bài) vào gốc kho, rồi chạy các lệnh dưới. <strong>Nếu bạn đã làm lab bài 8.2</strong>, nhánh <code>main</code> đã có policy và từ chối push thẳng: hãy commit trên một nhánh (<code>git switch -c feature/first-ci</code>, rồi <code>git push -u origin feature/first-ci</code>) và gộp qua pull request. Script của 8.2 cũng đã tạo <code>labflow-ci</code>, nên bỏ qua lệnh <code>az pipelines create</code>.</p>
 <pre><code class="language-bash">git add . &amp;&amp; git commit -m "Thêm LabFlow rút gọn và pipeline build + test" &amp;&amp; git push origin main
 
 az pipelines create --name labflow-ci --repository LabFlow --repository-type tfsgit &#92;
@@ -2638,7 +2642,7 @@ stages:
         pool:
           vmImage: ubuntu-24.04
         steps:
-          - script: npm run build
+          - script: npm ci &amp;&amp; npm run build
             displayName: Package
 
   - stage: Staging
@@ -2652,8 +2656,13 @@ stages:
             - Agent.OS -equals Linux
             - psql
         steps:
-          - script: npx prisma migrate deploy
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '22.x'
+          - script: npm ci &amp;&amp; npx prisma migrate deploy
             displayName: Migrate database
+            env:
+              DATABASE_URL: $(DATABASE_URL)   # biến bí mật của pipeline; phải map qua env mới vào được script
       - job: Smoke
         dependsOn: MigrateDb
         pool:
@@ -2828,7 +2837,7 @@ shred -u ~/pat.txt   # delete the PAT file; the PAT in Azure DevOps stays valid 
 # on your machine, to see pools/agents from the CLI (needs az devops login or defaults):
 az pipelines pool list --pool-name labflow-vnet --output table
 </code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure DevOps organization or VM) — on your machine you should see:</strong> the script prints registration progress; <code>svc.sh status</code> reports the service as <em>active (running)</em>; in Organization settings → Agent pools → <code>labflow-vnet</code> → Agents, agent <code>vm-agent-01</code> shows <em>Online</em>; <code>az pipelines pool list</code> has one row named <code>labflow-vnet</code>. The agent does not need the PAT to run after registration; but <code>config.sh remove</code> needs authentication, so if you revoke the PAT early you must create a new one with the same scope when removing (or delete the agent in the pool UI). <strong>Done when:</strong> the agent is Online in the pool.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure DevOps organization or VM) — on your machine you should see:</strong> the script prints registration progress; <code>svc.sh status</code> reports the service as <em>active (running)</em>; in Organization settings → Agent pools → <code>labflow-vnet</code> → Agents, agent <code>vm-agent-01-01</code> (host name plus <code>-01</code>, the script's default) shows <em>Online</em>; <code>az pipelines pool list</code> has one row named <code>labflow-vnet</code>. The agent does not need the PAT to run after registration; but <code>config.sh remove</code> needs authentication, so if you revoke the PAT early you must create a new one with the same scope when removing (or delete the agent in the pool UI). <strong>Done when:</strong> the agent is Online in the pool.</p></div>
 <p>Run the pipeline: push the <code>azure-pipelines.yml</code> above to the repo and create the pipeline as in lesson <a href="/courses/azure-devops/learn?lessonSlug=azd-9-2-yaml">9.2</a>. The first time there may be a request to <em>authorize</em> the pipeline to use pool <code>labflow-vnet</code> (you press Permit): that is a protection layer, covered below. On the run page open job <code>MigrateDb</code>: the <em>Pool</em>/<em>Agent</em> part shows <code>labflow-vnet</code> and your machine's name. If job <code>MigrateDb</code> is not picked up, open the pool → Agents → choose the agent → <em>Capabilities</em> tab. Remember three things (all per the agent docs):</p>
 <ul>
 <li><code>demands: - psql</code> is an <em>exists</em> demand: the Capabilities tab only needs a capability whose <strong>name</strong> is <code>psql</code> (case-insensitive), with any value. <code>Agent.OS -equals Linux</code> is an <em>equals</em> demand: the capability <code>Agent.OS</code> must exist and have exactly the value <code>Linux</code>. Those are the only two operations.</li>
@@ -2869,8 +2878,8 @@ MÔ PHỎNG bộ soát — quy tắc theo learn.microsoft.com/azure/devops/pipel
 MÔ PHỎNG bộ soát — quy tắc theo learn.microsoft.com/azure/devops/pipelines/security/overview
 azure-pipelines.yml: job tự host đã bị chặn khỏi run PullRequest bằng condition của stage (condition chặn được cả PR kích hoạt bằng khối pr: lẫn bằng build validation)
 không phát hiện điều gì theo 8 quy tắc</div>
-<p>Why rule R8 matters: the sample YAML has a <code>pr:</code> trigger (runs when a PR is opened) <em>and</em> a Staging stage on a self-hosted pool. This lesson blocks it with the stage <code>condition</code> — <code>ne(variables['Build.Reason'], 'PullRequest')</code> — so a PR-triggered run never touches the self-hosted pool; remove that line, and if forks may build, an outsider has a path to run code inside your VNet. This is reasoning from Microsoft's recommendations, not a named incident; the practice below has you try it with the simulation.</p>
-<p><strong>A point about the <code>pr:</code> block that often confuses.</strong> The <code>pr:</code> block in YAML only takes effect for GitHub and Bitbucket repos. If your code lives in <em>Azure Repos Git</em>, PR runs come from the branch policy's <em>build validation</em> (<a href="/courses/azure-devops/learn?lessonSlug=azd-8-2-repos">lesson 8.2</a>) and the <code>pr:</code> block is ignored — add it or delete it, a PR still runs the pipeline if a policy points to it. That is why the <code>condition</code> on <code>Build.Reason</code> is the right guard for <em>both</em> places (a build-validation run also carries <code>Build.Reason = PullRequest</code>), and why the simulation above deliberately does not treat "no <code>pr:</code> block" as safe.</p>
+<p>Why rule R8 matters: the sample YAML has a <code>pr:</code> trigger (runs when a PR is opened) <em>and</em> a Staging stage on a self-hosted pool. This lesson blocks it with the stage <code>condition</code> — <code>ne(variables['Build.Reason'], 'PullRequest')</code> — so an ordinary PR run does not touch the self-hosted pool. But this line only prevents accidents: a PR run uses the YAML <em>in that PR</em>, so its author can simply delete the condition. What really stops them is configured outside the YAML: do not build forks, and add a <em>Branch control</em> check (<code>refs/heads/main</code>) on the pool <code>labflow-vnet</code> (<a href="/courses/azure-devops/learn?lessonSlug=azd-9-7-bao-mat-pipeline">lesson 9.7</a>). This is reasoning from Microsoft's recommendations, not a named incident; the practice below has you try it with the simulation.</p>
+<p><strong>A point about the <code>pr:</code> block that often confuses.</strong> The <code>pr:</code> block in YAML only takes effect for GitHub and Bitbucket repos. If your code lives in <em>Azure Repos Git</em>, PR runs come from the branch policy's <em>build validation</em> (<a href="/courses/azure-devops/learn?lessonSlug=azd-8-2-repos">lesson 8.2</a>) and the <code>pr:</code> block is ignored — add it or delete it, a PR still runs the pipeline if a policy points to it. That is why the <code>condition</code> on <code>Build.Reason</code> works in <em>both</em> places (a build-validation run also carries <code>Build.Reason = PullRequest</code>), though it is still only the inner layer behind the check on the pool, and why the simulation above deliberately does not treat "no <code>pr:</code> block" as safe.</p>
 <p>The machine that orchestrates CI is also a real target. The <a href="https://www.jenkins.io/security/advisory/2024-01-24/" target="_blank" rel="noopener">Jenkins Security Advisory of 24 Jan 2024</a> (SECURITY-3314, severity Critical) describes a flaw in Jenkins' built-in CLI that allows <strong>reading arbitrary files</strong> on the controller (the orchestrating machine), which can lead to remote code execution. The lesson is not Jenkins-specific: whatever runs CI is a real server and must be patched and access-restricted like any other.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — believing that a self-hosted pool in a private VNet is safe by nature.</strong> Precisely because it sits <em>inside</em> the VNet, it is a stepping stone: whoever can run commands on the agent can reach the database, the internal registries, and any key left in the working folder. How to avoid it: stack the layers at once — no fork builds on it, a low-privilege account, a narrow outbound NSG, pools split per project, Open access off, clean the working folder or prefer one-use agents.</p></div>
 <h3>One-use and auto-scaling agents</h3>
@@ -3045,7 +3054,7 @@ stages:
         pool:
           vmImage: ubuntu-24.04
         steps:
-          - script: npm run build
+          - script: npm ci &amp;&amp; npm run build
             displayName: Package
 
   - stage: Staging
@@ -3059,8 +3068,13 @@ stages:
             - Agent.OS -equals Linux
             - psql
         steps:
-          - script: npx prisma migrate deploy
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '22.x'
+          - script: npm ci &amp;&amp; npx prisma migrate deploy
             displayName: Migrate database
+            env:
+              DATABASE_URL: $(DATABASE_URL)   # biến bí mật của pipeline; phải map qua env mới vào được script
       - job: Smoke
         dependsOn: MigrateDb
         pool:
@@ -3235,7 +3249,7 @@ shred -u ~/pat.txt   # xoá tệp PAT khỏi đĩa; PAT trên Azure DevOps vẫn
 # trên máy bạn, để xem pool/agent từ CLI (cần az devops login hoặc cấu hình mặc định):
 az pipelines pool list --pool-name labflow-vnet --output table
 </code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tổ chức Azure DevOps hay VM) — trên máy bạn, cần thấy:</strong> script in tiến trình đăng ký; <code>svc.sh status</code> báo service <em>active (running)</em>; trong Organization settings → Agent pools → <code>labflow-vnet</code> → Agents, agent <code>vm-agent-01</code> hiện trạng thái <em>Online</em>; <code>az pipelines pool list</code> có một dòng tên <code>labflow-vnet</code>. Agent không cần PAT để chạy sau khi đăng ký xong; nhưng <code>config.sh remove</code> lại cần xác thực, nên nếu bạn thu hồi PAT sớm thì lúc gỡ phải tạo PAT mới cùng scope (hoặc xoá agent trong giao diện pool). <strong>Đạt khi:</strong> agent Online trong pool.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tổ chức Azure DevOps hay VM) — trên máy bạn, cần thấy:</strong> script in tiến trình đăng ký; <code>svc.sh status</code> báo service <em>active (running)</em>; trong Organization settings → Agent pools → <code>labflow-vnet</code> → Agents, agent <code>vm-agent-01-01</code> (tên máy cộng <code>-01</code>, mặc định của script) hiện trạng thái <em>Online</em>; <code>az pipelines pool list</code> có một dòng tên <code>labflow-vnet</code>. Agent không cần PAT để chạy sau khi đăng ký xong; nhưng <code>config.sh remove</code> lại cần xác thực, nên nếu bạn thu hồi PAT sớm thì lúc gỡ phải tạo PAT mới cùng scope (hoặc xoá agent trong giao diện pool). <strong>Đạt khi:</strong> agent Online trong pool.</p></div>
 <p>Cho pipeline chạy: đẩy <code>azure-pipelines.yml</code> ở trên lên repo, tạo pipeline như bài <a href="/courses/azure-devops/learn?lessonSlug=azd-9-2-yaml">9.2</a>. Lần đầu có thể có yêu cầu <em>cấp quyền</em> cho pipeline dùng pool <code>labflow-vnet</code> (bạn bấm Permit): đó là lớp bảo vệ, đọc ở phần sau. Trên trang run, mở job <code>MigrateDb</code>: phần <em>Pool</em>/<em>Agent</em> ghi <code>labflow-vnet</code> và tên máy của bạn. Nếu job <code>MigrateDb</code> không được nhận, mở pool → Agents → chọn agent → tab <em>Capabilities</em>. Cần nhớ ba điều (đều theo tài liệu agent):</p>
 <ul>
 <li><code>demands: - psql</code> là demand dạng <em>exists</em>: chỉ cần trong tab Capabilities có một capability <strong>tên</strong> <code>psql</code> (không phân biệt hoa/thường), giá trị gì cũng được. <code>Agent.OS -equals Linux</code> là dạng <em>equals</em>: capability <code>Agent.OS</code> phải tồn tại và có đúng giá trị <code>Linux</code>. Chỉ có hai phép này.</li>
@@ -3276,8 +3290,8 @@ MÔ PHỎNG bộ soát — quy tắc theo learn.microsoft.com/azure/devops/pipel
 MÔ PHỎNG bộ soát — quy tắc theo learn.microsoft.com/azure/devops/pipelines/security/overview
 azure-pipelines.yml: job tự host đã bị chặn khỏi run PullRequest bằng condition của stage (condition chặn được cả PR kích hoạt bằng khối pr: lẫn bằng build validation)
 không phát hiện điều gì theo 8 quy tắc</div>
-<p>Điều khiến quy tắc R8 quan trọng: tệp YAML mẫu có <code>pr:</code> trigger (chạy khi mở PR) <em>và</em> stage Staging dùng pool tự host. Bài này chặn nó bằng <code>condition</code> của stage — <code>ne(variables['Build.Reason'], 'PullRequest')</code> — để run do PR không bao giờ đụng pool tự host; bỏ dòng đó, và nếu fork được phép build, người ngoài có đường chạy mã trong VNet của bạn. Đây là suy luận từ khuyến nghị của Microsoft, không phải sự cố có tên; bài tập dưới bảo bạn tự thử bằng mô phỏng.</p>
-<p><strong>Một chú ý dễ gây khó hiểu về khối <code>pr:</code>.</strong> Khối <code>pr:</code> trong YAML chỉ có tác dụng với repo GitHub và Bitbucket. Nếu code nằm ở <em>Azure Repos Git</em>, run cho PR sinh ra từ <em>build validation</em> của branch policy (<a href="/courses/azure-devops/learn?lessonSlug=azd-8-2-repos">bài 8.2</a>), còn khối <code>pr:</code> bị bỏ qua — bạn thêm hay xoá nó, PR vẫn chạy pipeline nếu policy trỏ vào pipeline đó. Vì vậy <code>condition</code> trên <code>Build.Reason</code> mới là lớp chặn đúng cho <em>cả hai</em> nơi (run do build validation cũng mang <code>Build.Reason = PullRequest</code>), và mô phỏng ở trên cố ý không coi "không có khối <code>pr:</code>" là an toàn.</p>
+<p>Điều khiến quy tắc R8 quan trọng: tệp YAML mẫu có <code>pr:</code> trigger (chạy khi mở PR) <em>và</em> stage Staging dùng pool tự host. Bài này chặn nó bằng <code>condition</code> của stage — <code>ne(variables['Build.Reason'], 'PullRequest')</code> — để run do PR thông thường không đụng pool tự host. Nhưng dòng này chỉ chặn chuyện vô ý: run của PR dùng YAML <em>nằm trong chính PR đó</em>, nên tác giả PR xoá được điều kiện. Thứ chặn thật phải đặt ngoài YAML: không build fork, và thêm check <em>Branch control</em> (<code>refs/heads/main</code>) lên pool <code>labflow-vnet</code> (<a href="/courses/azure-devops/learn?lessonSlug=azd-9-7-bao-mat-pipeline">bài 9.7</a>). Đây là suy luận từ khuyến nghị của Microsoft, không phải sự cố có tên; bài tập dưới bảo bạn tự thử bằng mô phỏng.</p>
+<p><strong>Một chú ý dễ gây khó hiểu về khối <code>pr:</code>.</strong> Khối <code>pr:</code> trong YAML chỉ có tác dụng với repo GitHub và Bitbucket. Nếu code nằm ở <em>Azure Repos Git</em>, run cho PR sinh ra từ <em>build validation</em> của branch policy (<a href="/courses/azure-devops/learn?lessonSlug=azd-8-2-repos">bài 8.2</a>), còn khối <code>pr:</code> bị bỏ qua — bạn thêm hay xoá nó, PR vẫn chạy pipeline nếu policy trỏ vào pipeline đó. Vì vậy <code>condition</code> trên <code>Build.Reason</code> mới có tác dụng ở <em>cả hai</em> nơi (run do build validation cũng mang <code>Build.Reason = PullRequest</code>), dù nó vẫn chỉ là lớp trong, đứng sau check đặt ở pool, và mô phỏng ở trên cố ý không coi "không có khối <code>pr:</code>" là an toàn.</p>
 <p>Máy điều phối CI cũng là mục tiêu thật. <a href="https://www.jenkins.io/security/advisory/2024-01-24/" target="_blank" rel="noopener">Jenkins Security Advisory ngày 24/01/2024</a> (SECURITY-3314, mức Critical) nêu lỗi trong CLI tích hợp của Jenkins cho phép <strong>đọc tệp tuỳ ý</strong> trên controller (máy điều phối), có thể dẫn tới thực thi mã từ xa. Bài học không riêng Jenkins: thứ chạy CI là một máy chủ thật, phải được vá và thu hẹp truy cập như mọi máy chủ khác.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — tin rằng "pool tự host trong VNet riêng" thì tự nhiên an toàn.</strong> Chính vì nó nằm <em>trong</em> VNet nên nó là bàn đạp: ai chạy được lệnh trên agent thì với tới cơ sở dữ liệu, kho nội bộ, cả khoá còn sót trong thư mục làm việc. Cách tránh: đặt các lớp cùng lúc — không build fork trên nó, tài khoản ít quyền, NSG chiều ra hẹp, pool tách theo dự án, tắt Open access, xoá thư mục làm việc/ưu tiên agent dùng một lần.</p></div>
 <h3>Agent dùng một lần và tự co giãn</h3>
@@ -3385,6 +3399,7 @@ không phát hiện điều gì theo 8 quy tắc</div>
 <span class="eyebrow">Chapter 9 · Lesson 9.4 · Service connections and pipeline identity</span>
 <h2>A pipeline that deploys to Azure carrying no key: service connections with workload identity federation</h2>
 <p class="lead">For a pipeline to put code on Azure it needs an identity. The old way is to create a <strong>client secret</strong> (a long-lived password for the application) and paste it into Azure DevOps. The way Microsoft recommends today is <strong>workload identity federation</strong>: the pipeline presents a short-lived token, Entra ID checks it and only then grants access, and no secret sits around waiting to be stolen. This lesson helps you create such a service connection, narrow its permissions, and compare it with the GitHub Actions OIDC you already learned.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-4-service-connection/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-4-service-connection/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of OJT: Monday morning, every pipeline is red (hypothetical scenario)</h3>
 <p>You are a DevOps intern on an outsourcing project. On Monday morning every pipeline of the client fails at the deploy step with an authentication error. Nobody changed any code. It turns out someone once created the service connection with a <strong>client secret</strong>, and that secret expired over the weekend. The person who created it has moved to another project; nobody remembers where the secret is stored, who rotates it, or who may edit it.</p>
@@ -3541,7 +3556,7 @@ stages:
         steps:
           - script: npm ci &amp;&amp; npm test
             displayName: Test LabFlow
-          - script: zip -r $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*' 'node_modules/*'
+          - script: npm ci --omit=dev &amp;&amp; zip -qr $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*'
             displayName: Đóng gói labflow.zip
           - publish: $(Build.ArtifactStagingDirectory)/labflow.zip
             artifact: drop
@@ -3638,7 +3653,7 @@ az role assignment create &#92;
 
 echo "Xong. Contributor chỉ ở: $RG_ID"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> the three create commands finish without error; the last line prints <code>Contributor chỉ ở: /subscriptions/…/resourceGroups/rg-labflow-9-4</code>. In the portal, resource group <code>rg-labflow-9-4</code> contains the managed identity <code>id-ado-labflow</code> and, in Access control (IAM), a Contributor role assignment for it. <strong>Done when:</strong> the role assignment appears only on the resource group, not on the subscription.</p></div>
-<p>Step 2 (Azure DevOps portal, follow your current screen because the interface changes over time): <em>Project settings → Service connections → New service connection → Azure Resource Manager</em>, choose <em>Workload identity federation</em> with <em>Managed identity</em> the <strong>manual</strong> way, enter the subscription, tenant, resource group <code>rg-labflow-9-4</code>, the managed identity's client ID and a connection name (for example <code>sc-labflow-lab</code>). The screen will show an <strong>Issuer</strong> and a <strong>Subject identifier</strong>. Do not close it. If you are Owner of the subscription and want speed, choose the <strong>automatic</strong> way: then step 3 is done for you by Azure DevOps.</p>
+<p>Step 2 (Azure DevOps portal, follow your current screen because the interface changes over time): <em>Project settings → Service connections → New service connection → Azure Resource Manager</em>, choose <em>App registration or Managed identity (manual)</em> with the <em>Workload identity federation</em> credential, enter the tenant ID, scope level Subscription (subscription ID and name), the managed identity's client ID and a connection name (for example <code>sc-labflow-lab</code>). The screen will show an <strong>Issuer</strong> and a <strong>Subject identifier</strong>. Copy both, then choose <em>Keep as draft</em>. There is no resource group box on this path: the limit to <code>rg-labflow-9-4</code> comes from the role assigned in step 1. If you are Owner of the subscription and want speed, choose the <strong>automatic</strong> way: then step 3 is done for you by Azure DevOps.</p>
 <p>Step 3 (manual way only): create the federated credential with the two values you just copied:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # NGƯỜI HỌC: sau khi Azure DevOps hiện Issuer và Subject của service connection (kiểu manual),
@@ -3696,7 +3711,7 @@ az group delete --name rg-labflow-9-4 --yes --no-wait</code></pre>
 <thead><tr><th>Point</th><th>Azure DevOps service connection</th><th>GitHub Actions + Azure</th></tr></thead>
 <tbody>
 <tr><td>Token issuer</td><td>Azure DevOps (issuer provided by Azure DevOps)</td><td><code>https://token.actions.githubusercontent.com</code></td></tr>
-<tr><td>Subject</td><td>Generated by Azure DevOps, tied to the service connection</td><td>You choose the shape: <code>repo:&lt;Org/Repo&gt;:ref:&lt;ref&gt;</code>, <code>repo:&lt;Org/Repo&gt;:environment:&lt;Name&gt;</code> or <code>repo:&lt;Org/Repo&gt;:pull-request</code></td></tr>
+<tr><td>Subject</td><td>Generated by Azure DevOps, tied to the service connection</td><td>You choose the shape: <code>repo:&lt;Org/Repo&gt;:ref:&lt;ref&gt;</code>, <code>repo:&lt;Org/Repo&gt;:environment:&lt;Name&gt;</code> or <code>repo:&lt;Org/Repo&gt;:pull_request</code> (repos created after 15 July 2026 add IDs, see lesson 9.8)</td></tr>
 <tr><td>Audience</td><td>Recommended <code>api://AzureADTokenExchange</code></td><td>The same recommended value</td></tr>
 <tr><td>Where it is "switched on" in the pipeline</td><td><code>azureSubscription</code> pointing to the connection</td><td><code>permissions: id-token: write</code> and a login action</td></tr>
 <tr><td>Preventing misuse</td><td>Pipeline permissions + Approvals and checks on the connection</td><td>A narrow subject (branch/environment) + an environment with reviewers</td></tr>
@@ -3792,6 +3807,7 @@ az group delete --name rg-labflow-9-4 --yes --no-wait</code></pre>
 <span class="eyebrow">Chương 9 · Bài 9.4 · Service connection và danh tính của pipeline</span>
 <h2>Pipeline deploy lên Azure mà không cầm theo chìa khoá nào: service connection dùng workload identity federation</h2>
 <p class="lead">Muốn pipeline đưa code lên Azure thì pipeline phải có một danh tính. Cách cũ là tạo một <strong>client secret</strong> (mật khẩu của ứng dụng, dùng lâu dài) rồi dán vào Azure DevOps. Cách Microsoft khuyến nghị bây giờ là <strong>workload identity federation</strong> (liên kết danh tính cho khối lượng công việc): pipeline xuất trình một token ngắn hạn, Entra ID kiểm tra rồi mới phát quyền, và không có bí mật nào nằm yên để bị lấy. Bài này giúp bạn tạo được một service connection như vậy, thu hẹp quyền của nó, và đối chiếu với OIDC của GitHub Actions mà bạn đã học.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-4-service-connection/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-4-service-connection/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: sáng thứ Hai, mọi pipeline đều đỏ (tình huống giả định)</h3>
 <p>Bạn là intern DevOps ở một dự án outsourcing. Sáng thứ Hai, mọi pipeline của khách hàng đều đỏ ở bước deploy với lỗi xác thực. Không ai đổi code. Hoá ra có người từng tạo service connection bằng một <strong>client secret</strong>, và secret ấy đã hết hạn cuối tuần. Người tạo đã chuyển dự án; không ai nhớ secret nằm ở đâu, ai xoay nó, ai có quyền sửa.</p>
@@ -3948,7 +3964,7 @@ stages:
         steps:
           - script: npm ci &amp;&amp; npm test
             displayName: Test LabFlow
-          - script: zip -r $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*' 'node_modules/*'
+          - script: npm ci --omit=dev &amp;&amp; zip -qr $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*'
             displayName: Đóng gói labflow.zip
           - publish: $(Build.ArtifactStagingDirectory)/labflow.zip
             artifact: drop
@@ -4045,7 +4061,7 @@ az role assignment create &#92;
 
 echo "Xong. Contributor chỉ ở: $RG_ID"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> ba lệnh tạo xong không lỗi; dòng cuối in <code>Contributor chỉ ở: /subscriptions/…/resourceGroups/rg-labflow-9-4</code>. Trong portal, resource group <code>rg-labflow-9-4</code> có managed identity <code>id-ado-labflow</code> và, ở tab Access control (IAM), một role assignment Contributor cho nó. <strong>Đạt khi:</strong> role assignment chỉ xuất hiện ở resource group, không ở subscription.</p></div>
-<p>Bước 2 (portal Azure DevOps, theo màn hình hiện tại của bạn, vì giao diện đổi theo thời gian): <em>Project settings → Service connections → New service connection → Azure Resource Manager</em>, chọn kiểu <em>Workload identity federation</em> với <em>Managed identity</em> ở cách <strong>thủ công</strong>, nhập subscription, tenant, resource group <code>rg-labflow-9-4</code>, mã client của managed identity và tên connection (ví dụ <code>sc-labflow-lab</code>). Màn hình sẽ hiện <strong>Issuer</strong> và <strong>Subject identifier</strong>. Đừng đóng nó. Nếu bạn là Owner của subscription và muốn nhanh, chọn kiểu <strong>tự động</strong>: khi đó bước 3 do Azure DevOps làm giúp.</p>
+<p>Bước 2 (portal Azure DevOps, theo màn hình hiện tại của bạn, vì giao diện đổi theo thời gian): <em>Project settings → Service connections → New service connection → Azure Resource Manager</em>, chọn kiểu <em>App registration or Managed identity (manual)</em> (cách thủ công) với credential <em>Workload identity federation</em>, nhập tenant ID, scope level Subscription (ID và tên subscription), mã client của managed identity và tên connection (ví dụ <code>sc-labflow-lab</code>). Màn hình sẽ hiện <strong>Issuer</strong> và <strong>Subject identifier</strong>. Chép cả hai rồi chọn <em>Keep as draft</em>. Cách này không có ô resource group: giới hạn ở <code>rg-labflow-9-4</code> đến từ role đã gán ở bước 1. Nếu bạn là Owner của subscription và muốn nhanh, chọn kiểu <strong>tự động</strong>: khi đó bước 3 do Azure DevOps làm giúp.</p>
 <p>Bước 3 (chỉ khi làm thủ công): tạo federated credential bằng hai giá trị vừa chép:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # NGƯỜI HỌC: sau khi Azure DevOps hiện Issuer và Subject của service connection (kiểu manual),
@@ -4103,7 +4119,7 @@ az group delete --name rg-labflow-9-4 --yes --no-wait</code></pre>
 <thead><tr><th>Điểm</th><th>Azure DevOps service connection</th><th>GitHub Actions + Azure</th></tr></thead>
 <tbody>
 <tr><td>Bên phát token</td><td>Azure DevOps (issuer do Azure DevOps cung cấp)</td><td><code>https://token.actions.githubusercontent.com</code></td></tr>
-<tr><td>Subject</td><td>Do Azure DevOps sinh, gắn với service connection</td><td>Bạn tự chọn dạng: <code>repo:&lt;Org/Repo&gt;:ref:&lt;ref&gt;</code>, <code>repo:&lt;Org/Repo&gt;:environment:&lt;Tên&gt;</code> hoặc <code>repo:&lt;Org/Repo&gt;:pull-request</code></td></tr>
+<tr><td>Subject</td><td>Do Azure DevOps sinh, gắn với service connection</td><td>Bạn tự chọn dạng: <code>repo:&lt;Org/Repo&gt;:ref:&lt;ref&gt;</code>, <code>repo:&lt;Org/Repo&gt;:environment:&lt;Tên&gt;</code> hoặc <code>repo:&lt;Org/Repo&gt;:pull_request</code> (kho tạo sau 15/07/2026 có kèm ID, xem bài 9.8)</td></tr>
 <tr><td>Audience</td><td>Khuyến nghị <code>api://AzureADTokenExchange</code></td><td>Cùng giá trị khuyến nghị</td></tr>
 <tr><td>Chỗ "đã bật" trong pipeline</td><td><code>azureSubscription</code> trỏ tới connection</td><td><code>permissions: id-token: write</code> và action đăng nhập</td></tr>
 <tr><td>Chặn dùng sai</td><td>Pipeline permissions + Approvals and checks trên connection</td><td>Subject hẹp (nhánh/environment) + environment có người duyệt</td></tr>
@@ -4208,6 +4224,7 @@ az group delete --name rg-labflow-9-4 --yes --no-wait</code></pre>
 <span class="eyebrow">Chapter 9 · Lesson 9.5 · Environments, approvals and deployment strategies</span>
 <h2>Do not let a pipeline push straight to production: environments, approvals, checks and deploying through a slot</h2>
 <p class="lead">In lesson 9.4 your pipeline logged in to Azure without holding any key. The next question is <em>who</em> and <em>under what conditions</em> may it touch production. This lesson teaches three things: the <strong>environment</strong> (a name that carries gates and a deployment history), <strong>approvals and checks</strong>, and how to deploy App Service safely with a <strong>slot, then a swap</strong>. It ends with three <strong>deployment strategies</strong> (runOnce, rolling, canary) at the conceptual level, with simulations you can run to see them.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-5-environment/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-5-environment/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of the internship: "I pressed Run and it went straight to production?" (hypothetical)</h3>
 <p>You are a DevOps intern on an outsourcing project. Your team lead says: "run the pipeline on the branch <code>feature/doi-mau-nut</code> and see if the build is green". You press <strong>Run pipeline</strong>. The pipeline has three stages, <code>Build → DeployStaging → DeployProd</code>, and nothing stands in front of the last one. Ten minutes later the customer writes: the button on production changed colour, and the feature never passed testing.</p>
@@ -4265,7 +4282,7 @@ stages:
         steps:
           - script: npm ci &amp;&amp; npm test
             displayName: Test LabFlow
-          - script: zip -r $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*' 'node_modules/*'
+          - script: npm ci --omit=dev &amp;&amp; zip -qr $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*'
             displayName: Đóng gói labflow.zip
           - publish: $(Build.ArtifactStagingDirectory)/labflow.zip
             artifact: drop
@@ -4311,7 +4328,7 @@ stages:
 <p>Three things to notice in this file:</p>
 <ul>
 <li><code>strategy: runOnce</code> is the simplest strategy; inside <code>deploy:</code> are ordinary steps. Other strategies are covered at the end of the lesson.</li>
-<li>The documentation says a deployment job <strong>automatically injects a download-artifact step, but only in the <code>deploy</code> hook</strong>, and <strong>does not clone the source</strong> (add <code>checkout: self</code> if you need it). That is why the package path is <code>$(Pipeline.Workspace)/drop/labflow.zip</code>.</li>
+<li>The documentation says a deployment job <strong>automatically injects a download-artifact step, but only in the <code>deploy</code> hook</strong>, and <strong>does not clone the source</strong> (add <code>checkout: self</code> if you need it). That is why the package path is <code>$(Pipeline.Workspace)/drop/labflow.zip</code>. The package carries <code>node_modules</code> (runtime dependencies only, thanks to <code>npm ci --omit=dev</code>) because <code>AzureWebApp@1</code> just pushes the zip and App Service does not install dependencies for you. The app must start with <code>npm start</code> and listen on <code>process.env.PORT</code>; if it does not start, the swap is cancelled.</li>
 <li>The swap task's input is <code>azureSubscription</code> (lowercase a), the same kind as the deploy task. <code>Action: Swap Slots</code> is the default of the <code>AzureAppServiceManage@0</code> task; other values include <code>Start Swap With Preview</code>, <code>Complete Swap</code> and <code>Cancel Swap</code> (task reference page read on 10/12/2026).</li>
 </ul>
 <p>Read this very file with a program to see its structure. This is a <strong>simulation</strong>, not real Azure Pipelines: it uses js-yaml to read <code>azure-pipelines.yml</code> and <code>checks-labflow-production.json</code>, then applies the check-evaluation rules of the <em>approvals</em> page (five groups in order: static → pre-check approvals → dynamic → post-check approvals → exclusive lock; within each group, in creation order). It ignores real agents, retry intervals, bypass and deferred approvals.</p>
@@ -4681,6 +4698,7 @@ az group delete --name rg-labflow-env-lab --yes --no-wait</code></pre>
 <span class="eyebrow">Chương 9 · Bài 9.5 · Environment, phê duyệt và chiến lược deploy</span>
 <h2>Đừng để pipeline tự đẩy thẳng lên production: environment, phê duyệt, check và deploy qua slot</h2>
 <p class="lead">Ở bài 9.4 pipeline của bạn đã đăng nhập Azure mà không cầm chìa khoá nào. Câu hỏi tiếp theo là <em>ai</em> và <em>điều kiện gì</em> cho phép nó đụng vào production. Bài này dạy ba thứ: <strong>environment</strong> (môi trường, cái tên có cổng kiểm soát và lịch sử deploy), <strong>approvals and checks</strong> (phê duyệt và các cổng kiểm), và cách deploy App Service an toàn bằng <strong>slot rồi swap</strong>; cuối bài là ba <strong>chiến lược deploy</strong> (runOnce, rolling, canary) ở mức khái niệm, có chạy mô phỏng để nhìn thấy.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-5-environment/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-5-environment/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: "em bấm Run, sao nó lên production luôn rồi?" (tình huống giả định)</h3>
 <p>Bạn là intern DevOps ở một dự án outsourcing. Anh trưởng nhóm nhờ: "em thử chạy pipeline với nhánh <code>feature/doi-mau-nut</code> xem build có xanh không". Bạn bấm <strong>Run pipeline</strong>. Pipeline có ba stage <code>Build → DeployStaging → DeployProd</code>, và stage cuối không có gì ngăn cản. Mười phút sau khách hàng nhắn: nút bấm trên production đổi màu, trong khi tính năng chưa qua kiểm thử.</p>
@@ -4738,7 +4756,7 @@ stages:
         steps:
           - script: npm ci &amp;&amp; npm test
             displayName: Test LabFlow
-          - script: zip -r $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*' 'node_modules/*'
+          - script: npm ci --omit=dev &amp;&amp; zip -qr $(Build.ArtifactStagingDirectory)/labflow.zip . -x '.git/*'
             displayName: Đóng gói labflow.zip
           - publish: $(Build.ArtifactStagingDirectory)/labflow.zip
             artifact: drop
@@ -4784,7 +4802,7 @@ stages:
 <p>Ba điều cần chú ý trong tệp này:</p>
 <ul>
 <li><code>strategy: runOnce</code> là chiến lược đơn giản nhất; trong <code>deploy:</code> là các step như bình thường. Chiến lược khác xem ở phần cuối bài.</li>
-<li>Trang tài liệu nói deployment job <strong>tự chèn bước tải artifact, nhưng chỉ ở hook <code>deploy</code></strong>, và <strong>không tự clone mã nguồn</strong> (muốn có mã phải thêm <code>checkout: self</code>). Vì thế đường dẫn gói là <code>$(Pipeline.Workspace)/drop/labflow.zip</code>.</li>
+<li>Trang tài liệu nói deployment job <strong>tự chèn bước tải artifact, nhưng chỉ ở hook <code>deploy</code></strong>, và <strong>không tự clone mã nguồn</strong> (muốn có mã phải thêm <code>checkout: self</code>). Vì thế đường dẫn gói là <code>$(Pipeline.Workspace)/drop/labflow.zip</code>. Gói mang theo <code>node_modules</code> (chỉ phụ thuộc chạy thật, nhờ <code>npm ci --omit=dev</code>) vì <code>AzureWebApp@1</code> chỉ đẩy tệp zip lên, App Service không tự cài phụ thuộc. App phải chạy được bằng <code>npm start</code> và nghe cổng <code>process.env.PORT</code>; app không lên thì swap bị huỷ.</li>
 <li>Tên input của task swap là <code>azureSubscription</code> (chữ a thường), cùng kiểu với task deploy. Giá trị <code>Action: Swap Slots</code> là mặc định của task <code>AzureAppServiceManage@0</code>; các giá trị khác gồm <code>Start Swap With Preview</code>, <code>Complete Swap</code>, <code>Cancel Swap</code> (đọc trang tham chiếu task ngày 10/12/2026).</li>
 </ul>
 <p>Đọc chính tệp này bằng chương trình để thấy cấu trúc. Đây là <strong>mô phỏng</strong>, không phải Azure Pipelines thật: nó dùng js-yaml đọc <code>azure-pipelines.yml</code> và <code>checks-labflow-production.json</code>, rồi áp quy tắc đánh giá check của trang <em>approvals</em> (năm nhóm theo thứ tự: static → pre-check approvals → dynamic → post-check approvals → exclusive lock; trong mỗi nhóm theo thứ tự tạo). Nó bỏ qua agent thật, khoảng thời gian thử lại, bypass và deferred approvals.</p>
@@ -5164,6 +5182,7 @@ az group delete --name rg-labflow-env-lab --yes --no-wait</code></pre>
 <span class="eyebrow">Chapter 9 · Lesson 9.6 · Azure Artifacts</span>
 <h2>Shared libraries need a company supply room: Azure Artifacts, upstream sources and package retention</h2>
 <p class="lead">The pipelines in earlier lessons build and deploy applications. But every application leans on <strong>packages</strong>: libraries from others (npm, Maven Central, NuGet.org) and libraries your own team shares across repos. This lesson teaches <strong>Azure Artifacts</strong>: creating a <strong>feed</strong> (your private package store), pushing and pulling npm, Maven and NuGet packages from your machine and from a pipeline, configuring <strong>upstream sources</strong> so public packages flow through your store (and survive even if the original disappears), granting read/write to the right identities, and setting <strong>retention</strong> so the store does not grow forever.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-6-artifacts/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-6-artifacts/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of OJT: "the pipeline is red with 401, and where does Minh's library live?" (hypothetical scenario)</h3>
 <p>You are a DevOps intern on an outsourcing project. Two repos (a backend and a web app) both use a library called <code>labflow-ui-kit</code>, written by a colleague named Minh. Until now he sent a <code>.tgz</code> file over chat and whoever needed it dropped it into a folder. Today your lead says: "move it to Azure Artifacts and change both repos' pipelines to install from there". You add a <code>registry=</code> line to <code>.npmrc</code>, push, and the pipeline goes red with <strong>401 Unauthorized</strong>. It works on your laptop because you are signed in. The build machine has no identity at all.</p>
@@ -5242,17 +5261,27 @@ always-auth=true</code></pre>
 set -euo pipefail
 mkdir -p labflow-ui-kit &amp;&amp; cd labflow-ui-kit
 npm init -y &gt;/dev/null
+echo "export const ok = () =&gt; 'labflow-ui-kit chạy';" &gt; index.js
+cat &gt; index.test.js &lt;&lt;'JS'
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ok } from './index.js';
+test('ok() trả về chuỗi', () =&gt; assert.equal(ok(), 'labflow-ui-kit chạy'));
+JS
+# index.js dùng "export" nên cần type=module; pipeline chạy "npm test" nên phải có test thật (mặc định của npm init là exit 1)
+npm pkg set type=module scripts.test="node --test"
+# pipeline chạy "npm ci": lệnh này đòi package-lock.json. Tạo TRƯỚC khi có .npmrc trỏ vào feed, rồi commit cùng repo
+npm install --package-lock-only &gt;/dev/null
 cat &gt; .npmrc &lt;&lt;'RC'
 registry=https://pkgs.dev.azure.com/&lt;ORGANIZATION_NAME&gt;/&lt;PROJECT_NAME&gt;/_packaging/labflow-libs/npm/registry/
 always-auth=true
 RC
-echo "export const ok = () =&gt; 'labflow-ui-kit chạy';" &gt; index.js
 git init -q
 printf 'node_modules&#92;n' &gt; .gitignore
 echo "Xong: nay sửa &lt;ORGANIZATION_NAME&gt;/&lt;PROJECT_NAME&gt; trong .npmrc, tạo PAT, rồi npm publish"</code></pre>
 <pre><code class="language-bash"># Mac/Linux: nhập PAT (quyền Packaging &gt; Read &amp; write) mà không để lộ trên màn hình, rồi mã hoá base64
 read -rs PAT
-printf '%s' "$PAT" | base64
+printf '%s' "$PAT" | base64 | tr -d '&#92;n'; echo   # base64 trên Linux tự xuống dòng ở cột 76, dán hai dòng vào .npmrc là 401
 unset PAT
 
 # Sau đó dán kết quả vào tệp .npmrc Ở THƯ MỤC HOME (~/.npmrc), KHÔNG phải .npmrc trong repo:
@@ -5347,7 +5376,14 @@ MÔ PHỎNG — sau khi bước xác thực nối thông tin đăng nhập vào 
     &lt;releases&gt;&lt;enabled&gt;true&lt;/enabled&gt;&lt;/releases&gt;
     &lt;snapshots&gt;&lt;enabled&gt;true&lt;/enabled&gt;&lt;/snapshots&gt;
   &lt;/repository&gt;
-&lt;/repositories&gt;</code></pre>
+&lt;/repositories&gt;
+&lt;!-- "mvn deploy" cần thêm khối này, cùng id và cùng url; thiếu nó Maven báo không biết đẩy đi đâu --&gt;
+&lt;distributionManagement&gt;
+  &lt;repository&gt;
+    &lt;id&gt;labflow-libs&lt;/id&gt;
+    &lt;url&gt;https://pkgs.dev.azure.com/OrganizationName/ProjectName/_packaging/labflow-libs/Maven/v1&lt;/url&gt;
+  &lt;/repository&gt;
+&lt;/distributionManagement&gt;</code></pre>
 <pre><code class="language-xml">&lt;!-- Dùng TRONG PIPELINE: SYSTEM_ACCESSTOKEN chỉ tồn tại khi map qua env:. Trên máy: thay bằng PAT trong ~/.m2/settings.xml --&gt;
 &lt;servers&gt;
   &lt;server&gt;
@@ -5523,7 +5559,7 @@ còn 4 bản; vào Recycle Bin: 1.1.0-ci.101, 1.1.0-ci.102, 1.2.0-ci.150</div>
 <ol>
 <li>Create the project-scoped feed <code>labflow-libs</code> (UI); enable the npmjs upstream if you see the option.</li>
 <li>Run <code>lab.sh</code> above, fix the organization/project names in <code>.npmrc</code>, create a PAT, write it to <code>~/.npmrc</code>, run <code>npm publish</code>.</li>
-<li>Add <code>azure-pipelines.yml</code> to the library repo and run it; if publish gets 403, open the feed's Permissions and assign Contributor to the Build Service.</li>
+<li>Add <code>azure-pipelines.yml</code> to the library repo, commit it together with <code>package-lock.json</code>, push to an Azure Repos repo and run it; if publish gets 403, open the feed's Permissions and assign Contributor to the Build Service.</li>
 <li>In another repo add a <code>.npmrc</code> (only the <code>registry=</code> line), <code>npmAuthenticate@0</code> and <code>npm ci</code>; check that the feed gained copies of public packages.</li>
 <li>Clean up: the commands in the block below (there is no billable Azure resource to delete, but the PAT and the test feed must go).</li>
 </ol>
@@ -5628,6 +5664,7 @@ rm -rf labflow-ui-kit</code></pre>
 <span class="eyebrow">Chương 9 · Bài 9.6 · Azure Artifacts</span>
 <h2>Thư viện dùng chung phải có một "kho vật tư" của công ty: Azure Artifacts, upstream và thời hạn giữ gói</h2>
 <p class="lead">Pipeline ở các bài trước build và deploy ứng dụng. Nhưng ứng dụng nào cũng dựa vào <strong>gói (package)</strong>: thư viện của người khác lấy từ npm, Maven Central, NuGet.org, và thư viện của chính đội mình dùng chung giữa nhiều repo. Bài này dạy <strong>Azure Artifacts</strong>: tạo <strong>feed</strong> (kho gói riêng), đẩy và kéo gói npm, Maven, NuGet từ máy và từ pipeline, cấu hình <strong>upstream</strong> để gói công khai đi qua kho của bạn (và vẫn còn khi nguồn gốc biến mất), cấp quyền đọc/ghi đúng người, và đặt <strong>retention</strong> (thời hạn giữ) để kho không phình mãi.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-6-artifacts/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-6-artifacts/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: "pipeline đỏ vì 401, và thư viện của anh Minh nằm ở đâu?" (tình huống giả định)</h3>
 <p>Bạn là intern DevOps ở một dự án outsourcing. Hai repo của dự án (một backend, một ứng dụng web) cùng dùng thư viện <code>labflow-ui-kit</code> do anh Minh viết. Hồi trước anh gửi file <code>.tgz</code> qua chat; ai cần thì tải về, thả vào thư mục. Hôm nay trưởng nhóm bảo: "em chuyển nó lên Azure Artifacts, rồi sửa pipeline cho cả hai repo cùng cài từ đó". Bạn thêm một dòng <code>registry=</code> vào <code>.npmrc</code>, đẩy code, và pipeline đỏ với lỗi <strong>401 Unauthorized</strong>. Máy bạn thì chạy được vì bạn đã đăng nhập. Máy build thì không có danh tính nào cả.</p>
@@ -5706,17 +5743,27 @@ always-auth=true</code></pre>
 set -euo pipefail
 mkdir -p labflow-ui-kit &amp;&amp; cd labflow-ui-kit
 npm init -y &gt;/dev/null
+echo "export const ok = () =&gt; 'labflow-ui-kit chạy';" &gt; index.js
+cat &gt; index.test.js &lt;&lt;'JS'
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ok } from './index.js';
+test('ok() trả về chuỗi', () =&gt; assert.equal(ok(), 'labflow-ui-kit chạy'));
+JS
+# index.js dùng "export" nên cần type=module; pipeline chạy "npm test" nên phải có test thật (mặc định của npm init là exit 1)
+npm pkg set type=module scripts.test="node --test"
+# pipeline chạy "npm ci": lệnh này đòi package-lock.json. Tạo TRƯỚC khi có .npmrc trỏ vào feed, rồi commit cùng repo
+npm install --package-lock-only &gt;/dev/null
 cat &gt; .npmrc &lt;&lt;'RC'
 registry=https://pkgs.dev.azure.com/&lt;ORGANIZATION_NAME&gt;/&lt;PROJECT_NAME&gt;/_packaging/labflow-libs/npm/registry/
 always-auth=true
 RC
-echo "export const ok = () =&gt; 'labflow-ui-kit chạy';" &gt; index.js
 git init -q
 printf 'node_modules&#92;n' &gt; .gitignore
 echo "Xong: nay sửa &lt;ORGANIZATION_NAME&gt;/&lt;PROJECT_NAME&gt; trong .npmrc, tạo PAT, rồi npm publish"</code></pre>
 <pre><code class="language-bash"># Mac/Linux: nhập PAT (quyền Packaging &gt; Read &amp; write) mà không để lộ trên màn hình, rồi mã hoá base64
 read -rs PAT
-printf '%s' "$PAT" | base64
+printf '%s' "$PAT" | base64 | tr -d '&#92;n'; echo   # base64 trên Linux tự xuống dòng ở cột 76, dán hai dòng vào .npmrc là 401
 unset PAT
 
 # Sau đó dán kết quả vào tệp .npmrc Ở THƯ MỤC HOME (~/.npmrc), KHÔNG phải .npmrc trong repo:
@@ -5811,7 +5858,14 @@ MÔ PHỎNG — sau khi bước xác thực nối thông tin đăng nhập vào 
     &lt;releases&gt;&lt;enabled&gt;true&lt;/enabled&gt;&lt;/releases&gt;
     &lt;snapshots&gt;&lt;enabled&gt;true&lt;/enabled&gt;&lt;/snapshots&gt;
   &lt;/repository&gt;
-&lt;/repositories&gt;</code></pre>
+&lt;/repositories&gt;
+&lt;!-- "mvn deploy" cần thêm khối này, cùng id và cùng url; thiếu nó Maven báo không biết đẩy đi đâu --&gt;
+&lt;distributionManagement&gt;
+  &lt;repository&gt;
+    &lt;id&gt;labflow-libs&lt;/id&gt;
+    &lt;url&gt;https://pkgs.dev.azure.com/OrganizationName/ProjectName/_packaging/labflow-libs/Maven/v1&lt;/url&gt;
+  &lt;/repository&gt;
+&lt;/distributionManagement&gt;</code></pre>
 <pre><code class="language-xml">&lt;!-- Dùng TRONG PIPELINE: SYSTEM_ACCESSTOKEN chỉ tồn tại khi map qua env:. Trên máy: thay bằng PAT trong ~/.m2/settings.xml --&gt;
 &lt;servers&gt;
   &lt;server&gt;
@@ -5987,7 +6041,7 @@ còn 4 bản; vào Recycle Bin: 1.1.0-ci.101, 1.1.0-ci.102, 1.2.0-ci.150</div>
 <ol>
 <li>Tạo feed <code>labflow-libs</code> phạm vi project (giao diện); bật upstream npmjs nếu thấy tuỳ chọn.</li>
 <li>Chạy <code>lab.sh</code> ở trên, sửa tên tổ chức/project trong <code>.npmrc</code>, tạo PAT, ghi vào <code>~/.npmrc</code>, <code>npm publish</code>.</li>
-<li>Thêm <code>azure-pipelines.yml</code> vào repo thư viện, chạy; nếu publish bị 403, vào Permissions của feed gán Contributor cho Build Service.</li>
+<li>Thêm <code>azure-pipelines.yml</code> vào repo thư viện, commit cùng <code>package-lock.json</code>, đẩy lên một kho Azure Repos rồi chạy; nếu publish bị 403, vào Permissions của feed gán Contributor cho Build Service.</li>
 <li>Ở một repo khác, thêm <code>.npmrc</code> (chỉ dòng <code>registry=</code>), <code>npmAuthenticate@0</code>, <code>npm ci</code>; kiểm feed có thêm bản sao gói công khai.</li>
 <li>Dọn: lệnh trong khối dưới (không có tài nguyên Azure tính tiền để xoá, nhưng PAT và feed thử thì phải dọn).</li>
 </ol>
@@ -6102,6 +6156,7 @@ rm -rf labflow-ui-kit</code></pre>
 <span class="eyebrow">Chapter 9 · Lesson 9.7 · Pipeline security</span>
 <h2>A pipeline holds the keys to production, so the pipeline itself must be locked: secret variables, Key Vault, protected resources and Advanced Security</h2>
 <p class="lead">In earlier lessons the LabFlow pipeline built, deployed through a secret-free service connection, and stopped at an approval gate. This lesson asks the opposite question: <em>if someone controls the pipeline, what can they take?</em> You will learn to keep secret variables from leaking to a <strong>fork</strong> (an outsider's copy of your repo), to fetch secrets from <strong>Key Vault</strong> at run time instead of storing them in the pipeline, to lock service connections, agent pools and variable groups with <strong>pipeline permissions</strong> and <strong>checks</strong>, and to understand <strong>GitHub Advanced Security for Azure DevOps</strong> at the concept level.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-7-bao-mat-pipeline/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-7-bao-mat-pipeline/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of OJT: "where is the client's database password, and who can print it?" (hypothetical scenario)</h3>
 <p>You are a DevOps intern on an outsourcing project. Your lead says: "read <code>azure-pipelines.yml</code> and tell me how secrets flow". You open the file and meet <code>$(db-url)</code> in the deploy step, but the value is nowhere. You ask: "where is the password?" He answers in three sentences: "in Key Vault, that task downloads it at run time"; "this service connection can only be used by the pipeline <code>labflow-ci</code>, and only from <code>main</code>"; "and never tick the box that lets forks see secrets". Those three sentences are the three layers of this lesson. They sound like procedure, but each one is a door that attackers have really walked through in real leaks.</p>
@@ -6488,6 +6543,7 @@ az role assignment create --help 2&gt;&amp;1 | grep -E '^    --(role|scope|assig
 # az devops configure -d organization=&lt;URL tổ chức&gt; project=&lt;tên dự án&gt;
 set -euo pipefail
 SUFFIX="&#36;{1:?dùng: ./lab.sh &lt;hậu-tố-duy-nhất-của-bạn, chữ thường&gt;}"
+: "&#36;{SC_APP_ID:?đặt SC_APP_ID=&lt;Application (client) ID của service connection&gt;}"
 RG="rg-labflow-sec-lab"
 KV="kv-labflow-&#36;{SUFFIX}"
 az group create --name "$RG" --location southeastasia --tags owner=cuong env=lab cost=hoc-tap
@@ -6498,10 +6554,15 @@ az role assignment create --role "Key Vault Secrets Officer" --assignee-object-i
 # gõ bí mật giả khi được hỏi (không hiện trên màn hình, không vào lịch sử shell)
 read -r -s -p "Giá trị bí mật giả cho db-url: " DB_URL
 echo
-az keyvault secret set --vault-name "$KV" --name db-url --value "$DB_URL" --output none
+# vai trò vừa gán có thể mất tới 10 phút mới có hiệu lực: bị từ chối (Forbidden) thì chờ rồi thử lại
+n=0
+until az keyvault secret set --vault-name "$KV" --name db-url --value "$DB_URL" --output none; do
+  n=$((n + 1))
+  if [ "$n" -ge 20 ]; then echo "Vẫn bị từ chối sau 10 phút: xem lại vai trò trên két"; exit 1; fi
+  echo "Chưa có quyền ghi, chờ 30 giây (lần $n)"; sleep 30
+done
 unset DB_URL
 # cấp cho service connection của bạn (lấy Application (client) ID của nó ở trang kết nối) quyền ĐỌC bí mật, không hơn
-: "&#36;{SC_APP_ID:?đặt SC_APP_ID=&lt;Application (client) ID của service connection&gt;}"
 az role assignment create --role "Key Vault Secrets User" --assignee "$SC_APP_ID" --scope "$KV_ID"
 # Thử AzureKeyVault@2 với két RBAC bằng kiem-kv.yml. Nếu task báo thiếu quyền list/get, két này cần access policy:
 #   az keyvault update --name "$KV" --enable-rbac-authorization false
@@ -6515,7 +6576,7 @@ echo
 export AZURE_DEVOPS_EXT_PIPELINE_VAR_demosecret
 az pipelines variable-group variable create --group-id "$GID" --name demosecret --secret true --output none
 echo "Xong. Tiếp theo: tạo pipeline từ kiem-che.yml (xem bài), rồi chạy dọn bằng lenh-don.txt"</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account or your Azure DevOps organization) — on your machine you should see:</strong> <code>az group create</code> and <code>az keyvault create</code> print JSON describing the new resource; <code>az keyvault secret set</code> runs silently because of <code>--output none</code>; in the portal, the vault's <em>Access control (IAM)</em> shows two roles: Secrets Officer for you and Secrets User for the service connection. Under <em>Pipelines → Library</em> there is a group <code>vg-labflow-sec</code> whose variable <code>demosecret</code> shows a padlock. <strong>Pass when:</strong> you can read the role list on the vault and see the padlock on the variable.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account or your Azure DevOps organization) — on your machine you should see:</strong> <code>az group create</code> and <code>az keyvault create</code> print JSON describing the new resource; <code>az keyvault secret set</code> may report Forbidden a few times while the role is not effective yet (the script waits and retries), then runs silently because of <code>--output none</code>; in the portal, the vault's <em>Access control (IAM)</em> shows two roles: Secrets Officer for you and Secrets User for the service connection. Under <em>Pipelines → Library</em> there is a group <code>vg-labflow-sec</code> whose variable <code>demosecret</code> shows a padlock. <strong>Pass when:</strong> you can read the role list on the vault and see the padlock on the variable.</p></div>
 <p>Then create a pipeline from the file <code>kiem-che.yml</code> (create a pipeline from an existing YAML in the repo, as in lesson 9.2). The masking test has a secret variable passed through <code>env:</code> and three print commands: verbatim, the first four characters, and base64:</p>
 <pre><code class="language-yaml">trigger: none
 
@@ -6590,7 +6651,7 @@ az pipelines variable-group delete --group-id "&lt;id nhóm vg-labflow-sec&gt;" 
 </ul>
 
 <h3>With cuongthai.com (one VPS + Compose + a script): how it works now, and when is this worth it?</h3>
-<p>According to cuongthai.com's own operations document, the current model is: Docker images are <strong>built on the home machine</strong> and pushed to a registry; the VPS only pulls the image and swaps the container; after the races of 3 and 6 July 2026, deploying is just <strong>one script run by hand</strong>, never triggered by a push. For a single operator that is a reasonable model: the deploy key does not sit in a pipeline anyone can edit. But it is <strong>not "no pipeline to hijack"</strong>: there is still a job that <strong>cleans the VPS disk on a weekly schedule on GitHub Actions (cron)</strong>. That job can reach the VPS, so it must hold something to get in (an SSH key or an equivalent secret; the lesson does not know which, so inventory the repo's secrets yourself). Whoever can edit that workflow has a way into the VPS. So this lesson still applies to you, even though the platform is GitHub Actions: (1) the cleanup job's secret should be enough for the cleanup and no more, not admin on the whole VPS; (2) scheduled workflows run from the default branch, and PRs from forks get no secrets (the same spirit as the fork box in section 2); (3) pin third-party actions by commit or tag, as the tj-actions lesson shows; (4) have a rotation playbook ready. The home machine holds keys too: pushing images to a registry needs registry credentials (the lesson's inference), and the 10/10/2026 incident shows the cost of a <em>real</em> R2 key sitting where tests can run: test junk on the production bucket. An Azure pipeline solves exactly that spot: the production variable group is usable only by the deploy pipeline and only from <code>main</code> (Branch control), while tests run with a different secret. The manual model stops being enough only when <em>several people</em> deploy, when you need a record of who ran what and when (outsourcing clients often ask), or when deploying moves into CI. Then it is time to move secrets to Key Vault and attach checks.</p>
+<p>According to cuongthai.com's own operations document, the current model is: Docker images are <strong>built on the home machine</strong> and pushed to a registry; the VPS only pulls the image and swaps the container; after the races of 3 and 6 July 2026, deploying is just <strong>one script run by hand</strong>, never triggered by a push. For a single operator that is a reasonable model: the deploy key does not sit in a pipeline anyone can edit. But it is <strong>not "no pipeline to hijack"</strong>: there is still a job that <strong>cleans the VPS disk on a weekly schedule on GitHub Actions (cron)</strong>. That job can reach the VPS, so it must hold something to get in (an SSH key or an equivalent secret; the lesson does not know which, so inventory the repo's secrets yourself). Whoever can edit that workflow has a way into the VPS. So this lesson still applies to you, even though the platform is GitHub Actions: (1) the cleanup job's secret should be enough for the cleanup and no more, not admin on the whole VPS; (2) scheduled workflows run from the default branch, and PRs from forks get no secrets (the same spirit as the fork box in section 2); (3) pin third-party actions by full commit SHA, not by tag: in the tj-actions case the attackers moved the tags themselves to a malicious commit; (4) have a rotation playbook ready. The home machine holds keys too: pushing images to a registry needs registry credentials (the lesson's inference), and the 10/10/2026 incident shows the cost of a <em>real</em> R2 key sitting where tests can run: test junk on the production bucket. An Azure pipeline solves exactly that spot: the production variable group is usable only by the deploy pipeline and only from <code>main</code> (Branch control), while tests run with a different secret. The manual model stops being enough only when <em>several people</em> deploy, when you need a record of who ran what and when (outsourcing clients often ask), or when deploying moves into CI. Then it is time to move secrets to Key Vault and attach checks.</p>
 
 <h3>How it is done at a company</h3>
 <ul>
@@ -6612,7 +6673,7 @@ az pipelines variable-group delete --group-id "&lt;id nhóm vg-labflow-sec&gt;" 
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Build a scratch folder and re-run the four programs. In a terminal: <code>mkdir thu &amp;&amp; cd thu &amp;&amp; npm init -y &amp;&amp; npm i js-yaml@4</code>, then copy <strong>the <code>.mjs</code>, <code>.yml</code>, <code>.json</code> files and the <code>templates/</code> folder</strong> from <code>chay/azd-9-7-bao-mat-pipeline/</code> into <code>thu/</code> (for example <code>cp &lt;path&gt;/chay/azd-9-7-bao-mat-pipeline/*.{mjs,yml,json} . &amp;&amp; cp -r &lt;path&gt;/chay/azd-9-7-bao-mat-pipeline/templates .</code>). Run <code>node 02-mo-phong-fork.mjs</code>, <code>node 03-mo-phong-mask.mjs</code>, <code>node 04-kiem-yaml.mjs</code>, <code>node 05-mo-phong-bao-ve.mjs</code>. The authoring machine ran Node v26.8.1; the lesson only uses ES modules and <code>node:fs</code>, so your Node 22+ is enough (not tried on 22 on the authoring machine). Only <code>04</code> (and <code>06</code>, <code>08</code>, <code>09</code>) need <code>js-yaml</code>; install <code>js-yaml@4</code> to match the version that was run (4.2.0). A bare <code>npm i js-yaml</code> now installs 5.x; the lesson's files run on both, but the output shown comes from 4.2.0.</li>
+<li>Build a scratch folder and re-run the four programs. In a terminal: <code>mkdir thu &amp;&amp; cd thu &amp;&amp; npm init -y &amp;&amp; npm i js-yaml@4</code>, then copy <strong>the <code>.mjs</code>, <code>.yml</code>, <code>.json</code> files and the <code>templates/</code> folder</strong> from <code>chay/azd-9-7-bao-mat-pipeline/</code> into <code>thu/</code> (for example <code>cp &lt;path&gt;/chay/azd-9-7-bao-mat-pipeline/*.{mjs,yml,json} . &amp;&amp; cp -r &lt;path&gt;/chay/azd-9-7-bao-mat-pipeline/templates .</code>). Run <code>node 02-mo-phong-fork.mjs</code>, <code>node 03-mo-phong-mask.mjs</code>, <code>node 04-kiem-yaml.mjs</code>, <code>node 05-mo-phong-bao-ve.mjs</code>. The authoring machine ran Node v26.8.1; the lesson only uses ES modules and <code>node:fs</code>, so your Node 22+ is enough (not tried on 22 on the authoring machine). Only <code>04</code> (and <code>06</code>, <code>08</code>, <code>09</code>) need <code>js-yaml</code>; install <code>js-yaml@4</code> to match the version that was run (4.2.0). A bare <code>npm i js-yaml@4</code> now installs 5.x; the lesson's files run on both, but the output shown comes from 4.2.0.</li>
 <li>Fix <code>xau.yml</code> one error at a time until <code>04-kiem-yaml.mjs</code> reports it passes the whole rule set; note which error you fixed under which rule.</li>
 <li>Edit <code>bao-ve.json</code>: add <code>"thu-nghiem"</code> to the <code>pipelinePermissions</code> of <code>sc-labflow-prod</code>, run <code>05</code> and see situation 2 now pass all three checks; then change its <code>"nhanh"</code> to <code>refs/heads/feature/y</code>, run again and explain why it is blocked (hint: a grant alone is not enough).</li>
 <li>Do the lab on your own account (section "Run it step by step"), including the <code>kiem-kv.yml</code> pipeline that pulls a secret from Key Vault, and then clean up.</li>
@@ -6682,6 +6743,7 @@ az pipelines variable-group delete --group-id "&lt;id nhóm vg-labflow-sec&gt;" 
 <span class="eyebrow">Chương 9 · Bài 9.7 · Bảo mật pipeline</span>
 <h2>Pipeline cầm chìa khoá production, nên chính pipeline phải được khoá: biến bí mật, Key Vault, tài nguyên được bảo vệ và Advanced Security</h2>
 <p class="lead">Ở các bài trước, pipeline của LabFlow đã build, đã deploy qua service connection không bí mật và đã dừng ở cổng duyệt. Bài này hỏi câu ngược lại: <em>nếu ai đó điều khiển được pipeline thì họ lấy được gì?</em> Bạn sẽ học cách giữ biến bí mật không rò sang bản <strong>fork</strong> (bản sao kho của người ngoài), lấy bí mật từ <strong>Key Vault</strong> đúng lúc chạy thay vì cất trong pipeline, khoá service connection, agent pool và variable group bằng <strong>pipeline permissions</strong> và <strong>checks</strong>, và hiểu <strong>GitHub Advanced Security for Azure DevOps</strong> ở mức khái niệm.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-7-bao-mat-pipeline/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-7-bao-mat-pipeline/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: "mật khẩu database của khách nằm ở đâu, và ai có thể in nó ra?" (tình huống giả định)</h3>
 <p>Bạn là intern DevOps ở một dự án outsourcing. Anh trưởng nhóm giao: "em đọc <code>azure-pipelines.yml</code> rồi cho anh biết bí mật chảy từ đâu tới đâu". Bạn mở file và gặp <code>$(db-url)</code> ở bước deploy, nhưng không thấy giá trị nó ở đâu cả. Bạn hỏi: "mật khẩu nằm ở đâu ạ?". Anh trả lời ba câu liền: "trong Key Vault, cái task kia kéo xuống lúc chạy"; "service connection này chỉ pipeline <code>labflow-ci</code> dùng được, và chỉ từ nhánh <code>main</code>"; "và đừng bao giờ bật cái ô cho fork thấy secret". Ba câu đó chính là ba lớp của bài này. Nghe thì giống ba quy định thủ tục; thật ra mỗi câu là một cái cửa mà kẻ xấu từng đi qua ở những vụ rò rỉ có thật.</p>
@@ -7068,6 +7130,7 @@ az role assignment create --help 2&gt;&amp;1 | grep -E '^    --(role|scope|assig
 # az devops configure -d organization=&lt;URL tổ chức&gt; project=&lt;tên dự án&gt;
 set -euo pipefail
 SUFFIX="&#36;{1:?dùng: ./lab.sh &lt;hậu-tố-duy-nhất-của-bạn, chữ thường&gt;}"
+: "&#36;{SC_APP_ID:?đặt SC_APP_ID=&lt;Application (client) ID của service connection&gt;}"
 RG="rg-labflow-sec-lab"
 KV="kv-labflow-&#36;{SUFFIX}"
 az group create --name "$RG" --location southeastasia --tags owner=cuong env=lab cost=hoc-tap
@@ -7078,10 +7141,15 @@ az role assignment create --role "Key Vault Secrets Officer" --assignee-object-i
 # gõ bí mật giả khi được hỏi (không hiện trên màn hình, không vào lịch sử shell)
 read -r -s -p "Giá trị bí mật giả cho db-url: " DB_URL
 echo
-az keyvault secret set --vault-name "$KV" --name db-url --value "$DB_URL" --output none
+# vai trò vừa gán có thể mất tới 10 phút mới có hiệu lực: bị từ chối (Forbidden) thì chờ rồi thử lại
+n=0
+until az keyvault secret set --vault-name "$KV" --name db-url --value "$DB_URL" --output none; do
+  n=$((n + 1))
+  if [ "$n" -ge 20 ]; then echo "Vẫn bị từ chối sau 10 phút: xem lại vai trò trên két"; exit 1; fi
+  echo "Chưa có quyền ghi, chờ 30 giây (lần $n)"; sleep 30
+done
 unset DB_URL
 # cấp cho service connection của bạn (lấy Application (client) ID của nó ở trang kết nối) quyền ĐỌC bí mật, không hơn
-: "&#36;{SC_APP_ID:?đặt SC_APP_ID=&lt;Application (client) ID của service connection&gt;}"
 az role assignment create --role "Key Vault Secrets User" --assignee "$SC_APP_ID" --scope "$KV_ID"
 # Thử AzureKeyVault@2 với két RBAC bằng kiem-kv.yml. Nếu task báo thiếu quyền list/get, két này cần access policy:
 #   az keyvault update --name "$KV" --enable-rbac-authorization false
@@ -7095,7 +7163,7 @@ echo
 export AZURE_DEVOPS_EXT_PIPELINE_VAR_demosecret
 az pipelines variable-group variable create --group-id "$GID" --name demosecret --secret true --output none
 echo "Xong. Tiếp theo: tạo pipeline từ kiem-che.yml (xem bài), rồi chạy dọn bằng lenh-don.txt"</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure và tổ chức Azure DevOps của bạn) — trên máy bạn, cần thấy:</strong> <code>az group create</code> và <code>az keyvault create</code> in ra JSON mô tả tài nguyên vừa tạo; <code>az keyvault secret set</code> chạy yên lặng vì đã có <code>--output none</code>; trong portal, vào két → <em>Access control (IAM)</em> thấy hai vai trò: Secrets Officer cho bạn và Secrets User cho service connection. Trong <em>Pipelines → Library</em> có nhóm <code>vg-labflow-sec</code> với biến <code>demosecret</code> hiện ổ khoá. <strong>Đạt khi:</strong> bạn đọc được danh sách vai trò trên két và thấy ổ khoá ở biến.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure và tổ chức Azure DevOps của bạn) — trên máy bạn, cần thấy:</strong> <code>az group create</code> và <code>az keyvault create</code> in ra JSON mô tả tài nguyên vừa tạo; <code>az keyvault secret set</code> có thể báo Forbidden vài lần trong lúc vai trò chưa có hiệu lực (script tự chờ rồi thử lại), sau đó chạy yên lặng vì đã có <code>--output none</code>; trong portal, vào két → <em>Access control (IAM)</em> thấy hai vai trò: Secrets Officer cho bạn và Secrets User cho service connection. Trong <em>Pipelines → Library</em> có nhóm <code>vg-labflow-sec</code> với biến <code>demosecret</code> hiện ổ khoá. <strong>Đạt khi:</strong> bạn đọc được danh sách vai trò trên két và thấy ổ khoá ở biến.</p></div>
 <p>Rồi tạo pipeline từ file <code>kiem-che.yml</code> (tạo pipeline từ YAML có sẵn trong repo, như bài 9.2). Bước thử che log gồm một biến bí mật đưa vào <code>env:</code> và ba lệnh in: nguyên văn, bốn ký tự đầu, và dạng base64:</p>
 <pre><code class="language-yaml">trigger: none
 
@@ -7170,7 +7238,7 @@ az pipelines variable-group delete --group-id "&lt;id nhóm vg-labflow-sec&gt;" 
 </ul>
 
 <h3>Với cuongthai.com (một VPS + Compose + script): hiện làm thế nào, khi nào mới đáng dùng?</h3>
-<p>Theo tài liệu vận hành của chính cuongthai.com, mô hình hiện nay là: ảnh Docker được <strong>build ở máy nhà</strong> rồi đẩy lên registry; VPS chỉ kéo ảnh về và tráo container; sau các vụ đua ngày 03/07 và 06/07/2026, deploy chỉ còn <strong>một script chạy tay</strong>, không tự chạy khi push. Với một người vận hành, đó là mô hình hợp lý: chìa deploy không nằm trong một pipeline mà ai cũng sửa được. Nhưng <strong>không phải là «không có pipeline nào để chiếm»</strong>: còn một job <strong>dọn đĩa VPS chạy theo lịch hằng tuần trên GitHub Actions (cron)</strong>. Job đó chạm được VPS, nên nó phải cầm một thứ để vào (khoá SSH hoặc bí mật tương đương; bài không biết cụ thể là gì, bạn tự kiểm kê ở phần secrets của repo). Ai sửa được workflow đó thì có đường vào VPS. Vì vậy bài này vẫn áp dụng cho bạn, dù nền là GitHub Actions: (1) bí mật của job dọn đĩa chỉ nên đủ để chạy đúng việc dọn đĩa, không phải quyền quản trị cả VPS; (2) workflow theo lịch chạy từ nhánh mặc định, và PR từ fork không nhận secrets (cùng tinh thần ô fork ở mục 2); (3) ghim action bên thứ ba theo mã commit hoặc tag như bài học tj-actions; (4) có sẵn kịch bản xoay khoá. Phía máy nhà cũng có chìa: đẩy ảnh lên registry cần thông tin đăng nhập registry (suy luận của bài), và sự cố 10/10/2026 cho thấy hậu quả khi khoá R2 <em>thật</em> nằm ở nơi test chạy được: rác test trên bucket production. Pipeline Azure giải đúng chỗ đó: variable group production chỉ cho pipeline deploy và chỉ từ nhánh <code>main</code> (Branch control), test chạy với bí mật khác. Mô hình tay chỉ hết đủ khi có <em>nhiều người</em> cùng deploy, khi cần nhật ký ai chạy lúc nào (khách hàng outsourcing hay đòi), hoặc khi deploy chuyển vào CI. Lúc đó mới nên chuyển bí mật sang Key Vault và gắn checks.</p>
+<p>Theo tài liệu vận hành của chính cuongthai.com, mô hình hiện nay là: ảnh Docker được <strong>build ở máy nhà</strong> rồi đẩy lên registry; VPS chỉ kéo ảnh về và tráo container; sau các vụ đua ngày 03/07 và 06/07/2026, deploy chỉ còn <strong>một script chạy tay</strong>, không tự chạy khi push. Với một người vận hành, đó là mô hình hợp lý: chìa deploy không nằm trong một pipeline mà ai cũng sửa được. Nhưng <strong>không phải là «không có pipeline nào để chiếm»</strong>: còn một job <strong>dọn đĩa VPS chạy theo lịch hằng tuần trên GitHub Actions (cron)</strong>. Job đó chạm được VPS, nên nó phải cầm một thứ để vào (khoá SSH hoặc bí mật tương đương; bài không biết cụ thể là gì, bạn tự kiểm kê ở phần secrets của repo). Ai sửa được workflow đó thì có đường vào VPS. Vì vậy bài này vẫn áp dụng cho bạn, dù nền là GitHub Actions: (1) bí mật của job dọn đĩa chỉ nên đủ để chạy đúng việc dọn đĩa, không phải quyền quản trị cả VPS; (2) workflow theo lịch chạy từ nhánh mặc định, và PR từ fork không nhận secrets (cùng tinh thần ô fork ở mục 2); (3) ghim action bên thứ ba theo mã commit (SHA) đầy đủ, không ghim theo tag: trong vụ tj-actions kẻ tấn công đã đổi chính các tag sang commit độc; (4) có sẵn kịch bản xoay khoá. Phía máy nhà cũng có chìa: đẩy ảnh lên registry cần thông tin đăng nhập registry (suy luận của bài), và sự cố 10/10/2026 cho thấy hậu quả khi khoá R2 <em>thật</em> nằm ở nơi test chạy được: rác test trên bucket production. Pipeline Azure giải đúng chỗ đó: variable group production chỉ cho pipeline deploy và chỉ từ nhánh <code>main</code> (Branch control), test chạy với bí mật khác. Mô hình tay chỉ hết đủ khi có <em>nhiều người</em> cùng deploy, khi cần nhật ký ai chạy lúc nào (khách hàng outsourcing hay đòi), hoặc khi deploy chuyển vào CI. Lúc đó mới nên chuyển bí mật sang Key Vault và gắn checks.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -7192,7 +7260,7 @@ az pipelines variable-group delete --group-id "&lt;id nhóm vg-labflow-sec&gt;" 
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Dựng thư mục thử và chạy lại bốn chương trình. Trong terminal: <code>mkdir thu &amp;&amp; cd thu &amp;&amp; npm init -y &amp;&amp; npm i js-yaml@4</code>, rồi chép <strong>các tệp <code>.mjs</code>, <code>.yml</code>, <code>.json</code> và thư mục <code>templates/</code></strong> từ <code>chay/azd-9-7-bao-mat-pipeline/</code> vào <code>thu/</code> (ví dụ <code>cp &lt;đường-dẫn&gt;/chay/azd-9-7-bao-mat-pipeline/*.{mjs,yml,json} . &amp;&amp; cp -r &lt;đường-dẫn&gt;/chay/azd-9-7-bao-mat-pipeline/templates .</code>). Chạy <code>node 02-mo-phong-fork.mjs</code>, <code>node 03-mo-phong-mask.mjs</code>, <code>node 04-kiem-yaml.mjs</code>, <code>node 05-mo-phong-bao-ve.mjs</code>. Máy soạn chạy Node v26.8.1; bài chỉ dùng module ES và <code>node:fs</code>, nên Node 22+ của bạn đủ (máy soạn chưa thử trên 22). Chỉ <code>04</code> (và <code>06</code>, <code>08</code>, <code>09</code>) cần <code>js-yaml</code>; cài <code>js-yaml@4</code> cho khớp bản đã chạy (4.2.0). Lệnh <code>npm i js-yaml</code> trần nay cài bản 5.x; các tệp của bài chạy được trên cả hai, nhưng output chép trong bài lấy từ 4.2.0.</li>
+<li>Dựng thư mục thử và chạy lại bốn chương trình. Trong terminal: <code>mkdir thu &amp;&amp; cd thu &amp;&amp; npm init -y &amp;&amp; npm i js-yaml@4</code>, rồi chép <strong>các tệp <code>.mjs</code>, <code>.yml</code>, <code>.json</code> và thư mục <code>templates/</code></strong> từ <code>chay/azd-9-7-bao-mat-pipeline/</code> vào <code>thu/</code> (ví dụ <code>cp &lt;đường-dẫn&gt;/chay/azd-9-7-bao-mat-pipeline/*.{mjs,yml,json} . &amp;&amp; cp -r &lt;đường-dẫn&gt;/chay/azd-9-7-bao-mat-pipeline/templates .</code>). Chạy <code>node 02-mo-phong-fork.mjs</code>, <code>node 03-mo-phong-mask.mjs</code>, <code>node 04-kiem-yaml.mjs</code>, <code>node 05-mo-phong-bao-ve.mjs</code>. Máy soạn chạy Node v26.8.1; bài chỉ dùng module ES và <code>node:fs</code>, nên Node 22+ của bạn đủ (máy soạn chưa thử trên 22). Chỉ <code>04</code> (và <code>06</code>, <code>08</code>, <code>09</code>) cần <code>js-yaml</code>; cài <code>js-yaml@4</code> cho khớp bản đã chạy (4.2.0). Lệnh <code>npm i js-yaml@4</code> trần nay cài bản 5.x; các tệp của bài chạy được trên cả hai, nhưng output chép trong bài lấy từ 4.2.0.</li>
 <li>Sửa <code>xau.yml</code> từng lỗi một cho tới khi <code>04-kiem-yaml.mjs</code> báo "qua cả bộ quy tắc"; ghi lại lỗi nào sửa kèm quy tắc nào.</li>
 <li>Sửa <code>bao-ve.json</code>: thêm <code>"thu-nghiem"</code> vào <code>pipelinePermissions</code> của <code>sc-labflow-prod</code>, chạy <code>05</code> và thấy tình huống 2 giờ qua cả ba check; rồi sửa <code>"nhanh"</code> của nó thành <code>refs/heads/feature/y</code>, chạy lại và giải thích vì sao bị chặn (gợi ý: chỉ cấp quyền chưa đủ).</li>
 <li>Làm lab trên tài khoản của bạn (mục "Chạy thử từng bước"), gồm pipeline <code>kiem-kv.yml</code> lấy bí mật từ Key Vault, rồi dọn.</li>
@@ -7272,6 +7340,7 @@ az pipelines variable-group delete --group-id "&lt;id nhóm vg-labflow-sec&gt;" 
 <span class="eyebrow">Chapter 9 · Lesson 9.8 · GitHub Actions and Azure</span>
 <h2>The client uses GitHub, not Azure DevOps? Same LabFlow pipeline, deployed to Azure with OIDC and no stored secret</h2>
 <p class="lead">In lesson 9.4 you built a secret-free service connection in Azure DevOps. But many clients keep their code on GitHub, run CI with GitHub Actions, and only rent <em>Azure to run the application</em>. This lesson shows that the Azure side is almost identical; only the way the pipeline "declares" it differs. By the end you can build a GitHub Actions workflow that logs in to Azure with <code>azure/login</code> and a federated credential, pushes LabFlow to a staging slot, swaps it to production, and say when to choose Azure Pipelines or GitHub Actions.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-9-8-github-actions-azure/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-9-8-github-actions-azure/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of OJT: "we use GitHub, can you still do it?" (hypothetical scenario)</h3>
 <p>Suppose that in your first week as a DevOps intern at an outsourcing company, your team lead says: "This client keeps code on GitHub and has no Azure DevOps organization. They only bought an Azure subscription to run the web app. Please build the deploy path." You learned Azure Pipelines in earlier lessons and feel a bit stranded: <code>azure-pipelines.yml</code>, service connections and Azure DevOps environments are all missing.</p>
@@ -7369,7 +7438,7 @@ az webapp deployment slot swap --help 2&gt;&amp;1 | grep -E '^    --(name|resour
 <p>The rule to remember: a job that declares <code>environment:</code> gets an environment subject that <em>replaces</em> the branch part. So even when you push to <code>main</code>, the <code>deploy-production</code> job still sends <code>…:environment:production</code>, not <code>…:ref:refs/heads/main</code>. Getting this wrong is the number-one beginner error.</p>
 <p>Instead of guessing, let a script read <em>this lesson's own workflow file</em>, predict each job's subject and compare it to the list of federated credentials. This is a <strong>simulation</strong>, not real GitHub or Entra ID: it keeps the subject rules in the table above and skips audience/expiry (simulated in lesson 9.4), custom subjects and every other check.</p>
 <p>To run it yourself, put <code>deploy.yml</code> in <code>.github/workflows/</code> next to the two files below, install the <code>js-yaml</code> package (the script needs it), then run <code>node 02-doan-subject.mjs</code>:</p>
-<pre><code class="language-bash">npm install js-yaml</code></pre>
+<pre><code class="language-bash">npm install js-yaml@4</code></pre>
 <pre><code class="language-json">{
   "identity": "id-gha-labflow (user-assigned managed identity, ví dụ)",
   "credentials": [
@@ -7385,7 +7454,8 @@ az webapp deployment slot swap --help 2&gt;&amp;1 | grep -E '^    --(name|resour
 // điều kiện audience/hạn dùng (đã mô phỏng ở bài 9.4), mọi kiểm tra khác của GitHub/Entra.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
-const here = new URL('.', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const here = fileURLToPath(new URL('.', import.meta.url));
 const REPO = 'cuongthai/labflow';
 const wf = yaml.load(fs.readFileSync(here + '.github/workflows/deploy.yml', 'utf8'));
 const cfg = JSON.parse(fs.readFileSync(here + 'federated-credentials.json', 'utf8'));
@@ -7675,7 +7745,7 @@ Azure : 3 stage, 2 deployment job, môi trường: labflow-staging, labflow-prod
 <p>A practical rule for interns: <strong>do not argue about the platform; ask where the client is, and remember the Azure part (identity, federated credential, RBAC, slot) is the same.</strong> Your job is to carry concepts you already know into that platform's syntax.</p>
 
 <h3>Step by step: build the GitHub → Azure deploy path (on your own account)</h3>
-<p>Prerequisites: the lab setup from <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (budget + alert first), plus <code>rg-labflow</code>, <code>app-labflow</code> and the <code>staging</code> slot from <a href="/courses/azure-devops/learn?lessonSlug=azd-9-5-environment">lesson 9.5</a>, with <code>gh</code> and <code>az</code> installed and logged in. Use a <strong>public</strong> GitHub repo holding LabFlow and set <code>GH_REPO</code> to <code>owner/name</code>.</p>
+<p>Prerequisites: the lab setup from <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (budget + alert first), plus the web app and <code>staging</code> slot from <a href="/courses/azure-devops/learn?lessonSlug=azd-9-5-environment">lesson 9.5</a>. That lab named them <code>rg-labflow-env-lab</code> and <code>app-labflow-env-&lt;suffix&gt;</code>: run the script below with <code>RG=rg-labflow-env-lab</code>, and replace <code>rg-labflow</code> / <code>app-labflow</code> in <code>deploy.yml</code> and in the cleanup commands. If you already deleted that group, rerun step 1 of lesson 9.5 (it creates an S1 plan, which <strong>costs money</strong> for as long as it exists). You also need <code>gh</code> and <code>az</code> installed and logged in. Use a <strong>public</strong> GitHub repo holding LabFlow and set <code>GH_REPO</code> to <code>owner/name</code>.</p>
 <div class="callout warn"><p><strong>Why a public repo?</strong> Per GitHub's docs, on the Free, Pro and Team plans, environment protection rules such as <em>Required reviewers</em> only work for public repositories; a private repo needs GitHub Enterprise (an account or organization on an Enterprise plan). On the Free plan with a private repo you can still create the environment, but it has no reviewers: no approve button appears, <code>deploy-production</code> runs straight through, and the lab loses its "pause for approval" point. So use a public repo (commit nothing sensitive; this lab keeps no secrets in the repo) or a private repo on an Enterprise plan.</p></div>
 <ol>
 <li>Run the identity script: one managed identity, two federated credentials (staging, production), a role assigned at the resource group rather than the subscription, and the three identifiers loaded into GitHub.</li>
@@ -7689,6 +7759,10 @@ RG="&#36;{RG:-rg-labflow}"
 # Lab dùng MỘT danh tính cho cả staging và production cho gọn. Ở công ty nên tách id-...-stg / id-...-prod, mỗi danh tính một role và một credential.
 ID_NAME="id-gha-labflow"
 ISSUER="https://token.actions.githubusercontent.com"
+# Kho tạo sau 15/07/2026 gửi subject kèm ID bất biến: repo:CHỦ@ID/KHO@ID:… ; kho cũ vẫn là repo:CHỦ/KHO:…
+# Kho cũ nhưng đã đổi tên, chuyển chủ hoặc tự bật kiểu mới sau ngày đó: đặt SUB_PREFIX bằng tay theo subject trong lỗi đăng nhập.
+SUB_PREFIX="&#36;{SUB_PREFIX:-$(gh api "repos/&#36;{GH_REPO}" --jq 'if .created_at &gt; "2026-07-15T23:59:59Z" then "repo:&#92;(.owner.login)@&#92;(.owner.id)/&#92;(.name)@&#92;(.id)" else "repo:&#92;(.full_name)" end')}"
+echo "subject sẽ khai: &#36;{SUB_PREFIX}:environment:&lt;tên&gt;"
 AUD="api://AzureADTokenExchange"
 
 az identity create --name "$ID_NAME" --resource-group "$RG"
@@ -7701,7 +7775,7 @@ for ENV in staging production; do
   az identity federated-credential create &#92;
     --identity-name "$ID_NAME" --resource-group "$RG" &#92;
     --name "gh-env-$ENV" --issuer "$ISSUER" &#92;
-    --subject "repo:&#36;{GH_REPO}:environment:&#36;{ENV}" --audiences "$AUD"
+    --subject "&#36;{SUB_PREFIX}:environment:&#36;{ENV}" --audiences "$AUD"
   gh api -X PUT "repos/&#36;{GH_REPO}/environments/&#36;{ENV}" &gt; /dev/null
 done
 
@@ -7779,7 +7853,7 @@ az group delete --name rg-labflow --yes --no-wait</code></pre>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Make an empty folder and copy in <code>deploy.yml</code> (placed at <code>.github/workflows/</code>), <code>federated-credentials.json</code> and <code>02-doan-subject.mjs</code> from this lesson, run <code>npm install js-yaml</code> (the script needs this package), then <code>node 02-doan-subject.mjs</code> and read the three scenarios.</li>
+<li>Make an empty folder and copy in <code>deploy.yml</code> (placed at <code>.github/workflows/</code>), <code>federated-credentials.json</code> and <code>02-doan-subject.mjs</code> from this lesson, run <code>npm install js-yaml@4</code> (the script needs this package), then <code>node 02-doan-subject.mjs</code> and read the three scenarios.</li>
 <li>Edit <code>deploy.yml</code>: change <code>environment: production</code> to <code>environment: prod</code>. Run the script again and write down the new subject and the missing credential.</li>
 <li>Add a correct credential for <code>prod</code> to <code>federated-credentials.json</code> and re-run until the production job reports a match.</li>
 <li>Run <code>node 03-so-hai-nen.mjs</code> and point out in the output which GitHub job corresponds to which Azure Pipelines stage.</li>
@@ -7831,6 +7905,7 @@ az group delete --name rg-labflow --yes --no-wait</code></pre>
 <span class="eyebrow">Chương 9 · Bài 9.8 · GitHub Actions và Azure</span>
 <h2>Khách hàng dùng GitHub thay vì Azure DevOps? Cùng một pipeline LabFlow, deploy lên Azure bằng OIDC, không lưu bí mật</h2>
 <p class="lead">Ở bài 9.4 bạn đã làm service connection không bí mật trong Azure DevOps. Nhưng nhiều khách hàng giữ mã nguồn trên GitHub và chạy CI bằng GitHub Actions, rồi chỉ thuê <em>Azure để chạy ứng dụng</em>. Bài này cho bạn thấy: cơ chế bên phía Azure gần như giống hệt, chỉ khác cách "khai báo" ở phía pipeline. Học xong bạn dựng được một workflow GitHub Actions đăng nhập Azure bằng <code>azure/login</code> với federated credential, đẩy LabFlow vào slot staging rồi swap lên production, và nói được khi nào chọn Azure Pipelines, khi nào chọn GitHub Actions.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-9-8-github-actions-azure/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-9-8-github-actions-azure/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu OJT: "bên em dùng GitHub, anh có làm được không?" (tình huống giả định)</h3>
 <p>Giả sử tuần đầu thực tập DevOps ở một công ty outsourcing, trưởng nhóm nói: "Khách này giữ code trên GitHub, họ không có tổ chức Azure DevOps. Họ chỉ mua một subscription Azure để chạy web. Em làm giúp anh đường deploy." Bạn đã học Azure Pipelines ở các bài trước và thấy mình hơi hụt hẫng: <code>azure-pipelines.yml</code>, service connection, environment của Azure DevOps... đều không có ở đây.</p>
@@ -7929,7 +8004,7 @@ az webapp deployment slot swap --help 2&gt;&amp;1 | grep -E '^    --(name|resour
 <p>Quy tắc cần nhớ: job có khai <code>environment:</code> thì subject theo environment, <em>thay</em> chỗ nhánh. Nghĩa là dù bạn push lên <code>main</code>, job <code>deploy-production</code> vẫn gửi subject <code>…:environment:production</code>, không phải <code>…:ref:refs/heads/main</code>. Nhầm chỗ này là lỗi số một khi mới làm.</p>
 <p>Thay vì đoán, hãy cho một script đọc <em>chính tệp workflow của bài</em> và đoán subject từng job rồi so với danh sách federated credential. Đây là <strong>mô phỏng</strong>, không phải GitHub hay Entra ID thật: nó giữ đúng quy tắc subject ở bảng trên, bỏ qua audience/hạn dùng (đã mô phỏng ở bài 9.4), subject tuỳ biến và mọi kiểm tra khác.</p>
 <p>Để tự chạy, đặt <code>deploy.yml</code> ở <code>.github/workflows/</code> cạnh hai tệp dưới đây, cài gói <code>js-yaml</code> (script cần nó) rồi chạy <code>node 02-doan-subject.mjs</code>:</p>
-<pre><code class="language-bash">npm install js-yaml</code></pre>
+<pre><code class="language-bash">npm install js-yaml@4</code></pre>
 <pre><code class="language-json">{
   "identity": "id-gha-labflow (user-assigned managed identity, ví dụ)",
   "credentials": [
@@ -7945,7 +8020,8 @@ az webapp deployment slot swap --help 2&gt;&amp;1 | grep -E '^    --(name|resour
 // điều kiện audience/hạn dùng (đã mô phỏng ở bài 9.4), mọi kiểm tra khác của GitHub/Entra.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
-const here = new URL('.', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const here = fileURLToPath(new URL('.', import.meta.url));
 const REPO = 'cuongthai/labflow';
 const wf = yaml.load(fs.readFileSync(here + '.github/workflows/deploy.yml', 'utf8'));
 const cfg = JSON.parse(fs.readFileSync(here + 'federated-credentials.json', 'utf8'));
@@ -8235,7 +8311,7 @@ Azure : 3 stage, 2 deployment job, môi trường: labflow-staging, labflow-prod
 <p>Với intern, quy tắc thực dụng: <strong>đừng cãi nền tảng; hỏi khách đang ở đâu, rồi nhớ rằng phần Azure (danh tính, federated credential, RBAC, slot) giống nhau.</strong> Việc của bạn là mang khái niệm đã học sang cú pháp của nền đó.</p>
 
 <h3>Chạy thử từng bước: dựng đường deploy GitHub → Azure (trên tài khoản của bạn)</h3>
-<p>Điều kiện: đã làm lab dựng môi trường ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (ngân sách + cảnh báo trước), có <code>rg-labflow</code>, <code>app-labflow</code> và slot <code>staging</code> từ <a href="/courses/azure-devops/learn?lessonSlug=azd-9-5-environment">bài 9.5</a>, đã cài <code>gh</code> và <code>az</code> và đăng nhập cả hai. Một kho GitHub <strong>công khai (public)</strong> chứa LabFlow, đặt <code>GH_REPO</code> là <code>chủ-kho/tên-kho</code>.</p>
+<p>Điều kiện: đã làm lab dựng môi trường ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (ngân sách + cảnh báo trước), có web app và slot <code>staging</code> từ <a href="/courses/azure-devops/learn?lessonSlug=azd-9-5-environment">bài 9.5</a>. Lab đó đặt tên là <code>rg-labflow-env-lab</code> và <code>app-labflow-env-&lt;hậu-tố&gt;</code>: chạy script dưới đây với <code>RG=rg-labflow-env-lab</code>, và thay <code>rg-labflow</code> / <code>app-labflow</code> trong <code>deploy.yml</code> lẫn trong lệnh dọn. Nếu bạn đã xoá nhóm đó, chạy lại bước 1 của bài 9.5 (nó tạo gói S1, <strong>tính tiền</strong> suốt thời gian còn tồn tại). Ngoài ra cần đã cài <code>gh</code> và <code>az</code> và đăng nhập cả hai. Một kho GitHub <strong>công khai (public)</strong> chứa LabFlow, đặt <code>GH_REPO</code> là <code>chủ-kho/tên-kho</code>.</p>
 <div class="callout warn"><p><strong>Vì sao phải là kho public?</strong> Theo tài liệu GitHub, trên gói Free, Pro và Team, quy tắc bảo vệ của environment như <em>Required reviewers</em> chỉ dùng được cho kho public; kho private cần GitHub Enterprise (tài khoản hoặc tổ chức thuộc gói Enterprise). Trên gói Free với kho private, bạn vẫn tạo được environment nhưng không có reviewers: nút duyệt không xuất hiện, <code>deploy-production</code> chạy thẳng và lab mất ý "dừng chờ duyệt". Vậy hãy dùng kho public (không commit gì nhạy cảm; lab này không để bí mật trong kho) hoặc kho private thuộc gói Enterprise.</p></div>
 <ol>
 <li>Chạy script dựng danh tính: một managed identity, hai federated credential (staging, production), gán role ở resource group chứ không ở subscription, nạp ba giá trị định danh vào GitHub.</li>
@@ -8249,6 +8325,10 @@ RG="&#36;{RG:-rg-labflow}"
 # Lab dùng MỘT danh tính cho cả staging và production cho gọn. Ở công ty nên tách id-...-stg / id-...-prod, mỗi danh tính một role và một credential.
 ID_NAME="id-gha-labflow"
 ISSUER="https://token.actions.githubusercontent.com"
+# Kho tạo sau 15/07/2026 gửi subject kèm ID bất biến: repo:CHỦ@ID/KHO@ID:… ; kho cũ vẫn là repo:CHỦ/KHO:…
+# Kho cũ nhưng đã đổi tên, chuyển chủ hoặc tự bật kiểu mới sau ngày đó: đặt SUB_PREFIX bằng tay theo subject trong lỗi đăng nhập.
+SUB_PREFIX="&#36;{SUB_PREFIX:-$(gh api "repos/&#36;{GH_REPO}" --jq 'if .created_at &gt; "2026-07-15T23:59:59Z" then "repo:&#92;(.owner.login)@&#92;(.owner.id)/&#92;(.name)@&#92;(.id)" else "repo:&#92;(.full_name)" end')}"
+echo "subject sẽ khai: &#36;{SUB_PREFIX}:environment:&lt;tên&gt;"
 AUD="api://AzureADTokenExchange"
 
 az identity create --name "$ID_NAME" --resource-group "$RG"
@@ -8261,7 +8341,7 @@ for ENV in staging production; do
   az identity federated-credential create &#92;
     --identity-name "$ID_NAME" --resource-group "$RG" &#92;
     --name "gh-env-$ENV" --issuer "$ISSUER" &#92;
-    --subject "repo:&#36;{GH_REPO}:environment:&#36;{ENV}" --audiences "$AUD"
+    --subject "&#36;{SUB_PREFIX}:environment:&#36;{ENV}" --audiences "$AUD"
   gh api -X PUT "repos/&#36;{GH_REPO}/environments/&#36;{ENV}" &gt; /dev/null
 done
 
@@ -8339,7 +8419,7 @@ az group delete --name rg-labflow --yes --no-wait</code></pre>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Tạo một thư mục trống, chép vào đó các tệp <code>deploy.yml</code> (đặt ở <code>.github/workflows/</code>), <code>federated-credentials.json</code>, <code>02-doan-subject.mjs</code> từ bài, chạy <code>npm install js-yaml</code> (script cần gói này) rồi <code>node 02-doan-subject.mjs</code> và đọc ba kịch bản.</li>
+<li>Tạo một thư mục trống, chép vào đó các tệp <code>deploy.yml</code> (đặt ở <code>.github/workflows/</code>), <code>federated-credentials.json</code>, <code>02-doan-subject.mjs</code> từ bài, chạy <code>npm install js-yaml@4</code> (script cần gói này) rồi <code>node 02-doan-subject.mjs</code> và đọc ba kịch bản.</li>
 <li>Sửa <code>deploy.yml</code>: đổi <code>environment: production</code> thành <code>environment: prod</code>. Chạy lại script, ghi ra subject mới và credential thiếu.</li>
 <li>Viết thêm vào <code>federated-credentials.json</code> một credential đúng cho <code>prod</code>, chạy lại cho tới khi job production báo "khớp".</li>
 <li>Chạy <code>node 03-so-hai-nen.mjs</code>, chỉ ra trong output: job nào của GitHub tương ứng stage nào của Azure Pipelines.</li>
@@ -8403,7 +8483,7 @@ az group delete --name rg-labflow --yes --no-wait</code></pre>
 
 <h3>Minimum path — follow this order, do not read everything first</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Copy the files, install js-yaml</span><span class="lz-d">Create a folder <code>lab9</code>, copy the files from "The lab files" (every file is printed in this lesson). Run <code>npm init -y</code> then <code>npm install js-yaml</code> so Node can read YAML.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Copy the files, install js-yaml</span><span class="lz-d">Create a folder <code>lab9</code>, copy the files from "The lab files" (every file is printed in this lesson). Run <code>npm init -y</code> then <code>npm install js-yaml@4</code> so Node can read YAML.</span></div>
   <div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Part A</span><span class="lz-d">Run <code>node check-pipeline.mjs ./pipeline.mjs</code> and fix each function until it is green at 52/52. This is the core of the lab.</span></div>
   <div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Part B and Milestone 9</span><span class="lz-d">Only after Part A is green: build the lab on Azure, create a secretless service connection and an environment with approval, run the pipeline twice (from main and from another branch), hand in the <code>moc9.yml</code> card.</span></div>
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Clean up</span><span class="lz-d">Run <code>lab-9-don.sh</code> and delete the service connection. This lab costs money (an App Service plan with slots), so clean up in the same sitting.</span></div>
@@ -8456,7 +8536,7 @@ az group delete --name rg-labflow --yes --no-wait</code></pre>
 </ol>
 
 <h3>The lab files (copy verbatim into your working folder)</h3>
-<p>Create a folder <code>lab9</code>, go into it and run <code>npm init -y</code> and <code>npm install js-yaml</code> (these are commands for your own machine; you need Node 22 or newer). Then create the files below. The first one is the team's draft pipeline; it deliberately contains mistakes:</p>
+<p>Create a folder <code>lab9</code>, go into it and run <code>npm init -y</code> and <code>npm install js-yaml@4</code> (these are commands for your own machine; you need Node 22 or newer). Then create the files below. The first one is the team's draft pipeline; it deliberately contains mistakes:</p>
 <pre><code class="language-yaml"># Bản nháp pipeline LabFlow của nhóm: chạy được, nhưng chưa ai soát
 trigger:
   branches:
@@ -8933,8 +9013,7 @@ process.exit(tong === 0 ? 0 : 1);</code></pre>
 …</div>
 <p>and the last line of the same run:</p>
 <div class="out">…
-
-…</div>
+25/52 phép thử đạt</div>
 <p>Do not write a whole function and only then run it. Each red test is a question: the test name states the situation, "cần" states the expected error code, "được" states what the machine returns now. The report on the real draft shows how blind it still is:</p>
 <pre><code class="language-bash">node report-pipeline.mjs plan ./pipeline.mjs</code></pre>
 <div class="out">Thứ tự và loại job (9.2, 9.5): 0
@@ -9048,7 +9127,7 @@ echo "Web app : $APP"
 echo "Client ID (dán vào màn hình service connection): $(az identity show --resource-group "$RG" --name "$ID_NAME" --query clientId --output tsv)"
 echo "Tenant ID: $(az account show --query tenantId --output tsv)"
 echo "Contributor chỉ ở: $RG_ID"</code></pre>
-<p>Run <code>az webapp list-runtimes --os-type linux</code> to pick a value of the form <code>NODE:&lt;version&gt;</code>, then call <code>RUNTIME=NODE:&lt;version&gt; ./lab-9.sh &lt;suffix&gt;</code>. The suffix must be globally unique because the web app name is part of the address.</p>
+<p>Run <code>az webapp list-runtimes --os-type linux</code> to pick a value of the form <code>NODE:&lt;version&gt;</code>, run <code>chmod +x lab-9.sh lab-9-don.sh</code> once, then call <code>RUNTIME=NODE:&lt;version&gt; ./lab-9.sh &lt;suffix&gt;</code>. The suffix must be globally unique because the web app name is part of the address.</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> the <code>create</code> commands print JSON describing the new resources; the last lines of the script print the web app name, the managed identity's Client ID, the Tenant ID and a line <code>Contributor chỉ ở: /subscriptions/…/resourceGroups/rg-labflow-lab9</code> (the script's own wording, in Vietnamese: "Contributor only at"). In the portal the resource group <code>rg-labflow-lab9</code> holds the App Service plan, the web app has two slots (production and staging) and there is a managed identity; the Access control (IAM) tab of the resource group has one Contributor role assignment for the identity. <strong>Done when:</strong> the role assignment exists only at the resource group, not at the subscription.</p></div>
 <p>The next steps happen in the Azure DevOps interface (menu names may differ slightly between interface versions):</p>
 <ol>
@@ -9246,7 +9325,7 @@ moc9.bad.yml: topic, pipelineFile, ketNoiFile, runs, secrets</div>
 
 <h3>The attacker's corner: the door nobody remembers is still open</h3>
 <p>First a hypothetical, then a real case. Hypothetical: an earlier team leaves behind <code>sc-labflow-prod</code> of the client-secret kind, with the Owner role, open to every pipeline in the project, and forgets it. The new intern creates a test pipeline, and it can use that connection only because the "every pipeline" box is still on. Every measure around the main pipeline (approval, branch control) is bypassed, because the test pipeline passes through no gate at all. Editing the YAML bypasses the gate in exactly the same way: drop <code>environment:</code> or change <code>deployment:</code> to <code>job:</code> and the environment's check is not removed, it is simply never called. The trustworthy gate sits on what the job is forced to touch: the production service connection with an Approval, a Branch control, a Required template and "Open access" off. Your checker already names these four mistakes: <code>CONN_SECRET</code>, <code>CONN_OWNER</code>, <code>CONN_SCOPE_WIDE</code>, <code>CONN_OPEN_ACCESS</code>.</p>
-<p>The real case, per the official blog of the Microsoft Security Response Center (MSRC) from January 2024 about Midnight Blizzard: the attacker got in through a test account that did not have multi-factor authentication turned on. Read the original post for the full picture; the takeaway at the level of this lab is that a forgotten "test" resource with wide enough rights is a real way in. Prevention at this lab's scale: every connection has an owner and a reason to exist; narrow scope; review the list periodically; delete what is unused.</p>
+<p>The real case, per Microsoft's two posts from January 2024 about Midnight Blizzard: the attacker got in through a test account (MSRC, 19/01/2024) that did not have multi-factor authentication turned on (Microsoft Security blog, 25/01/2024; see lesson 2.4). Read the original post for the full picture; the takeaway at the level of this lab is that a forgotten "test" resource with wide enough rights is a real way in. Prevention at this lab's scale: every connection has an owner and a reason to exist; narrow scope; review the list periodically; delete what is unused.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — a green checker is not proof of safety.</strong> <code>report-pipeline.mjs</code> reads two files. If <code>ket-noi.json</code> says production has an Approval but someone removed it in the interface, the checker stays green. That is why Milestone 9 makes you do two real runs (the one that waits for approval and the one that is blocked): they are evidence from the live system, while the checker is a cheap barrier that runs on every PR. You need both.</p></div>
 
 <h3>✅ Reference solution (read only after you have tried)</h3>
@@ -9454,7 +9533,7 @@ Service connection (9.4): 0
 Cổng của environment (9.5, 9.7): 0
 Rò rỉ và tiêm lệnh (9.2, 9.7): 0
 KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
-<p>A few things worth rereading in the solution. First, <code>effectiveDeps</code> tells "no key" apart from "an empty key", exactly like the trap above. Second, <code>PROD_SKIPS_STAGING</code> walks backwards along effective dependencies and not just to the stage right before, so an intermediate stage does not break the rule. Third, <code>DEPLOY_NOT_DEPLOYMENT</code> only catches the listed deploy tasks, so a build job that uses <code>AzureCLI@2</code> to push an image to a registry is not reported by mistake. Fourth, on <code>plan/</code>, <code>PROD_SKIPS_STAGING</code> appears together with <code>DEPENDS_MISSING</code> and <code>DEPLOY_NOT_DEPLOYMENT</code>: staging has no environment, so it is not "counted" as a staging stage; three errors with one root, and fixing the root removes all three.</p>
+<p>A few things worth rereading in the solution. First, <code>effectiveDeps</code> tells "no key" apart from "an empty key", exactly like the trap above. Second, <code>PROD_SKIPS_STAGING</code> walks backwards along effective dependencies and not just to the stage right before, so an intermediate stage does not break the rule. Third, <code>DEPLOY_NOT_DEPLOYMENT</code> only catches the listed deploy tasks, so a build job that uses <code>AzureCLI@2</code> to push an image to a registry is not reported by mistake. Fourth, on <code>plan/</code>, <code>PROD_SKIPS_STAGING</code> appears together with <code>DEPENDS_MISSING</code> and <code>DEPLOY_NOT_DEPLOYMENT</code>: they look alike but need two separate fixes. Turning the staging job into a <code>deployment:</code> with an environment only removes <code>DEPLOY_NOT_DEPLOYMENT</code>; the other two stay until <code>dependsOn</code> of <code>DeployProd</code> points to <code>DeployStaging</code> instead of <code>Build</code> and the missing stage <code>KiemTraAnNinh</code>.</p>
 <div class="callout ok"><p><strong>Example of reading a finding:</strong> <code>SUBJECT_MISMATCH @ sc-labflow-kv</code> in <code>plan/ket-noi.json</code> is caused by <code>Labflow</code> with a lowercase f versus the project <code>LabFlow</code>. In reality the first run of that connection would fail at sign-in; the checker tells you before that moment arrives.</p></div>
 
 <h3>What if…?</h3>
@@ -9516,7 +9595,7 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
 
 <h3>Lộ trình tối thiểu — làm theo thứ tự này, đừng đọc hết trước</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Chép tệp, cài js-yaml</span><span class="lz-d">Tạo thư mục <code>lab9</code>, chép các tệp ở mục "Các tệp của lab" (mọi tệp in sẵn trong bài). Chạy <code>npm init -y</code> rồi <code>npm install js-yaml</code> để Node đọc được YAML.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Chép tệp, cài js-yaml</span><span class="lz-d">Tạo thư mục <code>lab9</code>, chép các tệp ở mục "Các tệp của lab" (mọi tệp in sẵn trong bài). Chạy <code>npm init -y</code> rồi <code>npm install js-yaml@4</code> để Node đọc được YAML.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 2</span><span class="lz-t">Phần A</span><span class="lz-d">Chạy <code>node check-pipeline.mjs ./pipeline.mjs</code>, sửa từng hàm tới khi xanh 52/52. Đây là lõi của lab.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 3</span><span class="lz-t">Phần B và Mốc 9</span><span class="lz-d">Chỉ sau khi Phần A xanh: dựng lab trên Azure, tạo service connection không bí mật, environment có duyệt, chạy pipeline hai lần (từ main và từ nhánh khác), nộp thẻ <code>moc9.yml</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Dọn</span><span class="lz-d">Chạy <code>lab-9-don.sh</code> và xoá service connection. Bài này có tốn tiền (gói App Service có slot), nên dọn ngay trong buổi.</span></div>
@@ -9569,7 +9648,7 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
 </ol>
 
 <h3>Các tệp của lab (chép nguyên văn vào thư mục làm việc)</h3>
-<p>Tạo thư mục <code>lab9</code>, vào đó chạy <code>npm init -y</code> và <code>npm install js-yaml</code> (đây là lệnh trên máy bạn, cần Node 22 trở lên). Rồi tạo các tệp sau. Tệp thứ nhất là bản nháp pipeline của nhóm; trong đó cố ý có lỗi:</p>
+<p>Tạo thư mục <code>lab9</code>, vào đó chạy <code>npm init -y</code> và <code>npm install js-yaml@4</code> (đây là lệnh trên máy bạn, cần Node 22 trở lên). Rồi tạo các tệp sau. Tệp thứ nhất là bản nháp pipeline của nhóm; trong đó cố ý có lỗi:</p>
 <pre><code class="language-yaml"># Bản nháp pipeline LabFlow của nhóm: chạy được, nhưng chưa ai soát
 trigger:
   branches:
@@ -10046,8 +10125,7 @@ process.exit(tong === 0 ? 0 : 1);</code></pre>
 …</div>
 <p>và dòng cuối của cùng lần chạy:</p>
 <div class="out">…
-
-…</div>
+25/52 phép thử đạt</div>
 <p>Đừng viết cả hàm rồi mới chạy. Mỗi phép thử đỏ là một câu hỏi: tên phép thử nói tình huống, "cần" nói mã lỗi mong đợi, "được" nói máy đang trả gì. Báo cáo trên bản nháp thật cho thấy nó còn mù tới đâu:</p>
 <pre><code class="language-bash">node report-pipeline.mjs plan ./pipeline.mjs</code></pre>
 <div class="out">Thứ tự và loại job (9.2, 9.5): 0
@@ -10161,7 +10239,7 @@ echo "Web app : $APP"
 echo "Client ID (dán vào màn hình service connection): $(az identity show --resource-group "$RG" --name "$ID_NAME" --query clientId --output tsv)"
 echo "Tenant ID: $(az account show --query tenantId --output tsv)"
 echo "Contributor chỉ ở: $RG_ID"</code></pre>
-<p>Chạy <code>az webapp list-runtimes --os-type linux</code> để chọn một giá trị dạng <code>NODE:&lt;phiên bản&gt;</code>, rồi gọi <code>RUNTIME=NODE:&lt;phiên bản&gt; ./lab-9.sh &lt;hậu-tố&gt;</code>. Hậu tố phải duy nhất toàn cầu vì tên web app là một phần địa chỉ.</p>
+<p>Chạy <code>az webapp list-runtimes --os-type linux</code> để chọn một giá trị dạng <code>NODE:&lt;phiên bản&gt;</code>, chạy <code>chmod +x lab-9.sh lab-9-don.sh</code> một lần, rồi gọi <code>RUNTIME=NODE:&lt;phiên bản&gt; ./lab-9.sh &lt;hậu-tố&gt;</code>. Hậu tố phải duy nhất toàn cầu vì tên web app là một phần địa chỉ.</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> các lệnh <code>create</code> in JSON mô tả tài nguyên vừa tạo; ba dòng cuối của script in tên web app, Client ID của managed identity, Tenant ID và dòng <code>Contributor chỉ ở: /subscriptions/…/resourceGroups/rg-labflow-lab9</code>. Trong portal, resource group <code>rg-labflow-lab9</code> có gói App Service, web app có hai slot (production và staging) và managed identity; tab Access control (IAM) của resource group có một role assignment Contributor cho identity. <strong>Đạt khi:</strong> role assignment chỉ có ở resource group, không ở subscription.</p></div>
 <p>Các bước tiếp theo làm trong giao diện Azure DevOps (tên menu có thể lệch nhẹ giữa các phiên bản giao diện):</p>
 <ol>
@@ -10359,7 +10437,7 @@ moc9.bad.yml: topic, pipelineFile, ketNoiFile, runs, secrets</div>
 
 <h3>Góc kẻ xấu: cái cửa không ai nhớ còn mở</h3>
 <p>Một tình huống giả định, rồi một vụ thật. Giả định: nhóm cũ để lại <code>sc-labflow-prod</code> kiểu client secret, role Owner, mở cho mọi pipeline trong project, rồi quên. Intern mới tạo một pipeline thử nghiệm, và nó dùng được connection đó chỉ vì ô "mọi pipeline" còn bật. Mọi biện pháp bên trên pipeline chính (duyệt, branch control) bị đi vòng, vì pipeline thử nghiệm không đi qua cổng nào. Sửa YAML cũng đi vòng được y như thế: bỏ <code>environment:</code> hoặc đổi <code>deployment:</code> thành <code>job:</code> thì check của environment không bị gỡ, chỉ là không ai gọi tới. Cổng đáng tin nằm ở thứ mà job bắt buộc phải chạm: service connection production có Approval, Branch control, Required template và "Open access" tắt. Bộ kiểm của bạn đã gọi đúng tên bốn lỗi này: <code>CONN_SECRET</code>, <code>CONN_OWNER</code>, <code>CONN_SCOPE_WIDE</code>, <code>CONN_OPEN_ACCESS</code>.</p>
-<p>Vụ thật, theo blog chính thức của Microsoft Security Response Center (MSRC) tháng 01/2024 về Midnight Blizzard: kẻ tấn công vào được qua một tài khoản thử nghiệm (test account) không bật xác thực đa yếu tố. Bạn đọc bài gốc để biết đầy đủ; điều rút ra ở mức khái niệm là tài nguyên "thử nghiệm" bị bỏ quên với quyền đủ rộng là một đường vào thật. Cách phòng ở tầm lab này: mỗi connection có chủ sở hữu và lý do tồn tại; scope hẹp; rà danh sách định kỳ; xoá cái không dùng.</p>
+<p>Vụ thật, theo hai bài của Microsoft tháng 01/2024 về Midnight Blizzard: kẻ tấn công vào được qua một tài khoản thử nghiệm (test account; trang MSRC, 19/01/2024), và tài khoản đó không bật xác thực đa yếu tố (Microsoft Security blog, 25/01/2024; xem bài 2.4). Bạn đọc bài gốc để biết đầy đủ; điều rút ra ở mức khái niệm là tài nguyên "thử nghiệm" bị bỏ quên với quyền đủ rộng là một đường vào thật. Cách phòng ở tầm lab này: mỗi connection có chủ sở hữu và lý do tồn tại; scope hẹp; rà danh sách định kỳ; xoá cái không dùng.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — bộ kiểm xanh không phải là bằng chứng an toàn.</strong> <code>report-pipeline.mjs</code> đọc hai tệp. Nếu <code>ket-noi.json</code> nói production có Approval mà ngoài giao diện ai đó đã gỡ nó đi, bộ kiểm vẫn xanh. Vì vậy Mốc 9 buộc bạn có hai lượt chạy thật (lượt chờ duyệt và lượt bị chặn): chúng là bằng chứng từ hệ thống sống, còn bộ kiểm là rào chắn rẻ chạy ở mỗi PR. Cần cả hai.</p></div>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
@@ -10567,7 +10645,7 @@ Service connection (9.4): 0
 Cổng của environment (9.5, 9.7): 0
 Rò rỉ và tiêm lệnh (9.2, 9.7): 0
 KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
-<p>Mấy điều đáng đọc lại trong lời giải. Thứ nhất, <code>effectiveDeps</code> phân biệt "không có khoá" với "khoá rỗng", đúng như cái bẫy ở trên. Thứ hai, <code>PROD_SKIPS_STAGING</code> đi ngược theo phụ thuộc hiệu lực chứ không chỉ nhìn stage đứng ngay trước, nên một stage trung gian không làm hỏng luật. Thứ ba, <code>DEPLOY_NOT_DEPLOYMENT</code> chỉ bắt các task deploy đã liệt kê, nên một job build dùng <code>AzureCLI@2</code> để đẩy ảnh lên registry không bị báo oan. Thứ tư, trên <code>plan/</code>, <code>PROD_SKIPS_STAGING</code> xuất hiện cùng <code>DEPENDS_MISSING</code> và <code>DEPLOY_NOT_DEPLOYMENT</code>: staging không có environment nên không "được tính" là stage staging; ba lỗi cùng một gốc, và sửa gốc thì ba cùng biến mất.</p>
+<p>Mấy điều đáng đọc lại trong lời giải. Thứ nhất, <code>effectiveDeps</code> phân biệt "không có khoá" với "khoá rỗng", đúng như cái bẫy ở trên. Thứ hai, <code>PROD_SKIPS_STAGING</code> đi ngược theo phụ thuộc hiệu lực chứ không chỉ nhìn stage đứng ngay trước, nên một stage trung gian không làm hỏng luật. Thứ ba, <code>DEPLOY_NOT_DEPLOYMENT</code> chỉ bắt các task deploy đã liệt kê, nên một job build dùng <code>AzureCLI@2</code> để đẩy ảnh lên registry không bị báo oan. Thứ tư, trên <code>plan/</code>, <code>PROD_SKIPS_STAGING</code> xuất hiện cùng <code>DEPENDS_MISSING</code> và <code>DEPLOY_NOT_DEPLOYMENT</code>: trông như một lỗi nhưng cần hai chỗ sửa. Đổi job staging thành <code>deployment:</code> có environment chỉ làm mất <code>DEPLOY_NOT_DEPLOYMENT</code>; hai mã kia còn nguyên cho tới khi <code>dependsOn</code> của <code>DeployProd</code> trỏ vào <code>DeployStaging</code> thay cho <code>Build</code> và stage không tồn tại <code>KiemTraAnNinh</code>.</p>
 <div class="callout ok"><p><strong>Ví dụ cách đọc một phát hiện:</strong> <code>SUBJECT_MISMATCH @ sc-labflow-kv</code> trong <code>plan/ket-noi.json</code> là do <code>Labflow</code> viết thường chữ f so với project <code>LabFlow</code>. Trong thực tế, lần chạy đầu của connection đó sẽ báo lỗi đăng nhập; bộ kiểm cho bạn biết trước khi đến lúc ấy.</p></div>
 
 <h3>Nếu… thì sao?</h3>
@@ -10722,7 +10800,7 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
             "options": [
               "dependsOn does not make Deploy wait, so it starts in parallel and dist/ does not exist yet; add condition: succeeded() to Deploy|||dependsOn không làm Deploy phải chờ nên nó chạy song song và dist/ chưa có; thêm condition: succeeded() vào Deploy",
               "Azure Pipelines deletes any folder named dist after the stage that made it; rename the folder to output and the step finds it|||Azure Pipelines xoá mọi thư mục tên dist sau stage đã tạo ra nó; đổi tên thư mục thành output thì bước kia tìm thấy",
-              "Each job runs on its own agent with a fresh workspace; publish dist/ as an artifact in Build and download it in Deploy|||Mỗi job chạy trên một agent riêng với thư mục làm việc mới tinh; hãy publish dist/ thành artifact ở Build rồi download ở Deploy",
+              "Each job runs on its own agent with a fresh workspace; publish dist/ as an artifact in Build and download it in Deploy|||Mỗi job chạy trên một agent riêng, thư mục làm việc mới; publish dist/ thành artifact ở Build rồi download ở Deploy",
               "The Deploy stage needs a trigger on the folder dist/ before it may read files that another stage wrote|||Stage Deploy cần có trigger theo thư mục dist/ thì mới được đọc tệp mà một stage khác đã ghi ra"
             ],
             "correctIndex": 2,
@@ -10747,7 +10825,7 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
               "Change the image to ubuntu-latest, because the message means the pinned image is no longer offered by Microsoft|||Đổi ảnh thành ubuntu-latest, vì thông báo này nghĩa là ảnh đã ghim không còn được Microsoft cung cấp",
               "Rewrite the pipeline in the Classic editor, which does not need any parallel job to run on a Microsoft machine|||Viết lại pipeline trong trình soạn Classic, thứ không cần parallel job nào để chạy trên máy của Microsoft",
               "Raise strategy: parallel in the job, since the number of jobs allowed to run at once is a setting of the YAML file|||Tăng strategy: parallel trong job, vì số job được chạy cùng lúc là một cài đặt nằm trong tệp YAML",
-              "The organization has no Microsoft-hosted parallel job: ask for the free grant with the form in the message, or buy one|||Tổ chức chưa có parallel job Microsoft-hosted nào: xin cấp miễn phí bằng biểu mẫu trong thông báo, hoặc mua một"
+              "The organization has no Microsoft-hosted parallel job: ask for the free grant with the form in the message, or buy one|||Tổ chức chưa có parallel job Microsoft-hosted: xin cấp miễn phí bằng biểu mẫu trong thông báo, hoặc mua"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -10757,18 +10835,18 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
             "question": "A pipeline uses a service connection with workload identity federation, created by hand with an issuer and a subject copied from a blog post. The login step fails with \"AADSTS70021: No matching federated identity record found for presented assertion\". The managed identity has Contributor on the resource group. What do you check first?|||Một pipeline dùng service connection có workload identity federation, tạo bằng tay với issuer và subject chép từ một bài blog. Bước đăng nhập lỗi \"AADSTS70021: No matching federated identity record found for presented assertion\". Managed identity đã có role Contributor ở resource group. Bạn kiểm tra gì trước tiên?",
             "options": [
               "Renew the client secret of the identity, because this error code means the secret of the application has expired|||Gia hạn client secret của danh tính, vì mã lỗi này nghĩa là secret của ứng dụng đã hết hạn",
-              "Compare the token issuer, subject and audience with the credential, character by character, using the connection screen|||So issuer, subject và audience của token với credential, từng ký tự, lấy giá trị từ màn hình connection",
+              "Compare the token issuer, subject and audience with the credential, character by character, using the connection screen|||So issuer, subject và audience của token với credential, từng ký tự, lấy từ màn hình connection",
               "Give the identity Contributor at the whole subscription, because the role at the resource group is too narrow to log in|||Gán cho danh tính Contributor ở cả subscription, vì role ở resource group quá hẹp để đăng nhập được",
               "Edit the credential and put a wildcard at the end of the subject so that any connection of the project will match it|||Sửa credential và thêm ký tự đại diện ở cuối subject để mọi connection của project đều khớp với nó"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "Entra ID exchanges the pipeline token only when issuer, subject and audience match one federated credential exactly: a standard federated credential compares the subject as plain text and does not read * as a wildcard (flexible federated identity credentials, which match claims with expressions, are a separate feature, still in preview and only for app registrations), and a different letter case or a space at the start or end counts as a different value. A wrong subject can be saved without any error and only shows at the first token exchange, with exactly this code. Option A is the tempting one, but federation has no secret to expire; that is its point. Option C is about authorization, which is judged after a token is obtained, so a missing role would not give this code; and a wider scope is the wrong habit anyway. Lesson 9.4.|||Entra ID chỉ đổi token của pipeline khi issuer, subject và audience khớp chính xác một federated credential: federated credential kiểu chuẩn so subject như một chuỗi văn bản thuần và không hiểu * là ký tự đại diện (flexible federated identity credential, so khớp claim bằng biểu thức, là tính năng riêng, còn ở preview và chỉ dành cho app registration), và khác chữ hoa thường hoặc thừa một dấu cách ở đầu hay cuối cũng là giá trị khác. Subject sai vẫn lưu được mà không báo lỗi, chỉ lộ ra ở lần đổi token đầu tiên, đúng với mã này. Phương án A là cái bẫy dễ chọn, nhưng federation không có secret nào để hết hạn; đó chính là điểm của nó. Phương án C nói về phân quyền, thứ chỉ được xét sau khi đã có token, nên thiếu role sẽ không cho mã này; và mở rộng phạm vi là thói quen sai. Bài 9.4."
+            "explanation": "Entra ID exchanges the pipeline token only when issuer, subject and audience match one federated credential exactly: a standard federated credential compares the subject as plain text and does not read * as a wildcard (flexible federated identity credentials, which match claims with expressions, are a separate feature, still in preview, and only accept tokens from GitHub, GitLab and Terraform Cloud, not from Azure DevOps), and a different letter case or a space at the start or end counts as a different value. A wrong subject can be saved without any error and only shows at the first token exchange, with exactly this code. Option A is the tempting one, but federation has no secret to expire; that is its point. Option C is about authorization, which is judged after a token is obtained, so a missing role would not give this code; and a wider scope is the wrong habit anyway. Lesson 9.4.|||Entra ID chỉ đổi token của pipeline khi issuer, subject và audience khớp chính xác một federated credential: federated credential kiểu chuẩn so subject như một chuỗi văn bản thuần và không hiểu * là ký tự đại diện (flexible federated identity credential, so khớp claim bằng biểu thức, là tính năng riêng, còn ở preview và chỉ nhận token của GitHub, GitLab, Terraform Cloud, không nhận token Azure DevOps), và khác chữ hoa thường hoặc thừa một dấu cách ở đầu hay cuối cũng là giá trị khác. Subject sai vẫn lưu được mà không báo lỗi, chỉ lộ ra ở lần đổi token đầu tiên, đúng với mã này. Phương án A là cái bẫy dễ chọn, nhưng federation không có secret nào để hết hạn; đó chính là điểm của nó. Phương án C nói về phân quyền, thứ chỉ được xét sau khi đã có token, nên thiếu role sẽ không cho mã này; và mở rộng phạm vi là thói quen sai. Bài 9.4."
           },
           {
             "question": "Monday morning, a run of the LabFlow pipeline shows Build and DeployStaging green and DeployProd grey with the word Skipped. The environment labflow-production has an Approval check with a 24-hour timeout, and the approver was on leave. Which statement is true?|||Sáng thứ Hai, một lần chạy pipeline LabFlow có Build và DeployStaging xanh, còn DeployProd màu xám với chữ Skipped. Environment labflow-production có check Approval với timeout 24 giờ, và người duyệt đang nghỉ phép. Câu nào đúng?",
             "options": [
-              "Nothing reached production: an Approval that times out marks the stage skipped, so read each stage, not the run colour|||Chưa có gì lên production: Approval hết timeout thì stage bị đánh dấu skipped, nên hãy đọc từng stage, đừng đọc màu của run",
+              "Nothing reached production: an Approval that times out marks the stage skipped, so read each stage, not the run colour|||Chưa có gì lên production: Approval hết timeout thì stage thành skipped, nên hãy đọc từng stage, đừng đọc màu run",
               "Production got the new version, because no stage is red and a stage only turns grey after it has finished running|||Production đã nhận bản mới, vì không stage nào đỏ và một stage chỉ chuyển xám sau khi đã chạy xong",
               "The timeout makes the stage fail, so rerunning that failed stage with the same approver will finally deploy it|||Hết timeout làm stage thất bại, nên chạy lại stage lỗi đó với cùng người duyệt cuối cùng sẽ deploy được",
               "The Exclusive lock check released the stage by itself after 24 hours and the deployment is running at this moment|||Check Exclusive lock đã tự thả stage sau 24 giờ và việc deploy đang chạy ngay lúc này"
@@ -10778,11 +10856,11 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
             "explanation": "Per the approvals page, an Approval that times out marks the stage skipped (a Business Hours check that times out marks it failed). A skipped stage does not deploy anything, but the run looks calm, and someone who glances at it may believe production is up to date. Option B is the tempting one: no red does not mean it ran. Option C mixes up the two timeouts. Option D invents a release: Exclusive lock only allows one run into the environment at a time. Habit: read each stage, and set up an alert or a dashboard for runs that wait for a long time. Lesson 9.5.|||Theo trang approvals, Approval hết timeout thì stage bị đánh dấu skipped (còn check Business Hours hết timeout thì stage failed). Stage skipped không deploy gì cả, nhưng run trông yên ả, và ai chỉ liếc qua có thể tưởng production đã mới. Phương án B là cái bẫy dễ chọn: không đỏ không có nghĩa là đã chạy. Phương án C lẫn hai loại timeout. Phương án D bịa ra việc tự thả: Exclusive lock chỉ cho một lần chạy vào environment tại một thời điểm. Thói quen: đọc từng stage, và đặt cảnh báo hoặc dashboard cho các lần chạy chờ lâu. Bài 9.5."
           },
           {
-            "question": "The feed labflow-libs has the upstream npmjs enabled and holds the private package labflow-ui-kit 1.2.0. Someone publishes a package with the same name, version 99.0.0, to the public npm registry. package.json asks for labflow-ui-kit \">=1.0.0\", and the pipeline identity is a Collaborator. Allow External Versions was never touched. What does the next npm ci install?|||Feed labflow-libs đã bật upstream npmjs và đang chứa gói riêng labflow-ui-kit 1.2.0. Có người đăng một gói cùng tên, phiên bản 99.0.0, lên registry npm công khai. package.json yêu cầu labflow-ui-kit \">=1.0.0\", và danh tính của pipeline là Collaborator. Allow External Versions chưa ai đụng tới. Lần npm ci tiếp theo cài bản nào?",
+            "question": "The feed labflow-libs has the upstream npmjs enabled and holds the private package labflow-ui-kit 1.2.0. Someone publishes a package with the same name, version 99.0.0, to the public npm registry. package.json asks for labflow-ui-kit \">=1.0.0\", and the pipeline identity is a Collaborator. Allow External Versions was never touched. There is no package-lock.json yet. Which version does the first npm install bring in?|||Feed labflow-libs đã bật upstream npmjs và đang chứa gói riêng labflow-ui-kit 1.2.0. Có người đăng một gói cùng tên, phiên bản 99.0.0, lên registry npm công khai. package.json yêu cầu labflow-ui-kit \">=1.0.0\", và danh tính của pipeline là Collaborator. Allow External Versions chưa ai đụng tới. Repo chưa có package-lock.json. Lần npm install đầu tiên cài bản nào?",
             "options": [
               "Version 99.0.0, because the highest version number always wins, no matter which source the package comes from|||Bản 99.0.0, vì số phiên bản cao nhất luôn thắng, bất kể gói đến từ nguồn nào",
               "Version 99.0.0, because a feed always asks its upstream first and the private copy of the package is only a fallback|||Bản 99.0.0, vì feed luôn hỏi upstream trước và bản riêng của gói chỉ là phương án dự phòng",
-              "Version 1.2.0: with the option off, the feed does not take a public version of a name it already holds privately|||Bản 1.2.0: khi tuỳ chọn còn tắt, feed không lấy phiên bản công khai của một tên mà nó đã có bản riêng",
+              "Version 1.2.0: with the option off, the feed does not take a public version of a name it already holds privately|||Bản 1.2.0: khi tuỳ chọn còn tắt, feed không lấy bản công khai của một tên đã có bản riêng",
               "No version at all: npm stops with a 401 error as soon as two sources of the feed hold a package with the same name|||Không bản nào: npm dừng với lỗi 401 ngay khi hai nguồn của feed cùng có một gói trùng tên"
             ],
             "correctIndex": 2,
@@ -10802,7 +10880,7 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
             "explanation": "A pull request can change the pipeline file or the scripts, and the pipeline runs the changed version. With the option on, an outsider could print or send the secret. By default secrets (service connections, secret variables, secure files, the repository token) are not given to fork builds, and the page warns against switching it on when strangers can send pull requests. Option A is the tempting one: masking only hides an exact copy of the value, and a step that changes the shape first (base64, as in the tj-actions case of March 2025) walks around it. Option B misses that \"secret\" is exactly what the option exposes. Option C makes it worse: the fork code would then run inside your network. Lesson 9.7.|||Một pull request đổi được tệp pipeline hoặc các script, và pipeline chạy bản đã đổi. Khi tuỳ chọn bật, người ngoài có thể in hoặc gửi bí mật ra ngoài. Mặc định bí mật (service connection, biến secret, secure file, token của kho) không được đưa cho build của fork, và trang tài liệu cảnh báo đừng bật khi người lạ gửi được pull request. Phương án A là cái bẫy dễ chọn: che log chỉ che bản sao nguyên văn của giá trị, và một bước đổi hình dạng trước (base64, như vụ tj-actions tháng 03/2025) là đi vòng qua nó. Phương án B bỏ sót rằng chính \"secret\" là thứ tuỳ chọn này mở ra. Phương án C còn tệ hơn: mã của fork khi đó chạy ngay trong mạng của bạn. Bài 9.7."
           },
           {
-            "question": "A GitHub Actions workflow deploys LabFlow to Azure with OIDC. The Azure side has one federated credential with subject repo:cuongthai/labflow:ref:refs/heads/main. The job deploy-production declares \"environment: production\" and \"permissions: id-token: write\". On a push to main the login step fails with AADSTS70021, while client-id, tenant-id and the role are correct. Why?|||Một workflow GitHub Actions deploy LabFlow lên Azure bằng OIDC. Phía Azure có một federated credential với subject repo:cuongthai/labflow:ref:refs/heads/main. Job deploy-production khai \"environment: production\" và \"permissions: id-token: write\". Khi push lên main, bước đăng nhập lỗi AADSTS70021, trong khi client-id, tenant-id và role đều đúng. Vì sao?",
+            "question": "A GitHub Actions workflow deploys LabFlow to Azure with OIDC; the repository was created in 2025 and still uses the name-based subject. The Azure side has one federated credential with subject repo:cuongthai/labflow:ref:refs/heads/main. The job deploy-production declares \"environment: production\" and \"permissions: id-token: write\". On a push to main the login step fails with AADSTS70021, while client-id, tenant-id and the role are correct. Why?|||Một workflow GitHub Actions deploy LabFlow lên Azure bằng OIDC; kho tạo năm 2025 và vẫn dùng subject dạng theo tên. Phía Azure có một federated credential với subject repo:cuongthai/labflow:ref:refs/heads/main. Job deploy-production khai \"environment: production\" và \"permissions: id-token: write\". Khi push lên main, bước đăng nhập lỗi AADSTS70021, trong khi client-id, tenant-id và role đều đúng. Vì sao?",
             "options": [
               "The identity needs Contributor on the whole subscription before the login step can match any subject at all|||Danh tính cần Contributor ở cả subscription thì bước đăng nhập mới khớp được subject nào đó",
               "A job with an environment sends repo:cuongthai/labflow:environment:production, so add a credential with that subject|||Job có environment gửi repo:cuongthai/labflow:environment:production, nên hãy thêm một credential có đúng subject đó",
@@ -10811,7 +10889,7 @@ KẾT LUẬN: sạch, đủ điều kiện gửi cho khách soát</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "The trigger does not choose the subject; the environment key does. A job with \"environment: production\" sends repo:cuongthai/labflow:environment:production even on a push to main, so a credential written for the branch never matches. Fix it by running the workflow once, reading the subject it really sends, and writing the credential from it (a staging job would need its own). Option A is the tempting one, but roles are judged after login, and a wider scope is the wrong habit. Option C is wrong too: the audience of an Azure credential is api://AzureADTokenExchange, and sts.amazonaws.com is the AWS value. Option D: a standard federated credential matches the subject exactly and does not read * as a wildcard; flexible federated identity credentials (claims matched with expressions) are a separate feature, in preview, for app registrations only, not for managed identities. Lesson 9.8.|||Không phải kiểu kích hoạt quyết định subject mà là khoá environment. Job có \"environment: production\" gửi repo:cuongthai/labflow:environment:production dù là push lên main, nên credential viết cho nhánh không bao giờ khớp. Cách sửa: chạy workflow một lần, đọc subject nó thật sự gửi, rồi viết credential từ đó (job staging cần credential riêng). Phương án A là cái bẫy dễ chọn, nhưng role được xét sau khi đăng nhập, và mở rộng phạm vi là thói quen sai. Phương án C cũng sai: audience của credential Azure là api://AzureADTokenExchange, còn sts.amazonaws.com là giá trị của AWS. Phương án D: federated credential kiểu chuẩn khớp subject chính xác, không hiểu * là ký tự đại diện; flexible federated identity credential (khớp claim bằng biểu thức) là tính năng riêng, đang preview, chỉ cho app registration, không dùng được cho managed identity. Bài 9.8."
+            "explanation": "The trigger does not choose the subject; the environment key does. A job with \"environment: production\" sends repo:cuongthai/labflow:environment:production even on a push to main, so a credential written for the branch never matches. Fix it by running the workflow once, reading the subject it really sends, and writing the credential from it (a staging job would need its own). A repository created after 15/07/2026 sends a subject with immutable IDs, repo:owner@id/repo@id:..., one more reason to read it instead of guessing. Option A is the tempting one, but roles are judged after login, and a wider scope is the wrong habit. Option C is wrong too: the audience of an Azure credential is api://AzureADTokenExchange, and sts.amazonaws.com is the AWS value. Option D: a standard federated credential matches the subject exactly and does not read * as a wildcard; flexible federated identity credentials (claims matched with expressions) are a separate feature, in preview, set up with an expression in place of the subject, not by typing * into it. Lesson 9.8.|||Không phải kiểu kích hoạt quyết định subject mà là khoá environment. Job có \"environment: production\" gửi repo:cuongthai/labflow:environment:production dù là push lên main, nên credential viết cho nhánh không bao giờ khớp. Cách sửa: chạy workflow một lần, đọc subject nó thật sự gửi, rồi viết credential từ đó (job staging cần credential riêng). Kho tạo sau 15/07/2026 gửi subject kèm ID bất biến, dạng repo:owner@id/repo@id:..., thêm một lý do để đọc chứ đừng đoán. Phương án A là cái bẫy dễ chọn, nhưng role được xét sau khi đăng nhập, và mở rộng phạm vi là thói quen sai. Phương án C cũng sai: audience của credential Azure là api://AzureADTokenExchange, còn sts.amazonaws.com là giá trị của AWS. Phương án D: federated credential kiểu chuẩn khớp subject chính xác, không hiểu * là ký tự đại diện; flexible federated identity credential (khớp claim bằng biểu thức) là tính năng riêng, đang preview, khai bằng một biểu thức thay cho subject chứ không phải gõ * vào subject. Bài 9.8."
           }
         ]
       },

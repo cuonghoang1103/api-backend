@@ -235,7 +235,7 @@ const SACH_4: Lesson = {
         'Số 4: **どんなところ** → **A + ところ／町 + です**. ③④ dùng 町: **{古|ふる}い{町|まち}です**, **{小|ちい}さい{町|まち}です**.',
         'Số 5: hỏi hai bước **何がありますか → どんなNですか**; câu trả lời thứ hai = **A + N + です** (きれい**な**教会です).',
         '**そして** đứng đầu câu sau (…です。そして、…です。); **が** nối giữa câu, sau です (…低いです**が**、きれいです). Không nói そしてが.',
-        '{湖|みずうみ} (hồ) không có trong danh sách của cô — nếu quên thì nói {川|かわ} (sông) hoặc {公園|こうえん}.',
+        '{湖|みずうみ} (hồ) không có trong danh sách của môn — nếu quên thì nói {川|かわ} (sông) hoặc {公園|こうえん}.',
         'Xem **Hội thoại · Đọc – nói: 私の町** và **Luyện nói · Bài nói liền — 私の町**.',
       ],
       [

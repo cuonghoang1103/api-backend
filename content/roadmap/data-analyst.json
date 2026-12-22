@@ -3,14 +3,6 @@
   "body": "**Descriptive analytics** trả lời câu hỏi *chuyện gì đã xảy ra?* — tổng hợp dữ liệu lịch sử thành những con số dễ đọc: doanh thu tháng này, số đơn theo khu vực, tỷ lệ khách quay lại. **Diagnostic analytics** đi một bước sâu hơn và hỏi *vì sao nó xảy ra?* — tách số tổng thành các phần nhỏ để tìm nguyên nhân.\n\nVí dụ: báo cáo cho thấy doanh thu quý 3 giảm 12% (descriptive). Bạn chia theo khu vực, kênh bán và nhóm sản phẩm, thấy phần lớn mức giảm đến từ một kênh quảng cáo bị cắt ngân sách (diagnostic).\n\n### Ý chính\n- Descriptive: tổng, trung bình, tỷ lệ, biểu đồ, dashboard — mô tả, chưa giải thích.\n- Diagnostic: chia nhỏ (drill-down), so sánh giữa các nhóm hoặc giữa các kỳ, tìm tương quan, rồi kiểm chứng giả thuyết nguyên nhân.\n- Hai loại này chiếm phần lớn công việc hằng ngày của một data analyst.\n\n### Lỗi hay gặp\nNhầm tương quan với nguyên nhân: hai chỉ số cùng tăng chưa có nghĩa cái này gây ra cái kia.",
   "lessons": [
    {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-1-1-what-is-da",
-    "ten": "1.1 — Phân tích dữ liệu là gì?",
-    "nguon": "Data Analysis · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
-   },
-   {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-2-3",
     "ten": "2.3 — Từ dữ liệu đến quyết định: đường ống dữ liệu, cấp độ phân tích và vai trò trong đội",
     "nguon": "AI and Big Data Analytics for Communications · Chương 2",
@@ -31,14 +23,6 @@
  "Các loại phân tích dữ liệu › Predictive & Prescriptive Analytics": {
   "body": "**Predictive analytics** dùng dữ liệu quá khứ để ước lượng điều *có thể* xảy ra: khách nào sắp rời bỏ dịch vụ, doanh số tháng sau khoảng bao nhiêu. **Prescriptive analytics** đi xa hơn nữa: với dự báo và các ràng buộc đã biết, *nên làm gì* để đạt kết quả tốt nhất — chẳng hạn chia ngân sách quảng cáo cho các kênh sao cho lợi nhuận kỳ vọng cao nhất.\n\nCó thể hình dung như dự báo thời tiết. Dự báo mưa là predictive; khuyên bạn mang áo mưa, hoặc dời buổi dã ngoại sang ngày khác, là prescriptive.\n\n### Vì sao cần biết\nDoanh nghiệp không chỉ muốn biết quá khứ; họ cần kế hoạch cho tháng sau. Analyst hiểu hai cấp độ này sẽ biết khi nào một câu hỏi vượt ra ngoài báo cáo thường lệ, cần đến mô hình thống kê hoặc bài toán tối ưu.\n\n### Ý chính\n- Predictive: hồi quy, phân loại, chuỗi thời gian. Kết quả là một ước lượng kèm mức bất định, không phải lời hứa.\n- Prescriptive: tối ưu hoá (ví dụ quy hoạch tuyến tính), mô phỏng, phân tích what-if để chọn hành động.\n- Prescriptive cần predictive làm đầu vào, và predictive cần descriptive để hiểu dữ liệu trước.\n- Mô hình chỉ tốt bằng dữ liệu nuôi nó: dữ liệu bẩn hoặc lệch thì dự báo cũng lệch.\n\n### Lỗi hay gặp\n- Nhảy thẳng vào mô hình phức tạp khi chưa mô tả và làm sạch dữ liệu.\n- Coi một con số dự báo là chắc chắn, bỏ qua khoảng sai số.\n- Đánh giá mô hình trên chính dữ liệu đã dùng để huấn luyện, nên trông rất đẹp mà thực tế kém.\n\n### Tự kiểm tra\n1. Dự báo số khách tháng sau và quyết định thuê thêm bao nhiêu nhân viên: câu nào là predictive, câu nào là prescriptive?\n2. Vì sao prescriptive analytics cần có ràng buộc (ngân sách, công suất)?",
   "lessons": [
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-1-1-overview-analytics",
-    "ten": "1.1 — Phân tích mô tả, dự báo & kê đơn",
-    "nguon": "Business Data Analytics · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
-   },
    {
     "href": "/courses/itb302c-business-intelligence-bi/learn?lessonSlug=itb302c-7-1-advanced-analytics",
     "ten": "7.1 — Phân tích nâng cao",
@@ -67,22 +51,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "IBA201"
-   },
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-1-1-overview-analytics",
-    "ten": "1.1 — Phân tích mô tả, dự báo & kê đơn",
-    "nguon": "Business Data Analytics · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
-   },
-   {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-1-1-what-is-da",
-    "ten": "1.1 — Phân tích dữ liệu là gì?",
-    "nguon": "Data Analysis · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
    },
    {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-2-3",
@@ -114,28 +82,12 @@
     "ma": "BDA201"
    },
    {
-    "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-3-1-descriptive",
-    "ten": "3.1 — Phân tích mô tả & trực quan hoá",
-    "nguon": "AI and Big Data Analytics for Communications · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ABA201c"
-   },
-   {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-3-1-descriptive-stats-viz",
     "ten": "3.1 — Thống kê mô tả & trực quan hoá dữ liệu",
     "nguon": "Business Data Analytics · Chapter 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
-   },
-   {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
    }
   ]
  },
@@ -188,14 +140,6 @@
     "ma": "BDA201"
    },
    {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-6-1-simple-regression",
-    "ten": "6.1 — Nhập môn phân tích dự đoán: hồi quy đơn giản",
-    "nguon": "Introduction to Business Analytics · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-7-1-forecasting-regression",
     "ten": "7.1 — Phân tích dự báo cơ bản: hồi quy & phân khúc khách hàng",
     "nguon": "Business Data Analytics · Chapter 7",
@@ -231,22 +175,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
-   },
-   {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-7-1-what-if-optimization",
-    "ten": "7.1 — Phân tích what-if & tối ưu cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-1-1-overview-analytics",
-    "ten": "1.1 — Phân tích mô tả, dự báo & kê đơn",
-    "nguon": "Business Data Analytics · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
    }
   ]
  },
@@ -254,28 +182,12 @@
   "body": "Excel vẫn là công cụ phân tích đầu tiên của rất nhiều analyst. Ba nhóm hàm nên nắm chắc ngay từ đầu:\n\n**Tổng hợp**: `SUM`, `AVERAGE`, `COUNT` (đếm ô có số), `COUNTA` (đếm ô không trống), `MIN`, `MAX`. Biến thể có điều kiện `SUMIF`, `COUNTIF`, `SUMIFS`, `COUNTIFS` cho phép hỏi \"tổng doanh thu của khu vực Bắc\".\n\n**Logic**: `IF(điều_kiện; nếu_đúng; nếu_sai)`. Kết hợp `AND`, `OR` để xét nhiều điều kiện.\n\n**Tra cứu**: `VLOOKUP(giá_trị_cần_tìm; vùng_bảng; số_cột; 0)` tìm một giá trị ở cột đầu của bảng rồi lấy giá trị cùng dòng ở cột thứ n. Tham số cuối `0` (hoặc `FALSE`) bắt buộc khớp chính xác. `XLOOKUP` trong Excel mới linh hoạt hơn.\n\n```\n=IF(C2>=1000000; \"Lớn\"; \"Nhỏ\")\n=SUMIFS(D:D; B:B; \"Bắc\"; C:C; \">=2026-01-01\")\n=VLOOKUP(A2; BangGia!A:C; 3; 0)\n```\n\n(Dấu phân cách đối số là `;` hay `,` tuỳ cài đặt vùng của máy bạn.)\n\n### Vì sao cần biết\nCác hàm này nằm trong hầu hết phép tính hằng ngày: ghép bảng giá vào đơn hàng, gắn nhãn khách theo ngưỡng chi tiêu, tổng hợp theo điều kiện.\n\n### Ý chính\n- Hiểu **tham chiếu tương đối và tuyệt đối** (`$A$1`) trước khi kéo công thức xuống dòng.\n- `VLOOKUP` chỉ tìm sang phải; cột tra cứu phải ở bên trái cột kết quả.\n- Dùng bảng (Table) hoặc vùng có tên để công thức dễ đọc và không vỡ khi thêm dữ liệu.\n\n### Lỗi hay gặp\n- Quên tham số khớp chính xác, `VLOOKUP` trả kết quả sai mà không báo lỗi.\n- Khoảng trắng thừa làm tra cứu thất bại (`#N/A`): xử lý bằng `TRIM`.\n- Số lưu dưới dạng chữ nên `SUM` bỏ sót.\n\n### Tự kiểm tra\n1. Khác biệt giữa `COUNT` và `COUNTA`?\n2. Vì sao `VLOOKUP` có thể trả giá trị sai khi bỏ tham số cuối?",
   "lessons": [
    {
-    "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-3-1-excel-basics",
-    "ten": "3.1 — Bảng tính Excel cơ bản",
-    "nguon": "Business Computing · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BCP201"
-   },
-   {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-4-1-excel-advanced",
     "ten": "4.1 — Excel nâng cao: VLOOKUP, PivotTable & what-if",
     "nguon": "Business Computing · Chapter 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
-   },
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-4-1-excel-pivot",
-    "ten": "4.1 — Excel nâng cao & PivotTable cho phân tích",
-    "nguon": "Business Data Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
    }
   ]
  },
@@ -283,28 +195,12 @@
   "body": "**PivotTable** tổng hợp một bảng dữ liệu dài thành bảng tóm tắt chỉ bằng thao tác kéo thả, không cần viết công thức. Bạn chọn trường nào làm **hàng**, trường nào làm **cột**, trường nào để **tính** (tổng, đếm, trung bình), và có thể thêm **bộ lọc** hoặc **slicer** để xem theo từng lát cắt.\n\nVí dụ từ bảng 10.000 dòng đơn hàng, kéo `Khu vực` vào hàng, `Quý` vào cột, `Doanh thu` vào giá trị: sau vài giây có bảng doanh thu theo khu vực và quý. **PivotChart** vẽ biểu đồ từ chính bảng đó.\n\n### Mẹo dùng\n- Dữ liệu nguồn nên sạch và có dòng tiêu đề, không dòng trống, không ô gộp.\n- Gom nhóm ngày theo tháng, quý, năm bằng chức năng Group.\n- Dùng \"Show Values As\" để hiện phần trăm của tổng hoặc thay đổi so với kỳ trước.\n- Khi dữ liệu nguồn đổi, nhớ bấm Refresh.\n\n### Lỗi hay gặp\nQuên cập nhật vùng nguồn sau khi thêm dòng (dùng Table giúp vùng tự mở rộng), và nhầm giữa \"đếm\" và \"tổng\" cho cột số.",
   "lessons": [
    {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-4-1-excel-pivot",
-    "ten": "4.1 — Excel nâng cao & PivotTable cho phân tích",
-    "nguon": "Business Data Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
-   },
-   {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-4-1-excel-advanced",
     "ten": "4.1 — Excel nâng cao: VLOOKUP, PivotTable & what-if",
     "nguon": "Business Computing · Chapter 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
-   },
-   {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-5-1-visualization-spreadsheets",
-    "ten": "5.1 — Trực quan hoá dữ liệu & bảng tính",
-    "nguon": "Introduction to Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
    }
   ]
  },
@@ -312,36 +208,12 @@
   "body": "Phân tích bằng Excel là chuỗi việc có thứ tự, không phải một công thức đơn lẻ. Hãy làm theo quy trình sau với bất kỳ bộ dữ liệu nào:\n\n1. **Đặt câu hỏi**: báo cáo này phục vụ quyết định gì? Ai đọc?\n2. **Nhập và kiểm tra dữ liệu**: dùng Data > From Text/CSV hoặc Power Query để nạp, kiểm kiểu dữ liệu, ô trống, bản ghi trùng.\n3. **Làm sạch**: `TRIM`, chuẩn hoá chữ hoa/thường, đổi chữ thành số, xoá trùng (Remove Duplicates).\n4. **Tính toán**: cột phụ bằng `IF`, `VLOOKUP/XLOOKUP`, `SUMIFS`.\n5. **Tổng hợp**: PivotTable theo các chiều cần thiết.\n6. **Trực quan hoá**: chọn biểu đồ hợp loại dữ liệu (đường cho xu hướng, cột cho so sánh, phân tán cho quan hệ hai biến).\n7. **Trình bày**: một trang tóm tắt gồm kết luận đầu tiên, vài biểu đồ then chốt, ghi chú giả định.\n\n### Vì sao cần biết\nTrong công việc thật, kết quả quan trọng không kém con số: người đọc cần thấy ngay \"vậy thì sao\". Một bảng tính tốt có sheet dữ liệu gốc không sửa tay, sheet tính toán và sheet báo cáo tách riêng, để người khác kiểm lại được.\n\n### Ý chính\n- Giữ dữ liệu gốc nguyên vẹn; mọi biến đổi nằm ở sheet khác hoặc trong Power Query.\n- Định dạng có điều kiện giúp làm nổi bật ngoại lệ.\n- Ghi rõ nguồn, ngày cập nhật và định nghĩa chỉ số ngay trên báo cáo.\n- Khi bảng tính lớn dần và phải lặp lại thường xuyên, cân nhắc chuyển sang SQL hoặc Python.\n\n### Lỗi hay gặp\n- Gõ đè số liệu bằng tay trong công thức, sau này không ai biết vì sao.\n- Biểu đồ nhiều màu nhưng không có tiêu đề nói điều cần rút ra.\n- Công thức tham chiếu vùng cố định, thêm dữ liệu thì bị bỏ sót.\n\n### Tự kiểm tra\n1. Vì sao nên tách sheet dữ liệu gốc khỏi sheet báo cáo?\n2. Biểu đồ nào hợp để hiển thị doanh thu theo tháng trong hai năm?",
   "lessons": [
    {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-4-1-excel-pivot",
-    "ten": "4.1 — Excel nâng cao & PivotTable cho phân tích",
-    "nguon": "Business Data Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
-   },
-   {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-5-1-visualization-spreadsheets",
-    "ten": "5.1 — Trực quan hoá dữ liệu & bảng tính",
-    "nguon": "Introduction to Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-8-1-tools-business-reporting",
     "ten": "8.1 — Công cụ (Excel/Python/R) & báo cáo phân tích cho kinh doanh",
     "nguon": "Data analysis · Chapter 8",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "EDA301"
-   },
-   {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-8-1-report-decision",
-    "ten": "8.1 — Báo cáo & ra quyết định",
-    "nguon": "Data Analysis · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
    }
   ]
  },
@@ -378,14 +250,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
-   },
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-4-1-excel-pivot",
-    "ten": "4.1 — Excel nâng cao & PivotTable cho phân tích",
-    "nguon": "Business Data Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
    }
   ],
   "more": [
@@ -443,22 +307,6 @@
   "body": "**pandas** là thư viện Python quen thuộc nhất của người làm dữ liệu. Nó cho bạn `DataFrame` — một bảng có nhãn cột và nhãn dòng, giống một sheet Excel nhưng xử lý được hàng triệu dòng bằng vài dòng lệnh, và mọi bước đều viết lại được, chạy lại được.\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"orders.csv\", parse_dates=[\"order_date\"])\ndf.head()                          # xem vài dòng đầu\ndf.info()                          # kiểu dữ liệu, số ô trống\ndf.describe()                      # thống kê mô tả cột số\n\nbig = df[df[\"amount\"] > 1_000_000]            # lọc dòng\nby_region = df.groupby(\"region\")[\"amount\"].sum().sort_values(ascending=False)\n```\n\n### Vì sao cần biết\nHầu hết công việc analyst có thể quy về vài thao tác: đọc dữ liệu, lọc, tạo cột mới, nhóm và tổng hợp, ghép bảng, vẽ. pandas làm tất cả, và kết nối trơn tru với matplotlib, seaborn, scikit-learn, Jupyter.\n\n### Ý chính\n- **Series** là một cột; **DataFrame** là bảng nhiều cột.\n- Chọn dữ liệu: `df[\"cột\"]`, `df.loc[dòng, cột]` theo nhãn, `df.iloc[...]` theo vị trí, lọc bằng điều kiện logic.\n- Tư duy vector hoá: viết `df[\"a\"] * df[\"b\"]` thay vì vòng lặp từng dòng.\n- `groupby` rồi `agg` tương đương PivotTable hay `GROUP BY` trong SQL; `merge` tương đương `JOIN`.\n- Luôn kiểm tra kiểu dữ liệu sau khi đọc (`df.dtypes`): ngày và số hay bị đọc thành chuỗi.\n\n### Lỗi hay gặp\n- Dùng `df[df.a > 1][df.b < 2][\"c\"] = 0` (chuỗi lập chỉ mục) và bị cảnh báo `SettingWithCopy`; hãy dùng `df.loc[điều_kiện, \"c\"] = 0`.\n- Quên rằng nhiều thao tác trả về bản sao mới, không sửa tại chỗ.\n- Đọc cả tệp rất lớn vào bộ nhớ trong khi chỉ cần vài cột (`usecols`).\n\n### Tự kiểm tra\n1. Viết một dòng pandas tính doanh thu trung bình theo tháng từ cột `order_date` và `amount`.\n2. `loc` và `iloc` khác nhau thế nào?",
   "lessons": [
    {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-3-1-pandas",
-    "ten": "3.1 — pandas: Series/DataFrame, đọc/ghi dữ liệu",
-    "nguon": "Python for Business Analytics · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
-   {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-2-1-python-numpy-pandas",
-    "ten": "2.1 — Python cho DS (numpy & pandas)",
-    "nguon": "Data Science · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
-   },
-   {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b019",
     "ten": "📑 Buổi 19 — 7. Data Selection & Indexing Techniques (Pandas II)",
     "nguon": "Business Computing · FLM 7 · Data Selection & Indexing Techni",
@@ -498,14 +346,6 @@
  "Ngôn ngữ lập trình › SQL cho phân tích": {
   "body": "**SQL** là ngôn ngữ để hỏi cơ sở dữ liệu. Dữ liệu của doanh nghiệp hầu như luôn nằm trong database, nên SQL là kỹ năng analyst dùng hằng ngày: lấy đúng phần dữ liệu cần và tổng hợp ngay tại nguồn thay vì kéo cả triệu dòng về máy.\n\nBốn khối cần thạo:\n\n```sql\n-- 1. Lọc và chọn cột\nSELECT order_id, customer_id, amount FROM orders WHERE order_date >= '2026-01-01';\n\n-- 2. Ghép bảng\nSELECT c.segment, o.amount\nFROM orders o JOIN customers c ON c.id = o.customer_id;\n\n-- 3. Tổng hợp theo nhóm\nSELECT c.segment, COUNT(*) AS so_don, SUM(o.amount) AS doanh_thu\nFROM orders o JOIN customers c ON c.id = o.customer_id\nGROUP BY c.segment HAVING SUM(o.amount) > 0;\n\n-- 4. Hàm cửa sổ: xếp hạng và so với kỳ trước\nSELECT month, revenue,\n       revenue - LAG(revenue) OVER (ORDER BY month) AS thay_doi\nFROM monthly_revenue;\n```\n\n### Vì sao cần biết\nMọi dashboard và báo cáo đều bắt đầu từ một truy vấn. Analyst giỏi SQL tự lấy dữ liệu mà không phải chờ người khác xuất tệp, và viết được những phép tính phức tạp như tỷ lệ giữ chân, phễu chuyển đổi, doanh thu luỹ kế.\n\n### Ý chính\n- Thứ tự thực thi logic: `FROM/JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY`. `WHERE` lọc dòng trước khi nhóm, `HAVING` lọc nhóm sau khi tổng hợp.\n- `LEFT JOIN` giữ các dòng không khớp; dùng khi hỏi \"khách nào chưa mua gì\".\n- **CTE** (`WITH ... AS`) chia truy vấn dài thành các bước dễ đọc.\n- **Hàm cửa sổ** (`ROW_NUMBER`, `RANK`, `LAG`, `SUM() OVER`) tổng hợp mà không gộp dòng.\n\n### Lỗi hay gặp\n- **Fan-out**: join bảng một-nhiều rồi `SUM` một cột của bảng \"một\" làm số bị nhân lên.\n- `COUNT(*)` khác `COUNT(cột)`: cái sau bỏ qua `NULL`.\n- Quên rằng `NULL = NULL` không đúng; dùng `IS NULL`.\n- `NOT IN` gặp `NULL` trong danh sách sẽ không trả dòng nào.\n\n### Tự kiểm tra\n1. Khác biệt giữa `WHERE` và `HAVING`?\n2. Viết truy vấn tìm khách hàng chưa có đơn nào.",
   "lessons": [
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-5-1-sql-queries",
-    "ten": "5.1 — Truy vấn dữ liệu kinh doanh bằng SQL",
-    "nguon": "Business Data Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
-   },
    {
     "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-4-1-sql-for-bi",
     "ten": "4.1 — SQL cho phân tích BI",
@@ -566,14 +406,6 @@
     "ma": "BCP201"
    },
    {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-3-1-pandas",
-    "ten": "3.1 — pandas: Series/DataFrame, đọc/ghi dữ liệu",
-    "nguon": "Python for Business Analytics · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
-   {
     "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-4-1-cleaning",
     "ten": "4.1 — Làm sạch & biến đổi dữ liệu",
     "nguon": "Python for Business Analytics · Chapter 4",
@@ -594,38 +426,6 @@
  "Ngôn ngữ lập trình › Học ngôn ngữ lập trình (Python)": {
   "body": "Trước khi dùng pandas, bạn cần nắm ngôn ngữ nền: **Python**. Không cần học hết, chỉ cần đủ vững những khái niệm sẽ gặp trong mọi đoạn code phân tích.\n\n### Phần cần thạo\n- **Biến và kiểu dữ liệu**: số nguyên, số thực, chuỗi, boolean; f-string để ghép chữ (`f\"Doanh thu: {tong:,}\"`).\n- **Cấu trúc dữ liệu**: `list` (danh sách có thứ tự), `dict` (cặp khoá-giá trị), `tuple`, `set`.\n- **Điều khiển luồng**: `if/elif/else`, vòng lặp `for`, `while`, và **list comprehension**.\n- **Hàm**: `def`, tham số, giá trị trả về — để gom đoạn code dùng lại.\n- **Tệp và module**: đọc/ghi tệp, `import`, dùng thư viện ngoài.\n- **Lỗi**: đọc thông báo lỗi và `try/except`.\n\n```python\ndon_hang = [{\"id\": 1, \"tien\": 250_000}, {\"id\": 2, \"tien\": 1_800_000}]\n\ndef tong_tien(ds):\n    return sum(d[\"tien\"] for d in ds)\n\nlon = [d[\"id\"] for d in don_hang if d[\"tien\"] > 1_000_000]\nprint(tong_tien(don_hang), lon)    # 2050000 [2]\n```\n\n### Vì sao cần biết\nHiểu `dict`, `list` và hàm thì code pandas mới \"đọc ra nghĩa\", gỡ lỗi được, và viết được các bước làm sạch tuỳ biến thay vì chép mẫu.\n\n### Lỗi hay gặp\n- Thụt lề sai (Python dùng thụt lề để chia khối).\n- Sửa list trong lúc đang lặp qua nó.\n- Tham số mặc định có thể thay đổi (`def f(x=[])`) giữ trạng thái giữa các lần gọi.\n- Chép code mà không chạy thử từng bước.\n\n### Tự kiểm tra\n1. Khi nào dùng `dict` thay vì `list`?\n2. Viết list comprehension lấy bình phương các số chẵn trong `[1..10]`.",
   "lessons": [
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-1-1-basics",
-    "ten": "1.1 — Python cơ bản: biến, kiểu, nhập/xuất",
-    "nguon": "Python programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-2-1-control-flow",
-    "ten": "2.1 — Điều khiển luồng: if, for, while",
-    "nguon": "Python programming · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-3-1-data-structures",
-    "ten": "3.1 — Cấu trúc dữ liệu: list, tuple, dict, set",
-    "nguon": "Python programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-4-1-functions-files",
-    "ten": "4.1 — Hàm, module & file",
-    "nguon": "Python programming · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
    {
     "href": "/code-lab/python",
     "ten": "Python",
@@ -658,6 +458,12 @@
   "body": "Nếu bạn muốn một ngôn ngữ dùng được cả trong phân tích lẫn khi cần viết script tự động, gọi API hay làm việc với kỹ sư phần mềm, **Python cộng pandas** là con đường thực dụng. Cộng đồng rất lớn, nhiều tài liệu tiếng Việt, và nối thẳng sang học máy (scikit-learn), trực quan hoá (matplotlib, seaborn, plotly) và dashboard (Streamlit).\n\nLộ trình gợi ý:\n1. Python cơ bản đủ dùng: biến, `list`, `dict`, hàm, vòng lặp.\n2. `numpy` cho tính toán trên mảng (nhanh, vector hoá).\n3. `pandas`: `DataFrame`, lọc, `groupby`, `merge`, xử lý giá trị thiếu.\n4. Trực quan hoá, rồi thống kê và mô hình.\n\n```python\nimport pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nprint(df.groupby(\"region\")[\"amount\"].agg([\"count\", \"sum\", \"mean\"]))\n```\n\nChỉ chọn nhánh này nếu bạn sẽ làm trong môi trường doanh nghiệp công nghệ hoặc muốn mở rộng sang kỹ thuật dữ liệu và học máy. Nếu công việc thiên về thống kê học thuật hoặc khảo sát, nhánh R cũng hoàn toàn hợp lý. Quan trọng là chọn một nhánh và học đến nơi đến chốn, vì các khái niệm (nhóm, lọc, ghép bảng) chuyển giao sang nhau rất dễ.",
   "lessons": [
    {
+    "href": "/code-lab/python",
+    "ten": "Python",
+    "nguon": "Code Lab · luyện có chấm",
+    "kieu": "code-lab"
+   },
+   {
     "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-3-1-pandas",
     "ten": "3.1 — pandas: Series/DataFrame, đọc/ghi dữ liệu",
     "nguon": "Python for Business Analytics · Chapter 3",
@@ -672,12 +478,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
-   },
-   {
-    "href": "/code-lab/python",
-    "ten": "Python",
-    "nguon": "Code Lab · luyện có chấm",
-    "kieu": "code-lab"
    }
   ]
  },
@@ -705,22 +505,6 @@
   "body": "Công cụ như Excel đủ cho nhiều việc, nhưng khi dữ liệu lớn, việc lặp lại hằng tuần, hay cần xử lý phức tạp, bạn cần **một ngôn ngữ lập trình**. Lý do: code viết lại được và chạy lại được, kiểm tra được, chia sẻ được và xử lý được khối lượng mà bảng tính không kham nổi.\n\n### Chọn gì?\n- **Python**: phổ biến nhất, dễ đọc, hệ sinh thái rộng (pandas, scikit-learn, matplotlib). Là lựa chọn mặc định nếu chưa có lý do khác.\n- **R**: mạnh về thống kê và đồ hoạ, được dùng nhiều trong học thuật, y tế, khảo sát.\n- **SQL** không thay thế được hai ngôn ngữ trên nhưng là kỹ năng bắt buộc đi kèm, vì dữ liệu nằm trong database.\n\n### Học sao cho hiệu quả\n1. Chọn **một** ngôn ngữ và dùng nó cho đến khi tự viết được một phân tích trọn vẹn: đọc dữ liệu, làm sạch, tóm tắt, vẽ biểu đồ.\n2. Học qua một dự án nhỏ thật (phân tích chi tiêu cá nhân, dữ liệu mở của thành phố) thay vì chỉ xem video.\n3. Tự gõ code, đọc thông báo lỗi, và hỏi \"vì sao ra kết quả này\".\n4. Dùng Git để lưu lại tiến trình.\n\n### Lỗi hay gặp\n- Nhảy giữa nhiều ngôn ngữ vì sợ chọn sai; thực tế khái niệm chuyển giao rất tốt.\n- Học cú pháp mà không bao giờ làm dự án.\n- Chép code mà không hiểu từng dòng làm gì.\n\n### Tự kiểm tra\n1. Bạn sẽ chọn ngôn ngữ nào cho mục tiêu của mình, và vì sao?\n2. Một phân tích \"trọn vẹn\" gồm những bước nào?",
   "lessons": [
    {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-1-1-basics",
-    "ten": "1.1 — Python cơ bản: biến, kiểu, nhập/xuất",
-    "nguon": "Python programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-3-1-data-structures",
-    "ten": "3.1 — Cấu trúc dữ liệu: list, tuple, dict, set",
-    "nguon": "Python programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
     "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-1-1-python-basics",
     "ten": "1.1 — Python cơ bản cho phân tích kinh doanh",
     "nguon": "Python for Business Analytics · Chapter 1",
@@ -739,14 +523,6 @@
  "Ngôn ngữ lập trình › Thư viện thao tác dữ liệu": {
   "body": "Hai thư viện thống trị việc thao tác bảng dữ liệu: **pandas** trong Python và **dplyr** trong R. Dù khác cú pháp, chúng cùng một tập thao tác, và đó mới là điều cần học thuộc lòng:\n\n| Việc cần làm | pandas | dplyr |\n|---|---|---|\n| Đọc tệp | `pd.read_csv` | `readr::read_csv` |\n| Lọc dòng | `df[df.a > 1]` | `filter(a > 1)` |\n| Chọn cột | `df[[\"a\",\"b\"]]` | `select(a, b)` |\n| Tạo cột | `df[\"c\"] = ...` | `mutate(c = ...)` |\n| Nhóm và tóm tắt | `df.groupby(\"g\").agg(...)` | `group_by(g) \\|> summarise(...)` |\n| Sắp xếp | `sort_values` | `arrange` |\n| Ghép bảng | `merge` | `left_join` |\n\n```python\nimport pandas as pd\nr = (pd.read_csv(\"orders.csv\")\n       .query(\"amount > 0\")\n       .groupby(\"region\", as_index=False)\n       .agg(doanh_thu=(\"amount\", \"sum\")))\n```\n\n### Vì sao cần biết\nPhần lớn thời gian của một dự án phân tích thường nằm ở khâu chuẩn bị dữ liệu. Thành thạo thư viện thao tác dữ liệu quyết định tốc độ và độ tin cậy của cả quy trình.\n\n### Ý chính\n- Học theo **thao tác** (lọc, nhóm, ghép, xoay bảng), không học thuộc từng hàm.\n- Viết thành chuỗi các bước, mỗi bước một việc, để dễ đọc và gỡ lỗi.\n- Sau mỗi bước quan trọng, kiểm số dòng và vài dòng mẫu.\n- Dữ liệu tidy giúp mọi thao tác trơn tru hơn.\n\n### Lỗi hay gặp\n- Ghép bảng trên khoá không duy nhất làm số dòng phình ra.\n- Sửa dữ liệu gốc thay vì tạo bản mới, nên không truy vết được.\n- Hàm trả bản sao nhưng quên gán lại kết quả.\n\n### Tự kiểm tra\n1. Viết lại một truy vấn `GROUP BY` của SQL bằng pandas hoặc dplyr.\n2. Vì sao nên kiểm số dòng sau mỗi lần ghép bảng?",
   "lessons": [
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-3-1-pandas",
-    "ten": "3.1 — pandas: Series/DataFrame, đọc/ghi dữ liệu",
-    "nguon": "Python for Business Analytics · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
    {
     "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-4-1-cleaning",
     "ten": "4.1 — Làm sạch & biến đổi dữ liệu",
@@ -917,14 +693,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-5-1-data-apps",
-    "ten": "5.1 — Truy xuất & xử lý dữ liệu (JSON, CSV, API)",
-    "nguon": "Python programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
    }
   ]
  },
@@ -1007,14 +775,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DTA301"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-6-1-stats-eda",
-    "ten": "6.1 — Thống kê mô tả & phân tích khám phá (EDA)",
-    "nguon": "Python for Business Analytics · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
    }
   ]
  },
@@ -1028,22 +788,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-5-1-data-apps",
-    "ten": "5.1 — Truy xuất & xử lý dữ liệu (JSON, CSV, API)",
-    "nguon": "Python programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-3-1-pandas",
-    "ten": "3.1 — pandas: Series/DataFrame, đọc/ghi dữ liệu",
-    "nguon": "Python for Business Analytics · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
    }
   ]
  },
@@ -1068,15 +812,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-4-headers-json",
     "ten": "6.4 — Header, JSON và phần thân thông điệp",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-5-1-data-apps",
-    "ten": "5.1 — Truy xuất & xử lý dữ liệu (JSON, CSV, API)",
-    "nguon": "Python programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1114,7 +850,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-mo-hinh-quan-he",
     "ten": "2.1 — Bảng, khóa & mô hình quan hệ",
     "nguon": "Database Systems · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1223,7 +959,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-5-rest-params-query",
     "ten": "6.5 — REST API, tham số đường dẫn và query string",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-2-2",
@@ -1321,7 +1057,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-5-rest-params-query",
     "ten": "6.5 — REST API, tham số đường dẫn và query string",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1352,18 +1088,10 @@
     "ma": "MAS202"
    },
    {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1392,7 +1120,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-hoi-quy",
     "ten": "10.1 — Tương quan r, đường hồi quy & R²",
     "nguon": "Statistics and Probability · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1437,7 +1165,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-kiem-dinh-gia-thuyet",
     "ten": "8.1 — Quy trình kiểm định đầy đủ",
     "nguon": "Statistics and Probability · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1448,14 +1176,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PSI221"
-   },
-   {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-5-1-hypothesis-testing",
-    "ten": "5.1 — Kiểm định giả thuyết",
-    "nguon": "Data Analysis · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
    },
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-3-2-hypothesis-testing",
@@ -1490,7 +1210,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-hai-trung-binh",
     "ten": "9.1 — Hiệu hai trung bình: rơi vào trường hợp nào trong ba",
     "nguon": "Statistics and Probability · Chương 9",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1524,14 +1244,6 @@
     "ma": "BDA201"
    },
    {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
     "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-3-1-descriptive-stats",
     "ten": "3.1 — Thống kê mô tả",
     "nguon": "Data Analysis · Chapter 3",
@@ -1551,7 +1263,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    }
@@ -1572,7 +1284,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1625,7 +1337,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-bieu-do-bang-tra",
     "ten": "5.2 — Biểu đồ mô tả & bảng tra z/t",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1654,17 +1366,9 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
-   },
-   {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
    },
    {
     "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-ts-6-1",
@@ -1691,7 +1395,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1710,14 +1414,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "ABA201c"
-   },
-   {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
    }
   ]
  },
@@ -1733,18 +1429,10 @@
     "ma": "MAS202"
    },
    {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    }
@@ -1762,18 +1450,10 @@
     "ma": "MAS202"
    },
    {
-    "href": "/courses/iba201-introduction-to-business-analytics/learn?lessonSlug=iba201-4-1-descriptive-statistics",
-    "ten": "4.1 — Thống kê mô tả cơ bản",
-    "nguon": "Introduction to Business Analytics · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IBA201"
-   },
-   {
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    }
@@ -1802,7 +1482,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1839,7 +1519,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-thong-ke-mo-ta",
     "ten": "5.1 — Mọi đại lượng tóm tắt (tâm, phân tán, vị trí)",
     "nguon": "Statistics and Probability · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    },
@@ -1847,7 +1527,7 @@
     "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-phan-phoi-chuan",
     "ten": "4.1 — Phân phối chuẩn & điểm z (phương pháp đầy đủ)",
     "nguon": "Statistics and Probability · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAS291"
    }
@@ -1989,28 +1669,12 @@
   "body": "Hồi quy (regression) xây dựng một mô hình toán học để **ước lượng giá trị của biến phụ thuộc (y)** từ một hay nhiều biến độc lập (x). Dạng đơn giản nhất là hồi quy tuyến tính: y = b0 + b1·x + sai số. Ví dụ dự đoán doanh thu tháng từ chi phí quảng cáo, hay giá nhà từ diện tích và số phòng.\n\n### Cách hoạt động\nPhương pháp **bình phương tối thiểu (OLS)** chọn đường thẳng làm tổng bình phương phần dư (khoảng cách giữa giá trị thật và giá trị dự đoán) nhỏ nhất. Hệ số b1 nói: khi x tăng 1 đơn vị, y trung bình thay đổi b1 đơn vị. Với hồi quy bội, mỗi hệ số được hiểu là \"khi các biến khác giữ cố định\".\n\n### Ý chính\n- **R²** là tỷ lệ phương sai của y mà mô hình giải thích được (0 đến 1). R² cao không chứng minh mô hình đúng, và thêm biến luôn làm R² tăng; dùng R² hiệu chỉnh khi so mô hình có số biến khác nhau.\n- Bốn giả định kinh điển: quan hệ tuyến tính, sai số độc lập, phương sai sai số không đổi, sai số xấp xỉ chuẩn. Kiểm tra bằng biểu đồ phần dư.\n- Kiểm định t cho từng hệ số cho biết biến đó có đóng góp có ý nghĩa thống kê không; kiểm định F đánh giá cả mô hình.\n- **Đa cộng tuyến** (các x tương quan mạnh với nhau) làm hệ số bất ổn và khó diễn giải.\n- Đánh giá dự báo trên dữ liệu chưa thấy (train/test) bằng MAE, RMSE, không chỉ R² trên dữ liệu huấn luyện.\n\n```python\nimport numpy as np\nimport statsmodels.api as sm\n\nx = np.array([10, 15, 20, 25, 30, 35, 40], dtype=float)\ny = np.array([120, 150, 210, 240, 300, 310, 380], dtype=float)\n\nX = sm.add_constant(x)          # thêm hệ số chặn b0\nket_qua = sm.OLS(y, X).fit()\nprint(ket_qua.summary())        # hệ số, p-value, R², khoảng tin cậy\nprint(ket_qua.predict([[1, 50]]))  # dự đoán khi x = 50\n```\n\n### Lỗi hay gặp\n- Ngoại suy xa ngoài khoảng dữ liệu đã quan sát.\n- Diễn giải hệ số như quan hệ nhân quả.\n- Bỏ qua ngoại lai và điểm đòn bẩy kéo lệch đường hồi quy.\n- Dùng hồi quy tuyến tính cho biến nhị phân (nên dùng hồi quy logistic).\n\n### Tự kiểm tra\n1. R² = 0,85 nói được điều gì và không nói được điều gì?\n2. Vì sao phải đánh giá mô hình trên tập kiểm tra riêng?",
   "lessons": [
    {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-6-1-regression-forecast",
-    "ten": "6.1 — Hồi quy & dự báo",
-    "nguon": "Data Analysis · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
-   },
-   {
     "href": "/courses/psi221-probability-and-statistical-inference-ii/learn?lessonSlug=psi221-ts-9-2",
     "ten": "9.2 — Hồi quy tuyến tính đơn: bình phương tối thiểu và R²",
     "nguon": "Probability and Statistical Inference II · Chương 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PSI221"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-7-1-regression",
-    "ten": "7.1 — Hồi quy & dự báo kinh doanh cơ bản",
-    "nguon": "Python for Business Analytics · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
    },
    {
     "href": "/courses/psi221-probability-and-statistical-inference-ii/learn?lessonSlug=psi221-ts-9-4",
@@ -2034,25 +1698,9 @@
   "body": "Matplotlib, Seaborn (Python) và ggplot2 (R) là các thư viện **vẽ biểu đồ bằng code**. Khác với công cụ kéo-thả, biểu đồ viết bằng code có thể chạy lại khi dữ liệu mới về, kiểm soát từng chi tiết và đưa vào notebook, báo cáo tự động.\n\n### Phân vai\n- **Matplotlib**: thư viện nền tảng của Python. Linh hoạt nhất nhưng hơi dài dòng. Mô hình dùng đối tượng: `fig` (khung hình) chứa một hay nhiều `ax` (trục vẽ).\n- **Seaborn**: xây trên Matplotlib, chuyên biểu đồ thống kê (histogram, boxplot, heatmap, pairplot) với giao diện gọn và bảng màu đẹp sẵn; làm việc trực tiếp với DataFrame của pandas.\n- **ggplot2** (R): dựa trên \"ngữ pháp đồ hoạ\": ghép dữ liệu, ánh xạ thuộc tính thẩm mỹ (aes) và các lớp hình học (geom).\n\n### Ý chính\n- Quy trình: chuẩn bị DataFrame gọn (mỗi cột một biến, mỗi dòng một quan sát), chọn loại biểu đồ theo câu hỏi, vẽ, rồi tinh chỉnh tiêu đề, nhãn trục, đơn vị, chú thích.\n- Dùng giao diện hướng đối tượng (`fig, ax = plt.subplots()`) thay vì chuỗi lệnh `plt.` rời rạc khi vẽ nhiều biểu đồ.\n- Với biểu đồ cột, trục y nên bắt đầu từ 0 để không bóp méo so sánh.\n- Lưu hình bằng `fig.savefig(\"ten.png\", dpi=150, bbox_inches=\"tight\")` để đưa vào báo cáo.\n\n```python\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"khu_vuc\": [\"Bắc\", \"Trung\", \"Nam\", \"Bắc\", \"Trung\", \"Nam\"],\n    \"doanh_so\": [120, 90, 150, 130, 85, 160],\n})\n\nfig, ax = plt.subplots(figsize=(6, 4))\nsns.barplot(data=df, x=\"khu_vuc\", y=\"doanh_so\", estimator=\"mean\", ax=ax)\nax.set_title(\"Doanh số trung bình theo khu vực\")\nax.set_xlabel(\"Khu vực\")\nax.set_ylabel(\"Doanh số (triệu đồng)\")\nfig.savefig(\"doanh_so.png\", dpi=150, bbox_inches=\"tight\")\n```\n\n### Lỗi hay gặp\n- Quên đặt nhãn trục và đơn vị, khiến biểu đồ không đọc được độc lập.\n- Dùng 3D, bóng đổ hoặc quá nhiều màu không mang thông tin.\n- Trộn phong cách `plt.` và `ax.` gây vẽ nhầm vào biểu đồ khác.\n\n### Tự kiểm tra\n1. `fig` và `ax` khác nhau thế nào?\n2. Khi nào chọn Seaborn, khi nào xuống Matplotlib trực tiếp?",
   "lessons": [
    {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá với matplotlib & seaborn",
-    "nguon": "Python for Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
-   {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-3",
     "ten": "4.3 — Trực quan hoá với matplotlib: chọn và dựng biểu đồ trung thực",
     "nguon": "Data Science · Chương 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
-   },
-   {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá dữ liệu",
-    "nguon": "Data Science · Chapter 5",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
@@ -2085,36 +1733,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "TBI301c"
-   },
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-6-1-dashboard-bi",
-    "ten": "6.1 — Dashboard & business intelligence (Power BI/Tableau)",
-    "nguon": "Business Data Analytics · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
    }
   ]
  },
  "Trực quan hoá Dữ liệu › Chọn đúng loại biểu đồ": {
   "body": "Mỗi loại biểu đồ trả lời một kiểu câu hỏi khác nhau. Chọn đúng loại là nửa chặng đường của việc kể chuyện bằng dữ liệu; chọn sai thì người xem hiểu lệch hoặc mất công giải mã.\n\n### Chọn theo câu hỏi\n- **So sánh giữa các nhóm** (doanh số theo khu vực): biểu đồ cột (bar). Sắp thứ tự theo giá trị để dễ so sánh.\n- **Xu hướng theo thời gian** (doanh số theo tháng): biểu đồ đường (line).\n- **Phân bố của một biến** (độ tuổi khách hàng): histogram, boxplot.\n- **Quan hệ giữa hai biến số** (chi phí quảng cáo và doanh số): scatter plot.\n- **Thành phần/tỷ trọng** (cơ cấu doanh thu): cột chồng (stacked bar); pie chỉ khi ít phần (2–4) và tổng bằng 100%.\n- **Ma trận hai chiều** (tương quan giữa nhiều biến, giờ x ngày trong tuần): heatmap.\n- **Quá trình giảm dần qua các bước**: funnel chart.\n\n### Ý chính\n- Bắt đầu bằng câu hỏi (\"điều gì cần người xem nhận ra?\") rồi mới chọn biểu đồ, không phải ngược lại.\n- Người đọc cảm nhận **vị trí và độ dài** chính xác hơn góc và diện tích; vì vậy bar thường dễ đọc hơn pie.\n- Dùng màu có chủ đích: một màu nhấn cho điểm cần chú ý, các phần còn lại để xám nhạt.\n- Mỗi biểu đồ nên có tiêu đề nói thẳng kết luận (ví dụ \"Doanh số khu vực Nam tăng 20% trong quý 3\"), cộng nhãn trục, đơn vị, nguồn.\n- Tránh 3D và hiệu ứng trang trí không mang thông tin (chartjunk).\n\n### Lỗi hay gặp\n- Pie chart với 8–10 lát.\n- Trục y của biểu đồ cột không bắt đầu từ 0, làm chênh lệch trông lớn hơn thật.\n- Hai trục y khác thang trong một biểu đồ, dễ gợi ý tương quan không có.\n- Dùng đường nối cho dữ liệu hạng mục không có thứ tự.\n\n### Tự kiểm tra\n1. Bạn có 12 tháng doanh số của 3 sản phẩm: chọn biểu đồ nào và vì sao?\n2. Vì sao cột thường tốt hơn tròn khi cần so sánh các nhóm?",
   "lessons": [
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-3-1-choosing-charts",
-    "ten": "3.1 — Chọn biểu đồ đúng",
-    "nguon": "Data visualization & Infographic design · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
-   },
-   {
-    "href": "/courses/idv301-interactive-data-visualization-for-business-analytics/learn?lessonSlug=idv301-2-1-chart-selection",
-    "ten": "2.1 — Chọn loại biểu đồ phù hợp dữ liệu",
-    "nguon": "Interactive Data Visualization for Business Analytics · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IDV301"
-   },
    {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-4-1-data-visualization",
     "ten": "4.1 — Trực quan hoá dữ liệu",
@@ -2136,30 +1760,6 @@
  "Trực quan hoá Dữ liệu › Trực quan hoá dữ liệu (Visualisation)": {
   "body": "Trực quan hoá dữ liệu (data visualisation) là biến bảng số khó đọc thành hình ảnh để não người nhận ra **mẫu hình, xu hướng và điểm bất thường** nhanh hơn. Một ví dụ kinh điển: vẽ các ca bệnh dịch tả lên bản đồ để chỉ ra giếng nước là nguồn lây. Cùng dữ liệu đó, một bảng 600 dòng gần như không nói lên điều gì.\n\n### Quy trình\n1. Xác định **câu hỏi** và **người xem** (lãnh đạo cần kết luận ngắn, đội kỹ thuật cần chi tiết).\n2. Chọn dữ liệu và biến đổi (lọc, gộp, tính tỷ lệ).\n3. **Mã hoá** dữ liệu thành thuộc tính thị giác: vị trí, độ dài, màu, kích thước, hình dạng.\n4. Chọn loại biểu đồ, tinh chỉnh, thêm chú thích nhấn vào điểm quan trọng.\n5. Kiểm tra: người lạ nhìn 5 giây có rút ra đúng kết luận không?\n\n### Ý chính\n- Mức độ chính xác khi con người đọc các kênh mã hoá giảm dần theo thứ tự: vị trí trên trục chung, độ dài, góc/độ dốc, diện tích, màu sắc. Hãy dành kênh chính xác nhất cho dữ liệu quan trọng nhất.\n- Thuộc tính **tiền chú ý** (màu, cỡ, vị trí) giúp mắt bắt được điểm nổi bật trong chưa đầy một giây, nhưng chỉ có tác dụng khi dùng tiết chế.\n- **Tỷ lệ data-ink**: loại bỏ mực không phục vụ dữ liệu (viền thừa, lưới dày, nền hoa văn).\n- Trung thực quan trọng hơn đẹp: trục bị cắt, thang đo méo hay chọn khoảng thời gian có lợi đều làm người xem hiểu sai.\n- Dùng bảng màu thân thiện người mù màu; không dựa duy nhất vào đỏ/xanh lá.\n\n### Lỗi hay gặp\n- Cố nhét nhiều thông điệp vào một hình.\n- Dùng quá nhiều màu hoặc màu cầu vồng cho dữ liệu liên tục.\n- Không ghi nguồn, đơn vị, khoảng thời gian.\n\n### Tự kiểm tra\n1. Vì sao biểu đồ cột dễ đọc chính xác hơn biểu đồ tròn?\n2. Hãy nêu hai cách một biểu đồ có thể \"nói dối\" mà không sai số liệu.",
   "lessons": [
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-1-1-what-is-dataviz",
-    "ten": "1.1 — Trực quan hoá dữ liệu là gì?",
-    "nguon": "Data visualization & Infographic design · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
-   },
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-2-1-perception-encoding",
-    "ten": "2.1 — Nhận thức thị giác & mã hoá",
-    "nguon": "Data visualization & Infographic design · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
-   },
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-4-1-design-principles",
-    "ten": "4.1 — Nguyên tắc thiết kế biểu đồ",
-    "nguon": "Data visualization & Infographic design · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
-   },
    {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-4-1-data-visualization",
     "ten": "4.1 — Trực quan hoá dữ liệu",
@@ -2217,22 +1817,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "IDV301"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá với matplotlib & seaborn",
-    "nguon": "Python for Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-4-1-design-principles",
-    "ten": "4.1 — Nguyên tắc thiết kế biểu đồ",
-    "nguon": "Data visualization & Infographic design · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
    }
   ]
  },
@@ -2254,36 +1838,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "IDV301"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá với matplotlib & seaborn",
-    "nguon": "Python for Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
    }
   ]
  },
  "Trực quan hoá Dữ liệu › Biểu đồ phân tán (Scatter Plot)": {
   "body": "Biểu đồ phân tán (scatter plot) vẽ mỗi quan sát thành một **điểm** theo hai trục số (x, y). Đây là biểu đồ đầu tiên nên vẽ khi muốn biết hai biến có liên quan không, vì nó cho thấy mọi thứ mà một con số tương quan có thể che giấu.\n\n### Đọc scatter plot\n- **Hướng**: các điểm xu thế đi lên (tương quan dương) hay đi xuống (âm)?\n- **Độ chặt**: điểm bám sát một đường (quan hệ mạnh) hay rải rộng (yếu)?\n- **Dạng**: thẳng, cong, chữ U, hay có nhiều cụm riêng biệt?\n- **Ngoại lai**: những điểm nằm xa đám còn lại, cần điều tra xem là lỗi nhập liệu hay hiện tượng thật.\n\n### Ý chính\n- Có thể mã hoá thêm biến thứ ba bằng **màu** (phân loại) hoặc **kích thước điểm** (biểu đồ bong bóng), nhưng đừng quá ba chiều.\n- Khi dữ liệu hàng chục nghìn điểm, các điểm đè lên nhau: giảm độ trong suốt (`alpha`), dùng hexbin hoặc lấy mẫu.\n- Thêm đường hồi quy (xu hướng) giúp nhìn rõ quan hệ; thư viện Seaborn có `regplot`/`lmplot`.\n- Scatter cho thấy tương quan, không chứng minh nhân quả.\n- Dùng cùng thang cho hai trục khi hai biến cùng đơn vị để không bóp méo độ dốc.\n\n```python\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ntips = sns.load_dataset(\"tips\")\nsns.scatterplot(data=tips, x=\"total_bill\", y=\"tip\", hue=\"time\", alpha=0.7)\nsns.regplot(data=tips, x=\"total_bill\", y=\"tip\", scatter=False, color=\"gray\")\nplt.show()\n```\n\n### Lỗi hay gặp\n- Kết luận từ r mà chưa nhìn scatter (bộ dữ liệu Anscombe cho cùng r nhưng hình khác hẳn).\n- Bỏ qua cụm con: dữ liệu gộp có thể ẩn quan hệ ngược chiều trong từng nhóm.\n- Dùng bong bóng với diện tích sai tỷ lệ so với giá trị (phải tỷ lệ diện tích, không phải bán kính).\n\n### Tự kiểm tra\n1. Làm sao xử lý scatter có 100.000 điểm bị chồng lên nhau?\n2. Hai tập dữ liệu có cùng hệ số tương quan nhưng scatter khác hẳn: điều đó dạy gì?",
   "lessons": [
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-3-1-choosing-charts",
-    "ten": "3.1 — Chọn biểu đồ đúng",
-    "nguon": "Data visualization & Infographic design · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
-   },
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá với matplotlib & seaborn",
-    "nguon": "Python for Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
    {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-2",
     "ten": "4.2 — Quan hệ giữa các biến: so sánh nhóm, tương quan và nghịch lý Simpson",
@@ -2297,14 +1857,6 @@
  "Trực quan hoá Dữ liệu › Biểu đồ phễu (Funnel Charts)": {
   "body": "Biểu đồ phễu (funnel chart) thể hiện một **quy trình lọc dần qua các giai đoạn**, mỗi bước giảm so với bước trước. Ví dụ phễu chuyển đổi bán hàng: xem trang sản phẩm, thêm vào giỏ, bắt đầu thanh toán, thanh toán xong. Nó cho thấy người dùng \"rơi rụng\" nhiều nhất ở đâu.\n\n### Cách dùng\n- Mỗi tầng là số lượng (người dùng, lead, đơn hàng) ở một bước; tầng sau không lớn hơn tầng trước.\n- Tính **tỷ lệ chuyển đổi giữa hai bước kế tiếp** (bước n+1 / bước n) và **tỷ lệ cộng dồn** (so với đầu phễu).\n- Chỗ tụt mạnh nhất là ứng viên ưu tiên để tối ưu (đơn giản hoá form, sửa lỗi, bớt bước).\n\n### Ý chính\n- Phễu chỉ có nghĩa khi các bước **tuần tự và có thứ tự rõ ràng**, và cần định nghĩa chính xác \"ai thuộc tầng nào\" (theo phiên, theo người dùng duy nhất, trong khoảng thời gian bao lâu).\n- Nên ghi **số tuyệt đối cùng phần trăm**: 2% của 1 triệu khác 2% của 500.\n- Chia phễu theo phân khúc (kênh quảng cáo, thiết bị, quốc gia) thường lộ ra vấn đề mà phễu tổng thể che đi.\n- Nếu thư viện không có funnel, bạn có thể dùng cột ngang xếp giảm dần, đôi khi còn dễ so sánh hơn.\n- Phễu đo \"ở đâu rơi\", chưa nói \"vì sao rơi\"; cần khảo sát hoặc phân tích hành vi để tìm nguyên nhân.\n\n```python\nimport pandas as pd\n\nphe = pd.DataFrame({\n    \"buoc\": [\"Xem sản phẩm\", \"Thêm vào giỏ\", \"Bắt đầu thanh toán\", \"Hoàn tất\"],\n    \"so_nguoi\": [10000, 3200, 1500, 900],\n})\nphe[\"ty_le_buoc_truoc\"] = (phe[\"so_nguoi\"] / phe[\"so_nguoi\"].shift(1)).round(3)\nphe[\"ty_le_cong_don\"] = (phe[\"so_nguoi\"] / phe[\"so_nguoi\"].iloc[0]).round(3)\nprint(phe)\n```\n\n### Lỗi hay gặp\n- Đếm trùng một người ở nhiều tầng hoặc trộn đơn vị đếm (sự kiện ở bước này, người ở bước kia).\n- Dùng phễu cho quy trình không tuần tự.\n- So sánh phễu của hai giai đoạn có định nghĩa bước khác nhau.",
   "lessons": [
-   {
-    "href": "/courses/mda301-marketing-data-analytics/learn?lessonSlug=mda301-5-1-campaign-funnel",
-    "ten": "5.1 — Phân tích chiến dịch & phễu",
-    "nguon": "Marketing Data Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "MDA301"
-   },
    {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-3-1",
     "ten": "3.1 — Phễu marketing và công thức KPI chiến dịch",
@@ -2341,14 +1893,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSI201"
-   },
-   {
-    "href": "/courses/idv301-interactive-data-visualization-for-business-analytics/learn?lessonSlug=idv301-2-1-chart-selection",
-    "ten": "2.1 — Chọn loại biểu đồ phù hợp dữ liệu",
-    "nguon": "Interactive Data Visualization for Business Analytics · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IDV301"
    }
   ]
  },
@@ -2383,14 +1927,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "EDA301"
-   },
-   {
-    "href": "/courses/dbm302m-data-mining/learn?lessonSlug=dbm302m-2-1-visualization",
-    "ten": "2.1 — Trực quan hoá dữ liệu",
-    "nguon": "Data Mining · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM302m"
    }
   ]
  },
@@ -2412,14 +1948,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "IDV301"
-   },
-   {
-    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-4-1-design-principles",
-    "ten": "4.1 — Nguyên tắc thiết kế biểu đồ",
-    "nguon": "Data visualization & Infographic design · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DID301"
    }
   ]
  },
@@ -2435,14 +1963,6 @@
     "ma": "DTA301"
    },
    {
-    "href": "/courses/dbm302m-data-mining/learn?lessonSlug=dbm302m-2-1-visualization",
-    "ten": "2.1 — Trực quan hoá dữ liệu",
-    "nguon": "Data Mining · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM302m"
-   },
-   {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-3",
     "ten": "4.3 — Trực quan hoá với matplotlib: chọn và dựng biểu đồ trung thực",
     "nguon": "Data Science · Chương 4",
@@ -2455,14 +1975,6 @@
  "Trực quan hoá Dữ liệu › Thư viện trực quan hoá dữ liệu": {
   "body": "Có hai nhóm công cụ trực quan hoá chính: **thư viện viết code** và **công cụ BI kéo-thả**. Mỗi nhóm có chỗ mạnh riêng và một analyst thường dùng cả hai.\n\n### Thư viện code\n- **Matplotlib**: nền tảng của Python, điều khiển mọi chi tiết nhưng dài dòng.\n- **Seaborn**: xây trên Matplotlib, chuyên biểu đồ thống kê, làm việc với DataFrame.\n- **Plotly**: biểu đồ tương tác (di chuột xem giá trị, zoom), xuất ra web.\n- **ggplot2** (R): ngữ pháp đồ hoạ, rất mạnh cho phân tích thống kê.\n\n### Công cụ BI\n- **Power BI** và **Tableau**: dựng dashboard tương tác bằng kéo-thả, kết nối trực tiếp với nguồn dữ liệu, chia sẻ cho người không biết lập trình.\n\n### Ý chính\n- Code: tái lập được, tự động hoá được, kiểm soát phiên bản bằng git, hợp phân tích chuyên sâu.\n- BI: nhanh khi cần dashboard thường xuyên cập nhật cho nhiều người xem, có phân quyền và lịch làm mới dữ liệu.\n- Chọn theo người dùng cuối và tần suất cập nhật, không phải theo sở thích công cụ.\n- Dù công cụ nào, các nguyên tắc cốt lõi vẫn như nhau: chọn đúng loại biểu đồ, trục trung thực, màu có chủ đích.",
   "lessons": [
-   {
-    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-5-1-visualization",
-    "ten": "5.1 — Trực quan hoá với matplotlib & seaborn",
-    "nguon": "Python for Business Analytics · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PBA301"
-   },
    {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-3",
     "ten": "4.3 — Trực quan hoá với matplotlib: chọn và dựng biểu đồ trung thực",
@@ -2507,14 +2019,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RAI101"
-   },
-   {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-7-1-ml-intro",
-    "ten": "7.1 — Học máy nhập môn",
-    "nguon": "Data Science · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
    },
    {
     "href": "/courses/dtm301-data-mining-and-predictive-analytics/learn?lessonSlug=dtm301-5-1-clustering",
@@ -2620,14 +2124,6 @@
   "body": "Machine Learning (học máy) là việc để máy **tự rút ra quy luật từ dữ liệu** thay vì viết tay các quy tắc. Với một Data Analyst, ML là công cụ mở rộng: thay vì chỉ mô tả \"chuyện gì đã xảy ra\", bạn dự đoán \"chuyện gì sẽ xảy ra\" hoặc tự động phát hiện nhóm khách hàng.\n\n### Quy trình một dự án ML\n1. **Đặt bài toán**: dự đoán cái gì, để ra quyết định gì, đo thành công bằng gì.\n2. **Chuẩn bị dữ liệu**: làm sạch, xử lý giá trị thiếu, mã hoá biến phân loại, tạo đặc trưng.\n3. **Chia tập** train/validation/test.\n4. **Huấn luyện** mô hình đơn giản làm baseline rồi mô hình phức tạp hơn.\n5. **Đánh giá** bằng thước đo phù hợp trên dữ liệu chưa thấy.\n6. **Triển khai và giám sát**: dữ liệu thực tế đổi theo thời gian nên mô hình xuống cấp.\n\n### Ý chính\n- Phần lớn công sức nằm ở dữ liệu và đặc trưng, không phải chọn thuật toán.\n- Mô hình đơn giản và dễ giải thích (hồi quy tuyến tính, hồi quy logistic, cây quyết định) thường đủ tốt và dễ được doanh nghiệp tin dùng.\n- Bẫy lớn nhất là **overfitting** (học thuộc dữ liệu) và **rò rỉ dữ liệu** (thông tin từ tương lai lọt vào đặc trưng).\n- Thư viện chuẩn của Python: **scikit-learn**, với API thống nhất `fit` rồi `predict`.\n\n```python\nfrom sklearn.datasets import load_diabetes\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import mean_absolute_error\n\nX, y = load_diabetes(return_X_y=True)\nXtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)\nmo_hinh = LinearRegression().fit(Xtr, ytr)\nprint(mean_absolute_error(yte, mo_hinh.predict(Xte)))\n```\n\n### Lỗi hay gặp\n- Nhảy vào mô hình phức tạp trước khi có baseline.\n- Bỏ qua câu hỏi \"dự đoán này dùng để làm gì\"; mô hình chính xác nhưng không ai hành động theo là vô ích.\n\n### Tự kiểm tra\n1. Vì sao cần giữ lại một tập test không đụng đến cho đến cuối?\n2. Baseline dùng để làm gì?",
   "lessons": [
    {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-7-1-ml-intro",
-    "ten": "7.1 — Học máy nhập môn",
-    "nguon": "Data Science · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
-   },
-   {
     "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-8-1",
     "ten": "8.1 — Học máy là gì? Học có giám sát, không giám sát và học tăng cường",
     "nguon": "Introduction to Robotics and Artificial Intelligence · Chương 8",
@@ -2663,14 +2159,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RAI101"
-   },
-   {
-    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-7-1-ml-intro",
-    "ten": "7.1 — Học máy nhập môn",
-    "nguon": "Data Science · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DSI201"
    },
    {
     "href": "/courses/itb302c-business-intelligence-bi/learn?lessonSlug=itb302c-7-1-advanced-analytics",
@@ -2879,14 +2367,6 @@
     "ma": "DTM301"
    },
    {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-8-1-classification",
-    "ten": "8.1 — Phân loại (decision tree, Naive Bayes)",
-    "nguon": "Data Mining · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
-   },
-   {
     "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-ts-3-3",
     "ten": "3.3 — Quy tắc Bayes: cập nhật niềm tin theo bằng chứng",
     "nguon": "Introduction to Probability · Chương 3",
@@ -2974,28 +2454,12 @@
   "body": "Deep Learning với TensorFlow hoặc PyTorch là bước **tuỳ chọn** với phần lớn Data Analyst. Chỉ cần đến khi bài toán thực sự cần mạng nơ-ron: nhận dạng ảnh, xử lý ngôn ngữ tự nhiên, âm thanh, hoặc dữ liệu cực lớn. Với dữ liệu dạng bảng thông thường, hồi quy và mô hình cây (rừng ngẫu nhiên, gradient boosting) thường đạt kết quả tốt hơn hoặc tương đương, nhanh hơn và dễ giải thích hơn.\n\n### Hai framework chính\n- **TensorFlow** (Google), thường dùng qua API **Keras**: mô tả mô hình bằng các lớp xếp chồng, gọi `compile` rồi `fit`. Mạnh về triển khai sản phẩm.\n- **PyTorch** (Meta): đồ thị tính toán động, viết gần như code Python bình thường nên dễ debug; phổ biến trong nghiên cứu.\n\n### Ý chính\n- Cả hai đều có **tensor** (mảng nhiều chiều chạy được trên GPU) và **tự động tính đạo hàm** để huấn luyện bằng gradient descent.\n- Một vòng huấn luyện gồm: lan truyền tiến, tính hàm mất mát, lan truyền ngược, cập nhật tham số.\n- Cần dữ liệu lớn, thời gian và GPU; nên bắt đầu bằng mô hình có sẵn (transfer learning) hơn là huấn luyện từ đầu.\n- Chọn một framework và học cho chắc; kiến thức chuyển được sang framework còn lại.\n\n```python\nimport tensorflow as tf\n\nmo_hinh = tf.keras.Sequential([\n    tf.keras.layers.Dense(16, activation=\"relu\", input_shape=(10,)),\n    tf.keras.layers.Dense(1, activation=\"sigmoid\"),\n])\nmo_hinh.compile(optimizer=\"adam\", loss=\"binary_crossentropy\", metrics=[\"accuracy\"])\n# mo_hinh.fit(X_train, y_train, epochs=20, validation_split=0.2)\n```\n\n### Lỗi hay gặp\n- Dùng học sâu cho bảng dữ liệu nhỏ mà không so với baseline đơn giản.\n- Không theo dõi đường cong loss train và validation để phát hiện overfitting.",
   "lessons": [
    {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-3-2-tensorflow",
-    "ten": "M3.2 — Tối ưu & TensorFlow/Keras",
-    "nguon": "Machine Learning · Module 3 — Optimizing DNNs & TensorFlow",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-2-1-practical-optim",
     "ten": "2.1 — Thực hành, regularization & tối ưu",
     "nguon": "Deep Learning · Module 2 — Cải thiện DNN",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-3-1-strategy-project",
-    "ten": "M3.1 — ML strategy & đồ án TensorFlow",
-    "nguon": "Deep Learning · Module 3 — Strategy & project",
-    "kieu": "lab",
-    "academy": true,
-    "ma": "DPL303m"
    }
   ]
  },
@@ -3056,13 +2520,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-4-python",
     "ten": "4.4 — Python: GIL, threading vs multiprocessing vs asyncio, đo thật",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-4-da-loi",
     "ten": "3.4 — Đa lõi, affinity, NUMA và giới hạn CPU trong container",
     "nguon": "Operating Systems for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-2-2",
@@ -3136,22 +2600,6 @@
     "ma": "DPL302m"
    },
    {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-2-shallow-deep",
-    "ten": "1.2 — Mạng nông & mạng sâu",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-2-1-neural-networks",
-    "ten": "M2.1 — Mạng nơ-ron fully-connected",
-    "nguon": "Machine Learning · Module 2 — Neural networks",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-2-1-practical-optim",
     "ten": "2.1 — Thực hành, regularization & tối ưu",
     "nguon": "Deep Learning · Module 2 — Cải thiện DNN",
@@ -3179,14 +2627,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL303m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-2-cnn-cases-apps",
-    "ten": "4.2 — Kiến trúc kinh điển & ứng dụng",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
    }
   ]
  },
@@ -3215,28 +2655,12 @@
   "body": "TensorFlow là framework học sâu mã nguồn mở của Google. Nó cung cấp **tensor** (mảng nhiều chiều chạy trên CPU/GPU/TPU), **tự động tính đạo hàm** và bộ công cụ xây dựng, huấn luyện, triển khai mô hình. Hầu hết người dùng làm việc qua **Keras**, API bậc cao tích hợp sẵn.\n\n### Quy trình với Keras\n1. **Chuẩn bị dữ liệu**: chuẩn hoá, chia train/validation, tạo `tf.data.Dataset` khi dữ liệu lớn.\n2. **Xây mô hình**: `Sequential` (xếp lớp tuần tự) hoặc API hàm (`Functional`) cho cấu trúc phức tạp hơn.\n3. **Compile**: chọn optimizer (Adam), hàm loss và metric.\n4. **Fit**: huấn luyện qua nhiều epoch; theo dõi loss trên tập validation.\n5. **Evaluate và Predict**, rồi **lưu** mô hình để triển khai.\n\n### Ý chính\n- Callback hữu ích: `EarlyStopping` (dừng khi validation không cải thiện), `ModelCheckpoint` (lưu bản tốt nhất).\n- TensorBoard giúp xem đường cong loss và gỡ lỗi huấn luyện.\n- TensorFlow Lite/TF Serving hỗ trợ triển khai lên thiết bị di động và máy chủ.\n- Nếu loss train giảm nhưng loss validation tăng: overfitting; thêm dropout, regularization, dữ liệu hoặc giảm độ phức tạp.\n\n```python\nimport tensorflow as tf\nfrom tensorflow import keras\n\nmo_hinh = keras.Sequential([\n    keras.layers.Dense(64, activation=\"relu\", input_shape=(20,)),\n    keras.layers.Dropout(0.3),\n    keras.layers.Dense(1, activation=\"sigmoid\"),\n])\nmo_hinh.compile(optimizer=\"adam\", loss=\"binary_crossentropy\", metrics=[\"accuracy\"])\ndung_som = keras.callbacks.EarlyStopping(patience=5, restore_best_weights=True)\n# mo_hinh.fit(X_tr, y_tr, validation_split=0.2, epochs=100, callbacks=[dung_som])\n```\n\n### Lỗi hay gặp\n- Quên chuẩn hoá đầu vào hoặc chọn hàm loss không khớp với đầu ra (ví dụ softmax kèm loss nhị phân).\n- Đánh giá trên dữ liệu đã dùng để chọn siêu tham số.\n- Không đặt seed khiến kết quả khó tái lập.",
   "lessons": [
    {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-3-2-tensorflow",
-    "ten": "M3.2 — Tối ưu & TensorFlow/Keras",
-    "nguon": "Machine Learning · Module 3 — Optimizing DNNs & TensorFlow",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-2-1-practical-optim",
     "ten": "2.1 — Thực hành, regularization & tối ưu",
     "nguon": "Deep Learning · Module 2 — Cải thiện DNN",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-3-1-strategy-project",
-    "ten": "M3.1 — ML strategy & đồ án TensorFlow",
-    "nguon": "Deep Learning · Module 3 — Strategy & project",
-    "kieu": "lab",
-    "academy": true,
-    "ma": "DPL303m"
    }
   ]
  },
@@ -3246,30 +2670,6 @@
  "Big Data & Deep Learning (nâng cao) › Image Recognition": {
   "body": "Nhận dạng ảnh (image recognition) là dạy máy hiểu nội dung của hình ảnh. Nó gồm nhiều mức độ bài toán, đều thường dựa trên **CNN**.\n\n### Các bài toán chính\n- **Phân loại ảnh** (classification): ảnh này chứa gì (mèo, chó, xe)? Một nhãn cho cả ảnh.\n- **Phát hiện đối tượng** (object detection): tìm từng vật thể và vẽ khung bao quanh kèm nhãn (YOLO, Faster R-CNN).\n- **Phân vùng** (segmentation): gán nhãn cho từng điểm ảnh (vùng nào là đường, người, xe).\n- Mở rộng: nhận diện khuôn mặt, OCR (đọc chữ), phân tích ảnh y tế.\n\n### Ý chính\n- Ảnh là mảng số (cao x rộng x kênh màu); chuẩn hoá giá trị điểm ảnh và đồng nhất kích thước đầu vào.\n- Hiếm khi huấn luyện từ đầu: dùng **transfer learning** với mô hình tiền huấn luyện (ResNet, EfficientNet...) rồi tinh chỉnh trên dữ liệu của bạn.\n- **Data augmentation** (lật, xoay, đổi sáng) làm tăng đa dạng dữ liệu và giảm overfitting.\n- Đánh giá bằng accuracy, ma trận nhầm lẫn, với phát hiện đối tượng dùng IoU và mAP.\n- Chất lượng và đa dạng của dữ liệu gán nhãn quan trọng hơn kiến trúc: dữ liệu lệch (ảnh toàn ban ngày) làm mô hình thất bại ngoài thực tế.\n\n```python\nimport tensorflow as tf\n\nnen = tf.keras.applications.MobileNetV2(include_top=False, weights=\"imagenet\",\n                                        input_shape=(224, 224, 3), pooling=\"avg\")\nnen.trainable = False  # đóng băng, chỉ huấn luyện phần đầu ra mới\nmo_hinh = tf.keras.Sequential([nen, tf.keras.layers.Dense(5, activation=\"softmax\")])\n```\n\n### Lỗi hay gặp\n- Rò rỉ dữ liệu khi các ảnh gần giống nhau cùng nằm ở tập train và test.\n- Bỏ qua thiên lệch trong dữ liệu (nhóm nào ít ảnh thì mô hình kém ở nhóm đó).",
   "lessons": [
-   {
-    "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-1-1-cnn",
-    "ten": "M1.1 — Mạng nơ-ron tích chập (CNN)",
-    "nguon": "Deep Learning · Module 1 — CNN (vision)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL303m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-2-cnn-cases-apps",
-    "ten": "4.2 — Kiến trúc kinh điển & ứng dụng",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
-    "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-1-2-transfer-style",
-    "ten": "M1.2 — Transfer learning & neural style transfer",
-    "nguon": "Deep Learning · Module 1 — CNN (vision)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL303m"
-   },
    {
     "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-9-3",
     "ten": "9.3 — Học sâu cho thị giác: CNN, phát hiện và phân vùng đối tượng",
@@ -3283,14 +2683,6 @@
  "Big Data & Deep Learning (nâng cao) › Xử lý ngôn ngữ tự nhiên (NLP)": {
   "body": "Xử lý ngôn ngữ tự nhiên (NLP) là lĩnh vực dạy máy **đọc, hiểu và sinh ngôn ngữ của con người**. Với Data Analyst, NLP mở ra việc phân tích dữ liệu văn bản: bình luận khách hàng, ticket hỗ trợ, bài đăng mạng xã hội.\n\n### Các tác vụ thường gặp\n- **Phân tích cảm xúc** (sentiment): bình luận tích cực, tiêu cực hay trung lập.\n- **Phân loại văn bản**: gán chủ đề cho ticket, lọc spam.\n- **Nhận dạng thực thể có tên** (NER): tìm tên người, tổ chức, địa điểm, ngày tháng.\n- **Mô hình chủ đề** (topic modeling): khám phá các chủ đề ẩn trong tập văn bản.\n- **Tóm tắt, dịch máy, hỏi đáp**.\n\n### Quy trình cổ điển\n1. **Tiền xử lý**: tách từ (tokenization; tiếng Việt cần tách từ ghép), chuẩn hoá chữ hoa/thường, bỏ từ dừng.\n2. **Biểu diễn thành số**: túi từ (bag of words), **TF-IDF** (làm nổi từ đặc trưng cho từng văn bản), hoặc **embedding** (vector biểu diễn ý nghĩa, các từ gần nghĩa có vector gần nhau).\n3. Đưa vào mô hình (hồi quy logistic, Naive Bayes, hay mạng nơ-ron).\n\n### Ý chính\n- Hiện nay các mô hình **Transformer** (BERT, GPT) tiền huấn luyện đạt kết quả vượt trội; thư viện Hugging Face giúp dùng chúng chỉ vài dòng code.\n- Với tiếng Việt, cần mô hình/bộ tách từ dành riêng (PhoBERT, VnCoreNLP...) hoặc mô hình đa ngôn ngữ.\n- Từ điển cảm xúc đơn giản thua trước phủ định, mỉa mai và tiếng lóng.\n\n```python\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\n\ncmt = [\"giao hàng nhanh, rất hài lòng\", \"hàng lỗi, thất vọng\", \"đóng gói cẩn thận\", \"quá tệ, không nên mua\"]\nnhan = [1, 0, 1, 0]\nmo_hinh = make_pipeline(TfidfVectorizer(), LogisticRegression()).fit(cmt, nhan)\nprint(mo_hinh.predict([\"rất hài lòng\"]))\n```\n\n### Lỗi hay gặp\n- Bỏ từ dừng một cách máy móc làm mất phủ định (\"không\").\n- Dữ liệu gán nhãn ít và thiên lệch nhưng báo cáo độ chính xác như thể đã tổng quát.\n\n### Tự kiểm tra\n1. TF-IDF làm nổi bật loại từ nào?\n2. Vì sao phân tích cảm xúc bằng từ điển hay sai với mỉa mai?",
   "lessons": [
-   {
-    "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-5-1-nlp",
-    "ten": "5.1 — Xử lý ngôn ngữ tự nhiên",
-    "nguon": "AI and Big Data Analytics for Communications · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ABA201c"
-   },
    {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-5-1",
     "ten": "5.1 — Từ văn bản đến con số: token, n-gram, túi từ và TF-IDF",
@@ -3358,22 +2750,6 @@
   "body": "CNN (Convolutional Neural Network) là mạng nơ-ron tích chập, kiến trúc chủ lực của **thị giác máy tính**. Hãy hiểu nó qua câu hỏi: làm sao để máy nhận ra \"con mèo\" dù mèo nằm ở góc trái hay góc phải bức ảnh?\n\n### Ý tưởng cốt lõi\nMạng nối đầy đủ coi ảnh 224x224x3 là một vector 150.528 số, nên có hàng triệu tham số và không biết gì về cấu trúc không gian. CNN khai thác hai tính chất của ảnh: các mẫu có tính **cục bộ** (cạnh, góc là các vùng nhỏ) và mẫu giống nhau có thể xuất hiện **ở mọi vị trí**. Vì vậy dùng các filter nhỏ, **chia sẻ trọng số** khi trượt khắp ảnh.\n\n### Chuỗi xử lý điển hình\n1. Conv + ReLU: tạo bản đồ đặc trưng (lớp đầu: cạnh; lớp sau: hoa văn, bộ phận).\n2. Pooling: thu nhỏ kích thước, giữ lại tín hiệu mạnh nhất.\n3. Lặp nhiều khối như vậy, càng sâu càng trừu tượng.\n4. Flatten + Dense + softmax: ra xác suất cho từng lớp.\n\n### Ý chính\n- Số tham số của một lớp tích chập chỉ phụ thuộc kích thước filter và số kênh, không phụ thuộc kích thước ảnh.\n- **ResNet** thêm kết nối tắt (skip connection) để huấn luyện mạng hàng trăm lớp.\n- Khi ít dữ liệu: transfer learning từ mạng huấn luyện sẵn và data augmentation.\n- Các ứng dụng: phân loại, phát hiện đối tượng, phân vùng, ảnh y tế, đọc biển số.\n\n### Lỗi hay gặp\n- Ảnh đầu vào không cùng kích thước hoặc chưa chuẩn hoá.\n- Đánh giá trên ảnh gần giống ảnh train (rò rỉ), cho điểm đẹp giả tạo.",
   "lessons": [
    {
-    "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-1-1-cnn",
-    "ten": "M1.1 — Mạng nơ-ron tích chập (CNN)",
-    "nguon": "Deep Learning · Module 1 — CNN (vision)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL303m"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-1-cnn-foundations",
-    "ten": "4.1 — Nền tảng CNN",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
     "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-9-3",
     "ten": "9.3 — Học sâu cho thị giác: CNN, phát hiện và phân vùng đối tượng",
     "nguon": "Introduction to Robotics and Artificial Intelligence · Chương 9",
@@ -3421,14 +2797,6 @@
   "body": "Data Analyst (chuyên viên phân tích dữ liệu) biến dữ liệu thô thành **thông tin giúp doanh nghiệp ra quyết định**. Họ là cầu nối giữa câu hỏi kinh doanh (\"vì sao doanh số quý này giảm?\") và con số có thể hành động.\n\n### Công việc điển hình\n- Làm rõ câu hỏi cùng các bên liên quan, xác định chỉ số cần đo.\n- Lấy dữ liệu (SQL, API, tệp), làm sạch và kiểm tra chất lượng.\n- Phân tích: thống kê mô tả, khám phá, so sánh nhóm, kiểm định giả thuyết, đôi khi dự báo đơn giản.\n- Trực quan hoá và trình bày: dashboard, báo cáo, kể chuyện bằng dữ liệu cho người không chuyên.\n\n### Bộ kỹ năng\n- **SQL** (gần như bắt buộc), **Excel**, một ngôn ngữ như **Python** hoặc R.\n- **Thống kê** nền tảng và tư duy phản biện về dữ liệu.\n- **Công cụ BI** (Power BI, Tableau) và nguyên tắc trực quan hoá.\n- **Giao tiếp** và hiểu nghiệp vụ: kỹ năng quyết định phân tích có được dùng hay không.\n\n### Con đường phát triển\nTừ Data Analyst có thể đi lên Senior Analyst, chuyển sang BI/Analytics Engineer, Data Scientist hoặc quản lý phân tích; hoặc chuyên sâu về một lĩnh vực như marketing, tài chính, sản phẩm.",
   "lessons": [
    {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-1-1-what-is-da",
-    "ten": "1.1 — Phân tích dữ liệu là gì?",
-    "nguon": "Data Analysis · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
-   },
-   {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-1-1-overview-process",
     "ten": "1.1 — Tổng quan phân tích dữ liệu & quy trình",
     "nguon": "Data analysis · Chapter 1",
@@ -3441,22 +2809,6 @@
  "Tiếp tục học › Data Analytics là gì": {
   "body": "Data Analytics (phân tích dữ liệu) là quá trình **kiểm tra, làm sạch, biến đổi và mô hình hoá dữ liệu để rút ra thông tin hữu ích phục vụ ra quyết định**. Giá trị không nằm ở bản thân dữ liệu mà ở câu hỏi bạn đặt ra và hành động bạn đưa ra sau khi có câu trả lời.\n\n### Quy trình\n1. **Đặt câu hỏi**: vấn đề kinh doanh nào cần giải? Thành công đo bằng chỉ số gì?\n2. **Thu thập dữ liệu** từ cơ sở dữ liệu, tệp, API, khảo sát.\n3. **Làm sạch và chuẩn bị**: xử lý giá trị thiếu, trùng lặp, sai kiểu, ngoại lai.\n4. **Phân tích và khám phá**: thống kê, so sánh, tìm mẫu hình, kiểm định.\n5. **Trực quan hoá và truyền đạt**: biểu đồ, dashboard, báo cáo kèm khuyến nghị.\n6. **Hành động và theo dõi** kết quả.\n\n### Bốn loại phân tích\n- **Mô tả** (descriptive): chuyện gì đã xảy ra? (doanh số tháng trước)\n- **Chẩn đoán** (diagnostic): vì sao xảy ra? (giảm do khu vực nào, kênh nào)\n- **Dự đoán** (predictive): điều gì có thể xảy ra? (dự báo doanh số)\n- **Đề xuất** (prescriptive): nên làm gì? (tối ưu ngân sách quảng cáo)\n\n### Ý chính\n- Mức độ khó và giá trị tăng dần từ mô tả tới đề xuất, nhưng phần lớn công việc thực tế nằm ở hai loại đầu.\n- Chất lượng dữ liệu quyết định chất lượng kết luận (\"rác vào, rác ra\").\n- Tương quan không phải nhân quả; luôn nghĩ đến thiên lệch trong dữ liệu.\n- Phân tích tốt kết thúc bằng một khuyến nghị rõ ràng, không dừng ở việc liệt kê số.\n\n### Lỗi hay gặp\n- Bắt tay vào làm biểu đồ khi chưa rõ câu hỏi.\n- Báo cáo quá nhiều con số mà không nói \"vậy thì sao\".\n\n### Tự kiểm tra\n1. \"Vì sao doanh số tháng này giảm?\" thuộc loại phân tích nào?\n2. Vì sao bước làm sạch dữ liệu thường tốn nhiều thời gian nhất?",
   "lessons": [
-   {
-    "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-1-1-overview-analytics",
-    "ten": "1.1 — Phân tích mô tả, dự báo & kê đơn",
-    "nguon": "Business Data Analytics · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "BDA201"
-   },
-   {
-    "href": "/courses/dta301-data-analysis/learn?lessonSlug=dta301-1-1-what-is-da",
-    "ten": "1.1 — Phân tích dữ liệu là gì?",
-    "nguon": "Data Analysis · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DTA301"
-   },
    {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-1-1-overview-process",
     "ten": "1.1 — Tổng quan phân tích dữ liệu & quy trình",
@@ -3501,28 +2853,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "ABA201c"
-   },
-   {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-1-1-data",
-    "ten": "1.1 — Khái niệm & biết dữ liệu",
-    "nguon": "Data Mining · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
    }
   ]
  },
  "Tiếp tục học › Giải pháp lưu trữ dữ liệu": {
   "body": "Dữ liệu cần \"nhà\" phù hợp với cách dùng. Hệ thống phục vụ giao dịch hằng ngày khác hẳn hệ thống phục vụ phân tích; chọn sai làm truy vấn chậm hoặc làm sập ứng dụng.\n\n### Các mô hình chính\n- **OLTP** (cơ sở dữ liệu quan hệ giao dịch như PostgreSQL, MySQL): xử lý nhiều thao tác ghi nhỏ, nhanh, nhất quán (đặt hàng, thanh toán). Tối ưu cho đọc/ghi từng dòng; không hợp với truy vấn quét hàng chục triệu dòng.\n- **Data Warehouse** (kho dữ liệu, OLAP): tích hợp dữ liệu từ nhiều nguồn, tổ chức theo lược đồ hình sao (bảng sự kiện và bảng chiều), tối ưu cho truy vấn tổng hợp và báo cáo (BigQuery, Snowflake, Redshift).\n- **Data Lake**: kho lưu **mọi loại dữ liệu thô** (bảng, JSON, ảnh, log) với chi phí thấp, đọc theo lược đồ khi dùng (schema-on-read). Linh hoạt nhưng dễ thành \"đầm lầy\" nếu thiếu quản trị.\n- **Lakehouse**: kết hợp hai bên, kho lưu thô như lake nhưng có giao dịch, quản trị và truy vấn nhanh như warehouse (Delta Lake, Iceberg).\n\n### Ý chính\n- Quy trình quen thuộc: dữ liệu từ OLTP đi qua **ETL/ELT** vào warehouse/lake để phân tích, tránh truy vấn nặng trên hệ thống đang vận hành.\n- Analyst thường làm việc trên warehouse hoặc lakehouse bằng SQL.\n- Chọn theo nhu cầu: cấu trúc ổn định và báo cáo thường xuyên nghiêng về warehouse; dữ liệu đa dạng và chưa rõ cách dùng nghiêng về lake.",
   "lessons": [
-   {
-    "href": "/courses/itb302c-business-intelligence-bi/learn?lessonSlug=itb302c-2-1-data-warehouse",
-    "ten": "2.1 — Kho dữ liệu",
-    "nguon": "Business Intelligence (BI) · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ITB302c"
-   },
    {
     "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-2-1-warehouse-star-schema",
     "ten": "2.1 — Kho dữ liệu & mô hình star schema",

@@ -11,7 +11,7 @@ import type { Block, Lesson } from '@/components/sach-hoc/types';
 
 type Ex = { en: string; vi: string; ro?: string };
 const E = (en: string, ro: string, vi: string): Ex => ({ en, ro, vi });
-const SH = ['Slide (đúng thứ tự cô chiếu)', 'Giải thích bằng chữ'];
+const SH = ['Slide (đúng thứ tự trên lớp)', 'Giải thích bằng chữ'];
 const slides = (caption: string, rows: string[][]): Block => ({ t: 'table', caption, head: SH, rows });
 const ask = (items: string[]): Block => ({ t: 'note', title: '🎤 Cô hay hỏi gì khi gọi phát biểu', items });
 
@@ -37,7 +37,7 @@ const SLOT_01: Lesson = {
     },
     {
       t: 'note',
-      title: 'Cách tính điểm môn JPD123 (slide cô chiếu đầu buổi)',
+      title: 'Cách tính điểm môn JPD123',
       items: [
         '**15%** — đi học đầy đủ, tham gia giờ trên lớp (theo lịch).',
         '**40%** — hai bài kiểm tra nhỏ: **Test 1 = Bài 4 + Bài 5 (20%)**, **Test 2 = Bài 6 + Bài 7 (20%)**.',
@@ -46,7 +46,7 @@ const SLOT_01: Lesson = {
       ],
     },
     { t: 'h', text: 'Từng slide của buổi 1 — kèm giải thích' },
-    slides('Slide 1 → slide cuối (đúng thứ tự cô chiếu)', [
+    slides('Slide 1 → slide cuối (đúng thứ tự trên lớp)', [
       ['**第4課 {私|わたし}の{国|くに}・{町|まち}** / 行動目標 (mục tiêu hành động)', 'Mục tiêu cả bài: **giới thiệu đơn giản quê mình** cho bạn bè, người xung quanh. Ghi nhớ đây là đề bài nói cuối bài (bài nói liền "Thành phố của tôi"). Các điểm ngữ pháp sau chỉ là gạch xây cho bài nói này.'],
       ['**{話|はな}してみよう / {聞|き}いてみよう** (tranh mở bài)', 'Khởi động: nhìn tranh, đoán người trong tranh đang nói về nơi nào. Chưa cần chính xác — mục đích là gợi từ **{国|くに}・{町|まち}・{駅|えき}**.'],
       ['**ST1 どこ** — できること', 'Ở slot 1 cô học "nhóm tình huống 1": nói được **vị trí quê** và **thời gian đến Nhật/đến trường**, và biết hỏi người kia như thế.'],
@@ -122,7 +122,7 @@ const SLOT_01: Lesson = {
     },
     {
       t: 'note',
-      title: 'Bốn câu PRACTICE của cô — đáp án',
+      title: 'Bốn câu PRACTICE của môn — đáp án',
       items: [
         '"Từ nhà tôi đến nhà ga đi bộ mười phút." → **うちから {駅|えき}まで あるいて 10ぷんです。** (*Uchi kara eki made aruite juppun desu.*)',
         '"Từ thành phố tôi đến Tokyo đi bằng shinkansen khoảng 1 tiếng rưỡi." → **{私|わたし}の まちから {東京|とうきょう}まで しんかんせんで １{時間|じかん}はんくらいです。** (*Watashi no machi kara Tokyo made shinkansen de ichijikan han kurai desu.*)',
@@ -433,7 +433,7 @@ const SLOT_03: Lesson = {
       ['Bài tập が: ① {私|わたし}の くには ちいさいですが、{人|ひと}が おおいです ② うみは ゆうめいじゃありませんが、きれいです ③ おおきいですが、{人|ひと}が すくないです ④ あたらしいですが、きれいじゃありません', 'Hai ý **ngược hướng**: nhỏ ↔ đông, không nổi tiếng ↔ đẹp, to ↔ vắng, mới ↔ không đẹp. Với そして thì cùng chiều, với が thì "một tốt một xấu".'],
       ['**やってみよう 2 (A61, sách tr.75)**', 'Bài nghe trong sách (xem mục Nghe Bài 4 của khoá). Cô cho nghe hai lần rồi hỏi: "ở đâu? có gì? thế nào?".'],
       ['**ST3 {季節|きせつ}・{料理|りょうり}** — できること: nói về khí hậu và món ăn của nước mình', 'Nhóm tình huống 3. Từ hôm nay: thời tiết (**あつい, さむい, あたたかい, すずしい**), mưa/tuyết (**あめ, ゆき**), vị (**あまい, からい, にがい, すっぱい, しおからい**).'],
-      ['Tranh từ: あめ · ゆき · メロン · あたたかい · すずしい · さむい · あつい · てんきが いい／わるい · つめたい · おいしい · まずい · あまい · からい · にがい · すっぱい · しおからい', '*ame* mưa · *yuki* tuyết · *meron* dưa lưới · *atatakai* ấm · *suzushii* mát · *samui* lạnh · *atsui* nóng · *tenki ga ii/warui* thời tiết đẹp/xấu · *tsumetai* lạnh (đồ) · *oishii* ngon · *mazui* dở · *amai* ngọt · *karai* cay · *nigai* đắng · *suppai* chua · *shiokarai* mặn. **まずい** và **しおからい** không nằm trong list từ mới của cô nhưng có trên slide → chỉ cần hiểu khi nghe.'],
+      ['Tranh từ: あめ · ゆき · メロン · あたたかい · すずしい · さむい · あつい · てんきが いい／わるい · つめたい · おいしい · まずい · あまい · からい · にがい · すっぱい · しおからい', '*ame* mưa · *yuki* tuyết · *meron* dưa lưới · *atatakai* ấm · *suzushii* mát · *samui* lạnh · *atsui* nóng · *tenki ga ii/warui* thời tiết đẹp/xấu · *tsumetai* lạnh (đồ) · *oishii* ngon · *mazui* dở · *amai* ngọt · *karai* cay · *nigai* đắng · *suppai* chua · *shiokarai* mặn. **まずい** và **しおからい** không nằm trong list từ mới của môn nhưng có trên slide → chỉ cần hiểu khi nghe.'],
       ['**チャレンジ 1 (CD62)** — A：あついですね。 B：そうですね。 / さむいですね / あたたかいですね / ＿＿ですね', '**ね** cuối câu = "nhỉ", dùng khi **cả hai cùng thấy như nhau** và muốn người nghe đồng tình. Đáp: **そうですね** (đúng nhỉ). Slide có hai ô trống để bạn tự điền từ khác.'],
       ['**チャレンジ 2 (CD63)** — A：ペキンは ８がつ、あついですか。 B：はい、あついです。', 'Công thức: **[Nơi] は [thời gian]、A です。** Nói nơi nào đó vào khoảng thời gian nào thì thời tiết ra sao. Cô nhấn dấu **「、」** ngắt sau thời gian.'],
       ['Ví dụ: タイは いちねんじゅう、あついです · １がつ、あめが すくないです · ９がつ、あめが おおいです · ほっかいどうは １がつから３がつまで、ゆきが おおいです · ロンドンは いちねんじゅう、てんきが よくないです · しがつ、あたたかいです · はちがつ、あついです · じゅういちがつ、すずしいです', 'Khoảng thời gian: **いちねんじゅう** (suốt năm), **～がつ** (tháng ~), **～から～まで** (từ ~ đến ~). Cách đọc tháng: 4=しがつ, 7=しちがつ, 9=くがつ (bẫy quen thuộc ở Bài 3).'],
@@ -772,7 +772,7 @@ const SLOT_05: Lesson = {
     slides('Slide 1 → slide cuối', [
       ['**{休|やす}みの{日|ひ}** — 行動目標: {休|やす}みの{日|ひ}の{出来事|できごと}や{予定|よてい}について{友達|ともだち}や{周|まわ}りの{人|ひと}と{簡単|かんたん}に{話|はな}すことができる', 'Mục tiêu Bài 5: **kể việc đã làm / sắp làm vào ngày nghỉ** bằng câu đơn giản. Ba nhóm: ST1 đã làm gì, ST2 cảm tưởng thế nào, ST3 kỳ nghỉ tới muốn làm gì.'],
       ['**ST1 しゅうまつ** — できること: ngày nghỉ làm gì thì nói được và hỏi được', 'Từ hôm nay phải nói được **câu quá khứ**: "Chủ nhật tôi đã đi công viên."'],
-      ['Tranh từ: **しゅうまつ・いえ・へや・デパート・びじゅつかん・ゲーム・かぞく・こいびと・ともだち・ルームメイト・にあいます・つくります・かいものします・しょくじします** + "Giặt (quần áo)" · "Quét dọn, dọn dẹp"', '*shuumatsu* cuối tuần · *ie* nhà · *heya* phòng · *depaato* trung tâm thương mại · *bijutsukan* bảo tàng mỹ thuật · *geemu* trò chơi · *kazoku* gia đình · *koibito* người yêu · *tomodachi* bạn · *ruumumeito* bạn cùng phòng · *aimasu* gặp · *tsukurimasu* làm/nấu · *kaimono-shimasu* mua sắm · *shokuji-shimasu* dùng bữa. Hai chú thích tiếng Việt của cô ứng với **せんたく** (giặt) và **そうじ** (dọn dẹp).'],
+      ['Tranh từ: **しゅうまつ・いえ・へや・デパート・びじゅつかん・ゲーム・かぞく・こいびと・ともだち・ルームメイト・にあいます・つくります・かいものします・しょくじします** + "Giặt (quần áo)" · "Quét dọn, dọn dẹp"', '*shuumatsu* cuối tuần · *ie* nhà · *heya* phòng · *depaato* trung tâm thương mại · *bijutsukan* bảo tàng mỹ thuật · *geemu* trò chơi · *kazoku* gia đình · *koibito* người yêu · *tomodachi* bạn · *ruumumeito* bạn cùng phòng · *aimasu* gặp · *tsukurimasu* làm/nấu · *kaimono-shimasu* mua sắm · *shokuji-shimasu* dùng bữa. Hai chú thích tiếng Việt trên slide ứng với **せんたく** (giặt) và **そうじ** (dọn dẹp).'],
       ['**チャレンジ 1 (A69)** — A：{日曜日|にちようび}、{何|なに}を しましたか。 B：こうえんへ いきました。こうえんで バーベキューを しました。', '*Nichiyoubi, nani o shimashita ka. — Kouen e ikimashita. Kouen de baabekyuu o shimashita.* Hai câu trả lời: (1) **đi đâu** (へ + いきました), (2) **làm gì ở đó** (で + を + しました). Quen dùng cả hai.'],
       ['Hình: まいにち、なにを しますか／きのう、なにを しましたか · ゲームを します→ゲームを しました · ケーキを つくります→ケーキを つくりました', 'Cô so sánh **thì hiện tại – quá khứ** trên cùng một tranh: **ます → ました**.'],
       ['**V ます → V ました**: たべます→たべました · のみます→のみました · いきます→いきました · かえります→かえりました · かいものします→かいものしました · しょくじします→しょくじしました · あいます→あいました', 'Công thức cực đơn giản: **bỏ ます, thêm ました**. Không phân nhóm động từ! Đây là lý do thể ます dễ hơn thể từ điển.'],
@@ -943,7 +943,7 @@ const SLOT_06: Lesson = {
       ['**やってみよう (A73)**', 'Bài nghe trong sách: nghe người khác kể ngày nghỉ, ghi lại đã làm gì, ở đâu, với ai.'],
       ['**ST2 {休|やす}みの あとで** — できること: nói cảm nhận về ngày nghỉ và hỏi người khác', 'Từ hôm nay thêm **cảm tưởng** vào câu kể: "Chủ nhật tôi đã đi leo núi. **Rất vui**."'],
       ['Tranh từ: かぜ · てんき · ふく · のぼります · はいります (+ ảnh ghế sofa, rạp...)', '*kaze* cảm cúm · *tenki* thời tiết · *fuku* quần áo · *noborimasu* leo · *hairimasu* vào/tắm (onsen ni hairimasu).'],
-      ['Tranh từ: いそがしい · おもしろい · つまらない · きもちがいい · たかい · やすい · たのしい · むずかしい · かんたん · ひま', '*isogashii* bận · *omoshiroi* thú vị · *tsumaranai* chán · *kimochi ga ii* sảng khoái · *takai* cao/đắt · *yasui* rẻ · *tanoshii* vui · *muzukashii* khó · *kantan* dễ · *hima* rảnh. **つまらない** không có trong list từ mới của cô nhưng có trên slide (đối nghĩa おもしろい).'],
+      ['Tranh từ: いそがしい · おもしろい · つまらない · きもちがいい · たかい · やすい · たのしい · むずかしい · かんたん · ひま', '*isogashii* bận · *omoshiroi* thú vị · *tsumaranai* chán · *kimochi ga ii* sảng khoái · *takai* cao/đắt · *yasui* rẻ · *tanoshii* vui · *muzukashii* khó · *kantan* dễ · *hima* rảnh. **つまらない** không có trong list từ mới của môn nhưng có trên slide (đối nghĩa おもしろい).'],
       ['**チャレンジ 1-1 (A74)** — A：たのしかったですか。 B：はい、とても たのしかったです。', '**たのしかったです** = quá khứ của たのしいです. Hỏi "đã … thế nào?" bằng tính từ **dạng quá khứ**.'],
       ['Hình: えいがを みました。おもしろかったです · そのえいがは おもしろいです', 'So sánh hiện tại/quá khứ: おもしろ**い**です → おもしろ**かった**です.'],
       ['**Aい です → Aかったです**: いそがしい→いそがしかった · おもしろい→おもしろかった · たかい→たかかった · やすい→やすかった · たのしい→たのしかった · むずかしい→むずかしかった · きもちがいい→きもちが**よかった**', 'Quy tắc: **bỏ い, thêm かった**. Ngoại lệ: いい → **よかった** (きもちがいい → きもちが**よかった**).'],
@@ -1742,8 +1742,8 @@ const SLOT_10: Lesson = {
 const BT_B45: Lesson = {
   id: 'bt-b45-tu-vung-ngu-phap-dap-an',
   kind: 'homework',
-  title: 'BT từ vựng & ngữ pháp Bài 4–5 — đáp án + giải thích (4 đề của cô)',
-  goal: 'Làm lại đúng 4 đề bài tập cô giao (BT từ vựng 04, 05; BT ngữ pháp 04, 05) và tự đối chiếu đáp án có giải thích.',
+  title: 'BT từ vựng & ngữ pháp Bài 4–5 — đáp án + giải thích (4 đề của môn)',
+  goal: 'Làm lại đúng 4 đề bài tập trên lớp (BT từ vựng 04, 05; BT ngữ pháp 04, 05) và tự đối chiếu đáp án có giải thích.',
   minutes: 90,
   blocks: [
     {
@@ -1880,7 +1880,7 @@ const BT_B45: Lesson = {
     },
     {
       t: 'note',
-      title: 'Từ mới chỉ cần nhận mặt (có trên tranh, KHÔNG trong list từ của cô)',
+      title: 'Từ mới chỉ cần nhận mặt (có trên tranh, KHÔNG trong list từ của môn)',
       items: [
         '{太陽|たいよう} *taiyou* mặt trời · {雲|くも} *kumo* mây · {森|もり} *mori* rừng · {花|はな} *hana* hoa · {木|き} *ki* cây · {橋|はし} *hashi* cầu · {湖|みずうみ} *mizuumi* hồ · {船|ふね} *fune* thuyền · ホテル *hoteru* khách sạn.',
         'Đề cuối trang hỏi: 「あなたの町には何がありますか。」 (Ở thành phố bạn có gì?) → trả lời mẫu: **{私|わたし}の{町|まち}に{海|うみ}と{山|やま}が あります。**',
@@ -2427,7 +2427,7 @@ const ON_GIUA_KY: Lesson = {
   id: 'on-giua-ky-b4-5-dap-an',
   kind: 'review',
   title: 'Ôn giữa kỳ B4–5 — đề cô (trắc nghiệm · viết · Kanji Mid) + đáp án + giải thích',
-  goal: 'Làm lại đúng đề ôn giữa kỳ Bài 4–5 của cô (I trắc nghiệm kanji, II ngữ pháp, III viết, đọc Kanji Mid) và tự chấm với giải thích.',
+  goal: 'Làm lại đúng đề ôn giữa kỳ Bài 4–5 của môn (I trắc nghiệm kanji, II ngữ pháp, III viết, đọc Kanji Mid) và tự chấm với giải thích.',
   minutes: 75,
   blocks: [
     {
@@ -2608,7 +2608,7 @@ const ON_GIUA_KY: Lesson = {
     {
       t: 'passage',
       title: 'Ba siêu thị gần nhà tôi (bản viết lại, ý giữ nguyên)',
-      intro: 'Đề giữa kỳ của cô kèm một đoạn đọc lấy từ Bài 12 (có より／いちばん) — vượt phạm vi Bài 4–5 nên từ mới có chú thích: みせ cửa hàng · とおい xa · ちかい gần · より hơn · いちばん nhất. Đọc rồi chọn ○ (đúng) / × (sai).',
+      intro: 'Đề giữa kỳ của môn kèm một đoạn đọc lấy từ Bài 12 (có より／いちばん) — vượt phạm vi Bài 4–5 nên từ mới có chú thích: みせ cửa hàng · とおい xa · ちかい gần · より hơn · いちばん nhất. Đọc rồi chọn ○ (đúng) / × (sai).',
       paras: [
         { label: 'A', text: '{私|わたし}の うちの ちかくに スーパーが ３つ あります。「まいにちや」と「ABCストア」と「ジャパン」です。' },
         { label: 'B', text: '「まいにちや」は いちばん ちいさい みせですが、ちかいです。うちから あるいて ５ふんです。あたらしい さかなが おおいです。やさいや くだものも おおいです。がいこくの ものは ぜんぜん ありません。' },

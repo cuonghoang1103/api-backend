@@ -15,7 +15,7 @@ export const LUYEN_THEM_B6: Lesson[] = [
     "id": "lt-b6-tu-vung",
     "kind": "homework",
     "title": "Luyện thêm Bài 6 · Từ vựng — nhận mặt → điền câu → dịch (3 mức, ~179 câu)",
-    "goal": "Nhớ chắc 55/55 từ của cô cho Bài 6: nhìn từ biết nghĩa, nghe nghĩa nhớ ra từ, điền đúng từ vào câu và tự dịch câu Việt → Nhật có dùng từ đó.",
+    "goal": "Nhớ chắc 55/55 từ của môn cho Bài 6: nhìn từ biết nghĩa, nghe nghĩa nhớ ra từ, điền đúng từ vào câu và tự dịch câu Việt → Nhật có dùng từ đó.",
     "minutes": 60,
     "blocks": [
       {
@@ -3455,7 +3455,7 @@ export const LUYEN_THEM_B6: Lesson[] = [
         "t": "readkanji",
         "id": "lt-b6-kj-tu-vung",
         "title": "Đọc chữ Hán trong từ vựng Bài 6 (20 từ)",
-        "note": "Từ vựng của cô, không furigana. Sai chữ nào thì mở lại bài chữ Hán Bài 6.",
+        "note": "Từ vựng của môn, không furigana. Sai chữ nào thì mở lại bài chữ Hán Bài 6.",
         "items": [
           {
             "text": "{今週|こんしゅう}",
@@ -10343,7 +10343,7 @@ export const LUYEN_THEM_B6: Lesson[] = [
   {
     "id": "lt-b6-de-tong-hop",
     "kind": "review",
-    "title": "Luyện thêm Bài 6 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra của cô (59 câu · 45 phút)",
+    "title": "Luyện thêm Bài 6 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra trên lớp (59 câu · 45 phút)",
     "goal": "Làm thử một đề đủ các phần: từ vựng, chữ Hán (chữ nhiễu), ngữ pháp, chia từ, đọc hiểu, dịch — bấm giờ 45 phút, tự chấm theo thang điểm và biết mình yếu phần nào.",
     "minutes": 45,
     "blocks": [
@@ -11264,7 +11264,7 @@ export const LUYEN_THEM_B7: Lesson[] = [
     "id": "lt-b7-tu-vung",
     "kind": "homework",
     "title": "Luyện thêm Bài 7 · Từ vựng — nhận mặt → điền câu → dịch (3 mức, ~212 câu)",
-    "goal": "Nhớ chắc 71/71 từ của cô cho Bài 7 (vị trí, phố, bếp & bàn ăn, động từ chuẩn bị tiệc): nhìn từ biết nghĩa, nhớ từ từ nghĩa, điền đúng vào câu, dịch Việt → Nhật.",
+    "goal": "Nhớ chắc 71/71 từ của môn cho Bài 7 (vị trí, phố, bếp & bàn ăn, động từ chuẩn bị tiệc): nhìn từ biết nghĩa, nhớ từ từ nghĩa, điền đúng vào câu, dịch Việt → Nhật.",
     "minutes": 75,
     "blocks": [
       {
@@ -15049,7 +15049,7 @@ export const LUYEN_THEM_B7: Lesson[] = [
         "t": "readkanji",
         "id": "lt-b7-kj-tu-vung",
         "title": "Đọc chữ Hán trong từ vựng Bài 7 (32 từ)",
-        "note": "Từ vựng của cô, không furigana. Chữ nào chưa nhớ thì mở lại bài chữ Hán Bài 7.",
+        "note": "Từ vựng của môn, không furigana. Chữ nào chưa nhớ thì mở lại bài chữ Hán Bài 7.",
         "items": [
           {
             "text": "{上|うえ}",
@@ -18903,7 +18903,7 @@ export const LUYEN_THEM_B7: Lesson[] = [
         "t": "note",
         "title": "Cách tự kiểm tra 5 phút mỗi ngày",
         "items": [
-          "Lấy 10 động từ bất kỳ trong danh sách của cô, nhìn ます-form và nói to thể て. Sai thì đánh dấu, sáng mai làm lại đúng những từ đó.",
+          "Lấy 10 động từ bất kỳ trong danh sách của môn, nhìn ます-form và nói to thể て. Sai thì đánh dấu, sáng mai làm lại đúng những từ đó.",
           "Ghi âm giọng bạn đọc: nghe lại xem có nhầm って/んで/いて không."
         ]
       }
@@ -20645,7 +20645,7 @@ export const LUYEN_THEM_B7: Lesson[] = [
               "{食|た}べました"
             ],
             "correct": 2,
-            "why": "まだ V て いません = vẫn chưa V (mở rộng trong slide 18 của cô). → **A：もうご{飯|はん}を{食|た}べましたか。B：いいえ、まだ{食|た}べていません。** 〔A:mou gohan o tabemashita ka. B:iie, mada tabete imasen.〕 — A: Bạn ăn cơm chưa? B: Chưa, tôi chưa ăn."
+            "why": "まだ V て いません = vẫn chưa V (mở rộng trong slide 18 của môn). → **A：もうご{飯|はん}を{食|た}べましたか。B：いいえ、まだ{食|た}べていません。** 〔A:mou gohan o tabemashita ka. B:iie, mada tabete imasen.〕 — A: Bạn ăn cơm chưa? B: Chưa, tôi chưa ăn."
           },
           {
             "q": "A：ご{飯|はん}はまだありますか。B：はい、＿＿たくさんあります。　〔A:gohan wa mada arimasu ka. B:hai, __ takusan arimasu.〕　— A: Còn cơm không? B: Còn, còn nhiều.",
@@ -25393,7 +25393,7 @@ export const LUYEN_THEM_B7: Lesson[] = [
   {
     "id": "lt-b7-de-tong-hop",
     "kind": "review",
-    "title": "Luyện thêm Bài 7 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra của cô (65 câu · 50 phút)",
+    "title": "Luyện thêm Bài 7 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra trên lớp (65 câu · 50 phút)",
     "goal": "Làm thử một đề đủ các phần: từ vựng, chữ Hán (chữ nhiễu), ngữ pháp, chia thể て, đọc hiểu, dịch — bấm giờ 50 phút, tự chấm theo thang điểm và biết mình yếu phần nào.",
     "minutes": 50,
     "blocks": [

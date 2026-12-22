@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 11 · Lesson 11.1 · Azure certifications</span>
 <h2>Three Azure certifications: which to take, when — and which to admire from a distance</h2>
 <p class="lead">You are about to apply for a DevOps internship and everyone says "take AZ-900, AZ-104, AZ-400". This lesson answers plainly: what each exam checks, how to open the Microsoft page to learn TODAY's syllabus (syllabi change, and an exam code can have a retirement date), and, for your goal, what to take, when, or whether to wait.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-11-1-chung-chi/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-11-1-chung-chi/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>"Is it worth it?" — ask the right question first</h3>
 <p>Everyday picture: a certificate is like <strong>the paper showing you passed the driving theory test</strong>. It tells others you studied the rules. But when someone hires you to haul cargo, they still ask "have you driven a mountain pass?". Internship interviews work the same way: the paper may help you <em>get past the CV read</em> at some places, while the interviewer checks with "did you build it yourself, and what broke?". I have no figures on how much Vietnamese employers value certificates, so I will not invent any; check it yourself by reading 5–10 real job posts (the method is in <a href="/courses/interview-prep/learn?lessonSlug=pv-0-2-ban-do-ky-nang">lesson 0.2 of the Interview Prep course</a>).</p>
@@ -42,10 +43,10 @@ export default {
 <tbody>
 <tr><td>AZ-900</td><td>Chapter 1 (hierarchy, cost, governance), plus the introduction to each service in chapters 2–7. Since you took AWS, the generic ideas (regions, pay-as-you-go) are already yours.</td><td>The "purely Microsoft" concepts such as service level agreements (SLA), compliance and support plans: this course touches them only partly. This exam mostly checks that you understand the concepts and does not ask for real hands-on work in the portal; check the question formats on the exam page instead of guessing.</td></tr>
 <tr><td>AZ-104</td><td>Chapter 2 (identity, RBAC), 3 (networking), 4 (VMs, App Service), 6 (storage), 7 (monitoring, backup).</td><td>This course takes the angle of someone deploying an application (the <code>az</code> command line, Bicep). Wide-scope administration (many subscriptions, deep VM topics…) is not the focus. AZ-104 does touch PowerShell and other tools (such as the CLI and ARM/Bicep templates at an administrator level). This course teaches <code>az</code> and Bicep, not PowerShell, so that is the part you study on your own from the study guide.</td></tr>
-<tr><td>AZ-204</td><td>Azure Developer Associate — the certification I find closest to a Node.js student. This course covers the app-deployment side in chapter 4 (App Service), 6 (storage) and 2 (identity, Managed Identity). I did not read this page while writing, so I state no syllabus, "as of" date or current status.</td><td>Coding directly against Azure SDKs and services is outside this course. Read the study guide for specifics.</td></tr>
+<tr><td>AZ-204</td><td>Azure Developer Associate — <strong>retired on 31 July 2026</strong> (<a href="https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams" target="_blank" rel="noopener">Microsoft's retirement page</a>, read 22 Dec 2026): you can no longer sit or renew it. Old guides still recommend it to Node.js students; ignore them. Microsoft's newer developer certification is Azure AI Cloud Developer Associate (exam AI-200). Chapters 2, 4 and 6 of this course are still useful for the work itself.</td><td>AI-200 leans towards AI, which this course does not teach. Read its study guide before deciding.</td></tr>
 <tr><td>AZ-400</td><td>Chapters 8 (Boards, Repos), 9 (Pipelines), 10 (Bicep/Terraform) are the DevOps foundation on Azure.</td><td>The exam code is retiring: do not plan around it. Study those chapters for the skill, not for the code.</td></tr>
 </tbody></table>
-<div class="callout warn"><p><strong>Level relationships — prerequisites (not checked by me):</strong> an Expert certification such as AZ-400, and the certification that replaces it, usually requires an Associate certification first (AZ-104 or AZ-204). I have not read this condition on the page, so I do not assert it: open the certification page, find the prerequisites section and write it in your notes. If your project is a Node app, consider AZ-204 rather than only AZ-104.</p></div>
+<div class="callout warn"><p><strong>Level relationships — prerequisites (not checked by me):</strong> an Expert certification such as AZ-400, and the certification that replaces it, usually requires an Associate certification first (such as AZ-104). I have not read this condition on the page, so I do not assert it: open the certification page, find the prerequisites section and write it in your notes. AZ-204, the old choice for Node developers, is retired; do not plan on it.</p></div>
 <p>One important point about the nature of these exams: <strong>they test a role, not a tool</strong>. AZ-104 is written for an "Azure administrator", so it asks about administration that a DevOps intern rarely touches in week one; a DevOps intern on a client project usually needs to read a pipeline and ask for access in the right place. The two lists overlap a lot, but they are not the same.</p>
 
 <h3>Where you stand: the course coverage table and your progress</h3>
@@ -107,7 +108,8 @@ AZ-400 | 2026-12-08   | —                               | CÓ: nghỉ 2027-02-
 // Dùng: node 03-lich.mjs &lt;hôm nay YYYY-MM-DD&gt; &lt;giờ học mỗi tuần&gt;
 import fs from 'node:fs';
 import path from 'node:path';
-const here = path.dirname(new URL(import.meta.url).pathname);
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'gia-dinh.json'), 'utf8'));
 const homNay = process.argv[2] ?? '2026-12-10';
 const gioTuan = Number(process.argv[3] ?? 6);
@@ -197,7 +199,7 @@ az group delete --name rg-ontap-chungchi --yes --no-wait</code></pre>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Run the coverage table, read the AZ-900 study guide</div><div class="lz-nsub">If few areas are missing, take AZ-900 as a milestone. If you see no value, skip it without guilt.</div></div></div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Apply and interview with the repo + stories</div><div class="lz-nsub">Three stories: one cuongthai.com incident, one lab cost cut, one pipeline rollback.</div></div></div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">OJT: see what the project uses</div><div class="lz-nsub">Ask your mentor: does the client use Azure DevOps, GitHub or Jenkins? Is exam support offered?</div></div></div>
-<div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Azure project ⇒ AZ-104, or AZ-204 if it is a Node app; for a DevOps certification follow the replacement</div><div class="lz-nsub">Only then choose an exam code, after re-reading the current syllabus. Read the certification page for prerequisites: an Expert usually requires an Associate first (not checked by me — verify on the page).</div></div></div>
+<div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Azure project ⇒ AZ-104 (AZ-204 is retired; look at AI-200 only if the project does AI); for a DevOps certification follow the replacement</div><div class="lz-nsub">Only then choose an exam code, after re-reading the current syllabus. Read the certification page for prerequisites: an Expert usually requires an Associate first (not checked by me — verify on the page).</div></div></div>
 </div>
 <p>The public roadmap for the DevOps career is at <a href="/roadmap/devops">the DevOps roadmap</a>; this course is its Azure branch. For group work (the SWP391 project, say) there is a trick: the whole group shares one coverage table, each person takes one area, and presents it to the group for 10 minutes after studying. Teaching others is the cheapest knowledge check.</p>
 
@@ -276,6 +278,7 @@ az group delete --name rg-ontap-chungchi --yes --no-wait</code></pre>
 <span class="eyebrow">Chương 11 · Bài 11.1 · Chứng chỉ Azure</span>
 <h2>Ba chứng chỉ Azure: thi cái nào, khi nào — và cái nào chỉ nên nhìn từ xa</h2>
 <p class="lead">Bạn sắp nộp đơn Intern DevOps và ai cũng bảo "thi AZ-900, AZ-104, AZ-400 đi". Bài này trả lời thẳng: mỗi kỳ thi kiểm điều gì, cách mở trang Microsoft để biết đề cương HÔM NAY (đề cương đổi, một mã thi còn có ngày nghỉ), và với mục tiêu của bạn thì nên thi gì, khi nào, hay chưa nên thi.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-11-1-chung-chi/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-11-1-chung-chi/</code> rồi gõ.</p></div>
 
 <h3>"Có đáng không?" — hỏi đúng câu trước đã</h3>
 <p>Liên tưởng đời thường: chứng chỉ giống <strong>giấy chứng nhận đã qua bài thi lý thuyết lái xe</strong>. Nó cho người khác biết bạn đã học luật. Nhưng khi thuê bạn chở hàng, người ta vẫn hỏi "bạn từng lái đường đèo chưa?". Phỏng vấn thực tập cũng vậy: tờ giấy giúp bạn <em>lọt vòng đọc hồ sơ</em> ở một số nơi, còn phỏng vấn viên kiểm bằng câu hỏi "bạn đã tự làm chưa, làm hỏng chỗ nào?". Mình không có số liệu nào về tỉ lệ nhà tuyển dụng ở Việt Nam coi trọng chứng chỉ, nên sẽ không bịa; bạn tự kiểm bằng cách đọc 5–10 tin tuyển dụng thật (cách làm ở bài <a href="/courses/interview-prep/learn?lessonSlug=pv-0-2-ban-do-ky-nang">0.2 của khoá Interview Prep</a>).</p>
@@ -300,10 +303,10 @@ az group delete --name rg-ontap-chungchi --yes --no-wait</code></pre>
 <tbody>
 <tr><td>AZ-900</td><td>Chương 1 (phân cấp, chi phí, quản trị), phần giới thiệu từng dịch vụ ở chương 2–7. Vì đã học AWS, các khái niệm chung (vùng, mô hình trả tiền theo dùng) bạn đã có.</td><td>Những khái niệm "thuần Microsoft" như cam kết dịch vụ (SLA), tuân thủ, các gói hỗ trợ: khoá này chỉ chạm một phần. Kỳ thi này chủ yếu kiểm hiểu khái niệm, không đòi thao tác thật trên cổng quản trị; dạng câu hỏi cụ thể xem trên trang thi, đừng đoán.</td></tr>
 <tr><td>AZ-104</td><td>Chương 2 (danh tính, RBAC), 3 (mạng), 4 (VM, App Service), 6 (lưu trữ), 7 (giám sát, sao lưu).</td><td>Khoá này đi theo góc của người triển khai ứng dụng (dòng lệnh <code>az</code>, Bicep). Mảng quản trị diện rộng (nhiều subscription, VM chuyên sâu…) không phải trọng tâm. AZ-104 có đụng PowerShell và các công cụ khác (như CLI, mẫu ARM/Bicep ở mức quản trị). Khoá này dạy <code>az</code> và Bicep, không dạy PowerShell, nên đó là phần bạn tự học thêm theo study guide.</td></tr>
-<tr><td>AZ-204</td><td>Azure Developer Associate (lập trình viên Azure) — chứng chỉ mình thấy sát nhất với sinh viên Node.js. Khoá này phủ phần triển khai app ở chương 4 (App Service), 6 (lưu trữ), 2 (danh tính, Managed Identity). Mình chưa đọc trang này khi soạn nên không nêu mã đề cương, ngày "as of" hay trạng thái hiện hành.</td><td>Phần lập trình trực tiếp với SDK/dịch vụ của Azure ngoài phạm vi khoá. Đọc study guide để biết cụ thể.</td></tr>
+<tr><td>AZ-204</td><td>Azure Developer Associate (lập trình viên Azure) — <strong>đã nghỉ từ 31/07/2026</strong> (<a href="https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams" target="_blank" rel="noopener">trang mã thi đã nghỉ của Microsoft</a>, đọc 22/12/2026): không thi và không gia hạn được nữa. Tài liệu cũ vẫn khuyên sinh viên Node.js thi mã này; bỏ qua. Chứng chỉ lập trình viên mới hơn của Microsoft là Azure AI Cloud Developer Associate (mã AI-200). Chương 2, 4, 6 của khoá vẫn có ích cho công việc thật.</td><td>AI-200 nghiêng về AI, khoá này không dạy. Đọc study guide của nó trước khi quyết định.</td></tr>
 <tr><td>AZ-400</td><td>Chương 8 (Boards, Repos), 9 (Pipelines), 10 (Bicep/Terraform) là nền DevOps trên Azure.</td><td>Mã thi sắp nghỉ: đừng lên kế hoạch dựa vào nó. Học các chương trên vì tay nghề, không vì mã thi.</td></tr>
 </tbody></table>
-<div class="callout warn"><p><strong>Quan hệ bậc — điều kiện tiên quyết (mình chưa kiểm):</strong> chứng chỉ Expert như AZ-400, và chứng chỉ thay thế của nó, thường đòi bạn đã có một chứng chỉ Associate (AZ-104 hoặc AZ-204). Mình chưa đọc điều kiện này trên trang nên không khẳng định: bạn phải mở trang chứng chỉ, tìm mục điều kiện tiên quyết rồi ghi vào ghi chú. Nếu dự án của bạn là app Node, hãy cân nhắc AZ-204 chứ không chỉ AZ-104.</p></div>
+<div class="callout warn"><p><strong>Quan hệ bậc — điều kiện tiên quyết (mình chưa kiểm):</strong> chứng chỉ Expert như AZ-400, và chứng chỉ thay thế của nó, thường đòi bạn đã có một chứng chỉ Associate (như AZ-104). Mình chưa đọc điều kiện này trên trang nên không khẳng định: bạn phải mở trang chứng chỉ, tìm mục điều kiện tiên quyết rồi ghi vào ghi chú. AZ-204, lựa chọn cũ cho người làm Node, đã nghỉ; đừng lên kế hoạch thi nó.</p></div>
 <p>Một điều quan trọng về bản chất: <strong>đây là thi theo vai trò</strong>, không phải thi theo công cụ. AZ-104 viết cho "quản trị viên Azure" nên hỏi cả chuyện quản trị mà một intern DevOps ít khi chạm tuần đầu; còn một intern DevOps ở dự án khách hàng thường cần đọc pipeline và xin quyền đúng chỗ. Hai danh sách giao nhau nhiều, nhưng không trùng.</p>
 
 <h3>Bạn đang ở đâu: bảng phủ của khoá và tiến độ của bạn</h3>
@@ -365,7 +368,8 @@ AZ-400 | 2026-12-08   | —                               | CÓ: nghỉ 2027-02-
 // Dùng: node 03-lich.mjs &lt;hôm nay YYYY-MM-DD&gt; &lt;giờ học mỗi tuần&gt;
 import fs from 'node:fs';
 import path from 'node:path';
-const here = path.dirname(new URL(import.meta.url).pathname);
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'gia-dinh.json'), 'utf8'));
 const homNay = process.argv[2] ?? '2026-12-10';
 const gioTuan = Number(process.argv[3] ?? 6);
@@ -455,7 +459,7 @@ az group delete --name rg-ontap-chungchi --yes --no-wait</code></pre>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Chạy bảng phủ, đọc study guide AZ-900</div><div class="lz-nsub">Nếu mảng còn thiếu ít, thi AZ-900 như một mốc. Nếu không thấy giá trị, bỏ qua mà không áy náy.</div></div></div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Nộp đơn và phỏng vấn bằng repo + câu chuyện</div><div class="lz-nsub">Ba câu chuyện: một sự cố của cuongthai.com, một lần cắt chi phí lab, một lần quay lui pipeline.</div></div></div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">OJT: nhìn dự án dùng gì</div><div class="lz-nsub">Hỏi mentor: khách dùng Azure DevOps, GitHub hay Jenkins? Có hỗ trợ thi không?</div></div></div>
-<div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Dự án dùng Azure ⇒ AZ-104, hoặc AZ-204 nếu là app Node; chứng chỉ DevOps thì theo bản thay thế</div><div class="lz-nsub">Lúc đó mới chọn mã thi, sau khi đọc lại đề cương hiện hành. Đọc trang chứng chỉ xem có điều kiện tiên quyết không: Expert thường đòi một Associate trước (chưa kiểm, bạn tự kiểm trên trang).</div></div></div>
+<div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Dự án dùng Azure ⇒ AZ-104 (AZ-204 đã nghỉ; chỉ xem AI-200 nếu dự án có làm AI); chứng chỉ DevOps thì theo bản thay thế</div><div class="lz-nsub">Lúc đó mới chọn mã thi, sau khi đọc lại đề cương hiện hành. Đọc trang chứng chỉ xem có điều kiện tiên quyết không: Expert thường đòi một Associate trước (chưa kiểm, bạn tự kiểm trên trang).</div></div></div>
 </div>
 <p>Lộ trình công khai của nghề DevOps trên web nằm ở <a href="/roadmap/devops">roadmap DevOps</a>; khoá này là nhánh Azure của nó. Với bạn học nhóm (đồ án SWP391 chẳng hạn), có một mẹo: cả nhóm chung một bảng phủ, mỗi người nhận một mảng, ôn xong trình bày 10 phút cho nhóm. Dạy lại người khác là cách kiểm kiến thức rẻ nhất.</p>
 
@@ -543,6 +547,7 @@ az group delete --name rg-ontap-chungchi --yes --no-wait</code></pre>
 <span class="eyebrow">Chapter 11 · Lesson 11.2 · Interview questions</span>
 <h2>Six Azure interview questions you will meet — and how to back each answer with evidence</h2>
 <p class="lead">You are about to apply for a DevOps internship at an outsourcing company whose projects use Azure. Interviewers rarely read out definitions; they ask a few questions and then "why?" to see whether you have actually done the work. This lesson collects the six most common ones — resource group, Azure RBAC versus AWS IAM, service principal versus managed identity, zero-downtime deploys on App Service, a pipeline that stores no secrets, and "tell me about a time you cut costs". Each question comes with a short model answer, the follow-up, the usual mistake, and something you run yourself to get evidence.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-11-2-cau-hoi/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-11-2-cau-hoi/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>A mock interview (hypothetical scenario)</h3>
 <p>An engineer from the outsourcing company opens with: "Our client's project runs on Azure and Azure DevOps. Explain a resource group." You say: "It is a group that holds resources." Then silence. She asks: "Why not put everything in one group to keep it simple?" You hesitate. She moves on: "Do you have Azure experience?" You say: "No."</p>
@@ -851,7 +856,7 @@ Giảm       : 127 / 278 = 45.7 % (chỉ đúng với số mẫu trên)
 Lưu ý: App Service plan KHÔNG tiết kiệm bằng cách dừng app (plan tính tiền khi còn tồn tại) -&gt; chỉ xoá hoặc hạ bậc giá.
 Lưu ý: IP Standard/static chưa gắn vẫn bị tính tiền; IP Basic/dynamic chưa gắn thì không -&gt; kiểm SKU trước khi tính vào phần tiết kiệm.
 Không có tag owner (không biết hỏi ai): disk-thu-nghiem-cu, pip-thu-nghiem</div>
-<p>Check it by hand: 40 + 8 + 4 + 30 + 45 = 127; the starting total is 278 units. The 45 is half of 90 because we <em>assumed</em> 12 hours off in 24. Three things to mention to an interviewer: (1) an App Service plan does not save money by stopping the app — the plan bills while it exists, and only deleting or scaling down helps (see lesson 1.4); (2) the <code>publicip</code> rule is simplified: an unattached <strong>Standard (static)</strong> public IP still bills, but an unattached Basic/dynamic one does not, so check the SKU before counting it as savings (the Standard SKU in the sample is a hypothetical example); (3) two resources have no <code>owner</code> tag, the "nobody to ask" kind, so the first job is to tag them, then ask, and only then delete.</p>
+<p>Check it by hand: 40 + 8 + 4 + 30 + 45 = 127; the starting total is 278 units. The 45 is half of 90 because we <em>assumed</em> 12 hours off in 24. Three things to mention to an interviewer: (1) an App Service plan does not save money by stopping the app — the plan bills while it exists, and only deleting or scaling down helps (see lesson 1.4); (2) the <code>publicip</code> rule is simplified: an unattached <strong>Standard (static)</strong> public IP still bills, but an unattached dynamic one does not; the Basic SKU was retired on 30/09/2025, so a new IP is almost always Standard static and does bill (the Standard SKU in the sample is a hypothetical example); (3) two resources have no <code>owner</code> tag, the "nobody to ask" kind, so the first job is to tag them, then ask, and only then delete.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — boasting a percentage without a source.</strong> "I cut 45%" sounds impressive but makes you stumble the moment the interviewer asks "measured how, over what period?". How to avoid it: say "from X to Y per Cost analysis, over period A–B", or say plainly that it is an estimate from a lab. The figure from the calculation above is only valid for this lesson's sample numbers.</p></div>
 
 <h3>Run it step by step 5 — a self-check mirror for your answers</h3>
@@ -1109,6 +1114,7 @@ echo "Đã gửi lệnh xoá $RG. Kiểm lại sau vài phút: az group exists -
 <span class="eyebrow">Chương 11 · Bài 11.2 · Câu hỏi phỏng vấn</span>
 <h2>Sáu câu phỏng vấn Azure hay gặp — và cách có bằng chứng cho từng câu trả lời</h2>
 <p class="lead">Bạn sắp nộp đơn Intern DevOps ở một công ty outsourcing có dự án dùng Azure. Phỏng vấn viên hiếm khi đọc định nghĩa; họ hỏi vài câu rồi hỏi "vì sao" để xem bạn đã tự làm chưa. Bài này gom sáu câu hay gặp nhất — resource group, Azure RBAC so với AWS IAM, service principal so với managed identity, deploy không downtime trên App Service, pipeline không lưu bí mật, và "kể một lần cắt chi phí". Mỗi câu có câu trả lời mẫu ngắn, câu đào sâu, lỗi hay gặp, và một thứ bạn tự chạy để có bằng chứng.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-11-2-cau-hoi/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-11-2-cau-hoi/</code> rồi gõ.</p></div>
 
 <h3>Buổi phỏng vấn thử (tình huống giả định)</h3>
 <p>Một chị kỹ sư của công ty outsourcing mở đầu: "Dự án khách hàng của bọn chị chạy trên Azure và Azure DevOps. Em giải thích resource group đi." Bạn đáp: "Dạ, là nhóm chứa tài nguyên." Rồi im. Chị hỏi tiếp: "Vì sao không bỏ hết vào một nhóm cho gọn?" Bạn ấp úng. Chị chuyển câu: "Em có kinh nghiệm Azure chưa?" Bạn nói: "Dạ chưa."</p>
@@ -1417,7 +1423,7 @@ Giảm       : 127 / 278 = 45.7 % (chỉ đúng với số mẫu trên)
 Lưu ý: App Service plan KHÔNG tiết kiệm bằng cách dừng app (plan tính tiền khi còn tồn tại) -&gt; chỉ xoá hoặc hạ bậc giá.
 Lưu ý: IP Standard/static chưa gắn vẫn bị tính tiền; IP Basic/dynamic chưa gắn thì không -&gt; kiểm SKU trước khi tính vào phần tiết kiệm.
 Không có tag owner (không biết hỏi ai): disk-thu-nghiem-cu, pip-thu-nghiem</div>
-<p>Tự kiểm lại bằng tay: 40 + 8 + 4 + 30 + 45 = 127; tổng ban đầu là 278 đv. Con số 45 là một nửa của 90 vì <em>giả định</em> tắt 12 giờ trong 24. Ba chỗ cần để ý khi kể cho phỏng vấn viên: (1) App Service plan không tiết kiệm bằng cách dừng app — plan tính tiền khi còn tồn tại, chỉ xoá hoặc hạ bậc mới giảm (xem bài 1.4); (2) luật <code>publicip</code> đã đơn giản hoá: IP <strong>Standard (static)</strong> chưa gắn vẫn bị tính tiền, còn IP Basic/dynamic chưa gắn thì không, nên kiểm SKU trước khi tính vào phần tiết kiệm (SKU Standard trong dữ liệu mẫu chỉ là ví dụ giả định); (3) hai tài nguyên không có tag <code>owner</code> là loại "không biết hỏi ai", nên việc đầu tiên là gắn tag, rồi hỏi, rồi mới xoá.</p>
+<p>Tự kiểm lại bằng tay: 40 + 8 + 4 + 30 + 45 = 127; tổng ban đầu là 278 đv. Con số 45 là một nửa của 90 vì <em>giả định</em> tắt 12 giờ trong 24. Ba chỗ cần để ý khi kể cho phỏng vấn viên: (1) App Service plan không tiết kiệm bằng cách dừng app — plan tính tiền khi còn tồn tại, chỉ xoá hoặc hạ bậc mới giảm (xem bài 1.4); (2) luật <code>publicip</code> đã đơn giản hoá: IP <strong>Standard (static)</strong> chưa gắn vẫn bị tính tiền, còn IP dynamic chưa gắn thì không; SKU Basic đã ngừng từ 30/09/2025 nên IP tạo mới gần như luôn là Standard static, tức là có tính tiền (SKU Standard trong dữ liệu mẫu chỉ là ví dụ giả định); (3) hai tài nguyên không có tag <code>owner</code> là loại "không biết hỏi ai", nên việc đầu tiên là gắn tag, rồi hỏi, rồi mới xoá.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — khoe phần trăm giảm mà không nói nguồn đo.</strong> "Em giảm 45%" nghe ấn tượng nhưng làm bạn lúng túng ngay khi phỏng vấn viên hỏi "đo bằng gì, trên khoảng thời gian nào?". Cách tránh: nói "từ X xuống Y theo Cost analysis, khoảng thời gian A–B", hoặc nói thẳng đó là phép tính ước lượng trên lab. Con số từ phép tính trên chỉ đúng với số mẫu của bài.</p></div>
 
 <h3>Chạy thử từng bước 5 — gương soi tự chấm câu trả lời của bạn</h3>
@@ -2037,7 +2043,6 @@ pool:
   vmImage: ubuntu-24.04
 
 variables:
-  serviceConnection: sc-labflow-portfolio
   resourceGroup: rg-labflow-portfolio
 
 stages:
@@ -2058,7 +2063,7 @@ stages:
           - task: AzureCLI@2
             displayName: what-if on the resource group
             inputs:
-              azureSubscription: $(serviceConnection)
+              azureSubscription: sc-labflow-portfolio
               scriptType: bash
               scriptLocation: inlineScript
               inlineScript: |
@@ -2084,7 +2089,7 @@ stages:
                 - task: AzureCLI@2
                   displayName: Create or update the infrastructure
                   inputs:
-                    azureSubscription: $(serviceConnection)
+                    azureSubscription: sc-labflow-portfolio
                     scriptType: bash
                     scriptLocation: inlineScript
                     inlineScript: |
@@ -2096,7 +2101,7 @@ stages:
                         --parameters owner=portfolio env=demo</code></pre>
 <p>Things to notice:</p>
 <ul>
-<li><code>azureSubscription: $(serviceConnection)</code>: signs in to Azure through a service connection. If the connection uses workload identity federation, Azure DevOps requests a short-lived token on each run and there is no password to leak. How to create it is in <a href="/courses/azure-devops/learn?lessonSlug=azd-9-4-service-connection">lesson 9.4</a>.</li>
+<li><code>azureSubscription: sc-labflow-portfolio</code>: signs in to Azure through a service connection. Write the name literally; Microsoft's docs say a service connection cannot be specified by a variable. If the connection uses workload identity federation, Azure DevOps requests a short-lived token on each run and there is no password to leak. How to create it is in <a href="/courses/azure-devops/learn?lessonSlug=azd-9-4-service-connection">lesson 9.4</a>.</li>
 <li><code>deployment: deploy_demo</code> with <code>environment: labflow-portfolio</code>: <em>the place to hang the approval step</em>. The approval is not written in YAML; you set it in Azure DevOps under Environments, in Approvals and checks (details in <a href="/courses/azure-devops/learn?lessonSlug=azd-9-5-environment">lesson 9.5</a>). So the README should say so, and a screenshot of the run waiting for approval is the evidence.</li>
 <li><code>condition: ... 'refs/heads/main'</code>: only the main branch deploys. A PR runs only the first two stages.</li>
 <li><code>pr:</code> this block only takes effect when the repo is on GitHub. With Azure Repos you turn on build validation through a branch policy (lesson 8.2).</li>
@@ -2719,7 +2724,6 @@ pool:
   vmImage: ubuntu-24.04
 
 variables:
-  serviceConnection: sc-labflow-portfolio
   resourceGroup: rg-labflow-portfolio
 
 stages:
@@ -2740,7 +2744,7 @@ stages:
           - task: AzureCLI@2
             displayName: what-if on the resource group
             inputs:
-              azureSubscription: $(serviceConnection)
+              azureSubscription: sc-labflow-portfolio
               scriptType: bash
               scriptLocation: inlineScript
               inlineScript: |
@@ -2766,7 +2770,7 @@ stages:
                 - task: AzureCLI@2
                   displayName: Create or update the infrastructure
                   inputs:
-                    azureSubscription: $(serviceConnection)
+                    azureSubscription: sc-labflow-portfolio
                     scriptType: bash
                     scriptLocation: inlineScript
                     inlineScript: |
@@ -2778,7 +2782,7 @@ stages:
                         --parameters owner=portfolio env=demo</code></pre>
 <p>Điểm cần để ý:</p>
 <ul>
-<li><code>azureSubscription: $(serviceConnection)</code>: đăng nhập Azure bằng một service connection (kết nối dịch vụ). Nếu connection dùng workload identity federation, Azure DevOps xin token ngắn hạn mỗi lượt chạy và không có mật khẩu nào để lộ. Cách tạo nằm ở <a href="/courses/azure-devops/learn?lessonSlug=azd-9-4-service-connection">bài 9.4</a>.</li>
+<li><code>azureSubscription: sc-labflow-portfolio</code>: đăng nhập Azure bằng một service connection (kết nối dịch vụ). Ghi thẳng tên; tài liệu Microsoft nói không chỉ định service connection bằng biến được. Nếu connection dùng workload identity federation, Azure DevOps xin token ngắn hạn mỗi lượt chạy và không có mật khẩu nào để lộ. Cách tạo nằm ở <a href="/courses/azure-devops/learn?lessonSlug=azd-9-4-service-connection">bài 9.4</a>.</li>
 <li><code>deployment: deploy_demo</code> với <code>environment: labflow-portfolio</code>: <em>chỗ gắn bước duyệt</em>. Bước duyệt không viết trong YAML; bạn đặt trong Azure DevOps ở mục Environments, phần Approvals and checks (chi tiết ở <a href="/courses/azure-devops/learn?lessonSlug=azd-9-5-environment">bài 9.5</a>). Vì vậy README nên nói rõ điều này, và ảnh chụp bước chờ duyệt là bằng chứng.</li>
 <li><code>condition: ... 'refs/heads/main'</code>: chỉ nhánh main mới deploy. PR chỉ chạy hai stage đầu.</li>
 <li><code>pr:</code> khối này chỉ có tác dụng khi repo nằm trên GitHub. Với Azure Repos, bạn bật kiểm tra build qua chính sách nhánh (bài 8.2).</li>
@@ -3060,7 +3064,7 @@ What is NOT in the repo (secrets) and how the pipeline signs in. Which roles it 
 
 <h3>Minimum route — follow this order, do not read everything first</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Copy the files, install js-yaml</span><span class="lz-d">Create a folder <code>lab11</code> and copy the files from "The lab files". Run <code>npm init -y</code> then <code>npm install js-yaml</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Copy the files, install js-yaml</span><span class="lz-d">Create a folder <code>lab11</code> and copy the files from "The lab files". Run <code>npm init -y</code> then <code>npm install js-yaml@4</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Part A</span><span class="lz-d">Run <code>node check-lab11.mjs ./lab11.mjs</code> and fix the three functions until it is green at 35/35. This is the core of the lab.</span></div>
   <div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Parts B, C and Milestone 11</span><span class="lz-d">Only after Part A is green: build and capture evidence on your account, rehearse aloud, fill in the <code>moc11.yml</code> card.</span></div>
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Clean up</span><span class="lz-d">Run <code>./lab-11.sh xoa</code>. This lab costs very little, but "clean up within the session" is exactly the habit employers want to see.</span></div>
@@ -3110,7 +3114,7 @@ What is NOT in the repo (secrets) and how the pipeline signs in. Which roles it 
 </ol>
 
 <h3>The lab files (copy verbatim into your working folder)</h3>
-<p>Create a folder <code>lab11</code>, run <code>npm init -y</code> and <code>npm install js-yaml</code> inside it (commands on your machine, Node 22 or newer). Open <code>package.json</code> and add <code>"type": "module"</code> so Node can read the <code>.mjs</code> files that use <code>import</code>. The first file holds the thresholds. The values belong to the lesson; you may change them to experiment:</p>
+<p>Create a folder <code>lab11</code>, run <code>npm init -y</code> and <code>npm install js-yaml@4</code> inside it (commands on your machine, Node 22 or newer). You do not need to edit <code>package.json</code>: Node always reads <code>.mjs</code> files as ES modules. The first file holds the thresholds. The values belong to the lesson; you may change them to experiment:</p>
 <pre><code class="language-json">{
   "guidPattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
   "overclaim": ["production", "chuyên gia", "nhiều năm", "khách hàng thật"],
@@ -3179,7 +3183,7 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 
 const mod = await import(new URL(process.argv[2] ?? './lab11.mjs', &#96;file://&#36;{process.cwd()}/&#96;).href);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 let ok = 0, tong = 0;
 const test = (ten, fn) =&gt; {
   tong++;
@@ -3515,7 +3519,7 @@ OWNER=ten-ban ./lab-11.sh dung</code></pre>
 <li>Three files: <code>cv-claims.yml</code> (at least three claims, each with a real evidence file in <code>ho-so/</code>), <code>tra-loi.json</code> (at least three answers in the four steps), <code>ke-hoach.yml</code> (your own plan, with the date you opened the Microsoft page). All three pass your three functions with 0 findings.</li>
 <li>A public GitHub repo (<code>repoUrl</code> shaped like <code>https://github.com/&lt;name&gt;/&lt;repo&gt;</code>) with a tag <code>moc-11</code> on the commit that completes the milestone. The machine checks only the string shape; it does not know whether the repo exists and is public — open the link in a private window to check.</li>
 <li>The card <code>moc11.yml</code>: <code>topic</code>, <code>repoUrl</code>, <code>tag</code>, the three file paths, <code>certDecision</code> (exam code, <code>thi</code> or <code>chua-thi</code> meaning take it or not yet, a reason of at least 20 characters; the decision must match the plan: "take" means a date exists, "not yet" means none), <code>teardown</code> (deleted, date), <code>mockInterview</code> (rehearsed, number of answers at least 3, the weakest answer must be a real answer id, the planned fix at least 20 characters).</li>
-<li>Pass <code>node check-moc11.mjs moc11.yml ./lab11.mjs</code> with the success line <code>✓ thẻ Mốc 11 đạt</code> (the checker prints Vietnamese).</li>
+<li>Pass <code>node check-moc11.mjs moc11.yml ./lab11.mjs YYYY-MM-DD</code>, with today's date as the last argument, with the success line <code>✓ thẻ Mốc 11 đạt</code> (the checker prints Vietnamese). Without the date the script assumes 2026-12-12 and cannot notice that your syllabus check is old.</li>
 <li>A README of 5–8 lines: ONE place the checker does NOT see (hint: it checks strings in files, not meaning; it does not know whether a CV claim is true; it does not hear you speak).</li>
 <li>A short paragraph about cuongthai.com or your topic: when one VPS plus a script is still enough (see the section below, in your own words).</li>
 </ol>
@@ -3568,7 +3572,7 @@ import { readInside } from './doc.mjs';
 const dir = process.argv[2] ?? 'nhap';
 const today = process.argv[3] ?? '2026-12-12';
 const mod = await import(new URL(process.argv[4] ?? './lab11.mjs', &#96;file://&#36;{process.cwd()}/&#96;).href);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 const readFile = readInside(dir);
 
 const claims = yaml.load(readFile('cv-claims.yml'));
@@ -3612,7 +3616,7 @@ const mod = await import(new URL(process.argv[3] ?? './lab11.mjs', &#96;file://&
 const today = process.argv[4] ?? '2026-12-12';
 const c = yaml.load(readFileSync(the, 'utf8')) ?? {};
 const base = path.dirname(the);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 const e = [];
 const need = (ok, msg) =&gt; { if (!ok) e.push(msg); };
 const str = (x, n = 1) =&gt; typeof x === 'string' &amp;&amp; x.trim().length &gt;= n;
@@ -3698,7 +3702,7 @@ mockInterview:
 <h3>🚀 Extra challenge</h3>
 <ul>
 <li>Add a rule <code>EV_STALE_EVIDENCE</code>: an evidence file must have a modification date closer than the day you submit the pack (hint: <code>fs.statSync(...).mtime</code>); write the red test first. Think about which kind of cheating this catches and how it is bypassed (<code>touch</code>).</li>
-<li>Write an <code>azure-pipelines.yml</code> for your own pack repo: on every PR that edits <code>ho-so/</code>, run <code>node check-moc11.mjs moc11.yml ./lab11.mjs</code>. For <code>trigger</code> syntax see lesson 9.2; for "build must be green before merge" see lesson 8.2.</li>
+<li>Write an <code>azure-pipelines.yml</code> for your own pack repo: on every PR that edits <code>ho-so/</code>, run <code>node check-moc11.mjs moc11.yml ./lab11.mjs "$(date +%F)"</code>. For <code>trigger</code> syntax see lesson 9.2; for "build must be green before merge" see lesson 8.2.</li>
 <li>Replace the <code>overclaim</code> list with your own after reading 5–10 real job postings (the method is in Interview Prep 0.2): which words do people over-claim, and which are legitimate once you have actually done the work?</li>
 <li>Make <code>mustContain</code> match a regular expression instead of a plain string (<code>azureSubscription:&#92;s*&#92;S+</code>): say what the new rule catches additionally and whether it adds a false alarm.</li>
 </ul>
@@ -3946,7 +3950,7 @@ exams:
 
 <h3>Lộ trình tối thiểu — làm theo thứ tự này, đừng đọc hết trước</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Chép tệp, cài js-yaml</span><span class="lz-d">Tạo thư mục <code>lab11</code>, chép các tệp ở mục "Các tệp của lab". Chạy <code>npm init -y</code> rồi <code>npm install js-yaml</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Chép tệp, cài js-yaml</span><span class="lz-d">Tạo thư mục <code>lab11</code>, chép các tệp ở mục "Các tệp của lab". Chạy <code>npm init -y</code> rồi <code>npm install js-yaml@4</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 2</span><span class="lz-t">Phần A</span><span class="lz-d">Chạy <code>node check-lab11.mjs ./lab11.mjs</code> và sửa ba hàm cho tới khi xanh 35/35. Đây là lõi của lab.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 3</span><span class="lz-t">Phần B, C và Mốc 11</span><span class="lz-d">Chỉ sau khi Phần A xanh: dựng và chụp bằng chứng trên tài khoản của bạn, nói thử thành tiếng, điền thẻ <code>moc11.yml</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Dọn dẹp</span><span class="lz-d">Chạy <code>./lab-11.sh xoa</code>. Lab này tốn rất ít, nhưng "dọn ngay trong buổi" chính là thói quen nhà tuyển dụng muốn thấy.</span></div>
@@ -3996,7 +4000,7 @@ exams:
 </ol>
 
 <h3>Các tệp của lab (chép nguyên văn vào thư mục làm việc)</h3>
-<p>Tạo thư mục <code>lab11</code>, chạy <code>npm init -y</code> và <code>npm install js-yaml</code> trong đó (lệnh trên máy bạn, Node 22 trở lên). Mở <code>package.json</code> và thêm <code>"type": "module"</code> để Node đọc được các tệp <code>.mjs</code> dùng <code>import</code>. Tệp đầu là bộ ngưỡng. Các giá trị là của bài, bạn có thể đổi để thử:</p>
+<p>Tạo thư mục <code>lab11</code>, chạy <code>npm init -y</code> và <code>npm install js-yaml@4</code> trong đó (lệnh trên máy bạn, Node 22 trở lên). Bạn không phải sửa <code>package.json</code>: Node luôn đọc tệp <code>.mjs</code> như ES module. Tệp đầu là bộ ngưỡng. Các giá trị là của bài, bạn có thể đổi để thử:</p>
 <pre><code class="language-json">{
   "guidPattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
   "overclaim": ["production", "chuyên gia", "nhiều năm", "khách hàng thật"],
@@ -4065,7 +4069,7 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 
 const mod = await import(new URL(process.argv[2] ?? './lab11.mjs', &#96;file://&#36;{process.cwd()}/&#96;).href);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 let ok = 0, tong = 0;
 const test = (ten, fn) =&gt; {
   tong++;
@@ -4401,7 +4405,7 @@ OWNER=ten-ban ./lab-11.sh dung</code></pre>
 <li>Ba tệp <code>cv-claims.yml</code> (ít nhất ba lời, mỗi lời một tệp bằng chứng thật trong <code>ho-so/</code>), <code>tra-loi.json</code> (ít nhất ba câu theo bốn bước), <code>ke-hoach.yml</code> (kế hoạch của riêng bạn, có ngày bạn mở trang Microsoft). Cả ba qua ba hàm của bạn với 0 phát hiện.</li>
 <li>Repo công khai trên GitHub (<code>repoUrl</code> dạng <code>https://github.com/&lt;tên&gt;/&lt;repo&gt;</code>) có tag <code>moc-11</code> trỏ vào commit hoàn thành mốc. Máy chỉ kiểm dạng chuỗi, không biết repo có thật và công khai hay không — bạn tự mở link trong cửa sổ ẩn danh để kiểm.</li>
 <li>Thẻ <code>moc11.yml</code>: <code>topic</code>, <code>repoUrl</code>, <code>tag</code>, ba đường dẫn tệp, <code>certDecision</code> (mã thi, <code>thi</code> hoặc <code>chua-thi</code>, lý do ≥ 20 ký tự; quyết định phải khớp kế hoạch: "thi" thì có ngày, "chưa thi" thì không có), <code>teardown</code> (đã xoá, ngày), <code>mockInterview</code> (đã nói thử, số câu ≥ 3, câu yếu nhất phải là mã câu có thật, việc sẽ làm ≥ 20 ký tự).</li>
-<li>Qua <code>node check-moc11.mjs moc11.yml ./lab11.mjs</code> với dòng "✓ thẻ Mốc 11 đạt".</li>
+<li>Qua <code>node check-moc11.mjs moc11.yml ./lab11.mjs YYYY-MM-DD</code> (tham số cuối là ngày hôm nay) với dòng "✓ thẻ Mốc 11 đạt". Bỏ trống ngày thì script coi hôm nay là 2026-12-12 và không nhận ra đề cương của bạn đã kiểm từ lâu.</li>
 <li>README 5–8 dòng: MỘT chỗ bộ kiểm KHÔNG nhìn thấy (gợi ý: nó kiểm chuỗi trong tệp chứ không hiểu nghĩa; nó không biết lời trong CV có thật hay không; nó không nghe bạn nói).</li>
 <li>Một đoạn ngắn về cuongthai.com hoặc đề tài của bạn: khi nào một VPS + script vẫn đủ (xem mục bên dưới, viết bằng lời của bạn).</li>
 </ol>
@@ -4454,7 +4458,7 @@ import { readInside } from './doc.mjs';
 const dir = process.argv[2] ?? 'nhap';
 const today = process.argv[3] ?? '2026-12-12';
 const mod = await import(new URL(process.argv[4] ?? './lab11.mjs', &#96;file://&#36;{process.cwd()}/&#96;).href);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 const readFile = readInside(dir);
 
 const claims = yaml.load(readFile('cv-claims.yml'));
@@ -4498,7 +4502,7 @@ const mod = await import(new URL(process.argv[3] ?? './lab11.mjs', &#96;file://&
 const today = process.argv[4] ?? '2026-12-12';
 const c = yaml.load(readFileSync(the, 'utf8')) ?? {};
 const base = path.dirname(the);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 const e = [];
 const need = (ok, msg) =&gt; { if (!ok) e.push(msg); };
 const str = (x, n = 1) =&gt; typeof x === 'string' &amp;&amp; x.trim().length &gt;= n;
@@ -4584,7 +4588,7 @@ mockInterview:
 <h3>🚀 Thử thách thêm</h3>
 <ul>
 <li>Thêm luật <code>EV_STALE_EVIDENCE</code>: tệp bằng chứng phải có ngày chỉnh sửa gần hơn ngày bạn nộp hồ sơ (gợi ý: <code>fs.statSync(...).mtime</code>); viết phép thử đỏ trước. Nghĩ xem luật này bắt được gian lận nào và bị qua mặt thế nào (<code>touch</code>).</li>
-<li>Viết <code>azure-pipelines.yml</code> cho chính repo hồ sơ của bạn: mỗi lần có PR sửa <code>ho-so/</code>, chạy <code>node check-moc11.mjs moc11.yml ./lab11.mjs</code>. Cú pháp <code>trigger</code> xem bài 9.2; ràng buộc "build phải xanh mới merge" xem bài 8.2.</li>
+<li>Viết <code>azure-pipelines.yml</code> cho chính repo hồ sơ của bạn: mỗi lần có PR sửa <code>ho-so/</code>, chạy <code>node check-moc11.mjs moc11.yml ./lab11.mjs "$(date +%F)"</code>. Cú pháp <code>trigger</code> xem bài 9.2; ràng buộc "build phải xanh mới merge" xem bài 8.2.</li>
 <li>Thay danh sách <code>overclaim</code> bằng danh sách của bạn sau khi đọc 5–10 tin tuyển dụng thật (cách làm ở Interview Prep 0.2): từ nào người ta hay khoe quá, và từ nào chính đáng khi bạn đã làm?</li>
 <li>Thêm luật kiểm <code>mustContain</code> bằng biểu thức chính quy thay vì chuỗi (<code>azureSubscription:&#92;s*&#92;S+</code>): trả lời xem luật mới bắt được thêm gì và có thêm báo nhầm nào không.</li>
 </ul>
@@ -4915,7 +4919,7 @@ exams:
             "options": [
               "Book AZ-400 now: a retiring code is the cheapest moment to pass it, and chapters 8 to 10 are wasted for him if he does not sit this exact exam|||Đặt lịch AZ-400 ngay: mã sắp nghỉ là lúc rẻ nhất để thi, và các chương 8 đến 10 coi như bỏ đi với Cường nếu không thi đúng kỳ này",
               "Skip every certificate and every study guide, because one exam that retires proves that certificates are worthless for any student|||Bỏ mọi chứng chỉ và mọi study guide, vì một kỳ thi bị nghỉ chứng tỏ chứng chỉ là vô giá trị với mọi sinh viên",
-              "Do not aim at the retiring code: keep learning chapters 8 to 10 for the skill, and before any booking re-read the official page and note its dates and prerequisites|||Không lấy mã sắp nghỉ làm đích: vẫn học các chương 8 đến 10 vì tay nghề, và trước khi đặt lịch thì đọc lại trang chính thức, ghi các ngày và điều kiện tiên quyết",
+              "Do not aim at the retiring code: keep learning chapters 8 to 10 for the skill, and re-read the official page before any booking|||Không lấy mã sắp nghỉ làm đích: vẫn học chương 8 đến 10 vì tay nghề, và đọc lại trang chính thức trước khi đặt lịch",
               "Copy the question list that a forum calls \"the latest AZ-400 exam\", since it is the only way to know what the replacement credential will ask|||Chép bộ câu hỏi mà một diễn đàn gọi là \"đề AZ-400 mới nhất\", vì đó là cách duy nhất để biết chứng chỉ thay thế sẽ hỏi gì"
             ],
             "correctIndex": 2,
@@ -4925,7 +4929,7 @@ exams:
           {
             "question": "Linh joins a client project as an intern. Her assignments are: Reader at the subscription sub-labflow, and Contributor at the resource group rg-labflow-dev. She tries to delete a virtual machine in rg-labflow-dev, then tries to delete one in rg-labflow-prod, then opens the list of resources in rg-labflow-prod. Which result is right?|||Linh vào dự án của khách hàng với tư cách intern. Quyền của Linh: Reader ở subscription sub-labflow, và Contributor ở resource group rg-labflow-dev. Linh thử xoá một máy ảo trong rg-labflow-dev, rồi thử xoá một máy ảo trong rg-labflow-prod, rồi mở danh sách tài nguyên của rg-labflow-prod. Kết quả nào đúng?",
             "options": [
-              "Deleting in dev works; deleting in prod is refused; listing prod works, because the assignments add up and Reader is inherited downwards|||Xoá ở dev được; xoá ở prod bị từ chối; xem danh sách prod được, vì các gán quyền cộng dồn và Reader được kế thừa xuống dưới",
+              "Deleting in dev works; deleting in prod is refused; listing prod works, because assignments add up and Reader is inherited|||Xoá ở dev được; xoá ở prod bị từ chối; xem danh sách prod được, vì gán quyền cộng dồn và Reader được kế thừa",
               "Both deletions are refused, because Reader at a higher scope overrides the Contributor below it, like a Deny|||Cả hai lần xoá đều bị từ chối, vì Reader ở phạm vi cao hơn ghi đè Contributor bên dưới, giống một Deny",
               "Both deletions work, because Contributor given at any scope is valid for the whole subscription once she signs in|||Cả hai lần xoá đều được, vì Contributor cấp ở bất kỳ phạm vi nào đều có hiệu lực trên cả subscription khi cô ấy đăng nhập",
               "Deleting in dev works, but she cannot even list prod, because a role at one resource group is not inherited by the sibling group|||Xoá ở dev được, nhưng cô ấy không xem nổi danh sách prod, vì role ở một resource group không được nhóm anh em kế thừa"
@@ -4940,7 +4944,7 @@ exams:
               "The new instance was not warm enough; lengthen the warm-up step in the pipeline and the very same build will pass at the next release|||Instance mới chưa đủ nóng; kéo dài bước làm nóng trong pipeline thì chính bản build đó sẽ qua ở lần phát hành sau",
               "The swap lost the database app settings of the site; set the connection string again on the production slot before every swap you run|||Swap làm mất cài đặt cơ sở dữ liệu của web; đặt lại chuỗi kết nối trên slot production trước mỗi lần swap bạn chạy",
               "A swap also synchronises the database schema in the background, so wait and run the swap command a second time with a longer timeout|||Swap còn đồng bộ lược đồ cơ sở dữ liệu ở nền, nên chờ rồi chạy lệnh swap lần hai với thời gian chờ dài hơn",
-              "A swap only changes where requests go and never migrates data; add the column first (an \"expand\" step the old version ignores), then swap, and clean up later|||Swap chỉ đổi nơi nhận request và không migrate dữ liệu; thêm cột trước (bước \"mở rộng\" mà bản cũ bỏ qua), rồi mới swap, dọn phần cũ sau"
+              "A swap only changes where requests go, not the schema; add the column first (a step the old version ignores), then swap|||Swap chỉ đổi nơi nhận request, không đổi lược đồ; thêm cột trước (bước mà bản cũ bỏ qua), rồi mới swap"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -4950,7 +4954,7 @@ exams:
             "question": "In the repository of a client, a deploy step reads (shortened):\n\n- script: |\n    az login --service-principal --username $(clientId) --password $(clientSecret) --tenant $(tenantId)\n    az webapp deploy --resource-group rg-labflow-dev --name app-labflow-dev --src-path app.zip\n\nclientSecret is marked as a secret variable in the pipeline. A colleague says \"it is masked in the logs, so it is safe\". What is the best answer?|||Trong repo của một khách hàng, một bước deploy có dạng (rút gọn):\n\n- script: |\n    az login --service-principal --username $(clientId) --password $(clientSecret) --tenant $(tenantId)\n    az webapp deploy --resource-group rg-labflow-dev --name app-labflow-dev --src-path app.zip\n\nclientSecret được đánh dấu là biến secret trong pipeline. Một đồng nghiệp nói \"nó bị che trong log nên an toàn\". Câu trả lời tốt nhất là gì?",
             "options": [
               "Agree: a masked secret variable cannot be read by anyone who is able to edit the pipeline, so there is nothing more left to improve here|||Đồng ý: biến secret bị che thì không ai sửa được pipeline mà đọc ra được, nên ở đây không còn gì để cải thiện thêm",
-              "Use a service connection with workload identity federation: the YAML holds only its name, Entra ID checks each run's token, and the role sits on one resource group|||Dùng service connection kiểu workload identity federation: YAML chỉ có tên nó, Entra ID kiểm token của từng lượt chạy, và role chỉ ở một resource group",
+              "Use a service connection with workload identity federation: the YAML holds only its name and each run gets a short-lived token|||Dùng service connection kiểu workload identity federation: YAML chỉ có tên nó, mỗi lượt chạy nhận token ngắn hạn",
               "Keep the secret but store it encoded in base64 inside the repository itself, so that a person who reads the file cannot understand it|||Giữ bí mật nhưng lưu dạng mã hoá base64 ngay trong repo, để người đọc tệp không hiểu được nó",
               "Give a managed identity to the Microsoft-hosted agent, since a managed identity works anywhere that code runs, including on every kind of agent|||Gắn managed identity cho agent Microsoft-hosted, vì managed identity dùng được ở mọi nơi có mã chạy, kể cả mọi loại agent"
             ],
@@ -4976,30 +4980,30 @@ exams:
               "Run the pipeline again, because AuthorizationFailed on a first deployment is a temporary error of role propagation and the second run always passes|||Chạy lại pipeline, vì AuthorizationFailed ở lần triển khai đầu là lỗi tạm do role lan truyền chậm và lần chạy hai luôn qua",
               "Give the service connection the role Owner on the whole subscription, so that no template can ever be refused again by Azure for any reason|||Cấp cho service connection role Owner trên cả subscription, để không tệp mẫu nào còn bị Azure từ chối vì bất kỳ lý do gì nữa",
               "Change the template so that it no longer creates the Key Vault, and create the vault by hand in the portal before each run of the pipeline|||Sửa tệp mẫu để không tạo Key Vault nữa, và tạo vault bằng tay trên portal trước mỗi lần chạy pipeline",
-              "Contributor excludes writes in Microsoft.Authorization; add Role Based Access Control Administrator on the same group, with a condition that allows only Key Vault Secrets User|||Contributor loại trừ thao tác ghi trong Microsoft.Authorization; thêm Role Based Access Control Administrator ở cùng nhóm, kèm điều kiện chỉ cho gán Key Vault Secrets User"
+              "Contributor cannot write role assignments; add Role Based Access Control Administrator on the same group, limited by a condition|||Contributor không ghi được role assignment; thêm Role Based Access Control Administrator ở cùng nhóm, kèm điều kiện giới hạn"
             ],
             "correctIndex": 3,
             "points": 1,
             "explanation": "EN: D is right. Contributor can create and change almost every resource, but it excludes writes to Microsoft.Authorization, and a role assignment is one of them; the template grants the web app a role on the vault, so the module stops. A narrow administrator role at the same scope, limited by a condition to one role, closes the gap without giving a pull request the power to assign Owner. The condition (ABAC, attribute-based access control, on a role assignment) limits which roles this identity may assign and to which kinds of principal; it is taught with the exact command in lesson 11.3, \"A portfolio project that proves it\". B is the tempting one because it would make the error go away, and it is exactly the shortcut that a malicious pull request on a public repo would love. A is not a propagation problem: the message names the missing action. C gives up the point of having the template.|||VI: D đúng. Contributor tạo và sửa được gần như mọi tài nguyên nhưng loại trừ thao tác ghi vào Microsoft.Authorization, và một role assignment thuộc nhóm đó; tệp mẫu cấp cho web app một role trên vault nên module dừng lại. Một role quản trị hẹp ở cùng scope, giới hạn bằng điều kiện vào một role, vá được chỗ hở mà không cho một pull request quyền gán Owner. Điều kiện (ABAC, kiểm soát truy cập theo thuộc tính, đặt trên một role assignment) giới hạn identity này được gán những role nào và cho loại principal nào; bài 11.3 \"Một dự án hồ sơ chứng minh được\" dạy nó kèm lệnh cụ thể. B hấp dẫn vì làm lỗi biến mất, và nó đúng là đường tắt mà một pull request độc hại trên repo công khai mong muốn. A không phải chuyện lan truyền: thông báo nêu thẳng hành động còn thiếu. C bỏ mất lý do có tệp mẫu."
           },
           {
-            "question": "In Lab 11 a checker reads moc11.yml and must flag a syllabus check older than the allowed age. The file says syllabusCheckedOn: 2026-12-02 (no quotes). The checker is a function dayNumber(s) that matches the text with a regular expression and returns a day count. An old date slips through with no error. A real run of the lab shows dayNumber returns NaN. What is the cause and the fix?|||Trong Lab 11, bộ kiểm đọc moc11.yml và phải báo một lần kiểm đề cương đã quá cũ. Tệp ghi syllabusCheckedOn: 2026-12-02 (không có ngoặc kép). Bộ kiểm là hàm dayNumber(s) khớp chuỗi bằng biểu thức chính quy rồi trả số ngày. Một ngày cũ lọt qua mà không có lỗi nào. Chạy thật bài lab cho thấy dayNumber trả NaN. Nguyên nhân và cách sửa là gì?",
+            "question": "In Lab 11 a checker reads ke-hoach.yml and must flag a syllabus check older than the allowed age. The file says syllabusCheckedOn: 2026-12-02 (no quotes). The checker is a function dayNumber(s) that appends \"T00:00:00Z\" to s, calls Date.parse and returns a day count. An old date slips through with no error. A real run of the lab shows dayNumber returns NaN. What is the cause and the fix?|||Trong Lab 11, bộ kiểm đọc ke-hoach.yml và phải báo một lần kiểm đề cương đã quá cũ. Tệp ghi syllabusCheckedOn: 2026-12-02 (không có ngoặc kép). Bộ kiểm là hàm dayNumber(s) ghép \"T00:00:00Z\" vào sau s, gọi Date.parse rồi trả số ngày. Một ngày cũ lọt qua mà không có lỗi nào. Chạy thật bài lab cho thấy dayNumber trả NaN. Nguyên nhân và cách sửa là gì?",
             "options": [
-              "js-yaml reads an unquoted date as a Date object, not text, so the regular expression fails and every comparison with NaN is false; quote the date|||js-yaml đọc ngày không ngoặc thành đối tượng Date chứ không phải chuỗi, nên biểu thức hỏng và mọi phép so với NaN đều sai; đặt ngày trong ngoặc kép",
+              "js-yaml reads an unquoted date as a Date object, so Date.parse gets a broken string and returns NaN; quote the date|||js-yaml đọc ngày không ngoặc thành đối tượng Date, nên Date.parse nhận chuỗi hỏng và trả NaN; đặt ngày trong ngoặc kép",
               "The format 2026-12-02 is not valid ISO, so Node cannot parse it at all; write the date in the form 02/12/2026 in the file instead|||Định dạng 2026-12-02 không phải ISO hợp lệ nên Node hoàn toàn không đọc được; hãy viết ngày dạng 02/12/2026 trong tệp thay vào đó",
               "YAML never supports dates at all; convert the whole file to JSON and the problem is solved by the format itself without other changes|||YAML hoàn toàn không hỗ trợ ngày; chuyển cả tệp sang JSON thì vấn đề được giải quyết bởi chính định dạng mà không cần sửa gì khác",
-              "The regular expression needs the flag g; with that flag NaN becomes a real number and the comparison starts to work as expected|||Biểu thức chính quy cần cờ g; có cờ đó thì NaN trở thành số thật và phép so bắt đầu hoạt động như mong đợi"
+              "Date.parse needs a time zone as a second argument; with it NaN becomes a real number and the comparison starts to work|||Date.parse cần múi giờ làm tham số thứ hai; có nó thì NaN trở thành số thật và phép so bắt đầu hoạt động như mong đợi"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right. A real run on the authoring machine (js-yaml, one run) printed, for the unquoted date, typeof object and dayNumber NaN, and for the quoted date typeof string and dayNumber 20789; since NaN > 100 and NaN < 100 are both false, a stale syllabus can pass silently. Quote every date and every sentence that contains a colon followed by a space. B is the tempting one: 2026-12-02 is a valid ISO date, the problem is the type of the value after loading, not the format. C removes a useful format for no reason. D does not change the type of the value.|||VI: A đúng. Một lần chạy thật trên máy soạn (js-yaml) cho ngày không ngoặc ra typeof object và dayNumber NaN, còn ngày có ngoặc ra typeof string và dayNumber 20789; vì NaN > 100 và NaN < 100 đều sai, một đề cương cũ có thể lọt qua âm thầm. Hãy đặt trong ngoặc kép mọi ngày và mọi câu có dấu hai chấm theo sau là khoảng trắng. B hấp dẫn: 2026-12-02 là ngày ISO hợp lệ, vấn đề là kiểu của giá trị sau khi nạp, không phải định dạng. C bỏ một định dạng hữu ích vô cớ. D không đổi kiểu của giá trị."
+            "explanation": "EN: A is right. A real run on the authoring machine (js-yaml, one run) printed, for the unquoted date, typeof object and dayNumber NaN, and for the quoted date typeof string and dayNumber 20789; since NaN > 100 and NaN < 100 are both false, a stale syllabus can pass silently. Quote every date and every sentence that contains a colon followed by a space. B is the tempting one: 2026-12-02 is a valid ISO date, the problem is the type of the value after loading, not the format. C removes a useful format for no reason. D invents an argument: Date.parse takes only the string, and the type of the value stays wrong.|||VI: A đúng. Một lần chạy thật trên máy soạn (js-yaml) cho ngày không ngoặc ra typeof object và dayNumber NaN, còn ngày có ngoặc ra typeof string và dayNumber 20789; vì NaN > 100 và NaN < 100 đều sai, một đề cương cũ có thể lọt qua âm thầm. Hãy đặt trong ngoặc kép mọi ngày và mọi câu có dấu hai chấm theo sau là khoảng trắng. B hấp dẫn: 2026-12-02 là ngày ISO hợp lệ, vấn đề là kiểu của giá trị sau khi nạp, không phải định dạng. C bỏ một định dạng hữu ích vô cớ. D bịa ra một tham số: Date.parse chỉ nhận chuỗi, và kiểu của giá trị vẫn sai."
           },
           {
             "question": "For the evidence of Lab 11 you run az group show --name rg-labflow-lab11 and save the whole output to rg-tags.txt, which will go into a public repository. The output has a field id that starts with /subscriptions/ and then a long identifier. What is the best way to capture the evidence?|||Để lấy bằng chứng cho Lab 11, bạn chạy az group show --name rg-labflow-lab11 và lưu toàn bộ kết quả vào rg-tags.txt, tệp sẽ nằm trong một repo công khai. Kết quả có trường id bắt đầu bằng /subscriptions/ rồi một mã định danh dài. Cách lấy bằng chứng tốt nhất là gì?",
             "options": [
               "Save it as it is and add rg-tags.txt to .gitignore, since a subscription identifier is a password that must never appear|||Lưu nguyên và thêm rg-tags.txt vào .gitignore, vì mã subscription là mật khẩu không bao giờ được xuất hiện",
               "Commit the full output, then fix the identifier in a second commit, because the history is not visible to readers of the repository|||Commit nguyên kết quả rồi sửa mã định danh ở commit thứ hai, vì lịch sử không hiển thị với người đọc repo",
-              "Select only the fields that prove the claim, for example the name and the tags, with --query, and keep a pattern check for identifiers as a safety net|||Chọn chỉ những trường chứng minh được điều cần nói, ví dụ tên và tag, bằng --query, và giữ một bước kiểm mẫu mã định danh làm lưới đỡ",
+              "Select only the proving fields, such as name and tags, with --query, and keep a pattern check as a safety net|||Chỉ lấy trường cần chứng minh, như tên và tag, bằng --query, và giữ một bước kiểm mẫu làm lưới đỡ",
               "Rotate the subscription identifier before every push, since a leaked identifier has to be replaced as soon as possible|||Xoay mã subscription trước mỗi lần push, vì mã định danh bị lộ phải được thay sớm nhất có thể"
             ],
             "correctIndex": 2,

@@ -14166,7 +14166,7 @@ export const LUYEN_THEM_B15: Lesson[] = [
   {
     "id": "lt-b15-de-tong-hop",
     "kind": "review",
-    "title": "Luyện thêm Bài 15 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra của cô (65 câu · 50 phút)",
+    "title": "Luyện thêm Bài 15 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra trên lớp (65 câu · 50 phút)",
     "goal": "Làm thử một đề đủ các phần: từ vựng, chữ Hán (chữ nhiễu), ngữ pháp 6 điểm, gõ thể たら／ても／thể thường trước そうです, đọc hiểu, dịch — bấm giờ 50 phút, tự chấm theo thang điểm và biết mình yếu phần nào.",
     "minutes": 50,
     "blocks": [

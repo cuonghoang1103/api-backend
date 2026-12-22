@@ -293,10 +293,10 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "bt-b45-tu-vung-ngu-phap-dap-an": {
     "#A. BT từ vựng Bài 4": [
-      { id: "jp-s45-bt1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/06-chua-bt-tu-vung-ngu-phap-bai-4-6ab2f65c.mp4", tieuDe: "Chữa bài tập của cô: từ vựng và ngữ pháp Bài 4", thoiLuongGiay: 694 },
+      { id: "jp-s45-bt1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/06-chua-bt-tu-vung-ngu-phap-bai-4-6ab2f65c.mp4", tieuDe: "Chữa bài tập của môn: từ vựng và ngữ pháp Bài 4", thoiLuongGiay: 694 },
     ],
     "#C. BT từ vựng Bài 5": [
-      { id: "jp-s45-bt2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/07-chua-bt-tu-vung-ngu-phap-bai-5-75a41378.mp4", tieuDe: "Chữa bài tập của cô: từ vựng và ngữ pháp Bài 5", thoiLuongGiay: 706 },
+      { id: "jp-s45-bt2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/07-chua-bt-tu-vung-ngu-phap-bai-5-75a41378.mp4", tieuDe: "Chữa bài tập của môn: từ vựng và ngữ pháp Bài 5", thoiLuongGiay: 706 },
     ],
   },
   "on-giua-ky-b4-5-dap-an": {

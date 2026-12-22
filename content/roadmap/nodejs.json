@@ -12,7 +12,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-practice",
@@ -36,21 +36,27 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-1-1-node-event-loop",
     "ten": "⭐ Chuyên sâu 1.1 — Node.js, event loop & module (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
+   },
+   {
+    "href": "/courses/nestjs/learn?lessonSlug=nst-0-1-moi-truong-lab",
+    "ten": "0.1 — Dựng môi trường: Node 22, Nest CLI 12, ESM hay CommonJS, chạy và test lần đầu",
+    "nguon": "NestJS: Structured Node.js Backends · Mục 0",
+    "kieu": "lab"
    }
   ],
   "more": [
@@ -68,13 +74,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -98,7 +104,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-practice",
@@ -128,7 +134,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -150,13 +156,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -167,13 +173,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -184,13 +190,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-1-1-node-event-loop",
     "ten": "⭐ Chuyên sâu 1.1 — Node.js, event loop & module (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -210,13 +216,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -234,13 +240,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nestjs/learn?lessonSlug=nst-2-3-module",
+    "ten": "2.3 — Module: imports, exports, đóng gói, module global và phụ thuộc vòng",
+    "nguon": "NestJS: Structured Node.js Backends · Chương 2",
+    "kieu": "video"
    }
   ]
  },
@@ -251,7 +263,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -262,7 +274,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -280,31 +292,31 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-2-buffer",
     "ten": "3.2 — Buffer: dữ liệu nhị phân",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-3-stream",
     "ten": "3.3 — Stream: thí nghiệm với file 348 MB",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-4-eventemitter",
     "ten": "3.4 — EventEmitter",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-5-http-server",
     "ten": "3.5 — Server HTTP không dùng framework",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -326,7 +338,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -337,31 +349,31 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-2-buffer",
     "ten": "3.2 — Buffer: dữ liệu nhị phân",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-3-stream",
     "ten": "3.3 — Stream: thí nghiệm với file 348 MB",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-4-eventemitter",
     "ten": "3.4 — EventEmitter",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-5-http-server",
     "ten": "3.5 — Server HTTP không dùng framework",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -372,13 +384,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-practice",
@@ -395,7 +407,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-semver",
@@ -407,7 +419,7 @@
     "href": "/courses/git/learn?lessonSlug=git-7-2-tag-semver",
     "ten": "7.2 — Tag & đánh phiên bản ngữ nghĩa",
     "nguon": "Git & GitHub · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -428,7 +440,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-14-3-phat-hanh",
@@ -452,19 +464,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-3-bao-mat-npm",
     "ten": "4.3 — An toàn chuỗi cung ứng",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -475,13 +487,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -492,13 +504,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -516,13 +528,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -540,7 +552,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-semver",
@@ -552,7 +564,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-3-bao-mat-npm",
     "ten": "4.3 — An toàn chuỗi cung ứng",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -563,7 +575,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -574,13 +586,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-3-bao-mat-npm",
     "ten": "4.3 — An toàn chuỗi cung ứng",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -598,13 +610,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -621,7 +633,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -639,7 +651,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-error-handling",
@@ -663,18 +675,26 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Error Handling › JavaScript Errors — Error object": {
-  "body": "Mọi lỗi trong JavaScript là đối tượng `Error` (hoặc lớp con). Nó mang `name`, `message` và `stack`.\n\n### Các loại có sẵn\n- `TypeError`: dùng sai kiểu, ví dụ gọi `undefined()` hay đọc thuộc tính của `undefined`.\n- `ReferenceError`: dùng biến chưa khai báo.\n- `SyntaxError`: cú pháp sai (thường lúc nạp file, hoặc `JSON.parse` lỗi).\n- `RangeError`: giá trị ngoài phạm vi (ví dụ đệ quy quá sâu, `new Array(-1)`).\n\n```js\ntry {\n  JSON.parse('{ sai');\n} catch (e) {\n  console.log(e.name, e.message); // SyntaxError ...\n  console.log(e instanceof SyntaxError); // true\n}\n```\n\n### Ý chính\n- Chỉ nên `throw` đối tượng `Error`, không ném chuỗi hay số, vì chúng không có stack trace.\n- `error.cause` (tham số thứ hai của `new Error`) giữ lỗi gốc khi bạn bọc lỗi.\n- Đọc dòng đầu của stack trace để biết lỗi gì, dòng kế tiếp để biết xảy ra ở đâu."
+  "body": "Mọi lỗi trong JavaScript là đối tượng `Error` (hoặc lớp con). Nó mang `name`, `message` và `stack`.\n\n### Các loại có sẵn\n- `TypeError`: dùng sai kiểu, ví dụ gọi `undefined()` hay đọc thuộc tính của `undefined`.\n- `ReferenceError`: dùng biến chưa khai báo.\n- `SyntaxError`: cú pháp sai (thường lúc nạp file, hoặc `JSON.parse` lỗi).\n- `RangeError`: giá trị ngoài phạm vi (ví dụ đệ quy quá sâu, `new Array(-1)`).\n\n```js\ntry {\n  JSON.parse('{ sai');\n} catch (e) {\n  console.log(e.name, e.message); // SyntaxError ...\n  console.log(e instanceof SyntaxError); // true\n}\n```\n\n### Ý chính\n- Chỉ nên `throw` đối tượng `Error`, không ném chuỗi hay số, vì chúng không có stack trace.\n- `error.cause` (tham số thứ hai của `new Error`) giữ lỗi gốc khi bạn bọc lỗi.\n- Đọc dòng đầu của stack trace để biết lỗi gì, dòng kế tiếp để biết xảy ra ở đâu.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-3-javascript",
+    "ten": "2.3 — JavaScript và Node: trace bất đồng bộ, promise bị từ chối, source map",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   }
+  ]
  },
  "Error Handling › System Errors trong Node.js": {
   "body": "System error do hệ điều hành hoặc thư viện nền gây ra khi một thao tác (đọc file, mở cổng, kết nối) thất bại. Node gắn thêm các thuộc tính để bạn phân biệt.\n\n### Thuộc tính thường dùng\n- `code`: chuỗi ngắn như `ENOENT` (không tồn tại), `EACCES`/`EPERM` (không có quyền), `EEXIST` (đã tồn tại), `EADDRINUSE` (cổng bị chiếm), `ECONNREFUSED` (bị từ chối kết nối), `ETIMEDOUT`.\n- `syscall`: lời gọi hệ thống thất bại (`open`, `listen`...), `path`, `errno`.\n\n```js\nimport { readFile } from 'node:fs/promises';\ntry {\n  await readFile('./cau-hinh.json', 'utf8');\n} catch (err) {\n  if (err.code === 'ENOENT') console.log('Chưa có file, dùng cấu hình mặc định');\n  else throw err;   // lỗi lạ thì ném tiếp\n}\n```\n\n### Lỗi hay gặp\n- Bắt mọi lỗi như nhau rồi báo \"không tìm thấy file\" cả khi thật ra là thiếu quyền.\n- Quên rằng `EADDRINUSE` thường là do tiến trình cũ chưa thoát.",
@@ -683,7 +703,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -701,7 +721,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-error-handling",
@@ -719,6 +739,14 @@
     "title": "Node.js — assert",
     "url": "https://nodejs.org/api/assert.html"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-2-3-loi",
+    "ten": "2.3 — Test lỗi và các nhánh thất bại: mã lỗi, nguyên nhân và nhánh catch không ai test",
+    "nguon": "Testing · Chương 2",
+    "kieu": "video"
+   }
   ]
  },
  "Error Handling › Custom Error Classes": {
@@ -728,7 +756,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-error-handling",
@@ -745,7 +773,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -763,25 +791,31 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-2-1-async",
+    "ten": "2.1 — Test code bất đồng bộ: await, resolves/rejects, tranh chấp và quá giờ",
+    "nguon": "Testing · Chương 2",
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -792,13 +826,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-1-4-vong-doi",
     "ten": "1.4 — Trạng thái tiến trình, tín hiệu và mã thoát (vì sao exit 137 = OOM)",
     "nguon": "Operating Systems for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-4-ma-thoat-dieu-kien",
     "ten": "6.4 — Mã thoát, điều kiện và case",
     "nguon": "Linux & Bash · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -816,7 +850,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-2-event-loop",
     "ten": "2.2 — Event loop, đi qua từng pha",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-event-loop",
@@ -831,16 +865,22 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-5",
+    "ten": "🧪 Lab 5 — Chỉ số runtime Node.js: trễ vòng lặp, bộ nhớ, GC & bể kết nối",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 5",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-4-chan-event-loop",
     "ten": "2.4 — Chặn event loop: đo bằng số thật",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-5-event-loop",
     "ten": "3.5 — Event loop vs thread pool: Node và Spring Boot, đo thật",
     "nguon": "Operating Systems for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -858,19 +898,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -881,7 +921,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-4-eventemitter",
     "ten": "3.4 — EventEmitter",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nestjs/learn?lessonSlug=nst-9-3-events",
+    "ten": "9.3 — Sự kiện với @nestjs/event-emitter: tách module trong một ứng dụng",
+    "nguon": "NestJS: Structured Node.js Backends · Chương 9",
+    "kieu": "video"
    }
   ],
   "more": [
@@ -899,13 +945,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-2-event-loop",
     "ten": "2.2 — Event loop, đi qua từng pha",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-3-microtask",
     "ten": "2.3 — nextTick, microtask và chuyện bỏ đói hàng đợi",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-microtask",
@@ -929,25 +975,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-error-handling",
@@ -975,13 +1021,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -992,13 +1038,19 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-2-1-async",
+    "ten": "2.1 — Test code bất đồng bộ: await, resolves/rejects, tranh chấp và quá giờ",
+    "nguon": "Testing · Chương 2",
+    "kieu": "video"
    }
   ]
  },
@@ -1009,13 +1061,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1026,13 +1078,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-2-event-loop",
     "ten": "2.2 — Event loop, đi qua từng pha",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-microtask",
@@ -1056,7 +1108,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-3-microtask",
     "ten": "2.3 — nextTick, microtask và chuyện bỏ đói hàng đợi",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-microtask",
@@ -1080,13 +1132,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-3-stream",
     "ten": "3.3 — Stream: thí nghiệm với file 348 MB",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-stream",
@@ -1116,7 +1168,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1140,7 +1192,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1168,13 +1220,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-3-stream",
     "ten": "3.3 — Stream: thí nghiệm với file 348 MB",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1192,7 +1244,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1203,7 +1255,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1231,7 +1283,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1261,13 +1313,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-3-stream",
     "ten": "3.3 — Stream: thí nghiệm với file 348 MB",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-5-stdout-la-mot-cai-ong",
     "ten": "1.5 — stdout là một cái ống, và ống thì đầy được",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-1-dong-chuan-chuyen-huong",
@@ -1301,31 +1353,37 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-1-tu-http-toi-express",
     "ten": "5.1 — Từ http thuần tới Express",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-2-dinh-tuyen",
     "ten": "5.2 — Định tuyến: params, query và Router",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-3-middleware",
     "ten": "5.3 — Middleware: sợi dây chuyền mọi request đi qua",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-4-xu-ly-loi",
     "ten": "5.4 — Xử lý lỗi tập trung",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Xây & Gọi API › NestJS": {
   "body": "**NestJS** là framework backend dùng TypeScript, tổ chức code theo **module – controller – provider** và có **dependency injection** (DI) giống Angular hoặc Spring. Mặc định nó chạy trên Express (có thể đổi sang Fastify).\n\n### Khi nào hợp\nDự án lớn, nhiều người, cần cấu trúc thống nhất: mỗi tính năng là một module, logic nằm trong service, controller chỉ nhận request và trả response. Đổi lại, bạn đánh đổi sự đơn giản của Express lấy nhiều khái niệm hơn phải học.\n\n### Ý chính\n- **Module** (`@Module`): gói controller + provider của một tính năng.\n- **Controller** (`@Controller`, `@Get`, `@Post`…): định nghĩa route.\n- **Provider / Service** (`@Injectable`): chứa logic; Nest tự tạo và tiêm vào constructor.\n- **Pipe** (kiểm tra/biến đổi đầu vào, ví dụ `ValidationPipe` với class-validator), **Guard** (xác thực/phân quyền), **Interceptor** (bọc xử lý, log, cache), **Exception filter**.\n- CLI `nest g resource notes` sinh sẵn module, controller, service, DTO.\n\n```ts\n@Controller('notes')\nexport class NotesController {\n  constructor(private readonly notes: NotesService) {}\n\n  @Get(':id')\n  findOne(@Param('id') id: string) {\n    return this.notes.findOne(id);\n  }\n}\n```\n\n### Lỗi hay gặp\n- Quên khai báo provider trong `providers` của module nên Nest báo không resolve được dependency.\n- Phụ thuộc vòng giữa hai service (circular dependency).\n- Dùng NestJS cho một API vài route: dựng nhiều hơn cần thiết.",
   "lessons": [
+   {
+    "href": "/courses/nestjs/learn?lessonSlug=nst-4-4-openapi",
+    "ten": "4.4 — OpenAPI với @nestjs/swagger: plugin CLI, decorator, xác thực, versioning",
+    "nguon": "NestJS: Structured Node.js Backends · Chương 4",
+    "kieu": "video"
+   },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-17-19-nestjs-hono",
     "ten": "Slot 17–19 — 📑 Framework: NestJS & Hono (slide gốc)",
@@ -1338,7 +1396,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1351,7 +1409,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1367,7 +1425,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-3-validate-schema",
     "ten": "6.3 — Kiểm tra dữ liệu bằng lược đồ",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1378,7 +1436,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1397,7 +1455,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1410,7 +1468,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-5-http-server",
     "ten": "3.5 — Server HTTP không dùng framework",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-2-2-node-http",
@@ -1424,7 +1482,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-1-2-http-server",
     "ten": "⭐ Chuyên sâu 1.2 — API, HTTP & server Node đầu tiên (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1432,7 +1490,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-1-tu-http-toi-express",
     "ten": "5.1 — Từ http thuần tới Express",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1446,7 +1504,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1457,25 +1515,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-5-http-server",
     "ten": "3.5 — Server HTTP không dùng framework",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-1-tu-http-toi-express",
     "ten": "5.1 — Từ http thuần tới Express",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-5-notes-api",
     "ten": "5.5 — Ráp thành Notes API hoàn chỉnh",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rest-api",
@@ -1498,7 +1556,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-0-1-http",
     "ten": "0.1 — HTTP bạn thật sự cần: đọc request và response từng dòng",
     "nguon": "API & System Design · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-1-1-tai-nguyen",
@@ -1527,13 +1585,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-2-ma-trang-thai",
     "ten": "6.2 — Mã trạng thái và hình dạng phản hồi",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-1-4-dat-ten",
@@ -1570,19 +1628,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-8-2-jwt-access-refresh",
     "ten": "8.2 — JWT, refresh token và xoay vòng",
     "nguon": "Node.js · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-3-jwt",
     "ten": "7.3 — JWT: token tự chứng minh",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-5-1-passwords-sessions",
     "ten": "⭐ Chuyên sâu 5.1 — Mật khẩu, bcrypt, session & Passport (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1601,25 +1659,31 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-11-1-websocket-co-ban",
     "ten": "11.1 — Từ hỏi đi hỏi lại tới được báo: WebSocket",
     "nguon": "Node.js · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-11-2-ws-vs-socketio-rooms",
     "ten": "11.2 — ws hay Socket.IO: cái giá của sự tiện nghi",
     "nguon": "Node.js · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/socket-io/learn?lessonSlug=io-0-1-la-gi",
     "ten": "0.1 — Socket.IO là engine.io được BỌC bởi namespace và room",
     "nguon": "Socket.IO · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nestjs/learn?lessonSlug=nst-10-1-gateway",
+    "ten": "10.1 — WebSocket gateway: @WebSocketGateway, @SubscribeMessage, adapter Socket.IO và ws",
+    "nguon": "NestJS: Structured Node.js Backends · Chương 10",
+    "kieu": "video"
    },
    {
     "href": "/courses/socket-io/learn?lessonSlug=io-3-1-room",
     "ten": "3.1 — Room: abstraction bạn THẬT SỰ cần",
     "nguon": "Socket.IO · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=websocket",
@@ -1636,13 +1700,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-3-jwt",
     "ten": "7.3 — JWT: token tự chứng minh",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-8-2-jwt-access-refresh",
     "ten": "8.2 — JWT, refresh token và xoay vòng",
     "nguon": "Node.js · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/homestay-booking-api/learn?lessonSlug=int603-auth-jwt",
@@ -1675,7 +1739,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-4-2-templating",
     "ten": "⭐ Chuyên sâu 4.2 — EJS & Handlebars: form, XSS, bẫy Mongoose",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1696,7 +1760,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-4-2-templating",
     "ten": "⭐ Chuyên sâu 4.2 — EJS & Handlebars: form, XSS, bẫy Mongoose",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1715,19 +1779,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-1-ket-noi-va-pool",
     "ten": "7.1 — Vì sao cần cơ sở dữ liệu, và một kết nối thật sự tốn gì",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-3-crud-transaction",
     "ten": "7.3 — CRUD, transaction, và đổi ruột Notes API sang PostgreSQL",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-4-quan-he-va-n-plus-1",
     "ten": "7.4 — Quan hệ, và bẫy N+1 đo bằng số thật",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-index-explain",
@@ -1762,13 +1826,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-5-orm-prisma",
     "ten": "8.5 — ORM với Prisma: JavaScript thay cho chuỗi SQL",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-2-n-cong-1",
     "ten": "9.2 — N+1 ở đủ mọi dạng",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/prisma-orm",
@@ -1801,7 +1865,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1809,7 +1873,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-2-mongoose",
     "ten": "⭐ Chuyên sâu 3.2 — Mongoose: bẫy validation & population (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1834,13 +1898,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-1-redis-co-ban",
     "ten": "12.1 — Redis thực chất là gì, và thời gian trôi đi đâu",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-13-2-redis-cache",
+    "ten": "13.2 — Redis làm cache: TTL và tuần tự hoá",
+    "nguon": "Spring Boot · Chương 13",
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-cache-aside",
@@ -1879,7 +1949,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-2-mongoose",
     "ten": "⭐ Chuyên sâu 3.2 — Mongoose: bẫy validation & population (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1900,7 +1970,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-1-ket-noi-va-pool",
     "ten": "7.1 — Vì sao cần cơ sở dữ liệu, và một kết nối thật sự tốn gì",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/event-ticketing-system/learn?lessonSlug=int606-repositories",
@@ -1945,25 +2015,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-1-vi-sao-test",
     "ten": "14.1 — Một bài test giá bao nhiêu và mua được gì",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-2-unit-test",
     "ten": "14.2 — Test đơn vị, hàng giả, và những bài test không kiểm gì cả",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-3-1-phan-loai",
     "ten": "3.1 — Stub, mock, spy, fake: mỗi loại là gì",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-3-supertest",
     "ten": "14.3 — Kiểm tầng HTTP bằng supertest",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1974,19 +2044,19 @@
     "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
     "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
     "ten": "7.2 — Test luồng người dùng thật",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
     "ten": "7.3 — Làm test e2e ổn định",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
@@ -2015,19 +2085,19 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-2-matcher",
     "ten": "1.2 — Matcher nói đúng điều bạn muốn",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-3-2-mock-module",
     "ten": "3.2 — Mock module và HTTP: vi.mock, vi.hoisted và MSW",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-1-vi-sao-test",
     "ten": "14.1 — Một bài test giá bao nhiêu và mua được gì",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2038,19 +2108,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-1-vi-sao-test",
     "ten": "14.1 — Một bài test giá bao nhiêu và mua được gì",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-2-unit-test",
     "ten": "14.2 — Test đơn vị, hàng giả, và những bài test không kiểm gì cả",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-3-supertest",
     "ten": "14.3 — Kiểm tầng HTTP bằng supertest",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2061,25 +2131,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-1-vi-sao-test",
     "ten": "14.1 — Một bài test giá bao nhiêu và mua được gì",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-3-1-phan-loai",
     "ten": "3.1 — Stub, mock, spy, fake: mỗi loại là gì",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-3-2-mock-module",
     "ten": "3.2 — Mock module và HTTP: vi.mock, vi.hoisted và MSW",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-a2-1-testing",
     "ten": "A2.1 — Jest & React Testing Library",
     "nguon": "Front-End Web Development with React · Nâng cao A2 — Kiểm thử React",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    }
@@ -2092,25 +2162,25 @@
     "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
     "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
     "ten": "7.2 — Test luồng người dùng thật",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
     "ten": "7.3 — Làm test e2e ổn định",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-4-da-trinh-duyet",
     "ten": "7.4 — Nhiều trình duyệt, thiết bị và kiểm tra hình ảnh",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
@@ -2130,7 +2200,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-1-log-co-cau-truc",
     "ten": "15.1 — Ba trụ cột, và điểm dừng của console.log",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-1-tu-console-toi-json",
@@ -2142,13 +2212,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-3-middleware",
     "ten": "5.3 — Middleware: sợi dây chuyền mọi request đi qua",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-2-request-id",
     "ten": "15.2 — Ngữ cảnh: một mã số xuyên qua mọi tầng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2176,13 +2246,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-3-4-trinh-quan-ly-dich-vu",
     "ten": "3.4 — Giữ cho nó chạy: một trình quản lý dịch vụ thay cho nohup",
     "nguon": "Deploy lên VPS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-1-restart",
@@ -2200,6 +2270,12 @@
     "ten": "13.2 — Sửa mã thấy ngay: hot reload, compose watch và debugger trong container",
     "nguon": "Docker · Chương 13",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-3-6-lab",
+    "ten": "3.6 — Lab: Bốn lỗi Node.js chỉ bằng debugger (cấm console.log)",
+    "nguon": "Debugging Methodically · Chương 3",
+    "kieu": "lab"
    }
   ]
  },
@@ -2227,7 +2303,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2238,7 +2314,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-1-log-co-cau-truc",
     "ten": "15.1 — Ba trụ cột, và điểm dừng của console.log",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-1-tu-console-toi-json",
@@ -2250,13 +2326,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-3-muc-log",
     "ten": "1.3 — Mức log, và vì sao ai cũng dùng sai",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-2-request-id",
     "ten": "15.2 — Ngữ cảnh: một mã số xuyên qua mọi tầng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2267,13 +2343,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-3-middleware",
     "ten": "5.3 — Middleware: sợi dây chuyền mọi request đi qua",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-1-log-co-cau-truc",
     "ten": "15.1 — Ba trụ cột, và điểm dừng của console.log",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2284,13 +2360,13 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-3-4-trinh-quan-ly-dich-vu",
     "ten": "3.4 — Giữ cho nó chạy: một trình quản lý dịch vụ thay cho nohup",
     "nguon": "Deploy lên VPS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-3-2-tat-tu-te",
     "ten": "3.2 — Tắt tử tế, và cái bước xả tôi viết sai",
     "nguon": "Deploy lên VPS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-1-restart",
@@ -2302,7 +2378,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-3-pid-1-tat-em",
     "ten": "17.3 — PID 1: dòng CMD làm mất mọi request đang xử lý",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2313,7 +2389,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-5-opentelemetry-trace",
     "ten": "15.5 — Trace: thời gian thật sự đi đâu",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-1-span-la-gi",
@@ -2331,7 +2407,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-4-metrics-prometheus",
     "ten": "15.4 — Metric, và cái nhãn ngốn 939MB",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2342,25 +2418,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-5-opentelemetry-trace",
     "ten": "15.5 — Trace: thời gian thật sự đi đâu",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-2-otel-trong-node",
     "ten": "6.2 — OpenTelemetry trong Node, và việc tự-đo-đạc thật ra làm gì",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-4-doc-bieu-do-thac",
     "ten": "6.4 — Đọc biểu đồ thác: năm hình dạng",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-6-health-check-canh-bao",
     "ten": "15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2377,7 +2453,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2388,19 +2464,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-5-worker-threads",
     "ten": "2.5 — Đưa việc nặng ra khỏi event loop",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-3-node",
     "ten": "4.3 — Node: worker_threads, cluster và Promise.all — một luồng JS không phải giới hạn",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-16-4-cluster-mo-rong",
     "ten": "16.4 — Mở rộng theo chiều ngang: 3,4× với việc CPU, 1,06× với việc I/O",
     "nguon": "Node.js · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-worker",
@@ -2423,7 +2499,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-3-stream",
     "ten": "3.3 — Stream: thí nghiệm với file 348 MB",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-stream",
@@ -2435,7 +2511,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-2-buffer",
     "ten": "3.2 — Buffer: dữ liệu nhị phân",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-buffer",
@@ -2452,25 +2528,31 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-16-5-ro-ri-bo-nho",
     "ten": "16.5 — Bộ nhớ: cái cache không bao giờ quên",
     "nguon": "Node.js · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-5-2-bo-nho",
     "ten": "5.2 — RSS, heap, external: con số nào mới là chỗ rò rỉ",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-5-3-thu-gom-rac",
     "ten": "5.3 — Thu gom rác: những lần dừng bạn không hề viết ra",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks",
+    "ten": "15.4 — Bộ nhớ và bộ thu gom rác: tìm chỗ rò rỉ trong trình duyệt",
+    "nguon": "Nền tảng Lập trình Web · Chương 15",
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-4-allocator",
     "ten": "7.4 — Bộ cấp phát và bộ gom rác: malloc, arena, phân mảnh, V8, JVM — và tìm rò rỉ bộ nhớ",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-memory-leak",
@@ -2487,25 +2569,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker",
     "ten": "17.1 — Ảnh Docker: từ 440MB xuống 58,8MB",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-3-pid-1-tat-em",
     "ten": "17.3 — PID 1: dòng CMD làm mất mọi request đang xử lý",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan",
     "ten": "17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-6-deploy-hong-quay-lui",
     "ten": "17.6 — Khi deploy nói dối: build cũ, smoke test, quay lui",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-layers",

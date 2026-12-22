@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { keu, useIm } from '@/lib/amThanhHoc';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
-import { buildIcs, fmtDate, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
+import { buildIcs, fmtDate, lichGoiY, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
 import { ANH } from './anh';
 import { nganCua } from './chuTu';
 import s from './tu.module.css';
@@ -16,7 +16,7 @@ export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn,
   useEffect(() => setHomNay(todayIso()), []);
   const [nhap, setNhap] = useState<Plan | null>(null);
   const [du, setDu] = useState(false);
-  const p = nhap ?? plan ?? { start: homNay, days: [1, 2, 3, 4, 5], time: '20:00' };
+  const p = nhap ?? plan ?? lichGoiY(course, homNay || null);
   const hien = sanSang && !!homNay;
   const n = course.days.length;
   const lich = hien && p.days.length && p.start ? schedule(p, n) : [];

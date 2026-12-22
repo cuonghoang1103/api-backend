@@ -3,7 +3,7 @@
  * Thứ tự học theo đúng những gì phỏng vấn Java backend 1–4 năm kinh nghiệm hỏi: Java Core → đa luồng → Spring Boot → SQL →
  * NoSQL/Redis/sharding → Kafka → microservice & system design → cloud → DSA → kể dự án → AI → tiếng Anh & hành vi.
  * Mỗi bước: bài đọc tự đủ (vì sao hỏi + câu hay hỏi có ý trả lời mẫu + câu đào sâu) và link THẲNG tới bài đã có trên web —
- * nằm ở content/roadmap/phong-van-java-backend.json. Bài chưa có ⇒ "(sắp có)", phần Java Core trỏ khoá java-core-chuyen-sau (đang soạn).
+ * nằm ở content/roadmap/phong-van-java-backend.json. Phần Java Core trỏ khoá java-core-chuyen-sau.
  * SINH bằng ~/Documents/claude-scratch-ae6/jvc-tmp/lo-trinh-java.mjs (kiểm mọi slug bài có thật); sửa tay được nhưng giữ tiêu đề
  * bước khớp khoá trong JSON (seeder khớp theo CHẶNG + TIÊU ĐỀ để giữ dấu "đã xong" của người dùng).
  */

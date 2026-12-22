@@ -6,7 +6,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-5-script-hoan-chinh",
     "ten": "7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai",
     "nguon": "Linux & Bash · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -35,7 +35,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-5-script-hoan-chinh",
     "ten": "7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai",
     "nguon": "Linux & Bash · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/linux-bash",
@@ -52,25 +52,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-practice",
@@ -93,7 +93,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
@@ -110,7 +110,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-5-script-hoan-chinh",
     "ten": "7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai",
     "nguon": "Linux & Bash · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -127,19 +127,19 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-4-ma-thoat-dieu-kien",
     "ten": "6.4 — Mã thoát, điều kiện và case",
     "nguon": "Linux & Bash · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-5-vong-lap-ham",
     "ten": "6.5 — Vòng lặp và hàm",
     "nguon": "Linux & Bash · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-1-bien-pham-vi",
     "ten": "1.1 — Biến & phạm vi: var, let, const",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -150,7 +150,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-5-script-hoan-chinh",
     "ten": "7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai",
     "nguon": "Linux & Bash · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-practice",
@@ -179,13 +179,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-1-3-cay-thu-muc",
     "ten": "1.3 — Cây thư mục: mỗi thư mục gốc để làm gì",
     "nguon": "Linux & Bash · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-2-goi-phan-mem",
     "ten": "10.2 — Gói phần mềm: apt, dnf, và thứ không nên cài toàn cục",
     "nguon": "Linux & Bash · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-1-systemd-unit",
@@ -208,7 +208,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-1-nhan",
     "ten": "14.1 — Ba nhân: Linux, XNU và Windows NT — một câu hỏi, ba câu trả lời",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -231,13 +231,19 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-8-shell",
     "ten": "14.7 — Shell và trình quản lý gói: Bash, zsh vs PowerShell (đối tượng, không phải văn bản), apt vs brew vs winget",
     "nguon": "Operating Systems for Developers · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-6-4-windows",
+    "ten": "6.4 — Windows cho lập trình viên: Terminal, PowerShell, winget, WSL2, Dev Containers",
+    "nguon": "IDE & Developer Toolbox · Chương 6",
     "kieu": "bai-doc"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-3-wsl",
     "ten": "14.6 — WSL2 và Docker Desktop: vì sao Linux trên Mac hay laptop Windows là một máy ảo, đo thật",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -260,25 +266,25 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-1-nhan",
     "ten": "14.1 — Ba nhân: Linux, XNU và Windows NT — một câu hỏi, ba câu trả lời",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-2-cong-cu",
     "ten": "14.3 — Dịch vụ và quan sát: systemd vs launchd vs Windows Services, top vs Activity Monitor vs Task Manager",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-8-shell",
     "ten": "14.7 — Shell và trình quản lý gói: Bash, zsh vs PowerShell (đối tượng, không phải văn bản), apt vs brew vs winget",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-3-wsl",
     "ten": "14.6 — WSL2 và Docker Desktop: vì sao Linux trên Mac hay laptop Windows là một máy ảo, đo thật",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -289,21 +295,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-2-goi-phan-mem",
     "ten": "10.2 — Gói phần mềm: apt, dnf, và thứ không nên cài toàn cục",
     "nguon": "Linux & Bash · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-14-4-bao-mat-sau",
     "ten": "14.4 — Bảo mật sâu: khoá SSH, nftables, fail2ban, SELinux, sudo hẹp, lynis",
     "nguon": "Linux & Bash · Chương 14",
     "kieu": "video"
-   },
-   {
-    "href": "/courses/los201-linux-and-open-source-platform/learn?lessonSlug=los201-5-1-package-management",
-    "ten": "5.1 — Quản lý gói & phần mềm",
-    "nguon": "Linux and Open Source Platform · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "LOS201"
    }
   ]
  },
@@ -320,13 +318,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-0-8-bat-dau-tai-day",
     "ten": "Bắt đầu tại đây (1/2) — Hệ điều hành làm gì cho code của bạn, vì sao nó tồn tại, và những lỗi trả giá bằng mạng người",
     "nguon": "Operating Systems for Developers · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-1-nhan",
     "ten": "14.1 — Ba nhân: Linux, XNU và Windows NT — một câu hỏi, ba câu trả lời",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/os-lab",
@@ -355,13 +353,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-0-4-cach-hoc",
     "ten": "0.4 — Bộ lệnh sinh tồn & cách học khoá này",
     "nguon": "Linux & Bash · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-4-tuy-bien-shell",
     "ten": "8.4 — Tuỳ biến shell: bí danh, hàm, dấu nhắc, lịch sử",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/linux-bash",
@@ -390,19 +388,19 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-2-top-tai-bo-nho",
     "ten": "5.2 — Nhìn một hệ thống đang chạy: top, tải trung bình và bộ nhớ",
     "nguon": "Linux & Bash · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-2-1-phuong-phap",
     "ten": "2.1 — \"Chậm\" không phải chẩn đoán: phương pháp USE và năm phút đầu tiên",
     "nguon": "Operating Systems for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-2-2-cpu",
     "ten": "2.2 — Ai ăn CPU: top, ps, pidstat và tải trung bình",
     "nguon": "Operating Systems for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -425,19 +423,19 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-2-curl",
     "ten": "9.2 — curl: những cờ thật sự quan trọng",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-3-do-duong",
     "ten": "11.3 — Đo đường đi: mtr, ping, iperf3 và curl -w",
     "nguon": "Networking for Developers · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-1-tcpdump",
     "ten": "11.1 — tcpdump: bắt gói trên máy chủ không giao diện",
     "nguon": "Networking for Developers · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -454,25 +452,25 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-3-grep-regex",
     "ten": "3.3 — grep, và vừa đủ biểu thức chính quy",
     "nguon": "Linux & Bash · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-4-bo-cong-cu-nho",
     "ten": "3.4 — Bộ công cụ nhỏ: cut, sort, uniq, tr, wc và họ hàng",
     "nguon": "Linux & Bash · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-5-sed",
     "ten": "3.5 — sed: sửa một dòng dữ liệu mà bạn không hề mở ra",
     "nguon": "Linux & Bash · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-6-awk",
     "ten": "3.6 — awk: cả một ngôn ngữ gói trong một dòng",
     "nguon": "Linux & Bash · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -489,7 +487,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-8-shell",
     "ten": "14.7 — Shell và trình quản lý gói: Bash, zsh vs PowerShell (đối tượng, không phải văn bản), apt vs brew vs winget",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-2-5-powershell-text",
+    "ten": "2.5 — PowerShell cho log văn bản: Select-String, Import-Csv, ConvertFrom-Json, Group-Object, Measure-Object",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 2",
+    "kieu": "video"
    }
   ]
  },
@@ -506,19 +510,19 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-2-curl",
     "ten": "9.2 — curl: những cờ thật sự quan trọng",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -535,7 +539,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-8-shell",
     "ten": "14.7 — Shell và trình quản lý gói: Bash, zsh vs PowerShell (đối tượng, không phải văn bản), apt vs brew vs winget",
     "nguon": "Operating Systems for Developers · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -581,7 +585,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-2-commit-la-gi",
     "ten": "1.2 — Một commit thật sự là gì: ảnh chụp, mã băm & commit cha",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-1-nhanh-la-gi",
@@ -604,7 +608,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
@@ -616,13 +620,13 @@
     "href": "/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh",
     "ten": "6.4 — Bảo vệ nhánh, CODEOWNERS & kiểm tra bắt buộc",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
     "ten": "11.2 — GitHub Actions: CI từ số 0",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -668,13 +672,13 @@
     "href": "/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh",
     "ten": "6.4 — Bảo vệ nhánh, CODEOWNERS & kiểm tra bắt buộc",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -700,6 +704,12 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-5-2-docker",
+    "ten": "5.2 — Câu hỏi Docker: image, tầng, bẫy musl, volume, mạng, mã thoát 137",
+    "nguon": "IT Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/docker/learn?lessonSlug=dk-9-1-file-dau-tien",
     "ten": "9.1 — File compose đầu tiên của bạn",
     "nguon": "Docker · Chương 9",
@@ -720,13 +730,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-1-namespaces",
     "ten": "12.1 — Container là một tiến trình nhìn thế giới khác đi: từng namespace một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-2-cgroups",
     "ten": "12.2 — cgroup v2 bằng tay: memory.max, cpu.max, pids.max và io.max, chạm từng trần một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -749,13 +759,19 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-1-namespaces",
     "ten": "12.1 — Container là một tiến trình nhìn thế giới khác đi: từng namespace một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-4-mini",
+    "ten": "12.4 — Tự dựng một mini container bằng tay: rootfs Alpine, overlayfs, một cgroup, sáu namespace và pivot_root",
+    "nguon": "Operating Systems for Developers · Chương 12",
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-2-tang-anh",
     "ten": "1.2 — Image là những chồng tầng",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -766,13 +782,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
     "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
     "nguon": "Networking for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-2-dong-goi",
     "ten": "1.3 — Đóng gói: frame, packet, segment — đọc một frame từng byte",
     "nguon": "Networking for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=osi-layers",
@@ -795,25 +811,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-1-http11",
     "ten": "7.1 — HTTP/1.1 trên dây",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
     "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-3-ssh",
     "ten": "9.3 — SSH: khoá, file cấu hình và đường hầm",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -824,19 +840,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
     "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi",
     "ten": "6.3 — Chứng chỉ, chuỗi tin cậy và CA",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-5-tuong-lua",
     "ten": "9.5 — Tường lửa, và gói tin thật ra dừng ở đâu",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet",
@@ -853,25 +869,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
     "ten": "10.2 — Thuật toán chia và kiểm tra sức khoẻ",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass",
     "ten": "3.1 — proxy_pass, và cái dấu gạch chéo viết lại đường dẫn",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -882,19 +898,19 @@
     "href": "/courses/nginx/learn?lessonSlug=nginx-0-1-bai-toan",
     "ten": "0.1 — Nginx giải cái gì mà ứng dụng của bạn không tự giải nổi",
     "nguon": "Nginx · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-0-3-cau-hinh-dau-tien",
     "ten": "0.3 — Tệp cấu hình nhỏ nhất chạy được, và cách Nginx đọc nó",
     "nguon": "Nginx · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-4-5-khoi-tinh-production",
     "ten": "4.5 — Một khối tĩnh cho production, ráp lại và đem đo",
     "nguon": "Nginx · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-2-reverse-proxy-tls",
@@ -911,7 +927,7 @@
     "href": "/courses/nwc204-computer-networking/learn?lessonSlug=nwc204-14-2-web-email-dns-dhcp-chia-se-tep",
     "ten": "14.2 — Giao thức web, email, DNS, DHCP và chia sẻ tệp (buổi 46 của FLM)",
     "nguon": "Computer Networking · Chương 14",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "NWC204"
    },
@@ -919,7 +935,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -930,13 +946,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-5-proxy-header",
     "ten": "7.5 — Proxy trên đường đi: X-Forwarded-For, Host và IP thật của người dùng",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -947,7 +963,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-5-tuong-lua",
     "ten": "9.5 — Tường lửa, và gói tin thật ra dừng ở đâu",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet",
@@ -959,7 +975,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong",
     "ten": "8.2 — Công bố cổng, và cái bẫy tường lửa",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-11-4-ufw-iptables",
+    "ten": "Log tường lửa Linux: mức log của ufw, dòng [UFW BLOCK], quy tắc log của iptables/nftables có tiền tố và giới hạn tốc độ",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 11",
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-0-slides",
@@ -976,19 +998,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-5-1-bat-bo-dem",
     "ten": "5.1 — Bật bộ đệm lên, và cái khoá được làm từ gì",
     "nguon": "Nginx · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=caching",
@@ -1005,19 +1027,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
     "ten": "10.2 — Thuật toán chia và kiểm tra sức khoẻ",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream",
     "ten": "9.1 — Khối upstream và bốn cách chọn máy",
     "nguon": "Nginx · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-2-hai-may-can-bang-tai",
@@ -1034,19 +1056,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass",
     "ten": "3.1 — proxy_pass, và cái dấu gạch chéo viết lại đường dẫn",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-2-header-len-upstream",
     "ten": "3.2 — Mặc định Nginx gửi gì lên upstream, và bốn thứ làm bạn bất ngờ",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-13-3-cdn-proxy",
+    "ten": "13.3 — Log CDN và reverse proxy: Security Events và Ray ID của Cloudflare, IP thật của khách, X-Forwarded-For và việc bị giả mạo",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 13",
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-2-reverse-proxy-tls",
@@ -1069,25 +1097,25 @@
     "href": "/courses/nginx/learn?lessonSlug=nginx-0-1-bai-toan",
     "ten": "0.1 — Nginx giải cái gì mà ứng dụng của bạn không tự giải nổi",
     "nguon": "Nginx · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-2-1-bon-loai-location",
     "ten": "2.1 — Bốn loại location, và thứ tự chúng được thử",
     "nguon": "Nginx · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass",
     "ten": "3.1 — proxy_pass, và cái dấu gạch chéo viết lại đường dẫn",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-11-5-cau-hinh-production",
     "ten": "11.5 — Một cấu hình production, và phép thử chứng minh nó",
     "nguon": "Nginx · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nginx",
@@ -1098,11 +1126,25 @@
   ]
  },
  "Mạng & Giao thức › Apache HTTP Server": {
-  "body": "Apache HTTP Server (httpd) là web server lâu đời và vẫn được dùng rộng rãi. Điểm mạnh là hệ thống mô-đun phong phú (`mod_rewrite`, `mod_ssl`, `mod_proxy`...) và hỗ trợ cấu hình theo từng thư mục qua tệp `.htaccess`, tiện cho hosting dùng chung và nhiều ứng dụng PHP.\n\n### Ý chính\n- **MPM** (Multi-Processing Module) quyết định cách xử lý kết nối: `prefork` (mỗi kết nối một tiến trình), `worker`, và `event` (hiệu quả nhất, phổ biến hiện nay).\n- Tên gói và đường dẫn khác theo bản phân phối: `apache2` trên Debian/Ubuntu (cấu hình ở `/etc/apache2`, bật site bằng `a2ensite`), `httpd` trên họ RHEL (`/etc/httpd`).\n- Virtual host cho phép nhiều site trên một máy.\n- Có thể làm reverse proxy bằng `mod_proxy`.\n\n```apache\n<VirtualHost *:80>\n    ServerName example.com\n    DocumentRoot /var/www/example\n    <Directory /var/www/example>\n        AllowOverride None\n        Require all granted\n    </Directory>\n</VirtualHost>\n```\nKiểm tra cú pháp: `apachectl configtest`.\n\n### Lỗi hay gặp\n- Bật `AllowOverride All` khắp nơi vì tiện, nhưng làm chậm (đọc `.htaccess` mỗi request) và khó kiểm soát; ưu tiên đặt cấu hình trong file chính.\n- Để mặc định hiển thị phiên bản (`ServerTokens`) và danh sách thư mục (`Options Indexes`)."
+  "body": "Apache HTTP Server (httpd) là web server lâu đời và vẫn được dùng rộng rãi. Điểm mạnh là hệ thống mô-đun phong phú (`mod_rewrite`, `mod_ssl`, `mod_proxy`...) và hỗ trợ cấu hình theo từng thư mục qua tệp `.htaccess`, tiện cho hosting dùng chung và nhiều ứng dụng PHP.\n\n### Ý chính\n- **MPM** (Multi-Processing Module) quyết định cách xử lý kết nối: `prefork` (mỗi kết nối một tiến trình), `worker`, và `event` (hiệu quả nhất, phổ biến hiện nay).\n- Tên gói và đường dẫn khác theo bản phân phối: `apache2` trên Debian/Ubuntu (cấu hình ở `/etc/apache2`, bật site bằng `a2ensite`), `httpd` trên họ RHEL (`/etc/httpd`).\n- Virtual host cho phép nhiều site trên một máy.\n- Có thể làm reverse proxy bằng `mod_proxy`.\n\n```apache\n<VirtualHost *:80>\n    ServerName example.com\n    DocumentRoot /var/www/example\n    <Directory /var/www/example>\n        AllowOverride None\n        Require all granted\n    </Directory>\n</VirtualHost>\n```\nKiểm tra cú pháp: `apachectl configtest`.\n\n### Lỗi hay gặp\n- Bật `AllowOverride All` khắp nơi vì tiện, nhưng làm chậm (đọc `.htaccess` mỗi request) và khó kiểm soát; ưu tiên đặt cấu hình trong file chính.\n- Để mặc định hiển thị phiên bản (`ServerTokens`) và danh sách thư mục (`Options Indexes`).",
+  "lessons": [
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-10-3-apache-iis",
+    "ten": "10.3 — Log Apache httpd và IIS ở mức nhận biết: access_log/error_log, trường W3C, sc-substatus, time-taken, HTTPERR",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 10",
+    "kieu": "video"
+   }
+  ]
  },
  "Mạng & Giao thức › Tomcat": {
   "body": "Apache Tomcat là **servlet container** mã nguồn mở: nó chạy ứng dụng web Java (Servlet, JSP) đóng gói dạng file **WAR**. Tomcat nhận request HTTP, chuyển cho servlet xử lý và trả phản hồi.\n\n### Vì sao cần biết\nNhiều hệ thống Java doanh nghiệp vẫn chạy trên Tomcat (Spring Boot đóng gói sẵn Tomcat nhúng bên trong). DevOps cần biết triển khai, cấu hình bộ nhớ và đọc log của nó.\n\n### Cấu trúc thư mục chính\n- `bin/`: script khởi động (`startup.sh`, `catalina.sh`).\n- `conf/`: cấu hình, quan trọng nhất là `server.xml` (cổng, connector) và `web.xml`.\n- `webapps/`: nơi đặt file WAR để tự triển khai.\n- `logs/`: log, quan trọng là `catalina.out`.\n\n### Ý chính\n- Triển khai: copy `app.war` vào `webapps/`; context path lấy theo tên file.\n- Cấu hình bộ nhớ JVM qua `CATALINA_OPTS` hoặc `setenv.sh` (ví dụ `-Xms512m -Xmx1g`).\n- Thường đặt Nginx/Apache phía trước làm reverse proxy và kết thúc TLS.\n- Chạy Tomcat bằng người dùng riêng, dưới systemd hoặc trong container.\n\n### Lỗi hay gặp\n- Hết bộ nhớ (`OutOfMemoryError`) vì không đặt `-Xmx` phù hợp, hoặc container giới hạn thấp hơn heap đặt.\n- Mở cổng quản trị (manager) ra Internet với tài khoản mặc định.\n- Nhầm cổng 8080 (HTTP) và 8005 (shutdown): không bao giờ để cổng shutdown lộ ra ngoài.",
   "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-7-5-lab",
+    "ten": "7.5 — Lab: Nâng ứng dụng cũ lên Java 17 và Tomcat 10 (jakarta), test vẫn xanh",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 7",
+    "kieu": "lab"
+   },
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cau-truc-deploy",
     "ten": "1.2 — Cấu trúc dự án, web.xml & triển khai",
@@ -1139,7 +1181,15 @@
   ]
  },
  "Mạng & Giao thức › IIS": {
-  "body": "IIS (Internet Information Services) là web server của Microsoft, tích hợp sâu với Windows Server và chạy ứng dụng ASP.NET (cả .NET Framework lẫn .NET hiện đại). Quản trị qua giao diện IIS Manager hoặc tự động hoá bằng PowerShell.\n\n### Ý chính\n- **Site** và **Application Pool**: mỗi pool chạy các ứng dụng trong một tiến trình worker (`w3wp.exe`) riêng, cô lập lỗi và quyền.\n- Cấu hình lưu trong `web.config` (theo ứng dụng) và `applicationHost.config` (toàn máy chủ).\n- Gắn chứng chỉ TLS qua binding của site; có thể làm reverse proxy với mô-đun URL Rewrite + ARR.\n- Tự động hoá: mô-đun PowerShell `WebAdministration` hoặc `IISAdministration`.\n\n```powershell\nImport-Module WebAdministration\nGet-Website\nRestart-WebAppPool -Name \"DefaultAppPool\"\n```\n\n### Lỗi hay gặp\n- Cho Application Pool chạy bằng tài khoản có quyền quá rộng; nên dùng danh tính riêng với quyền tối thiểu.\n- Quên cài các tính năng Windows cần thiết (ví dụ ASP.NET) nên trả lỗi 500 khó hiểu.\n- Chỉnh tay trên từng máy IIS thay vì dùng script/cấu hình dùng chung, nên các máy lệch nhau."
+  "body": "IIS (Internet Information Services) là web server của Microsoft, tích hợp sâu với Windows Server và chạy ứng dụng ASP.NET (cả .NET Framework lẫn .NET hiện đại). Quản trị qua giao diện IIS Manager hoặc tự động hoá bằng PowerShell.\n\n### Ý chính\n- **Site** và **Application Pool**: mỗi pool chạy các ứng dụng trong một tiến trình worker (`w3wp.exe`) riêng, cô lập lỗi và quyền.\n- Cấu hình lưu trong `web.config` (theo ứng dụng) và `applicationHost.config` (toàn máy chủ).\n- Gắn chứng chỉ TLS qua binding của site; có thể làm reverse proxy với mô-đun URL Rewrite + ARR.\n- Tự động hoá: mô-đun PowerShell `WebAdministration` hoặc `IISAdministration`.\n\n```powershell\nImport-Module WebAdministration\nGet-Website\nRestart-WebAppPool -Name \"DefaultAppPool\"\n```\n\n### Lỗi hay gặp\n- Cho Application Pool chạy bằng tài khoản có quyền quá rộng; nên dùng danh tính riêng với quyền tối thiểu.\n- Quên cài các tính năng Windows cần thiết (ví dụ ASP.NET) nên trả lỗi 500 khó hiểu.\n- Chỉnh tay trên từng máy IIS thay vì dùng script/cấu hình dùng chung, nên các máy lệch nhau.",
+  "lessons": [
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-10-3-apache-iis",
+    "ten": "10.3 — Log Apache httpd và IIS ở mức nhận biết: access_log/error_log, trường W3C, sc-substatus, time-taken, HTTPERR",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 10",
+    "kieu": "video"
+   }
+  ]
  },
  "Mạng & Giao thức › GitHub": {
   "body": "GitHub là nền tảng lưu trữ kho Git phổ biến nhất, kèm bộ công cụ cộng tác và tự động hoá. Hiểu GitHub là hiểu cách phần lớn nhóm phần mềm hiện đại cộng tác và phát hành.\n\n### Ý chính\n- **Pull request (PR)**: đề xuất hợp nhất một nhánh, nơi diễn ra review, bình luận và chạy kiểm tra tự động.\n- **Bảo vệ nhánh** (branch protection / ruleset): bắt buộc review, bắt buộc check CI đạt, cấm đẩy thẳng và cấm force-push lên nhánh chính.\n- **CODEOWNERS**: tự gán người review theo đường dẫn.\n- **Issues & Projects**: theo dõi công việc; **Releases & tags**: đánh dấu phiên bản.\n- **GitHub Actions**: CI/CD chạy ngay trong kho (xem lộ trình CI/CD).\n- **Secrets**: lưu bí mật cho Actions; **Dependabot**: cập nhật phụ thuộc và cảnh báo lỗ hổng.\n- Công cụ dòng lệnh `gh` để làm việc với PR, issue, workflow từ terminal.\n\n```bash\ngh pr create --fill\ngh pr checks\ngh run list --limit 5\n```\n\n### Lỗi hay gặp\n- Commit bí mật lên kho công khai: bot quét thấy trong vài phút; xoá commit không đủ, phải thu hồi khoá.\n- Merge PR khi CI đỏ hoặc không ai review vì không bật bảo vệ nhánh.\n- Dùng token cá nhân quyền rộng cho pipeline thay vì token phạm vi hẹp hoặc OIDC.",
@@ -1154,7 +1204,7 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
@@ -1166,7 +1216,7 @@
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -1201,13 +1251,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-3-ssh",
     "ten": "9.3 — SSH: khoá, file cấu hình và đường hầm",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-4-scp-rsync",
     "ten": "9.4 — Chuyển file: scp, rsync và dấu gạch chéo cuối",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1224,7 +1274,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-5-tuong-lua",
     "ten": "9.5 — Tường lửa, và gói tin thật ra dừng ở đâu",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1235,13 +1285,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-1-bon-khuon",
@@ -1273,7 +1323,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1281,34 +1331,28 @@
   "body": "AWS (Amazon Web Services) là nền tảng đám mây lớn nhất thế giới: bạn thuê máy chủ, lưu trữ, mạng, cơ sở dữ liệu theo giờ hoặc theo lượng dùng thay vì tự mua phần cứng. Với DevOps, AWS là nơi bạn sẽ gặp gần như mọi mô hình hạ tầng.\n\n### Các dịch vụ nền tảng cần biết trước\n- **EC2**: máy ảo. Bạn chọn loại instance (CPU/RAM), AMI (ảnh hệ điều hành), key pair để SSH và security group làm tường lửa.\n- **S3**: kho lưu trữ đối tượng (object storage), bền vững và rẻ, dùng cho file tĩnh, backup, log, artifact.\n- **VPC**: mạng riêng ảo của bạn, gồm subnet, bảng định tuyến, internet gateway, NAT gateway.\n- **IAM**: người dùng, nhóm, role, policy. Nguyên tắc là cấp quyền tối thiểu cho từng việc.\n- **RDS**: cơ sở dữ liệu quản lý sẵn (PostgreSQL, MySQL...) với sao lưu và bản sao đọc.\n- Thêm vào đó: **ELB** (cân bằng tải), **Route 53** (DNS), **CloudWatch** (log và chỉ số), **Lambda** (serverless).\n\n### Mô hình trách nhiệm chung\nAWS lo phần cứng, trung tâm dữ liệu và tầng ảo hoá; bạn lo cấu hình, quyền truy cập, dữ liệu và vá hệ điều hành trên EC2. Phần lớn sự cố bảo mật trên cloud đến từ cấu hình sai của người dùng, không phải từ nhà cung cấp.\n\n### Lỗi hay gặp\n- Dùng tài khoản root cho công việc hằng ngày và không bật MFA.\n- Để bucket S3 công khai nhầm, hoặc để lộ access key trong repo.\n- Quên tắt tài nguyên thử nghiệm, nhận hoá đơn bất ngờ. Hãy đặt budget và cảnh báo chi phí ngay từ ngày đầu.\n\n### Tự kiểm tra\n- Security group khác NACL ở điểm nào?\n- Khi nào nên dùng EC2, khi nào nên dùng Lambda?",
   "lessons": [
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-6-ban-do-cloud",
+    "ten": "0.6 — Bản đồ cloud: AWS, Azure, Google Cloud, Cloudflare và VPS",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
    },
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-2-1-storage",
-    "ten": "2.1 — Lưu trữ: S3 & EBS",
-    "nguon": "Cloud Computing · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-4-1-compute-storage",
-    "ten": "4.1 — Điện toán & lưu trữ đám mây",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-1-khai-niem",
+    "ten": "1.1 — User, group, role và policy",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "video"
    }
   ]
  },
  "Cloud Providers › Google Cloud / Azure": {
   "body": "Google Cloud (GCP) và Microsoft Azure là hai nhà cung cấp cloud lớn bên cạnh AWS. Khái niệm cốt lõi giống nhau; khác là tên gọi và cách tổ chức tài nguyên. Học một cloud kỹ thì chuyển sang cloud khác chủ yếu là học lại từ vựng.\n\n### Bảng đối chiếu thường gặp\n- Máy ảo: EC2 (AWS), Compute Engine (GCP), Virtual Machines (Azure).\n- Object storage: S3, Cloud Storage, Blob Storage.\n- Serverless function: Lambda, Cloud Functions, Azure Functions.\n- Kubernetes quản lý: EKS, GKE, AKS.\n- Quản lý danh tính: IAM, Cloud IAM, Microsoft Entra ID cùng Azure RBAC.\n\n### Khi nào chọn cái nào\nThường quyết định theo bối cảnh: công ty đã dùng Microsoft 365 và Active Directory thì Azure thuận tiện; nhóm dữ liệu/ML hay dùng BigQuery thì nghiêng về GCP; thị trường việc làm và hệ sinh thái rộng nhất vẫn là AWS. Nhiều doanh nghiệp dùng đa cloud, nên Terraform hoặc Kubernetes giúp giảm phụ thuộc vào một nhà.\n\n### Lỗi hay gặp\nDịch máy móc kiến trúc từ AWS sang Azure/GCP mà không để ý khác biệt về mô hình mạng, phạm vi (project/subscription/resource group) và cách tính phí.",
   "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-6-ban-do-cloud",
+    "ten": "0.6 — Bản đồ cloud: AWS, Azure, Google Cloud, Cloudflare và VPS",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
+   },
    {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-2-1-service-deployment-models",
     "ten": "2.1 — Mô hình dịch vụ & triển khai",
@@ -1332,7 +1376,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-2-may-nhan",
     "ten": "0.2 — Cái máy nhận lần deploy",
     "nguon": "Deploy lên VPS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-1-dung-may",
@@ -1349,19 +1393,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-4-gioi-han-cdn",
     "ten": "8.4 — Giới hạn của CDN: timeout, kích thước và nội dung động",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-4-cdn-tep-tinh",
     "ten": "12.4 — CDN và tệp tĩnh: header cache, đổi tên khi đổi nội dung, và kho object",
     "nguon": "Deploy lên VPS · Chương 12",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-12-1-terraform",
+    "ten": "12.1 — Terraform: VPS, tường lửa, DNS Cloudflare, quy tắc WAF, bucket R2, state từ xa trên R2",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 12",
+    "kieu": "bai-doc"
    },
    {
     "href": "/simulation?scenario=caching",
@@ -1372,10 +1422,32 @@
   ]
  },
  "Cloud Providers › Google Cloud": {
-  "body": "Google Cloud Platform (GCP) nổi bật ở Kubernetes, dữ liệu và hạ tầng mạng. Google là nơi sinh ra Kubernetes nên GKE (Google Kubernetes Engine) được xem là bản Kubernetes quản lý trưởng thành, có chế độ Autopilot do Google lo cả node.\n\n### Dịch vụ tiêu biểu\n- **Compute Engine**: máy ảo; **Cloud Run**: chạy container theo kiểu serverless, tự co giãn về 0; **Cloud Functions**: hàm theo sự kiện.\n- **BigQuery**: kho dữ liệu phân tích, truy vấn SQL trên khối lượng rất lớn, trả tiền theo lượng dữ liệu quét hoặc theo slot.\n- **Spanner**: cơ sở dữ liệu quan hệ phân tán toàn cầu, nhất quán mạnh.\n- **Cloud Storage**, **Pub/Sub**, **Cloud SQL**.\n\n### Tổ chức tài nguyên\nTài nguyên nằm trong **project**; project nằm trong folder và organization. Quyền cấp qua IAM, thường dùng service account cho máy móc. Với CI/CD nên dùng Workload Identity Federation thay cho tải file khoá service account.\n\n### Lỗi hay gặp\nTạo file khoá JSON của service account rồi để trong repo; chạy truy vấn BigQuery quét cả bảng lớn mà không đặt giới hạn chi phí."
+  "body": "Google Cloud Platform (GCP) nổi bật ở Kubernetes, dữ liệu và hạ tầng mạng. Google là nơi sinh ra Kubernetes nên GKE (Google Kubernetes Engine) được xem là bản Kubernetes quản lý trưởng thành, có chế độ Autopilot do Google lo cả node.\n\n### Dịch vụ tiêu biểu\n- **Compute Engine**: máy ảo; **Cloud Run**: chạy container theo kiểu serverless, tự co giãn về 0; **Cloud Functions**: hàm theo sự kiện.\n- **BigQuery**: kho dữ liệu phân tích, truy vấn SQL trên khối lượng rất lớn, trả tiền theo lượng dữ liệu quét hoặc theo slot.\n- **Spanner**: cơ sở dữ liệu quan hệ phân tán toàn cầu, nhất quán mạnh.\n- **Cloud Storage**, **Pub/Sub**, **Cloud SQL**.\n\n### Tổ chức tài nguyên\nTài nguyên nằm trong **project**; project nằm trong folder và organization. Quyền cấp qua IAM, thường dùng service account cho máy móc. Với CI/CD nên dùng Workload Identity Federation thay cho tải file khoá service account.\n\n### Lỗi hay gặp\nTạo file khoá JSON của service account rồi để trong repo; chạy truy vấn BigQuery quét cả bảng lớn mà không đặt giới hạn chi phí.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-6-ban-do-cloud",
+    "ten": "0.6 — Bản đồ cloud: AWS, Azure, Google Cloud, Cloudflare và VPS",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
+   }
+  ]
  },
  "Cloud Providers › Azure": {
-  "body": "Azure là cloud lớn thứ hai, mạnh nhất khi doanh nghiệp đã dùng hệ sinh thái Microsoft: Windows Server, SQL Server, .NET, Microsoft 365 và Active Directory.\n\n### Khái niệm cần biết\n- **Tenant và Microsoft Entra ID** (trước đây là Azure AD): nơi quản lý danh tính người dùng.\n- **Subscription** và **Resource Group**: subscription là ranh giới thanh toán; resource group gom các tài nguyên cùng vòng đời để quản lý và xoá cùng lúc.\n- **Azure RBAC**: gán vai trò cho người hoặc managed identity ở một phạm vi (subscription, resource group, tài nguyên).\n- Dịch vụ phổ biến: Virtual Machines, App Service, Azure Functions, AKS (Kubernetes), Blob Storage, Azure SQL Database.\n- **Azure DevOps** (Repos, Pipelines, Boards) là bộ công cụ DevOps riêng; Terraform và Bicep (ngôn ngữ IaC riêng của Azure) đều dùng được để dựng hạ tầng.\n\n### Lỗi hay gặp\nDùng secret cứng cho ứng dụng thay vì Managed Identity; để mọi người có vai trò Owner ở mức subscription."
+  "body": "Azure là cloud lớn thứ hai, mạnh nhất khi doanh nghiệp đã dùng hệ sinh thái Microsoft: Windows Server, SQL Server, .NET, Microsoft 365 và Active Directory.\n\n### Khái niệm cần biết\n- **Tenant và Microsoft Entra ID** (trước đây là Azure AD): nơi quản lý danh tính người dùng.\n- **Subscription** và **Resource Group**: subscription là ranh giới thanh toán; resource group gom các tài nguyên cùng vòng đời để quản lý và xoá cùng lúc.\n- **Azure RBAC**: gán vai trò cho người hoặc managed identity ở một phạm vi (subscription, resource group, tài nguyên).\n- Dịch vụ phổ biến: Virtual Machines, App Service, Azure Functions, AKS (Kubernetes), Blob Storage, Azure SQL Database.\n- **Azure DevOps** (Repos, Pipelines, Boards) là bộ công cụ DevOps riêng; Terraform và Bicep (ngôn ngữ IaC riêng của Azure) đều dùng được để dựng hạ tầng.\n\n### Lỗi hay gặp\nDùng secret cứng cho ứng dụng thay vì Managed Identity; để mọi người có vai trò Owner ở mức subscription.",
+  "lessons": [
+   {
+    "href": "/courses/azure-devops/learn?lessonSlug=azd-0-1-lab",
+    "ten": "0.1 — Dựng lab: tài khoản miễn phí, ngân sách và cảnh báo trước tiên, Azure CLI, tổ chức Azure DevOps",
+    "nguon": "Azure & Azure DevOps for AWS learners · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-6-ban-do-cloud",
+    "ten": "0.6 — Bản đồ cloud: AWS, Azure, Google Cloud, Cloudflare và VPS",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
+   }
+  ]
  },
  "Cloud Providers › DigitalOcean": {
   "body": "DigitalOcean là nhà cung cấp cloud hướng tới lập trình viên: giao diện gọn, tài liệu rõ, giá dễ đoán.\n\n### Sản phẩm chính\n- **Droplets**: VPS Linux theo cấu hình CPU/RAM cố định.\n- **DOKS**: Kubernetes quản lý.\n- **App Platform**: PaaS, đưa repo hoặc container vào là chạy, tự build từ Git.\n- **Spaces**: object storage tương thích S3 (kèm CDN).\n- **Managed Databases**: PostgreSQL, MySQL, Redis... có sao lưu và failover.\n- **Load Balancer, Volumes, VPC, Firewall** và API/CLI (`doctl`) để tự động hoá.\n\n### Khi nào hợp\nỨng dụng nhỏ đến vừa, nhóm ít người, cần lên nhanh mà không muốn học cả trăm dịch vụ của cloud lớn. Có Terraform provider chính thức nên dễ chuyển sang quản lý bằng mã.\n\n### Lưu ý\nHệ sinh thái dịch vụ hẹp hơn AWS: nếu cần dịch vụ chuyên biệt (data lake, ML quản lý, IAM chi tiết) bạn sẽ chạm trần sớm. Hãy chọn kích cỡ dựa trên đo đạc chứ không đoán.",
@@ -1408,14 +1480,6 @@
  "Serverless › AWS Lambda / Azure Functions / GCP Functions": {
   "body": "Serverless function (FaaS) cho phép bạn chỉ viết hàm, đưa cho nhà cung cấp, và họ chạy nó khi có sự kiện: một request HTTP, một file lên S3, một tin nhắn trong hàng đợi, một lịch hẹn. Bạn không quản lý máy chủ, hệ điều hành hay việc co giãn; trả tiền theo số lần gọi và thời gian chạy.\n\n### Ba dịch vụ phổ biến\nAWS Lambda, Azure Functions, Google Cloud Functions (và Cloud Run functions). Cách dùng giống nhau: một handler nhận `event`, trả kết quả.\n\n```js\n// AWS Lambda (Node.js), kích hoạt qua API Gateway\nexport const handler = async (event) => {\n  const name = event.queryStringParameters?.name ?? \"bạn\";\n  return { statusCode: 200, body: JSON.stringify({ message: `Xin chào ${name}` }) };\n};\n```\n\n### Ý chính\n- **Co giãn tự động**, kể cả về 0 khi không có tải.\n- **Cold start**: lần gọi đầu sau thời gian nghỉ phải khởi tạo môi trường nên chậm hơn; ảnh hưởng nhiều hơn với runtime nặng.\n- **Giới hạn**: thời gian chạy tối đa, bộ nhớ, kích thước gói, không giữ trạng thái giữa các lần gọi (stateless).\n- Trạng thái đặt ở dịch vụ ngoài (database, S3, cache).\n\n### Lỗi hay gặp\n- Mở kết nối database mới mỗi lần gọi làm cạn số kết nối; cần connection pooling/proxy.\n- Tác vụ chạy lâu vượt giới hạn thời gian.\n- Chi phí bất ngờ khi hàm bị gọi vòng lặp (hàm kích hoạt chính nó).\n\n### Tự kiểm tra\nKhi nào serverless không hợp, so với một VPS chạy liên tục?",
   "lessons": [
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
    {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-6-1-cloud-native",
     "ten": "6.1 — Kiến trúc cloud-native",
@@ -1450,7 +1514,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-2-2-git-push-de-deploy",
     "ten": "2.2 — Deploy bằng một lệnh git push",
     "nguon": "Deploy lên VPS · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
@@ -1472,18 +1536,16 @@
     "ma": "CLC301c"
    },
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
     "ten": "14.3 — Chọn nền tảng: VPS, PaaS, serverless hay Kubernetes, với giá thật",
     "nguon": "Deploy lên VPS · Chương 14",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-4-space-serverless",
+    "ten": "4.4 — Kiến trúc space-based và serverless",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -1523,25 +1585,129 @@
   ]
  },
  "Provisioning (IaC) › Terraform": {
-  "body": "Terraform (HashiCorp) là công cụ Infrastructure as Code khai báo: bạn mô tả hạ tầng mong muốn bằng ngôn ngữ HCL, Terraform tính ra khác biệt so với hiện trạng và thực hiện thay đổi qua API của nhà cung cấp (AWS, GCP, Azure, Cloudflare, DigitalOcean, Kubernetes... đều có provider).\n\n### Vòng lặp công việc\n```bash\nterraform init      # tải provider, cấu hình backend\nterraform plan      # xem sẽ thêm/sửa/xoá gì (chưa làm gì cả)\nterraform apply     # thực hiện thay đổi\nterraform destroy   # gỡ toàn bộ\n```\n\n```hcl\nprovider \"aws\" { region = \"ap-southeast-1\" }\n\nresource \"aws_s3_bucket\" \"assets\" {\n  bucket = \"ten-bucket-duy-nhat-cua-ban\"\n}\n```\n\n### Ý chính\n- **State file** ghi lại tài nguyên Terraform đang quản lý và ánh xạ chúng với tài nguyên thật. Mất hoặc hỏng state là mất khả năng quản lý đúng. Dùng **remote backend có khoá** (S3 + khoá, Terraform Cloud...) khi làm nhóm.\n- State có thể chứa dữ liệu nhạy cảm: mã hoá và hạn chế quyền đọc.\n- **Biến, output, module**: tái sử dụng cấu hình, tách môi trường.\n- **Drift**: hạ tầng bị sửa tay ngoài Terraform; `plan` sẽ cho thấy khác biệt.\n- Từ 2023 giấy phép của Terraform chuyển sang BSL; cộng đồng có nhánh mã nguồn mở **OpenTofu** với cú pháp và quy trình gần như tương thích.\n\n### Lỗi hay gặp\n- Chạy `apply` mà không đọc kỹ `plan` (đặc biệt các dòng `destroy` hoặc `replace`).\n- Commit state hoặc file `.tfvars` có bí mật vào Git.\n- Hai người chạy `apply` cùng lúc khi không có khoá state.\n\n### Tự kiểm tra\n- State dùng để làm gì và vì sao không nên sửa tay?\n- `plan` khác `apply` thế nào?"
+  "body": "Terraform (HashiCorp) là công cụ Infrastructure as Code khai báo: bạn mô tả hạ tầng mong muốn bằng ngôn ngữ HCL, Terraform tính ra khác biệt so với hiện trạng và thực hiện thay đổi qua API của nhà cung cấp (AWS, GCP, Azure, Cloudflare, DigitalOcean, Kubernetes... đều có provider).\n\n### Vòng lặp công việc\n```bash\nterraform init      # tải provider, cấu hình backend\nterraform plan      # xem sẽ thêm/sửa/xoá gì (chưa làm gì cả)\nterraform apply     # thực hiện thay đổi\nterraform destroy   # gỡ toàn bộ\n```\n\n```hcl\nprovider \"aws\" { region = \"ap-southeast-1\" }\n\nresource \"aws_s3_bucket\" \"assets\" {\n  bucket = \"ten-bucket-duy-nhat-cua-ban\"\n}\n```\n\n### Ý chính\n- **State file** ghi lại tài nguyên Terraform đang quản lý và ánh xạ chúng với tài nguyên thật. Mất hoặc hỏng state là mất khả năng quản lý đúng. Dùng **remote backend có khoá** (S3 + khoá, Terraform Cloud...) khi làm nhóm.\n- State có thể chứa dữ liệu nhạy cảm: mã hoá và hạn chế quyền đọc.\n- **Biến, output, module**: tái sử dụng cấu hình, tách môi trường.\n- **Drift**: hạ tầng bị sửa tay ngoài Terraform; `plan` sẽ cho thấy khác biệt.\n- Từ 2023 giấy phép của Terraform chuyển sang BSL; cộng đồng có nhánh mã nguồn mở **OpenTofu** với cú pháp và quy trình gần như tương thích.\n\n### Lỗi hay gặp\n- Chạy `apply` mà không đọc kỹ `plan` (đặc biệt các dòng `destroy` hoặc `replace`).\n- Commit state hoặc file `.tfvars` có bí mật vào Git.\n- Hai người chạy `apply` cùng lúc khi không có khoá state.\n\n### Tự kiểm tra\n- State dùng để làm gì và vì sao không nên sửa tay?\n- `plan` khác `apply` thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-2-hcl",
+    "ten": "2.2 — HCL: block, đối số, biểu thức, kiểu dữ liệu",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-4-vong-doi",
+    "ten": "2.4 — Vòng đời: init, plan, apply, destroy, và đọc một bản plan",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-4-1-state-la-gi",
+    "ten": "4.1 — State là gì và vì sao Terraform cần nó",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Provisioning (IaC) › Pulumi": {
-  "body": "Pulumi là công cụ IaC cho phép viết hạ tầng bằng ngôn ngữ lập trình thật: TypeScript, Python, Go, C#, Java hoặc YAML, thay vì HCL của Terraform.\n\n```ts\nimport * as aws from \"@pulumi/aws\";\n\nconst bucket = new aws.s3.Bucket(\"assets\");\nexport const bucketName = bucket.id;\n```\n\n### Khác Terraform ở đâu\n- Dùng vòng lặp, hàm, lớp, kiểm thử đơn vị và thư viện sẵn có của ngôn ngữ, thay vì cú pháp riêng.\n- Vẫn là mô hình khai báo: chương trình mô tả đồ thị tài nguyên mong muốn, `pulumi preview` cho thấy thay đổi, `pulumi up` áp dụng.\n- Lưu **state** ở Pulumi Cloud hoặc backend tự chọn (S3, Azure Blob, hệ thống file cục bộ).\n- Có `Output<T>` cho giá trị chỉ biết sau khi tạo tài nguyên; cần dùng `.apply()` hoặc template để xử lý.\n\n### Khi nào chọn\nNhóm mạnh về lập trình, hạ tầng logic phức tạp (nhiều điều kiện, lặp), muốn dùng chung công cụ test với ứng dụng. Đổi lại cộng đồng và nguồn mẫu nhỏ hơn Terraform.\n\n### Lỗi hay gặp\nDùng ngôn ngữ quá \"thông minh\" nên cấu hình khó đọc; quên rằng giá trị Output chưa có lúc chạy chương trình nên không thể so sánh hay in trực tiếp."
+  "body": "Pulumi là công cụ IaC cho phép viết hạ tầng bằng ngôn ngữ lập trình thật: TypeScript, Python, Go, C#, Java hoặc YAML, thay vì HCL của Terraform.\n\n```ts\nimport * as aws from \"@pulumi/aws\";\n\nconst bucket = new aws.s3.Bucket(\"assets\");\nexport const bucketName = bucket.id;\n```\n\n### Khác Terraform ở đâu\n- Dùng vòng lặp, hàm, lớp, kiểm thử đơn vị và thư viện sẵn có của ngôn ngữ, thay vì cú pháp riêng.\n- Vẫn là mô hình khai báo: chương trình mô tả đồ thị tài nguyên mong muốn, `pulumi preview` cho thấy thay đổi, `pulumi up` áp dụng.\n- Lưu **state** ở Pulumi Cloud hoặc backend tự chọn (S3, Azure Blob, hệ thống file cục bộ).\n- Có `Output<T>` cho giá trị chỉ biết sau khi tạo tài nguyên; cần dùng `.apply()` hoặc template để xử lý.\n\n### Khi nào chọn\nNhóm mạnh về lập trình, hạ tầng logic phức tạp (nhiều điều kiện, lặp), muốn dùng chung công cụ test với ứng dụng. Đổi lại cộng đồng và nguồn mẫu nhỏ hơn Terraform.\n\n### Lỗi hay gặp\nDùng ngôn ngữ quá \"thông minh\" nên cấu hình khó đọc; quên rằng giá trị Output chưa có lúc chạy chương trình nên không thể so sánh hay in trực tiếp.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-5-pulumi-cdk",
+    "ten": "1.5 — Pulumi và CDK trong một giờ: hạ tầng bằng ngôn ngữ lập trình thật",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Provisioning (IaC) › AWS CDK / CloudFormation": {
-  "body": "Mỗi cloud có IaC riêng. Với AWS có **CloudFormation** và **AWS CDK**.\n\n### CloudFormation\nBạn viết **template** (YAML hoặc JSON) mô tả tài nguyên; AWS tạo một **stack** và quản lý vòng đời nó, có rollback tự động khi lỗi. Có **change set** để xem trước thay đổi và **drift detection** để phát hiện sửa tay.\n\n```yaml\nResources:\n  AssetsBucket:\n    Type: AWS::S3::Bucket\n```\n\n### AWS CDK\nViết hạ tầng bằng TypeScript, Python, Java, C#, Go. CDK **tổng hợp (synthesize)** ra template CloudFormation rồi triển khai (`cdk synth`, `cdk diff`, `cdk deploy`). Có **construct** cấp cao gói sẵn các mẫu tốt (ví dụ một dịch vụ Fargate sau load balancer chỉ vài dòng).\n\n### So với Terraform\n- Trạng thái do AWS giữ trong stack, bạn không phải quản lý state file.\n- Chỉ dùng cho AWS; Terraform dùng được đa nhà cung cấp.\n- Tính năng AWS mới thường có trong CloudFormation sớm.\n\n### Lỗi hay gặp\nMột stack có quá nhiều tài nguyên chạm giới hạn; thay đổi tên logic của tài nguyên làm CloudFormation thay thế (xoá rồi tạo lại) tài nguyên có dữ liệu."
+  "body": "Mỗi cloud có IaC riêng. Với AWS có **CloudFormation** và **AWS CDK**.\n\n### CloudFormation\nBạn viết **template** (YAML hoặc JSON) mô tả tài nguyên; AWS tạo một **stack** và quản lý vòng đời nó, có rollback tự động khi lỗi. Có **change set** để xem trước thay đổi và **drift detection** để phát hiện sửa tay.\n\n```yaml\nResources:\n  AssetsBucket:\n    Type: AWS::S3::Bucket\n```\n\n### AWS CDK\nViết hạ tầng bằng TypeScript, Python, Java, C#, Go. CDK **tổng hợp (synthesize)** ra template CloudFormation rồi triển khai (`cdk synth`, `cdk diff`, `cdk deploy`). Có **construct** cấp cao gói sẵn các mẫu tốt (ví dụ một dịch vụ Fargate sau load balancer chỉ vài dòng).\n\n### So với Terraform\n- Trạng thái do AWS giữ trong stack, bạn không phải quản lý state file.\n- Chỉ dùng cho AWS; Terraform dùng được đa nhà cung cấp.\n- Tính năng AWS mới thường có trong CloudFormation sớm.\n\n### Lỗi hay gặp\nMột stack có quá nhiều tài nguyên chạm giới hạn; thay đổi tên logic của tài nguyên làm CloudFormation thay thế (xoá rồi tạo lại) tài nguyên có dữ liệu.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-3-chon",
+    "ten": "1.3 — Toàn cảnh: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Salt, Nix",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-5-pulumi-cdk",
+    "ten": "1.5 — Pulumi và CDK trong một giờ: hạ tầng bằng ngôn ngữ lập trình thật",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Provisioning (IaC) › Pulumi — IaC bằng ngôn ngữ lập trình": {
-  "body": "Pulumi biến hạ tầng thành chương trình. Thay vì khối cấu hình tĩnh, bạn dùng đầy đủ ngôn ngữ như TypeScript hay Python.\n\n### Khái niệm chính\n- **Project**: thư mục chứa chương trình và `Pulumi.yaml`.\n- **Stack**: một bản triển khai của project (dev, staging, prod), mỗi stack có cấu hình và state riêng.\n- **Config và secrets**: `pulumi config set --secret dbPassword ...` lưu giá trị đã mã hoá.\n- **Component resource**: gói nhiều tài nguyên thành một đơn vị tái sử dụng (giống module).\n- **Stack reference**: đọc output của stack khác.\n\n```python\nimport pulumi\nimport pulumi_aws as aws\n\nbucket = aws.s3.Bucket(\"assets\")\npulumi.export(\"bucket_name\", bucket.id)\n```\n\n### Quy trình\n`pulumi preview` rồi `pulumi up`; tích hợp CI để chạy preview trên pull request. Kiểm thử bằng framework quen thuộc (Jest, pytest) với mock.\n\n### Lỗi hay gặp\nDùng logic không xác định (random, thời gian hiện tại) trong chương trình khiến mỗi lần chạy ra kết quả khác; lưu state cục bộ rồi mất máy."
+  "body": "Pulumi biến hạ tầng thành chương trình. Thay vì khối cấu hình tĩnh, bạn dùng đầy đủ ngôn ngữ như TypeScript hay Python.\n\n### Khái niệm chính\n- **Project**: thư mục chứa chương trình và `Pulumi.yaml`.\n- **Stack**: một bản triển khai của project (dev, staging, prod), mỗi stack có cấu hình và state riêng.\n- **Config và secrets**: `pulumi config set --secret dbPassword ...` lưu giá trị đã mã hoá.\n- **Component resource**: gói nhiều tài nguyên thành một đơn vị tái sử dụng (giống module).\n- **Stack reference**: đọc output của stack khác.\n\n```python\nimport pulumi\nimport pulumi_aws as aws\n\nbucket = aws.s3.Bucket(\"assets\")\npulumi.export(\"bucket_name\", bucket.id)\n```\n\n### Quy trình\n`pulumi preview` rồi `pulumi up`; tích hợp CI để chạy preview trên pull request. Kiểm thử bằng framework quen thuộc (Jest, pytest) với mock.\n\n### Lỗi hay gặp\nDùng logic không xác định (random, thời gian hiện tại) trong chương trình khiến mỗi lần chạy ra kết quả khác; lưu state cục bộ rồi mất máy.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-5-pulumi-cdk",
+    "ten": "1.5 — Pulumi và CDK trong một giờ: hạ tầng bằng ngôn ngữ lập trình thật",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Provisioning (IaC) › Tổng quan Provisioning Infrastructure": {
-  "body": "Provisioning là việc **tạo ra** hạ tầng: mạng, máy chủ, database, DNS, quyền truy cập. Làm bằng tay (bấm console) thì chậm, khó lặp lại và dễ sai; Infrastructure as Code (IaC) mô tả hạ tầng bằng file, đặt trong Git, và để công cụ thực hiện.\n\n### Phân biệt ba việc\n- **Provisioning**: tạo tài nguyên (Terraform, Pulumi, CloudFormation).\n- **Configuration management**: cấu hình bên trong máy, như cài gói, ghi file, bật dịch vụ (Ansible, Puppet, Chef).\n- **Dựng image**: đóng gói sẵn máy đã cấu hình (Packer, Dockerfile).\n\n### Khai báo và mệnh lệnh\nKhai báo: bạn nêu trạng thái mong muốn, công cụ tự tính bước. Mệnh lệnh: bạn viết từng bước (script bash). Khai báo dễ chạy lại an toàn vì công cụ chỉ làm phần chênh lệch.\n\n### Lợi ích\nTái lập môi trường nhanh, review thay đổi qua pull request, lịch sử trong Git, giảm \"snowflake server\" (máy cấu hình tay không ai nhớ), dễ khôi phục sau sự cố.\n\n### Lỗi hay gặp\nVừa dùng IaC vừa sửa tay trên console gây drift; để bí mật nằm trong mã; không tách môi trường nên một lệnh sai ảnh hưởng production."
+  "body": "Provisioning là việc **tạo ra** hạ tầng: mạng, máy chủ, database, DNS, quyền truy cập. Làm bằng tay (bấm console) thì chậm, khó lặp lại và dễ sai; Infrastructure as Code (IaC) mô tả hạ tầng bằng file, đặt trong Git, và để công cụ thực hiện.\n\n### Phân biệt ba việc\n- **Provisioning**: tạo tài nguyên (Terraform, Pulumi, CloudFormation).\n- **Configuration management**: cấu hình bên trong máy, như cài gói, ghi file, bật dịch vụ (Ansible, Puppet, Chef).\n- **Dựng image**: đóng gói sẵn máy đã cấu hình (Packer, Dockerfile).\n\n### Khai báo và mệnh lệnh\nKhai báo: bạn nêu trạng thái mong muốn, công cụ tự tính bước. Mệnh lệnh: bạn viết từng bước (script bash). Khai báo dễ chạy lại an toàn vì công cụ chỉ làm phần chênh lệch.\n\n### Lợi ích\nTái lập môi trường nhanh, review thay đổi qua pull request, lịch sử trong Git, giảm \"snowflake server\" (máy cấu hình tay không ai nhớ), dễ khôi phục sau sự cố.\n\n### Lỗi hay gặp\nVừa dùng IaC vừa sửa tay trên console gây drift; để bí mật nằm trong mã; không tách môi trường nên một lệnh sai ảnh hưởng production.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-1-khai-bao",
+    "ten": "1.1 — Khai báo vs mệnh lệnh, và ý tưởng trạng thái mong muốn",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-2-cap-phat-cau-hinh",
+    "ten": "1.2 — Cấp phát vs quản lý cấu hình vs dựng image",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-3-chon",
+    "ten": "1.3 — Toàn cảnh: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Salt, Nix",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Configuration Management › Ansible": {
-  "body": "Ansible cấu hình máy chủ theo **playbook** viết bằng YAML. Nó **agentless**: chỉ cần SSH (và Python trên máy đích) từ máy điều khiển, không cài agent lên máy được quản lý.\n\n### Thành phần\n- **Inventory**: danh sách máy và nhóm (`web`, `db`).\n- **Playbook**: danh sách play, mỗi play áp một tập task lên một nhóm máy.\n- **Module**: đơn vị công việc có sẵn (`apt`, `copy`, `template`, `service`, `user`...).\n- **Handler**: tác vụ chỉ chạy khi có thay đổi, ví dụ reload nginx sau khi sửa cấu hình.\n- **Role**: đóng gói task, biến, template để tái sử dụng.\n\n```yaml\n- hosts: web\n  become: true\n  tasks:\n    - name: Cài nginx\n      ansible.builtin.apt:\n        name: nginx\n        state: present\n        update_cache: true\n    - name: Bật và khởi động nginx\n      ansible.builtin.service:\n        name: nginx\n        state: started\n        enabled: true\n```\n\n```bash\nansible-playbook -i inventory.ini site.yml --check --diff   # chạy thử\n```\n\n### Ý chính\nTask nên **idempotent**: chạy lại lần hai không đổi gì thêm nếu máy đã đúng. Module chuẩn làm được điều này, còn `shell` và `command` thì không tự đảm bảo.\n\n### Lỗi hay gặp\nLạm dụng `shell` khiến playbook báo \"changed\" mãi; để mật khẩu trong playbook thay vì dùng Ansible Vault."
+  "body": "Ansible cấu hình máy chủ theo **playbook** viết bằng YAML. Nó **agentless**: chỉ cần SSH (và Python trên máy đích) từ máy điều khiển, không cài agent lên máy được quản lý.\n\n### Thành phần\n- **Inventory**: danh sách máy và nhóm (`web`, `db`).\n- **Playbook**: danh sách play, mỗi play áp một tập task lên một nhóm máy.\n- **Module**: đơn vị công việc có sẵn (`apt`, `copy`, `template`, `service`, `user`...).\n- **Handler**: tác vụ chỉ chạy khi có thay đổi, ví dụ reload nginx sau khi sửa cấu hình.\n- **Role**: đóng gói task, biến, template để tái sử dụng.\n\n```yaml\n- hosts: web\n  become: true\n  tasks:\n    - name: Cài nginx\n      ansible.builtin.apt:\n        name: nginx\n        state: present\n        update_cache: true\n    - name: Bật và khởi động nginx\n      ansible.builtin.service:\n        name: nginx\n        state: started\n        enabled: true\n```\n\n```bash\nansible-playbook -i inventory.ini site.yml --check --diff   # chạy thử\n```\n\n### Ý chính\nTask nên **idempotent**: chạy lại lần hai không đổi gì thêm nếu máy đã đúng. Module chuẩn làm được điều này, còn `shell` và `command` thì không tự đảm bảo.\n\n### Lỗi hay gặp\nLạm dụng `shell` khiến playbook báo \"changed\" mãi; để mật khẩu trong playbook thay vì dùng Ansible Vault.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-7-1-inventory",
+    "ten": "7.1 — Inventory, kết nối và lệnh ad-hoc",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook",
+    "ten": "7.2 — Playbook, task, module và handler",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-8-1-role",
+    "ten": "8.1 — Role và collection: cấu trúc, defaults, phụ thuộc, Galaxy",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Configuration Management › Chef / Puppet": {
-  "body": "Chef và Puppet là hai công cụ configuration management ra đời trước Ansible và theo mô hình **agent**: mỗi máy chạy một agent, định kỳ kéo cấu hình về và đưa máy về trạng thái mong muốn.\n\n### Puppet\nDùng ngôn ngữ khai báo riêng (manifest). Puppet agent hỏi **Puppet Server** (catalog) rồi áp dụng; mạnh về mô hình trạng thái mong muốn và báo cáo tuân thủ trên số lượng máy rất lớn.\n\n### Chef\nCấu hình viết bằng Ruby (recipe gom thành cookbook). Chef Infra Client chạy trên node, lấy cookbook từ Chef Infra Server.\n\n### So với Ansible\n- Agent chạy định kỳ giúp phát hiện và tự sửa drift mà không cần ai bấm chạy; đổi lại phải cài và vận hành agent và máy chủ trung tâm.\n- Đường cong học lớn hơn (ngôn ngữ riêng, hạ tầng đi kèm).\n- Các hệ cũ ở doanh nghiệp lớn vẫn dùng nhiều; dự án mới thường chọn Ansible, hoặc Terraform cùng container.\n\n### Khi nào học\nKhi công ty bạn đang vận hành sẵn. Nguyên lý bạn cần nắm (trạng thái mong muốn, idempotent) giống nhau ở mọi công cụ."
+  "body": "Chef và Puppet là hai công cụ configuration management ra đời trước Ansible và theo mô hình **agent**: mỗi máy chạy một agent, định kỳ kéo cấu hình về và đưa máy về trạng thái mong muốn.\n\n### Puppet\nDùng ngôn ngữ khai báo riêng (manifest). Puppet agent hỏi **Puppet Server** (catalog) rồi áp dụng; mạnh về mô hình trạng thái mong muốn và báo cáo tuân thủ trên số lượng máy rất lớn.\n\n### Chef\nCấu hình viết bằng Ruby (recipe gom thành cookbook). Chef Infra Client chạy trên node, lấy cookbook từ Chef Infra Server.\n\n### So với Ansible\n- Agent chạy định kỳ giúp phát hiện và tự sửa drift mà không cần ai bấm chạy; đổi lại phải cài và vận hành agent và máy chủ trung tâm.\n- Đường cong học lớn hơn (ngôn ngữ riêng, hạ tầng đi kèm).\n- Các hệ cũ ở doanh nghiệp lớn vẫn dùng nhiều; dự án mới thường chọn Ansible, hoặc Terraform cùng container.\n\n### Khi nào học\nKhi công ty bạn đang vận hành sẵn. Nguyên lý bạn cần nắm (trạng thái mong muốn, idempotent) giống nhau ở mọi công cụ.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-2-cap-phat-cau-hinh",
+    "ten": "1.2 — Cấp phát vs quản lý cấu hình vs dựng image",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-3-chon",
+    "ten": "1.3 — Toàn cảnh: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Salt, Nix",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Configuration Management › Cấu hình hệ thống (Configuration Management)": {
   "body": "Configuration Management (CM) là việc **giữ cho cấu hình của nhiều máy nhất quán, có kiểm soát và lặp lại được**, thay vì SSH vào từng máy gõ lệnh.\n\n### Nguyên lý cốt lõi\n- **Trạng thái mong muốn (desired state)**: bạn mô tả máy phải như thế nào (gói nào, file nào, dịch vụ nào), công cụ lo phần làm cho đúng.\n- **Idempotent**: chạy lại bao nhiêu lần cũng ra cùng kết quả, không phá thứ đã đúng. Đây là điều kiện để chạy lại an toàn.\n- **Cấu hình là mã**: lưu trong Git, review, có lịch sử và rollback.\n- **Chống drift**: máy bị sửa tay lệch cấu hình được phát hiện và đưa về đúng.\n- **Tách mã và dữ liệu**: biến theo môi trường, bí mật quản lý riêng.\n\n### Ví dụ tinh thần idempotent bằng bash\n```bash\n# Không idempotent: mỗi lần chạy lại thêm một dòng\necho \"net.core.somaxconn=1024\" >> /etc/sysctl.conf\n\n# Idempotent: chỉ thêm khi chưa có\ngrep -q '^net.core.somaxconn' /etc/sysctl.conf || echo \"net.core.somaxconn=1024\" >> /etc/sysctl.conf\n```\n\n### Công cụ\nAnsible (agentless, push), Puppet/Chef (agent, pull), Salt. Với container, nhiều việc CM chuyển vào Dockerfile và image bất biến.\n\n### Lỗi hay gặp\n- Script bootstrap chạy hai lần là hỏng.\n- Sửa tay để \"chữa cháy\" rồi quên đưa vào mã.\n- Bí mật dán thẳng vào cấu hình.\n\n### Tự kiểm tra\n- Vì sao `echo >> file` không idempotent?\n- Khác nhau giữa CM và provisioning?",
@@ -1550,7 +1716,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-7-2-chay-lai-duoc",
     "ten": "7.2 — Chạy hai lần vẫn an toàn",
     "nguon": "Deploy lên VPS · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-1-dung-may",
@@ -1561,7 +1727,15 @@
   ]
  },
  "Configuration Management › Salt (SaltStack)": {
-  "body": "Salt (SaltStack) vừa là công cụ quản lý cấu hình vừa là hệ thống **thực thi từ xa**. Mô hình phổ biến: một **Salt Master** điều khiển nhiều **Minion** (agent trên từng máy), giao tiếp qua bus tin nhắn nhanh (ZeroMQ). Có thể chạy không cần agent bằng `salt-ssh`.\n\n### Khái niệm\n- **State** (file `.sls`, YAML + Jinja) mô tả trạng thái mong muốn: gói, file, dịch vụ.\n- **Pillar**: dữ liệu theo từng minion, nơi đặt biến và bí mật.\n- **Grains**: thông tin tự thu thập về máy (OS, CPU...).\n- **Execution module**: chạy lệnh tức thì lên nhiều máy cùng lúc.\n- **Event bus và reactor**: phản ứng tự động theo sự kiện.\n\n```yaml\nnginx:\n  pkg.installed: []\n  service.running:\n    - enable: True\n    - require:\n      - pkg: nginx\n```\n\n```bash\nsalt '*' test.ping\nsalt 'web*' state.apply nginx\n```\n\n### Điểm mạnh\nTốc độ thực thi trên số máy lớn, đẩy lệnh tức thì kèm cấu hình khai báo.\n\n### Lưu ý\nCộng đồng nhỏ hơn Ansible. Hãy xem tình trạng dự án và tài liệu hiện hành trước khi chọn cho hệ thống mới."
+  "body": "Salt (SaltStack) vừa là công cụ quản lý cấu hình vừa là hệ thống **thực thi từ xa**. Mô hình phổ biến: một **Salt Master** điều khiển nhiều **Minion** (agent trên từng máy), giao tiếp qua bus tin nhắn nhanh (ZeroMQ). Có thể chạy không cần agent bằng `salt-ssh`.\n\n### Khái niệm\n- **State** (file `.sls`, YAML + Jinja) mô tả trạng thái mong muốn: gói, file, dịch vụ.\n- **Pillar**: dữ liệu theo từng minion, nơi đặt biến và bí mật.\n- **Grains**: thông tin tự thu thập về máy (OS, CPU...).\n- **Execution module**: chạy lệnh tức thì lên nhiều máy cùng lúc.\n- **Event bus và reactor**: phản ứng tự động theo sự kiện.\n\n```yaml\nnginx:\n  pkg.installed: []\n  service.running:\n    - enable: True\n    - require:\n      - pkg: nginx\n```\n\n```bash\nsalt '*' test.ping\nsalt 'web*' state.apply nginx\n```\n\n### Điểm mạnh\nTốc độ thực thi trên số máy lớn, đẩy lệnh tức thì kèm cấu hình khai báo.\n\n### Lưu ý\nCộng đồng nhỏ hơn Ansible. Hãy xem tình trạng dự án và tài liệu hiện hành trước khi chọn cho hệ thống mới.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-3-chon",
+    "ten": "1.3 — Toàn cảnh: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Salt, Nix",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "CI/CD › GitHub Actions": {
   "body": "GitHub Actions là CI/CD tích hợp ngay trong GitHub: mỗi sự kiện (push, pull request, lịch hẹn, thủ công) có thể chạy một **workflow** viết bằng YAML trong `.github/workflows/`.\n\n### Bốn tầng cần nhớ\n- **Workflow**: một file YAML, kích hoạt bởi `on:`.\n- **Job**: nhóm bước chạy trên một **runner** (máy ảo mới tinh); các job chạy song song trừ khi có `needs:`.\n- **Step**: một lệnh shell (`run:`) hoặc một action (`uses:`).\n- **Action**: đơn vị tái sử dụng, ví dụ `actions/checkout`.\n\n```yaml\nname: CI\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm test\n```\n\n### Vì sao cần biết\nĐây là CI/CD phổ biến nhất cho dự án mã nguồn mở và nhiều công ty: kiểm tra mọi thay đổi trước khi merge, build, và deploy.\n\n### Ý chính\n- Mỗi job chạy trên máy mới: không có gì từ job trước trừ khi dùng artifact hoặc cache.\n- Bí mật lưu ở **Secrets**, không in ra log; hạn chế quyền của `GITHUB_TOKEN`.\n- Ghim action theo phiên bản (tốt nhất là SHA commit) vì bạn đang chạy mã của người khác.\n\n### Lỗi hay gặp\n- Thụt lề YAML sai.\n- Dùng `pull_request_target` sai cách với mã từ fork.\n- Quên rằng `pull_request` chạy trên commit merge chứ không phải nhánh của bạn.\n\n### Tự kiểm tra\nVì sao job thứ hai không thấy file mà job thứ nhất vừa tạo?",
@@ -1582,19 +1756,19 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
     "ten": "0.2 — Workflow, job, bước, runner",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-3-doc-mot-workflow",
     "ten": "0.3 — Đọc một workflow THẬT, từng dòng một",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
     "ten": "11.2 — GitHub Actions: CI từ số 0",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=cicd-pipeline",
@@ -1620,6 +1794,12 @@
     "kieu": "lab",
     "academy": true,
     "ma": "SWP391"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Jenkins và GitLab CI là gì, ra đời thế nào, và ai vẫn dùng",
+    "nguon": "Jenkins & GitLab CI · Mục 0",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -1659,7 +1839,7 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-7-2-concurrency",
     "ten": "7.2 — concurrency, và hai thiết lập ngược nhau đều đúng",
     "nguon": "GitHub Actions · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-12-0-slides",
@@ -1676,10 +1856,26 @@
   ]
  },
  "CI/CD › Octopus Deploy": {
-  "body": "Octopus Deploy là công cụ chuyên cho **Continuous Delivery** (phần \"D\" của CD): nó không thay CI server mà nhận artifact từ CI rồi đưa qua các môi trường một cách có kiểm soát.\n\n### Khái niệm\n- **Release**: một phiên bản đóng băng gồm artifact và biến, được đưa qua nhiều môi trường.\n- **Environment và Lifecycle**: Dev, Test, Staging, Production, và quy tắc đi qua theo thứ tự (phải qua staging mới tới production).\n- **Deployment process**: danh sách bước (chạy script, triển khai package, Kubernetes, Azure, AWS...).\n- **Variables theo phạm vi**: cùng một process nhưng giá trị khác theo môi trường hoặc máy.\n- **Tenants**: triển khai cho nhiều khách hàng với cấu hình riêng.\n- **Runbooks**: tác vụ vận hành không phải deploy (sao lưu, khởi động lại).\n- **Manual intervention**: bước chờ người duyệt.\n\n### Khi nào hợp\nTổ chức có nhiều môi trường, nhiều khách hàng, cần lịch sử deploy, phân quyền và duyệt. Thường đi cùng TeamCity, Azure DevOps hoặc Jenkins ở phía CI. Với dự án nhỏ, GitHub Actions kèm environments có thể là đủ."
+  "body": "Octopus Deploy là công cụ chuyên cho **Continuous Delivery** (phần \"D\" của CD): nó không thay CI server mà nhận artifact từ CI rồi đưa qua các môi trường một cách có kiểm soát.\n\n### Khái niệm\n- **Release**: một phiên bản đóng băng gồm artifact và biến, được đưa qua nhiều môi trường.\n- **Environment và Lifecycle**: Dev, Test, Staging, Production, và quy tắc đi qua theo thứ tự (phải qua staging mới tới production).\n- **Deployment process**: danh sách bước (chạy script, triển khai package, Kubernetes, Azure, AWS...).\n- **Variables theo phạm vi**: cùng một process nhưng giá trị khác theo môi trường hoặc máy.\n- **Tenants**: triển khai cho nhiều khách hàng với cấu hình riêng.\n- **Runbooks**: tác vụ vận hành không phải deploy (sao lưu, khởi động lại).\n- **Manual intervention**: bước chờ người duyệt.\n\n### Khi nào hợp\nTổ chức có nhiều môi trường, nhiều khách hàng, cần lịch sử deploy, phân quyền và duyệt. Thường đi cùng TeamCity, Azure DevOps hoặc Jenkins ở phía CI. Với dự án nhỏ, GitHub Actions kèm environments có thể là đủ.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac",
+    "ten": "9.5 — Các nền CI/CD khác có thể gặp: CircleCI, TeamCity, Bamboo, Buildkite, Tekton, Argo Workflows và Octopus Deploy",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "CI/CD › TeamCity": {
-  "body": "TeamCity là máy chủ CI/CD của JetBrains, nổi bật ở giao diện trực quan và khả năng mô hình hoá pipeline phức tạp.\n\n### Khái niệm\n- **Project và Build Configuration**: mỗi configuration là một công thức build.\n- **Build Chain** (đồ thị phụ thuộc giữa các configuration): build của A kích hoạt B khi A xong, dùng artifact của A.\n- **Build Agent**: máy chạy build; có thể tự host hoặc agent cloud.\n- **Triggers**: theo commit VCS, lịch, hoặc build khác.\n- **Kotlin DSL**: mô tả cấu hình bằng mã (Configuration as Code) và để trong Git thay vì cấu hình qua giao diện.\n- Tích hợp mạnh với IDE JetBrains (gửi thay đổi thử \"pre-tested commit\"), phân tích test chập chờn, báo cáo bao phủ.\n\n### Khi nào hợp\nĐội .NET/Java hoặc dùng hệ JetBrains, cần kiểm soát hạ tầng build. Có bản on-premises và bản cloud.\n\n### Lỗi hay gặp\nCấu hình tay qua giao diện rồi không ai tái lập được; hãy dùng Kotlin DSL và versioned settings."
+  "body": "TeamCity là máy chủ CI/CD của JetBrains, nổi bật ở giao diện trực quan và khả năng mô hình hoá pipeline phức tạp.\n\n### Khái niệm\n- **Project và Build Configuration**: mỗi configuration là một công thức build.\n- **Build Chain** (đồ thị phụ thuộc giữa các configuration): build của A kích hoạt B khi A xong, dùng artifact của A.\n- **Build Agent**: máy chạy build; có thể tự host hoặc agent cloud.\n- **Triggers**: theo commit VCS, lịch, hoặc build khác.\n- **Kotlin DSL**: mô tả cấu hình bằng mã (Configuration as Code) và để trong Git thay vì cấu hình qua giao diện.\n- Tích hợp mạnh với IDE JetBrains (gửi thay đổi thử \"pre-tested commit\"), phân tích test chập chờn, báo cáo bao phủ.\n\n### Khi nào hợp\nĐội .NET/Java hoặc dùng hệ JetBrains, cần kiểm soát hạ tầng build. Có bản on-premises và bản cloud.\n\n### Lỗi hay gặp\nCấu hình tay qua giao diện rồi không ai tái lập được; hãy dùng Kotlin DSL và versioned settings.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac",
+    "ten": "9.5 — Các nền CI/CD khác có thể gặp: CircleCI, TeamCity, Bamboo, Buildkite, Tekton, Argo Workflows và Octopus Deploy",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "CI/CD › Continuous Delivery Patterns": {
   "body": "Continuous Delivery Patterns là các cách **đưa phiên bản mới ra production mà giảm rủi ro** và có đường lùi khi hỏng.\n\n### Các mẫu chính\n- **Recreate**: tắt bản cũ, bật bản mới. Đơn giản, có thời gian ngừng.\n- **Rolling update**: thay dần từng instance. Không ngừng, nhưng trong lúc đó hai phiên bản cùng chạy nên phải tương thích.\n- **Blue-Green**: hai môi trường giống nhau, \"xanh\" đang phục vụ, \"lam\" chạy bản mới. Kiểm tra xong thì chuyển lưu lượng sang môi trường mới; lùi bản bằng cách chuyển ngược. Tốn gấp đôi tài nguyên trong lúc chuyển.\n- **Canary**: chuyển một tỷ lệ nhỏ lưu lượng (ví dụ 5%) sang bản mới, theo dõi lỗi và độ trễ, rồi tăng dần hoặc huỷ.\n- **Feature flag / dark launch**: mã đã deploy nhưng tính năng tắt, bật dần cho từng nhóm người dùng; tách \"deploy\" khỏi \"release\".\n- **Shadow**: sao chép lưu lượng thật tới bản mới nhưng bỏ qua kết quả, chỉ để so sánh.\n\n### Điều kiện cần\n- **Health check/readiness** chính xác để bộ cân bằng tải biết khi nào bản mới sẵn sàng.\n- **Migration database tương thích hai phiên bản** (mở rộng rồi thu hẹp): code cũ và mới cùng đọc được lược đồ.\n- **Giám sát và tiêu chí tự động**: tỷ lệ lỗi, độ trễ làm cơ sở quyết định tiếp tục hay lùi.\n- **Đường lùi thật sự**: thứ ghi vào dữ liệu không quay lại được chỉ vì lùi mã.\n\n### Lỗi hay gặp\nLùi bản \"chạy được\" nhưng nói dối vì dữ liệu hoặc lược đồ đã đổi; blue-green mà dùng chung database không tương thích; canary không có số liệu để so sánh.\n\n### Tự kiểm tra\nRolling update đòi hỏi gì ở hai phiên bản chạy song song?",
@@ -1694,19 +1890,19 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-3-3-xanh-lam",
     "ten": "3.3 — Xanh-lam: cùng lần deploy đó, không cái nào hỏng",
     "nguon": "Deploy lên VPS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan",
     "ten": "17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-6-1-lui-chay-duoc",
     "ten": "6.1 — Cú lùi CHẠY ĐƯỢC",
     "nguon": "Deploy lên VPS · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-2-hai-may-can-bang-tai",
@@ -1747,33 +1943,89 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-2-5-ma-tran",
     "ten": "2.5 — matrix, fail-fast, và vì sao kho này tắt nó đi",
     "nguon": "GitHub Actions · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-2-khoa-cache",
     "ten": "5.2 — Khoá, restore-keys, và tính bất biến",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-3-oidc",
     "ten": "6.3 — OIDC, và cái bí mật bạn thôi phải lưu",
     "nguon": "GitHub Actions · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "CI/CD › GitLab CI nâng cao": {
-  "body": "GitLab CI có nhiều tính năng để tổ chức pipeline lớn mà vẫn nhanh và dễ bảo trì.\n\n### Ý chính\n- **`needs` (DAG pipeline)**: job chạy ngay khi các job nó phụ thuộc xong, không chờ cả stage, rút ngắn thời gian.\n- **Parent-child pipeline**: `trigger: include:` chạy pipeline con từ file khác, hợp với monorepo; **multi-project pipeline** gọi sang repo khác.\n- **`rules`**: điều kiện chạy job (`if`, `changes`, `exists`), thay cho `only/except` cũ.\n- **`include` và `extends`**: dùng lại cấu hình từ template, từ repo khác; ẩn job mẫu bằng tên bắt đầu bằng dấu chấm (`.base`).\n- **`cache` và `artifacts`**: cache phụ thuộc theo khoá lockfile; artifact truyền giữa job, có hạn dùng.\n- **Environments và deployments**: theo dõi nơi nào đang chạy bản nào, duyệt thủ công (`when: manual`), review app cho merge request.\n- **Variables và masked/protected**: biến bí mật chỉ lộ cho nhánh bảo vệ.\n- **Runner**: shared hoặc tự host; executor Docker/Kubernetes; `tags` chọn runner.\n\n```yaml\ntest:\n  stage: test\n  needs: [build]\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"merge_request_event\"\n  script: npm test\n```\n\n### Lỗi hay gặp\nTin rằng `needs` vẫn tôn trọng thứ tự stage; quên cache chia sẻ giữa runner khác nhau; biến bí mật không masked bị in ra log."
+  "body": "GitLab CI có nhiều tính năng để tổ chức pipeline lớn mà vẫn nhanh và dễ bảo trì.\n\n### Ý chính\n- **`needs` (DAG pipeline)**: job chạy ngay khi các job nó phụ thuộc xong, không chờ cả stage, rút ngắn thời gian.\n- **Parent-child pipeline**: `trigger: include:` chạy pipeline con từ file khác, hợp với monorepo; **multi-project pipeline** gọi sang repo khác.\n- **`rules`**: điều kiện chạy job (`if`, `changes`, `exists`), thay cho `only/except` cũ.\n- **`include` và `extends`**: dùng lại cấu hình từ template, từ repo khác; ẩn job mẫu bằng tên bắt đầu bằng dấu chấm (`.base`).\n- **`cache` và `artifacts`**: cache phụ thuộc theo khoá lockfile; artifact truyền giữa job, có hạn dùng.\n- **Environments và deployments**: theo dõi nơi nào đang chạy bản nào, duyệt thủ công (`when: manual`), review app cho merge request.\n- **Variables và masked/protected**: biến bí mật chỉ lộ cho nhánh bảo vệ.\n- **Runner**: shared hoặc tự host; executor Docker/Kubernetes; `tags` chọn runner.\n\n```yaml\ntest:\n  stage: test\n  needs: [build]\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"merge_request_event\"\n  script: npm test\n```\n\n### Lỗi hay gặp\nTin rằng `needs` vẫn tôn trọng thứ tự stage; quên cache chia sẻ giữa runner khác nhau; biến bí mật không masked bị in ra log.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-12-2-gitlab",
+    "ten": "12.2 — GitLab CI: pipeline DAG, registry, environment có bảo vệ, review app",
+    "nguon": "Jenkins & GitLab CI · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-1-needs-dag",
+    "ten": "7.1 — needs và pipeline dạng DAG, parallel và matrix",
+    "nguon": "Jenkins & GitLab CI · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-3-tai-su-dung",
+    "ten": "7.3 — include, extends, anchor, template và CI/CD component",
+    "nguon": "Jenkins & GitLab CI · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "CI/CD › Jenkins nâng cao": {
-  "body": "Jenkins chạy tốt cho nhiều đội, miễn là bạn dùng nó như một hệ thống hạ tầng thật sự: mã hoá cấu hình, cập nhật đều, sao lưu.\n\n### Ý chính\n- **Jenkinsfile**: pipeline là mã, nằm trong repo. **Declarative** (`pipeline { ... }`) có cấu trúc rõ, dễ kiểm tra; **Scripted** dùng Groovy tự do hơn.\n- **Controller và agent**: controller điều phối, agent chạy build. Không chạy build nặng trên controller; dùng agent tạm thời (Docker, Kubernetes) để sạch và co giãn.\n- **Shared libraries**: thư viện Groovy dùng chung cho nhiều pipeline.\n- **Multibranch pipeline**: tự phát hiện nhánh và pull request có Jenkinsfile.\n- **Credentials**: lưu bí mật trong kho của Jenkins, đưa vào pipeline qua `withCredentials`.\n- **Jenkins Configuration as Code (JCasC)** để dựng Jenkins lặp lại được.\n- **Plugin**: mạnh nhưng là bề mặt tấn công và nguồn xung đột; giữ ít và cập nhật.\n\n```groovy\npipeline {\n  agent { docker { image 'node:22' } }\n  stages {\n    stage('Build') { steps { sh 'npm ci && npm run build' } }\n    stage('Test')  { steps { sh 'npm test' } }\n  }\n  post { always { junit 'reports/*.xml' } }\n}\n```\n\n### Lỗi hay gặp\nCấu hình job qua giao diện mà không lưu thành mã; plugin lỗi thời; agent dùng chung giữ lại workspace cũ gây build không lặp lại; để Jenkins mở ra Internet không có xác thực."
+  "body": "Jenkins chạy tốt cho nhiều đội, miễn là bạn dùng nó như một hệ thống hạ tầng thật sự: mã hoá cấu hình, cập nhật đều, sao lưu.\n\n### Ý chính\n- **Jenkinsfile**: pipeline là mã, nằm trong repo. **Declarative** (`pipeline { ... }`) có cấu trúc rõ, dễ kiểm tra; **Scripted** dùng Groovy tự do hơn.\n- **Controller và agent**: controller điều phối, agent chạy build. Không chạy build nặng trên controller; dùng agent tạm thời (Docker, Kubernetes) để sạch và co giãn.\n- **Shared libraries**: thư viện Groovy dùng chung cho nhiều pipeline.\n- **Multibranch pipeline**: tự phát hiện nhánh và pull request có Jenkinsfile.\n- **Credentials**: lưu bí mật trong kho của Jenkins, đưa vào pipeline qua `withCredentials`.\n- **Jenkins Configuration as Code (JCasC)** để dựng Jenkins lặp lại được.\n- **Plugin**: mạnh nhưng là bề mặt tấn công và nguồn xung đột; giữ ít và cập nhật.\n\n```groovy\npipeline {\n  agent { docker { image 'node:22' } }\n  stages {\n    stage('Build') { steps { sh 'npm ci && npm run build' } }\n    stage('Test')  { steps { sh 'npm test' } }\n  }\n  post { always { junit 'reports/*.xml' } }\n}\n```\n\n### Lỗi hay gặp\nCấu hình job qua giao diện mà không lưu thành mã; plugin lỗi thời; agent dùng chung giữ lại workspace cũ gây build không lặp lại; để Jenkins mở ra Internet không có xác thực.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-1-shared-library",
+    "ten": "5.1 — Shared library: vars, src và phiên bản",
+    "nguon": "Jenkins & GitLab CI · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-2-jcasc",
+    "ten": "5.2 — Configuration as Code (JCasC): Jenkins dựng từ một tệp YAML",
+    "nguon": "Jenkins & GitLab CI · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-4-su-co",
+    "ten": "10.4 — Runbook: năm sự cố CI bạn sẽ gặp đầu tiên",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "CI/CD › CircleCI nâng cao": {
-  "body": "CircleCI ở mức nâng cao tập trung vào việc đóng gói cấu hình, chia sẻ dữ liệu và rút ngắn thời gian.\n\n### Ý chính\n- **Orbs**: gói cấu hình tái sử dụng (job, command, executor) đăng trên registry; ghim phiên bản orb.\n- **Workspaces** truyền dữ liệu giữa job trong cùng workflow; **cache** lưu phụ thuộc giữa các lần chạy (khoá theo checksum lockfile); **artifacts** giữ kết quả để tải.\n- **Parallelism và test splitting**: chia bộ test thành nhiều container theo thời gian chạy trước đó.\n- **Executors và resource classes**: docker, machine, macOS; chọn cỡ CPU/RAM theo nhu cầu.\n- **Dynamic configuration (setup workflows)**: sinh cấu hình lúc chạy, hợp với monorepo.\n- **Contexts**: nhóm biến môi trường bảo mật, giới hạn theo nhóm người.\n- **Approval jobs**: bước dừng chờ duyệt trước khi deploy.\n\n```yaml\nworkflows:\n  build-and-deploy:\n    jobs:\n      - build\n      - hold:\n          type: approval\n          requires: [build]\n      - deploy:\n          requires: [hold]\n```\n\n### Lỗi hay gặp\nKhoá cache không đổi theo lockfile; dùng orb không ghim phiên bản; context chứa bí mật production dùng được từ mọi nhánh."
+  "body": "CircleCI ở mức nâng cao tập trung vào việc đóng gói cấu hình, chia sẻ dữ liệu và rút ngắn thời gian.\n\n### Ý chính\n- **Orbs**: gói cấu hình tái sử dụng (job, command, executor) đăng trên registry; ghim phiên bản orb.\n- **Workspaces** truyền dữ liệu giữa job trong cùng workflow; **cache** lưu phụ thuộc giữa các lần chạy (khoá theo checksum lockfile); **artifacts** giữ kết quả để tải.\n- **Parallelism và test splitting**: chia bộ test thành nhiều container theo thời gian chạy trước đó.\n- **Executors và resource classes**: docker, machine, macOS; chọn cỡ CPU/RAM theo nhu cầu.\n- **Dynamic configuration (setup workflows)**: sinh cấu hình lúc chạy, hợp với monorepo.\n- **Contexts**: nhóm biến môi trường bảo mật, giới hạn theo nhóm người.\n- **Approval jobs**: bước dừng chờ duyệt trước khi deploy.\n\n```yaml\nworkflows:\n  build-and-deploy:\n    jobs:\n      - build\n      - hold:\n          type: approval\n          requires: [build]\n      - deploy:\n          requires: [hold]\n```\n\n### Lỗi hay gặp\nKhoá cache không đổi theo lockfile; dùng orb không ghim phiên bản; context chứa bí mật production dùng được từ mọi nhánh.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac",
+    "ten": "9.5 — Các nền CI/CD khác có thể gặp: CircleCI, TeamCity, Bamboo, Buildkite, Tekton, Argo Workflows và Octopus Deploy",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "CI/CD › Buildkite": {
-  "body": "Buildkite là nền tảng CI/CD kết hợp: **control plane** (giao diện, lập lịch, lịch sử) do Buildkite lưu trữ, còn **agent** chạy pipeline trên hạ tầng của chính bạn. Mã và bí mật của bạn nằm trên máy của bạn.\n\n### Khái niệm\n- **Pipeline**: định nghĩa bằng `pipeline.yml` hoặc sinh động; bước đầu thường là `buildkite-agent pipeline upload` để nạp các bước từ repo.\n- **Step**: command, wait (chờ), block (chờ duyệt), trigger (kích hoạt pipeline khác).\n- **Agent và queue**: nhiều queue khác nhau cho các nhu cầu khác nhau (Linux, macOS, GPU); agent kéo việc về nên không cần mở cổng vào mạng nội bộ.\n- **Dynamic pipelines**: script sinh YAML tại thời điểm chạy, thích hợp monorepo.\n- Co giãn agent bằng Elastic CI Stack (AWS) hoặc Kubernetes controller.\n\n```yaml\nsteps:\n  - label: \"Test\"\n    command: \"npm ci && npm test\"\n    agents:\n      queue: \"linux\"\n  - wait\n  - label: \"Deploy\"\n    command: \"./deploy.sh\"\n    branches: \"main\"\n```\n\n### Khi nào hợp\nTổ chức lớn cần kiểm soát hạ tầng build và bảo mật nhưng không muốn tự vận hành máy chủ CI."
+  "body": "Buildkite là nền tảng CI/CD kết hợp: **control plane** (giao diện, lập lịch, lịch sử) do Buildkite lưu trữ, còn **agent** chạy pipeline trên hạ tầng của chính bạn. Mã và bí mật của bạn nằm trên máy của bạn.\n\n### Khái niệm\n- **Pipeline**: định nghĩa bằng `pipeline.yml` hoặc sinh động; bước đầu thường là `buildkite-agent pipeline upload` để nạp các bước từ repo.\n- **Step**: command, wait (chờ), block (chờ duyệt), trigger (kích hoạt pipeline khác).\n- **Agent và queue**: nhiều queue khác nhau cho các nhu cầu khác nhau (Linux, macOS, GPU); agent kéo việc về nên không cần mở cổng vào mạng nội bộ.\n- **Dynamic pipelines**: script sinh YAML tại thời điểm chạy, thích hợp monorepo.\n- Co giãn agent bằng Elastic CI Stack (AWS) hoặc Kubernetes controller.\n\n```yaml\nsteps:\n  - label: \"Test\"\n    command: \"npm ci && npm test\"\n    agents:\n      queue: \"linux\"\n  - wait\n  - label: \"Deploy\"\n    command: \"./deploy.sh\"\n    branches: \"main\"\n```\n\n### Khi nào hợp\nTổ chức lớn cần kiểm soát hạ tầng build và bảo mật nhưng không muốn tự vận hành máy chủ CI.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac",
+    "ten": "9.5 — Các nền CI/CD khác có thể gặp: CircleCI, TeamCity, Bamboo, Buildkite, Tekton, Argo Workflows và Octopus Deploy",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "CI/CD › Tổng quan CI/CD Tools": {
   "body": "CI/CD tools tự động hoá chuỗi **build, test, deploy** mỗi khi mã thay đổi. CI (Continuous Integration) gộp mã thường xuyên và kiểm tra tự động; CD là Continuous Delivery (luôn sẵn sàng phát hành) hoặc Continuous Deployment (tự phát hành lên production).\n\n### Hai nhóm công cụ\n- **Dịch vụ gắn với nơi chứa mã**: GitHub Actions, GitLab CI, Bitbucket Pipelines.\n- **CI server độc lập / tự host**: Jenkins, TeamCity, Buildkite (agent tự host), Drone; **CI dạng dịch vụ**: CircleCI.\n- Công cụ chuyên CD: Octopus Deploy, Argo CD/Flux cho Kubernetes (GitOps).\n\n### Khái niệm chung\nPipeline, stage/job, runner hoặc agent, artifact, cache, secret, môi trường, kích hoạt (push, PR, lịch, thủ công).\n\n### Chọn thế nào\nBắt đầu từ công cụ nằm cạnh mã của bạn. Xét: nơi chạy runner, chi phí, độ dễ tái sử dụng cấu hình, cách quản lý bí mật, nhu cầu tự host.\n\n### Lỗi hay gặp\nChọn công cụ theo thương hiệu thay vì nhu cầu; pipeline chậm không ai đo; CI xanh nhưng không chặn được merge vì thiếu check bắt buộc.",
@@ -1788,13 +2040,19 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
     "ten": "0.2 — Workflow, job, bước, runner",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=cicd-pipeline",
     "ten": "CI/CD — và cuộc đua giữa hai workflow",
     "nguon": "Xưởng mô phỏng",
     "kieu": "mo-phong"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-nen-ci-khac",
+    "ten": "9.5 — Các nền CI/CD khác có thể gặp: CircleCI, TeamCity, Bamboo, Buildkite, Tekton, Argo Workflows và Octopus Deploy",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "bai-doc"
    },
    {
     "href": "/simulation?scenario=deploy-pipeline",
@@ -1805,7 +2063,15 @@
   ]
  },
  "Log & Giám sát hạ tầng › Elastic Stack (ELK)": {
-  "body": "Elastic Stack (ELK) là bộ ba dùng cho log tập trung: **Elasticsearch** (lưu và tìm kiếm), **Logstash** (thu thập, biến đổi), **Kibana** (giao diện tìm kiếm và biểu đồ). Ngày nay thường thêm **Beats** (agent nhẹ như Filebeat) nên gọi là Elastic Stack.\n\n### Luồng dữ liệu\nFile log hoặc stdout, qua Filebeat hoặc Logstash (phân tích dòng log thành trường như `status`, `path`, `duration`), vào Elasticsearch (chỉ mục ngược cho phép tìm toàn văn rất nhanh), rồi Kibana để truy vấn và dashboard.\n\n```text\nGET /app-logs-*/_search\n{\n  \"query\": { \"bool\": { \"must\": [\n    { \"match\": { \"level\": \"error\" } },\n    { \"range\": { \"@timestamp\": { \"gte\": \"now-15m\" } } }\n  ] } }\n}\n```\n\n### Ý chính\n- Log có cấu trúc (JSON) dễ lập chỉ mục hơn nhiều so với chuỗi tự do cần parse.\n- **Index theo thời gian** (một chỉ mục mỗi ngày hoặc data stream) giúp xoá dữ liệu cũ nhanh.\n- **Shard và replica** quyết định hiệu năng và độ bền; quá nhiều shard nhỏ làm cluster chậm.\n- Elasticsearch tốn RAM và đĩa; cần ước lượng dung lượng theo khối lượng log mỗi ngày và thời gian lưu.\n\n### Lỗi hay gặp\n- Để mapping tự đoán kiểu dữ liệu sai (mapping explosion khi mỗi dòng có khoá khác nhau).\n- Không đặt chính sách vòng đời, đĩa đầy, cluster chuyển sang chế độ chỉ đọc.\n- Mở cổng 9200 ra Internet không có xác thực.\n\n### Tự kiểm tra\nVì sao ghi log JSON giúp ích cho Elasticsearch?"
+  "body": "Elastic Stack (ELK) là bộ ba dùng cho log tập trung: **Elasticsearch** (lưu và tìm kiếm), **Logstash** (thu thập, biến đổi), **Kibana** (giao diện tìm kiếm và biểu đồ). Ngày nay thường thêm **Beats** (agent nhẹ như Filebeat) nên gọi là Elastic Stack.\n\n### Luồng dữ liệu\nFile log hoặc stdout, qua Filebeat hoặc Logstash (phân tích dòng log thành trường như `status`, `path`, `duration`), vào Elasticsearch (chỉ mục ngược cho phép tìm toàn văn rất nhanh), rồi Kibana để truy vấn và dashboard.\n\n```text\nGET /app-logs-*/_search\n{\n  \"query\": { \"bool\": { \"must\": [\n    { \"match\": { \"level\": \"error\" } },\n    { \"range\": { \"@timestamp\": { \"gte\": \"now-15m\" } } }\n  ] } }\n}\n```\n\n### Ý chính\n- Log có cấu trúc (JSON) dễ lập chỉ mục hơn nhiều so với chuỗi tự do cần parse.\n- **Index theo thời gian** (một chỉ mục mỗi ngày hoặc data stream) giúp xoá dữ liệu cũ nhanh.\n- **Shard và replica** quyết định hiệu năng và độ bền; quá nhiều shard nhỏ làm cluster chậm.\n- Elasticsearch tốn RAM và đĩa; cần ước lượng dung lượng theo khối lượng log mỗi ngày và thời gian lưu.\n\n### Lỗi hay gặp\n- Để mapping tự đoán kiểu dữ liệu sai (mapping explosion khi mỗi dòng có khoá khác nhau).\n- Không đặt chính sách vòng đời, đĩa đầy, cluster chuyển sang chế độ chỉ đọc.\n- Mở cổng 9200 ra Internet không có xác thực.\n\n### Tự kiểm tra\nVì sao ghi log JSON giúp ích cho Elasticsearch?",
+  "lessons": [
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-3-elk",
+    "ten": "Bộ lab 2: Elasticsearch + Kibana + Filebeat (hoặc OpenSearch) — nạp log nginx và auth, Discover, KQL",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "lab"
+   }
+  ]
  },
  "Log & Giám sát hạ tầng › Grafana Loki / Graylog / Papertrail": {
   "body": "Ngoài ELK còn nhiều giải pháp log tập trung với đánh đổi khác nhau.\n\n### Grafana Loki\nLoki lập chỉ mục **chỉ các nhãn** (như `app`, `env`, `host`), không lập chỉ mục toàn văn nội dung dòng log; phần nội dung được nén và quét khi truy vấn. Nhờ vậy rẻ và nhẹ hơn nhiều, tích hợp tự nhiên với Grafana và Prometheus (cùng cách gắn nhãn). Agent thu log là Promtail hoặc Grafana Alloy. Ngôn ngữ truy vấn là **LogQL**:\n\n```text\n{app=\"api\", env=\"prod\"} |= \"error\" | json | status >= 500\n```\n\nBẫy chính: dùng nhãn có quá nhiều giá trị (như `user_id`) sẽ làm Loki chậm và tốn kém (high cardinality).\n\n### Graylog\nNền tảng log tập trung có giao diện web mạnh, quản lý luồng (streams), cảnh báo, quyền người dùng; phía sau dùng OpenSearch/Elasticsearch và MongoDB.\n\n### Papertrail\nDịch vụ SaaS đơn giản: gửi log qua syslog, xem và tìm theo thời gian thực, thiết lập cảnh báo.\n\n### Chọn thế nào\nCần tìm toàn văn mạnh: ELK/OpenSearch. Muốn rẻ, đã dùng Grafana: Loki. Muốn đơn giản, không tự vận hành: SaaS.",
@@ -1814,13 +2080,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-4-logql",
     "ten": "2.4 — LogQL: hỏi một câu và nhận được câu trả lời",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1837,12 +2103,18 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram",
     "ten": "4.3 — Histogram: một phân vị với giá 104 byte",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-4-luc-luong-nhan",
     "ten": "4.4 — Lực lượng nhãn: cách bạn tự làm sập hệ thống theo dõi của mình",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-2-log-metrics",
+    "ten": "9.2 — Log và chỉ số: Prometheus và Grafana",
+    "nguon": "Kubernetes · Chương 9",
     "kieu": "bai-doc"
    },
    {
@@ -1869,7 +2141,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-9-0-slides",
@@ -1881,7 +2153,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-9-1-do-cai-gi",
     "ten": "9.1 — Đo cái gì, và con số NÓI DỐI",
     "nguon": "Deploy lên VPS · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-8-1-bon-luot-tham-do",
@@ -1893,7 +2165,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=vps-memory",
@@ -1922,25 +2194,25 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-2-xoay-vong",
     "ten": "2.2 — Xoay vòng, hoặc là đĩa đầy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-4-logql",
     "ten": "2.4 — LogQL: hỏi một câu và nhận được câu trả lời",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-5-luu-tru",
     "ten": "2.5 — Giữ bao lâu, và cái đó tốn bao nhiêu",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1951,7 +2223,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1968,13 +2240,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-10-2-do-thi-noi-doi",
     "ten": "10.2 — Những đồ thị nói dối",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-10-3-ba-cu-bam",
     "ten": "10.3 — Từ bảng theo dõi tới nguyên nhân trong ba cú bấm",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
@@ -1991,31 +2263,31 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-2-trung-binh-noi-doi",
     "ten": "4.2 — Trung bình là một lời nói dối, và đây là phép đo",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram",
     "ten": "4.3 — Histogram: một phân vị với giá 104 byte",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-4-luc-luong-nhan",
     "ten": "4.4 — Lực lượng nhãn: cách bạn tự làm sập hệ thống theo dõi của mình",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-2-nguong-suy-ra",
     "ten": "9.2 — Ngưỡng suy ra được thay vì đoán mò",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2026,10 +2298,26 @@
   "body": "Zabbix là giải pháp giám sát mã nguồn mở, thiên về hạ tầng truyền thống: máy chủ, thiết bị mạng, dịch vụ.\n\n### Kiến trúc\n**Zabbix server** thu thập và đánh giá, lưu vào cơ sở dữ liệu (PostgreSQL hoặc MySQL); **Zabbix agent** trên máy được giám sát; **Zabbix proxy** thu thập ở mạng từ xa rồi chuyển về; giao diện web. Thu thập được qua agent (chủ động hoặc bị động), SNMP, IPMI, JMX, kiểm tra HTTP/ICMP.\n\n### Khái niệm\n- **Host và Host group**: đối tượng giám sát.\n- **Item**: một chỉ số cụ thể (CPU load, dung lượng đĩa).\n- **Trigger**: điều kiện cảnh báo, ví dụ bộ nhớ trống dưới 10% trong 5 phút.\n- **Template**: bộ item/trigger/đồ thị áp lên nhiều máy cùng loại.\n- **Low-level discovery (LLD)**: tự tìm ổ đĩa, giao diện mạng, rồi tạo item tương ứng.\n- **Action**: gửi thông báo hoặc chạy lệnh khi có sự cố; **maintenance** để tắt cảnh báo khi bảo trì.\n\n### Khi nào hợp\nHạ tầng nhiều máy vật lý, thiết bị mạng hỗ trợ SNMP, cần giải pháp tự host có thể mở rộng lớn. Với môi trường container-native, Prometheus thường tự nhiên hơn."
  },
  "Log & Giám sát hạ tầng › Elastic Stack nâng cao": {
-  "body": "Khi dùng Elastic Stack ở quy mô thật, bạn cần quản lý vòng đời dữ liệu, hiệu năng và chi phí.\n\n### Ý chính\n- **Index Lifecycle Management (ILM)**: chính sách chuyển chỉ mục qua các pha **hot** (đang ghi, trên đĩa nhanh), **warm**, **cold**, **frozen**, rồi **delete**; kích hoạt rollover theo kích thước hoặc tuổi.\n- **Data streams và index templates**: dữ liệu chuỗi thời gian có mapping/cài đặt thống nhất.\n- **Shard**: kích thước shard cỡ vài chục GB là mức thường được khuyến nghị; quá nhiều shard nhỏ tốn bộ nhớ cluster.\n- **Ingest pipelines**: parse (grok, dissect, JSON), thêm trường trước khi lập chỉ mục.\n- **Snapshot và restore**: sao lưu chỉ mục ra kho đối tượng (S3...); thử khôi phục thật.\n- **Bảo mật**: bật xác thực, TLS, phân quyền theo vai trò; không mở cổng ra Internet.\n- **Sizing**: tính dung lượng theo lượng log mỗi ngày, thời gian lưu, số replica.\n\n```json\nPUT _ilm/policy/logs-policy\n{ \"policy\": { \"phases\": {\n  \"hot\":    { \"actions\": { \"rollover\": { \"max_age\": \"1d\", \"max_primary_shard_size\": \"50gb\" } } },\n  \"delete\": { \"min_age\": \"30d\", \"actions\": { \"delete\": {} } }\n} } }\n```\n\n### Lỗi hay gặp\nKhông có ILM nên đĩa đầy; mapping explosion do trường động không giới hạn; replica bằng 0 trên dữ liệu quan trọng; dùng wildcard truy vấn quá rộng trên chỉ mục lớn."
+  "body": "Khi dùng Elastic Stack ở quy mô thật, bạn cần quản lý vòng đời dữ liệu, hiệu năng và chi phí.\n\n### Ý chính\n- **Index Lifecycle Management (ILM)**: chính sách chuyển chỉ mục qua các pha **hot** (đang ghi, trên đĩa nhanh), **warm**, **cold**, **frozen**, rồi **delete**; kích hoạt rollover theo kích thước hoặc tuổi.\n- **Data streams và index templates**: dữ liệu chuỗi thời gian có mapping/cài đặt thống nhất.\n- **Shard**: kích thước shard cỡ vài chục GB là mức thường được khuyến nghị; quá nhiều shard nhỏ tốn bộ nhớ cluster.\n- **Ingest pipelines**: parse (grok, dissect, JSON), thêm trường trước khi lập chỉ mục.\n- **Snapshot và restore**: sao lưu chỉ mục ra kho đối tượng (S3...); thử khôi phục thật.\n- **Bảo mật**: bật xác thực, TLS, phân quyền theo vai trò; không mở cổng ra Internet.\n- **Sizing**: tính dung lượng theo lượng log mỗi ngày, thời gian lưu, số replica.\n\n```json\nPUT _ilm/policy/logs-policy\n{ \"policy\": { \"phases\": {\n  \"hot\":    { \"actions\": { \"rollover\": { \"max_age\": \"1d\", \"max_primary_shard_size\": \"50gb\" } } },\n  \"delete\": { \"min_age\": \"30d\", \"actions\": { \"delete\": {} } }\n} } }\n```\n\n### Lỗi hay gặp\nKhông có ILM nên đĩa đầy; mapping explosion do trường động không giới hạn; replica bằng 0 trên dữ liệu quan trọng; dùng wildcard truy vấn quá rộng trên chỉ mục lớn.",
+  "lessons": [
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-3-elk",
+    "ten": "Bộ lab 2: Elasticsearch + Kibana + Filebeat (hoặc OpenSearch) — nạp log nginx và auth, Discover, KQL",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "lab"
+   }
+  ]
  },
  "Log & Giám sát hạ tầng › Splunk": {
-  "body": "Splunk là nền tảng thu thập, lập chỉ mục, tìm kiếm và phân tích dữ liệu máy (log, sự kiện), rất phổ biến ở doanh nghiệp lớn, đặc biệt trong vận hành bảo mật (SIEM).\n\n### Thành phần\n- **Forwarder** (universal/heavy): agent gửi dữ liệu về.\n- **Indexer**: lưu và lập chỉ mục; **Search head**: nơi chạy truy vấn.\n- Ngôn ngữ truy vấn **SPL**: đường ống các lệnh.\n\n```text\nindex=web sourcetype=access_combined status>=500\n| stats count by host, uri_path\n| sort - count\n```\n\n### Khái niệm\nIndex, sourcetype, field extraction (trích trường lúc tìm kiếm), dashboard, alert, báo cáo; ứng dụng (apps) cho từng nguồn dữ liệu. Có bản Enterprise và Splunk Cloud.\n\n### Lưu ý\nChi phí thường tính theo lượng dữ liệu nạp mỗi ngày, nên lọc bỏ log ít giá trị trước khi gửi. Với nhu cầu nhỏ, giải pháp mã nguồn mở như ELK, Loki hay Graylog thường đủ và rẻ hơn."
+  "body": "Splunk là nền tảng thu thập, lập chỉ mục, tìm kiếm và phân tích dữ liệu máy (log, sự kiện), rất phổ biến ở doanh nghiệp lớn, đặc biệt trong vận hành bảo mật (SIEM).\n\n### Thành phần\n- **Forwarder** (universal/heavy): agent gửi dữ liệu về.\n- **Indexer**: lưu và lập chỉ mục; **Search head**: nơi chạy truy vấn.\n- Ngôn ngữ truy vấn **SPL**: đường ống các lệnh.\n\n```text\nindex=web sourcetype=access_combined status>=500\n| stats count by host, uri_path\n| sort - count\n```\n\n### Khái niệm\nIndex, sourcetype, field extraction (trích trường lúc tìm kiếm), dashboard, alert, báo cáo; ứng dụng (apps) cho từng nguồn dữ liệu. Có bản Enterprise và Splunk Cloud.\n\n### Lưu ý\nChi phí thường tính theo lượng dữ liệu nạp mỗi ngày, nên lọc bỏ log ít giá trị trước khi gửi. Với nhu cầu nhỏ, giải pháp mã nguồn mở như ELK, Loki hay Graylog thường đủ và rẻ hơn.",
+  "lessons": [
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-14-7-siem-sigma",
+    "ten": "14.7 — SIEM trong một bài, và đọc quy tắc Sigma: logsource, detection, condition, level, falsepositives",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 14",
+    "kieu": "video"
+   }
+  ]
  },
  "Log & Giám sát hạ tầng › Papertrail": {
   "body": "Papertrail (thuộc SolarWinds) là dịch vụ log SaaS đơn giản: bạn gửi log tới một địa chỉ và cổng riêng qua **syslog**, rồi xem, tìm kiếm và theo dõi thời gian thực (giống `tail -f` nhưng cho tất cả máy) trên web hoặc bằng công cụ dòng lệnh.\n\n### Cách dùng\nCấu hình `rsyslog` hoặc driver log của Docker để chuyển tiếp log:\n\n```bash\ndocker run --log-driver=syslog   --log-opt syslog-address=udp://logsN.papertrailapp.com:PORT   my-image\n```\n\n### Tính năng\n- Tìm kiếm văn bản và lọc theo hệ thống, chương trình, khoảng thời gian.\n- **Saved searches và alerts**: lưu truy vấn và gửi cảnh báo tới email, Slack, webhook.\n- Lưu trữ giới hạn theo gói; có thể lưu trữ kho dài hạn.\n\n### Khi nào hợp\nDự án nhỏ cần xem log tập trung ngay mà không dựng hạ tầng. Hạn chế: ít khả năng phân tích có cấu trúc so với ELK, Loki. Gói và giá thay đổi theo thời gian nên hãy xem trang hiện hành.\n\n### Lưu ý\nLog gửi qua UDP không đảm bảo đến nơi; hãy dùng TCP/TLS khi log quan trọng.",
@@ -2038,7 +2326,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2049,7 +2337,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-1-tu-console-toi-json",
@@ -2061,13 +2349,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-2-cai-gi-thuoc-ve",
     "ten": "1.2 — Cái gì thuộc về một dòng log, và cái gì không",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-3-muc-log",
     "ten": "1.3 — Mức log, và vì sao ai cũng dùng sai",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-1-docker-bat-log",
@@ -2079,7 +2367,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2090,18 +2378,32 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat",
     "ten": "4.5 — Xoay một bí mật mà không đá văng toàn bộ người dùng",
     "nguon": "Deploy lên VPS · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-3-oidc",
     "ten": "6.3 — OIDC, và cái bí mật bạn thôi phải lưu",
     "nguon": "GitHub Actions · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Secret & Artifact Management › SOPS / Sealed Secrets": {
-  "body": "Cách quản lý bí mật theo GitOps: mã hoá bí mật rồi **commit vào Git cùng với cấu hình**, để Git vẫn là nguồn sự thật mà không lộ giá trị.\n\n### SOPS\nSOPS (ban đầu của Mozilla, nay thuộc CNCF) mã hoá **giá trị** trong file YAML/JSON/ENV nhưng giữ nguyên khoá, nên diff vẫn đọc được. Khoá mã hoá có thể là **age**, PGP hoặc dịch vụ KMS của cloud (AWS KMS, GCP KMS, Azure Key Vault).\n\n```bash\nage-keygen -o key.txt\nsops --encrypt --age age1xxxxx... secrets.yaml > secrets.enc.yaml\nsops --decrypt secrets.enc.yaml\n```\n\nDùng được ngoài Kubernetes (Ansible, Terraform, Docker Compose), và với Flux có giải mã tích hợp.\n\n### Sealed Secrets\nCủa Bitnami, dành riêng cho Kubernetes. Một controller trong cụm giữ khoá riêng; bạn dùng `kubeseal` mã hoá `Secret` thành `SealedSecret` bằng khoá công khai. Chỉ controller trong đúng cụm giải mã được, nên file an toàn để commit.\n\n### Chọn thế nào\nNgoài Kubernetes hoặc cần mã hoá file cấu hình nói chung: SOPS. Cụm Kubernetes thuần GitOps: Sealed Secrets hoặc SOPS. Cần cấp bí mật động, audit chi tiết: Vault.\n\n### Lỗi hay gặp\nMất khoá giải mã nên không đọc lại được bí mật; commit nhầm bản chưa mã hoá; không xoay khoá khi có người rời nhóm."
+  "body": "Cách quản lý bí mật theo GitOps: mã hoá bí mật rồi **commit vào Git cùng với cấu hình**, để Git vẫn là nguồn sự thật mà không lộ giá trị.\n\n### SOPS\nSOPS (ban đầu của Mozilla, nay thuộc CNCF) mã hoá **giá trị** trong file YAML/JSON/ENV nhưng giữ nguyên khoá, nên diff vẫn đọc được. Khoá mã hoá có thể là **age**, PGP hoặc dịch vụ KMS của cloud (AWS KMS, GCP KMS, Azure Key Vault).\n\n```bash\nage-keygen -o key.txt\nsops --encrypt --age age1xxxxx... secrets.yaml > secrets.enc.yaml\nsops --decrypt secrets.enc.yaml\n```\n\nDùng được ngoài Kubernetes (Ansible, Terraform, Docker Compose), và với Flux có giải mã tích hợp.\n\n### Sealed Secrets\nCủa Bitnami, dành riêng cho Kubernetes. Một controller trong cụm giữ khoá riêng; bạn dùng `kubeseal` mã hoá `Secret` thành `SealedSecret` bằng khoá công khai. Chỉ controller trong đúng cụm giải mã được, nên file an toàn để commit.\n\n### Chọn thế nào\nNgoài Kubernetes hoặc cần mã hoá file cấu hình nói chung: SOPS. Cụm Kubernetes thuần GitOps: Sealed Secrets hoặc SOPS. Cần cấp bí mật động, audit chi tiết: Vault.\n\n### Lỗi hay gặp\nMất khoá giải mã nên không đọc lại được bí mật; commit nhầm bản chưa mã hoá; không xoay khoá khi có người rời nhóm.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-8-5-sops-age",
+    "ten": "8.5 — Bí mật trong repo IaC: SOPS với age, và khi nào nên dùng trình quản lý bí mật",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed",
+    "ten": "4.3 — Sealed Secrets và External Secrets",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
+   }
+  ]
  },
  "Secret & Artifact Management › Artifactory / Nexus": {
   "body": "Artifactory (JFrog) và Nexus (Sonatype Nexus Repository) là **repository manager**: kho riêng lưu và phân phối artifact build như gói Maven/Gradle, npm, PyPI, NuGet, ảnh Docker, Helm chart.\n\n### Vì sao cần\n- **Tái sử dụng artifact**: build một lần, mọi môi trường dùng cùng một bản; không build lại ở production.\n- **Proxy/cache** cho kho công cộng (npm, Maven Central, Docker Hub): build nhanh hơn, không phụ thuộc mạng ngoài, tránh bị giới hạn tần suất kéo và việc gói bị gỡ khỏi kho công cộng.\n- **Kiểm soát**: chỉ cho dùng gói đã duyệt, quét lỗ hổng, lưu lịch sử phiên bản và nguồn gốc.\n- **Gói nội bộ riêng tư**: thư viện công ty không đưa lên kho công cộng.\n\n### Ba loại repository\n- **Hosted** (lưu artifact của bạn), **Proxy** (cache từ kho ngoài), **Group** (một URL gộp nhiều kho).\n\n### Ví dụ với Docker\n```bash\ndocker tag myapp:1.4.2 registry.example.com/team/myapp:1.4.2\ndocker push registry.example.com/team/myapp:1.4.2\n```\n\nCác lựa chọn khác: GitHub Packages / GHCR, GitLab Package/Container Registry, Harbor, và registry của cloud (ECR, Artifact Registry, ACR).\n\n### Lỗi hay gặp\nChỉ dùng tag `latest` nên không biết đang chạy bản nào (hãy gắn tag theo commit hoặc phiên bản); không có chính sách dọn bản cũ làm đầy đĩa; thông tin đăng nhập kho nằm trong CI không giới hạn quyền.\n\n### Tự kiểm tra\nVì sao nên gắn tag artifact theo commit thay vì chỉ `latest`?",
@@ -2116,13 +2418,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-13-2-registry-build-o-may-khac",
     "ten": "13.2 — Registry và dựng ở máy khác: chứng minh ảnh chạy được trước khi đẩy",
     "nguon": "Deploy lên VPS · Chương 13",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-5-kho-artifact",
+    "ten": "10.5 — Kho artifact: Nexus, Artifactory và package registry của GitLab",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "bai-doc"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-14-3-phat-hanh",
@@ -2151,19 +2459,19 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-1-cau-hinh-song-ngoai-tao-tac",
     "ten": "4.1 — Cấu hình sống ngoài tạo tác",
     "nguon": "Deploy lên VPS · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-4-bi-mat-trong-lich-su-git",
     "ten": "4.4 — Bí mật lỡ vào lịch sử git là bí mật ĐÃ LỘ",
     "nguon": "Deploy lên VPS · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat",
     "ten": "4.5 — Xoay một bí mật mà không đá văng toàn bộ người dùng",
     "nguon": "Deploy lên VPS · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-6-0-slides",
@@ -2175,7 +2483,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2211,10 +2519,26 @@
     "title": "SOPS — tài liệu chính thức",
     "url": "https://getsops.io/docs/"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-8-5-sops-age",
+    "ten": "8.5 — Bí mật trong repo IaC: SOPS với age, và khi nào nên dùng trình quản lý bí mật",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 8",
+    "kieu": "bai-doc"
+   }
   ]
  },
  "Secret & Artifact Management › Sealed Secrets": {
-  "body": "Sealed Secrets (của Bitnami) giải bài toán \"Kubernetes Secret chỉ là base64, không thể đưa lên Git\". Bạn mã hoá secret thành một object `SealedSecret`; chỉ **controller chạy trong cluster** giữ private key nên chỉ cluster đó mới giải mã được và tạo ra `Secret` thật.\n\n### Cách hoạt động\n1. Cài controller vào cluster; nó sinh cặp khoá và công bố chứng chỉ công khai.\n2. Dev dùng CLI `kubeseal` mã hoá bằng chứng chỉ công khai (không cần quyền vào cluster).\n3. Commit file `SealedSecret` vào Git; Argo CD/Flux áp dụng như mọi manifest.\n4. Controller giải mã và tạo `Secret` cùng tên, cùng namespace.\n\n```bash\nkubectl create secret generic db --from-literal=password=S3cret \\\n  --dry-run=client -o yaml \\\n  | kubeseal --format yaml > sealed-db.yaml\nkubectl apply -f sealed-db.yaml\n```\n\n### Ý chính\n- **Scope**: mặc định *strict* — mã hoá gắn với đúng namespace + tên, đem sang chỗ khác không giải được. Có thể nới thành `namespace-wide` hoặc `cluster-wide`.\n- Controller định kỳ sinh khoá mới (mặc định khoảng 30 ngày) nhưng giữ khoá cũ để giải các secret đã niêm phong.\n- Khác SOPS: Sealed Secrets chỉ dành cho Kubernetes và gắn với một cluster cụ thể.\n\n### Lỗi hay gặp\n- Không sao lưu private key của controller: dựng lại cluster là mất khả năng giải mã mọi SealedSecret cũ.\n- Đổi tên hoặc namespace của Secret mà quên niêm phong lại (scope strict).\n- Nghĩ rằng SealedSecret xoay vòng giá trị: nó chỉ bảo vệ khi lưu trữ; giá trị lộ vẫn phải đổi."
+  "body": "Sealed Secrets (của Bitnami) giải bài toán \"Kubernetes Secret chỉ là base64, không thể đưa lên Git\". Bạn mã hoá secret thành một object `SealedSecret`; chỉ **controller chạy trong cluster** giữ private key nên chỉ cluster đó mới giải mã được và tạo ra `Secret` thật.\n\n### Cách hoạt động\n1. Cài controller vào cluster; nó sinh cặp khoá và công bố chứng chỉ công khai.\n2. Dev dùng CLI `kubeseal` mã hoá bằng chứng chỉ công khai (không cần quyền vào cluster).\n3. Commit file `SealedSecret` vào Git; Argo CD/Flux áp dụng như mọi manifest.\n4. Controller giải mã và tạo `Secret` cùng tên, cùng namespace.\n\n```bash\nkubectl create secret generic db --from-literal=password=S3cret \\\n  --dry-run=client -o yaml \\\n  | kubeseal --format yaml > sealed-db.yaml\nkubectl apply -f sealed-db.yaml\n```\n\n### Ý chính\n- **Scope**: mặc định *strict* — mã hoá gắn với đúng namespace + tên, đem sang chỗ khác không giải được. Có thể nới thành `namespace-wide` hoặc `cluster-wide`.\n- Controller định kỳ sinh khoá mới (mặc định khoảng 30 ngày) nhưng giữ khoá cũ để giải các secret đã niêm phong.\n- Khác SOPS: Sealed Secrets chỉ dành cho Kubernetes và gắn với một cluster cụ thể.\n\n### Lỗi hay gặp\n- Không sao lưu private key của controller: dựng lại cluster là mất khả năng giải mã mọi SealedSecret cũ.\n- Đổi tên hoặc namespace của Secret mà quên niêm phong lại (scope strict).\n- Nghĩ rằng SealedSecret xoay vòng giá trị: nó chỉ bảo vệ khi lưu trữ; giá trị lộ vẫn phải đổi.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed",
+    "ten": "4.3 — Sealed Secrets và External Secrets",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
+   }
+  ]
  },
  "Secret & Artifact Management › Artifact Repository": {
   "body": "Artifact repository là \"kho hàng\" lưu kết quả đầu ra của quá trình build: gói npm, JAR/Maven, wheel Python, NuGet, Docker image, Helm chart… Thay vì mỗi máy tải thẳng từ Internet hay build lại từ đầu, mọi người lấy từ một kho chung, được kiểm soát.\n\n### Ba kiểu repository thường gặp\n- **Hosted (local)**: nơi team đẩy bản build nội bộ lên.\n- **Proxy (remote)**: cache của kho công cộng (npmjs, Maven Central, Docker Hub) — nhanh hơn, vẫn dùng được khi kho gốc sập, tránh rate limit.\n- **Group (virtual)**: gộp nhiều repo thành một URL duy nhất để client cấu hình một lần.\n\n### Các sản phẩm phổ biến\nSonatype Nexus Repository, JFrog Artifactory, Cloudsmith (SaaS), và dịch vụ gắn với nền tảng như GitHub Packages, GitLab Package/Container Registry, AWS ECR/CodeArtifact, Google Artifact Registry.\n\n### Vì sao cần\nTái lập được build, quét lỗ hổng/giấy phép tập trung, kiểm soát ai được kéo/đẩy gì, và giảm phụ thuộc vào Internet ngoài.",
@@ -2229,7 +2553,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2246,13 +2570,19 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-5-4-artifact",
     "ten": "5.4 — Artifact, và con số tôi phải đo hai lần",
     "nguon": "GitHub Actions · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-2-3-tao-tac-la-anh-container",
     "ten": "2.3 — Tạo tác là một ảnh container",
     "nguon": "Deploy lên VPS · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/azure-devops/learn?lessonSlug=azd-9-6-artifacts",
+    "ten": "9.6 — Azure Artifacts: feed gói cho npm, Maven và NuGet, nguồn upstream và thời hạn giữ",
+    "nguon": "Azure & Azure DevOps for AWS learners · Chương 9",
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-13-2-registry-build-o-may-khac",
@@ -2263,13 +2593,37 @@
   ]
  },
  "Secret & Artifact Management › Nexus Repository": {
-  "body": "Sonatype Nexus Repository là artifact repository chạy tự host, nổi tiếng nhờ hỗ trợ nhiều định dạng trong một ứng dụng: Maven, npm, Docker, Helm, NuGet, PyPI, raw files…\n\n### Khái niệm chính\n- **Repository** có 3 loại: *hosted* (lưu bản của bạn), *proxy* (cache kho ngoài), *group* (gộp nhiều repo thành một URL).\n- **Blob store**: nơi vật lý lưu dữ liệu (đĩa, S3…).\n- **Cleanup policy**: tự xoá component cũ/ít dùng để khỏi đầy đĩa.\n- **Role/Privilege** kiểm soát ai đọc/ghi repo nào; có tích hợp LDAP/SSO.\n- Docker registry trong Nexus thường cần cổng riêng hoặc reverse proxy cho từng repo.\n\n### Dùng thử\n```bash\ndocker run -d -p 8081:8081 --name nexus sonatype/nexus3\n# mật khẩu admin ban đầu nằm trong /nexus-data/admin.password của container\n```\nClient chỉ cần trỏ về URL group, ví dụ npm: `npm config set registry http://nexus:8081/repository/npm-group/`.\n\n### Lưu ý\nHãy đọc kỹ điều khoản bản Community vs Pro (có giới hạn sử dụng ở bản miễn phí), và nhớ sao lưu thư mục dữ liệu cùng blob store cho nhất quán."
+  "body": "Sonatype Nexus Repository là artifact repository chạy tự host, nổi tiếng nhờ hỗ trợ nhiều định dạng trong một ứng dụng: Maven, npm, Docker, Helm, NuGet, PyPI, raw files…\n\n### Khái niệm chính\n- **Repository** có 3 loại: *hosted* (lưu bản của bạn), *proxy* (cache kho ngoài), *group* (gộp nhiều repo thành một URL).\n- **Blob store**: nơi vật lý lưu dữ liệu (đĩa, S3…).\n- **Cleanup policy**: tự xoá component cũ/ít dùng để khỏi đầy đĩa.\n- **Role/Privilege** kiểm soát ai đọc/ghi repo nào; có tích hợp LDAP/SSO.\n- Docker registry trong Nexus thường cần cổng riêng hoặc reverse proxy cho từng repo.\n\n### Dùng thử\n```bash\ndocker run -d -p 8081:8081 --name nexus sonatype/nexus3\n# mật khẩu admin ban đầu nằm trong /nexus-data/admin.password của container\n```\nClient chỉ cần trỏ về URL group, ví dụ npm: `npm config set registry http://nexus:8081/repository/npm-group/`.\n\n### Lưu ý\nHãy đọc kỹ điều khoản bản Community vs Pro (có giới hạn sử dụng ở bản miễn phí), và nhớ sao lưu thư mục dữ liệu cùng blob store cho nhất quán.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-5-kho-artifact",
+    "ten": "10.5 — Kho artifact: Nexus, Artifactory và package registry của GitLab",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Secret & Artifact Management › JFrog Artifactory": {
-  "body": "JFrog Artifactory là artifact repository cấp doanh nghiệp, nằm trong nền tảng JFrog (có bản tự host và bản SaaS), hỗ trợ rất nhiều định dạng: Generic, Docker, Helm, npm, Maven, Gradle, PyPI, Go…\n\n### Khái niệm chính\n- **Local** (lưu bản của bạn), **Remote** (proxy kho ngoài có cache), **Virtual** (gộp nhiều repo dưới một URL) — tương đương hosted/proxy/group của Nexus.\n- **Build info**: gắn metadata build (CI job, commit, dependency) vào artifact để truy vết hai chiều.\n- **Promotion**: chuyển build đã đạt kiểm thử từ repo dev sang repo release mà không build lại.\n- **AQL** (Artifactory Query Language) để truy vấn artifact; **Xray** (sản phẩm đi kèm) quét lỗ hổng và giấy phép.\n- Tích hợp sẵn với Jenkins, GitHub Actions, GitLab CI qua JFrog CLI (`jf`).\n\n```bash\njf rt upload \"dist/*.tgz\" generic-local/myapp/1.4.2/\njf rt download \"generic-local/myapp/1.4.2/*\"\n```\n\n### Khi nào chọn\nCông ty lớn cần replication đa vùng, quản lý quyền chi tiết và quét bảo mật tích hợp. Đội nhỏ thường thấy GHCR/ECR hoặc Nexus là đủ."
+  "body": "JFrog Artifactory là artifact repository cấp doanh nghiệp, nằm trong nền tảng JFrog (có bản tự host và bản SaaS), hỗ trợ rất nhiều định dạng: Generic, Docker, Helm, npm, Maven, Gradle, PyPI, Go…\n\n### Khái niệm chính\n- **Local** (lưu bản của bạn), **Remote** (proxy kho ngoài có cache), **Virtual** (gộp nhiều repo dưới một URL) — tương đương hosted/proxy/group của Nexus.\n- **Build info**: gắn metadata build (CI job, commit, dependency) vào artifact để truy vết hai chiều.\n- **Promotion**: chuyển build đã đạt kiểm thử từ repo dev sang repo release mà không build lại.\n- **AQL** (Artifactory Query Language) để truy vấn artifact; **Xray** (sản phẩm đi kèm) quét lỗ hổng và giấy phép.\n- Tích hợp sẵn với Jenkins, GitHub Actions, GitLab CI qua JFrog CLI (`jf`).\n\n```bash\njf rt upload \"dist/*.tgz\" generic-local/myapp/1.4.2/\njf rt download \"generic-local/myapp/1.4.2/*\"\n```\n\n### Khi nào chọn\nCông ty lớn cần replication đa vùng, quản lý quyền chi tiết và quét bảo mật tích hợp. Đội nhỏ thường thấy GHCR/ECR hoặc Nexus là đủ.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-5-kho-artifact",
+    "ten": "10.5 — Kho artifact: Nexus, Artifactory và package registry của GitLab",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Secret & Artifact Management › CloudSmith": {
-  "body": "Cloudsmith là dịch vụ artifact repository **managed (SaaS)**: bạn không phải cài hay vận hành máy chủ. Nó hỗ trợ nhiều định dạng như Docker, Helm, Maven, npm, Python, Debian/RPM…\n\n### Điểm đáng chú ý\n- **Upstream proxying**: cache các kho công cộng (npm, PyPI, Docker Hub) để giảm phụ thuộc và rate limit.\n- **Entitlement token**: cấp token chỉ-đọc riêng cho từng khách hàng/môi trường — hợp với việc phân phối phần mềm cho bên ngoài.\n- **Chính sách** (license, lỗ hổng, quarantine) chặn gói không đạt trước khi vào kho.\n- Có mạng phân phối toàn cầu để tải nhanh, và tích hợp CI qua CLI/API.\n\n### Khi nào chọn\nBạn muốn khỏi tự vận hành Nexus/Artifactory, hoặc cần phát hành gói cho bên thứ ba một cách có kiểm soát. Đổi lại là chi phí thuê bao và dữ liệu nằm ở nhà cung cấp, nên cần cân nhắc yêu cầu tuân thủ của công ty."
+  "body": "Cloudsmith là dịch vụ artifact repository **managed (SaaS)**: bạn không phải cài hay vận hành máy chủ. Nó hỗ trợ nhiều định dạng như Docker, Helm, Maven, npm, Python, Debian/RPM…\n\n### Điểm đáng chú ý\n- **Upstream proxying**: cache các kho công cộng (npm, PyPI, Docker Hub) để giảm phụ thuộc và rate limit.\n- **Entitlement token**: cấp token chỉ-đọc riêng cho từng khách hàng/môi trường — hợp với việc phân phối phần mềm cho bên ngoài.\n- **Chính sách** (license, lỗ hổng, quarantine) chặn gói không đạt trước khi vào kho.\n- Có mạng phân phối toàn cầu để tải nhanh, và tích hợp CI qua CLI/API.\n\n### Khi nào chọn\nBạn muốn khỏi tự vận hành Nexus/Artifactory, hoặc cần phát hành gói cho bên thứ ba một cách có kiểm soát. Đổi lại là chi phí thuê bao và dữ liệu nằm ở nhà cung cấp, nên cần cân nhắc yêu cầu tuân thủ của công ty.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-5-kho-artifact",
+    "ten": "10.5 — Kho artifact: Nexus, Artifactory và package registry của GitLab",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Container Orchestration › Kubernetes": {
   "body": "Kubernetes (K8s) là hệ thống điều phối container: bạn *khai báo* trạng thái mong muốn (\"chạy 3 bản của ứng dụng này, mở cổng 8080\"), K8s liên tục so sánh với thực tế và sửa cho khớp. Container sập thì dựng lại, node chết thì chuyển sang node khác, tải tăng thì thêm bản sao.\n\n### Kiến trúc trong một hình\n- **Control plane**: `kube-apiserver` (cổng vào duy nhất), `etcd` (lưu trạng thái), `scheduler` (chọn node cho pod), `controller-manager` (vòng lặp đối soát).\n- **Node**: chạy `kubelet` (nhận lệnh, chạy container), container runtime (containerd), `kube-proxy`.\n\n### Các đối tượng cốt lõi\n- **Pod**: đơn vị nhỏ nhất, một hoặc vài container chia sẻ mạng và volume.\n- **Deployment** (qua ReplicaSet): giữ đúng số bản sao, cập nhật cuốn chiếu và rollback.\n- **Service**: địa chỉ ổn định + cân bằng tải tới các pod được chọn bằng label (ClusterIP, NodePort, LoadBalancer).\n- **Ingress / Gateway API**: định tuyến HTTP từ ngoài vào theo host/path.\n- **ConfigMap / Secret**: cấu hình tách khỏi image. **Namespace**: tách môi trường/team.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: web }\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: web } }\n  template:\n    metadata: { labels: { app: web } }\n    spec:\n      containers:\n        - name: web\n          image: ghcr.io/acme/web:1.4.2\n          ports: [{ containerPort: 8080 }]\n          readinessProbe: { httpGet: { path: /healthz, port: 8080 } }\n          resources:\n            requests: { cpu: 100m, memory: 128Mi }\n            limits: { memory: 256Mi }\n---\napiVersion: v1\nkind: Service\nmetadata: { name: web }\nspec:\n  selector: { app: web }\n  ports: [{ port: 80, targetPort: 8080 }]\n```\n```bash\nkubectl apply -f web.yaml\nkubectl get pods -l app=web\nkubectl rollout status deploy/web\nkubectl logs deploy/web\n```\n\n### Lỗi hay gặp\n- Không đặt `requests/limits` nên một pod ngốn hết node hoặc bị `OOMKilled`.\n- `readinessProbe` sai khiến traffic đổ vào pod chưa sẵn sàng; `livenessProbe` quá gắt gây restart liên tục.\n- Dùng tag `latest`, hoặc chạy database có trạng thái mà không hiểu StatefulSet/volume.\n- Dùng K8s cho ứng dụng nhỏ chạy được bằng Compose trên một VPS: chi phí vận hành vượt xa lợi ích.\n\n### Tự kiểm tra\n1. Vì sao dùng Service thay vì gọi thẳng IP của pod?\n2. Khi bạn đổi image trong Deployment, K8s thay pod như thế nào để không gián đoạn?",
@@ -2293,10 +2647,16 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-13-2-kubernetes",
+    "ten": "13.2 — Kubernetes cơ bản cho việc đọc log: kubectl logs -p/-c/-l, get events, describe, CrashLoopBackOff, OOMKilled",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 13",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -2335,19 +2695,89 @@
   ]
  },
  "Container Orchestration › Helm": {
-  "body": "Helm là \"trình quản lý gói\" cho Kubernetes. Thay vì viết và `kubectl apply` hàng chục file YAML cho từng môi trường, bạn đóng gói chúng thành **chart** có tham số hoá, rồi cài/nâng cấp/rollback bằng một lệnh.\n\n### Khái niệm\n- **Chart**: thư mục gồm `Chart.yaml`, `values.yaml` (giá trị mặc định) và `templates/` (YAML dùng template Go).\n- **Release**: một lần cài chart vào cluster, có lịch sử phiên bản để rollback.\n- **Repository** (hoặc OCI registry) chứa chart; Helm 3 không còn Tiller.\n\n```bash\nhelm repo add bitnami https://charts.bitnami.com/bitnami\nhelm install db bitnami/postgresql --set auth.postgresPassword=changeme -n data --create-namespace\nhelm upgrade web ./mychart -f values-prod.yaml\nhelm history web\nhelm rollback web 1\nhelm template web ./mychart -f values-prod.yaml   # xem YAML sinh ra mà không cài\n```\n\n### Lưu ý\n- Không để mật khẩu thật trong `values.yaml` commit vào Git; kết hợp SOPS/External Secrets.\n- Template quá phức tạp rất khó đọc; nhiều đội dùng Kustomize khi chỉ cần chồng cấu hình theo môi trường.\n- Dùng `helm template` + `helm lint` trong CI để bắt lỗi trước khi deploy."
+  "body": "Helm là \"trình quản lý gói\" cho Kubernetes. Thay vì viết và `kubectl apply` hàng chục file YAML cho từng môi trường, bạn đóng gói chúng thành **chart** có tham số hoá, rồi cài/nâng cấp/rollback bằng một lệnh.\n\n### Khái niệm\n- **Chart**: thư mục gồm `Chart.yaml`, `values.yaml` (giá trị mặc định) và `templates/` (YAML dùng template Go).\n- **Release**: một lần cài chart vào cluster, có lịch sử phiên bản để rollback.\n- **Repository** (hoặc OCI registry) chứa chart; Helm 3 không còn Tiller.\n\n```bash\nhelm repo add bitnami https://charts.bitnami.com/bitnami\nhelm install db bitnami/postgresql --set auth.postgresPassword=changeme -n data --create-namespace\nhelm upgrade web ./mychart -f values-prod.yaml\nhelm history web\nhelm rollback web 1\nhelm template web ./mychart -f values-prod.yaml   # xem YAML sinh ra mà không cài\n```\n\n### Lưu ý\n- Không để mật khẩu thật trong `values.yaml` commit vào Git; kết hợp SOPS/External Secrets.\n- Template quá phức tạp rất khó đọc; nhiều đội dùng Kustomize khi chỉ cần chồng cấu hình theo môi trường.\n- Dùng `helm template` + `helm lint` trong CI để bắt lỗi trước khi deploy.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm",
+    "ten": "7.1 — Helm chart",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-11-2-helm-chart",
+    "ten": "11.2 — Đóng gói thành Helm chart",
+    "nguon": "Kubernetes · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-11-1-addon-helm-kustomize",
+    "ten": "11.1 — Cài add-on cụm bằng Helm và Kustomize: phần nào quản trị viên chịu trách nhiệm",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 11",
+    "kieu": "video"
+   }
+  ]
  },
  "Container Orchestration › Google Kubernetes Engine (GKE)": {
-  "body": "Google Kubernetes Engine (GKE) là dịch vụ Kubernetes managed của Google Cloud, và Google là nơi sinh ra Kubernetes nên GKE thường nhận tính năng mới sớm.\n\n### Hai chế độ vận hành\n- **Autopilot**: Google quản lý cả node; bạn khai báo pod và bị tính tiền theo tài nguyên pod yêu cầu. Ít việc vận hành, nhưng có một số ràng buộc về loại workload.\n- **Standard**: bạn tự quản node pool (loại máy, số lượng, autoscaling), linh hoạt hơn.\n\n### Ý chính\n- **Cluster VPC-native** dùng dải IP alias, tích hợp mạng GCP; Load balancer của GCP được tạo tự động khi bạn tạo `Service` kiểu LoadBalancer hoặc Ingress.\n- **Release channels** (Rapid/Regular/Stable) quyết định tốc độ nâng cấp phiên bản K8s tự động.\n- **Workload Identity**: gắn Kubernetes ServiceAccount với Google service account để pod truy cập dịch vụ GCP mà không cần file khoá JSON.\n- Quan sát qua Cloud Logging/Cloud Monitoring có sẵn.\n\n```bash\ngcloud container clusters create-auto demo --region asia-southeast1\ngcloud container clusters get-credentials demo --region asia-southeast1\nkubectl get nodes\n```\n\n### Lỗi hay gặp\nĐể lại cluster không dùng (vẫn tính tiền); cấp quyền IAM quá rộng cho node service account; nhúng khoá service account vào image thay vì dùng Workload Identity."
+  "body": "Google Kubernetes Engine (GKE) là dịch vụ Kubernetes managed của Google Cloud, và Google là nơi sinh ra Kubernetes nên GKE thường nhận tính năng mới sớm.\n\n### Hai chế độ vận hành\n- **Autopilot**: Google quản lý cả node; bạn khai báo pod và bị tính tiền theo tài nguyên pod yêu cầu. Ít việc vận hành, nhưng có một số ràng buộc về loại workload.\n- **Standard**: bạn tự quản node pool (loại máy, số lượng, autoscaling), linh hoạt hơn.\n\n### Ý chính\n- **Cluster VPC-native** dùng dải IP alias, tích hợp mạng GCP; Load balancer của GCP được tạo tự động khi bạn tạo `Service` kiểu LoadBalancer hoặc Ingress.\n- **Release channels** (Rapid/Regular/Stable) quyết định tốc độ nâng cấp phiên bản K8s tự động.\n- **Workload Identity**: gắn Kubernetes ServiceAccount với Google service account để pod truy cập dịch vụ GCP mà không cần file khoá JSON.\n- Quan sát qua Cloud Logging/Cloud Monitoring có sẵn.\n\n```bash\ngcloud container clusters create-auto demo --region asia-southeast1\ngcloud container clusters get-credentials demo --region asia-southeast1\nkubectl get nodes\n```\n\n### Lỗi hay gặp\nĐể lại cluster không dùng (vẫn tính tiền); cấp quyền IAM quá rộng cho node service account; nhúng khoá service account vào image thay vì dùng Workload Identity.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-10-1-managed",
+    "ten": "10.1 — EKS, GKE, AKS: họ quản lý hộ gì",
+    "nguon": "Kubernetes · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Container Orchestration › Amazon Elastic Kubernetes Service (EKS)": {
-  "body": "Amazon EKS là Kubernetes managed của AWS: AWS vận hành control plane (nhiều AZ), bạn lo node và workload.\n\n### Cách chạy workload\n- **Managed node groups**: AWS tạo/quản lý EC2 trong Auto Scaling Group.\n- **Fargate profiles**: pod chạy serverless, không quản node (có một số hạn chế, ví dụ DaemonSet không dùng được).\n- **Karpenter** là công cụ tự động cấp node theo nhu cầu pod (thay cho Cluster Autoscaler ở nhiều đội).\n\n### Tích hợp AWS\n- **IAM**: người dùng truy cập cluster qua IAM (hiện dùng *access entries*, thay dần cách cũ `aws-auth` ConfigMap). Pod lấy quyền AWS qua **IRSA** hoặc **EKS Pod Identity** thay vì khoá cố định.\n- **VPC CNI**: mỗi pod nhận IP thật trong VPC — nhớ lập kế hoạch dải IP đủ rộng.\n- **Add-ons** do EKS quản lý: VPC CNI, CoreDNS, kube-proxy, EBS CSI driver.\n- Load balancer qua **AWS Load Balancer Controller** (ALB/NLB).\n\n```bash\neksctl create cluster --name demo --region ap-southeast-1 --nodes 2\naws eks update-kubeconfig --name demo --region ap-southeast-1\nkubectl get nodes\n```\n\n### Lỗi hay gặp\nHết IP trong subnet vì CNI cấp IP cho mỗi pod; quên EBS CSI driver nên PVC treo Pending; để cluster demo chạy quên xoá (control plane và NAT gateway đều tính phí)."
+  "body": "Amazon EKS là Kubernetes managed của AWS: AWS vận hành control plane (nhiều AZ), bạn lo node và workload.\n\n### Cách chạy workload\n- **Managed node groups**: AWS tạo/quản lý EC2 trong Auto Scaling Group.\n- **Fargate profiles**: pod chạy serverless, không quản node (có một số hạn chế, ví dụ DaemonSet không dùng được).\n- **Karpenter** là công cụ tự động cấp node theo nhu cầu pod (thay cho Cluster Autoscaler ở nhiều đội).\n\n### Tích hợp AWS\n- **IAM**: người dùng truy cập cluster qua IAM (hiện dùng *access entries*, thay dần cách cũ `aws-auth` ConfigMap). Pod lấy quyền AWS qua **IRSA** hoặc **EKS Pod Identity** thay vì khoá cố định.\n- **VPC CNI**: mỗi pod nhận IP thật trong VPC — nhớ lập kế hoạch dải IP đủ rộng.\n- **Add-ons** do EKS quản lý: VPC CNI, CoreDNS, kube-proxy, EBS CSI driver.\n- Load balancer qua **AWS Load Balancer Controller** (ALB/NLB).\n\n```bash\neksctl create cluster --name demo --region ap-southeast-1 --nodes 2\naws eks update-kubeconfig --name demo --region ap-southeast-1\nkubectl get nodes\n```\n\n### Lỗi hay gặp\nHết IP trong subnet vì CNI cấp IP cho mỗi pod; quên EBS CSI driver nên PVC treo Pending; để cluster demo chạy quên xoá (control plane và NAT gateway đều tính phí).",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-10-1-managed",
+    "ten": "10.1 — EKS, GKE, AKS: họ quản lý hộ gì",
+    "nguon": "Kubernetes · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/aws-devops-pro/learn?lessonSlug=adp-10-4-eks-quan-sat",
+    "ten": "10.4 — Quan sát EKS và ECS: Container Insights, log control plane và circuit breaker của ECS",
+    "nguon": "AWS DevOps in Depth (DevOps Professional & CloudOps scope) · Chương 10",
+    "kieu": "video"
+   }
+  ]
  },
  "Container Orchestration › Azure Kubernetes Service (AKS)": {
-  "body": "Azure Kubernetes Service (AKS) là Kubernetes managed của Microsoft Azure. Azure vận hành control plane; bạn quản lý **node pool** (VM Scale Set) và workload.\n\n### Ý chính\n- **Danh tính**: tích hợp Microsoft Entra ID (trước là Azure AD) cho đăng nhập người dùng + Kubernetes RBAC; pod truy cập tài nguyên Azure qua **Workload Identity** (không nhúng secret).\n- **Mạng**: Azure CNI (pod nhận IP từ VNet) hoặc kubenet/overlay; Ingress qua Application Gateway hoặc ingress-nginx.\n- **Node pool**: tách pool hệ thống và pool người dùng, có thể dùng spot, autoscaler để co giãn.\n- **Quan sát**: Azure Monitor / Container Insights, có thể thêm Prometheus & Grafana được quản lý.\n- **Chính sách**: Azure Policy for Kubernetes áp quy tắc (ví dụ cấm container privileged).\n- Có các mức dịch vụ (free/standard) khác nhau về cam kết uptime SLA cho control plane.\n\n```bash\naz group create -n demo-rg -l southeastasia\naz aks create -g demo-rg -n demo --node-count 2 --enable-managed-identity\naz aks get-credentials -g demo-rg -n demo\nkubectl get nodes\n```\n\n### Lỗi hay gặp\nChọn dải IP/subnet quá nhỏ cho Azure CNI; cấp quyền Contributor quá rộng; để cluster thử nghiệm chạy quên tắt (`az aks stop` hoặc xoá resource group)."
+  "body": "Azure Kubernetes Service (AKS) là Kubernetes managed của Microsoft Azure. Azure vận hành control plane; bạn quản lý **node pool** (VM Scale Set) và workload.\n\n### Ý chính\n- **Danh tính**: tích hợp Microsoft Entra ID (trước là Azure AD) cho đăng nhập người dùng + Kubernetes RBAC; pod truy cập tài nguyên Azure qua **Workload Identity** (không nhúng secret).\n- **Mạng**: Azure CNI (pod nhận IP từ VNet) hoặc kubenet/overlay; Ingress qua Application Gateway hoặc ingress-nginx.\n- **Node pool**: tách pool hệ thống và pool người dùng, có thể dùng spot, autoscaler để co giãn.\n- **Quan sát**: Azure Monitor / Container Insights, có thể thêm Prometheus & Grafana được quản lý.\n- **Chính sách**: Azure Policy for Kubernetes áp quy tắc (ví dụ cấm container privileged).\n- Có các mức dịch vụ (free/standard) khác nhau về cam kết uptime SLA cho control plane.\n\n```bash\naz group create -n demo-rg -l southeastasia\naz aks create -g demo-rg -n demo --node-count 2 --enable-managed-identity\naz aks get-credentials -g demo-rg -n demo\nkubectl get nodes\n```\n\n### Lỗi hay gặp\nChọn dải IP/subnet quá nhỏ cho Azure CNI; cấp quyền Contributor quá rộng; để cluster thử nghiệm chạy quên tắt (`az aks stop` hoặc xoá resource group).",
+  "lessons": [
+   {
+    "href": "/courses/azure-devops/learn?lessonSlug=azd-5-2-aks",
+    "ten": "5.2 — AKS: Azure quản lý gì và cái gì vẫn là của bạn",
+    "nguon": "Azure & Azure DevOps for AWS learners · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-10-1-managed",
+    "ten": "10.1 — EKS, GKE, AKS: họ quản lý hộ gì",
+    "nguon": "Kubernetes · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Container Orchestration › AWS ECS / Fargate": {
-  "body": "Amazon ECS (Elastic Container Service) là bộ điều phối container riêng của AWS, đơn giản hơn Kubernetes. **Fargate** là chế độ chạy \"không máy chủ\": bạn đưa container và khai CPU/RAM, AWS lo máy bên dưới.\n\n### Khái niệm\n- **Task definition**: bản mô tả (image, CPU/RAM, cổng, biến môi trường, log, role) — giống pod spec.\n- **Task**: một lần chạy từ task definition. **Service**: giữ N task chạy, thay thế task chết, gắn load balancer (ALB), cập nhật cuốn chiếu.\n- **Cluster**: nhóm logic để chứa service/task.\n- **Launch type**: *Fargate* (không quản máy) hoặc *EC2* (bạn quản instance, rẻ hơn khi tải lớn và ổn định).\n- Hai role cần phân biệt: **task execution role** (ECS dùng để kéo image từ ECR, ghi log) và **task role** (quyền của chính ứng dụng, ví dụ đọc S3).\n- Mạng `awsvpc`: mỗi task có ENI/IP riêng và security group riêng.\n\n```bash\naws ecs create-cluster --cluster-name demo\naws ecs register-task-definition --cli-input-json file://taskdef.json\naws ecs create-service --cluster demo --service-name web --task-definition web:1 \\\n  --desired-count 2 --launch-type FARGATE \\\n  --network-configuration \"awsvpcConfiguration={subnets=[subnet-aaa],securityGroups=[sg-bbb]}\"\n```\n\n### Khi nào chọn\nĐội chỉ dùng AWS, muốn chạy container với ít công vận hành nhất. Đổi lại là gắn chặt vào AWS, không có hệ sinh thái Helm/operator như K8s."
+  "body": "Amazon ECS (Elastic Container Service) là bộ điều phối container riêng của AWS, đơn giản hơn Kubernetes. **Fargate** là chế độ chạy \"không máy chủ\": bạn đưa container và khai CPU/RAM, AWS lo máy bên dưới.\n\n### Khái niệm\n- **Task definition**: bản mô tả (image, CPU/RAM, cổng, biến môi trường, log, role) — giống pod spec.\n- **Task**: một lần chạy từ task definition. **Service**: giữ N task chạy, thay thế task chết, gắn load balancer (ALB), cập nhật cuốn chiếu.\n- **Cluster**: nhóm logic để chứa service/task.\n- **Launch type**: *Fargate* (không quản máy) hoặc *EC2* (bạn quản instance, rẻ hơn khi tải lớn và ổn định).\n- Hai role cần phân biệt: **task execution role** (ECS dùng để kéo image từ ECR, ghi log) và **task role** (quyền của chính ứng dụng, ví dụ đọc S3).\n- Mạng `awsvpc`: mỗi task có ENI/IP riêng và security group riêng.\n\n```bash\naws ecs create-cluster --cluster-name demo\naws ecs register-task-definition --cli-input-json file://taskdef.json\naws ecs create-service --cluster demo --service-name web --task-definition web:1 \\\n  --desired-count 2 --launch-type FARGATE \\\n  --network-configuration \"awsvpcConfiguration={subnets=[subnet-aaa],securityGroups=[sg-bbb]}\"\n```\n\n### Khi nào chọn\nĐội chỉ dùng AWS, muốn chạy container với ít công vận hành nhất. Đổi lại là gắn chặt vào AWS, không có hệ sinh thái Helm/operator như K8s.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-7-3-fargate",
+    "ten": "7.3 — Chạy API trên Fargate sau ALB",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-14-3-ung-dung",
+    "ten": "14.3 — Tầng ứng dụng: ECR, ECS Fargate, ALB",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 14",
+    "kieu": "video"
+   }
+  ]
  },
  "Container Orchestration › ESO (External Secrets Operator)": {
   "body": "External Secrets Operator (ESO) là operator Kubernetes **đồng bộ secret từ kho bên ngoài** (AWS Secrets Manager, HashiCorp Vault, GCP Secret Manager, Azure Key Vault…) thành `Secret` của Kubernetes. Nguồn sự thật nằm ở kho chuyên dụng; trong Git chỉ có *tham chiếu*, không có giá trị.\n\n### Hai đối tượng chính\n- **SecretStore / ClusterSecretStore**: cách kết nối và xác thực tới kho (trong namespace hoặc toàn cluster).\n- **ExternalSecret**: khai báo \"lấy khoá nào từ kho, tạo Secret tên gì\", kèm `refreshInterval` để tự cập nhật khi giá trị gốc đổi.\n\n```yaml\napiVersion: external-secrets.io/v1beta1   # tuỳ phiên bản có thể là v1\nkind: ExternalSecret\nmetadata: { name: db-creds }\nspec:\n  refreshInterval: 1h\n  secretStoreRef: { name: aws-sm, kind: ClusterSecretStore }\n  target: { name: db-creds }\n  data:\n    - secretKey: password\n      remoteRef: { key: prod/db, property: password }\n```\n\n### So với Sealed Secrets / SOPS\nSealed Secrets/SOPS đưa secret *đã mã hoá* vào Git; ESO không đưa gì vào Git và hỗ trợ xoay vòng tập trung ở kho gốc. Đổi lại cần một kho secret chạy sẵn và quyền xác thực của operator tới kho.\n\n### Lưu ý\nVẫn tạo ra `Secret` Kubernetes (base64, lưu trong etcd) — hãy bật mã hoá etcd lúc lưu và giới hạn RBAC đọc Secret. Giá trị thay đổi ở kho nhưng ứng dụng cần restart hoặc đọc lại file mới thì mới dùng giá trị mới.",
@@ -2357,19 +2787,89 @@
     "title": "External Secrets Operator — Overview",
     "url": "https://external-secrets.io/latest/introduction/overview/"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed",
+    "ten": "4.3 — Sealed Secrets và External Secrets",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-4-ben-ngoai",
+    "ten": "4.4 — Kho bí mật bên ngoài: Vault và trình quản lý bí mật của cloud",
+    "nguon": "Jenkins & GitLab CI · Chương 4",
+    "kieu": "video"
+   }
   ]
  },
  "Container Orchestration › OpenShift": {
-  "body": "OpenShift là nền tảng container của Red Hat dựa trên Kubernetes, đóng gói sẵn những thứ bạn thường phải tự lắp: registry tích hợp, CI/CD, giám sát, quản lý người dùng và bảo mật chặt hơn mặc định. Bản cộng đồng upstream là **OKD**.\n\n### Khác biệt so với Kubernetes thuần\n- Công cụ dòng lệnh `oc` (mở rộng `kubectl`) và web console đầy đủ.\n- **Route** (tương tự Ingress), **ImageStream**, **BuildConfig / Source-to-Image (S2I)** để build ảnh từ mã nguồn trong cluster; **OpenShift Pipelines** (Tekton) và **GitOps** (Argo CD) có sẵn dạng Operator.\n- **Security Context Constraints (SCC)**: mặc định container chạy với UID ngẫu nhiên, không root — nhiều image Docker Hub phải sửa lại mới chạy được.\n- **OperatorHub** để cài ứng dụng/dịch vụ bằng Operator; có bản managed: ROSA (AWS), ARO (Azure), OpenShift Dedicated.\n\n### Khi nào gặp\nDoanh nghiệp, ngân hàng, viễn thông thường chọn OpenShift vì hỗ trợ thương mại và yêu cầu tuân thủ. Kiến thức Kubernetes vẫn là nền, chỉ cần học thêm các đối tượng riêng của OpenShift."
+  "body": "OpenShift là nền tảng container của Red Hat dựa trên Kubernetes, đóng gói sẵn những thứ bạn thường phải tự lắp: registry tích hợp, CI/CD, giám sát, quản lý người dùng và bảo mật chặt hơn mặc định. Bản cộng đồng upstream là **OKD**.\n\n### Khác biệt so với Kubernetes thuần\n- Công cụ dòng lệnh `oc` (mở rộng `kubectl`) và web console đầy đủ.\n- **Route** (tương tự Ingress), **ImageStream**, **BuildConfig / Source-to-Image (S2I)** để build ảnh từ mã nguồn trong cluster; **OpenShift Pipelines** (Tekton) và **GitOps** (Argo CD) có sẵn dạng Operator.\n- **Security Context Constraints (SCC)**: mặc định container chạy với UID ngẫu nhiên, không root — nhiều image Docker Hub phải sửa lại mới chạy được.\n- **OperatorHub** để cài ứng dụng/dịch vụ bằng Operator; có bản managed: ROSA (AWS), ARO (Azure), OpenShift Dedicated.\n\n### Khi nào gặp\nDoanh nghiệp, ngân hàng, viễn thông thường chọn OpenShift vì hỗ trợ thương mại và yêu cầu tuân thủ. Kiến thức Kubernetes vẫn là nền, chỉ cần học thêm các đối tượng riêng của OpenShift.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-4-mesh-hay-khong",
+    "ten": "12.4 — Có cần mesh không — và các bản Kubernetes doanh nghiệp có thể gặp (OpenShift, Rancher)",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › ArgoCD / FluxCD": {
-  "body": "ArgoCD và FluxCD là hai công cụ GitOps chính cho Kubernetes: cả hai chạy **trong cluster**, đọc Git và kéo trạng thái cluster về đúng với những gì Git khai báo. Không còn cảnh pipeline CI cầm kubeconfig đẩy `kubectl apply` vào production.\n\n### So sánh nhanh\n- **Argo CD**: có UI web rất trực quan (cây tài nguyên, diff, trạng thái Healthy/Synced), khái niệm `Application`/`AppProject`, hỗ trợ Helm, Kustomize, plain YAML. Hợp đội muốn nhìn thấy mọi thứ.\n- **Flux**: bộ \"toolkit\" gồm các controller nhỏ (source, kustomize, helm, notification), cấu hình hoàn toàn bằng CRD và Git, ít UI sẵn. Hợp đội thích mô hình thuần khai báo, tích hợp tốt với SOPS.\n- Cả hai đều là dự án tốt nghiệp (graduated) của CNCF, đều phát hiện **drift** (ai đó sửa tay) và tự đồng bộ lại nếu bạn bật.\n\n### Luồng chung\n1. CI build image, đẩy lên registry, rồi cập nhật tag trong repo cấu hình (hoặc dùng tự động cập nhật image).\n2. Argo CD/Flux thấy commit mới, so sánh với cluster, áp dụng phần khác biệt.\n3. Muốn rollback: `git revert`.\n\nChọn một công cụ để học sâu trước; khái niệm (repo cấu hình, sync, drift, prune) chuyển sang công cụ kia rất dễ."
+  "body": "ArgoCD và FluxCD là hai công cụ GitOps chính cho Kubernetes: cả hai chạy **trong cluster**, đọc Git và kéo trạng thái cluster về đúng với những gì Git khai báo. Không còn cảnh pipeline CI cầm kubeconfig đẩy `kubectl apply` vào production.\n\n### So sánh nhanh\n- **Argo CD**: có UI web rất trực quan (cây tài nguyên, diff, trạng thái Healthy/Synced), khái niệm `Application`/`AppProject`, hỗ trợ Helm, Kustomize, plain YAML. Hợp đội muốn nhìn thấy mọi thứ.\n- **Flux**: bộ \"toolkit\" gồm các controller nhỏ (source, kustomize, helm, notification), cấu hình hoàn toàn bằng CRD và Git, ít UI sẵn. Hợp đội thích mô hình thuần khai báo, tích hợp tốt với SOPS.\n- Cả hai đều là dự án tốt nghiệp (graduated) của CNCF, đều phát hiện **drift** (ai đó sửa tay) và tự đồng bộ lại nếu bạn bật.\n\n### Luồng chung\n1. CI build image, đẩy lên registry, rồi cập nhật tag trong repo cấu hình (hoặc dùng tự động cập nhật image).\n2. Argo CD/Flux thấy commit mới, so sánh với cluster, áp dụng phần khác biệt.\n3. Muốn rollback: `git revert`.\n\nChọn một công cụ để học sâu trước; khái niệm (repo cấu hình, sync, drift, prune) chuyển sang công cụ kia rất dễ.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops",
+    "ten": "7.2 — GitOps với Argo CD",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-11-3-gitops",
+    "ten": "11.3 — Đưa lên bằng Argo CD",
+    "nguon": "Kubernetes · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-11-4-gitops",
+    "ten": "11.4 — GitOps với Argo CD hoặc Flux: Git là nguồn sự thật cho cụm",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › Istio / Linkerd / Envoy / Consul": {
-  "body": "Service mesh là lớp hạ tầng xử lý giao tiếp giữa các dịch vụ (east-west traffic) để ứng dụng không phải tự viết: retry, timeout, mã hoá mTLS, chia traffic theo tỉ lệ, đo đạc.\n\n### Bốn cái tên\n- **Istio**: đầy đủ tính năng nhất, dùng Envoy làm proxy; phức tạp nhất.\n- **Linkerd**: nhẹ và đơn giản, dùng proxy Rust riêng; hợp đội muốn có mTLS và quan sát nhanh.\n- **Envoy**: không phải mesh trọn gói mà là *proxy L7* — nền (data plane) cho Istio, Consul và nhiều gateway.\n- **Consul**: vốn là service discovery của HashiCorp, có thêm service mesh và chạy được cả ngoài Kubernetes (VM).\n\n### Kiến trúc chung\n**Data plane** (proxy cạnh mỗi workload, hoặc proxy theo node) chuyển traffic; **control plane** phát cấu hình và chứng chỉ cho các proxy.\n\n### Khi nào KHÔNG nên dùng\nMesh thêm độ trễ, tài nguyên và nhất là độ phức tạp vận hành. Với vài dịch vụ, mTLS có thể đạt bằng cách khác và retry/timeout nằm trong thư viện client. Chỉ lên mesh khi bạn có nhiều dịch vụ, nhiều team và các yêu cầu bắt buộc về mã hoá/kiểm soát/quan sát đồng nhất."
+  "body": "Service mesh là lớp hạ tầng xử lý giao tiếp giữa các dịch vụ (east-west traffic) để ứng dụng không phải tự viết: retry, timeout, mã hoá mTLS, chia traffic theo tỉ lệ, đo đạc.\n\n### Bốn cái tên\n- **Istio**: đầy đủ tính năng nhất, dùng Envoy làm proxy; phức tạp nhất.\n- **Linkerd**: nhẹ và đơn giản, dùng proxy Rust riêng; hợp đội muốn có mTLS và quan sát nhanh.\n- **Envoy**: không phải mesh trọn gói mà là *proxy L7* — nền (data plane) cho Istio, Consul và nhiều gateway.\n- **Consul**: vốn là service discovery của HashiCorp, có thêm service mesh và chạy được cả ngoài Kubernetes (VM).\n\n### Kiến trúc chung\n**Data plane** (proxy cạnh mỗi workload, hoặc proxy theo node) chuyển traffic; **control plane** phát cấu hình và chứng chỉ cho các proxy.\n\n### Khi nào KHÔNG nên dùng\nMesh thêm độ trễ, tài nguyên và nhất là độ phức tạp vận hành. Với vài dịch vụ, mTLS có thể đạt bằng cách khác và retry/timeout nằm trong thư viện client. Chỉ lên mesh khi bạn có nhiều dịch vụ, nhiều team và các yêu cầu bắt buộc về mã hoá/kiểm soát/quan sát đồng nhất.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-4-mesh-hay-khong",
+    "ten": "12.4 — Có cần mesh không — và các bản Kubernetes doanh nghiệp có thể gặp (OpenShift, Rancher)",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › GitOps": {
-  "body": "GitOps là cách vận hành hạ tầng và ứng dụng sao cho **Git là nguồn sự thật duy nhất** về trạng thái mong muốn của hệ thống. Muốn thay đổi production? Mở pull request. Muốn biết ai đổi gì, khi nào? Đọc lịch sử Git. Muốn quay lui? `git revert`.\n\n### Bốn nguyên tắc (OpenGitOps)\n1. **Declarative**: mô tả trạng thái mong muốn, không phải kịch bản các bước.\n2. **Versioned and immutable**: trạng thái lưu trong hệ thống có lịch sử bất biến (Git).\n3. **Pulled automatically**: một tác nhân phần mềm *kéo* trạng thái từ nguồn.\n4. **Continuously reconciled**: tác nhân liên tục so sánh thực tế với mong muốn và sửa lệch (drift).\n\n### Push và Pull\nCI/CD truyền thống *đẩy* thay đổi vào cluster (pipeline giữ credential cluster). GitOps kiểu pull để một agent trong cluster (Argo CD, Flux) tự kéo — credential không rời cluster, và drift được tự sửa.\n\n### Cách tổ chức repo\nThường tách *repo mã nguồn ứng dụng* và *repo cấu hình* (manifest/Helm values/Kustomize overlay theo môi trường). CI cập nhật tag image trong repo cấu hình; thăng cấp dev → staging → prod là các commit/PR.\n\n### Lỗi hay gặp\nĐể secret thô trong Git (dùng SOPS/Sealed Secrets/External Secrets); vẫn `kubectl edit` tay trên production làm drift; gộp mọi môi trường vào một nhánh mà không có quy trình duyệt.\n\n### Tự kiểm tra\n1. Vì sao mô hình pull an toàn hơn push về mặt credential?\n2. Chuyện gì xảy ra khi ai đó sửa tay Deployment trong cluster?"
+  "body": "GitOps là cách vận hành hạ tầng và ứng dụng sao cho **Git là nguồn sự thật duy nhất** về trạng thái mong muốn của hệ thống. Muốn thay đổi production? Mở pull request. Muốn biết ai đổi gì, khi nào? Đọc lịch sử Git. Muốn quay lui? `git revert`.\n\n### Bốn nguyên tắc (OpenGitOps)\n1. **Declarative**: mô tả trạng thái mong muốn, không phải kịch bản các bước.\n2. **Versioned and immutable**: trạng thái lưu trong hệ thống có lịch sử bất biến (Git).\n3. **Pulled automatically**: một tác nhân phần mềm *kéo* trạng thái từ nguồn.\n4. **Continuously reconciled**: tác nhân liên tục so sánh thực tế với mong muốn và sửa lệch (drift).\n\n### Push và Pull\nCI/CD truyền thống *đẩy* thay đổi vào cluster (pipeline giữ credential cluster). GitOps kiểu pull để một agent trong cluster (Argo CD, Flux) tự kéo — credential không rời cluster, và drift được tự sửa.\n\n### Cách tổ chức repo\nThường tách *repo mã nguồn ứng dụng* và *repo cấu hình* (manifest/Helm values/Kustomize overlay theo môi trường). CI cập nhật tag image trong repo cấu hình; thăng cấp dev → staging → prod là các commit/PR.\n\n### Lỗi hay gặp\nĐể secret thô trong Git (dùng SOPS/Sealed Secrets/External Secrets); vẫn `kubectl edit` tay trên production làm drift; gộp mọi môi trường vào một nhánh mà không có quy trình duyệt.\n\n### Tự kiểm tra\n1. Vì sao mô hình pull an toàn hơn push về mặt credential?\n2. Chuyện gì xảy ra khi ai đó sửa tay Deployment trong cluster?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops",
+    "ten": "7.2 — GitOps với Argo CD",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-11-4-gitops",
+    "ten": "11.4 — GitOps với Argo CD hoặc Flux: Git là nguồn sự thật cho cụm",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › ArgoCD": {
   "body": "Argo CD là công cụ GitOps declarative cho Kubernetes. Bạn khai báo một `Application` trỏ tới thư mục trong Git (YAML thuần, Helm hoặc Kustomize) và cluster đích; Argo CD theo dõi và đồng bộ.\n\n```yaml\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata: { name: web, namespace: argocd }\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/acme/deploy-config\n    targetRevision: main\n    path: apps/web/overlays/prod\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: web\n  syncPolicy:\n    automated: { prune: true, selfHeal: true }\n    syncOptions: [CreateNamespace=true]\n```\n\n### Ý chính\n- **Trạng thái**: *Sync* (Synced/OutOfSync) so Git với cluster; *Health* (Healthy/Progressing/Degraded) cho biết tài nguyên có chạy tốt không.\n- **prune**: xoá tài nguyên đã bị gỡ khỏi Git. **selfHeal**: tự sửa khi ai đó chỉnh tay trong cluster.\n- **AppProject** giới hạn repo, namespace, cluster mà một team được phép triển khai.\n- **ApplicationSet** sinh nhiều Application từ một mẫu (nhiều môi trường, nhiều cluster).\n- **Sync waves / hooks** để điều khiển thứ tự (ví dụ chạy migration trước khi cập nhật app).\n- Có UI, CLI `argocd` và tích hợp SSO.\n\n### Lỗi hay gặp\n- Bật `automated` + `prune` khi chưa hiểu: xoá nhầm tài nguyên quan trọng.\n- Secret thô trong repo; hãy kết hợp công cụ quản lý secret.\n- Trường do controller khác thay đổi (ví dụ `replicas` do HPA) gây OutOfSync vĩnh viễn: dùng `ignoreDifferences`.\n\n### Tự kiểm tra\n1. Synced và Healthy khác nhau thế nào?\n2. `selfHeal` giải quyết vấn đề gì?",
@@ -2379,13 +2879,49 @@
     "title": "Argo CD — tài liệu chính thức",
     "url": "https://argo-cd.readthedocs.io/en/stable/"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops",
+    "ten": "7.2 — GitOps với Argo CD",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-11-3-gitops",
+    "ten": "11.3 — Đưa lên bằng Argo CD",
+    "nguon": "Kubernetes · Chương 11",
+    "kieu": "bai-doc"
+   }
   ]
  },
  "GitOps & Service Mesh › FluxCD": {
-  "body": "Flux là bộ công cụ GitOps của CNCF chạy trong cluster, tự đối soát trạng thái cluster với Git. Thiết kế theo kiểu modular: mỗi nhiệm vụ một controller.\n\n### Thành phần\n- **Source controller**: theo dõi `GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket` và tải nội dung về.\n- **Kustomize controller**: áp dụng `Kustomization` (thư mục YAML/Kustomize) lên cluster, có `prune` và `healthChecks`.\n- **Helm controller**: quản lý `HelmRelease`.\n- **Notification controller**: gửi sự kiện (Slack…) và nhận webhook; **Image automation** có thể tự cập nhật tag trong Git.\n\n```bash\nflux bootstrap github --owner=acme --repository=fleet --path=clusters/prod --personal\n```\nLệnh này cài Flux vào cluster và cam kết chính cấu hình của Flux vào Git, nên Flux quản lý cả bản thân nó.\n\n```yaml\napiVersion: kustomize.toolkit.fluxcd.io/v1\nkind: Kustomization\nmetadata: { name: apps, namespace: flux-system }\nspec:\n  interval: 5m\n  path: ./apps/prod\n  prune: true\n  sourceRef: { kind: GitRepository, name: fleet }\n```\n\n### Điểm mạnh\nGiải mã SOPS tích hợp sẵn, mô hình đa-tenant rõ ràng, nhẹ. Không có UI chính thức đầy đủ như Argo CD (có dự án bên ngoài). Nếu ưu tiên giao diện trực quan, Argo CD thường dễ tiếp cận hơn."
+  "body": "Flux là bộ công cụ GitOps của CNCF chạy trong cluster, tự đối soát trạng thái cluster với Git. Thiết kế theo kiểu modular: mỗi nhiệm vụ một controller.\n\n### Thành phần\n- **Source controller**: theo dõi `GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket` và tải nội dung về.\n- **Kustomize controller**: áp dụng `Kustomization` (thư mục YAML/Kustomize) lên cluster, có `prune` và `healthChecks`.\n- **Helm controller**: quản lý `HelmRelease`.\n- **Notification controller**: gửi sự kiện (Slack…) và nhận webhook; **Image automation** có thể tự cập nhật tag trong Git.\n\n```bash\nflux bootstrap github --owner=acme --repository=fleet --path=clusters/prod --personal\n```\nLệnh này cài Flux vào cluster và cam kết chính cấu hình của Flux vào Git, nên Flux quản lý cả bản thân nó.\n\n```yaml\napiVersion: kustomize.toolkit.fluxcd.io/v1\nkind: Kustomization\nmetadata: { name: apps, namespace: flux-system }\nspec:\n  interval: 5m\n  path: ./apps/prod\n  prune: true\n  sourceRef: { kind: GitRepository, name: fleet }\n```\n\n### Điểm mạnh\nGiải mã SOPS tích hợp sẵn, mô hình đa-tenant rõ ràng, nhẹ. Không có UI chính thức đầy đủ như Argo CD (có dự án bên ngoài). Nếu ưu tiên giao diện trực quan, Argo CD thường dễ tiếp cận hơn.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-11-4-gitops",
+    "ten": "11.4 — GitOps với Argo CD hoặc Flux: Git là nguồn sự thật cho cụm",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › Service Mesh": {
-  "body": "Trong hệ microservices, mỗi dịch vụ phải làm những việc giống nhau khi gọi nhau qua mạng: thử lại khi lỗi, đặt timeout, mã hoá, xác thực dịch vụ, ghi metric/trace. Viết ở từng ngôn ngữ, từng dịch vụ thì lặp lại và dễ lệch. **Service mesh** đẩy các việc đó xuống hạ tầng.\n\n### Kiến trúc\n- **Data plane**: proxy (thường là sidecar cạnh mỗi pod, hoặc proxy theo node ở chế độ không sidecar) chặn toàn bộ traffic vào/ra của workload.\n- **Control plane**: cấp chứng chỉ, phát cấu hình định tuyến/chính sách cho proxy.\n\n### Mesh cho bạn gì\n- **Bảo mật**: mTLS tự động giữa các dịch vụ, chính sách \"dịch vụ A được gọi dịch vụ B\".\n- **Quản lý traffic**: chia tỉ lệ (canary 90/10), retry, timeout, circuit breaking, fault injection.\n- **Quan sát**: metric \"vàng\" (request rate, lỗi, độ trễ) và trace không cần sửa mã (trừ việc truyền header trace).\n\n### Cái giá\nThêm độ trễ nhỏ mỗi hop, tốn CPU/RAM cho proxy, thêm một hệ thống phức tạp phải nâng cấp và gỡ lỗi. Mesh không thay thế được thiết kế tốt: retry tràn lan có thể làm sự cố tệ hơn (retry storm).\n\n### Tự kiểm tra\n1. Khác biệt data plane và control plane?\n2. Khi nào một mesh là quá tay?"
+  "body": "Trong hệ microservices, mỗi dịch vụ phải làm những việc giống nhau khi gọi nhau qua mạng: thử lại khi lỗi, đặt timeout, mã hoá, xác thực dịch vụ, ghi metric/trace. Viết ở từng ngôn ngữ, từng dịch vụ thì lặp lại và dễ lệch. **Service mesh** đẩy các việc đó xuống hạ tầng.\n\n### Kiến trúc\n- **Data plane**: proxy (thường là sidecar cạnh mỗi pod, hoặc proxy theo node ở chế độ không sidecar) chặn toàn bộ traffic vào/ra của workload.\n- **Control plane**: cấp chứng chỉ, phát cấu hình định tuyến/chính sách cho proxy.\n\n### Mesh cho bạn gì\n- **Bảo mật**: mTLS tự động giữa các dịch vụ, chính sách \"dịch vụ A được gọi dịch vụ B\".\n- **Quản lý traffic**: chia tỉ lệ (canary 90/10), retry, timeout, circuit breaking, fault injection.\n- **Quan sát**: metric \"vàng\" (request rate, lỗi, độ trễ) và trace không cần sửa mã (trừ việc truyền header trace).\n\n### Cái giá\nThêm độ trễ nhỏ mỗi hop, tốn CPU/RAM cho proxy, thêm một hệ thống phức tạp phải nâng cấp và gỡ lỗi. Mesh không thay thế được thiết kế tốt: retry tràn lan có thể làm sự cố tệ hơn (retry storm).\n\n### Tự kiểm tra\n1. Khác biệt data plane và control plane?\n2. Khi nào một mesh là quá tay?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-4-mesh-hay-khong",
+    "ten": "12.4 — Có cần mesh không — và các bản Kubernetes doanh nghiệp có thể gặp (OpenShift, Rancher)",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › Istio": {
   "body": "Istio là service mesh phổ biến nhất. Control plane (`istiod`) cấu hình các proxy **Envoy** và cấp chứng chỉ; workload được mesh gắn proxy sidecar, hoặc dùng **ambient mode** (không sidecar: proxy cấp node cho L4 và tuỳ chọn proxy riêng cho L7).\n\n### Đối tượng cấu hình chính\n- **Gateway**: cửa vào/ra của mesh. **VirtualService**: luật định tuyến (theo path/header, chia tỉ lệ, retry, timeout). **DestinationRule**: chính sách cho đích (subset phiên bản, load balancing, circuit breaker).\n- **PeerAuthentication**: bắt buộc mTLS (`STRICT`). **AuthorizationPolicy**: ai được gọi ai.\n- Kubernetes Gateway API cũng được Istio hỗ trợ ngày càng nhiều.\n\n```yaml\napiVersion: networking.istio.io/v1\nkind: VirtualService\nmetadata: { name: web }\nspec:\n  hosts: [web]\n  http:\n    - route:\n        - destination: { host: web, subset: v1 }\n          weight: 90\n        - destination: { host: web, subset: v2 }\n          weight: 10\n```\n(Cần `DestinationRule` định nghĩa subset v1/v2 theo label; phiên bản API cũ hơn dùng `networking.istio.io/v1beta1`.)\n\n### Quan sát\nIstio phát metric cho Prometheus, trace cho Jaeger/OTel, và Kiali vẽ đồ thị phụ thuộc giữa các dịch vụ.\n\n### Lỗi hay gặp\nBật `STRICT` mTLS khi vẫn còn workload chưa vào mesh làm đứt kết nối; cấu hình VirtualService/DestinationRule chồng chéo; quên tài nguyên tăng thêm của sidecar khi tính dung lượng node.\n\n### Tự kiểm tra\n1. VirtualService và DestinationRule chia việc thế nào?\n2. Ambient mode thay đổi điều gì so với sidecar?",
@@ -2395,16 +2931,40 @@
     "title": "Istio — What is Istio?",
     "url": "https://istio.io/latest/docs/concepts/what-is-istio/"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
   ]
  },
  "GitOps & Service Mesh › Consul": {
   "body": "Consul (HashiCorp) khởi đầu là công cụ **service discovery** và health checking, sau đó thêm key-value store và **service mesh** (Consul Connect). Điểm riêng của nó là chạy tốt cả trên Kubernetes lẫn máy ảo/bare metal, và liên kết nhiều datacenter.\n\n### Ý chính\n- **Service catalog + DNS/HTTP API**: dịch vụ đăng ký, client tìm bằng tên (`web.service.consul`); health check loại các instance hỏng khỏi kết quả.\n- **Service mesh**: sidecar Envoy cạnh dịch vụ, mTLS tự động, **intentions** khai báo \"A được/không được gọi B\" (cấu hình theo ý định thay vì theo IP).\n- **Mô hình agent**: server Consul giữ trạng thái (đồng thuận Raft), mỗi node chạy agent client.\n- **Multi-datacenter / cluster peering**, **API gateway** cho traffic từ ngoài vào.\n\n### Khi nào chọn\nHạ tầng hỗn hợp (VM + Kubernetes), hoặc đã dùng hệ sinh thái HashiCorp (Vault, Nomad, Terraform). Nếu chỉ chạy thuần Kubernetes, Istio/Linkerd thường là lựa chọn đầu tiên."
  },
  "GitOps & Service Mesh › Linkerd": {
-  "body": "Linkerd là service mesh CNCF graduated, thiết kế để **đơn giản và nhẹ**. Điểm khác biệt: không dùng Envoy mà có micro-proxy riêng viết bằng Rust (`linkerd2-proxy`), tập trung vào ít tính năng nhưng chạy ổn định, dùng ít tài nguyên và độ trễ thấp.\n\n### Đặc điểm\n- **mTLS tự động** cho TCP giữa các pod được inject ngay khi vào mesh, không phải cấu hình thêm.\n- **Quan sát có sẵn**: golden metrics (tỉ lệ thành công, RPS, độ trễ) theo từng dịch vụ.\n- Có retry, timeout, chia traffic (traffic split / HTTPRoute), policy cơ bản.\n\n```bash\nlinkerd check --pre\nlinkerd install --crds | kubectl apply -f -\nlinkerd install | kubectl apply -f -\nlinkerd check\nkubectl get deploy web -o yaml | linkerd inject - | kubectl apply -f -\n```\n\n### Lưu ý\nÍt tính năng hơn Istio (ví dụ ít điều khiển L7 phức tạp, chỉ hợp Kubernetes). Hãy đọc kỹ chính sách phát hành và giấy phép của các bản stable hiện hành (nhà phát triển Buoyant có thay đổi cách phân phối) trước khi dùng cho công ty."
+  "body": "Linkerd là service mesh CNCF graduated, thiết kế để **đơn giản và nhẹ**. Điểm khác biệt: không dùng Envoy mà có micro-proxy riêng viết bằng Rust (`linkerd2-proxy`), tập trung vào ít tính năng nhưng chạy ổn định, dùng ít tài nguyên và độ trễ thấp.\n\n### Đặc điểm\n- **mTLS tự động** cho TCP giữa các pod được inject ngay khi vào mesh, không phải cấu hình thêm.\n- **Quan sát có sẵn**: golden metrics (tỉ lệ thành công, RPS, độ trễ) theo từng dịch vụ.\n- Có retry, timeout, chia traffic (traffic split / HTTPRoute), policy cơ bản.\n\n```bash\nlinkerd check --pre\nlinkerd install --crds | kubectl apply -f -\nlinkerd install | kubectl apply -f -\nlinkerd check\nkubectl get deploy web -o yaml | linkerd inject - | kubectl apply -f -\n```\n\n### Lưu ý\nÍt tính năng hơn Istio (ví dụ ít điều khiển L7 phức tạp, chỉ hợp Kubernetes). Hãy đọc kỹ chính sách phát hành và giấy phép của các bản stable hiện hành (nhà phát triển Buoyant có thay đổi cách phân phối) trước khi dùng cho công ty.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "GitOps & Service Mesh › Envoy": {
-  "body": "Envoy là proxy L7/L4 hiệu năng cao (viết bằng C++, ra đời tại Lyft, nay là dự án CNCF graduated). Nó là **data plane** của Istio, Consul Connect, AWS App Mesh và nhiều API gateway (Contour, Emissary, Envoy Gateway). Hiểu Envoy giúp bạn gỡ lỗi mesh vì mọi thứ cuối cùng đều thành cấu hình Envoy.\n\n### Mô hình cấu hình\n- **Listener**: cổng lắng nghe. Trên mỗi listener có **filter chain** (ví dụ `http_connection_manager`).\n- **Route**: khớp request theo host/path/header rồi gửi tới một **cluster**.\n- **Cluster**: nhóm upstream với thuật toán cân bằng tải, health check, circuit breaker.\n- **Endpoint**: các địa chỉ cụ thể trong cluster.\n\n### xDS: cấu hình động\nThay vì sửa file rồi reload, control plane đẩy cấu hình qua các API gọi chung là **xDS** (LDS, RDS, CDS, EDS…), nên đổi route hay thêm endpoint không làm rớt kết nối.\n\n### Công cụ gỡ lỗi\n- Admin interface (thường cổng 9901): `/stats`, `/clusters`, `/config_dump`.\n- Access log, và với Istio có `istioctl proxy-config` để xem listener/route/cluster của một sidecar.\n\n### Lỗi hay gặp\nNhầm giữa \"route không khớp\" (404 từ Envoy) và \"upstream lỗi\" (503 với cờ như `UF`, `UH`, `NR` trong access log): cờ phản hồi là manh mối quan trọng nhất."
+  "body": "Envoy là proxy L7/L4 hiệu năng cao (viết bằng C++, ra đời tại Lyft, nay là dự án CNCF graduated). Nó là **data plane** của Istio, Consul Connect, AWS App Mesh và nhiều API gateway (Contour, Emissary, Envoy Gateway). Hiểu Envoy giúp bạn gỡ lỗi mesh vì mọi thứ cuối cùng đều thành cấu hình Envoy.\n\n### Mô hình cấu hình\n- **Listener**: cổng lắng nghe. Trên mỗi listener có **filter chain** (ví dụ `http_connection_manager`).\n- **Route**: khớp request theo host/path/header rồi gửi tới một **cluster**.\n- **Cluster**: nhóm upstream với thuật toán cân bằng tải, health check, circuit breaker.\n- **Endpoint**: các địa chỉ cụ thể trong cluster.\n\n### xDS: cấu hình động\nThay vì sửa file rồi reload, control plane đẩy cấu hình qua các API gọi chung là **xDS** (LDS, RDS, CDS, EDS…), nên đổi route hay thêm endpoint không làm rớt kết nối.\n\n### Công cụ gỡ lỗi\n- Admin interface (thường cổng 9901): `/stats`, `/clusters`, `/config_dump`.\n- Access log, và với Istio có `istioctl proxy-config` để xem listener/route/cluster của một sidecar.\n\n### Lỗi hay gặp\nNhầm giữa \"route không khớp\" (404 từ Envoy) và \"upstream lỗi\" (503 với cờ như `UF`, `UH`, `NR` trong access log): cờ phản hồi là manh mối quan trọng nhất.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Application Monitoring › OpenTelemetry": {
   "body": "OpenTelemetry (OTel) là chuẩn mở, trung lập nhà cung cấp, để **tạo và thu thập telemetry**: trace, metric và log. Bạn đo đạc ứng dụng một lần theo chuẩn OTel, rồi xuất dữ liệu tới bất kỳ backend nào (Jaeger, Prometheus, Grafana, Datadog, New Relic…) mà không phải viết lại mã.\n\n### Các mảnh ghép\n- **API** (giao diện để mã gọi) và **SDK** (cài đặt: lấy mẫu, xử lý, xuất) theo từng ngôn ngữ.\n- **Instrumentation**: tự động (thư viện bọc HTTP, DB client, framework) hoặc thủ công (tự tạo span cho đoạn nghiệp vụ).\n- **OTLP**: giao thức chuẩn gửi dữ liệu (gRPC cổng 4317, HTTP cổng 4318).\n- **Collector**: dịch vụ độc lập nhận–xử lý–xuất dữ liệu, gồm *receivers → processors → exporters*. Cho phép thêm lọc/lấy mẫu/gắn nhãn tập trung.\n- **Semantic conventions**: quy ước tên thuộc tính (`http.request.method`, `service.name`…) để mọi công cụ hiểu cùng một nghĩa.\n- **Context propagation** (W3C `traceparent`) giúp trace xuyên qua nhiều dịch vụ.\n\n```js\n// tracing.js — chạy bằng: node --require ./tracing.js app.js\nconst { NodeSDK } = require('@opentelemetry/sdk-node');\nconst { getNodeAutoInstrumentations } = require('@opentelemetry/auto-instrumentations-node');\nconst { OTLPTraceExporter } = require('@opentelemetry/exporter-trace-otlp-http');\n\nnew NodeSDK({\n  serviceName: 'api',\n  traceExporter: new OTLPTraceExporter({ url: 'http://localhost:4318/v1/traces' }),\n  instrumentations: [getNodeAutoInstrumentations()],\n}).start();\n```\n```yaml\n# otel-collector.yaml (rút gọn)\nreceivers: { otlp: { protocols: { grpc: {}, http: {} } } }\nprocessors: { batch: {} }\nexporters: { otlp: { endpoint: jaeger:4317, tls: { insecure: true } } }\nservice:\n  pipelines:\n    traces: { receivers: [otlp], processors: [batch], exporters: [otlp] }\n```\n\n### Lỗi hay gặp\n- Quên đặt `service.name`, nên mọi dịch vụ lẫn thành \"unknown_service\".\n- Gửi 100% trace ở production mà không lấy mẫu: tốn chi phí lưu trữ.\n- Gắn dữ liệu cá nhân (email, token) vào thuộc tính span.\n- Instrumentation khởi động *sau* khi thư viện đã được import nên không bắt được gì (phải nạp trước).\n\n### Tự kiểm tra\n1. Collector giải quyết vấn đề gì so với gửi thẳng từ ứng dụng tới backend?\n2. Trace context được truyền giữa hai dịch vụ bằng cách nào?",
@@ -2419,13 +2979,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-2-otel-trong-node",
     "ten": "6.2 — OpenTelemetry trong Node, và việc tự-đo-đạc thật ra làm gì",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-5-opentelemetry-trace",
     "ten": "15.5 — Trace: thời gian thật sự đi đâu",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2442,7 +3002,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-4-doc-bieu-do-thac",
     "ten": "6.4 — Đọc biểu đồ thác: năm hình dạng",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2453,19 +3013,25 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-4-logql",
     "ten": "2.4 — LogQL: hỏi một câu và nhận được câu trả lời",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-5-luu-tru",
     "ten": "2.5 — Giữ bao lâu, và cái đó tốn bao nhiêu",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-2-loki-grafana",
+    "ten": "Bộ lab 1: Grafana Loki + Grafana Alloy + Grafana bằng Docker Compose, và LogQL cơ bản",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "lab"
    }
   ]
  },
@@ -2482,13 +3048,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-1-log-co-cau-truc",
     "ten": "15.1 — Ba trụ cột, và điểm dừng của console.log",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/observability-monitoring",
@@ -2511,13 +3077,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-4-doc-bieu-do-thac",
     "ten": "6.4 — Đọc biểu đồ thác: năm hình dạng",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-5-khi-nao-khong-dang",
     "ten": "6.5 — Khi nào trace không đáng",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2537,19 +3103,25 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram",
     "ten": "4.3 — Histogram: một phân vị với giá 104 byte",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-4-luc-luong-nhan",
     "ten": "4.4 — Lực lượng nhãn: cách bạn tự làm sập hệ thống theo dõi của mình",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus",
+    "ten": "15.2 — Số đo với Micrometer và Prometheus",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-4-metrics-prometheus",
     "ten": "15.4 — Metric, và cái nhãn ngốn 939MB",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2566,7 +3138,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/api-design-practice",
@@ -2583,7 +3155,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -2604,13 +3176,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-suy-giam",
     "ten": "8.6 — Tính sẵn sàng trong hợp đồng (2/2): suy giảm có chủ đích, readiness, và client biết đọc luật",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2634,13 +3206,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-6-health-check-canh-bao",
     "ten": "15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-7-trien-khai",
     "ten": "12.7 — Checklist triển khai: cấu hình, readiness, tắt êm, log, sao lưu, smoke test",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2651,13 +3223,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-4-dat-lich",
     "ten": "11.6 — Phỏng vấn: thiết kế API cho hệ thống đặt lịch",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-7-trien-khai",
     "ten": "12.7 — Checklist triển khai: cấu hình, readiness, tắt êm, log, sao lưu, smoke test",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },

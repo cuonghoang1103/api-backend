@@ -24,7 +24,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -52,7 +52,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-1-ke-thua",
     "ten": "4.1 — Kế thừa",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    }
@@ -68,7 +68,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-6-1-ngoai-le",
     "ten": "6.1 — try, catch, finally & throw",
     "nguon": "Object-Oriented Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    }
@@ -117,7 +117,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-2-da-hinh",
     "ten": "4.2 — Đa hình",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -331,7 +331,7 @@
     "href": "/courses/adh301-mobility-applications-design-1/learn?lessonSlug=adh301-flm-b003",
     "ten": "📑 Buổi 3 — Common Patterns, and Interface Guidelines",
     "nguon": "Mobility Applications Design 1 · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "ADH301"
    }
@@ -421,18 +421,18 @@
   "body": "Animation làm giao diện sống động và quan trọng hơn: nó báo cho người dùng biết **vừa có gì thay đổi** (một mục được thêm, một màn đi vào). Có hai trường phái. UIKit: bạn ra lệnh đổi thuộc tính trong một khối animation. SwiftUI: bạn đổi **state**, SwiftUI tự nội suy giao diện giữa trạng thái cũ và mới.\n\n### Vì sao cần biết\nAnimation hợp lý tăng độ tin cậy cảm nhận của app; animation sai (quá dài, giật) làm app chậm chạp. Cũng là phần thường gặp trong phỏng vấn.\n\n### Ý chính\n**UIKit**\n- `UIView.animate(withDuration:delay:options:animations:completion:)` cho các thuộc tính animatable như `alpha`, `frame`, `transform`, `backgroundColor`.\n- Lò xo: `UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:...)`.\n- `UIViewPropertyAnimator`: tạm dừng, đảo chiều, \"scrub\" theo cử chỉ.\n- `CABasicAnimation` / `CAKeyframeAnimation` ở tầng layer cho hiệu ứng tinh vi.\n\n**SwiftUI**\n- `withAnimation(.spring()) { isOpen.toggle() }` animate mọi thay đổi do state gây ra; hoặc `.animation(.easeInOut, value: isOpen)` gắn với một giá trị.\n- `.transition(...)` cho view xuất hiện/biến mất; `matchedGeometryEffect` cho chuyển giữa hai vị trí.\n\n**Khái niệm chung**: duration, timing curve (ease-in/out, linear), spring.\n\n```swift\n// SwiftUI\nCircle()\n    .frame(width: isBig ? 120 : 60)\n    .animation(.spring(duration: 0.4), value: isBig)\n\n// UIKit\nUIView.animate(withDuration: 0.3) { self.box.alpha = 0 }\n```\n\n### Lỗi hay gặp\n- Dùng `.animation(_:)` không có `value:` (đã deprecated) ⇒ animation lan ngoài ý muốn.\n- Animation quá lâu (>0.4s với tương tác thường).\n- Animate thuộc tính không animatable.\n- Quên bật Reduce Motion cho người nhạy cảm chuyển động.\n\n### Tự kiểm tra\n1. Vì sao SwiftUI animate \"theo state\" thay vì \"theo thuộc tính\"?\n2. Khi nào dùng `UIViewPropertyAnimator`?",
   "lessons": [
    {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "SwiftUI (iOS)",
+    "nguon": "Code Lab · luyện có chấm",
+    "kieu": "code-lab"
+   },
+   {
     "href": "/courses/adh301-mobility-applications-design-1/learn?lessonSlug=adh301-7-1-interaction-motion",
     "ten": "7.1 — Tương tác, cử chỉ, animation & microinteraction",
     "nguon": "Mobility Applications Design 1 · Chapter 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "ADH301"
-   },
-   {
-    "href": "/code-lab/swiftui-ios",
-    "ten": "SwiftUI (iOS)",
-    "nguon": "Code Lab · luyện có chấm",
-    "kieu": "code-lab"
    }
   ]
  },
@@ -620,7 +620,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -633,7 +633,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -755,7 +755,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/swiftui-ios",
@@ -772,7 +772,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/swiftui-ios",
@@ -858,7 +858,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-4-1-storage",
     "ten": "4.1 — Lưu dữ liệu: AsyncStorage, SQLite & Firebase",
     "nguon": "Multiplatform Mobile App Development · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -891,7 +891,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-3-status-codes",
     "ten": "6.3 — Mã trạng thái: máy chủ trả lời gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/swiftui-ios",
@@ -911,19 +911,19 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-5-rest-params-query",
     "ten": "6.5 — REST API, tham số đường dẫn và query string",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-4-headers-json",
     "ten": "6.4 — Header, JSON và phần thân thông điệp",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rest-api",
@@ -946,19 +946,19 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-3-status-codes",
     "ten": "6.3 — Mã trạng thái: máy chủ trả lời gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-4-headers-json",
     "ten": "6.4 — Header, JSON và phần thân thông điệp",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-0-1-http",
     "ten": "0.1 — HTTP bạn thật sự cần: đọc request và response từng dòng",
     "nguon": "API & System Design · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -969,19 +969,19 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-5-rest-params-query",
     "ten": "6.5 — REST API, tham số đường dẫn và query string",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rest-api",
@@ -998,7 +998,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-4-headers-json",
     "ten": "6.4 — Header, JSON và phần thân thông điệp",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/swiftui-ios",
@@ -1015,13 +1015,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-4-headers-json",
     "ten": "6.4 — Header, JSON và phần thân thông điệp",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-10-1-xml-json",
     "ten": "10.1 — Làm việc với XML & JSON",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    }
@@ -1055,14 +1055,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "ADH301"
-   },
-   {
-    "href": "/courses/adt401-mobility-applications-design-2/learn?lessonSlug=adt401-6-1-accessibility",
-    "ten": "6.1 — Accessibility nâng cao & inclusive design",
-    "nguon": "Mobility Applications Design 2 · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ADT401"
    },
    {
     "href": "/courses/adt401-mobility-applications-design-2/learn?lessonSlug=adt401-quiz-6",
@@ -1109,14 +1101,6 @@
   "body": "VoiceOver là trình đọc màn hình tích hợp sẵn trên iOS: người dùng chạm hoặc vuốt để chọn từng phần tử, VoiceOver đọc to nhãn và vai trò của nó, chạm đúp để kích hoạt. App của bạn phải \"nói\" được với nó.\n\n### Vì sao cần biết\nVới người khiếm thị, VoiceOver là cách duy nhất để dùng app. Làm đúng nó cũng là cách đo chất lượng cấu trúc giao diện.\n\n### Ý chính\n- Với view chuẩn, UIKit/SwiftUI đã có sẵn phần lớn; bạn cần bổ sung khi dùng icon, ảnh, view tuỳ biến.\n- **Label** — tên ngắn (\"Gửi tin nhắn\"); **Value** — trạng thái (\"50%\"); **Hint** — kết quả của hành động, chỉ khi cần; **Traits** — vai trò (`.isButton`, `.isHeader`, `.isSelected`).\n- SwiftUI: `.accessibilityLabel`, `.accessibilityHint`, `.accessibilityAddTraits(.isButton)`, `.accessibilityHidden(true)` cho phần trang trí, `.accessibilityElement(children: .combine)` để gộp nhiều view thành một phần tử đọc liền.\n- UIKit: `isAccessibilityElement`, `accessibilityLabel`, `accessibilityTraits`.\n- Thứ tự đọc nên theo bố cục logic; dùng `accessibilitySortPriority` hoặc container khi cần.\n- Bật VoiceOver: Cài đặt > Trợ năng, hoặc nhấn ba lần nút cạnh nếu đã đặt phím tắt. VoiceOver **không chạy trong Simulator**, nên phải thử trên máy thật.\n\n### Lỗi hay gặp\n- Hint lặp lại điều label đã nói.\n- Để ảnh trang trí được đọc \"image\".\n- Cập nhật nội dung động mà không thông báo; dùng `AccessibilityNotification.Announcement`/`UIAccessibility.post`.",
   "lessons": [
    {
-    "href": "/courses/adt401-mobility-applications-design-2/learn?lessonSlug=adt401-6-1-accessibility",
-    "ten": "6.1 — Accessibility nâng cao & inclusive design",
-    "nguon": "Mobility Applications Design 2 · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ADT401"
-   },
-   {
     "href": "/courses/adh301-mobility-applications-design-1/learn?lessonSlug=adh301-8-1-accessibility-handoff",
     "ten": "8.1 — Accessibility, usability testing & bàn giao",
     "nguon": "Mobility Applications Design 1 · Chapter 8",
@@ -1136,7 +1120,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-0-1-kim-tu-thap",
     "ten": "0.2 — Kim tự tháp test (và chiếc cúp), đo thật trên LabFlow Lite",
     "nguon": "Testing · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-13-2-unit-tests",
@@ -1148,7 +1132,7 @@
     "href": "/courses/software-testing/learn?lessonSlug=swt301-ci-automation",
     "ten": "8.6 — Test pyramid, tích hợp liên tục (CI) & Selenium WebDriver",
     "nguon": "Software Testing · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    },
@@ -1191,13 +1175,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-0-1-kim-tu-thap",
     "ten": "0.2 — Kim tự tháp test (và chiếc cúp), đo thật trên LabFlow Lite",
     "nguon": "Testing · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-ci-automation",
     "ten": "8.6 — Test pyramid, tích hợp liên tục (CI) & Selenium WebDriver",
     "nguon": "Software Testing · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    },
@@ -1205,7 +1189,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-11-1-ke-hoach",
     "ten": "11.1 — Lập chiến lược test",
     "nguon": "Testing · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1216,13 +1200,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-8-1-do-phu",
     "ten": "8.1 — Độ phủ: đo được gì và không đo được gì",
     "nguon": "Testing · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-11-1-ke-hoach",
     "ten": "11.1 — Lập chiến lược test",
     "nguon": "Testing · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1245,13 +1229,13 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
     "ten": "0.2 — Workflow, job, bước, runner",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
     "ten": "11.2 — GitHub Actions: CI từ số 0",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1262,7 +1246,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-5-2-debug-publish",
     "ten": "5.2 — Debug & phát hành với Expo",
     "nguon": "Multiplatform Mobile App Development · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    }

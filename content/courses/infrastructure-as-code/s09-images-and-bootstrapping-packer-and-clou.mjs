@@ -7125,9 +7125,9 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "A teammate starts the user data (the text handed to a new server on first boot) with \"# cloud-config\" (a space after the #), then a valid users: list with the account deploy. The editor shows no error and the server boots, but there is no deploy account. Why?|||Đồng đội mở đầu user data (đoạn chữ giao cho máy mới ở lần khởi động đầu) bằng \"# cloud-config\" (có dấu cách sau #), rồi một danh sách users: hợp lệ với tài khoản deploy. Trình soạn thảo không báo lỗi, máy vẫn bật, nhưng không có tài khoản deploy. Vì sao?",
             "options": [
-              "The file is not valid YAML, so cloud-init refuses to boot the server|||Tệp không phải YAML hợp lệ nên cloud-init từ chối cho máy khởi động",
-              "The first line must be exactly \"#cloud-config\"; with a space it is only a comment, so cloud-init does not recognise the type, logs an \"unhandled userdata\" warning and skips the file|||Dòng đầu phải đúng \"#cloud-config\"; có dấu cách thì chỉ là chú thích, cloud-init không nhận ra loại, ghi cảnh báo \"unhandled userdata\" và bỏ qua tệp",
-              "cloud-init reads user data only on the second boot, so the account appears after a reboot|||cloud-init chỉ đọc user data ở lần khởi động thứ hai, nên tài khoản sẽ xuất hiện sau khi reboot",
+              "The file is not valid YAML because of that space, so cloud-init refuses to boot the server|||Tệp không phải YAML hợp lệ vì dấu cách đó, nên cloud-init từ chối cho máy khởi động",
+              "Line 1 must be exactly \"#cloud-config\"; with a space it is a plain comment and the file is skipped|||Dòng 1 phải đúng \"#cloud-config\"; có dấu cách thì chỉ là chú thích và tệp bị bỏ qua",
+              "cloud-init reads user data only on the second boot, so the account will appear after you reboot once|||cloud-init chỉ đọc user data ở lần khởi động thứ hai, nên tài khoản sẽ xuất hiện sau khi reboot một lần",
               "The users module cannot run on the first boot, because the network is not ready yet|||Module users không chạy được ở lần khởi động đầu vì mạng chưa sẵn sàng"
             ],
             "correctIndex": 1,
@@ -7137,10 +7137,10 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "The image ships /etc/ssh/sshd_config.d/50-cloud-init.conf with \"PasswordAuthentication yes\", and sshd_config includes that directory at the top. Your user data writes 70-hardening.conf with \"PasswordAuthentication no\". Password logins still work. What fixes it, and how do you prove it?|||Image có sẵn /etc/ssh/sshd_config.d/50-cloud-init.conf chứa \"PasswordAuthentication yes\", và sshd_config nạp thư mục đó ở đầu tệp. User data của bạn ghi 70-hardening.conf chứa \"PasswordAuthentication no\". Đăng nhập bằng mật khẩu vẫn được. Sửa thế nào, và chứng minh ra sao?",
             "options": [
-              "Reboot the server, because sshd reads the drop-in directory only at boot|||Khởi động lại máy, vì sshd chỉ đọc thư mục drop-in lúc boot",
-              "Rename the file to 99-hardening.conf so that it is read last and wins|||Đổi tên tệp thành 99-hardening.conf để nó được đọc sau cùng và thắng",
+              "Reboot the server, because sshd reads the drop-in directory only at boot; then test one login|||Khởi động lại máy, vì sshd chỉ đọc thư mục drop-in lúc boot; rồi thử đăng nhập một lần",
+              "Rename the file to 99-hardening.conf so that it is read last and wins; prove it with \"sshd -T\"|||Đổi tên tệp thành 99-hardening.conf để nó được đọc sau cùng và thắng; chứng minh bằng \"sshd -T\"",
               "Edit the main sshd_config with sed to say \"no\"; the main file always has the last word|||Dùng sed sửa sshd_config chính thành \"no\"; tệp chính luôn có tiếng nói cuối",
-              "Name the file 01-hardening.conf (or let cloud-init write it with ssh_pwauth: false), then prove it with \"sshd -T\" and a fresh login|||Đặt tên 01-hardening.conf (hoặc để cloud-init tự ghi bằng ssh_pwauth: false), rồi chứng minh bằng \"sshd -T\" và một lần đăng nhập thử"
+              "Rename the file to 01-hardening.conf, reload ssh, then prove it with \"sshd -T\" and a fresh login|||Đổi tên tệp thành 01-hardening.conf, reload ssh, rồi chứng minh bằng \"sshd -T\" và một lần đăng nhập mới"
             ],
             "correctIndex": 3,
             "explanation": "D. sshd keeps the FIRST value it reads, and drop-ins are read in file-name order, so 01- beats 50-, while 70- loses to it. The run for this quiz used the real sshd -T of the authoring machine: with 50 and 70 the answer was \"yes\", after renaming 70 to 01 it was \"no\". B is the tempting mirror image: a bigger number is read later, which is exactly why it loses. C fails for the same reason: with the Include at the top, a line in the main file is read after the drop-ins (the lesson 7.5 experiment).|||D. sshd giữ giá trị ĐỌC ĐẦU TIÊN, và drop-in được đọc theo thứ tự tên tệp, nên 01- thắng 50-, còn 70- thua nó. Phép kiểm chạy cho quiz này dùng sshd -T thật của máy soạn: với 50 và 70 kết quả là \"yes\", đổi 70 thành 01 thì ra \"no\". B là phương án đảo ngược hấp dẫn: số lớn hơn được đọc sau, nên chính là lý do nó thua. C sai cùng lý do: khi Include nằm ở đầu, dòng trong tệp chính được đọc sau các drop-in (thí nghiệm ở bài 7.5).",
@@ -7149,9 +7149,9 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "A timer runs \"ansible-pull -o\" every 15 minutes on a server. Someone edits the nginx config by hand on the server; nobody pushes to the repository. Half an hour later the hand edit is still there. What explains it and what is the fix?|||Một timer chạy \"ansible-pull -o\" mỗi 15 phút trên máy chủ. Có người sửa tay cấu hình nginx trên máy; không ai push lên kho. Nửa giờ sau chỗ sửa tay vẫn còn nguyên. Điều gì giải thích và sửa thế nào?",
             "options": [
-              "-o runs the playbook only when the repository has new commits, so nothing repairs the hand edit; drop -o and keep the playbook idempotent|||-o chỉ chạy playbook khi kho có commit mới, nên không gì sửa lại chỗ sửa tay; bỏ -o và giữ playbook idempotent (chạy lại vẫn an toàn)",
-              "ansible-pull never overwrites a file that someone edited by hand|||ansible-pull không bao giờ ghi đè tệp đã bị ai đó sửa tay",
-              "The timer stopped because of the hand edit; restart the timer|||Timer đã dừng vì chỗ sửa tay; hãy khởi động lại timer",
+              "-o runs the playbook only when the repository has new commits; drop -o and keep it idempotent|||-o chỉ chạy playbook khi kho có commit mới; bỏ -o và giữ playbook idempotent",
+              "ansible-pull never overwrites a file that someone edited by hand; delete the file so it comes back|||ansible-pull không bao giờ ghi đè tệp đã bị sửa tay; xoá tệp đi để nó được tạo lại",
+              "The timer stopped because of the hand edit; restart the timer and the next run repairs the file|||Timer đã dừng vì chỗ sửa tay; khởi động lại timer thì lượt sau sẽ sửa lại tệp",
               "-o puts the playbook in check mode, so it reports differences but never changes anything|||-o đưa playbook vào check mode (chạy thử), nên chỉ báo khác biệt chứ không đổi gì"
             ],
             "correctIndex": 0,
@@ -7161,9 +7161,9 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "Your Terraform picks the web image with image_version = \"latest\", meaning the newest build in the release ledger. On Monday you change only one DNS record, yet the plan says \"1 to add, 1 to destroy\" for the web server. On Sunday a colleague added a test image to the ledger. What is going on, and what is the lasting fix?|||Terraform của bạn chọn image web bằng image_version = \"latest\", nghĩa là bản mới nhất trong sổ phát hành. Thứ Hai bạn chỉ sửa một bản ghi DNS, nhưng plan báo \"1 to add, 1 to destroy\" cho máy web. Chủ nhật đồng nghiệp vừa thêm một image thử vào sổ. Chuyện gì xảy ra, và cách sửa lâu dài là gì?",
             "options": [
-              "A Terraform bug; apply anyway and the state will correct itself|||Lỗi của Terraform; cứ apply, state sẽ tự đúng lại",
-              "Every DNS change replaces the server, because the record depends on it|||Mọi thay đổi DNS đều thay máy chủ, vì bản ghi phụ thuộc vào nó",
-              "\"latest\" now resolves to the colleague’s test build, so the server’s image changed; pin an exact version in code and change it only by pull request|||\"latest\" giờ trỏ tới bản thử của đồng nghiệp nên image của máy đã đổi; hãy ghim đúng số phiên bản trong code và chỉ đổi bằng pull request",
+              "It is a Terraform bug in reading the ledger; apply anyway and the state will correct itself on the next run|||Đây là lỗi của Terraform khi đọc sổ; cứ apply, lần chạy sau state sẽ tự đúng lại",
+              "Every DNS change replaces the server, because the record depends on it; keep DNS in a separate state|||Mọi thay đổi DNS đều thay máy chủ, vì bản ghi phụ thuộc vào nó; hãy để DNS ở một state riêng",
+              "\"latest\" now points to the test build, so the image changed; pin an exact version, change it by PR|||\"latest\" giờ trỏ tới bản thử nên image đã đổi; ghim đúng số phiên bản và chỉ đổi bằng PR",
               "Packer deletes images after a week, so Terraform must rebuild the server|||Packer xoá image sau một tuần nên Terraform phải dựng lại máy"
             ],
             "correctIndex": 2,
@@ -7173,8 +7173,8 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "The last step before the snapshot is seal.sh. Your build fails with: \"FAIL: secret-looking files are inside the image: /opt/labflow/.env\". What is the right move?|||Bước cuối trước khi chụp image là seal.sh. Build của bạn hỏng với dòng: \"FAIL: secret-looking files are inside the image: /opt/labflow/.env\". Cách xử lý đúng là gì?",
             "options": [
-              "Make the script delete the .env quietly and continue, so the build turns green again|||Cho script lặng lẽ xoá .env rồi đi tiếp, để build xanh lại",
-              "Remove the step that copies .env from the recipe, deliver the password at run time, and build again|||Bỏ bước chép .env khỏi công thức, đưa mật khẩu vào lúc chạy, rồi đúc lại",
+              "Make seal.sh delete the .env quietly and continue, so that the build turns green again and the image can ship|||Cho seal.sh lặng lẽ xoá .env rồi đi tiếp, để build xanh lại và image được phát hành",
+              "Stop copying .env in the recipe, deliver the password at run time, and build again|||Bỏ bước chép .env khỏi công thức, đưa mật khẩu vào lúc chạy, rồi đúc lại",
               "Rename the file to .env.bak so that the scan no longer matches|||Đổi tên tệp thành .env.bak để phép quét không còn khớp",
               "Keep the file and mark the image private, so only the team can read it|||Giữ tệp và đặt image ở chế độ riêng tư, chỉ nhóm mình đọc được"
             ],
@@ -7185,9 +7185,9 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "You replace the database server. The step that attaches the data volume fails, but the PostgreSQL container still starts. The site loads with no errors, yet there are zero orders and users keep writing. What happened, and what prevents it?|||Bạn thay máy chủ cơ sở dữ liệu. Bước gắn volume dữ liệu hỏng, nhưng container PostgreSQL vẫn khởi động. Web mở bình thường, không lỗi, nhưng có 0 đơn hàng và người dùng vẫn đang ghi. Chuyện gì xảy ra, và phòng thế nào?",
             "options": [
-              "PostgreSQL saw an empty data directory and created a brand-new database; make the service depend on the mount (RequiresMountsFor=) and check a marker file on the volume before starting|||PostgreSQL thấy thư mục dữ liệu rỗng nên tạo một CSDL mới tinh; bắt dịch vụ phụ thuộc điểm gắn (RequiresMountsFor=) và kiểm một tệp đánh dấu trên volume trước khi bật",
-              "Terraform deleted the volume while replacing the server; prevent_destroy would have restored the orders|||Terraform đã xoá volume khi thay máy; prevent_destroy sẽ khôi phục lại đơn hàng",
-              "PostgreSQL restored the last backup automatically, and the backup was empty|||PostgreSQL tự khôi phục bản sao lưu gần nhất, và bản đó rỗng",
+              "PostgreSQL found an empty data directory and created a new database; refuse to start it unless the volume is mounted|||PostgreSQL thấy thư mục dữ liệu rỗng nên tạo CSDL mới; đừng cho nó khởi động khi volume chưa gắn",
+              "Terraform deleted the volume while replacing the server; prevent_destroy would have restored the orders afterwards|||Terraform đã xoá volume trong lúc thay máy chủ; đặt prevent_destroy thì đơn hàng sẽ được khôi phục lại",
+              "PostgreSQL restored the last backup automatically, and that backup was empty; take backups more often|||PostgreSQL tự khôi phục bản sao lưu gần nhất, và bản đó rỗng; hãy sao lưu dày hơn",
               "Cloudflare is serving an old cached page; purge the cache|||Cloudflare đang trả trang cũ trong cache; hãy xoá cache"
             ],
             "correctIndex": 0,
@@ -7197,10 +7197,10 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
           {
             "question": "In a blue-green setup, one pull request adds a \"green\" machine with a bad image AND switches live to green. The router has a precondition: the target must be healthy. terraform plan shows no error. During apply you see \"Resource precondition failed\". What is the state afterwards?|||Trong mô hình xanh–lục, một pull request vừa thêm máy \"green\" với image hỏng VÀ chuyển live sang green. Router có precondition: máy đích phải khoẻ. terraform plan không báo lỗi. Lúc apply bạn thấy \"Resource precondition failed\". Sau đó trạng thái ra sao?",
             "options": [
-              "Terraform rolls back: green is destroyed and the state is as before|||Terraform tự lùi: green bị xoá và state trở lại như trước",
-              "The router switched to green anyway; the precondition only prints a warning|||Router vẫn chuyển sang green; precondition chỉ in cảnh báo",
+              "Terraform rolls back: green is destroyed, the state is as before, and you can simply merge the pull request again|||Terraform tự lùi: green bị xoá, state trở lại như trước, và bạn chỉ cần merge lại pull request",
+              "The router switched to green anyway, because a precondition only prints a warning during apply|||Router vẫn chuyển sang green, vì lúc apply precondition chỉ in ra một cảnh báo",
               "This should have failed at plan, so the plan itself is faulty|||Lỗi này lẽ ra phải hiện ở plan, nên chính plan bị hỏng",
-              "The bad green machine now exists (and on a real cloud costs money), but the router still points to blue, so users stay on blue; split the change into two pull requests|||Máy green hỏng đã được tạo (trên cloud thật là đã tính tiền), nhưng router vẫn trỏ blue nên người dùng ở lại blue; hãy tách thành hai pull request"
+              "The bad green machine now exists, but the router still points to blue; split this into two pull requests|||Máy green hỏng đã được tạo, nhưng router vẫn trỏ blue; hãy tách thành hai pull request"
             ],
             "correctIndex": 3,
             "explanation": "D. Real Terraform 1.5.7 run for this quiz: the plan passes (\"1 to add, 1 to change\"), because the new machine does not exist yet and its health is unknown; apply creates it, then the router’s precondition fails. \"terraform state list\" still shows the green machine, and the output still reads \"blue -> web-v1\". Terraform has no rollback (A). The guard works, but only because we wrote it. Safer: PR one adds green and you test it; PR two switches live (lesson 9.3).|||D. Lần chạy Terraform 1.5.7 thật cho quiz này: plan vẫn qua (\"1 to add, 1 to change\") vì máy mới chưa tồn tại nên chưa biết khoẻ hay không; apply tạo máy rồi precondition của router mới hỏng. \"terraform state list\" vẫn liệt kê máy green, và output vẫn là \"blue -> web-v1\". Terraform không có rollback (A). Chốt chặn có tác dụng, nhưng chỉ vì ta tự viết nó. An toàn hơn: PR một thêm green và bạn thử nó; PR hai mới chuyển live (bài 9.3).",
@@ -7211,7 +7211,7 @@ Không quay lại được: bản sao web-disk (mất khi xoá blue); và nếu 
             "options": [
               "Nothing: apply, then restore the orders from a backup|||Không thêm gì: apply rồi khôi phục đơn hàng từ bản sao lưu",
               "Run \"terraform state rm terraform_data.web\" and apply; Terraform then adopts the machine under the new name|||Chạy \"terraform state rm terraform_data.web\" rồi apply; Terraform sẽ nhận máy đó dưới tên mới",
-              "A moved block: from = terraform_data.web, to = terraform_data.server[\"blue\"]; the plan then says \"has moved\" with 0 to add, 0 to destroy|||Một khối moved: from = terraform_data.web, to = terraform_data.server[\"blue\"]; plan khi đó báo \"has moved\" với 0 to add, 0 to destroy",
+              "A moved block: from = terraform_data.web, to = terraform_data.server[\"blue\"], then plan again|||Một khối moved: from = terraform_data.web, to = terraform_data.server[\"blue\"], rồi plan lại",
               "Add lifecycle { prevent_destroy = true } to the new resource so it cannot be destroyed|||Thêm lifecycle { prevent_destroy = true } vào tài nguyên mới để nó không bị xoá"
             ],
             "correctIndex": 2,

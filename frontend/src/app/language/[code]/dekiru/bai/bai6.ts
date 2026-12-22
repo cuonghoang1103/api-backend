@@ -316,12 +316,12 @@ const TU_VUNG: Lesson = {
   id: 'b6-tu-vung',
   kind: 'vocab',
   title: 'Từ vựng — 55 từ của danh sách Bài 6',
-  goal: 'Thuộc đủ 55 từ (và 8 câu mẫu) trong danh sách từ mới Bài 6 của cô; mỗi từ dùng được trong một câu rủ, câu so sánh hoặc câu hẹn.',
+  goal: 'Thuộc đủ 55 từ (và 8 câu mẫu) trong danh sách từ mới Bài 6 của môn; mỗi từ dùng được trong một câu rủ, câu so sánh hoặc câu hẹn.',
   minutes: 40,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **55 từ** trong danh sách "Từ mới bài 6" cô phát (sổ tra JPD123 có 63 dòng: 55 từ + **8 câu mẫu**, câu mẫu nằm ở cuối bài này). Chia thành 7 nhóm theo chủ đề. Câu ví dụ chỉ dùng từ Bài 1–6, nói lại được ngay. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa, tự nói.',
+      text: 'Đủ **55 từ** trong danh sách "Từ mới bài 6" của môn (sổ tra JPD123 có 63 dòng: 55 từ + **8 câu mẫu**, câu mẫu nằm ở cuối bài này). Chia thành 7 nhóm theo chủ đề. Câu ví dụ chỉ dùng từ Bài 1–6, nói lại được ngay. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa, tự nói.',
     },
     {
       t: 'note',
@@ -342,7 +342,7 @@ const TU_VUNG: Lesson = {
         { w: '{今月|こんげつ}', pos: 'danh từ', ipa: 'kongetsu', vi: 'tháng này', ex: '{今月|こんげつ}の{20日|はつか}、コンサートがあります。', exRo: 'Kongetsu no hatsuka, konsaato ga arimasu.', exVi: 'Ngày 20 tháng này có buổi hoà nhạc.' },
         { w: '{来月|らいげつ}', pos: 'danh từ', ipa: 'raigetsu', vi: 'tháng sau', ex: '{来月|らいげつ}の{15日|じゅうごにち}、ドライブに{行|い}きませんか。', exRo: 'Raigetsu no juugonichi, doraibu ni ikimasen ka.', exVi: 'Ngày 15 tháng sau đi lái xe dạo chơi không?' },
         { w: '{約束|やくそく}', pos: 'danh từ', ipa: 'yakusoku', vi: 'cuộc hẹn; lời hứa (約束があります = có hẹn)', ex: '{明日|あした}、{友達|ともだち}と{約束|やくそく}があります。', exRo: 'Ashita, tomodachi to yakusoku ga arimasu.', exVi: 'Ngày mai tôi có hẹn với bạn.' },
-        { w: '{用事|ようじ}', pos: 'danh từ', ipa: 'youji', vi: 'việc bận, việc riêng (lý do từ chối lịch sự nhất)', ex: '{今晩|こんばん}、{用事|ようじ}があります。', exRo: 'Konban, youji ga arimasu.', exVi: 'Tối nay tôi có việc bận. (câu mẫu của cô)' },
+        { w: '{用事|ようじ}', pos: 'danh từ', ipa: 'youji', vi: 'việc bận, việc riêng (lý do từ chối lịch sự nhất)', ex: '{今晩|こんばん}、{用事|ようじ}があります。', exRo: 'Konban, youji ga arimasu.', exVi: 'Tối nay tôi có việc bận. (câu mẫu của môn)' },
         { w: '{季節|きせつ}', pos: 'danh từ', ipa: 'kisetsu', vi: 'mùa (xuân, hạ, thu, đông)', ex: '{季節|きせつ}で{何|なに}がいちばん{好|す}きですか。——{秋|あき}がいちばん{好|す}きです。', exRo: 'Kisetsu de nani ga ichiban suki desu ka. — Aki ga ichiban suki desu.', exVi: 'Trong các mùa bạn thích mùa nào nhất? — Tôi thích mùa thu nhất.' },
       ],
     },
@@ -364,7 +364,7 @@ const TU_VUNG: Lesson = {
       items: [
         { w: 'カラオケ', pos: 'danh từ', ipa: 'karaoke', vi: 'hát karaoke (カラオケに行きます = đi karaoke)', ex: '{週末|しゅうまつ}、カラオケに{行|い}きませんか。', exRo: 'Shuumatsu, karaoke ni ikimasen ka.', exVi: 'Cuối tuần đi karaoke không?' },
         { w: 'コンサート', pos: 'danh từ', ipa: 'konsaato', vi: 'buổi hoà nhạc', ex: '{上野|うえの}でピアノのコンサートがあります。', exRo: 'Ueno de piano no konsaato ga arimasu.', exVi: 'Ở Ueno có buổi hoà nhạc piano.' },
-        { w: '{試合|しあい}', pos: 'danh từ', ipa: 'shiai', vi: 'trận đấu', ex: '{横浜|よこはま}で{野球|やきゅう}の{試合|しあい}があります。', exRo: 'Yokohama de yakyuu no shiai ga arimasu.', exVi: 'Ở Yokohama có trận bóng chày. (câu mẫu của cô)' },
+        { w: '{試合|しあい}', pos: 'danh từ', ipa: 'shiai', vi: 'trận đấu', ex: '{横浜|よこはま}で{野球|やきゅう}の{試合|しあい}があります。', exRo: 'Yokohama de yakyuu no shiai ga arimasu.', exVi: 'Ở Yokohama có trận bóng chày. (câu mẫu của môn)' },
         { w: '{野球|やきゅう}', pos: 'danh từ', ipa: 'yakyuu', vi: 'bóng chày', ex: 'スポーツで{野球|やきゅう}がいちばんおもしろいです。', exRo: 'Supootsu de yakyuu ga ichiban omoshiroi desu.', exVi: 'Trong các môn thể thao, bóng chày hay nhất.' },
         { w: 'セール', pos: 'danh từ', ipa: 'seeru', vi: 'đợt giảm giá, bán hạ giá (sale)', ex: 'デパートで{夏|なつ}のセールがあります。', exRo: 'Depaato de natsu no seeru ga arimasu.', exVi: 'Ở trung tâm thương mại có đợt giảm giá mùa hè.' },
         { w: 'ドライブ', pos: 'danh từ', ipa: 'doraibu', vi: 'lái xe đi dạo, đi chơi bằng ô tô (ドライブをします／ドライブに行きます)', ex: '{日曜日|にちようび}、{富士山|ふじさん}へドライブに{行|い}きます。', exRo: 'Nichiyoubi, Fujisan e doraibu ni ikimasu.', exVi: 'Chủ Nhật tôi lái xe đi chơi núi Phú Sĩ.' },
@@ -380,7 +380,7 @@ const TU_VUNG: Lesson = {
       t: 'vocab',
       items: [
         { w: 'チケット', pos: 'danh từ', ipa: 'chiketto', vi: 'vé (xem phim, hoà nhạc, trận đấu)', ex: 'サッカーのチケットが{2枚|にまい}あります。', exRo: 'Sakkaa no chiketto ga nimai arimasu.', exVi: 'Tôi có 2 vé xem bóng đá.' },
-        { w: '～{枚|まい}', pos: 'hậu tố đếm', ipa: '~mai', vi: '~ tờ, ~ tấm, ~ chiếc (đồ mỏng, phẳng: vé, giấy, áo phông, đĩa, tem)', ex: 'チケットが{2枚|にまい}あります。', exRo: 'Chiketto ga nimai arimasu.', exVi: 'Tôi có 2 vé. (câu mẫu của cô)' },
+        { w: '～{枚|まい}', pos: 'hậu tố đếm', ipa: '~mai', vi: '~ tờ, ~ tấm, ~ chiếc (đồ mỏng, phẳng: vé, giấy, áo phông, đĩa, tem)', ex: 'チケットが{2枚|にまい}あります。', exRo: 'Chiketto ga nimai arimasu.', exVi: 'Tôi có 2 vé. (câu mẫu của môn)' },
         { w: '{地図|ちず}', pos: 'danh từ', ipa: 'chizu', vi: 'bản đồ', ex: '{東京|とうきょう}の{地図|ちず}がありますか。', exRo: 'Toukyou no chizu ga arimasu ka.', exVi: 'Bạn có bản đồ Tokyo không?' },
         { w: '{水着|みずぎ}', pos: 'danh từ', ipa: 'mizugi', vi: 'đồ bơi', ex: 'セールで{水着|みずぎ}を{買|か}いました。', exRo: 'Seeru de mizugi o kaimashita.', exVi: 'Tôi đã mua đồ bơi trong đợt giảm giá.' },
       ],
@@ -437,9 +437,9 @@ const TU_VUNG: Lesson = {
     {
       t: 'vocab',
       items: [
-        { w: 'いいですね', pos: 'câu nói', ipa: 'ii desu ne', vi: 'hay đấy, được đấy (nhận lời rủ)', ex: 'A：{一緒|いっしょ}に{映画|えいが}を{見|み}に{行|い}きませんか。B：いいですね。{行|い}きましょう。', exRo: 'A: Issho ni eiga o mi ni ikimasen ka. B: Ii desu ne. Ikimashou.', exVi: 'A: Đi xem phim cùng mình không? B: Hay đấy. Đi thôi. (câu mẫu của cô)' },
-        { w: 'ああ', pos: 'thán từ', ipa: 'aa', vi: 'à, ồ (mở đầu câu, nhất là trước khi từ chối)', ex: 'ああ、{日曜日|にちようび}はちょっと……。', exRo: 'Aa, nichiyoubi wa chotto…….', exVi: 'À, Chủ Nhật thì hơi… (câu mẫu của cô — 日曜日 là CHỦ NHẬT, danh sách ghi "thứ 7" là nhầm)' },
-        { w: 'すみません', pos: 'câu nói', ipa: 'sumimasen', vi: 'xin lỗi (khi từ chối lời rủ)', ex: 'A：{今晩|こんばん}{一緒|いっしょ}にご{飯|はん}を{食|た}べませんか。B：すみません。{今晩|こんばん}はちょっと……。', exRo: 'A: Konban issho ni gohan o tabemasen ka. B: Sumimasen. Konban wa chotto…….', exVi: 'A: Tối nay đi ăn cùng mình không? B: Xin lỗi. Tối nay thì không được rồi. (câu mẫu của cô)' },
+        { w: 'いいですね', pos: 'câu nói', ipa: 'ii desu ne', vi: 'hay đấy, được đấy (nhận lời rủ)', ex: 'A：{一緒|いっしょ}に{映画|えいが}を{見|み}に{行|い}きませんか。B：いいですね。{行|い}きましょう。', exRo: 'A: Issho ni eiga o mi ni ikimasen ka. B: Ii desu ne. Ikimashou.', exVi: 'A: Đi xem phim cùng mình không? B: Hay đấy. Đi thôi. (câu mẫu của môn)' },
+        { w: 'ああ', pos: 'thán từ', ipa: 'aa', vi: 'à, ồ (mở đầu câu, nhất là trước khi từ chối)', ex: 'ああ、{日曜日|にちようび}はちょっと……。', exRo: 'Aa, nichiyoubi wa chotto…….', exVi: 'À, Chủ Nhật thì hơi… (câu mẫu của môn — 日曜日 là CHỦ NHẬT, danh sách ghi "thứ 7" là nhầm)' },
+        { w: 'すみません', pos: 'câu nói', ipa: 'sumimasen', vi: 'xin lỗi (khi từ chối lời rủ)', ex: 'A：{今晩|こんばん}{一緒|いっしょ}にご{飯|はん}を{食|た}べませんか。B：すみません。{今晩|こんばん}はちょっと……。', exRo: 'A: Konban issho ni gohan o tabemasen ka. B: Sumimasen. Konban wa chotto…….', exVi: 'A: Tối nay đi ăn cùng mình không? B: Xin lỗi. Tối nay thì không được rồi. (câu mẫu của môn)' },
         { w: 'また{今度|こんど}', pos: 'câu nói', ipa: 'mata kondo', vi: 'hẹn lần sau (khi lời rủ không thành)', ex: '{残念|ざんねん}です。じゃ、また{今度|こんど}。', exRo: 'Zannen desu. Ja, mata kondo.', exVi: 'Tiếc quá. Vậy hẹn lần sau.' },
         { w: 'わあ', pos: 'thán từ', ipa: 'waa', vi: 'oa (ngạc nhiên, vui mừng)', ex: 'わあ、いいですね。', exRo: 'Waa, ii desu ne.', exVi: 'Oa, hay quá!' },
         { w: 'そうですねえ', pos: 'câu nói', ipa: 'sou desu nee', vi: 'để xem nào…, ừ thì… (ngập ngừng khi đang nghĩ câu trả lời; kéo dài ねえ)', ex: 'そうですねえ……。{焼|や}き{肉|にく}のほうがいいです。', exRo: 'Sou desu nee……. Yakiniku no hou ga ii desu.', exVi: 'Để xem nào… Thịt nướng hơn.' },
@@ -448,7 +448,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: '8 câu mẫu trong danh sách của cô (mục 18–20, 24–25, 27, 29–30)' },
+    { t: 'h', text: '8 câu mẫu trong danh sách của môn (mục 18–20, 24–25, 27, 29–30)' },
     {
       t: 'examples',
       items: [
@@ -474,7 +474,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: 'Từ thêm (sách có, danh sách của cô không có — chỉ cần nghe hiểu)' },
+    { t: 'h', text: 'Từ thêm (sách có, danh sách của môn không có — chỉ cần nghe hiểu)' },
     {
       t: 'table',
       head: ['Từ / câu', 'Romaji', 'Nghĩa'],
@@ -1991,7 +1991,7 @@ const NOI: Lesson = {
     { t: 'h', text: 'Đọc to — Reading (40 điểm)' },
     {
       t: 'p',
-      text: 'Đề đọc dài khoảng 100–110 ký tự: **4 từ chữ Hán** gạch chân (12đ), **4 từ katakana** (12đ), còn lại hiragana (16đ, sai một ký tự −0,2đ). 30 giây chuẩn bị. Bốn đoạn dưới đây viết đúng khuôn đó, chỉ dùng từ Bài 1–6. Đoạn "bài đọc gỡ điểm" số 4 và 5 của cô (テストがあります · パーティーがあります · やくそくがありました) cũng dùng đúng mẫu ポイント 50 — đọc lại cả hai. Tắt furigana khi đã quen.',
+      text: 'Đề đọc dài khoảng 100–110 ký tự: **4 từ chữ Hán** gạch chân (12đ), **4 từ katakana** (12đ), còn lại hiragana (16đ, sai một ký tự −0,2đ). 30 giây chuẩn bị. Bốn đoạn dưới đây viết đúng khuôn đó, chỉ dùng từ Bài 1–6. Đoạn "bài đọc gỡ điểm" số 4 và 5 của môn (テストがあります · パーティーがあります · やくそくがありました) cũng dùng đúng mẫu ポイント 50 — đọc lại cả hai. Tắt furigana khi đã quen.',
     },
     {
       t: 'examples',

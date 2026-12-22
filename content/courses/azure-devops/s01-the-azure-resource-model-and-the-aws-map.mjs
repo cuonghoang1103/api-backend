@@ -1089,6 +1089,7 @@ exit code: 0</div>
 <span class="eyebrow">Chapter 1 · Lesson 1.2 · The resource hierarchy</span>
 <h2>On Azure, where you put a resource decides who can touch it, who pays for it and when it gets deleted</h2>
 <p class="lead">This lesson answers four questions: what tenant, management group, subscription and resource group are and how they differ from AWS; how to split resource groups; how to name and tag; how to choose regions and availability zones. Afterwards you can read a resource path and know where it belongs, and know what a delete command will take with it.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-1-2-phan-cap/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-1-2-phan-cap/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>A message in your first week (hypothetical)</h3>
 <p>Your mentor writes: "You are in the client's tenant now. You have Reader on the non-prod (not the live environment) subscription and Contributor on <code>rg-labflow-dev</code>. Please set up a test web app, tag it, and do not touch prod."</p>
@@ -1673,6 +1674,7 @@ az group delete --name rg-labflow-prod   would delete 1 resource(s) and the grou
 <span class="eyebrow">Chương 1 · Bài 1.2 · Cây phân cấp tài nguyên</span>
 <h2>Trên Azure, chỗ bạn đặt một tài nguyên quyết định ai chạm được nó, ai trả tiền và khi nào nó bị xoá</h2>
 <p class="lead">Bài này trả lời bốn câu: tenant, management group, subscription, resource group là gì và khác AWS ở đâu; chia resource group thế nào; đặt tên và gắn tag ra sao; chọn region và availability zone thế nào. Học xong, bạn nhìn một đường dẫn tài nguyên là biết nó thuộc về đâu, và biết lệnh xoá nào sẽ cuốn theo những gì.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-1-2-phan-cap/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-1-2-phan-cap/</code> rồi gõ.</p></div>
 
 <h3>Một tin nhắn tuần đầu đi làm (tình huống giả định)</h3>
 <p>Mentor nhắn: "Em được thêm vào tenant của khách rồi. Em có Reader ở subscription non-prod (không phải môi trường thật), Contributor ở <code>rg-labflow-dev</code>. Dựng giúp anh một web app thử, nhớ gắn tag, đừng đụng prod."</p>
@@ -4452,6 +4454,7 @@ az group exists --name rg-labflow-chiphi</code></pre>
 <span class="eyebrow">Chapter 1 · Lesson 1.5 · Governance</span>
 <h2>A team rule only works when Azure itself enforces it: Policy blocks, locks hold, tags name the owner</h2>
 <p class="lead">This lesson answers: how can a whole team (or a whole company) share one subscription without anyone creating a machine in a strange region, forgetting labels, or deleting the production environment by mistake? By the end you can read and write an Azure Policy, know where to assign it, roll it out from "just report" to "block", tell Policy from RBAC from locks, and explain what is similar and what differs from AWS Organizations SCPs and AWS Config.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-1-5-quan-tri/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-1-5-quan-tri/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>A message in your OJT week (hypothetical situation)</h3>
 <p>You are an intern on an outsourcing project. The team lead writes: "The customer audits us at month end. They ask why there is a storage account in a faraway region, and 12 resources nobody can name an owner for. Our wiki says 'Southeast Asia only, every resource needs a costCenter tag', but nobody reads it." A rule in a wiki is only a reminder. To make it binding, <em>Azure itself</em> must refuse or report every violation. That is the job of <strong>governance</strong> (a shared rulebook enforced by machines).</p>
@@ -4763,7 +4766,7 @@ az policy assignment create --name tag-inherit-sandbox &#92;
     }
   }
 }</code></pre>
-<p>The role <code>4a9ae827-6dc8-4573-8ac7-8239d42aa03f</code> is <strong>Tag Contributor</strong> (the author's knowledge; check it with <code>az role definition list --name "Tag Contributor"</code> before trusting it). This narrow role is chosen over Contributor because the policy only writes tags: if the identity were abused, it could only change tags, not create or delete resources. The built-in "Inherit a tag from the resource group if missing" also declares this role; open its definition and read <code>roleDefinitionIds</code> to verify.</p>
+<p>The role <code>4a9ae827-6dc8-4573-8ac7-8239d42aa03f</code> is <strong>Tag Contributor</strong> (the author's knowledge; check it with <code>az role definition list --name "Tag Contributor"</code> before trusting it). This narrow role is chosen over Contributor because the policy only writes tags: if the identity were abused, it could only change tags, not create or delete resources. The built-in "Inherit a tag from the resource group if missing" declares the broader Contributor role instead (<code>b24988ac-6180-42a0-ab88-20f7382dd24c</code>); Microsoft's modify-effect page accepts either Contributor or Tag Contributor. Open its definition and read <code>roleDefinitionIds</code> to verify.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — thinking Cost Management's "inherit tag" is the same as a modify policy.</strong> Cost Management has a "tag inheritance" setting: it copies billing, subscription and resource group tags onto <em>usage records</em> for cost reports, and does not change the resources themselves (page <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/enable-tag-inheritance">enable tag inheritance</a>: "applied to child resource usage records and not the resources themselves"). Data takes 8–24 hours to update; the tag shows on cost reports but <code>az resource list</code> still shows a bare resource. To put the tag on the resource itself (to filter, or for other policies to use), you need a modify policy.</p></div>
 
 <h3>Tags for cost: a tag is a side meter, Policy is the one who forces you to attach it</h3>
@@ -4914,7 +4917,7 @@ az policy state list --resource-group "$RG" --filter "complianceState eq 'NonCom
 az lock create --name lock-gov --lock-type CanNotDelete --resource-group "$RG"
 az group delete --name "$RG" --yes || echo "bị khoá chặn như mong đợi"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> (1) <code>az policy assignment create</code> returns JSON describing the assignment, with <code>scope</code> being your resource group; (2) the retry loop prints "bị chặn như mong đợi" (blocked as expected) with an error containing <code>RequestDisallowedByPolicy</code> and the assignment name <code>lab-allowed-loc</code> (read the full error text yourself; it is not copied here because it was not run for real); switching to <code>southeastasia</code> succeeds; if the loop prints "tạo ĐƯỢC" (created) the assignment is not effective yet, the script deleted that account and retries; (3) <code>az storage account list</code> prints an empty list; (4) <code>az policy state list</code> may stay empty for about 15 minutes; (5) after <code>az lock create</code>, <code>az group delete</code> is refused with a message saying the scope is locked. <strong>Done when:</strong> you hold two refusal messages, one containing <code>RequestDisallowedByPolicy</code> with the policy assignment name <code>lab-allowed-loc</code> (the Policy layer) and one saying the scope is locked (the lock layer), and the group's storage list is empty.</p></div>
-<p>Try one more round: recreate the assignment with <code>--enforcement-mode DoNotEnforce</code> (delete the old one first) and retry the storage creation in <code>eastus</code>: this time it should be created (and costs a little). The cleanup script below removes the lock first, deletes any storage account left in the group, and only then removes the policy and the group:</p>
+<p>Try one more round: recreate the assignment with <code>--enforcement-mode DoNotEnforce</code> (first remove the lock with <code>az lock delete --name lock-gov --resource-group rg-labflow-gov</code>, because a <code>CanNotDelete</code> lock also blocks deleting what sits inside the group, then delete the old assignment) and retry the storage creation in <code>eastus</code>: this time it should be created (and costs a little). The cleanup script below removes the lock first, deletes any storage account left in the group, and only then removes the policy and the group:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Dọn lab 1.5: xoá storage lỡ tạo được, gỡ khoá trước, rồi xoá nhóm bằng một lệnh
 set -euo pipefail
@@ -5067,6 +5070,7 @@ resource "azurerm_resource_group_policy_assignment" "allowed_locations" {
 <span class="eyebrow">Chương 1 · Bài 1.5 · Quản trị</span>
 <h2>Quy tắc của nhóm chỉ có tác dụng khi chính Azure thi hành nó: Policy chặn, lock giữ, tag ghi tên chủ</h2>
 <p class="lead">Bài này trả lời: làm sao để cả một nhóm (hay cả một công ty) dùng chung một subscription mà không ai lỡ tạo máy ở region lạ, quên gắn nhãn, hay xoá nhầm môi trường chạy thật. Học xong bạn đọc và viết được một Azure Policy, biết gán nó ở đâu, bật dần từ "chỉ báo" sang "chặn", phân biệt Policy với RBAC với lock, và kể được chỗ nào giống, chỗ nào khác AWS Organizations SCP và AWS Config.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-1-5-quan-tri/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-1-5-quan-tri/</code> rồi gõ.</p></div>
 
 <h3>Một tin nhắn trong tuần OJT (tình huống giả định)</h3>
 <p>Bạn thực tập ở một dự án outsourcing. Trưởng nhóm nhắn: "Cuối tháng khách kiểm tra. Họ hỏi vì sao có một storage account ở region xa, và 12 tài nguyên không biết của ai. Wiki của nhóm có ghi 'chỉ dùng Southeast Asia, mọi thứ phải có tag costCenter', nhưng không ai đọc." Quy tắc nằm trong wiki thì chỉ là lời nhắc. Muốn nó có hiệu lực, phải để <em>chính Azure</em> từ chối hoặc báo cáo mỗi khi có người vi phạm. Đó là việc của <strong>governance</strong> (quản trị: bộ luật chung được máy thi hành).</p>
@@ -5378,7 +5382,7 @@ az policy assignment create --name tag-inherit-sandbox &#92;
     }
   }
 }</code></pre>
-<p>Role <code>4a9ae827-6dc8-4573-8ac7-8239d42aa03f</code> là <strong>Tag Contributor</strong> (kiến thức người soạn; tra lại bằng <code>az role definition list --name "Tag Contributor"</code> trước khi tin). Chọn role hẹp này thay cho Contributor vì policy chỉ ghi tag: nếu identity bị lạm dụng, nó chỉ sửa được tag, không tạo hay xoá được tài nguyên. Built-in "Inherit a tag from the resource group if missing" cũng khai role này; mở định nghĩa của nó, xem <code>roleDefinitionIds</code>, để tự đối chiếu.</p>
+<p>Role <code>4a9ae827-6dc8-4573-8ac7-8239d42aa03f</code> là <strong>Tag Contributor</strong> (kiến thức người soạn; tra lại bằng <code>az role definition list --name "Tag Contributor"</code> trước khi tin). Chọn role hẹp này thay cho Contributor vì policy chỉ ghi tag: nếu identity bị lạm dụng, nó chỉ sửa được tag, không tạo hay xoá được tài nguyên. Built-in "Inherit a tag from the resource group if missing" lại khai role rộng hơn là Contributor (<code>b24988ac-6180-42a0-ab88-20f7382dd24c</code>); trang effect modify của Microsoft chấp nhận cả Contributor lẫn Tag Contributor. Mở định nghĩa của nó, xem <code>roleDefinitionIds</code>, để tự đối chiếu.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — tưởng "inherit tag" của Cost Management là cùng một thứ với policy modify.</strong> Cost Management có bật "tag inheritance" (kế thừa tag): nó gắn tag của billing, subscription, resource group vào <em>bản ghi sử dụng</em> để báo cáo chi phí, không sửa chính tài nguyên (trang <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/enable-tag-inheritance">enable tag inheritance</a>: "applied to child resource usage records and not the resources themselves"). Số liệu mất 8–24 giờ để cập nhật; tag hiện trên hoá đơn nhưng <code>az resource list</code> vẫn thấy tài nguyên trần. Muốn tag nằm thật trên tài nguyên (để lọc, để policy khác dùng), cần policy modify.</p></div>
 
 <h3>Tag cho chi phí: tag là công tơ phụ, Policy là người bắt buộc dán</h3>
@@ -5529,7 +5533,7 @@ az policy state list --resource-group "$RG" --filter "complianceState eq 'NonCom
 az lock create --name lock-gov --lock-type CanNotDelete --resource-group "$RG"
 az group delete --name "$RG" --yes || echo "bị khoá chặn như mong đợi"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> (1) <code>az policy assignment create</code> trả về JSON mô tả assignment, có <code>scope</code> là resource group của bạn; (2) vòng thử lại in "bị chặn như mong đợi" kèm lỗi chứa <code>RequestDisallowedByPolicy</code> và tên assignment <code>lab-allowed-loc</code> (văn bản đầy đủ của lỗi bạn tự đọc, bài không chép vì chưa chạy thật); nếu đổi sang <code>southeastasia</code> thì tạo được; nếu vòng in "tạo ĐƯỢC" thì assignment chưa có hiệu lực, script đã xoá storage đó và thử lại; (3) <code>az storage account list</code> ra danh sách rỗng; (4) <code>az policy state list</code> có thể còn trống tới khoảng 15 phút; (5) sau <code>az lock create</code>, <code>az group delete</code> bị từ chối với thông báo nói phạm vi đang bị khoá. <strong>Đạt khi:</strong> bạn có hai thông báo từ chối, một chứa <code>RequestDisallowedByPolicy</code> kèm tên policy assignment <code>lab-allowed-loc</code> (tầng Policy), một nói bị khoá (tầng lock), và danh sách storage của nhóm rỗng.</p></div>
-<p>Thử thêm một vòng: tạo lại assignment với <code>--enforcement-mode DoNotEnforce</code> (xoá cái cũ trước) rồi thử lại lệnh tạo storage ở <code>eastus</code>: lần này nó nên được tạo (và tốn chút tiền). Script dọn bên dưới gỡ lock trước, xoá mọi storage còn sót trong nhóm, rồi mới xoá policy và nhóm:</p>
+<p>Thử thêm một vòng: tạo lại assignment với <code>--enforcement-mode DoNotEnforce</code> (trước đó gỡ khoá bằng <code>az lock delete --name lock-gov --resource-group rg-labflow-gov</code>, vì khoá <code>CanNotDelete</code> cũng chặn việc xoá những thứ nằm trong nhóm, rồi mới xoá assignment cũ) rồi thử lại lệnh tạo storage ở <code>eastus</code>: lần này nó nên được tạo (và tốn chút tiền). Script dọn bên dưới gỡ lock trước, xoá mọi storage còn sót trong nhóm, rồi mới xoá policy và nhóm:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Dọn lab 1.5: xoá storage lỡ tạo được, gỡ khoá trước, rồi xoá nhóm bằng một lệnh
 set -euo pipefail
@@ -7503,7 +7507,7 @@ CHƯA ĐẠT: 1 lỗi</div>
             "options": [
               "Only the group label is removed; the resources stay and become ungrouped|||Chỉ nhãn nhóm bị bỏ; tài nguyên vẫn còn và thành tài nguyên không thuộc nhóm nào",
               "The command is refused because the group is not empty|||Lệnh bị từ chối vì nhóm chưa trống",
-              "The group and every resource inside it are deleted, including the PostgreSQL server|||Nhóm và mọi tài nguyên bên trong bị xoá, kể cả máy chủ PostgreSQL",
+              "The group and everything inside it are deleted, PostgreSQL included|||Nhóm và mọi thứ bên trong bị xoá, kể cả PostgreSQL",
               "Only resources tagged environment=dev are deleted|||Chỉ tài nguyên có tag environment=dev bị xoá"
             ],
             "correctIndex": 2,
@@ -7513,7 +7517,7 @@ CHƯA ĐẠT: 1 lỗi</div>
           {
             "question": "A PostgreSQL VM sits in a subnet whose NSG has one custom rule: allow SSH (22) from the admin IP. You never opened port 5432. A second VM in the same virtual network connects to 5432 on the database VM. What is the most likely result?|||Một VM PostgreSQL nằm trong subnet có NSG chỉ với một luật tự đặt: cho SSH (22) từ IP của quản trị viên. Bạn chưa từng mở cổng 5432. Một VM thứ hai trong cùng mạng ảo kết nối tới cổng 5432 của VM database. Kết quả nhiều khả năng nhất là gì?",
             "options": [
-              "It connects, because the default rule AllowVnetInBound (priority 65000) already allows traffic inside the virtual network|||Kết nối được, vì luật mặc định AllowVnetInBound (ưu tiên 65000) đã cho phép lưu lượng bên trong mạng ảo",
+              "It connects: default rule AllowVnetInBound (65000) allows traffic inside the VNet|||Kết nối được: luật mặc định AllowVnetInBound (65000) cho lưu lượng trong VNet",
               "It fails, because an NSG denies everything that is not explicitly allowed, like an AWS security group|||Thất bại, vì NSG chặn mọi thứ chưa được cho phép rõ ràng, giống security group của AWS",
               "It fails, because port 5432 is not opened to the internet|||Thất bại, vì cổng 5432 chưa được mở ra internet",
               "It connects only if both VMs share the same subnet|||Chỉ kết nối được nếu hai VM cùng một subnet"
@@ -7528,7 +7532,7 @@ CHƯA ĐẠT: 1 lỗi</div>
               "Create a new subscription in the tenant you see, so the lab has somewhere to go|||Tạo một subscription mới ở tenant đang thấy để lab có chỗ chạy",
               "Ask for Owner at the tenant root group so everything becomes visible|||Xin quyền Owner ở nhóm gốc của tenant để thấy được mọi thứ",
               "Run az group create anyway; if it works, the subscription must be the customer's|||Cứ chạy az group create; nếu chạy được thì subscription chắc là của khách",
-              "Run az account show, then az login --tenant <tenant-id> and az account set --subscription <name>|||Chạy az account show, rồi az login --tenant <tenant-id> và az account set --subscription <tên>"
+              "Run az account show, then switch with az login --tenant and az account set|||Chạy az account show, rồi chuyển bằng az login --tenant và az account set"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -7538,8 +7542,8 @@ CHƯA ĐẠT: 1 lỗi</div>
             "question": "Resource group rg-labflow-prod has the tag costCenter=labflow. In cost analysis grouped by that tag, the VM inside the group shows as untagged. Policy and tag inheritance in Cost Management are both off. Why, and what are valid fixes?|||Resource group rg-labflow-prod có tag costCenter=labflow. Trong phân tích chi phí nhóm theo tag đó, VM bên trong nhóm lại hiện là không có tag. Azure Policy và tag inheritance (kế thừa tag) của Cost Management đều đang tắt. Vì sao, và cách sửa hợp lệ là gì?",
             "options": [
               "Tags flow down automatically; wait up to 24 hours and the VM will show the tag|||Tag tự chảy xuống; chờ tối đa 24 giờ là VM sẽ hiện tag",
-              "Resources do not inherit tags; tag the VM itself, or use Azure Policy to write the tag, or turn on Cost Management tag inheritance for reports|||Tài nguyên không thừa hưởng tag; gắn tag cho chính VM, hoặc dùng Azure Policy để ghi tag, hoặc bật tag inheritance của Cost Management cho báo cáo",
-              "Add the same tag to the subscription, because the subscription is the parent of the VM|||Gắn cùng tag lên subscription, vì subscription là cha của VM",
+              "Resources do not inherit tags; tag the VM, use Policy, or turn on Cost Management tag inheritance|||Tài nguyên không thừa hưởng tag; gắn tag cho VM, dùng Policy, hoặc bật tag inheritance của Cost Management",
+              "Add the same tag to the subscription, because the subscription is the parent of the VM and its tags reach every child|||Gắn cùng tag lên subscription, vì subscription là cha của VM nên tag ở đó mới chảy xuống mọi tài nguyên bên dưới",
               "The role assignment on the resource group blocks tags from reaching the VM|||Lần gán vai trò ở resource group chặn không cho tag tới được VM"
             ],
             "correctIndex": 1,
@@ -7551,7 +7555,7 @@ CHƯA ĐẠT: 1 lỗi</div>
             "options": [
               "Both are blocked, because the lock protects everything in the account|||Cả hai đều bị chặn, vì lock bảo vệ mọi thứ trong tài khoản",
               "Both succeed, because the script holds Owner and Owner ignores locks|||Cả hai đều chạy được, vì script có Owner và Owner bỏ qua lock",
-              "The blob delete succeeds because locks cover the control plane only; deleting the account through ARM is blocked|||Xoá blob thành công vì lock chỉ áp cho mặt phẳng điều khiển; xoá tài khoản qua ARM bị chặn",
+              "Deleting the blob succeeds (data plane); deleting the account through ARM is blocked|||Xoá blob thành công (mặt phẳng dữ liệu); xoá tài khoản qua ARM bị chặn",
               "The blob delete is blocked and deleting the account succeeds, because locks work from the data upward|||Xoá blob bị chặn còn xoá tài khoản thành công, vì lock chạy từ dữ liệu đi lên"
             ],
             "correctIndex": 2,
@@ -7561,10 +7565,10 @@ CHƯA ĐẠT: 1 lỗi</div>
           {
             "question": "Someone deleted a storage account last Tuesday. You run az monitor activity-log list --resource-group rg-labflow-prod and get an empty list. Which conclusion is safest?|||Có người đã xoá một storage account hôm thứ Ba tuần trước. Bạn chạy az monitor activity-log list --resource-group rg-labflow-prod và nhận danh sách rỗng. Kết luận nào an toàn nhất?",
             "options": [
-              "Not proven yet: by default the command looks back only a short window, so add --offset for days, then check the subscription and the record limit|||Chưa chứng minh được gì: mặc định lệnh chỉ nhìn lại một khoảng ngắn, nên thêm --offset cho số ngày, rồi kiểm subscription và giới hạn số bản ghi",
+              "Not proven yet: the default window is short; add --offset, then check the subscription|||Chưa chứng minh được gì: mặc định chỉ nhìn lại ngắn; thêm --offset rồi kiểm subscription",
               "Nobody deleted it, because an empty log means no control plane change happened|||Không ai xoá cả, vì log rỗng nghĩa là không có thay đổi nào ở mặt phẳng điều khiển",
               "The event is lost, because the Activity log keeps only the last 24 hours|||Sự kiện đã mất, vì Activity log chỉ giữ 24 giờ gần nhất",
-              "Deleting a storage account is a data plane action, so it is never in the Activity log|||Xoá storage account là thao tác mặt phẳng dữ liệu nên không bao giờ có trong Activity log"
+              "Deleting a storage account is a data plane action, so it is never written to the Activity log|||Xoá storage account là thao tác mặt phẳng dữ liệu nên không bao giờ được ghi vào Activity log"
             ],
             "correctIndex": 0,
             "points": 1,
@@ -7575,8 +7579,8 @@ CHƯA ĐẠT: 1 lỗi</div>
             "options": [
               "It stops the cluster nodes as soon as 90% is reached|||Nó dừng các node của cụm ngay khi chạm 90%",
               "It deletes the resource group at 100% to protect the card|||Nó xoá resource group khi chạm 100% để bảo vệ thẻ",
-              "It sends the alert at the exact minute the threshold is crossed, and the cluster keeps running|||Nó gửi cảnh báo đúng phút vượt ngưỡng, và cụm vẫn chạy",
-              "It emails the recipients after its next evaluation (about every 24 hours); resources are not affected unless you attach an action group|||Nó gửi email cho người nhận sau lần đánh giá kế tiếp (khoảng mỗi 24 giờ); tài nguyên không bị ảnh hưởng trừ khi bạn gắn action group"
+              "It alerts at the exact minute the threshold is crossed, because cost data arrives in real time, and the cluster keeps running|||Nó gửi cảnh báo đúng phút vượt ngưỡng, vì dữ liệu chi phí về theo thời gian thực, còn cụm vẫn chạy",
+              "It emails recipients after the next evaluation; resources keep running unless an action group acts|||Nó gửi email sau lần đánh giá kế tiếp; tài nguyên vẫn chạy trừ khi có action group can thiệp"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -7586,8 +7590,8 @@ CHƯA ĐẠT: 1 lỗi</div>
             "question": "An hour ago you assigned the policy \"require tag costCenter\" with effect Audit at subscription scope. An intern now creates a resource group without the tag. What happens?|||Một giờ trước bạn gán policy \"bắt buộc có tag costCenter\" với effect Audit ở phạm vi subscription. Giờ một intern tạo resource group không có tag. Chuyện gì xảy ra?",
             "options": [
               "The creation is blocked with a policy error|||Việc tạo bị chặn kèm lỗi policy",
-              "The group is created and appears as non-compliant in the compliance report; to block it you need effect Deny|||Nhóm được tạo và hiện là không tuân thủ trong báo cáo tuân thủ; muốn chặn phải dùng effect Deny",
-              "The group is created and the tag is added to it automatically|||Nhóm được tạo và tag được tự thêm vào",
+              "The group is created and reported as non-compliant; blocking needs effect Deny|||Nhóm được tạo và bị báo là không tuân thủ; muốn chặn phải dùng effect Deny",
+              "The group is created and the tag is added to it automatically, because Audit repairs what it finds|||Nhóm được tạo và tag được tự thêm vào, vì Audit tự sửa những gì nó phát hiện",
               "The group is created and then deleted when the next scan runs|||Nhóm được tạo rồi bị xoá ở lượt quét kế tiếp"
             ],
             "correctIndex": 1,

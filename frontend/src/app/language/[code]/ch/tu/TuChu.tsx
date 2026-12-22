@@ -83,7 +83,7 @@ export default function TuChu(p: TongQuanProps) {
   const cur = mo === null ? null : ngan[mo];
 
   return (
-    <div className={s.tu} data-tu-chu data-canh={kc.canh ?? undefined} data-buoi={kc.buoi}>
+    <div className={s.tu} data-tu-chu data-nen-tran="trang" data-canh={kc.canh ?? undefined} data-buoi={kc.buoi}>
       <div className={s.xa}>
         <div>
           <NutDoiNgonNgu lop={s.the} />

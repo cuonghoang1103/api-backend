@@ -515,6 +515,3700 @@
      }
     ]
    }
+  },
+  "postgresql-0-3-cai-dat": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một lệnh Docker cho bạn một máy chủ PostgreSQL thật. Phần còn lại của bài là đọc hiểu những gì nó in ra, thứ bạn sẽ nhìn mỗi ngày.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc bảng đầu tiên của bạn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "INSERT",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "CREATE TABLE"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "INSERT"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "nh",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n   1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Learn PostgreSQL"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ai",
+           "t": "f"
+          },
+          {
+           "v": "",
+           "t": "      | "
+          },
+          {
+           "v": "le",
+           "t": "2026-08-09 21:09:17.721548+00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "Số dòng vừa chèn. Số 0 đứng trước là di sản cũ, bỏ qua."
+          },
+          {
+           "v": "ai",
+           "t": "f",
+           "nghia": "`false`. Bạn không ghi cột pinned, nó tự lấy giá trị mặc định."
+          },
+          {
+           "v": "le",
+           "t": "+00",
+           "nghia": "Múi giờ đi kèm: đây là UTC."
+          }
+         ]
+        },
+        {
+         "ten": "\\conninfo",
+         "mau": [
+          {
+           "v": "",
+           "t": "You are connected to database "
+          },
+          {
+           "v": "ca",
+           "t": "\"pgcourse\""
+          },
+          {
+           "v": "",
+           "t": " as user "
+          },
+          {
+           "v": "tu",
+           "t": "\"postgres\""
+          },
+          {
+           "v": "",
+           "t": " on host "
+          },
+          {
+           "v": "le",
+           "t": "\"localhost\""
+          },
+          {
+           "v": "",
+           "t": " (address \"::1\") at port "
+          },
+          {
+           "v": "gv",
+           "t": "\"5444\""
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "pgcourse",
+           "nghia": "Bạn đang ở trong đúng một cơ sở dữ liệu."
+          },
+          {
+           "v": "tu",
+           "t": "postgres",
+           "nghia": "Superuser. Tập thì được, app thật thì không dùng."
+          },
+          {
+           "v": "gv",
+           "t": "5444",
+           "nghia": "Cổng trên máy bạn, được nối vào 5432 trong container."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Trước khi chạy thứ gì có thể phá dữ liệu",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "psql -h localhost -p 5444 -U postgres",
+       "ketQua": [],
+       "nhan": "Kết nối",
+       "tinh": true,
+       "giaiThich": "Vào rồi thì gõ `\\conninfo` trước. Ba giây để chắc mình không đứng nhầm máy chủ."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Gõ xong câu SQL, nhấn Enter mà không thấy gì. Vì sao?",
+      "dapAn": [
+       "Máy chủ treo",
+       "Thiếu dấu `;` ở cuối câu",
+       "Sai mật khẩu"
+      ],
+      "dung": 1,
+      "vi": "psql vẫn đang chờ bạn gõ tiếp. Thêm `;` rồi Enter."
+     },
+     {
+      "hoi": "`-p 5444:5432` nghĩa là gì?",
+      "dapAn": [
+       "Mở hai cổng trên máy",
+       "Cổng 5444 của máy dẫn vào 5432 trong container",
+       "Đổi cổng của PostgreSQL"
+      ],
+      "dung": 1,
+      "vi": "Bên trái là máy bạn, bên phải là container."
+     },
+     {
+      "hoi": "Muốn xem cột, kiểu và index của bảng notes?",
+      "dapAn": [
+       "`\\dt`",
+       "`\\d notes`",
+       "`\\l`"
+      ],
+      "dung": 1,
+      "vi": "`\\dt` chỉ liệt kê các bảng, `\\l` liệt kê cơ sở dữ liệu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One Docker command gives you a real PostgreSQL server. The rest of the lesson is learning to read what it prints, because you will look at it every day.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading your first table",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "INSERT",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "CREATE TABLE"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "INSERT"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "nh",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n   1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Learn PostgreSQL"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ai",
+           "t": "f"
+          },
+          {
+           "v": "",
+           "t": "      | "
+          },
+          {
+           "v": "le",
+           "t": "2026-08-09 21:09:17.721548+00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "Rows just inserted. The 0 before it is a leftover from old versions, ignore it."
+          },
+          {
+           "v": "ai",
+           "t": "f",
+           "nghia": "`false`. You never set pinned, so it took its default."
+          },
+          {
+           "v": "le",
+           "t": "+00",
+           "nghia": "The time zone that comes with it: this is UTC."
+          }
+         ]
+        },
+        {
+         "ten": "\\conninfo",
+         "mau": [
+          {
+           "v": "",
+           "t": "You are connected to database "
+          },
+          {
+           "v": "ca",
+           "t": "\"pgcourse\""
+          },
+          {
+           "v": "",
+           "t": " as user "
+          },
+          {
+           "v": "tu",
+           "t": "\"postgres\""
+          },
+          {
+           "v": "",
+           "t": " on host "
+          },
+          {
+           "v": "le",
+           "t": "\"localhost\""
+          },
+          {
+           "v": "",
+           "t": " (address \"::1\") at port "
+          },
+          {
+           "v": "gv",
+           "t": "\"5444\""
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "pgcourse",
+           "nghia": "You are always inside exactly one database."
+          },
+          {
+           "v": "tu",
+           "t": "postgres",
+           "nghia": "The superuser. Fine for practice, never for a real app."
+          },
+          {
+           "v": "gv",
+           "t": "5444",
+           "nghia": "The port on your machine, mapped to 5432 in the container."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Before you run anything that could destroy data",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "psql -h localhost -p 5444 -U postgres",
+       "ketQua": [],
+       "nhan": "Connect",
+       "tinh": true,
+       "giaiThich": "Once inside, type `\\conninfo` first. Three seconds to be sure you are not on the wrong server."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You type a query, press Enter, and nothing happens. Why?",
+      "dapAn": [
+       "The server hangs",
+       "The `;` at the end is missing",
+       "Wrong password"
+      ],
+      "dung": 1,
+      "vi": "psql is still waiting for the rest. Add `;` and press Enter."
+     },
+     {
+      "hoi": "What does `-p 5444:5432` mean?",
+      "dapAn": [
+       "Open two ports on your machine",
+       "Port 5444 on your machine leads to 5432 in the container",
+       "Change the PostgreSQL port"
+      ],
+      "dung": 1,
+      "vi": "Left is your machine, right is the container."
+     },
+     {
+      "hoi": "How do you see the columns, types and indexes of notes?",
+      "dapAn": [
+       "`\\dt`",
+       "`\\d notes`",
+       "`\\l`"
+      ],
+      "dung": 1,
+      "vi": "`\\dt` only lists tables and `\\l` lists databases."
+     }
+    ]
+   }
+  },
+  "postgresql-1-2-acid": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Chuyển tiền là hai lệnh ghi. Mất điện giữa hai lệnh thì tiền đi đâu? Bài này làm hỏng một phi vụ thật để bạn thấy bốn chữ ACID giữ tiền thế nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc một giao dịch bị huỷ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lỗi",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "BEGIN"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation "
+          },
+          {
+           "v": "tu",
+           "t": "\"accounts\""
+          },
+          {
+           "v": "",
+           "t": " violates check constraint "
+          },
+          {
+           "v": "ai",
+           "t": "\"accounts_balance_check\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Failing row contains (A, Cuong, "
+          },
+          {
+           "v": "xa",
+           "t": "-50.00"
+          },
+          {
+           "v": "",
+           "t": ").\nERROR:  "
+          },
+          {
+           "v": "le",
+           "t": "current transaction is aborted"
+          },
+          {
+           "v": "",
+           "t": ", commands ignored until end of transaction block\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "accounts_balance_check",
+           "nghia": "Luật bị phạm: số dư không được âm."
+          },
+          {
+           "v": "xa",
+           "t": "-50.00",
+           "nghia": "Số dư mà lệnh này sẽ tạo ra. A chỉ có 100."
+          },
+          {
+           "v": "le",
+           "t": "current transaction is aborted",
+           "nghia": "Mọi lệnh sau đó bị bỏ qua, kể cả lệnh cộng tiền cho B."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "Bạn gõ COMMIT, máy chủ trả ROLLBACK. Không đồng nào đổi chỗ."
+          }
+         ]
+        },
+        {
+         "ten": "Thành công",
+         "mau": [
+          {
+           "v": "",
+           "t": "UPDATE "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nUPDATE "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT"
+          },
+          {
+           "v": "",
+           "t": "\n A  | Cuong |   "
+          },
+          {
+           "v": "tu",
+           "t": "40.00"
+          },
+          {
+           "v": "",
+           "t": "\n B  | Mai   |   "
+          },
+          {
+           "v": "tu",
+           "t": "60.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "Mỗi lệnh đụng đúng một dòng."
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT",
+           "nghia": "Cả hai thay đổi có hiệu lực cùng lúc."
+          },
+          {
+           "v": "tu",
+           "t": "40.00",
+           "nghia": "Cộng với 60.00 vẫn là 100. Tiền không sinh ra cũng không mất đi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Người khác thấy gì khi bạn đang chuyển tiền",
+     "gioiThieu": "Phiên A trừ 10 nhưng chưa commit. Phiên B đọc số dư hai lần.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Phiên A",
+         "phu": "BEGIN"
+        },
+        {
+         "id": "p",
+         "ten": "PostgreSQL",
+         "phu": "accounts"
+        },
+        {
+         "id": "b",
+         "ten": "Phiên B",
+         "phu": "SELECT"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "trừ 10",
+         "dong": "UPDATE accounts SET balance = balance - 10 WHERE id = 'A';"
+        },
+        {
+         "tu": "p",
+         "den": "b",
+         "nhan": "đọc: 40",
+         "ketQua": "duoc",
+         "dong": "A|40.00",
+         "nhanManh": false
+        },
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "COMMIT",
+         "ketQua": "duoc",
+         "dong": "COMMIT"
+        },
+        {
+         "tu": "p",
+         "den": "b",
+         "nhan": "đọc: 30",
+         "ketQua": "duoc",
+         "dong": "A|30.00"
+        }
+       ],
+       "ketLuan": "B không bao giờ thấy con số dở dang. Trước commit là 40, sau commit là 30."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lệnh đầu trong giao dịch lỗi. Lệnh thứ hai thì sao?",
+      "dapAn": [
+       "Vẫn chạy",
+       "Bị bỏ qua, và COMMIT thành ROLLBACK",
+       "Chạy lại sau"
+      ],
+      "dung": 1,
+      "vi": "Hoặc trọn vẹn, hoặc không gì cả."
+     },
+     {
+      "hoi": "Vì sao commit rồi mà rút điện vẫn không mất?",
+      "dapAn": [
+       "Vì có bản sao lưu",
+       "Vì WAL đã được ghi xuống đĩa trước khi báo thành công",
+       "Vì dữ liệu nằm trong RAM"
+      ],
+      "dung": 1,
+      "vi": "`fsync = on` là thứ giữ lời hứa này. Đừng tắt trên máy thật."
+     },
+     {
+      "hoi": "Mức cô lập mặc định có chặn được mọi cuộc đua đọc rồi ghi không?",
+      "dapAn": [
+       "Có",
+       "Không",
+       "Chỉ khi có index"
+      ],
+      "dung": 1,
+      "vi": "READ COMMITTED chỉ bảo đảm từng câu lệnh thấy dữ liệu đã commit."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A money transfer is two writes. If the power goes between them, where is the money? This lesson breaks a real transfer so you can watch the four letters of ACID protect it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading an aborted transaction",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The error",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "BEGIN"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation "
+          },
+          {
+           "v": "tu",
+           "t": "\"accounts\""
+          },
+          {
+           "v": "",
+           "t": " violates check constraint "
+          },
+          {
+           "v": "ai",
+           "t": "\"accounts_balance_check\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Failing row contains (A, Cuong, "
+          },
+          {
+           "v": "xa",
+           "t": "-50.00"
+          },
+          {
+           "v": "",
+           "t": ").\nERROR:  "
+          },
+          {
+           "v": "le",
+           "t": "current transaction is aborted"
+          },
+          {
+           "v": "",
+           "t": ", commands ignored until end of transaction block\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "accounts_balance_check",
+           "nghia": "The rule that was broken: a balance cannot be negative."
+          },
+          {
+           "v": "xa",
+           "t": "-50.00",
+           "nghia": "The balance this write would create. A only has 100."
+          },
+          {
+           "v": "le",
+           "t": "current transaction is aborted",
+           "nghia": "Everything after it is ignored, including the credit to B."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "You typed COMMIT and the server answered ROLLBACK. Not a coin moved."
+          }
+         ]
+        },
+        {
+         "ten": "Success",
+         "mau": [
+          {
+           "v": "",
+           "t": "UPDATE "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nUPDATE "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT"
+          },
+          {
+           "v": "",
+           "t": "\n A  | Cuong |   "
+          },
+          {
+           "v": "tu",
+           "t": "40.00"
+          },
+          {
+           "v": "",
+           "t": "\n B  | Mai   |   "
+          },
+          {
+           "v": "tu",
+           "t": "60.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "Each statement touched exactly one row."
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT",
+           "nghia": "Both changes take effect together."
+          },
+          {
+           "v": "tu",
+           "t": "40.00",
+           "nghia": "Add 60.00 and it is still 100. No money appeared or vanished."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "What others see while you are transferring",
+     "gioiThieu": "Session A takes 10 but has not committed. Session B reads the balance twice.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Session A",
+         "phu": "BEGIN"
+        },
+        {
+         "id": "p",
+         "ten": "PostgreSQL",
+         "phu": "accounts"
+        },
+        {
+         "id": "b",
+         "ten": "Session B",
+         "phu": "SELECT"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "take 10",
+         "dong": "UPDATE accounts SET balance = balance - 10 WHERE id = 'A';"
+        },
+        {
+         "tu": "p",
+         "den": "b",
+         "nhan": "reads 40",
+         "ketQua": "duoc",
+         "dong": "A|40.00",
+         "nhanManh": false
+        },
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "COMMIT",
+         "ketQua": "duoc",
+         "dong": "COMMIT"
+        },
+        {
+         "tu": "p",
+         "den": "b",
+         "nhan": "reads 30",
+         "ketQua": "duoc",
+         "dong": "A|30.00"
+        }
+       ],
+       "ketLuan": "B never sees a half-done number. Before the commit it is 40, after the commit it is 30."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The first statement in a transaction fails. What about the second?",
+      "dapAn": [
+       "It still runs",
+       "It is ignored, and COMMIT turns into ROLLBACK",
+       "It is retried later"
+      ],
+      "dung": 1,
+      "vi": "All of it, or none of it."
+     },
+     {
+      "hoi": "Why does committed data survive a power cut?",
+      "dapAn": [
+       "Because of backups",
+       "Because the WAL reached the disk before success was reported",
+       "Because the data is in RAM"
+      ],
+      "dung": 1,
+      "vi": "`fsync = on` keeps that promise. Do not turn it off in production."
+     },
+     {
+      "hoi": "Does the default isolation level stop every read-then-write race?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "Only with an index"
+      ],
+      "dung": 1,
+      "vi": "READ COMMITTED only promises that each statement sees committed data."
+     }
+    ]
+   }
+  },
+  "postgresql-1-4-dong-chay-truy-van": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn chỉ nói muốn gì, PostgreSQL tự chọn cách lấy. `EXPLAIN` là cửa sổ để nhìn cách nó chọn, và là việc đầu tiên nên làm khi một trang chạy chậm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc một kế hoạch",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "EXPLAIN ANALYZE",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on "
+          },
+          {
+           "v": "tu",
+           "t": "notes"
+          },
+          {
+           "v": "",
+           "t": "  (cost="
+          },
+          {
+           "v": "nh",
+           "t": "0.00"
+          },
+          {
+           "v": "",
+           "t": ".."
+          },
+          {
+           "v": "gv",
+           "t": "1.03"
+          },
+          {
+           "v": "",
+           "t": " rows="
+          },
+          {
+           "v": "ai",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " width=13) (actual time=0.003..0.004 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "Filter"
+          },
+          {
+           "v": "",
+           "t": ": pinned\n  Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nPlanning Time: "
+          },
+          {
+           "v": "gv",
+           "t": "0.163"
+          },
+          {
+           "v": "",
+           "t": " ms\nExecution Time: "
+          },
+          {
+           "v": "gv",
+           "t": "0.025"
+          },
+          {
+           "v": "",
+           "t": " ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Seq Scan",
+           "nghia": "Đọc mọi dòng của bảng từ đầu tới cuối."
+          },
+          {
+           "v": "gv",
+           "t": "1.03",
+           "nghia": "Chi phí ước lượng, đơn vị quy ước. Không phải mili giây."
+          },
+          {
+           "v": "ai",
+           "t": "rows=2",
+           "nghia": "Số dòng nó đoán."
+          },
+          {
+           "v": "ok",
+           "t": "rows=2",
+           "nghia": "Số dòng thật. Khớp với đoán là thống kê tốt."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "Dòng đã đọc rồi vứt đi. Bảng lớn mà số này lớn là dấu hiệu thiếu index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đo một câu xoá mà không xoá thật",
+     "gioiThieu": "`EXPLAIN ANALYZE` chạy câu lệnh thật, kể cả DELETE. Khi đo câu ghi, hãy bọc nó giữa `BEGIN` và `ROLLBACK`.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "EXPLAIN SELECT title FROM notes WHERE pinned = true;",
+       "ketQua": [
+        [
+         "Seq Scan on notes  (cost=0.00..1.03 rows=2 width=13)"
+        ],
+        [
+         "Filter: pinned"
+        ]
+       ],
+       "nhan": "EXPLAIN",
+       "sac": "ok",
+       "giaiThich": "Không có ANALYZE thì chỉ xem kế hoạch, không chạy gì cả."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Seq Scan có luôn là dấu hiệu xấu?",
+      "dapAn": [
+       "Có",
+       "Không, bảng nhỏ thì đọc hết là nhanh nhất",
+       "Chỉ xấu khi có WHERE"
+      ],
+      "dung": 1,
+      "vi": "Nó đáng lo khi bảng lớn mà chỉ cần vài dòng."
+     },
+     {
+      "hoi": "Vì sao không nên chạy `EXPLAIN ANALYZE DELETE FROM notes` cho biết?",
+      "dapAn": [
+       "Vì chậm",
+       "Vì nó xoá thật",
+       "Vì bị cấm"
+      ],
+      "dung": 1,
+      "vi": "ANALYZE nghĩa là chạy thật rồi báo thời gian."
+     },
+     {
+      "hoi": "Muốn truy vấn nhanh hơn, thường nên làm gì trước?",
+      "dapAn": [
+       "Viết lại bằng vòng lặp ở app",
+       "Cho bộ lập kế hoạch một index để chọn",
+       "Khởi động lại máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Bạn đổi cách làm mà không đụng tới câu hỏi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You only say what you want and PostgreSQL picks how to get it. `EXPLAIN` is the window onto that choice, and the first thing to run when a page is slow.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading a plan",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "EXPLAIN ANALYZE",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on "
+          },
+          {
+           "v": "tu",
+           "t": "notes"
+          },
+          {
+           "v": "",
+           "t": "  (cost="
+          },
+          {
+           "v": "nh",
+           "t": "0.00"
+          },
+          {
+           "v": "",
+           "t": ".."
+          },
+          {
+           "v": "gv",
+           "t": "1.03"
+          },
+          {
+           "v": "",
+           "t": " rows="
+          },
+          {
+           "v": "ai",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " width=13) (actual time=0.003..0.004 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "Filter"
+          },
+          {
+           "v": "",
+           "t": ": pinned\n  Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nPlanning Time: "
+          },
+          {
+           "v": "gv",
+           "t": "0.163"
+          },
+          {
+           "v": "",
+           "t": " ms\nExecution Time: "
+          },
+          {
+           "v": "gv",
+           "t": "0.025"
+          },
+          {
+           "v": "",
+           "t": " ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Seq Scan",
+           "nghia": "Read every row of the table from top to bottom."
+          },
+          {
+           "v": "gv",
+           "t": "1.03",
+           "nghia": "The estimated cost in made-up units. Not milliseconds."
+          },
+          {
+           "v": "ai",
+           "t": "rows=2",
+           "nghia": "How many rows it guessed."
+          },
+          {
+           "v": "ok",
+           "t": "rows=2",
+           "nghia": "How many there really were. A match means good statistics."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "Rows read and thrown away. A big number on a big table smells like a missing index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Measure a delete without deleting",
+     "gioiThieu": "`EXPLAIN ANALYZE` really runs the statement, DELETE included. When you measure a write, wrap it between `BEGIN` and `ROLLBACK`.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "EXPLAIN SELECT title FROM notes WHERE pinned = true;",
+       "ketQua": [
+        [
+         "Seq Scan on notes  (cost=0.00..1.03 rows=2 width=13)"
+        ],
+        [
+         "Filter: pinned"
+        ]
+       ],
+       "nhan": "EXPLAIN",
+       "sac": "ok",
+       "giaiThich": "Without ANALYZE you only see the plan. Nothing runs."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Is a Seq Scan always bad news?",
+      "dapAn": [
+       "Yes",
+       "No, on a small table reading everything is fastest",
+       "Only with a WHERE"
+      ],
+      "dung": 1,
+      "vi": "Worry when the table is large and you need only a few rows."
+     },
+     {
+      "hoi": "Why not run `EXPLAIN ANALYZE DELETE FROM notes` just to see?",
+      "dapAn": [
+       "It is slow",
+       "It really deletes",
+       "It is not allowed"
+      ],
+      "dung": 1,
+      "vi": "ANALYZE means run it for real and report the time."
+     },
+     {
+      "hoi": "A query is slow. What usually helps first?",
+      "dapAn": [
+       "Rewrite it as a loop in the app",
+       "Give the planner an index to choose",
+       "Restart the server"
+      ],
+      "dung": 1,
+      "vi": "You change how it is done without touching the question."
+     }
+    ]
+   }
+  },
+  "postgresql-2-1-so": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "0,1 cộng 0,2 có bằng 0,3 không? Với cột `float8` thì câu trả lời là không, và đó là lý do tiền không bao giờ được nằm trong cột đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng phép cộng, hai kiểu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Tổng",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "0.30000000000000004"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ok",
+           "t": "0.3"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ai",
+           "t": "f"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0.30000000000000004",
+           "nghia": "Kiểu `float8`: lưu nhị phân nên chỉ gần đúng."
+          },
+          {
+           "v": "ok",
+           "t": "0.3",
+           "nghia": "Kiểu `numeric`: đúng từng chữ số."
+          },
+          {
+           "v": "ai",
+           "t": "f",
+           "nghia": "`false`: float8 nói tổng này không bằng 0.3."
+          }
+         ]
+        },
+        {
+         "ten": "Ép id",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot insert a non-DEFAULT value into column "
+          },
+          {
+           "v": "tu",
+           "t": "\"id\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Column \"id\" is an identity column defined as "
+          },
+          {
+           "v": "ca",
+           "t": "GENERATED ALWAYS"
+          },
+          {
+           "v": "",
+           "t": ".\n"
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  Use OVERRIDING SYSTEM VALUE to override."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"id\"",
+           "nghia": "Cột tự đánh số, bạn không được tự cấp."
+          },
+          {
+           "v": "ca",
+           "t": "GENERATED ALWAYS",
+           "nghia": "Luật đã khai khi tạo bảng. Nó ngăn hai dòng tranh một id."
+          },
+          {
+           "v": "ok",
+           "t": "HINT",
+           "nghia": "PostgreSQL hay kèm gợi ý. Đọc dòng này trước khi đi tìm trên mạng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Vượt giới hạn thì báo lỗi",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT 2147483647::int + 1;",
+       "ketQua": [
+        [
+         "ERROR:  integer out of range"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "int",
+       "sac": "xa",
+       "giaiThich": "Từ chối tốt hơn là âm thầm quay về một số âm. Khoá chính của bảng lớn nên là `bigint` ngay từ đầu."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT 123.456::numeric(12,2) AS money;",
+       "ketQua": [
+        [
+         "123.46"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "numeric(12,2)",
+       "sac": "ok",
+       "giaiThich": "Tối đa 12 chữ số, 2 chữ số sau dấu phẩy, làm tròn đúng luật."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cột giá tiền chọn kiểu nào?",
+      "dapAn": [
+       "`real`",
+       "`numeric(12,2)`",
+       "`double precision`"
+      ],
+      "dung": 1,
+      "vi": "Con người đếm từng đồng thì phải chính xác."
+     },
+     {
+      "hoi": "Số đo nhiệt độ từ cảm biến thì sao?",
+      "dapAn": [
+       "float dùng được",
+       "Phải là numeric",
+       "Phải là text"
+      ],
+      "dung": 0,
+      "vi": "Sai lệch tí xíu không ảnh hưởng gì, mà float nhanh hơn."
+     },
+     {
+      "hoi": "Khi nào dùng `GENERATED BY DEFAULT` thay cho `ALWAYS`?",
+      "dapAn": [
+       "Khi nhập dữ liệu cũ đã có id",
+       "Luôn luôn",
+       "Không bao giờ"
+      ],
+      "dung": 0,
+      "vi": "Còn lại hãy để ALWAYS cho an toàn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Is 0.1 plus 0.2 equal to 0.3? In a `float8` column the answer is no, and that is why money never belongs in one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One sum, two types",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The sum",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "0.30000000000000004"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ok",
+           "t": "0.3"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ai",
+           "t": "f"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0.30000000000000004",
+           "nghia": "`float8`: stored in binary, so only close."
+          },
+          {
+           "v": "ok",
+           "t": "0.3",
+           "nghia": "`numeric`: right to the last digit."
+          },
+          {
+           "v": "ai",
+           "t": "f",
+           "nghia": "`false`: float8 says the sum is not 0.3."
+          }
+         ]
+        },
+        {
+         "ten": "Forced id",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot insert a non-DEFAULT value into column "
+          },
+          {
+           "v": "tu",
+           "t": "\"id\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Column \"id\" is an identity column defined as "
+          },
+          {
+           "v": "ca",
+           "t": "GENERATED ALWAYS"
+          },
+          {
+           "v": "",
+           "t": ".\n"
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  Use OVERRIDING SYSTEM VALUE to override."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"id\"",
+           "nghia": "A self-numbering column. You may not supply it."
+          },
+          {
+           "v": "ca",
+           "t": "GENERATED ALWAYS",
+           "nghia": "The rule set when the table was created. It prevents id collisions."
+          },
+          {
+           "v": "ok",
+           "t": "HINT",
+           "nghia": "PostgreSQL often adds a hint. Read it before you search the web."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Go past the limit and you get an error",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT 2147483647::int + 1;",
+       "ketQua": [
+        [
+         "ERROR:  integer out of range"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "int",
+       "sac": "xa",
+       "giaiThich": "A refusal beats silently wrapping to a negative number. Give big tables a `bigint` key from day one."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT 123.456::numeric(12,2) AS money;",
+       "ketQua": [
+        [
+         "123.46"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "numeric(12,2)",
+       "sac": "ok",
+       "giaiThich": "Up to 12 digits with 2 after the point, rounded properly."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which type for a price column?",
+      "dapAn": [
+       "`real`",
+       "`numeric(12,2)`",
+       "`double precision`"
+      ],
+      "dung": 1,
+      "vi": "When people count every coin, it has to be exact."
+     },
+     {
+      "hoi": "And a temperature from a sensor?",
+      "dapAn": [
+       "float is fine",
+       "It must be numeric",
+       "It must be text"
+      ],
+      "dung": 0,
+      "vi": "A tiny error does not matter and float is faster."
+     },
+     {
+      "hoi": "When would you use `GENERATED BY DEFAULT` instead of `ALWAYS`?",
+      "dapAn": [
+       "When importing old data that already has ids",
+       "Always",
+       "Never"
+      ],
+      "dung": 0,
+      "vi": "Otherwise keep ALWAYS, it is safer."
+     }
+    ]
+   }
+  },
+  "postgresql-2-3-ngay-gio": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bài đăng lúc 9 giờ sáng mà web hiện 2 giờ sáng. Lỗi thường không nằm ở phần hiển thị, mà ở chỗ cột lưu giờ không biết đó là giờ của nước nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng 09:00, hai số phận",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Xem từ Việt Nam",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "2026-08-10 09:00:00"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "2026-08-10 16:00:00"
+          },
+          {
+           "v": "le",
+           "t": "+07"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2026-08-10 09:00:00",
+           "nghia": "`timestamp`: giữ đúng con số bạn gõ, quên mất đồng hồ của ai."
+          },
+          {
+           "v": "ok",
+           "t": "16:00:00",
+           "nghia": "`timestamptz`: 9 giờ UTC là 16 giờ ở Việt Nam. Cùng một khoảnh khắc."
+          },
+          {
+           "v": "le",
+           "t": "+07",
+           "nghia": "Múi giờ của phiên đang xem, không phải của dữ liệu."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đổi người xem, khoảnh khắc không đổi",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT '2026-08-10 09:00:00+07'::timestamptz;",
+       "ketQua": [
+        [
+         "2026-08-10 02:00:00+00"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Phiên UTC",
+       "sac": "ok",
+       "giaiThich": "9 giờ sáng ở Việt Nam là 2 giờ sáng UTC. Đặt `timezone` khác thì hiện khác, dữ liệu vẫn y nguyên."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT now()::date                            AS today,\n       '90 minutes'::interval                 AS span,\n       age('2026-08-10'::date, '2000-01-01'::date) AS elapsed;",
+       "ketQua": [
+        [
+         "2026-08-10 | 01:30:00 | 26 years 7 mons 9 days"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Tính toán với thời gian"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cột `created_at` nên là kiểu gì?",
+      "dapAn": [
+       "`timestamp`",
+       "`timestamptz`",
+       "`date`"
+      ],
+      "dung": 1,
+      "vi": "Đó là một khoảnh khắc thật, nên phải biết múi giờ."
+     },
+     {
+      "hoi": "`timestamptz` có lưu \"+07\" vào đĩa không?",
+      "dapAn": [
+       "Có",
+       "Không, nó lưu một thời điểm rồi đổi múi giờ lúc hiện ra",
+       "Tuỳ cấu hình"
+      ],
+      "dung": 1,
+      "vi": "Cần nhớ múi giờ gốc của người dùng thì lưu thêm một cột."
+     },
+     {
+      "hoi": "Chèn nhiều dòng trong cùng một giao dịch, `now()` ra sao?",
+      "dapAn": [
+       "Mỗi dòng một giờ khác",
+       "Giống hệt nhau",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Nó là lúc giao dịch bắt đầu. Muốn giờ thật thì dùng `clock_timestamp()`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A post published at 9 a.m. shows up as 2 a.m. The bug is rarely in the display. The column simply does not know whose clock it was.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The same 09:00, two fates",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Seen from Vietnam",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "2026-08-10 09:00:00"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "2026-08-10 16:00:00"
+          },
+          {
+           "v": "le",
+           "t": "+07"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2026-08-10 09:00:00",
+           "nghia": "`timestamp`: keeps the digits you typed and forgets whose clock."
+          },
+          {
+           "v": "ok",
+           "t": "16:00:00",
+           "nghia": "`timestamptz`: 9 a.m. UTC is 4 p.m. in Vietnam. The same instant."
+          },
+          {
+           "v": "le",
+           "t": "+07",
+           "nghia": "The time zone of whoever is looking, not of the data."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Change the viewer, not the instant",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT '2026-08-10 09:00:00+07'::timestamptz;",
+       "ketQua": [
+        [
+         "2026-08-10 02:00:00+00"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "A UTC session",
+       "sac": "ok",
+       "giaiThich": "9 a.m. in Vietnam is 2 a.m. UTC. Set another `timezone` and it displays differently, while the data stays the same."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT now()::date                            AS today,\n       '90 minutes'::interval                 AS span,\n       age('2026-08-10'::date, '2000-01-01'::date) AS elapsed;",
+       "ketQua": [
+        [
+         "2026-08-10 | 01:30:00 | 26 years 7 mons 9 days"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Arithmetic on time"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which type should `created_at` be?",
+      "dapAn": [
+       "`timestamp`",
+       "`timestamptz`",
+       "`date`"
+      ],
+      "dung": 1,
+      "vi": "It is a real instant, so it needs a time zone."
+     },
+     {
+      "hoi": "Does `timestamptz` store \"+07\" on disk?",
+      "dapAn": [
+       "Yes",
+       "No, it stores an instant and converts on display",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "To remember the user's original zone, keep it in another column."
+     },
+     {
+      "hoi": "You insert many rows in one transaction. What does `now()` give?",
+      "dapAn": [
+       "A different time per row",
+       "Exactly the same",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "It is when the transaction started. For the real clock use `clock_timestamp()`."
+     }
+    ]
+   }
+  },
+  "postgresql-3-2-khoa-ngoai": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Xoá một user thì các ghi chú của họ đi đâu? Khoá ngoại bắt bạn trả lời câu đó ngay khi tạo bảng, thay vì phát hiện ra khi dữ liệu đã mồ côi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai lần bị từ chối",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chèn",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  insert or update on table "
+          },
+          {
+           "v": "tu",
+           "t": "\"n_r\""
+          },
+          {
+           "v": "",
+           "t": " violates "
+          },
+          {
+           "v": "ca",
+           "t": "foreign key constraint"
+          },
+          {
+           "v": "",
+           "t": " \"n_r_user_id_fkey\"\nDETAIL:  Key (user_id)=("
+          },
+          {
+           "v": "gv",
+           "t": "999"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "xa",
+           "t": "is not present"
+          },
+          {
+           "v": "",
+           "t": " in table "
+          },
+          {
+           "v": "tu",
+           "t": "\"u_r\""
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"n_r\"",
+           "nghia": "Bảng con, nơi bạn định ghi."
+          },
+          {
+           "v": "gv",
+           "t": "999",
+           "nghia": "User này không có thật."
+          },
+          {
+           "v": "xa",
+           "t": "is not present",
+           "nghia": "Không có cha thì không cho tạo con."
+          }
+         ]
+        },
+        {
+         "ten": "Xoá",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  update or delete on table "
+          },
+          {
+           "v": "tu",
+           "t": "\"u_r\""
+          },
+          {
+           "v": "",
+           "t": " violates foreign key constraint \"n_r_user_id_fkey\" on table \"n_r\"\nDETAIL:  Key (id)=("
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "xa",
+           "t": "is still referenced"
+          },
+          {
+           "v": "",
+           "t": " from table "
+          },
+          {
+           "v": "tu",
+           "t": "\"n_r\""
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"u_r\"",
+           "nghia": "Lần này lỗi ở phía bảng cha."
+          },
+          {
+           "v": "xa",
+           "t": "is still referenced",
+           "nghia": "User 1 còn ghi chú. Xử lý chúng trước rồi mới xoá được."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Xoá user 1, ba kết cục",
+     "gioiThieu": "Ban đầu có ba ghi chú: hai của user 1, một của user 2.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Ghi chú còn lại",
+       "moTa": "Cùng một lệnh xoá, khác mỗi chữ sau ON DELETE.",
+       "nhom": [
+        {
+         "ten": "RESTRICT",
+         "ghiChu": "từ chối xoá",
+         "so": 3
+        },
+        {
+         "ten": "CASCADE",
+         "ghiChu": "con đi theo cha",
+         "so": 1
+        },
+        {
+         "ten": "SET NULL",
+         "ghiChu": "con ở lại, mất tác giả",
+         "so": 3
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Món trong giỏ hàng khi giỏ bị xoá, chọn gì?",
+      "dapAn": [
+       "CASCADE",
+       "SET NULL",
+       "RESTRICT"
+      ],
+      "dung": 0,
+      "vi": "Món hàng trong giỏ không có nghĩa khi giỏ không còn."
+     },
+     {
+      "hoi": "Bảng con lớn, xoá một dòng cha rất chậm. Thường thiếu gì?",
+      "dapAn": [
+       "RAM",
+       "Index trên cột khoá ngoại ở bảng con",
+       "Khoá chính"
+      ],
+      "dung": 1,
+      "vi": "PostgreSQL không tự tạo index đó cho bạn."
+     },
+     {
+      "hoi": "Vì sao không nên đặt CASCADE cho tiện?",
+      "dapAn": [
+       "Vì chậm",
+       "Vì một lệnh xoá có thể lan qua nhiều bảng",
+       "Vì cú pháp dài"
+      ],
+      "dung": 1,
+      "vi": "Xoá user kéo theo đơn hàng, đơn hàng kéo theo dòng hàng, và không có lỗi nào để dừng bạn lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "When you delete a user, where do their notes go? A foreign key makes you answer when you create the table, not after the data has been orphaned.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two refusals",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Insert",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  insert or update on table "
+          },
+          {
+           "v": "tu",
+           "t": "\"n_r\""
+          },
+          {
+           "v": "",
+           "t": " violates "
+          },
+          {
+           "v": "ca",
+           "t": "foreign key constraint"
+          },
+          {
+           "v": "",
+           "t": " \"n_r_user_id_fkey\"\nDETAIL:  Key (user_id)=("
+          },
+          {
+           "v": "gv",
+           "t": "999"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "xa",
+           "t": "is not present"
+          },
+          {
+           "v": "",
+           "t": " in table "
+          },
+          {
+           "v": "tu",
+           "t": "\"u_r\""
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"n_r\"",
+           "nghia": "The child table, where you tried to write."
+          },
+          {
+           "v": "gv",
+           "t": "999",
+           "nghia": "This user does not exist."
+          },
+          {
+           "v": "xa",
+           "t": "is not present",
+           "nghia": "No parent, no child."
+          }
+         ]
+        },
+        {
+         "ten": "Delete",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  update or delete on table "
+          },
+          {
+           "v": "tu",
+           "t": "\"u_r\""
+          },
+          {
+           "v": "",
+           "t": " violates foreign key constraint \"n_r_user_id_fkey\" on table \"n_r\"\nDETAIL:  Key (id)=("
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "xa",
+           "t": "is still referenced"
+          },
+          {
+           "v": "",
+           "t": " from table "
+          },
+          {
+           "v": "tu",
+           "t": "\"n_r\""
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"u_r\"",
+           "nghia": "This time the parent table is refused."
+          },
+          {
+           "v": "xa",
+           "t": "is still referenced",
+           "nghia": "User 1 still has notes. Deal with them first."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Delete user 1, three endings",
+     "gioiThieu": "There are three notes to begin with: two by user 1, one by user 2.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Notes left",
+       "moTa": "The same delete, with a different word after ON DELETE.",
+       "nhom": [
+        {
+         "ten": "RESTRICT",
+         "ghiChu": "the delete is refused",
+         "so": 3
+        },
+        {
+         "ten": "CASCADE",
+         "ghiChu": "children go with the parent",
+         "so": 1
+        },
+        {
+         "ten": "SET NULL",
+         "ghiChu": "children stay, author gone",
+         "so": 3
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Items in a cart when the cart is deleted. Which one?",
+      "dapAn": [
+       "CASCADE",
+       "SET NULL",
+       "RESTRICT"
+      ],
+      "dung": 0,
+      "vi": "A cart item means nothing without its cart."
+     },
+     {
+      "hoi": "The child table is big and deleting one parent row is slow. What is usually missing?",
+      "dapAn": [
+       "RAM",
+       "An index on the foreign key column of the child",
+       "A primary key"
+      ],
+      "dung": 1,
+      "vi": "PostgreSQL does not create that index for you."
+     },
+     {
+      "hoi": "Why not use CASCADE just for convenience?",
+      "dapAn": [
+       "It is slow",
+       "One delete can spread through many tables",
+       "The syntax is long"
+      ],
+      "dung": 1,
+      "vi": "A user takes the orders, the orders take their lines, and no error stops you."
+     }
+    ]
+   }
+  },
+  "postgresql-4-1-insert": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Chèn sáu dòng bằng sáu lệnh là sáu chuyến đi về. Bài này gom lại thành một, lấy id ngay, và xử lý gọn câu \"có rồi thì cập nhật\".",
+    "moXe": {
+     "nhan": "Đọc câu lệnh",
+     "tieuDe": "Một câu UPSERT",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ON CONFLICT",
+         "mau": [
+          {
+           "v": "",
+           "t": "INSERT INTO "
+          },
+          {
+           "v": "tu",
+           "t": "tag_stat"
+          },
+          {
+           "v": "",
+           "t": " (tag, hits) VALUES ('sql', 1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "ON CONFLICT"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ai",
+           "t": "tag"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "ok",
+           "t": "DO UPDATE"
+          },
+          {
+           "v": "",
+           "t": " SET hits = "
+          },
+          {
+           "v": "gv",
+           "t": "tag_stat.hits + 1"
+          },
+          {
+           "v": "",
+           "t": ";"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ON CONFLICT",
+           "nghia": "Nếu dòng này đụng một dòng đã có."
+          },
+          {
+           "v": "ai",
+           "t": "(tag)",
+           "nghia": "Đụng ở cột nào. Cột đó phải có khoá chính hoặc unique."
+          },
+          {
+           "v": "ok",
+           "t": "DO UPDATE",
+           "nghia": "Thì cập nhật thay cho báo lỗi."
+          },
+          {
+           "v": "gv",
+           "t": "tag_stat.hits + 1",
+           "nghia": "Giá trị đang có cộng một."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Lấy id mà không cần hỏi lại",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "INSERT INTO note (title, author, tag, created_at)\nVALUES ('Quick draft', 'Minh', NULL, '2026-04-10')\nRETURNING id, title, views, pinned;",
+       "ketQua": [
+        [
+         "7 | Quick draft |     0 | f"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "RETURNING",
+       "sac": "ok",
+       "giaiThich": "Id là 7, `views` và `pinned` tự lấy mặc định. Không cần câu SELECT thứ hai."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "INSERT INTO tag_stat (tag, hits) VALUES ('sql', 999)\n  ON CONFLICT (tag) DO NOTHING;",
+       "ketQua": [
+        [
+         "sql |    3"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "DO NOTHING",
+       "giaiThich": "Dòng đã có nên số 999 bị bỏ qua, vẫn là 3. Hợp cho nạp dữ liệu mẫu nhiều lần."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "\"SELECT xem có chưa, chưa có thì INSERT\" sai ở đâu?",
+      "dapAn": [
+       "Không sai",
+       "Hai yêu cầu có thể cùng thấy \"chưa có\"",
+       "Sai cú pháp"
+      ],
+      "dung": 1,
+      "vi": "`ON CONFLICT` làm việc đó trong một bước."
+     },
+     {
+      "hoi": "Vì sao một câu INSERT sáu dòng nhanh hơn sáu câu?",
+      "dapAn": [
+       "Một chuyến đi về và một giao dịch",
+       "Vì ít chữ hơn",
+       "Vì không kiểm ràng buộc"
+      ],
+      "dung": 0,
+      "vi": "Phần lớn thời gian mất ở đường truyền và lúc ghi đĩa."
+     },
+     {
+      "hoi": "`DO NOTHING` có thể che mất điều gì?",
+      "dapAn": [
+       "Không gì cả",
+       "Một xung đột bạn không lường trước, tức là một lỗi thật",
+       "Kiểu dữ liệu sai"
+      ],
+      "dung": 1,
+      "vi": "Ghi rõ cột sau `ON CONFLICT` để chỉ bỏ qua đúng trường hợp bạn nghĩ tới."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Six rows with six statements means six round trips. This lesson makes it one, returns the ids right away, and deals neatly with \"update it if it is already there\".",
+    "moXe": {
+     "nhan": "Read the statement",
+     "tieuDe": "One UPSERT",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ON CONFLICT",
+         "mau": [
+          {
+           "v": "",
+           "t": "INSERT INTO "
+          },
+          {
+           "v": "tu",
+           "t": "tag_stat"
+          },
+          {
+           "v": "",
+           "t": " (tag, hits) VALUES ('sql', 1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "ON CONFLICT"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ai",
+           "t": "tag"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "ok",
+           "t": "DO UPDATE"
+          },
+          {
+           "v": "",
+           "t": " SET hits = "
+          },
+          {
+           "v": "gv",
+           "t": "tag_stat.hits + 1"
+          },
+          {
+           "v": "",
+           "t": ";"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ON CONFLICT",
+           "nghia": "If this row collides with one that exists."
+          },
+          {
+           "v": "ai",
+           "t": "(tag)",
+           "nghia": "Which column decides. It needs a primary key or unique constraint."
+          },
+          {
+           "v": "ok",
+           "t": "DO UPDATE",
+           "nghia": "Then update instead of failing."
+          },
+          {
+           "v": "gv",
+           "t": "tag_stat.hits + 1",
+           "nghia": "The current value plus one."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Get the id without asking again",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "INSERT INTO note (title, author, tag, created_at)\nVALUES ('Quick draft', 'Minh', NULL, '2026-04-10')\nRETURNING id, title, views, pinned;",
+       "ketQua": [
+        [
+         "7 | Quick draft |     0 | f"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "RETURNING",
+       "sac": "ok",
+       "giaiThich": "The id is 7, and `views` and `pinned` took their defaults. No second SELECT needed."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "INSERT INTO tag_stat (tag, hits) VALUES ('sql', 999)\n  ON CONFLICT (tag) DO NOTHING;",
+       "ketQua": [
+        [
+         "sql |    3"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "DO NOTHING",
+       "giaiThich": "The row exists, so 999 is ignored and it stays 3. Good for seed scripts you run many times."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is wrong with \"SELECT to check, then INSERT\"?",
+      "dapAn": [
+       "Nothing",
+       "Two requests can both see \"not there\"",
+       "The syntax"
+      ],
+      "dung": 1,
+      "vi": "`ON CONFLICT` does it in one step."
+     },
+     {
+      "hoi": "Why is one six-row INSERT faster than six?",
+      "dapAn": [
+       "One round trip and one transaction",
+       "Fewer characters",
+       "Constraints are skipped"
+      ],
+      "dung": 0,
+      "vi": "Most of the time goes to the network and the disk flush."
+     },
+     {
+      "hoi": "What can `DO NOTHING` hide?",
+      "dapAn": [
+       "Nothing",
+       "A conflict you did not expect, in other words a real bug",
+       "A wrong data type"
+      ],
+      "dung": 1,
+      "vi": "Name the column after `ON CONFLICT` so only the case you had in mind is ignored."
+     }
+    ]
+   }
+  },
+  "postgresql-4-2-select-where": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn lọc \"các ghi chú không phải sql\" và hai ghi chú biến mất. Chúng không có thẻ nào cả. Cạm bẫy NULL này cắn mọi người ít nhất một lần.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai bị bỏ quên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "<> 'sql'",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "Timezones done right"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "date"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "ok",
+           "t": "Backup strategy"
+          },
+          {
+           "v": "",
+           "t": "      | "
+          },
+          {
+           "v": "gv",
+           "t": "ops"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "ai",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Timezones done right",
+           "nghia": "Có thẻ, và thẻ đó khác sql."
+          },
+          {
+           "v": "ai",
+           "t": "2 rows",
+           "nghia": "Bạn chờ 4. PostgreSQL không đoán: \"không rõ\" không phải là \"khác sql\"."
+          }
+         ]
+        },
+        {
+         "ten": "IS NULL",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "My reading list"
+          },
+          {
+           "v": "",
+           "t": " |\n "
+          },
+          {
+           "v": "xa",
+           "t": "Quick draft"
+          },
+          {
+           "v": "",
+           "t": "     |\n("
+          },
+          {
+           "v": "ai",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "My reading list",
+           "nghia": "Ô thẻ trống: NULL. Truy vấn trước đã bỏ qua nó."
+          },
+          {
+           "v": "ai",
+           "t": "2 rows",
+           "nghia": "Muốn lấy cả chúng thì thêm `OR tag IS NULL`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Tìm chữ sql",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT title FROM note WHERE title LIKE  '%sql%';",
+       "ketQua": [
+        [
+         "(0 rows)"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "LIKE",
+       "sac": "xa",
+       "giaiThich": "Phân biệt hoa thường, nên không thấy \"Intro to SQL\"."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT title FROM note WHERE title ILIKE '%sql%';",
+       "ketQua": [
+        [
+         "Intro to SQL"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "ILIKE",
+       "sac": "ok",
+       "giaiThich": "Ô tìm kiếm cho người dùng gần như luôn cần cái này."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`WHERE tag = NULL` trả về gì?",
+      "dapAn": [
+       "Các dòng không có thẻ",
+       "Không dòng nào",
+       "Lỗi cú pháp"
+      ],
+      "dung": 1,
+      "vi": "So với NULL luôn ra \"không rõ\". Dùng `IS NULL`."
+     },
+     {
+      "hoi": "`BETWEEN '2026-03-01' AND '2026-03-31'` có lấy ngày 31 không?",
+      "dapAn": [
+       "Có, nó gồm cả hai đầu",
+       "Không",
+       "Tuỳ kiểu cột"
+      ],
+      "dung": 0,
+      "vi": "Với cột có giờ thì cẩn thận: đầu sau dừng ở nửa đêm."
+     },
+     {
+      "hoi": "Vì sao nên tránh `SELECT *` trong mã app?",
+      "dapAn": [
+       "Vì chậm gấp đôi",
+       "Vì đổi bảng một chút là dữ liệu về khác đi",
+       "Vì bị cấm"
+      ],
+      "dung": 1,
+      "vi": "Ghi tên cột ra thì không bị bất ngờ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You ask for \"notes that are not sql\" and two notes vanish. They have no tag at all. This NULL trap bites everybody at least once.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who got left out",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "<> 'sql'",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "Timezones done right"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "date"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "ok",
+           "t": "Backup strategy"
+          },
+          {
+           "v": "",
+           "t": "      | "
+          },
+          {
+           "v": "gv",
+           "t": "ops"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "ai",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Timezones done right",
+           "nghia": "It has a tag, and that tag is not sql."
+          },
+          {
+           "v": "ai",
+           "t": "2 rows",
+           "nghia": "You expected 4. PostgreSQL does not guess: \"unknown\" is not \"different from sql\"."
+          }
+         ]
+        },
+        {
+         "ten": "IS NULL",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "My reading list"
+          },
+          {
+           "v": "",
+           "t": " |\n "
+          },
+          {
+           "v": "xa",
+           "t": "Quick draft"
+          },
+          {
+           "v": "",
+           "t": "     |\n("
+          },
+          {
+           "v": "ai",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "My reading list",
+           "nghia": "The tag cell is empty: NULL. The previous query skipped it."
+          },
+          {
+           "v": "ai",
+           "t": "2 rows",
+           "nghia": "To include them, add `OR tag IS NULL`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Looking for sql",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT title FROM note WHERE title LIKE  '%sql%';",
+       "ketQua": [
+        [
+         "(0 rows)"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "LIKE",
+       "sac": "xa",
+       "giaiThich": "Case matters, so \"Intro to SQL\" is missed."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT title FROM note WHERE title ILIKE '%sql%';",
+       "ketQua": [
+        [
+         "Intro to SQL"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "ILIKE",
+       "sac": "ok",
+       "giaiThich": "A search box for people almost always wants this one."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `WHERE tag = NULL` return?",
+      "dapAn": [
+       "Rows without a tag",
+       "No rows",
+       "A syntax error"
+      ],
+      "dung": 1,
+      "vi": "Comparing with NULL is always unknown. Use `IS NULL`."
+     },
+     {
+      "hoi": "Does `BETWEEN '2026-03-01' AND '2026-03-31'` include the 31st?",
+      "dapAn": [
+       "Yes, both ends are included",
+       "No",
+       "It depends"
+      ],
+      "dung": 0,
+      "vi": "Careful with columns that hold a time: the upper end stops at midnight."
+     },
+     {
+      "hoi": "Why avoid `SELECT *` in application code?",
+      "dapAn": [
+       "It is twice as slow",
+       "A table change alters what you receive",
+       "It is forbidden"
+      ],
+      "dung": 1,
+      "vi": "Name the columns and there are no surprises."
+     }
+    ]
+   }
+  },
+  "postgresql-4-4-update-delete": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Quên `WHERE` thì `UPDATE` sửa cả bảng, và SQL không hỏi lại bạn câu nào. Bài này cố tình làm hỏng, rồi cứu lại.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Trước và sau khi quay lại",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trong giao dịch",
+         "mau": [
+          {
+           "v": "",
+           "t": " rows_hit | total_views\n        "
+          },
+          {
+           "v": "xa",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": " |           "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "7",
+           "nghia": "Cả bảy dòng đều bị sửa, vì thiếu WHERE."
+          },
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Tổng lượt xem về không. Chưa commit nên vẫn cứu được."
+          }
+         ]
+        },
+        {
+         "ten": "Sau ROLLBACK",
+         "mau": [
+          {
+           "v": "",
+           "t": " rows | total_views\n    "
+          },
+          {
+           "v": "ok",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ok",
+           "t": "306"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "7",
+           "nghia": "Vẫn đủ bảy dòng."
+          },
+          {
+           "v": "ok",
+           "t": "306",
+           "nghia": "Lượt xem trở lại như cũ, như chưa từng có gì."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Xem trước rồi mới nhảy",
+     "gioiThieu": "Thói quen cho mọi lệnh sửa bạn chưa chắc.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "Bạn",
+         "phu": "psql"
+        },
+        {
+         "id": "g",
+         "ten": "Giao dịch",
+         "phu": "bản nháp"
+        },
+        {
+         "id": "t",
+         "ten": "Bảng note",
+         "phu": "dữ liệu thật"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "g",
+         "nhan": "BEGIN",
+         "dong": "BEGIN;"
+        },
+        {
+         "tu": "b",
+         "den": "g",
+         "nhan": "sửa hết",
+         "ketQua": "hong",
+         "dong": "UPDATE note SET views = 0;"
+        },
+        {
+         "tu": "g",
+         "den": "b",
+         "nhan": "xem",
+         "dong": "SELECT count(*) AS rows_hit, sum(views) AS total_views FROM note;"
+        },
+        {
+         "tu": "b",
+         "den": "g",
+         "nhan": "ROLLBACK",
+         "ketQua": "duoc",
+         "dong": "ROLLBACK;"
+        }
+       ],
+       "ketLuan": "Bảng thật chưa từng bị đụng. Thấy đúng thì gõ COMMIT, thấy sai thì ROLLBACK."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Để câu lệnh tự kể nó đã làm gì",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "UPDATE note SET views = views + 1 WHERE id = 1 RETURNING id, title, views;",
+       "ketQua": [
+        [
+         "1 | Intro to SQL |   121"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "RETURNING",
+       "sac": "ok",
+       "giaiThich": "Đúng một dòng, 120 thành 121."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "DELETE FROM note WHERE title = 'Quick draft' RETURNING id, title;",
+       "ketQua": [
+        [
+         "7 | Quick draft"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "DELETE",
+       "giaiThich": "Bạn thấy tận mắt dòng vừa mất. Nếu ra nhiều hơn mong đợi thì biết ngay."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đã COMMIT rồi mới thấy thiếu WHERE. ROLLBACK cứu được không?",
+      "dapAn": [
+       "Được",
+       "Không, chỉ còn bản sao lưu",
+       "Được trong một phút"
+      ],
+      "dung": 1,
+      "vi": "Vì thế mới cần xem trước khi commit."
+     },
+     {
+      "hoi": "Xoá mềm là gì?",
+      "dapAn": [
+       "Xoá chậm",
+       "Ghi `deleted_at` và để dòng đó lại",
+       "Xoá trong transaction"
+      ],
+      "dung": 1,
+      "vi": "Người dùng đổi ý thì còn lấy lại được."
+     },
+     {
+      "hoi": "Bôi đen nửa câu lệnh rồi bấm chạy thì sao?",
+      "dapAn": [
+       "Báo lỗi",
+       "Phần WHERE có thể bị bỏ lại, và cả bảng bị xoá",
+       "Tự chạy cả câu"
+      ],
+      "dung": 1,
+      "vi": "Viết WHERE trước, rồi mới viết DELETE."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Forget `WHERE` and `UPDATE` changes the whole table, and SQL never asks if you are sure. This lesson breaks it on purpose, then saves it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Before and after going back",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Inside",
+         "mau": [
+          {
+           "v": "",
+           "t": " rows_hit | total_views\n        "
+          },
+          {
+           "v": "xa",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": " |           "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "7",
+           "nghia": "All seven rows were changed, because there is no WHERE."
+          },
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Total views is now zero. Not committed yet, so you can still go back."
+          }
+         ]
+        },
+        {
+         "ten": "After ROLLBACK",
+         "mau": [
+          {
+           "v": "",
+           "t": " rows | total_views\n    "
+          },
+          {
+           "v": "ok",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ok",
+           "t": "306"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "7",
+           "nghia": "All seven rows are there."
+          },
+          {
+           "v": "ok",
+           "t": "306",
+           "nghia": "The views are back, as if nothing had happened."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Look before you leap",
+     "gioiThieu": "A habit for any change you are not sure about.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "You",
+         "phu": "psql"
+        },
+        {
+         "id": "g",
+         "ten": "Transaction",
+         "phu": "a draft"
+        },
+        {
+         "id": "t",
+         "ten": "Table note",
+         "phu": "the real data"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "g",
+         "nhan": "BEGIN",
+         "dong": "BEGIN;"
+        },
+        {
+         "tu": "b",
+         "den": "g",
+         "nhan": "change all",
+         "ketQua": "hong",
+         "dong": "UPDATE note SET views = 0;"
+        },
+        {
+         "tu": "g",
+         "den": "b",
+         "nhan": "look",
+         "dong": "SELECT count(*) AS rows_hit, sum(views) AS total_views FROM note;"
+        },
+        {
+         "tu": "b",
+         "den": "g",
+         "nhan": "ROLLBACK",
+         "ketQua": "duoc",
+         "dong": "ROLLBACK;"
+        }
+       ],
+       "ketLuan": "The real table was never touched. If it looks right, COMMIT. If not, ROLLBACK."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Make the statement say what it did",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "UPDATE note SET views = views + 1 WHERE id = 1 RETURNING id, title, views;",
+       "ketQua": [
+        [
+         "1 | Intro to SQL |   121"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "RETURNING",
+       "sac": "ok",
+       "giaiThich": "Exactly one row, 120 became 121."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "DELETE FROM note WHERE title = 'Quick draft' RETURNING id, title;",
+       "ketQua": [
+        [
+         "7 | Quick draft"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "DELETE",
+       "giaiThich": "You see the row that just went. More than you expected? You know at once."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You committed and then noticed the missing WHERE. Can ROLLBACK help?",
+      "dapAn": [
+       "Yes",
+       "No, only a backup can",
+       "For one minute"
+      ],
+      "dung": 1,
+      "vi": "That is why you look before you commit."
+     },
+     {
+      "hoi": "What is a soft delete?",
+      "dapAn": [
+       "A slow delete",
+       "Set `deleted_at` and keep the row",
+       "A delete in a transaction"
+      ],
+      "dung": 1,
+      "vi": "When the user changes their mind, it can come back."
+     },
+     {
+      "hoi": "You select half a statement in a GUI and press run. What happens?",
+      "dapAn": [
+       "An error",
+       "WHERE may be left out, and the whole table is deleted",
+       "The whole statement runs"
+      ],
+      "dung": 1,
+      "vi": "Write the WHERE first, then the DELETE."
+     }
+    ]
+   }
+  },
+  "postgresql-5-2-outer-join": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Báo cáo \"số ghi chú của từng người\" lại thiếu mất Ngọc, người chưa viết gì. `INNER JOIN` lặng lẽ bỏ cô ấy. `LEFT JOIN` thì giữ lại.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ô trống nói lên điều gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "LEFT JOIN",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | "
+          },
+          {
+           "v": "ok",
+           "t": "Intro to SQL"
+          },
+          {
+           "v": "",
+           "t": "\n Minh  | "
+          },
+          {
+           "v": "ok",
+           "t": "Backup"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "  |\n("
+          },
+          {
+           "v": "gv",
+           "t": "5 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Ngoc",
+           "nghia": "Có trong bảng bên trái nên luôn được giữ."
+          },
+          {
+           "v": "gv",
+           "t": "5 rows",
+           "nghia": "Dòng của Ngọc có ô bên phải trống, tức là NULL. INNER JOIN chỉ cho 4 dòng."
+          }
+         ]
+        },
+        {
+         "ten": "FULL JOIN",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "   |\n        | "
+          },
+          {
+           "v": "ai",
+           "t": "Orphan draft"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "gv",
+           "t": "6 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Ngoc",
+           "nghia": "Người không có ghi chú."
+          },
+          {
+           "v": "ai",
+           "t": "Orphan draft",
+           "nghia": "Ghi chú không có tác giả. Chỉ FULL giữ cả hai phía cùng lúc."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ai chưa viết gì",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT u.name\nFROM app_user u LEFT JOIN note n ON n.user_id = u.id\nWHERE n.id IS NULL\nORDER BY u.id;",
+       "ketQua": [
+        [
+         "Ngoc"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Anti-join",
+       "sac": "ok",
+       "giaiThich": "Giữ hết mọi người, rồi chỉ lấy những dòng có phía phải trống. Đổi bảng là ra \"khách chưa có đơn\", \"bài chưa có bình luận\"."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Cùng hai bảng, ba số dòng",
+       "moTa": "Khác nhau ở chỗ giữ lại ai khi không khớp.",
+       "nhom": [
+        {
+         "ten": "LEFT",
+         "ghiChu": "giữ mọi người",
+         "so": 5
+        },
+        {
+         "ten": "RIGHT",
+         "ghiChu": "giữ mọi ghi chú",
+         "so": 5
+        },
+        {
+         "ten": "FULL",
+         "ghiChu": "giữ cả hai",
+         "so": 6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "LEFT JOIN rồi `WHERE n.tag = 'sql'`. Ngọc còn không?",
+      "dapAn": [
+       "Còn",
+       "Mất, vì NULL không bằng sql",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Muốn giữ cô ấy thì đưa điều kiện vào `ON`."
+     },
+     {
+      "hoi": "Vì sao ít thấy RIGHT JOIN?",
+      "dapAn": [
+       "Vì chậm",
+       "Vì đổi thứ tự bảng rồi viết LEFT thì dễ đọc hơn",
+       "Vì đã bị bỏ"
+      ],
+      "dung": 1,
+      "vi": "Bảng chính đứng trước, phần kèm thêm đứng sau."
+     },
+     {
+      "hoi": "FULL JOIN hợp với việc gì nhất?",
+      "dapAn": [
+       "Danh sách hiện trên web",
+       "Đối soát hai nguồn dữ liệu",
+       "Phân trang"
+      ],
+      "dung": 1,
+      "vi": "Thiếu ở bên nào cũng hiện ra."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A report of notes per person is missing Ngoc, who has not written any. `INNER JOIN` quietly dropped her. `LEFT JOIN` keeps her.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What the empty cell says",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "LEFT JOIN",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | "
+          },
+          {
+           "v": "ok",
+           "t": "Intro to SQL"
+          },
+          {
+           "v": "",
+           "t": "\n Minh  | "
+          },
+          {
+           "v": "ok",
+           "t": "Backup"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "  |\n("
+          },
+          {
+           "v": "gv",
+           "t": "5 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Ngoc",
+           "nghia": "She is in the left table, so she is always kept."
+          },
+          {
+           "v": "gv",
+           "t": "5 rows",
+           "nghia": "The right cell of her row is empty, which means NULL. INNER JOIN gives only 4 rows."
+          }
+         ]
+        },
+        {
+         "ten": "FULL JOIN",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "   |\n        | "
+          },
+          {
+           "v": "ai",
+           "t": "Orphan draft"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "gv",
+           "t": "6 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Ngoc",
+           "nghia": "A person without a note."
+          },
+          {
+           "v": "ai",
+           "t": "Orphan draft",
+           "nghia": "A note without an author. Only FULL keeps both sides at once."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Who has not written anything",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT u.name\nFROM app_user u LEFT JOIN note n ON n.user_id = u.id\nWHERE n.id IS NULL\nORDER BY u.id;",
+       "ketQua": [
+        [
+         "Ngoc"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Anti-join",
+       "sac": "ok",
+       "giaiThich": "Keep everyone, then take only the rows with an empty right side. Swap the tables and you get customers without orders or posts without comments."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Same two tables, three row counts",
+       "moTa": "What differs is who stays when nothing matches.",
+       "nhom": [
+        {
+         "ten": "LEFT",
+         "ghiChu": "keeps every person",
+         "so": 5
+        },
+        {
+         "ten": "RIGHT",
+         "ghiChu": "keeps every note",
+         "so": 5
+        },
+        {
+         "ten": "FULL",
+         "ghiChu": "keeps both",
+         "so": 6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "LEFT JOIN, then `WHERE n.tag = 'sql'`. Is Ngoc still there?",
+      "dapAn": [
+       "Yes",
+       "No, NULL is not equal to sql",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "To keep her, move the condition into `ON`."
+     },
+     {
+      "hoi": "Why is RIGHT JOIN rare?",
+      "dapAn": [
+       "It is slow",
+       "Swapping the tables and writing LEFT reads better",
+       "It was removed"
+      ],
+      "dung": 1,
+      "vi": "The main table comes first, the extras after."
+     },
+     {
+      "hoi": "What is FULL JOIN best for?",
+      "dapAn": [
+       "Lists on a web page",
+       "Reconciling two sources of data",
+       "Paging"
+      ],
+      "dung": 1,
+      "vi": "Whatever is missing on either side shows up."
+     }
+    ]
+   }
   }
  }
 }

@@ -73,8 +73,9 @@ export function kiemBai(d, html, ngon = null) {
   const toan = dong.join('\n');
   const toanNen = nen(toan);
   // Số liền dấu chấm ("10.10.2.10.80", "8.3") tính cả từng phần: cổng 80 viết dính sau địa chỉ vẫn là có trong bài.
-  const so = new Set([...toan.matchAll(/\d+(?:[.,]\d+)*/g)].flatMap((m) => [m[0], ...m[0].split(/[.,]/)]));
-  const coSo = (x) => so.has(x) || so.has(x.replace(/[.,](?=\d{3}\b)/g, '')) || so.has(x.replace('.', ',')) || so.has(x.replace(',', '.'));
+  const so = new Set([...toan.matchAll(/\d+(?:[.,]\d+)*/g)].flatMap((m) => [m[0], ...(/^\d{1,3}([.,]\d{3})+$/.test(m[0]) ? [m[0].replace(/[.,]/g, '')] : []), ...m[0].split(/[.,]/)]));
+  const soThapPhan = new Set([...so].filter((x) => /^\d+\.\d+$/.test(x)).map(Number)); // bài ghi 8.30, biểu đồ nhận 8.3
+  const coSo = (x) => (/^\d+\.\d+$/.test(x) && soThapPhan.has(Number(x))) || so.has(x) || so.has(x.replace(/[.,](?=\d{3}\b)/g, '')) || so.has(x.replace('.', ',')) || so.has(x.replace(',', '.'));
   const coDong = (cho, cau, suyTu) => {
     const c = cau.replace(/…/g, ' ').trim();
     const goc = d.dichTu?.[c];
@@ -107,6 +108,8 @@ export function kiemBai(d, html, ngon = null) {
       case 'buoc':
         for (const b of k.buoc) { coDong(`${cho}/bước ${b.nhan}`, b.dong, b.suyTu); for (const d2 of [b.tu, b.den]) if (!k.nut.some((n) => n.id === d2)) loi.push(`${cho}: bước trỏ tới nút lạ "${d2}"`); }
         if (k.nut.length < 2 || k.nut.length > 4) loi.push(`${cho}: cần 2 tới 4 nút, đang có ${k.nut.length}`);
+        // Nút chỉ rộng chừng 10 chữ trên điện thoại: từ dài hơn bị bẻ đôi giữa chừng.
+        for (const n of k.nut) for (const [chu, tran] of [[n.ten, 11], [n.phu, 10]]) for (const w of String(chu ?? '').split(/[\s\-/.]+/)) if (w.length > tran) loi.push(`${cho}: chữ "${w}" quá dài cho nút ${n.id}`);
         loiVan(`${cho}/kết luận`, k.ketLuan); break;
       case 'dem': loiVan(`${cho}/đếm`, `${k.tieuDe ?? ''} ${k.moTa ?? ''}`); for (const n of k.nhom) { if (!coSo(String(n.so))) loi.push(`${cho}: ${n.ten} = ${n.so} không có trong bài`); if (d.dichTu?.[n.ten] ? !caHai.includes(nen(d.dichTu[n.ten])) : !toanNen.includes(nen(n.ten))) loi.push(`${cho}: tên "${n.ten}" không có trong bài`); } break;
       case 'truong': for (const t of k.muc) { coDong(`${cho}/trường`, t.t); loiVan(`${cho}/${t.t}`, t.nghia); } break;

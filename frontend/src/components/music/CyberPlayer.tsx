@@ -1,8 +1,8 @@
 'use client';
 
-import { useRef, useEffect, useCallback, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Share2, Youtube, CloudUpload, Loader2, Keyboard } from 'lucide-react';
+import { Share2, Youtube, CloudUpload, Loader2, Keyboard, Pencil, Volume2, VolumeX } from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
 import { useAuthStore } from '@/store/authStore';
 import { musicApi } from '@/lib/api';
@@ -11,6 +11,10 @@ import type { Track } from '@/types';
 import CyberAudioVisualizer from './CyberAudioVisualizer';
 import ShareTrackModal from './ShareTrackModal';
 import HangChoKeoTha from './HangChoKeoTha';
+import GhiCong from './GhiCong';
+import NutCaiDatNghe from './NutCaiDatNghe';
+import ThanhTruot from './ThanhTruot';
+import { useSuaBai } from './SuaBaiModal';
 
 function isSafeUrl(url: unknown): url is string {
   if (typeof url !== 'string' || !url.trim()) return false;
@@ -305,93 +309,14 @@ export default function CyberPlayer() {
     setCurrentTime, setVolume, toggleMute, toggleShuffle, cycleRepeat, setIsSeeking,
   } = useMusicStore();
 
-  const progressRef = useRef<HTMLDivElement>(null);
-  const volumeRef = useRef<HTMLDivElement>(null);
-  const [showVolume, setShowVolume] = useState(false);
-  const [showVolumeValue, setShowVolumeValue] = useState(false);
   const [showShare, setShowShare] = useState(false);
   const { laAdmin, luuVeR2 } = useNhacAdmin();
   const viec = useNhacAdminStore((s) => s.viec);
   useDienThoiLuong(currentTrack, duration, currentTime);
-  const prevTrackRef = useRef<string | null>(null);
-  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
-  // Record play history when track changes
-  useEffect(() => {
-    if (!currentTrack || !isPlaying) return;
-    if (prevTrackRef.current === currentTrack.id) return;
-    prevTrackRef.current = currentTrack.id;
-    // Per-user endpoint — 401s for guests, so don't fire it for them
-    // (guests keep their localStorage history; audit 2026-07-05).
-    if (!useAuthStore.getState().isAuthenticated) return;
+  const [camUng, setCamUng] = useState(false);
+  useEffect(() => setCamUng(!!window.matchMedia?.('(pointer: coarse)')?.matches), []);
 
-    // Fire and forget — don't block playback for history recording
-    fetch('/api/music/history', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ trackId: Number(currentTrack.id) }),
-    }).catch(() => { /* ignore */ });
-  }, [currentTrack, isPlaying]);
-
-
-  const handleProgressClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!progressRef.current || !duration) return;
-    const rect = progressRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setCurrentTime(pct * duration);
-  }, [duration, setCurrentTime]);
-
-  const handleProgressPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!progressRef.current || !duration) return;
-    e.preventDefault();
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-    setIsSeeking(true);
-    const rect = progressRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setCurrentTime(pct * duration);
-  }, [duration, setCurrentTime, setIsSeeking]);
-
-  const handleProgressPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.buttons !== 1) return;
-    if (!progressRef.current || !duration) return;
-    const rect = progressRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setCurrentTime(pct * duration);
-  }, [duration, setCurrentTime]);
-
-  const handleProgressPointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
-    setIsSeeking(false);
-  }, [setIsSeeking]);
-
-  const handleVolumeClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!volumeRef.current) return;
-    const rect = volumeRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setVolume(pct);
-  }, [setVolume]);
-
-  const handleVolumePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!volumeRef.current) return;
-    e.preventDefault();
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-    const rect = volumeRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setVolume(pct);
-  }, [setVolume]);
-
-  const handleVolumePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.buttons !== 1) return;
-    if (!volumeRef.current) return;
-    const rect = volumeRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    setVolume(pct);
-  }, [setVolume]);
-
-  const handleVolumePointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
-  }, []);
 
   if (!currentTrack) {
     return (
@@ -440,7 +365,7 @@ export default function CyberPlayer() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.3 }}
-      className="rounded-3xl overflow-hidden"
+      className="rounded-3xl"
       style={{
         background: 'var(--nhac-the-dac)',
         border: `1px solid ${C.border}`,
@@ -482,7 +407,10 @@ export default function CyberPlayer() {
 
         {/* Disc + Info */}
         <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-center mb-6 text-center sm:text-left">
-          <VinylDisc coverImage={currentTrack.coverImage} title={currentTrack.title} isPlaying={isPlaying} />
+          {laBaiYouTube(currentTrack)
+            // Trình phát YouTube phải nhìn thấy được ⇒ đứng vào chỗ đĩa than (KhungYouTube.tsx dời khung tới ô này).
+            ? <div data-cho-youtube className="aspect-video w-full max-w-[356px] shrink-0 rounded-2xl nhac-bg-phu" style={{ minHeight: 200 }} />
+            : <VinylDisc coverImage={currentTrack.coverImage} title={currentTrack.title} isPlaying={isPlaying} />}
 
           <div className="flex-1 min-w-0">
             <h3
@@ -499,18 +427,21 @@ export default function CyberPlayer() {
             {/* Nhãn THẬT thay cho "NEURAL / CHILL" cố định: nguồn phát + thời lượng */}
             <div className="flex flex-wrap items-center gap-1.5 mt-2">
               {laBaiYouTube(currentTrack) ? (
-                <span className="nhac-chip nhac-chip-yt" title="Phát qua YouTube — điện thoại khoá màn hình sẽ dừng">
+                <span className="nhac-chip nhac-chip-yt" title="Điện thoại khoá màn hình thì bài này dừng">
                   <Youtube className="h-3 w-3" aria-hidden /> YouTube
                 </span>
-              ) : daLuuR2(currentTrack) ? (
-                <span className="nhac-chip nhac-chip-r2" title="Tệp nằm trên máy chủ — nghe nền, khoá màn hình được">
-                  Máy chủ · nghe nền được
+              ) : currentTrack.cachNghe === 'tep' || daLuuR2(currentTrack) ? (
+                <span className="nhac-chip nhac-chip-r2" title="Khoá màn hình vẫn nghe tiếp">
+                  Nghe nền được
                 </span>
               ) : null}
               {(currentTrack.duration || duration > 0) && (
                 <span className="nhac-chip" style={{ background: 'rgba(139,92,246,0.14)', color: 'var(--nhac-tim)' }}>
                   {currentTrack.duration || formatTime(duration)}
                 </span>
+              )}
+              {laAdmin && /^\d+$/.test(currentTrack.id) && (
+                <button type="button" className="nhac-nut-nho" onClick={() => useSuaBai.getState().mo(currentTrack)}><Pencil className="h-3 w-3" aria-hidden /> Sửa</button>
               )}
               {laAdmin && laBaiYouTube(currentTrack) && (
                 <button
@@ -527,58 +458,21 @@ export default function CyberPlayer() {
                 </button>
               )}
             </div>
+            <GhiCong bai={currentTrack} className="mt-2 nhac-c2" />
+            {laBaiYouTube(currentTrack) && camUng && <p className="mt-2 text-xs leading-snug nhac-c2">Bài này dừng khi khoá màn hình. Bật “Giữ màn hình sáng” trong Cài đặt nghe để nghe tiếp.</p>}
           </div>
         </div>
 
-        {/* Audio Visualizer */}
-        <div className="mb-5">
-          <CyberAudioVisualizer isPlaying={isPlaying} currentTrack={currentTrack} />
-        </div>
+        {/* Cột sóng đọc từ tệp đang phát; bài YouTube không có dữ liệu để vẽ. */}
+        {!laBaiYouTube(currentTrack) && (
+          <div className="mb-5">
+            <CyberAudioVisualizer isPlaying={isPlaying} currentTrack={currentTrack} />
+          </div>
+        )}
 
         {/* Progress bar */}
         <div className="mb-5">
-          <div
-            ref={progressRef}
-            onClick={handleProgressClick}
-            onPointerDown={handleProgressPointerDown}
-            onPointerMove={handleProgressPointerMove}
-            onPointerUp={handleProgressPointerUp}
-            onPointerCancel={handleProgressPointerUp}
-            className="relative h-1.5 rounded-full cursor-pointer group touch-none select-none"
-            style={{ background: C.progressBg }}
-            role="slider"
-            aria-label="Vị trí bài hát"
-            aria-valuemin={0}
-            aria-valuemax={Math.round(duration) || 0}
-            aria-valuenow={Math.round(currentTime) || 0}
-            aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
-          >
-            {/* Glow under progress */}
-            <div
-              className="absolute top-1/2 left-0 h-4 -translate-y-1/2 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"
-              style={{
-                width: `${progress}%`,
-                background: `linear-gradient(90deg, ${C.primary}, ${C.secondary})`,
-                boxShadow: `0 0 16px ${C.primary}`,
-                filter: 'blur(6px)',
-              }}
-            />
-            <motion.div
-              className="absolute top-0 left-0 h-full rounded-full"
-              style={{
-                width: `${progress}%`,
-                background: `linear-gradient(90deg, ${C.primary}, ${C.secondary})`,
-              }}
-            />
-            <motion.div
-              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-              style={{
-                left: `calc(${progress}% - 6px)`,
-                background: C.text,
-                boxShadow: `0 0 10px ${C.primary}`,
-              }}
-            />
-          </div>
+          <ThanhTruot giaTri={currentTime} toiDa={duration} buoc={5} nhan="Vị trí bài hát" chu={`${formatTime(currentTime)} trên ${formatTime(duration)}`} onDoi={setCurrentTime} onKeo={setIsSeeking} />
           <div className="flex justify-between mt-1.5">
             <span className="text-[11px] tabular-nums font-mono" style={{ color: C.textMuted }}>
               {formatTime(currentTime)}
@@ -697,85 +591,27 @@ export default function CyberPlayer() {
             </motion.button>
           </div>
 
-          {/* Volume */}
+          {/* Âm lượng: thanh nằm ngay cạnh nút, không còn bảng nổi bị khung cắt mất nửa (MUS-07). */}
           <div className="flex items-center gap-1">
-            <motion.button
-              whileTap={{ scale: 0.85 }}
-              whileHover={{ scale: 1.05 }}
+            <button
+              type="button"
               onClick={toggleMute}
-              onMouseEnter={() => { setShowVolume(true); setShowVolumeValue(true); }}
-              onMouseLeave={() => setShowVolume(false)}
-              className="p-2.5 rounded-xl transition-all"
+              className="rounded-xl p-2.5 nhac-hover-phu"
               style={{ color: C.textMuted }}
               title={isMuted ? 'Bật tiếng (M)' : 'Tắt tiếng (M)'}
-              aria-label="Âm lượng"
+              aria-label={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
+              aria-pressed={isMuted}
             >
-              {isMuted || volume === 0 ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <line x1="23" y1="9" x2="17" y2="15" />
-                  <line x1="17" y1="9" x2="23" y2="15" />
-                </svg>
-              ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                </svg>
-              )}
-            </motion.button>
-
-            <AnimatePresence>
-              {showVolume && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9, x: -5 }}
-                  animate={{ opacity: 1, scale: 1, x: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, x: -5 }}
-                  className="relative"
-                  onMouseEnter={() => setShowVolume(true)}
-                  onMouseLeave={() => setShowVolume(false)}
-                >
-                  <div
-                    className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 p-3 rounded-xl min-w-[120px]"
-                    style={{
-                      background: C.glassBgLight,
-                      backdropFilter: 'blur(16px)',
-                      border: `1px solid ${C.border}`,
-                    }}
-                  >
-                    <div
-                      ref={volumeRef}
-                      onClick={handleVolumeClick}
-                      onPointerDown={handleVolumePointerDown}
-                      onPointerMove={handleVolumePointerMove}
-                      onPointerUp={handleVolumePointerUp}
-                      onPointerCancel={handleVolumePointerUp}
-                      className="relative h-1.5 rounded-full cursor-crosshair touch-none select-none"
-                      style={{ background: C.progressBg }}
-                    >
-                      <div
-                        className="absolute top-0 left-0 h-full rounded-full"
-                        style={{
-                          width: `${isMuted ? 0 : volume * 100}%`,
-                          background: `linear-gradient(90deg, ${C.primary}, ${C.secondary})`,
-                        }}
-                      />
-                    </div>
-                    {showVolumeValue && (
-                      <p className="text-center text-[10px] font-mono mt-1.5" style={{ color: C.textMuted }}>
-                        {Math.round((isMuted ? 0 : volume) * 100)}%
-                      </p>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              {isMuted || volume === 0 ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
+            </button>
+            <ThanhTruot className="hidden w-20 sm:flex xl:w-24" giaTri={isMuted ? 0 : volume} toiDa={1} buoc={0.05} nhan="Âm lượng" chu={`${Math.round((isMuted ? 0 : volume) * 100)}%`} onDoi={setVolume} />
           </div>
         </div>
 
         {/* Tiếp theo + gợi ý phím tắt */}
         <TiepTheo />
-        <div className="mt-4 flex items-center justify-center">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <NutCaiDatNghe />
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('nhac:phim-tat'))}

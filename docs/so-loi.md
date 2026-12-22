@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (trang nhạc) — giây đang nghe của bài này bị áp sang bài khác (MUS-01, NHACVITRI2212)
+- **Triệu chứng:** ở /music/remix nghe tới 0:24 rồi dừng, mở /music: bài đầu thư viện đứng sẵn ở 0:24 dù chưa nghe lần nào.
+- **Nguyên nhân:** `cuong-music-v2` giữ MỘT `currentTime` chung; `setTracks` lấy số đó cho cả trường hợp không khôi phục được bài cũ và rơi về bài đầu. Ngoài ra `scheduleSave(loadPersisted)` lưu lại đúng thứ vừa đọc, còn `flushSave` ghi đè làm mất tốc độ phát và hàng đợi.
+- **Cách sửa:** `lib/nhac/viTri.ts` nhớ theo từng id, gửi lên tài khoản (`music_positions`); chỉ nối tiếp khi khôi phục đúng bài; ghi localStorage bằng cách trộn. Bài dài từ 10 phút bấm lại thì nghe tiếp.
+- **Ảnh hưởng:** mọi người chuyển qua lại giữa hai mục nhạc.
+- **Bài học:** trạng thái "đang ở đâu" phải đi kèm khoá của thứ nó thuộc về; giá trị mặc định khi không tìm thấy phải là rỗng, không phải của món khác.
+
+### 22/12/2026 — Web (trang nhạc) — kệ Remix không có bìa; nút Menu lọt khỏi màn hình 390px; bảng âm lượng bị cắt; toàn màn hình bị đẩy lệch (MUS-03, 04, 07, 13, NHACHINH2212)
+- **Triệu chứng:** /music/remix hiện biểu tượng đĩa thay bìa. Ở 390px nút Menu nằm từ 388 tới 432. Bấm loa thì bảng âm lượng mất nửa phải. Mở "Thông tin" ở toàn màn hình thì trang lệch trái 138px.
+- **Nguyên nhân:** `getMediaUrl(link bìa https, null)` coi link là khoá tệp nên trả rỗng. Thanh trên của ui-v2 thêm nút Tin nhắn mà không co chỗ khác. Bảng nổi nằm trong khung `overflow-hidden`. `overflow: hidden` vẫn cuộn được bằng mã khi trình duyệt đưa phần tử vào tầm nhìn.
+- **Cách sửa:** dùng thẳng `coverImage`; dưới 480px cụm nút khít lại, huy hiệu Pro nhường chỗ (`nav.module.css`); thanh âm lượng nằm cạnh nút; `overflow-clip`.
+- **Ảnh hưởng:** nút Menu ảnh hưởng mọi trang trên điện thoại của người đã đăng nhập, không riêng trang nhạc.
+- **Bài học:** hàm dựng link phải nhận đúng loại đầu vào; muốn cấm cuộn thật thì dùng `clip`, không phải `hidden`.
+
+### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
+- **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
+- **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
+- **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
+- **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
+- **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
+
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
 - **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.

@@ -150,8 +150,8 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
   const copyCode = () => {
     if (!roomId) return;
     navigator.clipboard?.writeText(roomId).then(
-      () => toast.success('Đã copy mã phòng'),
-      () => toast.error('Copy thất bại'),
+      () => toast.success('Đã chép mã phòng'),
+      () => toast.error('Chưa chép được'),
     );
   };
 
@@ -167,12 +167,11 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
           onOpen?.();
           setOpen(true);
         }}
-        className="text-xs font-mono font-bold transition-all flex items-center gap-1.5"
-        style={{ color: roomId ? C.accent : C.secondary }}
+        className="nhac-nut-toi"
         title="Nghe chung"
       >
         <Radio className="w-3.5 h-3.5" />
-        {roomId ? `LIVE·${members.length}` : 'LISTEN'}
+        {roomId ? `Đang nghe chung (${members.length})` : 'Nghe chung'}
       </motion.button>
 
       {mounted && createPortal(
@@ -202,7 +201,7 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
                     Nghe chung
                   </span>
                 </div>
-                <button onClick={() => setOpen(false)} aria-label="Close" style={{ minHeight: 44, minWidth: 44 }} className="flex items-center justify-center">
+                <button onClick={() => setOpen(false)} aria-label="Đóng" style={{ minHeight: 44, minWidth: 44 }} className="flex items-center justify-center">
                   <X className="w-5 h-5" style={{ color: C.muted }} />
                 </button>
               </div>
@@ -216,7 +215,7 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
                     style={{ minHeight: 44, color: '#0a0a0a', background: C.primary }}
                   >
                     {busy === 'create' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Radio className="w-4 h-4" />}
-                    Tạo phòng & mời bạn bè
+                    Tạo phòng và mời bạn bè
                   </button>
 
                   <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest" style={{ color: C.muted }}>
@@ -228,7 +227,8 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
                       onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
-                      placeholder="ROOM CODE"
+                      placeholder="Mã phòng"
+                      aria-label="Mã phòng"
                       maxLength={6}
                       spellCheck={false}
                       className="flex-1 rounded-xl bg-black/40 border border-white/10 px-4 outline-none font-mono tracking-[0.3em] text-center"
@@ -240,7 +240,7 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
                       className="px-5 rounded-xl text-sm font-mono font-bold transition-all hover:opacity-90 disabled:opacity-50"
                       style={{ minHeight: 44, color: C.secondary, border: `1px solid ${C.secondary}50` }}
                     >
-                      {busy === 'join' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'VÀO'}
+                      {busy === 'join' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Vào'}
                     </button>
                   </div>
                 </div>
@@ -249,19 +249,19 @@ export default function ListenTogether({ onOpen }: { onOpen?: () => void } = {})
                   {/* Room code */}
                   <div className="rounded-xl bg-black/40 border border-white/10 p-4 text-center">
                     <p className="text-[10px] font-mono uppercase tracking-widest mb-1" style={{ color: C.muted }}>
-                      Mã phòng {isHost ? '(bạn là host)' : '(khách)'}
+                      Mã phòng {isHost ? '(bạn là chủ phòng)' : '(khách)'}
                     </p>
                     <div className="flex items-center justify-center gap-3">
                       <span className="text-2xl font-mono font-bold tracking-[0.3em]" style={{ color: C.accent }}>
                         {roomId}
                       </span>
-                      <button onClick={copyCode} title="Copy" style={{ minHeight: 44, minWidth: 44 }} className="flex items-center justify-center">
+                      <button onClick={copyCode} title="Chép mã phòng" aria-label="Chép mã phòng" style={{ minHeight: 44, minWidth: 44 }} className="flex items-center justify-center">
                         <Copy className="w-4 h-4" style={{ color: C.secondary }} />
                       </button>
                     </div>
                     {!isHost && (
                       <p className="text-[11px] font-mono mt-2" style={{ color: C.muted }}>
-                        Host điều khiển phát/dừng/tua — bạn nghe theo.
+                        Chủ phòng bấm phát, dừng, tua. Bạn nghe theo.
                       </p>
                     )}
                   </div>

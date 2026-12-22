@@ -1,8 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback, useState } from 'react';
+import type { Track } from '@/types';
 import { toast } from 'sonner';
 import { useMusicStore } from '@/store/musicStore';
+import { useCaiDatNghe } from '@/store/caiDatNghe';
+import { heSoDeuAm, mucNoiBai } from '@/lib/nhac/deuAm';
+import { coBanMay, laBaiMay, linkTepMay } from '@/lib/nhac/khoMay';
 import { setAudioAnalyser } from '@/hooks/useAudioAnalyser';
 import { loadYouTubeAPI, isYouTubeUrl } from '@/lib/youtube-player';
 import { getMediaUrl } from '@/lib/utils';
@@ -62,11 +66,9 @@ function mountYouTubeContainer() {
   if (!document.getElementById('youtube-player-container')) {
     const container = document.createElement('div');
     container.id = 'youtube-player-container';
-    // MUST stay INSIDE the viewport: iOS Safari throttles/pauses media in
-    // iframes positioned off-screen (the old `left:-9999px` was the root
-    // cause of YouTube tracks cutting out mid-play on phones). A 2×2px
-    // corner box is visually invisible but counts as on-screen.
-    container.style.cssText = 'position:fixed;width:2px;height:2px;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:1;';
+    // Chỗ đứng do KhungYouTube.tsx dời (ô đĩa than của trang nhạc, hoặc thẻ nhỏ ở góc). Luôn nằm TRONG màn hình: iOS
+    // Safari dừng media trong iframe bị đẩy ra ngoài, và YouTube đòi trình phát nhìn thấy được, tối thiểu 200 × 200.
+    container.style.cssText = 'position:fixed;width:256px;height:200px;bottom:92px;right:12px;overflow:hidden;z-index:58;';
     container.innerHTML = '<div id="youtube-player"></div>';
     document.body.appendChild(container);
   }
@@ -166,18 +168,17 @@ function createYouTubePlayer(
   mountYouTubeContainer();
 
   const player = new window.YT.Player('youtube-player', {
-    height: '1',
-    width: '1',
+    height: '100%',
+    width: '100%',
     videoId,
     playerVars: {
       autoplay: 0,
       start: startSeconds,
-      controls: 0,
-      disablekb: 1,
+      controls: 1,
+      disablekb: 0,
       enablejsapi: 1,
-      fs: 0,
+      fs: 1,
       iv_load_policy: 3,
-      modestbranding: 1,
       origin: window.location.origin,
       playsinline: 1,
       rel: 0,
@@ -209,142 +210,132 @@ function createYouTubePlayer(
   return player;
 }
 
+/** Hết bài (không phải bấm "bài sau"): hẹn tắt → dừng · lặp một bài → phát lại · còn lại → bài kế. Trả true nếu phải tua về đầu bài đang nạp. */
+function hetBai(): boolean {
+  const s = useMusicStore.getState();
+  const cd = useCaiDatNghe.getState();
+  if (cd.henTat === 'het-bai') { cd.dat({ henTat: null }); s.pause(); return false; }
+  if (s.repeatMode === 'one') { s.setCurrentTime(0); return true; }
+  const cu = s.currentTrack?.id;
+  s.next();
+  const n = useMusicStore.getState();
+  return n.isPlaying && n.currentTrack?.id === cu;
+}
+function hetBaiYouTube() {
+  if (hetBai()) { try { ytPlayerInstance?.seekTo(0, true); ytPlayerInstance?.playVideo(); } catch { /* player vừa bị huỷ */ } }
+}
+
+/** YouTube từ chối phát: 101/150 = chủ video không cho nhúng, 100 = đã xoá/riêng tư ⇒ mời mở ở YouTube rồi tự sang bài kế. */
+function loiYouTube(e: unknown) {
+  const ma = (e as { data?: number } | null)?.data;
+  const bai = useMusicStore.getState().currentTrack;
+  if (!bai) return;
+  const link = bai.audioUrl;
+  toast.error(ma === 101 || ma === 150 ? `“${bai.title}” không cho phát ngoài YouTube. Sang bài kế sau 5 giây.` : `YouTube không phát được “${bai.title}”. Sang bài kế sau 5 giây.`, {
+    duration: 8000,
+    action: { label: 'Mở trên YouTube', onClick: () => window.open(link, '_blank', 'noopener') },
+  });
+  setTimeout(() => {
+    const s = useMusicStore.getState();
+    if (s.currentTrack?.id === bai.id && s.isPlaying && s.tracks.length > 1) s.next();
+  }, 5000);
+}
+
+const laCamUng = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
+/** Link cố định của bài; '' = chưa có đường phát (bài chưa có mã YouTube, tệp trong máy chưa nạp). */
+const linkCua = (t: Track) => (laBaiMay(t.id) ? '' : t.cachNghe === 'can-tim' && !t.audioUrl ? '' : getMediaUrl(t.localPath, t.audioUrl, t.id));
+const laTep = (t: Track | null): t is Track => !!t && !laBaiMay(t.id) && !coBanMay(t.id) && !!linkCua(t) && !isYouTubeUrl(linkCua(t)).isYT;
+
+/** Một "đĩa": thẻ <audio> và núm âm lượng riêng của nó trong Web Audio (nếu có). */
+interface Dia { el: HTMLAudioElement; gain: GainNode | null; baiId: string | null; muc: number; heSo: number }
+
 /**
- * MusicAudioController — the single audio engine for the entire app.
+ * MusicAudioController — bộ phát duy nhất của cả web, mount ở layout gốc nên đổi trang nhạc không tắt.
  *
- * Lives at the root layout level (via dynamic ssr:false import).
- * Keeps ONE audio element alive for local files.
- * Manages ONE YouTube IFrame player for YouTube tracks.
- *
- * AudioContext + AnalyserNode are shared globally for CyberAudioVisualizer.
+ * HAI ĐĨA cho nhạc dạng tệp: một đĩa đang phát, đĩa kia nạp sẵn bài kế từ 25 giây cuối ⇒ chuyển bài không khựng, và nối mờ
+ * dần được. Máy cảm ứng chỉ dùng MỘT đĩa: iPhone chỉ cho phát tiếp ở nền trên đúng thẻ đã được chạm.
+ * YouTube: một iframe cho cả phiên (phần trên tệp này), chỗ đứng do KhungYouTube.tsx dời.
  */
 export default function MusicAudioController() {
+  const diaRef = useRef<Dia[]>([]);
+  const chinhRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
-  const mediaSourceRef = useRef<MediaElementAudioSourceNode | null>(null);
-
-  // Mirror of `isPlaying` so the canplay retry handler can read the
-  // latest value without re-running the load-track effect.
-  const isPlayingRef = useRef<boolean>(false);
-
-  const {
-    currentTrack,
-    isPlaying,
-    currentTime,
-    isSeeking,
-    volume,
-    isMuted,
-    repeatMode,
-    setCurrentTime,
-    setDuration,
-    next,
-  } = useMusicStore();
-
-  const prevTrackIdRef = useRef<string | null>(null);
+  const isPlayingRef = useRef(false);
   const phucHoiRef = useRef<(() => Promise<void>) | null>(null);
+  const noiRef = useRef<number | null>(null);
   const ytPollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // ── Media Session: lock-screen / control-center transport ─────────────
-  // Without this, the lock screen shows a play button that does nothing —
-  // the <audio> element keeps playing in the background, but iOS/Android
-  // have no handlers to control it. Handlers read the store via getState()
-  // so they never go stale.
+  const { currentTrack, isPlaying, currentTime, isSeeking, volume, isMuted, setCurrentTime, setDuration } = useMusicStore();
+  const deuAm = useCaiDatNghe((s) => s.deuAm);
+  const playbackRate = useMusicStore((s) => s.playbackRate);
+  /** Tăng để chạy lại đoạn "Đổi bài" cho đúng bài đang chọn. */
+  const [lan, setLan] = useState(0);
+
+  /** Đặt âm lượng thật của một đĩa = âm lượng người dùng × đều âm × mức đang nối bài. */
+  const datAm = useCallback((d: Dia) => {
+    const s = useMusicStore.getState();
+    const he = useCaiDatNghe.getState().deuAm ? d.heSo : 1;
+    const v = Math.max(0, Math.min(1, s.volume));
+    // iOS không cho đổi `volume` (phím máy lo) nhưng cho đổi `muted`.
+    d.el.muted = s.isMuted;
+    if (d.gain) { d.el.volume = v; d.gain.gain.value = he * d.muc; }
+    else d.el.volume = Math.max(0, Math.min(1, v * Math.min(1, he) * d.muc));
+  }, []);
+
+  // ── Nút ở màn hình khoá / tai nghe ────────────────────────────────
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
     const ms = navigator.mediaSession;
-    const safeSet = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
-      try {
-        ms.setActionHandler(action, handler);
-      } catch {
-        /* action not supported on this platform — ignore */
-      }
-    };
-    safeSet('play', () => useMusicStore.getState().play());
-    safeSet('pause', () => useMusicStore.getState().pause());
-    safeSet('nexttrack', () => useMusicStore.getState().next());
-    safeSet('previoustrack', () => useMusicStore.getState().previous());
-    safeSet('seekto', (d) => {
-      const a = audioRef.current;
-      if (a && d.seekTime != null && Number.isFinite(d.seekTime)) {
-        a.currentTime = d.seekTime;
-        useMusicStore.getState().setCurrentTime(d.seekTime);
-      }
-    });
-    // Deliberately DO NOT register seekbackward/seekforward. On iOS, if
-    // those handlers exist the lock screen shows ±10s skip buttons; with
-    // them absent it shows prev/next TRACK buttons instead (which is what
-    // the user wants). Track skipping is handled by nexttrack/previoustrack
-    // above; the scrubber still works via seekto.
-    return () => {
-      (
-        ['play', 'pause', 'nexttrack', 'previoustrack', 'seekto', 'seekbackward', 'seekforward'] as MediaSessionAction[]
-      ).forEach((a) => safeSet(a, null));
-    };
+    const dat = (a: MediaSessionAction, h: MediaSessionActionHandler | null) => { try { ms.setActionHandler(a, h); } catch { /* máy không hỗ trợ */ } };
+    const st = () => useMusicStore.getState();
+    dat('play', () => st().play());
+    dat('pause', () => st().pause());
+    dat('nexttrack', () => st().next());
+    dat('previoustrack', () => st().previous());
+    dat('seekto', (d) => { if (d.seekTime != null && Number.isFinite(d.seekTime)) st().setCurrentTime(d.seekTime); });
+    // KHÔNG đăng ký seekbackward/seekforward: có chúng thì iOS thay nút bài trước/sau bằng nút ±10 giây.
+    return () => { (['play', 'pause', 'nexttrack', 'previoustrack', 'seekto'] as MediaSessionAction[]).forEach((a) => dat(a, null)); };
   }, []);
 
-  // Lock-screen metadata (title / artist / cover art) per track.
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
     try {
-      if (!currentTrack) {
-        navigator.mediaSession.metadata = null;
-        return;
-      }
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: currentTrack.title || 'CuongThai Music',
-        artist: currentTrack.artist || '',
-        artwork: currentTrack.coverImage
-          ? [{ src: currentTrack.coverImage, sizes: '512x512', type: 'image/jpeg' }]
-          : [],
-      });
-    } catch {
-      /* MediaMetadata unavailable — ignore */
-    }
+      navigator.mediaSession.metadata = currentTrack
+        ? new MediaMetadata({ title: currentTrack.title || 'CuongThai', artist: currentTrack.artist || '', artwork: currentTrack.coverImage ? [{ src: currentTrack.coverImage, sizes: '512x512', type: 'image/jpeg' }] : [] })
+        : null;
+    } catch { /* bỏ qua */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentTrack?.id]);
+  }, [currentTrack?.id, currentTrack?.title, currentTrack?.artist, currentTrack?.coverImage]);
 
-  // Reflect play/pause into the lock-screen UI.
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
-    try {
-      navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
-    } catch {
-      /* ignore */
-    }
+    try { navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused'; } catch { /* bỏ qua */ }
   }, [isPlaying]);
 
-  // Lazily creates AudioContext + AnalyserNode for local audio
+  /**
+   * Web Audio cho máy tính: cột sóng + nâng được bài nhỏ. KHÔNG dùng trên máy cảm ứng: trình duyệt điện thoại treo
+   * AudioContext khi khoá màn hình, bài vẫn chạy mà câm.
+   */
   const ensureAnalyser = useCallback(() => {
-    if (audioContextRef.current || !audioRef.current) return;
-    // Skip Web Audio on touch / mobile devices. createMediaElementSource
-    // captures the <audio> element's output INTO the AudioContext, and
-    // mobile browsers SUSPEND the AudioContext when the app is
-    // backgrounded / the screen locks — so the track keeps advancing but
-    // goes SILENT until you refocus (the exact "no sound in background,
-    // resumes when I reopen the app" bug). Playing the element natively
-    // (no capture) lets lock-screen / background audio work like Spotify.
-    // Trade-off: the frequency-reactive visualizer is desktop-only — on a
-    // phone the screen is off in the background anyway.
-    if (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches) {
-      return;
-    }
+    if (audioContextRef.current || !diaRef.current.length || laCamUng()) return;
     try {
       const ctx = new AudioContext();
       audioContextRef.current = ctx;
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
       analyser.smoothingTimeConstant = 0.8;
-      analyserRef.current = analyser;
-      const source = ctx.createMediaElementSource(audioRef.current);
-      mediaSourceRef.current = source;
-      source.connect(analyser);
+      for (const d of diaRef.current) {
+        const g = ctx.createGain();
+        ctx.createMediaElementSource(d.el).connect(g);
+        g.connect(analyser);
+        d.gain = g;
+        datAm(d);
+      }
       analyser.connect(ctx.destination);
       setAudioAnalyser(analyser);
-    } catch {
-      // Silently skip if AudioContext creation fails
-    }
-  }, []);
+    } catch { /* không có Web Audio ⇒ phát thường */ }
+  }, [datAm]);
 
   // Stop YouTube polling
   const stopYouTubePolling = useCallback(() => {
@@ -357,9 +348,18 @@ export default function MusicAudioController() {
   // Start YouTube time polling (syncs store state)
   const startYouTubePolling = useCallback((player: YouTubePlayerInstance) => {
     stopYouTubePolling();
+    let dungTu = 0;
     ytPollingRef.current = setInterval(() => {
       try {
         const state = player.getPlayerState?.() ?? -1;
+        // Đứng hình quá 8 giây (mạng yếu) ⇒ tự nạp lại đúng chỗ.
+        if (state === window.YT?.PlayerState?.BUFFERING && useMusicStore.getState().isPlaying) {
+          dungTu ||= Date.now();
+          if (Date.now() - dungTu > 8000 && ytYeuCau) {
+            dungTu = Date.now();
+            player.loadVideoById({ videoId: ytYeuCau.videoId, startSeconds: player.getCurrentTime?.() ?? 0 });
+          }
+        } else dungTu = 0;
         if (state === window.YT?.PlayerState?.PLAYING || state === window.YT?.PlayerState?.BUFFERING) {
           const t = player.getCurrentTime?.() ?? 0;
           setCurrentTime(t);
@@ -428,12 +428,10 @@ export default function MusicAudioController() {
             const { ENDED } = window.YT?.PlayerState ?? {};
             if (state === ENDED) {
               stopYouTubePolling();
-              setTimeout(() => useMusicStore.getState().next(), 0);
+              setTimeout(hetBaiYouTube, 0);
             }
           };
-          ytOnError = (err: unknown) => {
-            console.warn('[YouTube] Player error:', err);
-          };
+          ytOnError = loiYouTube;
 
           if (wantPlay) {
             player.loadVideoById({ videoId, startSeconds });
@@ -544,7 +542,7 @@ export default function MusicAudioController() {
           // onStateChange — handles track-end only here. We DON'T also
           // listen to onEnded because both fire for the same end event,
           // which caused next() to be called twice (skipping a track).
-          const { PLAYING, PAUSED, ENDED } = window.YT?.PlayerState ?? {};
+          const { ENDED } = window.YT?.PlayerState ?? {};
           if (state === ENDED) {
             stopYouTubePolling();
             // Defer so we don't fire `next` from inside the
@@ -554,7 +552,7 @@ export default function MusicAudioController() {
             //   - 'one' → reset currentTime to 0 (replay)
             //   - 'all' → wrap to index 0
             //   - 'none' → stop at end of playlist
-            setTimeout(() => next(), 0);
+            setTimeout(hetBaiYouTube, 0);
           }
         },
         () => {
@@ -563,650 +561,312 @@ export default function MusicAudioController() {
           // to be called twice per track end (race between setTimeout and
           // synchronous call), skipping every other track in repeat-all mode.
         },
-        (err) => {
-          // onError
-          console.warn('[YouTube] Player error:', err);
-        },
+        loiYouTube,
       );
       ytPlayerInstance = yt;
     },
     // NOTE: setCurrentTime intentionally excluded to prevent effect re-running
     // during playback. The YouTube polling effect syncs currentTime separately.
-    [next, repeatMode, setDuration, startYouTubePolling, stopYouTubePolling],
+    [setDuration, startYouTubePolling, stopYouTubePolling],
   );
 
-  // Seek local audio
-  const seekLocalAudio = useCallback((time: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (Math.abs(audio.currentTime - time) > 0.5) {
-      audio.currentTime = time;
-    }
-  }, []);
-
-  // Sync YouTube volume
+  // ── Âm lượng, tắt tiếng, đều âm ───────────────────────────────────
   useEffect(() => {
+    diaRef.current.forEach(datAm);
     ytMuted = isMuted; // onReady đọc cờ này
     if (!ytPlayerInstance || !ytSanSang) return;
-    if (isMuted) {
-      ytPlayerInstance.mute();
-      ytMuted = true;
-    } else {
-      ytPlayerInstance.unMute();
-      // YouTube IFrame API expects volume on a 0-100 integer scale.
-      // Store `volume` is on 0-1 (matches the local <audio> element
-      // volume property). Multiplying by 100 fixes the bug where
-      // dragging the slider to ~0.2 made the YouTube player silent
-      // (it was interpreting 0.2 as "0.2 out of 100" = effectively
-      // muted) — see line 415 for the equivalent local-audio mapping.
-      const ytVol = Math.round(Math.max(0, Math.min(1, volume)) * 100);
-      ytPlayerInstance.setVolume(ytVol);
-      ytVolume = ytVol;
-      ytMuted = false;
-    }
-  }, [volume, isMuted]);
+    if (isMuted) { ytPlayerInstance.mute(); return; }
+    ytPlayerInstance.unMute();
+    // Thang của YouTube là 0–100, của store là 0–1.
+    ytVolume = Math.round(Math.max(0, Math.min(1, volume)) * 100);
+    ytPlayerInstance.setVolume(ytVolume);
+  }, [volume, isMuted, deuAm, datAm]);
 
-  // Seek YouTube
+  // ── Tua ───────────────────────────────────────────────────────────
   useEffect(() => {
-    if (!ytPlayerInstance || !ytSanSang || !currentTrack) return;
-    // Skip if user is dragging the seek bar — the polling loop will update
-    // currentTime naturally once they release, so there's no need to
-    // constantly re-seek and fight the feedback loop.
-    if (isSeeking) return;
-    const { isYT } = isYouTubeUrl(currentTrack.audioUrl);
-    if (!isYT) return;
-    const diff = Math.abs((ytPlayerInstance.getCurrentTime?.() ?? 0) - currentTime);
-    if (diff > 1) {
-      ytPlayerInstance.seekTo(currentTime, true);
+    if (!currentTrack || isSeeking) return;
+    if (isYouTubeUrl(currentTrack.audioUrl).isYT) {
+      if (!ytPlayerInstance || !ytSanSang) return;
+      if (Math.abs((ytPlayerInstance.getCurrentTime?.() ?? 0) - currentTime) > 1) ytPlayerInstance.seekTo(currentTime, true);
+      return;
     }
-  }, [currentTime, currentTrack, isSeeking]);
-
-  // Seek local audio (when user drags seek bar or restoring position)
-  useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !currentTrack) return;
-    // Skip if user is dragging the seek bar
-    if (isSeeking) return;
-    const { isYT } = isYouTubeUrl(currentTrack.audioUrl);
-    if (isYT) return;
-    // Wait until metadata is loaded so we can seek reliably
-    if (!audio.duration || !Number.isFinite(audio.duration)) return;
-    if (Math.abs(audio.currentTime - currentTime) > 0.5) {
-      try {
-        audio.currentTime = currentTime;
-      } catch {
-        // ignore seek errors (e.g. audio not yet ready)
-      }
-    }
+    if (!audio || !audio.duration || !Number.isFinite(audio.duration) || diaRef.current[chinhRef.current]?.baiId !== currentTrack.id) return;
+    if (Math.abs(audio.currentTime - currentTime) > 0.5) { try { audio.currentTime = currentTime; } catch { /* chưa sẵn sàng */ } }
   }, [currentTime, currentTrack, isSeeking]);
 
-  // Create audio element once — SSR-safe
+  // ── Dựng hai đĩa, một lần ─────────────────────────────────────────
   useEffect(() => {
-    if (audioRef.current) return;
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || diaRef.current.length) return;
+    const go: Array<() => void> = [];
 
-    const audio = new Audio();
-    audio.crossOrigin = 'anonymous';
-    audio.preload = 'auto';
+    const taoDia = (): Dia => {
+      const audio = new Audio();
+      audio.crossOrigin = 'anonymous';
+      audio.preload = 'auto';
+      const d: Dia = { el: audio, gain: null, baiId: null, muc: 1, heSo: 1 };
+      const laChinh = () => audioRef.current === audio;
+      let daHet = false;
+      // Đang nạp lại link (vé hết hạn / rớt mạng): bỏ qua timeupdate giây 0 của lần nạp mới, không thì mất chỗ đang nghe.
+      let dangPhucHoi = false; let soLan = 0; let mocLan = 0;
 
-    // Single source of truth for end-of-track auto-advance. We attach this
-    // to `timeupdate` (which only fires while audio is actively playing) so
-    // there's no race between a 500ms setInterval and the `ended` event
-    // both firing `next()` — that race is the root cause of the "repeat-all
-    // skips the first song on wrap" bug.
-    //
-    // `triggered` guards against the same near-end condition being reported
-    // on multiple timeupdate ticks; it resets when the user seeks back.
-    let triggered = false;
-    // Đang nạp lại link (vé hết hạn / rớt mạng): bỏ qua timeupdate giây 0 của lần nạp mới, không thì mất chỗ đang nghe.
-    let dangPhucHoi = false;
-    let soLanPhucHoi = 0;
-    let mocPhucHoi = 0;
-    const handleTimeUpdate = () => {
-      if (dangPhucHoi) return;
-      giuVeTuoi();
-      const t = audio.currentTime;
-      const d = audio.duration;
-      setCurrentTime(t);
-      if (!d || !Number.isFinite(d) || d === 0) return;
-      if (t >= d - 0.3) {
-        if (!triggered) {
-          triggered = true;
-          next();
-        }
-      } else if (t < d - 2) {
-        triggered = false;
-      }
-    };
-    const handleLoadedMetadata = () => setDuration(audio.duration);
-    const handleEnded = () => {
-      // Some browsers don't fire timeupdate right at the end, so
-      // `ended` is a safety net. `triggered` may already be true from
-      // the timeupdate path, in which case next() was already called
-      // and we must NOT call it again — a double next() is exactly the
-      // "repeat-all skips a song on wrap" bug this guard prevents.
-      if (triggered) return;
-      triggered = true;
-      next();
-    };
-    const handleError = () => {
-      console.warn('[MusicAudioController] Audio error:', audio.src, audio.error?.message);
+      const xong = () => {
+        if (daHet) return;
+        daHet = true;
+        if (hetBai()) { daHet = false; audio.currentTime = 0; setDuration(audio.duration || 0); void audio.play().catch(() => { /* bị chặn */ }); }
+      };
+      const nhip = () => {
+        if (dangPhucHoi || !laChinh()) return;
+        giuVeTuoi();
+        const t = audio.currentTime; const dai = audio.duration;
+        setCurrentTime(t);
+        if (!dai || !Number.isFinite(dai)) return;
+        const con = dai - t;
+        if (con < 25 && !laCamUng()) napTruoc();
+        // Nối mờ dần: sang bài sớm hơn đúng số giây đã chọn, chỉ khi bài kế đã nạp xong và cả hai đều đủ dài.
+        const noi = useCaiDatNghe.getState().noiBai;
+        const du = diaRef.current[1 - chinhRef.current];
+        const sanSang = noi > 0 && dai > noi * 4 && du?.baiId && du.el.readyState >= 3 && useMusicStore.getState().repeatMode !== 'one' && useCaiDatNghe.getState().henTat !== 'het-bai';
+        if (con <= (sanSang ? noi : 0.25)) xong();
+        else if (con > (sanSang ? noi : 0) + 2) daHet = false;
+      };
+      const coSo = () => { if (laChinh()) setDuration(audio.duration); };
+      const het = () => { if (laChinh()) xong(); };
+      const loi = () => {
+        if (!laChinh()) { d.baiId = null; return; } // đĩa nạp trước hỏng ⇒ thôi, tới lượt thì nạp như thường
+        const s = useMusicStore.getState();
+        if (!s.currentTrack || !audio.getAttribute('src') || dangPhucHoi) return;
+        if (isYouTubeUrl(s.currentTrack.audioUrl).isYT) return; // thẻ <audio> chỉ vừa bị tháo nguồn
+        if (s.isPlaying) void phucHoi(); // đang dừng thì lần bấm phát kế tiếp mới nạp lại
+      };
 
-      const s = useMusicStore.getState();
-      if (!s.currentTrack || !audio.getAttribute('src') || dangPhucHoi) return;
-      // Bài đang phát là YouTube ⇒ thẻ <audio> chỉ vừa bị tháo nguồn, không có gì để phục hồi.
-      if (isYouTubeUrl(getMediaUrl(s.currentTrack.localPath, s.currentTrack.audioUrl, s.currentTrack.id)).isYT) return;
-      // Đang dừng mà link hết hạn: chưa làm gì, lần bấm phát kế tiếp gọi `phucHoiPhat`.
-      if (s.isPlaying) void phucHoi();
-    };
-
-    /**
-     * Nạp lại đúng bài, đúng giây đang nghe bằng vé MỚI. Chạy khi link hết hạn sau khi dừng lâu, máy chủ vừa khởi động lại,
-     * hoặc rớt mạng. Tối đa 4 lần trong 2 phút, giãn 0 · 1 · 3 · 6 giây.
-     */
-    const phucHoi = async () => {
-      if (dangPhucHoi) return;
-      const s = useMusicStore.getState();
-      const bai = s.currentTrack;
-      if (!bai) return;
-      if (Date.now() - mocPhucHoi > 120_000) { soLanPhucHoi = 0; mocPhucHoi = Date.now(); }
-      if (soLanPhucHoi >= 4) { s.pause(); toast.error(`Chưa phát được “${bai.title}”. Thử lại sau ít phút.`); return; }
-      const cho = [0, 1000, 3000, 6000][soLanPhucHoi++] ?? 6000;
-      dangPhucHoi = true;
-      const giay = audio.currentTime > 0.5 ? audio.currentTime : s.currentTime;
-      const link = boVe(audio.src);
-      try {
-        if (cho) await new Promise((r) => setTimeout(r, cho));
-        if (laLinkPhat(link) && !(await xinVe())) {
-          if (useMusicStore.getState().currentTrack?.id === bai.id) {
-            useMusicStore.getState().pause();
-            toast.error('Trang nhạc chưa mở cho tài khoản này, hoặc mất kết nối.');
+      /** Nạp lại đúng bài, đúng giây bằng vé MỚI. Tối đa 4 lần trong 2 phút, giãn 0 · 1 · 3 · 6 giây. */
+      const phucHoi = async () => {
+        const s = useMusicStore.getState(); const bai = s.currentTrack;
+        if (dangPhucHoi || !bai) return;
+        if (Date.now() - mocLan > 120_000) { soLan = 0; mocLan = Date.now(); }
+        if (soLan >= 4) { s.pause(); toast.error(`Chưa phát được “${bai.title}”. Thử lại sau ít phút.`); return; }
+        const cho = [0, 1000, 3000, 6000][soLan++] ?? 6000;
+        dangPhucHoi = true;
+        const giay = audio.currentTime > 0.5 ? audio.currentTime : s.currentTime;
+        const link = boVe(audio.src);
+        const conBai = () => laChinh() && useMusicStore.getState().currentTrack?.id === bai.id;
+        try {
+          if (cho) await new Promise((r) => setTimeout(r, cho));
+          if (laLinkPhat(link) && !(await xinVe())) {
+            if (conBai()) { useMusicStore.getState().pause(); toast.error('Trang nhạc chưa mở cho tài khoản này, hoặc mất kết nối.'); }
+            return;
           }
-          return;
-        }
-        if (useMusicStore.getState().currentTrack?.id !== bai.id) return;
-        await new Promise<void>((xong) => {
-          const het = () => { audio.removeEventListener('loadedmetadata', het); audio.removeEventListener('error', het); clearTimeout(hen); xong(); };
-          const hen = setTimeout(het, 15_000);
-          audio.addEventListener('loadedmetadata', het);
-          audio.addEventListener('error', het);
-          audio.src = linkCoVe(link);
-          audio.load();
-        });
-        if (audio.error) { setTimeout(() => { if (useMusicStore.getState().isPlaying) void phucHoi(); }, 0); return; }
-        if (giay > 0.5) audio.currentTime = giay;
-        if (useMusicStore.getState().isPlaying) audio.play().catch(() => { /* bị chặn tự phát ⇒ cú bấm kế tiếp */ });
-      } finally {
-        dangPhucHoi = false;
-      }
+          if (!conBai()) return;
+          await new Promise<void>((ok) => {
+            const thoi = () => { audio.removeEventListener('loadedmetadata', thoi); audio.removeEventListener('error', thoi); clearTimeout(hen); ok(); };
+            const hen = setTimeout(thoi, 15_000);
+            audio.addEventListener('loadedmetadata', thoi); audio.addEventListener('error', thoi);
+            audio.src = linkCoVe(link); audio.load();
+          });
+          if (audio.error) { setTimeout(() => { if (conBai() && useMusicStore.getState().isPlaying) void phucHoi(); }, 0); return; }
+          if (giay > 0.5) audio.currentTime = giay;
+          if (useMusicStore.getState().isPlaying) audio.play().catch(() => { /* bị chặn tự phát ⇒ cú bấm kế tiếp */ });
+        } finally { dangPhucHoi = false; }
+      };
+      (audio as HTMLAudioElement & { phucHoi?: () => Promise<void> }).phucHoi = phucHoi;
+
+      let mocKhoa = 0;
+      const viTriKhoa = (e: Event) => {
+        if (!laChinh() || !('mediaSession' in navigator) || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        if (e.type === 'timeupdate' && Date.now() - mocKhoa < 4000) return;
+        mocKhoa = Date.now();
+        try { navigator.mediaSession.setPositionState({ duration: audio.duration, position: Math.min(audio.currentTime, audio.duration), playbackRate: audio.playbackRate || 1 }); } catch { /* bỏ qua */ }
+      };
+      const nghe: Array<[string, (e: Event) => void]> = [['timeupdate', nhip], ['loadedmetadata', coSo], ['ended', het], ['error', loi], ...(['timeupdate', 'seeked', 'ratechange', 'loadedmetadata'] as const).map((k) => [k, viTriKhoa] as [string, (e: Event) => void])];
+      nghe.forEach(([k, f]) => audio.addEventListener(k, f));
+      go.push(() => { nghe.forEach(([k, f]) => audio.removeEventListener(k, f)); audio.pause(); audio.removeAttribute('src'); audio.load(); });
+      return d;
     };
-    phucHoiRef.current = phucHoi;
 
-    audio.addEventListener('timeupdate', handleTimeUpdate);
-    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
-    audio.addEventListener('ended', handleEnded);
-    audio.addEventListener('error', handleError);
-
-    // Media Session position (lock-screen scrubber). Throttled — the exact
-    // position only needs to be re-synced every few seconds and on seeks.
-    let lastPositionSync = 0;
-    const syncPositionState = () => {
-      if (!('mediaSession' in navigator)) return;
-      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
-      const now = Date.now();
-      if (now - lastPositionSync < 4000) return;
-      lastPositionSync = now;
-      try {
-        navigator.mediaSession.setPositionState({
-          duration: audio.duration,
-          position: Math.min(audio.currentTime, audio.duration),
-          playbackRate: audio.playbackRate || 1,
-        });
-      } catch {
-        /* ignore */
-      }
+    /** Nạp bài kế vào đĩa đang rảnh (chỉ bài dạng tệp). Gọi mỗi nhịp, tự bỏ qua nếu đã nạp đúng bài. */
+    const napTruoc = () => {
+      const du = diaRef.current[1 - chinhRef.current];
+      if (!du || noiRef.current !== null || !veConHan()) return;
+      const ke = useMusicStore.getState().xemBaiKe();
+      if (!laTep(ke) || ke.id === useMusicStore.getState().currentTrack?.id || du.baiId === ke.id) return;
+      du.baiId = ke.id; du.heSo = heSoDeuAm(ke); du.muc = 1;
+      du.el.src = linkCoVe(linkCua(ke)); du.el.load();
+      datAm(du);
     };
-    const syncPositionNow = () => {
-      lastPositionSync = 0;
-      syncPositionState();
-    };
-    audio.addEventListener('timeupdate', syncPositionState);
-    audio.addEventListener('seeked', syncPositionNow);
-    audio.addEventListener('ratechange', syncPositionNow);
-    audio.addEventListener('loadedmetadata', syncPositionNow);
 
-    audioRef.current = audio;
+    diaRef.current = laCamUng() ? [taoDia()] : [taoDia(), taoDia()];
+    audioRef.current = diaRef.current[0]!.el;
+    phucHoiRef.current = async () => { await (audioRef.current as (HTMLAudioElement & { phucHoi?: () => Promise<void> }) | null)?.phucHoi?.(); };
 
-    const handleInteraction = () => {
-      if (audioContextRef.current?.state === 'suspended') {
-        audioContextRef.current.resume();
-      }
-    };
-    document.addEventListener('click', handleInteraction, { once: true });
-    document.addEventListener('keydown', handleInteraction, { once: true });
-
+    const danhThuc = () => { if (audioContextRef.current?.state === 'suspended') void audioContextRef.current.resume(); };
+    document.addEventListener('click', danhThuc);
+    document.addEventListener('keydown', danhThuc);
     return () => {
-      audio.removeEventListener('timeupdate', handleTimeUpdate);
-      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      audio.removeEventListener('ended', handleEnded);
-      audio.removeEventListener('error', handleError);
-      audio.removeEventListener('timeupdate', syncPositionState);
-      audio.removeEventListener('seeked', syncPositionNow);
-      audio.removeEventListener('ratechange', syncPositionNow);
-      audio.removeEventListener('loadedmetadata', syncPositionNow);
-      audio.pause();
-      audio.src = '';
-      audioRef.current = null;
-      document.removeEventListener('click', handleInteraction);
-      document.removeEventListener('keydown', handleInteraction);
+      go.forEach((f) => f());
+      diaRef.current = []; audioRef.current = null;
+      if (noiRef.current !== null) cancelAnimationFrame(noiRef.current);
+      document.removeEventListener('click', danhThuc);
+      document.removeEventListener('keydown', danhThuc);
     };
-  }, [setCurrentTime, setDuration, next]);
+  }, [setCurrentTime, setDuration, datAm]);
 
-  // ── Local audio volume sync — separate effect so volume changes don't
-  //    trigger track reloads ─────────────────────────────────────────────
+  // ── Tốc độ phát ───────────────────────────────────────────────────
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    // iOS makes HTMLMediaElement.volume READ-ONLY (system/hardware controls
-    // it), so setting `.volume` there — including `.volume = 0` for mute —
-    // is silently ignored. `.muted` IS settable on iOS, so drive mute
-    // through `.muted` (works everywhere) and still set `.volume` for the
-    // level (works on Android/desktop; no-op on iOS where the on-screen
-    // slider is hidden and the hardware buttons take over).
-    audio.muted = isMuted;
-    audio.volume = Math.max(0, Math.min(1, volume));
-  }, [volume, isMuted]);
-
-  // ── Phase 1: playback rate (speed) sync ─────────────────────────────
-  // Separate effect so changing the speed must NOT trigger a track
-  // reload (the existing load-track effect's dep array is carefully
-  // tuned — adding `playbackRate` there would break "pause then play
-  // rewinds YouTube to 0"). Subscribed via Zustand selector so the
-  // effect re-runs only when the rate actually changes. Also depends
-  // on `currentTrack?.id` so the rate is re-applied after a track
-  // switch (in case the new player started at default 1.0).
-  const playbackRate = useMusicStore((s) => s.playbackRate);
-  useEffect(() => {
-    const safeRate = Number.isFinite(playbackRate)
-      ? Math.max(0.5, Math.min(2, playbackRate))
-      : 1.0;
-
-    // Local <audio>: property is `playbackRate`, valid range 0.0625–16.
-    const audio = audioRef.current;
-    if (audio) {
-      try {
-        audio.playbackRate = safeRate;
-      } catch {
-        // Some browsers throw if the audio isn't ready yet — safe to ignore.
-      }
-    }
-
-    // YouTube IFrame: setPlaybackRate(suggestedRate) is a stable method.
-    if (ytPlayerInstance?.setPlaybackRate) {
-      try {
-        ytPlayerInstance.setPlaybackRate(safeRate);
-      } catch {
-        // Player may be mid-init — the onReady handler picks up the
-        // current store rate on next mount.
-      }
-    }
+    const v = Number.isFinite(playbackRate) ? Math.max(0.5, Math.min(2, playbackRate)) : 1;
+    for (const d of diaRef.current) { d.el.defaultPlaybackRate = v; d.el.playbackRate = v; }
+    try { ytPlayerInstance?.setPlaybackRate?.(v); } catch { /* onReady đặt lại */ }
   }, [playbackRate, currentTrack?.id]);
 
-  // Keep the isPlayingRef in sync so callbacks attached inside the
-  // load-track effect (e.g. the canplay retry handler) can read the
-  // current value without re-running the effect.
+  useEffect(() => { isPlayingRef.current = isPlaying; }, [isPlaying]);
+
+  // ── Đổi bài ───────────────────────────────────────────────────────
+  // KHÔNG phụ thuộc `isPlaying`: bấm dừng/phát mà chạy lại đoạn này là bài nhảy về đầu.
   useEffect(() => {
-    isPlayingRef.current = isPlaying;
-  }, [isPlaying]);
+    const bai = currentTrack;
+    if (!bai) return;
+    let bo = false;
+    const st = () => useMusicStore.getState();
 
-  // ── Load new track ───────────────────────────────────────────────
-  // CRITICAL: this effect must NOT depend on `isPlaying` — that was
-  // the root cause of "pause then play rewinds to 0". Previously, a
-  // togglePlay() would flip isPlaying → effect re-ran → for YouTube
-  // tracks it destroyed the player and recreated it from `currentTime`,
-  // racing with the polling updater (which writes to currentTime every
-  // 250ms). The recreated player sometimes started from 0 because the
-  // startSeconds captured at the moment the effect ran was stale (the
-  // store was updated just before the effect captured the new closure
-  // but the polling callback also wrote to it).
-  //
-  // The fix: this effect only runs when the trackId or audioUrl
-  // changes. Play/pause is handled by a SEPARATE effect below that
-  // calls playVideo()/pauseVideo() on the existing player without
-  // recreating it.
-  useEffect(() => {
-    const audio = audioRef.current;
-    // Resolve the playable URL. R2 CDN URLs fail CORS when the audio
-    // element is created with `crossOrigin = 'anonymous'` (which we
-    // need for the Web Audio AnalyserNode visualizer), so we route
-    // R2 / uploaded tracks through the backend stream endpoint
-    // which carries CORS headers via the global middleware.
-    const rawUrl = currentTrack
-      ? getMediaUrl(currentTrack.localPath, currentTrack.audioUrl, currentTrack.id)
-      : undefined;
-    const trackId = currentTrack?.id ?? null;
-    const { isYT, videoId } = isYouTubeUrl(rawUrl);
-
-    if (!rawUrl) return;
-
-    if (isYT) {
-      if (audio) {
-        audio.pause();
-        audio.removeAttribute('src');
-        audio.load();
-      }
-      // Chưa bấm phát (bài khôi phục từ lần trước) ⇒ chưa đụng tới YouTube;
-      // hiệu ứng play/pause bên dưới tạo player ở lần bấm phát đầu tiên.
-      if (!ytPlayerInstance && !useMusicStore.getState().isPlaying) return;
-      // Always pass shouldPlay=false at load time. The play/pause
-      // effect below will start playback once the player is ready.
-      // The store's currentTime at this point is whatever was last
-      // persisted — that's the resume position.
-      handleYouTubeTrack(videoId, false, currentTime);
-      return;
-    }
-
-    // Local track: stop YouTube (don't destroy — we may come back)
-    ytYeuCau = null;
-    if (ytPlayerInstance) {
-      try { ytPlayerInstance.pauseVideo(); } catch { /* ignore */ }
-    }
-
-    if (!audio) return;
-
-    const trackChanged = prevTrackIdRef.current !== trackId;
-    if (trackChanged) prevTrackIdRef.current = trackId;
-
-    if (boVe(audio.src) === rawUrl && !trackChanged) {
-      // Same track already loaded — no reload needed. The play/pause
-      // effect below will start/stop playback as needed.
-      return;
-    }
-
-    let daDoi = false;
-    const nap = () => { audio.src = linkCoVe(rawUrl); audio.load(); };
-    // Thường đã có vé sẵn ⇒ gắn link ngay trong cử chỉ bấm. Chưa có (lần đầu, tab ngủ lâu) ⇒ xin rồi nạp.
-    if (laLinkPhat(rawUrl) && !veConHan()) {
-      audio.removeAttribute('src');
-      void xinVe().then(() => { if (!daDoi) nap(); });
-    } else nap();
-
-    // After metadata loads, restore the persisted playback position for
-    // freshly-loaded tracks (e.g. after a page reload). Only seek if the
-    // stored currentTime is a meaningful value > 0 to avoid clobbering
-    // intentional "play from start" requests (currentTime: 0).
-    const restoreToTime = currentTime;
-
-    // Wait until the new audio is actually playable before calling
-    // play(). Calling play() on a freshly-loaded <audio> that hasn't
-    // reached readyState >= 2 (HAVE_CURRENT_DATA) is a race that the
-    // spec allows to reject with NotSupportedError; in some browsers
-    // the rejection is silent and the track "looks" stuck (isPlaying
-    // true in store, UI spinning, but nothing audible). This is the
-    // exact symptom of the repeat-all loop on the last track.
-    const tryPlay = () => {
-      if (!isPlayingRef.current) return;
-      // AudioContext can be suspended after a long-paused tab or right
-      // after a track swap; resume it before play() or the browser
-      // silently swallows the request.
-      if (audioContextRef.current?.state === 'suspended') {
-        audioContextRef.current.resume().catch(() => {});
-      }
-      ensureAnalyser();
-      audio
-        .play()
-        .then(() => {
-          // (debug log removed 2026-06-17)
-        })
-        .catch((err) => {
-          console.warn(
-            '[MusicAudioController] play() rejected, retrying on canplay:',
-            err?.message,
-            'trackId=',
-            trackId,
-            'readyState=',
-            audio.readyState,
-          );
-          // Retry once on canplay in case the first attempt was too
-          // early (e.g. autoplay policy, network blip).
-          audio.addEventListener(
-            'canplay',
-            () => {
-              audio.play().catch((e2) => {
-                console.error(
-                  '[MusicAudioController] play() failed twice:',
-                  e2?.message,
-                  'trackId=',
-                  trackId,
-                );
-              });
-            },
-            { once: true },
-          );
-        });
+    const dungNoi = () => {
+      if (noiRef.current !== null) { cancelAnimationFrame(noiRef.current); noiRef.current = null; }
+      diaRef.current.forEach((d, i) => { if (i !== chinhRef.current) { d.el.pause(); d.muc = 1; } });
     };
+    const imTep = () => { dungNoi(); const d = diaRef.current[chinhRef.current]; if (d) { d.el.pause(); d.el.removeAttribute('src'); d.el.load(); d.baiId = null; } };
+    const imYouTube = () => { ytYeuCau = null; try { ytPlayerInstance?.pauseVideo(); } catch { /* bỏ qua */ } };
 
-    const onLoadedMetadataForRestore = () => {
-      try {
-        if (restoreToTime > 0 && Math.abs(audio.currentTime - restoreToTime) > 0.5) {
-          audio.currentTime = restoreToTime;
-        }
-      } catch {
-        // ignore
-      }
-      // Only fire play() after metadata is available so the element
-      // is in a state where playback is actually possible.
-      tryPlay();
-      audio.removeEventListener('loadedmetadata', onLoadedMetadataForRestore);
-    };
+    const phatTep = (link: string) => {
+      imYouTube();
+      if (!diaRef.current.length) return;
+      const cu = diaRef.current[chinhRef.current]!; const du = diaRef.current[1 - chinhRef.current];
 
-    if (restoreToTime > 0) {
-      // Need to seek before we know the element can play at that offset.
-      // Attach the same restore handler to loadedmetadata (no auto-play;
-      // the play/pause effect will fire after this).
-      audio.addEventListener('loadedmetadata', onLoadedMetadataForRestore);
-    } else {
-      audio.addEventListener('loadedmetadata', onLoadedMetadataForRestore, { once: true });
-    }
-    return () => { daDoi = true; audio.removeEventListener('loadedmetadata', onLoadedMetadataForRestore); };
-  }, [
-    currentTrack?.id,
-    currentTrack?.audioUrl,
-    // NOTE: isPlaying intentionally excluded — toggling play/pause must
-    // NOT reload the track. See the new `play-pause toggle` effect below.
-    // handleYouTubeTrack intentionally excluded — YouTube player is created
-    // via handleYouTubeTrack which always runs on track change.
-    // handleYouTubeTrack is stable (no setState in deps) so this is safe.
-    // ensureAnalyser is in deps for first-play setup.
-    ensureAnalyser,
-    handleYouTubeTrack,
-  ]);
-
-  // ── Play / pause toggle effect ────────────────────────────────────
-  // Runs whenever `isPlaying` flips. Does NOT reload the audio source
-  // or recreate the YouTube player — it just calls play() / pause() on
-  // the existing element / player. This is the fix for the bug where
-  // pause-then-play rewound YouTube tracks to 0 (the previous code
-  // destroyed and recreated the player on every isPlaying change,
-  // racing the polling updater and sometimes restarting from 0).
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!currentTrack) return;
-    const { isYT } = isYouTubeUrl(currentTrack.audioUrl);
-
-    if (isYT) {
-      const player = ytPlayerInstance;
-      if (!player) {
-        const { isYT: phatYT, videoId } = isYouTubeUrl(
-          getMediaUrl(currentTrack.localPath, currentTrack.audioUrl, currentTrack.id),
-        );
-        if (isPlaying && phatYT) handleYouTubeTrack(videoId, false, useMusicStore.getState().currentTime);
+      // Bài kế đã nằm sẵn ở đĩa kia ⇒ đổi đĩa, không chờ mạng.
+      if (du && du.baiId === bai.id && du.el.readyState >= 2 && !du.el.error) {
+        if (noiRef.current !== null) cancelAnimationFrame(noiRef.current);
+        noiRef.current = null;
+        chinhRef.current = 1 - chinhRef.current;
+        audioRef.current = du.el;
+        const giay = st().currentTime; du.el.currentTime = giay;
+        setDuration(du.el.duration || 0);
+        const noi = useCaiDatNghe.getState().noiBai; const conCu = (cu.el.duration || 0) - cu.el.currentTime;
+        const mo = noi > 0 && !cu.el.paused && conCu > 0.5 && conCu <= noi + 0.6 && st().isPlaying;
+        du.muc = mo ? 0 : 1; datAm(du);
+        if (st().isPlaying) { ensureAnalyser(); void du.el.play().catch(() => { /* cú bấm kế tiếp */ }); }
+        const tat = () => { cu.el.pause(); cu.el.removeAttribute('src'); cu.el.load(); cu.baiId = null; cu.muc = 1; datAm(cu); noiRef.current = null; };
+        if (!mo) { tat(); return; }
+        const dau = performance.now(); const lau = Math.min(noi, conCu) * 1000;
+        const buoc = () => {
+          const p = (performance.now() - dau) / lau; const m = mucNoiBai(p);
+          cu.muc = m.cu; du.muc = m.moi; datAm(cu); datAm(du);
+          if (p >= 1) tat(); else noiRef.current = requestAnimationFrame(buoc);
+        };
+        noiRef.current = requestAnimationFrame(buoc);
+        // Tab ẩn thì requestAnimationFrame đứng ⇒ chốt bằng hẹn giờ.
+        setTimeout(() => { if (cu.muc !== 1 || cu.baiId) { if (noiRef.current !== null) cancelAnimationFrame(noiRef.current); du.muc = 1; datAm(du); if (audioRef.current === du.el) tat(); } }, lau + 400);
         return;
       }
-      if (!ytSanSang) return; // onReady tự phát nếu lúc đó store vẫn đang "phát"
-      try {
-        if (isPlaying) {
-          player.playVideo();
-        } else {
-          player.pauseVideo();
-        }
-      } catch {
-        // Player may not be fully ready yet — that's fine, the
-        // initial-load path will pick up the correct state via
-        // its own play/pause decision.
-      }
-      return;
+
+      dungNoi();
+      const audio = cu.el;
+      cu.heSo = heSoDeuAm(bai); cu.muc = 1; datAm(cu);
+      if (cu.baiId === bai.id && boVe(audio.src) === link) return;
+      cu.baiId = bai.id;
+      const toi = st().currentTime;
+      const phat = () => {
+        audio.removeEventListener('loadedmetadata', phat);
+        if (cu.baiId !== bai.id || audioRef.current !== audio) return; // đã sang bài khác
+        if (toi > 0 && Math.abs(audio.currentTime - toi) > 0.5) { try { audio.currentTime = toi; } catch { /* bỏ qua */ } }
+        if (!isPlayingRef.current) return;
+        if (audioContextRef.current?.state === 'suspended') void audioContextRef.current.resume();
+        ensureAnalyser();
+        audio.play().catch(() => { audio.addEventListener('canplay', () => { if (isPlayingRef.current) void audio.play().catch(() => { /* cú bấm kế tiếp */ }); }, { once: true }); });
+      };
+      audio.addEventListener('loadedmetadata', phat);
+      const nap = () => { audio.src = linkCoVe(link); audio.load(); };
+      // Thường đã có vé sẵn ⇒ gắn link ngay trong cử chỉ bấm. Chưa có (lần đầu, tab ngủ lâu) ⇒ xin rồi nạp.
+      if (laLinkPhat(link) && !veConHan()) { audio.removeAttribute('src'); void xinVe().then(() => { if (cu.baiId === bai.id) nap(); }); } else nap();
+    };
+
+    const phatYT = (videoId: string) => {
+      imTep();
+      // Chưa bấm phát (bài khôi phục từ lần trước) ⇒ chưa đụng tới YouTube; lần bấm phát đầu tạo player.
+      if (!ytPlayerInstance && !st().isPlaying) return;
+      handleYouTubeTrack(videoId, false, st().currentTime);
+    };
+
+    const boQua = (chu: string) => { imTep(); imYouTube(); toast.error(chu); if (st().isPlaying && st().tracks.length > 1) st().next(); else st().pause(); };
+
+    // Có bản trong máy này (tệp của người dùng, hoặc bản đã tải về) ⇒ phát bản đó, không cần mạng.
+    if (laBaiMay(bai.id) || coBanMay(bai.id)) {
+      void linkTepMay(bai.id).then((u) => {
+        if (bo) return;
+        if (u) { phatTep(u); return; }
+        if (laBaiMay(bai.id)) boQua(`Không thấy tệp “${bai.title}” trong trình duyệt này.`);
+        else { const l = linkCua(bai); const y = isYouTubeUrl(l); if (y.isYT) phatYT(y.videoId); else if (l) phatTep(l); }
+      });
+      return () => { bo = true; };
     }
 
-    if (!audio) return;
-    if (isPlaying) {
-      ensureAnalyser();
-      if (audioContextRef.current?.state === 'suspended') {
-        audioContextRef.current.resume().catch(() => {});
-      }
-      if (audio.error) { void phucHoiRef.current?.(); return; }
-      if (!audio.getAttribute('src')) return; // đang xin vé — nạp xong thì loadedmetadata tự phát
-      audio.play().catch((err) => {
-        console.warn('[MusicAudioController] play() rejected (toggle):', err?.message);
-        // Retry on canplay in case the audio isn't ready yet
-        // (e.g. user toggled play extremely fast after a track change).
-        audio.addEventListener(
-          'canplay',
-          () => {
-            audio.play().catch((e2) => {
-              console.error('[MusicAudioController] play() failed twice (toggle):', e2?.message);
-            });
-          },
-          { once: true },
-        );
-      });
-    } else {
-      audio.pause();
+    const link = linkCua(bai);
+    if (!link) {
+      // Bài của người khác chưa nối YouTube: xin bản tìm được, chỉ gắn tạm trong lần mở này.
+      if (!st().isPlaying) return () => { bo = true; };
+      void import('@/lib/api').then(({ musicApi }) => musicApi.banYouTube(bai.id)).then((g) => {
+        if (bo) return;
+        if (!g) { boQua(`Chưa tìm được “${bai.title}” trên YouTube.`); return; }
+        const audioUrl = `https://www.youtube.com/watch?v=${g.videoId}`;
+        toast(`Đang phát bản tìm được trên YouTube: ${g.tieuDe}`);
+        const va = (t: Track) => (t.id === bai.id ? { ...t, audioUrl } : t);
+        useMusicStore.setState((s) => ({ tracks: s.tracks.map(va), currentTrack: s.currentTrack ? va(s.currentTrack) : null }));
+      }).catch(() => { if (!bo) boQua(`Chưa mở được “${bai.title}” trên YouTube.`); });
+      return () => { bo = true; };
     }
+    const { isYT, videoId } = isYouTubeUrl(link);
+    if (isYT) phatYT(videoId); else phatTep(link);
+    return () => { bo = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentTrack?.id, currentTrack?.audioUrl, lan, ensureAnalyser, handleYouTubeTrack, datAm, setDuration]);
+
+  // ── Phát / dừng ───────────────────────────────────────────────────
+  useEffect(() => {
+    if (!currentTrack) return;
+    const { isYT, videoId } = isYouTubeUrl(currentTrack.audioUrl);
+    if (isYT && !coBanMay(currentTrack.id)) {
+      const player = ytPlayerInstance;
+      if (!player) { if (isPlaying) handleYouTubeTrack(videoId, false, useMusicStore.getState().currentTime); return; }
+      if (!ytSanSang) return; // onReady tự phát nếu lúc đó store vẫn đang "phát"
+      try { if (isPlaying) player.playVideo(); else player.pauseVideo(); } catch { /* chưa sẵn sàng */ }
+      return;
+    }
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!isPlaying) { diaRef.current.forEach((d) => d.el.pause()); return; }
+    ensureAnalyser();
+    if (audioContextRef.current?.state === 'suspended') void audioContextRef.current.resume();
+    if (audio.error) { void phucHoiRef.current?.(); return; }
+    if (!audio.getAttribute('src')) {
+      // Bài chưa nối YouTube được khôi phục ở trạng thái dừng ⇒ giờ mới bấm phát: chạy lại phần "Đổi bài".
+      if (!linkCua(currentTrack) && !laBaiMay(currentTrack.id)) setLan((n) => n + 1);
+      return; // đang xin vé — nạp xong thì tự phát
+    }
+    audio.play().catch(() => { audio.addEventListener('canplay', () => { if (isPlayingRef.current) void audio.play().catch(() => { /* cú bấm kế tiếp */ }); }, { once: true }); });
   }, [isPlaying, currentTrack?.id, currentTrack?.audioUrl, ensureAnalyser, handleYouTubeTrack]);
 
-  // End-of-track auto-advance is handled in the audio-init effect above:
-  //   - `timeupdate` fires `next()` once when currentTime >= duration - 0.3
-  //   - `ended` is a safety net for browsers that don't fire timeupdate at
-  //     the very end
-  // We deliberately don't use a setInterval poll here — that raced with
-  // the `ended` event and caused the repeat-all to skip the wrapped-around
-  // track.
+  // ── Quay lại tab: trình duyệt có thể đã tự dừng trong lúc ẩn ──────
   useEffect(() => {
-    // Intentionally empty. End-of-track detection lives in the
-    // timeupdate/ended listeners attached in the audio-init effect.
-  }, [currentTrack?.id]);
-
-  // ── Persist playback position (Bug 3 fix) ────────────────────────
-  // The store's `setCurrentTime` only triggers a debounced save (1s)
-  // when called explicitly (e.g. user seeks). During normal playback
-  // `currentTime` is updated every ~250ms by the audio element's
-  // `timeupdate` handler (local audio) or by the YouTube polling loop,
-  // but neither path calls setCurrentTime with a "user-initiated" flag,
-  // so the debounced save never runs while you're just listening.
-  // The result: a page reload mid-track always restores to whatever
-  // was the last seek position, not the actual playback position.
-  //
-  // Fix: every 5s during active playback, force-flush a save that
-  // includes the latest currentTime. Also flush on visibilitychange
-  // (tab hidden / app backgrounded) so a quick tab-switch + reload
-  // captures the true position. We use the store's `flushSave` helper
-  // (which writes the same `cuong-music-v2` key the store already
-  // reads on init), so reloads restore the position automatically.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (!currentTrack) return;
-
-    const flush = () => {
-      const s = useMusicStore.getState();
-      // Skip the flush if the user is at the very start of a track —
-      // saves with currentTime=0 are fine, but we can save the
-      // localStorage write churn.
-      if (s.currentTime <= 0.5) return;
-      try {
-        const raw = localStorage.getItem('cuong-music-v2');
-        const parsed = raw ? JSON.parse(raw) : {};
-        const merged = {
-          currentTrackId: s.currentTrack?.id ?? null,
-          currentTime: s.currentTime,
-          volume: s.volume,
-          isMuted: s.isMuted,
-          isShuffled: s.isShuffled,
-          repeatMode: s.repeatMode,
-          lastPlaylistId: s.lastPlaylistId,
-          ...parsed,
-        };
-        // Always overwrite currentTime/currentTrackId with the live store
-        merged.currentTime = s.currentTime;
-        merged.currentTrackId = s.currentTrack?.id ?? null;
-        localStorage.setItem('cuong-music-v2', JSON.stringify(merged));
-      } catch {
-        /* ignore quota / private mode */
-      }
-    };
-
-    const interval = setInterval(flush, 5000);
-    const onVisibility = () => {
-      if (document.visibilityState === 'hidden') {
-        flush();
-        return;
-      }
-      // Tab became visible again. If the user expected music to be
-      // playing (store.isPlaying === true) but the underlying <audio>
-      // element was paused — typical after a long hidden-tab period
-      // where the browser suspended playback, or after the user
-      // navigated away and back while autoplay was blocked — restart
-      // it. Without this, the user's reported symptom is 'the music
-      // stops at the end of the previous track and won't resume until
-      // I click play'. The store flag is the source of truth; the
-      // <audio>.paused check makes this a no-op when playback is
-      // already healthy.
-      const audio = audioRef.current;
+    const hien = () => {
+      if (document.visibilityState !== 'visible') return;
+      giuVeTuoi();
       const s = useMusicStore.getState();
       if (!s.isPlaying || !s.currentTrack) return;
-
-      // Is the current track a YouTube track or a local/R2 <audio> one?
-      const rawUrl = getMediaUrl(s.currentTrack.localPath, s.currentTrack.audioUrl, s.currentTrack.id);
-      const { isYT } = isYouTubeUrl(rawUrl);
-
-      if (isYT) {
-        // YouTube tracks: mobile browsers suspend the hidden iframe when
-        // the tab is backgrounded / screen locks. On refocus, nudge it
-        // back to playing so the user doesn't have to hit play again.
-        // (True lock-screen background playback is not possible for a
-        // YouTube iframe — that requires a real <audio> element, i.e. an
-        // R2-uploaded track.)
-        try { ytPlayerInstance?.playVideo(); } catch { /* ignore */ }
-        return;
-      }
-
-      if (audio && audio.paused) {
-        // The current src should match s.currentTrack.id, but if a
-        // track swap raced with the visibility flip, we let the
-        // load-track effect do its thing instead of fighting it.
-        const expectedId = String(s.currentTrack.id);
-        if (audio.src && expectedId) {
-          audio.play().catch(() => {
-            // Silently swallow — the play() can still be blocked on
-            // some mobile browsers right after the tab wakes up.
-            // The next user click on the play button will retry.
-          });
-        }
-      }
+      if (isYouTubeUrl(s.currentTrack.audioUrl).isYT) { try { ytPlayerInstance?.playVideo(); } catch { /* bỏ qua */ } return; }
+      const a = audioRef.current;
+      if (a?.paused && a.getAttribute('src') && !a.error) void a.play().catch(() => { /* cú bấm kế tiếp */ });
+      else if (a?.error) void phucHoiRef.current?.();
     };
-    document.addEventListener('visibilitychange', onVisibility);
-    // Also flush on pagehide (closing tab / navigating away) so the
-    // next session resumes at the right position even if visibilitychange
-    // didn't fire.
-    const onPageHide = () => flush();
-    window.addEventListener('pagehide', onPageHide);
-
-    return () => {
-      clearInterval(interval);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pagehide', onPageHide);
-    };
-  }, [currentTrack?.id, isPlaying]);
+    document.addEventListener('visibilitychange', hien);
+    return () => document.removeEventListener('visibilitychange', hien);
+  }, []);
 
   return null;
 }

@@ -24,6 +24,8 @@ import { HopXoaBai, TienTrinhNhac } from '@/components/music/NhacAdminUi';
 import { Modal } from '@/components/ui/Modal';
 import { useMusicStore } from '@/store/musicStore';
 import { useTracks } from '@/hooks/useMusicQueries';
+import SuaBaiModal from '@/components/music/SuaBaiModal';
+import TamTrang from '@/components/music/TamTrang';
 import { useLaAdminNhac } from '@/hooks/useNhacAdmin';
 
 const C = {
@@ -242,6 +244,9 @@ export default function CyberMusicPage() {
                 <Link href="/music/remix" className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors nhac-hover-c1" style={{ color: 'var(--nhac-chu-2)' }}>
                   Remix
                 </Link>
+                <Link href="/music/khong-gian" className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors nhac-hover-c1" style={{ color: 'var(--nhac-chu-2)' }}>
+                  Không gian
+                </Link>
               </nav>
 
               {/* Nút (bên phải trên điện thoại, cuối hàng trên máy tính) */}
@@ -349,12 +354,13 @@ export default function CyberMusicPage() {
                     <div className="mb-6 rounded-2xl px-5 py-6 text-center" style={{ background: 'var(--nhac-kinh)', border: '1px dashed rgba(139,92,246,0.35)' }}>
                       <p className="text-sm font-semibold" style={{ color: C.text }}>Thư viện chưa có bài nào</p>
                       <p className="mt-1 text-xs" style={{ color: C.textMuted }}>
-                        Dán link YouTube vào ô tìm phía trên để nghe ngay{laAdmin ? ' — rồi bấm “Lưu về R2” để đưa vào thư viện.' : '.'}
+                        Chọn một tâm trạng bên dưới, hoặc gõ tên bài vào ô tìm phía trên.
                       </p>
                     </div>
                   )}
 
-                  <div className="mb-8">
+                  <TamTrang />
+                  <div className="mb-6">
                     <PlaylistSection onPlaylistClick={(pl) => setActivePlaylistId(pl.id)} />
                   </div>
 
@@ -391,6 +397,7 @@ export default function CyberMusicPage() {
       <ClientOnly>
         <PlaylistDrawer />
         <HopXoaBai />
+        <SuaBaiModal />
       </ClientOnly>
 
       <Modal open={hienPhimTat} onClose={() => setHienPhimTat(false)} size="sm" title="Phím tắt trang nhạc">

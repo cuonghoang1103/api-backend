@@ -903,6 +903,21 @@ export interface Track {
   category?: string;
   /** Link YouTube gốc của bài đã rút về R2 — để nhận ra link dán vào ô tìm đã có trong thư viện. */
   publicId?: string;
+  /** Người ĐANG XEM nghe bài này bằng gì — máy chủ quyết: tệp · trình phát YouTube · chưa có mã, phải tìm. */
+  cachNghe?: 'tep' | 'youtube' | 'can-tim';
+  /** Độ to và đỉnh đã đo, để đều âm lượng giữa các bài. */
+  lufs?: number;
+  dinhDb?: number;
+  /** Nhạc giấy phép mở: hiện dòng ghi công ở trình phát. */
+  giayPhep?: string;
+  linkGiayPhep?: string;
+  linkNguon?: string;
+  /** Các khoá tâm trạng, cách nhau dấu phẩy. */
+  tamTrang?: string;
+  /** Chỉ quản trị nhận ba trường này. */
+  coQuyenPhat?: boolean;
+  nguonQuyen?: string;
+  hocBai?: boolean;
 }
 
 export interface Playlist {

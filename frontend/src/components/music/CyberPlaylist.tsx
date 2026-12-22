@@ -12,15 +12,17 @@ import { useState, useRef, useEffect, useMemo, useCallback, type Dispatch, type 
 import { motion } from 'framer-motion';
 import {
   Plus, ListPlus, CornerDownLeft, Heart, Flame, Clock, Loader2, BarChart3, ListMusic,
-  CloudUpload, Trash2, MoreHorizontal, Youtube, Search, X,
+  CloudUpload, HardDrive, Pencil, Trash2, MoreHorizontal, Youtube, Search, X,
 } from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
 import { usePlaylistStore } from '@/store/playlistStore';
 import { useAuthStore } from '@/store/authStore';
-import { useAddToQueue, useLikedTracks, useToggleLike, useMostPlayedTracks } from '@/hooks/useMusicQueries';
+import { normalizeTrack, useAddToQueue, useLikedTracks, useToggleLike, useMostPlayedTracks, useMusicHistory } from '@/hooks/useMusicQueries';
 import { useNhacAdmin, useNhacAdminStore, daLuuR2, laBaiYouTube } from '@/hooks/useNhacAdmin';
 import { toast } from 'sonner';
 import type { Track } from '@/types';
+import { useSuaBai } from './SuaBaiModal';
+import TrenMayNay from './TrenMayNay';
 
 function isSafeUrl(url: unknown): url is string {
   if (typeof url !== 'string' || !url.trim()) return false;
@@ -64,13 +66,14 @@ function khop(t: Track, q: string): boolean {
   return boDau(t.title).includes(q) || boDau(t.artist).includes(q);
 }
 
-type Tab = 'tracks' | 'liked' | 'history' | 'most-played' | 'info';
+type Tab = 'tracks' | 'liked' | 'history' | 'most-played' | 'may' | 'info';
 
 const TABS: ReadonlyArray<{ key: Tab; label: string; icon: typeof Heart }> = [
   { key: 'tracks', label: 'Tất cả', icon: ListMusic },
   { key: 'liked', label: 'Đã thích', icon: Heart },
   { key: 'most-played', label: 'Nghe nhiều', icon: Flame },
   { key: 'history', label: 'Lịch sử', icon: Clock },
+  { key: 'may', label: 'Trên máy này', icon: HardDrive },
   { key: 'info', label: 'Thống kê', icon: BarChart3 },
 ];
 
@@ -79,6 +82,7 @@ const TIEU_DE: Record<Tab, string> = {
   liked: 'Bài đã thích',
   'most-played': 'Nghe nhiều nhất',
   history: 'Nghe gần đây',
+  may: 'Trên máy này',
   info: 'Thống kê thư viện',
 };
 
@@ -99,6 +103,12 @@ export default function CyberPlaylist() {
   const viec = useNhacAdminStore((s) => s.viec);
   const { data: serverLikedTracks = [] } = useLikedTracks(isAuthenticated, 200);
   const { data: serverMostPlayed = [] } = useMostPlayedTracks(isAuthenticated, 50);
+
+  // Lịch sử theo TÀI KHOẢN (máy nào cũng thấy). Khách, hoặc máy chủ chưa trả lời, thì dùng lịch sử của máy này.
+  const { data: lichSuMayChu } = useMusicHistory(isAuthenticated);
+  const lichSu = useMemo<Track[]>(() => (lichSuMayChu?.data
+    ? lichSuMayChu.data.map((t) => normalizeTrack(t as never))
+    : recentlyPlayed.slice().reverse()), [lichSuMayChu, recentlyPlayed]);
 
   const hydrateLikedFromServer = useMusicStore((s) => s.hydrateLikedFromServer);
   useEffect(() => {
@@ -124,6 +134,12 @@ export default function CyberPlaylist() {
   useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
 
   const q = boDau(debouncedSearch.trim());
+
+  const dangNgheMucKhac = useMemo(() => {
+    if (!savedAllTracks.length) return false;
+    const co = new Set(tracks.map((t) => t.id));
+    return savedAllTracks.some((t) => !co.has(t.id));
+  }, [tracks, savedAllTracks]);
 
   const soChuaR2 = useMemo(() => tracks.filter(laBaiYouTube).length, [tracks]);
 
@@ -227,6 +243,7 @@ export default function CyberPlaylist() {
           onAddToQueue={() => handleAddToQueue(track)}
           onToggleLike={() => handleToggleLike(track)}
           onLuuR2={laAdmin && laBaiYouTube(track) ? () => void luuVeR2(track) : undefined}
+          onSua={laAdmin && Number(track.id) > 0 ? () => useSuaBai.getState().mo(track) : undefined}
           onXoa={laAdmin && Number(track.id) > 0 ? () => yeuCauXoa(track) : undefined}
           dangLuu={viec?.khoa === String(track.id)}
           khoaLuu={!!viec}
@@ -250,8 +267,10 @@ export default function CyberPlaylist() {
     ? `${serverLikedTracks.length} bài`
     : activeTab === 'most-played'
       ? `${serverMostPlayed.length} bài, xếp theo lượt nghe của bạn`
-      : activeTab === 'history'
-        ? `${recentlyPlayed.length} bài gần nhất`
+      : activeTab === 'may'
+        ? 'Tệp của bạn và bản đã tải về'
+        : activeTab === 'history'
+        ? `${lichSu.length} bài gần nhất`
         : `${tracks.length} bài · ${tongThoiGian(thongKe.tong)}`;
 
   return (
@@ -372,7 +391,8 @@ export default function CyberPlaylist() {
           </div>
         )}
 
-        {activeTab === 'tracks' && savedAllTracks.length > 0 && (
+        {/* MUS-12: chỉ hiện khi đang nghe theo playlist hoặc mục khác, không hiện lúc đã ở toàn bộ thư viện. */}
+        {activeTab === 'tracks' && dangNgheMucKhac && (
           <motion.button
             type="button"
             initial={{ opacity: 0, scale: 0.9 }}
@@ -382,7 +402,7 @@ export default function CyberPlaylist() {
             className="mb-3 flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs"
             style={{ background: `${C.secondary}20`, border: `1px solid ${C.secondary}40`, color: 'var(--nhac-lam)' }}
           >
-            <ListMusic className="h-3.5 w-3.5" aria-hidden /> Quay về toàn bộ {savedAllTracks.length} bài
+            <ListMusic className="h-3.5 w-3.5" aria-hidden /> Về thư viện ({savedAllTracks.length} bài)
           </motion.button>
         )}
       </div>
@@ -394,7 +414,7 @@ export default function CyberPlaylist() {
       >
         {activeTab === 'tracks' && (
           filteredTracks.length === 0
-            ? <Rong icon={ListMusic} chu={search || chiChuaR2 ? 'Không có bài nào khớp bộ lọc' : 'Thư viện đang trống'} phu={search || chiChuaR2 ? undefined : 'Dán link YouTube vào ô tìm phía trên để thêm bài.'} />
+            ? <Rong icon={ListMusic} chu={search || chiChuaR2 ? 'Không có bài nào khớp bộ lọc' : 'Thư viện đang trống'} phu={search || chiChuaR2 ? undefined : 'Gõ tên bài hoặc dán link YouTube vào ô tìm phía trên.'} />
             : renderRows(filteredTracks)
         )}
 
@@ -415,10 +435,12 @@ export default function CyberPlaylist() {
         )}
 
         {activeTab === 'history' && (
-          recentlyPlayed.length === 0
+          lichSu.length === 0
             ? <Rong icon={Clock} chu="Chưa nghe bài nào" />
-            : renderRows(recentlyPlayed.slice().reverse(), { dimmed: true, noIndex: true })
+            : renderRows(lichSu, { noIndex: true })
         )}
+
+        {activeTab === 'may' && <TrenMayNay />}
 
         {activeTab === 'info' && (
           <dl className="space-y-0 px-3 pb-2">
@@ -430,7 +452,7 @@ export default function CyberPlaylist() {
               ...(thongKe.khongRo ? [{ label: 'Bài chưa rõ thời lượng (tự điền khi phát)', value: String(thongKe.khongRo) }] : []),
               { label: 'Bài bạn đã thích', value: isAuthenticated ? String(serverLikedTracks.length) : '—' },
               { label: 'Số bài bạn đã nghe', value: isAuthenticated ? String(serverMostPlayed.length) : '—' },
-              { label: 'Lịch sử trên máy này', value: `${recentlyPlayed.length} bài` },
+              { label: 'Bài trong lịch sử nghe', value: `${lichSu.length} bài` },
             ].map((item) => (
               <div key={item.label} className="flex items-center justify-between gap-4 py-2.5" style={{ borderBottom: `1px solid ${C.border}` }}>
                 <dt className="text-xs" style={{ color: C.textSecondary }}>{item.label}</dt>
@@ -448,7 +470,7 @@ export default function CyberPlaylist() {
 function CyberTrackItem({
   track, index, isActive, isPlaying, liked, badge,
   onPlay, onAddToPlaylist, onPlayNext, onAddToQueue, onToggleLike,
-  onLuuR2, onXoa, dangLuu = false, khoaLuu = false,
+  onLuuR2, onSua, onXoa, dangLuu = false, khoaLuu = false,
   dimmed = false,
   failedThumbs, setFailedThumbs,
 }: {
@@ -464,6 +486,7 @@ function CyberTrackItem({
   onAddToQueue: () => void;
   onToggleLike: () => void;
   onLuuR2?: () => void;
+  onSua?: () => void;
   onXoa?: () => void;
   dangLuu?: boolean;
   khoaLuu?: boolean;
@@ -491,6 +514,7 @@ function CyberTrackItem({
     { label: 'Thêm vào hàng đợi', icon: ListPlus, onClick: onAddToQueue },
     { label: 'Thêm vào playlist', icon: Plus, onClick: onAddToPlaylist },
     ...(onLuuR2 ? [{ label: dangLuu ? 'Đang lưu về R2…' : 'Lưu về R2 (admin)', icon: CloudUpload, onClick: onLuuR2, disabled: khoaLuu, tone: 'r2' as const }] : []),
+    ...(onSua ? [{ label: 'Sửa thông tin (admin)', icon: Pencil, onClick: onSua, tone: 'r2' as const }] : []),
     ...(onXoa ? [{ label: 'Xoá khỏi thư viện (admin)', icon: Trash2, onClick: onXoa, tone: 'xoa' as const }] : []),
   ];
 
@@ -564,7 +588,7 @@ function CyberTrackItem({
         </p>
         <p className="flex items-center gap-1.5 truncate text-[11px]" style={{ color: C.textMuted }} title={track.artist}>
           {yt && (
-            <span className="inline-flex shrink-0 items-center" title="Phát qua YouTube — chưa lưu về máy chủ">
+            <span className="inline-flex shrink-0 items-center" title="Phát bằng trình phát YouTube">
               <Youtube className="h-3 w-3 text-[#ff6b6b]" aria-label="YouTube" />
             </span>
           )}
@@ -603,6 +627,7 @@ function CyberTrackItem({
             {dangLuu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CloudUpload className="h-3.5 w-3.5" />}
           </NutIcon>
         )}
+        {onSua && <NutIcon label="Sửa thông tin" onClick={onSua} mau="var(--nhac-lam)"><Pencil className="h-3.5 w-3.5" /></NutIcon>}
         {onXoa && (
           <NutIcon label="Xoá khỏi thư viện" onClick={onXoa} mau="var(--nhac-hong)"><Trash2 className="h-3.5 w-3.5" /></NutIcon>
         )}

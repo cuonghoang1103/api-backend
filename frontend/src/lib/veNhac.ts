@@ -11,7 +11,7 @@ let ve: { ma: string; het: number } | null = null;
 let dangXin: Promise<string | null> | null = null;
 
 export function laLinkPhat(url: string | null | undefined): boolean {
-  return /\/api\/v1\/music\/stream\/\d+/.test(url ?? '');
+  return /\/api\/v1\/music\/(stream\/\d+|nguon-mo\/phat\/[^/?]+)/.test(url ?? '');
 }
 
 export function boVe(url: string): string {

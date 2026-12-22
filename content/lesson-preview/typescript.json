@@ -303,6 +303,1873 @@
      }
     ]
    }
+  },
+  "typescript-0-4-mo-hinh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trình biên dịch báo xanh, chương trình vẫn sập. Không phải lỗi của TypeScript. Mọi kiểu bạn viết đã bị xoá sạch trước khi dòng mã đầu tiên chạy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai thời điểm khác nhau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bị xoá",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "interface Booking"
+          },
+          {
+           "v": "",
+           "t": " {\nexport function bookingLabel(b"
+          },
+          {
+           "v": "xa",
+           "t": ": Booking"
+          },
+          {
+           "v": "",
+           "t": "): string {\nexport function bookingLabel("
+          },
+          {
+           "v": "ok",
+           "t": "b"
+          },
+          {
+           "v": "",
+           "t": ") {"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": ": Booking",
+           "nghia": "Kiểu chỉ có trong tệp bạn viết."
+          },
+          {
+           "v": "ok",
+           "t": "b",
+           "nghia": "Thứ thật sự chạy. Không có phép kiểm nào được thêm vào thay chỗ."
+          }
+         ]
+        },
+        {
+         "ten": "Vẫn chạy",
+         "mau": [
+          {
+           "v": "",
+           "t": "error "
+          },
+          {
+           "v": "xa",
+           "t": "TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type 'string' is not assignable to type 'number'.\nseats + 1 = "
+          },
+          {
+           "v": "xa",
+           "t": "311"
+          },
+          {
+           "v": "",
+           "t": "\ntype at runtime: string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "TS2322",
+           "nghia": "`tsc` từ chối. Nhưng Node không hỏi `tsc`, nó cứ chạy."
+          },
+          {
+           "v": "xa",
+           "t": "311",
+           "nghia": "Chuỗi \"31\" nối với 1. Không một lời cảnh báo."
+          }
+         ]
+        },
+        {
+         "ten": "Lời hứa",
+         "mau": [
+          {
+           "v": "",
+           "t": "const input = JSON.parse(body) "
+          },
+          {
+           "v": "ca",
+           "t": "as BookingInput"
+          },
+          {
+           "v": "",
+           "t": ";\nrole is student - seats is a "
+          },
+          {
+           "v": "xa",
+           "t": "string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "as BookingInput",
+           "nghia": "Nghĩa là \"tin tôi đi\". Nó không kiểm và không đổi gì."
+          },
+          {
+           "v": "xa",
+           "t": "string",
+           "nghia": "Dữ liệu thật thì khác. Lỗi nổ ở một tệp khác, cách xa dòng này."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Kiểm và chạy là hai việc",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsc --noEmit",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Chỉ kiểm, không chạy gì. Đặt nó thành một bước riêng trong CI."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "node demo0/ts-00-4/erase/label.ts",
+       "ketQua": [
+        [
+         "BE-201 at 08:00 (31 seats, student)"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Chỉ chạy, không kiểm. Node từ 22.18 tự bỏ phần kiểu khi mở tệp `.ts`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Viết `if (x instanceof Booking)`, với `Booking` là một `type`. Chuyện gì xảy ra?",
+      "dapAn": [
+       "Lỗi, lúc chạy không có thứ gì tên Booking",
+       "Luôn cho ra false và không ai báo cho bạn biết gì cả",
+       "Chạy đúng, miễn là x có đủ các trường"
+      ],
+      "dung": 0,
+      "vi": "Kiểm giá trị thì được: `typeof`, null, từng trường. Class thì dùng `instanceof` được, vì class còn lại lúc chạy."
+     },
+     {
+      "hoi": "Test của dự án chạy xanh hết. Có chắc là không còn lỗi kiểu không?",
+      "dapAn": [
+       "Chắc, test chạy được thì kiểu phải đúng",
+       "Chưa, Vitest bỏ kiểu đi rồi mới chạy",
+       "Chưa, vì test chỉ kiểm được kiểu của hàm"
+      ],
+      "dung": 1,
+      "vi": "Hãy chạy `npx tsc --noEmit` cạnh test. Editor cũng kiểm, nhưng có thể dùng bản TypeScript khác."
+     },
+     {
+      "hoi": "Dữ liệu từ một request nên được coi là kiểu gì khi vừa tới?",
+      "dapAn": [
+       "`any`, cho tiện dùng ngay",
+       "Kiểu bạn mong đợi, ghi bằng `as`",
+       "`unknown`"
+      ],
+      "dung": 2,
+      "vi": "Rồi kiểm lúc chạy, bằng tay hoặc bằng thư viện như Zod."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The compiler is happy and the program still crashes. TypeScript did nothing wrong. Every type you wrote was erased before the first line ran.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two different moments",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Erased",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "interface Booking"
+          },
+          {
+           "v": "",
+           "t": " {\nexport function bookingLabel(b"
+          },
+          {
+           "v": "xa",
+           "t": ": Booking"
+          },
+          {
+           "v": "",
+           "t": "): string {\nexport function bookingLabel("
+          },
+          {
+           "v": "ok",
+           "t": "b"
+          },
+          {
+           "v": "",
+           "t": ") {"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": ": Booking",
+           "nghia": "Types exist only in the file you write."
+          },
+          {
+           "v": "ok",
+           "t": "b",
+           "nghia": "What actually runs. No check has been added in their place."
+          }
+         ]
+        },
+        {
+         "ten": "Runs anyway",
+         "mau": [
+          {
+           "v": "",
+           "t": "error "
+          },
+          {
+           "v": "xa",
+           "t": "TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type 'string' is not assignable to type 'number'.\nseats + 1 = "
+          },
+          {
+           "v": "xa",
+           "t": "311"
+          },
+          {
+           "v": "",
+           "t": "\ntype at runtime: string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "TS2322",
+           "nghia": "`tsc` refuses. Node never asks `tsc`, it just runs the file."
+          },
+          {
+           "v": "xa",
+           "t": "311",
+           "nghia": "The text \"31\" with a 1 glued on. Not a word of warning."
+          }
+         ]
+        },
+        {
+         "ten": "A promise",
+         "mau": [
+          {
+           "v": "",
+           "t": "const input = JSON.parse(body) "
+          },
+          {
+           "v": "ca",
+           "t": "as BookingInput"
+          },
+          {
+           "v": "",
+           "t": ";\nrole is student - seats is a "
+          },
+          {
+           "v": "xa",
+           "t": "string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "as BookingInput",
+           "nghia": "It means \"trust me\". It checks nothing and converts nothing."
+          },
+          {
+           "v": "xa",
+           "t": "string",
+           "nghia": "The real data disagrees. The crash comes in another file, far from this line."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Checking and running are two jobs",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsc --noEmit",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Checks and runs nothing. Make it a step of its own in CI."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "node demo0/ts-00-4/erase/label.ts",
+       "ketQua": [
+        [
+         "BE-201 at 08:00 (31 seats, student)"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Runs and checks nothing. From 22.18 on, Node strips the types itself when it opens a `.ts` file."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You write `if (x instanceof Booking)`, where `Booking` is a `type`. What happens?",
+      "dapAn": [
+       "An error, nothing called Booking exists at runtime",
+       "It is always false, and nobody tells you anything about it",
+       "It works, as long as x has all the fields"
+      ],
+      "dung": 0,
+      "vi": "You can check values: `typeof`, null, each field. A class does work with `instanceof`, because classes survive."
+     },
+     {
+      "hoi": "All the project's tests pass. Does that mean there are no type errors?",
+      "dapAn": [
+       "Yes, tests could not run with wrong types",
+       "No, Vitest drops the types before it runs",
+       "No, tests only check the types of functions"
+      ],
+      "dung": 1,
+      "vi": "Run `npx tsc --noEmit` beside the tests. Your editor checks too, perhaps with another TypeScript version."
+     },
+     {
+      "hoi": "What type should data from a request have when it arrives?",
+      "dapAn": [
+       "`any`, so that you can use it at once",
+       "The type you expect, written with `as`",
+       "`unknown`"
+      ],
+      "dung": 2,
+      "vi": "Then check it at runtime, by hand or with a library such as Zod."
+     }
+    ]
+   }
+  },
+  "typescript-1-4-any-unknown": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tám lời gọi sai. Mã chưa sửa gì bắt được ba. Một bạn gõ `any` cho hết dòng đỏ, và giờ chỉ còn bắt được một. Dập lỗi bằng `any` làm mọi thứ tệ hơn lúc chưa làm gì.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai cách nói \"tôi chưa biết\"",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "any",
+         "mau": [
+          {
+           "v": "",
+           "t": "const x: "
+          },
+          {
+           "v": "xa",
+           "t": "any"
+          },
+          {
+           "v": "",
+           "t": " = 'hello';\nx.foo.bar.baz();\nTypeError: Cannot read properties of undefined (reading '"
+          },
+          {
+           "v": "xa",
+           "t": "bar"
+          },
+          {
+           "v": "",
+           "t": "')"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "any",
+           "nghia": "Tắt kiểm cho giá trị này và cho mọi thứ tính ra từ nó. `tsc` không báo gì."
+          },
+          {
+           "v": "xa",
+           "t": "bar",
+           "nghia": "Nên Node là người phát hiện, lúc đang chạy."
+          }
+         ]
+        },
+        {
+         "ten": "unknown",
+         "mau": [
+          {
+           "v": "",
+           "t": "const data: "
+          },
+          {
+           "v": "ok",
+           "t": "unknown"
+          },
+          {
+           "v": "",
+           "t": " = JSON.parse(body);\nerror "
+          },
+          {
+           "v": "ok",
+           "t": "TS18046"
+          },
+          {
+           "v": "",
+           "t": ": 'data' is of type 'unknown'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "unknown",
+           "nghia": "Nhận gì cũng được, nhưng chưa cho dùng."
+          },
+          {
+           "v": "ok",
+           "t": "TS18046",
+           "nghia": "Phải chứng minh nó là gì trước, bằng một phép kiểm bình thường."
+          }
+         ]
+        },
+        {
+         "ten": "Ép hai lần",
+         "mau": [
+          {
+           "v": "",
+           "t": "const b2 = row "
+          },
+          {
+           "v": "xa",
+           "t": "as any as Booking"
+          },
+          {
+           "v": "",
+           "t": ";\n"
+          },
+          {
+           "v": "xa",
+           "t": "NaN"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "as any as Booking",
+           "nghia": "Ép một lần thì `tsc` còn từ chối. Hai lần là bịt miệng nó."
+          },
+          {
+           "v": "xa",
+           "t": "NaN",
+           "nghia": "Trường gõ sai tên, và kết quả hỏng mà không có lỗi nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chứng minh rồi mới dùng",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "if (typeof data === 'object' && data !== null && 'seats' in data) {\n  const seats = data.seats;              // seats: unknown — still not a number\n  if (typeof seats === 'number') {",
+       "ketQua": [
+        [
+         "seats + 1 = 32"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Sau mỗi phép kiểm, `tsc` biết thêm một chút. Tới dòng cuối thì `seats` chắc chắn là số."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Lời gọi sai bị bắt, trên tám",
+       "moTa": "Cùng một bộ lời gọi, chạy với hai bản mã.",
+       "nhom": [
+        {
+         "ten": "Mã khởi đầu, chưa sửa",
+         "ghiChu": "tsc tự suy ra",
+         "so": 3
+        },
+        {
+         "ten": "Mọi tham số : any",
+         "ghiChu": "đã dập hết dòng đỏ",
+         "so": 1
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hàm trả về `JSON.parse(text)` và không ghi kiểu trả về. Nơi gọi nhận kiểu gì?",
+      "dapAn": [
+       "`object`",
+       "`unknown`",
+       "`any`"
+      ],
+      "dung": 2,
+      "vi": "Ghi `: unknown` ở kiểu trả về là chặn được sự lây lan ngay tại đó."
+     },
+     {
+      "hoi": "Đang bật `strict`. Tham số nào bị báo lỗi?",
+      "dapAn": [
+       "`minutes`, không ghi kiểu",
+       "`minutes: any`",
+       "Cả hai"
+      ],
+      "dung": 0,
+      "vi": "Bạn không ghi thì `tsc` từ chối đoán. Bạn tự ghi `any` thì nó nghe theo, nên chỉ người review hoặc luật lint mới bắt được."
+     },
+     {
+      "hoi": "Chuyển dự án JavaScript sang TypeScript với `strict` tắt chỉ báo một lỗi, bật lên thì mười bốn. Chọn cách nào?",
+      "dapAn": [
+       "Tắt, xong hết rồi mới bật lại",
+       "Bật, các lỗi kia vẫn có thật",
+       "Tắt, vì ít lỗi hơn là mã tốt hơn"
+      ],
+      "dung": 1,
+      "vi": "Không strict báo ít hơn vì nó nhìn ít hơn. Làm từng tệp một cho đỡ ngợp."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Eight wrong calls. Untouched code catches three of them. Somebody types `any` until the red is gone, and now only one is caught. Silencing errors with `any` left things worse than doing nothing.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two ways to say \"I do not know yet\"",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "any",
+         "mau": [
+          {
+           "v": "",
+           "t": "const x: "
+          },
+          {
+           "v": "xa",
+           "t": "any"
+          },
+          {
+           "v": "",
+           "t": " = 'hello';\nx.foo.bar.baz();\nTypeError: Cannot read properties of undefined (reading '"
+          },
+          {
+           "v": "xa",
+           "t": "bar"
+          },
+          {
+           "v": "",
+           "t": "')"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "any",
+           "nghia": "Turns checking off for this value and for everything worked out from it. `tsc` says nothing."
+          },
+          {
+           "v": "xa",
+           "t": "bar",
+           "nghia": "So Node is the one to find out, while running."
+          }
+         ]
+        },
+        {
+         "ten": "unknown",
+         "mau": [
+          {
+           "v": "",
+           "t": "const data: "
+          },
+          {
+           "v": "ok",
+           "t": "unknown"
+          },
+          {
+           "v": "",
+           "t": " = JSON.parse(body);\nerror "
+          },
+          {
+           "v": "ok",
+           "t": "TS18046"
+          },
+          {
+           "v": "",
+           "t": ": 'data' is of type 'unknown'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "unknown",
+           "nghia": "Accepts anything, but will not let you use it yet."
+          },
+          {
+           "v": "ok",
+           "t": "TS18046",
+           "nghia": "First prove what it is, with an ordinary check."
+          }
+         ]
+        },
+        {
+         "ten": "Cast twice",
+         "mau": [
+          {
+           "v": "",
+           "t": "const b2 = row "
+          },
+          {
+           "v": "xa",
+           "t": "as any as Booking"
+          },
+          {
+           "v": "",
+           "t": ";\n"
+          },
+          {
+           "v": "xa",
+           "t": "NaN"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "as any as Booking",
+           "nghia": "With one cast `tsc` still objects. Two casts gag it."
+          },
+          {
+           "v": "xa",
+           "t": "NaN",
+           "nghia": "A misspelt field, and a broken result without any error."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Prove it, then use it",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "if (typeof data === 'object' && data !== null && 'seats' in data) {\n  const seats = data.seats;              // seats: unknown — still not a number\n  if (typeof seats === 'number') {",
+       "ketQua": [
+        [
+         "seats + 1 = 32"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "After each check `tsc` knows a little more. By the last line `seats` is certainly a number."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Wrong calls caught, out of eight",
+       "moTa": "The same calls against two versions of the code.",
+       "nhom": [
+        {
+         "ten": "Untouched starter",
+         "ghiChu": "tsc works it out",
+         "so": 3
+        },
+        {
+         "ten": "Every parameter : any",
+         "ghiChu": "all the red silenced",
+         "so": 1
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A function returns `JSON.parse(text)` with no return type written. What type do callers get?",
+      "dapAn": [
+       "`object`",
+       "`unknown`",
+       "`any`"
+      ],
+      "dung": 2,
+      "vi": "Write `: unknown` as the return type and the spread stops right there."
+     },
+     {
+      "hoi": "`strict` is on. Which parameter gets an error?",
+      "dapAn": [
+       "`minutes`, with no type",
+       "`minutes: any`",
+       "Both"
+      ],
+      "dung": 0,
+      "vi": "Leave it out and `tsc` refuses to guess. Write `any` yourself and it obeys, so only a reviewer or a lint rule will catch it."
+     },
+     {
+      "hoi": "You move a JavaScript project to TypeScript. With `strict` off you get one error, with it on fourteen. Which do you choose?",
+      "dapAn": [
+       "Off, and switch it on at the very end",
+       "On, the other errors are real",
+       "Off, fewer errors means better code"
+      ],
+      "dung": 1,
+      "vi": "Without strict it reports less because it looks at less. Go file by file so that it stays manageable."
+     }
+    ]
+   }
+  },
+  "typescript-2-1-primitive": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Phòng đang sửa có 0 chỗ. Trang đặt phòng lại hiện 40, và sinh viên đặt trúng. Mã biên dịch sạch. Chỉ khác nhau hai ký tự: `||` hay `??`.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khi giá trị có thể không có",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Báo trước",
+         "mau": [
+          {
+           "v": "",
+           "t": "error "
+          },
+          {
+           "v": "ok",
+           "t": "TS18047"
+          },
+          {
+           "v": "",
+           "t": ": 'e.note' is possibly 'null'.\nerror "
+          },
+          {
+           "v": "ok",
+           "t": "TS18048"
+          },
+          {
+           "v": "",
+           "t": ": 'e.cancelledAt' is possibly 'undefined'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "TS18047",
+           "nghia": "Cột trong cơ sở dữ liệu cho phép trống, nên ghi chú có thể là null."
+          },
+          {
+           "v": "ok",
+           "t": "TS18048",
+           "nghia": "Khoá này chưa có cho tới khi lượt đặt bị huỷ."
+          }
+         ]
+        },
+        {
+         "ten": "Không báo",
+         "mau": [
+          {
+           "v": "",
+           "t": "noteBanner(entry 2)   → throws "
+          },
+          {
+           "v": "xa",
+           "t": "TypeError"
+          },
+          {
+           "v": "",
+           "t": ": Cannot read properties of null (reading 'toUpperCase')\npickNote(entry 2)     → "
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "TypeError",
+           "nghia": "Tắt `strictNullChecks` thì không dòng nào đỏ, và trang sập khi gặp đúng dòng dữ liệu đó."
+          },
+          {
+           "v": "xa",
+           "t": "null",
+           "nghia": "Tệ hơn: không sập, chỉ lặng lẽ đưa null cho nơi khác."
+          }
+         ]
+        },
+        {
+         "ten": "Qua JSON",
+         "mau": [
+          {
+           "v": "",
+           "t": "sent    : {\"id\":7,\"lab\":\"BE-201\","
+          },
+          {
+           "v": "ok",
+           "t": "\"note\":null"
+          },
+          {
+           "v": "",
+           "t": "}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"note\":null",
+           "nghia": "null đi qua được. Khoá mang undefined thì biến mất khỏi chuỗi JSON."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai ký tự, hai kết quả",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return lab.capacity || DEFAULT_CAPACITY;",
+       "ketQua": [
+        [
+         "40 !== 0"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "nhan": "||",
+       "giaiThich": "Thay cả 0, chuỗi rỗng và false. Phòng 0 chỗ thành 40."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return lab.capacity ?? DEFAULT_CAPACITY;",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Chỉ thay null và undefined. Số 0 vẫn là 0.",
+       "sac": "ok",
+       "nhan": "??"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Khoá có thể vắng mặt hẳn, chẳng hạn ngày huỷ. Khai báo thế nào?",
+      "dapAn": [
+       "`cancelledAt: string | undefined`",
+       "`cancelledAt?: string`",
+       "`cancelledAt: string | null`"
+      ],
+      "dung": 1,
+      "vi": "Hai cách kia vẫn đòi phải có khoá, dù giá trị trống."
+     },
+     {
+      "hoi": "Id trong PostgreSQL là 9007199254740993. Đọc bằng `Number()` ra gì?",
+      "dapAn": [
+       "Một số khác, lệch một đơn vị",
+       "Đúng số đó, vì `number` không giới hạn",
+       "Ném lỗi vì quá lớn"
+      ],
+      "dung": 0,
+      "vi": "Trên 2^53 thì `number` không giữ được từng số nguyên. Dùng `bigint`, và gửi qua JSON dưới dạng chuỗi."
+     },
+     {
+      "hoi": "Vì sao viết `string`, không viết `String`?",
+      "dapAn": [
+       "`String` chỉ dùng được cho chuỗi dài",
+       "Hai cách như nhau, chỉ là quy ước cho đẹp",
+       "`String` là kiểu của một object bọc ngoài"
+      ],
+      "dung": 2,
+      "vi": "Hai object bọc cùng chữ còn không bằng nhau khi so bằng `===`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A room under repair has 0 seats. The booking page shows 40 and students book it. The code compiles cleanly. The difference is two characters: `||` or `??`.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "When the value may be missing",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Told in advance",
+         "mau": [
+          {
+           "v": "",
+           "t": "error "
+          },
+          {
+           "v": "ok",
+           "t": "TS18047"
+          },
+          {
+           "v": "",
+           "t": ": 'e.note' is possibly 'null'.\nerror "
+          },
+          {
+           "v": "ok",
+           "t": "TS18048"
+          },
+          {
+           "v": "",
+           "t": ": 'e.cancelledAt' is possibly 'undefined'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "TS18047",
+           "nghia": "The database column may be empty, so the note can be null."
+          },
+          {
+           "v": "ok",
+           "t": "TS18048",
+           "nghia": "This key does not exist until the booking is cancelled."
+          }
+         ]
+        },
+        {
+         "ten": "Not told",
+         "mau": [
+          {
+           "v": "",
+           "t": "noteBanner(entry 2)   → throws "
+          },
+          {
+           "v": "xa",
+           "t": "TypeError"
+          },
+          {
+           "v": "",
+           "t": ": Cannot read properties of null (reading 'toUpperCase')\npickNote(entry 2)     → "
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "TypeError",
+           "nghia": "Switch `strictNullChecks` off and nothing turns red. The page crashes when that very row comes up."
+          },
+          {
+           "v": "xa",
+           "t": "null",
+           "nghia": "Worse still: no crash, just a null passed quietly along."
+          }
+         ]
+        },
+        {
+         "ten": "Through JSON",
+         "mau": [
+          {
+           "v": "",
+           "t": "sent    : {\"id\":7,\"lab\":\"BE-201\","
+          },
+          {
+           "v": "ok",
+           "t": "\"note\":null"
+          },
+          {
+           "v": "",
+           "t": "}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"note\":null",
+           "nghia": "null makes it across. A key holding undefined vanishes from the JSON."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Two characters, two results",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return lab.capacity || DEFAULT_CAPACITY;",
+       "ketQua": [
+        [
+         "40 !== 0"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "nhan": "||",
+       "giaiThich": "Replaces 0, empty text and false as well. A room with 0 seats turns into 40."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return lab.capacity ?? DEFAULT_CAPACITY;",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Replaces null and undefined only. A 0 stays a 0.",
+       "sac": "ok",
+       "nhan": "??"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A key may be missing altogether, a cancellation date for example. How do you declare it?",
+      "dapAn": [
+       "`cancelledAt: string | undefined`",
+       "`cancelledAt?: string`",
+       "`cancelledAt: string | null`"
+      ],
+      "dung": 1,
+      "vi": "The other two still insist on the key being there, even when it is empty."
+     },
+     {
+      "hoi": "An id in PostgreSQL is 9007199254740993. What does `Number()` make of it?",
+      "dapAn": [
+       "A different number, off by one",
+       "The same number, `number` has no limit",
+       "It throws, the number is too big"
+      ],
+      "dung": 0,
+      "vi": "Above 2^53 `number` cannot hold every integer. Use `bigint`, and send it as text in JSON."
+     },
+     {
+      "hoi": "Why `string` and not `String`?",
+      "dapAn": [
+       "`String` only works for long text",
+       "They are the same, it is only a convention",
+       "`String` is the type of a wrapper object"
+      ],
+      "dung": 2,
+      "vi": "Two wrapper objects with the same text are not even equal under `===`."
+     }
+    ]
+   }
+  },
+  "typescript-5-1-union-narrowing": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Mã phòng trên URL là chữ, trong bảng cũ lại là số. Hàm chạy đúng với loại thứ nhất và sập với loại thứ hai, ngay trên máy của khách.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "\"Cái này hoặc cái kia\"",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Sập lúc chạy",
+         "mau": [
+          {
+           "v": "",
+           "t": "LAB-0042\nTypeError: id."
+          },
+          {
+           "v": "xa",
+           "t": "padStart"
+          },
+          {
+           "v": "",
+           "t": " is not a function"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "padStart",
+           "nghia": "Số không có hàm này. JavaScript chỉ biết khi chạy tới."
+          }
+         ]
+        },
+        {
+         "ten": "Báo sớm",
+         "mau": [
+          {
+           "v": "",
+           "t": "export type Id = "
+          },
+          {
+           "v": "gv",
+           "t": "string | number"
+          },
+          {
+           "v": "",
+           "t": ";\nerror "
+          },
+          {
+           "v": "ok",
+           "t": "TS2339"
+          },
+          {
+           "v": "",
+           "t": ": Property 'padStart' does not exist on type 'Id'.\n  Property 'padStart' does not exist on type '"
+          },
+          {
+           "v": "ok",
+           "t": "number"
+          },
+          {
+           "v": "",
+           "t": "'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "string | number",
+           "nghia": "Một trong hai. Chỉ được dùng thứ mà cả hai cùng có."
+          },
+          {
+           "v": "ok",
+           "t": "number",
+           "nghia": "`tsc` nói luôn loại nào làm hỏng."
+          }
+         ]
+        },
+        {
+         "ten": "Số 0 bị nuốt",
+         "mau": [
+          {
+           "v": "",
+           "t": "if (seats) return seats + ' seats';  // 0 falls through here!\n30 seats\n"
+          },
+          {
+           "v": "xa",
+           "t": "seats unknown"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "seats unknown",
+           "nghia": "Phòng 0 chỗ bị coi là \"không biết\". `if (x)` bỏ cả 0 và chuỗi rỗng, và `tsc` không báo."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Kiểu nhỏ dần theo từng dòng",
+     "gioiThieu": "`id` bắt đầu là chữ hoặc số.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "d",
+         "ten": "id",
+         "phu": "chữ | số"
+        },
+        {
+         "id": "c",
+         "ten": "Là chữ?",
+         "phu": "typeof"
+        },
+        {
+         "id": "s",
+         "ten": "Là số?",
+         "phu": "typeof"
+        },
+        {
+         "id": "n",
+         "ten": "never",
+         "phu": "hết rồi",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "d",
+         "den": "c",
+         "nhan": "hỏi",
+         "dong": "if (typeof id === 'string') return 'text';"
+        },
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "không phải",
+         "dong": "if (typeof id === 'number') return 'number';"
+        },
+        {
+         "tu": "s",
+         "den": "n",
+         "nhan": "không phải",
+         "ketQua": "duoc",
+         "dong": "return impossible(id);"
+        }
+       ],
+       "trong": "Bấm Chạy để loại dần.",
+       "ketLuan": "Loại hết thì còn `never`, tức là không giá trị nào tới được đây. Thêm loại thứ ba vào `Id` là `tsc` báo đỏ ngay ở dòng cuối."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hỏi trước, dùng sau",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "if (typeof id === 'string') return 'LAB-' + id.padStart(4, '0'); // id: string\nreturn 'LAB-' + String(id).padStart(4, '0');                      // id: number",
+       "ketQua": [
+        [
+         "LAB-0042",
+         "LAB-0042"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Sau dòng `if`, `tsc` biết phần còn lại chỉ có thể là số."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Biến kiểu `string | null`. Phép thử nào vẫn để lọt null?",
+      "dapAn": [
+       "`x !== null`",
+       "`typeof x === 'string'`",
+       "`typeof x === 'object'`"
+      ],
+      "dung": 2,
+      "vi": "Trong JavaScript, `typeof null` là \"object\". Đó là một lỗi cũ được giữ lại."
+     },
+     {
+      "hoi": "Số chỗ là `number | undefined` và 0 là giá trị thật. Viết điều kiện nào?",
+      "dapAn": [
+       "`if (!!seats)`",
+       "`if (seats !== undefined)`",
+       "`if (seats)`"
+      ],
+      "dung": 1,
+      "vi": "Hỏi đúng điều bạn muốn biết. Hai cách kia đều coi 0 là không có."
+     },
+     {
+      "hoi": "`let id: string | number`, rồi `id = 42`. Dòng kế tiếp gọi `id.toFixed(0)` được không?",
+      "dapAn": [
+       "Được, `tsc` theo dõi cả phép gán",
+       "Không, vì id được khai báo là cả hai loại",
+       "Được, vì chuỗi cũng có `toFixed`"
+      ],
+      "dung": 0,
+      "vi": "Kiểu của một biến còn tuỳ bạn đang đứng ở dòng nào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Room ids are text in the URL and numbers in the old table. The function works for the first kind and crashes on the second, on a customer's screen.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "\"This or that\"",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Crashes",
+         "mau": [
+          {
+           "v": "",
+           "t": "LAB-0042\nTypeError: id."
+          },
+          {
+           "v": "xa",
+           "t": "padStart"
+          },
+          {
+           "v": "",
+           "t": " is not a function"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "padStart",
+           "nghia": "Numbers have no such method. JavaScript finds out only when it gets there."
+          }
+         ]
+        },
+        {
+         "ten": "Warned early",
+         "mau": [
+          {
+           "v": "",
+           "t": "export type Id = "
+          },
+          {
+           "v": "gv",
+           "t": "string | number"
+          },
+          {
+           "v": "",
+           "t": ";\nerror "
+          },
+          {
+           "v": "ok",
+           "t": "TS2339"
+          },
+          {
+           "v": "",
+           "t": ": Property 'padStart' does not exist on type 'Id'.\n  Property 'padStart' does not exist on type '"
+          },
+          {
+           "v": "ok",
+           "t": "number"
+          },
+          {
+           "v": "",
+           "t": "'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "string | number",
+           "nghia": "One of the two. You may only use what both have."
+          },
+          {
+           "v": "ok",
+           "t": "number",
+           "nghia": "`tsc` even names the one that spoils it."
+          }
+         ]
+        },
+        {
+         "ten": "The lost 0",
+         "mau": [
+          {
+           "v": "",
+           "t": "if (seats) return seats + ' seats';  // 0 falls through here!\n30 seats\n"
+          },
+          {
+           "v": "xa",
+           "t": "seats unknown"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "seats unknown",
+           "nghia": "A room with 0 seats counts as \"unknown\". `if (x)` drops 0 and empty text too, and `tsc` does not mind."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "The type shrinks line by line",
+     "gioiThieu": "`id` starts out as text or a number.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "d",
+         "ten": "id",
+         "phu": "text | num"
+        },
+        {
+         "id": "c",
+         "ten": "Text?",
+         "phu": "typeof"
+        },
+        {
+         "id": "s",
+         "ten": "Number?",
+         "phu": "typeof"
+        },
+        {
+         "id": "n",
+         "ten": "never",
+         "phu": "none left",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "d",
+         "den": "c",
+         "nhan": "ask",
+         "dong": "if (typeof id === 'string') return 'text';"
+        },
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "no",
+         "dong": "if (typeof id === 'number') return 'number';"
+        },
+        {
+         "tu": "s",
+         "den": "n",
+         "nhan": "no",
+         "ketQua": "duoc",
+         "dong": "return impossible(id);"
+        }
+       ],
+       "trong": "Press Run to rule them out.",
+       "ketLuan": "Rule out everything and `never` remains: no value can get here. Add a third kind to `Id` and `tsc` turns that last line red."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ask first, then use",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "if (typeof id === 'string') return 'LAB-' + id.padStart(4, '0'); // id: string\nreturn 'LAB-' + String(id).padStart(4, '0');                      // id: number",
+       "ketQua": [
+        [
+         "LAB-0042",
+         "LAB-0042"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Past the `if`, `tsc` knows that only a number is left."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A variable is `string | null`. Which test lets null through?",
+      "dapAn": [
+       "`x !== null`",
+       "`typeof x === 'string'`",
+       "`typeof x === 'object'`"
+      ],
+      "dung": 2,
+      "vi": "In JavaScript `typeof null` is \"object\", an old mistake that was never fixed."
+     },
+     {
+      "hoi": "Seats are `number | undefined`, and 0 is a real value. Which condition?",
+      "dapAn": [
+       "`if (!!seats)`",
+       "`if (seats !== undefined)`",
+       "`if (seats)`"
+      ],
+      "dung": 1,
+      "vi": "Ask exactly what you want to know. The other two both treat 0 as missing."
+     },
+     {
+      "hoi": "`let id: string | number`, then `id = 42`. Can the next line call `id.toFixed(0)`?",
+      "dapAn": [
+       "Yes, `tsc` follows assignments too",
+       "No, id was declared as both",
+       "Yes, text has `toFixed` as well"
+      ],
+      "dung": 0,
+      "vi": "The type of a variable also depends on which line you are on."
+     }
+    ]
+   }
+  },
+  "typescript-6-1-why-generics": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một hàm lấy phần tử đầu của mảng, mảng nào cũng dùng được. Viết bằng `any` thì gõ nhầm `u.emial` cũng qua. Thêm đúng một chữ `<T>`, trình biên dịch hỏi lại: \"Did you mean 'email'?\"",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mất kiểu và giữ kiểu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "any",
+         "mau": [
+          {
+           "v": "",
+           "t": "function firstOf(arr: "
+          },
+          {
+           "v": "xa",
+           "t": "any[]"
+          },
+          {
+           "v": "",
+           "t": "): any {\n"
+          },
+          {
+           "v": "xa",
+           "t": "undefined"
+          },
+          {
+           "v": "",
+           "t": "\nTypeError: u.name.toFixed is not a function"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "any[]",
+           "nghia": "Mảng vào có kiểu gì cũng bị quên lúc đi ra."
+          },
+          {
+           "v": "xa",
+           "t": "undefined",
+           "nghia": "Trường gõ sai tên in ra undefined, và dòng sau thì sập."
+          }
+         ]
+        },
+        {
+         "ten": "<T>",
+         "mau": [
+          {
+           "v": "",
+           "t": "function firstOf"
+          },
+          {
+           "v": "ok",
+           "t": "<T>"
+          },
+          {
+           "v": "",
+           "t": "(arr: T[]): T | "
+          },
+          {
+           "v": "gv",
+           "t": "undefined"
+          },
+          {
+           "v": "",
+           "t": " {\nerror TS2551: Property 'emial' does not exist on type 'User'. "
+          },
+          {
+           "v": "ok",
+           "t": "Did you mean 'email'?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "<T>",
+           "nghia": "Chỗ trống cho một kiểu. Vào là `User` thì ra cũng là `User`."
+          },
+          {
+           "v": "gv",
+           "t": "undefined",
+           "nghia": "Mảng có thể rỗng, và kiểu nói luôn điều đó."
+          }
+         ]
+        },
+        {
+         "ten": "Tự suy ra",
+         "mau": [
+          {
+           "v": "",
+           "t": "const a = identity("
+          },
+          {
+           "v": "gv",
+           "t": "42"
+          },
+          {
+           "v": "",
+           "t": ");          // T = number, a: number\nconst b = identity('BE-201');    // T = "
+          },
+          {
+           "v": "ok",
+           "t": "string"
+          },
+          {
+           "v": "",
+           "t": ", b: string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "string",
+           "nghia": "Hiếm khi phải tự viết kiểu. `tsc` nhìn thứ bạn đưa vào là biết."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Khi không có gì để suy",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const wrong = firstOf([]).length;   // TS2532 — the result is possibly undefined",
+       "ketQua": [
+        [
+         "error TS2532: Object is possibly 'undefined'."
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "Mảng rỗng không cho biết bên trong là gì."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const labs = firstOf<string>([]);   // string | undefined",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Lúc này thì tự viết ra."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`function identity<T>(value: T): T`. Gọi `identity(42)` nhận kiểu gì?",
+      "dapAn": [
+       "`number`",
+       "`T`, vì chưa ghi rõ",
+       "`any`"
+      ],
+      "dung": 0,
+      "vi": "T được điền là number ở lần gọi này. Lần gọi khác có thể điền kiểu khác."
+     },
+     {
+      "hoi": "Sao không dùng `unknown[]` và trả về `unknown` cho an toàn?",
+      "dapAn": [
+       "Không được, vì `unknown` làm chương trình chạy chậm hơn hẳn",
+       "Được, nhưng nơi gọi phải kiểm lại kiểu mỗi lần",
+       "Vì mảng không thể chứa giá trị kiểu `unknown`"
+      ],
+      "dung": 1,
+      "vi": "Generic nói đúng điều bạn biết: ra cùng kiểu với vào."
+     },
+     {
+      "hoi": "`pair('BE-201', 40)` với `pair<A, B>(a: A, b: B): [A, B]` cho ra gì?",
+      "dapAn": [
+       "`(string | number)[]`",
+       "`[any, any]`",
+       "`[string, number]`"
+      ],
+      "dung": 2,
+      "vi": "Hai chỗ trống độc lập, mỗi vị trí giữ kiểu riêng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One function takes the first item of an array, any array. Written with `any`, the typo `u.emial` slips by. Add a single `<T>` and the compiler asks: \"Did you mean 'email'?\"",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Losing the type, keeping the type",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "any",
+         "mau": [
+          {
+           "v": "",
+           "t": "function firstOf(arr: "
+          },
+          {
+           "v": "xa",
+           "t": "any[]"
+          },
+          {
+           "v": "",
+           "t": "): any {\n"
+          },
+          {
+           "v": "xa",
+           "t": "undefined"
+          },
+          {
+           "v": "",
+           "t": "\nTypeError: u.name.toFixed is not a function"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "any[]",
+           "nghia": "Whatever the array held is forgotten on the way out."
+          },
+          {
+           "v": "xa",
+           "t": "undefined",
+           "nghia": "The misspelt field prints undefined, and the next line crashes."
+          }
+         ]
+        },
+        {
+         "ten": "<T>",
+         "mau": [
+          {
+           "v": "",
+           "t": "function firstOf"
+          },
+          {
+           "v": "ok",
+           "t": "<T>"
+          },
+          {
+           "v": "",
+           "t": "(arr: T[]): T | "
+          },
+          {
+           "v": "gv",
+           "t": "undefined"
+          },
+          {
+           "v": "",
+           "t": " {\nerror TS2551: Property 'emial' does not exist on type 'User'. "
+          },
+          {
+           "v": "ok",
+           "t": "Did you mean 'email'?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "<T>",
+           "nghia": "A blank for a type. `User` goes in, `User` comes out."
+          },
+          {
+           "v": "gv",
+           "t": "undefined",
+           "nghia": "The array may be empty, and the type says so."
+          }
+         ]
+        },
+        {
+         "ten": "Worked out",
+         "mau": [
+          {
+           "v": "",
+           "t": "const a = identity("
+          },
+          {
+           "v": "gv",
+           "t": "42"
+          },
+          {
+           "v": "",
+           "t": ");          // T = number, a: number\nconst b = identity('BE-201');    // T = "
+          },
+          {
+           "v": "ok",
+           "t": "string"
+          },
+          {
+           "v": "",
+           "t": ", b: string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "string",
+           "nghia": "You rarely write the type yourself. `tsc` can tell from what you pass in."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "When there is nothing to go by",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const wrong = firstOf([]).length;   // TS2532 — the result is possibly undefined",
+       "ketQua": [
+        [
+         "error TS2532: Object is possibly 'undefined'."
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "An empty array gives no hint about what is inside."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const labs = firstOf<string>([]);   // string | undefined",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "This is when you write it yourself."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`function identity<T>(value: T): T`. What type does `identity(42)` give?",
+      "dapAn": [
+       "`number`",
+       "`T`, nothing was written",
+       "`any`"
+      ],
+      "dung": 0,
+      "vi": "For this call T is filled in as number. Another call may fill in something else."
+     },
+     {
+      "hoi": "Why not take `unknown[]` and return `unknown`, to be safe?",
+      "dapAn": [
+       "You cannot, `unknown` makes the program run a good deal slower",
+       "You can, but callers must check the type every time",
+       "Because an array cannot hold `unknown` values"
+      ],
+      "dung": 1,
+      "vi": "A generic says exactly what you know: the same type comes out as went in."
+     },
+     {
+      "hoi": "What does `pair('BE-201', 40)` give, with `pair<A, B>(a: A, b: B): [A, B]`?",
+      "dapAn": [
+       "`(string | number)[]`",
+       "`[any, any]`",
+       "`[string, number]`"
+      ],
+      "dung": 2,
+      "vi": "Two separate blanks, so each position keeps its own type."
+     }
+    ]
+   }
   }
  }
 }

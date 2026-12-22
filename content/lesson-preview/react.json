@@ -376,6 +376,1928 @@
      "[plain variable] screen: 0 booked | console: [ 'soLuot = 1', 'soLuot = 2', 'soLuot = 3' ]": "[bien thuong] man hinh: Đã đặt 0 lượt | console: [ 'soLuot = 1', 'soLuot = 2', 'soLuot = 3' ]"
     }
    }
+  },
+  "rx-1-1-component": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bệnh nhân gõ \"đau đầu\" vào ô ghi chú, bấm một nút chẳng liên quan, và ô trống trơn. Mã trông gọn gàng. Lỗi là một component nhỏ được viết ngay bên trong một component khác.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba điều React hiểu về một component",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chữ cái đầu",
+         "mau": [
+          {
+           "v": "",
+           "t": "_jsx("
+          },
+          {
+           "v": "ok",
+           "t": "Header"
+          },
+          {
+           "v": "",
+           "t": ", {})\n_jsx("
+          },
+          {
+           "v": "gv",
+           "t": "\"header\""
+          },
+          {
+           "v": "",
+           "t": ", { children:"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Header",
+           "nghia": "Viết hoa: React gọi hàm của bạn."
+          },
+          {
+           "v": "gv",
+           "t": "\"header\"",
+           "nghia": "Viết thường: chỉ là tên một thẻ HTML."
+          }
+         ]
+        },
+        {
+         "ten": "Gọi hai lần",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ 'Khách số "
+          },
+          {
+           "v": "xa",
+           "t": "#2"
+          },
+          {
+           "v": "",
+           "t": "', 'Khách số #4', 'Khách số #6' ]\n[ 'Khách số "
+          },
+          {
+           "v": "ok",
+           "t": "#1"
+          },
+          {
+           "v": "",
+           "t": "', 'Khách số #2', 'Khách số #3' ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "#2",
+           "nghia": "Component tăng một biến ở bên ngoài. Lúc phát triển, Strict Mode gọi nó hai lần nên lỗi lộ ra ngay."
+          },
+          {
+           "v": "ok",
+           "t": "#1",
+           "nghia": "Bản nhận số qua props thì gọi mấy lần cũng ra một kết quả."
+          }
+         ]
+        },
+        {
+         "ten": "Viết lồng nhau",
+         "mau": [
+          {
+           "v": "",
+           "t": "FormSai : trước khi bấm \"đau đầu\" → sau khi bấm "
+          },
+          {
+           "v": "xa",
+           "t": "\"\""
+          },
+          {
+           "v": "",
+           "t": "\nFormDung: sau khi bấm "
+          },
+          {
+           "v": "ok",
+           "t": "\"đau đầu\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"\"",
+           "nghia": "Mỗi lần chạy lại sinh ra một hàm mới. React coi là component khác, nên bỏ ô cũ cùng chữ bên trong."
+          },
+          {
+           "v": "ok",
+           "t": "\"đau đầu\"",
+           "nghia": "Đưa component ra ngoài, ở cấp cao nhất của tệp, thì chữ còn nguyên."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Từ dữ liệu ra màn hình",
+     "gioiThieu": "\"Render\" trong React là gọi hàm, chưa phải là vẽ.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "t",
+         "ten": "Trigger",
+         "phu": "có thay đổi"
+        },
+        {
+         "id": "r",
+         "ten": "Render",
+         "phu": "gọi hàm"
+        },
+        {
+         "id": "c",
+         "ten": "Commit",
+         "phu": "sửa DOM"
+        },
+        {
+         "id": "p",
+         "ten": "Paint",
+         "phu": "trình duyệt",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "t",
+         "den": "r",
+         "nhan": "gọi",
+         "dong": "React gọi các hàm component để lấy JSX mới."
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "so sánh",
+         "dong": "chỉ sửa DOM thật ở chỗ khác nhau"
+        },
+        {
+         "tu": "c",
+         "den": "p",
+         "nhan": "vẽ",
+         "ketQua": "duoc",
+         "dong": "trình duyệt vẽ lên màn hình."
+        }
+       ],
+       "trong": "Bấm Chạy để xem bốn bước.",
+       "ketLuan": "Vì React gọi hàm lúc nào và bao nhiêu lần tuỳ nó, hàm không được sửa thứ gì bên ngoài."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Viết ra và dùng",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "export function Header() {",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Một hàm bình thường, tên viết hoa, nằm ở cấp cao nhất của tệp."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "<Header />",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Dùng như một thẻ. Việc gọi hàm là của React, không phải của bạn."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong thân component có dòng gọi API để lưu dữ liệu. Vì sao không ổn?",
+      "dapAn": [
+       "React cấm mọi lời gọi API trong tệp `.tsx`",
+       "Nó chạy lại mỗi lần React gọi component",
+       "Dữ liệu trả về chậm nên JSX bị trống"
+      ],
+      "dung": 1,
+      "vi": "Lưu khi người dùng bấm thì đặt trong hàm xử lý sự kiện."
+     },
+     {
+      "hoi": "Viết `{Header()}` thay cho `<Header />`, trang vẫn hiện đúng. Có vấn đề gì không?",
+      "dapAn": [
+       "Không, hai cách giống hệt nhau",
+       "Có, trang sẽ tải chậm hơn nhiều",
+       "Có, React không biết đó là một component"
+      ],
+      "dung": 2,
+      "vi": "Hook bên trong sẽ bị tính cho component cha, và React DevTools không hiện nó."
+     },
+     {
+      "hoi": "Strict Mode gọi component hai lần. Trên trang thật thì sao?",
+      "dapAn": [
+       "Không, chỉ lúc phát triển mới vậy",
+       "Cũng hai lần, nên trang chậm gấp đôi",
+       "Tuỳ trình duyệt của người dùng"
+      ],
+      "dung": 0,
+      "vi": "Nó không tạo ra lỗi, chỉ làm lỗi có sẵn lộ ra sớm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A patient types a note, clicks an unrelated button, and the field is empty. The code looks tidy. The fault is a small component written inside another component.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three things React sees in a component",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "First letter",
+         "mau": [
+          {
+           "v": "",
+           "t": "_jsx("
+          },
+          {
+           "v": "ok",
+           "t": "Header"
+          },
+          {
+           "v": "",
+           "t": ", {})\n_jsx("
+          },
+          {
+           "v": "gv",
+           "t": "\"header\""
+          },
+          {
+           "v": "",
+           "t": ", { children:"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Header",
+           "nghia": "Capital: React calls your function."
+          },
+          {
+           "v": "gv",
+           "t": "\"header\"",
+           "nghia": "Lower case: just the name of an HTML tag."
+          }
+         ]
+        },
+        {
+         "ten": "Called twice",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ 'Visitor "
+          },
+          {
+           "v": "xa",
+           "t": "#2"
+          },
+          {
+           "v": "",
+           "t": "', 'Visitor #4', 'Visitor #6' ]\n[ 'Visitor "
+          },
+          {
+           "v": "ok",
+           "t": "#1"
+          },
+          {
+           "v": "",
+           "t": "', 'Visitor #2', 'Visitor #3' ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "#2",
+           "nghia": "This component bumps a variable outside itself. In development Strict Mode calls it twice, so the fault shows at once."
+          },
+          {
+           "v": "ok",
+           "t": "#1",
+           "nghia": "The version that gets its number through props gives the same answer however often it is called."
+          }
+         ]
+        },
+        {
+         "ten": "Nested",
+         "mau": [
+          {
+           "v": "",
+           "t": "FormSai : before the click \"headache\" → after the click "
+          },
+          {
+           "v": "xa",
+           "t": "\"\""
+          },
+          {
+           "v": "",
+           "t": "\nFormDung: after the click "
+          },
+          {
+           "v": "ok",
+           "t": "\"headache\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"\"",
+           "nghia": "Each run makes a new function. React takes it for a different component and throws away the old field, text included."
+          },
+          {
+           "v": "ok",
+           "t": "\"headache\"",
+           "nghia": "Move the component out to the top level of the file and the text stays."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "From data to screen",
+     "gioiThieu": "In React \"render\" means calling your function. Nothing is drawn yet.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "t",
+         "ten": "Trigger",
+         "phu": "a change"
+        },
+        {
+         "id": "r",
+         "ten": "Render",
+         "phu": "calls you"
+        },
+        {
+         "id": "c",
+         "ten": "Commit",
+         "phu": "edits DOM"
+        },
+        {
+         "id": "p",
+         "ten": "Paint",
+         "phu": "browser",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "t",
+         "den": "r",
+         "nhan": "call",
+         "dong": "React calls your component functions to get fresh JSX."
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "compare",
+         "dong": "changes the real DOM only where they differ"
+        },
+        {
+         "tu": "c",
+         "den": "p",
+         "nhan": "draw",
+         "ketQua": "duoc",
+         "dong": "the browser draws the pixels."
+        }
+       ],
+       "trong": "Press Run to see the four steps.",
+       "ketLuan": "React calls your function when and as often as it likes, so the function must not change anything outside itself."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Write it, then use it",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "export function Header() {",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "An ordinary function with a capital letter, at the top level of the file."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "<Header />",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Use it like a tag. Calling the function is React's job and not yours."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The body of a component calls an API to save data. Why is that a problem?",
+      "dapAn": [
+       "React bans every API call in a `.tsx` file",
+       "It runs again each time React calls the component",
+       "The reply is slow, so the JSX is empty"
+      ],
+      "dung": 1,
+      "vi": "To save when the user clicks, put it in the event handler."
+     },
+     {
+      "hoi": "You write `{Header()}` for `<Header />` and the page looks right. Any problem?",
+      "dapAn": [
+       "No, the two are exactly the same",
+       "Yes, the page loads much more slowly",
+       "Yes, React does not see a component there"
+      ],
+      "dung": 2,
+      "vi": "Its hooks would count as the parent's, and React DevTools does not show it."
+     },
+     {
+      "hoi": "Strict Mode calls components twice. What about the live site?",
+      "dapAn": [
+       "No, it does that in development only",
+       "Twice as well, so the site is half as fast",
+       "That depends on the visitor's browser"
+      ],
+      "dung": 0,
+      "vi": "It creates no bugs. It makes existing ones show up early."
+     }
+    ],
+    "dichTu": {
+     "[ 'Visitor #2', 'Visitor #4', 'Visitor #6' ]": "[ 'Khách số #2', 'Khách số #4', 'Khách số #6' ]",
+     "[ 'Visitor #1', 'Visitor #2', 'Visitor #3' ]": "[ 'Khách số #1', 'Khách số #2', 'Khách số #3' ]",
+     "FormSai : before the click \"headache\" → after the click \"\"": "FormSai : trước khi bấm \"đau đầu\" → sau khi bấm \"\"",
+     "FormDung: after the click \"headache\"": "FormDung: sau khi bấm \"đau đầu\""
+    }
+   }
+  },
+  "rx-1-2-props": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một bệnh nhân chưa có lịch hẹn mở ô tóm tắt và thấy đúng một chữ \"0\" trơ trọi. Không lỗi, không cảnh báo. Thủ phạm là một dòng rất quen: `soLich && …`.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba cách props làm bạn bất ngờ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Báo trước",
+         "mau": [
+          {
+           "v": "",
+           "t": "error "
+          },
+          {
+           "v": "ok",
+           "t": "TS2741"
+          },
+          {
+           "v": "",
+           "t": ": Property 'bacSi' is missing in type '{}' but required in type 'TheBacSiProps'.\nerror "
+          },
+          {
+           "v": "gv",
+           "t": "TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type 'string' is not assignable to type 'boolean | undefined'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "TS2741",
+           "nghia": "Quên một prop bắt buộc."
+          },
+          {
+           "v": "gv",
+           "t": "TS2322",
+           "nghia": "Viết `noiBat=\"true\"` là truyền một chuỗi. Bỏ nháy, chỉ ghi `noiBat`."
+          }
+         ]
+        },
+        {
+         "ten": "Số 0 lạc",
+         "mau": [
+          {
+           "v": "",
+           "t": "SoLichSai  soLich=0 → \"<div>"
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "</div>\"\nSoLichDung soLich=0 → \"<div>"
+          },
+          {
+           "v": "ok",
+           "t": "</div>"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "`&&` trả về vế trái khi nó là 0, và React có vẽ số."
+          },
+          {
+           "v": "ok",
+           "t": "</div>",
+           "nghia": "Viết `soLich > 0 && …` thì vế trái là đúng hoặc sai, và sai thì không vẽ gì."
+          }
+         ]
+        },
+        {
+         "ten": "Mảng của cha",
+         "mau": [
+          {
+           "v": "",
+           "t": "trước render: "
+          },
+          {
+           "v": "ok",
+           "t": "bs-1 bs-2 bs-3"
+          },
+          {
+           "v": "",
+           "t": " bs-4 bs-5 bs-6\nsau render  : "
+          },
+          {
+           "v": "xa",
+           "t": "bs-6 bs-4 bs-1"
+          },
+          {
+           "v": "",
+           "t": " bs-2 bs-3 bs-5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "bs-1 bs-2 bs-3",
+           "nghia": "Thứ tự danh sách của component cha."
+          },
+          {
+           "v": "xa",
+           "t": "bs-6 bs-4 bs-1",
+           "nghia": "Con gọi `.sort()` để hiển thị, và xếp lại luôn mảng của cha. Dùng `.toSorted()` thì được một mảng mới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Khai báo props",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "typescript",
+       "lenh": "interface TheBacSiProps {\n  bacSi: BacSi;",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Bắt buộc phải truyền. Thiếu là `tsc` báo ngay ở nơi dùng."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "typescript",
+       "lenh": "export function TheBacSi({ bacSi, noiBat = false }: TheBacSiProps) {",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Giá trị mặc định viết ngay ở đây. React 19 không còn đọc `defaultProps` của function component."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dự án JavaScript cũ dùng `propTypes`, nay nâng lên React 19. Truyền sai kiểu thì sao?",
+      "dapAn": [
+       "Vẫn cảnh báo trên console như trước",
+       "Trang dừng lại và báo lỗi",
+       "Không có gì, React 19 bỏ qua chúng"
+      ],
+      "dung": 2,
+      "vi": "Im lặng hoàn toàn, nên dễ tưởng là vẫn còn được bảo vệ."
+     },
+     {
+      "hoi": "Component con cần đổi một giá trị nhận qua props. Làm thế nào?",
+      "dapAn": [
+       "Để cha đổi, con gọi một hàm cha đưa xuống",
+       "Gán thẳng giá trị mới vào prop đó",
+       "Chép prop vào một biến toàn cục rồi sửa"
+      ],
+      "dung": 0,
+      "vi": "Dữ liệu chảy một chiều, từ cha xuống con."
+     },
+     {
+      "hoi": "Component `Khung` nhận `children`. Đó là gì?",
+      "dapAn": [
+       "Danh sách mọi component con trong tệp",
+       "Mọi thứ nằm giữa thẻ mở và thẻ đóng",
+       "Các prop không được khai báo kiểu"
+      ],
+      "dung": 1,
+      "vi": "Kiểu nên dùng là `ReactNode`, vì nó nhận cả chữ, số lẫn JSX."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A patient with no appointments opens the summary and sees a lonely \"0\". No error, no warning. The culprit is a very common line: `soLich && …`.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three ways props surprise you",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Told early",
+         "mau": [
+          {
+           "v": "",
+           "t": "error "
+          },
+          {
+           "v": "ok",
+           "t": "TS2741"
+          },
+          {
+           "v": "",
+           "t": ": Property 'bacSi' is missing in type '{}' but required in type 'TheBacSiProps'.\nerror "
+          },
+          {
+           "v": "gv",
+           "t": "TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type 'string' is not assignable to type 'boolean | undefined'."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "TS2741",
+           "nghia": "A required prop was left out."
+          },
+          {
+           "v": "gv",
+           "t": "TS2322",
+           "nghia": "`noiBat=\"true\"` passes text. Drop the quotes and just write `noiBat`."
+          }
+         ]
+        },
+        {
+         "ten": "The stray 0",
+         "mau": [
+          {
+           "v": "",
+           "t": "SoLichSai  soLich=0 → \"<div>"
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "</div>\"\nSoLichDung soLich=0 → \"<div>"
+          },
+          {
+           "v": "ok",
+           "t": "</div>"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "`&&` hands back its left side when that is 0, and React does draw numbers."
+          },
+          {
+           "v": "ok",
+           "t": "</div>",
+           "nghia": "Write `soLich > 0 && …` and the left side is true or false. False draws nothing."
+          }
+         ]
+        },
+        {
+         "ten": "The parent's array",
+         "mau": [
+          {
+           "v": "",
+           "t": "before render: "
+          },
+          {
+           "v": "ok",
+           "t": "bs-1 bs-2 bs-3"
+          },
+          {
+           "v": "",
+           "t": " bs-4 bs-5 bs-6\nafter render : "
+          },
+          {
+           "v": "xa",
+           "t": "bs-6 bs-4 bs-1"
+          },
+          {
+           "v": "",
+           "t": " bs-2 bs-3 bs-5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "bs-1 bs-2 bs-3",
+           "nghia": "The order of the parent's list."
+          },
+          {
+           "v": "xa",
+           "t": "bs-6 bs-4 bs-1",
+           "nghia": "The child called `.sort()` just to display it, and reordered the parent's array. `.toSorted()` gives you a new one."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Declaring props",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "typescript",
+       "lenh": "interface TheBacSiProps {\n  bacSi: BacSi;",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Must be passed. Leave it out and `tsc` complains right where it is used."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "typescript",
+       "lenh": "export function TheBacSi({ bacSi, noiBat = false }: TheBacSiProps) {",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "The default goes right here. React 19 no longer reads `defaultProps` on function components."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An old JavaScript project uses `propTypes` and moves to React 19. What happens on a wrong type?",
+      "dapAn": [
+       "Still a warning in the console, as before",
+       "The page stops with an error",
+       "Nothing, React 19 ignores them"
+      ],
+      "dung": 2,
+      "vi": "It is completely silent, so it is easy to believe you are still covered."
+     },
+     {
+      "hoi": "A child component needs to change a value it got through props. What do you do?",
+      "dapAn": [
+       "Let the parent change it, through a function it passes down",
+       "Assign the new value to the prop",
+       "Copy the prop to a global variable and edit that"
+      ],
+      "dung": 0,
+      "vi": "Data flows one way, from parent to child."
+     },
+     {
+      "hoi": "The component `Khung` receives `children`. What is that?",
+      "dapAn": [
+       "A list of every child component in the file",
+       "Everything between its opening and closing tags",
+       "The props without a declared type"
+      ],
+      "dung": 1,
+      "vi": "The type to use is `ReactNode`. It covers text, numbers and JSX."
+     }
+    ],
+    "dichTu": {
+     "before render: bs-1 bs-2 bs-3 bs-4 bs-5 bs-6": "trước render: bs-1 bs-2 bs-3 bs-4 bs-5 bs-6",
+     "after render : bs-6 bs-4 bs-1 bs-2 bs-3 bs-5": "sau render  : bs-6 bs-4 bs-1 bs-2 bs-3 bs-5"
+    }
+   }
+  },
+  "rx-1-3-danh-sach": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lễ tân ghi \"dị ứng penicillin\" cạnh tên một bác sĩ. Có người thêm bác sĩ mới lên đầu danh sách, và dòng ghi chú nhảy sang tên người khác. Không có lỗi nào hiện ra.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ghi chú đi theo ai",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Theo vị trí",
+         "mau": [
+          {
+           "v": "",
+           "t": "BS. Đỗ Thanh Tâm → "
+          },
+          {
+           "v": "xa",
+           "t": "\"dị ứng penicillin\""
+          },
+          {
+           "v": "",
+           "t": "\nBS. Nguyễn Minh An → \"\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"dị ứng penicillin\"",
+           "nghia": "Dùng `key={index}`: React nhớ \"dòng số 0\", nên ghi chú ở lại dòng đầu, dù dòng đó đã là người khác."
+          }
+         ]
+        },
+        {
+         "ten": "Theo id",
+         "mau": [
+          {
+           "v": "",
+           "t": "BS. Đỗ Thanh Tâm → \"\"\nBS. Nguyễn Minh An → "
+          },
+          {
+           "v": "ok",
+           "t": "\"dị ứng penicillin\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"dị ứng penicillin\"",
+           "nghia": "Dùng `key={bs.id}`: React dời cả dòng xuống, ghi chú đi cùng đúng người."
+          }
+         ]
+        },
+        {
+         "ten": "Quên key",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "Each child in a list should have a unique \"key\" prop."
+          },
+          {
+           "v": "",
+           "t": "\nCheck the render method of `DanhSachThieuKey`."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "Each child in a list",
+           "nghia": "Chỉ là cảnh báo, và danh sách vẫn hiện đủ. Đừng làm nó im bằng `index` nếu danh sách còn thay đổi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Biến dữ liệu thành danh sách",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "{danhSach.map((bs) => (\n  <TheBacSi key={bs.id} bacSi={bs} />\n))}",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Key đặt trên thẻ mà `map` trả về, không đặt bên trong component."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dữ liệu chưa có id vì người dùng vừa thêm dòng ngay trên trang. Lấy key ở đâu?",
+      "dapAn": [
+       "Tạo id một lần lúc thêm dòng rồi lưu lại",
+       "`key={Math.random()}` cho chắc là không trùng",
+       "Lấy tên người dùng gõ vào làm key"
+      ],
+      "dung": 0,
+      "vi": "Key tạo trong lúc vẽ thì lần nào cũng khác, nên React dựng lại hết và chữ đang gõ mất."
+     },
+     {
+      "hoi": "Khi nào `key={index}` là chấp nhận được?",
+      "dapAn": [
+       "Khi danh sách có ít hơn mười dòng",
+       "Khi đã bật Strict Mode để kiểm",
+       "Khi danh sách không bao giờ đổi và dòng không giữ gì"
+      ],
+      "dung": 2,
+      "vi": "Thêm, xoá, lọc hay sắp xếp đều làm vị trí đổi chủ."
+     },
+     {
+      "hoi": "Bên trong `TheBacSi` có đọc được key của chính nó không?",
+      "dapAn": [
+       "Không, trừ khi bật Strict Mode",
+       "Không, cần thì truyền thêm một prop",
+       "Được, qua `props.key`"
+      ],
+      "dung": 1,
+      "vi": "Key dành riêng cho React."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A receptionist writes an allergy note next to one doctor. Somebody adds a new doctor at the top, and the note jumps to the wrong name. No error appears.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Whom the note follows",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "By position",
+         "mau": [
+          {
+           "v": "",
+           "t": "Dr. Thanh Tam → "
+          },
+          {
+           "v": "xa",
+           "t": "\"penicillin allergy\""
+          },
+          {
+           "v": "",
+           "t": "\nDr. Minh An → \"\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"penicillin allergy\"",
+           "nghia": "With `key={index}` React remembers \"row 0\", so the note stays on the first row, whoever that is now."
+          }
+         ]
+        },
+        {
+         "ten": "By id",
+         "mau": [
+          {
+           "v": "",
+           "t": "Dr. Thanh Tam → \"\"\nDr. Minh An → "
+          },
+          {
+           "v": "ok",
+           "t": "\"penicillin allergy\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"penicillin allergy\"",
+           "nghia": "With `key={bs.id}` React moves the whole row down and the note stays with the right person."
+          }
+         ]
+        },
+        {
+         "ten": "No key",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "Each child in a list should have a unique \"key\" prop."
+          },
+          {
+           "v": "",
+           "t": "\nCheck the render method of `DanhSachThieuKey`."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "Each child in a list",
+           "nghia": "Only a warning, and the list still shows. Do not silence it with `index` if the list can change."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Turning data into a list",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "{danhSach.map((bs) => (\n  <TheBacSi key={bs.id} bacSi={bs} />\n))}",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "The key goes on the tag that `map` returns, not inside the component."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The rows have no id yet, the user has just added them on the page. Where does the key come from?",
+      "dapAn": [
+       "Create an id once, when the row is added, and store it",
+       "`key={Math.random()}`, so they never repeat",
+       "Use the name the user typed as the key"
+      ],
+      "dung": 0,
+      "vi": "A key made while rendering is new every time, so React rebuilds every row and the typing is lost."
+     },
+     {
+      "hoi": "When is `key={index}` acceptable?",
+      "dapAn": [
+       "When the list has fewer than ten rows",
+       "When Strict Mode is on to check it",
+       "When the list never changes and its rows hold nothing"
+      ],
+      "dung": 2,
+      "vi": "Adding, removing, filtering or sorting all give positions a new owner."
+     },
+     {
+      "hoi": "Can `TheBacSi` read its own key?",
+      "dapAn": [
+       "No, not unless Strict Mode is on",
+       "No, pass another prop if you need it",
+       "Yes, as `props.key`"
+      ],
+      "dung": 1,
+      "vi": "The key is for React alone."
+     }
+    ],
+    "dichTu": {
+     "Dr. Thanh Tam → \"penicillin allergy\"": "BS. Đỗ Thanh Tâm → \"dị ứng penicillin\"",
+     "Dr. Minh An → \"\"": "BS. Nguyễn Minh An → \"\"",
+     "Dr. Thanh Tam → \"\"": "BS. Đỗ Thanh Tâm → \"\"",
+     "Dr. Minh An → \"penicillin allergy\"": "BS. Nguyễn Minh An → \"dị ứng penicillin\""
+    }
+   }
+  },
+  "rx-2-3-object-array": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bấm \"Đổi tên\", màn hình đứng im. Bấm một nút chẳng liên quan, tên bỗng đổi. Dữ liệu đã sửa từ lần đầu, chỉ là React không hề hay biết.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "React so cái gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cùng một object",
+         "mau": [
+          {
+           "v": "",
+           "t": "sau khi bam Doi ten: Họ tên: "
+          },
+          {
+           "v": "xa",
+           "t": "Nguyễn Văn A"
+          },
+          {
+           "v": "",
+           "t": " | sau khi bam Viec khac: Họ tên: "
+          },
+          {
+           "v": "gv",
+           "t": "Trần Thị B"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Nguyễn Văn A",
+           "nghia": "Sửa thẳng rồi đưa lại chính object đó. React thấy vẫn là nó nên bỏ qua."
+          },
+          {
+           "v": "gv",
+           "t": "Trần Thị B",
+           "nghia": "Thứ khác làm trang vẽ lại, và thay đổi cũ mới lộ ra."
+          }
+         ]
+        },
+        {
+         "ten": "Bản mới",
+         "mau": [
+          {
+           "v": "",
+           "t": "Object.is(a, b)  // b = a "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nObject.is(a, c)  // c = {...a} "
+          },
+          {
+           "v": "ok",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Hai tên, một object. Với React là \"không có gì đổi\"."
+          },
+          {
+           "v": "ok",
+           "t": "false",
+           "nghia": "Trải ra một object mới thì React biết để vẽ lại."
+          }
+         ]
+        },
+        {
+         "ten": "sort",
+         "mau": [
+          {
+           "v": "",
+           "t": "'sort tra ve chinh a': "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ",\n'toSorted tra ve mang moi': "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "`sort` xếp lại ngay mảng cũ rồi trả về chính nó. Trông như có mảng mới mà không phải."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thay, đừng sửa",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "setBn({ ...bn, hoTen: 'Trần Thị B' })",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Chép mọi trường rồi ghi đè một trường."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return { ...lh, benhNhan: { ...lh.benhNhan, soDienThoai: so } };",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Dữ liệu lồng nhau thì chép từng tầng trên đường đi xuống. Chép một tầng thì tầng trong vẫn dùng chung với bản cũ."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return ds.map((bs) => (bs.id === id ? { ...bs, namKinhNghiem: soNam } : bs));",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Một phần tử trong mảng: chỉ nó được thay, các phần tử khác giữ nguyên."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn thêm một phần tử vào mảng trong state. Đưa gì cho hàm set?",
+      "dapAn": [
+       "Thứ mà `push` trả về",
+       "Mảng cũ, sau khi `push`",
+       "`[...ds, x]`"
+      ],
+      "dung": 2,
+      "vi": "`push` sửa mảng cũ, và trả về độ dài chứ không trả về mảng."
+     },
+     {
+      "hoi": "Có `const saoChep = { ...cu }`, rồi bạn sửa `saoChep.benhNhan.hoTen`. `cu` có bị đổi không?",
+      "dapAn": [
+       "Có, nhưng chỉ khi đang bật Strict Mode",
+       "Có, phần bên trong vẫn là một",
+       "Không, vì đó là một bản chép riêng"
+      ],
+      "dung": 1,
+      "vi": "Dấu ba chấm chỉ chép một tầng."
+     },
+     {
+      "hoi": "Trong Redux Toolkit người ta viết `state.items.push(x)`. Vì sao được?",
+      "dapAn": [
+       "Vì Immer biến nó thành một bản mới",
+       "Vì mảng trong Redux không phải mảng thật",
+       "Vì Redux không so sánh gì cả"
+      ],
+      "dung": 0,
+      "vi": "Bạn đang sửa một bản nháp. Ra ngoài `createSlice` thì luật cũ lại áp dụng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You click \"Rename\" and nothing happens. You click something unrelated and the name suddenly changes. The data was changed the first time. React simply never noticed.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What React compares",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Same object",
+         "mau": [
+          {
+           "v": "",
+           "t": "after Rename: Name: "
+          },
+          {
+           "v": "xa",
+           "t": "Nguyen Van A"
+          },
+          {
+           "v": "",
+           "t": " | after Other: Name: "
+          },
+          {
+           "v": "gv",
+           "t": "Tran Thi B"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Nguyen Van A",
+           "nghia": "The object was edited and handed back. React sees the same object and skips it."
+          },
+          {
+           "v": "gv",
+           "t": "Tran Thi B",
+           "nghia": "Something else redraws the page, and the old change turns up."
+          }
+         ]
+        },
+        {
+         "ten": "A new one",
+         "mau": [
+          {
+           "v": "",
+           "t": "Object.is(a, b)  // b = a "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nObject.is(a, c)  // c = {...a} "
+          },
+          {
+           "v": "ok",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Two names, one object. To React, \"nothing changed\"."
+          },
+          {
+           "v": "ok",
+           "t": "false",
+           "nghia": "Spread it into a new object and React knows to redraw."
+          }
+         ]
+        },
+        {
+         "ten": "sort",
+         "mau": [
+          {
+           "v": "",
+           "t": "'sort returns a itself': "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ",\n'toSorted returns a new array': "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "`sort` reorders the old array and returns it. It looks like a new one and is not."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Replace, do not edit",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "setBn({ ...bn, hoTen: 'Tran Thi B' })",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Copy every field, then overwrite one."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return { ...lh, benhNhan: { ...lh.benhNhan, soDienThoai: so } };",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "For nested data, copy each level on the way down. Copy only the outer one and the inner level is still shared with the old version."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "return ds.map((bs) => (bs.id === id ? { ...bs, namKinhNghiem: soNam } : bs));",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "One item in an array: only that one is replaced and the rest stay as they are."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You want to add an item to an array in state. What do you hand to the set function?",
+      "dapAn": [
+       "Whatever `push` returns",
+       "The old array, after a `push`",
+       "`[...ds, x]`"
+      ],
+      "dung": 2,
+      "vi": "`push` edits the old array, and it returns the length rather than the array."
+     },
+     {
+      "hoi": "You have `const saoChep = { ...cu }` and then edit `saoChep.benhNhan.hoTen`. Does `cu` change?",
+      "dapAn": [
+       "Yes, but only while Strict Mode is on",
+       "Yes, the inner part is still the same one",
+       "No, that is a separate copy"
+      ],
+      "dung": 1,
+      "vi": "The three dots copy one level only."
+     },
+     {
+      "hoi": "In Redux Toolkit people write `state.items.push(x)`. Why is that all right?",
+      "dapAn": [
+       "Because Immer turns it into a new copy",
+       "Because arrays in Redux are not real arrays",
+       "Because Redux does not compare anything"
+      ],
+      "dung": 0,
+      "vi": "You are editing a draft. Outside `createSlice` the usual rule applies again."
+     }
+    ],
+    "dichTu": {
+     "after Rename: Name: Nguyen Van A | after Other: Name: Tran Thi B": "sau khi bam Doi ten: Họ tên: Nguyễn Văn A | sau khi bam Viec khac: Họ tên: Trần Thị B",
+     "'sort returns a itself': true,": "'sort tra ve chinh a': true,",
+     "'toSorted returns a new array': true,": "'toSorted tra ve mang moi': true,",
+     "setBn({ ...bn, hoTen: 'Tran Thi B' })": "setBn({ ...bn, hoTen: 'Trần Thị B' })"
+    }
+   }
+  },
+  "rx-4-1-use-effect": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Đồng hồ trên trang chạy ba giây mà hiện sáu. Gỡ nó khỏi màn hình rồi, nó vẫn âm thầm chạy tiếp. Thiếu đúng một dòng: báo cho trình duyệt biết khi nào thì dừng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khi nào chạy, khi nào dọn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Mấy lần",
+         "mau": [
+          {
+           "v": "",
+           "t": "không mảng: "
+          },
+          {
+           "v": "xa",
+           "t": "4 lần"
+          },
+          {
+           "v": "",
+           "t": " · [] : "
+          },
+          {
+           "v": "ok",
+           "t": "1 lần"
+          },
+          {
+           "v": "",
+           "t": " · [bacSiId]: "
+          },
+          {
+           "v": "gv",
+           "t": "2 lần"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "4 lần",
+           "nghia": "Không ghi mảng: sau mỗi lần vẽ."
+          },
+          {
+           "v": "ok",
+           "t": "1 lần",
+           "nghia": "Mảng rỗng: chỉ sau lần hiện đầu tiên."
+          },
+          {
+           "v": "gv",
+           "t": "2 lần",
+           "nghia": "Có tên giá trị: lần đầu, và mỗi khi giá trị đó đổi."
+          }
+         ]
+        },
+        {
+         "ten": "Thứ tự",
+         "mau": [
+          {
+           "v": "",
+           "t": "cleanup: "
+          },
+          {
+           "v": "gv",
+           "t": "dọn"
+          },
+          {
+           "v": "",
+           "t": " tiêu đề \"BS. Nguyễn Minh An\"\neffect: "
+          },
+          {
+           "v": "ok",
+           "t": "đặt"
+          },
+          {
+           "v": "",
+           "t": " tiêu đề \"BS. Trần Thu Hà\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "dọn",
+           "nghia": "Khi đổi bác sĩ, phần dọn của lần trước chạy trước, với tên cũ."
+          },
+          {
+           "v": "ok",
+           "t": "đặt",
+           "nghia": "Rồi mới tới phần thiết lập với tên mới."
+          }
+         ]
+        },
+        {
+         "ten": "Quên dọn",
+         "mau": [
+          {
+           "v": "",
+           "t": "Thiếu cleanup: "
+          },
+          {
+           "v": "xa",
+           "t": "6 giây"
+          },
+          {
+           "v": "",
+           "t": " | lần tích: 6\nCó cleanup: "
+          },
+          {
+           "v": "ok",
+           "t": "3 giây"
+          },
+          {
+           "v": "",
+           "t": " | lần tích: 3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6 giây",
+           "nghia": "Lúc phát triển, Strict Mode thiết lập hai lần. Không ai dừng cái đầu nên có hai đồng hồ cùng cộng."
+          },
+          {
+           "v": "ok",
+           "t": "3 giây",
+           "nghia": "Trả về một hàm gọi `clearInterval` là đủ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Strict Mode thử phần dọn của bạn",
+     "gioiThieu": "Chỉ xảy ra lúc phát triển, ngay lần hiện đầu tiên.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "r",
+         "ten": "React",
+         "phu": "Strict"
+        },
+        {
+         "id": "e",
+         "ten": "Effect",
+         "phu": "useEffect"
+        },
+        {
+         "id": "k",
+         "ten": "Kênh nhắc",
+         "phu": "bên ngoài",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "r",
+         "den": "e",
+         "nhan": "setup",
+         "dong": "ngay sau khi component hiện lần đầu, nó chạy setup, rồi cleanup, rồi setup lần nữa"
+        },
+        {
+         "tu": "e",
+         "den": "k",
+         "nhan": "mở",
+         "dong": "effect: kết nối kênh nhắc lịch của BS. Nguyễn Minh An"
+        },
+        {
+         "tu": "e",
+         "den": "k",
+         "nhan": "đóng",
+         "dong": "cleanup: ngắt kênh của BS. Nguyễn Minh An"
+        },
+        {
+         "tu": "e",
+         "den": "k",
+         "nhan": "mở lại",
+         "ketQua": "duoc",
+         "dong": "effect: kết nối kênh nhắc lịch của BS. Nguyễn Minh An"
+        }
+       ],
+       "trong": "Bấm Chạy để xem ba bước.",
+       "ketLuan": "Dọn đúng thì mở hai lần cũng chỉ còn một kết nối. Chặn lần thứ hai bằng một lá cờ là giấu lỗi đi."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Mở và đóng nằm cạnh nhau",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const id = setInterval(() => {\nreturn () => clearInterval(id);",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Hàm trả về là phần dọn. React gọi nó trước lần thiết lập kế tiếp và khi gỡ component."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn tính tổng tiền từ danh sách đang có trong state. Có cần `useEffect` không?",
+      "dapAn": [
+       "Không, dùng một biến ở ngoài component",
+       "Cần, để tổng luôn khớp với danh sách",
+       "Không, tính thẳng trong lúc vẽ"
+      ],
+      "dung": 2,
+      "vi": "Effect để nói chuyện với thứ ngoài React, như tiêu đề tab hay bộ hẹn giờ."
+     },
+     {
+      "hoi": "Effect đọc `bacSiId` nhưng bạn để mảng rỗng. Đổi bác sĩ thì sao?",
+      "dapAn": [
+       "Effect vẫn chạy lại, vì React tự nhận ra",
+       "Effect giữ mãi bác sĩ đầu tiên",
+       "React báo lỗi và dừng trang"
+      ],
+      "dung": 1,
+      "vi": "Mảng đó phải ghi mọi giá trị mà effect đọc. Luật lint nhắc bạn khi thiếu."
+     },
+     {
+      "hoi": "Effect chạy hai lần lúc phát triển. Cách sửa đúng?",
+      "dapAn": [
+       "Viết phần dọn cho đúng",
+       "Dùng một `useRef` để chặn lần thứ hai",
+       "Tắt Strict Mode cho đỡ rối"
+      ],
+      "dung": 0,
+      "vi": "Người dùng rời trang rồi quay lại cũng gây ra đúng chuỗi đó trên trang thật."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The clock on the page has run for three seconds and shows six. Take it off the screen and it quietly keeps running. One line is missing: telling the browser when to stop.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "When it runs, when it cleans up",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "How often",
+         "mau": [
+          {
+           "v": "",
+           "t": "no array: "
+          },
+          {
+           "v": "xa",
+           "t": "4 runs"
+          },
+          {
+           "v": "",
+           "t": " · [] : "
+          },
+          {
+           "v": "ok",
+           "t": "1 run"
+          },
+          {
+           "v": "",
+           "t": " · [bacSiId]: "
+          },
+          {
+           "v": "gv",
+           "t": "2 runs"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "4 runs",
+           "nghia": "No array: after every render."
+          },
+          {
+           "v": "ok",
+           "t": "1 run",
+           "nghia": "Empty array: only after the first time it appears."
+          },
+          {
+           "v": "gv",
+           "t": "2 runs",
+           "nghia": "With a value listed: the first time, and whenever that value changes."
+          }
+         ]
+        },
+        {
+         "ten": "The order",
+         "mau": [
+          {
+           "v": "",
+           "t": "cleanup: "
+          },
+          {
+           "v": "gv",
+           "t": "clear"
+          },
+          {
+           "v": "",
+           "t": " title \"Dr. Minh An\"\neffect: "
+          },
+          {
+           "v": "ok",
+           "t": "set"
+          },
+          {
+           "v": "",
+           "t": " title \"Dr. Thu Ha\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "clear",
+           "nghia": "When the doctor changes, the previous cleanup runs first, with the old name."
+          },
+          {
+           "v": "ok",
+           "t": "set",
+           "nghia": "Then the setup runs with the new name."
+          }
+         ]
+        },
+        {
+         "ten": "No cleanup",
+         "mau": [
+          {
+           "v": "",
+           "t": "No cleanup: "
+          },
+          {
+           "v": "xa",
+           "t": "6 seconds"
+          },
+          {
+           "v": "",
+           "t": " | ticks: 6\nCleanup: "
+          },
+          {
+           "v": "ok",
+           "t": "3 seconds"
+          },
+          {
+           "v": "",
+           "t": " | ticks: 3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6 seconds",
+           "nghia": "In development Strict Mode sets it up twice. Nobody stops the first, so two timers add up."
+          },
+          {
+           "v": "ok",
+           "t": "3 seconds",
+           "nghia": "Returning a function that calls `clearInterval` is all it takes."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Strict Mode tests your cleanup",
+     "gioiThieu": "In development only, the first time the component appears.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "r",
+         "ten": "React",
+         "phu": "Strict"
+        },
+        {
+         "id": "e",
+         "ten": "Effect",
+         "phu": "useEffect"
+        },
+        {
+         "id": "k",
+         "ten": "Channel",
+         "phu": "outside",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "r",
+         "den": "e",
+         "nhan": "setup",
+         "dong": "right after the component first appears, it runs setup, then cleanup, then setup again"
+        },
+        {
+         "tu": "e",
+         "den": "k",
+         "nhan": "open",
+         "dong": "effect: connect the reminder channel of Dr. Minh An"
+        },
+        {
+         "tu": "e",
+         "den": "k",
+         "nhan": "close",
+         "dong": "cleanup: close the channel of Dr. Minh An"
+        },
+        {
+         "tu": "e",
+         "den": "k",
+         "nhan": "open again",
+         "ketQua": "duoc",
+         "dong": "effect: connect the reminder channel of Dr. Minh An"
+        }
+       ],
+       "trong": "Press Run to see the three steps.",
+       "ketLuan": "Clean up properly and two openings still leave one connection. Blocking the second with a flag only hides the fault."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Opening and closing side by side",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "const id = setInterval(() => {\nreturn () => clearInterval(id);",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "The returned function is the cleanup. React calls it before the next setup and when the component goes away."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You want the total of a list that is already in state. Do you need `useEffect`?",
+      "dapAn": [
+       "No, use a variable outside the component",
+       "Yes, so that the total follows the list",
+       "No, work it out while rendering"
+      ],
+      "dung": 2,
+      "vi": "Effects are for talking to things outside React, such as the tab title or a timer."
+     },
+     {
+      "hoi": "The effect reads `bacSiId`, yet you left the array empty. What happens when the doctor changes?",
+      "dapAn": [
+       "It runs again, React works it out",
+       "It is stuck with the first doctor",
+       "React reports an error and stops the page"
+      ],
+      "dung": 1,
+      "vi": "The array must list every value the effect reads. A lint rule reminds you when one is missing."
+     },
+     {
+      "hoi": "Your effect runs twice in development. What is the right fix?",
+      "dapAn": [
+       "Write a proper cleanup",
+       "Block the second run with a `useRef`",
+       "Turn Strict Mode off"
+      ],
+      "dung": 0,
+      "vi": "A visitor who leaves the page and comes back causes the same sequence on the live site."
+     }
+    ],
+    "dichTu": {
+     "no array: 4 runs · [] : 1 run · [bacSiId]: 2 runs": "không mảng: 4 lần · [] : 1 lần · [bacSiId]: 2 lần",
+     "cleanup: clear title \"Dr. Minh An\"": "cleanup: dọn tiêu đề \"BS. Nguyễn Minh An\"",
+     "effect: set title \"Dr. Thu Ha\"": "effect: đặt tiêu đề \"BS. Trần Thu Hà\"",
+     "No cleanup: 6 seconds | ticks: 6": "Thiếu cleanup: 6 giây | lần tích: 6",
+     "Cleanup: 3 seconds | ticks: 3": "Có cleanup: 3 giây | lần tích: 3",
+     "effect: connect the reminder channel of Dr. Minh An": "effect: kết nối kênh nhắc lịch của BS. Nguyễn Minh An",
+     "cleanup: close the channel of Dr. Minh An": "cleanup: ngắt kênh của BS. Nguyễn Minh An"
+    }
+   }
   }
  }
 }

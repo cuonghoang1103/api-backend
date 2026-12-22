@@ -1,0 +1,440 @@
+{
+ "_": {
+  "ten": "Vibe Coding",
+  "moTa": "Build software by telling AI what you want in plain language (a term coined by Andrej Karpathy in February 2025). This roadmap covers choosing tools (terminal agent, IDE, app builder), writing prompts and specs, managing context, version control, testing, debugging and security, so you go from idea to product quickly without creating junk."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Công cụ — Agent terminal (CLI)": {
+   "ten": "Tools: Terminal Agents (CLI)",
+   "tenNgan": "Terminal Agents"
+  },
+  "Công cụ — AI trong IDE": {
+   "ten": "Tools: AI in the IDE",
+   "tenNgan": "AI in the IDE"
+  },
+  "Công cụ — App builder (mô tả → app)": {
+   "ten": "Tools: App Builders (Description → App)",
+   "tenNgan": "App Builders"
+  },
+  "Lập kế hoạch trước khi code": {
+   "ten": "Plan Before You Code",
+   "tenNgan": "Plan Before You Code"
+  },
+  "Viết prompt hiệu quả": {
+   "ten": "Writing Effective Prompts",
+   "tenNgan": "Writing Effective Prompts"
+  },
+  "Ngữ cảnh & bộ nhớ dự án": {
+   "ten": "Project Context & Memory",
+   "tenNgan": "Project Context"
+  },
+  "Quy trình làm việc (workflow)": {
+   "ten": "Workflow",
+   "tenNgan": "Workflow"
+  },
+  "Version control với AI": {
+   "ten": "Version Control with AI",
+   "tenNgan": "Version Control with AI"
+  },
+  "Kiểm thử (testing)": {
+   "ten": "Testing",
+   "tenNgan": "Testing"
+  },
+  "Debug với AI": {
+   "ten": "Debugging with AI",
+   "tenNgan": "Debugging with AI"
+  },
+  "Bảo mật (đừng tạo rác nguy hiểm)": {
+   "ten": "Security (Don't Create Dangerous Junk)",
+   "tenNgan": "Security"
+  },
+  "Giới hạn & khi nào tự viết": {
+   "ten": "Limits & When to Write It Yourself",
+   "tenNgan": "Limits & Going Manual"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Nền tảng › Vibe coding là gì": {
+  "ten": "What Vibe Coding Is",
+  "moTa": "You describe what you want in natural language and let an LLM generate the code, focusing on results instead of typing every line. Karpathy coined \"vibe coding\" in February 2025."
+ },
+ "Nền tảng › Tư duy của vibe coder": {
+  "ten": "The Vibe Coder Mindset",
+  "moTa": "Treat AI as a partner: state what you want, let the AI generate, run and check, then refine. You are the director, not the typist."
+ },
+ "Nền tảng › Vibe coding vs Kỹ thuật có AI hỗ trợ": {
+  "ten": "Vibe Coding vs AI-Assisted Engineering",
+  "moTa": "Pure vibe coding (not reading the code) suits prototypes. Real products need \"AI-assisted engineering,\" where you still read, understand, and verify everything."
+ },
+ "Nền tảng › Vẫn cần nền tảng lập trình": {
+  "ten": "You Still Need Programming Fundamentals",
+  "moTa": "You need enough understanding to read and check the code AI generates. Otherwise you pile up bugs and technical debt without knowing it."
+ },
+ "Nền tảng › Chọn tech stack phổ biến": {
+  "ten": "Pick a Popular Tech Stack",
+  "moTa": "Popular stacks (React/Next.js, Node, Postgres, and so on) have plenty of training data, so AI generates better code for them than for niche stacks."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Công cụ — Agent terminal (CLI) › Claude Code": {
+  "ten": "Claude Code",
+  "moTa": "Anthropic's agentic CLI: it reads and edits the codebase, runs commands, and uses MCP on its own. See the detailed roadmap."
+ },
+ "Công cụ — Agent terminal (CLI) › OpenAI Codex": {
+  "ten": "OpenAI Codex",
+  "moTa": "OpenAI's coding agent, which runs in the terminal, in an IDE, or in the cloud."
+ },
+ "Công cụ — Agent terminal (CLI) › Gemini CLI": {
+  "ten": "Gemini CLI",
+  "moTa": "Google's open-source terminal agent, using Gemini models."
+ },
+ "Công cụ — Agent terminal (CLI) › OpenClaw (tự host 24/7)": {
+  "ten": "OpenClaw (Self-Hosted 24/7)",
+  "moTa": "Run a coding agent 24/7 and connect it to WhatsApp/Telegram, so you can drive vibe coding from your phone."
+ },
+ "Công cụ — Agent terminal (CLI) › Thực hành chặng: Công cụ — Agent terminal": {
+  "ten": "Stage Practice: Terminal Agents",
+  "moTa": "You can do the main work of the \"Terminal Agents\" stage on your own."
+ },
+ "Công cụ — Agent terminal (CLI) › Kiểm tra chặng: Công cụ — Agent terminal": {
+  "ten": "Stage Check: Terminal Agents",
+  "moTa": "You know which parts of \"Terminal Agents\" you have mastered and which to revisit."
+ },
+ "Công cụ — AI trong IDE › Cursor": {
+  "ten": "Cursor",
+  "moTa": "A VS Code fork with deeply integrated AI agents: chat, multi-file edits, Composer/Agent mode."
+ },
+ "Công cụ — AI trong IDE › GitHub Copilot": {
+  "ten": "GitHub Copilot",
+  "moTa": "Suggestions and an agent in VS Code/JetBrains, integrated with GitHub. It has an Agent mode and code review."
+ },
+ "Công cụ — AI trong IDE › Windsurf": {
+  "ten": "Windsurf",
+  "moTa": "An agentic IDE (Codeium) whose \"Cascade\" flow makes multi-step edits automatically."
+ },
+ "Công cụ — AI trong IDE › ChatGPT / Gemini (trợ lý chat)": {
+  "ten": "ChatGPT / Gemini (Chat Assistants)",
+  "moTa": "Paste code, ask for ideas, and brainstorm architecture. They complement an agent and do not replace it."
+ },
+ "Công cụ — AI trong IDE › Thực hành chặng: Công cụ — AI trong IDE": {
+  "ten": "Stage Practice: AI in the IDE",
+  "moTa": "You can do the main work of the \"AI in the IDE\" stage on your own."
+ },
+ "Công cụ — AI trong IDE › Kiểm tra chặng: Công cụ — AI trong IDE": {
+  "ten": "Stage Check: AI in the IDE",
+  "moTa": "You know which parts of \"AI in the IDE\" you have mastered and which to revisit."
+ },
+ "Công cụ — App builder (mô tả → app) › Lovable": {
+  "ten": "Lovable",
+  "moTa": "Describe it and get a working full-stack web app (React + Supabase), deployed with one click."
+ },
+ "Công cụ — App builder (mô tả → app) › Bolt.new": {
+  "ten": "Bolt.new",
+  "moTa": "From StackBlitz: generates and runs full-stack apps right in the browser (WebContainers)."
+ },
+ "Công cụ — App builder (mô tả → app) › v0 by Vercel": {
+  "ten": "V0 by Vercel",
+  "moTa": "Generates React/Tailwind/shadcn UI from a prompt or an image and deploys straight to Vercel."
+ },
+ "Công cụ — App builder (mô tả → app) › Replit Agent": {
+  "ten": "Replit Agent",
+  "moTa": "A cloud IDE plus an agent that builds apps from a description, with a database and hosting included."
+ },
+ "Công cụ — App builder (mô tả → app) › Thực hành chặng: Công cụ — App builder": {
+  "ten": "Stage Practice: App Builders",
+  "moTa": "You can do the main work of the \"App Builders\" stage on your own."
+ },
+ "Công cụ — App builder (mô tả → app) › Kiểm tra chặng: Công cụ — App builder": {
+  "ten": "Stage Check: App Builders",
+  "moTa": "You know which parts of \"App Builders\" you have mastered and which to revisit."
+ },
+ "Lập kế hoạch trước khi code › Lập kế hoạch trước khi code": {
+  "ten": "Plan Before You Code",
+  "moTa": "Discuss architecture, features, and constraints with the AI FIRST, then generate code. Many agents have a \"Plan mode.\""
+ },
+ "Lập kế hoạch trước khi code › Chia MVP thành từng phase": {
+  "ten": "Split the MVP into Phases",
+  "moTa": "Define the MVP and break it into small phases that each run. Do not ask the AI to build the whole app at once."
+ },
+ "Lập kế hoạch trước khi code › Spec-driven development (SDD)": {
+  "ten": "Spec-Driven Development (SDD)",
+  "moTa": "Write a spec (goals, API, examples) as the source of truth and let the AI implement it. See GitHub Spec Kit."
+ },
+ "Lập kế hoạch trước khi code › Bảo AI \"suy nghĩ\" trước bài khó": {
+  "ten": "Ask the AI to Think Before Hard Problems",
+  "moTa": "For a complex problem, ask the AI to brainstorm or list options before it codes. The quality is much better."
+ },
+ "Lập kế hoạch trước khi code › Thực hành chặng: Lập kế hoạch trước khi code": {
+  "ten": "Stage Practice: Plan Before You Code",
+  "moTa": "You can do the main work of the \"Plan Before You Code\" stage on your own."
+ },
+ "Lập kế hoạch trước khi code › Kiểm tra chặng: Lập kế hoạch trước khi code": {
+  "ten": "Stage Check: Plan Before You Code",
+  "moTa": "You know which parts of \"Plan Before You Code\" you have mastered and which to revisit."
+ },
+ "Viết prompt hiệu quả › Nguyên tắc viết prompt": {
+  "ten": "Principles of Writing Prompts",
+  "moTa": "Be clear, give context, give examples, and split the work into steps. A good prompt leads to good code."
+ },
+ "Viết prompt hiệu quả › Cụ thể, đừng mơ hồ": {
+  "ten": "Be Specific, Not Vague",
+  "moTa": "\"Add a Google sign-in button in the top right of the header, styled to the design system\" beats \"do the auth part.\""
+ },
+ "Viết prompt hiệu quả › Một việc một lúc": {
+  "ten": "One Task at a Time",
+  "moTa": "Hand over one clear task at a time instead of five at once. The AI strays less and it is easier to check."
+ },
+ "Viết prompt hiệu quả › Khung \"Act as...\"": {
+  "ten": "The \"Act As...\" Pattern",
+  "moTa": "Assign a role (\"act as a senior security engineer\") to steer the tone and focus of the answer."
+ },
+ "Viết prompt hiệu quả › Cho ví dụ, mockup, ảnh": {
+  "ten": "Give Examples, Mockups, and Images",
+  "moTa": "Paste mockups, screenshots, code samples, and reference files so the AI follows what you mean."
+ },
+ "Viết prompt hiệu quả › Thực hành chặng: Viết prompt hiệu quả": {
+  "ten": "Stage Practice: Writing Effective Prompts",
+  "moTa": "You can do the main work of the \"Writing Effective Prompts\" stage on your own."
+ },
+ "Viết prompt hiệu quả › Kiểm tra chặng: Viết prompt hiệu quả": {
+  "ten": "Stage Check: Writing Effective Prompts",
+  "moTa": "You know which parts of \"Writing Effective Prompts\" you have mastered and which to revisit."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Ngữ cảnh (context) là gì": {
+  "ten": "What Context Is",
+  "moTa": "The AI only knows what is in its context window. Give it the right files and information and avoid stuffing in junk."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › File ngữ cảnh dự án": {
+  "ten": "Project Context Files",
+  "moTa": "CLAUDE.md / AGENTS.md / .cursor/rules record conventions, architecture, and build commands. Update them often."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Ghi lại style & quy ước code": {
+  "ten": "Write Down Your Code Style and Conventions",
+  "moTa": "If you have style or coding preferences, write them down for the AI to follow so you do not repeat them every time."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Nói AI điều KHÔNG được làm": {
+  "ten": "Tell the AI What NOT to Do",
+  "moTa": "Based on earlier sessions, list \"do not do X\" rules (do not change the schema, do not install new libraries, and so on) in the context file."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Skills — tái dùng của người khác": {
+  "ten": "Skills: Reuse Other People's Work",
+  "moTa": "Load community \"skills\" or prompt packs so the agent handles a kind of task properly (design, review, and so on)."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Cài & dùng MCP": {
+  "ten": "Install and Use MCP",
+  "moTa": "Model Context Protocol gives the agent real tools: a browser (Playwright), databases, GitHub, and APIs."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Thực hành chặng: Ngữ cảnh & bộ nhớ dự án": {
+  "ten": "Stage Practice: Project Context",
+  "moTa": "You can do the main work of the \"Project Context\" stage on your own."
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Kiểm tra chặng: Ngữ cảnh & bộ nhớ dự án": {
+  "ten": "Stage Check: Project Context",
+  "moTa": "You know which parts of \"Project Context\" you have mastered and which to revisit."
+ },
+ "Quy trình làm việc (workflow) › Làm từng bước nhỏ": {
+  "ten": "Work in Small Steps",
+  "moTa": "Build one small feature at a time and move on only when it runs. This is easier to control and to roll back."
+ },
+ "Quy trình làm việc (workflow) › Giữ code modular, module nhỏ": {
+  "ten": "Keep Code Modular, with Small Modules",
+  "moTa": "Tell the AI to split code into small files and modules. They are easier to read and test, and errors spread less."
+ },
+ "Quy trình làm việc (workflow) › Dùng subagents": {
+  "ten": "Use Subagents",
+  "moTa": "Split large work among specialized subagents (research, fix, review) for better coverage and quality."
+ },
+ "Quy trình làm việc (workflow) › Dọn & mở phiên mới cho việc khác": {
+  "ten": "Clean up and Open a New Session for Other Work",
+  "moTa": "For an unrelated task, clear the context (/clear) or open a new session so the AI does not get confused."
+ },
+ "Quy trình làm việc (workflow) › Fail 3 lần → mở chat mới": {
+  "ten": "Fails 3 Times: Open a New Chat",
+  "moTa": "If it is still wrong after about 3 prompts, stop, open a clean session, and describe the problem again. This usually breaks the error loop."
+ },
+ "Quy trình làm việc (workflow) › Thực hành chặng: Quy trình làm việc": {
+  "ten": "Stage Practice: Workflow",
+  "moTa": "You can do the main work of the \"Workflow\" stage on your own."
+ },
+ "Quy trình làm việc (workflow) › Kiểm tra chặng: Quy trình làm việc": {
+  "ten": "Stage Check: Workflow",
+  "moTa": "You know which parts of \"Workflow\" you have mastered and which to revisit."
+ },
+ "Version control với AI › Làm chủ version control (Git)": {
+  "ten": "Master Version Control (Git)",
+  "moTa": "Git is the safety net when you let AI edit code: commit, branch, revert. See the Git & GitHub roadmap."
+ },
+ "Version control với AI › Commit thường xuyên": {
+  "ten": "Commit Often",
+  "moTa": "Commit after EVERY task the AI finishes and that runs, so you can roll back easily when the AI breaks something."
+ },
+ "Version control với AI › Bắt đầu feature với git slate sạch": {
+  "ten": "Start Each Feature with a Clean Working Tree",
+  "moTa": "Start every new feature from a clean working tree so the AI's diff is clear and easy to review."
+ },
+ "Version control với AI › Revert bằng Git, không dùng AI": {
+  "ten": "Revert with Git, Not with the AI",
+  "moTa": "When you need to go back, use git (reset/revert/checkout). It is more reliable than the agent's \"undo.\""
+ },
+ "Version control với AI › Nhờ AI làm git/gh CLI": {
+  "ten": "Ask the AI to Use Git and the gh CLI",
+  "moTa": "Let the agent run git and the GitHub CLI (create branches and pull requests, resolve conflicts), but review before you push."
+ },
+ "Version control với AI › Thực hành chặng: Version control với AI": {
+  "ten": "Stage Practice: Version Control with AI",
+  "moTa": "You can do the main work of the \"Version Control with AI\" stage on your own."
+ },
+ "Version control với AI › Kiểm tra chặng: Version control với AI": {
+  "ten": "Stage Check: Version Control with AI",
+  "moTa": "You know which parts of \"Version Control with AI\" you have mastered and which to revisit."
+ },
+ "Kiểm thử (testing) › Kiểm thử với AI": {
+  "ten": "Testing with AI",
+  "moTa": "Have the AI write and run tests. They are the safeguard so AI-generated code does not quietly break the system."
+ },
+ "Kiểm thử (testing) › Test-Driven Development với AI": {
+  "ten": "Test-Driven Development with AI",
+  "moTa": "Write tests first (or let the AI write them from a spec), then let the AI code until the tests pass. This ties the AI to the actual requirements."
+ },
+ "Kiểm thử (testing) › Bảo AI viết e2e test": {
+  "ten": "Ask the AI to Write e2e Tests",
+  "moTa": "End-to-end tests (Playwright/Cypress) simulate real users and keep the product stable while you vibe quickly."
+ },
+ "Kiểm thử (testing) › Có bug → viết breaking test rồi fix": {
+  "ten": "Found a Bug: Write a Failing Test, Then Fix",
+  "moTa": "Have the AI write a test that reproduces the bug (red), then fix it until it passes (green). This stops the bug from coming back."
+ },
+ "Kiểm thử (testing) › Có test rồi → refactor đều": {
+  "ten": "With Tests in Place: Refactor Regularly",
+  "moTa": "Tests are the safety net for refactoring. Regularly ask the AI to clean up and optimize the codebase."
+ },
+ "Kiểm thử (testing) › Thực hành chặng: Kiểm thử": {
+  "ten": "Stage Practice: Testing",
+  "moTa": "You can do the main work of the \"Testing\" stage on your own."
+ },
+ "Kiểm thử (testing) › Kiểm tra chặng: Kiểm thử": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "Debug với AI › Debug cùng AI": {
+  "ten": "Debug with the AI",
+  "moTa": "Give the AI enough facts (logs, errors, steps to reproduce) so it can narrow down and fix the right place."
+ },
+ "Debug với AI › Dán nguyên error message": {
+  "ten": "Paste the Exact Error Message",
+  "moTa": "Copy the error message and stack trace exactly as they are for the AI. That is usually enough for it to fix the problem itself."
+ },
+ "Debug với AI › Bảo AI thêm log": {
+  "ten": "Ask the AI to Add Logging",
+  "moTa": "When an error is unclear, ask the AI to insert logs around the suspect area to expose the cause faster."
+ },
+ "Debug với AI › Lỗi dai → liệt kê nguyên nhân": {
+  "ten": "Stubborn Bug: List the Possible Causes",
+  "moTa": "If fixes keep failing, tell the AI to list the possible causes and rule them out one by one."
+ },
+ "Debug với AI › Định kỳ nhờ AI review & refactor": {
+  "ten": "Regularly Ask the AI to Review and Refactor",
+  "moTa": "Have the AI scan the whole codebase for duplicated code, overly long functions, and code smells, then restructure with tests in place."
+ },
+ "Debug với AI › Thực hành chặng: Debug với AI": {
+  "ten": "Stage Practice: Debugging with AI",
+  "moTa": "You can do the main work of the \"Debugging with AI\" stage on your own."
+ },
+ "Debug với AI › Kiểm tra chặng: Debug với AI": {
+  "ten": "Stage Check: Debugging with AI",
+  "moTa": "You know which parts of \"Debugging with AI\" you have mastered and which to revisit."
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Nguyên tắc bảo mật khi vibe": {
+  "ten": "Security Principles When Vibe Coding",
+  "moTa": "AI-generated code can contain vulnerabilities. Validate input, set permissions, update dependencies, and always check."
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Không hardcode secret — dùng env": {
+  "ten": "Do Not Hardcode Secrets: Use Env Vars",
+  "moTa": "Keep API keys and passwords in environment variables and add them to .gitignore. Do not let the AI commit them to the repo."
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Bắt AI làm security audit": {
+  "ten": "Ask the AI for a Security Audit",
+  "moTa": "Ask the AI to scan for vulnerabilities (injection, XSS, auth, leaked secrets) before you release."
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Đọc diff trước khi merge": {
+  "ten": "Read the Diff Before You Merge",
+  "moTa": "Do not blindly \"Accept All.\" Read and understand every change. You are responsible for the code, not the AI."
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Thực hành chặng: Bảo mật": {
+  "ten": "Stage Practice: Security",
+  "moTa": "You can do the main work of the \"Security\" stage on your own."
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Kiểm tra chặng: Bảo mật": {
+  "ten": "Stage Check: Security",
+  "moTa": "You know which parts of \"Security\" you have mastered and which to revisit."
+ },
+ "Giới hạn & khi nào tự viết › Nợ kỹ thuật & \"70% problem\"": {
+  "ten": "Technical Debt and the \"70% Problem\"",
+  "moTa": "AI gets you about 70% of the way very quickly. The last 30% (edge cases, architecture, optimization) needs a person who understands deeply."
+ },
+ "Giới hạn & khi nào tự viết › Ảo giác (hallucination) & xác thực": {
+  "ten": "Hallucinations and Verification",
+  "moTa": "AI can invent APIs or libraries that do not exist. Always check the official documentation and run the code."
+ },
+ "Giới hạn & khi nào tự viết › Chi phí token & rate limit": {
+  "ten": "Token Cost and Rate Limits",
+  "moTa": "Agents use many tokens. Track costs, compact the context, and pick a model that fits the job (a small one for easy work)."
+ },
+ "Giới hạn & khi nào tự viết › Khi nào nên tự viết": {
+  "ten": "When to Write It Yourself",
+  "moTa": "Sensitive core logic, high performance, strict security, and large systems need architecture and human hands. Vibe coding suits prototypes and MVPs."
+ },
+ "Giới hạn & khi nào tự viết › Thực hành chặng: Giới hạn & khi nào tự viết": {
+  "ten": "Stage Practice: Limits & Going Manual",
+  "moTa": "You can do the main work of the \"Limits & Going Manual\" stage on your own."
+ },
+ "Giới hạn & khi nào tự viết › Kiểm tra chặng: Giới hạn & khi nào tự viết": {
+  "ten": "Stage Check: Limits & Going Manual",
+  "moTa": "You know which parts of \"Limits & Going Manual\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: một ứng dụng nhỏ xây cùng AI mà bạn giải thích được từng phần": {
+  "ten": "Project: A Small App Built with AI Where You Can Explain Every Part",
+  "moTa": "You build an application with AI and still own the code."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Lộ trình Claude Code": {
+  "ten": "Claude Code Roadmap",
+  "moTa": "Go deep on the strongest terminal agent: slash commands, MCP, hooks, subagents, skills, and plugins."
+ },
+ "Tiếp tục học › Lộ trình OpenClaw": {
+  "ten": "OpenClaw Roadmap",
+  "moTa": "Self-host an agent that runs 24/7 and control it through messaging channels."
+ },
+ "Tiếp tục học › Nền tảng phỏng vấn & giải thuật": {
+  "ten": "Interview and Algorithm Fundamentals",
+  "moTa": "Vibe coding cannot replace algorithmic thinking. Practice it for interviews and to master the fundamentals."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

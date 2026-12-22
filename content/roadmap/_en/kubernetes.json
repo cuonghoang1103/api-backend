@@ -1,0 +1,548 @@
+{
+ "_": {
+  "ten": "Kubernetes",
+  "moTa": "The full Kubernetes path: architecture, cluster setup, workloads (Pod, Deployment, StatefulSet, Job), configuration management, services and networking, security, resource management and scheduling, autoscaling, storage, monitoring and observability, and advanced deployment patterns (GitOps, Helm, canary)."
+ },
+ "_chang": {
+  "Giới thiệu & Kiến trúc": {
+   "ten": "Introduction & Architecture",
+   "tenNgan": "Intro & Architecture"
+  },
+  "Cài đặt Cluster": {
+   "ten": "Cluster Setup",
+   "tenNgan": "Cluster Setup"
+  },
+  "Workload": {
+   "ten": "Workload",
+   "tenNgan": "Workload"
+  },
+  "Configuration Management": {
+   "ten": "Configuration Management",
+   "tenNgan": "Configuration Management"
+  },
+  "Service & Networking": {
+   "ten": "Service & Networking",
+   "tenNgan": "Service & Networking"
+  },
+  "Bảo mật": {
+   "ten": "Security",
+   "tenNgan": "Security"
+  },
+  "Resource Management & Scheduling": {
+   "ten": "Resource Management & Scheduling",
+   "tenNgan": "Resources & Scheduling"
+  },
+  "Autoscaling & Storage": {
+   "ten": "Autoscaling & Storage",
+   "tenNgan": "Autoscaling & Storage"
+  },
+  "Monitoring & Observability": {
+   "ten": "Monitoring & Observability",
+   "tenNgan": "Monitoring & Observability"
+  },
+  "Deployment Pattern & Ecosystem": {
+   "ten": "Deployment Pattern & Ecosystem",
+   "tenNgan": "Deployment & Ecosystem"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Giới thiệu & Kiến trúc › Overview & Why use Kubernetes": {
+  "ten": "Overview & Why Use Kubernetes",
+  "moTa": "Automatic container orchestration: self-healing, scaling and rolling updates."
+ },
+ "Giới thiệu & Kiến trúc › Key Concepts & Terminology": {
+  "ten": "Key Concepts & Terminology",
+  "moTa": "Control plane (API server, etcd, scheduler, controller manager), nodes and the kubelet."
+ },
+ "Giới thiệu & Kiến trúc › Các công cụ điều phối Container thay thế": {
+  "ten": "Alternative Container Orchestration Tools",
+  "moTa": "Explore alternatives to Kubernetes such as Docker Swarm, HashiCorp Nomad and Apache Mesos. Knowing each platform's strengths and limits helps you pick the right tool for a real problem."
+ },
+ "Giới thiệu & Kiến trúc › Nền tảng Container và OCI Runtime": {
+  "ten": "Container Fundamentals and OCI Runtimes",
+  "moTa": "Explore the container architecture beneath Kubernetes: the Docker container runtime, the OCI (Open Container Initiative) and CRI implementations (containerd, CRI-O). Mastering this layer helps you debug and tune container performance."
+ },
+ "Giới thiệu & Kiến trúc › Custom Controllers": {
+  "ten": "Custom Controllers",
+  "moTa": "A custom controller is a control loop that continuously compares actual state with desired state and takes corrective action. Use client-go or Kubebuilder/Operator SDK to build controllers for Custom Resource Definitions."
+ },
+ "Giới thiệu & Kiến trúc › Custom Schedulers và Extenders": {
+  "ten": "Custom Schedulers and Extenders",
+  "moTa": "Kubernetes lets you run several schedulers at once or extend the default scheduler through the Scheduler Extender API. A custom scheduler fits when you need to place Pods by cost, geographic location or special hardware requirements the default scheduler does not support."
+ },
+ "Giới thiệu & Kiến trúc › Kubernetes Extensions và APIs": {
+  "ten": "Kubernetes Extensions and APIs",
+  "moTa": "Kubernetes offers many extension points: API Machinery to add resource types, Admission Controllers and Webhooks to intervene in the resource creation lifecycle, and Device Plugins to manage special hardware such as GPUs, FPGAs or SmartNICs."
+ },
+ "Giới thiệu & Kiến trúc › Các khái niệm và thuật ngữ cốt lõi": {
+  "ten": "Core Concepts and Terminology",
+  "moTa": "Master the Kubernetes vocabulary: Pod, Node, Cluster, Control Plane, Worker, Namespace, Label, Selector, Annotation. It is the foundation for understanding every component that follows."
+ },
+ "Giới thiệu & Kiến trúc › Các khái niệm và thuật ngữ nền tảng": {
+  "ten": "Foundational Concepts and Terminology",
+  "moTa": "Master the basic building blocks: Pod (the smallest unit), Node (a worker machine), Control Plane (manages the cluster), Cluster, Namespace (resource isolation). Understand how the components interact before going deep into each topic."
+ },
+ "Giới thiệu & Kiến trúc › Thực hành chặng: Giới thiệu & Kiến trúc": {
+  "ten": "Stage Practice: Intro & Architecture",
+  "moTa": "You can do the main work of the \"Intro & Architecture\" stage on your own."
+ },
+ "Giới thiệu & Kiến trúc › Kiểm tra chặng: Giới thiệu & Kiến trúc": {
+  "ten": "Stage Check: Intro & Architecture",
+  "moTa": "You know which parts of \"Intro & Architecture\" you have mastered and which to revisit."
+ },
+ "Cài đặt Cluster › kubectl & Local Cluster (minikube/kind)": {
+  "ten": "kubectl & Local Cluster (minikube/kind)",
+  "moTa": "Set up a local cluster to learn and test before going to production."
+ },
+ "Cài đặt Cluster › Managed Providers (EKS/GKE/AKS)": {
+  "ten": "Managed Providers (EKS/GKE/AKS)",
+  "moTa": "The cloud runs the control plane for you, so there is less infrastructure to operate for K8s."
+ },
+ "Cài đặt Cluster › Deploying First Application": {
+  "ten": "Deploying First Application",
+  "moTa": "kubectl apply -f deploys a simple app to get you used to the workflow."
+ },
+ "Cài đặt Cluster › Quản lý Multi-Cluster": {
+  "ten": "Multi-Cluster Management",
+  "moTa": "Managing several clusters at once needs a strategy for federation, unified configuration management and centralized monitoring. Tools such as Rancher, Tanzu, Lens or Cluster API reduce the complexity of synchronizing policy, workloads and identity across clusters."
+ },
+ "Cài đặt Cluster › Chọn Managed Provider phù hợp": {
+  "ten": "Choosing a Managed Provider",
+  "moTa": "Compare the cost, features and complexity of EKS, GKE, AKS and DOKS, then choose a provider based on budget, cloud infrastructure and team skills."
+ },
+ "Cài đặt Cluster › Cài đặt Local Cluster": {
+  "ten": "Setting up a Local Cluster",
+  "moTa": "Set up a local learning environment with minikube, kind or k3d: free, risk-free, and you practice right on your own machine."
+ },
+ "Cài đặt Cluster › Self-hosted hay Managed Cluster?": {
+  "ten": "Self-Hosted or Managed Cluster?",
+  "moTa": "Compare cost, operational complexity and level of control between installing it yourself (kubeadm) and using a managed service (EKS/GKE/AKS), and decide what suits each stage of a project."
+ },
+ "Cài đặt Cluster › Cài đặt Control Plane": {
+  "ten": "Installing the Control Plane",
+  "moTa": "Install the control plane (kube-apiserver, etcd, controller-manager, scheduler) by hand with kubeadm or binaries, and understand the cluster's internal architecture in depth."
+ },
+ "Cài đặt Cluster › Thêm và quản lý Worker Nodes": {
+  "ten": "Adding and Managing Worker Nodes",
+  "moTa": "Join nodes to the cluster, configure kubelet and kube-proxy, manage the node lifecycle and handle NotReady nodes, as in real cluster operations."
+ },
+ "Cài đặt Cluster › Thiết lập Cluster (kubeadm / k3s)": {
+  "ten": "Setting up a Cluster (kubeadm / k3s)",
+  "moTa": "Use kubeadm to create a production-grade cluster, or k3s for lightweight environments (edge, CI). Be clear on the difference between a learning environment (minikube/kind) and how Kubernetes infrastructure is really set up."
+ },
+ "Cài đặt Cluster › Thực hành chặng: Cài đặt Cluster": {
+  "ten": "Stage Practice: Cluster Setup",
+  "moTa": "You can do the main work of the \"Cluster Setup\" stage on your own."
+ },
+ "Cài đặt Cluster › Kiểm tra chặng: Cài đặt Cluster": {
+  "ten": "Stage Check: Cluster Setup",
+  "moTa": "You know which parts of \"Cluster Setup\" you have mastered and which to revisit."
+ },
+ "Workload › Pods & ReplicaSets": {
+  "ten": "Pods & ReplicaSets",
+  "moTa": "A Pod is the smallest unit (one or more containers sharing network and storage). A ReplicaSet keeps the number of replicas stable."
+ },
+ "Workload › Deployments": {
+  "ten": "Deployments",
+  "moTa": "Manages ReplicaSets plus rolling updates and rollbacks; the standard way to run a stateless app."
+ },
+ "Workload › StatefulSets": {
+  "ten": "StatefulSets",
+  "moTa": "For stateful workloads (databases): Pods have stable names and storage, and start in order."
+ },
+ "Workload › Jobs & CronJobs": {
+  "ten": "Jobs & CronJobs",
+  "moTa": "Run a task once until it finishes (Job) or on a schedule (CronJob)."
+ },
+ "Workload › DaemonSets": {
+  "ten": "DaemonSets",
+  "moTa": "A DaemonSet ensures one copy of a Pod runs on every Node (or a subset) in the cluster. Use it for agents such as log collectors, monitoring exporters and network plugins, which must be present on every machine."
+ },
+ "Workload › Jobs — Tác vụ chạy đến hoàn thành": {
+  "ten": "Jobs: Run-to-Completion Tasks",
+  "moTa": "A Job creates Pods that run until they complete successfully, unlike a Deployment, which runs continuously. It suits batch tasks, migrations and one-off processing. Understand restartPolicy and backoffLimit to handle failures correctly."
+ },
+ "Workload › CronJobs — Tác vụ lập lịch": {
+  "ten": "CronJobs: Scheduled Tasks",
+  "moTa": "A CronJob schedules Jobs to run periodically using cron syntax. Use it for regular backups, automated reports and cleaning up resources. Configure concurrencyPolicy to avoid overlap when a Job runs long."
+ },
+ "Workload › Pod Specification chi tiết": {
+  "ten": "Pod Specification in Detail",
+  "moTa": "Go deep into the Pod spec: container ports, environment variables, volume mounts, init containers, lifecycle hooks. Most important are startupProbe, livenessProbe and readinessProbe, Kubernetes' trio for self-checking and recovery."
+ },
+ "Workload › ReplicaSet Controller": {
+  "ten": "ReplicaSet Controller",
+  "moTa": "A ReplicaSet makes sure the number of Pod replicas always matches the spec. Learn how this controller works with label selectors, how it handles a deleted Pod or a failed Node, and its role in the ReplicaSet ecosystem."
+ },
+ "Workload › Deployment Controller": {
+  "ten": "Deployment Controller",
+  "moTa": "A Deployment manages ReplicaSets and adds two important capabilities: rolling updates (no-downtime updates) and rollbacks (return to an older version). Revision history stores changes so you can compare and restore easily."
+ },
+ "Workload › Các loại Workload cơ bản": {
+  "ten": "Basic Workload Types",
+  "moTa": "Learn the 3 foundational objects: Pod (the smallest unit), ReplicaSet (maintains the number of copies) and Deployment (manages rollouts). They are the backbone of every Kubernetes application."
+ },
+ "Workload › Ứng dụng Stateful": {
+  "ten": "Stateful Applications",
+  "moTa": "Run databases and message queues on Kubernetes with a StatefulSet, which gives each Pod a stable network identity, ordered deployment and persistent storage."
+ },
+ "Workload › Chạy và quản lý Ứng dụng": {
+  "ten": "Running and Managing Applications",
+  "moTa": "The real workflow for operating an application on a cluster: get the image into the cluster, scale up and down, update versions, check status and troubleshoot with kubectl."
+ },
+ "Workload › Chạy và quản lý Ứng dụng trên Kubernetes": {
+  "ten": "Running and Managing Applications on Kubernetes",
+  "moTa": "Learn the process of packaging an application as an image, writing Deployment/Service manifests, deploying and verifying. Understand how Kubernetes self-heals, updates versions (rolling update) and rolls back on errors. Use it the first time you put an application on a cluster."
+ },
+ "Workload › Thực hành chặng: Workload": {
+  "ten": "Stage Practice: Workload",
+  "moTa": "You can do the main work of the \"Workload\" stage on your own."
+ },
+ "Workload › Kiểm tra chặng: Workload": {
+  "ten": "Stage Check: Workload",
+  "moTa": "You know which parts of \"Workload\" you have mastered and which to revisit."
+ },
+ "Configuration Management › ConfigMaps": {
+  "ten": "ConfigMaps",
+  "moTa": "Separate configuration from the image and inject it through environment variables or file mounts."
+ },
+ "Configuration Management › Secrets": {
+  "ten": "Secrets",
+  "moTa": "Store sensitive data (passwords, keys) encoded in base64. In production, combine with Vault or Sealed Secrets."
+ },
+ "Configuration Management › ConfigMaps — Cấu hình ứng dụng": {
+  "ten": "ConfigMaps: Application Configuration",
+  "moTa": "A ConfigMap stores non-sensitive configuration as key-value pairs or files and injects it into a Pod through environment variables or a volume mount. Keeping configuration out of the image makes the application flexible across environments."
+ },
+ "Configuration Management › Secrets — Dữ liệu nhạy cảm": {
+  "ten": "Secrets: Sensitive Data",
+  "moTa": "A Secret stores sensitive data (tokens, passwords, certificates) more safely than a ConfigMap. You know the three Secret types (Opaque, TLS, docker-registry), encryption at rest in etcd, and how to pass a Secret through environment variables."
+ },
+ "Configuration Management › Injecting Pod Config với ConfigMaps": {
+  "ten": "Injecting Pod Config with ConfigMaps",
+  "moTa": "Inject configuration into a Pod through environment variables and volume mounts. This is the standard way to separate config from the container image, so you can change config without rebuilding."
+ },
+ "Configuration Management › Sử dụng Secrets cho dữ liệu nhạy cảm": {
+  "ten": "Using Secrets for Sensitive Data",
+  "moTa": "Manage passwords, tokens and certificates through Secrets instead of hard-coding them: the Secret types (Opaque, TLS, docker-registry), RBAC access control and encryption at rest."
+ },
+ "Configuration Management › Thực hành chặng: Configuration Management": {
+  "ten": "Stage Practice: Configuration Management",
+  "moTa": "You can do the main work of the \"Configuration Management\" stage on your own."
+ },
+ "Configuration Management › Kiểm tra chặng: Configuration Management": {
+  "ten": "Stage Check: Configuration Management",
+  "moTa": "You know which parts of \"Configuration Management\" you have mastered and which to revisit."
+ },
+ "Service & Networking › Services (ClusterIP/NodePort/LoadBalancer)": {
+  "ten": "Services (ClusterIP/NodePort/LoadBalancer)",
+  "moTa": "The 3 Service types expose Pods inside or outside the cluster."
+ },
+ "Service & Networking › Ingress": {
+  "ten": "Ingress",
+  "moTa": "Route HTTP(S) to multiple Services by host or path, through a single entry point."
+ },
+ "Service & Networking › Pod-to-Pod & Load Balancing": {
+  "ten": "Pod-to-Pod & Load Balancing",
+  "moTa": "With a CNI plugin, every Pod has its own IP and talks directly to other Pods in the cluster."
+ },
+ "Service & Networking › Service Discovery với CoreDNS": {
+  "ten": "Service Discovery with CoreDNS",
+  "moTa": "Learn how Kubernetes uses CoreDNS to give Services DNS names, so Pods talk to each other by name instead of a fixed IP. This automatic service discovery is the foundation of in-cluster networking."
+ },
+ "Service & Networking › Headless Services": {
+  "ten": "Headless Services",
+  "moTa": "A headless Service (clusterIP: None) lets DNS point straight at each Pod's IP. It suits stateful applications that must connect to specific replicas, such as a database cluster."
+ },
+ "Service & Networking › So sánh Service Types": {
+  "ten": "Comparing Service Types",
+  "moTa": "Tell the three Service types apart: ClusterIP is internal to the cluster, NodePort opens a port on every Node, and LoadBalancer integrates with the cloud provider. Choosing the right type exposes your application correctly for each environment."
+ },
+ "Service & Networking › Ingress Controller": {
+  "ten": "Ingress Controller",
+  "moTa": "Ingress is a Kubernetes resource that defines HTTP/S routing rules, and an Ingress Controller is the pod that enforces them (nginx, traefik, Ambassador). This is the standard way to manage many routes and SSL termination."
+ },
+ "Service & Networking › Pod-to-Pod Communication": {
+  "ten": "Pod-to-Pod Communication",
+  "moTa": "In Kubernetes every Pod has its own IP and can talk to other Pods directly without NAT. CNI (Container Network Interface) plugins such as Calico, Cilium and Flannel implement this network model. Knowing how Pods find and connect to each other is the foundation of networking."
+ },
+ "Service & Networking › External Access to Services": {
+  "ten": "External Access to Services",
+  "moTa": "Three ways to expose a service outside the cluster: NodePort uses a fixed port, LoadBalancer integrates with the cloud, and Ingress manages HTTP/S routing centrally."
+ },
+ "Service & Networking › Networking & Pod-to-Pod Communication": {
+  "ten": "Networking & Pod-to-Pod Communication",
+  "moTa": "Learn Kubernetes' flat network model: every Pod has its own IP, communicates through a CNI plugin and resolves internal DNS. It is the foundation for debugging networking in a cluster."
+ },
+ "Service & Networking › Thực hành chặng: Service & Networking": {
+  "ten": "Stage Practice: Service & Networking",
+  "moTa": "You can do the main work of the \"Service & Networking\" stage on your own."
+ },
+ "Service & Networking › Kiểm tra chặng: Service & Networking": {
+  "ten": "Stage Check: Service & Networking",
+  "moTa": "You know which parts of \"Service & Networking\" you have mastered and which to revisit."
+ },
+ "Bảo mật › RBAC (Role Based Access Control)": {
+  "ten": "RBAC (Role Based Access Control)",
+  "moTa": "Role and RoleBinding give fine-grained permissions on who can do what on which resource."
+ },
+ "Bảo mật › Network Policies": {
+  "ten": "Network Policies",
+  "moTa": "Limit which Pods may talk to which Pods; a Pod-level \"firewall\"."
+ },
+ "Bảo mật › Pod & Container Security": {
+  "ten": "Pod & Container Security",
+  "moTa": "SecurityContext, non-root users, read-only filesystems and Pod Security admission."
+ },
+ "Bảo mật › Pod Security Standards & Policies": {
+  "ten": "Pod Security Standards & Policies",
+  "moTa": "Pod Security Standards (PSS) define three levels: baseline, restricted and privileged. Apply them through Pod Security Admission (PSA) or PSP (deprecated). Understand requirements such as runAsNonRoot, privileged containers and hostPath to prevent privilege escalation."
+ },
+ "Bảo mật › RBAC chi tiết": {
+  "ten": "RBAC in Detail",
+  "moTa": "RBAC controls who can do what on which resource in the cluster. Role and RoleBinding apply within a namespace; ClusterRole and ClusterRoleBinding apply cluster-wide. Combine with a ServiceAccount to grant permissions to internal applications."
+ },
+ "Bảo mật › Security Hardening Checklist": {
+  "ten": "Security Hardening Checklist",
+  "moTa": "Review and extend cluster security: API server flags, etcd encryption at rest, network policies, Security Context, Pod Security Standards, runtime security (Falco) and supply chain (Sigstore/Trivy)."
+ },
+ "Bảo mật › RBAC Thực hành": {
+  "ten": "RBAC in Practice",
+  "moTa": "Write Role/ClusterRole and RoleBinding/ClusterRoleBinding, apply the principle of least privilege, check permissions with kubectl auth can-i, and manage ServiceAccounts for CI/CD and applications."
+ },
+ "Bảo mật › Network Security Nâng cao": {
+  "ten": "Advanced Network Security",
+  "moTa": "Learn to write detailed NetworkPolicies and use CNI plugins (Calico, Cilium) to apply a default deny-all policy and control ingress/egress between namespaces and workloads."
+ },
+ "Bảo mật › Thực hành chặng: Bảo mật": {
+  "ten": "Stage Practice: Security",
+  "moTa": "You can do the main work of the \"Security\" stage on your own."
+ },
+ "Bảo mật › Kiểm tra chặng: Bảo mật": {
+  "ten": "Stage Check: Security",
+  "moTa": "You know which parts of \"Security\" you have mastered and which to revisit."
+ },
+ "Resource Management & Scheduling › Resource Requests & Limits": {
+  "ten": "Resource Requests & Limits",
+  "moTa": "Declare the minimum (request) and maximum (limit) CPU and RAM for each container."
+ },
+ "Resource Management & Scheduling › Namespaces & Resource Quotas": {
+  "ten": "Namespaces & Resource Quotas",
+  "moTa": "Logically partition the cluster by team or environment and limit total resources per namespace."
+ },
+ "Resource Management & Scheduling › Taints, Tolerations & Node Affinity": {
+  "ten": "Taints, Tolerations & Node Affinity",
+  "moTa": "Control which node a Pod runs on, for example dedicating nodes to special workloads (GPU and so on)."
+ },
+ "Resource Management & Scheduling › Namespace & ResourceQuota": {
+  "ten": "Namespace & ResourceQuota",
+  "moTa": "A namespace isolates resources logically, and a ResourceQuota caps the total resources (CPU, memory, object count) in it. Combine with a LimitRange to set default limits for new Pods, so no Pod consumes all of the cluster's resources."
+ },
+ "Resource Management & Scheduling › Scheduling chi tiết": {
+  "ten": "Scheduling in Detail",
+  "moTa": "The Kubernetes scheduler picks a suitable Node in two phases: filtering (predicates) removes Nodes that do not qualify, and scoring (priorities) ranks the rest. Customize it with multiple schedulers or a scheduler plugin when you need special placement logic."
+ },
+ "Resource Management & Scheduling › Gán Quota cho Namespace": {
+  "ten": "Assigning Quotas to Namespaces",
+  "moTa": "Create a ResourceQuota and LimitRange to limit CPU, memory and object count per Namespace, so one workload cannot take all of the cluster's resources."
+ },
+ "Resource Management & Scheduling › Topology Spread Constraints": {
+  "ten": "Topology Spread Constraints",
+  "moTa": "Use topologySpreadConstraints to schedule pods evenly across zones and regions, ensuring high availability and fault tolerance, together with node affinity and anti-affinity."
+ },
+ "Resource Management & Scheduling › Pod Priority và Preemption": {
+  "ten": "Pod Priority and Preemption",
+  "moTa": "Create a PriorityClass to give pods a priority. Understand how the scheduler preempts lower-priority pods when the cluster is full, avoid race conditions and configure priorities appropriately."
+ },
+ "Resource Management & Scheduling › Evictions và Pod Disruption Budgets (PDB)": {
+  "ten": "Evictions and Pod Disruption Budgets (PDB)",
+  "moTa": "Understand the kubelet's eviction mechanism (node pressure) and create a PDB to limit how many pods are unavailable during voluntary disruption (node drain, upgrade), combined with maxUnavailable and maxSurge."
+ },
+ "Resource Management & Scheduling › Thiết lập Resource Requests và Limits": {
+  "ten": "Setting Resource Requests and Limits",
+  "moTa": "Declare a request (guaranteed resources) and a limit (maximum resources) for a Pod. This controls cost, stops a Pod from consuming everything and ensures QoS."
+ },
+ "Resource Management & Scheduling › Gán Quota cho Namespaces": {
+  "ten": "Assigning Quotas to Namespaces",
+  "moTa": "Limit resources and object counts per Namespace with ResourceQuota and LimitRange, so no team takes all of the cluster's resources."
+ },
+ "Resource Management & Scheduling › Pod Priorities": {
+  "ten": "Pod Priorities",
+  "moTa": "Give Pods a priority through a PriorityClass: important Pods are scheduled first, and low-priority Pods can be evicted when the cluster is full."
+ },
+ "Resource Management & Scheduling › Thực hành chặng: Resource Management & Scheduling": {
+  "ten": "Stage Practice: Resources & Scheduling",
+  "moTa": "You can do the main work of the \"Resources & Scheduling\" stage on your own."
+ },
+ "Resource Management & Scheduling › Kiểm tra chặng: Resource Management & Scheduling": {
+  "ten": "Stage Check: Resources & Scheduling",
+  "moTa": "You know which parts of \"Resources & Scheduling\" you have mastered and which to revisit."
+ },
+ "Autoscaling & Storage › Horizontal Pod Autoscaler (HPA)": {
+  "ten": "Horizontal Pod Autoscaler (HPA)",
+  "moTa": "Automatically increase or decrease the number of Pods based on CPU or other metrics (horizontal scaling)."
+ },
+ "Autoscaling & Storage › Vertical Pod Autoscaler & Cluster Autoscaler": {
+  "ten": "Vertical Pod Autoscaler & Cluster Autoscaler",
+  "moTa": "VPA increases the resources per Pod; the Cluster Autoscaler adds or removes whole nodes."
+ },
+ "Autoscaling & Storage › Persistent Volumes & PVC": {
+  "ten": "Persistent Volumes & PVC",
+  "moTa": "A PV is real storage (disk, NFS, cloud). A PVC is a Pod's request for storage, which separates its lifecycle from the Pod."
+ },
+ "Autoscaling & Storage › StorageClass & CSI Drivers": {
+  "ten": "StorageClass & CSI Drivers",
+  "moTa": "Provision storage dynamically through the standard CSI driver."
+ },
+ "Autoscaling & Storage › Cluster Autoscaler & VPA": {
+  "ten": "Cluster Autoscaler & VPA",
+  "moTa": "The Cluster Autoscaler adds or removes Nodes when Pods cannot be scheduled (not enough resources) or when Nodes are idle. The Vertical Pod Autoscaler (VPA) recommends or sets resource requests and limits from usage history, which suits long-running Pods."
+ },
+ "Autoscaling & Storage › PersistentVolume & PersistentVolumeClaim": {
+  "ten": "PersistentVolume & PersistentVolumeClaim",
+  "moTa": "A PV is a cluster-level resource that declares real storage (disk, NFS, cloud PD), and a PVC is a Pod's request for storage. Kubernetes separates providing storage from using it, so storage outlives a Pod and can be reused across Pods."
+ },
+ "Autoscaling & Storage › Horizontal Pod Autoscaler (HPA) Deep Dive": {
+  "ten": "Horizontal Pod Autoscaler (HPA) Deep Dive",
+  "moTa": "A deep dive into the HPA algorithm: utilization vs. raw values, the behavior field (stabilization window, scale-down vs. scale-up), custom metrics, external metrics, multi-metric HPA, and KEDA for event-driven scaling."
+ },
+ "Autoscaling & Storage › Vertical Pod Autoscaler (VPA)": {
+  "ten": "Vertical Pod Autoscaler (VPA)",
+  "moTa": "Learn the VPA modes (Off/Auto/Recreate/Initial), how it analyzes resource usage history to suggest or automatically apply resource requests, and how to use VPA and HPA together for cluster efficiency."
+ },
+ "Autoscaling & Storage › Cluster Autoscaler": {
+  "ten": "Cluster Autoscaler",
+  "moTa": "Learn how the Cluster Autoscaler works with cloud providers (GKE/GCP, EKS/AWS, AKS/Azure), the scale-up and scale-down parameters, how it interacts with Node Pools and Node Groups, and how to avoid thrashing."
+ },
+ "Autoscaling & Storage › CSI Drivers Chi tiết": {
+  "ten": "CSI Drivers in Detail",
+  "moTa": "Learn the CSI architecture: Node Plugin vs. Controller Plugin, VolumeSnapshotClass, VolumeClaimTemplate, how storage vendors develop drivers, and how to handle volume expansion and the attach/detach lifecycle."
+ },
+ "Autoscaling & Storage › Cluster Autoscaling": {
+  "ten": "Cluster Autoscaling",
+  "moTa": "The Cluster Autoscaler adjusts the number of Nodes automatically based on Pods pending for lack of resources. It cuts cloud cost and makes sure the application can scale."
+ },
+ "Autoscaling & Storage › Lưu trữ (Storage) và Volumes": {
+  "ten": "Storage and Volumes",
+  "moTa": "Common volume types (emptyDir, hostPath, persistentVolumeClaim) and how a Pod mounts storage. Understand the lifecycle of PersistentVolumes and PersistentVolumeClaims and how they bind to each other."
+ },
+ "Autoscaling & Storage › Thực hành chặng: Autoscaling & Storage": {
+  "ten": "Stage Practice: Autoscaling & Storage",
+  "moTa": "You can do the main work of the \"Autoscaling & Storage\" stage on your own."
+ },
+ "Autoscaling & Storage › Kiểm tra chặng: Autoscaling & Storage": {
+  "ten": "Stage Check: Autoscaling & Storage",
+  "moTa": "You know which parts of \"Autoscaling & Storage\" you have mastered and which to revisit."
+ },
+ "Monitoring & Observability › Prometheus & Grafana": {
+  "ten": "Prometheus & Grafana",
+  "moTa": "Collect cluster and Pod metrics (Prometheus) and visualize them in dashboards (Grafana)."
+ },
+ "Monitoring & Observability › Logs, Metrics & Traces": {
+  "ten": "Logs, Metrics & Traces",
+  "moTa": "The 3 pillars of observability: centralized logs, numeric metrics and traces per request."
+ },
+ "Monitoring & Observability › Monitoring & Optimizing Resource Usage": {
+  "ten": "Monitoring & Optimizing Resource Usage",
+  "moTa": "Use kubectl top, Prometheus queries and Grafana dashboards to analyze consumption, find bottlenecks and tune resource requests and limits for each workload."
+ },
+ "Monitoring & Observability › Logs": {
+  "ten": "Logs",
+  "moTa": "Learn Kubernetes' logging mechanism, collect logs with a DaemonSet (Fluentd/Fluent Bit), forward them to Loki or ELK, and configure log rotation so the disk does not fill up."
+ },
+ "Monitoring & Observability › Metrics": {
+  "ten": "Metrics",
+  "moTa": "Learn the 4 golden signals (latency, traffic, errors, saturation), configure Prometheus scrape targets, write PromQL queries, and set up recording rules and alerting rules for cluster health."
+ },
+ "Monitoring & Observability › Traces": {
+  "ten": "Traces",
+  "moTa": "Learn distributed tracing to follow a request across many services, deploy the OpenTelemetry Collector, and use Jaeger or Tempo to visualize traces and debug latency between pods."
+ },
+ "Monitoring & Observability › Resource Health": {
+  "ten": "Resource Health",
+  "moTa": "Check node health and capacity with kubectl describe node, detect MemoryPressure, CPUPressure, PIDPressure and DiskPressure conditions, and understand the overall health of the control plane components."
+ },
+ "Monitoring & Observability › Observability Engines": {
+  "ten": "Observability Engines",
+  "moTa": "The observability stack in summary: Prometheus and Grafana for metrics, Loki for logs, Jaeger or Tempo for traces, OpenTelemetry as the instrumentation standard, plus Datadog or SumoLogic integration for enterprises."
+ },
+ "Monitoring & Observability › Giám sát (Monitoring) và Logging": {
+  "ten": "Monitoring and Logging",
+  "moTa": "Collect and analyze logs from pods and system components, gather resource metrics, and set up alerts for incidents. Master the three layers of observability: logs, metrics and traces."
+ },
+ "Monitoring & Observability › Thực hành chặng: Monitoring & Observability": {
+  "ten": "Stage Practice: Monitoring & Observability",
+  "moTa": "You can do the main work of the \"Monitoring & Observability\" stage on your own."
+ },
+ "Monitoring & Observability › Kiểm tra chặng: Monitoring & Observability": {
+  "ten": "Stage Check: Monitoring & Observability",
+  "moTa": "You know which parts of \"Monitoring & Observability\" you have mastered and which to revisit."
+ },
+ "Deployment Pattern & Ecosystem › Helm": {
+  "ten": "Helm",
+  "moTa": "Package a K8s application as a chart. Install or upgrade with one command and template your YAML."
+ },
+ "Deployment Pattern & Ecosystem › Rolling Update / Blue-Green / Canary": {
+  "ten": "Rolling Update / Blue-Green / Canary",
+  "moTa": "Three zero-downtime deployment strategies; a canary release sends a small share of traffic first."
+ },
+ "Deployment Pattern & Ecosystem › GitOps (Argo CD/FluxCD)": {
+  "ten": "GitOps (Argo CD/FluxCD)",
+  "moTa": "Git is the source of truth: the cluster syncs itself to the state declared in the repo."
+ },
+ "Deployment Pattern & Ecosystem › CRDs & Custom Controllers": {
+  "ten": "CRDs & Custom Controllers",
+  "moTa": "Extend the K8s API with custom resources and your own controller (the operator pattern)."
+ },
+ "Deployment Pattern & Ecosystem › Tích hợp CI/CD với Kubernetes": {
+  "ten": "Integrating CI/CD with Kubernetes",
+  "moTa": "Integrating Kubernetes into CI/CD pipelines automates building, testing and deploying container images to the cluster. Use tools such as Jenkins, GitLab CI and Argo Workflows to coordinate the steps from building an image to updating the manifest."
+ },
+ "Deployment Pattern & Ecosystem › Helm Charts": {
+  "ten": "Helm Charts",
+  "moTa": "Helm is the package manager for Kubernetes. It lets you define, install and version a complex set of manifests through Helm charts. Charts support templating, dependency management and rollback between versions."
+ },
+ "Deployment Pattern & Ecosystem › Chiến lược triển khai ứng dụng": {
+  "ten": "Deployment Strategies",
+  "moTa": "Each deployment strategy trades off downtime, risk and speed differently. Rolling Update replaces pods gradually, Recreate causes downtime but is simple, Blue-Green runs two environments side by side, and Canary shifts only part of the traffic before expanding."
+ },
+ "Deployment Pattern & Ecosystem › Triển khai Canary": {
+  "ten": "Canary Deployments",
+  "moTa": "A canary deployment releases the new version to a small share of users before rolling it out fully. Combine it with Ingress, Service weights or Argo Rollouts to control the traffic ratio, watch metrics and roll back automatically if the error rate rises."
+ },
+ "Deployment Pattern & Ecosystem › Rolling Update và Rollback": {
+  "ten": "Rolling Updates and Rollbacks",
+  "moTa": "Kubernetes supports rolling updates out of the box through a Deployment and lets you roll back to a previous revision with kubectl rollout. Learn to watch rollout status, handle a stuck deployment, and configure maxUnavailable and maxSurge to control the update."
+ },
+ "Deployment Pattern & Ecosystem › Triển khai Blue-Green": {
+  "ten": "Blue-Green Deployments",
+  "moTa": "A blue-green deployment keeps two identical environments (blue and green) and switches traffic by changing the Service selector or the Ingress backend. It allows an instant rollback and full testing on the new environment before traffic expands."
+ },
+ "Deployment Pattern & Ecosystem › Tạo Custom Controller": {
+  "ten": "Building a Custom Controller",
+  "moTa": "Write a controller that automates business logic using the reconcile loop pattern with client-go. It extends Kubernetes to manage resources it does not provide natively."
+ },
+ "Deployment Pattern & Ecosystem › Custom Resource Definitions (CRDs)": {
+  "ten": "Custom Resource Definitions (CRDs)",
+  "moTa": "Declare a new resource type with a CRD without programming the API server, which simplifies adding custom objects to Kubernetes."
+ },
+ "Deployment Pattern & Ecosystem › Thực hành chặng: Deployment Pattern & Ecosystem": {
+  "ten": "Stage Practice: Deployment & Ecosystem",
+  "moTa": "You can do the main work of the \"Deployment & Ecosystem\" stage on your own."
+ },
+ "Deployment Pattern & Ecosystem › Kiểm tra chặng: Deployment Pattern & Ecosystem": {
+  "ten": "Stage Check: Deployment & Ecosystem",
+  "moTa": "You know which parts of \"Deployment & Ecosystem\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: đưa ứng dụng lên cụm và giữ nó sống": {
+  "ten": "Project: Put an App on a Cluster and Keep It Running",
+  "moTa": "You can operate an application on Kubernetes and handle incidents."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

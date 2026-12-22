@@ -1,0 +1,748 @@
+{
+ "_": {
+  "ten": "Blockchain",
+  "moTa": "The full blockchain path: basic and advanced principles, popular blockchains, smart contracts (Solidity, Vyper), development frameworks, security, oracles, dApp frontends, client nodes and libraries, Layer 2 scaling and real applications (DeFi, NFTs, DAOs)."
+ },
+ "_chang": {
+  "📚 Học trên cuongthai.com (theo thứ tự)": {
+   "ten": "📚 Learn on cuongthai.com (in Order)",
+   "tenNgan": "Learn on cuongthai.com"
+  },
+  "Kiến thức Blockchain cơ bản": {
+   "ten": "Blockchain Basics",
+   "tenNgan": "Blockchain Basics"
+  },
+  "Kiến thức Blockchain nâng cao": {
+   "ten": "Advanced Blockchain",
+   "tenNgan": "Advanced Blockchain"
+  },
+  "Các Blockchain phổ biến": {
+   "ten": "Popular Blockchains",
+   "tenNgan": "Popular Blockchains"
+  },
+  "Smart Contract": {
+   "ten": "Smart Contract",
+   "tenNgan": "Smart Contract"
+  },
+  "Smart Contract Frameworks": {
+   "ten": "Smart Contract Frameworks",
+   "tenNgan": "Smart Contract Frameworks"
+  },
+  "Bảo mật Smart Contract": {
+   "ten": "Smart Contract Security",
+   "tenNgan": "Smart Contract Security"
+  },
+  "Oracles": {
+   "ten": "Oracles",
+   "tenNgan": "Oracles"
+  },
+  "dApps & Client Libraries": {
+   "ten": "dApps & Client Libraries",
+   "tenNgan": "dApps & Client Libraries"
+  },
+  "Triển khai & Token Standards": {
+   "ten": "Deployment & Token Standards",
+   "tenNgan": "Deployment & Tokens"
+  },
+  "Ứng dụng thực tế": {
+   "ten": "Real-World Applications",
+   "tenNgan": "Real-World Applications"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Applied Cryptography": {
+  "ten": "Applied Cryptography Course",
+  "moTa": "Hashing, digital signatures, and elliptic curves: the cryptographic foundation of every blockchain. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Distributed Systems": {
+  "ten": "Distributed Systems Course",
+  "moTa": "Consensus and Byzantine faults: why a distributed ledger is hard. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Blockchain Fundamentals": {
+  "ten": "Blockchain Fundamentals Course",
+  "moTa": "Bitcoin, Ethereum, the EVM, wallets, transactions, and gas, from zero. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Smart Contracts & Solidity": {
+  "ten": "Smart Contracts and Solidity Course",
+  "moTa": "Solidity, Foundry, testing, classic vulnerabilities and audits, DeFi, and dApps, with labs on a testnet. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá React": {
+  "ten": "React Course",
+  "moTa": "The dApp user interface."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "ten": "Stage Practice: Learn on cuongthai.com",
+  "moTa": "You can do the main work of the \"Learn on cuongthai.com\" stage on your own."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "ten": "Stage Check: Learn on cuongthai.com",
+  "moTa": "You know which parts of \"Learn on cuongthai.com\" you have mastered and which to revisit."
+ },
+ "Kiến thức Blockchain cơ bản › Blockchain là gì & Cấu trúc": {
+  "ten": "What a Blockchain Is and How It Is Structured",
+  "moTa": "A chain of blocks linked by hashes, where each block holds many transactions."
+ },
+ "Kiến thức Blockchain cơ bản › Phi tập trung (Decentralization)": {
+  "ten": "Decentralization",
+  "moTa": "No central authority is in control. Many nodes verify independently."
+ },
+ "Kiến thức Blockchain cơ bản › Basic Blockchain Operations": {
+  "ten": "Basic Blockchain Operations",
+  "moTa": "Sending transactions, mining blocks, and validating: the basic lifecycle of a blockchain."
+ },
+ "Kiến thức Blockchain cơ bản › Giới thiệu Blockchain (Blockchain Introduction)": {
+  "ten": "Introduction to Blockchain",
+  "moTa": "What a blockchain is, its history from Bitcoin (2008) to Ethereum (2015), and the context in which distributed ledger technology (DLT) appeared to solve the problem of trustworthy computing without intermediaries."
+ },
+ "Kiến thức Blockchain cơ bản › Ứng dụng thực tế của Blockchain": {
+  "ten": "Real-World Uses of Blockchain",
+  "moTa": "Use cases beyond cryptocurrency: supply chain management, electronic voting, healthcare, digital assets, and digital documents. Learn the criteria for when a blockchain is really the right fit instead of a traditional database."
+ },
+ "Kiến thức Blockchain cơ bản › Cấu trúc Blockchain (Blockchain Structure)": {
+  "ten": "Blockchain Structure",
+  "moTa": "A detailed look at the architecture of a block: the block header holds the previous block's hash, the Merkle root of the transactions, a timestamp, a nonce, and the difficulty target. Understand how blocks link into an immutable chain through hash pointers."
+ },
+ "Kiến thức Blockchain cơ bản › Hoạt động cơ bản của Blockchain": {
+  "ten": "How a Blockchain Works",
+  "moTa": "The lifecycle of a blockchain transaction: create and sign it, broadcast it to the P2P network, have nodes verify it, package it into a block, and update the state. Tell the UTXO model (Bitcoin) apart from the account model (Ethereum)."
+ },
+ "Kiến thức Blockchain cơ bản › Mật mã học & Hashing (Cryptography & Hashing)": {
+  "ten": "Cryptography and Hashing",
+  "moTa": "The foundational cryptographic algorithms: hash functions (SHA-256, keccak-256), ECDSA digital signatures, and public-key encryption. Understand how cryptography ensures data integrity, transaction authentication, and ownership of digital assets."
+ },
+ "Kiến thức Blockchain cơ bản › Mining & Mô hình khuyến khích": {
+  "ten": "Mining and Incentive Models",
+  "moTa": "How mining works in PoW: nodes solve a hash puzzle to create a new block and earn the block reward and transaction fees (gas). Compare it with PoS, which needs no mining, and understand the issuance models of different blockchains."
+ },
+ "Kiến thức Blockchain cơ bản › Phi tập trung vs Niềm tin (Decentralization vs Trust)": {
+  "ten": "Decentralization vs Trust",
+  "moTa": "Compare traditional centralized systems (which depend on a trusted third party, or TTP) with blockchain's decentralized, trustless model. Analyze the trade-off between decentralization, security, and scalability (the blockchain trilemma)."
+ },
+ "Kiến thức Blockchain cơ bản › TVM-Based Blockchains": {
+  "ten": "TVM-Based Blockchains",
+  "moTa": "The TVM (TON Virtual Machine) runs smart contracts in an actor model: contracts send each other asynchronous messages and run in parallel across shards, unlike the sequential EVM. Knowing the TVM helps you understand TON and related chains."
+ },
+ "Kiến thức Blockchain cơ bản › Remix IDE": {
+  "ten": "Remix IDE",
+  "moTa": "Remix IDE is a browser-based Solidity editor that lets you write, compile, and test smart contracts with nothing to install. It is the fastest starting point for getting to know smart contracts."
+ },
+ "Kiến thức Blockchain cơ bản › Crypto Faucets": {
+  "ten": "Crypto Faucets",
+  "moTa": "A crypto faucet distributes test tokens (testnet ETH, testnet MATIC, and so on) so developers can deploy and test smart contracts on a testnet at no real cost."
+ },
+ "Kiến thức Blockchain cơ bản › Decentralized Storage": {
+  "ten": "Decentralized Storage",
+  "moTa": "IPFS, Filecoin, and Arweave provide decentralized storage in place of centralized servers. Smart contracts often keep metadata, token URIs, or documents on these systems instead of on-chain."
+ },
+ "Kiến thức Blockchain cơ bản › UTXO-Based Model": {
+  "ten": "UTXO-Based Model",
+  "moTa": "In the UTXO model (Bitcoin), each transaction creates new outputs instead of modifying state like the account model (Ethereum). Bitcoin Script lets you define flexible locking and unlocking conditions."
+ },
+ "Kiến thức Blockchain cơ bản › Proof of Stake (PoS)": {
+  "ten": "Proof of Stake (PoS)",
+  "moTa": "PoS selects validators by the amount of tokens they stake instead of computing power, which cuts energy consumption drastically. Understanding staking, slashing, delegation, and the variants (DPoS, LPoS) is the basis for most modern L1s."
+ },
+ "Kiến thức Blockchain cơ bản › Tại sao Blockchain quan trọng?": {
+  "ten": "Why Blockchain Matters",
+  "moTa": "The core problem a blockchain solves is removing the need to trust an intermediary such as a bank, a notary, or a lawyer, by using cryptography and distributed consensus. In a digital world where data is easy to copy and change, a blockchain provides a layer of trust that is purely technical."
+ },
+ "Kiến thức Blockchain cơ bản › Tổng quan Layer 2 Blockchains": {
+  "ten": "Layer 2 Blockchains Overview",
+  "moTa": "Layer 2s are scaling solutions built on top of Layer 1. They process transactions off-chain and then post proofs to the mainnet. The main types: state channels (private, fast payments), optimistic rollups (a 7-day fraud proof window), and ZK rollups (instant zero-knowledge verification)."
+ },
+ "Kiến thức Blockchain cơ bản › Xây dựng ứng dụng cho quy mô lớn": {
+  "ten": "Building for Large Scale",
+  "moTa": "When you build a large-scale dApp, the L2 you choose decides the user experience: optimistic rollups (Arbitrum, Optimism) for DeFi that needs full EVM compatibility, and ZK rollups for games and NFTs that need fast withdrawals. Design modular contracts, optimize calldata, and plan a fallback bridge strategy."
+ },
+ "Kiến thức Blockchain cơ bản › Understanding Blockchain": {
+  "ten": "Understanding Blockchain",
+  "moTa": "A blockchain is a chain of blocks linked by hashes and stored on a ledger distributed across nodes. Each block holds transaction data, the previous block's hash, and a timestamp. The whole network needs no trusted third party. Instead it uses a consensus protocol (PoW, PoS, BFT) to agree on state."
+ },
+ "Kiến thức Blockchain cơ bản › Các loại hình ứng dụng Blockchain": {
+  "ten": "Types of Blockchain Applications",
+  "moTa": "Blockchain is used in finance, supply chains, healthcare, digital identity, and governance. Each type draws a clear line between public (permissionless) and private (permissioned) blockchains, and choosing the right one helps you design a fitting system."
+ },
+ "Kiến thức Blockchain cơ bản › Mô hình khai thác & Khuyến khích (Mining & Incentive Models)": {
+  "ten": "Mining and Incentive Models",
+  "moTa": "Blockchain networks rely on financial incentive models to keep nodes honest. PoW pays miners a block reward plus transaction fees, and PoS pays validators a staking reward. A well-designed model keeps the network secure over the long term."
+ },
+ "Kiến thức Blockchain cơ bản › Thực hành chặng: Kiến thức Blockchain cơ bản": {
+  "ten": "Stage Practice: Blockchain Basics",
+  "moTa": "You can do the main work of the \"Blockchain Basics\" stage on your own."
+ },
+ "Kiến thức Blockchain cơ bản › Kiểm tra chặng: Kiến thức Blockchain cơ bản": {
+  "ten": "Stage Check: Blockchain Basics",
+  "moTa": "You know which parts of \"Blockchain Basics\" you have mastered and which to revisit."
+ },
+ "Kiến thức Blockchain nâng cao › Cryptography & Mining": {
+  "ten": "Cryptography & Mining",
+  "moTa": "Hashes, public/private key pairs, digital signatures, and how mining and rewards work."
+ },
+ "Kiến thức Blockchain nâng cao › Consensus Protocols (PoW/PoS)": {
+  "ten": "Consensus Protocols (PoW/PoS)",
+  "moTa": "Proof of Work (mining) vs Proof of Stake (staking coins): how the network agrees on the correct state."
+ },
+ "Kiến thức Blockchain nâng cao › Blockchain Forking & Interoperability": {
+  "ten": "Blockchain Forking & Interoperability",
+  "moTa": "Hard and soft forks when a protocol is upgraded, and bridges between different blockchains."
+ },
+ "Kiến thức Blockchain nâng cao › Cryptocurrencies & Crypto Wallets": {
+  "ten": "Cryptocurrencies & Crypto Wallets",
+  "moTa": "Hot and cold wallets, seed phrases, and how to store private keys safely."
+ },
+ "Kiến thức Blockchain nâng cao › Phân loại Blockchain (Types of Blockchains)": {
+  "ten": "Types of Blockchains",
+  "moTa": "Tell three types apart: public (permissionless, anyone can read and write, like Bitcoin and Ethereum), private (permissioned, controlled by one organization), and consortium (run by a group of organizations). Judge which use case fits each type."
+ },
+ "Kiến thức Blockchain nâng cao › Layer 2 Blockchains": {
+  "ten": "Layer 2 Blockchains",
+  "moTa": "An overview of Layer 2 scaling solutions: optimistic rollups, ZK rollups, Validium, and Plasma. Understand the trade-offs between trust assumptions, finality time, and data availability so you can pick the right solution for each use case."
+ },
+ "Kiến thức Blockchain nâng cao › Arbitrum": {
+  "ten": "Arbitrum",
+  "moTa": "Arbitrum uses fraud proofs with a centralized sequencer architecture and optimistic execution. Learn how the AnyTrust protocol cuts costs with a Data Availability Committee, and how dispute resolution works on L1."
+ },
+ "Kiến thức Blockchain nâng cao › Optimism": {
+  "ten": "Optimism",
+  "moTa": "Optimism (the OP Stack) is an optimistic rollup that uses EVM equivalence, with a modular architecture that separates execution, derivation, and settlement. Learn how the Bedrock upgrade reduced gas cost and improved proving time."
+ },
+ "Kiến thức Blockchain nâng cao › Architecture cho dApp": {
+  "ten": "Architecture for dApp",
+  "moTa": "Common architecture patterns for dApps: separate frontend and backend logic, use a subgraph (The Graph) to index chain data, design contracts modularly, and build cross-chain architectures with bridge protocols."
+ },
+ "Kiến thức Blockchain nâng cao › Ethereum 2.0 (The Merge & Sharding)": {
+  "ten": "Ethereum 2.0 (The Merge & Sharding)",
+  "moTa": "Ethereum 2.0 marks the move from PoW to PoS through The Merge. Scaling now relies on rollups rather than the original sharding plan. Validator staking replaces miners and cuts energy use by about 99.95%."
+ },
+ "Kiến thức Blockchain nâng cao › Blockchain Storage": {
+  "ten": "Blockchain Storage",
+  "moTa": "On-chain storage guarantees data availability but costs gas. Off-chain storage (IPFS, Arweave) is cheaper but needs trust. State expiry reduces bloat. The strategy you choose directly affects gas cost."
+ },
+ "Kiến thức Blockchain nâng cao › Blockchain Networks": {
+  "ten": "Blockchain Networks",
+  "moTa": "P2P networking is at the core of a blockchain: nodes use devp2p to discover peers and propagate blocks and transactions. Understanding network topology and bootstrap nodes helps you debug connectivity issues."
+ },
+ "Kiến thức Blockchain nâng cao › BFT (Byzantine Fault Tolerant)": {
+  "ten": "BFT (Byzantine Fault Tolerant)",
+  "moTa": "BFT consensus (PBFT, Tendermint, HotStuff) needs more than 2/3 of validators to be honest to reach finality, unlike the probabilistic finality of PoW. It is used in the Cosmos SDK and many L1 chains."
+ },
+ "Kiến thức Blockchain nâng cao › Proof of History (PoH)": {
+  "ten": "Proof of History (PoH)",
+  "moTa": "PoH uses a cryptographic clock to order transactions before consensus, which cuts overhead for Solana. It is not a consensus mechanism but a sequencing method that complements PoS."
+ },
+ "Kiến thức Blockchain nâng cao › Environmental Considerations": {
+  "ten": "Environmental Considerations",
+  "moTa": "PoW networks consume a lot of energy, while PoS cuts about 99.95% of it (Ethereum's Merge). Carbon credits, renewable energy, and green mining are sustainable approaches in blockchain."
+ },
+ "Kiến thức Blockchain nâng cao › Thực hành chặng: Kiến thức Blockchain nâng cao": {
+  "ten": "Stage Practice: Advanced Blockchain",
+  "moTa": "You can do the main work of the \"Advanced Blockchain\" stage on your own."
+ },
+ "Kiến thức Blockchain nâng cao › Kiểm tra chặng: Kiến thức Blockchain nâng cao": {
+  "ten": "Stage Check: Advanced Blockchain",
+  "moTa": "You know which parts of \"Advanced Blockchain\" you have mastered and which to revisit."
+ },
+ "Các Blockchain phổ biến › Ethereum & EVM-based (Polygon/BNB/Avalanche)": {
+  "ten": "Ethereum & EVM-Based (Polygon/BNB/Avalanche)",
+  "moTa": "The Ethereum Virtual Machine: smart contracts and gas, the largest ecosystem, and many EVM-compatible chains."
+ },
+ "Các Blockchain phổ biến › Solana / TON": {
+  "ten": "Solana / TON",
+  "moTa": "An architecture different from the EVM, with high throughput and very low transaction fees."
+ },
+ "Các Blockchain phổ biến › Layer 2 (Optimistic/ZK Rollups)": {
+  "ten": "Layer 2 (Optimistic/ZK Rollups)",
+  "moTa": "Batch transactions off-chain and then write a summary to Layer 1, which lowers fees and raises throughput."
+ },
+ "Các Blockchain phổ biến › Ethereum": {
+  "ten": "Ethereum",
+  "moTa": "Ethereum is the first blockchain to support Turing-complete smart contracts. Learn its EVM (Ethereum Virtual Machine) architecture, its token ecosystem (ETH, ERC-20, ERC-721), and its importance in shaping DeFi, NFTs, and Web3."
+ },
+ "Các Blockchain phổ biến › Layer 2 Solutions": {
+  "ten": "Layer 2 Solutions",
+  "moTa": "Learn the Layer 2 scaling solutions: optimistic rollups (Arbitrum, Optimism) with fraud proofs and challenge periods, and ZK rollups (zkSync, StarkNet) with validity proofs. Understand how Layer 2 lowers fees and raises throughput while inheriting Layer 1 security."
+ },
+ "Các Blockchain phổ biến › EVM-Based Blockchains": {
+  "ten": "EVM-Based Blockchains",
+  "moTa": "An overview of the EVM ecosystem: more than 50 EVM-compatible blockchains let you deploy Solidity smart contracts with the same code. Tell the chains apart by consensus (PoS, PoA), use cases, and how to bridge between them."
+ },
+ "Các Blockchain phổ biến › Polygon": {
+  "ten": "Polygon",
+  "moTa": "Learn Polygon (MATIC/POL), a Layer 2 and sidechain solution for Ethereum that includes Polygon PoS Chain, Polygon zkEVM, and Polygon Miden. Understand the PoS checkpoint architecture and the bridge between Ethereum and Polygon."
+ },
+ "Các Blockchain phổ biến › BNB Chain": {
+  "ten": "BNB Chain",
+  "moTa": "Learn BNB Chain (formerly Binance Smart Chain): its dual-chain architecture (BNB Beacon Chain and BNB Smart Chain), PoA/PoSA consensus with 21 validators, low transaction fees, and the DeFi and NFT ecosystem on BNB Sidechain."
+ },
+ "Các Blockchain phổ biến › Avalanche": {
+  "ten": "Avalanche",
+  "moTa": "Learn Avalanche (AVAX): the Snowman consensus protocol for very high throughput (about 4,500 TPS), the 3-chain architecture (Exchange Chain/X-Chain, Contract Chain/C-Chain, Platform Chain/P-Chain), and the concept of Subnets for custom blockchains."
+ },
+ "Các Blockchain phổ biến › Gnosis Chain": {
+  "ten": "Gnosis Chain",
+  "moTa": "Learn Gnosis Chain (GNO): an EVM blockchain focused on prediction markets (Omen, Gnosis Safe), with cheap transaction verification (about $0.01), running on Proof of Authority (AuRa) and preparing to move to PoS."
+ },
+ "Các Blockchain phổ biến › Fantom": {
+  "ten": "Fantom",
+  "moTa": "Learn Fantom (FTM): it uses the Lachesis consensus protocol (aBFT, asynchronous Byzantine fault tolerant) on a DAG structure, which gives fast transaction finality (under 2 seconds), low fees, and high scalability with no single leader."
+ },
+ "Các Blockchain phổ biến › Moonbeam & Moonriver": {
+  "ten": "Moonbeam & Moonriver",
+  "moTa": "Learn Moonbeam (mainnet) and Moonriver (Kusama/parachain): parachains on Polkadot that are 100% EVM compatible, so Solidity developers can deploy straight to Polkadot without rewriting code."
+ },
+ "Các Blockchain phổ biến › Solana": {
+  "ten": "Solana",
+  "moTa": "Learn Solana (SOL): a high-performance blockchain that uses Proof of History (PoH) as its base clock combined with PoS, reaching about 65,000 TPS. Compare Solana's programming model (Rust) with the EVM, and learn the account model and program-derived addresses (PDAs)."
+ },
+ "Các Blockchain phổ biến › Everscale": {
+  "ten": "Everscale",
+  "moTa": "Everscale uses a dynamic sharding architecture designed to keep scaling, with smart contracts written in Solidity that run on the TVM. This step focuses on its unusual sharding model and compares it with other blockchains."
+ },
+ "Các Blockchain phổ biến › Gosh": {
+  "ten": "Gosh",
+  "moTa": "Gosh is an L1 blockchain with built-in decentralized repositories, so a whole codebase can be stored and version-controlled on-chain. Learn its object-capability architecture and Git integration."
+ },
+ "Các Blockchain phổ biến › Venom Blockchain": {
+  "ten": "Venom Blockchain",
+  "moTa": "Venom is a PoS blockchain that runs on the TVM with dynamic sharding and smart contracts in T-Sol (Solidity for the TVM). Check the official docs to see which features are actually live."
+ },
+ "Các Blockchain phổ biến › Client Nodes": {
+  "ten": "Client Nodes",
+  "moTa": "How to run your own full node or validator: tell execution clients (Geth, Nethermind) apart from consensus clients (Lighthouse, Teku), and learn the sync modes (full, snap, light), hardware requirements, and stake requirements on a PoS chain."
+ },
+ "Các Blockchain phổ biến › Go Ethereum (Geth)": {
+  "ten": "Go Ethereum (Geth)",
+  "moTa": "Geth is the most popular Ethereum client, written in Go. You use it to run a full node, mine, and create private networks. Understanding Geth shows you how Ethereum really works at the infrastructure layer."
+ },
+ "Các Blockchain phổ biến › Hyperledger Besu & Nethermind": {
+  "ten": "Hyperledger Besu & Nethermind",
+  "moTa": "Besu (ConsenSys) supports enterprise private networks with permissioning and privacy, and Nethermind (.NET) is tuned for high performance. Knowing both helps you choose the right client for production."
+ },
+ "Các Blockchain phổ biến › Substrate": {
+  "ten": "Substrate",
+  "moTa": "Substrate is a framework for building custom Layer 1 chains (the Polkadot ecosystem). It lets you compose your own runtime and consensus without forking. It widens your thinking beyond EVM-only."
+ },
+ "Các Blockchain phổ biến › State Channels & Payment Channels": {
+  "ten": "State Channels & Payment Channels",
+  "moTa": "State channels let parties transact off-chain many times and settle on the mainnet only once, which cuts gas considerably. They suit use cases with high transaction frequency."
+ },
+ "Các Blockchain phổ biến › Optimistic Rollups & Fraud Proofs": {
+  "ten": "Optimistic Rollups & Fraud Proofs",
+  "moTa": "Optimistic rollups move computation off-chain, post state roots to Ethereum, and use fraud proofs to challenge invalid blocks. They have high EVM compatibility and suit complex DeFi smart contracts."
+ },
+ "Các Blockchain phổ biến › ZK Rollups & Zero Knowledge Proofs": {
+  "ten": "ZK Rollups & Zero Knowledge Proofs",
+  "moTa": "ZK rollups use zero-knowledge proofs (SNARKs/STARKs) to verify correctness on-chain right away, with no challenge period. They give immediate finality but cost more compute than optimistic rollups."
+ },
+ "Các Blockchain phổ biến › Validium": {
+  "ten": "Validium",
+  "moTa": "Validium is a hybrid of a ZK rollup and a sidechain. It drops on-chain data availability to cut cost but raises the trust assumption. It suits gaming and NFT trading that need high throughput."
+ },
+ "Các Blockchain phổ biến › Plasma": {
+  "ten": "Plasma",
+  "moTa": "Plasma is a framework for building scalable child chains attached to Ethereum, using fraud proofs and exit mechanisms for security. It laid the conceptual groundwork for many modern L2s."
+ },
+ "Các Blockchain phổ biến › Sidechains": {
+  "ten": "Sidechains",
+  "moTa": "Sidechains are independent EVM-compatible blockchains with bridge contracts that connect them to Ethereum. Unlike L2s, they have their own chain security. They suit enterprise apps and gaming that need high throughput."
+ },
+ "Các Blockchain phổ biến › On-Chain Scaling": {
+  "ten": "On-Chain Scaling",
+  "moTa": "On-chain scaling optimizes directly on the mainnet through data compression (calldata optimization), blob transactions (EIP-4844), and state expiry to reduce state bloat. It complements Layer 2 solutions."
+ },
+ "Các Blockchain phổ biến › Bitcoin": {
+  "ten": "Bitcoin",
+  "moTa": "Bitcoin is the first blockchain, with the UTXO model, Proof of Work, and limited smart contract capability through Bitcoin Script. The Lightning Network is its main L2 for micropayments."
+ },
+ "Các Blockchain phổ biến › Cardano": {
+  "ten": "Cardano",
+  "moTa": "Cardano uses Haskell for smart contracts (Marlowe/Plutus), a layered architecture, and formal verification. It differs from EVM-based chains in its research-driven approach and peer-reviewed academic background."
+ },
+ "Các Blockchain phổ biến › Base": {
+  "ten": "Base",
+  "moTa": "Base is Coinbase's L2 blockchain built on Optimism (the OP Stack). It is EVM-compatible and aims to bring billions of users into the on-chain economy. It connects directly to the Coinbase ecosystem."
+ },
+ "Các Blockchain phổ biến › Starknet": {
+  "ten": "Starknet",
+  "moTa": "Starknet is a ZK rollup that uses STARKs (quantum-resistant, with no trusted setup) instead of SNARKs. It uses the Cairo language for smart contracts and offers high scalability with Ethereum's security."
+ },
+ "Các Blockchain phổ biến › Thực hành chặng: Các Blockchain phổ biến": {
+  "ten": "Stage Practice: Popular Blockchains",
+  "moTa": "You can do the main work of the \"Popular Blockchains\" stage on your own."
+ },
+ "Các Blockchain phổ biến › Kiểm tra chặng: Các Blockchain phổ biến": {
+  "ten": "Stage Check: Popular Blockchains",
+  "moTa": "You know which parts of \"Popular Blockchains\" you have mastered and which to revisit."
+ },
+ "Smart Contract › Solidity": {
+  "ten": "Solidity",
+  "moTa": "The most popular smart contract language: types, functions, events, and modifiers."
+ },
+ "Smart Contract › Vyper / Rust (Solana)": {
+  "ten": "Vyper / Rust (Solana)",
+  "moTa": "Vyper has Python-like syntax and is safer than Solidity. Rust is the language for writing Solana smart contracts."
+ },
+ "Smart Contract › Smart Contract & Solidity": {
+  "ten": "Smart Contract & Solidity",
+  "moTa": "What a smart contract is: self-executing code deployed on a blockchain that acts as an immutable digital contract. Learn Solidity from basic syntax (variables, functions, modifiers, events, mappings, structs) to interacting with the EVM."
+ },
+ "Smart Contract › Vyper & Rust cho Blockchain": {
+  "ten": "Vyper & Rust for Blockchain",
+  "moTa": "Learn Vyper (for the EVM), a Pythonic language that stresses security and readable code, and Rust (for Solana and Near), a systems-level language with memory safety that suits high-performance smart contracts."
+ },
+ "Smart Contract › Smart Contracts": {
+  "ten": "Smart Contracts",
+  "moTa": "A summary of smart contract models: account-based vs UTXO, the gas model, message passing, and storage rent. Understand how contracts are deployed, executed, and self-destructed on different platforms to grasp the overall architecture."
+ },
+ "Smart Contract › Vyper": {
+  "ten": "Vyper",
+  "moTa": "Vyper is a high-level language for the EVM with Python syntax, designed for security and auditability. Learn features such as bounds checking, overflow protection, and formal verification support."
+ },
+ "Smart Contract › Rust cho Blockchain": {
+  "ten": "Rust for Blockchain",
+  "moTa": "Rust is used for Solana, Near, and Polygon zkEVM. Learn the ownership model, lifetimes, program ownership (PDAs), and the account model, which differs completely from the EVM account model."
+ },
+ "Smart Contract › Ngôn ngữ hỗ trợ blockchain": {
+  "ten": "Supporting Languages for Blockchain",
+  "moTa": "An overview of the role of programming languages in the blockchain ecosystem: use JavaScript (ethers.js), Python (web3.py), and Go (Ethereum execution clients) to interact, build tooling, and run nodes."
+ },
+ "Smart Contract › JavaScript cho web3": {
+  "ten": "JavaScript for Web3",
+  "moTa": "Use JavaScript/TypeScript and Node.js to interact with a blockchain through ethers.js and web3.js: write scripts that automate deployment, call contracts, decode events, and handle transactions."
+ },
+ "Smart Contract › Python cho blockchain": {
+  "ten": "Python for Blockchain",
+  "moTa": "Use Python with the web3.py library to connect to an EVM blockchain and write scripts that interact with contracts. Use Brownie/ApeWorX as a development framework that suits developers who know Python well."
+ },
+ "Smart Contract › Go cho hệ sinh thái Ethereum": {
+  "ten": "Go for the Ethereum Ecosystem",
+  "moTa": "Use Go to run and contribute to Go-Ethereum (Geth), the most popular Ethereum execution client. Understand how Go is used in blockchain production infrastructure."
+ },
+ "Smart Contract › Supporting Languages cho Blockchain": {
+  "ten": "Supporting Languages for Blockchain",
+  "moTa": "Solidity is the most common EVM language, but the ecosystem needs more than that. Vyper offers safer Python-like syntax, Rust is for Solana and Sui, Go is for client nodes (Geth), TypeScript is for web3 libraries (ethers.js), and Cairo is for Starknet ZK proofs. Each language serves one part of the blockchain ecosystem."
+ },
+ "Smart Contract › Thực hành chặng: Smart Contract": {
+  "ten": "Stage Practice: Smart Contract",
+  "moTa": "You can do the main work of the \"Smart Contract\" stage on your own."
+ },
+ "Smart Contract › Kiểm tra chặng: Smart Contract": {
+  "ten": "Stage Check: Smart Contract",
+  "moTa": "You know which parts of \"Smart Contract\" you have mastered and which to revisit."
+ },
+ "Smart Contract Frameworks › Hardhat / Foundry": {
+  "ten": "Hardhat / Foundry",
+  "moTa": "Compile, test, and deploy contracts locally. Foundry writes tests in Solidity and is faster."
+ },
+ "Smart Contract Frameworks › Truffle / Brownie": {
+  "ten": "Truffle / Brownie",
+  "moTa": "Older frameworks than Hardhat. Brownie uses Python instead of JS."
+ },
+ "Smart Contract Frameworks › Unit/Integration Tests & Code Coverage": {
+  "ten": "Unit/Integration Tests & Code Coverage",
+  "moTa": "Test contracts thoroughly before you deploy. Bugs on-chain CANNOT be fixed after you sign and send."
+ },
+ "Smart Contract Frameworks › Git": {
+  "ten": "Git",
+  "moTa": "Git is a distributed version control system. It lets you track source code changes, branch development, and merge code safely, an essential skill when you develop smart contracts."
+ },
+ "Smart Contract Frameworks › GitHub": {
+  "ten": "GitHub",
+  "moTa": "GitHub is a cloud platform for hosting Git repositories, with pull requests, CI/CD, and project management. Most open-source blockchain projects are hosted on GitHub."
+ },
+ "Smart Contract Frameworks › GitLab": {
+  "ten": "GitLab",
+  "moTa": "GitLab provides Git source management with built-in CI/CD pipelines, a container registry, and security features. It suits teams that need to automate testing and deploying smart contracts."
+ },
+ "Smart Contract Frameworks › Bitbucket": {
+  "ten": "Bitbucket",
+  "moTa": "Bitbucket is Atlassian's Git platform, with deep integration with Jira and CI/CD pipelines. It is often chosen when a team already uses the Atlassian ecosystem (Jira, Confluence)."
+ },
+ "Smart Contract Frameworks › Hardhat": {
+  "ten": "Hardhat",
+  "moTa": "Hardhat is a smart contract development framework with a local Ethereum network runtime, a console for debugging, a flexible plugin system, and deep ethers.js integration. It is the top choice for EVM projects."
+ },
+ "Smart Contract Frameworks › Truffle": {
+  "ten": "Truffle",
+  "moTa": "Truffle provides an environment for developing, testing, and deploying smart contracts, with built-in Ethereum support, a debugger, and a migration system. It has been widely used in the community since the early days of Ethereum."
+ },
+ "Smart Contract Frameworks › Brownie": {
+  "ten": "Brownie",
+  "moTa": "Brownie is a Python-based framework that provides a development and testing environment for smart contracts on EVM-based chains. It suits Python programmers who want to enter the blockchain world."
+ },
+ "Smart Contract Frameworks › Foundry": {
+  "ten": "Foundry",
+  "moTa": "Foundry includes Forge (testing), Cast (contract interaction), and Anvil (local node). Tests run extremely fast because it is written in Rust, and it is becoming the new standard for Solidity development."
+ },
+ "Smart Contract Frameworks › Frontend Frameworks cho web3": {
+  "ten": "Frontend Frameworks for Web3",
+  "moTa": "Compare React, Angular, and Vue for building dApp interfaces. Each framework has its own web3 ecosystem: React has the most libraries, Vue is lightweight, and Angular suits large projects because of its modular structure."
+ },
+ "Smart Contract Frameworks › React cho dApp": {
+  "ten": "React for dApp",
+  "moTa": "How to build a dApp frontend with React: manage wallet connections (WalletConnect, MetaMask), call contracts through ethers.js, handle events and transaction state, and use React Query or Zustand to manage blockchain state."
+ },
+ "Smart Contract Frameworks › Vue cho dApp": {
+  "ten": "Vue for dApp",
+  "moTa": "How to use Vue 3 with the Composition API and Pinia to manage web3 state. It introduces wagmi (written for React) and the equivalent libraries for Vue to connect wallets, read chain data, and trigger transactions."
+ },
+ "Smart Contract Frameworks › VS Code Extensions cho Solidity": {
+  "ten": "VS Code Extensions for Solidity",
+  "moTa": "VS Code with Solidity extensions (Solidity Visual Developer, Hardhat, Sol2UML) provides IntelliSense, syntax highlighting, inline error detection, and contract visualization. It is the base of your development workflow."
+ },
+ "Smart Contract Frameworks › Thực hành chặng: Smart Contract Frameworks": {
+  "ten": "Stage Practice: Smart Contract Frameworks",
+  "moTa": "You can do the main work of the \"Smart Contract Frameworks\" stage on your own."
+ },
+ "Smart Contract Frameworks › Kiểm tra chặng: Smart Contract Frameworks": {
+  "ten": "Stage Check: Smart Contract Frameworks",
+  "moTa": "You know which parts of \"Smart Contract Frameworks\" you have mastered and which to revisit."
+ },
+ "Bảo mật Smart Contract › Common Threat Vectors": {
+  "ten": "Common Threat Vectors",
+  "moTa": "Reentrancy, integer overflow, and front-running: the classic vulnerabilities that have cost millions of dollars."
+ },
+ "Bảo mật Smart Contract › Slither / MythX / Echidna (Static Analysis & Fuzzing)": {
+  "ten": "Slither / MythX / Echidna (Static Analysis & Fuzzing)",
+  "moTa": "Tools that automatically scan for vulnerabilities and fuzz-test contracts before you deploy."
+ },
+ "Bảo mật Smart Contract › OpenZeppelin (Audited Contracts)": {
+  "ten": "OpenZeppelin (Audited Contracts)",
+  "moTa": "A library of standard, audited contracts (ERC-20/721, access control). Do not rewrite them from scratch."
+ },
+ "Bảo mật Smart Contract › Unit Tests": {
+  "ten": "Unit Tests",
+  "moTa": "Write unit tests for smart contracts with Foundry (Forge) or Hardhat. Learn to mock contracts, simulate edge cases, and test revert conditions. Unit tests are the first line of defense against logic bugs."
+ },
+ "Bảo mật Smart Contract › Integration Tests": {
+  "ten": "Integration Tests",
+  "moTa": "Write integration tests that check interactions between several contracts, deployed to a local testnet (Anvil, Ganache, Hardhat Network). Simulate complex scenarios such as flash loans, cross-contract calls, and upgrading proxies."
+ },
+ "Bảo mật Smart Contract › Code Coverage": {
+  "ten": "Code Coverage",
+  "moTa": "Use a coverage tool (forge coverage, solidity-coverage) to measure the percentage of code your tests execute. Low coverage means some logic is untested and may hide undiscovered bugs."
+ },
+ "Bảo mật Smart Contract › Deployment": {
+  "ten": "Deployment",
+  "moTa": "How to deploy contracts to a testnet (Sepolia, Hoodi) and mainnet: write deploy scripts with Hardhat or Foundry, manage mnemonics and keystores securely, verify source code on Etherscan or Polygonscan, and save the ABI and address."
+ },
+ "Bảo mật Smart Contract › Monitoring": {
+  "ten": "Monitoring",
+  "moTa": "Set up monitoring for a contract after you deploy: listen for events with a subgraph, track gas usage with Tenderly or Blocktorch, and alert on large transfers or anomalies. Monitoring helps you catch attacks early, before they cause major damage."
+ },
+ "Bảo mật Smart Contract › Upgrades": {
+  "ten": "Upgrades",
+  "moTa": "Use proxy patterns (UUPS, Transparent, Diamond) to upgrade a deployed contract. Understand storage collisions, the initializer pattern, and migration strategy. Upgradeability is needed for DAOs and DeFi protocols that must iterate fast."
+ },
+ "Bảo mật Smart Contract › Slither": {
+  "ten": "Slither",
+  "moTa": "Slither is a static analysis tool written in Python. It finds common smart contract vulnerabilities such as reentrancy, integer overflow, and weak access control without running the code."
+ },
+ "Bảo mật Smart Contract › Echidna": {
+  "ten": "Echidna",
+  "moTa": "Echidna uses fuzzing to test smart contracts with thousands of random input combinations. It finds logic bugs and vulnerabilities that ordinary unit tests miss."
+ },
+ "Bảo mật Smart Contract › Testing Smart Contract": {
+  "ten": "Testing Smart Contract",
+  "moTa": "How to write unit and integration tests for smart contracts with Hardhat Network (mainnet fork) and Foundry (Forge) with the Foundry standard library. Reach 100% code coverage, and use console.log and cheat codes to debug contracts."
+ },
+ "Bảo mật Smart Contract › Security Best Practices": {
+  "ten": "Security Best Practices",
+  "moTa": "A summary of blockchain security best practices: prevent reentrancy, set permissions correctly (Ownable, AccessControl), validate input, use safe math, add circuit breakers, and audit contracts before they go to the mainnet."
+ },
+ "Bảo mật Smart Contract › Formal Verification": {
+  "ten": "Formal Verification",
+  "moTa": "An introduction to formal verification: use tools such as Certora Prover and the K Framework to prove mathematically that a smart contract has no logic errors, instead of only testing specific cases."
+ },
+ "Bảo mật Smart Contract › Source of Randomness Attacks": {
+  "ten": "Source of Randomness Attacks",
+  "moTa": "Using the block hash, timestamp, or tx.origin as a source of randomness in a smart contract is a serious vulnerability, because validators can manipulate the value. Lotteries, NFT minting games, and airdrop allocations that rely on weak randomness will be exploited. Solutions: a commit-reveal scheme, Chainlink VRF, or RANDAO."
+ },
+ "Bảo mật Smart Contract › Fuzz Testing & Static Analysis": {
+  "ten": "Fuzz Testing & Static Analysis",
+  "moTa": "Static analysis (Slither, MythX) analyzes source code without running it and finds reentrancy, integer overflow, and weak access control. Fuzzing (Echidna) generates random inputs to find edge cases that break invariants. Combine both in CI/CD to catch bugs before you deploy and reduce the risk of losing money."
+ },
+ "Bảo mật Smart Contract › Diligent Fuzzing cho Smart Contract": {
+  "ten": "Diligent Fuzzing for Smart Contract",
+  "moTa": "In-depth fuzzing requires defining invariants: properties that must always hold (for example, the total tokens in a contract do not change after each transaction). Echidna generates millions of random inputs to find ones that break an invariant. Write clear invariants, reach high coverage, and test for reentrancy and integer overflow conditions."
+ },
+ "Bảo mật Smart Contract › Thực hành chặng: Bảo mật Smart Contract": {
+  "ten": "Stage Practice: Smart Contract Security",
+  "moTa": "You can do the main work of the \"Smart Contract Security\" stage on your own."
+ },
+ "Bảo mật Smart Contract › Kiểm tra chặng: Bảo mật Smart Contract": {
+  "ten": "Stage Check: Smart Contract Security",
+  "moTa": "You know which parts of \"Smart Contract Security\" you have mastered and which to revisit."
+ },
+ "Oracles › Chainlink": {
+  "ten": "Chainlink",
+  "moTa": "The most popular oracle network. It brings off-chain data (prices, weather, and so on) into smart contracts."
+ },
+ "Oracles › Oracles": {
+  "ten": "Oracles",
+  "moTa": "Oracles solve the problem that a blockchain cannot reach data outside the chain. Learn the oracle problem, the architectures (request-response, publish-subscribe, direct fetch), and how to tell centralized oracles from decentralized ones."
+ },
+ "Oracles › Oracle Networks": {
+  "ten": "Oracle Networks",
+  "moTa": "Learn the oracle networks besides Chainlink: Tellor (PoR-based), Band Protocol (Cosmos-based), DIA (crowdsourced), and UMA (Optimistic Oracle). Compare security model, data sources, and cost to choose the right oracle."
+ },
+ "Oracles › Hybrid Smart Contracts": {
+  "ten": "Hybrid Smart Contracts",
+  "moTa": "A hybrid smart contract combines on-chain logic (trustless, immutable) with off-chain logic (Chainlink external adapters, computation). Learn use cases such as randomness, external API calls, and decentralized computation."
+ },
+ "Oracles › Thực hành chặng: Oracles": {
+  "ten": "Stage Practice: Oracles",
+  "moTa": "You can do the main work of the \"Oracles\" stage on your own."
+ },
+ "Oracles › Kiểm tra chặng: Oracles": {
+  "ten": "Stage Check: Oracles",
+  "moTa": "You know which parts of \"Oracles\" you have mastered and which to revisit."
+ },
+ "dApps & Client Libraries › Web3 Frontend (React/Vue)": {
+  "ten": "Web3 Frontend (React/Vue)",
+  "moTa": "Connect wallets and call contracts from an ordinary web interface."
+ },
+ "dApps & Client Libraries › ethers.js / web3.js": {
+  "ten": "ethers.js / web3.js",
+  "moTa": "The standard JS libraries for talking to an Ethereum or EVM chain node from the frontend."
+ },
+ "dApps & Client Libraries › Node as a Service (Infura/Alchemy)": {
+  "ten": "Node as a Service (Infura/Alchemy)",
+  "moTa": "A managed RPC endpoint. You do not need to run your own full node to connect to a blockchain."
+ },
+ "dApps & Client Libraries › Web3 Frontend & ethers.js": {
+  "ten": "Web3 Frontend & ethers.js",
+  "moTa": "Build user interfaces (React/Vue) that connect to a blockchain through ethers.js and web3.js. Learn to read contract state (view/pure functions), send transactions (which need a wallet signature), and manage wallet connections (MetaMask, WalletConnect)."
+ },
+ "dApps & Client Libraries › Wallet Integration": {
+  "ten": "Wallet Integration",
+  "moTa": "Integrate MetaMask, WalletConnect, and Coinbase Wallet into a dApp. Handle connect and disconnect, network switching, message signing (ERC-191), transaction signing, and account requests. This is the bridge between users and smart contracts."
+ },
+ "dApps & Client Libraries › dApps": {
+  "ten": "dApps",
+  "moTa": "Decentralized applications (dApps) combine a frontend (React/Vue) with a backend on the blockchain through smart contracts. Understanding how dApps communicate with the network is the basis for building a complete blockchain product."
+ },
+ "dApps & Client Libraries › Alchemy": {
+  "ten": "Alchemy",
+  "moTa": "How to use Alchemy with its distinctive features: Alchemy Notify (webhooks), Supernode (a caching layer), Transaction Simulations, and Composer (sending raw transactions to interact on a testnet)."
+ },
+ "dApps & Client Libraries › Infura": {
+  "ten": "Infura",
+  "moTa": "How to configure an Infura RPC endpoint, use the Infura IPFS API to store metadata off-chain, and query an archive node to read historical state. This is needed for DeFi applications and audits."
+ },
+ "dApps & Client Libraries › Pokt Network": {
+  "ten": "Pokt Network",
+  "moTa": "How to use Pokt Network as a decentralized RPC solution and run a pocket node to contribute bandwidth and earn POKT tokens. Compare the trade-offs between centralized node-as-a-service and decentralized RPC."
+ },
+ "dApps & Client Libraries › QuickNode": {
+  "ten": "QuickNode",
+  "moTa": "How to use QuickNode with multi-chain endpoints and add-on plugins such as the Trace API and Token Transfer API to optimize queries for token balances and transaction history in the frontend."
+ },
+ "dApps & Client Libraries › Client Libraries": {
+  "ten": "Client Libraries",
+  "moTa": "Compare ethers.js (type-safe, lightweight), web3.js (legacy, callback-based), and viem (new, zero-dependency, type-safe for TypeScript) to choose the right library for each web3 project."
+ },
+ "dApps & Client Libraries › ethers.js": {
+  "ten": "ethers.js",
+  "moTa": "A deep look at ethers.js v6: create a custom Provider for several chains, a Signer from mnemonics or a JSON wallet, a Contract factory to deploy, filters and events to listen to on-chain data, and accurate gas estimation."
+ },
+ "dApps & Client Libraries › web3.js": {
+  "ten": "web3.js",
+  "moTa": "How to use web3.js (versions 1.x/4.x) for legacy projects or those that must stay compatible with an old codebase. Understand how web3.js's callback/promise architecture differs from ethers.js's async/await."
+ },
+ "dApps & Client Libraries › Moralis": {
+  "ten": "Moralis",
+  "moTa": "How to use Moralis as a backend-as-a-service for web3: automatically sync chain data into a database, authenticate through WalletConnect or EIP-4361, run serverless functions (Cloud Functions), and use the Web3 API to query token balances, NFTs, and transactions."
+ },
+ "dApps & Client Libraries › Thực hành chặng: dApps & Client Libraries": {
+  "ten": "Stage Practice: dApps & Client Libraries",
+  "moTa": "You can do the main work of the \"dApps & Client Libraries\" stage on your own."
+ },
+ "dApps & Client Libraries › Kiểm tra chặng: dApps & Client Libraries": {
+  "ten": "Stage Check: dApps & Client Libraries",
+  "moTa": "You know which parts of \"dApps & Client Libraries\" you have mastered and which to revisit."
+ },
+ "Triển khai & Token Standards › Deploy Testnet/Mainnet": {
+  "ten": "Deploy Testnet/Mainnet",
+  "moTa": "Get test tokens from a faucet, and verify the contract on a block explorer after you deploy."
+ },
+ "Triển khai & Token Standards › ERC Token Standards": {
+  "ten": "ERC Token Standards",
+  "moTa": "ERC-20 (fungible token), ERC-721 (NFT), and ERC-1155 (multi-token)."
+ },
+ "Triển khai & Token Standards › Crypto Wallets": {
+  "ten": "Crypto Wallets",
+  "moTa": "Understand how wallets work: EOAs vs contract accounts, HD wallets (BIP-39, BIP-44), MPC wallets, and smart contract wallets (Argent, Gnosis Safe). Learn to sign transactions securely and manage private keys properly."
+ },
+ "Triển khai & Token Standards › Maintenance & Upgrades": {
+  "ten": "Maintenance & Upgrades",
+  "moTa": "How to maintain and upgrade smart contracts after you deploy: set up monitoring with Tenderly or Dune Analytics, use the UUPS or Transparent Proxy pattern to upgrade contracts, and manage migrations safely on the mainnet."
+ },
+ "Triển khai & Token Standards › Thực hành chặng: Triển khai & Token Standards": {
+  "ten": "Stage Practice: Deployment & Tokens",
+  "moTa": "You can do the main work of the \"Deployment & Tokens\" stage on your own."
+ },
+ "Triển khai & Token Standards › Kiểm tra chặng: Triển khai & Token Standards": {
+  "ten": "Stage Check: Deployment & Tokens",
+  "moTa": "You know which parts of \"Deployment & Tokens\" you have mastered and which to revisit."
+ },
+ "Ứng dụng thực tế › DeFi (AMM/Lending)": {
+  "ten": "DeFi (AMM/Lending)",
+  "moTa": "Decentralized exchanges and lending without banks. This is the biggest blockchain application today."
+ },
+ "Ứng dụng thực tế › NFTs & DAOs": {
+  "ten": "NFTs & DAOs",
+  "moTa": "An NFT is a unique digital asset. A DAO is an organization governed by smart contracts and voting tokens."
+ },
+ "Ứng dụng thực tế › DeFi, NFTs & DAOs": {
+  "ten": "DeFi, NFTs & DAOs",
+  "moTa": "The three pillars of Web3 applications: DeFi (AMMs like Uniswap, lending like Aave, yield farming), NFTs (marketplaces like OpenSea, minting, metadata), and DAOs (governance tokens, voting mechanisms, treasury management). Understand how these applications interact with smart contracts."
+ },
+ "Ứng dụng thực tế › ZK Rollups": {
+  "ten": "ZK Rollups",
+  "moTa": "ZK rollups (zkSync, StarkNet, Polygon zkEVM) use SNARK/STARK proofs as validity proofs of every state transition. Learn how recursive proving, prover architecture, and zkEVM compatibility levels help scale Ethereum."
+ },
+ "Ứng dụng thực tế › DAOs": {
+  "ten": "DAOs",
+  "moTa": "A DAO (Decentralized Autonomous Organization) uses smart contracts to govern without a central authority. Knowing how a DAO works (token-based voting, timelocks, quorum) is necessary to build on-chain governance systems."
+ },
+ "Ứng dụng thực tế › NFTs": {
+  "ten": "NFTs",
+  "moTa": "An NFT (non-fungible token) is a token that represents a unique asset on a blockchain, based on the ERC-721 and ERC-1155 standards. Understanding NFT minting, metadata, royalties, and how marketplaces work is an important Web3 skill."
+ },
+ "Ứng dụng thực tế › Thanh toán blockchain (Blockchain Payments)": {
+  "ten": "Blockchain Payments",
+  "moTa": "How to use a blockchain to handle direct (P2P), cross-border, and micro payments through non-custodial wallets. It removes financial intermediaries and cuts fees and transaction time."
+ },
+ "Ứng dụng thực tế › Bảo hiểm phi tập trung (DeFi Insurance)": {
+  "ten": "Decentralized Insurance (DeFi Insurance)",
+  "moTa": "Decentralized insurance models (cover protocols, parametric insurance) use smart contracts to pay out automatically when a trigger condition is met, instead of relying on an intermediary's assessment."
+ },
+ "Ứng dụng thực tế › Ứng dụng đa ngành của Blockchain": {
+  "ten": "Cross-Industry Uses of Blockchain",
+  "moTa": "Blockchain is used beyond cryptocurrency in supply chain management (IBM Food Trust), decentralized health records, electronic voting systems (VoChain), and academic records. Each industry uses the immutability and transparency of a distributed ledger in its own way."
+ },
+ "Ứng dụng thực tế › Khi nào nên dùng Blockchain?": {
+  "ten": "When Should You Use a Blockchain?",
+  "moTa": "A blockchain fits when many parties who do not trust each other need transparent data that cannot be changed. If one organization controls the system and you need high processing speed, a traditional database is usually the better choice."
+ },
+ "Ứng dụng thực tế › Thực hành chặng: Ứng dụng thực tế": {
+  "ten": "Stage Practice: Real-World Applications",
+  "moTa": "You can do the main work of the \"Real-World Applications\" stage on your own."
+ },
+ "Ứng dụng thực tế › Kiểm tra chặng: Ứng dụng thực tế": {
+  "ten": "Stage Check: Real-World Applications",
+  "moTa": "You know which parts of \"Real-World Applications\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: hợp đồng thông minh có test và soát lỗi": {
+  "ten": "Project: A Smart Contract with Tests and Bug Review",
+  "moTa": "You have a smart contract that you tested and reviewed on a testnet."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

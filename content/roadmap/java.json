@@ -1,6 +1,6 @@
 {
  "Nền tảng › Cú pháp cơ bản & JVM": {
-  "body": "Java là ngôn ngữ **biên dịch ra bytecode rồi chạy trên máy ảo (JVM)**. Bạn viết code một lần, biên dịch thành tệp `.class`, và tệp đó chạy được trên bất kỳ hệ điều hành nào có JVM — đó là ý nghĩa của khẩu hiệu \"write once, run anywhere\". Phần cú pháp (biến, kiểu, toán tử, rẽ nhánh, vòng lặp) khá giống C/C++, nhưng mọi thứ đều nằm trong một `class`.\n\n### Ba cái tên dễ nhầm\n- **JVM** (Java Virtual Machine): chương trình nạp và thực thi bytecode.\n- **JRE** (Java Runtime Environment): JVM + thư viện chuẩn, đủ để *chạy* chương trình.\n- **JDK** (Java Development Kit): JRE + công cụ phát triển như `javac` (trình biên dịch), `jar`, `javadoc`. Muốn *viết* Java thì cài JDK.\n\n### Chương trình Java nhỏ nhất\n```java\npublic class Hello {\n    public static void main(String[] args) {\n        int tuoi = 20;                 // biến cục bộ, kiểu nguyên thủy\n        String ten = \"An\";             // kiểu tham chiếu\n        System.out.println(ten + \" \" + tuoi);\n    }\n}\n```\nLưu thành `Hello.java` (tên tệp phải trùng tên class `public`), rồi chạy `javac Hello.java` và `java Hello`.\n\n### Ý chính\n- Mỗi chương trình bắt đầu từ phương thức `public static void main(String[] args)`.\n- Java là ngôn ngữ **định kiểu tĩnh**: mỗi biến có kiểu cố định, trình biên dịch bắt lỗi kiểu trước khi chạy.\n- Phân biệt hoa/thường; câu lệnh kết thúc bằng `;`; khối lệnh nằm trong `{ }`.\n- Có 8 kiểu nguyên thủy (`byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`); còn lại (`String`, mảng, đối tượng) là kiểu tham chiếu.\n\n### Lỗi hay gặp\n- Cài JRE rồi gõ `javac` không thấy lệnh — thiếu JDK hoặc chưa đặt `PATH`.\n- Tên tệp không khớp tên class `public` → lỗi biên dịch.\n- Quên `;` hoặc thiếu dấu `}` — trình biên dịch báo lỗi ở dòng *sau* chỗ thực sự sai.\n\n### Tự kiểm tra\n1. JDK, JRE và JVM khác nhau thế nào?\n2. Vì sao cùng một tệp `.class` chạy được trên Windows lẫn macOS?",
+  "body": "Java là ngôn ngữ **biên dịch ra bytecode rồi chạy trên máy ảo (JVM)**. Bạn viết code một lần, biên dịch thành tệp `.class`, và tệp đó chạy được trên bất kỳ hệ điều hành nào có JVM — đó là ý nghĩa của khẩu hiệu \"write once, run anywhere\". Phần cú pháp (biến, kiểu, toán tử, rẽ nhánh, vòng lặp) khá giống C/C++, nhưng mọi thứ đều nằm trong một `class`.\n\n### Ba cái tên dễ nhầm\n- **JVM** (Java Virtual Machine): chương trình nạp và thực thi bytecode.\n- **JRE** (Java Runtime Environment): JVM + thư viện chuẩn, đủ để *chạy* chương trình.\n- **JDK** (Java Development Kit): JRE + công cụ phát triển như `javac` (trình biên dịch), `jar`, `javadoc`. Muốn *viết* Java thì cài JDK.\n\n### Chương trình Java nhỏ nhất\n```java\npublic class Hello {\n    public static void main(String[] args) {\n        int tuoi = 20;                 // biến cục bộ, kiểu nguyên thuỷ\n        String ten = \"An\";             // kiểu tham chiếu\n        System.out.println(ten + \" \" + tuoi);\n    }\n}\n```\nLưu thành `Hello.java` (tên tệp phải trùng tên class `public`), rồi chạy `javac Hello.java` và `java Hello`.\n\n### Ý chính\n- Mỗi chương trình bắt đầu từ phương thức `public static void main(String[] args)`.\n- Java là ngôn ngữ **định kiểu tĩnh**: mỗi biến có kiểu cố định, trình biên dịch bắt lỗi kiểu trước khi chạy.\n- Phân biệt hoa/thường; câu lệnh kết thúc bằng `;`; khối lệnh nằm trong `{ }`.\n- Có 8 kiểu nguyên thuỷ (`byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`); còn lại (`String`, mảng, đối tượng) là kiểu tham chiếu.\n\n### Lỗi hay gặp\n- Cài JRE rồi gõ `javac` không thấy lệnh — thiếu JDK hoặc chưa đặt `PATH`.\n- Tên tệp không khớp tên class `public` → lỗi biên dịch.\n- Quên `;` hoặc thiếu dấu `}` — trình biên dịch báo lỗi ở dòng *sau* chỗ thực sự sai.\n\n### Tự kiểm tra\n1. JDK, JRE và JVM khác nhau thế nào?\n2. Vì sao cùng một tệp `.class` chạy được trên Windows lẫn macOS?",
   "lessons": [
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-pro3-1",
@@ -83,7 +83,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 Học theo từng slide · Bên trong JVM (1): bytecode, nạp lớp, stack, thế hệ GC (slide 1–12)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -104,7 +104,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs3-1",
     "ten": "⭐ CS.3 — 📑 Học theo từng slide · Java hiện đại (1): phiên bản, var, text block, switch, enum, record (slide 1–13)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -118,7 +118,7 @@
   ]
  },
  "Nền tảng › Vòng lặp (Loops)": {
-  "body": "Vòng lặp lặp lại một khối lệnh cho tới khi điều kiện dừng. Java có bốn dạng.\n\n```java\n// for: biết trước số lần\nfor (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}\n\n// while: kiểm tra điều kiện TRƯỚC, có thể không chạy lần nào\nint n = 10;\nwhile (n > 0) { n /= 2; }\n\n// do-while: chạy ít nhất MỘT lần rồi mới kiểm tra\nString nhap;\ndo { nhap = doc(); } while (nhap.isEmpty());\n\n// for-each: duyệt mảng/Collection, không cần chỉ số\nint[] diem = {7, 9, 10};\nfor (int d : diem) {\n    System.out.println(d);\n}\n```\n\n### Điều khiển vòng lặp\n- `break` thoát hẳn vòng lặp; `continue` bỏ qua phần còn lại của lần lặp này.\n- Với vòng lặp lồng nhau có thể gắn **nhãn**: `ngoai: for (...) { for (...) { break ngoai; } }`.\n\n### Ý chính\n- Chọn `for` khi biết số lần, `while` khi lặp theo điều kiện, `for-each` khi chỉ cần *đọc* từng phần tử.\n- Biến đếm khai báo trong `for` chỉ sống trong vòng lặp đó.\n- Trong `for-each` bạn không có chỉ số, và sửa biến lặp không làm đổi phần tử của mảng kiểu nguyên thủy.\n\n### Lỗi hay gặp\n- **Vòng lặp vô hạn**: quên cập nhật biến điều kiện, hoặc `i--` thay vì `i++`.\n- **Lệch một đơn vị** (off-by-one): `i <= arr.length` gây `ArrayIndexOutOfBoundsException`; đúng là `i < arr.length`.\n- Xoá phần tử của `List` trong `for-each` gây `ConcurrentModificationException` (xem bước Iterator).\n\n### Tự kiểm tra\n- Khi nào `do-while` khác `while`? Viết vòng lặp tính tổng các số chẵn từ 1 đến 100.",
+  "body": "Vòng lặp lặp lại một khối lệnh cho tới khi điều kiện dừng. Java có bốn dạng.\n\n```java\n// for: biết trước số lần\nfor (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}\n\n// while: kiểm tra điều kiện TRƯỚC, có thể không chạy lần nào\nint n = 10;\nwhile (n > 0) { n /= 2; }\n\n// do-while: chạy ít nhất MỘT lần rồi mới kiểm tra\nString nhap;\ndo { nhap = doc(); } while (nhap.isEmpty());\n\n// for-each: duyệt mảng/Collection, không cần chỉ số\nint[] diem = {7, 9, 10};\nfor (int d : diem) {\n    System.out.println(d);\n}\n```\n\n### Điều khiển vòng lặp\n- `break` thoát hẳn vòng lặp; `continue` bỏ qua phần còn lại của lần lặp này.\n- Với vòng lặp lồng nhau có thể gắn **nhãn**: `ngoai: for (...) { for (...) { break ngoai; } }`.\n\n### Ý chính\n- Chọn `for` khi biết số lần, `while` khi lặp theo điều kiện, `for-each` khi chỉ cần *đọc* từng phần tử.\n- Biến đếm khai báo trong `for` chỉ sống trong vòng lặp đó.\n- Trong `for-each` bạn không có chỉ số, và sửa biến lặp không làm đổi phần tử của mảng kiểu nguyên thuỷ.\n\n### Lỗi hay gặp\n- **Vòng lặp vô hạn**: quên cập nhật biến điều kiện, hoặc `i--` thay vì `i++`.\n- **Lệch một đơn vị** (off-by-one): `i <= arr.length` gây `ArrayIndexOutOfBoundsException`; đúng là `i < arr.length`.\n- Xoá phần tử của `List` trong `for-each` gây `ConcurrentModificationException` (xem bước Iterator).\n\n### Tự kiểm tra\n- Khi nào `do-while` khác `while`? Viết vòng lặp tính tổng các số chẵn từ 1 đến 100.",
   "lessons": [
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-pro4-1",
@@ -214,7 +214,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs4-2",
     "ten": "⭐ CS.4 — 📑 Học theo từng slide · Bất biến (2): sao chép, factory, builder, tiền, record (slide 14–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -243,7 +243,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs5-2",
     "ten": "⭐ CS.5 — 📑 Học theo từng slide · Bên trong JVM (2): rò rỉ bộ nhớ, OutOfMemoryError, JIT, container (slide 13–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -291,7 +291,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -299,7 +299,7 @@
   ]
  },
  "Nền tảng › Pass by Value / Pass by Reference": {
-  "body": "**Java luôn truyền đối số theo giá trị** (pass by value) — không có ngoại lệ. Điều gây nhầm lẫn là \"giá trị\" của một biến đối tượng là một **tham chiếu** (một \"mũi tên\" tới đối tượng trên heap).\n\n- Với **kiểu nguyên thủy**: phương thức nhận *bản sao* của số. Sửa bản sao không ảnh hưởng biến gốc.\n- Với **đối tượng**: phương thức nhận *bản sao của tham chiếu*. Hai tham chiếu cùng trỏ một đối tượng nên **thay đổi nội dung đối tượng** thì thấy ở ngoài; nhưng **gán tham chiếu sang đối tượng khác** thì không ảnh hưởng ngoài.\n\n```java\nstatic void tang(int x)        { x = x + 1; }           // vô hiệu với biến gốc\nstatic void doiTen(Person p)   { p.name = \"Bình\"; }     // sửa đối tượng thật\nstatic void gan(Person p)      { p = new Person(\"Cường\"); } // chỉ đổi bản sao tham chiếu\n\nint n = 5;            tang(n);          // n vẫn là 5\nPerson a = new Person(\"An\");\ndoiTen(a);            // a.name == \"Bình\"\ngan(a);               // a vẫn là \"Bình\"\n```\n\n### Ý chính\n- Vì vậy không viết được hàm `swap(a, b)` hoán đổi hai biến thường.\n- `String` và các kiểu bọc (`Integer`…) bất biến nên \"sửa\" trong hàm không đổi bản gốc.\n- Muốn trả nhiều kết quả: trả về đối tượng/`record`, hoặc mảng.\n\n### Lỗi hay gặp\n- Nói \"đối tượng truyền theo tham chiếu\" — không chính xác: chính tham chiếu được truyền *theo giá trị*.\n- Mong đợi hàm `gan(p)` thay đổi biến của người gọi.\n- Sửa trực tiếp tham số là `List`/`Map` do người gọi đưa vào mà không báo (tác dụng phụ ngoài ý muốn); cân nhắc sao chép phòng thủ.\n\n### Tự kiểm tra\n- Vì sao `doiTen(a)` đổi được tên còn `gan(a)` thì không?",
+  "body": "**Java luôn truyền đối số theo giá trị** (pass by value) — không có ngoại lệ. Điều gây nhầm lẫn là \"giá trị\" của một biến đối tượng là một **tham chiếu** (một \"mũi tên\" tới đối tượng trên heap).\n\n- Với **kiểu nguyên thuỷ**: phương thức nhận *bản sao* của số. Sửa bản sao không ảnh hưởng biến gốc.\n- Với **đối tượng**: phương thức nhận *bản sao của tham chiếu*. Hai tham chiếu cùng trỏ một đối tượng nên **thay đổi nội dung đối tượng** thì thấy ở ngoài; nhưng **gán tham chiếu sang đối tượng khác** thì không ảnh hưởng ngoài.\n\n```java\nstatic void tang(int x)        { x = x + 1; }           // vô hiệu với biến gốc\nstatic void doiTen(Person p)   { p.name = \"Bình\"; }     // sửa đối tượng thật\nstatic void gan(Person p)      { p = new Person(\"Cường\"); } // chỉ đổi bản sao tham chiếu\n\nint n = 5;            tang(n);          // n vẫn là 5\nPerson a = new Person(\"An\");\ndoiTen(a);            // a.name == \"Bình\"\ngan(a);               // a vẫn là \"Bình\"\n```\n\n### Ý chính\n- Vì vậy không viết được hàm `swap(a, b)` hoán đổi hai biến thường.\n- `String` và các kiểu bọc (`Integer`…) bất biến nên \"sửa\" trong hàm không đổi bản gốc.\n- Muốn trả nhiều kết quả: trả về đối tượng/`record`, hoặc mảng.\n\n### Lỗi hay gặp\n- Nói \"đối tượng truyền theo tham chiếu\" — không chính xác: chính tham chiếu được truyền *theo giá trị*.\n- Mong đợi hàm `gan(p)` thay đổi biến của người gọi.\n- Sửa trực tiếp tham số là `List`/`Map` do người gọi đưa vào mà không báo (tác dụng phụ ngoài ý muốn); cân nhắc sao chép phòng thủ.\n\n### Tự kiểm tra\n- Vì sao `doiTen(a)` đổi được tên còn `gan(a)` thì không?",
   "lessons": [
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-pro8-2",
@@ -342,7 +342,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-dat-ten-convention",
     "ten": "B.6 — Đặt tên và coding convention",
-    "nguon": "OOP with Java Lab · Fall 2026 · B — Kiến trúc 9 package của",
+    "nguon": "OOP with Java Lab · Fall 2026 · B",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -350,7 +350,7 @@
   ]
  },
  "Nền tảng › Kiểu dữ liệu (Data Types)": {
-  "body": "Java có **8 kiểu nguyên thủy** lưu giá trị trực tiếp, và **kiểu tham chiếu** (mọi thứ còn lại) lưu địa chỉ tới đối tượng.\n\n| Kiểu | Kích thước | Ghi chú | Mặc định (field) |\n|---|---|---|---|\n| `byte` | 8 bit | -128..127 | `0` |\n| `short` | 16 bit | -32 768..32 767 | `0` |\n| `int` | 32 bit | ±2,1 tỷ (kiểu số nguyên mặc định) | `0` |\n| `long` | 64 bit | hậu tố `L`: `10L` | `0L` |\n| `float` | 32 bit | hậu tố `f`: `3.14f` | `0.0f` |\n| `double` | 64 bit | số thực mặc định | `0.0` |\n| `char` | 16 bit | một đơn vị UTF-16, vd `'A'` | `'\\u0000'` |\n| `boolean` | — | `true` / `false` | `false` |\n\n```java\nint tong = 1_000_000;                  // dấu _ cho dễ đọc\nlong lon = 3_000_000_000L;\nint tran = Integer.MAX_VALUE + 1;      // -2147483648: tràn số\nInteger hop = 42;                      // autoboxing int -> Integer\n```\nMỗi kiểu nguyên thủy có **lớp bao** (wrapper): `Integer`, `Double`, `Boolean`… dùng trong `List<Integer>`, có thể là `null`.\n\n### Ý chính\n- Kiểu tham chiếu có giá trị mặc định `null`.\n- Số nguyên **tràn số âm thầm**, không báo lỗi.\n- `float`/`double` biểu diễn xấp xỉ nhị phân; tiền tệ dùng `BigDecimal`.\n- So sánh hai `Integer` bằng `==` chỉ đúng với giá trị nhỏ (bộ nhớ đệm -128..127); dùng `equals`.\n\n### Lỗi hay gặp\n- `float f = 3.14;` lỗi biên dịch vì `3.14` là `double`.\n- `NullPointerException` khi tự mở hộp (unboxing) một `Integer` đang là `null`.\n- Nhầm `char` với `String`: `'a'` khác `\"a\"`.",
+  "body": "Java có **8 kiểu nguyên thuỷ** lưu giá trị trực tiếp, và **kiểu tham chiếu** (mọi thứ còn lại) lưu địa chỉ tới đối tượng.\n\n| Kiểu | Kích thước | Ghi chú | Mặc định (field) |\n|---|---|---|---|\n| `byte` | 8 bit | -128..127 | `0` |\n| `short` | 16 bit | -32 768..32 767 | `0` |\n| `int` | 32 bit | ±2,1 tỷ (kiểu số nguyên mặc định) | `0` |\n| `long` | 64 bit | hậu tố `L`: `10L` | `0L` |\n| `float` | 32 bit | hậu tố `f`: `3.14f` | `0.0f` |\n| `double` | 64 bit | số thực mặc định | `0.0` |\n| `char` | 16 bit | một đơn vị UTF-16, vd `'A'` | `'\\u0000'` |\n| `boolean` | — | `true` / `false` | `false` |\n\n```java\nint tong = 1_000_000;                  // dấu _ cho dễ đọc\nlong lon = 3_000_000_000L;\nint tran = Integer.MAX_VALUE + 1;      // -2147483648: tràn số\nInteger hop = 42;                      // autoboxing int -> Integer\n```\nMỗi kiểu nguyên thuỷ có **lớp bao** (wrapper): `Integer`, `Double`, `Boolean`… dùng trong `List<Integer>`, có thể là `null`.\n\n### Ý chính\n- Kiểu tham chiếu có giá trị mặc định `null`.\n- Số nguyên **tràn số âm thầm**, không báo lỗi.\n- `float`/`double` biểu diễn xấp xỉ nhị phân; tiền tệ dùng `BigDecimal`.\n- So sánh hai `Integer` bằng `==` chỉ đúng với giá trị nhỏ (bộ nhớ đệm -128..127); dùng `equals`.\n\n### Lỗi hay gặp\n- `float f = 3.14;` lỗi biên dịch vì `3.14` là `double`.\n- `NullPointerException` khi tự mở hộp (unboxing) một `Integer` đang là `null`.\n- Nhầm `char` với `String`: `'a'` khác `\"a\"`.",
   "lessons": [
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-pro4-1",
@@ -462,7 +462,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-oop-bon-tinh-chat",
     "ten": "C.1 — 4 tính chất OOP, chỉ thẳng vào source của bạn",
-    "nguon": "OOP with Java Lab · Fall 2026 · C — OOP, SOLID và Design Pat",
+    "nguon": "OOP with Java Lab · Fall 2026 · C",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -595,7 +595,7 @@
    {
     "href": "/courses/oop-with-java-lab/learn?lessonSlug=lab211-f26-access-modifier-static",
     "ten": "C.2 — Access modifier và static: hai chỗ bị reject nhiều nhất",
-    "nguon": "OOP with Java Lab · Fall 2026 · C — OOP, SOLID và Design Pat",
+    "nguon": "OOP with Java Lab · Fall 2026 · C",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "LAB211"
@@ -616,7 +616,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs3-1",
     "ten": "⭐ CS.3 — 📑 Học theo từng slide · Java hiện đại (1): phiên bản, var, text block, switch, enum, record (slide 1–13)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -624,7 +624,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -672,7 +672,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lambda: interface hàm, method reference, chuỗi Comparator (slide 13–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -792,7 +792,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lambda: interface hàm, method reference, chuỗi Comparator (slide 13–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -800,7 +800,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n1-1-modern-java",
     "ten": "N1.1 — Java hiện đại tóm gọn",
-    "nguon": "Object-Oriented Programming · Nâng cao 1 — Generics, lambda & Stream A",
+    "nguon": "Object-Oriented Programming · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -808,7 +808,7 @@
   ]
  },
  "Functional Programming › Functional Interfaces": {
-  "body": "**Functional interface** là interface có **đúng một** phương thức trừu tượng (có thể thêm `default`/`static`). Lambda và method reference chính là cách tạo ra một thể hiện của nó. Gói `java.util.function` cung cấp sẵn các loại hay dùng:\n\n| Interface | Phương thức | Ý nghĩa | Ví dụ |\n|---|---|---|---|\n| `Function<T,R>` | `R apply(T)` | biến đổi | `s -> s.length()` |\n| `Predicate<T>` | `boolean test(T)` | kiểm tra điều kiện | `n -> n > 0` |\n| `Consumer<T>` | `void accept(T)` | dùng giá trị, không trả | `System.out::println` |\n| `Supplier<T>` | `T get()` | tạo giá trị | `() -> new ArrayList<>()` |\n| `BiFunction<T,U,R>` | `R apply(T,U)` | hai tham số | `(a, b) -> a + b` |\n| `UnaryOperator<T>` | `T apply(T)` | `Function<T,T>` | `String::trim` |\n| `BinaryOperator<T>` | `T apply(T,T)` | gộp hai giá trị | `Integer::sum` |\n\n`Runnable`, `Callable`, `Comparator` cũng là functional interface.\n\n```java\n@FunctionalInterface\ninterface Validator<T> { boolean valid(T t); }\n\nValidator<String> khongRong = s -> !s.isBlank();\nSystem.out.println(khongRong.valid(\"Java\"));   // true\n```\n\n### Ý chính\n- `@FunctionalInterface` không bắt buộc nhưng làm trình biên dịch báo lỗi nếu bạn lỡ thêm phương thức trừu tượng thứ hai.\n- Có bản chuyên cho kiểu nguyên thủy (`IntPredicate`, `IntFunction`, `ToIntFunction`…) tránh tốn công đóng/mở hộp.\n- Phương thức của `Object` (`equals`…) không tính vào \"một phương thức trừu tượng\".\n\n### Lỗi hay gặp\n- Tự định nghĩa interface mới trong khi `java.util.function` đã có sẵn.\n- Dùng `Function<Integer,Integer>` cho số lượng lớn thay vì `IntUnaryOperator` (tốn bộ nhớ do boxing).\n- Quên rằng `Consumer` không trả giá trị: cần trả về thì dùng `Function`.",
+  "body": "**Functional interface** là interface có **đúng một** phương thức trừu tượng (có thể thêm `default`/`static`). Lambda và method reference chính là cách tạo ra một thể hiện của nó. Gói `java.util.function` cung cấp sẵn các loại hay dùng:\n\n| Interface | Phương thức | Ý nghĩa | Ví dụ |\n|---|---|---|---|\n| `Function<T,R>` | `R apply(T)` | biến đổi | `s -> s.length()` |\n| `Predicate<T>` | `boolean test(T)` | kiểm tra điều kiện | `n -> n > 0` |\n| `Consumer<T>` | `void accept(T)` | dùng giá trị, không trả | `System.out::println` |\n| `Supplier<T>` | `T get()` | tạo giá trị | `() -> new ArrayList<>()` |\n| `BiFunction<T,U,R>` | `R apply(T,U)` | hai tham số | `(a, b) -> a + b` |\n| `UnaryOperator<T>` | `T apply(T)` | `Function<T,T>` | `String::trim` |\n| `BinaryOperator<T>` | `T apply(T,T)` | gộp hai giá trị | `Integer::sum` |\n\n`Runnable`, `Callable`, `Comparator` cũng là functional interface.\n\n```java\n@FunctionalInterface\ninterface Validator<T> { boolean valid(T t); }\n\nValidator<String> khongRong = s -> !s.isBlank();\nSystem.out.println(khongRong.valid(\"Java\"));   // true\n```\n\n### Ý chính\n- `@FunctionalInterface` không bắt buộc nhưng làm trình biên dịch báo lỗi nếu bạn lỡ thêm phương thức trừu tượng thứ hai.\n- Có bản chuyên cho kiểu nguyên thuỷ (`IntPredicate`, `IntFunction`, `ToIntFunction`…) tránh tốn công đóng/mở hộp.\n- Phương thức của `Object` (`equals`…) không tính vào \"một phương thức trừu tượng\".\n\n### Lỗi hay gặp\n- Tự định nghĩa interface mới trong khi `java.util.function` đã có sẵn.\n- Dùng `Function<Integer,Integer>` cho số lượng lớn thay vì `IntUnaryOperator` (tốn bộ nhớ do boxing).\n- Quên rằng `Consumer` không trả giá trị: cần trả về thì dùng `Function`.",
   "lessons": [
    {
     "href": "/courses/spring-boot/learn?lessonSlug=sb-1-3-generics-lambda",
@@ -819,7 +819,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lambda: interface hàm, method reference, chuỗi Comparator (slide 13–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -827,7 +827,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n1-1-modern-java",
     "ten": "N1.1 — Java hiện đại tóm gọn",
-    "nguon": "Object-Oriented Programming · Nâng cao 1 — Generics, lambda & Stream A",
+    "nguon": "Object-Oriented Programming · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -846,7 +846,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs2-1",
     "ten": "⭐ CS.2 — 📑 Học theo từng slide · Stream (1): tính lười, ngắt mạch, flatMap, reduce, stream số (slide 1–12)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -854,7 +854,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs2-2",
     "ten": "⭐ CS.2 — 📑 Học theo từng slide · Stream (2): Collectors, toMap, groupingBy, Optional, parallel (slide 13–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -862,7 +862,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -881,7 +881,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs2-2",
     "ten": "⭐ CS.2 — 📑 Học theo từng slide · Stream (2): Collectors, toMap, groupingBy, Optional, parallel (slide 13–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -889,7 +889,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs2",
     "ten": "⭐ Quiz CS.2 — Stream API và Optional",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -902,7 +902,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Lambda: interface hàm, method reference, chuỗi Comparator (slide 13–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -910,7 +910,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n1-1-modern-java",
     "ten": "N1.1 — Java hiện đại tóm gọn",
-    "nguon": "Object-Oriented Programming · Nâng cao 1 — Generics, lambda & Stream A",
+    "nguon": "Object-Oriented Programming · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -976,7 +976,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs1-1",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Generics: lớp, phương thức, wildcard, PECS, xoá kiểu (slide 1–12)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -992,7 +992,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n1-1-modern-java",
     "ten": "N1.1 — Java hiện đại tóm gọn",
-    "nguon": "Object-Oriented Programming · Nâng cao 1 — Generics, lambda & Stream A",
+    "nguon": "Object-Oriented Programming · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -1037,7 +1037,7 @@
   ]
  },
  "Collections & Generics › Array vs ArrayList": {
-  "body": "Cả hai đều chứa một dãy phần tử có chỉ số, nhưng khác bản chất.\n\n| | Mảng (`int[]`, `String[]`) | `ArrayList<E>` |\n|---|---|---|\n| Kích thước | **cố định** khi tạo | **tự giãn** |\n| Kiểu phần tử | nguyên thủy hoặc đối tượng | chỉ đối tượng (có boxing với `Integer`…) |\n| Độ dài | `arr.length` (trường) | `list.size()` (phương thức) |\n| Truy cập | `a[i]` | `list.get(i)` |\n| Tiện ích | `Arrays.*` | `add`, `remove`, `contains`, `sort`, stream… |\n| Generics | không thể tạo mảng generic | có `ArrayList<String>` |\n\n```java\nint[] a = new int[3];                 // gói gọn, nhanh, không boxing\na[0] = 5;\n\nList<Integer> l = new ArrayList<>();  // phần tử là Integer (đối tượng)\nl.add(5);\nl.add(7);\nl.remove(Integer.valueOf(5));         // xoá giá trị 5\n\nInteger[] b = l.toArray(new Integer[0]);\nList<Integer> c = Arrays.asList(1, 2, 3);   // khung nhìn cố định kích thước\n```\n\n### Bên trong ArrayList\nDùng **một mảng `Object[]`** phía sau. Khi đầy, nó cấp mảng mới lớn hơn (khoảng 1,5 lần) rồi chép dữ liệu sang. Thêm cuối thường O(1) tính trung bình, chèn/xoá giữa là O(n). Biết trước số lượng thì truyền dung lượng ban đầu: `new ArrayList<>(10_000)`.\n\n### Ý chính\n- Dùng **mảng** khi kích thước biết trước và cần hiệu năng/bộ nhớ với kiểu nguyên thủy.\n- Dùng **ArrayList** trong hầu hết mọi trường hợp khác.\n- `Arrays.asList` trả danh sách kích thước cố định: `set` được, `add/remove` ném `UnsupportedOperationException`.\n\n### Lỗi hay gặp\n- Nhầm `length`, `length()`, `size()`.\n- `ArrayList<int>` không biên dịch; dùng `ArrayList<Integer>`.\n- Hiệu năng kém khi chèn đầu `ArrayList` nhiều lần (dịch cả mảng).",
+  "body": "Cả hai đều chứa một dãy phần tử có chỉ số, nhưng khác bản chất.\n\n| | Mảng (`int[]`, `String[]`) | `ArrayList<E>` |\n|---|---|---|\n| Kích thước | **cố định** khi tạo | **tự giãn** |\n| Kiểu phần tử | nguyên thuỷ hoặc đối tượng | chỉ đối tượng (có boxing với `Integer`…) |\n| Độ dài | `arr.length` (trường) | `list.size()` (phương thức) |\n| Truy cập | `a[i]` | `list.get(i)` |\n| Tiện ích | `Arrays.*` | `add`, `remove`, `contains`, `sort`, stream… |\n| Generics | không thể tạo mảng generic | có `ArrayList<String>` |\n\n```java\nint[] a = new int[3];                 // gói gọn, nhanh, không boxing\na[0] = 5;\n\nList<Integer> l = new ArrayList<>();  // phần tử là Integer (đối tượng)\nl.add(5);\nl.add(7);\nl.remove(Integer.valueOf(5));         // xoá giá trị 5\n\nInteger[] b = l.toArray(new Integer[0]);\nList<Integer> c = Arrays.asList(1, 2, 3);   // khung nhìn cố định kích thước\n```\n\n### Bên trong ArrayList\nDùng **một mảng `Object[]`** phía sau. Khi đầy, nó cấp mảng mới lớn hơn (khoảng 1,5 lần) rồi chép dữ liệu sang. Thêm cuối thường O(1) tính trung bình, chèn/xoá giữa là O(n). Biết trước số lượng thì truyền dung lượng ban đầu: `new ArrayList<>(10_000)`.\n\n### Ý chính\n- Dùng **mảng** khi kích thước biết trước và cần hiệu năng/bộ nhớ với kiểu nguyên thuỷ.\n- Dùng **ArrayList** trong hầu hết mọi trường hợp khác.\n- `Arrays.asList` trả danh sách kích thước cố định: `set` được, `add/remove` ném `UnsupportedOperationException`.\n\n### Lỗi hay gặp\n- Nhầm `length`, `length()`, `size()`.\n- `ArrayList<int>` không biên dịch; dùng `ArrayList<Integer>`.\n- Hiệu năng kém khi chèn đầu `ArrayList` nhiều lần (dịch cả mảng).",
   "lessons": [
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mang",
@@ -1090,7 +1090,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (1): trạng thái, race đo thật, synchronized, Atomic, volatile, deadlock (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1098,7 +1098,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-2",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (2): executor, Future, CompletableFuture, luồng ảo, Spring (slide 15–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1123,7 +1123,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (1): trạng thái, race đo thật, synchronized, Atomic, volatile, deadlock (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1148,7 +1148,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs3-2",
     "ten": "⭐ CS.3 — 📑 Học theo từng slide · Java hiện đại (2): sealed, pattern matching, virtual threads, JDK 8 (slide 14–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1156,7 +1156,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-2",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (2): executor, Future, CompletableFuture, luồng ảo, Spring (slide 15–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1212,7 +1212,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (1): trạng thái, race đo thật, synchronized, Atomic, volatile, deadlock (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1220,7 +1220,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-2",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (2): executor, Future, CompletableFuture, luồng ảo, Spring (slide 15–25)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1257,7 +1257,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (1): trạng thái, race đo thật, synchronized, Atomic, volatile, deadlock (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1317,7 +1317,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab211-p0070-ebank-login",
     "ten": "L.4 — 🎓 LAB211 J1.S.P0070 Đăng nhập Ebank (TPBank): hai ngôn ngữ, regex, captcha ngẫu nhiên kiểm trước, không service",
-    "nguon": "Object-Oriented Programming · 🎓 LAB211 thực chiến — qua review của thầ",
+    "nguon": "Object-Oriented Programming · LAB211 thực chiến",
     "kieu": "video",
     "academy": true,
     "ma": "PRO192"
@@ -1330,7 +1330,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Học theo từng slide · Luồng (1): trạng thái, race đo thật, synchronized, Atomic, volatile, deadlock (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1466,7 +1466,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Thiết kế sẵn sàng Spring (1): composition, DI, exception, log (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1474,7 +1474,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs1-1",
     "ten": "⭐ CS.1 — 📑 Học theo từng slide · Tomcat → Spring (1): connector, đường đi request, lịch sử, IoC/DI (slide 1–13)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1487,7 +1487,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs3-1",
     "ten": "⭐ CS.3 — 📑 Học theo từng slide · Dữ liệu (1): HikariCP, Flyway, JdbcTemplate, truy vấn Spring Data JPA (slide 1–12)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1495,7 +1495,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs3-2",
     "ten": "⭐ CS.3 — 📑 Học theo từng slide · Dữ liệu (2): N+1, @Transactional, open-in-view, ddl-auto (slide 13–24)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1511,7 +1511,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-quiz-cs3",
     "ten": "⭐ Quiz CS.3 — N+1, HikariCP, luật @Transactional, open-in-view, Flyway, DataAccessException",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRJ301"
@@ -1527,7 +1527,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Thiết kế sẵn sàng Spring (1): composition, DI, exception, log (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1535,7 +1535,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs6",
     "ten": "⭐ Quiz CS.6 — Thiết kế OO sẵn sàng Spring và phỏng vấn Java",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -1574,7 +1574,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs6-2",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Thiết kế sẵn sàng Spring (2): Maven, JUnit 5, 40 câu phỏng vấn Java (slide 15–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1590,7 +1590,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập · composition, DI, dịch exception, test biên bằng tay và bằng Maven, luyện phỏng vấn",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -1609,7 +1609,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs6-2",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Thiết kế sẵn sàng Spring (2): Maven, JUnit 5, 40 câu phỏng vấn Java (slide 15–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1617,7 +1617,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Test (1): JUnit 6, Mockito, MockMvc, Testcontainers, JaCoCo (slide 1–15)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1652,7 +1652,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Test (1): JUnit 6, Mockito, MockMvc, Testcontainers, JaCoCo (slide 1–15)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1660,7 +1660,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập: giá trị biên, thứ tự Mockito, MockMvcTester, Testcontainers, ma trận quyền, Dockerfile, CI",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRJ301"
@@ -1668,7 +1668,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab2-vi-du-login",
     "ten": "L2.13 — Dự án làm thật (4): ví dụ trọn vòng AuthService.login",
-    "nguon": "Software Testing · Lab 2 — Component (unit) test: white-box",
+    "nguon": "Software Testing · Lab 2",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"
@@ -1695,7 +1695,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs6-2",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Thiết kế sẵn sàng Spring (2): Maven, JUnit 5, 40 câu phỏng vấn Java (slide 15–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1711,7 +1711,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập · composition, DI, dịch exception, test biên bằng tay và bằng Maven, luyện phỏng vấn",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -1741,7 +1741,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Thiết kế sẵn sàng Spring (1): composition, DI, exception, log (slide 1–14)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -1749,7 +1749,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs6",
     "ten": "⭐ Quiz CS.6 — Thiết kế OO sẵn sàng Spring và phỏng vấn Java",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -1783,7 +1783,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Test (1): JUnit 6, Mockito, MockMvc, Testcontainers, JaCoCo (slide 1–15)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1799,7 +1799,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Test (1): JUnit 6, Mockito, MockMvc, Testcontainers, JaCoCo (slide 1–15)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1851,7 +1851,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Học theo từng slide · Test (1): JUnit 6, Mockito, MockMvc, Testcontainers, JaCoCo (slide 1–15)",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRJ301"
@@ -1859,7 +1859,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập: giá trị biên, thứ tự Mockito, MockMvcTester, Testcontainers, ma trận quyền, Dockerfile, CI",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRJ301"
@@ -1873,7 +1873,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab2-vi-du-login",
     "ten": "L2.13 — Dự án làm thật (4): ví dụ trọn vòng AuthService.login",
-    "nguon": "Software Testing · Lab 2 — Component (unit) test: white-box",
+    "nguon": "Software Testing · Lab 2",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"
@@ -2083,7 +2083,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · max generic, hàm PECS, săn heap pollution, lambda, sắp nhiều khoá, kho generic",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2091,7 +2091,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2099,7 +2099,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2124,7 +2124,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs1",
     "ten": "⭐ Quiz CS.1 — Generics và lambda",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -2132,7 +2132,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs2",
     "ten": "⭐ Quiz CS.2 — Stream API và Optional",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -2170,7 +2170,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs4-on",
     "ten": "⭐ CS.4 — 🧪 Bài tập · săn lỗi equals, hoá đơn bất biến, view, làm tròn VAT, builder, khoá entity",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2203,7 +2203,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs3",
     "ten": "⭐ Quiz CS.3 — Java 17–21 hiện đại",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -2225,7 +2225,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2233,7 +2233,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập · composition, DI, dịch exception, test biên bằng tay và bằng Maven, luyện phỏng vấn",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2241,7 +2241,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs7-on",
     "ten": "⭐ CS.7 — 🧪 Bài tập · tách báo cáo, sổ chính sách, Stack và Vector, builder, listener tự gỡ, khuôn nhập liệu",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2266,7 +2266,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs4",
     "ten": "⭐ Quiz CS.4 — Hợp đồng đối tượng và bất biến",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -2274,7 +2274,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs5",
     "ten": "⭐ Quiz CS.5 — Bên trong JVM",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -2304,7 +2304,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập: servlet → controller, server.xml → YAML, hai bean, cấu hình sai là dừng, profile, starter",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRJ301"
@@ -2312,7 +2312,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: mã trạng thái REST, kiểm JSON, PRG, interceptor, thứ tự xử lý lỗi, biến đường dẫn",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRJ301"
@@ -2351,7 +2351,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-quiz-cs1",
     "ten": "⭐ Quiz CS.1 — Bên trong Tomcat, IoC/DI, starter Spring Boot, auto-configuration, thứ tự cấu hình",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRJ301"
@@ -2373,7 +2373,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -2381,7 +2381,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập: DAO bằng JdbcClient, truy vấn Spring Data, N+1, Flyway V3, lỗi tự gọi, DTO",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRJ301"
@@ -2389,7 +2389,7 @@
    {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-cs4-on",
     "ten": "⭐ CS.4 — 🧪 Bài tập · PBKDF2→BCrypt, bẫy @PreAuthorize, IDOR, CORS, filter JWT, CSRF cho SPA, quên secret",
-    "nguon": "Java Web Application Development · ⭐ Chuyên sâu — Từ Servlet tới Spring Boo",
+    "nguon": "Java Web Application Development · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRJ301"
@@ -2414,7 +2414,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs6",
     "ten": "⭐ Quiz CS.6 — Thiết kế OO sẵn sàng Spring và phỏng vấn Java",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"
@@ -2422,7 +2422,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-cs7",
     "ten": "⭐ Quiz CS.7 — SOLID và mẫu thiết kế",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "PRO192"

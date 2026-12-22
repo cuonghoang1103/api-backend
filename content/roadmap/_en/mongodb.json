@@ -1,0 +1,624 @@
+{
+ "_": {
+  "ten": "MongoDB",
+  "moTa": "The full MongoDB path: document foundations, data model and types, CRUD, query operators, indexes, the aggregation pipeline, performance and transactions, scaling (replica sets and sharding), security, and the ecosystem (Mongoose, Atlas, drivers)."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Data Model & Data Types": {
+   "ten": "Data Model & Data Types",
+   "tenNgan": "Data Model & Data Types"
+  },
+  "CRUD": {
+   "ten": "CRUD",
+   "tenNgan": "CRUD"
+  },
+  "Query Operators": {
+   "ten": "Query Operators",
+   "tenNgan": "Query Operators"
+  },
+  "Indexes": {
+   "ten": "Indexes",
+   "tenNgan": "Indexes"
+  },
+  "Aggregation Pipeline": {
+   "ten": "Aggregation Pipeline",
+   "tenNgan": "Aggregation Pipeline"
+  },
+  "Performance & Transactions": {
+   "ten": "Performance & Transactions",
+   "tenNgan": "Performance & Transactions"
+  },
+  "Scaling MongoDB": {
+   "ten": "Scaling MongoDB",
+   "tenNgan": "Scaling MongoDB"
+  },
+  "Bảo mật": {
+   "ten": "Security",
+   "tenNgan": "Security"
+  },
+  "Ecosystem": {
+   "ten": "Ecosystem",
+   "tenNgan": "Ecosystem"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng › What is MongoDB & When to use it": {
+  "ten": "What Is MongoDB & When to Use It",
+  "moTa": "A document database (BSON) with a flexible schema, a good fit for nested data that changes often."
+ },
+ "Nền tảng › BSON vs JSON": {
+  "ten": "BSON vs JSON",
+  "moTa": "BSON is binary JSON. It adds types (ObjectId, Date, Binary) that plain JSON does not have."
+ },
+ "Nền tảng › SQL vs NoSQL": {
+  "ten": "SQL vs NoSQL",
+  "moTa": "Tables with rigid relationships (SQL) vs. flexible documents (NoSQL), a trade-off between consistency and development speed."
+ },
+ "Nền tảng › MongoDB Atlas": {
+  "ten": "MongoDB Atlas",
+  "moTa": "A fully managed cloud MongoDB service with automatic backup, monitoring and scaling."
+ },
+ "Nền tảng › MongoDB là gì?": {
+  "ten": "What Is MongoDB?",
+  "moTa": "MongoDB is an open source NoSQL document database that stores data as BSON documents instead of SQL tables. The document-oriented architecture lets developers work with data more naturally and scale more flexibly than a traditional relational database."
+ },
+ "Nền tảng › Thuật ngữ MongoDB (Terminology)": {
+  "ten": "MongoDB Terminology",
+  "moTa": "Master how the terms of the two systems map: Database to Database, Collection to Table, Document to Row, Field to Column, _id to Primary Key. Understanding the terminology makes it easier to communicate and read documentation when you work with both kinds of database."
+ },
+ "Nền tảng › Khi nào nên dùng MongoDB?": {
+  "ten": "When to Use MongoDB",
+  "moTa": "MongoDB fits when an application needs a flexible schema, complex nested data, high read/write frequency or horizontal scaling. It is especially good for real-time analytics, IoT, content management and mobile apps whose data structure changes over time."
+ },
+ "Nền tảng › MongoDB Basics": {
+  "ten": "MongoDB Basics",
+  "moTa": "Get started with MongoDB from scratch: install MongoDB Community Server or use MongoDB Atlas, start mongod, connect with mongosh, create a database and a collection, and run your first CRUD commands."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Data Model & Data Types › Documents, Collections & Embedded Objects": {
+  "ten": "Documents, Collections & Embedded Objects",
+  "moTa": "A document is roughly a row and a collection roughly a table. Embed nested objects and arrays instead of using a JOIN."
+ },
+ "Data Model & Data Types › Data Types (ObjectId, Date, Decimal128...)": {
+  "ten": "Data Types (ObjectId, Date, Decimal128...)",
+  "moTa": "ObjectId is generated automatically as _id; Decimal128 holds exact money amounts; Timestamp is for internal use."
+ },
+ "Data Model & Data Types › Thiết kế Schema (Embed vs Reference)": {
+  "ten": "Schema Design (Embed vs. Reference)",
+  "moTa": "Embed when the data is read together and rarely changes; use a reference (like a foreign key) when the data is large or shared in many places."
+ },
+ "Data Model & Data Types › BSON và JSON": {
+  "ten": "BSON and JSON",
+  "moTa": "MongoDB uses BSON (Binary JSON) instead of plain JSON. BSON adds data types such as Date, ObjectId, Binary Data and Decimal128 that JSON does not have, and it serializes faster and takes less space thanks to binary encoding."
+ },
+ "Data Model & Data Types › ObjectId": {
+  "ten": "ObjectId",
+  "moTa": "ObjectId is a 12-byte type used as the default _id, made of 4 parts: a timestamp (4 bytes), a machine ID (3 bytes), a process ID (2 bytes) and a counter (3 bytes). Because it increases over time, an ObjectId sorts by creation time without a separate index."
+ },
+ "Data Model & Data Types › String": {
+  "ten": "String",
+  "moTa": "String is the most common type in MongoDB and supports UTF-8. All field names in BSON must be strings; field values can be strings. A BSON string has a size limit that depends on the version (usually 16 MB per document)."
+ },
+ "Data Model & Data Types › Double": {
+  "ten": "Double",
+  "moTa": "Double is a 64-bit floating-point type for decimal numbers. When you insert a small integer (below 2^53), MongoDB stores it as a Double. Watch precision in financial calculations, because Double has limited accuracy."
+ },
+ "Data Model & Data Types › Integer (Int32) và Long (Int64)": {
+  "ten": "Integer (Int32) and Long (Int64)",
+  "moTa": "Integer (Int32) stores a signed 32-bit integer (from -2,147,483,648 to 2,147,483,647). Long (Int64) stores a 64-bit integer for larger values or when you need a timestamp. When you query, specify the numeric type clearly to match documents exactly."
+ },
+ "Data Model & Data Types › Boolean": {
+  "ten": "Boolean",
+  "moTa": "Boolean stores true or false, for true/false fields such as isActive and isVerified. When you insert a boolean, MongoDB stores exactly that type in the BSON document."
+ },
+ "Data Model & Data Types › Date": {
+  "ten": "Date",
+  "moTa": "A BSON Date is a 64-bit integer for the milliseconds since the Unix epoch (UTC). The range is about 290 million years before to 290 million years after. Methods such as new Date() and ISODate() create Date values in the shell."
+ },
+ "Data Model & Data Types › Timestamp": {
+  "ten": "Timestamp",
+  "moTa": "Timestamp is its own BSON type, different from Date, used mainly for replication and the oplog. The value has 4 bytes of seconds and a 4-byte increment. When your application needs a timestamp, use Date rather than Timestamp."
+ },
+ "Data Model & Data Types › Null": {
+  "ten": "Null",
+  "moTa": "Null represents a null value or a missing field. When you query for null, MongoDB returns both documents where the field is null and documents that lack the field (depending on the query operator). Use $type: \"null\" to match only documents whose field is null."
+ },
+ "Data Model & Data Types › Object (Embedded Document)": {
+  "ten": "Object (Embedded Document)",
+  "moTa": "An object (embedded document) lets you nest a document inside its parent. It reduces the number of queries you need and takes advantage of a single document's consistency. Access nested fields with dot notation such as \"address.city\"."
+ },
+ "Data Model & Data Types › Regular Expression": {
+  "ten": "Regular Expression",
+  "moTa": "Regex stores a JavaScript regular expression pattern. MongoDB supports regex in queries with the $regex operator. An index prefix can improve performance when the regex starts with the ^ anchor."
+ },
+ "Data Model & Data Types › Binary Data": {
+  "ten": "Binary Data",
+  "moTa": "Binary Data (BinData) stores an arbitrary sequence of bytes, with a subtype indicating the kind of data (generic, function, binary, UUID and so on). It is often used for small binary files (images) or custom binary formats."
+ },
+ "Data Model & Data Types › Decimal128": {
+  "ten": "Decimal128",
+  "moTa": "Decimal128 stores a 128-bit decimal number, suited to financial calculations that need high precision (unlike Double, which can lose precision). Pass the value as a string when you insert it, for example NumberDecimal(\"19.99\")."
+ },
+ "Data Model & Data Types › JavaScript Code, Symbol, Undefined": {
+  "ten": "JavaScript Code, Symbol, Undefined",
+  "moTa": "JavaScript Code stores JavaScript that runs on the server (used in $where and stored JavaScript). Symbol is mainly used in specific programming languages. MongoDB discourages Undefined in real documents because it is not consistent when replicated."
+ },
+ "Data Model & Data Types › Decimal128 cho tính toán tài chính": {
+  "ten": "Decimal128 for Financial Calculations",
+  "moTa": "Decimal128 is a BSON type that stores highly precise decimal numbers and avoids rounding errors in calculations with money, tax or scientific data. Float and double are unsuitable for finance because 0.1 + 0.2 does not equal 0.3."
+ },
+ "Data Model & Data Types › MinKey và MaxKey — ranh giới so sánh": {
+  "ten": "MinKey and MaxKey: Comparison Boundaries",
+  "moTa": "MinKey and MaxKey are special BSON types that always compare lower and higher than every other type. Use them to make sure a field always sorts first or last, or as bound values in range queries."
+ },
+ "Data Model & Data Types › Embedded Objects & Arrays": {
+  "ten": "Embedded Objects & Arrays",
+  "moTa": "A document can hold nested (embedded) objects or arrays of values. Use embedding when the data is always accessed together: it reduces the number of queries but increases document size."
+ },
+ "Data Model & Data Types › Int32 / Int": {
+  "ten": "Int32 / Int",
+  "moTa": "Int32 is a 4-byte integer type. When you insert a small number from the shell, MongoDB uses Int32 by default. You need Long (Int64) for values above 2,147,483,647 to avoid overflow."
+ },
+ "Data Model & Data Types › MinKey": {
+  "ten": "MinKey",
+  "moTa": "MinKey is a BSON type with a value lower than every other type, even the smallest negative number. Use it to set a lower bound in comparisons or sorting, for example to make sure a document is always first in the query results."
+ },
+ "Data Model & Data Types › MaxKey": {
+  "ten": "MaxKey",
+  "moTa": "MaxKey is a BSON type with a value higher than every other type. Use it to set an upper bound in comparisons, often together with MinKey to define the ranges (chunks) of a sharded cluster."
+ },
+ "Data Model & Data Types › Thực hành chặng: Data Model & Data Types": {
+  "ten": "Stage Practice: Data Model & Data Types",
+  "moTa": "You can do the main work of the \"Data Model & Data Types\" stage on your own."
+ },
+ "Data Model & Data Types › Kiểm tra chặng: Data Model & Data Types": {
+  "ten": "Stage Check: Data Model & Data Types",
+  "moTa": "You know which parts of \"Data Model & Data Types\" you have mastered and which to revisit."
+ },
+ "CRUD › insert() / find()": {
+  "ten": "insert() / find()",
+  "moTa": "Insert new documents and query by condition with a projection."
+ },
+ "CRUD › update() / delete()": {
+  "ten": "update() / delete()",
+  "moTa": "$set, $inc and $push update fields; deleteOne and deleteMany remove documents."
+ },
+ "CRUD › bulkWrite()": {
+  "ten": "bulkWrite()",
+  "moTa": "Combine many write operations into one command. It cuts round-trips and is much faster than many single commands."
+ },
+ "CRUD › Cursors": {
+  "ten": "Cursors",
+  "moTa": "find() returns a cursor that iterates lazily, so the whole result is not loaded into RAM at once."
+ },
+ "CRUD › Các Methods của Collection (countDocuments, exists, rename...)": {
+  "ten": "Collection Methods (countDocuments, exists, rename and More)",
+  "moTa": "Every collection in the shell has many methods beyond insert, find, update and delete: countDocuments(), estimatedDocumentCount(), exists(), renameCollection(), drop() and dropIndexes(). Knowing which method to use when helps you avoid performance mistakes."
+ },
+ "CRUD › insertOne / insertMany — chi tiết options": {
+  "ten": "insertOne and insertMany: Options in Detail",
+  "moTa": "insertMany() supports ordered: false to keep inserting after an error, bypassDocumentValidation to skip schema validation, and writeConcern to control the write acknowledgment level. Using the right options improves speed and reliability."
+ },
+ "CRUD › find() — chi tiết các tham số và tùy chọn": {
+  "ten": "find(): Parameters and Options in Detail",
+  "moTa": "find() has many advanced options: hint (force an index), comment (tag the log), maxTimeMS (limit time), batchSize (control network use), noCursorTimeout and partial. Understanding them helps you debug and tune queries."
+ },
+ "CRUD › update() — các chiến lược update phổ biến": {
+  "ten": "update(): Common Update Strategies",
+  "moTa": "Update with upsert (create if missing), arrayFilters (update specific array elements) and an update pipeline (aggregation expressions, since MongoDB 4.2). Each strategy fits a different case."
+ },
+ "CRUD › deleteOne / deleteMany — chi tiết": {
+  "ten": "deleteOne and deleteMany in Detail",
+  "moTa": "Delete documents with deleteOne and deleteMany, combined with collation to delete exactly the right cases and writeConcern to control acknowledgment. Note that deletion is permanent and reclaiming space needs explicit configuration."
+ },
+ "CRUD › bulkWrite() — tất cả operations và options": {
+  "ten": "bulkWrite(): All Operations and Options",
+  "moTa": "bulkWrite() combines many different operations (insert, update, replace, delete) in a single request, which reduces round-trips. In real use you must understand ordered vs. unordered execution, the write result, and how to handle errors per operation."
+ },
+ "CRUD › validate() — kiểm tra tính toàn vẹn collection": {
+  "ten": "validate(): Checking Collection Integrity",
+  "moTa": "db.collection.validate() checks the storage structure and integrity of a collection and detects corrupted documents or missing index entries. It is needed when you debug storage problems or after a hardware failure."
+ },
+ "CRUD › insert()": {
+  "ten": "insert()",
+  "moTa": "insert() is the legacy method that inserts one or more documents into a collection. If you do not specify _id, MongoDB generates an ObjectId. Use insertOne() or insertMany() instead today."
+ },
+ "CRUD › find()": {
+  "ten": "find()",
+  "moTa": "find() is the legacy method for querying documents and returns a cursor. It takes two parameters: a query filter and a projection. For a single document, use findOne() instead."
+ },
+ "CRUD › update()": {
+  "ten": "update()",
+  "moTa": "update() is the legacy method that updates documents by filter. It takes upsert (create if missing) and multi (update one or many). Use updateOne() or updateMany() to make your code clearer."
+ },
+ "CRUD › delete()": {
+  "ten": "delete()",
+  "moTa": "delete() is the legacy method that deletes documents matching a filter. It takes justOne to delete one or many. Use deleteOne() or deleteMany() because the meaning is clearer."
+ },
+ "CRUD › bulkWrite() và các thao tác liên quan": {
+  "ten": "bulkWrite() and Related Operations",
+  "moTa": "bulkWrite() sends many operations (insert, update, delete) to MongoDB in a single request, which reduces latency compared with calling them one by one. The operations run sequentially in the order you declare them."
+ },
+ "CRUD › Counting Documents": {
+  "ten": "Counting Documents",
+  "moTa": "Use countDocuments() to count documents matching a filter (it supports query operators). Use estimatedDocumentCount() to get the total number of documents in a collection quickly from metadata, ignoring complex filters."
+ },
+ "CRUD › Thực hành chặng: CRUD": {
+  "ten": "Stage Practice: CRUD",
+  "moTa": "You can do the main work of the \"CRUD\" stage on your own."
+ },
+ "CRUD › Kiểm tra chặng: CRUD": {
+  "ten": "Stage Check: CRUD",
+  "moTa": "You know which parts of \"CRUD\" you have mastered and which to revisit."
+ },
+ "Query Operators › Comparison ($eq/$gt/$lt/$in...)": {
+  "ten": "Comparison ($eq/$gt/$lt/$in...)",
+  "moTa": "Compare field values; the foundation of every query filter."
+ },
+ "Query Operators › Logical ($and/$or/$not/$nor)": {
+  "ten": "Logical ($and/$or/$not/$nor)",
+  "moTa": "Combine several conditions. By default the fields in one object are already ANDed."
+ },
+ "Query Operators › Array ($elemMatch/$all/$size)": {
+  "ten": "Array ($elemMatch/$all/$size)",
+  "moTa": "Query array fields: match at least one element, match all elements, or count the length."
+ },
+ "Query Operators › Projection ($project/$slice)": {
+  "ten": "Projection ($project/$slice)",
+  "moTa": "Choose which fields to return, which cuts bandwidth by fetching only the data you need."
+ },
+ "Query Operators › Query Operators — tổng quan và phân loại": {
+  "ten": "Query Operators: Overview and Categories",
+  "moTa": "MongoDB has 6 groups of query operators: Comparison ($eq, $gt, $lt...), Logical ($and, $or, $not, $nor), Element ($exists, $type), Evaluation ($expr, $regex, $text), Array ($all, $elemMatch, $size) and Bitwise ($bit). Knowing the categories makes lookup fast."
+ },
+ "Query Operators › $eq và $ne — bằng / không bằng": {
+  "ten": "$eq and $ne: Equal and Not Equal",
+  "moTa": "$eq matches a value exactly (omitting $eq is equivalent to {field: value}). $ne selects documents whose value differs from the given one, including documents that do not have the field. Understand the behavior when the field is missing to avoid wrong results."
+ },
+ "Query Operators › $gt và $lt — lớn hơn / nhỏ hơn": {
+  "ten": "$gt and $lt: Greater Than and Less Than",
+  "moTa": "$gt (greater than) and $lt (less than) are used in range queries. They are often combined as $gt plus $lt to filter values within an interval. They support comparing strings in lexicographic order, numbers and dates."
+ },
+ "Query Operators › $gte và $lte — lớn hơn hoặc bằng / nhỏ hơn hoặc bằng": {
+  "ten": "$gte and $lte: Greater Than or Equal, Less Than or Equal",
+  "moTa": "$gte (greater than or equal) and $lte (less than or equal) are used when a range query must include the boundary values. Combine $gte and $lte for a closed interval, and $gt and $lt for an open interval."
+ },
+ "Query Operators › Toán tử $nin": {
+  "ten": "The $nin Operator",
+  "moTa": "The $nin (not in) operator filters documents whose field value is not in the given array. It is the opposite of $in and very useful when you need to exclude many values at once instead of writing many separate conditions."
+ },
+ "Query Operators › Toán tử $exists": {
+  "ten": "The $exists Operator",
+  "moTa": "The $exists operator filters documents by whether a field exists in the document. It helps with flexible schemas, where documents may lack a field, or when you need to tell a null value apart from a missing field."
+ },
+ "Query Operators › Toán tử $type": {
+  "ten": "The $type Operator",
+  "moTa": "The $type operator filters documents by the BSON type of a field (string, number, array, object, null and so on). It helps with inconsistent data or with spotting wrong types in a schema."
+ },
+ "Query Operators › Toán tử $regex": {
+  "ten": "The $regex Operator",
+  "moTa": "The $regex operator searches documents by pattern (a regular expression) on a string field. It fits complex searches that ordinary comparison operators cannot handle."
+ },
+ "Query Operators › Toán tử $and": {
+  "ten": "The $and Operator",
+  "moTa": "The $and operator combines several filter conditions and returns documents that satisfy ALL of them. It is needed when you have several conditions on the same field, or complex conditions that the implicit syntax cannot express."
+ },
+ "Query Operators › Toán tử $or": {
+  "ten": "The $or Operator",
+  "moTa": "The $or operator combines several filter conditions and returns documents that satisfy AT LEAST ONE of them. Use it when you query across different fields and only one condition has to match."
+ },
+ "Query Operators › Toán tử $not và $nor": {
+  "ten": "The $not and $nor Operators",
+  "moTa": "The $not operator negates one condition, and $nor negates MANY conditions at once (a document matches none of them). They are needed when you exclude documents based on several complex criteria."
+ },
+ "Query Operators › Thực hành chặng: Query Operators": {
+  "ten": "Stage Practice: Query Operators",
+  "moTa": "You can do the main work of the \"Query Operators\" stage on your own."
+ },
+ "Query Operators › Kiểm tra chặng: Query Operators": {
+  "ten": "Stage Check: Query Operators",
+  "moTa": "You know which parts of \"Query Operators\" you have mastered and which to revisit."
+ },
+ "Indexes › Single Field & Compound Indexes": {
+  "ten": "Single Field & Compound Indexes",
+  "moTa": "Index one field or several fields together. Queries get faster, at the cost of write speed."
+ },
+ "Indexes › Text & Geospatial Indexes": {
+  "ten": "Text & Geospatial Indexes",
+  "moTa": "A text index supports full-text search; a geospatial index supports queries by geographic location."
+ },
+ "Indexes › TTL (Expiring) Indexes": {
+  "ten": "TTL (Expiring) Indexes",
+  "moTa": "Automatically delete documents after a period of time, good for sessions, logs and temporary caches."
+ },
+ "Indexes › Tạo Index (Creating Indexes)": {
+  "ten": "Creating Indexes",
+  "moTa": "Creating an index with db.collection.createIndex() requires understanding options such as unique, sparse, partial, background and expireAfterSeconds. Choosing the right options avoids errors and gives better performance than the defaults."
+ },
+ "Indexes › Index đơn trường (Single Field Indexes) — Nâng cao": {
+  "ten": "Single Field Indexes: Advanced",
+  "moTa": "Beyond a basic single field index, understand covered queries, where a query runs entirely on the index without touching the source documents, and how the index order (ascending or descending) affects compound index scans."
+ },
+ "Indexes › Index phức hợp (Compound Indexes) — Nâng cao": {
+  "ten": "Compound Indexes: Advanced",
+  "moTa": "Advanced compound indexes need the ESR rule (Equality, Sort, Range), the role of the index prefix, and how MongoDB chooses among several compound indexes. A wrong field order can leave the index unused."
+ },
+ "Indexes › Index văn bản (Text Indexes) — Nâng cao": {
+  "ten": "Text Indexes: Advanced",
+  "moTa": "Advanced text indexes include assigning weights to each field in a compound text index for better results. Understand how they differ from an Atlas Search index, and that a collection can have only one text index."
+ },
+ "Indexes › Index hết hạn (Expiring Indexes) — Nâng cao": {
+  "ten": "Expiring Indexes: Advanced",
+  "moTa": "Advanced TTL indexes need you to understand how they behave when the field is an array (the smallest element is used), the limits of the background delete, and edge cases when the field is missing or its value is not a Date. They suit self-cleaning caches, sessions and logs."
+ },
+ "Indexes › Index địa lý (Geospatial Indexes)": {
+  "ten": "Geospatial Indexes",
+  "moTa": "Geospatial indexes support spatial queries such as finding the nearest point, points within a radius, or points inside a polygon. 2dsphere is for Earth coordinates, while 2d is a legacy type for flat maps. Choose the index type by the kind of data."
+ },
+ "Indexes › Atlas Search Indexes": {
+  "ten": "Atlas Search Indexes",
+  "moTa": "Atlas Search provides advanced full-text search built on Lucene, with autocomplete, fuzzy search, custom scoring and facets. It goes well beyond a regular text index in search ability and features, but it is available only on MongoDB Atlas."
+ },
+ "Indexes › Thực hành chặng: Indexes": {
+  "ten": "Stage Practice: Indexes",
+  "moTa": "You can do the main work of the \"Indexes\" stage on your own."
+ },
+ "Indexes › Kiểm tra chặng: Indexes": {
+  "ten": "Stage Check: Indexes",
+  "moTa": "You know which parts of \"Indexes\" you have mastered and which to revisit."
+ },
+ "Aggregation Pipeline › Pipelines, Stages & Operators": {
+  "ten": "Pipelines, Stages & Operators",
+  "moTa": "A chain of stages processes documents in sequence, replacing SQL's complicated GROUP BY and JOIN."
+ },
+ "Aggregation Pipeline › $match / $group / $sort": {
+  "ten": "$match / $group / $sort",
+  "moTa": "Filter first ($match) to cut the data, then group ($group) and sort the results."
+ },
+ "Aggregation Pipeline › $lookup (Join) & $unwind": {
+  "ten": "$lookup (Join) & $unwind",
+  "moTa": "$lookup joins to another collection; $unwind flattens an array into many documents."
+ },
+ "Aggregation Pipeline › $project / $limit / $skip": {
+  "ten": "$project / $limit / $skip",
+  "moTa": "Reshape the output documents and paginate within the pipeline."
+ },
+ "Aggregation Pipeline › $project — biến đổi hình dạng document": {
+  "ten": "$project: Reshaping Documents",
+  "moTa": "$project in an aggregation selects the fields to keep, hides unneeded fields, renames fields, adds computed fields or reshapes a document entirely. It is the most powerful stage for controlling pipeline output."
+ },
+ "Aggregation Pipeline › $include và $exclude — bao gồm / loại trừ fields": {
+  "ten": "$include and $exclude: Including and Excluding Fields",
+  "moTa": "In $project, set field: 1 to include a field and field: 0 to exclude it. MongoDB applies a precedence rule: _id is included by default unless you exclude it explicitly, and you cannot mix both styles in one query projection."
+ },
+ "Aggregation Pipeline › $slice trong Aggregation Pipeline": {
+  "ten": "$slice in Aggregation Pipeline",
+  "moTa": "$slice in $project returns only part of an array: the first N elements, the last N, or skip some and then take some. It differs from the $limit stage because $slice applies to each document and does not limit the number of output documents."
+ },
+ "Aggregation Pipeline › Aggregation Pipeline — Nâng cao": {
+  "ten": "Aggregation Pipeline: Advanced",
+  "moTa": "Advanced stages: $bucket and $bucketAuto group by value ranges, $facet runs several pipelines in parallel on the same data, and $unionWith combines results from several collections. They let you handle complex analysis in a single pipeline."
+ },
+ "Aggregation Pipeline › $match — Nâng cao": {
+  "ten": "$match: Advanced",
+  "moTa": "Putting $match as early as possible in the pipeline filters data before it reaches heavy stages, which reduces memory and speeds things up. Avoid $where expressions in $match because they hurt performance badly."
+ },
+ "Aggregation Pipeline › $group — Nâng cao": {
+  "ten": "$group: Advanced",
+  "moTa": "Advanced $group covers a compound _id (several fields), accumulators such as $push, $addToSet and $stdDevPop, and the default 100 MB memory limit per pipeline stage. Handle memory overflow with allowDiskUse or by optimizing how you group."
+ },
+ "Aggregation Pipeline › $sort — Nâng cao": {
+  "ten": "$sort: Advanced",
+  "moTa": "Advanced $sort means knowing when MongoDB uses an index to sort (using a matching index), the 100 MB memory limit for sorts that cannot use an index, and when to use collation to sort by a specific language. A sort that does not use an index is very slow on a large data set."
+ },
+ "Aggregation Pipeline › $skip": {
+  "ten": "$skip",
+  "moTa": "Use $skip to skip the first N documents in a pipeline before the next stages run. It is common in pagination, combined with $sort, to get page K with page size P."
+ },
+ "Aggregation Pipeline › $limit": {
+  "ten": "$limit",
+  "moTa": "Use $limit to cap the number of documents the pipeline outputs, which reduces memory and speeds up queries when you only need a small number of results."
+ },
+ "Aggregation Pipeline › Các toán tử tổng hợp ($sum, $avg, $min, $max)": {
+  "ten": "Accumulator Operators ($sum, $avg, $min, $max)",
+  "moTa": "Accumulators such as $sum, $avg, $min and $max are used in $group or in array expressions to compute statistics. They aggregate data by group efficiently instead of processing it in the application."
+ },
+ "Aggregation Pipeline › Thực hành chặng: Aggregation Pipeline": {
+  "ten": "Stage Practice: Aggregation Pipeline",
+  "moTa": "You can do the main work of the \"Aggregation Pipeline\" stage on your own."
+ },
+ "Aggregation Pipeline › Kiểm tra chặng: Aggregation Pipeline": {
+  "ten": "Stage Check: Aggregation Pipeline",
+  "moTa": "You know which parts of \"Aggregation Pipeline\" you have mastered and which to revisit."
+ },
+ "Performance & Transactions › Query Optimization (explain())": {
+  "ten": "Query Optimization (explain())",
+  "moTa": "Read the query plan to see whether an index is used, and tune slow queries."
+ },
+ "Performance & Transactions › Read/Write Concerns": {
+  "ten": "Read/Write Concerns",
+  "moTa": "Read and write guarantee levels (majority, local and so on), a trade-off between consistency and speed."
+ },
+ "Performance & Transactions › Transactions (đa document)": {
+  "ten": "Transactions (Multi-Document)",
+  "moTa": "ACID transactions across several documents and collections. Use them only when you really need them; they cost more performance than a single write."
+ },
+ "Performance & Transactions › Read Concern / Write Concern — chi tiết từng mức": {
+  "ten": "Read Concern and Write Concern: Every Level in Detail",
+  "moTa": "Read concern and write concern have several levels: local (fastest), majority (replica-acknowledged), linearizable (strongest) and snapshot (transactions). A wrong level can lose data or return stale results, so you need to understand them to configure a replica set correctly."
+ },
+ "Performance & Transactions › Cursors — chi tiết kỹ thuật": {
+  "ten": "Cursors: Technical Details",
+  "moTa": "Cursors have many options: tailable (like tail -f for a capped collection), noCursorTimeout, snapshot (MongoDB 4.0 and earlier) and the iterator API. Understanding the cursor lifecycle and when it closes automatically helps you avoid \"cursor expired\" errors in long-running queries."
+ },
+ "Performance & Transactions › Retryable Reads / Writes": {
+  "ten": "Retryable Reads / Writes",
+  "moTa": "Retryable reads and writes automatically retry an operation after transient errors (network, primary election). You need to enable retryWrites and retryReads in the connection string and understand which operations are retried and the retry limits."
+ },
+ "Performance & Transactions › Tối ưu hiệu suất truy vấn (Performance Optimization)": {
+  "ten": "Query Performance Optimization",
+  "moTa": "Performance optimization covers optimizing the schema, using projection to reduce returned data, limiting results with $limit, avoiding large skips, and balancing read preference against write concern. It noticeably reduces latency and system cost."
+ },
+ "Performance & Transactions › Tối ưu truy vấn nâng cao (Query Optimization)": {
+  "ten": "Advanced Query Optimization",
+  "moTa": "Beyond basic explain(), learn to read executionStats (winningPlan, rejectedPlans), handle cases where an index is not chosen, use hint() to force a specific index, and use collation for accent- and case-insensitive queries. It helps you find and fix slow queries."
+ },
+ "Performance & Transactions › Tuning Configuration (mongod.conf)": {
+  "ten": "Tuning Configuration (mongod.conf)",
+  "moTa": "Tuning parameters in mongod.conf such as storage.wiredTiger.cacheSizeGB, net.maxIncomingConnections and operationProfiling optimizes performance for a specific workload. Avoid the defaults when you deploy to production."
+ },
+ "Performance & Transactions › Queryable Encryption (Mã hóa có thể truy vấn)": {
+  "ten": "Queryable Encryption",
+  "moTa": "Queryable Encryption lets you run equality queries ($eq, $in) on fields encrypted on the client side without decrypting whole documents. Use encryptedRegex to search exactly on encrypted string fields."
+ },
+ "Performance & Transactions › Thực hành chặng: Performance & Transactions": {
+  "ten": "Stage Practice: Performance & Transactions",
+  "moTa": "You can do the main work of the \"Performance & Transactions\" stage on your own."
+ },
+ "Performance & Transactions › Kiểm tra chặng: Performance & Transactions": {
+  "ten": "Stage Check: Performance & Transactions",
+  "moTa": "You know which parts of \"Performance & Transactions\" you have mastered and which to revisit."
+ },
+ "Scaling MongoDB › Replica Sets": {
+  "ten": "Replica Sets",
+  "moTa": "Replicate data across several nodes for fault tolerance (failover) and more read capacity."
+ },
+ "Scaling MongoDB › Sharded Clusters": {
+  "ten": "Sharded Clusters",
+  "moTa": "Split data horizontally across several shards by shard key, to scale when one machine is not enough."
+ },
+ "Scaling MongoDB › Chiến lược Scaling MongoDB": {
+  "ten": "MongoDB Scaling Strategies",
+  "moTa": "Understand when vertical scaling (more RAM or CPU) is enough, when you need a replica set to scale reads, and when you must shard to distribute data. The right strategy optimizes cost and performance for each workload."
+ },
+ "Scaling MongoDB › Thực hành chặng: Scaling MongoDB": {
+  "ten": "Stage Practice: Scaling MongoDB",
+  "moTa": "You can do the main work of the \"Scaling MongoDB\" stage on your own."
+ },
+ "Scaling MongoDB › Kiểm tra chặng: Scaling MongoDB": {
+  "ten": "Stage Check: Scaling MongoDB",
+  "moTa": "You know which parts of \"Scaling MongoDB\" you have mastered and which to revisit."
+ },
+ "Bảo mật › Role-Based Access Control": {
+  "ten": "Role-Based Access Control",
+  "moTa": "Assign specific roles to users (read, readWrite, dbAdmin and so on), following the principle of least privilege."
+ },
+ "Bảo mật › TLS/SSL & Encryption at Rest": {
+  "ten": "TLS/SSL & Encryption at Rest",
+  "moTa": "Encrypt the transport channel and encrypt data stored on disk."
+ },
+ "Bảo mật › X.509 / LDAP / Kerberos Auth": {
+  "ten": "X.509 / LDAP / Kerberos Auth",
+  "moTa": "Advanced authentication methods for enterprise environments."
+ },
+ "Bảo mật › Bảo mật trong MongoDB": {
+  "ten": "Security in MongoDB",
+  "moTa": "An overview of MongoDB's security layers: authentication (verifying users), authorization (role-based permissions), TLS/SSL (encrypting the transport channel), encryption at rest (encrypting stored data) and network peering. Deploying all of them protects data at every layer."
+ },
+ "Bảo mật › X.509 Certificate Authentication": {
+  "ten": "X.509 Certificate Authentication",
+  "moTa": "Use X.509 certificates to authenticate both cluster members (internal authentication) and client connections instead of a username and password. It suits environments that must meet high security standards and manage certificates centrally through a PKI."
+ },
+ "Bảo mật › Kerberos Authentication": {
+  "ten": "Kerberos Authentication",
+  "moTa": "MongoDB supports Kerberos (GSSAPI) for centralized authentication, often used in enterprises that already have Active Directory. Users are managed by the KDC instead of inside MongoDB, which lowers administration cost and improves security."
+ },
+ "Bảo mật › Xác thực LDAP Proxy (LDAP Proxy Authentication)": {
+  "ten": "LDAP Proxy Authentication",
+  "moTa": "MongoDB supports authentication through an LDAP server by using the PLAIN auth mechanism and specifying the LDAP server. It fits when an organization already has LDAP infrastructure shared by many services."
+ },
+ "Bảo mật › MongoDB Audit (Ghi nhật ký kiểm toán)": {
+  "ten": "MongoDB Auditing",
+  "moTa": "The audit log records all activity on MongoDB: queries, schema changes, CRUD operations, logins and logouts. Enable auditFilter to narrow what is recorded, so log size does not grow unexpectedly."
+ },
+ "Bảo mật › Encryption at Rest (Mã hóa dữ liệu lưu trữ)": {
+  "ten": "Encryption at Rest",
+  "moTa": "Encrypt data so it stays safe even if someone gets physical access to the disk. MongoDB Enterprise encrypts data files with keys managed through KMIP (Key Management Interoperability Protocol), in software or an external HSM."
+ },
+ "Bảo mật › Client-Side Field Level Encryption (CSFLE)": {
+  "ten": "Client-Side Field Level Encryption (CSFLE)",
+  "moTa": "CSFLE encrypts specific fields in a document on the client before sending them to MongoDB. The server only sees ciphertext and never plaintext. Use it to protect sensitive data such as PII, national ID numbers and financial data."
+ },
+ "Bảo mật › TLS / SSL Encryption": {
+  "ten": "TLS / SSL Encryption",
+  "moTa": "TLS encrypts all data sent over the network between the MongoDB client and server and protects against man-in-the-middle attacks. Configure it through net.tls in mongod.conf with a certificate and key; it supports mutual TLS."
+ },
+ "Bảo mật › MongoDB Security": {
+  "ten": "MongoDB Security",
+  "moTa": "A summary of MongoDB's security layers: authentication (SCRAM, x.509, LDAP, Kerberos), authorization (RBAC), data encryption (TLS/SSL, at rest, CSFLE) and audit logging. Choose the configuration that matches the level of security you need."
+ },
+ "Bảo mật › Thực hành chặng: Bảo mật": {
+  "ten": "Stage Practice: Security",
+  "moTa": "You can do the main work of the \"Security\" stage on your own."
+ },
+ "Bảo mật › Kiểm tra chặng: Bảo mật": {
+  "ten": "Stage Check: Security",
+  "moTa": "You know which parts of \"Security\" you have mastered and which to revisit."
+ },
+ "Ecosystem › Mongoose (Node.js)": {
+  "ten": "Mongoose (Node.js)",
+  "moTa": "The most popular ODM, with schemas, models, validation and middleware."
+ },
+ "Ecosystem › mongodump / mongorestore": {
+  "ten": "mongodump / mongorestore",
+  "moTa": "MongoDB's official backup and restore tools."
+ },
+ "Ecosystem › Language Drivers": {
+  "ten": "Language Drivers",
+  "moTa": "Official drivers for every language (Node, Python, Java, Go and so on), connecting directly without an ODM."
+ },
+ "Ecosystem › MongoDB Kafka Connector": {
+  "ten": "MongoDB Kafka Connector",
+  "moTa": "The Kafka Connector lets MongoDB publish change streams to Kafka topics or write data from Kafka into MongoDB. Use it in event-driven architectures, CDC and microservices that communicate through a message queue."
+ },
+ "Ecosystem › MongoDB Spark Connector": {
+  "ten": "MongoDB Spark Connector",
+  "moTa": "The MongoDB Spark Connector reads and writes MongoDB from Apache Spark to process large batch and streaming data. Use Spark for machine learning, ETL and data warehouses."
+ },
+ "Ecosystem › MongoDB Atlas Search & ElasticSearch": {
+  "ten": "MongoDB Atlas Search & ElasticSearch",
+  "moTa": "Atlas Search, built on Apache Lucene, provides powerful full-text search inside MongoDB. If you run a separate Elasticsearch, you can sync data through a connector or change streams to get faceting, fuzzy search and autocomplete."
+ },
+ "Ecosystem › Backup với mongodump": {
+  "ten": "Backup with mongodump",
+  "moTa": "mongodump exports a whole database or part of one in BSON format, with support for filters, queries and specific collections. It is a popular quick backup tool that works online and over the network."
+ },
+ "Ecosystem › Restore với mongorestore": {
+  "ten": "Restore with mongorestore",
+  "moTa": "mongorestore restores data from mongodump output into MongoDB, with options to overwrite (--drop), rename collections (--nsFrom and --nsTo) and restore indexes. Together with mongodump it forms a complete backup and restore workflow."
+ },
+ "Ecosystem › MongoDB Developer Tools": {
+  "ten": "MongoDB Developer Tools",
+  "moTa": "MongoDB Compass gives you a visual interface to query, visualize schemas, read explain plans and manage indexes. The shell (mongosh) is a powerful command-line tool for automation. The VS Code extension plugs into your IDE."
+ },
+ "Ecosystem › Thực hành chặng: Ecosystem": {
+  "ten": "Stage Practice: Ecosystem",
+  "moTa": "You can do the main work of the \"Ecosystem\" stage on your own."
+ },
+ "Ecosystem › Kiểm tra chặng: Ecosystem": {
+  "ten": "Stage Check: Ecosystem",
+  "moTa": "You know which parts of \"Ecosystem\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: dữ liệu cho cửa hàng trên MongoDB": {
+  "ten": "Project: Data for a Store on MongoDB",
+  "moTa": "You can design and operate a small MongoDB database."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

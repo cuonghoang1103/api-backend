@@ -1,7 +1,7 @@
 /** npx tsx --test frontend/src/components/roadmap/v2/nhomLoTrinhV2.test.ts */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { chiaNhom, chuanHoaTim, goiYBatDau, khopTim, nhomCua, nhomTuUrl } from './nhomLoTrinhV2';
+import { chiaNhom, chuanHoaTim, goiYBatDau, khopTim, nhomCua, nhomTuUrl, theoNgonNgu } from './nhomLoTrinhV2';
 
 const r = (slug: string, title: string, type = 'skill', nhom?: 'nen-tang' | 'nghe' | 'ky-nang' | 'di-lam' | 'san-pham') =>
   ({ slug, title, type, description: null, nhom, nodeCount: 10, doneCount: 0 });
@@ -30,4 +30,14 @@ it('địa chỉ: nhom mới, loai cũ, giá trị lạ', () => {
 });
 it('gợi ý bắt đầu chỉ hiện lộ trình có thật và chưa xong', () => {
   assert.deepEqual(goiYBatDau([r('sinh-vien-se', 'X'), { ...r('ky-nang-di-lam', 'Y'), doneCount: 10 }]).map((g) => g.id), ['moi-vao']);
+});
+
+it('bản tiếng Anh: đổi tên và mô tả, vẫn tìm được bằng cả hai ngôn ngữ; chưa dịch thì giữ tiếng Việt', () => {
+  const r = { slug: 'go-loi-co-phuong-phap', title: 'Gỡ lỗi có phương pháp', titleEn: 'Methodical Debugging', type: 'skill', description: 'Tìm nguyên nhân', descriptionEn: 'Find the cause' };
+  const en = theoNgonNgu(r, 'en');
+  assert.equal(en.title, 'Methodical Debugging');
+  assert.equal(en.description, 'Find the cause');
+  for (const cau of ['methodical', 'go loi', 'find cause']) assert.ok(khopTim(en, cau), cau);
+  assert.equal(theoNgonNgu(r, 'vi'), r);
+  assert.equal(theoNgonNgu({ ...r, titleEn: null }, 'en').title, 'Gỡ lỗi có phương pháp');
 });

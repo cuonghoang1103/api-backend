@@ -346,7 +346,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs2-1",
     "ten": "⭐ CS.2 — 📑 Bên trong một DBMS (1): kiến trúc, trang 8 KB, dòng và giá trị dài (slide 1–14)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -1942,7 +1942,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs3-1",
     "ten": "⭐ CS.3 — 📑 Chỉ mục chuyên sâu (1): B+tree, clustered và heap, lookup, độ chọn lọc (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2131,7 +2131,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs4-1",
     "ten": "⭐ CS.4 — 📑 Giao dịch và đồng thời (1): năm bất thường chạy thật, ma trận mức cô lập, khoá (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2156,14 +2156,14 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (1): SQL injection, tài khoản, GRANT/REVOKE/DENY (slide 1–13)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    }
@@ -2255,14 +2255,14 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (1): SQL injection, tài khoản, GRANT/REVOKE/DENY (slide 1–13)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    }
@@ -2274,7 +2274,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (1): SQL injection, tài khoản, GRANT/REVOKE/DENY (slide 1–13)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2282,7 +2282,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-2",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (2): RLS, mã hoá, backup, nhân bản, partitioning, giám sát (slide 14–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2433,7 +2433,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2482,7 +2482,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2501,7 +2501,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2514,7 +2514,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-2",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (2): top-N, gaps & islands, PIVOT, MERGE/upsert, OUTPUT/RETURNING, phân trang, JSON (slide 13–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2528,7 +2528,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (1): SQL injection, tài khoản, GRANT/REVOKE/DENY (slide 1–13)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2564,7 +2564,7 @@
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-7-jsonb-tim-kiem-ct-shop",
-    "ten": "Lab 7 — CT Shop: JSONB attributes and an accent-free search box",
+    "ten": "Lab 7 — CT Shop: thuộc tính JSONB và ô tìm kiếm không dấu",
     "nguon": "PostgreSQL · Chương 13",
     "kieu": "lab"
    }
@@ -2584,7 +2584,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (1): SQL injection, tài khoản, GRANT/REVOKE/DENY (slide 1–13)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2603,7 +2603,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2611,7 +2611,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-2",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (2): top-N, gaps & islands, PIVOT, MERGE/upsert, OUTPUT/RETURNING, phân trang, JSON (slide 13–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2630,7 +2630,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2649,7 +2649,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2668,7 +2668,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2710,7 +2710,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2729,7 +2729,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2782,7 +2782,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-2",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (2): top-N, gaps & islands, PIVOT, MERGE/upsert, OUTPUT/RETURNING, phân trang, JSON (slide 13–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -2819,7 +2819,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs1-2",
     "ten": "⭐ CS.1.2 — 📑 Chuẩn SQL, NoSQL/NewSQL, dùng đời thật, và một sự cố có thật (GitLab 2017)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "video",
     "academy": true,
     "ma": "DBI202"
@@ -2856,7 +2856,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập: 33 bài SQL phỏng vấn + thiết kế + 🗂 Thuật ngữ + 📌 Tóm tắt",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
@@ -2951,7 +2951,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs3-2",
     "ten": "⭐ CS.3 — 📑 Chỉ mục chuyên sâu (2): index ghép, INCLUDE, filtered, SARGable, cái giá, kế hoạch thực thi (slide 13–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3050,7 +3050,7 @@
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    },
@@ -3074,7 +3074,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs2-2",
     "ten": "⭐ CS.2 — 📑 Bên trong một DBMS (2): buffer pool, WAL, thống kê, hành trình một câu SELECT, plan cache (slide 15–24)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3093,7 +3093,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-2",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (2): RLS, mã hoá, backup, nhân bản, partitioning, giám sát (slide 14–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3118,7 +3118,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-2",
     "ten": "⭐ CS.7 — 📑 Bảo mật & vận hành (2): RLS, mã hoá, backup, nhân bản, partitioning, giám sát (slide 14–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3235,7 +3235,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập + 🗂 Thuật ngữ + 📌 Tóm tắt · SQL nâng cao",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
@@ -3263,7 +3263,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3296,7 +3296,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs2-1",
     "ten": "⭐ CS.2 — 📑 Bên trong một DBMS (1): kiến trúc, trang 8 KB, dòng và giá trị dài (slide 1–14)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3304,7 +3304,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs2-2",
     "ten": "⭐ CS.2 — 📑 Bên trong một DBMS (2): buffer pool, WAL, thống kê, hành trình một câu SELECT, plan cache (slide 15–24)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3375,7 +3375,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3383,7 +3383,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-2",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (2): top-N, gaps & islands, PIVOT, MERGE/upsert, OUTPUT/RETURNING, phân trang, JSON (slide 13–25)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -3397,7 +3397,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập + 🗂 Thuật ngữ + 📌 Tóm tắt · SQL nâng cao",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
@@ -3747,7 +3747,7 @@
   }
  },
  "Transactions & Bảo mật › Thực hành chặng: Transactions & Bảo mật": {
-  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời**: Mốc dự án 11/17 (sau Chương 11 — Giao dịch & đồng thời): Thao tác then chốt, an toàn khi đồng thời — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời**: Mốc dự án 11/17 (sau Chương 11 — Giao dịch & đồng thời): Thao tác then chốt, an toàn khi đồng thời — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-11",
@@ -3757,7 +3757,7 @@
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    },
@@ -3857,7 +3857,7 @@
   }
  },
  "SQL nâng cao › Thực hành chặng: SQL nâng cao": {
-  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)**: Lab dự án CT Shop sau Chương 8: tăng trưởng so tháng trước (LAG) và cùng kỳ năm ngoái (LAG 12) trên 21 tháng, bẫy WHERE chạy trước cửa sổ; tuần trống của Moleskine (generate_series + LEFT JOIN) và NULLIF chống chia cho 0.\n- **Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ**: Mốc dự án 8/17 (sau Chương 8 — Hàm cửa sổ): Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 7 — CT Shop: JSONB attributes and an accent-free search box**: Lab 7 sau Chương 13: nhập và làm sạch 48 tài liệu JSON thông số vào product.attrs (bẫy độ ưu tiên ||, CHECK IS JSON OBJECT + jsonb_typeof, jsonb_set/jsonb_strip_nulls/jsonb_set_lax), sàn 60.000 tin đăng với bộ lọc @> trê.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)**: Lab dự án CT Shop sau Chương 8: tăng trưởng so tháng trước (LAG) và cùng kỳ năm ngoái (LAG 12) trên 21 tháng, bẫy WHERE chạy trước cửa sổ; tuần trống của Moleskine (generate_series + LEFT JOIN) và NULLIF chống chia cho 0.\n- **Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ**: Mốc dự án 8/17 (sau Chương 8 — Hàm cửa sổ): Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 7 — CT Shop: thuộc tính JSONB và ô tìm kiếm không dấu**: Lab 7 sau Chương 13: nhập và làm sạch 48 tài liệu JSON thông số vào product.attrs (bẫy độ ưu tiên ||, CHECK IS JSON OBJECT + jsonb_typeof, jsonb_set/jsonb_strip_nulls/jsonb_set_lax), sàn 60.000 tin đăng với bộ lọc @> trê.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-4-cte-ham-cua-so-ct-shop",
@@ -3873,7 +3873,7 @@
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-7-jsonb-tim-kiem-ct-shop",
-    "ten": "Lab 7 — CT Shop: JSONB attributes and an accent-free search box",
+    "ten": "Lab 7 — CT Shop: thuộc tính JSONB và ô tìm kiếm không dấu",
     "nguon": "PostgreSQL · Chương 13",
     "kieu": "lab"
    },

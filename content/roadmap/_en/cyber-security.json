@@ -1,0 +1,1428 @@
+{
+ "_": {
+  "ten": "Cyber Security",
+  "moTa": "The security path: networking and OS foundations, cryptography, web security (OWASP), penetration testing, defense and certifications. Newcomers only need the 66 core steps plus the practice and check in each stage; the rest is optional, to look up when needed."
+ },
+ "_chang": {
+  "Kỹ năng IT nền tảng": {
+   "ten": "IT Fundamentals",
+   "tenNgan": "IT Fundamentals"
+  },
+  "Mạng máy tính": {
+   "ten": "Computer Networks",
+   "tenNgan": "Computer Networks"
+  },
+  "Nền tảng An ninh": {
+   "ten": "Security Foundations",
+   "tenNgan": "Security Foundations"
+  },
+  "Mối đe doạ & Tấn công": {
+   "ten": "Threats & Attacks",
+   "tenNgan": "Threats & Attacks"
+  },
+  "Kiểm thử xâm nhập (Pentest)": {
+   "ten": "Penetration Testing",
+   "tenNgan": "Penetration Testing"
+  },
+  "Vận hành An ninh (SecOps)": {
+   "ten": "Security Operations (SecOps)",
+   "tenNgan": "Security Operations"
+  },
+  "Thực hành có kiểm soát": {
+   "ten": "Controlled Practice",
+   "tenNgan": "Controlled Practice"
+  },
+  "Chứng chỉ": {
+   "ten": "Certifications",
+   "tenNgan": "Certifications"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Kỹ năng IT nền tảng › Phần cứng & Hệ điều hành": {
+  "ten": "Hardware and Operating Systems",
+  "moTa": "Linux, Windows, and macOS, plus permissions, processes, and logs. You need this foundation before you start security."
+ },
+ "Kỹ năng IT nền tảng › Một ngôn ngữ script (Python)": {
+  "ten": "A Scripting Language (Python)",
+  "moTa": "Automate tasks and write simple scanning and exploitation tools."
+ },
+ "Kỹ năng IT nền tảng › Ảo hoá (VM/Hypervisor)": {
+  "ten": "Virtualization (VM/Hypervisor)",
+  "moTa": "With VMware or VirtualBox you build a safe lab to practice attack and defense."
+ },
+ "Kỹ năng IT nền tảng › Kỹ năng CNTT nền tảng": {
+  "ten": "Basic IT Skills",
+  "moTa": "The everyday operating system tasks: managing files, using the terminal and command line, and editing configuration files. You cannot go deep into any specialty without them."
+ },
+ "Kỹ năng IT nền tảng › Thành phần phần cứng máy tính": {
+  "ten": "Computer Hardware Components",
+  "moTa": "The role of the CPU, RAM, storage drives (HDD/SSD/NVMe), and motherboard. Knowing how they interact helps you diagnose problems faster."
+ },
+ "Kỹ năng IT nền tảng › Các loại kết nối và chức năng của chúng": {
+  "ten": "Connection Types and Their Functions",
+  "moTa": "An overview of connection methods: Ethernet cable, fiber optic, USB, HDMI, WiFi, and Bluetooth. Each differs in speed, latency, and range, and that directly shapes network infrastructure design."
+ },
+ "Kỹ năng IT nền tảng › Khắc phục sự cố độc lập hệ điều hành": {
+  "ten": "OS-Independent Troubleshooting",
+  "moTa": "Build diagnostic skills that do not depend on a specific operating system: memory and disk check tools, and a systematic process for finding the root cause."
+ },
+ "Kỹ năng IT nền tảng › iCloud, Google Suite và MS Office Suite": {
+  "ten": "iCloud, Google Workspace, and Microsoft Office",
+  "moTa": "The productivity suites common in business: iCloud, Google Workspace, and Microsoft 365. Each has its own security and data management model, and security professionals need to know them well."
+ },
+ "Kỹ năng IT nền tảng › CompTIA A+": {
+  "ten": "CompTIA A+",
+  "moTa": "The entry-level international certification for IT technicians, covering hardware, networking, mobile devices, printers, and operating system configuration. It is the standard first step on the CompTIA certification path."
+ },
+ "Kỹ năng IT nền tảng › CompTIA Linux+": {
+  "ten": "CompTIA Linux+",
+  "moTa": "A Linux system administration certification covering user, process, and storage management and automation with shell scripting. Linux is the most common operating system on servers and in the cloud, so security professionals need this skill."
+ },
+ "Kỹ năng IT nền tảng › Hệ điều hành Windows": {
+  "ten": "The Windows Operating System",
+  "moTa": "Windows runs most business systems, from workstations to AD domains. Understanding its architecture, the registry, PowerShell, and NTFS permissions is the basis for analyzing threats on Windows."
+ },
+ "Kỹ năng IT nền tảng › Hệ điều hành Linux": {
+  "ten": "The Linux Operating System",
+  "moTa": "Linux runs most servers, cloud systems, and network devices. You need solid Linux skills to use Kali well, do forensics, and work in a SOC."
+ },
+ "Kỹ năng IT nền tảng › Hệ điều hành macOS": {
+  "ten": "The macOS Operating System",
+  "moTa": "macOS uses the Darwin kernel and HFS+/APFS, with a UNIX permission model (chmod/chown) that differs from Windows. macOS malware, XPC exploits, and Gatekeeper bypasses are specific threats to understand when you analyze threat intelligence."
+ },
+ "Kỹ năng IT nền tảng › Cài đặt và Cấu hình hệ thống": {
+  "ten": "Installing and Configuring Systems",
+  "moTa": "Knowing how to install an OS, configure the network, apply updates and patches, and lock down a baseline helps you understand the attack surface, both when you build a pentest lab and when you harden real systems."
+ },
+ "Kỹ năng IT nền tảng › Các phiên bản và sự khác biệt": {
+  "ten": "Versions and Differences",
+  "moTa": "Each OS version has its own features, support lifecycle, and CVEs. Comparing Windows 10 with 11, RHEL with Debian, or macOS Ventura with Sonoma helps you spot vulnerabilities and security tool compatibility."
+ },
+ "Kỹ năng IT nền tảng › Điều hướng bằng GUI và CLI": {
+  "ten": "Navigating with the GUI and CLI",
+  "moTa": "The GUI is quick for everyday desktop work. The CLI (PowerShell, Bash) is the main working environment of security engineers. Attackers and defenders both rely on the CLI to interact deeply with a system."
+ },
+ "Kỹ năng IT nền tảng › Quyền và Phân quyền (Permissions)": {
+  "ten": "Permissions",
+  "moTa": "Windows ACLs, Linux chmod/chown/sudo, and the macOS sandbox are the last barrier against unauthorized access. Permission mistakes are a leading cause of privilege escalation and lateral movement."
+ },
+ "Kỹ năng IT nền tảng › Cài đặt phần mềm và Ứng dụng": {
+  "ten": "Installing Software and Applications",
+  "moTa": "Verifying signatures, using apt/yum/brew, and avoiding sideloading keep malware off your system. Supply chain attacks through software are a real attack vector, from SolarWinds to xz-utils."
+ },
+ "Kỹ năng IT nền tảng › Thao tác CRUD trên File": {
+  "ten": "CRUD Operations on Files",
+  "moTa": "Creating, reading, writing, and deleting files is the basis for understanding persistence, data exfiltration, and log tampering. Attackers plant webshells and defenders monitor file integrity: the same file system operations, with different goals."
+ },
+ "Kỹ năng IT nền tảng › Khắc phục sự cố (Troubleshooting)": {
+  "ten": "Troubleshooting",
+  "moTa": "Diagnosis is a core skill of incident response and threat hunting. The isolate, identify, remediate process applies when you investigate malware, analyze a breach, or assess a vulnerability."
+ },
+ "Kỹ năng IT nền tảng › Các câu lệnh phổ biến": {
+  "ten": "Common Commands",
+  "moTa": "Linux: ls, cd, grep, cat, chmod, ps, netstat, ss, awk, sed, tar. Windows: ipconfig, net, tasklist, reg, sc, wmic, and PowerShell cmdlets. Mastering the command line makes you faster than the GUI and lets you write automation scripts."
+ },
+ "Kỹ năng IT nền tảng › Địa chỉ IP công cộng (Public IP)": {
+  "ten": "Public IP Addresses",
+  "moTa": "A public IP address is globally unique and identifies a device when it communicates over the Internet. An ISP assigns each organization a range of public IPs. Understanding the range, how addresses are allocated, and the risk of exposing a public IP is basic network security knowledge."
+ },
+ "Kỹ năng IT nền tảng › Địa chỉ IP riêng tư (Private IP)": {
+  "ten": "Private IP Addresses",
+  "moTa": "Private IP addresses fall in three reserved ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). They work only inside a LAN and cannot be routed on the Internet. This knowledge is directly tied to how NAT works and to secure network design."
+ },
+ "Kỹ năng IT nền tảng › Localhost và địa chỉ Loopback": {
+  "ten": "Localhost and the Loopback Address",
+  "moTa": "Localhost is a hostname that points to 127.0.0.1 on the loopback interface, so a computer can talk to itself. You use it when you test local web services, analyze malware in a sandbox, and understand internal network flows."
+ },
+ "Kỹ năng IT nền tảng › Ảo hóa (Virtualization) và VM": {
+  "ten": "Virtualization and VMs",
+  "moTa": "Virtualization lets you create virtual machines (VMs) that run several operating systems on one physical server, using a hypervisor (Type 1: ESXi, Proxmox; Type 2: VirtualBox, VMware Workstation). In cyber security, VMs are essential for analyzing malware, practicing pentesting, and building labs."
+ },
+ "Kỹ năng IT nền tảng › NAS và SAN": {
+  "ten": "NAS and SAN",
+  "moTa": "NAS (Network Attached Storage) provides file-level storage over protocols like NFS and SMB, while SAN (Storage Area Network) uses block-level storage (iSCSI, Fibre Channel). Both are important storage resources that need protection: an attack on a NAS or SAN can cause major data loss and is a common ransomware target."
+ },
+ "Kỹ năng IT nền tảng › VMWare Workstation / Fusion": {
+  "ten": "VMWare Workstation / Fusion",
+  "moTa": "VMware Workstation (Windows/Linux) and Fusion (macOS) are popular Type 2 hypervisors for building safe lab environments. Attackers and defenders both need virtualization to practice without affecting real systems."
+ },
+ "Kỹ năng IT nền tảng › VirtualBox": {
+  "ten": "VirtualBox",
+  "moTa": "Oracle's VirtualBox is a free, cross-platform hypervisor. It is common in practice labs because it costs nothing and supports many guest operating systems."
+ },
+ "Kỹ năng IT nền tảng › VMware ESXi": {
+  "ten": "VMware ESXi",
+  "moTa": "ESXi is a hypervisor that runs directly on hardware (bare-metal) with no host operating system. It is very common in business, and understanding it helps you secure real virtualization infrastructure."
+ },
+ "Kỹ năng IT nền tảng › Proxmox VE": {
+  "ten": "Proxmox VE",
+  "moTa": "Proxmox VE combines the KVM hypervisor and LXC containers with a web management interface. It is widely used in home labs and mid-size businesses because of its low cost."
+ },
+ "Kỹ năng IT nền tảng › Hypervisor: Loại 1 vs Loại 2": {
+  "ten": "Hypervisors: Type 1 vs Type 2",
+  "moTa": "Type 1 hypervisors (ESXi, Hyper-V) run directly on hardware. Type 2 hypervisors (VirtualBox, VMware Workstation) run on a host operating system. Knowing which type is used where helps you assess the security weaknesses of the infrastructure."
+ },
+ "Kỹ năng IT nền tảng › Máy ảo (VM), GuestOS và HostOS": {
+  "ten": "Virtual Machines, GuestOS, and HostOS",
+  "moTa": "HostOS is the operating system that has the hypervisor installed. GuestOS is the operating system running inside the virtual machine. A VM is the isolated environment that contains the GuestOS. Knowing these terms correctly is the basis for working safely in a lab and avoiding breakout misconfigurations."
+ },
+ "Kỹ năng IT nền tảng › iptables": {
+  "ten": "iptables",
+  "moTa": "iptables is the Linux firewall management tool. It controls inbound and outbound traffic through rules on the INPUT, OUTPUT, and FORWARD chains. One wrong rule can lock you out of a system or leave ports wide open. The Red Team uses it to bypass filtering, and the Blue Team uses it to harden hosts."
+ },
+ "Kỹ năng IT nền tảng › Kiến thức và kỹ năng an ninh thực tế": {
+  "ten": "Real-World Security Knowledge and Skills",
+  "moTa": "Assess your current ability against frameworks like the NICE Cybersecurity Workforce Framework. Identify the gaps between theory and practice so you can plan focused study and avoid scattered learning."
+ },
+ "Kỹ năng IT nền tảng › Lập trình: Python, JavaScript, C++": {
+  "ten": "Programming: Python, JavaScript, C++",
+  "moTa": "Python is for writing automation and exploit scripts, JavaScript is needed to understand web vulnerabilities and XSS, and C++ helps you analyze binaries and understand memory safety. These three languages are the core set a security professional needs to know well."
+ },
+ "Kỹ năng IT nền tảng › Bash, PowerShell và GTFOBINS": {
+  "ten": "Bash, PowerShell, and GTFOBins",
+  "moTa": "Bash is the default shell on Linux/Unix, and PowerShell is indispensable in Windows and Active Directory environments. GTFOBins is a collection of Unix binaries that can be abused for privilege escalation, an essential reference in penetration testing."
+ },
+ "Kỹ năng IT nền tảng › Các loại kết nối và chức năng (Connection Types)": {
+  "ten": "Connection Types and Their Functions",
+  "moTa": "The wired standards (USB, Thunderbolt, HDMI, DisplayPort, SATA, NVMe, Ethernet) and wireless ones (Wi-Fi, Bluetooth, NFC), with the bandwidth, latency, and typical use of each. You use this when you choose cables or devices, or fix connection problems."
+ },
+ "Kỹ năng IT nền tảng › Sử dụng các bộ công cụ phổ biến (Popular Suites)": {
+  "ten": "Using Popular Productivity Suites",
+  "moTa": "Microsoft Office (Word, Excel, PowerPoint), Google Workspace (Docs, Sheets, Slides), and iWork (Pages, Numbers, Keynote) are the productivity suites common in business. You use them to create documents, analyze data, and work together as a team."
+ },
+ "Kỹ năng IT nền tảng › Hiểu về Phân quyền (Permissions)": {
+  "ten": "Understanding Permissions",
+  "moTa": "How an operating system controls access to resources through read, write, and execute permissions on Windows (NTFS, ACLs, Active Directory), Linux (chmod, chown, SELinux), and macOS. You use this when you configure access rights or investigate incidents involving unauthorized access."
+ },
+ "Kỹ năng IT nền tảng › head — Xem dòng đầu tiên của file": {
+  "ten": "head: View the First Lines of a File",
+  "moTa": "The Unix/Linux head command reads and shows the first N lines of a text file. It is a quick way to see the structure of a log, configuration, or output without opening the whole file."
+ },
+ "Kỹ năng IT nền tảng › grep — Tìm kiếm pattern trong văn bản": {
+  "ten": "grep: Search for Patterns in Text",
+  "moTa": "The grep command finds lines that match a pattern (a regular expression) in a file or input. It is essential for analyzing logs, finding errors, and filtering the output of other commands in the terminal."
+ },
+ "Kỹ năng IT nền tảng › Hệ điều hành (Operating Systems)": {
+  "ten": "Operating Systems",
+  "moTa": "Master at least one main operating system: Windows (GUI, PowerShell, Event Viewer, Registry), Linux (CLI, Bash, systemd, permissions), or macOS (Terminal, Darwin). Security work happens on operating systems, and you cannot secure one you do not understand."
+ },
+ "Kỹ năng IT nền tảng › Kỹ năng Lập trình (Programming Skills)": {
+  "ten": "Programming Skills",
+  "moTa": "Write scripts to automate security tasks: Python (log analysis, scanning, malware analysis), Bash/PowerShell (system management, hardening), JavaScript (analyzing web attacks). You do not need to become a software engineer. You only need to read and write code for automation and analysis."
+ },
+ "Kỹ năng IT nền tảng › Phiên bản và Sự khác biệt giữa các hệ điều hành (OS Versions)": {
+  "ten": "OS Versions and Differences",
+  "moTa": "Tell the versions and editions of operating systems apart: Windows Pro/Enterprise, Ubuntu LTS/Server, and macOS variants. You use this when you deploy systems or choose an OS that fits security requirements."
+ },
+ "Kỹ năng IT nền tảng › Thực hành chặng: Kỹ năng IT nền tảng": {
+  "ten": "Stage Practice: IT Fundamentals",
+  "moTa": "You can do the main work of the \"IT Fundamentals\" stage on your own."
+ },
+ "Kỹ năng IT nền tảng › Kiểm tra chặng: Kỹ năng IT nền tảng": {
+  "ten": "Stage Check: IT Fundamentals",
+  "moTa": "You know which parts of \"IT Fundamentals\" you have mastered and which to revisit."
+ },
+ "Mạng máy tính › OSI Model & TCP/IP": {
+  "ten": "OSI Model & TCP/IP",
+  "moTa": "The 7 OSI layers and how packets travel. This is the basis for understanding every network attack."
+ },
+ "Mạng máy tính › Subnetting & Địa chỉ IP": {
+  "ten": "Subnetting and IP Addresses",
+  "moTa": "CIDR, subnet masks, public and private IPs, NAT, and DHCP."
+ },
+ "Mạng máy tính › Giao thức & Cổng phổ biến": {
+  "ten": "Common Protocols and Ports",
+  "moTa": "HTTP/HTTPS, SSH, FTP, DNS, and RDP: their ports and what each protocol is used for."
+ },
+ "Mạng máy tính › Công cụ mạng (nmap/tcpdump/Wireshark)": {
+  "ten": "Network Tools (nmap, tcpdump, Wireshark)",
+  "moTa": "Port scanning, packet capture, and traffic analysis. These are the core hands-on skills."
+ },
+ "Mạng máy tính › WiFi & Bluetooth": {
+  "ten": "WiFi & Bluetooth",
+  "moTa": "The two most common wireless protocols: WiFi (802.11) and Bluetooth (BLE). Understand how they work, how they are secured, and common vulnerabilities such as KRACK and Evil Twin so you can assess real-world risk."
+ },
+ "Mạng máy tính › NFC & Infrared": {
+  "ten": "NFC & Infrared",
+  "moTa": "NFC (Near Field Communication) and infrared are two short-range data transfer technologies. NFC is common in mobile payments and smart cards, and infrared is used in remote controls. Each has its own attack vectors that you need to recognize."
+ },
+ "Mạng máy tính › CompTIA Network+": {
+  "ten": "CompTIA Network+",
+  "moTa": "A foundational networking certification covering the OSI model, routing, switching, wireless, cloud, and network monitoring. It builds a solid base in how data moves, which every security professional needs."
+ },
+ "Mạng máy tính › CCNA": {
+  "ten": "CCNA",
+  "moTa": "An in-depth networking certification from Cisco covering enterprise networking, SDN, automation, and security. It is a step up from CompTIA Network+ and suits people who want to specialize in enterprise network infrastructure."
+ },
+ "Mạng máy tính › Mô hình OSI": {
+  "ten": "The OSI Model",
+  "moTa": "The 7-layer OSI model separates network responsibilities, from Physical to Application. Each layer has its own protocols and attack vectors. Knowing OSI helps you analyze packet captures and design defense in depth correctly."
+ },
+ "Mạng máy tính › Các giao thức phổ biến và cách dùng": {
+  "ten": "Common Protocols and How to Use Them",
+  "moTa": "HTTP/HTTPS carries web traffic, DNS resolves domain names, DHCP assigns IPs dynamically, SSH gives remote access, and SMB shares files. Each protocol has its own weaknesses, such as DNS poisoning, SMB relay, and SMTP relay, which you need to know to defend against them and to exploit them."
+ },
+ "Mạng máy tính › Các cổng phổ biến và cách dùng": {
+  "ten": "Common Ports and How to Use Them",
+  "moTa": "Port 22 (SSH), 80/443 (HTTP/S), 3389 (RDP), 445 (SMB), and 3306 (MySQL) are common scanning and exploitation targets. Knowing the port-to-service mapping helps you identify running services and analyze anomalies in network traffic."
+ },
+ "Mạng máy tính › Subnet Mask": {
+  "ten": "Subnet Mask",
+  "moTa": "A subnet mask splits an IP address into a network part and a host part. Knowing it helps you identify the right subnet range and avoid configuration errors, and it is the basis for analyzing network traffic in penetration testing."
+ },
+ "Mạng máy tính › CIDR (Classless Inter-Domain Routing)": {
+  "ten": "CIDR (Classless Inter-Domain Routing)",
+  "moTa": "CIDR replaces the old A/B/C class system with prefix notation (for example /24, /16), which allows more flexible IP allocation. You must understand CIDR to configure firewalls, write network rules, and read security reports that mention IP ranges."
+ },
+ "Mạng máy tính › DHCP (Dynamic Host Configuration Protocol)": {
+  "ten": "DHCP (Dynamic Host Configuration Protocol)",
+  "moTa": "DHCP automatically gives clients an IP, subnet mask, default gateway, and DNS through four steps: Discover, Offer, Request, Acknowledgement (DORA). Attackers can exploit DHCP for spoofing, taking over the handing out of fake IPs, so DHCP snooping is a defense you need to know."
+ },
+ "Mạng máy tính › DNS (Domain Name System)": {
+  "ten": "DNS (Domain Name System)",
+  "moTa": "DNS is the Internet's phone book: it turns domain names into IPs. The A, AAAA, CNAME, MX, and TXT records each play a different role, and all are exploitation targets (DNS poisoning, DNS tunneling, subdomain takeover). Analyzing DNS queries is an essential threat hunting technique."
+ },
+ "Mạng máy tính › NAT (Network Address Translation)": {
+  "ten": "NAT (Network Address Translation)",
+  "moTa": "NAT lets many devices in a LAN share one public IP. It saves IPv4 addresses and hides the internal network structure. But NAT is not complete protection: attackers can get past it with NAT traversal and hole-punching techniques."
+ },
+ "Mạng máy tính › ARP (Address Resolution Protocol)": {
+  "ten": "ARP (Address Resolution Protocol)",
+  "moTa": "ARP resolves IP addresses to MAC addresses on a local network. It has no authentication, so it is easy to exploit with ARP spoofing/poisoning to carry out man-in-the-middle attacks. Knowing ARP is the basis for understanding LAN attacks and defending with dynamic ARP inspection."
+ },
+ "Mạng máy tính › Router": {
+  "ten": "Router",
+  "moTa": "A router works at layer 3 (Network) and forwards packets between two or more different IP networks based on a routing table. In network security, the router is an important access control point where you configure ACLs, VPN tunnels, and inbound security policies."
+ },
+ "Mạng máy tính › Switch (thiết bị chuyển mạch)": {
+  "ten": "Switches",
+  "moTa": "A switch works at layer 2 (Data Link) and uses a MAC address table to send frames to the right port. An insecure switch can fall to VLAN hopping, MAC flooding, or STP attacks. Understanding how a switch works is the basis for configuring port security and securing the LAN."
+ },
+ "Mạng máy tính › VLAN (Virtual LAN)": {
+  "ten": "VLAN (Virtual LAN)",
+  "moTa": "A VLAN splits one physical switch into several independent logical networks, which shrinks broadcast domains and improves security. VLAN hopping (double tagging) exploits misconfigurations to reach another VLAN. Understanding VLANs helps you design segmented networks and debug cross-network problems."
+ },
+ "Mạng máy tính › VPN (Virtual Private Network)": {
+  "ten": "VPN (Virtual Private Network)",
+  "moTa": "A VPN creates an encrypted tunnel between a client and a server over the Internet, which ensures confidentiality and data integrity. Common protocols include OpenVPN, IPsec, WireGuard, and L2TP. Attackers also use VPNs to stay anonymous, so detecting and analyzing VPN traffic is a SOC analyst skill."
+ },
+ "Mạng máy tính › WLAN (Wireless LAN)": {
+  "ten": "WLAN (Wireless LAN)",
+  "moTa": "A WLAN connects devices with radio waves instead of cables, using the 802.11 standard. Wi-Fi security went through several stages: WEP, WPA, WPA2, WPA3, and each stage has had vulnerabilities exploited in the real world. Wi-Fi attacks include deauth attacks, evil twin, handshake capture, and brute force."
+ },
+ "Mạng máy tính › LAN (Local Area Network)": {
+  "ten": "LAN (Local Area Network)",
+  "moTa": "A LAN connects devices within a limited geographic area, usually through Ethernet switches, with private IPs. Most internal attacks (lateral movement, ARP spoofing, SMB relay) happen inside the LAN, so LAN security (802.1X, port security, segmentation) is a Blue Team priority."
+ },
+ "Mạng máy tính › WAN (Wide Area Network)": {
+  "ten": "WAN (Wide Area Network)",
+  "moTa": "A WAN connects LANs at different geographic locations, usually over leased telecom lines or satellite. From a security view, a WAN is less controlled than a LAN: data passes through many intermediate points and needs encryption with a VPN or a dedicated line."
+ },
+ "Mạng máy tính › MAN (Metropolitan Area Network)": {
+  "ten": "MAN (Metropolitan Area Network)",
+  "moTa": "A MAN covers a city or region, larger than a LAN but smaller than a WAN. Universities, hospitals, and multi-branch businesses often use one. A MAN usually uses ring technologies (FDDI, Metro Ethernet) and is also a target for wide-area network attacks."
+ },
+ "Mạng máy tính › Tấn công mạng nội bộ (LAN Attacks)": {
+  "ten": "LAN Attacks",
+  "moTa": "Attacks inside a LAN take advantage of unauthenticated protocols such as ARP, STP, and DHCP. An attacker in the same broadcast domain can carry out man-in-the-middle attacks, VLAN hopping, or take over a switch. Knowing how these attacks work helps you put effective defenses in place."
+ },
+ "Mạng máy tính › Bảo mật DNS": {
+  "ten": "DNS Security",
+  "moTa": "Plain DNS (UDP/53) is unencrypted and easy to monitor, spoof, or redirect. DNS security solutions include DNSSEC (authenticating records with digital signatures), DoH (DNS over HTTPS), and DoT (DNS over TLS), which block man-in-the-middle attacks and protect the privacy of DNS queries."
+ },
+ "Mạng máy tính › Subnetting thực hành": {
+  "ten": "Subnetting in Practice",
+  "moTa": "Subnetting is the calculation skill of splitting a large network into several subnets. You need to be fluent at working out the network address, broadcast address, usable host range, and number of borrowed bits, and at sizing the host count of each subnet to real needs."
+ },
+ "Mạng máy tính › NTP (Network Time Protocol)": {
+  "ten": "NTP (Network Time Protocol)",
+  "moTa": "NTP synchronizes clocks across servers and network devices. Accurate time is critical for log analysis, SIEM correlation, and the operation of many security protocols such as Kerberos."
+ },
+ "Mạng máy tính › IPAM (IP Address Management)": {
+  "ten": "IPAM (IP Address Management)",
+  "moTa": "IPAM is a system for managing, tracking, and monitoring IP address allocation. In network security, IPAM helps you detect duplicate or conflicting IPs and unknown devices that were never assigned an address, which can be a sign of lateral movement."
+ },
+ "Mạng máy tính › Topology mạng: Star, Ring, Mesh, Bus": {
+  "ten": "Network Topologies: Star, Ring, Mesh, Bus",
+  "moTa": "Star, ring, mesh, and bus are the 4 basic connection models. Each topology has its own weakness: a bus fails when the main trunk breaks, and a mesh is safer but costs more. Attackers exploit the topology structure to attack or sniff."
+ },
+ "Mạng máy tính › SSH (Secure Shell)": {
+  "ten": "SSH (Secure Shell)",
+  "moTa": "SSH encrypts remote sessions and replaces telnet and rlogin. It is the essential tool for administering servers. From a security view, SSH misconfiguration (empty passwords, the default port, weak keys) is the most common attack vector against Linux servers."
+ },
+ "Mạng máy tính › RDP (Remote Desktop Protocol)": {
+  "ten": "RDP (Remote Desktop Protocol)",
+  "moTa": "RDP lets you control a Windows machine remotely through a graphical interface. It is a top attack vector, so the Blue Team needs to know how to monitor RDP event logs and detect brute-force attacks and lateral movement over RDP."
+ },
+ "Mạng máy tính › FTP (File Transfer Protocol)": {
+  "ten": "FTP (File Transfer Protocol)",
+  "moTa": "FTP sends data in plain text over ports 20/21, including usernames and passwords. In modern environments FTP is almost always banned because of the risk of sniffing. Attackers often look for misconfigured FTP to exfiltrate data."
+ },
+ "Mạng máy tính › SFTP / SCP": {
+  "ten": "SFTP / SCP",
+  "moTa": "SFTP runs over SSH (port 22) and encrypts the whole file transfer session. It is the required replacement for FTP. Attackers use SFTP to exfiltrate data after getting a shell, and defenders need to monitor SFTP activity on servers."
+ },
+ "Mạng máy tính › HTTP / HTTPS": {
+  "ten": "HTTP / HTTPS",
+  "moTa": "HTTP sends plain text, and HTTPS encrypts with TLS. Most web attacks (SQLi, XSS, CSRF in the OWASP Top 10) go through HTTP/HTTPS. Analyzing HTTP requests and responses is a core skill for web pentesters and the Blue Team."
+ },
+ "Mạng máy tính › Công cụ chẩn đoán mạng: nslookup, ipconfig, netstat": {
+  "ten": "Network Diagnostic Tools: nslookup, ipconfig, netstat",
+  "moTa": "nslookup queries DNS, ipconfig/ifconfig shows the IP configuration, and netstat lists connections and open ports. These three commands are the first step when you investigate an incident or look for an unusual host on the network."
+ },
+ "Mạng máy tính › Packet Sniffers: Wireshark, tcpdump": {
+  "ten": "Packet Sniffers: Wireshark, tcpdump",
+  "moTa": "A packet sniffer captures and analyzes network traffic. tcpdump runs on the Linux CLI, and Wireshark has a GUI. The Blue Team uses them to detect malware communication, and the Red Team uses them to capture credentials on unencrypted networks."
+ },
+ "Mạng máy tính › Phân tích giao thức mạng (Protocol Analyzers)": {
+  "ten": "Protocol Analyzers",
+  "moTa": "Use Wireshark and tcpdump to capture, filter, and analyze network traffic. This is a core skill for detecting abnormal behavior, reconstructing sessions, and recognizing attacks in security operations."
+ },
+ "Mạng máy tính › Công cụ chẩn đoán mạng cơ bản (ping, tracert, route)": {
+  "ten": "Basic Network Diagnostic Tools (ping, tracert, route)",
+  "moTa": "Use ping to test connectivity, tracert/traceroute to see the path packets take, and route to see the routing table. This is the quick first toolkit when you investigate a network problem or work out where a system sits in the topology."
+ },
+ "Mạng máy tính › dig và phân giải DNS": {
+  "ten": "dig and DNS Resolution",
+  "moTa": "Use dig (and nslookup) to query DNS by hand: A, AAAA, MX, TXT, CNAME. DNS is key in OSINT and also a common attack vector (DNS tunneling, DNS spoofing), so you must understand how it works."
+ },
+ "Mạng máy tính › ARP — Address Resolution Protocol": {
+  "ten": "ARP: Address Resolution Protocol",
+  "moTa": "Understand how ARP maps IP addresses to MAC addresses on a LAN. ARP spoofing (man-in-the-middle) is a classic attack that still works, and you need to recognize it with arp -a and arpwatch."
+ },
+ "Mạng máy tính › Quét cổng với nmap": {
+  "ten": "Port Scanning with nmap",
+  "moTa": "Master nmap from basic scans (nmap -sT) to advanced ones (stealth scans, service version detection, OS detection). Nmap is the standard port scanning tool, used for both reconnaissance and system vulnerability checks."
+ },
+ "Mạng máy tính › Port Scanner chuyên dụng": {
+  "ten": "Specialized Port Scanners",
+  "moTa": "Beyond nmap, learn the high-speed port scanners Masscan and RustScan, which scan large ranges faster. Each tool has its own trade-offs in speed, accuracy, and stealth."
+ },
+ "Mạng máy tính › Phân biệt Perimeter, DMZ và Segmentation": {
+  "ten": "Perimeter, DMZ, and Segmentation",
+  "moTa": "The perimeter is the outer layer, a DMZ is a demilitarized zone that separates public-facing servers, and segmentation splits the internal network into segments. Understanding these three concepts correctly helps you design a network with defense in depth instead of relying only on the perimeter firewall."
+ },
+ "Mạng máy tính › Handshake trong kết nối mạng": {
+  "ten": "Handshakes in Network Connections",
+  "moTa": "The TCP three-way handshake (SYN, SYN-ACK, ACK) sets up a reliable connection between client and server. The TLS handshake adds a certificate and key exchange to encrypt data. Attackers exploit handshakes through SYN floods (DoS), SSL stripping, or forged handshakes, so understanding them is the basis for analysis and defense."
+ },
+ "Mạng máy tính › nmap — Quét cổng và discovery": {
+  "ten": "nmap: Port Scanning and Discovery",
+  "moTa": "nmap (Network Mapper) is the standard port scanning tool. It detects running services and operating system versions and maps the network topology. Defenders (checking for vulnerabilities) and attackers both use it. Techniques: SYN scan (-sS), UDP scan (-sU), version detection (-sV), and NSE scripts to check for specific vulnerabilities."
+ },
+ "Mạng máy tính › tracert / traceroute — Theo dõi đường đi gói tin": {
+  "ten": "tracert / traceroute: Trace the Path of Packets",
+  "moTa": "traceroute shows each hop a packet passes through from source to destination. It helps you find bottlenecks, find route leaks, or detect man-in-the-middle attacks. In security, it shows whether traffic takes an unusual path, and in the recon phase it helps you understand the target's network topology."
+ },
+ "Mạng máy tính › nslookup — Truy vấn DNS": {
+  "ten": "nslookup: Query DNS",
+  "moTa": "nslookup queries a DNS server to resolve domain names to IPs and to check MX, TXT, NS, and CNAME records. In security, attackers use DNS recon to find subdomains and infrastructure, and defenders use it to detect DGA (Domain Generation Algorithm), DNS tunneling, or DNS misconfigurations."
+ },
+ "Mạng máy tính › hping3 – Tấn công kiểm tra giao thức": {
+  "ten": "hping3: Protocol Testing",
+  "moTa": "hping3 is a command-line tool that builds custom TCP/IP packets to test firewalls, run custom traceroutes, and fingerprint operating systems. It supports TCP flags such as SYN, FIN, and ACK and can run advanced port scans that nmap cannot."
+ },
+ "Mạng máy tính › dig – Tra cứu DNS chuyên sâu": {
+  "ten": "dig: In-Depth DNS Lookups",
+  "moTa": "dig (Domain Information Groper) is a command-line DNS lookup tool. It supports queries for A, AAAA, MX, TXT, and NS records and AXFR zone transfers. In penetration testing, you use dig to collect information about the target's network infrastructure and to find DNS misconfigurations."
+ },
+ "Mạng máy tính › NetFlow / Flow Data": {
+  "ten": "NetFlow / Flow Data",
+  "moTa": "Learn NetFlow, sFlow, and IPFIX: protocols that collect flow information from network devices and record traffic metadata (source/destination IP, port, bytes). You use them to detect C2 traffic, data exfiltration, and network anomalies."
+ },
+ "Mạng máy tính › Packet Captures (PCAP)": {
+  "ten": "Packet Captures (PCAP)",
+  "moTa": "Capture and analyze packet captures (PCAP) with Wireshark or tcpdump: read payloads, TCP handshakes, HTTP requests, and DNS queries. A PCAP is the final evidence when you investigate a network incident."
+ },
+ "Mạng máy tính › FTP vs SFTP": {
+  "ten": "FTP vs SFTP",
+  "moTa": "Compare FTP (port 21, plaintext) with SFTP (SSH File Transfer Protocol, fully encrypted). Know when to use SCP or FTPS instead. Sending files unencrypted is a basic security violation."
+ },
+ "Mạng máy tính › SSL vs TLS": {
+  "ten": "SSL vs TLS",
+  "moTa": "Know that SSL 2.0/3.0 are obsolete and deprecated, and that TLS 1.2/1.3 are the current standard. Tell apart the handshake, cipher suites, and forward secrecy in TLS. TLS misconfiguration is a common vulnerability on web servers."
+ },
+ "Mạng máy tính › IPSEC": {
+  "ten": "IPSEC",
+  "moTa": "A suite of protocols that encrypts and authenticates packets at the network layer and creates a secure tunnel between two endpoints. It is the foundation of secure VPNs because it ensures confidentiality, integrity, and authentication of the data's origin."
+ },
+ "Mạng máy tính › DNSSEC": {
+  "ten": "DNSSEC",
+  "moTa": "A security extension for the DNS system that lets DNS records be digitally signed so their validity can be verified. It prevents DNS spoofing and cache poisoning attacks and makes sure users connect to the right destination server."
+ },
+ "Mạng máy tính › LDAPS": {
+  "ten": "LDAPS",
+  "moTa": "The secure version of LDAP. It uses TLS/SSL to encrypt all queries and responses between the client and the directory server. It protects credentials and authorization data when a business deploys Active Directory."
+ },
+ "Mạng máy tính › SRTP": {
+  "ten": "SRTP",
+  "moTa": "A security protocol for real-time voice and video over RTP. It provides encryption, authentication, and integrity protection for media data. It is a required component of secure VoIP and WebRTC systems."
+ },
+ "Mạng máy tính › S/MIME": {
+  "ten": "S/MIME",
+  "moTa": "A protocol that secures email with digital signatures and content encryption based on PKI certificates. It ensures confidentiality (only the recipient can read the message) and verifies the sender's identity in business communication."
+ },
+ "Mạng máy tính › EAP vs PEAP": {
+  "ten": "EAP vs PEAP",
+  "moTa": "EAP (Extensible Authentication Protocol) is an extensible authentication framework. PEAP (Protected EAP) wraps the EAP session in a TLS tunnel to protect credentials. Understand the security mechanism and weaknesses of each method so you can deploy WiFi/802.1X safely."
+ },
+ "Mạng máy tính › WPS": {
+  "ten": "WPS",
+  "moTa": "A quick WiFi setup mechanism using a PIN or a push button. It has a serious brute-force vulnerability (the WPS PIN attack). Knowing how to exploit it and how to disable WPS is a necessary hands-on skill in wireless security testing."
+ },
+ "Mạng máy tính › WPA vs WPA2 vs WPA3 vs WEP": {
+  "ten": "WPA vs WPA2 vs WPA3 vs WEP",
+  "moTa": "Compare the WiFi security standards: WEP (obsolete, easy to crack), WPA (an improvement with TKIP), WPA2 (the AES/CCMP standard), and WPA3 (SAE resists offline dictionary attacks, OWE for guests). Deploying the right standard and configuring enterprise mode is key."
+ },
+ "Mạng máy tính › Nền tảng Mạng máy tính (Basics of Computer Networking)": {
+  "ten": "Basics of Computer Networking",
+  "moTa": "How devices connect and send data over a network: the reference models (OSI, TCP/IP), network devices (router, switch, access point), IP addresses, DNS, and DHCP. This is the foundation for every later network security topic."
+ },
+ "Mạng máy tính › Giao thức phổ biến và cách dùng": {
+  "ten": "Common Protocols and How to Use Them",
+  "moTa": "The functions and workings of the essential network protocols: TCP (reliable, connection-oriented), UDP (fast, connectionless), HTTP/HTTPS (web), DNS (name resolution), DHCP (IP assignment), SSH (secure remote access), and FTP/SFTP (file transfer). You use this when you configure services, write firewall rules, or analyze unusual traffic."
+ },
+ "Mạng máy tính › Cổng phổ biến và cách dùng": {
+  "ten": "Common Ports and How to Use Them",
+  "moTa": "Memorize the common TCP/UDP ports: 22 (SSH), 23 (Telnet), 25 (SMTP), 53 (DNS), 80 (HTTP), 443 (HTTPS), 3306 (MySQL), 5432 (PostgreSQL), 3389 (RDP). You use them when you configure firewalls, write ACLs, scan ports, or look for unexpected services."
+ },
+ "Mạng máy tính › NAS và SAN cơ bản": {
+  "ten": "NAS and SAN Basics",
+  "moTa": "Tell NAS (Network Attached Storage: file storage over Ethernet using NFS/SMB) apart from SAN (Storage Area Network: block storage over Fibre Channel or iSCSI). You use this when you design enterprise storage infrastructure or assess data-related risks."
+ },
+ "Mạng máy tính › Subnetting cơ bản": {
+  "ten": "Subnetting Basics",
+  "moTa": "Split a large network into smaller subnets using subnet masks and CIDR (for example /24, /26) to allocate IPs efficiently, improve security, and shrink broadcast domains. You use this when you design enterprise networks, configure VLANs, or analyze logs."
+ },
+ "Mạng máy tính › Địa chỉ IP công cộng và riêng tư": {
+  "ten": "Public and Private IP Addresses",
+  "moTa": "Tell public IPs (routed on the Internet, managed by IANA) from private IPs (used inside a LAN and not routed outside, per RFC 1918: 10.x, 172.16-31.x, 192.168.x). Understand that NAT maps private addresses to public ones. You use this when you configure firewalls, design networks, or investigate attacks."
+ },
+ "Mạng máy tính › Handshake — Quy trình bắt tay trong kết nối mạng": {
+  "ten": "Handshakes: How Network Connections Are Set Up",
+  "moTa": "A handshake is an exchange of messages that sets up a secure connection, for example the TCP 3-way handshake, the TLS handshake, and the WPA handshake. Each has its own purpose: authenticating and syncing parameters before data is sent."
+ },
+ "Mạng máy tính › Kiến thức Mạng máy tính (Networking Knowledge)": {
+  "ten": "Networking Knowledge",
+  "moTa": "Master the 7-layer OSI model, TCP/IP, subnetting, DNS, DHCP, routing, switching, firewalls, and VPNs. Networking knowledge is the backbone of network security, since most attacks and defenses happen at the network layers."
+ },
+ "Mạng máy tính › Quy trình Handshake trong kết nối mạng (Handshakes)": {
+  "ten": "Handshakes in Network Connections",
+  "moTa": "The TCP three-way handshake (SYN, SYN-ACK, ACK) and the TLS handshake set up a secure connection. You use them when you analyze packet captures, troubleshoot connections, and detect MITM attacks."
+ },
+ "Mạng máy tính › Thực hành chặng: Mạng máy tính": {
+  "ten": "Stage Practice: Computer Networks",
+  "moTa": "You can do the main work of the \"Computer Networks\" stage on your own."
+ },
+ "Mạng máy tính › Kiểm tra chặng: Mạng máy tính": {
+  "ten": "Stage Check: Computer Networks",
+  "moTa": "You know which parts of \"Computer Networks\" you have mastered and which to revisit."
+ },
+ "Nền tảng An ninh › CIA Triad": {
+  "ten": "CIA Triad",
+  "moTa": "Confidentiality, Integrity, Availability: the 3 pillars every security decision revolves around."
+ },
+ "Nền tảng An ninh › Authentication vs Authorization": {
+  "ten": "Authentication vs Authorization",
+  "moTa": "Authentication (who you are) is different from authorization (what you are allowed to do): MFA/2FA and SSO."
+ },
+ "Nền tảng An ninh › Mật mã học (Hashing/Encryption)": {
+  "ten": "Cryptography (Hashing and Encryption)",
+  "moTa": "Hashing (with salting), symmetric and asymmetric encryption, digital signatures, and the TLS handshake."
+ },
+ "Nền tảng An ninh › Zero Trust & Defense in Depth": {
+  "ten": "Zero Trust & Defense in Depth",
+  "moTa": "Do not trust anyone on the network by default, and stack several layers of defense on top of each other."
+ },
+ "Nền tảng An ninh › SSL và TLS cơ bản": {
+  "ten": "SSL and TLS Basics",
+  "moTa": "TLS 1.2/1.3 replaced the obsolete SSL and encrypts client-server data with asymmetric and symmetric cryptography. Understanding the handshake, certificate chain, and cipher suites helps you find TLS misconfigurations and downgrade attacks."
+ },
+ "Nền tảng An ninh › DMZ (Demilitarized Zone)": {
+  "ten": "DMZ (Demilitarized Zone)",
+  "moTa": "A DMZ is an isolated network zone that holds external-facing services (web, mail, DNS), so that if they are compromised an attacker cannot reach the internal LAN directly. Deploying a DMZ correctly is a practical application of the defense in depth principle."
+ },
+ "Nền tảng An ninh › Default Gateway": {
+  "ten": "Default Gateway",
+  "moTa": "The default gateway is the IP address of the router that devices on a network use to send packets outside the LAN. A misconfigured default gateway cuts the network off, and an attacker who takes over a fake gateway can intercept and redirect all traffic, a common man-in-the-middle attack."
+ },
+ "Nền tảng An ninh › SSL / TLS": {
+  "ten": "SSL / TLS",
+  "moTa": "SSL (obsolete) and TLS are end-to-end encryption protocols for HTTPS, email, and VPNs. From a security view, TLS 1.2 or later is the minimum. TLS 1.0/1.1 and SSL have been exploited through POODLE, Heartbleed, and BEAST. Understanding the TLS handshake and certificate chain helps you detect MITM attacks."
+ },
+ "Nền tảng An ninh › Kerberos — Xác thực ticket-based": {
+  "ten": "Kerberos: Ticket-Based Authentication",
+  "moTa": "How Kerberos authentication works: the KDC, the Ticket Granting Ticket (TGT), service tickets, and clock skew. Kerberos is the default authentication protocol in Windows Active Directory and the target of many attacks such as Kerberoasting and Golden Ticket."
+ },
+ "Nền tảng An ninh › LDAP — Lightweight Directory Access Protocol": {
+  "ten": "LDAP: Lightweight Directory Access Protocol",
+  "moTa": "Learn how LDAP stores and queries information about users, groups, and computers in an organization's directory. LDAP injection is a common web vulnerability. You need to understand the DN, OU, and CN structure to defend and to test."
+ },
+ "Nền tảng An ninh › SSO — Single Sign-On": {
+  "ten": "SSO: Single Sign-On",
+  "moTa": "The principle of Single Sign-On and the common protocols that implement it: SAML 2.0, OAuth 2.0, and OpenID Connect. SSO reduces password sprawl but creates a single point of failure for security, so you need to know how to attack and defend it."
+ },
+ "Nền tảng An ninh › RADIUS — Remote Authentication Dial-In User Service": {
+  "ten": "RADIUS: Remote Authentication Dial-In User Service",
+  "moTa": "Learn how RADIUS acts as an authentication proxy between network devices (NAS) and a backend directory. RADIUS is widely used for enterprise Wi-Fi (WPA2-Enterprise), VPNs, and 802.1X. Attacks on FreeRADIUS and misconfigurations are common vectors."
+ },
+ "Nền tảng An ninh › Chứng chỉ số & PKI (Certificates / PKI)": {
+  "ten": "Digital Certificates and PKI",
+  "moTa": "Understand the X.509 certificate trust chain, the role of a Certificate Authority (CA), and how certificates are enrolled and revoked (CRL/OCSP). Know how to use openssl to inspect and decode certificates, an essential skill when you investigate an HTTPS handshake or a man-in-the-middle attack."
+ },
+ "Nền tảng An ninh › Xác thực cục bộ (Local Authentication)": {
+  "ten": "Local Authentication",
+  "moTa": "How an operating system stores and verifies local login credentials: the Windows SAM database, and Linux /etc/passwd and /etc/shadow. This is where attackers collect hashes for pass-the-hash attacks or cracking."
+ },
+ "Nền tảng An ninh › Nguyên tắc cốt lõi của Zero Trust": {
+  "ten": "Core Principles of Zero Trust",
+  "moTa": "Zero Trust rests on three principles: explicitly verify every access (never trust, always verify), least privilege, and micro-segmentation. This model replaces the \"trust the inside of the perimeter\" mindset with continuous control of every access point."
+ },
+ "Nền tảng An ninh › Vai trò của Compliance và Auditor": {
+  "ten": "The Role of Compliance and Auditors",
+  "moTa": "Compliance means meeting standards such as ISO 27001, SOC 2, and PCI-DSS. An auditor independently assesses whether an organization really complies. Technical security and legal compliance must go together to avoid legal risk and protect customer data."
+ },
+ "Nền tảng An ninh › Khái niệm về Risk trong An ninh thông tin": {
+  "ten": "The Concept of Risk in Information Security",
+  "moTa": "Risk = Threat x Vulnerability x Impact. Every asset carries a risk you need to assess so you can prioritize security resources. No system is completely safe. The goal is to reduce risk to an acceptable level by mitigating, transferring, accepting, or avoiding it."
+ },
+ "Nền tảng An ninh › Backup và Khả năng phục hồi (Resiliency)": {
+  "ten": "Backup and Resiliency",
+  "moTa": "Backup means copying data under the 3-2-1 rule (3 copies, 2 media types, 1 offsite). Resiliency is the ability of a system to keep running and recover quickly after an incident, and it includes the disaster recovery plan (DRP) and business continuity plan (BCP). Ransomware and natural disasters can destroy data if you have no proper backup strategy."
+ },
+ "Nền tảng An ninh › Xác thực đa yếu tố (MFA & 2FA)": {
+  "ten": "Multi-Factor Authentication (MFA and 2FA)",
+  "moTa": "2FA requires two factors, usually a password plus an OTP code. MFA uses two or more of: something you know (a password), something you have (a token or hardware key), something you are (biometrics). MFA stops most account takeovers when only the password has leaked."
+ },
+ "Nền tảng An ninh › Tăng cường hệ điều hành (OS Hardening)": {
+  "ten": "OS Hardening",
+  "moTa": "OS hardening means configuring security policies, turning off unneeded services, managing patches, encrypting disks (BitLocker/LUKS), and applying CIS Benchmarks. Every service running on a server is a potential entry point for an attacker, and reducing the number of entry points is the basic principle of hardening."
+ },
+ "Nền tảng An ninh › Isolation và Sandbox": {
+  "ten": "Isolation and Sandboxing",
+  "moTa": "Isolation separates systems and networks so an attacker's lateral movement is limited. A sandbox runs untrusted code in an isolated environment so you can analyze its behavior without affecting real systems. Techniques include containerization (Docker), air-gapping, and VLAN segmentation. When one component is compromised, isolation stops the spread."
+ },
+ "Nền tảng An ninh › Wireshark – Phân tích gói mạng": {
+  "ten": "Wireshark: Packet Analysis",
+  "moTa": "Wireshark is a network protocol analyzer that captures and decodes hundreds of protocols such as HTTP, DNS, TLS, and SMB. In security, you use Wireshark to detect suspicious traffic, troubleshoot problems, and analyze man-in-the-middle attacks."
+ },
+ "Nền tảng An ninh › Pháp y số với WinHex": {
+  "ten": "Digital Forensics with WinHex",
+  "moTa": "WinHex is a low-level hex editor that supports disk analysis, recovering deleted data, comparing binary files, and reading raw disks. In digital forensics, you use WinHex to check file system structure and find hidden artifacts in sectors."
+ },
+ "Nền tảng An ninh › FTK Imager – Tạo ảnh pháp y": {
+  "ten": "FTK Imager: Creating Forensic Images",
+  "moTa": "FTK Imager is a free AccessData tool that creates bit-by-bit forensic images of a drive or RAM, extracts data from memory, and verifies integrity with hash values. It is the first step in every digital forensics process, before offline analysis."
+ },
+ "Nền tảng An ninh › Autopsy – Phân tích pháp y kỹ thuật số": {
+  "ten": "Autopsy: Digital Forensics Analysis",
+  "moTa": "Autopsy is the open-source graphical interface of The Sleuth Kit. It analyzes disk images, recovers deleted files, tracks activity timelines, and extracts metadata. It automates many complex forensic tasks you would otherwise do by hand on the command line."
+ },
+ "Nền tảng An ninh › Phân tích bộ nhớ với memdump": {
+  "ten": "Memory Analysis with memdump",
+  "moTa": "memdump dumps the contents of RAM for offline analysis. From a memory dump, an analyst can find clear-text passwords, encryption keys, and information about running processes, none of which exist on disk."
+ },
+ "Nền tảng An ninh › Salting – Chống rainbow table attack": {
+  "ten": "Salting: Defeating Rainbow Table Attacks",
+  "moTa": "Salting adds a unique random string to each password before hashing. It stops rainbow table attacks and makes sure two users with the same password get different hashes. It is required when you design a secure authentication system."
+ },
+ "Nền tảng An ninh › Hashing – Hàm băm mật mã học": {
+  "ten": "Hashing: Cryptographic Hash Functions",
+  "moTa": "Hashing uses a one-way algorithm to produce a fixed-length string from any data. It is used to verify data integrity, store passwords, and detect file changes. You need to understand collision resistance and why MD5 and SHA-1 are no longer safe for cryptography."
+ },
+ "Nền tảng An ninh › Key Exchange – Trao đổi khóa bảo mật": {
+  "ten": "Key Exchange",
+  "moTa": "Key exchange lets two parties set up a shared secret key over a public channel in a way an eavesdropper cannot recover. Diffie-Hellman is the foundational protocol, used in TLS, the Signal Protocol, and many VPN protocols to start an encrypted session."
+ },
+ "Nền tảng An ninh › PKI – Hạ tầng khóa công khai": {
+  "ten": "PKI: Public Key Infrastructure",
+  "moTa": "PKI manages public keys through digital certificates issued by a Certificate Authority (CA). It verifies identity in web communication (HTTPS), encrypted email (S/MIME), and code signing. Understanding the trust chain and the SSL/TLS handshake is required knowledge in network security."
+ },
+ "Nền tảng An ninh › Private vs Public Keys": {
+  "ten": "Private vs Public Keys",
+  "moTa": "Public and private keys work together: you use the private key to sign and decrypt, and the public key to verify signatures and encrypt. Understanding the role of each key helps you avoid mix-ups when you deploy PGP, SSH, HTTPS, and other asymmetric encryption systems."
+ },
+ "Nền tảng An ninh › NIST Framework": {
+  "ten": "NIST Framework",
+  "moTa": "Learn the NIST Cybersecurity Framework and its 5 functions: Identify, Protect, Detect, Respond, Recover. It is the most widely used reference framework for information security risk management in businesses and government agencies."
+ },
+ "Nền tảng An ninh › RMF (Risk Management Framework)": {
+  "ten": "RMF (Risk Management Framework)",
+  "moTa": "RMF has 7 steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor. RMF is the mandatory standard for US government information systems and many other organizations."
+ },
+ "Nền tảng An ninh › CIS Controls": {
+  "ten": "CIS Controls",
+  "moTa": "Learn the CIS Critical Security Controls: 18 prioritized controls that help an organization reach a baseline level of security. It is practical guidance and more actionable than many other frameworks."
+ },
+ "Nền tảng An ninh › NIST CSF (Cybersecurity Framework)": {
+  "ten": "NIST CSF (Cybersecurity Framework)",
+  "moTa": "A detailed look at NIST CSF, including the new \"Govern\" function added to the 5 core functions. Use CSF to assess your security and build an improvement roadmap that fits your organization's context."
+ },
+ "Nền tảng An ninh › ACLs (Access Control Lists)": {
+  "ten": "ACLs (Access Control Lists)",
+  "moTa": "Understand ACLs on routers, firewalls, and file systems. They define who may access which resources, over which protocols and ports. ACLs are the basis of access control at every layer of the infrastructure."
+ },
+ "Nền tảng An ninh › Antivirus": {
+  "ten": "Antivirus",
+  "moTa": "Software that detects and removes malware using signature databases and heuristics. It is still the first line of defense at the endpoint, and you need to combine it with modern technologies to handle more sophisticated threats."
+ },
+ "Nền tảng An ninh › Antimalware": {
+  "ten": "Antimalware",
+  "moTa": "A broader idea than antivirus, covering detection of rootkits, trojans, ransomware, and many other kinds of malware. It usually integrates heuristics, behavior-based detection, and real-time protection."
+ },
+ "Nền tảng An ninh › ACL": {
+  "ten": "ACL",
+  "moTa": "An access control list sets access to resources based on identity, IP address, protocol, or port. It is the most basic access control mechanism at both the network layer (network ACLs) and the operating system layer (file system ACLs)."
+ },
+ "Nền tảng An ninh › Firewall & Next-Generation Firewall": {
+  "ten": "Firewall & Next-Generation Firewall",
+  "moTa": "A firewall monitors and filters network traffic by rules. A next-generation firewall adds DPI, IPS, application awareness, and threat intelligence. It is the first line of border defense for a network and controls data flowing in and out according to security policy."
+ },
+ "Nền tảng An ninh › HIPS": {
+  "ten": "HIPS",
+  "moTa": "A host-based intrusion prevention system. It monitors operating system and application activity to detect abnormal behavior. It blocks dangerous actions such as registry changes and access to sensitive files at the endpoint level."
+ },
+ "Nền tảng An ninh › NIDS": {
+  "ten": "NIDS",
+  "moTa": "A network intrusion detection system. It analyzes traffic across a whole network segment to spot signs of attack. It works in monitor mode (promiscuous mode) and analyzes packet captures to detect anomalies and signature-based attacks."
+ },
+ "Nền tảng An ninh › NIPS": {
+  "ten": "NIPS",
+  "moTa": "A network intrusion prevention system. It does not only detect but also actively blocks malicious traffic in real time. It sits inline on the traffic path and intervenes automatically when it finds suspicious traffic based on signatures or anomaly scoring."
+ },
+ "Nền tảng An ninh › Host Based Firewall": {
+  "ten": "Host Based Firewall",
+  "moTa": "A firewall that runs on a workstation or server and controls traffic at the operating system's network stack. It protects endpoints even outside the corporate network perimeter, such as mobile devices."
+ },
+ "Nền tảng An ninh › Hạ tầng dưới dạng mã (Infrastructure as Code)": {
+  "ten": "Infrastructure as Code",
+  "moTa": "IaC lets you define and deploy infrastructure with code instead of manual work. It keeps environments consistent, puts them under version control, and automatically applies security policy in cloud environments."
+ },
+ "Nền tảng An ninh › Kiến trúc Serverless": {
+  "ten": "Serverless Architecture",
+  "moTa": "Serverless (Function as a Service) removes the need to manage physical servers but introduces new threats: function injection, broken authentication, and poor secret management. You need to understand the security responsibility model of this architecture."
+ },
+ "Nền tảng An ninh › Khái niệm Phòng thủ theo Chiều sâu (Defense in Depth)": {
+  "ten": "The Concept of Defense in Depth",
+  "moTa": "The principle of layered security: an attacker has to get past several barriers (physical, network, host, application, data) instead of a single defense. You use it when you design a security architecture or assess a system's layers of defense."
+ },
+ "Nền tảng An ninh › Perimeter vs DMZ vs Segmentation": {
+  "ten": "Perimeter vs DMZ vs Segmentation",
+  "moTa": "The perimeter is the outer layer of defense, a DMZ separates a public zone from the internal network, and segmentation splits the internal network into segments to limit lateral movement when a breach happens."
+ },
+ "Nền tảng An ninh › Zero Trust — Nguyên tắc cốt lõi": {
+  "ten": "Zero Trust: Core Principles",
+  "moTa": "Zero Trust is a security model based on \"never trust, always verify\". It requires verifying every user and device, inside or outside the network, and applies the principle of least privilege."
+ },
+ "Nền tảng An ninh › Compliance và Auditor — Vai trò trong An ninh thông tin": {
+  "ten": "Compliance and Auditors: Their Role in Information Security",
+  "moTa": "Compliance means following laws, regulations, and standards (GDPR, HIPAA, PCI-DSS). An auditor independently assesses that compliance, finds gaps, and recommends fixes."
+ },
+ "Nền tảng An ninh › Risk — Khái niệm cơ bản trong An ninh thông tin": {
+  "ten": "Risk: A Basic Concept in Information Security",
+  "moTa": "Risk in information security is the chance of a security incident that harms an asset. You calculate it from the threat, the vulnerability, and the level of impact."
+ },
+ "Nền tảng An ninh › Backup và Resiliency — Sao lưu và Khả năng phục hồi": {
+  "ten": "Backup and Resiliency",
+  "moTa": "Backup is copying data so you can recover it after a loss. Resiliency is the ability of a system to keep running or recover quickly through an incident, and it includes backup, redundancy, and a disaster recovery plan."
+ },
+ "Nền tảng An ninh › OS Hardening — Tăng cường hệ điều hành": {
+  "ten": "OS Hardening",
+  "moTa": "OS hardening is the process of configuring an operating system more securely: turn off unneeded services, apply least privilege, install patches, and configure the local firewall."
+ },
+ "Nền tảng An ninh › Isolation và Sandbox — Tách biệt và Vùng cách ly": {
+  "ten": "Isolation and Sandboxing",
+  "moTa": "Isolation separates systems or processes so a compromised component does not affect the rest. A sandbox runs unverified code in an isolated environment so you can observe its behavior without real harm."
+ },
+ "Nền tảng An ninh › IDS/IPS — Hệ thống phát hiện và ngăn chặn xâm nhập": {
+  "ten": "IDS/IPS: Intrusion Detection and Prevention Systems",
+  "moTa": "An IDS monitors network traffic or system activity to detect signs of attack and raise alerts. An IPS also detects and then automatically blocks malicious traffic."
+ },
+ "Nền tảng An ninh › CIA Triad — Ba trụ cột bảo mật thông tin": {
+  "ten": "CIA Triad: The Three Pillars of Information Security",
+  "moTa": "The CIA Triad is the three core properties of information security. Confidentiality ensures data is accessed only by authorized people. Integrity ensures data is not modified without permission. Availability ensures systems work when needed."
+ },
+ "Nền tảng An ninh › NAC (Network Access Control) — Kiểm soát truy cập mạng": {
+  "ten": "NAC: Network Access Control",
+  "moTa": "NAC controls devices that want to join the network. It authenticates users and devices, checks compliance with security policy, and moves devices that fail the requirements into a quarantine zone."
+ },
+ "Nền tảng An ninh › Kỹ năng và Kiến thức An ninh (Security Skills and Knowledge)": {
+  "ten": "Security Skills and Knowledge",
+  "moTa": "A summary of core security capabilities: defense in depth, understanding the threat landscape, the CIA Triad, risk management, legal compliance, monitoring tools (SIEM), and incident response."
+ },
+ "Nền tảng An ninh › Khái niệm Isolation": {
+  "ten": "The Concept of Isolation",
+  "moTa": "Isolate systems with network segmentation, VLANs, air gaps, sandboxes, and container isolation. The goals are to stop malware from spreading, allow safe malware analysis, and protect the production environment from untested code. It is a core principle of zero trust architecture."
+ },
+ "Nền tảng An ninh › Quy trình Handshake": {
+  "ten": "The Handshake Process",
+  "moTa": "The TCP three-way handshake (SYN, SYN-ACK, ACK) sets up a reliable connection, and the TLS handshake with a certificate exchange creates a secure channel. Knowing handshakes helps you analyze packet captures, detect replay attacks, and understand how MITM exploits work."
+ },
+ "Nền tảng An ninh › Hiểu khái niệm Risk trong An ninh thông tin (Risk Definition)": {
+  "ten": "Understanding Risk in Information Security",
+  "moTa": "Risk = Likelihood x Impact. Learn how to assess, classify, and prioritize risks so you can allocate security resources effectively."
+ },
+ "Nền tảng An ninh › Sao lưu và Khả năng phục hồi (Backups & Resiliency)": {
+  "ten": "Backups and Resiliency",
+  "moTa": "Backup strategies (full, incremental, differential), RTO/RPO, and the principles of resiliency. You use them when you build a disaster recovery plan (DRP) and a business continuity plan (BCP)."
+ },
+ "Nền tảng An ninh › Khái niệm Isolation trong bảo mật (Isolation)": {
+  "ten": "Isolation in Security",
+  "moTa": "Isolation separates systems, networks, or processes to stop a threat from spreading. It includes network segmentation, sandboxing, and containerization. You use it when you design defense in depth and reduce the attack surface."
+ },
+ "Nền tảng An ninh › Thực hành chặng: Nền tảng An ninh": {
+  "ten": "Stage Practice: Security Foundations",
+  "moTa": "You can do the main work of the \"Security Foundations\" stage on your own."
+ },
+ "Nền tảng An ninh › Kiểm tra chặng: Nền tảng An ninh": {
+  "ten": "Stage Check: Security Foundations",
+  "moTa": "You know which parts of \"Security Foundations\" you have mastered and which to revisit."
+ },
+ "Mối đe doạ & Tấn công › OWASP Top 10 (Web Attacks)": {
+  "ten": "OWASP Top 10 (Web Attacks)",
+  "moTa": "Injection, XSS, CSRF, SSRF, and misconfiguration: the most common web vulnerabilities."
+ },
+ "Mối đe doạ & Tấn công › Malware & Cách hoạt động": {
+  "ten": "Malware and How It Works",
+  "moTa": "Viruses, worms, ransomware, and trojans: how they infect and do damage."
+ },
+ "Mối đe doạ & Tấn công › Social Engineering (Phishing/Whaling)": {
+  "ten": "Social Engineering (Phishing/Whaling)",
+  "moTa": "Attacks that target people instead of systems. They are still the most common vector in practice."
+ },
+ "Mối đe doạ & Tấn công › Cyber Kill Chain": {
+  "ten": "Cyber Kill Chain",
+  "moTa": "A 7-step model of the stages an attack usually goes through, from recon to exfiltration."
+ },
+ "Mối đe doạ & Tấn công › Hiểu các công cụ tấn công phổ biến": {
+  "ten": "Common Attack Tools",
+  "moTa": "The exploitation and attack tools you meet often: Metasploit Framework, Burp Suite, SQLMap, John the Ripper, and Hydra. Know how to use them, understand how they work, and know how to spot their traces in a system."
+ },
+ "Mối đe doạ & Tấn công › Hiểu các framework khai thác (Exploit Frameworks)": {
+  "ten": "Exploit Frameworks",
+  "moTa": "How exploits are classified (local, remote), packaged (modules), and distributed (Exploit-DB, Rapid7, CISA). Understand the structure of Metasploit modules (auxiliary, exploit, payload, encoder) so you can write or adapt an exploit when you need to."
+ },
+ "Mối đe doạ & Tấn công › Hiểu khái niệm Defense in Depth": {
+  "ten": "The Concept of Defense in Depth",
+  "moTa": "The principle of layered security: several independent layers of defense, so that when one is broken, the others still protect. Tie it to concrete measures: firewalls, IDS, segmentation, least privilege, and encryption."
+ },
+ "Mối đe doạ & Tấn công › Khái niệm cơ bản về Reverse Engineering": {
+  "ten": "Reverse Engineering Basics",
+  "moTa": "Reverse engineering is analyzing compiled software to understand its logic, find vulnerabilities, or write signatures that detect malware. Start with basic x86 assembly, using Ghidra (free) and pefile to analyze PE files on Windows."
+ },
+ "Mối đe doạ & Tấn công › OWASP Top 10 — Tấn công ứng dụng web": {
+  "ten": "OWASP Top 10: Web Application Attacks",
+  "moTa": "The OWASP Top 10 lists the 10 most dangerous web security vulnerabilities: Injection (SQL, LDAP), Broken Authentication, Sensitive Data Exposure, XXE, Broken Access Control, Security Misconfiguration, XSS, Insecure Deserialization, Using Components with Known Vulnerabilities, and Insufficient Logging. Each can be exploited to take control of an application or reach sensitive data."
+ },
+ "Mối đe doạ & Tấn công › Malware — Cơ chế hoạt động và Phân loại": {
+  "ten": "Malware: How It Works and How It Is Classified",
+  "moTa": "Malware is malicious software, classified by how it spreads (a virus needs a host, a worm spreads itself) and by purpose (ransomware encrypts data for ransom, spyware spies, a trojan opens a back door). Ransomware is now the top threat. Malware analysis includes static analysis (reading the code) and dynamic analysis (running it in a sandbox to observe its behavior)."
+ },
+ "Mối đe doạ & Tấn công › Obfuscation – Làm rối mã độc": {
+  "ten": "Obfuscation",
+  "moTa": "Obfuscation transforms code to avoid static analysis. It includes meaningless variable names, packing or adding encryption layers, and polymorphic code. Malware often uses obfuscation to evade antivirus and sandboxes, and the blue team uses deobfuscation to analyze suspicious code."
+ },
+ "Mối đe doạ & Tấn công › MITRE ATT&CK Framework": {
+  "ten": "MITRE ATT&CK Framework",
+  "moTa": "ATT&CK (Adversarial Tactics, Techniques & Common Knowledge) is a framework developed by MITRE. It lists in detail the tactics and techniques adversaries use at each stage, from initial access to exfiltration. You use it to assess detection capability, map detection rules, and emulate attacks."
+ },
+ "Mối đe doạ & Tấn công › Diamond Model – Mô hình phân tích mối đe doạ": {
+  "ten": "The Diamond Model of Threat Analysis",
+  "moTa": "The Diamond Model is a threat analysis method built on four pillars: adversary, capability, victim, and infrastructure. It helps analysts separate the elements to understand how they relate and to predict the attacker's next move."
+ },
+ "Mối đe doạ & Tấn công › LOLBAS Project": {
+  "ten": "LOLBAS Project",
+  "moTa": "Learn LOLBAS (Living Off the Land Binaries, Scripts, and Libraries): a catalog of built-in Windows tools that attackers abuse to run malicious code. It helps you build effective detection rules."
+ },
+ "Mối đe doạ & Tấn công › DNS Sinkholes": {
+  "ten": "DNS Sinkholes",
+  "moTa": "Learn DNS sinkholing: redirect DNS queries for malicious domains to a fake IP (the sinkhole) so malware cannot reach its C2 server. It is a common proactive defense technique in a SOC."
+ },
+ "Mối đe doạ & Tấn công › Patching & Patch Management": {
+  "ten": "Patching & Patch Management",
+  "moTa": "Patch management has a process: assess vulnerabilities, prioritize fixes (CVSS score), test before deployment, and verify after patching. Many breaches exploit vulnerabilities that already had a patch."
+ },
+ "Mối đe doạ & Tấn công › Sandboxing": {
+  "ten": "Sandboxing",
+  "moTa": "A malware analysis technique that runs a sample in an isolated environment (a sandbox) to observe its behavior without real harm. It helps detect zero-day malware, APTs, and other threats before they reach the production environment."
+ },
+ "Mối đe doạ & Tấn công › Known Threat vs Unknown Threat": {
+  "ten": "Known Threat vs Unknown Threat",
+  "moTa": "Understand the difference between a known (recorded) threat and an unknown (never seen, zero-day) threat. This is the basis for understanding why traditional defenses are not enough against new threats."
+ },
+ "Mối đe doạ & Tấn công › Zero-day (Lỗ hổng ngày không)": {
+  "ten": "Zero-Day Vulnerabilities",
+  "moTa": "A zero-day is a security vulnerability that has never been disclosed. The attacker knows about it before the developer does, which is why it is called \"day zero\": there are 0 days to defend. It is the most dangerous and hardest to detect type of threat."
+ },
+ "Mối đe doạ & Tấn công › APT - Advanced Persistent Threat": {
+  "ten": "APT - Advanced Persistent Threat",
+  "moTa": "An APT is an attack campaign by an organized group that uses sophisticated techniques and stays in the target system for a long time. Unlike ordinary attacks, APTs go after high-value assets: state data, intellectual property, and critical infrastructure."
+ },
+ "Mối đe doạ & Tấn công › Reconnaissance (Thăm dò — giai đoạn 1 của Kill Chain)": {
+  "ten": "Reconnaissance: Stage 1 of the Kill Chain",
+  "moTa": "Reconnaissance is the first stage of the Cyber Kill Chain. The attacker gathers information about the target: organization structure, network infrastructure, employees, and vulnerabilities. This stage decides how successful the whole attack campaign will be."
+ },
+ "Mối đe doạ & Tấn công › Impersonation (Mạo danh)": {
+  "ten": "Impersonation",
+  "moTa": "Impersonation is a social engineering technique where the attacker plays a trusted person, such as a colleague, a technician, or an official, to manipulate the victim into giving up information or access. This technique falls in the Delivery stage of the Kill Chain."
+ },
+ "Mối đe doạ & Tấn công › Phishing — Tấn công lừa đảo qua email": {
+  "ten": "Phishing: Email Scams",
+  "moTa": "Phishing uses email that imitates a reputable organization or service to lure victims into clicking a link or giving up sensitive information. It is one of the most common attack vectors and often the first step of a data breach."
+ },
+ "Mối đe doạ & Tấn công › Vishing — Lừa đảo qua điện thoại": {
+  "ten": "Vishing: Phone Scams",
+  "moTa": "Vishing (voice phishing) uses phone calls that imitate a bank, a government agency, or the IT department to convince victims to reveal sensitive information or transfer money. Attackers exploit fear and trust in a voice."
+ },
+ "Mối đe doạ & Tấn công › Whaling — Tấn công mồi nhử cấp cao": {
+  "ten": "Whaling: Targeting Senior Executives",
+  "moTa": "Whaling is phishing aimed at \"whales\": the CEO, CFO, and leadership team, who can approve large financial transactions or reach sensitive data. The emails are often very polished and pose as legal notices or urgent requests."
+ },
+ "Mối đe doạ & Tấn công › Smishing — Lừa đảo qua tin nhắn SMS": {
+  "ten": "Smishing: Scams by SMS",
+  "moTa": "Smishing (SMS phishing) sends messages that imitate a bank, a delivery company, or a healthcare organization to lure victims into clicking a link or calling a scam number. SMS gets opened more often than email, which makes smishing especially effective and dangerous."
+ },
+ "Mối đe doạ & Tấn công › Spam vs Spim": {
+  "ten": "Spam vs Spim",
+  "moTa": "Spam is junk email, and spim is junk messaging on instant messaging platforms (IM: Yahoo Messenger, Skype, Slack, Discord). Both spread malware, run scams, or push illegal advertising, but the delivery channel and social context differ."
+ },
+ "Mối đe doạ & Tấn công › Shoulder Surfing": {
+  "ten": "Shoulder Surfing",
+  "moTa": "Shoulder surfing is simple but effective: watching directly, or through a camera, as the victim enters a PIN, password, or card number. It usually happens in public places such as ATMs, cafes, and airports, and is hard to detect because it needs no complex tools."
+ },
+ "Mối đe doạ & Tấn công › Dumpster Diving": {
+  "ten": "Dumpster Diving",
+  "moTa": "Dumpster diving gathers information by going through trash and discarded documents to find sensitive material: invoices, internal reports, business cards, and staff lists. Shred documents carefully before you throw them away."
+ },
+ "Mối đe doạ & Tấn công › Tailgating — Theo sau người có thẩm quyền vào khu vực hạn chế": {
+  "ten": "Tailgating: Following an Authorized Person into a Restricted Area",
+  "moTa": "Tailgating (piggybacking) is a physical technique where the attacker follows closely behind a person with a valid badge or account to get into a restricted area without authenticating. It is a common weakness in offices and data centers, where people politely hold the door for the person behind them."
+ },
+ "Mối đe doạ & Tấn công › Watering Hole Attack": {
+  "ten": "Watering Hole Attack",
+  "moTa": "A watering hole attack is a tactic where the attacker analyzes the websites a target group visits often (news sites, industry forums) and plants malicious code there to exploit visitors. The name comes from how predators hunt at a watering hole."
+ },
+ "Mối đe doạ & Tấn công › Drive-by Attack": {
+  "ten": "Drive-by Attack",
+  "moTa": "A drive-by download automatically downloads malicious code to a victim's device just by visiting a compromised website, with no click or installation needed. The attacker exploits unpatched vulnerabilities in the browser, a plugin, or the operating system."
+ },
+ "Mối đe doạ & Tấn công › Typo Squatting": {
+  "ten": "Typo Squatting",
+  "moTa": "Typosquatting means registering a misspelled domain of a well-known brand (for example g00gle.com, paypa1.com) to steal information, spread malware, or earn from ads. Users often do not notice because the page looks identical to the real one."
+ },
+ "Mối đe doạ & Tấn công › Brute Force vs Password Spray": {
+  "ten": "Brute Force vs Password Spray",
+  "moTa": "Brute force tries every character combination against one account until it finds the right one. Password spraying tries a list of common passwords across many accounts, which avoids account lockout and avoids detection. Both exploit weak passwords."
+ },
+ "Mối đe doạ & Tấn công › Tấn công từ chối dịch vụ (DoS / DDoS)": {
+  "ten": "Denial-of-Service Attacks (DoS / DDoS)",
+  "moTa": "Tell DoS (an attack from a single source) apart from DDoS (many sources working together). Understand the common types such as SYN flood, UDP flood, and HTTP flood so you can recognize and defend against them effectively."
+ },
+ "Mối đe doạ & Tấn công › Tấn công nghe lén trung gian (MITM)": {
+  "ten": "Man-in-the-Middle (MITM) Attacks",
+  "moTa": "A MITM attack intercepts, and can modify, communication between two parties. Learn ARP spoofing and SSL stripping to see how an attacker inserts themselves in the middle of an internal network."
+ },
+ "Mối đe doạ & Tấn công › Đầu độc DNS (DNS Poisoning / Spoofing)": {
+  "ten": "DNS Poisoning (DNS Spoofing)",
+  "moTa": "A technique that inserts fake DNS records into a resolver's cache to redirect victims to a fake site. Understand how DNS resolution works and how attackers exploit the chain of trust between DNS servers."
+ },
+ "Mối đe doạ & Tấn công › Tấn công không dây: Deauth & Evil Twin": {
+  "ten": "Wireless Attacks: Deauth and Evil Twin",
+  "moTa": "A deauth attack exploits 802.11 management frames to disconnect clients. An evil twin creates a fake access point that tricks users into joining a malicious network."
+ },
+ "Mối đe doạ & Tấn công › Tấn công nhảy qua VLAN (VLAN Hopping)": {
+  "ten": "VLAN Hopping",
+  "moTa": "A technique that exploits the 802.1Q trunking protocol to send traffic into another VLAN without permission, bypassing network segmentation, which is the foundation of internal network security."
+ },
+ "Mối đe doạ & Tấn công › Điểm truy cập giả (Rogue Access Point)": {
+  "ten": "Rogue Access Points",
+  "moTa": "An unauthorized access point placed in the network infrastructure, often set up by employees on their own or by attackers who want to collect data. Knowing how to detect and block it is an essential SecOps skill."
+ },
+ "Mối đe doạ & Tấn công › Các lỗ hổng phổ biến: XSS, SQL Injection, CSRF": {
+  "ten": "Common Vulnerabilities: XSS, SQL Injection, CSRF",
+  "moTa": "XSS injects malicious scripts into a web page. SQL injection sends queries straight to the database. CSRF tricks the browser into acting for the user. These are the three most common web vulnerabilities, and you need to know how each works and how both developers and users defend against them."
+ },
+ "Mối đe doạ & Tấn công › Tấn công Directory Traversal (Path Traversal)": {
+  "ten": "Directory Traversal (Path Traversal)",
+  "moTa": "A technique that uses path strings like ../../ to reach files outside the web root, often targeting server configuration, SSH keys, or databases. This vulnerability is in the OWASP Top 10 and is often underestimated."
+ },
+ "Mối đe doạ & Tấn công › Tràn bộ đệm (Buffer Overflow)": {
+  "ten": "Buffer Overflow",
+  "moTa": "Writing data past the limits of a buffer to overwrite the return address and run arbitrary code. It is a classic exploitation technique that is still very common in software written in C/C++. Mastering the principle gives you a deep understanding of software security."
+ },
+ "Mối đe doạ & Tấn công › Rò rỉ bộ nhớ (Memory Leak) & Lỗi bộ nhớ": {
+  "ten": "Memory Leaks and Memory Errors",
+  "moTa": "A memory leak happens when a program does not free memory it allocated, which exhausts resources. Use-after-free is an error that accesses memory that was already freed, and it can be exploited to run code. Understanding memory management helps you find and prevent serious security bugs."
+ },
+ "Mối đe doạ & Tấn công › Pass the Hash (PtH)": {
+  "ten": "Pass the Hash (PtH)",
+  "moTa": "A technique that authenticates with an NTLM/LM hash instead of a plain password, skipping the cracking step. The attacker moves laterally through the network without knowing the original password. Knowing PtH shows you the limits of protecting passwords alone."
+ },
+ "Mối đe doạ & Tấn công › Tấn công Replay": {
+  "ten": "Replay Attacks",
+  "moTa": "Recording and resending a valid packet to fool an authentication system. It often comes with MITM and can steal login sessions. Timestamps and nonces are the two main defenses."
+ },
+ "Mối đe doạ & Tấn công › Các mô hình dịch vụ đám mây (IaaS / PaaS / SaaS)": {
+  "ten": "Cloud Service Models (IaaS / PaaS / SaaS)",
+  "moTa": "Understanding IaaS, PaaS, and SaaS helps you set the line of security responsibility between the provider and the customer, so you know exactly what you must protect in each environment."
+ },
+ "Mối đe doạ & Tấn công › Các mô hình triển khai đám mây (Public / Private / Hybrid)": {
+  "ten": "Cloud Deployment Models (Public / Private / Hybrid)",
+  "moTa": "Public, private, and hybrid models differ in level of control, cost, and attack surface. Knowing when to use each helps you design an architecture that balances security and performance."
+ },
+ "Mối đe doạ & Tấn công › Lưu trữ đám mây (S3 / Dropbox / Box / OneDrive / Google Drive / iCloud)": {
+  "ten": "Cloud Storage (S3, Dropbox, Box, OneDrive, Google Drive, iCloud)",
+  "moTa": "A misconfigured S3 bucket, public sharing on Google Drive, or broad access on OneDrive is a leading cause of data leaks. You need to understand the permission and access control model of each platform."
+ },
+ "Mối đe doạ & Tấn công › Công cụ tấn công phổ biến": {
+  "ten": "Common Attack Tools",
+  "moTa": "The tools used in penetration testing and security analysis: nmap (port scanning), Wireshark/tcpdump (packet capture), Burp Suite (web), Metasploit (exploitation), and John the Ripper (hash cracking). Use them to see how attackers do recon and exploit, and then build your defenses."
+ },
+ "Mối đe doạ & Tấn công › Framework khai thác phổ biến": {
+  "ten": "Common Exploitation Frameworks",
+  "moTa": "The platforms that automate exploitation: Metasploit Framework (exploit, payload, and auxiliary modules), Cobalt Strike (C2 and professional red teaming), and Burp Suite (web app testing). You use them in penetration testing or to understand how adversaries use automated tools."
+ },
+ "Mối đe doạ & Tấn công › Reverse Engineering — Kỹ thuật dịch ngược cơ bản": {
+  "ten": "Reverse Engineering Basics",
+  "moTa": "Reverse engineering is analyzing compiled software (a binary) to understand its structure, logic, and behavior, for malware analysis or vulnerability research."
+ },
+ "Mối đe doạ & Tấn công › Threat Intelligence và OSINT — Tình báo mối đe doạ": {
+  "ten": "Threat Intelligence and OSINT",
+  "moTa": "Threat intelligence is analyzed information about threats that helps an organization defend proactively. OSINT is gathering information from public sources (social media, WHOIS, DNS records) for recon before an attack or for defense."
+ },
+ "Mối đe doạ & Tấn công › Malware — Phân loại và Cơ chế hoạt động": {
+  "ten": "Malware: Types and How It Works",
+  "moTa": "Malware (malicious software) comes in many kinds. A virus needs a host file, a worm copies itself across the network, a trojan poses as legitimate software, ransomware encrypts data and demands a ransom, and spyware monitors the victim. Each has its own infection vector and behavior."
+ },
+ "Mối đe doạ & Tấn công › Tấn công Deauth (Deauthentication Attack)": {
+  "ten": "Deauthentication Attacks",
+  "moTa": "Exploit the deauthentication frame in the WiFi 802.11 protocol to disconnect a device from a wireless network without authenticating. You use it when you want to DoS a WiFi network or force a victim to connect to a fake access point."
+ },
+ "Mối đe doạ & Tấn công › Whishing — Tấn công lừa đảo qua WhatsApp": {
+  "ten": "Whishing: Scams Through WhatsApp",
+  "moTa": "Scams through WhatsApp, Telegram, Signal, or other messaging/VoIP apps. The attacker imitates a message from someone trusted (a boss, a colleague, a bank) to take over an account or get money transferred."
+ },
+ "Mối đe doạ & Tấn công › Các công cụ tấn công phổ biến": {
+  "ten": "Common Attack Tools",
+  "moTa": "Try Nmap (port scanning), Metasploit (exploitation), Burp Suite (web pentesting), John the Ripper (hash cracking), Wireshark (packet analysis), and Hashcat (brute force). Know how these tools work so you can spot them being abused in a real environment."
+ },
+ "Mối đe doạ & Tấn công › Thực hành chặng: Mối đe doạ & Tấn công": {
+  "ten": "Stage Practice: Threats & Attacks",
+  "moTa": "You can do the main work of the \"Threats & Attacks\" stage on your own."
+ },
+ "Mối đe doạ & Tấn công › Kiểm tra chặng: Mối đe doạ & Tấn công": {
+  "ten": "Stage Check: Threats & Attacks",
+  "moTa": "You know which parts of \"Threats & Attacks\" you have mastered and which to revisit."
+ },
+ "Kiểm thử xâm nhập (Pentest) › Penetration Testing & Rules of Engagement": {
+  "ten": "Penetration Testing & Rules of Engagement",
+  "moTa": "The process: recon, scan, exploit, report. Always have a clear scope and clear permission."
+ },
+ "Kiểm thử xâm nhập (Pentest) › Công cụ khai thác (Metasploit/Burp Suite)": {
+  "ten": "Exploitation Tools (Metasploit, Burp Suite)",
+  "moTa": "A framework for exploiting vulnerabilities, and a proxy for analyzing and attacking web applications."
+ },
+ "Kiểm thử xâm nhập (Pentest) › Privilege Escalation": {
+  "ten": "Privilege Escalation",
+  "moTa": "Moving from an ordinary user up to admin/root after you have gained an initial foothold."
+ },
+ "Kiểm thử xâm nhập (Pentest) › CEH (Certified Ethical Hacker)": {
+  "ten": "CEH (Certified Ethical Hacker)",
+  "moTa": "An ethical hacking certification from EC-Council that focuses on penetration testing techniques: footprinting, scanning, enumeration, and exploitation. It suits people who already have a networking foundation and want to specialize in penetration testing."
+ },
+ "Kiểm thử xâm nhập (Pentest) › Quy tắc Kiểm thử xâm nhập (Rules of Engagement)": {
+  "ten": "Rules of Engagement for Penetration Testing",
+  "moTa": "The required parts of an RoE: scope, technical limits, objectives, a signed authorization letter, and the reporting process. Without a clear RoE, a pentest has no legal standing and can cause unintended damage."
+ },
+ "Kiểm thử xâm nhập (Pentest) › OSINT – Thu thập thông tin từ nguồn công khai": {
+  "ten": "OSINT: Gathering Information from Public Sources",
+  "moTa": "OSINT is the process of collecting information about a target from public sources such as social media, search engines, certificate logs (Censys, Shodan), DNS records, and GitHub. You use the results to map the attack surface, find leaked credentials, and prepare the next testing steps."
+ },
+ "Kiểm thử xâm nhập (Pentest) › WADCOMS – Các nền tảng thường bị khai thác": {
+  "ten": "WADComs: Offensive Command Cheat Sheet",
+  "moTa": "WADComs is an interactive cheat sheet of tools and commands for testing Windows/Active Directory environments. For common web platforms such as WordPress, Drupal and Apache/Nginx, use WPScan and the OWASP testing guide."
+ },
+ "Kiểm thử xâm nhập (Pentest) › Thực hành chặng: Kiểm thử xâm nhập": {
+  "ten": "Stage Practice: Penetration Testing",
+  "moTa": "You can do the main work of the \"Penetration Testing\" stage on your own."
+ },
+ "Kiểm thử xâm nhập (Pentest) › Kiểm tra chặng: Kiểm thử xâm nhập": {
+  "ten": "Stage Check: Penetration Testing",
+  "moTa": "You know which parts of \"Penetration Testing\" you have mastered and which to revisit."
+ },
+ "Vận hành An ninh (SecOps) › Blue / Red / Purple Team": {
+  "ten": "Blue / Red / Purple Team",
+  "moTa": "Blue: defense. Red: simulated attack. Purple: combining both to improve defense."
+ },
+ "Vận hành An ninh (SecOps) › IDS/IPS & SIEM": {
+  "ten": "IDS/IPS & SIEM",
+  "moTa": "Automatic intrusion detection and prevention. A SIEM collects and analyzes logs across the whole system."
+ },
+ "Vận hành An ninh (SecOps) › Threat Hunting & OSINT": {
+  "ten": "Threat Hunting & OSINT",
+  "moTa": "Proactively look for threats that have not been detected. OSINT gathers publicly available information."
+ },
+ "Vận hành An ninh (SecOps) › Incident Response & Forensics": {
+  "ten": "Incident Response & Forensics",
+  "moTa": "The incident response process (containment, eradication, recovery) and digital investigation after an attack."
+ },
+ "Vận hành An ninh (SecOps) › CISA (Certified Information Systems Auditor)": {
+  "ten": "CISA (Certified Information Systems Auditor)",
+  "moTa": "A certification in auditing and managing information systems from ISACA, covering the IT audit process, risk management, and legal compliance. It opens career paths as an IT auditor, compliance officer, or security consultant."
+ },
+ "Vận hành An ninh (SecOps) › Hiểu khái niệm Runbook vận hành an ninh": {
+  "ten": "Security Operations Runbooks",
+  "moTa": "A runbook is a step-by-step procedure document for handling an incident or responding to one. Knowing how to read, write, and update runbooks keeps responses consistent and reduces mistakes under pressure on a SOC shift."
+ },
+ "Vận hành An ninh (SecOps) › Khái niệm cơ bản về Điều tra số (Digital Forensics)": {
+  "ten": "Digital Forensics Basics",
+  "moTa": "The four basic phases of forensics: acquisition, preservation, analysis, and presentation. Learn chain of custody, write blockers, and hashing evidence. This is the foundation for supporting investigations or prosecution."
+ },
+ "Vận hành An ninh (SecOps) › Khái niệm cơ bản về Threat Hunting": {
+  "ten": "Threat Hunting Basics",
+  "moTa": "Threat hunting is the proactive search for signs of threats that automated tools have not detected. Learn hypothesis-driven hunting, frameworks such as MITRE ATT&CK, and how to use EDR and SIEM to hunt."
+ },
+ "Vận hành An ninh (SecOps) › Khái niệm cơ bản về Quản lý lỗ hổng (Vulnerability Management)": {
+  "ten": "Vulnerability Management Basics",
+  "moTa": "Vulnerability management is a continuous process of discovery (scanning), assessment (CVSS), prioritizing fixes, and confirming they are done. Understanding this lifecycle helps you build an effective patching program instead of chasing every CVE."
+ },
+ "Vận hành An ninh (SecOps) › Hệ thống phát hiện và ngăn chặn xâm nhập (IDS/IPS)": {
+  "ten": "Intrusion Detection and Prevention Systems (IDS/IPS)",
+  "moTa": "An IDS monitors and raises alerts when it sees suspicious traffic, while an IPS actively blocks it. IDS/IPS come in two kinds: network-based (NIDS/NIPS), which monitor a whole network segment, and host-based (HIDS/HIPS), which monitor each host. Common tools: Snort (IDS), Suricata, and Zeek for offline traffic analysis."
+ },
+ "Vận hành An ninh (SecOps) › Honeypot — Hệ thống bẫy trong an ninh": {
+  "ten": "Honeypots: Decoy Systems in Security",
+  "moTa": "A honeypot is a fake system that lures attackers in, so you can collect threat intelligence and detect intrusions early without risking real systems. Types: low-interaction (emulated services) and high-interaction (real systems for deep research). Honeypot data helps you understand the adversary's TTPs (Tactics, Techniques, Procedures)."
+ },
+ "Vận hành An ninh (SecOps) › Threat Intelligence và OSINT": {
+  "ten": "Threat Intelligence and OSINT",
+  "moTa": "Threat intelligence collects information about adversaries so you can anticipate and prevent attacks. OSINT (Open Source Intelligence) gathers public information such as subdomains, emails, and staff details, for both threat intel and the recon phase of a pentest. Sources: VirusTotal, Shodan, GreyNoise, and MITRE ATT&CK."
+ },
+ "Vận hành An ninh (SecOps) › True/False Positive và True/False Negative": {
+  "ten": "True/False Positives and True/False Negatives",
+  "moTa": "True positive: a correct alert for a real threat. False positive: a wrong alert that costs investigation effort. True negative: no alert when there is no threat, which is the ideal. False negative: a real threat that is missed, the most dangerous case. Security teams need to balance sensitivity against the false positive rate to avoid alert fatigue."
+ },
+ "Vận hành An ninh (SecOps) › IDS/IPS – Phát hiện và ngăn chặn xâm nhập": {
+  "ten": "IDS/IPS: Intrusion Detection and Prevention",
+  "moTa": "An IDS monitors network traffic to detect suspicious activity (signature-based or anomaly-based), and an IPS can also actively block it. Snort and Suricata are the two most popular open-source IDS/IPS engines, and they use rule sets to recognize exploits and malware traffic."
+ },
+ "Vận hành An ninh (SecOps) › SIEM – Quản lý sự kiện và giám sát an ninh": {
+  "ten": "SIEM: Security Information and Event Management",
+  "moTa": "A SIEM collects logs from many sources (firewalls, IDS, servers, endpoints), correlates events to detect attack chains, and supports incident investigation. Splunk, Elastic SIEM, and Graylog are common platforms. Security analysts need to know how to write correlation rules and build real monitoring use cases."
+ },
+ "Vận hành An ninh (SecOps) › Threat Hunting – Săn tìm mối đe doạ chủ động": {
+  "ten": "Threat Hunting: Proactively Finding Threats",
+  "moTa": "Threat hunting is the proactive search for threats that automated detection has not identified, based on a hypothesis about abnormal behavior. Analysts use EDR telemetry, log analysis, and MITRE ATT&CK to find attackers hiding in the network (dwell time)."
+ },
+ "Vận hành An ninh (SecOps) › Incident Response – Phản ứng sự cố": {
+  "ten": "Incident Response",
+  "moTa": "The IR lifecycle includes preparation, identification, containment, eradication, recovery, and lessons learned. Security analysts need to know the incident response process and use playbooks and tools like TheHive (ticketing) and MISP (threat intel sharing) to handle incidents together effectively."
+ },
+ "Vận hành An ninh (SecOps) › SIEM (Security Information and Event Management)": {
+  "ten": "SIEM (Security Information and Event Management)",
+  "moTa": "Master a SIEM such as Splunk or Elastic: centralize logs from many sources, write queries to find anomalies, and create correlation rules. You need this to understand how to analyze security data at enterprise scale."
+ },
+ "Vận hành An ninh (SecOps) › SOAR (Security Orchestration, Automation and Response)": {
+  "ten": "SOAR (Security Orchestration, Automation and Response)",
+  "moTa": "Learn SOAR, a platform that automates detection and incident response workflows (playbooks) and cuts response time from hours to minutes. Together with a SIEM it makes a complete SOC workflow."
+ },
+ "Vận hành An ninh (SecOps) › Event Logs (Windows)": {
+  "ten": "Event Logs (Windows)",
+  "moTa": "Read and analyze Windows Event Logs (Security, System, Application) to spot signs of intrusion, privilege escalation, and lateral movement. Event logs are the most important data source in Windows forensics."
+ },
+ "Vận hành An ninh (SecOps) › syslog": {
+  "ten": "syslog",
+  "moTa": "Learn the syslog protocol (UDP 514), the standard for sending logs from routers, switches, firewalls, and servers to one central point. Understand the PRI/Header/Message structure so you can analyze and correlate events from many devices."
+ },
+ "Vận hành An ninh (SecOps) › Firewall Logs": {
+  "ten": "Firewall Logs",
+  "moTa": "Analyze firewall logs (ASA, pfSense, iptables): see how firewall decisions are recorded, tell allowed traffic from denied traffic, and recognize port scanning and unauthorized connection attempts."
+ },
+ "Vận hành An ninh (SecOps) › MAC-based Access Control": {
+  "ten": "MAC-Based Access Control",
+  "moTa": "Understand MAC filtering, which controls network access by a device's MAC address. It is simple, but easy to spoof. It is often combined with switch port security in enterprise networks."
+ },
+ "Vận hành An ninh (SecOps) › NAC (Network Access Control)": {
+  "ten": "NAC (Network Access Control)",
+  "moTa": "Learn NAC, a system that checks compliance status (patches, antivirus, policy) before it lets a device onto the network. It solves BYOD and segments the network by level of trust."
+ },
+ "Vận hành An ninh (SecOps) › Port Blocking": {
+  "ten": "Port Blocking",
+  "moTa": "Learn port blocking, the most basic way to stop unauthorized services. Apply it at the firewall, the switch, and the host. Combined with the principle of least privilege, it reduces the attack surface."
+ },
+ "Vận hành An ninh (SecOps) › Group Policy (Windows)": {
+  "ten": "Group Policy (Windows)",
+  "moTa": "Manage Group Policy Objects (GPOs): roll out password, lockout, audit, and software restriction policies to hundreds of Windows machines from one place. GPO is an indispensable Windows security administration tool."
+ },
+ "Vận hành An ninh (SecOps) › Jump Server (Bastion Host)": {
+  "ten": "Jump Server (Bastion Host)",
+  "moTa": "Set up and secure a jump server: the single intermediate server allowed to SSH/RDP into the DMZ or internal network. It reduces the attack surface and centralizes logging and monitoring of sensitive access."
+ },
+ "Vận hành An ninh (SecOps) › Endpoint Security": {
+  "ten": "Endpoint Security",
+  "moTa": "Learn endpoint security: EDR (Endpoint Detection and Response), anti-malware, host-based firewalls, and encryption on workstations and servers. The endpoint is the end of the attack chain and needs active protection."
+ },
+ "Vận hành An ninh (SecOps) › EDR": {
+  "ten": "EDR",
+  "moTa": "A solution that monitors endpoints in real time and detects and investigates threats with behavior analytics instead of signatures alone. It gives deep response and threat hunting capability at the endpoint, well beyond traditional antivirus."
+ },
+ "Vận hành An ninh (SecOps) › DLP": {
+  "ten": "DLP",
+  "moTa": "A system that prevents leaks of sensitive data by monitoring, detecting, and blocking data sent out by email, USB, or cloud. It protects intellectual property and supports compliance with personal data regulations (GDPR, Vietnam's PDPD)."
+ },
+ "Vận hành An ninh (SecOps) › Identification (Nhận diện sự cố)": {
+  "ten": "Identification",
+  "moTa": "The first phase of incident response: detect and analyze signs of attack from logs, SIEM, IDS/IPS, and threat intelligence. Determine the scope and level of impact, and prioritize the response by business impact."
+ },
+ "Vận hành An ninh (SecOps) › Containment (Ngăn chặn)": {
+  "ten": "Containment",
+  "moTa": "The phase of controlling the incident to stop it from spreading: isolate affected systems (network isolation), put temporary measures (workarounds) in place, and collect digital evidence. Balance fast containment against preserving forensic traces."
+ },
+ "Vận hành An ninh (SecOps) › Eradication (Loại trừ)": {
+  "ten": "Eradication",
+  "moTa": "The phase of removing the threat completely from the system: delete malware, patch the exploited vulnerabilities, and change all compromised credentials. Make sure no backdoor or persistence mechanism remains before you move to recovery."
+ },
+ "Vận hành An ninh (SecOps) › Recovery (Phục hồi)": {
+  "ten": "Recovery",
+  "moTa": "The phase of returning systems to normal operation: restore from clean backups, update configurations, and monitor more closely (enhanced monitoring). Fully verify that the system is clean and stable before you close the response."
+ },
+ "Vận hành An ninh (SecOps) › Lessons Learned (Bài học kinh nghiệm)": {
+  "ten": "Lessons Learned",
+  "moTa": "The last phase of the incident response cycle: hold a post-incident meeting to analyze the whole incident, find the root cause, assess how well the response worked, and update playbooks and prevention processes for the future."
+ },
+ "Vận hành An ninh (SecOps) › Các bên liên quan trong An ninh mạng": {
+  "ten": "Stakeholders in Cybersecurity",
+  "moTa": "Identify the stakeholders: leadership (CISO/CIO), legal, business, and DevOps. Each has different interests and levels of concern. Understanding them helps you build a security program the organization supports effectively."
+ },
+ "Vận hành An ninh (SecOps) › Pháp lý & Tuân thủ (Legal & Compliance)": {
+  "ten": "Legal and Compliance",
+  "moTa": "Vietnam's Law on Cyberinformation Security 2015, the Cybersecurity Law, and the Personal Data Protection Law 91/2025/QH15 (in force from 1 January 2026), plus GDPR, ISO 27001 and PCI DSS. Compliance avoids fines and gives the organization a basis for a solid security framework."
+ },
+ "Vận hành An ninh (SecOps) › Quản lý chương trình An ninh": {
+  "ten": "Security Program Management",
+  "moTa": "Managing a security program includes setting policies, running regular risk assessments, allocating budget, measuring KPIs, and managing incidents. It is a core skill for anyone aiming for a SecOps career or a move into management."
+ },
+ "Vận hành An ninh (SecOps) › Amazon Web Services (AWS)": {
+  "ten": "Amazon Web Services (AWS)",
+  "moTa": "AWS has the largest share of the public cloud and hundreds of services such as IAM, S3, EC2, and Lambda. Most cloud data breaches involve AWS misconfiguration, so you need to master its security model."
+ },
+ "Vận hành An ninh (SecOps) › Google Cloud Platform (GCP)": {
+  "ten": "Google Cloud Platform (GCP)",
+  "moTa": "GCP offers services such as Compute Engine, GCS, and Kubernetes Engine, with a security model based on IAM and VPC. You need to understand permissions, network segmentation, and logging on GCP to operate it safely."
+ },
+ "Vận hành An ninh (SecOps) › Microsoft Azure": {
+  "ten": "Microsoft Azure",
+  "moTa": "Azure integrates deeply with Active Directory, Microsoft 365, and enterprise services. Understanding Azure AD, RBAC, network security groups, and Defender for Cloud is the basis for securing hybrid enterprise environments."
+ },
+ "Vận hành An ninh (SecOps) › Runbook — Quy trình vận hành có kịch bản": {
+  "ten": "Runbooks: Scripted Operating Procedures",
+  "moTa": "A runbook is a document that describes each step for handling an incident or security event, so operators respond quickly and consistently when an incident happens."
+ },
+ "Vận hành An ninh (SecOps) › Pháp y số (Digital Forensics) — Khái niệm cơ bản": {
+  "ten": "Digital Forensics Basics",
+  "moTa": "Digital forensics is the process of collecting and analyzing digital evidence from systems, memory, and networks to support incident investigation or legal prosecution."
+ },
+ "Vận hành An ninh (SecOps) › Vulnerability Management — Quản lý lỗ hổng": {
+  "ten": "Vulnerability Management",
+  "moTa": "Vulnerability management is a continuous process of scanning, rating severity, prioritizing fixes, and tracking the remediation of security vulnerabilities in a system."
+ },
+ "Vận hành An ninh (SecOps) › Khái niệm Runbook": {
+  "ten": "The Runbook Concept",
+  "moTa": "Create and follow SOPs (Standard Operating Procedures) for incident response, log checks, patch management, and backups. Each runbook has a trigger, an ordered list of steps, escalation criteria, and an owner, which keeps responses consistent no matter who handles them."
+ },
+ "Vận hành An ninh (SecOps) › Khái niệm cơ bản về Pháp y số": {
+  "ten": "Digital Forensics Basics",
+  "moTa": "Collect evidence from disk images, memory dumps, and log files. Maintain chain of custody and hash the whole drive before you analyze it. Analyze timelines, file artifacts, and deleted data with Autopsy, FTK Imager, and Volatility. This is a foundational skill for IR and internal investigations."
+ },
+ "Vận hành An ninh (SecOps) › Hiểu khái niệm Runbook (Runbooks)": {
+  "ten": "Understanding Runbooks",
+  "moTa": "A runbook is a step-by-step guide for recurring security operations: handling alerts, quarantining endpoints, and escalating incidents. You use it when you build and maintain SOAR and incident response."
+ },
+ "Vận hành An ninh (SecOps) › Thực hành chặng: Vận hành An ninh": {
+  "ten": "Stage Practice: Security Operations",
+  "moTa": "You can do the main work of the \"Security Operations\" stage on your own."
+ },
+ "Vận hành An ninh (SecOps) › Kiểm tra chặng: Vận hành An ninh": {
+  "ten": "Stage Check: Security Operations",
+  "moTa": "You know which parts of \"Security Operations\" you have mastered and which to revisit."
+ },
+ "Thực hành có kiểm soát › CTF & Lab hợp pháp (TryHackMe/HackTheBox)": {
+  "ten": "CTFs and Legal Labs (TryHackMe, HackTheBox)",
+  "moTa": "Legal practice environments that simulate real attack and defense without breaking the law."
+ },
+ "Thực hành có kiểm soát › picoCTF / VulnHub": {
+  "ten": "picoCTF / VulnHub",
+  "moTa": "A beginner-friendly CTF (picoCTF) and vulnerable virtual machines for hands-on practice (VulnHub)."
+ },
+ "Thực hành có kiểm soát › HackTheBox": {
+  "ten": "HackTheBox",
+  "moTa": "A security practice platform with hundreds of virtual machines carrying realistic vulnerabilities. It suits people who already have a networking and Linux foundation and want hands-on penetration testing in a legal environment."
+ },
+ "Thực hành có kiểm soát › TryHackMe": {
+  "ten": "TryHackMe",
+  "moTa": "A CTF platform with a module-based learning path and step-by-step guidance. It is best for beginners building a knowledge foundation before they move to free-form challenges."
+ },
+ "Thực hành có kiểm soát › VulnHub & picoCTF": {
+  "ten": "VulnHub & picoCTF",
+  "moTa": "VulnHub offers vulnerable virtual machines you download and run locally. picoCTF offers security challenges from CMU with gradually rising difficulty. Together they are free resources that complement each other for self-learners."
+ },
+ "Thực hành có kiểm soát › pwn.college": {
+  "ten": "pwn.college",
+  "moTa": "A security practice platform from Arizona State University that specializes in binary exploitation and reverse engineering. It suits people who want to go deep into systems programming and software vulnerability exploitation."
+ },
+ "Thực hành có kiểm soát › Curl — Tương tác HTTP/S từ command line": {
+  "ten": "curl: HTTP/S from the Command Line",
+  "moTa": "curl is a command-line tool that sends HTTP requests, checks API endpoints, debugs response headers, verifies SSL certificates, and can even exploit web vulnerabilities by hand. In a pentest, you use curl to try injection, check for authentication bypass, or verify an XSS vulnerability without a browser. It is a foundational skill for web security testing."
+ },
+ "Thực hành có kiểm soát › Lab Forensics – Thực hành pháp y số": {
+  "ten": "Forensics Lab",
+  "moTa": "Digital forensics labs let you practice extracting artifacts from disk images and memory dumps in a safe environment. The Volatility Framework analyzes memory dumps (processes, network connections, malware detection), and you pair it with Autopsy to recover deleted files and build an activity timeline."
+ },
+ "Thực hành có kiểm soát › Malware Analysis – Phân tích mã độc": {
+  "ten": "Malware Analysis",
+  "moTa": "Malware analysis includes static analysis (reading strings and PE headers, disassembling) to understand function without running the sample, and dynamic analysis (sandbox execution) to observe real behavior such as file modification, registry changes, and C2 traffic. It helps you write detection rules and extract IOCs."
+ },
+ "Thực hành có kiểm soát › Blue Team Lab – Phòng thủ thực chiến": {
+  "ten": "Blue Team Lab: Hands-on Defense",
+  "moTa": "The blue team lab focuses on deploying and running real defense systems: configure Wazuh (HIDS), deploy Elastic SIEM, write detection rules, and run a tabletop exercise for a breach scenario. This lab moves you from theory to real operations."
+ },
+ "Thực hành có kiểm soát › ParrotOS": {
+  "ten": "ParrotOS",
+  "moTa": "Get to know ParrotOS, a security-focused Linux distribution that is lighter than Kali and ships with OSINT and privacy tools. Use it to practice when you need a low-resource environment or strong privacy."
+ },
+ "Thực hành có kiểm soát › Kali Linux": {
+  "ten": "Kali Linux",
+  "moTa": "Master Kali Linux, the industry-standard penetration testing toolset with more than 600 security tools. Install it, set up a lab, and use the core tools for pentesting and forensics."
+ },
+ "Thực hành có kiểm soát › Phân tích mối đe doạ với VirusTotal": {
+  "ten": "Threat Analysis with VirusTotal",
+  "moTa": "VirusTotal is an online threat analysis tool that combines results from dozens of antivirus engines. Use it to scan files, URLs, IP addresses, domains, and hashes, so analysts can quickly tell whether an artifact is malicious during an incident investigation."
+ },
+ "Thực hành có kiểm soát › Phân tích hành vi độc hại với Joe Sandbox": {
+  "ten": "Malicious Behavior Analysis with Joe Sandbox",
+  "moTa": "Joe Sandbox is an automated malware analysis sandbox. It runs files, documents, and URLs in an isolated environment to observe behavior (network, registry, file system, processes). It gives detailed IOC reports without a physical lab environment."
+ },
+ "Thực hành có kiểm soát › Phân tích tương tác thời gian thực với any.run": {
+  "ten": "Real-Time Interactive Analysis with any.run",
+  "moTa": "any.run is an online sandbox that lets you interact with a malicious sample in real time. Unlike Joe Sandbox, any.run has a live interactive interface: an analyst can click, trigger events, and see the results right away. It suits quick training and triage."
+ },
+ "Thực hành có kiểm soát › Quét và phân tích URL với urlvoid": {
+  "ten": "Scanning and Analyzing URLs with URLVoid",
+  "moTa": "URLVoid checks the reputation of a URL: it scans against many blacklists and detects phishing, malware, and spam. It helps in the OSINT/recon phase when you need to verify a domain quickly before you actually visit it."
+ },
+ "Thực hành có kiểm soát › Quét và phân tích website với urlscan.io": {
+  "ten": "Scanning and Analyzing Websites with urlscan.io",
+  "moTa": "urlscan.io is an automatic website scanner that takes screenshots and analyzes JavaScript, network requests, and cookies. It helps analysts understand a malicious website before they visit it for real, especially in phishing and drive-by download investigations."
+ },
+ "Thực hành có kiểm soát › Tra cứu thông tin tên miền với WHOIS": {
+  "ten": "Domain Lookups with WHOIS",
+  "moTa": "WHOIS is a protocol for looking up domain registration information: the registrant, creation date, nameservers, and contacts. In OSINT and recon, WHOIS helps you identify the organization behind a domain, links to other domains, and the actor's history of activity."
+ },
+ "Thực hành có kiểm soát › Khái niệm bảo mật trong Đám mây (Cloud Security)": {
+  "ten": "Cloud Security Concepts",
+  "moTa": "Tell the IaaS, PaaS, and SaaS service models apart from the public, private, and hybrid deployment models. Understand the shared responsibility model between provider and customer, which is the basis for deciding what falls within your security scope."
+ },
+ "Thực hành có kiểm soát › Quy trình triển khai trên Đám mây": {
+  "ten": "Cloud Deployment Process",
+  "moTa": "From choosing a provider and configuring the virtual network, to setting up Identity & Access Management (IAM), then logging, monitoring, and backup. Each deployment step has its own security risks that you need to identify and control proactively."
+ },
+ "Thực hành có kiểm soát › So sánh Cloud và On-Premises": {
+  "ten": "Comparing Cloud and On-Premises",
+  "moTa": "On-premises puts full control with the organization. Cloud hands part of it to the provider but scales quickly. The differences in architecture, permissions, and regulatory compliance directly affect your overall security strategy."
+ },
+ "Thực hành có kiểm soát › Preparation — Chuẩn bị trước khi kiểm thử xâm nhập": {
+  "ten": "Preparation: Getting Ready for a Penetration Test",
+  "moTa": "The preparation phase before a penetration test includes clearly defining the scope and objectives, setting the rules of engagement (RoE), and signing an NDA and a formal agreement. Without this step, a pentest has no legal standing."
+ },
+ "Thực hành có kiểm soát › Kỹ năng và Kiến thức Đám mây (Cloud Skills and Knowledge)": {
+  "ten": "Cloud Skills and Knowledge",
+  "moTa": "Knowledge and skills for the popular cloud providers: AWS (EC2, S3, IAM, VPC), Azure (Virtual Machines, Entra ID, Security Center), and GCP (Compute Engine, Cloud IAM). Understand the shared responsibility model and cloud-native security tools, and know how to harden cloud resources."
+ },
+ "Thực hành có kiểm soát › Triển khai trên Đám mây — Tổng quan (Cloud Deployment)": {
+  "ten": "Cloud Deployment Overview",
+  "moTa": "Understand how applications are deployed to the cloud: CI/CD pipelines, Infrastructure as Code (Terraform, CloudFormation), and container deployment. You use it when you test the security of cloud-native infrastructure."
+ },
+ "Thực hành có kiểm soát › Kiến trúc Serverless — Mô hình không máy chủ (Serverless)": {
+  "ten": "Serverless Architecture",
+  "moTa": "Understand serverless architecture (AWS Lambda, Azure Functions, Google Cloud Functions): no physical servers to manage, auto-scaling, and usage-based billing. Security considerations: supply chain attacks, IAM misconfigurations, and function injection."
+ },
+ "Thực hành có kiểm soát › Thực hành chặng: Thực hành có kiểm soát": {
+  "ten": "Stage Practice: Controlled Practice",
+  "moTa": "You can do the main work of the \"Controlled Practice\" stage on your own."
+ },
+ "Thực hành có kiểm soát › Kiểm tra chặng: Thực hành có kiểm soát": {
+  "ten": "Stage Check: Controlled Practice",
+  "moTa": "You know which parts of \"Controlled Practice\" you have mastered and which to revisit."
+ },
+ "Chứng chỉ › CompTIA Security+": {
+  "ten": "CompTIA Security+",
+  "moTa": "The most popular entry-level certification, with a broad theoretical foundation in security."
+ },
+ "Chứng chỉ › CEH / OSCP": {
+  "ten": "CEH / OSCP",
+  "moTa": "CEH covers ethical hacking theory. OSCP is a hard, hands-on pentest exam and the most highly regarded in the market."
+ },
+ "Chứng chỉ › CISSP": {
+  "ten": "CISSP",
+  "moTa": "A senior security management certification aimed at leadership and security architecture roles."
+ },
+ "Chứng chỉ › CISM – Certified Information Security Manager": {
+  "ten": "CISM – Certified Information Security Manager",
+  "moTa": "CISM focuses on Governance, Risk Management, and Incident Response, leaning toward strategic management rather than pure technical work. It suits people who want to move from technical work into security management (CISO, Security Director)."
+ },
+ "Chứng chỉ › GSEC – GIAC Security Essentials": {
+  "ten": "GSEC – GIAC Security Essentials",
+  "moTa": "GSEC is the entry-level certification from SANS/GIAC. It recognizes practical knowledge of network security, access control, cryptography, and incident response. It is assessed with a hands-on exam, not just theory, and suits people new to cybersecurity."
+ },
+ "Chứng chỉ › GIAC Certifications Overview": {
+  "ten": "GIAC Certifications Overview",
+  "moTa": "GIAC (Global Information Assurance Certification) is the most respected certification body in security. It issues 40+ specialized certifications from entry level to expert, is closely tied to the SANS Institute, and is recognized by Fortune 500 companies."
+ },
+ "Chứng chỉ › OSCP – Offensive Security Certified Professional": {
+  "ten": "OSCP – Offensive Security Certified Professional",
+  "moTa": "OSCP is the most sought-after pentest certification and requires you to pentest a real network within 24 hours. The exam tests recon, exploitation, privilege escalation, and documenting findings, not theory. Prerequisites: solid Linux, networking, and scripting."
+ },
+ "Chứng chỉ › CISSP – Certified Information Systems Security Professional": {
+  "ten": "CISSP – Certified Information Systems Security Professional",
+  "moTa": "CISSP is the highest-level certification for security architecture and engineering, covering 8 domains from Asset Security to Software Development Security. It requires at least 5 years of experience. Earning CISSP opens the way to roles such as CISO, Security Architect, and Security Manager."
+ },
+ "Chứng chỉ › GPEN – GIAC Penetration Tester": {
+  "ten": "GPEN – GIAC Penetration Tester",
+  "moTa": "GPEN focuses on network penetration testing and is assessed with a hands-on exam. Its methodology is based on OWASP and PTES. It suits you if you want a pentest certification from the SANS ecosystem instead of Offensive Security."
+ },
+ "Chứng chỉ › GWAPT – GIAC Web Application Penetration Tester": {
+  "ten": "GWAPT – GIAC Web Application Penetration Tester",
+  "moTa": "GWAPT specializes in web application penetration testing and covers the OWASP Top 10, XSS, SQLi, CSRF, and IDOR from the attacker's point of view. It suits people who want to go deeper into web app security than general network pentesting."
+ },
+ "Chứng chỉ › CREST Certifications": {
+  "ten": "CREST Certifications",
+  "moTa": "CREST is an international accreditation body for penetration testing and incident response, recognized in the UK, Australia, Singapore, and many other countries. CREST Certified Penetration Tester and CREST Certified Threat Intelligence Analyst are common credentials in the region."
+ },
+ "Chứng chỉ › ISO 27001 – Tiêu chuẩn quản lý an ninh thông tin": {
+  "ten": "ISO 27001: The Information Security Management Standard",
+  "moTa": "ISO 27001 is an international standard that defines an information security management system (ISMS), including risk assessment, control design, and continual improvement. This certification suits GRC (Governance, Risk, Compliance) roles and enterprise security architecture."
+ },
+ "Chứng chỉ › GCIA / GCIH – Chứng chỉ phân tích mạng và IR": {
+  "ten": "GCIA / GCIH: Network Analysis and IR Certifications",
+  "moTa": "GCIA focuses on advanced packet analysis and intrusion detection, and requires solid Wireshark, Snort rules, and TCP/IP internals. GCIH focuses on incident handling and remediation, including a hands-on test on realistically compromised systems. Both are issued by SANS/GIAC and recognized in the industry."
+ },
+ "Chứng chỉ › Thực hành chặng: Chứng chỉ": {
+  "ten": "Stage Practice: Certifications",
+  "moTa": "You can do the main work of the \"Certifications\" stage on your own."
+ },
+ "Chứng chỉ › Kiểm tra chặng: Chứng chỉ": {
+  "ten": "Stage Check: Certifications",
+  "moTa": "You know which parts of \"Certifications\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: đánh giá an ninh một ứng dụng trong phòng lab": {
+  "ten": "Project: A Security Assessment of an App in a Lab",
+  "moTa": "You have a complete security assessment report from the lab."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

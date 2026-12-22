@@ -93,7 +93,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-2",
     "ten": "⭐ CS.10 — 📑 Java Collections bên trong, 14 mẫu phỏng vấn, cách trình bày, lộ trình luyện (slide 12–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -101,7 +101,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -109,7 +109,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs10",
     "ten": "⭐ Quiz CS.10 — Thiết kế cấu trúc dữ liệu và mẫu phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -149,7 +149,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs9-1",
     "ten": "⭐ CS.9 — 📑 Băm và chuỗi trong phỏng vấn (slide 1–15)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -171,7 +171,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs9-on",
     "ten": "⭐ CS.9 — 🧪 Bài tập: 7 bài băm, chuỗi và thao tác bit kiểu phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -190,7 +190,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs2-2",
     "ten": "⭐ CS.2 — 📑 Kỹ thuật mảng (2): tổng tiền tố, ngăn xếp đơn điệu, Kadane (slide 14–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -198,7 +198,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -206,7 +206,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs2",
     "ten": "⭐ Quiz CS.2 — Kỹ thuật mảng",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -225,7 +225,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs2-1",
     "ten": "⭐ CS.2 — 📑 Kỹ thuật mảng (1): tổng quan 6 nhóm, hai con trỏ, cửa sổ cố định & co giãn (slide 1–13)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -233,7 +233,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -258,7 +258,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs2-1",
     "ten": "⭐ CS.2 — 📑 Kỹ thuật mảng (1): tổng quan 6 nhóm, hai con trỏ, cửa sổ cố định & co giãn (slide 1–13)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -274,7 +274,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -323,7 +323,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-1",
     "ten": "⭐ CS.10 — 📑 Thiết kế cấu trúc dữ liệu: LRU, LFU, min-stack, hàng đợi hai ngăn xếp, RandomizedSet, trung vị (slide 1–11)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -342,7 +342,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs2-2",
     "ten": "⭐ CS.2 — 📑 Kỹ thuật mảng (2): tổng tiền tố, ngăn xếp đơn điệu, Kadane (slide 14–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -350,7 +350,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -366,7 +366,7 @@
   ]
  },
  "Tìm kiếm & Linked List › Binary Search": {
-  "body": "Binary search (tìm nhị phân) tìm một giá trị trong mảng đã sắp xếp bằng cách xét phần tử giữa rồi loại bỏ một nửa không thể chứa đáp án, nên chỉ mất O(log n): 1 triệu phần tử chỉ cần khoảng 20 bước. Giống như đoán số từ 1 đến 100: hỏi \"lớn hơn 50 không?\" rồi chia đôi tiếp.\n\n### Vì sao cần biết\nNó dễ viết sai nhất trong các thuật toán cơ bản (lệch một đơn vị, vòng lặp vô hạn), nên phỏng vấn thích hỏi. Biến thể thường gặp: tìm biên trái/phải, tìm trong mảng xoay (Search in Rotated Sorted Array), tìm đỉnh, tìm trong ma trận đã sắp.\n\n### Ý chính\n- Điều kiện: dữ liệu có tính đơn điệu (mảng sắp, hoặc một vị từ \"false...false true...true\").\n- Giữ bất biến rõ ràng: đáp án luôn nằm trong `[lo, hi]` (hoặc `[lo, hi)`), và viết đúng một phong cách.\n- Tính giữa bằng `mid = lo + (hi - lo) // 2` để tránh tràn số ở Java/C++.\n- Muốn \"vị trí đầu tiên thỏa điều kiện\" (lower bound), dùng khuôn tìm biên: khi thoả thì thu `hi = mid`, không thì `lo = mid + 1`.\n\n### Ví dụ\n```python\ndef search(a, target):            # trả về chỉ số hoặc -1\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\ndef lower_bound(a, x):            # chỉ số đầu tiên có a[i] >= x\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] >= x:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\nassert search([1, 3, 5, 7], 5) == 2 and lower_bound([1, 2, 2, 4], 2) == 1\n```\nPython có sẵn `bisect.bisect_left` và `bisect.bisect_right`.\n\n### Lỗi hay gặp\n- Viết `lo = mid` hoặc `hi = mid` không đúng chỗ khiến vòng lặp không dừng.\n- Trộn hai phong cách `<=` và `<` giữa điều kiện lặp và cách cập nhật.\n- Dùng khi dữ liệu chưa sắp xếp.\n\n### Tự kiểm tra\n1. Vì sao khuôn `lo < hi` kết hợp `hi = mid` không lặp vô hạn?\n2. Mảng xoay: làm sao biết nửa nào đang được sắp?",
+  "body": "Binary search (tìm nhị phân) tìm một giá trị trong mảng đã sắp xếp bằng cách xét phần tử giữa rồi loại bỏ một nửa không thể chứa đáp án, nên chỉ mất O(log n): 1 triệu phần tử chỉ cần khoảng 20 bước. Giống như đoán số từ 1 đến 100: hỏi \"lớn hơn 50 không?\" rồi chia đôi tiếp.\n\n### Vì sao cần biết\nNó dễ viết sai nhất trong các thuật toán cơ bản (lệch một đơn vị, vòng lặp vô hạn), nên phỏng vấn thích hỏi. Biến thể thường gặp: tìm biên trái/phải, tìm trong mảng xoay (Search in Rotated Sorted Array), tìm đỉnh, tìm trong ma trận đã sắp.\n\n### Ý chính\n- Điều kiện: dữ liệu có tính đơn điệu (mảng sắp, hoặc một vị từ \"false...false true...true\").\n- Giữ bất biến rõ ràng: đáp án luôn nằm trong `[lo, hi]` (hoặc `[lo, hi)`), và viết đúng một phong cách.\n- Tính giữa bằng `mid = lo + (hi - lo) // 2` để tránh tràn số ở Java/C++.\n- Muốn \"vị trí đầu tiên thoả điều kiện\" (lower bound), dùng khuôn tìm biên: khi thoả thì thu `hi = mid`, không thì `lo = mid + 1`.\n\n### Ví dụ\n```python\ndef search(a, target):            # trả về chỉ số hoặc -1\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\ndef lower_bound(a, x):            # chỉ số đầu tiên có a[i] >= x\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] >= x:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\nassert search([1, 3, 5, 7], 5) == 2 and lower_bound([1, 2, 2, 4], 2) == 1\n```\nPython có sẵn `bisect.bisect_left` và `bisect.bisect_right`.\n\n### Lỗi hay gặp\n- Viết `lo = mid` hoặc `hi = mid` không đúng chỗ khiến vòng lặp không dừng.\n- Trộn hai phong cách `<=` và `<` giữa điều kiện lặp và cách cập nhật.\n- Dùng khi dữ liệu chưa sắp xếp.\n\n### Tự kiểm tra\n1. Vì sao khuôn `lo < hi` kết hợp `hi = mid` không lặp vô hạn?\n2. Mảng xoay: làm sao biết nửa nào đang được sắp?",
   "lessons": [
    {
     "href": "/courses/dsa-interview/learn?lessonSlug=dsa-4-2-xoay",
@@ -377,7 +377,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs1-1",
     "ten": "⭐ CS.1 — 📑 Tìm kiếm nhị phân (1): bẫy, bất biến, lower/upper bound, mảng xoay (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -385,7 +385,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập: 7 bài tìm kiếm nhị phân kiểu phỏng vấn (từ phiên bản lỗi đầu tiên tới trung vị hai mảng)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -407,7 +407,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs1",
     "ten": "⭐ Quiz CS.1 — Tìm kiếm nhị phân và các biến thể",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -426,7 +426,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs1-2",
     "ten": "⭐ CS.1 — 📑 Tìm kiếm nhị phân (2): đỉnh, ma trận, tìm trên đáp án, số thực, TreeMap (slide 13–24)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -434,7 +434,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập: 7 bài tìm kiếm nhị phân kiểu phỏng vấn (từ phiên bản lỗi đầu tiên tới trung vị hai mảng)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -491,7 +491,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-1",
     "ten": "⭐ CS.10 — 📑 Thiết kế cấu trúc dữ liệu: LRU, LFU, min-stack, hàng đợi hai ngăn xếp, RandomizedSet, trung vị (slide 1–11)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -534,7 +534,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Cây nâng cao: duyệt theo tầng, kiểm BST, LCA, đường kính, serialize, Trie (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -575,7 +575,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs7-on",
     "ten": "⭐ CS.7 — 🧪 Bài tập: 7 bài cây nâng cao kiểu phỏng vấn (từ nhỏ thứ k trong BST tới gần-trùng trong cửa sổ)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -600,7 +600,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs7-1",
     "ten": "⭐ CS.7 — 📑 Cây nâng cao: duyệt theo tầng, kiểm BST, LCA, đường kính, serialize, Trie (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -619,7 +619,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs7-2",
     "ten": "⭐ CS.7 — 📑 Truy vấn đoạn và tổ tiên: cây phân đoạn, lazy propagation, cây Fenwick, nhảy nhị phân, TreeMap (slide 13–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -668,7 +668,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-1",
     "ten": "⭐ CS.10 — 📑 Thiết kế cấu trúc dữ liệu: LRU, LFU, min-stack, hàng đợi hai ngăn xếp, RandomizedSet, trung vị (slide 1–11)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -693,7 +693,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Quay lui: khuôn chọn/đệ quy/bỏ chọn, cây trạng thái, tập con, hoán vị, tổ hợp (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -701,7 +701,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs6-2",
     "ten": "⭐ CS.6 — 📑 Quay lui: N-Queens, Sudoku, tìm từ trong lưới, phân tách đối xứng, sinh ngoặc hợp lệ, cắt nhánh, vs DP (slide 13–23)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -709,7 +709,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập: 7 bài quay lui kiểu phỏng vấn (từ tổ hợp chữ trên phím tới chia k phần tổng bằng nhau)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -723,7 +723,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs6",
     "ten": "⭐ Quiz CS.6 — Quay lui (backtracking)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -736,7 +736,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Quay lui: khuôn chọn/đệ quy/bỏ chọn, cây trạng thái, tập con, hoán vị, tổ hợp (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -744,7 +744,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs6-on",
     "ten": "⭐ CS.6 — 🧪 Bài tập: 7 bài quay lui kiểu phỏng vấn (từ tổ hợp chữ trên phím tới chia k phần tổng bằng nhau)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -818,7 +818,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Đồ thị nâng cao: tô-pô, Bellman-Ford, truy vết Floyd, 0-1 BFS, BFS nhiều nguồn (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -834,7 +834,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập: 7 bài đồ thị nâng cao kiểu phỏng vấn (từ bảng chữ cái lạ tới đường tăng dài nhất)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -853,7 +853,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra-mst",
     "ten": "A.2 — Union-Find & phân tích khấu hao",
-    "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
+    "nguon": "Data Structures and Algorithms · Nâng cao",
     "kieu": "video",
     "academy": true,
     "ma": "CSD201"
@@ -896,7 +896,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs8-1",
     "ten": "⭐ CS.8 — 📑 Đồ thị nâng cao: tô-pô, Bellman-Ford, truy vết Floyd, 0-1 BFS, BFS nhiều nguồn (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -923,7 +923,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs3-1",
     "ten": "⭐ CS.3 — 📑 Quy hoạch động (1): nhớ, bảng, công thức 4 bước, leo cầu thang, cướp nhà (slide 1–12)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -931,7 +931,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập: 7 bài quy hoạch động kiểu phỏng vấn (từ số chính phương tới búp bê Nga)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -945,7 +945,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs3",
     "ten": "⭐ Quiz CS.3 — Quy hoạch động (phần 1)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -964,7 +964,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs3-2",
     "ten": "⭐ CS.3 — 📑 Quy hoạch động (2): đổi tiền, giải mã, tách từ, dãy con tăng dài nhất (slide 13–24)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -972,7 +972,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập: 7 bài quy hoạch động kiểu phỏng vấn (từ số chính phương tới búp bê Nga)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -997,7 +997,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs4-1",
     "ten": "⭐ CS.4 — 📑 Quy hoạch động (3): bảng 2 chiều, cái túi 0/1 và không giới hạn, tổng tập con, LCS, khoảng cách sửa (slide 1–11)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1005,7 +1005,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs4-2",
     "ten": "⭐ CS.4 — 📑 Quy hoạch động (4): lưới, xâu đối xứng, DP khoảng, máy trạng thái, bitmask (slide 12–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1013,7 +1013,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs4-on",
     "ten": "⭐ CS.4 — 🧪 Bài tập: 7 bài quy hoạch động 2 chiều kiểu phỏng vấn (từ đặt dấu tới cắt xâu đối xứng)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1038,7 +1038,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 Tham lam: khi nào đúng, lập luận đổi chỗ, xếp lịch khoảng, phòng họp, jump game (slide 1–13)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1046,7 +1046,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập: 7 bài tham lam và chia để trị kiểu phỏng vấn (từ bỏ ít khoảng nhất tới đếm cặp ngược)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1071,7 +1071,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 Tham lam: khi nào đúng, lập luận đổi chỗ, xếp lịch khoảng, phòng họp, jump game (slide 1–13)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1079,7 +1079,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập: 7 bài tham lam và chia để trị kiểu phỏng vấn (từ bỏ ít khoảng nhất tới đếm cặp ngược)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1104,7 +1104,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs5-2",
     "ten": "⭐ CS.5 — 📑 Chia để trị: định lý Master, nghịch thế, quickselect, top-k, luỹ thừa nhanh, cặp điểm gần nhất (slide 14–24)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1123,7 +1123,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs9-2",
     "ten": "⭐ CS.9 — 📑 Thao tác bit trong phỏng vấn (slide 16–24)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1131,7 +1131,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs9-on",
     "ten": "⭐ CS.9 — 🧪 Bài tập: 7 bài băm, chuỗi và thao tác bit kiểu phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1139,7 +1139,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs9",
     "ten": "⭐ Quiz CS.9 — Chuỗi, thao tác bit và băm trong phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -1166,7 +1166,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1174,7 +1174,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-2",
     "ten": "⭐ CS.10 — 📑 Java Collections bên trong, 14 mẫu phỏng vấn, cách trình bày, lộ trình luyện (slide 12–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1199,7 +1199,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1207,7 +1207,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1215,7 +1215,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập: 7 bài đồ thị nâng cao kiểu phỏng vấn (từ bảng chữ cái lạ tới đường tăng dài nhất)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1234,7 +1234,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-2",
     "ten": "⭐ CS.10 — 📑 Java Collections bên trong, 14 mẫu phỏng vấn, cách trình bày, lộ trình luyện (slide 12–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1299,7 +1299,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-2",
     "ten": "⭐ CS.10 — 📑 Java Collections bên trong, 14 mẫu phỏng vấn, cách trình bày, lộ trình luyện (slide 12–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1307,7 +1307,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1320,7 +1320,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs10-2",
     "ten": "⭐ CS.10 — 📑 Java Collections bên trong, 14 mẫu phỏng vấn, cách trình bày, lộ trình luyện (slide 12–25)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "CSD201"
@@ -1430,7 +1430,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1461,7 +1461,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs2",
     "ten": "⭐ Quiz CS.2 — Kỹ thuật mảng",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -1550,7 +1550,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập: 7 bài tìm kiếm nhị phân kiểu phỏng vấn (từ phiên bản lỗi đầu tiên tới trung vị hai mảng)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1613,7 +1613,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs7-on",
     "ten": "⭐ CS.7 — 🧪 Bài tập: 7 bài cây nâng cao kiểu phỏng vấn (từ nhỏ thứ k trong BST tới gần-trùng trong cửa sổ)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1725,7 +1725,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập: 7 bài đồ thị nâng cao kiểu phỏng vấn (từ bảng chữ cái lạ tới đường tăng dài nhất)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1782,7 +1782,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập: 7 bài quy hoạch động kiểu phỏng vấn (từ số chính phương tới búp bê Nga)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1827,7 +1827,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập: 7 bài tham lam và chia để trị kiểu phỏng vấn (từ bỏ ít khoảng nhất tới đếm cặp ngược)",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1835,7 +1835,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs9-on",
     "ten": "⭐ CS.9 — 🧪 Bài tập: 7 bài băm, chuỗi và thao tác bit kiểu phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1866,7 +1866,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs9",
     "ten": "⭐ Quiz CS.9 — Chuỗi, thao tác bit và băm trong phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -1888,7 +1888,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1919,7 +1919,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs10",
     "ten": "⭐ Quiz CS.10 — Thiết kế cấu trúc dữ liệu và mẫu phỏng vấn",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "quiz",
     "academy": true,
     "ma": "CSD201"
@@ -2020,7 +2020,7 @@
    {
     "href": "/courses/dsa-interview/learn?lessonSlug=dsa-du-an-cuoi-khoa",
     "ten": "🎓 Dự án cuối khoá — Đề PE OJT LabFlow: OA 90 phút & Phỏng vấn thử 45 phút",
-    "nguon": "Coding Interview Prep · Dự án cuối khoá — Đề PE OJT LabFlow: OA",
+    "nguon": "Coding Interview Prep · Dự án cuối khoá",
     "kieu": "lab"
    },
    {

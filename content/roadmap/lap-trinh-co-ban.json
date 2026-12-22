@@ -322,7 +322,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-1-debug",
     "ten": "N1.1 — Đọc thông báo lỗi & debug bằng printf",
-    "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
+    "nguon": "Programming Fundamentals · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"
@@ -330,7 +330,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-2-loi-kinh-dien",
     "ten": "N1.2 — 10 lỗi C kinh điển của người mới",
-    "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
+    "nguon": "Programming Fundamentals · Nâng cao 1",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"
@@ -638,7 +638,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
     "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
-    "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
+    "nguon": "Programming Fundamentals · Nâng cao 2",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"
@@ -857,7 +857,7 @@
    {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
-    "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
+    "nguon": "Programming Fundamentals · Nâng cao 4",
     "kieu": "video",
     "academy": true,
     "ma": "PRF192"

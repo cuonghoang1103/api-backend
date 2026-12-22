@@ -1,0 +1,348 @@
+{
+ "_": {
+  "ten": "Data Scientist",
+  "moTa": "The full data science path: mathematics, statistics, econometrics, coding (Python and SQL), exploratory data analysis, machine learning, deep learning and MLOps."
+ },
+ "_chang": {
+  "📚 Học trên cuongthai.com (theo thứ tự)": {
+   "ten": "📚 Learn on cuongthai.com (in Order)",
+   "tenNgan": "Learn on cuongthai.com"
+  },
+  "Mathematics": {
+   "ten": "Mathematics",
+   "tenNgan": "Mathematics"
+  },
+  "Statistics": {
+   "ten": "Statistics",
+   "tenNgan": "Statistics"
+  },
+  "Econometrics": {
+   "ten": "Econometrics",
+   "tenNgan": "Econometrics"
+  },
+  "Coding": {
+   "ten": "Coding",
+   "tenNgan": "Coding"
+  },
+  "Exploratory Data Analysis": {
+   "ten": "Exploratory Data Analysis",
+   "tenNgan": "Exploratory Data Analysis"
+  },
+  "Machine Learning": {
+   "ten": "Machine Learning",
+   "tenNgan": "Machine Learning"
+  },
+  "Deep Learning": {
+   "ten": "Deep Learning",
+   "tenNgan": "Deep Learning"
+  },
+  "MLOps & Thực hành": {
+   "ten": "MLOps & Practice",
+   "tenNgan": "MLOps & Practice"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Python for Backend & AI": {
+  "ten": "Python for Backend & AI Course",
+  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Toán cho ML": {
+  "ten": "Math for ML Course",
+  "moTa": "Linear algebra, calculus, and probability, limited to what ML and DL need. Learn it once and use it for both AI Engineer and Data Scientist. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Thống kê & Data Science": {
+  "ten": "Statistics and Data Science Course",
+  "moTa": "Inferential statistics, EDA, visualization, A/B testing, causal inference, and storytelling with data. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá PostgreSQL": {
+  "ten": "PostgreSQL Course",
+  "moTa": "Real SQL on PostgreSQL: queries, indexes, and transactions. All data ends up in a database sooner or later."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Machine Learning Fundamentals": {
+  "ten": "Machine Learning Fundamentals Course",
+  "moTa": "scikit-learn: regression, classification, trees, model evaluation, and preventing overfitting. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Deep Learning with PyTorch": {
+  "ten": "Deep Learning with PyTorch Course",
+  "moTa": "Tensors, autograd, CNNs, Transformers, and fine-tuning on a GPU. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Data Engineering": {
+  "ten": "Data Engineering Course",
+  "moTa": "Understand where data comes from: data warehouses, dbt, and data quality. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "ten": "Stage Practice: Learn on cuongthai.com",
+  "moTa": "You can do the main work of the \"Learn on cuongthai.com\" stage on your own."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "ten": "Stage Check: Learn on cuongthai.com",
+  "moTa": "You know which parts of \"Learn on cuongthai.com\" you have mastered and which to revisit."
+ },
+ "Mathematics › Linear Algebra & Calculus": {
+  "ten": "Linear Algebra & Calculus",
+  "moTa": "Vectors, matrices, and derivatives: the math foundation for every ML algorithm."
+ },
+ "Mathematics › Probability Theory": {
+  "ten": "Probability Theory",
+  "moTa": "Conditional probability, distributions, and Bayes: the foundation of every probabilistic model."
+ },
+ "Mathematics › Tối ưu hoá & Phương pháp số (Optimization & Numerical Methods)": {
+  "ten": "Optimization and Numerical Methods",
+  "moTa": "Learn to minimize a loss function with gradient descent, momentum, and Adam, the foundation for training any machine learning model. Understanding convexity tells you whether a problem has a global solution or only a local one."
+ },
+ "Mathematics › Thực hành chặng: Mathematics": {
+  "ten": "Stage Practice: Mathematics",
+  "moTa": "You can do the main work of the \"Mathematics\" stage on your own."
+ },
+ "Mathematics › Kiểm tra chặng: Mathematics": {
+  "ten": "Stage Check: Mathematics",
+  "moTa": "You know which parts of \"Mathematics\" you have mastered and which to revisit."
+ },
+ "Statistics › Descriptive & Inferential Statistics": {
+  "ten": "Descriptive & Inferential Statistics",
+  "moTa": "Mean and variance, hypothesis testing, and confidence intervals."
+ },
+ "Statistics › Hồi quy (Regression)": {
+  "ten": "Regression",
+  "moTa": "Linear and logistic regression: the foundational statistical models before you move to complex ML."
+ },
+ "Statistics › Thống kê Bayes (Bayesian Statistics)": {
+  "ten": "Bayesian Statistics",
+  "moTa": "Bayesian statistics lets you update your beliefs from new data, which is fundamentally different from frequentist statistics. It is the basis of many modern ML models such as Naive Bayes and Bayesian neural networks."
+ },
+ "Statistics › Xác suất có điều kiện và Bayes": {
+  "ten": "Conditional Probability and Bayes",
+  "moTa": "You can calculate and explain conditional probability."
+ },
+ "Statistics › Phân phối hay gặp": {
+  "ten": "Common Distributions",
+  "moTa": "You can recognize which distribution fits your data."
+ },
+ "Statistics › Khoảng tin cậy và kiểm định": {
+  "ten": "Confidence Intervals and Tests",
+  "moTa": "You can run tests and write honest conclusions."
+ },
+ "Statistics › Thiết kế thử nghiệm A/B": {
+  "ten": "Designing A/B Tests",
+  "moTa": "You can design an A/B test with a sample size."
+ },
+ "Statistics › Dự án: báo cáo thống kê trọn vẹn": {
+  "ten": "Project: A Complete Statistical Report",
+  "moTa": "You have a reproducible statistical report."
+ },
+ "Statistics › Thực hành chặng: Statistics": {
+  "ten": "Stage Practice: Statistics",
+  "moTa": "You can do the main work of the \"Statistics\" stage on your own."
+ },
+ "Statistics › Kiểm tra chặng: Statistics": {
+  "ten": "Stage Check: Statistics",
+  "moTa": "You know which parts of \"Statistics\" you have mastered and which to revisit."
+ },
+ "Econometrics › Time Series Analysis": {
+  "ten": "Time Series Analysis",
+  "moTa": "Time series analysis: forecasting, seasonality, and trend. It is used heavily in finance and economics."
+ },
+ "Econometrics › Causal Inference": {
+  "ten": "Causal Inference",
+  "moTa": "Tell correlation from causation, which matters when you make decisions from data."
+ },
+ "Econometrics › Nền tảng Kinh tế lượng (Econometrics Foundations)": {
+  "ten": "Econometrics Foundations",
+  "moTa": "Econometrics gives a rigorous framework for causal inference: OLS, testing assumptions, and handling endogeneity. It helps a data scientist judge a model's reliability beyond plain accuracy."
+ },
+ "Econometrics › Thực hành chặng: Econometrics": {
+  "ten": "Stage Practice: Econometrics",
+  "moTa": "You can do the main work of the \"Econometrics\" stage on your own."
+ },
+ "Econometrics › Kiểm tra chặng: Econometrics": {
+  "ten": "Stage Check: Econometrics",
+  "moTa": "You know which parts of \"Econometrics\" you have mastered and which to revisit."
+ },
+ "Coding › Python cho Data Science": {
+  "ten": "Python for Data Science",
+  "moTa": "Syntax, data structures, and virtual environments: the main language of the field."
+ },
+ "Coding › SQL": {
+  "ten": "SQL",
+  "moTa": "Querying and aggregating data from a database. This skill is required for every data scientist."
+ },
+ "Coding › Pandas & NumPy": {
+  "ten": "Pandas & NumPy",
+  "moTa": "DataFrames, filtering, grouping, and joining, plus high-performance numeric array processing."
+ },
+ "Coding › Git & GitHub cho Data Science": {
+  "ten": "Git & GitHub for Data Science",
+  "moTa": "Git is the industry standard for managing source code. Beyond commit and push, understanding branching, pull requests, and resolving conflicts makes teamwork effective and keeps your pipeline reproducible."
+ },
+ "Coding › AI Engineering & Vibe Coding": {
+  "ten": "AI Engineering & Vibe Coding",
+  "moTa": "Vibe coding is a style of using an AI assistant (Cursor, Copilot, the Claude API) to write code faster. It does not replace foundational knowledge, but it is a practical skill that lets a data scientist prototype and iterate at high speed."
+ },
+ "Coding › Thực hành chặng: Coding": {
+  "ten": "Stage Practice: Coding",
+  "moTa": "You can do the main work of the \"Coding\" stage on your own."
+ },
+ "Coding › Kiểm tra chặng: Coding": {
+  "ten": "Stage Check: Coding",
+  "moTa": "You know which parts of \"Coding\" you have mastered and which to revisit."
+ },
+ "Exploratory Data Analysis › Làm sạch dữ liệu (Data Cleaning)": {
+  "ten": "Data Cleaning",
+  "moTa": "Handling missing values, outliers, and duplicates. In practice, 80% of the time goes here."
+ },
+ "Exploratory Data Analysis › Trực quan hoá (Matplotlib/Seaborn)": {
+  "ten": "Visualization (Matplotlib/Seaborn)",
+  "moTa": "Charts to explore distributions and correlations, and to tell stories with data."
+ },
+ "Exploratory Data Analysis › Jupyter Notebook": {
+  "ten": "Jupyter Notebook",
+  "moTa": "An environment that mixes code, visualization, and notes. It is the standard for doing EDA."
+ },
+ "Exploratory Data Analysis › Trực quan hoá nâng cao (Advanced Visualization)": {
+  "ten": "Advanced Visualization",
+  "moTa": "Beyond basic Matplotlib and Seaborn, you need Plotly for interactive charts, combined with Dash or Streamlit to build dashboards for analysis and for presenting results to stakeholders."
+ },
+ "Exploratory Data Analysis › Đặt câu hỏi trước khi mở dữ liệu": {
+  "ten": "Ask the Question Before You Open the Data",
+  "moTa": "You can write a data brief with a clear decision."
+ },
+ "Exploratory Data Analysis › Dữ liệu gọn gàng": {
+  "ten": "Tidy Data",
+  "moTa": "You can clean data with code you can rerun."
+ },
+ "Exploratory Data Analysis › Đọc quan hệ mà không vội kết luận": {
+  "ten": "Read Relationships Without Jumping to Conclusions",
+  "moTa": "You can describe relationships in the data without overclaiming."
+ },
+ "Exploratory Data Analysis › Thực hành chặng: Exploratory Data Analysis": {
+  "ten": "Stage Practice: Exploratory Data Analysis",
+  "moTa": "You can do the main work of the \"Exploratory Data Analysis\" stage on your own."
+ },
+ "Exploratory Data Analysis › Kiểm tra chặng: Exploratory Data Analysis": {
+  "ten": "Stage Check: Exploratory Data Analysis",
+  "moTa": "You know which parts of \"Exploratory Data Analysis\" you have mastered and which to revisit."
+ },
+ "Machine Learning › scikit-learn": {
+  "ten": "scikit-learn",
+  "moTa": "Regression, classification, clustering, and pipelines: the standard classical ML library."
+ },
+ "Machine Learning › Feature Engineering": {
+  "ten": "Feature Engineering",
+  "moTa": "Normalization, encoding, and creating new features. They often decide model quality more than the algorithm does."
+ },
+ "Machine Learning › Model Evaluation & Cross-Validation": {
+  "ten": "Model Evaluation & Cross-Validation",
+  "moTa": "Train/test split, k-fold CV, and the right metric for each problem (accuracy, F1, AUC, and so on)."
+ },
+ "Machine Learning › Học có giám sát & Không giám sát (Supervised / Unsupervised)": {
+  "ten": "Supervised and Unsupervised Learning",
+  "moTa": "Classification and clustering are the two core branches of ML. You need to choose the right algorithm and evaluate it with suitable metrics (accuracy, F1, silhouette) instead of accuracy alone."
+ },
+ "Machine Learning › Mốc so sánh và chia dữ liệu": {
+  "ten": "Baselines and Data Splits",
+  "moTa": "You can evaluate a model against a sensible baseline."
+ },
+ "Machine Learning › Rò rỉ dữ liệu": {
+  "ten": "Data Leakage",
+  "moTa": "You can detect and prevent data leakage."
+ },
+ "Machine Learning › Cây, rừng và boosting": {
+  "ten": "Trees, Forests, and Boosting",
+  "moTa": "You can choose a model for tabular data."
+ },
+ "Machine Learning › Chọn thước đo và ngưỡng": {
+  "ten": "Choosing Metrics and Thresholds",
+  "moTa": "You can choose a threshold based on real consequences."
+ },
+ "Machine Learning › Giải thích mô hình và công bằng": {
+  "ten": "Explaining Models and Fairness",
+  "moTa": "You can explain a model and state its limits honestly."
+ },
+ "Machine Learning › Dự án: dự đoán có quyết định đi kèm": {
+  "ten": "Project: Predict and Decide",
+  "moTa": "You have a machine learning project tied to a real decision."
+ },
+ "Machine Learning › Thực hành chặng: Machine Learning": {
+  "ten": "Stage Practice: Machine Learning",
+  "moTa": "You can do the main work of the \"Machine Learning\" stage on your own."
+ },
+ "Machine Learning › Kiểm tra chặng: Machine Learning": {
+  "ten": "Stage Check: Machine Learning",
+  "moTa": "You know which parts of \"Machine Learning\" you have mastered and which to revisit."
+ },
+ "Deep Learning › Mạng Nơ-ron (Neural Networks)": {
+  "ten": "Neural Networks",
+  "moTa": "Perceptrons and backpropagation: the foundation of all deep learning."
+ },
+ "Deep Learning › PyTorch / TensorFlow": {
+  "ten": "PyTorch / TensorFlow",
+  "moTa": "The two most popular deep learning frameworks. PyTorch is more common in research."
+ },
+ "Deep Learning › CNN / RNN / Transformer": {
+  "ten": "CNN / RNN / Transformer",
+  "moTa": "Specialized architectures: CNNs for images, RNNs for sequences, and the Transformer, the basis of modern LLMs."
+ },
+ "Deep Learning › Lan truyền ngược & Tối ưu hoá (Backpropagation & Optimization)": {
+  "ten": "Backpropagation and Optimization",
+  "moTa": "Understanding backpropagation helps you debug models and choose a suitable learning rate and loss function instead of tuning blindly. You do not need to implement every layer yourself, but you do need to understand gradient flow to avoid vanishing and exploding gradients."
+ },
+ "Deep Learning › Thực hành chặng: Deep Learning": {
+  "ten": "Stage Practice: Deep Learning",
+  "moTa": "You can do the main work of the \"Deep Learning\" stage on your own."
+ },
+ "Deep Learning › Kiểm tra chặng: Deep Learning": {
+  "ten": "Stage Check: Deep Learning",
+  "moTa": "You know which parts of \"Deep Learning\" you have mastered and which to revisit."
+ },
+ "MLOps & Thực hành › Kaggle (thực hành dataset thật)": {
+  "ten": "Kaggle (Practice on Real Datasets)",
+  "moTa": "Competitions, real datasets, and community notebooks: the best way to practice on real problems."
+ },
+ "MLOps & Thực hành › MLOps": {
+  "ten": "MLOps",
+  "moTa": "Deploy, monitor, and retrain models in production."
+ },
+ "MLOps & Thực hành › Triển khai mô hình (Model Deployment & Serving)": {
+  "ten": "Model Deployment and Serving",
+  "moTa": "A model only has value once it is deployed. Learn to package a model as a REST API with Flask or FastAPI, containerize it with Docker, and use safe deployment strategies such as canary releases and A/B testing."
+ },
+ "MLOps & Thực hành › Nền tảng đám mây cho ML (Cloud Platforms for ML)": {
+  "ten": "Cloud Platforms for ML",
+  "moTa": "Production ML runs on the cloud. Learn to use one platform (AWS SageMaker, Vertex AI, or Azure ML) to train, tune, deploy, and monitor models at scale. This is the most important part of MLOps."
+ },
+ "MLOps & Thực hành › Notebook tái lập được": {
+  "ten": "Reproducible Notebooks",
+  "moTa": "You can deliver an analysis that others can rerun."
+ },
+ "MLOps & Thực hành › Đưa mô hình thành API": {
+  "ten": "Serving a Model as an API",
+  "moTa": "You can serve a model through an API that validates its input."
+ },
+ "MLOps & Thực hành › Theo dõi mô hình sau khi chạy": {
+  "ten": "Monitoring a Model in Use",
+  "moTa": "You have a plan for monitoring a model in use."
+ },
+ "MLOps & Thực hành › Phỏng vấn Data Scientist": {
+  "ten": "Data Scientist Interviews",
+  "moTa": "You can answer a product case with step-by-step reasoning."
+ },
+ "MLOps & Thực hành › Thực hành chặng: MLOps & Thực hành": {
+  "ten": "Stage Practice: MLOps & Practice",
+  "moTa": "You can do the main work of the \"MLOps & Practice\" stage on your own."
+ },
+ "MLOps & Thực hành › Kiểm tra chặng: MLOps & Thực hành": {
+  "ten": "Stage Check: MLOps & Practice",
+  "moTa": "You know which parts of \"MLOps & Practice\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: mô hình dự báo có báo cáo trung thực": {
+  "ten": "Project: A Forecasting Model with an Honest Report",
+  "moTa": "You have a complete, reproducible data science project."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

@@ -220,7 +220,7 @@
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 SQL nâng cao (1): hàm cửa sổ, khung, CTE và CTE đệ quy (slide 1–12)",
-    "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
+    "nguon": "Database Systems · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "DBI202"
@@ -401,7 +401,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -409,7 +409,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -927,7 +927,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -952,7 +952,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -1325,7 +1325,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-quiz-3",
     "ten": "Quiz 3 — Spark & xử lý",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "quiz",
     "academy": true,
     "ma": "BDI302c"
@@ -1333,7 +1333,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-quiz-1",
     "ten": "Quiz 1 — Giới thiệu & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "quiz",
     "academy": true,
     "ma": "BDI302c"

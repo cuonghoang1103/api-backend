@@ -746,7 +746,7 @@
    {
     "href": "/courses/git/learn?lessonSlug=git-kd-4-truong-nhom-tao-repo",
     "ten": "KĐ.4 — Trưởng nhóm tạo repo: trên github.com hoặc từ terminal",
-    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "nguon": "Git & GitHub · Khởi động nhanh",
     "kieu": "video"
    }
   ]
@@ -3548,7 +3548,7 @@
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    }
@@ -3848,7 +3848,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs7-2",
     "ten": "⭐ CS.7 — 📑 Học theo từng slide · Mẫu thiết kế (2): Strategy, Factory, Singleton, Builder, Observer, Template (slide 13–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -5495,7 +5495,7 @@
   ]
  },
  "Nền tảng Internet › Thực hành chặng: Nền tảng Internet": {
-  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố**: Lab chương 3 (phần 3 dự án xuyên khoá): vẽ bản đồ ủy quyền của LabFlow, thêm bản ghi cho đợt ra mắt mà không làm hỏng vùng, chuyển api sang máy chủ mới theo đúng thứ tự TTL và đo lại, chẩn đoán hai sự cố cài sẵn (ủy quyề.\n- **Mốc dự án 2 — Mọi trang bằng HTML ngữ nghĩa**: Mốc dự án 2/15 — áp kiến thức Chương 2 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 3 — Bố cục và giao diện trên mọi màn hình**: Mốc dự án 3/15 — áp kiến thức Chương 3 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Domains, DNS & TLS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố**: Lab chương 3 (phần 3 dự án xuyên khoá): vẽ bản đồ uỷ quyền của LabFlow, thêm bản ghi cho đợt ra mắt mà không làm hỏng vùng, chuyển api sang máy chủ mới theo đúng thứ tự TTL và đo lại, chẩn đoán hai sự cố cài sẵn (uỷ quyề.\n- **Mốc dự án 2 — Mọi trang bằng HTML ngữ nghĩa**: Mốc dự án 2/15 — áp kiến thức Chương 2 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 3 — Bố cục và giao diện trên mọi màn hình**: Mốc dự án 3/15 — áp kiến thức Chương 3 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Domains, DNS & TLS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-6-lab-dns-labflow",
@@ -6180,11 +6180,11 @@
   }
  },
  "Mở rộng Database (Scaling) › Thực hành chặng: Mở rộng Database": {
-  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 3 — Server đầu tiên không framework**: Mốc dự án 3/18 (sau Chương 3 — Module lõi): Server đầu tiên không framework — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Prisma ORM**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 3 — Server đầu tiên không framework**: Mốc dự án 3/18 (sau Chương 3 — Module lõi): Server đầu tiên không framework — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Prisma ORM**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
-    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
     "nguon": "PostgreSQL · Chương 15",
     "kieu": "lab"
    },

@@ -1,0 +1,664 @@
+{
+ "_": {
+  "ten": "Game Developer",
+  "moTa": "The full game developer path: game math, choosing a language, game engines (Unity, Unreal, Godot), physics and collision, computer graphics and graphics APIs, game AI, optimization and multi-platform publishing."
+ },
+ "_chang": {
+  "Toán học cho Game": {
+   "ten": "Game Math",
+   "tenNgan": "Game Math"
+  },
+  "Chọn ngôn ngữ & Game Loop": {
+   "ten": "Choosing a Language & Game Loop",
+   "tenNgan": "Language & Game Loop"
+  },
+  "Game Engine": {
+   "ten": "Game Engine",
+   "tenNgan": "Game Engine"
+  },
+  "Vật lý & Va chạm (Game Physics)": {
+   "ten": "Physics & Collision",
+   "tenNgan": "Physics & Collision"
+  },
+  "Đồ hoạ máy tính": {
+   "ten": "Computer Graphics",
+   "tenNgan": "Computer Graphics"
+  },
+  "Graphics API": {
+   "ten": "Graphics API",
+   "tenNgan": "Graphics API"
+  },
+  "Game AI": {
+   "ten": "Game AI",
+   "tenNgan": "Game AI"
+  },
+  "Âm thanh, Animation & Tối ưu": {
+   "ten": "Audio, Animation & Optimization",
+   "tenNgan": "Audio & Animation"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Toán học cho Game › Linear Algebra (Vector/Matrix)": {
+  "ten": "Linear Algebra (Vector/Matrix)",
+  "moTa": "Vectors, matrices, and linear transformations: the basis of all movement and cameras in games."
+ },
+ "Toán học cho Game › Affine & Geometric Transformations": {
+  "ten": "Affine & Geometric Transformations",
+  "moTa": "Translation, rotation, and scale, plus quaternions for rotation without gimbal lock."
+ },
+ "Toán học cho Game › Curves (Bezier/Spline)": {
+  "ten": "Curves (Bezier/Spline)",
+  "moTa": "Smooth curves for camera paths, animation, and procedural generation."
+ },
+ "Toán học cho Game › Client Side Development": {
+  "ten": "Client Side Development",
+  "moTa": "Build all the logic that runs on the player's machine: input handling, rendering, client-side networking, and state sync. A clear split between client and server helps you design a robust game, prevent cheating, and improve the player's experience."
+ },
+ "Toán học cho Game › Game Mathematics": {
+  "ten": "Game Mathematics",
+  "moTa": "Math underpins everything in a game: physics, graphics, and AI. An overview of the main branches (linear algebra, geometry, calculus) gives you direction before you go deep into each one."
+ },
+ "Toán học cho Game › Quaternion": {
+  "ten": "Quaternion",
+  "moTa": "Quaternions represent 3D rotation more compactly than matrices, avoid the gimbal lock of Euler angles, and interpolate smoothly between two rotations. You need them for cameras, characters, and animation in 3D space."
+ },
+ "Toán học cho Game › Euler Angle": {
+  "ten": "Euler Angle",
+  "moTa": "Euler angles represent a rotation as three angles (pitch, yaw, roll). They are intuitive and easy to understand but prone to gimbal lock. Know them well to read input, set up cameras, and debug rotations."
+ },
+ "Toán học cho Game › Đa giác (Polygon)": {
+  "ten": "Polygons",
+  "moTa": "A polygon is a set of vertices joined in order into a closed shape, the most basic unit of every 2D and 3D mesh. Understanding polygon count, triangulation, convex vs concave, and winding order helps you optimize meshes and avoid rendering errors."
+ },
+ "Toán học cho Game › Đa diện (Polyhedron)": {
+  "ten": "Polyhedra",
+  "moTa": "A polyhedron is a 3D solid bounded by polygonal faces, the standard way to represent object meshes in games. Knowing the Euler characteristic and BSP trees helps you process space and optimize visibility."
+ },
+ "Toán học cho Game › Phép biến đổi tuyến tính (Linear Transformation)": {
+  "ten": "Linear Transformations",
+  "moTa": "Transform vectors by matrix multiplication to rotate, scale, and shear objects in 2D/3D space."
+ },
+ "Toán học cho Game › Không gian Affine": {
+  "ten": "Affine Space",
+  "moTa": "A linear space extended with translation, where parallel lines stay parallel. It is the mathematical basis for coordinate systems and coordinate transforms in games."
+ },
+ "Toán học cho Game › Đường cong Hermite": {
+  "ten": "Hermite Curves",
+  "moTa": "A curve defined by the positions of its two endpoints and a tangent vector at each end. Use it for smooth flight paths, camera paths, or animation."
+ },
+ "Toán học cho Game › Đường cong Catmull-Rom Spline": {
+  "ten": "Catmull-Rom Splines",
+  "moTa": "A smooth curve that passes through every control point, with no manual tangents. Common for natural camera paths, race tracks, and spline-based animation."
+ },
+ "Toán học cho Game › Phép chiếu phối cảnh (Perspective Projection)": {
+  "ten": "Perspective Projection",
+  "moTa": "Projects 3D points onto a 2D plane so that distant objects look smaller, much like the human eye sees. It is the standard projection for 3D games and rendering systems."
+ },
+ "Toán học cho Game › Phép chiếu trực giao (Orthogonal Projection)": {
+  "ten": "Orthogonal Projection",
+  "moTa": "A parallel projection onto a plane, with no size change over distance. Used in 2D games, UI overlays, and level editors."
+ },
+ "Toán học cho Game › Thực hành chặng: Toán học cho Game": {
+  "ten": "Stage Practice: Game Math",
+  "moTa": "You can do the main work of the \"Game Math\" stage on your own."
+ },
+ "Toán học cho Game › Kiểm tra chặng: Toán học cho Game": {
+  "ten": "Stage Check: Game Math",
+  "moTa": "You know which parts of \"Game Math\" you have mastered and which to revisit."
+ },
+ "Chọn ngôn ngữ & Game Loop › C# / C++ / Rust": {
+  "ten": "C# / C++ / Rust",
+  "moTa": "C# for Unity, C++ for Unreal or a custom engine, Rust for newer high-performance engines (Bevy)."
+ },
+ "Chọn ngôn ngữ & Game Loop › Game Loop & Design Patterns": {
+  "ten": "Game Loop & Design Patterns",
+  "moTa": "Update/render, delta time, and the design patterns games rely on (Object Pool, State, Observer)."
+ },
+ "Chọn ngôn ngữ & Game Loop › Python cho phát triển Game": {
+  "ten": "Python for Game Development",
+  "moTa": "Python is not used for core gameplay, but it is very strong for tooling, automation, procedural generation, and AI prototyping. Use Pygame for quick prototypes, and Python scripting in Blender, Maya, and build pipeline tools."
+ },
+ "Chọn ngôn ngữ & Game Loop › C# trong Unity": {
+  "ten": "C# in Unity",
+  "moTa": "C# is Unity's main language. Know LINQ for querying collections, async/await for asynchronous I/O, coroutines for per-frame logic, and the Unity API (MonoBehavior lifecycle) to write clean, efficient gameplay code."
+ },
+ "Chọn ngôn ngữ & Game Loop › C/C++ trong Unreal và Engine tùy chỉnh": {
+  "ten": "C/C++ in Unreal and Custom Engines",
+  "moTa": "C++ is the foundation of Unreal Engine and most AAA engines. The core skills are manual memory management, smart pointers and managed references (TSharedPtr, UPROPERTY), template metaprogramming, and Unreal's reflection system (UCLASS, UPROPERTY)."
+ },
+ "Chọn ngôn ngữ & Game Loop › GDScript cho Godot": {
+  "ten": "GDScript for Godot",
+  "moTa": "GDScript is Godot's native language, with readable Python-like syntax and deep integration with the scene system and signals. It lets you prototype fast, and you can still use C# and C++ in the same project when you need performance."
+ },
+ "Chọn ngôn ngữ & Game Loop › Rust cho phát triển Game": {
+  "ten": "Rust for Game Development",
+  "moTa": "Rust matches C++ performance, and its ownership system rules out memory-safety errors and data races at compile time. The Bevy engine (ECS-based, pure Rust) is growing fast; Rust suits subsystems where safety matters."
+ },
+ "Chọn ngôn ngữ & Game Loop › Ngôn ngữ lập trình cho Game": {
+  "ten": "Programming Languages for Games",
+  "moTa": "Choose a language by platform and goal: C++ for AAA performance, C# for fast development in Unity, Rust for memory-safe systems."
+ },
+ "Chọn ngôn ngữ & Game Loop › Thực hành chặng: Chọn ngôn ngữ & Game Loop": {
+  "ten": "Stage Practice: Language & Game Loop",
+  "moTa": "You can do the main work of the \"Language & Game Loop\" stage on your own."
+ },
+ "Chọn ngôn ngữ & Game Loop › Kiểm tra chặng: Chọn ngôn ngữ & Game Loop": {
+  "ten": "Stage Check: Language & Game Loop",
+  "moTa": "You know which parts of \"Language & Game Loop\" you have mastered and which to revisit."
+ },
+ "Game Engine › Unity": {
+  "ten": "Unity",
+  "moTa": "The most popular engine: C#, GameObjects, scenes, and a large asset ecosystem."
+ },
+ "Game Engine › Unreal Engine": {
+  "ten": "Unreal Engine",
+  "moTa": "Leading AAA graphics, with Blueprint (visual scripting) and C++."
+ },
+ "Game Engine › Godot": {
+  "ten": "Godot",
+  "moTa": "A lightweight open-source engine with GDScript. Completely free, with no royalties."
+ },
+ "Game Engine › Kiến trúc Game Engine": {
+  "ten": "Game Engine Architecture",
+  "moTa": "Learn the overall architecture of a game engine: the Entity-Component-System (ECS), the frame lifecycle, resource management, the scene graph, and how subsystems (render, physics, audio) interact. This is the basis for using any engine well."
+ },
+ "Game Engine › Lập trình Native cho Game": {
+  "ten": "Native Programming for Games",
+  "moTa": "Native programming in C/C++ gives you direct control over memory, pointers, and hardware. You need it to build a custom engine, optimize hot paths, or work on an AAA codebase."
+ },
+ "Game Engine › Unity 3D nâng cao": {
+  "ten": "Advanced Unity 3D",
+  "moTa": "Go deep into Unity's DOTS (Data-Oriented Technology Stack): the Entity Component System, the Unity Job System for parallel work, the Burst Compiler that turns code into native SIMD, and Addressables for efficient resource management."
+ },
+ "Game Engine › Thực hành chặng: Game Engine": {
+  "ten": "Stage Practice: Game Engine",
+  "moTa": "You can do the main work of the \"Game Engine\" stage on your own."
+ },
+ "Game Engine › Kiểm tra chặng: Game Engine": {
+  "ten": "Stage Check: Game Engine",
+  "moTa": "You know which parts of \"Game Engine\" you have mastered and which to revisit."
+ },
+ "Vật lý & Va chạm (Game Physics) › Dynamics (Force/Velocity/Acceleration)": {
+  "ten": "Dynamics (Force/Velocity/Acceleration)",
+  "moTa": "Simulate real motion: force, velocity, acceleration, and moment of inertia."
+ },
+ "Vật lý & Va chạm (Game Physics) › Collision Detection (AABB/SAT/GJK)": {
+  "ten": "Collision Detection (AABB/SAT/GJK)",
+  "moTa": "From simple bounding volumes (AABB) to exact algorithms (SAT/GJK) for complex shapes."
+ },
+ "Vật lý & Va chạm (Game Physics) › Rigidbody & Input (Unity/Unreal)": {
+  "ten": "Rigidbody & Input (Unity/Unreal)",
+  "moTa": "Use the engine's built-in physics: rigidbodies, joints, and player input handling."
+ },
+ "Vật lý & Va chạm (Game Physics) › Center of Mass": {
+  "ten": "Center of Mass",
+  "moTa": "The center of mass is the point where an object's whole mass balances, and where a force produces pure translation. It matters for ragdolls, cars, ships, and any object with a complex mass distribution."
+ },
+ "Vật lý & Va chạm (Game Physics) › Moment of Inertia": {
+  "ten": "Moment of Inertia",
+  "moTa": "The moment of inertia measures how strongly an object resists rotation, and depends on how its mass is spread around the axis. Know it well to simulate a car rolling over, a spinning rocket, or any realistic rotating object."
+ },
+ "Vật lý & Va chạm (Game Physics) › Khớp nối (Joints) trong vật lý game": {
+  "ten": "Joints in Game Physics",
+  "moTa": "Learn the joint types (hinge, distance, fixed, spring) that constrain and connect physics objects. Joints are the basis for simulating chains, machinery, and complex objects in games."
+ },
+ "Vật lý & Va chạm (Game Physics) › Vận tốc góc (Angular Velocity)": {
+  "ten": "Angular Velocity",
+  "moTa": "Angular velocity describes how fast and in which direction an object rotates around an axis in 3D space. Understanding it helps you accurately simulate objects that roll, spin, and turn in a game."
+ },
+ "Vật lý & Va chạm (Game Physics) › Lực đẩy nổi (Buoyancy)": {
+  "ten": "Buoyancy",
+  "moTa": "Calculate the Archimedes force on an object submerged in a fluid, based on the volume of fluid it displaces. You need it for boating games, swimming, and water simulation."
+ },
+ "Vật lý & Va chạm (Game Physics) › Độ đàn hồi (Restitution)": {
+  "ten": "Restitution",
+  "moTa": "Restitution sets how much an object bounces back after a collision, from perfectly elastic to perfectly inelastic. This parameter controls how natural it feels when a ball bounces, an object falls, or things collide."
+ },
+ "Vật lý & Va chạm (Game Physics) › Ma sát (Friction)": {
+  "ten": "Friction",
+  "moTa": "Friction arises when two surfaces touch and slide or roll over each other. Tune the static and dynamic friction coefficients to make character and vehicle movement feel real."
+ },
+ "Vật lý & Va chạm (Game Physics) › Tính lồi (Convexity) — Convex vs Concave": {
+  "ten": "Convexity: Convex vs Concave",
+  "moTa": "Tell convex shapes, where every segment between two points stays inside the shape, from concave ones. Most physics engines fully support only convex shapes, so you must be able to spot and handle concave ones."
+ },
+ "Vật lý & Va chạm (Game Physics) › Bao lồi (Convex Hull)": {
+  "ten": "Convex Hull",
+  "moTa": "A convex hull is the smallest convex polygon or polyhedron that encloses a set of points or a shape. It is a common intermediate step for approximating complex shapes in collision algorithms and geometric computation."
+ },
+ "Vật lý & Va chạm (Game Physics) › Phân rã lồi (Convex Decomposition)": {
+  "ten": "Convex Decomposition",
+  "moTa": "Split a complex concave shape into a set of simpler convex shapes that physics and collision algorithms can handle. You need it to simulate objects with grooves, holes, or irregular shapes."
+ },
+ "Vật lý & Va chạm (Game Physics) › Broad Phase — Phát hiện va chạm sơ bộ": {
+  "ten": "Broad Phase: Coarse Collision Detection",
+  "moTa": "The first stage of the collision detection pipeline. It uses spatial structures (AABB tree, spatial hash) to quickly discard pairs of objects that cannot collide, which greatly cuts the number of computations."
+ },
+ "Vật lý & Va chạm (Game Physics) › Narrow Phase — Kiểm tra va chạm chính xác": {
+  "ten": "Narrow Phase: Exact Collision Checks",
+  "moTa": "After the broad phase, the narrow phase tests each candidate pair with geometric algorithms (SAT, GJK, ray casting). This stage decides exactly whether there is a collision and computes the contact points."
+ },
+ "Vật lý & Va chạm (Game Physics) › Giao nhau hình học (Intersection)": {
+  "ten": "Geometric Intersection",
+  "moTa": "The basic intersection tests between primitives: ray-sphere, ray-AABB, sphere-sphere, plane-plane, point-in-polygon. They are the mathematical basis for every more complex collision algorithm."
+ },
+ "Vật lý & Va chạm (Game Physics) › Thuật toán SAT (Separating Axis Theorem)": {
+  "ten": "SAT (Separating Axis Theorem)",
+  "moTa": "SAT checks whether a separating axis exists between two convex shapes. If there is none, the two shapes definitely collide. SAT is the most common algorithm for box and polygon collisions."
+ },
+ "Vật lý & Va chạm (Game Physics) › Thuật toán GJK (Gilbert–Johnson–Keerthi)": {
+  "ten": "GJK (Gilbert-Johnson-Keerthi)",
+  "moTa": "GJK uses the Minkowski difference and iterates on an approximating simplex to decide whether two convex shapes intersect and how far apart they are. It is fast and common in most modern physics engines."
+ },
+ "Vật lý & Va chạm (Game Physics) › Thuật toán EPA (Expanding Polytope Algorithm)": {
+  "ten": "EPA (Expanding Polytope Algorithm)",
+  "moTa": "EPA expands the polytope from GJK to find the exact penetration depth and collision normal. Its output is the data you need for collision response and accurate physics."
+ },
+ "Vật lý & Va chạm (Game Physics) › Thể tích bao (Bounding Volume)": {
+  "ten": "Bounding Volumes",
+  "moTa": "A bounding volume (AABB, OBB, sphere, k-DOP) is a simple shape that encloses a complex object and allows fast rejection in the broad phase. Choosing the right type balances accuracy against computation cost."
+ },
+ "Vật lý & Va chạm (Game Physics) › OBB (Oriented Bounding Box)": {
+  "ten": "OBB (Oriented Bounding Box)",
+  "moTa": "An OBB is a bounding box that can rotate freely, so it fits an object more tightly than an axis-aligned AABB. Common in collisions for characters, vehicles, and other objects with their own orientation."
+ },
+ "Vật lý & Va chạm (Game Physics) › Phân vùng không gian (Spatial Partitioning)": {
+  "ten": "Spatial Partitioning",
+  "moTa": "Structures that divide space (quadtree, octree, grid, BSP) let you quickly query the objects in a region. You need them to scale up the number of objects in a game without hurting collision performance."
+ },
+ "Vật lý & Va chạm (Game Physics) › Thuật toán Sort & Sweep": {
+  "ten": "Sort and Sweep",
+  "moTa": "Sort and sweep orders AABBs along an axis, then sweeps across to discard pairs that do not overlap. It is simple and efficient, and often used in the broad phase of physics engines (Box2D, PhysX)."
+ },
+ "Vật lý & Va chạm (Game Physics) › BVH (Bounding Volume Hierarchy)": {
+  "ten": "BVH (Bounding Volume Hierarchy)",
+  "moTa": "A BVH organizes bounding volumes in a parent-child tree, so branches that cannot collide are discarded early. It is a standard structure in ray tracing, physics engines, and collision detection."
+ },
+ "Vật lý & Va chạm (Game Physics) › Cây thể tích bao (Bounding Volume Tree)": {
+  "ten": "Bounding Volume Trees",
+  "moTa": "DBVH (Dynamic Bounding Volume Hierarchy) and DBVT trees cut collision checks from O(n²) to nearly O(n log n) by organizing objects by region of space, so a game with thousands of objects still runs smoothly."
+ },
+ "Vật lý & Va chạm (Game Physics) › Phát hiện va chạm liên tục (CCD)": {
+  "ten": "Continuous Collision Detection (CCD)",
+  "moTa": "CCD detects collisions for bullets and other fast objects so they do not pass through thin objects. The Time of Impact (TOI) method computes exactly when the collision happens along the path of motion."
+ },
+ "Vật lý & Va chạm (Game Physics) › Frustum": {
+  "ten": "Frustum",
+  "moTa": "Understand the view frustum: the truncated pyramid that bounds the space the camera can see. It is the basis for culling and clipping, and helps you optimize rendering by skipping objects out of view."
+ },
+ "Vật lý & Va chạm (Game Physics) › Clipping": {
+  "ten": "Clipping",
+  "moTa": "Learn clipping and the scissor test, which cut away geometry outside the viewport or scissor rect. This makes sure pixels are drawn only within the screen area."
+ },
+ "Vật lý & Va chạm (Game Physics) › Visibility and Occlusion": {
+  "ten": "Visibility and Occlusion",
+  "moTa": "Learn the principles of visibility and occlusion: object A hides object B from the camera. Understanding this helps you design an effective culling system."
+ },
+ "Vật lý & Va chạm (Game Physics) › Occluder": {
+  "ten": "Occluder",
+  "moTa": "Learn about occluders: objects large enough and close enough to the camera to hide what is behind them. They are the main candidates for occlusion culling, which cuts draw calls significantly."
+ },
+ "Vật lý & Va chạm (Game Physics) › Culling": {
+  "ten": "Culling",
+  "moTa": "Learn the types of culling: backface culling, frustum culling, and occlusion culling. They reduce the number of rendered objects by dropping what is not needed, which raises FPS significantly."
+ },
+ "Vật lý & Va chạm (Game Physics) › Cascaded": {
+  "ten": "Cascaded",
+  "moTa": "Learn Cascaded Shadow Maps (CSM), which split the shadow map into several regions by distance from the camera. This solves the problem of shadow map resolution being unevenly spread over distance."
+ },
+ "Vật lý & Va chạm (Game Physics) › Cube": {
+  "ten": "Cube",
+  "moTa": "Learn cube maps: six-sided textures that surround a point, used for environment mapping, reflections, and point light shadows. They are a very common texture format in 3D rendering."
+ },
+ "Vật lý & Va chạm (Game Physics) › Horizon": {
+  "ten": "Horizon",
+  "moTa": "Learn about the horizon: the farthest point the eye can see, which relates to the skybox, fog distance, and LOD. It helps you set a sensible view distance for each type of game."
+ },
+ "Vật lý & Va chạm (Game Physics) › Vận tốc tuyến tính (Linear Velocity)": {
+  "ten": "Linear Velocity",
+  "moTa": "The derivative of position over time, describing how fast an object moves and in which direction. It is the basis for movement systems, physics simulation, and momentum in games."
+ },
+ "Vật lý & Va chạm (Game Physics) › Hướng (Orientation)": {
+  "ten": "Orientation",
+  "moTa": "Represent an object's rotation state with a quaternion, Euler angles, or a matrix. Used in camera systems, rigidbody physics, and character control in 3D space."
+ },
+ "Vật lý & Va chạm (Game Physics) › Thực hành chặng: Vật lý & Va chạm": {
+  "ten": "Stage Practice: Physics & Collision",
+  "moTa": "You can do the main work of the \"Physics & Collision\" stage on your own."
+ },
+ "Vật lý & Va chạm (Game Physics) › Kiểm tra chặng: Vật lý & Va chạm": {
+  "ten": "Stage Check: Physics & Collision",
+  "moTa": "You know which parts of \"Physics & Collision\" you have mastered and which to revisit."
+ },
+ "Đồ hoạ máy tính › 2D: Sprite & Tilemap": {
+  "ten": "2D: Sprite & Tilemap",
+  "moTa": "Sprites, frame-by-frame animation, tilemaps, and the 2D camera."
+ },
+ "Đồ hoạ máy tính › 3D: Mesh, Material & Lighting": {
+  "ten": "3D: Mesh, Material & Lighting",
+  "moTa": "Meshes, materials/shaders, lighting (directional/point/spot), and the 3D camera."
+ },
+ "Đồ hoạ máy tính › Graphics Pipeline (Rasterization/Shading)": {
+  "ten": "Graphics Pipeline (Rasterization/Shading)",
+  "moTa": "Vertex → rasterize → fragment shading → framebuffer. Understand it to write shaders correctly."
+ },
+ "Đồ hoạ máy tính › Nền tảng Đồ hoạ máy tính": {
+  "ten": "Computer Graphics Foundations",
+  "moTa": "The core principles together: geometric modeling, lighting and shading, rasterization, ray tracing, texture mapping, and animation. This is the framework for understanding any rendering system in depth."
+ },
+ "Đồ hoạ máy tính › Lý thuyết màu sắc (Color)": {
+  "ten": "Color Theory",
+  "moTa": "Learn about color spaces (RGB, HSV, CMYK), bit depth, and gamma correction. This is the basis for working with shaders and producing correct visual effects."
+ },
+ "Đồ hoạ máy tính › Thị giác & Nhận thức hình ảnh (Visual Perception)": {
+  "ten": "Visual Perception",
+  "moTa": "Learn about contrast sensitivity, persistence of vision, absolute and relative brightness, and the Mach band effect. This helps you design visual effects that look right to the human eye."
+ },
+ "Đồ hoạ máy tính › Stencil Shadow Volume": {
+  "ten": "Stencil Shadow Volume",
+  "moTa": "Shadow volumes use the stencil buffer to create precise hard shadows, whereas shadow maps can be filtered to create soft ones. The Carmack's reverse technique (z-fail) keeps shadows correct even when the camera is inside a shadow volume."
+ },
+ "Đồ hoạ máy tính › Physically-Based Rendering (PBR)": {
+  "ten": "Physically-Based Rendering (PBR)",
+  "moTa": "PBR uses physical BRDFs (Cook-Torrance, GGX) to simulate how light interacts with surfaces more accurately than empirical methods. It ensures energy conservation: reflected and diffused energy never exceeds incoming energy."
+ },
+ "Đồ hoạ máy tính › Translucency & Transparency": {
+  "ten": "Translucency & Transparency",
+  "moTa": "Transparency handles see-through materials (glass, water) with ray refraction and alpha blending. Translucency simulates light passing through semi-transparent materials (wax, leaves) with subsurface scattering, which requires measuring distance and scattering."
+ },
+ "Đồ hoạ máy tính › Conservation of Energy trong Shading": {
+  "ten": "Conservation of Energy in Shading",
+  "moTa": "Energy conservation ensures that the total diffuse and specular light reflected never exceeds the incoming energy. Breaking this rule gives you materials brighter than the light source, a clear violation of physics. It matters most in PBR."
+ },
+ "Đồ hoạ máy tính › Metallicity (Metalness)": {
+  "ten": "Metallicity (Metalness)",
+  "moTa": "Metalness is the PBR parameter that decides whether a material is a metal (F0 = base color, diffuse = 0) or a dielectric (F0 constant ~4%, diffuse = albedo). It lets you simulate metals and non-metals in one BRDF framework, which greatly simplifies the artist's workflow."
+ },
+ "Đồ hoạ máy tính › Microsurface Scattering (Microfacet)": {
+  "ten": "Microsurface Scattering (Microfacet)",
+  "moTa": "A microfacet BRDF (Cook-Torrance) models a real surface as a collection of tiny mirrors distributed by a density function (NDF: GGX, Beckmann). Roughness controls how wide the reflection spreads, from a polished mirror (roughness=0) to a rough matte surface (roughness=1), giving realistic scattered light."
+ },
+ "Đồ hoạ máy tính › Phản xạ (Reflection)": {
+  "ten": "Reflection",
+  "moTa": "Light reflects off a surface so that the angle of incidence equals the angle of reflection. This is the basis for specular highlights, environment reflections, and real-time reflection techniques in shaders."
+ },
+ "Đồ hoạ máy tính › Phép chiếu (Projection)": {
+  "ten": "Projection",
+  "moTa": "Transforms 3D coordinates into 2D screen coordinates with a projection matrix. It is a central step of the graphics pipeline and decides how the camera sees the game world."
+ },
+ "Đồ hoạ máy tính › Đồ hoạ máy tính (Computer Graphics)": {
+  "ten": "Computer Graphics",
+  "moTa": "The core theory of how images are made from digital data: the graphics pipeline, rasterization, shading models, lighting, texture mapping, and global illumination in game engines."
+ },
+ "Đồ hoạ máy tính › Thực hành chặng: Đồ hoạ máy tính": {
+  "ten": "Stage Practice: Computer Graphics",
+  "moTa": "You can do the main work of the \"Computer Graphics\" stage on your own."
+ },
+ "Đồ hoạ máy tính › Kiểm tra chặng: Đồ hoạ máy tính": {
+  "ten": "Stage Check: Computer Graphics",
+  "moTa": "You know which parts of \"Computer Graphics\" you have mastered and which to revisit."
+ },
+ "Graphics API › OpenGL / Shader (GLSL)": {
+  "ten": "OpenGL / Shader (GLSL)",
+  "moTa": "A cross-platform graphics API. Write shaders to control rendering yourself."
+ },
+ "Graphics API › DirectX / Vulkan / Metal": {
+  "ten": "DirectX / Vulkan / Metal",
+  "moTa": "DirectX (Windows/Xbox), Vulkan (cross-platform, low-level, high performance), Metal (Apple)."
+ },
+ "Graphics API › Ray Tracing thời gian thực": {
+  "ten": "Real-Time Ray Tracing",
+  "moTa": "Ray tracing simulates the real path of light to create realistic shadows, reflections, refraction, and global illumination. Modern GPUs have RT cores that handle BVH traversal in hardware, combined with denoising to reach 60fps."
+ },
+ "Graphics API › Sampling và Filtering": {
+  "ten": "Sampling and Filtering",
+  "moTa": "Sampling turns a continuous signal into a discrete one; filtering deals with aliasing and blur. Techniques such as SSAA, MSAA, FXAA, TAA, mipmapping, and noise algorithms (Perlin, Simplex) for procedural textures are core rendering knowledge."
+ },
+ "Graphics API › Phương trình Rendering": {
+  "ten": "The Rendering Equation",
+  "moTa": "Kajiya's rendering equation (1986) describes exactly how much light travels from a point in a given direction, combining emission, diffuse BRDF, and specular BRDF. It is the mathematical basis for all physically based rendering."
+ },
+ "Graphics API › Mô hình phản xạ Diffuse và Specular": {
+  "ten": "Diffuse and Specular Reflection Models",
+  "moTa": "Diffuse (Lambertian) reflection scatters light evenly in all directions; specular creates highlights along the reflection direction. Models such as Phong, Blinn-Phong, and GGX microfacet determine how sharp and realistic the highlights are."
+ },
+ "Graphics API › Shader và lập trình GPU": {
+  "ten": "Shaders and GPU Programming",
+  "moTa": "Shaders are programs that run on the GPU. Vertex shaders process vertices, fragment shaders compute pixel color, compute shaders do general-purpose GPU work, and ray tracing shaders serve RTX. Well-written shaders separate a good-looking game from an outstanding one."
+ },
+ "Graphics API › Texture Mapping nâng cao": {
+  "ten": "Advanced Texture Mapping",
+  "moTa": "Texture mapping assigns data to a 3D surface. Normal maps encode surface direction to fake detail; displacement maps change the actual geometry; the PBR workflow (albedo, roughness, metallic, AO) is the industry standard for realistic materials."
+ },
+ "Graphics API › Nguồn sáng (Light Source)": {
+  "ten": "Light Sources",
+  "moTa": "Understand how lights exist as objects in a game engine: the types of light, their properties (intensity, color, range), and how they light the scene."
+ },
+ "Graphics API › Directional Light": {
+  "ten": "Directional Light",
+  "moTa": "Learn directional light: parallel light with no specific origin, used to simulate sunlight. It is essential for setting up outdoor lighting."
+ },
+ "Graphics API › Point Light": {
+  "ten": "Point Light",
+  "moTa": "Learn point lights, which shine evenly in all directions from a single point and attenuate with distance. Use them for light bulbs, flames, and glowing objects."
+ },
+ "Graphics API › Spot Light": {
+  "ten": "Spot Light",
+  "moTa": "Learn spot lights, which shine in a cone with an inner/outer cone angle and falloff. Use them for headlights, stage lights, and flashlights."
+ },
+ "Graphics API › Infinite Light": {
+  "ten": "Infinite Light",
+  "moTa": "Understand infinite (directional) light: parallel light with no origin and no falloff over distance. Use it when the light source is so far away that it is effectively at infinity."
+ },
+ "Graphics API › Lighting and Shadow": {
+  "ten": "Lighting and Shadow",
+  "moTa": "Learn lighting models (Lambert, Phong, Blinn-Phong) and how shadows form when objects block light. This is the basis for understanding the whole lighting system in a game."
+ },
+ "Graphics API › Shadow Map": {
+  "ten": "Shadow Map",
+  "moTa": "Learn shadow mapping: render the scene from the light's point of view, then compare depth. It is an essential technique for accurate shadows in most game engines."
+ },
+ "Graphics API › Bump Mapping": {
+  "ten": "Bump Mapping",
+  "moTa": "Learn bump mapping and normal mapping, which use textures to simulate surface detail (roughness, raised patterns) without adding polygons. They increase visual detail significantly."
+ },
+ "Graphics API › Light": {
+  "ten": "Light",
+  "moTa": "Learn how light really interacts with surfaces: BRDF, energy conservation, attenuation, and Fresnel. This is the basis for writing PBR shaders and physically accurate rendering."
+ },
+ "Graphics API › Shadow": {
+  "ten": "Shadow",
+  "moTa": "An overview of shadows: hard shadows, soft shadows, ambient occlusion, and contact shadows. It helps you understand how shadows add depth and realism to a scene."
+ },
+ "Graphics API › Parallax": {
+  "ten": "Parallax",
+  "moTa": "Learn parallax scrolling and parallax occlusion mapping, which fake depth by shifting layers or surfaces with the viewing angle. Common in 2D games and 3D UI."
+ },
+ "Graphics API › Tone Reproduction": {
+  "ten": "Tone Reproduction",
+  "moTa": "Learn tone mapping, exposure, and the Reinhard operator, which map HDR luminance values to the 0–1 range a screen can display. It is an essential technique for HDR rendering."
+ },
+ "Graphics API › Fog": {
+  "ten": "Fog",
+  "moTa": "Learn the types of fog: linear, exponential, and height-based. Fog creates atmosphere, hides the edges of a scene, and improves performance by hiding distant objects."
+ },
+ "Graphics API › So sánh Graphics API": {
+  "ten": "Comparing Graphics APIs",
+  "moTa": "Each graphics API wraps the GPU hardware with a different abstraction: DirectX for Windows/Xbox, Metal for Apple, Vulkan for high-performance cross-platform work, WebGL for the browser. Your choice strongly affects performance and target platforms."
+ },
+ "Graphics API › DirectX (DX11/DX12)": {
+  "ten": "DirectX (DX11/DX12)",
+  "moTa": "DirectX is Microsoft's proprietary API. DX12 gives low-level GPU access through command queues and descriptor heaps, which cuts CPU overhead significantly compared with DX11. It suits AAA games on Windows and Xbox."
+ },
+ "Graphics API › OpenGL & OpenGL Extensions": {
+  "ten": "OpenGL & OpenGL Extensions",
+  "moTa": "OpenGL is the longest-standing cross-platform API and works as a state machine with draw calls. Its extension mechanism gives access to new GPU features before they are standardized, and it is still widely used on desktops and workstations."
+ },
+ "Graphics API › WebGL & WebGPU": {
+  "ten": "WebGL & WebGPU",
+  "moTa": "WebGL is based on OpenGL ES 2.0 and renders 3D directly in the browser with no plugin. The newer WebGPU offers low-level access similar to Vulkan and is gradually replacing WebGL for web games."
+ },
+ "Graphics API › HLSL Shader Language": {
+  "ten": "HLSL Shader Language",
+  "moTa": "HLSL is the shader language for DirectX and supports many shader stages, from vertex to compute. Its C-like syntax with semantic binding, compile-time checks, and versioned profiles helps you debug and optimize shaders efficiently."
+ },
+ "Graphics API › GLSL Shader Language": {
+  "ten": "GLSL Shader Language",
+  "moTa": "GLSL is the Khronos Group's standard shader language, used for OpenGL, OpenGL ES, and Vulkan (through SPIR-V). Its syntax is more verbose than HLSL but portable across vendors, and it is the main choice for OpenGL/WebGL games."
+ },
+ "Graphics API › OpenGL ES": {
+  "ten": "OpenGL ES",
+  "moTa": "OpenGL ES is a stripped-down version of OpenGL designed for resource-constrained mobile GPUs. It is the basis of WebGL and is widely used on Android; on iOS, Apple has deprecated it in favor of Metal. Knowing ES helps you optimize games for low-end devices."
+ },
+ "Graphics API › Metal API": {
+  "ten": "Metal API",
+  "moTa": "Apple designed Metal to replace OpenGL and OpenGL ES on macOS/iOS, with low-level, near direct-to-GPU access. It integrates deeply with Apple Silicon, has strong compute shader support, and is the API you need for modern iOS games."
+ },
+ "Graphics API › Vulkan & SPIR-V": {
+  "ten": "Vulkan & SPIR-V",
+  "moTa": "Vulkan is a modern cross-platform API that makes you manage resources explicitly but gives you full control of the GPU in return. SPIR-V is the intermediate bytecode between shader code and the GPU driver; it cuts compile time and allows a variety of front-end shader languages."
+ },
+ "Graphics API › Real-time Ray Tracing": {
+  "ten": "Real-Time Ray Tracing",
+  "moTa": "Ray tracing accurately simulates the physics of light by tracing rays from the camera through each pixel, finding where they hit the scene, and computing reflection and refraction. With hardware acceleration (RTX, RDNA2), it reaches interactive speeds in games."
+ },
+ "Graphics API › DirectX Ray Tracing (DXR)": {
+  "ten": "DirectX Ray Tracing (DXR)",
+  "moTa": "DXR extends DirectX 12 with ray tracing stages in the pipeline (raytracing shaders, acceleration structures, ray queries). It enables hybrid rendering, which combines rasterization with ray-traced shadows, reflections, and global illumination."
+ },
+ "Graphics API › Vulkan Ray Tracing": {
+  "ten": "Vulkan Ray Tracing",
+  "moTa": "Vulkan Ray Tracing (the VK_KHR_ray_tracing extensions) provides acceleration structures, a ray tracing pipeline, and ray queries like DXR, but cross-platform. It supports Linux, Android, and all the GPU vendors, so it suits multi-platform games."
+ },
+ "Graphics API › NVIDIA OptiX": {
+  "ten": "NVIDIA OptiX",
+  "moTa": "OptiX is NVIDIA's API layer for GPU ray tracing and uses its dedicated RT cores. It offers automatic acceleration structures, intersection shaders, and built-in denoising, and suits both games and offline rendering."
+ },
+ "Graphics API › Kỹ thuật Rendering nâng cao (Advanced Rendering)": {
+  "ten": "Advanced Rendering Techniques",
+  "moTa": "Modern rendering techniques that go beyond basic rasterization: real-time ray tracing, path tracing, global illumination, physically based shading, SSR, post-processing, and temporal upscaling."
+ },
+ "Graphics API › Thực hành chặng: Graphics API": {
+  "ten": "Stage Practice: Graphics API",
+  "moTa": "You can do the main work of the \"Graphics API\" stage on your own."
+ },
+ "Graphics API › Kiểm tra chặng: Graphics API": {
+  "ten": "Stage Check: Graphics API",
+  "moTa": "You know which parts of \"Graphics API\" you have mastered and which to revisit."
+ },
+ "Game AI › State Machine & Behavior Tree": {
+  "ten": "State Machine & Behavior Tree",
+  "moTa": "Control NPC behavior: state machines for simple cases, behavior trees for more complex AI."
+ },
+ "Game AI › Pathfinding (A*) & Decision Making": {
+  "ten": "Pathfinding (A*) & Decision Making",
+  "moTa": "Find the shortest path for a moving NPC; use minimax for adversarial games (chess and similar)."
+ },
+ "Game AI › Cây quyết định (Decision Tree)": {
+  "ten": "Decision Trees",
+  "moTa": "A decision tree is an if-then structure that picks an action from an evaluation of the game state, often used for AI that chooses behavior quickly. It is simple and easy to design in a visual tool, so it suits simple NPCs in indie games."
+ },
+ "Game AI › Behavior Tree": {
+  "ten": "Behavior Tree",
+  "moTa": "A behavior tree organizes AI into a hierarchy of selector, sequence, and decorator nodes, so complex logic stays readable. It is the de facto standard in AAA games for NPCs with many flexible behaviors."
+ },
+ "Game AI › Fuzzy Logic": {
+  "ten": "Fuzzy Logic",
+  "moTa": "Fuzzy logic replaces boolean true/false with a degree of truth (0→1), so AI can make softer decisions. For example, an enemy is \"a little scared\" instead of \"scared or not scared\", which makes its behavior more natural and harder to predict."
+ },
+ "Game AI › Markov System": {
+  "ten": "Markov System",
+  "moTa": "Markov chains model state transitions with probabilities and do not need the full history. Use them for procedural animation, dialogue systems, and AI with behavior patterns that do not fully repeat, which makes it harder to predict."
+ },
+ "Game AI › Goal-Oriented Behavior": {
+  "ten": "Goal-Oriented Behavior",
+  "moTa": "Goal-Oriented Action Planning (GOAP) lets AI plan its own sequence of actions to reach a goal from the current world state. The AI works out how to adapt instead of following a hard-coded behavior list as in a behavior tree."
+ },
+ "Game AI › Board Game AI": {
+  "ten": "Board Game AI",
+  "moTa": "Board game AI uses game tree search to find the best move in turn-based games. Minimax is the basic algorithm, and alpha-beta pruning speeds it up by cutting branches that do not affect the result."
+ },
+ "Game AI › Thuật toán Minimax": {
+  "ten": "Minimax Algorithm",
+  "moTa": "Minimax assumes the opponent plays optimally and finds the move that maximizes your utility while the opponent tries to minimize it. The evaluation function decides how good the AI is, so you need to design heuristics that fit each game."
+ },
+ "Game AI › Alpha-Beta Pruning": {
+  "ten": "Alpha-Beta Pruning",
+  "moTa": "Alpha-beta pruning drops branches of the game tree that cannot affect the final result, which cuts the O(b^d) complexity significantly. It is an essential technique for a chess or board game AI to reach a reasonable depth."
+ },
+ "Game AI › Steering Behavior & Movement": {
+  "ten": "Steering Behavior & Movement",
+  "moTa": "Steering behaviors model how a character moves on its own using vector forces such as seek, flee, arrive, wander, and wall avoidance. They are light and real-time and need no pathfinding each frame, so they suit crowd simulation and NPC movement."
+ },
+ "Game AI › Monte Carlo Tree Search (MCTS)": {
+  "ten": "Monte Carlo Tree Search (MCTS)",
+  "moTa": "MCTS combines tree search with random simulation to evaluate moves in complex states. It lets game AI make strategic decisions without searching the whole state space, and it underpins systems such as AlphaGo."
+ },
+ "Game AI › Naive Bayes Classifier trong Game": {
+  "ten": "Naive Bayes Classifier in Game",
+  "moTa": "Naive Bayes uses conditional probability to classify player behavior (attack, defend, retreat) from observed features. It needs little training data and works well when the events are independent."
+ },
+ "Game AI › Decision Tree Learning cho Game AI": {
+  "ten": "Decision Tree Learning for Game AI",
+  "moTa": "A decision tree learns branching rules from data to choose NPC actions that fit the game state. The ID3/C4.5 algorithms build the tree by choosing the feature with the highest information gain at each node."
+ },
+ "Game AI › Artificial Neural Network (ANN)": {
+  "ten": "Artificial Neural Network (ANN)",
+  "moTa": "An ANN is a set of neurons organized in layers that learns a nonlinear mapping from input to output through gradient descent. In games, ANNs can recognize behavior patterns from millions of frames of gameplay."
+ },
+ "Game AI › Deep Learning": {
+  "ten": "Deep Learning",
+  "moTa": "Deep learning uses networks with many hidden layers (CNN, RNN, Transformer) to learn hierarchical representations from raw data. In games, it is used for NPCs that learn from players, procedural content generation, and recognizing complex behavior."
+ },
+ "Game AI › Reinforcement Learning (RL)": {
+  "ten": "Reinforcement Learning (RL)",
+  "moTa": "In RL, an agent interacts with an environment, receives rewards and penalties, and optimizes its own policy through Q-learning or policy gradients. It is the basis of modern game AI systems such as AlphaStar (StarCraft II) and OpenAI Five (Dota 2)."
+ },
+ "Game AI › Cắt tỉa Alpha-Beta (Alpha-Beta Pruning)": {
+  "ten": "Alpha-Beta Pruning",
+  "moTa": "A technique that optimizes minimax by cutting branches that cannot affect the final result. It greatly reduces the number of nodes to visit, which is essential for real-time AI."
+ },
+ "Game AI › Thực hành chặng: Game AI": {
+  "ten": "Stage Practice: Game AI",
+  "moTa": "You can do the main work of the \"Game AI\" stage on your own."
+ },
+ "Game AI › Kiểm tra chặng: Game AI": {
+  "ten": "Stage Check: Game AI",
+  "moTa": "You know which parts of \"Game AI\" you have mastered and which to revisit."
+ },
+ "Âm thanh, Animation & Tối ưu › Audio & Animation State Machine": {
+  "ten": "Audio & Animation State Machine",
+  "moTa": "Background music and sound effects, and an animator/state machine that drives character animation."
+ },
+ "Âm thanh, Animation & Tối ưu › Profiling & Tối ưu hiệu năng": {
+  "ten": "Profiling and Performance Optimization",
+  "moTa": "Reduce draw calls, use batching and LOD (level of detail), and keep the frame rate stable."
+ },
+ "Âm thanh, Animation & Tối ưu › Build đa nền tảng (PC/Mobile/Console)": {
+  "ten": "Multi-Platform Builds (PC/mobile/console)",
+  "moTa": "Configure different build targets. Each platform has its own performance and input limits."
+ },
+ "Âm thanh, Animation & Tối ưu › Hoạt hình máy tính (Computer Animation)": {
+  "ten": "Computer Animation",
+  "moTa": "Learn keyframe animation, skeletal animation, inverse kinematics (IK), and blending. They are the core of making characters and objects move in a game."
+ },
+ "Âm thanh, Animation & Tối ưu › Thực hành chặng: Âm thanh, Animation & Tối ưu": {
+  "ten": "Stage Practice: Audio & Animation",
+  "moTa": "You can do the main work of the \"Audio & Animation\" stage on your own."
+ },
+ "Âm thanh, Animation & Tối ưu › Kiểm tra chặng: Âm thanh, Animation & Tối ưu": {
+  "ten": "Stage Check: Audio & Animation",
+  "moTa": "You know which parts of \"Audio & Animation\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: một trò chơi nhỏ hoàn chỉnh": {
+  "ten": "Project: A Complete Small Game",
+  "moTa": "You have a finished game that other people can play."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

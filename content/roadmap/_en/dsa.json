@@ -1,0 +1,544 @@
+{
+ "_": {
+  "ten": "Data Structures & Algorithms",
+  "moTa": "The full DSA path: choosing a language, programming foundations, algorithmic complexity, basic to advanced data structures, sorting and searching, trees, graphs, problem-solving techniques and practice platforms. Practice visually on the Algorithms page (80 algorithms) and in Code Lab."
+ },
+ "_chang": {
+  "Nền tảng lập trình": {
+   "ten": "Programming Foundations",
+   "tenNgan": "Programming Foundations"
+  },
+  "Độ phức tạp thuật toán": {
+   "ten": "Algorithmic Complexity",
+   "tenNgan": "Algorithmic Complexity"
+  },
+  "Cấu trúc dữ liệu cơ bản": {
+   "ten": "Core Data Structures",
+   "tenNgan": "Core Data Structures"
+  },
+  "Sắp xếp & Tìm kiếm": {
+   "ten": "Sorting & Searching",
+   "tenNgan": "Sorting & Searching"
+  },
+  "Cây (Tree)": {
+   "ten": "Trees",
+   "tenNgan": "Trees"
+  },
+  "Đồ thị (Graph)": {
+   "ten": "Graphs",
+   "tenNgan": "Graphs"
+  },
+  "Kỹ thuật giải bài": {
+   "ten": "Problem-Solving Techniques",
+   "tenNgan": "Problem Solving"
+  },
+  "Luyện tập": {
+   "ten": "Practice",
+   "tenNgan": "Practice"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng lập trình › Chọn 1 ngôn ngữ để luyện": {
+  "ten": "Pick One Language to Practice",
+  "moTa": "Python/Java/C++/JS/Go: the syntax, control structures, functions and basic OOP of that language."
+ },
+ "Nền tảng lập trình › Pseudo Code": {
+  "ten": "Pseudo Code",
+  "moTa": "Express an algorithm independently of any language. It is a required skill when you present a solution."
+ },
+ "Nền tảng lập trình › Chọn ngôn ngữ để học (Pick a Language)": {
+  "ten": "Picking a Language",
+  "moTa": "Choose the programming language to start learning DSA with. Prefer a language you already know or one common on practice platforms (Python, JavaScript, Java, C++). Choosing first lets you focus on the syntax and libraries instead of drifting between languages."
+ },
+ "Nền tảng lập trình › Multi-threaded & Concurrent Algorithms": {
+  "ten": "Multi-Threaded & Concurrent Algorithms",
+  "moTa": "Learn how to design algorithms that run in parallel on several CPU threads, the concurrency models, and the principles for avoiding deadlocks and race conditions."
+ },
+ "Nền tảng lập trình › Python": {
+  "ten": "Python",
+  "moTa": "Choose Python when you want to learn DSA quickly, write short code, or work in data science and automation."
+ },
+ "Nền tảng lập trình › JavaScript": {
+  "ten": "JavaScript",
+  "moTa": "Choose JavaScript when you already know web programming and want to learn DSA in the same Node.js ecosystem."
+ },
+ "Nền tảng lập trình › Java": {
+  "ten": "Java",
+  "moTa": "Choose Java when you are heading toward Android, enterprise systems, or want a firm grasp of OOP and strong typing."
+ },
+ "Nền tảng lập trình › C#": {
+  "ten": "C#",
+  "moTa": "Choose C# for Unity game programming, Windows applications, or modern syntax on the .NET platform."
+ },
+ "Nền tảng lập trình › C++": {
+  "ten": "C++",
+  "moTa": "Choose C++ when you need manual memory control, systems programming, or competitive programming."
+ },
+ "Nền tảng lập trình › Rust": {
+  "ten": "Rust",
+  "moTa": "Choose Rust when you want to learn systems programming with memory safety guaranteed by the compiler."
+ },
+ "Nền tảng lập trình › Ruby": {
+  "ten": "Ruby",
+  "moTa": "Choose Ruby when you value readable, concise code and work with Ruby on Rails for web development."
+ },
+ "Nền tảng lập trình › Cú pháp ngôn ngữ (Language Syntax)": {
+  "ten": "Language Syntax",
+  "moTa": "Learn the basic syntax of your chosen language: how to declare variables, data types, operators, comments, and file structure. You need it when you start writing your first program."
+ },
+ "Nền tảng lập trình › Cấu trúc điều khiển (Control Structures)": {
+  "ten": "Control Structures",
+  "moTa": "Control structures: if/else, switch/case, for, while, do-while. Use them to change the program's execution flow by condition or to repeat an action."
+ },
+ "Nền tảng lập trình › Hàm (Functions)": {
+  "ten": "Functions",
+  "moTa": "Declaring and calling functions, passing parameters, return values, lambdas/closures, and variable scope. Use them to split logic into reusable blocks."
+ },
+ "Nền tảng lập trình › Lập trình hướng đối tượng cơ bản (OOP Basics)": {
+  "ten": "Object-Oriented Programming Basics",
+  "moTa": "The OOP principles: class, object, inheritance, encapsulation, polymorphism and abstraction. Use them to model a problem with objects that have state and behavior."
+ },
+ "Nền tảng lập trình › Nguyên lý lập trình (Programming Fundamentals)": {
+  "ten": "Programming Fundamentals",
+  "moTa": "Get a firm grip on the basics such as variables, data types, loops, conditions and functions. They are the foundation for understanding every data structure and algorithm that follows."
+ },
+ "Nền tảng lập trình › Thực hành chặng: Nền tảng lập trình": {
+  "ten": "Stage Practice: Programming Foundations",
+  "moTa": "You can do the main work of the \"Programming Foundations\" stage on your own."
+ },
+ "Nền tảng lập trình › Kiểm tra chặng: Nền tảng lập trình": {
+  "ten": "Stage Check: Programming Foundations",
+  "moTa": "You know which parts of \"Programming Foundations\" you have mastered and which to revisit."
+ },
+ "Độ phức tạp thuật toán › Big-O Notation": {
+  "ten": "Big-O Notation",
+  "moTa": "Time and memory: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)."
+ },
+ "Độ phức tạp thuật toán › Big-Θ & Big-Ω Notation": {
+  "ten": "Big-Θ & Big-Ω Notation",
+  "moTa": "Tight bound (Θ) and lower bound (Ω), which complement Big-O (the upper bound)."
+ },
+ "Độ phức tạp thuật toán › Time vs Space Complexity": {
+  "ten": "Time vs Space Complexity",
+  "moTa": "The trade-off between speed and memory: a faster algorithm may use more RAM."
+ },
+ "Độ phức tạp thuật toán › Các loại Runtime phổ biến": {
+  "ten": "Common Runtime Classes",
+  "moTa": "A summary of the complexity classes you meet most often: constant, logarithmic, linear, polynomial, exponential and factorial. Knowing them lets you quickly recognize the complexity of any algorithm."
+ },
+ "Độ phức tạp thuật toán › Giới hạn Asymptotic": {
+  "ten": "Asymptotic Bounds",
+  "moTa": "Big-O describes the upper bound, Big-Ω the lower bound, and Big-Θ the tight bound. Understanding all three lets you analyze an algorithm accurately and completely."
+ },
+ "Độ phức tạp thuật toán › Cách tính độ phức tạp (How to Calculate Complexity?)": {
+  "ten": "How to Calculate Complexity",
+  "moTa": "Count the basic operations, identify the input size, and spot nested loops and recursion. Use it when you need to analyze the runtime of any piece of code."
+ },
+ "Độ phức tạp thuật toán › Hằng số (Constant) — O(1)": {
+  "ten": "Constant Time: O(1)",
+  "moTa": "The algorithm runs in fixed time regardless of input size. It applies to array element access, hash lookups, and stack push/pop."
+ },
+ "Độ phức tạp thuật toán › Logarithmic — O(log n)": {
+  "ten": "Logarithmic: O(log n)",
+  "moTa": "The algorithm shrinks the problem size by a constant factor on each iteration. It appears in binary search, search on a balanced binary tree, and Euclid's algorithm."
+ },
+ "Độ phức tạp thuật toán › Đa thức (Polynomial) — O(n^k)": {
+  "ten": "Polynomial Time: O(n^k)",
+  "moTa": "Polynomial complexity: O(n), O(n²), O(n³). It applies when an algorithm has k levels of nested loops over the same input size."
+ },
+ "Độ phức tạp thuật toán › Exponential — O(2^n)": {
+  "ten": "Exponential: O(2^n)",
+  "moTa": "The algorithm's time doubles each time the input grows by 1. It appears in exponential dynamic programming and in brute-force algorithms for small NP-hard problems."
+ },
+ "Độ phức tạp thuật toán › Factorial — O(n!)": {
+  "ten": "Factorial: O(n!)",
+  "moTa": "The algorithm goes through every possible permutation. It appears in the traveling salesman problem (brute force), permutation sorting, and the Hamiltonian path problem."
+ },
+ "Độ phức tạp thuật toán › Ký hiệu Asymptotic (Asymptotic Notation)": {
+  "ten": "Asymptotic Notation",
+  "moTa": "A summary of the three asymptotic notations: Big-O (upper bound), Big-Ω (lower bound), Big-Θ (exact, tight bound). Use them when you need to describe an algorithm's runtime bounds with mathematical rigor."
+ },
+ "Độ phức tạp thuật toán › Độ phức tạp thuật toán (Algorithmic Complexity)": {
+  "ten": "Algorithmic Complexity",
+  "moTa": "Learn how to measure algorithm performance by time and memory used, and use Big-O notation to compare solutions."
+ },
+ "Độ phức tạp thuật toán › Thực hành chặng: Độ phức tạp thuật toán": {
+  "ten": "Stage Practice: Algorithmic Complexity",
+  "moTa": "You can do the main work of the \"Algorithmic Complexity\" stage on your own."
+ },
+ "Độ phức tạp thuật toán › Kiểm tra chặng: Độ phức tạp thuật toán": {
+  "ten": "Stage Check: Algorithmic Complexity",
+  "moTa": "You know which parts of \"Algorithmic Complexity\" you have mastered and which to revisit."
+ },
+ "Cấu trúc dữ liệu cơ bản › Array & Linked List": {
+  "ten": "Array & Linked List",
+  "moTa": "Array: O(1) access. Linked list: O(1) insert/delete but O(n) access."
+ },
+ "Cấu trúc dữ liệu cơ bản › Stack & Queue": {
+  "ten": "Stack & Queue",
+  "moTa": "LIFO/FIFO: traversal, undo, BFS."
+ },
+ "Cấu trúc dữ liệu cơ bản › Hash Tables": {
+  "ten": "Hash Tables",
+  "moTa": "Key-value mapping in O(1) on average. It is the basis of dict/map/set."
+ },
+ "Cấu trúc dữ liệu cơ bản › Cấu trúc dữ liệu dạng cây": {
+  "ten": "Tree Data Structures",
+  "moTa": "A tree is a hierarchical data structure with a root, nodes, parents, children and leaves. It is the foundation for understanding binary trees, BSTs, heaps, tries and many more complex structures in practice."
+ },
+ "Cấu trúc dữ liệu cơ bản › Cây hậu tố (Suffix Tree)": {
+  "ten": "Suffix Tree",
+  "moTa": "A suffix tree stores all suffixes of a string and lets you search for a pattern in O(m) instead of O(mn). It is very useful for processing large texts."
+ },
+ "Cấu trúc dữ liệu cơ bản › Mảng hậu tố (Suffix Array)": {
+  "ten": "Suffix Array",
+  "moTa": "A suffix array stores the starting indexes of all suffixes in sorted order. It uses less memory than a suffix tree but still supports fast search, and it is often used in bioinformatics."
+ },
+ "Cấu trúc dữ liệu cơ bản › Cây B+ (B+ Tree)": {
+  "ten": "B+ Tree",
+  "moTa": "A B+ tree stores data only in the leaf nodes, and internal nodes hold only guide keys. It underlies most database systems because it is optimized for sequential reads."
+ },
+ "Cấu trúc dữ liệu cơ bản › ISAM (Indexed Sequential Access Method)": {
+  "ten": "ISAM (Indexed Sequential Access Method)",
+  "moTa": "ISAM is an indexed sequential access method: data is organized by key with an index on disk. It is the ancestor of modern database systems."
+ },
+ "Cấu trúc dữ liệu cơ bản › Cấu trúc dữ liệu là gì? (What are Data Structures?)": {
+  "ten": "What Are Data Structures?",
+  "moTa": "A data structure is a way to organize and store data in a computer so you can access and manipulate it efficiently. It is the core building block of all software."
+ },
+ "Cấu trúc dữ liệu cơ bản › Tại sao cấu trúc dữ liệu quan trọng? (Why are Data Structures Important?)": {
+  "ten": "Why Data Structures Matter",
+  "moTa": "Choosing the right data structure makes code run faster, saves memory, and solves complex problems optimally."
+ },
+ "Cấu trúc dữ liệu cơ bản › Cấu trúc dữ liệu cơ bản (Basic Data Structures)": {
+  "ten": "Basic Data Structures",
+  "moTa": "Get a firm grip on the foundational structures: array, linked list, stack, queue and hash table. They are the basis for learning every more complex structure."
+ },
+ "Cấu trúc dữ liệu cơ bản › Cây hậu tố & Mảng hậu tố (Suffix Trees & Suffix Arrays)": {
+  "ten": "Suffix Trees and Suffix Arrays",
+  "moTa": "Two data structures specialized for string indexing. They let you search in O(m) on a string of length n (m is the pattern length) instead of scanning in O(n). Use them when you need fast substring queries on a large text data set."
+ },
+ "Cấu trúc dữ liệu cơ bản › Thực hành chặng: Cấu trúc dữ liệu cơ bản": {
+  "ten": "Stage Practice: Core Data Structures",
+  "moTa": "You can do the main work of the \"Core Data Structures\" stage on your own."
+ },
+ "Cấu trúc dữ liệu cơ bản › Kiểm tra chặng: Cấu trúc dữ liệu cơ bản": {
+  "ten": "Stage Check: Core Data Structures",
+  "moTa": "You know which parts of \"Core Data Structures\" you have mastered and which to revisit."
+ },
+ "Sắp xếp & Tìm kiếm › Sorting Algorithms": {
+  "ten": "Sorting Algorithms",
+  "moTa": "Watch step-by-step animations of each algorithm, and learn its complexity and stability."
+ },
+ "Sắp xếp & Tìm kiếm › Search Algorithms": {
+  "ten": "Search Algorithms",
+  "moTa": "Linear search O(n), binary search O(log n) on a sorted array."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Bubble Sort": {
+  "ten": "Bubble Sort",
+  "moTa": "Compare each pair of adjacent elements and swap them if they are out of order, and repeat until sorted. It is rarely used in practice, but it is a great way to understand how sorting works and what a swap is."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Selection Sort": {
+  "ten": "Selection Sort",
+  "moTa": "Find the smallest element in the unsorted part, move it to the front, and repeat. It is O(n²), but it shows clearly how every comparison-based sorting algorithm thinks."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Insertion Sort": {
+  "ten": "Insertion Sort",
+  "moTa": "Walk through the array and insert each element into its correct position in the sorted part. It is especially efficient on nearly sorted or small arrays, and it is the basis for Shell sort."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Merge Sort": {
+  "ten": "Merge Sort",
+  "moTa": "Split the array in half, sort each half recursively, then merge them. It guarantees O(n log n) in every case, is stable, and is the sorting algorithm most often asked in interviews."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Quick Sort": {
+  "ten": "Quick Sort",
+  "moTa": "Pick a pivot, partition the array into elements smaller and larger than the pivot, and repeat recursively. It is O(n log n) on average but runs faster than merge sort in practice thanks to better cache behavior."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Heap Sort": {
+  "ten": "Heap Sort",
+  "moTa": "Build a max-heap from the array, then repeatedly take out the largest element and restore the heap. It is O(n log n) in every case, needs no extra memory, and is a practical use of the heap data structure."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Shell Sort": {
+  "ten": "Shell Sort",
+  "moTa": "An improvement on insertion sort that compares elements a gap apart, shrinking the gap down to 1. Understanding Shell sort shows you how sorting algorithms get optimized from simple to complex."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Count Sort": {
+  "ten": "Counting Sort",
+  "moTa": "Count how many times each value occurs, then compute positions, giving linear O(n + k) results. It is an important step toward understanding non-comparison sorts such as radix sort."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Radix Sort": {
+  "ten": "Radix Sort",
+  "moTa": "Sort digit by digit (from least to most significant) using counting sort as a subroutine. It reaches O(nk), where k is the number of digits, and is very efficient for large integer values."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Linear Search": {
+  "ten": "Linear Search",
+  "moTa": "Go through the elements one by one until you find the target. It is O(n), but it is the only method that works on an unsorted array, and it is the basis for every search algorithm."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán Binary Search": {
+  "ten": "Binary Search",
+  "moTa": "Search a sorted array by repeatedly halving the search range. It is O(log n), the most important search technique, and is often combined with many other algorithms."
+ },
+ "Sắp xếp & Tìm kiếm › Thuật toán tìm kiếm (Search Algorithms)": {
+  "ten": "Search Algorithms",
+  "moTa": "Linear search goes through every element, binary search requires sorted data and cuts the search space to O(log n), and interpolation search uses a formula to estimate the position instead of comparing with the middle value."
+ },
+ "Sắp xếp & Tìm kiếm › Đánh chỉ mục (Indexing)": {
+  "ten": "Indexing",
+  "moTa": "Indexing uses an auxiliary structure to speed up database queries. Knowing how an index works helps you write efficient queries and optimize schemas."
+ },
+ "Sắp xếp & Tìm kiếm › Chỉ mục tuyến tính (Linear Indexing)": {
+  "ten": "Linear Indexing",
+  "moTa": "A linear index sorts records by key and keeps a list of pointers. It is simple, and binary search over it is still O(log n), so it suits small data sets."
+ },
+ "Sắp xếp & Tìm kiếm › Thực hành chặng: Sắp xếp & Tìm kiếm": {
+  "ten": "Stage Practice: Sorting & Searching",
+  "moTa": "You can do the main work of the \"Sorting & Searching\" stage on your own."
+ },
+ "Sắp xếp & Tìm kiếm › Kiểm tra chặng: Sắp xếp & Tìm kiếm": {
+  "ten": "Stage Check: Sorting & Searching",
+  "moTa": "You know which parts of \"Sorting & Searching\" you have mastered and which to revisit."
+ },
+ "Cây (Tree) › Binary Trees & Traversal": {
+  "ten": "Binary Trees & Traversal",
+  "moTa": "In-order, pre-order, post-order and BFS traversal."
+ },
+ "Cây (Tree) › Binary Search Trees & AVL": {
+  "ten": "Binary Search Trees & AVL",
+  "moTa": "A BST finds, inserts and deletes in O(log n); an AVL tree balances itself to keep O(log n) in every case."
+ },
+ "Cây (Tree) › Heap & Priority Queue": {
+  "ten": "Heap & Priority Queue",
+  "moTa": "Min/max heap: get the smallest or largest element in O(1), and insert or delete in O(log n)."
+ },
+ "Cây (Tree) › Trie / Segment Tree / Fenwick Tree": {
+  "ten": "Trie / Segment Tree / Fenwick Tree",
+  "moTa": "Trie: search by prefix. Segment tree and Fenwick tree: range queries and updates in O(log n)."
+ },
+ "Cây (Tree) › B-Trees": {
+  "ten": "B-Trees",
+  "moTa": "Balanced multiway trees, the basis of indexes in most databases."
+ },
+ "Cây (Tree) › Duyệt cây (Tree Traversal)": {
+  "ten": "Tree Traversal",
+  "moTa": "The ways to traverse a tree: pre-order, in-order, post-order (DFS) and level-order (BFS). Traversal is the most basic operation on every kind of tree, from binary trees to N-ary trees."
+ },
+ "Cây (Tree) › Ba phép duyệt cây (In-Order, Pre-Order, Post-Order)": {
+  "ten": "Three Tree Traversals: In-Order, Pre-Order, Post-Order",
+  "moTa": "Three different ways to traverse a binary tree: in-order (left, root, right), pre-order (root, left, right), post-order (left, right, root). Each fits particular problems; for example, an in-order traversal of a BST gives a sorted sequence."
+ },
+ "Cây (Tree) › Danh sách nhảy (Skip List)": {
+  "ten": "Skip List",
+  "moTa": "A skip list uses several layers of linked lists stacked on top of each other to reach O(log n) search, and it is simpler to implement than a balanced BST. It is often used in Redis and database systems."
+ },
+ "Cây (Tree) › Cây 2-3 (2-3 Tree)": {
+  "ten": "2-3 Tree",
+  "moTa": "A 2-3 tree is a self-balancing search tree in which each node has 2 or 3 children. It always stays perfectly balanced, which guarantees O(log n) for every operation."
+ },
+ "Cây (Tree) › Chỉ mục dựa trên cây (Tree-Based Indexing)": {
+  "ten": "Tree-Based Indexing",
+  "moTa": "Using a tree structure (B-tree, B+ tree) as an index gives O(log n) search even on large data sets. It is a foundational principle for understanding how a database engine works."
+ },
+ "Cây (Tree) › Duyệt cây In-Order": {
+  "ten": "In-Order Traversal",
+  "moTa": "Traverse the left child, process the current node, then traverse the right child. Use it to get the elements of a BST in ascending order and to check whether a binary tree is a valid BST."
+ },
+ "Cây (Tree) › Duyệt cây Pre-Order": {
+  "ten": "Pre-Order Traversal",
+  "moTa": "Process the current node first, then traverse its two children. Use it to copy a tree, serialize a binary tree, and evaluate mathematical expressions."
+ },
+ "Cây (Tree) › Duyệt cây Post-Order": {
+  "ten": "Post-Order Traversal",
+  "moTa": "Traverse both children first and process the current node last. Use it to delete a tree, evaluate postfix expressions, and check whether one tree is a subtree of another."
+ },
+ "Cây (Tree) › Thực hành chặng: Cây": {
+  "ten": "Stage Practice: Trees",
+  "moTa": "You can do the main work of the \"Trees\" stage on your own."
+ },
+ "Cây (Tree) › Kiểm tra chặng: Cây": {
+  "ten": "Stage Check: Trees",
+  "moTa": "You know which parts of \"Trees\" you have mastered and which to revisit."
+ },
+ "Đồ thị (Graph) › BFS / DFS": {
+  "ten": "BFS / DFS",
+  "moTa": "Breadth-first and depth-first traversal on directed and undirected graphs."
+ },
+ "Đồ thị (Graph) › Shortest Path — Dijkstra/Bellman-Ford/A*": {
+  "ten": "Shortest Path: Dijkstra/Bellman-Ford/A*",
+  "moTa": "Dijkstra for positive weights; Bellman-Ford tolerates negative weights; A* uses a heuristic."
+ },
+ "Đồ thị (Graph) › Minimum Spanning Tree — Kruskal/Prim": {
+  "ten": "Minimum Spanning Tree: Kruskal/Prim",
+  "moTa": "A minimum spanning tree connects every vertex with the lowest total weight."
+ },
+ "Đồ thị (Graph) › Disjoint Set (Union-Find)": {
+  "ten": "Disjoint Set (Union-Find)",
+  "moTa": "Check whether two elements are in the same group and merge groups in nearly O(1). It is the basis of Kruskal."
+ },
+ "Đồ thị (Graph) › Đồ thị có hướng và vô hướng": {
+  "ten": "Directed and Undirected Graphs",
+  "moTa": "In a directed graph the edges have a direction, which suits one-way relationships; in an undirected graph the edges have no direction, which suits two-way relationships. You represent them with an adjacency matrix or an adjacency list."
+ },
+ "Đồ thị (Graph) › Duyệt đồ thị — BFS và DFS": {
+  "ten": "Graph Traversal: BFS and DFS",
+  "moTa": "BFS goes level by level using a queue and suits finding the shortest path in an unweighted graph. DFS goes deep using a stack or recursion and suits detecting cycles, finding connected components, and backtracking problems."
+ },
+ "Đồ thị (Graph) › Thuật toán đường đi ngắn nhất": {
+  "ten": "Shortest Path Algorithms",
+  "moTa": "A summary of the shortest path algorithms: Dijkstra for positive weights, Bellman-Ford for negative weights and detecting negative cycles, Floyd-Warshall for paths between every pair of vertices, and A* which uses a heuristic to speed up the search."
+ },
+ "Đồ thị (Graph) › Thuật toán A*": {
+  "ten": "A* Algorithm",
+  "moTa": "A* combines the actual cost from the start (g) with an estimate to the goal (h) to find the shortest path. It underlies many game engines and real-world navigation systems."
+ },
+ "Đồ thị (Graph) › Thuật toán Dijkstra (Dijkstra's Algorithm)": {
+  "ten": "Dijkstra's Algorithm",
+  "moTa": "Finds the shortest path from one vertex to every other vertex in a graph with non-negative weights, using a priority queue."
+ },
+ "Đồ thị (Graph) › Thuật toán Bellman-Ford (Bellman-Ford Algorithm)": {
+  "ten": "Bellman-Ford Algorithm",
+  "moTa": "Finds shortest paths while allowing negative weights and detects negative cycles. It is slower than Dijkstra but more general."
+ },
+ "Đồ thị (Graph) › Thuật toán Prim (Prim's Algorithm)": {
+  "ten": "Prim's Algorithm",
+  "moTa": "Finds a minimum spanning tree by growing the tree from one vertex, using greedy selection at each step. It suits dense graphs."
+ },
+ "Đồ thị (Graph) › Thuật toán Kruskal (Kruskal's Algorithm)": {
+  "ten": "Kruskal's Algorithm",
+  "moTa": "Finds a minimum spanning tree by sorting the edges and adding them one by one, using union-find. It suits sparse graphs."
+ },
+ "Đồ thị (Graph) › Thực hành chặng: Đồ thị": {
+  "ten": "Stage Practice: Graphs",
+  "moTa": "You can do the main work of the \"Graphs\" stage on your own."
+ },
+ "Đồ thị (Graph) › Kiểm tra chặng: Đồ thị": {
+  "ten": "Stage Check: Graphs",
+  "moTa": "You know which parts of \"Graphs\" you have mastered and which to revisit."
+ },
+ "Kỹ thuật giải bài › Two Pointer & Sliding Window": {
+  "ten": "Two Pointer & Sliding Window",
+  "moTa": "Techniques for scanning arrays and strings efficiently, cutting complexity from O(n²) to O(n)."
+ },
+ "Kỹ thuật giải bài › Dynamic Programming": {
+  "ten": "Dynamic Programming",
+  "moTa": "Knapsack, LCS, LIS, Kadane, coin change: memoization vs tabulation."
+ },
+ "Kỹ thuật giải bài › Backtracking": {
+  "ten": "Backtracking",
+  "moTa": "N-Queens, Sudoku, generating permutations and combinations, graph coloring."
+ },
+ "Kỹ thuật giải bài › Greedy & Divide and Conquer": {
+  "ten": "Greedy & Divide and Conquer",
+  "moTa": "Greedy: pick the locally optimal choice. Divide and conquer: split the problem into smaller ones, then combine the results (merge sort, quick sort)."
+ },
+ "Kỹ thuật giải bài › Recursion": {
+  "ten": "Recursion",
+  "moTa": "A function that calls itself: base case plus recursive case. It is the basis of DP, backtracking and divide and conquer."
+ },
+ "Kỹ thuật giải bài › Cấu trúc dữ liệu nâng cao": {
+  "ten": "Advanced Data Structures",
+  "moTa": "A trie stores strings by prefix for O(m) search, where m is the string length. A segment tree supports range queries and updates on an array in O(log n). A Fenwick tree (binary indexed tree) solves the same problem with less memory but supports only addition."
+ },
+ "Kỹ thuật giải bài › Kỹ thuật giải bài (Problem Solving Techniques)": {
+  "ten": "Problem-Solving Techniques",
+  "moTa": "A classification of problem-solving approaches: brute force, backtracking, greedy, divide and conquer, dynamic programming. Knowing when to apply which technique is the key."
+ },
+ "Kỹ thuật giải bài › Brute Force": {
+  "ten": "Brute Force",
+  "moTa": "Try every possible solution and pick the right one. It is simple, but it is often the first step before optimizing, and it helps you understand the problem first."
+ },
+ "Kỹ thuật giải bài › Thuật toán ngẫu nhiên (Randomised Algorithms)": {
+  "ten": "Randomized Algorithms",
+  "moTa": "Algorithms that use random numbers to make decisions, often simpler and faster than their deterministic versions. They include Monte Carlo and Las Vegas algorithms, and applications such as randomized quicksort."
+ },
+ "Kỹ thuật giải bài › Kỹ thuật con trỏ nhanh-chậm (Fast & Slow Pointers)": {
+  "ten": "Fast and Slow Pointers",
+  "moTa": "Two pointers move at different speeds over an array or linked list. Use them to detect cycles (Floyd's cycle detection), find the middle, and solve two-sum-style problems on linked lists."
+ },
+ "Kỹ thuật giải bài › Sắp xếp vòng (Cyclic Sort)": {
+  "ten": "Cyclic Sort",
+  "moTa": "Cyclic sort uses the property of an array that holds the numbers 1 to n to sort in O(n) time with O(1) memory. It is very efficient for finding missing or duplicate elements."
+ },
+ "Kỹ thuật giải bài › Merge Intervals": {
+  "ten": "Merge Intervals",
+  "moTa": "Sort the intervals by start point, then go through them pair by pair and merge the overlapping ones. This technique handles meeting room scheduling, event registration, and overlapping memory ranges efficiently."
+ },
+ "Kỹ thuật giải bài › Kth Element — Tìm phần tử thứ K": {
+  "ten": "Finding the Kth Element",
+  "moTa": "Find the Kth largest or Kth smallest element in an array without sorting the whole thing. Each data structure gives a different trade-off between time complexity and memory."
+ },
+ "Kỹ thuật giải bài › Two Heaps": {
+  "ten": "Two Heaps",
+  "moTa": "Use a max-heap for the smaller half and a min-heap for the larger half so you can always read the median in O(1) and update in O(log n). The pattern also applies to scheduling and load balancing."
+ },
+ "Kỹ thuật giải bài › Island Traversal": {
+  "ten": "Island Traversal",
+  "moTa": "Use BFS/DFS on a 2D matrix to traverse \"islands\": sets of adjacent cells that meet a given condition. It is a core technique for image processing, networks, and region finding."
+ },
+ "Kỹ thuật giải bài › Thuật toán tham lam (Greedy Algorithms)": {
+  "ten": "Greedy Algorithms",
+  "moTa": "Solve a problem by taking the best choice at each step without backtracking. Use it when the problem has the optimal substructure property."
+ },
+ "Kỹ thuật giải bài › Kỹ thuật hai con trỏ (Two Pointer Technique)": {
+  "ten": "Two-Pointer Technique",
+  "moTa": "Use two pointers moving in the same or opposite directions over a sorted array to solve pair, sum or substring problems in O(n)."
+ },
+ "Kỹ thuật giải bài › Kỹ thuật cửa sổ trượt (Sliding Window Technique)": {
+  "ten": "Sliding Window Technique",
+  "moTa": "Keep a sliding window over an array to solve problems about subarrays that meet a condition, cutting complexity from O(n²) to O(n)."
+ },
+ "Kỹ thuật giải bài › Thực hành chặng: Kỹ thuật giải bài": {
+  "ten": "Stage Practice: Problem Solving",
+  "moTa": "You can do the main work of the \"Problem Solving\" stage on your own."
+ },
+ "Kỹ thuật giải bài › Kiểm tra chặng: Kỹ thuật giải bài": {
+  "ten": "Stage Check: Problem Solving",
+  "moTa": "You know which parts of \"Problem Solving\" you have mastered and which to revisit."
+ },
+ "Luyện tập › Nền tảng luyện đề": {
+  "ten": "Practice Platforms",
+  "moTa": "LeetCode/NeetCode/HackerRank: practice by pattern to prepare for interviews."
+ },
+ "Luyện tập › Luyện trực quan (Algorithms)": {
+  "ten": "Visual Practice",
+  "moTa": "Watch an algorithm run step by step and change the input yourself."
+ },
+ "Luyện tập › DSA track (Code Lab)": {
+  "ten": "DSA Track (Code Lab)",
+  "moTa": "DSA exercises with automatic grading."
+ },
+ "Luyện tập › Leetcode": {
+  "ten": "Leetcode",
+  "moTa": "Choose LeetCode when your goal is technical interview practice, with 3000+ problems from easy to hard, detailed solutions and performance ratings."
+ },
+ "Luyện tập › Edabit": {
+  "ten": "Edabit",
+  "moTa": "Choose Edabit when you are just starting out, with a friendly interface, short exercises, and gamification rewards that keep you motivated."
+ },
+ "Luyện tập › Cấu trúc dữ liệu phức tạp (Complex Data Structures)": {
+  "ten": "Complex Data Structures",
+  "moTa": "Get to know complex structures such as red-black trees, splay trees, Fibonacci heaps, R-trees and KD-trees, which are used in databases, file systems and game engines."
+ },
+ "Luyện tập › Cấu trúc dữ liệu dạng đồ thị (Graph Data Structures)": {
+  "ten": "Graph Data Structures",
+  "moTa": "Learn to represent graphs with an adjacency list and an adjacency matrix, and tell directed, undirected and weighted graphs apart. They are the foundation of every graph algorithm."
+ },
+ "Luyện tập › Thực hành chặng: Luyện tập": {
+  "ten": "Stage Practice: Practice",
+  "moTa": "You can do the main work of the \"Practice\" stage on your own."
+ },
+ "Luyện tập › Kiểm tra chặng: Luyện tập": {
+  "ten": "Stage Check: Practice",
+  "moTa": "You know which parts of \"Practice\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: thư viện cấu trúc dữ liệu có đo đạc": {
+  "ten": "Project: A Data Structure Library with Measurements",
+  "moTa": "You have your own data structure library, with measured performance numbers."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

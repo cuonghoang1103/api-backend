@@ -1,0 +1,472 @@
+{
+ "_": {
+  "ten": "Python",
+  "moTa": "The full Python path: basic syntax, data structures and DSA, modules and package managers, OOP, static typing, paradigms, concurrency, frameworks, code formatting and testing."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Cấu trúc dữ liệu & DSA": {
+   "ten": "Data Structures & DSA",
+   "tenNgan": "Data Structures & DSA"
+  },
+  "Module & Package Manager": {
+   "ten": "Module & Package Manager",
+   "tenNgan": "Module & Package Manager"
+  },
+  "OOP & Lập trình hàm": {
+   "ten": "OOP & Functional Programming",
+   "tenNgan": "OOP & Functional"
+  },
+  "Static Typing": {
+   "ten": "Static Typing",
+   "tenNgan": "Static Typing"
+  },
+  "Paradigm & Concurrency": {
+   "ten": "Paradigm & Concurrency",
+   "tenNgan": "Paradigm & Concurrency"
+  },
+  "Web Framework": {
+   "ten": "Web Framework",
+   "tenNgan": "Web Framework"
+  },
+  "Code Formatting & Docs": {
+   "ten": "Code Formatting & Docs",
+   "tenNgan": "Code Formatting & Docs"
+  },
+  "Testing & Đóng gói": {
+   "ten": "Testing & Packaging",
+   "tenNgan": "Testing & Packaging"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Nền tảng › Cú pháp cơ bản": {
+  "ten": "Basic Syntax",
+  "moTa": "Variables, data types, type casting, operators, and if/for/while."
+ },
+ "Nền tảng › Hàm & Built-in Functions": {
+  "ten": "Functions and Built-in Functions",
+  "moTa": "def, *args/**kwargs, and built-in functions (len/range/map/filter, and so on)."
+ },
+ "Nền tảng › Exceptions": {
+  "ten": "Exceptions",
+  "moTa": "try/except/finally, raise, and custom exception classes."
+ },
+ "Nền tảng › Biến và Kiểu dữ liệu": {
+  "ten": "Variables and Data Types",
+  "moTa": "Learn how to declare variables, the basic data types (int, float, str, bool), and the rules for naming variables in Python. This is the foundation for writing any program."
+ },
+ "Nền tảng › Câu lệnh điều kiện (Conditionals)": {
+  "ten": "Conditionals",
+  "moTa": "Use if, elif, and else to branch the logic of a program. Combine them with comparison operators (==, !=, >, <) and logical operators (and, or, not) to handle complex cases."
+ },
+ "Nền tảng › Ép kiểu (Type Casting)": {
+  "ten": "Type Casting",
+  "moTa": "Convert between data types with int(), float(), and str(), and learn when Python converts types automatically. Handle user input through input()."
+ },
+ "Nền tảng › Vòng lặp (Loops)": {
+  "ten": "Loops",
+  "moTa": "Use for and while to repeat, with break and continue to control the flow. Use enumerate when you need the index and zip when you need to iterate over several iterables in parallel."
+ },
+ "Nền tảng › Xử lý chuỗi (Strings)": {
+  "ten": "Strings",
+  "moTa": "Strings are the data type you manipulate most in Python. Learn slicing, f-strings, and the search and replace methods to process text effectively."
+ },
+ "Nền tảng › Toán tử (Operators)": {
+  "ten": "Operators",
+  "moTa": "Operators are the foundation of every expression. Knowing the arithmetic, comparison, logical, bitwise, and membership operators well helps you write correct expressions and avoid common errors."
+ },
+ "Nền tảng › Phạm vi biến (Variable Scope)": {
+  "ten": "Variable Scope",
+  "moTa": "Understanding variable scope helps you avoid accidentally modifying the wrong outer variable. The LEGB rule decides the order in which Python looks up a variable."
+ },
+ "Nền tảng › Xử lý tệp (File Handling)": {
+  "ten": "File Handling",
+  "moTa": "Reading and writing files is the basic way to store data. A context manager (with) makes sure resources are released properly even if an error occurs."
+ },
+ "Nền tảng › glob — Tìm tệp theo mẫu": {
+  "ten": "glob: Find Files by Pattern",
+  "moTa": "glob finds all files matching a pattern (such as *.py or **/*.txt) without walking the directories by hand. It is very useful for batch file processing."
+ },
+ "Nền tảng › Xử lý lỗi (Error Handling)": {
+  "ten": "Error Handling",
+  "moTa": "Use try/except to catch exceptions instead of letting the program crash. Use finally to clean up resources."
+ },
+ "Nền tảng › Thao tác nâng cao với Strings": {
+  "ten": "Advanced String Operations",
+  "moTa": "Use these when you need complex formatting (f-strings, format), encoding handling (UTF-8, ASCII), or working with bytes instead of plain strings."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Cấu trúc dữ liệu & DSA › Lists / Tuples / Sets / Dictionaries": {
+  "ten": "Lists / Tuples / Sets / Dictionaries",
+  "moTa": "The four built-in data structures: mutable vs. immutable, and when to use which."
+ },
+ "Cấu trúc dữ liệu & DSA › Arrays, Linked List, Hash Table": {
+  "ten": "Arrays, Linked List, Hash Table",
+  "moTa": "Implement them by hand to understand the essence (a Python list is really a dynamic array)."
+ },
+ "Cấu trúc dữ liệu & DSA › Stacks, Queues, Heaps, BST, Recursion": {
+  "ten": "Stacks, Queues, Heaps, BST, Recursion",
+  "moTa": "Foundational structures and algorithms for interviews. Practice them visually in Algorithms."
+ },
+ "Cấu trúc dữ liệu & DSA › Sorting Algorithms": {
+  "ten": "Sorting Algorithms",
+  "moTa": "Bubble, merge, quick, and insertion sort: their complexity and when to use each."
+ },
+ "Cấu trúc dữ liệu & DSA › DSA track (Code Lab)": {
+  "ten": "DSA Track (Code Lab)",
+  "moTa": "DSA exercises with automatic grading."
+ },
+ "Cấu trúc dữ liệu & DSA › Cấu trúc dữ liệu tự định nghĩa (Custom Data Structures)": {
+  "ten": "Custom Data Structures",
+  "moTa": "Implement the basic data structures yourself with Python classes to understand how they work inside, before you use ready-made libraries."
+ },
+ "Cấu trúc dữ liệu & DSA › Cấu trúc dữ liệu & Giải thuật (Data Structures & Algorithms)": {
+  "ten": "Data Structures and Algorithms",
+  "moTa": "A roundup of data structures (list, dict, set, tree, graph) and algorithms (sort, search, recursion). Use it when you need to optimize performance."
+ },
+ "Cấu trúc dữ liệu & DSA › Cây tìm kiếm nhị phân (Binary Search Tree)": {
+  "ten": "Binary Search Tree",
+  "moTa": "An ordered tree structure that allows search, insert, and delete in O(log n). Used for databases and ordered dictionaries."
+ },
+ "Cấu trúc dữ liệu & DSA › Thực hành chặng: Cấu trúc dữ liệu & DSA": {
+  "ten": "Stage Practice: Data Structures & DSA",
+  "moTa": "You can do the main work of the \"Data Structures & DSA\" stage on your own."
+ },
+ "Cấu trúc dữ liệu & DSA › Kiểm tra chặng: Cấu trúc dữ liệu & DSA": {
+  "ten": "Stage Check: Data Structures & DSA",
+  "moTa": "You know which parts of \"Data Structures & DSA\" you have mastered and which to revisit."
+ },
+ "Module & Package Manager › Modules & import": {
+  "ten": "Modules & Import",
+  "moTa": "import, packages, __init__.py, and module vs. script."
+ },
+ "Module & Package Manager › pip & PyPI": {
+  "ten": "pip & PyPI",
+  "moTa": "The default package manager, installing from the Python Package Index."
+ },
+ "Module & Package Manager › Poetry / uv": {
+  "ten": "Poetry / uv",
+  "moTa": "Modern dependency, venv, and build management. uv is extremely fast (written in Rust)."
+ },
+ "Module & Package Manager › venv / virtualenv / Pipenv / pyenv": {
+  "ten": "venv / virtualenv / Pipenv / pyenv",
+  "moTa": "Isolate the environment per project; pyenv manages multiple Python versions."
+ },
+ "Module & Package Manager › uv": {
+  "ten": "uv",
+  "moTa": "uv replaces pip, poetry, pip-tools, and pipx in a single tool, 10-100x faster. It supports creating virtualenvs, installing dependencies, running scripts, and managing tools, with syntax compatible with pip and poetry."
+ },
+ "Module & Package Manager › pyenv": {
+  "ten": "pyenv",
+  "moTa": "pyenv lets you install and switch between many Python versions (3.9, 3.11, 3.13, and so on) on the same machine. It is very useful when you work on many projects or test compatibility."
+ },
+ "Module & Package Manager › virtualenv": {
+  "ten": "virtualenv",
+  "moTa": "virtualenv creates a separate Python copy for each project, preventing dependency conflicts. It is the foundation that venv (built into Python 3) is built on, and it is still widely used."
+ },
+ "Module & Package Manager › PDM — Python Dependency Manager": {
+  "ten": "PDM: Python Dependency Manager",
+  "moTa": "PDM has a fast dependency resolver and a lockfile, manages projects with pyproject.toml, optionally supports PEP 582 (a __pypackages__ folder), and is fully compatible with PEP 517 build tools."
+ },
+ "Module & Package Manager › Conda": {
+  "ten": "Conda",
+  "moTa": "Choose it when you need to manage environments for data science (numpy, scipy, tensorflow) or for packages that aren't on PyPI."
+ },
+ "Module & Package Manager › Thực hành chặng: Module & Package Manager": {
+  "ten": "Stage Practice: Module & Package Manager",
+  "moTa": "You can do the main work of the \"Module & Package Manager\" stage on your own."
+ },
+ "Module & Package Manager › Kiểm tra chặng: Module & Package Manager": {
+  "ten": "Stage Check: Module & Package Manager",
+  "moTa": "You know which parts of \"Module & Package Manager\" you have mastered and which to revisit."
+ },
+ "OOP & Lập trình hàm › Object Oriented Programming": {
+  "ten": "Object Oriented Programming",
+  "moTa": "Classes, inheritance, methods and dunder methods, and context managers."
+ },
+ "OOP & Lập trình hàm › Decorators": {
+  "ten": "Decorators",
+  "moTa": "Higher-order functions that wrap other functions: logging, caching, auth checks."
+ },
+ "OOP & Lập trình hàm › Lambdas": {
+  "ten": "Lambdas",
+  "moTa": "One-line anonymous functions, used with map, filter, and a sorted key."
+ },
+ "OOP & Lập trình hàm › Iterators & Generators": {
+  "ten": "Iterators & Generators",
+  "moTa": "yield and generator expressions: lazy evaluation that saves memory."
+ },
+ "OOP & Lập trình hàm › List / Generator Comprehensions": {
+  "ten": "List / Generator Comprehensions",
+  "moTa": "Concise syntax for creating a list, dict, set, or generator in one line."
+ },
+ "OOP & Lập trình hàm › Regular Expressions": {
+  "ten": "Regular Expressions",
+  "moTa": "The re module: find and replace patterns in strings."
+ },
+ "OOP & Lập trình hàm › Đóng gói (Encapsulation)": {
+  "ten": "Encapsulation",
+  "moTa": "Encapsulation protects an object's state by controlling access. The property decorator allows flexible getters and setters while keeping the interface simple."
+ },
+ "OOP & Lập trình hàm › Lớp (Classes)": {
+  "ten": "Classes",
+  "moTa": "Declare a class to create a custom data type with attributes and methods. The foundation of object-oriented programming."
+ },
+ "OOP & Lập trình hàm › Kế thừa (Inheritance)": {
+  "ten": "Inheritance",
+  "moTa": "Reuse code through class inheritance. Use it when several classes share common behavior and need a hierarchy."
+ },
+ "OOP & Lập trình hàm › Phương thức (Methods)": {
+  "ten": "Methods",
+  "moTa": "Tell instance methods (self), class methods (@classmethod), and static methods (@staticmethod) apart so you design clear classes."
+ },
+ "OOP & Lập trình hàm › Biểu thức sinh (Generator Expressions)": {
+  "ten": "Generator Expressions",
+  "moTa": "Use parentheses () instead of [] to produce values lazily, which saves memory when you process large data."
+ },
+ "OOP & Lập trình hàm › Thực hành chặng: OOP & Lập trình hàm": {
+  "ten": "Stage Practice: OOP & Functional",
+  "moTa": "You can do the main work of the \"OOP & Functional\" stage on your own."
+ },
+ "OOP & Lập trình hàm › Kiểm tra chặng: OOP & Lập trình hàm": {
+  "ten": "Stage Check: OOP & Functional",
+  "moTa": "You know which parts of \"OOP & Functional\" you have mastered and which to revisit."
+ },
+ "Static Typing › Type Hints (typing)": {
+  "ten": "Type Hints (Typing)",
+  "moTa": "Annotate variables and functions with types. Your IDE suggests better and catches errors earlier."
+ },
+ "Static Typing › mypy / pyright / pyre": {
+  "ten": "mypy / pyright / Pyre",
+  "moTa": "Static type checkers: they check types the way the TypeScript compiler does."
+ },
+ "Static Typing › Pydantic": {
+  "ten": "Pydantic",
+  "moTa": "Validate and parse data using type hints. The foundation of FastAPI."
+ },
+ "Static Typing › mypy": {
+  "ten": "mypy",
+  "moTa": "mypy checks the type annotations in your code without running the program, catching type errors early. It was the first type checker and is still the de facto standard many projects use in CI/CD."
+ },
+ "Static Typing › Pyright": {
+  "ten": "Pyright",
+  "moTa": "Pyright, from Microsoft, is written in TypeScript, checks types very quickly and fully supports PEP 484 and PEP 544. It is a popular choice in VS Code and Neovim thanks to its built-in LSP support."
+ },
+ "Static Typing › Pyre": {
+  "ten": "Pyre",
+  "moTa": "Meta's Pyre supports incremental analysis and suits codebases with thousands of files. Besides static typing, Pyre offers a query language (Pyre Query) for analyzing the code graph."
+ },
+ "Static Typing › typing — Advanced": {
+  "ten": "typing: Advanced",
+  "moTa": "Beyond basic types, the typing module supports Protocol (structural subtyping), Generic (generic classes and functions), TypedDict (a dict with a schema), and TypeVar / ParamSpec (advanced generics). They help you write accurate type annotations for complex code."
+ },
+ "Static Typing › Chú thích kiểu (Type Annotations)": {
+  "ten": "Type Annotations",
+  "moTa": "Add : str and -> int to your code so the IDE suggests correctly and a static analyzer finds type errors before you run it."
+ },
+ "Static Typing › Thực hành chặng: Static Typing": {
+  "ten": "Stage Practice: Static Typing",
+  "moTa": "You can do the main work of the \"Static Typing\" stage on your own."
+ },
+ "Static Typing › Kiểm tra chặng: Static Typing": {
+  "ten": "Stage Check: Static Typing",
+  "moTa": "You know which parts of \"Static Typing\" you have mastered and which to revisit."
+ },
+ "Paradigm & Concurrency › Concurrency — Threading/Multiprocessing": {
+  "ten": "Concurrency: Threading/Multiprocessing",
+  "moTa": "The GIL limits CPU-bound threads from running in parallel, so use multiprocessing to take advantage of multiple cores."
+ },
+ "Paradigm & Concurrency › Asynchrony (async/await)": {
+  "ten": "Asynchrony (async/await)",
+  "moTa": "asyncio and the event loop suit I/O-bound work (calling APIs, reading files, databases) better than multithreading."
+ },
+ "Paradigm & Concurrency › aiohttp / gevent": {
+  "ten": "aiohttp / gevent",
+  "moTa": "Async HTTP and coroutine libraries that complement the standard asyncio."
+ },
+ "Paradigm & Concurrency › Global Interpreter Lock (GIL)": {
+  "ten": "Global Interpreter Lock (GIL)",
+  "moTa": "The GIL stops multiple Python threads from executing bytecode at the same time in one process. Understanding it tells you when to use threading and when to use multiprocessing or async, instead of guessing."
+ },
+ "Paradigm & Concurrency › Threading": {
+  "ten": "Threading",
+  "moTa": "Threading lets you run many tasks concurrently in one process. Because the GIL only blocks CPU-bound work, threading works well for I/O tasks (reading files, HTTP calls). The threading module and concurrent.futures are the two common ways."
+ },
+ "Paradigm & Concurrency › Multiprocessing": {
+  "ten": "Multiprocessing",
+  "moTa": "Multiprocessing creates several Python processes, each with its own GIL, so CPU-bound tasks truly run in parallel. The multiprocessing module and concurrent.futures.ProcessPoolExecutor are the two common approaches."
+ },
+ "Paradigm & Concurrency › Thực hành chặng: Paradigm & Concurrency": {
+  "ten": "Stage Practice: Paradigm & Concurrency",
+  "moTa": "You can do the main work of the \"Paradigm & Concurrency\" stage on your own."
+ },
+ "Paradigm & Concurrency › Kiểm tra chặng: Paradigm & Concurrency": {
+  "ten": "Stage Check: Paradigm & Concurrency",
+  "moTa": "You know which parts of \"Paradigm & Concurrency\" you have mastered and which to revisit."
+ },
+ "Web Framework › FastAPI": {
+  "ten": "FastAPI",
+  "moTa": "Async, type hints, and automatic OpenAPI/Swagger docs."
+ },
+ "Web Framework › Django": {
+  "ten": "Django",
+  "moTa": "A \"batteries included\" framework: ORM, admin, and auth come built in. It suits large apps."
+ },
+ "Web Framework › Flask": {
+  "ten": "Flask",
+  "moTa": "A lightweight, flexible micro-framework. You choose the libraries to go with it."
+ },
+ "Web Framework › Plotly Dash / Sanic / Tornado": {
+  "ten": "Plotly Dash / Sanic / Tornado",
+  "moTa": "Dash is for dashboards and data apps; Sanic and Tornado are high-performance async frameworks."
+ },
+ "Web Framework › Học một Framework": {
+  "ten": "Learn a Framework",
+  "moTa": "Choose FastAPI when you need async and a fast REST API; Django when you need full-stack with an admin; Flask, Pyramid, or Dash for small or specialized projects."
+ },
+ "Web Framework › Pyramid": {
+  "ten": "Pyramid",
+  "moTa": "Choose it when you need a minimal framework like Flask that scales up to enterprise easily, or when you want SQLAlchemy and Jinja2 with a clear structure."
+ },
+ "Web Framework › Thực hành chặng: Web Framework": {
+  "ten": "Stage Practice: Web Framework",
+  "moTa": "You can do the main work of the \"Web Framework\" stage on your own."
+ },
+ "Web Framework › Kiểm tra chặng: Web Framework": {
+  "ten": "Stage Check: Web Framework",
+  "moTa": "You know which parts of \"Web Framework\" you have mastered and which to revisit."
+ },
+ "Code Formatting & Docs › black / ruff / yapf": {
+  "ten": "Black / Ruff / YAPF",
+  "moTa": "Format and lint code automatically and consistently. ruff is fast and combines lint and format."
+ },
+ "Code Formatting & Docs › Sphinx": {
+  "ten": "Sphinx",
+  "moTa": "Generate documentation from docstrings. The standard for large Python libraries."
+ },
+ "Code Formatting & Docs › ruff": {
+  "ten": "Ruff",
+  "moTa": "ruff is written in Rust and is 10-100x faster than black, flake8, and isort combined, covering both formatting and linting. It is replacing many separate tools in the Python ecosystem."
+ },
+ "Code Formatting & Docs › black": {
+  "ten": "Black",
+  "moTa": "black is an automatic formatter with no configuration. It sets a strict format convention so the whole team shares one style. It is the default format standard in many open-source Python projects."
+ },
+ "Code Formatting & Docs › yapf": {
+  "ten": "YAPF",
+  "moTa": "yapf (Yet Another Python Formatter) from Google allows detailed style customization. It suits projects that need to keep an older code style instead of adopting an opinionated format like black."
+ },
+ "Code Formatting & Docs › Chú thích mã nguồn (Comments)": {
+  "ten": "Comments",
+  "moTa": "Comments help readers understand your intent instead of guessing. Writing docstrings in a standard style (Google, NumPy, Sphinx) is the best way to document functions and modules."
+ },
+ "Code Formatting & Docs › Thực hành chặng: Code Formatting & Docs": {
+  "ten": "Stage Practice: Code Formatting & Docs",
+  "moTa": "You can do the main work of the \"Code Formatting & Docs\" stage on your own."
+ },
+ "Code Formatting & Docs › Kiểm tra chặng: Code Formatting & Docs": {
+  "ten": "Stage Check: Code Formatting & Docs",
+  "moTa": "You know which parts of \"Code Formatting & Docs\" you have mastered and which to revisit."
+ },
+ "Testing & Đóng gói › pytest": {
+  "ten": "pytest",
+  "moTa": "The most popular test framework: fixtures, parametrize, and a rich plugin ecosystem."
+ },
+ "Testing & Đóng gói › unittest / doctest": {
+  "ten": "unittest / doctest",
+  "moTa": "unittest is built in, in xUnit style; doctest runs tests inside docstrings."
+ },
+ "Testing & Đóng gói › tox / nose": {
+  "ten": "tox / nose",
+  "moTa": "Run tests on many Python versions and environments."
+ },
+ "Testing & Đóng gói › pyproject.toml": {
+  "ten": "pyproject.toml",
+  "moTa": "The modern standard config file: build system, dependencies, and tool config (replacing setup.py)."
+ },
+ "Testing & Đóng gói › Đóng gói & Docker": {
+  "ten": "Packaging and Docker",
+  "moTa": "Containerize a Python app for deployment."
+ },
+ "Testing & Đóng gói › Docker": {
+  "ten": "Docker",
+  "moTa": "Docker lets you package an application with its environment into an image that runs consistently from a dev machine to production. Learn to write a Dockerfile, manage containers, and combine it with docker-compose to run multiple services."
+ },
+ "Testing & Đóng gói › doctest": {
+  "ten": "doctest",
+  "moTa": "doctest runs the examples in a docstring as test cases. It keeps documentation correct because the examples are checked automatically on every test run. It is especially useful for math functions and libraries."
+ },
+ "Testing & Đóng gói › unittest / pyUnit": {
+  "ten": "unittest / PyUnit",
+  "moTa": "unittest (also called pyUnit) is the built-in test framework, based on the xUnit pattern. It suits cases where you want tests without adding a dependency, or tests for a project that already uses class inheritance."
+ },
+ "Testing & Đóng gói › Common Packages": {
+  "ten": "Common Packages",
+  "moTa": "Learn the commonly used libraries: requests/httpx (HTTP client), rich (nice terminal output), click (CLI), loguru (logging), python-dotenv (env files), tenacity (retry), cachetools (cache). They help you write real-world code much faster."
+ },
+ "Testing & Đóng gói › pytest — Beyond Basics": {
+  "ten": "pytest: Beyond Basics",
+  "moTa": "Go deeper into pytest: parametrize (run a test with many inputs), fixtures with scope and teardown, conftest.py for sharing fixtures, and plugins (pytest-cov, pytest-asyncio, pytest-mock). They help you write a test suite that is clean, powerful, and easy to maintain."
+ },
+ "Testing & Đóng gói › Testing": {
+  "ten": "Testing",
+  "moTa": "Learn the core testing techniques: mock and patch (replace dependencies), fixtures (test data and state), coverage (the share of code that runs), and test isolation (each test is independent). They help you build a reliable test suite for projects of any size."
+ },
+ "Testing & Đóng gói › Static Typing": {
+  "ten": "Static Typing",
+  "moTa": "Using type annotations across the whole codebase lets a static type checker find errors before you run the code, and improves maintainability and IDE support. Start from type comments (# type: ignore), move through basic type hints, and reach full strict mode."
+ },
+ "Testing & Đóng gói › tox — Kiểm thử trên nhiều môi trường": {
+  "ten": "tox: Testing Across Many Environments",
+  "moTa": "tox automatically creates a separate virtual environment for each configuration and runs the test suite. It is the standard tool for making sure a library is compatible with Python 3.8, 3.11, and 3.13 at the same time."
+ },
+ "Testing & Đóng gói › Thực hành chặng: Testing & Đóng gói": {
+  "ten": "Stage Practice: Testing & Packaging",
+  "moTa": "You can do the main work of the \"Testing & Packaging\" stage on your own."
+ },
+ "Testing & Đóng gói › Kiểm tra chặng: Testing & Đóng gói": {
+  "ten": "Stage Check: Testing & Packaging",
+  "moTa": "You know which parts of \"Testing & Packaging\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: công cụ dòng lệnh có test và đóng gói": {
+  "ten": "Project: A Command-Line Tool with Tests and Packaging",
+  "moTa": "You have a properly packaged Python tool."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › NumPy / Pandas (Data)": {
+  "ten": "NumPy / Pandas (Data)",
+  "moTa": "Work with numbers and tabular data. The base for Data Analyst and Data Scientist."
+ },
+ "Tiếp tục học › Tiếp: Backend / AI Engineer": {
+  "ten": "Next: Backend / AI Engineer",
+  "moTa": "Python is the main language for Backend and AI Engineers."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

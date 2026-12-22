@@ -1,0 +1,204 @@
+{
+ "_": {
+  "ten": "The Human in Control of AI: Test, Review, Fix, Maintain",
+  "moTa": "AI writes code fast, but the person who signs off is responsible when it is wrong. This roadmap teaches that part: testable requirements, reading diffs, testing, reproducing bugs, reading logs, reviewing security and performance, rolling back, measuring AI quality and leaving evidence."
+ },
+ "_chang": {
+  "1 · Trách nhiệm và bằng chứng": {
+   "ten": "1 · Accountability and Evidence",
+   "tenNgan": "Accountability & Proof"
+  },
+  "2 · Yêu cầu kiểm được": {
+   "ten": "2 · Testable Requirements",
+   "tenNgan": "Testable Requirements"
+  },
+  "3 · Đọc và soát code": {
+   "ten": "3 · Reading and Reviewing Code",
+   "tenNgan": "Reading & Reviewing Code"
+  },
+  "4 · Kiểm thử": {
+   "ten": "4 · Testing",
+   "tenNgan": "Testing"
+  },
+  "5 · Lỗi, log và vận hành": {
+   "ten": "5 · Bugs, Logs and Operations",
+   "tenNgan": "Bugs, Logs and Operations"
+  },
+  "6 · Bảo mật và hiệu năng": {
+   "ten": "6 · Security and Performance",
+   "tenNgan": "Security and Performance"
+  },
+  "7 · Đo chất lượng của chính AI": {
+   "ten": "7 · Measuring the AI Itself",
+   "tenNgan": "Measuring the AI Itself"
+  },
+  "8 · Bảo trì và nâng cấp dài hạn": {
+   "ten": "8 · Long-Term Maintenance and Upgrades",
+   "tenNgan": "Long-Term Maintenance"
+  }
+ },
+ "1 · Trách nhiệm và bằng chứng › AI làm được gì, sai ở đâu": {
+  "ten": "What AI Does Well and Badly",
+  "moTa": "You can point out where AI has to guess in a request."
+ },
+ "1 · Trách nhiệm và bằng chứng › Ai chịu trách nhiệm khi code AI sai": {
+  "ten": "Accountability",
+  "moTa": "You can set team rules for AI use, with clear accountability."
+ },
+ "1 · Trách nhiệm và bằng chứng › Dữ liệu không được đưa cho AI": {
+  "ten": "What Never Goes into a Prompt",
+  "moTa": "You clean data before giving it to AI and know what to do after a leak."
+ },
+ "1 · Trách nhiệm và bằng chứng › Dự án: sổ bằng chứng cho một thay đổi": {
+  "ten": "Project: An Evidence log",
+  "moTa": "You have an evidence log template for every AI-assisted change."
+ },
+ "1 · Trách nhiệm và bằng chứng › Kiểm tra chặng: Trách nhiệm & bằng chứng": {
+  "ten": "Stage Check: Accountability & Proof",
+  "moTa": "You know which parts of \"Accountability & Proof\" you have mastered and which to revisit."
+ },
+ "2 · Yêu cầu kiểm được › Viết yêu cầu mà máy và người đều kiểm được": {
+  "ten": "Testable Requirements",
+  "moTa": "You can write requirements that turn straight into tests."
+ },
+ "2 · Yêu cầu kiểm được › Chia việc nhỏ cho AI": {
+  "ten": "Small Tasks, Small Diffs",
+  "moTa": "You can hand AI small tasks, each one checkable."
+ },
+ "2 · Yêu cầu kiểm được › Dự án: bộ yêu cầu kèm test cho một tính năng": {
+  "ten": "Project: Spec with Tests",
+  "moTa": "You use tests written first as a fence around AI-generated code."
+ },
+ "2 · Yêu cầu kiểm được › Kiểm tra chặng: Yêu cầu kiểm được": {
+  "ten": "Stage Check: Testable Requirements",
+  "moTa": "You know which parts of \"Testable Requirements\" you have mastered and which to revisit."
+ },
+ "3 · Đọc và soát code › Đọc diff có thứ tự": {
+  "ten": "Read a Diff Systematically",
+  "moTa": "You can review a change in order of risk and leave useful comments."
+ },
+ "3 · Đọc và soát code › Lỗi điển hình trong code AI viết": {
+  "ten": "Typical AI Code Defects",
+  "moTa": "You have a list of common defects and can review against it."
+ },
+ "3 · Đọc và soát code › Vào kho code lạ và lập bản đồ": {
+  "ten": "Map an Unfamiliar Codebase",
+  "moTa": "You can map part of a system and check AI's claims against the code."
+ },
+ "3 · Đọc và soát code › Khoá hành vi rồi mới sửa": {
+  "ten": "Characterize, Then Refactor",
+  "moTa": "You can let AI refactor without unintended behavior changes."
+ },
+ "3 · Đọc và soát code › Dự án: soát một PR lớn do AI viết": {
+  "ten": "Project: Review an AI-Written PR",
+  "moTa": "You can write a code review report with evidence and priorities."
+ },
+ "3 · Đọc và soát code › Kiểm tra chặng: Đọc & soát code": {
+  "ten": "Stage Check: Reading & Reviewing Code",
+  "moTa": "You know which parts of \"Reading & Reviewing Code\" you have mastered and which to revisit."
+ },
+ "4 · Kiểm thử › Chiến lược test vừa sức": {
+  "ten": "A Right-Sized Test Strategy",
+  "moTa": "You can choose what to test first, based on risk."
+ },
+ "4 · Kiểm thử › Test bắt được lỗi thật": {
+  "ten": "Tests That Catch Real Bugs",
+  "moTa": "You can judge a test suite by trying to break the code."
+ },
+ "4 · Kiểm thử › Test API và quyền truy cập": {
+  "ten": "API and Permission Tests",
+  "moTa": "You can check a full permission matrix with automated tests."
+ },
+ "4 · Kiểm thử › Test giao diện và luồng chính": {
+  "ten": "UI and End-to-End Tests",
+  "moTa": "You have a stable main-flow suite that catches error states."
+ },
+ "4 · Kiểm thử › Dự án: cổng chất lượng chặn được thật": {
+  "ten": "Project: A Gate That Blocks",
+  "moTa": "You have a CI gate that blocks broken code, whoever wrote it."
+ },
+ "4 · Kiểm thử › Kiểm tra chặng: Kiểm thử": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "5 · Lỗi, log và vận hành › Từ báo lỗi mơ hồ tới bước tái hiện": {
+  "ten": "From Vague Report to Repro",
+  "moTa": "You can turn a vague bug report into a reproducing test."
+ },
+ "5 · Lỗi, log và vận hành › Đọc log và lần theo một yêu cầu": {
+  "ten": "Logs and Request Tracing",
+  "moTa": "You can find causes in logs and follow a request across services."
+ },
+ "5 · Lỗi, log và vận hành › Phát hành an toàn và quay lui": {
+  "ten": "Safe Release and Rollback",
+  "moTa": "You can release in small steps and roll back within minutes."
+ },
+ "5 · Lỗi, log và vận hành › Theo dõi và cảnh báo vừa đủ": {
+  "ten": "Monitoring That Wakes You for a Reason",
+  "moTa": "You have a few trustworthy alerts, each with an action."
+ },
+ "5 · Lỗi, log và vận hành › Dự án: diễn tập một sự cố": {
+  "ten": "Project: Run an Incident Drill",
+  "moTa": "You can handle an incident by process and write up the lessons."
+ },
+ "5 · Lỗi, log và vận hành › Kiểm tra chặng: Lỗi, log & vận hành": {
+  "ten": "Stage Check: Bugs, Logs and Operations",
+  "moTa": "You know which parts of \"Bugs, Logs and Operations\" you have mastered and which to revisit."
+ },
+ "6 · Bảo mật và hiệu năng › Soát bảo mật cho code AI viết": {
+  "ten": "Security Review of AI Code",
+  "moTa": "You can find and patch common vulnerabilities, and keep tests for them."
+ },
+ "6 · Bảo mật và hiệu năng › Quét tự động: phụ thuộc, bí mật, mã": {
+  "ten": "Automated Scanning",
+  "moTa": "You can add security scanning to the workflow and triage alerts in order."
+ },
+ "6 · Bảo mật và hiệu năng › Đo hiệu năng trước khi tối ưu": {
+  "ten": "Measure Before Optimizing",
+  "moTa": "You can prove a performance gain with measurements."
+ },
+ "6 · Bảo mật và hiệu năng › Dự án: báo cáo sẵn sàng phát hành": {
+  "ten": "Project: Release Readiness Report",
+  "moTa": "You can write a report that helps others decide whether to release."
+ },
+ "6 · Bảo mật và hiệu năng › Kiểm tra chặng: Bảo mật & hiệu năng": {
+  "ten": "Stage Check: Security and Performance",
+  "moTa": "You know which parts of \"Security and Performance\" you have mastered and which to revisit."
+ },
+ "7 · Đo chất lượng của chính AI › Vì sao phải đo câu trả lời AI": {
+  "ten": "Why LLM Evaluation",
+  "moTa": "You can say what an AI eval contains and read an eval report correctly."
+ },
+ "7 · Đo chất lượng của chính AI › Viết bộ câu hỏi và luật chấm": {
+  "ten": "Build a Test Set and Graders",
+  "moTa": "You can build a question set and graders for an AI feature."
+ },
+ "7 · Đo chất lượng của chính AI › Prompt injection và quyền của agent": {
+  "ten": "Prompt Injection and Agent Permissions",
+  "moTa": "You can design permissions so that a tricked agent can't do serious damage."
+ },
+ "7 · Đo chất lượng của chính AI › Dự án: đo và cải thiện một tính năng AI": {
+  "ten": "Project: Evaluate and Improve",
+  "moTa": "You have a real eval report for an AI feature."
+ },
+ "7 · Đo chất lượng của chính AI › Kiểm tra chặng: Đo chất lượng AI": {
+  "ten": "Stage Check: Measuring the AI Itself",
+  "moTa": "You know which parts of \"Measuring the AI Itself\" you have mastered and which to revisit."
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Nợ kỹ thuật và nâng phiên bản": {
+  "ten": "Debt and Upgrades",
+  "moTa": "You can manage technical debt and upgrade in small steps."
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Tài liệu để người sau sống sót": {
+  "ten": "Docs That Keep It Alive",
+  "moTa": "You leave docs that are short, correct and usable."
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Dự án cuối: nhận bảo trì một hệ thống AI viết": {
+  "ten": "Capstone: Own an AI-Built System",
+  "moTa": "You can take over and run a system you didn't write, with evidence of its quality."
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Kiểm tra chặng: Bảo trì dài hạn": {
+  "ten": "Stage Check: Long-Term Maintenance",
+  "moTa": "You know which parts of \"Long-Term Maintenance\" you have mastered and which to revisit."
+ }
+}

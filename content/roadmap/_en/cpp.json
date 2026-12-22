@@ -1,0 +1,664 @@
+{
+ "_": {
+  "ten": "C / C++",
+  "moTa": "The full C/C++ path: compilers and toolchains, basic syntax, pointers and references, OOP and code structure, modern memory management (smart pointers, RAII), templates, exceptions and advanced language concepts, the STL, multithreading, build systems and package managers, C++ standards from 11 to 20 and later, and popular libraries."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Con trỏ & Bộ nhớ": {
+   "ten": "Pointers & Memory",
+   "tenNgan": "Pointers & Memory"
+  },
+  "OOP & Structuring Codebase": {
+   "ten": "OOP & Structuring Codebase",
+   "tenNgan": "OOP & Structuring Codebase"
+  },
+  "Templates & Generic Programming": {
+   "ten": "Templates & Generic Programming",
+   "tenNgan": "Templates & Generics"
+  },
+  "Exception & Ngôn ngữ nâng cao": {
+   "ten": "Exceptions & Advanced Language Features",
+   "tenNgan": "Exceptions & Advanced C++"
+  },
+  "Standard Library + STL": {
+   "ten": "Standard Library + STL",
+   "tenNgan": "Standard Library + STL"
+  },
+  "Đa luồng": {
+   "ten": "Multithreading",
+   "tenNgan": "Multithreading"
+  },
+  "Build System & Package Manager": {
+   "ten": "Build System & Package Manager",
+   "tenNgan": "Build System & Packages"
+  },
+  "Chuẩn C++ hiện đại": {
+   "ten": "Modern C++ Standards",
+   "tenNgan": "Modern C++ Standards"
+  },
+  "Debug & Thực chiến": {
+   "ten": "Debugging & Real Projects",
+   "tenNgan": "Debugging & Real Projects"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng › C vs C++ & Trình biên dịch": {
+  "ten": "C vs C++ and Compilers",
+  "moTa": "C is purely procedural; C++ adds OOP, templates and the STL. gcc and clang compile, then link, then run."
+ },
+ "Nền tảng › Cú pháp cơ bản & Control Flow": {
+  "ten": "Basic Syntax and Control Flow",
+  "moTa": "Variables, types, operators, if/switch/loops, and functions."
+ },
+ "Nền tảng › Namespaces & Headers/CPP Files": {
+  "ten": "Namespaces & Headers/CPP Files",
+  "moTa": "Organize names to avoid conflicts; separate declarations (.h) from implementations (.cpp)."
+ },
+ "Nền tảng › Giới thiệu ngôn ngữ C++": {
+  "ten": "Introduction to C++",
+  "moTa": "C++ is a systems programming language developed by Bjarne Stroustrup from 1979. It inherits from C and adds OOP and generic programming features. Knowing its history and design philosophy helps you see why C++ made its particular language decisions."
+ },
+ "Nền tảng › Cài đặt môi trường lập trình C++": {
+  "ten": "Setting up a C++ Environment",
+  "moTa": "You need to install a compiler (GCC or Clang) and understand the process of compiling source code (.cpp) into an executable file. This is the first step to actually running a C++ program."
+ },
+ "Nền tảng › Trình soạn thảo mã và IDE cho C++": {
+  "ten": "Code Editors and IDEs for C++",
+  "moTa": "Choosing the right IDE raises productivity with features such as IntelliSense, visual debugging and refactoring. VS Code is lightweight and free; CLion is specialized for C++ with powerful tools."
+ },
+ "Nền tảng › Chạy chương trình C++ đầu tiên": {
+  "ten": "Running Your First C++ Program",
+  "moTa": "Writing and running a \"Hello, World!\" program shows you the basic structure: include a header, the main() function, statements and return. It is the foundation for going deeper into the language."
+ },
+ "Nền tảng › Toán tử số học & Bitwise": {
+  "ten": "Arithmetic and Bitwise Operators",
+  "moTa": "Arithmetic operators (+, -, *, /, %) and bitwise operators (&, |, ^, ~, <<, >>) are the tools for low-level data manipulation. Bitwise operators matter especially in embedded programming, cryptography and performance tuning."
+ },
+ "Nền tảng › Cấu trúc điều khiển & Vòng lặp": {
+  "ten": "Control Structures and Loops",
+  "moTa": "Control structures direct the program's execution flow. Knowing exactly when to use if-else, switch, for, while or do-while is a foundational skill every programmer needs."
+ },
+ "Nền tảng › Hàm (Functions) trong C++": {
+  "ten": "Functions in C++",
+  "moTa": "A function is a reusable block of code that organizes a program into small pieces. You need to understand how parameters are passed (by value, reference or pointer), inline functions, and variable scope."
+ },
+ "Nền tảng › Scope và Visibility": {
+  "ten": "Scope and Visibility",
+  "moTa": "C++ has several levels of scope: block ({}), class, namespace, global, and function-try-block. Each level decides the lifetime and visibility of a variable, which directly affects access to resources. Knowing the scope rules helps you avoid shadowing and know exactly when an object is destroyed."
+ },
+ "Nền tảng › Khái niệm ngôn ngữ (Language Concepts)": {
+  "ten": "Language Concepts",
+  "moTa": "Foundational concepts such as access specifiers (public/private/protected), storage duration (static/automatic/dynamic), linkage (internal/external/none), and language linkage (extern \"C\"). Knowing them helps you understand how the compiler resolves names and manages lifetime."
+ },
+ "Nền tảng › Macros & Preprocessor": {
+  "ten": "Macros & Preprocessor",
+  "moTa": "A macro is a preprocessor directive that replaces text before compilation. Use it for header guards, compile-time constants and code generation. Know when to use one and when to replace it with the safer constexpr, inline or templates."
+ },
+ "Nền tảng › Atomic & Memory Model": {
+  "ten": "Atomic & Memory Model",
+  "moTa": "std::atomic provides lock-free operations on shared data, avoiding the overhead of a mutex. Understand memory_order (relaxed/acquire/release/seq_cst) to write correct multithreaded code and avoid data races."
+ },
+ "Nền tảng › Async & Futures": {
+  "ten": "Async & Futures",
+  "moTa": "std::async and std::future let you run tasks asynchronously and return the result to the caller. Know the launch policies (deferred/async), avoid deadlocks, and handle exceptions from a worker thread correctly."
+ },
+ "Nền tảng › Compilers": {
+  "ten": "Compilers",
+  "moTa": "GCC, Clang, MSVC and the Intel C++ Compiler differ in feature support and optimization quality. Know which compiler suits your platform and project."
+ },
+ "Nền tảng › Compiler Stages": {
+  "ten": "Compiler Stages",
+  "moTa": "A compiler runs through four stages: preprocessing (handling #include and #define), compilation (converting to an AST/IR), assembly (producing machine code), and linking (joining object files). Understand them so you debug an error at the right stage."
+ },
+ "Nền tảng › Compiler Feature Support": {
+  "ten": "Compiler Feature Support",
+  "moTa": "Not every feature exists on every compiler. cppreference.com/cpp/compiler_support and the C++ Dashboard tell you exactly which features work on which versions of GCC, Clang and MSVC."
+ },
+ "Nền tảng › Software Licensing cho C++ Developer": {
+  "ten": "Software Licensing for C++ Developer",
+  "moTa": "Understand the legal meaning of common open-source licenses when you use and distribute C++ libraries. Avoiding license violations is the developer's responsibility, not only the legal team's."
+ },
+ "Nền tảng › Tại sao nên dùng C++?": {
+  "ten": "Why Use C++",
+  "moTa": "C++ gives you control over memory close to the hardware, high performance, and runs on many platforms. Use it when you need maximum speed: game engines, embedded systems, real-time systems, browsers."
+ },
+ "Nền tảng › Cài đặt trình biên dịch C++": {
+  "ten": "Installing a C++ Compiler",
+  "moTa": "You need a compiler to turn C++ source code into an executable program. Each operating system has its own tools: GCC or Clang on Linux, Clang or MSVC on Windows, Clang on macOS."
+ },
+ "Nền tảng › Toán tử số học (Arithmetic Operators)": {
+  "ten": "Arithmetic Operators",
+  "moTa": "The basic operations in C++: addition, subtraction, multiplication, division (integer vs floating-point division), and the remainder operator (%). Use them to compute values, process numbers, or test divisibility."
+ },
+ "Nền tảng › Toán tử logic (Logical Operators)": {
+  "ten": "Logical Operators",
+  "moTa": "AND (&&), OR (||) and NOT (!) combine comparison expressions. With short-circuit evaluation, the expression after && is evaluated only if the one before it is true. Use them when you need several conditions at once."
+ },
+ "Nền tảng › Toán tử Bitwise": {
+  "ten": "Bitwise Operators",
+  "moTa": "Operators that work directly on bits: AND, OR, XOR, NOT, and shift left and right. Use them in embedded programming, performance tuning, data encoding, or handling flags."
+ },
+ "Nền tảng › Vòng lặp (for / while / do while)": {
+  "ten": "Loops (for / while / do while)",
+  "moTa": "Use for when you know the number of iterations in advance. Use while when the condition that ends the loop is not known beforehand. do while guarantees the loop body runs at least once."
+ },
+ "Nền tảng › Câu lệnh điều kiện (if / switch / goto)": {
+  "ten": "Conditionals (if / switch / goto)",
+  "moTa": "Use if/else for arbitrary conditions. Use switch to compare one variable against several integer constants. goto is used to escape deeply nested loops, and you should avoid it in modern code."
+ },
+ "Nền tảng › Kiểu tĩnh (Static Typing)": {
+  "ten": "Static Typing",
+  "moTa": "C++ is statically typed: every variable has a fixed type, checked at compile time. You catch errors early and get better performance optimization than in dynamic languages. Use it when you need type safety and high performance."
+ },
+ "Nền tảng › Kiểu động (Dynamic Typing)": {
+  "ten": "Dynamic Typing",
+  "moTa": "Use it when you need to determine an object's actual type at run time, usually through dynamic_cast or typeid. It is common in event-handling frameworks, plugin systems and serialization."
+ },
+ "Nền tảng › Thiết lập môi trường phát triển C++": {
+  "ten": "Setting up a C++ Development Environment",
+  "moTa": "You need a compiler (GCC/Clang/MSVC), a build tool (CMake), and a package manager (vcpkg/Conan). Set them up when you start a new project or switch development machines."
+ },
+ "Nền tảng › Thao tác cơ bản (Basic Operations)": {
+  "ten": "Basic Operations",
+  "moTa": "Read from the keyboard with std::cin, write to the screen with std::cout, assign values, and use implicit conversion between data types. These are the basic operations every C++ program is built on."
+ },
+ "Nền tảng › Luồng điều khiển (Control Flow & Statements)": {
+  "ten": "Control Flow and Statements",
+  "moTa": "Control flow decides the order in which a program runs: branching (if/switch), looping (for/while/do-while), and jumping (break/continue/return). Master it to write complex logic, handle error cases, and drive algorithms."
+ },
+ "Nền tảng › Kiểu dữ liệu (Data Types)": {
+  "ten": "Data Types",
+  "moTa": "Fundamental types (int, float, double, char, bool) and user-defined types (struct, class, enum). Use them when you declare variables, pass parameters, or design data structures. The right type saves memory and avoids bugs."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Con trỏ & Bộ nhớ › Pointers & References": {
+  "ten": "Pointers & References",
+  "moTa": "A pointer holds an address, and a reference is an \"alias\". Learn the differences and when to use each."
+ },
+ "Con trỏ & Bộ nhớ › Memory Model (Stack vs Heap)": {
+  "ten": "Memory Model (Stack vs Heap)",
+  "moTa": "new/delete allocate dynamically on the heap; the stack cleans itself up at the end of scope."
+ },
+ "Con trỏ & Bộ nhớ › Smart Pointers (unique/shared/weak_ptr)": {
+  "ten": "Smart Pointers (unique/shared/weak_ptr)",
+  "moTa": "Automatic memory management that avoids memory leaks, the modern C++ standard in place of raw pointers."
+ },
+ "Con trỏ & Bộ nhớ › Memory Leakage & Undefined Behavior": {
+  "ten": "Memory Leakage & Undefined Behavior",
+  "moTa": "Forgetting delete causes a leak; undefined behavior (dangling pointers, out-of-bounds access) is the most dangerous kind of bug in C and C++."
+ },
+ "Con trỏ & Bộ nhớ › Lifetime of Objects": {
+  "ten": "Lifetime of Objects",
+  "moTa": "Every object in C++ has a well-defined lifetime: constructed when initialized, alive for its lifetime, and destructed when it leaves scope or is deleted. Understanding the lifetime helps you avoid dangling pointers and use-after-free, the two most common bugs in C++."
+ },
+ "Con trỏ & Bộ nhớ › Copy on Write": {
+  "ten": "Copy on Write",
+  "moTa": "Several pointers point to the same memory region until one of them needs to change it. It cuts unnecessary copying but needs reference counting and a copy-on-write mechanism."
+ },
+ "Con trỏ & Bộ nhớ › Làm việc với External Libraries": {
+  "ten": "Working with External Libraries",
+  "moTa": "Understand how the compiler finds and links symbols from .a, .lib, .so and .dll files. Knowing how to include a library's headers and resolve linker errors is a foundational skill when you integrate third-party code."
+ },
+ "Con trỏ & Bộ nhớ › Library Inclusion Models": {
+  "ten": "Library Inclusion Models",
+  "moTa": "Tell the three ways to include a library apart: header-only (just #include), static linking (embedding the binary in the executable), and dynamic loading (dlopen/RTLD). Each model has trade-offs in binary size, startup time and license obligations."
+ },
+ "Con trỏ & Bộ nhớ › Con trỏ thô (Raw Pointers)": {
+  "ten": "Raw Pointers",
+  "moTa": "A pointer holds the memory address of another variable. Use it when you need to work directly on memory, pass large data without copying, or work with C-style arrays. You must manage it by hand to avoid bugs."
+ },
+ "Con trỏ & Bộ nhớ › Toán tử New / Delete": {
+  "ten": "New and Delete Operators",
+  "moTa": "new allocates memory on the heap and returns a pointer. delete frees memory that was allocated. Always pair them correctly: new with delete, new[] with delete[]. Use them when the data size is known only at run time."
+ },
+ "Con trỏ & Bộ nhớ › Thực hành chặng: Con trỏ & Bộ nhớ": {
+  "ten": "Stage Practice: Pointers & Memory",
+  "moTa": "You can do the main work of the \"Pointers & Memory\" stage on your own."
+ },
+ "Con trỏ & Bộ nhớ › Kiểm tra chặng: Con trỏ & Bộ nhớ": {
+  "ten": "Stage Check: Pointers & Memory",
+  "moTa": "You know which parts of \"Pointers & Memory\" you have mastered and which to revisit."
+ },
+ "OOP & Structuring Codebase › Structures & Classes": {
+  "ten": "Structures & Classes",
+  "moTa": "struct and class, constructors and destructors, and encapsulation."
+ },
+ "OOP & Structuring Codebase › Inheritance & Virtual Methods": {
+  "ten": "Inheritance & Virtual Methods",
+  "moTa": "Single and multiple inheritance, and virtual methods with a vtable for dynamic polymorphism."
+ },
+ "OOP & Structuring Codebase › Operator & Function Overloading": {
+  "ten": "Operator & Function Overloading",
+  "moTa": "Redefine operators (+, <<...) for your own types, and overload functions by parameters."
+ },
+ "OOP & Structuring Codebase › Rule of Zero/Three/Five & RAII": {
+  "ten": "Rule of Zero/Three/Five & RAII",
+  "moTa": "RAII ties a resource to an object's lifetime. Use the rule of 3/5 when you manage a resource by hand."
+ },
+ "OOP & Structuring Codebase › Kế thừa hình thoi (Diamond Inheritance)": {
+  "ten": "Diamond Inheritance",
+  "moTa": "Multiple inheritance can create the diamond problem: the derived class contains two copies of the base class. Virtual inheritance solves it by guaranteeing a single copy, but at the cost of a more complex design."
+ },
+ "OOP & Structuring Codebase › Forward Declaration": {
+  "ten": "Forward Declaration",
+  "moTa": "A forward declaration lets you declare a function or class before defining it, which cuts compile time considerably and avoids circular dependencies. The technique matters especially in large codebases."
+ },
+ "OOP & Structuring Codebase › Virtual Tables (vtables)": {
+  "ten": "Virtual Tables (Vtables)",
+  "moTa": "Every class with virtual functions gets a virtual table (vtable) from the compiler, an array of function pointers. An object holds a pointer to its class's vtable (the vptr), and a virtual call is dispatched through the vptr. Understanding vtables helps you debug polymorphism problems and see the hidden cost of polymorphism."
+ },
+ "OOP & Structuring Codebase › Multiple Inheritance": {
+  "ten": "Multiple Inheritance",
+  "moTa": "C++ lets a class inherit from several base classes, but this creates the diamond problem when the same base appears in two branches. Virtual inheritance solves it by guaranteeing a single instance of the base class. You also need to understand the order of construction and destruction, and slicing when you use references or pointers."
+ },
+ "OOP & Structuring Codebase › Non-Copyable / Non-Moveable": {
+  "ten": "Non-Copyable / Non-Moveable",
+  "moTa": "Use the delete specifier (C++11) to prevent copying resources such as file handles, mutexes or unique_ptr. It is the core technique for making sure a resource is not shared by mistake."
+ },
+ "OOP & Structuring Codebase › Copy and Swap": {
+  "ten": "Copy and Swap",
+  "moTa": "A technique for implementing copy assignment by copying into a temporary and then swapping internally. It handles self-assignment automatically and is exception-safe with minimal code."
+ },
+ "OOP & Structuring Codebase › Lập trình hướng đối tượng (OOP)": {
+  "ten": "Object-Oriented Programming (OOP)",
+  "moTa": "OOP organizes code around objects that have data and behavior. Its four pillars are encapsulation, inheritance, polymorphism and abstraction. Use it when you need to model the real world, reuse code, and maintain a program over the long term."
+ },
+ "OOP & Structuring Codebase › Thực hành chặng: OOP & Structuring Codebase": {
+  "ten": "Stage Practice: OOP & Structuring Codebase",
+  "moTa": "You can do the main work of the \"OOP & Structuring Codebase\" stage on your own."
+ },
+ "OOP & Structuring Codebase › Kiểm tra chặng: OOP & Structuring Codebase": {
+  "ten": "Stage Check: OOP & Structuring Codebase",
+  "moTa": "You know which parts of \"OOP & Structuring Codebase\" you have mastered and which to revisit."
+ },
+ "Templates & Generic Programming › Function/Class Templates": {
+  "ten": "Function/Class Templates",
+  "moTa": "Generic programming: write once, use for many types, resolved at compile time."
+ },
+ "Templates & Generic Programming › Template Specialization": {
+  "ten": "Template Specialization",
+  "moTa": "A separate implementation for one specific type (full or partial specialization) when the general version is not optimal."
+ },
+ "Templates & Generic Programming › auto & Type Deduction": {
+  "ten": "Auto & Type Deduction",
+  "moTa": "The compiler infers the type, which cuts boilerplate with long template types."
+ },
+ "Templates & Generic Programming › Static Polymorphism": {
+  "ten": "Static Polymorphism",
+  "moTa": "Static polymorphism achieves polymorphism at compile time through function templates and function overloading, with no virtual functions. This approach avoids run-time overhead and allows strong compile-time type checking."
+ },
+ "Templates & Generic Programming › Function Overloading": {
+  "ten": "Function Overloading",
+  "moTa": "Function overloading lets several functions share a name but differ in their parameter lists. The compiler picks the right version at compile time based on the argument types, which makes code more natural and easier to read."
+ },
+ "Templates & Generic Programming › Variadic Templates": {
+  "ten": "Variadic Templates",
+  "moTa": "Variadic templates use a template parameter pack to accept any number of arguments, expanded with pack expansion. They are the foundation of std::tuple, std::make_unique and variadic helpers in modern libraries."
+ },
+ "Templates & Generic Programming › Type Traits": {
+  "ten": "Type Traits",
+  "moTa": "Type traits let you query and transform types at compile time (is_pointer, remove_const, conditional). They are the core of generic libraries such as std::enable_if and std::decay, and of how the STL picks the right algorithm overload."
+ },
+ "Templates & Generic Programming › SFINAE": {
+  "ten": "SFINAE",
+  "moTa": "SFINAE is the principle that when template substitution fails, the compiler does not report an error but drops that overload. enable_if, the void_t idiom and concepts (C++20) use SFINAE to pick the right implementation based on type properties."
+ },
+ "Templates & Generic Programming › Full Template Specialization": {
+  "ten": "Full Template Specialization",
+  "moTa": "Learn to specialize a template for ONE specific type instead of using shared code for every type. Use it when one type clearly behaves differently from the rest."
+ },
+ "Templates & Generic Programming › Partial Template Specialization": {
+  "ten": "Partial Template Specialization",
+  "moTa": "Specialize a template on a SUBSET of parameters (not one specific type). It lets you handle pointers, references, arrays, or groups of types differently."
+ },
+ "Templates & Generic Programming › Concepts (C++20)": {
+  "ten": "Concepts (C++20)",
+  "moTa": "Concepts let you put constraints on template parameters, so the compiler reports clear errors instead of long, hard-to-read messages. Template code becomes self-documenting and safer."
+ },
+ "Templates & Generic Programming › Thực hành chặng: Templates & Generic Programming": {
+  "ten": "Stage Practice: Templates & Generics",
+  "moTa": "You can do the main work of the \"Templates & Generics\" stage on your own."
+ },
+ "Templates & Generic Programming › Kiểm tra chặng: Templates & Generic Programming": {
+  "ten": "Stage Check: Templates & Generics",
+  "moTa": "You know which parts of \"Templates & Generics\" you have mastered and which to revisit."
+ },
+ "Exception & Ngôn ngữ nâng cao › Exception Handling": {
+  "ten": "Exception Handling",
+  "moTa": "try/catch/throw: use them only for truly exceptional errors, not as ordinary control flow."
+ },
+ "Exception & Ngôn ngữ nâng cao › Type Casting (static/dynamic/const/reinterpret_cast)": {
+  "ten": "Type Casting (static/dynamic/const/reinterpret_cast)",
+  "moTa": "C++'s four explicit casts, which are safer than C-style (type)x."
+ },
+ "Exception & Ngôn ngữ nâng cao › Lambdas": {
+  "ten": "Lambdas",
+  "moTa": "[capture](params){...}: anonymous functions, used a lot with STL algorithms."
+ },
+ "Exception & Ngôn ngữ nâng cao › RTTI - Run-Time Type Identification": {
+  "ten": "RTTI - Run-Time Type Identification",
+  "moTa": "RTTI provides a way to identify an object's type at run time through dynamic_cast and typeid. It lets you find an object's real type when you only have a pointer to the base class, and check safely before a downcast."
+ },
+ "Exception & Ngôn ngữ nâng cao › Dynamic Polymorphism": {
+  "ten": "Dynamic Polymorphism",
+  "moTa": "Dynamic polymorphism calls the right implementation of a virtual function based on the object's real type at run time, through virtual dispatch. It is the basis of many design patterns (Strategy, Observer, Factory) and plugin architectures in C++."
+ },
+ "Exception & Ngôn ngữ nâng cao › Exit Codes và Signal Handling": {
+  "ten": "Exit Codes and Signal Handling",
+  "moTa": "An exit code is how a program reports its status to the OS and to the script that called it: 0 means success and non-zero means an error. Besides returning from main, C++ has std::exit, std::atexit and signal handling to manage resources before the program ends. Understanding this helps you write reliable CLI tools and CI scripts."
+ },
+ "Exception & Ngôn ngữ nâng cao › static_cast": {
+  "ten": "static_cast",
+  "moTa": "static_cast does type conversion at compile time: numeric conversion, upcasts and downcasts in a class hierarchy without virtual functions, and enum to int. The compiler does no run-time safety check, so use it when you are sure of the target type."
+ },
+ "Exception & Ngôn ngữ nâng cao › const_cast": {
+  "ten": "const_cast",
+  "moTa": "const_cast is the only cast operator that can remove const. Use it to call a non-const overload from a const object, or to drop const to work with a legacy C API. Careful: modifying a const object is undefined behavior."
+ },
+ "Exception & Ngôn ngữ nâng cao › dynamic_cast": {
+  "ten": "dynamic_cast",
+  "moTa": "dynamic_cast checks the type at run time through RTTI and returns nullptr (for pointers) or throws std::bad_cast (for references) if it fails. It works only with polymorphic classes (those with at least one virtual function)."
+ },
+ "Exception & Ngôn ngữ nâng cao › reinterpret_cast": {
+  "ten": "reinterpret_cast",
+  "moTa": "reinterpret_cast tells the compiler to reinterpret the bit pattern of an object, with no checks at all. Use it for pointer to integer conversion, low-level device I/O and serialization. It is almost never portable, so use it only when truly necessary."
+ },
+ "Exception & Ngôn ngữ nâng cao › Undefined Behavior (UB)": {
+  "ten": "Undefined Behavior (UB)",
+  "moTa": "UB is behavior the C++ standard does not define: dereferencing null, buffer overflow, signed overflow, use-after-free. The compiler may do anything: the program may run correctly, crash, or produce completely wrong results. Avoiding UB is the foundation of safe code."
+ },
+ "Exception & Ngôn ngữ nâng cao › Thực hành chặng: Exception & Ngôn ngữ nâng cao": {
+  "ten": "Stage Practice: Exceptions & Advanced C++",
+  "moTa": "You can do the main work of the \"Exceptions & Advanced C++\" stage on your own."
+ },
+ "Exception & Ngôn ngữ nâng cao › Kiểm tra chặng: Exception & Ngôn ngữ nâng cao": {
+  "ten": "Stage Check: Exceptions & Advanced C++",
+  "moTa": "You know which parts of \"Exceptions & Advanced C++\" you have mastered and which to revisit."
+ },
+ "Standard Library + STL › Containers (vector/map/set...)": {
+  "ten": "Containers (vector/map/set...)",
+  "moTa": "The standard data structures: vector, map and unordered_map, set, list, deque."
+ },
+ "Standard Library + STL › Iterators & Algorithms": {
+  "ten": "Iterators & Algorithms",
+  "moTa": "<algorithm> (sort, find, transform...) works through iterators, separate from any specific container."
+ },
+ "Standard Library + STL › iostream": {
+  "ten": "iostream",
+  "moTa": "cin, cout and cerr: the standard I/O of C++ (in place of C's printf and scanf)."
+ },
+ "Standard Library + STL › Argument Dependent Lookup (ADL)": {
+  "ten": "Argument Dependent Lookup (ADL)",
+  "moTa": "ADL is a function name lookup rule: when you call a function without a namespace, the compiler also searches the namespaces of the arguments. It lets operator<< work correctly with your own types and is a foundational mechanism of generic programming."
+ },
+ "Standard Library + STL › Name Mangling": {
+  "ten": "Name Mangling",
+  "moTa": "Name mangling is the compiler encoding a signature into the function name (for example _Z3fooid means foo(int, double)) to tell overloads apart. extern \"C\" turns mangling off, which you use to link C from C++ and to call functions from assembly."
+ },
+ "Standard Library + STL › Iterators": {
+  "ten": "Iterators",
+  "moTa": "An iterator abstracts the traversal of elements, so algorithms can work on any container through the same interface. The iterator categories (input/output/forward/bidirectional/random) decide the performance of operations."
+ },
+ "Standard Library + STL › iostream & Formatting": {
+  "ten": "Iostream & Formatting",
+  "moTa": "iostream provides a type-safe, object-oriented input and output interface in place of printf and scanf. Learn how to format numbers, align text, handle file streams, and when to use iostream vs printf (for performance-critical code)."
+ },
+ "Standard Library + STL › Algorithms": {
+  "ten": "Algorithms",
+  "moTa": "STL algorithms provide hundreds of algorithms (sort, find, copy, transform, accumulate...) that work on any container through the iterator interface. They replace most hand-written for loops, are correct by construction, and are often faster."
+ },
+ "Standard Library + STL › Date / Time": {
+  "ten": "Date / Time",
+  "moTa": "std::chrono provides std::steady_clock (for measuring execution time), std::duration (a span of time) and std::time_point (a point in time). It replaces C's time_t and clock(), is type-safe, and converts between units."
+ },
+ "Standard Library + STL › Erase-Remove Idiom": {
+  "ten": "Erase-Remove Idiom",
+  "moTa": "Combine std::remove_if (or std::remove) with erase to delete elements from a container without leaving a gap in the vector. It is the most common technique for filtering data in the STL."
+ },
+ "Standard Library + STL › Boost Library": {
+  "ten": "Boost Library",
+  "moTa": "Boost is the inspiration and reference implementation for many features of the standard STL. Important modules include Boost.Filesystem, Boost.Asio (networking), Boost.Optional and Boost.Variant, which help you write safe and expressive code."
+ },
+ "Standard Library + STL › spdlog": {
+  "ten": "spdlog",
+  "moTa": "spdlog is a header-only logging library that is thread-safe and asynchronous by default. It supports multiple sinks (file, console, syslog), rotation and colored output. It replaces heavyweight logging frameworks."
+ },
+ "Standard Library + STL › OpenCL": {
+  "ten": "OpenCL",
+  "moTa": "OpenCL is the standard framework for programming heterogeneous systems: multicore CPUs, GPUs, FPGAs and DSPs. Knowing OpenCL opens up speedups of hundreds of times for compute-intensive workloads."
+ },
+ "Standard Library + STL › fmt Library": {
+  "ten": "Fmt Library",
+  "moTa": "fmt is a header-only formatting library that is faster than iostream and safer than printf. It supports compile-time format string checking, locale-aware formatting, and Python-style f-strings in C++."
+ },
+ "Standard Library + STL › Ranges v3": {
+  "ten": "Ranges V3",
+  "moTa": "range-v3 provides range-based utilities with lazy evaluation and composition. It lets you chain operations such as view.filter | view.transform | view.take, which gives clearer declarative code than a hand-written loop."
+ },
+ "Standard Library + STL › Làm việc với thư viện bên ngoài": {
+  "ten": "Working with External Libraries",
+  "moTa": "External libraries extend standard C++. A header-only library (fmt, nlohmann/json) needs only an include. Static linking embeds the code in the executable. Dynamic linking (DLL/SO) shares the library at run time. Choose one when you need functionality the STL does not provide."
+ },
+ "Standard Library + STL › Thực hành chặng: Standard Library + STL": {
+  "ten": "Stage Practice: Standard Library + STL",
+  "moTa": "You can do the main work of the \"Standard Library + STL\" stage on your own."
+ },
+ "Standard Library + STL › Kiểm tra chặng: Standard Library + STL": {
+  "ten": "Stage Check: Standard Library + STL",
+  "moTa": "You know which parts of \"Standard Library + STL\" you have mastered and which to revisit."
+ },
+ "Đa luồng › std::thread & Mutex": {
+  "ten": "std::thread & Mutex",
+  "moTa": "Create threads and lock shared data (mutex and lock_guard)."
+ },
+ "Đa luồng › Atomic & Async": {
+  "ten": "Atomic & Async",
+  "moTa": "std::atomic does lock-free operations; std::async runs a function asynchronously and returns a future."
+ },
+ "Đa luồng › Đa luồng (Multithreading)": {
+  "ten": "Multithreading",
+  "moTa": "Run many tasks at once on several CPU cores to raise throughput. You need synchronization (mutex, atomic) to avoid race conditions. Use it for parallel I/O, distributed computation, or a responsive UI."
+ },
+ "Đa luồng › Thực hành chặng: Đa luồng": {
+  "ten": "Stage Practice: Multithreading",
+  "moTa": "You can do the main work of the \"Multithreading\" stage on your own."
+ },
+ "Đa luồng › Kiểm tra chặng: Đa luồng": {
+  "ten": "Stage Check: Multithreading",
+  "moTa": "You know which parts of \"Multithreading\" you have mastered and which to revisit."
+ },
+ "Build System & Package Manager › CMake": {
+  "ten": "CMake",
+  "moTa": "The most popular cross-platform build standard for C and C++, for managing multi-file and multi-library projects."
+ },
+ "Build System & Package Manager › Makefile / Ninja": {
+  "ten": "Makefile / Ninja",
+  "moTa": "Makefile: the classic build tool. Ninja: an extremely fast build backend, often generated from CMake."
+ },
+ "Build System & Package Manager › vcpkg / Conan": {
+  "ten": "Vcpkg / Conan",
+  "moTa": "Package managers for C++: installing and managing third-party libraries is easier than building them yourself."
+ },
+ "Build System & Package Manager › gtest/gmock & Catch2 (Testing)": {
+  "ten": "GTest/GMock & Catch2 (Testing)",
+  "moTa": "The most popular unit test frameworks for C++: gtest (from Google) and Catch2 (header-only)."
+ },
+ "Build System & Package Manager › Build Systems": {
+  "ten": "Build Systems",
+  "moTa": "Get the overall picture: a Makefile manages targets and dependencies, Ninja optimizes build speed, Bazel supports distributed builds, and Meson is easier to write than a Makefile. Choose the right tool for the scale of your project."
+ },
+ "Build System & Package Manager › Makefile cơ bản": {
+  "ten": "Makefile Basics",
+  "moTa": "Write a Makefile to define targets, dependencies and compile commands. It helps you understand how gcc/g++ is invoked by hand before you move to an automated build system."
+ },
+ "Build System & Package Manager › Ninja Build System": {
+  "ten": "Ninja Build System",
+  "moTa": "Ninja is a build system that minimizes parse overhead and generates build files from CMake very quickly. Knowing how to run ninja instead of make is a practical skill on large projects."
+ },
+ "Build System & Package Manager › NuGet cho C++": {
+  "ten": "NuGet for C++",
+  "moTa": "NuGet mainly serves .NET but also supports native C++ packages through .targets and .props files. Know how to consume native packages from nuget.org when you work in the Microsoft ecosystem."
+ },
+ "Build System & Package Manager › Spack Package Manager": {
+  "ten": "Spack Package Manager",
+  "moTa": "Spack is a package manager designed for HPC environments that supports many versions and configurations of the same package. It matters when you deploy C++ applications on supercomputers or cluster environments."
+ },
+ "Build System & Package Manager › Thực hành chặng: Build System & Package Manager": {
+  "ten": "Stage Practice: Build System & Packages",
+  "moTa": "You can do the main work of the \"Build System & Packages\" stage on your own."
+ },
+ "Build System & Package Manager › Kiểm tra chặng: Build System & Package Manager": {
+  "ten": "Stage Check: Build System & Packages",
+  "moTa": "You know which parts of \"Build System & Packages\" you have mastered and which to revisit."
+ },
+ "Chuẩn C++ hiện đại › C++11/14 → 17 → 20": {
+  "ten": "C++11/14 → 17 → 20",
+  "moTa": "auto, lambdas and smart pointers (11); ranges, concepts and coroutines (20). Each standard adds major features."
+ },
+ "Chuẩn C++ hiện đại › Idioms (RAII/CRTP/Pimpl)": {
+  "ten": "Idioms (RAII/CRTP/Pimpl)",
+  "moTa": "C++-specific design patterns: CRTP for static polymorphism, and Pimpl to hide implementation details."
+ },
+ "Chuẩn C++ hiện đại › Standards": {
+  "ten": "Standards",
+  "moTa": "Understand the evolution from C++98 to C++26, the role of ISO, and how the standards relate to each other. Know which standard fits your current project and the compilers you use."
+ },
+ "Chuẩn C++ hiện đại › C++ 0x": {
+  "ten": "C++ 0x",
+  "moTa": "C++0x was the code name during the development of C++11, the standard that marked the biggest turning point of the language. Learn the features C++11 introduced: auto, range-based for, initializer lists, nullptr."
+ },
+ "Chuẩn C++ hiện đại › C++ 11 / C++ 14": {
+  "ten": "C++ 11 / C++ 14",
+  "moTa": "C++11 introduced move semantics, lambdas, constexpr, range-based for, decltype and nullptr. C++14 added generic lambdas, binary literals and std::make_unique. This is the baseline of every modern C++ project."
+ },
+ "Chuẩn C++ hiện đại › C++ 17": {
+  "ten": "C++ 17",
+  "moTa": "C++17 brought structured bindings, std::optional/variant/any, if constexpr, constexpr lambdas and std::filesystem. It cuts boilerplate considerably and adds new type-safe utilities."
+ },
+ "Chuẩn C++ hiện đại › C++ 20": {
+  "ten": "C++ 20",
+  "moTa": "C++20 introduced concepts, the ranges library, coroutines, modules, constexpr new (malloc/free) and std::format. It changes how you write templates and the basic standard library."
+ },
+ "Chuẩn C++ hiện đại › C++ 23": {
+  "ten": "C++ 23",
+  "moTa": "C++23 adds std::print, std::expected, std::mdspan, a completed constexpr std::vector, and more stable coroutine features. It focuses on improving developer experience (DX)."
+ },
+ "Chuẩn C++ hiện đại › Thực hành chặng: Chuẩn C++ hiện đại": {
+  "ten": "Stage Practice: Modern C++ Standards",
+  "moTa": "You can do the main work of the \"Modern C++ Standards\" stage on your own."
+ },
+ "Chuẩn C++ hiện đại › Kiểm tra chặng: Chuẩn C++ hiện đại": {
+  "ten": "Stage Check: Modern C++ Standards",
+  "moTa": "You know which parts of \"Modern C++ Standards\" you have mastered and which to revisit."
+ },
+ "Debug & Thực chiến › Debug (gdb/valgrind)": {
+  "ten": "Debugging (GDB/Valgrind)",
+  "moTa": "gdb debugs step by step; valgrind finds memory leaks and UB at run time."
+ },
+ "Debug & Thực chiến › Thư viện phổ biến (Boost/Qt/OpenCV)": {
+  "ten": "Popular Libraries (Boost, Qt, OpenCV)",
+  "moTa": "Boost extends the STL; Qt is for GUIs; OpenCV is for image processing and computer vision."
+ },
+ "Debug & Thực chiến › Competitive Programming": {
+  "ten": "Competitive Programming",
+  "moTa": "C++ is fast for algorithm practice and is the number one language in programming contests."
+ },
+ "Debug & Thực chiến › Access Violations (Lỗi truy cập bộ nhớ)": {
+  "ten": "Access Violations",
+  "moTa": "An access violation is an error where the program tries to read or write memory it has no right to access. It causes an immediate crash or undefined behavior, and you need debugging tools to trace the root cause."
+ },
+ "Debug & Thực chiến › Debuggers": {
+  "ten": "Debuggers",
+  "moTa": "A debugger lets you pause a program, inspect variable values, and trace the call stack while it runs. GDB is for Linux, WinDbg for Windows, and LLDB for macOS and Clang. Know which debugger to use on which platform."
+ },
+ "Debug & Thực chiến › GDB": {
+  "ten": "GDB",
+  "moTa": "GDB is the most popular debugger for C and C++ on Linux. Learn the break, next, step, print, info and backtrace commands to trace a bug instead of just printing logs. Combine it with TUI mode to visualize the call stack."
+ },
+ "Debug & Thực chiến › WinDBg": {
+  "ten": "WinDBg",
+  "moTa": "WinDbg is the main debugger for drivers and Windows applications. It supports kernel-mode debugging, crash dump analysis and extension scripts. WinDbg Preview (WinDbg2) has a more modern interface."
+ },
+ "Debug & Thực chiến › Debugging Symbols": {
+  "ten": "Debugging Symbols",
+  "moTa": "Debug symbols map memory addresses to function names and lines of code. Compile with -g (GCC/Clang) or /Zi (MSVC) to produce .pdb/.dSYM files. Without symbols the debugger shows only numeric addresses, which makes debugging very hard."
+ },
+ "Debug & Thực chiến › Understanding Debugger Messages": {
+  "ten": "Understanding Debugger Messages",
+  "moTa": "Segmentation fault, stack trace, watchpoint hit, SIGSEGV: understanding what each message means pinpoints the cause of a crash much faster than guessing. Learn to tell a symptom from the root cause."
+ },
+ "Debug & Thực chiến › Qt Framework": {
+  "ten": "Qt Framework",
+  "moTa": "Qt is a comprehensive framework for building cross-platform applications with GUI, multimedia, networking and database support. It is widely used in industry, from desktop apps to embedded systems."
+ },
+ "Debug & Thực chiến › OpenCV": {
+  "ten": "OpenCV",
+  "moTa": "OpenCV provides hundreds of image and video processing algorithms, from edge detection to face recognition. Used from C++, it lets you build real-time vision applications with high performance."
+ },
+ "Debug & Thực chiến › POCO C++ Libraries": {
+  "ten": "POCO C++ Libraries",
+  "moTa": "POCO is a cross-platform C++ library set focused on networking (HTTP, SSL, WebSocket), logging, and XML/JSON parsing. It is lighter and more approachable than Boost, and suits backend services and daemon processes."
+ },
+ "Debug & Thực chiến › Protocol Buffers (protobuf)": {
+  "ten": "Protocol Buffers (Protobuf)",
+  "moTa": "protobuf is a mechanism for serializing structured data into a binary format that is faster than JSON/XML and works across languages. You define the schema in a .proto file and generate C++, Python or Go code automatically."
+ },
+ "Debug & Thực chiến › gRPC": {
+  "ten": "gRPC",
+  "moTa": "gRPC uses HTTP/2 and protobuf for communication between services. It supports streaming, authentication and multi-language code generation. It is a foundation of microservices architecture and service meshes."
+ },
+ "Debug & Thực chiến › TensorFlow C++ API": {
+  "ten": "TensorFlow C++ API",
+  "moTa": "TensorFlow provides a C++ API to load and run trained models for inference. It matters when you deploy ML models in production with low-latency and cross-platform requirements."
+ },
+ "Debug & Thực chiến › pybind11": {
+  "ten": "pybind11",
+  "moTa": "pybind11 lets you expose C++ classes, functions and containers to Python with Pythonic syntax. It combines the speed of C++ with the Python ecosystem, and you use it to write performance-critical extensions."
+ },
+ "Debug & Thực chiến › Catch2 Testing Framework": {
+  "ten": "Catch2 Testing Framework",
+  "moTa": "Catch2 is a header-only testing framework that is simple and expressive. Use the SECTION macro for parameterized-style tests and REQUIRE/CHECK for assertions. It is lighter than gtest and suits small and mid-sized projects."
+ },
+ "Debug & Thực chiến › Orbit Profiler": {
+  "ten": "Orbit Profiler",
+  "moTa": "Orbit is a visual profiling tool that measures the execution time of each function and finds bottlenecks on both CPU and GPU. It is especially useful when you debug the performance of games or real-time applications instead of just measuring with printf or logs."
+ },
+ "Debug & Thực chiến › PyTorch C++ (libtorch)": {
+  "ten": "PyTorch C++ (Libtorch)",
+  "moTa": "Libtorch is the C++ frontend of PyTorch. It lets you load and run a model trained in Python directly in C++ with no Python runtime. Knowing libtorch helps you deploy inference in real C++ products such as games, embedded devices or production servers."
+ },
+ "Debug & Thực chiến › Debug chương trình C++": {
+  "ten": "Debugging C++ Programs",
+  "moTa": "A debugger lets you pause a program at a breakpoint, inspect variable values, and step through the source. Use GDB on Linux or macOS, or the debugger built into VS Code or Visual Studio, to find and fix logic and memory access errors."
+ },
+ "Debug & Thực chiến › Thực hành chặng: Debug & Thực chiến": {
+  "ten": "Stage Practice: Debugging & Real Projects",
+  "moTa": "You can do the main work of the \"Debugging & Real Projects\" stage on your own."
+ },
+ "Debug & Thực chiến › Kiểm tra chặng: Debug & Thực chiến": {
+  "ten": "Stage Check: Debugging & Real Projects",
+  "moTa": "You know which parts of \"Debugging & Real Projects\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: bộ cấp phát hoặc trình đọc tệp nhị phân bằng C++": {
+  "ten": "Project: An Allocator or a Binary File Reader in C++",
+  "moTa": "You have a modern, memory-safe C++ program."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "_": {
+  "ten": "Money, Tax and Law Basics for Software People in Vietnam",
+  "moTa": "Cash flow, pricing, contracts, invoices, tax, household business or company, copyright, personal data and avoiding debt, all under Vietnamese law. Figures and laws cite official Vietnamese documents, checked on 22 December 2026. This helps you know what to ask; it is not tax or legal advice."
+ },
+ "_chang": {
+  "1 · Tiền của bản thân": {
+   "ten": "1 · Your Own Money",
+   "tenNgan": "Your Own Money"
+  },
+  "2 · Báo giá và hợp đồng": {
+   "ten": "2 · Quotes and Contracts",
+   "tenNgan": "Quotes and Contracts"
+  },
+  "3 · Hộ kinh doanh hay công ty": {
+   "ten": "3 · Household Business or Company (Vietnam)",
+   "tenNgan": "Household Biz or Company"
+  },
+  "4 · Khách hàng, dữ liệu, tuân thủ": {
+   "ten": "4 · Customers, Data, Compliance",
+   "tenNgan": "Data & Compliance"
+  },
+  "5 · Lãi lỗ và quyết định": {
+   "ten": "5 · Profit, Loss and Decisions",
+   "tenNgan": "Profit & Decisions"
+  }
+ },
+ "1 · Tiền của bản thân › Dòng tiền cá nhân và ngân sách": {
+  "ten": "Personal Cash Flow",
+  "moTa": "You know exactly what comes in, what goes out and how many months you can last."
+ },
+ "1 · Tiền của bản thân › Quỹ dự phòng và rủi ro": {
+  "ten": "Emergency Fund",
+  "moTa": "You have a realistic emergency fund plan."
+ },
+ "1 · Tiền của bản thân › Nợ: cái nào tuyệt đối tránh": {
+  "ten": "Debt to Avoid",
+  "moTa": "You can work out the true cost of a loan and say no."
+ },
+ "1 · Tiền của bản thân › Dự án: kế hoạch tiền sáu tháng": {
+  "ten": "Project: A Six-Month Money Plan",
+  "moTa": "You have a money plan that lets you experiment without hurting your daily life."
+ },
+ "1 · Tiền của bản thân › Kiểm tra chặng: Tiền cá nhân": {
+  "ten": "Stage Check: Your Own Money",
+  "moTa": "You know which parts of \"Your Own Money\" you have mastered and which to revisit."
+ },
+ "2 · Báo giá và hợp đồng › Báo giá dự án phần mềm": {
+  "ten": "Pricing Software Work",
+  "moTa": "You can write a quote with scope, milestones and exclusions."
+ },
+ "2 · Báo giá và hợp đồng › Hợp đồng cần có gì": {
+  "ten": "What a Contract Must Cover",
+  "moTa": "You can read a service contract and spot what is missing."
+ },
+ "2 · Báo giá và hợp đồng › Quyền với phần mềm bạn viết": {
+  "ten": "Who Owns the Code",
+  "moTa": "You know who owns the code and use open source within its license terms."
+ },
+ "2 · Báo giá và hợp đồng › Nghiệm thu, thu tiền, khách trả chậm": {
+  "ten": "Getting Paid",
+  "moTa": "You have a process for acceptance and payment reminders."
+ },
+ "2 · Báo giá và hợp đồng › Dự án: bộ hồ sơ nhận việc tự do": {
+  "ten": "Project: Your Freelance Kit",
+  "moTa": "You have a reusable kit for taking on client work."
+ },
+ "2 · Báo giá và hợp đồng › Kiểm tra chặng: Báo giá & hợp đồng": {
+  "ten": "Stage Check: Quotes and Contracts",
+  "moTa": "You know which parts of \"Quotes and Contracts\" you have mastered and which to revisit."
+ },
+ "3 · Hộ kinh doanh hay công ty › Đọc một văn bản pháp luật": {
+  "ten": "How to Read a Vietnamese Legal Text",
+  "moTa": "You can find and read the original Vietnamese legal text that is currently in force."
+ },
+ "3 · Hộ kinh doanh hay công ty › Khi nào cần đăng ký kinh doanh": {
+  "ten": "When to Register",
+  "moTa": "You know which Vietnamese authority to ask about your duty to register."
+ },
+ "3 · Hộ kinh doanh hay công ty › So hộ kinh doanh và công ty": {
+  "ten": "Household Business vs Company",
+  "moTa": "You can compare the two Vietnamese business forms for your own situation."
+ },
+ "3 · Hộ kinh doanh hay công ty › Thuế: ngưỡng và nghĩa vụ hiện hành": {
+  "ten": "Taxes: Current Thresholds",
+  "moTa": "You know the current thresholds in Vietnam, the original legal texts, and what to ask the tax office."
+ },
+ "3 · Hộ kinh doanh hay công ty › Hoá đơn và sổ sách tối thiểu": {
+  "ten": "Invoices and Basic Books",
+  "moTa": "You keep books good enough for Vietnamese tax filing and for seeing profit or loss."
+ },
+ "3 · Hộ kinh doanh hay công ty › Dự án: một buổi tư vấn chuẩn bị kỹ": {
+  "ten": "Project: A Well-Prepared Consultation",
+  "moTa": "You have an official answer for your own situation."
+ },
+ "3 · Hộ kinh doanh hay công ty › Kiểm tra chặng: Hộ hay công ty": {
+  "ten": "Stage Check: Household Biz or Company",
+  "moTa": "You know which parts of \"Household Biz or Company\" you have mastered and which to revisit."
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Bảo vệ dữ liệu cá nhân của người dùng": {
+  "ten": "Personal Data Protection",
+  "moTa": "You have a data map and know your main duties to users under Vietnamese law."
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Bán hàng trực tuyến đúng luật": {
+  "ten": "Selling Online Lawfully",
+  "moTa": "You have a transparent sales page and know which Vietnamese rules apply."
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Tên, tên miền và nhãn hiệu": {
+  "ten": "Names, Domains and Trademarks",
+  "moTa": "You can pick a low-risk name and know what must be registered separately in Vietnam."
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Làm thuê, làm thêm và làm riêng": {
+  "ten": "Employment and Side Projects",
+  "moTa": "You can run a side project without breaching your commitments at work."
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Dự án: bộ trang pháp lý của sản phẩm": {
+  "ten": "Project: Your Product's Legal Pages",
+  "moTa": "You have honest legal pages for your product."
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Kiểm tra chặng: Dữ liệu & tuân thủ": {
+  "ten": "Stage Check: Data & Compliance",
+  "moTa": "You know which parts of \"Data & Compliance\" you have mastered and which to revisit."
+ },
+ "5 · Lãi lỗ và quyết định › Đọc lãi lỗ và dòng tiền sản phẩm": {
+  "ten": "Profit and Cash Flow",
+  "moTa": "You can read the financial health of a small product."
+ },
+ "5 · Lãi lỗ và quyết định › Nhận thanh toán và đối soát": {
+  "ten": "Getting Paid Online and Reconciling",
+  "moTa": "You can reconcile incoming money with orders and know the real fees."
+ },
+ "5 · Lãi lỗ và quyết định › Góp vốn, chia phần, làm chung": {
+  "ten": "Co-Founders and Equity",
+  "moTa": "You can discuss the hard topics before going into business together."
+ },
+ "5 · Lãi lỗ và quyết định › Tránh lừa đảo và lời hứa làm giàu": {
+  "ten": "Scams and Get-Rich Promises",
+  "moTa": "You can recognize the signs of a scam and stop."
+ },
+ "5 · Lãi lỗ và quyết định › Dự án cuối: bản đồ tài chính và pháp lý một trang": {
+  "ten": "Capstone: One-Page Money and Legal Map",
+  "moTa": "You have a one-page map of money and legal matters in Vietnam, and know what to do next."
+ },
+ "5 · Lãi lỗ và quyết định › Kiểm tra chặng: Lãi lỗ & quyết định": {
+  "ten": "Stage Check: Profit & Decisions",
+  "moTa": "You know which parts of \"Profit & Decisions\" you have mastered and which to revisit."
+ }
+}

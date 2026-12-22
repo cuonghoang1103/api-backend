@@ -24,6 +24,7 @@ import { pickLang } from '@/lib/utils';
 import {
   CHU_GOP_Y, LOAI, TONE_TRANG_THAI, TRANG_THAI, VAI_TRO, dinhDangMoc, duongBaiGopY,
   type BangChungGopY, type GopYKhoa, type LoaiGopY, type TrangThaiGopY, type VaiTroGopY,
+  docTrangGopY,
 } from '@/lib/gopYKhoa';
 import s from '@/components/courses/chuong-trinh/chuongTrinh.module.css';
 
@@ -121,10 +122,12 @@ export default function GopYKhoaClient() {
       const r = await courseSuggestionsApi.list(slug, {
         trangThai: locTT || undefined, loai: locLoai || undefined, sapXep, page: trang, limit: 20,
       });
-      setDs(r.data.data.items);
-      setTong(r.data.data.total);
-      setSoTrang(r.data.data.totalPages);
-      setLaAdmin(Boolean(r.data.data.laAdmin));
+      const trangDoc = docTrangGopY(r.data?.data);
+      if (!trangDoc) throw new Error('gop-y: dữ liệu rỗng');
+      setDs(trangDoc.items);
+      setTong(trangDoc.total);
+      setSoTrang(trangDoc.totalPages);
+      setLaAdmin(Boolean(trangDoc.laAdmin));
     } catch (e) {
       if ((e as { response?: { status?: number } })?.response?.status === 404) setKhongThay(true);
       else toast.error(loiApi(e, t.loiTai));

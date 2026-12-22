@@ -227,7 +227,7 @@ function OBai({ rongO, o, dau, style, lang, loai, onChon, lop }: { rongO: number
   const phuGoc = [o.tuyChon ? t.tuyChon : '', o.phu || (o.ben === 'phai' && !o.don ? loai?.nhan ?? '' : '')].filter(Boolean).join(' · ');
   const thoiGian = gioChu(o.phut, lang);
   const tenO = `${o.so ? `${o.so} ` : ''}${o.ten}`;
-  const rongTen = rongO - 61 - (thoiGian ? doChu('400 12.5px')(thoiGian) + 11 : 10);
+  const rongTen = rongO - 65 - (thoiGian ? doChu('400 12.5px')(thoiGian) + 11 : 10);
   const daiQua = doChu('600 15px')(tenO) > rongTen;
   const haiDong = daiQua && !o.tuyChon && (!phuGoc || (o.ben === 'phai' && !o.don));
   const phu = haiDong ? '' : phuGoc;
@@ -241,7 +241,7 @@ function OBai({ rongO, o, dau, style, lang, loai, onChon, lop }: { rongO: number
       <Icon aria-hidden="true" strokeWidth={xong ? 2.6 : 2} />
       <b>{catVua(tenO, rongTen, haiDong ? 2 : 1, doChu('600 15px'))}</b>
       {thoiGian ? <u>{thoiGian}</u> : <u />}
-      {phu && <small>{catVua(phu, rongO - 61, 1, doChu('400 12.5px'))}</small>}
+      {phu && <small>{catVua(phu, rongO - 65, 1, doChu('400 12.5px'))}</small>}
       {(dau === 'tr' || dau === 'sa') && <i className={s.nhan}>{dau === 'tr' ? t.canTruoc : t.dungLai}</i>}
     </button>
   );
@@ -252,8 +252,8 @@ function TheDangHoc({ rongO, o, the, style, lang, onChon, onHocTiep, lop }: { ro
   return (
     <div className={cn(s.the, lop)} style={style} data-dang="1" lang={nguCua(o.tenDu + o.phu, lang)}>
       <div className={s.o}><span>{t.oDay}</span><span>{the.con}</span></div>
-      <button type="button" className={cn(s.t, !o.phu && s.tHaiDong)} data-o={o.id} data-tt={o.thuTu} title={o.tenDu} aria-current="step" onClick={() => onChon(o.id)}>{catVua(`${o.so ? `${o.so} ` : ''}${o.ten}`, rongO - 38, o.phu ? 1 : 2, doChu('700 17px'))}</button>
-      {o.phu && <p title={o.tenDu}>{catVua(o.phu, rongO - 38, 1, doChu('400 13px'))}</p>}
+      <button type="button" className={cn(s.t, !o.phu && s.tHaiDong)} data-o={o.id} data-tt={o.thuTu} title={o.tenDu} aria-current="step" onClick={() => onChon(o.id)}>{catVua(`${o.so ? `${o.so} ` : ''}${o.ten}`, rongO - 42, o.phu ? 1 : 2, doChu('700 17px'))}</button>
+      {o.phu && <p title={o.tenDu}>{catVua(o.phu, rongO - 42, 1, doChu('400 13px'))}</p>}
       <div className={s.vach} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={the.phanTram} aria-label={o.ten}><div style={{ width: `${the.phanTram}%` }} /></div>
       <div className={s.nh}>
         <button type="button" className={s.chinh} onClick={onHocTiep}>{the.nut}</button>

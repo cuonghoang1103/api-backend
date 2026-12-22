@@ -61,6 +61,13 @@ export interface TrangGopYKhoa {
   laAdmin?: boolean;
 }
 
+/** Kiểm trang góp ý trước khi đưa vào React: `data` null hoặc thiếu `items` ⇒ null (nơi dùng ẩn phần góp ý), không để lỗi rơi vào lúc vẽ. */
+export function docTrangGopY(data: unknown): TrangGopYKhoa | null {
+  const d = data as Partial<TrangGopYKhoa> | null | undefined;
+  if (!d || !Array.isArray(d.items)) return null;
+  return { ...d, items: d.items, total: Number(d.total) || 0, page: Number(d.page) || 1, totalPages: Number(d.totalPages) || 1 } as TrangGopYKhoa;
+}
+
 export interface GuiGopYKhoa {
   vaiTro: VaiTroGopY;
   laAi?: boolean;

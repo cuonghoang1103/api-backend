@@ -37,5 +37,6 @@ export default {
     'wdp301-d6-2-git-flow-nhom': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-02-git-flow-nhom-658ae98e.mp4' }, defaultVideoTrack: 'VI' },
     'wdp301-d6-3-merge-request-review': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-03-merge-request-review-ci-315ead07.mp4' }, defaultVideoTrack: 'VI' },
     'wdp301-d6-4-sprint-va-nhom': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-04-van-hanh-iteration-va-nhom-1e5c7d36.mp4' }, defaultVideoTrack: 'VI' },
+    'wdp301-d4-3-state-goi-api': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/04-frontend-react-spa/04-03-du-lieu-front-end-api-client-state-32f7473f.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

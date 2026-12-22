@@ -33,7 +33,7 @@ export function HaiCot({ blocks, cot, sauTieuDe, moHoi }: { blocks: Block[]; cot
     canCuon.current = false;
     const k = khungCuon(goc.current), tab = goc.current.querySelector<HTMLElement>('[data-hai-the]');
     const nav = parseFloat(getComputedStyle(goc.current).scrollMarginTop) || 0;
-    k.scrollTop = cho.current[ben] ?? Math.min(k.scrollTop, k.scrollTop + (tab?.parentElement ?? goc.current).getBoundingClientRect().top - nav);
+    k.scrollTo({ top: cho.current[ben] ?? Math.min(k.scrollTop, k.scrollTop + (tab?.parentElement ?? goc.current).getBoundingClientRect().top - nav), behavior: 'instant' }); // web đặt cuộn mượt toàn trang; ở đây phải tới nơi ngay
   }, [ben]);
   const ve = (tu: number, den: number) => (tu < den ? <Blocks blocks={blocks.slice(tu, den)} sauTieuDe={sauTieuDe ? (j) => sauTieuDe(tu + j) : undefined} /> : null);
   const ten = cot.kieu === 'doc' ? 'Bài đọc' : 'Bài nghe';

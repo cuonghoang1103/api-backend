@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — App desktop + Web — "Luyện phỏng vấn" không mở được trong app, "Bảng học" không sáng mục menu (TUYENPV2312)
+- **Triệu chứng:** hai test đỏ sẵn trên main. Trong app, `/code-lab/phong-van` bị đọc thành bộ đề tên "phong-van" nên báo không có. Trên web, mở `/bang-hoc` thì menu Học không gạch chân.
+- **Nguyên nhân:** trang thêm ở web nhưng quên bảng tuyến `dinhTuyenWeb.ts` và `MENU_PREFIXES` (`navLabels.ts`). Test đã bắt đúng mà không nằm trong `npm test` nên không ai thấy.
+- **Cách sửa:** thêm hai dòng đó; `npm test` chạy luôn `nav:test`. Test của app dùng vitest, vẫn chạy lúc phát hành app.
+- **Ảnh hưởng:** người dùng app từ 07/12; mục Bảng học chỉ quản trị thấy.
+- **Bài học:** test canh cửa không nằm trong lệnh kiểm chung thì coi như không có.
+
 ### 23/12/2026 — Web (IELTS) — Sàng lọc hiện hướng dẫn của Reading "3 passages and 40 questions, 60 minutes" (SANGLOC2312)
 - **Triệu chứng:** màn trước khi thi của phần Sàng lọc (30 câu, 10 phút) hiện hướng dẫn Reading. Luyện một bài đọc, một Task viết hay một Part nghe cũng hiện như thi đủ đề; luyện cả hai Task viết "theo đề" chỉ được 40 phút.
 - **Nguyên nhân:** `ManTruocThi.tsx` có ba đoạn chữ chết và `HD[de.kyNang] ?? HD.doc`; kỹ năng `sangloc` thêm sau không có mục nên rơi về Reading. `ThiMay.tsx` tính phút luyện bằng số chép tay.

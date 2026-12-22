@@ -1,5 +1,7 @@
 'use client';
 
+import { useTienDo } from '@/components/courses/lo-trinh/chung';
+import BaiKhop from './BaiKhop';
 import { Fragment, useId, useMemo, type ReactNode } from 'react';
 import Link from 'next/link';
 import { AlertCircle, ArrowRight, Search, X } from 'lucide-react';
@@ -64,26 +66,29 @@ export default function TrangV2({
   tai,
   daiApp,
 }: TrangV2Props) {
+  const { tienDo } = useTienDo();
+  // KH-07: đang tìm ⇒ kết quả đứng ngay dưới ô tìm, không bị hai khu giới thiệu đẩy xuống dưới mép màn hình.
+  const dangTim = oTim.trim().length > 0;
   return (
     <div className={`${v2s.vungChu} min-h-screen bg-ct-canvas pb-20 pt-20 text-ct-text sm:pt-24`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <DauTrangV2 duLieu={duLieu} loi={loi} c={c} nn={nn} />
 
-        {dangHoc.length > 0 && (
+        {!dangTim && dangHoc.length > 0 && (
           <section aria-labelledby="hoc-tiep" className="mt-8">
             <h2 id="hoc-tiep" className="font-ct-heading text-ct-h4 font-semibold text-ct-text">
               {c.dangHoc}
             </h2>
             <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {dangHoc.map((m) => (
-                <MucHocTiepV2 key={m.id} m={m} nn={nn} c={c} />
+                <MucHocTiepV2 key={m.id} td={tienDo[m.slug]} m={m} nn={nn} c={c} />
               ))}
             </ul>
           </section>
         )}
 
         {/* Giai đoạn 7b: khu "Khoá nổi bật / Đang hot / Nâng cao" kiểu trang khuyến mãi (mọi khoá miễn phí). */}
-        {duLieu && <KhuNoiBatKhoa tatCa={tatCa} nn={nn} c={c} className="mt-10 sm:mt-12" />}
+        {duLieu && !dangTim && <KhuNoiBatKhoa tatCa={tatCa} nn={nn} c={c} className="mt-10 sm:mt-12" />}
 
         {!duLieu ? (
           loi ? (
@@ -117,6 +122,8 @@ export default function TrangV2({
               chuyenNganh={chuyenNganh}
               setChuyenNganh={setChuyenNganh}
             />
+
+            <BaiKhop q={oTim} nn={nn} />
 
             <main>
               {xem === 'lo-trinh' ? (

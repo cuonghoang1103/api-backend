@@ -541,13 +541,13 @@ export function NoiDungBaiV2({
       {videoTracks.length > 0 && (
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div
+            {/* KH-20: chỉ hiện bản video đang có; một bản thì không cần thẻ chọn. */}
+            {videoTracks.length > 1 ? (<div
               role="tablist"
               aria-label={h.ngonNguVideo}
               className="inline-flex rounded-ct-md bg-ct-surface-2 p-1"
             >
-              {VIDEO_TRACK_ORDER_V2.map((key) => {
-                const has = videoTracks.some((t) => t.track === key);
+              {VIDEO_TRACK_ORDER_V2.filter((key) => videoTracks.some((t) => t.track === key)).map((key) => {
                 const on = activeTrack === key;
                 const hint = TRACK_HINT_V2[key][nn];
                 return (
@@ -556,26 +556,20 @@ export function NoiDungBaiV2({
                     type="button"
                     role="tab"
                     aria-selected={on}
-                    disabled={!has}
-                    title={has ? hint : h.goiYSapCo(hint)}
+                    title={hint}
                     onClick={() => chooseTrack(key)}
                     className={cn(
                       'ct-anim ct-focus h-8 rounded-ct-sm px-3 text-ct-sm font-medium transition-colors duration-[120ms]',
                       on
                         ? 'bg-ct-surface text-ct-text shadow-ct-1'
-                        : has
-                          ? 'text-ct-text-2 hover:text-ct-text'
-                          : 'cursor-not-allowed text-ct-text-3',
+                        : 'text-ct-text-2 hover:text-ct-text',
                     )}
                   >
                     {TRACK_LABEL_V2[key]}
-                    {!has && (
-                      <span className="font-normal text-ct-text-3">{` ${h.sapCo}`}</span>
-                    )}
                   </button>
                 );
               })}
-            </div>
+            </div>) : <span />}
 
             {activeVideo?.credit && (
               <p className="text-ct-xs text-ct-text-3">{h.nguonVideo(activeVideo.credit)}</p>

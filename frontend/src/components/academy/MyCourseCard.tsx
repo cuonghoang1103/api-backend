@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { BookOpen, PlayCircle, CheckCircle, ArrowRight, Award } from 'lucide-react';
 import { useTranslation } from '@/context/LocaleContext';
 import { pickLang } from '@/lib/utils';
@@ -10,7 +9,6 @@ import type { Enrollment } from '@/types';
 
 interface MyCourseCardProps {
   enrollment: Enrollment;
-  index?: number;
 }
 
 const CHU = {
@@ -25,7 +23,7 @@ const KIEU: Record<TrangThaiHoc, { className: string; icon: typeof BookOpen }> =
   chua: { className: 'bg-gray-500/20 text-text-secondary border-gray-500/30', icon: BookOpen },
 };
 
-export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProps) {
+export default function MyCourseCard({ enrollment }: MyCourseCardProps) {
   const { locale } = useTranslation();
   const t = CHU[locale];
   const trangThai = trangThaiHoc(enrollment);
@@ -35,12 +33,8 @@ export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProp
   const baiGanNhat = pickLang(enrollment.lastLessonTitle, locale);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-    >
+    // KH-10: không hiện dần theo từng thẻ — danh sách dài bị mờ mấy giây.
+    <div>
       <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl overflow-hidden hover:border-neon-violet/40 transition-all duration-300">
         <Link href={`/courses/${enrollment.courseSlug}`} className="block relative aspect-video overflow-hidden">
           {enrollment.courseThumbnail ? (
@@ -132,6 +126,6 @@ export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProp
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

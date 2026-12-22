@@ -10,7 +10,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { getVolume, play, setVolume, stopAudio } from '@/components/sach-hoc/audio';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
 import { isReady } from '@/components/sach-hoc/course';
-import { buildIcs, fmtDate, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
+import { buildIcs, fmtDate, lichGoiY, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
 import { ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
 import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
@@ -106,7 +106,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
         : i > nayI ? `Còn ${i - nayI} đĩa nữa mới tới lượt.` : 'Đĩa này còn phần chưa học.';
 
   return (
-    <div className={s.ban} data-ban-dia data-canh={kc.canh ?? undefined}>
+    <div className={s.ban} data-ban-dia data-nen-tran="trang" data-canh={kc.canh ?? undefined}>
       <NenKhungCanh kc={kc} kieu="ban" />
       <div className={s.nutTren}>
         <div>
@@ -246,7 +246,7 @@ function LichDien({ course, plan, savePlan, sanSang, xongNgay, loggedIn, onOpenD
   useEffect(() => setHomNay(todayIso()), []);
   const [nhap, setNhap] = useState<Plan | null>(null);
   const [du, setDu] = useState(false);
-  const goc: Plan = plan ?? { start: homNay, days: [1, 2, 3, 4, 5], time: '20:00' };
+  const goc: Plan = plan ?? lichGoiY(course, homNay || null);
   const p = nhap ?? goc;
   const hien = sanSang && !!homNay;
   const lich = hien && p.days.length && p.start ? schedule(p, course.days.length) : [];

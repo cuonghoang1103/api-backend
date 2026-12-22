@@ -591,7 +591,7 @@ const B14_SLIDE_2: Lesson = {
               ['手', 'THỦ', 'て', '{手|て}・{上手|じょうず}'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 14 (theo hanLop.ts — sẽ khớp lại khi có slide của cô). Ba chữ ghép thành cặp đối: 便利 (TIỆN LỢI) ↔ 不便 (BẤT TIỆN). 字: mái nhà (宀) che đứa trẻ (子) ngồi học chữ. 化 trong 化粧 đọc け — cách đọc đặc biệt.',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 14. Ba chữ ghép thành cặp đối: 便利 (TIỆN LỢI) ↔ 不便 (BẤT TIỆN). 字: mái nhà (宀) che đứa trẻ (子) ngồi học chữ. 化 trong 化粧 đọc け — cách đọc đặc biệt.',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',
@@ -1385,7 +1385,7 @@ const B15_SLIDE_2: Lesson = {
               ['心', 'TÂM', 'しん', '{心配|しんぱい}'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 15 (theo hanLop.ts — sẽ khớp lại khi có slide của cô). Nhóm thời tiết dùng bộ 雨 trên đầu: 雨 → 震 (sấm rung đất). 晴 = 日 (mặt trời) + 青 (xanh): trời xanh có nắng. 曇 = 日 + 雲 (mây): mặt trời bị mây che.',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 15. Nhóm thời tiết dùng bộ 雨 trên đầu: 雨 → 震 (sấm rung đất). 晴 = 日 (mặt trời) + 青 (xanh): trời xanh có nắng. 曇 = 日 + 雲 (mây): mặt trời bị mây che.',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',

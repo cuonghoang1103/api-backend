@@ -266,7 +266,7 @@ const DAKUON: Lesson = {
     { t: 'h', text: '2. Âm ghép 拗音 (ようおん yōon) — chữ ゃ ゅ ょ viết NHỎ' },
     {
       t: 'p',
-      text: 'Lấy một chữ thuộc **cột i** (き し ち に ひ み り và ぎ じ び ぴ) rồi viết **ゃ ゅ ょ nhỏ** (bằng nửa chữ thường, sát dưới bên phải) phía sau → hai chữ **đọc liền thành một âm, một nhịp**: き + ゃ = **きゃ kya**. Đây chính là bảng "Âm ghép" cô phát.',
+      text: 'Lấy một chữ thuộc **cột i** (き し ち に ひ み り và ぎ じ び ぴ) rồi viết **ゃ ゅ ょ nhỏ** (bằng nửa chữ thường, sát dưới bên phải) phía sau → hai chữ **đọc liền thành một âm, một nhịp**: き + ゃ = **きゃ kya**. Đây chính là bảng "Âm ghép" của môn.',
     },
     {
       t: 'alphabet',
@@ -321,7 +321,7 @@ const DAKUON: Lesson = {
         'Chỉ ghép được sau chữ **cột i** (き ぎ し じ ち に ひ び ぴ み り). Không có ~~かゃ~~, ~~すゅ~~.',
         'Viết ゃゅょ **nhỏ và thấp** hẳn. Viết to bằng chữ trước là người đọc sẽ đọc thành hai âm (びよういん ≠ びょういん).',
         'しゃ しゅ しょ là **sha shu sho** (không phải "sya"); じゃ じゅ じょ là **ja ju jo**; ちゃ ちゅ ちょ là **cha chu cho**.',
-        'Còn **ぢゃ ぢゅ ぢょ** (cũng đọc ja ju jo) có tồn tại nhưng gần như không dùng — bảng của cô bỏ qua, bạn cũng không cần học.',
+        'Còn **ぢゃ ぢゅ ぢょ** (cũng đọc ja ju jo) có tồn tại nhưng gần như không dùng — bảng của môn bỏ qua, bạn cũng không cần học.',
       ],
     },
     {
@@ -715,10 +715,10 @@ const AM_DAC_BIET: Lesson = {
       ],
     },
 
-    { t: 'h', text: '6. Bảng âm ghép của cô (tóm tắt để in ra)' },
+    { t: 'h', text: '6. Bảng âm ghép của môn (tóm tắt để in ra)' },
     {
       t: 'table',
-      caption: 'Âm ghép, trường âm — bảng cô phát',
+      caption: 'Âm ghép, trường âm — bảng tóm tắt',
       head: ['ゃ (ya)', 'ゅ (yu)', 'ょ (yo)'],
       rows: [
         ['Kya きゃ', 'Kyu きゅ', 'Kyo きょ'],
@@ -784,7 +784,7 @@ const CHAO_HOI: Lesson = {
   id: 'b0-chao-hoi',
   kind: 'conversation',
   title: 'Chào hỏi, câu nói trong lớp và nghi thức phòng thi',
-  goal: 'Chào hỏi đúng lúc, hiểu lệnh của cô trong giờ học, và vào–ra phòng thi nói JPD đúng nghi thức để lấy trọn 5 điểm tác phong.',
+  goal: 'Chào hỏi đúng lúc, hiểu lệnh của giáo viên trong giờ học, và vào–ra phòng thi nói JPD đúng nghi thức để lấy trọn 5 điểm tác phong.',
   minutes: 35,
   blocks: [
     { t: 'h', text: '1. Chào hỏi hằng ngày' },
@@ -833,7 +833,7 @@ const CHAO_HOI: Lesson = {
       ],
     },
 
-    { t: 'h', text: '3. Lệnh của cô (先生の指示)' },
+    { t: 'h', text: '3. Lệnh của giáo viên (先生の指示)' },
     {
       t: 'p',
       text: 'Đuôi **〜てください** (te kudasai) = "hãy …". Nghe được đuôi này là biết cô đang **yêu cầu làm gì đó** — chỉ cần nhận ra động từ đứng trước.',

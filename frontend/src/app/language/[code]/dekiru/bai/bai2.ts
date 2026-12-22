@@ -308,12 +308,12 @@ const TU_VUNG: Lesson = {
   id: 'b2-tu-vung',
   kind: 'vocab',
   title: 'Từ vựng — 82 từ của danh sách Bài 2',
-  goal: 'Thuộc đủ 82 mục trong danh sách từ mới Bài 2 của cô, mỗi từ nói được trong một câu hỏi–đáp mua sắm hoặc gọi món.',
+  goal: 'Thuộc đủ 82 mục trong danh sách từ mới Bài 2 của môn, mỗi từ nói được trong một câu hỏi–đáp mua sắm hoặc gọi món.',
   minutes: 40,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **82 mục** theo đúng danh sách cô phát (sổ tra JPD123), chia thành 7 nhóm theo tình huống. Câu ví dụ chỉ dùng từ của Bài 1–2 nên bạn nói lại được ngay. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa và tự nói.',
+      text: 'Đủ **82 mục** theo đúng danh sách của môn (sổ tra JPD123), chia thành 7 nhóm theo tình huống. Câu ví dụ chỉ dùng từ của Bài 1–2 nên bạn nói lại được ngay. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa và tự nói.',
     },
     {
       t: 'note',
@@ -463,7 +463,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: 'Từ thêm (sách có, danh sách của cô không có — chỉ cần nghe hiểu)' },
+    { t: 'h', text: 'Từ thêm (sách có, danh sách của môn không có — chỉ cần nghe hiểu)' },
     {
       t: 'table',
       head: ['Từ / câu', 'Romaji', 'Nghĩa'],
@@ -1807,7 +1807,7 @@ const NOI: Lesson = {
     },
     {
       t: 'table',
-      caption: 'Tranh B — Người, đồ vật, xuất xứ, giá (kiểu đề của cô: きみえさん／ナタポンさん)',
+      caption: 'Tranh B — Người, đồ vật, xuất xứ, giá (kiểu đề của môn: きみえさん／ナタポンさん)',
       head: ['Người', 'Đồ', 'Của nước', 'Giá'],
       rows: [
         ['きみえさん', 'かばん', '{韓国|かんこく}', '{30,000円|さんまんえん}'],

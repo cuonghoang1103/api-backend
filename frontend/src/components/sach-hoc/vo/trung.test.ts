@@ -42,6 +42,7 @@ test('công thức cắt thành khối gỗ: nối lại đúng nguyên văn, ng
     for (const x of m) if (!x.noi) assert.equal((x.chu.match(/[(（[]/g) ?? []).length, (x.chu.match(/[)）\]]/g) ?? []).length, `${f} → ${x.chu}`);
   }
   assert.deepEqual(tachCongThuc('S + 很 + Adj').map((x) => x.chu), ['S', ' + ', '很', ' + ', 'Adj']);
+  assert.deepEqual(tachCongThuc('S + 很 + Adj。 · S + 不 + Adj？').map((x) => [x.chu, x.noi]).filter(([c]) => /Adj|。|？/.test(String(c))), [['Adj', false], ['。', true], ['Adj', false], ['？', true]]);
   assert.equal(tachCongThuc('S + 有 + (số + lượng từ) + N').filter((x) => !x.noi).length, 4);
 });
 

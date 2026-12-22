@@ -180,6 +180,7 @@
   .loi .giay { margin: 1.4cqw 0 0; padding: 0.5em 1em 0.65em; font-size: 15.5px; }
   .loi > button { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: auto; }
   .mo { justify-content: flex-start; padding-top: 16px; }
+  .moLoi { max-width: calc(100% - 150px); margin-inline: auto; } /* chừa góc phải cho nút robot */
   .khe { width: min(94cqw, 430px); }
   .cacO li { left: var(--xd); top: var(--yd); width: 34.01%; height: 17.9%; }
   .bien { top: 84.5%; font-size: 20px; }

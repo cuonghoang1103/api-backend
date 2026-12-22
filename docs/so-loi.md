@@ -5,6 +5,41 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (ngoại ngữ, điện thoại) — thanh nhanh của trang bài bị thanh điều hướng web che (WEB-54)
+- **Triệu chứng:** dưới 640px, lúc mới mở và mỗi khi cuộn lên, thanh Mục lục / tốc độ / Hỏi nằm dưới thanh Trang chủ / Khoá học / Học tiếp; chỉ thấy khi cuộn xuống. Cuối trang còn dải trống khoảng 130px ngoài nền gỗ.
+- **Nguyên nhân:** `.duoi` trong `components/sach-hoc/vo/vo.module.css` là `sticky; bottom: 0`, không tính `--app-bottom-nav-h`; khoảng chừa cho thanh web nằm ở `.app-main`, ngoài nền của trang. Lúc soát dựng tĩnh, không có thanh web nên không thấy.
+- **Cách sửa:** thanh nhanh đứng trên thanh web, xuống đáy khi `html.chrome-hidden`; robot và thanh nhạc đứng trên thanh nhanh; trang có `data-nen-tran` tự chừa chỗ trong nền của mình (`ui-v2.css`).
+- **Ảnh hưởng:** trang bài tiếng Anh năm tập từ lượt sáu; tiếng Trung sửa trước khi lên web.
+- **Bài học:** mọi thứ dính đáy màn phải soát với thanh web thật, ở ba trạng thái: mới mở, cuộn xuống, cuộn lên.
+
+### 22/12/2026 — Web (tiếng Trung) — đáp án mất viền trái, nút cuối trang chìm vào nền tối (TRUNG2210)
+- **Triệu chứng:** đáp án đầu mỗi hàng không có cạnh trái; nền tối, nút "Phong cách học" cuối bài chữ đỏ đậm trên nâu đen.
+- **Nguyên nhân:** `ch/tu/ao.module.css` cắt ngang từng trang bằng `overflow-x: clip` và chừa bằng `overflow-clip-margin`; thuộc tính này không có tác dụng khi chỉ cắt một chiều, nên viền vẽ bằng `box-shadow` bị cắt. Nút nằm trên lớp phủ tối nhưng vẫn lấy màu mực của áo.
+- **Cách sửa:** chừa 20px bằng lề âm và đệm; nút trong `.nutVo` luôn theo bộ màu `--lh-*`. Cùng đợt: ô gõ câu rộng hết hàng, tập viết hai chữ một hàng, hàng nút trên cùng vuốt ngang, dấu "。" ra ngoài khối gỗ.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** viền vẽ bằng `box-shadow` nằm ngoài khung phần tử, khối cha nào cắt cũng phải chừa chỗ thật.
+
+### 22/12/2026 — Web (tiếng Nhật) — hai phong cách báo hai lịch khác nhau (WEB-55)
+- **Triệu chứng:** Nhà ga gợi ý 1 bài mỗi tuần, 19 giờ một bài; Cổ điển gợi ý 5 buổi mỗi tuần, 12 tuần, 60 tới 90 phút một buổi.
+- **Nguyên nhân:** mỗi trang tự đặt lịch mặc định và lời gợi ý; `KeHoach.tsx` ghi cứng câu viết cho khoá buổi ngắn.
+- **Cách sửa:** `lichHoc.ts › lichGoiY, khoiLuong, tinhVe` là cách tính duy nhất, số giờ cộng từ `minutes` của mục lục; kho từ bổ sung (`buoiPhu`) không tính.
+- **Ảnh hưởng:** người chưa lưu lịch ở Cổ điển, cả ba khoá. Lịch đã lưu không đổi.
+- **Bài học:** hai giao diện của một trang thì con số phải đến từ một hàm, có test cấm tự tính riêng.
+
+### 22/12/2026 — Web (tiếng Nhật) — ghi chú riêng của một người học hiện cho mọi người (WEB-56)
+- **Triệu chứng:** Bài 0 có mục "Học theo Slot 1–30 thật của cô (đối chiếu slide nhận 10/12/2026)"; nhiều tên mục, lời giải ghi "của cô", tên cô, ngày nhận tài liệu.
+- **Nguyên nhân:** nội dung soạn cho một người rồi mở cho mọi người, chữ hiển thị giữ nguyên lời ghi chú.
+- **Cách sửa:** đổi chữ hiển thị ở 45 tệp `dekiru` ("của môn", "trên lớp"), giữ id, đáp án, số slot, số trang, neo video. Bảng cũ và mới lưu ngoài repo.
+- **Ảnh hưởng:** ai mở Bài 0 tới 7 đều thấy. Bài tập có lời giải đổi chữ thì đáp án đang gõ dở trên máy bị quên một lần (dấu của đề đổi); điểm và tiến độ giữ nguyên.
+- **Bài học:** `tenChung.test.ts` soát mọi tệp bài của ba khoá, thấy ghi chú riêng là đỏ.
+
+### 22/12/2026 — Web (tiếng Anh) — sáu chỗ nhỏ ở hai phong cách (WEB-57)
+- **Triệu chứng:** ô "Day 01" chữ dính góc; đổi phong cách thì về đầu bài; tab đang mở nhấc lên khi rê chuột; bài làm dở ghi "Chưa làm"; thanh cuộn tím; dải trống cuối trang.
+- **Nguyên nhân:** `.root[data-khung] .dayBadge` ngang độ ưu tiên với `coDien` nên thắng hay thua tuỳ thứ tự nạp tệp; Cổ điển không đọc `?trang=`; bảng tự kiểm tra chỉ nhìn điểm.
+- **Cách sửa:** nâng độ ưu tiên; `mocTrang` nối số trang với chỗ cuộn, hai chiều; `demDaLam` đọc bản nhớ trên máy; màu thanh cuộn theo `data-vo-noi`.
+- **Ảnh hưởng:** cả ba khoá dùng chung khung nên cùng được sửa.
+- **Bài học:** hai tệp CSS module tranh nhau một thuộc tính thì phải hơn hẳn về độ ưu tiên, không dựa vào thứ tự nạp.
+
 ### 22/12/2026 — Web (tiếng Anh, bàn đĩa than) — tờ danh sách bài mất chữ, tên bài cụt giữa chừng (GHIDIA2212)
 - **Triệu chứng:** đổi sang đĩa khác, tờ giấy kèm đĩa chỉ còn vài dòng chữ: có dòng kẻ mà không có tên bài, "Listening Part 2 — độc thoại bối…" bị cắt ngang. Người học gặp trên Cốc Cốc; dựng lại được 4/5 lần bằng Chrome thật có GPU, Chromium không màn hình thì không bao giờ thấy.
 - **Nguyên nhân:** không phải chiều cao cố định hay hiệu ứng: bố cục đo ra đủ chữ. `.ghi` mang `filter: drop-shadow` trên khối vừa xoay vừa có chữ thay đổi (`dia/ban.module.css`), Chromium vẽ lại sót từng ô của lớp đó.

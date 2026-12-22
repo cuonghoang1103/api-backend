@@ -212,7 +212,7 @@ function SLOT(
   recap: string[], deckTitle: string, slides: Slide[], kt: QI[],
 ): Lesson {
   const co = SLOT_CO[`${bai}-${slot}`];
-  const nhan = co ? `Slide ${slot} (≈ Slot ${co} của cô)` : `Slot ${slot}`;
+  const nhan = co ? `Slide ${slot} (≈ Slot ${co})` : `Slot ${slot}`;
   const blocks: Block[] = [
     { t: 'recap', title: `Mục tiêu buổi — ${nhan}`, items: recap },
     { t: 'slides', id: `s113-slides-b${bai}-${slot}`, title: deckTitle, slides },
@@ -251,7 +251,7 @@ const DANH_GIA = S('Đánh giá môn JPD113', {
     ['Kiểm tra giữa kỳ', '30%', 'theo lịch của lớp'],
     ['Kiểm tra cuối kỳ', '40%', 'nghe + trắc nghiệm 50 phút (từ vựng · ngữ pháp · chữ Hán · đọc hiểu) — slide Slot 30'],
   ]),
-  ghi: 'Theo slide Slot 1 của cô (đối chiếu 10/12/2026; bảng cũ 15/40/15/30 theo đề cương đã thay). Qua môn: trung bình điểm quá trình > 0, cuối kỳ ≥ 4 và tổng môn ≥ 5.',
+  ghi: 'Theo slide Slot 1 của môn. Qua môn: trung bình điểm quá trình > 0, cuối kỳ ≥ 4 và tổng môn ≥ 5.',
 });
 
 /* ═════════════════════════════ BÀI 1 はじめまして ═════════════════════════════ */

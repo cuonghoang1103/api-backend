@@ -160,7 +160,7 @@ export function baiLuyen(d: DefBai): Lesson[] {
       title: 'Cần xem lại giải thích đầy đủ, từ vựng có hình?',
       items: [
         { id: `b${n}-ngu-phap`, label: `📘 Ngữ pháp Bài ${n}`, vi: 'giải thích từng ポイント, câu hỏi–đáp, bảng thay thế' },
-        { id: `b${n}-tu-vung`, label: `📚 Từ vựng Bài ${n}`, vi: 'đủ danh sách từ của cô, bấm nghe' },
+        { id: `b${n}-tu-vung`, label: `📚 Từ vựng Bài ${n}`, vi: 'đủ danh sách từ của môn, bấm nghe' },
         ...(n <= 15 ? [{ id: `b${n}-hinh-tu`, label: '🖼️ Thẻ từ có hình', vi: 'học từ bằng tranh' }] : []),
       ],
     },

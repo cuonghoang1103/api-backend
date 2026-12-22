@@ -24,6 +24,13 @@ export function docBaiLam<T>(kho: string, id: string, dau: string): Partial<T> |
     return v && v.d === dau && v.v && typeof v.v === 'object' ? v.v : null;
   } catch { return null; }
 }
+/** Đã làm mấy câu ở lần làm dở nhớ trên máy (0 = chưa đụng tới, hoặc đề đã đổi). Đếm theo hình dạng bản nhớ của từng loại bài. */
+export function demDaLam(kho: string, id: string, items: unknown): number {
+  const v = docBaiLam<{ vals: string[]; pick: object; done: object; first: object }>(kho, id, dauDe(items));
+  if (!v) return 0;
+  if (Array.isArray(v.vals)) return v.vals.filter((x) => typeof x === 'string' && x.trim()).length;
+  return Object.keys(v.pick ?? v.done ?? v.first ?? {}).length;
+}
 /** `v = null` ⇒ quên. */
 export function ghiBaiLam(kho: string, id: string, dau: string, v: object | null): void {
   try {

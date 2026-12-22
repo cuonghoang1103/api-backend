@@ -4,7 +4,6 @@
  *
  * Chạy test từ gốc repo: npx tsx --test frontend/src/components/sach-hoc/gaTau.test.ts
  */
-import type { Plan } from '@/components/sach-hoc/lichHoc';
 import type { Day, Lesson } from '@/components/sach-hoc/types';
 import { CACH_DOC } from './tenGa';
 
@@ -83,33 +82,6 @@ export function dauMoi(daQua: readonly number[], daXem: readonly number[] | null
   if (!daXem) return [];
   const cu = new Set(daXem);
   return daQua.filter((n) => !cu.has(n));
-}
-
-export type Ve = { moiTuan: number; tuan: number; den: string };
-
-const ngay = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
-const raIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-/**
- * Vé tháng: còn `conLai` bài, mỗi ngày học một bài vào các thứ đã chọn ⇒ bài cuối rơi vào ngày nào.
- * Đếm từ hôm nay, hoặc từ ngày bắt đầu nếu ngày đó còn ở phía trước. null = chưa đủ dữ kiện, hoặc không còn bài nào.
- */
-export function tinhVe(thu: readonly number[], batDau: string, homNay: string, conLai: number): Ve | null {
-  const ds = [...new Set(thu)].filter((x) => x >= 0 && x <= 6);
-  if (!ds.length || conLai <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(batDau) || !homNay) return null;
-  const cur = ngay(batDau > homNay ? batDau : homNay);
-  // Nhảy trọn tuần trước, còn dư (1…k bài) mới dò từng ngày.
-  const du = ((conLai - 1) % ds.length) + 1;
-  cur.setDate(cur.getDate() + ((conLai - du) / ds.length) * 7);
-  for (let con = du; ; cur.setDate(cur.getDate() + 1)) {
-    if (ds.includes(cur.getDay()) && --con === 0) break;
-  }
-  return { moiTuan: ds.length, tuan: Math.ceil(conLai / ds.length), den: raIso(cur) };
-}
-
-/** Vé gợi ý cho người chưa lưu lịch: mỗi tuần một bài, đúng thứ của hôm nay. Một bài học đủ mọi mục mất 15–20 giờ. */
-export function veGoiY(homNay: string | null): Plan {
-  return { start: homNay ?? '', days: homNay ? [ngay(homNay).getDay()] : [], time: '20:00' };
 }
 
 /** Phím 1–9 hoặc a–i ⇒ thứ tự đáp án; null = không phải phím chọn. */

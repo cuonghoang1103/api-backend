@@ -14,7 +14,7 @@
  * Lời giải: lab/loi-giai/ch9/. KHÔNG dạy lại: ước lượng man-day (agile-teamwork 9.6), báo cáo ngày/hourensou (agile-teamwork 9.7),
  * kể dự án khi phỏng vấn (interview-prep 1.2, 8.2; thuc-tap-cung-claude 7.2), phỏng vấn testing (testing 10.4).
  */
-import { java, xml, bash, js, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_LAB, ZIP_EXPRESS } from './_chung.mjs';
+import { java, xml, bash, js, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_LAB, ZIP_EXPRESS, ZIP_LOI_GIAI, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · Temurin JDK 17.0.19 và 21 (Maven 3.9 trong container) · Tomcat 10.1 (ảnh tomcat:10.1-jdk21-temurin) · MySQL 8.0.46 · Node 24 · Git 2.55.0.</em></p>`;
 
@@ -88,8 +88,8 @@ ${moiTruong(en)}
 <h3>${en ? 'The handover pack' : 'Gói bàn giao'}</h3>
 ${O91_GOI}
 <p>${en
-  ? 'Download the starting point: <a href="' + ZIP_LAB + '">legacy-thu-vien</a> and <a href="' + ZIP_EXPRESS + '">legacy-express</a>, then apply the Chapter 3–8 solution patches (<code>lab/loi-giai/ch3…ch8</code>, <code>git am</code>) — or continue from your own branch if you did every lab. Either way, the base must be green before you start: run the 50 Java tests, the e2e module and the golden master, and write the numbers in your day-1 log. A base you have not measured cannot prove that you did not break it.'
-  : 'Tải điểm xuất phát: <a href="' + ZIP_LAB + '">legacy-thu-vien</a> và <a href="' + ZIP_EXPRESS + '">legacy-express</a>, rồi áp các patch lời giải Chương 3–8 (<code>lab/loi-giai/ch3…ch8</code>, bằng <code>git am</code>) — hoặc làm tiếp trên nhánh của chính bạn nếu đã làm hết các lab. Cách nào cũng vậy, nền phải xanh trước khi bắt đầu: chạy 50 test Java, module e2e và golden master, ghi số vào nhật ký ngày 1. Một cái nền chưa đo thì không chứng minh được là mình không làm vỡ nó.'}</p>
+  ? 'Download the starting point: <a href="' + ZIP_LAB + '">legacy-thu-vien</a>, <a href="' + ZIP_EXPRESS + '">legacy-express</a> and the <a href="' + ZIP_LOI_GIAI + '">solutions of Chapters 3–8</a>. Unzip all three side by side, then build the starting state with two commands: <code>bash loi-giai/dung-nen.sh java ch8</code> and <code>bash loi-giai/dung-nen.sh node ch8</code> (one git branch per chapter; on Windows use Git Bash) — or continue from your own branch if you did every lab. Either way, the base must be green before you start: run the 50 Java tests, the e2e module and the golden master, and write the numbers in your day-1 log. A base you have not measured cannot prove that you did not break it.'
+  : 'Tải điểm xuất phát: <a href="' + ZIP_LAB + '">legacy-thu-vien</a>, <a href="' + ZIP_EXPRESS + '">legacy-express</a> và <a href="' + ZIP_LOI_GIAI + '">lời giải Chương 3–8</a>. Giải nén cả ba cạnh nhau, rồi dựng nền bằng hai lệnh: <code>bash loi-giai/dung-nen.sh java ch8</code> và <code>bash loi-giai/dung-nen.sh node ch8</code> (mỗi chương một nhánh git; Windows chạy trong Git Bash) — hoặc làm tiếp trên nhánh của chính bạn nếu đã làm hết các lab. Cách nào cũng vậy, nền phải xanh trước khi bắt đầu: chạy 50 test Java, module e2e và golden master, ghi số vào nhật ký ngày 1. Một cái nền chưa đo thì không chứng minh được là mình không làm vỡ nó.'}</p>
 
 <h3>${en ? 'The backlog — eight tickets, in the customer’s words' : 'Backlog — tám ticket, đúng lời khách'}</h3>
 ${O91_BACKLOG}
@@ -954,6 +954,7 @@ ${O92_CUOI}
 ${O92_PR}
 
 ${giai(en ? '🔑 Model solution: patches, daily log, PR descriptions' : '🔑 Lời giải mẫu: patch, nhật ký, mô tả PR', `
+${taiLoiGiai(en)}
 <p>${en
   ? '<code>lab/loi-giai/ch9/java/</code> — one folder per PR (<code>git am</code> in merge order onto <code>ch8</code>, the README there lists the order and the <code>--no-ff</code> merges); <code>lab/loi-giai/ch9/node/tv-95/</code>; <code>NHAT-KY.md</code> (ten days, three lines each); <code>PR/*.md</code> (ten descriptions, four sections each); <code>tools/chay9.sh</code> (the batch runner used here: worktrees, red-before runs, golden master, e2e).'
   : '<code>lab/loi-giai/ch9/java/</code> — mỗi PR một thư mục (<code>git am</code> theo thứ tự merge lên <code>ch8</code>, README trong đó ghi thứ tự và các lệnh merge <code>--no-ff</code>); <code>lab/loi-giai/ch9/node/tv-95/</code>; <code>NHAT-KY.md</code> (mười ngày, mỗi ngày ba dòng); <code>PR/*.md</code> (mười mô tả, mỗi mô tả bốn mục); <code>tools/chay9.sh</code> (script chạy gộp dùng ở đây: worktree, lượt đỏ-trước, golden master, e2e).'}</p>

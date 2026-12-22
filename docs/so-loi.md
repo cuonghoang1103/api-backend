@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá học — 179 link trong bài trỏ tới tệp chưa từng có trên kho (LINKHONG2312)
+- **Triệu chứng:** rà gần 270.000 link: 2 gói lab, 25 slide bài mở đầu khoá AI Coding, 62 slide khoá Authentication và TypeScript, 90 hình minh hoạ (WDP301, MMA301, Web Security…) là 404.
+- **Nguyên nhân:** ba kiểu khác nhau: soạn xong quên tải lên; phần giảng có nhiều mục hơn bộ slide; đặt sẵn thẻ ảnh rồi không vẽ. Không có bước nào đối chiếu link với kho.
+- **Cách sửa:** đưa lên hai gói và 25 slide có nguồn; đóng gói lời giải khoá Đọc code cũ (bài 9.1 bảo dùng mà không có chỗ tải) kèm `dung-nen.sh`. Thêm `scripts/kiem-link-tai.mjs` (`npm run link:kiem`). Phần còn lại liệt kê ở `docs/link-hong-2312.md`.
+- **Ảnh hưởng:** người học thấy ô ảnh vỡ hoặc không tải được lab.
+- **Bài học:** test chạy xanh ở ngày soạn vẫn có thể đỏ sau vài tuần: test đồng thời TV-98 dùng ngày thật nên hỏng từ 30/11. Test có hạn trả thì cố định ngày.
+
 ### 23/12/2026 — Khoá Đọc code cũ — hai gói lab `legacy-express`, `legacy-spring-api` bấm tải là 404 (GOITAI2312)
 - **Triệu chứng:** link tải ở bài 3.1, 4.x, 7.2 và 9.1 trả 404. Phát hiện lúc rà mọi gói tải về trên R2.
 - **Nguyên nhân:** tháng 11 soạn bài xong nhưng chưa đẩy gói; việc chỉ ghi trong `_KE-HOACH.md`, không có bước nào thử link.

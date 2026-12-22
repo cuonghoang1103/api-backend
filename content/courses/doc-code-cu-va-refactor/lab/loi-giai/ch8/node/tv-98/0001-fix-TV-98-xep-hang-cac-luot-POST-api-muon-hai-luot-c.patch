@@ -35,7 +35,7 @@ index 0000000..5d32ca5
 +const GOC = fs.readFileSync(TEP, 'utf8');
 +const muon = (body) => request(app).post('/api/muon').send(body);
 +
-+beforeEach(() => fs.writeFileSync(TEP, GOC));
++beforeEach(() => { fs.writeFileSync(TEP, GOC); jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-24T10:00:00+07:00')); });   // ngày cố định: sau 30/11 phiếu 2 quá hạn ⇒ 409
 +afterAll(() => fs.writeFileSync(TEP, GOC));
 +
 +test('hai lượt mượn đồng thời ⇒ hai phiếu khác id, tệp có 7 phiếu', async () => {

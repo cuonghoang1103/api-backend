@@ -43,11 +43,11 @@ export default {
 <tbody>
 <tr><td><strong>CompTIA Security+</strong></td><td>CompTIA; a general security certificate, not tied to one tool. The exam has multiple-choice and hands-on scenario questions.</td><td>Concepts: threats and vulnerabilities, secure architecture, security operations, risk management and compliance. It rarely goes into CI/CD.</td><td>When you need "proof of general security foundations" (a job post says so, or a client project requires it). Not required to be a DevOps intern.</td></tr>
 <tr><td><strong>GitHub Advanced Security</strong> (in GitHub's certification programme)</td><td>GitHub; an exam about GitHub's own product (look up the current exam code and format on the GitHub Certifications page).</td><td>GitHub's code-security features: secret scanning, code scanning (CodeQL), dependency alerts/Dependabot, configuration and triage.</td><td>It overlaps much of chapters 2, 3 and 4 of this course, and you already use GitHub Actions. Good if the project is on GitHub. If your client uses GitLab/Azure DevOps the concepts still carry over but the paper matches less.</td></tr>
-<tr><td><strong>CKS</strong> (Certified Kubernetes Security Specialist)</td><td>CNCF/Linux Foundation; a hands-on exam in a terminal. Per the official page you need a valid CKA to sit it (check the current prerequisite).</td><td>Kubernetes cluster security: hardening the cluster and node OS, reducing workload vulnerabilities, supply-chain safety (image scanning, policy), monitoring and runtime security.</td><td>When you have done real Kubernetes (the <a href="/courses/kubernetes">kubernetes</a> course is being written) and the project uses it. With cuongthai.com on Compose and one VPS, CKS is not a priority.</td></tr>
+<tr><td><strong>CKS</strong> (Certified Kubernetes Security Specialist)</td><td>CNCF/Linux Foundation; a hands-on exam in a terminal. Per the official page you must have passed the CKA before attempting the CKS; it does not ask for the CKA to be unexpired (read on 22 December 2026, check the current prerequisite).</td><td>Kubernetes cluster security: hardening the cluster and node OS, reducing workload vulnerabilities, supply-chain safety (image scanning, policy), monitoring and runtime security.</td><td>When you have done real Kubernetes (the <a href="/courses/kubernetes">kubernetes</a> course is being written) and the project uses it. With cuongthai.com on Compose and one VPS, CKS is not a priority.</td></tr>
 <tr><td><strong>DevSecOps certifications from training vendors</strong> (for example Certified DevSecOps Professional from Practical DevSecOps)</td><td>Issued by private training companies, not by a shared standards body like CompTIA or the CNCF. Exam format (hands-on lab or multiple choice), price and validity differ per vendor.</td><td>Building a security pipeline end to end: SAST, SCA, container scanning, DAST, vulnerability management, gates in CI/CD. The closest match to chapters 2 to 10 of this course.</td><td>DevSecOps job posts often name this kind. Before paying, check the vendor's reputation (do employers actually recognise it?), the price and the exam format on the official page. This lesson gives no prices or exam codes because they keep changing.</td></tr>
 <tr><td><strong>CI/CD foundation certifications</strong> (GitHub Actions, GitHub Foundations in GitHub's certification programme)</td><td>GitHub; product exams (check the current exam code, format and prerequisites on the GitHub Certifications page).</td><td>Writing workflows, triggers, runners, secrets, token permissions; "Foundations" is general GitHub knowledge.</td><td>A fit when the project runs CI on GitHub Actions. It is the base for hardening the pipeline in chapter 8: you cannot protect what you cannot yet write.</td></tr>
 <tr><td>CKA, KCSA (same CNCF family)</td><td>CNCF/Linux Foundation. CKA is a hands-on cluster-administration exam; KCSA is an entry-level cloud-native security exam (check its format).</td><td>CKA is the prerequisite of CKS; KCSA is a lighter step.</td><td>Only when heading toward Kubernetes.</td></tr>
-<tr><td>Cloud certificates: AWS, Azure</td><td>Amazon, Microsoft. There are entry levels (Cloud Practitioner, AZ-900) and security-specialist levels (AWS Certified Security – Specialty, AZ-500).</td><td>Identity and permissions, networking, encryption, logging on that specific cloud.</td><td>Follow the cloud your project uses. You already have the <a href="/courses/cloud-aws">cloud-aws</a> course; the entry level of the client's cloud is usually worth more than a specialty level before you have experience.</td></tr>
+<tr><td>Cloud certificates: AWS, Azure</td><td>Amazon, Microsoft. There are entry levels (Cloud Practitioner, AZ-900) and security-specialist levels (for example AWS Certified Security – Specialty). Older material often names Azure's AZ-500: Microsoft retired that certification on 31 August 2026, so do not buy books or courses for it.</td><td>Identity and permissions, networking, encryption, logging on that specific cloud.</td><td>Follow the cloud your project uses. You already have the <a href="/courses/cloud-aws">cloud-aws</a> course; the entry level of the client's cloud is usually worth more than a specialty level before you have experience.</td></tr>
 <tr><td>Terraform Associate (HashiCorp)</td><td>HashiCorp; an exam on using Terraform.</td><td>Infrastructure as code: state, modules, basic workflow.</td><td>After real IaC work; see the <a href="/courses/infrastructure-as-code">infrastructure-as-code</a> course.</td></tr>
 <tr><td>CISSP, CSSLP, OSCP, CEH</td><td>ISC2 (CISSP, CSSLP), OffSec (OSCP), EC-Council (CEH).</td><td>CISSP: overall security governance, usually requiring several years of work experience (check). CSSLP: the secure software lifecycle. OSCP, CEH: offensive security/penetration testing.</td><td>Not the next step for a student preparing for an internship. CSSLP is closest to this course but also usually asks for experience; check the prerequisites.</td></tr>
 </tbody>
@@ -114,7 +114,7 @@ rm -rf $BACKUP_DIR/*</code></pre>
 sau: 1 commit</div>
 
 <h3>Step 2: the evidence checker</h3>
-<p>The checker is one Node file (<code>02-bang-chung.mjs</code>; it needs the <code>js-yaml</code> package to read YAML: <code>npm install js-yaml</code> in your working folder). It runs three real tools and five self-written checks, then prints a table. <strong>It is a simulation of part of OpenSSF Scorecard's job, not Scorecard</strong>: Scorecard (step 5) scores more items and also reads the GitHub-side configuration; this one only reads files in a folder.</p>
+<p>The checker is one Node file (<code>02-bang-chung.mjs</code>; it needs the <code>js-yaml</code> package to read YAML: <code>npm install js-yaml@4</code> in your working folder). It runs three real tools and five self-written checks, then prints a table. <strong>It is a simulation of part of OpenSSF Scorecard's job, not Scorecard</strong>: Scorecard (step 5) scores more items and also reads the GitHub-side configuration; this one only reads files in a folder.</p>
 <pre><code class="language-javascript">// Máy kiểm "bằng chứng trong kho": chạy 3 công cụ THẬT (actionlint, shellcheck, gitleaks) + vài kiểm tra tự viết.
 // MÔ PHỎNG (không phải OpenSSF Scorecard) — tự viết; chỉ chấm 8 ý nhỏ, không thay Scorecard.
 import fs from 'node:fs';
@@ -402,11 +402,11 @@ Common mistake: treating certificates as a performance metric.</p>
 <tbody>
 <tr><td><strong>CompTIA Security+</strong></td><td>CompTIA; chứng chỉ bảo mật nền, không gắn với một công cụ. Bài thi có câu trắc nghiệm và câu tình huống thao tác.</td><td>Khái niệm: mối đe doạ và lỗ hổng, kiến trúc an toàn, vận hành bảo mật, quản trị rủi ro và tuân thủ. Ít khi đi vào CI/CD.</td><td>Khi cần "bằng chứng đã có nền bảo mật tổng quát" (tin tuyển dụng ghi rõ, hoặc dự án khách yêu cầu). Không phải thứ bắt buộc để làm DevOps intern.</td></tr>
 <tr><td><strong>GitHub Advanced Security</strong> (trong chương trình chứng chỉ của GitHub)</td><td>GitHub; thi về sản phẩm của GitHub (bạn nên tìm mã đề và hình thức thi hiện hành trên trang GitHub Certifications).</td><td>Các tính năng bảo mật mã trên GitHub: quét bí mật, quét mã (CodeQL), cảnh báo phụ thuộc/Dependabot, cách cấu hình và triage.</td><td>Trùng nhiều với chương 2, 3, 4 của khoá này, và bạn đã dùng GitHub Actions. Hợp nếu dự án dùng GitHub. Nếu khách của bạn dùng GitLab/Azure DevOps thì kiến thức khái niệm vẫn dùng được nhưng giấy tờ ít khớp.</td></tr>
-<tr><td><strong>CKS</strong> (Certified Kubernetes Security Specialist)</td><td>CNCF/Linux Foundation; thi thực hành trong terminal. Theo trang chính thức, cần có chứng chỉ CKA còn hiệu lực mới được dự thi (kiểm lại điều kiện hiện hành).</td><td>Bảo mật cụm Kubernetes: siết cụm và hệ điều hành nút, giảm lỗ hổng của workload, an toàn chuỗi cung ứng (quét ảnh, chính sách), giám sát và bảo mật lúc chạy.</td><td>Khi bạn đã làm Kubernetes thật (khoá <a href="/courses/kubernetes">kubernetes</a> đang soạn) và dự án dùng nó. Với cuongthai.com chạy Compose trên một VPS, CKS chưa phải ưu tiên.</td></tr>
+<tr><td><strong>CKS</strong> (Certified Kubernetes Security Specialist)</td><td>CNCF/Linux Foundation; thi thực hành trong terminal. Theo trang chính thức, bạn phải đã thi đỗ CKA trước khi thi CKS; trang không đòi CKA còn hạn (đọc ngày 22/12/2026, kiểm lại điều kiện hiện hành).</td><td>Bảo mật cụm Kubernetes: siết cụm và hệ điều hành nút, giảm lỗ hổng của workload, an toàn chuỗi cung ứng (quét ảnh, chính sách), giám sát và bảo mật lúc chạy.</td><td>Khi bạn đã làm Kubernetes thật (khoá <a href="/courses/kubernetes">kubernetes</a> đang soạn) và dự án dùng nó. Với cuongthai.com chạy Compose trên một VPS, CKS chưa phải ưu tiên.</td></tr>
 <tr><td><strong>Chứng chỉ DevSecOps của đơn vị đào tạo</strong> (ví dụ Certified DevSecOps Professional của Practical DevSecOps)</td><td>Do công ty đào tạo tư nhân cấp, không phải tổ chức chuẩn chung như CompTIA hay CNCF. Hình thức thi (thực hành trong phòng lab hay trắc nghiệm), giá và thời hạn khác nhau theo từng đơn vị.</td><td>Xây pipeline bảo mật từ đầu tới cuối: SAST, SCA, quét container, DAST, quản lý lỗ hổng, đặt các cổng vào CI/CD. Gần với chương 2 đến 10 của khoá này nhất.</td><td>Tin tuyển dụng DevSecOps hay nhắc tên loại này. Trước khi mua, kiểm uy tín nhà cấp (có ai tuyển dụng thực sự công nhận không?), giá và hình thức thi trên trang chính thức. Bài không nêu giá hay mã đề vì chúng đổi liên tục.</td></tr>
 <tr><td><strong>Chứng chỉ nền tảng CI/CD</strong> (GitHub Actions, GitHub Foundations trong chương trình chứng chỉ của GitHub)</td><td>GitHub; thi về sản phẩm (kiểm mã đề, hình thức và điều kiện hiện hành trên trang GitHub Certifications).</td><td>Cách viết workflow, sự kiện kích hoạt, runner, secrets, quyền của token; mức "Foundations" là kiến thức nền về GitHub nói chung.</td><td>Hợp khi dự án chạy CI trên GitHub Actions. Đây là nền để siết pipeline ở chương 8: bạn không bảo vệ được thứ mình chưa viết được.</td></tr>
 <tr><td>CKA, KCSA (cùng hệ CNCF)</td><td>CNCF/Linux Foundation. CKA thi thực hành quản trị cụm; KCSA là bậc nhập môn về bảo mật cloud-native (kiểm hình thức thi).</td><td>CKA là tiền đề của CKS; KCSA là bậc thang nhẹ hơn.</td><td>Chỉ khi hướng tới Kubernetes.</td></tr>
-<tr><td>Chứng chỉ cloud: AWS, Azure</td><td>Amazon, Microsoft. Có bậc nhập môn (Cloud Practitioner, AZ-900) và bậc chuyên về bảo mật (AWS Certified Security – Specialty, AZ-500).</td><td>Danh tính và quyền, mạng, mã hoá, ghi log trên đúng đám mây đó.</td><td>Theo cloud mà dự án của bạn dùng. Bạn đã có khoá <a href="/courses/cloud-aws">cloud-aws</a>; bậc nhập môn của đám mây khách dùng thường có lợi hơn bậc chuyên khi chưa có kinh nghiệm.</td></tr>
+<tr><td>Chứng chỉ cloud: AWS, Azure</td><td>Amazon, Microsoft. Có bậc nhập môn (Cloud Practitioner, AZ-900) và bậc chuyên về bảo mật (ví dụ AWS Certified Security – Specialty). Tài liệu cũ hay nhắc AZ-500 của Azure: Microsoft đã ngừng chứng chỉ này từ 31/08/2026, đừng mua sách hay khoá luyện thi nó.</td><td>Danh tính và quyền, mạng, mã hoá, ghi log trên đúng đám mây đó.</td><td>Theo cloud mà dự án của bạn dùng. Bạn đã có khoá <a href="/courses/cloud-aws">cloud-aws</a>; bậc nhập môn của đám mây khách dùng thường có lợi hơn bậc chuyên khi chưa có kinh nghiệm.</td></tr>
 <tr><td>Terraform Associate (HashiCorp)</td><td>HashiCorp; thi về cách dùng Terraform.</td><td>Hạ tầng như mã: state, module, workflow cơ bản.</td><td>Khi đã làm IaC thật; liên quan khoá <a href="/courses/infrastructure-as-code">infrastructure-as-code</a>.</td></tr>
 <tr><td>CISSP, CSSLP, OSCP, CEH</td><td>ISC2 (CISSP, CSSLP), OffSec (OSCP), EC-Council (CEH).</td><td>CISSP: quản trị an ninh tổng thể, thường đòi kinh nghiệm làm việc nhiều năm (kiểm điều kiện). CSSLP: vòng đời phát triển an toàn. OSCP, CEH: hướng tấn công/kiểm thử xâm nhập.</td><td>Chưa phải bước của sinh viên chuẩn bị OJT. CSSLP gần với chủ đề khoá nhất nhưng cũng thường đòi kinh nghiệm; kiểm điều kiện.</td></tr>
 </tbody>
@@ -473,7 +473,7 @@ rm -rf $BACKUP_DIR/*</code></pre>
 sau: 1 commit</div>
 
 <h3>Bước 2: máy kiểm bằng chứng</h3>
-<p>Máy kiểm là một tệp Node (<code>02-bang-chung.mjs</code>, cần gói <code>js-yaml</code> để đọc YAML: <code>npm install js-yaml</code> trong thư mục làm việc của bạn). Nó chạy ba công cụ thật và năm phép kiểm tự viết, rồi in bảng. <strong>Đây là mô phỏng một phần việc của OpenSSF Scorecard, không phải Scorecard</strong>: Scorecard (xem bước 5) chấm nhiều ý hơn và đọc cả cấu hình trên GitHub; máy này chỉ đọc tệp trong thư mục.</p>
+<p>Máy kiểm là một tệp Node (<code>02-bang-chung.mjs</code>, cần gói <code>js-yaml</code> để đọc YAML: <code>npm install js-yaml@4</code> trong thư mục làm việc của bạn). Nó chạy ba công cụ thật và năm phép kiểm tự viết, rồi in bảng. <strong>Đây là mô phỏng một phần việc của OpenSSF Scorecard, không phải Scorecard</strong>: Scorecard (xem bước 5) chấm nhiều ý hơn và đọc cả cấu hình trên GitHub; máy này chỉ đọc tệp trong thư mục.</p>
 <pre><code class="language-javascript">// Máy kiểm "bằng chứng trong kho": chạy 3 công cụ THẬT (actionlint, shellcheck, gitleaks) + vài kiểm tra tự viết.
 // MÔ PHỎNG (không phải OpenSSF Scorecard) — tự viết; chỉ chấm 8 ý nhỏ, không thay Scorecard.
 import fs from 'node:fs';
@@ -809,7 +809,7 @@ Lỗi hay gặp: coi chứng chỉ là chỉ số hiệu suất.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">labflow-mini (your app)</span><span class="lz-v">You write it; you declare its dependencies in package.json.</span></div>
 <div class="lz-layer"><span class="lz-k">web-kit (DIRECT dependency)</span><span class="lz-v">You chose it. You can upgrade it.</span></div>
-<div class="lz-layer"><span class="lz-k">tiny-parser (TRANSITIVE dependency)</span><span class="lz-v">You did not choose it: web-kit pulled it in. A vulnerability here is still your vulnerability, and fixing it often means waiting for web-kit to upgrade.</span></div>
+<div class="lz-layer"><span class="lz-k">tiny-parser (TRANSITIVE dependency)</span><span class="lz-v">You did not choose it: web-kit pulled it in. A vulnerability here is still your vulnerability, and there is no line for it in your package.json to bump: if the fix is inside the range web-kit allows (such as ^2.2.0), npm update tiny-parser is enough; outside the range, use overrides (and test well) or wait for web-kit to upgrade.</span></div>
 </div>
 <p>What makes the answer score is beat 3: <strong>each type misses what the others see</strong>, which is why real pipelines use all three. SAST sees a secret key sitting in the code and a weak hash that no request triggers; DAST sees missing security headers and problems that only show at run time; SCA sees the old library even though your code has no mistake. You will see exactly that table printed by your own machine in "Step 2" below.</p>
 <div class="callout ok"><p><strong>Model answer (60 seconds):</strong> "SAST reads the source without running it, following data from sources to dangerous sinks, so it points to the exact line but raises false alarms. DAST runs the application and sends real attack requests, so it finds what is exploitable and configuration issues, but it does not know the line. SCA reads the lockfile against known library vulnerabilities, so it catches transitive ones, but it does not know whether my code reaches them. They complement each other; none replaces another."</p></div>
@@ -862,7 +862,7 @@ Lỗi hay gặp: coi chứng chỉ là chỉ số hiệu suất.</p>
 <pre><code class="language-bash">mkdir -p pv-lab/chay/phong-van/app-loi pv-lab/chay/phong-van/pipeline
 cd pv-lab
 npm init -y
-npm install js-yaml
+npm install js-yaml@4
 # các tệp sẽ có:
 #   chay/phong-van/01-ghim-sha.mjs        chay/phong-van/app-loi/ung-dung.mjs
 #   chay/phong-van/02-ba-may-quet.mjs     chay/phong-van/app-loi/package-lock.json
@@ -1246,7 +1246,7 @@ permissions:
   contents: read
 concurrency:
   group: &#36;{{ github.workflow }}-&#36;{{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: &#36;{{ github.event_name == 'pull_request' }} # không huỷ lượt phát hành trên main
 jobs:
   bi-mat:
     runs-on: ubuntu-24.04
@@ -1275,10 +1275,14 @@ jobs:
           persist-credentials: false
       - run: ./tools/dung-anh-va-quet.sh
   dast:
+    if: &#36;{{ github.ref == 'refs/heads/main' }}
     needs: [dung-anh]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v4 (SHA minh hoạ)
+        with:
+          persist-credentials: false
       - run: ./tools/dast-moi-truong-tam.sh
   cong-tong-hop:
     if: &#36;{{ always() }}
@@ -1297,6 +1301,9 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v4 (SHA minh hoạ)
+        with:
+          persist-credentials: false
       - run: ./tools/sbom-ky-day.sh</code></pre>
 <div class="callout danger"><p><strong>Illustrative SHA:</strong> <code>0123456789abcdef0123456789abcdef01234567</code> is not a real commit. In your own project replace it with a real SHA from the action's own releases page and read the diff.</p></div>
 <pre><code class="language-yaml">name: cho-nay-co-loi
@@ -1660,7 +1667,7 @@ cosign verify "&#36;IMAGE" --certificate-identity "&#36;WORKFLOW_IDENTITY" --cer
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">labflow-mini (app của bạn)</span><span class="lz-v">Bạn viết, bạn khai báo phụ thuộc trong package.json.</span></div>
 <div class="lz-layer"><span class="lz-k">web-kit (phụ thuộc TRỰC TIẾP)</span><span class="lz-v">Bạn chọn nó. Bạn nâng bản của nó được.</span></div>
-<div class="lz-layer"><span class="lz-k">tiny-parser (phụ thuộc BẮC CẦU)</span><span class="lz-v">Bạn không chọn: web-kit kéo vào. Lỗ hổng ở đây vẫn là lỗ hổng của bạn, và muốn sửa thường phải chờ web-kit nâng bản.</span></div>
+<div class="lz-layer"><span class="lz-k">tiny-parser (phụ thuộc BẮC CẦU)</span><span class="lz-v">Bạn không chọn: web-kit kéo vào. Lỗ hổng ở đây vẫn là lỗ hổng của bạn, và bạn không sửa được bằng cách nâng nó trong package.json của mình: bản vá còn trong dải phiên bản web-kit cho phép (như ^2.2.0) thì npm update tiny-parser là đủ; ngoài dải thì dùng overrides (rồi thử kỹ) hoặc chờ web-kit nâng bản.</span></div>
 </div>
 <p>Điểm làm câu trả lời "ăn điểm" là nhịp 3: <strong>mỗi loại bỏ sót thứ loại khác thấy</strong>, vì vậy pipeline thật dùng cả ba. SAST thấy khoá bí mật nằm trong mã và hàm băm yếu mà không request nào kích hoạt; DAST thấy header bảo mật còn thiếu và lỗi chỉ lộ khi chạy; SCA thấy thư viện cũ mà mã của bạn không hề có lỗi. Bạn sẽ thấy đúng bảng đó do chính máy của bạn in ra ở "Bước 2" bên dưới.</p>
 <div class="callout ok"><p><strong>Trả lời mẫu (60 giây):</strong> "SAST đọc mã nguồn mà không chạy, theo dấu dữ liệu từ nguồn tới điểm nguy hiểm, nên chỉ ra đúng dòng nhưng hay báo giả. DAST chạy ứng dụng và gửi request tấn công thật, nên thấy lỗi khai thác được và lỗi cấu hình, nhưng không biết dòng nào. SCA đọc lockfile so với danh sách lỗ hổng của thư viện, nên bắt được lỗ hổng bắc cầu, nhưng không biết mã mình có gọi tới đó không. Chúng bổ sung nhau chứ không thay nhau."</p></div>
@@ -1713,7 +1720,7 @@ cosign verify "&#36;IMAGE" --certificate-identity "&#36;WORKFLOW_IDENTITY" --cer
 <pre><code class="language-bash">mkdir -p pv-lab/chay/phong-van/app-loi pv-lab/chay/phong-van/pipeline
 cd pv-lab
 npm init -y
-npm install js-yaml
+npm install js-yaml@4
 # các tệp sẽ có:
 #   chay/phong-van/01-ghim-sha.mjs        chay/phong-van/app-loi/ung-dung.mjs
 #   chay/phong-van/02-ba-may-quet.mjs     chay/phong-van/app-loi/package-lock.json
@@ -2097,7 +2104,7 @@ permissions:
   contents: read
 concurrency:
   group: &#36;{{ github.workflow }}-&#36;{{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: &#36;{{ github.event_name == 'pull_request' }} # không huỷ lượt phát hành trên main
 jobs:
   bi-mat:
     runs-on: ubuntu-24.04
@@ -2126,10 +2133,14 @@ jobs:
           persist-credentials: false
       - run: ./tools/dung-anh-va-quet.sh
   dast:
+    if: &#36;{{ github.ref == 'refs/heads/main' }}
     needs: [dung-anh]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v4 (SHA minh hoạ)
+        with:
+          persist-credentials: false
       - run: ./tools/dast-moi-truong-tam.sh
   cong-tong-hop:
     if: &#36;{{ always() }}
@@ -2148,6 +2159,9 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v4 (SHA minh hoạ)
+        with:
+          persist-credentials: false
       - run: ./tools/sbom-ky-day.sh</code></pre>
 <div class="callout danger"><p><strong>SHA minh hoạ:</strong> <code>0123456789abcdef0123456789abcdef01234567</code> không phải một commit thật. Khi dùng trong dự án của bạn, hãy thay bằng SHA thật lấy từ trang releases của chính action đó và đọc diff.</p></div>
 <pre><code class="language-yaml">name: cho-nay-co-loi
@@ -2513,7 +2527,7 @@ cosign verify "&#36;IMAGE" --certificate-identity "&#36;WORKFLOW_IDENTITY" --cer
 <p>The README is the first page, so it must answer "what is this, where do I look, what are the limits" before the viewer gets bored. Here is the README of the sample repository:</p>
 <pre><code class="language-text"># labflow-secure-pipeline
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/OWNER/labflow-secure-pipeline/badge)](https://scorecard.dev/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/OWNER/labflow-secure-pipeline/badge)](https://scorecard.dev/viewer/?uri=github.com/OWNER/labflow-secure-pipeline)
 
 Đường ống CI an toàn cho một API nhỏ của đề tài LabFlow (đặt phòng lab). Đây là kho học tập, không phải sản phẩm.
 
@@ -2599,8 +2613,9 @@ echo "OK: có thể đặt công khai"</code></pre>
       Dùng crypto.randomUUID() hoặc crypto.randomBytes(16).toString('hex').
     metadata:
       cwe: "CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)"
-    pattern-regex: |
+    pattern-regex: |-
       (?i)&#92;b&#92;w*(token|secret|otp|code|password|apikey|sessionid)&#92;w*&#92;s*[:=][^;&#92;n]*Math&#92;.random&#92;s*&#92;(</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap — <code>|</code> and <code>|-</code> differ by one line break.</strong> With <code>pattern-regex: |</code> YAML keeps the line break at the end of the block, so the regex demands a line break right after <code>Math.random(</code>, which real code never has. The rule still passes <code>--validate</code> but catches nothing: on Semgrep 1.188.0, <code>semgrep scan --test</code> fails both JavaScript rules and <code>loi/booking-bad.js</code> slips through. <code>|-</code> drops the final line break: on the same version both rules pass. Only a test file exposes this kind of bug.</p></div>
 <p>A few explanations. <code>pattern-regex</code> is the Semgrep key that matches a regular expression (regex, a text pattern) against source code. In lesson 3.2 you used <code>pattern</code>, which understands syntax structure; regex is cruder, it only looks at text, but fast to write. <code>(?i)</code> at the start means case-insensitive, because both <code>bookingCode</code> and <code>resetToken</code> must be caught. The part <code>[^;&#92;n]*</code> means "from the assignment sign to <code>Math.random(</code> may not cross a semicolon or a line break", so the rule does not bleed into another statement. <code>severity: ERROR</code> marks it as serious. The scan command's <code>--error</code> flag makes it exit non-zero when anything is found, which turns the PR red.</p>
 <p>The test file sits next to the rule, same name, different extension. Semgrep's convention: a <code>// ruleid: &lt;id&gt;</code> comment says the next line MUST be caught; <code>// ok: &lt;id&gt;</code> says the next line must NOT be caught:</p>
 <pre><code class="language-javascript">// ruleid: labflow-weak-random-token
@@ -2624,7 +2639,7 @@ const bookingCode2 = 'LF-' + crypto.randomUUID().slice(0, 8);</code></pre>
       Dùng execFile/execFileSync(tệp, [đối số...]) để mỗi đối số là một mảnh riêng.
     metadata:
       cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
-    pattern-regex: |
+    pattern-regex: |-
       &#92;b(?:exec|execSync)&#92;(&#92;s*&#96;[^&#96;]*&#92;$&#92;{</code></pre>
 <pre><code class="language-javascript">// ruleid: labflow-no-shell-template
 execSync(&#96;pdftotext reports/&#36;{room}.pdf -&#96;);
@@ -2645,7 +2660,7 @@ execSync('git rev-parse HEAD');</code></pre>
     message: &gt;-
       Tải script từ internet rồi chạy ngay (curl ... | bash) là cách vụ Codecov 2021 vào pipeline.
       Tải về tệp, kiểm checksum/chữ ký, ghim phiên bản rồi mới chạy.
-    pattern-regex: |
+    pattern-regex: |-
       (?i)&#92;b(?:curl|wget)&#92;b[^&#92;n|]*&#92;|&#92;s*(?:sudo&#92;s+)?(?:ba|z)?sh&#92;b</code></pre>
 <div class="callout warn"><p><strong>Not verified on real Semgrep — and this rule has no test file either.</strong> The authoring machine has no Semgrep, so three things have not been run: (1) whether <code>pattern-regex</code> with <code>languages: [generic]</code> behaves as expected; (2) which convention <code>semgrep --test</code> uses for a test file in the <code>generic</code> language (which is why the lesson does not write a test file for this rule rather than write one that may break the convention); (3) whether Node's regex and Semgrep's agree for this pattern. The rule is only demonstrated as a simulation in Step 4. Treat it as a draft until you can run it on real Semgrep (Step 6) and write its test file yourself.</p></div>
 
@@ -2661,7 +2676,7 @@ execSync('git rev-parse HEAD');</code></pre>
 <div class="lz-node"><span class="lz-badge">6</span><div class="lz-nbody"><div class="lz-ntitle">What I don't know</div><div class="lz-nsub">Details you leave out because there is no official source.</div></div></div>
 <div class="lz-node"><span class="lz-badge">7</span><div class="lz-nbody"><div class="lz-ntitle">Sources</div><div class="lz-nsub">Each line: number, link, the date you read it.</div></div></div>
 </div>
-<p>The sample below is about Codecov and uses only what the official Codecov security update page lets you state (the Bash Uploader script was modified to send CI environment variables out; customers had to rotate all CI secrets; page updated 15 April 2021). Short is correct: writing little with every sentence sourced beats writing a lot that is half guesswork. The "Catches?" column is your own analysis, so it is marked <code>(ý của tôi)</code> ("my opinion"). The sample file's section headings are in Vietnamese because the checker below looks for exactly those names; translate them if you write in English and adjust the checker:</p>
+<p>The sample below is about Codecov and uses only what the official Codecov security update page lets you state (the Bash Uploader script was modified to send CI environment variables out; customers had to rotate all CI secrets; the dates 31 January, 1 April, 15 April and 29 April 2021; the flaw in the Docker image creation process). Short is correct: writing little with every sentence sourced beats writing a lot that is half guesswork. The "Catches?" column is your own analysis, so it is marked <code>(ý của tôi)</code> ("my opinion"). The sample file's section headings are in Vietnamese because the checker below looks for exactly those names; translate them if you write in English and adjust the checker:</p>
 <pre><code class="language-text"># Codecov 2021: khi script tải từ internet trong CI bị sửa
 
 ## Tóm tắt
@@ -2671,12 +2686,13 @@ Biến môi trường của CI có thể chứa bí mật, nên khách hàng đ�
 ## Dòng thời gian
 | Ngày | Sự kiện | Nguồn |
 |---|---|---|
-| 15/04/2021 | Trang security-update của Codecov được cập nhật (và có cập nhật sau đó) | [1] |
-
-Chỉ có một mốc ngày đọc được trực tiếp từ trang nguồn [1]. Mốc khác tôi không đọc được từ nguồn chính thức nên để trống, không đoán (ý của tôi).
+| 31/01/2021 | Bắt đầu các lần sửa trái phép, theo đợt, vào script Bash Uploader | [1] |
+| 01/04/2021 | Một khách hàng báo; Codecov biết chuyện và sửa script | [1] |
+| 15/04/2021 | Codecov gửi email cho khách hàng bị ảnh hưởng | [1] |
+| 29/04/2021 | Trang nguồn được bổ sung thông tin điều tra | [1] |
 
 ## Cơ chế
-Script Bash Uploader bị sửa đổi [1].
+Một lỗi trong quy trình tạo ảnh Docker của Codecov cho kẻ xấu lấy được thông tin đăng nhập dùng để sửa script Bash Uploader [1].
 Bản bị sửa gửi biến môi trường của CI ra ngoài [1].
 Script chạy ngay trong job nên thấy mọi biến môi trường của job đó (ý của tôi).
 
@@ -2692,10 +2708,10 @@ Không chạy script tải trực tiếp từ internet; tải về, kiểm check
 Coi mọi bí mật CI là có thể phải xoay, nên giữ danh sách bí mật và quy trình xoay sẵn (ý của tôi).
 
 ## Điều chưa biết
-Cách kẻ xấu sửa được script và thời gian chính xác bản sửa tồn tại: tôi không viết vì chưa đọc được từ nguồn chính thức.
+Có bao nhiêu khách hàng thật sự mất bí mật và kẻ tấn công là ai: tôi không viết vì chưa đọc được từ nguồn chính thức.
 
 ## Nguồn
-[1] https://about.codecov.io/security-update/ — đọc ngày 08/12/2026</code></pre>
+[1] https://about.codecov.io/security-update/ — đọc ngày 22/12/2026</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Trap — adding details that sound real without a source.</strong> Write-ups of big incidents tend to get "embellished": the number of affected repositories, the name of the attacker group, an exact duration. If you cannot read them on the official page, do not write them. One wrong sentence in a public post will be pointed out by a careful reader and drags the whole repository's credibility down. How to avoid it: the "What I don't know" section forces you to list what you have not checked, and the checker below blocks sentences without sources.</p></div>
 
 <h3>Run it step by step</h3>
@@ -2706,7 +2722,7 @@ Cách kẻ xấu sửa được script và thời gian chính xác bản sửa t
 <pre><code class="language-bash">mkdir -p labflow-secure-pipeline/.github/workflows labflow-secure-pipeline/semgrep/rules labflow-secure-pipeline/src labflow-secure-pipeline/scripts labflow-secure-pipeline/docs
 mkdir -p loi
 chmod +x labflow-secure-pipeline/scripts/kiem-truoc-public.sh</code></pre>
-<p>The three remaining Pillar 1 config files. Dependabot updates both actions and npm packages weekly (<code>.github/dependabot.yml</code>):</p>
+<p>The three remaining Pillar 1 config files. Dependabot updates both actions and npm packages weekly (<code>.github/dependabot.yml</code>). The sample repository has no <code>package.json</code> yet, so drop the <code>npm</code> entry until it does, otherwise Dependabot reports that it cannot find the manifest:</p>
 <pre><code class="language-yaml">version: 2
 updates:
   - package-ecosystem: github-actions
@@ -3043,7 +3059,7 @@ Hàng triệu kho bị hack và chắc chắn bí mật của mọi công ty đ�
 Dùng công cụ tốt hơn.
 
 ## Nguồn
-[1] https://about.codecov.io/security-update/ — đọc ngày 08/12/2026</code></pre>
+[1] https://about.codecov.io/security-update/ — đọc ngày 22/12/2026</code></pre>
 <p>Try it on the bad draft and then on the sample:</p>
 <div class="out">$ node kiem-bai-viet.mjs bai-viet/nhap-xau.md
 kiểm bai-viet/nhap-xau.md
@@ -3261,7 +3277,7 @@ jobs:
 <p>README là trang đầu tiên, nên nó phải trả lời "kho này là gì, xem gì ở đâu, giới hạn là gì" trước khi người xem kịp chán. Đây là README của kho mẫu:</p>
 <pre><code class="language-text"># labflow-secure-pipeline
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/OWNER/labflow-secure-pipeline/badge)](https://scorecard.dev/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/OWNER/labflow-secure-pipeline/badge)](https://scorecard.dev/viewer/?uri=github.com/OWNER/labflow-secure-pipeline)
 
 Đường ống CI an toàn cho một API nhỏ của đề tài LabFlow (đặt phòng lab). Đây là kho học tập, không phải sản phẩm.
 
@@ -3347,8 +3363,9 @@ echo "OK: có thể đặt công khai"</code></pre>
       Dùng crypto.randomUUID() hoặc crypto.randomBytes(16).toString('hex').
     metadata:
       cwe: "CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)"
-    pattern-regex: |
+    pattern-regex: |-
       (?i)&#92;b&#92;w*(token|secret|otp|code|password|apikey|sessionid)&#92;w*&#92;s*[:=][^;&#92;n]*Math&#92;.random&#92;s*&#92;(</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — <code>|</code> và <code>|-</code> khác nhau một dấu xuống dòng.</strong> Viết <code>pattern-regex: |</code> thì YAML giữ dấu xuống dòng ở cuối khối, và regex đòi thêm một lần xuống dòng ngay sau <code>Math.random(</code>, thứ không bao giờ có trong mã thật. Luật vẫn qua <code>--validate</code> nhưng không bắt được gì: chạy trên Semgrep 1.188.0, <code>semgrep scan --test</code> báo trượt cả hai luật JavaScript, và <code>loi/booking-bad.js</code> lọt. <code>|-</code> bỏ dấu xuống dòng cuối: cùng phiên bản đó, cả hai luật qua. Chỉ tệp kiểm mới lộ ra lỗi kiểu này.</p></div>
 <p>Vài điều giải nghĩa. <code>pattern-regex</code> là khoá của Semgrep khớp một biểu thức chính quy (regex, mẫu chữ) trên mã nguồn. Ở bài 3.2 bạn dùng <code>pattern</code>, hiểu cấu trúc cú pháp; regex thì thô hơn, chỉ nhìn chữ, đổi lại viết nhanh. <code>(?i)</code> ở đầu nghĩa là không phân biệt hoa thường, vì <code>bookingCode</code> và <code>resetToken</code> đều phải bị bắt. Phần <code>[^;&#92;n]*</code> nghĩa là "từ dấu gán đến <code>Math.random(</code> không được vượt qua dấu chấm phẩy hay xuống dòng", để luật không dính sang câu lệnh khác. <code>severity: ERROR</code> đánh dấu mức nặng. Cờ <code>--error</code> của lệnh quét làm lệnh thoát khác 0 khi có phát hiện, tức PR đỏ.</p>
 <p>Tệp kiểm nằm cạnh luật, cùng tên khác đuôi. Quy ước của Semgrep: dòng chú thích <code>// ruleid: &lt;id&gt;</code> báo rằng dòng kế tiếp PHẢI bị luật bắt; <code>// ok: &lt;id&gt;</code> báo dòng kế tiếp KHÔNG được bắt:</p>
 <pre><code class="language-javascript">// ruleid: labflow-weak-random-token
@@ -3372,7 +3389,7 @@ const bookingCode2 = 'LF-' + crypto.randomUUID().slice(0, 8);</code></pre>
       Dùng execFile/execFileSync(tệp, [đối số...]) để mỗi đối số là một mảnh riêng.
     metadata:
       cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
-    pattern-regex: |
+    pattern-regex: |-
       &#92;b(?:exec|execSync)&#92;(&#92;s*&#96;[^&#96;]*&#92;$&#92;{</code></pre>
 <pre><code class="language-javascript">// ruleid: labflow-no-shell-template
 execSync(&#96;pdftotext reports/&#36;{room}.pdf -&#96;);
@@ -3393,7 +3410,7 @@ execSync('git rev-parse HEAD');</code></pre>
     message: &gt;-
       Tải script từ internet rồi chạy ngay (curl ... | bash) là cách vụ Codecov 2021 vào pipeline.
       Tải về tệp, kiểm checksum/chữ ký, ghim phiên bản rồi mới chạy.
-    pattern-regex: |
+    pattern-regex: |-
       (?i)&#92;b(?:curl|wget)&#92;b[^&#92;n|]*&#92;|&#92;s*(?:sudo&#92;s+)?(?:ba|z)?sh&#92;b</code></pre>
 <div class="callout warn"><p><strong>Chưa kiểm trên Semgrep thật — luật này cũng chưa có tệp kiểm.</strong> Máy soạn không có Semgrep, nên ba điều sau chưa được chạy: (1) <code>pattern-regex</code> kèm <code>languages: [generic]</code> có chạy đúng như mong đợi không; (2) <code>semgrep --test</code> xử lý tệp kiểm của ngôn ngữ <code>generic</code> theo quy ước nào (vì vậy bài không viết tệp kiểm cho luật này, thay vì viết một tệp có thể sai quy ước); (3) regex của Node và của Semgrep có khớp nhau cho mẫu này. Luật này chỉ được chứng minh ở mức mô phỏng ở Bước 4. Hãy coi nó là bản nháp cho tới khi bạn chạy được trên Semgrep thật (Bước 6) và tự viết tệp kiểm cho nó.</p></div>
 
@@ -3409,7 +3426,7 @@ execSync('git rev-parse HEAD');</code></pre>
 <div class="lz-node"><span class="lz-badge">6</span><div class="lz-nbody"><div class="lz-ntitle">Điều chưa biết</div><div class="lz-nsub">Chi tiết bạn không viết vì không có nguồn chính thức.</div></div></div>
 <div class="lz-node"><span class="lz-badge">7</span><div class="lz-nbody"><div class="lz-ntitle">Nguồn</div><div class="lz-nsub">Mỗi dòng: số, đường dẫn, ngày bạn đọc.</div></div></div>
 </div>
-<p>Bài mẫu dưới đây về Codecov, chỉ dùng đúng những gì trang cập nhật bảo mật chính thức của Codecov cho phép khẳng định (script Bash Uploader bị sửa để gửi biến môi trường của CI ra ngoài; khách hàng phải xoay toàn bộ bí mật CI; trang cập nhật ngày 15/04/2021). Thấy ngắn là đúng: viết ít mà mọi câu có nguồn tốt hơn viết dài mà nửa là phỏng đoán. Cột "Bắt được?" là phân tích của bạn, nên đánh dấu <code>(ý của tôi)</code>:</p>
+<p>Bài mẫu dưới đây về Codecov, chỉ dùng đúng những gì trang cập nhật bảo mật chính thức của Codecov cho phép khẳng định (script Bash Uploader bị sửa để gửi biến môi trường của CI ra ngoài; khách hàng phải xoay toàn bộ bí mật CI; các mốc 31/01, 01/04, 15/04 và 29/04/2021; lỗi ở quy trình tạo ảnh Docker). Thấy ngắn là đúng: viết ít mà mọi câu có nguồn tốt hơn viết dài mà nửa là phỏng đoán. Cột "Bắt được?" là phân tích của bạn, nên đánh dấu <code>(ý của tôi)</code>:</p>
 <pre><code class="language-text"># Codecov 2021: khi script tải từ internet trong CI bị sửa
 
 ## Tóm tắt
@@ -3419,12 +3436,13 @@ Biến môi trường của CI có thể chứa bí mật, nên khách hàng đ�
 ## Dòng thời gian
 | Ngày | Sự kiện | Nguồn |
 |---|---|---|
-| 15/04/2021 | Trang security-update của Codecov được cập nhật (và có cập nhật sau đó) | [1] |
-
-Chỉ có một mốc ngày đọc được trực tiếp từ trang nguồn [1]. Mốc khác tôi không đọc được từ nguồn chính thức nên để trống, không đoán (ý của tôi).
+| 31/01/2021 | Bắt đầu các lần sửa trái phép, theo đợt, vào script Bash Uploader | [1] |
+| 01/04/2021 | Một khách hàng báo; Codecov biết chuyện và sửa script | [1] |
+| 15/04/2021 | Codecov gửi email cho khách hàng bị ảnh hưởng | [1] |
+| 29/04/2021 | Trang nguồn được bổ sung thông tin điều tra | [1] |
 
 ## Cơ chế
-Script Bash Uploader bị sửa đổi [1].
+Một lỗi trong quy trình tạo ảnh Docker của Codecov cho kẻ xấu lấy được thông tin đăng nhập dùng để sửa script Bash Uploader [1].
 Bản bị sửa gửi biến môi trường của CI ra ngoài [1].
 Script chạy ngay trong job nên thấy mọi biến môi trường của job đó (ý của tôi).
 
@@ -3440,10 +3458,10 @@ Không chạy script tải trực tiếp từ internet; tải về, kiểm check
 Coi mọi bí mật CI là có thể phải xoay, nên giữ danh sách bí mật và quy trình xoay sẵn (ý của tôi).
 
 ## Điều chưa biết
-Cách kẻ xấu sửa được script và thời gian chính xác bản sửa tồn tại: tôi không viết vì chưa đọc được từ nguồn chính thức.
+Có bao nhiêu khách hàng thật sự mất bí mật và kẻ tấn công là ai: tôi không viết vì chưa đọc được từ nguồn chính thức.
 
 ## Nguồn
-[1] https://about.codecov.io/security-update/ — đọc ngày 08/12/2026</code></pre>
+[1] https://about.codecov.io/security-update/ — đọc ngày 22/12/2026</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — thêm chi tiết nghe rất thật mà bạn không có nguồn.</strong> Các bài về sự cố lớn thường bị "tô thêm": số kho bị ảnh hưởng, tên nhóm tấn công, thời lượng chính xác. Nếu bạn không đọc được chúng ở trang chính thức, đừng viết. Một câu sai trong bài công khai sẽ bị người đọc kỹ chỉ ra, và nó kéo cả kho mất uy tín. Cách tránh: mục "Điều chưa biết" bắt bạn liệt kê những gì chưa kiểm, và máy kiểm bên dưới chặn câu thiếu nguồn.</p></div>
 
 <h3>Chạy thử từng bước</h3>
@@ -3454,7 +3472,7 @@ Cách kẻ xấu sửa được script và thời gian chính xác bản sửa t
 <pre><code class="language-bash">mkdir -p labflow-secure-pipeline/.github/workflows labflow-secure-pipeline/semgrep/rules labflow-secure-pipeline/src labflow-secure-pipeline/scripts labflow-secure-pipeline/docs
 mkdir -p loi
 chmod +x labflow-secure-pipeline/scripts/kiem-truoc-public.sh</code></pre>
-<p>Ba tệp cấu hình còn thiếu của Trụ 1. Dependabot cập nhật cả action lẫn gói npm hằng tuần (<code>.github/dependabot.yml</code>):</p>
+<p>Ba tệp cấu hình còn thiếu của Trụ 1. Dependabot cập nhật cả action lẫn gói npm hằng tuần (<code>.github/dependabot.yml</code>). Kho mẫu chưa có <code>package.json</code>, nên bỏ mục <code>npm</code> cho tới khi kho có tệp đó, nếu không Dependabot sẽ báo lỗi không tìm thấy manifest:</p>
 <pre><code class="language-yaml">version: 2
 updates:
   - package-ecosystem: github-actions
@@ -3791,7 +3809,7 @@ Hàng triệu kho bị hack và chắc chắn bí mật của mọi công ty đ�
 Dùng công cụ tốt hơn.
 
 ## Nguồn
-[1] https://about.codecov.io/security-update/ — đọc ngày 08/12/2026</code></pre>
+[1] https://about.codecov.io/security-update/ — đọc ngày 22/12/2026</code></pre>
 <p>Thử trên bản nháp xấu rồi bản mẫu:</p>
 <div class="out">$ node kiem-bai-viet.mjs bai-viet/nhap-xau.md
 kiểm bai-viet/nhap-xau.md
@@ -3997,12 +4015,12 @@ jobs:
 <p>Ethics: everything in the lab runs in a temporary folder on your own machine. Tokens are fake strings generated at run time; nothing goes out to the network, and you do not scan anyone else's repo.</p>
 
 <h3>The kit (copy exactly, do not edit)</h3>
-<p>Create a working folder <code>lab12</code> and install the YAML reader the checker needs: <code>npm init -y &amp;&amp; npm install js-yaml</code>. You also need <code>git</code>, <code>actionlint</code>, <code>shellcheck</code> and <code>gitleaks</code> installed from each tool's official page (lesson 0.1 of the course has steps for macOS, Windows, Linux). The authoring machine used gitleaks 8.30.1, actionlint 1.7.12, shellcheck 0.11.0, Node 26.8.1; your versions may differ and tool messages may read slightly differently.</p>
+<p>Create a working folder <code>lab12</code> and install the YAML reader the checker needs: <code>npm init -y &amp;&amp; npm install js-yaml@4</code>. You also need <code>git</code>, <code>actionlint</code>, <code>shellcheck</code> and <code>gitleaks</code> installed from each tool's official page (lesson 0.1 of the course has steps for macOS, Windows, Linux). The authoring machine used gitleaks 8.30.1, actionlint 1.7.12, shellcheck 0.11.0, Node 26.8.1; your versions may differ and tool messages may read slightly differently.</p>
 <p>Folder layout: <code>kit/</code> holds the three files below; <code>khoi-dau/</code> holds the starting repo files.</p>
 <p>The folder tree once everything is copied (you create the files in <code>kit/</code> and <code>khoi-dau/</code> from the code blocks below; <code>tmp/</code> is generated by <code>dung-kho.mjs</code>, do not create it by hand):</p>
 <pre><code class="language-text">lab12/
 ├── package.json                  # created by npm init -y
-├── node_modules/                 # created by npm install js-yaml
+├── node_modules/                 # created by npm install js-yaml@4
 ├── kit/
 │   ├── mo-phong-semgrep.mjs      # Semgrep simulation
 │   ├── kiem-ho-so.mjs            # the 15-rule checker
@@ -4458,7 +4476,7 @@ git checkout -q --orphan sach
 git add -A &amp;&amp; git commit -qm "ho so da don sach"
 git branch -q -M main
 git reflog expire --expire=now --all &amp;&amp; git gc -q --prune=now</code></pre>
-<div class="callout danger"><p>The history rewrite above is valid ONLY for a repo that is not public, that nobody has cloned, and whose lab tokens are FAKE. For a real repo: revoke the token first (taught in Git 8.3), then clean up.</p></div>
+<div class="callout danger"><p>The history rewrite above is valid ONLY for a repo that is not public, that nobody has cloned, and whose lab tokens are FAKE. For a real repo: revoke the token first (taught in Git 8.3), then clean up. The last line erases the old commits for good: before you do this on your own repo, copy the whole folder elsewhere (<code>cp -r repo repo-backup</code>), and keep your real <code>.env</code> file (run only <code>git rm --cached .env</code>, leave out the <code>rm .env</code> part).</p></div>
 <p><strong>.github/workflows/ci.yml</strong> — the <code>ubuntu-24.04</code> runner has no gitleaks preinstalled (and most likely no actionlint), so the workflow must INSTALL the tools before it calls the gate. The install step downloads the exact versions the authoring machine used (gitleaks 8.30.1, actionlint 1.7.12) and verifies the SHA-256 before unpacking; both hashes come from the official <code>*_checksums.txt</code> of each release and were compared with the downloaded files on 10/12/2026. Change a version and you must change its hash. ShellCheck comes from <code>apt</code> (not version-pinned, a compromise; for a stricter setup download a pinned build like the other two). <code>fetch-depth: 0</code> lets gitleaks see the whole history.</p>
 <pre><code class="language-yaml">name: ci
 on:
@@ -4810,12 +4828,12 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
 <p>Đạo đức: mọi thứ trong lab chạy trên thư mục tạm của máy bạn. Token là chuỗi giả sinh lúc chạy; không có gì gửi ra mạng, và bạn không quét kho của ai khác.</p>
 
 <h3>Bộ dựng (chép nguyên, không sửa)</h3>
-<p>Tạo thư mục làm việc <code>lab12</code> rồi cài thư viện đọc YAML (máy chấm cần): <code>npm init -y &amp;&amp; npm install js-yaml</code>. Bạn cần cài sẵn <code>git</code>, <code>actionlint</code>, <code>shellcheck</code> và <code>gitleaks</code> theo trang chính thức của từng công cụ (bài 0.1 của khoá có hướng dẫn cho macOS, Windows, Linux). Máy soạn dùng gitleaks 8.30.1, actionlint 1.7.12, shellcheck 0.11.0, Node 26.8.1; máy bạn có thể là bản khác, dòng chữ thông báo có thể khác đôi chút.</p>
+<p>Tạo thư mục làm việc <code>lab12</code> rồi cài thư viện đọc YAML (máy chấm cần): <code>npm init -y &amp;&amp; npm install js-yaml@4</code>. Bạn cần cài sẵn <code>git</code>, <code>actionlint</code>, <code>shellcheck</code> và <code>gitleaks</code> theo trang chính thức của từng công cụ (bài 0.1 của khoá có hướng dẫn cho macOS, Windows, Linux). Máy soạn dùng gitleaks 8.30.1, actionlint 1.7.12, shellcheck 0.11.0, Node 26.8.1; máy bạn có thể là bản khác, dòng chữ thông báo có thể khác đôi chút.</p>
 <p>Cấu trúc thư mục: <code>kit/</code> chứa ba tệp dưới đây; <code>khoi-dau/</code> chứa các tệp của kho khởi đầu.</p>
 <p>Sơ đồ cây thư mục sau khi bạn chép đủ (các tệp trong <code>kit/</code> và <code>khoi-dau/</code> do bạn tạo từ các đoạn mã dưới đây; <code>tmp/</code> do <code>dung-kho.mjs</code> tự sinh, không chép tay):</p>
 <pre><code class="language-text">lab12/
 ├── package.json                  # do npm init -y tạo
-├── node_modules/                 # do npm install js-yaml tạo
+├── node_modules/                 # do npm install js-yaml@4 tạo
 ├── kit/
 │   ├── mo-phong-semgrep.mjs      # máy giả Semgrep
 │   ├── kiem-ho-so.mjs            # máy chấm 15 luật
@@ -5271,7 +5289,7 @@ git checkout -q --orphan sach
 git add -A &amp;&amp; git commit -qm "ho so da don sach"
 git branch -q -M main
 git reflog expire --expire=now --all &amp;&amp; git gc -q --prune=now</code></pre>
-<div class="callout danger"><p>Bước viết lại lịch sử ở trên CHỈ hợp lệ cho kho chưa công khai, chưa ai clone, và token trong lab là GIẢ. Kho thật: thu hồi token trước (đã dạy ở Git 8.3), rồi mới dọn.</p></div>
+<div class="callout danger"><p>Bước viết lại lịch sử ở trên CHỈ hợp lệ cho kho chưa công khai, chưa ai clone, và token trong lab là GIẢ. Kho thật: thu hồi token trước (đã dạy ở Git 8.3), rồi mới dọn. Dòng cuối xoá hẳn commit cũ, không hoàn tác được: trước khi làm trên kho của bạn, hãy chép cả thư mục ra chỗ khác (<code>cp -r kho kho-sao-luu</code>), và giữ lại tệp <code>.env</code> thật (chỉ cần <code>git rm --cached .env</code>, bỏ phần <code>rm .env</code>).</p></div>
 <p><strong>.github/workflows/ci.yml</strong> — runner <code>ubuntu-24.04</code> không có sẵn gitleaks (và nhiều khả năng cả actionlint), nên workflow phải CÀI công cụ trước khi gọi cổng. Bước cài tải đúng phiên bản máy soạn dùng (gitleaks 8.30.1, actionlint 1.7.12) và kiểm băm SHA-256 trước khi giải nén; hai băm lấy từ tệp <code>*_checksums.txt</code> chính thức của từng bản phát hành và đã đối chiếu với tệp tải về ngày 10/12/2026. Đổi phiên bản thì phải đổi cả băm. ShellCheck lấy từ <code>apt</code> (không ghim phiên bản, một nhượng bộ; muốn chặt hơn thì tải bản ghim như hai công cụ kia). <code>fetch-depth: 0</code> để gitleaks thấy cả lịch sử.</p>
 <pre><code class="language-yaml">name: ci
 on:
@@ -5692,7 +5710,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
             "options": [
               "The files are clean, so the repository is clean; the \"git\" result is a false alarm to put in an ignore file for the checker|||Các tệp đã sạch nên kho sạch; kết quả của \"git\" là báo giả, cứ đưa vào một tệp bỏ qua cho máy kiểm",
               "Rewrite the history first with a history-cleaning tool, and revoke the key later, once the old commit is gone and cannot be copied|||Viết lại lịch sử bằng công cụ dọn lịch sử trước, rồi thu hồi khoá sau, khi commit cũ đã biến mất và không ai chép được nữa",
-              "The key still sits in the first commit, so revoke it first (copies and forks may exist), then clean the history and add a gate|||Khoá vẫn nằm trong commit đầu, nên thu hồi nó trước (bản sao và fork có thể đã có), rồi dọn lịch sử và thêm cổng chặn",
+              "The key still sits in commit 1: revoke it first (copies may exist), then clean the history and add a gate|||Khoá vẫn nằm trong commit đầu: thu hồi nó trước (có thể đã có bản sao), rồi dọn lịch sử và thêm cổng",
               "Make the repository private; a private repository cannot leak a key, so revoking and cleaning are both optional|||Chuyển kho sang riêng tư; kho riêng tư thì không lộ được khoá nên thu hồi và dọn đều là tuỳ chọn"
             ],
             "correctIndex": 2,
@@ -5702,7 +5720,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
           {
             "question": "A candidate shows a certificate file and its signature. \"openssl dgst -sha256 -verify\" on the original file prints \"Verified OK\". After one word of the file is changed (level \"intern\" to \"senior\"), the same command fails with \"provider signature failure\". What does the valid signature on the ORIGINAL file prove?|||Một ứng viên đưa một tệp chứng chỉ và chữ ký của nó. \"openssl dgst -sha256 -verify\" trên tệp gốc in \"Verified OK\". Sau khi đổi một từ trong tệp (cấp \"intern\" thành \"senior\"), cùng lệnh đó báo lỗi \"provider signature failure\". Chữ ký hợp lệ trên tệp GỐC chứng minh điều gì?",
             "options": [
-              "That the key holder signed exactly these bytes and nothing changed since; it says nothing about the person's skills|||Người giữ khoá đã ký đúng các byte này và chưa có gì bị đổi; nó không nói gì về kỹ năng của người đó",
+              "That the key holder signed exactly these bytes; it says nothing about the person's skills|||Người giữ khoá đã ký đúng các byte này; nó không nói gì về kỹ năng của người đó",
               "That the candidate passed a hands-on exam and is able to fix an injected workflow in a real project|||Ứng viên đã qua một kỳ thi thực hành và sửa được một workflow bị tiêm lệnh trong một dự án thật",
               "That every statement inside the certificate is true, because a signature cannot be made for false text|||Mọi câu trong chứng chỉ đều đúng, vì không thể ký cho một đoạn chữ sai",
               "That the issuer is a well-known organisation that employers recognise and trust for hiring decisions|||Nơi cấp là một tổ chức nổi tiếng mà nhà tuyển dụng công nhận và tin khi quyết định tuyển người"
@@ -5717,7 +5735,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
               "Both are safe, because a git tag cannot be moved once it has been published on the hosting site|||Cả hai đều an toàn, vì tag git không dời được một khi đã công bố trên nơi lưu mã",
               "Both run the new code, because GitHub looks the pinned SHA up through the tag name before it runs it|||Cả hai đều chạy mã mới, vì GitHub tra SHA đã ghim thông qua tên tag trước khi chạy nó",
               "A is safe, because an action always runs in a sandbox that holds none of the job's secrets or token|||A an toàn, vì action luôn chạy trong một hộp cát không giữ bí mật hay token nào của job",
-              "A runs the new code at its next run; B keeps the commit it pinned, but must read the diff before moving to a new SHA|||A chạy mã mới ở lần chạy kế tiếp; B giữ commit đã ghim, nhưng phải đọc diff trước khi chuyển sang SHA mới"
+              "A runs the new code at its next run; B keeps its commit, but you must read the diff to upgrade|||A chạy mã mới ở lần kế tiếp; B giữ commit đã ghim, nhưng muốn nâng thì phải đọc diff"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5727,7 +5745,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
             "question": "A software-composition scan (SCA, which compares the lockfile with a list of known advisories; here a made-up one, DEMO-2026-0003) reports tiny-parser 2.1.0, fixed in 2.3.1. package.json lists only web-kit. The lockfile path is labflow-api -> web-kit 1.2.0 -> tiny-parser 2.1.0. A teammate says: \"We never installed tiny-parser, close it as a false positive.\" What is the best next step?|||Một lần quét thành phần phần mềm (SCA, so lockfile với danh sách tư vấn lỗ hổng đã biết; ở đây là tư vấn hư cấu DEMO-2026-0003) báo tiny-parser 2.1.0, vá ở 2.3.1. package.json chỉ khai báo web-kit. Đường trong lockfile là labflow-api -> web-kit 1.2.0 -> tiny-parser 2.1.0. Một bạn trong nhóm nói: \"Mình có cài tiny-parser đâu, đóng đi cho là báo giả.\" Bước tiếp theo tốt nhất là gì?",
             "options": [
               "Close it: a package that is not listed in package.json is not part of what the product runs in production|||Đóng lại: gói không được liệt kê trong package.json thì không thuộc phần sản phẩm chạy trên production",
-              "Treat it as real: web-kit pulls it in, so look for a newer web-kit with tiny-parser 2.3.1 or later, else log a time-limited exception|||Coi là thật: web-kit kéo nó vào, nên tìm web-kit mới hơn dùng tiny-parser từ 2.3.1 trở lên, chưa có thì ghi ngoại lệ có hạn",
+              "Treat it as real: look for a web-kit release that uses 2.3.1 or later, else log a time-limited exception|||Coi là thật: tìm bản web-kit dùng tiny-parser từ 2.3.1, chưa có thì ghi ngoại lệ có hạn",
               "Edit package-lock.json by hand and delete the tiny-parser entry so the scanner stops reporting the problem|||Sửa tay package-lock.json và xoá mục tiny-parser để máy quét thôi không báo vấn đề này nữa",
               "Hand the alert to the SAST tool, because SAST reads the source code and will know whether it matters here|||Chuyển cảnh báo cho công cụ SAST, vì SAST đọc mã nguồn nên sẽ biết nó có quan trọng ở đây không"
             ],
@@ -5738,7 +5756,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
           {
             "question": "A custom rule flags a line when a name containing token, secret, otp, code, password, apikey or sessionid is assigned a value built with Math.random(). It matches 1: \"const countdownCode = 30 + Math.random() * 5;\" and 3: \"const otp = Math.floor(Math.random() * 1e6);\", and stays quiet on 2: \"const retryDelayMs = 200 + Math.random() * 100;\". (Checked with a JavaScript regular expression standing in for the rule; not Semgrep itself.) Line 1 only draws a random countdown. What is the right way to improve the rule?|||Một luật tự viết báo một dòng khi tên chứa token, secret, otp, code, password, apikey hoặc sessionid được gán một giá trị dựng từ Math.random(). Nó khớp dòng 1: \"const countdownCode = 30 + Math.random() * 5;\" và dòng 3: \"const otp = Math.floor(Math.random() * 1e6);\", còn im ở dòng 2: \"const retryDelayMs = 200 + Math.random() * 100;\". (Đã thử bằng một biểu thức chính quy JavaScript đóng vai luật; không phải Semgrep thật.) Dòng 1 chỉ bốc một số ngẫu nhiên cho đồng hồ đếm ngược. Cách cải thiện luật đúng là gì?",
             "options": [
-              "Add line 1 as an \"ok:\" case in the test file, narrow the name list, and rerun until all \"ruleid:\" and \"ok:\" cases pass|||Thêm dòng 1 làm ca \"ok:\" trong tệp kiểm, thu hẹp danh sách tên, rồi chạy lại tới khi mọi ca \"ruleid:\" và \"ok:\" đều đạt",
+              "Add line 1 as an \"ok:\" case, narrow the name list, and rerun until every test case passes|||Thêm dòng 1 làm ca \"ok:\", thu hẹp danh sách tên, chạy lại tới khi mọi ca đều đạt",
               "Delete the rule, because a rule that flags harmless code does more harm than having no rule at all|||Xoá luật, vì luật báo nhầm mã vô hại gây hại nhiều hơn là chẳng có luật nào cả",
               "Keep the rule and put a suppress comment on every harmless line, leaving the test file as it is today|||Giữ luật và gắn comment bỏ qua lên từng dòng vô hại, để nguyên tệp kiểm như hiện nay",
               "Make the rule block merges right away, so the team learns quickly to avoid such variable names|||Cho luật chặn merge ngay, để cả đội nhanh chóng tập tránh những cái tên biến như vậy"
@@ -5753,7 +5771,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
               "Keep all three: the incident is famous, so readers will assume that the details are already well known|||Giữ cả ba: vụ này nổi tiếng nên người đọc sẽ cho rằng các chi tiết đã được ai cũng biết rồi",
               "Keep S1 and S3: a count is a number and not an opinion, so it cannot really be wrong in print|||Giữ S1 và S3: một con số không phải ý kiến nên khó mà sai khi in ra",
               "Keep S1 and S2: the name of a group is public knowledge and easy to look up again later on|||Giữ S1 và S2: tên một nhóm là kiến thức công khai và dễ tra lại vào lúc khác",
-              "Keep only S1 with its source number; move S2 and S3 to \"What I do not know\" until you have read a source|||Chỉ giữ S1 kèm số nguồn; chuyển S2, S3 sang mục \"Điều chưa biết\" cho tới khi bạn đã đọc một nguồn"
+              "Keep only S1 with its source; move S2 and S3 to \"What I do not know\" until you have a source|||Chỉ giữ S1 kèm nguồn; chuyển S2, S3 sang \"Điều chưa biết\" tới khi có nguồn"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5763,7 +5781,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
             "question": "A CI job runs \"gitleaks git .\" on every pull request and is always green. A teammate clones the same repository with \"git clone --depth 1\": the clone has 1 commit and gitleaks git finds 0 leaks. A full clone has 3 commits and gitleaks git finds 1 leak (a fake key added in commit 1 and removed in commit 2). The CI checkout step uses its defaults. Why is CI green, and what is the fix?|||Một job CI chạy \"gitleaks git .\" trên mỗi pull request và luôn xanh. Một bạn clone cùng kho bằng \"git clone --depth 1\": bản clone có 1 commit và gitleaks git thấy 0 lộ. Một bản clone đầy đủ có 3 commit và gitleaks git thấy 1 lộ (khoá giả thêm ở commit 1, xoá ở commit 2). Bước checkout của CI dùng mặc định. Vì sao CI xanh và cách sửa là gì?",
             "options": [
               "gitleaks reads only the newest commit by design; switch the job to \"gitleaks dir\" to see the older ones|||gitleaks theo thiết kế chỉ đọc commit mới nhất; đổi job sang \"gitleaks dir\" để thấy được các commit cũ hơn",
-              "The default checkout fetches only the last commit, so the old one is never scanned; fetch the full history (\"fetch-depth: 0\")|||Checkout mặc định chỉ lấy commit cuối nên commit cũ không bao giờ được quét; hãy lấy đủ lịch sử (\"fetch-depth: 0\")",
+              "The default checkout fetches only the last commit; fetch the full history (\"fetch-depth: 0\")|||Checkout mặc định chỉ lấy commit cuối; hãy lấy đủ lịch sử (\"fetch-depth: 0\")",
               "The job is right: a key that a later commit has removed is no longer a secret, so a green result is correct|||Job đúng: khoá mà một commit sau đã xoá thì không còn là bí mật, nên kết quả xanh là đúng",
               "Run the same job twice in a row; the second run reports what the first run left out of its report|||Chạy cùng job hai lần liên tiếp; lần hai báo cả thứ mà lần một đã bỏ sót khỏi báo cáo"
             ],
@@ -5776,7 +5794,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
             "options": [
               "The pattern is too weak: making it longer or stricter would let the checker tell real commits from fake ones|||Mẫu quá yếu: làm nó dài hơn hay chặt hơn sẽ giúp máy chấm phân biệt commit thật với giả",
               "Nothing is wrong: 40 letters \"a\" is a valid SHA value, so the pin is correct and the README is fully accurate|||Không có gì sai: 40 chữ \"a\" là một SHA hợp lệ nên ghim đúng và README chính xác",
-              "It tests only the shape of the pin, not whether the commit exists upstream, so 15/15 is a floor and the README must say what is unchecked|||Nó chỉ kiểm hình dạng của ghim, không kiểm commit có tồn tại ở kho gốc không, nên 15/15 là sàn và README phải nói rõ điều chưa kiểm",
+              "It tests the shape of the pin, not whether the commit exists: the README must say what is unchecked|||Nó chỉ kiểm hình dạng của ghim, không kiểm commit có thật: README phải nói rõ điều chưa kiểm",
               "The checker should be dropped: pinning by tag is just as safe as pinning by SHA, and much easier to read|||Nên bỏ máy chấm: ghim theo tag an toàn ngang ghim theo SHA mà lại dễ đọc hơn nhiều"
             ],
             "correctIndex": 2,

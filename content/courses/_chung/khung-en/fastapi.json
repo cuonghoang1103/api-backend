@@ -1,0 +1,3 @@
+{
+ "fa-10-5-opentelemetry": "Middleware that puts a request id on every log line · JSON logs · Automatic measurement with OpenTelemetry instrumentation · Following one request through the API, the database and the LLM call"
+}

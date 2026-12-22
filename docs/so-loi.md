@@ -14,6 +14,13 @@
 - **Ảnh hưởng:** ai học Chương 3, 4, 7, 9 của khoá này từ 24/11.
 - **Bài học:** bài có link tải thì thử link đó trên web thật trước khi báo xong.
 
+### 23/12/2026 — Test — bộ kiểm trước khi đẩy đỏ vì một phép đo dưới 5 ms (TAIMAY2312)
+- **Triệu chứng:** sau lượt chín, `npm test` báo hỏng ở `toMau.test.ts`, trong khi lượt kiểm trước đó xanh và chạy lại ba lần đều đạt.
+- **Nguyên nhân:** test đo MỘT lần lấy từ bộ đệm và đòi dưới 5 ms; lúc đó máy Mac tải trên 200 nên hệ điều hành ngắt giữa chừng.
+- **Cách sửa:** lấy lần nhanh nhất trong 20 lần.
+- **Ảnh hưởng:** không có trên web; chỉ làm bước tự đẩy mã bỏ qua.
+- **Bài học:** test theo đồng hồ thì so lần nhanh nhất, hoặc đếm số lần tính lại, đừng tin một lần đo.
+
 ### 23/12/2026 — Khoá học, bài 🧰, Code Lab — lệnh CSDL mở cổng ra cả mạng với mật khẩu in sẵn (CONGCSDL2312)
 - **Triệu chứng:** người soát nêu: `-p 1433:1433`, `-p 5432:5432`… cho người cùng Wi-Fi đăng nhập bằng mật khẩu ghi trong bài. Có ở hơn 60 tệp nội dung. Bài 0.2 và Code Lab DBI202 còn dựng hai máy chủ khác tên, khác cổng, khác mật khẩu.
 - **Nguyên nhân:** Docker mặc định gắn cổng vào mọi giao diện mạng; bài Docker 8 dạy đúng điều đó nhưng lệnh cài ở các khoá khác chép từ mẫu phổ biến trên mạng.
@@ -4386,3 +4393,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** quét content/courses và content/academy theo hướng dẫn nâng cấp chính thức cùng metadata Boot 4.1.2, chạy thử từng kết luận, ghi rõ bản nào còn đúng và cách viết mới, ghim phiên bản trong lệnh cài; cả VI và EN.
 - **Ảnh hưởng:** chỉ nội dung; 13 khoá và môn, thêm lời giải 5 đề FER202. Cần seed lại. Năm video còn nói theo bản cũ, đã ghi danh sách.
 - **Bài học:** lệnh cài trong bài phải ghim bản lớn; mỗi lần thư viện lên bản lớn thì quét kho theo danh sách "removed" của hãng, ưu tiên thứ bị bỏ qua mà không báo lỗi.
+
+## 23/12/2026 — Câu thi và bài học trỏ vào một tệp chỉ có với một bộ dựng (NEXTSTATS2312)
+- **Triệu chứng:** bốn câu thi Next.js và bài 9.5, 18.1 bảo đọc `.next/diagnostics/route-bundle-stats.json` mà không nói điều kiện; người dựng bằng `--webpack` không thấy tệp. Khi soát lại, tìm chuỗi tên tệp trong gói `next@16.5.3` không ra nên suýt kết luận nhầm là bản mới đã bỏ tệp.
+- **Nguyên nhân:** bài đo trên 16.4.6 với bộ dựng mặc định rồi viết thành quy tắc chung. Còn phép dò chuỗi trong tệp JS không thấy phần mã máy của Turbopack.
+- **Cách sửa:** dựng thật 16.4.6 và 16.5.3, mỗi bản hai bộ dựng: Turbopack có tệp, `--webpack` không có. Câu thi hỏi đại lượng (số byte JavaScript lần tải đầu); tên tệp, phiên bản và bộ dựng chỉ nằm trong lời giải và bài, kèm ngày đo.
+- **Ảnh hưởng:** NEXTJS-FE, FE2, FE4, PT3; số câu, điểm và vị trí đáp án giữ nguyên.
+- **Bài học:** câu thi hỏi kiến thức bền, không hỏi tên tệp; kiểm trên bản mới nhất chứ không chỉ bản lúc soạn; "không tìm thấy chuỗi trong gói" chưa phải bằng chứng, phải chạy lệnh thật.
+
+## 23/12/2026 — Bài "Coming soon" bật tiếng Anh vẫn hiện đề cương tiếng Việt (KHUNGEN2312)
+- **Triệu chứng:** 1.650 bài chưa soạn: dưới "What this lesson will cover" là các ý tiếng Việt; bảng xem trước bản Anh để trống. Bản soát đoán là bộ rút không nhận tiêu đề tiếng Anh.
+- **Nguyên nhân:** `content/courses/_chung/khung.mjs` in cùng một danh sách ý cho cả hai thứ tiếng; bộ rút đã nhận tiêu đề và cố ý bỏ dòng tiếng Việt. Ngoài ra bộ rút không nhận "Lab 1 summary", "Chapter summary" và lấy dòng bảng chấm của bài lab làm khái niệm.
+- **Cách sửa:** khung đọc bản Anh ở `_chung/khung-en/<khoá>.json`, dịch tay 37 bài đầu; `scripts/dich-khung-en.mts` xuất, nhận và kiểm phần còn lại; `rut.ts` nhận thêm tiêu đề và bỏ dòng điểm.
+- **Ảnh hưởng:** 49 bài hết trống; còn 1.618 bài, trong đó 1.613 bài chờ dịch. 10 bài lab ít mục hơn vì bỏ dòng điểm. Cần seed lại các khoá khung và chạy lại bước đổ bảng xem trước.
+- **Bài học:** ô trống ở bản dịch thì xem chữ trong nguồn trước khi sửa bộ đọc.

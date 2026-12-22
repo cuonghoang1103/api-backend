@@ -1,0 +1,4 @@
+{
+ "dist-8-2-2pc": "Coordinator and participants · When the coordinator dies halfway · XA · PREPARE TRANSACTION in PostgreSQL",
+ "dist-12-2-xay-dung": "Writing the log with fsync · Snapshots · Restarting a node"
+}

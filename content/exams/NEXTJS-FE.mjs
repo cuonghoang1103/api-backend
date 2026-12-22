@@ -842,15 +842,15 @@ export default {
             'Cách đáng tin để đo độ nặng JavaScript của một route là…',
           ),
           options: [
-            B('The size Next.js writes to .next/diagnostics/route-bundle-stats.json', 'Kích thước Next.js ghi vào .next/diagnostics/route-bundle-stats.json'),
+            B('The bytes of JavaScript it sends on first load', 'Số byte JavaScript nó gửi ở lần tải đầu'),
             B('Counting &lt;script&gt; tags in the HTML', 'Đếm số thẻ &lt;script&gt; trong HTML'),
             B('The HTML document size', 'Kích thước tài liệu HTML'),
             B('The number of imports in the file', 'Số lượng import trong file'),
           ],
           correct: 0,
           explanation: EX(
-            '<code>next build</code> writes the JavaScript size of every route, shared chunks included, into <code>.next/diagnostics/route-bundle-stats.json</code>. Up to Next.js 15 the same number stood in the First Load JS column of the build output; Next.js 16 no longer prints it. Counting script tags misleads (preloads, chunks, inline runtime). A lesson learned measuring page weight on cuongthai.com.',
-            '<code>next build</code> ghi kích thước JavaScript của từng route, gồm cả chunk dùng chung, vào <code>.next/diagnostics/route-bundle-stats.json</code>. Tới Next.js 15 con số đó nằm ở cột First Load JS trong output; Next.js 16 không in nữa. Đếm thẻ script gây hiểu nhầm (preload, chunk, runtime nội tuyến). Một bài học rút ra khi đo độ nặng trang trên cuongthai.com.',
+            'What the visitor pays for is bytes: everything the route sends on first load, shared chunks included. Counting script tags misleads, because one tag can hold 300 bytes or a megabyte. Where to read it depends on the version: up to Next.js 15, the First Load JS column of <code>next build</code>; in Next.js 16 with Turbopack, the default, <code>.next/diagnostics/route-bundle-stats.json</code> or <code>next analyze</code> (checked on 16.4.6 and 16.5.3; a <code>--webpack</code> build does not write that file).',
+            'Thứ người dùng phải trả là số byte: mọi thứ route gửi ở lần tải đầu, gồm cả chunk dùng chung. Đếm thẻ script dễ nhầm, vì một thẻ có thể chứa 300 byte hay cả megabyte. Đọc con số ở đâu thì tuỳ phiên bản: tới Next.js 15 là cột First Load JS của <code>next build</code>; ở Next.js 16 dựng bằng Turbopack, cách mặc định, là <code>.next/diagnostics/route-bundle-stats.json</code> hoặc <code>next analyze</code> (đã kiểm trên 16.4.6 và 16.5.3; bản dựng <code>--webpack</code> không ghi tệp này).',
           ),
         }),
 

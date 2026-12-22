@@ -1,0 +1,4 @@
+{
+ "py-1-2-chuoi": "Slicing · Formatting with f-strings · Common string methods (strip, split, join)",
+ "py-5-1-exception": "Catch specific errors, never a bare Exception · raise and your own exceptions · finally"
+}

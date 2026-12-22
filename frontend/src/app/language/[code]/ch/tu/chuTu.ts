@@ -29,7 +29,8 @@ const O_BAI_0: Record<string, [chu: string, ten: string]> = {
   'b0-thanh-mau': ['b p', 'Thanh mẫu'], 'b0-van-mau': ['a o', 'Vận mẫu'], 'b0-thanh-dieu': ['mǎ', 'Bốn thanh điệu'], 'b0-bien-dieu': ['不', 'Biến điệu'],
   'b0-quy-tac': ['ü', 'Quy tắc viết'], 'b0-net-chu': ['女', 'Bộ thủ và nét'], 'b0-chao-hoi': ['再见', 'Câu chào'], 'b0-bai-tap': ['拼', 'Bài tập'],
 };
-export const tenPhan = (course: Course, l: Lesson) => O_BAI_0[l.id]?.[1] ?? course.label(l.kind);
+/** `bai0`: tên các phần của Bài 0 theo ngôn ngữ giao diện (chu.ts › phanBai0). */
+export const tenPhan = (course: Course, l: Lesson, bai0?: Record<string, string>) => bai0?.[l.id] ?? O_BAI_0[l.id]?.[1] ?? course.label(l.kind);
 /** 会话 · 生词 · 语法… (nửa đầu của `kindEn`), Bài 0 thì chữ riêng của ô. */
 export const hanPhan = (course: Course, l: Lesson) => O_BAI_0[l.id]?.[0] ?? course.en(l.kind).split(' · ')[0];
 

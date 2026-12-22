@@ -26,7 +26,8 @@
  *   --nguon-dir  (mặc định ~/Documents/video-bai-giang)        public/bai/<id>/thoigian.json + src/bai/<id>/kichban.ts
  *
  * Ánh xạ video → bài BẰNG URL: r2Url trong thong-tin.json phải trùng `vi.url` trong content/course-videos/*.mjs
- * (đúng thứ trang học phát). Video chưa gắn vào bản đồ thì bỏ qua — gắn vào bản đồ trước (xuat/gan-web.mts).
+ * (đúng thứ trang học phát). thong-tin.json THIẾU r2Url (video đẩy từ Mac, máy nhà không biết link — FER202, 22/12/2026) ⇒
+ * tìm theo đường dẫn thư mục (`urlCuaThuMuc`), rồi vẫn phải qua `srtKhopVideo`. Video chưa gắn vào bản đồ thì bỏ qua — gắn vào bản đồ trước (xuat/gan-web.mts).
  *
  * GỘP chứ không xoá: mục cũ trong tệp JSON mà video không có trên máy này vẫn được GIỮ nếu URL của nó vẫn
  * khớp bản đồ; mục có URL không còn trong bản đồ (video đã thay) thì bị bỏ — phụ đề của video cũ trỏ sai mốc.
@@ -38,7 +39,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { chiMucUrl, demTu, docSrt, dungMuc, srtKhopVideo, vietJson } from './phu-de-tu-video-rieng.lib.mjs';
+import { chiMucDuong, chiMucUrl, demTu, docSrt, dungMuc, srtKhopVideo, urlCuaThuMuc, vietJson } from './phu-de-tu-video-rieng.lib.mjs';
 import { docBoDem, giayCua } from './thoi-luong-video.lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,6 +80,7 @@ async function main() {
     banDo.push((await import(pathToFileURL(path.join(mapDir, f)).href)).default);
   }
   const theoUrl = chiMucUrl(banDo);
+  const theoDuong = chiMucDuong(theoUrl);
   const dem = docBoDem(path.join(mapDir, '_thoi-luong.json'));
   if (args.includes('--chi-kiem')) {
     const co = new Set();
@@ -112,6 +114,7 @@ async function main() {
   for (const p of timThongTin(VIDEO_DIR)) {
     try {
       const tt = docJson(p);
+      tt.r2Url = urlCuaThuMuc(tt, path.relative(VIDEO_DIR, path.dirname(p)), theoUrl, theoDuong);
       if (!tt.r2Url || tt.boQuaWeb) continue;
       const dich = (theoUrl.get(tt.r2Url) ?? []).filter((d) => !CHI_KHOA || CHI_KHOA.has(d.courseSlug));
       if (!dich.length) continue;
@@ -177,6 +180,7 @@ async function main() {
   let soVideo = 0, chuaGan = 0, boQua = 0;
   for (const p of timThongTin(VIDEO_DIR).sort()) {
     const tt = docJson(p);
+    tt.r2Url = urlCuaThuMuc(tt, path.relative(VIDEO_DIR, path.dirname(p)), theoUrl, theoDuong);
     if (!tt.r2Url || tt.boQuaWeb) continue;
     const dich = (theoUrl.get(tt.r2Url) ?? []).filter((d) => !CHI_KHOA || CHI_KHOA.has(d.courseSlug));
     if (!dich.length) { if (!CHI_KHOA) chuaGan++; continue; }

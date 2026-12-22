@@ -232,6 +232,36 @@ export function chiMucUrl(cacBanDo) {
   return ra;
 }
 
+/** `videos/bai-giang/<khoá>/<chương>/<bài>-<băm>.mp4` ⇒ `<khoá>/<chương>/<bài>`; đường dẫn khác ⇒ tên tệp không đuôi. */
+const duongTuUrl = (url) => {
+  let d = String(url).split(/[?#]/)[0];
+  try { d = decodeURIComponent(new URL(d).pathname); } catch { /* đã là đường dẫn */ }
+  d = d.replace(/^\/+/, '').replace(/\.\w+$/, '');
+  const m = /^videos\/bai-giang\/(.+)$/.exec(d);
+  return m ? m[1].replace(/-(?:[0-9a-f]{8}|v\d+)$/i, '') : d.split('/').pop();
+};
+
+/** Chỉ mục phụ của `chiMucUrl`: đường dẫn thư mục video ⇒ URL đang phát. Hai URL cùng một thư mục ⇒ null (không đoán). */
+export function chiMucDuong(theoUrl) {
+  const ra = new Map();
+  for (const url of theoUrl.keys()) {
+    const d = duongTuUrl(url);
+    ra.set(d, ra.has(d) ? null : url);
+  }
+  return ra;
+}
+
+/**
+ * URL đang phát của một thư mục video. Có `r2Url` thì dùng luôn; THIẾU r2Url (video đẩy từ máy khác, máy nhà không biết
+ * link — 39 bài FER202, 22/12/2026) thì tìm theo đường dẫn thư mục, hoặc `<khoa>-<bai>` với tệp không theo khuôn bai-giang.
+ * Có r2Url mà lệch bản đồ thì KHÔNG thay (thư mục đã dựng lại, web còn phát bản cũ).
+ */
+export function urlCuaThuMuc(thongTin, thuMuc, theoUrl, theoDuong) {
+  if (thongTin.r2Url) return thongTin.r2Url;
+  const url = theoDuong.get(String(thuMuc).split('\\').join('/')) ?? theoDuong.get(`${thongTin.khoa}-${thongTin.bai}`) ?? null;
+  return url && theoUrl.has(url) ? url : null;
+}
+
 /** Số từ của các câu (để ghi `soTu`). */
 export const demTu = (cues) => cues.reduce((n, c) => n + (String(c.vi ?? c.en ?? '').split(/\s+/).filter(Boolean).length), 0);
 

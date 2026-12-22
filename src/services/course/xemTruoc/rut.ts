@@ -41,7 +41,7 @@ const boBieuTuong = (s: string) => s.replace(/^[\p{Extended_Pictographic}\u200d\
 
 const RE = {
   thuatNgu: /thuật ngữ|từ vựng (?:trong|của) bài|glossary|key terms|terms in this lesson/i,
-  tomTat: /^(?:tóm tắt|ghi nhớ|tổng kết|chốt lại|điều cần nhớ|summary|takeaways?|key takeaways?|recap|remember)/i,
+  tomTat: /^(?:tóm tắt|ghi nhớ|tổng kết|chốt lại|điều cần nhớ|summary|takeaways?|key takeaways?|recap|remember)|^(?:chapter|lab|cs)[\s.\d]*summary$/i,
   thucHanh: /^(?:thực hành|bài tập|tự làm|thử ngay|practice|exercises?|your turn|hands-on)/i,
   lienTuong: /liên tưởng|đời thường|hình dung|everyday|in real life|real-life (?:link|and)|\banalogy|^(?:[\d.\s]*)the .*(?:picture|metaphor)|^the picture:|think of it/i,
   hacker: /góc (?:hacker|kẻ xấu|kẻ tấn công|nhìn hacker)|hacker'?s? (?:corner|angle|view)|attacker(?:['’]?s?['’]?) (?:angle|view|corner|perspective)|sự cố (?:thật|có thật)|chuyện (?:có )?thật|real(?:-world)? (?:incidents?|cases?|stor(?:y|ies))|really happened|true stor/i,
@@ -184,11 +184,14 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
   // Loại nào cũng giữ đủ mục: tên dài không phải lý do để bỏ.
   let dieuNho: string[] = [];
   if (!khaiNiem.length) {
-    const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia);
-    const nho = (x: KhaiNiem) => `${x.ten}: ${haiBaCau(x.nghia, 120)}`;
+    // Dòng điểm của bài lab ("Đúng — 6 điểm", "1 pt") không phải kiến thức. Mục đánh số ("2 · 20 cùng lúc, một bản") là việc cần làm: giữ khi là điều cần nhớ, bỏ khi là khái niệm.
+    const dongCham = (t: string) => /(?:^|\s—\s)\d+(?:[.,]\d+)?\s*(?:điểm|pts?|points?)$/i.test(t) || /\s—\s\d$/.test(t);
+    const danhSo = (t: string) => /^\d+\s*·\s/.test(t);
+    const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia && !dongCham(x.ten));
+    const nho = (x: KhaiNiem) => `${hoaDau(x.ten.replace(/^\d+\s*·\s/, ''))}: ${haiBaCau(x.nghia, 120)}`;
     if (!kvLaKhaiNiem) dieuNho = roi.map(nho);
-    else if (tomTat.length) khaiNiem = roi;
-    else { khaiNiem = roi.filter((x) => !cauTrich(x.ten)); dieuNho = roi.filter((x) => cauTrich(x.ten)).map(nho); }
+    else if (tomTat.length) khaiNiem = roi.filter((x) => !danhSo(x.ten));
+    else { khaiNiem = roi.filter((x) => !cauTrich(x.ten) && !danhSo(x.ten)); dieuNho = roi.filter((x) => cauTrich(x.ten)).map(nho); }
   }
   const thay = new Set<string>();
   khaiNiem = khaiNiem.filter((k) => {

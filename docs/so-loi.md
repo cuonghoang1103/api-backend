@@ -4393,3 +4393,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** dựng thật 16.4.6 và 16.5.3, mỗi bản hai bộ dựng: Turbopack có tệp, `--webpack` không có. Câu thi hỏi đại lượng (số byte JavaScript lần tải đầu); tên tệp, phiên bản và bộ dựng chỉ nằm trong lời giải và bài, kèm ngày đo.
 - **Ảnh hưởng:** NEXTJS-FE, FE2, FE4, PT3; số câu, điểm và vị trí đáp án giữ nguyên.
 - **Bài học:** câu thi hỏi kiến thức bền, không hỏi tên tệp; kiểm trên bản mới nhất chứ không chỉ bản lúc soạn; "không tìm thấy chuỗi trong gói" chưa phải bằng chứng, phải chạy lệnh thật.
+
+## 23/12/2026 — Bài "Coming soon" bật tiếng Anh vẫn hiện đề cương tiếng Việt (KHUNGEN2312)
+- **Triệu chứng:** 1.650 bài chưa soạn: dưới "What this lesson will cover" là các ý tiếng Việt; bảng xem trước bản Anh để trống. Bản soát đoán là bộ rút không nhận tiêu đề tiếng Anh.
+- **Nguyên nhân:** `content/courses/_chung/khung.mjs` in cùng một danh sách ý cho cả hai thứ tiếng; bộ rút đã nhận tiêu đề và cố ý bỏ dòng tiếng Việt. Ngoài ra bộ rút không nhận "Lab 1 summary", "Chapter summary" và lấy dòng bảng chấm của bài lab làm khái niệm.
+- **Cách sửa:** khung đọc bản Anh ở `_chung/khung-en/<khoá>.json`, dịch tay 37 bài đầu; `scripts/dich-khung-en.mts` xuất, nhận và kiểm phần còn lại; `rut.ts` nhận thêm tiêu đề và bỏ dòng điểm.
+- **Ảnh hưởng:** 49 bài hết trống; còn 1.618 bài, trong đó 1.613 bài chờ dịch. 10 bài lab ít mục hơn vì bỏ dòng điểm. Cần seed lại các khoá khung và chạy lại bước đổ bảng xem trước.
+- **Bài học:** ô trống ở bản dịch thì xem chữ trong nguồn trước khi sửa bộ đọc.

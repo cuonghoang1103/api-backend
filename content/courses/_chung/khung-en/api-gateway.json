@@ -1,0 +1,5 @@
+{
+ "api-gateway-1-3-khai-bao": "decK · Configuration kept in Git · Reviewed like code",
+ "api-gateway-6-3-circuit-breaker": "One slow service drags down the whole system · Fallbacks · Links to the Distributed Systems course",
+ "api-gateway-8-3-bao-mat-admin": "Locking down the Admin API · RBAC · Secrets in a vault · Applying security patches"
+}

@@ -1,7 +1,8 @@
 /**
  * 🗓 Theo slot của cô (13/12/2026) — sinh tự động từ dữ liệu trang MyNihongo của cô (mynihongo-jpd.netlify.app,
  * bản tải ở ~/Documents/jpd113-thi-noi/nguon-trang-co/, script scratchpad/sinh-slot-co.cjs). Bài 0 = Slot 1–8 (bảng chữ),
- * Bài 1–3 = các slot của từng bài + chữ Hán + đề ôn tập bộ môn (trắc nghiệm, đáp án theo bộ môn). KHÔNG sửa tay — sinh lại.
+ * Bài 1–3 = các slot của từng bài + chữ Hán + đề ôn tập bộ môn (trắc nghiệm, đáp án theo bộ môn). KHÔNG sửa tay — sinh lại
+ * (22/12/2026: chữ hiển thị đã đổi "của cô" ⇒ "của môn"; sinh lại thì đổi theo, test `tenChung.test.ts` bắt nếu quên).
  */
 import type { Lesson } from '@/components/sach-hoc/types';
 
@@ -10,13 +11,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s1",
    "kind": "kana",
-   "title": "🗓 Slot 1 của cô · Giới thiệu môn học · Ba loại chữ · Hiragana あ–と",
+   "title": "🗓 Slot 1 · Giới thiệu môn học · Ba loại chữ · Hiragana あ–と",
    "goal": "Nắm đúng nội dung slot 1 trên lớp: Tổng quan môn JPD113 và đặc điểm tiếng Nhật; Ba loại chữ và romaji; Hiragana 20 chữ đầu: hàng あ, か, さ, た; Chào hỏi cơ bản 1.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 1 học gì (theo trang của cô)",
+     "title": "Slot 1 học gì",
      "items": [
       "Tổng quan môn JPD113 và đặc điểm tiếng Nhật",
       "Ba loại chữ và romaji",
@@ -343,13 +344,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s2",
    "kind": "kana",
-   "title": "🗓 Slot 2 của cô · Hiragana な–ん · Âm đục, bán đục",
+   "title": "🗓 Slot 2 · Hiragana な–ん · Âm đục, bán đục",
    "goal": "Nắm đúng nội dung slot 2 trên lớp: Hiragana 26 chữ: hàng な đến ん; Âm đục ゛ và bán đục ゜; Chào hỏi cơ bản 2.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 2 học gì (theo trang của cô)",
+     "title": "Slot 2 học gì",
      "items": [
       "Hiragana 26 chữ: hàng な đến ん",
       "Âm đục ゛ và bán đục ゜",
@@ -840,13 +841,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s3",
    "kind": "kana",
-   "title": "🗓 Slot 3 của cô · Âm ghép · Âm mũi ん · Câu dùng trong lớp",
+   "title": "🗓 Slot 3 · Âm ghép · Âm mũi ん · Câu dùng trong lớp",
    "goal": "Nắm đúng nội dung slot 3 trên lớp: Ôn Hiragana; Âm ghép: 33 âm きゃ đến ぴょ; Âm mũi ん: cách đọc đổi theo âm sau; Chào hỏi cơ bản 3, câu dùng trong lớp học.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 3 học gì (theo trang của cô)",
+     "title": "Slot 3 học gì",
      "items": [
       "Ôn Hiragana",
       "Âm ghép: 33 âm きゃ đến ぴょ",
@@ -1170,13 +1171,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s4",
    "kind": "kana",
-   "title": "🗓 Slot 4 của cô · Trường âm · Âm ngắt · Số đếm",
+   "title": "🗓 Slot 4 · Trường âm · Âm ngắt · Số đếm",
    "goal": "Nắm đúng nội dung slot 4 trên lớp: Trường âm: kéo dài gấp đôi; Âm ngắt っ; Số đếm đến 100.000.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 4 học gì (theo trang của cô)",
+     "title": "Slot 4 học gì",
      "items": [
       "Trường âm: kéo dài gấp đôi",
       "Âm ngắt っ",
@@ -1521,13 +1522,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s5",
    "kind": "kana",
-   "title": "🗓 Slot 5 của cô · Luyện đọc, viết từ · Gõ tiếng Nhật · Chào hỏi 4",
+   "title": "🗓 Slot 5 · Luyện đọc, viết từ · Gõ tiếng Nhật · Chào hỏi 4",
    "goal": "Nắm đúng nội dung slot 5 trên lớp: Luyện đọc và viết từ dài; Chào hỏi cơ bản 4: xin lỗi, trước và sau bữa ăn; Gõ tiếng Nhật trên máy tính.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 5 học gì (theo trang của cô)",
+     "title": "Slot 5 học gì",
      "items": [
       "Luyện đọc và viết từ dài",
       "Chào hỏi cơ bản 4: xin lỗi, trước và sau bữa ăn",
@@ -1722,13 +1723,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s6",
    "kind": "kana",
-   "title": "🗓 Slot 6 của cô · Katakana ア–ト",
+   "title": "🗓 Slot 6 · Katakana ア–ト",
    "goal": "Nắm đúng nội dung slot 6 trên lớp: Giới thiệu Katakana và công dụng; Katakana 20 chữ đầu: hàng ア, カ, サ, タ; Từ ngoại lai.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 6 học gì (theo trang của cô)",
+     "title": "Slot 6 học gì",
      "items": [
       "Giới thiệu Katakana và công dụng",
       "Katakana 20 chữ đầu: hàng ア, カ, サ, タ",
@@ -1864,13 +1865,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s7",
    "kind": "kana",
-   "title": "🗓 Slot 7 của cô · Katakana ナ–ン",
+   "title": "🗓 Slot 7 · Katakana ナ–ン",
    "goal": "Nắm đúng nội dung slot 7 trên lớp: Katakana 26 chữ: hàng ナ đến ン; Tên nước, đồ vật bằng Katakana.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 7 học gì (theo trang của cô)",
+     "title": "Slot 7 học gì",
      "items": [
       "Katakana 26 chữ: hàng ナ đến ン",
       "Tên nước, đồ vật bằng Katakana"
@@ -2101,13 +2102,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-s8",
    "kind": "kana",
-   "title": "🗓 Slot 8 của cô · Katakana: âm đục, ghép, ー, ッ · Ôn tập tổng hợp",
+   "title": "🗓 Slot 8 · Katakana: âm đục, ghép, ー, ッ · Ôn tập tổng hợp",
    "goal": "Nắm đúng nội dung slot 8 trên lớp: Katakana âm đục, bán đục, âm ghép; Trường âm ー, âm ngắt ッ; Kiểu ghép đặc biệt ファ, ティ, ウィ…; Ôn tập tổng hợp chữ mềm, chữ cứng.",
    "minutes": 35,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 8 học gì (theo trang của cô)",
+     "title": "Slot 8 học gì",
      "items": [
       "Katakana âm đục, bán đục, âm ghép",
       "Trường âm ー, âm ngắt ッ",
@@ -2405,7 +2406,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      "t": "note",
      "title": "Cách dùng",
      "items": [
-      "Đây là kho câu ôn tập (không tính điểm) trên trang của cô, đáp án theo bộ môn.",
+      "Đây là kho câu ôn tập (không tính điểm), đáp án theo bộ môn.",
       "Làm từng phần; sai câu nào thì xem lại chữ đó ở các mục Bài 0.",
       "Đạt ≥85% thì mới làm bài Kiểm tra chính thức trên trang cô (lần đầu là điểm chính thức)."
      ]
@@ -2424,7 +2425,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "アメリガ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: itaria",
@@ -2435,7 +2436,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "イダリア"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: oosutoraria",
@@ -2446,7 +2447,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "オーズトラリア"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: tai",
@@ -2457,7 +2458,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "タイ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: roshia",
@@ -2468,7 +2469,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ロジア"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: burajiru",
@@ -2479,7 +2480,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "フラジル"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: supootsu",
@@ -2490,7 +2491,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ズポーツ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: sakkaa",
@@ -2501,7 +2502,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "サッカー"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: tenisu",
@@ -2512,7 +2513,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "デニス"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: infomeeshon",
@@ -2523,7 +2524,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "インブォメーション"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: esukareetaa",
@@ -2534,7 +2535,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "エズカレーター"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: erebeetaa",
@@ -2545,7 +2546,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "エレベーター"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: toire",
@@ -2556,7 +2557,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ドイレ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: reji",
@@ -2567,7 +2568,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レシ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: suupaa",
@@ -2578,7 +2579,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ズーパー"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: shoppu",
@@ -2589,7 +2590,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ショップ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: resutoran",
@@ -2600,7 +2601,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レズトラン"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: kamera",
@@ -2611,7 +2612,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ガメラ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: pasokon",
@@ -2622,7 +2623,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "バソコン"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: pen",
@@ -2633,7 +2634,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ペン"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: keeki",
@@ -2644,7 +2645,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ゲーキ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: zubon",
@@ -2655,7 +2656,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "スボン"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: tii shatsu",
@@ -2666,7 +2667,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Tジャツ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: karee",
@@ -2677,7 +2678,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "カレー"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: suupu",
@@ -2688,7 +2689,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ズープ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -2706,7 +2707,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "バンバーグ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: juusu",
@@ -2717,7 +2718,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "シュース"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: koohii",
@@ -2728,7 +2729,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "コーヒー"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: biiru",
@@ -2739,7 +2740,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ヒール"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Katakana đúng cho: wain",
@@ -2750,7 +2751,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ワエン"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: スケジュール",
@@ -2761,7 +2762,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "sugejuuru"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: アルバイト",
@@ -2772,7 +2773,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "arubaito"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: スキー",
@@ -2783,7 +2784,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "sugii"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: パーティー",
@@ -2794,7 +2795,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "baatii"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: バーベキュー",
@@ -2805,7 +2806,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "baabegyuu"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ホームステイ",
@@ -2816,7 +2817,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "hoomusutei"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ゴールデンウイーク",
@@ -2827,7 +2828,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kooruden uiiku"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: カラオケ",
@@ -2838,7 +2839,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "garaoke"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: コンサート",
@@ -2849,7 +2850,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gonsaato"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: セール",
@@ -2860,7 +2861,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "seeru"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: チケット",
@@ -2871,7 +2872,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chigetto"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ドライブ",
@@ -2882,7 +2883,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "daraibu"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ラーメン",
@@ -2893,7 +2894,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "raamenx"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: コース",
@@ -2904,7 +2905,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "koosu"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: コメディー",
@@ -2915,7 +2916,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gomedii"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ジャズ",
@@ -2926,7 +2927,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "jozu"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ツアー",
@@ -2937,7 +2938,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "dsuaa"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ポスト",
@@ -2948,7 +2949,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "posuto"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: テーブル",
@@ -2959,7 +2960,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "teepuru"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: コップ",
@@ -2970,7 +2971,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "goppu"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -2988,7 +2989,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "subuun"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ナイフ",
@@ -2999,7 +3000,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "naifu"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: フォーク",
@@ -3010,7 +3011,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "foogu"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ギター",
@@ -3021,7 +3022,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kitaa"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ピザ",
@@ -3032,7 +3033,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "biza"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ペット",
@@ -3043,7 +3044,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "petto"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ピアノ",
@@ -3054,7 +3055,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "biano"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: チョコレート",
@@ -3065,7 +3066,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chogoreeto"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: ネックレス",
@@ -3076,7 +3077,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "negkuresu"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng của: プレゼント",
@@ -3087,7 +3088,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "purezento"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -3105,7 +3106,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おとうさ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kōkōsei",
@@ -3116,7 +3117,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ここうせい"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: suppai",
@@ -3127,7 +3128,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "すっぱいい"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: imōto",
@@ -3138,7 +3139,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いもと"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kekkon shimasu",
@@ -3149,7 +3150,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "けっこんします"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kitto",
@@ -3160,7 +3161,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きとっ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: gakkō",
@@ -3171,7 +3172,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "がっこう"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: zasshi",
@@ -3182,7 +3183,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さっし"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kōkō",
@@ -3193,7 +3194,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ここう"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ryōri",
@@ -3204,7 +3205,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "りょう"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ginkō",
@@ -3215,7 +3216,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ぎんこお"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: tanjōbi",
@@ -3226,7 +3227,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "たんしょうび"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ippai",
@@ -3237,7 +3238,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっはい"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kyōdai",
@@ -3248,7 +3249,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きょうだい"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: yūbinkyoku",
@@ -3259,7 +3260,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ゆうびんきょく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ryōshin",
@@ -3270,7 +3271,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "りようしん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kōcha",
@@ -3281,7 +3282,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こうちゃ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kyōshi",
@@ -3292,7 +3293,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きょし"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: nikki",
@@ -3303,7 +3304,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にきっ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: gyūniku",
@@ -3314,7 +3315,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ぎゆうにく"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: obentō",
@@ -3325,7 +3326,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おべんとう"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kyōkai",
@@ -3336,7 +3337,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きょうか"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: hikkoshi shimasu",
@@ -3347,7 +3348,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひっこししま"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kōhai",
@@ -3358,7 +3359,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こうはい"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kissaten",
@@ -3369,7 +3370,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きさてん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -3387,7 +3388,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おねええさん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: gyūnyū",
@@ -3398,7 +3399,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ぎゅうにゅ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: otōto",
@@ -3409,7 +3410,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おとうと"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: shōyu",
@@ -3420,7 +3421,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しようゆ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: byōin",
@@ -3431,7 +3432,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "びょおいん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ryūgakusei",
@@ -3442,7 +3443,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "りゅおがくせい"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kōen",
@@ -3453,7 +3454,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こえん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: issho",
@@ -3464,7 +3465,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いつしょ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kakkoii",
@@ -3475,7 +3476,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かっこいい"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: chotto",
@@ -3486,7 +3487,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ちょと"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kekkonshiki",
@@ -3497,7 +3498,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "けっこんしき"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: shokken",
@@ -3508,7 +3509,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しよっけん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kitte",
@@ -3519,7 +3520,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きつて"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: jōzu",
@@ -3530,7 +3531,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じょう"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: massugu",
@@ -3541,7 +3542,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ますぐ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: hikōki",
@@ -3552,7 +3553,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひこうきき"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: asatte",
@@ -3563,7 +3564,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あさって"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: okāsan",
@@ -3574,7 +3575,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おかあさん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: chūmon",
@@ -3585,7 +3586,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ちゅうもんん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: yukkuri",
@@ -3596,7 +3597,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ゆっく"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: jugyō",
@@ -3607,7 +3608,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じゅぎょう"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: onīsan",
@@ -3618,7 +3619,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おにいさん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ikkaimo",
@@ -3629,7 +3630,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっかいもも"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ryokō",
@@ -3640,7 +3641,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "りょこお"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: yakkyoku",
@@ -3651,7 +3652,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "やつきょく"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -3669,7 +3670,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ryokū"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: おとうと",
@@ -3680,7 +3681,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "otōto"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ぎゅうにゅう",
@@ -3691,7 +3692,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gyūnyū"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: けっこんしき",
@@ -3702,7 +3703,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kekkonshikī"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ゆうびんきょく",
@@ -3713,7 +3714,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "yūbinkyoku"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: おとうさん",
@@ -3724,7 +3725,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "otōsān"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: いっかいも",
@@ -3735,7 +3736,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ikkāimo"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: きっさてん",
@@ -3746,7 +3747,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kissatēn"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: きょうかい",
@@ -3757,7 +3758,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kyōkāi"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: すっぱい",
@@ -3768,7 +3769,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "suppae"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: あさって",
@@ -3779,7 +3780,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "āsatte"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ひっこしします",
@@ -3790,7 +3791,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "hikkkoshi shimasu"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: しょっけん",
@@ -3801,7 +3802,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "shotten"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: おかあさん",
@@ -3812,7 +3813,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ōkāsan"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: いっぱい",
@@ -3823,7 +3824,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "īppai"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: りょうしん",
@@ -3834,7 +3835,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ryōshin"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: きっと",
@@ -3845,7 +3846,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kitto"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: おべんとう",
@@ -3856,7 +3857,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "obentō"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: こうえん",
@@ -3867,7 +3868,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kōen"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: いっしょ",
@@ -3878,7 +3879,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "isshu"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: こうこう",
@@ -3889,7 +3890,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kūkō"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: たんじょうび",
@@ -3900,7 +3901,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "tanjōbe"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: おねえさん",
@@ -3911,7 +3912,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ōnēsan"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ひこうき",
@@ -3922,7 +3923,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "hikōke"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: こうちゃ",
@@ -3933,7 +3934,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kōcha"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -3951,7 +3952,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kohai"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ゆっくり",
@@ -3962,7 +3963,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "yukkūri"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: いもうと",
@@ -3973,7 +3974,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "īmōto"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: かっこいい",
@@ -3984,7 +3985,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kakkoii"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: おにいさん",
@@ -3995,7 +3996,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "onēsan"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: じゅぎょう",
@@ -4006,7 +4007,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "jogyō"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ぎゅうにく",
@@ -4017,7 +4018,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gyūnikū"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ちゅうもん",
@@ -4028,7 +4029,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chumon"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: きょうし",
@@ -4039,7 +4040,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kyoshi"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: びょういん",
@@ -4050,7 +4051,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "byoin"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: がっこう",
@@ -4061,7 +4062,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gekkō"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: しょうゆ",
@@ -4072,7 +4073,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "shūyu"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: りゅうがくせい",
@@ -4083,7 +4084,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ryūgakusei"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: きって",
@@ -4094,7 +4095,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kitte"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: けっこんします",
@@ -4105,7 +4106,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kekkon shimasu"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: やっきょく",
@@ -4116,7 +4117,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "yakkkyoku"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: にっき",
@@ -4127,7 +4128,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "niki"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ぎんこう",
@@ -4138,7 +4139,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ginkō"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: きょうだい",
@@ -4149,7 +4150,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kyōdaī"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: まっすぐ",
@@ -4160,7 +4161,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "masugu"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ちょっと",
@@ -4171,7 +4172,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chiyotto"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: じょうず",
@@ -4182,7 +4183,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "jūzu"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: りょうり",
@@ -4193,7 +4194,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ryōri"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: ざっし",
@@ -4204,7 +4205,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "zasshe"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn phiên âm đúng cho: こうこうせい",
@@ -4215,7 +4216,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kūkōsei"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -4233,7 +4234,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ちいさい"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: tōka (ngày mùng 10)",
@@ -4244,7 +4245,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "とおが"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: yūmei",
@@ -4255,7 +4256,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ゆうめ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kūkō",
@@ -4266,7 +4267,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "くうごう"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: dokkai",
@@ -4277,7 +4278,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どっがい"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: shippai",
@@ -4288,7 +4289,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じっぱい"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kettei",
@@ -4299,7 +4300,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "けってえ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: gakki",
@@ -4310,7 +4311,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かっき"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kippu",
@@ -4321,7 +4322,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きっぶ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: ippiki",
@@ -4332,7 +4333,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっびき"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của こうこう là gì?",
@@ -4343,7 +4344,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Koko"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của どうろ là gì?",
@@ -4354,7 +4355,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Dōro"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của こうえん là gì?",
@@ -4365,7 +4366,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Kōon"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của ひこうき là gì?",
@@ -4376,7 +4377,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Hikkōki"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của りょうり là gì?",
@@ -4387,7 +4388,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Riyōri"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của じゅぎょう là gì?",
@@ -4398,7 +4399,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Jugyō"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của りゅうがくせい là gì?",
@@ -4409,7 +4410,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Ryūgakuseī"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của ぎゅうにく là gì?",
@@ -4420,7 +4421,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Giyūniku"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của おねえさん là gì?",
@@ -4431,7 +4432,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Onēssan"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của ゆうめい là gì?",
@@ -4442,7 +4443,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Yūmei"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của しっぱい là gì?",
@@ -4453,7 +4454,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Shibpai"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của めっき là gì?",
@@ -4464,7 +4465,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mēkki"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của ほっぺた là gì?",
@@ -4475,7 +4476,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Hoppetta"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của いっかい là gì?",
@@ -4486,7 +4487,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Ikkai"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của いっさい là gì?",
@@ -4497,7 +4498,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Isssai"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -4515,7 +4516,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Kessin"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của けっせき là gì?",
@@ -4526,7 +4527,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Kessekki"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của こっそり là gì?",
@@ -4537,7 +4538,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Kossori"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của けっちゃく là gì?",
@@ -4548,7 +4549,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Ketchyaku"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm đúng của きっと là gì?",
@@ -4559,7 +4560,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Kittto"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -4577,7 +4578,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "がくせい"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kagi (chìa khóa)",
@@ -4588,7 +4589,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かき"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: okoge (cơm cháy / lớp cơm cháy)",
@@ -4599,7 +4600,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おごげ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: futago (cặp song sinh)",
@@ -4610,7 +4611,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ふたご"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: megusuri (thuốc nhỏ mắt)",
@@ -4621,7 +4622,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "めぐすり"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: fujisan (Núi Phú Sĩ)",
@@ -4632,7 +4633,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ふじさん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: mizu (nước)",
@@ -4643,7 +4644,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "みす"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: anzen (an toàn)",
@@ -4654,7 +4655,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あんぜん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kazoku (gia đình)",
@@ -4665,7 +4666,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かぞぐ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kodomo (trẻ em)",
@@ -4676,7 +4677,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ごども"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: deguchi (lối ra)",
@@ -4687,7 +4688,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "でぐち"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: daigaku (đại học)",
@@ -4698,7 +4699,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "たいがく"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: bijin (mỹ nhân / phụ nữ đẹp)",
@@ -4709,7 +4710,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひじん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: hanbai (bán hàng / kinh doanh)",
@@ -4720,7 +4721,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はんばい"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: shinpai (lo lắng)",
@@ -4731,7 +4732,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しんばい"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kyaku (khách)",
@@ -4742,7 +4743,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ぎゃく"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: kingyo (cá vàng)",
@@ -4753,7 +4754,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きんきょ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: shashin (ảnh / bức ảnh)",
@@ -4764,7 +4765,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しゃしん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: dokusho (đọc sách)",
@@ -4775,7 +4776,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どくしょ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn hiragana đúng cho: jinja (đền Thần đạo)",
@@ -4786,7 +4787,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じんちゃ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của おちゃ (trà) là gì?",
@@ -4797,7 +4798,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "osya"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của ちょくせつ (trực tiếp) là gì?",
@@ -4808,7 +4809,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chokuzetsu"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của でんしゃ (tàu điện) là gì?",
@@ -4819,7 +4820,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "denshya"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của としょかん (thư viện) là gì?",
@@ -4830,7 +4831,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "toshokan"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của ちゃくしん (cuộc gọi/tín hiệu đến) là gì?",
@@ -4841,7 +4842,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chakusin"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -4859,7 +4860,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gaisha"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của しょくじ (bữa ăn / việc ăn uống) là gì?",
@@ -4870,7 +4871,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "jokuji"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của ちゃいろ (màu nâu) là gì?",
@@ -4881,7 +4882,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chaiiro"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của ぎゅうにく (thịt bò) là gì?",
@@ -4892,7 +4893,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gyuniku"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của りょうり (món ăn / nấu ăn) là gì?",
@@ -4903,7 +4904,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ryori"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của びょういん (bệnh viện) là gì?",
@@ -4914,7 +4915,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "byouin"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của じゅぎょう (giờ học / tiết học) là gì?",
@@ -4925,7 +4926,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "jugyou"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của ゆうびんきょく (bưu điện) là gì?",
@@ -4936,7 +4937,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "yuubinshoku"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của りゅうがくせい (du học sinh) là gì?",
@@ -4947,7 +4948,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ryuukakusei"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của きょうかい (nhà thờ) là gì?",
@@ -4958,7 +4959,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kyoukai"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của しゅみ (sở thích) là gì?",
@@ -4969,7 +4970,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "jumi"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của きつえんじょ (nơi hút thuốc) là gì?",
@@ -4980,7 +4981,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "kitsuenjo"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của しんぶん (báo / tờ báo) là gì?",
@@ -4991,7 +4992,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "shinpun"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của さんぽ (đi dạo) là gì?",
@@ -5002,7 +5003,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "sanbo"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Phiên âm Hepburn (nguyên âm dài viết uu/ou) của ぎんざ (Ginza - khu phố ở Tokyo) là gì?",
@@ -5013,7 +5014,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ginsha"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -5031,7 +5032,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんぜんろっぴゃく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「さんびゃくごじゅうはち」は数字でどれですか。",
@@ -5042,7 +5043,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "359"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「1,000」",
@@ -5053,7 +5054,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いちせん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「さんぜん」は数字でどれですか。",
@@ -5064,7 +5065,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "3,000"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「1,000,000」",
@@ -5075,7 +5076,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひゃくにじゅうまん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「さんまん」は数字でどれですか。",
@@ -5086,7 +5087,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "30,000"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「47,800」",
@@ -5097,7 +5098,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よんまんななせんはっぴゃく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「にひゃくさんじゅうよん」は数字でどれですか。",
@@ -5108,7 +5109,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "234"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「407」",
@@ -5119,7 +5120,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんびゃくなな"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ひゃく」は数字でどれですか。",
@@ -5130,7 +5131,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "1,000"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「60,300」",
@@ -5141,7 +5142,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ろくまんさんびゃくきゅうじゅう"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ななひゃくはちじゅう」は数字でどれですか。",
@@ -5152,7 +5153,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "78"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「2,468」",
@@ -5163,7 +5164,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にまんよんせんろっぴゃくはちじゅう"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「せんさんびゃく」は数字でどれですか。",
@@ -5174,7 +5175,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "1,300"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「30,000,000」",
@@ -5185,7 +5186,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんぜんまん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「よんせんななじゅう」は数字でどれですか。",
@@ -5196,7 +5197,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "4,970"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「972」",
@@ -5207,7 +5208,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きゅうひゃくななじゅうさん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「はっせんまん」は数字でどれですか。",
@@ -5218,7 +5219,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "80,000,009"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「3,333」",
@@ -5229,7 +5230,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんぜんさんびゃくよんじゅうさん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ろっぴゃく」は数字でどれですか。",
@@ -5240,7 +5241,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "620"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「8,000,000」",
@@ -5251,7 +5252,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひゃくまん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「はっせん」は数字でどれですか。",
@@ -5262,7 +5263,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "80,000"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「300」",
@@ -5273,7 +5274,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんびゃく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ごせんろっぴゃくさん」は数字でどれですか。",
@@ -5284,7 +5285,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "5,603"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「38,600」",
@@ -5295,7 +5296,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんまんはっせんろっぴゃく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -5313,7 +5314,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "300,002"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「123,000」",
@@ -5324,7 +5325,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じゅうにまんさんぜん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「きゅうせんはち」は数字でどれですか。",
@@ -5335,7 +5336,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "90,080"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「6,300」",
@@ -5346,7 +5347,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ろくせんさんびゃく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「きゅうひゃくいち」は数字でどれですか。",
@@ -5357,7 +5358,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "904"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「6,800,000」",
@@ -5368,7 +5369,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はっぴゃくはちじゅうまん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ななせんひゃくごじゅう」は数字でどれですか。",
@@ -5379,7 +5380,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "715"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「800」",
@@ -5390,7 +5391,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はっぴゃくいち"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ろっぴゃくよんじゅう」は数字でどれですか。",
@@ -5401,7 +5402,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "642"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「699」",
@@ -5412,7 +5413,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ろくひゃくきゅうじゅうきゅう"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「はっせんはっぴゃく」は数字でどれですか。",
@@ -5423,7 +5424,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "8,801"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「25,300」",
@@ -5434,7 +5435,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんまんごせんさんびゃく"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「はっぴゃくじゅうご」は数字でどれですか。",
@@ -5445,7 +5446,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "185"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「10,000,000」",
@@ -5456,7 +5457,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いちまんまん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「さんびゃくまん」は数字でどれですか。",
@@ -5467,7 +5468,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "30,000,000"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「10,000」",
@@ -5478,7 +5479,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いちまんにせん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「いっせんろっぴゃくまん」は数字でどれですか。",
@@ -5489,7 +5490,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "19,000,000"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「186」",
@@ -5500,7 +5501,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いちひゃくはちじゅうろく"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ごひゃくろくじゅうさん」は数字でどれですか。",
@@ -5511,7 +5512,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "536"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「830,000」",
@@ -5522,7 +5523,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はちじゅうさんまんにじゅう"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「いちまんはっせん」は数字でどれですか。",
@@ -5533,7 +5534,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "81,000"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「2,500,000」",
@@ -5544,7 +5545,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にひゃくごまん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「ろくせんろく」は数字でどれですか。",
@@ -5555,7 +5556,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "6,006"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "次の数字の読み方はどれですか。「100,000」",
@@ -5566,7 +5567,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じゅうまんじゅう"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "「せんはっぴゃくはちじゅう」は数字でどれですか。",
@@ -5577,7 +5578,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "1,870"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     }
@@ -5588,7 +5589,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-b1-lo-trinh",
    "kind": "intro",
-   "title": "🗓 Bài 1 theo slot của cô — lộ trình",
+   "title": "🗓 Bài 1 theo từng buổi trên lớp — lộ trình",
    "goal": "Biết mỗi slot trên lớp học gì và mục tiêu Can-do của Bài 1.",
    "minutes": 10,
    "blocks": [
@@ -5639,13 +5640,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u9",
    "kind": "review",
-   "title": "🗓 Slot 10 của cô · Bài 1 · ST1: Tên, quốc tịch",
+   "title": "🗓 Slot 10 · Bài 1 · ST1: Tên, quốc tịch",
    "goal": "Học đủ nội dung Slot 10 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 10 học gì (theo trang của cô)",
+     "title": "Slot 10 học gì",
      "items": [
       "Mục tiêu Bài 1, 話してみよう, 聞いてみよう",
       "チャレンジ1–3: はじめまして, N1は N2です",
@@ -6120,13 +6121,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u10",
    "kind": "review",
-   "title": "🗓 Slot 11 của cô · Bài 1 · ST1: Nghề nghiệp, nơi học",
+   "title": "🗓 Slot 11 · Bài 1 · ST1: Nghề nghiệp, nơi học",
    "goal": "Học đủ nội dung Slot 11 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 11 học gì (theo trang của cô)",
+     "title": "Slot 11 học gì",
      "items": [
       "チャレンジ4–6: お仕事は？",
       "～ですか / はい / いいえ、～じゃありません",
@@ -6411,13 +6412,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u11",
    "kind": "review",
-   "title": "🗓 Slot 12 của cô · Bài 1 · ST2: Tuổi, ngày sinh",
+   "title": "🗓 Slot 12 · Bài 1 · ST2: Tuổi, ngày sinh",
    "goal": "Học đủ nội dung Slot 12 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 12 học gì (theo trang của cô)",
+     "title": "Slot 12 học gì",
      "items": [
       "～さいです; cách nói tuổi đặc biệt",
       "Cách nói tháng: ～がつ",
@@ -6645,13 +6646,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u12",
    "kind": "review",
-   "title": "🗓 Slot 13 của cô · Bài 1 · ST2: やってみよう, ôn chữ",
+   "title": "🗓 Slot 13 · Bài 1 · ST2: やってみよう, ôn chữ",
    "goal": "Học đủ nội dung Slot 13 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 13 học gì (theo trang của cô)",
+     "title": "Slot 13 học gì",
      "items": [
       "やってみよう ST2: phỏng vấn tuổi, ngày sinh",
       "Ôn Hiragana, Katakana qua từ của các bài sau",
@@ -7028,13 +7029,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u13",
    "kind": "review",
-   "title": "🗓 Slot 14 của cô · Bài 1 · ST3: Sở thích",
+   "title": "🗓 Slot 14 · Bài 1 · ST3: Sở thích",
    "goal": "Học đủ nội dung Slot 14 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 14 học gì (theo trang của cô)",
+     "title": "Slot 14 học gì",
      "items": [
       "チャレンジ1: しゅみは なんですか",
       "チャレンジ2: N1と N2 (và)",
@@ -7335,13 +7336,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u14",
    "kind": "review",
-   "title": "🗓 Slot 15 của cô · Bài 1 · Chữ Hán 1, tự giới thiệu",
+   "title": "🗓 Slot 15 · Bài 1 · Chữ Hán 1, tự giới thiệu",
    "goal": "Học đủ nội dung Slot 15 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 15 học gì (theo trang của cô)",
+     "title": "Slot 15 học gì",
      "items": [
       "Tổng quan chữ Hán: tượng hình, quy tắc viết, âm On, âm Kun, âm Hán Việt",
       "9 chữ Hán Bài 1: 私 人 才 学 生 校 日 本 語",
@@ -7494,7 +7495,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      "t": "note",
      "title": "Cách dùng",
      "items": [
-      "Kho câu ôn tập (không tính điểm) trên trang của cô, đáp án theo bộ môn.",
+      "Kho câu ôn tập (không tính điểm), đáp án theo bộ môn.",
       "Đạt ≥85% rồi mới làm bài Kiểm tra chính thức trên trang cô — lần làm đầu là điểm chính thức."
      ]
     },
@@ -7512,7 +7513,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さようなら"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Chào buổi tối trong tiếng Nhật là gì?",
@@ -7523,7 +7524,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こんにちは"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Tôi đi đây trong tiếng Nhật là gì?",
@@ -7534,7 +7535,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ただいま"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Hẹn gặp lại ngày mai trong tiếng Nhật là gì?",
@@ -7544,7 +7545,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さようなら"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Anh đã về đấy à trong tiếng Nhật là gì?",
@@ -7555,7 +7556,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっていらっしゃい"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Anh đi nhé (người ở nhà nói) trong tiếng Nhật là gì?",
@@ -7566,7 +7567,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いってきます"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Tôi đã về đây trong tiếng Nhật là gì?",
@@ -7577,7 +7578,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっていらっしゃい"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Các em hãy đọc trong tiếng Nhật là gì?",
@@ -7588,7 +7589,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "くりかえしてください"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Hãy nhắc lại trong tiếng Nhật là gì?",
@@ -7599,7 +7600,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よんでください"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Em không hiểu trong tiếng Nhật là gì?",
@@ -7608,7 +7609,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "わかりません"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Lần đầu tiên gặp mặt trong tiếng Nhật là gì?",
@@ -7618,7 +7619,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こちらこそ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Rất mong sự giúp đỡ trong tiếng Nhật là gì?",
@@ -7628,7 +7629,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こちらこそ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Hãy trật tự trong tiếng Nhật là gì?",
@@ -7639,7 +7640,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "くりかえしてください"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu Hãy nói to lên trong tiếng Nhật là gì?",
@@ -7650,7 +7651,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "くりかえしてください"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: 私（ ）やまだです。",
@@ -7660,7 +7661,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "(không điền)"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: 私（ ）FPT（ ）しゃいんです。",
@@ -7669,7 +7670,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の／は"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: さとうさん（ ）たんじょうび（ ）いつですか。",
@@ -7680,7 +7681,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の／の"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：私のしゅみはおんがく（ ）りょこうです。B：私のしゅみ（ ）りょこうです。",
@@ -7691,7 +7692,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の／は"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：おしごとは？ B：（ ）です。",
@@ -7702,7 +7703,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "だいがく"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：おしごとは？ B：FPTの（ ）です。",
@@ -7713,7 +7714,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "だいがく"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：さとうさんはきょうしですか。B：いいえ、（ ）。",
@@ -7723,7 +7724,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かいしゃいんじゃありません"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：（ ）。B：いいえ、かいしゃいんじゃありません。",
@@ -7734,7 +7735,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おくにはどちらですか。"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：おくにはどちらですか。B：（ ）です。",
@@ -7745,7 +7746,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "せんせい"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：しゅみは（ ）ですか。B：りょうりです。",
@@ -7755,7 +7756,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どちら"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: 私（ ）しゅみはすいえいです。",
@@ -7766,7 +7767,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "も"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -7784,7 +7785,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こちらこそ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: A：（ ）。私はメアリーです。",
@@ -7794,7 +7795,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はじめまして"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án phù hợp điền vào chỗ trống: はじめまして。ワンです。（ ）。",
@@ -7804,7 +7805,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あのう"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ Hán gạch chân trong câu sau có cách đọc như thế nào: 私はベトナム人です。",
@@ -7815,7 +7816,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "びと"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ Hán gạch chân trong câu sau có cách đọc như thế nào: 私は２０才です。",
@@ -7825,7 +7826,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はたちさい"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ Hán gạch chân trong câu sau có cách đọc như thế nào: 私は日本語学校の学生です。",
@@ -7835,7 +7836,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にほんこ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ Hán gạch chân trong câu sau có cách đọc như thế nào: 私は日本語学校の学生です。",
@@ -7846,7 +7847,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "がくこ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ Hán gạch chân trong câu sau có cách đọc như thế nào: 私は日本語学校の学生です。",
@@ -7857,7 +7858,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "がくせ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm chữ Hán đúng với chữ Hiragana được gạch chân trong câu sau: 私はアメリカじんです。",
@@ -7867,7 +7868,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "大"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm chữ Hán đúng với chữ Hiragana được gạch chân trong câu sau: 私のせんもんは にほんごです。",
@@ -7878,7 +7879,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "本日言"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm chữ Hán đúng với chữ Hiragana được gạch chân trong câu sau: 私はFPT大学のがくせいです。",
@@ -7889,7 +7890,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "学性"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm chữ Hán đúng với chữ Hiragana được gạch chân trong câu sau: 日本語がっこうのがくせいです。",
@@ -7900,7 +7901,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "字交"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ số sau đây có cách viết trong tiếng Nhật như thế nào: 3800.",
@@ -7911,7 +7912,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんせんはっびゃく"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ số sau đây có cách viết trong tiếng Nhật như thế nào: 85000",
@@ -7920,7 +7921,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はちまんごせん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ số sau đây có cách viết trong tiếng Nhật như thế nào: 670000",
@@ -7929,7 +7930,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ろくじゅうななまん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chữ số sau đây có cách viết trong tiếng Nhật như thế nào: 185",
@@ -7938,7 +7939,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひゃくはちじゅうご"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Việt sau đây tương ứng với câu tiếng Nhật nào: Tôi không phải là nhân viên công ty FPT.",
@@ -7949,7 +7950,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "私はFPTのしゃいんです。"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Việt sau đây tương ứng với câu tiếng Nhật nào: Tôi là giáo viên trường THPT Sakura.",
@@ -7960,7 +7961,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "私はさくらこうこうのしゃいんです。"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Việt sau đây tương ứng với câu tiếng Nhật nào: Tôi là Thu người Việt Nam.",
@@ -7970,7 +7971,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "私はベトナムのThuです。"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Việt sau đây tương ứng với câu tiếng Nhật nào: Sinh nhật của tôi là mùng 8 tháng 4",
@@ -7981,7 +7982,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "私のたんじょうびはよんがつよっかです。"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Việt sau đây tương ứng với câu tiếng Nhật nào: Sở thích của bạn cũng là đọc sách à.",
@@ -7992,7 +7993,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しゅみもおんがくですか。"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Nhật sau đây tương ứng với câu tiếng Việt nào: 私のたんじょうびはしちがつとおかです。",
@@ -8003,7 +8004,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Sinh nhật của tôi là mùng 10 tháng 7 phải không?"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Nhật sau đây tương ứng với câu tiếng Việt nào: 私のしゅみはりょこうとすいえいです。",
@@ -8014,7 +8015,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Sở thích của tôi là nấu ăn và bơi lội."
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Nhật sau đây tương ứng với câu tiếng Việt nào: こちらこそ。よろしくおねがいします。",
@@ -8023,7 +8024,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Tôi cũng vậy, mong anh giúp đỡ."
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Câu tiếng Nhật sau đây tương ứng với câu tiếng Việt nào: あのう、すみません。おしごとはかいしゃいんですか。",
@@ -8034,7 +8035,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Xin lỗi cho tôi hỏi. Tên bạn là gì?"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     }
@@ -8045,7 +8046,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-b2-lo-trinh",
    "kind": "intro",
-   "title": "🗓 Bài 2 theo slot của cô — lộ trình",
+   "title": "🗓 Bài 2 theo từng buổi trên lớp — lộ trình",
    "goal": "Biết mỗi slot trên lớp học gì và mục tiêu Can-do của Bài 2.",
    "minutes": 10,
    "blocks": [
@@ -8092,13 +8093,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u15",
    "kind": "review",
-   "title": "🗓 Slot 16 của cô · Bài 2 · ST1: Ở đâu? Tầng mấy?",
+   "title": "🗓 Slot 16 · Bài 2 · ST1: Ở đâu? Tầng mấy?",
    "goal": "Học đủ nội dung Slot 16 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 16 học gì (theo trang của cô)",
+     "title": "Slot 16 học gì",
      "items": [
       "Mục tiêu Bài 2",
       "チャレンジ1: ～は なんかいですか (tầng mấy)",
@@ -8510,13 +8511,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u16",
    "kind": "review",
-   "title": "🗓 Slot 17 của cô · Bài 2 · ST2: Bao nhiêu tiền?",
+   "title": "🗓 Slot 17 · Bài 2 · ST2: Bao nhiêu tiền?",
    "goal": "Học đủ nội dung Slot 17 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 17 học gì (theo trang của cô)",
+     "title": "Slot 17 học gì",
      "items": [
       "チャレンジ1: これは いくらですか; ～えん",
       "これ, それ, あれ; これは なんですか",
@@ -8760,13 +8761,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u17",
    "kind": "review",
-   "title": "🗓 Slot 18 của cô · Bài 2 · ST2–3: Mua hàng, món ăn",
+   "title": "🗓 Slot 18 · Bài 2 · ST2–3: Mua hàng, món ăn",
    "goal": "Học đủ nội dung Slot 18 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 18 học gì (theo trang của cô)",
+     "title": "Slot 18 học gì",
      "items": [
       "チャレンジ3: じゃ、～を ください",
       "やってみよう ST2: đóng vai mua hàng",
@@ -9048,13 +9049,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u18",
    "kind": "review",
-   "title": "🗓 Slot 19 của cô · Bài 2 · ST3: Gọi món, đồ của ai",
+   "title": "🗓 Slot 19 · Bài 2 · ST3: Gọi món, đồ của ai",
    "goal": "Học đủ nội dung Slot 19 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 19 học gì (theo trang của cô)",
+     "title": "Slot 19 học gì",
      "items": [
       "チャレンジ3: どこの N (xuất xứ)",
       "チャレンジ4: ～つ; N を ～つ ください",
@@ -9292,13 +9293,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u19",
    "kind": "review",
-   "title": "🗓 Slot 20 của cô · Bài 2 · Chữ Hán 2, ôn tập",
+   "title": "🗓 Slot 20 · Bài 2 · Chữ Hán 2, ôn tập",
    "goal": "Học đủ nội dung Slot 20 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 20 học gì (theo trang của cô)",
+     "title": "Slot 20 học gì",
      "items": [
       "14 chữ Hán: 一 二 三 四 五 六 七 八 九 十 百 千 万 円",
       "聞いてみよう, ôn tập Bài 2"
@@ -9456,7 +9457,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      "t": "note",
      "title": "Cách dùng",
      "items": [
-      "Kho câu ôn tập (không tính điểm) trên trang của cô, đáp án theo bộ môn.",
+      "Kho câu ôn tập (không tính điểm), đáp án theo bộ môn.",
       "Đạt ≥85% rồi mới làm bài Kiểm tra chính thức trên trang cô — lần làm đầu là điểm chính thức."
      ]
     },
@@ -9474,7 +9475,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さいふ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại:",
@@ -9485,7 +9486,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "とりにく"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại:",
@@ -9496,7 +9497,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ワイン"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại:",
@@ -9507,7 +9508,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "スープ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại:",
@@ -9518,7 +9519,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ドイツ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: これはリンゴの（　　）です。",
@@ -9529,7 +9530,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かばん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: ほん（　　）は３かいです。",
@@ -9540,7 +9541,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ご"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：すみません。（　　）。　B：はい、どうぞ。",
@@ -9551,7 +9552,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ちゅうもんをおねがいします"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: とんかつは（　　）のりょうりです。",
@@ -9562,7 +9563,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さかな"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: ケーキと（　　）をください。",
@@ -9573,7 +9574,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "エレベーター"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa đúng của từ: きっさてん",
@@ -9584,7 +9585,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Quầy thu ngân"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa đúng của từ: さいふ",
@@ -9595,7 +9596,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Đồng hồ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa đúng của từ: レジ",
@@ -9606,7 +9607,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Quầy thông tin"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa đúng của từ: てんいん",
@@ -9617,7 +9618,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Học sinh"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa đúng của từ: やさい",
@@ -9628,7 +9629,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Trứng"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: 「tea」はにほんご（　）なんですか。",
@@ -9639,7 +9640,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: これはアメリカ（　）ビールです。",
@@ -9650,7 +9651,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: ケーキ（　）ふたつ（　）ください。",
@@ -9661,7 +9662,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の／を"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: コーヒー（　）ケーキをください。",
@@ -9672,7 +9673,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "で"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：ほんやはどこですか。　B：（　　）です。",
@@ -9683,7 +9684,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "そこ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：（　　）パソコンはいくらですか。　B：これは48,900えんです。",
@@ -9694,7 +9695,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "そこ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：これは（　　）のスープですか。　B：さかなとやさいのスープです。",
@@ -9705,7 +9706,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どこ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：これは（　　）のけいたいでんわですか。　B：アンナさんのです。",
@@ -9716,7 +9717,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いつ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu phù hợp với tình huống: Nhân viên chào khách khi khách bước vào cửa hàng.",
@@ -9727,7 +9728,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こちらこそ。"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu phù hợp với tình huống: Bạn muốn hỏi giá chiếc đồng hồ ở gần người bán hàng.",
@@ -9738,7 +9739,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あのう、そのとけいはいくらですか。"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -9756,7 +9757,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ありがとうございます。"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Việt phù hợp với câu sau: トイレはどこですか。",
@@ -9767,7 +9768,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Đây có phải nhà vệ sinh không?"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Nhật phù hợp với câu sau: Cho tôi 3 cốc cà phê.",
@@ -9778,7 +9779,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "コーヒーをみっつですか。"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Việt phù hợp với câu sau: これはどこのワインですか。",
@@ -9789,7 +9790,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Rượu vang ở đâu?"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Nhật phù hợp với câu sau: Cái đồng hồ kia giá bao nhiêu?",
@@ -9800,7 +9801,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あのとけいはいくらですか。"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -9818,7 +9819,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きっさてん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Máy rút tiền tự động",
@@ -9829,7 +9830,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レジ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Thang cuốn",
@@ -9840,7 +9841,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レストラン"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Thang máy",
@@ -9851,7 +9852,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レジ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Nhà vệ sinh",
@@ -9862,7 +9863,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "インフォメーション"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Quầy thu ngân",
@@ -9873,7 +9874,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "地下"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Quán giải khát",
@@ -9884,7 +9885,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "１００円ショップ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Nhà hàng",
@@ -9895,7 +9896,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "トイレ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Dưới lòng đất / tầng hầm",
@@ -9906,7 +9907,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～階"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Máy ảnh",
@@ -9917,7 +9918,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "電子辞書"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Điện thoại di động",
@@ -9928,7 +9929,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "カメラ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Kim từ điển",
@@ -9939,7 +9940,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "パソコン"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Giày",
@@ -9950,7 +9951,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かばん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Cục tẩy",
@@ -9961,7 +9962,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "トイレットペーパー"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Giấy vệ sinh",
@@ -9972,7 +9973,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "本"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Gạo",
@@ -9983,7 +9984,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "卵"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Trứng",
@@ -9994,7 +9995,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "パン"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Nhân viên bán hàng",
@@ -10005,7 +10006,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きっさてん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Cặp / túi xách",
@@ -10016,7 +10017,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "時計"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn từ tiếng Nhật tương ứng với: Đồng hồ",
@@ -10027,7 +10028,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "携帯電話"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: これ",
@@ -10038,7 +10039,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ở đâu"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: それ",
@@ -10049,7 +10050,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "chỗ này"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: あれ",
@@ -10060,7 +10061,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "phía này"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: この～",
@@ -10071,7 +10072,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ở đâu"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: その～",
@@ -10082,7 +10083,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "bao nhiêu tiền"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -10100,7 +10101,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "nơi nào"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ズボン",
@@ -10111,7 +10112,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "túi xách"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: Tシャツ",
@@ -10122,7 +10123,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "giày"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 魚（さかな）",
@@ -10133,7 +10134,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "trứng"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 牛肉（ぎゅうにく）",
@@ -10144,7 +10145,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "cá"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 鶏肉（とりにく）",
@@ -10155,7 +10156,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "rau"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 豚肉（ぶたにく）",
@@ -10166,7 +10167,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "thịt lợn"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 野菜（やさい）",
@@ -10177,7 +10178,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "cơm"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: イチゴ",
@@ -10188,7 +10189,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "bánh ngọt"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: リンゴ",
@@ -10199,7 +10200,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "gạo"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: カレー",
@@ -10210,7 +10211,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "thịt băm viên"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: スープ",
@@ -10221,7 +10222,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "nước trái cây"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: とんかつ",
@@ -10232,7 +10233,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "cơm"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ハンバーグ",
@@ -10243,7 +10244,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "thịt gà"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 財布（さいふ）",
@@ -10254,7 +10255,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "điện thoại"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10265,7 +10266,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ケーキ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10276,7 +10277,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "卵"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10287,7 +10288,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "カレー"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10298,7 +10299,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "魚"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10309,7 +10310,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "英語"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10320,7 +10321,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どこ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10331,7 +10332,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いくら"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10342,7 +10343,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "１００円ショップ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10353,7 +10354,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "携帯電話"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -10364,7 +10365,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ワイン"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     }
@@ -10375,7 +10376,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-b3-lo-trinh",
    "kind": "intro",
-   "title": "🗓 Bài 3 theo slot của cô — lộ trình",
+   "title": "🗓 Bài 3 theo từng buổi trên lớp — lộ trình",
    "goal": "Biết mỗi slot trên lớp học gì và mục tiêu Can-do của Bài 3.",
    "minutes": 10,
    "blocks": [
@@ -10426,13 +10427,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u20",
    "kind": "review",
-   "title": "🗓 Slot 24 của cô · Bài 3 · ST1: Mấy giờ? Đến mấy giờ?",
+   "title": "🗓 Slot 24 · Bài 3 · ST1: Mấy giờ? Đến mấy giờ?",
    "goal": "Học đủ nội dung Slot 24 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 24 học gì (theo trang của cô)",
+     "title": "Slot 24 học gì",
      "items": [
       "Mục tiêu Bài 3",
       "いま なんじですか; ～じ ～ふん, ～じはん",
@@ -10836,13 +10837,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u21",
    "kind": "review",
-   "title": "🗓 Slot 25 của cô · Bài 3 · Chữ Hán 3",
+   "title": "🗓 Slot 25 · Bài 3 · Chữ Hán 3",
    "goal": "Học đủ nội dung Slot 25 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 25 học gì (theo trang của cô)",
+     "title": "Slot 25 học gì",
      "items": [
       "12 chữ Hán: 月 火 水 木 金 土 曜 何 年 時 間 分",
       "Đọc thứ, tháng, giờ, phút viết bằng chữ Hán"
@@ -10984,13 +10985,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u22",
    "kind": "review",
-   "title": "🗓 Slot 26 của cô · Bài 3 · ST2: Lịch của tôi (1)",
+   "title": "🗓 Slot 26 · Bài 3 · ST2: Lịch của tôi (1)",
    "goal": "Học đủ nội dung Slot 26 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 26 học gì (theo trang của cô)",
+     "title": "Slot 26 học gì",
      "items": [
       "チャレンジ1: なにを しますか; N を Vます",
       "Động từ dạng ます: たべます, のみます, みます, します",
@@ -11241,13 +11242,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u23",
    "kind": "review",
-   "title": "🗓 Slot 27 của cô · Bài 3 · ST2: Lịch của tôi (2)",
+   "title": "🗓 Slot 27 · Bài 3 · ST2: Lịch của tôi (2)",
    "goal": "Học đủ nội dung Slot 27 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 27 học gì (theo trang của cô)",
+     "title": "Slot 27 học gì",
      "items": [
       "チャレンジ3: Vません (phủ định)",
       "チャレンジ4: N(nơi chốn)で N を Vます",
@@ -11485,13 +11486,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u24",
    "kind": "review",
-   "title": "🗓 Slot 28 của cô · Bài 3 · ST3: Một ngày thế nào? (1)",
+   "title": "🗓 Slot 28 · Bài 3 · ST3: Một ngày thế nào? (1)",
    "goal": "Học đủ nội dung Slot 28 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 28 học gì (theo trang của cô)",
+     "title": "Slot 28 học gì",
      "items": [
       "チャレンジ1: まいにち, まいあさ, まいばん + Vます",
       "チャレンジ2: N1や N2など",
@@ -11759,13 +11760,13 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
   {
    "id": "slot-co-u25",
    "kind": "review",
-   "title": "🗓 Slot 29 của cô · Bài 3 · ST3: Một ngày thế nào? (2)",
+   "title": "🗓 Slot 29 · Bài 3 · ST3: Một ngày thế nào? (2)",
    "goal": "Học đủ nội dung Slot 29 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
    "minutes": 30,
    "blocks": [
     {
      "t": "note",
-     "title": "Slot 29 học gì (theo trang của cô)",
+     "title": "Slot 29 học gì",
      "items": [
       "チャレンジ5: N1から N2まで V",
       "チャレンジ6: どこ(へ)も いきません",
@@ -11967,7 +11968,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      "t": "note",
      "title": "Cách dùng",
      "items": [
-      "Kho câu ôn tập (không tính điểm) trên trang của cô, đáp án theo bộ môn.",
+      "Kho câu ôn tập (không tính điểm), đáp án theo bộ môn.",
       "Đạt ≥85% rồi mới làm bài Kiểm tra chính thức trên trang cô — lần làm đầu là điểm chính thức."
      ]
     },
@@ -11985,7 +11986,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "今晩（こんばん）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Buổi sáng / AM",
@@ -11996,7 +11997,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "毎日（まいにち）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Buổi chiều / PM",
@@ -12007,7 +12008,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "毎日（まいにち）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Buổi trưa",
@@ -12018,7 +12019,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "夜（よる）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Ngân hàng",
@@ -12029,7 +12030,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "映画館（えいがかん）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Nhà thi đấu / Nhà tập thể dục",
@@ -12040,7 +12041,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "銀行（ぎんこう）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Thư viện",
@@ -12051,7 +12052,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "駅（えき）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Bệnh viện",
@@ -12062,7 +12063,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レストラン"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Bưu điện",
@@ -12073,7 +12074,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "レストラン"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Giờ học",
@@ -12084,7 +12085,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "勉強（べんきょう）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Bài kiểm tra",
@@ -12095,7 +12096,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "宿題（しゅくだい）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Nghỉ / Ngày nghỉ",
@@ -12106,7 +12107,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "休み（やすみ）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Thời gian / Giờ giấc",
@@ -12117,7 +12118,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～回（～かい）"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: ～ giờ",
@@ -12128,7 +12129,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～時（～じ）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: ～ phút",
@@ -12139,7 +12140,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "時間（じかん）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: ～ giờ rưỡi",
@@ -12150,7 +12151,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～回（～かい）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Thứ ～",
@@ -12161,7 +12162,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～曜日（～ようび）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Kế hoạch, lịch",
@@ -12172,7 +12173,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "約束（やくそく）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Việc làm thêm",
@@ -12183,7 +12184,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "買い物（かいもの）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Trượt tuyết",
@@ -12194,7 +12195,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "テニス"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Bữa tiệc",
@@ -12205,7 +12206,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "試合（しあい）"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Tiệc nướng ngoài trời",
@@ -12216,7 +12217,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "花火（はなび）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Pháo hoa",
@@ -12227,7 +12228,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "飲み会（のみかい）"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Ngắm hoa anh đào",
@@ -12238,7 +12239,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "花火（はなび）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Ở cùng gia đình bản địa",
@@ -12249,7 +12250,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "料理（りょうり）"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -12267,7 +12268,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "花火（はなび）"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Biển",
@@ -12278,7 +12279,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "山（やま）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Công viên",
@@ -12289,7 +12290,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "公園（こうえん）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Hoa anh đào",
@@ -12300,7 +12301,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "雪（ゆき）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Rượu Nhật",
@@ -12311,7 +12312,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "コーヒー"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Món sushi",
@@ -12322,7 +12323,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "（お）すし"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Xe buýt",
@@ -12333,7 +12334,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "バス"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Cơm hộp",
@@ -12344,7 +12345,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "パン"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Du học sinh / Lưu học sinh",
@@ -12355,7 +12356,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "留学生（りゅうがくせい）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: 1 năm",
@@ -12366,7 +12367,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～日（～にち／～か）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Mùa xuân",
@@ -12377,7 +12378,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "秋（あき）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Mùa hè",
@@ -12388,7 +12389,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "秋（あき）"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Mùa thu",
@@ -12399,7 +12400,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "秋（あき）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Mùa đông",
@@ -12410,7 +12411,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "春（はる）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Tuần lễ vàng",
@@ -12421,7 +12422,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "週末（しゅうまつ）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Cái gì",
@@ -12432,7 +12433,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いつ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Đi",
@@ -12443,7 +12444,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "行きます［行く］（いきます）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Về / Trở về",
@@ -12454,7 +12455,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きます"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Uống",
@@ -12465,7 +12466,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "みます"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Ăn",
@@ -12476,7 +12477,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おきます"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Xem / Nhìn",
@@ -12487,7 +12488,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はたらきます"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Làm / Chơi",
@@ -12498,7 +12499,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ききます"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Hay quá nhỉ!",
@@ -12509,7 +12510,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "わかりました"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Ơ! / Hả?",
@@ -12520,7 +12521,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "そうですか"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn tiếng Nhật đúng với nghĩa: Chà / Wow",
@@ -12531,7 +12532,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "本当だ（ほんとうだ）"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -12549,7 +12550,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Buổi sáng / AM"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 午前（ごぜん）",
@@ -12560,7 +12561,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Buổi sáng / AM"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 午後（ごご）",
@@ -12571,7 +12572,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bây giờ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 昼（ひる）",
@@ -12582,7 +12583,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Buổi sáng / AM"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 銀行（ぎんこう）",
@@ -12593,7 +12594,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bảo tàng mỹ thuật"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 体育館（たいいくかん）",
@@ -12604,7 +12605,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bảo tàng mỹ thuật"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 図書館（としょかん）",
@@ -12615,7 +12616,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Nhà ga"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 病院（びょういん）",
@@ -12626,7 +12627,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bưu điện"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 郵便局（ゆうびんきょく）",
@@ -12637,7 +12638,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bảo tàng mỹ thuật"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 授業（じゅぎょう）",
@@ -12648,7 +12649,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Hội thoại"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: テスト",
@@ -12659,7 +12660,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bài tập về nhà"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 休み（やすみ）",
@@ -12670,7 +12671,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Việc bận"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 時間（じかん）",
@@ -12681,7 +12682,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Thời gian / Giờ giấc"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ～時（～じ）",
@@ -12692,7 +12693,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～ phút"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ～分（～ふん）",
@@ -12703,7 +12704,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～ giờ rưỡi"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ～時半（～じはん）",
@@ -12714,7 +12715,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "1 năm"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ～曜日（～ようび）",
@@ -12725,7 +12726,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "～ tháng"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: スケジュール",
@@ -12736,7 +12737,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Cuối tuần"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: アルバイト",
@@ -12747,7 +12748,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Việc làm thêm"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: スキー",
@@ -12758,7 +12759,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bóng chày"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: パーティー",
@@ -12769,7 +12770,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bữa nhậu"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: バーベキュー",
@@ -12780,7 +12781,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Tiệc nướng ngoài trời"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 花火（はなび）",
@@ -12791,7 +12792,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bữa tiệc"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: （お）花見（（お）はなみ）",
@@ -12802,7 +12803,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Lễ hội"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ホームステイ",
@@ -12813,7 +12814,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mua sắm"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -12831,7 +12832,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Lễ hội"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 海（うみ）",
@@ -12842,7 +12843,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Biển"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 公園（こうえん）",
@@ -12853,7 +12854,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Sông"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 桜（さくら）",
@@ -12864,7 +12865,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Hoa"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: （お）酒（（お）さけ）",
@@ -12875,7 +12876,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Rượu Nhật"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: （お）すし",
@@ -12886,7 +12887,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bánh mì"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: バス",
@@ -12897,7 +12898,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Máy bay"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: （お）弁当（（お）べんとう）",
@@ -12908,7 +12909,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Bánh xèo Nhật"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 留学生（りゅうがくせい）",
@@ -12919,7 +12920,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Nhân viên văn phòng"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: １年（いちねん）",
@@ -12930,7 +12931,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Thứ ～"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 春（はる）",
@@ -12941,7 +12942,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mùa hè"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 夏（なつ）",
@@ -12952,7 +12953,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mùa hè"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 秋（あき）",
@@ -12963,7 +12964,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mùa hè"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 冬（ふゆ）",
@@ -12974,7 +12975,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mùa xuân"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: ゴールデンウイーク",
@@ -12985,7 +12986,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Tuần lễ vàng"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 何（なに）",
@@ -12996,7 +12997,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Cái gì"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 行きます［行く］（いきます）",
@@ -13007,7 +13008,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Đi"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 帰ります［帰る］（かえります）",
@@ -13018,7 +13019,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Đi"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 飲みます［飲む］（のみます）",
@@ -13029,7 +13030,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Gọi món / Đặt hàng"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 食べます［食べる］（たべます）",
@@ -13040,7 +13041,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Gọi món / Đặt hàng"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: 見ます［見る］（みます）",
@@ -13051,7 +13052,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Đọc"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: します［する］",
@@ -13062,7 +13063,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Xem / Nhìn"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: いいですね",
@@ -13073,7 +13074,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Làm như thế đi"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: えっ",
@@ -13084,7 +13085,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Oa!"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn nghĩa tiếng Việt đúng của từ: へえ",
@@ -13095,7 +13096,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Ơ! / Hả?"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -13113,7 +13114,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "に／まで"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: こうえん（　）いきます。",
@@ -13124,7 +13125,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "を"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: こうえん（　）バーベキューをします。",
@@ -13135,7 +13136,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "を"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: よこはまで はなび（　）みます。",
@@ -13146,7 +13147,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "を"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：まいにち、なんじ（　）かいしゃへいきますか。　B：８じ（　）いきます。",
@@ -13157,7 +13158,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "(không điền)／(không điền)"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: まいあさ（　）ぎゅうにゅうをのみます。",
@@ -13168,7 +13169,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "(không điền)"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: わたしはあさ、なに（　）たべません。",
@@ -13179,7 +13180,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "も"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: パン（　）たまごなどをたべます。",
@@ -13190,7 +13191,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "に"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：どこへいきますか。　B：どこ（　）いきません。",
@@ -13201,7 +13202,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "をも"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: きっさてん（　）コーヒー（　）のみます。",
@@ -13212,7 +13213,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "を／で"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：くにへかえりますか。　B：いいえ、（　　）。",
@@ -13223,7 +13224,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かえりじゃありません"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：まいあさ、なにをたべますか。　B：（　　）。",
@@ -13234,7 +13235,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なにもたべます"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：おさけをのみますか。　B：はい、（　　）。",
@@ -13245,7 +13246,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "のみません"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：やすみは（　　）ですか。　B：すいようびです。",
@@ -13256,7 +13257,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なに"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：３がつ２５にちは はなみです。　B：（　　）をしますか。",
@@ -13267,7 +13268,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なんじ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：パクさんは ごご、（　　）へいきますか。　B：としょかんへいきます。",
@@ -13278,7 +13279,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なに"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：なつやすみ、りょこうをしますか。　B：いいえ、（　　）。",
@@ -13289,7 +13290,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "りょこうをしません"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：（　　）おきますか。　B：７じにおきます。",
@@ -13300,7 +13301,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なんじ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：まいにち、なんじから なんじまで はたらきますか。　B：（　　）。",
@@ -13311,7 +13312,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "９じに はたらきます"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：あさごはんをたべますか。　B：いいえ、わたしはあさ、（　　）。",
@@ -13322,7 +13323,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どこもたべません"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn đáp án đúng điền vào chỗ trống: A：５がつ２１にちは りゅうがくせいパーティーです。　B：（　　）",
@@ -13333,7 +13334,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いいえ、パーティーじゃありません。"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Việt phù hợp với câu sau: まいばん、テレビをみます。",
@@ -13344,7 +13345,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Mỗi tối, tôi không xem tivi."
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Nhật phù hợp với câu sau: Tôi học từ 9 giờ đến 12 giờ.",
@@ -13355,7 +13356,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "９じまで１２じから べんきょうします。"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Việt phù hợp với câu sau: どこへもいきません。うちでインターネットをします。",
@@ -13366,7 +13367,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Tôi không đi đâu cả. Tôi dùng Internet ở nhà."
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Nhật phù hợp với câu sau: Ở công viên, tôi ăn cơm hộp.",
@@ -13377,7 +13378,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こうえんへ おべんとうをたべます。"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -13395,7 +13396,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Hôm nay là ngày mấy?"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Nhật phù hợp với câu sau: Tôi đi Hokkaido. Ở Hokkaido tôi trượt tuyết.",
@@ -13406,7 +13407,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ほっかいどうをいきます。ほっかいどうで スキーをします。"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn câu tiếng Việt phù hợp với câu sau: パンや たまごなどを たべます。",
@@ -13417,7 +13418,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "Tôi ăn bánh mì, trứng, v.v."
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của giờ: 4:00",
@@ -13428,7 +13429,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よじ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của giờ: 9:30",
@@ -13439,7 +13440,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きゅうじはん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -13457,7 +13458,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "北"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 私",
@@ -13468,7 +13469,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "わたくしい"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 日本人",
@@ -13479,7 +13480,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にほんびと"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: あのひと",
@@ -13490,7 +13491,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あの人"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 三人",
@@ -13501,7 +13502,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "みにん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: にさい",
@@ -13512,7 +13513,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "２オ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: ８才",
@@ -13523,7 +13524,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はっせい"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 何才",
@@ -13534,7 +13535,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いくさい"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: だいがく",
@@ -13545,7 +13546,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "大学"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 学生",
@@ -13556,7 +13557,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "がくいき"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: せんせい",
@@ -13567,7 +13568,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "先生"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 学校",
@@ -13578,7 +13579,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "がくごう"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 十日 (ngày mùng 10)",
@@ -13589,7 +13590,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "とおか"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: じゅういちにち",
@@ -13600,7 +13601,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "11月"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: にほん",
@@ -13611,7 +13612,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "日木"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ほん",
@@ -13622,7 +13623,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "木"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 日本語",
@@ -13633,7 +13634,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にっぽんご"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ベトナムご",
@@ -13644,7 +13645,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ベトナム語"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 一日 (ngày mùng 1)",
@@ -13655,7 +13656,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひとひ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ひとり",
@@ -13666,7 +13667,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "一人"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 一つ",
@@ -13677,7 +13678,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっつ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ふつか",
@@ -13688,7 +13689,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "二月"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 二つ",
@@ -13699,7 +13700,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ふつ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 二人",
@@ -13710,7 +13711,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ににん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: みっか",
@@ -13721,7 +13722,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "三目"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -13739,7 +13740,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "さんつ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 四日",
@@ -13750,7 +13751,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よんにち"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: よにん",
@@ -13761,7 +13762,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "西人"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 四つ",
@@ -13772,7 +13773,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よっつ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: いつか",
@@ -13783,7 +13784,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "五月"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 五つ",
@@ -13794,7 +13795,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ごつ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 六日",
@@ -13805,7 +13806,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "むいか"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: むっつ",
@@ -13816,7 +13817,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "六つ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 七日",
@@ -13827,7 +13828,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しちにち"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ななつ",
@@ -13838,7 +13839,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "七つ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 八日",
@@ -13849,7 +13850,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ようか"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: やっつ",
@@ -13860,7 +13861,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "八つ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 九日",
@@ -13871,7 +13872,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ここのつ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ここのつ",
@@ -13882,7 +13883,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "丸つ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: とお",
@@ -13893,7 +13894,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "土"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 二百",
@@ -13904,7 +13905,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "にひゃく"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: さんびゃく",
@@ -13915,7 +13916,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "三千"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 六百",
@@ -13926,7 +13927,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ろっひゃく"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 八百",
@@ -13937,7 +13938,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "やっぴゃく"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: せん",
@@ -13948,7 +13949,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "于"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 三千",
@@ -13959,7 +13960,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "みせん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 八千",
@@ -13970,7 +13971,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はっぜん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: いちまん",
@@ -13981,7 +13982,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "一万円"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: えん",
@@ -13992,7 +13993,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "内"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 一月 (tháng Một)",
@@ -14003,7 +14004,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いちつき"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -14021,7 +14022,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よんがつ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: しちがつ",
@@ -14032,7 +14033,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "七月"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 十二月",
@@ -14043,7 +14044,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じゅにがつ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 月よう日",
@@ -14054,7 +14055,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "つきようび"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: つき",
@@ -14065,7 +14066,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "用"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 火よう日",
@@ -14076,7 +14077,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ひようび"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ひ",
@@ -14087,7 +14088,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "水"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: すいようび",
@@ -14098,7 +14099,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "木よう日"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: みず",
@@ -14109,7 +14110,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "氷"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 木よう日",
@@ -14120,7 +14121,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "もくようび"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 木 (cây)",
@@ -14131,7 +14132,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "もく"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: きんようび",
@@ -14142,7 +14143,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "全よう日"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: かね",
@@ -14153,7 +14154,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "全"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 土よう日",
@@ -14164,7 +14165,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どようび"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 土 (đất)",
@@ -14175,7 +14176,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ど"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: にちようび",
@@ -14186,7 +14187,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "日曜目"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 何月",
@@ -14197,7 +14198,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なにつき"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: なんにち",
@@ -14208,7 +14209,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "河日"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 何人",
@@ -14219,7 +14220,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なんじん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: なんようび",
@@ -14230,7 +14231,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "何曜日"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: なに",
@@ -14241,7 +14242,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "河"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: なんねん",
@@ -14252,7 +14253,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "何年"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 四時",
@@ -14263,7 +14264,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "しじ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 九時",
@@ -14274,7 +14275,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きゅうじ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: なんじ",
@@ -14285,7 +14286,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "何詩"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -14303,7 +14304,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "じがん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: さんじかん",
@@ -14314,7 +14315,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "三時間"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 何時間",
@@ -14325,7 +14326,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "なんじがん"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 一分",
@@ -14336,7 +14337,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いっぷん"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn chữ Hán đúng cho từ: ろっぷん",
@@ -14347,7 +14348,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "六兮"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Chọn cách đọc đúng của chữ Hán: 分かります",
@@ -14358,7 +14359,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ふんかります"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -14376,7 +14377,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：TEAは日本語で（ ）ですか。\nB：おちゃです。",
@@ -14387,7 +14388,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どこ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "これはドイツ（ ）ビールです。",
@@ -14398,7 +14399,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "を"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "ケーキ（ ）２つ（ ）こうちゃ（ ）２つください。",
@@ -14409,7 +14410,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "は／と／は"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "ケーキ（ ）３つ（ ）ください。",
@@ -14420,7 +14421,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "の／を"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：ほんやは どこですか。\nB：（ ）です。",
@@ -14431,7 +14432,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あの人"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：ほんやは（ ）ですか。\nB：ここです。",
@@ -14442,7 +14443,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "だれ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "（ ）ズボンをください。",
@@ -14453,7 +14454,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こちら"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：このペンはいくらですか。\nB：（ ）は100円です。",
@@ -14463,7 +14464,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "この"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：これはどこのワインですか。\nB：（ ）です。",
@@ -14474,7 +14475,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "私の"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：これは（ ）のワインですか。\nB：フランスのです。",
@@ -14485,7 +14486,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "どこ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：これはなんのりょうりですか。\nB：（ ）のりょうりです。",
@@ -14496,7 +14497,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "くに"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：これはだれのワインですか。\nB：（ ）のです。",
@@ -14507,7 +14508,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "イタリア"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：あれは何ですか。\nB：（ ）はとけいです。",
@@ -14518,7 +14519,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "あそこ"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：このズボンは（ ）ですか。\nB：200ドルです。",
@@ -14529,7 +14530,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いくら"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：きっさてんは（ ）ですか。\nB：２かいです。",
@@ -14540,7 +14541,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いくら"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "（ ）。ごちゅうもんをどうぞ。",
@@ -14551,7 +14552,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いらっしゃいませ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "（ ）はいくらですか。",
@@ -14561,7 +14562,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ぶたにく"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "そこは（ ）やです。",
@@ -14571,7 +14572,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "日本"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "これは（ ）語です。",
@@ -14582,7 +14583,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "日本語"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "あそこは（ ）です。",
@@ -14593,7 +14594,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "スーパー"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "（ ）はにくのりょうりです。",
@@ -14604,7 +14605,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "こうちゃ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "コーヒーを（ ）ください。",
@@ -14615,7 +14616,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ごつ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：すみません。（ ）。\nB：はい。",
@@ -14625,7 +14626,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いらっしゃいませ"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：（ ）はどこですか。\nB：あそこです。",
@@ -14635,7 +14636,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ロシア"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -14653,7 +14654,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "に／から"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "こうえん（ ）いきます。",
@@ -14662,7 +14663,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "へ"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "まいあさ（ ）ごはんをたべます。",
@@ -14673,7 +14674,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "（không điền）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "デパート（ ）くつをかいます。",
@@ -14684,7 +14685,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "に"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "よこはまで はなび（ ）みます。",
@@ -14695,7 +14696,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "は"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "まいにち、なんじ（ ）学校へいきますか。",
@@ -14705,7 +14706,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "まで"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "まいあさ（ ）しんぶんをよみます。",
@@ -14716,7 +14717,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "（không điền）"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：まいあさ、なにをたべますか。\nB：なに（ ）たべません。",
@@ -14727,7 +14728,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "に"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "日曜日、どこ（ ）いきません。",
@@ -14738,7 +14739,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "を"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "私はごはん（ ）さかななどをたべます。",
@@ -14749,7 +14750,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "で"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "なつやすみ、くにへ（ ）。",
@@ -14759,7 +14760,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ねます"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：なつやすみ、りょこうをしますか。\nB：いいえ、（ ）。",
@@ -14770,7 +14771,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いきましせん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：まいばん、何をべんきょうしますか。\nB：（ ）。",
@@ -14781,7 +14782,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "はい、日本語をべんきょうします"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "土曜日、どこも（ ）。",
@@ -14792,7 +14793,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きません"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "やすみは（ ）ですか。",
@@ -14803,7 +14804,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "いくら"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "まいばん、インタネットを（ ）。",
@@ -14814,7 +14815,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "します"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "日曜日、（ ）をします。",
@@ -14825,7 +14826,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "インフォメーション"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "かいしゃ（ ）はたらきます。",
@@ -14835,7 +14836,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "に"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "おんがくを（ ）。",
@@ -14846,7 +14847,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ねます"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "あさ、６じ（ ）おきます。",
@@ -14856,7 +14857,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "まで"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "おさけを（ ）。",
@@ -14867,7 +14868,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "おきます"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "学校で日本語を（ ）。",
@@ -14878,7 +14879,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きます"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -14889,7 +14890,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "うみ"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -14900,7 +14901,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ごはん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "Tìm 1 từ khác loại với những từ còn lại.",
@@ -14911,7 +14912,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "よる"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     },
@@ -14929,7 +14930,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "みます"
        ],
        "correct": 3,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "（ ）にねます。",
@@ -14940,7 +14941,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "きゅうじはん"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "日本語のじゅぎょうは（ ）からです。（7:20）",
@@ -14951,7 +14952,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "ななじにじゅうふん"
        ],
        "correct": 2,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "A：なつやすみ、うみへいきます。\nB：（ ）。",
@@ -14961,7 +14962,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "そうですね"
        ],
        "correct": 1,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       },
       {
        "q": "CDを（ ）。",
@@ -14972,7 +14973,7 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
         "かえります"
        ],
        "correct": 0,
-       "why": "Đáp án theo đề ôn tập của bộ môn (trang MyNihongo của cô)."
+       "why": "Đáp án theo đề ôn tập của bộ môn."
       }
      ]
     }

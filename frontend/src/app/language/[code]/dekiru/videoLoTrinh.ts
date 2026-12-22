@@ -17,8 +17,8 @@ const NHOM: Array<[RegExp, number, string, string]> = [
   [/^b\d+-(kanji|han-lop)$/, 4, '④ Chữ Hán của lớp', 'Cách đọc, nghĩa và từ thường gặp của chữ Hán lớp học.'],
   [/^b\d+-nghe$/, 5, '⑤ Luyện nghe', 'Nghe có chủ đích, làm đề.'],
   [/^b\d+-noi$/, 6, '⑥ Luyện nói — dạng câu hỏi thi', 'Tập nói theo dạng thi, tự ghi âm đối chiếu.'],
-  [/^(slot-|slide-tong-hop-|s113-)/, 7, '⑦ Ôn lại theo từng buổi của cô', 'Xem khi muốn ôn đúng buổi trên lớp hoặc đối chiếu slide.'],
-  [/^(bt-|on-giua-ky|chia-the-te-)/, 8, '⑧ Chữa bài tập & đề của cô', 'Làm đề trước, rồi xem video để so đáp án và cách làm.'],
+  [/^(slot-|slide-tong-hop-|s113-)/, 7, '⑦ Ôn lại theo từng buổi trên lớp', 'Xem khi muốn ôn đúng buổi trên lớp hoặc đối chiếu slide.'],
+  [/^(bt-|on-giua-ky|chia-the-te-)/, 8, '⑧ Chữa bài tập & đề của môn', 'Làm đề trước, rồi xem video để so đáp án và cách làm.'],
   [/^(cuoi-ky|ck-)/, 9, '⑨ Ôn cuối kỳ (cả Bài 4–7)', 'Tuần trước kỳ thi: cấu trúc đề, ngữ pháp, chữ Hán, thi nói.'],
   [/^lt-/, 10, '⑩ Luyện thêm', 'Bài luyện thêm từ dễ đến khó.'],
 ];

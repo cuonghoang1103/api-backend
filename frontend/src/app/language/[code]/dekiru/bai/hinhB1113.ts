@@ -550,7 +550,7 @@ const B11_SLIDE_2: Lesson = {
               ['卒', 'TỐT', 'そつ', '{卒業|そつぎょう}します'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 11 (theo hanLop.ts — sẽ khớp lại khi có slide của cô). Phần lớn là động từ sinh hoạt: 起 寝 働 始 終 住 通. Hai cặp dễ nhầm: 始 (bắt đầu) ↔ 初 (lần đầu) cùng đọc はじ; 終 (kết thúc) có bộ 糸 (sợi chỉ) — sợi chỉ đến đoạn cuối.',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 11. Phần lớn là động từ sinh hoạt: 起 寝 働 始 終 住 通. Hai cặp dễ nhầm: 始 (bắt đầu) ↔ 初 (lần đầu) cùng đọc はじ; 終 (kết thúc) có bộ 糸 (sợi chỉ) — sợi chỉ đến đoạn cuối.',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',
@@ -1309,7 +1309,7 @@ const B12_SLIDE_2: Lesson = {
               ['治', 'TRỊ', 'なお(る)', '{治|なお}ります'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 12 (theo hanLop.ts — sẽ khớp lại khi có slide của cô). Hai chữ 病 và 痛 cùng có bộ 疒 (bộ nạch — cái giường bệnh): thấy bộ này là biết chữ liên quan tới ốm đau. 薬 có bộ 艹 (cỏ) — thuốc ngày xưa làm từ cây cỏ.',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 12. Hai chữ 病 và 痛 cùng có bộ 疒 (bộ nạch — cái giường bệnh): thấy bộ này là biết chữ liên quan tới ốm đau. 薬 có bộ 艹 (cỏ) — thuốc ngày xưa làm từ cây cỏ.',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',
@@ -2052,7 +2052,7 @@ const B13_SLIDE_2: Lesson = {
               ['部', 'BỘ', 'ぶ', '{全部|ぜんぶ}'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 13 (theo hanLop.ts — sẽ khớp lại khi có slide của cô). Nhóm màu: 赤 青 黄 色. 品 là ba cái miệng 口 — nhiều món hàng xếp chồng. 場所 đọc ばしょ (場 + 所), 住所 = địa chỉ (chỗ ở).',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 13. Nhóm màu: 赤 青 黄 色. 品 là ba cái miệng 口 — nhiều món hàng xếp chồng. 場所 đọc ばしょ (場 + 所), 住所 = địa chỉ (chỗ ở).',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',

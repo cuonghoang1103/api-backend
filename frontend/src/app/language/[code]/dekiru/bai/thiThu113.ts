@@ -895,7 +895,7 @@ const CHIEN_LUOC: Lesson = {
     ]),
     NOTE('Học tiếp', [
       'Danh sách 20 lỗi chi tiết + bài sửa câu: **Ôn thi JPD113 — Phòng khám lỗi** (`on113-loi-mat-diem`).',
-      'Mẫu trả lời đủ 27 câu hỏi mẫu của cô + 3 bộ tranh: `on113-noi-mau`. Đọc to theo khuôn đề từng bài: `b1-doc-to` … `b3-doc-to`.',
+      'Mẫu trả lời đủ 27 câu hỏi mẫu của môn + 3 bộ tranh: `on113-noi-mau`. Đọc to theo khuôn đề từng bài: `b1-doc-to` … `b3-doc-to`.',
     ]),
   ],
 };

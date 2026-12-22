@@ -356,7 +356,7 @@ const SACH_1: Lesson = {
     { t: 'h', text: 'Trang 29 · ことば — Từ vựng của bài' },
     {
       t: 'p',
-      text: 'Trang liệt kê từ mới theo 3 chủ đề nhỏ (tên–nước–nghề, ngày sinh, sở thích). Không có tranh, cô thường chỉ gọi đọc từ hoặc hỏi nghĩa. Toàn bộ từ trang này (và danh sách cô phát) đã có đủ nghĩa, romaji, câu ví dụ ở mục **Từ vựng** của Bài 1 — xem ở đó.',
+      text: 'Trang liệt kê từ mới theo 3 chủ đề nhỏ (tên–nước–nghề, ngày sinh, sở thích). Không có tranh, cô thường chỉ gọi đọc từ hoặc hỏi nghĩa. Toàn bộ từ trang này (và danh sách của môn) đã có đủ nghĩa, romaji, câu ví dụ ở mục **Từ vựng** của Bài 1 — xem ở đó.',
     },
     { t: 'note', title: 'Mẹo', items: ['Cô hỏi "～は日本語で何ですか" (… tiếng Nhật là gì) thì trả lời **「từ」です** — mẫu này học kỹ ở Bài 2 (ポイント 15).', 'Xem **Từ vựng · Bài 1** và **Chữ Hán · Bài 1**.'] },
 
@@ -1053,7 +1053,7 @@ const SACH_3: Lesson = {
       ],
       [
         '**あっ、私も行きます** = "Ồ, tôi cũng đi" — も đứng sau người (私も), động từ giữ nguyên.',
-        'Nghe hội thoại dài: chú ý người hỏi và người trả lời — câu hỏi của cô có thể về NGƯỜI THỨ HAI (ダニエルさんも…).',
+        'Nghe hội thoại dài: chú ý người hỏi và người trả lời — câu hỏi của giáo viên có thể về NGƯỜI THỨ HAI (ダニエルさんも…).',
         'Xem **Luyện nghe · Bài 2** và **Luyện nói · Câu hỏi không tranh**.',
       ],
     ),

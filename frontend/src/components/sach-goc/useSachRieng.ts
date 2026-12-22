@@ -234,12 +234,12 @@ export const laFileBoSung = (track: number) => track >= 1000;
 /** `chung` = hiện ở cả hai môn (danh sách từ mới Dekiru dùng chung). */
 export const NHOM_TAI_LIEU: Array<{ id: string; khoa: KhoaTaiLieu | 'chung'; ten: string; mota: string }> = [
   { id: 'jpd113-chu-cai', khoa: 'JPD113', ten: 'Bảng chữ cái (Slot 1–8)', mota: 'Slide Hiragana, Katakana, âm đặc biệt, chào hỏi + đề ôn chữ cái.' },
-  { id: 'jpd113-bai-1', khoa: 'JPD113', ten: 'Bài 1 はじめまして (Slot 10–14)', mota: 'Slide của cô + sách BT từ vựng, ngữ pháp Bài 1.' },
-  { id: 'jpd113-bai-2', khoa: 'JPD113', ten: 'Bài 2 買い物・食事 (Slot 17–22)', mota: 'Slide của cô, chữ Hán Bài 2, quiz nghe + sách BT Bài 2.' },
-  { id: 'jpd113-bai-3', khoa: 'JPD113', ten: 'Bài 3 スケジュール (Slot 24–29)', mota: 'Slide của cô, ôn tập Bài 3 + sách BT Bài 3.' },
+  { id: 'jpd113-bai-1', khoa: 'JPD113', ten: 'Bài 1 はじめまして (Slot 10–14)', mota: 'Slide trên lớp + sách BT từ vựng, ngữ pháp Bài 1.' },
+  { id: 'jpd113-bai-2', khoa: 'JPD113', ten: 'Bài 2 買い物・食事 (Slot 17–22)', mota: 'Slide trên lớp, chữ Hán Bài 2, quiz nghe + sách BT Bài 2.' },
+  { id: 'jpd113-bai-3', khoa: 'JPD113', ten: 'Bài 3 スケジュール (Slot 24–29)', mota: 'Slide trên lớp, ôn tập Bài 3 + sách BT Bài 3.' },
   { id: 'jpd113-on-thi', khoa: 'JPD113', ten: 'Ôn thi giữa kỳ & cuối kỳ', mota: 'Slot 30 ôn tổng hợp, đề ôn Bài 1–3, chữ Hán, quiz giữa kỳ / cuối kỳ.' },
   { id: 'jpd113-thi-noi', khoa: 'JPD113', ten: 'Thi nói', mota: 'Hướng dẫn thi nói, câu chào hỏi, giới thiệu bản thân, bài đọc thi nói.' },
-  { id: 'slide-lop', khoa: 'JPD123', ten: 'Slide của cô (Slot 1–20, 30)', mota: 'Đúng slide cô dạy trên lớp, theo thứ tự buổi.' },
+  { id: 'slide-lop', khoa: 'JPD123', ten: 'Slide trên lớp (Slot 1–20, 30)', mota: 'Đúng slide cô dạy trên lớp, theo thứ tự buổi.' },
   { id: 'tong-hop', khoa: 'JPD123', ten: 'Slide tổng hợp từ vựng & ngữ pháp', mota: 'Bộ slide ôn nhanh từng bài (4–7).' },
   { id: 'bai-tap', khoa: 'JPD123', ten: 'Bài tập của cô', mota: 'BT từ vựng, ngữ pháp, chia thể て (đề gốc để tự làm).' },
   { id: 'on-thi', khoa: 'JPD123', ten: 'Đề ôn giữa kỳ & cuối kỳ', mota: 'Đề ôn của cô: giữa kỳ, Kanji, ngữ pháp, chữ Hán cuối kỳ.' },

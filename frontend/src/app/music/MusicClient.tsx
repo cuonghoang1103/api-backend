@@ -256,6 +256,9 @@ export default function CyberMusicPage() {
                 <Link href="/music/remix" className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors nhac-hover-c1" style={{ color: 'var(--nhac-chu-2)' }}>
                   Remix
                 </Link>
+                <Link href="/music/khong-gian" className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors nhac-hover-c1" style={{ color: 'var(--nhac-chu-2)' }}>
+                  Không gian
+                </Link>
               </nav>
 
               {/* Nút (bên phải trên điện thoại, cuối hàng trên máy tính) */}

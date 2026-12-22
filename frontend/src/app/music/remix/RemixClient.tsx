@@ -46,6 +46,9 @@ function ModeToggle({ active }: { active: 'normal' | 'remix' }) {
       >
         Remix
       </Link>
+      <Link href="/music/khong-gian" className={base} style={{ color: 'rgba(255,255,255,0.72)' }}>
+        Không gian
+      </Link>
     </div>
   );
 }

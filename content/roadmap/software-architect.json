@@ -3319,5 +3319,806 @@
     "ma": "SWD392"
    }
   ]
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)**: Lab chương: báo cáo 335 ms chặn event loop (người xem phòng chờ 3,1 s); limitInflight không giúp; một lượt quét 516/s giống từng byte, cache 60 s 4.532/s; giới hạn ×2 khi hai bản; OpenAPI + SLO; thang chấm 10 điểm, gói d.\n- **Buổi thực hành đầu tiên — vẽ use case diagram và class diagram đầu tiên cho LabFlow**: Bài tự thêm ngoài giáo trình, cầm tay chỉ việc: từ một đoạn yêu cầu ngắn của LabFlow (đặt lab, mượn thiết bị, duyệt) tìm tác nhân, tìm use case, vẽ use case diagram bằng PlantUML, viết đặc tả một use case theo mẫu của tr.\n- **Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB**: Phỏng vấn thử 45 phút có kịch bản người hỏi: viết design doc 6 mục và OpenAPI 3.1 cho hệ thống sự kiện CLB (hàng chờ, check-in khi mất mạng), tự chấm bằng lab/grade-lab11.mjs (khởi đầu 0/10, lời giải 10/10) và thang 6 ti.\n- **Code Lab: API & System Design — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-7-lab",
+    "ten": "8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-buoi-dau-tien",
+    "ten": "⭐ Buổi thực hành đầu tiên — vẽ use case diagram và class diagram đầu tiên cho LabFlow",
+    "nguon": "Software Architecture and Design · Mục 0",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-7-lab",
+    "ten": "Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/api-design-practice",
+    "ten": "Code Lab: API & System Design — Luyện tập",
+    "nguon": "243 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.8 — Kiểm tra Chương 8: tư duy hệ thống (API & System Design)\n- Kiểm tra Chương 11 (API & System Design)\n\n### Tự trả lời\n\n1. Khác nhau giữa \"thiết kế\" và \"lập trình\" là gì?\n2. Vì sao POST cần idempotency key còn PUT thì không?\n3. Một hệ thống đọc nhiều và một hệ thống ghi nhiều cần mở rộng khác nhau thế nào?\n4. Vì sao \"đồng hồ của máy\" không dùng để sắp xếp sự kiện giữa các máy được?\n5. Vì sao consumer của Kafka thường phải idempotent?\n6. Bounded context khác \"module\" ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-8-quiz",
+    "ten": "8.8 — Kiểm tra Chương 8: tư duy hệ thống",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-8-quiz",
+    "ten": "Kiểm tra Chương 11",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Hiểu vai trò cơ bản › Thực hành chặng: Hiểu vai trò cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.6 — Lab 1 + Mốc dự án 1: Kiểm toán và sửa Hồ sơ Kiến trúc Chương 1**: Lab tổng hợp Chương 1: sửa 6 lỗi hồ sơ kiến trúc LabFlow (quyết định cứng, Top 3 đặc tính, kịch bản 6 phần SEI, đánh đổi + đường nối, phân vai) kèm chạy thật Node.js/Java 21 và hoàn thành Mốc dự án 1.\n- **5.6 — Lab: Refactor module mượn/trả từ God Servlet thành code phân tầng**: Ticket LIB-105: 18 commit Java + 11 commit Node, commit nào cũng xanh (vòng lặp kiểm từng commit), PMD 12 ⇒ 8, ESLint 36 ⇒ 16, golden master giống hệt, TV-95 làm bên trên; lời giải dạng patch, thang chấm 10 điểm, 5 câu p.\n- **3.3 — Thực hành + Thuật ngữ + Tóm tắt · Kiến trúc một hệ thống từ đầu tới cuối + LabFlow AI**: 8 bài tập kiến trúc trên case \"FU Smart Parking\" (đã mô hình hoá ở bài 2.3) bám Assignment03 Design-Model §III và câu 4 của PE: chọn kiểu kiến trúc theo quality attribute (trả lời đúng khuôn PE: tên, lý do, một ưu, một n.\n- **Code Lab: Data Structures & Algorithms**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-6-lab",
+    "ten": "1.6 — 🧪 Lab 1 + 🛠 Mốc dự án 1: Kiểm toán và sửa Hồ sơ Kiến trúc Chương 1",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-6-lab",
+    "ten": "5.6 — Lab: Refactor module mượn/trả từ God Servlet thành code phân tầng",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-on-ch3",
+    "ten": "3.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Kiến trúc một hệ thống từ đầu tới cuối + LabFlow AI",
+    "nguon": "Software Architecture and Design · Chương 3",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/code-lab/data-structures-algorithms",
+    "ten": "Code Lab: Data Structures & Algorithms",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hiểu vai trò cơ bản."
+  }
+ },
+ "Hiểu vai trò cơ bản › Kiểm tra chặng: Hiểu vai trò cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.7 — Kiểm tra Chương 1 (Software Architecture)\n- 5.7 — Kiểm tra Chương 5 (Legacy Code: Reading, Testing and Refactoring)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-7-quiz",
+    "ten": "1.7 — Kiểm tra Chương 1",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-7-quiz",
+    "ten": "5.7 — Kiểm tra Chương 5",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hiểu vai trò cơ bản › Thực hành chặng: Hiểu vai trò cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hiểu vai trò cơ bản, phần nào cần học lại."
+  }
+ },
+ "Trách nhiệm › Thực hành chặng: Trách nhiệm": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 18 — Cấu trúc sạch, quyết định được ghi lại, README cho người lạ**: Mốc dự án 18/18 (sau Chương 18 — Kiến trúc): Cấu trúc sạch, quyết định được ghi lại, README cho người lạ — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **1.3 — Thực hành + Thuật ngữ + Tóm tắt · Đọc và vẽ UML, chọn vòng đời, đánh giá một thiết kế**: 7 bài tập kiểu PT/FE/PE cho Chương 1 trên case \"FU Bike\" (xe đạp dùng chung trong trường): nhận diện 6 loại sơ đồ UML, đọc class diagram có đủ 6 quan hệ + bội số (và tìm bội số sai), vẽ class diagram từ đoạn mô tả, chọn.\n- **CS.1 — Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn**: 7 bài tập ôn deck ⭐ Chuyên sâu 1 (tự thêm, ngoài giáo trình trường): xếp dòng thời gian thiết kế phần mềm và ghép người với đóng góp, chẩn đoán cohesion/coupling trong một lớp LabUtils rồi tái cấu trúc (Java chạy thật),.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-18",
+    "ten": "🛠 Mốc dự án 18 — Cấu trúc sạch, quyết định được ghi lại, README cho người lạ",
+    "nguon": "Node.js · Chương 18",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-on-ch1",
+    "ten": "1.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Đọc và vẽ UML, chọn vòng đời, đánh giá một thiết kế",
+    "nguon": "Software Architecture and Design · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
+    "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Trách nhiệm."
+  }
+ },
+ "Trách nhiệm › Kiểm tra chặng: Trách nhiệm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 18.7 — Kiểm tra chương 18 (Node.js)\n- Quiz 3 — Kiến trúc & chất lượng (Software Architecture and Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-7-quiz",
+    "ten": "18.7 — Kiểm tra chương 18",
+    "nguon": "Node.js · Chương 18",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-3",
+    "ten": "Quiz 3 — Kiến trúc & chất lượng",
+    "nguon": "Software Architecture and Design · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Trách nhiệm › Thực hành chặng: Trách nhiệm"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Trách nhiệm, phần nào cần học lại."
+  }
+ },
+ "Ngôn ngữ lập trình › Thực hành chặng: Ngôn ngữ lập trình": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Tìm thứ sẽ chặn event loop của bạn — và dời nó đi**: Mốc dự án 2/18 (sau Chương 2 — Bên trong runtime): Tìm thứ sẽ chặn event loop của bạn — và dời nó đi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 9 — Kiểu cho dữ liệu của bạn**: Mốc dự án 9/15 — áp kiến thức Chương 9 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Spring Boot**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Tìm thứ sẽ chặn event loop của bạn — và dời nó đi",
+    "nguon": "Node.js · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Kiểu cho dữ liệu của bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/spring-boot",
+    "ten": "Code Lab: Spring Boot",
+    "nguon": "169 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ngôn ngữ lập trình."
+  }
+ },
+ "Ngôn ngữ lập trình › Kiểm tra chặng: Ngôn ngữ lập trình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra chương 2 (Node.js)\n- 4.9 — Kiểm tra Chương 4 (Operating Systems for Developers)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-6-quiz",
+    "ten": "2.6 — Kiểm tra chương 2",
+    "nguon": "Node.js · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-9-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Operating Systems for Developers · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ngôn ngữ lập trình › Thực hành chặng: Ngôn ngữ lập trình"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ngôn ngữ lập trình, phần nào cần học lại."
+  }
+ },
+ "Kỹ năng kỹ thuật › Thực hành chặng: Kỹ năng kỹ thuật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **CS.2 — Bài tập · Sơ đồ → Java → JPA → SQL, đồng bộ hai chiều, vòng đời, kế thừa, Flyway, vẽ ngược**: 6 bài tập ôn deck ⭐ Chuyên sâu 2 trên ví dụ LabFlow, lời giải có sơ đồ PlantUML dựng thật, Java chạy thật và SQL PostgreSQL chạy thật: đưa một sơ đồ (phiếu bảo trì + bình luận) qua đủ Java, JPA, bảng; tìm và sửa lỗi đồng.\n- **CS.3 — Bài tập: code ⇄ sequence, đồng bộ hay không, máy danh sách chờ, bảng thành sơ đồ, săn lỗi, listener**: 7 bài tập ôn deck ⭐ Chuyên sâu 3 (sequence và máy trạng thái → code → test), lời giải có sơ đồ PlantUML dựng thật và Java chạy thật: vẽ sequence từ code WaitlistService.join, viết code từ sequence Cancel Reservation rồi.\n- **CS.4 — Bài tập: robustness sang Spring, lỗi luật nối, độ bất ổn, tách lớp theo LCOM, phạm vi prototype, luật module**: 6 bài tập ôn deck ⭐ Chuyên sâu 4 (từ COMET tới Spring Boot), lời giải có sơ đồ PlantUML dựng thật và Java chạy thật: robustness diagram cho \"Trả thiết bị\" và ánh xạ sang lớp Spring, tìm và sửa ba lỗi luật nối robustness,.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: API & System Design — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs2-on",
+    "ten": "⭐ CS.2 — 🧪 Bài tập · Sơ đồ → Java → JPA → SQL, đồng bộ hai chiều, vòng đời, kế thừa, Flyway, vẽ ngược",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs3-on",
+    "ten": "⭐ CS.3 — 🧪 Bài tập: code ⇄ sequence, đồng bộ hay không, máy danh sách chờ, bảng thành sơ đồ, săn lỗi, listener",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs4-on",
+    "ten": "⭐ CS.4 — 🧪 Bài tập: robustness sang Spring, lỗi luật nối, độ bất ổn, tách lớp theo LCOM, phạm vi prototype, luật module",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/api-design-practice",
+    "ten": "Code Lab: API & System Design — Luyện tập",
+    "nguon": "243 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kỹ năng kỹ thuật."
+  }
+ },
+ "Kỹ năng kỹ thuật › Kiểm tra chặng: Kỹ năng kỹ thuật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz CS.1 — Lịch sử thiết kế phần mềm & bản đồ đi tiếp (Software Architecture and Design)\n- Quiz CS.2 — Class diagram ↔ Java ↔ JPA ↔ CSDL (Software Architecture and Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs1",
+    "ten": "⭐ Quiz CS.1 — Lịch sử thiết kế phần mềm & bản đồ đi tiếp",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs2",
+    "ten": "⭐ Quiz CS.2 — Class diagram ↔ Java ↔ JPA ↔ CSDL",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kỹ năng kỹ thuật › Thực hành chặng: Kỹ năng kỹ thuật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kỹ năng kỹ thuật, phần nào cần học lại."
+  }
+ },
+ "Design Patterns & Nguyên tắc › Thực hành chặng: Design Patterns & Nguyên tắc": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.3 — Thực hành + Thuật ngữ + Tóm tắt · Gọi tên, chọn, lý giải pattern, tái cấu trúc SOLID, LabFlow**: 8 bài tập bám câu \"nhận diện + áp dụng design pattern\" của đề PE và mục Detailed Design của Assignment03: đọc code gọi tên pattern và vẽ class diagram (Decorator, Adapter, Template Method), phân biệt các cặp dễ nhầm Stra.\n- **8.6 — Lab 8 + Mốc dự án 8: Kiến trúc Hướng sự kiện, AsyncAPI 3.0 & Replay**: Lab tổng hợp Chương 8: vượt 6 cổng kiến trúc hướng sự kiện (4 nghĩa Fowler + an toàn ECST offline, phối hợp lai Choreography/Thin Orchestrator, hợp đồng AsyncAPI 3.0, RYW xác thực HMAC & Explicit Pending UI, DLQ cách ly.\n- **CS.5 — Bài tập · Đặt sơ đồ vào Report 3/4, soát đặc tả UC, thiết kế chi tiết, thiết kế 15 phút, luyện phỏng vấn Spring**: 7 bài tập ôn deck ⭐ Chuyên sâu 5 (tự thêm, ngoài giáo trình trường): đặt mười sơ đồ và bảng vào đúng mục Report 3/4 theo mục lục thật của file mẫu, soát và sửa một đặc tả use case kèm UC diagram của LabFlow, viết mục Det.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-on-ch4",
+    "ten": "4.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Gọi tên, chọn, lý giải pattern, tái cấu trúc SOLID, LabFlow",
+    "nguon": "Software Architecture and Design · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-6-lab",
+    "ten": "8.6 — 🧪 Lab 8 + 🛠 Mốc dự án 8: Kiến trúc Hướng sự kiện, AsyncAPI 3.0 & Replay",
+    "nguon": "Software Architecture · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs5-on",
+    "ten": "⭐ CS.5 — 🧪 Bài tập · Đặt sơ đồ vào Report 3/4, soát đặc tả UC, thiết kế chi tiết, thiết kế 15 phút, luyện phỏng vấn Spring",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Design Patterns & Nguyên tắc."
+  }
+ },
+ "Design Patterns & Nguyên tắc › Kiểm tra chặng: Design Patterns & Nguyên tắc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Design patterns (Software Architecture and Design)\n- Quiz 1 — Nền tảng thiết kế & UML (Software Architecture and Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-4",
+    "ten": "Quiz 4 — Design patterns",
+    "nguon": "Software Architecture and Design · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-1",
+    "ten": "Quiz 1 — Nền tảng thiết kế & UML",
+    "nguon": "Software Architecture and Design · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Design Patterns & Nguyên tắc › Thực hành chặng: Design Patterns & Nguyên tắc"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Design Patterns & Nguyên tắc, phần nào cần học lại."
+  }
+ },
+ "Phong cách Kiến trúc › Thực hành chặng: Phong cách Kiến trúc": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.6 — Lab 4 + Mốc dự án 4: Chữa lỗi kiến trúc phân tán & Thiết kế Quantum**: Lab tổng hợp Chương 4: vượt 6 cổng kiến trúc phân tán & lai của LabFlow AI (Service-Based, Microservices, EDA Mediator/DLQ, Space-Based/Serverless, Style Scoring/Quantum + ADR-0029) chạy thật trên Node.js và Java 21, đồn.\n- **Lab 10 — Báo cáo dùng phòng thành việc nền có webhook**: Báo cáo dùng phòng cả trường 92 ngày (23,3 s đồng bộ) thành việc nền: 202 + Location, Idempotency-Key, phân quyền, tiến độ theo ngày, huỷ, kết quả có hạn, webhook report.ready có chữ ký chỉ tới người tạo; thang chấm 10 đ.\n- **0.3 — Lab 0: Kiểm toán thiết kế UniPrint & Mốc dự án 0**: Tổng hợp toàn bộ Chương 0 qua bài lab thực chiến kiểm toán hệ thống UniPrint (ước lượng tải/chi phí, gỡ xung đột SLO/RPO, chốt hộp cát, SQLite chống đặt trùng & chỉ mục p99) và hoàn thành Mốc dự án 0 cho đề tài xuyên kho.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-6-lab",
+    "ten": "4.6 — 🧪 Lab 4 + 🛠 Mốc dự án 4: Chữa lỗi kiến trúc phân tán & Thiết kế Quantum",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-7-lab",
+    "ten": "Lab 10 — Báo cáo dùng phòng thành việc nền có webhook",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Kiểm toán thiết kế UniPrint & 🛠 Mốc dự án 0",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Phong cách Kiến trúc."
+  }
+ },
+ "Phong cách Kiến trúc › Kiểm tra chặng: Phong cách Kiến trúc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.7 — Kiểm tra Chương 4 (Software Architecture)\n- Kiểm tra Chương 10 (API & System Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-7-quiz",
+    "ten": "4.7 — Kiểm tra Chương 4",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-8-quiz",
+    "ten": "Kiểm tra Chương 10",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Phong cách Kiến trúc › Thực hành chặng: Phong cách Kiến trúc"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Phong cách Kiến trúc, phần nào cần học lại."
+  }
+ },
+ "Bảo mật › Thực hành chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **6.5 — Lab 6: soát bảo mật — tìm ra, chứng minh, vá lại (có thang chấm)**: Lab chương: bản dựng có công tắc mở lỗ hổng, tìm bằng bộ kiểm, khai thác bằng curl, vá và viết test bảo mật xanh/đỏ; thang chấm 10 điểm, lời giải và transcript thật.\n- **Lab 8 — Kiểm ID token của LabFlow API**: Lab Chương 8, thang 10 điểm (đạt 7) chấm bằng máy: viết phần xác minh ID token của client — bảy phép kiểm (bài 8.4) dạng một hàm thuần verifyIdToken(payload, ctx). Chữ ký kiểm ở nơi khác, kết quả truyền vào signatureVali.\n- **Mốc dự án 9 — Tự tấn công API của mình, rồi bịt lỗ**: Mốc dự án 9/18 (sau Chương 9 — Bảo mật ứng dụng): Tự tấn công API của mình, rồi bịt lỗ — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-6-5-lab",
+    "ten": "6.5 — Lab 6: soát bảo mật — tìm ra, chứng minh, vá lại (có thang chấm)",
+    "nguon": "API & System Design · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-8-7-lab-id-token",
+    "ten": "Lab 8 — Kiểm ID token của LabFlow API",
+    "nguon": "Authentication · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Tự tấn công API của mình, rồi bịt lỗ",
+    "nguon": "Node.js · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật."
+  }
+ },
+ "Bảo mật › Kiểm tra chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Kiểm tra Chương 6: bảo mật cho API (API & System Design)\n- 8.6 — Quiz: OAuth 2.1 và OpenID Connect (Authentication)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6: bảo mật cho API",
+    "nguon": "API & System Design · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-8-6-quiz",
+    "ten": "8.6 — Quiz: OAuth 2.1 và OpenID Connect",
+    "nguon": "Authentication · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật › Thực hành chặng: Bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật, phần nào cần học lại."
+  }
+ },
+ "Làm việc với Dữ liệu › Thực hành chặng: Làm việc với Dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 1 — Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy**: Mốc dự án 1/17 (sau Chương 1 — Vì sao PostgreSQL tồn tại): Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này**: Mốc dự án 17/17 (sau Chương 17 — SQL Server · MySQL · PostgreSQL · MongoDB): Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết**: Tự tay xử lý 6 bài toán nhắn tin và hàng đợi Chương 8 trên Redis thật và ioredis cho LabFlow: chứng minh 3 giới hạn của Pub/Sub và dùng đúng với duplicate() cùng SPUBLISH, chặn rò RAM Stream bằng MAXLEN ~/MINID thay cho.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy",
+    "nguon": "PostgreSQL · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-8",
+    "ten": "🧪 Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết",
+    "nguon": "Redis · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Làm việc với Dữ liệu."
+  }
+ },
+ "Làm việc với Dữ liệu › Kiểm tra chặng: Làm việc với Dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (PostgreSQL)\n- 17.5 — Kiểm tra Chương 17 (PostgreSQL)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-1-5-quiz",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "PostgreSQL · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-5-quiz",
+    "ten": "17.5 — Kiểm tra Chương 17",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Làm việc với Dữ liệu › Thực hành chặng: Làm việc với Dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Làm việc với Dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Web, Mobile & API › Thực hành chặng: Web, Mobile & API": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.6 — Lab 7: hàng chờ thiết kế trước, từ hợp đồng tới code chạy thật (có thang chấm)**: Lab chương: viết hợp đồng hàng chờ, lint 0, cổng không phá vỡ, client có kiểu chạy với mock rồi với server không sửa gì, check-drift 27/27; thang chấm 10 điểm, lời giải, transcript thật, gói dự án tải về.\n- **1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)**: Lab chương: thiết kế tài nguyên báo hỏng thiết bị trên giấy, dựng bằng Express 5, chứng minh 8 bước bằng curl; thang chấm 10 điểm, lời giải mẫu và transcript chạy thật.\n- **5.5 — Lab 5: báo hỏng sống sót dưới tầng hầm (idempotency, giới hạn, ETag — có thang chấm)**: Lab chương: báo hỏng đúng một lần qua mất response, 3 báo hỏng/phút/người với header, xử lý đồng thời bằng If-Match/412, 304; thang chấm 10 điểm, lời giải và transcript thật.\n- **Code Lab: GraphQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: REST APIs**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-7-6-lab",
+    "ten": "7.6 — Lab 7: hàng chờ thiết kế trước, từ hợp đồng tới code chạy thật (có thang chấm)",
+    "nguon": "API & System Design · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-5-lab",
+    "ten": "1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-5-lab",
+    "ten": "5.5 — Lab 5: báo hỏng sống sót dưới tầng hầm (idempotency, giới hạn, ETag — có thang chấm)",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/graphql",
+    "ten": "Code Lab: GraphQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/rest-apis",
+    "ten": "Code Lab: REST APIs",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web, Mobile & API."
+  }
+ },
+ "Web, Mobile & API › Kiểm tra chặng: Web, Mobile & API": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.7 — Kiểm tra Chương 7: tài liệu và hợp đồng (API & System Design)\n- 1.6 — Kiểm tra Chương 1: tài nguyên, phương thức, mã trạng thái, đặt tên (API & System Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-7-7-quiz",
+    "ten": "7.7 — Kiểm tra Chương 7: tài liệu và hợp đồng",
+    "nguon": "API & System Design · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1: tài nguyên, phương thức, mã trạng thái, đặt tên",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web, Mobile & API › Thực hành chặng: Web, Mobile & API"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web, Mobile & API, phần nào cần học lại."
+  }
+ },
+ "Mạng & Vận hành › Thực hành chặng: Mạng & Vận hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 9 — Cảnh báo & SLO LabFlow: ngưỡng suy ra, tốc độ đốt & trực ca 1 người**: Thực hành tổng hợp Chương 9 trên LabFlow bằng thuần Node.js: phân loại cảnh báo 3 bậc và vá cấu hình 14 luật ồn ào cùng bẫy tắt tiếng vô thời hạn, suy ra ngưỡng theo 3 cách (baseline 14 ngày kèm bắt bẫy cửa sổ nhiễm bẩn,.\n- **Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa**: Lab chương 1 (phần 1 dự án xuyên khoá): chứng minh hay bác bỏ hai khẳng định của đồng đội bằng bản bắt gói — bản đồ 5 máy, 4 tầng của request, MAC/TTL đổi qua router, ARP, kết nối nginx → API, và sửa lỗi 502 do gắn 127.0.\n- **Code Lab: Networking for Developers — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
+    "ten": "Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-9",
+    "ten": "🧪 Lab 9 — Cảnh báo & SLO LabFlow: ngưỡng suy ra, tốc độ đốt & trực ca 1 người",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-6-lab-giai-phau-request",
+    "ten": "Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/networking-practice",
+    "ten": "Code Lab: Networking for Developers — Luyện tập",
+    "nguon": "161 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mạng & Vận hành."
+  }
+ },
+ "Mạng & Vận hành › Kiểm tra chặng: Mạng & Vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5: độ tin cậy (API & System Design)\n- Quiz — Chương 10: Cân bằng tải và proxy (Networking for Developers)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5: độ tin cậy",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-6-quiz",
+    "ten": "Quiz — Chương 10: Cân bằng tải và proxy",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mạng & Vận hành › Thực hành chặng: Mạng & Vận hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mạng & Vận hành, phần nào cần học lại."
+  }
+ },
+ "Quản lý & Công cụ › Thực hành chặng: Quản lý & Công cụ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **9.2 — Các cách tiếp cận Agile: thực hành chung, XP, Scrum và Kanban**: Topic 8 slide 23–47: bốn thực hành Agile chung, Agile là gì và KHÔNG là gì, XP (5 giá trị, luật XP, sơ đồ dự án/iteration), Scrum (2 backlog, 5 timebox, DoD, 3 vai trò), Kanban (bảng, WIP limit, lead time), Kanban vs Scr.\n- **1.5 — Lab: Sprint 0 cho LabFlow**: Lab chương 1: lịch sprint .ics cả kỳ, bảng CT Work có luật và WIP, thoả thuận làm việc + DoD, đọc ba burndown chạy thật (khoẻ / gậy khúc côn cầu / phạm vi phình) và thí nghiệm hai người review trên mô phỏng Kanban; gợi ý.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-agile-xp-scrum-kanban",
+    "ten": "9.2 — Các cách tiếp cận Agile: thực hành chung, XP, Scrum và Kanban",
+    "nguon": "Software Testing · Chương 9",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-1-5-lab",
+    "ten": "1.5 — Lab: Sprint 0 cho LabFlow",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Quản lý & Công cụ."
+  }
+ },
+ "Quản lý & Công cụ › Kiểm tra chặng: Quản lý & Công cụ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz CS.3 — Sequence & máy trạng thái → code → test (Software Architecture and Design)\n- Quiz CS.4 — Từ COMET tới Spring Boot: phân tầng, DI, coupling và cohesion (Software Architecture and Design)\n\n### Tự trả lời\n\n1. Quyết định kiến trúc nên được ghi ở đâu để người mới vào nhóm đọc được?\n2. Khác nhau giữa yêu cầu nghiệp vụ và yêu cầu giải pháp là gì?\n3. Làm sao thuyết phục một đội không báo cáo cho bạn áp dụng một chuẩn mới?\n4. Kể tên năm nhóm quy trình của PMBOK.\n5. Bốn chiều của ITIL 4 là gì?\n6. Vì sao giảm WIP có thể làm công việc xong nhanh hơn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs3",
+    "ten": "⭐ Quiz CS.3 — Sequence & máy trạng thái → code → test",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-cs4",
+    "ten": "⭐ Quiz CS.4 — Từ COMET tới Spring Boot: phân tầng, DI, coupling và cohesion",
+    "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Quản lý & Công cụ › Thực hành chặng: Quản lý & Công cụ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Quản lý & Công cụ, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: hồ sơ kiến trúc cho một hệ thống có thật": {
+  "body": "**Vì sao cần:** Kiến trúc sư được đánh giá qua quyết định viết ra và lý do phía sau.\n\n### Yêu cầu\n\n- Đặc tính chất lượng xếp hạng, có kịch bản đo\n- Sơ đồ C4\n- Năm ADR\n- Rủi ro và lộ trình thay đổi\n\n### Làm từng bước\n\n1. Phỏng vấn hoặc đóng vai các bên\n2. Vẽ hiện trạng\n3. So hai phương án\n4. Viết ADR\n5. Trình bày và nhận phản biện\n\n**Đạt khi:** một kỹ sư khác phản biện 30 phút mà bạn trả lời bằng kịch bản và số đo.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-6-lab",
+    "ten": "1.6 — 🧪 Lab 1 + 🛠 Mốc dự án 1: Kiểm toán và sửa Hồ sơ Kiến trúc Chương 1",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-2-adr",
+    "ten": "5.2 — Ghi quyết định kiến trúc (ADR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-5-lab",
+    "ten": "5.8 — Lab: Dựng & Review chéo trọn Bộ Hồ sơ Thiết kế trên CT Work",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Có hồ sơ kiến trúc trình bày và bảo vệ được."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Đặc tính nào bạn hy sinh?\n2. Quyết định nào khó đảo ngược nhất?\n3. Bao giờ bạn xem lại quyết định này?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: hồ sơ kiến trúc cho một hệ thống có thật"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

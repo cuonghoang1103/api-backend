@@ -1366,5 +1366,695 @@
     "kieu": "bai-doc"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.5 — Thực hành + Thuật ngữ + Tóm tắt · Thuật toán & phân tích độ phức tạp**: 7 bài tập Java đếm phép toán thay vì bấm giờ (arrayMax, đoán Big-O bằng cách đếm vòng lặp, tìm tuần tự vs nhị phân với n = 8, 1024, 10^6, tổng tiền tố O(n²) → O(n), tìm phần tử trùng ba cách, mảng động N + k vs nhân đôi.\n- **1.5 — Bộ luyện 1: tám đề có lời giải từng bước**: Tám đề LeetCode từ dễ tới khó phủ cả Chương 1 — hash map, tổng tiền tố, sắp xếp, thao tác bit — mỗi đề có hai gợi ý gập, lời giải từng bước, mã TS + Java chạy thật và các bẫy đã thử.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-on-ch0",
+    "ten": "0.5 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Thuật toán & phân tích độ phức tạp",
+    "nguon": "Data Structures and Algorithms · Mục 0",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-4-luyen",
+    "ten": "1.5 — Bộ luyện 1: tám đề có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.3 — Kiểm tra Mục 0 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Vòng lặp `for i in range(n): for j in range(i, n)` có độ phức tạp bao nhiêu và vì sao?\n2. Cần luôn lấy ra số nhỏ nhất của một tập đang thay đổi: chọn cấu trúc nào, mỗi lần tốn bao nhiêu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Arrays & Hashing › Thực hành chặng: Arrays & Hashing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 1 — Bộ xử lý đặt phòng & kiểm toán LabFlow (Mảng, Băm & Bit)**: Lab thực hành tổng hợp Chương 1: tự tay cài đặt 4 mô-đun cốt lõi cho LabFlow bằng Node.js, chẩn đoán sửa 4 lỗi sự cố thật và chạy kiểm thử đối chiếu kèm đo hiệu năng vét cạn so với tối ưu.\n- **CS.2 — Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 2 (kỹ thuật mảng), tăng dần độ khó, lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn hoặc cách độc lập thứ hai: bình phương một.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-1",
+    "ten": "🧪 Lab 1 — Bộ xử lý đặt phòng & kiểm toán LabFlow (Mảng, Băm & Bit)",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs2-on",
+    "ten": "⭐ CS.2 — 🧪 Bài tập: 7 bài kỹ thuật mảng kiểu phỏng vấn (từ bình phương mảng đã sắp tới Kadane vòng tròn)",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Arrays & Hashing."
+  }
+ },
+ "Arrays & Hashing › Kiểm tra chặng: Arrays & Hashing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Coding Interview Prep)\n- Quiz CS.2 — Kỹ thuật mảng (Data Structures and Algorithms)\n\n### Tự trả lời\n\n1. Vì sao Two Sum bản hash map không cần sắp xếp mảng?\n2. Vì sao hai đầu của mảng đã sắp cho phép loại nhiều cặp mỗi bước?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs2",
+    "ten": "⭐ Quiz CS.2 — Kỹ thuật mảng",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CSD201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Arrays & Hashing › Thực hành chặng: Arrays & Hashing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Arrays & Hashing, phần nào cần học lại."
+  }
+ },
+ "Sliding Window & Stack › Thực hành chặng: Sliding Window & Stack": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.4 — Bộ luyện 2: tám đề có lời giải từng bước**: Tám đề từ dễ tới khó phủ cả chương: bình phương mảng đã sắp, palindrome xoá một ký tự, danh sách liên kết đối xứng, cờ Hà Lan, 3Sum gần nhất, thay ký tự lặp dài nhất, tìm mọi anagram, đếm mảng con có điểm nhỏ hơn k — mỗi.\n- **Lab 2 — Bộ xử lý luồng, giới hạn tốc độ & chu trình LabFlow (Hai con trỏ & Cửa sổ)**: Lab thực hành tổng hợp Chương 2: tự tay cài đặt 11 hàm hai con trỏ, cửa sổ trượt, bộ giới hạn tốc độ và con trỏ nhanh chậm cho LabFlow bằng Node.js, sửa 4 sự cố thật và chạy 200 ca đối chiếu kèm đo tốc độ.\n- **3.4 — Bộ luyện 3: tám đề stack, queue và danh sách liên kết**: Tám đề từ dễ tới khó phủ cả chương — stack làm chuỗi kết quả, đường dẫn và path traversal, cộng số trên danh sách, car fleet, sao chép con trỏ ngẫu nhiên, hai deque đơn điệu, đảo theo nhóm k — mỗi đề có gợi ý gập và lời.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-4-luyen",
+    "ten": "2.4 — Bộ luyện 2: tám đề có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-2",
+    "ten": "🧪 Lab 2 — Bộ xử lý luồng, giới hạn tốc độ & chu trình LabFlow (Hai con trỏ & Cửa sổ)",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-3-4-luyen",
+    "ten": "3.4 — Bộ luyện 3: tám đề stack, queue và danh sách liên kết",
+    "nguon": "Coding Interview Prep · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Sliding Window & Stack."
+  }
+ },
+ "Sliding Window & Stack › Kiểm tra chặng: Sliding Window & Stack": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.5 — Quiz chương 2: hai con trỏ và cửa sổ trượt (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Vì sao dù có vòng `while` lồng trong `for`, thuật toán vẫn O(n)?\n2. Vì sao đệ quy sâu có thể gây stack overflow?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-5-quiz",
+    "ten": "2.5 — Quiz chương 2: hai con trỏ và cửa sổ trượt",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Sliding Window & Stack › Thực hành chặng: Sliding Window & Stack"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Sliding Window & Stack, phần nào cần học lại."
+  }
+ },
+ "Tìm kiếm & Linked List › Thực hành chặng: Tìm kiếm & Linked List": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.4 — Bộ luyện 4: tám đề tìm nhị phân có lời giải từng bước**: Tám đề dễ → khó phủ cả chương (Sqrt, chữ cái kế tiếp, số dương thiếu thứ k, phép thuật và thuốc, phần tử đơn, kho khoá-giá trị theo thời gian, lực từ giữa hai quả bóng, trung vị hai mảng) — mỗi đề gợi ý hai tầng, lời giả.\n- **Lab 4 — Bộ tìm kiếm, nhật ký vòng, dò đỉnh & sức chứa LabFlow (Tìm kiếm nhị phân)**: Lab thực hành tổng hợp Chương 4: dùng duy nhất khuôn bất biến firstTrue trên [lo, hi) để cài đặt 12 mô-đun tìm kiếm nhị phân cho LabFlow (cận, lịch sử cấu hình, nhật ký vòng, dò đỉnh, ma trận, không gian đáp án, tìm phi.\n- **CS.1 — Bài tập: 7 bài tìm kiếm nhị phân kiểu phỏng vấn (từ phiên bản lỗi đầu tiên tới trung vị hai mảng)**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 1 (tìm kiếm nhị phân), tăng dần độ khó, lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn: phiên bản lỗi đầu tiên với n = 2³¹ − 1.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-4-4-luyen",
+    "ten": "4.4 — Bộ luyện 4: tám đề tìm nhị phân có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-4",
+    "ten": "🧪 Lab 4 — Bộ tìm kiếm, nhật ký vòng, dò đỉnh & sức chứa LabFlow (Tìm kiếm nhị phân)",
+    "nguon": "Coding Interview Prep · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs1-on",
+    "ten": "⭐ CS.1 — 🧪 Bài tập: 7 bài tìm kiếm nhị phân kiểu phỏng vấn (từ phiên bản lỗi đầu tiên tới trung vị hai mảng)",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tìm kiếm & Linked List."
+  }
+ },
+ "Tìm kiếm & Linked List › Kiểm tra chặng: Tìm kiếm & Linked List": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.5 — Quiz Chương 4: tìm kiếm nhị phân (Coding Interview Prep)\n- 3.5 — Kiểm tra Chương 3 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Vì sao khuôn `lo < hi` kết hợp `hi = mid` không lặp vô hạn?\n2. Vì sao `fast` luôn bắt kịp `slow` khi có chu trình?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-4-5-quiz",
+    "ten": "4.5 — Quiz Chương 4: tìm kiếm nhị phân",
+    "nguon": "Coding Interview Prep · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-3-5-quiz",
+    "ten": "3.5 — Kiểm tra Chương 3",
+    "nguon": "Coding Interview Prep · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tìm kiếm & Linked List › Thực hành chặng: Tìm kiếm & Linked List"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tìm kiếm & Linked List, phần nào cần học lại."
+  }
+ },
+ "Cây (Trees) › Thực hành chặng: Cây": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.5 — Bộ luyện 5: tám đề cây có lời giải từng bước**: Tám đề từ dễ tới khó phủ cả chương: Symmetric Tree, Subtree, Good Nodes, LCA, dựng cây từ hai phép duyệt, Distance K, House Robber III, Word Search II — gợi ý gập, lời giải TS + Java chạy thật.\n- **Lab 5 — Bộ phân cấp, chỉ mục BST & gợi ý tìm kiếm LabFlow (Cây, BST & Trie)**: Lab thực hành tổng hợp Chương 5: tự tay cài đặt 12 mô-đun cây nhị phân, duyệt lặp DFS/BFS, khuôn đệ quy, BST, Trie gợi ý/ký tự đại diện và cầu nối khoảng cách K cho LabFlow bằng Node.js, vá 4 sự cố thật và chạy 200 ca đố.\n- **CS.7 — Bài tập: 7 bài cây nâng cao kiểu phỏng vấn (từ nhỏ thứ k trong BST tới gần-trùng trong cửa sổ)**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 7 (cây nâng cao), lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn: phần tử nhỏ thứ k trong BST bằng inorder dùng ngăn xếp, đếm.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-4-luyen",
+    "ten": "5.5 — Bộ luyện 5: tám đề cây có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-5",
+    "ten": "🧪 Lab 5 — Bộ phân cấp, chỉ mục BST & gợi ý tìm kiếm LabFlow (Cây, BST & Trie)",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs7-on",
+    "ten": "⭐ CS.7 — 🧪 Bài tập: 7 bài cây nâng cao kiểu phỏng vấn (từ nhỏ thứ k trong BST tới gần-trùng trong cửa sổ)",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cây."
+  }
+ },
+ "Cây (Trees) › Kiểm tra chặng: Cây": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Quiz Chương 5: cây, BST và trie (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Khi nào BFS là lựa chọn tự nhiên hơn DFS?\n2. Khi nào trie tốt hơn hash set?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-6-quiz",
+    "ten": "5.6 — Quiz Chương 5: cây, BST và trie",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cây (Trees) › Thực hành chặng: Cây"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cây, phần nào cần học lại."
+  }
+ },
+ "Heap & Backtracking › Thực hành chặng: Heap & Backtracking": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **6.4 — Bộ luyện 6: tám đề heap và khoảng**: Tám đề từ dễ tới khó phủ cả chương — max-heap mô phỏng, heap kích thước k trên luồng, tham lam giữ lại một bước, thang cho lần leo cao nhất, khoảng bị phủ, sự kiện theo ngày, Meeting Rooms III hai heap, khoảng nhỏ nhất p.\n- **8.4 — Bộ luyện 8: tám đề quay lui có lời giải từng bước**: Tám đề dễ → khó phủ cả chương (XOR mọi tập con, hoán vị chữ hoa/thường, hoán vị có trùng, đếm chuỗi từ quân chữ, tách chuỗi thành mảnh khác nhau, đường nhiều vàng nhất, xếp que diêm thành hình vuông, chèn toán tử) — mỗi.\n- **Lab 8 — Bộ tổ hợp kiểm thử, gói thiết bị & xếp lịch thi LabFlow (Quay lui)**: Lab thực hành tổng hợp Chương 8: tự tay cài đặt 18 hàm quay lui (tập con, hoán vị, tổ hợp, Combination Sum I/II, tích Đề-các, N-Queens, Word Search, xếp lịch thi CSP, Sudoku MRV và chia xô cắt nhánh) cho LabFlow bằng Nod.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-4-luyen",
+    "ten": "6.4 — Bộ luyện 6: tám đề heap và khoảng",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-8-4-luyen",
+    "ten": "8.4 — Bộ luyện 8: tám đề quay lui có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-8",
+    "ten": "🧪 Lab 8 — Bộ tổ hợp kiểm thử, gói thiết bị & xếp lịch thi LabFlow (Quay lui)",
+    "nguon": "Coding Interview Prep · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Heap & Backtracking."
+  }
+ },
+ "Heap & Backtracking › Kiểm tra chặng: Heap & Backtracking": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.5 — Kiểm tra Chương 6 (Coding Interview Prep)\n- 8.5 — Quiz Chương 8: quay lui (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Vì sao top-k dùng min-heap chứ không phải max-heap?\n2. Vì sao phải truyền `start` khi sinh tổ hợp?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-8-5-quiz",
+    "ten": "8.5 — Quiz Chương 8: quay lui",
+    "nguon": "Coding Interview Prep · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Heap & Backtracking › Thực hành chặng: Heap & Backtracking"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Heap & Backtracking, phần nào cần học lại."
+  }
+ },
+ "Đồ thị (Graphs) › Thực hành chặng: Đồ thị": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.5 — Bộ luyện 7: tám đề đồ thị**: Tám đề từ dễ tới khó trộn cả chương — tô loang, diện tích đảo lớn nhất, BFS nhiều nguồn trên ma trận 0/1, trạng thái an toàn (Kahn ngược), phương trình bằng nhau (union-find), cây khung nhỏ nhất Kruskal, đường xác suất l.\n- **CS.8 — Bài tập: 7 bài đồ thị nâng cao kiểu phỏng vấn (từ bảng chữ cái lạ tới đường tăng dài nhất)**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 8 (đồ thị nâng cao), lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn hoặc thuật toán độc lập: thứ tự bảng chữ cái lạ bằng tô-pô.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-7-5-luyen",
+    "ten": "7.5 — Bộ luyện 7: tám đề đồ thị",
+    "nguon": "Coding Interview Prep · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs8-on",
+    "ten": "⭐ CS.8 — 🧪 Bài tập: 7 bài đồ thị nâng cao kiểu phỏng vấn (từ bảng chữ cái lạ tới đường tăng dài nhất)",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Đồ thị."
+  }
+ },
+ "Đồ thị (Graphs) › Kiểm tra chặng: Đồ thị": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Vì sao BFS cho đường ngắn nhất còn DFS thì không?\n2. Vì sao `union` trả `False` lại nghĩa là cạnh đó tạo chu trình?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Coding Interview Prep · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Đồ thị (Graphs) › Thực hành chặng: Đồ thị"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Đồ thị, phần nào cần học lại."
+  }
+ },
+ "Quy hoạch động (DP) › Thực hành chặng: Quy hoạch động": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.6 — Bộ luyện 9: tám đề quy hoạch động và tham lam có lời giải từng bước**: Tám đề từ dễ tới khó phủ cả chương: Pascal, tích con lớn nhất, số chính phương, Target Sum, xen kẽ chuỗi, xâu con đối xứng, chia nhãn (tham lam), khớp biểu thức chính quy — mỗi lời giải nói 4 câu hỏi trước khi code, TS +.\n- **Lab 9 — Bộ tối ưu định mức, diff & xếp lịch LabFlow (Quy hoạch động & Tham lam)**: Lab thực hành tổng hợp Chương 9: tự tay cài đặt 20 hàm quy hoạch động 1 chiều, 2 chiều, máy trạng thái, DP khoảng, tham lam và bộ khớp regex DP chống ReDoS cho LabFlow bằng Node.js, vá 4 sự cố thật và chạy 200 ca đối chi.\n- **CS.3 — Bài tập: 7 bài quy hoạch động kiểu phỏng vấn (từ số chính phương tới búp bê Nga)**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 3 (quy hoạch động phần 1), tăng dần độ khó, lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn: số số chính phương ít nhất có tổng.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-9-6-luyen",
+    "ten": "9.6 — Bộ luyện 9: tám đề quy hoạch động và tham lam có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-9",
+    "ten": "🧪 Lab 9 — Bộ tối ưu định mức, diff & xếp lịch LabFlow (Quy hoạch động & Tham lam)",
+    "nguon": "Coding Interview Prep · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs3-on",
+    "ten": "⭐ CS.3 — 🧪 Bài tập: 7 bài quy hoạch động kiểu phỏng vấn (từ số chính phương tới búp bê Nga)",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Quy hoạch động."
+  }
+ },
+ "Quy hoạch động (DP) › Kiểm tra chặng: Quy hoạch động": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.7 — Quiz Chương 9: quy hoạch động và tham lam (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Dấu hiệu nào cho thấy bài toán có bài con gối nhau?\n2. Vì sao \"chọn hoạt động kết thúc sớm nhất\" tối ưu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-9-7-quiz",
+    "ten": "9.7 — Quiz Chương 9: quy hoạch động và tham lam",
+    "nguon": "Coding Interview Prep · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Quy hoạch động (DP) › Thực hành chặng: Quy hoạch động"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Quy hoạch động, phần nào cần học lại."
+  }
+ },
+ "Pattern khác › Thực hành chặng: Pattern khác": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **CS.5 — Bài tập: 7 bài tham lam và chia để trị kiểu phỏng vấn (từ bỏ ít khoảng nhất tới đếm cặp ngược)**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 5 (tham lam và chia để trị), lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn: bỏ ít khoảng nhất để không chồng nhau, bắn bóng b.\n- **CS.9 — Bài tập: 7 bài băm, chuỗi và thao tác bit kiểu phỏng vấn**: 7 bài tập kiểu phỏng vấn ôn deck ⭐ Chuyên sâu 9 (chuỗi, thao tác bit và băm), lời giải Java chạy thật có test PASS/FAIL trên biên và hàng nghìn ca ngẫu nhiên so với vét cạn: trùng gần nhau trong khoảng cách k, tổng đoạn.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs5-on",
+    "ten": "⭐ CS.5 — 🧪 Bài tập: 7 bài tham lam và chia để trị kiểu phỏng vấn (từ bỏ ít khoảng nhất tới đếm cặp ngược)",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs9-on",
+    "ten": "⭐ CS.9 — 🧪 Bài tập: 7 bài băm, chuỗi và thao tác bit kiểu phỏng vấn",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Pattern khác."
+  }
+ },
+ "Pattern khác › Kiểm tra chặng: Pattern khác": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.5 — Kiểm tra Chương 10 (Coding Interview Prep)\n- Quiz CS.9 — Chuỗi, thao tác bit và băm trong phỏng vấn (Data Structures and Algorithms)\n\n### Tự trả lời\n\n1. Vì sao Non-overlapping Intervals sắp theo `end`, còn Merge sắp theo `start`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-10-5-quiz",
+    "ten": "10.5 — Kiểm tra Chương 10",
+    "nguon": "Coding Interview Prep · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs9",
+    "ten": "⭐ Quiz CS.9 — Chuỗi, thao tác bit và băm trong phỏng vấn",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CSD201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Pattern khác › Thực hành chặng: Pattern khác"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Pattern khác, phần nào cần học lại."
+  }
+ },
+ "Bộ đề & luyện tập › Thực hành chặng: Bộ đề & luyện tập": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **CS.10 — Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần**: Bộ đề luyện tổng kết loạt ⭐ Chuyên sâu: 22 bài kiểu LeetCode chọn lọc phủ đủ 14 mẫu phỏng vấn và câu thiết kế (băm đếm, ngăn xếp, hai con trỏ, cửa sổ trượt, tích tiền tố, tìm nhị phân trên đáp án, DFS/BFS trên lưới, sắp.\n- **Code Lab: Data Structures & Algorithms**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: CSD201 — Luyện tập Cấu trúc dữ liệu & Giải thuật bằng Java (chạy & tự chấm trên máy)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
+    "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/data-structures-algorithms",
+    "ten": "Code Lab: Data Structures & Algorithms",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/csd201-practice",
+    "ten": "Code Lab: CSD201 — Luyện tập Cấu trúc dữ liệu & Giải thuật bằng Java (chạy & tự chấm trên máy)",
+    "nguon": "236 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bộ đề & luyện tập."
+  }
+ },
+ "Bộ đề & luyện tập › Kiểm tra chặng: Bộ đề & luyện tập": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz CS.10 — Thiết kế cấu trúc dữ liệu và mẫu phỏng vấn (Data Structures and Algorithms)\n- 11.6 — Bài thi cuối khoá: cả khoá trong 24 tình huống (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Với mỗi nhóm pattern, bạn nêu được dấu hiệu nhận ra và bài khuôn mẫu chưa?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quiz-cs10",
+    "ten": "⭐ Quiz CS.10 — Thiết kế cấu trúc dữ liệu và mẫu phỏng vấn",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-6-kiem-tra-cuoi-khoa",
+    "ten": "11.6 — Bài thi cuối khoá: cả khoá trong 24 tình huống",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bộ đề & luyện tập › Thực hành chặng: Bộ đề & luyện tập"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bộ đề & luyện tập, phần nào cần học lại."
+  }
+ },
+ "Kỹ năng phỏng vấn › Thực hành chặng: Kỹ năng phỏng vấn": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **3.5 — Lab 3: phỏng vấn hành vi thử 30 phút có kịch bản và phiếu chấm**: Một buổi phỏng vấn hành vi thử trọn 30 phút làm được ngay: kịch bản theo phút cho người phỏng vấn, sáu câu từ sáu nhóm kèm câu đào sâu, phiếu chấm năm tiêu chí cho từng câu, cách làm khi chỉ có một mình (bốc câu ngẫu nhi.\n- **2.5 — Lab 2: quay video tự giới thiệu (90 giây tiếng Việt + 60 giây tiếng Anh) và tự chấm**: Bài lab làm được ngay: dựng góc quay như phỏng vấn online, quay ba lượt phần tự giới thiệu tiếng Việt 90 giây và tiếng Anh 60 giây, xem lại với bảng kiểm (thời lượng, từ đệm, ánh mắt, tốc độ, móc câu), tự chấm bằng rubri.\n- **7.5 — Lab: vòng coding thử có giờ — hai bài, phiếu chấm, và lời giải đầy đủ**: Bài lab chương 7: một vòng coding thử 50 phút theo đúng khung sáu bước — bài A dễ (ký tự xuất hiện một lần đầu tiên, hash map) và bài B trung bình (đường ngắn nhất trong sơ đồ phòng lab, BFS) — kèm kịch bản người chấm, g.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-5-lab-mock-hanh-vi",
+    "ten": "3.5 — Lab 3: phỏng vấn hành vi thử 30 phút có kịch bản và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-5-lab-tu-gioi-thieu",
+    "ten": "2.5 — Lab 2: quay video tự giới thiệu (90 giây tiếng Việt + 60 giây tiếng Anh) và tự chấm",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-5-lab-mock-coding",
+    "ten": "7.5 — Lab: vòng coding thử có giờ — hai bài, phiếu chấm, và lời giải đầy đủ",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kỹ năng phỏng vấn."
+  }
+ },
+ "Kỹ năng phỏng vấn › Kiểm tra chặng: Kỹ năng phỏng vấn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra Chương 3 (IT Interview Prep)\n- 2.6 — Kiểm tra Chương 2 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Vì sao nên nói brute force trước rồi mới tối ưu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kỹ năng phỏng vấn › Thực hành chặng: Kỹ năng phỏng vấn"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kỹ năng phỏng vấn, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: bốn tuần luyện có số liệu và ba buổi phỏng vấn thử": {
+  "body": "**Vì sao cần:** Luyện không đo thì không biết mình tiến hay đứng yên.\n\n### Yêu cầu\n\n- 40 bài theo 8 dạng, có thời gian và số lần kẹt\n- Ba buổi thử có người hoặc AI hỏi\n- Sổ lỗi hay mắc\n\n### Làm từng bước\n\n1. Tuần 1 và 2: mỗi ngày 2 bài theo dạng\n2. Tuần 3: trộn dạng, bấm giờ 30 phút\n3. Tuần 4: ba buổi thử, làm lại bài đã sai\n\n**Đạt khi:** giải được 7 trên 10 bài mức vừa chưa từng gặp trong 35 phút mỗi bài, vừa làm vừa nói.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-1-lo-trinh",
+    "ten": "11.1 — Lộ trình 6 tuần từng ngày (và bản 4 tuần): ôn cách quãng, sổ lỗi, mốc kiểm",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-2-thu-1",
+    "ten": "11.2 — Phỏng vấn thử 1 (Easy + Medium): kịch bản, phiếu chấm, lời giải",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-du-an-cuoi-khoa",
+    "ten": "🎓 Dự án cuối khoá — Đề PE OJT LabFlow: OA 90 phút & Phỏng vấn thử 45 phút",
+    "nguon": "Coding Interview Prep · Dự án cuối khoá — Đề PE OJT LabFlow: OA",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Sẵn sàng cho vòng code với số liệu của chính mình."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Dạng nào bạn nhận ra chậm nhất?\n2. Bạn nói gì khi bí?\n3. Ca biên nào bạn hay quên?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: bốn tuần luyện có số liệu và ba buổi phỏng vấn thử"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  },
+  "lessons": [
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ]
  }
 }

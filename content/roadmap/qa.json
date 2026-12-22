@@ -469,7 +469,10 @@
     "academy": true,
     "ma": "SWP391"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Nền tảng › Học các nguyên lý cơ bản (Learn the Fundamentals)": {
   "body": "Trước khi dùng công cụ, bạn cần nắm những khái niệm nền mà mọi QA đều dùng chung.\n\n### Ý chính\n- **Error, defect, failure**: người mắc *lỗi sai* (error), gây ra *khiếm khuyết* trong code (defect/bug), và khi chạy sẽ biểu hiện thành *hỏng hóc* (failure) với người dùng.\n- **STLC (Software Testing Life Cycle)**: phân tích yêu cầu → lập kế hoạch test → thiết kế test case → chuẩn bị môi trường → thực thi → báo cáo và đóng chu trình.\n- **Bug life cycle**: New → Assigned → In Progress → Fixed → Retest → Closed (hoặc Reopened, Rejected, Deferred). Tên trạng thái khác nhau theo công cụ.\n- **Severity** là mức nghiêm trọng về kỹ thuật; **priority** là mức khẩn cấp về nghiệp vụ. Một lỗi chính tả trên trang chủ có severity thấp nhưng priority có thể cao.\n- **Bảy nguyên tắc kiểm thử**: testing cho thấy lỗi tồn tại, không thể test mọi thứ, test sớm, lỗi tụ lại một chỗ, nghịch lý thuốc trừ sâu, test phụ thuộc ngữ cảnh, ảo tưởng \"không lỗi\".\n- Phân biệt **verification** (làm đúng cách) và **validation** (làm đúng thứ).\n\n### Lỗi hay gặp\n- Nhầm severity với priority.\n- Báo bug mà thiếu bước tái hiện, kết quả thực tế và kết quả mong đợi.",
@@ -3045,5 +3048,575 @@
     "kieu": "lab"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 1.1 — Đề bài: một project, một công cụ, ba defect**: Đề bài Lab cuối Chương 2: chọn project thật + công cụ kiểm thử, mỗi sinh viên tìm 3 defect, sửa và viết báo cáo theo form giảng viên. Giải thích từng mục của form, tiêu chí chấm và những lỗi làm mất điểm.\n- **Lab 1.4 — Tìm và phân tích một defect, trọn vòng**: Error/defect/failure áp vào ví dụ thật, chọn severity có lập luận, gán cấp kiểm thử, và một defect có thật trong project mẫu đi trọn vòng từ triệu chứng tới bản sửa đã kiểm chứng.\n- **Code Lab: SWT301 — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-lab25-de-bai",
+    "ten": "Lab 1.1 — Đề bài: một project, một công cụ, ba defect",
+    "nguon": "Software Testing · Lab 1 — Project + Tool: tìm defect và vi",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-lab25-phan-tich-defect",
+    "ten": "Lab 1.4 — Tìm và phân tích một defect, trọn vòng",
+    "nguon": "Software Testing · Lab 1 — Project + Tool: tìm defect và vi",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/code-lab/swt301-practice",
+    "ten": "Code Lab: SWT301 — Luyện tập",
+    "nguon": "228 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Nền tảng kiểm thử (toàn bộ câu hỏi trên slide SWT1) (Software Testing)\n- Quiz 2 — Kiểm thử trong SDLC (toàn bộ câu hỏi trên slide SWT2) (Software Testing)\n\n### Tự trả lời\n\n1. Khác biệt giữa QA, QC và testing là gì?\n2. Khi nào bạn chọn white box thay vì black box?\n3. Bạn sẽ chọn JS hay Python cho dự án của mình và vì sao?\n4. Vì sao `sleep(2000)` là cách chờ tồi trong test giao diện?\n5. `no-cache` và `no-store` khác nhau thế nào?\n6. `fetch` và `pull` khác nhau thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-quiz-1",
+    "ten": "Quiz 1 — Nền tảng kiểm thử (toàn bộ câu hỏi trên slide SWT1)",
+    "nguon": "Software Testing · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-quiz-2",
+    "ten": "Quiz 2 — Kiểm thử trong SDLC (toàn bộ câu hỏi trên slide SWT2)",
+    "nguon": "Software Testing · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "SDLC Delivery Model › Thực hành chặng: SDLC Delivery Model": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng SDLC Delivery Model."
+  }
+ },
+ "SDLC Delivery Model › Kiểm tra chặng: SDLC Delivery Model": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 9 — Kiểm thử Agile (Software Testing)\n- Quiz 2 — Kiểm thử trong SDLC (toàn bộ câu hỏi trên slide SWT2) (Software Testing)\n\n### Tự trả lời\n\n1. Khác biệt chính giữa sprint trong Scrum và luồng liên tục trong Kanban?\n2. Test chấp nhận đối ứng với giai đoạn nào ở nhánh trái?\n3. Vì sao lỗi tìm ra muộn tốn kém hơn?\n4. Nêu bốn giá trị của Agile bằng lời của bạn.\n5. Daily Scrum dành cho ai và để làm gì?\n6. Vì sao test phải thấy đỏ trước khi viết code?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-quiz-9",
+    "ten": "Quiz 9 — Kiểm thử Agile",
+    "nguon": "Software Testing · Chương 9",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-quiz-2",
+    "ten": "Quiz 2 — Kiểm thử trong SDLC (toàn bộ câu hỏi trên slide SWT2)",
+    "nguon": "Software Testing · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "SDLC Delivery Model › Thực hành chặng: SDLC Delivery Model"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng SDLC Delivery Model, phần nào cần học lại."
+  }
+ },
+ "Kỹ thuật Testing › Thực hành chặng: Kỹ thuật Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — Đồ đóng thế trung thực: test luồng gửi thư và diệt 8 đột biến**: Lab Chương 3, thang chấm 10 điểm: test notify.js (buildMail, bookAndNotify) và mailer.js (createHttpMailer) bằng fake, stub và MSW — không mock module của mình; script dot-bien-3.mjs cài 8 bug ở phần code nối (gửi nhầm n.\n- **Lab 2 — Bất đồng bộ, thời gian và lỗi: diệt 8 đột biến**: Lab Chương 2 có thang chấm 10 điểm: viết test cho canCancel, daysAheadVN, bộ khoá đăng nhập, retry và các nhánh lỗi của bookLab — không đồng hồ thật, không chờ thật, không may rủi; script dot-bien-2.mjs cài 8 bug (biên t.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-3-5-lab-test-double",
+    "ten": "Lab 3 — Đồ đóng thế trung thực: test luồng gửi thư và diệt 8 đột biến",
+    "nguon": "Testing · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-2-5-lab-bat-dong-bo",
+    "ten": "Lab 2 — Bất đồng bộ, thời gian và lỗi: diệt 8 đột biến",
+    "nguon": "Testing · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kỹ thuật Testing."
+  }
+ },
+ "Kỹ thuật Testing › Kiểm tra chặng: Kỹ thuật Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Kỹ thuật black-box (toàn bộ câu hỏi trên slide SWT4 1–81) (Software Testing)\n- Kiểm tra Chương 3 — 10 câu tình huống (Testing)\n\n### Tự trả lời\n\n1. Chức năng \"đặt hàng\" cần kiểm tra những kết quả nào ngoài màn hình xác nhận?\n2. Mã giảm giá có độ dài 6–10 ký tự; liệt kê giá trị biên để test.\n3. UAT khác system testing ở điểm nào?\n4. Vì sao mỗi test nên dùng một địa chỉ email riêng?\n5. Tiêu chí chấp nhận khác test case chi tiết ở điểm nào?\n6. Thực hiện 5 Whys cho một lỗi bạn từng gặp.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-quiz-4",
+    "ten": "Quiz 4 — Kỹ thuật black-box (toàn bộ câu hỏi trên slide SWT4 1–81)",
+    "nguon": "Software Testing · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-3-6-quiz",
+    "ten": "Kiểm tra Chương 3 — 10 câu tình huống",
+    "nguon": "Testing · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kỹ thuật Testing › Thực hành chặng: Kỹ thuật Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kỹ thuật Testing, phần nào cần học lại."
+  }
+ },
+ "Manual Testing › Thực hành chặng: Manual Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **L2.7 — Lab 2 black-box: test chức năng từ Detail Design + checklist**: 14 slide đề bài Lab 2 black-box (tỉ lệ Normal 60% : Boundary>20%, chấm theo số trang DD), hai checklist black-box (132 + 73 mục) và bản đồ Detail Design jp.co.jtnis.jnap1.svrint: 24 lớp action batch, DAO, tham số khởi độ.\n- **Lab 3.2 — Ví dụ có lời giải: sheet integration test cho Đăng nhập + Đổi mật khẩu**: Điền trọn một sheet Report5.2: 12 test case tích hợp cho Login + Change password (điều kiện, các bước có dữ liệu, kết quả mong đợi kiểm cả DB), kết quả 3 vòng, bảng đếm và Test Statistics tính bằng đúng công thức templat.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-lab2-blackbox",
+    "ten": "L2.7 — Lab 2 black-box: test chức năng từ Detail Design + checklist",
+    "nguon": "Software Testing · Lab 2 — Component (unit) test: white-box",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-lab3-worked-example",
+    "ten": "Lab 3.2 — Ví dụ có lời giải: sheet integration test cho Đăng nhập + Đổi mật khẩu",
+    "nguon": "Software Testing · Lab 3 — Báo cáo integration test & syste",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWT301"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Manual Testing."
+  }
+ },
+ "Manual Testing › Kiểm tra chặng: Manual Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Kỹ thuật black-box (toàn bộ câu hỏi trên slide SWT4 1–81) (Software Testing)\n- Quiz Lab 3 — Báo cáo test (unit, integration, system) (Software Testing)\n\n### Tự trả lời\n\n1. Viết một test case âm cho chức năng đổi mật khẩu.\n2. Viết lại tiêu đề \"Trang bị lỗi\" cho một bug cụ thể.\n3. Vì sao tác vụ test nên mô tả mục tiêu thay vì mô tả thao tác?\n4. Khi nào nên chọn exploratory thay vì chạy test case viết sẵn?\n5. Cho ví dụ một exit criteria đo được.\n6. Khác nhau giữa scenario và test case là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-quiz-4",
+    "ten": "Quiz 4 — Kỹ thuật black-box (toàn bộ câu hỏi trên slide SWT4 1–81)",
+    "nguon": "Software Testing · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   },
+   {
+    "href": "/courses/software-testing/learn?lessonSlug=swt301-lab3-quiz",
+    "ten": "Quiz Lab 3 — Báo cáo test (unit, integration, system)",
+    "nguon": "Software Testing · Lab 3 — Báo cáo integration test & syste",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWT301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Manual Testing › Thực hành chặng: Manual Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Manual Testing, phần nào cần học lại."
+  }
+ },
+ "Frontend Automation › Thực hành chặng: Frontend Automation": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Component React: diệt 8 đột biến trong form và danh sách**: Lab Chương 6, thang chấm 10 điểm: viết web/BookingForm.test.jsx và web/AdminBookings.test.jsx; script dot-bien-6.mjs cài 8 bug (hai bug trợ năng: lỗi không phải alert, label tách khỏi input; đặt hai lần; giới hạn 201 chỗ.\n- **Mốc dự án 6 — API REST của riêng bạn**: Mốc dự án 6/15 — áp kiến thức Chương 6 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 9 — Sửa một pipeline hỏng tới khi một check bắt buộc chặn được bug thật**: Lab Chương 9: lab9/ci.yml của một bạn cùng nhóm \"thường xanh\" mà có 8 lỗi + 1 lỗi actionlint (npm install, thiếu cache, không có service PostgreSQL, Playwright thiếu --with-deps, check bắt buộc mang tên event, cổng thiếu.\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-6-5-lab-react",
+    "ten": "Lab 6 — Component React: diệt 8 đột biến trong form và danh sách",
+    "nguon": "Testing · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-6",
+    "ten": "🛠 Mốc dự án 6 — API REST của riêng bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-5-lab-ci",
+    "ten": "Lab 9 — Sửa một pipeline hỏng tới khi một check bắt buộc chặn được bug thật",
+    "nguon": "Testing · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Frontend Automation."
+  }
+ },
+ "Frontend Automation › Kiểm tra chặng: Frontend Automation": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 7 — 10 câu tình huống (Testing)\n- Kiểm tra Chương 6 — 10 câu tình huống (Testing)\n\n### Tự trả lời\n\n1. Vì sao locator theo vai trò bền hơn locator theo class?\n2. Vì sao cần test trên WebKit dù bạn không dùng Safari?\n3. Vì sao `data-testid` thường bền hơn class CSS?\n4. Làm thế nào biết form gửi đi dữ liệu gì và server trả gì?\n5. Dùng tab nào để thử trạng thái \"người dùng chưa từng truy cập\" và vì sao?\n6. Vì sao headless browser đáng tin hơn jsdom khi kiểm tra bố cục?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-6-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "Testing · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-6-6-quiz",
+    "ten": "Kiểm tra Chương 6 — 10 câu tình huống",
+    "nguon": "Testing · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Frontend Automation › Thực hành chặng: Frontend Automation"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Frontend Automation, phần nào cần học lại."
+  }
+ },
+ "Backend & API Automation › Thực hành chặng: Backend & API Automation": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 5 — Test API: diệt 8 đột biến ở route, xác thực và lỗi**: Lab Chương 5, thang chấm 10 điểm: viết src/api/server.test.js bằng Supertest cho API LabFlow Lite; script dot-bien-5.mjs cài 8 bug (hai kiểu lộ dữ liệu người khác, 403→401, schema bỏ qua khoá lạ, 201→200, thiếu Location,.\n- **7.6 — Lab 7: hàng chờ thiết kế trước, từ hợp đồng tới code chạy thật (có thang chấm)**: Lab chương: viết hợp đồng hàng chờ, lint 0, cổng không phá vỡ, client có kiểu chạy với mock rồi với server không sửa gì, check-drift 27/27; thang chấm 10 điểm, lời giải, transcript thật, gói dự án tải về.\n- **Code Lab: REST APIs**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-5-5-lab-api",
+    "ten": "Lab 5 — Test API: diệt 8 đột biến ở route, xác thực và lỗi",
+    "nguon": "Testing · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-7-6-lab",
+    "ten": "7.6 — Lab 7: hàng chờ thiết kế trước, từ hợp đồng tới code chạy thật (có thang chấm)",
+    "nguon": "API & System Design · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/rest-apis",
+    "ten": "Code Lab: REST APIs",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Backend & API Automation."
+  }
+ },
+ "Backend & API Automation › Kiểm tra chặng: Backend & API Automation": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 5 — 10 câu tình huống (Testing)\n- Kiểm tra Chương 4 — 10 câu tình huống (Testing)\n\n### Tự trả lời\n\n1. Dùng biến môi trường giúp gì khi chạy cùng collection ở dev và staging?\n2. Khi nào mock database là hợp lý, khi nào nên dùng database thật?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-5-6-quiz",
+    "ten": "Kiểm tra Chương 5 — 10 câu tình huống",
+    "nguon": "Testing · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-6-quiz",
+    "ten": "Kiểm tra Chương 4 — 10 câu tình huống",
+    "nguon": "Testing · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Backend & API Automation › Thực hành chặng: Backend & API Automation"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Backend & API Automation, phần nào cần học lại."
+  }
+ },
+ "Mobile Automation › Thực hành chặng: Mobile Automation": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Appium**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **SwiftTesting cho iOS**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mobile Automation."
+  }
+ },
+ "Mobile Automation › Kiểm tra chặng: Mobile Automation": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao `accessibility id` được ưu tiên hơn XPath?\n2. Test tham số hoá giúp giảm lặp lại như thế nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mobile Automation › Thực hành chặng: Mobile Automation"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mobile Automation, phần nào cần học lại."
+  }
+ },
+ "Accessibility Testing › Thực hành chặng: Accessibility Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **AXE / WAVE / Lighthouse**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **WAVE Web Accessibility Tool**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Accessibility Testing."
+  }
+ },
+ "Accessibility Testing › Kiểm tra chặng: Accessibility Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao cần cả quét tự động lẫn kiểm bằng tay?\n2. Vì sao một ảnh trang trí nên có `alt=\"\"` thay vì bỏ thuộc tính `alt`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Accessibility Testing › Thực hành chặng: Accessibility Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Accessibility Testing, phần nào cần học lại."
+  }
+ },
+ "Load & Performance Testing › Thực hành chặng: Load & Performance Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.4 — Lab chương 0 + Mốc dự án 0**: Bài lab tổng hợp Chương 0 và Mốc dự án 0: dựng rào an toàn fail-closed, đo trước–sửa một thứ–đo lại theo Luật vàng trên LabFlow Mini API, kiểm chứng PostgreSQL 100.000 dòng cùng Redis và xuất Biên bản Mốc ban đầu cho đề.\n- **1.6 — Lab chương 1 + Mốc dự án 1**: Bài lab tổng hợp Chương 1 và Mốc dự án 1: bóc trần 5 lỗi đo lường trên LabFlow v1.1 (bẫy 1 khoá, coordinated omission, cộng trung bình p99, ảo giác lỗi 503 nhanh, thiếu USE/Little/tự kiểm máy phát), tìm đầu gối bằng tải.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-0-4-lab",
+    "ten": "0.4 — 🧪 Lab chương 0 + 🛠 Mốc dự án 0",
+    "nguon": "Performance & Load Testing · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-6-lab",
+    "ten": "1.6 — 🧪 Lab chương 1 + 🛠 Mốc dự án 1",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Load & Performance Testing."
+  }
+ },
+ "Load & Performance Testing › Kiểm tra chặng: Load & Performance Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.7 — Kiểm tra Chương 1 (Performance & Load Testing)\n\n### Tự trả lời\n\n1. Vì sao p95 hữu ích hơn trung bình khi đo độ trễ?\n2. Load test khác stress test ở điểm nào?\n3. Vì sao p99 quan trọng dù chỉ 1% request?\n4. Khác biệt giữa lab data và field data là gì?\n5. Vì sao không nên chạy tải bằng giao diện JMeter?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-7-quiz",
+    "ten": "1.7 — Kiểm tra Chương 1",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Load & Performance Testing › Thực hành chặng: Load & Performance Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Load & Performance Testing, phần nào cần học lại."
+  }
+ },
+ "Security Testing › Thực hành chặng: Security Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.5 — Lab 1: Injection & Phòng thủ nhiều lớp + Mốc dự án 1**: Thực hành tổng hợp phá, vá và viết test hồi quy cho 4 lỗ hổng Injection của Chương 1 (SQLi, NoSQL/ORM, Command Injection/Path Traversal, Defence in Depth) và hoàn thành Mốc dự án 1.\n- **3.5 — Lab 3: Phân quyền hỏng & Ma trận Test + Mốc dự án 3**: Thực hành tổng hợp phá, vá và viết bộ test ma trận phân quyền cho 4 nhóm lỗ hổng Chương 3 (IDOR/BOLA, RBAC/BFLA & thu hồi phiên, Mass Assignment/BOPLA, Ma trận Vai trò × Endpoint & cổng phủ tuyến) và hoàn thành Mốc dự án.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Injection & Phòng thủ nhiều lớp + 🛠 Mốc dự án 1",
+    "nguon": "Web Security · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-5-lab",
+    "ten": "3.5 — 🧪 Lab 3: Phân quyền hỏng & Ma trận Test + 🛠 Mốc dự án 3",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Security Testing."
+  }
+ },
+ "Security Testing › Kiểm tra chặng: Security Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Web Security)\n\n### Tự trả lời\n\n1. Khác biệt giữa SAST và DAST là gì?\n2. Khi nào trả 404 thay vì 403 là hợp lý?\n3. SAST và DAST khác nhau thế nào, vì sao nên dùng cả hai?\n4. Khi nào API nên trả 403 và khi nào nên trả 404?\n5. False positive là gì và bạn xử lý nó ra sao?\n6. Một khoá lỡ commit rồi bị xoá ở commit sau: bạn phải làm gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Web Security · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Security Testing › Thực hành chặng: Security Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Security Testing, phần nào cần học lại."
+  }
+ },
+ "CI/CD & Reporting › Thực hành chặng: CI/CD & Reporting": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.6 — Lab 9: hai bản port trông xanh mà sai, và Mốc dự án 9**: Sửa hai bản port LabFlow sang Jenkins và GitLab CI cho đúng hành vi bản gốc, tự chấm thang 10 và làm Mốc dự án 9 trên đề tài của bạn.\n- **Bộ lab 1: Grafana Loki + Grafana Alloy + Grafana bằng Docker Compose, và LogQL cơ bản**: Dựng Loki 3.7 + Grafana Alloy 1.22 + Grafana 13 bằng Compose và thu ba loại nguồn: journal của máy Linux (systemd thật), log container (chỉ container có nhãn), và auth.log cổ không có năm/múi giờ (stage.timestamp + locat.\n- **Bộ lab 2: Elasticsearch + Kibana + Filebeat (hoặc OpenSearch) — nạp log nginx và auth, Discover, KQL**: Dựng Elasticsearch + Kibana + Filebeat 9.5.7 bằng Docker Compose (heap cố định, xác thực bật), nạp access log nginx và auth.log bằng module Filebeat thành trường ECS, tìm bằng KQL trong Discover thật và ES|QL. Ba bẫy có.\n- **Code Lab: GitHub Actions CI/CD**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-lab",
+    "ten": "9.6 — 🧪 Lab 9: hai bản port trông xanh mà sai, và Mốc dự án 9",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-2-loki-grafana",
+    "ten": "Bộ lab 1: Grafana Loki + Grafana Alloy + Grafana bằng Docker Compose, và LogQL cơ bản",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-3-elk",
+    "ten": "Bộ lab 2: Elasticsearch + Kibana + Filebeat (hoặc OpenSearch) — nạp log nginx và auth, Discover, KQL",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/github-actions",
+    "ten": "Code Lab: GitHub Actions CI/CD",
+    "nguon": "130 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CI/CD & Reporting."
+  }
+ },
+ "CI/CD & Reporting › Kiểm tra chặng: CI/CD & Reporting": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 9 — 10 câu tình huống (Testing)\n- 9.7 — Kiểm tra Chương 9 (Jenkins & GitLab CI)\n\n### Tự trả lời\n\n1. Vì sao nên chạy lint và unit test trước e2e?\n2. Khác biệt giữa log, metric và trace là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-6-quiz",
+    "ten": "Kiểm tra Chương 9 — 10 câu tình huống",
+    "nguon": "Testing · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-6-quiz",
+    "ten": "9.7 — Kiểm tra Chương 9",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CI/CD & Reporting › Thực hành chặng: CI/CD & Reporting"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CI/CD & Reporting, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: bộ kiểm thử cho một ứng dụng thật": {
+  "body": "**Vì sao cần:** Người làm QA giỏi được nhận ra qua lỗi tìm được và cách kể lại.\n\n### Yêu cầu\n\n- Kế hoạch theo rủi ro\n- Ca kiểm thử tay và tự động\n- Test API có phân quyền\n- Báo cáo lỗi có bước tái hiện\n\n### Làm từng bước\n\n1. Khảo sát ứng dụng và xếp rủi ro\n2. Viết ca bằng phân vùng và giá trị biên\n3. Tự động hoá luồng chính bằng Playwright, API bằng Postman hoặc code\n4. Đưa vào CI\n5. Viết báo cáo\n\n**Đạt khi:** tìm được ít nhất 8 lỗi có bằng chứng, bộ test chạy 5 lần liên tiếp ổn định.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-11-5-du-an-cuoi-khoa",
+    "ten": "11.5 — Dự án cuối khoá: US-11, chấm trên thang 100",
+    "nguon": "Testing · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10b-7-lab-postman",
+    "ten": "Lab 10B — Một collection Postman bắt 8 bug được cài vào API",
+    "nguon": "Testing · Chương 10B",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/swt301-practice",
+    "ten": "Code Lab: SWT301 — Luyện tập",
+    "nguon": "228 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ kiểm thử và báo cáo lỗi làm bằng chứng nghề."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Lỗi nào chỉ kiểm tay mới thấy?\n2. Test nào nên bỏ?\n3. Phần nào bạn cố ý không kiểm, vì sao?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: bộ kiểm thử cho một ứng dụng thật"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

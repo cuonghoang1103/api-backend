@@ -529,5 +529,336 @@
     "ma": "TBI301c"
    }
   ]
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.3 — Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0**: Bài lab tổng hợp Chương 0 (chọn mô hình nhắn tin, vá Docker Compose Kafka 4.4.0 KRaft, cô lập consumer group, phát lại an toàn và thứ tự theo key) kèm hướng dẫn hoàn thành Mốc dự án 0 cho đề tài cuối khoá.\n- **Mốc dự án 7 — Câu hỏi nhiều bước với truy vấn con và CTE**: Mốc dự án 7/17 (sau Chương 7 — Truy vấn con & CTE): Câu hỏi nhiều bước với truy vấn con và CTE — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)**: Lab dự án CT Shop sau Chương 8: tăng trưởng so tháng trước (LAG) và cùng kỳ năm ngoái (LAG 12) trên 21 tháng, bẫy WHERE chạy trước cửa sổ; tuần trống của Moleskine (generate_series + LEFT JOIN) và NULLIF chống chia cho 0.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: PostgreSQL — Luyện tập SQL chấm thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Câu hỏi nhiều bước với truy vấn con và CTE",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-4-cte-ham-cua-so-ct-shop",
+    "ten": "Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "Code Lab: PostgreSQL — Luyện tập SQL chấm thật",
+    "nguon": "292 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Chương 0 (Apache Kafka)\n- 0.4 — Kiểm tra: định vị lại (Docker)\n\n### Tự trả lời\n\n1. Khi nào dùng `async` có lợi, khi nào không?\n2. `EXPLAIN` và `EXPLAIN ANALYZE` khác nhau ở đâu?\n3. Vì sao container \"quên\" dữ liệu, và volume khác bind mount ở đâu?\n4. Một câu hỏi kinh doanh đi qua những tầng nào trước khi thành một con số trên dashboard?\n5. Vì sao thứ tự chỉ được đảm bảo trong một partition?\n6. Vì sao shuffle đắt, và làm sao hạn chế nó?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Chương 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ**: Mốc dự án 8/17 (sau Chương 8 — Hàm cửa sổ): Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 5 — CT Shop: một triệu đơn — chỉ mục và EXPLAIN**: Lab dự án CT Shop sau Chương 10: phóng cửa hàng lên 1 triệu đơn (tất định), rồi đo → đọc kế hoạch → sửa → đo lại: rà khoá ngoại thiếu chỉ mục, trang \"Đơn của tôi\" 98,8 ms → 0,19 ms (Seq Scan → chỉ mục tổ hợp customer_id,.\n- **Mốc dự án 10 — Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE**: Mốc dự án 10/17 (sau Chương 10 — EXPLAIN & bộ lập kế hoạch): Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-5-chi-muc-explain-ct-shop",
+    "ten": "Lab 5 — CT Shop: một triệu đơn — chỉ mục và EXPLAIN",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.5 — Kiểm tra Chương 8 (PostgreSQL)\n- 7.5 — Kiểm tra Chương 7 (PostgreSQL)\n\n### Tự trả lời\n\n1. Lấy đơn hàng mới nhất của mỗi khách bằng `ROW_NUMBER` như thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-8-5-quiz",
+    "ten": "8.5 — Kiểm tra Chương 8",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-7-5-quiz",
+    "ten": "7.5 — Kiểm tra Chương 7",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Thực hành chặng: Mô hình hoá & Kho dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mô hình hoá & Kho dữ liệu."
+  }
+ },
+ "Mô hình hoá & Kho dữ liệu › Kiểm tra chặng: Mô hình hoá & Kho dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 2 — Kho dữ liệu & star schema (Technology for BI Analysts)\n- Quiz 8 — BI hiện đại (Technology for BI Analysts)\n\n### Tự trả lời\n\n1. Grain của bảng fact doanh thu bán lẻ nên là gì, và vì sao quan trọng?\n2. `ref()` làm gì ngoài việc điền tên bảng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-quiz-2",
+    "ten": "Quiz 2 — Kho dữ liệu & star schema",
+    "nguon": "Technology for BI Analysts · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "TBI301c"
+   },
+   {
+    "href": "/courses/tbi301c-technology-for-bi-analysts/learn?lessonSlug=tbi301c-quiz-8",
+    "ten": "Quiz 8 — BI hiện đại",
+    "nguon": "Technology for BI Analysts · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "TBI301c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mô hình hoá & Kho dữ liệu › Thực hành chặng: Mô hình hoá & Kho dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mô hình hoá & Kho dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Thực hành chặng: Ingest: Batch, CDC & Streaming": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ingest: Batch, CDC & Streaming."
+  }
+ },
+ "Ingest: Batch, CDC & Streaming › Kiểm tra chặng: Ingest: Batch, CDC & Streaming": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. ETL vs ELT: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Xử lý luồng (Kafka Streams / Flink): nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ingest: Batch, CDC & Streaming › Thực hành chặng: Ingest: Batch, CDC & Streaming"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ingest: Batch, CDC & Streaming, phần nào cần học lại."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Thực hành chặng: Dữ liệu lớn & Lakehouse": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Dữ liệu lớn & Lakehouse."
+  }
+ },
+ "Dữ liệu lớn & Lakehouse › Kiểm tra chặng: Dữ liệu lớn & Lakehouse": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 3 — Spark & xử lý (Big Data)\n- Quiz 1 — Giới thiệu & Hadoop (Big Data)\n\n### Tự trả lời\n\n1. Vì sao thực thi lười lại có lợi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-quiz-3",
+    "ten": "Quiz 3 — Spark & xử lý",
+    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "BDI302c"
+   },
+   {
+    "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-quiz-1",
+    "ten": "Quiz 1 — Giới thiệu & Hadoop",
+    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "BDI302c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dữ liệu lớn & Lakehouse › Thực hành chặng: Dữ liệu lớn & Lakehouse"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Dữ liệu lớn & Lakehouse, phần nào cần học lại."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Thực hành chặng: Điều phối, Chất lượng & Vận hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Điều phối, Chất lượng & Vận hành."
+  }
+ },
+ "Điều phối, Chất lượng & Vận hành › Kiểm tra chặng: Điều phối, Chất lượng & Vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 3 — Làm sạch (Data Science)\n\n### Tự trả lời\n\n1. Vì sao task phải idempotent?\n2. Dữ liệu nhạy cảm cần xử lý khác dữ liệu thường ở những điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-quiz-3",
+    "ten": "Quiz 3 — Làm sạch",
+    "nguon": "Data Science · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Điều phối, Chất lượng & Vận hành › Thực hành chặng: Điều phối, Chất lượng & Vận hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Điều phối, Chất lượng & Vận hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: đường ống dữ liệu từ nguồn tới báo cáo": {
+  "body": "**Vì sao cần:** Dữ liệu đúng hôm nay chưa đủ. Ngày mai chạy lại phải vẫn đúng.\n\n### Yêu cầu\n\n- Nạp từ nguồn có thay đổi\n- Mô hình sao\n- Chạy lại không trùng\n- Kiểm chất lượng và cảnh báo\n\n### Làm từng bước\n\n1. Dựng nguồn và kho bằng Docker\n2. Viết bước nạp tăng dần\n3. Biến đổi bằng SQL\n4. Thêm kiểm chất lượng\n5. Đặt lịch, thử hỏng giữa chừng\n\n**Đạt khi:** chạy lại ba lần ra cùng kết quả, dữ liệu xấu bị chặn trước báo cáo.",
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Giải cứu luồng sự kiện LabFlow & Mốc dự án 0",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-8-1-window-la-gi",
+    "ten": "8.1 — Hàm cửa sổ là gì: tổng hợp mà không gộp dòng",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có đường ống dữ liệu chạy lại được và có kiểm chất lượng."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Bản ghi đến muộn xử lý thế nào?\n2. Vì sao cần tính idempotent?\n3. Bạn biết số liệu sai bằng cách nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: đường ống dữ liệu từ nguồn tới báo cáo"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

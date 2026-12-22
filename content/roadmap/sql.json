@@ -3252,7 +3252,10 @@
     "nguon": "Code Lab · luyện có chấm",
     "kieu": "code-lab"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Tiếp tục học › Tiếp tục học — SQL nâng cao": {
   "body": "Sau khi nắm SQL nền tảng, hướng đi tiếp theo tuỳ mục tiêu nghề nghiệp của bạn.\n\n### Các hướng\n- **Backend / ứng dụng**: thiết kế lược đồ, migration, ORM, giao dịch và đồng thời, connection pool, tối ưu truy vấn. Đọc kỹ `EXPLAIN`, chuyên sâu index.\n- **Phân tích dữ liệu / BI**: window function nâng cao, CTE, mô hình hoá dữ liệu (star schema), kho dữ liệu, công cụ BI, dbt.\n- **Quản trị DB (DBA/DevOps)**: sao lưu và phục hồi, nhân bản, giám sát, vacuum/bảo trì, bảo mật, nâng cấp phiên bản.\n- **Kỹ sư dữ liệu**: ETL/ELT, luồng dữ liệu, lưu trữ cột, hệ phân tán.\n\n### Việc nên làm ngay\n- Làm một dự án nhỏ từ đầu: thiết kế lược đồ, nạp dữ liệu, viết báo cáo, thêm index, đo hiệu năng.\n- Luyện bài SQL phỏng vấn kinh điển (top N, luỹ kế, khử trùng, gaps and islands).\n- Chọn một hệ quản trị và đào sâu (PostgreSQL là điểm xuất phát tốt), rồi học phần khác biệt của hệ khác.\n\n### Lưu ý\nĐừng cố học mọi thứ cùng lúc: hiểu thật chắc thứ tự thực thi truy vấn, JOIN, index và giao dịch sẽ giúp ích hơn mọi công cụ nâng cao.",
@@ -3400,5 +3403,620 @@
     "ma": "DBI202"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 1 — Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy**: Mốc dự án 1/17 (sau Chương 1 — Vì sao PostgreSQL tồn tại): Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 2 — Kiểu dữ liệu cho từng cột, kèm lý do**: Mốc dự án 2/17 (sau Chương 2 — Kiểu dữ liệu): Kiểu dữ liệu cho từng cột, kèm lý do — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này**: Mốc dự án 17/17 (sau Chương 17 — SQL Server · MySQL · PostgreSQL · MongoDB): Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy",
+    "nguon": "PostgreSQL · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Kiểu dữ liệu cho từng cột, kèm lý do",
+    "nguon": "PostgreSQL · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (PostgreSQL)\n- 2.5 — Kiểm tra Chương 2 (PostgreSQL)\n\n### Tự trả lời\n\n1. Khoá chính khác khoá ngoại ở điểm nào?\n2. Quan hệ nhiều-nhiều giữa sinh viên và môn học được lưu thế nào?\n3. `CREATE TABLE` thuộc nhóm lệnh nào?\n4. Vì sao không dùng `FLOAT` cho số tiền?\n5. Cột `tags` chứa \"sql,db,web\" vi phạm dạng chuẩn nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-1-5-quiz",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "PostgreSQL · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-2-5-quiz",
+    "ten": "2.5 — Kiểm tra Chương 2",
+    "nguon": "PostgreSQL · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "DDL — Định nghĩa dữ liệu › Thực hành chặng: DDL — Định nghĩa dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 1 — CT Shop: từ ERD tới lược đồ chạy được**: Lab dự án CT Shop sau Chương 3: đọc ERD 8 bảng, viết CREATE TABLE đủ khoá chính/ngoại, UNIQUE, CHECK, DEFAULT, identity, ON DELETE; chạy tệp kiểm phá từng ràng buộc (output lỗi thật) và so dấu vân tay với lược đồ chuẩn.\n- **Mốc dự án 3 — Lược đồ: bảng và ràng buộc từ chối dữ liệu sai**: Mốc dự án 3/17 (sau Chương 3 — Bảng, ràng buộc & thiết kế lược đồ): Lược đồ: bảng và ràng buộc từ chối dữ liệu sai — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 9 — CT Shop capstone: API cho app di động (Node + Prisma)**: Lab cuối khoá sau Chương 16: app Node 22 + Prisma 5.22 + Express 5 trên CT Shop 302.000 đơn — role owner/app + timeout, db pull + baseline 0_init sửa tay (11 CHECK, IDENTITY) + resolve --applied, BigInt/Decimal, keyset,.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-1-luoc-do-ct-shop",
+    "ten": "Lab 1 — CT Shop: từ ERD tới lược đồ chạy được",
+    "nguon": "PostgreSQL · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Lược đồ: bảng và ràng buộc từ chối dữ liệu sai",
+    "nguon": "PostgreSQL · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-9-capstone-node-prisma-ct-shop",
+    "ten": "Lab 9 — CT Shop capstone: API cho app di động (Node + Prisma)",
+    "nguon": "PostgreSQL · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng DDL — Định nghĩa dữ liệu."
+  }
+ },
+ "DDL — Định nghĩa dữ liệu › Kiểm tra chặng: DDL — Định nghĩa dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.5 — Kiểm tra Chương 3 (PostgreSQL)\n- 16.5 — Kiểm tra Chương 16 (PostgreSQL)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-3-5-quiz",
+    "ten": "3.5 — Kiểm tra Chương 3",
+    "nguon": "PostgreSQL · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-16-5-quiz",
+    "ten": "16.5 — Kiểm tra Chương 16",
+    "nguon": "PostgreSQL · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "DDL — Định nghĩa dữ liệu › Thực hành chặng: DDL — Định nghĩa dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng DDL — Định nghĩa dữ liệu, phần nào cần học lại."
+  }
+ },
+ "DML — Thao tác dữ liệu › Thực hành chặng: DML — Thao tác dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 2 — CT Shop: đổ dữ liệu, đặt câu hỏi**: Lab dự án CT Shop sau Chương 4: nạp 48 sản phẩm, 300 khách, 2.000 đơn bằng \\copy từ CSV + INSERT nhiều dòng + RETURNING, UPSERT bảng giá với ON CONFLICT/EXCLUDED, 10 truy vấn một bảng có đáp án thật (bẫy NULL, BETWEEN, p.\n- **Mốc dự án 4 — Dữ liệu mẫu và những truy vấn đầu tiên**: Mốc dự án 4/17 (sau Chương 4 — Chèn & truy vấn): Dữ liệu mẫu và những truy vấn đầu tiên — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)**: Lab dự án CT Shop sau Chương 6: báo cáo 9 tháng 2026 cho buổi họp — doanh thu theo tháng (date_trunc), theo danh mục (JOIN 5 bảng + self-join, đối chiếu tổng 411.147.000 đ), khách chưa mua (LEFT JOIN … IS NULL vs NOT EXI.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-2-nap-truy-van-ct-shop",
+    "ten": "Lab 2 — CT Shop: đổ dữ liệu, đặt câu hỏi",
+    "nguon": "PostgreSQL · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Dữ liệu mẫu và những truy vấn đầu tiên",
+    "nguon": "PostgreSQL · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-3-bao-cao-doanh-thu-ct-shop",
+    "ten": "Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng DML — Thao tác dữ liệu."
+  }
+ },
+ "DML — Thao tác dữ liệu › Kiểm tra chặng: DML — Thao tác dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.5 — Kiểm tra Chương 4 (PostgreSQL)\n- 6.5 — Kiểm tra Chương 6 (PostgreSQL)\n\n### Tự trả lời\n\n1. Vì sao cần `ORDER BY` kèm `LIMIT`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-4-5-quiz",
+    "ten": "4.5 — Kiểm tra Chương 4",
+    "nguon": "PostgreSQL · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "DML — Thao tác dữ liệu › Thực hành chặng: DML — Thao tác dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng DML — Thao tác dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Truy vấn tổng hợp › Thực hành chặng: Truy vấn tổng hợp": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 6 — Báo cáo: tổng hợp và gom nhóm**: Mốc dự án 6/17 (sau Chương 6 — Tổng hợp & gom nhóm): Báo cáo: tổng hợp và gom nhóm — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Báo cáo: tổng hợp và gom nhóm",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Truy vấn tổng hợp."
+  }
+ },
+ "Truy vấn tổng hợp › Kiểm tra chặng: Truy vấn tổng hợp": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Trắc nghiệm Chương 5 (Prisma ORM)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/prisma-orm/learn?lessonSlug=pr-5-6-quiz",
+    "ten": "5.6 — Trắc nghiệm Chương 5",
+    "nguon": "Prisma ORM · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Truy vấn tổng hợp › Thực hành chặng: Truy vấn tổng hợp"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Truy vấn tổng hợp, phần nào cần học lại."
+  }
+ },
+ "JOIN & Subquery › Thực hành chặng: JOIN & Subquery": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 5 — JOIN cho từng màn hình chính**: Mốc dự án 5/17 (sau Chương 5 — JOIN): JOIN cho từng màn hình chính — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 7 — Câu hỏi nhiều bước với truy vấn con và CTE**: Mốc dự án 7/17 (sau Chương 7 — Truy vấn con & CTE): Câu hỏi nhiều bước với truy vấn con và CTE — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-5",
+    "ten": "🛠 Mốc dự án 5 — JOIN cho từng màn hình chính",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Câu hỏi nhiều bước với truy vấn con và CTE",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng JOIN & Subquery."
+  }
+ },
+ "JOIN & Subquery › Kiểm tra chặng: JOIN & Subquery": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.5 — Kiểm tra Chương 5 (PostgreSQL)\n- 7.5 — Kiểm tra Chương 7 (PostgreSQL)\n\n### Tự trả lời\n\n1. Khác biệt giữa điều kiện trong `ON` và trong `WHERE` khi dùng `LEFT JOIN` là gì?\n2. Vì sao `x NOT IN (SELECT col ...)` nguy hiểm khi `col` có `NULL`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-7-5-quiz",
+    "ten": "7.5 — Kiểm tra Chương 7",
+    "nguon": "PostgreSQL · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "JOIN & Subquery › Thực hành chặng: JOIN & Subquery"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng JOIN & Subquery, phần nào cần học lại."
+  }
+ },
+ "View & Index › Thực hành chặng: View & Index": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — CT Shop: đặt hàng an toàn — giao dịch, hàm, trigger, view**: Lab dự án CT Shop sau Chương 12 (shop cỡ chuẩn 2.000 đơn): sổ kho lệch 48/48 sản phẩm ⇒ dòng adjust mở sổ trong một giao dịch + trigger AFTER UPDATE OF stock ghi stock_movement cho mọi lần đổi tồn (lý do/mã đơn qua set_c.\n- **Mốc dự án 12 — Trigger, hàm và view**: Mốc dự án 12/17 (sau Chương 12 — Hàm, trigger & view): Trigger, hàm và view — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn**: Mốc dự án 9/17 (sau Chương 9 — Chỉ mục): Kế hoạch chỉ mục xuất phát từ truy vấn của bạn — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-6-dat-hang-an-toan-ct-shop",
+    "ten": "Lab 6 — CT Shop: đặt hàng an toàn — giao dịch, hàm, trigger, view",
+    "nguon": "PostgreSQL · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Trigger, hàm và view",
+    "nguon": "PostgreSQL · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng View & Index."
+  }
+ },
+ "View & Index › Kiểm tra chặng: View & Index": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 12.5 — Kiểm tra Chương 12 (PostgreSQL)\n- 9.5 — Kiểm tra Chương 9 (PostgreSQL)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-5-quiz",
+    "ten": "12.5 — Kiểm tra Chương 12",
+    "nguon": "PostgreSQL · Chương 12",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-5-quiz",
+    "ten": "9.5 — Kiểm tra Chương 9",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "View & Index › Thực hành chặng: View & Index"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng View & Index, phần nào cần học lại."
+  }
+ },
+ "Transactions & Bảo mật › Thực hành chặng: Transactions & Bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời**: Mốc dự án 11/17 (sau Chương 11 — Giao dịch & đồng thời): Thao tác then chốt, an toàn khi đồng thời — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
+    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Sao lưu và diễn tập khôi phục",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Transactions & Bảo mật."
+  }
+ },
+ "Transactions & Bảo mật › Kiểm tra chặng: Transactions & Bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.5 — Kiểm tra Chương 11 (PostgreSQL)\n- 15.5 — Kiểm tra Chương 15 (PostgreSQL)\n\n### Tự trả lời\n\n1. Chữ cái nào trong ACID liên quan đến việc không mất dữ liệu khi mất điện?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-5-quiz",
+    "ten": "11.5 — Kiểm tra Chương 11",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-5-quiz",
+    "ten": "15.5 — Kiểm tra Chương 15",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Transactions & Bảo mật › Thực hành chặng: Transactions & Bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Transactions & Bảo mật, phần nào cần học lại."
+  }
+ },
+ "Tối ưu hiệu năng › Thực hành chặng: Tối ưu hiệu năng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 5 — CT Shop: một triệu đơn — chỉ mục và EXPLAIN**: Lab dự án CT Shop sau Chương 10: phóng cửa hàng lên 1 triệu đơn (tất định), rồi đo → đọc kế hoạch → sửa → đo lại: rà khoá ngoại thiếu chỉ mục, trang \"Đơn của tôi\" 98,8 ms → 0,19 ms (Seq Scan → chỉ mục tổ hợp customer_id,.\n- **Mốc dự án 10 — Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE**: Mốc dự án 10/17 (sau Chương 10 — EXPLAIN & bộ lập kế hoạch): Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-5-chi-muc-explain-ct-shop",
+    "ten": "Lab 5 — CT Shop: một triệu đơn — chỉ mục và EXPLAIN",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Tìm và sửa truy vấn chậm nhất bằng EXPLAIN ANALYZE",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tối ưu hiệu năng."
+  }
+ },
+ "Tối ưu hiệu năng › Kiểm tra chặng: Tối ưu hiệu năng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.5 — Kiểm tra Chương 10 (PostgreSQL)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-10-5-quiz",
+    "ten": "10.5 — Kiểm tra Chương 10",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tối ưu hiệu năng › Thực hành chặng: Tối ưu hiệu năng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tối ưu hiệu năng, phần nào cần học lại."
+  }
+ },
+ "SQL nâng cao › Thực hành chặng: SQL nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)**: Lab dự án CT Shop sau Chương 8: tăng trưởng so tháng trước (LAG) và cùng kỳ năm ngoái (LAG 12) trên 21 tháng, bẫy WHERE chạy trước cửa sổ; tuần trống của Moleskine (generate_series + LEFT JOIN) và NULLIF chống chia cho 0.\n- **Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ**: Mốc dự án 8/17 (sau Chương 8 — Hàm cửa sổ): Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 7 — CT Shop: JSONB attributes and an accent-free search box**: Lab 7 sau Chương 13: nhập và làm sạch 48 tài liệu JSON thông số vào product.attrs (bẫy độ ưu tiên ||, CHECK IS JSON OBJECT + jsonb_typeof, jsonb_set/jsonb_strip_nulls/jsonb_set_lax), sàn 60.000 tin đăng với bộ lọc @> trê.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-4-cte-ham-cua-so-ct-shop",
+    "ten": "Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Xếp hạng, cộng dồn và so sánh bằng hàm cửa sổ",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-7-jsonb-tim-kiem-ct-shop",
+    "ten": "Lab 7 — CT Shop: JSONB attributes and an accent-free search box",
+    "nguon": "PostgreSQL · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng SQL nâng cao."
+  }
+ },
+ "SQL nâng cao › Kiểm tra chặng: SQL nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.5 — Kiểm tra Chương 8 (PostgreSQL)\n- 13.5 — Kiểm tra Chương 13 (PostgreSQL)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-8-5-quiz",
+    "ten": "8.5 — Kiểm tra Chương 8",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-13-5-quiz",
+    "ten": "13.5 — Kiểm tra Chương 13",
+    "nguon": "PostgreSQL · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "SQL nâng cao › Thực hành chặng: SQL nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng SQL nâng cao, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 14 — Kết nối từ ứng dụng với pool và quyền tối thiểu**: Mốc dự án 14/17 (sau Chương 14 — Kết nối, pool & vận hành): Kết nối từ ứng dụng với pool và quyền tối thiểu — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 16 — Sẵn sàng production: checklist và migration**: Mốc dự án 16/17 (sau Chương 16 — PostgreSQL trên production): Sẵn sàng production: checklist và migration — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: MongoDB**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Kết nối từ ứng dụng với pool và quyền tối thiểu",
+    "nguon": "PostgreSQL · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Sẵn sàng production: checklist và migration",
+    "nguon": "PostgreSQL · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/mongodb",
+    "ten": "Code Lab: MongoDB",
+    "nguon": "70 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 14.5 — Kiểm tra Chương 14 (PostgreSQL)\n- 17.5 — Kiểm tra Chương 17 (PostgreSQL)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-5-quiz",
+    "ten": "14.5 — Kiểm tra Chương 14",
+    "nguon": "PostgreSQL · Chương 14",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-5-quiz",
+    "ten": "17.5 — Kiểm tra Chương 17",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: kho dữ liệu cửa hàng một triệu đơn": {
+  "body": "**Vì sao cần:** Truy vấn chỉ thú vị khi dữ liệu đủ lớn để chậm.\n\n### Yêu cầu\n\n- Lược đồ có ràng buộc\n- Dữ liệu mẫu lớn\n- Mười truy vấn báo cáo\n- Hai truy vấn chậm được sửa có số đo\n\n### Làm từng bước\n\n1. Thiết kế và tạo bảng\n2. Sinh dữ liệu\n3. Viết báo cáo có hàm cửa sổ\n4. Đọc EXPLAIN ANALYZE, thêm chỉ mục\n5. Sao lưu và khôi phục\n\n**Đạt khi:** hai truy vấn nhanh hơn ít nhất 10 lần, giải thích được bằng kế hoạch truy vấn.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-10-1-doc-explain",
+    "ten": "10.1 — Đọc một plan: EXPLAIN vs EXPLAIN ANALYZE",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-3-khong-dung-selectivity-partial",
+    "ten": "9.3 — Khi chỉ mục KHÔNG được dùng, độ chọn lọc & partial index",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế, truy vấn và tối ưu được một cơ sở dữ liệu lớn."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Chỉ mục nào bạn đã xoá?\n2. Khi nào LEFT JOIN cho số sai?\n3. Giao dịch nào cần khoá?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: kho dữ liệu cửa hàng một triệu đơn"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

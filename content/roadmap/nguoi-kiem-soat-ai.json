@@ -1193,5 +1193,189 @@
     "6 · Bảo mật và hiệu năng › Dự án: báo cáo sẵn sàng phát hành"
    ]
   }
+ },
+ "1 · Trách nhiệm và bằng chứng › Kiểm tra chặng: Trách nhiệm & bằng chứng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.8 — Kiểm tra Chương 2 (IDE & Developer Toolbox)\n- 1.8 — Kiểm tra Chương 1 (Solo Team Project: Run a 5-Role Software Project like a Company)\n\n### Tự trả lời\n\n1. Giả định nào nguy hiểm nhất nếu sai?\n2. Ai được duyệt thay đổi ở phần thanh toán?\n3. Trường nào dễ bị sót nhất?\n4. Dòng nào trong sổ là niềm tin chứ chưa phải bằng chứng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-2-7-quiz",
+    "ten": "2.8 — Kiểm tra Chương 2",
+    "nguon": "IDE & Developer Toolbox · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-1-quiz",
+    "ten": "1.8 — Kiểm tra Chương 1",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Trách nhiệm & bằng chứng đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Yêu cầu kiểm được › Kiểm tra chặng: Yêu cầu kiểm được": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.9 — Kiểm tra Chương 4 (Solo Team Project: Run a 5-Role Software Project like a Company)\n- 2.6 — Kiểm tra Chương 2 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Ai được huỷ hộ người khác?\n2. Lượt nào rủi ro nhất?\n3. Test nào bắt được lỗi AI thật sự mắc?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Yêu cầu kiểm được đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Đọc và soát code › Kiểm tra chặng: Đọc & soát code": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.7 — Kiểm tra Chương 2 (Legacy Code: Reading, Testing and Refactoring)\n- 6.7 — Kiểm tra Chương 6 (Solo Team Project: Run a 5-Role Software Project like a Company)\n\n### Tự trả lời\n\n1. Tệp nào thay đổi mà bạn không ngờ?\n2. Gói mới thêm vào do ai duy trì?\n3. Tệp nào được nhiều nơi gọi nhất?\n4. Hành vi lạ nào bạn phát hiện khi viết test?\n5. Phát hiện nào chỉ tìm ra khi chạy thật?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-7-quiz",
+    "ten": "2.7 — Kiểm tra Chương 2",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-6-quiz",
+    "ten": "6.7 — Kiểm tra Chương 6",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Đọc & soát code đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Kiểm thử › Kiểm tra chặng: Kiểm thử": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 8 — 10 câu tình huống (Testing)\n- Kiểm tra Chương 7 — 10 câu tình huống (Testing)\n\n### Tự trả lời\n\n1. Chức năng nào hỏng sẽ mất tiền hoặc dữ liệu?\n2. Đột biến nào thoát?\n3. Ô nào hiện đang hở?\n4. Trạng thái nào thường bị quên?\n5. Cổng nào chậm nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-8-6-quiz",
+    "ten": "Kiểm tra Chương 8 — 10 câu tình huống",
+    "nguon": "Testing · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-6-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "Testing · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Kiểm thử đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Lỗi, log và vận hành › Kiểm tra chặng: Lỗi, log & vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.6 — Kiểm tra Chương 10 (Debugging Methodically)\n- 2.8 — Kiểm tra Chương 2 (Reading & Mastering Logs A–Z)\n\n### Tự trả lời\n\n1. Thông tin nào thu hẹp phạm vi nhanh nhất?\n2. Mã yêu cầu giúp gì khi có 3 dịch vụ?\n3. Bước nào không quay lui được?\n4. Cảnh báo nào bạn sẽ xoá?\n5. Mất bao lâu để phát hiện, bao lâu để khôi phục?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-6-quiz",
+    "ten": "10.6 — Kiểm tra Chương 10",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-2-8-quiz",
+    "ten": "2.8 — Kiểm tra Chương 2",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Lỗi, log & vận hành đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Bảo mật và hiệu năng › Kiểm tra chặng: Bảo mật & hiệu năng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Kiểm tra Chương 11 (Web Security)\n- 10.6 — Kiểm tra Chương 10 (Web Security)\n\n### Tự trả lời\n\n1. Trường nào trong phản hồi không ai cần?\n2. Cảnh báo nào thật sự khai thác được?\n3. p95 nói điều gì trung bình giấu đi?\n4. Rủi ro nào bạn chấp nhận?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-6-quiz",
+    "ten": "11.6 — Kiểm tra Chương 11",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-10-6-quiz",
+    "ten": "10.6 — Kiểm tra Chương 10",
+    "nguon": "Web Security · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Bảo mật & hiệu năng đã nắm, phần nào cần học lại."
+  }
+ },
+ "7 · Đo chất lượng của chính AI › Kiểm tra chặng: Đo chất lượng AI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Building AI Apps with LLMs)\n- 7.6 — Kiểm tra Chương 7 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Khi nào chênh lệch 2 câu không có ý nghĩa?\n2. Câu nào có hai cách trả lời đúng?\n3. Hành động nào phải có người bấm xác nhận?\n4. Nhóm nào tệ đi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Đo chất lượng AI đã nắm, phần nào cần học lại."
+  }
+ },
+ "8 · Bảo trì và nâng cấp dài hạn › Kiểm tra chặng: Bảo trì dài hạn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.7 — Kiểm tra Chương 8 (Solo Team Project: Run a 5-Role Software Project like a Company)\n- 5.6 — Kiểm tra Chương 5 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Phụ thuộc nào rủi ro nhất nếu ngừng được duy trì?\n2. Phương án nào đã bị loại, vì sao?\n3. Lỗi nào nặng nhất bạn tìm ra?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-8-quiz",
+    "ten": "8.7 — Kiểm tra Chương 8",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Bảo trì dài hạn đã nắm, phần nào cần học lại."
+  }
  }
 }

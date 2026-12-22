@@ -4983,7 +4983,10 @@
     "nguon": "API & System Design · Chương 6",
     "kieu": "lab"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Thực hành có kiểm soát › picoCTF / VulnHub": {
   "body": "**picoCTF** là cuộc thi và kho bài tập an ninh mạng dành cho người mới, do Đại học Carnegie Mellon tổ chức; các bài có độ khó tăng dần và có thể luyện quanh năm. **VulnHub** là kho các máy ảo cố ý chứa lỗ hổng, bạn tải về chạy cục bộ trong môi trường cô lập để luyện tay. Hãy kiểm tra trạng thái hoạt động và nội dung hiện tại trên trang chính thức vì dự án cộng đồng có thể thay đổi.\n\n### Ý chính\n- picoCTF chia theo chủ đề: web, forensics, mật mã, reverse engineering, binary exploitation, kỹ năng chung; phù hợp học sinh, sinh viên mới bắt đầu, có gợi ý (hint) từng bước.\n- VulnHub: mục tiêu thường là chiếm quyền trong máy ảo rồi tìm flag; luyện quy trình đầy đủ từ trinh sát tới leo thang đặc quyền, trong mạng host-only hoặc nội bộ không nối Internet.\n- Cách thiết lập an toàn: dùng trình ảo hóa, đặt card mạng chế độ host-only/internal, snapshot trước khi thử.\n- Sau mỗi bài hãy viết lại: lỗ hổng là gì, vì sao tồn tại, cách vá.\n\n### Lỗi hay gặp\nĐể máy ảo có lỗ hổng nối thẳng vào mạng nhà hoặc Internet; chỉ làm bài dễ lặp lại mà không tăng độ khó."
@@ -5527,5 +5530,468 @@
     "ma": "AIC211"
    }
   ]
+ },
+ "Kỹ năng IT nền tảng › Thực hành chặng: Kỹ năng IT nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — Điều tra sự cố, ống dẫn log và xử lý văn bản cho LabFlow**: Thực hành tổng hợp Chương 3 trong ca điều tra bão lỗi 500/502 của LabFlow v2.1: làm chủ dòng chuẩn và chuyển hướng (2>&1, tee, noclobber, heredoc, fd 3), ống dẫn/PIPESTATUS/pipefail/xargs -0, lọc sự cố bằng grep -E/-F/-F.\n- **Lab 2 — Con đường đi vào LabFlow: kế hoạch địa chỉ, bản đồ đường đi, NAT và hai sự cố**: Lab chương 2 (phần 2 dự án xuyên khoá): lên kế hoạch địa chỉ VLSM cho văn phòng LabFlow, vẽ đường đi từ nhà và từ 4G tới cổng LabFlow kèm chủ sở hữu và AS từng chặng, giải thích máy chủ thấy địa chỉ nào và vì sao, mở cổn.\n- **N1.B — Thực hành + Thuật ngữ + Tóm tắt · Nâng cao 1: ảo hoá, container, bảng trang lồng, di trú trực tiếp**: 7 bài tập về ảo hoá và đám mây có lời giải chạy thật trên Linux: tính số lần đọc bảng trang lồng và chi phí khi TLB hụt (kèm hình do bộ mô phỏng vẽ), phân loại lệnh đặc quyền và nhạy cảm và xem lệnh nào làm x86 cũ chạy s.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-lab-3",
+    "ten": "🧪 Lab 3 — Điều tra sự cố, ống dẫn log và xử lý văn bản cho LabFlow",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-6-lab-duong-vao-labflow",
+    "ten": "Lab 2 — Con đường đi vào LabFlow: kế hoạch địa chỉ, bản đồ đường đi, NAT và hai sự cố",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/operating-systems/learn?lessonSlug=osg202-on-n1",
+    "ten": "N1.B — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Nâng cao 1: ảo hoá, container, bảng trang lồng, di trú trực tiếp",
+    "nguon": "Operating Systems · Nâng cao 1 — Ảo hoá & đám mây (chủ đề th",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "OSG202"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kỹ năng IT nền tảng."
+  }
+ },
+ "Kỹ năng IT nền tảng › Kiểm tra chặng: Kỹ năng IT nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Linux & Bash)\n- 14.9 — Kiểm tra Chương 14: Windows và macOS cho lập trình viên (Operating Systems for Developers)\n\n### Tự trả lời\n\n1. Viết script đọc file log và in ra 10 dòng có chứa từ \"error\".\n2. Khác nhau giữa NAT và Host-only?\n3. Registry dùng để làm gì và vì sao kẻ tấn công quan tâm?\n4. `/etc/passwd` chứa gì, có chứa mật khẩu không?\n5. Quyền `rwxr-x---` nghĩa là gì?\n6. Vì sao thứ tự luật trong một chuỗi quan trọng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-9-quiz",
+    "ten": "14.9 — Kiểm tra Chương 14: Windows và macOS cho lập trình viên",
+    "nguon": "Operating Systems for Developers · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kỹ năng IT nền tảng › Thực hành chặng: Kỹ năng IT nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kỹ năng IT nền tảng, phần nào cần học lại."
+  }
+ },
+ "Mạng máy tính › Thực hành chặng: Mạng máy tính": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố**: Lab chương 3 (phần 3 dự án xuyên khoá): vẽ bản đồ ủy quyền của LabFlow, thêm bản ghi cho đợt ra mắt mà không làm hỏng vùng, chuyển api sang máy chủ mới theo đúng thứ tự TTL và đo lại, chẩn đoán hai sự cố cài sẵn (ủy quyề.\n- **Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa**: Lab chương 1 (phần 1 dự án xuyên khoá): chứng minh hay bác bỏ hai khẳng định của đồng đội bằng bản bắt gói — bản đồ 5 máy, 4 tầng của request, MAC/TTL đổi qua router, ARP, kết nối nginx → API, và sửa lỗi 502 do gắn 127.0.\n- **Lab 11 — Chẩn đoán một sự cố của LabFlow theo tầng: bắt, theo, đo, đi bảng kiểm**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-6-lab-dns-labflow",
+    "ten": "Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-6-lab-giai-phau-request",
+    "ten": "Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-5-lab-chan-doan",
+    "ten": "Lab 11 — Chẩn đoán một sự cố của LabFlow theo tầng: bắt, theo, đo, đi bảng kiểm",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mạng máy tính."
+  }
+ },
+ "Mạng máy tính › Kiểm tra chặng: Mạng máy tính": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 2: địa chỉ IP, định tuyến và NAT (Networking for Developers)\n- Quiz — Chương 3: DNS tới tận gốc (Networking for Developers)\n\n### Tự trả lời\n\n1. Switch và router làm việc ở tầng nào?\n2. VPN bảo vệ đoạn nào của đường đi, đoạn nào không?\n3. Vì sao không nên mở RDP ra Internet?\n4. `dig +trace` cho thấy điều gì mà `dig` thường không cho?\n5. Vì sao traceroute thay đổi TTL?\n6. SRTP bảo vệ phần nào của cuộc gọi, phần nào cần TLS?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-7-quiz",
+    "ten": "Quiz — Chương 2: địa chỉ IP, định tuyến và NAT",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-7-quiz",
+    "ten": "Quiz — Chương 3: DNS tới tận gốc",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mạng máy tính › Thực hành chặng: Mạng máy tính"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mạng máy tính, phần nào cần học lại."
+  }
+ },
+ "Nền tảng An ninh › Thực hành chặng: Nền tảng An ninh": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.5 — Lab 1: Injection & Phòng thủ nhiều lớp + Mốc dự án 1**: Thực hành tổng hợp phá, vá và viết test hồi quy cho 4 lỗ hổng Injection của Chương 1 (SQLi, NoSQL/ORM, Command Injection/Path Traversal, Defence in Depth) và hoàn thành Mốc dự án 1.\n- **Lab 6 — Siết HTTPS của LabFlow: chứng minh, đọc chuỗi, giải mã, chẩn đoán**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 8 — Kiểm ID token của LabFlow API**: Lab Chương 8, thang 10 điểm (đạt 7) chấm bằng máy: viết phần xác minh ID token của client — bảy phép kiểm (bài 8.4) dạng một hàm thuần verifyIdToken(payload, ctx). Chữ ký kiểm ở nơi khác, kết quả truyền vào signatureVali.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Injection & Phòng thủ nhiều lớp + 🛠 Mốc dự án 1",
+    "nguon": "Web Security · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-5-lab-tls-labflow",
+    "ten": "Lab 6 — Siết HTTPS của LabFlow: chứng minh, đọc chuỗi, giải mã, chẩn đoán",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-8-7-lab-id-token",
+    "ten": "Lab 8 — Kiểm ID token của LabFlow API",
+    "nguon": "Authentication · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng An ninh."
+  }
+ },
+ "Nền tảng An ninh › Kiểm tra chặng: Nền tảng An ninh": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Chương 0 (Web Security)\n- Quiz — Chương 6: TLS và chứng chỉ (Networking for Developers)\n\n### Tự trả lời\n\n1. Ransomware ảnh hưởng chủ yếu tới trụ cột nào?\n2. Hash khác mã hoá thế nào?\n3. Vì sao TLS không mã hoá toàn bộ dữ liệu bằng RSA mà dùng thêm khoá đối xứng?\n4. Vì sao dùng TGT giúp người dùng không phải nhập lại mật khẩu?\n5. OAuth và OIDC khác nhau ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Chương 0",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-6-quiz",
+    "ten": "Quiz — Chương 6: TLS và chứng chỉ",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng An ninh › Thực hành chặng: Nền tảng An ninh"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng An ninh, phần nào cần học lại."
+  }
+ },
+ "Mối đe doạ & Tấn công › Thực hành chặng: Mối đe doạ & Tấn công": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.5 — Lab 2: XSS & Strict CSP + Mốc dự án 2**: Thực hành tổng hợp phá, vá và viết test hồi quy cho 4 lớp lỗ hổng XSS và CSP của Chương 2 (Stored/Reflected/DOM XSS, React/Next.js, Markdown/HTML sanitisation, Strict CSP) và hoàn thành Mốc dự án 2.\n- **6.5 — Lab 6: SSRF, Tải file, Parsing & DoS + Mốc dự án 6**: Thực hành tổng hợp phá, vá và chấm điểm tự động 10/10 cho 4 trụ cột Chương 6 (SSRF danh sách trắng + ghim IP, tải file theo magic bytes + sở hữu key R2/S3, chặn XXE/Prototype Pollution/HMAC, chống ReDoS/bom giải nén/phân.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: XSS & Strict CSP + 🛠 Mốc dự án 2",
+    "nguon": "Web Security · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-6-5-lab",
+    "ten": "6.5 — 🧪 Lab 6: SSRF, Tải file, Parsing & DoS + 🛠 Mốc dự án 6",
+    "nguon": "Web Security · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mối đe doạ & Tấn công."
+  }
+ },
+ "Mối đe doạ & Tấn công › Kiểm tra chặng: Mối đe doạ & Tấn công": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 5 — Mã độc & tấn công (Introduction to Information Assurance)\n- 13.5 — Kiểm tra Chương 13 (Operating Systems for Developers)\n\n### Tự trả lời\n\n1. Vì sao khẩn cấp và uy quyền là hai đòn tâm lý hiệu quả?\n2. Vì sao Broken Access Control không thể chỉ chặn ở giao diện?\n3. Điểm khác nhau cốt lõi giữa worm và trojan?\n4. Vì sao prepared statement ngăn được SQL injection?\n5. Vì sao ghi đè địa chỉ trả về lại nguy hiểm?\n6. Với PaaS, ai chịu trách nhiệm vá hệ điều hành? Ai chịu trách nhiệm quyền truy cập dữ liệu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/iao201c-introduction-to-information-assurance/learn?lessonSlug=iao201c-quiz-5",
+    "ten": "Quiz 5 — Mã độc & tấn công",
+    "nguon": "Introduction to Information Assurance · Chapter 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "IAO201c"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-5-quiz",
+    "ten": "13.5 — Kiểm tra Chương 13",
+    "nguon": "Operating Systems for Developers · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mối đe doạ & Tấn công › Thực hành chặng: Mối đe doạ & Tấn công"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mối đe doạ & Tấn công, phần nào cần học lại."
+  }
+ },
+ "Kiểm thử xâm nhập (Pentest) › Thực hành chặng: Kiểm thử xâm nhập": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **3.5 — Lab 3: Phân quyền hỏng & Ma trận Test + Mốc dự án 3**: Thực hành tổng hợp phá, vá và viết bộ test ma trận phân quyền cho 4 nhóm lỗ hổng Chương 3 (IDOR/BOLA, RBAC/BFLA & thu hồi phiên, Mass Assignment/BOPLA, Ma trận Vai trò × Endpoint & cổng phủ tuyến) và hoàn thành Mốc dự án.\n- **11.5 — Lab chương 11: Tổng duyệt Phá–Vá–Test–Báo cáo + Mốc dự án 11**: Tổng hợp trọn quy trình Chương 11 trên ứng dụng thử ClinicBook v2 (tìm 10 lỗ hổng C01–C10, vá tận gốc, khoá CI bằng 12 test node:test + ma trận phân quyền, chụp bằng chứng đã che và duyệt báo cáo 12 chương), kèm Mốc dự á.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-5-lab",
+    "ten": "3.5 — 🧪 Lab 3: Phân quyền hỏng & Ma trận Test + 🛠 Mốc dự án 3",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-5-lab",
+    "ten": "11.5 — 🧪 Lab chương 11: Tổng duyệt Phá–Vá–Test–Báo cáo + 🛠 Mốc dự án 11",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiểm thử xâm nhập."
+  }
+ },
+ "Kiểm thử xâm nhập (Pentest) › Kiểm tra chặng: Kiểm thử xâm nhập": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra Chương 3 (Web Security)\n\n### Tự trả lời\n\n1. Vì sao phải có RoE bằng văn bản trước khi chạm vào hệ thống?\n2. Ba mục tối thiểu phải có trong một RoE là gì?\n3. Vì sao tin tuyển dụng của một công ty có thể là nguồn OSINT giá trị?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiểm thử xâm nhập (Pentest) › Thực hành chặng: Kiểm thử xâm nhập"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiểm thử xâm nhập, phần nào cần học lại."
+  }
+ },
+ "Vận hành An ninh (SecOps) › Thực hành chặng: Vận hành An ninh": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.5 — Lab chương 9: Một đêm bị tấn công + Mốc dự án 9**: Sửa một app thử để log không lộ bí mật, phát hiện được tấn công, thu hồi phiên, giữ bằng chứng và khôi phục thử được bản sao lưu, rồi áp vào dự án của bạn.\n- **Lab 11 — Nhật ký kiểm toán và runbook**: Lab Chương 11, thang 10 điểm (đạt 7) chấm bằng máy: viết HAI hàm thuần chạy dịch vụ. safeAudit(event) ⇒ một mục log GIỮ đủ (ts, actor, action, outcome, ip, requestId, userAgent) + một severity (refresh_reuse/mfa_disabled.\n- **3.8 — Lab 3 — Vì sao máy tôi khởi động lại đêm qua? Trả lời chỉ bằng Event Viewer**: Lab trên log System + Application THẬT của máy IE10Win7: dựng dòng thời gian tắt/bật (12, 13, 1074, 6005, 6006, 6013), phân loại từng lần (người dùng, trình cài đặt, driver, phục hồi), tìm lần khởi động không có tắt sạch.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-9-5-lab",
+    "ten": "9.5 — 🧪 Lab chương 9: Một đêm bị tấn công + 🛠 Mốc dự án 9",
+    "nguon": "Web Security · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-7-lab-audit-runbook",
+    "ten": "Lab 11 — Nhật ký kiểm toán và runbook",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-3-8-lab",
+    "ten": "3.8 — Lab 3 — Vì sao máy tôi khởi động lại đêm qua? Trả lời chỉ bằng Event Viewer",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Vận hành An ninh."
+  }
+ },
+ "Vận hành An ninh (SecOps) › Kiểm tra chặng: Vận hành An ninh": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.6 — Kiểm tra Chương 9 (Web Security)\n- Quiz: vận hành nó (Authentication)\n\n### Tự trả lời\n\n1. Vì sao chụp bộ nhớ trước khi tắt máy bị xâm nhập?\n2. Vì sao thu thập bộ nhớ trước đĩa?\n3. CVE và CVSS khác nhau thế nào?\n4. Vì sao containment đứng trước eradication?\n5. Năm trường của 5-tuple là gì?\n6. Vì sao nên chặn cả chiều đi ra (egress)?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-9-6-quiz",
+    "ten": "9.6 — Kiểm tra Chương 9",
+    "nguon": "Web Security · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-6-quiz",
+    "ten": "Quiz: vận hành nó",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Vận hành An ninh (SecOps) › Thực hành chặng: Vận hành An ninh"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Vận hành An ninh, phần nào cần học lại."
+  }
+ },
+ "Thực hành có kiểm soát › Thực hành chặng: Thực hành có kiểm soát": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.1 — Phòng thí nghiệm an toàn: app cố ý có lỗ trong Docker**: Dựng phòng thí nghiệm bảo mật cô lập trên 127.0.0.1 với OWASP Juice Shop trong Docker, mini-lab Node.js chạy ngay không cần cài gói, luật chơi an toàn và bộ kiểm tra tự động.\n- **4.5 — Lab 4: Xác thực, Phiên, JWT & MFA + Mốc dự án 4**: Thực hành tổng hợp phá, vá và chấm điểm tự động 10/10 cho 4 trụ cột Chương 4 (lưu mật khẩu scrypt & gộp OAuth, phiên & cookie __Host-, JWT ghim RS256 & xoay vòng refresh token, chống dò mật khẩu, TOTP & Passkey) và hoàn.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-1-phong-thi-nghiem",
+    "ten": "0.1 — Phòng thí nghiệm an toàn: app cố ý có lỗ trong Docker",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-4-5-lab",
+    "ten": "4.5 — 🧪 Lab 4: Xác thực, Phiên, JWT & MFA + 🛠 Mốc dự án 4",
+    "nguon": "Web Security · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Thực hành có kiểm soát."
+  }
+ },
+ "Thực hành có kiểm soát › Kiểm tra chặng: Thực hành có kiểm soát": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Web Security)\n\n### Tự trả lời\n\n1. Vì sao phải làm trên bản sao chỉ đọc?\n2. Vì sao máy lab nên đặt trong mạng host-only hoặc cô lập?\n3. Vì sao nên tra theo hash thay vì tải tệp lên?\n4. Vì sao quét URL bằng dịch vụ an toàn hơn mở trực tiếp bằng trình duyệt thường?\n5. Vì sao ngày tạo tên miền hữu ích khi nghi ngờ phishing?\n6. Với IaaS, ai chịu trách nhiệm vá hệ điều hành?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Web Security · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Thực hành có kiểm soát › Thực hành chặng: Thực hành có kiểm soát"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Thực hành có kiểm soát, phần nào cần học lại."
+  }
+ },
+ "Chứng chỉ › Thực hành chặng: Chứng chỉ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **CompTIA Security+**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **CISM – Certified Information Security Manager**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **GSEC – GIAC Security Essentials**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chứng chỉ."
+  }
+ },
+ "Chứng chỉ › Kiểm tra chặng: Chứng chỉ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 8 — Pháp lý, đạo đức & ứng phó (Introduction to Information Assurance)\n- Quiz 8 — Kiểm thử & DevSecOps (Modern Web Application Security)\n\n### Tự trả lời\n\n1. Bộ ba CIA gồm gì?\n2. Bốn cách xử lý rủi ro là gì?\n3. Vì sao báo cáo quan trọng gần ngang với việc tìm lỗi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/iao201c-introduction-to-information-assurance/learn?lessonSlug=iao201c-quiz-8",
+    "ten": "Quiz 8 — Pháp lý, đạo đức & ứng phó",
+    "nguon": "Introduction to Information Assurance · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "IAO201c"
+   },
+   {
+    "href": "/courses/maw301-modern-web-application-security/learn?lessonSlug=maw301-quiz-8",
+    "ten": "Quiz 8 — Kiểm thử & DevSecOps",
+    "nguon": "Modern Web Application Security · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAW301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chứng chỉ › Thực hành chặng: Chứng chỉ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chứng chỉ, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: đánh giá an ninh một ứng dụng trong phòng lab": {
+  "body": "**Vì sao cần:** Nghề an ninh sống bằng báo cáo người khác làm theo được.\n\n### Yêu cầu\n\n- Chỉ trên hệ thống của bạn hoặc phòng lab\n- Mô hình mối đe doạ\n- Ít nhất 6 lỗ hổng có bằng chứng\n- Bản vá và kiểm lại\n- Phát hiện dấu vết trong log\n\n### Làm từng bước\n\n1. Dựng ứng dụng cố ý có lỗi của khoá Bảo mật web\n2. Tìm và khai thác trong lab\n3. Vá và viết test\n4. Đọc log để thấy dấu vết của chính mình\n5. Viết báo cáo\n\n**Đạt khi:** người khác đọc báo cáo tái hiện và xác nhận đã vá từng lỗi.\n\n> Dò quét hoặc tấn công hệ thống khi chưa được cho phép bằng văn bản là vi phạm pháp luật. Hacker Lab riêng trên web: sắp có.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-1-phong-thi-nghiem",
+    "ten": "0.1 — Phòng thí nghiệm an toàn: app cố ý có lỗ trong Docker",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-1-tim-lo",
+    "ten": "11.1 — Tìm mười lỗ hổng",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-11-4-bao-cao",
+    "ten": "11.4 — Viết báo cáo bảo mật",
+    "nguon": "Web Security · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-18-1-de-bai",
+    "ten": "18.1 — Đề bài: một công ty nhỏ — máy Windows, VPS Linux chạy nginx + Node + PostgreSQL, router, Docker — và có chuyện đã xảy ra",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 18",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Có báo cáo đánh giá an ninh hoàn chỉnh từ phòng lab."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Lỗ hổng nào nguy hiểm nhất, vì sao?\n2. Log có ghi lại được tấn công không?\n3. Phạm vi được phép viết ở đâu?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: đánh giá an ninh một ứng dụng trong phòng lab"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -1004,5 +1004,107 @@
     "5 · Quảng cáo trả phí › Đọc số và dừng lỗ"
    ]
   }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Kiểm tra chặng: Nền tảng & định vị": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 1 (Marketing Management)\n- Quiz — Chương 4 (Marketing Management)\n\n### Tự trả lời\n\n1. Tầng nào của sản phẩm bạn đang rò nhiều nhất?\n2. Họ tìm giải pháp ở đâu?\n3. Từ nào trong câu ai cũng nói được?\n4. Câu nào khách có thể hiểu nhầm?\n5. Bạn đã bỏ kênh nào, vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-quiz-1",
+    "ten": "Quiz — Chương 1",
+    "nguon": "Marketing Management · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMG301"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-quiz-4",
+    "ten": "Quiz — Chương 4",
+    "nguon": "Marketing Management · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Nền tảng & định vị đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Trang đích và đo lường › Kiểm tra chặng: Trang đích & đo": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Câu hỏi nào khiến người ta chưa bấm?\n2. Sự kiện nào gắn với tiền?\n3. Khi nào bạn không nên A/B test?\n4. Vấn đề nào chỉ lộ ra khi xem người thật?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Trang đích & đo đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · SEO và nội dung › Kiểm tra chặng: SEO & nội dung": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.5 — Kiểm tra chương 2 (Content Creator: Quay, Dựng & Đăng Video)\n- 3.5 — Kiểm tra chương 3 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Câu nào có ý định mua?\n2. Trang nào không nên cho lập chỉ mục?\n3. Điều gì trong bài không ai khác có?\n4. Người xem rời đi ở giây nào?\n5. Mảnh nào tốn công mà không ai xem?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-5-quiz",
+    "ten": "2.5 — Kiểm tra chương 2",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-03-5-quiz",
+    "ten": "3.5 — Kiểm tra chương 3",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng SEO & nội dung đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Email, cộng đồng, giới thiệu › Kiểm tra chặng: Email & cộng đồng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 26.5 — Kiểm tra chương 26 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Người nhận được lợi gì ở email đầu?\n2. Câu hỏi nào lặp lại nhiều nhất?\n3. Lúc nào khách hài lòng nhất?\n4. Nguồn nào rẻ nhất tính theo giờ công?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-5-quiz",
+    "ten": "26.5 — Kiểm tra chương 26",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Email & cộng đồng đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Quảng cáo trả phí › Kiểm tra chặng: Quảng cáo trả phí": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 20.5 — Kiểm tra chương 20 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Nếu tỉ lệ mua thấp bằng nửa bạn nghĩ thì sao?\n2. Từ khoá nào nhìn hợp mà sai ý định?\n3. Mẫu nào chạy lâu nhất trong thư viện, vì sao?\n4. Vài giây đầu nói gì?\n5. Quảng cáo rẻ lượt bấm có thể tệ vì sao?\n6. Nếu dừng ở đây, bạn đã mua được bài học gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-20-5-quiz",
+    "ten": "20.5 — Kiểm tra chương 20",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 20",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Quảng cáo trả phí đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Vận hành và phát triển › Kiểm tra chặng: Vận hành marketing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Việc nào mang lại kết quả nhiều nhất mỗi giờ?\n2. Câu nào AI bịa?\n3. Nếu làm lại bạn chỉ giữ kênh nào?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Vận hành marketing đã nắm, phần nào cần học lại."
+  }
  }
 }

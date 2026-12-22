@@ -3138,5 +3138,748 @@
  },
  "GitHub API & Nền tảng mở rộng › Creating Apps": {
   "body": "Tạo một GitHub App mất vài phút nhưng cần đi qua từng cấu hình có chủ đích, vì sai quyền hay thiếu webhook sẽ khiến App không hoạt động như bạn tưởng.\n\n### Các bước\n1. Vào Settings, Developer settings, GitHub Apps, New GitHub App (với tổ chức, vào Settings của tổ chức).\n2. Điền tên, Homepage URL và (nếu cần) Callback URL cho luồng đăng nhập người dùng.\n3. Bật Webhook: nhập Webhook URL và Secret. Khi thử trên máy local, dùng đường hầm như smee.io hoặc ngrok.\n4. Chọn Permissions: chỉ những quyền thật sự cần (ví dụ Pull requests: read and write, Contents: read-only). Quyền xác định các sự kiện bạn được đăng ký.\n5. Subscribe to events: tick các sự kiện như Pull request, Issues, Push.\n6. Chọn nơi cài đặt: chỉ tài khoản của bạn hoặc bất kỳ ai.\n7. Tạo App, ghi lại App ID, sinh Private key (file .pem) và cất ở nơi an toàn.\n8. Cài App lên tài khoản hoặc tổ chức, chọn các repo; ghi lại installation ID (có trong URL cài đặt và trong payload webhook).\n\n### Ý chính\n- Có thể dùng Probot hoặc Octokit để viết App nhanh hơn, lo sẵn xác thực và định tuyến sự kiện.\n- Đổi quyền sau này sẽ khiến người đã cài phải chấp nhận lại.\n- Giữ App ở chế độ private cho tới khi sẵn sàng công khai.\n\n### Lỗi hay gặp\n- Không nhận được sự kiện vì chưa cài App lên repo hoặc chưa tick sự kiện.\n- Nhầm App ID với Client ID khi ký JWT.\n- Làm mất private key và phải tạo khoá mới."
+ },
+ "Khái niệm & Cài đặt › Thực hành chặng: Khái niệm & Cài đặt": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 1 — Ngày 0: repo dự án tồn tại và mọi người push được**: Mốc dự án 1 (sau Khởi động nhanh): Ngày 0: repo dự án tồn tại và mọi người push được — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 15 — Một repo, mọi máy: ký tự xuống dòng, cài đặt trình soạn thảo, danh tính**: Mốc dự án 15 (sau Chương 14): Một repo, mọi máy: ký tự xuống dòng, cài đặt trình soạn thảo, danh tính — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Ngày 0: repo dự án tồn tại và mọi người push được",
+    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Một repo, mọi máy: ký tự xuống dòng, cài đặt trình soạn thảo, danh tính",
+    "nguon": "Git & GitHub · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Khái niệm & Cài đặt."
+  }
+ },
+ "Khái niệm & Cài đặt › Kiểm tra chặng: Khái niệm & Cài đặt": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- KĐ.11 — Kiểm tra Khởi động nhanh (Git & GitHub)\n- 14.5 — Kiểm tra Chương 14 (Git & GitHub)\n\n### Tự trả lời\n\n1. Khác biệt cốt lõi giữa VCS tập trung và phân tán là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-kd-11-quiz",
+    "ten": "KĐ.11 — Kiểm tra Khởi động nhanh",
+    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-14-5-quiz",
+    "ten": "14.5 — Kiểm tra Chương 14",
+    "nguon": "Git & GitHub · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Khái niệm & Cài đặt › Thực hành chặng: Khái niệm & Cài đặt"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Khái niệm & Cài đặt, phần nào cần học lại."
+  }
+ },
+ "Repository & Staging › Thực hành chặng: Repository & Staging": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 3 — Đọc lịch sử của chính bạn: năm câu hỏi trả lời bằng lệnh**: Mốc dự án 3 (sau Chương 2): Đọc lịch sử của chính bạn: năm câu hỏi trả lời bằng lệnh — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 10 — Kiểm toán repo từ bên trong: đối tượng, dung lượng và sức khoẻ**: Mốc dự án 10 (sau Chương 9): Kiểm toán repo từ bên trong: đối tượng, dung lượng và sức khoẻ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Đọc lịch sử của chính bạn: năm câu hỏi trả lời bằng lệnh",
+    "nguon": "Git & GitHub · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Kiểm toán repo từ bên trong: đối tượng, dung lượng và sức khoẻ",
+    "nguon": "Git & GitHub · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Repository & Staging."
+  }
+ },
+ "Repository & Staging › Kiểm tra chặng: Repository & Staging": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n- 2.6 — Kiểm tra Chương 2 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Git & GitHub · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Repository & Staging › Thực hành chặng: Repository & Staging"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Repository & Staging, phần nào cần học lại."
+  }
+ },
+ "Branching › Thực hành chặng: Branching": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 4 — Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh**: Mốc dự án 4 (sau Chương 3): Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 5 — Hoàn tác không sợ: UNDO.md cho nhóm, chứng minh bằng một buổi diễn tập**: Mốc dự án 5 (sau Chương 4): Hoàn tác không sợ: UNDO.md cho nhóm, chứng minh bằng một buổi diễn tập — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 6 — Remote cho đúng: nhánh theo dõi, tag và một GitHub gọn gàng**: Mốc dự án 6 (sau Chương 5): Remote cho đúng: nhánh theo dõi, tag và một GitHub gọn gàng — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh",
+    "nguon": "Git & GitHub · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-5",
+    "ten": "🛠 Mốc dự án 5 — Hoàn tác không sợ: UNDO.md cho nhóm, chứng minh bằng một buổi diễn tập",
+    "nguon": "Git & GitHub · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Remote cho đúng: nhánh theo dõi, tag và một GitHub gọn gàng",
+    "nguon": "Git & GitHub · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Branching."
+  }
+ },
+ "Branching › Kiểm tra chặng: Branching": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra Chương 3 (Git & GitHub)\n- 4.6 — Kiểm tra Chương 4 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Git & GitHub · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Git & GitHub · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Branching › Thực hành chặng: Branching"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Branching, phần nào cần học lại."
+  }
+ },
+ "Remote & Merge Strategies › Thực hành chặng: Remote & Merge Strategies": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 18 — Tai nạn và hậu kiểm: tái hiện, cứu, phòng**: Mốc dự án 18 (sau Chương 18): Tai nạn và hậu kiểm: tái hiện, cứu, phòng — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 8 — Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên**: Mốc dự án 8 (sau Chương 7): Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-18",
+    "ten": "🛠 Mốc dự án 18 — Tai nạn và hậu kiểm: tái hiện, cứu, phòng",
+    "nguon": "Git & GitHub · Chương 18",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên",
+    "nguon": "Git & GitHub · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Remote & Merge Strategies."
+  }
+ },
+ "Remote & Merge Strategies › Kiểm tra chặng: Remote & Merge Strategies": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.5 — Kiểm tra Chương 5 (Git & GitHub)\n- 18.8 — Kiểm tra Chương 18 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Git & GitHub · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-18-8-quiz",
+    "ten": "18.8 — Kiểm tra Chương 18",
+    "nguon": "Git & GitHub · Chương 18",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Remote & Merge Strategies › Thực hành chặng: Remote & Merge Strategies"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Remote & Merge Strategies, phần nào cần học lại."
+  }
+ },
+ "Undoing Changes › Thực hành chặng: Undoing Changes": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 9 — Viết lại lịch sử an toàn: dọn trước review, và diễn tập lộ bí mật**: Mốc dự án 9 (sau Chương 8): Viết lại lịch sử an toàn: dọn trước review, và diễn tập lộ bí mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 14 — Sổ tay cứu hộ viết từ chính repo của bạn, chứng minh bằng một buổi diễn tập**: Mốc dự án 14 (sau Chương 13): Sổ tay cứu hộ viết từ chính repo của bạn, chứng minh bằng một buổi diễn tập — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Viết lại lịch sử an toàn: dọn trước review, và diễn tập lộ bí mật",
+    "nguon": "Git & GitHub · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Sổ tay cứu hộ viết từ chính repo của bạn, chứng minh bằng một buổi diễn tập",
+    "nguon": "Git & GitHub · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Undoing Changes."
+  }
+ },
+ "Undoing Changes › Kiểm tra chặng: Undoing Changes": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.4 — Kiểm tra Chương 8 (Git & GitHub)\n- 6.5 — Kiểm tra Chương 6 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-8-4-quiz",
+    "ten": "8.4 — Kiểm tra Chương 8",
+    "nguon": "Git & GitHub · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Undoing Changes › Thực hành chặng: Undoing Changes"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Undoing Changes, phần nào cần học lại."
+  }
+ },
+ "Nâng cao › Thực hành chặng: Nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Lan can: hook dùng chung và commit có chữ ký**: Mốc dự án 13 (sau Chương 12): Lan can: hook dùng chung và commit có chữ ký — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 11 — Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân**: Mốc dự án 11 (sau Chương 10): Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 17 — Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix**: Mốc dự án 17 (sau Chương 16): Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Lan can: hook dùng chung và commit có chữ ký",
+    "nguon": "Git & GitHub · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nâng cao."
+  }
+ },
+ "Nâng cao › Kiểm tra chặng: Nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 12.4 — Kiểm tra Chương 12 (Git & GitHub)\n- 10.4 — Kiểm tra Chương 10 (Git & GitHub)\n\n### Tự trả lời\n\n1. Tham số `$1` của `commit-msg` là gì?\n2. Khác biệt giữa tag nhẹ và tag có chú thích?\n3. Kho cha thật sự lưu gì về submodule?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-12-3-quiz",
+    "ten": "12.4 — Kiểm tra Chương 12",
+    "nguon": "Git & GitHub · Chương 12",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-10-4-quiz",
+    "ten": "10.4 — Kiểm tra Chương 10",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nâng cao › Thực hành chặng: Nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nâng cao, phần nào cần học lại."
+  }
+ },
+ "Git Hooks & Tagging › Thực hành chặng: Git Hooks & Tagging": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Lan can: hook dùng chung và commit có chữ ký**: Mốc dự án 13 (sau Chương 12): Lan can: hook dùng chung và commit có chữ ký — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 8 — Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên**: Mốc dự án 8 (sau Chương 7): Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 17 — Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix**: Mốc dự án 17 (sau Chương 16): Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Lan can: hook dùng chung và commit có chữ ký",
+    "nguon": "Git & GitHub · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên",
+    "nguon": "Git & GitHub · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Git Hooks & Tagging."
+  }
+ },
+ "Git Hooks & Tagging › Kiểm tra chặng: Git Hooks & Tagging": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.4 — Kiểm tra Chương 7 (Git & GitHub)\n- 16.5 — Bài thi cuối khoá: cả khoá học trong 20 tình huống (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-7-4-quiz",
+    "ten": "7.4 — Kiểm tra Chương 7",
+    "nguon": "Git & GitHub · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-16-5-kiem-tra-cuoi-khoa",
+    "ten": "16.5 — Bài thi cuối khoá: cả khoá học trong 20 tình huống",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Git Hooks & Tagging › Thực hành chặng: Git Hooks & Tagging"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Git Hooks & Tagging, phần nào cần học lại."
+  }
+ },
+ "GitHub Essentials › Thực hành chặng: GitHub Essentials": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ**: Mốc dự án 16 (sau Chương 15): Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật**: Mốc dự án 12 (sau Chương 11): Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **5.5 — Lab: bộ tài liệu của LabFlow**: Lab chạy thật: gộp README, sổ ADR, RFC và postmortem vào repo LabFlow; viết bước CI kiem-tai-lieu.sh; tuần 9 ba PR cùng lúc làm CI đỏ (README lỗi thời, ADR thiếu quyết định, RFC thiếu đánh đổi + hạn) rồi sửa đúng cách —.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-5-lab",
+    "ten": "5.5 — Lab: bộ tài liệu của LabFlow",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng GitHub Essentials."
+  }
+ },
+ "GitHub Essentials › Kiểm tra chặng: GitHub Essentials": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra Chương 15 (Git & GitHub)\n- 11.4 — Kiểm tra Chương 11 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-5-quiz",
+    "ten": "15.5 — Kiểm tra Chương 15",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-11-3-quiz",
+    "ten": "11.4 — Kiểm tra Chương 11",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "GitHub Essentials › Thực hành chặng: GitHub Essentials"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng GitHub Essentials, phần nào cần học lại."
+  }
+ },
+ "Cộng tác trên GitHub › Thực hành chặng: Cộng tác trên GitHub": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật**: Mốc dự án 12 (sau Chương 11): Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 17 — Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix**: Mốc dự án 17 (sau Chương 16): Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Một sprint trọn vẹn, làm thật: issue → nhánh → review → v1.0.0 → hotfix",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cộng tác trên GitHub."
+  }
+ },
+ "Cộng tác trên GitHub › Kiểm tra chặng: Cộng tác trên GitHub": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.3 — Kiểm tra Chương 13 (Git & GitHub)\n\n### Tự trả lời\n\n1. Pack khác gì với việc tài khoản GitHub Free bình thường?\n2. Bộ nhãn tối thiểu cho dự án nhóm ba người của bạn là gì?\n3. Khác biệt giữa Collaborator và Member là gì?\n4. Khi nào dùng fork thay vì mời người ta làm collaborator?\n5. Lợi ích của Organization so với repo cá nhân là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-13-3-kiem-tra-cuoi-khoa",
+    "ten": "13.3 — Kiểm tra Chương 13",
+    "nguon": "Git & GitHub · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cộng tác trên GitHub › Thực hành chặng: Cộng tác trên GitHub"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cộng tác trên GitHub, phần nào cần học lại."
+  }
+ },
+ "Git Workflow › Thực hành chặng: Git Workflow": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 8 — Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên**: Mốc dự án 8 (sau Chương 7): Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Quy trình nhóm trên giấy, và bản phát hành thật đầu tiên",
+    "nguon": "Git & GitHub · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Git Workflow."
+  }
+ },
+ "Git Workflow › Kiểm tra chặng: Git Workflow": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.4 — Kiểm tra Chương 7 (Git & GitHub)\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n\n### Tự trả lời\n\n1. Dự án web của bạn deploy mỗi ngày nên nghiêng về workflow nào, vì sao?\n2. Viết lại message \"sửa lỗi\" thành một message nói rõ vì sao.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-7-4-quiz",
+    "ten": "7.4 — Kiểm tra Chương 7",
+    "nguon": "Git & GitHub · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Git Workflow › Thực hành chặng: Git Workflow"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Git Workflow, phần nào cần học lại."
+  }
+ },
+ "GitHub Actions › Thực hành chặng: GitHub Actions": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ**: Mốc dự án 16 (sau Chương 15): Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: GitHub Actions CI/CD**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/github-actions",
+    "ten": "Code Lab: GitHub Actions CI/CD",
+    "nguon": "130 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng GitHub Actions."
+  }
+ },
+ "GitHub Actions › Kiểm tra chặng: GitHub Actions": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (GitHub Actions)\n- 5.6 — Kiểm tra Chương 5 (GitHub Actions)\n\n### Tự trả lời\n\n1. Khác nhau giữa job và step là gì?\n2. Khác biệt giữa uses và run?\n3. 0 3 * * 1 chạy khi nào theo giờ Việt Nam?\n4. Làm sao lấy tên nhánh hiện tại trong một biểu thức?\n5. Vì sao cache không ghi đè được và điều đó ảnh hưởng thế nào đến thiết kế khoá?\n6. Vì sao đổi tên job có thể phá luật bảo vệ nhánh?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-1-6-kiem-tra",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "GitHub Actions · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-5-6-kiem-tra",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "GitHub Actions · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "GitHub Actions › Thực hành chặng: GitHub Actions"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng GitHub Actions, phần nào cần học lại."
+  }
+ },
+ "GitHub API & Nền tảng mở rộng › Thực hành chặng: GitHub API & Nền tảng mở rộng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật**: Mốc dự án 12 (sau Chương 11): Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 1 — Ngày 0: repo dự án tồn tại và mọi người push được**: Mốc dự án 1 (sau Khởi động nhanh): Ngày 0: repo dự án tồn tại và mọi người push được — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ**: Mốc dự án 16 (sau Chương 15): Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Ngày 0: repo dự án tồn tại và mọi người push được",
+    "nguon": "Git & GitHub · Khởi động nhanh — Làm việc nhóm trên Git",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Biến nó thành sản phẩm portfolio: README, giấy phép, Pages, hồ sơ",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng GitHub API & Nền tảng mở rộng."
+  }
+ },
+ "GitHub API & Nền tảng mở rộng › Kiểm tra chặng: GitHub API & Nền tảng mở rộng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Kiểm tra Chương 6 (GitHub Actions)\n\n### Tự trả lời\n\n1. Khi nào GraphQL tiết kiệm lời gọi hơn REST?\n2. Mỗi dịch vụ trong ba dịch vụ trên giải quyết nhu cầu nào của vòng đời dự án?\n3. Viết chuỗi lệnh gh đưa nhánh hiện tại thành PR rồi theo dõi CI.\n4. Nêu hai khác biệt giữa GitHub App và OAuth App.\n5. Vì sao cần installation token thay vì dùng thẳng JWT để gọi API repo?\n6. Vì sao phải tính HMAC trên body thô?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-6-6-kiem-tra",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "GitHub Actions · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "GitHub API & Nền tảng mở rộng › Thực hành chặng: GitHub API & Nền tảng mở rộng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng GitHub API & Nền tảng mở rộng, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: dẫn một repo nhóm qua một lần phát hành": {
+  "body": "**Vì sao cần:** Git chỉ khó khi có nhiều người. Đây là lúc dùng nhánh, review, tag và cứu hộ.\n\n### Yêu cầu\n\n- Quy ước nhánh và commit\n- Bảo vệ nhánh chính\n- Một lần phát hành có tag và ghi chú\n- Hai lần cứu hộ có chủ ý\n\n### Làm từng bước\n\n1. Lập repo và luật\n2. Chạy 5 PR có review\n3. Tạo xung đột và giải\n4. Phát hành v1.0.0\n5. Hoàn tác một merge đã vào nhánh chính\n\n**Đạt khi:** lịch sử đọc được như câu chuyện, hai ca cứu hộ được ghi lại từng lệnh.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-16-2-sprint-mo-phong",
+    "ten": "16.2 — Một sprint trọn vẹn, chạy thật: bốn issue, bốn nhánh, một xung đột",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-18-7-buoi-cuu-ho-nhom",
+    "ten": "18.7 — Buổi cứu hộ của nhóm: ba tai nạn cùng lúc, một phương pháp bình tĩnh",
+    "nguon": "Git & GitHub · Chương 18",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-16-4-su-co-nhom",
+    "ten": "16.4 — Tám sự cố kinh điển của nhóm: triệu chứng, chẩn đoán, cứu, phòng",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Dẫn được quy trình Git của một nhóm."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Revert khác reset thế nào khi đã push?\n2. Khi nào không nên rebase?\n3. Tìm commit gây lỗi bằng cách nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: dẫn một repo nhóm qua một lần phát hành"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

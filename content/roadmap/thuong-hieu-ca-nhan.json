@@ -783,5 +783,114 @@
     "5 · Giữ được lâu dài › Nhịp làm bền"
    ]
   }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Kiểm tra chặng: Định vị bản thân": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra chương 1 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Bạn muốn được nhớ vì điều gì sau một năm?\n2. Ai sẽ đọc thứ này?\n3. Thông tin nào của bạn đang công khai?\n4. Câu đó có nói bạn làm được gì không?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-5-quiz",
+    "ten": "1.5 — Kiểm tra chương 1",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Định vị bản thân đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · GitHub và portfolio › Kiểm tra chặng: GitHub & portfolio": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra Chương 15 (Git & GitHub)\n- 1.6 — Kiểm tra Chương 1 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Repo nào bạn không muốn bị hỏi tới?\n2. Con số nào chứng minh kết quả?\n3. Phần nào người xem bỏ qua?\n4. Dự án yêu cầu test thế nào?\n5. Góp ý nào lặp lại?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-5-quiz",
+    "ten": "15.5 — Kiểm tra Chương 15",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng GitHub & portfolio đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Viết và chia sẻ › Kiểm tra chặng: Viết & chia sẻ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.5 — Kiểm tra chương 2 (Content Creator: Quay, Dựng & Đăng Video)\n- 5.6 — Kiểm tra Chương 5 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Bạn đã kiểm lại điều mình viết chưa?\n2. Người đọc làm được gì sau khi đọc?\n3. Từ khoá nào người tuyển dùng để tìm bạn?\n4. CC BY và CC BY-NC khác nhau thế nào?\n5. Ba tháng tới bạn sẽ không làm kênh nào?\n6. Câu nào phải viết lại vì dịch từng chữ?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-5-quiz",
+    "ten": "2.5 — Kiểm tra chương 2",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Viết & chia sẻ đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Video và nói trước đám đông › Kiểm tra chặng: Video & nói trước người": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 22.5 — Kiểm tra chương 22 (Content Creator: Quay, Dựng & Đăng Video)\n- 3.5 — Kiểm tra chương 3 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Bạn dùng từ đệm nào nhiều nhất?\n2. Bạn đã che thông tin nào?\n3. Lúc nào người nghe mất tập trung?\n4. Bạn giúp được gì cho nhóm đó?\n5. Câu hỏi nào cho bạn chủ đề tiếp theo?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-22-5-quiz",
+    "ten": "22.5 — Kiểm tra chương 22",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 22",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-03-5-quiz",
+    "ten": "3.5 — Kiểm tra chương 3",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Video & nói trước người đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Giữ được lâu dài › Kiểm tra chặng: Giữ lâu dài": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 26.5 — Kiểm tra chương 26 (Content Creator: Quay, Dựng & Đăng Video)\n- 10.5 — Kiểm tra cuối khoá: cả khoá học trong 20 tình huống (IT Interview Prep)\n\n### Tự trả lời\n\n1. Tuần nào bạn chắc chắn bận?\n2. Câu hỏi của bạn trả lời được trong 5 phút không?\n3. Con số nào làm bạn buồn mà không giúp gì?\n4. Thứ nào có ích cho người khác nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-5-quiz",
+    "ten": "26.5 — Kiểm tra chương 26",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-5-kiem-tra-cuoi-khoa",
+    "ten": "10.5 — Kiểm tra cuối khoá: cả khoá học trong 20 tình huống",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Giữ lâu dài đã nắm, phần nào cần học lại."
+  }
  }
 }

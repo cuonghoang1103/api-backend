@@ -9,6 +9,7 @@
 import { MO_RONG } from './roadmap.seed.mo-rong.js';
 import { ROADMAP_MOI, themChangHoc } from './roadmap.seed.khoa-web.js';
 import { PHONG_VAN_JAVA } from './roadmap.seed.phong-van-java.js';
+import { themThucHanh } from './roadmap.seed.thuc-hanh.js';
 import { DINH_HUONG } from './roadmap.seed.dinh-huong.js';
 import { ganTrangThai } from './roadmap.seed.trang-thai.js';
 
@@ -3243,7 +3244,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
           resources: [ art('roadmap.sh — Game Developer', 'https://roadmap.sh/game-developer') ] },
       ]},
       { label: 'Chọn ngôn ngữ & Game Loop', nodes: [
-        { title: 'C# / C++ / Rust', icon: 'Cpu', description: 'C# cho Unity, C++ cho Unreal/engine tự viết, Rust cho engine hiệu năng cao mới nổi (Bevy).', link: cl('cpp'),
+        { title: 'C# / C++ / Rust', icon: 'Cpu', description: 'C# cho Unity, C++ cho Unreal/engine tự viết, Rust cho engine hiệu năng cao mới nổi (Bevy).', link: cl('c'),
           resources: [ off('Lộ trình C / C++', '/roadmap/cpp') ] },
         { title: 'Game Loop & Design Patterns', kind: 'info', side: 'right', description: 'Update/render, delta time, các mẫu thiết kế đặc thù game (Object Pool, State, Observer).',
           resources: [ art('Game Programming Patterns', 'https://gameprogrammingpatterns.com/game-loop.html') ] },
@@ -3648,7 +3649,8 @@ function gopMoRong(goc: SeedRoadmap[], them: Record<string, SeedStage[]>): SeedR
 // Lộ trình 6 nghề (01/10/2026): thêm data-engineer, cloud-architect và chặng "📚 Học trên cuongthai.com" — roadmap.seed.khoa-web.ts
 // Lộ trình "Phỏng vấn Java Backend" (30/11/2026) — roadmap.seed.phong-van-java.ts + content/roadmap/phong-van-java-backend.json
 // Khoá đang soạn / công cụ ít dùng (22/12/2026): chỉ đổi dòng phụ, nhánh, link — roadmap.seed.trang-thai.ts
-export const ROADMAP_SEED: SeedRoadmap[] = [
+// Mỗi chặng có bước thực hành + kiểm tra, cuối lộ trình có dự án tổng hợp (22/12/2026) — roadmap.seed.thuc-hanh.ts
+export const ROADMAP_SEED: SeedRoadmap[] = themThucHanh([
   ...ganTrangThai(themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG))),
   ...DINH_HUONG, // lộ trình định hướng, soạn ở content/roadmap/_nguon/*.txt
-];
+]);

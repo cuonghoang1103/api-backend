@@ -413,7 +413,10 @@
     "academy": true,
     "ma": "SWP391"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Nền tảng › Gradle là gì và cách sử dụng": {
   "body": "Gradle trả lời câu hỏi: \"làm sao một dự án có vài chục thư viện và nhiều biến thể vẫn build ra cùng kết quả trên mọi máy?\". Nó là công cụ build tự động mà Android dùng, quản lý dependency, biên dịch và đóng gói.\n\n### Vì sao cần biết\nBạn sẽ chạm Gradle ngay ngày đầu: thêm thư viện, bật tính năng, đổi cấu hình. Biết đọc file Gradle là biết đọc \"hợp đồng\" của cả dự án.\n\n### Ý chính\n- Gradle đọc file mô tả viết bằng **Kotlin DSL** (`.gradle.kts`) hoặc Groovy (`.gradle`).\n- Mỗi dòng `implementation(\"nhóm:tên:phiên-bản\")` là khai báo một dependency, Gradle tải từ kho Maven (Google, Maven Central) về.\n- **Plugin** (như `com.android.application`) thêm khả năng build Android.\n- **Build variant** = build type × flavor, ví dụ `freeDebug`, `paidRelease`.\n\n```kotlin\nplugins {\n    id(\"com.android.application\")\n    id(\"org.jetbrains.kotlin.android\")\n}\nandroid {\n    namespace = \"com.example.app\"\n    compileSdk = 34\n}\ndependencies {\n    implementation(\"androidx.appcompat:appcompat:1.7.0\")\n}\n```\n\n### Lỗi hay gặp\n- Phiên bản thư viện xung đột (thư viện A cần 1.0, B cần 2.0).\n- Chỉ sửa ở một module mà quên module khác.",
@@ -487,7 +490,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "App Components › Services & Broadcast Receiver": {
   "body": "Service và BroadcastReceiver là hai thành phần giúp app làm việc không cần giao diện: Service chạy tác vụ nền, BroadcastReceiver lắng nghe sự kiện phát đi (hệ thống hoặc app khác).\n\n### Service\n- Chạy việc dài không cần UI: phát nhạc, tải tệp, đồng bộ dữ liệu.\n- **Foreground service** hiển thị notification liên tục và ít bị hệ thống giết hơn; từ Android 14 phải khai loại (`foregroundServiceType`).\n- Mặc định Service **chạy trên main thread**: việc nặng phải tự đưa sang luồng khác/coroutine.\n- Việc có thể hoãn, chạy đảm bảo (đồng bộ định kỳ) nên dùng **WorkManager** thay vì Service tự quản.\n\n### BroadcastReceiver\n- Nhận broadcast như đổi trạng thái mạng, pin yếu, màn hình bật/tắt, hoặc broadcast tự định nghĩa.\n- Đăng ký trong code (`registerReceiver`) hoặc trong manifest; từ Android 8, hầu hết broadcast ngầm không còn nhận qua manifest.\n- Phải xong rất nhanh, vì `onReceive` chạy trên main thread.\n\n```kotlin\nclass BatteryLowReceiver : BroadcastReceiver() {\n    override fun onReceive(context: Context, intent: Intent) {\n        Log.d(\"BR\", \"Pin yếu: ${intent.action}\")\n    }\n}\n```\n\n### Lỗi hay gặp\n- Làm việc nặng trực tiếp trong `onReceive` hoặc trong Service mà không đưa ra luồng nền.\n- Quên huỷ đăng ký receiver gây rò rỉ.\n- Giả định Service chạy mãi: hệ thống giới hạn việc nền để tiết kiệm pin.",
@@ -669,7 +675,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Giao diện & Điều hướng › Material Design 3": {
   "body": "Material Design 3 (Material You) là hệ thống thiết kế chính thức của Google: bộ component, quy tắc bố cục, màu sắc và chữ để app nhìn nhất quán và quen thuộc với người dùng Android.\n\n### Ý chính\n- **Theme** gồm color scheme, typography, shapes; đặt một lần ở gốc để mọi component tự dùng.\n- **Dynamic color** (từ Android 12) lấy màu từ hình nền của người dùng để tạo bảng màu cho app.\n- Component chuẩn: `Button`, `Card`, `TopAppBar`, `NavigationBar`, `FloatingActionButton`, `Dialog`...\n- Trong Compose: thư viện `androidx.compose.material3` và `MaterialTheme`; trong hệ View: thư viện Material Components (`com.google.android.material`).\n- Hỗ trợ chế độ sáng/tối và đủ độ tương phản để dễ tiếp cận.\n\n```kotlin\nMaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF6750A4))) {\n    Button(onClick = {}) { Text(\"Lưu\") }   // lấy màu từ theme\n}\n```\n\n### Lỗi hay gặp\n- Gán màu cứng vào từng component thay vì dùng theme nên khó đổi chế độ tối.\n- Trộn component Material 2 và Material 3 trong cùng màn hình.",
@@ -682,7 +691,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Giao diện & Điều hướng › RecyclerView / Fragments": {
   "body": "Hai thành phần giao diện quan trọng của hệ View (XML): **RecyclerView** hiển thị danh sách hiệu quả và **Fragment** là một mảnh giao diện có vòng đời riêng, đặt trong Activity. Dù Compose đang lên, bạn vẫn gặp hai thứ này rất nhiều trong code hiện hữu.\n\n### RecyclerView\n- Tái sử dụng view cuộn ra khỏi màn hình; cần Adapter, ViewHolder và LayoutManager.\n\n### Fragment\n- Một phần UI + logic có thể tái sử dụng; Activity có thể chứa nhiều Fragment (ví dụ màn hình hai ngăn trên tablet).\n- Có vòng đời riêng (`onCreateView`, `onViewCreated`, `onDestroyView`...), view của Fragment có thể bị huỷ trong khi Fragment vẫn còn.\n- Quản lý bằng `FragmentManager` hoặc Navigation Component; dùng `ViewModel` chung để Fragment trao đổi dữ liệu.\n\n```kotlin\nclass ListFragment : Fragment(R.layout.fragment_list) {\n    override fun onViewCreated(v: View, s: Bundle?) {\n        val rv = v.findViewById<RecyclerView>(R.id.rv)\n        rv.layoutManager = LinearLayoutManager(requireContext())\n    }\n}\n```\n\n### Lỗi hay gặp\n- Giữ tham chiếu view sau `onDestroyView` gây rò rỉ.\n- Truyền dữ liệu giữa Fragment bằng biến tĩnh thay vì ViewModel/argument.",
@@ -753,7 +765,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Giao diện & Điều hướng › ConstraintLayout trong Compose": {
   "body": "ConstraintLayout trong Compose cho phép đặt các phần tử theo **ràng buộc tương quan** với nhau hoặc với khung cha, hữu ích với bố cục phức tạp mà lồng nhiều Row/Column sẽ rối.\n\nCần thêm thư viện `androidx.constraintlayout:constraintlayout-compose`.\n\n### Ý chính\n- Tạo tham chiếu bằng `createRefs()`, rồi gắn ràng buộc qua `Modifier.constrainAs(ref) { ... }`.\n- Ràng buộc kiểu `top.linkTo(other.bottom, margin = 8.dp)`, `start.linkTo(parent.start)`.\n- Có **guideline**, **barrier** và **chain** để căn nhóm phần tử.\n- Dùng khi bố cục phẳng với nhiều quan hệ; với giao diện đơn giản, Row/Column/Box gọn hơn và thường đủ.\n\n```kotlin\nConstraintLayout(Modifier.fillMaxWidth()) {\n    val (avatar, name) = createRefs()\n    Image(\n        painterResource(R.drawable.ic_user), null,\n        Modifier.size(48.dp).constrainAs(avatar) {\n            top.linkTo(parent.top); start.linkTo(parent.start)\n        }\n    )\n    Text(\"Nguyễn An\", Modifier.constrainAs(name) {\n        start.linkTo(avatar.end, margin = 12.dp)\n        centerVerticallyTo(avatar)\n    })\n}\n```\n\n### Lỗi hay gặp\n- Thiếu ràng buộc ở một trục nên phần tử nằm sai chỗ.\n- Dùng ConstraintLayout cho mọi thứ dù Row/Column đã đủ, khiến code khó đọc.\n- Quên thêm dependency riêng của Compose."
@@ -814,7 +829,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Giao diện & Điều hướng › Giao diện & Điều hướng trong Compose": {
   "body": "Giao diện trong Compose được dựng từ các composable bố cục lồng nhau: **Row** (ngang), **Column** (dọc), **Box** (xếp chồng), cộng với `Modifier` để chỉnh kích thước, khoảng cách, nền, sự kiện. Điều hướng giữa nhiều màn hình dùng Navigation Compose.\n\n### Ý chính\n- Chia màn hình thành các composable nhỏ, mỗi cái một trách nhiệm (`HeaderSection`, `ProductList`...).\n- `Box` hữu ích để chồng nhãn lên ảnh hoặc căn giữa một phần tử.\n- Thứ tự `Modifier` quan trọng: `padding` rồi `background` khác với `background` rồi `padding`.\n- `Spacer(Modifier.height(8.dp))` tạo khoảng trống.\n- Màn hình thích ứng: dùng `fillMaxWidth`, `weight`, và `WindowSizeClass` để thay đổi bố cục theo kích thước màn hình.\n- Điều hướng: `NavHost` + `composable(\"route\")` khai báo các màn hình.\n\n```kotlin\nBox(Modifier.fillMaxWidth().height(180.dp)) {\n    Image(painterResource(R.drawable.banner), null, Modifier.fillMaxSize(),\n          contentScale = ContentScale.Crop)\n    Text(\"Khuyến mãi\", Modifier.align(Alignment.BottomStart).padding(16.dp),\n         color = Color.White)\n}\n```\n\n### Lỗi hay gặp\n- Một composable khổng lồ chứa cả màn hình, khó đọc và recompose rộng.\n- Nhầm thứ tự Modifier nên khoảng cách/nền ra không như ý.\n- Cố định kích thước bằng dp cho mọi thứ, vỡ bố cục trên màn hình khác.",
@@ -827,7 +845,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Giao diện & Điều hướng › LazyColumn & LazyRow": {
   "body": "LazyColumn và LazyRow là danh sách cuộn của Compose, chỉ **dựng và vẽ các phần tử đang nhìn thấy** (cộng một ít đệm), tương tự vai trò của RecyclerView nhưng không cần Adapter hay ViewHolder.\n\n### Ý chính\n- Khai báo bằng DSL: `item { }` cho một phần tử, `items(list) { }` cho cả danh sách.\n- **`key`** (`items(list, key = { it.id })`) giúp Compose nhận ra phần tử khi danh sách đổi, giữ đúng trạng thái và animation.\n- `LazyListState` (`rememberLazyListState()`) để cuộn bằng code hoặc đọc vị trí cuộn.\n- `contentPadding` và `verticalArrangement = Arrangement.spacedBy(8.dp)` để chừa khoảng cách.\n- `stickyHeader` cho tiêu đề dính khi cuộn; `LazyVerticalGrid` cho lưới.\n- Không đặt `LazyColumn` lồng trong `Column` có `verticalScroll` (chiều cao vô hạn gây lỗi).\n\n```kotlin\nLazyColumn(\n    contentPadding = PaddingValues(16.dp),\n    verticalArrangement = Arrangement.spacedBy(8.dp)\n) {\n    items(tasks, key = { it.id }) { task ->\n        Card(Modifier.fillMaxWidth()) {\n            Text(task.title, Modifier.padding(16.dp))\n        }\n    }\n}\n```\n\n### Lỗi hay gặp\n- Quên `key` nên phần tử xoá/chèn bị lẫn trạng thái.\n- Lồng cuộn cùng chiều trong nhau.\n- Tạo đối tượng nặng hoặc gọi mạng ngay trong lambda `items` thay vì chuẩn bị dữ liệu trước.",
@@ -1126,7 +1147,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Kiến trúc & Design Pattern › MVC — Controller xử lý đầu vào người dùng": {
   "body": "MVC (Model-View-Controller) là mẫu kiến trúc lâu đời nhất trong ba mẫu: **Model** giữ dữ liệu và luật nghiệp vụ, **View** hiển thị, **Controller** nhận thao tác của người dùng rồi cập nhật Model và chọn View phù hợp.\n\n### Trong Android nó hiện ra thế nào\nAndroid không có \"Controller\" riêng. Thực tế `Activity`/`Fragment` đảm nhiệm cả vai View (gắn layout, hiển thị) lẫn Controller (xử lý click, gọi dữ liệu). Hậu quả quen thuộc là một Activity dài vài trăm dòng trộn lẫn giao diện, mạng và logic — khó test và khó sửa. Đó là lý do cộng đồng chuyển sang MVP rồi MVVM.\n\n### Ý chính\n- Dòng chảy: người dùng bấm → Controller xử lý → Model đổi → View cập nhật.\n- Nên tách riêng lớp Model (data class, Repository) khỏi Activity ngay cả khi bạn chỉ dùng MVC.\n- MVC web (Spring MVC, Express) hơi khác MVC Android: ở web, Controller trả về View cho từng request; ở Android, View sống lâu và nhận cập nhật liên tục.\n\n### Lỗi hay gặp\nTự gọi API và xử lý JSON ngay trong `onCreate` của Activity, rồi không tách được ra để test.",
@@ -1290,7 +1314,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Kiến trúc & Design Pattern › ViewModel State Management": {
   "body": "Với màn hình có logic thật (tải dữ liệu, form nhiều bước), state không nên nằm trong composable mà trong **ViewModel**, vì ViewModel sống sót qua xoay màn hình và là nơi tách logic khỏi giao diện. ViewModel công bố một `StateFlow<UiState>`; Compose thu thập nó và vẽ lại khi giá trị đổi.\n\n### Ý chính\n- ViewModel giữ `MutableStateFlow` private và lộ ra `StateFlow` chỉ-đọc.\n- Trong composable dùng `collectAsStateWithLifecycle()` (thư viện `lifecycle-runtime-compose`): chỉ thu thập khi màn hình ít nhất ở trạng thái STARTED, tiết kiệm pin hơn `collectAsState()`.\n- Phân biệt: **UI state** (thứ màn hình hiển thị: danh sách, cờ loading, lỗi), **trạng thái của phần tử UI** (cuộn, focus — thường để trong composable), và **dữ liệu domain** (nằm ở Repository).\n- Mô hình hoá UI state bằng `data class` hoặc `sealed interface` (`Loading`, `Success`, `Error`) để không bao giờ có tổ hợp vô nghĩa.\n\n```kotlin\nsealed interface NewsState { data object Loading : NewsState\n    data class Success(val items: List<News>) : NewsState\n    data class Error(val msg: String) : NewsState }\n\nclass NewsViewModel(repo: NewsRepository) : ViewModel() {\n    val state: StateFlow<NewsState> = repo.observe()\n        .map<_, NewsState> { NewsState.Success(it) }\n        .catch { emit(NewsState.Error(it.message ?: \"Lỗi\")) }\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NewsState.Loading)\n}\n\n@Composable fun NewsScreen(vm: NewsViewModel = viewModel()) {\n    val state by vm.state.collectAsStateWithLifecycle()\n    when (state) { /* vẽ theo từng trạng thái */ else -> {} }\n}\n```\n\n### Lỗi hay gặp\n- Cho composable truyền xuống cả ViewModel thay vì chỉ state và callback, khiến khó preview và test.\n- Đặt \"sự kiện một lần\" (điều hướng, Snackbar) vào state nên bị lặp sau khi xoay màn hình.\n- Nhiều biến `isLoading`, `isError`, `data` riêng rẽ dễ mâu thuẫn nhau.\n\n### Tự kiểm tra\nVì sao `stateIn` dùng `WhileSubscribed(5_000)`? State nào nên ở ViewModel, state nào ở composable?",
@@ -1866,7 +1893,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Phát hành › Google Play Store & Firebase App Distribution": {
   "body": "Hai kênh đưa app đến tay người dùng ở hai giai đoạn khác nhau.\n\n- **Firebase App Distribution**: gửi **bản thử nghiệm** cho tester qua email hoặc đường link, không qua Store. Tiện khi cần phản hồi nhanh từ nhóm nội bộ. Quản lý nhóm tester, ghi chú phát hành, có thể đẩy từ Gradle hoặc CI.\n- **Google Play Console**: nộp bản phát hành thật. Có các kênh thử nghiệm (internal, closed, open) và production.\n\nQuy trình thường gặp: build nhiều lần mỗi ngày gửi tester bằng App Distribution; khi ổn mới đưa lên Internal testing trên Play rồi tăng dần tới Production. Lưu ý tài khoản nhà phát triển cá nhân mới có thể phải chạy closed test với số lượng tester tối thiểu trước khi lên production.",
@@ -1879,7 +1909,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Phát hành › Google Play Store": {
   "body": "Google Play Store là kênh phân phối chính của Android. Để đưa app lên bạn cần tài khoản **Google Play Console** (có phí đăng ký một lần) và chuẩn bị hồ sơ app.\n\n### Quy trình\n1. **Tạo app** trong Console, khai báo thông tin: tên, mô tả, ảnh chụp màn hình, biểu tượng, danh mục.\n2. **Hoàn thành các mục chính sách**: chính sách quyền riêng tư (đường link), *Data safety* (khai báo thu thập dữ liệu gì), phân loại độ tuổi, quảng cáo, đối tượng người dùng.\n3. **Tải lên AAB đã ký** vào một *track*.\n4. **Chạy bản thử trước**: Internal testing (nhanh, tối đa vài chục tester) → Closed → Open → Production.\n5. **Staged rollout**: phát hành cho một phần trăm người dùng rồi tăng dần, dừng được nếu có lỗi.\n6. Google **xét duyệt** trước khi bản phát hành lên.\n\n### Sau khi phát hành\nTheo dõi **Android vitals** (crash, ANR), đánh giá và nhận xét của người dùng, **Crashlytics** và analytics để quyết định bản cập nhật. Dùng *Remote Config* để tắt một tính năng lỗi mà không cần chờ duyệt bản mới.\n\n### Lỗi hay gặp\n- Bị từ chối vì thiếu chính sách quyền riêng tư hoặc xin quyền không cần thiết.\n- Không khai báo đúng Data safety.\n- Phát hành 100% ngay lập tức, rồi gặp crash trên một dòng máy chưa thử.\n- Nhắm `targetSdk` thấp hơn yêu cầu hiện hành của Google Play.\n\n### Tự kiểm tra\nStaged rollout bảo vệ bạn khỏi rủi ro nào? Trước khi lên production nên đi qua những track nào?",
@@ -1892,9 +1925,602 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Phát hành › Phân phối ứng dụng": {
   "body": "Trước khi phát hành rộng, bạn cần đưa bản build tới người thật để thu phản hồi. Android có hai đường chính, dùng bổ trợ cho nhau.\n\n### Firebase App Distribution\nGửi bản build (APK hoặc AAB) tới tester qua **email hoặc link**, không cần Store. Quản lý theo *nhóm tester*, kèm **release note** cho mỗi bản. Tích hợp được vào CI (Gradle plugin hay CLI) để mỗi lần merge tự phát hành bản beta. Phù hợp để nhóm nội bộ thử hằng ngày.\n\n### Các kênh test trên Google Play Console\n- **Internal testing**: nhanh, dành cho nhóm nhỏ trong tổ chức; bản có mặt sau vài phút.\n- **Closed testing**: danh sách tester chọn trước; bắt buộc chạy trước với tài khoản cá nhân mới theo yêu cầu hiện hành của Google (hãy kiểm tra điều kiện mới nhất).\n- **Open testing**: ai cũng có thể tham gia qua trang Store.\n\n### Phát hành an toàn\n- Viết **release note** nói rõ điều đã đổi và điều cần tester để ý.\n- Dùng **staged rollout** (ví dụ 5% → 20% → 100%) để dừng kịp khi có crash.\n- Nhìn **Android vitals/Crashlytics** ở từng bước rồi mới tăng tỷ lệ.\n\n### Lỗi hay gặp\n- Gửi bản chưa kiểm tra tới quá nhiều người cùng lúc.\n- Thiếu hướng dẫn cho tester nên phản hồi mơ hồ.\n- Dùng cùng `applicationId` và chữ ký cho bản thử và bản thật mà không phân biệt, gây nhầm lẫn khi cài đè.\n\n### Tự kiểm tra\nKhi nào dùng App Distribution, khi nào dùng Internal testing trên Play? Staged rollout giúp gì?"
+ },
+ "Chọn ngôn ngữ › Thực hành chặng: Chọn ngôn ngữ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Kotlin**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Java Core**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/kotlin",
+    "ten": "Code Lab: Kotlin",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab: Java Core",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chọn ngôn ngữ."
+  }
+ },
+ "Chọn ngôn ngữ › Kiểm tra chặng: Chọn ngôn ngữ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.1 — Kotlin, Jetpack Compose & phát hành Google Play (Mobile Programming)\n- Quiz chương 1 (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. `String` và `String?` khác nhau thế nào, và `?:` dùng để làm gì?\n2. Vì sao Compose bắt buộc dùng Kotlin?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
+    "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
+    "nguon": "Mobile Programming · Chương 10",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch1",
+    "ten": "Quiz chương 1",
+    "nguon": "Object-Oriented Programming · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chọn ngôn ngữ › Thực hành chặng: Chọn ngôn ngữ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chọn ngôn ngữ, phần nào cần học lại."
+  }
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 4 — Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh**: Mốc dự án 4 (sau Chương 3): Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh",
+    "nguon": "Git & GitHub · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.2 — Xây app đầu tiên: Activity + layout + R (Mobile Programming)\n- 6.5 — Kiểm tra Chương 6 (Git & GitHub)\n\n### Tự trả lời\n\n1. `minSdk` và `targetSdk` khác nhau thế nào?\n2. Vì sao tra `HashMap` nhanh hơn duyệt `List`?\n3. `implementation` và `api` khác nhau thế nào?\n4. Activity nào được mở đầu tiên và khai ở đâu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-1-2-first-app",
+    "ten": "1.2 — Xây app đầu tiên: Activity + layout + R",
+    "nguon": "Mobile Programming · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "App Components › Thực hành chặng: App Components": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng App Components."
+  }
+ },
+ "App Components › Kiểm tra chặng: App Components": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.2 — Fragment, maps & broadcast receiver (Mobile Programming)\n- 3.2 — Intent: điều hướng & truyền dữ liệu (Mobile Programming)\n\n### Tự trả lời\n\n1. Xoay màn hình gọi những callback nào, theo thứ tự?\n2. Component nào không có giao diện?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
+    "ten": "6.2 — Fragment, maps & broadcast receiver",
+    "nguon": "Mobile Programming · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-3-2-intents",
+    "ten": "3.2 — Intent: điều hướng & truyền dữ liệu",
+    "nguon": "Mobile Programming · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "App Components › Thực hành chặng: App Components"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng App Components, phần nào cần học lại."
+  }
+ },
+ "Giao diện & Điều hướng › Thực hành chặng: Giao diện & Điều hướng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giao diện & Điều hướng."
+  }
+ },
+ "Giao diện & Điều hướng › Kiểm tra chặng: Giao diện & Điều hướng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.2 — Menu, permission runtime & notification (Mobile Programming)\n- 2.2 — Xử lý sự kiện, styles & themes (Mobile Programming)\n\n### Tự trả lời\n\n1. Recomposition là gì và khi nào nó xảy ra?\n2. Vì sao phải dùng `PaddingValues` mà Scaffold truyền vào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-4-2-permissions",
+    "ten": "4.2 — Menu, permission runtime & notification",
+    "nguon": "Mobile Programming · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-2-2-events-styles",
+    "ten": "2.2 — Xử lý sự kiện, styles & themes",
+    "nguon": "Mobile Programming · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giao diện & Điều hướng › Thực hành chặng: Giao diện & Điều hướng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giao diện & Điều hướng, phần nào cần học lại."
+  }
+ },
+ "Kiến trúc & Design Pattern › Thực hành chặng: Kiến trúc & Design Pattern": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.3 — Thực hành + Thuật ngữ + Tóm tắt · Kế thừa kiểu đề PE: lớp SpecX, menu trên Item, đoán output**: 7 bài tập Chương 4 có lời giải chạy thật trên JDK 8 và sơ đồ lớp cho từng bài: hai câu 2 đề PE dựng từ đầu (Laptop/SpecLaptop với setData/getValue sửa chuỗi, Ticket/VipTicket ghi đè getFinalPrice dùng lại luật cha bằng s.\n- **Lab 4 — CT Library: kế thừa và đa hình (LibraryItem → Book, Magazine, Dvd; @Override; phí trễ không cần instanceof)**: Lab 4 của dự án CT Library (sau Chương 4), chuẩn review LAB211: câu lạc bộ cho mượn thêm tạp chí và DVD; LibraryItem thành lớp cha của Book, Magazine, Dvd với constructor protected gọi qua super(...), mỗi lớp con ghi đè.\n- **5.2 — Thực hành + Thuật ngữ + Tóm tắt · Interface, lớp trừu tượng kiểu PE: đề 10 điểm, câu 4, menu**: 7 bài tập Chương 5 có lời giải chạy thật trên JDK 8 và sơ đồ lớp cho từng bài: trọn một đề PE 10 điểm (1 interface, 1 lớp trừu tượng, 2 lớp con, lớp Q1 xử lý các lệnh add/print/search/level/sort/total/clear), câu 4 PE hi.\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch4",
+    "ten": "4.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Kế thừa kiểu đề PE: lớp SpecX, menu trên Item, đoán output",
+    "nguon": "Object-Oriented Programming · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab-4-ke-thua-va-da-hinh",
+    "ten": "Lab 4 — 🏗️ CT Library: kế thừa và đa hình (LibraryItem → Book, Magazine, Dvd; @Override; phí trễ không cần instanceof)",
+    "nguon": "Object-Oriented Programming · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch5",
+    "ten": "5.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Interface, lớp trừu tượng kiểu PE: đề 10 điểm, câu 4, menu",
+    "nguon": "Object-Oriented Programming · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến trúc & Design Pattern."
+  }
+ },
+ "Kiến trúc & Design Pattern › Kiểm tra chặng: Kiến trúc & Design Pattern": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.1 — MVC vs MVP vs MVVM + đồ án nhóm (Mobile Programming)\n- Quiz chương 4 (Object-Oriented Programming)\n\n### Tự trả lời\n\n1. ViewModel sống sót qua sự kiện nào và không sống sót qua sự kiện nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
+    "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
+    "nguon": "Mobile Programming · Chương 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch4",
+    "ten": "Quiz chương 4",
+    "nguon": "Object-Oriented Programming · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến trúc & Design Pattern › Thực hành chặng: Kiến trúc & Design Pattern"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến trúc & Design Pattern, phần nào cần học lại."
+  }
+ },
+ "Lưu trữ › Thực hành chặng: Lưu trữ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Lưu trữ."
+  }
+ },
+ "Lưu trữ › Kiểm tra chặng: Lưu trữ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.2 — Room ORM & ContentProvider (Mobile Programming)\n- Quiz 4 — Dữ liệu & thông báo (Multiplatform Mobile App Development)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-5-2-room",
+    "ten": "5.2 — Room ORM & ContentProvider",
+    "nguon": "Mobile Programming · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-quiz-4",
+    "ten": "Quiz 4 — Dữ liệu & thông báo",
+    "nguon": "Multiplatform Mobile App Development · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMA301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Lưu trữ › Thực hành chặng: Lưu trữ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Lưu trữ, phần nào cần học lại."
+  }
+ },
+ "Mạng & Bất đồng bộ › Thực hành chặng: Mạng & Bất đồng bộ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mạng & Bất đồng bộ."
+  }
+ },
+ "Mạng & Bất đồng bộ › Kiểm tra chặng: Mạng & Bất đồng bộ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.1 — Gọi REST API bằng Retrofit (Mobile Programming)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-7-1-retrofit",
+    "ten": "7.1 — Gọi REST API bằng Retrofit",
+    "nguon": "Mobile Programming · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mạng & Bất đồng bộ › Thực hành chặng: Mạng & Bất đồng bộ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mạng & Bất đồng bộ, phần nào cần học lại."
+  }
+ },
+ "Dịch vụ phổ biến › Thực hành chặng: Dịch vụ phổ biến": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Dịch vụ phổ biến."
+  }
+ },
+ "Dịch vụ phổ biến › Kiểm tra chặng: Dịch vụ phổ biến": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.2 — Fragment, maps & broadcast receiver (Mobile Programming)\n- Quiz 4 — Dữ liệu & thông báo (Multiplatform Mobile App Development)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
+    "ten": "6.2 — Fragment, maps & broadcast receiver",
+    "nguon": "Mobile Programming · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   },
+   {
+    "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-quiz-4",
+    "ten": "Quiz 4 — Dữ liệu & thông báo",
+    "nguon": "Multiplatform Mobile App Development · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMA301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dịch vụ phổ biến › Thực hành chặng: Dịch vụ phổ biến"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Dịch vụ phổ biến, phần nào cần học lại."
+  }
+ },
+ "Dependency Injection › Thực hành chặng: Dependency Injection": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Dependency Injection."
+  }
+ },
+ "Dependency Injection › Kiểm tra chặng: Dependency Injection": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Hilt: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Dependency Injection (DI): nó giải quyết việc gì, và khi nào không nên dùng?\n3. Dagger: nó giải quyết việc gì, và khi nào không nên dùng?\n4. Koin: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dependency Injection › Thực hành chặng: Dependency Injection"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Dependency Injection, phần nào cần học lại."
+  }
+ },
+ "Testing & Debug › Thực hành chặng: Testing & Debug": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến**: Lab Chương 1 có thang chấm 10 điểm: viết trọn bộ test cho luật LabFlow Lite (checkSlot, BR-05, BR-06, parseTime/formatTime), rồi script dot-bien.mjs cài 8 bug từng con một — bộ test tốt phải đỏ với cả 8. Có output thật c.\n- **2.2 — Thực hành + Thuật ngữ + Tóm tắt · Bộ nhớ, lớp và constructor: 7 bài kiểu PE và LAB211**: 7 bài tập Chương 2 có lời giải chạy thật trên JDK 8: viết lớp theo sơ đồ đúng dạng câu 1 đề PE (kèm driver 5 test case), lần theo đồ thị đối tượng để chỉ ra đối tượng nào là rác (WeakReference xác nhận), bốn cách tăng lư.\n- **Lab 2 — CT Library: lớp Book và Member thật (constructor, this, mã tự cấp, tham chiếu hay bản sao)**: Lab 2 của dự án CT Library (sau Chương 2), chuẩn review LAB211: tự viết lớp Book (mã, ISBN, tên, tác giả, năm, số bản) và Member theo kiểu JavaBean với constructor và this(...), kho tự cấp mã B001/M001 bằng trường của đố.\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-5-lab-quy-tac",
+    "ten": "Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến",
+    "nguon": "Testing · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-on-ch2",
+    "ten": "2.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Bộ nhớ, lớp và constructor: 7 bài kiểu PE và LAB211",
+    "nguon": "Object-Oriented Programming · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-lab-2-sach-va-thanh-vien",
+    "ten": "Lab 2 — 🏗️ CT Library: lớp Book và Member thật (constructor, this, mã tự cấp, tham chiếu hay bản sao)",
+    "nguon": "Object-Oriented Programming · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Testing & Debug."
+  }
+ },
+ "Testing & Debug › Kiểm tra chặng: Testing & Debug": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 1 — 10 câu tình huống (Testing)\n- Quiz chương 2 (Object-Oriented Programming)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-6-quiz",
+    "ten": "Kiểm tra Chương 1 — 10 câu tình huống",
+    "nguon": "Testing · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-quiz-ch2",
+    "ten": "Quiz chương 2",
+    "nguon": "Object-Oriented Programming · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRO192"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Testing & Debug › Thực hành chặng: Testing & Debug"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Testing & Debug, phần nào cần học lại."
+  }
+ },
+ "Phát hành › Thực hành chặng: Phát hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Android (Kotlin)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Phát hành."
+  }
+ },
+ "Phát hành › Kiểm tra chặng: Phát hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.1 — Kotlin, Jetpack Compose & phát hành Google Play (Mobile Programming)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
+    "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
+    "nguon": "Mobile Programming · Chương 10",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PRM392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Phát hành › Thực hành chặng: Phát hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Phát hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng Android ngoại tuyến trước": {
+  "body": "**Vì sao cần:** Mạng chập chờn, xoay màn hình, hết pin là điều kiện bình thường của điện thoại.\n\n### Yêu cầu\n\n- Danh sách và chi tiết bằng Compose\n- Lưu cục bộ, đồng bộ khi có mạng\n- ViewModel và test\n- Bản cài thử\n\n### Làm từng bước\n\n1. Vẽ màn hình\n2. Dựng dữ liệu cục bộ\n3. Thêm mạng và đồng bộ\n4. Test ViewModel\n5. Phát hành bản thử nội bộ\n\n**Đạt khi:** dùng được khi bật chế độ máy bay, xoay màn hình không mất dữ liệu đang nhập.",
+  "lessons": [
+   {
+    "href": "/code-lab/android-kotlin",
+    "ten": "Code Lab: Android (Kotlin)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/kotlin",
+    "ten": "Code Lab: Kotlin",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Có ứng dụng Android chạy tốt cả khi mất mạng."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Ai giữ trạng thái khi màn hình bị huỷ?\n2. Xung đột dữ liệu xử lý thế nào?\n3. Quyền nào thật sự cần?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: ứng dụng Android ngoại tuyến trước"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

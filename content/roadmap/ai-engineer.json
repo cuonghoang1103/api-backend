@@ -2630,5 +2630,544 @@
  },
  "Development Tools & Triển khai › Impact on Product Development": {
   "body": "Đưa AI (RAG, agent) vào sản phẩm thay đổi cách bạn làm sản phẩm, không chỉ thêm một lời gọi API. Phần mềm thường cho kết quả xác định, bạn kiểm thử một lần là đủ. Tính năng AI cho kết quả xác suất, chất lượng phụ thuộc dữ liệu và thay đổi theo thời gian, nên quy trình phát triển phải thêm các vòng lặp mới.\n\n### Vì sao cần biết\nNhiều đội làm bản demo AI rất nhanh nhưng mắc kẹt khi đưa lên production vì thiếu những vòng lặp này.\n\n### Ý chính\n- **Dữ liệu là một phần của sản phẩm:** cần pipeline nạp, làm sạch, cập nhật tài liệu cho retrieval, cùng người chịu trách nhiệm về chất lượng và độ mới.\n- **Evals đi cùng tính năng:** viết bộ ca đánh giá song song với tính năng, dùng như tiêu chí chấp nhận.\n- **Vòng phản hồi:** thu thập phản hồi người dùng và các ca lỗi, đưa vào bộ đánh giá và dữ liệu cải thiện, rồi phát hành phiên bản mới.\n- **Nghiên cứu người dùng sớm:** tìm xem người dùng muốn AI làm việc gì, mức sai nào chấp nhận được, và khi nào họ cần một con người.\n- **Thiết kế cho sai sót:** cho người dùng xem nguồn trích dẫn, sửa lại, từ chối gợi ý, chuyển sang người; AI gợi ý, người quyết định ở các việc rủi ro cao.\n- **Phát hành dần dần:** dùng cờ tính năng, thử nghiệm A/B và theo dõi chất lượng cùng chi phí trước khi mở cho tất cả.\n- **Chi phí và độ trễ là yêu cầu sản phẩm:** ngân sách token trên mỗi lượt dùng ảnh hưởng đến thiết kế tính năng và mô hình kinh doanh.\n- **Đội hình và quy trình:** kỹ sư, người làm sản phẩm, chuyên gia nghiệp vụ cùng viết rubric và chấm mẫu; quản lý phiên bản prompt như mã.\n\n### Lỗi hay gặp\n- Coi tính năng AI \"xong\" khi demo chạy được.\n- Không có người sở hữu dữ liệu nguồn nên chất lượng xuống dần.\n- Bỏ qua quyền riêng tư và pháp lý khi dùng dữ liệu người dùng để cải thiện hệ thống."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: FastAPI**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/fastapi",
+    "ten": "Code Lab: FastAPI",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.3 — Quiz kiểm tra: lõi trả lời có căn cứ (AI Study Assistant)\n- Quiz 5 — Triển khai (Machine learning operations)\n\n### Tự trả lời\n\n1. Khi nào nên dùng `dict`, khi nào dùng `list`?\n2. Vì sao hai vector cùng hướng nhưng độ dài khác nhau lại có cosine bằng 1?\n3. Vì sao cần giữ riêng một tập test?\n4. Backpropagation tính gì, và optimizer dùng kết quả đó ra sao?\n5. Vì sao khoá API phải nằm ở server?\n6. Vì sao RAG thường được ưu tiên hơn fine-tune để thêm kiến thức mới?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-quiz-4",
+    "ten": "4.3 — Quiz kiểm tra: lõi trả lời có căn cứ",
+    "nguon": "AI Study Assistant · Mục 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "INT609"
+   },
+   {
+    "href": "/courses/mlo401-machine-learning-operations/learn?lessonSlug=mlo401-quiz-5",
+    "ten": "Quiz 5 — Triển khai",
+    "nguon": "Machine learning operations · Chapter 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MLO401"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu."
+  }
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — MLOps là gì (Machine learning operations)\n\n### Tự trả lời\n\n1. Broadcasting trong NumPy giải quyết việc gì?\n2. LLM được huấn luyện để làm gì ở mức cơ bản nhất?\n3. Đầu ra điển hình của mỗi vai trò là gì?\n4. Nêu ba thông số bạn cần chốt trước khi chọn mô hình.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mlo401-machine-learning-operations/learn?lessonSlug=mlo401-quiz-1",
+    "ten": "Quiz 1 — MLOps là gì",
+    "nguon": "Machine learning operations · Chapter 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MLO401"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu › Thực hành chặng: Giới thiệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu, phần nào cần học lại."
+  }
+ },
+ "Pre-trained Models › Thực hành chặng: Pre-trained Models": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.3 — Lab 0: Dựng cổng AI cho LabFlow + Mốc dự án 0**: Bài Lab tổng hợp Chương 0 và Mốc dự án 0: dựng LabFlow AI Gateway với adapter hai chuẩn OpenAI/Anthropic, định tuyến việc → model có công tắc tắt job nền, cổng Express 5 không rò khoá API và công cụ đo TTFT bắt stream gi.\n- **6.5 — Lab 6: Cổng CostOps & Định tuyến LabFlow + Mốc dự án 6**: Bài Lab tổng hợp Chương 6 và Mốc dự án 6: dựng Cổng Điều hành Chi phí, Rate Limit & Định tuyến Model cho Xưởng Mạng & IoT LabFlow trên Express 5 gồm cổng chặn token UTF-8 trước khi gọi, ngân sách microdollar BigInt đặt c.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Dựng cổng AI cho LabFlow + 🛠 Mốc dự án 0",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-5-lab",
+    "ten": "6.5 — 🧪 Lab 6: Cổng CostOps & Định tuyến LabFlow + 🛠 Mốc dự án 6",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Pre-trained Models."
+  }
+ },
+ "Pre-trained Models › Kiểm tra chặng: Pre-trained Models": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Chương 0 (Building AI Apps with LLMs)\n- Quiz 4 — Transformer (Generative AI)\n\n### Tự trả lời\n\n1. Trọng số mô hình có thay đổi khi bạn gửi một prompt không?\n2. Mục tiêu huấn luyện cốt lõi của LLM là gì?\n3. Self-attention giúp mô hình làm được điều gì?\n4. Base model và chat model khác nhau ở đâu?\n5. Vì sao cần bộ ví dụ riêng khi chọn mô hình?\n6. Vì sao gửi thật nhiều ngữ cảnh có thể làm kết quả tệ hơn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Chương 0",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-quiz-4",
+    "ten": "Quiz 4 — Transformer",
+    "nguon": "Generative AI · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "GAI401"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Pre-trained Models › Thực hành chặng: Pre-trained Models"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Pre-trained Models, phần nào cần học lại."
+  }
+ },
+ "Prompt Engineering › Thực hành chặng: Prompt Engineering": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.5 — Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + Mốc dự án 2**: Bài Lab tổng hợp Chương 2 và Mốc dự án 2: xây Bộ máy Prompt trên Express 5 có phiên bản SHA-256, kho few-shot tĩnh/động đã kiểm toán, định tuyến CoT + Leak Guard, Golden Dataset 3 tầng, Cổng Phát hành CI và Canary A/B kè.\n- **1.5 — Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + Mốc dự án 1**: Bài Lab tổng hợp Chương 1 và Mốc dự án 1: nâng cấp LabFlow AI Gateway thành lõi chat Express 5 với lịch sử phía server + rolling summary, bảng tham số cố định, adapter hoán đổi SDK/fetch chống SSRF, cầu dao failover 401/.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + 🛠 Mốc dự án 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Prompt Engineering."
+  }
+ },
+ "Prompt Engineering › Kiểm tra chặng: Prompt Engineering": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Building AI Apps with LLMs)\n- 1.6 — Kiểm tra Chương 1 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Ba thành phần nào hầu như prompt nào cũng nên có?\n2. Vì sao viết các bước trung gian giúp tăng độ chính xác?\n3. Kể ba loại đầu vào \"xấu\" bạn luôn đưa vào bộ kiểm thử.\n4. Điều gì nên đặt trong system prompt và điều gì nên đi theo từng lượt hỏi?\n5. Vì sao ứng dụng chat phải gửi lại lịch sử mỗi lượt?\n6. Vì sao \"JSON hợp lệ\" chưa đồng nghĩa với \"đúng schema\"?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Prompt Engineering › Thực hành chặng: Prompt Engineering"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Prompt Engineering, phần nào cần học lại."
+  }
+ },
+ "LLM API Providers › Thực hành chặng: LLM API Providers": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **3.5 — Lab 3: Cổng Streaming SSE & Bộ Kiểm Toán Luồng LabFlow + Mốc dự án 3**: Bài Lab tổng hợp Chương 3 và Mốc dự án 3: dựng Cổng Streaming SSE trên Express 5 chuẩn hoá OpenAI & Anthropic không buffer, định tuyến 3 làn, heartbeat : ping, chống SSE Injection, huỷ xuyên suốt bằng res.on('close') + A.\n- **4.5 — Lab 4: Đường ống Tiếp nhận & Trích xuất Lai LabFlow + Mốc dự án 4**: Bài Lab tổng hợp Chương 4 và Mốc dự án 4: dựng Đường ống Tiếp nhận & Trích xuất Lai 4 tầng trên Express 5 tách cặp BaseSchema/ValidatedSchema chuẩn strict, Guided Repair Retry có trần ngân sách, phân tách Fail-Closed vs.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-3-5-lab",
+    "ten": "3.5 — 🧪 Lab 3: Cổng Streaming SSE & Bộ Kiểm Toán Luồng LabFlow + 🛠 Mốc dự án 3",
+    "nguon": "Building AI Apps with LLMs · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-5-lab",
+    "ten": "4.5 — 🧪 Lab 4: Đường ống Tiếp nhận & Trích xuất Lai LabFlow + 🛠 Mốc dự án 4",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng LLM API Providers."
+  }
+ },
+ "LLM API Providers › Kiểm tra chặng: LLM API Providers": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra Chương 3 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Bạn tách lớp nào trong mã để có thể đổi nhà cung cấp dễ dàng?\n2. Top-p thích nghi với phân phối ở điểm nào mà top-k thì không?\n3. Vì sao validate phía code là bắt buộc dù dùng structured outputs?\n4. Vì sao thứ tự phần tĩnh và phần động trong prompt ảnh hưởng đến cache?\n5. Streaming cải thiện chỉ số nào của trải nghiệm người dùng?\n6. `system` nằm ở đâu trong request, và vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Building AI Apps with LLMs · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "LLM API Providers › Thực hành chặng: LLM API Providers"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng LLM API Providers, phần nào cần học lại."
+  }
+ },
+ "AI Safety & Ethics › Thực hành chặng: AI Safety & Ethics": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.5 — Lab 7: Cổng An toàn, Guardrail & Quyền riêng tư LabFlow + Mốc dự án 7**: Bài Lab tổng hợp Chương 7 và Mốc dự án 7: dựng Cổng An toàn, Guardrail & Quyền riêng tư AI cho Xưởng Robot Toà Delta LabFlow (D406) trên Express 5 + node:sqlite gồm cổng đồng ý có phiên bản và đường đi không AI, phân loạ.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-5-lab",
+    "ten": "7.5 — 🧪 Lab 7: Cổng An toàn, Guardrail & Quyền riêng tư LabFlow + 🛠 Mốc dự án 7",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng AI Safety & Ethics."
+  }
+ },
+ "AI Safety & Ethics › Kiểm tra chặng: AI Safety & Ethics": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (Building AI Apps with LLMs)\n- 7.2 — Quiz cuối: kiến trúc & đánh đổi (AI Study Assistant)\n\n### Tự trả lời\n\n1. Vì sao injection gián tiếp khó phát hiện hơn trực tiếp?\n2. Những tài sản nào trong ứng dụng của bạn đáng bảo vệ nhất?\n3. Sản phẩm của bạn có quyết định nào ảnh hưởng lớn tới một người? Ai xem xét lại quyết định đó?\n4. Liệt kê ba nơi trong ứng dụng của bạn mà đầu vào không đáng tin.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-quiz-7",
+    "ten": "7.2 — Quiz cuối: kiến trúc & đánh đổi",
+    "nguon": "AI Study Assistant · Mục 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "INT609"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "AI Safety & Ethics › Thực hành chặng: AI Safety & Ethics"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng AI Safety & Ethics, phần nào cần học lại."
+  }
+ },
+ "Open Source AI & Hugging Face › Thực hành chặng: Open Source AI & Hugging Face": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Hugging Face Hub & Models**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Transformers.js**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Meta Llama**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Open Source AI & Hugging Face."
+  }
+ },
+ "Open Source AI & Hugging Face › Kiểm tra chặng: Open Source AI & Hugging Face": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 5 — LLM (Generative AI)\n\n### Tự trả lời\n\n1. Một model card tốt cần có những mục nào?\n2. Ưu và nhược của việc chạy model ở phía trình duyệt so với phía server là gì?\n3. Spaces dùng để làm gì trong quy trình đánh giá model?\n4. Khác biệt giữa serverless và dedicated endpoint là gì?\n5. Vì sao điểm benchmark công bố chưa đủ để quyết định?\n6. Vì sao `safetensors` an toàn hơn định dạng pickle?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-quiz-5",
+    "ten": "Quiz 5 — LLM",
+    "nguon": "Generative AI · Chapter 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "GAI401"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Open Source AI & Hugging Face › Thực hành chặng: Open Source AI & Hugging Face"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Open Source AI & Hugging Face, phần nào cần học lại."
+  }
+ },
+ "Embeddings › Thực hành chặng: Embeddings": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Embeddings là gì**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Semantic Search**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Semantic Search với Embeddings**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Embeddings."
+  }
+ },
+ "Embeddings › Kiểm tra chặng: Embeddings": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Domain & schema pgvector (AI Study Assistant)\n- Quiz 2 — Học sâu (Generative AI)\n\n### Tự trả lời\n\n1. Vì sao hai vector từ hai model khác nhau không so sánh được?\n2. Vì sao truy vấn và tài liệu phải dùng cùng model embedding?\n3. Vì sao nên dùng `normalize_embeddings=True` khi định dùng cosine hoặc tích vô hướng?\n4. Vì sao nên gửi nhiều đoạn trong một lần gọi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-quiz-1",
+    "ten": "Quiz 1 — Domain & schema pgvector",
+    "nguon": "AI Study Assistant · Mục 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "INT609"
+   },
+   {
+    "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-quiz-2",
+    "ten": "Quiz 2 — Học sâu",
+    "nguon": "Generative AI · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "GAI401"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Embeddings › Thực hành chặng: Embeddings"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Embeddings, phần nào cần học lại."
+  }
+ },
+ "RAG & Vector Databases › Thực hành chặng: RAG & Vector Databases": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **RAG (Retrieval-Augmented Generation)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Chunking Strategy**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Vector Databases trong AI**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng RAG & Vector Databases."
+  }
+ },
+ "RAG & Vector Databases › Kiểm tra chặng: RAG & Vector Databases": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.3 — Quiz kiểm tra: lõi trả lời có căn cứ (AI Study Assistant)\n\n### Tự trả lời\n\n1. RAG giải quyết vấn đề gì mà prompt đơn thuần không giải quyết được?\n2. Chroma phù hợp giai đoạn nào của dự án, và khi nào cần chuyển sang giải pháp khác?\n3. Namespace giúp gì cho ứng dụng nhiều khách hàng?\n4. Tìm kiếm lai giải quyết điểm yếu nào của tìm kiếm vector thuần?\n5. FAISS khác một cơ sở dữ liệu vector ở những điểm nào?\n6. Payload filter khác gì với lọc kết quả sau khi tìm vector, và vì sao lọc trước thường hiệu quả hơn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-quiz-4",
+    "ten": "4.3 — Quiz kiểm tra: lõi trả lời có căn cứ",
+    "nguon": "AI Study Assistant · Mục 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "INT609"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "RAG & Vector Databases › Thực hành chặng: RAG & Vector Databases"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng RAG & Vector Databases, phần nào cần học lại."
+  }
+ },
+ "AI Agents › Thực hành chặng: AI Agents": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.4 — Ví dụ thực hành: tool tra cứu thời tiết/cơ sở dữ liệu**: Ráp hoàn chỉnh tính năng tool calling cho LabFlow trên Node.js: gọi HTTP API thời tiết có nén gọn payload 90% và xử lý lỗi 503/timeout, truy vấn CSDL SQLite thật bằng prepared statement + chọn cột an toàn, ghép hai tool.\n- **5.5 — Lab 5: Cổng Vận hành Tool Calling LabFlow + Mốc dự án 5**: Bài Lab tổng hợp Chương 5 và Mốc dự án 5: dựng Cổng Vận hành Tool Calling cho xưởng Phòng Sạch & In 3D LabFlow trên Express 5 gồm vòng lặp đa bước có trần, Tool Registry lọc theo vai trò JWT với JSON Schema strict, Tường.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-4-vi-du-tool",
+    "ten": "5.4 — Ví dụ thực hành: tool tra cứu thời tiết/cơ sở dữ liệu",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: Cổng Vận hành Tool Calling LabFlow + 🛠 Mốc dự án 5",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng AI Agents."
+  }
+ },
+ "AI Agents › Kiểm tra chặng: AI Agents": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Ai thực sự chạy hàm khi dùng function calling?\n2. Điểm khác nhau cốt lõi giữa agent và một lần gọi tool là gì?\n3. Vì sao khó huấn luyện có giám sát cho bài toán bất thường?\n4. Bạn đưa kết quả tool lại cho model bằng message vai trò nào, và vì sao phải kèm ID của lời gọi?\n5. Phần nào của tool được model đọc để quyết định có gọi hay không?\n6. Vì sao nói \"model không nhớ gì\" mà agent vẫn có vẻ nhớ?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "AI Agents › Thực hành chặng: AI Agents"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng AI Agents, phần nào cần học lại."
+  }
+ },
+ "Multimodal AI › Thực hành chặng: Multimodal AI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Vision (đọc hiểu ảnh)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Whisper (Speech-to-Text) & TTS**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Multimodal AI Use Cases (Ứng dụng đa phương thức)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Multimodal AI."
+  }
+ },
+ "Multimodal AI › Kiểm tra chặng: Multimodal AI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 7 — Sinh ảnh & đa phương thức (Generative AI)\n\n### Tự trả lời\n\n1. Vì sao nên yêu cầu đầu ra JSON khi trích xuất từ ảnh?\n2. Ba khâu nào tạo nên độ trễ của một trợ lý giọng nói, và làm sao giảm?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-quiz-7",
+    "ten": "Quiz 7 — Sinh ảnh & đa phương thức",
+    "nguon": "Generative AI · Chapter 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "GAI401"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Multimodal AI › Thực hành chặng: Multimodal AI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Multimodal AI, phần nào cần học lại."
+  }
+ },
+ "Development Tools & Triển khai › Thực hành chặng: Development Tools & Triển khai": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.5 — Lab 8: Chat AI Full-Stack Node + React LabFlow + Mốc dự án 8**: Bài Lab tổng hợp Chương 8 và Mốc dự án 8: dựng trọn tính năng Chat AI full-stack Node/Express 5 + SQLite đĩa + máy khách streaming React-tương-đương cho Trung tâm Điện toán Đám mây & IoT Toà Alpha LabFlow (A502/A504), gồ.\n- **9.5 — Lab 9: Backend AI Python/FastAPI & Sidecar Lai LabFlow + Mốc dự án 9**: Bài Lab tổng hợp Chương 9 và Mốc dự án 9: dựng trọn backend AI Python/FastAPI + SQLite đĩa cho Phòng Thị giác Máy tính & Xe tự hành LabFlow (V601/V602), gồm StreamingResponse bất đồng bộ với preflight 429→503, chuẩn hoá.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-8-5-lab",
+    "ten": "8.5 — 🧪 Lab 8: Chat AI Full-Stack Node + React LabFlow + 🛠 Mốc dự án 8",
+    "nguon": "Building AI Apps with LLMs · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Backend AI Python/FastAPI & Sidecar Lai LabFlow + 🛠 Mốc dự án 9",
+    "nguon": "Building AI Apps with LLMs · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Development Tools & Triển khai."
+  }
+ },
+ "Development Tools & Triển khai › Kiểm tra chặng: Development Tools & Triển khai": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Bạn kiểm chứng thay đổi do AI tạo ra bằng những bước nào?\n2. Tệp hướng dẫn của dự án nên chứa những gì?\n3. Vì sao \"thử vài câu bằng tay\" không đủ để quyết định đổi prompt?\n4. Vì sao p95 hữu ích hơn trung bình khi đo độ trễ?\n5. Cho ba ví dụ tác vụ phù hợp với deterministic evals và một ví dụ không phù hợp.\n6. Khi nào đáng bỏ tiền cho human evals thay vì chỉ dùng chấm tự động?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "Building AI Apps with LLMs · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Development Tools & Triển khai › Thực hành chặng: Development Tools & Triển khai"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Development Tools & Triển khai, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: trợ lý hỏi đáp tài liệu có bộ đo": {
+  "body": "**Vì sao cần:** Bản demo nào cũng hay ở ba câu đầu. Bộ đo cho biết nó có dùng được không.\n\n### Yêu cầu\n\n- Trả lời dựa trên tài liệu, có trích dẫn\n- Nói \"không biết\" khi tài liệu không có\n- Bộ 30 câu có chấm tự động\n- Trần chi phí và lọc đầu vào\n\n### Làm từng bước\n\n1. Nạp và chia tài liệu\n2. Tìm kiếm rồi mới sinh câu trả lời\n3. Viết 30 câu, trong đó 10 câu phải từ chối\n4. Đo, sửa nhóm yếu nhất, đo lại\n\n**Đạt khi:** báo cáo điểm từng nhóm trước và sau, chi phí mỗi câu, và không câu nào bịa trích dẫn.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-7-2-phong-thu",
+    "ten": "7.2 — Phòng thủ: tách biệt, quyền tối thiểu, kiểm output",
+    "nguon": "Building AI Apps with LLMs · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-10-3-chan-chi-phi-an-toan",
+    "ten": "10.3 — Thêm trần chi phí và kiểm tra an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2100,
+   "batBuoc": true,
+   "lamDuoc": "Có trợ lý RAG kèm số đo chất lượng và chi phí."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Sai do tìm kiếm hay do sinh?\n2. Tài liệu chứa lệnh độc thì sao?\n3. Vì sao không nên chỉ nhìn điểm trung bình?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: trợ lý hỏi đáp tài liệu có bộ đo"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -2155,5 +2155,343 @@
  },
  "Triển khai › Plugins & Dynamic Loading": {
   "body": "Package `plugin` của Go cho phép dựng một package thành **shared object** (`.so`) rồi nạp động lúc chạy, để mở rộng chương trình mà không cần dựng lại chương trình chính.\n\n```go\n// plugin/hello.go\npackage main\nimport \"fmt\"\nfunc Chao(ten string) { fmt.Println(\"xin chào\", ten) }\nvar Phienban = \"1.0\"\n```\n```bash\ngo build -buildmode=plugin -o hello.so ./plugin\n```\n```go\np, err := plugin.Open(\"hello.so\")\nif err != nil { log.Fatal(err) }\nsym, _ := p.Lookup(\"Chao\")\nsym.(func(string))(\"An\")\n```\n\n### Hạn chế quan trọng\n- Chỉ hỗ trợ Linux, FreeBSD và macOS; không có Windows.\n- Cần bật cgo, nên mất lợi thế binary tĩnh.\n- Plugin và chương trình chính phải dựng **cùng phiên bản Go, cùng cờ và cùng phiên bản mọi package chung**; lệch là lỗi lúc nạp.\n- Không thể gỡ (unload) plugin khỏi tiến trình.\n- Khó dùng với cross-compile.\n\n### Các lựa chọn thay thế\nVì những giới hạn trên, nhiều dự án dùng cách khác: giao tiếp qua **tiến trình riêng** bằng gRPC (mô hình của HashiCorp go-plugin), WebAssembly (ví dụ chạy module wasm bằng wazero), hoặc đơn giản dùng interface và đăng ký lúc biên dịch. Hãy cân nhắc kỹ trước khi chọn `plugin`."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu."
+  }
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao một chương trình Go dễ triển khai hơn một chương trình Node.js cần cài môi trường?\n2. Vì sao `fmt.Println` nhận được mọi kiểu?\n3. Vì sao `case nil` cần riêng?\n4. Vì sao `Stack[int]` phải ghi rõ `int`?\n5. Vì sao nên dùng `bufio.Scanner` cho tệp lớn?\n6. Vì sao nên cài `gopls`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu › Thực hành chặng: Giới thiệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu, phần nào cần học lại."
+  }
+ },
+ "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cú pháp cơ bản."
+  }
+ },
+ "Cú pháp cơ bản › Kiểm tra chặng: Cú pháp cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. `./...` nghĩa là gì?\n2. Làm sao đưa dấu backtick vào raw string?\n3. Hai dạng ép kiểu nào sao chép, dạng nào chia sẻ dữ liệu?\n4. Nhúng khác kế thừa ở điểm nào?\n5. Header của slice gồm những gì?\n6. Biến `i` trong `for i, r := range s` là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cú pháp cơ bản, phần nào cần học lại."
+  }
+ },
+ "Hàm & Cấu trúc dữ liệu › Thực hành chặng: Hàm & Cấu trúc dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hàm & Cấu trúc dữ liệu."
+  }
+ },
+ "Hàm & Cấu trúc dữ liệu › Kiểm tra chặng: Hàm & Cấu trúc dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao interface định nghĩa ở nơi dùng?\n2. `rune` là kiểu gì thực chất?\n3. Vì sao độ dài array là một phần của kiểu?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hàm & Cấu trúc dữ liệu › Thực hành chặng: Hàm & Cấu trúc dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hàm & Cấu trúc dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Error Handling › Thực hành chặng: Error Handling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Error Handling."
+  }
+ },
+ "Error Handling › Kiểm tra chặng: Error Handling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. error là giá trị (không phải exception): nó giải quyết việc gì, và khi nào không nên dùng?\n2. panic / recover: nó giải quyết việc gì, và khi nào không nên dùng?\n3. Error Handling Basics (Xử lý lỗi cơ bản): nó giải quyết việc gì, và khi nào không nên dùng?\n4. Sentinel Errors (errors.New): nó giải quyết việc gì, và khi nào không nên dùng?\n5. Stack Traces & Debugging: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Error Handling › Thực hành chặng: Error Handling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Error Handling, phần nào cần học lại."
+  }
+ },
+ "Concurrency › Thực hành chặng: Concurrency": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Concurrency."
+  }
+ },
+ "Concurrency › Kiểm tra chặng: Concurrency": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.9 — Kiểm tra Chương 4 (Operating Systems for Developers)\n- 5.5 — Kiểm tra Chương 5 (Operating Systems for Developers)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-9-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Operating Systems for Developers · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Concurrency › Thực hành chặng: Concurrency"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Concurrency, phần nào cần học lại."
+  }
+ },
+ "Modules & Tooling › Thực hành chặng: Modules & Tooling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Modules & Tooling."
+  }
+ },
+ "Modules & Tooling › Kiểm tra chặng: Modules & Tooling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra: viết Dockerfile (Docker)\n\n### Tự trả lời\n\n1. Module path khác tên thư mục dự án như thế nào?\n2. `go.sum` bảo vệ bạn khỏi điều gì?\n3. Khác biệt giữa `t.Errorf` và `t.Fatalf`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-6-quiz",
+    "ten": "4.6 — Kiểm tra: viết Dockerfile",
+    "nguon": "Docker · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Modules & Tooling › Thực hành chặng: Modules & Tooling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Modules & Tooling, phần nào cần học lại."
+  }
+ },
+ "Web & Database › Thực hành chặng: Web & Database": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web & Database."
+  }
+ },
+ "Web & Database › Kiểm tra chặng: Web & Database": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Handler trong Go được định nghĩa bằng giao diện nào?\n2. Vì sao `sql.Open` thành công chưa chắc kết nối được?\n3. WebSocket bắt đầu từ HTTP như thế nào?\n4. Vì sao dùng `pgxpool` thay vì một kết nối đơn `pgx.Conn` trong dịch vụ web?\n5. `Preload` giải quyết vấn đề gì?\n6. Điều gì xảy ra nếu bạn viết `log.Info().Str(\"a\",\"b\")` mà không có `.Msg()`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web & Database › Thực hành chặng: Web & Database"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web & Database, phần nào cần học lại."
+  }
+ },
+ "CLI & Nâng cao › Thực hành chặng: CLI & Nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CLI & Nâng cao."
+  }
+ },
+ "CLI & Nâng cao › Kiểm tra chặng: CLI & Nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khi nào nên chuyển từ `flag` sang Cobra?\n2. Subtest giúp gì khi một ca hỏng?\n3. Vì sao nên truyền cả router vào `ServeHTTP` thay vì gọi riêng handler?\n4. `b.N` do ai quyết định?\n5. Độ phủ 100% có nghĩa là không còn lỗi không?\n6. Vì sao phải truyền con trỏ khi muốn ghi vào field bằng reflection?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CLI & Nâng cao › Thực hành chặng: CLI & Nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CLI & Nâng cao, phần nào cần học lại."
+  }
+ },
+ "Triển khai › Thực hành chặng: Triển khai": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Triển khai."
+  }
+ },
+ "Triển khai › Kiểm tra chặng: Triển khai": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Trắc nghiệm: ảnh nhỏ, ảnh an toàn (Docker)\n- 3.6 — Kiểm tra: image & registry (Docker)\n\n### Tự trả lời\n\n1. Khác biệt giữa `flat` và `cum`?\n2. Khi nào nên dùng `go tool trace` thay vì pprof?\n3. Hai biến môi trường nào chọn đích dựng?\n4. Vì sao write barrier cần thiết khi đánh dấu đồng thời?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-6-6-quiz",
+    "ten": "6.6 — Trắc nghiệm: ảnh nhỏ, ảnh an toàn",
+    "nguon": "Docker · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-3-6-quiz",
+    "ten": "3.6 — Kiểm tra: image & registry",
+    "nguon": "Docker · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Triển khai › Thực hành chặng: Triển khai"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Triển khai, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: dịch vụ rút gọn liên kết bằng Go": {
+  "body": "**Vì sao cần:** Đủ nhỏ để làm xong, đủ thật để gặp đồng thời, lỗi và triển khai.\n\n### Yêu cầu\n\n- API tạo và chuyển hướng\n- Lưu bền, đếm lượt bấm không mất\n- Test có -race\n- Một tệp chạy hoặc ảnh nhỏ\n\n### Làm từng bước\n\n1. Thiết kế gói và giao diện\n2. Viết xử lý HTTP và lưu trữ\n3. Đếm lượt bằng goroutine an toàn\n4. Test, đo, đóng gói\n\n**Đạt khi:** go test -race sạch, tắt dịch vụ không mất lượt đếm.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-4-2-sinh-ma",
+    "ten": "4.2 — Sinh mã ngắn không trùng trên nhiều máy chủ",
+    "nguon": "System Design in Practice · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-4-3-doc-nhanh",
+    "ten": "4.3 — Chuyển hướng nhanh: cache, biên và link nóng",
+    "nguon": "System Design in Practice · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Có một dịch vụ Go chạy thật."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Khi nào dùng channel, khi nào dùng mutex?\n2. Lỗi được gói thế nào?\n3. context dùng để làm gì?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: dịch vụ rút gọn liên kết bằng Go"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -542,5 +542,271 @@
     "ma": "PRC392c"
    }
   ]
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.2 — Lab 0: kiểm kê server dựng tay + Mốc dự án 0**: Viết bảng kiểm kê hạ tầng dựng tay, cho máy soát và đối chiếu với server, đọc plan Terraform thật, rồi làm Mốc 0 cho đề tài dự án của bạn.\n- **2.6 — Lab 2: cấu hình Terraform đầu tiên qua bốn pull request + Mốc dự án 2**: Sửa một cấu hình apply xanh mà sai: gộp bằng for_each không xoá gì, dựng chốt chặn có kiểm ngược, đọc plan đã lưu, rồi viết cấu hình đầu tiên cho đề tài của bạn.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Networking for Developers — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-0-2-lab",
+    "ten": "0.2 — 🧪 Lab 0: kiểm kê server dựng tay + 🛠 Mốc dự án 0",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-6-lab",
+    "ten": "2.6 — 🧪 Lab 2: cấu hình Terraform đầu tiên qua bốn pull request + 🛠 Mốc dự án 2",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/networking-practice",
+    "ten": "Code Lab: Networking for Developers — Luyện tập",
+    "nguon": "161 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy (Docker)\n- 0.4 — Kiểm tra: định vị lại (Docker)\n\n### Tự trả lời\n\n1. Một service tên `api` cứ chết rồi tự khởi động lại: bạn xem log ở đâu và lệnh nào?\n2. Một máy chủ trong subnet riêng cần tải gói cập nhật từ Internet: gói tin đi qua những thành phần nào?\n3. Hai container chạy cùng một image có chia sẻ dữ liệu ghi vào hệ file của nhau không?\n4. Một ứng dụng trên EC2 cần đọc một bucket S3: cấp quyền bằng cách nào mà không phải lưu khoá trong code?\n5. Hai người cùng chạy `terraform apply` một lúc thì chuyện gì xảy ra nếu không có khoá state?\n6. Một pod chết thì ai tạo pod mới, và theo cơ chế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-15-5-quiz",
+    "ten": "15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy",
+    "nguon": "Docker · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Nền tảng Cloud › Thực hành chặng: Nền tảng Cloud": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.8 — Lab chương 1 + câu hỏi phỏng vấn**: Dựng IAM cho nhóm LabFlow (dev, bot, ứng dụng, pipeline OIDC), ma trận quyền chạy thật, dọn và kiểm còn gì, thang chấm, lời giải ẩn, năm câu phỏng vấn.\n- **2.7 — Lab chương 2 + câu hỏi phỏng vấn**: Kho ảnh LabFlow: bucket riêng tư, versioning, vòng đời, CORS, chỉ HTTPS, URL ký khoá content-type; bộ chấm 8 phép 3/8 → 8/8, dọn bucket có phiên bản, năm câu phỏng vấn.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-8-lab-1",
+    "ten": "1.8 — Lab chương 1 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-7-lab-2",
+    "ten": "2.7 — Lab chương 2 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng Cloud."
+  }
+ },
+ "Nền tảng Cloud › Kiểm tra chặng: Nền tảng Cloud": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.9 — Kiểm tra Chương 1 (Cloud Fundamentals (AWS))\n- Quiz 2 — Mô hình dịch vụ & triển khai (Cloud Computing)\n\n### Tự trả lời\n\n1. Với một cơ sở dữ liệu managed, bạn vẫn chịu trách nhiệm những gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-9-quiz",
+    "ten": "1.9 — Kiểm tra Chương 1",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-quiz-2",
+    "ten": "Quiz 2 — Mô hình dịch vụ & triển khai",
+    "nguon": "Cloud Computing · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CLC301c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng Cloud › Thực hành chặng: Nền tảng Cloud"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng Cloud, phần nào cần học lại."
+  }
+ },
+ "Thiết kế theo Well-Architected › Thực hành chặng: Thiết kế theo Well-Architected": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **13.6 — Lab chương 13 + câu hỏi phỏng vấn**: Kiểm toán chi phí + bảo mật một tài khoản mẫu, Rubric, Câu phỏng vấn.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-6-lab-13",
+    "ten": "13.6 — Lab chương 13 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Thiết kế theo Well-Architected."
+  }
+ },
+ "Thiết kế theo Well-Architected › Kiểm tra chặng: Thiết kế theo Well-Architected": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Một quyết định nào làm tăng độ tin cậy nhưng giảm tối ưu chi phí? Bạn chấp nhận nó khi nào?\n2. Một API nhận vài trăm yêu cầu mỗi ngày, hầu như không có tải ban đêm: bạn nghiêng về lựa chọn nào và vì sao?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Thiết kế theo Well-Architected › Thực hành chặng: Thiết kế theo Well-Architected"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Thiết kế theo Well-Architected, phần nào cần học lại."
+  }
+ },
+ "Mạng, Danh tính & Bảo mật › Thực hành chặng: Mạng, Danh tính & Bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **3.7 — Lab chương 3 + câu hỏi phỏng vấn**: Mạng hai AZ cho LabFlow không NAT: bộ chấm 8 phép (bản vội 1/8 → 8/8), DependencyViolation và thứ tự dỡ, lời giải CLI và Terraform, kiểm \"còn gì đang tính tiền\", năm câu phỏng vấn.\n- **Lab 2 — Con đường đi vào LabFlow: kế hoạch địa chỉ, bản đồ đường đi, NAT và hai sự cố**: Lab chương 2 (phần 2 dự án xuyên khoá): lên kế hoạch địa chỉ VLSM cho văn phòng LabFlow, vẽ đường đi từ nhà và từ 4G tới cổng LabFlow kèm chủ sở hữu và AS từng chặng, giải thích máy chủ thấy địa chỉ nào và vì sao, mở cổn.\n- **14.4 — Diễn tập DR và báo cáo chi phí: chứng minh RTO và chi phí mỗi buổi lab**: Khôi phục sang vùng khác có bấm giờ, Báo cáo kinh tế đơn vị, Dỡ bỏ sạch sẽ.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-7-lab-3",
+    "ten": "3.7 — Lab chương 3 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-6-lab-duong-vao-labflow",
+    "ten": "Lab 2 — Con đường đi vào LabFlow: kế hoạch địa chỉ, bản đồ đường đi, NAT và hai sự cố",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-4-dr-chi-phi",
+    "ten": "14.4 — Diễn tập DR và báo cáo chi phí: chứng minh RTO và chi phí mỗi buổi lab",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mạng, Danh tính & Bảo mật."
+  }
+ },
+ "Mạng, Danh tính & Bảo mật › Kiểm tra chặng: Mạng, Danh tính & Bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.8 — Kiểm tra Chương 3 (Cloud Fundamentals (AWS))\n- Quiz — Chương 2: địa chỉ IP, định tuyến và NAT (Networking for Developers)\n\n### Tự trả lời\n\n1. Vì sao một subnet được gọi là \"công khai\" chỉ nhờ bảng route chứ không chỉ nhờ tên?\n2. Vì sao nên lưu log kiểm toán ở một tài khoản tách biệt?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-8-quiz",
+    "ten": "3.8 — Kiểm tra Chương 3",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-7-quiz",
+    "ten": "Quiz — Chương 2: địa chỉ IP, định tuyến và NAT",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mạng, Danh tính & Bảo mật › Thực hành chặng: Mạng, Danh tính & Bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mạng, Danh tính & Bảo mật, phần nào cần học lại."
+  }
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Thực hành chặng: Chi phí, Đa cloud & Chứng chỉ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **14.4 — Diễn tập DR và báo cáo chi phí: chứng minh RTO và chi phí mỗi buổi lab**: Khôi phục sang vùng khác có bấm giờ, Báo cáo kinh tế đơn vị, Dỡ bỏ sạch sẽ.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-4-dr-chi-phi",
+    "ten": "14.4 — Diễn tập DR và báo cáo chi phí: chứng minh RTO và chi phí mỗi buổi lab",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chi phí, Đa cloud & Chứng chỉ."
+  }
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Kiểm tra chặng: Chi phí, Đa cloud & Chứng chỉ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Tải nào hợp với spot, tải nào không?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chi phí, Đa cloud & Chứng chỉ › Thực hành chặng: Chi phí, Đa cloud & Chứng chỉ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chi phí, Đa cloud & Chứng chỉ, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: thiết kế và dựng một hệ thống trên cloud có ngân sách": {
+  "body": "**Vì sao cần:** Kiến trúc trên giấy không cho biết hoá đơn và thời gian khôi phục.\n\n### Yêu cầu\n\n- Mạng nhiều tầng, quyền tối thiểu\n- Hạ tầng bằng code\n- Mục tiêu khôi phục có diễn tập\n- Trần chi phí và cảnh báo\n\n### Làm từng bước\n\n1. Viết yêu cầu và ước tính chi phí\n2. Dựng bằng Terraform\n3. Thử mất một vùng khả dụng\n4. So thực chi với ước tính\n5. Xoá sạch\n\n**Đạt khi:** khôi phục trong thời gian đã hứa, hoá đơn không vượt trần, xoá sạch tài nguyên.\n\n> Đặt cảnh báo ngân sách trước khi tạo tài nguyên, và xoá mọi thứ khi xong.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-14-3-ung-dung",
+    "ten": "14.3 — Tầng ứng dụng: ECR, ECS Fargate, ALB",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-2-landing-zone",
+    "ten": "14.2 — Dựng landing zone và mạng bằng Terraform",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-11-1-ci",
+    "ten": "11.1 — Plan trên pull request, apply khi merge có duyệt, trong GitHub Actions",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được hệ thống cloud có số đo về khôi phục và chi phí."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Dịch vụ nào đắt ngoài dự kiến?\n2. Ai có quyền quản trị và vì sao?\n3. Khi nào không nên lên cloud?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: thiết kế và dựng một hệ thống trên cloud có ngân sách"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

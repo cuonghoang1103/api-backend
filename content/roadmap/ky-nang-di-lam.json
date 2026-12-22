@@ -954,5 +954,143 @@
     "6 · Tìm việc và phỏng vấn › Phỏng vấn hành vi bằng câu chuyện thật"
    ]
   }
+ },
+ "1 · Giao tiếp hằng ngày › Kiểm tra chặng: Giao tiếp hằng ngày": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.7 — Kiểm tra Chương 6 (Software Teamwork: Agile, Scrum & Code Review)\n- 8.6 — Kiểm tra Chương 8 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Câu nào bỏ đi vẫn không mất thông tin?\n2. Giới hạn thời gian tự thử của bạn là bao lâu?\n3. Việc nào thật sự cần gọi ngay?\n4. Thông tin nào bạn hay thiếu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-7-quiz",
+    "ten": "6.7 — Kiểm tra Chương 6",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Giao tiếp hằng ngày đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Viết trong công việc › Kiểm tra chặng: Viết trong công việc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5 (Software Teamwork: Agile, Scrum & Code Review)\n- 3.5 — Kiểm tra Chương 3 (Technical English at Work)\n\n### Tự trả lời\n\n1. Tiêu đề của bạn có nói rõ việc cần làm không?\n2. Tiêu chí xong của bạn đo được không?\n3. Commit gần nhất của bạn trả lời được \"vì sao\" không?\n4. Câu nào chưa có số đo?\n5. Tệp nào được mở nhiều nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-5-quiz",
+    "ten": "3.5 — Kiểm tra Chương 3",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Viết trong công việc đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Kiểm tra chặng: Họp & góp ý": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Software Teamwork: Agile, Scrum & Code Review)\n- 6.6 — Kiểm tra Chương 6 (Technical English at Work)\n\n### Tự trả lời\n\n1. Buổi họp nào có thể thay bằng một tin nhắn?\n2. Góp ý nào làm bạn khó chịu, vì sao?\n3. Ý nào là sở thích cá nhân của bạn?\n4. Câu mở đầu có làm người nghe muốn nghe tiếp không?\n5. Bạn giả định gì về người kia?\n6. Câu nào bạn không trả lời được?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Họp & góp ý đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Quản lý việc và thời gian › Kiểm tra chặng: Quản lý việc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.9 — Kiểm tra Chương 10 (Software Teamwork: Agile, Scrum & Code Review)\n- 9.9 — Kiểm tra Chương 9 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Loại việc nào bạn luôn ước thiếu?\n2. Ai quyết định thứ tự này?\n3. Giờ nào bạn tỉnh nhất?\n4. Bạn kể về dự án công ty trong CV tới mức nào?\n5. Bạn dành thời gian nhiều nhất cho việc gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-9-quiz",
+    "ten": "10.9 — Kiểm tra Chương 10",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-9-quiz",
+    "ten": "9.9 — Kiểm tra Chương 9",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Quản lý việc đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Tiếng Anh kỹ thuật › Kiểm tra chặng: Tiếng Anh kỹ thuật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (Technical English at Work)\n- 8.4 — Kiểm tra tổng kết (Technical English at Work)\n\n### Tự trả lời\n\n1. \"Breaking change\" nằm ở mục nào?\n2. Câu nào của bạn dài quá 20 từ?\n3. Câu xin nhắc lại của bạn là gì?\n4. Tình huống nào bí nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-5-quiz",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-8-4-tong-ket",
+    "ten": "8.4 — Kiểm tra tổng kết",
+    "nguon": "Technical English at Work · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tiếng Anh kỹ thuật đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › Kiểm tra chặng: Tìm việc & phỏng vấn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (IT Interview Prep)\n- 9.6 — Kiểm tra Chương 9 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Tin nào cần kiểm tra thêm về công ty?\n2. Dòng nào có thể bỏ?\n3. Trong chuyện này bạn đã quyết định điều gì?\n4. Phương án thay thế tốt nhất của bạn là gì?\n5. Tỉ lệ phản hồi thay đổi thế nào sau khi sửa CV?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-6-quiz",
+    "ten": "9.6 — Kiểm tra Chương 9",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tìm việc & phỏng vấn đã nắm, phần nào cần học lại."
+  }
  }
 }

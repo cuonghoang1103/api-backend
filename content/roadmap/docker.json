@@ -2065,5 +2065,463 @@
     "kieu": "video"
    }
   ]
+ },
+ "Kiến trúc Container › Thực hành chặng: Kiến trúc Container": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến trúc Container."
+  }
+ },
+ "Kiến trúc Container › Kiểm tra chặng: Kiến trúc Container": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra: mô hình tư duy (Docker)\n- 0.4 — Kiểm tra: định vị lại (Docker)\n\n### Tự trả lời\n\n1. Vì sao `rm` ở lệnh `RUN` sau không thu nhỏ image?\n2. Kể ba vấn đề môi trường mà container loại bỏ.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-1-6-quiz",
+    "ten": "1.6 — Kiểm tra: mô hình tư duy",
+    "nguon": "Docker · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến trúc Container › Thực hành chặng: Kiến trúc Container"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến trúc Container, phần nào cần học lại."
+  }
+ },
+ "Cài đặt & CLI › Thực hành chặng: Cài đặt & CLI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cài đặt & CLI."
+  }
+ },
+ "Cài đặt & CLI › Kiểm tra chặng: Cài đặt & CLI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra: chạy container (Docker)\n- 11.6 — Trắc nghiệm: production (Docker)\n\n### Tự trả lời\n\n1. Khác nhau giữa Docker Desktop và Docker Engine?\n2. `docker run` thực ra gồm những bước nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-2-6-quiz",
+    "ten": "2.6 — Kiểm tra: chạy container",
+    "nguon": "Docker · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-11-6-quiz",
+    "ten": "11.6 — Trắc nghiệm: production",
+    "nguon": "Docker · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cài đặt & CLI › Thực hành chặng: Cài đặt & CLI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cài đặt & CLI, phần nào cần học lại."
+  }
+ },
+ "Image & Dockerfile › Thực hành chặng: Image & Dockerfile": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.5 — Lab 5: cổng container và IaC biết đóng khi không quyết được + Mốc dự án 5**: Lab chương 5: ráp quét ảnh, Dockerfile, compose và plan hạ tầng thành một cổng có ngoại lệ có hạn, chấm bằng 25 tình huống, rồi áp vào dự án của bạn.\n- **8.6 — Lab 8: pipeline phát hành chặn được thật, và Mốc dự án 8**: Sửa pipeline phát hành LabFlow trên GitLab (registry, cổng quét, duyệt tay, deploy SSH, quay lui), tự chấm thang 10 và làm Mốc dự án 8.\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: cổng container và IaC biết đóng khi không quyết được + 🛠 Mốc dự án 5",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-6-lab",
+    "ten": "8.6 — 🧪 Lab 8: pipeline phát hành chặn được thật, và Mốc dự án 8",
+    "nguon": "Jenkins & GitLab CI · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Image & Dockerfile."
+  }
+ },
+ "Image & Dockerfile › Kiểm tra chặng: Image & Dockerfile": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Trắc nghiệm: ảnh nhỏ, ảnh an toàn (Docker)\n- 4.6 — Kiểm tra: viết Dockerfile (Docker)\n\n### Tự trả lời\n\n1. `RUN` khác `CMD` ở chỗ nào?\n2. Vì sao sắp xếp lại Dockerfile có thể rút build từ vài phút xuống vài giây?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-6-6-quiz",
+    "ten": "6.6 — Trắc nghiệm: ảnh nhỏ, ảnh an toàn",
+    "nguon": "Docker · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-6-quiz",
+    "ten": "4.6 — Kiểm tra: viết Dockerfile",
+    "nguon": "Docker · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Image & Dockerfile › Thực hành chặng: Image & Dockerfile"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Image & Dockerfile, phần nào cần học lại."
+  }
+ },
+ "Mạng & Lưu trữ › Thực hành chặng: Mạng & Lưu trữ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mạng & Lưu trữ."
+  }
+ },
+ "Mạng & Lưu trữ › Kiểm tra chặng: Mạng & Lưu trữ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Trắc nghiệm: dữ liệu sống sót (Docker)\n- 8.6 — Trắc nghiệm: mạng (Docker)\n\n### Tự trả lời\n\n1. Vì sao container gọi nhau bằng tên được trên network tự tạo nhưng không được trên bridge mặc định?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-7-6-quiz",
+    "ten": "7.6 — Trắc nghiệm: dữ liệu sống sót",
+    "nguon": "Docker · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-8-6-quiz",
+    "ten": "8.6 — Trắc nghiệm: mạng",
+    "nguon": "Docker · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mạng & Lưu trữ › Thực hành chặng: Mạng & Lưu trữ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mạng & Lưu trữ, phần nào cần học lại."
+  }
+ },
+ "Docker Compose & Swarm › Thực hành chặng: Docker Compose & Swarm": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Docker Compose & Swarm."
+  }
+ },
+ "Docker Compose & Swarm › Kiểm tra chặng: Docker Compose & Swarm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.6 — Trắc nghiệm: Compose (Docker)\n- 13.5 — Trắc nghiệm: Docker trong vòng lặp phát triển (Docker)\n\n### Tự trả lời\n\n1. Vì sao `depends_on` không đủ để chờ database sẵn sàng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-9-6-quiz",
+    "ten": "9.6 — Trắc nghiệm: Compose",
+    "nguon": "Docker · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-13-5-quiz",
+    "ten": "13.5 — Trắc nghiệm: Docker trong vòng lặp phát triển",
+    "nguon": "Docker · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Docker Compose & Swarm › Thực hành chặng: Docker Compose & Swarm"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Docker Compose & Swarm, phần nào cần học lại."
+  }
+ },
+ "Container Registry › Thực hành chặng: Container Registry": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Container Registry."
+  }
+ },
+ "Container Registry › Kiểm tra chặng: Container Registry": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra: image & registry (Docker)\n- 16.5 — Bài thi cuối khoá: cả khoá trong 20 tình huống (Docker)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-3-6-quiz",
+    "ten": "3.6 — Kiểm tra: image & registry",
+    "nguon": "Docker · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-16-5-kiem-tra-cuoi-khoa",
+    "ten": "16.5 — Bài thi cuối khoá: cả khoá trong 20 tình huống",
+    "nguon": "Docker · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Container Registry › Thực hành chặng: Container Registry"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Container Registry, phần nào cần học lại."
+  }
+ },
+ "Bảo mật & Tối ưu › Thực hành chặng: Bảo mật & Tối ưu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật & Tối ưu."
+  }
+ },
+ "Bảo mật & Tối ưu › Kiểm tra chặng: Bảo mật & Tối ưu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy (Docker)\n- 2.6 — Kiểm tra chương 2 (Observability & Monitoring (Node.js trên VPS))\n\n### Tự trả lời\n\n1. Vì sao image không đổi vẫn có thể \"xấu đi\" theo thời gian?\n2. Vì sao container root ghi vào bind mount lại để lại file mà bạn không xoá được?\n3. Mã thoát 137 nói điều gì? Có phải lúc nào cũng do hết RAM không?\n4. Vì sao `--read-only` thường đi kèm `--tmpfs`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-15-5-quiz",
+    "ten": "15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy",
+    "nguon": "Docker · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-6-quiz",
+    "ten": "2.6 — Kiểm tra chương 2",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật & Tối ưu › Thực hành chặng: Bảo mật & Tối ưu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật & Tối ưu, phần nào cần học lại."
+  }
+ },
+ "Debug & CI › Thực hành chặng: Debug & CI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 9 — Sửa một pipeline hỏng tới khi một check bắt buộc chặn được bug thật**: Lab Chương 9: lab9/ci.yml của một bạn cùng nhóm \"thường xanh\" mà có 8 lỗi + 1 lỗi actionlint (npm install, thiếu cache, không có service PostgreSQL, Playwright thiếu --with-deps, check bắt buộc mang tên event, cổng thiếu.\n- **Lab 4 — Test tích hợp cho adapter PostgreSQL: diệt 8 đột biến**: Lab Chương 4, thang chấm 10 điểm: test tích hợp cho createPgRepo, schema (EXCLUDE, CHECK) và bookLab trên PostgreSQL thật; script dot-bien-4.mjs cài 8 bug ở SQL, schema và phần đổi mã lỗi, mỗi lần một PostgreSQL mới. Out.\n- **Code Lab: GitHub Actions CI/CD**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-5-lab-ci",
+    "ten": "Lab 9 — Sửa một pipeline hỏng tới khi một check bắt buộc chặn được bug thật",
+    "nguon": "Testing · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-5-lab-tich-hop",
+    "ten": "Lab 4 — Test tích hợp cho adapter PostgreSQL: diệt 8 đột biến",
+    "nguon": "Testing · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/github-actions",
+    "ten": "Code Lab: GitHub Actions CI/CD",
+    "nguon": "130 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Debug & CI."
+  }
+ },
+ "Debug & CI › Kiểm tra chặng: Debug & CI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 12.6 — Kiểm tra Chương 12 (Docker)\n- 5.6 — Kiểm tra: cache và dựng nhanh (Docker)\n\n### Tự trả lời\n\n1. Một container thoát với mã 137 và `OOMKilled=false`: có thể do những gì?\n2. `docker diff` hiển thị `C /etc/hosts` có đáng lo không?\n3. Một container sống 6 tháng với `json-file` mặc định thì file log lớn tới đâu? Vì sao?\n4. Khi nào Testcontainers đáng hơn mock? Khi nào mock vẫn hợp lý?\n5. Vì sao nên tag theo SHA? Quay lui bằng ảnh tag cũ khác gì dựng lại từ code cũ?\n6. Khác biệt giữa `always` và `unless-stopped` khi máy chủ khởi động lại?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-12-6-quiz-cuoi",
+    "ten": "12.6 — Kiểm tra Chương 12",
+    "nguon": "Docker · Chương 12",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-5-6-quiz",
+    "ten": "5.6 — Kiểm tra: cache và dựng nhanh",
+    "nguon": "Docker · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Debug & CI › Thực hành chặng: Debug & CI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Debug & CI, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 14.5 — Kiểm tra: Docker cho mọi việc (Docker)\n\n### Tự trả lời\n\n1. Vì sao không nên gọi thẳng IP của một pod mà phải qua Service?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-14-5-quiz",
+    "ten": "14.5 — Kiểm tra: Docker cho mọi việc",
+    "nguon": "Docker · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: đóng gói một hệ thống nhiều dịch vụ": {
+  "body": "**Vì sao cần:** Một container thì dễ. Nhiều dịch vụ mới lộ mạng, dữ liệu, thứ tự khởi động.\n\n### Yêu cầu\n\n- Ảnh nhỏ, không chạy root\n- Compose có kiểm sống\n- Dữ liệu bền\n- Quét lỗ hổng trong CI\n\n### Làm từng bước\n\n1. Viết Dockerfile nhiều giai đoạn\n2. Ghép API, cơ sở dữ liệu, proxy\n3. Thử xoá và dựng lại\n4. Thêm quét ảnh vào CI\n\n**Đạt khi:** máy sạch chạy bằng một lệnh, ảnh không còn lỗ hổng mức nghiêm trọng đã có bản vá.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-16-1-dong-goi",
+    "ten": "16.1 — Ngày 1: đóng gói API và web",
+    "nguon": "Docker · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-6-5-quet-chuoi-cung-ung",
+    "ten": "6.5 — Quét lỗ hổng, SBOM và chuỗi cung ứng",
+    "nguon": "Docker · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: cổng container và IaC biết đóng khi không quyết được + 🛠 Mốc dự án 5",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 900,
+   "batBuoc": true,
+   "lamDuoc": "Đóng gói được hệ thống nhiều dịch vụ, an toàn và dựng lại được."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Lớp nào làm build chậm?\n2. Vì sao không để bí mật trong ENV của ảnh?\n3. Dữ liệu ở đâu khi xoá container?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: đóng gói một hệ thống nhiều dịch vụ"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -919,5 +919,68 @@
     "4 · Khách hàng, dữ liệu, tuân thủ › Dự án: bộ trang pháp lý của sản phẩm"
    ]
   }
+ },
+ "1 · Tiền của bản thân › Kiểm tra chặng: Tiền cá nhân": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Khoản nào cắt được mà không ảnh hưởng việc học?\n2. Tình huống nào được dùng quỹ?\n3. 3% mỗi tháng tương đương khoảng bao nhiêu mỗi năm?\n4. Con số mất tối đa của bạn là bao nhiêu?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tiền cá nhân đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Báo giá và hợp đồng › Kiểm tra chặng: Báo giá & hợp đồng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.9 — Kiểm tra Chương 9 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Nếu khách thêm một chức năng thì sao?\n2. Khi nào sản phẩm được coi là nghiệm thu?\n3. Hợp đồng lao động của bạn nói gì về code viết ngoài giờ?\n4. Điều khoản nào cho phép bạn dừng việc?\n5. Khách kiểu nào bạn sẽ từ chối?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-9-quiz",
+    "ten": "9.9 — Kiểm tra Chương 9",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Báo giá & hợp đồng đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Kiểm tra chặng: Hộ hay công ty": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Văn bản này còn hiệu lực không, bạn kiểm ở đâu?\n2. Bạn bán gì, cho ai, bao lâu một lần?\n3. Rủi ro lớn nhất của sản phẩm bạn là gì?\n4. Thu nhập của bạn là tiền công hay kinh doanh?\n5. Khoản nào không có chứng từ?\n6. Câu trả lời nào khác điều bạn vẫn tin?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Hộ hay công ty đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Kiểm tra chặng: Dữ liệu & tuân thủ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Bạn có gửi dữ liệu cho bên thứ ba nào không?\n2. Hoạt động của bạn thuộc loại nào theo luật mới?\n3. Ai đang đứng tên tên miền của bạn?\n4. Ai sở hữu code bạn viết buổi tối?\n5. Câu nào bạn không chắc về mặt pháp lý?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dữ liệu & tuân thủ đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Kiểm tra chặng: Lãi lỗ & quyết định": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 6 (Marketing Management)\n\n### Tự trả lời\n\n1. Chi phí nào tăng theo số khách?\n2. Phí thật trên mỗi đơn của bạn là bao nhiêu?\n3. Ai quyết khi bất đồng?\n4. Nếu lỡ chuyển tiền, bạn gọi ai trước?\n5. Rủi ro lớn nhất nằm ở ô nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-quiz-6",
+    "ten": "Quiz — Chương 6",
+    "nguon": "Marketing Management · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Lãi lỗ & quyết định đã nắm, phần nào cần học lại."
+  }
  }
 }

@@ -1978,5 +1978,614 @@
     "kieu": "bai-doc"
    }
   ]
+ },
+ "Giới thiệu & Kiến trúc › Thực hành chặng: Giới thiệu & Kiến trúc": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.3 — Lab 0: Kiểm toán cụm cục bộ & Mốc dự án 0**: Tổng hợp toàn bộ Chương 0 qua bài thực hành kiểm toán 5 lỗi cấu hình cụm (kind, manifest, kubeconfig, etcd quorum, version skew) và hoàn thiện Mốc dự án 0 cho đề tài xuyên suốt.\n- **12.5 — Lab 12: CRD, operator, NetworkPolicy và quyết định có cần mesh**: Sửa CRD PhongLab, operator, Role, NetworkPolicy và hồ sơ mesh của LabFlow tới khi máy chấm đạt 8/8, rồi làm Mốc dự án 12.\n- **1.5 — Lab chương 1: Cứu bộ manifest bàn giao lỗi & Mốc dự án 1**: Sửa 8 lỗi về Pod, kubectl, YAML, nhãn và namespace, viết hàm phân loại Pod hỏng, kiểm trên cụm kind và đưa đề tài của bạn lên những Pod đầu tiên.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-0-3-lab",
+    "ten": "0.3 — 🧪 Lab 0: Kiểm toán cụm cục bộ & Mốc dự án 0",
+    "nguon": "Kubernetes · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-5-lab",
+    "ten": "12.5 — 🧪 Lab 12: CRD, operator, NetworkPolicy và quyết định có cần mesh",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-1-5-lab",
+    "ten": "1.5 — 🧪 Lab chương 1: Cứu bộ manifest bàn giao lỗi & Mốc dự án 1",
+    "nguon": "Kubernetes · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu & Kiến trúc."
+  }
+ },
+ "Giới thiệu & Kiến trúc › Kiểm tra chặng: Giới thiệu & Kiến trúc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Chương 0 (Kubernetes)\n- 15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy (Docker)\n\n### Tự trả lời\n\n1. Thành phần nào duy nhất được ghi vào etcd?\n2. Ai nói chuyện với ai: kubelet, containerd, runc?\n3. Vì sao reconcile phải dựa vào trạng thái chứ không dựa vào sự kiện?\n4. Hai pha của scheduler là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Chương 0",
+    "nguon": "Kubernetes · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-15-5-quiz",
+    "ten": "15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy",
+    "nguon": "Docker · Chương 15",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu & Kiến trúc › Thực hành chặng: Giới thiệu & Kiến trúc"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu & Kiến trúc, phần nào cần học lại."
+  }
+ },
+ "Cài đặt Cluster › Thực hành chặng: Cài đặt Cluster": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.6 — Lab 2: Kiểm chéo hồ sơ dựng cụm + Mốc dự án 2**: Lab chương 2: chạy bộ kiểm chéo 13 quy tắc trên hồ sơ dựng cụm kubeadm, tìm 13 lỗi trong bản hỏng, sắp lại sổ tay dựng cụm bằng máy trạng thái, dùng openssl và kubectl thật để thấy tên phụ thiếu trong SAN (alias của load.\n- **2.5 — Lab chương 2: Lượt phát hành biết dừng đúng lúc & Mốc dự án 2**: Sửa bộ phát hành LabFlow v2 (Deployment, rolling update, blue-green, Job, CronJob), viết cổng quyết định, diễn tập ba tình huống và đưa đề tài của bạn qua Mốc dự án 2.\n- **3.5 — Lab 3: Hồ sơ đêm nâng cấp + Mốc dự án 3**: Lab chương 3: chạy bộ kiểm chéo 15 phép trên hồ sơ nâng cấp cụm LabFlow 1.36 lên 1.37, tìm 15 lỗi trong bản hỏng, chạy sổ tay đêm nâng cấp qua máy trạng thái (thứ tự kubeadm, cờ drain, PDB, sức chứa), sinh manifest thật.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-6-lab",
+    "ten": "2.6 — 🧪 Lab 2: Kiểm chéo hồ sơ dựng cụm + 🛠 Mốc dự án 2",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-5-lab",
+    "ten": "2.5 — 🧪 Lab chương 2: Lượt phát hành biết dừng đúng lúc & Mốc dự án 2",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-3-5-lab",
+    "ten": "3.5 — 🧪 Lab 3: Hồ sơ đêm nâng cấp + 🛠 Mốc dự án 3",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cài đặt Cluster."
+  }
+ },
+ "Cài đặt Cluster › Kiểm tra chặng: Cài đặt Cluster": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.7 — Kiểm tra Chương 2 (8 câu) (Kubernetes Cluster Administration (CKA scope))\n- 1.6 — Kiểm tra Chương 1 (Kubernetes)\n\n### Tự trả lời\n\n1. Kubeconfig chứa những gì?\n2. Xoá một Pod của Deployment thì chuyện gì xảy ra, vì sao?\n3. Vì sao image build ở máy lại không tự có trong cụm kind?\n4. Vì sao `kubeadm init` chạy được trong khi chưa có cụm?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-7-quiz",
+    "ten": "2.7 — Kiểm tra Chương 2 (8 câu)",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Kubernetes · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cài đặt Cluster › Thực hành chặng: Cài đặt Cluster"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cài đặt Cluster, phần nào cần học lại."
+  }
+ },
+ "Workload › Thực hành chặng: Workload": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.5 — Lab 5: Dữ liệu sống sót và bản sao lưu khôi phục được**: Sửa bộ manifest dữ liệu LabFlow cho đạt 10/10, viết script sao lưu biết giữ bản cũ, diễn tập khôi phục vào máy chủ trống và đưa CSDL của đề tài lên StatefulSet.\n- **7.6 — Lab 7: Hồ sơ lập lịch của cụm LabFlow + Mốc dự án 7**: Lab chương 7: chạy bộ kiểm chéo 14 phép trên hồ sơ lập lịch của cụm LabFlow (nhãn, taint, toleration, thang ưu tiên, request, DaemonSet, static pod), tìm 13 lỗi trong bản hỏng, xem scheduler xếp chỗ và chiếm chỗ, rồi làm.\n- **Lab 8 — Kiểm sức khoẻ LabFlow: 4 probe, cửa sổ deploy, smoke test & kiểm ngoài**: Thực hành tổng hợp Chương 8 trên LabFlow bằng thuần Node.js: tách 4 lượt thăm dò và vá bẫy HTTP 200 nói dối, sửa healthcheck Docker tránh cơn bão 27 kết nối khi Postgres nấc, bịt hai cửa sổ chết request khi deploy (bind.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: Dữ liệu sống sót và bản sao lưu khôi phục được",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-6-lab",
+    "ten": "7.6 — 🧪 Lab 7: Hồ sơ lập lịch của cụm LabFlow + 🛠 Mốc dự án 7",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-8",
+    "ten": "🧪 Lab 8 — Kiểm sức khoẻ LabFlow: 4 probe, cửa sổ deploy, smoke test & kiểm ngoài",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Workload."
+  }
+ },
+ "Workload › Kiểm tra chặng: Workload": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Kubernetes)\n- 5.6 — Kiểm tra Chương 5 (Kubernetes)\n\n### Tự trả lời\n\n1. Hai container cùng Pod chia sẻ những gì?\n2. Vì sao database không hợp với Deployment?\n3. Vì sao Job không dùng `restartPolicy: Always`?\n4. Thêm một node vào cụm thì DaemonSet làm gì?\n5. Readiness và liveness khác nhau ở hậu quả khi fail?\n6. `maxSurge` và `maxUnavailable` điều khiển điều gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Workload › Thực hành chặng: Workload"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Workload, phần nào cần học lại."
+  }
+ },
+ "Configuration Management › Thực hành chặng: Configuration Management": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **4.5 — Lab 4: Cấu hình, bí mật và hai môi trường**: Sửa một bộ cấu hình LabFlow hỏng cho đạt 10/10, viết hàm đọc cấu hình biết từ chối giá trị sai, rồi tách dev/prod cho đề tài của bạn mà không để mật khẩu trong Git.\n- **3.5 — Lab chương 3: Lần theo request qua từng lớp mạng & Mốc dự án 3**: Sửa mạng LabFlow bị hỏng (Service, DNS, Ingress + TLS, HTTPRoute), viết hàm chẩn đoán, smoke-test qua HTTPS và đưa đề tài của bạn qua Mốc dự án 3.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-5-lab",
+    "ten": "4.5 — 🧪 Lab 4: Cấu hình, bí mật và hai môi trường",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-5-lab",
+    "ten": "3.5 — 🧪 Lab chương 3: Lần theo request qua từng lớp mạng & Mốc dự án 3",
+    "nguon": "Kubernetes · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Configuration Management."
+  }
+ },
+ "Configuration Management › Kiểm tra chặng: Configuration Management": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Kubernetes)\n- 7.6 — Trắc nghiệm: dữ liệu sống sót (Docker)\n\n### Tự trả lời\n\n1. Biến môi trường từ ConfigMap có cập nhật khi ConfigMap đổi không?\n2. `immutable: true` giúp gì và đổi cấu hình thế nào khi dùng nó?\n3. Base64 có phải mã hoá không?\n4. Vì sao mount bằng `subPath` không nhận cập nhật tự động?\n5. Vì sao quyền `list secrets` cũng nguy hiểm?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-7-6-quiz",
+    "ten": "7.6 — Trắc nghiệm: dữ liệu sống sót",
+    "nguon": "Docker · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Configuration Management › Thực hành chặng: Configuration Management"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Configuration Management, phần nào cần học lại."
+  }
+ },
+ "Service & Networking › Thực hành chặng: Service & Networking": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **6.6 — Lab 6: Hồ sơ mạng của cụm LabFlow + Mốc dự án 6**: Lab chương 6: chạy bộ kiểm chéo 14 phép trên hồ sơ mạng của cụm LabFlow (dải địa chỉ, CNI, CoreDNS, Service, NetworkPolicy, cổng vào), tìm 14 lỗi trong bản hỏng, đọc ma trận ai gọi được ai, kiểm mạng từng tầng bằng bảy p.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-6-6-lab",
+    "ten": "6.6 — 🧪 Lab 6: Hồ sơ mạng của cụm LabFlow + 🛠 Mốc dự án 6",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Service & Networking."
+  }
+ },
+ "Service & Networking › Kiểm tra chặng: Service & Networking": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra Chương 3 (Kubernetes)\n- 8.6 — Trắc nghiệm: mạng (Docker)\n\n### Tự trả lời\n\n1. Khác nhau giữa `port` và `targetPort`?\n2. Ai chịu trách nhiệm cho IP của Pod, ai cho IP của Service?\n3. FQDN đầy đủ của Service `api` trong namespace `shop` là gì?\n4. `clusterIP: None` thay đổi điều gì so với Service thường?\n5. Vì sao không nên tạo LoadBalancer cho từng Service?\n6. Ingress và Ingress Controller khác nhau thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Kubernetes · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-8-6-quiz",
+    "ten": "8.6 — Trắc nghiệm: mạng",
+    "nguon": "Docker · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Service & Networking › Thực hành chặng: Service & Networking"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Service & Networking, phần nào cần học lại."
+  }
+ },
+ "Bảo mật › Thực hành chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.5 — Lab 8: Khoá cửa LabFlow bằng RBAC, NetworkPolicy, Pod Security và cửa nhận ảnh**: Sửa bộ manifest mở toang của LabFlow cho đạt 10/10, chặn bảy đòn của kẻ xấu mà app vẫn chạy, thử lách trên cụm kind và làm Mốc dự án 8 cho đề tài của bạn.\n- **5.6 — Lab 5: Hồ sơ truy cập và bảo mật của cụm LabFlow + Mốc dự án 5**: Lab chương 5: chạy bộ kiểm chéo 13 phép trên hồ sơ truy cập và bảo mật của cụm LabFlow (audit, mã hoá Secret, RBAC, CSR, sổ hạn chứng chỉ, lối vào khẩn cấp), tìm 13 lỗi trong bản hỏng, đọc audit log tìm ai xoá RoleBindin.\n- **8.5 — Lab 8: Hồ sơ namespace của hai đội trên cụm LabFlow + Mốc dự án 8**: Lab chương 8: chạy bộ kiểm chéo 13 phép trên hồ sơ namespace của hai đội (quota, LimitRange, NetworkPolicy chặn mặc định, RBAC theo nhóm), tìm 13 lỗi trong bản hỏng, xem đợt tăng tải chạm khoá quota nào và thử tám luồng.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-5-lab",
+    "ten": "8.5 — 🧪 Lab 8: Khoá cửa LabFlow bằng RBAC, NetworkPolicy, Pod Security và cửa nhận ảnh",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-6-lab",
+    "ten": "5.6 — 🧪 Lab 5: Hồ sơ truy cập và bảo mật của cụm LabFlow + 🛠 Mốc dự án 5",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-5-lab",
+    "ten": "8.5 — 🧪 Lab 8: Hồ sơ namespace của hai đội trên cụm LabFlow + 🛠 Mốc dự án 8",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật."
+  }
+ },
+ "Bảo mật › Kiểm tra chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (Kubernetes)\n- 5.7 — Kiểm tra Chương 5 (8 câu) (Kubernetes Cluster Administration (CKA scope))\n\n### Tự trả lời\n\n1. Role và ClusterRole khác nhau chỗ nào?\n2. Vì sao `privileged: true` nguy hiểm?\n3. Ba chế độ của Pod Security Admission là gì?\n4. ClusterRole kết hợp RoleBinding cho kết quả ở phạm vi nào?\n5. Kể ba lớp phòng thủ độc lập cho một Pod.\n6. `--as=system:serviceaccount:<ns>:<tên>` dùng để làm gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-7-quiz",
+    "ten": "5.7 — Kiểm tra Chương 5 (8 câu)",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật › Thực hành chặng: Bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật, phần nào cần học lại."
+  }
+ },
+ "Resource Management & Scheduling › Thực hành chặng: Resource Management & Scheduling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **6.5 — Lab 6: Probe, tài nguyên, co giãn và tắt không rơi request**: Sửa bộ manifest LabFlow hỏng ở bảy tình huống cho đạt 10/10, viết phần tắt êm bằng Node, phá thử trên cụm kind và đưa probe, HPA, PDB vào đề tài của bạn.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-5-lab",
+    "ten": "6.5 — 🧪 Lab 6: Probe, tài nguyên, co giãn và tắt không rơi request",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Resource Management & Scheduling."
+  }
+ },
+ "Resource Management & Scheduling › Kiểm tra chặng: Resource Management & Scheduling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (8 câu) (Kubernetes Cluster Administration (CKA scope))\n- 7.7 — Kiểm tra Chương 7 (8 câu) (Kubernetes Cluster Administration (CKA scope))\n\n### Tự trả lời\n\n1. Vì sao hết CPU và hết RAM có hậu quả khác nhau?\n2. Taint effect `NoExecute` khác `NoSchedule` thế nào?\n3. Quota và LimitRange khác nhau ở điểm nào?\n4. Vì sao pod không khai request vẫn tạo được dù namespace có quota CPU?\n5. Preemption có đảm bảo Pod bị đuổi được chạy lại ngay không?\n6. Quota được kiểm tra ở thời điểm nào của vòng đời một Pod?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8 (8 câu)",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-7-quiz",
+    "ten": "7.7 — Kiểm tra Chương 7 (8 câu)",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Resource Management & Scheduling › Thực hành chặng: Resource Management & Scheduling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Resource Management & Scheduling, phần nào cần học lại."
+  }
+ },
+ "Autoscaling & Storage › Thực hành chặng: Autoscaling & Storage": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.4 — Lab 9: Hồ sơ lưu trữ của cụm LabFlow + Mốc dự án 9**: Lab chương 9: chạy bộ kiểm chéo 13 phép trên hồ sơ lưu trữ (StorageClass, PVC, quota theo lớp, snapshot), tìm 13 lỗi trong bản hỏng, xem vòng đời PV Retain/Delete trong mô phỏng và làm hai tác vụ kiểu CKA, rồi làm Mốc dự.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-4-lab",
+    "ten": "9.4 — 🧪 Lab 9: Hồ sơ lưu trữ của cụm LabFlow + 🛠 Mốc dự án 9",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Autoscaling & Storage."
+  }
+ },
+ "Autoscaling & Storage › Kiểm tra chặng: Autoscaling & Storage": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.5 — Kiểm tra Chương 9 (8 câu) (Kubernetes Cluster Administration (CKA scope))\n- 6.6 — Kiểm tra Chương 6 (Kubernetes)\n\n### Tự trả lời\n\n1. Cluster Autoscaler nhìn mức dùng thực hay request của Pod?\n2. PVC bị xoá, PV `Retain` chuyển sang trạng thái nào và ai xử lý tiếp?\n3. Khi hai metric cho hai số replica khác nhau, HPA chọn số nào?\n4. Chế độ nào của VPA không bao giờ đụng vào Pod đang chạy?\n5. Pod Pending vì nodeSelector không khớp thì Cluster Autoscaler có thêm Node không?\n6. Phần nào của CSI chạy trên mỗi Node và phần nào chạy tập trung?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-5-quiz",
+    "ten": "9.5 — Kiểm tra Chương 9 (8 câu)",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Autoscaling & Storage › Thực hành chặng: Autoscaling & Storage"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Autoscaling & Storage, phần nào cần học lại."
+  }
+ },
+ "Monitoring & Observability › Thực hành chặng: Monitoring & Observability": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.5 — Lab 9: Một ca trực — cứu LabFlow đang hỏng và viết runbook**: Tìm lỗi kêu to và lỗi im lặng trong LabFlow, thu bằng chứng, soi bằng container gỡ lỗi, sửa cho đạt 10/10, phá thử trên kind và làm Mốc dự án 9.\n- **Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng**: Thực hành tổng hợp Chương 4 trên LabFlow: tự dựng bốn loại chỉ số và định dạng văn bản Prometheus bằng thuần Node.js, chứng minh trung bình che đuôi cùng bẫy lỗi nhanh 503, tự cài histogram_quantile và chỉnh 16 ô kéo sai.\n- **Lab 2 — Đường ống log LabFlow: xoay vòng Docker, Vector, LogQL & lưu trữ**: Thực hành tổng hợp Chương 2 trên hạ tầng Docker + VPS của LabFlow: đo độ phình phong bì json-file, đặt trần xoay vòng thay cron cắt cụt, vá điểm mù và rớt dòng non-JSON trong Vector kèm checkpoint, chặn nổ luồng Loki, vi.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Một ca trực — cứu LabFlow đang hỏng và viết runbook",
+    "nguon": "Kubernetes · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-4",
+    "ten": "🧪 Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-2",
+    "ten": "🧪 Lab 2 — Đường ống log LabFlow: xoay vòng Docker, Vector, LogQL & lưu trữ",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Monitoring & Observability."
+  }
+ },
+ "Monitoring & Observability › Kiểm tra chặng: Monitoring & Observability": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.6 — Kiểm tra Chương 9 (Kubernetes)\n- 4.6 — Kiểm tra chương 4 (Observability & Monitoring (Node.js trên VPS))\n\n### Tự trả lời\n\n1. Prometheus kéo metric hay ứng dụng đẩy metric?\n2. Metric nào kubelet dùng để quyết định OOM: `working_set` hay `usage`?\n3. Vì sao cần `--previous` khi Pod CrashLoopBackOff?\n4. Vì sao nên theo dõi p95/p99 hơn là trung bình?\n5. Span và trace khác nhau thế nào?\n6. Khác biệt giữa Capacity và Allocatable?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-6-quiz",
+    "ten": "9.6 — Kiểm tra Chương 9",
+    "nguon": "Kubernetes · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Monitoring & Observability › Thực hành chặng: Monitoring & Observability"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Monitoring & Observability, phần nào cần học lại."
+  }
+ },
+ "Deployment Pattern & Ecosystem › Thực hành chặng: Deployment Pattern & Ecosystem": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.5 — Lab 7: Đường phát hành bằng Helm, GitOps và thăng cấp chịu được ngày xấu**: Sửa chart và cấu hình Argo CD của LabFlow cho đạt 10/10, viết script thăng cấp, quay lui bằng Git, phá thử trên cụm kind và đưa Helm + GitOps vào đề tài của bạn.\n- **11.4 — Lab 11: Hồ sơ mở rộng của cụm LabFlow + Mốc dự án 11**: Lab chương 11: chạy bộ kiểm chéo 15 phép trên hồ sơ mở rộng (add-on ghim bản, CRD, quyền operator, admission, runbook), tìm 15 lỗi trong bản hỏng, xem thứ tự áp–nâng–gỡ trong mô phỏng và làm hai tác vụ kiểu CKA, rồi làm.\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-5-lab",
+    "ten": "7.5 — 🧪 Lab 7: Đường phát hành bằng Helm, GitOps và thăng cấp chịu được ngày xấu",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-11-4-lab",
+    "ten": "11.4 — 🧪 Lab 11: Hồ sơ mở rộng của cụm LabFlow + 🛠 Mốc dự án 11",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Deployment Pattern & Ecosystem."
+  }
+ },
+ "Deployment Pattern & Ecosystem › Kiểm tra chặng: Deployment Pattern & Ecosystem": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (Kubernetes)\n- 12.6 — Kiểm tra Chương 12 (Kubernetes)\n\n### Tự trả lời\n\n1. Vì sao không nên dùng tag `latest` trong pipeline?\n2. `version` và `appVersion` trong Chart.yaml khác nhau thế nào?\n3. Với cách chia theo số Pod, muốn 5% traffic vào canary cần bao nhiêu replica mỗi bên?\n4. Điều gì kích hoạt một rollout mới?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-6-quiz",
+    "ten": "12.6 — Kiểm tra Chương 12",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Deployment Pattern & Ecosystem › Thực hành chặng: Deployment Pattern & Ecosystem"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Deployment Pattern & Ecosystem, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: đưa ứng dụng lên cụm và giữ nó sống": {
+  "body": "**Vì sao cần:** Cụm chỉ đáng khi bạn vận hành được lúc nó hỏng.\n\n### Yêu cầu\n\n- Deployment, Service, Ingress, cấu hình và bí mật\n- Probe, giới hạn tài nguyên\n- Phát hành và quay lui\n- Diễn tập sự cố\n\n### Làm từng bước\n\n1. Dựng cụm kind\n2. Viết manifest rồi đóng thành Helm chart\n3. Đưa lên bằng GitOps\n4. Phá: xoá node, ảnh sai, hết bộ nhớ\n5. Viết runbook\n\n**Đạt khi:** ba sự cố cố ý đều được tìm ra và khắc phục trong dưới 15 phút mỗi ca.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-11-4-tong-ket",
+    "ten": "11.4 — Vận hành, phá, sửa — và checklist",
+    "nguon": "Kubernetes · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Một ca trực — cứu LabFlow đang hỏng và viết runbook",
+    "nguon": "Kubernetes · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-13-3-dien-tap-su-co",
+    "ten": "13.3 — Ngày diễn tập: phá control plane, mạng và một node — rồi sửa trong giới hạn thời gian",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Vận hành được ứng dụng trên Kubernetes và xử lý sự cố."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Pod Pending vì những lý do gì?\n2. Readiness khác liveness ra sao?\n3. Bạn có thật sự cần Kubernetes không?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: đưa ứng dụng lên cụm và giữ nó sống"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -1668,5 +1668,192 @@
     "9 · OJT và sau OJT › Đồ án tốt nghiệp gắn với hướng đi"
    ]
   }
+ },
+ "1 · Bắt đầu đúng › Kiểm tra chặng: Bắt đầu đúng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n\n### Tự trả lời\n\n1. Bốn vai trong một đội phần mềm khác nhau ở điểm nào?\n2. Terminal, shell và IDE khác nhau thế nào?\n3. Vì sao nhớ lại hiệu quả hơn đọc lại?\n4. Commit và push khác nhau thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Bắt đầu đúng đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Kiểm tra chặng: Nền lập trình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra chương 4 (Nền tảng Lập trình Web)\n- 10.6 — Kiểm tra chương 10 (khép khoá) (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Vì sao trung bình của số nguyên hay ra sai?\n2. Lỗi cú pháp khác lỗi lúc chạy thế nào?\n3. Đóng gói bảo vệ điều gì?\n4. Tiến trình và luồng khác nhau thế nào?\n5. Lớp nào trong bài của bạn biết về bàn phím? Lớp nào không được biết?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-6-quiz",
+    "ten": "10.6 — Kiểm tra chương 10 (khép khoá)",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Nền lập trình đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Kiểm tra chặng: Dữ liệu & giải thuật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.3 — Kiểm tra Mục 0 (Coding Interview Prep)\n- 8.6 — Kiểm tra chương 8 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Khi nào mảng tốt hơn bảng băm?\n2. Ca biên nào bạn đã thử?\n3. INNER JOIN và LEFT JOIN khác nhau thế nào?\n4. Phần nào của trang tài liệu nên đọc trước?\n5. SQL injection xảy ra khi nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-8-6-quiz",
+    "ten": "8.6 — Kiểm tra chương 8",
+    "nguon": "Nền tảng Lập trình Web · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dữ liệu & giải thuật đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Kiểm tra chặng: Web trọn vẹn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (React)\n- 2.6 — Kiểm tra chương 2 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Event loop giúp trình duyệt không bị đơ thế nào?\n2. Khi nào component vẽ lại?\n3. 401 và 403 khác nhau thế nào?\n4. Vì sao không được tự nghĩ ra cách băm mật khẩu?\n5. Điều gì chặn đặt trùng khi hai yêu cầu đến cùng lúc?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-1-5-kiem-tra",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "React · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-2-6-quiz",
+    "ten": "2.6 — Kiểm tra chương 2",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Web trọn vẹn đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm tra chặng: Làm nhóm & đồ án": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Software Teamwork: Agile, Scrum & Code Review)\n- 4.9 — Kiểm tra Chương 4 (Solo Team Project: Run a 5-Role Software Project like a Company)\n\n### Tự trả lời\n\n1. Tiêu chí nào của bạn chưa đo được?\n2. Khi có xung đột, bạn quyết giữ dòng nào bằng cách nào?\n3. Dấu hiệu nào cho thấy thẻ quá to?\n4. Giá trị biên của giờ đặt phòng là gì?\n5. Bạn đóng góp phần nào, chứng minh bằng gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Làm nhóm & đồ án đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Kiểm tra chặng: Chạy thật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra: định vị lại (Docker)\n- 3.7 — Kiểm tra Chương 3 (Linux & Bash)\n\n### Tự trả lời\n\n1. Quyền 640 nghĩa là gì?\n2. Image và container khác nhau thế nào?\n3. CI khác CD ở đâu?\n4. Bạn biết web chết bằng cách nào?\n5. Bước nào trong đường phát hành dễ gãy nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-7-quiz",
+    "ten": "3.7 — Kiểm tra Chương 3",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chạy thật đã nắm, phần nào cần học lại."
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Kiểm tra chặng: Đi sâu một hướng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Vì sao học hạ tầng bằng code trước Kubernetes?\n2. Khi nào không nên dùng AI?\n3. Vì sao chỉ mục có khi không được dùng?\n4. Dòng nào trong hàm đó bạn chưa giải thích được?\n5. Con số nào chứng minh việc bạn làm có ích?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Đi sâu một hướng đã nắm, phần nào cần học lại."
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Kiểm tra chặng: Chuẩn bị OJT": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Mục 0 (IT Interview Prep)\n- 1.6 — Kiểm tra Chương 1 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Môn nào đang chặn bạn?\n2. Dòng nào trong CV bạn sợ bị hỏi nhất?\n3. Câu chuyện thất bại của bạn dạy bạn điều gì?\n4. Nói \"tôi chưa hiểu câu hỏi\" bằng tiếng Anh lịch sự thế nào?\n5. Bạn trượt nhiều nhất ở vòng nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Mục 0",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chuẩn bị OJT đã nắm, phần nào cần học lại."
+  }
+ },
+ "9 · OJT và sau OJT › Kiểm tra chặng: OJT & việc làm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (Software Teamwork: Agile, Scrum & Code Review)\n- 2.7 — Kiểm tra Chương 2 (Legacy Code: Reading, Testing and Refactoring)\n\n### Tự trả lời\n\n1. Kẹt bao lâu thì nên hỏi?\n2. Lệnh nào cho biết vì sao dòng này được thêm?\n3. Nếu chỉ còn một tháng, bạn giữ 3 chức năng nào?\n4. Điều khoản nào trong offer bạn cần hỏi lại?\n5. Dự án nào thể hiện đúng hướng bạn chọn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-7-quiz",
+    "ten": "2.7 — Kiểm tra Chương 2",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng OJT & việc làm đã nắm, phần nào cần học lại."
+  }
  }
 }

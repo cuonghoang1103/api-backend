@@ -822,5 +822,74 @@
     "5 · Hỏi, ghi chép và học chủ động › Đặt câu hỏi để được trả lời"
    ]
   }
+ },
+ "1 · Hiểu bài toán › Kiểm tra chặng: Hiểu bài toán": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.3 — Kiểm tra Mục 0 (Coding Interview Prep)\n- 1.6 — Kiểm tra Chương 1 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Đề cho tối đa bao nhiêu phần tử?\n2. Bạn đã so sánh bao nhiêu lần?\n3. Ngày thứ mấy chạm mức tối đa?\n4. Câu nào nếu đoán sai sẽ phải làm lại nhiều nhất?\n5. Ô nào bạn hay bỏ trống?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Hiểu bài toán đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Chia nhỏ và ước lượng › Kiểm tra chặng: Chia nhỏ & ước lượng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Software Teamwork: Agile, Scrum & Code Review)\n- 6.5 — Kiểm tra Chương 6 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. Bước nào khó nhất?\n2. Dòng nào trong mã giả lặp nhiều nhất?\n3. Con số nào trong bài bạn không chắc nhất?\n4. Dấu hiệu nào làm bạn nhầm?\n5. Bao nhiêu phần trăm thời gian là gõ code?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chia nhỏ & ước lượng đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Gỡ lỗi như làm khoa học › Kiểm tra chặng: Gỡ lỗi khoa học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Debugging Methodically)\n- 3.7 — Kiểm tra Chương 3 (Debugging Methodically)\n\n### Tự trả lời\n\n1. Bỏ dữ liệu nào thì lỗi biến mất?\n2. Phép thử nào rẻ nhất?\n3. 200 commit cần tối đa mấy lần thử?\n4. Step over khác step into thế nào?\n5. Nguyên nhân gốc và nguyên nhân trực tiếp khác nhau thế nào?\n6. Phần nào tốn thời gian nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-3-7-quiz",
+    "ten": "3.7 — Kiểm tra Chương 3",
+    "nguon": "Debugging Methodically · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Gỡ lỗi khoa học đã nắm, phần nào cần học lại."
+  }
  }
 }

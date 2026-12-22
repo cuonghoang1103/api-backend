@@ -784,7 +784,10 @@
     "academy": true,
     "ma": "SWP391"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Version Control › Bitbucket": {
   "body": "Bitbucket là dịch vụ lưu repository Git của Atlassian. Nó mạnh nhất khi công ty đã dùng **Jira** (theo dõi công việc) và **Confluence** (tài liệu), vì commit, nhánh và pull request được liên kết thẳng với ticket Jira.\n\n### Tính năng chính\n- Repository Git, **Pull Request** và review code.\n- **Bitbucket Pipelines**: CI/CD cấu hình bằng file `bitbucket-pipelines.yml`.\n- Phân quyền theo workspace/project/repository, quy tắc bảo vệ nhánh.\n- Tích hợp Jira: ghi mã ticket (ví dụ `PROJ-123`) vào tên nhánh hoặc commit để liên kết tự động.\n\n### Ví dụ pipeline tối giản\n```yaml\nimage: node:22\npipelines:\n  default:\n    - step:\n        name: Test\n        script:\n          - npm ci\n          - npm test\n```\n\n### Ý chính\nQuy trình Git bạn học (clone, branch, commit, push, PR) không đổi giữa GitHub, GitLab và Bitbucket. Chọn nền tảng theo hệ sinh thái công ty đang dùng chứ không phải vì khác biệt về Git."
@@ -2467,5 +2470,1240 @@
     "ma": "MMA301"
    }
   ]
+ },
+ "Nền tảng Internet › Thực hành chặng: Nền tảng Internet": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 14 — Lên mạng thật**: Mốc dự án 14/15 — áp kiến thức Chương 14 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 6 — API REST của riêng bạn**: Mốc dự án 6/15 — áp kiến thức Chương 6 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 4 — Trang biết phản ứng: dữ liệu, vẽ lại, sự kiện**: Mốc dự án 4/15 — áp kiến thức Chương 4 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Domains, DNS & TLS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Lên mạng thật",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-6",
+    "ten": "🛠 Mốc dự án 6 — API REST của riêng bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Trang biết phản ứng: dữ liệu, vẽ lại, sự kiện",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/domains-dns-tls",
+    "ten": "Code Lab: Domains, DNS & TLS",
+    "nguon": "100 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng Internet."
+  }
+ },
+ "Nền tảng Internet › Kiểm tra chặng: Nền tảng Internet": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 14.5 — Kiểm tra chương 14 (Nền tảng Lập trình Web)\n- 6.6 — Kiểm tra chương 6 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Vì sao đổi IP của server mà một số người vẫn vào server cũ?\n2. DOM khác CSSOM ở điểm nào?\n3. Vì sao nên có `CLAUDE.md` thay vì nhắc lại quy ước mỗi lần?\n4. Token khác từ ở điểm nào?\n5. Ba cách bạn kiểm chứng code do AI sinh?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-14-5-quiz",
+    "ten": "14.5 — Kiểm tra chương 14",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-6-6-quiz",
+    "ten": "6.6 — Kiểm tra chương 6",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng Internet › Thực hành chặng: Nền tảng Internet"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng Internet, phần nào cần học lại."
+  }
+ },
+ "HTML › Thực hành chặng: HTML": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Mọi trang bằng HTML ngữ nghĩa**: Mốc dự án 2/15 — áp kiến thức Chương 2 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **1.9 — Lab 1: Cứu website nhiều trang bị hỏng + Mốc dự án 1**: Lab chương 1: sửa một site HTML5 nhiều trang bằng bộ chấm tự động và DevTools, rồi dựng khung HTML5 đạt chuẩn cho đề tài dự án của bạn.\n- **Mốc dự án 3 — Form tạo và sửa đủ chuẩn để phát hành**: Mốc dự án 3/14 (sau Chương 3 — Form): Form tạo và sửa đủ chuẩn để phát hành — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: HTML & CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Mọi trang bằng HTML ngữ nghĩa",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-design/learn?lessonSlug=wed201c-d1-9-lab",
+    "ten": "1.9 — 🧪 Lab 1: Cứu website nhiều trang bị hỏng + 🛠 Mốc dự án 1",
+    "nguon": "Web Design · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "WED201c"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Form tạo và sửa đủ chuẩn để phát hành",
+    "nguon": "React · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/html-css",
+    "ten": "Code Lab: HTML & CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng HTML."
+  }
+ },
+ "HTML › Kiểm tra chặng: HTML": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra chương 2 (Nền tảng Lập trình Web)\n- 1.10 — Kiểm tra Chương 1 (Web Design)\n\n### Tự trả lời\n\n1. `<head>` khác `<body>` ở đâu?\n2. Vì sao `<button>` tốt hơn `<div onclick>`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-2-6-quiz",
+    "ten": "2.6 — Kiểm tra chương 2",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-design/learn?lessonSlug=wed201c-d1-10-quiz",
+    "ten": "1.10 — Kiểm tra Chương 1",
+    "nguon": "Web Design · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "WED201c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "HTML › Thực hành chặng: HTML"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng HTML, phần nào cần học lại."
+  }
+ },
+ "CSS › Thực hành chặng: CSS": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 3 — Bố cục và giao diện trên mọi màn hình**: Mốc dự án 3/15 — áp kiến thức Chương 3 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 12 — Hệ thống thiết kế nhỏ và chế độ tối**: Mốc dự án 12/15 — áp kiến thức Chương 12 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **2.12 — Lab 2: Cứu trang web có CSS làm vỡ bố cục + Mốc dự án 2**: Lab chương 2: sửa một trang chủ có CSS hỏng bằng DevTools và hai bộ chấm tự động (selector, box model, đơn vị/màu, định vị, Flexbox, Grid), rồi dựng lớp CSS nền tảng cho đề tài dự án của bạn.\n- **Code Lab: HTML & CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Bố cục và giao diện trên mọi màn hình",
+    "nguon": "Nền tảng Lập trình Web · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Hệ thống thiết kế nhỏ và chế độ tối",
+    "nguon": "Nền tảng Lập trình Web · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-design/learn?lessonSlug=wed201c-d2-12-lab",
+    "ten": "2.12 — 🧪 Lab 2: Cứu trang web có CSS làm vỡ bố cục + 🛠 Mốc dự án 2",
+    "nguon": "Web Design · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "WED201c"
+   },
+   {
+    "href": "/code-lab/html-css",
+    "ten": "Code Lab: HTML & CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CSS."
+  }
+ },
+ "CSS › Kiểm tra chặng: CSS": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra chương 3 (Nền tảng Lập trình Web)\n- 12.5 — Kiểm tra chương 12 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. `box-sizing: border-box` thay đổi gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-3-6-quiz",
+    "ten": "3.6 — Kiểm tra chương 3",
+    "nguon": "Nền tảng Lập trình Web · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-12-5-quiz",
+    "ten": "12.5 — Kiểm tra chương 12",
+    "nguon": "Nền tảng Lập trình Web · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CSS › Thực hành chặng: CSS"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CSS, phần nào cần học lại."
+  }
+ },
+ "JavaScript › Thực hành chặng: JavaScript": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 5 — Module và dữ liệu đến sau**: Mốc dự án 5/15 — áp kiến thức Chương 5 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **3.10 — Lab 3: Cứu trang JavaScript bị hỏng + Mốc dự án 3**: Lab chương 3: sửa trang đặt cơm căng-tin hỏng JavaScript (kiểu dữ liệu, mảng, DOM, sự kiện, kiểm form) bằng DevTools và hai bộ chấm tự động, rồi làm mốc dự án 3 cho đề tài của bạn.\n- **Mốc dự án 11 — Lõi gọn hơn với JavaScript nâng cao**: Mốc dự án 11/15 — áp kiến thức Chương 11 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: JavaScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-5",
+    "ten": "🛠 Mốc dự án 5 — Module và dữ liệu đến sau",
+    "nguon": "Nền tảng Lập trình Web · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-design/learn?lessonSlug=wed201c-d3-10-lab",
+    "ten": "3.10 — 🧪 Lab 3: Cứu trang JavaScript bị hỏng + 🛠 Mốc dự án 3",
+    "nguon": "Web Design · Chương 3",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "WED201c"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Lõi gọn hơn với JavaScript nâng cao",
+    "nguon": "Nền tảng Lập trình Web · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "Code Lab: JavaScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng JavaScript."
+  }
+ },
+ "JavaScript › Kiểm tra chặng: JavaScript": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra chương 5 (Nền tảng Lập trình Web)\n- 4.6 — Kiểm tra chương 4 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. `map` khác `forEach` ở điểm nào?\n2. Vì sao phải kiểm tra `res.ok`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-5-6-quiz",
+    "ten": "5.6 — Kiểm tra chương 5",
+    "nguon": "Nền tảng Lập trình Web · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "JavaScript › Thực hành chặng: JavaScript"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng JavaScript, phần nào cần học lại."
+  }
+ },
+ "Version Control › Thực hành chặng: Version Control": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 1 — Kho mã và bản kế hoạch**: Mốc dự án 1/15 — áp kiến thức Chương 1 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 4 — Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh**: Mốc dự án 4 (sau Chương 3): Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Kho mã và bản kế hoạch",
+    "nguon": "Nền tảng Lập trình Web · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Nhánh và hợp nhất: mỗi việc một nhánh, và một xung đột bạn giải bình tĩnh",
+    "nguon": "Git & GitHub · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Version Control."
+  }
+ },
+ "Version Control › Kiểm tra chặng: Version Control": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra chương 1 (Nền tảng Lập trình Web)\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-1-6-quiz",
+    "ten": "1.6 — Kiểm tra chương 1",
+    "nguon": "Nền tảng Lập trình Web · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Version Control › Thực hành chặng: Version Control"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Version Control, phần nào cần học lại."
+  }
+ },
+ "Package Managers › Thực hành chặng: Package Managers": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 4 — Dự án ai clone về cũng chạy được**: Mốc dự án 4/18 (sau Chương 4 — npm và vệ sinh dự án): Dự án ai clone về cũng chạy được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Dự án ai clone về cũng chạy được",
+    "nguon": "Node.js · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Package Managers."
+  }
+ },
+ "Package Managers › Kiểm tra chặng: Package Managers": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.4 — Kiểm tra chương 4 (Node.js)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-4-quiz",
+    "ten": "4.4 — Kiểm tra chương 4",
+    "nguon": "Node.js · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Package Managers › Thực hành chặng: Package Managers"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Package Managers, phần nào cần học lại."
+  }
+ },
+ "Chọn Framework › Thực hành chặng: Chọn Framework": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 10 — Làm như một nhóm: nhánh, lỗi, review**: Mốc dự án 10/15 — áp kiến thức Chương 10 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 1 — App của bạn thành cây component có kiểu**: Mốc dự án 1/14 (sau Chương 1 — Component và props): App của bạn thành cây component có kiểu — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 2 — Màn hình chính biết phản hồi**: Mốc dự án 2/14 (sau Chương 2 — State và sự kiện): Màn hình chính biết phản hồi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Vue**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Làm như một nhóm: nhánh, lỗi, review",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-1",
+    "ten": "🛠 Mốc dự án 1 — App của bạn thành cây component có kiểu",
+    "nguon": "React · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Màn hình chính biết phản hồi",
+    "nguon": "React · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/vue",
+    "ten": "Code Lab: Vue",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chọn Framework."
+  }
+ },
+ "Chọn Framework › Kiểm tra chặng: Chọn Framework": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Mục 0: cài đặt, JSX và JavaScript qua tình huống thật (React)\n- 10.6 — Kiểm tra chương 10 (khép khoá) (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Khi nào component render lại?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-0-4-kiem-tra",
+    "ten": "0.4 — Kiểm tra Mục 0: cài đặt, JSX và JavaScript qua tình huống thật",
+    "nguon": "React · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-6-quiz",
+    "ten": "10.6 — Kiểm tra chương 10 (khép khoá)",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chọn Framework › Thực hành chặng: Chọn Framework"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chọn Framework, phần nào cần học lại."
+  }
+ },
+ "Viết CSS ở quy mô lớn › Thực hành chặng: Viết CSS ở quy mô lớn": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab A3.1 — Gắn kiểu cho app React: interface props, union type, state có kiểu & danh sách generic**: Chuyển CourseCard/DataList/CoursePage sang .tsx: interface Course, union Level, prop tuỳ chọn, useState , ChangeEvent/FormEvent, component generic DataList ; tự kiểm bằng tệp mistakes.tsx — mọi dòng sai phải bị tsc bắt (.\n- **Lab A3.2 — Next.js App Router: route theo thư mục, trang động [id], notFound() & client component**: Dựng mini catalog bằng Next.js 15: layout chung, /courses là server component async, /courses/[id] với params là Promise (await), notFound() trả HTTP 404, generateStaticParams (SSG), nút Like là client component (\"use cl.\n- **Exercise 5 — Bắt đầu với Bootstrap**: Cài Bootstrap 5 bằng npm, thêm viewport + link CSS/JS, và làm một trang “Bootstrap ready”.\n- **Code Lab: Tailwind CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-a3-lab1-typescript-props-state",
+    "ten": "Lab A3.1 — Gắn kiểu cho app React: interface props, union type, state có kiểu & danh sách generic",
+    "nguon": "Front-End Web Development with React · Nâng cao A3 — TypeScript & Next.js",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-a3-lab2-nextjs-app-router",
+    "ten": "Lab A3.2 — Next.js App Router: route theo thư mục, trang động [id], notFound() & client component",
+    "nguon": "Front-End Web Development with React · Nâng cao A3 — TypeScript & Next.js",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-4-ex5-bootstrap-setup",
+    "ten": "Exercise 5 — Bắt đầu với Bootstrap",
+    "nguon": "Front-End Web Development with React · Chương 4",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/tailwind-css",
+    "ten": "Code Lab: Tailwind CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Viết CSS ở quy mô lớn."
+  }
+ },
+ "Viết CSS ở quy mô lớn › Kiểm tra chặng: Viết CSS ở quy mô lớn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.6 — Kiểm tra chương 13 (Next.js: The React Framework)\n- 0.4 — Kiểm tra Mục 0 (Tailwind CSS)\n\n### Tự trả lời\n\n1. Vì sao Tailwind không cần bạn đặt tên class mà CSS vẫn nhỏ?\n2. Vì sao `.card__title` tốt hơn `.card .title` về độ đặc hiệu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-6-quiz",
+    "ten": "13.6 — Kiểm tra chương 13",
+    "nguon": "Next.js: The React Framework · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tailwind-css/learn?lessonSlug=tw-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Mục 0",
+    "nguon": "Tailwind CSS · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Viết CSS ở quy mô lớn › Thực hành chặng: Viết CSS ở quy mô lớn"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Viết CSS ở quy mô lớn, phần nào cần học lại."
+  }
+ },
+ "Linter & Formatter › Thực hành chặng: Linter & Formatter": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 1 — Kho mã và bản kế hoạch**: Mốc dự án 1/15 — áp kiến thức Chương 1 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Kho mã và bản kế hoạch",
+    "nguon": "Nền tảng Lập trình Web · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Linter & Formatter."
+  }
+ },
+ "Linter & Formatter › Kiểm tra chặng: Linter & Formatter": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra chương 1 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. ESLint khác trình kiểm kiểu của TypeScript ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-1-6-quiz",
+    "ten": "1.6 — Kiểm tra chương 1",
+    "nguon": "Nền tảng Lập trình Web · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Linter & Formatter › Thực hành chặng: Linter & Formatter"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Linter & Formatter, phần nào cần học lại."
+  }
+ },
+ "Build Tools & Module Bundlers › Thực hành chặng: Build Tools & Module Bundlers": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 15 — Module biên sẵn-sàng-transpile**: Lab Chương 15 — sửa boundary.ts re-export model của LabFlow để một transpiler nhanh từng-tệp phát được nó: mọi kiểu import bằng import type, mọi kiểu re-export bằng export type, các giá trị để thường. Máy chấm chạy tsc +.\n- **Mốc dự án 14 — Bản production: xác thực, API client thật, bảo mật và deploy**: Mốc dự án 14/14 (sau Chương 14 — Lên production): Bản production: xác thực, API client thật, bảo mật và deploy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được**: Mốc dự án 8/14 (sau Chương 8 — Hiệu năng và khả năng tiếp cận): Hiệu năng có số đo và một app ai cũng dùng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-15-6-lab-bien-transpile",
+    "ten": "Lab 15 — Module biên sẵn-sàng-transpile",
+    "nguon": "TypeScript · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Bản production: xác thực, API client thật, bảo mật và deploy",
+    "nguon": "React · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được",
+    "nguon": "React · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Build Tools & Module Bundlers."
+  }
+ },
+ "Build Tools & Module Bundlers › Kiểm tra chặng: Build Tools & Module Bundlers": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 15 — 10 câu tình huống (TypeScript)\n- 14.5 — Thi cuối khoá: 20 câu từ Mục 0 tới Chương 14 (React)\n\n### Tự trả lời\n\n1. Vì sao Vite khởi động dev nhanh hơn bundler truyền thống?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-15-5-quiz",
+    "ten": "Kiểm tra Chương 15 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-14-5-thi-cuoi-khoa",
+    "ten": "14.5 — Thi cuối khoá: 20 câu từ Mục 0 tới Chương 14",
+    "nguon": "React · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Build Tools & Module Bundlers › Thực hành chặng: Build Tools & Module Bundlers"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Build Tools & Module Bundlers, phần nào cần học lại."
+  }
+ },
+ "Bảo mật Web › Thực hành chặng: Bảo mật Web": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.5 — Lab 2: XSS & Strict CSP + Mốc dự án 2**: Thực hành tổng hợp phá, vá và viết test hồi quy cho 4 lớp lỗ hổng XSS và CSP của Chương 2 (Stored/Reflected/DOM XSS, React/Next.js, Markdown/HTML sanitisation, Strict CSP) và hoàn thành Mốc dự án 2.\n- **5.5 — Lab 5: CSRF, CORS, Clickjacking & Header bảo mật + Mốc dự án 5**: Thực hành tổng hợp phá, vá và chấm điểm tự động 10/10 cho 4 trụ cột Chương 5 (phòng thủ CSRF đa lớp, CORS danh sách trắng chính xác, chống Clickjacking phân tách theo route, checklist Security Headers kể cả trên 404) và.\n- **Mốc dự án 7 — Tài khoản, đăng nhập và phân quyền**: Mốc dự án 7/15 — áp kiến thức Chương 7 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: XSS & Strict CSP + 🛠 Mốc dự án 2",
+    "nguon": "Web Security · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: CSRF, CORS, Clickjacking & Header bảo mật + 🛠 Mốc dự án 5",
+    "nguon": "Web Security · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Tài khoản, đăng nhập và phân quyền",
+    "nguon": "Nền tảng Lập trình Web · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật Web."
+  }
+ },
+ "Bảo mật Web › Kiểm tra chặng: Bảo mật Web": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Web Security)\n- 7.6 — Kiểm tra chương 7 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. React có tự chống XSS không? Trường hợp nào vẫn dính?\n2. Vì sao file JS có hash tên được phép cache một năm?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Web Security · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-7-6-quiz",
+    "ten": "7.6 — Kiểm tra chương 7",
+    "nguon": "Nền tảng Lập trình Web · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật Web › Thực hành chặng: Bảo mật Web"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật Web, phần nào cần học lại."
+  }
+ },
+ "Kiểm thử (Testing) › Thực hành chặng: Kiểm thử": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Kiểm thử và tích hợp liên tục**: Mốc dự án 13/15 — áp kiến thức Chương 13 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server**: Lab Chương 7, thang chấm 10 điểm: viết e2e/dang-nhap.spec.js và e2e/dat-phong.spec.js bằng Playwright; script dot-bien-7.mjs cài 8 bug ở chỗ nối mà không unit test nào chạm tới (nhầm vai trò, đăng xuất không xoá phiên, t.\n- **Mốc dự án 9 — Test bắt được lỗi thật**: Mốc dự án 9/14 (sau Chương 9 — Test React): Test bắt được lỗi thật — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Kiểm thử và tích hợp liên tục",
+    "nguon": "Nền tảng Lập trình Web · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
+    "ten": "Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server",
+    "nguon": "Testing · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Test bắt được lỗi thật",
+    "nguon": "React · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiểm thử."
+  }
+ },
+ "Kiểm thử (Testing) › Kiểm tra chặng: Kiểm thử": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.5 — Kiểm tra chương 13 (Nền tảng Lập trình Web)\n- Kiểm tra Chương 7 — 10 câu tình huống (Testing)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-13-5-quiz",
+    "ten": "13.5 — Kiểm tra chương 13",
+    "nguon": "Nền tảng Lập trình Web · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-6-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "Testing · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiểm thử (Testing) › Thực hành chặng: Kiểm thử"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiểm thử, phần nào cần học lại."
+  }
+ },
+ "Xác thực (Auth) › Thực hành chặng: Xác thực": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 8 — Kiểm ID token của LabFlow API**: Lab Chương 8, thang 10 điểm (đạt 7) chấm bằng máy: viết phần xác minh ID token của client — bảy phép kiểm (bài 8.4) dạng một hàm thuần verifyIdToken(payload, ctx). Chữ ký kiểm ở nơi khác, kết quả truyền vào signatureVali.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-8-7-lab-id-token",
+    "ten": "Lab 8 — Kiểm ID token của LabFlow API",
+    "nguon": "Authentication · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Xác thực."
+  }
+ },
+ "Xác thực (Auth) › Kiểm tra chặng: Xác thực": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.6 — Kiểm tra chương 15 (Next.js: The React Framework)\n- 8.6 — Quiz: OAuth 2.1 và OpenID Connect (Authentication)\n\n### Tự trả lời\n\n1. Khi nào session cookie hợp hơn JWT, và ngược lại?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-15-6-quiz",
+    "ten": "15.6 — Kiểm tra chương 15",
+    "nguon": "Next.js: The React Framework · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-8-6-quiz",
+    "ten": "8.6 — Quiz: OAuth 2.1 và OpenID Connect",
+    "nguon": "Authentication · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Xác thực (Auth) › Thực hành chặng: Xác thực"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Xác thực, phần nào cần học lại."
+  }
+ },
+ "Kiểm tra kiểu (Type Checkers) › Thực hành chặng: Kiểm tra kiểu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 9 — Kiểu cho dữ liệu của bạn**: Mốc dự án 9/15 — áp kiến thức Chương 9 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 1 — Đổi luật LabFlow sang TypeScript**: Lab Chương 1 có thang chấm 10 điểm và máy chấm chạy tsc + Node thật: đổi time.ts/booking.ts của LabFlow từ JavaScript sang TypeScript strict, không any, 15 test vẫn xanh, và 8 lời gọi sai phải bị tsc từ chối đúng mã lỗi.\n- **Lab 9 — Siết một dự án lỏng lên strict**: Lab Chương 9 — lần đầu bạn cấu hình trình biên dịch thay vì viết kiểu. Thừa hưởng một dự án lỏng (strict tắt, một hàm tham số không kiểu + truy cập mảng không chặn, một seed đã trôi) và siết nó: bật strict + noUncheckedI.\n- **Code Lab: TypeScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Kiểu cho dữ liệu của bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-1-6-lab-chuyen-doi",
+    "ten": "Lab 1 — Đổi luật LabFlow sang TypeScript",
+    "nguon": "TypeScript · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-9-6-lab-siet-strict",
+    "ten": "Lab 9 — Siết một dự án lỏng lên strict",
+    "nguon": "TypeScript · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript",
+    "ten": "Code Lab: TypeScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiểm tra kiểu."
+  }
+ },
+ "Kiểm tra kiểu (Type Checkers) › Kiểm tra chặng: Kiểm tra kiểu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.6 — Kiểm tra chương 9 (Nền tảng Lập trình Web)\n- Kiểm tra Chương 1 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. Điều gì xảy ra với kiểu sau khi biên dịch?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-9-6-quiz",
+    "ten": "9.6 — Kiểm tra chương 9",
+    "nguon": "Nền tảng Lập trình Web · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-1-5-quiz",
+    "ten": "Kiểm tra Chương 1 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiểm tra kiểu (Type Checkers) › Thực hành chặng: Kiểm tra kiểu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiểm tra kiểu, phần nào cần học lại."
+  }
+ },
+ "Web Components › Thực hành chặng: Web Components": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: JavaScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/javascript",
+    "ten": "Code Lab: JavaScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web Components."
+  }
+ },
+ "Web Components › Kiểm tra chặng: Web Components": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Shadow DOM: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Custom Elements: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web Components › Thực hành chặng: Web Components"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web Components, phần nào cần học lại."
+  }
+ },
+ "Server-Side Rendering › Thực hành chặng: Server-Side Rendering": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được**: Mốc dự án 7/14 (sau Chương 7 — Định tuyến và cấu trúc): Trang, layout, chặn truy cập và cấu trúc mở rộng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Exercise 20 — Tách khai báo route**: Tách route ra file riêng theo tính năng và ghép lại; dùng Layout + Outlet cho route lồng.\n- **Exercise 21 — Resource ID trong route**: Danh sách user; bấm vào một user mở route /users/:id và hiển thị chi tiết đọc bằng useParams.\n- **Code Lab: Next.js**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được",
+    "nguon": "React · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-9-ex20-decoupling-routes",
+    "ten": "Exercise 20 — Tách khai báo route",
+    "nguon": "Front-End Web Development with React · Chương 9",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-9-ex21-resource-ids",
+    "ten": "Exercise 21 — Resource ID trong route",
+    "nguon": "Front-End Web Development with React · Chương 9",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/nextjs",
+    "ten": "Code Lab: Next.js",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Server-Side Rendering."
+  }
+ },
+ "Server-Side Rendering › Kiểm tra chặng: Server-Side Rendering": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 17.6 — Kiểm tra chương 17 (Next.js: The React Framework)\n- 7.6 — Kiểm tra Chương 7 (React)\n\n### Tự trả lời\n\n1. Server Component khác Client Component ở điểm nào về JS gửi cho trình duyệt?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-6-quiz",
+    "ten": "17.6 — Kiểm tra chương 17",
+    "nguon": "Next.js: The React Framework · Chương 17",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-7-6-kiem-tra",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "React · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Server-Side Rendering › Thực hành chặng: Server-Side Rendering"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Server-Side Rendering, phần nào cần học lại."
+  }
+ },
+ "GraphQL › Thực hành chặng: GraphQL": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: GraphQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/graphql",
+    "ten": "Code Lab: GraphQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng GraphQL."
+  }
+ },
+ "GraphQL › Kiểm tra chặng: GraphQL": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. GraphQL giải quyết vấn đề over-fetching như thế nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "GraphQL › Thực hành chặng: GraphQL"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng GraphQL, phần nào cần học lại."
+  }
+ },
+ "PWA & Web API nâng cao › Thực hành chặng: PWA & Web API nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 4 — Đồng bộ với thế giới bên ngoài — và bỏ effect không cần**: Mốc dự án 4/14 (sau Chương 4 — Effect): Đồng bộ với thế giới bên ngoài — và bỏ effect không cần — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 10 — Báo cáo dùng phòng thành việc nền có webhook**: Báo cáo dùng phòng cả trường 92 ngày (23,3 s đồng bộ) thành việc nền: 202 + Location, Idempotency-Key, phân quyền, tiến độ theo ngày, huỷ, kết quả có hạn, webhook report.ready có chữ ký chỉ tới người tạo; thang chấm 10 đ.\n- **Lab 9 — Dựng tầng thời gian thực của LabFlow: chọn, đọc, mở rộng và truy vết**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Đồng bộ với thế giới bên ngoài — và bỏ effect không cần",
+    "nguon": "React · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-7-lab",
+    "ten": "Lab 10 — Báo cáo dùng phòng thành việc nền có webhook",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-5-lab-realtime-labflow",
+    "ten": "Lab 9 — Dựng tầng thời gian thực của LabFlow: chọn, đọc, mở rộng và truy vết",
+    "nguon": "Networking for Developers · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng PWA & Web API nâng cao."
+  }
+ },
+ "PWA & Web API nâng cao › Kiểm tra chặng: PWA & Web API nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.5 — Kiểm tra Chương 4 (React)\n- Kiểm tra Chương 10 (API & System Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-4-5-kiem-tra",
+    "ten": "4.5 — Kiểm tra Chương 4",
+    "nguon": "React · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-8-quiz",
+    "ten": "Kiểm tra Chương 10",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "PWA & Web API nâng cao › Thực hành chặng: PWA & Web API nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng PWA & Web API nâng cao, phần nào cần học lại."
+  }
+ },
+ "Hiệu năng (Performance) › Thực hành chặng: Hiệu năng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 14 — Lên mạng thật**: Mốc dự án 14/15 — áp kiến thức Chương 14 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 6 — API REST của riêng bạn**: Mốc dự án 6/15 — áp kiến thức Chương 6 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được**: Mốc dự án 8/14 (sau Chương 8 — Hiệu năng và khả năng tiếp cận): Hiệu năng có số đo và một app ai cũng dùng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Lên mạng thật",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-6",
+    "ten": "🛠 Mốc dự án 6 — API REST của riêng bạn",
+    "nguon": "Nền tảng Lập trình Web · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được",
+    "nguon": "React · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hiệu năng."
+  }
+ },
+ "Hiệu năng (Performance) › Kiểm tra chặng: Hiệu năng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.5 — Kiểm tra Chương 8: số đo đã nói gì (React)\n- 18.6 — Kiểm tra chương 18 (Next.js: The React Framework)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-8-5-kiem-tra",
+    "ten": "8.5 — Kiểm tra Chương 8: số đo đã nói gì",
+    "nguon": "React · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-18-6-quiz",
+    "ten": "18.6 — Kiểm tra chương 18",
+    "nguon": "Next.js: The React Framework · Chương 18",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hiệu năng (Performance) › Thực hành chặng: Hiệu năng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hiệu năng, phần nào cần học lại."
+  }
+ },
+ "Static Site Generators › Thực hành chặng: Static Site Generators": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Tạo trang tĩnh (SSG)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Static Site Generators."
+  }
+ },
+ "Static Site Generators › Kiểm tra chặng: Static Site Generators": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Kiểm tra chương 11 (Next.js: The React Framework)\n\n### Tự trả lời\n\n1. Khi nào SSG không phù hợp?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-11-6-quiz",
+    "ten": "11.6 — Kiểm tra chương 11",
+    "nguon": "Next.js: The React Framework · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Static Site Generators › Thực hành chặng: Static Site Generators"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Static Site Generators, phần nào cần học lại."
+  }
+ },
+ "Mobile & Desktop Apps › Thực hành chặng: Mobile & Desktop Apps": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.9 — Lab 1: DeskGear Catalog & Mốc dự án 1**: Tổng hợp toàn bộ Chương 1 (CLO1–CLO5): sửa mã khởi đầu thành màn hình Expo responsive có Design Token, chế độ tối và bộ kiểm Node, rồi hoàn thiện Mốc dự án 1.\n- **2.6 — Lab 2: Điều hướng & Form DeskGear + Mốc dự án 2**: Tổng hợp toàn bộ Chương 2 (Buổi 9, 16–17 FLM · CLO4): nâng cấp DeskGear Catalog thành app 3 tab + Stack Detail + Formik/Yup, kiểm bằng Node và hoàn thiện Mốc dự án 2.\n- **Code Lab: React Native**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Flutter**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d1-9-lab",
+    "ten": "1.9 — 🧪 Lab 1: DeskGear Catalog & 🛠 Mốc dự án 1",
+    "nguon": "Multiplatform Mobile App Development · Chương 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MMA301"
+   },
+   {
+    "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d2-6-lab",
+    "ten": "2.6 — 🧪 Lab 2: Điều hướng & Form DeskGear + 🛠 Mốc dự án 2",
+    "nguon": "Multiplatform Mobile App Development · Chương 2",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MMA301"
+   },
+   {
+    "href": "/code-lab/react-native",
+    "ten": "Code Lab: React Native",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/flutter",
+    "ten": "Code Lab: Flutter",
+    "nguon": "172 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mobile & Desktop Apps."
+  }
+ },
+ "Mobile & Desktop Apps › Kiểm tra chặng: Mobile & Desktop Apps": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Nền tảng RN & styling (Multiplatform Mobile App Development)\n- 1.10 — Kiểm tra Chương 1 (Multiplatform Mobile App Development)\n\n### Tự trả lời\n\n1. Vì sao `<Text>` bắt buộc, và nó tương ứng thẻ HTML nào?\n2. Main process và renderer process khác nhau ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-quiz-1",
+    "ten": "Quiz 1 — Nền tảng RN & styling",
+    "nguon": "Multiplatform Mobile App Development · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMA301"
+   },
+   {
+    "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-d1-10-quiz",
+    "ten": "1.10 — Kiểm tra Chương 1",
+    "nguon": "Multiplatform Mobile App Development · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMA301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mobile & Desktop Apps › Thực hành chặng: Mobile & Desktop Apps"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mobile & Desktop Apps, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Tính năng viết test trước, code cũ được ghim, refactor an toàn: từ 1/8 tới 8/8**: Lab Chương 10, thang chấm 10 điểm, hai việc cùng lúc như trong một nhóm thật: ghim hành vi của hàm báo giá cũ clubFee (không test, đọc đồng hồ thật, bug LF-212 giá cuối tuần theo ngày báo giá, NaN cho toà nhà lạ) bằng te.\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Data Structures & Algorithms**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-5-lab-tdd-code-cu",
+    "ten": "Lab 10 — Tính năng viết test trước, code cũ được ghim, refactor an toàn: từ 1/8 tới 8/8",
+    "nguon": "Testing · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/data-structures-algorithms",
+    "ten": "Code Lab: Data Structures & Algorithms",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 10 — 10 câu tình huống (Testing)\n- 6.5 — Kiểm tra Chương 6 (Git & GitHub)\n\n### Tự trả lời\n\n1. Ba tiêu chí nào bạn dùng để chọn mô hình cho tính năng chat hỗ trợ khách hàng?\n2. Loại lỗi nào nên để linter/test bắt thay vì AI?\n3. Vì sao khóa API không được nằm trong bundle client?\n4. Vì sao cần có test trước khi nhờ AI refactor?\n5. Agent khác một lần gọi mô hình ở điểm nào?\n6. MCP giải quyết vấn đề gì so với việc mỗi app tự viết tích hợp?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-6-quiz",
+    "ten": "Kiểm tra Chương 10 — 10 câu tình huống",
+    "nguon": "Testing · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: giao diện đặt phòng lab hoàn chỉnh": {
+  "body": "**Vì sao cần:** Ghép HTML, CSS, JavaScript, React, test và hiệu năng vào một sản phẩm có người dùng.\n\n### Yêu cầu\n\n- Danh sách, chi tiết, đặt, huỷ, đăng nhập\n- Đủ trạng thái tải, rỗng, lỗi\n- Dùng được bằng bàn phím và trên điện thoại\n- Test cho luồng chính\n\n### Làm từng bước\n\n1. Vẽ khung màn hình\n2. Dựng bằng dữ liệu giả\n3. Nối API, xử lý lỗi\n4. Viết test, đo hiệu năng, triển khai\n\n**Đạt khi:** người lạ đặt được phòng trên điện thoại không cần hướng dẫn, test đầu cuối xanh, điểm khả năng tiếp cận từ 90.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-14-2-api-that",
+    "ten": "14.2 — API thật: hết giờ, thử lại, mất mạng, idempotency, báo lỗi, biến môi trường Vite",
+    "nguon": "React · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
+    "ten": "7.2 — Test luồng người dùng thật",
+    "nguon": "Testing · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-14-4-performance",
+    "ten": "14.4 — Đo hiệu năng",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/fer202-practice",
+    "ten": "Code Lab: FER202 — Luyện tập",
+    "nguon": "276 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Có một giao diện React hoàn chỉnh đang chạy thật."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Trạng thái nào bạn để ở máy chủ, trạng thái nào ở trình duyệt?\n2. Trang chậm nhất vì đâu?\n3. Mất mạng giữa lúc đặt thì sao?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: giao diện đặt phòng lab hoàn chỉnh"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

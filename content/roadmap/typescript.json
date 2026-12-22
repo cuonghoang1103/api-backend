@@ -1672,5 +1672,682 @@
     "url": "https://github.com/sindresorhus/type-fest"
    }
   ]
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 9 — Siết một dự án lỏng lên strict**: Lab Chương 9 — lần đầu bạn cấu hình trình biên dịch thay vì viết kiểu. Thừa hưởng một dự án lỏng (strict tắt, một hàm tham số không kiểu + truy cập mảng không chặn, một seed đã trôi) và siết nó: bật strict + noUncheckedI.\n- **Lab 10 — Viết một .d.ts cho một package JS**: Lab Chương 10 — viết một tệp khai báo cho một module JavaScript không kiểu thật (labflow-slug.js, 4 export). Máy chấm chạy tsc + Node: A đúng dạng · B cách dùng đúng · C không any/@ts- · D .js thật qua test · E 8 lời gọi.\n- **Lab 1 — Đổi luật LabFlow sang TypeScript**: Lab Chương 1 có thang chấm 10 điểm và máy chấm chạy tsc + Node thật: đổi time.ts/booking.ts của LabFlow từ JavaScript sang TypeScript strict, không any, 15 test vẫn xanh, và 8 lời gọi sai phải bị tsc từ chối đúng mã lỗi.\n- **Code Lab: JavaScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-9-6-lab-siet-strict",
+    "ten": "Lab 9 — Siết một dự án lỏng lên strict",
+    "nguon": "TypeScript · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-10-6-lab-viet-dts",
+    "ten": "Lab 10 — Viết một .d.ts cho một package JS",
+    "nguon": "TypeScript · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-1-6-lab-chuyen-doi",
+    "ten": "Lab 1 — Đổi luật LabFlow sang TypeScript",
+    "nguon": "TypeScript · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "Code Lab: JavaScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu."
+  }
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Mục 0 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 9 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. Điều gì xảy ra với kiểu khi code TS được biên dịch?\n2. `strict` thực chất bật những gì, và vì sao nên bật?\n3. TS khác JS ở điểm cốt lõi nào?\n4. Lệnh nào tạo `tsconfig.json`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-0-5-quiz",
+    "ten": "Kiểm tra Mục 0 — 10 câu tình huống",
+    "nguon": "TypeScript · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-9-5-quiz",
+    "ten": "Kiểm tra Chương 9 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu › Thực hành chặng: Giới thiệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu, phần nào cần học lại."
+  }
+ },
+ "Kiểu cơ bản › Thực hành chặng: Kiểu cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 4 — Mô hình dữ liệu LabFlow**: Lab Chương 4 có thang chấm 10 điểm và máy chấm chạy tsc + Node thật: model.ts của LabFlow (Lab, User, BookingRecord, BookingView, LAB_INFO, seatsByLab, withStatus). Bản khởi đầu biên dịch 0 lỗi dưới strict mà chỉ được 4.\n- **Lab 3 — Bộ luật đặt phòng là một mảng hàm**: Lab Chương 3 có thang chấm 10 điểm và máy chấm chạy tsc + Node thật: module validate.ts của LabFlow kiểm một yêu cầu đặt phòng bằng một mảng luật (hàm). Bản khởi đầu dùng kiểu Function nên tsc chỉ báo 2 lỗi mà không bảo.\n- **Lab 5 — Máy trạng thái lượt đặt**: Lab Chương 5 có thang 10 điểm và máy chấm chạy tsc + Node thật: state.ts của LabFlow — BookingState là discriminated union trên BookingRecord (draft/invalid/pending/confirmed/cancelled), describe đầy đủ với assertNever,.\n- **Code Lab: TypeScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-4-6-lab-mo-hinh-du-lieu",
+    "ten": "Lab 4 — Mô hình dữ liệu LabFlow",
+    "nguon": "TypeScript · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-3-6-lab-luat-dat-phong",
+    "ten": "Lab 3 — Bộ luật đặt phòng là một mảng hàm",
+    "nguon": "TypeScript · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-5-6-lab-may-trang-thai",
+    "ten": "Lab 5 — Máy trạng thái lượt đặt",
+    "nguon": "TypeScript · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript",
+    "ten": "Code Lab: TypeScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiểu cơ bản."
+  }
+ },
+ "Kiểu cơ bản › Kiểm tra chặng: Kiểu cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 2 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 1 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. Khác nhau giữa `string[]` và `[string, string]`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-2-5-quiz",
+    "ten": "Kiểm tra Chương 2 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-1-5-quiz",
+    "ten": "Kiểm tra Chương 1 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiểu cơ bản › Thực hành chặng: Kiểu cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiểu cơ bản, phần nào cần học lại."
+  }
+ },
+ "Type Inference & Compatibility › Thực hành chặng: Type Inference & Compatibility": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Repository generic**: Lab Chương 6 có thang 10 điểm và máy chấm chạy tsc + Node thật: repo.ts của LabFlow — Result + ok/err/mapResult/unwrapOr, Repo (add/get/remove/all/size trả Result), pluck , groupBy . Bản khởi đầu dùng any khắp nơi: biên.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-6-6-lab-repository-generic",
+    "ten": "Lab 6 — Repository generic",
+    "nguon": "TypeScript · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Type Inference & Compatibility."
+  }
+ },
+ "Type Inference & Compatibility › Kiểm tra chặng: Type Inference & Compatibility": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 6 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 4 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-6-5-quiz",
+    "ten": "Kiểm tra Chương 6 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-4-5-quiz",
+    "ten": "Kiểm tra Chương 4 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Type Inference & Compatibility › Thực hành chặng: Type Inference & Compatibility"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Type Inference & Compatibility, phần nào cần học lại."
+  }
+ },
+ "Kết hợp kiểu › Thực hành chặng: Kết hợp kiểu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 7 — Hệ sự kiện có kiểu**: Lab Chương 7 có thang 10 điểm và máy chấm chạy tsc + Node thật: events.ts của LabFlow — một EventBus có kiểu nơi mọi kiểu nâng cao của chương gặp nhau. Tên sự kiện là template literal booking:${Action} (7.4), bản đồ payl.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-7-6-lab-he-su-kien",
+    "ten": "Lab 7 — Hệ sự kiện có kiểu",
+    "nguon": "TypeScript · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kết hợp kiểu."
+  }
+ },
+ "Kết hợp kiểu › Kiểm tra chặng: Kết hợp kiểu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 5 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 7 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-5-5-quiz",
+    "ten": "Kiểm tra Chương 5 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-7-5-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kết hợp kiểu › Thực hành chặng: Kết hợp kiểu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kết hợp kiểu, phần nào cần học lại."
+  }
+ },
+ "Interface › Thực hành chặng: Interface": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 14 — Service trên một repo abstract**: Lab Chương 14 — viết một BookingService có kiểu cho LabFlow dựa trên một BookingRepo abstract: service giấu repo bằng #private, book qua nó, tìm lại; repo abstract nên memory/database đều vừa. Máy chấm chạy tsc + Node th.\n- **Code Lab: TypeScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-14-6-lab-service-repo",
+    "ten": "Lab 14 — Service trên một repo abstract",
+    "nguon": "TypeScript · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript",
+    "ten": "Code Lab: TypeScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Interface."
+  }
+ },
+ "Interface › Kiểm tra chặng: Interface": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra cuối khoá — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 14 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-16-5-quiz",
+    "ten": "Kiểm tra cuối khoá — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 16",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-14-5-quiz",
+    "ten": "Kiểm tra Chương 14 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Interface › Thực hành chặng: Interface"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Interface, phần nào cần học lại."
+  }
+ },
+ "Type Guards & Narrowing › Thực hành chặng: Type Guards & Narrowing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 5 — Máy trạng thái lượt đặt**: Lab Chương 5 có thang 10 điểm và máy chấm chạy tsc + Node thật: state.ts của LabFlow — BookingState là discriminated union trên BookingRecord (draft/invalid/pending/confirmed/cancelled), describe đầy đủ với assertNever,.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-5-6-lab-may-trang-thai",
+    "ten": "Lab 5 — Máy trạng thái lượt đặt",
+    "nguon": "TypeScript · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Type Guards & Narrowing."
+  }
+ },
+ "Type Guards & Narrowing › Kiểm tra chặng: Type Guards & Narrowing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 5 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 2 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. Làm sao thu hẹp `string | number | null` về `number`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-5-5-quiz",
+    "ten": "Kiểm tra Chương 5 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-2-5-quiz",
+    "ten": "Kiểm tra Chương 2 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Type Guards & Narrowing › Thực hành chặng: Type Guards & Narrowing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Type Guards & Narrowing, phần nào cần học lại."
+  }
+ },
+ "Function & Class › Thực hành chặng: Function & Class": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 14 — Service trên một repo abstract**: Lab Chương 14 — viết một BookingService có kiểu cho LabFlow dựa trên một BookingRepo abstract: service giấu repo bằng #private, book qua nó, tìm lại; repo abstract nên memory/database đều vừa. Máy chấm chạy tsc + Node th.\n- **Lab 3 — Bộ luật đặt phòng là một mảng hàm**: Lab Chương 3 có thang chấm 10 điểm và máy chấm chạy tsc + Node thật: module validate.ts của LabFlow kiểm một yêu cầu đặt phòng bằng một mảng luật (hàm). Bản khởi đầu dùng kiểu Function nên tsc chỉ báo 2 lỗi mà không bảo.\n- **Lab 6 — Repository generic**: Lab Chương 6 có thang 10 điểm và máy chấm chạy tsc + Node thật: repo.ts của LabFlow — Result + ok/err/mapResult/unwrapOr, Repo (add/get/remove/all/size trả Result), pluck , groupBy . Bản khởi đầu dùng any khắp nơi: biên.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-14-6-lab-service-repo",
+    "ten": "Lab 14 — Service trên một repo abstract",
+    "nguon": "TypeScript · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-3-6-lab-luat-dat-phong",
+    "ten": "Lab 3 — Bộ luật đặt phòng là một mảng hàm",
+    "nguon": "TypeScript · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-6-6-lab-repository-generic",
+    "ten": "Lab 6 — Repository generic",
+    "nguon": "TypeScript · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Function & Class."
+  }
+ },
+ "Function & Class › Kiểm tra chặng: Function & Class": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 3 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-3-5-quiz",
+    "ten": "Kiểm tra Chương 3 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Function & Class › Thực hành chặng: Function & Class"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Function & Class, phần nào cần học lại."
+  }
+ },
+ "Generics › Thực hành chặng: Generics": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Repository generic**: Lab Chương 6 có thang 10 điểm và máy chấm chạy tsc + Node thật: repo.ts của LabFlow — Result + ok/err/mapResult/unwrapOr, Repo (add/get/remove/all/size trả Result), pluck , groupBy . Bản khởi đầu dùng any khắp nơi: biên.\n- **Code Lab: TypeScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-6-6-lab-repository-generic",
+    "ten": "Lab 6 — Repository generic",
+    "nguon": "TypeScript · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript",
+    "ten": "Code Lab: TypeScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Generics."
+  }
+ },
+ "Generics › Kiểm tra chặng: Generics": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 6 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. Vì sao generic tốt hơn `any` cho hàm `dau`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-6-5-quiz",
+    "ten": "Kiểm tra Chương 6 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Generics › Thực hành chặng: Generics"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Generics, phần nào cần học lại."
+  }
+ },
+ "Utility Types › Thực hành chặng: Utility Types": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 8 — Utility types & tầng DTO của API**: Lab Chương 8 có thang 10 điểm và máy chấm chạy tsc + Node thật: dto.ts của LabFlow. Bạn tự dựng lại MyPartial/MyPick/MyOmit từ số 0, rồi dùng chúng dựng tầng DTO của API — CreateBooking = MyOmit (bỏ id/status/createdAt),.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-8-6-lab-utility-dto",
+    "ten": "Lab 8 — Utility types & tầng DTO của API",
+    "nguon": "TypeScript · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Utility Types."
+  }
+ },
+ "Utility Types › Kiểm tra chặng: Utility Types": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 8 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-8-5-quiz",
+    "ten": "Kiểm tra Chương 8 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Utility Types › Thực hành chặng: Utility Types"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Utility Types, phần nào cần học lại."
+  }
+ },
+ "Kiểu nâng cao › Thực hành chặng: Kiểu nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 7 — Hệ sự kiện có kiểu**: Lab Chương 7 có thang 10 điểm và máy chấm chạy tsc + Node thật: events.ts của LabFlow — một EventBus có kiểu nơi mọi kiểu nâng cao của chương gặp nhau. Tên sự kiện là template literal booking:${Action} (7.4), bản đồ payl.\n- **Lab 8 — Utility types & tầng DTO của API**: Lab Chương 8 có thang 10 điểm và máy chấm chạy tsc + Node thật: dto.ts của LabFlow. Bạn tự dựng lại MyPartial/MyPick/MyOmit từ số 0, rồi dùng chúng dựng tầng DTO của API — CreateBooking = MyOmit (bỏ id/status/createdAt),.\n- **Lab 5 — Máy trạng thái lượt đặt**: Lab Chương 5 có thang 10 điểm và máy chấm chạy tsc + Node thật: state.ts của LabFlow — BookingState là discriminated union trên BookingRecord (draft/invalid/pending/confirmed/cancelled), describe đầy đủ với assertNever,.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-7-6-lab-he-su-kien",
+    "ten": "Lab 7 — Hệ sự kiện có kiểu",
+    "nguon": "TypeScript · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-8-6-lab-utility-dto",
+    "ten": "Lab 8 — Utility types & tầng DTO của API",
+    "nguon": "TypeScript · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-5-6-lab-may-trang-thai",
+    "ten": "Lab 5 — Máy trạng thái lượt đặt",
+    "nguon": "TypeScript · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiểu nâng cao."
+  }
+ },
+ "Kiểu nâng cao › Kiểm tra chặng: Kiểu nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 7 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 8 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. `` `${\"x\" | \"y\"}${1 | 2 | 3}` `` có bao nhiêu giá trị?\n2. `Readonly<{ tags: string[] }>` có cho phép `x.tags.push(\"a\")` không? Vì sao?\n3. Vì sao `let a = \"x\"` và `const a = \"x\"` có kiểu khác nhau?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-7-5-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-8-5-quiz",
+    "ten": "Kiểm tra Chương 8 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiểu nâng cao › Thực hành chặng: Kiểu nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiểu nâng cao, phần nào cần học lại."
+  }
+ },
+ "Modules & Namespaces › Thực hành chặng: Modules & Namespaces": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Viết một .d.ts cho một package JS**: Lab Chương 10 — viết một tệp khai báo cho một module JavaScript không kiểu thật (labflow-slug.js, 4 export). Máy chấm chạy tsc + Node: A đúng dạng · B cách dùng đúng · C không any/@ts- · D .js thật qua test · E 8 lời gọi.\n- **Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-10-6-lab-viet-dts",
+    "ten": "Lab 10 — Viết một .d.ts cho một package JS",
+    "nguon": "TypeScript · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Modules & Namespaces."
+  }
+ },
+ "Modules & Namespaces › Kiểm tra chặng: Modules & Namespaces": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 10 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-10-5-quiz",
+    "ten": "Kiểm tra Chương 10 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Modules & Namespaces › Thực hành chặng: Modules & Namespaces"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Modules & Namespaces, phần nào cần học lại."
+  }
+ },
+ "Hệ sinh thái & Thực chiến › Thực hành chặng: Hệ sinh thái & Thực chiến": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 13 — Schema là nguồn sự thật duy nhất**: Lab Chương 13 — viết createBooking(raw: unknown) cho LabFlow: một schema Zod validate body đến, kiểu suy ra của nó là BookingInput duy nhất, và hàm trả một kết quả có kiểu ({ success: true; data } | { success: false; err.\n- **Lab 12 — Component & hook có kiểu**: Lab Chương 12 — viết một BookingForm có kiểu cho LabFlow: một hook useBookingForm giữ state form (mã lab, số ghế) với handler thay đổi có kiểu và submit() dựng một CreateBooking, cùng một component BookingFormView kiểu F.\n- **Lab 11 — Handler có kiểu với envelope lỗi**: Lab Chương 11 — viết handler POST /bookings cho LabFlow: đọc một body CreateBooking, kiểm seats, trả về một ApiResult (201 ok hoặc 400 error có kiểu). Máy chấm chạy tsc + Node thật (handler chạy với request/response giả).\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: NestJS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-6-lab-schema-nguon-su-that",
+    "ten": "Lab 13 — Schema là nguồn sự thật duy nhất",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-6-lab-form-co-kieu",
+    "ten": "Lab 12 — Component & hook có kiểu",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-11-6-lab-handler-co-kieu",
+    "ten": "Lab 11 — Handler có kiểu với envelope lỗi",
+    "nguon": "TypeScript · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/nestjs",
+    "ten": "Code Lab: NestJS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hệ sinh thái & Thực chiến."
+  }
+ },
+ "Hệ sinh thái & Thực chiến › Kiểm tra chặng: Hệ sinh thái & Thực chiến": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 13 — 10 câu tình huống (TypeScript)\n- Kiểm tra Chương 12 — 10 câu tình huống (TypeScript)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-5-quiz",
+    "ten": "Kiểm tra Chương 13 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-5-quiz",
+    "ten": "Kiểm tra Chương 12 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hệ sinh thái & Thực chiến › Thực hành chặng: Hệ sinh thái & Thực chiến"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hệ sinh thái & Thực chiến, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: chuyển một dự án JavaScript sang TypeScript nghiêm ngặt": {
+  "body": "**Vì sao cần:** Kiểu chỉ có ích khi nó bắt được lỗi thật trong code thật.\n\n### Yêu cầu\n\n- Bật strict, không còn any không giải thích\n- Kiểu ở biên được kiểm lúc chạy\n- Kiểu dùng chung giữa máy chủ và giao diện\n\n### Làm từng bước\n\n1. Bật kiểm từng phần\n2. Đặt kiểu cho dữ liệu biên bằng schema\n3. Dọn any theo thư mục\n4. Ghi lại lỗi thật tìm được\n\n**Đạt khi:** tìm ra ít nhất 2 lỗi thật nhờ kiểu, tsc sạch trong CI.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-2-parse-safeparse",
+    "ten": "13.2 — parse so với safeParse",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-11-3-api-envelope-errors",
+    "ten": "11.3 — Envelope kết quả API",
+    "nguon": "TypeScript · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/typescript-practice",
+    "ten": "Code Lab: TypeScript — Luyện kiểu, chấm bằng tsc thật",
+    "nguon": "201 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 900,
+   "batBuoc": true,
+   "lamDuoc": "Chuyển được dự án sang TypeScript nghiêm ngặt."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Vì sao kiểu không kiểm dữ liệu từ API?\n2. Khi nào dùng unknown?\n3. Generic nào đáng bỏ?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: chuyển một dự án JavaScript sang TypeScript nghiêm ngặt"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

@@ -2774,5 +2774,786 @@
     "kieu": "code-lab"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB**: Phỏng vấn thử 45 phút có kịch bản người hỏi: viết design doc 6 mục và OpenAPI 3.1 cho hệ thống sự kiện CLB (hàng chờ, check-in khi mất mạng), tự chấm bằng lab/grade-lab11.mjs (khởi đầu 0/10, lời giải 10/10) và thang 6 ti.\n- **8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)**: Lab chương: báo cáo 335 ms chặn event loop (người xem phòng chờ 3,1 s); limitInflight không giúp; một lượt quét 516/s giống từng byte, cache 60 s 4.532/s; giới hạn ×2 khi hai bản; OpenAPI + SLO; thang chấm 10 điểm, gói d.\n- **6.5 — Lab 6: soát bảo mật — tìm ra, chứng minh, vá lại (có thang chấm)**: Lab chương: bản dựng có công tắc mở lỗ hổng, tìm bằng bộ kiểm, khai thác bằng curl, vá và viết test bảo mật xanh/đỏ; thang chấm 10 điểm, lời giải và transcript thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-7-lab",
+    "ten": "Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-7-lab",
+    "ten": "8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-6-5-lab",
+    "ten": "6.5 — Lab 6: soát bảo mật — tìm ra, chứng minh, vá lại (có thang chấm)",
+    "nguon": "API & System Design · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 11 (API & System Design)\n- 8.8 — Kiểm tra Chương 8: tư duy hệ thống (API & System Design)\n\n### Tự trả lời\n\n1. Một API mất 2 giây dù chỉ có một người dùng: đây là vấn đề nào, và bạn thử gì trước?\n2. Nếu mỗi request cần 50 ms và bạn có 10 worker chạy song song, throughput tối đa xấp xỉ bao nhiêu?\n3. Hai trung tâm dữ liệu mất liên lạc với nhau. Hệ thống đặt vé xem phim nên chọn C hay A, vì sao?\n4. Kể ba yêu cầu phi chức năng của một ứng dụng đặt xe và cách mỗi yêu cầu ảnh hưởng tới thiết kế.\n5. \"Defense in depth\" khác gì với việc đặt một tường lửa thật mạnh?\n6. Ước lượng RPS đỉnh và dung lượng lưu trữ cho một ứng dụng chat có 10 triệu người dùng hoạt động mỗi ngày, mỗi người gửi 40 tin.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-8-quiz",
+    "ten": "Kiểm tra Chương 11",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-8-quiz",
+    "ten": "8.8 — Kiểm tra Chương 8: tư duy hệ thống",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Consistency & Availability Patterns › Thực hành chặng: Consistency & Availability Patterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Mở rộng Redis cho LabFlow: Nhân bản, Sentinel, Cluster và tính dung lượng**: Tự tay xử lý 6 bài toán mở rộng Redis Chương 11 trên Redis thật và ioredis cho LabFlow: dựng nhân bản + dây chuyền + tránh FULLRESYNC bằng repl-backlog-size và masterauth, tái hiện mất lượt ghi bất đồng bộ + kiểm giá trị.\n- **Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-11",
+    "ten": "🧪 Lab 11 — Mở rộng Redis cho LabFlow: Nhân bản, Sentinel, Cluster và tính dung lượng",
+    "nguon": "Redis · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
+    "ten": "Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Sao lưu và diễn tập khôi phục",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Consistency & Availability Patterns."
+  }
+ },
+ "Consistency & Availability Patterns › Kiểm tra chặng: Consistency & Availability Patterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Trắc nghiệm: nhân bản, Sentinel và Cluster (Redis)\n- 15.5 — Kiểm tra Chương 15 (PostgreSQL)\n\n### Tự trả lời\n\n1. Người dùng đổi ảnh đại diện nhưng tải lại trang vẫn thấy ảnh cũ. Đây là mức nhất quán nào và sửa thế nào?\n2. Vì sao nhân bản bất đồng bộ có thể làm mất dữ liệu khi fail-over?\n3. 99,9% mỗi tháng (30 ngày) tương đương bao nhiêu phút lỗi tối đa?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-6-quiz",
+    "ten": "11.6 — Trắc nghiệm: nhân bản, Sentinel và Cluster",
+    "nguon": "Redis · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-5-quiz",
+    "ten": "15.5 — Kiểm tra Chương 15",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Consistency & Availability Patterns › Thực hành chặng: Consistency & Availability Patterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Consistency & Availability Patterns, phần nào cần học lại."
+  }
+ },
+ "DNS & CDN › Thực hành chặng: DNS & CDN": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố**: Lab chương 3 (phần 3 dự án xuyên khoá): vẽ bản đồ ủy quyền của LabFlow, thêm bản ghi cho đợt ra mắt mà không làm hỏng vùng, chuyển api sang máy chủ mới theo đúng thứ tự TTL và đo lại, chẩn đoán hai sự cố cài sẵn (ủy quyề.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-5-lab-cdn-labflow",
+    "ten": "Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-6-lab-dns-labflow",
+    "ten": "Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng DNS & CDN."
+  }
+ },
+ "DNS & CDN › Kiểm tra chặng: DNS & CDN": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 8: CDN và cache (Networking for Developers)\n- Quiz — Chương 3: DNS tới tận gốc (Networking for Developers)\n\n### Tự trả lời\n\n1. Vì sao nên hạ TTL trước khi di chuyển server sang IP mới?\n2. Vì sao file JavaScript có hash trong tên có thể cache một năm mà vẫn cập nhật được?\n3. Một trang tải ứng dụng chỉ đổi 2 lần mỗi năm với file 500 MB: push hay pull hợp hơn, vì sao?\n4. Vì sao một đợt tăng đột biến truy cập vào file chưa từng được cache vẫn có thể gây tải lên origin?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-6-quiz",
+    "ten": "Quiz — Chương 8: CDN và cache",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-7-quiz",
+    "ten": "Quiz — Chương 3: DNS tới tận gốc",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "DNS & CDN › Thực hành chặng: DNS & CDN"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng DNS & CDN, phần nào cần học lại."
+  }
+ },
+ "Load Balancer › Thực hành chặng: Load Balancer": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Mốc dự án 16 — Đo, tìm nút thắt, sửa một chỗ**: Mốc dự án 16/18 (sau Chương 16 — Hiệu năng): Đo, tìm nút thắt, sửa một chỗ — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance**: Viết migration 004_issues.sql (index duy nhất có điều kiện, cột hạng) và store issues-pg.js (transaction hai bảng, UPDATE có điều kiện); bộ chấm lab/grade-lab12.mjs trên hai instance: khởi đầu 0/10, lời giải 10/10.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
+    "ten": "Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Đo, tìm nút thắt, sửa một chỗ",
+    "nguon": "Node.js · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-9-lab",
+    "ten": "Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Load Balancer."
+  }
+ },
+ "Load Balancer › Kiểm tra chặng: Load Balancer": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 10: Cân bằng tải và proxy (Networking for Developers)\n- 16.7 — Kiểm tra chương 16 (Node.js)\n\n### Tự trả lời\n\n1. Một reverse proxy trước đúng một server có lợi gì?\n2. Bạn cần đưa cùng một người dùng về đúng một server dựa trên cookie phiên: dùng tầng nào?\n3. Vì sao một bộ đếm giới hạn tần suất lưu trong bộ nhớ từng máy cho kết quả sai khi có nhiều instance?\n4. Khi nào nên dùng health check chủ động thay vì chỉ bị động?\n5. Trường hợp nào least connections tốt hơn round robin?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-6-quiz",
+    "ten": "Quiz — Chương 10: Cân bằng tải và proxy",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-16-7-quiz",
+    "ten": "16.7 — Kiểm tra chương 16",
+    "nguon": "Node.js · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Load Balancer › Thực hành chặng: Load Balancer"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Load Balancer, phần nào cần học lại."
+  }
+ },
+ "Kiến trúc ứng dụng › Thực hành chặng: Kiến trúc ứng dụng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 18 — Cấu trúc sạch, quyết định được ghi lại, README cho người lạ**: Mốc dự án 18/18 (sau Chương 18 — Kiến trúc): Cấu trúc sạch, quyết định được ghi lại, README cho người lạ — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **3.3 — Thực hành + Thuật ngữ + Tóm tắt · Kiến trúc một hệ thống từ đầu tới cuối + LabFlow AI**: 8 bài tập kiến trúc trên case \"FU Smart Parking\" (đã mô hình hoá ở bài 2.3) bám Assignment03 Design-Model §III và câu 4 của PE: chọn kiểu kiến trúc theo quality attribute (trả lời đúng khuôn PE: tên, lý do, một ưu, một n.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-18",
+    "ten": "🛠 Mốc dự án 18 — Cấu trúc sạch, quyết định được ghi lại, README cho người lạ",
+    "nguon": "Node.js · Chương 18",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-on-ch3",
+    "ten": "3.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Kiến trúc một hệ thống từ đầu tới cuối + LabFlow AI",
+    "nguon": "Software Architecture and Design · Chương 3",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến trúc ứng dụng."
+  }
+ },
+ "Kiến trúc ứng dụng › Kiểm tra chặng: Kiến trúc ứng dụng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 18.7 — Kiểm tra chương 18 (Node.js)\n- Quiz 3 — Kiến trúc & chất lượng (Software Architecture and Design)\n\n### Tự trả lời\n\n1. Đội 5 người, ứng dụng mới ra mắt: bạn chọn gì và vì sao?\n2. Vì sao tách tầng ứng dụng khỏi tầng web giúp scale tốt hơn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-7-quiz",
+    "ten": "18.7 — Kiểm tra chương 18",
+    "nguon": "Node.js · Chương 18",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-3",
+    "ten": "Quiz 3 — Kiến trúc & chất lượng",
+    "nguon": "Software Architecture and Design · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến trúc ứng dụng › Thực hành chặng: Kiến trúc ứng dụng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến trúc ứng dụng, phần nào cần học lại."
+  }
+ },
+ "Database › Thực hành chặng: Database": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn**: Mốc dự án 9/17 (sau Chương 9 — Chỉ mục): Kế hoạch chỉ mục xuất phát từ truy vấn của bạn — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **9.6 — Lab 9: luồng ghi chú cache được, nhất quán và sẵn sàng phân mảnh (có thang chấm)**: Lab chương: id công khai UUIDv7, phân trang cursor, ETag rẻ cho 304 không chạm CSDL, Vary cho token nhất quán, hợp đồng OpenAPI + SLO; thang chấm 10 điểm, lời giải đo thật, gói dự án.\n- **Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này**: Mốc dự án 17/17 (sau Chương 17 — SQL Server · MySQL · PostgreSQL · MongoDB): Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: PostgreSQL — Luyện tập SQL chấm thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-6-lab",
+    "ten": "9.6 — Lab 9: luồng ghi chú cache được, nhất quán và sẵn sàng phân mảnh (có thang chấm)",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "Code Lab: PostgreSQL — Luyện tập SQL chấm thật",
+    "nguon": "292 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Database."
+  }
+ },
+ "Database › Kiểm tra chặng: Database": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.5 — Kiểm tra Chương 9 (PostgreSQL)\n- 9.7 — Kiểm tra Chương 9: dữ liệu khi lớn lên (API & System Design)\n\n### Tự trả lời\n\n1. Một ứng dụng ngân hàng và một hệ thống lưu log sự kiện: mỗi bên chọn gì và vì sao?\n2. Một hệ có 95% đọc và dữ liệu vừa đủ một máy: ưu tiên replication hay sharding?\n3. Khi nào phi chuẩn hóa đáng giá, và rủi ro lớn nhất của nó là gì?\n4. Plan hiện Seq Scan trên bảng 10 triệu dòng dù có index trên cột lọc. Vài nguyên nhân có thể là gì?\n5. Vì sao Redis dùng một luồng vẫn nhanh?\n6. Khi nào bạn nhúng, khi nào bạn tham chiếu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-5-quiz",
+    "ten": "9.5 — Kiểm tra Chương 9",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-7-quiz",
+    "ten": "9.7 — Kiểm tra Chương 9: dữ liệu khi lớn lên",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Database › Thực hành chặng: Database"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Database, phần nào cần học lại."
+  }
+ },
+ "Caching › Thực hành chặng: Caching": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả**: Tự tay xử lý 6 bài toán bộ đệm thực chiến chương 6 trên Redis thật và ioredis cho LabFlow: nâng cấp cache-aside năm dòng (try/catch suy giảm an toàn, đệm dấu hiệu rỗng, rắc nhiễu TTL, chọn đúng tầng DTO và chọn khuôn), l.\n- **Mốc dự án 12 — Cache một lượt đọc nóng và giữ một luật bằng Redis**: Mốc dự án 12/18 (sau Chương 12 — Redis): Cache một lượt đọc nóng và giữ một luật bằng Redis — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **3.6 — Lab 3: Kiểm toán 5 Khối Xây dựng (ParcelBay) & Mốc dự án 3**: Tổng hợp toàn bộ Chương 3 qua bài lab thực chiến kiểm toán 5 khối xây dựng của ParcelBay (chọn CSDL theo mẫu truy cập & Postgres-first, mẫu Cache/Coalescing/L1+L2/Hot-Big Key, Hàng đợi vs Nhật ký vs Pub/Sub & Backpressur.\n- **Code Lab: Redis**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-6",
+    "ten": "🧪 Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả",
+    "nguon": "Redis · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Cache một lượt đọc nóng và giữ một luật bằng Redis",
+    "nguon": "Node.js · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-3-6-lab",
+    "ten": "3.6 — 🧪 Lab 3: Kiểm toán 5 Khối Xây dựng (ParcelBay) & 🛠 Mốc dự án 3",
+    "nguon": "System Design in Practice · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/redis",
+    "ten": "Code Lab: Redis",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Caching."
+  }
+ },
+ "Caching › Kiểm tra chặng: Caching": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Trắc nghiệm: làm bộ đệm (Redis)\n- 12.7 — Kiểm tra: Redis (Node.js)\n\n### Tự trả lời\n\n1. Vì sao cache-aside chịu được việc Redis sập tốt hơn write-through?\n2. Refresh-ahead giúp tránh stampede như thế nào?\n3. Với 10 instance, vì sao cache in-process có thể trả hai giá trị khác nhau cho cùng một khóa?\n4. Thứ tự \"ghi database rồi xóa cache\" hay \"xóa cache rồi ghi database\" an toàn hơn, vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-6-6-quiz",
+    "ten": "6.6 — Trắc nghiệm: làm bộ đệm",
+    "nguon": "Redis · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-7-quiz",
+    "ten": "12.7 — Kiểm tra: Redis",
+    "nguon": "Node.js · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Caching › Thực hành chặng: Caching"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Caching, phần nào cần học lại."
+  }
+ },
+ "Asynchronism › Thực hành chặng: Asynchronism": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Dời việc chậm sang hàng đợi chịu được lỗi**: Mốc dự án 13/18 (sau Chương 13 — Tác vụ nền và hàng đợi): Dời việc chậm sang hàng đợi chịu được lỗi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 10 — Báo cáo dùng phòng thành việc nền có webhook**: Báo cáo dùng phòng cả trường 92 ngày (23,3 s đồng bộ) thành việc nền: 202 + Location, Idempotency-Key, phân quyền, tiến độ theo ngày, huỷ, kết quả có hạn, webhook report.ready có chữ ký chỉ tới người tạo; thang chấm 10 đ.\n- **Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết**: Tự tay xử lý 6 bài toán nhắn tin và hàng đợi Chương 8 trên Redis thật và ioredis cho LabFlow: chứng minh 3 giới hạn của Pub/Sub và dùng đúng với duplicate() cùng SPUBLISH, chặn rò RAM Stream bằng MAXLEN ~/MINID thay cho.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Dời việc chậm sang hàng đợi chịu được lỗi",
+    "nguon": "Node.js · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-7-lab",
+    "ten": "Lab 10 — Báo cáo dùng phòng thành việc nền có webhook",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-8",
+    "ten": "🧪 Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết",
+    "nguon": "Redis · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Asynchronism."
+  }
+ },
+ "Asynchronism › Kiểm tra chặng: Asynchronism": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.6 — Kiểm tra: tác vụ nền (Node.js)\n- Kiểm tra Chương 10 (API & System Design)\n\n### Tự trả lời\n\n1. Vì sao \"giao ít nhất một lần\" bắt buộc consumer phải idempotent?\n2. Job \"trừ tiền\" bị chạy hai lần. Làm sao thiết kế để chỉ trừ một lần?\n3. Vì sao từ chối bớt request đôi khi lại làm tổng số request thành công tăng lên?\n4. Tăng số worker từ 1 lên 3 thì điều gì thay đổi, và có rủi ro gì với thứ tự job?\n5. Đỉnh 10.000 việc/phút kéo dài 5 phút, consumer xử lý 2.000 việc/phút: hàng đợi lớn nhất khoảng bao nhiêu và mất bao lâu để tiêu hết sau đỉnh nếu tải bình thường là 1.000 việc/phút?\n6. Vì sao cần ACK và hạn khóa khi có nhiều consumer?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-6-quiz",
+    "ten": "13.6 — Kiểm tra: tác vụ nền",
+    "nguon": "Node.js · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-8-quiz",
+    "ten": "Kiểm tra Chương 10",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Asynchronism › Thực hành chặng: Asynchronism"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Asynchronism, phần nào cần học lại."
+  }
+ },
+ "Communication › Thực hành chặng: Communication": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 6 — Một hợp đồng REST thật: CRUD, mã trạng thái, kiểm dữ liệu, phân trang**: Mốc dự án 6/18 (sau Chương 6 — Thiết kế REST API): Một hợp đồng REST thật: CRUD, mã trạng thái, kiểm dữ liệu, phân trang — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)**: Lab chương: thiết kế tài nguyên báo hỏng thiết bị trên giấy, dựng bằng Express 5, chứng minh 8 bước bằng curl; thang chấm 10 điểm, lời giải mẫu và transcript chạy thật.\n- **5.5 — Lab 5: báo hỏng sống sót dưới tầng hầm (idempotency, giới hạn, ETag — có thang chấm)**: Lab chương: báo hỏng đúng một lần qua mất response, 3 báo hỏng/phút/người với header, xử lý đồng thời bằng If-Match/412, 304; thang chấm 10 điểm, lời giải và transcript thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Một hợp đồng REST thật: CRUD, mã trạng thái, kiểm dữ liệu, phân trang",
+    "nguon": "Node.js · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-5-lab",
+    "ten": "1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-5-lab",
+    "ten": "5.5 — Lab 5: báo hỏng sống sót dưới tầng hầm (idempotency, giới hạn, ETag — có thang chấm)",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Communication."
+  }
+ },
+ "Communication › Kiểm tra chặng: Communication": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Kiểm tra chương 6 (Node.js)\n- 1.6 — Kiểm tra Chương 1: tài nguyên, phương thức, mã trạng thái, đặt tên (API & System Design)\n\n### Tự trả lời\n\n1. Vì sao cuộc gọi video thường dùng UDP?\n2. Vì sao `DELETE` được coi là idempotent dù lần hai trả 404?\n3. `PUT` và `PATCH` khác nhau thế nào?\n4. Khi nào một API chung vẫn đủ và không cần BFF?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-6-quiz",
+    "ten": "6.6 — Kiểm tra chương 6",
+    "nguon": "Node.js · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1: tài nguyên, phương thức, mã trạng thái, đặt tên",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Communication › Thực hành chặng: Communication"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Communication, phần nào cần học lại."
+  }
+ },
+ "Performance Antipatterns › Thực hành chặng: Performance Antipatterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Cơ sở dữ liệu thật: schema, migration, một transaction**: Mốc dự án 7/18 (sau Chương 7 — PostgreSQL và Prisma): Cơ sở dữ liệu thật: schema, migration, một transaction — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 2 — Tìm thứ sẽ chặn event loop của bạn — và dời nó đi**: Mốc dự án 2/18 (sau Chương 2 — Bên trong runtime): Tìm thứ sẽ chặn event loop của bạn — và dời nó đi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 1 — Miền nghiệp vụ của bạn bằng JavaScript thuần**: Mốc dự án 1/18 (sau Chương 1 — JavaScript cho backend): Miền nghiệp vụ của bạn bằng JavaScript thuần — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Cơ sở dữ liệu thật: schema, migration, một transaction",
+    "nguon": "Node.js · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Tìm thứ sẽ chặn event loop của bạn — và dời nó đi",
+    "nguon": "Node.js · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Miền nghiệp vụ của bạn bằng JavaScript thuần",
+    "nguon": "Node.js · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Performance Antipatterns."
+  }
+ },
+ "Performance Antipatterns › Kiểm tra chặng: Performance Antipatterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5: độ tin cậy (API & System Design)\n- 7.7 — Kiểm tra chương 7 (Node.js)\n\n### Tự trả lời\n\n1. Một trang hiển thị 50 đơn hàng và tên khách, hiện chạy 51 truy vấn. Bạn sửa thế nào?\n2. Vì sao backoff không jitter vẫn gây \"bầy đàn\"?\n3. Nếu 10 instance, mỗi instance pool 20, thì database cần chịu tối đa bao nhiêu kết nối?\n4. Với từng loại dữ liệu trong ứng dụng đặt phòng (đơn đặt, ảnh phòng, session, log truy cập), bạn chọn kho nào và vì sao?\n5. Khi nào cache làm hệ thống chậm hơn?\n6. Một trần rate limit toàn cục 1.000 req/s bảo vệ được tenant nhỏ khỏi tenant lớn không? Vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5: độ tin cậy",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-7-quiz",
+    "ten": "7.7 — Kiểm tra chương 7",
+    "nguon": "Node.js · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Performance Antipatterns › Thực hành chặng: Performance Antipatterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Performance Antipatterns, phần nào cần học lại."
+  }
+ },
+ "Monitoring & Observability › Thực hành chặng: Monitoring & Observability": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 15 — Nhìn được bên trong app đang chạy**: Mốc dự án 15/18 (sau Chương 15 — Log và quan sát hệ thống): Nhìn được bên trong app đang chạy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng**: Thực hành tổng hợp Chương 4 trên LabFlow: tự dựng bốn loại chỉ số và định dạng văn bản Prometheus bằng thuần Node.js, chứng minh trung bình che đuôi cùng bẫy lỗi nhanh 503, tự cài histogram_quantile và chỉnh 16 ô kéo sai.\n- **Lab 8 — Kiểm sức khoẻ LabFlow: 4 probe, cửa sổ deploy, smoke test & kiểm ngoài**: Thực hành tổng hợp Chương 8 trên LabFlow bằng thuần Node.js: tách 4 lượt thăm dò và vá bẫy HTTP 200 nói dối, sửa healthcheck Docker tránh cơn bão 27 kết nối khi Postgres nấc, bịt hai cửa sổ chết request khi deploy (bind.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Nhìn được bên trong app đang chạy",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-4",
+    "ten": "🧪 Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-8",
+    "ten": "🧪 Lab 8 — Kiểm sức khoẻ LabFlow: 4 probe, cửa sổ deploy, smoke test & kiểm ngoài",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Monitoring & Observability."
+  }
+ },
+ "Monitoring & Observability › Kiểm tra chặng: Monitoring & Observability": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.7 — Kiểm tra chương 15 (Node.js)\n- 4.6 — Kiểm tra chương 4 (Observability & Monitoring (Node.js trên VPS))\n\n### Tự trả lời\n\n1. Vì sao p99 quan trọng hơn trung bình khi một request của người dùng gọi nhiều dịch vụ?\n2. Khác nhau giữa liveness và readiness; mỗi loại thất bại thì hệ thống làm gì?\n3. SLO 99,95% trong 30 ngày cho bao nhiêu phút lỗi?\n4. Vì sao p99 của từng dịch vụ lại ảnh hưởng nhiều tới người dùng hơn cảm giác ban đầu khi một trang gọi 10 dịch vụ?\n5. Ba trụ cột trả lời ba loại câu hỏi nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-7-quiz",
+    "ten": "15.7 — Kiểm tra chương 15",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Monitoring & Observability › Thực hành chặng: Monitoring & Observability"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Monitoring & Observability, phần nào cần học lại."
+  }
+ },
+ "Cloud Design Patterns › Thực hành chặng: Cloud Design Patterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Circuit Breaker & Retry**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Sidecar & Strangler Fig**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Queue-Based Load Leveling & Competing Consumers**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cloud Design Patterns."
+  }
+ },
+ "Cloud Design Patterns › Kiểm tra chặng: Cloud Design Patterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao cầu dao cần trạng thái half-open?\n2. Vì sao worker phải idempotent trong mô hình at-least-once?\n3. Vì sao \"build một lần, chạy nhiều môi trường\" cần cấu hình nằm ngoài ảnh?\n4. Vì sao 404 không nên được thử lại, còn 503 thì có?\n5. Khác nhau giữa access token và ID token là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cloud Design Patterns › Thực hành chặng: Cloud Design Patterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cloud Design Patterns, phần nào cần học lại."
+  }
+ },
+ "Reliability & Security Patterns › Thực hành chặng: Reliability & Security Patterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 17 — Đưa lên mạng: một lệnh ở máy, HTTPS ở production**: Mốc dự án 17/18 (sau Chương 17 — Docker và triển khai): Đưa lên mạng: một lệnh ở máy, HTTPS ở production — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 3 — Chuỗi, bộ đếm, bitmap, HyperLogLog và giới hạn tần suất cho LabFlow**: Tự tay xử lý 5 bài toán thực chiến chương 3 trên Redis thật và ioredis: soi 3 kiểu mã hoá chuỗi và vá lỗi phình APPEND/4 MB blob, sửa race bộ đếm và lỗi số thực INCRBYFLOAT, chặn bom RAM bitmap ID thưa và đo 200k sinh vi.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Đưa lên mạng: một lệnh ở máy, HTTPS ở production",
+    "nguon": "Node.js · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-3",
+    "ten": "🧪 Lab 3 — Chuỗi, bộ đếm, bitmap, HyperLogLog và giới hạn tần suất cho LabFlow",
+    "nguon": "Redis · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Reliability & Security Patterns."
+  }
+ },
+ "Reliability & Security Patterns › Kiểm tra chặng: Reliability & Security Patterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 17.7 — Kiểm tra chương 17 (Node.js)\n- 3.6 — Trắc nghiệm: chuỗi, bộ đếm và kiểu xác suất (Redis)\n\n### Tự trả lời\n\n1. Vì sao cửa sổ cố định có thể cho lọt gấp đôi giới hạn?\n2. Ba dịch vụ nối tiếp, mỗi cái 99,9%: tổng thể xấp xỉ bao nhiêu?\n3. Nêu thứ tự hợp lý của timeout, retry và circuit breaker khi gọi một dịch vụ ngoài.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-7-quiz",
+    "ten": "17.7 — Kiểm tra chương 17",
+    "nguon": "Node.js · Chương 17",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-3-6-quiz",
+    "ten": "3.6 — Trắc nghiệm: chuỗi, bộ đếm và kiểu xác suất",
+    "nguon": "Redis · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Reliability & Security Patterns › Thực hành chặng: Reliability & Security Patterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Reliability & Security Patterns, phần nào cần học lại."
+  }
+ },
+ "Thực hành › Thực hành chặng: Thực hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB**: Phỏng vấn thử 45 phút có kịch bản người hỏi: viết design doc 6 mục và OpenAPI 3.1 cho hệ thống sự kiện CLB (hàng chờ, check-in khi mất mạng), tự chấm bằng lab/grade-lab11.mjs (khởi đầu 0/10, lời giải 10/10) và thang 6 ti.\n- **Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance**: Viết migration 004_issues.sql (index duy nhất có điều kiện, cột hạng) và store issues-pg.js (transaction hai bảng, UPDATE có điều kiện); bộ chấm lab/grade-lab12.mjs trên hai instance: khởi đầu 0/10, lời giải 10/10.\n- **Code Lab: API & System Design — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-7-lab",
+    "ten": "Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-9-lab",
+    "ten": "Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/api-design-practice",
+    "ten": "Code Lab: API & System Design — Luyện tập",
+    "nguon": "243 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Thực hành."
+  }
+ },
+ "Thực hành › Kiểm tra chặng: Thực hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 11 (API & System Design)\n- Bài thi cuối khoá — cả khoá trong 20 tình huống (API & System Design)\n\n### Tự trả lời\n\n1. Với rút gọn link 100 triệu lượt đọc/ngày, QPS đọc trung bình và đỉnh ước lượng bao nhiêu?\n2. Liệt kê ba loại trạng thái đang nằm trong RAM của một API và cách đưa mỗi loại ra ngoài.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-8-quiz",
+    "ten": "Kiểm tra Chương 11",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-10-thi-cuoi-khoa",
+    "ten": "Bài thi cuối khoá — cả khoá trong 20 tình huống",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Thực hành › Thực hành chặng: Thực hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Thực hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: bản thiết kế có số liệu cho hệ thống bán vé": {
+  "body": "**Vì sao cần:** Thiết kế tốt trả lời bằng con số và đánh đổi, không bằng tên công nghệ.\n\n### Yêu cầu\n\n- Yêu cầu và ước lượng tải\n- Sơ đồ tổng thể và luồng dữ liệu\n- Hai điểm nghẽn và cách xử lý\n- Phương án đã loại\n- Cách theo dõi\n\n### Làm từng bước\n\n1. Đặt câu hỏi, chốt phạm vi\n2. Ước lượng\n3. Vẽ bản đơn giản nhất chạy được\n4. Tìm nút thắt, nâng từng bước\n5. Trình bày 30 phút\n\n**Đạt khi:** người nghe hỏi \"nếu tải gấp 10 thì sao\" và bạn trả lời bằng con số.",
+  "lessons": [
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Kiểm toán Đặt vé Chống Double-Booking (StagePass) & 🛠 Mốc dự án 9",
+    "nguon": "System Design in Practice · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-9-2-chong-trung",
+    "ten": "9.2 — Chống bán trùng: ràng buộc, khoá, cập nhật có điều kiện",
+    "nguon": "System Design in Practice · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-4-dat-lich",
+    "ten": "11.6 — Phỏng vấn: thiết kế API cho hệ thống đặt lịch",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Có một bản thiết kế hệ thống trình bày được khi phỏng vấn."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Chỗ nào chấp nhận dữ liệu trễ?\n2. Vì sao chưa cần microservice?\n3. Một thành phần chết thì người dùng thấy gì?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: bản thiết kế có số liệu cho hệ thống bán vé"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

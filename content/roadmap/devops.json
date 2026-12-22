@@ -1239,7 +1239,10 @@
     "academy": true,
     "ma": "SWP391"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Mạng & Giao thức › Bitbucket": {
   "body": "Bitbucket là dịch vụ lưu trữ kho Git của Atlassian, tích hợp chặt với **Jira** (liên kết commit/PR với ticket qua mã như `PROJ-123`) và **Confluence**. Hợp với tổ chức đã dùng hệ sinh thái Atlassian.\n\n### Ý chính\n- **Pull request** có review, phê duyệt theo số người, và kiểm tra bắt buộc trước khi merge.\n- **Bitbucket Pipelines**: CI/CD khai báo trong `bitbucket-pipelines.yml`, mỗi bước chạy trong một container.\n- Có thể dùng Bamboo (CI cũ của Atlassian) hoặc bản tự host (Data Center) ở môi trường doanh nghiệp.\n- Có nhánh được bảo vệ, quyền theo nhóm.\n\n```yaml\nimage: node:22\npipelines:\n  default:\n    - step:\n        name: Kiểm thử\n        script:\n          - npm ci\n          - npm test\n```\n\n### Lỗi hay gặp\n- Quên liên kết ticket Jira trong tên nhánh/commit nên mất truy vết giữa mã và yêu cầu công việc.\n- Đặt biến bí mật thành biến thường (không \"secured\") nên hiện trong log."
@@ -3238,5 +3241,947 @@
  },
  "Tiếp tục học › Phương pháp tiếp cận công cụ mới": {
   "body": "Mỗi khi gặp một công cụ mới, đừng bắt đầu bằng việc đọc hết tài liệu. Hãy xác định **mục tiêu học** trước, vì nó quyết định mức độ cần đầu tư.\n\n### Ba mức mục tiêu\n1. **Biết nó là gì**: đọc trang giới thiệu, hiểu nó giải bài toán nào, so với lựa chọn thay thế ra sao. Đủ để tham gia cuộc trò chuyện và đưa ra lựa chọn sơ bộ.\n2. **Dùng được**: làm theo hướng dẫn \"getting started\", dựng thử trên máy (Docker, kind, tài khoản dùng thử), chạy được một tình huống thật nhỏ.\n3. **Vận hành được**: đọc tài liệu chính thức sâu, hiểu kiến trúc, cấu hình bảo mật, cách nâng cấp, sao lưu, theo dõi và xử lý sự cố.\n\n### Quy trình gợi ý\n- Hỏi: nó giải quyết vấn đề gì mà công cụ tôi đang dùng chưa giải quyết?\n- Tìm tài liệu chính thức và ví dụ \"hello world\" chạy được.\n- Làm một dự án nhỏ có đầu ra rõ ràng, rồi cố làm nó hỏng để xem cách gỡ lỗi.\n- Ghi chú lại các đánh đổi, không chỉ lệnh.\nChỉ đào sâu tới mức vận hành khi công việc thực sự cần; ngược lại mức 1–2 là đủ."
+ },
+ "Ngôn ngữ Script › Thực hành chặng: Ngôn ngữ Script": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ngôn ngữ Script."
+  }
+ },
+ "Ngôn ngữ Script › Kiểm tra chặng: Ngôn ngữ Script": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (Linux & Bash)\n- 6.6 — Kiểm tra Chương 6 (Linux & Bash)\n\n### Tự trả lời\n\n1. Khi nào bạn chọn Python thay cho Bash?\n2. `npm ci` khác `npm install` ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ngôn ngữ Script › Thực hành chặng: Ngôn ngữ Script"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ngôn ngữ Script, phần nào cần học lại."
+  }
+ },
+ "Hệ điều hành › Thực hành chặng: Hệ điều hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 1 — Kiểm toán và sửa gói bàn giao dự án LabFlow**: Thực hành tổng hợp Chương 1 trong tình huống bàn giao dự án LabFlow: điều hướng terminal, tự tra cứu, sửa script hỏng vì đường dẫn tương đối và dấu cách, xếp file theo cây FHS, pháp y file giả mạo và giải mã inode.\n- **6.5 — Lab: Dựng lại máy dev từ repo dotfiles của bạn**: Ticket IT-0412: từ người dùng trống tới hai dự án (Spring Boot, Express) test xanh chỉ bằng repo dotfiles; script chấm 10 mục bắt cả lối tắt, gợi ý hai bậc, lời giải chạy thật 54 giây, checklist ngày đầu OJT, rubric, 5 c.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-lab-1",
+    "ten": "🧪 Lab 1 — Kiểm toán và sửa gói bàn giao dự án LabFlow",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-6-5-lab",
+    "ten": "6.5 — Lab: Dựng lại máy dev từ repo dotfiles của bạn",
+    "nguon": "IDE & Developer Toolbox · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hệ điều hành."
+  }
+ },
+ "Hệ điều hành › Kiểm tra chặng: Hệ điều hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 14.9 — Kiểm tra Chương 14: Windows và macOS cho lập trình viên (Operating Systems for Developers)\n- 0.7 — Kiểm tra Mục 0 (Linux & Bash)\n\n### Tự trả lời\n\n1. Dịch vụ không khởi động được: bạn xem `systemctl status` và `journalctl` theo thứ tự nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-14-9-quiz",
+    "ten": "14.9 — Kiểm tra Chương 14: Windows và macOS cho lập trình viên",
+    "nguon": "Operating Systems for Developers · Chương 14",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-0-7-quiz",
+    "ten": "0.7 — Kiểm tra Mục 0",
+    "nguon": "Linux & Bash · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hệ điều hành › Thực hành chặng: Hệ điều hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hệ điều hành, phần nào cần học lại."
+  }
+ },
+ "Terminal & Vận hành › Thực hành chặng: Terminal & Vận hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — Điều tra sự cố, ống dẫn log và xử lý văn bản cho LabFlow**: Thực hành tổng hợp Chương 3 trong ca điều tra bão lỗi 500/502 của LabFlow v2.1: làm chủ dòng chuẩn và chuyển hướng (2>&1, tee, noclobber, heredoc, fd 3), ống dẫn/PIPESTATUS/pipefail/xargs -0, lọc sự cố bằng grep -E/-F/-F.\n- **Lab 11 — Chẩn đoán một sự cố của LabFlow theo tầng: bắt, theo, đo, đi bảng kiểm**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố**: Lab chương 3 (phần 3 dự án xuyên khoá): vẽ bản đồ ủy quyền của LabFlow, thêm bản ghi cho đợt ra mắt mà không làm hỏng vùng, chuyển api sang máy chủ mới theo đúng thứ tự TTL và đo lại, chẩn đoán hai sự cố cài sẵn (ủy quyề.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-lab-3",
+    "ten": "🧪 Lab 3 — Điều tra sự cố, ống dẫn log và xử lý văn bản cho LabFlow",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-5-lab-chan-doan",
+    "ten": "Lab 11 — Chẩn đoán một sự cố của LabFlow theo tầng: bắt, theo, đo, đi bảng kiểm",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-6-lab-dns-labflow",
+    "ten": "Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab: Linux & Bash",
+    "nguon": "175 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Terminal & Vận hành."
+  }
+ },
+ "Terminal & Vận hành › Kiểm tra chặng: Terminal & Vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.6 — Kiểm tra Chương 9 (Linux & Bash)\n- 3.7 — Kiểm tra Chương 3 (Linux & Bash)\n\n### Tự trả lời\n\n1. Thoát vim và bỏ qua thay đổi bằng lệnh nào?\n2. Load average 8 trên máy 4 lõi cho biết điều gì?\n3. Làm sao đếm số lần mỗi mã trạng thái HTTP xuất hiện trong access log?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-6-quiz",
+    "ten": "9.6 — Kiểm tra Chương 9",
+    "nguon": "Linux & Bash · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-7-quiz",
+    "ten": "3.7 — Kiểm tra Chương 3",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Terminal & Vận hành › Thực hành chặng: Terminal & Vận hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Terminal & Vận hành, phần nào cần học lại."
+  }
+ },
+ "Version Control & Hosting › Thực hành chặng: Version Control & Hosting": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật**: Mốc dự án 12 (sau Chương 11): Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Version Control & Hosting."
+  }
+ },
+ "Version Control & Hosting › Kiểm tra chặng: Version Control & Hosting": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.5 — Kiểm tra Chương 6 (Git & GitHub)\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n\n### Tự trả lời\n\n1. `fetch` khác `pull` ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Version Control & Hosting › Thực hành chặng: Version Control & Hosting"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Version Control & Hosting, phần nào cần học lại."
+  }
+ },
+ "Container › Thực hành chặng: Container": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Container."
+  }
+ },
+ "Container › Kiểm tra chặng: Container": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra: định vị lại (Docker)\n- 1.6 — Kiểm tra: mô hình tư duy (Docker)\n\n### Tự trả lời\n\n1. Vì sao `COPY package*.json` nên đứng trước `COPY . .`?\n2. Điểm khác chính giữa container và máy ảo là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-1-6-quiz",
+    "ten": "1.6 — Kiểm tra: mô hình tư duy",
+    "nguon": "Docker · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Container › Thực hành chặng: Container"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Container, phần nào cần học lại."
+  }
+ },
+ "Mạng & Giao thức › Thực hành chặng: Mạng & Giao thức": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 6 — Siết HTTPS của LabFlow: chứng minh, đọc chuỗi, giải mã, chẩn đoán**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa**: Lab chương 1 (phần 1 dự án xuyên khoá): chứng minh hay bác bỏ hai khẳng định của đồng đội bằng bản bắt gói — bản đồ 5 máy, 4 tầng của request, MAC/TTL đổi qua router, ARP, kết nối nginx → API, và sửa lỗi 502 do gắn 127.0.\n- **Code Lab: Nginx**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
+    "ten": "Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-5-lab-tls-labflow",
+    "ten": "Lab 6 — Siết HTTPS của LabFlow: chứng minh, đọc chuỗi, giải mã, chẩn đoán",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-6-lab-giai-phau-request",
+    "ten": "Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/nginx",
+    "ten": "Code Lab: Nginx",
+    "nguon": "140 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mạng & Giao thức."
+  }
+ },
+ "Mạng & Giao thức › Kiểm tra chặng: Mạng & Giao thức": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 10: Cân bằng tải và proxy (Networking for Developers)\n- 12.5 — Quiz: từ tên miền tới HTTPS (Deploy lên VPS)\n\n### Tự trả lời\n\n1. Một request `https://example.com` đi qua những tầng và giao thức nào?\n2. Khi gõ một URL, bước nào dùng DNS, bước nào dùng TLS?\n3. Chứng chỉ chứng minh điều gì và ai bảo chứng cho điều đó?\n4. Forward proxy và reverse proxy khác nhau ở phía nào?\n5. Vì sao \"chặn mặc định\" an toàn hơn \"mở mặc định rồi chặn dần\"?\n6. `reload` khác `restart` ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-6-quiz",
+    "ten": "Quiz — Chương 10: Cân bằng tải và proxy",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-5-quiz",
+    "ten": "12.5 — Quiz: từ tên miền tới HTTPS",
+    "nguon": "Deploy lên VPS · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mạng & Giao thức › Thực hành chặng: Mạng & Giao thức"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mạng & Giao thức, phần nào cần học lại."
+  }
+ },
+ "Cloud Providers › Thực hành chặng: Cloud Providers": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **12.5 — Lab 12: Bài thi dựng lại từ số 0 có máy chấm**: Ghép bốn bài chương 12 thành một repo hạ tầng nhỏ cùng máy chấm mười cửa chạy Terraform thật, bắt bảy lỗi cài sẵn và lộ cả hai lần chính máy chấm hụt, rồi áp vào Mốc dự án 12: dựng lại toàn bộ từ số 0 có bấm giờ.\n- **Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **0.2 — Lab 0: nhận bàn giao subscription lab + Mốc dự án 0**: Lab chương 0: tính quyền hiệu lực, tìm tài nguyên còn tốn tiền, quyết định xoá hay hỏi, che bằng chứng, nộp Mốc dự án 0 qua Azure DevOps.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-12-5-lab",
+    "ten": "12.5 — 🧪 Lab 12: Bài thi dựng lại từ số 0 có máy chấm",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-5-lab-cdn-labflow",
+    "ten": "Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/azure-devops/learn?lessonSlug=azd-0-2-lab",
+    "ten": "0.2 — 🧪 Lab 0: nhận bàn giao subscription lab + 🛠 Mốc dự án 0",
+    "nguon": "Azure & Azure DevOps for AWS learners · Mục 0",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cloud Providers."
+  }
+ },
+ "Cloud Providers › Kiểm tra chặng: Cloud Providers": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.5 — Kiểm tra Mục 0 (Cloud Fundamentals (AWS))\n- 14.5 — Quiz: nhiều môi trường và nhiều máy (Deploy lên VPS)\n\n### Tự trả lời\n\n1. Security group khác NACL ở điểm nào?\n2. Khác biệt giữa DNS only và Proxied là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-5-quiz",
+    "ten": "0.5 — Kiểm tra Mục 0",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-5-quiz",
+    "ten": "14.5 — Quiz: nhiều môi trường và nhiều máy",
+    "nguon": "Deploy lên VPS · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cloud Providers › Thực hành chặng: Cloud Providers"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cloud Providers, phần nào cần học lại."
+  }
+ },
+ "Serverless › Thực hành chặng: Serverless": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **AWS Lambda / Azure Functions / GCP Functions**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Serverless Architecture — Tổng quan kiến trúc**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **GCP Functions**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Serverless."
+  }
+ },
+ "Serverless › Kiểm tra chặng: Serverless": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao hàm xử lý sự kiện nên idempotent?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Serverless › Thực hành chặng: Serverless"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Serverless, phần nào cần học lại."
+  }
+ },
+ "Provisioning (IaC) › Thực hành chặng: Provisioning": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.6 — Lab 1: mỗi thứ một chủ + Mốc dự án 1**: Viết script hội tụ, vẽ bản đồ cấp phát/cấu hình cho máy soát, đưa bốn thay đổi qua cổng kiểm plan Terraform, rồi làm Mốc 1 cho đề tài của bạn.\n- **2.6 — Lab 2: cấu hình Terraform đầu tiên qua bốn pull request + Mốc dự án 2**: Sửa một cấu hình apply xanh mà sai: gộp bằng for_each không xoá gì, dựng chốt chặn có kiểm ngược, đọc plan đã lưu, rồi viết cấu hình đầu tiên cho đề tài của bạn.\n- **4.5 — Lab 4: đưa state rời laptop, phẫu thuật và cứu lại + Mốc dự án 4**: Gộp cả chương 4 vào một cấu hình đã apply: state từ xa có khoá, rút mật khẩu khỏi state, moved và state rm không tạo lại gì, khôi phục đúng phiên bản, rồi diễn tập trên đề tài của bạn.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-5-lab",
+    "ten": "1.6 — 🧪 Lab 1: mỗi thứ một chủ + 🛠 Mốc dự án 1",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-6-lab",
+    "ten": "2.6 — 🧪 Lab 2: cấu hình Terraform đầu tiên qua bốn pull request + 🛠 Mốc dự án 2",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-4-5-lab",
+    "ten": "4.5 — 🧪 Lab 4: đưa state rời laptop, phẫu thuật và cứu lại + 🛠 Mốc dự án 4",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Provisioning."
+  }
+ },
+ "Provisioning (IaC) › Kiểm tra chặng: Provisioning": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.7 — Kiểm tra chương 1 (8 câu) (Infrastructure as Code: Terraform & Ansible)\n- 2.7 — Kiểm tra chương 2 (8 câu) (Infrastructure as Code: Terraform & Ansible)\n\n### Tự trả lời\n\n1. State dùng để làm gì và vì sao không nên sửa tay?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-6-quiz",
+    "ten": "1.7 — Kiểm tra chương 1 (8 câu)",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-7-quiz",
+    "ten": "2.7 — Kiểm tra chương 2 (8 câu)",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Provisioning (IaC) › Thực hành chặng: Provisioning"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Provisioning, phần nào cần học lại."
+  }
+ },
+ "Configuration Management › Thực hành chặng: Configuration Management": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **7.6 — Lab 7: Sửa một playbook viết vội qua bốn PR + Mốc dự án 7**: Nhận một playbook Ansible dựng máy web LabFlow có nhiều lỗi cài sẵn (gom thành bốn nhóm theo bốn PR), sửa qua bốn PR (inventory và biến, idempotent, handler, SSH và ufw) cho tới khi lần chạy thứ hai không đổi gì, rồi áp.\n- **8.8 — Lab 8: nhận lại một role Ansible và làm cho nó chạy lại được + Mốc dự án 8**: Sửa một role triển khai LabFlow có tám lỗi cài sẵn (ghim bản, vault, idempotent, Compose, chốt kiểm nhãn máy) qua bốn PR, có máy chấm và mốc dự án 8.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-7-6-lab",
+    "ten": "7.6 — 🧪 Lab 7: Sửa một playbook viết vội qua bốn PR + 🛠 Mốc dự án 7",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-8-5-lab",
+    "ten": "8.8 — 🧪 Lab 8: nhận lại một role Ansible và làm cho nó chạy lại được + Mốc dự án 8",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Configuration Management."
+  }
+ },
+ "Configuration Management › Kiểm tra chặng: Configuration Management": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.7 — Kiểm tra Chương 7 (8 câu) (Infrastructure as Code: Terraform & Ansible)\n- 8.9 — Kiểm tra Chương 8 (Infrastructure as Code: Terraform & Ansible)\n\n### Tự trả lời\n\n1. Vì sao `echo >> file` không idempotent?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-7-7-quiz",
+    "ten": "7.7 — Kiểm tra Chương 7 (8 câu)",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-8-6-quiz",
+    "ten": "8.9 — Kiểm tra Chương 8",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Configuration Management › Thực hành chặng: Configuration Management"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Configuration Management, phần nào cần học lại."
+  }
+ },
+ "CI/CD › Thực hành chặng: CI/CD": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **9.6 — Lab 9: hai bản port trông xanh mà sai, và Mốc dự án 9**: Sửa hai bản port LabFlow sang Jenkins và GitLab CI cho đúng hành vi bản gốc, tự chấm thang 10 và làm Mốc dự án 9 trên đề tài của bạn.\n- **7.6 — Lab 7: Pipeline nhanh hơn mà vẫn chặn được**: Tối ưu một .gitlab-ci.yml của LabFlow bằng needs, parallel, cache, artifact, mẫu dùng chung và biến an toàn, chấm thang 10, rồi làm Mốc dự án 7.\n- **5.6 — Lab 5: một Jenkins dám xoá và dựng lại**: Đưa một Jenkins dựng tay của LabFlow vào Git: ghim và vá plugin, JCasC, quyền theo folder, shared library, thông báo; chấm 10 điểm rồi làm Mốc dự án 5.\n- **Code Lab: GitHub Actions CI/CD**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-5-lab",
+    "ten": "9.6 — 🧪 Lab 9: hai bản port trông xanh mà sai, và Mốc dự án 9",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-6-lab",
+    "ten": "7.6 — 🧪 Lab 7: Pipeline nhanh hơn mà vẫn chặn được",
+    "nguon": "Jenkins & GitLab CI · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-6-lab",
+    "ten": "5.6 — 🧪 Lab 5: một Jenkins dám xoá và dựng lại",
+    "nguon": "Jenkins & GitLab CI · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/github-actions",
+    "ten": "Code Lab: GitHub Actions CI/CD",
+    "nguon": "130 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CI/CD."
+  }
+ },
+ "CI/CD › Kiểm tra chặng: CI/CD": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.7 — Kiểm tra Mục 0 (GitHub Actions)\n- 9.7 — Kiểm tra Chương 9 (Jenkins & GitLab CI)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-0-7-kiem-tra",
+    "ten": "0.7 — Kiểm tra Mục 0",
+    "nguon": "GitHub Actions · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-6-quiz",
+    "ten": "9.7 — Kiểm tra Chương 9",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CI/CD › Thực hành chặng: CI/CD"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CI/CD, phần nào cần học lại."
+  }
+ },
+ "Log & Giám sát hạ tầng › Thực hành chặng: Log & Giám sát hạ tầng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 2 — Đường ống log LabFlow: xoay vòng Docker, Vector, LogQL & lưu trữ**: Thực hành tổng hợp Chương 2 trên hạ tầng Docker + VPS của LabFlow: đo độ phình phong bì json-file, đặt trần xoay vòng thay cron cắt cụt, vá điểm mù và rớt dòng non-JSON trong Vector kèm checkpoint, chặn nổ luồng Loki, vi.\n- **Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng**: Thực hành tổng hợp Chương 4 trên LabFlow: tự dựng bốn loại chỉ số và định dạng văn bản Prometheus bằng thuần Node.js, chứng minh trung bình che đuôi cùng bẫy lỗi nhanh 503, tự cài histogram_quantile và chỉnh 16 ô kéo sai.\n- **Lab 10 — Bảng theo dõi & 3 cú bấm LabFlow: đồ thị nói dối & exemplar**: Thực hành tổng hợp Chương 10 trên LabFlow bằng thuần Node.js: tách bảng tổng phình to thành 3 bảng theo khán giả (3 giờ sáng 1h/4 số to, điều tra 6h/12 ô theo 4 hàng kèm chú thích deploy và up, hoạch định 30d), vạch trần.\n- **Code Lab: Observability & Monitoring**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-2",
+    "ten": "🧪 Lab 2 — Đường ống log LabFlow: xoay vòng Docker, Vector, LogQL & lưu trữ",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-4",
+    "ten": "🧪 Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-10",
+    "ten": "🧪 Lab 10 — Bảng theo dõi & 3 cú bấm LabFlow: đồ thị nói dối & exemplar",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/observability-monitoring",
+    "ten": "Code Lab: Observability & Monitoring",
+    "nguon": "100 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Log & Giám sát hạ tầng."
+  }
+ },
+ "Log & Giám sát hạ tầng › Kiểm tra chặng: Log & Giám sát hạ tầng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra chương 2 (Observability & Monitoring (Node.js trên VPS))\n- 4.6 — Kiểm tra chương 4 (Observability & Monitoring (Node.js trên VPS))\n\n### Tự trả lời\n\n1. Khác nhau giữa counter và gauge? Vì sao dùng `rate()` với counter?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-6-quiz",
+    "ten": "2.6 — Kiểm tra chương 2",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Log & Giám sát hạ tầng › Thực hành chặng: Log & Giám sát hạ tầng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Log & Giám sát hạ tầng, phần nào cần học lại."
+  }
+ },
+ "Secret & Artifact Management › Thực hành chặng: Secret & Artifact Management": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **10.6 — Lab 10: năm script vận hành trông ổn mà sai, và Mốc dự án 10**: Sửa script sao lưu, dọn đĩa, giới hạn pipeline, báo cáo và dọn kho artifact của LabFlow, tự chấm thang 10 và viết runbook cho đề tài của bạn.\n- **4.5 — Lab 4: Cấu hình, bí mật và hai môi trường**: Sửa một bộ cấu hình LabFlow hỏng cho đạt 10/10, viết hàm đọc cấu hình biết từ chối giá trị sai, rồi tách dev/prod cho đề tài của bạn mà không để mật khẩu trong Git.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-5-lab",
+    "ten": "10.6 — 🧪 Lab 10: năm script vận hành trông ổn mà sai, và Mốc dự án 10",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-5-lab",
+    "ten": "4.5 — 🧪 Lab 4: Cấu hình, bí mật và hai môi trường",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Secret & Artifact Management."
+  }
+ },
+ "Secret & Artifact Management › Kiểm tra chặng: Secret & Artifact Management": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.6 — Kiểm tra: image & registry (Docker)\n- 10.7 — Kiểm tra Chương 10 (Jenkins & GitLab CI)\n\n### Tự trả lời\n\n1. Lỡ đẩy khoá lên GitHub thì việc đầu tiên phải làm là gì?\n2. Dynamic secret khác KV secret ở điểm nào, lợi ích bảo mật là gì?\n3. Vì sao digest tin cậy hơn tag?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-3-6-quiz",
+    "ten": "3.6 — Kiểm tra: image & registry",
+    "nguon": "Docker · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-6-quiz",
+    "ten": "10.7 — Kiểm tra Chương 10",
+    "nguon": "Jenkins & GitLab CI · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Secret & Artifact Management › Thực hành chặng: Secret & Artifact Management"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Secret & Artifact Management, phần nào cần học lại."
+  }
+ },
+ "Container Orchestration › Thực hành chặng: Container Orchestration": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Kubernetes**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/kubernetes",
+    "ten": "Code Lab: Kubernetes",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Container Orchestration."
+  }
+ },
+ "Container Orchestration › Kiểm tra chặng: Container Orchestration": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy (Docker)\n- 10.6 — Kiểm tra Chương 10 (Kubernetes)\n\n### Tự trả lời\n\n1. Vì sao dùng Service thay vì gọi thẳng IP của pod?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-15-5-quiz",
+    "ten": "15.5 — Kiểm tra: build, bảo mật và vượt khỏi một máy",
+    "nguon": "Docker · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-10-6-quiz",
+    "ten": "10.6 — Kiểm tra Chương 10",
+    "nguon": "Kubernetes · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Container Orchestration › Thực hành chặng: Container Orchestration"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Container Orchestration, phần nào cần học lại."
+  }
+ },
+ "GitOps & Service Mesh › Thực hành chặng: GitOps & Service Mesh": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **12.5 — Lab 12: CRD, operator, NetworkPolicy và quyết định có cần mesh**: Sửa CRD PhongLab, operator, Role, NetworkPolicy và hồ sơ mesh của LabFlow tới khi máy chấm đạt 8/8, rồi làm Mốc dự án 12.\n- **11.6 — Lab 11: Một đường ống từ pull request tới apply — sáu cửa, mười bảy bước thử**: Ghép năm bài chương 11 thành một đường ống thu nhỏ chạy Terraform thật (plan chỉ-đọc, người duyệt khác tác giả, apply đúng tệp plan, kiểm thiết kế workflow), chứng minh bằng mười bảy bước có kết luận mong đợi, rồi áp vào.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-5-lab",
+    "ten": "12.5 — 🧪 Lab 12: CRD, operator, NetworkPolicy và quyết định có cần mesh",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-11-5-lab",
+    "ten": "11.6 — 🧪 Lab 11: Một đường ống từ pull request tới apply — sáu cửa, mười bảy bước thử",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 11",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng GitOps & Service Mesh."
+  }
+ },
+ "GitOps & Service Mesh › Kiểm tra chặng: GitOps & Service Mesh": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 12.6 — Kiểm tra Chương 12 (Kubernetes)\n- 7.6 — Kiểm tra Chương 7 (Kubernetes)\n\n### Tự trả lời\n\n1. Vì sao mô hình pull an toàn hơn push về mặt credential?\n2. Synced và Healthy khác nhau thế nào?\n3. Khác biệt data plane và control plane?\n4. VirtualService và DestinationRule chia việc thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-6-quiz",
+    "ten": "12.6 — Kiểm tra Chương 12",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "GitOps & Service Mesh › Thực hành chặng: GitOps & Service Mesh"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng GitOps & Service Mesh, phần nào cần học lại."
+  }
+ },
+ "Application Monitoring › Thực hành chặng: Application Monitoring": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Trace phân tán, lấy mẫu, biểu đồ thác & trace của người nghèo**: Thực hành tổng hợp Chương 6 trên LabFlow bằng thuần Node.js: dựng cây span đủ 5 loại + span link và vá lỗi self-time âm, tái hiện lỗi thứ tự nạp ESM so với cờ --import cùng vá bẫy rò PII trong db.statement và mất span ở.\n- **Mốc dự án 15 — Nhìn được bên trong app đang chạy**: Mốc dự án 15/18 (sau Chương 15 — Log và quan sát hệ thống): Nhìn được bên trong app đang chạy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Bộ lab 1: Grafana Loki + Grafana Alloy + Grafana bằng Docker Compose, và LogQL cơ bản**: Dựng Loki 3.7 + Grafana Alloy 1.22 + Grafana 13 bằng Compose và thu ba loại nguồn: journal của máy Linux (systemd thật), log container (chỉ container có nhãn), và auth.log cổ không có năm/múi giờ (stage.timestamp + locat.\n- **Code Lab: Observability & Monitoring**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-6",
+    "ten": "🧪 Lab 6 — Trace phân tán, lấy mẫu, biểu đồ thác & trace của người nghèo",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Nhìn được bên trong app đang chạy",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-15-2-loki-grafana",
+    "ten": "Bộ lab 1: Grafana Loki + Grafana Alloy + Grafana bằng Docker Compose, và LogQL cơ bản",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/observability-monitoring",
+    "ten": "Code Lab: Observability & Monitoring",
+    "nguon": "100 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Application Monitoring."
+  }
+ },
+ "Application Monitoring › Kiểm tra chặng: Application Monitoring": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Kiểm tra chương 6 (Observability & Monitoring (Node.js trên VPS))\n- 15.7 — Kiểm tra chương 15 (Node.js)\n\n### Tự trả lời\n\n1. Collector giải quyết vấn đề gì so với gửi thẳng từ ứng dụng tới backend?\n2. Monitoring và observability khác nhau ở điểm nào?\n3. Vì sao dùng `rate()` với counter?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-6-quiz",
+    "ten": "6.6 — Kiểm tra chương 6",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-7-quiz",
+    "ten": "15.7 — Kiểm tra chương 15",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Application Monitoring › Thực hành chặng: Application Monitoring"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Application Monitoring, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)**: Lab chương: báo cáo 335 ms chặn event loop (người xem phòng chờ 3,1 s); limitInflight không giúp; một lượt quét 516/s giống từng byte, cache 60 s 4.532/s; giới hạn ×2 khi hai bản; OpenAPI + SLO; thang chấm 10 điểm, gói d.\n- **Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance**: Viết migration 004_issues.sql (index duy nhất có điều kiện, cột hạng) và store issues-pg.js (transaction hai bảng, UPDATE có điều kiện); bộ chấm lab/grade-lab12.mjs trên hai instance: khởi đầu 0/10, lời giải 10/10.\n- **Lab 9 — Cảnh báo & SLO LabFlow: ngưỡng suy ra, tốc độ đốt & trực ca 1 người**: Thực hành tổng hợp Chương 9 trên LabFlow bằng thuần Node.js: phân loại cảnh báo 3 bậc và vá cấu hình 14 luật ồn ào cùng bẫy tắt tiếng vô thời hạn, suy ra ngưỡng theo 3 cách (baseline 14 ngày kèm bắt bẫy cửa sổ nhiễm bẩn,.\n- **Code Lab: API & System Design — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-7-lab",
+    "ten": "8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-9-lab",
+    "ten": "Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-9",
+    "ten": "🧪 Lab 9 — Cảnh báo & SLO LabFlow: ngưỡng suy ra, tốc độ đốt & trực ca 1 người",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/api-design-practice",
+    "ten": "Code Lab: API & System Design — Luyện tập",
+    "nguon": "243 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.8 — Kiểm tra Chương 8: tư duy hệ thống (API & System Design)\n- Bài thi cuối khoá — cả khoá trong 20 tình huống (API & System Design)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-8-quiz",
+    "ten": "8.8 — Kiểm tra Chương 8: tư duy hệ thống",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-10-thi-cuoi-khoa",
+    "ten": "Bài thi cuối khoá — cả khoá trong 20 tình huống",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: từ một repo tới hệ thống dựng lại được": {
+  "body": "**Vì sao cần:** Dựng tay một lần thì không ai chứng minh được gì. Xoá đi dựng lại mới là DevOps.\n\n### Yêu cầu\n\n- Hạ tầng bằng code\n- Pipeline có test, quét và duyệt\n- Triển khai không gián đoạn, có quay lui\n- Theo dõi và cảnh báo\n- Runbook\n\n### Làm từng bước\n\n1. Dựng máy và mạng bằng Terraform\n2. Cấu hình bằng Ansible\n3. Viết pipeline\n4. Thêm chỉ số và cảnh báo\n5. Xoá máy chủ và dựng lại có bấm giờ\n\n**Đạt khi:** dựng lại toàn bộ từ đầu trong dưới 60 phút theo runbook, một bản lỗi được chặn hoặc quay lui tự động.",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-12-4-dien-tap",
+    "ten": "12.4 — Diễn tập thảm hoạ: xoá máy và dựng lại, có bấm giờ, gồm cả phục hồi dữ liệu",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-12-5-lab",
+    "ten": "12.5 — 🧪 Lab 12: Bài thi dựng lại từ số 0 có máy chấm",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-12-3-nghiem-thu",
+    "ten": "12.3 — Nghiệm thu: cố tình làm hỏng, đo, viết tài liệu",
+    "nguon": "Jenkins & GitLab CI · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-11-4-tong-ket",
+    "ten": "11.4 — Vận hành, phá, sửa — và checklist",
+    "nguon": "Kubernetes · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Dựng lại được cả hệ thống từ code và có số đo thời gian khôi phục."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Bí mật của bạn nằm ở đâu?\n2. State mất thì sao?\n3. Cảnh báo nào gọi bạn dậy lúc nửa đêm và có đáng không?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: từ một repo tới hệ thống dựng lại được"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

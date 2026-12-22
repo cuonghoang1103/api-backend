@@ -1576,5 +1576,367 @@
     "kieu": "video"
    }
   ]
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu."
+  }
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Rust ngăn use-after-free bằng cơ chế nào, và ở thời điểm nào (biên dịch hay chạy)?\n2. Edition khác phiên bản (version) của trình biên dịch ở điểm nào?\n3. `cargo check` khác `cargo build` ở điểm nào, và vì sao IDE dùng nó?\n4. Runtime async gồm những thành phần cốt lõi nào?\n5. Vì sao nên dùng lại một `Client`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu › Thực hành chặng: Giới thiệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu, phần nào cần học lại."
+  }
+ },
+ "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cú pháp cơ bản."
+  }
+ },
+ "Cú pháp cơ bản › Kiểm tra chặng: Cú pháp cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khác biệt giữa `let x = x + 1;` (shadowing) và `x += 1;` (với `mut`) là gì?\n2. `&self`, `&mut self`, `self` khác nhau thế nào về quyền sở hữu?\n3. Vì sao `255u8 + 1` panic ở build debug nhưng không ở build release?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cú pháp cơ bản, phần nào cần học lại."
+  }
+ },
+ "Ownership — Trái tim của Rust › Thực hành chặng: Ownership — Trái tim của Rust": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ownership — Trái tim của Rust."
+  }
+ },
+ "Ownership — Trái tim của Rust › Kiểm tra chặng: Ownership — Trái tim của Rust": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao `let a = 5; let b = a;` vẫn dùng được `a` còn với `String` thì không?\n2. Dữ liệu của `Vec<i32>` nằm ở đâu, header của nó nằm ở đâu?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ownership — Trái tim của Rust › Thực hành chặng: Ownership — Trái tim của Rust"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ownership — Trái tim của Rust, phần nào cần học lại."
+  }
+ },
+ "Struct, Enum & Traits › Thực hành chặng: Struct, Enum & Traits": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Struct, Enum & Traits."
+  }
+ },
+ "Struct, Enum & Traits › Kiểm tra chặng: Struct, Enum & Traits": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khác biệt giữa `&impl Trait` và `&dyn Trait` là gì?\n2. Vì sao không thể cài `Display` cho `Vec<i32>` trong crate của bạn, và cách vòng qua là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Struct, Enum & Traits › Thực hành chặng: Struct, Enum & Traits"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Struct, Enum & Traits, phần nào cần học lại."
+  }
+ },
+ "Error Handling › Thực hành chặng: Error Handling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Error Handling."
+  }
+ },
+ "Error Handling › Kiểm tra chặng: Error Handling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. `?` làm gì khi gặp `Err(e)` và khi gặp `Ok(v)`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Error Handling › Thực hành chặng: Error Handling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Error Handling, phần nào cần học lại."
+  }
+ },
+ "Collections & Modules › Thực hành chặng: Collections & Modules": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Collections & Modules."
+  }
+ },
+ "Collections & Modules › Kiểm tra chặng: Collections & Modules": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. `Cargo.toml` và `Cargo.lock` khác nhau thế nào?\n2. Vì sao `HashSet<f64>` không biên dịch được?\n3. Vì sao duyệt `Vec` thường nhanh hơn duyệt `LinkedList` dù cả hai đều O(n)?\n4. `pub(crate)` khác `pub` thế nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Collections & Modules › Thực hành chặng: Collections & Modules"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Collections & Modules, phần nào cần học lại."
+  }
+ },
+ "Testing › Thực hành chặng: Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Testing."
+  }
+ },
+ "Testing › Kiểm tra chặng: Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Unit & Integration Testing: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Mocking & Property-Based Testing: nó giải quyết việc gì, và khi nào không nên dùng?\n3. Fuzzing với libFuzzer & cargo-fuzz: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Testing › Thực hành chặng: Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Testing, phần nào cần học lại."
+  }
+ },
+ "Concurrency & Async › Thực hành chặng: Concurrency & Async": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Concurrency & Async."
+  }
+ },
+ "Concurrency & Async › Kiểm tra chặng: Concurrency & Async": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.5 — Kiểm tra Chương 5 (Operating Systems for Developers)\n- 3.6 — Kiểm tra Chương 3 (Operating Systems for Developers)\n\n### Tự trả lời\n\n1. Vì sao `thread::spawn` cần `move`?\n2. Vì sao hai future chạy bằng `join!` nhanh hơn hai `.await` liên tiếp?\n3. Điều gì xảy ra với khoá khi `MutexGuard` ra khỏi phạm vi?\n4. Khi nào `RwLock` có thể chậm hơn `Mutex`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Operating Systems for Developers · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Concurrency & Async › Thực hành chặng: Concurrency & Async"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Concurrency & Async, phần nào cần học lại."
+  }
+ },
+ "Generics, Lifetimes & Macros › Thực hành chặng: Generics, Lifetimes & Macros": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Generics, Lifetimes & Macros."
+  }
+ },
+ "Generics, Lifetimes & Macros › Kiểm tra chặng: Generics, Lifetimes & Macros": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao `largest` cần cả `PartialOrd` lẫn `Copy`?\n2. Khi nào chọn `Box`, khi nào `Rc`?\n3. Vì sao `longest` cần `'a` còn `fn first(s: &str) -> &str` thì không?\n4. `$x:expr` khác `$x:tt` thế nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Generics, Lifetimes & Macros › Thực hành chặng: Generics, Lifetimes & Macros"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Generics, Lifetimes & Macros, phần nào cần học lại."
+  }
+ },
+ "Web, Database & CLI › Thực hành chặng: Web, Database & CLI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web, Database & CLI."
+  }
+ },
+ "Web, Database & CLI › Kiểm tra chặng: Web, Database & CLI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Extractor là gì và vì sao handler không cần tự parse request?\n2. sqlx kiểm tra câu SQL lúc biên dịch bằng cách nào, và Diesel thì khác ở chỗ nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web, Database & CLI › Thực hành chặng: Web, Database & CLI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web, Database & CLI, phần nào cần học lại."
+  }
+ },
+ "Nâng cao & Triển khai › Thực hành chặng: Nâng cao & Triển khai": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Rust**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nâng cao & Triển khai."
+  }
+ },
+ "Nâng cao & Triển khai › Kiểm tra chặng: Nâng cao & Triển khai": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Doctest là gì và chạy bằng lệnh nào?\n2. `Rc::clone` có sao chép dữ liệu không?\n3. Khi nào `Relaxed` đủ dùng?\n4. Frontend gọi hàm Rust trong Tauri bằng cơ chế nào?\n5. Khác nhau giữa `wasm-pack build` và `cargo build --target wasm32-unknown-unknown` là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nâng cao & Triển khai › Thực hành chặng: Nâng cao & Triển khai"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nâng cao & Triển khai, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: công cụ dòng lệnh xử lý tệp lớn bằng Rust": {
+  "body": "**Vì sao cần:** Ownership chỉ dễ hiểu khi bạn phải truyền dữ liệu thật qua nhiều hàm.\n\n### Yêu cầu\n\n- Đọc tệp lớn theo dòng, không nạp hết\n- Lỗi có kiểu, thông báo rõ\n- Test\n- So tốc độ với một công cụ có sẵn\n\n### Làm từng bước\n\n1. Viết bản đơn giản dùng clone\n2. Bỏ clone không cần\n3. Thêm xử lý lỗi\n4. Chạy song song nếu đáng\n5. Đo\n\n**Đạt khi:** xử lý tệp 1 GB với bộ nhớ ổn định, clippy sạch.",
+  "lessons": [
+   {
+    "href": "/code-lab/rust",
+    "ten": "Code Lab: Rust",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Có một công cụ Rust nhanh và an toàn bộ nhớ."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Bạn đã mượn thay vì sở hữu ở đâu?\n2. Khi nào cần Arc?\n3. Lifetime nào phải viết tay?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: công cụ dòng lệnh xử lý tệp lớn bằng Rust"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

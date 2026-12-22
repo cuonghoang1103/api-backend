@@ -1071,5 +1071,457 @@
     "ma": "MLO401"
    }
   ]
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 2 — Python cho DS (Data Science)\n- Quiz — Chương 1: Đặt bài toán khoa học dữ liệu (Data Science)\n\n### Tự trả lời\n\n1. Khác nhau giữa `list` và `tuple`, và vì sao `tuple` dùng được làm khoá của `dict`?\n2. Ma trận `3×4` nhân ma trận `4×2` ra kích thước nào?\n3. Khi nào nên báo cáo trung vị thay vì trung bình?\n4. Khoá ngoại bảo đảm điều gì?\n5. Overfitting nhận ra thế nào qua điểm train và điểm test?\n6. Vì sao cần hàm kích hoạt phi tuyến giữa các tầng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-quiz-2",
+    "ten": "Quiz 2 — Python cho DS",
+    "nguon": "Data Science · Chapter 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-1",
+    "ten": "Quiz — Chương 1: Đặt bài toán khoa học dữ liệu",
+    "nguon": "Data Science · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Mathematics › Thực hành chặng: Mathematics": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Mathematics."
+  }
+ },
+ "Mathematics › Kiểm tra chặng: Mathematics": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 3 — Phép toán ma trận (Linear Algebra)\n- Quiz 7 — Trị riêng (Linear Algebra)\n\n### Tự trả lời\n\n1. `A` có kích thước `5×3`, `B` có `3×2`; `AB` có kích thước nào?\n2. Vì sao mini-batch thường được ưu tiên hơn batch đầy đủ?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/maa102-linear-algebra/learn?lessonSlug=maa102-quiz-3",
+    "ten": "Quiz 3 — Phép toán ma trận",
+    "nguon": "Linear Algebra · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAA102"
+   },
+   {
+    "href": "/courses/maa102-linear-algebra/learn?lessonSlug=maa102-quiz-7",
+    "ten": "Quiz 7 — Trị riêng",
+    "nguon": "Linear Algebra · Chapter 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAA102"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Mathematics › Thực hành chặng: Mathematics"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Mathematics, phần nào cần học lại."
+  }
+ },
+ "Statistics › Thực hành chặng: Statistics": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Statistics."
+  }
+ },
+ "Statistics › Kiểm tra chặng: Statistics": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 7: Mô hình hồi quy và phân loại (Data Science)\n- Quiz — Chương 9: Hồi quy và tương quan (Probability and Statistical Inference II)\n\n### Tự trả lời\n\n1. Vì sao dữ liệu thu nhập thường nên báo cáo trung vị?\n2. Posterior tỉ lệ thuận với đại lượng nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-7",
+    "ten": "Quiz — Chương 7: Mô hình hồi quy và phân loại",
+    "nguon": "Data Science · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/psi221-probability-and-statistical-inference-ii/learn?lessonSlug=psi221-ts-quiz-9",
+    "ten": "Quiz — Chương 9: Hồi quy và tương quan",
+    "nguon": "Probability and Statistical Inference II · Chương 9",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PSI221"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Statistics › Thực hành chặng: Statistics"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Statistics, phần nào cần học lại."
+  }
+ },
+ "Econometrics › Thực hành chặng: Econometrics": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Econometrics."
+  }
+ },
+ "Econometrics › Kiểm tra chặng: Econometrics": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao lấy sai phân giúp chuỗi trở nên dừng hơn?\n2. Vì sao sai số chuẩn sai khi phương sai sai số thay đổi?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Econometrics › Thực hành chặng: Econometrics"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Econometrics, phần nào cần học lại."
+  }
+ },
+ "Coding › Thực hành chặng: Coding": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 5 — JOIN cho từng màn hình chính**: Mốc dự án 5/17 (sau Chương 5 — JOIN): JOIN cho từng màn hình chính — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)**: Lab dự án CT Shop sau Chương 6: báo cáo 9 tháng 2026 cho buổi họp — doanh thu theo tháng (date_trunc), theo danh mục (JOIN 5 bảng + self-join, đối chiếu tổng 411.147.000 đ), khách chưa mua (LEFT JOIN … IS NULL vs NOT EXI.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-5",
+    "ten": "🛠 Mốc dự án 5 — JOIN cho từng màn hình chính",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-3-bao-cao-doanh-thu-ct-shop",
+    "ten": "Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Coding."
+  }
+ },
+ "Coding › Kiểm tra chặng: Coding": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n- Quiz — Chương 11: Tính tái lập (Data Science)\n\n### Tự trả lời\n\n1. Khi nào dùng `set` thay cho `list`?\n2. `WHERE` và `HAVING` khác nhau thế nào?\n3. Khác nhau giữa `git add` và `git commit`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-11",
+    "ten": "Quiz — Chương 11: Tính tái lập",
+    "nguon": "Data Science · Chương 11",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Coding › Thực hành chặng: Coding"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Coding, phần nào cần học lại."
+  }
+ },
+ "Exploratory Data Analysis › Thực hành chặng: Exploratory Data Analysis": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Exploratory Data Analysis."
+  }
+ },
+ "Exploratory Data Analysis › Kiểm tra chặng: Exploratory Data Analysis": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 3: Làm sạch và dữ liệu tidy (Data Science)\n- Quiz 4 — Trực quan hoá (Data analysis)\n\n### Tự trả lời\n\n1. Vì sao phải hiểu cơ chế thiếu (MCAR/MAR/MNAR) trước khi điền?\n2. Chọn biểu đồ nào để so sánh phân phối thu nhập giữa ba thành phố?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-3",
+    "ten": "Quiz — Chương 3: Làm sạch và dữ liệu tidy",
+    "nguon": "Data Science · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-quiz-4",
+    "ten": "Quiz 4 — Trực quan hoá",
+    "nguon": "Data analysis · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "EDA301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Exploratory Data Analysis › Thực hành chặng: Exploratory Data Analysis"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Exploratory Data Analysis, phần nào cần học lại."
+  }
+ },
+ "Machine Learning › Thực hành chặng: Machine Learning": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Machine Learning."
+  }
+ },
+ "Machine Learning › Kiểm tra chặng: Machine Learning": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 5: Xây dựng đặc trưng (Data Science)\n- Quiz — Chương 9: Học không giám sát (Data Science)\n\n### Tự trả lời\n\n1. Pipeline giúp ngăn loại rò rỉ dữ liệu nào?\n2. Vì sao không được xáo trộn ngẫu nhiên khi dự báo chuỗi thời gian?\n3. Phân biệt phân loại và phân cụm.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-5",
+    "ten": "Quiz — Chương 5: Xây dựng đặc trưng",
+    "nguon": "Data Science · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-9",
+    "ten": "Quiz — Chương 9: Học không giám sát",
+    "nguon": "Data Science · Chương 9",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Machine Learning › Thực hành chặng: Machine Learning"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Machine Learning, phần nào cần học lại."
+  }
+ },
+ "Deep Learning › Thực hành chặng: Deep Learning": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.1 — Thực hành, regularization & tối ưu**: Chia train/dev/test; bias/variance; regularization (L2, dropout); khởi tạo Xavier/He; mini-batch; tối ưu Momentum/RMSprop/Adam; Batch Normalization; framework TensorFlow.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-2-1-practical-optim",
+    "ten": "2.1 — Thực hành, regularization & tối ưu",
+    "nguon": "Deep Learning · Module 2 — Cải thiện DNN",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "DPL302m"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Deep Learning."
+  }
+ },
+ "Deep Learning › Kiểm tra chặng: Deep Learning": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Mạng nơ-ron (Deep Learning)\n- Quiz 2 — Cải thiện DNN (Deep Learning)\n\n### Tự trả lời\n\n1. Vì sao cần hàm kích hoạt phi tuyến?\n2. Vì sao backprop hiệu quả hơn tính gradient từng trọng số riêng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-quiz-1",
+    "ten": "Quiz 1 — Mạng nơ-ron",
+    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DPL302m"
+   },
+   {
+    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-quiz-2",
+    "ten": "Quiz 2 — Cải thiện DNN",
+    "nguon": "Deep Learning · Module 2 — Cải thiện DNN",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DPL302m"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Deep Learning › Thực hành chặng: Deep Learning"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Deep Learning, phần nào cần học lại."
+  }
+ },
+ "MLOps & Thực hành › Thực hành chặng: MLOps & Thực hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng MLOps & Thực hành."
+  }
+ },
+ "MLOps & Thực hành › Kiểm tra chặng: MLOps & Thực hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao điểm CV cục bộ không tương quan với leaderboard là dấu hiệu cần điều tra?\n2. Khi nào chọn suy luận theo lô thay vì API trực tuyến?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "MLOps & Thực hành › Thực hành chặng: MLOps & Thực hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng MLOps & Thực hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: mô hình dự báo có báo cáo trung thực": {
+  "body": "**Vì sao cần:** Mô hình tốt đi kèm cách đánh giá đúng và phần nói rõ giới hạn.\n\n### Yêu cầu\n\n- Bài toán và thước đo rõ\n- Mốc so sánh đơn giản\n- Chia dữ liệu không rò rỉ\n- Phân tích lỗi\n\n### Làm từng bước\n\n1. Chọn dữ liệu và viết câu hỏi\n2. Làm sạch, khám phá\n3. Dựng mốc so sánh\n4. Thử 2 đến 3 mô hình\n5. Phân tích lỗi, viết báo cáo\n\n**Đạt khi:** mô hình thắng mốc so sánh trên tập kiểm tra dùng đúng một lần, có mục giới hạn.",
+  "lessons": [
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2100,
+   "batBuoc": true,
+   "lamDuoc": "Có dự án khoa học dữ liệu trọn vẹn, tái lập được."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Rò rỉ dữ liệu có thể nằm ở đâu?\n2. Vì sao chọn thước đo này?\n3. Mô hình sai với nhóm nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: mô hình dự báo có báo cáo trung thực"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

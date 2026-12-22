@@ -111,8 +111,8 @@ export function tenNganChang(nhan: string): string {
 export function suyLoai(tieuDe: string): LoaiBuoc {
   const t = tieuDe.toLowerCase();
   if (/^(dự án|mốc dự án)|\b(capstone|pet project|build a|portfolio project)\b|dự án (cuối|thực|nhỏ|thật)/.test(t)) return 'du-an';
-  if (/\b(quiz|mock interview|certif\w*|exam)\b|chứng chỉ|đề thi|thi thử|tự đánh giá|tự kiểm tra/.test(t)) return 'kiem-tra';
-  if (/\b(lab|labs|practice|kata|leetcode|hackerrank)\b|thực hành|luyện (tập|đề|bài)|bài tập|bộ đề/.test(t)) return 'thuc-hanh';
+  if (/\b(quiz|mock interview|certif\w*|exam)\b|chứng chỉ|đề thi|thi thử|tự đánh giá|tự kiểm tra|^kiểm tra (chặng|cuối)|\b(cissp|oscp|ceh|cka|ckad|cks|comptia|istqb)\b/.test(t)) return 'kiem-tra';
+  if (/\b(lab|labs|practice|kata|leetcode|hackerrank|hackthebox|tryhackme|picoctf|vulnhub|codewars|checkpoint)\b|hack the box|try hack me|thực hành|luyện (tập|đề|bài)|bài tập|bộ đề/.test(t)) return 'thuc-hanh';
   return 'hoc';
 }
 

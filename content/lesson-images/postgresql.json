@@ -185,8 +185,8 @@
    "en": "A reel-to-reel tape recorder on a bright table with both reels turning and the tape stretched between."
   },
   "chuThich": {
-   "vi": "Băng ghi liên tục nên tua lại được đúng giây trước khi hỏng. WAL ghi mọi thay đổi để khôi phục về một thời điểm.",
-   "en": "The tape runs all the time, so you can rewind to the second before it broke. WAL records every change for point-in-time recovery."
+   "vi": "Băng ghi liên tục nên nghe lại được tới đúng giây trước khi hỏng. Từ một bản sao lưu gốc, PostgreSQL phát lại WAL tới thời điểm bạn chọn.",
+   "en": "The tape never stops, so you can play it up to the second before things broke. From a base backup, PostgreSQL replays the WAL to the moment you choose."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Máy ghi âm băng cối trên bàn sáng, hai cuộn băng đang quay, dải băng căng giữa hai cuộn.\nVật chính: máy ghi âm hai cuộn băng. Chỉ một điểm nhấn màu đỏ ở nút ghi trên máy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "fc41e9857f"
@@ -201,8 +201,8 @@
    "en": "Two identical small pianos side by side in a bright room, both with their lids open."
   },
   "chuThich": {
-   "vi": "Đàn chính đánh nốt nào, đàn phụ đánh theo nốt đó. Máy nhân bản phát lại WAL nên luôn sẵn sàng thay chỗ.",
-   "en": "The second piano repeats every note of the first. A replica replays the WAL, so it is ready to take over."
+   "vi": "Đàn chính đánh nốt nào, đàn phụ đánh theo ngay sau đó. Máy nhân bản phát lại WAL, thường trễ rất ít, nên thay chỗ được khi máy chính hỏng.",
+   "en": "The second piano repeats every note a beat later. A replica replays the WAL with a small delay, so it can take over if the primary fails."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai chiếc đàn piano nhỏ đặt cạnh nhau trong phòng sáng, cùng một phím đang được nhấn xuống trên cả hai.\nVật chính: hai cây đàn cùng nhấn một phím. Chỉ một điểm nhấn màu đỏ ở tấm vải phủ gấp trên đàn thứ hai.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "a80b5b4a7f"
@@ -233,8 +233,8 @@
    "en": "A brass apothecary scale on a white table with a small weight on one side and a few grains of rice on the other, slightly tilted."
   },
   "chuThich": {
-   "vi": "Lệch vài hạt gạo mỗi lần, cân nghìn lần là lệch cả bát. Tiền phải lưu bằng numeric, đừng dùng số thực dấu phẩy động.",
-   "en": "A few grains off each time becomes a bowl after a thousand. Store money as numeric, not floating point."
+   "vi": "Mỗi lần cân lệch một chút, cộng cả năm là sổ không khớp. Tiền phải lưu bằng numeric, đừng dùng số thực dấu phẩy động.",
+   "en": "A hair off each time, and after a year the books do not balance. Store money as numeric, not floating point."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cân tiểu ly bằng đồng trên bàn trắng, một bên là quả cân nhỏ, bên kia là vài hạt gạo, đòn cân hơi lệch.\nVật chính: cân tiểu ly hơi lệch. Chỉ một điểm nhấn màu đỏ ở quả cân nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "a41d724018"
@@ -265,8 +265,8 @@
    "en": "A small boat tied to a mooring post by day, the rope taut over calm water."
   },
   "chuThich": {
-   "vi": "Còn thuyền buộc vào cọc thì chưa được nhổ cọc. Khoá ngoại không cho xoá dòng cha khi dòng con còn trỏ tới.",
-   "en": "You cannot pull the post while a boat is tied to it. A foreign key blocks deleting a parent row that children still point to."
+   "vi": "Còn thuyền buộc vào cọc thì chưa được nhổ cọc. Mặc định, khoá ngoại không cho xoá dòng cha khi dòng con còn trỏ tới.",
+   "en": "You cannot pull the post while a boat is tied to it. By default a foreign key blocks deleting a parent row that children still point to."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chiếc thuyền nhỏ buộc dây vào cọc bến ban ngày, sợi dây căng, mặt nước phẳng.\nVật chính: chiếc thuyền buộc vào cọc. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc thuyền.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "12430b9a94"
@@ -409,8 +409,8 @@
    "en": "A set of plain unpainted nesting wooden dolls without faces, opened and lined up from largest to smallest."
   },
   "chuThich": {
-   "vi": "Mở con này lại thấy con bên trong, tới khi không còn con nào. CTE đệ quy đi hết cây thư mục hay sơ đồ tổ chức.",
-   "en": "Open one, find another inside, until there are no more. A recursive CTE walks a whole folder tree or org chart."
+   "vi": "Mở con này lại thấy con bên trong, tới khi không còn con nào. CTE đệ quy cũng vậy, mỗi vòng xuống một tầng của cây cho tới khi hết.",
+   "en": "Open one, find another inside, until there are no more. A recursive CTE goes one level down the tree each round and stops when nothing is left."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bộ búp bê gỗ lồng nhau không vẽ mặt, sơn trơn, tháo ra xếp hàng từ lớn đến bé trên bàn trắng.\nVật chính: bộ búp bê gỗ trơn xếp từ lớn đến bé. Chỉ một điểm nhấn màu đỏ ở con búp bê nhỏ nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "8057d56fda"
@@ -474,7 +474,7 @@
   },
   "chuThich": {
    "vi": "Xe nào cũng chờ xe trước mặt lùi. Với deadlock, PostgreSQL chọn một giao dịch để huỷ cho các giao dịch còn lại đi.",
-   "en": "Each waits for the other to back up. In a deadlock PostgreSQL cancels one transaction so the rest can go."
+   "en": "Every car waits for the one in front to back up. In a deadlock PostgreSQL cancels one transaction so the rest can go."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mô hình ngã tư bằng gỗ trên bàn sáng nhìn từ trên, bốn chiếc ô tô đồ chơi bằng gỗ trơn từ bốn phía tiến vào giữa chặn đầu nhau.\nVật chính: bốn chiếc xe gỗ chặn nhau giữa ngã tư. Chỉ một điểm nhấn màu đỏ ở một trong bốn chiếc xe gỗ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "b3a03bcb0d"

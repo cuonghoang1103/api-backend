@@ -20,6 +20,7 @@ import { Loader2, Sparkles } from 'lucide-react';
 import type { Editor } from '@tiptap/react';
 import { toast } from 'sonner';
 import { notesApi } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 /**
  * Danh sách việc — CHÉP TAY từ `AI_ACTIONS` ở backend.
@@ -31,17 +32,17 @@ import { notesApi } from '@/lib/api';
  * sai.
  */
 const ACTIONS: { key: string; label: string }[] = [
-  { key: 'continue', label: 'Viết tiếp' },
-  { key: 'improve', label: 'Viết lại cho hay hơn' },
-  { key: 'fix', label: 'Sửa chính tả và ngữ pháp' },
-  { key: 'shorten', label: 'Rút gọn' },
-  { key: 'summarize', label: 'Tóm tắt' },
-  { key: 'checklist', label: 'Chuyển thành checklist' },
-  { key: 'tasks', label: 'Rút trích nhiệm vụ' },
-  { key: 'table', label: 'Tạo bảng' },
-  { key: 'command_sheet', label: 'Chuyển thành Sổ lệnh' },
-  { key: 'translate_en', label: 'Dịch sang tiếng Anh' },
-  { key: 'translate_vi', label: 'Dịch sang tiếng Việt' },
+  { key: 'continue', get label() { return dn('Viết tiếp'); } },
+  { key: 'improve', get label() { return dn('Viết lại cho hay hơn'); } },
+  { key: 'fix', get label() { return dn('Sửa chính tả và ngữ pháp'); } },
+  { key: 'shorten', get label() { return dn('Rút gọn'); } },
+  { key: 'summarize', get label() { return dn('Tóm tắt'); } },
+  { key: 'checklist', get label() { return dn('Chuyển thành checklist'); } },
+  { key: 'tasks', get label() { return dn('Rút trích nhiệm vụ'); } },
+  { key: 'table', get label() { return dn('Tạo bảng'); } },
+  { key: 'command_sheet', get label() { return dn('Chuyển thành Sổ lệnh'); } },
+  { key: 'translate_en', get label() { return dn('Dịch sang tiếng Anh'); } },
+  { key: 'translate_vi', get label() { return dn('Dịch sang tiếng Việt'); } },
 ];
 
 export default function NoteAiMenu({ editor }: { editor: Editor }) {
@@ -51,13 +52,13 @@ export default function NoteAiMenu({ editor }: { editor: Editor }) {
   const run = async (action: string) => {
     const { from, to } = editor.state.selection;
     const selection = editor.state.doc.textBetween(from, to, '\n');
-    if (!selection.trim()) { toast.error('Chưa chọn đoạn chữ nào'); return; }
+    if (!selection.trim()) { toast.error(dn('Chưa chọn đoạn chữ nào')); return; }
 
     setBusy(action);
     try {
       const res = await notesApi.aiAssist(action, selection);
       const { text, nodes } = res.data.data;
-      if (!text) { toast.error('AI không trả về nội dung'); return; }
+      if (!text) { toast.error(dn('AI không trả về nội dung')); return; }
 
       // Một đoạn văn duy nhất ⇒ chèn phần NỘI DÒNG của nó, để thay chữ ngay
       // trong câu mà không tách đoạn. Nhiều khối (bảng, danh sách…) ⇒ chèn khối.
@@ -83,7 +84,7 @@ export default function NoteAiMenu({ editor }: { editor: Editor }) {
       // Hiện đúng câu backend trả về: "hết hạn mức hôm nay" và "đoạn chọn quá
       // dài" cần hai cách xử lý khác nhau, gộp thành "AI lỗi" thì người dùng
       // không biết phải làm gì.
-      toast.error(message || 'Không gọi được AI');
+      toast.error(message || dn('Không gọi được AI'));
     } finally {
       setBusy(null);
     }
@@ -93,8 +94,8 @@ export default function NoteAiMenu({ editor }: { editor: Editor }) {
     <span className="relative">
       <button
         type="button"
-        title="Nhờ AI"
-        aria-label="Nhờ AI"
+        title={dn('Nhờ AI')}
+        aria-label={dn('Nhờ AI')}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={`note-bubble__btn${open ? ' is-active' : ''}`}

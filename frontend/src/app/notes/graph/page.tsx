@@ -16,6 +16,8 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Loader2, Network, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { notesApi, type NoteReferenceGraph } from '@/lib/api';
+import { useTranslation } from '@/context/LocaleContext';
+import { dn } from '@/components/notes/dn';
 
 /** Trần số đốm vẽ ra. Mô phỏng là O(n²) mỗi vòng lặp. */
 const MAX_NODES = 400;
@@ -120,6 +122,7 @@ function layout(graph: NoteReferenceGraph): { nodes: Placed[]; edges: Array<[num
 }
 
 export default function NotesGraphPage() {
+  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [graph, setGraph] = useState<NoteReferenceGraph | null>(null);
   const [loading, setLoading] = useState(true);
@@ -129,7 +132,7 @@ export default function NotesGraphPage() {
   useEffect(() => {
     notesApi.getGraph()
       .then((res) => setGraph(res.data.data))
-      .catch(() => toast.error('Không tải được đồ thị'))
+      .catch(() => toast.error(dn('Không tải được đồ thị')))
       .finally(() => setLoading(false));
   }, []);
 
@@ -162,17 +165,17 @@ export default function NotesGraphPage() {
           <Link
             href="/notes"
             className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-300 dark:hover:bg-white/[0.06]"
-            aria-label="Quay lại Ghi chú"
+            aria-label={dn('Quay lại Ghi chú')}
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
           <h1 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100">
-            <Network className="h-5 w-5" aria-hidden="true" /> Đồ thị tri thức
+            <Network className="h-5 w-5" aria-hidden="true" /> {dn('Đồ thị tri thức')}
           </h1>
         </div>
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-          <label htmlFor="graph-search" className="sr-only">Tìm trang trong đồ thị</label>
+          <label htmlFor="graph-search" className="sr-only">{dn('Tìm trang trong đồ thị')}</label>
           <input
             id="graph-search"
             value={query}
@@ -190,24 +193,24 @@ export default function NotesGraphPage() {
       ) : !placed || placed.nodes.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 p-10 text-center dark:border-white/[0.08]">
           <Network className="mx-auto mb-3 h-9 w-9 text-slate-300" aria-hidden="true" />
-          <p className="text-sm text-slate-600 dark:text-slate-300">Chưa có trang nào.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{dn('Chưa có trang nào.')}</p>
           <p className="mt-1 text-xs text-slate-500">
-            Gõ <code className="rounded bg-slate-100 px-1 dark:bg-white/[0.08]">[[Tên trang]]</code> trong một ghi chú để tạo liên kết.
+            {dn('Gõ')} <code className="rounded bg-slate-100 px-1 dark:bg-white/[0.08]">{dn('[[Tên trang]]')}</code> {dn('trong một ghi chú để tạo liên kết.')}
           </p>
         </div>
       ) : (
         <>
           <p className="mb-2 text-xs text-slate-500">
-            {placed.nodes.length} trang · {placed.edges.length} liên kết
-            {isolated > 0 && <> · {isolated} trang chưa nối với gì</>}
-            {truncated > 0 && <> · đã ẩn {truncated} trang ít liên kết nhất</>}
+            {placed.nodes.length} trang · {placed.edges.length} {dn('liên kết')}
+            {isolated > 0 && <> · {isolated} {dn('trang chưa nối với gì')}</>}
+            {truncated > 0 && <> {dn('· đã ẩn')} {truncated} {dn('trang ít liên kết nhất')}</>}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0c0f14]">
             <svg
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               className="h-auto w-full min-w-[700px]"
               role="img"
-              aria-label={`Đồ thị ${placed.nodes.length} trang và ${placed.edges.length} liên kết`}
+              aria-label={dn('Đồ thị {0} trang và {1} liên kết', placed.nodes.length, placed.edges.length)}
             >
               {placed.edges.map(([a, b], i) => {
                 const na = placed.nodes[a]!;
@@ -238,14 +241,14 @@ export default function NotesGraphPage() {
                     className="cursor-pointer"
                   >
                     <circle r={r} fill={colorOf(node.subjectId)} />
-                    <title>{node.title || 'Không có tiêu đề'} · {node.degree} liên kết</title>
+                    <title>{node.title || dn('Không có tiêu đề')} · {node.degree} {dn('liên kết')}</title>
                     {(node.degree > 1 || hovered === node.id || (matches?.has(node.id) ?? false)) && (
                       <text
                         y={-r - 5}
                         textAnchor="middle"
                         className="pointer-events-none fill-slate-700 text-[11px] dark:fill-slate-200"
                       >
-                        {(node.title || 'Không có tiêu đề').slice(0, 24)}
+                        {(node.title || dn('Không có tiêu đề')).slice(0, 24)}
                       </text>
                     )}
                   </g>
@@ -254,8 +257,7 @@ export default function NotesGraphPage() {
             </svg>
           </div>
           <p className="mt-2 text-[11px] text-slate-500">
-            Bấm một đốm để mở trang. Rê chuột để làm nổi các trang nối với nó. Màu theo môn học,
-            đốm to là trang được nhắc tới nhiều.
+            {dn('Bấm một đốm để mở trang. Rê chuột để làm nổi các trang nối với nó. Màu theo môn học, đốm to là trang được nhắc tới nhiều.')}
           </p>
         </>
       )}

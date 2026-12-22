@@ -18,6 +18,7 @@
 import { Extension } from '@tiptap/core';
 import { Plugin, PluginKey, NodeSelection } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
+import { dn } from '@/components/notes/dn';
 
 export const blockHandleKey = new PluginKey('blockHandle');
 
@@ -108,15 +109,15 @@ export const BlockHandle = Extension.create({
           const add = document.createElement('button');
           add.type = 'button';
           add.className = 'note-block-handle__btn';
-          add.title = 'Chèn khối bên dưới';
-          add.setAttribute('aria-label', 'Chèn khối bên dưới');
+          add.title = dn('Chèn khối bên dưới');
+          add.setAttribute('aria-label', dn('Chèn khối bên dưới'));
           add.textContent = '+';
 
           const grip = document.createElement('button');
           grip.type = 'button';
           grip.className = 'note-block-handle__btn note-block-handle__grip';
-          grip.title = 'Kéo để di chuyển';
-          grip.setAttribute('aria-label', 'Kéo để di chuyển khối');
+          grip.title = dn('Kéo để di chuyển');
+          grip.setAttribute('aria-label', dn('Kéo để di chuyển khối'));
           grip.draggable = true;
           grip.textContent = '⠿';
 

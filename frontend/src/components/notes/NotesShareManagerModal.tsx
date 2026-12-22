@@ -19,6 +19,7 @@ import {
 import { toast } from 'sonner';
 import { noteShareApi, type NoteShare, type NoteSharePermission, type NoteShareRecipientMini } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { dn } from '@/components/notes/dn';
 
 interface NotesShareManagerModalProps {
   open: boolean;
@@ -58,7 +59,7 @@ export default function NotesShareManagerModal({
     setLoading(true);
     noteShareApi.listBySubject(subject.id)
       .then(r => setShares(r.data.data ?? []))
-      .catch(() => toast.error('Không tải được danh sách chia sẻ'))
+      .catch(() => toast.error(dn('Không tải được danh sách chia sẻ')))
       .finally(() => setLoading(false));
   }, [open, subject?.id]);
 
@@ -84,17 +85,17 @@ export default function NotesShareManagerModal({
   }, [searchQuery]);
 
   const revokeShare = async (share: NoteShare) => {
-    if (!confirm(`Thu hồi quyền truy cập của @${share.recipient?.username}?`)) return;
+    if (!confirm(dn('Thu hồi quyền truy cập của @{0}?', share.recipient?.username))) return;
     setRevokingId(share.id);
     const prev = shares;
     setShares(cur => cur.filter(s => s.id !== share.id));
     try {
       await noteShareApi.delete(share.id);
-      toast.success(`Đã thu hồi quyền của @${share.recipient?.username}`);
+      toast.success(dn('Đã thu hồi quyền của @{0}', share.recipient?.username));
       onChanged?.();
     } catch {
       setShares(prev);
-      toast.error('Không thể thu hồi');
+      toast.error(dn('Không thể thu hồi'));
     } finally {
       setRevokingId(null);
     }
@@ -114,10 +115,10 @@ export default function NotesShareManagerModal({
       setSelectedUser(null);
       setSearchQuery('');
       setSearchResults([]);
-      toast.success(`Đã chia sẻ với @${selectedUser.username}`);
+      toast.success(dn('Đã chia sẻ với @{0}', selectedUser.username));
       onChanged?.();
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? 'Không thể chia sẻ');
+      toast.error(err?.response?.data?.message ?? dn('Không thể chia sẻ'));
     } finally {
       setCreating(false);
     }
@@ -128,9 +129,9 @@ export default function NotesShareManagerModal({
     try {
       const response = await noteShareApi.update(share.id, { permission });
       setShares((current) => current.map((item) => item.id === share.id ? response.data.data : item));
-      toast.success('Đã cập nhật quyền truy cập');
+      toast.success(dn('Đã cập nhật quyền truy cập'));
       onChanged?.();
-    } catch { toast.error('Không thể cập nhật quyền'); }
+    } catch { toast.error(dn('Không thể cập nhật quyền')); }
     finally { setUpdatingId(null); }
   };
 
@@ -161,14 +162,14 @@ export default function NotesShareManagerModal({
                   <FolderOpen className="h-5 w-5 text-neon-violet" />
                 </div>
                 <div>
-                  <h2 id="notes-share-title" className="font-semibold text-text-primary">Chia sẻ ghi chú</h2>
+                  <h2 id="notes-share-title" className="font-semibold text-text-primary">{dn('Chia sẻ ghi chú')}</h2>
                   <p className="text-xs text-text-muted">{subject.emoji} {subject.name}</p>
                 </div>
               </div>
               <button
                 onClick={onClose}
                 className="p-2 rounded-lg hover:bg-white/5 text-text-muted hover:text-text-primary transition-colors"
-                aria-label="Đóng hộp thoại chia sẻ"
+                aria-label={dn('Đóng hộp thoại chia sẻ')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -179,7 +180,7 @@ export default function NotesShareManagerModal({
               {/* Current shares */}
               <div className="mb-4">
                 <h3 className="text-sm font-medium text-text-muted mb-3">
-                  Đã chia sẻ với ({shares.length} người)
+                  {dn('Đã chia sẻ với (')}{shares.length} {dn('người)')}
                 </h3>
 
                 {loading ? (
@@ -188,7 +189,7 @@ export default function NotesShareManagerModal({
                   </div>
                 ) : shares.length === 0 ? (
                   <div className="text-center py-6 text-text-muted text-sm">
-                    Chưa chia sẻ với ai
+                    {dn('Chưa chia sẻ với ai')}
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -220,7 +221,7 @@ export default function NotesShareManagerModal({
                         </div>
 
                         {/* Permission — editable by the owner, enforced again by backend. */}
-                        <label className="sr-only" htmlFor={`share-permission-${share.id}`}>Quyền của @{share.recipient?.username}</label>
+                        <label className="sr-only" htmlFor={`share-permission-${share.id}`}>{dn('Quyền của @')}{share.recipient?.username}</label>
                         <select
                           id={`share-permission-${share.id}`}
                           value={normalizePermission(share.permission)}
@@ -228,9 +229,9 @@ export default function NotesShareManagerModal({
                           onChange={(event) => updatePermission(share, event.target.value as NoteSharePermission)}
                           className="min-h-9 rounded-lg border border-darkborder bg-darkbg px-2 text-xs text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet disabled:opacity-50"
                         >
-                          <option value="viewer">Chỉ xem</option>
-                          <option value="commenter">Bình luận</option>
-                          <option value="editor">Chỉnh sửa</option>
+                          <option value="viewer">{dn('Chỉ xem')}</option>
+                          <option value="commenter">{dn('Bình luận')}</option>
+                          <option value="editor">{dn('Chỉnh sửa')}</option>
                         </select>
 
                         {/* Revoke button */}
@@ -238,8 +239,8 @@ export default function NotesShareManagerModal({
                           onClick={() => revokeShare(share)}
                           disabled={revokingId === share.id}
                           className="p-2 rounded-lg hover:bg-red-500/10 text-text-muted hover:text-red-400 transition-colors"
-                          title="Thu hồi quyền truy cập"
-                          aria-label={`Thu hồi quyền của @${share.recipient?.username}`}
+                          title={dn('Thu hồi quyền truy cập')}
+                          aria-label={dn('Thu hồi quyền của @{0}', share.recipient?.username)}
                         >
                           {revokingId === share.id ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -256,7 +257,7 @@ export default function NotesShareManagerModal({
               {/* Add new share */}
               {adding ? (
                 <div className="border-t border-darkborder pt-4 mt-4">
-                  <h3 className="text-sm font-medium text-text-muted mb-3">Chia sẻ với</h3>
+                  <h3 className="text-sm font-medium text-text-muted mb-3">{dn('Chia sẻ với')}</h3>
 
                   {/* User search */}
                   <div className="relative mb-3">
@@ -277,7 +278,7 @@ export default function NotesShareManagerModal({
                         </div>
                       ) : searchResults.length === 0 ? (
                         <div className="p-3 text-center text-text-muted text-sm">
-                          Không tìm thấy người dùng
+                          {dn('Không tìm thấy người dùng')}
                         </div>
                       ) : (
                         searchResults.map(user => (
@@ -324,7 +325,7 @@ export default function NotesShareManagerModal({
                         <span className="text-sm font-medium text-text-primary">@{selectedUser.username}</span>
                       </div>
                       <button
-                        aria-label="Bỏ chọn người này"
+                        aria-label={dn('Bỏ chọn người này')}
                         onClick={() => setSelectedUser(null)}
                         className="text-text-muted hover:text-text-primary"
                       >
@@ -339,7 +340,7 @@ export default function NotesShareManagerModal({
               {/* Permission select */}
               {adding && selectedUser && (
                 <div className="mb-3">
-                  <label className="text-xs text-text-muted mb-1.5 block">Quyền truy cập</label>
+                  <label className="text-xs text-text-muted mb-1.5 block">{dn('Quyền truy cập')}</label>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setNewPermission('viewer')}
@@ -350,7 +351,7 @@ export default function NotesShareManagerModal({
                           : 'border-darkborder text-text-muted hover:border-darkborder/80'
                       )}
                     >
-                      <Eye className="h-4 w-4" /> Xem
+                      <Eye className="h-4 w-4" /> {dn('Xem')}
                     </button>
                     <button
                       onClick={() => setNewPermission('commenter')}
@@ -361,7 +362,7 @@ export default function NotesShareManagerModal({
                           : 'border-darkborder text-text-muted hover:border-darkborder/80'
                       )}
                     >
-                      <MessageCircle className="h-4 w-4" /> Bình luận
+                      <MessageCircle className="h-4 w-4" /> {dn('Bình luận')}
                     </button>
                     <button
                       onClick={() => setNewPermission('editor')}
@@ -372,7 +373,7 @@ export default function NotesShareManagerModal({
                           : 'border-darkborder text-text-muted hover:border-darkborder/80'
                       )}
                     >
-                      <Edit3 className="h-4 w-4" /> Chỉnh sửa
+                      <Edit3 className="h-4 w-4" /> {dn('Chỉnh sửa')}
                     </button>
                   </div>
                 </div>
@@ -386,7 +387,7 @@ export default function NotesShareManagerModal({
                       onClick={() => { setAdding(false); setSelectedUser(null); setSearchQuery(''); }}
                       className="flex-1 py-2.5 rounded-xl border border-darkborder text-text-secondary hover:bg-darkcard/50 transition-colors"
                     >
-                      Hủy
+                      {dn('Hủy')}
                     </button>
                     <button
                       onClick={addShare}
@@ -398,7 +399,7 @@ export default function NotesShareManagerModal({
                       ) : (
                         <Send className="h-4 w-4" />
                       )}
-                      Chia sẻ
+                      {dn('Chia sẻ')}
                     </button>
                   </>
                 ) : (
@@ -407,7 +408,7 @@ export default function NotesShareManagerModal({
                     className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dashed border-darkborder text-text-muted hover:border-neon-violet hover:text-neon-violet transition-colors"
                   >
                     <UserPlus className="h-4 w-4" />
-                    Chia sẻ với người khác
+                    {dn('Chia sẻ với người khác')}
                   </button>
                 )}
               </div>

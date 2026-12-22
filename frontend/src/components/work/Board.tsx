@@ -50,7 +50,14 @@ const COL_W = 284;
 const laCot = (id: string | number) => typeof id === 'string' && id.startsWith('col:');
 const phimKanban = taoPhimKanban(laCot);
 /** Cột co giãn cho vừa màn hình: tối thiểu 260px (hẹp thì cuộn ngang), tối đa 380px. */
-const COL_STYLE = { flex: '1 0 0', minWidth: 260, maxWidth: 380 } as const;
+const COL_MIN = 260;
+const COL_GAP = 12;
+const COL_STYLE = { flex: '1 0 0', minWidth: COL_MIN, maxWidth: 380 } as const;
+/**
+ * Bề rộng tối thiểu của cả dải cột (px-4 hai bên). ĐỪNG dùng `min-w-max`: max-content của cột đo theo tiêu đề thẻ DÀI NHẤT,
+ * nên mỗi cột nở tới 380px và cột cuối bị đẩy khỏi màn 1440 dù 4 cột × 260px vẫn vừa (WEB-39, 22/12/2026).
+ */
+const rongBoard = (soCot: number) => soCot * COL_MIN + Math.max(0, soCot - 1) * COL_GAP + 32;
 
 // ─── Lưu lựa chọn theo dự án (localStorage có thể ném lỗi ở cửa sổ riêng tư) ──
 
@@ -482,7 +489,7 @@ export default function Board({ config, lk, data, visible, onOpen, toolbarLeadin
       <CardAgesCtx.Provider value={cardAges}>
       <DndContext sensors={sensors} collisionDetection={vungTha} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={onDragCancel}>
         <div ref={khungRef} className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
-          <div className="flex min-h-full min-w-max flex-col px-4 pb-4">
+          <div className="flex min-h-full flex-col px-4 pb-4" style={{ minWidth: rongBoard(config.boardColumns.length) }}>
             {/* Đầu cột — dính trên cùng khi cuộn dọc */}
             <div className="sticky top-0 z-[2] flex gap-3 bg-[var(--w-panel)] pb-1.5 pt-3">
               {config.boardColumns.map((col) => {

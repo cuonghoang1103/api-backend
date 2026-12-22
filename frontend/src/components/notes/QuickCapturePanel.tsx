@@ -24,12 +24,13 @@ import { toast } from 'sonner';
 import { Loader2, X, FileUp, GraduationCap, Keyboard, StickyNote } from 'lucide-react';
 import { ghiNhanhApi, type MauTrangKey } from '@/lib/api';
 import type { GhiNhanhMoDetail, GhiNhanhMode } from './QuickCaptureHost';
+import { dn } from '@/components/notes/dn';
 
 const NHAP_KEY = 'ghi-nhanh:nhap-v1';
 const NHOM = ['Terminal', 'Git', 'npm', 'HTML', 'CSS', 'JavaScript', 'SQL', 'Docker', 'Khác'];
 const MAU_GHI_CHU: { key: MauTrangKey; label: string }[] = [
-  { key: 'ghi-chu-bai-hoc', label: '📝 Ghi chú bài học' },
-  { key: 'nhat-ky-loi', label: '🐞 Nhật ký lỗi' },
+  { key: 'ghi-chu-bai-hoc', get label() { return dn('📝 Ghi chú bài học'); } },
+  { key: 'nhat-ky-loi', get label() { return dn('🐞 Nhật ký lỗi'); } },
 ];
 const MAX_MD_BYTES = 512 * 1024;
 
@@ -66,11 +67,11 @@ export function moGhiChu(noteId: number) {
   window.location.href = `/notes?note=${noteId}`;
 }
 
-function baoDaLuu(noteId: number, tenMon: string, loiNhan = 'Đã lưu vào') {
+function baoDaLuu(noteId: number, tenMon: string, loiNhan = dn('Đã lưu vào')) {
   // Thanh bên Notes (nếu đang mở) nghe sự kiện này để tải lại cây.
   try { window.dispatchEvent(new CustomEvent('notes:tai-lai-cay', { detail: { noteId } })); } catch { /* ignore */ }
   toast.success(`${loiNhan} ${tenMon}`, {
-    action: { label: 'Mở', onClick: () => moGhiChu(noteId) },
+    action: { label: dn('Mở'), onClick: () => moGhiChu(noteId) },
     duration: 6000,
   });
 }
@@ -181,24 +182,24 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
       onClose();
       baoDaLuu(note.id, subject.name);
     } catch (e) {
-      toast.error(loiApi(e, 'Không lưu được ghi nhanh'));
+      toast.error(loiApi(e, dn('Không lưu được ghi nhanh')));
     } finally { setDangLuu(false); }
   }, [b, dangLuu, onClose]);
 
   const luuLenh = useCallback(async () => {
     if (dangLuu) return;
     if (!b.lenh.trim()) { lenhRef.current?.focus(); return; }
-    if (!b.nghia.trim()) { toast.error('Ghi nghĩa của lệnh bằng lời của bạn'); return; }
+    if (!b.nghia.trim()) { toast.error(dn('Ghi nghĩa của lệnh bằng lời của bạn')); return; }
     setDangLuu(true);
     try {
       const r = await ghiNhanhApi.themLenh({ lenh: b.lenh, nghia: b.nghia, viDu: b.viDu, nhom: b.nhom, loi: b.loi });
       const giu = { ...TRONG, mode: 'so-lenh' as const, nhom: b.nhom };
       setB(giu); ghiNhap(giu);
-      baoDaLuu(r.data.data.noteId, '⌨️ Sổ lệnh', `Đã thêm “${b.lenh.trim()}” vào`);
+      baoDaLuu(r.data.data.noteId, dn('⌨️ Sổ lệnh'), dn('Đã thêm “{0}” vào', b.lenh.trim()));
       // Giữ ô mở để ghi lệnh tiếp — học terminal là ghi liền vài lệnh một lúc.
       requestAnimationFrame(() => lenhRef.current?.focus());
     } catch (e) {
-      toast.error(loiApi(e, 'Không thêm được lệnh'));
+      toast.error(loiApi(e, dn('Không thêm được lệnh')));
     } finally { setDangLuu(false); }
   }, [b, dangLuu]);
 
@@ -209,22 +210,22 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
       const so = await ghiNhanhApi.soLenh();
       await onOnThe(so.data.data.noteId);
     } catch (e) {
-      toast.error(loiApi(e, 'Không mở được Sổ lệnh'));
+      toast.error(loiApi(e, dn('Không mở được Sổ lệnh')));
     } finally { setDangTaoThe(false); }
   }, [dangTaoThe, onOnThe]);
 
   const nhapMd = useCallback(async (file: File | undefined) => {
     if (!file) return;
-    if (!/\.(md|markdown|txt)$/i.test(file.name)) { toast.error('Chỉ nhận file .md / .markdown / .txt'); return; }
-    if (file.size > MAX_MD_BYTES) { toast.error('File quá lớn (tối đa 512 KB)'); return; }
+    if (!/\.(md|markdown|txt)$/i.test(file.name)) { toast.error(dn('Chỉ nhận file .md / .markdown / .txt')); return; }
+    if (file.size > MAX_MD_BYTES) { toast.error(dn('File quá lớn (tối đa 512 KB)')); return; }
     setDangLuu(true);
     try {
       const markdown = await file.text();
       const r = await ghiNhanhApi.nhapMd({ filename: file.name, markdown });
       onClose();
-      baoDaLuu(r.data.data.note.id, r.data.data.subject.name, `Đã nhập "${r.data.data.note.title}" vào`);
+      baoDaLuu(r.data.data.note.id, r.data.data.subject.name, dn('Đã nhập "{0}" vào', r.data.data.note.title));
     } catch (e) {
-      toast.error(loiApi(e, 'Không nhập được file'));
+      toast.error(loiApi(e, dn('Không nhập được file')));
     } finally {
       setDangLuu(false);
       if (fileRef.current) fileRef.current.value = '';
@@ -242,7 +243,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
   return (
     <div
       role="dialog"
-      aria-label="Ghi nhanh"
+      aria-label={dn('Ghi nhanh')}
       className="fixed z-[110] left-4 right-4 sm:left-auto sm:right-6 sm:w-[420px] rounded-2xl border shadow-2xl"
       style={{
         bottom: 'calc(16px + var(--app-chrome-bottom, 0px) + env(safe-area-inset-bottom, 0px))',
@@ -254,7 +255,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
       }}
     >
       <div className="flex items-center gap-1 border-b px-3 py-2" style={{ borderColor: 'var(--border-color)' }}>
-        {([['ghi-chu', 'Ghi chú', StickyNote], ['so-lenh', 'Sổ lệnh', Keyboard]] as const).map(([m, label, Icon]) => (
+        {([['ghi-chu', dn('Ghi chú'), StickyNote], ['so-lenh', dn('Sổ lệnh'), Keyboard]] as const).map(([m, label, Icon]) => (
           <button
             key={m}
             type="button"
@@ -280,11 +281,11 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
           }}
           className="ml-auto rounded-lg px-2 py-1 text-[11px] font-medium hover:bg-black/5"
           style={{ color: 'var(--text-secondary)' }}
-          title={b.mode === 'so-lenh' ? 'Mở trang ⌨️ Sổ lệnh để xem mọi lệnh đã lưu' : 'Mở Sổ tay — 📥 Hộp thư nằm ở đầu cây'}
+          title={b.mode === 'so-lenh' ? dn('Mở trang ⌨️ Sổ lệnh để xem mọi lệnh đã lưu') : dn('Mở Sổ tay — 📥 Hộp thư nằm ở đầu cây')}
         >
-          {b.mode === 'so-lenh' ? 'Xem Sổ lệnh ↗' : 'Xem 📥 Hộp thư ↗'}
+          {b.mode === 'so-lenh' ? dn('Xem Sổ lệnh ↗') : dn('Xem 📥 Hộp thư ↗')}
         </button>
-        <button type="button" onClick={dong} className="ml-1 rounded-lg p-1.5 hover:bg-black/5" aria-label="Đóng (Esc)" style={{ color: 'var(--text-secondary)' }}>
+        <button type="button" onClick={dong} className="ml-1 rounded-lg p-1.5 hover:bg-black/5" aria-label={dn('Đóng (Esc)')} style={{ color: 'var(--text-secondary)' }}>
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -295,7 +296,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             value={b.title}
             onChange={(e) => sua({ title: e.target.value })}
             onKeyDown={onEnter(luuGhiChu)}
-            placeholder="Tiêu đề (tuỳ chọn)"
+            placeholder={dn('Tiêu đề (tuỳ chọn)')}
             maxLength={300}
             className={oNhap}
             style={oStyle}
@@ -305,7 +306,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             value={b.text}
             onChange={(e) => sua({ text: e.target.value })}
             onKeyDown={onEnter(luuGhiChu)}
-            placeholder={'Ghi gì đó… vd: `pwd` in ra thư mục đang đứng\nShift+Enter xuống dòng · Markdown dùng được'}
+            placeholder={dn('Ghi gì đó… vd: `pwd` in ra thư mục đang đứng\nShift+Enter xuống dòng · Markdown dùng được')}
             rows={5}
             maxLength={20000}
             className={`${oNhap} resize-y font-[inherit]`}
@@ -321,7 +322,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
                 style={b.template === m.key ? undefined : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
                 aria-pressed={b.template === m.key}
               >
-                Mẫu: {m.label}
+                {dn('Mẫu:')} {m.label}
               </button>
             ))}
             <button
@@ -330,7 +331,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
               className="rounded-full border px-2.5 py-1 text-[11px]"
               style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
             >
-              Mẫu: ⌨️ Sổ lệnh
+              {dn('Mẫu: ⌨️ Sổ lệnh')}
             </button>
           </div>
         </div>
@@ -342,7 +343,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
               value={b.lenh}
               onChange={(e) => sua({ lenh: e.target.value })}
               onKeyDown={onEnter(luuLenh)}
-              placeholder="Lệnh — vd: mkdir -p du-an"
+              placeholder={dn('Lệnh — vd: mkdir -p du-an')}
               maxLength={300}
               spellCheck={false}
               autoCapitalize="off"
@@ -355,9 +356,9 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
               onChange={(e) => sua({ nhom: e.target.value })}
               className="rounded-lg border px-2 text-sm"
               style={oStyle}
-              aria-label="Nhóm"
+              aria-label={dn('Nhóm')}
             >
-              {NHOM.map((n) => <option key={n} value={n}>{n}</option>)}
+              {NHOM.map((n) => <option key={n} value={n}>{n === 'Khác' ? dn('Khác') : n}</option>)}
             </select>
           </div>
           {(() => {
@@ -365,9 +366,9 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             if (!x) return null;
             return (
               <p className="px-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                Sẽ nằm trong nhóm <b>{b.nhom}</b> → lệnh <code className="font-mono">{x.goc}</code>
-                {x.co ? <> → tuỳ chọn <code className="font-mono">{x.co}</code></> : ' (dòng lệnh gốc)'}
-                {' '}· ghi trùng thì gộp vào dòng cũ
+                {dn('Sẽ nằm trong nhóm')} <b>{b.nhom}</b> {dn('→ lệnh')} <code className="font-mono">{x.goc}</code>
+                {x.co ? <> {dn('→ tuỳ chọn')} <code className="font-mono">{x.co}</code></> : dn(' (dòng lệnh gốc)')}
+                {' '}{dn('· ghi trùng thì gộp vào dòng cũ')}
               </p>
             );
           })()}
@@ -375,7 +376,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             value={b.nghia}
             onChange={(e) => sua({ nghia: e.target.value })}
             onKeyDown={onEnter(luuLenh)}
-            placeholder="Nghĩa (lời của bạn) — vd: tạo thư mục mới"
+            placeholder={dn('Nghĩa (lời của bạn) — vd: tạo thư mục mới')}
             maxLength={1000}
             className={oNhap}
             style={oStyle}
@@ -384,7 +385,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             value={b.viDu}
             onChange={(e) => sua({ viDu: e.target.value })}
             onKeyDown={onEnter(luuLenh)}
-            placeholder="Ví dụ (tuỳ chọn)"
+            placeholder={dn('Ví dụ (tuỳ chọn)')}
             maxLength={1000}
             className={`${oNhap} font-mono`}
             style={oStyle}
@@ -393,7 +394,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             value={b.loi}
             onChange={(e) => sua({ loi: e.target.value })}
             onKeyDown={onEnter(luuLenh)}
-            placeholder="Lỗi từng gặp (tuỳ chọn)"
+            placeholder={dn('Lỗi từng gặp (tuỳ chọn)')}
             maxLength={2000}
             className={oNhap}
             style={oStyle}
@@ -405,7 +406,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
             className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 px-2.5 py-1.5 text-xs font-medium text-teal-600 hover:bg-teal-500/20 disabled:opacity-60"
           >
             {dangTaoThe ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <GraduationCap className="h-3.5 w-3.5" />}
-            Ôn bằng flashcard
+            {dn('Ôn bằng flashcard')}
           </button>
         </div>
       )}
@@ -424,11 +425,11 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
           disabled={dangLuu}
           className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs hover:bg-black/5 disabled:opacity-60"
           style={{ color: 'var(--text-secondary)' }}
-          title="Nhập file Markdown (vd SO-TAY.md) thành một trang trong Hộp thư"
+          title={dn('Nhập file Markdown (vd SO-TAY.md) thành một trang trong Hộp thư')}
         >
-          <FileUp className="h-3.5 w-3.5" /> Nhập .md
+          <FileUp className="h-3.5 w-3.5" /> {dn('Nhập .md')}
         </button>
-        <span className="ml-auto hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>Enter lưu · Shift+Enter xuống dòng · Esc đóng</span>
+        <span className="ml-auto hidden text-[11px] sm:inline" style={{ color: 'var(--text-muted)' }}>{dn('Enter lưu · Shift+Enter xuống dòng · Esc đóng')}</span>
         <button
           type="button"
           onClick={() => void (b.mode === 'so-lenh' ? luuLenh() : luuGhiChu())}
@@ -436,7 +437,7 @@ export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: P
           className="flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500 disabled:opacity-60"
         >
           {dangLuu && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          {b.mode === 'so-lenh' ? 'Thêm lệnh' : 'Lưu'}
+          {b.mode === 'so-lenh' ? dn('Thêm lệnh') : dn('Lưu')}
         </button>
       </div>
     </div>

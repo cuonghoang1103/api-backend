@@ -1053,7 +1053,7 @@ export const workApi = {
     d<AiStoredAction>(api.patch(`${B}/projects/${pid}/ai/messages/${mid}/actions/${idx}`, { status })),
   // Lần chạy đầu: dữ liệu mẫu + danh sách Getting started
   onboarding: (pid: number) => d<OnboardingStatus>(api.get(`${B}/projects/${pid}/onboarding`)),
-  addSampleData: (pid: number) => d<{ issues: number; labels: number; sprintId: number | null; plans: number }>(api.post(`${B}/projects/${pid}/sample-data`, {}, { timeout: 120_000 })),
+  addSampleData: (pid: number, lang?: 'vi' | 'en') => d<{ issues: number; labels: number; sprintId: number | null; plans: number }>(api.post(`${B}/projects/${pid}/sample-data`, { lang }, { timeout: 120_000 })),
   removeSampleData: (pid: number) => d<{ issues: number; labels: number; sprintRemoved: boolean }>(api.delete(`${B}/projects/${pid}/sample-data`, { timeout: 60_000 })),
   aiQuick: (pid: number, body: { task: AiQuickTask; issueNumber?: number | null; pageNumber?: number | null; text?: string | null; threadId?: number | null; label?: string | null }) =>
     d<AiAnswer>(api.post(`${B}/projects/${pid}/ai/quick`, body, { timeout: AI_CHO_MS })),

@@ -20,6 +20,7 @@ import { CornerDownLeft, Loader2, Search, SlidersHorizontal, Zap, Network, FileP
 import { notesApi, type NotePaletteResult } from '@/lib/api';
 import type { NoteRecent, NoteSubjectTree } from '@/types';
 import { foldIncludes, foldVi, Highlight, isInboxSubject, relTime, subjectCrumb, subjectName } from './notesText';
+import { dn } from '@/components/notes/dn';
 
 const DEBOUNCE_MS = 150;
 const RECENT_KEY = 'notes:quickopen:recent'; // dùng lại khoá của NoteQuickOpen cũ
@@ -110,10 +111,10 @@ export default function NotesCommandPalette({
 
   const commands = useMemo<Item[]>(() => {
     const out: Item[] = [];
-    if (onQuickCapture) out.push({ type: 'command', key: 'cmd:capture', label: 'Ghi nhanh', icon: <Zap className="h-4 w-4 text-amber-500" />, hint: 'vào Hộp thư', run: onQuickCapture });
-    if (onNewPage) out.push({ type: 'command', key: 'cmd:new', label: 'Trang mới…', icon: <FilePlus2 className="h-4 w-4 text-teal-600" />, run: onNewPage });
-    if (onAdvancedSearch) out.push({ type: 'command', key: 'cmd:adv', label: 'Tìm nâng cao', icon: <SlidersHorizontal className="h-4 w-4" />, hint: 'lọc theo môn, thẻ', run: onAdvancedSearch });
-    out.push({ type: 'command', key: 'cmd:graph', label: 'Đồ thị liên kết', icon: <Network className="h-4 w-4" />, hint: '/notes/graph', run: () => { window.location.href = '/notes/graph'; } });
+    if (onQuickCapture) out.push({ type: 'command', key: 'cmd:capture', label: dn('Ghi nhanh'), icon: <Zap className="h-4 w-4 text-amber-500" />, hint: dn('vào Hộp thư'), run: onQuickCapture });
+    if (onNewPage) out.push({ type: 'command', key: 'cmd:new', label: dn('Trang mới…'), icon: <FilePlus2 className="h-4 w-4 text-teal-600" />, run: onNewPage });
+    if (onAdvancedSearch) out.push({ type: 'command', key: 'cmd:adv', label: dn('Tìm nâng cao'), icon: <SlidersHorizontal className="h-4 w-4" />, hint: dn('lọc theo môn, thẻ'), run: onAdvancedSearch });
+    out.push({ type: 'command', key: 'cmd:graph', label: dn('Đồ thị liên kết'), icon: <Network className="h-4 w-4" />, hint: '/notes/graph', run: () => { window.location.href = '/notes/graph'; } });
     return out;
   }, [onQuickCapture, onNewPage, onAdvancedSearch]);
 
@@ -135,7 +136,7 @@ export default function NotesCommandPalette({
       });
       return [
         ...(items.length ? [{ label: 'Gần đây', items }] : []),
-        { label: 'Lệnh', items: commands },
+        { label: dn('Lệnh'), items: commands },
       ];
     }
 
@@ -169,10 +170,10 @@ export default function NotesCommandPalette({
       notes = notes.slice(0, 20); subjects = subjects.slice(0, 6); chapters = chapters.slice(0, 8);
     }
     return [
-      ...(notes.length ? [{ label: 'Trang', items: notes }] : []),
-      ...(subjects.length ? [{ label: 'Môn', items: subjects }] : []),
-      ...(chapters.length ? [{ label: 'Chương', items: chapters }] : []),
-      ...(cmdHits.length ? [{ label: 'Lệnh', items: cmdHits }] : []),
+      ...(notes.length ? [{ label: dn('Trang'), items: notes }] : []),
+      ...(subjects.length ? [{ label: dn('Môn'), items: subjects }] : []),
+      ...(chapters.length ? [{ label: dn('Chương'), items: chapters }] : []),
+      ...(cmdHits.length ? [{ label: dn('Lệnh'), items: cmdHits }] : []),
     ];
   }, [q, server, tree, recent, opened, where, commands]);
 
@@ -206,7 +207,7 @@ export default function NotesCommandPalette({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Tìm trong Sổ tay"
+        aria-label={dn('Tìm trong Sổ tay')}
         onMouseDown={(e) => e.stopPropagation()}
         className="flex max-h-[76vh] w-full max-w-[640px] flex-col overflow-hidden rounded-xl border border-black/[0.08] bg-[var(--notes-surface,#fff)] text-[var(--notes-text,#1e293b)] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] dark:border-white/[0.1] dark:bg-[#12171f]"
       >
@@ -223,8 +224,8 @@ export default function NotesCommandPalette({
               else if (e.key === 'Enter') { e.preventDefault(); run(flat[active]); }
               else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); }
             }}
-            placeholder="Tìm trang, môn, chương, nội dung…"
-            aria-label="Từ khoá"
+            placeholder={dn('Tìm trang, môn, chương, nội dung…')}
+            aria-label={dn('Từ khoá')}
             role="combobox"
             aria-expanded="true"
             aria-controls="notes-palette-list"
@@ -238,12 +239,12 @@ export default function NotesCommandPalette({
         <div ref={listRef} id="notes-palette-list" role="listbox" className="min-h-0 flex-1 overflow-y-auto p-1.5">
           {flat.length === 0 ? (
             <div className="px-4 py-10 text-center text-[13px] text-slate-500">
-              {loading ? 'Đang tìm…' : <>Không tìm thấy gì cho “{text}”.<div className="mt-1 text-[12px] text-slate-400">Nội dung trang chỉ khớp khi gõ đủ dấu; tên trang/môn/chương thì gõ không dấu cũng được.</div></>}
+              {loading ? dn('Đang tìm…') : <>{dn('Không tìm thấy gì cho “')}{text}”.<div className="mt-1 text-[12px] text-slate-400">{dn('Nội dung trang chỉ khớp khi gõ đủ dấu; tên trang/môn/chương thì gõ không dấu cũng được.')}</div></>}
             </div>
           ) : groups.map((g) => (
             <div key={g.label} className="mb-1">
               <div className="flex items-center gap-1.5 px-2.5 pb-1 pt-2 text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-                {g.label === 'Gần đây' && <Clock className="h-3 w-3" />}{g.label}
+                {g.label === 'Gần đây' && <Clock className="h-3 w-3" />}{g.label === 'Gần đây' ? dn('Gần đây') : g.label}
               </div>
               {g.items.map((it) => {
                 idx += 1;
@@ -266,14 +267,14 @@ export default function NotesCommandPalette({
                       {it.type === 'note' && (
                         <>
                           <span className="flex min-w-0 items-baseline gap-2">
-                            <span className="truncate text-[13.5px] font-medium text-slate-900 dark:text-slate-100"><Highlight text={it.title || 'Không có tiêu đề'} q={text} /></span>
+                            <span className="truncate text-[13.5px] font-medium text-slate-900 dark:text-slate-100"><Highlight text={it.title || dn('Không có tiêu đề')} q={text} /></span>
                             {it.time && <span className="shrink-0 text-[11px] text-slate-400">{it.time}</span>}
                           </span>
                           {it.crumb && <span className="block truncate text-[11.5px] text-slate-500">{it.crumb}</span>}
                           {it.snippet && text && (
                             <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-slate-600 dark:text-slate-400">
                               {it.matchIn === 'ink' && (
-                                <span className="mr-1.5 inline-flex items-center rounded bg-amber-100 px-1 py-px align-[1px] text-[10px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200">✍️ chữ viết tay</span>
+                                <span className="mr-1.5 inline-flex items-center rounded bg-amber-100 px-1 py-px align-[1px] text-[10px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200">{dn('✍️ chữ viết tay')}</span>
                               )}
                               <Highlight text={it.snippet} q={text} />
                             </span>
@@ -308,10 +309,10 @@ export default function NotesCommandPalette({
         </div>
 
         <div className="flex items-center gap-3 border-t border-black/[0.07] px-4 py-2 text-[11px] text-slate-500 dark:border-white/[0.07]">
-          <span><Kbd>↑</Kbd><Kbd>↓</Kbd> chọn</span>
-          <span><Kbd>↵</Kbd> mở</span>
-          <span className="hidden sm:inline"><Kbd>Esc</Kbd> đóng</span>
-          <span className="ml-auto truncate">{text && !(server && server.q === text) ? 'Đang tìm trong nội dung…' : text ? 'Tên + nội dung' : 'Gõ để tìm'}</span>
+          <span><Kbd>↑</Kbd><Kbd>↓</Kbd> {dn('chọn')}</span>
+          <span><Kbd>↵</Kbd> {dn('mở')}</span>
+          <span className="hidden sm:inline"><Kbd>Esc</Kbd> {dn('đóng')}</span>
+          <span className="ml-auto truncate">{text && !(server && server.q === text) ? dn('Đang tìm trong nội dung…') : text ? dn('Tên + nội dung') : dn('Gõ để tìm')}</span>
         </div>
       </div>
     </div>

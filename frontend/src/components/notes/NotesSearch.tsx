@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, FileText, Loader2 } from 'lucide-react';
 import { notesApi } from '@/lib/api';
 import type { NoteSearchResult, NoteSubjectTree } from '@/types';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   open: boolean;
@@ -81,28 +82,28 @@ export default function NotesSearch({ open, onClose, subjects, onJump }: Props) 
                 className="min-w-0 flex-1 bg-transparent text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none"
               />
               {loading && <Loader2 className="h-4 w-4 animate-spin text-slate-500 dark:text-slate-500" />}
-              <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.05]" aria-label="Đóng"><X className="h-4 w-4" /></button>
+              <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.05]" aria-label={dn('Đóng')}><X className="h-4 w-4" /></button>
             </div>
 
             {/* Filters */}
             <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-white/[0.06] px-3 py-2">
               <select value={subjectId ?? ''} onChange={(e) => setSubjectId(e.target.value ? Number(e.target.value) : undefined)} className="rounded-md bg-slate-100 dark:bg-slate-800/60 px-2 py-1 text-[12px] text-slate-800 dark:text-slate-200 focus:outline-none">
-                <option value="">Mọi môn học</option>
+                <option value="">{dn('Mọi môn học')}</option>
                 {subjects.map((s) => <option key={s.id} value={s.id}>{s.emoji ? `${s.emoji} ` : ''}{s.name}</option>)}
               </select>
               {tags.length > 0 && (
                 <select value={tag ?? ''} onChange={(e) => setTag(e.target.value || undefined)} className="rounded-md bg-slate-100 dark:bg-slate-800/60 px-2 py-1 text-[12px] text-slate-800 dark:text-slate-200 focus:outline-none">
-                  <option value="">Mọi thẻ</option>
+                  <option value="">{dn('Mọi thẻ')}</option>
                   {tags.map((t) => <option key={t} value={t}>#{t}</option>)}
                 </select>
               )}
-              {(subjectId || tag) && <button onClick={() => { setSubjectId(undefined); setTag(undefined); }} className="rounded-md px-2 py-1 text-[12px] text-slate-500 dark:text-slate-500 hover:text-slate-800 dark:hover:text-slate-300">Xoá lọc</button>}
+              {(subjectId || tag) && <button onClick={() => { setSubjectId(undefined); setTag(undefined); }} className="rounded-md px-2 py-1 text-[12px] text-slate-500 dark:text-slate-500 hover:text-slate-800 dark:hover:text-slate-300">{dn('Xoá lọc')}</button>}
             </div>
 
             {/* Results */}
             <div className="max-h-[55vh] overflow-y-auto p-2">
               {results.length === 0 ? (
-                <p className="px-3 py-8 text-center text-[13px] text-slate-500 dark:text-slate-500 dark:text-slate-600">{q || subjectId || tag ? 'Không tìm thấy ghi chú phù hợp.' : 'Gõ để tìm trong toàn bộ ghi chú.'}</p>
+                <p className="px-3 py-8 text-center text-[13px] text-slate-500 dark:text-slate-500 dark:text-slate-600">{q || subjectId || tag ? dn('Không tìm thấy ghi chú phù hợp.') : dn('Gõ để tìm trong toàn bộ ghi chú.')}</p>
               ) : (
                 results.map((r) => {
                   const s = subjectName(r.subjectId);
@@ -115,7 +116,7 @@ export default function NotesSearch({ open, onClose, subjects, onJump }: Props) 
                       <FileText className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-300/70" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="truncate text-[13.5px] font-medium text-slate-900 dark:text-slate-100">{r.title || 'Không có tiêu đề'}</span>
+                          <span className="truncate text-[13.5px] font-medium text-slate-900 dark:text-slate-100">{r.title || dn('Không có tiêu đề')}</span>
                           {s && <span className="shrink-0 text-[10px] text-slate-500 dark:text-slate-500">{s.emoji ? `${s.emoji} ` : ''}{s.name}</span>}
                         </div>
                         {r.snippet && <p className="mt-0.5 line-clamp-2 text-[12px] text-slate-500 dark:text-slate-500">{r.snippet}</p>}

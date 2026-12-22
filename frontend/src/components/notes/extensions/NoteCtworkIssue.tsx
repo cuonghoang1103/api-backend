@@ -20,6 +20,7 @@ import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tip
 import { useEffect, useState } from 'react';
 import { CircleDashed } from 'lucide-react';
 import { notesApi, type CtworkIssueChip } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 export interface CtworkIssueAttrs {
   issueId: number | null;
@@ -119,7 +120,7 @@ function ChipView({ node }: NodeViewProps) {
       />
       <span className="font-medium tabular-nums">{key}</span>
       {title && <span className="truncate opacity-80">{title}</span>}
-      {gone && loaded && <span className="opacity-60">· (không truy cập được)</span>}
+      {gone && loaded && <span className="opacity-60">{dn('· (không truy cập được)')}</span>}
       {statusName && !gone && <span className="opacity-50">· {statusName}</span>}
     </>
   );
@@ -145,7 +146,7 @@ function ChipView({ node }: NodeViewProps) {
       ) : (
         <span
           className="inline-flex max-w-[22rem] items-center gap-1.5 rounded-[5px] border border-dashed border-slate-300 bg-slate-50 px-1.5 py-0.5 text-[12.5px] leading-tight text-slate-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400"
-          title={gone ? 'Thẻ CT Work này không còn truy cập được' : key}
+          title={gone ? dn('Thẻ CT Work này không còn truy cập được') : key}
         >
           {!loaded && <CircleDashed className="h-3 w-3 animate-spin opacity-50" />}
           {inner}

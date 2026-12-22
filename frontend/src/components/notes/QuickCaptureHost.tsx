@@ -27,6 +27,16 @@ import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/store/authStore';
 import { ghiNhanhApi } from '@/lib/api';
+import { taoDn } from '@/lib/dichKhu';
+
+/* Từ điển riêng, nhỏ: tệp này nằm trong gói chung của mọi trang nên không kéo theo từ điển Sổ tay. */
+const dn = taoDn({
+  'Đã tạo {0} thẻ mới · {1} thẻ trong Sổ lệnh': 'Created {0} new cards · {1} cards in the Command log',
+  'Đăng nhập để ghi nhanh vào sổ tay': 'Sign in to jot into your notebook',
+  'Đăng nhập': 'Sign in',
+  'Không tạo được thẻ ôn từ Sổ lệnh': 'Could not create review cards from the Command log',
+  'Ôn Sổ lệnh': 'Review Command log',
+});
 
 const QuickCapturePanel = dynamic(() => import('./QuickCapturePanel'), { ssr: false });
 const FlashcardReview = dynamic(() => import('./FlashcardReview'), { ssr: false });
@@ -53,7 +63,7 @@ export default function QuickCaptureHost() {
   const onOnThe = useCallback(async (noteId: number) => {
     const r = await ghiNhanhApi.taoThe(noteId);
     const { soThe, taoMoi } = r.data.data;
-    if (taoMoi > 0) toast.success(`Đã tạo ${taoMoi} thẻ mới · ${soThe} thẻ trong Sổ lệnh`);
+    if (taoMoi > 0) toast.success(dn('Đã tạo {0} thẻ mới · {1} thẻ trong Sổ lệnh', taoMoi, soThe));
     setOpen(false);
     setOnThe(noteId);
   }, []);
@@ -74,8 +84,8 @@ export default function QuickCaptureHost() {
     };
     const onEvent = (e: Event) => {
       if (!isAuthenticated) {
-        toast('Đăng nhập để ghi nhanh vào sổ tay', {
-          action: { label: 'Đăng nhập', onClick: () => { window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`; } },
+        toast(dn('Đăng nhập để ghi nhanh vào sổ tay'), {
+          action: { label: dn('Đăng nhập'), onClick: () => { window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`; } },
         });
         return;
       }
@@ -88,7 +98,7 @@ export default function QuickCaptureHost() {
       if (!isAuthenticated || !Number.isInteger(noteId) || noteId <= 0) return;
       onOnThe(noteId).catch((err: unknown) => {
         const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-        toast.error(msg || 'Không tạo được thẻ ôn từ Sổ lệnh');
+        toast.error(msg || dn('Không tạo được thẻ ôn từ Sổ lệnh'));
       });
     };
     window.addEventListener('keydown', onKey, true);
@@ -108,7 +118,7 @@ export default function QuickCaptureHost() {
       {onThe && (
         // Ngoài /notes không có lớp `.dark` của Notes nên các `dark:` trong
         // FlashcardReview không bật — nền sáng cố định cho khớp.
-        <div className="fixed inset-0 z-[80] flex flex-col bg-slate-50" role="dialog" aria-modal="true" aria-label="Ôn Sổ lệnh">
+        <div className="fixed inset-0 z-[80] flex flex-col bg-slate-50" role="dialog" aria-modal="true" aria-label={dn('Ôn Sổ lệnh')}>
           <FlashcardReview noteId={onThe} onClose={() => setOnThe(null)} />
         </div>
       )}

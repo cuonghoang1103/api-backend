@@ -11,6 +11,7 @@ import NoteEditor, {
   type NoteRealtimeEditorState,
   type NoteSavePatch,
 } from '@/components/notes/NoteEditor';
+import { dn } from '@/components/notes/dn';
 
 interface NoteRealtimeEditorProps {
   note: NoteFull;
@@ -102,7 +103,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
         // shown as a normal HTTP error instead of an opaque WebSocket close.
         let session = (await noteShareApi.getCollaborationToken(props.note.id)).data.data;
         if (cancelled) return;
-        if (!session.canEdit) throw new Error('Bạn không còn quyền chỉnh sửa ghi chú này');
+        if (!session.canEdit) throw new Error(dn('Bạn không còn quyền chỉnh sửa ghi chú này'));
 
         document = new Y.Doc();
         const localUser = {
@@ -129,7 +130,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
           }
           const next = (await noteShareApi.getCollaborationToken(props.note.id)).data.data;
           if (!next.canEdit) {
-            const message = 'Quyền chỉnh sửa của bạn vừa được thay đổi';
+            const message = dn('Quyền chỉnh sửa của bạn vừa được thay đổi');
             if (!cancelled) {
               setError(message);
               setBootState('error');
@@ -173,7 +174,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
           },
           onAuthenticationFailed: ({ reason }) => {
             if (cancelled) return;
-            setError(reason || 'Không thể xác thực phiên cộng tác');
+            setError(reason || dn('Không thể xác thực phiên cộng tác'));
             setBootState('error');
           },
         });
@@ -189,7 +190,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
         await provider.connect();
       } catch (caught) {
         if (cancelled) return;
-        setError(caught instanceof Error ? caught.message : 'Không thể mở phiên cộng tác');
+        setError(caught instanceof Error ? caught.message : dn('Không thể mở phiên cộng tác'));
         setBootState('error');
       }
     })();
@@ -216,7 +217,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
               className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200"
             >
               <WifiOff className="h-3 w-3" aria-hidden="true" />
-              Không nối được máy chủ cộng tác · đang lưu theo cách thường
+              {dn('Không nối được máy chủ cộng tác · đang lưu theo cách thường')}
             </span>
           </div>
           <NoteEditor {...props} />
@@ -241,7 +242,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
       <div className="mx-auto flex w-full max-w-[760px] items-center justify-center px-4 py-6">
         <div role="alert" className="w-full max-w-md rounded-2xl border border-amber-300/70 bg-amber-50 p-6 text-center shadow-sm dark:border-amber-400/20 dark:bg-amber-500/[0.08]">
           <AlertTriangle className="mx-auto h-8 w-8 text-amber-600 dark:text-amber-300" aria-hidden="true" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">Chưa mở được chế độ chỉnh sửa</h2>
+          <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">{dn('Chưa mở được chế độ chỉnh sửa')}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{error}</p>
           <div className="mt-5 flex justify-center">
             <button
@@ -249,10 +250,10 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
               onClick={() => setAttempt((value) => value + 1)}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 text-sm font-semibold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
             >
-              <RefreshCw className="h-4 w-4" aria-hidden="true" /> Thử lại
+              <RefreshCw className="h-4 w-4" aria-hidden="true" /> {dn('Thử lại')}
             </button>
           </div>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Bạn vẫn đọc được bản đã lưu bên dưới. Phần gõ tạm khoá để không ghi đè lên bản mới hơn.</p>
+          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{dn('Bạn vẫn đọc được bản đã lưu bên dưới. Phần gõ tạm khoá để không ghi đè lên bản mới hơn.')}</p>
         </div>
       </div>
       {banDoc}
@@ -265,7 +266,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
       <div className="mx-auto w-full max-w-[760px] px-4 pt-4 sm:px-6" role="status" aria-live="polite">
         <span className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
           <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600 motion-reduce:animate-none dark:text-teal-300" aria-hidden="true" />
-          Đang lấy bản mới nhất, bạn đọc trước nhé. Vài giây nữa là gõ được.
+          {dn('Đang lấy bản mới nhất, bạn đọc trước nhé. Vài giây nữa là gõ được.')}
         </span>
       </div>
       {banDoc}

@@ -47,6 +47,7 @@ import { NotesMenu, type MenuEntry } from './NotesMenu';
 import NotesNameInput from './NotesNameInput';
 import NoteMovePicker from './NoteMovePicker';
 import { foldIncludes, Highlight, isInboxSubject, subjectName } from './notesText';
+import { dn } from '@/components/notes/dn';
 
 export type NoteSidebarFilter = 'tree' | 'favorites' | 'archive' | 'needs-review' | 'trash';
 
@@ -99,7 +100,6 @@ const OPEN_KEY = 'notes-tree-open-v2';
 const PINNED_OPEN_KEY = 'notes-pinned-open';
 const sKey = (id: number) => `s:${id}`;
 const cKey = (id: number) => `c:${id}`;
-const UNTITLED = 'Không có tiêu đề';
 
 // ─── Kích thước — một chỗ để cả cây thẳng hàng ─────────────────
 const BASE_PAD = 6;
@@ -265,21 +265,21 @@ export default function NotesSidebar({
       anchor,
       align: 'end',
       items: [
-        ...(r ? [{ heading: `Tạo trong ${where}` }] : []),
+        ...(r ? [{ heading: dn('Tạo trong {0}', where) }] : []),
         {
-          key: 'note', label: 'Trang mới', icon: <FilePlus2 className="h-4 w-4" />,
-          hint: r ? (r.chapter ? 'trong chương' : 'trong môn') : 'tạo môn trước',
+          key: 'note', label: dn('Trang mới'), icon: <FilePlus2 className="h-4 w-4" />,
+          hint: r ? (r.chapter ? dn('trong chương') : dn('trong môn')) : dn('tạo môn trước'),
           disabled: !r,
           onSelect: () => r && startCreate({ kind: 'note', subjectId: r.subject.id, chapterId: r.chapter?.id ?? null }),
         },
         {
-          key: 'chapter', label: 'Chương mới', icon: <FolderPlus className="h-4 w-4" />,
-          hint: r ? 'trong môn' : 'tạo môn trước',
+          key: 'chapter', label: dn('Chương mới'), icon: <FolderPlus className="h-4 w-4" />,
+          hint: r ? dn('trong môn') : dn('tạo môn trước'),
           disabled: !r || (inbox !== null && r.subject.id === inbox.id),
           onSelect: () => r && startCreate({ kind: 'chapter', subjectId: r.subject.id }),
         },
         'divider',
-        { key: 'subject', label: 'Môn mới', icon: <Library className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'subject' }) },
+        { key: 'subject', label: dn('Môn mới'), icon: <Library className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'subject' }) },
       ],
     });
   };
@@ -287,39 +287,39 @@ export default function NotesSidebar({
   const subjectMenu = (s: NoteSubjectTree): MenuEntry[] => {
     const isInbox = inbox?.id === s.id;
     return [
-      { key: 'open', label: 'Mở trang môn', hint: 'tệp · bảng', icon: <PanelRight className="h-4 w-4" />, onSelect: () => cb.onOpenSubject(s.id) },
-      { key: 'new-note', label: 'Tạo trang trong môn', icon: <FilePlus2 className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'note', subjectId: s.id, chapterId: null }) },
-      ...(!isInbox ? [{ key: 'new-ch', label: 'Tạo chương', icon: <FolderPlus className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'chapter', subjectId: s.id }) }] : []),
+      { key: 'open', label: dn('Mở trang môn'), hint: dn('tệp · bảng'), icon: <PanelRight className="h-4 w-4" />, onSelect: () => cb.onOpenSubject(s.id) },
+      { key: 'new-note', label: dn('Tạo trang trong môn'), icon: <FilePlus2 className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'note', subjectId: s.id, chapterId: null }) },
+      ...(!isInbox ? [{ key: 'new-ch', label: dn('Tạo chương'), icon: <FolderPlus className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'chapter', subjectId: s.id }) }] : []),
       'divider',
       ...(!isInbox ? [
-        { key: 'rename', label: 'Đổi tên', icon: <Pencil className="h-4 w-4" />, onSelect: () => setRenaming(sKey(s.id)) },
-        { key: 'emoji', label: 'Đổi biểu tượng', icon: <Smile className="h-4 w-4" />, onSelect: () => setEmojiFor({ id: s.id, emoji: s.emoji || '📚' }) },
-        { key: 'pin', label: s.isPinned ? 'Bỏ ghim' : 'Ghim lên đầu', icon: s.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinSubject(s.id, !s.isPinned) },
-        { key: 'share', label: 'Chia sẻ…', icon: <Share2 className="h-4 w-4" />, onSelect: () => cb.onShareSubject(s) },
+        { key: 'rename', label: dn('Đổi tên'), icon: <Pencil className="h-4 w-4" />, onSelect: () => setRenaming(sKey(s.id)) },
+        { key: 'emoji', label: dn('Đổi biểu tượng'), icon: <Smile className="h-4 w-4" />, onSelect: () => setEmojiFor({ id: s.id, emoji: s.emoji || '📚' }) },
+        { key: 'pin', label: s.isPinned ? dn('Bỏ ghim') : dn('Ghim lên đầu'), icon: s.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinSubject(s.id, !s.isPinned) },
+        { key: 'share', label: dn('Chia sẻ…'), icon: <Share2 className="h-4 w-4" />, onSelect: () => cb.onShareSubject(s) },
         'divider' as const,
-        { key: 'del', label: 'Xoá môn', danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteSubject(s.id) },
+        { key: 'del', label: dn('Xoá môn'), danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteSubject(s.id) },
       ] : [
-        { key: 'share', label: 'Chia sẻ…', icon: <Share2 className="h-4 w-4" />, onSelect: () => cb.onShareSubject(s) },
+        { key: 'share', label: dn('Chia sẻ…'), icon: <Share2 className="h-4 w-4" />, onSelect: () => cb.onShareSubject(s) },
       ]),
     ];
   };
 
   const chapterMenu = (s: NoteSubjectTree, c: NoteChapterTree): MenuEntry[] => [
-    { key: 'new-note', label: 'Tạo trang trong chương', icon: <FilePlus2 className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'note', subjectId: s.id, chapterId: c.id }) },
+    { key: 'new-note', label: dn('Tạo trang trong chương'), icon: <FilePlus2 className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'note', subjectId: s.id, chapterId: c.id }) },
     'divider',
-    { key: 'rename', label: 'Đổi tên', icon: <Pencil className="h-4 w-4" />, onSelect: () => setRenaming(cKey(c.id)) },
-    { key: 'pin', label: c.isPinned ? 'Bỏ ghim' : 'Ghim', icon: c.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinChapter(c.id, !c.isPinned) },
+    { key: 'rename', label: dn('Đổi tên'), icon: <Pencil className="h-4 w-4" />, onSelect: () => setRenaming(cKey(c.id)) },
+    { key: 'pin', label: c.isPinned ? dn('Bỏ ghim') : 'Ghim', icon: c.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinChapter(c.id, !c.isPinned) },
     'divider',
-    { key: 'del', label: 'Xoá chương', danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteChapter(c.id) },
+    { key: 'del', label: dn('Xoá chương'), danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteChapter(c.id) },
   ];
 
   const noteMenu = (n: NoteSummary, subjectId: number, chapterId: number | null): MenuEntry[] => [
-    { key: 'open', label: 'Mở', icon: <ExternalLink className="h-4 w-4" />, onSelect: () => cb.onSelectNote(n.id) },
-    { key: 'rename', label: 'Đổi tên', icon: <Pencil className="h-4 w-4" />, onSelect: () => { openMany(chapterId ? [sKey(subjectId), cKey(chapterId)] : [sKey(subjectId)]); setRenaming(`n:${n.id}`); } },
-    { key: 'pin', label: n.isPinned ? 'Bỏ ghim' : 'Ghim', icon: n.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinNote(n.id, !n.isPinned) },
-    { key: 'move', label: 'Di chuyển tới…', icon: <FolderInput className="h-4 w-4" />, onSelect: () => setMoving({ id: n.id, title: n.title, subjectId, chapterId }) },
+    { key: 'open', label: dn('Mở'), icon: <ExternalLink className="h-4 w-4" />, onSelect: () => cb.onSelectNote(n.id) },
+    { key: 'rename', label: dn('Đổi tên'), icon: <Pencil className="h-4 w-4" />, onSelect: () => { openMany(chapterId ? [sKey(subjectId), cKey(chapterId)] : [sKey(subjectId)]); setRenaming(`n:${n.id}`); } },
+    { key: 'pin', label: n.isPinned ? dn('Bỏ ghim') : 'Ghim', icon: n.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinNote(n.id, !n.isPinned) },
+    { key: 'move', label: dn('Di chuyển tới…'), icon: <FolderInput className="h-4 w-4" />, onSelect: () => setMoving({ id: n.id, title: n.title, subjectId, chapterId }) },
     'divider',
-    { key: 'del', label: 'Chuyển vào Thùng rác', danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteNote(n.id) },
+    { key: 'del', label: dn('Chuyển vào Thùng rác'), danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteNote(n.id) },
   ];
 
   const showMenu = (key: string, anchor: HTMLElement, items: MenuEntry[]) => {
@@ -329,7 +329,7 @@ export default function NotesSidebar({
   // ─── Lọc cây ─────────────────────────────────────────────────
   const [treeQ, setTreeQ] = useState('');
   const filtering = treeQ.trim().length > 0;
-  const noteMatch = (n: NoteSummary) => foldIncludes(n.title || UNTITLED, treeQ);
+  const noteMatch = (n: NoteSummary) => foldIncludes(n.title || dn('Không có tiêu đề'), treeQ);
 
   // ─── Kéo-thả ─────────────────────────────────────────────────
   const [dragging, setDragging] = useState<{ label: string; icon: ReactNode } | null>(null);
@@ -365,9 +365,9 @@ export default function NotesSidebar({
             depth={depth}
             treeKey={key}
             noteId={n.id}
-            label={n.title || UNTITLED}
+            label={n.title || dn('Không có tiêu đề')}
             q={treeQ}
-            icon={<span className="text-[12.5px] leading-none opacity-90" title={(n.inkVersion ?? 0) > 0 ? 'Trang viết tay (iPad)' : undefined}>{(n.inkVersion ?? 0) > 0 ? '✍️' : '📄'}</span>}
+            icon={<span className="text-[12.5px] leading-none opacity-90" title={(n.inkVersion ?? 0) > 0 ? dn('Trang viết tay (iPad)') : undefined}>{(n.inkVersion ?? 0) > 0 ? '✍️' : '📄'}</span>}
             active={selectedNoteId === n.id}
             pinned={n.isPinned}
             menuOpen={menu?.key === key}
@@ -378,7 +378,7 @@ export default function NotesSidebar({
             onRename={(v) => { setRenaming(null); if (v !== n.title) cb.onRenameNote(n.id, v); }}
             onCancelRename={() => setRenaming(null)}
             onMenu={(el) => showMenu(key, el, noteMenu(n, subjectId, chapterId))}
-            onDragLabel={() => setDragging({ label: n.title || UNTITLED, icon: (n.inkVersion ?? 0) > 0 ? '✍️' : '📄' })}
+            onDragLabel={() => setDragging({ label: n.title || dn('Không có tiêu đề'), icon: (n.inkVersion ?? 0) > 0 ? '✍️' : '📄' })}
           />
         )}
       </SortableRow>
@@ -392,16 +392,16 @@ export default function NotesSidebar({
     let icon: ReactNode = null;
     if (c.kind === 'subject') {
       siblings = tree.map((s) => ({ id: s.id, name: s.name }));
-      placeholder = 'Tên môn mới…'; kindLabel = 'môn'; icon = '📚';
+      placeholder = dn('Tên môn mới…'); kindLabel = dn('môn'); icon = '📚';
     } else if (c.kind === 'chapter') {
       const s = tree.find((x) => x.id === c.subjectId);
       siblings = (s?.chapters ?? []).map((x) => ({ id: x.id, name: x.title }));
-      placeholder = 'Tên chương mới…'; kindLabel = 'chương'; icon = '📂';
+      placeholder = dn('Tên chương mới…'); kindLabel = dn('chương'); icon = '📂';
     } else {
       const s = tree.find((x) => x.id === c.subjectId);
       const list = c.chapterId ? s?.chapters.find((x) => x.id === c.chapterId)?.notes ?? [] : s?.notes ?? [];
-      siblings = list.map((x) => ({ id: x.id, name: x.title || UNTITLED }));
-      placeholder = 'Tên trang mới…'; kindLabel = 'trang'; icon = '📄';
+      siblings = list.map((x) => ({ id: x.id, name: x.title || dn('Không có tiêu đề') }));
+      placeholder = dn('Tên trang mới…'); kindLabel = dn('trang'); icon = '📄';
     }
     return (
       <NotesNameInput
@@ -474,7 +474,7 @@ export default function NotesSidebar({
               </SortableContext>
             </DndContext>
             {shownNotes.length === 0 && !(creating?.kind === 'note' && creating.chapterId === c.id) && (
-              <EmptyHint depth={2} onClick={() => startCreate({ kind: 'note', subjectId: s.id, chapterId: c.id })}>Chương trống — thêm trang</EmptyHint>
+              <EmptyHint depth={2} onClick={() => startCreate({ kind: 'note', subjectId: s.id, chapterId: c.id })}>{dn('Chương trống — thêm trang')}</EmptyHint>
             )}
           </Guide>
         )}
@@ -548,7 +548,7 @@ export default function NotesSidebar({
             </DndContext>
             {rootNotes.length === 0 && chapters.length === 0 && !creatingHere && (
               <EmptyHint depth={1} onClick={() => startCreate({ kind: 'note', subjectId: s.id, chapterId: null })}>
-                {isInbox ? 'Hộp thư trống — Ghi nhanh sẽ vào đây' : 'Môn trống — thêm trang'}
+                {isInbox ? dn('Hộp thư trống — Ghi nhanh sẽ vào đây') : dn('Môn trống — thêm trang')}
               </EmptyHint>
             )}
           </Guide>
@@ -561,14 +561,14 @@ export default function NotesSidebar({
   const pinnedItems = useMemo(() => {
     const out: { key: string; kind: 'subject' | 'chapter' | 'note'; label: string; sub: string; icon: ReactNode; subjectId: number; chapterId: number | null; note?: NoteSummary; chapter?: NoteChapterTree; subject: NoteSubjectTree }[] = [];
     tree.forEach((s) => {
-      if (s.isPinned && !isInboxSubject(s)) out.push({ key: sKey(s.id), kind: 'subject', label: s.name, sub: 'Môn', icon: s.emoji || '📚', subjectId: s.id, chapterId: null, subject: s });
+      if (s.isPinned && !isInboxSubject(s)) out.push({ key: sKey(s.id), kind: 'subject', label: s.name, sub: dn('Môn'), icon: s.emoji || '📚', subjectId: s.id, chapterId: null, subject: s });
       s.chapters.forEach((c) => {
         if (c.isPinned) out.push({ key: cKey(c.id), kind: 'chapter', label: c.title, sub: s.name, icon: '📂', subjectId: s.id, chapterId: c.id, chapter: c, subject: s });
       });
     });
     tree.forEach((s) => {
       const push = (n: NoteSummary, c: NoteChapterTree | null) => {
-        if (n.isPinned) out.push({ key: `n:${n.id}`, kind: 'note', label: n.title || UNTITLED, sub: c ? `${s.name} › ${c.title}` : s.name, icon: '📄', subjectId: s.id, chapterId: c?.id ?? null, note: n, subject: s });
+        if (n.isPinned) out.push({ key: `n:${n.id}`, kind: 'note', label: n.title || dn('Không có tiêu đề'), sub: c ? `${s.name} › ${c.title}` : s.name, icon: '📄', subjectId: s.id, chapterId: c?.id ?? null, note: n, subject: s });
       };
       s.notes.forEach((n) => push(n, null));
       s.chapters.forEach((c) => c.notes.forEach((n) => push(n, c)));
@@ -593,18 +593,18 @@ export default function NotesSidebar({
         <button
           type="button"
           onClick={cb.onGoHome}
-          title="Trang chủ Sổ tay"
+          title={dn('Trang chủ Sổ tay')}
           className="flex min-h-[32px] min-w-0 flex-1 items-center gap-1.5 rounded-md px-1.5 text-left hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
         >
           <Home className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-          <span className="truncate text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-600 dark:text-slate-400">Sổ tay</span>
+          <span className="truncate text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-600 dark:text-slate-400">{dn('Sổ tay')}</span>
         </button>
         {cb.onOpenSearch && (
           <button
             type="button"
             onClick={cb.onOpenSearch}
-            title="Tìm mọi nơi (⌘K / Ctrl+K)"
-            aria-label="Tìm kiếm"
+            title={dn('Tìm mọi nơi (⌘K / Ctrl+K)')}
+            aria-label={dn('Tìm kiếm')}
             className="flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-black/[0.05] hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-200 sm:h-8 sm:w-8"
           >
             <Search className="h-4 w-4" />
@@ -613,8 +613,8 @@ export default function NotesSidebar({
         <button
           type="button"
           onClick={() => openNotesHelp()}
-          title="Trợ giúp / Help (nhấn ?)"
-          aria-label="Trợ giúp"
+          title={dn('Trợ giúp / Help (nhấn ?)')}
+          aria-label={dn('Trợ giúp')}
           className="flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-black/[0.05] hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-200 sm:h-8 sm:w-8"
         >
           <CircleHelp className="h-4 w-4" />
@@ -626,14 +626,14 @@ export default function NotesSidebar({
           aria-expanded={menu?.key === 'new'}
           className="flex h-9 items-center gap-1 rounded-md bg-teal-600 pl-2 pr-1.5 text-[12.5px] font-semibold text-white shadow-sm hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 sm:h-8"
         >
-          <Plus className="h-4 w-4" /> Mới <ChevronDown className="h-3.5 w-3.5 opacity-80" />
+          <Plus className="h-4 w-4" /> {dn('Mới')} <ChevronDown className="h-3.5 w-3.5 opacity-80" />
         </button>
         {onClose && (
           <button
             onClick={onClose}
             className="flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-black/[0.05] dark:text-slate-400 dark:hover:bg-white/[0.06] md:hidden"
-            title="Đóng"
-            aria-label="Đóng"
+            title={dn('Đóng')}
+            aria-label={dn('Đóng')}
           >
             <X className="h-4 w-4" />
           </button>
@@ -642,11 +642,11 @@ export default function NotesSidebar({
 
       {/* ── Bộ lọc nhanh: hẹp thì xuống dòng (cuộn ngang giấu thanh cuộn ⇒ không ai thấy "Thùng rác") ── */}
       <div className="mb-1.5 flex flex-wrap items-center gap-1 px-2 pb-0.5">
-        <FilterPill active={filter === 'tree'} icon={<FolderTree className="h-3 w-3" />} label="Cây" onClick={() => cb.onChangeFilter('tree')} />
-        <FilterPill active={filter === 'favorites'} icon={<Star className="h-3 w-3" />} label="Yêu thích" onClick={() => cb.onChangeFilter('favorites')} />
-        <FilterPill active={filter === 'needs-review'} icon={<AlertCircle className="h-3 w-3" />} label="Cần ôn" onClick={() => cb.onChangeFilter('needs-review')} />
-        <FilterPill active={filter === 'archive'} icon={<Archive className="h-3 w-3" />} label="Lưu trữ" onClick={() => cb.onChangeFilter('archive')} />
-        <FilterPill active={filter === 'trash'} icon={<Trash2 className="h-3 w-3" />} label="Thùng rác" onClick={() => cb.onChangeFilter('trash')} />
+        <FilterPill active={filter === 'tree'} icon={<FolderTree className="h-3 w-3" />} label={dn('Cây')} onClick={() => cb.onChangeFilter('tree')} />
+        <FilterPill active={filter === 'favorites'} icon={<Star className="h-3 w-3" />} label={dn('Yêu thích')} onClick={() => cb.onChangeFilter('favorites')} />
+        <FilterPill active={filter === 'needs-review'} icon={<AlertCircle className="h-3 w-3" />} label={dn('Cần ôn')} onClick={() => cb.onChangeFilter('needs-review')} />
+        <FilterPill active={filter === 'archive'} icon={<Archive className="h-3 w-3" />} label={dn('Lưu trữ')} onClick={() => cb.onChangeFilter('archive')} />
+        <FilterPill active={filter === 'trash'} icon={<Trash2 className="h-3 w-3" />} label={dn('Thùng rác')} onClick={() => cb.onChangeFilter('trash')} />
       </div>
 
       {/* ── Lọc cây ── */}
@@ -667,12 +667,12 @@ export default function NotesSidebar({
                   if (id) cb.onSelectNote(id);
                 }
               }}
-              placeholder="Lọc cây…"
-              aria-label="Lọc cây theo tên môn, chương, trang"
+              placeholder={dn('Lọc cây…')}
+              aria-label={dn('Lọc cây theo tên môn, chương, trang')}
               className="min-h-[30px] min-w-0 flex-1 bg-transparent text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:outline-none dark:text-slate-200 dark:placeholder:text-slate-500"
             />
             {treeQ && (
-              <button type="button" onClick={() => setTreeQ('')} aria-label="Xoá lọc" className="flex h-6 w-6 items-center justify-center rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+              <button type="button" onClick={() => setTreeQ('')} aria-label={dn('Xoá lọc')} className="flex h-6 w-6 items-center justify-center rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
@@ -694,7 +694,7 @@ export default function NotesSidebar({
             {/* ── Đã ghim ── */}
             {!filtering && pinnedItems.length > 0 && (
               <section className="mb-2">
-                <SectionHeader onClick={togglePinnedOpen} open={pinnedOpen} icon={<Pin className="h-3 w-3 text-amber-500" />} label="Đã ghim" count={pinnedItems.length} />
+                <SectionHeader onClick={togglePinnedOpen} open={pinnedOpen} icon={<Pin className="h-3 w-3 text-amber-500" />} label={dn('Đã ghim')} count={pinnedItems.length} />
                 {pinnedOpen && pinnedItems.map((p) => (
                   <PinnedRow
                     key={`p-${p.key}`}
@@ -722,15 +722,15 @@ export default function NotesSidebar({
             )}
 
             {/* ── Môn học ── */}
-            <SectionHeader icon={<span className="text-[11px] leading-none">📚</span>} label="Môn học" count={subjects.length} />
+            <SectionHeader icon={<span className="text-[11px] leading-none">📚</span>} label={dn('Môn học')} count={subjects.length} />
             {creating?.kind === 'subject' && renderCreateInput(creating, 0)}
 
             {subjects.length === 0 && creating?.kind !== 'subject' && (
               <div className="px-3 py-8 text-center text-[12.5px] leading-relaxed text-slate-500">
                 <div className="mb-2 text-2xl">📚</div>
-                Chưa có môn học nào.
+                {dn('Chưa có môn học nào.')}
                 <button type="button" onClick={() => startCreate({ kind: 'subject' })} className="mt-2 block w-full rounded-md border border-dashed border-teal-500/40 px-3 py-1.5 text-teal-700 hover:bg-teal-500/10 dark:text-teal-300">
-                  + Tạo môn đầu tiên
+                  {dn('+ Tạo môn đầu tiên')}
                 </button>
               </div>
             )}
@@ -756,10 +756,10 @@ export default function NotesSidebar({
             {filtering && subjects.every((s) => !foldIncludes(s.name, treeQ) && !s.notes.some(noteMatch) && !s.chapters.some((c) => foldIncludes(c.title, treeQ) || c.notes.some(noteMatch)))
               && !(inbox && (inbox.notes.some(noteMatch) || inbox.chapters.some((c) => c.notes.some(noteMatch)))) && (
               <div className="px-3 py-6 text-center text-[12px] text-slate-500">
-                Không có gì trong cây khớp “{treeQ}”.
+                {dn('Không có gì trong cây khớp “')}{treeQ}”.
                 {cb.onOpenSearch && (
                   <button type="button" onClick={cb.onOpenSearch} className="mt-2 block w-full text-teal-700 hover:underline dark:text-teal-300">
-                    Tìm trong nội dung (⌘K)
+                    {dn('Tìm trong nội dung (⌘K)')}
                   </button>
                 )}
               </div>
@@ -772,18 +772,18 @@ export default function NotesSidebar({
         {filter !== 'tree' && (
           <div className="mb-2 px-0.5">
             <div className="mb-1 flex items-center gap-1.5 px-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-              {filter === 'favorites' && (<><Star className="h-3 w-3" /> Yêu thích</>)}
-              {filter === 'archive' && (<><Archive className="h-3 w-3" /> Lưu trữ</>)}
-              {filter === 'needs-review' && (<><AlertCircle className="h-3 w-3" /> Cần ôn</>)}
-              {filter === 'trash' && (<><Trash2 className="h-3 w-3" /> Thùng rác · tự xoá sau 30 ngày</>)}
+              {filter === 'favorites' && (<><Star className="h-3 w-3" /> {dn('Yêu thích')}</>)}
+              {filter === 'archive' && (<><Archive className="h-3 w-3" /> {dn('Lưu trữ')}</>)}
+              {filter === 'needs-review' && (<><AlertCircle className="h-3 w-3" /> {dn('Cần ôn')}</>)}
+              {filter === 'trash' && (<><Trash2 className="h-3 w-3" /> {dn('Thùng rác · tự xoá sau 30 ngày')}</>)}
               <span className="ml-auto tabular-nums">{filteredNotes.length}</span>
             </div>
             {filteredNotes.length === 0 ? (
               <div className="px-3 py-6 text-center text-[12px] text-slate-500">
-                {filter === 'favorites' && 'Chưa đánh dấu ghi chú nào.'}
-                {filter === 'archive' && 'Không có ghi chú trong lưu trữ.'}
-                {filter === 'needs-review' && 'Không có ghi chú cần ôn.'}
-                {filter === 'trash' && 'Thùng rác đang trống.'}
+                {filter === 'favorites' && dn('Chưa đánh dấu ghi chú nào.')}
+                {filter === 'archive' && dn('Không có ghi chú trong lưu trữ.')}
+                {filter === 'needs-review' && dn('Không có ghi chú cần ôn.')}
+                {filter === 'trash' && dn('Thùng rác đang trống.')}
               </div>
             ) : (
               filteredNotes.map((n) => (
@@ -794,9 +794,9 @@ export default function NotesSidebar({
                     selectedNoteId === n.id ? 'bg-teal-500/[0.12] text-teal-800 dark:text-teal-200' : 'text-slate-700 hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.05]'
                   }`}
                 >
-                  {filter === 'trash' ? <Trash2 className="h-3.5 w-3.5 shrink-0 text-rose-400" /> : (n.inkVersion ?? 0) > 0 ? <span className="w-3.5 shrink-0 text-center text-[12px] leading-none" title="Trang viết tay (iPad)">✍️</span> : <FileText className="h-3.5 w-3.5 shrink-0 opacity-60" />}
-                  <span className="min-w-0 flex-1 truncate">{n.title || UNTITLED}</span>
-                  {filter === 'trash' && n.deletedAt && <span className="shrink-0 text-[10.5px] text-slate-400">{trashDaysRemaining(n.deletedAt)} ngày</span>}
+                  {filter === 'trash' ? <Trash2 className="h-3.5 w-3.5 shrink-0 text-rose-400" /> : (n.inkVersion ?? 0) > 0 ? <span className="w-3.5 shrink-0 text-center text-[12px] leading-none" title={dn('Trang viết tay (iPad)')}>✍️</span> : <FileText className="h-3.5 w-3.5 shrink-0 opacity-60" />}
+                  <span className="min-w-0 flex-1 truncate">{n.title || dn('Không có tiêu đề')}</span>
+                  {filter === 'trash' && n.deletedAt && <span className="shrink-0 text-[10.5px] text-slate-400">{trashDaysRemaining(n.deletedAt)} {dn('ngày')}</span>}
                   {n.isFavorite && filter !== 'favorites' && <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400" />}
                   {n.needsReview && filter !== 'needs-review' && <AlertCircle className="h-3 w-3 shrink-0 text-rose-400" />}
                 </button>
@@ -941,7 +941,7 @@ function TreeRow({
           type="button"
           onClick={(e) => { e.stopPropagation(); onToggle?.(); }}
           className="flex h-6 w-4 shrink-0 items-center justify-center text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200"
-          aria-label={open ? 'Gập' : 'Mở'}
+          aria-label={open ? dn('Gập') : dn('Mở')}
           aria-expanded={open}
         >
           <ChevronRight className={`h-3.5 w-3.5 transition-transform duration-150 ${open ? 'rotate-90' : ''}`} />
@@ -968,7 +968,7 @@ function TreeRow({
             if (e.key === 'Enter') { e.preventDefault(); commit(); }
             if (e.key === 'Escape') { e.preventDefault(); onCancelRename(); }
           }}
-          aria-label="Đổi tên"
+          aria-label={dn('Đổi tên')}
           className="min-w-0 flex-1 rounded bg-[var(--notes-surface,#fff)] px-1 py-0.5 text-[13px] text-slate-900 ring-1 ring-teal-500/60 focus:outline-none dark:bg-slate-800 dark:text-slate-100"
         />
       ) : (
@@ -976,14 +976,14 @@ function TreeRow({
           type="button"
           onClick={onClick}
           onDoubleClick={onStartRename ? (e) => { e.preventDefault(); onStartRename(); } : undefined}
-          title={onStartRename ? `${label} — nhấp đúp để đổi tên` : label}
+          title={onStartRename ? dn('{0} — nhấp đúp để đổi tên', label) : label}
           className={`min-w-0 flex-1 truncate py-1 pl-0.5 text-left ${text}`}
         >
           <Highlight text={label} q={q} />
         </button>
       )}
 
-      {!editing && pinned && <Pin className="h-3 w-3 shrink-0 text-amber-500/80" aria-label="Đã ghim" />}
+      {!editing && pinned && <Pin className="h-3 w-3 shrink-0 text-amber-500/80" aria-label={dn('Đã ghim')} />}
       {!editing && typeof count === 'number' && count > 0 && (
         <span className="shrink-0 px-0.5 text-[11px] tabular-nums text-slate-400 group-hover:hidden dark:text-slate-500 [@media(hover:none)]:hidden">{count}</span>
       )}
@@ -994,8 +994,8 @@ function TreeRow({
           onClick={(e) => { e.stopPropagation(); onMenu(e.currentTarget); }}
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
-          title="Tuỳ chọn"
-          aria-label={`Tuỳ chọn cho ${label}`}
+          title={dn('Tuỳ chọn')}
+          aria-label={dn('Tuỳ chọn cho {0}', label)}
           aria-haspopup="menu"
           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-black/[0.07] hover:text-slate-900 focus-visible:opacity-100 dark:text-slate-400 dark:hover:bg-white/[0.1] dark:hover:text-slate-100 [@media(hover:none)]:opacity-100 ${
             menuOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
@@ -1024,8 +1024,8 @@ function SubjectIcon({ emoji, color, onClick }: { emoji: string | null; color: s
       type="button"
       onClick={(e) => { e.stopPropagation(); onClick(); }}
       onMouseDown={(e) => e.stopPropagation()}
-      title="Đổi biểu tượng"
-      aria-label="Đổi biểu tượng"
+      title={dn('Đổi biểu tượng')}
+      aria-label={dn('Đổi biểu tượng')}
       className="rounded-[6px] hover:ring-1 hover:ring-black/10 dark:hover:ring-white/15"
     >
       {inner}
@@ -1066,8 +1066,8 @@ function PinnedRow({ label, sub, icon, active, menuOpen, onClick, onUnpin, onMen
       <button
         type="button"
         onClick={onUnpin}
-        title="Bỏ ghim"
-        aria-label={`Bỏ ghim ${label}`}
+        title={dn('Bỏ ghim')}
+        aria-label={dn('Bỏ ghim {0}', label)}
         className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-amber-600 opacity-0 hover:bg-amber-500/15 focus-visible:opacity-100 group-hover:opacity-100 dark:text-amber-400 [@media(hover:none)]:opacity-100"
       >
         <PinOff className="h-3.5 w-3.5" />
@@ -1075,8 +1075,8 @@ function PinnedRow({ label, sub, icon, active, menuOpen, onClick, onUnpin, onMen
       <button
         type="button"
         onClick={(e) => onMenu(e.currentTarget)}
-        title="Tuỳ chọn"
-        aria-label={`Tuỳ chọn cho ${label}`}
+        title={dn('Tuỳ chọn')}
+        aria-label={dn('Tuỳ chọn cho {0}', label)}
         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-black/[0.07] focus-visible:opacity-100 dark:text-slate-400 dark:hover:bg-white/[0.1] [@media(hover:none)]:opacity-100 ${menuOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
       >
         <MoreHorizontal className="h-4 w-4" />
@@ -1133,8 +1133,8 @@ function EmojiPicker({ currentEmoji, onSelect, onClose }: { currentEmoji: string
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative z-10 max-h-80 w-80 overflow-y-auto rounded-xl border border-black/[0.08] bg-[var(--notes-surface,#fff)] p-3 shadow-2xl dark:border-white/10 dark:bg-[#161b23]">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-sm font-medium text-slate-700 dark:text-slate-200">Chọn biểu tượng môn</h3>
-          <button onClick={onClose} aria-label="Đóng" className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X className="h-4 w-4" /></button>
+          <h3 className="text-sm font-medium text-slate-700 dark:text-slate-200">{dn('Chọn biểu tượng môn')}</h3>
+          <button onClick={onClose} aria-label={dn('Đóng')} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X className="h-4 w-4" /></button>
         </div>
         <div className="grid grid-cols-8 gap-1">
           {FOLDER_EMOJIS.map((emoji, i) => (

@@ -17,6 +17,7 @@ import Link from 'next/link';
 import { CircleCheck, CircleDashed, Clock, Loader2, RefreshCw, SquareKanban } from 'lucide-react';
 import { noteDatabaseApi, type MyTask } from '@/lib/api';
 import { workApi } from '@/lib/work-api';
+import { dn } from '@/components/notes/dn';
 
 const DAY_MS = 86_400_000;
 
@@ -28,10 +29,10 @@ function dueLabel(due: string | null): { text: string; tone: 'late' | 'soon' | '
   // So theo NGÀY LỊCH: một việc hạn 23:00 hôm nay không được hiện là "trễ"
   // lúc 9 giờ sáng chỉ vì phép trừ mili giây ra số âm.
   const days = Math.floor(time / DAY_MS) - Math.floor(Date.now() / DAY_MS);
-  if (days < 0) return { text: `trễ ${-days} ngày`, tone: 'late' };
-  if (days === 0) return { text: 'hôm nay', tone: 'soon' };
-  if (days <= 2) return { text: `còn ${days} ngày`, tone: 'soon' };
-  return { text: `còn ${days} ngày`, tone: 'ok' };
+  if (days < 0) return { text: dn('trễ {0} ngày', -days), tone: 'late' };
+  if (days === 0) return { text: dn('hôm nay'), tone: 'soon' };
+  if (days <= 2) return { text: dn('còn {0} ngày', days), tone: 'soon' };
+  return { text: dn('còn {0} ngày', days), tone: 'ok' };
 }
 
 const TONE_CLASS = {
@@ -59,7 +60,7 @@ export default function MyTasksPanel({ onOpenDatabase }: { onOpenDatabase?: (dat
     return (
       <div className="space-y-3">
         <p className="flex items-center gap-2 px-3 py-6 text-[13px] text-slate-500">
-          <Loader2 size={14} className="animate-spin" aria-hidden /> Đang gom việc…
+          <Loader2 size={14} className="animate-spin" aria-hidden /> {dn('Đang gom việc…')}
         </p>
         <CtworkAssigned />
       </div>
@@ -73,8 +74,8 @@ export default function MyTasksPanel({ onOpenDatabase }: { onOpenDatabase?: (dat
    <div className="space-y-3">
     <section className="rounded-xl border border-slate-200 bg-white dark:border-white/[0.07] dark:bg-white/[0.02]">
       <header className="flex items-center gap-2 border-b border-slate-100 px-3 py-2 dark:border-white/[0.05]">
-        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Việc của tôi</h3>
-        <span className="text-[11.5px] text-slate-500">{visible.length} việc</span>
+        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{dn('Việc của tôi')}</h3>
+        <span className="text-[11.5px] text-slate-500">{visible.length} {dn('việc')}</span>
         <span className="ml-auto flex items-center gap-1">
           {doneCount > 0 && (
             <button
@@ -82,13 +83,13 @@ export default function MyTasksPanel({ onOpenDatabase }: { onOpenDatabase?: (dat
               onClick={() => setShowDone((v) => !v)}
               className="rounded px-1.5 py-0.5 text-[11.5px] text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"
             >
-              {showDone ? 'Ẩn việc xong' : `Hiện ${doneCount} việc đã xong`}
+              {showDone ? dn('Ẩn việc xong') : dn('Hiện {0} việc đã xong', doneCount)}
             </button>
           )}
           <button
             type="button"
             onClick={load}
-            aria-label="Tải lại"
+            aria-label={dn('Tải lại')}
             className="rounded p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"
           >
             <RefreshCw size={13} className={reloading ? 'animate-spin' : ''} />
@@ -101,8 +102,8 @@ export default function MyTasksPanel({ onOpenDatabase }: { onOpenDatabase?: (dat
           {/* Phân biệt "chưa có việc nào" với "đã xong hết" — hai chuyện khác
               hẳn nhau nhưng cùng ra một danh sách rỗng. */}
           {tasks.length === 0
-            ? 'Chưa có việc nào được gán cho bạn. Thêm cột "Người" vào một bảng rồi gán việc cho mình.'
-            : '🎉 Hết việc rồi.'}
+            ? dn('Chưa có việc nào được gán cho bạn. Thêm cột "Người" vào một bảng rồi gán việc cho mình.')
+            : dn('🎉 Hết việc rồi.')}
         </p>
       ) : (
         <ul className="divide-y divide-slate-100 dark:divide-white/[0.05]">
@@ -177,8 +178,8 @@ function CtworkAssigned() {
     <section className="rounded-xl border border-slate-200 bg-white dark:border-white/[0.07] dark:bg-white/[0.02]">
       <header className="flex items-center gap-2 border-b border-slate-100 px-3 py-2 dark:border-white/[0.05]">
         <SquareKanban size={15} className="text-slate-500" aria-hidden />
-        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">CT Work giao cho tôi</h3>
-        <span className="text-[11.5px] text-slate-500">{items.length} thẻ</span>
+        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{dn('CT Work giao cho tôi')}</h3>
+        <span className="text-[11.5px] text-slate-500">{items.length} {dn('thẻ')}</span>
       </header>
       <ul className="divide-y divide-slate-100 dark:divide-white/[0.05]">
         {items.map((it) => {

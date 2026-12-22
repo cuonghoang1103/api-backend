@@ -181,6 +181,19 @@ describe('CT Work — lần chạy đầu (DB)', { skip: !RUN }, () => {
     assert.equal((await call(lead, 'DELETE', `/projects/${pid}/sample-data`)).status, 400);
   });
 
+  it('dữ liệu mẫu theo ngôn ngữ giao diện: lang = vi ⇒ thẻ, mục tiêu sprint và tiêu chí tiếng Việt', async () => {
+    const { pid } = await mkProject('VIE', 'SWP391');
+    assert.equal((await call(lead, 'POST', `/projects/${pid}/sample-data`, { lang: 'vi' })).status, 201);
+    const all = await prisma.workIssue.findMany({ where: { projectId: pid }, select: { title: true, parentId: true, descriptionText: true, type: { select: { key: true } } } });
+    const story = all.find((i) => i.title === 'Đăng ký bằng email và mật khẩu');
+    assert.ok(story?.parentId, 'story vẫn nằm trong epic');
+    assert.match(story?.descriptionText ?? '', /Tiêu chí chấp nhận/);
+    assert.deepEqual(all.filter((i) => /^(Sign|Browse|Add|View|Reset|Log)\b/.test(i.title)), []);
+    const sp = await prisma.workSprint.findFirstOrThrow({ where: { projectId: pid, name: 'Sprint 1' } });
+    assert.match(sp.goal ?? '', /Khách/);
+    assert.equal((await call(lead, 'DELETE', `/projects/${pid}/sample-data`)).status, 200);
+  });
+
   it('không rải mẫu vào dự án đã có từ 3 thẻ', async () => {
     const { pid, cfg } = await mkProject('BUSY', 'BLANK');
     for (const t of ['a', 'b', 'c']) await call(lead, 'POST', `/projects/${pid}/issues`, { typeId: typeOf(cfg, 'TASK'), title: t });

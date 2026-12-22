@@ -21,6 +21,7 @@ import {
   type FilterOperator, type ViewConfig,
 } from '@/lib/noteDatabaseQuery';
 import { optionNames } from '@/lib/noteDatabaseValues';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   properties: NoteDatabaseProperty[];
@@ -59,35 +60,35 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
             value={config.search}
             onChange={(event) => patch({ search: event.target.value })}
             placeholder="Search this table…"
-            aria-label="Tìm trong bảng"
+            aria-label={dn('Tìm trong bảng')}
             className="w-40 rounded border border-slate-300 bg-white py-1 pl-7 pr-2 text-[12px] text-slate-800 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-500 dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
           />
         </div>
 
         <button type="button" onClick={() => toggle('filter')} className={chip(config.filters.length > 0)}>
-          <Filter size={13} /> Lọc{config.filters.length > 0 ? ` (${config.filters.length})` : ''}
+          <Filter size={13} /> {dn('Lọc')}{config.filters.length > 0 ? ` (${config.filters.length})` : ''}
         </button>
         <button type="button" onClick={() => toggle('sort')} className={chip(config.sorts.length > 0)}>
-          <ArrowDownUp size={13} /> Sắp xếp{config.sorts.length > 0 ? ` (${config.sorts.length})` : ''}
+          <ArrowDownUp size={13} /> {dn('Sắp xếp')}{config.sorts.length > 0 ? ` (${config.sorts.length})` : ''}
         </button>
         <button type="button" onClick={() => toggle('group')} className={chip(config.groupPropertyId !== null)}>
-          <Group size={13} /> Nhóm
+          <Group size={13} /> {dn('Nhóm')}
         </button>
         <button type="button" onClick={() => toggle('columns')} className={chip(config.hiddenPropertyIds.length > 0)}>
-          <SlidersHorizontal size={13} /> Cột{config.hiddenPropertyIds.length > 0 ? ` (ẩn ${config.hiddenPropertyIds.length})` : ''}
+          <SlidersHorizontal size={13} /> {dn('Cột')}{config.hiddenPropertyIds.length > 0 ? dn(' (ẩn {0})', config.hiddenPropertyIds.length) : ''}
         </button>
 
         {/* Nói rõ đã giấu bao nhiêu dòng. Không có dòng này thì một bộ lọc bỏ
             quên trông y hệt như dữ liệu bị mất, và đó là lúc người dùng hoảng. */}
         {shown !== total && (
           <span className="ml-auto text-[11.5px] text-amber-700 dark:text-amber-300">
-            Hiện {shown}/{total} dòng
+            {dn('Hiện')} {shown}/{total} {dn('dòng')}
             <button
               type="button"
               onClick={() => patch({ filters: [], search: '' })}
               className="ml-1.5 underline underline-offset-2 hover:no-underline"
             >
-              bỏ lọc
+              {dn('bỏ lọc')}
             </button>
           </span>
         )}
@@ -97,7 +98,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
         <div className="space-y-1.5 border-t border-slate-100 px-3 py-2 dark:border-white/[0.05]">
           {config.filters.length > 1 && (
             <div className="flex items-center gap-1 text-[11.5px] text-slate-500">
-              Khớp
+              {dn('Khớp')}
               {(['and', 'or'] as const).map((join) => (
                 <button
                   key={join}
@@ -105,7 +106,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
                   onClick={() => patch({ filterJoin: join })}
                   className={`rounded px-1.5 py-0.5 ${config.filterJoin === join ? 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-200' : 'hover:bg-slate-100 dark:hover:bg-white/10'}`}
                 >
-                  {join === 'and' ? 'mọi điều kiện' : 'bất kỳ điều kiện'}
+                  {join === 'and' ? dn('mọi điều kiện') : dn('bất kỳ điều kiện')}
                 </button>
               ))}
             </div>
@@ -118,7 +119,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
               <div key={index} className="flex flex-wrap items-center gap-1">
                 <select
                   value={filter.propertyId}
-                  aria-label="Cột"
+                  aria-label={dn('Cột')}
                   onChange={(event) => {
                     const nextId = Number(event.target.value);
                     const nextProperty = properties.find((p) => p.id === nextId);
@@ -136,7 +137,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
 
                 <select
                   value={filter.operator}
-                  aria-label="Điều kiện"
+                  aria-label={dn('Điều kiện')}
                   onChange={(event) => {
                     const next = [...config.filters];
                     next[index] = { ...filter, operator: event.target.value as FilterOperator };
@@ -152,7 +153,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
                 {!isUnaryOperator(filter.operator) && (
                   <input
                     value={filter.value ?? ''}
-                    aria-label="Giá trị"
+                    aria-label={dn('Giá trị')}
                     type={property && ['DATE', 'CREATED_TIME', 'LAST_EDITED_TIME'].includes(property.type) ? 'date' : 'text'}
                     list={options.length > 0 ? `filter-opts-${property?.id}` : undefined}
                     onChange={(event) => {
@@ -171,7 +172,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
 
                 <button
                   type="button"
-                  aria-label="Xoá điều kiện"
+                  aria-label={dn('Xoá điều kiện')}
                   onClick={() => patch({ filters: config.filters.filter((_, i) => i !== index) })}
                   className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10"
                 >
@@ -190,7 +191,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
               }}
               className="flex items-center gap-1 rounded px-1.5 py-1 text-[12px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
             >
-              <Plus size={13} /> Thêm điều kiện
+              <Plus size={13} /> {dn('Thêm điều kiện')}
             </button>
           )}
         </div>
@@ -203,7 +204,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
               <span className="w-4 text-[11px] text-slate-400">{index + 1}</span>
               <select
                 value={sort.propertyId}
-                aria-label="Cột sắp xếp"
+                aria-label={dn('Cột sắp xếp')}
                 onChange={(event) => {
                   const next = [...config.sorts];
                   next[index] = { ...sort, propertyId: Number(event.target.value) };
@@ -215,7 +216,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
               </select>
               <select
                 value={sort.direction}
-                aria-label="Chiều sắp xếp"
+                aria-label={dn('Chiều sắp xếp')}
                 onChange={(event) => {
                   const next = [...config.sorts];
                   next[index] = { ...sort, direction: event.target.value as 'asc' | 'desc' };
@@ -223,12 +224,12 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
                 }}
                 className="rounded border border-slate-300 bg-white px-1.5 py-1 text-[12px] dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
               >
-                <option value="asc">Tăng dần</option>
-                <option value="desc">Giảm dần</option>
+                <option value="asc">{dn('Tăng dần')}</option>
+                <option value="desc">{dn('Giảm dần')}</option>
               </select>
               <button
                 type="button"
-                aria-label="Xoá mức sắp xếp"
+                aria-label={dn('Xoá mức sắp xếp')}
                 onClick={() => patch({ sorts: config.sorts.filter((_, i) => i !== index) })}
                 className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10"
               >
@@ -242,11 +243,11 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
               onClick={() => patch({ sorts: [...config.sorts, { propertyId: properties[0]!.id, direction: 'asc' }] })}
               className="flex items-center gap-1 rounded px-1.5 py-1 text-[12px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
             >
-              <Plus size={13} /> Thêm mức sắp xếp
+              <Plus size={13} /> {dn('Thêm mức sắp xếp')}
             </button>
           )}
           {config.sorts.length > 1 && (
-            <p className="text-[11px] text-slate-400">Mức 1 quyết định trước; các mức sau chỉ dùng khi hoà.</p>
+            <p className="text-[11px] text-slate-400">{dn('Mức 1 quyết định trước; các mức sau chỉ dùng khi hoà.')}</p>
           )}
         </div>
       )}
@@ -255,16 +256,16 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
         <div className="border-t border-slate-100 px-3 py-2 dark:border-white/[0.05]">
           <select
             value={config.groupPropertyId ?? ''}
-            aria-label="Nhóm theo cột"
+            aria-label={dn('Nhóm theo cột')}
             onChange={(event) => patch({ groupPropertyId: event.target.value === '' ? null : Number(event.target.value) })}
             className="rounded border border-slate-300 bg-white px-1.5 py-1 text-[12px] dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
           >
-            <option value="">Không nhóm</option>
+            <option value="">{dn('Không nhóm')}</option>
             {groupable.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
           {groupable.length === 0 && (
             <p className="mt-1 text-[11px] text-slate-400">
-              Chưa có cột nào nhóm được. Nhóm theo cột Một lựa chọn, Trạng thái, Ô đánh dấu, Văn bản hoặc Người.
+              {dn('Chưa có cột nào nhóm được. Nhóm theo cột Một lựa chọn, Trạng thái, Ô đánh dấu, Văn bản hoặc Người.')}
             </p>
           )}
         </div>
@@ -292,7 +293,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
                       ? 'bg-slate-100 text-slate-400 line-through dark:bg-white/[0.06] dark:text-slate-500'
                       : 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-200'
                 }`}
-                title={property.isTitle ? 'Cột tiêu đề luôn hiện' : hidden ? 'Bấm để hiện' : 'Bấm để ẩn'}
+                title={property.isTitle ? dn('Cột tiêu đề luôn hiện') : hidden ? dn('Bấm để hiện') : dn('Bấm để ẩn')}
               >
                 {property.name}
               </button>

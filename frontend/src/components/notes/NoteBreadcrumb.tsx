@@ -15,6 +15,7 @@
  * phần tử cuối để biết id cha, còn cả chuỗi thì bỏ đi. Ở đây chỉ vẽ ra.
  */
 import { ChevronRight } from 'lucide-react';
+import { dn } from '@/components/notes/dn';
 
 export interface BreadcrumbEntry { id: number; title: string }
 
@@ -36,7 +37,7 @@ export default function NoteBreadcrumb({
     trail.length > 4 ? [trail[0]!, 'gap', trail[trail.length - 2]!, trail[trail.length - 1]!] : trail;
 
   return (
-    <nav aria-label="Đường dẫn trang" className="mb-1 flex flex-wrap items-center gap-0.5 text-[11.5px] text-slate-500 dark:text-slate-400">
+    <nav aria-label={dn('Đường dẫn trang')} className="mb-1 flex flex-wrap items-center gap-0.5 text-[11.5px] text-slate-500 dark:text-slate-400">
       {subjectName && (
         <>
           <span className="max-w-[10rem] truncate">{subjectName}</span>
@@ -46,14 +47,14 @@ export default function NoteBreadcrumb({
       {shown.map((entry, index) => (
         <span key={entry === 'gap' ? `gap-${index}` : entry.id} className="flex items-center gap-0.5">
           {entry === 'gap' ? (
-            <span className="px-0.5" aria-label="còn nữa">…</span>
+            <span className="px-0.5" aria-label={dn('còn nữa')}>…</span>
           ) : (
             <button
               type="button"
               onClick={() => onOpen(entry.id)}
               className="max-w-[12rem] truncate rounded px-1 py-0.5 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-white/10 dark:hover:text-slate-100"
             >
-              {entry.title || 'Không có tiêu đề'}
+              {entry.title || dn('Không có tiêu đề')}
             </button>
           )}
           {index < shown.length - 1 && <ChevronRight size={11} className="shrink-0 opacity-50" aria-hidden />}

@@ -12,6 +12,7 @@ import { createPortal } from 'react-dom';
 import { Check, Search, X } from 'lucide-react';
 import type { NoteSubjectTree } from '@/types';
 import { foldIncludes, Highlight, isInboxSubject, subjectName } from './notesText';
+import { dn } from '@/components/notes/dn';
 
 interface Target { subjectId: number; chapterId: number | null; label: string; sub?: string; emoji: string; depth: 0 | 1 }
 
@@ -43,7 +44,7 @@ export default function NoteMovePicker({
     const ordered = [...tree].sort((a, b) => Number(isInboxSubject(a)) - Number(isInboxSubject(b)));
     for (const s of ordered) {
       const emoji = isInboxSubject(s) ? '📥' : s.emoji || '📚';
-      all.push({ subjectId: s.id, chapterId: null, label: subjectName(s), sub: 'Gốc của môn', emoji, depth: 0 });
+      all.push({ subjectId: s.id, chapterId: null, label: subjectName(s), sub: dn('Gốc của môn'), emoji, depth: 0 });
       for (const c of s.chapters) all.push({ subjectId: s.id, chapterId: c.id, label: c.title, sub: subjectName(s), emoji: '📂', depth: 1 });
     }
     if (!q.trim()) return all;
@@ -61,7 +62,7 @@ export default function NoteMovePicker({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Di chuyển trang"
+        aria-label={dn('Di chuyển trang')}
         onMouseDown={(e) => e.stopPropagation()}
         className="w-full max-w-md overflow-hidden rounded-xl border border-black/[0.08] bg-[var(--notes-surface,#fff)] text-[var(--notes-text,#1e293b)] shadow-2xl dark:border-white/[0.1] dark:bg-[#12171f]"
       >
@@ -78,15 +79,15 @@ export default function NoteMovePicker({
               if (e.key === 'Enter') { e.preventDefault(); pick(targets[active]); }
               if (e.key === 'Escape') { e.preventDefault(); onClose(); }
             }}
-            placeholder={`Chuyển “${noteTitle || 'Không có tiêu đề'}” tới…`}
+            placeholder={dn('Chuyển “{0}” tới…', noteTitle || dn('Không có tiêu đề'))}
             className="min-h-[46px] min-w-0 flex-1 bg-transparent text-[14px] placeholder:text-slate-400 focus:outline-none"
           />
-          <button type="button" onClick={onClose} aria-label="Đóng" className="flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.06]">
+          <button type="button" onClick={onClose} aria-label={dn('Đóng')} className="flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.06]">
             <X className="h-4 w-4" />
           </button>
         </div>
         <ul className="max-h-[50vh] overflow-y-auto p-1">
-          {targets.length === 0 && <li className="px-3 py-6 text-center text-[13px] text-slate-500">Không có môn/chương nào khớp.</li>}
+          {targets.length === 0 && <li className="px-3 py-6 text-center text-[13px] text-slate-500">{dn('Không có môn/chương nào khớp.')}</li>}
           {targets.map((t, i) => {
             const isCur = current && current.subjectId === t.subjectId && current.chapterId === t.chapterId;
             return (
@@ -106,9 +107,9 @@ export default function NoteMovePicker({
                     <Highlight text={t.label} q={q} />
                   </span>
                   {isCur ? (
-                    <span className="flex shrink-0 items-center gap-1 text-[11px] text-slate-500"><Check className="h-3 w-3" /> Đang ở đây</span>
+                    <span className="flex shrink-0 items-center gap-1 text-[11px] text-slate-500"><Check className="h-3 w-3" /> {dn('Đang ở đây')}</span>
                   ) : t.depth === 0 ? (
-                    <span className="shrink-0 text-[11px] text-slate-400">gốc môn</span>
+                    <span className="shrink-0 text-[11px] text-slate-400">{dn('gốc môn')}</span>
                   ) : null}
                 </button>
               </li>

@@ -7,6 +7,8 @@ import { noteShareApi, type NoteAccessRole, type NoteComment } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import MentionAutocomplete, { type MentionSuggestion } from '@/components/social/MentionAutocomplete';
 import AnhDaiDien from '@/components/common/AnhDaiDien';
+import { vungNgay } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   noteId: number;
@@ -20,7 +22,7 @@ function nameOf(comment: NoteComment) {
 }
 
 function timeLabel(value: string) {
-  return new Date(value).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+  return new Date(value).toLocaleString(vungNgay(), { dateStyle: 'short', timeStyle: 'short' });
 }
 
 export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, onClose }: Props) {
@@ -46,7 +48,7 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
 
   useEffect(() => {
     setLoading(true);
-    load().catch(() => toast.error('Không tải được bình luận')).finally(() => setLoading(false));
+    load().catch(() => toast.error(dn('Không tải được bình luận'))).finally(() => setLoading(false));
   }, [load]);
 
   useEffect(() => {
@@ -75,8 +77,8 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
       if (replyTo) setExpanded((current) => new Set(current).add(replyTo.id));
       setReplyTo(null);
       await load();
-      toast.success(replyTo ? 'Đã gửi trả lời' : 'Đã thêm bình luận');
-    } catch { toast.error('Không thể gửi bình luận'); }
+      toast.success(replyTo ? dn('Đã gửi trả lời') : dn('Đã thêm bình luận'));
+    } catch { toast.error(dn('Không thể gửi bình luận')); }
     finally { setBusy(false); }
   };
 
@@ -85,16 +87,16 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
       if (thread.resolvedAt) await noteShareApi.reopenComment(thread.id);
       else await noteShareApi.resolveComment(thread.id);
       await load();
-    } catch { toast.error('Không thể cập nhật trạng thái thảo luận'); }
+    } catch { toast.error(dn('Không thể cập nhật trạng thái thảo luận')); }
   };
 
   const remove = async (comment: NoteComment) => {
-    if (!window.confirm('Xóa bình luận này? Các câu trả lời bên dưới cũng sẽ bị xóa.')) return;
+    if (!window.confirm(dn('Xóa bình luận này? Các câu trả lời bên dưới cũng sẽ bị xóa.'))) return;
     try {
       await noteShareApi.deleteComment(comment.id);
       await load();
-      toast.success('Đã xóa bình luận');
-    } catch { toast.error('Không thể xóa bình luận'); }
+      toast.success(dn('Đã xóa bình luận'));
+    } catch { toast.error(dn('Không thể xóa bình luận')); }
   };
 
   const addMention = (item: MentionSuggestion) => {
@@ -112,18 +114,18 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 dark:border-white/[0.07]">
           <div className="min-w-0">
             <h2 id="note-comments-title" className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              <MessageCircle className="h-4 w-4" /> Thảo luận
+              <MessageCircle className="h-4 w-4" /> {dn('Thảo luận')}
             </h2>
             <p className="mt-1 truncate text-xs text-slate-500">{noteTitle}</p>
           </div>
-          <button onClick={onClose} aria-label="Đóng bảng bình luận" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/[0.06]"><X className="h-4 w-4" /></button>
+          <button onClick={onClose} aria-label={dn('Đóng bảng bình luận')} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/[0.06]"><X className="h-4 w-4" /></button>
         </header>
 
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2 dark:border-white/[0.07]">
-          <span className="text-[11px] text-slate-500">{threads.length} luồng · quyền {permission}</span>
+          <span className="text-[11px] text-slate-500">{threads.length} {dn('luồng · quyền')} {permission}</span>
           <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
             <input type="checkbox" checked={includeResolved} onChange={(event) => setIncludeResolved(event.target.checked)} className="h-4 w-4 accent-teal-600" />
-            Hiện đã giải quyết
+            {dn('Hiện đã giải quyết')}
           </label>
         </div>
 
@@ -133,7 +135,7 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
           ) : threads.length === 0 ? (
             <div className="flex h-40 flex-col items-center justify-center text-center text-sm text-slate-500">
               <MessageCircle className="mb-2 h-7 w-7 opacity-40" />
-              Chưa có thảo luận nào trên trang này.
+              {dn('Chưa có thảo luận nào trên trang này.')}
             </div>
           ) : threads.map((thread) => {
             const replies = thread.replies ?? [];
@@ -144,10 +146,10 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
                 <CommentHeader comment={thread} />
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-800 dark:text-slate-200">{thread.content}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-1">
-                  {canComment && !thread.resolvedAt && <ActionButton onClick={() => { setReplyTo(thread); textareaRef.current?.focus(); }} icon={<Reply className="h-3.5 w-3.5" />} label="Trả lời" />}
-                  {canResolve && <ActionButton onClick={() => toggleResolved(thread)} icon={thread.resolvedAt ? <RotateCcw className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />} label={thread.resolvedAt ? 'Mở lại' : 'Giải quyết'} />}
-                  {(thread.authorId === currentUserId || permission === 'owner') && <ActionButton danger onClick={() => remove(thread)} icon={<Trash2 className="h-3.5 w-3.5" />} label="Xóa" />}
-                  {replies.length > 0 && <ActionButton onClick={() => setExpanded((current) => { const next = new Set(current); if (next.has(thread.id)) next.delete(thread.id); else next.add(thread.id); return next; })} icon={isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />} label={`${replies.length} trả lời`} />}
+                  {canComment && !thread.resolvedAt && <ActionButton onClick={() => { setReplyTo(thread); textareaRef.current?.focus(); }} icon={<Reply className="h-3.5 w-3.5" />} label={dn('Trả lời')} />}
+                  {canResolve && <ActionButton onClick={() => toggleResolved(thread)} icon={thread.resolvedAt ? <RotateCcw className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />} label={thread.resolvedAt ? dn('Mở lại') : dn('Giải quyết')} />}
+                  {(thread.authorId === currentUserId || permission === 'owner') && <ActionButton danger onClick={() => remove(thread)} icon={<Trash2 className="h-3.5 w-3.5" />} label={dn('Xóa')} />}
+                  {replies.length > 0 && <ActionButton onClick={() => setExpanded((current) => { const next = new Set(current); if (next.has(thread.id)) next.delete(thread.id); else next.add(thread.id); return next; })} icon={isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />} label={dn('{0} trả lời', replies.length)} />}
                 </div>
                 {isExpanded && replies.length > 0 && (
                   <div className="mt-3 space-y-3 border-l-2 border-slate-200 pl-3 dark:border-white/[0.08]">
@@ -155,7 +157,7 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
                       <div key={reply.id} data-note-comment-id={reply.id} className="rounded-lg bg-slate-50 p-2.5 dark:bg-black/15">
                         <CommentHeader comment={reply} />
                         <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-5 text-slate-700 dark:text-slate-300">{reply.content}</p>
-                        {reply.authorId === currentUserId && <div className="mt-1"><ActionButton danger onClick={() => remove(reply)} icon={<Trash2 className="h-3 w-3" />} label="Xóa" /></div>}
+                        {reply.authorId === currentUserId && <div className="mt-1"><ActionButton danger onClick={() => remove(reply)} icon={<Trash2 className="h-3 w-3" />} label={dn('Xóa')} /></div>}
                       </div>
                     ))}
                   </div>
@@ -170,11 +172,11 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
             <div className="relative">
               {replyTo && (
                 <div className="mb-2 flex items-center justify-between rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">
-                  <span>Đang trả lời {nameOf(replyTo)}</span>
-                  <button onClick={() => setReplyTo(null)} aria-label="Hủy trả lời"><X className="h-3.5 w-3.5" /></button>
+                  <span>{dn('Đang trả lời')} {nameOf(replyTo)}</span>
+                  <button onClick={() => setReplyTo(null)} aria-label={dn('Hủy trả lời')}><X className="h-3.5 w-3.5" /></button>
                 </div>
               )}
-              <label htmlFor="note-comment-draft" className="sr-only">Nội dung bình luận</label>
+              <label htmlFor="note-comment-draft" className="sr-only">{dn('Nội dung bình luận')}</label>
               <textarea
                 id="note-comment-draft"
                 ref={textareaRef}
@@ -186,13 +188,13 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
                 className="w-full resize-none rounded-xl border border-slate-300 bg-white p-3 pr-12 text-base text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-white/[0.1] dark:bg-black/20 dark:text-slate-100"
               />
               <MentionAutocomplete textareaRef={textareaRef} value={draft} onChange={setDraft} onPick={addMention} offsetY={4} />
-              <button onClick={submit} disabled={!draft.trim() || busy} aria-label="Gửi bình luận" className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-teal-600 text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-40">
+              <button onClick={submit} disabled={!draft.trim() || busy} aria-label={dn('Gửi bình luận')} className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-teal-600 text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-40">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </button>
-              {mentions.size > 0 && <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><AtSign className="h-3 w-3" /> {mentions.size} người sẽ được thông báo</p>}
+              {mentions.size > 0 && <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><AtSign className="h-3 w-3" /> {mentions.size} {dn('người sẽ được thông báo')}</p>}
             </div>
           ) : (
-            <p className="rounded-lg bg-slate-100 px-3 py-3 text-center text-xs text-slate-600 dark:bg-white/[0.04] dark:text-slate-400">Bạn có quyền xem. Chủ sở hữu cần cấp quyền Bình luận hoặc Chỉnh sửa để bạn tham gia.</p>
+            <p className="rounded-lg bg-slate-100 px-3 py-3 text-center text-xs text-slate-600 dark:bg-white/[0.04] dark:text-slate-400">{dn('Bạn có quyền xem. Chủ sở hữu cần cấp quyền Bình luận hoặc Chỉnh sửa để bạn tham gia.')}</p>
           )}
         </footer>
       </aside>
@@ -211,7 +213,7 @@ function CommentHeader({ comment }: { comment: NoteComment }) {
         <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">{label}</p>
         <p className="text-[10px] text-slate-500">{timeLabel(comment.createdAt)}</p>
       </div>
-      {comment.resolvedAt && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Đã giải quyết</span>}
+      {comment.resolvedAt && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">{dn('Đã giải quyết')}</span>}
     </div>
   );
 }

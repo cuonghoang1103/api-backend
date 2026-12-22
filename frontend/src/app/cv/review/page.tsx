@@ -16,25 +16,28 @@ import {
 } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { CvLintResult, CvSeverity, CvCritiqueResult } from '@/types/cv';
+import { useTranslation } from '@/context/LocaleContext';
+import { dn } from '@/app/cv/dn';
 
 const MARKETS = [
-  { value: 'VN', label: 'Việt Nam' },
-  { value: 'INTERNATIONAL', label: 'Quốc tế (US/EU/remote)' },
+  { value: 'VN', get label() { return dn('Việt Nam'); } },
+  { value: 'INTERNATIONAL', get label() { return dn('Quốc tế (US/EU/remote)'); } },
 ];
 const LEVELS = ['STUDENT', 'FRESHER', 'JUNIOR', 'MID', 'SENIOR', 'LEAD'];
 
 const SEV_META: Record<CvSeverity, { label: string; icon: React.ElementType; cls: string }> = {
-  CRITICAL: { label: 'Nghiêm trọng', icon: AlertOctagon, cls: 'text-red-500' },
-  MAJOR: { label: 'Lớn', icon: AlertTriangle, cls: 'text-amber-500' },
-  MINOR: { label: 'Nhỏ', icon: Info, cls: 'text-sky-500' },
+  CRITICAL: { get label() { return dn('Nghiêm trọng'); }, icon: AlertOctagon, cls: 'text-red-500' },
+  MAJOR: { get label() { return dn('Lớn'); }, icon: AlertTriangle, cls: 'text-amber-500' },
+  MINOR: { get label() { return dn('Nhỏ'); }, icon: Info, cls: 'text-sky-500' },
 };
 const BAND_META: Record<string, { label: string; cls: string }> = {
-  INTERVIEW: { label: 'Có cửa được gọi phỏng vấn', cls: 'text-emerald-500' },
-  MAYBE: { label: 'Nửa vời — dễ bị bỏ qua', cls: 'text-amber-500' },
-  REJECT: { label: 'Nhiều khả năng bị loại', cls: 'text-red-500' },
+  INTERVIEW: { get label() { return dn('Có cửa được gọi phỏng vấn'); }, cls: 'text-emerald-500' },
+  MAYBE: { get label() { return dn('Nửa vời — dễ bị bỏ qua'); }, cls: 'text-amber-500' },
+  REJECT: { get label() { return dn('Nhiều khả năng bị loại'); }, cls: 'text-red-500' },
 };
 
 export default function CvReviewPage() {
+  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [market, setMarket] = useState('VN');
   const [level, setLevel] = useState<string>('');
@@ -77,14 +80,14 @@ export default function CvReviewPage() {
         const status = (e1 as { response?: { status?: number }; code?: string })?.response?.status;
         const transient = !status || status >= 500 || (e1 as { code?: string })?.code === 'ECONNABORTED';
         if (!transient) throw e1;
-        toast.info('Gateway hơi chậm — đang thử lại…');
+        toast.info(dn('Gateway hơi chậm — đang thử lại…'));
         await new Promise((r) => setTimeout(r, 1200));
         data = (await cvApi.critique()).data.data;
       }
       setCritique(data);
     } catch (e) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'AI chấm thất bại — thử lại sau giây lát.');
+      toast.error(msg || dn('AI chấm thất bại — thử lại sau giây lát.'));
     } finally { setCritiquing(false); }
   };
 
@@ -110,29 +113,28 @@ export default function CvReviewPage() {
         <Link href="/cv" className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
           <ArrowLeft className="h-4 w-4" /> CV Builder
         </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">Chấm CV — bản miễn phí</h1>
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight">{dn('Chấm CV — bản miễn phí')}</h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Bắt lỗi bằng luật, không dùng AI, không tốn gì. Đây là những thứ nhà tuyển dụng loại bạn vì chúng —
-          trước khi họ kịp làm thế.
+          {dn('Bắt lỗi bằng luật, không dùng AI, không tốn gì. Đây là những thứ nhà tuyển dụng loại bạn vì chúng — trước khi họ kịp làm thế.')}
         </p>
 
         {/* Market / level controls */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <select value={market} onChange={(e) => { setMarket(e.target.value); run(e.target.value, level); }}
             className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1.5 text-sm">
-            {MARKETS.map((m) => <option key={m.value} value={m.value}>Thị trường: {m.label}</option>)}
+            {MARKETS.map((m) => <option key={m.value} value={m.value}>{dn('Thị trường:')} {m.label}</option>)}
           </select>
           <select value={level} onChange={(e) => { setLevel(e.target.value); run(market, e.target.value); }}
             className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1.5 text-sm">
-            {LEVELS.map((l) => <option key={l} value={l}>Cấp: {l}</option>)}
+            {LEVELS.map((l) => <option key={l} value={l}>{dn('Cấp:')} {l}</option>)}
           </select>
         </div>
 
         {loading ? (
-          <div className="mt-10 flex items-center gap-2 text-[var(--text-secondary)]"><Loader2 className="h-4 w-4 animate-spin" /> Đang chấm…</div>
+          <div className="mt-10 flex items-center gap-2 text-[var(--text-secondary)]"><Loader2 className="h-4 w-4 animate-spin" /> {dn('Đang chấm…')}</div>
         ) : needLogin ? (
           <div className="mt-8 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-sm text-[var(--text-secondary)]">
-            Bạn cần đăng nhập. <Link href="/login" className="text-[var(--accent-color)]">Đăng nhập</Link>
+            {dn('Bạn cần đăng nhập.')} <Link href="/login" className="text-[var(--accent-color)]">{dn('Đăng nhập')}</Link>
           </div>
         ) : res ? (
           <div className="mt-6 space-y-5">
@@ -147,7 +149,7 @@ export default function CvReviewPage() {
                 <div>
                   <div className={`text-sm font-semibold ${BAND_META[res.band]?.cls}`}>{BAND_META[res.band]?.label}</div>
                   <div className="mt-1 text-xs text-[var(--text-secondary)]">
-                    {res.counts.items} mục · {res.counts.bullets} dòng · {res.counts.strongBullets} mạnh · {res.counts.weakBullets} yếu · {res.counts.bulletsWithMetric} có số
+                    {res.counts.items} {dn('mục ·')} {res.counts.bullets} {dn('dòng ·')} {res.counts.strongBullets} {dn('mạnh ·')} {res.counts.weakBullets} {dn('yếu ·')} {res.counts.bulletsWithMetric} {dn('có số')}
                   </div>
                 </div>
               </div>
@@ -156,29 +158,29 @@ export default function CvReviewPage() {
             {/* AI Critique (Phase 7) */}
             <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-sm font-medium"><Sparkles className="h-4 w-4" /> AI chấm sâu — như một senior khó tính</div>
+                <div className="flex items-center gap-2 text-sm font-medium"><Sparkles className="h-4 w-4" /> {dn('AI chấm sâu — như một senior khó tính')}</div>
                 {aiAvailable !== false && !critique && (
                   <button onClick={runCritique} disabled={critiquing || aiAvailable === null}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-color)] px-3 py-1.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50">
-                    {critiquing ? <><Loader2 className="h-4 w-4 animate-spin" /> Đang chấm…</> : <><Sparkles className="h-4 w-4" /> Chấm bằng AI</>}
+                    {critiquing ? <><Loader2 className="h-4 w-4 animate-spin" /> {dn('Đang chấm…')}</> : <><Sparkles className="h-4 w-4" /> {dn('Chấm bằng AI')}</>}
                   </button>
                 )}
               </div>
 
               {aiAvailable === false && needPro && (
                 <div className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
-                  Tính năng AI của CV Builder dành cho tài khoản <strong>Pro</strong>. Bản chấm miễn phí bên dưới vẫn bắt phần lớn lỗi.
-                  <Link href="/pro" className="ml-2 inline-flex items-center gap-1 rounded bg-amber-500 px-2.5 py-1 text-xs font-semibold text-black hover:opacity-90">Nâng cấp Pro</Link>
+                  {dn('Tính năng AI của CV Builder dành cho tài khoản')} <strong>Pro</strong>{dn('. Bản chấm miễn phí bên dưới vẫn bắt phần lớn lỗi.')}
+                  <Link href="/pro" className="ml-2 inline-flex items-center gap-1 rounded bg-amber-500 px-2.5 py-1 text-xs font-semibold text-black hover:opacity-90">{dn('Nâng cấp Pro')}</Link>
                 </div>
               )}
               {aiAvailable === false && !needPro && (
                 <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                  AI chưa được cấu hình — bản chấm miễn phí bên dưới vẫn bắt phần lớn lỗi.
+                  {dn('AI chưa được cấu hình — bản chấm miễn phí bên dưới vẫn bắt phần lớn lỗi.')}
                 </p>
               )}
               {aiAvailable !== false && !critique && !critiquing && (
                 <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                  AI review CV như hiring manager: verdict, lỗi kèm cách sửa (chỉ dùng sự thật của bạn, không bịa), và <strong>những câu interviewer sẽ hỏi</strong> về từng claim.
+                  {dn('AI review CV như hiring manager: verdict, lỗi kèm cách sửa (chỉ dùng sự thật của bạn, không bịa), và')} <strong>{dn('những câu interviewer sẽ hỏi')}</strong> {dn('về từng claim.')}
                 </p>
               )}
 
@@ -187,7 +189,7 @@ export default function CvReviewPage() {
                   <div className="flex items-center gap-3">
                     <span className={`text-sm font-semibold ${BAND_META[critique.overallVerdict]?.cls}`}>{BAND_META[critique.overallVerdict]?.label}</span>
                     {critique.injectionAttempted && (
-                      <span className="inline-flex items-center gap-1 rounded bg-red-500/10 px-2 py-0.5 text-xs text-red-500"><ShieldAlert className="h-3 w-3" /> Phát hiện chèn chỉ thị lạ trong CV</span>
+                      <span className="inline-flex items-center gap-1 rounded bg-red-500/10 px-2 py-0.5 text-xs text-red-500"><ShieldAlert className="h-3 w-3" /> {dn('Phát hiện chèn chỉ thị lạ trong CV')}</span>
                     )}
                   </div>
                   {critique.sixSecondTest && <p className="rounded-lg bg-[var(--bg-primary)] p-3 text-sm">{critique.sixSecondTest}</p>}
@@ -195,18 +197,18 @@ export default function CvReviewPage() {
                   {critique.interviewRisks.length > 0 && (
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-sm font-medium">Bạn đang hứa sẽ trả lời được những câu này</div>
+                        <div className="text-sm font-medium">{dn('Bạn đang hứa sẽ trả lời được những câu này')}</div>
                         <button onClick={practiceFromCv} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-color)] px-3 py-1.5 text-xs font-medium text-white hover:opacity-90">
-                          <Dumbbell className="h-3.5 w-3.5" /> Luyện phỏng vấn từ CV này
+                          <Dumbbell className="h-3.5 w-3.5" /> {dn('Luyện phỏng vấn từ CV này')}
                         </button>
                       </div>
                       <ul className="mt-2 space-y-2">
                         {critique.interviewRisks.map((r, i) => (
                           <li key={i} className="rounded-lg border border-[var(--border-color)] p-3">
                             <div className="text-sm font-medium">“{r.claim}”</div>
-                            <div className="mt-1 text-sm text-[var(--text-secondary)]">Interviewer sẽ hỏi: {r.likelyQuestion}</div>
+                            <div className="mt-1 text-sm text-[var(--text-secondary)]">{dn('Interviewer sẽ hỏi:')} {r.likelyQuestion}</div>
                             <div className="mt-0.5 text-xs text-[var(--text-secondary)]">{r.canYouAnswerIt}</div>
-                            <button onClick={practiceFromCv} className="mt-2 inline-flex items-center gap-1 text-xs text-[var(--accent-color)] hover:underline"><Dumbbell className="h-3 w-3" /> Luyện tập trong Interview Simulator</button>
+                            <button onClick={practiceFromCv} className="mt-2 inline-flex items-center gap-1 text-xs text-[var(--accent-color)] hover:underline"><Dumbbell className="h-3 w-3" /> {dn('Luyện tập trong Interview Simulator')}</button>
                           </li>
                         ))}
                       </ul>
@@ -215,12 +217,12 @@ export default function CvReviewPage() {
 
                   {critique.issues.length > 0 && (
                     <div>
-                      <div className="text-sm font-medium">Vấn đề AI thấy</div>
+                      <div className="text-sm font-medium">{dn('Vấn đề AI thấy')}</div>
                       <ul className="mt-2 space-y-2">
                         {critique.issues.map((i, idx) => (
                           <li key={idx} className="border-l-2 border-[var(--border-color)] pl-3">
                             <div className="text-sm">{i.problem} {i.location && <span className="text-xs text-[var(--text-secondary)]">({i.location})</span>}</div>
-                            {i.whyItMatters && <div className="text-xs text-[var(--text-secondary)]">Vì sao quan trọng: {i.whyItMatters}</div>}
+                            {i.whyItMatters && <div className="text-xs text-[var(--text-secondary)]">{dn('Vì sao quan trọng:')} {i.whyItMatters}</div>}
                             {i.suggestedFix && <div className="mt-0.5 text-xs">→ {i.suggestedFix}</div>}
                             {i.needsUserInput && i.clarifyingQuestion && (
                               <div className="mt-1 flex items-start gap-1 text-xs text-amber-600 dark:text-amber-400"><HelpCircle className="mt-0.5 h-3 w-3 shrink-0" /> {i.clarifyingQuestion}</div>
@@ -233,20 +235,20 @@ export default function CvReviewPage() {
 
                   {critique.strengths.length > 0 && (
                     <div>
-                      <div className="text-sm font-medium text-emerald-500">Điểm mạnh</div>
+                      <div className="text-sm font-medium text-emerald-500">{dn('Điểm mạnh')}</div>
                       <ul className="mt-1 space-y-1">{critique.strengths.map((s, i) => <li key={i} className="text-sm text-[var(--text-secondary)]">• {s}</li>)}</ul>
                     </div>
                   )}
-                  <p className="text-xs text-[var(--text-secondary)]">AI chỉ dùng sự thật bạn đã ghi — nó KHÔNG bịa số liệu. Chỗ nào cần số, nó hỏi lại bạn.</p>
+                  <p className="text-xs text-[var(--text-secondary)]">{dn('AI chỉ dùng sự thật bạn đã ghi — nó KHÔNG bịa số liệu. Chỗ nào cần số, nó hỏi lại bạn.')}</p>
                 </div>
               )}
             </section>
 
             {/* Six-second test */}
             <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-              <div className="flex items-center gap-2 text-sm font-medium"><ScanEye className="h-4 w-4" /> 6 giây đầu tiên nhà tuyển dụng thấy</div>
+              <div className="flex items-center gap-2 text-sm font-medium"><ScanEye className="h-4 w-4" /> {dn('6 giây đầu tiên nhà tuyển dụng thấy')}</div>
               <p className="mt-2 rounded-lg bg-[var(--bg-primary)] p-3 text-sm">{res.sixSecondTest}</p>
-              <p className="mt-2 text-xs text-[var(--text-secondary)]">Đó là tất cả những gì họ đọc trong lượt quét đầu. Đủ để không loại bạn chưa?</p>
+              <p className="mt-2 text-xs text-[var(--text-secondary)]">{dn('Đó là tất cả những gì họ đọc trong lượt quét đầu. Đủ để không loại bạn chưa?')}</p>
             </section>
 
             {/* Issues by severity */}
@@ -274,9 +276,9 @@ export default function CvReviewPage() {
             {/* Skill gaps */}
             {res.skillGaps.length > 0 && (
               <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-                <div className="flex items-center gap-2 text-sm font-semibold"><TargetIcon className="h-4 w-4" /> Kỹ năng không có bằng chứng</div>
+                <div className="flex items-center gap-2 text-sm font-semibold"><TargetIcon className="h-4 w-4" /> {dn('Kỹ năng không có bằng chứng')}</div>
                 <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                  Bạn ghi những kỹ năng này nhưng không dòng nào cho thấy bạn đã dùng. Interviewer sẽ hỏi đúng chỗ đó.
+                  {dn('Bạn ghi những kỹ năng này nhưng không dòng nào cho thấy bạn đã dùng. Interviewer sẽ hỏi đúng chỗ đó.')}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {res.skillGaps.map((s) => (
@@ -289,7 +291,7 @@ export default function CvReviewPage() {
             {/* Strengths */}
             {res.strengths.length > 0 && (
               <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-emerald-500"><CheckCircle2 className="h-4 w-4" /> Đang làm tốt</div>
+                <div className="flex items-center gap-2 text-sm font-semibold text-emerald-500"><CheckCircle2 className="h-4 w-4" /> {dn('Đang làm tốt')}</div>
                 <ul className="mt-2 space-y-1">
                   {res.strengths.map((s, i) => <li key={i} className="text-sm text-[var(--text-secondary)]">• {s}</li>)}
                 </ul>
@@ -297,12 +299,12 @@ export default function CvReviewPage() {
             )}
 
             <p className="pb-4 text-xs text-[var(--text-secondary)]">
-              Quy ước {res.market === 'VN' ? 'Việt Nam' : 'quốc tế'} · cấp {res.level}. {res.conventionNotes.level}
+              {dn('Quy ước')} {res.market === 'VN' ? dn('Việt Nam') : dn('quốc tế')} {dn('· cấp')} {res.level}. {res.conventionNotes.level}
             </p>
 
             <div className="flex gap-2 pb-8">
               <Link href="/cv/profile" className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-color)] px-4 py-2 text-sm font-medium text-white hover:opacity-90">
-                Sửa hồ sơ
+                {dn('Sửa hồ sơ')}
               </Link>
             </div>
           </div>

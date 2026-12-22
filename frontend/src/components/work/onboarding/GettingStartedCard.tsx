@@ -21,7 +21,7 @@ import { workApi, workError, type ProjectConfig } from '@/lib/work-api';
 import { wk } from '../hooks';
 import { openHelp } from '../help/store';
 import { Spinner } from '../ui';
-import { wt } from '@/components/work/i18n';
+import { currentWorkLocale, wt } from '@/components/work/i18n';
 
 const DISMISS_KEY = (pid: number) => `work.gettingStarted.dismissed.${pid}`;
 const COLLAPSE_KEY = (pid: number) => `work.gettingStarted.expanded.${pid}`;
@@ -79,7 +79,7 @@ export default function GettingStartedCard({
     qc.invalidateQueries({ queryKey: wk.tests(pid) });
   };
   const addSample = useMutation({
-    mutationFn: () => workApi.addSampleData(pid),
+    mutationFn: () => workApi.addSampleData(pid, currentWorkLocale()),
     onSuccess: (r) => { toast.success(wt('onboard.sampleAdded', { count: r.issues })); refresh(); },
     onError: (err) => toast.error(workError(err, wt('onboard.sampleAddFailed'))),
   });

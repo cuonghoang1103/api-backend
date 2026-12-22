@@ -1787,7 +1787,7 @@ router.get('/projects/:pid/onboarding', asyncHandler(async (req, res) => {
   ok(res, await onboarding.onboardingStatus(callerId(req), idParam(req, 'pid')));
 }));
 router.post('/projects/:pid/sample-data', asyncHandler(async (req, res) => {
-  ok(res, await onboarding.addSampleData(callerId(req), idParam(req, 'pid')), 201);
+  ok(res, await onboarding.addSampleData(callerId(req), idParam(req, 'pid'), req.body?.lang === 'vi' ? 'vi' : 'en'), 201);
 }));
 router.delete('/projects/:pid/sample-data', asyncHandler(async (req, res) => {
   ok(res, await onboarding.removeSampleData(callerId(req), idParam(req, 'pid')));

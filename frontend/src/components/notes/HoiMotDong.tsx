@@ -27,6 +27,7 @@
  * vì một khung xám của hệ điều hành.
  */
 import { useEffect, useRef, useState } from 'react';
+import { dn } from '@/components/notes/dn';
 
 export interface HoiMotDongProps {
   /** Tiêu đề — nói rõ đang hỏi cái gì. */
@@ -98,7 +99,7 @@ export function HoiMotDong({ tieuDe, banDau = '', goiY, nhanXong = 'Xong', onXon
             onClick={() => onXong(null)}
             className="rounded-lg px-3 py-1.5 text-[13px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
           >
-            Huỷ
+            {dn('Huỷ')}
           </button>
           <button
             type="button"

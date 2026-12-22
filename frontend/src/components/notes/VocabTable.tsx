@@ -16,6 +16,7 @@ import { GripVertical, Plus, Trash2, Loader2, Volume2, AlertCircle } from 'lucid
 import { notesApi } from '@/lib/api';
 import { speakVocabEntry, langLabel, type VocabLang } from '@/lib/notesTts';
 import type { NoteVocabEntry } from '@/types';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   noteId: number;
@@ -39,7 +40,7 @@ export default function VocabTable({ noteId, lang }: Props) {
 
   const load = useCallback(async () => {
     try { const r = await notesApi.listVocab(noteId); setRows(r.data.data); setError(null); }
-    catch (e: unknown) { setError(extractMsg(e) || 'Không tải được danh sách từ vựng.'); }
+    catch (e: unknown) { setError(extractMsg(e) || dn('Không tải được danh sách từ vựng.')); }
     finally { setLoading(false); }
   }, [noteId]);
 
@@ -57,7 +58,7 @@ export default function VocabTable({ noteId, lang }: Props) {
       const created = r.data.data;
       setRows((p) => [...p, created]);
     } catch (e: unknown) {
-      setError(extractMsg(e) || 'Không thêm được từ vựng. Thử lại.');
+      setError(extractMsg(e) || dn('Không thêm được từ vựng. Thử lại.'));
     } finally { setAdding(false); }
   };
 
@@ -77,7 +78,7 @@ export default function VocabTable({ noteId, lang }: Props) {
       await notesApi.updateVocab(id, { [field]: value || null });
       setError(null);
     } catch (e: unknown) {
-      setError(extractMsg(e) || 'Không lưu được thay đổi.');
+      setError(extractMsg(e) || dn('Không lưu được thay đổi.'));
       // Revert local edit so UI matches server truth on next load.
       void load();
     }
@@ -86,7 +87,7 @@ export default function VocabTable({ noteId, lang }: Props) {
   const removeRow = async (id: number) => {
     setRows((p) => p.filter((r) => r.id !== id));
     try { await notesApi.deleteVocab(id); setError(null); }
-    catch (e: unknown) { setError(extractMsg(e) || 'Không xoá được.'); load(); }
+    catch (e: unknown) { setError(extractMsg(e) || dn('Không xoá được.')); load(); }
   };
 
   const onDragEnd = async (e: DragEndEvent) => {
@@ -98,7 +99,7 @@ export default function VocabTable({ noteId, lang }: Props) {
     const next = arrayMove(rows, oldIdx, newIdx);
     setRows(next);
     try { await notesApi.reorderVocab(noteId, next.map((r) => r.id)); setError(null); }
-    catch (e: unknown) { setError(extractMsg(e) || 'Không sắp xếp lại được.'); load(); }
+    catch (e: unknown) { setError(extractMsg(e) || dn('Không sắp xếp lại được.')); load(); }
   };
 
   const speak = async (entry: NoteVocabEntry) => {
@@ -107,7 +108,7 @@ export default function VocabTable({ noteId, lang }: Props) {
     // (or uses the optional `lang` override) and picks a matching voice.
     const res = await speakVocabEntry(entry, { rate: 0.95, forceLang: lang });
     if (!res.ok && res.missingVoice) {
-      setHint(`Thiết bị chưa cài giọng đọc ${langLabel(res.lang)}.`);
+      setHint(dn('Thiết bị chưa cài giọng đọc {0}.', langLabel(res.lang)));
     }
   };
 
@@ -119,7 +120,7 @@ export default function VocabTable({ noteId, lang }: Props) {
         <div role="alert" className="flex items-start gap-1.5 rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-[12px] text-rose-200">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="flex-1">{error}</span>
-          <button onClick={() => setError(null)} className="text-rose-300/70 hover:text-rose-200" aria-label="Đóng">×</button>
+          <button onClick={() => setError(null)} className="text-rose-300/70 hover:text-rose-200" aria-label={dn('Đóng')}>×</button>
         </div>
       )}
 
@@ -127,7 +128,7 @@ export default function VocabTable({ noteId, lang }: Props) {
         <div className="flex items-start gap-1.5 rounded-md border border-amber-500/25 bg-amber-500/10 px-2.5 py-1.5 text-[12px] text-amber-200">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="flex-1">{hint}</span>
-          <button onClick={() => setHint(null)} className="text-amber-300/70 hover:text-amber-200" aria-label="Đóng">×</button>
+          <button onClick={() => setHint(null)} className="text-amber-300/70 hover:text-amber-200" aria-label={dn('Đóng')}>×</button>
         </div>
       )}
 
@@ -139,10 +140,10 @@ export default function VocabTable({ noteId, lang }: Props) {
         </SortableContext>
       </DndContext>
 
-      {rows.length === 0 && <p className="px-1 text-[12px] text-slate-500 dark:text-slate-500 dark:text-slate-600">Chưa có từ vựng. Thêm từ đầu tiên ↓</p>}
+      {rows.length === 0 && <p className="px-1 text-[12px] text-slate-500 dark:text-slate-500 dark:text-slate-600">{dn('Chưa có từ vựng. Thêm từ đầu tiên ↓')}</p>}
 
       <button onClick={addRow} disabled={adding} className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-200 dark:border-white/[0.1] py-2.5 text-[12px] text-slate-600 dark:text-slate-400 hover:border-teal-500/30 hover:text-teal-600 dark:hover:text-teal-300 disabled:opacity-50 min-h-[44px]">
-        {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />} Thêm từ
+        {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />} {dn('Thêm từ')}
       </button>
     </div>
   );
@@ -185,23 +186,23 @@ function VocabRow({
   return (
     <div ref={setNodeRef} style={style} className="group rounded-lg border border-slate-200 dark:border-white/[0.05] bg-slate-100 dark:bg-white/[0.02] p-2">
       <div className="flex items-center gap-1">
-        <button {...attributes} {...listeners} className="flex h-8 w-6 shrink-0 cursor-grab items-center justify-center text-slate-500 dark:text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:hover:text-slate-400 active:cursor-grabbing touch-none" aria-label="Kéo sắp xếp">
+        <button {...attributes} {...listeners} className="flex h-8 w-6 shrink-0 cursor-grab items-center justify-center text-slate-500 dark:text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:hover:text-slate-400 active:cursor-grabbing touch-none" aria-label={dn('Kéo sắp xếp')}>
           <GripVertical className="h-4 w-4" />
         </button>
-        <div className="min-w-0 flex-1">{field('term', 'Từ / 単語 / 单词', 'font-medium')}</div>
+        <div className="min-w-0 flex-1">{field('term', dn('Từ / 単語 / 单词'), 'font-medium')}</div>
         {ttsAvailable && (
-          <button onClick={() => onSpeak(row)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-slate-500 dark:text-slate-500 hover:text-teal-600 dark:hover:text-teal-300" title="Phát âm" aria-label="Phát âm">
+          <button onClick={() => onSpeak(row)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-slate-500 dark:text-slate-500 hover:text-teal-600 dark:hover:text-teal-300" title={dn('Phát âm')} aria-label={dn('Phát âm')}>
             <Volume2 className="h-4 w-4" />
           </button>
         )}
-        <button onClick={() => onRemove(row.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-slate-500 dark:text-slate-500 dark:text-slate-600 hover:text-red-400 sm:opacity-0 sm:group-hover:opacity-100" aria-label="Xoá từ">
+        <button onClick={() => onRemove(row.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-slate-500 dark:text-slate-500 dark:text-slate-600 hover:text-red-400 sm:opacity-0 sm:group-hover:opacity-100" aria-label={dn('Xoá từ')}>
           <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>
       <div className="pl-7">
-        {field('reading', 'Phiên âm (furigana / pinyin)', 'text-[13px] text-teal-700 dark:text-teal-200/80')}
-        {field('meaning', 'Nghĩa', 'text-[13px]')}
-        {field('example', 'Ví dụ', 'text-[13px] text-slate-600 dark:text-slate-400')}
+        {field('reading', dn('Phiên âm (furigana / pinyin)'), 'text-[13px] text-teal-700 dark:text-teal-200/80')}
+        {field('meaning', dn('Nghĩa'), 'text-[13px]')}
+        {field('example', dn('Ví dụ'), 'text-[13px] text-slate-600 dark:text-slate-400')}
       </div>
     </div>
   );

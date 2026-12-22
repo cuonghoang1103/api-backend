@@ -12,6 +12,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Search, X, Loader2 } from 'lucide-react';
 import { notesApi, type CtworkIssuePick } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 export default function NoteCtworkIssuePicker({ onPick, onClose }: {
   onPick: (issue: CtworkIssuePick) => void;
@@ -63,18 +64,18 @@ export default function NoteCtworkIssuePicker({ onPick, onClose }: {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
-            placeholder="Tìm thẻ CT Work (mã, tiêu đề)…"
+            placeholder={dn('Tìm thẻ CT Work (mã, tiêu đề)…')}
             className="flex-1 bg-transparent text-[14px] outline-none placeholder:text-slate-400"
           />
           {loading && <Loader2 className="h-4 w-4 animate-spin text-slate-400" />}
-          <button type="button" aria-label="Đóng" onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
+          <button type="button" aria-label={dn('Đóng')} onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
             <X className="h-4 w-4" />
           </button>
         </div>
         <ul className="max-h-[50vh] overflow-y-auto py-1">
           {items.length === 0 && !loading && (
             <li className="px-4 py-6 text-center text-[13px] text-slate-400">
-              {q.trim() ? 'Không tìm thấy thẻ nào.' : 'Gõ để tìm thẻ trong các dự án CT Work của bạn.'}
+              {q.trim() ? dn('Không tìm thấy thẻ nào.') : dn('Gõ để tìm thẻ trong các dự án CT Work của bạn.')}
             </li>
           )}
           {items.map((it, i) => (

@@ -25,6 +25,7 @@ import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { Link2, Loader2, Trash2 } from 'lucide-react';
 import { hubApi } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 export const NoteBookmark = Node.create({
   name: 'bookmark',
@@ -102,7 +103,7 @@ function BookmarkView({ node, updateAttributes, deleteNode, editor }: NodeViewPr
         <div className="note-bookmark__text">
           <div className="note-bookmark__title">
             {loading ? <Loader2 size={13} className="note-spin" aria-hidden /> : null}
-            {title || url || 'Liên kết'}
+            {title || url || dn('Liên kết')}
           </div>
           {description && <div className="note-bookmark__desc">{description}</div>}
           <div className="note-bookmark__site">
@@ -110,13 +111,13 @@ function BookmarkView({ node, updateAttributes, deleteNode, editor }: NodeViewPr
               ? <img src={icon} alt="" width={14} height={14} loading="lazy" />
               : <Link2 size={12} aria-hidden />}
             {site || hostOf(url)}
-            {failed && <span className="note-bookmark__warn"> · không đọc được mô tả</span>}
+            {failed && <span className="note-bookmark__warn"> {dn('· không đọc được mô tả')}</span>}
           </div>
         </div>
         {image && <img className="note-bookmark__thumb" src={image} alt="" loading="lazy" />}
       </a>
       {editor.isEditable && (
-        <button type="button" className="note-bookmark__del" onClick={deleteNode} title="Xoá thẻ" aria-label="Xoá thẻ">
+        <button type="button" className="note-bookmark__del" onClick={deleteNode} title={dn('Xoá thẻ')} aria-label={dn('Xoá thẻ')}>
           <Trash2 size={14} />
         </button>
       )}

@@ -27,6 +27,7 @@ import {
   ROLLUP_FUNCTION_LABEL,
   type CellContext, type DatabasePerson,
 } from '@/lib/noteDatabaseValues';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   databaseId: number;
@@ -35,23 +36,23 @@ interface Props {
 }
 
 const TYPE_LABEL: Record<NoteDatabasePropertyType, string> = {
-  TITLE: 'Tiêu đề',
-  TEXT: 'Văn bản',
-  NUMBER: 'Số',
-  SELECT: 'Một lựa chọn',
-  MULTI_SELECT: 'Nhiều lựa chọn',
-  DATE: 'Ngày',
-  CHECKBOX: 'Ô đánh dấu',
-  URL: 'Liên kết',
-  STATUS: 'Trạng thái',
-  PERSON: 'Người',
+  get TITLE() { return dn('Tiêu đề'); },
+  get TEXT() { return dn('Văn bản'); },
+  get NUMBER() { return dn('Số'); },
+  get SELECT() { return dn('Một lựa chọn'); },
+  get MULTI_SELECT() { return dn('Nhiều lựa chọn'); },
+  get DATE() { return dn('Ngày'); },
+  get CHECKBOX() { return dn('Ô đánh dấu'); },
+  get URL() { return dn('Liên kết'); },
+  get STATUS() { return dn('Trạng thái'); },
+  get PERSON() { return dn('Người'); },
   EMAIL: 'Email',
-  FILE: 'Tệp',
-  CREATED_TIME: 'Ngày tạo',
-  LAST_EDITED_TIME: 'Sửa lần cuối',
-  RELATION: 'Quan hệ',
-  ROLLUP: 'Tổng hợp',
-  FORMULA: 'Công thức',
+  get FILE() { return dn('Tệp'); },
+  get CREATED_TIME() { return dn('Ngày tạo'); },
+  get LAST_EDITED_TIME() { return dn('Sửa lần cuối'); },
+  get RELATION() { return dn('Quan hệ'); },
+  get ROLLUP() { return dn('Tổng hợp'); },
+  get FORMULA() { return dn('Công thức'); },
 };
 
 /* Màu chip trạng thái theo NHÓM, không theo tên tuỳ chọn: tên do người dùng
@@ -144,18 +145,18 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
      Xem `HoiMotDong.tsx`. Mở hộp thoại rồi làm việc trong hàm gọi lại. */
   const addView = (): void => {
     if (!canEdit || busy) return;
-    datHoi({ loai: 'themKhung', banDau: `Khung nhìn ${orderedViews.length + 1}` });
+    datHoi({ loai: 'themKhung', banDau: dn('Khung nhìn {0}', orderedViews.length + 1) });
   };
 
   const themKhungThat = async (name: string): Promise<void> => {
     setBusy(true);
     try {
-      const res = await noteDatabaseApi.createView(databaseId, { name: name.trim() || 'Khung nhìn mới', type: 'TABLE' });
+      const res = await noteDatabaseApi.createView(databaseId, { name: name.trim() || dn('Khung nhìn mới'), type: 'TABLE' });
       await load();
       setActiveViewId(res.data.data.id);
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } }).response?.data?.message;
-      toast.error(message || 'Không tạo được khung nhìn');
+      toast.error(message || dn('Không tạo được khung nhìn'));
     } finally { setBusy(false); }
   };
 
@@ -174,16 +175,16 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
     }));
     try {
       await noteDatabaseApi.updateView(activeView.id, { name: next });
-    } catch { toast.error('Không đổi được tên khung nhìn'); await load(); }
+    } catch { toast.error(dn('Không đổi được tên khung nhìn')); await load(); }
   };
 
   const removeView = async () => {
     if (!canEdit || !activeView) return;
     if (orderedViews.length <= 1) {
-      toast.error('Phải giữ lại ít nhất một khung nhìn');
+      toast.error(dn('Phải giữ lại ít nhất một khung nhìn'));
       return;
     }
-    if (!window.confirm(`Xoá khung nhìn "${activeView.name}"? Bộ lọc và sắp xếp của nó sẽ mất, các dòng thì không.`)) return;
+    if (!window.confirm(dn('Xoá khung nhìn "{0}"? Bộ lọc và sắp xếp của nó sẽ mất, các dòng thì không.', activeView.name))) return;
     try {
       await noteDatabaseApi.deleteView(activeView.id);
       setActiveViewId(null);      // rơi về khung nhìn đầu tiên còn lại
@@ -191,7 +192,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
       await load();
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } }).response?.data?.message;
-      toast.error(message || 'Không xoá được khung nhìn');
+      toast.error(message || dn('Không xoá được khung nhìn'));
     }
   };
 
@@ -203,7 +204,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
         const saved = loaded.views.find((view) => view.isDefault) ?? loaded.views[0];
         if (saved) setViewType(saved.type);
       })
-      .catch(() => toast.error('Không tải được cơ sở dữ liệu'))
+      .catch(() => toast.error(dn('Không tải được cơ sở dữ liệu')))
       .finally(() => setLoading(false));
   }, [load]);
 
@@ -279,7 +280,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
     configSaveTimer.current = setTimeout(() => {
       void noteDatabaseApi
         .updateView(current.id, { config: next as unknown as Record<string, unknown> })
-        .catch(() => toast.error('Không lưu được bộ lọc'));
+        .catch(() => toast.error(dn('Không lưu được bộ lọc')));
     }, 600);
   };
 
@@ -322,7 +323,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
       await noteDatabaseApi.setRowRelations(row.id, property.id, next);
       await load();
     } catch {
-      toast.error('Không lưu được liên kết');
+      toast.error(dn('Không lưu được liên kết'));
       await load();
     }
   };
@@ -344,7 +345,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
     try {
       await noteDatabaseApi.updateRow(rowId, values as never);
     } catch {
-      toast.error('Không lưu được ngày mới');
+      toast.error(dn('Không lưu được ngày mới'));
       await load();   // trả về đúng trạng thái máy chủ, không để lại thay đổi ảo
     }
   };
@@ -387,7 +388,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
       }));
       const message = (error as { response?: { data?: { message?: string } } })
         .response?.data?.message;
-      toast.error(message || 'Giá trị không hợp lệ');
+      toast.error(message || dn('Giá trị không hợp lệ'));
     }
   };
 
@@ -397,16 +398,16 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
     try {
       const res = await noteDatabaseApi.createRow(databaseId);
       setDatabase((current) => current && ({ ...current, rows: [...current.rows, res.data.data] }));
-    } catch { toast.error('Không thêm được dòng'); }
+    } catch { toast.error(dn('Không thêm được dòng')); }
     finally { setBusy(false); }
   };
 
   const removeRow = async (rowId: number) => {
-    if (!window.confirm('Xoá dòng này?')) return;
+    if (!window.confirm(dn('Xoá dòng này?'))) return;
     try {
       await noteDatabaseApi.deleteRow(rowId);
       setDatabase((current) => current && ({ ...current, rows: current.rows.filter((r) => r.id !== rowId) }));
-    } catch { toast.error('Không xoá được dòng'); }
+    } catch { toast.error(dn('Không xoá được dòng')); }
   };
 
   const addColumn = async () => {
@@ -421,17 +422,17 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
       // lượt ghi liên kết vào nó. Chặn ngay để người dùng không tạo ra rồi
       // mới phát hiện.
       if (columnType === 'RELATION' && relationTarget === null) {
-        toast.error('Chọn bảng đích cho cột quan hệ');
+        toast.error(dn('Chọn bảng đích cho cột quan hệ'));
         setBusy(false);
         return;
       }
       if (columnType === 'FORMULA' && !formulaExpr.trim()) {
-        toast.error('Nhập biểu thức cho cột công thức');
+        toast.error(dn('Nhập biểu thức cho cột công thức'));
         setBusy(false);
         return;
       }
       if (columnType === 'ROLLUP' && rollupRelationId === null) {
-        toast.error('Chọn cột quan hệ để tổng hợp qua đó');
+        toast.error(dn('Chọn cột quan hệ để tổng hợp qua đó'));
         setBusy(false);
         return;
       }
@@ -450,26 +451,26 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
       await load();
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } }).response?.data?.message;
-      toast.error(message || 'Không thêm được cột');
+      toast.error(message || dn('Không thêm được cột'));
     } finally { setBusy(false); }
   };
 
   const removeColumn = async (property: NoteDatabaseProperty) => {
-    if (!window.confirm(`Xoá cột "${property.name}"? Mọi giá trị trong cột sẽ mất.`)) return;
+    if (!window.confirm(dn('Xoá cột "{0}"? Mọi giá trị trong cột sẽ mất.', property.name))) return;
     try {
       await noteDatabaseApi.deleteProperty(property.id);
       await load();
-    } catch { toast.error('Không xoá được cột'); }
+    } catch { toast.error(dn('Không xoá được cột')); }
   };
 
   const removeDatabase = async () => {
     if (!database) return;
-    if (!window.confirm(`Xoá bảng "${database.title}"? Không thể hoàn tác.`)) return;
+    if (!window.confirm(dn('Xoá bảng "{0}"? Không thể hoàn tác.', database.title))) return;
     try {
       await noteDatabaseApi.remove(database.id);
       onDeleted?.(database.id);
-      toast.success('Đã xoá bảng');
-    } catch { toast.error('Không xoá được bảng'); }
+      toast.success(dn('Đã xoá bảng'));
+    } catch { toast.error(dn('Không xoá được bảng')); }
   };
 
   if (loading) {
@@ -487,7 +488,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
         <h3 className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
           <Table2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="truncate">{database.icon ? `${database.icon} ` : ''}{database.title}</span>
-          <span className="shrink-0 text-[11px] font-normal text-slate-500">{database.rows.length} dòng</span>
+          <span className="shrink-0 text-[11px] font-normal text-slate-500">{database.rows.length} {dn('dòng')}</span>
           {/* Máy chủ chạm trần quét: số ở trên là số đếm trên phần ĐÃ ĐỌC.
               Im lặng ở đây nghĩa là bảng hiện đúng 5.000 dòng và người dùng
               tin đó là tất cả — lọc trên tập đã cắt cho kết quả sai mà trông
@@ -495,11 +496,11 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
           {database.truncated && (
             <span
               role="status"
-              title="Bảng vượt 5.000 dòng. Số liệu và bộ lọc chỉ tính trên 5.000 dòng đầu."
+              title={dn('Bảng vượt 5.000 dòng. Số liệu và bộ lọc chỉ tính trên 5.000 dòng đầu.')}
               className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200"
             >
               <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-              Mới đọc 5.000 dòng đầu
+              {dn('Mới đọc 5.000 dòng đầu')}
             </span>
           )}
         </h3>
@@ -507,14 +508,14 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
           {/* Cả sáu khung nhìn đọc số dòng đã có sẵn trong state — đổi khung
               nhìn không tốn một lượt gọi nào và không thể hiện ra một bản sao
               cũ của dữ liệu. */}
-          <div role="tablist" aria-label="Kiểu hiển thị" className="flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5 dark:bg-white/[0.05]">
+          <div role="tablist" aria-label={dn('Kiểu hiển thị')} className="flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5 dark:bg-white/[0.05]">
             {([
-              ['TABLE', 'Bảng', Table2],
+              ['TABLE', dn('Bảng'), Table2],
               ['BOARD', 'Kanban', Columns3],
-              ['GALLERY', 'Thẻ', LayoutGrid],
-              ['CALENDAR', 'Lịch', CalendarDays],
-              ['TIMELINE', 'Dòng thời gian', GanttChartSquare],
-              ['LIST', 'Danh sách', Rows3],
+              ['GALLERY', dn('Thẻ'), LayoutGrid],
+              ['CALENDAR', dn('Lịch'), CalendarDays],
+              ['TIMELINE', dn('Dòng thời gian'), GanttChartSquare],
+              ['LIST', dn('Danh sách'), Rows3],
             ] as const).map(([type, label, Icon]) => (
               <button
                 key={type}
@@ -539,7 +540,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
               onClick={removeDatabase}
               className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-[11px] text-rose-600 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-300 dark:hover:bg-rose-500/10"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Xoá bảng
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> {dn('Xoá bảng')}
             </button>
           )}
         </div>
@@ -549,7 +550,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
           riêng, nên "Kế hoạch 140 ngày" và "Việc đang tắc" sống cạnh nhau thay
           vì phải sửa lại bộ lọc mỗi lần đổi góc nhìn. */}
       <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 px-3 py-1.5 dark:border-white/[0.07]">
-        <div role="tablist" aria-label="Khung nhìn" className="flex items-center gap-1">
+        <div role="tablist" aria-label={dn('Khung nhìn')} className="flex items-center gap-1">
           {orderedViews.map((v) => {
             const active = activeView?.id === v.id;
             return (
@@ -559,7 +560,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                 aria-selected={active}
                 onClick={() => setActiveViewId(v.id)}
                 onDoubleClick={() => { if (active) void renameView(); }}
-                title={active ? 'Bấm đúp để đổi tên' : v.name}
+                title={active ? dn('Bấm đúp để đổi tên') : v.name}
                 className={`min-h-8 shrink-0 whitespace-nowrap rounded-md px-2.5 text-[12.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                   active
                     ? 'bg-slate-100 font-medium text-slate-900 dark:bg-white/[0.1] dark:text-slate-100'
@@ -577,8 +578,8 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
               type="button"
               onClick={addView}
               disabled={busy}
-              title="Thêm khung nhìn"
-              aria-label="Thêm khung nhìn"
+              title={dn('Thêm khung nhìn')}
+              aria-label={dn('Thêm khung nhìn')}
               className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/[0.05]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -587,8 +588,8 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
               <button
                 type="button"
                 onClick={removeView}
-                title={`Xoá khung nhìn "${activeView?.name ?? ''}"`}
-                aria-label="Xoá khung nhìn đang chọn"
+                title={dn('Xoá khung nhìn "{0}"', activeView?.name ?? '')}
+                aria-label={dn('Xoá khung nhìn đang chọn')}
                 className="flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:bg-rose-500/10 dark:hover:text-rose-300"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -689,7 +690,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                       <button
                         type="button"
                         onClick={() => removeColumn(property)}
-                        aria-label={`Xoá cột ${property.name}`}
+                        aria-label={dn('Xoá cột {0}', property.name)}
                         className="ml-0.5 text-slate-400 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                       >
                         <X className="h-3 w-3" aria-hidden="true" />
@@ -698,7 +699,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                   </span>
                 </th>
               ))}
-              {canEdit && <th scope="col" className="w-10 px-2 py-2"><span className="sr-only">Hành động</span></th>}
+              {canEdit && <th scope="col" className="w-10 px-2 py-2"><span className="sr-only">{dn('Hành động')}</span></th>}
             </tr>
           </thead>
           <tbody>
@@ -774,7 +775,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                               {canEdit && (
                                 <button
                                   type="button"
-                                  aria-label="Bỏ liên kết"
+                                  aria-label={dn('Bỏ liên kết')}
                                   onClick={() => void saveRelations(row, property, linked.filter((x) => x !== id))}
                                   className="text-indigo-500 hover:text-rose-500"
                                 >
@@ -816,7 +817,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                           ))}
                           {canEdit && (
                             <label className="cursor-pointer rounded px-1.5 py-0.5 text-[11px] text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10">
-                              + Tệp
+                              {dn('+ Tệp')}
                               <input
                                 type="file"
                                 hidden
@@ -840,7 +841,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                                     } as never);
                                     await load();
                                   } catch {
-                                    toast.error('Không tải được tệp lên');
+                                    toast.error(dn('Không tải được tệp lên'));
                                   }
                                 }}
                               />
@@ -902,7 +903,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                     <button
                       type="button"
                       onClick={() => removeRow(row.id)}
-                      aria-label="Xoá dòng"
+                      aria-label={dn('Xoá dòng')}
                       className="text-slate-400 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -918,7 +919,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                   {/* Phân biệt "bảng rỗng" với "bộ lọc giấu hết": hai chuyện
                       trông giống hệt nhau trên màn hình nhưng cách xử lý ngược
                       nhau — một bên là thêm dòng, một bên là bỏ lọc. */}
-                  {database.rows.length === 0 ? 'Chưa có dòng nào.' : 'Không dòng nào khớp bộ lọc.'}
+                  {database.rows.length === 0 ? dn('Chưa có dòng nào.') : dn('Không dòng nào khớp bộ lọc.')}
                 </td>
               </tr>
             )}
@@ -935,12 +936,12 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
             disabled={busy}
             className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-xs text-slate-600 hover:bg-slate-100 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-300 dark:hover:bg-white/[0.05]"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" /> Thêm dòng
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" /> {dn('Thêm dòng')}
           </button>
 
           {addingColumn ? (
             <span className="flex flex-wrap items-center gap-1">
-              <label htmlFor="new-col-name" className="sr-only">Tên cột mới</label>
+              <label htmlFor="new-col-name" className="sr-only">{dn('Tên cột mới')}</label>
               <input
                 id="new-col-name"
                 value={columnName}
@@ -949,7 +950,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                 placeholder="Column name"
                 className="min-h-9 w-32 rounded border border-slate-300 px-2 text-xs dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
               />
-              <label htmlFor="new-col-type" className="sr-only">Kiểu cột</label>
+              <label htmlFor="new-col-type" className="sr-only">{dn('Kiểu cột')}</label>
               <select
                 id="new-col-type"
                 value={columnType}
@@ -964,19 +965,19 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                   chỗ cấu hình sau. */}
               {columnType === 'RELATION' && (
                 <select
-                  aria-label="Bảng đích"
+                  aria-label={dn('Bảng đích')}
                   value={relationTarget ?? ''}
                   onChange={(e) => setRelationTarget(e.target.value === '' ? null : Number(e.target.value))}
                   className="min-h-9 rounded border border-slate-300 px-1 text-xs dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
                 >
-                  <option value="">— bảng đích —</option>
+                  <option value="">{dn('— bảng đích —')}</option>
                   {siblingDatabases.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
                 </select>
               )}
 
               {columnType === 'FORMULA' && (
                 <input
-                  aria-label="Biểu thức"
+                  aria-label={dn('Biểu thức')}
                   value={formulaExpr}
                   onChange={(e) => setFormulaExpr(e.target.value)}
                   placeholder='if(prop("Status") == "Done", "✅", "⏳")'
@@ -987,16 +988,16 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
               {columnType === 'ROLLUP' && (
                 <>
                   <select
-                    aria-label="Qua cột quan hệ"
+                    aria-label={dn('Qua cột quan hệ')}
                     value={rollupRelationId ?? ''}
                     onChange={(e) => setRollupRelationId(e.target.value === '' ? null : Number(e.target.value))}
                     className="min-h-9 rounded border border-slate-300 px-1 text-xs dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
                   >
-                    <option value="">— qua quan hệ —</option>
+                    <option value="">{dn('— qua quan hệ —')}</option>
                     {properties.filter((p) => p.type === 'RELATION').map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                   </select>
                   <select
-                    aria-label="Phép tổng hợp"
+                    aria-label={dn('Phép tổng hợp')}
                     value={rollupFn}
                     onChange={(e) => setRollupFn(e.target.value)}
                     className="min-h-9 rounded border border-slate-300 px-1 text-xs dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
@@ -1007,7 +1008,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                       khi phép tổng hợp thật sự đọc dữ liệu. */}
                   {rollupFn !== 'count' && (
                     <input
-                      aria-label="Id cột bên bảng đích"
+                      aria-label={dn('Id cột bên bảng đích')}
                       value={rollupTargetId ?? ''}
                       onChange={(e) => setRollupTargetId(e.target.value === '' ? null : Number(e.target.value))}
                       placeholder="target column id"
@@ -1017,10 +1018,10 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                   )}
                 </>
               )}
-              <button type="button" onClick={addColumn} disabled={busy || !columnName.trim()} aria-label="Lưu cột mới" className="flex h-9 w-9 items-center justify-center rounded-md text-teal-600 hover:bg-teal-50 disabled:opacity-40 dark:hover:bg-teal-500/10">
+              <button type="button" onClick={addColumn} disabled={busy || !columnName.trim()} aria-label={dn('Lưu cột mới')} className="flex h-9 w-9 items-center justify-center rounded-md text-teal-600 hover:bg-teal-50 disabled:opacity-40 dark:hover:bg-teal-500/10">
                 <Check className="h-4 w-4" aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => setAddingColumn(false)} aria-label="Huỷ" className="flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.05]">
+              <button type="button" onClick={() => setAddingColumn(false)} aria-label={dn('Huỷ')} className="flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.05]">
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </span>
@@ -1030,7 +1031,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
               onClick={() => setAddingColumn(true)}
               className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-xs text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-300 dark:hover:bg-white/[0.05]"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" /> Thêm cột
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" /> {dn('Thêm cột')}
             </button>
           )}
         </footer>
@@ -1038,9 +1039,9 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
 
       {hoi && (
         <HoiMotDong
-          tieuDe={hoi.loai === 'themKhung' ? 'Tên khung nhìn mới' : 'Đổi tên khung nhìn'}
+          tieuDe={hoi.loai === 'themKhung' ? dn('Tên khung nhìn mới') : dn('Đổi tên khung nhìn')}
           banDau={hoi.banDau}
-          nhanXong={hoi.loai === 'themKhung' ? 'Tạo' : 'Đổi tên'}
+          nhanXong={hoi.loai === 'themKhung' ? dn('Tạo') : dn('Đổi tên')}
           onXong={(gt) => {
             datHoi(null);
             if (gt === null) return;
@@ -1085,10 +1086,10 @@ function RelationPicker({
       <button
         type="button"
         onClick={openPicker}
-        aria-label="Nối tới một dòng"
+        aria-label={dn('Nối tới một dòng')}
         className="rounded px-1.5 py-0.5 text-[11px] text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10"
       >
-        + Nối
+        {dn('+ Nối')}
       </button>
     );
   }
@@ -1097,7 +1098,7 @@ function RelationPicker({
   return (
     <select
       autoFocus
-      aria-label="Chọn dòng để nối"
+      aria-label={dn('Chọn dòng để nối')}
       defaultValue=""
       onBlur={() => setOpen(false)}
       onChange={(event) => {
@@ -1108,7 +1109,7 @@ function RelationPicker({
       className="min-h-6 rounded border border-slate-300 bg-white px-1 text-[11px] dark:border-white/[0.12] dark:bg-black/30 dark:text-slate-100"
     >
       <option value="">
-        {options === null ? 'Đang tải…' : available.length === 0 ? 'Không còn dòng nào' : '— chọn —'}
+        {options === null ? dn('Đang tải…') : available.length === 0 ? dn('Không còn dòng nào') : dn('— chọn —')}
       </option>
       {available.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
     </select>

@@ -21,6 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CornerDownLeft, FileText, Loader2, Search } from 'lucide-react';
 import { notesApi } from '@/lib/api';
 import type { NoteSearchResult } from '@/types';
+import { dn } from '@/components/notes/dn';
 
 const DEBOUNCE_MS = 180;
 const RECENT_KEY = 'notes:quickopen:recent';
@@ -123,7 +124,7 @@ export default function NoteQuickOpen({ onOpen }: { onOpen: (noteId: number) => 
       className="fixed inset-0 z-[200] flex items-start justify-center bg-black/40 pt-[12vh] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Mở nhanh ghi chú"
+      aria-label={dn('Mở nhanh ghi chú')}
       onClick={() => setOpen(false)}
     >
       <div
@@ -146,7 +147,7 @@ export default function NoteQuickOpen({ onOpen }: { onOpen: (noteId: number) => 
               }
             }}
             placeholder="Search notes…"
-            aria-label="Từ khoá"
+            aria-label={dn('Từ khoá')}
             className="min-h-11 flex-1 bg-transparent text-sm text-slate-900 focus-visible:outline-none dark:text-slate-100"
           />
           {loading && <Loader2 size={14} className="animate-spin text-slate-400" aria-hidden />}
@@ -158,7 +159,7 @@ export default function NoteQuickOpen({ onOpen }: { onOpen: (noteId: number) => 
               {/* Ba trạng thái rỗng khác nhau, ba câu khác nhau: chưa gõ gì,
                   gõ rồi mà không thấy, và chưa từng mở gì. Dùng chung một câu
                   sẽ khiến người dùng tưởng tìm kiếm hỏng. */}
-              {results !== null ? 'Không tìm thấy ghi chú nào.' : 'Gõ để tìm, hoặc mở lại trang gần đây.'}
+              {results !== null ? dn('Không tìm thấy ghi chú nào.') : dn('Gõ để tìm, hoặc mở lại trang gần đây.')}
             </li>
           ) : (
             items.map((item, index) => (
@@ -173,7 +174,7 @@ export default function NoteQuickOpen({ onOpen }: { onOpen: (noteId: number) => 
                 >
                   <FileText size={14} className="shrink-0 text-slate-400" aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] text-slate-800 dark:text-slate-100">{item.title || 'Không có tiêu đề'}</span>
+                    <span className="block truncate text-[13px] text-slate-800 dark:text-slate-100">{item.title || dn('Không có tiêu đề')}</span>
                     {item.snippet && (
                       <span className="block truncate text-[11px] text-slate-500">{item.snippet}</span>
                     )}
@@ -186,8 +187,8 @@ export default function NoteQuickOpen({ onOpen }: { onOpen: (noteId: number) => 
         </ul>
 
         <div className="flex items-center gap-3 border-t border-slate-100 px-3 py-1.5 text-[10.5px] text-slate-400 dark:border-white/[0.06]">
-          <span>↑↓ chọn</span><span>↵ mở</span><span>Esc đóng</span>
-          <span className="ml-auto">{results === null && recent.length > 0 ? 'Gần đây' : ''}</span>
+          <span>{dn('↑↓ chọn')}</span><span>{dn('↵ mở')}</span><span>{dn('Esc đóng')}</span>
+          <span className="ml-auto">{results === null && recent.length > 0 ? dn('Gần đây') : ''}</span>
         </div>
       </div>
     </div>

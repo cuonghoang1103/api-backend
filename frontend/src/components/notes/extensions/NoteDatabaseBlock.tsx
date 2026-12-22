@@ -26,6 +26,7 @@ import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tip
 import { Database, Loader2, Plus, Trash2 } from 'lucide-react';
 import { noteDatabaseApi, type NoteDatabaseSummary } from '@/lib/api';
 import NoteDatabaseTable from '@/components/notes/NoteDatabaseTable';
+import { dn } from '@/components/notes/dn';
 
 export interface DatabaseBlockOptions {
   /**
@@ -94,7 +95,7 @@ function DatabaseBlockView({ node, updateAttributes, deleteNode, editor, extensi
           />
         </div>
         {canEdit && (
-          <button type="button" className="note-dbblock__del" onClick={deleteNode} title="Gỡ khối khỏi trang" aria-label="Gỡ khối khỏi trang">
+          <button type="button" className="note-dbblock__del" onClick={deleteNode} title={dn('Gỡ khối khỏi trang')} aria-label={dn('Gỡ khối khỏi trang')}>
             <Trash2 size={14} />
           </button>
         )}
@@ -138,7 +139,7 @@ function DatabasePicker({
     if (subjectId === null || busy) return;
     setBusy(true);
     try {
-      const res = await noteDatabaseApi.create({ subjectId, title: 'Bảng mới' });
+      const res = await noteDatabaseApi.create({ subjectId, title: dn('Bảng mới') });
       onPick(res.data.data.id);
     } catch {
       setBusy(false);
@@ -149,16 +150,16 @@ function DatabasePicker({
     <div contentEditable={false} className="note-dbblock__picker">
       <div className="note-dbblock__head">
         <Database size={15} aria-hidden />
-        <span>Chọn bảng để nhúng</span>
+        <span>{dn('Chọn bảng để nhúng')}</span>
         {canEdit && (
-          <button type="button" onClick={onRemove} className="note-dbblock__x" title="Bỏ khối" aria-label="Bỏ khối">
+          <button type="button" onClick={onRemove} className="note-dbblock__x" title={dn('Bỏ khối')} aria-label={dn('Bỏ khối')}>
             <Trash2 size={13} />
           </button>
         )}
       </div>
 
       {list === null ? (
-        <div className="note-dbblock__hint"><Loader2 size={13} className="note-spin" aria-hidden /> Đang tải danh sách…</div>
+        <div className="note-dbblock__hint"><Loader2 size={13} className="note-spin" aria-hidden /> {dn('Đang tải danh sách…')}</div>
       ) : (
         <>
           {list.length > 0 ? (
@@ -167,19 +168,19 @@ function DatabasePicker({
                 <button key={d.id} type="button" onClick={() => onPick(d.id)} className="note-dbblock__item">
                   <span>{d.icon ?? '🗂️'}</span>
                   <span className="note-dbblock__item-title">{d.title}</span>
-                  <span className="note-dbblock__item-meta">{d._count?.rows ?? 0} dòng</span>
+                  <span className="note-dbblock__item-meta">{d._count?.rows ?? 0} {dn('dòng')}</span>
                 </button>
               ))}
             </div>
           ) : (
             <div className="note-dbblock__hint">
-              {subjectId === null ? 'Không xác định được môn của ghi chú này.' : 'Môn này chưa có bảng nào.'}
+              {subjectId === null ? dn('Không xác định được môn của ghi chú này.') : dn('Môn này chưa có bảng nào.')}
             </div>
           )}
           {canEdit && subjectId !== null && (
             <button type="button" onClick={() => void createNew()} disabled={busy} className="note-dbblock__new">
               {busy ? <Loader2 size={13} className="note-spin" aria-hidden /> : <Plus size={13} aria-hidden />}
-              Tạo bảng mới
+              {dn('Tạo bảng mới')}
             </button>
           )}
         </>

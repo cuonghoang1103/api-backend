@@ -25,6 +25,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { dn } from '@/components/notes/dn';
 
 export type NotesTheme = 'dark' | 'brown' | 'light';
 
@@ -115,11 +116,11 @@ export function NotesThemeProvider({ children }: { children: ReactNode }) {
   const themeInfo = useMemo(() => {
     switch (theme) {
       case 'dark':
-        return { label: 'Nền tối', icon: 'moon' as const };
+        return { label: dn('Nền tối'), icon: 'moon' as const };
       case 'brown':
-        return { label: 'Nền nâu ấm', icon: 'sun' as const };
+        return { label: dn('Nền nâu ấm'), icon: 'sun' as const };
       case 'light':
-        return { label: 'Nền trắng sáng', icon: 'sparkles' as const };
+        return { label: dn('Nền trắng sáng'), icon: 'sparkles' as const };
     }
   }, [theme]);
 

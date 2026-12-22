@@ -31,6 +31,7 @@ import TaskList from '@tiptap/extension-task-list';
 import TaskItem from '@tiptap/extension-task-item';
 import { Loader2, RefreshCw, Trash2, Unlink } from 'lucide-react';
 import { noteSyncedBlockApi } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 /** Chờ bấy nhiêu mili giây sau nhịp gõ cuối rồi mới ghi lên máy chủ. */
 const SAVE_DEBOUNCE_MS = 800;
@@ -190,18 +191,18 @@ function SyncedBlockView({ node, updateAttributes, deleteNode, editor: outerEdit
     <NodeViewWrapper className="note-synced" data-type="synced-block">
       <div contentEditable={false} className="note-synced__bar">
         <Unlink size={12} aria-hidden />
-        <span>Khối dùng chung{blockId ? ` #${blockId}` : ''}</span>
+        <span>{dn('Khối dùng chung')}{blockId ? ` #${blockId}` : ''}</span>
         {saving && <Loader2 size={11} className="note-spin" aria-hidden />}
-        {state === 'error' && <span className="note-synced__err">lỗi đồng bộ</span>}
+        {state === 'error' && <span className="note-synced__err">{dn('lỗi đồng bộ')}</span>}
         <span className="note-synced__spacer" />
-        <button type="button" onClick={reload} title="Tải lại nội dung" aria-label="Tải lại nội dung">
+        <button type="button" onClick={reload} title={dn('Tải lại nội dung')} aria-label={dn('Tải lại nội dung')}>
           <RefreshCw size={12} />
         </button>
         {canEdit && (
           /* "Gỡ khỏi trang này", KHÔNG phải "xoá". Nội dung vẫn còn ở các trang
              khác đang nhúng nó — nhãn phải nói đúng điều đó, nếu không người
              dùng tưởng mình vừa xoá mất và đi tìm lại. */
-          <button type="button" onClick={deleteNode} title="Gỡ khỏi trang này" aria-label="Gỡ khỏi trang này">
+          <button type="button" onClick={deleteNode} title={dn('Gỡ khỏi trang này')} aria-label={dn('Gỡ khỏi trang này')}>
             <Trash2 size={12} />
           </button>
         )}
@@ -209,7 +210,7 @@ function SyncedBlockView({ node, updateAttributes, deleteNode, editor: outerEdit
 
       <div contentEditable={false} className="note-synced__body">
         {state === 'loading' && !inner
-          ? <div className="note-synced__hint"><Loader2 size={13} className="note-spin" aria-hidden /> Đang tải…</div>
+          ? <div className="note-synced__hint"><Loader2 size={13} className="note-spin" aria-hidden /> {dn('Đang tải…')}</div>
           : <EditorContent editor={inner} />}
       </div>
     </NodeViewWrapper>

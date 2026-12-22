@@ -21,6 +21,7 @@ import {
 import { notesApi } from '@/lib/api';
 import { speakVocabEntry, langLabel } from '@/lib/notesTts';
 import type { Flashcard, FlashcardDeck } from '@/types';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   noteId: number;
@@ -51,7 +52,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
         );
         setIndex(firstUnreviewed >= 0 ? firstUnreviewed : 0);
       } catch (e) {
-        if (!cancelled) setError('Không tải được bộ thẻ.');
+        if (!cancelled) setError(dn('Không tải được bộ thẻ.'));
       } finally { if (!cancelled) setLoading(false); }
     })();
     return () => { cancelled = true; };
@@ -70,7 +71,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
     // voice; surfaces a hint if the device lacks the needed voice.
     const res = await speakVocabEntry(entry, { rate: 0.95 });
     if (!res.ok && res.missingVoice) {
-      setSpeakHint(`Thiết bị chưa cài giọng đọc ${langLabel(res.lang)}.`);
+      setSpeakHint(dn('Thiết bị chưa cài giọng đọc {0}.', langLabel(res.lang)));
     }
   }, []);
 
@@ -136,7 +137,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
 
   const resetAll = useCallback(async () => {
     if (!deck || busy) return;
-    if (typeof window !== 'undefined' && !window.confirm('Đặt lại toàn bộ thẻ về "chưa thuộc"?')) return;
+    if (typeof window !== 'undefined' && !window.confirm(dn('Đặt lại toàn bộ thẻ về "chưa thuộc"?'))) return;
     setBusy(true);
     try {
       await Promise.all(deck.cards.map((c) => notesApi.resetFlashcard(c.id).catch(() => null)));
@@ -151,7 +152,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center text-slate-600 dark:text-slate-400">
-        <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang tải bộ thẻ…
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" /> {dn('Đang tải bộ thẻ…')}
       </div>
     );
   }
@@ -162,8 +163,8 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
         <GraduationCap className="h-8 w-8 text-slate-500 dark:text-slate-500" />
-        <p className="text-sm text-slate-600 dark:text-slate-400">Chưa có từ vựng nào trong ghi chú này.</p>
-        <button onClick={onClose} className="rounded-lg border border-slate-300 dark:border-white/10 px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">Đóng</button>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{dn('Chưa có từ vựng nào trong ghi chú này.')}</p>
+        <button onClick={onClose} className="rounded-lg border border-slate-300 dark:border-white/10 px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">{dn('Đóng')}</button>
       </div>
     );
   }
@@ -176,22 +177,22 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
       <header className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-white/[0.06] px-4 py-3">
         <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
           <GraduationCap className="h-4 w-4 text-teal-400" />
-          <span className="font-semibold">Ôn tập thẻ</span>
-          <span className="text-xs text-slate-500 dark:text-slate-500">· {done}/{total} đã thuộc</span>
+          <span className="font-semibold">{dn('Ôn tập thẻ')}</span>
+          <span className="text-xs text-slate-500 dark:text-slate-500">· {done}/{total} {dn('đã thuộc')}</span>
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={resetAll}
             disabled={busy}
             className="flex h-9 items-center gap-1 rounded-lg px-2 text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-slate-200 disabled:opacity-50"
-            aria-label="Đặt lại toàn bộ"
+            aria-label={dn('Đặt lại toàn bộ')}
           >
-            <RefreshCcw className="h-3.5 w-3.5" /> Đặt lại
+            <RefreshCcw className="h-3.5 w-3.5" /> {dn('Đặt lại')}
           </button>
           <button
             onClick={onClose}
             className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05]"
-            aria-label="Đóng"
+            aria-label={dn('Đóng')}
           >×</button>
         </div>
       </header>
@@ -209,12 +210,12 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
           role="button"
           tabIndex={0}
           aria-pressed={flipped}
-          aria-label={flipped ? 'Mặt sau' : 'Mặt trước — nhấn để lật'}
+          aria-label={flipped ? dn('Mặt sau') : dn('Mặt trước — nhấn để lật')}
         >
           <div className="flashcard__inner">
             {/* Front */}
             <div className="flashcard__face flashcard__face--front">
-              <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-500">Mặt trước</div>
+              <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-500">{dn('Mặt trước')}</div>
               <div className="mt-3 text-3xl font-semibold leading-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
                 {current.term}
               </div>
@@ -222,18 +223,18 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
                 <button
                   onClick={(e) => { e.stopPropagation(); void speak(current); }}
                   className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/10 px-2.5 py-1 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
-                  aria-label="Phát âm"
+                  aria-label={dn('Phát âm')}
                 >
                   <Volume2 className="h-3.5 w-3.5" /> {current.reading}
                 </button>
               )}
-              <div className="mt-auto text-xs text-slate-500 dark:text-slate-500">Nhấn để lật · phím cách</div>
+              <div className="mt-auto text-xs text-slate-500 dark:text-slate-500">{dn('Nhấn để lật · phím cách')}</div>
             </div>
             {/* Back */}
             <div className="flashcard__face flashcard__face--back">
-              <div className="text-[11px] uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">Mặt sau</div>
+              <div className="text-[11px] uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">{dn('Mặt sau')}</div>
               <div className="mt-3 text-2xl font-semibold text-slate-900 dark:text-slate-100 sm:text-3xl">
-                {current.meaning || <span className="italic text-slate-500 dark:text-slate-500">(chưa có nghĩa)</span>}
+                {current.meaning || <span className="italic text-slate-500 dark:text-slate-500">{dn('(chưa có nghĩa)')}</span>}
               </div>
               {current.reading && (
                 <div className="mt-2 text-sm text-slate-600 dark:text-slate-400">{current.reading}</div>
@@ -243,7 +244,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
                   {current.example}
                 </div>
               )}
-              <div className="mt-auto text-xs text-slate-500 dark:text-slate-500">Đánh dấu bên dưới · phím 1 / 2</div>
+              <div className="mt-auto text-xs text-slate-500 dark:text-slate-500">{dn('Đánh dấu bên dưới · phím 1 / 2')}</div>
             </div>
           </div>
         </div>
@@ -253,7 +254,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
       {speakHint && (
         <div className="mx-auto mb-2 flex max-w-md items-center gap-1.5 rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-center text-[12px] text-amber-200">
           <span className="flex-1">{speakHint}</span>
-          <button onClick={() => setSpeakHint(null)} className="text-amber-300/70 hover:text-amber-200" aria-label="Đóng">×</button>
+          <button onClick={() => setSpeakHint(null)} className="text-amber-300/70 hover:text-amber-200" aria-label={dn('Đóng')}>×</button>
         </div>
       )}
 
@@ -264,44 +265,44 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
             onClick={goPrev}
             disabled={index === 0}
             className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
-            aria-label="Thẻ trước"
+            aria-label={dn('Thẻ trước')}
           ><ArrowLeft className="h-5 w-5" /></button>
 
           <button
             onClick={() => setFlipped((f) => !f)}
             className="flex h-11 items-center gap-2 rounded-lg border border-slate-300 dark:border-white/10 px-4 text-sm text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
-            aria-label="Lật thẻ"
+            aria-label={dn('Lật thẻ')}
           >
-            <RotateCw className="h-4 w-4" /> Lật
+            <RotateCw className="h-4 w-4" /> {dn('Lật')}
           </button>
 
           <button
             onClick={() => void grade(false)}
             disabled={busy}
             className="flex h-11 items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 text-sm text-rose-200 hover:bg-rose-500/20 disabled:opacity-50"
-            aria-label="Chưa thuộc"
+            aria-label={dn('Chưa thuộc')}
           >
-            <X className="h-4 w-4" /> Chưa thuộc
+            <X className="h-4 w-4" /> {dn('Chưa thuộc')}
           </button>
 
           <button
             onClick={() => void grade(true)}
             disabled={busy}
             className="flex h-11 items-center gap-1.5 rounded-lg border border-teal-500/30 bg-teal-100 dark:bg-teal-500/10 px-3 text-sm text-teal-700 dark:text-teal-200 hover:bg-teal-100 dark:hover:bg-teal-500/20 disabled:opacity-50"
-            aria-label="Đã thuộc"
+            aria-label={dn('Đã thuộc')}
           >
-            <Check className="h-4 w-4" /> Đã thuộc
+            <Check className="h-4 w-4" /> {dn('Đã thuộc')}
           </button>
 
           <button
             onClick={goNext}
             disabled={index >= total - 1}
             className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
-            aria-label="Thẻ tiếp"
+            aria-label={dn('Thẻ tiếp')}
           ><ArrowRight className="h-5 w-5" /></button>
         </div>
         <p className="mt-2 text-center text-[11px] text-slate-500 dark:text-slate-500">
-          {index + 1} / {total} · đã thuộc {done}
+          {index + 1} / {total} {dn('· đã thuộc')} {done}
         </p>
       </footer>
     </div>

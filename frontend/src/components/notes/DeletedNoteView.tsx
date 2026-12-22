@@ -4,6 +4,8 @@ import { RotateCcw, Trash2, Clock3 } from 'lucide-react';
 import type { NoteFull } from '@/types';
 import SharedNoteViewer from '@/components/notes/SharedNoteViewer';
 import VoVietTayPreview, { laTrangVietTay } from '@/components/notes/VoVietTayPreview';
+import { vungNgay } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   note: NoteFull;
@@ -27,11 +29,11 @@ export default function DeletedNoteView({ note, restoring, deleting, onRestore, 
               <Trash2 className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Ghi chú đang ở trong Thùng rác</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{dn('Ghi chú đang ở trong Thùng rác')}</h2>
               <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-slate-600 dark:text-slate-400">
                 <Clock3 className="h-3.5 w-3.5" />
-                Còn khoảng {days} ngày trước khi tự động xóa vĩnh viễn
-                {expiresAt && <> · {expiresAt.toLocaleDateString('vi-VN')}</>}.
+                {dn('Còn khoảng')} {days} {dn('ngày trước khi tự động xóa vĩnh viễn')}
+                {expiresAt && <> · {expiresAt.toLocaleDateString(vungNgay())}</>}.
               </p>
             </div>
           </div>
@@ -42,7 +44,7 @@ export default function DeletedNoteView({ note, restoring, deleting, onRestore, 
               onClick={onRestore}
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-teal-600 px-3 text-sm font-medium text-white hover:bg-teal-500 disabled:opacity-50 sm:flex-none"
             >
-              <RotateCcw className="h-4 w-4" /> {restoring ? 'Đang khôi phục…' : 'Khôi phục'}
+              <RotateCcw className="h-4 w-4" /> {restoring ? dn('Đang khôi phục…') : dn('Khôi phục')}
             </button>
             <button
               type="button"
@@ -50,7 +52,7 @@ export default function DeletedNoteView({ note, restoring, deleting, onRestore, 
               onClick={onDeletePermanently}
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-rose-300 px-3 text-sm font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-50 dark:border-rose-500/30 dark:text-rose-300 dark:hover:bg-rose-500/10 sm:flex-none"
             >
-              <Trash2 className="h-4 w-4" /> {deleting ? 'Đang xóa…' : 'Xóa vĩnh viễn'}
+              <Trash2 className="h-4 w-4" /> {deleting ? dn('Đang xóa…') : dn('Xóa vĩnh viễn')}
             </button>
           </div>
         </div>
@@ -58,7 +60,7 @@ export default function DeletedNoteView({ note, restoring, deleting, onRestore, 
 
       {laTrangVietTay(note) && <VoVietTayPreview note={note} />}
 
-      <div className="pointer-events-none opacity-75" aria-label="Bản xem trước chỉ đọc">
+      <div className="pointer-events-none opacity-75" aria-label={dn('Bản xem trước chỉ đọc')}>
         <SharedNoteViewer
           key={note.id}
           title={note.title}

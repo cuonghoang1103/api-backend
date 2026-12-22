@@ -31,6 +31,7 @@ import {
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Code, Trash2, Save, GripVertical } from 'lucide-react';
+import { dn } from '@/components/notes/dn';
 
 // Lazy-load the shared CodeBlock so the initial /notes bundle stays
 // small. We deliberately do NOT pass `ssr: false` here — the editor
@@ -43,7 +44,7 @@ import { Code, Trash2, Save, GripVertical } from 'lucide-react';
 const CodeBlock = dynamic(() => import('@/components/markdown/CodeBlock'), {
   loading: () => (
     <pre className="my-3 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-slate-900/60 p-4 font-mono text-[13px] text-slate-700 dark:text-slate-300">
-      <code>Đang tải trình highlight…</code>
+      <code>{dn('Đang tải trình highlight…')}</code>
     </pre>
   ),
 });
@@ -445,8 +446,8 @@ function CodeBlockView({ node, updateAttributes, editor, getPos }: NodeViewProps
                   // NoteEditor (which reads the dataTransfer payload).
                   e.preventDefault();
                 }}
-                aria-label="Kéo để di chuyển block code"
-                title="Kéo để di chuyển block code lên/xuống"
+                aria-label={dn('Kéo để di chuyển block code')}
+                title={dn('Kéo để di chuyển block code lên/xuống')}
                 data-noedit="1"
                 onClick={(e) => e.stopPropagation()}
                 onMouseDown={(e) => e.stopPropagation()}
@@ -461,7 +462,7 @@ function CodeBlockView({ node, updateAttributes, editor, getPos }: NodeViewProps
                 onClick={(e) => e.stopPropagation()}
                 onMouseDown={(e) => e.stopPropagation()}
                 className="rounded border border-slate-300 dark:border-white/10 bg-transparent px-1 py-0.5 text-[11px] text-slate-700 dark:text-slate-300 focus:outline-none"
-                aria-label="Ngôn ngữ"
+                aria-label={dn('Ngôn ngữ')}
               >
                 {NOTE_CODE_LANGS.map((l) => (
                   <option key={l.value} value={l.value} className="bg-white dark:bg-slate-900">{l.label}</option>
@@ -469,7 +470,7 @@ function CodeBlockView({ node, updateAttributes, editor, getPos }: NodeViewProps
               </select>
               {isEditing && (
                 <span className="ml-1 italic text-[10px] text-slate-400 dark:text-slate-500">
-                  đang sửa — Esc để thoát
+                  {dn('đang sửa — Esc để thoát')}
                 </span>
               )}
             </div>
@@ -483,12 +484,12 @@ function CodeBlockView({ node, updateAttributes, editor, getPos }: NodeViewProps
                     exitEdit(true);
                   }}
                   onMouseDown={(e) => e.stopPropagation()}
-                  aria-label="Lưu code block"
-                  title="Lưu (Esc để thoát, con trỏ sẽ ra dòng kế tiếp)"
+                  aria-label={dn('Lưu code block')}
+                  title={dn('Lưu (Esc để thoát, con trỏ sẽ ra dòng kế tiếp)')}
                   className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-slate-500 dark:text-slate-500 hover:bg-teal-500/15 hover:text-teal-300"
                 >
                   <Save className="h-3 w-3" />
-                  <span>Lưu</span>
+                  <span>{dn('Lưu')}</span>
                 </button>
               )}
               <button
@@ -499,12 +500,12 @@ function CodeBlockView({ node, updateAttributes, editor, getPos }: NodeViewProps
                   editor.chain().focus().deleteNode('codeBlock').run();
                 }}
                 onMouseDown={(e) => e.stopPropagation()}
-                aria-label="Xóa code block"
-                title="Xóa code block"
+                aria-label={dn('Xóa code block')}
+                title={dn('Xóa code block')}
                 className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-slate-500 dark:text-slate-500 hover:bg-red-500/15 hover:text-red-300"
               >
                 <Trash2 className="h-3 w-3" />
-                <span>Xóa</span>
+                <span>{dn('Xóa')}</span>
               </button>
             </div>
           </div>

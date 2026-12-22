@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import type { NoteDatabaseProperty, NoteDatabaseRow } from '@/lib/api';
 import { displayValue, optionNames, rowTitle } from '@/lib/noteDatabaseValues';
+import { dn } from '@/components/notes/dn';
 
 /**
  * Board / Gallery / Calendar renderings of a database.
@@ -57,7 +58,7 @@ export function BoardView({ properties, rows, onOpenRow, groupPropertyId }: View
   if (!groupProperty) {
     return (
       <p className="px-4 py-6 text-center text-sm text-slate-500">
-        Bảng Kanban cần một cột kiểu “Một lựa chọn”. Thêm một cột như vậy rồi quay lại.
+        {dn('Bảng Kanban cần một cột kiểu “Một lựa chọn”. Thêm một cột như vậy rồi quay lại.')}
       </p>
     );
   }
@@ -68,7 +69,7 @@ export function BoardView({ properties, rows, onOpenRow, groupPropertyId }: View
         {columns.map((column) => (
           <section key={column.key} className="flex w-64 shrink-0 flex-col rounded-xl bg-slate-100/70 p-2 dark:bg-white/[0.03]">
             <h4 className="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              <span className="truncate">{column.key === UNSET ? 'Chưa phân loại' : column.key}</span>
+              <span className="truncate">{column.key === UNSET ? dn('Chưa phân loại') : column.key}</span>
               <span className="ml-2 shrink-0 rounded-full bg-white px-1.5 text-[10px] dark:bg-white/[0.08]">{column.items.length}</span>
             </h4>
             <div className="space-y-2">
@@ -90,7 +91,7 @@ export function BoardView({ properties, rows, onOpenRow, groupPropertyId }: View
                 </button>
               ))}
               {column.items.length === 0 && (
-                <p className="px-1 py-3 text-center text-[11px] text-slate-400">Trống</p>
+                <p className="px-1 py-3 text-center text-[11px] text-slate-400">{dn('Trống')}</p>
               )}
             </div>
           </section>
@@ -104,7 +105,7 @@ export function BoardView({ properties, rows, onOpenRow, groupPropertyId }: View
 
 export function GalleryView({ properties, rows, onOpenRow }: ViewProps) {
   if (rows.length === 0) {
-    return <p className="px-4 py-6 text-center text-sm text-slate-500">Chưa có dòng nào.</p>;
+    return <p className="px-4 py-6 text-center text-sm text-slate-500">{dn('Chưa có dòng nào.')}</p>;
   }
   return (
     <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -143,7 +144,7 @@ export function GalleryView({ properties, rows, onOpenRow }: ViewProps) {
  */
 export function ListView({ properties, rows, onOpenRow }: ViewProps) {
   if (rows.length === 0) {
-    return <p className="px-4 py-6 text-center text-sm text-slate-500">Chưa có dòng nào.</p>;
+    return <p className="px-4 py-6 text-center text-sm text-slate-500">{dn('Chưa có dòng nào.')}</p>;
   }
   return (
     <ul className="divide-y divide-slate-100 dark:divide-white/[0.05]">
@@ -215,7 +216,7 @@ export function CalendarView({ properties, rows, onOpenRow, month }: ViewProps &
   if (!dateProperty) {
     return (
       <p className="px-4 py-6 text-center text-sm text-slate-500">
-        Khung nhìn Lịch cần một cột kiểu “Ngày”. Thêm một cột như vậy rồi quay lại.
+        {dn('Khung nhìn Lịch cần một cột kiểu “Ngày”. Thêm một cột như vậy rồi quay lại.')}
       </p>
     );
   }
@@ -223,7 +224,7 @@ export function CalendarView({ properties, rows, onOpenRow, month }: ViewProps &
   return (
     <div className="p-3">
       <p className="mb-2 text-center text-xs font-medium text-slate-600 dark:text-slate-300">
-        Tháng {monthIndex + 1}/{year} · theo cột “{dateProperty.name}”
+        {dn('Tháng')} {monthIndex + 1}/{year} {dn('· theo cột “')}{dateProperty.name}”
       </p>
       <div className="overflow-x-auto">
         <div className="grid min-w-[560px] grid-cols-7 gap-1">
@@ -255,7 +256,7 @@ export function CalendarView({ properties, rows, onOpenRow, month }: ViewProps &
                       </button>
                     ))}
                     {cell.items.length > 3 && (
-                      <span className="block px-1 text-[10px] text-slate-400">+{cell.items.length - 3} nữa</span>
+                      <span className="block px-1 text-[10px] text-slate-400">+{cell.items.length - 3} {dn('nữa')}</span>
                     )}
                   </div>
                 </>

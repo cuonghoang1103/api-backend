@@ -18,8 +18,8 @@ import type { NoteRecent, NoteSubjectTree, NoteSummary, NoteChapterTree } from '
 import NoteMovePicker from './NoteMovePicker';
 import { isInboxSubject, relTime, subjectCrumb } from './notesText';
 import type { NoteSidebarFilter } from './NotesSidebar';
+import { dn } from '@/components/notes/dn';
 
-const UNTITLED = 'Không có tiêu đề';
 
 export default function NotesHome({
   tree, dangTai = false, recent, onSelectNote, onOpenSubject, onReveal, onQuickCapture, onNewPage, onSearch,
@@ -66,7 +66,7 @@ export default function NotesHome({
   const pinned = useMemo(() => {
     const out: { key: string; label: string; sub: string; icon: string; open: () => void; unpin: () => void }[] = [];
     tree.forEach((s) => {
-      if (s.isPinned && !isInboxSubject(s)) out.push({ key: `s${s.id}`, label: s.name, sub: 'Môn', icon: s.emoji || '📚', open: () => onReveal(s.id, null), unpin: () => onPinSubject(s.id, false) });
+      if (s.isPinned && !isInboxSubject(s)) out.push({ key: `s${s.id}`, label: s.name, sub: dn('Môn'), icon: s.emoji || '📚', open: () => onReveal(s.id, null), unpin: () => onPinSubject(s.id, false) });
       s.chapters.forEach((c: NoteChapterTree) => {
         if (c.isPinned) out.push({ key: `c${c.id}`, label: c.title, sub: s.name, icon: '📂', open: () => onReveal(s.id, c.id), unpin: () => onPinChapter(c.id, false) });
       });
@@ -74,7 +74,7 @@ export default function NotesHome({
     tree.forEach((s) => {
       const all = [...s.notes, ...s.chapters.flatMap((c) => c.notes)];
       all.forEach((n) => {
-        if (n.isPinned) out.push({ key: `n${n.id}`, label: n.title || UNTITLED, sub: crumbOf.get(n.id) ?? '', icon: '📄', open: () => onSelectNote(n.id), unpin: () => onPinNote(n.id, false) });
+        if (n.isPinned) out.push({ key: `n${n.id}`, label: n.title || dn('Không có tiêu đề'), sub: crumbOf.get(n.id) ?? '', icon: '📄', open: () => onSelectNote(n.id), unpin: () => onPinNote(n.id, false) });
       });
     });
     return out;
@@ -87,33 +87,33 @@ export default function NotesHome({
   return (
     <div className="mx-auto w-full max-w-[980px] px-4 pb-16 pt-8 sm:px-8 sm:pt-12">
       <header className="mb-6">
-        <h1 className="text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-[30px]">Sổ tay</h1>
+        <h1 className="text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-[30px]">{dn('Sổ tay')}</h1>
         <p className="mt-1 text-[13.5px] text-slate-500 dark:text-slate-400">
-          {dangTai ? <span className="ct-skel inline-block h-4 w-28 rounded align-middle" aria-label="Đang tải sổ tay" /> : <>{subjectCount} môn · {pageCount} trang</>}{inboxNotes.length > 0 ? ` · ${inboxNotes.length} ghi chú chờ sắp xếp` : ''}
+          {dangTai ? <span className="ct-skel inline-block h-4 w-28 rounded align-middle" aria-label={dn('Đang tải sổ tay')} /> : <>{subjectCount} {dn('môn ·')} {pageCount} trang</>}{inboxNotes.length > 0 ? dn(' · {0} ghi chú chờ sắp xếp', inboxNotes.length) : ''}
         </p>
       </header>
 
       {/* Nút nhanh */}
       <div className="mb-8 grid grid-cols-3 gap-2">
-        <QuickAction icon={<Zap className="h-4 w-4" />} tone="amber" label="Ghi nhanh" hint="vào Hộp thư, sắp xếp sau" onClick={onQuickCapture} />
-        <QuickAction icon={<FilePlus2 className="h-4 w-4" />} tone="teal" label="Trang mới" hint="chọn môn rồi đặt tên" onClick={onNewPage} />
-        <QuickAction icon={<Search className="h-4 w-4" />} tone="slate" label="Tìm" hint="⌘K · Ctrl+K" onClick={onSearch} />
+        <QuickAction icon={<Zap className="h-4 w-4" />} tone="amber" label={dn('Ghi nhanh')} hint={dn('vào Hộp thư, sắp xếp sau')} onClick={onQuickCapture} />
+        <QuickAction icon={<FilePlus2 className="h-4 w-4" />} tone="teal" label={dn('Trang mới')} hint={dn('chọn môn rồi đặt tên')} onClick={onNewPage} />
+        <QuickAction icon={<Search className="h-4 w-4" />} tone="slate" label={dn('Tìm')} hint="⌘K · Ctrl+K" onClick={onSearch} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Gần đây */}
-        <Card icon={<Clock className="h-3.5 w-3.5" />} title="Gần đây">
+        <Card icon={<Clock className="h-3.5 w-3.5" />} title={dn('Gần đây')}>
           {recent.length === 0 ? (
-            <Empty>Chưa có trang nào. Bấm “Trang mới” để bắt đầu.</Empty>
+            <Empty>{dn('Chưa có trang nào. Bấm “Trang mới” để bắt đầu.')}</Empty>
           ) : recent.slice(0, 7).map((r) => (
-            <ListRow key={r.id} icon="📄" label={r.title || UNTITLED} sub={crumbOf.get(r.id) ?? ''} meta={relTime(r.updatedAt)} onClick={() => onSelectNote(r.id)} />
+            <ListRow key={r.id} icon="📄" label={r.title || dn('Không có tiêu đề')} sub={crumbOf.get(r.id) ?? ''} meta={relTime(r.updatedAt)} onClick={() => onSelectNote(r.id)} />
           ))}
         </Card>
 
         {/* Đã ghim */}
-        <Card icon={<Pin className="h-3.5 w-3.5 text-amber-500" />} title="Đã ghim" count={pinned.length}>
+        <Card icon={<Pin className="h-3.5 w-3.5 text-amber-500" />} title={dn('Đã ghim')} count={pinned.length}>
           {pinned.length === 0 ? (
-            <Empty>Ghim môn, chương hay trang hay dùng qua menu ⋯ trong cây.</Empty>
+            <Empty>{dn('Ghim môn, chương hay trang hay dùng qua menu ⋯ trong cây.')}</Empty>
           ) : pinned.map((p) => (
             <ListRow
               key={p.key}
@@ -125,8 +125,8 @@ export default function NotesHome({
                 <button
                   type="button"
                   onClick={p.unpin}
-                  title="Bỏ ghim"
-                  aria-label={`Bỏ ghim ${p.label}`}
+                  title={dn('Bỏ ghim')}
+                  aria-label={dn('Bỏ ghim {0}', p.label)}
                   className="flex h-7 w-7 items-center justify-center rounded-md text-amber-600 opacity-0 hover:bg-amber-500/15 focus-visible:opacity-100 group-hover:opacity-100 dark:text-amber-400 [@media(hover:none)]:opacity-100"
                 >
                   <PinOff className="h-3.5 w-3.5" />
@@ -139,16 +139,16 @@ export default function NotesHome({
         {/* Hộp thư */}
         <Card
           icon={<Inbox className="h-3.5 w-3.5 text-sky-500" />}
-          title="Hộp thư"
+          title={dn('Hộp thư')}
           count={inboxNotes.length}
           countTone={inboxNotes.length > 0 ? 'sky' : undefined}
           headerAction={inbox ? (
-            <button type="button" onClick={() => onReveal(inbox.id, null)} className="text-[11.5px] text-slate-500 hover:text-teal-700 dark:hover:text-teal-300">Xem trong cây</button>
+            <button type="button" onClick={() => onReveal(inbox.id, null)} className="text-[11.5px] text-slate-500 hover:text-teal-700 dark:hover:text-teal-300">{dn('Xem trong cây')}</button>
           ) : undefined}
         >
           {inboxNotes.length === 0 ? (
             <Empty>
-              {inbox ? 'Hộp thư sạch. ' : ''}Ghi nhanh một ý — nó vào đây, sắp xếp vào môn sau.
+              {inbox ? dn('Hộp thư sạch. ') : ''}{dn('Ghi nhanh một ý — nó vào đây, sắp xếp vào môn sau.')}
             </Empty>
           ) : (
             <>
@@ -156,7 +156,7 @@ export default function NotesHome({
                 <ListRow
                   key={n.id}
                   icon="📝"
-                  label={n.title || UNTITLED}
+                  label={n.title || dn('Không có tiêu đề')}
                   sub={relTime(n.updatedAt)}
                   onClick={() => onSelectNote(n.id)}
                   action={(
@@ -165,14 +165,14 @@ export default function NotesHome({
                       onClick={() => setMoving({ id: n.id, title: n.title, subjectId: inbox!.id, chapterId })}
                       className="flex h-7 shrink-0 items-center gap-1 rounded-md border border-black/[0.08] px-2 text-[11.5px] font-medium text-slate-700 hover:border-teal-500/50 hover:text-teal-700 dark:border-white/[0.1] dark:text-slate-300 dark:hover:text-teal-300"
                     >
-                      <FolderInput className="h-3.5 w-3.5" /> Sắp xếp
+                      <FolderInput className="h-3.5 w-3.5" /> {dn('Sắp xếp')}
                     </button>
                   )}
                 />
               ))}
               {inboxNotes.length > 5 && (
                 <button type="button" onClick={() => setShowAllInbox((v) => !v)} className="mt-1 w-full rounded-md py-1.5 text-[12px] text-slate-500 hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
-                  {showAllInbox ? 'Thu gọn' : `Xem cả ${inboxNotes.length} ghi chú`}
+                  {showAllInbox ? dn('Thu gọn') : dn('Xem cả {0} ghi chú', inboxNotes.length)}
                 </button>
               )}
             </>
@@ -184,18 +184,18 @@ export default function NotesHome({
       <details className="group mt-8 rounded-xl border border-black/[0.07] dark:border-white/[0.07]">
         <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-[13px] font-medium text-slate-700 dark:text-slate-300 [&::-webkit-details-marker]:hidden">
           <ChevronRight className="h-4 w-4 transition-transform group-open:rotate-90" />
-          <Sparkles className="h-4 w-4 text-violet-500" /> Nâng cao
-          <span className="ml-1 text-[12px] font-normal text-slate-400">đồ thị · bảng dữ liệu · dòng thời gian · thẻ ôn tập · bộ lọc</span>
+          <Sparkles className="h-4 w-4 text-violet-500" /> {dn('Nâng cao')}
+          <span className="ml-1 text-[12px] font-normal text-slate-400">{dn('đồ thị · bảng dữ liệu · dòng thời gian · thẻ ôn tập · bộ lọc')}</span>
         </summary>
         <div className="grid grid-cols-1 gap-2 border-t border-black/[0.06] p-3 dark:border-white/[0.06] sm:grid-cols-2">
-          <AdvItem icon={<Network className="h-4 w-4" />} title="Đồ thị liên kết" desc="Xem các trang nối với nhau thế nào" href="/notes/graph" />
-          <AdvItem icon={<Table2 className="h-4 w-4" />} title="Bảng dữ liệu & việc của tôi" desc="Mở một môn (⋯ › Mở trang môn) để tạo bảng, xem việc được giao" onClick={() => { const s = tree.find((x) => !isInboxSubject(x)); if (s) onOpenSubject(s.id); }} />
-          <AdvItem icon={<GanttChart className="h-4 w-4" />} title="Dòng thời gian" desc="Một khung nhìn của bảng dữ liệu — mở bảng rồi chọn Dòng thời gian" onClick={() => { const s = tree.find((x) => !isInboxSubject(x)); if (s) onOpenSubject(s.id); }} />
-          <AdvItem icon={<GraduationCap className="h-4 w-4" />} title="Thẻ ôn tập (flashcard)" desc="Trong một trang: Tệp & liên kết › Từ vựng › Ôn tập" />
-          <AdvItem icon={<Star className="h-4 w-4" />} title="Yêu thích" desc="Danh sách các trang đã đánh dấu sao" onClick={() => onChangeFilter('favorites')} />
-          <AdvItem icon={<AlertCircle className="h-4 w-4" />} title="Cần ôn" desc="Trang được đánh dấu cần ôn lại" onClick={() => onChangeFilter('needs-review')} />
-          <AdvItem icon={<Archive className="h-4 w-4" />} title="Lưu trữ" desc="Trang đã cất đi, không hiện trong cây" onClick={() => onChangeFilter('archive')} />
-          <AdvItem icon={<Trash2 className="h-4 w-4" />} title="Thùng rác" desc="Khôi phục trong 30 ngày" onClick={() => onChangeFilter('trash')} />
+          <AdvItem icon={<Network className="h-4 w-4" />} title={dn('Đồ thị liên kết')} desc={dn('Xem các trang nối với nhau thế nào')} href="/notes/graph" />
+          <AdvItem icon={<Table2 className="h-4 w-4" />} title={dn('Bảng dữ liệu & việc của tôi')} desc={dn('Mở một môn (⋯ › Mở trang môn) để tạo bảng, xem việc được giao')} onClick={() => { const s = tree.find((x) => !isInboxSubject(x)); if (s) onOpenSubject(s.id); }} />
+          <AdvItem icon={<GanttChart className="h-4 w-4" />} title={dn('Dòng thời gian')} desc={dn('Một khung nhìn của bảng dữ liệu — mở bảng rồi chọn Dòng thời gian')} onClick={() => { const s = tree.find((x) => !isInboxSubject(x)); if (s) onOpenSubject(s.id); }} />
+          <AdvItem icon={<GraduationCap className="h-4 w-4" />} title={dn('Thẻ ôn tập (flashcard)')} desc={dn('Trong một trang: Tệp & liên kết › Từ vựng › Ôn tập')} />
+          <AdvItem icon={<Star className="h-4 w-4" />} title={dn('Yêu thích')} desc={dn('Danh sách các trang đã đánh dấu sao')} onClick={() => onChangeFilter('favorites')} />
+          <AdvItem icon={<AlertCircle className="h-4 w-4" />} title={dn('Cần ôn')} desc={dn('Trang được đánh dấu cần ôn lại')} onClick={() => onChangeFilter('needs-review')} />
+          <AdvItem icon={<Archive className="h-4 w-4" />} title={dn('Lưu trữ')} desc={dn('Trang đã cất đi, không hiện trong cây')} onClick={() => onChangeFilter('archive')} />
+          <AdvItem icon={<Trash2 className="h-4 w-4" />} title={dn('Thùng rác')} desc={dn('Khôi phục trong 30 ngày')} onClick={() => onChangeFilter('trash')} />
         </div>
       </details>
 

@@ -157,9 +157,9 @@
      {
       "hoi": "Vì sao đổi một biến `let` không làm màn hình đổi?",
       "dapAn": [
-       "Vì phải dùng var",
+       "Vì `let` trong hàm là hằng số, phải đổi sang `var` thì React mới theo dõi",
        "Vì React không nhìn thấy việc đó, và mỗi lần gọi hàm nó về lại 0",
-       "Vì `let` trong hàm là hằng số, phải đổi sang `var` thì React mới theo dõi"
+       "Vì thiếu async"
       ],
       "dung": 1,
       "vi": "Gọi hàm set mới là báo React gọi lại component."
@@ -341,9 +341,9 @@
      {
       "hoi": "Why does changing a `let` variable not change the screen?",
       "dapAn": [
-       "You have to use var",
+       "A `let` inside a function is constant, so React can only follow `var`",
        "React never sees it, and every call resets the variable to 0",
-       "A `let` inside a function is constant, so React can only follow `var`"
+       "It needs async"
       ],
       "dung": 1,
       "vi": "Only calling the setter tells React to call the component again."

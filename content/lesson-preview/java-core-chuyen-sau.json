@@ -2813,7 +2813,7 @@
       "dapAn": [
        "Mã chưa được biên dịch, mọi thứ nóng lại từ đầu",
        "Vì trình duyệt phải tải lại toàn bộ trang từ đầu",
-       "Cache trình duyệt"
+       "Mạng chậm"
       ],
       "dung": 0,
       "vi": "Mã máy chỉ nằm trong RAM, tắt JVM là mất. Hãy làm nóng trước khi nhận tải."
@@ -2989,7 +2989,7 @@
       "dapAn": [
        "Nothing is compiled yet, so it all warms up again",
        "The browser has to download the whole page once again",
-       "The browser cache"
+       "A slow network"
       ],
       "dung": 0,
       "vi": "Compiled code lives in RAM and dies with the JVM. Warm up before taking traffic."
@@ -11083,7 +11083,7 @@
       "hoi": "Việc cha gửi việc con vào cùng một bể rồi ngồi chờ. Rủi ro?",
       "dapAn": [
        "Bể tự tạo thêm luồng nên không có rủi ro gì",
-       "Không có",
+       "Chỉ chậm hơn một chút",
        "Bể đầy việc cha thì không ai chạy việc con"
       ],
       "dung": 2,
@@ -11264,7 +11264,7 @@
       "hoi": "A parent job submits a child to the same pool and waits. The risk?",
       "dapAn": [
        "None, the pool simply adds more threads when needed",
-       "None",
+       "Only a little slower",
        "If parents fill the pool, nobody runs the children"
       ],
       "dung": 2,
@@ -12393,7 +12393,7 @@
           {
            "v": "gv",
            "t": "warning",
-           "nghia": "Còn chạy được, nhưng sẽ hỏng ở bản sau."
+           "nghia": "Còn chạy được, nhưng có thể bị gỡ ở bản sau."
           },
           {
            "v": "ok",
@@ -12435,7 +12435,7 @@
           {
            "v": "ca",
            "t": "forRemoval=true",
-           "nghia": "Đã có lịch gỡ. `jdeprscan` tìm hết giúp bạn trước khi nâng."
+           "nghia": "Đã có lịch gỡ. `jdeprscan` tìm giúp trước khi nâng, trừ những lời gọi qua reflection."
           }
          ]
         }
@@ -12545,7 +12545,7 @@
           {
            "v": "gv",
            "t": "warning",
-           "nghia": "It still works and will break later."
+           "nghia": "It still works, but a later release may drop it."
           },
           {
            "v": "ok",
@@ -12587,7 +12587,7 @@
           {
            "v": "ca",
            "t": "forRemoval=true",
-           "nghia": "Scheduled for removal. `jdeprscan` finds them all before you upgrade."
+           "nghia": "Scheduled for removal. `jdeprscan` finds such calls before you upgrade, except those made through reflection."
           }
          ]
         }
@@ -12632,7 +12632,7 @@
   "jvc-8-4-lock-aqs": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Khoá công bằng chia đều cho mọi luồng, và chậm hơn gần một trăm lần. Vì sao \"công bằng\" lại đắt đến thế, và khi nào `ReentrantLock` hơn `synchronized`?",
+    "cauHoi": "Khoá công bằng chia đều cho mọi luồng, và trong phép đo này chậm hơn hơn tám mươi lần. Vì sao \"công bằng\" lại đắt đến thế, và khi nào `ReentrantLock` hơn `synchronized`?",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Chia đều có giá",
@@ -12773,7 +12773,7 @@
     ]
    },
    "en": {
-    "cauHoi": "A fair lock shares evenly between threads and is almost a hundred times slower. Why does fairness cost so much, and when does `ReentrantLock` beat `synchronized`?",
+    "cauHoi": "A fair lock shares evenly between threads and in this measurement is over eighty times slower. Why does fairness cost so much, and when does `ReentrantLock` beat `synchronized`?",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "An even split costs",
@@ -12917,7 +12917,7 @@
   "jvc-9-2-forkjoin-scheduled": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Chia nhỏ việc để chạy song song: ngưỡng hợp lý thì nhanh gấp bốn, chia vụn quá thì chậm gấp đôi so với không chia. Còn lịch chạy mỗi phút thì có thể tự chết mà không báo.",
+    "cauHoi": "Chia nhỏ việc để chạy song song, đo trong bài này: ngưỡng hợp lý thì nhanh gấp bốn, chia vụn quá thì chậm gấp đôi so với không chia. Còn lịch chạy mỗi phút thì có thể tự chết mà không báo.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Lịch chạy chết trong im lặng",
@@ -13063,7 +13063,7 @@
     ]
    },
    "en": {
-    "cauHoi": "Split the work to run in parallel. With a sensible cut it is four times faster. Cut it too fine and it is twice as slow as not splitting. And a job scheduled every minute can die without a word.",
+    "cauHoi": "Split the work to run in parallel. In this lesson a sensible cut is four times faster. Cut it too fine and it is twice as slow as not splitting. And a job scheduled every minute can die without a word.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "A schedule that dies quietly",
@@ -13313,7 +13313,7 @@
           {
            "v": "xa",
            "t": "false",
-           "nghia": "Reflection gọi được cả constructor private."
+           "nghia": "Reflection gọi được cả constructor private, nếu mã không tự chặn."
           },
           {
            "v": "ok",
@@ -13461,7 +13461,7 @@
           {
            "v": "xa",
            "t": "false",
-           "nghia": "Reflection can call even a private constructor."
+           "nghia": "Reflection can call even a private constructor, unless the code guards against it."
           },
           {
            "v": "ok",

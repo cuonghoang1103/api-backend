@@ -818,7 +818,7 @@
       "dapAn": [
        "Danh mục sản phẩm mỗi loại một bộ thuộc tính",
        "Sổ cái ngân hàng, nơi mọi dòng phải khớp nhau từng đồng",
-       "Sổ cái tiền phải khớp từng đồng"
+       "Lịch học nối sinh viên, lớp, phòng"
       ],
       "dung": 0,
       "vi": "Mỗi sản phẩm được đọc trọn một khối, và hình dạng khác nhau là chuyện thường."
@@ -1015,7 +1015,7 @@
       "dapAn": [
        "A product catalogue where every category has its own attributes",
        "A bank ledger where every row must balance to the last coin of all",
-       "A money ledger that must balance to the last coin"
+       "A timetable linking students, classes and rooms"
       ],
       "dung": 0,
       "vi": "Each product is read as one block, and different shapes are normal."
@@ -5159,7 +5159,7 @@
       "hoi": "Vì sao hai worker không bao giờ nhận trùng một việc?",
       "dapAn": [
        "Vì MongoDB khoá cả collection trong lúc một worker tìm",
-       "Vì có khoá cả collection",
+       "Vì chúng chạy lệch giờ",
        "Vì tìm và đánh dấu là một thao tác nguyên tử"
       ],
       "dung": 2,
@@ -5348,7 +5348,7 @@
       "hoi": "Why do two workers never get the same job?",
       "dapAn": [
        "MongoDB locks the whole collection while a worker looks",
-       "The whole collection is locked",
+       "They run at different times",
        "Finding and marking are a single atomic operation"
       ],
       "dung": 2,
@@ -5990,9 +5990,9 @@
      {
       "hoi": "Email khách hay đổi. Nhúng vào mọi đơn hàng thì sao?",
       "dapAn": [
-       "MongoDB tự cập nhật",
+       "MongoDB tự cập nhật mọi bản sao nên không có vấn đề gì",
        "Mỗi lần đổi phải sửa hàng loạt đơn, và có thể sót",
-       "MongoDB tự cập nhật mọi bản sao nên không có vấn đề gì"
+       "Tốt, đọc nhanh"
       ],
       "dung": 1,
       "vi": "Thứ hay đổi mà phải luôn đúng thì tham chiếu."
@@ -6182,9 +6182,9 @@
      {
       "hoi": "A customer's email changes often. What if you embed it in every order?",
       "dapAn": [
-       "MongoDB updates them",
+       "MongoDB updates every copy by itself, so nothing at all",
        "Each change rewrites many orders and may miss some",
-       "MongoDB updates every copy by itself, so nothing at all"
+       "Good, reads are fast"
       ],
       "dung": 1,
       "vi": "If it changes and must stay correct, reference it."
@@ -6785,8 +6785,8 @@
       "hoi": "Mỗi khách hàng một collection thì sao?",
       "dapAn": [
        "Hàng nghìn tệp mở, máy chủ có thể sập",
-       "Nhanh hơn, vì mỗi truy vấn chỉ đọc một tệp nhỏ",
-       "Nhanh hơn"
+       "Gọn gàng",
+       "Nhanh hơn, vì mỗi truy vấn chỉ đọc một tệp nhỏ"
       ],
       "dung": 0,
       "vi": "Dùng chung một collection, thêm trường mã khách và index."
@@ -6972,8 +6972,8 @@
       "hoi": "What about one collection per customer?",
       "dapAn": [
        "Thousands of open files, and the server may crash",
-       "It is faster, because each query reads one small file",
-       "It is faster"
+       "It is tidy",
+       "It is faster, because each query reads one small file"
       ],
       "dung": 0,
       "vi": "Share one collection, with a customer field and an index."
@@ -7913,7 +7913,7 @@
      {
       "hoi": "Thế nào là truy vấn được phủ?",
       "dapAn": [
-       "Trả ít dòng",
+       "Truy vấn không có điều kiện lọc",
        "Truy vấn chỉ trả về một tài liệu duy nhất",
        "Mọi trường cần thiết đã có trong index"
       ],
@@ -8084,7 +8084,7 @@
      {
       "hoi": "What is a covered query?",
       "dapAn": [
-       "One with few results",
+       "A query with no filter",
        "One that always returns just a single document",
        "Every field it needs is already in the index"
       ],

@@ -238,8 +238,8 @@
       "hoi": "CI của mọi PR cứ tự huỷ lẫn nhau. Nghi gì?",
       "dapAn": [
        "Tên nhóm quá rộng, ví dụ `group: ci`",
-       "Runner không đủ máy nên phải huỷ bớt lượt",
-       "Runner hỏng"
+       "Thiếu secrets",
+       "Runner không đủ máy nên phải huỷ bớt lượt"
       ],
       "dung": 0,
       "vi": "Dùng `${{ github.workflow }}-${{ github.ref }}` thì hai PR khác nhau không đụng nhau."
@@ -491,8 +491,8 @@
       "hoi": "CI runs from different PRs keep cancelling each other. What do you suspect?",
       "dapAn": [
        "The group name is too broad, for example `group: ci`",
-       "There are too few runners, so some runs get cancelled",
-       "A broken runner"
+       "Missing secrets",
+       "There are too few runners, so some runs get cancelled"
       ],
       "dung": 0,
       "vi": "With `${{ github.workflow }}-${{ github.ref }}`, two different PRs never collide."

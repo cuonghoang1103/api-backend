@@ -125,7 +125,7 @@
       "hoi": "Vì sao không dùng năm cờ `boolean` thay cho nhãn?",
       "dapAn": [
        "Vì TypeScript không thu hẹp kiểu được khi điều kiện là một biến `boolean` thường",
-       "Vì TypeScript cấm",
+       "Vì chậm hơn",
        "Vì cờ cho phép những tổ hợp vô nghĩa, và tsc không biết dữ liệu nào đi kèm"
       ],
       "dung": 2,
@@ -275,7 +275,7 @@
       "hoi": "Why not use five `boolean` flags instead of a tag?",
       "dapAn": [
        "TypeScript can never narrow a type when the condition is an ordinary `boolean` variable",
-       "TypeScript forbids it",
+       "They are slower",
        "Flags allow nonsense combinations, and tsc cannot tell which data goes with them"
       ],
       "dung": 2,

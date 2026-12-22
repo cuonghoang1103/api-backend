@@ -2894,8 +2894,8 @@
      {
       "hoi": "Vì sao một câu INSERT sáu dòng nhanh hơn sáu câu?",
       "dapAn": [
-       "Vì không kiểm ràng buộc",
        "Vì PostgreSQL bỏ qua mọi ràng buộc",
+       "Vì ít chữ hơn",
        "Một chuyến đi về và một giao dịch"
       ],
       "dung": 2,
@@ -3043,8 +3043,8 @@
      {
       "hoi": "Why is one six-row INSERT faster than six?",
       "dapAn": [
-       "Constraints are skipped",
        "PostgreSQL skips all the constraints",
+       "Fewer characters",
        "One round trip and one transaction"
       ],
       "dung": 2,
@@ -7404,7 +7404,7 @@
       "dapAn": [
        "Dùng DISTINCT ở mỗi trang",
        "Thêm id vào cuối ORDER BY",
-       "Dùng DISTINCT"
+       "Tăng LIMIT"
       ],
       "dung": 1,
       "vi": "Khoá cuối không trùng thì thứ tự luôn xác định."
@@ -7412,7 +7412,7 @@
      {
       "hoi": "Vì sao OFFSET lớn thì chậm?",
       "dapAn": [
-       "Vì phải sắp hai lần",
+       "Vì mạng chậm",
        "Vì phải đọc rồi vứt hết các dòng trước đó",
        "Vì PostgreSQL phải sắp xếp lại bảng hai lần"
       ],
@@ -7615,7 +7615,7 @@
       "dapAn": [
        "Use DISTINCT on each of the pages",
        "Add id at the end of ORDER BY",
-       "Use DISTINCT"
+       "Raise LIMIT"
       ],
       "dung": 1,
       "vi": "A unique last key makes the order fixed."
@@ -7623,7 +7623,7 @@
      {
       "hoi": "Why is a large OFFSET slow?",
       "dapAn": [
-       "It sorts twice",
+       "The network",
        "Every earlier row is read and thrown away",
        "PostgreSQL has to sort the whole table twice"
       ],
@@ -8572,7 +8572,7 @@
      {
       "hoi": "Con số trong báo cáo to bất thường. Kiểm gì trước?",
       "dapAn": [
-       "Kiểu dữ liệu",
+       "Công thức SUM",
        "Kiểu dữ liệu của cột đang cộng, vì có thể bị tràn số",
        "Số dòng sau khi JOIN, bỏ hết hàm tổng hợp ra"
       ],
@@ -8767,7 +8767,7 @@
      {
       "hoi": "A number in a report is far too big. What do you check first?",
       "dapAn": [
-       "The data type",
+       "The SUM",
        "The data type of the column you add up, since it may have overflowed",
        "The row count after the JOIN, with every aggregate removed"
       ],
@@ -10702,9 +10702,9 @@
      {
       "hoi": "Khi nào nên nghĩ ngay tới \"gom trước, ghép sau\"?",
       "dapAn": [
-       "Khi truy vấn có nhiều hơn một ORDER BY",
+       "Khi bảng nhỏ",
        "Khi vừa ghép một nhiều vừa cộng tổng",
-       "Khi dùng ORDER BY"
+       "Khi truy vấn có nhiều hơn một ORDER BY"
       ],
       "dung": 1,
       "vi": "Đó là lúc số dòng bị nhân lên."
@@ -10869,9 +10869,9 @@
      {
       "hoi": "When should \"aggregate first, join second\" come to mind?",
       "dapAn": [
-       "Whenever the query has more than one ORDER BY",
+       "On small tables",
        "When a one-to-many join meets a sum",
-       "With ORDER BY"
+       "Whenever the query has more than one ORDER BY"
       ],
       "dung": 1,
       "vi": "That is when rows multiply."
@@ -11959,7 +11959,7 @@
      {
       "hoi": "Đoán 5 dòng, thật ra 500.000. Làm gì trước?",
       "dapAn": [
-       "Viết lại truy vấn",
+       "Thêm RAM",
        "Chạy `ANALYZE` để cập nhật thống kê",
        "Viết lại truy vấn cho bớt dòng ước lượng"
       ],
@@ -12072,7 +12072,7 @@
      {
       "hoi": "It expected 5 rows and got 500,000. What first?",
       "dapAn": [
-       "Rewrite the query",
+       "Add RAM",
        "Run `ANALYZE` to refresh the statistics",
        "Rewrite the query so that it guesses fewer rows"
       ],
@@ -12533,7 +12533,7 @@
       "hoi": "Dùng nó cho việc gì ngoài sơ đồ tổ chức?",
       "dapAn": [
        "Bình luận trả lời lồng nhau, danh mục con",
-       "Tính tổng",
+       "Sắp xếp",
        "Tính tổng doanh thu của cửa hàng theo từng tháng"
       ],
       "dung": 0,
@@ -12681,7 +12681,7 @@
       "hoi": "What else is it good for besides org charts?",
       "dapAn": [
        "Nested replies and sub-categories",
-       "Sums",
+       "Sorting",
        "Adding up the revenue for every month"
       ],
       "dung": 0,
@@ -12844,9 +12844,9 @@
      {
       "hoi": "Đồng hạng mà thứ tự cứ đổi mỗi lần chạy. Sửa sao?",
       "dapAn": [
-       "Dùng DISTINCT để bỏ các hạng trùng nhau",
+       "Chạy lại",
        "Thêm một cột không trùng vào ORDER BY",
-       "Dùng DISTINCT"
+       "Dùng DISTINCT để bỏ các hạng trùng nhau"
       ],
       "dung": 1,
       "vi": "Thường là id."
@@ -13005,9 +13005,9 @@
      {
       "hoi": "Tied rows change order on every run. How do you fix it?",
       "dapAn": [
-       "Use DISTINCT to drop equal ranks",
+       "Run it again",
        "Add a unique column to ORDER BY",
-       "Use DISTINCT"
+       "Use DISTINCT to drop equal ranks"
       ],
       "dung": 1,
       "vi": "Usually the id."
@@ -17781,7 +17781,7 @@
       "hoi": "`VACUUM FULL` trên bảng đang phục vụ khách thì sao?",
       "dapAn": [
        "Chỉ chậm hơn một chút, khách vẫn đọc được",
-       "Chỉ chậm hơn",
+       "Dữ liệu bị mất",
        "Bảng bị khoá hẳn tới khi xong"
       ],
       "dung": 2,
@@ -17918,7 +17918,7 @@
       "hoi": "`VACUUM FULL` on a live table: what happens?",
       "dapAn": [
        "A little slower, but customers can still read",
-       "It is just slower",
+       "Data is lost",
        "The table is locked until it finishes"
       ],
       "dung": 2,
@@ -18556,7 +18556,7 @@
      {
       "hoi": "View có làm truy vấn nhanh hơn không?",
       "dapAn": [
-       "Chỉ lần đầu",
+       "Luôn chậm hơn",
        "Có, vì kết quả được lưu sau lần chạy đầu",
        "Không, nó chạy lại câu gốc mỗi lần"
       ],
@@ -18686,7 +18686,7 @@
      {
       "hoi": "Does a view make a query faster?",
       "dapAn": [
-       "Only the first time",
+       "It is always slower",
        "Yes, the result is kept after the first run",
        "No, it runs the original query every time"
       ],
@@ -19134,7 +19134,7 @@
   "postgresql-10-4-buffers-tinh-chinh": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Cùng truy vấn mà lúc nhanh lúc chậm. Mili giây lừa bạn vì cache. Số trang phải đọc thì không, và đó là con số nên nhìn khi tinh chỉnh.",
+    "cauHoi": "Cùng truy vấn mà lúc nhanh lúc chậm. Mili giây lừa bạn vì cache. Tổng số trang phải xem qua thì không, và đó là con số nên nhìn khi tinh chỉnh.",
     "moXe": {
      "nhan": "Đọc kế hoạch",
      "tieuDe": "Đếm trang, đừng đếm giây",
@@ -19179,7 +19179,7 @@
           {
            "v": "ca",
            "t": "hit",
-           "nghia": "Có sẵn trong bộ nhớ. `read` là phải đi lấy từ đĩa."
+           "nghia": "Có sẵn trong bộ đệm của PostgreSQL. `read` là phải lấy từ bên ngoài: đĩa, hoặc cache của hệ điều hành."
           }
          ]
         },
@@ -19233,7 +19233,7 @@
           {
            "v": "ok",
            "t": "6",
-           "nghia": "Bảy trang tất cả. Máy nào chạy cũng ra số này."
+           "nghia": "Cộng cả hit là bảy trang. Cùng dữ liệu và cùng kế hoạch thì tổng này không đổi, dù cache nóng hay nguội."
           }
          ]
         }
@@ -19247,7 +19247,7 @@
       "dapAn": [
        "Bắt buộc",
        "Truy vấn chạy nhanh hơn khi có `BUFFERS`",
-       "Số trang không đổi theo máy hay cache"
+       "Tổng số trang không đổi theo cache nóng hay nguội"
       ],
       "dung": 2,
       "vi": "So trước và sau mới công bằng."
@@ -19275,7 +19275,7 @@
     ]
    },
    "en": {
-    "cauHoi": "The same query is fast one moment and slow the next. Milliseconds mislead because of the cache. Pages read do not, and that is the number to tune by.",
+    "cauHoi": "The same query is fast one moment and slow the next. Milliseconds mislead because of the cache. The total of pages touched does not, and that is the number to tune by.",
     "moXe": {
      "nhan": "Read the plan",
      "tieuDe": "Count pages, not seconds",
@@ -19320,7 +19320,7 @@
           {
            "v": "ca",
            "t": "hit",
-           "nghia": "Already in memory. `read` means fetched from disk."
+           "nghia": "Already in PostgreSQL's own cache. `read` means fetched from outside: the disk or the system's cache."
           }
          ]
         },
@@ -19374,7 +19374,7 @@
           {
            "v": "ok",
            "t": "6",
-           "nghia": "Seven pages in all. Every machine gets the same number."
+           "nghia": "With the hit, seven pages. For the same data and the same plan this total stays put, warm cache or cold."
           }
          ]
         }
@@ -19388,7 +19388,7 @@
       "dapAn": [
        "It is required",
        "The query itself runs faster when `BUFFERS` is switched on",
-       "Page counts do not change with the machine or the cache"
+       "The total of pages does not depend on a warm or cold cache"
       ],
       "dung": 2,
       "vi": "That makes before and after a fair comparison."
@@ -19419,7 +19419,7 @@
   "postgresql-13-2-gin-jsonb": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Index GIN trên jsonb làm một truy vấn nhanh gấp hai mươi lần, và truy vấn bên cạnh thì không nhanh hơn chút nào. Khác nhau ở chỗ có bao nhiêu dòng khớp.",
+    "cauHoi": "Index GIN trên jsonb làm một truy vấn nhanh gấp hai mươi lần, và truy vấn bên cạnh thì gần như không nhanh hơn. Khác nhau ở chỗ có bao nhiêu dòng khớp.",
     "moXe": {
      "nhan": "Đọc kế hoạch",
      "tieuDe": "Một index, hai kết quả",
@@ -19524,7 +19524,7 @@
       {
        "kieu": "dem",
        "tieuDe": "MB trên đĩa",
-       "moTa": "`jsonb_path_ops` nhỏ hơn nhưng chỉ phục vụ phép `@>`.",
+       "moTa": "`jsonb_path_ops` nhỏ hơn và nhanh hơn cho phép `@>`, nhưng không trả lời được câu \"có khoá này không\".",
        "nhom": [
         {
          "ten": "ev_props_gin",
@@ -19574,7 +19574,7 @@
     ]
    },
    "en": {
-    "cauHoi": "A GIN index on jsonb makes one query twenty times faster and leaves the next one no better at all. The difference is how many rows match.",
+    "cauHoi": "A GIN index on jsonb makes one query twenty times faster and leaves the next one almost as slow as before. The difference is how many rows match.",
     "moXe": {
      "nhan": "Read the plan",
      "tieuDe": "One index, two outcomes",
@@ -19679,7 +19679,7 @@
       {
        "kieu": "dem",
        "tieuDe": "MB on disk",
-       "moTa": "`jsonb_path_ops` is smaller but only serves `@>`.",
+       "moTa": "`jsonb_path_ops` is smaller and faster for `@>`, but it cannot answer \"is this key present\".",
        "nhom": [
         {
          "ten": "ev_props_gin",
@@ -19901,7 +19901,7 @@
        "Ghi dữ liệu mới bị lỗi"
       ],
       "dung": 2,
-      "vi": "Đặt lịch tạo trước vài tháng."
+      "vi": "Trừ khi có mảnh DEFAULT: khi đó dữ liệu dồn vào đấy và sau này khó tách ra. Đặt lịch tạo trước vài tháng."
      }
     ]
    },
@@ -20075,7 +20075,7 @@
        "New rows are refused"
       ],
       "dung": 2,
-      "vi": "Schedule them a few months ahead."
+      "vi": "Unless there is a DEFAULT partition: then the rows pile up there and are hard to move later. Schedule new ones a few months ahead."
      }
     ]
    }

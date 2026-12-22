@@ -34,7 +34,7 @@ router.use('/podcast', async (req, _res, next) => {
     next();
   } catch (e) { next(e); }
 });
-const nhanTieng = taoNhanTieng({ tranByte: kg.HAN.tiengMotTap, kiemTruoc: (req, byte) => kg.conChoTieng(req.userId as number, Number(req.params.id), byte) });
+const nhanTieng = taoNhanTieng({ tranByte: kg.HAN.tiengMotTap, kiemTruoc: async (req, byte) => { await kg.conChoTieng(req.userId as number, Number(req.params.id), byte); } });
 
 router.get('/podcast', chay((_req, uid) => kg.lietKePodcast(uid)));
 router.post('/podcast/tap', chay((req, uid) => kg.taoTap(uid, req.body)));

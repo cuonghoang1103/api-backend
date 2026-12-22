@@ -548,7 +548,7 @@ function CauNguPhapView({ diem, c, chon, daCham, chonPA }: { diem: TomTatNguPhap
   const kq = (i: number) => (!daCham ? undefined : i === c.da ? 'dung' : i === chon ? 'sai' : undefined);
   return (
     <div>
-      <div className={s.dangLabel} style={{ color: '#7c3aed', display: 'flex', alignItems: 'center', gap: 6 }}><BookOpenCheck size={15} /> Ngữ pháp · {diem.cap}</div>
+      <div className={s.dangLabel} style={{ color: 'rgb(var(--a-phu))', display: 'flex', alignItems: 'center', gap: 6 }}><BookOpenCheck size={15} /> Ngữ pháp · {diem.cap}</div>
       <div className={s.note} style={{ marginTop: 6, fontWeight: 700 }}>{diem.tieuDe}{diem.mau ? <span className={s.npMau} style={{ marginLeft: 8 }}>{diem.mau}</span> : null}</div>
       <div className={s.deVua}>{c.h}</div>
       <div className={s.pa}>

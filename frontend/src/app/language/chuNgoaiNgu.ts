@@ -6,7 +6,7 @@ export const CHU = {
     dangHoc: (t: string, bai: number, due: number) => `Bạn đang học ${t}${bai ? `, đã xong ${bai} bài` : ''}${due ? `, có ${due} thẻ cần ôn hôm nay` : ''}.`,
     tiep: (t: string) => `Học tiếp ${t}`, on: (n: number) => `Ôn ${n} thẻ`,
     danhSach: 'Danh sách', sang: 'Trời sáng', toi: 'Trời tối',
-    cacKhoa: 'Chọn khoá học', vao: 'Vào học', vaoTiep: 'Học tiếp', daHoc: (n: number) => (n ? `Đã học ${n} bài` : 'Chưa học bài nào'), canOn: (n: number) => `${n} thẻ cần ôn`,
+    cacKhoa: 'Chọn khoá học', vao: 'Vào học', vaoTiep: 'Học tiếp', daHoc: (n: number) => (n ? `Đã học ${n}\u00a0bài` : 'Chưa học bài\u00a0nào'), canOn: (n: number) => `${n}\u00a0thẻ cần\u00a0ôn`,
     luyen: 'Luyện thêm', luyenMo: 'Chọn ngôn ngữ, rồi chọn một món trên quầy.', pro: 'Gói Pro',
     tuNgay: 'Từ của ngày', hocTu: 'Học từ vựng', sapMo: 'Sắp mở cửa',
     dsTen: 'Tất cả trang học', dsMo: 'Mọi thứ ở trang này, viết thành chữ.', khoaChinh: 'Khoá chính', tuVung: (n: string) => `${n} từ`, muc: (n: string) => `${n} mục`, sapCo: 'sắp có',

@@ -9,6 +9,7 @@
  * done (checkmarks persist). Content is admin-managed / seeded (EN 0→IELTS 7.5,
  * JA 0→N2). Theme-aware (CSS vars, never `dark:`).
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams } from 'next/navigation';
@@ -472,6 +473,6 @@ function NodeDrawer({
         )}
       </motion.div>
     </motion.div>,
-    document.body,
+    noiCong(),
   );
 }

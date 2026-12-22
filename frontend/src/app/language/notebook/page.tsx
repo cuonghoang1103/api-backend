@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { notebookApi, type NotebookFolder, type NotebookEntrySummary, type NotebookEntry, type NotebookLanguage, type NotebookTree } from '@/lib/language-api';
+import s from './soTay.module.css';
 import { AoTieng } from '@/components/language/ao/AoTieng';
 import { SpeakerButton, BackButton } from '@/components/language/primitives';
 import { downloadPdf } from '@/lib/chatExport';
@@ -229,11 +230,11 @@ function NotebookInner() {
         <div className="py-20 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-ao-nhan" /></div>
       ) : (
         <DndContext sensors={dndSensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-        <div className="grid gap-4 md:grid-cols-[minmax(220px,280px)_1fr]">
+        <div className={s.quyen}>
           {/* Folder tree */}
-          <aside className="card h-max p-3 shadow-[var(--shadow-md)]">
+          <aside className={s.trai}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">Thư mục</span>
+              <span className="text-base font-bold text-text-primary">Thư mục</span>
               <button onClick={() => addFolder(null)} title="Tạo thư mục" className="rounded-lg p-1.5 text-text-muted hover:bg-[var(--bg-surface)] hover:text-ao-nhan"><FolderPlus size={16} /></button>
             </div>
             <button onClick={() => setSelected('all')} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${selected === 'all' ? 'bg-ao-nhan/15 text-ao-nhan' : 'text-text-secondary hover:bg-[var(--bg-surface)]'}`}>
@@ -253,9 +254,10 @@ function NotebookInner() {
               {flatFolders.length === 0 && <p className="px-2 py-2 text-xs text-text-muted">Chưa có thư mục. Bấm ＋ để tạo.</p>}
             </div>
           </aside>
+          <div className={s.gay} aria-hidden />
 
           {/* Entries */}
-          <section>
+          <section className={s.phai}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-text-primary">{entries.length} mục</h2>
               <div className="flex flex-wrap gap-2">
@@ -273,14 +275,14 @@ function NotebookInner() {
               </div>
             </div>
             {entries.length === 0 ? (
-              <div className="card flex flex-col items-center gap-2 py-16 text-center shadow-[var(--shadow-md)]">
+              <div className="flex flex-col items-center gap-2 py-16 text-center">
                 <NotebookPen className="text-text-muted" size={32} />
                 <p className="text-sm text-text-secondary">Chưa có mục nào.</p>
                 <p className="max-w-sm text-xs text-text-muted">Lưu giải thích từ AI (nút "Lưu vào sổ tay") hoặc tạo mục thủ công.</p>
               </div>
             ) : (
               <SortableContext items={entries.map((e) => `entry-${e.id}`)} strategy={verticalListSortingStrategy}>
-                <ul className="grid gap-2 sm:grid-cols-2">
+                <ul className={s.muc}>
                   {entries.map((e) => (
                     <SortableEntryCard key={e.id} e={e} onOpen={() => openViewer(e.id)} />
                   ))}
@@ -329,9 +331,9 @@ function SortableEntryCard({ e, onOpen }: { e: NotebookEntrySummary; onOpen: () 
   const due = !e.nextReviewAt || new Date(e.nextReviewAt).getTime() <= Date.now();
   return (
     <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={isDragging ? 'opacity-40' : ''}>
-      <button onClick={onOpen} {...listeners} {...attributes} className="card flex w-full flex-col items-start gap-1 p-3 text-left touch-none transition hover:-translate-y-0.5 shadow-[var(--shadow-md)]">
+      <button onClick={onOpen} {...listeners} {...attributes} className="touch-none">
         <div className="flex w-full items-center gap-2">
-          <span className="min-w-0 flex-1 truncate font-medium text-text-primary">{e.title}</span>
+          <span className="min-w-0 flex-1 truncate text-[17px] font-semibold text-text-primary">{e.title}</span>
           {due && e.nextReviewAt && <span className="h-2 w-2 shrink-0 rounded-full bg-ao-cam" title="Đến hạn ôn" />}
           <span className="shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-text-muted ring-1 ring-[var(--border-color)]">{KIND_LABEL[e.kind] ?? e.kind}</span>
         </div>
@@ -381,14 +383,14 @@ function ReviewDeck({ review, setReview, code, onClose }: {
     return () => window.removeEventListener('keydown', h);
   });
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[220] flex flex-col bg-black/85 backdrop-blur-sm p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label="Ôn tập thẻ">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[220] flex flex-col bg-[var(--bg-primary)] p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label="Ôn tập thẻ">
       {/* 21/12/2026 (mục 85): thiếu `min-h-0` ⇒ cột flex cao theo NỘI DUNG, mặt sau dài tràn khỏi đáy màn hình, vùng cuộn
           bên trong không bao giờ cuộn và các nút tự đánh giá nằm ngoài tầm nhìn. Nay cột bị giới hạn trong khung
           nhìn: chỉ thân thẻ cuộn, thanh tiêu đề + nút đánh giá luôn thấy được. */}
       <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-3 flex items-center justify-between text-sm text-white/80">
+        <div className="mb-3 flex items-center justify-between text-sm text-text-secondary">
           <span>Ôn tập · {review.index + 1}/{review.cards.length}</span>
-          <button onClick={onClose} className="rounded-full p-1.5 text-white/70 hover:bg-white/10" aria-label="Đóng ôn tập"><X size={18} /></button>
+          <button onClick={onClose} className="rounded-full p-1.5 text-text-secondary hover:bg-[var(--bg-surface)]" aria-label="Đóng ôn tập"><X size={18} /></button>
         </div>
         {/* Card. Front = tap to flip (centered). Back = a real scroll area
             (top-aligned) so long explanations scroll instead of being clipped by
@@ -424,10 +426,10 @@ function ReviewDeck({ review, setReview, code, onClose }: {
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-center text-xs text-white/70">Phím 1–4 để tự đánh giá · Esc để thoát (thẻ chưa đánh giá giữ nguyên lịch)</p>
+            <p className="mt-2 text-center text-xs text-text-secondary">Phím 1–4 để tự đánh giá · Esc để thoát (thẻ chưa đánh giá giữ nguyên lịch)</p>
           </div>
         ) : (
-          <p className="mt-3 shrink-0 text-center text-xs text-white/70">Lật thẻ (chạm hoặc phím cách) rồi tự đánh giá để lên lịch ôn lại</p>
+          <p className="mt-3 shrink-0 text-center text-xs text-text-secondary">Lật thẻ (chạm hoặc phím cách) rồi tự đánh giá để lên lịch ôn lại</p>
         )}
       </div>
     </motion.div>

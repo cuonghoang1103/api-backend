@@ -30,7 +30,7 @@ export function useNgoaiNgu() {
   const [vangNgay, setVangNgay] = useState<number | null>(null);
   useEffect(() => { setVangNgay(docVaGhiLanCuoi()); }, []);
   const [streak, setStreak] = useState<number | undefined>(undefined);
-  const maTiep = tiep?.code;
+  const maTiep = sanSang ? tiep?.code : undefined;
   useEffect(() => {
     if (!td.dangNhap || !maTiep) return;
     let con = true;

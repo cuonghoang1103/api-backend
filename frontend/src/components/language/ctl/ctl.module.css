@@ -53,7 +53,7 @@
 }
 .btnPhu:hover:not(:disabled) { border-color: var(--lh-accent); filter: none; }
 .btnLon { min-height: 54px; padding: 13px 24px; font-size: 17px; }
-.icoBtn { display: inline-flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; border-radius: 50%; color: var(--c, var(--lh-accent)); background: color-mix(in srgb, var(--c, var(--lh-accent)) 12%, transparent); transition: transform 0.15s ease, background 0.15s ease; }
+.icoBtn { display: inline-flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; border-radius: 50%; color: color-mix(in srgb, var(--c, var(--lh-accent)) 66%, var(--lh-ink)); background: color-mix(in srgb, var(--c, var(--lh-accent)) 13%, transparent); transition: transform 0.15s ease, background 0.15s ease; }
 .icoBtn:hover { background: color-mix(in srgb, var(--c, var(--lh-accent)) 22%, transparent); }
 .icoBtn:active { transform: scale(0.92); }
 .icoBtn[data-on] { background: var(--c, var(--lh-accent)); color: #fff; }
@@ -126,7 +126,7 @@
 .w:focus-visible { outline: 2px solid var(--lh-accent); outline-offset: 1px; }
 
 /* thanh phát dưới đáy */
-.playBar { position: sticky; bottom: 12px; z-index: 15; margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: calc(var(--a-bo) + 4px); background: var(--t-nen); color: var(--t-chu); box-shadow: var(--lh-shadow-lg); }
+.playBar { position: sticky; bottom: calc(var(--app-bottom-nav-h, 0px) + 12px); z-index: 15; margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: calc(var(--a-bo) + 4px); background: var(--t-nen); color: var(--t-chu); box-shadow: var(--lh-shadow-lg); }
 .playMain { width: 56px; height: 56px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--t-nut-chu); background: var(--t-nut); }
 .playMain:active { transform: scale(0.95); }
 .playSide { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: inherit; border-radius: 50%; }
@@ -467,3 +467,9 @@
 :global([data-kieu='cu']) .bia { width: 62px; border-radius: 4px; color: var(--lh-accent); background: var(--lh-accent-soft); box-shadow: none; }
 :global([data-kieu='cu']) .bia .biaCap { top: 23px; }
 .biaLon { transform: scale(1.35); transform-origin: 0 0; margin: 0 34px 24px 0; }
+
+.playBar .toc, .playBar .note { color: var(--t-phu); }
+.playBar .thanh { background: rgba(255, 255, 255, 0.22); }
+.playBar .thanh > i { background: var(--t-nut); }
+:global([data-kieu='cu']) .playBar .thanh { background: var(--lh-line); }
+.today .note { color: var(--t-phu); }

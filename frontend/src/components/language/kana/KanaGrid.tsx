@@ -6,6 +6,7 @@
  * romaji, clicking anywhere plays clear/slow TTS via the shared SpeakerButton.
  * Theme-aware (CSS vars, never `dark:`); mobile-first, 5 cols hold at 375px.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -308,7 +309,7 @@ function KanaCellDetail({
         )}
       </motion.div>
     </motion.div>,
-    document.body,
+    noiCong(),
   );
 }
 

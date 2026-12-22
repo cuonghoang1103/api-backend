@@ -55,7 +55,7 @@ export function KhungCTL({ code, dangO, quayVe, tieuDe, children, hep }: {
   return (
     <AoTieng code={code} the={muc.map((m) => ({ href: `/language/${code}/${m.ma}`, ten: m.ten, dang: m.ma === dangO }))} phai={<TrangThaiDongBo />}>
       <div className={s.root} data-ctl-root>
-        {quayVe && <Link href={quayVe} className={s.back}><ArrowLeft size={18} aria-hidden /> {tieuDe}</Link>}
+        {quayVe && <Link href={quayVe} className={s.back}><ArrowLeft size={18} aria-hidden /> Tất cả {dangO === 'podcast' ? 'tập podcast' : 'bộ từ'}</Link>}
         <div className={hep ? s.wrapHep : undefined}>{children}</div>
       </div>
     </AoTieng>

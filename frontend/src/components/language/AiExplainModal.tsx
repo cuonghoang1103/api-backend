@@ -9,6 +9,7 @@
  * Theme-aware (CSS vars, never `dark:`). The Pro gate + non-Pro redirect lives
  * in the trigger button on each page — this modal only opens for Pro users.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
@@ -248,7 +249,7 @@ export function AiExplainModal({
         </motion.div>
       </motion.div>
     </AnimatePresence>,
-    document.body,
+    noiCong(),
   );
 }
 

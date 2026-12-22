@@ -47,7 +47,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   /* Điện thoại: phố cuộn ngang, đứng sẵn ở tiệm nên học tiếp. Chỉ cuộn dãy phố, không cuộn trang. */
   const day = useRef<HTMLUListElement>(null);
   const daCuon = useRef(false);
-  const maTiep = tiep?.code;
+  const maTiep = sanSang ? tiep?.code : undefined; // chờ đủ dữ liệu, không thì cuộn nhầm tới tiệm khác
   useEffect(() => {
     const d = day.current;
     if (!d || !maTiep || daCuon.current) return;
@@ -109,7 +109,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
             {doTrenQuay(quay).map((d) => (
               <li key={d.href}>
                 <Link href={d.href}>
-                  <img src={ANH_DO[d.hinh]} alt="" width={380} height={400} loading="lazy" decoding="async" />
+                  <img src={ANH_DO[d.hinh]} alt="" width={360} height={330} loading="lazy" decoding="async" />
                   <span><b>{d.ten[nn]}</b><small>{d.mo[nn]}</small>{d.pro && <em>{c.pro}</em>}</span>
                 </Link>
               </li>

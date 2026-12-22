@@ -6,6 +6,7 @@
  * other: watch the strokes, trace them, then write from memory. Only the last
  * one counts as learned; tracing with the outline showing proves nothing.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -476,7 +477,7 @@ function CharModal({
         </div>
       </motion.div>
     </motion.div>,
-    document.body,
+    noiCong(),
   );
 }
 

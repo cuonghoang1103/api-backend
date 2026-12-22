@@ -11,6 +11,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LocaleContext';
+import { doTrenQuay } from '@/app/language/doNghe';
 import { useVoGiaoDien } from '@/lib/useVoGiaoDien';
 import { BA_KHOA, type MaTieng } from '@/lib/tienDoBaKhoa';
 import { NutDoiNgonNgu } from '../loi-ra/NutDoiNgonNgu';
@@ -20,6 +21,7 @@ import s from './ao.module.css';
 const VE: Record<MaTieng, { vi: string; en: string }> = {
   en: { vi: 'Về bàn đĩa', en: 'Record desk' }, ja: { vi: 'Về nhà ga', en: 'Station' }, zh: { vi: 'Về tủ chữ', en: 'Cabinet' },
 };
+const CHU = { vi: { them: 'Luyện thêm', moi: 'Mọi kỹ năng' }, en: { them: 'More practice', moi: 'All skills' } };
 const VE_CU = { vi: 'Về khoá học', en: 'Course' };
 
 export type MucThe = { href: string; ten: string; dang?: boolean };
@@ -57,6 +59,13 @@ export function AoTieng({ code, the, phai, rong, tran, children }: {
         </nav>
       )}
       <div className={s.giay} data-rong={rong || undefined} data-tran={tran || undefined}>{children}</div>
+      <nav className={s.chan} aria-label={CHU[nn].them}>
+        <h2>{CHU[nn].them}</h2>
+        <ul>
+          {doTrenQuay(k.code).map((d) => <li key={d.href}><Link href={d.href}>{d.ten[nn]}</Link></li>)}
+          <li><Link href={`/language/${k.code}?hub=1`}>{CHU[nn].moi}</Link></li>
+        </ul>
+      </nav>
     </div>
   );
 }

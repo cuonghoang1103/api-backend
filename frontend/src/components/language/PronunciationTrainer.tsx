@@ -10,6 +10,7 @@
  * Audio is never persisted server-side. The Pro gate + non-Pro redirect live in
  * PronounceButton — this modal only opens for Pro users.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -285,7 +286,7 @@ export function PronunciationTrainer({
         </motion.div>
       </motion.div>
     </AnimatePresence>,
-    document.body,
+    noiCong(),
   );
 }
 

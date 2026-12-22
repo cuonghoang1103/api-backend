@@ -90,6 +90,15 @@
 .ao[data-kieu='cu'] .giay { box-shadow: none; border-radius: 0; padding-inline: 14px; }
 .giay[data-tran], .ao[data-kieu='cu'] .giay[data-tran] { width: 100%; padding: 0; background: none; box-shadow: none; }
 
+/* ── lối sang trang khác, cuối mọi trang ── */
+.chan { width: min(100% - 20px, 1160px); margin: 22px auto 0; padding: 14px clamp(14px, 3vw, 40px) 16px; background: var(--a-giay); border-radius: calc(var(--a-bo) + 2px); }
+.chan h2 { font-size: 19px; }
+.chan ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 2px 0 0; padding: 0; list-style: none; }
+.chan a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-color: rgb(var(--a-nhan) / 0.5); text-underline-offset: 5px; }
+.chan a:hover { color: rgb(var(--a-nhan)); }
+.ao[data-kieu='cu'] .chan { border-top: 1px solid var(--a-ke); border-radius: 0; padding-inline: 14px; }
+@media print { .thanh, .the, .chan { display: none; } .giay { width: 100%; margin: 0; padding: 0; box-shadow: none; } }
+
 /* chữ đầu mục theo áo, và lớp chung của web dùng trong các trang cũ */
 .ao :is(h1, h2) { font-family: var(--a-dau); font-weight: var(--a-dau-dam); letter-spacing: -0.015em; }
 .ao[data-ao='anh']:not([data-kieu='cu']) :is(h1, h2) { font-stretch: 92%; }

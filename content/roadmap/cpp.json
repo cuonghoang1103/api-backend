@@ -24,22 +24,6 @@
   "body": "Cú pháp cơ bản là bộ \"chữ cái và ngữ pháp\" của ngôn ngữ: khai báo biến, chọn kiểu dữ liệu, tính toán bằng toán tử, rẽ nhánh và lặp để điều khiển luồng, rồi gói đoạn mã lặp lại vào hàm. Mọi chương trình C++ phức tạp đến đâu cũng dựng từ các mảnh này.\n\n### Vì sao cần biết\nĐây là nền để đọc được code của người khác và để học các phần sau (con trỏ, class, template). Lỗi cú pháp và lỗi logic cơ bản chiếm phần lớn thời gian debug của người mới.\n\n### Ý chính\n- **Biến**: có kiểu cố định (`int`, `double`, `char`, `bool`, `std::string`). Khai báo và khởi tạo cùng lúc: `int tuoi = 20;`. Biến chưa khởi tạo cục bộ chứa giá trị rác.\n- **Toán tử**: số học (`+ - * / %`), so sánh (`== != < >`), logic (`&& || !`), gán (`=`, `+=`...). Chia hai số nguyên cho kết quả nguyên: `7 / 2 == 3`.\n- **Rẽ nhánh**: `if / else if / else` và `switch` (so sánh với hằng nguyên, nhớ `break`).\n- **Lặp**: `for`, `while`, `do while`; `break` thoát vòng, `continue` bỏ qua lượt hiện tại.\n- **Hàm**: `kieu_tra_ve ten(tham_so) { ... }`.\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nint binhPhuong(int x) { return x * x; }\n\nint main() {\n    int tong = 0;\n    for (int i = 1; i <= 5; ++i) {\n        if (i % 2 == 0) continue;       // bỏ số chẵn\n        tong += binhPhuong(i);\n    }\n    cout << \"Tong = \" << tong << '\\n';  // 1 + 9 + 25 = 35\n    return 0;\n}\n```\n\n### Lỗi hay gặp\n- Nhầm `=` (gán) với `==` (so sánh) trong điều kiện `if`.\n- Quên `break` trong `switch` làm chạy tràn sang nhánh sau.\n- Chia nguyên khi định chia thực: `double kq = 1 / 2;` cho `0`, cần `1.0 / 2`.\n- Vòng lặp lệch một đơn vị (`<` thay vì `<=`).\n\n### Tự kiểm tra\n1. `int a = 7; double b = a / 2;` thì `b` bằng bao nhiêu và vì sao?\n2. Khác nhau giữa `while` và `do while` là gì?",
   "lessons": [
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-1-1-basics",
-    "ten": "1.1 — Nhập môn, biến, kiểu, I/O & biên dịch",
-    "nguon": "C++ Programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-2-1-control-functions",
-    "ten": "2.1 — Điều khiển luồng & hàm",
-    "nguon": "C++ Programming · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-1-3-kieu-du-lieu",
     "ten": "1.3 — Kiểu dữ liệu, kích thước, ép kiểu",
     "nguon": "Programming Fundamentals (with C/C++) · Chương 1",
@@ -70,7 +54,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -120,7 +104,7 @@
     "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-flm-b001",
     "ten": "📑 Buổi 1 — Introduction to C++ and Development Environment",
     "nguon": "C++ Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "PCP291"
    }
@@ -159,18 +143,10 @@
     "ma": "PRF193"
    },
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-1-1-basics",
-    "ten": "1.1 — Nhập môn, biến, kiểu, I/O & biên dịch",
-    "nguon": "C++ Programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-1-3-cau-truc-chuong-trinh-c",
     "ten": "1.3 — Cấu trúc một chương trình C",
     "nguon": "Programming Fundamentals · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -205,7 +181,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-3-1-toan-tu",
     "ten": "3.1 — Các nhóm toán tử",
     "nguon": "Programming Fundamentals · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -290,14 +266,6 @@
     "ma": "PRF193"
    },
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-2-1-control-functions",
-    "ten": "2.1 — Điều khiển luồng & hàm",
-    "nguon": "C++ Programming · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-0b-slides-ham-c-prototype",
     "ten": "5.0b — Slide bài giảng: Định nghĩa, gọi và khai báo nguyên mẫu hàm C (slide 26–48)",
     "nguon": "Programming Fundamentals · Chương 5",
@@ -322,7 +290,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-3-scope",
     "ten": "5.3 — Phạm vi biến (scope) · hàm dựng sẵn vs tự định nghĩa",
     "nguon": "Programming Fundamentals · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -372,7 +340,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -385,13 +353,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore",
     "ten": "5.3 — Semaphore, khoá đọc-ghi, nguyên tử/CAS và tầm nhìn bộ nhớ",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-1-race",
     "ten": "5.1 — Race condition tái hiện được: counter++ trong C, Java và Node",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-11-multithread",
@@ -449,14 +417,6 @@
     "ma": "PRF192"
    },
    {
-    "href": "/courses/ics102-introduction-to-computer-systems/learn?lessonSlug=ics102-6-1-linking",
-    "ten": "6.1 — Liên kết & nạp chương trình",
-    "nguon": "Introduction to Computer Systems · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ICS102"
-   },
-   {
     "href": "/courses/ics102-introduction-to-computer-systems/learn?lessonSlug=ics102-ts-7-2",
     "ten": "7.2 — Phân giải ký hiệu, thư viện tĩnh và định vị lại",
     "nguon": "Introduction to Computer Systems · Chương 7",
@@ -468,7 +428,7 @@
     "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-flm-b002",
     "ten": "📑 Buổi 2 — Program Structure and Compilation Process",
     "nguon": "C++ Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "PCP291"
    }
@@ -534,7 +494,7 @@
     "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-flm-b001",
     "ten": "📑 Buổi 1 — Introduction to C++ and Development Environment",
     "nguon": "C++ Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "PCP291"
    }
@@ -712,14 +672,6 @@
   "body": "Phần lớn chương trình nhỏ làm đúng ba việc: **nhận dữ liệu, xử lý, hiển thị**. Trong C++ dùng luồng `<iostream>`.\n\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string ten;\n    int tuoi;\n    std::cout << \"Ten ban: \";\n    std::getline(std::cin, ten);   // đọc cả dòng, có khoảng trắng\n    std::cout << \"Tuoi: \";\n    std::cin >> tuoi;              // đọc số\n    std::cout << \"Xin chao \" << ten << \", nam sau ban \" << tuoi + 1 << \" tuoi\\n\";\n}\n```\n\n### Ý chính\n- `std::cin >> x`: đọc theo kiểu của `x`, **bỏ qua khoảng trắng** đầu và dừng ở khoảng trắng; `std::getline` đọc nguyên dòng.\n- `std::cout << a << b`: nối chuỗi xuất; không tự xuống dòng (dùng `'\\n'`).\n- Kiểm tra đọc thành công: `if (!(std::cin >> n)) { /* nhập sai */ }`.\n- **Gán** `=` ghi giá trị vào biến; gán chuỗi nhiều biến: `a = b = 0;`.\n- **Chuyển kiểu ngầm**: `double d = 3;` (int thành double – an toàn), `int i = 3.9;` (mất phần thập phân, còn `3`), `unsigned u = -1;` (thành số rất lớn). Muốn chuyển rõ ràng dùng `static_cast<int>(3.9)`.\n\n### Lỗi hay gặp\n- Trộn `cin >> x` rồi `getline`: ký tự xuống dòng còn lại làm `getline` đọc ra chuỗi rỗng (xử lý bằng `std::cin.ignore(...)`).\n- Nhập chữ vào biến số khiến `cin` rơi vào trạng thái lỗi và các lệnh đọc sau đều thất bại.\n- Chuyển ngầm giữa số có dấu và không dấu cho kết quả bất ngờ.\n\n### Tự kiểm tra\n`int i = 7.9;` thì `i` bằng gì? Vì sao một số trình biên dịch cảnh báo dòng này?",
   "lessons": [
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-1-1-basics",
-    "ten": "1.1 — Nhập môn, biến, kiểu, I/O & biên dịch",
-    "nguon": "C++ Programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-1-1-basics",
     "ten": "1.1 — Chương trình C/C++ đầu tiên",
     "nguon": "Programming Fundamentals (with C/C++) · Chương 1",
@@ -797,7 +749,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-2-2-kieu-du-lieu",
     "ten": "2.2 — Kiểu dữ liệu & cách bộ nhớ lưu trữ",
     "nguon": "Programming Fundamentals · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -831,18 +783,10 @@
     "ma": "PRF193"
    },
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-3-1-pointers-memory",
-    "ten": "3.1 — Con trỏ, tham chiếu & quản lý bộ nhớ",
-    "nguon": "C++ Programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-1-con-tro",
     "ten": "6.1 — Con trỏ là gì? Toán tử & và *",
     "nguon": "Programming Fundamentals · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -855,7 +799,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
     "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
     "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -871,7 +815,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-1-khong-gian",
     "ten": "7.1 — Không gian địa chỉ: stack, heap, code, mmap, ASLR — và RSS vs VSZ vs PSS",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=stack-heap",
@@ -925,7 +869,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n2-1-stack-heap",
     "ten": "N2.1 — Stack vs Heap · rò rỉ & con trỏ treo",
     "nguon": "Programming Fundamentals · Nâng cao 2 — Bộ nhớ sâu: Stack & Heap",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -970,7 +914,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-3-scope",
     "ten": "5.3 — Phạm vi biến (scope) · hàm dựng sẵn vs tự định nghĩa",
     "nguon": "Programming Fundamentals · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -983,7 +927,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-3-page-fault",
     "ten": "7.3 — Page fault, nạp trang theo yêu cầu và copy-on-write: Redis BGSAVE làm gì với RAM của bạn",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1002,14 +946,6 @@
     "href": "/courses/ics102-introduction-to-computer-systems/learn?lessonSlug=ics102-ts-7-3",
     "ten": "7.3 — Nạp chương trình, thư viện dùng chung, liên kết động và mã độc lập vị trí",
     "nguon": "Introduction to Computer Systems · Chương 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ICS102"
-   },
-   {
-    "href": "/courses/ics102-introduction-to-computer-systems/learn?lessonSlug=ics102-6-1-linking",
-    "ten": "6.1 — Liên kết & nạp chương trình",
-    "nguon": "Introduction to Computer Systems · Chapter 6",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "ICS102"
@@ -1060,7 +996,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-1-con-tro",
     "ten": "6.1 — Con trỏ là gì? Toán tử & và *",
     "nguon": "Programming Fundamentals · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -1068,17 +1004,9 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n3-1-con-tro-nang-cao",
     "ten": "N3.1 — Con trỏ đa cấp, con trỏ hàm, mảng–con trỏ",
     "nguon": "Programming Fundamentals · Nâng cao 3 — Con trỏ nâng cao",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-3-1-pointers-memory",
-    "ten": "3.1 — Con trỏ, tham chiếu & quản lý bộ nhớ",
-    "nguon": "C++ Programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1105,17 +1033,9 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-3-malloc",
     "ten": "6.3 — Cấp phát động: malloc & free",
     "nguon": "Programming Fundamentals · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-3-1-pointers-memory",
-    "ten": "3.1 — Con trỏ, tham chiếu & quản lý bộ nhớ",
-    "nguon": "C++ Programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1153,14 +1073,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-4-1-classes-oop",
-    "ten": "4.1 — Lớp & lập trình hướng đối tượng",
-    "nguon": "C++ Programming · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1182,14 +1094,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1239,14 +1143,6 @@
   "body": "**Vấn đề hình thoi** xảy ra khi lớp `D` kế thừa hai lớp `B` và `C`, mà cả hai cùng kế thừa lớp `A`. Mặc định `D` chứa **hai** bản của `A` (một qua `B`, một qua `C`), nên truy cập thành viên của `A` từ `D` bị **mơ hồ**, và đối tượng chứa dữ liệu trùng lặp.\n\n```cpp\nstruct A { int id = 0; };\nstruct B : A {};\nstruct C : A {};\nstruct D : B, C {};\n\nD d;\n// d.id = 1;     // lỗi: ambiguous (B::A::id hay C::A::id?)\nd.B::id = 1;     // phải chỉ rõ đường đi\n```\n\n### Lời giải: kế thừa ảo\n```cpp\nstruct A { int id = 0; };\nstruct B : virtual A {};\nstruct C : virtual A {};\nstruct D : B, C {};\n\nD d;\nd.id = 1;        // OK: chỉ còn một A dùng chung\n```\nVới `virtual`, mọi đường kế thừa chia sẻ **một** thể hiện duy nhất của `A`.\n\n### Cái giá\n- Truy cập `A` qua con trỏ gián tiếp nên chậm hơn, đối tượng lớn hơn.\n- **Lớp cơ sở ảo được khởi tạo bởi lớp dẫn xuất nhất** (`D`), không phải `B`/`C`; nếu `A` không có constructor mặc định, `D` phải gọi constructor của `A` trực tiếp.\n- Thiết kế phức tạp hơn, dễ rối.\n\n### Lời khuyên\nHãy tránh hình thoi nếu có thể: dùng hợp thành, hoặc chỉ kế thừa nhiều từ các *interface thuần* (không có dữ liệu). Kế thừa ảo là công cụ đặc biệt chứ không phải mặc định.\n\n### Tự kiểm tra\nVì sao constructor của `B` và `C` không khởi tạo được `A` khi `A` là cơ sở ảo?",
   "lessons": [
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-6-ke-thua",
     "ten": "7.6 — Kế thừa: tái sử dụng mà không copy-paste",
     "nguon": "Programming Fundamentals (with C/C++) · Chương 7",
@@ -1263,7 +1159,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -1287,14 +1183,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1308,14 +1196,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1363,14 +1243,6 @@
     "ma": "PRF193"
    },
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-4-1-classes-oop",
-    "ten": "4.1 — Lớp & lập trình hướng đối tượng",
-    "nguon": "C++ Programming · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/simulation?scenario=oop-pillars",
     "ten": "Bốn tính chất OOP — nhìn từ bộ nhớ",
     "nguon": "Xưởng mô phỏng",
@@ -1388,14 +1260,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-6-1-templates",
-    "ten": "6.1 — Template & lập trình tổng quát",
-    "nguon": "C++ Programming · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1423,14 +1287,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1517,14 +1373,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
@@ -1535,7 +1383,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-1-4-vong-doi",
     "ten": "1.4 — Trạng thái tiến trình, tín hiệu và mã thoát (vì sao exit 137 = OOM)",
     "nguon": "Operating Systems for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1592,28 +1440,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRF193"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-7-1-stl",
-    "ten": "7.1 — STL: container, iterator, thuật toán",
-    "nguon": "C++ Programming · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
    }
   ]
  },
  "Standard Library + STL › Iterators & Algorithms": {
   "body": "Thư viện `<algorithm>` chứa hàng chục thuật toán sẵn có (`sort`, `find`, `transform`, `count_if`, `accumulate`...). Điểm hay của STL: thuật toán **không biết** container là gì; nó chỉ làm việc với **iterator** chỉ khoảng `[first, last)`. Nhờ vậy một thuật toán dùng cho vector, array, list hay mảng thô.\n\n### Ý chính\n- Tư tưởng: container lưu dữ liệu, iterator là \"con trỏ tổng quát\", thuật toán xử lý.\n- Phần lớn thuật toán nhận cặp `begin()/end()` (nửa mở: `end()` là sau phần tử cuối).\n- Nhiều thuật toán nhận thêm hàm/lambda làm tiêu chí.\n- Thuật toán không tự đổi kích thước container (ví dụ `remove` chỉ dồn phần tử, xem thêm erase-remove).\n\n```cpp\n#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{4, 1, 3, 2};\n    std::sort(v.begin(), v.end());\n    auto it = std::find(v.begin(), v.end(), 3);\n    if (it != v.end()) std::cout << \"tim thay o vi tri \" << (it - v.begin()) << '\\n';\n}\n```\n\n### Lỗi hay gặp\n- Truyền hai iterator của hai container khác nhau.\n- `std::sort` trên `std::list` (không có iterator truy cập ngẫu nhiên): dùng `list::sort`.\n- Quên kiểm tra kết quả `find` so với `end()`.",
   "lessons": [
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-7-1-stl",
-    "ten": "7.1 — STL: container, iterator, thuật toán",
-    "nguon": "C++ Programming · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
    {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-9-stl-vector",
     "ten": "7.9 — STL vector: mảng tự biết lớn lên",
@@ -1655,14 +1487,6 @@
   "body": "Iterator là đối tượng hoạt động như **con trỏ tổng quát**, trỏ tới một phần tử của container và biết di chuyển sang phần tử kế tiếp. Nhờ nó, code duyệt và thuật toán không phụ thuộc vào container cụ thể.\n\n### Vì sao cần biết\nMọi container STL cung cấp iterator; mọi thuật toán `<algorithm>` nhận iterator. Hiểu iterator là hiểu cách STL ghép các phần lại.\n\n### Ý chính\n- `c.begin()` trỏ phần tử đầu; `c.end()` trỏ **sau** phần tử cuối (không dereference được). Khoảng `[begin, end)` là nửa mở.\n- Thao tác cơ bản: `*it` (lấy giá trị), `++it` (tiến), `it == end` (hết).\n- Phân loại theo khả năng: input, forward, bidirectional, random access (`vector`, `array`, `deque`: cho `it + n`, `it2 - it1`), và contiguous (C++20).\n- `const_iterator` (`cbegin`/`cend`) chỉ đọc. `rbegin`/`rend` duyệt ngược.\n- Range-for là cú pháp gọn của vòng lặp iterator.\n\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{10, 20, 30};\n    for (auto it = v.begin(); it != v.end(); ++it)\n        std::cout << *it << ' ';\n    std::cout << '\\n';\n    for (int x : v) std::cout << x << ' ';   // tuong duong\n}\n```\n\n### Lỗi hay gặp\n- **Iterator invalidation**: `push_back`/`insert`/`erase` có thể làm iterator cũ vô hiệu; dùng sau đó là hành vi không xác định. Với `erase`, dùng giá trị trả về: `it = v.erase(it);`.\n- Dereference `end()`.\n- Dùng `<` thay `!=` với iterator của container không truy cập ngẫu nhiên.",
   "lessons": [
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-7-1-stl",
-    "ten": "7.1 — STL: container, iterator, thuật toán",
-    "nguon": "C++ Programming · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-9-stl-vector",
     "ten": "7.9 — STL vector: mảng tự biết lớn lên",
     "nguon": "Programming Fundamentals (with C/C++) · Chương 7",
@@ -1696,14 +1520,6 @@
  "Standard Library + STL › Algorithms": {
   "body": "STL Algorithms là bộ hơn một trăm hàm tổng quát trong `<algorithm>` và `<numeric>` để tìm kiếm, sắp xếp, biến đổi, đếm, sao chép, gộp... trên một **khoảng iterator**. Dùng chúng thay cho vòng `for` viết tay giúp code ngắn, ít lỗi và nói rõ ý đồ.\n\n### Vì sao cần biết\nNgười viết C++ giỏi hiếm khi viết vòng lặp thô để tìm/đếm/sắp xếp: họ gọi thuật toán. Đọc code người khác cũng đòi hỏi nhận ra chúng.\n\n### Ý chính — nhóm thường dùng\n- Sắp xếp: `sort`, `stable_sort`, `partial_sort`, `nth_element`.\n- Tìm: `find`, `find_if`, `binary_search`, `lower_bound` (trên dãy đã sắp xếp).\n- Đếm/kiểm tra: `count`, `count_if`, `any_of`, `all_of`, `none_of`.\n- Biến đổi: `transform`, `copy`, `fill`, `replace`, `reverse`, `unique`.\n- Số học (`<numeric>`): `accumulate`, `iota`, `partial_sum`.\n- Truyền lambda làm tiêu chí; từ C++20 có bản `std::ranges::` nhận thẳng container.\n\n```cpp\n#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <vector>\n\nint main() {\n    std::vector<int> v{5, 3, 8, 1};\n    std::sort(v.begin(), v.end(), std::greater<>());           // 8 5 3 1\n    int tong = std::accumulate(v.begin(), v.end(), 0);         // 17\n    bool co_chan = std::any_of(v.begin(), v.end(),\n                               [](int x) { return x % 2 == 0; });\n    std::cout << tong << ' ' << co_chan << '\\n';\n}\n```\n\n### Lỗi hay gặp\n- `binary_search`/`lower_bound` trên dãy **chưa sắp xếp**: kết quả sai.\n- Comparator không thoả \"strict weak ordering\" (ví dụ dùng `<=`): `sort` có thể crash hoặc lặp vô hạn.\n- `accumulate` với giá trị khởi đầu `0` khi cộng số thực: kiểu `int` làm mất phần lẻ; dùng `0.0`.\n\n### Tự kiểm tra\n1. Khác nhau giữa `sort` và `stable_sort`?\n2. Vì sao comparator dùng `<=` là sai?",
   "lessons": [
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-7-1-stl",
-    "ten": "7.1 — STL: container, iterator, thuật toán",
-    "nguon": "C++ Programming · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
    {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-9-stl-vector",
     "ten": "7.9 — STL vector: mảng tự biết lớn lên",
@@ -1760,7 +1576,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -1781,13 +1597,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
     "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-1-race",
     "ten": "5.1 — Race condition tái hiện được: counter++ trong C, Java và Node",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1798,7 +1614,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
     "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-7-11-multithread",
@@ -1825,19 +1641,19 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-1-race",
     "ten": "5.1 — Race condition tái hiện được: counter++ trong C, Java và Node",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
     "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-1-deadlock",
     "ten": "6.1 — Deadlock: bốn điều kiện Coffman, tìm ra bằng gdb và jstack",
     "nguon": "Operating Systems for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=deadlock",
@@ -1857,7 +1673,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -1884,7 +1700,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -1905,7 +1721,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n4-1-du-an-c",
     "ten": "N4.1 — Nhiều file, header guard & Makefile",
     "nguon": "Programming Fundamentals · Nâng cao 4 — Tổ chức dự án C thực chiến",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -2029,7 +1845,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-1-deadlock",
     "ten": "6.1 — Deadlock: bốn điều kiện Coffman, tìm ra bằng gdb và jstack",
     "nguon": "Operating Systems for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2083,7 +1899,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-1-debug",
     "ten": "N1.1 — Đọc thông báo lỗi & debug bằng printf",
     "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -2112,7 +1928,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-1-deadlock",
     "ten": "6.1 — Deadlock: bốn điều kiện Coffman, tìm ra bằng gdb và jstack",
     "nguon": "Operating Systems for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2147,7 +1963,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-1-debug",
     "ten": "N1.1 — Đọc thông báo lỗi & debug bằng printf",
     "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    }
@@ -2172,7 +1988,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2192,7 +2008,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-15-7-profiler",
     "ten": "15.4 — Profiler của từng ngôn ngữ trên một dịch vụ chậm: Node, Java, Python",
     "nguon": "Operating Systems for Developers · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2214,7 +2030,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-n1-1-debug",
     "ten": "N1.1 — Đọc thông báo lỗi & debug bằng printf",
     "nguon": "Programming Fundamentals · Nâng cao 1 — Gỡ lỗi & tư duy debug",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },

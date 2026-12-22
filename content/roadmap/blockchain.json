@@ -642,7 +642,7 @@
     "href": "/courses/nwc204-computer-networking/learn?lessonSlug=nwc204-14-1-tang-ung-dung-va-ngang-hang",
     "ten": "14.1 — Tầng Ứng dụng, Trình diễn và Phiên, và mô hình ngang hàng (buổi 45 của FLM)",
     "nguon": "Computer Networking · Chương 14",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "NWC204"
    }
@@ -839,7 +839,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -871,7 +871,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-8-1-do-phu",
     "ten": "8.1 — Độ phủ: đo được gì và không đo được gì",
     "nguon": "Testing · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -894,7 +894,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-3-git",
     "ten": "1.3 — Git: cỗ máy thời gian cho mã của bạn",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -911,13 +911,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
     "ten": "11.2 — GitHub Actions: CI từ số 0",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -971,7 +971,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-8-1-usestate-useeffect",
     "ten": "8.1 — useState & useEffect",
     "nguon": "Front-End Web Development with React · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    }
@@ -993,7 +993,7 @@
     "href": "/courses/software-testing/learn?lessonSlug=swt301-static-testing-basics",
     "ten": "3.1 — Kiểm thử tĩnh: xem xét gì, giá trị, tĩnh vs động",
     "nguon": "Software Testing · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    }
@@ -1015,7 +1015,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-2-unit-test",
     "ten": "14.2 — Test đơn vị, hàng giả, và những bài test không kiểm gì cả",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1037,13 +1037,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-8-1-do-phu",
     "ten": "8.1 — Độ phủ: đo được gì và không đo được gì",
     "nguon": "Testing · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-whitebox-coverage",
     "ten": "5.1 — Kiểm thử white-box: coverage, statement & decision coverage",
     "nguon": "Software Testing · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    }
@@ -1059,7 +1059,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-9-4-bao-dong",
     "ten": "9.4 — Báo động theo XU HƯỚNG, không theo ngưỡng",
     "nguon": "Deploy lên VPS · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1073,7 +1073,7 @@
     "href": "/courses/software-testing/learn?lessonSlug=swt301-static-testing-basics",
     "ten": "3.1 — Kiểm thử tĩnh: xem xét gì, giá trị, tĩnh vs động",
     "nguon": "Software Testing · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    }
@@ -1086,7 +1086,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
     "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1117,7 +1117,7 @@
     "href": "/courses/software-testing/learn?lessonSlug=swt301-static-testing-basics",
     "ten": "3.1 — Kiểm thử tĩnh: xem xét gì, giá trị, tĩnh vs động",
     "nguon": "Software Testing · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    },
@@ -1125,7 +1125,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
     "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1136,7 +1136,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
     "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },

@@ -6,7 +6,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-bat-dau-tai-day",
     "ten": "⭐ Bắt đầu tại đây (1/2) — SWD392 là gì, vì sao quan trọng, và nên dồn sức vào đâu",
     "nguon": "Software Architecture and Design · Mục 0",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -22,7 +22,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-hoc-the-nao",
     "ten": "⭐ Bắt đầu tại đây (2/2) — Học SWD392 thế nào cho không nản: bản đồ 60 buổi, nhịp tuần, luyện PE",
     "nguon": "Software Architecture and Design · Mục 0",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -49,13 +49,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/api-design-practice",
@@ -72,18 +72,30 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — System design bằng lời đời thường, lịch sử, và những lần ra mắt sập",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong",
+    "ten": "1.1 — Ước lượng nhanh bằng số đo thật",
+    "nguon": "System Design in Practice · Chương 1",
     "kieu": "bai-doc"
    },
    {
@@ -109,19 +121,25 @@
     "href": "/courses/redis/learn?lessonSlug=rd-6-4-nhat-quan",
     "ten": "6.4 — Nhất quán: khi bộ đệm và cơ sở dữ liệu nói khác nhau",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-0-2-neu-da-hoc-khoa-khac",
+    "ten": "0.2 — Nếu đã học System Design, Distributed Systems hay Kafka: khoá nào sở hữu chủ đề nào",
+    "nguon": "Software Architecture · Mục 0",
     "kieu": "bai-doc"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-7-5-khoa-phan-tan",
     "ten": "7.5 — Khoá phân tán, và điều nó không thể hứa",
     "nguon": "Redis · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -138,13 +156,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-5-chon-cong-cu",
     "ten": "8.5 — Chọn: Pub/Sub, Stream, list hay một broker thật",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=microservices",
@@ -161,7 +179,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -169,7 +187,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-2-quality-attributes",
     "ten": "3.2 — Quality attributes & đánh đổi",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -177,7 +195,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -195,6 +213,12 @@
   "body": "Kiến trúc phần mềm là **cấu trúc tổng thể của hệ thống**: các thành phần chính, quan hệ giữa chúng, và những nguyên tắc chi phối thiết kế cũng như sự tiến hoá về sau. Hãy hình dung bản vẽ khung của một toà nhà - nó cho biết chỗ nào chịu lực, chỗ nào là đường ống, chứ chưa nói tới màu sơn từng phòng.\n\n### Vì sao cần biết\nQuyết định kiến trúc là loại quyết định **đắt để đổi lại**: chọn monolith hay microservices, đồng bộ hay bất đồng bộ, một CSDL hay nhiều. Sai ở đây tốn nhiều tháng sửa, còn sai ở mức hàm chỉ tốn vài giờ.\n\n### Ý chính\n- Kiến trúc là tập hợp các quyết định quan trọng, khó đảo ngược, định hình hệ thống.\n- Mỗi kiến trúc phục vụ các **quality attributes** (hiệu năng, bảo mật, khả năng bảo trì...) - không có kiến trúc tốt tuyệt đối, chỉ có kiến trúc phù hợp ngữ cảnh.\n- Một hệ thống thường được mô tả bằng nhiều góc nhìn (cấu trúc, hành vi, triển khai).\n\n### Lỗi hay gặp\n- Nhầm kiến trúc với danh sách công nghệ.\n- Không ghi lại lý do quyết định, nên sau này không ai dám đổi.",
   "lessons": [
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Kiến trúc phần mềm bằng lời đời thường, lịch sử, và những thất bại do kiến trúc",
+    "nguon": "Software Architecture · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd16-1",
     "ten": "3.B — 📑 Học theo từng slide · Tổng quan kiến trúc phần mềm (1/2): component và ba góc nhìn (Ch.12, slide 1–14)",
     "nguon": "Software Architecture and Design · Chương 3",
@@ -206,7 +230,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-1-1-design-concepts",
     "ten": "1.1 — Khái niệm cốt lõi: coupling, cohesion & trừu tượng",
     "nguon": "Software Architecture and Design · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -214,7 +238,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    }
@@ -227,28 +251,52 @@
   "body": "Software Architect là người chịu trách nhiệm về **hình dạng kỹ thuật dài hạn** của hệ thống: chọn cấu trúc, đặt ra nguyên tắc, cân bằng yêu cầu của nhiều bên, và bảo đảm đội ngũ xây theo hướng đó. Khác với tech lead (quản lý một đội và việc giao hàng hằng ngày), kiến trúc sư nhìn xa hơn một sprint và thường xuyên cắt ngang nhiều đội.\n\n### Một ngày của architect\nHọp với product để hiểu ràng buộc nghiệp vụ, cùng đội dev xem xét thiết kế, viết ADR cho một quyết định lớn, review vài đoạn code then chốt, và trả lời câu hỏi \"có nên đổi sang công nghệ X không?\".\n\n### Vì sao vai trò này khó\nBạn hiếm khi được nhìn thấy kết quả ngay. Quyết định hôm nay chỉ lộ đúng hay sai sau vài tháng, và phần lớn ảnh hưởng của bạn đi qua việc **thuyết phục**, không qua quyền ra lệnh.\n\n### Ý chính\n- Cần nền tảng lập trình vững; architect mất chuyên môn nếu không còn viết hoặc đọc code.\n- Giao tiếp là kỹ năng cốt lõi ngang với kỹ thuật.\n- Biết nói \"đủ tốt\" quan trọng không kém biết thiết kế hoàn hảo.\n\n### Lỗi hay gặp\n- \"Tháp ngà\": vẽ sơ đồ đẹp mà không nghe đội thực thi.\n- Chọn công nghệ theo thời thượng thay vì theo ràng buộc.",
   "lessons": [
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-5-loai-kien-truc-su",
+    "ten": "1.5 — Các loại kiến trúc sư: doanh nghiệp, giải pháp, phần mềm, tech lead",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-bat-dau-tai-day",
     "ten": "⭐ Bắt đầu tại đây (1/2) — SWD392 là gì, vì sao quan trọng, và nên dồn sức vào đâu",
     "nguon": "Software Architecture and Design · Mục 0",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    }
   ]
  },
  "Hiểu vai trò cơ bản › Trách nhiệm của Software Architect": {
-  "body": "Trách nhiệm của Software Architect gom vào vài nhóm việc chính, và mỗi nhóm đều đòi hỏi vừa kỹ thuật vừa giao tiếp.\n\n### Các trách nhiệm cốt lõi\n- **Định hướng kỹ thuật**: đề ra tầm nhìn kiến trúc, nguyên tắc thiết kế và các ràng buộc (chuẩn, công nghệ được phép).\n- **Ra quyết định kiến trúc**: phân tích các phương án, cân nhắc đánh đổi theo quality attributes, rồi ghi lại bằng ADR.\n- **Truyền đạt**: biến kiến trúc thành tài liệu, sơ đồ (C4, UML) dễ hiểu cho dev và cả người không chuyên kỹ thuật.\n- **Quản lý rủi ro kỹ thuật**: nhận diện điểm nghẽn, điểm lỗi đơn, nợ kỹ thuật.\n- **Dẫn dắt đội ngũ**: review thiết kế, kèm cặp, giữ chất lượng code ở mức chấp nhận được.\n- **Giữ nhất quán**: bảo đảm các đội không mỗi nơi một kiểu.\n\n### Ví dụ\nĐội muốn thêm tìm kiếm toàn văn. Architect so sánh dùng chỉ mục của CSDL hiện có với một công cụ tìm kiếm riêng theo chi phí vận hành, độ trễ, đội có kinh nghiệm hay không, rồi chốt và ghi vào ADR.\n\n### Lỗi hay gặp\n- Quyết định nhưng không giải thích, đội làm theo mà không hiểu nên làm sai chỗ tinh tế.\n- Sa vào chi tiết thực thi thay vì giữ vai trò định hướng."
+  "body": "Trách nhiệm của Software Architect gom vào vài nhóm việc chính, và mỗi nhóm đều đòi hỏi vừa kỹ thuật vừa giao tiếp.\n\n### Các trách nhiệm cốt lõi\n- **Định hướng kỹ thuật**: đề ra tầm nhìn kiến trúc, nguyên tắc thiết kế và các ràng buộc (chuẩn, công nghệ được phép).\n- **Ra quyết định kiến trúc**: phân tích các phương án, cân nhắc đánh đổi theo quality attributes, rồi ghi lại bằng ADR.\n- **Truyền đạt**: biến kiến trúc thành tài liệu, sơ đồ (C4, UML) dễ hiểu cho dev và cả người không chuyên kỹ thuật.\n- **Quản lý rủi ro kỹ thuật**: nhận diện điểm nghẽn, điểm lỗi đơn, nợ kỹ thuật.\n- **Dẫn dắt đội ngũ**: review thiết kế, kèm cặp, giữ chất lượng code ở mức chấp nhận được.\n- **Giữ nhất quán**: bảo đảm các đội không mỗi nơi một kiểu.\n\n### Ví dụ\nĐội muốn thêm tìm kiếm toàn văn. Architect so sánh dùng chỉ mục của CSDL hiện có với một công cụ tìm kiếm riêng theo chi phí vận hành, độ trễ, đội có kinh nghiệm hay không, rồi chốt và ghi vào ADR.\n\n### Lỗi hay gặp\n- Quyết định nhưng không giải thích, đội làm theo mà không hiểu nên làm sai chỗ tinh tế.\n- Sa vào chi tiết thực thi thay vì giữ vai trò định hướng.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-1-dinh-nghia",
+    "ten": "1.1 — Thế nào là kiến trúc: cấu trúc, đặc tính, quyết định, nguyên tắc",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-5-loai-kien-truc-su",
+    "ten": "1.5 — Các loại kiến trúc sư: doanh nghiệp, giải pháp, phần mềm, tech lead",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Hiểu vai trò cơ bản › Clean Code — Nguyên tắc viết code sạch": {
   "body": "Clean Code là bộ thói quen giúp code **người khác đọc hiểu được** - vì code được đọc nhiều hơn viết nhiều lần. Với architect, code sạch là nền để kiến trúc không mục dần từ bên trong.\n\n### Ý chính\n- **Đặt tên có ý nghĩa**: `tinhTongTienDonHang` tốt hơn `calc2`; tên nói lên ý định, không nói cách làm.\n- **Hàm nhỏ, một việc**: hàm làm một việc, ở một mức trừu tượng.\n- **Ít tham số, ít tác dụng phụ**: hàm càng dự đoán được càng dễ test.\n- **Bình luận giải thích \"vì sao\"**, không lặp lại \"cái gì\"; nếu cần bình luận để hiểu code, hãy thử đổi tên hoặc tách hàm trước.\n- **Xử lý lỗi rõ ràng**, không nuốt ngoại lệ.\n- **Không lặp** (DRY) nhưng đừng trừu tượng hoá sớm.\n\n### Ví dụ\n```java\n// Khó đọc\nif (u.getS() == 2 && d > 30) { ... }\n\n// Dễ đọc\nif (user.isSuspended() && daysSinceSuspension > SUSPENSION_LIMIT_DAYS) { ... }\n```\n\n### Lỗi hay gặp\n- Rút gọn quá mức tới mức khó hiểu (code \"thông minh\").\n- Chỉ sửa tên mà cấu trúc vẫn rối.",
   "lessons": [
    {
-    "href": "/courses/swe202c-introduction-to-software-engineering/learn?lessonSlug=swe202c-3-1-quality",
-    "ten": "M3.1 — Chuẩn code, kiểm thử & debug",
-    "nguon": "Introduction to Software Engineering · Module 3 — Quality, design & PM",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "SWE202c"
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-4-1-smell-ham",
+    "ten": "4.1 — Smell trong hàm: hàm dài, nhiều tham số, số ma thuật",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-1-co-ban",
+    "ten": "5.1 — Bước cơ bản: đổi tên, tách biến/hàm, gộp lại, đổi chữ ký hàm",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "video"
    }
   ]
  },
@@ -259,7 +307,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-1-solid",
     "ten": "7.1 — Nguyên tắc SOLID & anti-pattern",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -267,7 +315,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-on-ch4",
     "ten": "4.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Gọi tên, chọn, lý giải pattern, tái cấu trúc SOLID, LabFlow",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
    }
@@ -305,10 +353,26 @@
   ]
  },
  "Trách nhiệm › Application & Solution Architecture": {
-  "body": "Hai loại thiết kế khác nhau về phạm vi, nhưng đều là việc của kiến trúc sư.\n\n### Application architecture\nThiết kế **bên trong một ứng dụng**: tổ chức thành các lớp (presentation, business, data) hay module, cách ứng dụng truy cập dữ liệu, xử lý lỗi, cấu hình, kiểm thử. Câu hỏi điển hình: dùng kiến trúc phân lớp hay hexagonal, domain model nằm ở đâu, giao tiếp giữa module thế nào.\n\n### Solution architecture\nThiết kế **một giải pháp nghiệp vụ** gồm nhiều ứng dụng, dịch vụ và hệ thống bên ngoài phối hợp. Câu hỏi điển hình: ứng dụng nào sở hữu dữ liệu nào, tích hợp qua REST, hàng đợi hay file, xử lý sự cố một bên ra sao, đảm bảo bảo mật và tuân thủ.\n\n### Ví dụ\nHệ thống đặt lịch khám: solution architect quyết định gồm app đặt lịch, hệ thống hồ sơ bệnh án có sẵn và cổng thanh toán, nối qua API và sự kiện. Application architect quyết định cấu trúc bên trong app đặt lịch.\n\n### Lỗi hay gặp\n- Tối ưu một ứng dụng mà bỏ qua cách nó tích hợp với phần còn lại.\n- Thiết kế solution quá chi tiết, lấn vào quyền quyết định của đội ứng dụng."
+  "body": "Hai loại thiết kế khác nhau về phạm vi, nhưng đều là việc của kiến trúc sư.\n\n### Application architecture\nThiết kế **bên trong một ứng dụng**: tổ chức thành các lớp (presentation, business, data) hay module, cách ứng dụng truy cập dữ liệu, xử lý lỗi, cấu hình, kiểm thử. Câu hỏi điển hình: dùng kiến trúc phân lớp hay hexagonal, domain model nằm ở đâu, giao tiếp giữa module thế nào.\n\n### Solution architecture\nThiết kế **một giải pháp nghiệp vụ** gồm nhiều ứng dụng, dịch vụ và hệ thống bên ngoài phối hợp. Câu hỏi điển hình: ứng dụng nào sở hữu dữ liệu nào, tích hợp qua REST, hàng đợi hay file, xử lý sự cố một bên ra sao, đảm bảo bảo mật và tuân thủ.\n\n### Ví dụ\nHệ thống đặt lịch khám: solution architect quyết định gồm app đặt lịch, hệ thống hồ sơ bệnh án có sẵn và cổng thanh toán, nối qua API và sự kiện. Application architect quyết định cấu trúc bên trong app đặt lịch.\n\n### Lỗi hay gặp\n- Tối ưu một ứng dụng mà bỏ qua cách nó tích hợp với phần còn lại.\n- Thiết kế solution quá chi tiết, lấn vào quyền quyết định của đội ứng dụng.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-5-loai-kien-truc-su",
+    "ten": "1.5 — Các loại kiến trúc sư: doanh nghiệp, giải pháp, phần mềm, tech lead",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Trách nhiệm › Enterprise Architecture": {
-  "body": "Enterprise Architecture (EA) là việc quy hoạch công nghệ **toàn tổ chức** sao cho khớp với chiến lược kinh doanh. Nếu kiến trúc ứng dụng là thiết kế một ngôi nhà, EA là quy hoạch cả khu phố.\n\n### Nội dung thường gặp\n- **Business architecture**: năng lực và quy trình nghiệp vụ.\n- **Data architecture**: dữ liệu nào ở đâu, ai sở hữu.\n- **Application architecture**: danh mục ứng dụng và quan hệ.\n- **Technology architecture**: hạ tầng, nền tảng, chuẩn công nghệ.\n- Khung phổ biến: TOGAF, Zachman.\n\n### Ý chính\n- Chuẩn hoá, tái sử dụng nền tảng chung để giảm trùng lặp.\n- Lộ trình chuyển từ hiện trạng sang đích dài hạn.\n- Quản trị: ai được quyết định gì, ngoại lệ xử lý thế nào.\n\n### Lưu ý\nEA dễ biến thành giấy tờ xa rời thực tế nếu không gắn với các dự án cụ thể; EA hiệu quả là EA mà đội thực thi thấy có lợi."
+  "body": "Enterprise Architecture (EA) là việc quy hoạch công nghệ **toàn tổ chức** sao cho khớp với chiến lược kinh doanh. Nếu kiến trúc ứng dụng là thiết kế một ngôi nhà, EA là quy hoạch cả khu phố.\n\n### Nội dung thường gặp\n- **Business architecture**: năng lực và quy trình nghiệp vụ.\n- **Data architecture**: dữ liệu nào ở đâu, ai sở hữu.\n- **Application architecture**: danh mục ứng dụng và quan hệ.\n- **Technology architecture**: hạ tầng, nền tảng, chuẩn công nghệ.\n- Khung phổ biến: TOGAF, Zachman.\n\n### Ý chính\n- Chuẩn hoá, tái sử dụng nền tảng chung để giảm trùng lặp.\n- Lộ trình chuyển từ hiện trạng sang đích dài hạn.\n- Quản trị: ai được quyết định gì, ngoại lệ xử lý thế nào.\n\n### Lưu ý\nEA dễ biến thành giấy tờ xa rời thực tế nếu không gắn với các dự án cụ thể; EA hiệu quả là EA mà đội thực thi thấy có lợi.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-5-loai-kien-truc-su",
+    "ten": "1.5 — Các loại kiến trúc sư: doanh nghiệp, giải pháp, phần mềm, tech lead",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Trách nhiệm › Decision Making & Trade-off": {
   "body": "Không có quyết định kiến trúc nào miễn phí: được cái này thì mất cái kia. Việc chính của architect là **chọn có ý thức** và giải thích được vì sao.\n\n### Quy trình ra quyết định\n1. Làm rõ vấn đề và các ràng buộc (ngân sách, thời gian, kỹ năng đội).\n2. Xác định các quality attributes quan trọng nhất (ví dụ độ trễ, chi phí, khả năng thay đổi).\n3. Liệt kê 2-3 phương án khả thi.\n4. Đánh giá từng phương án theo tiêu chí, nêu rủi ro.\n5. Chọn, ghi lại bằng ADR, và định kỳ xem lại.\n\n### Ví dụ đánh đổi\n- Cache giảm độ trễ nhưng thêm nguy cơ dữ liệu cũ.\n- Microservices cho khả năng triển khai độc lập nhưng đổi lấy độ phức tạp vận hành.\n- Mua giải pháp có sẵn nhanh hơn nhưng bị khoá nhà cung cấp.\n\n### Thuyết phục stakeholder\nNói bằng ngôn ngữ của họ: với quản lý nói về chi phí, thời gian, rủi ro; với dev nói về độ phức tạp và khả năng bảo trì. Đưa số đo thay vì cảm tính.\n\n### Lỗi hay gặp\n- Chọn công nghệ vì \"ai cũng dùng\".\n- Chỉ trình bày phương án mình thích mà giấu nhược điểm.\n- Đợi thông tin hoàn hảo; hãy quyết định khi đủ dùng và chuẩn bị đường lui.",
@@ -317,7 +381,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-2-quality-attributes",
     "ten": "3.2 — Quality attributes & đánh đổi",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -333,7 +397,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-4-monolith-hay-tach",
     "ten": "18.4 — Khối nguyên hay tách dịch vụ: quyết định bằng số",
     "nguon": "Node.js · Chương 18",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -344,7 +408,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-bat-dau-tai-day",
     "ten": "⭐ Bắt đầu tại đây (1/2) — SWD392 là gì, vì sao quan trọng, và nên dồn sức vào đâu",
     "nguon": "Software Architecture and Design · Mục 0",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -352,7 +416,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-1-1-design-concepts",
     "ten": "1.1 — Khái niệm cốt lõi: coupling, cohesion & trừu tượng",
     "nguon": "Software Architecture and Design · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -392,7 +456,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
     "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
    }
@@ -408,17 +472,9 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n1-1-modern-java",
     "ten": "N1.1 — Java hiện đại tóm gọn",
     "nguon": "Object-Oriented Programming · Nâng cao 1 — Generics, lambda & Stream A",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
-   },
-   {
-    "href": "/courses/hsf302-working-with-spring-framework/learn?lessonSlug=hsf302-3-1-spring-boot",
-    "ten": "3.1 — Spring Boot: auto-config & starter",
-    "nguon": "Working with Spring Framework · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "HSF302"
    },
    {
     "href": "/code-lab/java-core",
@@ -447,7 +503,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-4-python",
     "ten": "4.4 — Python: GIL, threading vs multiprocessing vs asyncio, đo thật",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/apo202-advanced-python-with-oop/learn?lessonSlug=apo202-2-1-classes-pillars",
@@ -498,7 +554,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-2-event-loop",
     "ten": "2.2 — Event loop, đi qua từng pha",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/typescript",
@@ -521,7 +577,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-2-1-csharp-basics",
     "ten": "2.1 — C# cơ bản: kiểu, luồng & ngoại lệ",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -529,23 +585,21 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-3-1-oop",
     "ten": "3.1 — OOP trong C#: class, kế thừa, interface",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
-   },
-   {
-    "href": "/courses/prn232-building-cross-platform-back-end-application-with-net/learn?lessonSlug=prn232-1-1-rest",
-    "ten": "1.1 — ASP.NET Core Web API & REST",
-    "nguon": "Building Cross-Platform Back-End Application With .NET · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN232"
    }
   ]
  },
  "Ngôn ngữ lập trình › .NET Ecosystem": {
   "body": "Hệ sinh thái .NET hiện đại là một nền tảng thống nhất cho nhiều loại ứng dụng.\n\n### Các mảnh chính\n- **ASP.NET Core**: web và API (MVC, Razor Pages, Minimal API), dependency injection có sẵn.\n- **Entity Framework Core**: ORM truy cập CSDL.\n- **.NET MAUI**: ứng dụng di động/desktop đa nền tảng.\n- **Blazor**: giao diện web viết bằng C#.\n- **Azure Functions** và công cụ cloud-native cho serverless và container.\n- **gRPC, SignalR**: giao tiếp hiệu năng cao và thời gian thực.\n\n### Vì sao architect quan tâm\nMột công ty có thể dùng cùng ngôn ngữ và thư viện cho web, API, di động và dịch vụ nền, giảm chi phí đào tạo. Cần biết ranh giới: MAUI hay Blazor có đánh đổi riêng về hiệu năng và độ trưởng thành.\n\n### Lỗi hay gặp\n- Dùng phiên bản hết hỗ trợ (LTS đã kết thúc).\n- Gắn chặt logic nghiệp vụ vào controller thay vì tách lớp dịch vụ.",
   "lessons": [
+   {
+    "href": "/code-lab/aspnet-core",
+    "ten": "ASP.NET Core",
+    "nguon": "Code Lab · luyện có chấm",
+    "kieu": "code-lab"
+   },
    {
     "href": "/courses/prn222-advanced-cross-platform-application-programming-with-/learn?lessonSlug=prn222-4-1-mvc",
     "ten": "4.1 — ASP.NET Core MVC",
@@ -561,20 +615,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRN222"
-   },
-   {
-    "href": "/courses/prn232-building-cross-platform-back-end-application-with-net/learn?lessonSlug=prn232-1-1-rest",
-    "ten": "1.1 — ASP.NET Core Web API & REST",
-    "nguon": "Building Cross-Platform Back-End Application With .NET · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN232"
-   },
-   {
-    "href": "/code-lab/aspnet-core",
-    "ten": "ASP.NET Core",
-    "nguon": "Code Lab · luyện có chấm",
-    "kieu": "code-lab"
    }
   ]
  },
@@ -593,17 +633,9 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
     "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
-   },
-   {
-    "href": "/courses/se-gra-ele-graduation-elective-software-engineering/learn?lessonSlug=se-gra-ele-7-1-bao-cao-ky-thuat",
-    "ten": "7.1 — Viết báo cáo & tài liệu kỹ thuật",
-    "nguon": "Graduation Elective - Software Engineering · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "SE_GRA_ELE"
    }
   ]
  },
@@ -620,13 +652,13 @@
     "href": "/courses/git/learn?lessonSlug=git-6-2-review",
     "ten": "6.2 — Review: cho và nhận phản hồi",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow",
     "ten": "10.3 — Quy trình Git cho công việc thật",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=git-flow",
@@ -643,7 +675,21 @@
   ]
  },
  "Kỹ năng kỹ thuật › Estimate & Evaluate": {
-  "body": "Ước lượng là dự đoán công sức, thời gian và rủi ro của công việc chưa làm. Ai cũng ước lượng sai; mục tiêu là sai **có kiểm soát** và đủ để ra quyết định.\n\n### Ý chính\n- **Ước lượng không phải cam kết**: nên đưa khoảng (ví dụ 3-6 tuần) kèm mức tin cậy thay vì một con số.\n- **Chia nhỏ** công việc rồi cộng lại; khối việc càng nhỏ càng dễ ước lượng.\n- **So sánh với việc tương tự** đã làm (ước lượng tương tự), dùng dữ liệu lịch sử.\n- **Planning poker, story points** giúp cả đội đồng thuận về độ phức tạp tương đối.\n- **Nhìn rủi ro**: phần chưa biết (công nghệ mới, tích hợp bên thứ ba) làm khoảng ước lượng rộng ra; dùng spike ngắn để giảm bất định.\n- **Hình nón bất định**: đầu dự án sai số lớn, càng về sau càng hẹp.\n\n### Vì sao architect cần\nQuyết định kiến trúc ảnh hưởng thẳng chi phí và tiến độ. Đánh giá phương án cần ước lượng công sức xây, chi phí vận hành và rủi ro của từng hướng.\n\n### Lỗi hay gặp\n- Ước lượng theo kịch bản tốt nhất, quên thời gian kiểm thử, tích hợp, sửa lỗi.\n- Ước lượng bị áp từ trên xuống thay vì đội tự đưa ra.\n- Quên tính các việc phi chức năng (bảo mật, giám sát, tài liệu)."
+  "body": "Ước lượng là dự đoán công sức, thời gian và rủi ro của công việc chưa làm. Ai cũng ước lượng sai; mục tiêu là sai **có kiểm soát** và đủ để ra quyết định.\n\n### Ý chính\n- **Ước lượng không phải cam kết**: nên đưa khoảng (ví dụ 3-6 tuần) kèm mức tin cậy thay vì một con số.\n- **Chia nhỏ** công việc rồi cộng lại; khối việc càng nhỏ càng dễ ước lượng.\n- **So sánh với việc tương tự** đã làm (ước lượng tương tự), dùng dữ liệu lịch sử.\n- **Planning poker, story points** giúp cả đội đồng thuận về độ phức tạp tương đối.\n- **Nhìn rủi ro**: phần chưa biết (công nghệ mới, tích hợp bên thứ ba) làm khoảng ước lượng rộng ra; dùng spike ngắn để giảm bất định.\n- **Hình nón bất định**: đầu dự án sai số lớn, càng về sau càng hẹp.\n\n### Vì sao architect cần\nQuyết định kiến trúc ảnh hưởng thẳng chi phí và tiến độ. Đánh giá phương án cần ước lượng công sức xây, chi phí vận hành và rủi ro của từng hướng.\n\n### Lỗi hay gặp\n- Ước lượng theo kịch bản tốt nhất, quên thời gian kiểm thử, tích hợp, sửa lỗi.\n- Ước lượng bị áp từ trên xuống thay vì đội tự đưa ra.\n- Quên tính các việc phi chức năng (bảo mật, giám sát, tài liệu).",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-6-uoc-luong-man-day",
+    "ten": "9.6 — Ước lượng bằng man-day: WBS, dự phòng, ước lượng ba điểm và rủi ro",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-3-uoc-luong-lich",
+    "ten": "2.3 — Ước lượng & lập lịch: 3 iteration, gate, đường găng và dự phòng",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Kỹ năng kỹ thuật › System Design — Thiết kế hệ thống từ đầu": {
   "body": "System design là kỹ năng thiết kế hệ thống đáp ứng yêu cầu về quy mô, độ tin cậy và hiệu năng, từ lúc chỉ có vài người dùng cho tới hàng triệu.\n\n### Các khối xây dựng\n- **Load balancer** chia tải giữa nhiều instance không giữ trạng thái.\n- **Cache** (CDN, Redis) giảm độ trễ và tải lên CSDL; đánh đổi là dữ liệu có thể cũ.\n- **CSDL**: chỉ mục, replica để đọc, sharding để ghi; chọn SQL hay NoSQL theo mô hình truy cập.\n- **Hàng đợi và worker** cho việc nặng hoặc không cần trả kết quả ngay.\n- **Rate limiting, retry, timeout** để hệ thống không sập dây chuyền.\n\n### Cách tiếp cận\n1. Làm rõ yêu cầu chức năng và phi chức năng.\n2. Ước lượng quy mô (QPS, dung lượng, tỷ lệ đọc/ghi).\n3. Phác thảo thiết kế tổng thể, tìm nút thắt.\n4. Đào sâu từng phần, nói rõ đánh đổi.\n\n### Ví dụ: rút gọn link\nĐọc nhiều hơn ghi rất nhiều, nên dùng cache cho ánh xạ mã - URL, CSDL được chỉ mục theo mã, và chọn mã chuyển hướng 301 hay 302 tuỳ nhu cầu thống kê.\n\n### Lỗi hay gặp\n- Nhảy vào công nghệ trước khi làm rõ yêu cầu.\n- Tối ưu cho quy mô chưa bao giờ tới.\n\n### Tự kiểm tra\nMột dịch vụ đọc nhiều gấp 100 lần ghi nên scale thế nào?",
@@ -652,19 +698,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=cache-layers",
@@ -684,6 +730,12 @@
   "body": "Quality attributes (thuộc tính chất lượng, hay yêu cầu phi chức năng) mô tả hệ thống phải **tốt đến mức nào**, không chỉ làm **gì**. Chính chúng quyết định kiến trúc nhiều hơn chức năng.\n\n### Các thuộc tính thường gặp\n- **Performance**: độ trễ, thông lượng.\n- **Scalability**: chịu được tải tăng.\n- **Availability / Reliability**: thời gian hoạt động, khả năng chịu lỗi.\n- **Security**: xác thực, phân quyền, bảo vệ dữ liệu.\n- **Maintainability / Modifiability**: dễ sửa, dễ mở rộng.\n- **Testability, Usability, Portability**.\n\n### Phải định lượng được\n\"Nhanh\" không dùng được; \"95% yêu cầu dưới 300 ms khi có 1.000 người dùng đồng thời\" thì kiểm tra được. Cách mô tả hay dùng là **scenario**: nguồn kích thích, kích thích, môi trường, phản ứng, đo lường.\n\n### Chúng xung đột nhau\nTăng bảo mật có thể giảm hiệu năng; tăng khả năng mở rộng thường làm hệ thống phức tạp hơn. Vì vậy cần **xếp hạng ưu tiên** cùng stakeholder và chọn kiến trúc phục vụ các thuộc tính hàng đầu.\n\n### Ví dụ\nHệ thống thi trực tuyến ưu tiên availability trong giờ thi; có thể chấp nhận hiển thị điểm chậm vài phút.\n\n### Lỗi hay gặp\n- Không hỏi phi chức năng từ đầu.\n- Yêu cầu tất cả đều \"cao nhất\".\n- Thiết kế rồi không kiểm chứng bằng đo thật.\n\n### Tự kiểm tra\nChọn một cặp thuộc tính xung đột và nói cách bạn quyết định.",
   "lessons": [
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-3-kich-ban-chat-luong",
+    "ten": "1.3 — Kịch bản thuộc tính chất lượng: biến đặc tính thành thứ kiểm được",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd8-1",
     "ten": "3.A — 📑 Học theo từng slide · Thuộc tính chất lượng phần mềm: chín thuộc tính và đánh đổi (Ch.20, slide 1–19)",
     "nguon": "Software Architecture and Design · Chương 3",
@@ -695,7 +747,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-2-quality-attributes",
     "ten": "3.2 — Quality attributes & đánh đổi",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -737,32 +789,22 @@
   "body": "Framework là bộ khung dựng sẵn: nó định nghĩa cấu trúc ứng dụng và **gọi code của bạn**, trong khi thư viện là thứ **bạn gọi**. Sự đảo ngược điều khiển (IoC) này là điểm khác biệt cốt lõi.\n\n### Một số framework phổ biến\n- **Spring (Java)**, **ASP.NET Core (C#)**: backend doanh nghiệp, có dependency injection.\n- **Django, FastAPI (Python)**, **Express, NestJS (Node)**: web và API.\n- **React, Angular, Vue**: giao diện; **Next.js** thêm render phía server.\n\n### Cân nhắc khi chọn\n- Độ phù hợp với bài toán và quy mô.\n- Cộng đồng, tài liệu, độ ổn định, lộ trình hỗ trợ.\n- Kỹ năng đội và khả năng tuyển người.\n- Mức độ khoá: càng bám sâu framework, càng khó rời.\n\n### Lời khuyên cho architect\nGiữ logic nghiệp vụ độc lập với framework (clean/hexagonal architecture) để đổi framework không phải viết lại lõi. Dùng framework theo cách nó thiết kế, đừng chống lại.\n\n### Lỗi hay gặp\n- Chọn framework vì xu hướng, bỏ qua chi phí học và nâng cấp.\n- Phép màu quá nhiều khiến đội không hiểu chuyện gì xảy ra bên dưới.",
   "lessons": [
    {
-    "href": "/courses/hsf302-working-with-spring-framework/learn?lessonSlug=hsf302-2-1-ioc-di",
-    "ten": "2.1 — Lõi Spring: IoC & Dependency Injection",
-    "nguon": "Working with Spring Framework · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "HSF302"
-   },
-   {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-0-2-react-vs-nextjs",
     "ten": "0.2 — React vs Next.js: mỗi cái là gì",
     "nguon": "Next.js: The React Framework · Mục 0",
     "kieu": "video"
-   },
-   {
-    "href": "/courses/prn222-advanced-cross-platform-application-programming-with-/learn?lessonSlug=prn222-4-1-mvc",
-    "ten": "4.1 — ASP.NET Core MVC",
-    "nguon": "Advanced Cross-Platform Application Programming With .NET · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN222"
    }
   ]
  },
  "Kỹ năng kỹ thuật › Enterprise Software": {
   "body": "Phần mềm doanh nghiệp (enterprise software) hỗ trợ các quy trình cốt lõi của tổ chức lớn. Kiến trúc sư thường phải tích hợp chúng hơn là xây lại.\n\n### Các loại chính\n- **ERP**: hợp nhất tài chính, kho, mua hàng, nhân sự (SAP, Dynamics 365, Oracle).\n- **CRM**: quản lý quan hệ khách hàng (Salesforce).\n- **SCM**: chuỗi cung ứng.\n- **BPM**: mô hình hoá và tự động hoá quy trình nghiệp vụ.\n- **ECM/DMS**: quản lý tài liệu và nội dung.\n\n### Điểm chung về kiến trúc\n- Dữ liệu và quy trình quan trọng, thay đổi chậm, tuân thủ nghiêm ngặt.\n- Thường là sản phẩm đóng gói được tuỳ biến hơn là xây từ đầu.\n- Thách thức lớn nhất là **tích hợp**: API, hàng đợi, ETL giữa nhiều hệ thống.\n\n### Vì sao cần biết\nMột giải pháp mới hiếm khi đứng riêng; nó phải nói chuyện với ERP/CRM có sẵn. Hiểu mô hình dữ liệu và ràng buộc của các hệ thống này tránh quyết định thiết kế vỡ khi tích hợp.\n\n### Lỗi hay gặp\n- Tuỳ biến sâu sản phẩm đóng gói gây khó nâng cấp.\n- Xây lại chức năng mà hệ thống hiện có đã làm tốt.",
   "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-1-5-loai-kien-truc-su",
+    "ten": "1.5 — Các loại kiến trúc sư: doanh nghiệp, giải pháp, phần mềm, tech lead",
+    "nguon": "Software Architecture · Chương 1",
+    "kieu": "bai-doc"
+   },
    {
     "href": "/courses/isd201-information-systems-in-the-digital-age/learn?lessonSlug=isd201-flm-b037",
     "ten": "📑 Buổi 37 — Enterprise Systems (ERP) & Business Value",
@@ -824,7 +866,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-4-1-creational",
     "ten": "4.1 — Pattern là gì? Nhóm creational",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -832,7 +874,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-4-2-structural-behavioral",
     "ten": "4.2 — Nhóm structural & behavioral",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -861,7 +903,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-1-solid",
     "ten": "7.1 — Nguyên tắc SOLID & anti-pattern",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -869,7 +911,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-n2-1-solid",
     "ten": "N2.1 — Thiết kế OO tốt & SOLID cơ bản",
     "nguon": "Object-Oriented Programming · Nâng cao 2 — Nguyên tắc thiết kế: từ PRO",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -898,7 +940,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -914,7 +956,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-10-1-tdd",
     "ten": "10.1 — TDD trong thực tế: đỏ, xanh, refactor",
     "nguon": "Testing · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -925,7 +967,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -933,17 +975,9 @@
     "href": "/courses/software-development-project/learn?lessonSlug=swp391-3-2-mvc-api",
     "ten": "3.3 — Kiến trúc phần mềm: MVC, phân tầng, client–server, package diagram & thiết kế REST API",
     "nguon": "Software Development Project · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWP391"
-   },
-   {
-    "href": "/courses/prn222-advanced-cross-platform-application-programming-with-/learn?lessonSlug=prn222-4-1-mvc",
-    "ten": "4.1 — ASP.NET Core MVC",
-    "nguon": "Advanced Cross-Platform Application Programming With .NET · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN222"
    }
   ]
  },
@@ -955,14 +989,6 @@
     "ten": "Lab 6 — Repository generic",
     "nguon": "TypeScript · Chương 6",
     "kieu": "lab"
-   },
-   {
-    "href": "/courses/ita301-information-system-analysis-and-design/learn?lessonSlug=ita301-7-1-detailed-design-patterns",
-    "ten": "7.1 — Thiết kế chi tiết, mô-đun & mẫu",
-    "nguon": "Information System Analysis and Design · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ITA301"
    }
   ]
  },
@@ -979,7 +1005,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-1-ke-thua",
     "ten": "4.1 — Kế thừa",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -987,7 +1013,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-2-da-hinh",
     "ten": "4.2 — Đa hình",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -995,7 +1021,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-5-1-abstract-interface",
     "ten": "5.1 — Abstract class & interface",
     "nguon": "Object-Oriented Programming · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    }
@@ -1022,17 +1048,39 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · Dòng thời gian, coupling/cohesion, che giấu thông tin, C4, ADR, chọn sơ đồ, phỏng vấn",
     "nguon": "Software Architecture and Design · ⭐ Chuyên sâu — Từ sơ đồ tới code Spring",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "SWD392"
    }
   ]
  },
  "Design Patterns & Nguyên tắc › Technical Debt — Quản lý nợ kỹ thuật": {
-  "body": "Technical debt (nợ kỹ thuật) là cái giá phải trả sau này khi hôm nay chọn giải pháp nhanh nhưng chưa tối ưu. Giống nợ tiền, nó có **lãi**: càng để lâu, mỗi thay đổi sau này càng tốn công.\n\n### Các loại\n- **Cố ý, thận trọng**: \"ra sản phẩm trước, dọn sau\" - chấp nhận có tính toán.\n- **Vô tình**: do thiếu hiểu biết hoặc hiểu biết thay đổi.\n- **Nợ kiến trúc**: lựa chọn cấu trúc không còn hợp, đắt nhất.\n- **Nợ test, nợ tài liệu, nợ hạ tầng**.\n\n### Quản lý\n- **Làm cho nợ nhìn thấy được**: ghi vào backlog với tác động và ước lượng.\n- **Đo**: độ phức tạp, mức bao phủ test, thời gian build, số lỗi tái diễn ở một module.\n- **Ưu tiên theo lãi**: trả nợ ở phần code thay đổi nhiều trước.\n- **Dành chỗ cố định** trong mỗi sprint (ví dụ 15-20%) và refactor dần.\n- Nói với quản lý bằng ngôn ngữ chi phí: \"mỗi tính năng ở module này chậm 40% vì...\"\n\n### Lỗi hay gặp\n- Coi mọi code xấu là nợ; không phải code nào cũng cần sửa.\n- Chờ \"dự án làm sạch\" lớn mà không bao giờ có.\n- Để nợ kiến trúc tích tụ vì sợ đụng vào."
+  "body": "Technical debt (nợ kỹ thuật) là cái giá phải trả sau này khi hôm nay chọn giải pháp nhanh nhưng chưa tối ưu. Giống nợ tiền, nó có **lãi**: càng để lâu, mỗi thay đổi sau này càng tốn công.\n\n### Các loại\n- **Cố ý, thận trọng**: \"ra sản phẩm trước, dọn sau\" - chấp nhận có tính toán.\n- **Vô tình**: do thiếu hiểu biết hoặc hiểu biết thay đổi.\n- **Nợ kiến trúc**: lựa chọn cấu trúc không còn hợp, đắt nhất.\n- **Nợ test, nợ tài liệu, nợ hạ tầng**.\n\n### Quản lý\n- **Làm cho nợ nhìn thấy được**: ghi vào backlog với tác động và ước lượng.\n- **Đo**: độ phức tạp, mức bao phủ test, thời gian build, số lỗi tái diễn ở một module.\n- **Ưu tiên theo lãi**: trả nợ ở phần code thay đổi nhiều trước.\n- **Dành chỗ cố định** trong mỗi sprint (ví dụ 15-20%) và refactor dần.\n- Nói với quản lý bằng ngôn ngữ chi phí: \"mỗi tính năng ở module này chậm 40% vì...\"\n\n### Lỗi hay gặp\n- Coi mọi code xấu là nợ; không phải code nào cũng cần sửa.\n- Chờ \"dự án làm sạch\" lớn mà không bao giờ có.\n- Để nợ kiến trúc tích tụ vì sợ đụng vào.",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-8-4-no-ky-thuat-ghi-do-tra",
+    "ten": "8.4 — Nợ kỹ thuật: ghi, đo, trả có kế hoạch",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Design Patterns & Nguyên tắc › CQRS (Command Query Responsibility Segregation)": {
-  "body": "CQRS (Command Query Responsibility Segregation) tách **mô hình ghi** (command: thay đổi trạng thái) khỏi **mô hình đọc** (query: trả dữ liệu).\n\n### Ý tưởng\nTrong ứng dụng thông thường, một mô hình phục vụ cả đọc lẫn ghi, dẫn tới thoả hiệp: bảng chuẩn hoá tốt cho ghi nhưng chậm khi join nhiều bảng để hiển thị. CQRS cho phép mỗi bên tối ưu riêng: ghi qua mô hình giàu luật nghiệp vụ, đọc qua bảng phi chuẩn hoá, bản sao hoặc chỉ mục tìm kiếm.\n\n### Các mức độ\n1. Cùng CSDL, hai tập lớp riêng cho command và query.\n2. Hai kho dữ liệu: kho ghi và kho đọc, đồng bộ qua sự kiện.\n3. Kết hợp với Event Sourcing: kho ghi là chuỗi sự kiện.\n\n### Ví dụ\nĐơn hàng được ghi vào CSDL giao dịch; một tiến trình lắng nghe sự kiện \"đơn được tạo\" rồi cập nhật bảng đọc \"đơn hàng của khách\" dùng cho màn hình danh sách.\n\n### Đánh đổi\n- Được: tối ưu đọc ghi độc lập, mở rộng đọc dễ.\n- Mất: độ phức tạp, dữ liệu đọc có thể **chậm một nhịp** (eventual consistency).\n\n### Lỗi hay gặp\n- Áp dụng cho ứng dụng CRUD đơn giản.\n- Không tính đến việc người dùng ghi xong mà thấy dữ liệu cũ.\n\n### Tự kiểm tra\nKhi nào CQRS không đáng công?"
+  "body": "CQRS (Command Query Responsibility Segregation) tách **mô hình ghi** (command: thay đổi trạng thái) khỏi **mô hình đọc** (query: trả dữ liệu).\n\n### Ý tưởng\nTrong ứng dụng thông thường, một mô hình phục vụ cả đọc lẫn ghi, dẫn tới thoả hiệp: bảng chuẩn hoá tốt cho ghi nhưng chậm khi join nhiều bảng để hiển thị. CQRS cho phép mỗi bên tối ưu riêng: ghi qua mô hình giàu luật nghiệp vụ, đọc qua bảng phi chuẩn hoá, bản sao hoặc chỉ mục tìm kiếm.\n\n### Các mức độ\n1. Cùng CSDL, hai tập lớp riêng cho command và query.\n2. Hai kho dữ liệu: kho ghi và kho đọc, đồng bộ qua sự kiện.\n3. Kết hợp với Event Sourcing: kho ghi là chuỗi sự kiện.\n\n### Ví dụ\nĐơn hàng được ghi vào CSDL giao dịch; một tiến trình lắng nghe sự kiện \"đơn được tạo\" rồi cập nhật bảng đọc \"đơn hàng của khách\" dùng cho màn hình danh sách.\n\n### Đánh đổi\n- Được: tối ưu đọc ghi độc lập, mở rộng đọc dễ.\n- Mất: độ phức tạp, dữ liệu đọc có thể **chậm một nhịp** (eventual consistency).\n\n### Lỗi hay gặp\n- Áp dụng cho ứng dụng CRUD đơn giản.\n- Không tính đến việc người dùng ghi xong mà thấy dữ liệu cũ.\n\n### Tự kiểm tra\nKhi nào CQRS không đáng công?",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-4-nhat-quan-cuoi",
+    "ten": "8.4 — Sống chung với nhất quán cuối cùng, kể cả trên giao diện",
+    "nguon": "Software Architecture · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-1-bon-nghia",
+    "ten": "8.1 — Bốn nghĩa của \"event-driven\": thông báo, mang theo trạng thái, event sourcing, CQRS",
+    "nguon": "Software Architecture · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Design Patterns & Nguyên tắc › Eventual Consistency": {
   "body": "Eventual consistency (nhất quán cuối cùng) nghĩa là: nếu ngừng ghi, mọi bản sao **rồi sẽ** hội tụ về cùng một giá trị, nhưng trong khoảng giữa các bản sao có thể tạm thời khác nhau.\n\n### Vì sao tồn tại\nTrong hệ phân tán, chờ mọi bản sao xác nhận trước khi trả lời làm chậm và giảm khả năng sẵn sàng. Chấp nhận sai lệch ngắn đổi lấy tốc độ và chịu lỗi.\n\n### Ví dụ đời thường\nBạn đổi ảnh đại diện; vài giây sau bạn bè mới thấy, trong lúc đó một số người thấy ảnh cũ. Không ai thiệt hại, nên chấp nhận được.\n\n### Ý chính\n- Quyết định theo nghiệp vụ: số dư tài khoản thường cần nhất quán mạnh, lượt \"thích\" thì không.\n- Có thể giảm khó chịu: đọc-sau-ghi (người vừa ghi thấy dữ liệu mình ghi), đường đọc từ bản chính, chỉ báo \"đang đồng bộ\".\n- Xử lý xung đột: last-write-wins, vector clock, CRDT.\n- Thông điệp có thể đến trùng hoặc sai thứ tự nên cần **idempotent**.\n\n### Lỗi hay gặp\n- Quên rằng cache cũng là một bản sao có thể cũ.\n- Hứa với người dùng rằng dữ liệu \"ngay lập tức\" đồng bộ.\n\n### Tự kiểm tra\nVới chức năng nào bạn không bao giờ chấp nhận eventual consistency?",
@@ -1041,18 +1089,24 @@
     "href": "/courses/redis/learn?lessonSlug=rd-6-4-nhat-quan",
     "ten": "6.4 — Nhất quán: khi bộ đệm và cơ sở dữ liệu nói khác nhau",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-4-nhat-quan-cuoi",
+    "ten": "8.4 — Sống chung với nhất quán cuối cùng, kể cả trên giao diện",
+    "nguon": "Software Architecture · Chương 8",
     "kieu": "bai-doc"
    },
    {
@@ -1070,7 +1124,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-1-2-uml",
     "ten": "1.2 — Các sơ đồ UML bạn phải đọc & vẽ",
     "nguon": "Software Architecture and Design · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1109,10 +1163,32 @@
   ]
  },
  "Design Patterns & Nguyên tắc › DRY, KISS, YAGNI & Law of Demeter": {
-  "body": "Bốn nguyên tắc nhỏ nhưng dùng mỗi ngày để giữ code gọn gàng.\n\n### Ý chính\n- **DRY (Don't Repeat Yourself)**: mỗi tri thức chỉ nên có một nơi biểu diễn. Lặp lại luật nghiệp vụ ở nhiều chỗ nghĩa là sửa một nơi sẽ bỏ sót nơi khác. Lưu ý: hai đoạn code giống nhau về chữ nhưng khác ý nghĩa thì không nên gộp.\n- **KISS (Keep It Simple)**: ưu tiên giải pháp đơn giản nhất đủ dùng.\n- **YAGNI (You Aren't Gonna Need It)**: đừng xây thứ chưa cần; tính năng \"phòng hờ\" thường không bao giờ dùng mà vẫn phải bảo trì.\n- **Law of Demeter**: một đối tượng chỉ nên nói chuyện với \"bạn bè gần\", tránh chuỗi `a.getB().getC().doX()` vì làm lộ cấu trúc nội bộ.\n\n### Ví dụ Law of Demeter\n```java\n// Vi phạm\norder.getCustomer().getAddress().getCity();\n// Tốt hơn\norder.shippingCity();\n```\n\n### Lỗi hay gặp\n- Gộp code vì DRY khi hai chỗ thực chất sẽ thay đổi vì lý do khác nhau.\n- Trừu tượng hoá sớm với cớ \"mở rộng sau\"."
+  "body": "Bốn nguyên tắc nhỏ nhưng dùng mỗi ngày để giữ code gọn gàng.\n\n### Ý chính\n- **DRY (Don't Repeat Yourself)**: mỗi tri thức chỉ nên có một nơi biểu diễn. Lặp lại luật nghiệp vụ ở nhiều chỗ nghĩa là sửa một nơi sẽ bỏ sót nơi khác. Lưu ý: hai đoạn code giống nhau về chữ nhưng khác ý nghĩa thì không nên gộp.\n- **KISS (Keep It Simple)**: ưu tiên giải pháp đơn giản nhất đủ dùng.\n- **YAGNI (You Aren't Gonna Need It)**: đừng xây thứ chưa cần; tính năng \"phòng hờ\" thường không bao giờ dùng mà vẫn phải bảo trì.\n- **Law of Demeter**: một đối tượng chỉ nên nói chuyện với \"bạn bè gần\", tránh chuỗi `a.getB().getC().doX()` vì làm lộ cấu trúc nội bộ.\n\n### Ví dụ Law of Demeter\n```java\n// Vi phạm\norder.getCustomer().getAddress().getCity();\n// Tốt hơn\norder.shippingCity();\n```\n\n### Lỗi hay gặp\n- Gộp code vì DRY khi hai chỗ thực chất sẽ thay đổi vì lý do khác nhau.\n- Trừu tượng hoá sớm với cớ \"mở rộng sau\".",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-2-dieu-kien",
+    "ten": "5.2 — Đơn giản hoá điều kiện: guard clause, đa hình thay cho switch",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-4-3-smell-thay-doi",
+    "ten": "4.3 — Smell khi thay đổi: code lặp, Shotgun Surgery, Divergent Change, switch theo loại",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 4",
+    "kieu": "video"
+   }
+  ]
  },
  "Design Patterns & Nguyên tắc › Đơn giản hoá (Simplifying Things)": {
-  "body": "Kiến trúc sư dễ rơi vào bẫy phức tạp hoá: thêm lớp, dịch vụ, công nghệ \"để sau này cần\". Đơn giản hoá là kỷ luật chống lại điều đó.\n\n### Ý chính\n- **Đủ tốt (good enough)**: một giải pháp đáp ứng yêu cầu hiện tại và dễ đổi sau thường tốt hơn giải pháp \"hoàn hảo\" tốn gấp ba công.\n- **Hỏi \"nếu không làm thì sao?\"** cho mỗi thành phần; nếu không ai chịu hậu quả, hãy bỏ nó.\n- **Chọn công nghệ nhàm chán** khi được: đã kiểm chứng, nhiều người biết.\n- **Bắt đầu bằng monolith có ranh giới rõ** rồi tách khi có lý do đo được.\n- **Mỗi thành phần phải có chủ và lý do tồn tại**; thêm một thành phần là thêm chi phí vận hành vĩnh viễn.\n- **Đo trước khi tối ưu.**\n\n### Ví dụ\nMột đội 5 người có thể không cần Kubernetes và 12 microservice; một VPS với Docker Compose có thể phục vụ tốt tới khi số liệu cho thấy ngược lại.\n\n### Lỗi hay gặp\n- Nhầm đơn giản với cẩu thả: đơn giản vẫn cần ranh giới và test.\n- Tránh mọi trừu tượng, rồi mất khả năng thay đổi những điểm thực sự biến động."
+  "body": "Kiến trúc sư dễ rơi vào bẫy phức tạp hoá: thêm lớp, dịch vụ, công nghệ \"để sau này cần\". Đơn giản hoá là kỷ luật chống lại điều đó.\n\n### Ý chính\n- **Đủ tốt (good enough)**: một giải pháp đáp ứng yêu cầu hiện tại và dễ đổi sau thường tốt hơn giải pháp \"hoàn hảo\" tốn gấp ba công.\n- **Hỏi \"nếu không làm thì sao?\"** cho mỗi thành phần; nếu không ai chịu hậu quả, hãy bỏ nó.\n- **Chọn công nghệ nhàm chán** khi được: đã kiểm chứng, nhiều người biết.\n- **Bắt đầu bằng monolith có ranh giới rõ** rồi tách khi có lý do đo được.\n- **Mỗi thành phần phải có chủ và lý do tồn tại**; thêm một thành phần là thêm chi phí vận hành vĩnh viễn.\n- **Đo trước khi tối ưu.**\n\n### Ví dụ\nMột đội 5 người có thể không cần Kubernetes và 12 microservice; một VPS với Docker Compose có thể phục vụ tốt tới khi số liệu cho thấy ngược lại.\n\n### Lỗi hay gặp\n- Nhầm đơn giản với cẩu thả: đơn giản vẫn cần ranh giới và test.\n- Tránh mọi trừu tượng, rồi mất khả năng thay đổi những điểm thực sự biến động.",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-2-dieu-kien",
+    "ten": "5.2 — Đơn giản hoá điều kiện: guard clause, đa hình thay cho switch",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "video"
+   }
+  ]
  },
  "Phong cách Kiến trúc › Monolith vs Microservices": {
   "body": "Đây là một trong những quyết định kiến trúc được bàn nhiều nhất, và cũng hay bị chọn theo mốt nhất.\n\n### Monolith\nCả ứng dụng triển khai như một khối. **Ưu**: đơn giản để phát triển, test, triển khai và gỡ lỗi; gọi hàm trong tiến trình nhanh và có giao dịch CSDL đơn. **Nhược**: khi lớn, build và triển khai chậm, khó mở rộng riêng từng phần, các đội dễ giẫm chân nhau.\n\n### Microservices\nChia thành nhiều dịch vụ nhỏ, triển khai độc lập, thường mỗi dịch vụ có CSDL riêng. **Ưu**: mở rộng và triển khai độc lập, đội làm việc tự chủ, cô lập lỗi. **Nhược**: độ phức tạp phân tán (độ trễ mạng, nhất quán dữ liệu, truy vết, vận hành), cần đội trưởng thành về DevOps.\n\n### Cách quyết định\n- Đội nhỏ, sản phẩm mới: **monolith có module rõ ràng** (modular monolith).\n- Tách dịch vụ khi có dấu hiệu thật: một phần cần scale khác hẳn, đội lớn giẫm chân nhau, cần phát hành độc lập tần suất cao.\n- Ranh giới dịch vụ nên theo nghiệp vụ (bounded context), không theo tầng kỹ thuật.\n\n### Lỗi hay gặp\n- \"Distributed monolith\": nhiều dịch vụ nhưng phụ thuộc chặt, phải triển khai cùng nhau - tệ hơn cả hai.\n- Tách quá sớm khi chưa hiểu miền nghiệp vụ.\n- Chia sẻ CSDL giữa các dịch vụ.\n\n### Tự kiểm tra\nDấu hiệu nào cho thấy đã đến lúc tách một module khỏi monolith?",
@@ -1121,7 +1197,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1129,7 +1205,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1137,6 +1213,12 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-4-monolith-hay-tach",
     "ten": "18.4 — Khối nguyên hay tách dịch vụ: quyết định bằng số",
     "nguon": "Node.js · Chương 18",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-5-1-chon-kien-truc",
+    "ten": "5.1 — Chọn kiến trúc có lập luận: Monolith thường, Modular Monolith, Microservices & ADR",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 5",
     "kieu": "bai-doc"
    },
    {
@@ -1176,7 +1258,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
@@ -1223,7 +1305,7 @@
     "href": "/courses/redis/learn?lessonSlug=rd-6-4-nhat-quan",
     "ten": "6.4 — Nhất quán: khi bộ đệm và cơ sở dữ liệu nói khác nhau",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1234,25 +1316,37 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-2-mot-may",
     "ten": "8.2 — Đo API của bạn: một bài test tải, và nút thắt thật đầu tiên",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — System design bằng lời đời thường, lịch sử, và những lần ra mắt sập",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-1-cai-dat",
+    "ten": "0.1 — Bộ đồ nghề: sơ đồ, bảng ước lượng và một stack chạy trên máy",
+    "nguon": "System Design in Practice · Mục 0",
     "kieu": "bai-doc"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-3-mo-rong",
     "ten": "12.5 — Làm nó chịu tải: cache, transactional outbox và hàng đợi thông báo",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=cache-layers",
@@ -1274,18 +1368,10 @@
     "ma": "CLC301c"
    },
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-1-pubsub",
@@ -1316,7 +1402,7 @@
     "href": "/courses/software-development-project/learn?lessonSlug=swp391-3-2-mvc-api",
     "ten": "3.3 — Kiến trúc phần mềm: MVC, phân tầng, client–server, package diagram & thiết kế REST API",
     "nguon": "Software Development Project · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWP391"
    },
@@ -1332,10 +1418,16 @@
   "body": "Layered architecture chia hệ thống thành các tầng xếp chồng, mỗi tầng có một trách nhiệm riêng và chỉ phụ thuộc vào tầng ngay bên dưới. Hình ảnh quen thuộc là một toà nhà: tầng trên dùng dịch vụ của tầng dưới, không đòi ngược lại. Mô hình bốn tầng phổ biến nhất trong ứng dụng doanh nghiệp là **presentation** (giao diện/controller), **business logic** (service, luật nghiệp vụ), **data access** (repository) và **database**.\n\n### Vì sao cần biết\nĐây là kiến trúc mặc định của rất nhiều dự án Spring Boot, ASP.NET hay Express. Nó dễ hiểu, dễ chia việc cho nhóm và dễ kiểm thử từng tầng. Kiến trúc sư cần biết khi nào nó đủ dùng và khi nào nó bắt đầu gây đau.\n\n### Ý chính\n- **Separation of concerns**: controller không viết SQL, repository không chứa luật nghiệp vụ.\n- **Tầng đóng (closed layer)**: request phải đi qua từng tầng; **tầng mở (open layer)** cho phép bỏ qua có chủ đích. Quy tắc phụ thuộc một chiều giữ cho thay đổi không lan ngược lên.\n- Ưu điểm: đơn giản, quen thuộc, dễ thay thế một tầng (đổi CSDL mà ít đụng giao diện).\n- Nhược điểm: dễ thành \"khối đá\" khó tách ra deploy riêng; mỗi thay đổi nhỏ có thể phải sửa xuyên qua mọi tầng; có thể sinh ra tầng chỉ chuyển tiếp lời gọi (anti-pattern \"sinkhole\").\n\n### Ví dụ cấu trúc\n```text\ncontroller/  -> nhận HTTP, kiểm tra đầu vào\nservice/     -> luật nghiệp vụ, giao dịch\nrepository/  -> truy vấn CSDL\n```\n\n### Lỗi hay gặp\n- Controller gọi thẳng repository, bỏ qua service, khiến luật nghiệp vụ nằm rải rác.\n- Dùng entity của CSDL làm luôn mô hình trả về cho client, rò rỉ cấu trúc bảng ra API.\n\n### Tự kiểm tra\nNếu cần thêm luật \"không đặt phòng quá khứ\", bạn đặt nó ở tầng nào và vì sao?",
   "lessons": [
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-3-1-layered",
+    "ten": "3.1 — Nhìn lại kiến trúc phân tầng: khi nào ổn và mục ruỗng ra sao",
+    "nguon": "Software Architecture · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1351,7 +1443,7 @@
     "href": "/courses/software-development-project/learn?lessonSlug=swp391-3-2-mvc-api",
     "ten": "3.3 — Kiến trúc phần mềm: MVC, phân tầng, client–server, package diagram & thiết kế REST API",
     "nguon": "Software Development Project · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWP391"
    },
@@ -1395,16 +1487,36 @@
   ]
  },
  "Phong cách Kiến trúc › Service Mesh": {
-  "body": "Service mesh là một lớp hạ tầng xử lý giao tiếp giữa các microservice: thay vì mỗi dịch vụ tự viết mã retry, timeout, mã hoá và đo đạc, các việc đó được giao cho các proxy nhỏ chạy cạnh từng dịch vụ (**sidecar**). Toàn bộ proxy tạo thành **data plane**; một thành phần điều khiển (**control plane**) phát cấu hình xuống chúng. Istio và Linkerd là hai cái tên quen thuộc.\n\n### Vì sao cần biết\nKhi có hàng chục dịch vụ, mỗi nhóm tự làm lại cùng một bộ tính năng mạng bằng nhiều ngôn ngữ khác nhau thì rất khó nhất quán. Mesh đưa chúng về một chỗ, ngoài mã ứng dụng.\n\n### Ý chính\n- **Quản lý lưu lượng**: định tuyến theo phiên bản (canary, blue-green), chia tải, retry, timeout, circuit breaking.\n- **Bảo mật**: mutual TLS giữa các dịch vụ và chính sách ai được gọi ai, không cần sửa code.\n- **Observability**: metrics, log và trace cho từng cuộc gọi giữa dịch vụ một cách đồng đều.\n- Cái giá: thêm một lớp phức tạp vận hành, thêm độ trễ nhỏ cho mỗi bước nhảy, tốn tài nguyên cho các sidecar. Với hệ thống ít dịch vụ, thư viện hoặc API gateway thường đủ.\n\n### Lỗi hay gặp\n- Dựng mesh sớm khi chỉ có vài dịch vụ.\n- Nhầm service mesh (lưu lượng đông-tây giữa dịch vụ) với API gateway (lưu lượng bắc-nam từ ngoài vào)."
+  "body": "Service mesh là một lớp hạ tầng xử lý giao tiếp giữa các microservice: thay vì mỗi dịch vụ tự viết mã retry, timeout, mã hoá và đo đạc, các việc đó được giao cho các proxy nhỏ chạy cạnh từng dịch vụ (**sidecar**). Toàn bộ proxy tạo thành **data plane**; một thành phần điều khiển (**control plane**) phát cấu hình xuống chúng. Istio và Linkerd là hai cái tên quen thuộc.\n\n### Vì sao cần biết\nKhi có hàng chục dịch vụ, mỗi nhóm tự làm lại cùng một bộ tính năng mạng bằng nhiều ngôn ngữ khác nhau thì rất khó nhất quán. Mesh đưa chúng về một chỗ, ngoài mã ứng dụng.\n\n### Ý chính\n- **Quản lý lưu lượng**: định tuyến theo phiên bản (canary, blue-green), chia tải, retry, timeout, circuit breaking.\n- **Bảo mật**: mutual TLS giữa các dịch vụ và chính sách ai được gọi ai, không cần sửa code.\n- **Observability**: metrics, log và trace cho từng cuộc gọi giữa dịch vụ một cách đồng đều.\n- Cái giá: thêm một lớp phức tạp vận hành, thêm độ trễ nhỏ cho mỗi bước nhảy, tốn tài nguyên cho các sidecar. Với hệ thống ít dịch vụ, thư viện hoặc API gateway thường đủ.\n\n### Lỗi hay gặp\n- Dựng mesh sớm khi chỉ có vài dịch vụ.\n- Nhầm service mesh (lưu lượng đông-tây giữa dịch vụ) với API gateway (lưu lượng bắc-nam từ ngoài vào).",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-4-mesh-hay-khong",
+    "ten": "12.4 — Có cần mesh không — và các bản Kubernetes doanh nghiệp có thể gặp (OpenShift, Rancher)",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Phong cách Kiến trúc › Microservices": {
   "body": "Microservices chia một ứng dụng lớn thành nhiều dịch vụ nhỏ, mỗi dịch vụ phụ trách một năng lực nghiệp vụ, có mã nguồn, quy trình triển khai và thường cả cơ sở dữ liệu riêng. Chúng giao tiếp qua mạng bằng API (HTTP/gRPC) hoặc sự kiện. Đối lập là **monolith**, nơi mọi thứ nằm trong một ứng dụng triển khai một lần.\n\n### Vì sao cần biết\nMicroservices cho phép nhiều nhóm làm việc và triển khai độc lập, mở rộng riêng từng phần chịu tải. Nhưng nó biến vấn đề của code thành vấn đề của hệ thống phân tán — và đó là lý do kiến trúc sư phải biết cả lợi lẫn hại.\n\n### Ý chính\n- **Ranh giới theo nghiệp vụ**: chia theo bounded context (đơn hàng, thanh toán, kho) thay vì theo tầng kỹ thuật; ranh giới sai là nguồn cơn của mọi nỗi đau.\n- **Mỗi dịch vụ sở hữu dữ liệu của mình**: không dùng chung bảng; muốn dữ liệu của dịch vụ khác phải gọi API hoặc nghe sự kiện.\n- **Dữ liệu phân tán**: không còn một giao dịch ACID duy nhất; cần eventual consistency, saga, idempotency.\n- **Giao tiếp**: đồng bộ (REST/gRPC) đơn giản nhưng nối chuỗi lỗi; bất đồng bộ (queue/event) lỏng lẻo hơn nhưng khó lần vết.\n- **Chi phí vận hành**: cần CI/CD cho từng dịch vụ, service discovery, giám sát tập trung, distributed tracing.\n- Khởi đầu hợp lý thường là một **modular monolith**, tách dịch vụ khi có áp lực thật (tải, nhóm, tốc độ phát hành).\n\n### Lỗi hay gặp\n- \"Distributed monolith\": các dịch vụ phải triển khai cùng lúc vì phụ thuộc chặt vào nhau.\n- Gọi đồng bộ theo chuỗi dài, một dịch vụ chậm kéo cả chuỗi chậm.\n- Dùng chung một CSDL cho nhiều dịch vụ.\n\n### Tự kiểm tra\nTại sao việc \"đặt hàng rồi trừ kho rồi thanh toán\" khó hơn khi ba bước nằm ở ba dịch vụ khác nhau?",
   "lessons": [
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-2-microservices",
+    "ten": "4.2 — Microservices: dịch vụ có ranh giới, triển khai độc lập, và cái giá thật",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1412,7 +1524,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1423,14 +1535,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "CLC301c"
-   },
-   {
-    "href": "/courses/prn232-building-cross-platform-back-end-application-with-net/learn?lessonSlug=prn232-7-1-grpc-micro",
-    "ten": "7.1 — gRPC, WCF & giới thiệu microservices",
-    "nguon": "Building Cross-Platform Back-End Application With .NET · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN232"
    },
    {
     "href": "/simulation?scenario=microservices",
@@ -1452,18 +1556,16 @@
     "ma": "CLC301c"
    },
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes",
     "ten": "14.3 — Chọn nền tảng: VPS, PaaS, serverless hay Kubernetes, với giá thật",
     "nguon": "Deploy lên VPS · Chương 14",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-4-space-serverless",
+    "ten": "4.4 — Kiến trúc space-based và serverless",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -1479,18 +1581,10 @@
     "ma": "MAW301"
    },
    {
-    "href": "/courses/iao201c-introduction-to-information-assurance/learn?lessonSlug=iao201c-6-1-appsec-owasp",
-    "ten": "6.1 — An toàn ứng dụng & OWASP Top 10",
-    "nguon": "Introduction to Information Assurance · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAO201c"
-   },
-   {
     "href": "/courses/api-design/learn?lessonSlug=api-6-3-owasp-api",
     "ten": "6.3 — OWASP API Security Top 10 (2023) trên LabFlow, thành bộ kiểm tự động",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1507,7 +1601,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi",
     "ten": "6.3 — Chứng chỉ, chuỗi tin cậy và CA",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/cac301-cryptography-and-applied-cryptography/learn?lessonSlug=cac301-7-1-signatures-pki",
@@ -1542,21 +1636,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-9-2-xss-va-sanitize",
     "ten": "9.2 — XSS: từ ghi chú của người lạ tới phiên đăng nhập của bạn",
     "nguon": "Node.js · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-6-2-phan-quyen",
     "ten": "6.2 — Phân quyền và truy cập theo đối tượng (BOLA): khai thác, vá, ma trận",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/iao201c-introduction-to-information-assurance/learn?lessonSlug=iao201c-6-1-appsec-owasp",
-    "ten": "6.1 — An toàn ứng dụng & OWASP Top 10",
-    "nguon": "Introduction to Information Assurance · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAO201c"
+    "kieu": "video"
    }
   ]
  },
@@ -1567,7 +1653,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-4-passwords",
     "ten": "7.4 — Mật khẩu: hash, muối, bcrypt",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/cac301-cryptography-and-applied-cryptography/learn?lessonSlug=cac301-6-1-hash-mac",
@@ -1604,7 +1690,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi",
     "ten": "6.3 — Chứng chỉ, chuỗi tin cậy và CA",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/cac301-cryptography-and-applied-cryptography/learn?lessonSlug=cac301-7-1-signatures-pki",
@@ -1626,13 +1712,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-2-bat-tay-tls",
     "ten": "6.2 — Bắt tay TLS 1.3, từng bước",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-6-1-chuoi-chung-chi",
     "ten": "6.1 — Chuỗi chứng chỉ, và cái CA trung gian ai cũng quên",
     "nguon": "Nginx · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1640,18 +1726,10 @@
   "body": "OWASP (Open Worldwide Application Security Project) là tổ chức phi lợi nhuận công bố miễn phí tài liệu, công cụ và tiêu chuẩn về bảo mật phần mềm. Thứ nổi tiếng nhất là **OWASP Top 10**: danh sách mười nhóm rủi ro nghiêm trọng nhất với ứng dụng web, cập nhật định kỳ dựa trên dữ liệu thực tế. Có thêm danh sách riêng cho API, cho ứng dụng di động và cho ứng dụng dùng mô hình ngôn ngữ lớn.\n\n### Vì sao cần biết\nNó là ngôn ngữ chung giữa nhóm phát triển, kiểm thử bảo mật và khách hàng: yêu cầu \"tuân thủ OWASP Top 10\" xuất hiện trong nhiều hợp đồng và buổi đánh giá. Kiến trúc sư dùng nó để thiết kế biện pháp phòng ngừa sẵn từ đầu.\n\n### Ý chính\n- Các nhóm lỗi tiêu biểu: **kiểm soát truy cập hỏng** (đứng đầu nhiều năm), lỗi mật mã, **injection** (SQL, lệnh hệ điều hành), thiết kế thiếu an toàn, cấu hình sai, thành phần lỗi thời, lỗi xác thực, lỗi toàn vẹn dữ liệu/chuỗi cung ứng, thiếu log và giám sát, SSRF.\n- Mỗi mục có mô tả, ví dụ tấn công và cách phòng ngừa; dùng như **danh mục kiểm tra** khi review thiết kế và code.\n- **ASVS** (Application Security Verification Standard) là bộ yêu cầu chi tiết hơn để kiểm thử và đặt tiêu chuẩn cho dự án.\n- Thứ tự và tên mục thay đổi theo từng phiên bản; hãy đọc phiên bản mới nhất trên trang chính thức thay vì học thuộc.\n\n### Lỗi hay gặp\n- Xem Top 10 là đủ; nó là mức tối thiểu, không phải toàn bộ.\n- Chỉ chạy công cụ quét tự động mà không xem logic nghiệp vụ, nơi lỗi kiểm soát truy cập thường nằm.",
   "lessons": [
    {
-    "href": "/courses/iao201c-introduction-to-information-assurance/learn?lessonSlug=iao201c-6-1-appsec-owasp",
-    "ten": "6.1 — An toàn ứng dụng & OWASP Top 10",
-    "nguon": "Introduction to Information Assurance · Chapter 6",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAO201c"
-   },
-   {
     "href": "/courses/api-design/learn?lessonSlug=api-6-3-owasp-api",
     "ten": "6.3 — OWASP API Security Top 10 (2023) trên LabFlow, thành bộ kiểm tự động",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/maw301-modern-web-application-security/learn?lessonSlug=maw301-3-1-xss-csrf",
@@ -1660,6 +1738,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAW301"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-10-2-bao-mat-api",
+    "ten": "10.2 — Bảo mật tối thiểu trước khi demo (OWASP, phân quyền API)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 10",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -1670,7 +1754,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc",
     "ten": "6.1 — Xác thực: session, JWT, API key, OAuth — tự dựng rồi tự tấn công",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi",
@@ -1682,7 +1766,7 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce",
     "ten": "8.2 — Luồng authorization code kèm PKCE, từng bước một",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-4-1-giai-ma-bang-tay",
@@ -1705,7 +1789,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-1-3-vs-alternatives",
@@ -1717,7 +1801,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-1-bon-he-csdl",
     "ten": "17.1 — Bốn hệ cơ sở dữ liệu",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-7-1-nosql-distributed",
@@ -1784,7 +1868,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-transaction-acid",
     "ten": "8.3 — Giao dịch, ACID & mức cô lập",
     "nguon": "Database Systems · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1823,7 +1907,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-7-1-nosql-distributed",
@@ -1865,22 +1949,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DBD301"
-   },
-   {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-4-1-warehouse-olap",
-    "ten": "4.1 — Data warehouse, OLAP & data cube",
-    "nguon": "Data Mining · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
-   },
-   {
-    "href": "/courses/itb302c-business-intelligence-bi/learn?lessonSlug=itb302c-2-1-data-warehouse",
-    "ten": "2.1 — Kho dữ liệu",
-    "nguon": "Business Intelligence (BI) · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "ITB302c"
    }
   ]
  },
@@ -1902,14 +1970,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DBD301"
-   },
-   {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-4-1-warehouse-olap",
-    "ten": "4.1 — Data warehouse, OLAP & data cube",
-    "nguon": "Data Mining · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
    }
   ]
  },
@@ -1970,7 +2030,7 @@
     "href": "/courses/redis/learn?lessonSlug=rd-8-2-stream",
     "ten": "8.2 — Stream: cuốn nhật ký biết nhớ",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1981,7 +2041,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-1-1-tai-nguyen",
@@ -2036,7 +2096,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-9-3-ranh-gioi-ghep",
     "ten": "9.3 — Ranh giới: hai loại ghép với nhau ra sao",
     "nguon": "Next.js: The React Framework · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2053,21 +2113,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-5-rest-params-query",
     "ten": "6.5 — REST API, tham số đường dẫn và query string",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/prn232-building-cross-platform-back-end-application-with-net/learn?lessonSlug=prn232-1-1-rest",
-    "ten": "1.1 — ASP.NET Core Web API & REST",
-    "nguon": "Building Cross-Platform Back-End Application With .NET · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN232"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rest-api",
@@ -2084,7 +2136,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/graphql",
@@ -2101,15 +2153,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/prn232-building-cross-platform-back-end-application-with-net/learn?lessonSlug=prn232-7-1-grpc-micro",
-    "ten": "7.1 — gRPC, WCF & giới thiệu microservices",
-    "nguon": "Building Cross-Platform Back-End Application With .NET · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRN232"
+    "kieu": "video"
    }
   ]
  },
@@ -2177,31 +2221,31 @@
     "href": "/courses/api-design/learn?lessonSlug=api-4-2-chien-luoc",
     "ten": "4.2 — Chiến lược đánh phiên bản: URL, header, media type, theo ngày — và một router cho hai phiên bản",
     "nguon": "API & System Design · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-3-rate-limit",
     "ten": "5.3 — Giới hạn tần suất và hạn mức: xô token, header RateLimit, bẫy proxy",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-cache",
     "ten": "9.1 — Cache HTTP cho API: Cache-Control, ETag và 304",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
     "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2212,19 +2256,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
     "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
     "nguon": "Networking for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-1-http11",
     "ten": "7.1 — HTTP/1.1 trên dây",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=osi-layers",
@@ -2288,7 +2332,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2305,12 +2349,18 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-1-bon-loai-chi-so",
     "ten": "4.1 — Chỉ số là gì, và bốn loại của nó",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-10-1-quan-sat-da-tk",
+    "ten": "10.1 — Quan sát trên nhiều tài khoản",
+    "nguon": "Cloud Architecture · Chương 10",
     "kieu": "video"
    },
    {
@@ -2323,7 +2373,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-3-4-trace-context",
     "ten": "3.4 — W3C Trace Context: cái id mà người khác cũng hiểu",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2340,13 +2390,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-11-4-ban-ghi-lai",
     "ten": "11.4 — Bản ghi lại còn giá trị hơn cả cách chữa",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-17-4-bao-cao",
     "ten": "17.4 — Viết báo cáo sự cố và câu chuyện phỏng vấn: không đổ lỗi, có số đo, kèm checklist của cả khoá",
     "nguon": "Operating Systems for Developers · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
@@ -2363,13 +2413,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-1-bon-loai-chi-so",
@@ -2387,7 +2437,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-3-4-trace-context",
     "ten": "3.4 — W3C Trace Context: cái id mà người khác cũng hiểu",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2401,25 +2451,31 @@
     "href": "/courses/redis/learn?lessonSlug=rd-8-5-chon-cong-cu",
     "ten": "8.5 — Chọn: Pub/Sub, Stream, list hay một broker thật",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-2-bullmq-co-ban",
     "ten": "13.2 — BullMQ: Queue, Worker, và một job thực chất là gì trong Redis",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-1-mo-hinh",
+    "ten": "0.1 — Các mô hình nhắn tin: hàng đợi, pub/sub, nhật ký",
+    "nguon": "Apache Kafka · Mục 0",
     "kieu": "bai-doc"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-2-stream",
     "ten": "8.2 — Stream: cuốn nhật ký biết nhớ",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=pub-sub",
@@ -2436,25 +2492,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
     "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
     "nguon": "Networking for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=ip-journey",
@@ -2477,7 +2533,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
     "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
     "nguon": "Networking for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/computer-networking/learn?lessonSlug=nwc203c-1-2-dong-goi",
@@ -2502,21 +2558,27 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-2-tin-cay",
     "ten": "4.2 — Độ tin cậy: số thứ tự, ACK và truyền lại",
     "nguon": "Networking for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-5-1-udp",
     "ten": "5.1 — UDP: gửi rồi quên",
     "nguon": "Networking for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-4-2-tcp-ip",
     "ten": "4.2 — TCP/IP & mô hình phân tầng",
     "nguon": "Introduction to Computer Science · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
+    "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=tcp-handshake",
@@ -2539,31 +2601,31 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-1-http11",
     "ten": "7.1 — HTTP/1.1 trên dây",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-0-1-http",
     "ten": "0.1 — HTTP bạn thật sự cần: đọc request và response từng dòng",
     "nguon": "API & System Design · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-3-status-codes",
     "ten": "6.3 — Mã trạng thái: máy chủ trả lời gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
     "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-2-bat-tay-tls",
     "ten": "6.2 — Bắt tay TLS 1.3, từng bước",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2574,19 +2636,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-5-proxy-header",
     "ten": "7.5 — Proxy trên đường đi: X-Forwarded-For, Host và IP thật của người dùng",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass",
     "ten": "3.1 — proxy_pass, và cái dấu gạch chéo viết lại đường dẫn",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nginx-proxy",
@@ -2603,13 +2665,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
@@ -2621,24 +2683,30 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-17-4-bao-cao",
     "ten": "17.4 — Viết báo cáo sự cố và câu chuyện phỏng vấn: không đổ lỗi, có số đo, kèm checklist của cả khoá",
     "nguon": "Operating Systems for Developers · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Mạng & Vận hành › Infrastructure as Code": {
-  "body": "Infrastructure as Code (IaC) là việc mô tả hạ tầng — máy chủ, mạng, CSDL, quyền truy cập — bằng tệp mã được lưu trong git, rồi để công cụ tự dựng và cập nhật hạ tầng theo mô tả đó, thay vì bấm tay trên giao diện. Giống bản vẽ kỹ thuật so với việc dựng nhà theo trí nhớ: bản vẽ có thể xem lại, sao chép, kiểm tra và dựng lại giống hệt.\n\n### Vì sao cần biết\nHạ tầng dựng bằng tay sinh ra \"snowflake server\" — mỗi máy một kiểu, không ai nhớ đã cấu hình gì. IaC cho phép tạo môi trường mới (staging, vùng khác) nhất quán, review thay đổi như review code, và khôi phục nhanh khi sự cố.\n\n### Ý chính\n- **Khai báo (declarative)**: bạn mô tả trạng thái mong muốn, công cụ tự tính cách đạt tới nó (Terraform, OpenTofu, CloudFormation, Pulumi). **Mệnh lệnh/cấu hình** (Ansible) thường dùng để cấu hình phần mềm trên máy.\n- Quy trình điển hình với Terraform: `terraform plan` cho xem sự thay đổi sẽ làm, `terraform apply` mới thực thi.\n- **State**: công cụ lưu trạng thái hạ tầng hiện có để so sánh; state phải lưu ở nơi chung, có khoá, và được bảo vệ vì có thể chứa bí mật.\n- **Idempotent**: chạy lại nhiều lần cho cùng kết quả.\n- Đặt IaC vào quy trình CI/CD: thay đổi qua pull request, plan được review, apply có kiểm soát.\n- Chia thành **module** tái sử dụng; tách môi trường bằng biến và workspace.\n\n```hcl\nresource \"aws_s3_bucket\" \"tai_lieu\" {\n  bucket = \"cong-ty-tai-lieu\"\n}\n```\n\n### Lỗi hay gặp\n- Vẫn sửa tay trên giao diện cloud nên mã và thực tế lệch nhau (configuration drift).\n- Ghi bí mật thẳng vào tệp mã.\n- Một state khổng lồ cho mọi thứ, mỗi thay đổi nhỏ đều rủi ro lớn.\n\n### Tự kiểm tra\nVì sao nên xem kết quả `plan` trước khi `apply`, và thông tin nào cần cẩn thận khi lưu state?"
+  "body": "Infrastructure as Code (IaC) là việc mô tả hạ tầng — máy chủ, mạng, CSDL, quyền truy cập — bằng tệp mã được lưu trong git, rồi để công cụ tự dựng và cập nhật hạ tầng theo mô tả đó, thay vì bấm tay trên giao diện. Giống bản vẽ kỹ thuật so với việc dựng nhà theo trí nhớ: bản vẽ có thể xem lại, sao chép, kiểm tra và dựng lại giống hệt.\n\n### Vì sao cần biết\nHạ tầng dựng bằng tay sinh ra \"snowflake server\" — mỗi máy một kiểu, không ai nhớ đã cấu hình gì. IaC cho phép tạo môi trường mới (staging, vùng khác) nhất quán, review thay đổi như review code, và khôi phục nhanh khi sự cố.\n\n### Ý chính\n- **Khai báo (declarative)**: bạn mô tả trạng thái mong muốn, công cụ tự tính cách đạt tới nó (Terraform, OpenTofu, CloudFormation, Pulumi). **Mệnh lệnh/cấu hình** (Ansible) thường dùng để cấu hình phần mềm trên máy.\n- Quy trình điển hình với Terraform: `terraform plan` cho xem sự thay đổi sẽ làm, `terraform apply` mới thực thi.\n- **State**: công cụ lưu trạng thái hạ tầng hiện có để so sánh; state phải lưu ở nơi chung, có khoá, và được bảo vệ vì có thể chứa bí mật.\n- **Idempotent**: chạy lại nhiều lần cho cùng kết quả.\n- Đặt IaC vào quy trình CI/CD: thay đổi qua pull request, plan được review, apply có kiểm soát.\n- Chia thành **module** tái sử dụng; tách môi trường bằng biến và workspace.\n\n```hcl\nresource \"aws_s3_bucket\" \"tai_lieu\" {\n  bucket = \"cong-ty-tai-lieu\"\n}\n```\n\n### Lỗi hay gặp\n- Vẫn sửa tay trên giao diện cloud nên mã và thực tế lệch nhau (configuration drift).\n- Ghi bí mật thẳng vào tệp mã.\n- Một state khổng lồ cho mọi thứ, mỗi thay đổi nhỏ đều rủi ro lớn.\n\n### Tự kiểm tra\nVì sao nên xem kết quả `plan` trước khi `apply`, và thông tin nào cần cẩn thận khi lưu state?",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Infrastructure as Code là gì, lịch sử, và những sự cố do server dựng tay",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-4-git",
+    "ten": "1.4 — Quy trình IaC: Git, pull request, review bản plan",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Mạng & Vận hành › Cloud Providers": {
   "body": "Ba nhà cung cấp cloud công cộng lớn nhất là **Amazon Web Services (AWS)**, **Microsoft Azure** và **Google Cloud Platform (GCP)**. Dù tên gọi khác nhau, các nhóm dịch vụ cốt lõi giống nhau:\n\n- **Compute**: máy ảo (EC2, Azure VM, Compute Engine), container (ECS/EKS, AKS, GKE), serverless (Lambda, Azure Functions, Cloud Functions).\n- **Storage**: kho đối tượng (S3, Blob Storage, Cloud Storage), ổ khối, hệ tệp chia sẻ.\n- **Database**: CSDL quan hệ managed (RDS, Cloud SQL), NoSQL (DynamoDB, Cosmos DB, Firestore), kho dữ liệu (Redshift, BigQuery, Synapse).\n- **Networking**: mạng ảo (VPC/VNet), load balancer, CDN, DNS, kết nối riêng.\n- **Identity**: IAM — ai được làm gì với tài nguyên nào; áp dụng quyền tối thiểu.\n- **Messaging và quan sát**: hàng đợi/sự kiện, logging, metrics.\n\n### Cách chọn\nDựa trên hệ sinh thái sẵn có của tổ chức (Microsoft thì Azure thường tự nhiên), kỹ năng đội, dịch vụ đặc thù, vị trí vùng dữ liệu, tuân thủ pháp lý và giá. **Mô hình trách nhiệm chia sẻ**: nhà cung cấp lo hạ tầng vật lý, bạn lo cấu hình, dữ liệu và quyền truy cập.\n\n### Lỗi hay gặp\n- Cấu hình sai quyền (bucket công khai) — nguyên nhân rò rỉ dữ liệu hàng đầu.\n- Không đặt cảnh báo chi phí nên hoá đơn tăng bất ngờ.\n- Chọn dịch vụ độc quyền khắp nơi mà không tính chi phí chuyển đổi.",
   "lessons": [
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-1-1-what-is-cloud",
-    "ten": "1.1 — Điện toán đám mây là gì?",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
-   },
    {
     "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-0-1-overview",
     "ten": "Tổng quan: Điện toán đám mây trên AWS",
@@ -2682,7 +2750,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-2-chmod-chown-umask",
     "ten": "4.2 — chmod, chown và umask: đổi thứ bạn vừa đọc ra",
     "nguon": "Linux & Bash · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-1-systemd-unit",
@@ -2711,13 +2779,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-2-tang-anh",
     "ten": "1.2 — Image là những chồng tầng",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-3-vong-doi",
     "ten": "1.3 — Vòng đời một container, và PID 1",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-container",
@@ -2755,6 +2823,12 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-5-3-cicd",
+    "ten": "5.3 — Câu hỏi CI/CD: pipeline, bí mật, push là deploy, quay lui, smoke test",
+    "nguon": "IT Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/simulation?scenario=cicd-pipeline",
     "ten": "CI/CD — và cuộc đua giữa hai workflow",
     "nguon": "Xưởng mô phỏng",
@@ -2775,25 +2849,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-3-mo-rong",
     "ten": "12.5 — Làm nó chịu tải: cache, transactional outbox và hàng đợi thông báo",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
     "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-retry-idempotent",
@@ -2810,31 +2884,31 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
     "ten": "10.2 — Thuật toán chia và kiểm tra sức khoẻ",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-4-anycast-geodns",
     "ten": "3.4 — Anycast, GeoDNS và cân bằng tải bằng DNS",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2845,13 +2919,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
@@ -2869,7 +2943,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-6-health-check-canh-bao",
     "ten": "15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2933,7 +3007,7 @@
     "href": "/courses/git/learn?lessonSlug=git-6-2-review",
     "ten": "6.2 — Review: cho và nhận phản hồi",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2990,14 +3064,6 @@
     "kieu": "lab",
     "academy": true,
     "ma": "SPM401"
-   },
-   {
-    "href": "/courses/isp490-is-capstone-project/learn?lessonSlug=isp490-4-1-planning",
-    "ten": "Giai đoạn 4 — Lập kế hoạch & quản lý dự án",
-    "nguon": "IS Capstone Project · Phase 4 — Planning & management",
-    "kieu": "lab",
-    "academy": true,
-    "ma": "ISP490"
    }
   ]
  },
@@ -3064,7 +3130,7 @@
     "href": "/courses/software-testing/learn?lessonSlug=swt301-agile-xp-scrum-kanban",
     "ten": "9.2 — Các cách tiếp cận Agile: thực hành chung, XP, Scrum và Kanban",
     "nguon": "Software Testing · Chương 9",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    },
@@ -3072,6 +3138,12 @@
     "href": "/courses/huong-dan-ct-work/learn?lessonSlug=ctw-02-board-hang-ngay",
     "ten": "Dùng Board mỗi ngày: kéo thẻ, lọc, nhóm theo người và epic",
     "nguon": "CT Work Tutorial · Phần 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-1-3-kanban",
+    "ten": "1.3 — Kanban và dòng chảy công việc",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 1",
     "kieu": "video"
    }
   ]
@@ -3102,6 +3174,12 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-1-2-scrum",
+    "ten": "1.2 — Sự kiện và sản phẩm của Scrum",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 1",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/spm401-security-project-management/learn?lessonSlug=spm401-8-1-closing-agile",
     "ten": "8.1 — Kết thúc, bài học kinh nghiệm & Agile/Scrum",
     "nguon": "Security Project Management · Chapter 8",
@@ -3126,7 +3204,7 @@
     "href": "/courses/software-testing/learn?lessonSlug=swt301-agile-xp-scrum-kanban",
     "ten": "9.2 — Các cách tiếp cận Agile: thực hành chung, XP, Scrum và Kanban",
     "nguon": "Software Testing · Chương 9",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWT301"
    },
@@ -3134,12 +3212,20 @@
     "href": "/courses/testing/learn?lessonSlug=tst-10-1-tdd",
     "ten": "10.1 — TDD trong thực tế: đỏ, xanh, refactor",
     "nguon": "Testing · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Quản lý & Công cụ › Technical Consulting — Tư vấn kỹ thuật": {
-  "body": "**Technical Consulting** là khả năng nhận một vấn đề kỹ thuật chưa rõ ràng, phân tích, so sánh phương án và đưa ra **khuyến nghị** mà các bên liên quan hiểu và hành động được. Kiến trúc sư làm việc này mỗi ngày, dù với đội nội bộ hay khách hàng.\n\n### Các bước cốt lõi\n1. **Làm rõ vấn đề và ràng buộc**: mục tiêu kinh doanh, ngân sách, thời gian, năng lực đội, hệ thống sẵn có.\n2. **Nêu tiêu chí đánh giá** trước khi so sánh (hiệu năng, chi phí, rủi ro, độ phức tạp vận hành), có trọng số nếu cần.\n3. **Liệt kê phương án**, kể cả \"không làm gì\" và phương án đơn giản nhất.\n4. **Phân tích ưu nhược điểm và đánh đổi** (trade-off) của từng phương án; dùng dữ liệu, nguyên mẫu hoặc kinh nghiệm để minh hoạ.\n5. **Đưa khuyến nghị** rõ ràng cùng lý do, rủi ro còn lại và kế hoạch giảm rủi ro.\n\n### Truyền đạt\n- Mở đầu bằng kết luận rồi mới giải thích (cho người quản lý), kèm chi tiết cho người kỹ thuật.\n- Ghi lại thành ADR hoặc tài liệu ngắn để quyết định có thể tra lại.\n\n### Lỗi hay gặp\n- Chỉ trình bày phương án mình thích; người nghe không tin khi không thấy phương án khác được xét công bằng.\n- Dùng thuật ngữ nặng với người không kỹ thuật.\n- Khuyến nghị không gắn với bối cảnh của khách hàng, chỉ nói \"best practice\"."
+  "body": "**Technical Consulting** là khả năng nhận một vấn đề kỹ thuật chưa rõ ràng, phân tích, so sánh phương án và đưa ra **khuyến nghị** mà các bên liên quan hiểu và hành động được. Kiến trúc sư làm việc này mỗi ngày, dù với đội nội bộ hay khách hàng.\n\n### Các bước cốt lõi\n1. **Làm rõ vấn đề và ràng buộc**: mục tiêu kinh doanh, ngân sách, thời gian, năng lực đội, hệ thống sẵn có.\n2. **Nêu tiêu chí đánh giá** trước khi so sánh (hiệu năng, chi phí, rủi ro, độ phức tạp vận hành), có trọng số nếu cần.\n3. **Liệt kê phương án**, kể cả \"không làm gì\" và phương án đơn giản nhất.\n4. **Phân tích ưu nhược điểm và đánh đổi** (trade-off) của từng phương án; dùng dữ liệu, nguyên mẫu hoặc kinh nghiệm để minh hoạ.\n5. **Đưa khuyến nghị** rõ ràng cùng lý do, rủi ro còn lại và kế hoạch giảm rủi ro.\n\n### Truyền đạt\n- Mở đầu bằng kết luận rồi mới giải thích (cho người quản lý), kèm chi tiết cho người kỹ thuật.\n- Ghi lại thành ADR hoặc tài liệu ngắn để quyết định có thể tra lại.\n\n### Lỗi hay gặp\n- Chỉ trình bày phương án mình thích; người nghe không tin khi không thấy phương án khác được xét công bằng.\n- Dùng thuật ngữ nặng với người không kỹ thuật.\n- Khuyến nghị không gắn với bối cảnh của khách hàng, chỉ nói \"best practice\".",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-7-4-khach-hang",
+    "ten": "7.4 — Nói chuyện với khách hàng và các bên liên quan",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 7",
+    "kieu": "video"
+   }
+  ]
  },
  "Quản lý & Công cụ › Coaching & Pair Programming": {
   "body": "Kiến trúc sư nhân bội năng lực của đội bằng cách **dạy người khác** chứ không chỉ tự mình thiết kế. Ba phương tiện chính: mentor kèm cặp, pair programming và review code.\n\n### Ý chính\n- **Mentoring**: gặp định kỳ một-một, đặt mục tiêu phát triển, giao việc có độ khó vừa phải rồi hỗ trợ. Hỏi để người học tự tìm ra đáp án thay vì đưa luôn lời giải.\n- **Pair programming**: hai người cùng làm một việc, một người \"lái\" (gõ), một người \"điều hướng\" (nghĩ hướng đi). Hiệu quả để truyền ngữ cảnh, giảm lỗi và lan toả chuẩn mã; nên đổi vai thường xuyên.\n- **Code review**: góc nhìn kiến trúc tập trung vào ranh giới module, hợp đồng, xử lý lỗi và khả năng thay đổi. Nhận xét có thang mức (bắt buộc sửa, gợi ý, ý kiến), giọng văn tôn trọng.\n- **Brown-bag session**: buổi chia sẻ ngắn, không hình thức, trong giờ nghỉ trưa, về một chủ đề kỹ thuật hoặc bài học sau sự cố.\n\n### Lỗi hay gặp\n- Làm hộ thay vì hướng dẫn, khiến đội phụ thuộc vào bạn.\n- Review chỉ chú ý kiểu mã, bỏ qua vấn đề thiết kế.\n- Phản hồi công khai theo cách làm người khác xấu hổ.",
@@ -3148,7 +3234,7 @@
     "href": "/courses/git/learn?lessonSlug=git-6-2-review",
     "ten": "6.2 — Review: cho và nhận phản hồi",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-software-engineering/learn?lessonSlug=swe201c-scrum-xp",
@@ -3167,27 +3253,19 @@
     "href": "/courses/content-creator/learn?lessonSlug=cr-01-4-thuong-hieu-ca-nhan",
     "ten": "1.4 — Thương hiệu cá nhân: trụ cột, nhận diện, và website làm trung tâm",
     "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
-    "kieu": "video"
+    "kieu": "bai-doc"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
  "Quản lý & Công cụ › Technical Writing": {
   "body": "**Technical Writing** là viết tài liệu kỹ thuật sao cho người đọc hiểu và hành động được: design document, ADR (Architecture Decision Record), RFC, README, hướng dẫn vận hành. Với kiến trúc sư, tài liệu là cách để quyết định tồn tại lâu hơn cuộc họp.\n\n### Ý chính\n- **Biết người đọc và mục đích**: người ra quyết định cần tóm tắt và đánh đổi; người cài đặt cần chi tiết; người vận hành cần bước làm và cách xử lý sự cố.\n- **Cấu trúc**: tóm tắt đầu trang, bối cảnh/vấn đề, phương án đã xét, quyết định, hệ quả, câu hỏi còn mở.\n- **ADR** ghi một quyết định kiến trúc trong một trang: tiêu đề, trạng thái (đề xuất/chấp nhận/thay thế), bối cảnh, quyết định, hệ quả. Lưu cùng mã nguồn để theo dõi lịch sử.\n- **Phong cách**: câu ngắn, chủ động, mỗi đoạn một ý, thuật ngữ nhất quán, dùng sơ đồ (như C4) khi mô tả cấu trúc, và ví dụ cụ thể.\n- Với yêu cầu, dùng từ có nghĩa chính xác (ví dụ \"shall\") và mỗi yêu cầu một câu kiểm chứng được.\n\n```markdown\n# ADR-007: Dùng PostgreSQL cho dịch vụ đơn hàng\nTrạng thái: Chấp nhận\nBối cảnh: cần giao dịch ACID và truy vấn quan hệ.\nQuyết định: chọn PostgreSQL thay vì MongoDB.\nHệ quả: tốn công thiết kế schema, đổi lại nhất quán dữ liệu.\n```\n\n### Lỗi hay gặp\n- Tài liệu quá dài, không có tóm tắt.\n- Không nêu phương án đã loại nên người sau tranh luận lại từ đầu.\n- Viết xong không cập nhật; hãy gắn tài liệu vào quy trình thay đổi.",
   "lessons": [
-   {
-    "href": "/courses/se-gra-ele-graduation-elective-software-engineering/learn?lessonSlug=se-gra-ele-7-1-bao-cao-ky-thuat",
-    "ten": "7.1 — Viết báo cáo & tài liệu kỹ thuật",
-    "nguon": "Graduation Elective - Software Engineering · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "SE_GRA_ELE"
-   },
    {
     "href": "/courses/software-requirements/learn?lessonSlug=swr302-5-5-ch11-writing",
     "ten": "5.5 — Slide: hướng dẫn viết yêu cầu (Ch.11 · 12–20)",

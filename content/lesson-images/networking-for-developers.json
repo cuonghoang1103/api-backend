@@ -30,5 +30,53 @@
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một vòi cứu hoả bằng đồng to nối qua khớp vào một chiếc ống hút nhỏ, chỉ một tia nước mảnh chảy ra từ ống hút xuống chậu kim loại.\nVật chính: vòi cứu hoả to nối vào ống hút nhỏ. Chỉ một điểm nhấn màu đỏ ở chiếc ống hút nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "e3d224c5b9"
+ },
+ "netdev-11-4b-loi-mang-trong-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/networking-for-developers/netdev-11-4b-loi-mang-trong-log-334a32208d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/networking-for-developers/netdev-11-4b-loi-mang-trong-log-334a32208d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chiếc điện thoại bàn cổ quay đĩa trơn trên bàn sáng, ống nghe nhấc ra đặt bên cạnh, cạnh đó là cuốn danh bạ dày mở trang trống.",
+   "en": "A vintage phone with a plain dial on a bright table, its handset lying beside it next to a thick directory open on blank pages."
+  },
+  "chuThich": {
+   "vi": "Không có trong danh bạ là ENOTFOUND, báo không liên lạc được ngay là ECONNREFUSED, đổ chuông mãi là ETIMEDOUT. Nhanh hay chậm cũng là manh mối.",
+   "en": "Not in the directory is ENOTFOUND, refused at once is ECONNREFUSED, ringing forever is ETIMEDOUT. How fast it fails is a clue too."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chiếc điện thoại bàn cổ quay đĩa trơn trên bàn sáng, ống nghe nhấc ra đặt bên cạnh, cạnh đó là cuốn danh bạ dày mở trang trống.\nVật chính: chiếc điện thoại nhấc ống nghe và cuốn danh bạ. Chỉ một điểm nhấn màu đỏ ở ống nghe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "29d3cd2310"
+ },
+ "netdev-14-1-wifi-truong-mac": {
+  "url": "https://media.cuongthai.com/lesson-hinh/networking-for-developers/netdev-14-1-wifi-truong-mac-0fec7672b4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/networking-for-developers/netdev-14-1-wifi-truong-mac-0fec7672b4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trước cửa nhà trọ ban ngày, chiếc xe máy trơn chất hai thùng bìa chuyển nhà, trên tường cạnh cửa là tấm biển nhỏ để trống.",
+   "en": "Outside a rented room by day, a plain motorbike loaded with two moving boxes and a small blank plate on the wall by the door."
+  },
+  "chuThich": {
+   "vi": "Chuyển nhà thì địa chỉ đổi, số khung xe vẫn thế. IP là địa chỉ phòng trọ, MAC là số khung, trừ khi máy bật tính năng MAC ngẫu nhiên.",
+   "en": "Move house and the address changes, the frame number does not. IP is the address, MAC the frame number, unless the device uses a random MAC."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trước cửa nhà trọ ban ngày, chiếc xe máy trơn chất hai thùng bìa chuyển nhà, trên tường cạnh cửa là tấm biển nhỏ để trống.\nVật chính: chiếc xe máy chở đồ và tấm biển trống. Chỉ một điểm nhấn màu đỏ ở dây chằng thùng đồ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c2160092e4"
+ },
+ "netdev-14-3-ssh-cong-bi-chan": {
+  "url": "https://media.cuongthai.com/lesson-hinh/networking-for-developers/netdev-14-3-ssh-cong-bi-chan-a5d25567d8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/networking-for-developers/netdev-14-3-ssh-cong-bi-chan-a5d25567d8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mặt ngoài toà nhà lúc chạng vạng, cửa chính lớn đóng kín, bên hông có cánh cửa phụ nhỏ đang mở hắt ánh sáng ấm ra lối đi.",
+   "en": "A building at dusk with its large main door shut and a small side door open, spilling warm light on the path."
+  },
+  "chuThich": {
+   "vi": "Cổng 22 bị chặn như cửa chính khoá ban đêm. Trên máy chủ của mình, có thể cho SSH nghe thêm một cổng mà mạng đó vẫn mở.",
+   "en": "A blocked port 22 is the main door locked at night. On your own server you can let SSH listen on another port that the network still allows."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mặt ngoài toà nhà lúc chạng vạng, cửa chính lớn đóng kín, bên hông có cánh cửa phụ nhỏ đang mở hắt ánh sáng ấm ra lối đi.\nVật chính: cửa chính đóng và cửa phụ đang mở. Chỉ một điểm nhấn màu đỏ ở tay nắm cửa phụ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c126c26097"
  }
 }

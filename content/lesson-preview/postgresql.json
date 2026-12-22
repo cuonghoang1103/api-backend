@@ -19130,6 +19130,955 @@
      }
     ]
    }
+  },
+  "postgresql-10-4-buffers-tinh-chinh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng truy vấn mà lúc nhanh lúc chậm. Mili giây lừa bạn vì cache. Số trang phải đọc thì không, và đó là con số nên nhìn khi tinh chỉnh.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Đếm trang, đừng đếm giây",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trước",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  Seq Scan on ord  (cost=0.00..11177.00 rows=1497 width=0) (actual time=12.162..38.021 rows=1441 loops=1)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "498559"
+          },
+          {
+           "v": "",
+           "t": "\n      Buffers: shared "
+          },
+          {
+           "v": "ca",
+           "t": "hit"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "xa",
+           "t": "3677"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3677",
+           "nghia": "Số trang 8 kB phải xem qua."
+          },
+          {
+           "v": "ca",
+           "t": "hit",
+           "nghia": "Có sẵn trong bộ nhớ. `read` là phải đi lấy từ đĩa."
+          }
+         ]
+        },
+        {
+         "ten": "Sau",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "ok",
+           "t": "Index Only Scan"
+          },
+          {
+           "v": "",
+           "t": " using idx_ord_created on ord\n      Heap Fetches: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\n      Buffers: shared hit="
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " read="
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Index Only Scan",
+           "nghia": "Trả lời ngay trên index."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Không mở bảng lần nào."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "Bảy trang tất cả. Máy nào chạy cũng ra số này."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao nên thêm `BUFFERS` khi đo?",
+      "dapAn": [
+       "Chạy nhanh hơn",
+       "Số trang không đổi theo máy hay cache",
+       "Bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "So trước và sau mới công bằng."
+     },
+     {
+      "hoi": "Vòng lặp tinh chỉnh đúng là gì?",
+      "dapAn": [
+       "Thêm vài index rồi xem",
+       "Đo, sửa một thứ, đo lại",
+       "Đổi máy to hơn"
+      ],
+      "dung": 1,
+      "vi": "Sửa hai thứ cùng lúc thì không biết cái nào có tác dụng."
+     },
+     {
+      "hoi": "Sắp xếp tràn ra đĩa. Thử gì?",
+      "dapAn": [
+       "Tăng `work_mem` cho riêng phiên đó",
+       "Tăng cho cả máy chủ thật lớn",
+       "Bỏ ORDER BY"
+      ],
+      "dung": 0,
+      "vi": "Đặt lớn cho cả máy thì nhiều truy vấn cùng lúc sẽ ăn hết RAM."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The same query is fast one moment and slow the next. Milliseconds mislead because of the cache. Pages read do not, and that is the number to tune by.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "Count pages, not seconds",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Before",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  Seq Scan on ord  (cost=0.00..11177.00 rows=1497 width=0) (actual time=12.162..38.021 rows=1441 loops=1)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "498559"
+          },
+          {
+           "v": "",
+           "t": "\n      Buffers: shared "
+          },
+          {
+           "v": "ca",
+           "t": "hit"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "xa",
+           "t": "3677"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3677",
+           "nghia": "8 kB pages looked at."
+          },
+          {
+           "v": "ca",
+           "t": "hit",
+           "nghia": "Already in memory. `read` means fetched from disk."
+          }
+         ]
+        },
+        {
+         "ten": "After",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "ok",
+           "t": "Index Only Scan"
+          },
+          {
+           "v": "",
+           "t": " using idx_ord_created on ord\n      Heap Fetches: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\n      Buffers: shared hit="
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " read="
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Index Only Scan",
+           "nghia": "Answered from the index alone."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "The table was never opened."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "Seven pages in all. Every machine gets the same number."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why add `BUFFERS` when measuring?",
+      "dapAn": [
+       "It runs faster",
+       "Page counts do not change with the machine or the cache",
+       "It is required"
+      ],
+      "dung": 1,
+      "vi": "That makes before and after a fair comparison."
+     },
+     {
+      "hoi": "What is the right tuning loop?",
+      "dapAn": [
+       "Add some indexes and see",
+       "Measure, change one thing, measure again",
+       "Buy a bigger machine"
+      ],
+      "dung": 1,
+      "vi": "Change two things and you will not know which helped."
+     },
+     {
+      "hoi": "A sort spills to disk. What do you try?",
+      "dapAn": [
+       "Raise `work_mem` for that session",
+       "Raise it hugely for the whole server",
+       "Drop the ORDER BY"
+      ],
+      "dung": 0,
+      "vi": "Set it high globally and many queries at once eat all the RAM."
+     }
+    ]
+   }
+  },
+  "postgresql-13-2-gin-jsonb": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Index GIN trên jsonb làm một truy vấn nhanh gấp hai mươi lần, và truy vấn bên cạnh thì không nhanh hơn chút nào. Khác nhau ở chỗ có bao nhiêu dòng khớp.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Một index, hai kết quả",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chưa có index",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on ev  (cost=0.00..7522.00 rows=20 width=0) (actual time=0.156..18.785 rows="
+          },
+          {
+           "v": "ok",
+           "t": "100"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n      Filter: (props "
+          },
+          {
+           "v": "ca",
+           "t": "@>"
+          },
+          {
+           "v": "",
+           "t": " '{\"price\": 1234}'::jsonb)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "199900"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@>",
+           "nghia": "\"Có chứa cặp này không?\""
+          },
+          {
+           "v": "xa",
+           "t": "199900",
+           "nghia": "Mở từng JSON ra xem rồi bỏ."
+          },
+          {
+           "v": "ok",
+           "t": "100",
+           "nghia": "Chỉ 100 trong 200.000 dòng khớp. Đúng việc của index."
+          }
+         ]
+        },
+        {
+         "ten": "Khớp quá nhiều",
+         "mau": [
+          {
+           "v": "",
+           "t": "Execution Time: "
+          },
+          {
+           "v": "gv",
+           "t": "26.826 ms"
+          },
+          {
+           "v": "",
+           "t": "\nExecution Time: "
+          },
+          {
+           "v": "xa",
+           "t": "24.708 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "26.826 ms",
+           "nghia": "Không index, khi một phần tư bảng khớp."
+          },
+          {
+           "v": "xa",
+           "t": "24.708 ms",
+           "nghia": "Có index mà chẳng nhanh hơn bao nhiêu: đằng nào cũng phải mở quá nhiều dòng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Index cũng tốn chỗ",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB trên đĩa",
+       "moTa": "`jsonb_path_ops` nhỏ hơn nhưng chỉ phục vụ phép `@>`.",
+       "nhom": [
+        {
+         "ten": "ev_props_gin",
+         "ghiChu": "đầy đủ",
+         "so": 19
+        },
+        {
+         "ten": "ev_props_gin_path",
+         "ghiChu": "jsonb_path_ops",
+         "so": 14
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chỉ lọc theo một khoá trong jsonb. Index nào gọn nhất?",
+      "dapAn": [
+       "GIN trên cả cột",
+       "B-tree trên biểu thức lấy khoá đó ra",
+       "Không cần"
+      ],
+      "dung": 1,
+      "vi": "Nó còn sắp xếp và so lớn bé được."
+     },
+     {
+      "hoi": "Có GIN mà lọc bằng phép `->>` thì sao?",
+      "dapAn": [
+       "Dùng index",
+       "Không dùng, GIN phục vụ `@>` chứ không phục vụ `->>`",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Viết lại thành phép chứa."
+     },
+     {
+      "hoi": "Lọc và hiện một trường thường xuyên. Nên để đâu?",
+      "dapAn": [
+       "Trong jsonb",
+       "Thành cột riêng",
+       "Cả hai nơi"
+      ],
+      "dung": 1,
+      "vi": "jsonb dành cho phần thật sự thay đổi hình dạng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A GIN index on jsonb makes one query twenty times faster and leaves the next one no better at all. The difference is how many rows match.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "One index, two outcomes",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No index",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on ev  (cost=0.00..7522.00 rows=20 width=0) (actual time=0.156..18.785 rows="
+          },
+          {
+           "v": "ok",
+           "t": "100"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n      Filter: (props "
+          },
+          {
+           "v": "ca",
+           "t": "@>"
+          },
+          {
+           "v": "",
+           "t": " '{\"price\": 1234}'::jsonb)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "199900"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@>",
+           "nghia": "\"Does it contain this pair?\""
+          },
+          {
+           "v": "xa",
+           "t": "199900",
+           "nghia": "Every JSON opened and discarded."
+          },
+          {
+           "v": "ok",
+           "t": "100",
+           "nghia": "Only 100 of 200,000 rows match. Just what an index is for."
+          }
+         ]
+        },
+        {
+         "ten": "Too many matches",
+         "mau": [
+          {
+           "v": "",
+           "t": "Execution Time: "
+          },
+          {
+           "v": "gv",
+           "t": "26.826 ms"
+          },
+          {
+           "v": "",
+           "t": "\nExecution Time: "
+          },
+          {
+           "v": "xa",
+           "t": "24.708 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "26.826 ms",
+           "nghia": "No index, with a quarter of the table matching."
+          },
+          {
+           "v": "xa",
+           "t": "24.708 ms",
+           "nghia": "With the index, barely better: too many rows have to be opened anyway."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Indexes take space too",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB on disk",
+       "moTa": "`jsonb_path_ops` is smaller but only serves `@>`.",
+       "nhom": [
+        {
+         "ten": "ev_props_gin",
+         "ghiChu": "full",
+         "so": 19
+        },
+        {
+         "ten": "ev_props_gin_path",
+         "ghiChu": "jsonb_path_ops",
+         "so": 14
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You only filter on one jsonb key. Which index is smallest?",
+      "dapAn": [
+       "GIN on the whole column",
+       "A B-tree on the expression that extracts that key",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "It can also sort and compare ranges."
+     },
+     {
+      "hoi": "With a GIN index, what if you filter with `->>`?",
+      "dapAn": [
+       "It uses the index",
+       "It does not, GIN serves `@>` and not `->>`",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Rewrite it as a containment test."
+     },
+     {
+      "hoi": "You filter and show a field all the time. Where does it belong?",
+      "dapAn": [
+       "In the jsonb",
+       "In its own column",
+       "In both"
+      ],
+      "dung": 1,
+      "vi": "jsonb is for what truly varies."
+     }
+    ]
+   }
+  },
+  "postgresql-15-4-phan-manh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Xoá dữ liệu tháng cũ: `DELETE` để lại gần một trăm nghìn dòng chết. Nếu mỗi tháng là một mảnh riêng thì chỉ cần bỏ mảnh đó, 4 mili giây, không để lại gì.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mỗi tháng một ngăn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Các mảnh",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "event_p_2026_06"
+          },
+          {
+           "v": "",
+           "t": " |  99692 | 2026-06-01 | 2026-06-30\n "
+          },
+          {
+           "v": "tu",
+           "t": "event_p_2026_07"
+          },
+          {
+           "v": "",
+           "t": " | 103015 | 2026-07-01 | 2026-07-31"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "event_p_2026_06",
+           "nghia": "Bên ngoài vẫn là một bảng. Bên trong, dòng tự rơi vào đúng tháng."
+          }
+         ]
+        },
+        {
+         "ten": "Hỏi một tháng",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  Seq Scan on "
+          },
+          {
+           "v": "ok",
+           "t": "event_p_2026_08"
+          },
+          {
+           "v": "",
+           "t": " event_p (actual time=0.005..6.728 rows="
+          },
+          {
+           "v": "gv",
+           "t": "97293"
+          },
+          {
+           "v": "",
+           "t": " loops=1)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "event_p_2026_08",
+           "nghia": "Chỉ mở đúng một mảnh. Các tháng khác không bị đụng tới."
+          },
+          {
+           "v": "gv",
+           "t": "97293",
+           "nghia": "Số dòng của tháng đó."
+          }
+         ]
+        },
+        {
+         "ten": "Xoá xong",
+         "mau": [
+          {
+           "v": "",
+           "t": " event_flat      |      "
+          },
+          {
+           "v": "xa",
+           "t": "99692"
+          },
+          {
+           "v": "",
+           "t": " | 15 MB\n event_p_2026_07 |          "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " | 5288 kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99692",
+           "nghia": "Bảng thường: dòng chết còn nằm lại, chờ dọn."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Bảng chia mảnh: không có gì phải dọn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bỏ một tháng dữ liệu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây",
+       "moTa": "Bảng càng lớn thì khoảng cách càng xa.",
+       "nhom": [
+        {
+         "ten": "DELETE",
+         "ghiChu": "từng dòng",
+         "so": 34.865
+        },
+        {
+         "ten": "DROP TABLE",
+         "ghiChu": "bỏ cả mảnh",
+         "so": 4.48
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Truy vấn không lọc theo ngày thì sao?",
+      "dapAn": [
+       "Vẫn nhanh",
+       "Phải mở mọi mảnh",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Chọn cột chia theo cách bạn hay lọc."
+     },
+     {
+      "hoi": "Bảng nhỏ có nên chia mảnh không?",
+      "dapAn": [
+       "Nên",
+       "Không, index là đủ",
+       "Bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "Thêm việc quản lý mà không được gì."
+     },
+     {
+      "hoi": "Quên tạo mảnh cho tháng sau thì chuyện gì xảy ra?",
+      "dapAn": [
+       "Tự tạo",
+       "Ghi dữ liệu mới bị lỗi",
+       "Dồn vào tháng cũ"
+      ],
+      "dung": 1,
+      "vi": "Đặt lịch tạo trước vài tháng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Removing an old month: `DELETE` leaves almost a hundred thousand dead rows. If each month is its own partition you simply drop it, 4 milliseconds and nothing left behind.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One drawer per month",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Partitions",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "event_p_2026_06"
+          },
+          {
+           "v": "",
+           "t": " |  99692 | 2026-06-01 | 2026-06-30\n "
+          },
+          {
+           "v": "tu",
+           "t": "event_p_2026_07"
+          },
+          {
+           "v": "",
+           "t": " | 103015 | 2026-07-01 | 2026-07-31"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "event_p_2026_06",
+           "nghia": "From outside it is one table. Inside, rows fall into their month."
+          }
+         ]
+        },
+        {
+         "ten": "Ask for one month",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  Seq Scan on "
+          },
+          {
+           "v": "ok",
+           "t": "event_p_2026_08"
+          },
+          {
+           "v": "",
+           "t": " event_p (actual time=0.005..6.728 rows="
+          },
+          {
+           "v": "gv",
+           "t": "97293"
+          },
+          {
+           "v": "",
+           "t": " loops=1)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "event_p_2026_08",
+           "nghia": "Only one partition is opened. Other months are never touched."
+          },
+          {
+           "v": "gv",
+           "t": "97293",
+           "nghia": "The rows of that month."
+          }
+         ]
+        },
+        {
+         "ten": "Afterwards",
+         "mau": [
+          {
+           "v": "",
+           "t": " event_flat      |      "
+          },
+          {
+           "v": "xa",
+           "t": "99692"
+          },
+          {
+           "v": "",
+           "t": " | 15 MB\n event_p_2026_07 |          "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " | 5288 kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99692",
+           "nghia": "A plain table: dead rows stay, waiting to be cleaned."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "A partitioned one: nothing to clean."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Dropping a month",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds",
+       "moTa": "The bigger the table, the wider the gap.",
+       "nhom": [
+        {
+         "ten": "DELETE",
+         "ghiChu": "row by row",
+         "so": 34.865
+        },
+        {
+         "ten": "DROP TABLE",
+         "ghiChu": "the whole partition",
+         "so": 4.48
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What if a query does not filter by date?",
+      "dapAn": [
+       "Still fast",
+       "Every partition is opened",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Partition by the column you usually filter on."
+     },
+     {
+      "hoi": "Should you partition a small table?",
+      "dapAn": [
+       "Yes",
+       "No, an index is enough",
+       "You must"
+      ],
+      "dung": 1,
+      "vi": "More to manage and nothing gained."
+     },
+     {
+      "hoi": "You forget to create next month's partition. What happens?",
+      "dapAn": [
+       "It is created for you",
+       "New rows are refused",
+       "They go into the old month"
+      ],
+      "dung": 1,
+      "vi": "Schedule them a few months ahead."
+     }
+    ]
+   }
   }
  }
 }

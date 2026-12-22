@@ -10102,6 +10102,1564 @@
      "transaction closed  contains=false            ⇒ DETACHED": "giao dịch đã đóng   contains=false            ⇒ DETACHED"
     }
    }
+  },
+  "sb-4-5-thiet-ke-rest": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Khách bấm \"Đặt\" mười lần vì mạng chậm. Mười lượt đặt, hay một? Câu trả lời nằm ở một dòng header mà app gửi kèm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một API chịu được đời thật",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bấm mười lần",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "1 201"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "9 409"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "10 201"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1 201",
+           "nghia": "Có `Idempotency-Key`: chỉ một lượt đặt được tạo."
+          },
+          {
+           "v": "gv",
+           "t": "9 409",
+           "nghia": "Chín lần còn lại được báo là đang xử lý rồi."
+          },
+          {
+           "v": "xa",
+           "t": "10 201",
+           "nghia": "Không có khoá: mười lượt đặt thật."
+          }
+         ]
+        },
+        {
+         "ten": "Sắp xếp nguy hiểm",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "0.003095s"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "3.008681s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.003095s",
+           "nghia": "Sắp theo một cột bình thường."
+          },
+          {
+           "v": "xa",
+           "t": "3.008681s",
+           "nghia": "Người ta gửi cả một câu SQL vào tham số `sort`, và máy chủ chạy nó. Chỉ nhận những tên cột trong danh sách cho phép."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Trang thứ mười nghìn",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để lấy 100 dòng ở cuối",
+       "moTa": "Bỏ qua gần một triệu dòng, hay nhảy thẳng tới chỗ đã dừng.",
+       "nhom": [
+        {
+         "ten": "OFFSET",
+         "ghiChu": "đếm rồi bỏ",
+         "so": 132.124
+        },
+        {
+         "ten": "id > 999900",
+         "ghiChu": "nhảy tới",
+         "so": 0.024
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Địa chỉ nào đúng kiểu REST để huỷ một lượt đặt?",
+      "dapAn": [
+       "POST /cancelBooking",
+       "DELETE /bookings/5",
+       "GET /bookings/5/delete"
+      ],
+      "dung": 1,
+      "vi": "Danh từ trong địa chỉ, động từ là kiểu gọi."
+     },
+     {
+      "hoi": "Người gọi xin `size=1000000`. Nên làm gì?",
+      "dapAn": [
+       "Trả đủ",
+       "Tự hạ xuống mức tối đa, ví dụ 100",
+       "Tắt máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Trong bài, bản không giới hạn trả hơn 84 MB và mất gần 7 giây."
+     },
+     {
+      "hoi": "Vì sao GET không được sửa dữ liệu?",
+      "dapAn": [
+       "Vì chậm",
+       "Trình duyệt và bộ nhớ đệm có thể tự gọi lại",
+       "Vì không gửi được body"
+      ],
+      "dung": 1,
+      "vi": "Một đường link xoá bị công cụ tìm kiếm bấm vào là chuyện có thật."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A customer taps \"Book\" ten times on a slow network. Ten bookings or one? The answer is a single header the app sends along.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "An API that survives real life",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ten taps",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "1 201"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "9 409"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "10 201"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1 201",
+           "nghia": "With an `Idempotency-Key` one booking is created."
+          },
+          {
+           "v": "gv",
+           "t": "9 409",
+           "nghia": "The other nine hear that it is already in progress."
+          },
+          {
+           "v": "xa",
+           "t": "10 201",
+           "nghia": "Without the key: ten real bookings."
+          }
+         ]
+        },
+        {
+         "ten": "Dangerous sorting",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "0.003095s"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "3.008681s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.003095s",
+           "nghia": "Sorting by an ordinary column."
+          },
+          {
+           "v": "xa",
+           "t": "3.008681s",
+           "nghia": "Someone put SQL into the `sort` parameter and the server ran it. Accept only column names from a fixed list."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Page ten thousand",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to fetch 100 rows at the end",
+       "moTa": "Skip almost a million rows, or jump to where you left off.",
+       "nhom": [
+        {
+         "ten": "OFFSET",
+         "ghiChu": "count and discard",
+         "so": 132.124
+        },
+        {
+         "ten": "id > 999900",
+         "ghiChu": "jump there",
+         "so": 0.024
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which address suits REST for cancelling a booking?",
+      "dapAn": [
+       "POST /cancelBooking",
+       "DELETE /bookings/5",
+       "GET /bookings/5/delete"
+      ],
+      "dung": 1,
+      "vi": "Nouns in the address, the verb is the method."
+     },
+     {
+      "hoi": "A caller asks for `size=1000000`. What do you do?",
+      "dapAn": [
+       "Return it all",
+       "Cap it, for example at 100",
+       "Shut down"
+      ],
+      "dung": 1,
+      "vi": "In the lesson the uncapped version returns over 84 MB and takes almost 7 seconds."
+     },
+     {
+      "hoi": "Why must a GET never change data?",
+      "dapAn": [
+       "It is slow",
+       "Browsers and caches may repeat it on their own",
+       "It has no body"
+      ],
+      "dung": 1,
+      "vi": "Search engines have followed delete links before."
+     }
+    ]
+   }
+  },
+  "sb-5-3-custom-validator": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn viết một annotation kiểm email trùng, thử một mình thì chạy đúng. Mười người đăng ký cùng lúc, và có mười tài khoản trùng email. Kiểm rồi mới ghi luôn có khe hở ở giữa.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mười yêu cầu cùng lúc",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chỉ có validator",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "10 201"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "10 201",
+           "nghia": "Cả mười cùng kiểm lúc chưa ai ghi, nên ai cũng qua."
+          }
+         ]
+        },
+        {
+         "ten": "Thêm ràng buộc",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "1 201"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "9 500"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1 201",
+           "nghia": "`UNIQUE` trong cơ sở dữ liệu chỉ cho một người."
+          },
+          {
+           "v": "xa",
+           "t": "9 500",
+           "nghia": "Nhưng chín người còn lại tưởng máy chủ hỏng."
+          }
+         ]
+        },
+        {
+         "ten": "Trả lời đúng",
+         "mau": [
+          {
+           "v": "",
+           "t": "1 201\n"
+          },
+          {
+           "v": "ok",
+           "t": "9 409"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "9 409",
+           "nghia": "Bắt lỗi trùng rồi đổi thành \"email đã được dùng\"."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vậy annotation kiểm trùng có vô dụng không?",
+      "dapAn": [
+       "Vô dụng",
+       "Không, nó cho thông báo đẹp, còn ràng buộc mới bảo đảm",
+       "Nó thay được UNIQUE"
+      ],
+      "dung": 1,
+      "vi": "Hai lớp, mỗi lớp một việc."
+     },
+     {
+      "hoi": "Giờ kết thúc phải sau giờ bắt đầu. Đặt luật ở đâu?",
+      "dapAn": [
+       "Trên trường kết thúc",
+       "Trên cả lớp, vì nó cần hai trường",
+       "Trong giao diện"
+      ],
+      "dung": 1,
+      "vi": "Rồi chỉ lỗi vào đúng trường để người dùng thấy."
+     },
+     {
+      "hoi": "Ghép thẳng chữ người dùng gõ vào mẫu thông báo lỗi thì sao?",
+      "dapAn": [
+       "Không sao",
+       "Biểu thức trong đó có thể bị tính",
+       "Chỉ xấu"
+      ],
+      "dung": 1,
+      "vi": "Truyền như một tham số, đừng nối chuỗi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You write an annotation that checks for a duplicate e-mail, and it works when you try it alone. Ten people sign up at once and you have ten accounts with one e-mail. Checking first and writing later always leaves a gap.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Ten requests at once",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Validator only",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "10 201"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "10 201",
+           "nghia": "All ten checked before anyone wrote, so all passed."
+          }
+         ]
+        },
+        {
+         "ten": "With a constraint",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "1 201"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "9 500"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1 201",
+           "nghia": "`UNIQUE` in the database lets one through."
+          },
+          {
+           "v": "xa",
+           "t": "9 500",
+           "nghia": "But the other nine think the server is broken."
+          }
+         ]
+        },
+        {
+         "ten": "The right answer",
+         "mau": [
+          {
+           "v": "",
+           "t": "1 201\n"
+          },
+          {
+           "v": "ok",
+           "t": "9 409"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "9 409",
+           "nghia": "Catch the duplicate and say \"this e-mail is taken\"."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "So is the duplicate check useless?",
+      "dapAn": [
+       "Yes",
+       "No, it gives a friendly message while the constraint gives the guarantee",
+       "It replaces UNIQUE"
+      ],
+      "dung": 1,
+      "vi": "Two layers, one job each."
+     },
+     {
+      "hoi": "The end must come after the start. Where does the rule go?",
+      "dapAn": [
+       "On the end field",
+       "On the class, since it needs both fields",
+       "In the form"
+      ],
+      "dung": 1,
+      "vi": "Then attach the error to the right field."
+     },
+     {
+      "hoi": "What if you paste user input into the message template?",
+      "dapAn": [
+       "It is fine",
+       "An expression inside it may be evaluated",
+       "It just looks bad"
+      ],
+      "dung": 1,
+      "vi": "Pass it as a parameter, never by joining strings."
+     }
+    ]
+   }
+  },
+  "sb-6-5-transaction": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ba mươi người cùng thanh toán, mười người nhận lỗi 500. Cơ sở dữ liệu rảnh rang. Kết nối thì đang bị giữ bởi những yêu cầu đứng chờ cổng thanh toán.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Giữ kết nối trong lúc chờ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chờ bên trong",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "20 200"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "10 500"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "HikariPool-1"
+          },
+          {
+           "v": "",
+           "t": " - Connection is not available, request timed out after "
+          },
+          {
+           "v": "gv",
+           "t": "3000ms"
+          },
+          {
+           "v": "",
+           "t": " (total=10, active="
+          },
+          {
+           "v": "xa",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": ", idle=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "10 500",
+           "nghia": "Mười người hết giờ chờ kết nối."
+          },
+          {
+           "v": "gv",
+           "t": "3000ms",
+           "nghia": "Hạn chờ mượn một kết nối."
+          },
+          {
+           "v": "ca",
+           "t": "HikariPool-1",
+           "nghia": "Kho kết nối: cả mười cái đang bận mà không làm gì."
+          }
+         ]
+        },
+        {
+         "ten": "Chờ bên ngoài",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "30 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "30 200",
+           "nghia": "Gọi cổng thanh toán xong rồi mới mở giao dịch. Ai cũng qua."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Phương thức ném một checked exception, giao dịch có quay lại không?",
+      "dapAn": [
+       "Có",
+       "Mặc định là không",
+       "Tuỳ cơ sở dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "Khai `rollbackFor`, hoặc ném lỗi unchecked."
+     },
+     {
+      "hoi": "Mười người cùng trừ điểm trong ví, `@Transactional` có đủ không?",
+      "dapAn": [
+       "Đủ",
+       "Không, ai cũng đọc cùng một số cũ",
+       "Đủ nếu ít người"
+      ],
+      "dung": 1,
+      "vi": "Phải thêm khoá, hoặc trừ ngay trong câu UPDATE."
+     },
+     {
+      "hoi": "`readOnly = true` để làm gì?",
+      "dapAn": [
+       "Chặn người khác ghi",
+       "Bớt việc theo dõi thay đổi, và nói rõ ý định",
+       "Tăng quyền"
+      ],
+      "dung": 1,
+      "vi": "Nên đặt cho các hàm chỉ đọc."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Thirty people pay at once and ten get a 500. The database is idle. The connections are being held by requests waiting for the payment gateway.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Holding a connection while waiting",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Waiting inside",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "20 200"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "10 500"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "HikariPool-1"
+          },
+          {
+           "v": "",
+           "t": " - Connection is not available, request timed out after "
+          },
+          {
+           "v": "gv",
+           "t": "3000ms"
+          },
+          {
+           "v": "",
+           "t": " (total=10, active="
+          },
+          {
+           "v": "xa",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": ", idle=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "10 500",
+           "nghia": "Ten ran out of time waiting for a connection."
+          },
+          {
+           "v": "gv",
+           "t": "3000ms",
+           "nghia": "How long a request waits to borrow one."
+          },
+          {
+           "v": "ca",
+           "t": "HikariPool-1",
+           "nghia": "The pool: all ten are taken and doing nothing."
+          }
+         ]
+        },
+        {
+         "ten": "Waiting outside",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "30 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "30 200",
+           "nghia": "Call the gateway first and open the transaction after. Everybody gets through."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The method throws a checked exception. Does the transaction roll back?",
+      "dapAn": [
+       "Yes",
+       "Not by default",
+       "It depends on the database"
+      ],
+      "dung": 1,
+      "vi": "Declare `rollbackFor`, or throw an unchecked exception."
+     },
+     {
+      "hoi": "Ten requests spend from one wallet. Is `@Transactional` enough?",
+      "dapAn": [
+       "Yes",
+       "No, they all read the same old balance",
+       "Yes with few people"
+      ],
+      "dung": 1,
+      "vi": "Add a lock, or subtract inside the UPDATE itself."
+     },
+     {
+      "hoi": "What is `readOnly = true` for?",
+      "dapAn": [
+       "Blocks other writers",
+       "Skips change tracking and states your intent",
+       "Gives more rights"
+      ],
+      "dung": 1,
+      "vi": "Put it on methods that only read."
+     }
+    ]
+   }
+  },
+  "sb-7-2-lazy-eager": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lấy 20 lượt đặt, không đụng tới phòng hay sinh viên, mà Hibernate gửi 36 câu SQL. Một chữ EAGER mặc định đã làm việc đó sau lưng bạn.",
+    "moXe": {
+     "nhan": "Đọc SQL",
+     "tieuDe": "36 câu cho 20 dòng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "EAGER",
+         "mau": [
+          {
+           "v": "",
+           "t": " 1× select be1_0.id,be1_0.lab_id,be1_0.status,be1_0.student_id from bookings\n"
+          },
+          {
+           "v": "gv",
+           "t": "15×"
+          },
+          {
+           "v": "",
+           "t": " select l1_0.id,l1_0.capacity,l1_0.code,l1_0.name from "
+          },
+          {
+           "v": "xa",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "20×"
+          },
+          {
+           "v": "",
+           "t": " select s1_0.id,s1_0.email,s1_0.student_code from "
+          },
+          {
+           "v": "xa",
+           "t": "students"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "15×",
+           "nghia": "Mỗi phòng khác nhau một câu."
+          },
+          {
+           "v": "gv",
+           "t": "20×",
+           "nghia": "Mỗi sinh viên một câu."
+          },
+          {
+           "v": "xa",
+           "t": "students",
+           "nghia": "Bạn không hề hỏi tới bảng này."
+          }
+         ]
+        },
+        {
+         "ten": "Cảnh báo",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "spring.jpa.open-in-view"
+          },
+          {
+           "v": "",
+           "t": " is enabled by default. Therefore, "
+          },
+          {
+           "v": "xa",
+           "t": "database queries may be performed during view rendering"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "spring.jpa.open-in-view",
+           "nghia": "Giữ kết nối tới tận lúc trả JSON xong."
+          },
+          {
+           "v": "xa",
+           "t": "database queries may be performed during view rendering",
+           "nghia": "Nó giấu lỗi lười tải trên máy bạn, rồi làm cạn kho kết nối trên máy thật."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`@ManyToOne` mặc định là gì?",
+      "dapAn": [
+       "LAZY",
+       "EAGER",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Luôn ghi rõ LAZY."
+     },
+     {
+      "hoi": "Tắt open-in-view xong gặp `LazyInitializationException`. Sửa ở đâu?",
+      "dapAn": [
+       "Bật lại",
+       "Lấy đủ dữ liệu trong service, trả về DTO",
+       "Đổi hết sang EAGER"
+      ],
+      "dung": 1,
+      "vi": "Lỗi đó chỉ đúng chỗ truy vấn còn thiếu."
+     },
+     {
+      "hoi": "Muốn lấy lượt đặt kèm phòng trong một câu?",
+      "dapAn": [
+       "`join fetch`",
+       "EAGER",
+       "Vòng lặp"
+      ],
+      "dung": 0,
+      "vi": "Quyết định ở từng truy vấn, không quyết định trên entity."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You load 20 bookings and never touch the lab or the student, yet Hibernate sends 36 SQL statements. A default EAGER did that behind your back.",
+    "moXe": {
+     "nhan": "Read the SQL",
+     "tieuDe": "36 statements for 20 rows",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "EAGER",
+         "mau": [
+          {
+           "v": "",
+           "t": " 1× select be1_0.id,be1_0.lab_id,be1_0.status,be1_0.student_id from bookings\n"
+          },
+          {
+           "v": "gv",
+           "t": "15×"
+          },
+          {
+           "v": "",
+           "t": " select l1_0.id,l1_0.capacity,l1_0.code,l1_0.name from "
+          },
+          {
+           "v": "xa",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "20×"
+          },
+          {
+           "v": "",
+           "t": " select s1_0.id,s1_0.email,s1_0.student_code from "
+          },
+          {
+           "v": "xa",
+           "t": "students"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "15×",
+           "nghia": "One per different lab."
+          },
+          {
+           "v": "gv",
+           "t": "20×",
+           "nghia": "One per student."
+          },
+          {
+           "v": "xa",
+           "t": "students",
+           "nghia": "You never asked for this table."
+          }
+         ]
+        },
+        {
+         "ten": "The warning",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "spring.jpa.open-in-view"
+          },
+          {
+           "v": "",
+           "t": " is enabled by default. Therefore, "
+          },
+          {
+           "v": "xa",
+           "t": "database queries may be performed during view rendering"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "spring.jpa.open-in-view",
+           "nghia": "Keeps the connection until the JSON is written."
+          },
+          {
+           "v": "xa",
+           "t": "database queries may be performed during view rendering",
+           "nghia": "It hides lazy-loading mistakes on your laptop and drains the pool in production."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is the default for `@ManyToOne`?",
+      "dapAn": [
+       "LAZY",
+       "EAGER",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Always write LAZY explicitly."
+     },
+     {
+      "hoi": "You turn off open-in-view and get `LazyInitializationException`. Where is the fix?",
+      "dapAn": [
+       "Turn it back on",
+       "Load what you need in the service and return a DTO",
+       "Make everything EAGER"
+      ],
+      "dung": 1,
+      "vi": "That error points at the query you forgot."
+     },
+     {
+      "hoi": "You want bookings with their labs in one query?",
+      "dapAn": [
+       "`join fetch`",
+       "EAGER",
+       "A loop"
+      ],
+      "dung": 0,
+      "vi": "Decide per query, not on the entity."
+     }
+    ]
+   }
+  },
+  "sb-7-3-propagation": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn bắt lỗi rồi đi tiếp, tưởng đã ổn. Tới lúc commit thì `UnexpectedRollbackException`. Giao dịch đã bị đánh dấu hỏng từ trong, và không ai gỡ dấu đó được.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Chung hay riêng giao dịch",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "REQUIRED",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "UnexpectedRollbackException"
+          },
+          {
+           "v": "",
+           "t": ": Transaction silently rolled back because it has been marked as "
+          },
+          {
+           "v": "ca",
+           "t": "rollback-only"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "rollback-only",
+           "nghia": "Hàm bên trong ném lỗi, và cả giao dịch chung bị đóng dấu."
+          },
+          {
+           "v": "xa",
+           "t": "UnexpectedRollbackException",
+           "nghia": "Bắt lỗi ở ngoài không xoá được con dấu."
+          }
+         ]
+        },
+        {
+         "ten": "REQUIRES_NEW",
+         "mau": [
+          {
+           "v": "",
+           "t": "[126] LOG:  statement: BEGIN\n["
+          },
+          {
+           "v": "ok",
+           "t": "127"
+          },
+          {
+           "v": "",
+           "t": "] LOG:  statement: BEGIN\n[127] LOG:  execute S_1: "
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT"
+          },
+          {
+           "v": "",
+           "t": "\n[126] LOG:  execute S_1: "
+          },
+          {
+           "v": "xa",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "127",
+           "nghia": "Một kết nối thứ hai, giao dịch riêng."
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT",
+           "nghia": "Nhật ký được giữ lại..."
+          },
+          {
+           "v": "xa",
+           "t": "ROLLBACK",
+           "nghia": "...dù lượt đặt bị huỷ."
+          }
+         ]
+        },
+        {
+         "ten": "Cạn kết nối",
+         "mau": [
+          {
+           "v": "",
+           "t": "Connection is not available, request timed out after 2000ms (total="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", active="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", idle=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Hai luồng, mỗi luồng giữ một kết nối và xin thêm một. Không ai có."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Nhật ký phải còn dù việc chính thất bại. Chọn gì?",
+      "dapAn": [
+       "REQUIRED",
+       "REQUIRES_NEW",
+       "SUPPORTS"
+      ],
+      "dung": 1,
+      "vi": "Và phải gọi qua một bean khác."
+     },
+     {
+      "hoi": "Dùng `REQUIRES_NEW` cần để ý gì?",
+      "dapAn": [
+       "Tên hàm",
+       "Mỗi yêu cầu cần hai kết nối cùng lúc",
+       "Không gì cả"
+      ],
+      "dung": 1,
+      "vi": "Kho kết nối nhỏ có thể tự khoá."
+     },
+     {
+      "hoi": "Bỏ qua một món lỗi trong lô mà vẫn giữ các món khác?",
+      "dapAn": [
+       "Chỉ cần try/catch",
+       "Mỗi món một giao dịch riêng, hoặc savepoint",
+       "Không làm được"
+      ],
+      "dung": 1,
+      "vi": "Savepoint chạy được với JDBC, còn với JPA mặc định thì không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You catch the error and carry on, thinking all is well. At commit you get `UnexpectedRollbackException`. The transaction was marked as broken inside, and nothing can remove the mark.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Shared or separate",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "REQUIRED",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "UnexpectedRollbackException"
+          },
+          {
+           "v": "",
+           "t": ": Transaction silently rolled back because it has been marked as "
+          },
+          {
+           "v": "ca",
+           "t": "rollback-only"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "rollback-only",
+           "nghia": "The inner method threw and the shared transaction was stamped."
+          },
+          {
+           "v": "xa",
+           "t": "UnexpectedRollbackException",
+           "nghia": "Catching it outside does not remove the stamp."
+          }
+         ]
+        },
+        {
+         "ten": "REQUIRES_NEW",
+         "mau": [
+          {
+           "v": "",
+           "t": "[126] LOG:  statement: BEGIN\n["
+          },
+          {
+           "v": "ok",
+           "t": "127"
+          },
+          {
+           "v": "",
+           "t": "] LOG:  statement: BEGIN\n[127] LOG:  execute S_1: "
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT"
+          },
+          {
+           "v": "",
+           "t": "\n[126] LOG:  execute S_1: "
+          },
+          {
+           "v": "xa",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "127",
+           "nghia": "A second connection with its own transaction."
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT",
+           "nghia": "The log entry is kept..."
+          },
+          {
+           "v": "xa",
+           "t": "ROLLBACK",
+           "nghia": "...even though the booking is undone."
+          }
+         ]
+        },
+        {
+         "ten": "Out of connections",
+         "mau": [
+          {
+           "v": "",
+           "t": "Connection is not available, request timed out after 2000ms (total="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", active="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", idle=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Two threads each hold one connection and ask for another. Nobody gets it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The log entry must survive even if the main work fails. Which one?",
+      "dapAn": [
+       "REQUIRED",
+       "REQUIRES_NEW",
+       "SUPPORTS"
+      ],
+      "dung": 1,
+      "vi": "And call it on another bean."
+     },
+     {
+      "hoi": "What must you watch with `REQUIRES_NEW`?",
+      "dapAn": [
+       "The method name",
+       "Each request needs two connections at once",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "A small pool can lock itself up."
+     },
+     {
+      "hoi": "Skip one bad item in a batch and keep the rest?",
+      "dapAn": [
+       "Just try/catch",
+       "A separate transaction per item, or a savepoint",
+       "Impossible"
+      ],
+      "dung": 1,
+      "vi": "Savepoints work with JDBC, though not with JPA by default."
+     }
+    ]
+   }
+  },
+  "sb-7-5-khoa-lac-quan": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ví có 500 điểm, mỗi lượt đặt 100. Mười người cùng bấm, cả mười đều đặt được, và ví vẫn còn 400. Có ba cách chặn, và bạn nên biết khi nào dùng cách nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mười người, năm suất",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không khoá",
+         "mau": [
+          {
+           "v": "",
+           "t": "ví = "
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          },
+          {
+           "v": "",
+           "t": " · lượt đặt = "
+          },
+          {
+           "v": "xa",
+           "t": "10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "400",
+           "nghia": "Ai cũng đọc 500, ai cũng ghi 400."
+          },
+          {
+           "v": "xa",
+           "t": "10",
+           "nghia": "Năm người đi nhờ."
+          }
+         ]
+        },
+        {
+         "ten": "Trừ ngay trong UPDATE",
+         "mau": [
+          {
+           "v": "",
+           "t": "ví = "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " · lượt đặt = "
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "5",
+           "nghia": "Câu `UPDATE … where points >= 100` vừa kiểm vừa trừ, không ai chen vào được."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Tiêu đúng 500 điểm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`@Version` hoạt động thế nào?",
+      "dapAn": [
+       "Khoá dòng ngay khi đọc",
+       "Khi ghi thì kiểm số phiên bản, lệch là báo lỗi",
+       "Lưu mọi bản cũ"
+      ],
+      "dung": 1,
+      "vi": "Hợp khi hiếm người sửa cùng lúc."
+     },
+     {
+      "hoi": "Mọi người tranh đúng một dòng, liên tục. Cách nào hợp?",
+      "dapAn": [
+       "`@Version`",
+       "Trừ ngay trong UPDATE, hoặc khoá bi quan",
+       "Không cần gì"
+      ],
+      "dung": 1,
+      "vi": "Khoá lạc quan sẽ phải thử lại quá nhiều."
+     },
+     {
+      "hoi": "Gặp lỗi khoá lạc quan thì làm gì?",
+      "dapAn": [
+       "Bỏ qua",
+       "Thử lại vài lần, hoặc trả 409 cho người dùng",
+       "Tắt `@Version`"
+      ],
+      "dung": 1,
+      "vi": "Thử lại phải đọc dữ liệu mới, trong giao dịch mới."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A wallet with 500 points and bookings at 100 each. Ten requests at once, all ten succeed, and the wallet still holds 400. There are three ways to stop it, and it pays to know when to use which.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Ten people, five places",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No lock",
+         "mau": [
+          {
+           "v": "",
+           "t": "wallet = "
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          },
+          {
+           "v": "",
+           "t": " · bookings = "
+          },
+          {
+           "v": "xa",
+           "t": "10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "400",
+           "nghia": "Everybody reads 500 and writes 400."
+          },
+          {
+           "v": "xa",
+           "t": "10",
+           "nghia": "Five of them ride for free."
+          }
+         ]
+        },
+        {
+         "ten": "Subtract in the UPDATE",
+         "mau": [
+          {
+           "v": "",
+           "t": "wallet = "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " · bookings = "
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "5",
+           "nghia": "`UPDATE … where points >= 100` checks and subtracts in one step, with no gap."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Exactly 500 points spent."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How does `@Version` work?",
+      "dapAn": [
+       "Locks the row on read",
+       "Checks the version on write and fails if it moved",
+       "Keeps all old copies"
+      ],
+      "dung": 1,
+      "vi": "Good when clashes are rare."
+     },
+     {
+      "hoi": "Everybody fights over one row, all the time. Which fits?",
+      "dapAn": [
+       "`@Version`",
+       "Subtracting in the UPDATE, or a pessimistic lock",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "Optimistic locking would retry far too often."
+     },
+     {
+      "hoi": "What do you do on an optimistic lock failure?",
+      "dapAn": [
+       "Ignore it",
+       "Retry a few times, or return 409",
+       "Remove `@Version`"
+      ],
+      "dung": 1,
+      "vi": "A retry must read fresh data in a new transaction."
+     }
+    ],
+    "dichTu": {
+     "wallet = 400 · bookings = 10": "ví = 400 · lượt đặt = 10",
+     "wallet = 0 · bookings = 5": "ví = 0 · lượt đặt = 5"
+    }
+   }
   }
  }
 }

@@ -12321,6 +12321,1457 @@
      }
     ]
    }
+  },
+  "jvc-7-3-nang-cap-java": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Đổi Java 8 sang 21, ứng dụng chưa kịp chạy dòng nào đã tắt. Thủ phạm là một cờ JVM từ năm nào trong script khởi động. Sửa theo thứ tự thì việc này không đáng sợ.",
+    "moXe": {
+     "nhan": "Đọc thông báo",
+     "tieuDe": "Ba kiểu báo",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chết ngay",
+         "mau": [
+          {
+           "v": "",
+           "t": "Unrecognized VM option "
+          },
+          {
+           "v": "xa",
+           "t": "'UseConcMarkSweepGC'"
+          },
+          {
+           "v": "",
+           "t": "\nError: Could not create the Java Virtual Machine."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'UseConcMarkSweepGC'",
+           "nghia": "Bộ thu gom này đã bị gỡ. Xoá cờ khỏi script, G1 là mặc định."
+          }
+         ]
+        },
+        {
+         "ten": "Cảnh báo",
+         "mau": [
+          {
+           "v": "",
+           "t": "[0.001s]["
+          },
+          {
+           "v": "gv",
+           "t": "warning"
+          },
+          {
+           "v": "",
+           "t": "][gc] "
+          },
+          {
+           "v": "tu",
+           "t": "-XX:+PrintGCDetails"
+          },
+          {
+           "v": "",
+           "t": " is deprecated. Will use "
+          },
+          {
+           "v": "ok",
+           "t": "-Xlog:gc*"
+          },
+          {
+           "v": "",
+           "t": " instead."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "warning",
+           "nghia": "Còn chạy được, nhưng sẽ hỏng ở bản sau."
+          },
+          {
+           "v": "ok",
+           "t": "-Xlog:gc*",
+           "nghia": "Cờ mới thay thế, máy nói luôn."
+          }
+         ]
+        },
+        {
+         "ten": "Quét trước",
+         "mau": [
+          {
+           "v": "",
+           "t": "class LegacyCacheNode uses deprecated method java/lang/Thread::"
+          },
+          {
+           "v": "xa",
+           "t": "stop"
+          },
+          {
+           "v": "",
+           "t": "()V ("
+          },
+          {
+           "v": "ca",
+           "t": "forRemoval=true"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "stop",
+           "nghia": "Hàm bạn đang gọi."
+          },
+          {
+           "v": "ca",
+           "t": "forRemoval=true",
+           "nghia": "Đã có lịch gỡ. `jdeprscan` tìm hết giúp bạn trước khi nâng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Nâng từ 8 lên 21, làm gì trước?",
+      "dapAn": [
+       "Đổi cú pháp mới",
+       "Nâng thư viện và công cụ build, rồi cho code cũ chạy trên JDK mới",
+       "Đổi cả hai cùng lúc"
+      ],
+      "dung": 1,
+      "vi": "Mỗi lần đổi một thứ thì hỏng còn biết vì sao."
+     },
+     {
+      "hoi": "Gặp `InaccessibleObjectException` từ một thư viện cũ. Cách bền là gì?",
+      "dapAn": [
+       "`--add-opens`",
+       "Nâng thư viện đó",
+       "Quay về Java 8"
+      ],
+      "dung": 1,
+      "vi": "Cờ chỉ để qua tạm."
+     },
+     {
+      "hoi": "`finalize()` còn dùng để dọn tài nguyên được không?",
+      "dapAn": [
+       "Được",
+       "Không nên, dùng try-with-resources",
+       "Chỉ trên Linux"
+      ],
+      "dung": 1,
+      "vi": "Trong bài, tắt nó đi là chẳng có gì được dọn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Move from Java 8 to 21 and the app dies before running a line. The culprit is an old JVM flag in the start script. In the right order this is not scary.",
+    "moXe": {
+     "nhan": "Read the message",
+     "tieuDe": "Three kinds of message",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Fatal",
+         "mau": [
+          {
+           "v": "",
+           "t": "Unrecognized VM option "
+          },
+          {
+           "v": "xa",
+           "t": "'UseConcMarkSweepGC'"
+          },
+          {
+           "v": "",
+           "t": "\nError: Could not create the Java Virtual Machine."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'UseConcMarkSweepGC'",
+           "nghia": "This collector was removed. Delete the flag. G1 is the default."
+          }
+         ]
+        },
+        {
+         "ten": "Warning",
+         "mau": [
+          {
+           "v": "",
+           "t": "[0.001s]["
+          },
+          {
+           "v": "gv",
+           "t": "warning"
+          },
+          {
+           "v": "",
+           "t": "][gc] "
+          },
+          {
+           "v": "tu",
+           "t": "-XX:+PrintGCDetails"
+          },
+          {
+           "v": "",
+           "t": " is deprecated. Will use "
+          },
+          {
+           "v": "ok",
+           "t": "-Xlog:gc*"
+          },
+          {
+           "v": "",
+           "t": " instead."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "warning",
+           "nghia": "It still works and will break later."
+          },
+          {
+           "v": "ok",
+           "t": "-Xlog:gc*",
+           "nghia": "The replacement, named for you."
+          }
+         ]
+        },
+        {
+         "ten": "Scan first",
+         "mau": [
+          {
+           "v": "",
+           "t": "class LegacyCacheNode uses deprecated method java/lang/Thread::"
+          },
+          {
+           "v": "xa",
+           "t": "stop"
+          },
+          {
+           "v": "",
+           "t": "()V ("
+          },
+          {
+           "v": "ca",
+           "t": "forRemoval=true"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "stop",
+           "nghia": "The method you call."
+          },
+          {
+           "v": "ca",
+           "t": "forRemoval=true",
+           "nghia": "Scheduled for removal. `jdeprscan` finds them all before you upgrade."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Upgrading from 8 to 21, what comes first?",
+      "dapAn": [
+       "Rewrite with new syntax",
+       "Upgrade libraries and build tools, then run the old code on the new JDK",
+       "Both together"
+      ],
+      "dung": 1,
+      "vi": "Change one thing at a time and you know what broke."
+     },
+     {
+      "hoi": "An old library throws `InaccessibleObjectException`. What is the lasting fix?",
+      "dapAn": [
+       "`--add-opens`",
+       "Upgrade that library",
+       "Go back to Java 8"
+      ],
+      "dung": 1,
+      "vi": "The flag is only a bridge."
+     },
+     {
+      "hoi": "Can `finalize()` still clean up resources?",
+      "dapAn": [
+       "Yes",
+       "Better not, use try-with-resources",
+       "Only on Linux"
+      ],
+      "dung": 1,
+      "vi": "In the lesson, with it switched off nothing gets cleaned."
+     }
+    ]
+   }
+  },
+  "jvc-8-4-lock-aqs": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Khoá công bằng chia đều cho mọi luồng, và chậm hơn gần một trăm lần. Vì sao \"công bằng\" lại đắt đến thế, và khi nào `ReentrantLock` hơn `synchronized`?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Chia đều có giá",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "fair",
+         "mau": [
+          {
+           "v": "",
+           "t": "fair="
+          },
+          {
+           "v": "ok",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " total=120000 time="
+          },
+          {
+           "v": "ok",
+           "t": "6 ms"
+          },
+          {
+           "v": "",
+           "t": "  grants=[27008, 22256, 42651, 28085]  spread(max-min)="
+          },
+          {
+           "v": "gv",
+           "t": "20395"
+          },
+          {
+           "v": "",
+           "t": "\nfair="
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "  total=120000 time="
+          },
+          {
+           "v": "xa",
+           "t": "495 ms"
+          },
+          {
+           "v": "",
+           "t": "  grants=[29977, 29977, 29967, 30079]  spread(max-min)="
+          },
+          {
+           "v": "ok",
+           "t": "112"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "6 ms",
+           "nghia": "Ai đang chạy sẵn thì lấy khoá luôn, khỏi đánh thức ai."
+          },
+          {
+           "v": "gv",
+           "t": "20395",
+           "nghia": "Người nhiều người ít, lệch hơn hai vạn lượt."
+          },
+          {
+           "v": "xa",
+           "t": "495 ms",
+           "nghia": "Phải đánh thức đúng người đứng đầu hàng ở mỗi lượt."
+          },
+          {
+           "v": "ok",
+           "t": "112",
+           "nghia": "Gần như đều tăm tắp."
+          }
+         ]
+        },
+        {
+         "ten": "Đặt sai chỗ",
+         "mau": [
+          {
+           "v": "",
+           "t": "buggy caught InterruptedException\nbuggy finally threw: "
+          },
+          {
+           "v": "xa",
+           "t": "IllegalMonitorStateException"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "IllegalMonitorStateException",
+           "nghia": "Chưa lấy được khoá mà `finally` đã `unlock`. Hãy đặt `lock()` trước `try`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn chờ khoá tối đa một giây rồi bỏ. Dùng gì?",
+      "dapAn": [
+       "`synchronized`",
+       "`tryLock`",
+       "`volatile`"
+      ],
+      "dung": 1,
+      "vi": "Nó cũng là cách phá deadlock: không lấy được thì nhả cái đang giữ."
+     },
+     {
+      "hoi": "Khi nào cứ dùng `synchronized`?",
+      "dapAn": [
+       "Không bao giờ",
+       "Khối ngắn, không cần hạn giờ hay huỷ chờ",
+       "Khi có nhiều luồng"
+      ],
+      "dung": 1,
+      "vi": "Nó tự nhả khoá, không quên được."
+     },
+     {
+      "hoi": "Một `ReentrantLock` có thể có nhiều `Condition` để làm gì?",
+      "dapAn": [
+       "Cho đẹp",
+       "Để gọi đúng nhóm người cần dậy",
+       "Để khoá nhiều lần"
+      ],
+      "dung": 1,
+      "vi": "Người giao và người nhận chờ ở hai hàng riêng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A fair lock shares evenly between threads and is almost a hundred times slower. Why does fairness cost so much, and when does `ReentrantLock` beat `synchronized`?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "An even split costs",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "fair",
+         "mau": [
+          {
+           "v": "",
+           "t": "fair="
+          },
+          {
+           "v": "ok",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " total=120000 time="
+          },
+          {
+           "v": "ok",
+           "t": "6 ms"
+          },
+          {
+           "v": "",
+           "t": "  grants=[27008, 22256, 42651, 28085]  spread(max-min)="
+          },
+          {
+           "v": "gv",
+           "t": "20395"
+          },
+          {
+           "v": "",
+           "t": "\nfair="
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "  total=120000 time="
+          },
+          {
+           "v": "xa",
+           "t": "495 ms"
+          },
+          {
+           "v": "",
+           "t": "  grants=[29977, 29977, 29967, 30079]  spread(max-min)="
+          },
+          {
+           "v": "ok",
+           "t": "112"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "6 ms",
+           "nghia": "Whoever is already running grabs it, with nobody to wake."
+          },
+          {
+           "v": "gv",
+           "t": "20395",
+           "nghia": "Some got far more, by over twenty thousand."
+          },
+          {
+           "v": "xa",
+           "t": "495 ms",
+           "nghia": "Each turn must wake the thread at the head of the queue."
+          },
+          {
+           "v": "ok",
+           "t": "112",
+           "nghia": "Almost perfectly even."
+          }
+         ]
+        },
+        {
+         "ten": "In the wrong place",
+         "mau": [
+          {
+           "v": "",
+           "t": "buggy caught InterruptedException\nbuggy finally threw: "
+          },
+          {
+           "v": "xa",
+           "t": "IllegalMonitorStateException"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "IllegalMonitorStateException",
+           "nghia": "`finally` unlocks a lock you never got. Put `lock()` before the `try`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You want to wait at most a second for a lock. What do you use?",
+      "dapAn": [
+       "`synchronized`",
+       "`tryLock`",
+       "`volatile`"
+      ],
+      "dung": 1,
+      "vi": "It also breaks deadlocks: if you cannot get one, let go of the other."
+     },
+     {
+      "hoi": "When is plain `synchronized` enough?",
+      "dapAn": [
+       "Never",
+       "A short block with no timeout or cancelling",
+       "With many threads"
+      ],
+      "dung": 1,
+      "vi": "It always releases by itself."
+     },
+     {
+      "hoi": "Why can one `ReentrantLock` have several `Condition` objects?",
+      "dapAn": [
+       "For looks",
+       "To wake exactly the right group",
+       "To lock more times"
+      ],
+      "dung": 1,
+      "vi": "Producers and consumers wait in separate queues."
+     }
+    ]
+   }
+  },
+  "jvc-9-2-forkjoin-scheduled": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Chia nhỏ việc để chạy song song: ngưỡng hợp lý thì nhanh gấp bốn, chia vụn quá thì chậm gấp đôi so với không chia. Còn lịch chạy mỗi phút thì có thể tự chết mà không báo.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Lịch chạy chết trong im lặng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không bắt lỗi",
+         "mau": [
+          {
+           "v": "",
+           "t": "[A] After 360 ms: total ticks="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " | future.isDone()="
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": " (notice: NO stack trace & NO UEH!)\n[A] Hidden inside future.get(): "
+          },
+          {
+           "v": "ca",
+           "t": "java.lang.IllegalStateException"
+          },
+          {
+           "v": "",
+           "t": ": Corrupt TTL entry at tick #2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Chạy hai lần rồi thôi hẳn."
+          },
+          {
+           "v": "ca",
+           "t": "java.lang.IllegalStateException",
+           "nghia": "Lỗi nằm trong Future, chỗ không ai nhìn."
+          }
+         ]
+        },
+        {
+         "ten": "Có bắt lỗi",
+         "mau": [
+          {
+           "v": "",
+           "t": "[B] caught & logged: Corrupt TTL entry at tick #2 -> "
+          },
+          {
+           "v": "ok",
+           "t": "schedule stays alive!"
+          },
+          {
+           "v": "",
+           "t": "\n[B] After 280 ms: total ticks="
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "5",
+           "nghia": "Bọc cả thân việc trong try/catch thì các lần sau vẫn chạy."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cắt việc to hay nhỏ",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho cùng một phép tổng",
+       "moTa": "Mỗi mẩu việc cũng tốn công tạo và giao.",
+       "nhom": [
+        {
+         "ten": "Sequential loop",
+         "ghiChu": "không chia",
+         "so": 26
+        },
+        {
+         "ten": "Good RecursiveTask",
+         "ghiChu": "ngưỡng 200k",
+         "so": 6
+        },
+        {
+         "ten": "Tiny threshold",
+         "ghiChu": "ngưỡng 200",
+         "so": 52
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`scheduleAtFixedRate` mỗi 100 ms, một lần chạy mất 260 ms. Sau đó?",
+      "dapAn": [
+       "Bỏ các lần lỡ",
+       "Chạy bù liên tiếp cho kịp",
+       "Dừng hẳn"
+      ],
+      "dung": 1,
+      "vi": "Muốn luôn nghỉ giữa hai lần thì dùng `scheduleWithFixedDelay`."
+     },
+     {
+      "hoi": "`fork()` rồi `join()` ngay thì sao?",
+      "dapAn": [
+       "Nhanh nhất",
+       "Chẳng khác chạy tuần tự",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Hãy `fork` một nửa, tự tính nửa kia, rồi mới `join`."
+     },
+     {
+      "hoi": "Việc ngồi chờ mạng có hợp với ForkJoinPool không?",
+      "dapAn": [
+       "Hợp",
+       "Không, nó dành cho tính toán",
+       "Tuỳ máy"
+      ],
+      "dung": 1,
+      "vi": "Người ngồi chờ chiếm chỗ của người làm việc."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Split the work to run in parallel. With a sensible cut it is four times faster. Cut it too fine and it is twice as slow as not splitting. And a job scheduled every minute can die without a word.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A schedule that dies quietly",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Uncaught",
+         "mau": [
+          {
+           "v": "",
+           "t": "[A] After 360 ms: total ticks="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " | future.isDone()="
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": " (notice: NO stack trace & NO UEH!)\n[A] Hidden inside future.get(): "
+          },
+          {
+           "v": "ca",
+           "t": "java.lang.IllegalStateException"
+          },
+          {
+           "v": "",
+           "t": ": Corrupt TTL entry at tick #2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "It ran twice and stopped for good."
+          },
+          {
+           "v": "ca",
+           "t": "java.lang.IllegalStateException",
+           "nghia": "The error sits in the Future, where nobody looks."
+          }
+         ]
+        },
+        {
+         "ten": "Caught",
+         "mau": [
+          {
+           "v": "",
+           "t": "[B] caught & logged: Corrupt TTL entry at tick #2 -> "
+          },
+          {
+           "v": "ok",
+           "t": "schedule stays alive!"
+          },
+          {
+           "v": "",
+           "t": "\n[B] After 280 ms: total ticks="
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "5",
+           "nghia": "Wrap the whole body in try/catch and later runs still happen."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "How big a slice",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for the same sum",
+       "moTa": "Every slice costs something to create and hand over.",
+       "nhom": [
+        {
+         "ten": "Sequential loop",
+         "ghiChu": "not split",
+         "so": 26
+        },
+        {
+         "ten": "Good RecursiveTask",
+         "ghiChu": "threshold 200k",
+         "so": 6
+        },
+        {
+         "ten": "Tiny threshold",
+         "ghiChu": "threshold 200",
+         "so": 52
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`scheduleAtFixedRate` every 100 ms, and one run takes 260 ms. Then what?",
+      "dapAn": [
+       "Missed runs are skipped",
+       "It runs back to back to catch up",
+       "It stops"
+      ],
+      "dung": 1,
+      "vi": "To always rest in between, use `scheduleWithFixedDelay`."
+     },
+     {
+      "hoi": "What if you `fork()` and `join()` straight away?",
+      "dapAn": [
+       "The fastest",
+       "No better than running in sequence",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Fork one half, compute the other yourself, then join."
+     },
+     {
+      "hoi": "Does waiting on the network suit a ForkJoinPool?",
+      "dapAn": [
+       "Yes",
+       "No, it is made for calculation",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Those who wait take the place of those who work."
+     }
+    ]
+   }
+  },
+  "jvc-11-1-pattern-khoi-tao": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Singleton kiểm null một lần: tám luồng cùng gọi, và 181 trong 200 lần thử có nhiều hơn một đối tượng. Bài này tìm từng mẫu thiết kế ngay trong mã của JDK.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mẫu thiết kế trong JDK",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Singleton hỏng",
+         "mau": [
+          {
+           "v": "",
+           "t": "NaiveLazy: failed in "
+          },
+          {
+           "v": "xa",
+           "t": "181/200"
+          },
+          {
+           "v": "",
+           "t": " rounds"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "181/200",
+           "nghia": "Hai luồng cùng thấy null, cùng tạo."
+          }
+         ]
+        },
+        {
+         "ten": "Nhà máy",
+         "mau": [
+          {
+           "v": "",
+           "t": "List.of()         -> java.util."
+          },
+          {
+           "v": "tu",
+           "t": "ImmutableCollections$ListN"
+          },
+          {
+           "v": "",
+           "t": " | same instance? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nList.of(1 elem)   -> java.util."
+          },
+          {
+           "v": "ca",
+           "t": "ImmutableCollections$List12"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "ImmutableCollections$ListN",
+           "nghia": "Bạn gọi một tên, JDK chọn lớp hợp nhất."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Danh sách rỗng thì dùng chung một cái, khỏi tạo."
+          }
+         ]
+        },
+        {
+         "ten": "Bị phá",
+         "mau": [
+          {
+           "v": "",
+           "t": "NaiveHolder reflected -> same instance? "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " (BROKEN: 2 instances exist!)\nEnumRegistry reflect  -> "
+          },
+          {
+           "v": "ok",
+           "t": "blocked"
+          },
+          {
+           "v": "",
+           "t": " by Constructor.newInstance"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Reflection gọi được cả constructor private."
+          },
+          {
+           "v": "ok",
+           "t": "blocked",
+           "nghia": "Enum thì JDK chặn luôn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Constructor có bảy tham số, bốn cái cùng kiểu String. Nên dùng gì?",
+      "dapAn": [
+       "Singleton",
+       "Builder",
+       "Prototype"
+      ],
+      "dung": 1,
+      "vi": "Mỗi giá trị có tên, và kiểm hết ở `build()`."
+     },
+     {
+      "hoi": "Trong Spring có cần tự viết singleton không?",
+      "dapAn": [
+       "Cần",
+       "Không, container lo, và test dễ thay hơn",
+       "Chỉ cho cơ sở dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "Bean mặc định đã là một đối tượng duy nhất."
+     },
+     {
+      "hoi": "Vì sao `Integer.valueOf` thay cho `new Integer`?",
+      "dapAn": [
+       "Ngắn hơn",
+       "Số nhỏ được dùng lại, không tạo mới",
+       "Chạy đa luồng"
+      ],
+      "dung": 1,
+      "vi": "Đó là mẫu Flyweight."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A singleton that checks for null once: eight threads call it and in 181 of 200 trials there is more than one object. This lesson finds each pattern in the JDK's own code.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Patterns inside the JDK",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Broken singleton",
+         "mau": [
+          {
+           "v": "",
+           "t": "NaiveLazy: failed in "
+          },
+          {
+           "v": "xa",
+           "t": "181/200"
+          },
+          {
+           "v": "",
+           "t": " rounds"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "181/200",
+           "nghia": "Two threads both see null and both create one."
+          }
+         ]
+        },
+        {
+         "ten": "Factory method",
+         "mau": [
+          {
+           "v": "",
+           "t": "List.of()         -> java.util."
+          },
+          {
+           "v": "tu",
+           "t": "ImmutableCollections$ListN"
+          },
+          {
+           "v": "",
+           "t": " | same instance? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nList.of(1 elem)   -> java.util."
+          },
+          {
+           "v": "ca",
+           "t": "ImmutableCollections$List12"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "ImmutableCollections$ListN",
+           "nghia": "You call one name and the JDK picks the best class."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Empty lists share one object."
+          }
+         ]
+        },
+        {
+         "ten": "Broken into",
+         "mau": [
+          {
+           "v": "",
+           "t": "NaiveHolder reflected -> same instance? "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " (BROKEN: 2 instances exist!)\nEnumRegistry reflect  -> "
+          },
+          {
+           "v": "ok",
+           "t": "blocked"
+          },
+          {
+           "v": "",
+           "t": " by Constructor.newInstance"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Reflection can call even a private constructor."
+          },
+          {
+           "v": "ok",
+           "t": "blocked",
+           "nghia": "With an enum the JDK refuses."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A constructor with seven parameters, four of them Strings. What helps?",
+      "dapAn": [
+       "Singleton",
+       "Builder",
+       "Prototype"
+      ],
+      "dung": 1,
+      "vi": "Each value gets a name, and `build()` checks them all."
+     },
+     {
+      "hoi": "Do you write singletons yourself in Spring?",
+      "dapAn": [
+       "Yes",
+       "No, the container does it and tests can swap it",
+       "Only for the database"
+      ],
+      "dung": 1,
+      "vi": "A bean is a single object by default."
+     },
+     {
+      "hoi": "Why `Integer.valueOf` and not `new Integer`?",
+      "dapAn": [
+       "It is shorter",
+       "Small numbers are reused, not created",
+       "For threading"
+      ],
+      "dung": 1,
+      "vi": "That is the Flyweight pattern."
+     }
+    ]
+   }
+  },
+  "jvc-11-2-pattern-cau-truc-hanh-vi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bọc luồng đọc nhiều lớp là một mẫu thiết kế, `Comparator` cũng vậy. Bạn đã dùng chúng từ lâu. Bài này gọi đúng tên, và chỉ ra cái bẫy của từng cái.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mỗi mẫu một cái bẫy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Decorator",
+         "mau": [
+          {
+           "v": "",
+           "t": "unmodifiableList view = [GET, SET, "
+          },
+          {
+           "v": "xa",
+           "t": "DEL"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "DEL",
+           "nghia": "Chỉ là lớp bọc: sửa danh sách gốc thì bản \"không sửa được\" cũng đổi. Muốn chắc thì `List.copyOf`."
+          }
+         ]
+        },
+        {
+         "ten": "Proxy",
+         "mau": [
+          {
+           "v": "",
+           "t": "[proxy] role=VIEWER -> "
+          },
+          {
+           "v": "tu",
+           "t": "get[k1]"
+          },
+          {
+           "v": "",
+           "t": "\n[proxy] role=VIEWER -> delete[k1]\n"
+          },
+          {
+           "v": "xa",
+           "t": "blocked"
+          },
+          {
+           "v": "",
+           "t": ": Role VIEWER is not allowed to call delete()"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "get[k1]",
+           "nghia": "Người gác ghi lại mọi lời gọi."
+          },
+          {
+           "v": "xa",
+           "t": "blocked",
+           "nghia": "Và chặn việc không được phép. Đối tượng thật không hề biết."
+          }
+         ]
+        },
+        {
+         "ten": "Command",
+         "mau": [
+          {
+           "v": "",
+           "t": "exec: DEL theme -> DELETED(1)\n"
+          },
+          {
+           "v": "ok",
+           "t": "undo"
+          },
+          {
+           "v": "",
+           "t": ": DEL theme | store={theme=dark}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "undo",
+           "nghia": "Mỗi việc là một đối tượng biết cách tự hoàn tác. Nút \"Quay lại\" làm như thế."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Decorator và Proxy khác nhau ở đâu?",
+      "dapAn": [
+       "Không khác",
+       "Decorator thêm việc, Proxy kiểm soát ai được gọi",
+       "Proxy chạy nhanh hơn"
+      ],
+      "dung": 1,
+      "vi": "Hình dạng giống nhau, mục đích khác nhau."
+     },
+     {
+      "hoi": "Năm nhánh `if` chọn cách tính phí ship. Mẫu nào gọn hơn?",
+      "dapAn": [
+       "Strategy",
+       "Singleton",
+       "Iterator"
+      ],
+      "dung": 0,
+      "vi": "Trong Java, mỗi cách chỉ là một lambda."
+     },
+     {
+      "hoi": "Người nhận xử lý chậm hơn người gửi. Observer cần thêm gì?",
+      "dapAn": [
+       "Nhiều luồng",
+       "Cách để người nhận nói \"chậm lại\"",
+       "Bộ nhớ lớn hơn"
+      ],
+      "dung": 1,
+      "vi": "`Flow` của JDK có sẵn việc đó, gọi là backpressure."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Wrapping one stream in another is a design pattern, and so is a `Comparator`. You have used them for years. This lesson names them and shows the trap in each.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A trap in each pattern",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Decorator",
+         "mau": [
+          {
+           "v": "",
+           "t": "unmodifiableList view = [GET, SET, "
+          },
+          {
+           "v": "xa",
+           "t": "DEL"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "DEL",
+           "nghia": "Only a wrapper: change the original and the \"unmodifiable\" one changes too. For a real copy use `List.copyOf`."
+          }
+         ]
+        },
+        {
+         "ten": "Proxy",
+         "mau": [
+          {
+           "v": "",
+           "t": "[proxy] role=VIEWER -> "
+          },
+          {
+           "v": "tu",
+           "t": "get[k1]"
+          },
+          {
+           "v": "",
+           "t": "\n[proxy] role=VIEWER -> delete[k1]\n"
+          },
+          {
+           "v": "xa",
+           "t": "blocked"
+          },
+          {
+           "v": "",
+           "t": ": Role VIEWER is not allowed to call delete()"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "get[k1]",
+           "nghia": "The guard notes every call."
+          },
+          {
+           "v": "xa",
+           "t": "blocked",
+           "nghia": "And stops what is not allowed. The real object never knows."
+          }
+         ]
+        },
+        {
+         "ten": "Command",
+         "mau": [
+          {
+           "v": "",
+           "t": "exec: DEL theme -> DELETED(1)\n"
+          },
+          {
+           "v": "ok",
+           "t": "undo"
+          },
+          {
+           "v": "",
+           "t": ": DEL theme | store={theme=dark}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "undo",
+           "nghia": "Each action is an object that knows how to undo itself. That is how an Undo button works."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How do Decorator and Proxy differ?",
+      "dapAn": [
+       "They do not",
+       "A decorator adds behaviour, a proxy controls access",
+       "A proxy is faster"
+      ],
+      "dung": 1,
+      "vi": "Same shape, different purpose."
+     },
+     {
+      "hoi": "Five `if` branches choose how to price shipping. Which pattern is cleaner?",
+      "dapAn": [
+       "Strategy",
+       "Singleton",
+       "Iterator"
+      ],
+      "dung": 0,
+      "vi": "In Java each one can be a lambda."
+     },
+     {
+      "hoi": "The receiver is slower than the sender. What does an observer need?",
+      "dapAn": [
+       "More threads",
+       "A way for the receiver to say \"slow down\"",
+       "More memory"
+      ],
+      "dung": 1,
+      "vi": "The JDK's `Flow` has it built in. It is called backpressure."
+     }
+    ]
+   }
   }
  }
 }

@@ -510,5 +510,133 @@
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bên trái là chiếc áo khoác phao phồng to, bên phải là chiếc áo giống hệt đã hút chân không phẳng lép trong túi trong.\nVật chính: chiếc áo phao trước và sau khi hút chân không. Chỉ một điểm nhấn màu đỏ ở van của túi hút chân không.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "60d8363515"
+ },
+ "git-12-1-hooks": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-12-1-hooks-7b4d0783e0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-12-1-hooks-7b4d0783e0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cổng soát vé ga tàu ban ngày với thanh quay kim loại, một chiếc túi du lịch đang đặt trên bàn cân cạnh cổng.",
+   "en": "A station ticket gate by day with a metal turnstile and a travel bag on a scale beside it."
+  },
+  "chuThich": {
+   "vi": "Cân hành lý trước cổng thì không phải quay lại từ trên tàu. pre-commit hook bắt lỗi trước khi commit ra đời.",
+   "en": "Weigh the bag before the gate, not on the train. A pre-commit hook catches mistakes before the commit exists."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng soát vé ga tàu ban ngày với thanh quay kim loại, một chiếc túi du lịch đang đặt trên bàn cân cạnh cổng.\nVật chính: chiếc túi trên bàn cân cạnh cổng soát. Chỉ một điểm nhấn màu đỏ ở quai chiếc túi du lịch.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4780c7f694"
+ },
+ "git-12-2-ky-commit": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-12-2-ky-commit-573a40d2a7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-12-2-ky-commit-573a40d2a7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phong thư trắng trên bàn sáng đóng dấu sáp, con triện kim loại trơn và thanh sáp đặt bên cạnh.",
+   "en": "A white letter on a bright table closed with a wax seal, a plain metal stamp and a stick of wax beside it."
+  },
+  "chuThich": {
+   "vi": "Tên ghi ngoài phong bì ai viết cũng được, con dấu thì không. Ký commit chứng minh chính bạn đã viết.",
+   "en": "Anyone can write a name on the envelope, not everyone has the seal. Signing a commit proves you wrote it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phong thư trắng trên bàn sáng đóng dấu sáp, con triện kim loại trơn và thanh sáp đặt bên cạnh.\nVật chính: con dấu sáp trên phong thư. Chỉ một điểm nhấn màu đỏ ở con dấu sáp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e941d6e749"
+ },
+ "git-13-1-cuu-ho": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-13-1-cuu-ho-7b2090b864.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-13-1-cuu-ho-7b2090b864-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phao cứu sinh treo trên cọc gỗ ở bến thuyền ban ngày, dây cứu sinh cuộn gọn, mặt nước yên.",
+   "en": "A life ring on a wooden post at a jetty by day with its rope neatly coiled, calm water behind."
+  },
+  "chuThich": {
+   "vi": "Phao treo sẵn thì lúc cần không phải đi tìm. Biết trước vài lệnh cứu hộ thì gặp sự cố sẽ bình tĩnh hơn.",
+   "en": "Hang the ring before anyone falls in. Knowing a few rescue commands beforehand keeps you calm when things go wrong."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phao cứu sinh treo trên cọc gỗ ở bến thuyền ban ngày, dây cứu sinh cuộn gọn, mặt nước yên.\nVật chính: phao cứu sinh trên cọc bến thuyền. Chỉ một điểm nhấn màu đỏ ở phao cứu sinh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5d9b6786b9"
+ },
+ "git-14-4-windows-crlf": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-14-4-windows-crlf-4c15345c25.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-14-4-windows-crlf-4c15345c25-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai loại phích cắm khác chân đặt cạnh một ổ cắm trên bàn trắng, ở giữa là cục chuyển đổi trơn.",
+   "en": "Two plugs with different pins beside a socket on a white table, a plain adapter between them."
+  },
+  "chuThich": {
+   "vi": "Hai nước hai kiểu chân cắm, một cục chuyển là xong. .gitattributes thống nhất cách xuống dòng giữa Windows và Mac.",
+   "en": "Two countries, two plugs, one adapter. .gitattributes settles line endings between Windows and Mac."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai loại phích cắm khác chân đặt cạnh một ổ cắm trên bàn trắng, ở giữa là cục chuyển đổi trơn.\nVật chính: hai phích cắm khác chân và cục chuyển đổi. Chỉ một điểm nhấn màu đỏ ở cục chuyển đổi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c9da5ced1e"
+ },
+ "git-15-4-dong-gop-ma-nguon-mo": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-15-4-dong-gop-ma-nguon-mo-9ca07c55d5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-15-4-dong-gop-ma-nguon-mo-9ca07c55d5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vườn rau cộng đồng ban ngày với nhiều luống nhỏ, một chiếc xẻng và khay cây giống mới đặt cạnh luống còn trống.",
+   "en": "A community vegetable garden by day with many small beds, a spade and a tray of seedlings beside an empty one."
+  },
+  "chuThich": {
+   "vi": "Không cần trồng cả vườn, thêm một luống nhỏ là đã góp phần. Lần đầu đóng góp mã nguồn mở nên bé như vậy.",
+   "en": "You need not plant the whole garden, one small bed counts. A first open-source contribution should be that small."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vườn rau cộng đồng ban ngày với nhiều luống nhỏ, một chiếc xẻng và khay cây giống mới đặt cạnh luống còn trống.\nVật chính: khay cây giống cạnh luống trống. Chỉ một điểm nhấn màu đỏ ở cán chiếc xẻng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "dd6f1e56ac"
+ },
+ "git-2-4-bisect": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-2-4-bisect-b35a403843.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-2-4-bisect-b35a403843-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một cuốn sách dày mở ra đúng chính giữa trên bàn sáng, hai nửa trang trái phải dày bằng nhau, nửa bên phải có nhiều trang bị ố nâu, nửa bên trái còn trắng.",
+   "en": "A thick book open exactly at its middle, both halves equally thick, the left pages clean and the right ones stained brown."
+  },
+  "chuThich": {
+   "vi": "Mở đúng giữa, biết lỗi nằm nửa nào, rồi lại mở giữa. Một nghìn commit chỉ cần khoảng mười lần thử.",
+   "en": "Open at the middle, decide which half, repeat. A thousand commits take about ten tries."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một cuốn sách dày mở ra đúng chính giữa trên bàn sáng, hai nửa trang trái phải dày bằng nhau, nửa bên phải có nhiều trang bị ố nâu, nửa bên trái còn trắng.\nVật chính: cuốn sách mở đúng giữa, một nửa trắng một nửa ố. Chỉ một điểm nhấn màu đỏ ở dải ruy băng nằm giữa hai trang.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ae1e61522e"
+ },
+ "git-4-2-reset": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-4-2-reset-801f610395.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-4-2-reset-801f610395-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bãi cát biển buổi sáng: một hàng dấu chân đi từ phía gần rồi dừng hẳn giữa bãi, từ đó trở đi cát phẳng lì vừa được sóng xoá sạch, bọt nước rút dần.",
+   "en": "A morning beach where a line of footprints stops halfway, the sand beyond freshly smoothed by a wave."
+  },
+  "chuThich": {
+   "vi": "Lùi về dấu chân cũ thì đoạn sau biến mất khỏi bãi cát. reset dời nhánh về commit trước, nên chỉ dùng khi chưa ai đi theo.",
+   "en": "Step back and the later prints are gone. reset moves the branch to an earlier commit, so use it only before others follow."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bãi cát biển buổi sáng: một hàng dấu chân đi từ phía gần rồi dừng hẳn giữa bãi, từ đó trở đi cát phẳng lì vừa được sóng xoá sạch, bọt nước rút dần.\nVật chính: hàng dấu chân dừng lại trước vùng cát phẳng. Chỉ một điểm nhấn màu đỏ ở vỏ sò cạnh dấu chân cuối cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0a0743f154"
+ },
+ "git-8-3-go-bi-mat": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-8-3-go-bi-mat-08e0532f76.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-8-3-go-bi-mat-08e0532f76-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tấm khăn trải bàn trắng có vết mực xanh đen loang, bên cạnh là chai thuốc tẩy không nhãn, miếng bọt biển và một chiếc chìa khoá mới có đầu bọc nhựa.",
+   "en": "A white tablecloth with a blue-black ink stain, an unlabelled bleach bottle, a sponge and a brand-new key beside it."
+  },
+  "chuThich": {
+   "vi": "Tẩy vết mực là chưa đủ, ai đó đã nhìn thấy rồi. Lộ khoá thì đổi khoá trước, sau đó mới gỡ khỏi lịch sử.",
+   "en": "Cleaning the stain is not enough, someone has seen it. Rotate the leaked key first, then remove it from history."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tấm khăn trải bàn trắng có vết mực xanh đen loang, bên cạnh là chai thuốc tẩy không nhãn, miếng bọt biển và một chiếc chìa khoá mới có đầu bọc nhựa.\nVật chính: vết mực xanh đen trên khăn và chiếc chìa khoá mới. Chỉ một điểm nhấn màu đỏ ở đầu bọc nhựa của chiếc chìa khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "741354fb57"
  }
 }

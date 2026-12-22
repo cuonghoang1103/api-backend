@@ -14,5 +14,101 @@
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc tủ lạnh nhỏ mở cửa đặt ngay cạnh bếp, bên trong là các hộp đựng đồ ăn trong suốt xếp ngăn nắp theo từng ngăn, mỗi hộp dán một miếng nhãn màu trơn, phía xa mờ là kho lương thực lớn.\nVật chính: tủ lạnh nhỏ mở cửa với các hộp dán nhãn trơn. Chỉ một điểm nhấn màu đỏ ở nắp của một hộp đồ ăn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "13ee426fd8"
+ },
+ "rd-lab-1": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-1-e1275fd782.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-1-e1275fd782-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy thu ngân căng tin ban ngày chỉ có một chiếc máy quét, hàng khay thức ăn xếp nối đuôi nhau trên băng trượt.",
+   "en": "A canteen checkout by day with a single scanner and a line of food trays queued along the slide rail."
+  },
+  "chuThich": {
+   "vi": "Một người thu ngân mà mỗi món chỉ mất chớp mắt nên hàng vẫn trôi. Một lệnh O(N) nặng thì cả hàng phải đứng chờ.",
+   "en": "One cashier, but each item takes a blink, so the queue flows. One heavy O(N) command makes everyone wait."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy thu ngân căng tin ban ngày chỉ có một chiếc máy quét, hàng khay thức ăn xếp nối đuôi nhau trên băng trượt.\nVật chính: một máy quét và hàng khay nối đuôi. Chỉ một điểm nhấn màu đỏ ở chiếc khay ở đầu hàng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0496e7d960"
+ },
+ "rd-lab-10": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-10-173cfa3175.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-10-173cfa3175-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ngôi nhà mặt phố ban ngày có cửa chính khoá kỹ nhưng ô cửa sổ tầng trệt mở toang hướng ra vỉa hè.",
+   "en": "A street-side house by day with a firmly locked front door but a ground-floor window wide open to the pavement."
+  },
+  "chuThich": {
+   "vi": "Khoá cửa chính mà quên cửa sổ thì cũng như không. Mở cổng 6379 ra Internet là chiếc cửa sổ đó.",
+   "en": "A locked front door means little with the window open. Exposing port 6379 to the Internet is that window."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ngôi nhà mặt phố ban ngày có cửa chính khoá kỹ nhưng ô cửa sổ tầng trệt mở toang hướng ra vỉa hè.\nVật chính: cửa sổ tầng trệt mở toang. Chỉ một điểm nhấn màu đỏ ở rèm cửa sổ bay ra ngoài.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ee5af4de5e"
+ },
+ "rd-lab-3": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-3-713c1631b3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-3-713c1631b3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cổng vào sân vận động ban ngày với chiếc máy đếm cơ bấm tay đặt trên trụ cổng, các ô số bị che trơn.",
+   "en": "A stadium gate by day with a mechanical hand counter resting on the gatepost, its display windows blank."
+  },
+  "chuThich": {
+   "vi": "Mỗi lần bấm là cộng đúng một, hai người không thể bấm trùng. INCR của Redis cũng nguyên tử như thế.",
+   "en": "Each click adds exactly one and two people cannot clash. Redis INCR is atomic in the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng vào sân vận động ban ngày với chiếc máy đếm cơ bấm tay đặt trên trụ cổng, các ô số bị che trơn.\nVật chính: máy đếm bấm tay trên trụ cổng. Chỉ một điểm nhấn màu đỏ ở nút bấm của máy đếm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1532c3bfa7"
+ },
+ "rd-lab-5": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-5-0e020eb500.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-5-0e020eb500-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kẹp hồ sơ có tab phân ngăn mở trên bàn sáng, một tờ giấy duy nhất đang được rút ra khỏi ngăn giữa.",
+   "en": "A tabbed binder open on a bright desk with a single sheet being pulled from the middle section."
+  },
+  "chuThich": {
+   "vi": "Sửa một trang thì rút đúng trang đó, không phải chép lại cả cuốn. Hash cho sửa từng trường, chuỗi JSON thì phải ghi lại hết.",
+   "en": "To fix one page you pull that page, not recopy the book. A hash edits one field, a JSON string must be rewritten whole."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kẹp hồ sơ có tab phân ngăn mở trên bàn sáng, một tờ giấy duy nhất đang được rút ra khỏi ngăn giữa.\nVật chính: kẹp hồ sơ phân ngăn và một tờ rút ra. Chỉ một điểm nhấn màu đỏ ở tab của ngăn đang rút.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "fd9a41bc93"
+ },
+ "rd-lab-8": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-8-4b7c40259f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-8-4b7c40259f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang trường ban ngày có chiếc loa gắn trên tường, dưới loa là cuốn sổ giao ca mở trên bục gỗ.",
+   "en": "A school corridor by day with a loudspeaker on the wall and an open duty book on a wooden stand beneath it."
+  },
+  "chuThich": {
+   "vi": "Loa phát xong thì người tới trễ không nghe được, cuốn sổ thì vẫn còn. Pub/Sub là loa, Stream là cuốn sổ.",
+   "en": "Miss the announcement and it is gone, but the book remains. Pub/Sub is the loudspeaker, a Stream is the book."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang trường ban ngày có chiếc loa gắn trên tường, dưới loa là cuốn sổ giao ca mở trên bục gỗ.\nVật chính: chiếc loa và cuốn sổ giao ca. Chỉ một điểm nhấn màu đỏ ở dải đánh dấu trong cuốn sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e3ff3bfca7"
+ },
+ "rd-lab-9": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-9-ed91cfcbe5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-9-ed91cfcbe5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ lạnh mở cửa chật kín hộp, một chiếc hộp mới đặt trên sàn chưa có chỗ, vài hộp cũ đang nằm trong thùng rác nhỏ cạnh đó.",
+   "en": "An open fridge packed full, a new box waiting on the floor, a few old boxes in a small bin beside it."
+  },
+  "chuThich": {
+   "vi": "Tủ đầy thì phải chọn: không nhận thêm, hay bỏ bớt hộp nào. maxmemory-policy là luật chọn đó.",
+   "en": "When the fridge is full you must choose: refuse new boxes or throw some out. maxmemory-policy is that rule."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ lạnh mở cửa chật kín hộp, một chiếc hộp mới đặt trên sàn chưa có chỗ, vài hộp cũ đang nằm trong thùng rác nhỏ cạnh đó.\nVật chính: tủ lạnh chật kín và chiếc hộp chưa có chỗ. Chỉ một điểm nhấn màu đỏ ở nắp chiếc hộp mới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "22eee51d14"
  }
 }

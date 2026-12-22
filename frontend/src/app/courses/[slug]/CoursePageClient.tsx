@@ -36,6 +36,7 @@ import { useUiV2 } from '@/lib/useUiV2';
 import TrangKhoaV2, { type TrangKhoaV2Props } from '@/components/courses/khoa/v2/TrangKhoaV2';
 import { KhongThayKhoaV2, KhungChoKhoaV2 } from '@/components/courses/khoa/v2/KhungChoKhoaV2';
 import s from '@/components/courses/chuong-trinh/chuongTrinh.module.css';
+import { chuTongVideo } from '@/lib/thoiLuongKhoa';
 
 /** "2 giờ 15 phút" / "2h 15m" — dưới 1 phút trả chuỗi rỗng: KHÔNG BAO GIỜ in "0 min" (trước 01/11 trang in
  *  "0 min · 0 students" cho mọi khoá chưa có video, trông như khoá chết). */
@@ -353,6 +354,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const [course, setCourse] = useState<Course | null>(initialCourse);
   const [reviews, setReviews] = useState<CourseReview[]>([]);
   const [loading, setLoading] = useState(!initialCourse);
+  /** Tải hỏng vì máy chủ/mạng (không phải 404) — nói đúng chuyện đó, đừng bảo khoá không tồn tại. */
+  const [loiTai, setLoiTai] = useState(false);
   const [enrolling, setEnrolling] = useState(false);
   const [buying, setBuying] = useState(false);
   const [activatingCode, setActivatingCode] = useState(false);
@@ -456,8 +459,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       } catch (err: any) {
         // eslint-disable-next-line no-console
         console.error('[course-detail] Fetch error', err?.response?.status, err?.message);
-        // Đang hiện bản công khai từ server ⇒ giữ nguyên, không báo "không tìm thấy" sai.
-        if (!taiLang) toast.error(en ? 'Course not found' : 'Không tìm thấy khoá học');
+        // Đang hiện bản công khai từ server ⇒ giữ nguyên. Còn lại: màn hình báo lỗi bên dưới là đủ, không thêm toast.
+        if (!taiLang) setLoiTai(err?.response?.status !== 404);
       } finally {
         setLoading(false);
       }
@@ -566,11 +569,11 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   }
 
   if (!course) {
-    if (uiV2) return <KhongThayKhoaV2 en={en} />;
+    if (uiV2) return <KhongThayKhoaV2 en={en} loiTai={loiTai} />;
     return (
       <div className={`${s.goc} flex min-h-screen items-center justify-center px-4`}>
         <div className={`${s.the} rounded-2xl p-8 text-center`}>
-          <h2 className="mb-4 text-2xl font-bold text-[var(--k-ink)]">{t.khongThay}</h2>
+          <h2 className="mb-4 text-2xl font-bold text-[var(--k-ink)]">{loiTai ? t.loiTai : t.khongThay}</h2>
           <Link href="/courses" className="font-semibold text-[var(--k-accent)] underline underline-offset-4">{t.veCourses}</Link>
         </div>
       </div>
@@ -617,6 +620,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const vaoDuoc = isAdminViewer
     || (accessType === 'FREE' && Boolean(course.isEnrolled))
     || (Boolean(course.hasPaidAccess) && course.enrollmentSource !== 'CODE');
+  /** Bài "Học thử" mở được dù chưa ghi danh (22/12/2026). */
+  const laHocThu = (id: number) => !course.isEnrolled && Boolean(course.sections?.some((sec) => sec.lessons?.some((l) => l.id === id && l.isFreePreview)));
   const duongBai = (lessonId?: number) => `/courses/${course.slug}/learn${lessonId ? `?lessonId=${lessonId}` : ''}`;
 
   const batDauHoc = async () => {
@@ -670,17 +675,17 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const metaHero: Array<{ icon: React.ReactNode; chu: string }> = [
     ...(soChuong > 0 ? [{ icon: <Layers3 className="h-4 w-4" />, chu: t.soChuong(soChuong) }] : []),
     ...(soBai > 0 ? [{ icon: <BookOpen className="h-4 w-4" />, chu: sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai) }] : []),
-    ...(giayVideo >= 60 ? [{ icon: <Clock className="h-4 w-4" />, chu: t.videoDai(formatDuration(giayVideo, en)) }] : []),
+    ...(giayVideo >= 60 ? [{ icon: <Clock className="h-4 w-4" />, chu: chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, en ? 'en' : 'vi') }] : []),
     ...(course.totalStudents > 0 ? [{ icon: <Users className="h-4 w-4" />, chu: t.hocVien(course.totalStudents) }] : []),
   ];
 
   const ngonNgu = t.ngonNgu[course.language as keyof typeof t.ngonNgu] ?? course.language;
 
-  const kieuBai = (l: { lessonType: string; videoDurationSeconds: number }) =>
+  const kieuBai = (l: { lessonType: string; videoDurationSeconds: number; coVideo?: boolean; chiThamKhao?: boolean }) =>
     l.lessonType === 'QUIZ'
       ? { icon: <ListChecks className="h-4 w-4" />, nhan: t.quizNgan }
-      : l.videoDurationSeconds > 0
-        ? { icon: <PlayCircle className="h-4 w-4" />, nhan: t.videoNgan }
+      : l.coVideo ?? l.videoDurationSeconds > 0
+        ? { icon: <PlayCircle className="h-4 w-4" />, nhan: l.chiThamKhao ? t.videoThamKhao : t.videoNgan }
         : { icon: <FileText className="h-4 w-4" />, nhan: t.baiDoc };
 
   if (uiV2) {
@@ -914,9 +919,9 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
             lang={en ? 'en' : 'vi'}
             yeuCau={requirementsList}
             hocDuoc={whatYouLearnList}
-            nhanVao={vaoDuoc ? undefined : (en ? 'Enroll to start' : 'Đăng ký để học')}
+            nhanVao={(id) => (vaoDuoc || laHocThu(id) ? undefined : (en ? 'Enroll to start' : 'Đăng ký để học'))}
             onVaoHoc={(id) => {
-              if (vaoDuoc) { router.push(duongBai(id)); return; }
+              if (vaoDuoc || laHocThu(id)) { router.push(duongBai(id)); return; }
               toast.info(en ? 'Enroll in the course to open this lesson' : 'Đăng ký khoá học để mở bài này');
               void batDauHoc();
             }}
@@ -1067,7 +1072,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                     {t.mucLuc}
                   </h2>
                   <p className={`${s.so} mt-1 text-sm text-[var(--k-ink-3)]`}>
-                    {[t.soChuong(soChuong), sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai), giayVideo >= 60 ? t.videoDai(formatDuration(giayVideo, en)) : '']
+                    {[t.soChuong(soChuong), sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai), chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, en ? 'en' : 'vi')]
                       .filter(Boolean).join(' · ')}
                   </p>
                 </div>
@@ -1126,7 +1131,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                                   <span className="block text-sm leading-snug text-[var(--k-ink)]">{pickLang(lesson.title, locale)}</span>
                                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-xs text-[var(--k-ink-3)]">
                                     {!sapRaMat && <span>{kieu.nhan}</span>}
-                                    {!sapRaMat && lesson.videoDurationSeconds >= 60 && <span className={s.so}>{formatDuration(lesson.videoDurationSeconds, en)}</span>}
+                                    {!sapRaMat && lesson.videoDurationSeconds > 0 && <span className={s.so}>{formatDuration(lesson.videoDurationSeconds, en)}</span>}
                                     {lesson.isFreePreview && !course.isEnrolled && <span className="font-semibold text-[var(--k-green)]">{t.hocThu}</span>}
                                   </span>
                                 </span>
@@ -1134,7 +1139,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                             );
                             return (
                               <li key={lesson.id}>
-                                {vaoDuoc && !locked && !sapRaMat ? (
+                                {(vaoDuoc && !locked && !sapRaMat) || (!sapRaMat && laHocThu(lesson.id)) ? (
                                   <Link href={duongBai(lesson.id)} className={`${s.hangKy} flex items-center gap-3 px-4 py-3`}>
                                     {noiDung}
                                     <ChevronRight className="h-4 w-4 shrink-0 text-[var(--k-ink-3)]" aria-hidden />

@@ -118,7 +118,8 @@
     "announce (v)",
     "announcer (n)"
    ],
-   "ghiChu": "MAKE an announcement."
+   "ghiChu": "MAKE an announcement.",
+   "anh": "ai-tu-thong-bao-4ade"
   },
   {
    "chu": "basis",
@@ -284,7 +285,8 @@
     "clothes (n)",
     "clothing (n)"
    ],
-   "ghiChu": "cloth /klɒθ/ = vải; clothes /kləʊðz/ = quần áo."
+   "ghiChu": "cloth /klɒθ/ = vải; clothes /kləʊðz/ = quần áo.",
+   "anh": "ai-tu-vai-e911"
   },
   {
    "chu": "clue",
@@ -501,7 +503,8 @@
    "hoTu": [
     "emotional (adj)",
     "emotionally (adv)"
-   ]
+   ],
+   "anh": "ai-tu-cam-xuc-3673"
   },
   {
    "chu": "employment",
@@ -575,7 +578,8 @@
     "enter (v)",
     "entry (n)"
    ],
-   "ghiChu": "\"university entrance exam\" = kỳ thi tuyển sinh đại học."
+   "ghiChu": "\"university entrance exam\" = kỳ thi tuyển sinh đại học.",
+   "anh": "ai-tu-loi-vao-704f"
   },
   {
    "chu": "entry",
@@ -779,7 +783,8 @@
     "impress (v)",
     "impressive (adj)"
    ],
-   "ghiChu": "MAKE a good impression ON somebody."
+   "ghiChu": "MAKE a good impression ON somebody.",
+   "anh": "ai-tu-an-tuong-2e08"
   },
   {
    "chu": "improvement",
@@ -815,7 +820,8 @@
    ],
    "hoTu": [
     "liquid (adj)"
-   ]
+   ],
+   "anh": "ai-tu-chat-long-7213"
   },
   {
    "chu": "magic",
@@ -1050,7 +1056,8 @@
     "politician (n)",
     "policy (n)"
    ],
-   "ghiChu": "Trọng âm: POlitics – poLItical – poliTIcian."
+   "ghiChu": "Trọng âm: POlitics – poLItical – poliTIcian.",
+   "anh": "ai-tu-chinh-tri-e225"
   },
   {
    "chu": "port",
@@ -1101,7 +1108,8 @@
     "predictable (adj)",
     "unpredictable (adj)"
    ],
-   "ghiChu": "MAKE a prediction."
+   "ghiChu": "MAKE a prediction.",
+   "anh": "ai-tu-su-du-doan-01ea"
   },
   {
    "chu": "prince",
@@ -1171,7 +1179,8 @@
    "hoTu": [
     "professional (adj, n)",
     "professionally (adv)"
-   ]
+   ],
+   "anh": "ai-tu-nghe-nghiep-0199"
   },
   {
    "chu": "queue",
@@ -1190,7 +1199,8 @@
    "hoTu": [
     "queue (v)"
    ],
-   "ghiChu": "Đọc /kjuː/ như chữ \"Q\". IT: \"message queue\" = hàng đợi tin nhắn. Anh-Mỹ: line."
+   "ghiChu": "Đọc /kjuː/ như chữ \"Q\". IT: \"message queue\" = hàng đợi tin nhắn. Anh-Mỹ: line.",
+   "anh": "ai-tu-hang-nguoi-xep-hang-2344"
   },
   {
    "chu": "quotation",
@@ -1317,7 +1327,8 @@
     "tie a rope",
     "jump rope",
     "climbing rope"
-   ]
+   ],
+   "anh": "ai-tu-day-thung-94cf"
   },
   {
    "chu": "rugby",
@@ -1347,7 +1358,8 @@
     "run a script",
     "shell script"
    ],
-   "ghiChu": "IT: \"run a script\" = chạy script."
+   "ghiChu": "IT: \"run a script\" = chạy script.",
+   "anh": "ai-tu-kich-ban-5c6c"
   },
   {
    "chu": "servant",

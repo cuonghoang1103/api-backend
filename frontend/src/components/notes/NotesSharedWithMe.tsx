@@ -20,6 +20,8 @@ import {
 import { toast } from 'sonner';
 import { noteShareApi, type NoteSharedSummary } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
+import { dn } from '@/components/notes/dn';
 
 interface NotesSharedWithMeProps {
   onOpenSharedNote: (subjectId: number, noteId: number) => void;
@@ -46,7 +48,7 @@ export default function NotesSharedWithMe({
       const res = await noteShareApi.listReceived();
       setSharedSubjects(res.data.data ?? []);
     } catch {
-      toast.error('Không tải được danh sách chia sẻ');
+      toast.error(dn('Không tải được danh sách chia sẻ'));
     } finally {
       setLoading(false);
     }
@@ -89,7 +91,7 @@ export default function NotesSharedWithMe({
         }));
         setLoadedFullDataIds(prev => new Set(prev).add(subjectId));
       } catch {
-        toast.error('Không tải được nội dung');
+        toast.error(dn('Không tải được nội dung'));
       } finally {
         setLoadingSubjects(prev => {
           const next = new Set(prev);
@@ -115,7 +117,7 @@ export default function NotesSharedWithMe({
       <div className="shrink-0 border-b border-slate-200 px-3 pt-3 pb-3 dark:border-white/[0.06]">
         <div className="flex items-center gap-2 px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-500">
           <Users className="h-3.5 w-3.5" />
-          Được chia sẻ với tôi
+          {dn('Được chia sẻ với tôi')}
         </div>
         <div className="flex items-center justify-center py-3">
           <Loader2 className="h-4 w-4 animate-spin text-text-muted" />
@@ -139,7 +141,7 @@ export default function NotesSharedWithMe({
       >
         <Users className="h-3.5 w-3.5 shrink-0" />
         <span className="text-[11px] font-semibold uppercase tracking-[0.12em]">
-          Được chia sẻ với tôi
+          {dn('Được chia sẻ với tôi')}
         </span>
         <span className="rounded-full bg-neon-violet/15 px-1.5 py-0.5 text-[10px] font-semibold text-neon-violet">
           {sharedSubjects.length}
@@ -169,6 +171,8 @@ export default function NotesSharedWithMe({
                 <button
                   onClick={() => toggleExpand(share.subjectId)}
                   className="flex-shrink-0 text-text-muted"
+                  aria-expanded={isExpanded}
+                  aria-label={isExpanded ? dn('Thu gọn sổ') : dn('Mở rộng sổ')}
                 >
                   {isLoadingSubject ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -203,15 +207,15 @@ export default function NotesSharedWithMe({
                 )}>
                   {share.permission === 'editor' || share.permission === 'edit' ? (
                     <span className="flex items-center gap-0.5">
-                      <Edit3 className="h-2.5 w-2.5" /> Sửa
+                      <Edit3 className="h-2.5 w-2.5" /> {dn('Sửa')}
                     </span>
                   ) : share.permission === 'commenter' ? (
                     <span className="flex items-center gap-0.5">
-                      <MessageCircle className="h-2.5 w-2.5" /> Bình luận
+                      <MessageCircle className="h-2.5 w-2.5" /> {dn('Bình luận')}
                     </span>
                   ) : (
                     <span className="flex items-center gap-0.5">
-                      <Eye className="h-2.5 w-2.5" /> Xem
+                      <Eye className="h-2.5 w-2.5" /> {dn('Xem')}
                     </span>
                   )}
                 </span>
@@ -219,16 +223,11 @@ export default function NotesSharedWithMe({
 
               {/* Owner info */}
               <div className="ml-7 flex items-center gap-1.5 text-[10px] text-text-muted mb-1">
-                <span>Từ</span>
+                <span>{dn('Từ')}</span>
                 <div className="h-4 w-4 rounded-full overflow-hidden bg-gradient-to-br from-neon-violet to-neon-pink flex items-center justify-center shrink-0">
-                  {share.owner.avatarUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={share.owner.avatarUrl} alt="" className="h-full w-full object-cover" />
-                  ) : (
-                    <span className="text-[6px] font-bold text-white">
+                  <AnhDaiDien src={share.owner.avatarUrl} alt="" className="h-full w-full object-cover" thay={<span className="text-[6px] font-bold text-white">
                       {(share.owner.displayName || share.owner.username || '?').slice(0, 1).toUpperCase()}
-                    </span>
-                  )}
+                    </span>} />
                 </div>
                 <span className="truncate">@{share.owner.username}</span>
               </div>
@@ -292,7 +291,7 @@ export default function NotesSharedWithMe({
 
                       {chapters.length === 0 && notes.length === 0 && (
                         <p className="px-2 py-1 text-[11px] text-text-muted italic">
-                          Không có ghi chú nào
+                          {dn('Không có ghi chú nào')}
                         </p>
                       )}
                     </div>

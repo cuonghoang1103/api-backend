@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { paymentApi } from '@/lib/api';
+import { pickLang } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 
 /**
  * VNPay return page.
@@ -29,6 +31,7 @@ import { paymentApi } from '@/lib/api';
 type PollState = 'polling' | 'success' | 'failed' | 'timeout' | 'auth';
 
 function PaymentReturnContent() {
+  const { locale } = useTranslation();
   const params = useSearchParams();
   const orderCode = params.get('orderCode') || '';
   const initialStatus = (params.get('status') || '') as
@@ -107,15 +110,15 @@ function PaymentReturnContent() {
   }, [orderCode]);
 
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full bg-darkcard border border-darkborder/50 rounded-2xl p-8 text-center"
+        className="max-w-md w-full bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8 text-center"
       >
         {state === 'polling' && (
           <>
-            <Loader2 className="w-16 h-16 mx-auto text-neon-violet animate-spin mb-4" />
+            <Loader2 className="w-16 h-16 mx-auto text-tone-violet animate-spin mb-4" />
             <h1 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Dang xac nhan thanh toan...
             </h1>
@@ -128,7 +131,7 @@ function PaymentReturnContent() {
         {state === 'success' && order && (
           <>
             <div className="w-16 h-16 mx-auto rounded-full bg-green-500/20 flex items-center justify-center mb-4">
-              <CheckCircle className="w-10 h-10 text-green-400" />
+              <CheckCircle className="w-10 h-10 text-tone-green" />
             </div>
             <h1 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Thanh toan thanh cong!
@@ -137,7 +140,7 @@ function PaymentReturnContent() {
               Ban da dang ky thanh cong khoa hoc:
             </p>
             <p className="text-text-primary font-semibold mb-6">
-              {order.course.title}
+              {pickLang(order.course.title, locale)}
             </p>
             <p className="text-text-muted text-xs mb-6">
               So tien: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.amount)}
@@ -155,7 +158,7 @@ function PaymentReturnContent() {
         {state === 'failed' && (
           <>
             <div className="w-16 h-16 mx-auto rounded-full bg-red-500/20 flex items-center justify-center mb-4">
-              <XCircle className="w-10 h-10 text-red-400" />
+              <XCircle className="w-10 h-10 text-tone-red" />
             </div>
             <h1 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Thanh toan that bai
@@ -176,7 +179,7 @@ function PaymentReturnContent() {
         {state === 'timeout' && (
           <>
             <div className="w-16 h-16 mx-auto rounded-full bg-yellow-500/20 flex items-center justify-center mb-4">
-              <AlertTriangle className="w-10 h-10 text-yellow-400" />
+              <AlertTriangle className="w-10 h-10 text-tone-yellow" />
             </div>
             <h1 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Don hang dang xu ly
@@ -197,7 +200,7 @@ function PaymentReturnContent() {
         {state === 'auth' && (
           <>
             <div className="w-16 h-16 mx-auto rounded-full bg-neon-indigo/20 flex items-center justify-center mb-4">
-              <AlertTriangle className="w-10 h-10 text-neon-indigo" />
+              <AlertTriangle className="w-10 h-10 text-tone-violet" />
             </div>
             <h1 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Vui long dang nhap
@@ -224,8 +227,8 @@ export default function PaymentReturnPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-darkbg flex items-center justify-center">
-          <Loader2 className="w-10 h-10 animate-spin text-neon-violet" />
+        <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
+          <Loader2 className="w-10 h-10 animate-spin text-tone-violet" />
         </div>
       }
     >

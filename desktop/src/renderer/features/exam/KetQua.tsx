@@ -28,6 +28,8 @@ interface CauChua {
   language: string | null; starterCode: string | null; sampleSolution: string | null;
   expectedOutput: string | null; rubric: unknown; speakingPrompts: { text: string }[] | null;
   myAnswer: unknown; bookmarked?: boolean; bookmarkNote?: string | null;
+  /** Đề đã sửa sau lượt thi cũ này ⇒ không biết đã chọn gì (WEB-47) — khác với bỏ trống. */
+  khongKhoiPhuc?: boolean;
 }
 interface DiemPe {
   score: number; maxScore: number; percent: number; verdict: string; summary: string;
@@ -38,6 +40,7 @@ interface DuLieu {
   attempt: { id: number; examId: number; status: string; submittedAt: string | null; timeSpentSeconds: number; score: number | null; maxScore: number | null; passed: boolean | null; gradingMode: string; feedback: Record<string, unknown> };
   exam: { id: number; kind: string; peType: string | null; title: string; code: string | null; courseId: number; totalPoints: number; passMark: number };
   examBookmarked?: boolean;
+  mock?: { loai: string } | null;
   questions: CauChua[];
 }
 type T = (vi: string, en: string) => string;
@@ -66,6 +69,8 @@ export function KetQua({ attemptId }: { attemptId: number }) {
       .then((r) => {
         if (!song) return;
         const x = (r.data as { data: DuLieu }).data;
+        // Chưa nộp thì chưa có kết quả (máy chủ cũng không trả đáp án) ⇒ về phòng đang thi.
+        if (x.attempt.status === 'IN_PROGRESS') { navigate(x.mock ? `/exam/mo-phong/${x.mock.loai.toLowerCase()}/${attemptId}` : `/exam/${x.exam.id}`); return; }
         datD(x);
         datLuuDe(!!x.examBookmarked);
         const init: Record<number, { on: boolean; note: string }> = {};
@@ -74,7 +79,7 @@ export function KetQua({ attemptId }: { attemptId: number }) {
       })
       .catch((e) => { if (song) datLoi(loiDoc(e, t('Không tải được kết quả', 'Could not load the result'))); });
     return () => { song = false; };
-  }, [attemptId, t]);
+  }, [attemptId, t, navigate]);
 
   const batLuuDe = async () => {
     if (!d) return;
@@ -108,6 +113,7 @@ export function KetQua({ attemptId }: { attemptId: number }) {
   const trangThai = useCallback((q: CauChua): TrangThai => {
     if (q.kind === 'MCQ') {
       const my = Array.isArray(q.myAnswer) ? (q.myAnswer as number[]) : [];
+      if (q.khongKhoiPhuc) return 'chua';
       if (!my.length) return 'trong';
       return sameSet(my, q.correctIndexes) ? 'dung' : 'sai';
     }
@@ -236,6 +242,7 @@ function TheChua({ q, i, L, t, exam, tt, pe, luu, onLuu, onGhiChu }: {
         <span className="ctx-mo">{q.points} {t('điểm', 'pts')}</span>
         {tt === 'dung' && <span className="exam-badge exam-badge-pass"><CheckCircle2 size={12} aria-hidden /> {t('Đúng', 'Right')}</span>}
         {tt === 'sai' && <span className="exam-badge exam-badge-fail"><XCircle size={12} aria-hidden /> {t('Sai', 'Wrong')}</span>}
+        {q.khongKhoiPhuc && <span className="exam-badge exam-badge-real">{t('Đề đã cập nhật, không khôi phục được lựa chọn', 'Paper updated, choice not recoverable')}</span>}
         {tt === 'trong' && <span className="exam-badge exam-badge-real">{t('Bỏ trống', 'Blank')}</span>}
         <span className="ctx-thanh-gian" />
         <button type="button" className="ctx-co" data-on={!!luu?.on} onClick={onLuu}>

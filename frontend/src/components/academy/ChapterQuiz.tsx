@@ -32,6 +32,7 @@
 // nối — `--bg-card`, `--bg-surface(-active)`, `--border-color`, `--text-*`,
 // `--accent-color`, `--exam-ok/bad`.
 
+import { thoatDauNhoHon } from '@/lib/dauNhoHon';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import {
   FileQuestion, Loader2, Shuffle, ListChecks, X, CheckCircle2, XCircle, RotateCcw, Languages,
@@ -39,6 +40,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import ExamRichContent from '@/app/exam/ExamRichContent';
+import { chonNgonNgu } from '@/lib/ngonNguChung';
 import { pickLang } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
@@ -86,7 +88,7 @@ const laNhieuDapAn = (q: ExamQ) => (q.correctIndexes?.length || 0) > 1;
 
 /** Đề → một dòng chữ thuần (cho danh sách "Hỏi theo câu" và lưới câu). */
 function tomTatDe(html: string, L: 'vi' | 'en'): string {
-  return pickLang(html, L)
+  return thoatDauNhoHon(pickLang(html, L))
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#39;/g, '\'').replace(/&amp;/g, '&')
@@ -465,6 +467,8 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [L, setL] = useState<'vi' | 'en'>('vi');
+  // Web: câu hỏi theo ngôn ngữ chung của trang. App desktop (app://) không có cookie ⇒ giữ tiếng Việt.
+  useEffect(() => { if (window.location.protocol.startsWith('http')) setL(chonNgonNgu(null, document.cookie)); }, []);
   const [moAI, setMoAI] = useState(false);
   const [moPE, setMoPE] = useState(false);
 

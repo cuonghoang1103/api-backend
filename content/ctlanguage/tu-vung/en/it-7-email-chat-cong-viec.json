@@ -291,7 +291,8 @@
    "cap": "B2",
    "viDu": "Can you finish the review by EOW?",
    "viDuNghia": "Bạn review xong trước cuối tuần được không?",
-   "ghiChu": "End Of Week — thường hiểu là chiều thứ Sáu."
+   "ghiChu": "End Of Week — thường hiểu là chiều thứ Sáu.",
+   "anh": "ai-tu-cuoi-tuan-12c9"
   },
   {
    "chu": "TL;DR",
@@ -331,7 +332,8 @@
    "cap": "A2",
    "viDu": "BTW, the meeting moved to 4 p.m.",
    "viDuNghia": "Nhân tiện, buổi họp dời sang 4 giờ chiều.",
-   "ghiChu": "By The Way."
+   "ghiChu": "By The Way.",
+   "anh": "ai-tu-nhan-tien-f33d"
   },
   {
    "chu": "bcc",
@@ -362,7 +364,8 @@
    "cap": "B1",
    "viDu": "Send me a DM with the password, not in the channel.",
    "viDuNghia": "Gửi mật khẩu cho tôi qua tin nhắn riêng, đừng gửi vào kênh.",
-   "ghiChu": "Direct Message; cũng là động từ: \"DM me\"."
+   "ghiChu": "Direct Message; cũng là động từ: \"DM me\".",
+   "anh": "ai-tu-tin-nhan-rieng-46be"
   },
   {
    "chu": "huddle",

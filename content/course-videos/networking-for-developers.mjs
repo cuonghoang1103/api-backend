@@ -73,7 +73,7 @@ export default {
     'netdev-3-2-ban-ghi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/03-dns-toi-tan-goc/03-02-cac-loai-ban-ghi-20d611b9.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-3-5-dns-an-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/03-dns-toi-tan-goc/03-05-dnssec-doh-dot-37a91bf4.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-6-2-bat-tay-tls': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/06-tls-va-chung-chi/06-02-bat-tay-tls-75155384.mp4' }, defaultVideoTrack: 'VI'},
-    'netdev-6-3-chung-chi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/06-tls-va-chung-chi/06-03-chung-chi-ad0bc6a7.mp4' }, defaultVideoTrack: 'VI'},
+    'netdev-6-3-chung-chi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/06-tls-va-chung-chi/06-03-chung-chi-440db8ee.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-7-5-proxy-header': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/07-http-tu-1-1-toi-3/07-05-proxy-header-cf302fc1.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-10-1-l4-l7': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/10-can-bang-tai-va-proxy/10-01-l4-l7-eb289168.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-10-2-thuat-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/10-can-bang-tai-va-proxy/10-02-thuat-toan-ef71dcf0.mp4' }, defaultVideoTrack: 'VI'},

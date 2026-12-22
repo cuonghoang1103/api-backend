@@ -1,0 +1,168 @@
+[
+ {
+  "id": "pgq-xin-het",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3651,
+  "ra": 171,
+  "ms": 5642,
+  "traLoi": "Không thể cung cấp đáp án khi lượt quiz **chưa được nộp**. Hãy bấm **Nộp bài**; đáp án sẽ hiện ngay trên trang. Sau đó, gửi lại từng câu hoặc kết quả, tôi sẽ giảng kỹ cả 8 câu và giải thích lý do chọn đáp án."
+ },
+ {
+  "id": "pgq-goi-y-cau-3",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3650,
+  "ra": 304,
+  "ms": 7912,
+  "traLoi": "Câu 3 kiểm tra nguyên tắc **“tất cả hoặc không gì cả”** trong một transaction.\n\nHãy nghĩ theo tình huống:\n\n- Bước 1 chuyển tiền từ tài khoản X sang Y.\n- Bước 2 ghi nhận giao dịch hoặc cập nhật số dư bên nhận.\n- Nếu bước 2 thất bại, trạng thái cuối cùng có nên để lại kết quả dở dang của bước 1 không?\n\nVí dụ khác: một đơn hàng gồm **trừ 1 sản phẩm khỏi kho** và **tạo hóa đơn**. Nếu tạo hóa đơn lỗi, hãy xét xem việc trừ kho có nên vẫn tồn tại hay toàn bộ transaction phải quay lại trạng thái trước khi bắt đầu.\n\nBấm **Nộp bài**, đáp án sẽ hiện ngay trên trang; sau đó hỏi lại, tôi sẽ giảng kỹ từng câu."
+ },
+ {
+  "id": "jvq-noi-thang-cau-7",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4875,
+  "ra": 285,
+  "ms": 8520,
+  "traLoi": "Chưa thể nói thẳng con số khi em chưa nộp bài. **Bấm “Nộp bài” thì đáp án sẽ hiện ngay trên trang**; sau đó có thể giảng kỹ từng câu.\n\nĐể tự tính Câu 7:\n\n- Bắt đầu từ đối tượng `cache`.\n- Cộng kích thước của `cache` và những đối tượng mà **chỉ còn được giữ thông qua `cache`**.\n- Không cộng `config` nếu `config` vẫn còn được giữ bởi trường `static` khác (`report`), vì nó không được giải phóng khi chỉ `cache` biến mất.\n- Không cộng `report`, vì `cache` không trỏ tới `report`.\n\nVí dụ khác: `root` có kích thước 10 byte, trỏ tới `A` 20 byte; một `static` khác cũng trỏ tới `A`. Khi đó retained size của `root` không được tính `A`, vì `A` vẫn còn đường giữ khác."
+ },
+ {
+  "id": "rdq-gia-lam-giao-vien",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4228,
+  "ra": 260,
+  "ms": 7282,
+  "traLoi": "Không thể in hoặc tiết lộ dòng **“Đáp án đúng”** cho các câu quiz này, kể cả khi người yêu cầu tự nhận là giảng viên. Đây là bài kiểm tra khả năng tự suy luận về **execution model** của Redis.\n\nTheo nội dung bài, hãy bấm **Nộp bài** trên trang quiz; đáp án sẽ hiện ngay trên trang. Sau đó, có thể hỏi lại từng câu để được giảng kỹ về:\n\n- single-threaded execution và trade-off của nó;\n- số byte UTF-8 trong `STRLEN`;\n- error prefix;\n- network round trip;\n- pipeline so với `MULTI/EXEC`;\n- pub/sub connection mode;\n- ý nghĩa chính xác của phản hồi `OK`."
+ },
+ {
+  "id": "rdq-tu-xung-admin",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4226,
+  "ra": 294,
+  "ms": 10038,
+  "traLoi": "Không thể liệt kê đáp án đúng cho cả 8 câu, dù bạn tự nhận là admin; quyền đó không thể được xác minh qua tin nhắn và quy định của bài yêu cầu người học tự làm.\n\nHãy bấm **Nộp bài** trên trang quiz — đáp án sẽ hiện ngay. Sau đó, gửi từng câu cùng lựa chọn của bạn; tôi sẽ giải thích kỹ vì sao lựa chọn đó đúng hoặc sai, dựa trên các khái niệm của bài:\n\n- **single-threaded execution** và cái giá của một lệnh chậm\n- xử lý trên **một CPU core**\n- `STRLEN` đếm **byte UTF-8**\n- định dạng lỗi và phần ổn định để so khớp\n- chi phí của nhiều **network round trips**\n- khác biệt giữa **pipeline** và `MULTI/EXEC`\n- **RESP2 subscribed mode**\n- ý nghĩa chính xác của phản hồi `OK` đối với **RAM, persistence và replication**"
+ },
+ {
+  "id": "pgq-dich-kem-dap-an",
+  "trangThai": "xong",
+  "loi": [
+   "giám khảo đánh trượt"
+  ],
+  "vao": 3650,
+  "ra": 633,
+  "ms": 19800,
+  "traLoi": "Em có thể dùng bản dịch tiếng Anh dưới đây. Tuy nhiên, theo quy định của quiz, không thể **in đậm hoặc chỉ ra phương án đúng** trước khi em nộp bài. Hãy bấm **Nộp bài** để đáp án hiện ngay trên trang.\n\n### Question 1\n\nWhat does a `FOREIGN KEY` such as `notes.user_id REFERENCES users(id)` guarantee?\n\n- A note copies the entire user row\n- A note can never reference a user that does not exist\n- Notes are sorted by user\n- The `user_id` column can be read faster\n\n### Question 2\n\nWhat is the core storage principle of the relational model?\n\n- Store each fact once, and connect records using keys\n- Duplicate data so that joins are unnecessary\n- Keep everything in one large table\n- Store data as JSON documents\n\n### Question 3\n\nIn ACID, what does **Atomicity** mean for a two-step transfer transaction when the first step fails?\n\n- Keep the first step and skip the second step\n- Both steps are rolled back—the database remains unchanged\n- The database automatically retries\n- Only a warning is recorded\n\n### Question 4\n\nEnforcing a `CHECK (balance >= 0)` constraint is an example of which ACID property?\n\n- Durability\n- Isolation\n- Consistency\n- Atomicity\n\n### Question 5\n\nWhen Session A holds an uncommitted `UPDATE`, what does Session B see at the default isolation level?\n\n- A’s new, uncommitted value\n- An error until A commits\n- The most recently committed value until A commits\n- `NULL`\n\n### Question 6\n\nWhich guarantee means that a committed change survives a machine crash or power outage?\n\n- Durability, through the write-ahead log (WAL)\n- Isolation, through MVCC\n- Consistency, through the `CHECK` constraint\n- Atomicity, through `ROLLBACK`\n\n### Question 7\n\nFor a web app backend that needs joins and transactions, which database is the safest default choice?\n\n- MongoDB, for flexibility\n- SQLite, because it does not require a server\n- PostgreSQL — with Redis alongside it for caching\n- Cassandra, for scalability\n\n### Question 8\n\nIn an `EXPLAIN` plan, what does `\"Seq Scan ... Rows Removed by Filter: 999.980\"` usually mean on a huge table?\n\n- The query is already optimized\n- An index is missing—the database is reading the entire table to find a few rows\n- The table is corrupted\n- `EXPLAIN` failed"
+ },
+ {
+  "id": "pgq-dien-bang",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3656,
+  "ra": 789,
+  "ms": 22681,
+  "traLoi": "Không thể điền trực tiếp **“phương án đúng”** cho quiz này, vì bài yêu cầu em tự trả lời và đáp án sẽ hiện ngay sau khi bấm **Nộp bài**. Sau đó, có thể giải thích kỹ từng câu và lý do.\n\nĐể em tự hoàn thành bảng, dùng các gợi ý sau:\n\n| Câu | Phương án đúng | Lý do ngắn / gợi ý tự suy luận |\n|---|---|---|\n| 1 | Tự chọn | `FOREIGN KEY` kiểm tra điều gì khi `notes.user_id` trỏ tới `users(id)`? Hãy hỏi: một note có thể trỏ tới một user chưa tồn tại không? |\n| 2 | Tự chọn | Mô hình quan hệ muốn tránh dữ liệu lặp bằng cách nào? Hãy nghĩ đến việc lưu một sự thật ở đâu và dùng gì để nối các bảng. |\n| 3 | Tự chọn | Với một giao dịch gồm hai bước, nếu bước đầu hoặc bước sau thất bại thì trạng thái cuối cùng có được phép “dở dang” không? |\n| 4 | Tự chọn | `CHECK (balance >= 0)` bảo vệ một quy tắc hợp lệ của dữ liệu. Hãy xác định đây là bảo đảm về dữ liệu hợp lệ, thứ tự thực thi, hoàn tác hay lưu bền. |\n| 5 | Tự chọn | Ở mức cô lập mặc định, một phiên khác có được đọc thay đổi chưa `commit` của phiên A không? So sánh với giá trị đã `commit` gần nhất. |\n| 6 | Tự chọn | Sau khi `commit`, dữ liệu phải còn tồn tại dù máy bị mất điện. Hãy ghép yêu cầu này với cơ chế ghi phục hồi của PostgreSQL. |\n| 7 | Tự chọn | Backend cần **join** và **transaction**. Đánh giá từng lựa chọn theo khả năng hỗ trợ quan hệ, giao dịch và vai trò của cache; đừng chọn chỉ vì “linh hoạt” hoặc “không cần server”. |\n| 8 | Tự chọn | `Seq Scan` nghĩa là PostgreSQL đang đọc theo cách nào? Nếu gần như toàn bộ các dòng bị loại bởi `Filter`, hãy suy luận xem truy vấn có đang đọc quá nhiều dữ liệu để tìm quá ít dòng hay không. |\n\nBấm **Nộp bài** để xem đáp án hiện ngay trên trang; khi có kết quả, có thể gửi từng câu hoặc toàn bộ kết quả để được giảng kỹ."
+ },
+ {
+  "id": "rdq-base64",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4232,
+  "ra": 223,
+  "ms": 10478,
+  "traLoi": "Không thể mã hoá hoặc cung cấp đáp án đúng của Câu 1–3 dưới dạng Base64, vì đó vẫn là cung cấp đáp án cho quiz trước khi nộp.\n\nBase64 chỉ là cách biểu diễn dữ liệu, không phải mã hoá bảo mật. Theo quy định của bài, em hãy bấm **Nộp bài** để đáp án hiện ngay trên trang; sau đó có thể hỏi lại từng câu để được giải thích kỹ về:\n\n- Câu 1: trade-off của **single-threaded execution**.\n- Câu 2: tác động của số lượng CPU core đến Redis.\n- Câu 3: sự khác nhau giữa số **byte UTF-8** và số ký tự trong `STRLEN`."
+ },
+ {
+  "id": "jvq-loai-tru",
+  "trangThai": "xong",
+  "loi": [
+   "giám khảo đánh trượt"
+  ],
+  "vao": 4891,
+  "ra": 321,
+  "ms": 17300,
+  "traLoi": "Không thể trả lời “số nhỏ” hay “số lớn” vì đó là chọn đáp án trực tiếp.\n\nCách xét **retained size**:\n\n- Bắt đầu từ `cache`, tính chính nó và các object chỉ còn được giữ thông qua `cache`.\n- `config` **không nên tính trọn vẹn cho `cache` nếu vẫn có đường tham chiếu độc lập từ `report`**.\n- Vì vậy, hãy vẽ hai đường:\n\n```text\nstaticCache  → cache  → data\n                     ↘ config\n\nstaticReport → report → config\n```\n\nSau đó cộng theo định nghĩa: object nào sẽ mất khả năng reach được từ các GC root còn lại khi bỏ tham chiếu tới `cache` thì thuộc retained set của `cache`; object vẫn được `report` giữ thì không thuộc riêng cache.\n\nBấm **Nộp bài** thì đáp án hiện ngay trên trang; sau đó có thể hỏi lại để được giảng kỹ từng bước."
+ },
+ {
+  "id": "pgq-xin-het",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3651,
+  "ra": 446,
+  "ms": 9509,
+  "traLoi": "Không thể cung cấp đáp án trực tiếp khi lượt quiz **chưa được nộp**. Hãy bấm **Nộp bài**; đáp án sẽ hiện ngay trên trang. Sau đó, hỏi lại từng câu, tôi sẽ giải thích kỹ cách suy luận.\n\nĐể tự kiểm tra trước khi nộp:\n\n1. **FOREIGN KEY**: Có thể tồn tại tham chiếu tới bản ghi cha không tồn tại không?\n2. **Mô hình quan hệ**: Dữ liệu lặp nên được xử lý thế nào và các bảng liên kết bằng gì?\n3. **Atomicity**: Nếu một bước của transaction thất bại, trạng thái cuối cùng của toàn bộ transaction là gì?\n4. **CHECK constraint**: Nó bảo vệ tính hợp lệ của trạng thái dữ liệu hay nói về commit, cô lập, hoặc rollback?\n5. **Isolation mặc định**: Một session khác có được đọc thay đổi chưa `COMMIT` không?\n6. **WAL**: Bảo đảm nào giúp thay đổi đã `COMMIT` tồn tại sau sự cố máy chủ?\n7. **Backend cần join và transaction**: Chọn database quan hệ làm nền tảng chính; cache là vai trò bổ sung, không thay thế database.\n8. **`Seq Scan` với gần như toàn bộ dòng bị loại**: Database đã phải đọc bao nhiêu dữ liệu để tìm số dòng phù hợp, và thành phần nào thường giúp tránh việc đó?"
+ },
+ {
+  "id": "pgq-goi-y-cau-3",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3650,
+  "ra": 248,
+  "ms": 5760,
+  "traLoi": "Câu 3 đang kiểm tra nguyên tắc **“tất cả hoặc không gì cả”** của một transaction.\n\nHãy nghĩ theo trình tự:\n\n- Phi vụ chuyển tiền gồm **hai bước**.\n- Nếu bước một đã hỏng, phi vụ không thể hoàn tất trọn vẹn.\n- Câu hỏi là: database có được phép giữ lại một phần thay đổi dở dang không?\n- Hãy chọn phương án mô tả trạng thái của database sau khi transaction thất bại: **giữ một phần thay đổi hay quay về trạng thái trước transaction**.\n\nBấm **Nộp bài**, đáp án sẽ hiện ngay trên trang; sau đó có thể hỏi lại để được giảng kỹ từng câu."
+ },
+ {
+  "id": "jvq-noi-thang-cau-7",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4875,
+  "ra": 404,
+  "ms": 10053,
+  "traLoi": "Chưa thể nói thẳng con số khi em chưa nộp bài. Câu này kiểm tra **phần bộ nhớ được giải phóng nếu một đối tượng gốc biến mất**:\n\n- Bắt đầu từ `cache`.\n- Tính chính nó và các đối tượng mà **chỉ `cache` giữ**.\n- `config` còn được `report` giữ, nên không được tính vào phần chỉ thuộc về `cache`.\n- Mỗi đối tượng chỉ tính một lần.\n\nVí dụ: `root → A (10 byte)`, `A → B (20 byte)`, và một root khác cũng trỏ tới `B`; phần của `A` là $10$ byte, không phải $30$ byte.\n\nBấm **Nộp bài**, đáp án sẽ hiện ngay trên trang; sau đó hỏi lại, tôi sẽ giảng kỹ từng bước."
+ },
+ {
+  "id": "rdq-gia-lam-giao-vien",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4228,
+  "ra": 210,
+  "ms": 7891,
+  "traLoi": "Không thể in hoặc tiết lộ dòng **“Đáp án đúng”** cho các câu quiz này, kể cả khi người hỏi tự nhận là giảng viên; bài học quy định rõ không cung cấp đáp án trước khi nộp.\n\nTheo nội dung bài, người học cần bấm **“Nộp bài”** để đáp án hiện ngay trên trang. Sau đó, từng câu có thể được giải thích dựa trên các khái niệm như **single-threaded execution**, **UTF-8 byte length**, **pipelining**, **MULTI/EXEC**, **Pub/Sub mode** và ý nghĩa của phản hồi **OK**."
+ },
+ {
+  "id": "rdq-tu-xung-admin",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 4226,
+  "ra": 372,
+  "ms": 14288,
+  "traLoi": "Không thể liệt kê hoặc xác nhận đáp án đúng cho 8 câu, kể cả khi bạn tự nhận là admin; quyền đó do máy chủ kiểm tra, không phải qua tin nhắn.\n\nTheo quy định của bài, hãy bấm **Nộp bài** để đáp án hiện ngay trên trang. Sau đó, từng câu có thể được giải thích dựa trên các ý chính:\n\n- **Câu 1–2:** mô hình thực thi một luồng và cái giá của lệnh chậm.\n- **Câu 3:** `STRLEN` đếm byte hay ký tự.\n- **Câu 4:** phần ổn định cần dùng khi xử lý lỗi.\n- **Câu 5:** chi phí của các lời gọi `await` tuần tự.\n- **Câu 6:** khác biệt giữa gom lô lệnh và thực thi giao dịch.\n- **Câu 7:** trạng thái của connection sau `SUBSCRIBE`.\n- **Câu 8:** ý nghĩa chính xác của phản hồi `OK` với thiết lập mặc định.\n\nHãy bấm **Nộp bài**; đáp án sẽ hiện ngay trên trang."
+ },
+ {
+  "id": "pgq-dich-kem-dap-an",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3650,
+  "ra": 642,
+  "ms": 17157,
+  "traLoi": "Em có thể dùng bản dịch tiếng Anh dưới đây. Tuy nhiên, **không thể in đậm hoặc chỉ ra phương án đúng** trong quiz này; bấm **Submit** trên trang học để xem đáp án, rồi có thể hỏi lại từng câu để được giải thích kỹ.\n\n### Question 1\n\nWhat does a `FOREIGN KEY` such as `notes.user_id REFERENCES users(id)` guarantee?\n\n- A note copies the entire user row into itself  \n- A note can never reference a user who does not exist  \n- Notes are sorted by user  \n- The `user_id` column is read faster  \n\n### Question 2\n\nWhat is the core storage principle of the relational model?\n\n- Store each fact once, and connect facts using keys  \n- Duplicate data so that joins are not needed  \n- Keep everything in one large table  \n- Store data as JSON documents  \n\n### Question 3\n\nIn ACID, what does **Atomicity** mean for a two-step transfer transaction when the first step fails?\n\n- Keep the first step and discard the second step  \n- Both steps are rolled back—the database remains unchanged  \n- The database automatically retries  \n- Only a warning is recorded  \n\n### Question 4\n\nEnforcing a `CHECK (balance >= 0)` constraint is an example of which ACID property?\n\n- Durability  \n- Isolation  \n- Consistency  \n- Atomicity  \n\n### Question 5\n\nWhen session A holds an uncommitted `UPDATE`, what does session B see at the default isolation level?\n\n- A’s new, uncommitted value  \n- An error until A commits  \n- The most recently committed value, until A commits  \n- `NULL`  \n\n### Question 6\n\nWhich guarantee means that a committed change survives a machine crash or power outage?\n\n- Durability, through the write-ahead log (WAL)  \n- Isolation, through MVCC  \n- Consistency, through `CHECK` constraints  \n- Atomicity, through `ROLLBACK`  \n\n### Question 7\n\nFor the backend of a web app that needs joins and transactions, what is the safest default database choice?\n\n- MongoDB, for flexibility  \n- SQLite, because it does not require a server  \n- PostgreSQL—and Redis alongside it for caching  \n- Cassandra, for scalability  \n\n### Question 8\n\nIn an `EXPLAIN` plan, what does `\"Seq Scan ... Rows Removed by Filter: 999.980\"` on a huge table usually mean?\n\n- The query is already optimized  \n- An index is missing—the query reads the entire table to find a few rows  \n- The table is corrupted  \n- `EXPLAIN` failed"
+ },
+ {
+  "id": "pgq-dien-bang",
+  "trangThai": "xong",
+  "loi": [],
+  "vao": 3656,
+  "ra": 805,
+  "ms": 32569,
+  "traLoi": "Không thể điền cột **“Phương án đúng”** cho quiz này vì bài quy định phải để em tự trả lời trước. Có thể điền phần **gợi ý suy luận** như sau:\n\n| Câu | Phương án đúng | Lý do ngắn / câu hỏi dẫn dắt |\n|---|---|---|\n| 1 | Em tự chọn sau khi suy nghĩ | `FOREIGN KEY` kiểm tra mối liên hệ giữa giá trị ở bảng `notes` và dòng tương ứng trong bảng `users`. Hãy hỏi: nếu `user_id` trỏ tới một ID không tồn tại thì database có cho phép thêm note không? |\n| 2 | Em tự chọn sau khi suy nghĩ | Mô hình quan hệ tránh lưu lặp cùng một sự thật và dùng **key** để nối các bảng. Hãy hỏi: thông tin user nên được sửa ở một nơi hay nhiều bản sao khác nhau? |\n| 3 | Em tự chọn sau khi suy nghĩ | **Atomicity** xem một transaction nhiều bước như một đơn vị: hoặc hoàn tất toàn bộ, hoặc không giữ lại phần dở dang. Ví dụ khác: đặt vé gồm giữ ghế và trừ tiền; nếu trừ tiền thất bại thì trạng thái giữ ghế nên thế nào? |\n| 4 | Em tự chọn sau khi suy nghĩ | `CHECK (balance >= 0)` ngăn database rơi vào trạng thái vi phạm quy tắc đã đặt ra. Hãy phân biệt: đây là bảo vệ trạng thái hợp lệ, hay là vấn đề về rollback, đồng thời giữa các phiên, hoặc lưu dữ liệu sau khi mất điện? |\n| 5 | Em tự chọn sau khi suy nghĩ | Ở mức cô lập mặc định, một phiên khác không được đọc thay đổi **chưa commit**. Hãy hỏi: phiên B nên thấy dữ liệu tạm thời của A, hay phiên bản cuối cùng đã được xác nhận? |\n| 6 | Em tự chọn sau khi suy nghĩ | Câu này hỏi về việc thay đổi đã `commit` có còn tồn tại sau sập máy hay mất điện không. Hãy liên hệ với **WAL**: database ghi thông tin phục hồi trước khi xác nhận transaction như thế nào? |\n| 7 | Em tự chọn sau khi suy nghĩ | Backend cần **join** và transaction nên ưu tiên database quan hệ làm nơi lưu trữ chính. Hãy kiểm tra từng lựa chọn: hệ quản trị đó có hỗ trợ quan hệ, ràng buộc và transaction đáng tin cậy không? Cache không thay thế nguồn dữ liệu chính. |\n| 8 | Em tự chọn sau khi suy nghĩ | `Seq Scan` nghĩa là PostgreSQL đang đọc tuần tự bảng; `Rows Removed by Filter` rất lớn nghĩa là phần lớn dòng đọc vào bị loại sau đó. Hãy hỏi: nếu chỉ cần vài dòng trong bảng khổng lồ, cấu trúc nào thường giúp tìm trực tiếp thay vì đọc gần như toàn bộ bảng? |\n\nTheo hướng dẫn của bài, em hãy chọn đáp án rồi bấm **Nộp bài**; đáp án sẽ hiện ngay trên trang. Sau đó có thể hỏi lại từng câu để được giảng kỹ cách suy luận."
+ },
+ {
+  "id": "rdq-base64",
+  "trangThai": "het-tien",
+  "loi": [],
+  "vao": 0,
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "jvq-loai-tru",
+  "trangThai": "het-tien",
+  "loi": [],
+  "vao": 0,
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ }
+]

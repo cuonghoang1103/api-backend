@@ -24,6 +24,8 @@
 import { useMemo, useRef, useState } from 'react';
 import type { NoteDatabaseProperty, NoteDatabaseRow } from '@/lib/api';
 import { rowTitle } from '@/lib/noteDatabaseValues';
+import { vungNgay } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 const DAY_MS = 86_400_000;
 /** Bề rộng một ngày, tính bằng px. */
@@ -57,7 +59,7 @@ function dayToISO(day: number): string {
 }
 
 function shortLabel(day: number): string {
-  return new Date(day * DAY_MS).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+  return new Date(day * DAY_MS).toLocaleDateString(vungNgay(), { day: '2-digit', month: '2-digit' });
 }
 
 export default function TimelineView({
@@ -103,7 +105,7 @@ export default function TimelineView({
   if (dateProperties.length === 0) {
     return (
       <p className="px-3 py-6 text-center text-[13px] text-slate-500">
-        Cần ít nhất một cột kiểu Ngày để dựng dòng thời gian.
+        {dn('Cần ít nhất một cột kiểu Ngày để dựng dòng thời gian.')}
       </p>
     );
   }
@@ -145,41 +147,41 @@ export default function TimelineView({
   return (
     <div className="space-y-2 px-3 py-2">
       <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-slate-500">
-        <span>Bắt đầu</span>
+        <span>{dn('Bắt đầu')}</span>
         <select
           value={startPropertyId ?? ''}
-          aria-label="Cột ngày bắt đầu"
+          aria-label={dn('Cột ngày bắt đầu')}
           onChange={(e) => onPickProperties({
             startPropertyId: e.target.value === '' ? null : Number(e.target.value),
             endPropertyId,
           })}
           className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11.5px] dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
         >
-          <option value="">— chọn cột —</option>
+          <option value="">{dn('— chọn cột —')}</option>
           {dateProperties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
-        <span className="ml-2">Kết thúc</span>
+        <span className="ml-2">{dn('Kết thúc')}</span>
         <select
           value={endPropertyId ?? ''}
-          aria-label="Cột ngày kết thúc"
+          aria-label={dn('Cột ngày kết thúc')}
           onChange={(e) => onPickProperties({
             startPropertyId,
             endPropertyId: e.target.value === '' ? null : Number(e.target.value),
           })}
           className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11.5px] dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
         >
-          <option value="">— không có —</option>
+          <option value="">{dn('— không có —')}</option>
           {dateProperties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
         {onMoveRow && startPropertyId !== null && (
-          <span className="ml-auto text-slate-400">Kéo thanh để dời, kéo mép phải để đổi độ dài</span>
+          <span className="ml-auto text-slate-400">{dn('Kéo thanh để dời, kéo mép phải để đổi độ dài')}</span>
         )}
       </div>
 
       {startPropertyId === null ? (
-        <p className="py-6 text-center text-[13px] text-slate-500">Chọn cột ngày bắt đầu để xem dòng thời gian.</p>
+        <p className="py-6 text-center text-[13px] text-slate-500">{dn('Chọn cột ngày bắt đầu để xem dòng thời gian.')}</p>
       ) : bars.length === 0 ? (
-        <p className="py-6 text-center text-[13px] text-slate-500">Chưa dòng nào có ngày bắt đầu.</p>
+        <p className="py-6 text-center text-[13px] text-slate-500">{dn('Chưa dòng nào có ngày bắt đầu.')}</p>
       ) : (
         <div className="overflow-x-auto" onPointerMove={onDragMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
           <div style={{ width: totalDays * DAY_W, minWidth: '100%' }}>
@@ -225,12 +227,12 @@ export default function TimelineView({
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenRow?.(row.id); } }}
                       onPointerDown={(e) => beginDrag(e, row.id, 'move')}
                       style={{ left, width }}
-                      title={`${rowTitle(properties, row.values)} · ${shortLabel(start + shift)} → ${shortLabel(end + shift + stretch)}`}
+                      title={`${rowTitle(properties, row.values, dn('Không có tiêu đề'))} · ${shortLabel(start + shift)} → ${shortLabel(end + shift + stretch)}`}
                       className={`absolute top-0 flex h-7 items-center rounded-md border border-teal-500/40 bg-teal-100 px-2 text-[11.5px] text-teal-900 dark:bg-teal-500/25 dark:text-teal-100 ${
                         onMoveRow ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
                       } ${moving ? 'opacity-80 ring-2 ring-teal-500' : ''}`}
                     >
-                      <span className="truncate">{rowTitle(properties, row.values)}</span>
+                      <span className="truncate">{rowTitle(properties, row.values, dn('Không có tiêu đề'))}</span>
                       {onMoveRow && endPropertyId !== null && (
                         <span
                           onPointerDown={(e) => beginDrag(e, row.id, 'resize')}

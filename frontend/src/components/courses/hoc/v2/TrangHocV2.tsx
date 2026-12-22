@@ -64,9 +64,7 @@ export interface TrangHocV2Props {
   setExpandedSections: Dispatch<SetStateAction<Set<number>>>;
   toggleSection: (id: number) => void;
   lessonDuration: (lesson: { id: number; videoDurationSeconds?: number }) => number;
-  sectionDuration: (section: {
-    lessons?: Array<{ id: number; videoDurationSeconds?: number }>;
-  }) => number;
+  sectionDuration: (section: { totalDurationSeconds?: number }) => number;
   videoTracks: LessonVideoTrack[];
   activeTrack: VideoTrackKey | null;
   activeVideo: LessonVideoTrack | null;
@@ -75,12 +73,13 @@ export interface TrangHocV2Props {
   resumeAt: number;
   dangKyPlayer: (h: BoDieuKhienVideoV2) => () => void;
   savePosition: (seconds: number, force?: boolean) => void;
-  reportDuration: (lessonId: number, seconds: number) => void;
   layGiayVideo: () => number | null;
   tuaToiMoc: (giay: number, track: VideoTrackKey | null) => void;
   khungVideoRef: RefObject<HTMLDivElement>;
   khungNoiDungRef: RefObject<HTMLDivElement>;
   daDangNhap: boolean;
+  /** Khách / chưa ghi danh: chỉ mở bài học thử, giấu mọi thứ cần tài khoản. */
+  xemThu: boolean;
   certificate: { id: number; certificateNumber: string } | null;
   redeemCode: { code: string; expiresAt: string | null } | null;
   redeeming: boolean;
@@ -126,6 +125,7 @@ export default function TrangHocV2({
   expandedSections,
   toggleSection,
   lessonDuration,
+  sectionDuration,
   videoTracks,
   activeTrack,
   activeVideo,
@@ -134,12 +134,12 @@ export default function TrangHocV2({
   resumeAt,
   dangKyPlayer,
   savePosition,
-  reportDuration,
   layGiayVideo,
   tuaToiMoc,
   khungVideoRef,
   khungNoiDungRef,
   daDangNhap,
+  xemThu,
   certificate,
   redeemCode,
   redeeming,
@@ -400,6 +400,7 @@ export default function TrangHocV2({
         setLocale={setLocale}
         h={h}
         overallProgress={overallProgress}
+        xemThu={xemThu}
         prevLesson={prevLesson}
         nextLesson={nextLesson}
         onChonBai={chonBaiV2}
@@ -432,8 +433,10 @@ export default function TrangHocV2({
               soBaiXong={soBaiXong}
               tongBai={tongBai}
               overallProgress={overallProgress}
+              xemThu={xemThu}
               isCompleted={isCompleted}
               lessonDuration={lessonDuration}
+              sectionDuration={sectionDuration}
               expandedSections={expandedSections}
               toggleSection={toggleSection}
               onChonBai={chonBaiV2}
@@ -473,12 +476,12 @@ export default function TrangHocV2({
             resumeAt={resumeAt}
             dangKyPlayer={dangKyPlayer}
             savePosition={savePosition}
-            reportDuration={reportDuration}
             layGiayVideo={layGiayVideo}
             tuaToiMoc={tuaToiMoc}
             khungVideoRef={khungVideoRef}
             khungNoiDungRef={khungNoiDungRef}
             daDangNhap={daDangNhap}
+            xemThu={xemThu}
             certificate={certificate}
             redeemCode={redeemCode}
             redeeming={redeeming}
@@ -549,8 +552,10 @@ export default function TrangHocV2({
                 soBaiXong={soBaiXong}
                 tongBai={tongBai}
                 overallProgress={overallProgress}
+                xemThu={xemThu}
                 isCompleted={isCompleted}
                 lessonDuration={lessonDuration}
+                sectionDuration={sectionDuration}
                 expandedSections={expandedSections}
                 toggleSection={toggleSection}
                 onChonBai={chonBaiV2}
@@ -609,6 +614,7 @@ export default function TrangHocV2({
           slug={slug}
           h={h}
           daXong={isCompleted(currentLesson.id)}
+          xemThu={xemThu}
           savingProgress={savingProgress}
           prevLesson={prevLesson}
           nextLesson={nextLesson}

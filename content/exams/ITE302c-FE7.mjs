@@ -624,7 +624,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are pitfalls in communicating risks to the organization? (Select two.)</p></div><div class=\"ml-vi\"><p>Điều nào sau đây là những cạm bẫy khi truyền đạt rủi ro tới tổ chức? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q26.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q27.png",
           "options": [
             {
               "text": "Not paying attention to the flow of messaging.|||Không chú ý đến luồng của thông điệp."
@@ -649,7 +649,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which team typically oversees penetration test operations and adherence to the rules of engagement (RoE)?</p></div><div class=\"ml-vi\"><p>Đội nào thường giám sát các hoạt động kiểm tra xâm nhập và việc tuân thủ bộ quy tắc giao ước (RoE)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q27.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q28.png",
           "options": [
             {
               "text": "Purple team|||Đội tím (Purple team)"
@@ -673,7 +673,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>If you are attempting to build a new framework for the research and development (R&amp;D) of AI, which of the following frameworks might you look at first for its emphasis in this area?</p></div><div class=\"ml-vi\"><p>Nếu bạn đang cố gắng xây dựng một khung mới cho việc nghiên cứu và phát triển (R&amp;D) AI, khung nào sau đây bạn nên xem xét đầu tiên vì trọng tâm của nó trong lĩnh vực này?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q28.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q29.png",
           "options": [
             {
               "text": "The Beijing AI Principles|||Beijing AI Principles"
@@ -697,7 +697,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following is an ethical benefit of incorporating fair competition considerations in a data-driven technology ecosystem?</p></div><div class=\"ml-vi\"><p>Điều nào sau đây là lợi ích đạo đức của việc đưa các cân nhắc về cạnh tranh công bằng vào hệ sinh thái công nghệ dựa trên dữ liệu?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q29.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q30.png",
           "options": [
             {
               "text": "Lowering product and service costs for the users|||Giảm chi phí sản phẩm và dịch vụ cho người dùng"
@@ -721,7 +721,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>You have a dataset of customers that includes each customer&#39;s gender, location, and other personal attributes. The label you are trying to predict is how much sales revenue each customer is likely to generate for the business based on these attributes. What type of machine learning outcome is this problem suited for?</p></div><div class=\"ml-vi\"><p>Bạn có một tập dữ liệu khách hàng bao gồm giới tính, vị trí và các thuộc tính cá nhân khác của mỗi khách hàng. Nhãn bạn đang cố gắng dự đoán là doanh thu mà mỗi khách hàng có khả năng tạo ra cho doanh nghiệp dựa trên các thuộc tính này. Loại kết quả học máy nào phù hợp với bài toán này?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q30.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q31.png",
           "options": [
             {
               "text": "Classification|||Phân loại (Classification)"
@@ -745,7 +745,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are potential training data inadequacies that you should communicate to your users in support of transparency? (Select two.)</p></div><div class=\"ml-vi\"><p>Điều nào sau đây là những thiếu sót tiềm ẩn của dữ liệu huấn luyện mà bạn nên truyền đạt cho người dùng để hỗ trợ tính minh bạch? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q31.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q32.png",
           "options": [
             {
               "text": "The amount of time it took to collect the data.|||Thời gian đã dùng để thu thập dữ liệu."
@@ -770,7 +770,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>An ethical impact assessment is ______</p></div><div class=\"ml-vi\"><p>Đánh giá tác động đạo đức (ethical impact assessment) là ______</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q32.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q33.png",
           "options": [
             {
               "text": "Focused on identifying the causes of past errors.|||Tập trung vào việc xác định nguyên nhân của các lỗi trong quá khứ."
@@ -794,7 +794,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>If you are doing an analysis of data to determine which of several small businesses you should purchase to gain the maximum benefit to your overall company finances, what type of analysis are you doing?</p></div><div class=\"ml-vi\"><p>Nếu bạn đang phân tích dữ liệu để xác định nên mua doanh nghiệp nhỏ nào trong số nhiều doanh nghiệp để đạt lợi ích tối đa cho tài chính tổng thể của công ty, bạn đang thực hiện loại phân tích nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q33.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q34.png",
           "options": [
             {
               "text": "Prescriptive|||Kê đơn (Prescriptive)"
@@ -818,7 +818,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which school of philosophical thought primarily advocates for the greatest good for the greatest amount of people?</p></div><div class=\"ml-vi\"><p>Trường phái tư tưởng triết học nào chủ yếu ủng hộ điều tốt đẹp nhất cho số lượng người nhiều nhất?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q34.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q35.png",
           "options": [
             {
               "text": "Deontology|||Đạo đức học nghĩa vụ (Deontology)"
@@ -842,7 +842,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are tools of an effective media communication plan? (Select two.)</p></div><div class=\"ml-vi\"><p>Công cụ nào sau đây thuộc về một kế hoạch truyền thông báo chí hiệu quả? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q35.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q36.png",
           "options": [
             {
               "text": "Public education campaign|||Chiến dịch giáo dục cộng đồng"
@@ -867,7 +867,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following elements should be communicated with end users when negotiating ethical access to a user&#39;s data? (Select two.)</p></div><div class=\"ml-vi\"><p>Yếu tố nào sau đây cần được truyền đạt với người dùng cuối khi thương lượng về việc truy cập dữ liệu người dùng một cách có đạo đức? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q36.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q37.png",
           "options": [
             {
               "text": "The monetary value of that data|||Giá trị tiền tệ của dữ liệu đó"
@@ -892,7 +892,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following describe corporate hegemony? (Select two.)</p></div><div class=\"ml-vi\"><p>Điều nào sau đây mô tả quyền bá chủ doanh nghiệp (corporate hegemony)? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q37.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q38.png",
           "options": [
             {
               "text": "Locking out smaller players, leading to monopolies or cartels|||Loại các đối thủ nhỏ hơn ra khỏi cuộc chơi, dẫn đến độc quyền hoặc liên minh độc quyền"
@@ -917,7 +917,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>What does it mean to say that human rights are inalienable? (Select two.)</p></div><div class=\"ml-vi\"><p>Nói rằng quyền con người là bất khả xâm phạm (inalienable) nghĩa là gì? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q38.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q39.png",
           "options": [
             {
               "text": "Inalienable rights are inherent in all human beings.|||Quyền bất khả xâm phạm là vốn có ở mọi con người."
@@ -942,7 +942,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are common key performance indicators (KPIs) within dashboards of data-driven systems? (Select two.)</p></div><div class=\"ml-vi\"><p>Chỉ số hiệu suất chính (KPI) nào sau đây thường xuất hiện trong bảng điều khiển (dashboard) của hệ thống dựa trên dữ liệu? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q39.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q40.png",
           "options": [
             {
               "text": "Operating cashflow forecast|||Dự báo dòng tiền hoạt động"
@@ -967,7 +967,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>What is the primary purpose of obtaining feedback about an ethical crisis?</p></div><div class=\"ml-vi\"><p>Mục đích chính của việc thu thập phản hồi về một cuộc khủng hoảng đạo đức là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q40.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q41.png",
           "options": [
             {
               "text": "To demonstrate compliance|||Để chứng minh sự tuân thủ"
@@ -991,7 +991,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>What is the Turing test used for?</p></div><div class=\"ml-vi\"><p>Phép thử Turing (Turing test) được dùng để làm gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q41.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q42.png",
           "options": [
             {
               "text": "To test whether an AI system is availability.|||Để kiểm tra một hệ thống AI có sẵn sàng hay không."
@@ -1015,7 +1015,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>How do AI and other data-driven technologies use probability?</p></div><div class=\"ml-vi\"><p>AI và các công nghệ dựa trên dữ liệu khác sử dụng xác suất như thế nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q42.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q43.png",
           "options": [
             {
               "text": "By determining the objective likelihood of some event happening|||Bằng cách xác định khả năng khách quan của một sự kiện xảy ra"
@@ -1039,7 +1039,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are consequences of saying that someone or something has moral agency? (Select two.)</p></div><div class=\"ml-vi\"><p>Điều nào sau đây là hệ quả của việc nói rằng ai đó hoặc thứ gì đó có năng lực đạo đức (moral agency)? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q43.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q44.png",
           "options": [
             {
               "text": "The moral agent is capable of determining right and wrong.|||Tác nhân đạo đức có khả năng phân biệt đúng sai."
@@ -1064,7 +1064,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following is an example of applied ethics?</p></div><div class=\"ml-vi\"><p>Điều nào sau đây là ví dụ của đạo đức học ứng dụng (applied ethics)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q44.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q45.png",
           "options": [
             {
               "text": "Virtue ethics|||Đạo đức học đức hạnh"
@@ -1088,7 +1088,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>What is ambient intelligence?</p></div><div class=\"ml-vi\"><p>Trí tuệ môi trường xung quanh (ambient intelligence) là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q45.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q46.png",
           "options": [
             {
               "text": "Linked IOT technology that conducts covert surveillance for the government on the people within its environment.|||Công nghệ IOT liên kết thực hiện giám sát bí mật cho chính phủ đối với những người trong môi trường đó."
@@ -1112,7 +1112,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following is a technique used by the Python tool Alibi to produce a subset of features that will usually result in the same model prediction?</p></div><div class=\"ml-vi\"><p>Kỹ thuật nào sau đây được công cụ Python Alibi sử dụng để tạo ra một tập con các đặc trưng thường dẫn đến cùng một dự đoán của mô hình?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q46.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q47.png",
           "options": [
             {
               "text": "Anchor Explanations|||Anchor Explanations"
@@ -1136,7 +1136,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>What is the fundamental attribution error?</p></div><div class=\"ml-vi\"><p>Lỗi quy kết cơ bản (fundamental attribution error) là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q47.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q48.png",
           "options": [
             {
               "text": "When you incorrectly assume a cause and effect relationship for two correlated variables.|||Khi bạn nhầm lẫn cho rằng có quan hệ nhân quả giữa hai biến có tương quan."
@@ -1160,7 +1160,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following would be the most beneficial stage to hold ethical risk reviews for a new project that your team is undertaking?</p></div><div class=\"ml-vi\"><p>Giai đoạn nào sau đây là có lợi nhất để tổ chức đánh giá rủi ro đạo đức cho một dự án mới mà nhóm bạn đang thực hiện?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q48.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q49.png",
           "options": [
             {
               "text": "Conception|||Hình thành ý tưởng (Conception)"
@@ -1184,7 +1184,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which type of entity are the OECD Principles on Artificial Intelligence mostly geared towards?</p></div><div class=\"ml-vi\"><p>Các Nguyên tắc AI của OECD (OECD Principles on Artificial Intelligence) chủ yếu hướng đến loại thực thể nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q49.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q50.png",
           "options": [
             {
               "text": "National governments|||Chính phủ quốc gia"
@@ -1208,7 +1208,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following describe important aspects in the role of an ethical AI engineer? Select two options.</p></div><div class=\"ml-vi\"><p>Điều nào sau đây mô tả các khía cạnh quan trọng trong vai trò của một kỹ sư AI có đạo đức? Chọn hai lựa chọn.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q50.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q51.png",
           "options": [
             {
               "text": "Cleaning and sorting data, and auditing for bias.|||Làm sạch và sắp xếp dữ liệu, và kiểm toán thiên lệch."
@@ -1233,7 +1233,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which type of bias causes people to trust an automated decision-making system (ADS) over a human&#39;s decision?</p></div><div class=\"ml-vi\"><p>Loại thiên kiến nào khiến con người tin tưởng hệ thống ra quyết định tự động (ADS) hơn là quyết định của con người?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q51.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q52.png",
           "options": [
             {
               "text": "Automation bias|||Thiên kiến tự động hoá (Automation bias)"
@@ -1257,7 +1257,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are desired qualities when choosing a spokesperson for your organization? (Select two.)</p></div><div class=\"ml-vi\"><p>Điều nào sau đây là những phẩm chất mong muốn khi chọn người phát ngôn cho tổ chức của bạn? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q52.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q53.png",
           "options": [
             {
               "text": "Defensive when challenged with difficult situations|||Phòng thủ khi bị thách thức bởi các tình huống khó khăn"
@@ -1282,7 +1282,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1887,
           "prompt": "<div class=\"ml-en\"><p>Which of the following situations would most likely require communication to external stakeholders? (Select two.)</p></div><div class=\"ml-vi\"><p>Tình huống nào sau đây có khả năng cao nhất cần truyền đạt tới các bên liên quan bên ngoài? (Chọn hai.)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q53.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q26.png",
           "options": [
             {
               "text": "The organization&#39;s change management strategy has been modified.|||Chiến lược quản lý thay đổi của tổ chức đã được sửa đổi."

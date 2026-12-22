@@ -81,11 +81,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // <html lang> do layout gốc viết cứng "vi" — cho nó đi theo ngôn ngữ đang
-  // hiển thị để trình đọc màn hình và :lang() đọc đúng.
+  // <html lang> đi theo ngôn ngữ đang hiển thị để trình đọc màn hình và :lang() đọc đúng. Layout gốc gửi "en",
+  // script trong localeBoot.ts đã đổi theo cookie trước lần vẽ đầu ⇒ chờ đọc xong cookie rồi mới ghi, không thì
+  // người dùng tiếng Việt bị kéo về "en" một nhịp.
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    if (isLoaded) document.documentElement.lang = locale;
+  }, [locale, isLoaded]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);

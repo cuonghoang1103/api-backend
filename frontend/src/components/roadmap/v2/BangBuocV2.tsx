@@ -639,10 +639,10 @@ export default function BangBuocV2({
                 </Badge>
               )}
               {isCurrent && <Badge tone="accent">{c.dangHoc}</Badge>}
-              {node.kind === 'alternative' && (
+              {(node.kind === 'alternative' || node.nhomChon) && (
                 <Badge tone="neutral">
                   <GitBranch size={12} aria-hidden="true" />
-                  <span>{c.tuyChon}</span>
+                  <span>{node.nhomChon ? c.chonMot : c.tuyChon}</span>
                 </Badge>
               )}
               {node.kind === 'info' && (

@@ -22,6 +22,8 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { Trash2 } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 interface Provider {
   name: string;
@@ -158,6 +160,7 @@ export const NoteEmbed = Node.create({
 });
 
 function EmbedView({ node, deleteNode, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const { src, ratio, provider } = node.attrs as Record<string, string>;
   return (
     <NodeViewWrapper className="note-embed" data-type="embed">
@@ -168,7 +171,7 @@ function EmbedView({ node, deleteNode, editor }: NodeViewProps) {
             và an toàn ở đây vì mọi nguồn đều nằm trong danh sách đóng. */}
         <iframe
           src={src}
-          title={provider ? `Nhúng ${provider}` : 'Nội dung nhúng'}
+          title={provider ? dn('Nhúng {0}', provider) : dn('Nội dung nhúng')}
           loading="lazy"
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"
@@ -176,7 +179,7 @@ function EmbedView({ node, deleteNode, editor }: NodeViewProps) {
         />
       </div>
       {editor.isEditable && (
-        <button type="button" className="note-embed__del" onClick={deleteNode} title="Xoá khối nhúng" aria-label="Xoá khối nhúng">
+        <button type="button" className="note-embed__del" onClick={deleteNode} title={dn('Xoá khối nhúng')} aria-label={dn('Xoá khối nhúng')}>
           <Trash2 size={14} />
         </button>
       )}

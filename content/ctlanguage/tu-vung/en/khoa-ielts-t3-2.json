@@ -14,7 +14,8 @@
       "cap": "B2",
       "viDu": "A memorial to the soldiers stands in the centre of the park.",
       "viDuNghia": "Đài tưởng niệm những người lính nằm giữa công viên.",
-      "ghiChu": "a war memorial · a memorial to + người · memorial luôn gắn với người đã khuất; monument rộng hơn."
+      "ghiChu": "a war memorial · a memorial to + người · memorial luôn gắn với người đã khuất; monument rộng hơn.",
+      "anh": "ai-tu-dai-tuong-niem-e06c"
     },
     {
       "chu": "replica",
@@ -325,7 +326,8 @@
       "cap": "B2",
       "viDu": "You need a licence to run a restaurant.",
       "viDuNghia": "Bạn cần giấy phép để mở nhà hàng.",
-      "ghiChu": "a driving licence · Anh: licence (n) – license (v); Mỹ: license cho cả hai"
+      "ghiChu": "a driving licence · Anh: licence (n) – license (v); Mỹ: license cho cả hai",
+      "anh": "ai-tu-giay-phep-3061"
     },
     {
       "chu": "logic",
@@ -615,7 +617,8 @@
       "cap": "B2",
       "viDu": "Small and medium-sized enterprises employ most of the country's workers.",
       "viDuNghia": "Doanh nghiệp vừa và nhỏ sử dụng phần lớn lao động của đất nước.",
-      "ghiChu": "small and medium-sized enterprises (SMEs) · a state-owned / private enterprise · free enterprise"
+      "ghiChu": "small and medium-sized enterprises (SMEs) · a state-owned / private enterprise · free enterprise",
+      "anh": "ai-tu-doanh-nghiep-fc50"
     },
     {
       "chu": "corporation",
@@ -645,7 +648,8 @@
       "cap": "B2",
       "viDu": "The firm has an annual turnover of fifty million pounds.",
       "viDuNghia": "Công ty có doanh thu hằng năm năm mươi triệu bảng.",
-      "ghiChu": "annual turnover ≈ revenue · high staff turnover = nhân viên nghỉ nhiều · khác profit (doanh thu trừ chi phí)"
+      "ghiChu": "annual turnover ≈ revenue · high staff turnover = nhân viên nghỉ nhiều · khác profit (doanh thu trừ chi phí)",
+      "anh": "ai-tu-doanh-thu-91da"
     },
     {
       "chu": "market share",
@@ -1475,7 +1479,8 @@
       "cap": "B2",
       "viDu": "The number of overseas students has doubled in ten years.",
       "viDuNghia": "Số sinh viên nước ngoài đã tăng gấp đôi trong mười năm.",
-      "ghiChu": "overseas students / visitors / markets · study / work overseas (⚠️ không “in overseas”)"
+      "ghiChu": "overseas students / visitors / markets · study / work overseas (⚠️ không “in overseas”)",
+      "anh": "ai-tu-nuoc-ngoai-17d0"
     },
     {
       "chu": "trace",

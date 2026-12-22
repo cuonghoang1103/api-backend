@@ -9,7 +9,7 @@
  */
 import {
   STRONG_VERBS, WEAK_VERBS, BANNED_OPENERS, BUZZWORDS,
-  FIRST_PERSON, OUTCOME_HINTS, METRIC_RE, PASSIVE_RE, PRESENCE_PHRASES,
+  FIRST_PERSON, OUTCOME_HINTS, METRIC_RE, METRIC_VI_RE, STRONG_OPENER_VI, WEAK_OPENER_VI, BANNED_OPENERS_VI, PASSIVE_RE, PRESENCE_PHRASES,
 } from './lexicon.js';
 import { currentOverrides } from './overrideState.js';
 
@@ -55,16 +55,17 @@ function isWeakVerb(w: string): boolean {
 }
 
 export function lintBullet(raw: string): BulletVerdict {
-  const text = raw.trim();
+  const text = raw.normalize('NFC').trim();
+  const dau = text.replace(/^[\s\-•·*▪◦‣–—]+/, '');
   const lower = text.toLowerCase();
   const issues: BulletIssue[] = [];
 
-  const hasMetric = METRIC_RE.test(text);
+  const hasMetric = METRIC_RE.test(text) || METRIC_VI_RE.test(text);
   const hasOutcome = hasMetric || OUTCOME_HINTS.some((re) => re.test(text));
   const fw = firstWord(text);
-  const startsBanned = BANNED_OPENERS.find((p) => lower.startsWith(p));
-  const startsStrong = !startsBanned && isStrongVerb(fw);
-  const startsWeak = !startsBanned && isWeakVerb(fw);
+  const startsBanned = [...BANNED_OPENERS, ...BANNED_OPENERS_VI].find((p) => lower.startsWith(p));
+  const startsStrong = !startsBanned && (isStrongVerb(fw) || STRONG_OPENER_VI.test(dau));
+  const startsWeak = !startsBanned && !startsStrong && (isWeakVerb(fw) || WEAK_OPENER_VI.test(dau));
   // A "verb start" we recognize as neither strong nor weak, nor a banned phrase,
   // is treated as "no clear action verb" only if the first word isn't a known
   // verb form. We can't POS-tag deterministically, so we only flag the clear
@@ -81,7 +82,7 @@ export function lintBullet(raw: string): BulletVerdict {
     issues.push({
       code: 'weak-verb',
       severity: 'MINOR',
-      message: `Động từ mở đầu yếu ("${fw}"). Nếu bạn là người làm chính, dùng động từ mạnh hơn (built, led, owned…).`,
+      message: `Động từ mở đầu yếu ("${WEAK_OPENER_VI.exec(dau)?.[0].toLowerCase() ?? fw}"). Nếu bạn là người làm chính, dùng động từ mạnh hơn (xây dựng, thiết kế, tối ưu; built, led…).`,
     });
   } else if (startsNoVerb) {
     issues.push({

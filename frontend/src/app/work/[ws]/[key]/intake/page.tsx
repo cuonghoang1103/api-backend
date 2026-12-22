@@ -10,7 +10,7 @@ import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigat
 import { cn } from '@/lib/utils';
 import { workError, type ProjectConfig } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import IntakeView from '@/components/work/intake7b/IntakeView';
 import { wt } from '@/components/work/i18n';
@@ -65,7 +65,7 @@ function Inner() {
   const params = useParams<{ ws: string; key: string }>();
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
   if (config.role === 'CLIENT' || config.clientView) return <EmptyState title={wt('school.notAvail')} body={wt('c7b.teamOnly')} />;
   return <View config={config} pid={pid} />;
 }

@@ -1,4 +1,5 @@
 'use client';
+import { useL } from '@/components/chat/useL';
 
 /**
  * Nút mở màn nói chuyện.
@@ -16,13 +17,14 @@ export function NutSongAm({
   onClick: () => void;
   tone?: 'studio' | 'terminal';
 }) {
+  const L = useL();
   const mau = tone === 'terminal' ? '#22d3ee' : 'var(--studio-accent)';
   return (
     <button
       type="button"
       onClick={onClick}
-      title="Nói chuyện với CuongMini — rảnh tay, tự nghe tiếp sau mỗi câu"
-      aria-label="Mở màn nói chuyện"
+      title={L('Nói chuyện với CuongMini — rảnh tay, tự nghe tiếp sau mỗi câu', 'Talk to CuongMini hands-free. It keeps listening after each answer.')}
+      aria-label={L('Mở màn nói chuyện', 'Open voice chat')}
       className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2"
       style={{ background: mau }}
     >

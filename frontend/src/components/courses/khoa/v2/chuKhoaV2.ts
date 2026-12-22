@@ -53,29 +53,6 @@ export function thoiLuongVideo(giay: number, _nn?: NgonNgu): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-/** Chỉ hiện khi ≥ 1 giờ: "32 giờ" / "32 h"; dưới 1 giờ trả chuỗi rỗng. */
-export function thoiLuongGio(giay: number, nn: NgonNgu): string {
-  if (!giay || giay < 3600) return '';
-  const h = Math.round((giay / 3600) * 10) / 10;
-  return nn === 'en' ? `${h.toLocaleString('en-US')} h` : `${h.toLocaleString('vi-VN')} giờ`;
-}
-
-/** "1 giờ 20 phút" / "1 h 20 min" hoặc "45 phút" / "45 min" cho dòng tóm tắt chương (≥ 60 giây). */
-export function thoiLuongChuong(giay: number, nn: NgonNgu): string {
-  if (!giay || giay < 60) return '';
-  let h = Math.floor(giay / 3600);
-  let m = Math.round((giay % 3600) / 60);
-  if (m === 60) {
-    h += 1;
-    m = 0;
-  }
-  if (h > 0) {
-    if (nn === 'en') return m > 0 ? `${h} h ${m} min` : `${h} h`;
-    return m > 0 ? `${h} giờ ${m} phút` : `${h} giờ`;
-  }
-  return nn === 'en' ? `${m} min` : `${m} phút`;
-}
-
 const THANG_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 
 /** "12/2026" (vi) hoặc "Dec 2026" (en). */
@@ -153,6 +130,9 @@ export const CHU_KHOA_V2 = {
     tiepTheo: (ten: string) => `Tiếp theo: ${ten}`,
     truyCapQuanTri: 'Truy cập quản trị — không cần đăng ký',
     muaKhoaHoc: 'Mua khoá học',
+    nangCapPro: 'Xem gói Pro',
+    danhChoPro: 'Dành cho tài khoản Pro',
+    mienPhiToi: (ngay: string) => `Miễn phí tới ${ngay}`,
     ghiChuPayos: 'Thanh toán qua PayOS · QR / ATM / Visa',
     ghiChuGhiDanh: 'Bấm là ghi danh và vào bài đầu tiên.',
     ghiChuCanDangNhap: 'Đăng nhập để ghi danh và lưu tiến độ học.',
@@ -193,6 +173,7 @@ export const CHU_KHOA_V2 = {
     xemCaChuongTrinh: 'Xem cả chương trình →',
     vietDanhGia: 'Viết đánh giá',
     khongThayMoTa: 'Khoá học này không tồn tại hoặc chưa được xuất bản.',
+    loiTaiMoTa: 'Máy chủ hoặc mạng đang trục trặc. Bạn thử lại sau ít phút nhé.',
     dangTaiKhoa: 'Đang tải khoá học',
     phongLab: 'Phòng lab',
     duAnCuoiKhoa: 'Dự án cuối khoá',
@@ -219,6 +200,9 @@ export const CHU_KHOA_V2 = {
     tiepTheo: (ten: string) => `Next: ${ten}`,
     truyCapQuanTri: 'Admin access — no enrolment needed',
     muaKhoaHoc: 'Buy the course',
+    nangCapPro: 'See Pro',
+    danhChoPro: 'For Pro accounts',
+    mienPhiToi: (ngay: string) => `Free until ${ngay}`,
     ghiChuPayos: 'Pay with PayOS · QR / ATM / Visa',
     ghiChuGhiDanh: 'One click enrols you and opens the first lesson.',
     ghiChuCanDangNhap: 'Sign in to enrol and keep your progress.',
@@ -261,6 +245,7 @@ export const CHU_KHOA_V2 = {
     xemCaChuongTrinh: 'See the full programme →',
     vietDanhGia: 'Write a review',
     khongThayMoTa: 'This course does not exist or has not been published yet.',
+    loiTaiMoTa: 'The server or your connection is having trouble. Please try again in a few minutes.',
     dangTaiKhoa: 'Loading course',
     phongLab: 'Lab',
     duAnCuoiKhoa: 'Final project',

@@ -15,40 +15,50 @@ import type { ApiError } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { NutDangNhapMxh } from '@/components/auth/NutDangNhapMxh';
 import { Button, Card, Input } from '@/components/ui';
+import { CHU_DANG_NHAP, cauLoi, loiTuMayChu } from '@/components/auth/chuDangNhap';
+import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
+import { useTranslation } from '@/context/LocaleContext';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const registerSchema = z
   .object({
     username: z
       .string()
-      .min(3, 'Username must be at least 3 characters')
-      .max(50, 'Username max 50 characters')
-      .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers and underscore'),
-    email: z.string().email('Invalid email address'),
+      .min(3, 'tenNgan')
+      .max(50, 'tenDai')
+      .regex(/^[a-zA-Z0-9_]+$/, 'tenKyTu'),
+    email: z.string().email('email'),
     fullName: z.string().optional(),
     password: z
       .string()
-      .min(12, 'Password must be at least 12 characters')
-      .max(100, 'Password max 100 characters')
-      .regex(/[A-Z]/, 'Password must contain at least 1 uppercase letter')
-      .regex(/[a-z]/, 'Password must contain at least 1 lowercase letter')
-      .regex(/[0-9]/, 'Password must contain at least 1 number')
-      .regex(/[^A-Za-z0-9]/, 'Password must contain at least 1 special character'),
+      .min(12, 'mkDai')
+      .max(100, 'mkQuaDai')
+      .regex(/[A-Z]/, 'mkHoa')
+      .regex(/[a-z]/, 'mkThuong')
+      .regex(/[0-9]/, 'mkSo')
+      .regex(/[^A-Za-z0-9]/, 'mkDacBiet'),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: 'mkKhop',
     path: ['confirmPassword'],
   });
 
 type RegisterForm = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
+  useTieuDeTab('Đăng ký', 'Register');
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [backendError, setBackendError] = useState('');
   const [registeredEmail, setRegisteredEmail] = useState('');
+  const { locale } = useTranslation();
+  const laVi = locale === 'vi';
+  const t = CHU_DANG_NHAP[laVi ? 'vi' : 'en'];
+  const [quayVe, setQuayVe] = useState<string | null>(null);
+  useEffect(() => setQuayVe(duongQuayVe(new URLSearchParams(window.location.search))), []);
 
   // ─── CAPTCHA state ────────────────────────────────────────
   const [captchaSiteKey, setCaptchaSiteKey] = useState<string | null>(null);
@@ -69,11 +79,11 @@ export default function RegisterPage() {
   const password = watch('password');
 
   const passwordChecks = [
-    { label: 'At least 12 characters', ok: !!(password && password.length >= 12) },
-    { label: 'Contains uppercase letter (A-Z)', ok: !!(password && /[A-Z]/.test(password)) },
-    { label: 'Contains lowercase letter (a-z)', ok: !!(password && /[a-z]/.test(password)) },
-    { label: 'Contains a number (0-9)', ok: !!(password && /[0-9]/.test(password)) },
-    { label: 'Contains a special character (!@#$...)', ok: !!(password && /[^A-Za-z0-9]/.test(password)) },
+    { label: t.yeuCau.dai, ok: !!(password && password.length >= 12) },
+    { label: t.yeuCau.hoa, ok: !!(password && /[A-Z]/.test(password)) },
+    { label: t.yeuCau.thuong, ok: !!(password && /[a-z]/.test(password)) },
+    { label: t.yeuCau.so, ok: !!(password && /[0-9]/.test(password)) },
+    { label: t.yeuCau.dacBiet, ok: !!(password && /[^A-Za-z0-9]/.test(password)) },
   ];
 
   const allChecksPassed = passwordChecks.every((c) => c.ok);
@@ -128,16 +138,16 @@ export default function RegisterPage() {
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.success) {
-        const msg = json?.message || 'Something went wrong. Please try again.';
+        const msg = loiTuMayChu(t, laVi, res.status, json);
         setBackendError(msg);
         toast.error(msg);
         return;
       }
       setRegisteredEmail(data.email);
-      toast.success('Account created! Check your email to verify.');
+      toast.success(t.daTao);
     } catch (err: unknown) {
       const error = err as ApiError;
-      const msg = error.userFriendlyMessage || 'Something went wrong. Please try again.';
+      const msg = (laVi && error.userFriendlyMessage) || t.loi.chung;
       setBackendError(msg);
       toast.error(msg);
     } finally {
@@ -149,7 +159,7 @@ export default function RegisterPage() {
   if (registeredEmail) {
     // Use replace to allow back-button to skip this state
     if (typeof window !== 'undefined') {
-      router.replace(`/verify-otp?email=${encodeURIComponent(registeredEmail)}&resend=1`);
+      router.replace(`/verify-otp?email=${encodeURIComponent(registeredEmail)}&resend=1${quayVe ? `&callbackUrl=${encodeURIComponent(quayVe)}` : ''}`);
     }
     return (
       <div className="min-h-screen bg-ct-canvas flex items-center justify-center px-4 py-12">
@@ -176,15 +186,27 @@ export default function RegisterPage() {
             />
           </Link>
           <h1 className="font-ct-heading text-ct-h2 text-ct-text">
-            Create Account
+            {t.taoTk}
           </h1>
           <p className="text-ct-sm text-ct-text-2 mt-2">
-            Join the CuongThai community today
+            {t.taoTkPhu}
           </p>
         </div>
 
         {/* Form Card */}
         <Card padding="none" className="p-6 sm:p-8">
+          {/* Đặt trước cả biểu mẫu lẫn nút Google/GitHub/Apple: áp cho mọi cách đăng ký. */}
+          <p className="mb-5 text-ct-xs text-ct-text-2">
+            {locale === 'en' ? 'By signing up, with the form or with Google, GitHub or Apple, you agree to the ' : 'Bằng việc đăng ký, qua biểu mẫu hay Google, GitHub, Apple, bạn đồng ý với '}
+            <Link href="/dieu-khoan-su-dung" target="_blank" className="text-ct-accent-text underline underline-offset-4">
+              {locale === 'en' ? 'Terms of use' : 'Điều khoản sử dụng'}
+            </Link>
+            {locale === 'en' ? ' and the ' : ' và '}
+            <Link href="/chinh-sach-bao-mat" target="_blank" className="text-ct-accent-text underline underline-offset-4">
+              {locale === 'en' ? 'Privacy policy' : 'Chính sách bảo mật'}
+            </Link>
+            .
+          </p>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Backend error banner */}
             {backendError && (
@@ -195,11 +217,11 @@ export default function RegisterPage() {
 
             {/* Username */}
             <Input
-              label="Username"
+              label={t.tenDangNhap}
               type="text"
               placeholder="cuongthai"
               autoComplete="username"
-              error={errors.username?.message}
+              error={cauLoi(t, errors.username?.message)}
               {...register('username')}
             />
 
@@ -209,15 +231,15 @@ export default function RegisterPage() {
               type="email"
               placeholder="you@example.com"
               autoComplete="email"
-              error={errors.email?.message}
+              error={cauLoi(t, errors.email?.message)}
               {...register('email')}
             />
 
             {/* Full Name */}
             <Input
-              label="Full Name (optional)"
+              label={t.hoTen}
               type="text"
-              placeholder="John Doe"
+              placeholder={t.viDuTen}
               autoComplete="name"
               {...register('fullName')}
             />
@@ -225,17 +247,17 @@ export default function RegisterPage() {
             {/* Password */}
             <div>
               <Input
-                label="Password"
+                label={t.matKhau}
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Create a strong password"
+                placeholder={t.taoMk}
                 autoComplete="new-password"
-                error={errors.password?.message}
+                error={cauLoi(t, errors.password?.message)}
                 className="pr-12"
                 rightSlot={
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showPassword ? t.anMk : t.hienMk}
                     className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-ct-sm text-ct-text-3 hover:text-ct-text transition-colors ct-focus"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -264,17 +286,17 @@ export default function RegisterPage() {
 
             {/* Confirm Password */}
             <Input
-              label="Confirm Password"
+              label={t.mkLai}
               type={showConfirm ? 'text' : 'password'}
-              placeholder="Re-enter your password"
+              placeholder={t.mkLai}
               autoComplete="new-password"
-              error={errors.confirmPassword?.message}
+              error={cauLoi(t, errors.confirmPassword?.message)}
               className="pr-12"
               rightSlot={
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  aria-label={showConfirm ? 'Hide password' : 'Show password'}
+                  aria-label={showConfirm ? t.anMk : t.hienMk}
                   className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-ct-sm text-ct-text-3 hover:text-ct-text transition-colors ct-focus"
                 >
                   {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -297,7 +319,7 @@ export default function RegisterPage() {
             )}
             {captchaError && (
               <p className="text-ct-danger text-ct-sm text-center">
-                CAPTCHA verification failed. Please try again.
+                {t.captcha}
               </p>
             )}
 
@@ -310,7 +332,7 @@ export default function RegisterPage() {
               loading={isLoading}
               disabled={!allChecksPassed || !captchaReady}
             >
-              {isLoading ? 'Creating account...' : 'Create Account'}
+              {isLoading ? t.dangTao : t.taoTk}
             </Button>
           </form>
 
@@ -321,27 +343,27 @@ export default function RegisterPage() {
               <div className="w-full border-t border-ct-border" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-ct-surface px-3 text-ct-xs text-ct-text-3">or sign up with</span>
+              <span className="bg-ct-surface px-3 text-ct-xs text-ct-text-3">{t.hoacDangKy}</span>
             </div>
           </div>
 
-          <NutDangNhapMxh callbackUrl={() => '/oauth-callback'} />
+          <NutDangNhapMxh callbackUrl={() => kemQuayVe('/oauth-callback', quayVe, 'redirect')} />
 
           {/* Footer */}
           <p className="text-center text-ct-text-2 text-ct-sm mt-6">
-            Already have an account?{' '}
+            {t.daCo}{' '}
             <Link
-              href="/login"
+              href={kemQuayVe('/login', quayVe)}
               className="text-ct-accent-text hover:underline underline-offset-4 font-medium"
             >
-              Sign In
+              {t.dangNhap}
             </Link>
           </p>
         </Card>
 
         <p className="text-center mt-6">
           <Link href="/" className="text-ct-sm text-ct-text-3 hover:text-ct-text transition-colors">
-            ← Back to Home
+            ← {t.veTrangChu}
           </Link>
         </p>
       </motion.div>

@@ -49,7 +49,10 @@ const T = {
   aiConversations: ['AI conversations', 'Cuộc trò chuyện AI'],
   online: ['online', 'đang xem'],
   last7: ['last 7 days', '7 ngày qua'],
-  paidOrders: ['paid orders', 'đơn đã trả'],
+  // Nguồn số (services/commerceStats.service.ts): tiền = đơn shop + khoá học + Pro KHÔNG trả bằng điểm, không gồm nạp ví;
+  // số đơn và tỉ lệ hoàn tất chỉ đếm đơn SHOP tạo trong 30 ngày ⇒ có tiền mà "0 đơn shop" là đúng.
+  revenueSource: ['Shop + courses + Pro, excl. wallet top-ups', 'Shop + khoá học + Pro, không gồm nạp ví'],
+  paidOrders: ['paid shop orders', 'đơn shop đã trả'],
   posts: ['posts', 'bài viết'],
   messages: ['messages', 'tin nhắn'],
   vsYesterday: ['vs yesterday', 'so với hôm qua'],
@@ -77,7 +80,7 @@ const T = {
   transfersToConfirm: ['transfers to confirm', 'chuyển khoản chờ duyệt'],
   keyReplacements: ['key replacements', 'yêu cầu đổi key'],
   ordersAwaiting: ['orders awaiting payment', 'đơn chờ thanh toán'],
-  checkoutCompletion: ['checkout completion', 'đơn hoàn tất'],
+  checkoutCompletion: ['of shop orders completed', 'đơn shop hoàn tất'],
   today: ['Today', 'Hôm nay'],
   visitors: ['visitors', 'khách'],
   viewsUnit: ['views', 'lượt xem'],

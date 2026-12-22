@@ -25,6 +25,8 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 export type NotesTheme = 'dark' | 'brown' | 'light';
 
@@ -112,16 +114,18 @@ export function NotesThemeProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const nn = useNgonNguDn();
   const themeInfo = useMemo(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     switch (theme) {
       case 'dark':
-        return { label: 'Nền tối', icon: 'moon' as const };
+        return { label: dn('Nền tối'), icon: 'moon' as const };
       case 'brown':
-        return { label: 'Nền nâu ấm', icon: 'sun' as const };
+        return { label: dn('Nền nâu ấm'), icon: 'sun' as const };
       case 'light':
-        return { label: 'Nền trắng sáng', icon: 'sparkles' as const };
+        return { label: dn('Nền trắng sáng'), icon: 'sparkles' as const };
     }
-  }, [theme]);
+  }, [theme, nn]);
 
   const value = useMemo<NotesThemeContextValue>(
     () => ({ theme, setTheme, toggleTheme, themeInfo }),

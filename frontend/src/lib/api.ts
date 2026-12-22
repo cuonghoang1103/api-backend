@@ -1,6 +1,8 @@
 import axios, { type AxiosError, type AxiosInstance } from 'axios';
 import { lamMoiPhien, xuLyHetPhien } from '@/lib/hetPhien';
 import { baoNhacTuPhanHoi, vaiChoUrl } from './work-vai';
+import { gopLuotGoi } from './gopLuotGoi';
+import { cauQuaNhanh, giayPhaiCho, laTranChung } from './loiTam';
 import type { ApiResponse, AuthResponse, NoteFull, ChuongTrinhDaoTao } from '@/types';
 import type { ReactionType, ReactionBreakdown } from '@/types/social';
 import type { GopYKhoa, TrangGopYKhoa, GuiGopYKhoa, DoiChieuGopYKhoa } from '@/lib/gopYKhoa';
@@ -11,6 +13,16 @@ const DEFAULT_UPLOAD_CATEGORY = 'images';
 export type ApiError = AxiosError<ApiResponse<unknown>> & {
   userFriendlyMessage?: string;
 };
+
+const dangTiengViet = () => typeof document === 'undefined' || !document.documentElement.lang.startsWith('en');
+
+/** Chạm trần chung của web ⇒ MỘT thông báo cho cả trang (chục lượt gọi hỏng cùng lúc), nhắc lại tối đa mỗi 15 giây. */
+let baoQuaNhanhLuc = 0;
+function baoQuaNhanh(error: unknown): void {
+  if (typeof window === 'undefined' || !laTranChung(error) || Date.now() - baoQuaNhanhLuc < 15_000) return;
+  baoQuaNhanhLuc = Date.now();
+  void import('sonner').then(({ toast }) => toast.warning(cauQuaNhanh(giayPhaiCho(error), dangTiengViet()), { id: 'qua-nhanh', duration: 8000 }));
+}
 
 export function getFriendlyErrorMessage(error: ApiError): string {
   if (error.response) {
@@ -58,7 +70,7 @@ export function getFriendlyErrorMessage(error: ApiError): string {
       return 'This record already exists. Please use a different value.';
     }
     if (status === 422) return 'Invalid data. Please check your input.';
-    if (status === 429) return 'Too many requests. Please wait a moment.';
+    if (status === 429) return laTranChung(error) ? cauQuaNhanh(giayPhaiCho(error), dangTiengViet()) : (error.response.data?.message || cauQuaNhanh(giayPhaiCho(error), dangTiengViet()));
     if (status >= 500) return 'Server error. Please try again later.';
   }
 
@@ -196,6 +208,7 @@ api.interceptors.response.use(
   (response) => response,
   async (error: ApiError) => {
     error.userFriendlyMessage = getFriendlyErrorMessage(error);
+    baoQuaNhanh(error);
 
     const original = error.config as (typeof error.config & { _retried?: boolean; _mfaRetried?: boolean }) | undefined;
     const url = String(original?.url ?? '');
@@ -231,11 +244,17 @@ api.interceptors.response.use(
       original._retried = true;
       const kq = await lamMoiPhien();
       if (kq === 'ok') return api(original);
-      if (kq === 'het') void xuLyHetPhien();
+      if (kq === 'het') {
+        void xuLyHetPhien();
+        // Trang khoá học là trang CÔNG KHAI: cookie chết đã được /api/auth/refresh xoá ⇒ đọc lại như khách, không để trang trống.
+        if (original.method?.toLowerCase() === 'get' && url.startsWith('/courses/')) return api(original);
+      }
     }
     return Promise.reject(error);
   }
 );
+
+gopLuotGoi(api);
 
 export { api };
 
@@ -468,6 +487,8 @@ export interface RoadmapNodeT {
   lessons: RoadmapLessonT[] | null;
   /** Có bài đọc tự đủ — tải bằng roadmapApi.node khi mở bước. */
   hasBody: boolean;
+  /** Nhóm "chọn MỘT": các bước cùng khoá tính chung 1 bước. */
+  nhomChon?: string | null;
 }
 export type RoadmapLessonKind = 'slide' | 'video' | 'bai-doc' | 'quiz' | 'lab' | 'mo-phong' | 'code-lab' | 'trang';
 export interface RoadmapLessonT { href: string; ten: string; nguon?: string; kieu: RoadmapLessonKind; academy?: boolean; ma?: string }
@@ -1633,6 +1654,7 @@ export const projectsApi = {
  status?: string;
  category?: string;
  difficulty?: string;
+ gon?: 1; // 1 = chỉ trường của thẻ; bỏ cờ ⇒ kèm thân bài (chỉ app đã phát hành còn cần) — src/routes/project.routes.ts
  }) => api.get('/projects', { params }),
 
  getFeatured: (params?: { page?: number; size?: number }) =>
@@ -1869,7 +1891,7 @@ export const examApi = {
     api.get<{ data: ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null } }>(`/exams/${examId}/take`),
   // daoThuTu (12/12/2026): đảo thứ tự CÂU cho lượt mới; `thuTuCau` = id câu theo thứ tự hiển thị (null = giữ nguyên).
   start: (examId: number, opts?: { aiAssisted?: boolean; daoThuTu?: boolean }) =>
-    api.post<{ data: { attemptId: number; startedAt: string; expiresAt: string | null; resumed: boolean; aiAssisted: boolean; thuTuCau?: number[] | null; saved?: { answers: Record<string, unknown>; flags: number[]; idx: number; thuTuCau?: number[] | null } } }>(`/exams/${examId}/attempts`, opts),
+    api.post<{ data: { attemptId: number; startedAt: string; expiresAt: string | null; serverNow?: string; resumed: boolean; aiAssisted: boolean; thuTuCau?: number[] | null; saved?: { answers: Record<string, unknown>; flags: number[]; idx: number; thuTuCau?: number[] | null } } }>(`/exams/${examId}/attempts`, opts),
   // CuongMini — "Hiện đáp án" (không gọi AI) + hỏi AI (không stream, đường lùi).
   aiReveal: (attemptId: number, questionId: number) =>
     api.post<{ data: {
@@ -2082,12 +2104,11 @@ export const coursesApi = {
     category?: string;
     level?: string;
     academy?: string; // 'fpt' → only FPTU Academy courses; omit → only GENERAL
-    gon?: 1; // 1 = bản gọn cho trang danh sách (bỏ `sections`) — xem ghi chú dưới
+    gon?: 1; // danh sách luôn gọn (không có `sections`); cờ này còn cho cache công khai + isEnrolled = có dòng ghi danh
   }) => api.get('/courses', { params }),
 
-  // Report a lesson's measured video duration (0-fill only, server-side).
-  reportLessonDuration: (lessonId: number, seconds: number) =>
-    api.post(`/courses/lessons/${lessonId}/duration`, { seconds }),
+  /** Hiện khoá nào miễn phí / cần Pro — cấu hình ở /admin/quyen-khoa-hoc. */
+  quyenHoc: () => api.get<{ data: { proMoThemKhoa: boolean } }>('/courses/quyen-hoc'),
 
   getFeatured: (limit = 6) =>
     api.get('/courses/featured', { params: { limit } }),
@@ -2118,6 +2139,11 @@ export const coursesApi = {
 
   getProgress: (courseId: number) =>
     api.get(`/courses/${courseId}/progress`),
+
+  /** Máy chủ ghi lượt làm quiz trong bài: gia sư chỉ giảng kèm đáp án khi lượt mới nhất ĐÃ NỘP. */
+  startLessonQuiz: (lessonId: number) => api.post(`/courses/lessons/${lessonId}/quiz/start`),
+  submitLessonQuiz: (lessonId: number, answers: Record<string, number[]>) =>
+    api.post(`/courses/lessons/${lessonId}/quiz/submit`, { answers }),
 
   updateProgress: (courseId: number, data: {
     lessonId: number;

@@ -349,7 +349,7 @@ html.theme-dark .cl-pcard {
   border: 1px solid; border-radius: 999px;
   padding: 2px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.01em;
 }
-.cl-diff-chip[data-small] { padding: 0 7px; font-size: 10.5px; }
+.cl-diff-chip[data-small] { padding: 0 7px; font-size: 11px; }
 .cl-meta-chip {
   display: inline-flex; align-items: center; gap: 4px;
   border: 1px solid #e2e8f0; border-radius: 999px;
@@ -689,7 +689,7 @@ html.theme-dark .cl-toc-link:hover .cl-toc-title { color: var(--text-primary); t
 
 .cl-tab-badge {
   margin-left: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
-  display: inline-grid; place-items: center; font-size: 10.5px; font-weight: 700;
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 700;
   background: var(--bg-surface); color: var(--text-secondary);
 }
 .cl-mtab-kq { margin-left: 4px; font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 99px; background: #fee2e2; color: #b91c1c; }
@@ -964,15 +964,15 @@ html.theme-dark .cl-mon-diff > [data-d="HARD"] { color: #fca5a5; background: rgb
 .cl-sap-co-mon b { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; color: var(--text-primary); margin-right: 3px; }
 
 /* ————— Mục lục track: Lab / Deep Lab / PE trong chương + chip "Tự chấm" (đợt Academy 28/10/2026) ————— */
-.cl-toc-sub { padding: 10px 16px 2px; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); border-top: 1px dashed var(--border-color); }
-.cl-toc-num[data-kind] { width: auto; min-width: 36px; padding: 0 6px; font-size: 10px; font-weight: 800; letter-spacing: .05em; color: #fff; background: #0f172a; border-color: transparent; }
+.cl-toc-sub { padding: 10px 16px 2px; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); border-top: 1px dashed var(--border-color); }
+.cl-toc-num[data-kind] { width: auto; min-width: 36px; padding: 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: #fff; background: #0f172a; border-color: transparent; }
 .cl-toc-num[data-kind="deep-lab"] { background: #7c3aed; }
 .cl-toc-num[data-kind="pe"] { background: #dc2626; }
 .cl-toc-num[data-kind="project"] { background: #0d9488; }
 html.theme-dark .cl-toc-num[data-kind="lab"] { background: #e2e8f0; color: #0f172a; }
 .cl-toc-row[data-kind]:not([data-kind="practice"]) .cl-toc-title { font-weight: 700; }
 .cl-toc-cham, .cl-toc-kind {
-  display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap;
   color: #0f766e; background: color-mix(in srgb, #14b8a6 13%, var(--bg-card));
 }
 html.theme-dark .cl-toc-cham { color: #5eead4; }
@@ -980,7 +980,7 @@ html.theme-dark .cl-toc-cham { color: #5eead4; }
 .cl-toc-kind[data-kind="deep-lab"] { background: #7c3aed; } .cl-toc-kind[data-kind="pe"] { background: #dc2626; } .cl-toc-kind[data-kind="project"] { background: #0d9488; }
 html.theme-dark .cl-toc-kind[data-kind="lab"] { background: #e2e8f0; color: #0f172a; }
 .cl-toc-cokind { gap: 4px; margin-right: 6px; }
-.cl-toc-cokind > span { font-size: 9.5px; font-weight: 800; letter-spacing: .05em; padding: 1px 6px; border-radius: 5px; color: #fff; background: #0f172a; }
+.cl-toc-cokind > span { font-size: 11px; font-weight: 800; letter-spacing: .05em; padding: 1px 6px; border-radius: 5px; color: #fff; background: #0f172a; }
 .cl-toc-cokind > [data-kind="deep-lab"] { background: #7c3aed; } .cl-toc-cokind > [data-kind="pe"] { background: #dc2626; } .cl-toc-cokind > [data-kind="project"] { background: #0d9488; }
 html.theme-dark .cl-toc-cokind > [data-kind="lab"] { background: #e2e8f0; color: #0f172a; }
 .cl-toc-chprog { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; flex: none; }
@@ -996,8 +996,8 @@ html.theme-dark .cl-toc-cokind > [data-kind="lab"] { background: #e2e8f0; color:
 .cl-tp-video { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; text-decoration: underline; color: inherit; }
 @media (max-width: 899px) {
   .cl-home-hero { padding: 20px 16px 18px; gap: 14px; }
-  .cl-home-hero-r { grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 6px 12px; }
-  .cl-home-hero-r .cl-home-stat-h, .cl-home-hero-r .cl-home-stat-sub { grid-column: 1 / -1; }
+  /* Mỗi số liệu một dòng: hai cột làm "72 lộ trình · 12.339 đề" vỡ thành nhiều mảnh lệch hàng ở 375–500px. */
+  .cl-home-hero-r { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; gap: 6px; }
   .cl-home-stat b { font-size: 16px; }
 }
 /* `hidden sm:inline-flex` của Tailwind thua luật display ở trên (cùng độ đặc hiệu, tệp này nạp sau) ⇒ ghi rõ */

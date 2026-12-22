@@ -12,7 +12,7 @@
     {"chu":"ぎゅうにゅう","doc":"ぎゅうにゅう","nghia":"sữa bò","loai":"n","cap":"N5","capUoc":true,"nhom":"Bữa ăn & thói quen","viDu":"子はぎゅうにゅうが好きです。","viDuDoc":"こはぎゅうにゅうがすきです。","viDuNghia":"Con thích sữa bò.","anh":"glass-of-milk"},
     {"chu":"コーヒー","doc":"コーヒー","nghia":"cà phê","loai":"n","cap":"N5","nhom":"Bữa ăn & thói quen","viDu":"コーヒーを一杯ください。","viDuDoc":"コーヒーをいっぱいください。","viDuNghia":"Cho tôi một ly cà phê.","anh":"hot-beverage"},
     {"chu":"お弁当","doc":"おべんとう","nghia":"cơm hộp","loai":"n","cap":"N5","nhom":"Bữa ăn & thói quen","viDu":"今日は学校にお弁当を持って行きます。","viDuDoc":"きょうはがっこうにおべんとうをもっていきます。","viDuNghia":"Hôm nay tôi mang hộp cơm trưa đến trường.","anh":"bento-box"},
-    {"chu":"食事","doc":"しょくじ","nghia":"bữa ăn","loai":"n","cap":"N3","nhom":"Bữa ăn & thói quen","viDu":"食事の時間です。","viDuDoc":"しょくじのじかんです。","viDuNghia":"Đến giờ ăn rồi."},
+    {"chu":"食事","doc":"しょくじ","nghia":"bữa ăn","loai":"n","cap":"N3","nhom":"Bữa ăn & thói quen","viDu":"食事の時間です。","viDuDoc":"しょくじのじかんです。","viDuNghia":"Đến giờ ăn rồi.","anh":"ai-tu-bua-an-462b"},
     {"chu":"おかず","doc":"おかず","nghia":"món ăn kèm cơm","loai":"n","cap":"N2","nhom":"Bữa ăn & thói quen","viDu":"おかずは何がありましたか。","viDuDoc":"おかずはなにがありましたか。","viDuNghia":"Đã có những món ăn kèm nào vậy?","anh":"ai-tu-mon-an-kem-com-531e"},
     {"chu":"食欲","doc":"しょくよく","nghia":"cảm giác thèm ăn","loai":"n","cap":"N3","nhom":"Bữa ăn & thói quen","viDu":"今日は食欲がない。","viDuDoc":"きょうはしょくよくがない。","viDuNghia":"Hôm nay tôi không muốn ăn.","anh":"ai-tu-cam-giac-them-an-f06d"},
     {"chu":"お寿司","doc":"おすし","nghia":"sushi","loai":"n","cap":"N1","capUoc":true,"nhom":"Món ăn","viDu":"お寿司を食べに行きました。","viDuDoc":"おすしをたべにいきました。","viDuNghia":"Tôi đã đi ăn sushi.","anh":"sushi"},

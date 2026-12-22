@@ -3,6 +3,7 @@ import { getServerApiBaseUrl } from '@/lib/server-api'
 import { SHOP_ENABLED } from '@/lib/featureFlags'
 import { TYPES as AI_TEMPLATE_TYPES } from '@/lib/ai-templates/catalog'
 import { STAGES as PROCESS_STAGES } from '@/app/about/quy-trinh/data'
+import { khoaCongKhai, layMoiTrang, ngayThat, type Trang } from '@/lib/seo/sitemapData'
 
 /**
  * sitemap.xml — auto-generated at build time + ISR'd by Next.
@@ -19,6 +20,9 @@ import { STAGES as PROCESS_STAGES } from '@/app/about/quy-trinh/data'
  * Google's sitemap protocol (loc, lastModified, changeFrequency,
  * priority, plus optional images). We don't need to escape & to
  * &amp; — Next.js does that for us when it serialises to XML.
+ *
+ * lastModified (22/12/2026): chỉ ghi khi có ngày THẬT. Trang tĩnh, từ điển lệnh… không có ngày ⇒ bỏ hẳn; ghi "giờ hiện
+ * tại" ở mọi lượt gọi khiến Google bỏ qua lastmod của cả site. Khoá học và dự án cũng BỎ: xem ghi chú ở courseUrls.
  *
  * `revalidate = 3600` re-runs the data fetch every hour without
  * a full rebuild. Combined with Next's static caching, this means
@@ -38,51 +42,50 @@ export const dynamic = 'force-dynamic'
 type ListResp<T> = {
   success: boolean
   data: T[]
-  pagination?: { total: number; page: number; limit: number }
+  pagination?: { total: number; page: number; limit: number; totalPages?: number }
 }
 
-async function safeFetch<T>(path: string): Promise<T[]> {
+async function layTrang<T>(path: string, timeoutMs = 3000): Promise<Trang<T> | null> {
   try {
     const res = await fetch(`${getServerApiBaseUrl()}/api/v1${path}`, {
       // sitemap runs on the server, hitting the internal backend directly.
       headers: { 'User-Agent': 'cuongthai-sitemap/1.0' },
       cache: 'no-store',
-      signal: AbortSignal.timeout(3000), // 3s ceiling per fetch (was 8s)
+      signal: AbortSignal.timeout(timeoutMs), // 3s ceiling per fetch (was 8s)
     })
-    if (!res.ok) return []
+    if (!res.ok) return null
     const json = (await res.json()) as ListResp<T>
-    return Array.isArray(json.data) ? json.data : []
+    return Array.isArray(json.data) ? { data: json.data, totalPages: json.pagination?.totalPages ?? 1 } : null
   } catch (err) {
-    // Fail open — log to server console, return empty list, sitemap
+    // Fail open — log to server console, return nothing, sitemap
     // still serves the static pages. NEVER throws → the route never 500s.
     console.warn(`[sitemap] failed to fetch ${path}:`, (err as Error).message)
-    return []
+    return null
   }
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date()
+const safeFetch = async <T,>(path: string): Promise<T[]> => (await layTrang<T>(path))?.data ?? []
 
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Static pages ──────────────────────────────────────────
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${SITE_URL}/courses`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${SITE_URL}/academy`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${SITE_URL}/courses`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/academy`, changeFrequency: 'weekly', priority: 0.8 },
     // /shop only listed while the shop is enabled (lib/featureFlags.ts)
-    ...(SHOP_ENABLED ? [{ url: `${SITE_URL}/shop`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.9 }] : []),
-    { url: `${SITE_URL}/music`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    ...(SHOP_ENABLED ? [{ url: `${SITE_URL}/shop`, changeFrequency: 'daily' as const, priority: 0.9 }] : []),
+    { url: `${SITE_URL}/music`, changeFrequency: 'weekly', priority: 0.7 },
     // `/blog` is not listed: it 301s to /tech-trends since the two blogs were
     // merged (2026-08-05). A redirecting URL in a sitemap is a soft error.
     // Individual `/blog/<slug>` resource posts DO still resolve and are
     // emitted below.
-    { url: `${SITE_URL}/repos`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${SITE_URL}/projects`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${SITE_URL}/games`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${SITE_URL}/language`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/repos`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${SITE_URL}/projects`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${SITE_URL}/games`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE_URL}/language`, changeFrequency: 'weekly', priority: 0.7 },
     // Trang chủ app CT Language (17/11/2026) — trong mục My Language.
     ...['', '/tinh-nang', '/huong-dan', '/pro', '/cong-dong', '/cap-nhat', '/tro-giup', '/gioi-thieu'].map((d) => ({
       url: `${SITE_URL}/language/app${d}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: d ? 0.5 : 0.7,
     })),
@@ -94,47 +97,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     //
     // `/code-lab` là cửa vào của phần nội dung lớn nhất web: nó liên kết
     // xuống toàn bộ track và bài tập được liệt kê ở cuối hàm này.
-    { url: `${SITE_URL}/code-lab`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/algorithms`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/code-lab`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/algorithms`, changeFrequency: 'monthly', priority: 0.6 },
     // Phòng lab trực quan (28/10/2026): "Máy tính từ số 0" (CSI104/CEA201) và hệ điều hành.
-    { url: `${SITE_URL}/cpu-lab`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/os-lab`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/net-lab`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/interview`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${SITE_URL}/cv`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${SITE_URL}/hub`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/about/quy-trinh`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/cpu-lab`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/os-lab`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/net-lab`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/interview`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/cv`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/hub`, changeFrequency: 'weekly', priority: 0.5 },
+    { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/about/quy-trinh`, changeFrequency: 'monthly', priority: 0.5 },
     // Luồng "Studio doanh nghiệp" (bản 2, 01/10/2026): giới thiệu → nhận dự án → quy trình.
-    { url: `${SITE_URL}/about/studio`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/about/nhan-du-an`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/about/quy-trinh/to-chuc`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE_URL}/about/studio`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/about/nhan-du-an`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/about/quy-trinh/to-chuc`, changeFrequency: 'monthly', priority: 0.4 },
     ...PROCESS_STAGES.map((s) => ({
       url: `${SITE_URL}/about/quy-trinh/${s.slug}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.4,
     })),
-    { url: `${SITE_URL}/download`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/download`, changeFrequency: 'monthly', priority: 0.5 },
     // Trang chủ app CT Work (17/11/2026) — trang chủ + 6 trang con (không có /pro: CT Work không có gói riêng).
     ...['', '/tinh-nang', '/huong-dan', '/cong-dong', '/cap-nhat', '/tro-giup', '/gioi-thieu'].map((d) => ({
       url: `${SITE_URL}/ct-work${d}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: d ? 0.5 : 0.7,
     })),
     // Trang chủ app CT Courses (17/11/2026) — trang chủ + 7 trang con (có /pro: gói Pro dùng chung).
     ...['', '/tinh-nang', '/huong-dan', '/pro', '/cong-dong', '/cap-nhat', '/tro-giup', '/gioi-thieu'].map((d) => ({
       url: `${SITE_URL}/ct-courses${d}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: d ? 0.5 : 0.7,
     })),
     // CuongMini Code (extension VS Code/Cursor/…) + CLI — trang giới thiệu có deep link cài một cú bấm.
-    { url: `${SITE_URL}/ai-code`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/ai-code`, changeFrequency: 'monthly', priority: 0.6 },
     // CuongMini CLI (17/10/2026) — AI Code trong terminal: cài một dòng + hướng dẫn dùng cho máy mới tinh.
-    { url: `${SITE_URL}/cli`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/tools/image-to-doc`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE_URL}/cli`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/tools/image-to-doc`, changeFrequency: 'monthly', priority: 0.4 },
 
     // Sân chơi 3D. Trước đây KHÔNG có ở đây, và trên trang chủ nó lại nấp sau
     // một <button> không href (đã sửa trong PlaygroundGate.tsx) — nên thực tế
@@ -143,10 +143,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // /playground/index.html trong next.config.js, còn `/playground/` thì Next
     // bỏ dấu gạch chéo và 308 ngược lại — URL chuyển hướng trong sitemap là
     // một lỗi mềm của Search Console.
-    { url: `${SITE_URL}/playground`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/tech-trends`, lastModified: now, changeFrequency: 'daily', priority: 0.6 },
-    { url: `${SITE_URL}/voice`, lastModified: now, changeFrequency: 'daily', priority: 0.6 },
-    { url: `${SITE_URL}/forum`, lastModified: now, changeFrequency: 'daily', priority: 0.5 },
+    { url: `${SITE_URL}/playground`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/tech-trends`, changeFrequency: 'daily', priority: 0.6 },
+    { url: `${SITE_URL}/voice`, changeFrequency: 'daily', priority: 0.6 },
+    { url: `${SITE_URL}/forum`, changeFrequency: 'daily', priority: 0.5 },
     // (`/social` removed — that route 404s; the public feed lives at `/`.)
 
     // Kho AI Templates: liệt kê 10 trang DANH SÁCH, không liệt kê 1.877 trang
@@ -157,7 +157,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // (`/ai-templates` không có ở đây: nó 307 sang /ai-templates/skills.)
     ...AI_TEMPLATE_TYPES.map((t) => ({
       url: `${SITE_URL}/ai-templates/${t.slug}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
@@ -168,10 +167,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // fail-open (returns [] on error/timeout), so one slow or down API never
   // fails the sitemap — it still renders the static routes plus whatever data
   // came back. The route never throws / never 500s.
-  type CourseItem = { id: number | string; slug?: string; updatedAt?: string; createdAt?: string; thumbnailUrl?: string }
+  type CourseItem = { id: number | string; slug?: string; status?: string; isPublished?: boolean; thumbnailUrl?: string }
   type BlogItem = { id: number | string; slug?: string; updatedAt?: string; publishedAt?: string; createdAt?: string; thumbnailUrl?: string }
   type ShopItem = { id: number | string; slug?: string; updatedAt?: string; createdAt?: string; thumbnailUrl?: string }
-  type ProjectItem = { id: number | string; slug?: string; updatedAt?: string; createdAt?: string; thumbnailUrl?: string; thumbnail?: string }
+  type ProjectItem = { id: number | string; slug?: string; thumbnailUrl?: string; thumbnail?: string }
   type TechTrendItem = { id: number | string; slug?: string; updatedAt?: string; publishedAt?: string; createdAt?: string; coverImageUrl?: string }
   type GameItem = { id: number | string; slug?: string; status?: string; updatedAt?: string; createdAt?: string; coverImage?: string }
 
@@ -247,13 +246,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [[courses, posts, products, projects, techTrends, games], codeLab, tuDienLenh, khamPha] = await Promise.all([
     Promise.all([
-      safeFetch<CourseItem>('/courses?limit=100'),
+      // Khoá học: `size` (API không đọc `limit`) + lặp trang ⇒ đủ mọi khoá công khai của /courses. `gon=1` = chỉ thẻ.
+      // CỐ Ý không nộp môn Academy (`&academy=1`, 573 môn ngày 22/12/2026, nhiều môn mới có khung): cùng lý do với
+      // trang bài tập Code Lab ở cuối tệp — trang mỏng ăn hết lượt bò. Bot vẫn tới được qua /academy.
+      layMoiTrang((trang) => layTrang<CourseItem>(`/courses?gon=1&size=100&page=${trang}`)).then(khoaCongKhai),
       // `size`, not `limit` — the blog list endpoint ignores `limit` and falls
       // back to its default of 10, which would silently truncate the sitemap
       // once there are more than ten resource posts.
       safeFetch<BlogItem>('/blog/posts?size=100'),
-      safeFetch<ShopItem>('/shop/products?limit=100'),
-      safeFetch<ProjectItem>('/projects?limit=100'),
+      safeFetch<ShopItem>('/shop/products?size=100'),
+      layMoiTrang((trang) => layTrang<ProjectItem>(`/projects?gon=1&size=100&page=${trang}`)),
       safeFetch<TechTrendItem>('/tech-trends/articles?size=100'),
       safeFetch<GameItem>('/games'),
     ]),
@@ -262,25 +264,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fetchKhamPha(),
   ])
   const khamPhaUrls: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/kham-pha`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/kham-pha`, changeFrequency: 'weekly', priority: 0.7 },
     ...khamPha.map((v) => ({
       url: `${SITE_URL}/kham-pha/${v.slug}`,
-      lastModified: v.ngayRa ? new Date(v.ngayRa) : now,
+      lastModified: ngayThat(v.ngayRa),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
   ]
   const tuDienLenhUrls: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/tu-dien-lenh`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    ...tuDienLenh.nhom.map((id) => ({ url: `${SITE_URL}/tu-dien-lenh/nhom/${id}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
-    ...tuDienLenh.lenh.map((slug) => ({ url: `${SITE_URL}/tu-dien-lenh/${slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_URL}/tu-dien-lenh`, changeFrequency: 'weekly', priority: 0.8 },
+    ...tuDienLenh.nhom.map((id) => ({ url: `${SITE_URL}/tu-dien-lenh/nhom/${id}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...tuDienLenh.lenh.map((slug) => ({ url: `${SITE_URL}/tu-dien-lenh/${slug}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
   ]
 
+  // KHÔNG ghi lastModified cho khoá học và dự án: seed chạy lại ở MỖI lần deploy và ghi đè mọi hàng (course-seed.mjs,
+  // academy-seed-course.mjs, project-seed.mjs) ⇒ `updatedAt` = giờ deploy, không phải ngày sửa nội dung; dự án còn bị
+  // lượt xem đẩy lên. Khi các seed đó biết bỏ qua hàng không đổi thì thêm lại `ngayThat(c.updatedAt)` ở đây.
   const courseUrls: MetadataRoute.Sitemap = courses
-    .filter((c) => c.slug)
     .map((c) => ({
       url: `${SITE_URL}/courses/${c.slug}`,
-      lastModified: c.updatedAt ? new Date(c.updatedAt) : c.createdAt ? new Date(c.createdAt) : now,
       changeFrequency: 'weekly',
       priority: 0.8,
       images: c.thumbnailUrl ? [c.thumbnailUrl] : undefined,
@@ -301,13 +304,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => p.slug && p.slug.length > 0 && !slugTechTrends.has(p.slug))
     .map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
-      lastModified: p.publishedAt
-        ? new Date(p.publishedAt)
-        : p.updatedAt
-        ? new Date(p.updatedAt)
-        : p.createdAt
-        ? new Date(p.createdAt)
-        : now,
+      lastModified: ngayThat(p.publishedAt, p.updatedAt, p.createdAt),
       changeFrequency: 'monthly',
       priority: 0.7,
       images: p.thumbnailUrl ? [p.thumbnailUrl] : undefined,
@@ -317,7 +314,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((s) => s.slug)
     .map((s) => ({
       url: `${SITE_URL}/shop/${s.slug}`,
-      lastModified: s.updatedAt ? new Date(s.updatedAt) : s.createdAt ? new Date(s.createdAt) : now,
+      lastModified: ngayThat(s.updatedAt, s.createdAt),
       changeFrequency: 'weekly',
       priority: 0.8,
       images: s.thumbnailUrl ? [s.thumbnailUrl] : undefined,
@@ -329,7 +326,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const img = p.thumbnailUrl || p.thumbnail
       return {
         url: `${SITE_URL}/projects/${p.slug}`,
-        lastModified: p.updatedAt ? new Date(p.updatedAt) : p.createdAt ? new Date(p.createdAt) : now,
         changeFrequency: 'monthly' as const,
         priority: 0.6,
         images: img ? [img] : undefined,
@@ -340,13 +336,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((a) => a.slug)
     .map((a) => ({
       url: `${SITE_URL}/tech-trends/${a.slug}`,
-      lastModified: a.publishedAt
-        ? new Date(a.publishedAt)
-        : a.updatedAt
-        ? new Date(a.updatedAt)
-        : a.createdAt
-        ? new Date(a.createdAt)
-        : now,
+      lastModified: ngayThat(a.publishedAt, a.updatedAt, a.createdAt),
       changeFrequency: 'monthly',
       priority: 0.6,
       images: a.coverImageUrl ? [a.coverImageUrl] : undefined,
@@ -358,7 +348,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((g) => g.slug && g.status === 'PUBLISHED')
     .map((g) => ({
       url: `${SITE_URL}/games/${g.slug}`,
-      lastModified: g.updatedAt ? new Date(g.updatedAt) : g.createdAt ? new Date(g.createdAt) : now,
+      lastModified: ngayThat(g.updatedAt, g.createdAt),
       changeFrequency: 'monthly' as const,
       priority: 0.5,
       images: g.coverImage ? [g.coverImage] : undefined,
@@ -384,7 +374,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => p.slug)
     .map((p) => ({
       url: `${SITE_URL}/voice/${p.slug}`,
-      lastModified: p.publishedAt ? new Date(p.publishedAt) : p.updatedAt ? new Date(p.updatedAt) : now,
+      lastModified: ngayThat(p.publishedAt, p.updatedAt),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
       images: p.thumbnailUrl ? [p.thumbnailUrl] : undefined,
@@ -406,7 +396,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((t) => t.slug)
     .map((t) => ({
       url: `${SITE_URL}/code-lab/${t.slug}`,
-      lastModified: t.updatedAt ? new Date(t.updatedAt) : now,
+      lastModified: ngayThat(t.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }))

@@ -22,6 +22,7 @@ import {
   Clock,
   GraduationCap,
   Hourglass,
+  Layers,
   Star,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -64,7 +65,6 @@ import {
   goMaHoaKep,
   soKyAcademy,
   thangCapNhat,
-  thoiLuongGio,
   type BoChuKhoaV2,
 } from './chuKhoaV2';
 import { DuAnKhoaV2 } from './DuAnKhoaV2';
@@ -74,6 +74,7 @@ import { LuyenPhongVanV2 } from './LuyenPhongVanV2';
 import { ThanhCtaMobileV2 } from './ThanhCtaMobileV2';
 import { TheDangKyV2 } from './TheDangKyV2';
 import v2s from './v2.module.css';
+import { chuTachVideo, chuThieuDo, chuTongVideo } from '@/lib/thoiLuongKhoa';
 
 export interface TrangKhoaV2Props {
   course: Course;
@@ -246,6 +247,7 @@ export default function TrangKhoaV2({
     !sapRaMat &&
     (coQuyenHoc ||
       accessType === 'FREE' ||
+      accessType === 'PRO' ||
       (isPaidCourse && COURSE_PAYMENT_ENABLED && !canNhapLaiMa));
 
   const nhanNutChinh = coQuyenHoc
@@ -254,7 +256,9 @@ export default function TrangKhoaV2({
       : t.batDau
     : accessType === 'FREE'
       ? t.batDau
-      : k.muaKhoaHoc;
+      : accessType === 'PRO'
+        ? k.nangCapPro
+        : k.muaKhoaHoc;
 
   const dangXuLyChinh = coQuyenHoc || accessType === 'FREE' ? enrolling : buying;
 
@@ -269,6 +273,10 @@ export default function TrangKhoaV2({
     }
     if (accessType === 'FREE') {
       void batDauHoc();
+      return;
+    }
+    if (accessType === 'PRO') {
+      router.push('/pro');
       return;
     }
     if (isPaidCourse && COURSE_PAYMENT_ENABLED) {
@@ -290,7 +298,8 @@ export default function TrangKhoaV2({
 
   const onMoBaiSoDo = useCallback(
     (lessonId: number) => {
-      if (coQuyenHoc) {
+      const hocThu = !course.isEnrolled && course.sections?.some((sec) => sec.lessons?.some((l) => l.id === lessonId && l.isFreePreview));
+      if (coQuyenHoc || hocThu) {
         router.push(duongBai(lessonId));
         return;
       }
@@ -307,7 +316,7 @@ export default function TrangKhoaV2({
         block: 'center',
       });
     },
-    [coQuyenHoc, router, duongBai, k.dangKyDeMoBai, accessType, batDauHoc],
+    [coQuyenHoc, course, router, duongBai, k.dangKyDeMoBai, accessType, batDauHoc],
   );
 
   const tenKhoa = giaiMa(pickLang(course.title, locale));
@@ -356,9 +365,11 @@ export default function TrangKhoaV2({
           : '',
       ].filter(Boolean);
 
-  const gioHero = thoiLuongGio(giayVideo, nn);
+  const thoiLuong = course.thoiLuong ?? { giay: giayVideo, giayVi: giayVideo, giayEn: 0, soVideo: 0, soDaDo: 0 };
+  const gioHero = sapRaMat ? '' : chuTongVideo(thoiLuong, nn);
+  const tachHero = [chuTachVideo(thoiLuong, nn), course.isAdmin ? chuThieuDo(thoiLuong, nn) : ''].filter(Boolean).join(' · ');
   const thangHero = thangCapNhat((course as { updatedAt?: string }).updatedAt, nn);
-  const metaHero: Array<{ key: string; icon: ReactNode; chu: string }> = [
+  const metaHero: Array<{ key: string; icon: ReactNode; chu: string; moTa?: string }> = [
     ...(course.level
       ? [
           {
@@ -368,6 +379,7 @@ export default function TrangKhoaV2({
           },
         ]
       : []),
+    ...(soChuong > 0 ? [{ key: 'chapters', icon: <Layers size={16} />, chu: t.soChuong(soChuong) }] : []),
     ...(soBai > 0
       ? [
           {
@@ -382,7 +394,8 @@ export default function TrangKhoaV2({
           {
             key: 'video',
             icon: <Clock size={16} />,
-            chu: t.videoDai(gioHero),
+            chu: gioHero,
+            moTa: tachHero,
           },
         ]
       : []),
@@ -411,7 +424,9 @@ export default function TrangKhoaV2({
       : c.batDau
     : accessType === 'FREE'
       ? c.mienPhi
-      : dinhGiaVnd(giaGiam ?? giaGoc);
+      : accessType === 'PRO'
+        ? k.danhChoPro
+        : dinhGiaVnd(giaGiam ?? giaGoc);
 
   const phim = phimKhoa(course.slug);
   const moTaHtml = course.description ? goMaHoaKep(pickLang(course.description, locale).trim()) : '';
@@ -486,7 +501,7 @@ export default function TrangKhoaV2({
                         ·
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1.5" title={m.moTa || undefined}>
                       <span aria-hidden="true" className="shrink-0 text-ct-text-3">
                         {m.icon}
                       </span>

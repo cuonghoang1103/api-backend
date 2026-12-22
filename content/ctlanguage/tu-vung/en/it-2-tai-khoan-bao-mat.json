@@ -401,7 +401,8 @@
    "cap": "B2",
    "viDu": "You can deactivate your account and come back later.",
    "viDuNghia": "Bạn có thể tạm khoá tài khoản và quay lại sau.",
-   "ghiChu": "Khác delete account: deactivate là tạm ẩn, còn khôi phục được."
+   "ghiChu": "Khác delete account: deactivate là tạm ẩn, còn khôi phục được.",
+   "anh": "ai-tu-tam-khoa-tai-khoan-d2ef"
   },
   {
    "chu": "delete account",

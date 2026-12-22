@@ -18,6 +18,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { chuanHoaKetQuaClient, coMayChamTrinhDuyet, testsDayDu, tinhDiem } from '../codeLab.cham.js';
 import { nhanXetTinhPe, NHAN_XET_TINH_TRAN_MA } from '../exam.grading.service.js';
 import { cauHinhMon, MO_PHONG_MON } from './moPhongConfig.js';
+import { thoiGianLamGiay } from './thoiGianLam.js';
 import {
   bocDe, chamPaperFe, chuongTuTieuDe, diemTuCham, idCauQuiz, khuTrung, kiemTenTepZip, locTraLoi, NHOM_KHAC,
   quizSangCau, thongKe, type CauNganHang, type CauPaper, type NguonNganHang, type PaperFe, type PaperPe,
@@ -319,7 +320,7 @@ export async function layDeFe(attemptId: number, userId: number) {
   if (paper.loai !== 'FE') throw new AppError('Lượt này là PE', 400);
   // Hết giờ mà chưa nộp ⇒ máy chủ tự nộp bằng bài đã tự lưu (như phòng thi thật thu bài).
   if (a.status === 'IN_PROGRESS' && a.expiresAt && Date.now() > a.expiresAt.getTime() + AN_HAN_MS) {
-    await chotFe(a.id, paper, (a.answers ?? {}) as Record<string, number[]>, { tuNop: 'may-chu' }, Math.floor((a.expiresAt.getTime() - a.startedAt.getTime()) / 1000));
+    await chotFe(a.id, paper, (a.answers ?? {}) as Record<string, number[]>, { tuNop: 'may-chu' }, thoiGianLamGiay(a));
     a = await layLuotMoPhong(attemptId, userId);
   }
   const progress = (a.progress ?? {}) as Progress;
@@ -413,7 +414,7 @@ async function chotFe(attemptId: number, paper: PaperFe, answers: Record<string,
     where: { id: attemptId },
     data: {
       status: 'GRADED', submittedAt: new Date(),
-      timeSpentSeconds: Math.max(0, Math.floor(timeSpentSeconds)),
+      timeSpentSeconds,
       score: kq.score, maxScore: paper.thangDiem, passed: kq.passed,
       answers: traLoi as object,
       feedback: { perQuestion: kq.perQuestion, correctCount: kq.correctCount, total: kq.total, thongKe: tk } as object,
@@ -422,7 +423,7 @@ async function chotFe(attemptId: number, paper: PaperFe, answers: Record<string,
   });
 }
 
-export async function nopFe(attemptId: number, userId: number, body: { answers?: unknown; timeSpentSeconds?: unknown; integritySignals?: unknown }) {
+export async function nopFe(attemptId: number, userId: number, body: { answers?: unknown; integritySignals?: unknown }) {
   const a = await layLuotMoPhong(attemptId, userId);
   if (a.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
   const paper = a.paper as unknown as PaperFe;
@@ -436,9 +437,8 @@ export async function nopFe(attemptId: number, userId: number, body: { answers?:
     answers = { ...(answers ?? {}) };
     for (const id of daKiem) if (cu[String(id)]) answers[String(id)] = cu[String(id)];
   }
-  const tg = Math.floor(Number(body.timeSpentSeconds) || (Date.now() - a.startedAt.getTime()) / 1000);
   const sig = body.integritySignals && typeof body.integritySignals === 'object' ? { ...(body.integritySignals as object), ...(quaGio ? { quaGio: true } : {}) } : (quaGio ? { quaGio: true } : undefined);
-  await chotFe(a.id, paper, answers ?? {}, sig, tg);
+  await chotFe(a.id, paper, answers ?? {}, sig, thoiGianLamGiay(a));
   return { attemptId: a.id };
 }
 
@@ -457,7 +457,7 @@ export function xemLaiMoPhong(attempt: {
       id: attempt.id, examId: attempt.examId, status: attempt.status,
       startedAt: attempt.startedAt, submittedAt: attempt.submittedAt, timeSpentSeconds: attempt.timeSpentSeconds,
       score: attempt.score == null ? null : num(attempt.score), maxScore: attempt.maxScore == null ? null : num(attempt.maxScore),
-      passed: attempt.passed, gradingMode: attempt.gradingMode, feedback,
+      passed: attempt.passed, gradingMode: attempt.gradingMode, feedback: daNop ? feedback : {},
     },
     mock: { mode: attempt.mode, loai: paper.loai, courseCode: paper.courseCode, cloTen: cfg?.cloTen ?? {} },
     examBookmarked: false,
@@ -487,7 +487,7 @@ export function xemLaiMoPhong(attempt: {
     questions: paper.cau.map((c, i) => ({
       id: c.id, kind: 'CODE', sortOrder: i, points: c.points, prompt: c.prompt, imageUrl: c.imageUrl,
       options: null, correctIndexes: [], explanation: null, language: 'javascript', starterCode: null,
-      sampleSolution: daNop ? c.sampleSolution : null, expectedOutput: null, rubric: c.rubric, speakingPrompts: null,
+      sampleSolution: daNop ? c.sampleSolution : null, expectedOutput: null, rubric: daNop ? c.rubric : null, speakingPrompts: null,
       myAnswer: null, bookmarked: false, bookmarkNote: null, canSave: false,
     })),
   };
@@ -679,13 +679,14 @@ export function rutMaNguon(zip: AdmZip, goc: string): { tep: string[]; ma: strin
   return { tep, ma: phan.join('\n\n').slice(0, 60_000) };
 }
 
-export async function nopPeZip(attemptId: number, userId: number, file: { buffer: Buffer; originalname?: string; size?: number } | undefined, timeSpentSeconds: unknown) {
+export async function nopPeZip(attemptId: number, userId: number, file: { buffer: Buffer; originalname?: string; size?: number } | undefined) {
+  const nopLuc = Date.now();
   const a = await layLuotMoPhong(attemptId, userId);
   const paper = a.paper as unknown as PaperPe;
   if (paper.loai !== 'PE') throw new AppError('Lượt này là FE', 400);
   if (a.status !== 'IN_PROGRESS') throw new AppError('Bài đã nộp rồi', 409);
   if (a.expiresAt && Date.now() > a.expiresAt.getTime() + AN_HAN_MS) {
-    await prisma.examAttempt.update({ where: { id: a.id }, data: { status: 'EXPIRED', submittedAt: new Date(), score: 0, maxScore: paper.thangDiem, passed: false } });
+    await prisma.examAttempt.update({ where: { id: a.id }, data: { status: 'EXPIRED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(a), score: 0, maxScore: paper.thangDiem, passed: false } });
     throw new AppError('Đã hết giờ — bài nộp sau giờ không được nhận (như phòng thi thật). Bạn vẫn xem đề + tự chấm được ở lượt mới.', 409);
   }
   if (!file?.buffer?.length) throw new AppError('Chưa chọn file .zip để nộp', 400);
@@ -703,11 +704,10 @@ export async function nopPeZip(attemptId: number, userId: number, file: { buffer
 
   const { tep, ma } = rutMaNguon(zip, kiem.goc ?? '');
   const stored = await putObject(`documents/exam/${userId}/mock-${attemptId}-${Date.now()}.zip`, file.buffer, 'application/zip', 'private, max-age=0');
-  const tg = Math.floor(Number(timeSpentSeconds) || (Date.now() - a.startedAt.getTime()) / 1000);
   const nop = { tenTep: String(file.originalname || 'bai.zip').slice(0, 120), kichThuoc: file.buffer.length, soTep: tep.length, tep: tep.slice(0, 300), canhBao: kiem.canhBao, zipKey: stored.key, luc: new Date().toISOString() };
   await prisma.examAttempt.update({
     where: { id: a.id },
-    data: { status: 'SUBMITTED', submittedAt: new Date(), timeSpentSeconds: Math.max(0, tg), answers: { nop, ma } as object, maxScore: paper.thangDiem },
+    data: { status: 'SUBMITTED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(a, nopLuc), answers: { nop, ma } as object, maxScore: paper.thangDiem },
   });
   return { nop };
 }

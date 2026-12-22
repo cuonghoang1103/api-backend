@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import KhuDaNgu from '@/components/common/KhuDaNgu';
 
 // Metadata-only layout (SEO audit 2026-07-05). The page itself is a client
 // component and cannot export metadata; this server layout gives the route
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <KhuDaNgu>{children}</KhuDaNgu>;
 }

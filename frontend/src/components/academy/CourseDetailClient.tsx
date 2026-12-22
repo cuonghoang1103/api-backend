@@ -89,7 +89,7 @@ export default function CourseDetailClient({ slug }: CourseDetailClientProps) {
 
         const [courseRes, allRes] = await Promise.all([
           coursesApi.getBySlug(slug),
-          coursesApi.getAll({ size: 20 }),
+          coursesApi.getAll({ size: 20, gon: 1 }),
         ]);
 
         if (cancelled) return;

@@ -265,7 +265,7 @@ export const NAV_TREE: NavMenu[] = [
         items: [
           { href: '/code-lab', icon: Code,
             title: { en: 'Code Lab', vi: 'Code Lab' },
-            desc: { en: 'Exercises graded in the browser, chapter by chapter.', vi: 'Bài tập chấm ngay trong trình duyệt, theo từng chương.' },
+            desc: { en: 'Coding exercises lesson by lesson, many graded in the browser.', vi: 'Bài tập theo từng bài học, nhiều bài chấm ngay trong trình duyệt.' },
             keywords: 'bai tap exercises' },
           { href: '/exam/mo-phong', icon: Timer,
             title: { en: 'PEA + EOS', vi: 'PEA + EOS' },

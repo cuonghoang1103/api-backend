@@ -1,9 +1,8 @@
 import { GioiThieuApp } from '@/components/appsite/trang';
-import { CTCOURSES_SITE, metaCtCourses } from '../site';
+import { metaCtCourses, siteNguoiXem } from '../site';
 
-export const revalidate = 3600;
-export const metadata = metaCtCourses('/gioi-thieu', 'Giới thiệu', 'Giới thiệu CT Courses — app học công nghệ thông tin từ số 0 tới đi làm của CuongThai.');
+export const generateMetadata = () => metaCtCourses('/gioi-thieu');
 
 export default function Page() {
-  return <GioiThieuApp site={CTCOURSES_SITE} />;
+  return <GioiThieuApp site={siteNguoiXem()} />;
 }

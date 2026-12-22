@@ -182,7 +182,9 @@ export default {
             'A single <code>UPDATE</code> is typed with no <code>BEGIN</code> in front of it. It would touch 40,000 rows, and row 39,999 violates a <code>CHECK</code>. What is the state of the table afterwards?' + code(
               'UPDATE accounts SET balance = balance - 10;   -- 40,000 rows, one of them would go negative',
             ),
-            'Một câu <code>UPDATE</code> đơn lẻ được gõ mà không có <code>BEGIN</code> phía trước. Nó sẽ chạm 40.000 dòng, và dòng thứ 39.999 vi phạm một <code>CHECK</code>. Sau đó bảng ở trạng thái nào?',
+            'Một câu <code>UPDATE</code> đơn lẻ được gõ mà không có <code>BEGIN</code> phía trước. Nó sẽ chạm 40.000 dòng, và dòng thứ 39.999 vi phạm một <code>CHECK</code>. Sau đó bảng ở trạng thái nào?' + code(
+              'UPDATE accounts SET balance = balance - 10;   -- 40,000 rows, one of them would go negative',
+            ),
           ),
           options: [
             B('39,998 rows are updated and the statement stops at the bad row; you must find and re-run the remainder yourself', '39.998 dòng được cập nhật và câu lệnh dừng ở dòng hỏng; bạn phải tự tìm và chạy lại phần còn lại'),

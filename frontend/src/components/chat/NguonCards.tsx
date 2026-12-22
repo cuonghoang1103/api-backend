@@ -17,8 +17,10 @@
  * ô vỡ, thẻ vẫn đọc được bằng số + tiêu đề + tên miền.
  */
 import type { NguonWeb } from '@/types';
+import { useL } from '@/components/chat/useL';
 
 export function NguonCards({ nguon }: { nguon: NguonWeb[] }) {
+  const L = useL();
   if (!nguon.length) return null;
   return (
     <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
@@ -26,7 +28,7 @@ export function NguonCards({ nguon }: { nguon: NguonWeb[] }) {
         className="mb-2 text-[10px] font-semibold uppercase tracking-wider"
         style={{ color: 'var(--text-tertiary)' }}
       >
-        Nguồn
+        {L('Nguồn', 'Sources')}
       </p>
       <ul className="grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
         {nguon.map((n, i) => (

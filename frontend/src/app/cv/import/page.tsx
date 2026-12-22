@@ -20,6 +20,9 @@ import {
 } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { ParsedDraft, ConfidenceFlag, DraftItem, GhCandidate } from '@/types/cv';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const inputCls =
   'w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm ' +
@@ -30,11 +33,13 @@ const btnGhost =
   'inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-3 py-1.5 text-sm hover:bg-[var(--bg-primary)]';
 
 const KIND_LABEL: Record<string, string> = {
-  EXPERIENCE: 'Kinh nghiệm', PROJECT: 'Dự án', EDUCATION: 'Học vấn',
-  OPEN_SOURCE: 'Open source', PUBLICATION: 'Ấn phẩm', AWARD: 'Giải thưởng', VOLUNTEER: 'Tình nguyện',
+  get EXPERIENCE() { return dn('Kinh nghiệm'); }, get PROJECT() { return dn('Dự án'); }, get EDUCATION() { return dn('Học vấn'); },
+  OPEN_SOURCE: 'Open source', get PUBLICATION() { return dn('Ấn phẩm'); }, get AWARD() { return dn('Giải thưởng'); }, get VOLUNTEER() { return dn('Tình nguyện'); },
 };
 
 export default function CvImportPage() {
+  useTieuDeTab('Nhập CV có sẵn', 'Import a CV');
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [mode, setMode] = useState<'input' | 'review' | 'github'>('input');
   const [text, setText] = useState('');
@@ -46,23 +51,23 @@ export default function CvImportPage() {
   const [ghAdded, setGhAdded] = useState<Set<string>>(new Set());
 
   const ghSync = async () => {
-    if (!ghUsername.trim()) { toast.error('Nhập username GitHub'); return; }
+    if (!ghUsername.trim()) { toast.error(dn('Nhập username GitHub')); return; }
     setGhBusy(true);
     try {
       const r = await cvApi.githubSync(ghUsername.trim());
       setGhCandidates(r.data.data.candidates);
-      if (r.data.data.candidates.length === 0) toast('Không thấy repo nào đủ "chất" để đưa vào CV.');
+      if (r.data.data.candidates.length === 0) toast(dn('Không thấy repo nào đủ "chất" để đưa vào CV.'));
     } catch (e) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Quét GitHub thất bại');
+      toast.error(msg || dn('Quét GitHub thất bại'));
     } finally { setGhBusy(false); }
   };
   const ghAdd = async (repo: GhCandidate) => {
     try {
       await cvApi.githubAdd(repo);
       setGhAdded((s) => new Set(s).add(repo.name));
-      toast.success(`Đã thêm ${repo.name} vào hồ sơ`);
-    } catch { toast.error('Không thêm được'); }
+      toast.success(dn('Đã thêm {0} vào hồ sơ', repo.name));
+    } catch { toast.error(dn('Không thêm được')); }
   };
 
   const [jobId, setJobId] = useState<number | null>(null);
@@ -82,10 +87,10 @@ export default function CvImportPage() {
   };
 
   const parsePaste = async () => {
-    if (text.trim().length < 20) { toast.error('Dán nhiều nội dung hơn một chút'); return; }
+    if (text.trim().length < 20) { toast.error(dn('Dán nhiều nội dung hơn một chút')); return; }
     setBusy(true);
     try { enterReview((await cvApi.importPaste(text)).data.data); }
-    catch { toast.error('Không phân tích được'); }
+    catch { toast.error(dn('Không phân tích được')); }
     finally { setBusy(false); }
   };
 
@@ -95,19 +100,19 @@ export default function CvImportPage() {
       const parsed = JSON.parse(await file.text());
       enterReview((await cvApi.importJsonResume(parsed)).data.data);
     } catch {
-      toast.error('File JSON Resume không hợp lệ');
+      toast.error(dn('File JSON Resume không hợp lệ'));
     } finally { setBusy(false); }
   };
 
   const onCvFile = async (file: File) => {
-    if (file.size > 10 * 1024 * 1024) { toast.error('File tối đa 10MB'); return; }
+    if (file.size > 10 * 1024 * 1024) { toast.error(dn('File tối đa 10MB')); return; }
     setBusy(true);
     try {
       const job = (await cvApi.importUpload(file)).data.data;
-      if (job.status === 'FAILED') { toast.error('Không đọc được file — có thể bị hỏng hoặc khoá mật khẩu'); return; }
+      if (job.status === 'FAILED') { toast.error(dn('Không đọc được file — có thể bị hỏng hoặc khoá mật khẩu')); return; }
       enterReview(job);
     } catch {
-      toast.error('Tải file thất bại');
+      toast.error(dn('Tải file thất bại'));
     } finally { setBusy(false); }
   };
 
@@ -117,11 +122,11 @@ export default function CvImportPage() {
     try {
       const res = await cvApi.commitImport(jobId, { applyContact, applySummary, draft });
       const c = res.data.data.counts;
-      toast.success(`Đã nhập: ${c.items ?? 0} mục, ${c.skills ?? 0} kỹ năng`);
+      toast.success(dn('Đã nhập: {0} mục, {1} kỹ năng', c.items ?? 0, c.skills ?? 0));
       router.push('/cv/profile');
     } catch (e) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Lưu thất bại');
+      toast.error(msg || dn('Lưu thất bại'));
     } finally { setBusy(false); }
   };
 
@@ -141,22 +146,22 @@ export default function CvImportPage() {
         <Link href="/cv" className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
           <ArrowLeft className="h-4 w-4" /> CV Builder
         </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">Nhập CV</h1>
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight">{dn('Nhập CV')}</h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Đã có CV rồi thì đừng gõ lại. Dán vào, máy sẽ tách thành cấu trúc để bạn <strong>duyệt trước khi lưu</strong>.
+          {dn('Đã có CV rồi thì đừng gõ lại. Dán vào, máy sẽ tách thành cấu trúc để bạn')} <strong>{dn('duyệt trước khi lưu')}</strong>.
         </p>
 
         {mode === 'github' ? (
           <div className="mt-6">
-            <button onClick={() => setMode('input')} className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">← Quay lại</button>
+            <button onClick={() => setMode('input')} className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">{dn('← Quay lại')}</button>
             <section className="mt-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-              <div className="flex items-center gap-2 text-sm font-medium"><Github className="h-4 w-4" /> Nhập từ GitHub (repo công khai)</div>
-              <p className="mt-1 text-xs text-[var(--text-secondary)]">GitHub của bạn chính là bằng chứng. Máy chấm điểm repo theo độ "thật" — bỏ qua fork/tutorial/repo rỗng.</p>
+              <div className="flex items-center gap-2 text-sm font-medium"><Github className="h-4 w-4" /> {dn('Nhập từ GitHub (repo công khai)')}</div>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">{dn('GitHub của bạn chính là bằng chứng. Máy chấm điểm repo theo độ "thật" — bỏ qua fork/tutorial/repo rỗng.')}</p>
               <div className="mt-3 flex gap-2">
                 <input value={ghUsername} onChange={(e) => setGhUsername(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && ghSync()}
-                  placeholder="Your GitHub username" className={inputCls} />
+                  placeholder={dn('Tên tài khoản GitHub của bạn')} className={inputCls} />
                 <button onClick={ghSync} disabled={ghBusy} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--accent-color)] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50">
-                  {ghBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Github className="h-4 w-4" />} Quét repo
+                  {ghBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Github className="h-4 w-4" />} {dn('Quét repo')}
                 </button>
               </div>
             </section>
@@ -176,11 +181,11 @@ export default function CvImportPage() {
                     </div>
                     <button onClick={() => ghAdd(r)} disabled={ghAdded.has(r.name)}
                       className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-xs ${ghAdded.has(r.name) ? 'text-emerald-500' : 'bg-[var(--accent-color)] text-white hover:opacity-90'}`}>
-                      {ghAdded.has(r.name) ? '✓ Đã thêm' : 'Thêm vào CV'}
+                      {ghAdded.has(r.name) ? dn('✓ Đã thêm') : dn('Thêm vào CV')}
                     </button>
                   </div>
                 ))}
-                <p className="text-xs text-[var(--text-secondary)]">Thêm xong, mở <Link href="/cv/intake" className="text-[var(--accent-color)]">chế độ phỏng vấn</Link> để AI moi ra điều repo chưa nói (cái khó, tác động, quy mô).</p>
+                <p className="text-xs text-[var(--text-secondary)]">{dn('Thêm xong, mở')} <Link href="/cv/intake" className="text-[var(--accent-color)]">{dn('chế độ phỏng vấn')}</Link> {dn('để AI moi ra điều repo chưa nói (cái khó, tác động, quy mô).')}</p>
               </div>
             )}
           </div>
@@ -188,17 +193,17 @@ export default function CvImportPage() {
           <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
             {/* Paste */}
             <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-              <div className="flex items-center gap-2 text-sm font-medium"><ClipboardPaste className="h-4 w-4" /> Dán nội dung CV</div>
+              <div className="flex items-center gap-2 text-sm font-medium"><ClipboardPaste className="h-4 w-4" /> {dn('Dán nội dung CV')}</div>
               <textarea
                 className={`${inputCls} mt-3 min-h-[280px] resize-y font-mono text-xs`}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Paste your whole CV text here (Ctrl/Cmd+V). Experience, Projects, Education, Skills and Languages are detected automatically…"
+                placeholder={dn('Dán toàn bộ chữ trong CV vào đây (Ctrl/Cmd+V). Các mục Kinh nghiệm, Dự án, Học vấn, Kỹ năng, Ngôn ngữ được tự tách ra…')}
               />
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-xs text-[var(--text-secondary)]">{text.length} ký tự</span>
+                <span className="text-xs text-[var(--text-secondary)]">{text.length} {dn('ký tự')}</span>
                 <button className={btnPrimary} onClick={parsePaste} disabled={busy}>
-                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowLeft className="h-4 w-4 rotate-180" />} Phân tích
+                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowLeft className="h-4 w-4 rotate-180" />} {dn('Phân tích')}
                 </button>
               </div>
             </section>
@@ -208,8 +213,8 @@ export default function CvImportPage() {
               <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 hover:border-[var(--accent-color)]">
                 <FileJson className="h-5 w-5 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-sm font-medium">Tải JSON Resume</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Chuẩn jsonresume.org (.json)</div>
+                  <div className="text-sm font-medium">{dn('Tải JSON Resume')}</div>
+                  <div className="text-xs text-[var(--text-secondary)]">{dn('Chuẩn jsonresume.org (.json)')}</div>
                 </div>
                 <input type="file" accept="application/json,.json" className="hidden"
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) onJsonFile(f); e.currentTarget.value = ''; }} />
@@ -218,8 +223,8 @@ export default function CvImportPage() {
               <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 hover:border-[var(--accent-color)]">
                 <FileText className="h-5 w-5 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-sm font-medium">Tải PDF / DOCX</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Bóc tách text + cảnh báo chữ ẩn / CV scan (≤ 10MB)</div>
+                  <div className="text-sm font-medium">{dn('Tải PDF / DOCX')}</div>
+                  <div className="text-xs text-[var(--text-secondary)]">{dn('Bóc tách text + cảnh báo chữ ẩn / CV scan (≤ 10MB)')}</div>
                 </div>
                 <input type="file" accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="hidden"
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) onCvFile(f); e.currentTarget.value = ''; }} />
@@ -228,14 +233,14 @@ export default function CvImportPage() {
               <button onClick={() => setMode('github')} className="flex w-full items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 text-left hover:border-[var(--accent-color)]">
                 <Github className="h-5 w-5 shrink-0" />
                 <div>
-                  <div className="text-sm font-medium">Kết nối GitHub</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Nhập username → chấm điểm repo công khai, gợi ý mục CV</div>
+                  <div className="text-sm font-medium">{dn('Kết nối GitHub')}</div>
+                  <div className="text-xs text-[var(--text-secondary)]">{dn('Nhập username → chấm điểm repo công khai, gợi ý mục CV')}</div>
                 </div>
               </button>
 
               <Link href="/cv/profile" className="block rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 hover:border-[var(--accent-color)]">
-                <div className="text-sm font-medium">Bắt đầu từ trang trắng</div>
-                <div className="text-xs text-[var(--text-secondary)]">Nhập tay trong trình chỉnh sửa hồ sơ</div>
+                <div className="text-sm font-medium">{dn('Bắt đầu từ trang trắng')}</div>
+                <div className="text-xs text-[var(--text-secondary)]">{dn('Nhập tay trong trình chỉnh sửa hồ sơ')}</div>
               </Link>
             </section>
           </div>
@@ -244,12 +249,12 @@ export default function CvImportPage() {
             {/* LEFT: raw source */}
             <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 lg:sticky lg:top-20 lg:self-start">
               <button className="flex w-full items-center justify-between text-sm font-medium" onClick={() => setShowRaw((s) => !s)}>
-                <span>Văn bản gốc</span>
+                <span>{dn('Văn bản gốc')}</span>
                 {showRaw ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
               </button>
               {(showRaw || true) && (
                 <pre className="mt-3 max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--bg-primary)] p-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                  {rawText || '(không có văn bản gốc)'}
+                  {rawText || dn('(không có văn bản gốc)')}
                 </pre>
               )}
             </section>
@@ -259,7 +264,7 @@ export default function CvImportPage() {
               {flags.length > 0 && (
                 <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
                   <div className="flex items-center gap-1.5 font-medium text-amber-600 dark:text-amber-400">
-                    <AlertTriangle className="h-4 w-4" /> Máy không chắc ở vài chỗ — kiểm tra lại
+                    <AlertTriangle className="h-4 w-4" /> {dn('Máy không chắc ở vài chỗ — kiểm tra lại')}
                   </div>
                   <ul className="mt-1 list-disc pl-6 text-xs text-[var(--text-secondary)]">
                     {flags.map((f, i) => <li key={i}><span className="font-mono">{f.field}</span>: {f.reason}</li>)}
@@ -270,16 +275,16 @@ export default function CvImportPage() {
               {/* Contact */}
               <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold">Thông tin liên hệ</h3>
+                  <h3 className="text-sm font-semibold">{dn('Thông tin liên hệ')}</h3>
                   <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                    <input type="checkbox" checked={applyContact} onChange={(e) => setApplyContact(e.target.checked)} /> Áp dụng
+                    <input type="checkbox" checked={applyContact} onChange={(e) => setApplyContact(e.target.checked)} /> {dn('Áp dụng')}
                   </label>
                 </div>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <input className={inputCls} value={draft.contact.fullName ?? ''} onChange={(e) => patchContact('fullName', e.target.value)} placeholder="Full name" />
-                  <input className={inputCls} value={draft.contact.headline ?? ''} onChange={(e) => patchContact('headline', e.target.value)} placeholder="Job title" />
+                  <input className={inputCls} value={draft.contact.fullName ?? ''} onChange={(e) => patchContact('fullName', e.target.value)} placeholder={dn('Họ và tên')} />
+                  <input className={inputCls} value={draft.contact.headline ?? ''} onChange={(e) => patchContact('headline', e.target.value)} placeholder={dn('Chức danh')} />
                   <input className={inputCls} value={draft.contact.email ?? ''} onChange={(e) => patchContact('email', e.target.value)} placeholder="Email" />
-                  <input className={inputCls} value={draft.contact.phone ?? ''} onChange={(e) => patchContact('phone', e.target.value)} placeholder="Phone" />
+                  <input className={inputCls} value={draft.contact.phone ?? ''} onChange={(e) => patchContact('phone', e.target.value)} placeholder={dn('Số điện thoại')} />
                 </div>
                 {(draft.contact.links.github || draft.contact.links.linkedin || draft.contact.links.website) && (
                   <div className="mt-2 flex flex-wrap gap-2 text-xs text-[var(--text-secondary)]">
@@ -294,9 +299,9 @@ export default function CvImportPage() {
               {draft.summary && (
                 <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold">Tóm tắt</h3>
+                    <h3 className="text-sm font-semibold">{dn('Tóm tắt')}</h3>
                     <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                      <input type="checkbox" checked={applySummary} onChange={(e) => setApplySummary(e.target.checked)} /> Áp dụng
+                      <input type="checkbox" checked={applySummary} onChange={(e) => setApplySummary(e.target.checked)} /> {dn('Áp dụng')}
                     </label>
                   </div>
                   <textarea className={`${inputCls} mt-2 min-h-[70px] resize-y`} value={draft.summary}
@@ -306,7 +311,7 @@ export default function CvImportPage() {
 
               {/* Items */}
               <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
-                <h3 className="text-sm font-semibold">Mục CV ({draft.items.length})</h3>
+                <h3 className="text-sm font-semibold">{dn('Mục CV (')}{draft.items.length})</h3>
                 <div className="mt-3 space-y-3">
                   {draft.items.map((it: DraftItem, i) => (
                     <div key={i} className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] p-3">
@@ -315,11 +320,11 @@ export default function CvImportPage() {
                           <span className="rounded bg-[var(--bg-card)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">{KIND_LABEL[it.kind] ?? it.kind}</span>
                           <div className="mt-1 text-sm font-medium">{it.title}</div>
                           <div className="text-xs text-[var(--text-secondary)]">
-                            {[it.organization, [it.startDate, it.isCurrent ? 'nay' : it.endDate].filter(Boolean).join('–')].filter(Boolean).join(' · ')}
+                            {[it.organization, [it.startDate, it.isCurrent ? dn('nay') : it.endDate].filter(Boolean).join('–')].filter(Boolean).join(' · ')}
                             {it.gpa ? ` · GPA ${it.gpa}` : ''}
                           </div>
                         </div>
-                        <button className="text-red-500 hover:opacity-80" onClick={() => removeItem(i)} title="Bỏ mục này" aria-label="Bỏ mục này"><Trash2 className="h-4 w-4" /></button>
+                        <button className="text-red-500 hover:opacity-80" onClick={() => removeItem(i)} title={dn('Bỏ mục này')} aria-label={dn('Bỏ mục này')}><Trash2 className="h-4 w-4" /></button>
                       </div>
                       {it.bullets.length > 0 && (
                         <ul className="mt-2 space-y-1">
@@ -327,25 +332,25 @@ export default function CvImportPage() {
                             <li key={bi} className="flex items-start gap-2 text-xs">
                               <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--text-secondary)]" />
                               <span className="flex-1">{b.text}</span>
-                              <button className="text-red-500 hover:opacity-80" onClick={() => removeBullet(i, bi)} aria-label="Bỏ dòng này"><X className="h-3 w-3" /></button>
+                              <button className="text-red-500 hover:opacity-80" onClick={() => removeBullet(i, bi)} aria-label={dn('Bỏ dòng này')}><X className="h-3 w-3" /></button>
                             </li>
                           ))}
                         </ul>
                       )}
                     </div>
                   ))}
-                  {draft.items.length === 0 && <p className="text-xs text-[var(--text-secondary)]">Không có mục nào — bạn có thể thêm tay sau khi lưu.</p>}
+                  {draft.items.length === 0 && <p className="text-xs text-[var(--text-secondary)]">{dn('Không có mục nào — bạn có thể thêm tay sau khi lưu.')}</p>}
                 </div>
               </div>
 
               {/* Skills / langs / certs */}
               {draft.skills.length > 0 && (
                 <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
-                  <h3 className="text-sm font-semibold">Kỹ năng ({draft.skills.length})</h3>
+                  <h3 className="text-sm font-semibold">{dn('Kỹ năng (')}{draft.skills.length})</h3>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {draft.skills.map((s, i) => (
                       <span key={i} className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2 py-1 text-xs">
-                        {s.name}<button className="text-red-500 hover:opacity-80" onClick={() => removeSkill(i)} aria-label="Bỏ kỹ năng"><X className="h-3 w-3" /></button>
+                        {s.name}<button className="text-red-500 hover:opacity-80" onClick={() => removeSkill(i)} aria-label={dn('Bỏ kỹ năng')}><X className="h-3 w-3" /></button>
                       </span>
                     ))}
                   </div>
@@ -353,12 +358,12 @@ export default function CvImportPage() {
               )}
               {draft.languageSkills.length > 0 && (
                 <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
-                  <h3 className="text-sm font-semibold">Ngoại ngữ</h3>
+                  <h3 className="text-sm font-semibold">{dn('Ngoại ngữ')}</h3>
                   <ul className="mt-2 space-y-1 text-sm">
                     {draft.languageSkills.map((l, i) => (
                       <li key={i} className="flex items-center justify-between">
                         <span>{l.language}{l.certName ? ` · ${l.certName} ${l.certScore ?? ''}` : l.proficiency ? ` · ${l.proficiency}` : ''}</span>
-                        <button className="text-red-500 hover:opacity-80" onClick={() => removeLang(i)} aria-label="Bỏ ngoại ngữ"><X className="h-3.5 w-3.5" /></button>
+                        <button className="text-red-500 hover:opacity-80" onClick={() => removeLang(i)} aria-label={dn('Bỏ ngoại ngữ')}><X className="h-3.5 w-3.5" /></button>
                       </li>
                     ))}
                   </ul>
@@ -366,12 +371,12 @@ export default function CvImportPage() {
               )}
               {draft.certifications.length > 0 && (
                 <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
-                  <h3 className="text-sm font-semibold">Chứng chỉ</h3>
+                  <h3 className="text-sm font-semibold">{dn('Chứng chỉ')}</h3>
                   <ul className="mt-2 space-y-1 text-sm">
                     {draft.certifications.map((c, i) => (
                       <li key={i} className="flex items-center justify-between">
                         <span>{c.name}{c.issuer ? ` · ${c.issuer}` : ''}</span>
-                        <button className="text-red-500 hover:opacity-80" onClick={() => removeCert(i)} aria-label="Bỏ chứng chỉ"><X className="h-3.5 w-3.5" /></button>
+                        <button className="text-red-500 hover:opacity-80" onClick={() => removeCert(i)} aria-label={dn('Bỏ chứng chỉ')}><X className="h-3.5 w-3.5" /></button>
                       </li>
                     ))}
                   </ul>
@@ -381,10 +386,10 @@ export default function CvImportPage() {
               {/* Actions */}
               <div className="flex items-center gap-2 pb-6">
                 <button className={btnPrimary} onClick={commit} disabled={busy}>
-                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Lưu vào hồ sơ gốc
+                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {dn('Lưu vào hồ sơ gốc')}
                 </button>
-                <button className={btnGhost} onClick={() => setMode('input')}>Quay lại</button>
-                <span className="text-xs text-[var(--text-secondary)]">Import chỉ <strong>bổ sung</strong>, không ghi đè dữ liệu cũ.</span>
+                <button className={btnGhost} onClick={() => setMode('input')}>{dn('Quay lại')}</button>
+                <span className="text-xs text-[var(--text-secondary)]">{dn('Import chỉ')} <strong>{dn('bổ sung')}</strong>{dn(', không ghi đè dữ liệu cũ.')}</span>
               </div>
             </section>
           </div>

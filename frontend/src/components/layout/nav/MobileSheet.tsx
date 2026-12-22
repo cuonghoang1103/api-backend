@@ -291,9 +291,11 @@ export default function MobileSheet(props: MobileSheetProps) {
                   <Crown weight="fill" aria-hidden style={{ color: '#D97706' }} /> {t.getPro}
                 </Link>
               )}
-              <span className={s.spacer} />
-              <a href={`tel:${CONTACT.phone}`} className={s.iconBtn} aria-label={lang === 'vi' ? 'Gọi điện' : 'Call'}><Phone /></a>
-              <a href={`mailto:${CONTACT.email}`} className={s.iconBtn} aria-label="Email"><EnvelopeSimple /></a>
+              {/* Hai nút liên hệ là MỘT khối: thiếu chỗ thì cả cặp xuống dòng, không để nút email rớt một mình. */}
+              <span className={s.sheetContact}>
+                <a href={`tel:${CONTACT.phone}`} className={s.iconBtn} aria-label={lang === 'vi' ? 'Gọi điện' : 'Call'}><Phone /></a>
+                <a href={`mailto:${CONTACT.email}`} className={s.iconBtn} aria-label="Email"><EnvelopeSimple /></a>
+              </span>
             </div>
           </motion.div>
         </div>

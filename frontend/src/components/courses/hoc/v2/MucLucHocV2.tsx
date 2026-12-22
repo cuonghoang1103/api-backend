@@ -11,6 +11,7 @@ import {
   FlaskConical,
   FolderOpen,
   ListChecks,
+  Lock,
   PenLine,
   PlayCircle,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ import {
   type LoaiBaiHocV2,
   type NgonNgu,
 } from './chuHocV2';
+import { gioPhut } from '@/lib/thoiLuongKhoa';
 
 export interface MucLucHocV2Props {
   sections: CourseSection[];
@@ -35,8 +37,10 @@ export interface MucLucHocV2Props {
   soBaiXong: number;
   tongBai: number;
   overallProgress: number;
+  xemThu?: boolean;
   isCompleted: (lessonId: number) => boolean;
   lessonDuration: (lesson: { id: number; videoDurationSeconds?: number }) => number;
+  sectionDuration: (section: { totalDurationSeconds?: number }) => number;
   expandedSections: Set<number>;
   toggleSection: (id: number) => void;
   onChonBai: (lesson: LessonDto) => void;
@@ -55,8 +59,10 @@ export function MucLucHocV2({
   soBaiXong,
   tongBai,
   overallProgress,
+  xemThu = false,
   isCompleted,
   lessonDuration,
+  sectionDuration,
   expandedSections,
   toggleSection,
   onChonBai,
@@ -80,7 +86,7 @@ export function MucLucHocV2({
     container.scrollTop = Math.max(0, el.offsetTop - container.clientHeight / 3);
   }, [currentLessonId, expandedSections, khungCuonRef]);
 
-  const nhanKieuBai = (kieu: LoaiBaiHocV2): string => {
+  const nhanKieuBai = (kieu: LoaiBaiHocV2, thamKhao?: boolean): string => {
     switch (kieu) {
       case 'quiz':
         return h.loaiTracNghiem;
@@ -91,7 +97,7 @@ export function MucLucHocV2({
       case 'lab':
         return h.loaiThucHanh;
       case 'video':
-        return h.loaiVideo;
+        return thamKhao ? h.loaiVideoThamKhao : h.loaiVideo;
       case 'doc':
       default:
         return h.loaiBaiDoc;
@@ -141,7 +147,7 @@ export function MucLucHocV2({
     return (
       <>
         <Icon size={16} aria-hidden="true" className={mau} />
-        <span className="sr-only">{nhanKieuBai(kieu)}</span>
+        <span className="sr-only">{nhanKieuBai(kieu, lesson.chiThamKhao)}</span>
       </>
     );
   };
@@ -154,7 +160,9 @@ export function MucLucHocV2({
           <p className="text-ct-sm font-semibold text-ct-text">{h.noiDungKhoaHoc}</p>
         )}
         <p className={cn(!trongDrawer && 'mt-0.5', 'text-ct-xs tabular-nums text-ct-text-3')}>
-          {h.tomTatTienDo(soBaiXong, tongBai, phanTram)}
+          {xemThu
+            ? h.tomTatHocThu(sections.reduce((t, s) => t + (s.lessons ?? []).filter((l) => l.isFreePreview).length, 0))
+            : h.tomTatTienDo(soBaiXong, tongBai, phanTram)}
         </p>
         <div
           role="progressbar"
@@ -162,7 +170,7 @@ export function MucLucHocV2({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={phanTram}
-          className="mt-2 h-1 overflow-hidden rounded-full bg-ct-surface-3"
+          className={cn('mt-2 h-1 overflow-hidden rounded-full bg-ct-surface-3', xemThu && 'hidden')}
         >
           <div
             className="ct-anim h-full rounded-full bg-ct-accent transition-[width] duration-[200ms] ease-ct"
@@ -175,7 +183,7 @@ export function MucLucHocV2({
       <button
         type="button"
         onClick={onMoThuVien}
-        className="ct-anim mx-3 mb-2 flex min-h-[44px] w-[calc(100%-24px)] items-center gap-3 rounded-ct-md border border-ct-border px-3 py-2.5 text-left text-ct-sm transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
+        className={cn('ct-anim mx-3 mb-2 flex min-h-[44px] w-[calc(100%-24px)] items-center gap-3 rounded-ct-md border border-ct-border px-3 py-2.5 text-left text-ct-sm transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus', xemThu && 'hidden')}
       >
         <FolderOpen size={16} aria-hidden="true" className="shrink-0 text-ct-text-3" />
         <span className="min-w-0 flex-1 truncate text-ct-text">{h.taiLieuKhoaHoc}</span>
@@ -201,6 +209,7 @@ export function MucLucHocV2({
             const tenChuongGoc = giaiMa(pickLang(section.title, locale));
             const { so, ten } = tachSoChuong(tenChuongGoc);
             const soHienThi = so ?? idx + 1;
+            const gioChuong = gioPhut(sectionDuration(section), nn);
 
             return (
               <li key={section.id}>
@@ -232,8 +241,11 @@ export function MucLucHocV2({
                     <span className="flex min-w-0 flex-1 flex-col">
                       {/* 12/12/2026: chương và bài từng cùng cỡ chữ, cùng màu ⇒ khó phân biệt. Chương: nhãn
                           "CHƯƠNG n" màu nhấn + tên đậm, đậm màu; bài: chữ nhỏ hơn, nhạt hơn, thụt vào sau một vạch dọc. */}
-                      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
-                        {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                      <span className="flex flex-wrap items-baseline gap-x-2 text-xs">
+                        <span className="font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
+                          {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                        </span>
+                        {gioChuong && <span className="tabular-nums text-ct-text-3">{gioChuong}</span>}
                       </span>
                       <span className="break-words text-ct-sm font-semibold leading-snug text-ct-text">
                         {ten}
@@ -241,7 +253,7 @@ export function MucLucHocV2({
                     </span>
 
                     <span className="mt-0.5 flex shrink-0 items-center gap-1.5 text-ct-xs tabular-nums text-ct-text-3">
-                      {soBaiChuong > 0 && <span>{`${soXongChuong}/${soBaiChuong}`}</span>}
+                      {soBaiChuong > 0 && <span>{xemThu ? soBaiChuong : `${soXongChuong}/${soBaiChuong}`}</span>}
                       <ChevronDown
                         size={16}
                         aria-hidden="true"
@@ -260,7 +272,7 @@ export function MucLucHocV2({
                       const dangMo = currentLessonId === lesson.id;
                       const tenBai = giaiMa(pickLang(lesson.title, locale));
                       const giay = lessonDuration(lesson);
-                      const nhanThoiLuong = giay >= 60 ? thoiLuongVideo(giay, nn) : '';
+                      const nhanThoiLuong = giay > 0 ? thoiLuongVideo(giay, nn) : '';
 
                       return (
                         <li key={lesson.id}>
@@ -291,6 +303,9 @@ export function MucLucHocV2({
                               <span className="mt-0.5 shrink-0 text-ct-xs tabular-nums text-ct-text-3">
                                 {nhanThoiLuong}
                               </span>
+                            )}
+                            {xemThu && !lesson.isFreePreview && (
+                              <Lock size={14} role="img" aria-hidden={false} aria-label={h.baiKhoa} className="mt-0.5 shrink-0 text-ct-text-3" />
                             )}
                           </button>
                         </li>

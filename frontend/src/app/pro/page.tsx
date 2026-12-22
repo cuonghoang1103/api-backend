@@ -34,9 +34,12 @@ import { MusicNotes as PhMusic } from '@phosphor-icons/react/dist/csr/MusicNotes
 import { Gauge as PhGauge } from '@phosphor-icons/react/dist/csr/Gauge';
 import { SealCheck as PhSealCheck } from '@phosphor-icons/react/dist/csr/SealCheck';
 import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
-import { proApi, proBillingApi, walletApi, newIdempotencyKey, type ProPlan, type BankTransferInfo } from '@/lib/api';
+import { coursesApi, proApi, proBillingApi, walletApi, newIdempotencyKey, type ProPlan, type BankTransferInfo } from '@/lib/api';
 import { usePro } from '@/hooks/usePro';
 import { useAuthStore } from '@/store/authStore';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU_HAI_GIA } from '@/lib/giaPro';
+import { CHU_PRO, mucDangCo, nhanGoi, QUYEN_HIEN_TAI, quyenTuApi, type ChuPro } from './chu';
 
 const dongVN = (n: number) => `${n.toLocaleString('vi-VN')} đ`;
 
@@ -99,10 +102,10 @@ function LogoGooglePlay({ className = '' }: { className?: string }) {
 }
 
 /** Hai nút tải app. Chưa có link ⇒ nút "sắp có", không bấm được. */
-function NutTaiApp() {
+function NutTaiApp({ t }: { t: ChuPro }) {
   const nut = [
-    { ten: 'App Store', phu: 'cho iPhone · iPad', link: LINK_APP.ios, Logo: LogoApple, mauChu: 'text-white' },
-    { ten: 'Google Play', phu: 'cho Android', link: LINK_APP.android, Logo: LogoGooglePlay, mauChu: 'text-white' },
+    { ten: 'App Store', phu: t.choIphone, link: LINK_APP.ios, Logo: LogoApple, mauChu: 'text-white' },
+    { ten: 'Google Play', phu: t.choAndroid, link: LINK_APP.android, Logo: LogoGooglePlay, mauChu: 'text-white' },
   ];
   return (
     <div className="mb-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -112,7 +115,7 @@ function NutTaiApp() {
             <Logo className={`w-6 h-6 shrink-0 ${ten === 'App Store' ? mauChu : ''}`} />
             <span className="min-w-0 text-left">
               <span className="block text-[10px] leading-none text-slate-400">
-                {link ? 'Tải trên' : 'Sắp có trên'}
+                {link ? t.taiTren : t.sapCoTren}
               </span>
               <span className="block text-sm font-semibold text-white leading-tight truncate">{ten}</span>
               <span className="block text-[10px] text-slate-500 leading-none mt-0.5">{phu}</span>
@@ -129,7 +132,7 @@ function NutTaiApp() {
             {noiDung}
           </a>
         ) : (
-          <div key={ten} className={lop} title="Chưa phát hành">
+          <div key={ten} className={lop} title={t.chuaPhatHanh}>
             {noiDung}
           </div>
         );
@@ -138,133 +141,16 @@ function NutTaiApp() {
   );
 }
 
-interface Quyen {
-  icon: PhIcon;
-  title: string;
-  desc: string;
-  /** Gắn nhãn cho thứ người dùng hay không biết là có. */
-  badge?: string;
-}
-
-const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; tone?: string; items: Quyen[] }> = [
-  {
-    ten: 'AI Code — trên app desktop',
-    mo: 'Thứ chỉ Pro mới mở được, và là thứ khác biệt nhất',
-    mau: 'from-violet-500/20 to-fuchsia-500/10',
-    tone: '#6D4AFF',
-    items: [
-      {
-        icon: PhTerminal,
-        title: 'Chế độ Lập trình',
-        desc: 'Agent đọc và sửa mã ngay trên máy bạn: đọc/ghi file, grep, glob, xem git diff, commit, mở pull request.',
-        badge: 'Chỉ Pro',
-      },
-      {
-        icon: PhLightning,
-        title: 'Chạy lệnh & việc nền',
-        desc: 'Agent chạy lệnh, theo dõi tiến trình nền, và giao việc cho agent phụ khi việc lớn.',
-      },
-      {
-        icon: PhKey,
-        title: 'CuongMini trên Terminal — CuongMini CLI',
-        // ⚠️ Mô tả PHẢI nói rõ hai giới hạn thật, nếu không là quảng cáo sai:
-        //   1. web được ưu tiên — `canh` đóng key con khi key chính chạm 70%
-        //      cửa sổ 5 giờ (services/cong-llm/canh/canh.mjs);
-        //   2. mỗi key có hạn mức riêng mỗi cửa sổ (canh/han-muc.json).
-        // Người mua thấy "API key" mà tưởng vô hạn rồi bị 429 giữa việc thì
-        // đó là lỗi của câu quảng cáo, không phải của hệ thống.
-        // 17/10/2026: đường chính là CuongMini CLI (đăng nhập tài khoản, không dán key);
-        // OpenCode + key cũ vẫn chạy tới hết hạn nên câu cuối vẫn nói về key.
-        desc: 'Cài CuongMini CLI bằng một dòng lệnh, gõ cuongmini trong thư mục dự án — AI đọc, sửa code và chạy lệnh ngay trong terminal, không cần mở trình duyệt. Pro dùng được luôn, hạn mức chung một ví với app. Key OpenCode cũ vẫn chạy tới hết hạn; key cá nhân có hạn mức riêng theo chu kỳ và tạm nhường lượt cho web khi web tải nặng.',
-        badge: 'Chỉ Pro',
-      },
-      {
-        icon: PhRobot,
-        title: 'Chọn model theo việc',
-        desc: 'Sonnet 5 (mặc định, rẻ nhất), CuongMini Max 5 (Opus 5) cho việc khó, hoặc GPT khi cần ý kiến thứ hai. Nhãn ghi rõ giá đo thật của từng model.',
-      },
-    ],
-  },
-  {
-    ten: 'Ứng dụng di động',
-    mo: 'iOS · Android — cùng một tài khoản Pro',
-    mau: 'from-slate-500/20 to-zinc-500/10',
-    tone: '#52525B',
-    items: [
-      {
-        icon: PhDeviceMobile,
-        title: 'Mọi tính năng Pro trên điện thoại',
-        desc: 'Đăng nhập cùng tài khoản là có đủ quyền Pro trên app — không phải mua riêng, không giới hạn số thiết bị.',
-      },
-    ],
-  },
-  {
-    ten: 'Học tập',
-    mo: 'Academy · Code Lab · phòng thi',
-    mau: 'from-emerald-500/20 to-teal-500/10',
-    tone: '#15803D',
-    items: [
-      { icon: PhGraduationCap, title: 'Toàn bộ khoá học Academy', desc: 'Mở mọi khoá, không cần nhập mã kích hoạt.' },
-      { icon: PhBookOpen, title: 'Gia sư AI trong bài học', desc: 'Hỏi ngay giữa bài: giải thích đoạn đang đọc, cho ví dụ khác, chữa chỗ chưa hiểu.' },
-      { icon: PhExam, title: 'Hỏi CuongMini khi thi', desc: 'Trong phòng thi /exam, hỏi AI về đúng câu đang làm — giải thích vì sao sai, không chỉ đáp án.', badge: 'Ít người biết' },
-      { icon: PhTerminal, title: 'Code Lab: AI kèm + AI giải thích', desc: 'AI kèm từng bước khi bí, và giải thích vì sao mã của bạn chạy sai thay vì chỉ báo lỗi.', badge: 'Ít người biết' },
-    ],
-  },
-  {
-    ten: 'Nghề nghiệp',
-    mo: 'CV · phỏng vấn',
-    mau: 'from-amber-500/20 to-orange-500/10',
-    tone: '#C2410C',
-    items: [
-      { icon: PhFileText, title: 'CV Builder — toàn bộ AI', desc: 'AI chấm sâu + soi rủi ro phỏng vấn, viết lại từng dòng, phỏng vấn để lấy nội dung, cover letter, và xuất CV song ngữ Việt–Anh.' },
-      { icon: PhExam, title: 'Interview Simulator — AI chấm', desc: 'Mở khoá "AI chấm" và "AI đầy đủ" khi luyện phỏng vấn, kèm nhận xét từng câu trả lời.' },
-    ],
-  },
-  {
-    ten: 'Ngoại ngữ',
-    mo: 'My Language — 9 mục luyện',
-    mau: 'from-sky-500/20 to-blue-500/10',
-    tone: '#0369A1',
-    items: [
-      { icon: PhTranslate, title: 'Gia sư AI cho mọi kỹ năng', desc: 'Hội thoại, đóng vai, chấm phát âm, chấm bài viết, chữa ngữ pháp, dịch, đọc hiểu, từ vựng và quiz do AI ra đề.' },
-    ],
-  },
-  {
-    ten: 'Đọc · nghe',
-    mo: 'Trợ lý AI trên nội dung dài',
-    mau: 'from-rose-500/20 to-pink-500/10',
-    tone: '#DB2777',
-    items: [
-      { icon: PhNewspaper, title: 'Trợ lý AI đọc bài', desc: 'Ở /tech-trends: tóm tắt TL;DR, hỏi đáp về bài đang đọc, và giải thích khối mã trong bài.', badge: 'Ít người biết' },
-      { icon: PhHeadphones, title: 'Tóm tắt AI ở Voice Hub', desc: 'Nắm nội dung một tập dài trước khi quyết định nghe hết.', badge: 'Ít người biết' },
-      { icon: PhMusic, title: 'Trang nhạc mở vĩnh viễn', desc: 'Vào /music bất cứ lúc nào, không cần admin cấp quyền.' },
-    ],
-  },
-  {
-    ten: 'Hạn mức & nhận diện',
-    mo: 'Sử dụng tẹt ga không lo về giá',
-    mau: 'from-indigo-500/20 to-violet-500/10',
-    tone: '#2563EB',
-    items: [
-      {
-        icon: PhGauge,
-        title: 'Hạn mức AI rộng rãi',
-        // ⚠️ CỐ Ý không ghi con số token cụ thể (chủ web yêu cầu 13/09/2026).
-        // Con số in trên trang bán hàng là một lời hứa: hạ trần sau này thì
-        // thành nói sai, mà giữ nguyên thì mất quyền điều chỉnh theo giá vốn.
-        // Trần thật vẫn nằm ở INTERVIEW_DAILY_TOKEN_CAP — đổi bằng env,
-        // không cần sửa mã và không cần đụng tới trang này.
-        desc: 'Dùng thoải mái mọi tính năng AI trên web và app — hạn mức cao hơn hẳn tài khoản thường, không phải dè chừng từng lượt hỏi.',
-        badge: 'Tẹt ga',
-      },
-      { icon: PhRobot, title: 'AI Chat bậc Pro & Max', desc: 'Dùng CuongMini Pro (Sonnet) và Max (Opus) — bậc Max là nơi duy nhất gửi được ảnh và PDF.' },
-      { icon: PhSealCheck, title: 'Huy hiệu PRO', desc: 'Khung avatar và nhãn PRO hiện ở hồ sơ, bình luận và bảng xếp hạng.' },
-    ],
-  },
+/** Icon + màu của từng nhóm quyền lợi. Chữ ở chu.ts, CÙNG thứ tự (nhóm 0 = AI Code, nhóm 1 = ứng dụng di động). */
+const NHOM_QUYEN: Array<{ mau: string; tone: string; icons: PhIcon[] }> = [
+  { mau: 'from-violet-500/20 to-fuchsia-500/10', tone: '#6D4AFF', icons: [PhTerminal, PhLightning, PhKey, PhRobot] },
+  { mau: 'from-slate-500/20 to-zinc-500/10', tone: '#52525B', icons: [PhDeviceMobile] },
+  { mau: 'from-emerald-500/20 to-teal-500/10', tone: '#15803D', icons: [PhGraduationCap, PhBookOpen, PhExam, PhTerminal] },
+  { mau: 'from-amber-500/20 to-orange-500/10', tone: '#C2410C', icons: [PhFileText, PhExam] },
+  { mau: 'from-sky-500/20 to-blue-500/10', tone: '#0369A1', icons: [PhTranslate] },
+  { mau: 'from-rose-500/20 to-pink-500/10', tone: '#DB2777', icons: [PhNewspaper, PhHeadphones, PhMusic] },
+  { mau: 'from-indigo-500/20 to-violet-500/10', tone: '#2563EB', icons: [PhGauge, PhRobot, PhSealCheck] },
 ];
-
-/** Tổng số quyền lợi — hiện ở hero để con số tự nói. */
-const TONG_QUYEN = NHOM_QUYEN.reduce((n, g) => n + g.items.length, 0);
 
 export default function ProPage() {
   const { status, isPro, isLoading, refetch } = usePro();
@@ -274,6 +160,15 @@ export default function ProPage() {
   const params = useSearchParams();
   const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const { locale } = useTranslation();
+  const t = CHU_PRO[locale];
+  const gia = CHU_HAI_GIA[locale];
+  // Khoá nào cần Pro do admin đặt lúc chạy ⇒ hỏi máy chủ; lỗi mạng thì giữ mặc định an toàn (không bán thứ đang miễn phí).
+  const [quyen, setQuyen] = useState(QUYEN_HIEN_TAI);
+  useEffect(() => { coursesApi.quyenHoc().then((r) => setQuyen(quyenTuApi(r.data))).catch(() => {}); }, []);
+  /** Tổng số quyền lợi ĐANG CÓ — hiện ở hero để con số tự nói. */
+  const tongQuyen = t.nhom.reduce((n, g) => n + mucDangCo(g, quyen).length, 0);
+  const soDep = (n: number) => n.toLocaleString(t.soDinhDang);
 
   // ── Mua gói Pro (13/09/2026) ──
   const [plans, setPlans] = useState<ProPlan[]>([]);
@@ -322,7 +217,7 @@ export default function ProPage() {
       try {
         const r = await proBillingApi.getOrder(ma);
         if (r.data.data.granted) {
-          toast.success('🎉 Thanh toán thành công! Tài khoản của bạn đã lên Pro.');
+          toast.success(t.tb.thanhToanXong);
           await refetch();
           qc.invalidateQueries({ queryKey: ['pro-status'] });
           qc.invalidateQueries({ queryKey: ['music-access'] });
@@ -334,6 +229,8 @@ export default function ProPage() {
     };
     hoi();
     return () => { huy = true; };
+    // Cố ý không theo `t`: đổi ngôn ngữ giữa chừng không được khởi động lại vòng hỏi đơn.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params, isAuthenticated, refetch, qc, router]);
 
   const goiDangChon = plans.find((p) => p.code === chonGoi) ?? null;
@@ -341,7 +238,7 @@ export default function ProPage() {
 
   const muaGoi = async () => {
     if (khoaMua.current || !goiDangChon) return;
-    if (!isAuthenticated) { toast.warning('Vui lòng đăng nhập trước khi mua gói.'); return; }
+    if (!isAuthenticated) { toast.warning(t.tb.canDangNhap); return; }
     khoaMua.current = true;
     setDangMua(true);
     if (!khoaIdem.current) khoaIdem.current = newIdempotencyKey();
@@ -350,7 +247,7 @@ export default function ProPage() {
       const { order, granted, bank: bankData } = r.data.data;
 
       if (granted) {
-        toast.success(`🎉 Đã nâng cấp ${goiDangChon.name}!`);
+        toast.success(t.tb.daNangCap(t.tenGoi(goiDangChon.months)));
         khoaIdem.current = '';
         setChonGoi(null);
         napSoDu();
@@ -362,17 +259,17 @@ export default function ProPage() {
       if (cachTra === 'BANK_TRANSFER') {
         setBank(bankData);
         khoaIdem.current = '';
-        toast.success('Đã tạo yêu cầu. Quét mã QR để chuyển khoản.');
+        toast.success(t.tb.taoYeuCau);
         return;
       }
       const link = await proBillingApi.payosLink(order.orderCode);
       const url = link.data.data?.checkoutUrl;
-      if (!url) throw new Error('Không tạo được liên kết thanh toán');
+      if (!url) throw new Error('payos-link');
       window.location.href = url;
       await new Promise(() => {}); // giữ khoá tới khi rời trang
     } catch (e) {
       const loi = e as { response?: { data?: { message?: string } } };
-      toast.error(loi.response?.data?.message || 'Không mua được gói. Vui lòng thử lại.');
+      toast.error((locale === 'vi' && loi.response?.data?.message) || t.tb.loiMua);
     } finally {
       khoaMua.current = false;
       setDangMua(false);
@@ -384,15 +281,15 @@ export default function ProPage() {
       await navigator.clipboard.writeText(chu);
       setChep(nhan);
       setTimeout(() => setChep(null), 1800);
-    } catch { toast.error('Trình duyệt không cho chép tự động — vui lòng chép tay.'); }
+    } catch { toast.error(t.tb.loiChep); }
   };
 
   const redeem = async () => {
-    if (!code.trim()) { toast.warning('Nhập mã Pro'); return; }
+    if (!code.trim()) { toast.warning(t.tb.nhapMa); return; }
     setSubmitting(true);
     try {
       await proApi.redeem(code.trim());
-      toast.success('🎉 Chúc mừng! Tài khoản của bạn đã được nâng cấp Pro.');
+      toast.success(t.tb.maXong);
       setCode('');
       await refetch();
       qc.invalidateQueries({ queryKey: ['pro-status'] });
@@ -404,9 +301,9 @@ export default function ProPage() {
        * việc cần làm là đăng nhập lại. Đúng cái đã xảy ra 19/08/2026 với người
        * đăng nhập bằng Google mà backend chưa tạo được tài khoản. */
       if (loi.response?.status === 401) {
-        toast.error('Phiên đăng nhập chưa hợp lệ. Hãy đăng xuất rồi đăng nhập lại, sau đó nhập mã.');
+        toast.error(t.tb.maHetPhien);
       } else {
-        toast.error(loi.response?.data?.message || 'Mã không hợp lệ hoặc đã hết lượt.');
+        toast.error((locale === 'vi' && loi.response?.data?.message) || t.tb.maSai);
       }
     } finally {
       setSubmitting(false);
@@ -414,16 +311,16 @@ export default function ProPage() {
   };
 
   const expiryLabel = status.lifetime
-    ? 'Vĩnh viễn'
+    ? t.vinhVien
     : status.expiresAt
-      ? `đến ${new Date(status.expiresAt).toLocaleDateString('vi-VN')}`
+      ? t.den(new Date(status.expiresAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-GB'))
       : '';
 
   return (
     <div className="trang-pro relative min-h-screen pt-20 pb-16 px-4 overflow-hidden" style={{ background: 'var(--bg-primary, #0a0a0f)' }}>
       <NenDong />
       <div className="max-w-3xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white mb-6"><ArrowLeft className="w-4 h-4" /> Trang chủ</Link>
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white mb-6"><ArrowLeft className="w-4 h-4" /> {t.trangChu}</Link>
 
         {/* Hero */}
         <div className="text-center mb-10">
@@ -434,87 +331,87 @@ export default function ProPage() {
             CuongThai <span className="ct-pro-chu bg-gradient-to-r from-amber-300 to-violet-300 bg-clip-text text-transparent">PRO</span>
           </h1>
           <p className="text-slate-400 mt-3 max-w-xl mx-auto">
-            {TONG_QUYEN} quyền lợi trên web và app desktop — trong đó có{' '}
-            <b className="text-violet-300">AI Code</b>, agent đọc và sửa mã ngay trên máy bạn.
+            {t.quyenLoi(tongQuyen)}<b className="text-violet-300">AI Code</b>{t.aiCodeMoTa}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-5 text-xs text-slate-500">
-            <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> Không tự động gia hạn</span>
-            <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> Cộng dồn khi mua tiếp</span>
-            <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> Dùng được ngay sau thanh toán</span>
+            <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t.camKet[0]}</span>
+            <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t.camKet[1]}</span>
+            <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t.camKet[2]}</span>
           </div>
         </div>
 
         {/* Status banner */}
         {isLoading ? (
-          <div className="flex items-center justify-center gap-2 text-slate-400 mb-8"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải…</div>
+          <div className="flex items-center justify-center gap-2 text-slate-400 mb-8"><Loader2 className="w-4 h-4 animate-spin" /> {t.dangTai}</div>
         ) : status.isAdmin ? (
           <div className="rounded-2xl border border-violet-500/40 bg-violet-500/10 p-5 mb-8 flex items-center gap-3">
             <Crown className="w-6 h-6 text-violet-300 shrink-0" />
             <div>
-              <div className="font-semibold text-violet-200">Bạn là Admin — cấp cao nhất</div>
-              <p className="text-sm text-violet-200/70">Tài khoản admin mặc định có toàn bộ quyền Pro, không cần nhập mã.</p>
+              <div className="font-semibold text-violet-200">{t.adminTen}</div>
+              <p className="text-sm text-violet-200/70">{t.adminMo}</p>
             </div>
           </div>
         ) : isPro ? (
           <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5 mb-8 flex items-center gap-3">
             <BadgeCheck className="w-6 h-6 text-emerald-300 shrink-0" />
             <div>
-              <div className="font-semibold text-emerald-200">Bạn đang là thành viên PRO ✨</div>
-              <p className="text-sm text-emerald-200/70">Thời hạn: <b>{expiryLabel}</b>. Cảm ơn bạn đã ủng hộ!</p>
+              <div className="font-semibold text-emerald-200">{t.dangPro}</div>
+              <p className="text-sm text-emerald-200/70">{t.thoiHan}: <b>{expiryLabel}</b>. {t.camOn}</p>
             </div>
           </div>
         ) : null}
 
         {/* ═══ Quyền lợi — gom theo nhóm ═══ */}
         <div className="space-y-6 mb-10">
-          {NHOM_QUYEN.map((g) => (
-            <div key={g.ten}>
+          {t.nhom.map((g, iNhom) => (
+            <div key={iNhom}>
               <div className="flex items-baseline gap-3 mb-3 flex-wrap">
                 <h2 className="text-lg font-bold text-white">{g.ten}</h2>
                 <span className="text-xs text-slate-500">{g.mo}</span>
               </div>
               {/* AI Code chỉ chạy trên app desktop — người mua Pro vì nó cần
                   biết lấy app ở đâu, nếu không họ trả tiền rồi đi tìm. */}
-              {g.ten === 'Ứng dụng di động' && <NutTaiApp />}
-              {g.ten.startsWith('AI Code') && (
+              {iNhom === 1 && <NutTaiApp t={t} />}
+              {iNhom === 0 && (
                 <Link
                   href="/download"
                   className="mb-3 flex items-center gap-3 rounded-xl border border-violet-400/30 bg-violet-500/[0.08] p-3 hover:border-violet-400/60 transition-colors group"
                 >
                   <Terminal className="w-4 h-4 text-violet-300 shrink-0" />
                   <span className="text-xs text-slate-300 flex-1 min-w-0">
-                    Chạy trên <b className="text-white">app desktop</b> (macOS · Windows) — không có trên trình duyệt.
+                    {t.chayTren[0]}<b className="text-white">{t.chayTren[1]}</b>{t.chayTren[2]}
                   </span>
                   <span className="text-xs font-semibold text-violet-300 whitespace-nowrap group-hover:underline">
-                    Tải app →
+                    {t.taiApp}
                   </span>
                 </Link>
               )}
               {/* Lối vào CuongMini CLI (đường chính cho terminal từ 17/10/2026). Không
                   có link này thì người mua đọc xong quyền lợi mà không biết đi đâu. */}
-              {g.ten.startsWith('AI Code') && (
+              {iNhom === 0 && (
                 <Link
                   href="/cli"
                   className="mb-3 flex items-center gap-3 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.07] p-3 hover:border-emerald-400/55 transition-colors group"
                 >
                   <KeyRound className="w-4 h-4 text-emerald-300 shrink-0" />
                   <span className="text-xs text-slate-300 flex-1 min-w-0">
-                    Muốn dùng AI trong <b className="text-white">terminal</b>? Cài CuongMini CLI bằng một dòng lệnh.
+                    {t.dungTerminal[0]}<b className="text-white">{t.dungTerminal[1]}</b>{t.dungTerminal[2]}
                   </span>
                   <span className="text-xs font-semibold text-emerald-300 whitespace-nowrap group-hover:underline">
-                    Cài CLI →
+                    {t.caiCli}
                   </span>
                 </Link>
               )}
               <div className="grid sm:grid-cols-2 gap-3">
-                {g.items.map((b) => {
-                  const Icon = b.icon;
+                {mucDangCo(g, quyen).map(({ muc: b, i }) => {
+                  const { icons, mau, tone } = NHOM_QUYEN[iNhom]!;
+                  const Icon = icons[i]!;
                   return (
                     <div
                       key={b.title}
-                      className={`relative rounded-2xl border border-white/10 bg-gradient-to-br ${g.mau} p-4 flex gap-3 transition-colors hover:border-white/20`}
+                      className={`relative rounded-2xl border border-white/10 bg-gradient-to-br ${mau} p-4 flex gap-3 transition-colors hover:border-white/20`}
                     >
-                      <span className="ct-icon-tone mt-0.5 shrink-0" style={{ ['--tone' as string]: g.tone ?? '#B45309' }} aria-hidden>
+                      <span className="ct-icon-tone mt-0.5 shrink-0" style={{ ['--tone' as string]: tone }} aria-hidden>
                         <Icon size={26} weight="duotone" />
                       </span>
                       <div className="min-w-0">
@@ -541,12 +438,12 @@ export default function ProPage() {
           <div className="mb-8">
             <div className="flex items-baseline justify-between gap-3 mb-4 flex-wrap">
               <h2 className="text-xl font-bold text-white">
-                {isPro ? 'Gia hạn Pro' : 'Chọn gói'}
+                {isPro ? t.giaHan : t.chonGoi}
               </h2>
               {soDu !== null && (
                 <Link href="/wallet" className="text-sm text-slate-400 hover:text-amber-300 inline-flex items-center gap-1.5">
                   <Wallet className="w-4 h-4" />
-                  Ví: <b className="text-white tabular-nums">{soDu.toLocaleString('vi-VN')}</b> điểm
+                  {t.vi}: <b className="text-white tabular-nums">{soDep(soDu)}</b> {t.diem}
                 </Link>
               )}
             </div>
@@ -554,9 +451,18 @@ export default function ProPage() {
             {/* Thẻ gói. Con số so sánh được là GIÁ MỖI THÁNG — đó là thứ
                 duy nhất đặt bốn gói khác kỳ hạn lên cùng một thước đo, nên
                 nó được in to nhất, không phải tổng tiền. */}
+            {/* WEB-03: web và App Store có hai giá khác nhau — nói rõ, trung tính, không so sánh hộ. */}
+            <dl className="mb-4 grid gap-x-3 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+              <dt className="font-semibold text-white">{gia.web}</dt>
+              <dd className="text-slate-400">{plans.map((p) => `${gia.thang(p.months)} ${dongVN(p.priceVnd)}`).join(' · ')}</dd>
+              <dt className="font-semibold text-white">{gia.app}</dt>
+              <dd className="text-slate-400">{gia.giaApp}</dd>
+              <dd className="text-xs text-slate-500 sm:col-span-2">{gia.giaiThich}</dd>
+            </dl>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5 pt-3">
               {plans.map((p) => {
                 const chon = chonGoi === p.code;
+                const nhan = nhanGoi(p, locale);
                 const readu = soDu !== null && soDu >= p.pointsRequired;
                 return (
                   <button
@@ -570,36 +476,36 @@ export default function ProPage() {
                         : 'border-white/10 bg-white/[0.03] hover:border-amber-500/40 hover:-translate-y-0.5'
                     }`}
                   >
-                    {p.badge && (
+                    {nhan && (
                       <span className={`absolute -top-2.5 left-4 text-[10px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap ${
                         p.popular ? 'bg-gradient-to-r from-amber-400 to-violet-500 text-white shadow-lg shadow-violet-500/30' : 'bg-white/10 text-slate-300'
                       }`}>
-                        {p.badge}
+                        {nhan}
                       </span>
                     )}
 
-                    <div className="text-sm text-slate-400">{p.months} tháng</div>
+                    <div className="text-sm text-slate-400">{t.thang(p.months)}</div>
 
                     {/* Giá mỗi tháng — con số to nhất */}
                     <div className="flex items-baseline gap-1 mt-1.5">
                       <span className="text-2xl font-bold text-white tabular-nums">
                         {p.pricePerMonthVnd.toLocaleString('vi-VN')}
                       </span>
-                      <span className="text-xs text-slate-400">đ/tháng</span>
+                      <span className="text-xs text-slate-400">{t.dThang}</span>
                     </div>
 
                     <div className="mt-2 pt-2 border-t border-white/10 text-xs space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500">Trả một lần</span>
+                        <span className="text-slate-500">{t.traMotLan}</span>
                         <span className="text-white font-semibold tabular-nums">{dongVN(p.priceVnd)}</span>
                       </div>
                       {p.originalPriceVnd && p.originalPriceVnd > p.priceVnd ? (
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-slate-500 line-through tabular-nums">{dongVN(p.originalPriceVnd)}</span>
-                          <span className="text-emerald-400 font-semibold">tiết kiệm {p.savingPercent}%</span>
+                          <span className="text-emerald-400 font-semibold">{t.tietKiem(p.savingPercent)}</span>
                         </div>
                       ) : (
-                        <div className="text-slate-600">giá gốc</div>
+                        <div className="text-slate-600">{t.giaGoc}</div>
                       )}
                     </div>
 
@@ -608,7 +514,7 @@ export default function ProPage() {
                     {soDu !== null && (
                       <div className={`mt-2 text-[11px] inline-flex items-center gap-1 ${readu ? 'text-emerald-400' : 'text-slate-500'}`}>
                         <Wallet className="w-3 h-3" />
-                        {readu ? 'Ví đủ điểm' : `Cần ${p.pointsRequired.toLocaleString('vi-VN')} điểm`}
+                        {readu ? t.viDu : t.canDiem(soDep(p.pointsRequired))}
                       </div>
                     )}
 
@@ -621,28 +527,28 @@ export default function ProPage() {
             {goiDangChon && !bank && (
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <div className="flex items-baseline justify-between gap-3 mb-4 flex-wrap">
-                  <span className="text-white font-semibold">{goiDangChon.name}</span>
+                  <span className="text-white font-semibold">{t.tenGoi(goiDangChon.months)}</span>
                   <span className="text-slate-400 text-sm">
-                    {isPro ? 'Cộng thêm' : 'Hiệu lực'} {goiDangChon.months * 30} ngày
+                    {isPro ? t.congThem : t.hieuLuc} {t.ngay(goiDangChon.months * 30)}
                   </span>
                 </div>
                 {isPro && (
                   <p className="text-xs text-emerald-300/80 mb-4">
-                    Bạn đang là Pro — số ngày này được <b>cộng dồn</b> vào hạn hiện tại, không thay thế.
+                    {t.congDon}
                   </p>
                 )}
 
                 <div className="grid sm:grid-cols-3 gap-2.5 mb-4">
                   {([
                     {
-                      id: 'POINTS' as const, Icon: Wallet, ten: 'Ví điểm',
-                      mo: soDu === null ? 'Cần đăng nhập'
-                        : duDiem ? `Trừ ${goiDangChon.pointsRequired.toLocaleString('vi-VN')} điểm`
-                        : `Thiếu ${(goiDangChon.pointsRequired - soDu).toLocaleString('vi-VN')} điểm`,
+                      id: 'POINTS' as const, Icon: Wallet, ten: t.viDiem,
+                      mo: soDu === null ? t.canDangNhap
+                        : duDiem ? t.truDiem(soDep(goiDangChon.pointsRequired))
+                        : t.thieuDiem(soDep(goiDangChon.pointsRequired - soDu)),
                       dung: !!duDiem,
                     },
-                    { id: 'PAYOS' as const, Icon: CreditCard, ten: 'PayOS', mo: 'Tự động xác nhận', dung: payosSan },
-                    { id: 'BANK_TRANSFER' as const, Icon: Landmark, ten: 'Chuyển khoản', mo: 'Admin duyệt', dung: true },
+                    { id: 'PAYOS' as const, Icon: CreditCard, ten: 'PayOS', mo: t.tuXacNhan, dung: payosSan },
+                    { id: 'BANK_TRANSFER' as const, Icon: Landmark, ten: t.chuyenKhoan, mo: t.adminDuyet, dung: true },
                   ]).map((c) => (
                     <button
                       key={c.id}
@@ -665,7 +571,7 @@ export default function ProPage() {
                     className="mb-3 flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg p-3"
                   >
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                    Ví chưa đủ điểm — bấm để nạp thêm.
+                    {t.napThem}
                   </Link>
                 )}
 
@@ -675,13 +581,13 @@ export default function ProPage() {
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-amber-500 to-violet-500 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition"
                 >
                   {dangMua
-                    ? <><Loader2 className="w-4 h-4 animate-spin" /> Đang xử lý…</>
-                    : <><Crown className="w-4 h-4" /> {isPro ? 'Gia hạn' : 'Nâng cấp'} — {dongVN(goiDangChon.priceVnd)}</>}
+                    ? <><Loader2 className="w-4 h-4 animate-spin" /> {t.dangXuLy}</>
+                    : <><Crown className="w-4 h-4" /> {isPro ? t.giaHanNut : t.nangCap} — {dongVN(goiDangChon.priceVnd)}</>}
                 </button>
 
                 {!isAuthenticated && (
                   <Link href="/login?redirect=/pro" className="mt-3 block text-center text-sm text-amber-300 hover:underline">
-                    Đăng nhập để mua gói
+                    {t.dangNhapMua}
                   </Link>
                 )}
               </div>
@@ -689,18 +595,18 @@ export default function ProPage() {
 
             {bank && (
               <div className="rounded-2xl border border-amber-500/30 bg-black/20 p-5">
-                <p className="text-white font-semibold mb-4">Quét mã để chuyển khoản</p>
+                <p className="text-white font-semibold mb-4">{t.quetMa}</p>
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
                   <div className="bg-white p-3 rounded-xl flex-shrink-0">
                     <QRCodeSVG value={bank.qrString} size={168} level="M" />
                   </div>
                   <div className="flex-1 w-full space-y-2.5 text-sm">
                     {[
-                      { nhan: 'Ngân hàng', gt: bank.bank.name ?? '—', c: false },
-                      { nhan: 'Số tài khoản', gt: bank.bank.accountNo ?? '—', c: true },
-                      { nhan: 'Chủ tài khoản', gt: bank.bank.accountName ?? '—', c: false },
-                      { nhan: 'Số tiền', gt: dongVN(bank.amountVnd), c: true },
-                      { nhan: 'Nội dung', gt: bank.noiDungChuyenKhoan, c: true },
+                      { nhan: t.nganHang, gt: bank.bank.name ?? '—', c: false },
+                      { nhan: t.soTk, gt: bank.bank.accountNo ?? '—', c: true },
+                      { nhan: t.chuTk, gt: bank.bank.accountName ?? '—', c: false },
+                      { nhan: t.soTien, gt: dongVN(bank.amountVnd), c: true },
+                      { nhan: t.noiDung, gt: bank.noiDungChuyenKhoan, c: true },
                     ].map((d) => (
                       <div key={d.nhan} className="flex items-center justify-between gap-3">
                         <span className="text-slate-400 text-xs flex-shrink-0">{d.nhan}</span>
@@ -708,9 +614,9 @@ export default function ProPage() {
                           <span className="font-mono text-white truncate">{d.gt}</span>
                           {d.c && (
                             <button
-                              onClick={() => chepChu(d.nhan === 'Số tiền' ? String(bank.amountVnd) : d.gt, d.nhan)}
+                              onClick={() => chepChu(d.nhan === t.soTien ? String(bank.amountVnd) : d.gt, d.nhan)}
                               className="text-slate-400 hover:text-amber-300 flex-shrink-0"
-                              aria-label={`Chép ${d.nhan}`}
+                              aria-label={t.chep(d.nhan)}
                             >
                               {chep === d.nhan ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>
@@ -723,15 +629,14 @@ export default function ProPage() {
                 <div className="mt-4 flex items-start gap-2 text-xs text-slate-400 bg-black/30 rounded-lg p-3">
                   <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                   <span>
-                    <b className="text-amber-300">Ghi đúng nội dung “{bank.noiDungChuyenKhoan}”</b> khi chuyển.
-                    Pro được kích hoạt sau khi admin xác nhận đã nhận tiền.
+                    <b className="text-amber-300">{t.ghiDung(bank.noiDungChuyenKhoan)}</b>{t.sauDuyet}
                   </span>
                 </div>
                 <button
                   onClick={() => { setBank(null); setChonGoi(null); }}
                   className="mt-4 w-full py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white hover:border-amber-500/40"
                 >
-                  Xong
+                  {t.xong}
                 </button>
               </div>
             )}
@@ -740,8 +645,8 @@ export default function ProPage() {
 
         {/* Redeem */}
         <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-amber-500/[0.06] to-transparent p-5">
-          <div className="flex items-center gap-2 mb-1 text-white font-semibold"><Sparkles className="w-4 h-4 text-amber-300" /> {isPro ? 'Gia hạn / nhập mã khác' : 'Kích hoạt Pro bằng mã'}</div>
-          <p className="text-xs text-slate-400 mb-4">Nhập mã Pro do admin cấp. Chưa có mã? Liên hệ admin để được cấp.</p>
+          <div className="flex items-center gap-2 mb-1 text-white font-semibold"><Sparkles className="w-4 h-4 text-amber-300" /> {isPro ? t.maGiaHan : t.maTieuDe}</div>
+          <p className="text-xs text-slate-400 mb-4">{t.maMoTa}</p>
 
           {isAuthenticated ? (
             <div className="flex flex-col sm:flex-row gap-2">
@@ -749,7 +654,8 @@ export default function ProPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 onKeyDown={(e) => { if (e.key === 'Enter') redeem(); }}
-                placeholder="VD: PRO-XXXXXXXX"
+                placeholder={t.viDuMa}
+                aria-label={t.maPro}
                 className="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-white font-mono tracking-wider placeholder:text-slate-600 focus:outline-none focus:border-amber-500/50"
               />
               <button
@@ -757,12 +663,12 @@ export default function ProPage() {
                 disabled={submitting || !code.trim()}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-white bg-gradient-to-r from-amber-500 to-violet-500 hover:opacity-90 disabled:opacity-50 transition"
               >
-                {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Kích hoạt
+                {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} {t.kichHoat}
               </button>
             </div>
           ) : (
             <Link href="/login?redirect=/pro" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-white bg-gradient-to-r from-amber-500 to-violet-500 hover:opacity-90 transition">
-              Đăng nhập để kích hoạt
+              {t.dangNhapKichHoat}
             </Link>
           )}
         </div>

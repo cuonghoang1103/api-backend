@@ -29,19 +29,25 @@ export interface TinhNangApp {
   nhan?: string;
 }
 
-export interface BuocHuongDan { ten: string; moTa: string; anh?: string; meo?: string }
+export interface BuocHuongDan {
+  ten: string; moTa: string; anh?: string; meo?: string;
+  /** Chữ thay thế khi app CHƯA có trên App Store (phatHanh.ts). */
+  chuaCo?: { ten: string; moTa: string };
+}
 export interface NhomHuongDan { id: string; emoji: string; tieuDe: string; moTa?: string; buoc: BuocHuongDan[] }
 
 export interface DongSoSanh { muc: string; free: string; pro: string }
 
 export interface BanCapNhat { phienBan: string; ngay: string; tieuDe?: string; muc: string[] }
 
-export interface CauHoi { hoi: string; dap: string; nhom?: string }
+export interface CauHoi { hoi: string; dap: string; nhom?: string; /** câu đáp khi app CHƯA có trên App Store */ dapChuaCo?: string }
 
 export interface AppSite {
   /** gốc đường dẫn, không có "/" cuối — '/language/app', '/ct-work' */
   goc: string;
   ten: string;
+  /** ngôn ngữ của dữ liệu này — bỏ trống = tiếng Việt */
+  nn?: 'vi' | 'en';
   /** dòng phụ ngắn dưới tên (App Store subtitle) */
   phuDe: string;
   /** câu lớn ở hero */
@@ -72,6 +78,8 @@ export interface AppSite {
     moTa: string;
     gia: string;
     ghiChu: string;
+    /** Hiện hai dòng "Giá trên web" (đọc từ /pro/plans) và "Giá trong app" thay cho một dòng giá. */
+    haiGia?: boolean;
     bang: DongSoSanh[];
   };
   congDong: {

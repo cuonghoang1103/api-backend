@@ -103,7 +103,7 @@ function StatItem({ value, label }: { value: number; label: string }) {
       >
         {value}
       </div>
-      <div className="text-[10px] uppercase tracking-wider text-text-muted mt-0.5">
+      <div className="text-[11px] uppercase tracking-wider text-text-muted mt-0.5">
         {label}
       </div>
     </div>

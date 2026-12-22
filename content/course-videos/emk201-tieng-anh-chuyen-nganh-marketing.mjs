@@ -1,0 +1,42 @@
+/**
+ * YouTube track cho EMK201 — Tiếng Anh chuyên ngành Marketing. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/emk201-tieng-anh-chuyen-nganh-marketing.mjs
+ */
+export default {
+  courseSlug: "emk201-tieng-anh-chuyen-nganh-marketing",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "emk201-ts-1-1": { yt: "8Sj2tbh-ozE", credit: "Adam Erhart — Introduction To Marketing | Marketing 101" },
+    "emk201-ts-1-2": { yt: "M8nC4dgKB9g", credit: "Two Teachers — Marketing Mix 4Ps | McDonald's Examples" },
+    "emk201-ts-1-3": { yt: "Oi8C74sb_3U", credit: "Business Queensland — Writing a marketing strategy and plan" },
+    "emk201-ts-2-1": { yt: "kFM72UJhW8s", credit: "Adam Erhart — How To Do Market Research (Market Research 101)" },
+    "emk201-ts-2-2": { yt: "s-t-PqOaX1E", credit: "Leaders Talk - ThinkEduca — Importance of Consumer Behaviour : Understanding the Buying Mind" },
+    "emk201-ts-2-3": { yt: "0srjdRDh99Y", credit: "tutor2u — Marketing: Segmentation - Targeting - Positioning" },
+    "emk201-ts-2-4": { yt: "_YhEpBvlO2M", credit: "LDE minor Responsible Innovation — SWOT & PESTEL Analysis HD" },
+    "emk201-ts-3-1": { yt: "8yiBnW82NpM", credit: "Easy Marketing — Product Life Cycle in marketing" },
+    "emk201-ts-3-2": { yt: "PDiXCQaaxJM", credit: "Business School 101 — What is the New Product Development (NPD) Process? | From A Business Professor" },
+    "emk201-ts-3-3": { yt: "HKk6YAj_59U", credit: "Professor Wolters — Brand Equity Explained" },
+    "emk201-ts-3-4": { yt: "EaRZrMQ_kUw", credit: "Learn With Shopify — What Is A Unique Selling Proposition? How To Create One (Plus 5 Examples To Inspire You)" },
+    "emk201-ts-4-1": { yt: "xTw7JUxWsYM", credit: "Two Teachers — Pricing Strategies Explained" },
+    "emk201-ts-4-2": { yt: "Fjm6VVbe7bM", credit: "Alanis Business Academy — The Penetration Pricing Strategy" },
+    "emk201-ts-4-3": { yt: "ug-xjtExqKA", credit: "English with Ronnie · EnglishLessons4U with engVid — How to talk about prices in English - Basic Vocabulary" },
+    "emk201-ts-5-1": { yt: "PwXFmqQCK60", credit: "SimplyInfo — Learn Advertising in 6 Minutes | What is Advertising in Marketing | Advertising Explained |SimpyInfo" },
+    "emk201-ts-5-2": { yt: "OYcWVdiwhZU", credit: "PRLab: The Public Relations Channel — How to write a press release? [Examples, Tips, Format and Templates]" },
+    "emk201-ts-5-3": { yt: "96v8vjhL4Ok", credit: "Educationleaves — What is Sales Promotion? | Techniques of Sales Promotion" },
+    "emk201-ts-5-4": { yt: "iOFlrrr6YPY", credit: "Marketing91 — Integrated Marketing Communications - The complete explanation" },
+    "emk201-ts-6-1": { yt: "aOT4Wnuv3E8", credit: "Brian K. McCarthy — Marketing: Channels of Distribution" },
+    "emk201-ts-6-2": { yt: "Ktoon-r7JAw", credit: "Easy Marketing — Retail Marketing" },
+    "emk201-ts-6-3": { yt: "5SAtdSM0Trk", credit: "TEDx Talks — Omnichannel: Retail (R)evolution | Kilian Wagner | TEDxHSG" },
+    "emk201-ts-7-1": { yt: "aC-DwwgqG6A", credit: "Reliablesoft Academy — What Is Digital Marketing? Introduction to Digital Marketing for Beginners" },
+    "emk201-ts-7-2": { yt: "DvwS7cV9GmQ", credit: "Ahrefs — SEO For Beginners: A Basic Search Engine Optimization Tutorial for Higher Google Rankings" },
+    "emk201-ts-7-3": { yt: "39A3og7enz8", credit: "BBC Learning English — What is a 'social media influencer'?" },
+    "emk201-ts-8-1": { yt: "p_kK-HK0Wv8", credit: "Adam Erhart — What is Copywriting? (Copywriting 101 For Beginners)" },
+    "emk201-ts-8-2": { yt: "sdoj1TVbAJY", credit: "Alex Cattoni — Copywriting Tutorial: How To Write Headlines" },
+    "emk201-ts-8-3": { yt: "st0aJ-Vpln8", credit: "EPM — The AIDA Model Explained with Examples" },
+    "emk201-ts-8-4": { yt: "B4sT6I1deIc", credit: "Ryan Eisenhuth PNN — Persuasive Techniques Used in  Advertising" },
+    "emk201-ts-9-1": { yt: "eHi875QuVcA", credit: "Eric Andrews — How to Calculate Customer Lifetime Value | The #1 Most Important Metric for Startups" },
+    "emk201-ts-9-2": { yt: "PnVZ7_OA7Qo", credit: "Bluehost — Web Analytics for Beginners | Bounce Rate, Conversion Rate and more" },
+    "emk201-ts-9-3": { yt: "rW17_e7_SYc", credit: "Adam Erhart — How To Create A Marketing Plan | Step-by-Step Guide" },
+    "emk201-ts-9-4": { yt: "C8WwG6FCguY", credit: "Strathclyde Business School — Marketing and Ethics" },
+  },
+};

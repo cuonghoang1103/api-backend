@@ -89,7 +89,7 @@ export default function StickerPicker({
     >
       <div className="flex items-center justify-between border-b border-theme-light px-3 py-2">
         <span className="text-xs font-semibold text-text-secondary">Nhãn dán</span>
-        <button onClick={onClose} className="rounded-lg p-1 text-text-muted hover:bg-[var(--bg-surface-hover)] hover:text-text-primary">
+        <button aria-label="Close" onClick={onClose} className="rounded-lg p-1 text-text-muted hover:bg-[var(--bg-surface-hover)] hover:text-text-primary">
           <X className="h-3.5 w-3.5" />
         </button>
       </div>

@@ -110,4 +110,31 @@ describe('GET /courses/chuong-trinh (HTTP + DB thật)', { skip: !RUN }, () => {
     assert.equal(b.isEnrolled, false);
     assert.equal(b.progress, null);
   });
+
+  it('thời lượng: tổng = video mình làm đã đo, còn thiếu thì báo thiếu, không đọc cột cũ (WEB-30)', async () => {
+    const c = await mk('video', { loTrinhKy: 3, loTrinhThuTu: 1, totalDurationSeconds: 43200 });
+    const sec = await prisma.courseSection.create({ data: { courseId: c.id, title: 's' } });
+    let thuTu = 0; // cùng sortOrder thì Postgres trả thứ tự nào cũng được ⇒ test lúc xanh lúc đỏ
+    const bai = async (slug: string, giay: number, details?: Record<string, string | number>) => prisma.lesson.create({
+      data: { sectionId: sec.id, title: slug, slug: `${tag}-${slug}`, isPublished: true, sortOrder: thuTu++, videoDurationSeconds: giay, ...(details ? { details: { create: details } } : {}) },
+    });
+    await bai('doc', 0);
+    await bai('v1', 43200, { videoUrlVi: 'https://r2.example/1.mp4', videoViSeconds: 600, videoUrlYt: 'https://youtu.be/abcdefghijk' });
+    const v2 = await bai('v2', 0, { videoUrlVi: 'https://r2.example/2.mp4' });
+    const lay = async () => {
+      const r = (await (await fetch(`${base}/api/v1/courses/chuong-trinh`)).json()) as any;
+      return r.data.nam.flatMap((n: any) => n.ky).flatMap((k: any) => k.mon).find((m: any) => m.id === c.id);
+    };
+    let m = await lay();
+    assert.deepEqual([m.totalDurationSeconds, m.thoiLuongThieu], [600, true]);
+    const ct = (await (await fetch(`${base}/api/v1/courses/${c.slug}?gon=1`)).json()) as any;
+    assert.deepEqual(ct.data.sections[0].lessons.map((l: any) => l.coVideo), [false, true, true]);
+    assert.equal(ct.data.totalDurationSeconds, 600);
+    assert.deepEqual(ct.data.baoGom.thoiLuong, { giay: 600, giayVi: 600, giayEn: 0, soVideo: 2, soDaDo: 1 });
+    assert.equal(ct.data.sections[0].totalDurationSeconds, 600);
+    assert.equal(ct.data.baoGom.soBaiVideo, 2);
+    await prisma.lessonDetail.update({ where: { lessonId: v2.id }, data: { videoUrlEn: 'https://r2.example/ex.mp4', videoViSeconds: 300, videoEnSeconds: 60 } });
+    m = await lay();
+    assert.deepEqual([m.totalDurationSeconds, m.thoiLuongThieu], [960, undefined]);
+  });
 });

@@ -16,13 +16,17 @@ Mã chết theo chủ: chủ mã mất vai ADMIN / bị khoá ⇒ 403; mã thu h
 |---|---|
 | `GET /toi` | (thêm 18/11) kiểm mã/phiên: `{ userId, username, quaMa }` — app gọi lúc đăng nhập bằng mã |
 | `POST /jobs` `{ url?, tep?: { ten, kichThuoc, kieu }, lang: 'auto'\|'zh'\|'en', goc: 0..0.4, tenVideo?, nhip?: 'cho-giong'\|'tang-toc', banRa?: 'ca-hai'\|'vi'\|'vi-goc', nhacNen?: { loai: 'goc'\|'thu-vien'\|'tep'\|'khong', id?, amLuong?: 0..1, tep?: { ten, kichThuoc, kieu } } }` | tạo việc ⇒ `201 { job, taiLen?, taiLenNhac? }`. Có `tep` ⇒ `taiLen: { url (PUT ký sẵn R2, sống 6 giờ), het, kieu }` — **PUT phải gửi header `Content-Type` đúng bằng `kieu`** (chữ ký có kiểu). Nhạc nền `tep` ⇒ `taiLenNhac` cùng khuôn. Còn tệp chờ ⇒ `trangThai = cho_tai_len`; PUT xong (cả video lẫn nhạc) gọi `POST /jobs/:id/da-tai-len`. Có `url` ⇒ trạm tự tải. Tệp ≤ 5 GB, nhạc ≤ 300 MB. |
-| `GET /jobs` · `GET /jobs/:id` | danh sách (200 việc mới nhất) / chi tiết: `{ id, nguon: 'url'\|'tep', url, tep, tenVideo, lang, goc, nhip, banRa, nhacNen, trangThai: 'cho_tai_len'\|'cho'\|'tai'\|'lam'\|'xong'\|'loi'\|'huy', buoc, phanTram, loi, ketQua: [{ loai: 'vi'\|'vi-goc'\|'srt-vi'\|'srt-goc'\|'thong-tin', ten, kichThuoc, url }], thoiLuong, tao, xong, daTaiVe }`. `url` kết quả = GET ký sẵn 1 giờ, tải về đúng tên tiếng Việt; `null` khi đã tải về hoặc quá 7 ngày. |
+| `GET /jobs` · `GET /jobs/:id` | danh sách (200 việc mới nhất) / chi tiết: `{ id, nguon: 'url'\|'tep', url, tep, tenVideo, lang, goc, nhip, banRa, nhacNen, trangThai: 'cho_tai_len'\|'cho'\|'tai'\|'lam'\|'xong'\|'loi'\|'huy', buoc, phanTram, loi, ketQua: [{ loai: 'vi'\|'vi-goc'\|'srt-vi'\|'srt-goc'\|'thong-tin', ten, kichThuoc, url }], thoiLuong, tao, nhipTim, capNhat, xong, daTaiVe }`. `nhipTim` = lần trạm báo còn sống gần nhất (~60 giây một lần khi đang làm, null = chưa nhận), `capNhat` = lần đổi dữ liệu gần nhất (thêm 22/12). `url` kết quả = GET ký sẵn 1 giờ, tải về đúng tên tiếng Việt; `null` khi đã tải về hoặc quá 7 ngày. |
 | `GET /nhac` | (thêm 18/11) thư viện nhạc nền: `[{ id, ten, tamTrang, giay, nghiThu, nguon, giayPhep, tacGia }]` — `giay` = độ dài (giây), `nghiThu` = URL nghe thử TUYỆT ĐỐI ký sẵn (sống ≥ 60 phút, không cần header). Có thêm `thoiLuong`/`nghe` (cùng giá trị, trang web dùng). |
 | `POST /jobs/:id/da-tai-len` | kiểm tệp đã lên kho (HEAD) ⇒ `cho`; thiếu ⇒ 409 `LT_CHUA_CO_TEP` / `LT_CHUA_CO_NHAC` |
 | `POST /jobs/:id/thu-lai` | việc lỗi ⇒ về `cho` (giữ kết quả bước đã xong ở trạm) |
 | `DELETE /jobs/:id` | huỷ / xoá việc + xoá MỌI tệp R2 của việc ⇒ `{ xoa, huy, soTep }`. Đang chạy ở trạm ⇒ đánh dấu `huy` (trạm nhận 410 ở nhịp tim kế tiếp rồi dừng); còn lại ⇒ xoá hẳn |
 | `POST /jobs/:id/da-tai-ve` | app báo đã tải đủ ⇒ server xoá tệp kết quả trên R2 (không giữ bản sao video người khác lâu) |
 | `GET /ma-ket-noi` · `POST /ma-ket-noi { ten? }` · `DELETE /ma-ket-noi/:id` | (chỉ JWT) danh sách `{ id, ten, dau, tao, dungLanCuoi, thuHoi }` / tạo ⇒ `{ id, ma, ten, dau, tao }` (`ma` hiện MỘT lần) / thu hồi. Tối đa 20 mã còn hiệu lực. |
+
+**Link (22/12/2026):** `url` phải là http/https công khai, không kèm `user:pass@`. Sai ⇒ 400 `LT_URL`; trỏ vào mạng nội bộ (IP viết kiểu
+nào cũng vậy, hoặc tên miền có MỘT địa chỉ nội bộ) ⇒ 400 `LT_URL_NOI_BO`; tên miền không tồn tại ⇒ 400 `LT_URL_TEN_MIEN`; DNS lỗi tạm
+thời ⇒ 503 `LT_URL_DNS` (thử lại được). Backend không gọi thử tới link; trạm kiểm lại ở từng kết nối.
 
 Tệp R2: khoá riêng tư `long-tieng/<userId>/<jobId>/vao|ra/…` (jobId = UUID ngẫu nhiên; chỉ đi bằng URL ký). Dọn tự động (cron mỗi giờ,
 phút 43): chờ tải lên > 24 giờ ⇒ xoá việc; `huy` > 1 ngày ⇒ xoá dòng; kết quả `xong` chưa tải về > 7 ngày ⇒ xoá tệp (giữ dòng);

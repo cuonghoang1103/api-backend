@@ -182,7 +182,7 @@ export default function InspectorPanel({ steps, stepIndex, lang, scenario }: Pro
             <button
               type="button"
               onClick={copyPayload}
-              className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[#243050] bg-[#0d1426] px-2 py-1 text-[10.5px] font-semibold text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc]"
+              className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[#243050] bg-[#0d1426] px-2 py-1 text-[11px] font-semibold text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc]"
             >
               {copied ? <Check className="h-3 w-3 text-[#4ade80]" /> : <Clipboard className="h-3 w-3" />}
               {copied ? (lang === 'vi' ? 'Đã chép' : 'Copied') : (lang === 'vi' ? 'Chép' : 'Copy')}
@@ -233,7 +233,7 @@ export default function InspectorPanel({ steps, stepIndex, lang, scenario }: Pro
                       <span className="min-w-0 break-words">{r.title}</span>
                       <ExternalLink className="mt-[2px] h-3 w-3 shrink-0 text-[#6f8098] group-hover:text-[#e8eefc]" aria-hidden />
                     </span>
-                    <span className="mt-0.5 block text-[10.5px] font-semibold uppercase tracking-wider text-[#5d6d8c]">
+                    <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-[#5d6d8c]">
                       {r.kind === 'official'
                         ? lang === 'vi' ? 'Nguồn chính thức' : 'Official source'
                         : lang === 'vi' ? 'Tài liệu dễ học' : 'Learning material'}

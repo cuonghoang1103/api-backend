@@ -42,6 +42,7 @@ import { BotProfileBanner } from '@/components/profile/BotProfileBanner';
 import { useUiV2 } from '@/lib/useUiV2';
 import { DauTichXacMinh, NhanVaiTro, vaiTroTu } from '@/components/common/hoSo/NhanVaiTro';
 import { getCroppedImg, type PixelCrop } from './cropImage';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 // Dynamic imports — heavy client components
 const PostCard = dynamic(
@@ -164,7 +165,6 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   /** URL ảnh đại diện vừa tải lỗi ⇒ hiện chữ cái đầu thay vì một vòng tròn trống. Đổi ảnh (URL khác) là thử lại. */
-  const [anhLoi, setAnhLoi] = useState<string | null>(null);
   const [showImageCropper, setShowImageCropper] = useState<'avatar' | 'cover' | null>(null);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -855,11 +855,9 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
                 <div className="relative z-10 -mt-[76px] lg:-mt-[88px] shrink-0">
                   <div className={cn('group relative h-[152px] w-[152px] lg:h-[176px] lg:w-[176px] rounded-full p-1 shadow-lg', p.isPro ? 'bg-gradient-to-br from-amber-300 via-amber-500 to-violet-500' : 'bg-[var(--bg-card)]')}>
                     <div className="h-full w-full rounded-full overflow-hidden ring-4 ring-[var(--bg-card)] bg-[var(--bg-surface)]">
-                      {p.avatarUrl && anhLoi !== p.avatarUrl ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={p.avatarUrl} alt={`Ảnh đại diện của ${ten}`} className="w-full h-full object-cover" onError={() => setAnhLoi(p.avatarUrl ?? null)} />) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neon-violet via-neon-purple to-neon-pink">
+                      <AnhDaiDien src={p.avatarUrl} alt={`Ảnh đại diện của ${ten}`} className="w-full h-full object-cover" thay={<div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neon-violet via-neon-purple to-neon-pink">
                           <span className="text-6xl font-bold text-white drop-shadow-lg">{ten.slice(0, 1).toUpperCase()}</span>
-                        </div>
-                      )}
+                        </div>} />
                     </div>
                     {own && (
                       /* ⚠️ Lớp phủ PHẢI trong suốt: nó nằm đè lên ảnh. Commit 562f6379d từng đổi sang nền ĐẶC
@@ -915,7 +913,7 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
                     <div className="mt-2 flex justify-center lg:justify-start -space-x-2">
                       {friends.slice(0, 8).map((f) => (
                         <a key={f.id} href={`/profile/${f.id}/v2`} title={f.displayName || f.username} className="relative inline-block h-8 w-8 rounded-full ring-2 ring-[var(--bg-card)] overflow-hidden bg-gradient-to-br from-neon-violet/40 to-neon-pink/40 hover:z-10">
-                          {f.avatarUrl ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={f.avatarUrl} alt={f.displayName || f.username} className="h-full w-full object-cover" />) : <span className="flex h-full w-full items-center justify-center text-xs font-bold text-text-primary">{(f.displayName || f.username || '?').slice(0, 1).toUpperCase()}</span>}
+                          <AnhDaiDien src={f.avatarUrl} alt={f.displayName || f.username} className="h-full w-full object-cover" thay={<span className="flex h-full w-full items-center justify-center text-xs font-bold text-text-primary">{(f.displayName || f.username || '?').slice(0, 1).toUpperCase()}</span>} />
                         </a>
                       ))}
                     </div>
@@ -1030,7 +1028,7 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hidden sm:flex items-center gap-2 pr-3 mr-1 border-r border-[var(--border-color)] min-w-0 max-w-[260px] py-1.5" title="Lên đầu trang">
               <span className="relative h-9 w-9 shrink-0">
                 <span className="block h-full w-full rounded-full overflow-hidden bg-[var(--bg-surface)]">
-                  {p.avatarUrl ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={p.avatarUrl} alt="" className="h-full w-full object-cover" />) : <span className="flex h-full w-full items-center justify-center font-bold text-text-primary">{ten.slice(0, 1).toUpperCase()}</span>}
+                  <AnhDaiDien src={p.avatarUrl} alt="" className="h-full w-full object-cover" thay={<span className="flex h-full w-full items-center justify-center font-bold text-text-primary">{ten.slice(0, 1).toUpperCase()}</span>} />
                 </span>
                 {online && <span className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full bg-[#31a24c] ring-2 ring-[var(--bg-card)]" />}
               </span>
@@ -1198,9 +1196,9 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
               }
               return (
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">
-                  {items.map((m) => (
+                  {items.map((m, i) => (
                     <a key={m.id} href={`/?post=${m.postId}`} className="group relative aspect-square overflow-hidden rounded-lg bg-[var(--bg-surface)]">
-                      <MediaThumb url={m.type === 'VIDEO' ? (m.thumbnail || m.url) : (m.url || m.thumbnail)} video={m.type === 'VIDEO' && !m.thumbnail} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                      <MediaThumb url={m.type === 'VIDEO' ? (m.thumbnail || m.url) : (m.url || m.thumbnail)} video={m.type === 'VIDEO' && !m.thumbnail} nhan={`${m.type === 'VIDEO' ? 'Video' : 'Ảnh'} ${i + 1} trong bài viết`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                       {m.type === 'VIDEO' && <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/55 p-2.5"><Play className="h-5 w-5 text-white fill-white" /></span></div>}
                     </a>
                   ))}
@@ -1381,7 +1379,7 @@ function PhotosCard({ photos, onSeeAll }: { photos: any[]; onSeeAll: () => void 
         <div className="grid grid-cols-3 gap-1 rounded-lg overflow-hidden">
           {photos.slice(0, 9).map((m, i) => (
             <a key={m.id || i} href={`/?post=${m.postId}`} className="block aspect-square overflow-hidden bg-[var(--bg-surface)]">
-              <MediaThumb url={m.url || m.thumbnail} className="h-full w-full object-cover hover:opacity-85 transition-opacity" />
+              <MediaThumb url={m.url || m.thumbnail} nhan={`Ảnh ${i + 1} trong bài viết`} className="h-full w-full object-cover hover:opacity-85 transition-opacity" />
             </a>
           ))}
         </div>
@@ -1391,20 +1389,20 @@ function PhotosCard({ photos, onSeeAll }: { photos: any[]; onSeeAll: () => void 
 }
 
 /** Ảnh/video thu nhỏ. Video không có ảnh bìa ⇒ dùng chính khung đầu của video thay vì ô đen. */
-function MediaThumb({ url, className, video }: { url?: string | null; className?: string; video?: boolean }) {
+function MediaThumb({ url, className, video, nhan }: { url?: string | null; className?: string; video?: boolean; nhan: string }) {
   const [failed, setFailed] = useState(false);
   if (!url || failed) {
     return (
-      <div className={cn('flex items-center justify-center bg-[var(--bg-surface)]', className)}>
+      <div role="img" aria-label={nhan} className={cn('flex items-center justify-center bg-[var(--bg-surface)]', className)}>
         <ImageIcon className="h-6 w-6 text-text-muted/50" />
       </div>
     );
   }
   if (video) {
-    return <video src={`${url}#t=0.1`} muted playsInline preload="metadata" onError={() => setFailed(true)} className={className} />;
+    return <video src={`${url}#t=0.1`} aria-label={nhan} muted playsInline preload="metadata" onError={() => setFailed(true)} className={className} />;
   }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={url} alt="" loading="lazy" onError={() => setFailed(true)} className={className} />;
+  return <img src={url} alt={nhan} loading="lazy" onError={() => setFailed(true)} className={className} />;
 }
 
 function FriendsCard({ friends, count, onSeeAll }: { friends: any[]; count: number; onSeeAll: () => void }) {
@@ -1424,7 +1422,7 @@ function FriendsCard({ friends, count, onSeeAll }: { friends: any[]; count: numb
           {friends.slice(0, 9).map((f) => (
             <a key={f.id} href={`/profile/${f.id}/v2`} className="group min-w-0">
               <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-gradient-to-br from-neon-violet/20 to-neon-pink/20 flex items-center justify-center">
-                {f.avatarUrl ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={f.avatarUrl} alt={f.displayName || f.username} className="w-full h-full object-cover group-hover:opacity-90" />) : <span className="text-2xl font-bold text-text-primary">{(f.displayName || f.username || '?').slice(0, 1).toUpperCase()}</span>}
+                <AnhDaiDien src={f.avatarUrl} alt={f.displayName || f.username} className="w-full h-full object-cover group-hover:opacity-90" thay={<span className="text-2xl font-bold text-text-primary">{(f.displayName || f.username || '?').slice(0, 1).toUpperCase()}</span>} />
                 {f.isOnline && <span className="absolute right-1.5 bottom-1.5 h-3 w-3 rounded-full bg-[#31a24c] ring-2 ring-[var(--bg-card)]" title="Đang hoạt động" />}
               </div>
               <span className="mt-1 block text-[13px] font-semibold leading-tight text-text-primary truncate group-hover:underline">{f.displayName || f.username}</span>
@@ -1467,7 +1465,7 @@ function PostTile({ post }: { post: any }) {
     <a href={`/?post=${post.id}`} className="group relative block aspect-square overflow-hidden rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)]" title={(post.content ?? '').slice(0, 120)}>
       {m ? (
         <>
-          <MediaThumb url={m.type === 'VIDEO' ? (m.thumbnail || m.url) : (m.thumbnail || m.url)} video={m.type === 'VIDEO' && !m.thumbnail} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          <MediaThumb url={m.type === 'VIDEO' ? (m.thumbnail || m.url) : (m.thumbnail || m.url)} video={m.type === 'VIDEO' && !m.thumbnail} nhan={(post.content ?? '').trim().slice(0, 80) || (m.type === 'VIDEO' ? 'Video trong bài viết' : 'Ảnh trong bài viết')} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
           {m.type === 'VIDEO' && <span className="absolute right-1.5 top-1.5 rounded-full bg-black/55 p-1"><Play className="h-3.5 w-3.5 text-white fill-white" /></span>}
           {soAnh > 1 && <span className="absolute left-1.5 top-1.5 rounded-md bg-black/55 px-1.5 text-[11px] font-semibold text-white">+{soAnh - 1}</span>}
         </>
@@ -1493,7 +1491,7 @@ function PersonRow({ person: f, selfId }: { person: any; selfId: number | null }
     <div className="flex items-center gap-3 rounded-lg border border-[var(--border-color)] p-3">
       <a href={`/profile/${f.id}/v2`} className="relative h-20 w-20 shrink-0">
         <span className="block h-full w-full overflow-hidden rounded-lg bg-[var(--bg-surface)]">
-          {f.avatarUrl ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={f.avatarUrl} alt={ten} className="h-full w-full object-cover" />) : <span className="flex h-full w-full items-center justify-center text-2xl font-bold text-text-primary">{ten.slice(0, 1).toUpperCase()}</span>}
+          <AnhDaiDien src={f.avatarUrl} alt={ten} className="h-full w-full object-cover" thay={<span className="flex h-full w-full items-center justify-center text-2xl font-bold text-text-primary">{ten.slice(0, 1).toUpperCase()}</span>} />
         </span>
         {f.isOnline && <span className="absolute -right-1 -bottom-1 h-4 w-4 rounded-full bg-[#31a24c] ring-[3px] ring-[var(--bg-card)]" title="Đang hoạt động" />}
       </a>

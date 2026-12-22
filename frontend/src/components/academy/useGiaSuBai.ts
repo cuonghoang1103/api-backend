@@ -27,6 +27,7 @@ import { toast } from 'react-hot-toast';
 import { api } from '@/lib/api';
 import { khoaGiaSu, useGiaSuBaiStore, type LuotGiaSu, type NguCanhHoi } from '@/store/giaSuBaiStore';
 import { mocDoan } from '@/lib/mucLucVideo';
+import { useNgonNguGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 
 /** Câu quiz truyền vào để gia sư biết "câu N" là gì (dùng ở Đề luyện cuối chương). */
 export interface TutorQuizItem {
@@ -122,6 +123,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
   videoTrack?: 'VI' | 'EN' | 'YT';
 }) {
   const inQuiz = !!quizContext?.length;
+  const ngonNguWeb = useNgonNguGiaSu();
   const khoa = khoaGiaSu(lessonId, inQuiz);
 
   const turns = useGiaSuBaiStore((s) => s.cuoc[khoa] ?? RONG);
@@ -259,7 +261,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(layToken() ? { Authorization: `Bearer ${layToken()}` } : {}) },
       body: JSON.stringify({
-        question: q, history: history.map(toMsg), english, cacheKey, refresh,
+        question: q, history: history.map(toMsg), english, ngonNguWeb, cacheKey, refresh,
         ...(images.length ? { images } : {}),
         ...(inQuiz ? { quizContext } : {}),
         ...thanVideo(),
@@ -283,14 +285,14 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
           if (!line.startsWith('data:')) continue;
           const raw = line.slice(5).trim();
           if (!raw) continue;
-          let evt: { type?: string; text?: string; answer?: string; error?: string; cached?: boolean };
+          let evt: { type?: string; text?: string; answer?: string; error?: string; cached?: boolean; english?: boolean };
           try { evt = JSON.parse(raw); } catch { continue; }
           if (evt.type === 'delta' && evt.text) {
             acc += evt.text;
             patch(aIdx, { content: acc });
           } else if (evt.type === 'done') {
             // Bản chuẩn cuối — thay hẳn (né lặp nếu stream có retry). cached ⇒ nhãn.
-            patch(aIdx, { content: (evt.answer ?? acc), streaming: false, cached: !!evt.cached });
+            patch(aIdx, { content: (evt.answer ?? acc), streaming: false, cached: !!evt.cached, ...(evt.english ? { english: true } : {}) });
             return;
           } else if (evt.type === 'error') {
             throw new Error(evt.error || 'AI lỗi');
@@ -300,7 +302,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     }
     if (!acc.trim()) throw new Error('empty stream');
     patch(aIdx, { content: acc, streaming: false });
-  }, [lessonId, inQuiz, quizContext, patch, thanVideo]);
+  }, [lessonId, inQuiz, quizContext, patch, thanVideo, ngonNguWeb]);
 
   /** Hỏi một câu. `showUser:false` + `english:true` là lúc bấm "Bản tiếng Anh". */
   const hoi = useCallback(async (text: string, opts?: TuyChonHoi) => {
@@ -350,18 +352,18 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     } catch {
       // SSE hỏng/không hỗ trợ → POST thường, không để gia sư chết.
       try {
-        const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean } }>(
+        const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean; english?: boolean } }>(
           `/courses/lessons/${lessonId}/ai/ask`,
           /* Đường lùi PHẢI mang theo y hệt cờ phòng video. Thiếu nó thì lúc SSE
              hỏng gia sư vẫn trả lời, nhưng trả lời MÙ phụ đề — không mốc thời
              gian, không trích dẫn — và trông y như model tự dưng kém đi. */
-          { question: cauGui, history: history.map(toMsg), english, cacheKey, refresh,
+          { question: cauGui, history: history.map(toMsg), english, ngonNguWeb, cacheKey, refresh,
             ...(anhGui.length ? { images: anhGui } : {}),
             ...(inQuiz ? { quizContext } : {}),
             ...thanVideo(),
             ...thanNguCanh(nguCanh) },
           { timeout: 240_000 });
-        patch(aIdx, { content: r.data.data.answer, streaming: false, cached: !!r.data.data.cached });
+        patch(aIdx, { content: r.data.data.answer, streaming: false, cached: !!r.data.data.cached, ...(r.data.data.english ? { english: true } : {}) });
       } catch (e: unknown) {
         const status = (e as { response?: { status?: number } })?.response?.status;
         datCuoc(khoa, (t) => t.slice(0, showUser ? -2 : -1)); // gỡ bubble hỏng
@@ -373,7 +375,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
         toast.error(status === 403 ? 'Hỏi AI là tính năng Pro.' : 'AI chưa trả lời được. Thử lại nhé.');
       }
     } finally { setAsking(false); }
-  }, [asking, lessonId, inQuiz, quizContext, chayStream, patch, datCuoc, khoa, anhDan, thanVideo, datGhimKho]);
+  }, [asking, lessonId, inQuiz, quizContext, chayStream, patch, datCuoc, khoa, anhDan, thanVideo, datGhimKho, ngonNguWeb]);
 
   /*
    * ⚠️⚠️ GỬI LỊCH SỬ RỖNG. Đo thật 05/09/2026: gửi kèm lịch sử thì model trả

@@ -25,6 +25,7 @@
  * việc khó nhất trong cả web tính theo chất lượng đầu ra — và chấm sai ở đây
  * không chỉ tốn tiền, nó dạy sai một người đang ôn thi.
  */
+import { motThucThe, RE_THUC_THE } from '../../utils/boTheHtml.js';
 import { prisma } from '../../config/database.js';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../../middleware/errorHandler.js';
 import {
@@ -310,8 +311,7 @@ function chuThuan(html: string | null | undefined, cap = 9000): string {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre|div)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n')
     .trim().slice(0, cap);
 }

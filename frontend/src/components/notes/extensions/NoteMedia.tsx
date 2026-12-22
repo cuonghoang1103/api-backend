@@ -17,6 +17,8 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { FileText, Download, Trash2, AlertCircle } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 export type MediaKind = 'video' | 'file';
 
@@ -70,6 +72,7 @@ export const NoteMedia = Node.create({
 });
 
 function MediaView({ node, deleteNode, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const { kind, src, name, size, mime, poster } = node.attrs as {
     kind: MediaKind; src: string; name: string; size: number | null; mime: string; poster: string;
   };
@@ -82,9 +85,9 @@ function MediaView({ node, deleteNode, editor }: NodeViewProps) {
     return (
       <NodeViewWrapper className="note-media note-media--broken" data-type="media">
         <AlertCircle size={16} aria-hidden />
-        <span>Tệp chưa tải lên được{name ? ` — ${name}` : ''}</span>
+        <span>{dn('Tệp chưa tải lên được')}{name ? ` — ${name}` : ''}</span>
         {editable && (
-          <button type="button" onClick={deleteNode} title="Xoá khối" aria-label="Xoá khối">
+          <button type="button" onClick={deleteNode} title={dn('Xoá khối')} aria-label={dn('Xoá khối')}>
             <Trash2 size={14} />
           </button>
         )}
@@ -101,7 +104,7 @@ function MediaView({ node, deleteNode, editor }: NodeViewProps) {
           <video src={src} poster={poster || undefined} controls preload="metadata" />
         </div>
         {editable && (
-          <button type="button" className="note-media__del" onClick={deleteNode} title="Xoá video" aria-label="Xoá video">
+          <button type="button" className="note-media__del" onClick={deleteNode} title={dn('Xoá video')} aria-label={dn('Xoá video')}>
             <Trash2 size={14} />
           </button>
         )}
@@ -113,12 +116,12 @@ function MediaView({ node, deleteNode, editor }: NodeViewProps) {
     <NodeViewWrapper className="note-media note-media--file" data-type="media">
       <a href={src} target="_blank" rel="noopener noreferrer" contentEditable={false} download={name || undefined}>
         <FileText size={18} aria-hidden />
-        <span className="note-media__name">{name || 'Tệp đính kèm'}</span>
+        <span className="note-media__name">{name || dn('Tệp đính kèm')}</span>
         <span className="note-media__meta">{[humanSize(size), mime].filter(Boolean).join(' · ')}</span>
         <Download size={14} aria-hidden />
       </a>
       {editable && (
-        <button type="button" className="note-media__del" onClick={deleteNode} title="Xoá tệp" aria-label="Xoá tệp">
+        <button type="button" className="note-media__del" onClick={deleteNode} title={dn('Xoá tệp')} aria-label={dn('Xoá tệp')}>
           <Trash2 size={14} />
         </button>
       )}

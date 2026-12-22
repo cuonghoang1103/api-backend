@@ -1,5 +1,6 @@
 /** Độ ưu tiên, nhóm trạng thái, và TÊN MẶC ĐỊNH của trạng thái/loại thẻ do mẫu dự án tạo (chỉ để hiển thị). */
 export const status = {
+  prioAria: '{level} priority',
   prioHighest: 'Highest',
   prioHigh: 'High',
   prioMedium: 'Medium',

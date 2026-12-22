@@ -21,6 +21,7 @@ import { generateInvoicePDF } from '@/lib/invoice';
 import ShopOrderExtras from '@/components/shop/ShopOrderExtras';
 import type { Order } from '@/types';
 import { useTranslation } from '@/hooks/useTranslation';
+import { pickLang } from '@/lib/utils';
 
 function formatPrice(price: number): string {
   return new Intl.NumberFormat('vi-VN', {
@@ -68,7 +69,7 @@ function StatusBadge({ status, t }: { status: Order['status']; t: (key: string) 
 function MyOrdersContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { orders, getAllOrders, saveBackendOrder } = useOrderStore();
   const { isAuthenticated, user } = useAuthStore();
   const [adminId, setAdminId] = useState<number | null>(null);
@@ -121,7 +122,7 @@ function MyOrdersContent() {
     generateInvoicePDF({
       id: o.orderCode,
       orderCode: o.orderCode,
-      items: [{ id: String(o.id), itemType: 'course', name: o.course?.title || 'Khoá học', price: o.amount, quantity: 1, thumbnail: o.course?.thumbnailUrl || '', category: 'Web Template' }],
+      items: [{ id: String(o.id), itemType: 'course', name: pickLang(o.course?.title, locale) || 'Khoá học', price: o.amount, quantity: 1, thumbnail: o.course?.thumbnailUrl || '', category: 'Web Template' }],
       subtotal: o.originalAmount ?? o.amount,
       discountAmount: o.originalAmount ? Math.max(0, o.originalAmount - o.amount) : 0,
       discountCode: o.discountCode,
@@ -377,13 +378,13 @@ function MyOrdersContent() {
                     <div className="w-16 h-11 rounded-lg overflow-hidden bg-darkbg shrink-0">
                       {o.course?.thumbnailUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={o.course.thumbnailUrl} alt={o.course.title} className="w-full h-full object-cover" />
+                        <img src={o.course.thumbnailUrl} alt={pickLang(o.course.title, locale)} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center"><BookOpen className="w-5 h-5 text-text-muted" /></div>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-text-primary truncate">{o.course?.title || 'Khoá học'}</p>
+                      <p className="text-sm font-medium text-text-primary truncate">{pickLang(o.course?.title, locale) || 'Khoá học'}</p>
                       <p className="text-xs text-text-muted mt-0.5 flex items-center gap-1 flex-wrap">
                         <span className="font-mono">{o.orderCode}</span>
                         <button onClick={() => copyCode(o.orderCode)} title={t('orders.support.copyCode') as string} className="text-text-muted hover:text-neon-violet transition-colors">
@@ -414,7 +415,7 @@ function MyOrdersContent() {
                             title: `📚 ${t('orders.support.courseTitle')}`,
                             lines: [
                               `${t('orders.support.code')}: ${o.orderCode}`,
-                              `${t('orders.support.course')}: ${o.course?.title || '-'}`,
+                              `${t('orders.support.course')}: ${pickLang(o.course?.title, locale) || '-'}`,
                               `${t('orders.support.amount')}: ${formatPrice(o.amount)}`,
                               `${t('orders.support.status')}: ${o.status}`,
                             ],

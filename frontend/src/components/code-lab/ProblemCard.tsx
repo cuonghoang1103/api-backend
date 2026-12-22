@@ -35,7 +35,7 @@ import { extractExamples, looksLikeHtml, splitConstraints, type ParsedExample } 
 
 const Markdown = dynamic(() => import('@/components/markdown/Markdown'), { ssr: false, loading: () => null });
 
-export function DifficultyChip({ difficulty, small }: { difficulty: CodeExercise['difficulty']; small?: boolean }) {
+export function DifficultyChip({ difficulty, small, lang = 'vi' }: { difficulty: CodeExercise['difficulty']; small?: boolean; lang?: 'en' | 'vi' }) {
   const d = DIFF_UI[difficulty] ?? DIFF_UI.MEDIUM;
   return (
     <span
@@ -43,7 +43,7 @@ export function DifficultyChip({ difficulty, small }: { difficulty: CodeExercise
       data-small={small ? 'true' : undefined}
       style={{ color: d.color, background: d.bg, borderColor: d.border }}
     >
-      {d.label}
+      {lang === 'en' ? d.labelEn : d.label}
     </span>
   );
 }

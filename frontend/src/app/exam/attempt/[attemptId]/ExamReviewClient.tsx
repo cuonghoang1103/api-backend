@@ -7,6 +7,7 @@
  *         suggestions) + revealed reference solution / expected output.
  * EN/VN toggle applies everywhere via pickLang + data-ml.
  */
+import { useNgonNguDe } from '../../useNgonNguDe';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -15,6 +16,7 @@ import { examApi } from '@/lib/api';
 import { pickLang, giaiMaThucThe } from '@/lib/utils';
 import ExamRichContent from '../../ExamRichContent';
 import ExamQuestionComments from '../../ExamQuestionComments';
+import { tenHien } from '../../danhSachDe';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import './../../exam.css';
 
@@ -26,6 +28,8 @@ interface ReviewQuestion {
   myAnswer: unknown; bookmarked?: boolean; bookmarkNote?: string | null;
   // false ⇒ câu quiz Academy trong đề mô phỏng (không có dòng ExamQuestion) — không lưu sổ tay/bình luận.
   canSave?: boolean;
+  // Đề đã đổi sau lượt thi (WEB-47): không xác định được đã chọn gì / đang hiện bản đề lúc thi / đáp án được sửa sau đó.
+  khongKhoiPhuc?: boolean; banCu?: boolean; suaDapAn?: boolean;
   chapter?: { key: string; title: string; clo: string[] };
 }
 interface ThongKeMuc { khoa: string; ten: string; dung: number; tong: number; tiLe: number }
@@ -38,6 +42,7 @@ interface ReviewData {
   attempt: { id: number; examId: number; status: string; submittedAt: string | null; timeSpentSeconds: number; score: number | null; maxScore: number | null; passed: boolean | null; gradingMode: string; feedback: Record<string, unknown> };
   exam: { id: number; kind: string; peType: string | null; title: string; code: string | null; courseId: number; totalPoints: number; passMark: number };
   examBookmarked?: boolean;
+  soKhongKhoiPhuc?: number;
   questions: ReviewQuestion[];
   // Phòng thi mô phỏng (22/11/2026): lượt mô phỏng + thống kê theo chương/CLO.
   mock?: { mode: string; loai: 'FE' | 'PE'; courseCode: string; cloTen: Record<string, string> } | null;
@@ -47,10 +52,12 @@ interface ReviewData {
 
 export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
   const router = useRouter();
-  // Exams default to English; local toggle only.
-  const [L, setL] = useState<'en' | 'vi'>('en');
+  const [L, setL] = useNgonNguDe();
   const isVi = L === 'vi';
   const [data, setData] = useState<ReviewData | null>(null);
+  useEffect(() => {
+    if (data) document.title = `${isVi ? 'Kết quả' : 'Result'}: ${tenHien(data.exam.title, L)} | CuongThai`;
+  }, [data, L, isVi]);
   const [examBm, setExamBm] = useState(false);
   // Per-question saved state: { on, note }.
   const [qBm, setQBm] = useState<Record<number, { on: boolean; note: string }>>({});
@@ -61,6 +68,8 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
       .then((r) => {
         if (!alive) return;
         const d = r.data.data as ReviewData;
+        // Chưa nộp thì chưa có gì để xem lại (máy chủ cũng không trả đáp án) ⇒ về đúng phòng đang thi.
+        if (d.attempt.status === 'IN_PROGRESS') { router.replace(d.mock ? `/exam/mo-phong/${d.mock.loai.toLowerCase()}/${attemptId}` : `/exam/${d.exam.id}`); return; }
         setData(d);
         setExamBm(!!d.examBookmarked);
         const init: Record<number, { on: boolean; note: string }> = {};
@@ -136,7 +145,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
               {exam.code && <span className="exam-badge" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{exam.code}</span>}
               {mock && <span className="exam-badge exam-badge-fe">{mock.mode === 'MOCK_PRACTICE' ? (isVi ? 'PEA + EOS · luyện' : 'PEA + EOS · practice') : (isVi ? 'PEA + EOS · thi' : 'PEA + EOS · exam')}</span>}
             </div>
-            <h1 className="text-xl font-bold mb-1">{pickLang(exam.title, L)}</h1>
+            <h1 className="text-xl font-bold mb-1">{tenHien(exam.title, L)}</h1>
             <div className="text-sm text-text-secondary flex items-center justify-center sm:justify-start gap-3 flex-wrap">
               <span>{isVi ? 'Điểm đạt' : 'Pass'}: ≥ {exam.passMark}</span>
               <span className="flex items-center gap-1"><ClockIcon className="w-4 h-4" />{mins}:{String(secs).padStart(2, '0')}</span>
@@ -150,6 +159,14 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
           <ThongKeChuong stats={chapterStats} cloTen={mock?.cloTen ?? data.cloTen ?? {}} L={L} />
         )}
 
+        {!!data.soKhongKhoiPhuc && (
+          <div className="exam-card p-4 mb-6 text-sm text-text-secondary" role="note">
+            {isVi
+              ? `Đề đã được cập nhật sau lượt thi này. Điểm giữ nguyên như lúc nộp, nhưng ${data.soKhongKhoiPhuc}/${questions.length} câu không khôi phục được lựa chọn của bạn.`
+              : `This paper was updated after you took it. Your score is unchanged, but your choices could not be restored for ${data.soKhongKhoiPhuc} of ${questions.length} questions.`}
+          </div>
+        )}
+
         {/* Per-question review */}
         <div className="space-y-4">
           {questions.map((q, i) => {
@@ -160,7 +177,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
             return (
               <div key={q.id} className="exam-card p-5">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {i + 1} · {q.points}đ</div>
+                  <div className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {i + 1} · {q.points}{isVi ? 'đ' : ' pt'}</div>
                   {q.canSave !== false && (
                     <button onClick={() => toggleQBm(q.id)} className="exam-bm h-8 px-2.5 gap-1.5 text-xs font-semibold" data-on={qBm[q.id]?.on}
                       title={qBm[q.id]?.on ? (isVi ? 'Bỏ lưu câu' : 'Remove from notebook') : (isVi ? 'Lưu câu vào sổ tay' : 'Save to notebook')}>
@@ -175,6 +192,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                 {/* FE options */}
                 {q.kind === 'MCQ' && (
                   <div className="space-y-2">
+                    <TrangThaiChon q={q} isVi={isVi} />
                     {(q.options || []).map((o, oi) => {
                       const my = Array.isArray(q.myAnswer) ? (q.myAnswer as number[]) : [];
                       const isCorrect = q.correctIndexes.includes(oi);
@@ -182,9 +200,15 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                       const state = isCorrect && chosen ? 'correct' : chosen && !isCorrect ? 'wrong' : isCorrect ? 'missed' : undefined;
                       const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
                       return (
-                        <div key={oi} className="exam-opt" data-state={state} style={{ cursor: 'default' }}>
+                        <div key={oi} className="exam-opt" data-xem="true" data-state={state}>
                           <span className="exam-opt-mark">{letters[oi]}</span>
-                          <span className="pt-0.5"><ExamRichContent html={o.text} L={L} inline />{state === 'missed' && <em className="text-[var(--exam-ok)] ml-2 text-xs">({isVi ? 'đáp án đúng' : 'correct'})</em>}</span>
+                          <span className="pt-0.5"><ExamRichContent html={o.text} L={L} inline /></span>
+                          {(chosen || isCorrect) && (
+                            <span className="ml-auto shrink-0 flex flex-col items-end gap-1 text-xs font-semibold">
+                              {chosen && <span className="exam-opt-nhan" data-kieu="chon">{isVi ? 'Bạn chọn' : 'Your choice'}</span>}
+                              {isCorrect && <span className="exam-opt-nhan" data-kieu="dung">{isVi ? 'Đáp án đúng' : 'Correct answer'}</span>}
+                            </span>
+                          )}
                         </div>
                       );
                     })}
@@ -264,7 +288,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                 {/* Personal note — appears once the question is saved */}
                 {qBm[q.id]?.on && <NoteEditor qid={q.id} initial={qBm[q.id]?.note || ''} isVi={isVi} onSave={saveQNote} />}
 
-                {q.canSave !== false && <ExamQuestionComments questionId={q.id} />}
+                {q.canSave !== false && <ExamQuestionComments questionId={q.id} vi={isVi} />}
               </div>
             );
           })}
@@ -272,6 +296,19 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
       </div>
     </div>
   );
+}
+
+// Một dòng nói rõ tình trạng của câu khi không có lựa chọn nào để đánh dấu, hoặc khi đề đã đổi.
+function TrangThaiChon({ q, isVi }: { q: ReviewQuestion; isVi: boolean }) {
+  const chon = Array.isArray(q.myAnswer) ? q.myAnswer.length : 0;
+  const cau = q.khongKhoiPhuc
+    ? (isVi ? 'Đề đã được cập nhật sau lượt thi này, không khôi phục được lựa chọn của bạn ở câu này.' : 'This question was updated after your attempt, so your choice cannot be restored.')
+    : q.banCu
+      ? (isVi ? 'Câu này đã được sửa sau lượt thi. Đây là bản bạn đã làm.' : 'This question has been edited since. This is the version you answered.')
+      : q.suaDapAn && chon
+        ? (isVi ? 'Đáp án của câu này đã được sửa sau lượt thi; điểm của lượt này tính theo đáp án cũ.' : 'The answer key was corrected after your attempt; this attempt was scored with the old key.')
+        : !chon ? (isVi ? 'Bạn bỏ trống câu này.' : 'You left this question blank.') : null;
+  return cau ? <p className="text-[13px] text-text-secondary mb-1">{cau}</p> : null;
 }
 
 // Thống kê theo chương / CLO (lượt FE) — chương yếu nhất lên đầu để biết ôn gì trước.

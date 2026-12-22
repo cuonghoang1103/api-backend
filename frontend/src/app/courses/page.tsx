@@ -5,7 +5,7 @@ import type { ChuongTrinhDaoTao } from '@/types';
 import ChuongTrinhClient from '@/components/courses/chuong-trinh/ChuongTrinhClient';
 import { docCheDo } from '@/components/courses/chuong-trinh/chu';
 import DaiQuangBa from '@/components/appsite/DaiQuangBa';
-import { CTCOURSES_SITE } from '../ct-courses/site';
+import { ctCoursesSite } from '../ct-courses/site';
 
 /*
  * /courses — Chương trình đào tạo (15 kỳ × 5 khoá, xếp theo năm). Máy chủ Next dựng sẵn bản CÔNG KHAI (không cookie —
@@ -45,12 +45,12 @@ export default async function CoursesPage({ searchParams }: { searchParams: Reco
       trangThaiDau={{ xem: docCheDo(lay('view')), q: lay('q'), level: lay('level'), category: lay('category') }}
       daiApp={
         <DaiQuangBa
-          site={CTCOURSES_SITE}
+          site={ctCoursesSite(lang)}
           lang={lang}
           loiMoi={
             lang === 'en'
-              ? 'Keep learning on iPhone and iPad: lesson videos, Code Lab with instant grading, timed exam rooms, AI mock interviews and an Apple Pencil notebook — same account, same progress as the web.'
-              : 'Học tiếp trên iPhone, iPad: video bài học, Code Lab chấm ngay, phòng thi có đồng hồ, phỏng vấn thử với AI và vở Apple Pencil — cùng tài khoản, cùng tiến độ với web.'
+              ? 'Keep learning on iPhone and iPad: lesson videos, Code Lab with auto-graded problems, timed exam rooms, AI mock interviews and an Apple Pencil notebook — same account, same progress as the web.'
+              : 'Học tiếp trên iPhone, iPad: video bài học, Code Lab có máy chấm, phòng thi có đồng hồ, phỏng vấn thử với AI và vở Apple Pencil — cùng tài khoản, cùng tiến độ với web.'
           }
         />
       }

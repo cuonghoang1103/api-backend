@@ -12,7 +12,7 @@ import { workError, type ProjectConfig } from '@/lib/work-api';
 import IssueDrawer from '@/components/work/IssueDrawer';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import { ReleasesList, VersionDetail } from '@/components/work/Releases';
-import { useLookups, useProject, useProjectRealtime, wk } from '@/components/work/hooks';
+import { useLookups, useProject, useProjectRealtime, wk, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import { wt } from '@/components/work/i18n';
 
@@ -75,6 +75,6 @@ function Inner() {
   const params = useParams<{ ws: string; key: string }>();
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
   return <ReleasesView config={config} pid={pid} />;
 }

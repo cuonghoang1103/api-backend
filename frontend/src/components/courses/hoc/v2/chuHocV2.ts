@@ -37,6 +37,7 @@ export function loaiBai(
     videoTracks?: ReadonlyArray<unknown> | null;
     videoDurationSeconds?: number | null;
     videoUrl?: string | null;
+    coVideo?: boolean;
   },
   tenDaChon?: string,
 ): LoaiBaiHocV2 {
@@ -52,6 +53,7 @@ export function loaiBai(
   }
 
   if (
+    lesson.coVideo ||
     (lesson.videoTracks && lesson.videoTracks.length > 0) ||
     (lesson.videoDurationSeconds ?? 0) > 0 ||
     Boolean(lesson.videoUrl)
@@ -123,8 +125,12 @@ export const CHU_HOC_V2 = {
     noiDungKhoaHoc: 'Nội dung khoá học',
     tomTatTienDo: (xong: number, tong: number, pct: number) =>
       `${xong.toLocaleString('vi-VN')}/${tong.toLocaleString('vi-VN')} bài · ${pct}%`,
+    tomTatHocThu: (thu: number) => (thu > 0 ? `${thu} bài học thử, mở ngay không cần tài khoản` : 'Đăng ký miễn phí để học'),
+    baiKhoa: 'Cần tài khoản hoặc ghi danh',
+    taiLieuCanTaiKhoan: 'Cần đăng nhập và ghi danh để tải:',
     taiLieuKhoaHoc: 'Tài liệu khoá học',
     loaiVideo: 'Video',
+    loaiVideoThamKhao: 'Video tham khảo',
     loaiBaiDoc: 'Bài đọc',
     loaiTracNghiem: 'Trắc nghiệm',
     loaiBaiTap: 'Bài tập',
@@ -203,8 +209,12 @@ export const CHU_HOC_V2 = {
       `${xong.toLocaleString('en-US')}/${tong.toLocaleString('en-US')} ${
         tong === 1 ? 'lesson' : 'lessons'
       } · ${pct}%`,
+    tomTatHocThu: (thu: number) => (thu > 0 ? `${thu} preview ${thu === 1 ? 'lesson' : 'lessons'}, open without an account` : 'Sign up free to start'),
+    baiKhoa: 'Needs an account or enrolment',
+    taiLieuCanTaiKhoan: 'Log in and enrol to download:',
     taiLieuKhoaHoc: 'Course documents',
     loaiVideo: 'Video',
+    loaiVideoThamKhao: 'Reference video',
     loaiBaiDoc: 'Reading',
     loaiTracNghiem: 'Quiz',
     loaiBaiTap: 'Exercise',

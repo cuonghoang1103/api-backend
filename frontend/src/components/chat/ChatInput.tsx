@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import ModelPicker from './ModelPicker';
 import { useChatModelStore, getChatModel } from '@/lib/aiChatModels';
 import type { ChatSkin } from '@/store/chatSkinStore';
+import { useL } from '@/components/chat/useL';
 
 export interface ChatAttachment { images?: string[]; documents?: string[]; documentNames?: string[] }
 
@@ -114,6 +115,7 @@ async function compressImage(file: File): Promise<string> {
 }
 
 export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin = 'terminal' }: ChatInputProps) {
+  const L = useL();
   const isStudio = skin === 'studio';
   const [value, setValue] = useState('');
   const [focused, setFocused] = useState(false);
@@ -153,7 +155,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
       .filter((x): x is { file: File; media: string } => x.media !== null);
     const rejected = files.length - imageFiles.length - docFiles.length;
     if (rejected > 0) {
-      toast.error('Chỉ nhận ảnh, PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) hoặc file văn bản (.txt/.md/.csv)');
+      toast.error(L('Chỉ nhận ảnh, PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) hoặc file văn bản (.txt/.md/.csv)', 'Only images, PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and text files (.txt/.md/.csv) are accepted'));
     }
     if (imageFiles.length === 0 && docFiles.length === 0) return;
     setProcessing(true);
@@ -172,7 +174,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
         const toAdd = docFiles.slice(0, Math.max(0, room));
         const loaded = await Promise.all(
           toAdd.map(async ({ file: f, media }) => {
-            if (f.size > MAX_DOC_BYTES) { toast.error(`"${f.name}" quá lớn (tối đa 6MB)`); return null; }
+            if (f.size > MAX_DOC_BYTES) { toast.error(L(`"${f.name}" quá lớn (tối đa 6MB)`, `"${f.name}" is too large (6 MB max)`)); return null; }
             const raw = await readAsDataURL(f);
             // Đặt lại media type: trình duyệt có thể trả rỗng (file .md), mà
             // `data:;base64,...` thì backend từ chối thẳng.
@@ -381,7 +383,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isDisabled || (images.length >= MAX_IMAGES && docs.length >= MAX_DOCS)}
-                    title={images.length >= MAX_IMAGES && docs.length >= MAX_DOCS ? 'Đã đạt tối đa tệp đính kèm' : 'Đính kèm ảnh, PDF, Word, Excel, PowerPoint hoặc file văn bản'}
+                    title={images.length >= MAX_IMAGES && docs.length >= MAX_DOCS ? L('Đã đạt tối đa tệp đính kèm', 'Attachment limit reached') : L('Đính kèm ảnh, PDF, Word, Excel, PowerPoint hoặc file văn bản', 'Attach an image, PDF, Word, Excel, PowerPoint or text file')}
                     className="flex h-8 w-8 items-center justify-center rounded-full text-[color:var(--studio-text-soft)] transition-colors hover:bg-[var(--studio-panel-soft)] hover:text-[color:var(--studio-text)] disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--studio-accent)]"
                   >
                     <Paperclip className="h-4 w-4" />
@@ -394,8 +396,8 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
                 whileTap={{ scale: 0.94 }}
                 onClick={isStreaming && onStop ? onStop : handleSubmit}
                 disabled={isStreaming ? !onStop : !canSend}
-                aria-label={isStreaming ? 'Dừng sinh câu trả lời' : 'Gửi'}
-                title={isStreaming ? 'Dừng sinh câu trả lời' : 'Gửi'}
+                aria-label={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
+                title={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
                 className="flex h-8 w-8 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--studio-accent)]"
                 style={
                   isStreaming && onStop
@@ -472,7 +474,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isDisabled || (images.length >= MAX_IMAGES && docs.length >= MAX_DOCS)}
-                title={images.length >= MAX_IMAGES && docs.length >= MAX_DOCS ? 'Đã đạt tối đa tệp đính kèm' : 'Đính kèm ảnh, PDF, Word, Excel, PowerPoint hoặc file văn bản'}
+                title={images.length >= MAX_IMAGES && docs.length >= MAX_DOCS ? L('Đã đạt tối đa tệp đính kèm', 'Attachment limit reached') : L('Đính kèm ảnh, PDF, Word, Excel, PowerPoint hoặc file văn bản', 'Attach an image, PDF, Word, Excel, PowerPoint or text file')}
                 className="w-10 h-10 rounded-xl flex items-center justify-center text-[#22d3ee] hover:bg-[#22d3ee]/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Paperclip className="w-4 h-4" />
@@ -485,8 +487,8 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
               whileTap={{ scale: 0.92 }}
               onClick={isStreaming && onStop ? onStop : handleSubmit}
               disabled={isStreaming ? !onStop : !canSend}
-              aria-label={isStreaming ? 'Dừng sinh câu trả lời' : 'Gửi'}
-              title={isStreaming ? 'Dừng sinh câu trả lời' : 'Gửi'}
+              aria-label={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
+              title={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
               className={`
                 relative w-10 h-10 rounded-xl flex items-center justify-center
                 transition-all shadow-lg overflow-hidden exec-btn-glitch
@@ -519,8 +521,8 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
 
         {isStudio ? (
           <p className="mt-2 text-center text-[11px] text-[color:var(--studio-text-faint)]">
-            <span className="hidden sm:inline">Enter để gửi &bull; Shift+Enter xuống dòng &bull; </span>
-            CuongMini có thể mắc lỗi — hãy kiểm tra lại thông tin quan trọng.
+            <span className="hidden sm:inline">{L('Enter để gửi • Shift+Enter xuống dòng • ', 'Enter to send • Shift+Enter for a new line • ')}</span>
+            {L('CuongMini có thể mắc lỗi — hãy kiểm tra lại thông tin quan trọng.', 'CuongMini can make mistakes. Double-check important information.')}
           </p>
         ) : (
           <p className="text-[11px] text-[#64748b]/50 text-center mt-1.5 font-mono">

@@ -694,6 +694,11 @@
   background: var(--nv-panel);
   flex-shrink: 0;
 }
+.sheetContact {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
 .chipBtn {
   display: inline-flex;
   align-items: center;
@@ -781,7 +786,7 @@
 .paletteItem .tile svg { width: 16px; height: 16px; }
 .paletteItemTitle { font-size: 0.9rem; font-weight: 600; }
 .paletteItemDesc { font-size: 0.775rem; color: var(--nv-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.paletteEmpty { padding: 2rem 1rem; text-align: center; font-size: 0.9rem; color: var(--nv-ink-3); }
+.paletteNote { padding: 0.75rem 0.6rem 0.4rem; font-size: 0.85rem; color: var(--nv-ink-3); }
 .paletteFoot {
   display: flex;
   align-items: center;

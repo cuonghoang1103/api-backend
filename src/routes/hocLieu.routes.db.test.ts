@@ -62,8 +62,10 @@ describe('/hoc-lieu', { skip: !RUN }, () => {
       data: {
         title: 'Linux test|||Linux thử', slug: `${tag}-linux`, isPublished: true, status: 'PUBLISHED', accessType: 'PAID', isFree: false, price: 100000,
         sections: { create: [{ title: 'Ch1|||Chương 1', sortOrder: 1, lessons: { create: [
-          { title: 'Intro|||Giới thiệu', slug: `${tag}-l0`, sortOrder: 1, isFreePreview: true, content: '<div class="ml-vi"><p>Bài xem thử</p></div><div class="ml-en"><p>Preview</p></div>' },
-          { title: 'ls|||Lệnh ls', slug: `${tag}-l1`, sortOrder: 2, content: '<div class="ml-vi"><h2>Lệnh ls</h2><pre><code class="language-bash">ls -la</code></pre></div><div class="ml-en"><p>EN</p></div>', videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk' },
+          { title: 'Intro|||Giới thiệu', slug: `${tag}-l0`, sortOrder: 1, isPublished: true, content: `<!--${'x'.repeat(4500)}-->` + '<div class="ml-vi"><p>Bài xem thử</p></div><div class="ml-en"><p>Preview</p></div>' },
+          { title: 'Intro 2|||Giới thiệu 2', slug: `${tag}-l0b`, sortOrder: 2, isPublished: true, content: 'x'.repeat(4500) },
+          // Bài thứ ba ⇒ ngoài phần học thử (services/course/hocThu.ts), dù cờ isFreePreview trong CSDL đang bật.
+          { title: 'ls|||Lệnh ls', slug: `${tag}-l1`, sortOrder: 3, isPublished: true, isFreePreview: true, content: '<div class="ml-vi"><h2>Lệnh ls</h2><pre><code class="language-bash">ls -la</code></pre></div><div class="ml-en"><p>EN</p></div>', videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk' },
         ] } }] },
       },
       include: { sections: { include: { lessons: true } } },
@@ -91,8 +93,8 @@ describe('/hoc-lieu', { skip: !RUN }, () => {
   it('chưa mua: mục lục có, bài trả phí KHÔNG có nội dung; bài xem thử đọc được (tiếng Việt)', async () => {
     const ml = await call(tokHoc, `?action=outline&course=${tag}-linux`);
     assert.equal(ml.status, 200);
-    assert.equal(ml.data.chuong[0].bai.length, 2);
-    assert.deepEqual(ml.data.chuong[0].bai.map((b: any) => b.mo), [true, false]);
+    assert.equal(ml.data.chuong[0].bai.length, 3);
+    assert.deepEqual(ml.data.chuong[0].bai.map((b: any) => b.mo), [true, true, false]);
     const tra = await call(tokHoc, `?action=lesson&course=${tag}-linux&lesson=${tag}-l1`);
     assert.equal(tra.status, 200);
     assert.equal(tra.data.khoa_noi_dung, true);

@@ -53,7 +53,7 @@ export function KhungChoKhoaV2() {
   );
 }
 
-export function KhongThayKhoaV2({ en = false }: { en?: boolean }) {
+export function KhongThayKhoaV2({ en = false, loiTai = false }: { en?: boolean; loiTai?: boolean }) {
   const t = CHU_KHOA[en ? 'en' : 'vi'];
   const k = CHU_KHOA_V2[en ? 'en' : 'vi'];
   return (
@@ -61,12 +61,13 @@ export function KhongThayKhoaV2({ en = false }: { en?: boolean }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <EmptyState
           icon={<BookX />}
-          title={t.khongThay}
-          description={k.khongThayMoTa}
+          title={loiTai ? t.loiTai : t.khongThay}
+          description={loiTai ? k.loiTaiMoTa : k.khongThayMoTa}
           action={
-            <Button variant="secondary" size="md" href="/courses">
-              {t.veCourses}
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              {loiTai && <Button size="md" onClick={() => window.location.reload()}>{t.thuLai}</Button>}
+              <Button variant="secondary" size="md" href="/courses">{t.veCourses}</Button>
+            </div>
           }
           className="mt-4 rounded-ct-lg border border-ct-border bg-ct-surface"
         />

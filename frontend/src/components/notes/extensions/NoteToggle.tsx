@@ -18,6 +18,8 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, NodeViewContent, type NodeViewProps } from '@tiptap/react';
 import { ChevronRight } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 export const NoteToggle = Node.create({
   name: 'toggle',
@@ -58,6 +60,7 @@ export const NoteToggle = Node.create({
 });
 
 function ToggleView({ node, updateAttributes, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const open = node.attrs.open !== false;
   return (
     <NodeViewWrapper
@@ -74,8 +77,8 @@ function ToggleView({ node, updateAttributes, editor }: NodeViewProps) {
         contentEditable={false}
         className="note-toggle__arrow"
         aria-expanded={open}
-        aria-label={open ? 'Thu gọn' : 'Mở rộng'}
-        title={open ? 'Thu gọn' : 'Mở rộng'}
+        aria-label={open ? dn('Thu gọn') : dn('Mở rộng')}
+        title={open ? dn('Thu gọn') : dn('Mở rộng')}
         onClick={() => updateAttributes({ open: !open })}
         // Không cho ProseMirror giành lại tiêu điểm rồi cuộn trang về con trỏ
         // ngay lúc bấm — nếu không, mỗi lần thu gọn là một lần trang nhảy.
@@ -94,7 +97,7 @@ function ToggleView({ node, updateAttributes, editor }: NodeViewProps) {
         >
           {/* Số khối bị giấu — thu gọn mà không nói giấu bao nhiêu thì người
               dùng không biết bên trong còn gì, và dễ tưởng mình đã xoá mất. */}
-          {node.childCount - 1} khối bên trong
+          {node.childCount - 1} {dn('khối bên trong', node.childCount - 1)}
         </button>
       )}
     </NodeViewWrapper>

@@ -33,18 +33,18 @@ export const CTW_COURSE_HREF = '/courses/huong-dan-ct-work';
 
 /** episodeId (= slug bài trên /courses) → video. DÁN 12 LINK R2 VÀO ĐÂY. */
 export const CTW_EPISODES: Record<CtwEpisodeId, CtwEpisodeVideo> = {
-  'ctw-01-bat-dau': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-8715d6aa.mp4', title: 'Tập 1 — CT Work là gì? Tạo không gian và dự án đầu tiên' },
-  'ctw-02-board-hang-ngay': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-08fb4f11.mp4', title: 'Tập 2 — Dùng Board mỗi ngày: kéo thẻ, lọc, nhóm theo người và epic' },
-  'ctw-03-the-viec-chi-tiet': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-2218a669.mp4', title: 'Tập 3 — Một thẻ việc từ A tới Z: mô tả, việc con, liên kết, bình luận, ghi giờ' },
-  'ctw-04-tro-chuyen-docs-hop': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-47ada212.mp4', title: 'Tập 4 — Làm việc nhóm: trò chuyện, Docs và đi họp ngay trong CT Work' },
-  'ctw-05-moi-nhom-phan-quyen': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-b663e440.mp4', title: 'Tập 5 — Nhóm trưởng: mời thành viên, vai trò và quyền hạn' },
-  'ctw-06-backlog-sprint-timeline': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-3fe817cb.mp4', title: 'Tập 6 — Lập kế hoạch: Backlog, Sprint, Dòng thời gian và danh sách thẻ' },
+  'ctw-01-bat-dau': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-6cb8dece.mp4', title: 'Tập 1 — CT Work là gì? Tạo không gian và dự án đầu tiên' },
+  'ctw-02-board-hang-ngay': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-94e263f0.mp4', title: 'Tập 2 — Dùng Board mỗi ngày: kéo thẻ, lọc, nhóm theo người và epic' },
+  'ctw-03-the-viec-chi-tiet': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-d6c5e322.mp4', title: 'Tập 3 — Một thẻ việc từ A tới Z: mô tả, việc con, liên kết, bình luận, ghi giờ' },
+  'ctw-04-tro-chuyen-docs-hop': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-f6910c3c.mp4', title: 'Tập 4 — Làm việc nhóm: trò chuyện, Docs và đi họp ngay trong CT Work' },
+  'ctw-05-moi-nhom-phan-quyen': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-4f87f495.mp4', title: 'Tập 5 — Nhóm trưởng: mời thành viên, vai trò và quyền hạn' },
+  'ctw-06-backlog-sprint-timeline': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-0d2ea806.mp4', title: 'Tập 6 — Lập kế hoạch: Backlog, Sprint, Dòng thời gian và danh sách thẻ' },
   'ctw-07-docs-so-do-hop': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-07-docs-so-do-hop-c5ac3dca.mp4', title: 'Tập 7 — Tài liệu, sơ đồ và cuộc họp: viết SRS, vẽ ERD, biên bản thành thẻ việc' },
   'ctw-08-bao-cao-dong-gop': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-fa796fad.mp4', title: 'Tập 8 — Báo cáo cho nhóm trưởng: tiến độ, đóng góp từng người, khối lượng việc' },
-  'ctw-09-giang-vien-lop-hoc': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-afeaf35e.mp4', title: 'Tập 9 — Giảng viên: tạo lớp, điểm danh QR, giao bài, chấm điểm, quiz' },
-  'ctw-10-cong-khach-hang': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-db469fcd.mp4', title: 'Tập 10 — Làm dự án cho khách: chia sẻ thẻ, cổng khách hàng, duyệt UAT' },
+  'ctw-09-giang-vien-lop-hoc': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-3dab3a93.mp4', title: 'Tập 9 — Giảng viên: tạo lớp, điểm danh QR, giao bài, chấm điểm, quiz' },
+  'ctw-10-cong-khach-hang': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-6c6aeeb4.mp4', title: 'Tập 10 — Làm dự án cho khách: chia sẻ thẻ, cổng khách hàng, duyệt UAT' },
   'ctw-11-ai-agent-tich-hop': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-b6b82e63.mp4', title: 'Tập 11 — Nâng cao: Trợ lý AI, AI agent và kết nối GitHub, Slack, lịch' },
-  'ctw-12-app-may-tinh-dien-thoai': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-1d07a889.mp4', title: 'Tập 12 — CT Work trên máy tính và điện thoại: tải app, cập nhật, phím tắt' },
+  'ctw-12-app-may-tinh-dien-thoai': { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-747c1dd2.mp4', title: 'Tập 12 — CT Work trên máy tính và điện thoại: tải app, cập nhật, phím tắt' },
 };
 
 /**

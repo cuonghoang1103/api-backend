@@ -8,14 +8,8 @@
  *      (đây là tài liệu tự học của chính người dùng; trang web cũng chấm tại chỗ và hiện đáp án khi bấm "Xem đáp án").
  *   3. Phụ đề video (cues) ⇒ lời giảng theo mốc thời gian.
  */
+import { giaiMaThucThe } from '../../utils/boTheHtml.js';
 import { boNgonNguKhac } from '../courseTutor.context.js';
-
-/** Thực thể HTML hay gặp. */
-function boThucThe(s: string): string {
-  return s
-    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
-}
 
 /** HTML bài học ⇒ markdown đọc được (không cần đẹp hoàn hảo — cần ĐỦ chữ, đủ code, đủ bảng). */
 export function htmlSangMd(html: string | null | undefined, english = false): string {
@@ -24,7 +18,7 @@ export function htmlSangMd(html: string | null | undefined, english = false): st
   const code: string[] = [];
   s = s.replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi, (_m, inner: string) => {
     const lang = /class\s*=\s*["'][^"']*language-([\w+-]+)/i.exec(inner)?.[1] ?? '';
-    const txt = boThucThe(inner.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''));
+    const txt = giaiMaThucThe(inner.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''));
     code.push('```' + lang + '\n' + txt.replace(/\n+$/, '') + '\n```');
     return `\n\u0000${code.length - 1}\u0000\n`;
   });
@@ -45,7 +39,7 @@ export function htmlSangMd(html: string | null | undefined, english = false): st
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|div|ul|ol|table|tr|blockquote|section|li|h[1-6])>/gi, '\n')
     .replace(/<[^>]+>/g, '');
-  s = boThucThe(s)
+  s = giaiMaThucThe(s)
     .replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/\u0000(\d+)\u0000/g, (_m, i: string) => code[Number(i)] ?? '')

@@ -121,13 +121,16 @@ export interface DeterministicResult {
   shouldHit: string[];
   shouldMiss: string[];
   redFlagsHit: string[];
-  score: number;
-  grade: string;
+  /** null khi câu chỉ được dò từ (không phải điểm). */
+  score: number | null;
+  grade: string | null;
   injectionAttempted: boolean;
   // False when the keyword pass can't be trusted for this answer's language
   // (e.g. an English answer against a question that only has Vietnamese keys).
   // The UI hides the misleading objective score and defers to the AI grade.
   reliable?: boolean;
+  /** Gần như chỉ liệt kê từ khoá ⇒ điểm bị chặn ở 40. */
+  keywordList?: boolean;
 }
 
 export interface SubmitAnswerResponse {
@@ -202,6 +205,9 @@ export interface StoredTurnScore {
   divergence: number | null;
   grade: string;
   final?: number | null; // AI combined score (HYBRID/FULL_AI turns)
+  // Chi tiết AI chấm — chỉ hiện ở báo cáo (WEB-28), backend lưu sẵn trong turnScore.
+  summary?: string;
+  criteria?: AiCriterion[];
 }
 export interface StoredSelfScore {
   ratings?: Record<string, number>;
@@ -214,6 +220,8 @@ export interface ReportTurn {
   topic: string | null;
   questionText: string;
   userAnswer: string | null;
+  /** Trắc nghiệm: chọn đúng không + nội dung phương án đúng (chỉ có trong báo cáo). */
+  mcq?: { correct: boolean; correctText: string | null } | null;
   referenceAnswer: string | null;
   rubric: RubricCriterion[];
   deterministicScore: DeterministicResult | null;
@@ -223,6 +231,9 @@ export interface ReportTurn {
   injectionAttempted: boolean;
 }
 export interface ReportResponse {
+  kieuDiem?: 'CHAM' | 'PHU_Y';
+  /** Trung bình câu người học tự chấm; null = chưa tự chấm câu nào. */
+  diemTuCham?: number | null;
   report: InterviewReport;
   turns: ReportTurn[];
   language?: InterviewLanguage;
@@ -237,6 +248,9 @@ export interface HistoryItem {
   createdAt: string;
   overallScore: number | null;
   letterGrade: string | null;
+  /** PHU_Y: AI không chấm, máy chỉ dò từ ⇒ không có điểm của máy. */
+  kieuDiem?: 'CHAM' | 'PHU_Y';
+  diemTuCham?: number | null;
 }
 
 // ── Phase 3: spaced-repetition drill ──

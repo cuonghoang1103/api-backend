@@ -10,6 +10,7 @@
  * a local EN/VN toggle flips language for this page only, without touching the
  * global site locale. Each visit starts in English again.
  */
+import { useNgonNguDe } from './useNgonNguDe';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -23,9 +24,9 @@ import {
 import { Timer as PhTimer } from '@phosphor-icons/react/dist/csr/Timer';
 import { GraduationCap as PhGraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
 import { examApi, type ExamPortalItem } from '@/lib/api';
-import { pickLang } from '@/lib/utils';
 import { TEN_PHONG } from '@/lib/examMoPhong';
 import ExamRichContent from './ExamRichContent';
+import { CAT_ORDER, demSo, examCategory, laFeAnhDe, soSanhDe, tenHien, tenKy, type Category } from './danhSachDe';
 import './exam.css';
 
 // ── Shapes (mirror the enriched backend payloads) ──────────────────────
@@ -61,17 +62,8 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 // A Progress Test follows the same trick: kind:'FE' with a code starting
 // "PT" (PT1/PT2/PT3), so it auto-grades like any MCQ paper — the 1–2 coding
 // questions it also carries are graded by AI inside the same submit call.
-type Category = 'FE' | 'PE' | 'READING' | 'SPEAKING' | 'PT';
 const FILTERS = ['ALL', 'PT', 'FE', 'PE', 'READING', 'SPEAKING'] as const;
 type Filter = (typeof FILTERS)[number];
-
-function examCategory(e: { kind: string; peType?: string | null; code?: string | null }): Category {
-  if (e.peType === 'SPEAK') return 'SPEAKING';
-  const code = (e.code || '').toUpperCase();
-  if (e.kind === 'FE' && code.startsWith('READ-')) return 'READING';
-  if (e.kind === 'FE' && /^PT\d/.test(code)) return 'PT';
-  return e.kind === 'FE' ? 'FE' : 'PE';
-}
 
 function examBadgeClass(e: { kind: string; peType?: string | null; code?: string | null }): string {
   const cat = examCategory(e);
@@ -86,6 +78,7 @@ function examBadgeLabel(e: { kind: string; peType?: string | null; code?: string
   if (cat === 'READING') return isVi ? 'Đọc' : 'Reading';
   if (cat === 'SPEAKING') return isVi ? 'Nói' : 'Speaking';
   if (cat === 'PT') return isVi ? 'Kiểm tra tiến độ' : 'Progress Test';
+  if (laFeAnhDe(e)) return isVi ? 'FE · viết' : 'FE · written';
   return cat === 'FE' ? 'FE' : `PE·${e.peType}`;
 }
 
@@ -97,8 +90,6 @@ interface CourseGroup {
   code: string | null;
   exams: ExamPortalItem[];
 }
-
-const CAT_ORDER: Category[] = ['PT', 'FE', 'PE', 'READING', 'SPEAKING'];
 
 /** "3 PT · 1 FE · 10 PE" for a collapsed course row, in a stable order. */
 function countByCategory(exams: ExamPortalItem[]): [Category, number][] {
@@ -130,7 +121,7 @@ function filterLabel(f: Filter, isVi: boolean): string {
 }
 
 export default function ExamPortalClient() {
-  const [L, setL] = useState<'en' | 'vi'>('en'); // exams default to English
+  const [L, setL] = useNgonNguDe();
   const isVi = L === 'vi';
 
   const [tab, setTab] = useState<Tab>('browse');
@@ -254,7 +245,7 @@ export default function ExamPortalClient() {
       .sort((a, b) => a.ordinal - b.ordinal)
       .map((s) => ({
         ...s,
-        courses: [...s.courses.values()].sort((a, b) =>
+        courses: [...s.courses.values()].map((c) => ({ ...c, exams: [...c.exams].sort(soSanhDe) })).sort((a, b) =>
           (a.code || '').localeCompare(b.code || '') || a.title.localeCompare(b.title)),
       }));
   }, [filtered, isVi]);
@@ -300,6 +291,7 @@ export default function ExamPortalClient() {
             loading={loading} groups={groups} L={L} isVi={isVi}
             query={query} setQuery={setQuery} filter={filter} setFilter={setFilter}
             bmIds={bmIds} onToggleBm={toggleExamBm} attemptStats={attemptStats}
+            kyGanNhat={attempts.find((a) => a.exam.semester)?.exam.semester?.code ?? null}
           />
         )}
 
@@ -321,24 +313,25 @@ export default function ExamPortalClient() {
 // papers: the lobby now answers "which subject?" first and only then "which
 // paper?". Searching or picking a category auto-expands, because a hidden
 // match is the same as no match.
-function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilter, bmIds, onToggleBm, attemptStats }: {
+function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilter, bmIds, onToggleBm, attemptStats, kyGanNhat }: {
   loading: boolean;
   groups: { key: string; name: string; ordinal: number; courses: CourseGroup[] }[];
   L: 'en' | 'vi'; isVi: boolean; query: string; setQuery: (v: string) => void;
   filter: Filter; setFilter: (f: Filter) => void;
   bmIds: Set<number>; onToggleBm: (id: number) => void;
   attemptStats: { taken: Set<number>; passed: Set<number> };
+  kyGanNhat: string | null;
 }) {
   const [openCourses, setOpenCourses] = useState<Set<number>>(new Set());
-  const [closedSems, setClosedSems] = useState<Set<string>>(new Set());
+  // Kỳ thu gọn sẵn (trang từng dài vô tận); kỳ của lần thi gần nhất mở sẵn. Bấm vào thì theo ý người học.
+  const [semBam, setSemBam] = useState<Record<string, boolean>>({});
   // A search or a category chip narrows the list on purpose — keeping the
   // matches folded away would hide the very thing the student asked for.
   const forceOpen = query.trim().length > 0 || filter !== 'ALL';
 
   const toggleCourse = (id: number) =>
     setOpenCourses((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
-  const toggleSem = (key: string) =>
-    setClosedSems((s) => { const n = new Set(s); n.has(key) ? n.delete(key) : n.add(key); return n; });
+  const semMo = (key: string) => forceOpen || groups.length === 1 || (semBam[key] ?? key === kyGanNhat);
 
   const totalExams = groups.reduce((n, s) => n + s.courses.reduce((m, c) => m + c.exams.length, 0), 0);
 
@@ -363,14 +356,16 @@ function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilte
           <span>
             {isVi
               ? `${groups.reduce((n, s) => n + s.courses.length, 0)} môn · ${totalExams} đề`
-              : `${groups.reduce((n, s) => n + s.courses.length, 0)} subjects · ${totalExams} exams`}
+              : `${demSo(groups.reduce((n, s) => n + s.courses.length, 0), 'subject')} · ${demSo(totalExams, 'exam')}`}
           </span>
           {!forceOpen && (
             <button
               className="font-semibold text-[var(--exam-accent)] hover:underline"
               onClick={() => {
                 const allIds = groups.flatMap((s) => s.courses.map((c) => c.id));
-                setOpenCourses((s) => (s.size >= allIds.length ? new Set() : new Set(allIds)));
+                const mo = openCourses.size < allIds.length;
+                setOpenCourses(new Set(mo ? allIds : []));
+                setSemBam(Object.fromEntries(groups.map((s) => [s.key, mo])));
               }}
             >
               {openCourses.size >= groups.reduce((n, s) => n + s.courses.length, 0)
@@ -392,18 +387,18 @@ function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilte
       ) : (
         <div className="space-y-6">
           {groups.map((sem) => {
-            const semOpen = !closedSems.has(sem.key);
+            const semOpen = semMo(sem.key);
             const semExams = sem.courses.reduce((n, c) => n + c.exams.length, 0);
             return (
               <section key={sem.key}>
                 {/* h2 wraps the button, not the other way round: a heading is
                     flow content and is not allowed inside <button>. */}
                 <h2>
-                  <button className="exam-sem-head" onClick={() => toggleSem(sem.key)} aria-expanded={semOpen}>
+                  <button className="exam-sem-head" onClick={() => setSemBam((s) => ({ ...s, [sem.key]: !semOpen }))} aria-expanded={semOpen}>
                     <ChevronDown className={`w-4 h-4 transition-transform ${semOpen ? '' : '-rotate-90'}`} />
-                    <span className="text-base font-bold">{sem.name}</span>
+                    <span className="text-base font-bold">{tenKy(sem.name, L)}</span>
                     <span className="text-xs text-text-muted font-normal">
-                      {isVi ? `${sem.courses.length} môn · ${semExams} đề` : `${sem.courses.length} subjects · ${semExams} exams`}
+                      {isVi ? `${sem.courses.length} môn · ${semExams} đề` : `${demSo(sem.courses.length, 'subject')} · ${demSo(semExams, 'exam')}`}
                     </span>
                   </button>
                 </h2>
@@ -420,7 +415,7 @@ function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilte
                           <button className="exam-course-head" onClick={() => toggleCourse(c.id)} aria-expanded={open}>
                             <ChevronDown className={`w-4 h-4 shrink-0 text-text-muted transition-transform ${open ? '' : '-rotate-90'}`} />
                             {c.code && <span className="exam-badge shrink-0" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{c.code}</span>}
-                            <span className="font-semibold truncate">{pickLang(c.title, L)}</span>
+                            <span className="font-semibold truncate">{tenHien(c.title, L)}</span>
 
                             <span className="ml-auto flex items-center gap-2 shrink-0">
                               <span className="hidden sm:flex items-center gap-1.5">
@@ -433,7 +428,7 @@ function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilte
                               <span className="text-xs text-text-muted whitespace-nowrap">
                                 {taken > 0
                                   ? (isVi ? `đã thi ${taken}/${c.exams.length}` : `${taken}/${c.exams.length} taken`)
-                                  : (isVi ? `${c.exams.length} đề` : `${c.exams.length} exams`)}
+                                  : (isVi ? `${c.exams.length} đề` : demSo(c.exams.length, 'exam'))}
                               </span>
                               {passed > 0 && (
                                 <span className="hidden sm:flex items-center gap-1 text-xs text-[var(--exam-ok)]">
@@ -461,7 +456,7 @@ function BrowseTab({ loading, groups, L, isVi, query, setQuery, filter, setFilte
                                             </span>
                                           )}
                                         </div>
-                                        <div className="text-sm font-medium truncate">{pickLang(e.title, L)}</div>
+                                        <div className="text-sm font-medium truncate">{tenHien(e.title, L)}</div>
                                       </div>
                                       <div className="text-xs text-text-muted text-right shrink-0">
                                         <div className="flex items-center gap-1 justify-end"><ClockIcon className="w-3.5 h-3.5" />{e.durationMinutes}&apos;</div>
@@ -507,13 +502,13 @@ function HistoryTab({ attempts, L, isVi, bmIds, onToggleBm, onDelete }: {
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <span className={`exam-badge ${examBadgeClass(a.exam)}`}>{examBadgeLabel(a.exam, isVi)}</span>
               {a.exam.course?.courseCode && <span className="exam-badge" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{a.exam.course.courseCode}</span>}
-              {a.exam.semester && <span className="text-[11px] text-text-muted">{a.exam.semester.name}</span>}
+              {a.exam.semester && <span className="text-[11px] text-text-muted">{tenKy(a.exam.semester.name, L)}</span>}
               {a.exam.code && <span className="text-[11px] text-text-muted">· {a.exam.code}</span>}
               <span className="ml-auto text-[11px] text-text-muted">{fmtDate(a.submittedAt)}</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium truncate">{pickLang(a.exam.title, L)}</div>
+                <div className="text-sm font-medium truncate">{tenHien(a.exam.title, L)}</div>
                 <div className="text-xs text-text-muted mt-1 flex items-center gap-3 flex-wrap">
                   <span className="flex items-center gap-1">{passed ? <CheckCircleIcon className="w-3.5 h-3.5 text-[var(--exam-ok)]" /> : <XCircleIcon className="w-3.5 h-3.5 text-[var(--exam-danger)]" />}<b className="exam-timer text-text-secondary">{a.score ?? '—'}</b>/{a.maxScore ?? '—'}</span>
                   <span className="flex items-center gap-1"><ClockIcon className="w-3.5 h-3.5" />{mins}:{String(secs).padStart(2, '0')}</span>
@@ -577,9 +572,9 @@ function NotebookTab({ examBms, qBms, L, isVi, onRemoveExam, onRemoveQ, onSaveNo
                   <div className="flex items-center gap-2 mb-1">
                     <span className={`exam-badge ${examBadgeClass(b.exam)}`}>{examBadgeLabel(b.exam, isVi)}</span>
                     {b.course?.courseCode && <span className="text-[11px] text-text-muted">{b.course.courseCode}</span>}
-                    {b.semester && <span className="text-[11px] text-text-muted">· {b.semester.name}</span>}
+                    {b.semester && <span className="text-[11px] text-text-muted">· {tenKy(b.semester.name, L)}</span>}
                   </div>
-                  <div className="text-sm font-medium truncate">{pickLang(b.exam.title, L)}</div>
+                  <div className="text-sm font-medium truncate">{tenHien(b.exam.title, L)}</div>
                 </Link>
                 <button className="exam-bm w-9 h-9 shrink-0" data-on onClick={() => onRemoveExam(b.examId)} title={isVi ? 'Bỏ lưu' : 'Remove'}><BookmarkIcon className="w-4 h-4" fill="currentColor" /></button>
               </div>
@@ -595,7 +590,7 @@ function NotebookTab({ examBms, qBms, L, isVi, onRemoveExam, onRemoveQ, onSaveNo
           <div className="space-y-6">
             {folders.map((sem) => (
               <div key={sem.name}>
-                <div className="text-xs font-bold uppercase tracking-wide text-text-muted mb-2">{sem.name}</div>
+                <div className="text-xs font-bold uppercase tracking-wide text-text-muted mb-2">{tenKy(sem.name, L)}</div>
                 <div className="space-y-3">
                   {sem.subjects.map((sub) => (
                     <Folder key={sub.code} sub={sub} L={L} isVi={isVi} onRemoveQ={onRemoveQ} onSaveNote={onSaveNote} />
@@ -621,7 +616,7 @@ function Folder({ sub, L, isVi, onRemoveQ, onSaveNote }: {
         <span className="exam-folder-badge">{sub.code.slice(0, 4)}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold truncate">{sub.code}</span>
-          <span className="block text-xs text-text-muted truncate">{pickLang(sub.title, L)}</span>
+          <span className="block text-xs text-text-muted truncate">{tenHien(sub.title, L)}</span>
         </span>
         <span className="text-xs text-text-muted mr-1">{sub.items.length} {isVi ? 'câu' : 'q'}</span>
         <ChevronDown className={`w-4 h-4 text-text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -646,7 +641,7 @@ function QuestionCard({ b, L, isVi, onRemoveQ, onSaveNote }: {
     <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4">
       <div className="flex items-start gap-2 mb-2">
         <span className="exam-badge exam-badge-fe shrink-0">{q.kind === 'MCQ' ? (isVi ? 'Trắc nghiệm' : 'MCQ') : q.kind}</span>
-        <div className="text-xs text-text-muted min-w-0 flex-1 truncate pt-1">{b.exam.code || pickLang(b.exam.title, L)}</div>
+        <div className="text-xs text-text-muted min-w-0 flex-1 truncate pt-1">{b.exam.code || tenHien(b.exam.title, L)}</div>
         <Link href={`/exam/${b.examId}`} className="exam-bm w-8 h-8 shrink-0" title={isVi ? 'Vào đề' : 'Open exam'}><RetakeIcon className="w-3.5 h-3.5" /></Link>
         <button className="exam-bm w-8 h-8 shrink-0 hover:!text-[var(--exam-danger)] hover:!border-[var(--exam-danger)]" onClick={() => onRemoveQ(q.id)} title={isVi ? 'Bỏ lưu' : 'Remove'}><TrashIcon className="w-3.5 h-3.5" /></button>
       </div>

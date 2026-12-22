@@ -4,11 +4,12 @@
  * Nền trang admin do admin chọn (27/10/2026): 'nau' (mặc định) · 'xanh' · 'mua'. Đọc GET /api/v1/giao-dien, đệm ở
  * localStorage để lần sau khỏi nháy màu. Trang /admin/giao-dien đổi ⇒ gọi `datNenAdminTam()` để khung đổi ngay.
  */
+import type { KhoaVo, Vo } from '@/lib/voGiaoDien';
 import { useEffect, useState } from 'react';
 import { giaiMua, parseChuDe, type ChuDe, type Mua } from '@/lib/chuDeMua/logic';
 
 export type NenAdmin = 'nau' | 'xanh' | 'mua';
-export interface GiaoDienWeb { chuDeMacDinh: ChuDe; epTatCa: boolean; nenAdmin: NenAdmin; capNhat: string | null }
+export interface GiaoDienWeb { chuDeMacDinh: ChuDe; epTatCa: boolean; nenAdmin: NenAdmin; voKhoa?: Partial<Record<KhoaVo, Vo>>; capNhat: string | null }
 
 const KHOA = 'admin.giaoDien';
 const nghe = new Set<(g: GiaoDienWeb) => void>();

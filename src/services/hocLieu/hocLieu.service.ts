@@ -9,15 +9,17 @@
  *   - Code Lab: codeLab.service (bộ luyện theo bài, đề theo slug) — cùng luật ẩn lời giải/kiểm ẩn của web.
  *   - Exam Room + Phòng thi mô phỏng PE/FE: exam.service / exam/moPhong.service — chỉ những gì web cho người này xem.
  *
- * QUYỀN: đúng luật web. Bài Courses/Academy ⇒ `xemTronBai` (services/course/quyenNoiDung.ts, cùng công thức trang học);
+ * QUYỀN: đúng luật web. Bài Courses/Academy ⇒ `quyenXemBai` (services/course/quyenNoiDung.ts, cùng công thức trang học);
  * không đủ quyền ⇒ chỉ mục lục + mô tả, không có nội dung. Đáp án đề thi chỉ qua `buildReview` (sau khi nộp — như web).
  * Hàm nào cũng CHỈ ĐỌC.
  */
+import { duocXemDapAnTheoBai } from '../course/nopQuiz.js';
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
-import { xemTronBai, laAdminNguoiDung } from '../course/quyenNoiDung.js';
-import { quizTuDuLieuBai } from '../courseTutor.context.js';
+import { coQuyenHocKhoa, laAdminNguoiDung, quyenXemBai } from '../course/quyenNoiDung.js';
+import { baiHocThuCuaKhoa } from '../course/hocThu.js';
+import { boKhoiGap, quizTuDuLieuBai } from '../courseTutor.context.js';
 import * as phuDeSvc from '../video/phuDe.service.js';
 import * as codeLab from '../codeLab.service.js';
 import * as examSvc from '../exam.service.js';
@@ -50,8 +52,9 @@ async function khoaTheoSlug(slug: string, userId: number) {
         select: {
           id: true, title: true,
           lessons: {
+            where: { isPublished: true },
             orderBy: { sortOrder: 'asc' },
-            select: { id: true, slug: true, title: true, lessonType: true, videoDurationSeconds: true, isFreePreview: true, videoUrl: true },
+            select: { id: true, slug: true, title: true, lessonType: true, videoDurationSeconds: true, videoUrl: true },
           },
         },
       },
@@ -72,7 +75,7 @@ export async function timKiem(userId: number, q: string, gioiHan = 25) {
       select: { slug: true, title: true, courseCode: true }, take: 10,
     }),
     prisma.lesson.findMany({
-      where: { title: { contains: like, mode: 'insensitive' }, section: { course: { isPublished: true } } },
+      where: { isPublished: true, title: { contains: like, mode: 'insensitive' }, section: { course: { isPublished: true } } },
       select: { id: true, slug: true, title: true, lessonType: true, section: { select: { course: { select: { slug: true, title: true } } } } },
       take: gioiHan,
     }),
@@ -104,7 +107,7 @@ export async function timKiem(userId: number, q: string, gioiHan = 25) {
 // ───────────────────────────── outline ─────────────────────────────
 export async function mucLucKhoa(userId: number, slug: string) {
   const c = await khoaTheoSlug(slug, userId);
-  const duXem = await xemTronBai(userId, c.id, false);
+  const [duXem, hocThu] = await Promise.all([coQuyenHocKhoa(userId, c.id), baiHocThuCuaKhoa(c.id)]);
   const sang = KHOA_SANG_SACH[slug];
   return {
     khoa: { slug: c.slug, ma: c.courseCode, ten: viTieuDe(c.title), moTa: c.shortDescription ? viTieuDe(c.shortDescription) : null, link: `${WEB()}/courses/${c.slug}` },
@@ -115,7 +118,7 @@ export async function mucLucKhoa(userId: number, slug: string) {
       bai: s.lessons.map((l) => ({
         id: l.id, slug: l.slug, ten: viTieuDe(l.title), loai: l.lessonType,
         phutVideo: l.videoDurationSeconds ? Math.round(l.videoDurationSeconds / 60) : undefined,
-        coVideo: !!l.videoUrl || undefined, mo: duXem || l.isFreePreview,
+        coVideo: !!l.videoUrl || undefined, mo: duXem || hocThu.has(l.id),
       })),
     })),
   };
@@ -149,15 +152,17 @@ export async function noiDungBaiKhoa(userId: number, slug: string, lesson: strin
   });
   if (!l) throw new NotFoundError(`Không có bài "${lesson}" trong khoá ${slug}`);
   const link = linkBaiKhoa(c.slug, l.slug);
-  if (!(await xemTronBai(userId, c.id, l.isFreePreview))) {
+  if (!(await quyenXemBai(userId, { id: l.id, courseId: c.id, isPublished: l.isPublished })).xem) {
     return { khoa: c.slug, bai: viTieuDe(l.title), link, khoa_noi_dung: true, moTa: l.description ? htmlSangMd(l.description) : null, ghiChu: 'Bài trả phí: người dùng chưa ghi danh/chưa mua khoá — trên web cũng bị khoá.' };
   }
   const en = !!o.english;
   const phan: string[] = [`# ${viTieuDe(l.title)}`, `_Khoá ${viTieuDe(c.title)} › ${viTieuDe(l.section.title)} · ${l.lessonType}_ · ${link}`];
-  if (l.content) phan.push(htmlSangMd(l.content, en));
+  /* Cùng luật với gia sư trên web (QUIZLO2212): bài quiz chưa nộp thì công cụ đọc học liệu cũng không đưa đáp án. */
+  const mo = await duocXemDapAnTheoBai(userId, l.id);
+  if (l.content) phan.push(htmlSangMd(mo ? l.content : boKhoiGap(l.content), en));
   const quiz = quizTuDuLieuBai((l.details as { quizData?: unknown } | null)?.quizData, en);
   if (quiz.length) {
-    phan.push('## Câu hỏi của bài (kèm đáp án để chấm)\n' + quiz.map((q) => `${q.n}. ${q.prompt}\n${q.options.map((op, j) => `   ${String.fromCharCode(65 + j)}. ${op}`).join('\n')}${q.correctIndexes.length ? `\n   - Đáp án: ${q.correctIndexes.map((i) => String.fromCharCode(65 + i)).join(', ')}` : ''}${q.explanation ? `\n   - Giải thích: ${q.explanation}` : ''}`).join('\n'));
+    phan.push((mo ? '## Câu hỏi của bài (kèm đáp án để chấm)\n' : '## Câu hỏi của bài (người học chưa nộp quiz trên web nên không kèm đáp án; hãy gợi ý, đừng giải hộ)\n') + quiz.map((q) => `${q.n}. ${q.prompt}\n${q.options.map((op, j) => `   ${String.fromCharCode(65 + j)}. ${op}`).join('\n')}${mo && q.correctIndexes.length ? `\n   - Đáp án: ${q.correctIndexes.map((i) => String.fromCharCode(65 + i)).join(', ')}` : ''}${mo && q.explanation ? `\n   - Giải thích: ${q.explanation}` : ''}`).join('\n'));
   }
   // Lời giảng video (phụ đề) — cùng cửa phòng học; không có thì bỏ qua.
   if (l.videoUrl) {

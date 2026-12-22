@@ -127,7 +127,7 @@ export function AiExplain({ exerciseId }: { exerciseId: number }) {
     <section className="mb-5">
       <h2 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
         <Sparkles size={14} /> AI explanation
-        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase"
           style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
           <Crown size={10} /> Pro
         </span>

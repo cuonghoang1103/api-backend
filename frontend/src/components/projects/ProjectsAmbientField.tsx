@@ -28,7 +28,7 @@ export default function ProjectsAmbientField() {
  // animations are skipped via the global CSS rule.
  return (
  <div
- className="fixed inset-0 w-full h-full pointer-events-none overflow-hidden"
+ className="projects-ambient fixed inset-0 w-full h-full pointer-events-none overflow-hidden"
  style={{ zIndex: 1 }}
  aria-hidden="true"
  >
@@ -38,7 +38,7 @@ export default function ProjectsAmbientField() {
  {/* Aurora blob 1 — violet, drifts on the slow loop. */}
  {!prefersReducedMotion && (
  <div
- className="absolute animate-aurora-drift-slow"
+ className="ambient-aurora absolute animate-aurora-drift-slow"
  style={{
  top: '-15%',
  left: '-10%',
@@ -58,7 +58,7 @@ export default function ProjectsAmbientField() {
  * the two blobs never sync up (looks more organic). */}
  {!prefersReducedMotion && (
  <div
- className="absolute animate-aurora-drift-slower"
+ className="ambient-aurora absolute animate-aurora-drift-slower"
  style={{
  bottom: '-20%',
  right: '-15%',
@@ -79,7 +79,7 @@ export default function ProjectsAmbientField() {
  * completely flat. */}
  {prefersReducedMotion && (
  <div
- className="absolute inset-0"
+ className="ambient-aurora absolute inset-0"
  style={{
  background:
  'radial-gradient(ellipse at 30% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 50%), ' +
@@ -93,7 +93,7 @@ export default function ProjectsAmbientField() {
  * doesn't feel monotone. */}
  {!prefersReducedMotion && (
  <div
- className="absolute animate-aurora-drift-slow"
+ className="ambient-aurora absolute animate-aurora-drift-slow"
  style={{
  top: '30%',
  right: '10%',
@@ -111,19 +111,21 @@ export default function ProjectsAmbientField() {
  />
  )}
 
- {/* Top + bottom edge fade — keeps the content readable
- * by darkening the bands where the eyebrow + first row
- * of cards live. Uses two linear-gradients. */}
+ {/* Top + bottom edge fade — keeps the content readable by
+ * fading the aurora into the page background where the
+ * eyebrow + first row of cards live. The colour follows the
+ * theme (--ambient-edge in globals.css): near-black on dark,
+ * the page's own --bg-primary on light. */}
  <div
  className="absolute inset-x-0 top-0 h-64"
  style={{
- background: 'linear-gradient(to bottom, #0a0a0f 0%, transparent 100%)',
+ background: 'linear-gradient(to bottom, var(--ambient-edge) 0%, transparent 100%)',
  }}
  />
  <div
  className="absolute inset-x-0 bottom-0 h-64"
  style={{
- background: 'linear-gradient(to top, #0a0a0f 0%, transparent 100%)',
+ background: 'linear-gradient(to top, var(--ambient-edge) 0%, transparent 100%)',
  }}
  />
 

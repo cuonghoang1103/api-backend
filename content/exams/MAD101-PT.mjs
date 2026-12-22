@@ -477,7 +477,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let's consider the following procedures: double(n: positive integer) {while n>0: n:=2n; return n;}, divide(n: positive integer) {while n≥0: m:=1/n; n=n-1; return m;}, sum(n: positive integer) {sum:=0; i:=0; while i<n: sum=sum+i; return sum;}, choose(a,b: integers) {x:=either a or b; return x;}. How many procedures are algorithms?|||Xét các thủ tục: double, divide, sum, choose (như mô tả). Có bao nhiêu thủ tục là thuật toán?",
+          "prompt": "Let's consider the following procedures: double(n: positive integer) {while n>0: n:=2n; return n;}, divide(n: positive integer) {while n≥0: m:=1/n; n=n-1; return m;}, sum(n: positive integer) {sum:=0; i:=0; while i<n: sum=sum+i; return sum;}, choose(a,b: integers) {x:=either a or b; return x;}. How many procedures are algorithms?|||Xét các thủ tục: double(n: positive integer) {while n>0: n:=2n; return n;}, divide(n: positive integer) {while n≥0: m:=1/n; n=n-1; return m;}, sum(n: positive integer) {sum:=0; i:=0; while i<n: sum=sum+i; return sum;}, choose(a,b: integers) {x:=either a or b; return x;}. Có bao nhiêu thủ tục là thuật toán?",
           "options": [
             {
               "text": "4|||4"
@@ -854,7 +854,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Consider the algorithm: <pre>procedure bubblesort($a_1,a_2,\\dots,a_n$: real numbers with $n\\ge2$)\nfor i := 1 to n-1\n  for j := 1 to n-i\n    if $a_j &gt; a_{j+1}$ then interchange $a_j$ and $a_{j+1}$\n{$a_1,a_2,\\dots,a_n$ is in increasing order}</pre> We use this algorithm to sort the list [1, 5, 3, 4, 7, 2]. What does the list look like when i=2, j=4?|||Xét thuật toán bubblesort (như trên). Áp dụng để sắp [1, 5, 3, 4, 7, 2]. Danh sách trông ra sao khi i=2, j=4?",
+          "prompt": "Consider the algorithm: <pre>procedure bubblesort($a_1,a_2,\\dots,a_n$: real numbers with $n\\ge2$)\nfor i := 1 to n-1\n  for j := 1 to n-i\n    if $a_j &gt; a_{j+1}$ then interchange $a_j$ and $a_{j+1}$\n{$a_1,a_2,\\dots,a_n$ is in increasing order}</pre> We use this algorithm to sort the list [1, 5, 3, 4, 7, 2]. What does the list look like when i=2, j=4?|||Xét thuật toán: <pre>procedure bubblesort($a_1,a_2,\\dots,a_n$: real numbers with $n\\ge2$)\nfor i := 1 to n-1\n  for j := 1 to n-i\n    if $a_j &gt; a_{j+1}$ then interchange $a_j$ and $a_{j+1}$\n{$a_1,a_2,\\dots,a_n$ is in increasing order}</pre> Áp dụng để sắp [1, 5, 3, 4, 7, 2]. Danh sách trông ra sao khi i=2, j=4?",
           "options": [
             {
               "text": "[1, 3, 2, 4, 5, 7]|||[1, 3, 2, 4, 5, 7]"
@@ -878,7 +878,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $f(n) = (n^3+g(n))h(n)$ and consider the following statements: If g is $O(n)$ and h is $O(n^2)$ then f is $O(n^6)$; If g is $\\Omega(n)$ and h is $\\Omega(n^2)$ then f is $\\Omega(n^6)$; If g is $\\Theta(n)$ and h is $\\Theta(n^3)$ then f is $\\Theta(n^6)$. How many correct statements are there?|||Cho $f(n) = (n^3+g(n))h(n)$ và các phát biểu (như trên). Có bao nhiêu phát biểu đúng?",
+          "prompt": "Let $f(n) = (n^3+g(n))h(n)$ and consider the following statements: If g is $O(n)$ and h is $O(n^2)$ then f is $O(n^6)$; If g is $\\Omega(n)$ and h is $\\Omega(n^2)$ then f is $\\Omega(n^6)$; If g is $\\Theta(n)$ and h is $\\Theta(n^3)$ then f is $\\Theta(n^6)$. How many correct statements are there?|||Cho $f(n) = (n^3+g(n))h(n)$ và các phát biểu: Nếu g là $O(n)$ và h là $O(n^2)$ thì f là $O(n^6)$; Nếu g là $\\Omega(n)$ và h là $\\Omega(n^2)$ thì f là $\\Omega(n^6)$; Nếu g là $\\Theta(n)$ và h là $\\Theta(n^3)$ thì f là $\\Theta(n^6)$. Có bao nhiêu phát biểu đúng?",
           "options": [
             {
               "text": "3|||3"
@@ -974,7 +974,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Consider the algorithm: <pre>procedure binary search(x: integer, $a_1,\\dots,a_n$: increasing integers)\ni:=1 {i is left endpoint of search interval}\nj:=n {j is right endpoint of search interval}\nwhile i&lt;j:\n  m := $\\lfloor(i+j)/2\\rfloor$\n  if $x&gt;a_m$ then i:=m+1\n  else j:=m\nif $x=a_i$ then location:=i\nelse location:=0</pre> How many comparisons are used if we search for x=3 in the list [1, 3, 4, 5, 6, 8, 9, 12, 17, 20, 26]?|||Xét thuật toán binary search (như trên). Cần bao nhiêu phép so sánh để tìm x=3 trong [1, 3, 4, 5, 6, 8, 9, 12, 17, 20, 26]?",
+          "prompt": "Consider the algorithm: <pre>procedure binary search(x: integer, $a_1,\\dots,a_n$: increasing integers)\ni:=1 {i is left endpoint of search interval}\nj:=n {j is right endpoint of search interval}\nwhile i&lt;j:\n  m := $\\lfloor(i+j)/2\\rfloor$\n  if $x&gt;a_m$ then i:=m+1\n  else j:=m\nif $x=a_i$ then location:=i\nelse location:=0</pre> How many comparisons are used if we search for x=3 in the list [1, 3, 4, 5, 6, 8, 9, 12, 17, 20, 26]?|||Xét thuật toán: <pre>procedure binary search(x: integer, $a_1,\\dots,a_n$: increasing integers)\ni:=1 {i is left endpoint of search interval}\nj:=n {j is right endpoint of search interval}\nwhile i&lt;j:\n  m := $\\lfloor(i+j)/2\\rfloor$\n  if $x&gt;a_m$ then i:=m+1\n  else j:=m\nif $x=a_i$ then location:=i\nelse location:=0</pre> Cần bao nhiêu phép so sánh để tìm x=3 trong [1, 3, 4, 5, 6, 8, 9, 12, 17, 20, 26]?",
           "options": [
             {
               "text": "8|||8"
@@ -1186,7 +1186,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Define $f,g,h: \\mathbb{Z}\\times\\mathbb{Z} \\to \\mathbb{Z}$ by: $f(m,n)=m^2-n^2$, $g(m,n)=|m|-|n|$, $h(m,n)=\\max\\{m,n\\}$. Which of the above functions are surjective?|||Cho $f,g,h: \\mathbb{Z}\\times\\mathbb{Z} \\to \\mathbb{Z}$ như trên. Hàm nào là toàn ánh?",
+          "prompt": "Define $f,g,h: \\mathbb{Z}\\times\\mathbb{Z} \\to \\mathbb{Z}$ by: $f(m,n)=m^2-n^2$, $g(m,n)=|m|-|n|$, $h(m,n)=\\max\\{m,n\\}$. Which of the above functions are surjective?|||Cho $f,g,h: \\mathbb{Z}\\times\\mathbb{Z} \\to \\mathbb{Z}$ với: $f(m,n)=m^2-n^2$, $g(m,n)=|m|-|n|$, $h(m,n)=\\max\\{m,n\\}$. Hàm nào là toàn ánh?",
           "options": [
             {
               "text": "None of them is surjective.|||Không hàm nào toàn ánh."
@@ -1234,7 +1234,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Determine whether each of these arguments is valid. (I) If n is a real number such that n>1, then $n^2>1$. Suppose that $n^2>1$. Then $n>1$. (II) If n is a real number with n>3, then $n^2>9$. Suppose that $n^2\\le9$. Then $n\\le3$.|||Xét tính hợp lệ của hai lập luận (I),(II) như trên.",
+          "prompt": "Determine whether each of these arguments is valid. (I) If n is a real number such that n>1, then $n^2>1$. Suppose that $n^2>1$. Then $n>1$. (II) If n is a real number with n>3, then $n^2>9$. Suppose that $n^2\\le9$. Then $n\\le3$.|||Xét tính hợp lệ của từng lập luận. (I) Nếu n là số thực sao cho n>1 thì $n^2>1$. Giả sử $n^2>1$. Khi đó $n>1$. (II) Nếu n là số thực với n>3 thì $n^2>9$. Giả sử $n^2\\le9$. Khi đó $n\\le3$.",
           "options": [
             {
               "text": "Both are not valid.|||Cả hai không hợp lệ."
@@ -1258,7 +1258,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Consider the algorithm: <pre>procedure linear search(x: integer, $a_1,\\dots,a_n$: distinct integers)\nlocation := 0\ni := 1\nwhile ($i\\le n$ and $x\\ne a_i$):\n  i := i+1\nif $i\\le n$ then location := i</pre> We use this algorithm to search for x=3 in the list [1, 4, 5, 3, 6, 8, 7, 2]. What is the value of location after the third while loop executed?|||Xét thuật toán linear search (như trên). Tìm x=3 trong [1, 4, 5, 3, 6, 8, 7, 2]. Giá trị location sau lần lặp while thứ ba?",
+          "prompt": "Consider the algorithm: <pre>procedure linear search(x: integer, $a_1,\\dots,a_n$: distinct integers)\nlocation := 0\ni := 1\nwhile ($i\\le n$ and $x\\ne a_i$):\n  i := i+1\nif $i\\le n$ then location := i</pre> We use this algorithm to search for x=3 in the list [1, 4, 5, 3, 6, 8, 7, 2]. What is the value of location after the third while loop executed?|||Xét thuật toán: <pre>procedure linear search(x: integer, $a_1,\\dots,a_n$: distinct integers)\nlocation := 0\ni := 1\nwhile ($i\\le n$ and $x\\ne a_i$):\n  i := i+1\nif $i\\le n$ then location := i</pre> Dùng thuật toán để tìm x=3 trong [1, 4, 5, 3, 6, 8, 7, 2]. Giá trị location sau lần lặp while thứ ba là bao nhiêu?",
           "options": [
             {
               "text": "2|||2"
@@ -1309,7 +1309,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Translate the sentence into a logical expression with the domain consisting of all real numbers: \"The quotient of any two positive real numbers is also positive\" (i) $\\forall x\\forall y\\left((x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)\\right)$ (ii) $\\forall x\\forall y\\left((x>0)\\land(y>0)\\land\\left(\\frac{x}{y}>0\\right)\\right)$ (iii) $(x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)$ (iv) $\\exists x\\exists y\\left((x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)\\right)$|||Dịch câu sau sang biểu thức logic, miền là mọi số thực: \"Thương của hai số thực dương bất kỳ cũng là số dương\" (các lựa chọn (i)-(iv) như trên).",
+          "prompt": "Translate the sentence into a logical expression with the domain consisting of all real numbers: \"The quotient of any two positive real numbers is also positive\" (i) $\\forall x\\forall y\\left((x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)\\right)$ (ii) $\\forall x\\forall y\\left((x>0)\\land(y>0)\\land\\left(\\frac{x}{y}>0\\right)\\right)$ (iii) $(x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)$ (iv) $\\exists x\\exists y\\left((x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)\\right)$|||Dịch câu sau sang biểu thức logic, miền là mọi số thực: \"Thương của hai số thực dương bất kỳ cũng là số dương\" (i) $\\forall x\\forall y\\left((x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)\\right)$ (ii) $\\forall x\\forall y\\left((x>0)\\land(y>0)\\land\\left(\\frac{x}{y}>0\\right)\\right)$ (iii) $(x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)$ (iv) $\\exists x\\exists y\\left((x>0)\\land(y>0) \\longrightarrow \\left(\\frac{x}{y}>0\\right)\\right)$",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -1465,7 +1465,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let p, q and r be propositions such that $p\\equiv T, q\\equiv F$ and $r\\equiv T$. Choose the correct statement. (i) $q\\to(p\\land r)\\equiv F$ and $q\\lor r\\equiv T$ (ii) $(p\\lor r)\\to q\\equiv T$ and $p\\land r\\equiv T$ (iii) $(p\\oplus q)\\oplus r\\equiv F$ and $p\\to q\\equiv F$|||Cho p,q,r với $p\\equiv T, q\\equiv F, r\\equiv T$. Chọn phát biểu đúng ((i),(ii),(iii) như trên).",
+          "prompt": "Let p, q and r be propositions such that $p\\equiv T, q\\equiv F$ and $r\\equiv T$. Choose the correct statement. (i) $q\\to(p\\land r)\\equiv F$ and $q\\lor r\\equiv T$ (ii) $(p\\lor r)\\to q\\equiv T$ and $p\\land r\\equiv T$ (iii) $(p\\oplus q)\\oplus r\\equiv F$ and $p\\to q\\equiv F$|||Cho p,q,r với $p\\equiv T, q\\equiv F, r\\equiv T$. Chọn phát biểu đúng. (i) $q\\to(p\\land r)\\equiv F$ và $q\\lor r\\equiv T$ (ii) $(p\\lor r)\\to q\\equiv T$ và $p\\land r\\equiv T$ (iii) $(p\\oplus q)\\oplus r\\equiv F$ và $p\\to q\\equiv F$",
           "options": [
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -1489,7 +1489,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Given three sets: $A = \\{1,2,3,4,5,6\\}\\ \\ B = \\{1,3,5,6,9\\}\\ \\ C = \\{1,2,3,6,9\\}$. Which set has the least element (fewest elements)? (i) $A\\cap B$ (ii) $A\\cap C$ (iii) $B-C$ (iv) $B\\cup C$|||Cho ba tập A,B,C như trên. Tập nào có ÍT phần tử nhất? (i) $A\\cap B$ (ii) $A\\cap C$ (iii) $B-C$ (iv) $B\\cup C$",
+          "prompt": "Given three sets: $A = \\{1,2,3,4,5,6\\}\\ \\ B = \\{1,3,5,6,9\\}\\ \\ C = \\{1,2,3,6,9\\}$. Which set has the least element (fewest elements)? (i) $A\\cap B$ (ii) $A\\cap C$ (iii) $B-C$ (iv) $B\\cup C$|||Cho ba tập $A = \\{1,2,3,4,5,6\\}\\ \\ B = \\{1,3,5,6,9\\}\\ \\ C = \\{1,2,3,6,9\\}$. Tập nào có ÍT phần tử nhất? (i) $A\\cap B$ (ii) $A\\cap C$ (iii) $B-C$ (iv) $B\\cup C$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -1554,7 +1554,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Which arguments are valid? (i) If Andy gets sick, she will not go to the class. She didn't go to the class yesterday. Therefore, she got sick yesterday. (ii) If Andy gets sick, she will not go to the class. She does not get sick today. Therefore, she will go to the class today. (iii) If Andy gets sick, she will not go to the class. She went to the class yesterday. Therefore, she did not get sick yesterday.|||Lập luận nào hợp lệ? (i),(ii),(iii) như trên.",
+          "prompt": "Which arguments are valid? (i) If Andy gets sick, she will not go to the class. She didn't go to the class yesterday. Therefore, she got sick yesterday. (ii) If Andy gets sick, she will not go to the class. She does not get sick today. Therefore, she will go to the class today. (iii) If Andy gets sick, she will not go to the class. She went to the class yesterday. Therefore, she did not get sick yesterday.|||Lập luận nào hợp lệ? (i) Nếu Andy bị ốm thì cô ấy sẽ không đến lớp. Hôm qua cô ấy không đến lớp. Vậy hôm qua cô ấy bị ốm. (ii) Nếu Andy bị ốm thì cô ấy sẽ không đến lớp. Hôm nay cô ấy không ốm. Vậy hôm nay cô ấy sẽ đến lớp. (iii) Nếu Andy bị ốm thì cô ấy sẽ không đến lớp. Hôm qua cô ấy đã đến lớp. Vậy hôm qua cô ấy không ốm.",
           "options": [
             {
               "text": "Only (i)|||Chỉ (i)"
@@ -1692,7 +1692,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Find the negation of the proposition: \"If I have one million dollars then I will buy a villa\". Choose the correct answer. (i) \"If I have one million dollars then I will not buy a villa\". (ii) \"I have one million dollars but I will not buy a villa\". (iii) \"I will buy a villa as soon as I have one million dollars\".|||Tìm phủ định của: \"Nếu tôi có một triệu đô thì tôi sẽ mua biệt thự\". (i),(ii),(iii) như trên.",
+          "prompt": "Find the negation of the proposition: \"If I have one million dollars then I will buy a villa\". Choose the correct answer. (i) \"If I have one million dollars then I will not buy a villa\". (ii) \"I have one million dollars but I will not buy a villa\". (iii) \"I will buy a villa as soon as I have one million dollars\".|||Tìm phủ định của: \"Nếu tôi có một triệu đô thì tôi sẽ mua biệt thự\". Chọn đáp án đúng. (i) \"Nếu tôi có một triệu đô thì tôi sẽ không mua biệt thự\". (ii) \"Tôi có một triệu đô nhưng tôi sẽ không mua biệt thự\". (iii) \"Tôi sẽ mua biệt thự ngay khi có một triệu đô\".",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -1716,7 +1716,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $P(x)$ be a propositional function on $\\{-2,-1,0,1,2,3\\}$. Find a proposition that is logically equivalent to $\\forall x[(x\\ge1)\\to P(x)]$ (i) $P(1)\\to(P(2)\\land P(3))$ (ii) $P(1)\\lor P(2)\\lor P(3)$ (iii) $P(1)\\land P(2)\\land P(3)$ (iv) $P(1)\\to(P(2)\\lor P(3))$|||Cho $P(x)$ trên $\\{-2,-1,0,1,2,3\\}$. Tìm mệnh đề tương đương $\\forall x[(x\\ge1)\\to P(x)]$ (i)-(iv) như trên.",
+          "prompt": "Let $P(x)$ be a propositional function on $\\{-2,-1,0,1,2,3\\}$. Find a proposition that is logically equivalent to $\\forall x[(x\\ge1)\\to P(x)]$ (i) $P(1)\\to(P(2)\\land P(3))$ (ii) $P(1)\\lor P(2)\\lor P(3)$ (iii) $P(1)\\land P(2)\\land P(3)$ (iv) $P(1)\\to(P(2)\\lor P(3))$|||Cho $P(x)$ trên $\\{-2,-1,0,1,2,3\\}$. Tìm mệnh đề tương đương $\\forall x[(x\\ge1)\\to P(x)]$ (i) $P(1)\\to(P(2)\\land P(3))$ (ii) $P(1)\\lor P(2)\\lor P(3)$ (iii) $P(1)\\land P(2)\\land P(3)$ (iv) $P(1)\\to(P(2)\\lor P(3))$",
           "options": [
             {
               "text": "(iv)|||(iv)"
@@ -1743,7 +1743,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let p and q be propositions. Which proposition is logically equivalent to $p\\land(p\\lor q)$? (i) q (ii) p (iii) $p\\land q$ (iv) $p\\lor q$|||Cho p, q là mệnh đề. Mệnh đề nào tương đương $p\\land(p\\lor q)$? (i)-(iv) như trên.",
+          "prompt": "Let p and q be propositions. Which proposition is logically equivalent to $p\\land(p\\lor q)$? (i) q (ii) p (iii) $p\\land q$ (iv) $p\\lor q$|||Cho p, q là mệnh đề. Mệnh đề nào tương đương $p\\land(p\\lor q)$? (i) q (ii) p (iii) $p\\land q$ (iv) $p\\lor q$",
           "options": [
             {
               "text": "(ii)|||(ii)"
@@ -1770,7 +1770,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $f: \\mathbb{N} \\to \\mathbb{Z}$ be the function defined as follows $f(n) = -n/2$ if n is even, $f(n)=(n^2+1)/2$ if n is odd. Choose the correct answer.|||Cho $f: \\mathbb{N} \\to \\mathbb{Z}$ như trên. Chọn đáp án đúng.",
+          "prompt": "Let $f: \\mathbb{N} \\to \\mathbb{Z}$ be the function defined as follows $f(n) = -n/2$ if n is even, $f(n)=(n^2+1)/2$ if n is odd. Choose the correct answer.|||Cho hàm $f: \\mathbb{N} \\to \\mathbb{Z}$ với $f(n) = -n/2$ nếu n chẵn, $f(n)=(n^2+1)/2$ nếu n lẻ. Chọn đáp án đúng.",
           "options": [
             {
               "text": "f is onto but not one-to-one.|||f toàn ánh nhưng không đơn ánh."
@@ -1794,7 +1794,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $P(x,y) = $\"x+y is divisible by 5\" on the set $\\{2,4,6,7,9\\}$. Which propositions are TRUE? (i) $\\forall x\\forall y P(x,y)$ (ii) $\\exists x\\forall y P(x,y)$ (iii) $\\forall x\\exists y P(x,y)$ (iv) $\\exists x\\exists y P(x,y)$|||Cho $P(x,y) = $\"x+y chia hết cho 5\" trên $\\{2,4,6,7,9\\}$. Mệnh đề nào ĐÚNG? (i)-(iv) như trên.",
+          "prompt": "Let $P(x,y) = $\"x+y is divisible by 5\" on the set $\\{2,4,6,7,9\\}$. Which propositions are TRUE? (i) $\\forall x\\forall y P(x,y)$ (ii) $\\exists x\\forall y P(x,y)$ (iii) $\\forall x\\exists y P(x,y)$ (iv) $\\exists x\\exists y P(x,y)$|||Cho $P(x,y) = $\"x+y chia hết cho 5\" trên $\\{2,4,6,7,9\\}$. Mệnh đề nào ĐÚNG? (i) $\\forall x\\forall y P(x,y)$ (ii) $\\exists x\\forall y P(x,y)$ (iii) $\\forall x\\exists y P(x,y)$ (iv) $\\exists x\\exists y P(x,y)$",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -1821,7 +1821,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Given the premises (1) If it is not raining then the soccer game will be held (2) If the soccer game is held then Nam will buy a ticket (3) Nam did not buy a ticket. Which conclusion can be drawn?|||Cho các tiền đề (1),(2),(3) như trên. Có thể rút ra kết luận gì?",
+          "prompt": "Given the premises (1) If it is not raining then the soccer game will be held (2) If the soccer game is held then Nam will buy a ticket (3) Nam did not buy a ticket. Which conclusion can be drawn?|||Cho các tiền đề (1) Nếu trời không mưa thì trận bóng sẽ diễn ra (2) Nếu trận bóng diễn ra thì Nam sẽ mua vé (3) Nam đã không mua vé. Có thể rút ra kết luận gì?",
           "options": [
             {
               "text": "It rained|||Trời đã mưa"
@@ -1845,7 +1845,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Which set has the maximal cardinality? (a) $P(P(P(\\{a\\})))$ (b) $P(\\{a\\}) \\times P(\\{b\\})$ (c) $P(\\{a\\}\\times\\{b\\})$ (d) $\\{a, b, c\\} \\times \\{a, b\\}$|||Tập nào có bản số lớn nhất? (a)-(d) như trên.",
+          "prompt": "Which set has the maximal cardinality? (a) $P(P(P(\\{a\\})))$ (b) $P(\\{a\\}) \\times P(\\{b\\})$ (c) $P(\\{a\\}\\times\\{b\\})$ (d) $\\{a, b, c\\} \\times \\{a, b\\}$|||Tập nào có bản số lớn nhất? (a) $P(P(P(\\{a\\})))$ (b) $P(\\{a\\}) \\times P(\\{b\\})$ (c) $P(\\{a\\}\\times\\{b\\})$ (d) $\\{a, b, c\\} \\times \\{a, b\\}$",
           "options": [
             {
               "text": "$P(P(P(\\{a\\})))$|||$P(P(P(\\{a\\})))$"
@@ -1896,7 +1896,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Which of the following functions f: $\\mathbb{R} \\to \\mathbb{R}$ is a bijection? (i) $f(x)=\\left\\lfloor\\frac{x}{2}\\right\\rfloor$ (ii) $f(x)=-2x^2+4$ (iii) $f(x)=-\\frac32x+5$|||Hàm f: $\\mathbb{R} \\to \\mathbb{R}$ nào là song ánh? (i)-(iii) như trên.",
+          "prompt": "Which of the following functions f: $\\mathbb{R} \\to \\mathbb{R}$ is a bijection? (i) $f(x)=\\left\\lfloor\\frac{x}{2}\\right\\rfloor$ (ii) $f(x)=-2x^2+4$ (iii) $f(x)=-\\frac32x+5$|||Hàm f: $\\mathbb{R} \\to \\mathbb{R}$ nào là song ánh? (i) $f(x)=\\left\\lfloor\\frac{x}{2}\\right\\rfloor$ (ii) $f(x)=-2x^2+4$ (iii) $f(x)=-\\frac32x+5$",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -1964,13 +1964,13 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "The symmetric difference of two sets A and B, denoted by $A\\oplus B$, is the set of all elements that either belong to A or to B, but not both. Suppose that $A\\oplus B = A$. Choose the best answer: (i) $A=B$ (ii) $B\\subseteq A$ (iii) $A\\subseteq B$ (iv) $B=\\emptyset$|||Hiệu đối xứng $A\\oplus B$ là tập phần tử thuộc A hoặc B nhưng không cả hai. Giả sử $A\\oplus B = A$. Chọn đáp án đúng: (i)-(iv) như trên.",
+          "prompt": "The symmetric difference of two sets A and B, denoted by $A\\oplus B$, is the set of all elements that either belong to A or to B, but not both. Suppose that $A\\oplus B = A$. Choose the best answer: (i) $A=B$ (ii) $B\\subseteq A$ (iii) $A\\subseteq B$ (iv) $B=\\emptyset$|||Hiệu đối xứng $A\\oplus B$ là tập phần tử thuộc A hoặc B nhưng không cả hai. Giả sử $A\\oplus B = A$. Chọn đáp án đúng: (i) $A=B$ (ii) $B\\subseteq A$ (iii) $A\\subseteq B$ (iv) $B=\\emptyset$",
           "options": [
             {
               "text": "(i)|||(i)"
             },
             {
-              "text": "(ii)|||(ii)"
+              "text": "(iv)|||(iv)"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -1979,11 +1979,11 @@ export default {
               "text": "(iii)|||(iii)"
             },
             {
-              "text": "(iv)|||(iv)"
+              "text": "(ii)|||(ii)"
             }
           ],
           "correctIndexes": [
-            4
+            1
           ],
           "explanation": "<div class=\"ml-en\">$A\\oplus B=(A\\setminus B)\\cup(B\\setminus A)$. For this to equal A exactly, $B\\setminus A$ (which is disjoint from A) must be empty (so $B\\subseteq A$) AND $A\\setminus B$ must equal all of A (so $A\\cap B=\\emptyset$). Combined with $B\\subseteq A$, that forces $B=\\emptyset$.</div><div class=\"ml-vi\">$A\\oplus B=(A\\setminus B)\\cup(B\\setminus A)$. Để bằng đúng A, $B\\setminus A$ (rời A) phải rỗng (nên $B\\subseteq A$) VÀ $A\\setminus B$ phải bằng cả A (nên $A\\cap B=\\emptyset$). Kết hợp $B\\subseteq A$ buộc $B=\\emptyset$.</div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/PT1/q76.png"
@@ -1991,7 +1991,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Find the truth values of the propositions, where x, y represent real numbers. (M) $\\forall x\\forall y[(x=y^2)\\land(x<y)]$ (N) $\\exists x\\exists y[(x=y^2)\\land(x<y)]$|||Tìm chân trị (M),(N) như trên, với x,y là số thực.",
+          "prompt": "Find the truth values of the propositions, where x, y represent real numbers. (M) $\\forall x\\forall y[(x=y^2)\\land(x<y)]$ (N) $\\exists x\\exists y[(x=y^2)\\land(x<y)]$|||Tìm chân trị của các mệnh đề, với x, y là số thực. (M) $\\forall x\\forall y[(x=y^2)\\land(x<y)]$ (N) $\\exists x\\exists y[(x=y^2)\\land(x<y)]$",
           "options": [
             {
               "text": "Both (M) and (N) are True|||Cả (M) và (N) đều True"
@@ -2015,7 +2015,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Which of the following is a contradiction? (i) $(p\\lor\\neg q)\\land(\\neg p\\land q)$ (ii) $(p\\lor q)\\land(p\\lor\\neg q)$|||Điều nào sau đây là mâu thuẫn (contradiction)? (i),(ii) như trên.",
+          "prompt": "Which of the following is a contradiction? (i) $(p\\lor\\neg q)\\land(\\neg p\\land q)$ (ii) $(p\\lor q)\\land(p\\lor\\neg q)$|||Điều nào sau đây là mâu thuẫn (contradiction)? (i) $(p\\lor\\neg q)\\land(\\neg p\\land q)$ (ii) $(p\\lor q)\\land(p\\lor\\neg q)$",
           "options": [
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -2260,7 +2260,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $f(x) = x^2\\log(x)$ and $g(x) = x\\log(x^2)$. Choose the correct statements: (i) $f(x) = O(g(x))$ (ii) $g(x) = O(f(x))$|||Cho $f(x) = x^2\\log(x)$ và $g(x) = x\\log(x^2)$. Chọn phát biểu đúng: (i)-(ii) như trên.",
+          "prompt": "Let $f(x) = x^2\\log(x)$ and $g(x) = x\\log(x^2)$. Choose the correct statements: (i) $f(x) = O(g(x))$ (ii) $g(x) = O(f(x))$|||Cho $f(x) = x^2\\log(x)$ và $g(x) = x\\log(x^2)$. Chọn phát biểu đúng: (i) $f(x) = O(g(x))$ (ii) $g(x) = O(f(x))$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -2284,7 +2284,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Suppose that $f(n)$ is $O(\\log n)$, $g(n)$ is $O(1)$ and $h(n)$ is $O(n)$. Find the best big-O estimate of $(f(n))^3 + (g(n)+2)*h(n)$ (i) $O(\\log n)$ (ii) $O(n)$ (iii) $O(n\\log n)$ (iv) $O(n^2)$ (v) $O(n^2\\log n)$|||Cho $f(n)$ là $O(\\log n)$, $g(n)$ là $O(1)$, $h(n)$ là $O(n)$. Ước lượng big-O tốt nhất của $(f(n))^3 + (g(n)+2)*h(n)$? (i)-(v) như trên.",
+          "prompt": "Suppose that $f(n)$ is $O(\\log n)$, $g(n)$ is $O(1)$ and $h(n)$ is $O(n)$. Find the best big-O estimate of $(f(n))^3 + (g(n)+2)*h(n)$ (i) $O(\\log n)$ (ii) $O(n)$ (iii) $O(n\\log n)$ (iv) $O(n^2)$ (v) $O(n^2\\log n)$|||Cho $f(n)$ là $O(\\log n)$, $g(n)$ là $O(1)$, $h(n)$ là $O(n)$. Ước lượng big-O tốt nhất của $(f(n))^3 + (g(n)+2)*h(n)$? (i) $O(\\log n)$ (ii) $O(n)$ (iii) $O(n\\log n)$ (iv) $O(n^2)$ (v) $O(n^2\\log n)$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -2338,7 +2338,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $f(x) = x\\log(x^3)+x^2\\log(x)+x\\log(x)^2$. Find a function $g(x)$ that $f(x)=\\Theta(g(x))$. (i) $x^2\\log(x)$ (ii) $x\\log(x)$ (iii) $x\\log(x^3)$ (iv) $x\\log(x)^2$|||Cho $f(x) = x\\log(x^3)+x^2\\log(x)+x\\log(x)^2$. Tìm $g(x)$ sao cho $f(x)=\\Theta(g(x))$. (i)-(iv) như trên.",
+          "prompt": "Let $f(x) = x\\log(x^3)+x^2\\log(x)+x\\log(x)^2$. Find a function $g(x)$ that $f(x)=\\Theta(g(x))$. (i) $x^2\\log(x)$ (ii) $x\\log(x)$ (iii) $x\\log(x^3)$ (iv) $x\\log(x)^2$|||Cho $f(x) = x\\log(x^3)+x^2\\log(x)+x\\log(x)^2$. Tìm $g(x)$ sao cho $f(x)=\\Theta(g(x))$. (i) $x^2\\log(x)$ (ii) $x\\log(x)$ (iii) $x\\log(x^3)$ (iv) $x\\log(x)^2$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -2392,7 +2392,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Suppose that $f(n)$ is $O(\\log n)$, $g(n)$ is $O(1)$ and $h(n)$ is $O(n)$. Find the best big-O estimate of $f(n)^{g(n)} + \\dfrac{h(n)}{g(n)}$ (i) $O(\\log n)$ (ii) $O(n)$ (iii) $O(n\\log n)$ (iv) $O(n^2)$ (v) $O(n^2\\log n)$|||Cho $f(n)$ là $O(\\log n)$, $g(n)$ là $O(1)$, $h(n)$ là $O(n)$. Ước lượng big-O tốt nhất của $f(n)^{g(n)} + \\dfrac{h(n)}{g(n)}$? (i)-(v) như trên.",
+          "prompt": "Suppose that $f(n)$ is $O(\\log n)$, $g(n)$ is $O(1)$ and $h(n)$ is $O(n)$. Find the best big-O estimate of $f(n)^{g(n)} + \\dfrac{h(n)}{g(n)}$ (i) $O(\\log n)$ (ii) $O(n)$ (iii) $O(n\\log n)$ (iv) $O(n^2)$ (v) $O(n^2\\log n)$|||Cho $f(n)$ là $O(\\log n)$, $g(n)$ là $O(1)$, $h(n)$ là $O(n)$. Ước lượng big-O tốt nhất của $f(n)^{g(n)} + \\dfrac{h(n)}{g(n)}$? (i) $O(\\log n)$ (ii) $O(n)$ (iii) $O(n\\log n)$ (iv) $O(n^2)$ (v) $O(n^2\\log n)$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -2463,7 +2463,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $f(x) = x^2\\log(x)$ and $g(x) = x\\log(x^4)$. Choose the correct statements: (i) $f(x) = O(g(x))$ (ii) $g(x) = O(f(x))$|||Cho $f(x) = x^2\\log(x)$ và $g(x) = x\\log(x^4)$. Chọn phát biểu đúng: (i)-(ii) như trên.",
+          "prompt": "Let $f(x) = x^2\\log(x)$ and $g(x) = x\\log(x^4)$. Choose the correct statements: (i) $f(x) = O(g(x))$ (ii) $g(x) = O(f(x))$|||Cho $f(x) = x^2\\log(x)$ và $g(x) = x\\log(x^4)$. Chọn phát biểu đúng: (i) $f(x) = O(g(x))$ (ii) $g(x) = O(f(x))$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3391,7 +3391,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Given that $1+3+\\dots+(2n-1)=n^2$ for all $n\\ge1$. Which of the following equations is true? (i) $1+3+\\dots+(2k+1)=k^2+(2k+1)$ (ii) $1+3+\\dots+(2k+1)=k^2+2$ (iii) $1+3+\\dots+(2k+1)=1+2+\\dots+(2k-1)+2$ (iv) $1+3+\\dots+(2k+1)=(k-1)^2+(2k+1)$|||Cho $1+3+\\dots+(2n-1)=n^2$ với mọi $n\\ge1$. Phương trình nào đúng? (i)-(iv) như trên.",
+          "prompt": "Given that $1+3+\\dots+(2n-1)=n^2$ for all $n\\ge1$. Which of the following equations is true? (i) $1+3+\\dots+(2k+1)=k^2+(2k+1)$ (ii) $1+3+\\dots+(2k+1)=k^2+2$ (iii) $1+3+\\dots+(2k+1)=1+2+\\dots+(2k-1)+2$ (iv) $1+3+\\dots+(2k+1)=(k-1)^2+(2k+1)$|||Cho $1+3+\\dots+(2n-1)=n^2$ với mọi $n\\ge1$. Phương trình nào đúng? (i) $1+3+\\dots+(2k+1)=k^2+(2k+1)$ (ii) $1+3+\\dots+(2k+1)=k^2+2$ (iii) $1+3+\\dots+(2k+1)=1+2+\\dots+(2k-1)+2$ (iv) $1+3+\\dots+(2k+1)=(k-1)^2+(2k+1)$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3415,7 +3415,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let P(n) be the statement that $1^2+3^2+5^2+\\dots+(2n+1)^2=\\dfrac{(n+1)(2n+1)(2n+3)}{3}$ for the nonnegative integer n. What is the inductive hypothesis in a proof by mathematical induction? (i) P(k) is true for some integer k>0. (ii) P(k) is true for some integer $k\\ge0$. (iii) P(k+1) is true for some integer k>0. (iv) P(k+1) is true for some integer $k\\ge0$.|||Cho P(n) là mệnh đề trên (n không âm). Giả thiết quy nạp trong chứng minh quy nạp toán học là gì? (i)-(iv) như trên.",
+          "prompt": "Let P(n) be the statement that $1^2+3^2+5^2+\\dots+(2n+1)^2=\\dfrac{(n+1)(2n+1)(2n+3)}{3}$ for the nonnegative integer n. What is the inductive hypothesis in a proof by mathematical induction? (i) P(k) is true for some integer k>0. (ii) P(k) is true for some integer $k\\ge0$. (iii) P(k+1) is true for some integer k>0. (iv) P(k+1) is true for some integer $k\\ge0$.|||Cho P(n) là mệnh đề $1^2+3^2+5^2+\\dots+(2n+1)^2=\\dfrac{(n+1)(2n+1)(2n+3)}{3}$ với số nguyên không âm n. Giả thiết quy nạp trong chứng minh quy nạp toán học là gì? (i) P(k) đúng với một số nguyên k>0 nào đó. (ii) P(k) đúng với một số nguyên $k\\ge0$ nào đó. (iii) P(k+1) đúng với một số nguyên k>0 nào đó. (iv) P(k+1) đúng với một số nguyên $k\\ge0$ nào đó.",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3439,7 +3439,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let P(n) be the statement that $1^2+3^2+5^2+\\dots+(2n+1)^2=\\dfrac{(n+1)(2n+1)(2n+3)}{3}$ for the nonnegative integer n. Which statement needs to be proven true in the basic step by mathematical induction?|||Cho P(n) như trên (n không âm). Mệnh đề nào cần chứng minh đúng ở bước cơ sở?",
+          "prompt": "Let P(n) be the statement that $1^2+3^2+5^2+\\dots+(2n+1)^2=\\dfrac{(n+1)(2n+1)(2n+3)}{3}$ for the nonnegative integer n. Which statement needs to be proven true in the basic step by mathematical induction?|||Cho P(n) là mệnh đề $1^2+3^2+5^2+\\dots+(2n+1)^2=\\dfrac{(n+1)(2n+1)(2n+3)}{3}$ với số nguyên không âm n. Mệnh đề nào cần chứng minh đúng ở bước cơ sở?",
           "options": [
             {
               "text": "P(0)|||P(0)"
@@ -3463,7 +3463,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "In the inductive proof of the proposition \"$1^2+2^2+\\dots+n^2=n(n+1)(2n+1)/6$ for all $n\\ge1$\", which of the following equations is used? (i) $1^2+2^2+\\dots+(k+1)^2=k(k+1)(2k+1)/6+k^2+1$ (ii) $\\dots=k(k+1)(2k+1)/6+(2k+1)$ (iii) $\\dots=k(k+1)(2k+1)/6+(k+1)^2$ (iv) $\\dots=k(k+1)(2k+1)/6+k^2$|||Trong chứng minh quy nạp mệnh đề \"$1^2+2^2+\\dots+n^2=n(n+1)(2n+1)/6$ với mọi $n\\ge1$\", phương trình nào được dùng? (i)-(iv) như trên.",
+          "prompt": "In the inductive proof of the proposition \"$1^2+2^2+\\dots+n^2=n(n+1)(2n+1)/6$ for all $n\\ge1$\", which of the following equations is used? (i) $1^2+2^2+\\dots+(k+1)^2=k(k+1)(2k+1)/6+k^2+1$ (ii) $\\dots=k(k+1)(2k+1)/6+(2k+1)$ (iii) $\\dots=k(k+1)(2k+1)/6+(k+1)^2$ (iv) $\\dots=k(k+1)(2k+1)/6+k^2$|||Trong chứng minh quy nạp mệnh đề \"$1^2+2^2+\\dots+n^2=n(n+1)(2n+1)/6$ với mọi $n\\ge1$\", phương trình nào được dùng? (i) $1^2+2^2+\\dots+(k+1)^2=k(k+1)(2k+1)/6+k^2+1$ (ii) $\\dots=k(k+1)(2k+1)/6+(2k+1)$ (iii) $\\dots=k(k+1)(2k+1)/6+(k+1)^2$ (iv) $\\dots=k(k+1)(2k+1)/6+k^2$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3487,7 +3487,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Find the correct order of the steps of the proof by induction of the following problem: Prove that for all $n\\ge12$ we have $n=4a+5b$ with a,b non-negative integers. Step 1. Suppose for some $k\\ge16$ we have $n=4x+5y$ with x,y non-negative integers for all $n\\le k$. Step 2. n=12..15 base cases shown. Step 3. So for all $n\\ge12$ we have $n=4a+5b$. Step 4. For $n=k+1$ we have $k+1=1\\times4+(k-3)$; since $12\\le k-3<k$, by induction hypothesis $k-3=4a+5b$; then $k+1=4(a+1)+5b$.|||Tìm đúng thứ tự các bước chứng minh quy nạp bài toán trên (n=4a+5b, n≥12).",
+          "prompt": "Find the correct order of the steps of the proof by induction of the following problem: Prove that for all $n\\ge12$ we have $n=4a+5b$ with a,b non-negative integers. Step 1. Suppose for some $k\\ge16$ we have $n=4x+5y$ with x,y non-negative integers for all $n\\le k$. Step 2. n=12..15 base cases shown. Step 3. So for all $n\\ge12$ we have $n=4a+5b$. Step 4. For $n=k+1$ we have $k+1=1\\times4+(k-3)$; since $12\\le k-3<k$, by induction hypothesis $k-3=4a+5b$; then $k+1=4(a+1)+5b$.|||Tìm đúng thứ tự các bước chứng minh quy nạp bài toán sau: Chứng minh với mọi $n\\ge12$ ta có $n=4a+5b$ với a,b nguyên không âm. Bước 1. Giả sử với một $k\\ge16$ nào đó, ta có $n=4x+5y$ với x,y nguyên không âm cho mọi $n\\le k$. Bước 2. Kiểm các trường hợp cơ sở n=12..15. Bước 3. Vậy với mọi $n\\ge12$ ta có $n=4a+5b$. Bước 4. Với $n=k+1$ ta có $k+1=1\\times4+(k-3)$; vì $12\\le k-3<k$, theo giả thiết quy nạp $k-3=4a+5b$; khi đó $k+1=4(a+1)+5b$.",
           "options": [
             {
               "text": "2, 1, 4, 3|||2, 1, 4, 3"
@@ -3511,7 +3511,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Given that $1^3+2^3+\\dots+n^3=(n(n+1)/2)^2$ for all $n\\ge1$. Which of the following equations is true? (i) $1^3+\\dots+(k+1)^3=(k(k+1)/2)^2+k^3$ (ii) $\\dots=(k(k+1)/2)^2+(k+1)^3$ (iii) $\\dots=(k(k-1)/2)^2+(k+1)^3$ (iv) $\\dots=(k(k-1)/2)^2+k^3$|||Cho $1^3+2^3+\\dots+n^3=(n(n+1)/2)^2$ với mọi $n\\ge1$. Phương trình nào đúng? (i)-(iv) như trên.",
+          "prompt": "Given that $1^3+2^3+\\dots+n^3=(n(n+1)/2)^2$ for all $n\\ge1$. Which of the following equations is true? (i) $1^3+\\dots+(k+1)^3=(k(k+1)/2)^2+k^3$ (ii) $\\dots=(k(k+1)/2)^2+(k+1)^3$ (iii) $\\dots=(k(k-1)/2)^2+(k+1)^3$ (iv) $\\dots=(k(k-1)/2)^2+k^3$|||Cho $1^3+2^3+\\dots+n^3=(n(n+1)/2)^2$ với mọi $n\\ge1$. Phương trình nào đúng? (i) $1^3+\\dots+(k+1)^3=(k(k+1)/2)^2+k^3$ (ii) $\\dots=(k(k+1)/2)^2+(k+1)^3$ (iii) $\\dots=(k(k-1)/2)^2+(k+1)^3$ (iv) $\\dots=(k(k-1)/2)^2+k^3$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3586,7 +3586,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Find a recursive definition for the set $S = \\{(a,b) \\mid a,b \\text{ are positive integers and } a+b \\text{ is an even number}\\}$ (i) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a+2,b+2)\\in S$ (ii) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a,b+2)\\in S, (a+2,b)\\in S$ (iii) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a,b+2)\\in S, (a+2,b)\\in S, (a+1,b+1)\\in S$ (iv) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a+1,b+1)\\in S$|||Tìm định nghĩa đệ quy cho $S = \\{(a,b) \\mid a,b$ nguyên dương và $a+b$ chẵn$\\}$. (i)-(iv) như trên.",
+          "prompt": "Find a recursive definition for the set $S = \\{(a,b) \\mid a,b \\text{ are positive integers and } a+b \\text{ is an even number}\\}$ (i) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a+2,b+2)\\in S$ (ii) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a,b+2)\\in S, (a+2,b)\\in S$ (iii) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a,b+2)\\in S, (a+2,b)\\in S, (a+1,b+1)\\in S$ (iv) $(1,1)\\in S$. If $(a,b)\\in S$ then $(a+1,b+1)\\in S$|||Tìm định nghĩa đệ quy cho $S = \\{(a,b) \\mid a,b$ nguyên dương và $a+b$ chẵn$\\}$. (i) $(1,1)\\in S$. Nếu $(a,b)\\in S$ thì $(a+2,b+2)\\in S$ (ii) $(1,1)\\in S$. Nếu $(a,b)\\in S$ thì $(a,b+2)\\in S, (a+2,b)\\in S$ (iii) $(1,1)\\in S$. Nếu $(a,b)\\in S$ thì $(a,b+2)\\in S, (a+2,b)\\in S, (a+1,b+1)\\in S$ (iv) $(1,1)\\in S$. Nếu $(a,b)\\in S$ thì $(a+1,b+1)\\in S$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3613,7 +3613,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let S be the set defined recursively as follows: Basis step: $2\\in S$. Recursive step: If $x\\in S$ then $2x\\in S$. What is S? (i) $S=\\{2^n \\mid n=1,2,\\dots\\}$ (ii) $S=\\{2^{2n} \\mid n=1,2,\\dots\\}$ (iii) $S=\\{2n \\mid n=1,2,\\dots\\}$|||Cho S định nghĩa đệ quy: cơ sở $2\\in S$, đệ quy: $x\\in S \\Rightarrow 2x\\in S$. S là gì? (i)-(iii) như trên.",
+          "prompt": "Let S be the set defined recursively as follows: Basis step: $2\\in S$. Recursive step: If $x\\in S$ then $2x\\in S$. What is S? (i) $S=\\{2^n \\mid n=1,2,\\dots\\}$ (ii) $S=\\{2^{2n} \\mid n=1,2,\\dots\\}$ (iii) $S=\\{2n \\mid n=1,2,\\dots\\}$|||Cho S định nghĩa đệ quy: cơ sở $2\\in S$, đệ quy: $x\\in S \\Rightarrow 2x\\in S$. S là gì? (i) $S=\\{2^n \\mid n=1,2,\\dots\\}$ (ii) $S=\\{2^{2n} \\mid n=1,2,\\dots\\}$ (iii) $S=\\{2n \\mid n=1,2,\\dots\\}$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3637,7 +3637,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let S be the subset of the set of ordered pairs of integers defined recursively by: Basis step: $(0,0)\\in S$. Recursive step: If $(a,b)\\in S$, then $(a+2,b+3)\\in S$ and $(a+3,b+2)\\in S$. Which element is in S?|||Cho S định nghĩa đệ quy như trên. Phần tử nào thuộc S?",
+          "prompt": "Let S be the subset of the set of ordered pairs of integers defined recursively by: Basis step: $(0,0)\\in S$. Recursive step: If $(a,b)\\in S$, then $(a+2,b+3)\\in S$ and $(a+3,b+2)\\in S$. Which element is in S?|||Cho S là tập các cặp số nguyên định nghĩa đệ quy: Bước cơ sở: $(0,0)\\in S$. Bước đệ quy: Nếu $(a,b)\\in S$ thì $(a+2,b+3)\\in S$ và $(a+3,b+2)\\in S$. Phần tử nào thuộc S?",
           "options": [
             {
               "text": "(7, 8)|||(7, 8)"
@@ -3705,7 +3705,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let S be the subset of the set of ordered pairs of integers defined recursively by: Basis step: $(0,0)\\in S$. Recursive step: If $(a,b)\\in S$, then $(a+2,b+3)\\in S$ and $(a+3,b+2)\\in S$. Which element is NOT in S?|||Cho S định nghĩa đệ quy như trên. Phần tử nào KHÔNG thuộc S?",
+          "prompt": "Let S be the subset of the set of ordered pairs of integers defined recursively by: Basis step: $(0,0)\\in S$. Recursive step: If $(a,b)\\in S$, then $(a+2,b+3)\\in S$ and $(a+3,b+2)\\in S$. Which element is NOT in S?|||Cho S là tập các cặp số nguyên định nghĩa đệ quy: Bước cơ sở: $(0,0)\\in S$. Bước đệ quy: Nếu $(a,b)\\in S$ thì $(a+2,b+3)\\in S$ và $(a+3,b+2)\\in S$. Phần tử nào KHÔNG thuộc S?",
           "options": [
             {
               "text": "(10, 15)|||(10, 15)"
@@ -3756,7 +3756,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Give a recursive definition of the sequence $\\{a_n=10^n\\}$, $n=0,1,2,3,\\dots$ (i) $a_0=0, a_n=10a_{n-1}$ for $n=1,2,3,\\dots$ (ii) $a_1=1, a_n=10a_{n-1}$ for $n=2,3,\\dots$ (iii) $a_1=10, a_n=10a_{n-1}$ for $n=2,3,\\dots$ (iv) $a_0=1, a_n=10a_{n-1}$ for $n=1,2,3,\\dots$|||Cho định nghĩa đệ quy của dãy $\\{a_n=10^n\\}$. (i)-(iv) như trên.",
+          "prompt": "Give a recursive definition of the sequence $\\{a_n=10^n\\}$, $n=0,1,2,3,\\dots$ (i) $a_0=0, a_n=10a_{n-1}$ for $n=1,2,3,\\dots$ (ii) $a_1=1, a_n=10a_{n-1}$ for $n=2,3,\\dots$ (iii) $a_1=10, a_n=10a_{n-1}$ for $n=2,3,\\dots$ (iv) $a_0=1, a_n=10a_{n-1}$ for $n=1,2,3,\\dots$|||Tìm định nghĩa đệ quy của dãy $\\{a_n=10^n\\}$, $n=0,1,2,3,\\dots$ (i) $a_0=0, a_n=10a_{n-1}$ với $n=1,2,3,\\dots$ (ii) $a_1=1, a_n=10a_{n-1}$ với $n=2,3,\\dots$ (iii) $a_1=10, a_n=10a_{n-1}$ với $n=2,3,\\dots$ (iv) $a_0=1, a_n=10a_{n-1}$ với $n=1,2,3,\\dots$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -3885,7 +3885,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Which of the following algorithms are recursive? (i) procedure A(n: nonnegative even integer): if n=0 then A(n):=1; else A(n):=A(n-2)*3 (ii) procedure A(n: nonnegative even integer): if n=0 then y:=1; else begin y:=1; m=n div 2; for i:=1 to m: y:=y*3; end|||Thuật toán nào là đệ quy? (i)-(ii) như trên.",
+          "prompt": "Which of the following algorithms are recursive? (i) procedure A(n: nonnegative even integer): if n=0 then A(n):=1; else A(n):=A(n-2)*3 (ii) procedure A(n: nonnegative even integer): if n=0 then y:=1; else begin y:=1; m=n div 2; for i:=1 to m: y:=y*3; end|||Thuật toán nào là đệ quy? (i) procedure A(n: số nguyên chẵn không âm): if n=0 then A(n):=1; else A(n):=A(n-2)*3 (ii) procedure A(n: số nguyên chẵn không âm): if n=0 then y:=1; else begin y:=1; m=n div 2; for i:=1 to m: y:=y*3; end",
           "options": [
             {
               "text": "Only (i)|||Chỉ (i)"
@@ -4298,7 +4298,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Given a recursive relation $a_n = -3a_{n-1}+4a_{n-2}$. Which of the following formulas satisfy this relation? (i) $a_n=-12$ (ii) $a_n=(-4)^n$ (iii) $a_n=-1$|||Cho $a_n = -3a_{n-1}+4a_{n-2}$. Công thức nào thỏa? (i)-(iii) như trên.",
+          "prompt": "Given a recursive relation $a_n = -3a_{n-1}+4a_{n-2}$. Which of the following formulas satisfy this relation? (i) $a_n=-12$ (ii) $a_n=(-4)^n$ (iii) $a_n=-1$|||Cho $a_n = -3a_{n-1}+4a_{n-2}$. Công thức nào thỏa? (i) $a_n=-12$ (ii) $a_n=(-4)^n$ (iii) $a_n=-1$",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -4406,7 +4406,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Which sequence $\\{a_n\\}$ does NOT satisfy the recursive relation $a_n=-3a_{n-1}+4a_{n-2}$? (i) $a_n=(-4)^n$ (ii) $a_n=1$|||Dãy $\\{a_n\\}$ nào KHÔNG thỏa hệ thức $a_n=-3a_{n-1}+4a_{n-2}$? (i),(ii) như trên.",
+          "prompt": "Which sequence $\\{a_n\\}$ does NOT satisfy the recursive relation $a_n=-3a_{n-1}+4a_{n-2}$? (i) $a_n=(-4)^n$ (ii) $a_n=1$|||Dãy $\\{a_n\\}$ nào KHÔNG thỏa hệ thức $a_n=-3a_{n-1}+4a_{n-2}$? (i) $a_n=(-4)^n$ (ii) $a_n=1$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -4531,7 +4531,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let T(n) be an increasing function such that $T(n)=2T(n/2)+n^2$. Choose the best answer. (i) $T(n)=O(n)$ (ii) $T(n)=O(\\log n)$ (iii) $T(n)=O(n^2)$ (iv) $T(n)=O(n^3)$|||Cho $T(n)=2T(n/2)+n^2$. Chọn đáp án đúng nhất. (i)-(iv) như trên.",
+          "prompt": "Let T(n) be an increasing function such that $T(n)=2T(n/2)+n^2$. Choose the best answer. (i) $T(n)=O(n)$ (ii) $T(n)=O(\\log n)$ (iii) $T(n)=O(n^2)$ (iv) $T(n)=O(n^3)$|||Cho hàm tăng T(n) với $T(n)=2T(n/2)+n^2$. Chọn đáp án đúng nhất. (i) $T(n)=O(n)$ (ii) $T(n)=O(\\log n)$ (iii) $T(n)=O(n^2)$ (iv) $T(n)=O(n^3)$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -4579,7 +4579,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let T(n) be an increasing function such that $T(n)=2T(n/2)+n^3$. Choose the best answer. (i) $T(n)=O(n)$ (ii) $T(n)=O(n^2)$ (iii) $T(n)=O(n^3)$ (iv) $T(n)=O(n^2\\log n)$|||Cho $T(n)=2T(n/2)+n^3$. Chọn đáp án đúng nhất. (i)-(iv) như trên.",
+          "prompt": "Let T(n) be an increasing function such that $T(n)=2T(n/2)+n^3$. Choose the best answer. (i) $T(n)=O(n)$ (ii) $T(n)=O(n^2)$ (iii) $T(n)=O(n^3)$ (iv) $T(n)=O(n^2\\log n)$|||Cho hàm tăng T(n) với $T(n)=2T(n/2)+n^3$. Chọn đáp án đúng nhất. (i) $T(n)=O(n)$ (ii) $T(n)=O(n^2)$ (iii) $T(n)=O(n^3)$ (iv) $T(n)=O(n^2\\log n)$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -5019,7 +5019,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let T(n) be an increasing function such that $T(n)=2T(n/2)+n$. Choose the best answer. (i) $T(n)=O(n)$ (ii) $T(n)=O(n\\log n)$ (iii) $T(n)=O(\\log n)$ (iv) $T(n)=O(n^2)$|||Cho $T(n)=2T(n/2)+n$. Chọn đáp án đúng nhất. (i)-(iv) như trên.",
+          "prompt": "Let T(n) be an increasing function such that $T(n)=2T(n/2)+n$. Choose the best answer. (i) $T(n)=O(n)$ (ii) $T(n)=O(n\\log n)$ (iii) $T(n)=O(\\log n)$ (iv) $T(n)=O(n^2)$|||Cho hàm tăng T(n) với $T(n)=2T(n/2)+n$. Chọn đáp án đúng nhất. (i) $T(n)=O(n)$ (ii) $T(n)=O(n\\log n)$ (iii) $T(n)=O(\\log n)$ (iv) $T(n)=O(n^2)$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -5097,7 +5097,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Let $f(x)=x^2\\log(x^2)$ and $g(x)=(x\\log(x))^2$. Choose the correct statements: (i) $f(x)=O(g(x))$ (ii) $g(x)=O(f(x))$|||Cho $f(x)=x^2\\log(x^2)$ và $g(x)=(x\\log(x))^2$. Chọn phát biểu đúng: (i)-(ii) như trên.",
+          "prompt": "Let $f(x)=x^2\\log(x^2)$ and $g(x)=(x\\log(x))^2$. Choose the correct statements: (i) $f(x)=O(g(x))$ (ii) $g(x)=O(f(x))$|||Cho $f(x)=x^2\\log(x^2)$ và $g(x)=(x\\log(x))^2$. Chọn phát biểu đúng: (i) $f(x)=O(g(x))$ (ii) $g(x)=O(f(x))$",
           "options": [
             {
               "text": "(i)|||(i)"
@@ -5148,7 +5148,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "Give a big-O estimate for the number of operations (an operation is an addition or a multiplication) used in this segment of an algorithm: <pre>k := 0\nfor i := 1 to n-1\n  for j := i to 2*i\n    k := k+i*j\n  end\nend</pre> (i) $O(n)$ (ii) $O(n\\log n)$ (iii) $O(n^2)$ (iv) $O(n^4)$|||<pre>k := 0\nfor i := 1 to n-1\n  for j := i to 2*i\n    k := k+i*j\n  end\nend</pre> Ước lượng big-O số phép toán trong đoạn mã (như trên). (i)-(iv) như trên.",
+          "prompt": "Give a big-O estimate for the number of operations (an operation is an addition or a multiplication) used in this segment of an algorithm: <pre>k := 0\nfor i := 1 to n-1\n  for j := i to 2*i\n    k := k+i*j\n  end\nend</pre> (i) $O(n)$ (ii) $O(n\\log n)$ (iii) $O(n^2)$ (iv) $O(n^4)$|||<pre>k := 0\nfor i := 1 to n-1\n  for j := i to 2*i\n    k := k+i*j\n  end\nend</pre> Ước lượng big-O số phép toán trong đoạn mã ở trên. (i) $O(n)$ (ii) $O(n\\log n)$ (iii) $O(n^2)$ (iv) $O(n^4)$",
           "options": [
             {
               "text": "(i)|||(i)"

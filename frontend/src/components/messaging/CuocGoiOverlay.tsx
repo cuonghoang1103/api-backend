@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Phone, PhoneOff, Video, VideoOff, Volume2 } from 'lucide-react';
 import { CuocGoi, type TrangThaiGoi } from '@/lib/webrtc/cuocGoi';
 import { getSocket } from '@/lib/socket';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 interface Props {
   /** Người đang mở khung chat — để biết gọi cho ai khi bấm nút. */
@@ -238,11 +239,9 @@ export default function CuocGoiOverlay({ threadId, peerId, peerName, peerAvatar,
       ) : (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {peerAvatar
-            ? <img src={peerAvatar} alt="" className="h-28 w-28 rounded-full object-cover ring-4 ring-white/10" />
-            : <div className="flex h-28 w-28 items-center justify-center rounded-full bg-white/10 text-4xl">
+          <AnhDaiDien src={peerAvatar} alt="" className="h-28 w-28 rounded-full object-cover ring-4 ring-white/10" thay={<div className="flex h-28 w-28 items-center justify-center rounded-full bg-white/10 text-4xl">
                 {(tenHienThi || '?').charAt(0).toUpperCase()}
-              </div>}
+              </div>} />
         </>
       )}
 

@@ -561,10 +561,19 @@ export interface LessonDto {
   title: string;
   slug?: string;
   description?: string;
-  content?: string;
+  /** undefined = thân bài chưa tải về (danh sách bài không kèm); null = bài không có chữ. */
+  content?: string | null;
+  /** Chỉ ở client: tải thân bài hỏng. */
+  taiLoi?: boolean;
   lessonType: string;
   videoUrl?: string;
   videoDurationSeconds: number;
+  /** Bài có video (đọc từ liên kết, không từ thời lượng — thời lượng 0 nghĩa là chưa biết). */
+  coVideo?: boolean;
+  /** Phần video tiếng Anh tự quay nằm trong `videoDurationSeconds` (vắng = 0). */
+  giayTiengAnh?: number;
+  /** Bài chỉ có video YouTube tham khảo — không vào tổng giờ của khoá. */
+  chiThamKhao?: boolean;
   thumbnailUrl?: string;
   isFreePreview: boolean;
   isPublished: boolean;
@@ -593,6 +602,15 @@ export interface CourseDocument {
   createdAt?: string;
 }
 
+/** Giờ video MÌNH LÀM (Việt + tiếng Anh tự quay), phần đã đo. Backend `services/course/thoiLuongVideo.ts`. */
+export interface TongThoiLuong {
+  giay: number;
+  giayVi: number;
+  giayEn: number;
+  soVideo: number;
+  soDaDo: number;
+}
+
 export interface CourseSection {
   id: number;
   title: string;
@@ -619,12 +637,21 @@ export interface Course {
   level: string;
   language: string;
   academyType?: string;
+  /** Chế độ ĐANG HIỆU LỰC: FREE | PRO | PAID | CODE. */
   accessType?: string;
+  /** ISO — đang miễn phí có hạn tới lúc này. */
+  mienPhiToi?: string | null;
+  /** Khoá "Sắp ra mắt" — chỉ có khung, chưa học được. */
+  comingSoon?: boolean;
   isFree: boolean;
   isFeatured: boolean;
   isPublished: boolean;
   publishedAt?: string;
   totalDurationSeconds: number;
+  /** Danh sách khoá: còn video chưa đo ⇒ ghi "hơn …". */
+  thoiLuongThieu?: boolean;
+  /** Trang khoá: tổng ghi tách Việt / Anh. Máy chủ cũ không có ⇒ undefined. */
+  thoiLuong?: TongThoiLuong;
   totalLessons: number;
   totalStudents: number;
   totalReviews: number;
@@ -693,6 +720,8 @@ export interface Enrollment {
   status: string;
   progressPercent: number;
   lastLessonId?: number;
+  lastLessonSlug?: string | null;
+  /** Song ngữ `EN|||VI` — in qua `pickLang`. */
   lastLessonTitle?: string;
   lastAccessedAt?: string;
   certificateId?: number;
@@ -1556,6 +1585,8 @@ export interface MonChuongTrinh {
   language: string;
   totalLessons: number;
   totalDurationSeconds: number;
+  /** Còn video chưa đo ⇒ thẻ ghi "hơn …". */
+  thoiLuongThieu?: boolean;
   totalStudents: number;
   avgRating: number;
   totalReviews: number;

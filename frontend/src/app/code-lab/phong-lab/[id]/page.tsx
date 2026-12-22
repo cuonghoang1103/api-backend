@@ -236,7 +236,7 @@ export default function PhongLabPage() {
                         <span className="block truncate text-xs font-medium" style={{ color: dangMo ? accent : 'var(--text-primary)' }}>{it.title}</span>
                         <span className="mt-0.5 flex items-center gap-1.5">
                           <DifficultyBadge difficulty={it.difficulty} small />
-                          {it.loc > 0 && <span className="text-[10px] tabular-nums" style={{ color: 'var(--text-muted)' }}>{it.loc} LOC</span>}
+                          {it.loc > 0 && <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>{it.loc} LOC</span>}
                         </span>
                       </span>
                     </button>

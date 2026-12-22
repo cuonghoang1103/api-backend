@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { normName } from './notesText';
+import { dn } from '@/components/notes/dn';
 
 export interface Sibling { id: number; name: string }
 
@@ -94,7 +95,7 @@ export default function NotesNameInput({
         <div role="alert" className="mt-1 rounded-md border border-amber-300/70 bg-amber-50 px-2 py-1.5 text-[11.5px] leading-snug text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-200">
           <div className="flex items-start gap-1.5">
             <AlertTriangle className="mt-[1px] h-3.5 w-3.5 shrink-0" />
-            <span>Đã có {kindLabel} “{dup.name}” ở đây. Đổi tên khác, hoặc:</span>
+            <span>{dn('Đã có')} {kindLabel} “{dup.name}{dn('” ở đây. Đổi tên khác, hoặc:')}</span>
           </div>
           <div className="mt-1.5 flex flex-wrap gap-1.5 pl-5">
             {onOpenExisting && (
@@ -104,7 +105,7 @@ export default function NotesNameInput({
                 onClick={() => onOpenExisting(dup.id)}
                 className="rounded border border-amber-400/60 px-2 py-0.5 font-medium hover:bg-amber-100 dark:hover:bg-amber-400/15"
               >
-                Mở {kindLabel} đó
+                {dn('Mở')} {kindLabel} {dn('đó')}
               </button>
             )}
             <button
@@ -113,13 +114,13 @@ export default function NotesNameInput({
               onClick={() => void submit(true)}
               className="rounded px-2 py-0.5 text-amber-800 underline-offset-2 hover:underline dark:text-amber-200"
             >
-              Vẫn tạo
+              {dn('Vẫn tạo')}
             </button>
           </div>
         </div>
       ) : (
         <div className={`mt-0.5 px-1 text-[10.5px] ${empty ? 'text-rose-500' : 'text-slate-400 dark:text-slate-500'}`}>
-          {empty ? 'Nhập tên trước đã' : 'Enter để tạo · Esc để huỷ'}
+          {empty ? dn('Nhập tên trước đã') : dn('Enter để tạo · Esc để huỷ')}
         </div>
       )}
     </div>

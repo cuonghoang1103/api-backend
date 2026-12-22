@@ -21,6 +21,7 @@ import TableRow from '@tiptap/extension-table-row';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
 import NoteTableOfContents from '@/components/notes/NoteTableOfContents';
+import { dn } from '@/components/notes/dn';
 
 interface SharedNoteViewerProps {
   title: string;
@@ -71,24 +72,24 @@ export default function SharedNoteViewer({
     <div className="w-full px-4 sm:px-6 py-6">
       {/* Title */}
       <h1 className="mb-4 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-        {title || 'Không có tiêu đề'}
+        {title || dn('Không có tiêu đề')}
       </h1>
 
       {/* Flag badges */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {isFavorite && (
           <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
-            Yêu thích
+            {dn('Yêu thích')}
           </span>
         )}
         {needsReview && (
           <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-medium text-rose-100">
-            Cần ôn
+            {dn('Cần ôn')}
           </span>
         )}
         {isArchived && (
           <span className="inline-flex items-center gap-1 rounded-full border border-slate-400/40 bg-slate-400/15 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300">
-            Lưu trữ
+            {dn('Lưu trữ')}
           </span>
         )}
       </div>

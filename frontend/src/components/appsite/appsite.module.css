@@ -607,3 +607,15 @@
   .dsBuoc::before { left: 2.4rem; }
 }
 @media (max-width: 380px) { .luoi3, .luoi4 { grid-template-columns: 1fr; } }
+
+/* App chưa phát hành (22/12/2026): một dòng nói rõ ở đầu MỌI trang con. */
+.baoSapCo {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--a) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--a) 8%, transparent);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}

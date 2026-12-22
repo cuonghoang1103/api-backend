@@ -1355,7 +1355,7 @@ export default {
           prompt: B(
             'Someone reorders the three directives in the entry file. Build succeeds, exit 0, no warning. What breaks?' +
             code('@tailwind utilities;\n@tailwind base;\n@tailwind components;'),
-            'Ai đó đảo thứ tự ba chỉ thị trong file đầu vào. Dựng thành công, mã thoát 0, không cảnh báo. Cái gì hỏng?',
+            'Ai đó đảo thứ tự ba chỉ thị trong file đầu vào. Dựng thành công, mã thoát 0, không cảnh báo. Cái gì hỏng?' + code('@tailwind utilities;\n@tailwind base;\n@tailwind components;'),
           ),
           options: [
             B(
@@ -1486,7 +1486,7 @@ export default {
           prompt: B(
             'To keep a dynamically-built class alive, a developer adds a comment to the <b>entry CSS file</b>. Does it work?' +
             code('/* keep: mt-9 */\n@tailwind base;\n@tailwind components;\n@tailwind utilities;'),
-            'Để giữ cho một lớp ghép động sống được, một lập trình viên thêm một chú thích vào chính FILE CSS ĐẦU VÀO. Cách đó có chạy không?',
+            'Để giữ cho một lớp ghép động sống được, một lập trình viên thêm một chú thích vào chính FILE CSS ĐẦU VÀO. Cách đó có chạy không?' + code('/* keep: mt-9 */\n@tailwind base;\n@tailwind components;\n@tailwind utilities;'),
           ),
           options: [
             B(
@@ -1551,7 +1551,7 @@ export default {
           prompt: B(
             'What does <code>outline-none</code> actually emit, and what follows for an <code>&lt;input&gt;</code> that carries it and nothing else?' +
             code('.outline-none {\n  ???\n}'),
-            '<code>outline-none</code> thật sự phát sinh ra cái gì, và từ đó suy ra gì cho một <code>&lt;input&gt;</code> chỉ mang nó và không gì khác?',
+            '<code>outline-none</code> thật sự phát sinh ra cái gì, và từ đó suy ra gì cho một <code>&lt;input&gt;</code> chỉ mang nó và không gì khác?' + code('.outline-none {\n  ???\n}'),
           ),
           options: [
             B(

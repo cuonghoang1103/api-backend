@@ -1,5 +1,5 @@
 import type { RoadmapLessonT, RoadmapNodeT } from '@/lib/api';
-import type { Lang, Strings } from '../roadmapUi';
+import { demTienDo, type Lang, type Strings } from '../roadmapUi';
 
 export const NGUONG_CHANG_DAI = 16;
 export const SO_BUOC_MO_SAN = 12;
@@ -37,13 +37,12 @@ export function trangThaiChang(
   currentId: number | null,
 ): TrangThaiChang {
   if (nodes.length === 0) return 'todo';
-  let soXong = 0;
+  const { xong, tong } = demTienDo(nodes, done);
   let chuaCurrent = false;
   for (const n of nodes) {
-    if (done.has(n.id)) soXong += 1;
     if (currentId !== null && n.id === currentId) chuaCurrent = true;
   }
-  if (soXong === nodes.length) return 'done';
+  if (xong === tong) return 'done';
   if (chuaCurrent) return 'current';
   return 'todo';
 }
@@ -135,6 +134,7 @@ export const CHU_MOT_LO_TRINH_V2 = {
     danhDauXong: (ten: string) => `Đánh dấu đã xong: ${ten}`,
     boDanhDauXong: (ten: string) => `Bỏ đánh dấu: ${ten}`,
     tuyChon: 'Tuỳ chọn',
+    chonMot: 'Chọn một',
     khaiNiem: 'Khái niệm',
     baiTrenWeb: (n: number) => `${dinhSo(n, 'vi')} bài trên web`,
     baiDoc: 'Bài đọc',
@@ -228,6 +228,7 @@ export const CHU_MOT_LO_TRINH_V2 = {
     danhDauXong: (ten: string) => `Mark as done: ${ten}`,
     boDanhDauXong: (ten: string) => `Mark as not done: ${ten}`,
     tuyChon: 'Optional',
+    chonMot: 'Pick one',
     khaiNiem: 'Concept',
     baiTrenWeb: (n: number) => `${dinhSo(n, 'en')} on-site ${n === 1 ? 'lesson' : 'lessons'}`,
     baiDoc: 'Reading',

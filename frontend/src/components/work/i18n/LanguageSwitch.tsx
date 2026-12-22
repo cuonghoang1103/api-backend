@@ -13,7 +13,7 @@ import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTheme, type ThemePreference } from '@/context/ThemeContext';
 import { Dialog, Popover, useToggle } from '../ui';
-import { siteLocale, useWorkLocaleStore, wt, type WorkLocale } from './index';
+import { siteLocale, siteLocaleDaChon, useWorkLocaleStore, wt, type WorkLocale } from './index';
 
 const OPTIONS: Array<{ id: WorkLocale; flag: string; label: string; short: string }> = [
   { id: 'vi', flag: '🇻🇳', label: 'Tiếng Việt', short: 'VI' },
@@ -259,7 +259,8 @@ export function FirstRunLanguagePrompt() {
   const explicit = useWorkLocaleStore((s) => s.explicit);
   const locale = useWorkLocaleStore((s) => s.locale);
   const [closed, setClosed] = useState(false);
-  const open = serverLoaded && explicit === null && !closed;
+  // Chưa chọn gì ở đâu mới hỏi (WEB-31): đã chọn ngôn ngữ chung thì `store.init` đã theo rồi.
+  const open = serverLoaded && explicit === null && !closed && !siteLocaleDaChon();
   const pick = (l: WorkLocale) => { setClosed(true); void choose(l); };
   return (
     <Dialog open={open} onClose={() => pick(locale)} width={440} title={<span>Bạn muốn dùng Tiếng Việt hay English?</span>}>

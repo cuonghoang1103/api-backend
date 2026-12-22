@@ -48,12 +48,12 @@ export default {
             ),
           ),
           options: [
+            B('A3 A3 A3 B3 B3 B3', 'A3 A3 A3 B3 B3 B3'),
             B('A0 A1 A2 B0 B1 B2', 'A0 A1 A2 B0 B1 B2'),
             B('A3 A3 A3 B0 B1 B2', 'A3 A3 A3 B0 B1 B2'),
-            B('A3 A3 A3 B3 B3 B3', 'A3 A3 A3 B3 B3 B3'),
             B('A0 A1 A2 B3 B3 B3', 'A0 A1 A2 B3 B3 B3'),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>var</code> has ONE binding shared by all three callbacks; by the time the timers fire the loop is over and <code>i</code> is 3. <code>let</code> creates a fresh binding per iteration, so B keeps 0/1/2. Replace <code>setTimeout</code> with "save this row to the database" and you get three writes that all reference the last item — a silent data bug, not a crash.',
             'Đã chạy thật để lấy kết quả. <code>var</code> chỉ có MỘT biến dùng chung cho cả ba callback; lúc timer chạy thì vòng lặp đã xong và <code>i</code> = 3. <code>let</code> tạo binding mới mỗi vòng nên B giữ 0/1/2. Thay <code>setTimeout</code> bằng "ghi bản ghi này xuống cơ sở dữ liệu" là ba lần ghi đều trỏ vào phần tử cuối — lỗi dữ liệu âm thầm, không hề báo lỗi.',
@@ -71,11 +71,11 @@ export default {
           ),
           options: [
             B('<code>user.name = &quot;Bình&quot;</code> throws, because const makes the object immutable', '<code>user.name = &quot;Bình&quot;</code> sẽ báo lỗi, vì const làm object bất biến'),
-            B('<code>user.name = &quot;Bình&quot;</code> is allowed; <code>user = {}</code> throws TypeError', '<code>user.name = &quot;Bình&quot;</code> được phép; <code>user = {}</code> ném TypeError'),
-            B('Both assignments are allowed — const only affects primitives', 'Cả hai phép gán đều được phép — const chỉ ảnh hưởng kiểu nguyên thuỷ'),
             B('<code>Object.freeze(user)</code> makes the whole object tree immutable, including nested objects', '<code>Object.freeze(user)</code> làm bất biến toàn bộ cây object, kể cả object lồng bên trong'),
+            B('Both assignments are allowed — const only affects primitives', 'Cả hai phép gán đều được phép — const chỉ ảnh hưởng kiểu nguyên thuỷ'),
+            B('<code>user.name = &quot;Bình&quot;</code> is allowed; <code>user = {}</code> throws TypeError', '<code>user.name = &quot;Bình&quot;</code> được phép; <code>user = {}</code> ném TypeError'),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
             '<code>const</code> freezes the BINDING, not the value: mutating a property is fine, reassigning the variable throws <code>TypeError: Assignment to constant variable</code>. And <code>Object.freeze</code> is shallow — it protects the top level only, and in non-strict code a failed write is silently ignored, which is worse than an error.',
             '<code>const</code> khoá LIÊN KẾT (binding), không khoá giá trị: sửa thuộc tính thì được, gán lại biến sẽ ném <code>TypeError: Assignment to constant variable</code>. Còn <code>Object.freeze</code> chỉ NÔNG — bảo vệ đúng tầng ngoài cùng, và ở chế độ không strict thì phép ghi hỏng bị bỏ qua im lặng, còn tệ hơn báo lỗi.',
@@ -102,12 +102,12 @@ export default {
             ),
           ),
           options: [
-            B('An | Ha Noi | a', 'An | Ha Noi | a'),
             B('Binh | Da Nang | a,b', 'Binh | Da Nang | a,b'),
             B('An | Da Nang | a,b', 'An | Da Nang | a,b'),
             B('An | Da Nang | a', 'An | Da Nang | a'),
+            B('An | Ha Noi | a', 'An | Ha Noi | a'),
           ],
-          correct: 2,
+          correct: 1,
           explanation: EX(
             'Verified by running it. Spread copies ONE level: <code>name</code> is a primitive so the copy is independent, but <code>address</code> and <code>tags</code> are still the SAME objects — editing them through the copy edits the original. Use <code>structuredClone()</code> for a real deep copy (<code>JSON.parse(JSON.stringify(x))</code> destroys Date, Map, Set and undefined).',
             'Đã chạy thật. Spread chỉ chép MỘT tầng: <code>name</code> là kiểu nguyên thuỷ nên bản chép độc lập, nhưng <code>address</code> và <code>tags</code> vẫn là CÙNG object — sửa qua bản chép là sửa luôn bản gốc. Muốn chép sâu thật thì dùng <code>structuredClone()</code> (<code>JSON.parse(JSON.stringify(x))</code> làm hỏng Date, Map, Set và undefined).',
@@ -132,12 +132,12 @@ export default {
             ),
           ),
           options: [
+            B('It throws — you cannot pass an async function to forEach', 'Báo lỗi — không thể truyền hàm async vào forEach'),
             B('A: [1,2,3] then B: [1,2,3]', 'A: [1,2,3] rồi B: [1,2,3]'),
             B('A: [] then B: [1,2,3]', 'A: [] rồi B: [1,2,3]'),
             B('A: [] then B: []', 'A: [] rồi B: []'),
-            B('It throws — you cannot pass an async function to forEach', 'Báo lỗi — không thể truyền hàm async vào forEach'),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>forEach</code> does not await the async callbacks it calls — it fires all three and returns immediately, so line A sees an empty array. 50 ms later the pushes have landed. This is the classic "the loop finished but nothing was saved" bug; use <code>for…of</code> with <code>await</code> (sequential) or <code>await Promise.all(arr.map(fn))</code> (parallel).',
             'Đã chạy thật. <code>forEach</code> KHÔNG chờ các callback async mà nó gọi — nó bắn cả ba rồi trả về ngay, nên dòng A thấy mảng rỗng. 50 ms sau thì các lệnh push đã xong. Đây chính là lỗi kinh điển "vòng lặp chạy xong mà chẳng lưu được gì"; hãy dùng <code>for…of</code> kèm <code>await</code> (tuần tự) hoặc <code>await Promise.all(arr.map(fn))</code> (song song).',
@@ -152,8 +152,8 @@ export default {
           options: [
             B('<code>Promise.all</code> — it waits for all of them', '<code>Promise.all</code> — vì nó chờ tất cả'),
             B('<code>Promise.allSettled</code>', '<code>Promise.allSettled</code>'),
-            B('<code>Promise.race</code>', '<code>Promise.race</code>'),
             B('<code>Promise.any</code>', '<code>Promise.any</code>'),
+            B('<code>Promise.race</code>', '<code>Promise.race</code>'),
           ],
           correct: 1,
           explanation: EX(
@@ -168,12 +168,12 @@ export default {
             'Chọn HAI phát biểu ĐÚNG về ES Modules (ESM) so với CommonJS (CJS) trong Node.',
           ),
           options: [
-            B('<code>__dirname</code> is available in ESM exactly as in CJS', '<code>__dirname</code> có sẵn trong ESM y như trong CJS'),
             B('Top-level <code>await</code> works in ESM but is a SyntaxError in CJS', '<code>await</code> ở cấp cao nhất chạy được trong ESM nhưng là SyntaxError trong CJS'),
             B('A <code>.js</code> file is ESM only if the nearest package.json has <code>&quot;type&quot;: &quot;module&quot;</code>', 'File <code>.js</code> chỉ là ESM khi package.json gần nhất có <code>&quot;type&quot;: &quot;module&quot;</code>'),
             B('ESM lets you omit the file extension in relative imports', 'ESM cho phép bỏ phần mở rộng file khi import tương đối'),
+            B('<code>__dirname</code> is available in ESM exactly as in CJS', '<code>__dirname</code> có sẵn trong ESM y như trong CJS'),
           ],
-          correct: [1, 2],
+          correct: [0, 1],
           explanation: EX(
             'ESM has no <code>__dirname</code> (rebuild it with <code>path.dirname(fileURLToPath(import.meta.url))</code>) and it REQUIRES the extension — <code>import &quot;./math.js&quot;</code>, not <code>&quot;./math&quot;</code>. Top-level await is ESM-only, and <code>.js</code> takes its mode from the nearest package.json (<code>.mjs</code> is always ESM, <code>.cjs</code> always CJS). "Cannot use import statement outside a module" means you wrote <code>import</code> in a file Node is treating as CommonJS.',
             'ESM không có <code>__dirname</code> (phải dựng lại bằng <code>path.dirname(fileURLToPath(import.meta.url))</code>) và BẮT BUỘC ghi phần mở rộng — <code>import &quot;./math.js&quot;</code> chứ không phải <code>&quot;./math&quot;</code>. Top-level await chỉ ESM mới có, còn file <code>.js</code> lấy chế độ từ package.json gần nhất (<code>.mjs</code> luôn ESM, <code>.cjs</code> luôn CJS). Lỗi "Cannot use import statement outside a module" nghĩa là bạn viết <code>import</code> trong file mà Node đang coi là CommonJS.',
@@ -207,8 +207,8 @@ export default {
           options: [
             B('sync nextTick promise immediate timeout', 'sync nextTick promise immediate timeout'),
             B('sync promise nextTick timeout immediate', 'sync promise nextTick timeout immediate'),
-            B('sync timeout immediate nextTick promise', 'sync timeout immediate nextTick promise'),
             B('nextTick sync promise immediate timeout', 'nextTick sync promise immediate timeout'),
+            B('sync timeout immediate nextTick promise', 'sync timeout immediate nextTick promise'),
           ],
           correct: 0,
           explanation: EX(
@@ -231,8 +231,8 @@ export default {
             ),
           ),
           options: [
-            B('timeout always first — 0 ms has already elapsed', 'timeout luôn trước — vì 0 ms đã trôi qua'),
             B('immediate always first — check runs before timers', 'immediate luôn trước — pha check chạy trước timers'),
+            B('timeout always first — 0 ms has already elapsed', 'timeout luôn trước — vì 0 ms đã trôi qua'),
             B('Not guaranteed: it depends on how long the process took to start', 'Không đảm bảo: tuỳ tiến trình khởi động mất bao lâu'),
             B('They run at exactly the same time, in declaration order', 'Chúng chạy cùng lúc, theo thứ tự khai báo'),
           ],
@@ -249,12 +249,12 @@ export default {
             'Một route chạy vòng lặp đồng bộ tốn 2871 ms CPU. Trong khoảng thời gian đó, tiến trình Node ấy vẫn làm được việc nào sau đây?',
           ),
           options: [
-            B('Answer other requests, because Node is asynchronous', 'Trả lời request khác, vì Node là bất đồng bộ'),
             B('Answer the health check, because health checks have priority', 'Trả lời health check, vì health check được ưu tiên'),
-            B('Nothing — no request, no response, no health check, no timer callback', 'Không làm được gì — không nhận request, không trả lời, không health check, không callback timer'),
             B('Everything, as long as there are at least 4 CPU cores', 'Mọi thứ, miễn máy có ít nhất 4 nhân CPU'),
+            B('Answer other requests, because Node is asynchronous', 'Trả lời request khác, vì Node là bất đồng bộ'),
+            B('Nothing — no request, no response, no health check, no timer callback', 'Không làm được gì — không nhận request, không trả lời, không health check, không callback timer'),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
             'Measured in the course: the computation took 2871 ms and the 100 ms heartbeat arrived 2873 ms late — the same number. There is ONE thread running your JavaScript, so while it computes, nothing else in the process runs. With 200 concurrent users they do not each wait 2.9 s; they queue, and the 200th waits about ten minutes.' +
               sim('nodejs-blocking', 'nodejs-2-4-chan-event-loop', 'Watch the loop freeze'),
@@ -269,12 +269,12 @@ export default {
             'libuv có một thread pool (mặc định 4 luồng, <code>UV_THREADPOOL_SIZE</code>). Việc nào THỰC SỰ chạy trên pool đó?',
           ),
           options: [
+            B('Your route handlers, one per request', 'Các hàm xử lý route của bạn, mỗi request một luồng'),
             B('Every asynchronous operation, including network requests', 'Mọi thao tác bất đồng bộ, kể cả request mạng'),
             B('File I/O, DNS lookups, zlib and crypto — but never your own JavaScript loops', 'File I/O, tra cứu DNS, zlib và crypto — nhưng không bao giờ là vòng lặp JavaScript của bạn'),
-            B('Your route handlers, one per request', 'Các hàm xử lý route của bạn, mỗi request một luồng'),
             B('Nothing — Node is strictly single-threaded', 'Không gì cả — Node đơn luồng tuyệt đối'),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
             'Firing eight <code>crypto.pbkdf2</code> calls at once produces two clean waves (tasks 1–4 at ~50–63 ms, tasks 5–8 at ~100–131 ms) — you are literally watching four workers. Raising <code>UV_THREADPOOL_SIZE</code> to 8 flattens the waves. But your own <code>for</code> loop never goes to the pool: only file I/O, DNS, zlib and crypto do.',
             'Bắn tám lệnh <code>crypto.pbkdf2</code> cùng lúc sẽ ra hai đợt rõ rệt (việc 1–4 xong ở ~50–63 ms, việc 5–8 ở ~100–131 ms) — đúng là đang nhìn bốn thợ làm việc. Nâng <code>UV_THREADPOOL_SIZE</code> lên 8 thì hết chia đợt. Nhưng vòng <code>for</code> của bạn thì không bao giờ ra pool: chỉ file I/O, DNS, zlib và crypto mới ra.',
@@ -288,9 +288,9 @@ export default {
           ),
           options: [
             B('Worker: lag 2 ms, job 2883 ms. Chunking: lag 194 ms, job 19580 ms', 'Worker: trễ 2 ms, việc 2883 ms. Cắt nhỏ: trễ 194 ms, việc 19580 ms'),
+            B('Worker: lag 2 ms, job 410 ms. Chunking: lag 0 ms, job 380 ms', 'Worker: trễ 2 ms, việc 410 ms. Cắt nhỏ: trễ 0 ms, việc 380 ms'),
             B('Worker: lag 2 ms, job 2883 ms. Chunking: lag 194 ms, job 2871 ms', 'Worker: trễ 2 ms, việc 2883 ms. Cắt nhỏ: trễ 194 ms, việc 2871 ms'),
             B('Worker: lag 2873 ms, job 2883 ms. Chunking: lag 2 ms, job 19580 ms', 'Worker: trễ 2873 ms, việc 2883 ms. Cắt nhỏ: trễ 2 ms, việc 19580 ms'),
-            B('Worker: lag 2 ms, job 410 ms. Chunking: lag 0 ms, job 380 ms', 'Worker: trễ 2 ms, việc 410 ms. Cắt nhỏ: trễ 0 ms, việc 380 ms'),
           ],
           correct: 0,
           explanation: EX(
@@ -316,12 +316,12 @@ export default {
             ),
           ),
           options: [
-            B('8 8', '8 8'),
-            B('8 9', '8 9'),
             B('9 9', '9 9'),
+            B('8 8', '8 8'),
             B('8 16', '8 16'),
+            B('8 9', '8 9'),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
             'Verified by running it. Eight characters, nine bytes: in UTF-8 an ASCII character costs 1 byte but <code>à</code> costs 2 (the bytes <code>c3 a0</code>); emoji cost 4. Characters are not bytes — which is why <code>buffer.subarray(0, 100)</code> is a dangerous way to "keep the first 100 characters".',
             'Đã chạy thật. Tám ký tự, chín byte: trong UTF-8 một ký tự ASCII tốn 1 byte nhưng <code>à</code> tốn 2 (hai byte <code>c3 a0</code>); emoji tốn 4. Ký tự không phải byte — nên <code>buffer.subarray(0, 100)</code> là cách nguy hiểm để "giữ lại 100 ký tự đầu".',
@@ -335,9 +335,9 @@ export default {
           ),
           options: [
             B('&quot;Xin chà&quot;', '&quot;Xin chà&quot;'),
-            B('&quot;Xin cho&quot;', '&quot;Xin cho&quot;'),
-            B('&quot;Xin ch&#xFFFD;&quot; (replacement character)', '&quot;Xin ch&#xFFFD;&quot; (ký tự thay thế)'),
             B('It throws RangeError: index out of range', 'Ném lỗi RangeError: index out of range'),
+            B('&quot;Xin ch&#xFFFD;&quot; (replacement character)', '&quot;Xin ch&#xFFFD;&quot; (ký tự thay thế)'),
+            B('&quot;Xin cho&quot;', '&quot;Xin cho&quot;'),
           ],
           correct: 2,
           explanation: EX(
@@ -353,12 +353,12 @@ export default {
             'Vì sao luôn phải dùng <code>pipeline(a, b, c)</code> thay cho <code>a.pipe(b).pipe(c)</code>?',
           ),
           options: [
-            B('pipeline uses bigger chunks, so it is measurably faster', 'pipeline dùng khối dữ liệu lớn hơn nên nhanh hơn rõ rệt'),
             B('pipe() forwards no errors and never cleans up the chain', 'pipe() không chuyển tiếp lỗi và không bao giờ dọn dẹp chuỗi'),
-            B('pipe() was removed in Node 22 and now throws', 'pipe() đã bị bỏ trong Node 22 và giờ sẽ ném lỗi'),
             B('pipeline buffers the whole file first, which is safer', 'pipeline nạp cả file vào bộ nhớ trước cho an toàn hơn'),
+            B('pipeline uses bigger chunks, so it is measurably faster', 'pipeline dùng khối dữ liệu lớn hơn nên nhanh hơn rõ rệt'),
+            B('pipe() was removed in Node 22 and now throws', 'pipe() đã bị bỏ trong Node 22 và giờ sẽ ném lỗi'),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
             '<code>pipeline</code> destroys the whole chain properly and gives you ONE place to catch errors; <code>.pipe()</code> does neither. Streaming is also why the 348 MB experiment used 120 MB of RAM instead of 395 MB — and why gzipping the same file peaked at only 75 MB.' +
               sim('nodejs-stream', 'nodejs-3-3-stream', 'Watch buffering vs streaming'),
@@ -373,12 +373,12 @@ export default {
             'Một endpoint tải file dùng <code>path.join(uploadDir, req.params.filename)</code>. Client yêu cầu <code>../../etc/passwd</code>. Cách sửa ĐÚNG là gì?',
           ),
           options: [
-            B('Nothing: path.join already resolves &quot;..&quot; safely', 'Không cần sửa: path.join đã xử lý &quot;..&quot; an toàn'),
-            B('Replace path.join with plain string concatenation', 'Thay path.join bằng nối chuỗi thủ công'),
             B('Resolve it, then check it is still inside the upload dir', 'Resolve ra rồi kiểm tra nó vẫn nằm trong thư mục upload'),
+            B('Replace path.join with plain string concatenation', 'Thay path.join bằng nối chuỗi thủ công'),
+            B('Nothing: path.join already resolves &quot;..&quot; safely', 'Không cần sửa: path.join đã xử lý &quot;..&quot; an toàn'),
             B('URL-encode the filename before joining it', 'Mã hoá URL tên file trước khi ghép'),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
             '<code>path.join</code> resolves <code>..</code> — that is exactly the problem: it happily walks OUT of your directory. The guard is <code>const full = path.resolve(uploadDir, name); if (!full.startsWith(path.resolve(uploadDir) + path.sep)) throw …</code>. This is path traversal, one of the oldest bugs in web software.',
             '<code>path.join</code> có xử lý <code>..</code> — và đó chính là vấn đề: nó vui vẻ đi RA khỏi thư mục của bạn. Lá chắn là <code>const full = path.resolve(uploadDir, name); if (!full.startsWith(path.resolve(uploadDir) + path.sep)) throw …</code>. Đây là lỗi path traversal, một trong những lỗi cổ nhất của phần mềm web.',
@@ -391,12 +391,12 @@ export default {
             'Chọn HAI phát biểu ĐÚNG về EventEmitter.',
           ),
           options: [
+            B('<code>emit()</code> queues listeners as microtasks, so they run after the current function returns', '<code>emit()</code> xếp listener vào microtask nên chúng chạy sau khi hàm hiện tại trả về'),
+            B('<code>MaxListenersExceededWarning</code> is properly fixed with <code>setMaxListeners(100)</code>', '<code>MaxListenersExceededWarning</code> được sửa đúng bằng <code>setMaxListeners(100)</code>'),
             B('<code>emit()</code> is synchronous: it returns only after every listener has finished', '<code>emit()</code> là đồng bộ: nó chỉ trả về sau khi mọi listener chạy xong'),
             B('Emitting <code>&quot;error&quot;</code> with no error listener attached throws and can kill the process', 'Phát sự kiện <code>&quot;error&quot;</code> mà không có listener nào lắng nghe sẽ ném lỗi và có thể giết tiến trình'),
-            B('<code>MaxListenersExceededWarning</code> is properly fixed with <code>setMaxListeners(100)</code>', '<code>MaxListenersExceededWarning</code> được sửa đúng bằng <code>setMaxListeners(100)</code>'),
-            B('<code>emit()</code> queues listeners as microtasks, so they run after the current function returns', '<code>emit()</code> xếp listener vào microtask nên chúng chạy sau khi hàm hiện tại trả về'),
           ],
-          correct: [0, 1],
+          correct: [2, 3],
           explanation: EX(
             '<code>emit</code> is synchronous — a slow listener blocks the emitter and the event loop, and a listener that throws propagates back to whoever called <code>emit()</code>. The warning at 11 listeners almost always means you are adding listeners without removing them (typically per request); the fix is <code>off()</code>/<code>once()</code>, not raising the limit.',
             '<code>emit</code> chạy đồng bộ — một listener chậm sẽ chặn cả emitter lẫn event loop, và listener ném lỗi thì lỗi dội ngược về chỗ gọi <code>emit()</code>. Cảnh báo ở listener thứ 11 gần như luôn có nghĩa bạn thêm listener mà không gỡ (thường là mỗi request thêm một cái); cách sửa là <code>off()</code>/<code>once()</code> chứ không phải nâng giới hạn.',
@@ -410,12 +410,12 @@ export default {
             'package.json ghi <code>&quot;express&quot;: &quot;^4.18.0&quot;</code>. npm được phép cài những phiên bản nào?',
           ),
           options: [
+            B('Any 4.x.x from 4.18.0 up, e.g. 4.22.2', 'Bất kỳ 4.x.x từ 4.18.0 trở lên, ví dụ 4.22.2'),
             B('Only 4.18.0 — the caret pins it exactly', 'Chỉ 4.18.0 — dấu mũ ghim chính xác bản đó'),
             B('Only 4.18.x — patch may move, minor may not', 'Chỉ 4.18.x — patch được tăng, minor thì không'),
-            B('Any 4.x.x from 4.18.0 up, e.g. 4.22.2', 'Bất kỳ 4.x.x từ 4.18.0 trở lên, ví dụ 4.22.2'),
             B('Any version at all, including 5.x majors', 'Bất kỳ phiên bản nào, kể cả bản lớn 5.x'),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
             'Caret <code>^</code> allows minor and patch (it resolved to 4.22.2 in the lesson — four minor versions ahead); tilde <code>~4.18.0</code> allows patch only (4.18.3); a bare <code>4.18.0</code> is exact. This is the mechanism behind "but it works on my machine": nobody edited package.json, yet two machines run different code.' +
               sim('nodejs-semver', 'nodejs-4-2-semver-lockfile', 'Watch semver ranges resolve'),
@@ -432,8 +432,8 @@ export default {
           options: [
             B('<code>ci</code> installs exactly the lockfile and never rewrites it', '<code>ci</code> cài đúng theo lockfile và không bao giờ ghi lại nó'),
             B('<code>ci</code> is only an alias of <code>install</code> inside CI', '<code>ci</code> chỉ là tên gọi khác của <code>install</code> khi ở trong CI'),
-            B('<code>ci</code> skips devDependencies, <code>install</code> keeps them', '<code>ci</code> bỏ qua devDependencies, <code>install</code> thì giữ'),
             B('<code>install</code> is faster: it reads the lockfile directly', '<code>install</code> nhanh hơn: nó đọc thẳng lockfile'),
+            B('<code>ci</code> skips devDependencies, <code>install</code> keeps them', '<code>ci</code> bỏ qua devDependencies, <code>install</code> thì giữ'),
           ],
           correct: 0,
           explanation: EX(
@@ -448,12 +448,12 @@ export default {
             'Một backend chạy tốt ở máy local nhưng sập ngay sau khi deploy với lỗi <code>Cannot find module &quot;zod&quot;</code>. Ảnh Docker build bằng <code>npm ci --omit=dev</code>. Nguyên nhân khả dĩ nhất?',
           ),
           options: [
+            B('npm ci cannot install packages that have install scripts', 'npm ci không cài được gói có script cài đặt'),
+            B('The Node version on the server is too new', 'Phiên bản Node trên máy chủ quá mới'),
             B('The lockfile was not committed', 'Lockfile chưa được commit'),
             B('zod is listed in devDependencies but is imported by code in src/', 'zod nằm trong devDependencies nhưng lại được mã trong src/ import'),
-            B('The Node version on the server is too new', 'Phiên bản Node trên máy chủ quá mới'),
-            B('npm ci cannot install packages that have install scripts', 'npm ci không cài được gói có script cài đặt'),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
             'It works locally because everything is installed there; production installs with <code>--omit=dev</code> and the package is gone. Rule of thumb: if <code>src/</code> imports it, it belongs in <code>dependencies</code>. devDependencies is for tools that never run in production — linters, test runners, build tools.',
             'Ở local chạy được vì máy đã cài đủ; production cài với <code>--omit=dev</code> nên gói đó biến mất. Nguyên tắc: hễ <code>src/</code> có import thì gói đó thuộc <code>dependencies</code>. devDependencies chỉ dành cho công cụ không bao giờ chạy trên production — lint, chạy test, build.',
@@ -466,10 +466,10 @@ export default {
             'Bạn chạy <code>npm install ./some-package</code> và không import nó ở đâu cả. Gói đó có thể chạy mã trên máy bạn không?',
           ),
           options: [
-            B('No — a package only runs when you import it', 'Không — một gói chỉ chạy khi bạn import nó'),
-            B('Yes — its <code>postinstall</code> script runs at install time', 'Có — script <code>postinstall</code> của nó chạy ngay lúc cài'),
-            B('Only if the package was installed globally with -g', 'Chỉ khi gói được cài toàn cục bằng -g'),
             B('Only after npm audit reports a vulnerability in it', 'Chỉ sau khi npm audit báo gói đó có lỗ hổng'),
+            B('Yes — its <code>postinstall</code> script runs at install time', 'Có — script <code>postinstall</code> của nó chạy ngay lúc cài'),
+            B('No — a package only runs when you import it', 'Không — một gói chỉ chạy khi bạn import nó'),
+            B('Only if the package was installed globally with -g', 'Chỉ khi gói được cài toàn cục bằng -g'),
           ],
           correct: 1,
           explanation: EX(
@@ -491,12 +491,12 @@ export default {
             ),
           ),
           options: [
-            B('<code>{&quot;handler&quot;:&quot;new&quot;}</code> — Express prefers the more specific route', '<code>{&quot;handler&quot;:&quot;new&quot;}</code> — Express ưu tiên route cụ thể hơn'),
-            B('<code>{&quot;handler&quot;:&quot;:id&quot;,&quot;params&quot;:{&quot;id&quot;:&quot;new&quot;}}</code>', '<code>{&quot;handler&quot;:&quot;:id&quot;,&quot;params&quot;:{&quot;id&quot;:&quot;new&quot;}}</code>'),
-            B('404, because &quot;new&quot; is not a number', '404, vì &quot;new&quot; không phải số'),
             B('Express refuses to start: duplicate route', 'Express không khởi động được: trùng route'),
+            B('<code>{&quot;handler&quot;:&quot;new&quot;}</code> — Express prefers the more specific route', '<code>{&quot;handler&quot;:&quot;new&quot;}</code> — Express ưu tiên route cụ thể hơn'),
+            B('404, because &quot;new&quot; is not a number', '404, vì &quot;new&quot; không phải số'),
+            B('<code>{&quot;handler&quot;:&quot;:id&quot;,&quot;params&quot;:{&quot;id&quot;:&quot;new&quot;}}</code>', '<code>{&quot;handler&quot;:&quot;:id&quot;,&quot;params&quot;:{&quot;id&quot;:&quot;new&quot;}}</code>'),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
             'Express keeps routes in an ORDERED list and the first match wins — there is no "more specific" logic and no duplicate-route warning. <code>:id</code> happily matches the literal segment <code>new</code>, and the handler then runs <code>WHERE id = Number(&quot;new&quot;)</code> = NaN. Declare specific routes BEFORE parameterised ones.',
             'Express giữ các route trong một danh sách CÓ THỨ TỰ và ai khớp trước thì thắng — không có logic "cụ thể hơn" và cũng không cảnh báo trùng route. <code>:id</code> khớp luôn đoạn chữ <code>new</code>, rồi handler chạy <code>WHERE id = Number(&quot;new&quot;)</code> = NaN. Hãy khai báo route cụ thể TRƯỚC route có tham số.',
@@ -545,12 +545,12 @@ export default {
             ),
           ),
           options: [
-            B('It must be registered with <code>app.useError()</code> instead', 'Phải đăng ký bằng <code>app.useError()</code> mới đúng'),
-            B('It declares three parameters; an error handler needs four', 'Nó khai báo ba tham số; error handler cần bốn'),
             B('It is registered after the routers; it must come before', 'Nó đăng ký sau các router; đáng lẽ phải trước'),
+            B('It must be registered with <code>app.useError()</code> instead', 'Phải đăng ký bằng <code>app.useError()</code> mới đúng'),
             B('An error handler may not send JSON, only plain text', 'Error handler không được gửi JSON, chỉ được gửi văn bản thuần'),
+            B('It declares three parameters; an error handler needs four', 'Nó khai báo ba tham số; error handler cần bốn'),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
             'Express decides a function is an error handler by counting its declared parameters at registration time (<code>fn.length</code>). Drop the unused <code>next</code> and your error handling quietly disappears — no warning at startup. Keep the 4th parameter even when unused, and register the handler LAST (after the JSON 404).',
             'Express xác định một hàm là error handler bằng cách đếm số tham số khai báo lúc đăng ký (<code>fn.length</code>). Bỏ tham số <code>next</code> không dùng tới là toàn bộ phần xử lý lỗi âm thầm biến mất — không có cảnh báo nào lúc khởi động. Hãy giữ tham số thứ 4 dù không dùng, và đăng ký handler CUỐI CÙNG (sau lệnh 404 JSON).' +
@@ -574,9 +574,9 @@ export default {
             ) + 'Khác nhau ở chỗ nào?',
           ),
           options: [
-            B('Both answer 500 — Express always caught async errors', 'Cả hai đều trả 500 — Express xưa nay vẫn bắt lỗi async'),
-            B('Express 4 never answers at all; Express 5 answers 500', 'Express 4 không trả lời gì cả; Express 5 trả 500'),
             B('Express 4 answers 500; Express 5 crashes the process', 'Express 4 trả 500; Express 5 làm sập tiến trình'),
+            B('Express 4 never answers at all; Express 5 answers 500', 'Express 4 không trả lời gì cả; Express 5 trả 500'),
+            B('Both answer 500 — Express always caught async errors', 'Cả hai đều trả 500 — Express xưa nay vẫn bắt lỗi async'),
             B('Both crash the process with an uncaught exception', 'Cả hai đều làm sập tiến trình vì lỗi không bắt được'),
           ],
           correct: 1,
@@ -601,11 +601,11 @@ export default {
           ),
           options: [
             B('Express times the request out after 2 minutes and answers 408', 'Express tự hết giờ sau 2 phút và trả về 408'),
-            B('It never responds and never calls next(): the request hangs', 'Nó không trả lời cũng không gọi next(): request treo mãi'),
             B('Express skips it and moves on to the next route by itself', 'Express tự bỏ qua nó và chuyển sang route kế tiếp'),
             B('The process crashes with ERR_MIDDLEWARE_NO_NEXT', 'Tiến trình sập với lỗi ERR_MIDDLEWARE_NO_NEXT'),
+            B('It never responds and never calls next(): the request hangs', 'Nó không trả lời cũng không gọi next(): request treo mãi'),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
             'A middleware has exactly three legal endings: call <code>next()</code>, send a response, or call <code>next(err)</code>. Doing none of them is the fourth, illegal one — no error, no log, no crash, and the hardest bug to spot by reading code. Worse, the connection stays open, so enough of these exhaust the connection pool and take the whole API down. The real-world version is an async middleware whose early-return branch forgets both <code>res</code> and <code>next</code>.' +
               sim('nodejs-middleware', 'nodejs-5-3-middleware', 'Watch the middleware chain'),
@@ -621,11 +621,11 @@ export default {
           ),
           options: [
             B('The route was registered ABOVE <code>app.use(express.json())</code>', 'Route được đăng ký PHÍA TRÊN <code>app.use(express.json())</code>'),
-            B('The client did not send <code>Content-Type: application/json</code>, so the parser deliberately ignored the body', 'Client không gửi <code>Content-Type: application/json</code> nên bộ phân tích cố ý bỏ qua thân request'),
             B('The body is larger than 100kb, so Express replaces it with undefined', 'Thân request lớn hơn 100kb nên Express thay nó bằng undefined'),
             B('You must call <code>await req.json()</code> first, like in the browser fetch API', 'Phải gọi <code>await req.json()</code> trước, giống fetch API trên trình duyệt'),
+            B('The client did not send <code>Content-Type: application/json</code>, so the parser deliberately ignored the body', 'Client không gửi <code>Content-Type: application/json</code> nên bộ phân tích cố ý bỏ qua thân request'),
           ],
-          correct: [0, 1],
+          correct: [0, 3],
           explanation: EX(
             'The three classic causes are: you forgot <code>express.json()</code>, you registered the route above it (order IS the program in Express), or the client sent the wrong Content-Type. A body over the limit is not silently dropped — body-parser raises <code>entity.too.large</code>, which you map to 413. In Express 5 an unparsed body is <code>undefined</code>, so <code>const { title } = req.body</code> throws on the destructure — write <code>req.body ?? {}</code>.',
             'Ba nguyên nhân kinh điển là: quên <code>express.json()</code>, đăng ký route phía trên nó (trong Express thì THỨ TỰ chính là chương trình), hoặc client gửi sai Content-Type. Thân request vượt giới hạn thì không bị bỏ im lặng — body-parser ném <code>entity.too.large</code> và bạn ánh xạ nó thành 413. Ở Express 5, thân chưa được phân tích là <code>undefined</code> nên <code>const { title } = req.body</code> sẽ ném lỗi ngay lúc destructure — hãy viết <code>req.body ?? {}</code>.',
@@ -657,12 +657,12 @@ export default {
             'Một endpoint đăng ký nhận được email đúng cú pháp nhưng đã có người dùng. Mã trạng thái nào là ĐÚNG?',
           ),
           options: [
-            B('422 — the value itself is semantically invalid', '422 — bản thân giá trị đó sai về mặt ngữ nghĩa'),
             B('409 — the data is fine, it conflicts with current state', '409 — dữ liệu vẫn ổn, nó xung đột với trạng thái hiện tại'),
             B('400 — the request could not even be parsed', '400 — request thậm chí không phân tích nổi'),
+            B('422 — the value itself is semantically invalid', '422 — bản thân giá trị đó sai về mặt ngữ nghĩa'),
             B('500 — the database raised a unique-constraint error', '500 — cơ sở dữ liệu ném lỗi ràng buộc duy nhất'),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
             'The practical test: could this exact request have succeeded a minute ago, or succeed a minute from now? If yes it is a conflict with state, not a validation error. 422 is for data that is invalid on its own (an email with no @). Chapter 7 maps Prisma\'s unique-constraint error <code>P2002</code> onto 409 for exactly this reason — and note that a 500 here would tell the client "try again", which is wrong.',
             'Phép thử thực tế: đúng request này có thể đã thành công một phút trước, hoặc sẽ thành công một phút sau, hay không? Nếu có thì đó là xung đột trạng thái chứ không phải lỗi dữ liệu. 422 dành cho dữ liệu tự nó đã sai (email không có @). Chương 7 ánh xạ lỗi ràng buộc duy nhất <code>P2002</code> của Prisma thành 409 đúng vì lý do này — và lưu ý trả 500 ở đây là bảo client "thử lại đi", điều đó sai.',
@@ -675,10 +675,10 @@ export default {
             'Đo trên bảng PostgreSQL 1.000.000 dòng có chỉ mục trên cột sắp xếp: <code>OFFSET 999980 LIMIT 20</code> mất 166,815 ms và quét 1.000.000 dòng, còn <code>WHERE id &gt; 999980 LIMIT 20</code> mất 0,015 ms và quét 20 dòng. Kết luận nào ĐÚNG?',
           ),
           options: [
-            B('OFFSET is a seek: it jumps straight to row 999980', 'OFFSET là phép nhảy: nó nhảy thẳng tới dòng 999980'),
-            B('OFFSET counts and discards, so cost grows with the page number', 'OFFSET đếm rồi vứt bỏ, nên chi phí tăng theo số trang'),
             B('Cursors are strictly better and should replace offset everywhere', 'Con trỏ tốt hơn tuyệt đối và nên thay OFFSET ở mọi nơi'),
+            B('OFFSET counts and discards, so cost grows with the page number', 'OFFSET đếm rồi vứt bỏ, nên chi phí tăng theo số trang'),
             B('The gap disappears as soon as you add the right index', 'Khoảng cách biến mất ngay khi thêm đúng chỉ mục'),
+            B('OFFSET is a seek: it jumps straight to row 999980', 'OFFSET là phép nhảy: nó nhảy thẳng tới dòng 999980'),
           ],
           correct: 1,
           explanation: EX(
@@ -695,12 +695,12 @@ export default {
             'Hai người cùng giữ ETag <code>&quot;5e921251bfda&quot;</code>. A gửi <code>PATCH</code> kèm <code>If-Match</code> và thành công. B (cùng If-Match) và C (không gửi If-Match) nhận được gì?',
           ),
           options: [
+            B('B → 304 Not Modified; C → 200 OK', 'B → 304 Not Modified; C → 200 OK'),
+            B('Both succeed — ETags are only a caching hint', 'Cả hai đều thành công — ETag chỉ là gợi ý cho cache'),
             B('B → 412 Precondition Failed; C → 428 Precondition Required', 'B → 412 Precondition Failed; C → 428 Precondition Required'),
             B('B → 409 Conflict; C → 400 Bad Request', 'B → 409 Conflict; C → 400 Bad Request'),
-            B('Both succeed — ETags are only a caching hint', 'Cả hai đều thành công — ETag chỉ là gợi ý cho cache'),
-            B('B → 304 Not Modified; C → 200 OK', 'B → 304 Not Modified; C → 200 OK'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'This is optimistic concurrency: 412 = you sent a precondition and it failed (someone edited first — reload and let the human decide); 428 = you sent no precondition and this endpoint requires one, which makes the safe path the only path. Without it you get the lost update — B silently erases A\'s work with no error and no log line. One more trap: set your ETag BEFORE <code>res.json</code>, or Express generates its own from the serialised body.' +
               sim('nodejs-contract', 'nodejs-6-5-hop-dong-api', 'Watch ETag / If-Match'),

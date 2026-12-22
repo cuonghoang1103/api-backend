@@ -1,3 +1,5 @@
+import { CTLANGUAGE_APP_STORE, CTWORK_APP_STORE } from '@/lib/appLinks';
+
 /**
  * Trạng thái THẬT của app trên App Store — hỏi iTunes Lookup ở máy chủ, đệm 1 giờ.
  *
@@ -17,11 +19,16 @@ export interface ThongTinStore {
   iosToiThieu?: string;
 }
 
+/** App đã kiểm là có trên store (22/12/2026). iTunes lỗi tạm thời ⇒ vẫn dựng link, không lùi về "sắp có". */
+const DA_PHAT_HANH = new Set([CTWORK_APP_STORE, CTLANGUAGE_APP_STORE].map((u) => u.split('/id')[1]));
+const urlStore = (id: string) => `https://apps.apple.com/vn/app/id${id}?l=vi`;
+
 export async function layThongTinStore(appStoreId: string | null): Promise<ThongTinStore> {
   if (!appStoreId) return { coTren: false, url: null };
   try {
     const res = await fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(appStoreId)}&country=vn`, {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) throw new Error(String(res.status));
     const j = (await res.json()) as { resultCount: number; results: Record<string, unknown>[] };
@@ -31,7 +38,7 @@ export async function layThongTinStore(appStoreId: string | null): Promise<Thong
     return {
       coTren: true,
       // Link sạch, không ?uo=4 — trang VN tiếng Việt.
-      url: `https://apps.apple.com/vn/app/id${appStoreId}?l=vi`,
+      url: urlStore(appStoreId),
       phienBan: typeof r.version === 'string' ? r.version : undefined,
       danhGia: typeof r.averageUserRating === 'number' ? r.averageUserRating : undefined,
       soDanhGia: typeof r.userRatingCount === 'number' ? r.userRatingCount : undefined,
@@ -43,6 +50,6 @@ export async function layThongTinStore(appStoreId: string | null): Promise<Thong
   } catch {
     // Mạng lỗi: coi như chưa có (không dựng huy hiệu có thể 404). Next giữ bản đệm cũ khi lần làm mới sau thất bại,
     // nên app đã lên store chỉ rơi vào nhánh này nếu lần hỏi ĐẦU TIÊN đã hỏng.
-    return { coTren: false, url: null };
+    return DA_PHAT_HANH.has(appStoreId) ? { coTren: true, url: urlStore(appStoreId) } : { coTren: false, url: null };
   }
 }

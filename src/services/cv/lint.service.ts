@@ -11,7 +11,7 @@ import { prisma } from '../../config/database.js';
 import { getOrCreateProfile } from './profile.service.js';
 import { lintCv, type LintInput } from './rules/documentLinter.js';
 import { loadRuleOverrides } from './rules/overrides.js';
-import type { CvMarket, CvLevel } from './rules/conventions.js';
+import { doanCapDo, type CvMarket, type CvLevel } from './rules/conventions.js';
 
 const MARKETS: CvMarket[] = ['VN', 'INTERNATIONAL'];
 const LEVELS: CvLevel[] = ['STUDENT', 'FRESHER', 'JUNIOR', 'MID', 'SENIOR', 'LEAD'];
@@ -70,7 +70,7 @@ export async function lintProfile(userId: number, opts?: { market?: string; leve
   const market: CvMarket = MARKETS.includes(opts?.market as CvMarket) ? (opts!.market as CvMarket) : 'VN';
   const level: CvLevel = LEVELS.includes(opts?.level as CvLevel)
     ? (opts!.level as CvLevel)
-    : (LEVELS.includes(profile.seniority as CvLevel) ? (profile.seniority as CvLevel) : 'MID');
+    : (LEVELS.includes(profile.seniority as CvLevel) ? (profile.seniority as CvLevel) : doanCapDo(profile));
 
   const result = lintCv(profileToLintInput(profile, market, level));
   await persistBulletStrengths(result.bulletVerdicts);

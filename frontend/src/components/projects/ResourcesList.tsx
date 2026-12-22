@@ -83,7 +83,7 @@ export default function ResourcesList({ resources }: ResourcesListProps) {
  <span className="font-medium text-text-primary group-hover:text-tone-violet transition-colors line-clamp-1">
  {pick(r.title, r.titleEn)}
  </span>
- <span className={`text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${meta.color} bg-current/10`}>
+ <span className={`text-[11px] uppercase tracking-wider px-1.5 py-0.5 rounded ${meta.color} bg-current/10`}>
  {lang === 'en' ? meta.en : meta.vi}
  </span>
  </div>

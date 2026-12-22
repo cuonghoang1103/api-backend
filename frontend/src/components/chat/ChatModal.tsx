@@ -123,6 +123,7 @@ function ChatBubble({ msg, isLastAssistant, isStreaming }: {
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.3 }}
+      data-tin-hoi={isUser ? '' : undefined}
       className={`flex gap-2 ${isUser ? 'flex-row-reverse' : ''}`}
     >
       {/* Avatar */}
@@ -179,7 +180,7 @@ function ChatBubble({ msg, isLastAssistant, isStreaming }: {
         {/* Copy + time */}
         {!isUser && (
           <div className="flex items-center gap-1 mt-0.5 px-1">
-            <button onClick={handleCopy} className="p-0.5 rounded text-[#64748b] hover:text-[#22d3ee] transition-colors">
+            <button onClick={handleCopy} aria-label="Copy" className="p-0.5 rounded text-[#64748b] hover:text-[#22d3ee] transition-colors">
               {copied ? <CheckCheck className="w-2.5 h-2.5 text-green-400" /> : <Copy className="w-2.5 h-2.5" />}
             </button>
             <span className="text-[10px] text-[#64748b] font-mono">
@@ -480,7 +481,23 @@ finished: true,
     });
   };
 
-  // No auto-scroll — user controls their own scroll position entirely.
+  // Không tự cuộn trong lúc trả lời đang chảy (người dùng tự điều khiển). Chỉ hai lúc: mở khung có sẵn hội thoại ⇒ xuống
+  // tin mới nhất; vừa GỬI câu hỏi ⇒ đưa câu hỏi đó lên đầu khung để thấy câu trả lời bên dưới (22/12/2026).
+  const khungTinRef = useRef<HTMLDivElement>(null);
+  const soCauHoi = modalMessages.filter((m) => m.role === 'user').length; // đếm, không dùng id: id tạm đổi thành id thật lúc trả lời xong
+  const daMoRef = useRef(false);
+  useEffect(() => {
+    const k = khungTinRef.current;
+    if (!k || soCauHoi === 0) return;
+    const lanDau = !daMoRef.current;
+    daMoRef.current = true;
+    const id = requestAnimationFrame(() => {
+      const o = [...k.querySelectorAll<HTMLElement>('[data-tin-hoi]')].pop();
+      if (lanDau || !o) k.scrollTop = k.scrollHeight;
+      else k.scrollTop += o.getBoundingClientRect().top - k.getBoundingClientRect().top - 12;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [soCauHoi]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -991,7 +1008,7 @@ finished: true,
         ) : (
           <>
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-3 space-y-3">
+          <div ref={khungTinRef} className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-3 space-y-3">
             {/* Welcome */}
             {modalMessages.length === 0 && (
               <motion.div

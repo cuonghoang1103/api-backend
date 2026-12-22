@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  canCanhTheoSrt, cauTuSrt, cauTuThoiGian, chiaChuong, chiaTheoCau, chiMucUrl, docSrt, dungMuc, giaySrt, gopCanh,
+  canCanhTheoSrt, cauTuSrt, cauTuThoiGian, chiaChuong, chiaTheoCau, chiMucDuong, chiMucUrl, srtKhopVideo, urlCuaThuMuc, docSrt, dungMuc, giaySrt, gopCanh,
   phanTuThoiGian, tenTuCau, thoiGianKhopVideo, vietJson,
 } from './phu-de-tu-video-rieng.lib.mjs';
 
@@ -200,4 +200,26 @@ test('vietJson: đọc lại được, sắp theo slug, chạy lại ra đúng t
   assert.deepEqual(Object.keys(doc.lessons), ['a', 'b']);
   assert.deepEqual(doc.lessons.b, lessons.b);
   assert.equal(vietJson({ courseSlug: 'git', sinhBoi: 'x', lessons: JSON.parse(s).lessons }), s);
+});
+
+test('srtKhopVideo: SRT của giọng cũ (câu cuối cách hết video cả phút, hoặc quá độ dài) bị bỏ', () => {
+  const srt = [{ a: 0, b: 2, chu: 'x' }, { a: 530, b: 535.5, chu: 'y' }];
+  assert.equal(srtKhopVideo(srt, 546).khop, true);
+  assert.equal(srtKhopVideo([{ a: 490, b: 496.3, chu: 'y' }], 546).khop, false);
+  assert.equal(srtKhopVideo([{ a: 1570, b: 1578.7, chu: 'y' }], 1225).khop, false);
+  assert.equal(srtKhopVideo(srt, null).khop, false);
+  assert.equal(srtKhopVideo([], 546).khop, false);
+});
+
+test('urlCuaThuMuc: thiếu r2Url thì tìm theo thư mục, có r2Url lệch bản đồ thì không đoán', () => {
+  const g = 'https://media.cuongthai.com/';
+  const a = `${g}videos/bai-giang/fer/21-on-thi/01-fe1-4a64ce4b.mp4`;
+  const b = `${g}files/exam-attachments/rieng-x/fer202-tham-dinh-V0.mp4`;
+  const theoUrl = chiMucUrl([{ courseSlug: 'fer', lessons: { x: { vi: { url: a } }, y: { vi: { url: b } }, z: { vi: { url: `${g}videos/bai-giang/k/1/t-11111111.mp4` } }, t: { vi: { url: `${g}videos/bai-giang/k/1/t-22222222.mp4` } } } }]);
+  const d = chiMucDuong(theoUrl);
+  assert.equal(urlCuaThuMuc({}, 'fer/21-on-thi/01-fe1', theoUrl, d), a);
+  assert.equal(urlCuaThuMuc({ khoa: 'fer202-tham-dinh', bai: 'V0' }, 'fer202-tham-dinh/01/01-00-tong', theoUrl, d), b);
+  assert.equal(urlCuaThuMuc({ r2Url: `${g}videos/bai-giang/fer/21-on-thi/01-fe1-ffffffff.mp4` }, 'fer/21-on-thi/01-fe1', theoUrl, d), `${g}videos/bai-giang/fer/21-on-thi/01-fe1-ffffffff.mp4`);
+  assert.equal(urlCuaThuMuc({}, 'k/1/t', theoUrl, d), null, 'hai bản cùng thư mục ⇒ không đoán');
+  assert.equal(urlCuaThuMuc({}, 'khong/co', theoUrl, d), null);
 });

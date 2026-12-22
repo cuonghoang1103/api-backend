@@ -37,6 +37,8 @@ export interface DuLieuTrangChu {
   loTrinh: { so: number; soBuoc: number; noiBat: LoTrinhTomTat[] } | null;
   thongKe: {
     baiTapCodeLab: number | null;
+    /** Trong đó có máy chấm — cùng một phản hồi với `baiTapCodeLab`. */
+    codeLabCoMayCham: number | null;
     cauHoiThi: number | null;
     cauPhongVan: number | null;
     tuVung: number | null;
@@ -94,6 +96,7 @@ export function tomTatThongKe(codeLab: unknown, about: unknown): DuLieuTrangChu[
   const a = (about ?? {}) as Record<string, unknown>;
   const kq = {
     baiTapCodeLab: so(c.exercises),
+    codeLabCoMayCham: so(c.graded),
     cauHoiThi: so(a.examQuestions),
     cauPhongVan: so(a.interviewQuestions),
     tuVung: so(a.vocabWords),

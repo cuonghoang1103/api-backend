@@ -16,7 +16,7 @@ const CHU: Record<NgonNgu, Pick<ChuNoiBat, 'tieuDe' | 'moTa' | 'tab'> & { lyDo: 
     tab: { noiBat: 'Nổi bật', hot: 'Đang hot', nangCao: 'Nâng cao' },
     lyDo: (y) => `Vì sao ở đây: ${y.join(' · ')}`,
     gioVideo: 'giờ video',
-    done: 'đủ video giọng mới',
+    done: 'đủ video bài giảng',
     moi: (d) => `vừa hoàn thiện ${d}`,
     hot: 'chủ đề đang được tuyển nhiều',
     cap: 'trình độ trung cấp trở lên',

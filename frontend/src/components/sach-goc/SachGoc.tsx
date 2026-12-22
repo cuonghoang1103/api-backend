@@ -280,7 +280,7 @@ export default function SachGoc() {
             <button type="button" className={cs.iconBtn} onClick={() => setDaoMau(!daoMau)} aria-pressed={daoMau} title="Đảo màu trang (đọc ban đêm)">
               <Contrast size={16} />
             </button>
-            <button type="button" className={`${cs.iconBtn} ${st.nutToc}`} onClick={() => setTocMo(true)}>
+            <button type="button" className={`${cs.iconBtn} ${st.nutToc}`} onClick={() => setTocMo(true)} aria-label="Mục lục" title="Mục lục">
               <List size={17} /><span className={cs.btnLabel}>Mục lục</span>
             </button>
           </div>

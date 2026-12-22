@@ -131,10 +131,10 @@ export function OtpInput({
             className={`
               w-11 h-14 sm:w-12 sm:h-16 text-center text-2xl font-bold
               rounded-xl border-2 transition-all
-              bg-darkbg text-text-primary
+              bg-[var(--bg-primary)] text-text-primary
               ${error
                 ? 'border-red-500/50 focus:border-red-500'
-                : 'border-darkborder focus:border-neon-violet'
+                : 'border-[var(--border-color)] focus:border-neon-violet'
               }
               ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-neon-violet/50'}
               focus:outline-none focus:ring-2 focus:ring-neon-violet/30
@@ -144,7 +144,7 @@ export function OtpInput({
         ))}
       </div>
       {error && (
-        <p className="text-red-500 text-sm text-center mt-2">{error}</p>
+        <p className="text-tone-red text-sm text-center mt-2">{error}</p>
       )}
     </div>
   );

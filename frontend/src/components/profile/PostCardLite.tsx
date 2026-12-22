@@ -25,6 +25,7 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { socialApi } from '@/lib/api';
 import { useRouter } from 'next/navigation';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 export interface PostCardLiteProps {
   post: {
@@ -120,14 +121,9 @@ export default function PostCardLite({ post, onToggleLike, onRepostChange }: Pos
         {post.author && (
           <div className="mb-1.5 flex items-center gap-2">
             <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-neon-violet to-neon-pink">
-              {post.author.avatarUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={post.author.avatarUrl} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-[10px] font-bold text-text-primary">
+              <AnhDaiDien src={post.author.avatarUrl} alt="" className="h-full w-full object-cover" thay={<div className="flex h-full w-full items-center justify-center text-[10px] font-bold text-text-primary">
                   {(post.author.displayName || post.author.username).slice(0, 1).toUpperCase()}
-                </div>
-              )}
+                </div>} />
             </div>
             <span className="truncate text-xs font-semibold text-text-primary">
               {post.author.displayName || post.author.username}

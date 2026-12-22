@@ -5,6 +5,8 @@
  * thức, không tải về và không bóc luồng. Đó vừa là điều kiện của YouTube,
  * vừa là điều kiện để qua App Review.
  */
+import { coQuyenHocKhoa } from '../course/quyenNoiDung.js';
+import { cauHinhQuyen, hieuLuc } from '../course/cheDoQuyen.js';
 import { prisma } from '../../config/database.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
 import { transcribeWithGroq } from '../interview/voice/stt.js';
@@ -78,16 +80,17 @@ export async function thuVien(userId: number, nn?: NnVideo) {
      Anh) chỉ kèm khi nn = en. Không có `nn` (app CuongThai) ⇒ như cũ — nhưng chỉ video YouTube tiếng Anh, vì video
      Nhật/Trung/TikTok thêm từ CT Language không phát/học được ở màn tiếng Anh của app kia. */
   const coAcademy = !nn || nn === 'en';
-  const ds = !coAcademy ? [] : await prisma.lessonTranscript.findMany({
+  const tatCa = !coAcademy ? [] : await prisma.lessonTranscript.findMany({
+    where: { lesson: { isPublished: true, section: { course: { isPublished: true } } } },
     select: {
       lessonId: true, videoId: true, soCau: true, soTu: true,
       lesson: {
         select: {
-          title: true, videoDurationSeconds: true,
+          title: true,
           section: {
             select: {
               course: {
-                select: { id: true, title: true, slug: true, courseCode: true },
+                select: { id: true, title: true, slug: true, courseCode: true, accessType: true, semesterId: true, isFree: true, price: true },
               },
             },
           },
@@ -96,6 +99,12 @@ export async function thuVien(userId: number, nn?: NnVideo) {
     },
     orderBy: { lessonId: 'asc' },
   });
+  // Khoá trả phí / cần mã: chỉ hiện với người có quyền học (khoá miễn phí thì ai đăng nhập cũng có).
+  const cfg = await cauHinhQuyen();
+  const khoaCanQuyen = [...new Set(tatCa.map((d) => d.lesson.section.course).filter((c) => hieuLuc(c, cfg).kieu !== 'FREE').map((c) => c.id))];
+  const khongQuyen = new Set<number>();
+  for (const id of khoaCanQuyen) if (!(await coQuyenHocKhoa(userId, id))) khongQuyen.add(id);
+  const ds = tatCa.filter((d) => !khongQuyen.has(d.lesson.section.course.id));
 
   type Video = {
     lessonId: number; videoId: string; tieuDe: string; tieuDeVi: string | null;
@@ -107,6 +116,7 @@ export async function thuVien(userId: number, nn?: NnVideo) {
     soVideo: number; video: Video[];
   };
 
+  const giay = await giayTheoPhuDe(ds.map((d) => d.lessonId));
   const gom = new Map<number, Khoa>();
   for (const d of ds) {
     const c = d.lesson?.section?.course;
@@ -130,7 +140,7 @@ export async function thuVien(userId: number, nn?: NnVideo) {
       videoId: d.videoId,
       tieuDe: t.en,
       tieuDeVi: t.vi,
-      giay: d.lesson.videoDurationSeconds || null,
+      giay: giay.get(d.lessonId) ?? null,
       soCau: d.soCau,
       soTu: d.soTu,
     });
@@ -206,16 +216,29 @@ export async function thuVien(userId: number, nn?: NnVideo) {
   return { nhomLon, nhom, khoa, cuaToi, yeuThich };
 }
 
+/**
+ * Độ dài video YouTube của thư viện, lấy từ mốc câu phụ đề CUỐI (sát độ dài thật, không gồm phần đuôi không lời). Không đọc
+ * `lessons.video_duration_seconds`: cột đó từ 22/12/2026 chỉ là giờ video MÌNH LÀM, còn đây là video YouTube.
+ */
+async function giayTheoPhuDe(lessonIds: number[]): Promise<Map<number, number>> {
+  if (!lessonIds.length) return new Map();
+  const ds = await prisma.$queryRaw<Array<{ id: number; giay: number | null }>>`
+    SELECT lesson_id AS id, CASE WHEN jsonb_typeof(cues) = 'array' THEN ((cues->-1)->>'t')::float8 END AS giay
+    FROM lesson_transcripts WHERE lesson_id = ANY(${lessonIds}::int[])`;
+  return new Map(ds.filter((d) => (d.giay ?? 0) > 0).map((d) => [d.id, Math.round(d.giay!)]));
+}
+
 /** Danh sách video trong một khoá. */
 export async function videoCuaKhoa(courseId: number) {
   const ds = await prisma.lessonTranscript.findMany({
     where: { lesson: { section: { courseId } } },
     select: {
       lessonId: true, videoId: true, soCau: true, soTu: true,
-      lesson: { select: { title: true, videoDurationSeconds: true } },
+      lesson: { select: { title: true } },
     },
     orderBy: { lessonId: 'asc' },
   });
+  const giay = await giayTheoPhuDe(ds.map((d) => d.lessonId));
   return ds.map((d: (typeof ds)[number]) => {
     const t = tachTieuDe(d.lesson.title);
     return {
@@ -223,7 +246,7 @@ export async function videoCuaKhoa(courseId: number) {
       videoId: d.videoId,
       tieuDe: t.en,
       tieuDeVi: t.vi,
-      giay: d.lesson.videoDurationSeconds || null,
+      giay: giay.get(d.lessonId) ?? null,
       soCau: d.soCau,
       soTu: d.soTu,
     };

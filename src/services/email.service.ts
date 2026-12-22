@@ -4,6 +4,7 @@ import path from 'node:path';
 import { Resend } from 'resend';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
+import { tieuDeVi } from '../utils/songNgu.js';
 import { greetingFor, renderSiteEmail, vnDateTime, type EmailBlock } from './emailLayout.js';
 
 const resend = config.resendApiKey ? new Resend(config.resendApiKey) : null;
@@ -264,18 +265,19 @@ export interface CourseReceiptInput {
 }
 
 export function buildCourseReceiptEmail(o: CourseReceiptInput): Built {
+  const tenKhoa = tieuDeVi(o.courseTitle); // tiêu đề khoá lưu dạng "EN|||VI"
   const learnUrl = `${frontendBase()}/courses/${o.courseSlug}/learn`;
   const amount = vnd(o.amount);
   const paidAt = vnTime(o.paidAt);
   const { html, text } = renderSiteEmail({
-    preheader: `Đơn ${o.orderCode} đã thanh toán ${amount}. Khoá học "${o.courseTitle}" đã sẵn sàng.`,
+    preheader: `Đơn ${o.orderCode} đã thanh toán ${amount}. Khoá học "${tenKhoa}" đã sẵn sàng.`,
     eyebrow: 'Xác nhận thanh toán',
     heading: 'Khoá học của bạn đã sẵn sàng',
     greeting: greetingFor(o.fullName),
     blocks: [
-      { type: 'p', text: `Cảm ơn bạn đã tin chọn **CuongThai.com**. Thanh toán đã được xác nhận và khoá học **${o.courseTitle.replace(/\*/g, '')}** đã được mở trong tài khoản của bạn — bạn có thể bắt đầu học ngay.` },
+      { type: 'p', text: `Cảm ơn bạn đã tin chọn **CuongThai.com**. Thanh toán đã được xác nhận và khoá học **${tenKhoa.replace(/\*/g, '')}** đã được mở trong tài khoản của bạn — bạn có thể bắt đầu học ngay.` },
       { type: 'table', title: 'Chi tiết đơn hàng', rows: [
-        { label: 'Khoá học', value: o.courseTitle },
+        { label: 'Khoá học', value: tenKhoa },
         { label: 'Mã đơn hàng', value: o.orderCode, mono: true },
         { label: 'Thời gian', value: paidAt },
       ], total: { label: 'Đã thanh toán', value: amount } },
@@ -284,7 +286,7 @@ export function buildCourseReceiptEmail(o: CourseReceiptInput): Built {
     ],
     reason: 'Bạn nhận thư này vì vừa thanh toán một khoá học trên CuongThai.com.',
   });
-  return { subject: `Xác nhận thanh toán khoá học ${o.courseTitle}`, html, text };
+  return { subject: `Xác nhận thanh toán khoá học ${tenKhoa}`, html, text };
 }
 
 export interface ShopReceiptInput {
@@ -340,6 +342,7 @@ export interface CourseRefundInput {
 }
 
 export function buildCourseRefundEmail(o: CourseRefundInput): Built {
+  const tenKhoa = tieuDeVi(o.courseTitle); // tiêu đề khoá lưu dạng "EN|||VI"
   const isPartial = o.refundAmount < o.originalAmount;
   const refund = vnd(o.refundAmount);
   const { html, text } = renderSiteEmail({
@@ -348,9 +351,9 @@ export function buildCourseRefundEmail(o: CourseRefundInput): Built {
     heading: isPartial ? 'Đã hoàn tiền một phần' : 'Đã hoàn tiền cho đơn hàng của bạn',
     greeting: greetingFor(o.fullName),
     blocks: [
-      { type: 'p', text: `Yêu cầu hoàn tiền cho khoá học **${o.courseTitle.replace(/\*/g, '')}** đã được xử lý. Thông tin chi tiết:` },
+      { type: 'p', text: `Yêu cầu hoàn tiền cho khoá học **${tenKhoa.replace(/\*/g, '')}** đã được xử lý. Thông tin chi tiết:` },
       { type: 'table', rows: [
-        { label: 'Khoá học', value: o.courseTitle },
+        { label: 'Khoá học', value: tenKhoa },
         { label: 'Mã đơn hàng', value: o.orderCode, mono: true },
         { label: 'Số tiền gốc', value: vnd(o.originalAmount) },
         { label: 'Thời gian xử lý', value: vnTime(o.refundedAt) },
@@ -360,5 +363,5 @@ export function buildCourseRefundEmail(o: CourseRefundInput): Built {
     ],
     reason: 'Bạn nhận thư này vì một đơn hàng của bạn trên CuongThai.com vừa được hoàn tiền.',
   });
-  return { subject: `${isPartial ? 'Hoàn tiền một phần' : 'Hoàn tiền'} khoá học ${o.courseTitle}`, html, text };
+  return { subject: `${isPartial ? 'Hoàn tiền một phần' : 'Hoàn tiền'} khoá học ${tenKhoa}`, html, text };
 }

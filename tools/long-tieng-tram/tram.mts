@@ -16,7 +16,10 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, statfsSync, writeFileSync, appendFileSync, copyFileSync, openSync, writeSync, closeSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import nodeModule from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { BIEN_PROXY, docDauChan, locDinhDang, loiTuCong, moCongLoc, thamSoCong } from './congLoc.ts';
+import { kiemLinkCongKhai, LoiDiaChi } from './diaChiMang.ts';
 import {
   banDo, chiaDoan, chuoiAtempo, datChuan, demPhanXa, diemKhop, doDaiKhaNghi, dongSrt, duongBaoGoc, GOC_DUOI_VIET_DB, gopCau, heSoGocKhiNoi, keHoachKeoAm, kheCau, KY_TU_MOI_GIAY,
   lapKeHoach, canDichGon, demAmTiet, doNhip, nganSachDich, nghiSauCau, LECH_KHOP, locGiongGoc, NOI_CHEO, noiCheoDau, tachCauViet, timLechKhop,
@@ -151,11 +154,13 @@ async function nhipTim(ctx: Ctx | null = layCtx()): Promise<void> {
 
 // ─── Chạy lệnh (KHÔNG chặn vòng sự kiện ⇒ nhịp tim vẫn chạy khi chờ GPU) ───
 
-async function chay(cmd: string, o: { input?: string; choPhepMa?: boolean; moiDong?: (l: string) => void } = {}): Promise<{ out: string; code: number; duoi: string }> {
+async function chay(cmd: string, o: { input?: string; choPhepMa?: boolean; moiDong?: (l: string) => void; boBien?: string[] } = {}): Promise<{ out: string; code: number; duoi: string }> {
   const ctx = layCtx();
   kiemHuy();
   return new Promise((ok, hong) => {
-    const p = spawn('bash', ['-c', cmd], { detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
+    const env = { ...process.env };
+    for (const b of o.boBien ?? []) delete env[b];
+    const p = spawn('bash', ['-c', cmd], { detached: true, stdio: ['pipe', 'pipe', 'pipe'], env });
     ctx?.con.add(p);
     let out = '', duoi = '';
     p.stdout.on('data', (b: Buffer) => { const s = b.toString(); out += s; if (o.moiDong) s.split(/[\r\n]+/).forEach((l) => l.trim() && o.moiDong!(l)); });
@@ -714,6 +719,14 @@ async function lamViec1(n: NhanViec, ctx: Ctx) {
 
 const KIEU: Record<string, string> = { vi: 'video/mp4', 'vi-goc': 'video/mp4', 'srt-vi': 'application/x-subrip', 'srt-goc': 'application/x-subrip', 'thong-tin': 'application/json' };
 
+/** Lệnh bash ghi cổng lọc (đã gỡ kiểu TypeScript ⇒ `node` nào ≥ 18 cũng chạy) vào thư mục hiện tại của máy GPU. */
+function congLocChoMayGpu(): string {
+  return ['diaChiMang', 'congLoc'].map((t) => {
+    const js = nodeModule.stripTypeScriptTypes(readFileSync(path.join(DIR, `${t}.ts`), 'utf8')).replace("'./diaChiMang.ts'", "'./diaChiMang.mjs'");
+    return `echo ${Buffer.from(js).toString('base64')} | base64 -d > ${t}.mjs; `;
+  }).join('');
+}
+
 // ── 0. lấy video ──
 async function layVideo(n: NhanViec, LAM: string): Promise<string> {
   const ctx = layCtx();
@@ -731,11 +744,21 @@ async function layVideo(n: NhanViec, LAM: string): Promise<string> {
   }
   const url = n.job.url!;
   await baoTienDo('tai', 'Tải video từ link', 0);
+  // 22/12: mọi kết nối của yt-dlp đi qua cổng lọc (congLoc.ts) — link/chuyển hướng vào mạng nội bộ bị chặn ở TỪNG kết nối.
+  await kiemLinkCongKhai(url).catch((e) => {
+    if (e instanceof LoiDiaChi && e.ma === 'NOI_BO') throw new Error(loiTuCong([{ ten: new URL(url).hostname, cong: 0, lyDo: 'NOI_BO' }])!.loi);
+    if (e instanceof LoiDiaChi && e.ma === 'URL') throw new Error('Link không hợp lệ (phải là link http/https công khai, không kèm tài khoản).');
+    // Lỗi tra tên miền ⇒ để yt-dlp thử (nó có thử lại); cổng lọc vẫn kiểm từng kết nối.
+  });
   // 1080p là đủ học; ưu tiên mp4 H.264 + m4a ⇒ ghép không cần mã hoá lại (như máy chủ cục bộ của bản mẫu)
-  const thamSo = `--no-playlist -f 'bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[vcodec^=avc1][height<=1080]/bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b' --merge-output-format mp4 --newline --no-part ${YTDLP_JS}`;
+  const dinhDang = locDinhDang('bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[vcodec^=avc1][height<=1080]/bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b');
+  const thamSo = `--no-playlist -f ${q(dinhDang)} --merge-output-format mp4 --newline --no-part ${YTDLP_JS}`;
   let cuoi = '';
+  const cong = await moCongLoc({ link: url }).catch((e) => { throw new Error(`Trạm không mở được cổng lọc mạng nên không tải link (${(e as Error).message}). Bấm Thử lại sau ít phút.`); });
+  const khoa = thamSoCong(cong, LAM);
   try {
-    await chay(`${YTDLP} ${thamSo} --print-to-file '%(title)s' ${q(path.join(LAM, 'tieu-de.txt'))} -o ${q(path.join(LAM, 'vao.%(ext)s'))} ${q(url)}`, {
+    await chay(`${YTDLP} ${khoa.thamSo.map(q).join(' ')} ${thamSo} --print-to-file '%(title)s' ${q(path.join(LAM, 'tieu-de.txt'))} -o ${q(path.join(LAM, 'vao.%(ext)s'))} -- ${q(url)}`, {
+      boBien: BIEN_PROXY,
       moiDong: (l) => {
         const m = l.match(/\[download\]\s+([\d.]+)%/);
         if (m && ctx) ctx.phanTram = Math.round(+m[1]! * 0.1);
@@ -743,21 +766,30 @@ async function layVideo(n: NhanViec, LAM: string): Promise<string> {
       },
     });
   } catch (e) {
+    if (e instanceof Huy) throw e;
+    const viCong = loiTuCong(cong.chan);
+    if (cong.chan.length) log(`   cổng lọc đã chặn: ${cong.chan.slice(0, 5).map((c) => `${c.ten}:${c.cong} ${c.lyDo}`).join(', ')}`);
+    if (viCong?.noiBo || (viCong && !MAY.ssh)) throw new Error(viCong.loi);
     if (!MAY.ssh) throw new Error(`Trạm không tải được link này (${(cuoi || String((e as Error).message)).slice(0, 300)}). Hãy tải video trên máy bạn rồi kéo vào app.`);
     // YouTube có thể chặn IP máy nhà ⇒ thử MỘT lần qua máy GPU thuê (không vượt chặn gì thêm).
     log('   yt-dlp ở máy nhà hỏng ⇒ thử qua máy GPU thuê');
     await baoTienDo('tai', 'Tải video từ link (qua máy GPU thuê)', 2);
     const R = `${MAY.goc}/tai-${Date.now()}`;
+    // Cùng cổng lọc, chạy như lệnh bọc trên máy đó. Không có node / cổng không mở được ⇒ lệnh dừng TRƯỚC khi gọi yt-dlp.
     const r = await mayChay(`mkdir -p ${q(R)} && cd ${q(R)} && Y=$(command -v yt-dlp || ls /root/lt-venv/bin/yt-dlp 2>/dev/null) && [ -n "$Y" ] && ` +
-      `"$Y" ${thamSo} --print-to-file '%(title)s' tieu-de.txt -o 'vao.%(ext)s' ${q(url)} >/dev/null 2>&1 && ls vao.*`, { choPhepMa: true });
+      `command -v node >/dev/null && { ${congLocChoMayGpu()}} && ` +
+      `node congLoc.mjs chay ${q(url)} -- "$Y" ${thamSo} --print-to-file '%(title)s' tieu-de.txt -o 'vao.%(ext)s' -- ${q(url)} >/dev/null && ls vao.*`, { choPhepMa: true });
     const tep = r.out.trim().split('\n').find((x) => x.startsWith('vao.'));
     if (r.code !== 0 || !tep) {
       await mayChay(`rm -rf ${q(R)}`, { choPhepMa: true });
-      throw new Error('Trạm không tải được link này (cả máy nhà lẫn máy GPU thuê). Hãy tải video trên máy bạn rồi kéo vào app.');
+      throw new Error(loiTuCong(docDauChan(r.duoi))?.loi ?? 'Trạm không tải được link này (cả máy nhà lẫn máy GPU thuê). Hãy tải video trên máy bạn rồi kéo vào app.');
     }
     await keoVe(`${R}/${tep}`, path.join(LAM, tep));
     await keoVe(`${R}/tieu-de.txt`, path.join(LAM, 'tieu-de.txt')).catch(() => {});
     await mayChay(`rm -rf ${q(R)}`, { choPhepMa: true });
+  } finally {
+    khoa.don();
+    await cong.dong();
   }
   const f = readdirSync(LAM).find((x) => /^vao\.(mp4|mkv|webm|mov|m4v)$/i.test(x));
   if (!f) throw new Error('yt-dlp chạy xong nhưng không thấy tệp video');
@@ -1249,4 +1281,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
 }
 
 /** Cho phép thử khâu trộn ngoài vòng chính (không gọi web/GPU). */
-export const _chiDeThu = { buocTron, keoAm, quaCongGpu, viecHien, layCtx, baoTienDo, kiemHuy, Huy };
+export const _chiDeThu = { layVideo, congLocChoMayGpu, buocTron, keoAm, quaCongGpu, viecHien, layCtx, baoTienDo, kiemHuy, Huy };

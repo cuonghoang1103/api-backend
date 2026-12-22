@@ -13,6 +13,7 @@ import { noteDatabaseApi, type NoteDatabaseSummary } from '@/lib/api';
 import NoteResourcePanel from './NoteResourcePanel';
 import NoteDatabaseTable from './NoteDatabaseTable';
 import MyTasksPanel from './MyTasksPanel';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   subject: NoteSubjectFull;
@@ -38,20 +39,20 @@ export default function SubjectView({ subject, treeSubject, onChanged, onSelectN
       {/* Notes list */}
       <section className="mb-7">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">Ghi chú</h3>
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">{dn('nhieu|Ghi chú')}</h3>
           <button onClick={() => onAddNote(subject.id, null)} className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-teal-600 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-500/10 min-h-[32px]">
-            <Plus className="h-3.5 w-3.5" /> Ghi chú mới
+            <Plus className="h-3.5 w-3.5" /> {dn('Ghi chú mới')}
           </button>
         </div>
         {directNotes.length === 0 && chapters.length === 0 ? (
-          <p className="px-1 text-[12px] text-slate-500 dark:text-slate-500 dark:text-slate-600">Chưa có ghi chú nào trong môn này.</p>
+          <p className="px-1 text-[12px] text-slate-500 dark:text-slate-500 dark:text-slate-600">{dn('Chưa có ghi chú nào trong môn này.')}</p>
         ) : (
           <ul className="space-y-1">
             {directNotes.map((n) => (
               <li key={n.id}>
                 <button onClick={() => onSelectNote(n.id)} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-slate-100 dark:hover:bg-white/[0.04] min-h-[40px]">
                   <FileText className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-500" />
-                  <span className="truncate text-[13px] text-slate-800 dark:text-slate-200">{n.title || 'Không có tiêu đề'}</span>
+                  <span className="truncate text-[13px] text-slate-800 dark:text-slate-200">{n.title || dn('Không có tiêu đề')}</span>
                 </button>
               </li>
             ))}
@@ -63,7 +64,7 @@ export default function SubjectView({ subject, treeSubject, onChanged, onSelectN
                     <li key={n.id}>
                       <button onClick={() => onSelectNote(n.id)} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 pl-4 text-left hover:bg-slate-100 dark:hover:bg-white/[0.04] min-h-[40px]">
                         <FileText className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-500" />
-                        <span className="truncate text-[13px] text-slate-800 dark:text-slate-200">{n.title || 'Không có tiêu đề'}</span>
+                        <span className="truncate text-[13px] text-slate-800 dark:text-slate-200">{n.title || dn('Không có tiêu đề')}</span>
                       </button>
                     </li>
                   ))}
@@ -110,10 +111,10 @@ function SubjectDatabases({ subjectId }: { subjectId: number }) {
     if (creating) return;
     setCreating(true);
     try {
-      await noteDatabaseApi.create({ subjectId, title: 'Bảng mới' });
+      await noteDatabaseApi.create({ subjectId, title: dn('Bảng mới') });
       await load();
-      toast.success('Đã tạo bảng mới');
-    } catch { toast.error('Không tạo được bảng'); }
+      toast.success(dn('Đã tạo bảng mới'));
+    } catch { toast.error(dn('Không tạo được bảng')); }
     finally { setCreating(false); }
   };
 
@@ -135,7 +136,7 @@ function SubjectDatabases({ subjectId }: { subjectId: number }) {
     // một lượt gọi nhẹ hơn hẳn việc nuôi thêm một tầng nhớ đệm.
     void noteDatabaseApi.listTemplates()
       .then((res) => setTemplates(res.data.data))
-      .catch(() => toast.error('Không tải được danh sách mẫu'));
+      .catch(() => toast.error(dn('Không tải được danh sách mẫu')));
   };
 
   const useTemplate = async (key: string) => {
@@ -145,7 +146,7 @@ function SubjectDatabases({ subjectId }: { subjectId: number }) {
       setTemplates(null);
       await load();
     } catch {
-      toast.error('Không dựng được bảng từ mẫu');
+      toast.error(dn('Không dựng được bảng từ mẫu'));
     } finally { setCreating(false); }
   };
 
@@ -155,27 +156,27 @@ function SubjectDatabases({ subjectId }: { subjectId: number }) {
       await noteDatabaseApi.createTaskWorkspace(subjectId);
       await load();
     } catch {
-      toast.error('Không dựng được bộ quản lý công việc');
+      toast.error(dn('Không dựng được bộ quản lý công việc'));
     } finally { setCreating(false); }
   };
 
   return (
     <section className="mb-8">
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cơ sở dữ liệu</h2>
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{dn('Cơ sở dữ liệu')}</h2>
         <button
           onClick={create}
           disabled={creating}
           className="flex min-h-8 items-center gap-1 rounded-md px-2 py-1 text-[11px] text-teal-600 hover:bg-teal-100 disabled:opacity-50 dark:hover:bg-teal-500/10 dark:text-teal-300"
         >
-          <Plus className="h-3 w-3" aria-hidden="true" /> Bảng mới
+          <Plus className="h-3 w-3" aria-hidden="true" /> {dn('Bảng mới')}
         </button>
         <button
           type="button"
           onClick={openTemplates}
           className="flex min-h-8 items-center gap-1 rounded-md px-2 py-1 text-[11px] text-indigo-600 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-500/10"
         >
-          <Sparkles className="h-3 w-3" aria-hidden="true" /> Dùng mẫu
+          <Sparkles className="h-3 w-3" aria-hidden="true" /> {dn('Dùng mẫu')}
         </button>
       </div>
 
@@ -204,7 +205,7 @@ function SubjectDatabases({ subjectId }: { subjectId: number }) {
             onClick={() => setTemplates(null)}
             className="col-span-full rounded px-2 py-1 text-[11px] text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"
           >
-            Đóng
+            {dn('Đóng')}
           </button>
         </div>
       )}
@@ -220,13 +221,13 @@ function SubjectDatabases({ subjectId }: { subjectId: number }) {
           className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-teal-400/60 px-3 py-3 text-[12.5px] text-teal-700 hover:bg-teal-50 disabled:opacity-50 dark:text-teal-300 dark:hover:bg-teal-500/10"
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          Dựng sẵn bộ quản lý công việc (Dự án ↔ Công việc, đã nối tiến độ và cảnh báo trễ hạn)
+          {dn('Dựng sẵn bộ quản lý công việc (Dự án ↔ Công việc, đã nối tiến độ và cảnh báo trễ hạn)')}
         </button>
       )}
       {loading ? (
-        <p className="text-[13px] text-slate-500">Đang tải…</p>
+        <p className="text-[13px] text-slate-500">{dn('Đang tải…')}</p>
       ) : databases.length === 0 ? (
-        <p className="text-[13px] text-slate-500">Chưa có bảng nào trong môn này.</p>
+        <p className="text-[13px] text-slate-500">{dn('Chưa có bảng nào trong môn này.')}</p>
       ) : (
         <div className="space-y-4">
           {databases.map((database) => (

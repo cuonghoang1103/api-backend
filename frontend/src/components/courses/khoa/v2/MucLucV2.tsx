@@ -25,12 +25,11 @@ import type { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
 import {
   giaiMa,
   tachSoChuong,
-  thoiLuongChuong,
-  thoiLuongGio,
   thoiLuongVideo,
   type BoChuKhoaV2,
 } from './chuKhoaV2';
 import v2s from './v2.module.css';
+import { chuTongVideo, gioPhut } from '@/lib/thoiLuongKhoa';
 
 export interface MucLucV2Props {
   course: Course;
@@ -110,13 +109,16 @@ export function MucLucV2({
     });
   }, [course.id, course.isEnrolled, sections, tienDo, baiXong, setExpandedSections]);
 
+  const laHocThu = (id: number) =>
+    !course.isEnrolled && sections.some((sec) => sec.lessons?.some((l) => l.id === id && l.isFreePreview));
+
   const moTatCa = expandedSections.size < sections.length;
   // Số chương: dùng số trong tiền tố tiêu đề ("Chương 3 — …") chỉ khi MỌI chương đều có; lẫn lộn (môn Academy có cả
   // "📚 Tài liệu", "Section 0", "Chương 1"…) ⇒ đánh số liên tục để không ra dãy 0, 2, 3 … 20, 1, 2.
   const soTuTieuDe = sections.map((sec) => tachSoChuong(giaiMa(pickLang(sec.title, locale))).so);
   const moiChuongCoSo = soTuTieuDe.every((so) => so != null);
   const batDauTu = soTuTieuDe[0] === 0 ? 0 : 1;
-  const gioSub = thoiLuongGio(giayVideo, nn);
+  const gioSub = sapRaMat ? '' : chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, nn);
   const soDaXong =
     baiXong.size > 0
       ? baiXong.size
@@ -127,7 +129,7 @@ export function MucLucV2({
   const dongPhu = [
     soChuong > 0 ? t.soChuong(soChuong) : '',
     soBai > 0 ? (sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai)) : '',
-    gioSub ? t.videoDai(gioSub) : '',
+    gioSub,
     course.isEnrolled && !sapRaMat && soBai > 0 ? c.daXongTrenTong(soDaXong, soBai) : '',
   ]
     .filter(Boolean)
@@ -175,7 +177,7 @@ export function MucLucV2({
         />
       );
     }
-    if (lesson.videoDurationSeconds > 0) {
+    if (lesson.coVideo ?? lesson.videoDurationSeconds > 0) {
       return (
         <PlayCircle
           size={16}
@@ -254,7 +256,7 @@ export function MucLucV2({
             const giayChuong =
               section.totalDurationSeconds ||
               baiChuong.reduce((tg, l) => tg + (l.videoDurationSeconds || 0), 0);
-            const tlChuong = !sapRaMat ? thoiLuongChuong(giayChuong, nn) : '';
+            const tlChuong = !sapRaMat ? gioPhut(giayChuong, nn) : '';
             const locked = Boolean(section.isLocked && !course.hasPaidAccess && !course.isAdmin);
             const panelId = `chuong-v2-${section.id}`;
 
@@ -293,7 +295,7 @@ export function MucLucV2({
                       {ten}
                     </span>
 
-                    <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-ct-xs tabular-nums text-ct-text-3">
+                    <span className="flex shrink-0 flex-wrap items-center justify-end gap-x-1 whitespace-nowrap text-ct-xs tabular-nums text-ct-text-3 max-sm:max-w-[6.5rem]">
                       {soBaiChuong > 0 && (
                         <span>
                           {course.isEnrolled && !sapRaMat && baiChuong.length > 0
@@ -302,8 +304,9 @@ export function MucLucV2({
                         </span>
                       )}
                       {tlChuong && (
-                        <span className="hidden sm:inline">
-                          {soBaiChuong > 0 ? `· ${tlChuong}` : tlChuong}
+                        <span>
+                          {soBaiChuong > 0 && <span className="hidden sm:inline">· </span>}
+                          {tlChuong}
                         </span>
                       )}
                       {locked && (
@@ -335,12 +338,16 @@ export function MucLucV2({
                   >
                     {baiChuong.map((lesson) => {
                       const tenBai = giaiMa(pickLang(lesson.title, locale));
-                      const moDuoc = coQuyenHoc && !locked && !sapRaMat;
+                      const hocThu = Boolean(!sapRaMat && lesson.isFreePreview && !course.isEnrolled);
+                      const moDuoc = (coQuyenHoc && !locked && !sapRaMat) || hocThu;
                       const thoiLuongBai =
-                        !sapRaMat && lesson.videoDurationSeconds >= 60
-                          ? thoiLuongVideo(lesson.videoDurationSeconds, nn)
-                          : '';
-                      const hienHocThu = Boolean(!sapRaMat && lesson.isFreePreview && !course.isEnrolled);
+                        sapRaMat
+                          ? ''
+                          : lesson.videoDurationSeconds > 0
+                            ? thoiLuongVideo(lesson.videoDurationSeconds, nn)
+                            : lesson.chiThamKhao && lesson.lessonType !== 'QUIZ'
+                              ? t.videoThamKhao
+                              : '';
 
                       const noiDung = (
                         <>
@@ -355,14 +362,15 @@ export function MucLucV2({
                           >
                             {tenBai}
                           </span>
-                          {(hienHocThu || thoiLuongBai || locked) && (
+                          {(hocThu || thoiLuongBai || !moDuoc) && (
                             <span className="flex shrink-0 items-center gap-2 text-ct-xs tabular-nums text-ct-text-3">
-                              {hienHocThu && <Badge tone="accent">{t.hocThu}</Badge>}
+                              {hocThu && <Badge tone="accent">{t.hocThu}</Badge>}
                               {thoiLuongBai && <span>{thoiLuongBai}</span>}
-                              {locked && (
+                              {!moDuoc && !sapRaMat && (
                                 <Lock
                                   size={14}
                                   role="img"
+                                  aria-hidden={false}
                                   aria-label={t.khoa}
                                   className="shrink-0"
                                 />
@@ -434,7 +442,7 @@ export function MucLucV2({
           lang={nn}
           yeuCau={requirementsList}
           hocDuoc={whatYouLearnList}
-          nhanVao={coQuyenHoc ? undefined : k.dangKyDeHoc}
+          nhanVao={(id) => (coQuyenHoc || laHocThu(id) ? undefined : k.dangKyDeHoc)}
           onVaoHoc={onMoBaiSoDo}
           moToanMan
           onDong={() => setMoSoDo(false)}

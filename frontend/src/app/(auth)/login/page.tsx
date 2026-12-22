@@ -15,11 +15,15 @@ import { authApi } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { NutDangNhapMxh } from '@/components/auth/NutDangNhapMxh';
 import { Button, Card, Input } from '@/components/ui';
+import { CHU_DANG_NHAP, cauLoi, loiTuMayChu } from '@/components/auth/chuDangNhap';
+import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
+import { useTranslation } from '@/context/LocaleContext';
 import type { AuthResponse } from '@/types';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const loginSchema = z.object({
-  username: z.string().min(1, 'Username is required'),
-  password: z.string().min(1, 'Password is required'),
+  username: z.string().min(1, 'tenTrong'),
+  password: z.string().min(1, 'mkTrong'),
 });
 
 // Named ...Values, not LoginForm: the component below is already called
@@ -38,6 +42,9 @@ function isAdminRole(roles: string[]): boolean {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { locale, isLoaded } = useTranslation();
+  const laVi = locale === 'vi';
+  const t = CHU_DANG_NHAP[laVi ? 'vi' : 'en'];
   /**
    * Đường quay về sau khi OAuth xong.
    *
@@ -51,7 +58,8 @@ function LoginForm() {
     const sp = new URLSearchParams(window.location.search);
     const cong = sp.get('dt_cong');
     const nonce = sp.get('dt_nonce');
-    if (!cong || !nonce) return '/oauth-callback';
+    // Đăng nhập web: mang theo trang cần quay về — trước 22/12/2026 rơi mất ⇒ Google/GitHub/Apple luôn về /feed.
+    if (!cong || !nonce) return kemQuayVe('/oauth-callback', duongQuayVe(sp), 'redirect');
     return `/oauth-callback?dt_cong=${encodeURIComponent(cong)}&dt_nonce=${encodeURIComponent(nonce)}`;
   };
 
@@ -96,21 +104,19 @@ function LoginForm() {
     defaultValues: { username: '', password: '' },
   });
 
-  const redirect = searchParams.get('callbackUrl') || searchParams.get('redirect');
+  const redirect = duongQuayVe(searchParams);
   const loginError = searchParams.get('error');
+  const daBao = useRef<string | null>(null);
 
   useEffect(() => {
-    if (loginError === 'session_expired') {
-      // lib/hetPhien.ts: vắng mặt lâu ⇒ cookie phiên hết hạn ⇒ đăng xuất gọn rồi đưa về đây (kèm redirect về trang cũ).
-      toast.info('Phiên đăng nhập đã hết hạn vì lâu bạn chưa vào. Đăng nhập lại là tiếp tục đúng trang đang xem.');
-    } else if (loginError === 'login_required') {
-      toast.error('Vui lòng đăng nhập để vào khoá học');
-    } else if (loginError === 'not_admin') {
-      toast.error('Bạn không có quyền truy cập trang quản trị');
-    } else if (loginError === 'account_blocked') {
-      toast.error('Tài khoản của bạn đã bị khoá hoặc vô hiệu hoá. Liên hệ quản trị viên để được hỗ trợ.');
-    }
-  }, [loginError]);
+    // Chờ biết ngôn ngữ web (đọc cookie sau khi gắn) rồi mới báo, và mỗi lỗi chỉ báo một lần.
+    if (!isLoaded || !loginError || daBao.current === loginError) return;
+    const cau = t.thongBao[loginError as keyof typeof t.thongBao];
+    if (!cau) return;
+    daBao.current = loginError;
+    // session_expired — lib/hetPhien.ts: vắng mặt lâu ⇒ cookie phiên hết hạn ⇒ đăng xuất gọn rồi đưa về đây (kèm redirect về trang cũ).
+    if (loginError === 'session_expired') toast.info(cau); else toast.error(cau);
+  }, [loginError, isLoaded, t]);
 
   // Fetch CAPTCHA config (best-effort). If disabled, just skip widget.
   useEffect(() => {
@@ -167,11 +173,7 @@ function LoginForm() {
 
       if (!loginRes.ok || !loginData.success) {
         const errorCode = loginData.code;
-        const errorMsg =
-          loginData.message ||
-          (loginRes.status === 429
-            ? 'Too many login attempts. Please wait a moment and try again.'
-            : 'Incorrect username or password.');
+        const errorMsg = loiTuMayChu(t, laVi, loginRes.status, loginData);
 
         setBackendError(errorMsg);
         toast.error(errorMsg);
@@ -180,7 +182,7 @@ function LoginForm() {
         if (errorCode === 'EMAIL_NOT_VERIFIED') {
           const email = loginData.data?.email || data.username;
           setTimeout(() => {
-            router.push(`/verify-otp?email=${encodeURIComponent(email)}&resend=1`);
+            router.push(`/verify-otp?email=${encodeURIComponent(email)}&resend=1${redirect ? `&callbackUrl=${encodeURIComponent(redirect)}` : ''}`);
           }, 1500);
         }
         return;
@@ -237,24 +239,16 @@ function LoginForm() {
       // ─── Step 5: Redirect based on role ─────────────────────────
       const isAdmin = isAdminRole(profileRoles);
       // "/" is now the marketing landing; signed-in users belong on their feed.
-      let dest = '/feed';
-      if (isAdmin) {
-        dest = '/admin';
-      } else if (redirect && /^\/(?!\/)/.test(redirect)) {
-        // Only honour the callback if it's a relative internal path,
-        // not a full URL (open-redirect protection: something
-        // like //evil.com would otherwise bounce the user off-site
-        // after they sign in).
-        dest = redirect;
-      }
+      // `redirect` đã qua `duongNoiBo` (chống open redirect) — có thì luôn thắng, kể cả với admin.
+      const dest = redirect ?? (isAdmin ? '/admin' : '/feed');
 
-      toast.success(`Welcome, ${data.username}!`);
+      toast.success(t.xinChao(data.username));
 
       // Hard navigation - replaces login page in history so back button doesn't return here
       window.location.replace(dest);
     } catch (err: unknown) {
-      const error = err as Error;
-      const msg = error?.message || 'Something went wrong. Please try again.';
+      console.error('[login]', err); // thông báo kỹ thuật ("Failed to fetch") không giúp gì người đăng nhập
+      const msg = t.loi.chung;
       setBackendError(msg);
       toast.error(msg);
     } finally {
@@ -279,9 +273,9 @@ function LoginForm() {
             />
           </Link>
           <h1 className="font-ct-heading text-ct-h2 text-ct-text">
-            Welcome Back
+            {t.chao}
           </h1>
-          <p className="text-ct-sm text-ct-text-2 mt-2">Sign in to continue with CuongThai</p>
+          <p className="text-ct-sm text-ct-text-2 mt-2">{t.chaoPhu}</p>
         </div>
 
         <Card padding="none" className="p-6 sm:p-8">
@@ -293,26 +287,26 @@ function LoginForm() {
             )}
 
             <Input
-              label="Username"
+              label={t.tenDangNhap}
               type="text"
-              placeholder="Enter your username"
+              placeholder={t.nhapTen}
               autoComplete="username"
-              error={errors.username?.message}
+              error={cauLoi(t, errors.username?.message)}
               {...register('username')}
             />
 
             <Input
-              label="Password"
+              label={t.matKhau}
               type={showPassword ? 'text' : 'password'}
-              placeholder="Enter your password"
+              placeholder={t.nhapMatKhau}
               autoComplete="current-password"
-              error={errors.password?.message}
+              error={cauLoi(t, errors.password?.message)}
               className="pr-12"
               rightSlot={
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? t.anMk : t.hienMk}
                   className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-ct-sm text-ct-text-3 hover:text-ct-text transition-colors ct-focus"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -326,7 +320,7 @@ function LoginForm() {
                 href="/forgot-password"
                 className="text-ct-sm text-ct-accent-text hover:underline underline-offset-4 font-medium"
               >
-                Forgot password?
+                {t.quenMk}
               </Link>
             </div>
 
@@ -343,7 +337,7 @@ function LoginForm() {
             )}
             {captchaError && (
               <p className="text-ct-danger text-ct-sm text-center">
-                CAPTCHA verification failed. Please try again.
+                {t.captcha}
               </p>
             )}
 
@@ -355,7 +349,7 @@ function LoginForm() {
               loading={isLoading}
               disabled={!captchaReady}
             >
-              {isLoading ? 'Signing in...' : 'Sign In'}
+              {isLoading ? t.dangDangNhap : t.dangNhap}
             </Button>
           </form>
 
@@ -364,26 +358,26 @@ function LoginForm() {
               <div className="w-full border-t border-ct-border" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-ct-surface px-3 text-ct-xs text-ct-text-3">or continue with</span>
+              <span className="bg-ct-surface px-3 text-ct-xs text-ct-text-3">{t.hoacDangNhap}</span>
             </div>
           </div>
 
           <NutDangNhapMxh callbackUrl={duongVe} />
 
           <p className="text-center text-ct-text-2 text-ct-sm mt-6">
-            Don&apos;t have an account?{' '}
+            {t.chuaCo}{' '}
             <Link
-              href="/register"
+              href={kemQuayVe('/register', redirect)}
               className="text-ct-accent-text hover:underline underline-offset-4 font-medium"
             >
-              Sign Up
+              {t.dangKy}
             </Link>
           </p>
         </Card>
 
         <p className="text-center mt-6">
           <Link href="/" className="text-ct-sm text-ct-text-3 hover:text-ct-text transition-colors">
-            Back to Home
+            {t.veTrangChu}
           </Link>
         </p>
       </motion.div>
@@ -400,6 +394,7 @@ function LoginFallback() {
 }
 
 export default function LoginPage() {
+  useTieuDeTab('Đăng nhập', 'Login');
   return (
     <Suspense fallback={<LoginFallback />}>
       <LoginForm />

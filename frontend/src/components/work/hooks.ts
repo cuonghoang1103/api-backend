@@ -15,6 +15,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePathname, useRouter } from 'next/navigation';
 import { connectSocket } from '@/lib/socket';
 import { workApi, type ProjectConfig, type WorkEvent, type WorkStatus } from '@/lib/work-api';
+import { laLoiTam, thuLaiNeuTam } from '@/lib/loiTam';
+import { wt } from '@/components/work/i18n';
 import type { SubmitGateConfig } from '@/lib/work-submit-api';
 
 export const wk = {
@@ -76,7 +78,7 @@ export function useProject(slug: string, key: string) {
     queryKey: wk.resolve(slug, key),
     queryFn: () => workApi.resolve(slug, key),
     staleTime: Infinity,
-    retry: false,
+    retry: thuLaiNeuTam(2),
   });
   const pid = resolved.data?.projectId;
   const config = useQuery({
@@ -94,8 +96,13 @@ export function useProject(slug: string, key: string) {
   useEffect(() => {
     if (clientView && !portalPath) router.replace(`/work/${slug}/${key}/portal`);
   }, [clientView, portalPath, router, slug, key]);
-  return { pid, config: config.data, isLoading: resolved.isLoading || (!!pid && config.isLoading) || (clientView && !portalPath), error: resolved.error ?? config.error };
+  // Đã có dữ liệu mà lần làm tươi hỏng TẠM (mất mạng / 429 / 5xx) ⇒ giữ trang đang mở, không thay bằng màn lỗi.
+  const loi = resolved.error ?? config.error;
+  return { pid, config: config.data, isLoading: resolved.isLoading || (!!pid && config.isLoading) || (clientView && !portalPath), error: config.data && laLoiTam(loi) ? null : loi };
 }
+
+/** Tiêu đề màn lỗi của trang dự án: lỗi tạm thì nói "chưa tải được", chỉ 403/404 mới nói "không tìm thấy". */
+export const projectErrorTitle = (error: unknown): string => wt(laLoiTam(error) ? 'common.projectLoadFailed' : 'common.projectNotFound');
 
 /** Tra cứu nhanh theo id — dùng ở mọi thẻ trên board nên phải tính một lần. */
 export function useLookups(cfg: ProjectConfig | undefined) {
@@ -173,8 +180,14 @@ export function useProjectRealtime(pid: number | undefined, onEvent?: (e: WorkEv
     let socket: Awaited<ReturnType<typeof connectSocket>> | null = null;
     const join = () => socket?.emit('work:join', pid, () => {});
     // Mất kết nối rồi nối lại thì phòng đã mất — vào lại, và tải lại vì có thể đã lỡ sự kiện.
+    const voLuc = Date.now();
+    let daDut = false;
+    const onDisconnect = () => { daDut = true; };
     const onReconnect = () => {
       join();
+      // 'connect' của chính lần nối đầu (socket vừa thay vì làm mới phiên): board mới tải xong, không có gì để lỡ (WEB-41).
+      if (!daDut && Date.now() - voLuc < 5_000) return;
+      daDut = false;
       queue(wk.board(pid));
       queue(wk.issues(pid));
     };
@@ -250,6 +263,7 @@ export function useProjectRealtime(pid: number | undefined, onEvent?: (e: WorkEv
         join();
         s.on('work:event', handler);
         s.on('connect', onReconnect);
+        s.on('disconnect', onDisconnect);
       })
       .catch(() => {});
     return () => {
@@ -258,6 +272,7 @@ export function useProjectRealtime(pid: number | undefined, onEvent?: (e: WorkEv
         socket.emit('work:leave', pid);
         socket.off('work:event', handler);
         socket.off('connect', onReconnect);
+        socket.off('disconnect', onDisconnect);
       }
     };
   }, [pid, queue]);

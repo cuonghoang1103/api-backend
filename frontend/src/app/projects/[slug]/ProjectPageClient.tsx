@@ -469,7 +469,7 @@ export default function ProjectDetailPage() {
  {/* An EN reader on an untranslated project gets told why the
      text below is Vietnamese, instead of quietly wondering. */}
  {showingViFallback && (
- <span className="ml-2 px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-400/10 text-tone-amber border border-amber-400/25">
+ <span className="ml-2 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-400/10 text-tone-amber border border-amber-400/25">
  Vietnamese only — English translation not available yet
  </span>
  )}

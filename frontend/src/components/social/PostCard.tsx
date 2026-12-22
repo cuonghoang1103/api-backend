@@ -49,6 +49,7 @@ import ProAvatarRing, { ProTag } from '@/components/common/ProAvatarRing';
 import ThanhHanhDongFB from '@/components/social/ThanhHanhDongFB';
 import LuoiAnhFB from '@/components/social/LuoiAnhFB';
 import { NhungFacebook, NhungYouTube, timLinkFacebook, timLinkYouTube } from '@/components/social/NhungNgoai';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 const VISIBILITY_META: Record<string, { icon: any; label: string; color: string }> = {
   PUBLIC: { icon: Globe, label: 'Công khai', color: '#94a3b8' },
@@ -1086,6 +1087,7 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
           {/* More menu */}
           <div className="relative flex-shrink-0">
             <button
+              aria-label="Tuỳ chọn bài viết / Post options"
               className="rounded-xl p-2 transition-colors"
               style={{ color: 'var(--text-muted)' }}
               onClick={(e) => {
@@ -4013,12 +4015,7 @@ function SendToMessengerModal({
                           className="flex w-full items-center gap-3 px-5 py-3 text-left transition-colors bg-theme-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-400 disabled:opacity-60"
                         >
                           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-neon-violet/40 to-neon-pink/40 text-sm font-bold text-white">
-                            {peer?.avatarUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={peer.avatarUrl} alt="" className="h-full w-full object-cover" />
-                            ) : (
-                              <span>{(peer?.displayName || peer?.username || '?').charAt(0).toUpperCase()}</span>
-                            )}
+                            <AnhDaiDien src={peer?.avatarUrl} alt="" className="h-full w-full object-cover" thay={<span>{(peer?.displayName || peer?.username || '?').charAt(0).toUpperCase()}</span>} />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-semibold text-text-primary">

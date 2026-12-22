@@ -12,9 +12,12 @@ import { authApi } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { toast } from 'sonner';
 import { OtpInput } from '@/components/OtpInput';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU_QUEN_MK, loiApi, loiMatKhau } from './chu';
 
 const schema = z.object({
-  email: z.string().min(1, 'Email is required').email('Invalid email address'),
+  // Thông điệp là KHOÁ trong bảng chữ — dịch lúc hiện, để đổi ngôn ngữ thì lỗi đang hiện đổi theo.
+  email: z.string().min(1, 'emailTrong').email('emailSai'),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -23,6 +26,8 @@ type Stage = 'email' | 'otp' | 'newpass' | 'success';
 
 export function ForgotPasswordForm() {
   const router = useRouter();
+  const { locale } = useTranslation();
+  const t = CHU_QUEN_MK[locale];
   const [stage, setStage] = useState<Stage>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -79,12 +84,9 @@ export function ForgotPasswordForm() {
       const ttl = (res.data as { ttl?: number })?.ttl ?? 600;
       setCountdown(ttl);
       setStage('otp');
-      toast.success(`Mã OTP đã được gửi đến ${data.email}`);
+      toast.success(t.daGui(data.email));
     } catch (err: unknown) {
-      const e = err as { response?: { data?: { message?: string } } };
-      const msg = e.response?.data?.message || 'Không thể gửi mã. Vui lòng thử lại.';
-      setError(msg);
-      toast.error(msg);
+      setError(loiApi(t, err, t.loiGui).cau);
     } finally {
       setIsLoading(false);
     }
@@ -98,9 +100,9 @@ export function ForgotPasswordForm() {
       const ttl = (res.data as { ttl?: number })?.ttl ?? 600;
       setCountdown(ttl);
       setResendCount((c) => c + 1);
-      toast.success('Đã gửi lại mã OTP');
-    } catch {
-      toast.error('Không thể gửi lại mã');
+      toast.success(t.daGuiLai);
+    } catch (err: unknown) {
+      toast.error(loiApi(t, err, t.loiGui).cau);
     } finally {
       setIsLoading(false);
     }
@@ -116,42 +118,19 @@ export function ForgotPasswordForm() {
   const onSubmitNewPassword = async () => {
     setError('');
 
-    if (newPassword.length < 12) {
-      setError('Mật khẩu phải có ít nhất 12 ký tự');
-      return;
-    }
-    if (!/[A-Z]/.test(newPassword)) {
-      setError('Mật khẩu phải có ít nhất 1 chữ hoa');
-      return;
-    }
-    if (!/[a-z]/.test(newPassword)) {
-      setError('Mật khẩu phải có ít nhất 1 chữ thường');
-      return;
-    }
-    if (!/[0-9]/.test(newPassword)) {
-      setError('Mật khẩu phải có ít nhất 1 chữ số');
-      return;
-    }
-    if (!/[^A-Za-z0-9]/.test(newPassword)) {
-      setError('Mật khẩu phải có ít nhất 1 ký tự đặc biệt');
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError('Mật khẩu xác nhận không khớp');
-      return;
-    }
+    const loi = loiMatKhau(newPassword, confirmPassword);
+    if (loi) { setError(t.loiMk[loi]); return; }
 
     setIsLoading(true);
     try {
       await authApi.resetPasswordOtp({ email, code, newPassword });
       setStage('success');
-      toast.success('Đặt lại mật khẩu thành công!');
+      toast.success(t.daDatLai);
       setTimeout(() => router.push('/login'), 3000);
     } catch (err: unknown) {
-      const e = err as { response?: { data?: { message?: string } } };
-      const msg = e.response?.data?.message || 'Đặt lại mật khẩu thất bại';
-      setError(msg);
-      if (e.response?.data?.message?.includes('Mã')) {
+      const { cau, maSai } = loiApi(t, err, t.loiDatLai);
+      setError(cau);
+      if (maSai) {
         setStage('otp');
         setCode('');
       }
@@ -167,7 +146,7 @@ export function ForgotPasswordForm() {
   };
 
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center px-4 py-8">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4 py-8">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-[150px]" />
@@ -183,33 +162,34 @@ export function ForgotPasswordForm() {
             <img src="/images/avatar.png" alt="CuongHoang" className="w-16 h-16 mx-auto rounded-2xl object-cover mb-4" />
           </Link>
           <h1 className="text-3xl font-heading font-bold text-text-primary">
-            {stage === 'success' ? 'Thành công!' : 'Forgot Password'}
+            {stage === 'success' ? t.xong : t.tieuDe}
           </h1>
           <p className="text-text-secondary mt-2">
-            {stage === 'email' && 'Enter your email to receive a 6-digit code'}
-            {stage === 'otp' && 'Nhập mã 6 số đã được gửi đến email của bạn'}
-            {stage === 'newpass' && 'Tạo mật khẩu mới cho tài khoản'}
-            {stage === 'success' && 'Mật khẩu đã được đặt lại thành công'}
+            {t.moTa[stage]}
           </p>
         </div>
 
-        <div className="bg-darkcard border border-darkborder rounded-2xl p-8">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8">
           {stage === 'email' && (
             <form onSubmit={handleSubmit(onSubmitEmail)} className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-text-primary mb-2">Email</label>
+                <label htmlFor="fp-email" className="block text-sm font-medium text-text-primary mb-2">Email</label>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
                   <input
                     {...register('email')}
+                    id="fp-email"
                     type="email"
+                    autoComplete="email"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'fp-email-loi' : undefined}
                     placeholder="you@example.com"
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
                   />
                 </div>
-                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
+                {errors.email && <p id="fp-email-loi" role="alert" className="text-tone-red text-sm mt-1">{errors.email.message === 'emailTrong' ? t.emailTrong : t.emailSai}</p>}
               </div>
-              {error && <p className="text-red-500 text-sm">{error}</p>}
+              {error && <p role="alert" className="text-tone-red text-sm">{error}</p>}
 
               {captchaEnabled && captchaSiteKey && (
                 <div className="flex justify-center">
@@ -223,8 +203,8 @@ export function ForgotPasswordForm() {
                 </div>
               )}
               {captchaError && (
-                <p className="text-red-400 text-sm text-center">
-                  CAPTCHA verification failed. Please try again.
+                <p className="text-tone-red text-sm text-center">
+                  {t.captcha}
                 </p>
               )}
 
@@ -234,7 +214,7 @@ export function ForgotPasswordForm() {
                 className="w-full py-3.5 bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
-                {isLoading ? 'Đang gửi...' : 'Gửi mã OTP'}
+                {isLoading ? t.dangGui : t.guiMa}
               </button>
             </form>
           )}
@@ -250,21 +230,21 @@ export function ForgotPasswordForm() {
                 error={error}
               />
               <div className="mt-6 text-center">
-                <p className="text-text-muted text-sm mb-2">Không nhận được mã?</p>
+                <p className="text-text-muted text-sm mb-2">{t.khongNhan}</p>
                 <button
                   onClick={handleResend}
                   disabled={countdown > 0 || resendCount >= 3}
-                  className="inline-flex items-center gap-2 text-sm text-neon-violet hover:text-neon-indigo transition-colors disabled:text-text-muted disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 text-sm text-tone-violet hover:text-tone-violet transition-colors disabled:text-text-muted disabled:cursor-not-allowed"
                 >
                   {countdown > 0 ? (
                     <>
                       <Clock className="w-4 h-4" />
-                      Gửi lại sau {formatCountdown(countdown)}
+                      {t.guiLaiSau(formatCountdown(countdown))}
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      Gửi lại mã
+                      {t.guiLai}
                     </>
                   )}
                 </button>
@@ -273,7 +253,7 @@ export function ForgotPasswordForm() {
                 onClick={() => { setStage('email'); setCode(''); setError(''); }}
                 className="mt-4 w-full text-sm text-text-muted hover:text-text-primary transition-colors"
               >
-                ← Đổi email khác
+                {t.doiEmail}
               </button>
             </>
           )}
@@ -281,39 +261,42 @@ export function ForgotPasswordForm() {
           {stage === 'newpass' && (
             <form onSubmit={(e) => { e.preventDefault(); onSubmitNewPassword(); }} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-text-primary mb-2">Mật khẩu mới</label>
+                <label htmlFor="fp-mk" className="block text-sm font-medium text-text-primary mb-2">{t.mkMoi}</label>
                 <div className="relative">
                   <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
                   <input
+                    id="fp-mk"
                     type="password"
+                    autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => { setNewPassword(e.target.value); setError(''); }}
-                    placeholder="At least 12 characters"
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
+                    placeholder={t.goiYMk}
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-primary mb-2">Xác nhận mật khẩu</label>
+                <label htmlFor="fp-mk2" className="block text-sm font-medium text-text-primary mb-2">{t.mkLai}</label>
                 <div className="relative">
                   <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
                   <input
+                    id="fp-mk2"
                     type="password"
+                    autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Confirm password"
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
                   />
                 </div>
               </div>
-              {error && <p className="text-red-500 text-sm">{error}</p>}
+              {error && <p role="alert" className="text-tone-red text-sm">{error}</p>}
               <button
                 type="submit"
                 disabled={isLoading}
                 className="w-full py-3.5 bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-semibold rounded-xl hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isLoading && <Loader2 className="w-5 h-5 animate-spin" />}
-                {isLoading ? 'Đang xử lý...' : 'Đặt lại mật khẩu'}
+                {isLoading ? t.dangXuLy : t.datLai}
               </button>
             </form>
           )}
@@ -321,14 +304,14 @@ export function ForgotPasswordForm() {
           {stage === 'success' && (
             <div className="text-center space-y-4">
               <div className="w-16 h-16 mx-auto rounded-full bg-green-500/10 flex items-center justify-center">
-                <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-8 h-8 text-tone-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <p className="text-text-secondary">Mật khẩu của bạn đã được đặt lại.</p>
-              <p className="text-text-muted text-sm">Tự động chuyển sang trang đăng nhập sau 3 giây...</p>
+              <p className="text-text-secondary">{t.daDatLai}</p>
+              <p className="text-text-muted text-sm">{t.tuChuyen}</p>
               <Link href="/login" className="inline-block w-full py-3 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-semibold">
-                Đăng nhập ngay
+                {t.dangNhapNgay}
               </Link>
             </div>
           )}
@@ -337,7 +320,7 @@ export function ForgotPasswordForm() {
         <p className="text-center text-text-muted text-sm mt-6">
           <Link href="/login" className="inline-flex items-center gap-1 hover:text-text-primary transition-colors">
             <ArrowLeft className="w-4 h-4" />
-            Back to Sign In
+            {t.veDangNhap}
           </Link>
         </p>
       </motion.div>

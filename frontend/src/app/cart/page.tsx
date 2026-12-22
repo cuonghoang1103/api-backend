@@ -11,6 +11,8 @@ import {
   BookOpen, Package, Loader2,
 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
+import { pickLang } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 import StarRating from '@/components/shop/StarRating';
 
 function formatPrice(price: number): string {
@@ -22,6 +24,7 @@ function formatPrice(price: number): string {
 }
 
 export default function CartPage() {
+  const { locale } = useTranslation();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
 
@@ -227,7 +230,7 @@ export default function CartPage() {
                         {item.product.thumbnail ? (
                           <Image
                             src={item.product.thumbnail}
-                            alt={item.course?.title || 'Khóa học'}
+                            alt={pickLang(item.course?.title, locale) || 'Khóa học'}
                             fill
                             className="object-cover"
                           />
@@ -244,7 +247,7 @@ export default function CartPage() {
                             href={`/academy/courses/${item.course?.slug}`}
                             className="font-heading font-bold text-text-primary hover:text-neon-violet transition-colors text-sm sm:text-base leading-tight"
                           >
-                            {item.course?.title}
+                            {pickLang(item.course?.title, locale)}
                           </Link>
                           <button
                             onClick={() => removeItem(item.id)}

@@ -22,6 +22,7 @@
  *     câu), nên ai đã hỏi một chip ở Phòng thi thì người luyện chương nhận
  *     ngay câu trả lời đó, và ngược lại.
  */
+import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
@@ -102,12 +103,10 @@ async function assertAiReady(userId: number) {
 
 /** Bóc HTML về text thuần cho ngữ cảnh. */
 function plain(html: string | null | undefined, cap = 6000): string {
-  return String(html || '')
+  return giaiMaThucThe(String(html || '')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|pre|tr|div)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(RE_THE_HTML, ' '))
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
@@ -249,8 +248,11 @@ type TutorQuestion = {
  * trong đề gốc (`sortOrder`) khác hẳn số câu người học đang thấy (bộ 10 câu
  * ngẫu nhiên đánh số lại từ 1), và gia sư mà nói "câu 37" trong khi màn hình
  * ghi "Câu 3" thì người học tưởng nó trả lời nhầm câu.
+ *
+ * `kemDapAn = false` cho lượt "Dịch đề" và "Gợi ý" (QUIZLO2212): người học chưa trả lời, câu trả lời lại được lưu dùng chung cho
+ * mọi người — thứ model không có thì không lộ được.
  */
-function buildQuestionBlock(q: TutorQuestion, luyen = false): string {
+export function buildQuestionBlock(q: TutorQuestion, luyen = false, kemDapAn = true): string {
   /* Nhãn đầu khối: "CÂU ĐANG THI (câu 5, dạng CODE):" ở Phòng thi, "CÂU HỌC
      VIÊN ĐANG LUYỆN (dạng CODE):" khi luyện chương. `chiTiet` là phần trong
      ngoặc, bỏ trống thì không in ngoặc. */
@@ -269,14 +271,15 @@ function buildQuestionBlock(q: TutorQuestion, luyen = false): string {
     const parts = [nhan([`dạng ${q.kind}`, ...(q.language ? [`ngôn ngữ ${q.language}`] : [])]), plain(q.prompt, 3000)];
     if (q.starterCode) parts.push(`Starter code:\n${plain(q.starterCode, 1500)}`);
     if (q.expectedOutput) parts.push(`Output mong đợi:\n${plain(q.expectedOutput, 800)}`);
-    if (rubricList) parts.push(`Tiêu chí chấm:\n${rubricList}`);
-    if (q.sampleSolution) parts.push(`Lời giải mẫu (đã có sẵn, dùng để hướng dẫn/gợi ý — chỉ đưa nguyên văn khi học viên xin xem đáp án, còn lại thì giảng giải chứ đừng chỉ dán code):\n${plain(q.sampleSolution, 2500)}`);
-    if (q.explanation) parts.push(`Giải thích thêm: ${plain(q.explanation, 1000)}`);
+    if (rubricList && kemDapAn) parts.push(`Tiêu chí chấm:\n${rubricList}`);
+    if (q.sampleSolution && kemDapAn) parts.push(`Lời giải mẫu (đã có sẵn, dùng để hướng dẫn/gợi ý — chỉ đưa nguyên văn khi học viên xin xem đáp án, còn lại thì giảng giải chứ đừng chỉ dán code):\n${plain(q.sampleSolution, 2500)}`);
+    if (q.explanation && kemDapAn) parts.push(`Giải thích thêm: ${plain(q.explanation, 1000)}`);
     return parts.join('\n\n');
   }
   const opts = Array.isArray(q.options)
     ? (q.options as Array<{ text?: string }>).map((o, i) => `  ${String.fromCharCode(65 + i)}. ${plain(o?.text, 400)}`).join('\n')
     : '';
+  if (!kemDapAn) return `${nhan([])}\n${plain(q.prompt, 2000)}\n${opts}\n(Lượt này không kèm đáp án.)`;
   const correct = (q.correctIndexes || []).map((i) => String.fromCharCode(65 + i)).join(', ') || '?';
   const expl = q.explanation ? `\nGiải thích có sẵn: ${plain(q.explanation, 1000)}` : '';
   return `${nhan([])}\n${plain(q.prompt, 2000)}\n${opts}\nĐáp án đúng: ${correct}${expl}`;
@@ -331,7 +334,7 @@ async function buildTutorCall(opts: ExamTutorAskOpts): Promise<{ system: string;
   }
   const luyen = opts.attemptId == null;
   const { question, courseLabel } = await napNguCanh(opts);
-  const questionBlock = buildQuestionBlock(question, luyen);
+  const questionBlock = buildQuestionBlock(question, luyen, opts.mode !== 'translate' && opts.mode !== 'hint');
   const userTurn = opts.mode === 'free_qa' ? (opts.question || '').trim() : MODE_INSTRUCTION[opts.mode];
 
   const messages: TutorMessage[] = [

@@ -19,7 +19,7 @@
  * unchanged, so the rendered math survives. It re-renders (and re-runs KaTeX)
  * only when html/L actually change (e.g. the EN/VI toggle).
  */
-import { memo, useEffect, useId, useRef } from 'react';
+import { memo, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { toMauTrong } from '@/lib/toMauCode';
 // Static top-level import (not a dynamic import() inside the effect below) —
@@ -30,6 +30,29 @@ import { toMauTrong } from '@/lib/toMauCode';
 // MathML text stayed visible right next to the styled HTML rendering — every
 // $x$ showed twice ("x x"). Matches the working pattern in ChatMarkdown.tsx.
 import 'katex/dist/katex.min.css';
+
+type VeCongThuc = (e: HTMLElement, o: Record<string, unknown>) => void;
+/** auto-render của KaTeX, giữ lại sau lần tải đầu để lần sau vẽ ngay trong cùng khung hình. */
+let veCongThuc: VeCongThuc | null = null;
+let dangTai: Promise<VeCongThuc> | null = null;
+function taiKatex(): Promise<VeCongThuc> {
+  dangTai ??= import('katex/dist/contrib/auto-render.mjs' as unknown as string)
+    .then((mod) => (veCongThuc = (mod.default || mod) as VeCongThuc))
+    .catch((e) => { dangTai = null; throw e; });
+  return dangTai;
+}
+const KIEU_TOAN = {
+  delimiters: [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '\\(', right: '\\)', display: false },
+    { left: '$', right: '$', display: false },
+  ],
+  throwOnError: false,
+  ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+};
+// useLayoutEffect chạy trên máy chủ thì React cảnh báo; ở đó không có gì để vẽ.
+const useTruocKhiVe = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const MATH_RE = /\$|\\\(|\\\[/;
 
@@ -65,6 +88,21 @@ function ExamRichContent({ html, L, className = '', inline = false }: {
   const clean = sanitizeHtml(stripInlineColors(pickLang(html, L)));
   const content = inline ? clean : breakRomanList(clean);
 
+  // ── Math (KaTeX) — trước lần vẽ đầu của trình duyệt, để không nháy `$A\\oplus B$` thô (WEB-49). Thư viện chưa tải
+  // xong thì giấu khối này (giữ chỗ), vẽ xong mới hiện; quá 2 giây hoặc tải hỏng thì hiện chữ thô còn hơn trống.
+  useTruocKhiVe(() => {
+    const el = ref.current;
+    if (!el || !MATH_RE.test(el.textContent || '')) return;
+    const ve = veCongThuc;
+    if (ve) { ve(el, KIEU_TOAN); return; }
+    el.style.visibility = 'hidden';
+    const hien = () => { el.style.visibility = ''; };
+    const hen = setTimeout(hien, 2000);
+    let huy = false;
+    taiKatex().then((f) => { if (!huy) f(el, KIEU_TOAN); }).catch(() => { /* để nguyên LaTeX thô */ }).finally(() => { if (!huy) { clearTimeout(hen); hien(); } });
+    return () => { huy = true; clearTimeout(hen); hien(); };
+  }, [content, idBase, L]);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -73,29 +111,6 @@ function ExamRichContent({ html, L, className = '', inline = false }: {
     // ── Tô màu cú pháp + nút Sao chép cho khối code ──
     // Đề thi có bài đọc code; trước đây hiện ra trắng trơn như bài học.
     void toMauTrong(el);
-
-    // ── Math (KaTeX) — only when a delimiter is present ──
-    if (MATH_RE.test(el.textContent || '')) {
-      (async () => {
-        try {
-          const mod = await import('katex/dist/contrib/auto-render.mjs' as unknown as string);
-          const renderMathInElement = (mod.default || mod) as (
-            e: HTMLElement, o: Record<string, unknown>,
-          ) => void;
-          if (cancelled || !ref.current) return;
-          renderMathInElement(ref.current, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '\\[', right: '\\]', display: true },
-              { left: '\\(', right: '\\)', display: false },
-              { left: '$', right: '$', display: false },
-            ],
-            throwOnError: false,
-            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-          });
-        } catch { /* leave the raw LaTeX text as-is */ }
-      })();
-    }
 
     // ── Diagrams (mermaid) — only when a diagram block exists ──
     const blocks = Array.from(el.querySelectorAll('pre.mermaid, code.language-mermaid, .language-mermaid'));

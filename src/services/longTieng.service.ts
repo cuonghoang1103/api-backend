@@ -19,6 +19,7 @@ import {
 } from '../config/r2.js';
 import { AppError, BadRequestError, ConflictError, NotFoundError } from '../middleware/errorHandler.js';
 import { checkTokenQuota } from './interview/llm/index.js';
+import { kiemLinkCongKhai, LoiDiaChi } from '../utils/diaChiMang.js';
 import { logger } from '../utils/logger.js';
 import { docTruongGon, luatAmTiet, rutGonMotLan, type CauDichGon } from './longTiengAmTiet.js';
 
@@ -90,6 +91,10 @@ export interface ViecDto {
   ketQua: Array<{ loai: LoaiKetQua; ten: string; kichThuoc: number; url: string | null }>;
   thoiLuong: number | null;
   tao: string;
+  /** Trạm báo còn sống lần cuối (mỗi ~60 giây khi đang làm) — app hiện "vẫn đang chạy, cập nhật lần cuối…". */
+  nhipTim: string | null;
+  /** Lần đổi dữ liệu gần nhất của việc. */
+  capNhat: string;
   xong: string | null;
   daTaiVe: string | null;
 }
@@ -192,6 +197,8 @@ async function toDto(v: Viec): Promise<ViecDto> {
     ketQua,
     thoiLuong: v.thoiLuong,
     tao: v.tao.toISOString(),
+    nhipTim: v.nhipTim?.toISOString() ?? null,
+    capNhat: v.capNhat.toISOString(),
     xong: v.xong?.toISOString() ?? null,
     daTaiVe: v.daTaiVe?.toISOString() ?? null,
   };
@@ -243,11 +250,27 @@ async function docNhacVao(v: unknown): Promise<NhacNen> {
   return nhac;
 }
 
+/** Chặn link trỏ vào mạng nội bộ ngay lúc gửi (22/12/2026). Trạm kiểm LẠI ở từng kết nối (chuyển hướng, DNS đổi) — tools/long-tieng-tram/congLoc.ts. */
+async function kiemLinkVideo(url: string): Promise<void> {
+  if (!/^https?:\/\/[^\s]+$/i.test(url)) throw new BadRequestError('Link phải bắt đầu bằng http:// hoặc https://', 'LT_URL');
+  try {
+    await kiemLinkCongKhai(url);
+  } catch (e) {
+    if (!(e instanceof LoiDiaChi)) throw e;
+    switch (e.ma) {
+      case 'NOI_BO': throw new BadRequestError('Link này trỏ vào địa chỉ mạng nội bộ nên không nhận. Hãy dùng link video công khai.', 'LT_URL_NOI_BO');
+      case 'KHONG_CO_TEN': throw new BadRequestError('Không tìm thấy tên miền trong link — kiểm tra lại link.', 'LT_URL_TEN_MIEN');
+      case 'DNS_TAM': throw new AppError('Chưa tra được tên miền của link (lỗi tạm thời) — thử lại sau ít phút.', 503, 'LT_URL_DNS');
+      default: throw new BadRequestError('Link không hợp lệ (link phải công khai, không kèm tài khoản/mật khẩu).', 'LT_URL');
+    }
+  }
+}
+
 export async function taoViec(userId: number, body: Record<string, unknown>): Promise<{ job: ViecDto; taiLen?: TaiLen; taiLenNhac?: TaiLen }> {
   const url = body.url == null || body.url === '' ? null : chuoi(body.url, 2000);
   const tep = body.tep == null ? null : docTep(body.tep);
   if (!!url === !!tep) throw new BadRequestError('Cần ĐÚNG MỘT trong hai: "url" (link video) hoặc "tep" (tệp tải lên).', 'LT_NGUON');
-  if (url && !/^https?:\/\/[^\s]+$/i.test(url)) throw new BadRequestError('Link phải bắt đầu bằng http:// hoặc https://', 'LT_URL');
+  if (url) await kiemLinkVideo(url);
   const lang = String(body.lang ?? 'auto');
   if (!['auto', 'zh', 'en'].includes(lang)) throw new BadRequestError('lang phải là auto, zh hoặc en.', 'LT_LANG');
   const goc = body.goc == null ? 0.15 : Number(body.goc);

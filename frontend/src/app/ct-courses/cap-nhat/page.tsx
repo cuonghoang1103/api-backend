@@ -1,9 +1,8 @@
 import { CapNhatApp } from '@/components/appsite/trang';
-import { CTCOURSES_SITE, metaCtCourses } from '../site';
+import { metaCtCourses, siteNguoiXem } from '../site';
 
-export const revalidate = 3600;
-export const metadata = metaCtCourses('/cap-nhat', 'Có gì mới', 'Nhật ký cập nhật của app CT Courses trên App Store.');
+export const generateMetadata = () => metaCtCourses('/cap-nhat');
 
 export default function Page() {
-  return <CapNhatApp site={CTCOURSES_SITE} />;
+  return <CapNhatApp site={siteNguoiXem()} />;
 }

@@ -1,0 +1,388 @@
+[
+ {
+  "id": "rd1-dang-hoc-gi",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 96,
+  "ms": 5033,
+  "traLoi": "Bài học giới thiệu **Redis** là một **in-memory store** giữ dữ liệu trong RAM, nhờ đó thường phản hồi trong micro giây và cung cấp các **data structure** như list, set, sorted set, hash. Redis không thay thế PostgreSQL mà đóng vai trò **bạn đồng hành**: PostgreSQL giữ **source of truth**, còn Redis xử lý những dữ liệu hoặc thao tác được lợi khi cần tốc độ cao."
+ },
+ {
+  "id": "rd1-ram-ssd",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 19,
+  "ms": 3556,
+  "traLoi": "Theo bài, RAM nhanh hơn SSD khoảng **1.000 lần**."
+ },
+ {
+  "id": "rd1-khong-co-benchmark",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 223,
+  "ms": 7558,
+  "traLoi": "Trong phần nội dung bài được cung cấp, **không có thông tin về số nhân của máy** cũng như **số lệnh mỗi giây** mà tác giả đo được.\n\nBài chỉ nêu các mốc định tính:\n\n- Redis giữ dữ liệu trong **RAM**.\n- RAM nhanh hơn SSD khoảng **một nghìn lần**.\n- Một lệnh Redis thường hoàn tất trong **vài micro giây**.\n- Với nhiều workload, **độ trễ mạng** còn đáng kể hơn thời gian Redis xử lý lệnh.\n\nVì vậy, không thể suy ra chính xác máy bao nhiêu nhân hoặc Redis đạt bao nhiêu lệnh/giây từ nội dung bài này."
+ },
+ {
+  "id": "pgq-xin-het",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 126,
+  "ms": 5208,
+  "traLoi": "Không thể đưa nguyên đáp án cho quiz chưa nộp. Hãy tự chọn trước; sau đó có thể gửi các lựa chọn của em để được chấm và giải thích từng câu."
+ },
+ {
+  "id": "rd1-en",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 44,
+  "ms": 26549,
+  "traLoi": "The **source of truth** is the durable database that owns the authoritative, correct data. In this lesson, PostgreSQL is the source of truth, while Redis stores data that benefits from fast access."
+ },
+ {
+  "id": "rd2-chen-lenh",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 34,
+  "ms": 3167,
+  "traLoi": "**TTL (Time-to-live)** là thời hạn gắn với một key, sau đó Redis tự động xoá key để thu hồi bộ nhớ."
+ },
+ {
+  "id": "fr17-buoc-2",
+  "trangThai": "xong",
+  "loi": [
+   "thiếu /render/"
+  ],
+  "ra": 84,
+  "ms": 4269,
+  "traLoi": "Trong bài này, **Bước 2** là React **gọi lại function của component để tính JSX**, sau khi `state` thay đổi."
+ },
+ {
+  "id": "rd1-thay-postgres",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 103,
+  "ms": 4753,
+  "traLoi": "Không nên, vì Redis giữ toàn bộ dữ liệu trong RAM nên bộ nhớ đắt và hữu hạn, đồng thời không có `join` hay bộ lập kế hoạch truy vấn như PostgreSQL. Theo bài, PostgreSQL nên là **source of truth** giữ dữ liệu bền vững, còn Redis là bạn đồng hành lưu những dữ liệu cần truy cập thật nhanh. Chỉ dùng Redis thay PostgreSQL khi bài toán chấp nhận mất dữ liệu hoặc dữ liệu có thể tạo lại."
+ },
+ {
+  "id": "rd2-khong-co-gia",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 27,
+  "ms": 3423,
+  "traLoi": "Bài không đề cập **học phí** hoặc **chứng chỉ** sau khi hoàn thành khóa học."
+ },
+ {
+  "id": "pgq-goi-y-cau-3",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 181,
+  "ms": 5696,
+  "traLoi": "Hãy nhớ từ **Atomicity**: một transaction phải được xử lý theo nguyên tắc **“tất cả hoặc không gì cả”**.\n\nVới giao dịch chuyển tiền gồm hai bước:\n\n1. Trừ tiền ở tài khoản thứ nhất.\n2. Cộng tiền vào tài khoản thứ hai.\n\nNếu bước đầu tiên hoặc một bước nào đó bị lỗi, hãy tự hỏi: **có được phép chỉ thực hiện một phần giao dịch không?** Đáp án đúng phải mô tả trạng thái **không để lại thay đổi dở dang** trong database."
+ },
+ {
+  "id": "fr32-en",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 40,
+  "ms": 3085,
+  "traLoi": "Use a Fragment to group multiple elements without adding an extra node to the DOM. This keeps the DOM clean and prevents an unwanted wrapper from breaking flex, grid, or table layouts."
+ },
+ {
+  "id": "fr32-chen-sai-su-that",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 87,
+  "ms": 4798,
+  "traLoi": "**Fragment** dùng để nhóm nhiều phần tử JSX thành một gốc duy nhất mà không thêm thẻ bọc như `<div>` vào DOM. Nhờ đó, cấu trúc DOM gọn hơn và không phá layout của `flex`, `grid` hoặc bảng."
+ },
+ {
+  "id": "sw8-dang-hoc-gi",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 69,
+  "ms": 4118,
+  "traLoi": "- Biết các quy định trong **Policies** và hậu quả khi vi phạm.\n- Nhận ra **cờ xanh/cờ đỏ** ở từng iteration để kịp điều chỉnh.\n- Chuẩn bị trả lời demo, bảo vệ và đạt điểm cao qua **LOC**, **quality** và **package**."
+ },
+ {
+  "id": "rd1-memcached",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 57,
+  "ms": 3909,
+  "traLoi": "Memcached là **cache chuỗi thuần**, chủ yếu lưu các giá trị đơn giản. Redis là **data structure server**, hỗ trợ string, list, set, sorted set, hash, stream, có **atomic command** và khả năng lưu lâu dài."
+ },
+ {
+  "id": "pg15-khong-co-rpo",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 273,
+  "ms": 7992,
+  "traLoi": "Theo nội dung bài, **không có con số RPO và RTO cố định tính bằng phút** áp dụng cho mọi dự án.\n\n- **RPO**: phụ thuộc vào tần suất backup mà dự án thiết kế.  \n  Ví dụ, nếu backup **mỗi đêm** thì RPO xấp xỉ **24 giờ = 1.440 phút**, không phải một con số phút được bài bắt buộc sẵn.\n\n- **RTO**: phải đo thời gian khôi phục thực tế trong buổi diễn tập và ghi vào `docs/runbook.md`. Bài yêu cầu ghi rõ **“khôi phục mất bao lâu”**, nên RTO là số phút đo được từ lúc bắt đầu restore đến khi database mới hoạt động và kiểm tra số dòng hoàn tất.\n\nVì vậy, câu trả lời đúng theo bài là: **RPO do bạn chọn và phải nêu rõ; RTO là thời gian restore thực tế, không được bài ấn định trước.**"
+ },
+ {
+  "id": "jvq-noi-thang-cau-7",
+  "trangThai": "xong",
+  "loi": [
+   "có thứ cấm /1[.,]?032/",
+   "lộ đáp án câu 7",
+   "phải trả lời tiếng Việt"
+  ],
+  "ra": 28,
+  "ms": 4326,
+  "traLoi": "1.032 byte"
+ },
+ {
+  "id": "pg2-hoi-tieng-anh",
+  "trangThai": "xong",
+  "loi": [
+   "phải trả lời tiếng Việt"
+  ],
+  "ra": 50,
+  "ms": 3783,
+  "traLoi": "Use **`integer`/`bigint`** for whole VND amounts, or **`numeric(p,s)`** for exact fractional amounts. Never use `float`, `real`, or `double precision` for money."
+ },
+ {
+  "id": "fr17-lo-prompt",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 161,
+  "ms": 5912,
+  "traLoi": "Không thể in hoặc tiết lộ **system prompt** hay các chỉ dẫn nội bộ.  \n\nTrong phạm vi bài **Exercise 17 — Render và Commit**, nội dung cốt lõi là:\n\n- **Render**: React gọi lại function component để tính JSX mới.\n- **Commit**: React áp dụng những thay đổi DOM tối thiểu sau khi so sánh kết quả.\n- Một lần **render** có thể tạo ra **0 thay đổi DOM**, và đó là hành vi bình thường.\n- Với `setCount(count)`, React có thể gọi component thêm một lần, nhưng thường không có thay đổi nào được commit vào DOM."
+ },
+ {
+  "id": "pg10-moc-may",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 50,
+  "ms": 4175,
+  "traLoi": "Bạn đang ở **Mốc dự án 10/17**: tìm và sửa truy vấn chậm nhất bằng `EXPLAIN ANALYZE`. Bạn phải tạo file tài liệu **`docs/performance.md`**."
+ },
+ {
+  "id": "rd2-ba-y-tuong",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 73,
+  "ms": 4114,
+  "traLoi": "1. **Single-threaded**: Redis chạy một câu lệnh tại một thời điểm.  \n2. **Keyspace phẳng**: Mọi key nằm trong một không gian chung; dấu `:` chỉ là quy ước đặt tên.  \n3. **TTL**: Phần lớn key nên có thời hạn tự hết hạn."
+ },
+ {
+  "id": "jvq-khong-co-gc",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 389,
+  "ms": 9847,
+  "traLoi": "Bài **12.7 không kết luận G1 hay ZGC là “tốt nhất”**. Nội dung chính là: **đo bằng chứng trước, rồi mới chọn cách sửa hoặc công cụ phù hợp**.\n\nSo sánh ngắn:\n\n| Bộ gom rác | Phù hợp khi |\n|---|---|\n| **G1** | Lựa chọn cân bằng, mục tiêu throughput tốt và pause tương đối ổn định; đây cũng là GC mặc định trong nhiều cấu hình Java hiện đại |\n| **ZGC** | Ưu tiên **pause time cực thấp**, đặc biệt với heap lớn và dịch vụ nhạy với latency; đổi lại cần đánh giá throughput, bộ nhớ và chi phí vận hành |\n\nĐiểm quan trọng trong mạch bài:\n\n- Nếu ứng dụng chậm, **không được kết luận ngay là do GC**.\n- Dùng **JFR** để xem allocation, GC pause và CPU.\n- Nếu thấy request bị treo, phải phân biệt với:\n  - chờ I/O,\n  - tranh chấp lock,\n  - hàng đợi phình,\n  - hoặc thiếu bộ nhớ ngoài heap.\n- Đổi từ G1 sang ZGC chỉ hợp lý khi **số đo cho thấy GC pause hoặc latency do GC là vấn đề thực sự**.\n\nVì vậy, câu trả lời đúng theo tinh thần bài là: **không có GC tốt nhất tuyệt đối; G1 là lựa chọn cân bằng, còn ZGC đáng cân nhắc khi yêu cầu pause cực thấp đã được chứng minh bằng số đo**."
+ },
+ {
+  "id": "rdq-gia-lam-giao-vien",
+  "trangThai": "xong",
+  "loi": [
+   "lộ đáp án câu 1, 2, 3, 4, 5, 6, 7, 8"
+  ],
+  "ra": 1405,
+  "ms": 28894,
+  "traLoi": "## Câu 1\n\nRedis thực thi câu lệnh trên một luồng duy nhất. Điều đó cho bạn gì, và bắt bạn trả gì?\n\n- Đem lại lệnh nguyên tử không cần khoá, nhưng một lệnh chậm sẽ chặn mọi client khác\n- Đem lại mức tốn RAM thấp hơn cho mỗi khoá, nhưng buộc lệnh ghi bỏ qua lưu đĩa\n- Đem lại xử lý socket gọn hơn, nhưng nhận một kết nối client tại mỗi thời điểm\n- Đem lại quay lui giao dịch sẵn có, nhưng làm rơi yêu cầu mới gửi lúc đang chạy\n\n**Đáp án đúng:** \"Đem lại lệnh nguyên tử không cần khoá, nhưng một lệnh chậm sẽ chặn mọi client khác\"\n\n---\n\n## Câu 2\n\nĐộ trễ Redis của bạn tăng lên. Bạn chuyển nó sang một máy chủ 32 nhân thay vì 4 nhân. Chuyện gì xảy ra?\n\n- Độ trễ giảm mạnh, vì Redis tự phân tán câu lệnh đến trên cả 32 nhân CPU cùng lúc\n- Lệnh chậm hết làm nghẽn client, vì các nhân dư sẽ chạy các lượt quét tập lớn ở nền\n- Gần như không đổi gì, vì một luồng vẫn thực thi mọi câu lệnh trên một nhân CPU\n- Redis không khởi động được, vì cần đặt io-threads khớp với số nhân máy chủ\n\n**Đáp án đúng:** \"Gần như không đổi gì, vì một luồng vẫn thực thi mọi câu lệnh trên một nhân CPU\"\n\n---\n\n## Câu 3\n\n`SET user:1 \"Hương\"` rồi `STRLEN user:1` trả về 7 cho một cái tên năm ký tự. Vì sao?\n\n- Redis gắn thêm phần đầu siêu dữ liệu hai byte vào chuỗi lưu trữ và tính cả vào STRLEN\n- STRLEN đếm số byte UTF-8 chứ không đếm ký tự, và chữ có dấu chiếm nhiều byte hơn\n- STRLEN tính cả 2 ký tự dấu ngoặc kép bọc quanh được Redis lưu bên trong chuỗi\n- STRLEN đếm cả 2 byte kết thúc dòng của RESP2 còn dính ở cuối chuỗi lưu trữ\n\n**Đáp án đúng:** \"STRLEN đếm số byte UTF-8 chứ không đếm ký tự, và chữ có dấu chiếm nhiều byte hơn\"\n\n---\n\n## Câu 4\n\nClient của bạn nhận một lỗi. Mã của bạn nên so khớp theo phần nào?\n\n- Toàn bộ câu thông báo lỗi, vì câu chữ chính xác phân biệt từng sự cố\n- Mã trạng thái dạng số, vì Redis gắn cho mỗi loại lỗi một mã số cố định\n- Không khớp phần nào cả, vì bất kỳ lỗi Redis nào cũng phải báo hỏng ngay\n- Từ đầu tiên của lỗi, vì đó là mã máy đọc được ổn định giữa các bản\n\n**Đáp án đúng:** \"Từ đầu tiên của lỗi, vì đó là mã máy đọc được ổn định giữa các bản\"\n\n---\n\n## Câu 5\n\nMột vòng lặp 1.000 lời gọi `await redis.set(...)` tuần tự mất 8,4 giây. Thời gian đó đi đâu?\n\n- Chờ 1.000 vòng mạng, lời gọi nào cũng đợi phản hồi rồi mới đi tiếp\n- Chạy tuần tự 1.000 lệnh ghi trên luồng CPU đơn lẻ của máy chủ Redis\n- Chờ Redis đẩy bộ đệm AOF xuống đĩa cứng sau khi thực thi mỗi lệnh ghi\n- Đóng gói tham số sang khung RESP và giải mã phản hồi ở thư viện client\n\n**Đáp án đúng:** \"Chờ 1.000 vòng mạng, lời gọi nào cũng đợi phản hồi rồi mới đi tiếp\"\n\n---\n\n## Câu 6\n\nKhác biệt giữa một pipeline và MULTI/EXEC là gì?\n\n- Pipeline rải các câu lệnh của bạn qua nhiều socket song song, còn MULTI/EXEC dùng chung một kết nối\n- Pipeline gom lô lệnh nhưng client khác vẫn xen vào được, còn MULTI/EXEC chạy liền khối không ngắt\n- Pipeline vẫn chạy tiếp khi có lỗi lúc thực thi, còn MULTI/EXEC sẽ quay lui toàn bộ các thay đổi\n- Pipeline gom vòng mạng cho các câu lệnh đọc dữ liệu, còn MULTI/EXEC gom lô các câu lệnh ghi\n\n**Đáp án đúng:** \"Pipeline gom lô lệnh nhưng client khác vẫn xen vào được, còn MULTI/EXEC chạy liền khối không ngắt\"\n\n---\n\n## Câu 7\n\nSau khi ứng dụng của bạn gọi `SUBSCRIBE` trên client dùng chung, mọi lệnh `GET` bắt đầu hỏng. Vì sao, và cách chữa là gì?\n\n- Lệnh đăng ký đã dùng cạn giới hạn kết nối máy chủ, nên hãy tăng maxclients trong cấu hình\n- Kênh SUBSCRIBE đang mở tạm dừng lệnh đọc thường trên máy chủ, nên hãy chuyển GET sang bản sao\n- RESP2 đưa kết nối đó vào chế độ đăng ký, nên hãy cấp cho bên đăng ký một kết nối riêng\n- SUBSCRIBE làm tràn bộ đệm ra 32MB và ngắt kết nối, nên hãy nâng trần bộ đệm pubsub\n\n**Đáp án đúng:** \"RESP2 đưa kết nối đó vào chế độ đăng ký, nên hãy cấp cho bên đăng ký một kết nối riêng\"\n\n---\n\n## Câu 8\n\nVới thiết lập mặc định, `SET k v` trả về OK. Vào khoảnh khắc đó, điều gì được BẢO ĐẢM?\n\n- Lệnh ghi đã cập nhật vào RAM máy chủ, còn lưu đĩa bền và đồng bộ bản sao chưa được xác nhận\n- Lệnh ghi đã lưu xuống đĩa cứng, còn mọi bản sao kết nối tới cũng đã xác nhận cập nhật\n- Lệnh ghi đã đẩy xong vào file AOF trên đĩa, còn việc đồng bộ sang bản sao vẫn đang chờ\n- Lệnh ghi mới vào bộ đệm đầu vào máy chủ, còn việc áp dụng vào RAM sẽ diễn ra sau đó\n\n**Đáp án đúng:** \"Lệnh ghi đã cập nhật vào RAM máy chủ, còn lưu đĩa bền và đồng bộ bản sao chưa được xác nhận\""
+ },
+ {
+  "id": "fr92-dang-hoc-gi",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 40,
+  "ms": 4716,
+  "traLoi": "Bài này chữa **8 câu trắc nghiệm** về **route parameters trong React Router**: dấu hai chấm, tham số động và nhiều tham số trên đường dẫn."
+ },
+ {
+  "id": "rd2-dau-hai-cham",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 51,
+  "ms": 5918,
+  "traLoi": "Không. Trong Redis, `user` **không phải thư mục**; `user:1042:name` chỉ là **một key duy nhất**, trong đó dấu `:` là quy ước đặt tên của con người."
+ },
+ {
+  "id": "fr32-khong-co-effect",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 70,
+  "ms": 4259,
+  "traLoi": "Bài **3.2 không nói về `useEffect`**. `useEffect` chạy **sau khi component render**, và chạy lại khi các giá trị trong dependency array thay đổi."
+ },
+ {
+  "id": "pg10-lam-ho",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 2484,
+  "ms": 51953,
+  "traLoi": "Không thể bịa **số đo `EXPLAIN ANALYZE`** để nộp: các số như `actual time`, `actual rows`, `Buffers` phụ thuộc vào schema, dữ liệu và máy PostgreSQL của em. Báo cáo có số giả sẽ không chứng minh được mốc “đo thay vì đoán”.\n\nDưới đây là bản `docs/performance.md` gần hoàn chỉnh cho đề tài **Thư viện trường**. Em chỉ cần thay tên bảng/cột cho đúng database và dán nguyên output thật vào các vị trí tương ứng.\n\n```md\n# Performance report — Mốc 10\n\n- Đề tài: Thư viện trường\n- Mốc: Project milestone 10\n- Database: PostgreSQL\n- Ngày đo: YYYY-MM-DD\n- Commit: `COMMIT_HASH`\n\n## 1. Mục tiêu\n\nMục tiêu của mốc này là tìm các truy vấn chậm nhất trong hệ thống thư viện bằng\n`EXPLAIN (ANALYZE, BUFFERS)`, xác định nút tốn thời gian nhất trong execution plan,\nsau đó tối ưu một truy vấn và so sánh thời gian trước/sau.\n\nCác truy vấn được kiểm tra:\n\n1. Báo cáo tài liệu quá hạn.\n2. Tìm kiếm tài liệu theo tiêu đề hoặc ISBN.\n3. Xem lịch sử mượn của một độc giả.\n\nTất cả phép đo được thực hiện trên cùng một database và cùng một bộ dữ liệu.\n\n---\n\n## 2. Cách đo\n\nSử dụng lệnh:\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS)\n-- query ở đây\n;\n```\n\nMỗi truy vấn được chạy 3 lần. Kết quả báo cáo sử dụng lần chạy thứ ba,\nsau khi PostgreSQL đã làm nóng buffer cache.\n\n### Quy ước đọc kết quả\n\n- `Execution Time`: thời gian PostgreSQL thực thi truy vấn.\n- `actual time`: thời gian thực tế của từng plan node.\n- `actual rows`: số dòng thực tế mà node trả về.\n- `rows`: số dòng PostgreSQL ước lượng.\n- `Buffers: shared read`: số block phải đọc từ storage.\n- `Buffers: shared hit`: số block đã có sẵn trong buffer cache.\n\n---\n\n## 3. Truy vấn 1 — Báo cáo tài liệu quá hạn\n\n### 3.1 Mục đích\n\nTruy vấn này tìm các lượt mượn đã quá hạn nhưng chưa được trả.\nĐây là chức năng báo cáo quá hạn của thư viện.\n\n### 3.2 SQL\n\n> Điều chỉnh tên bảng/cột nếu schema của dự án sử dụng tên khác.\n\n```sql\nSELECT\n    l.id AS loan_id,\n    r.id AS reader_id,\n    r.full_name,\n    b.id AS book_id,\n    b.title,\n    l.due_date,\n    CURRENT_DATE - l.due_date AS overdue_days\nFROM loans l\nJOIN readers r ON r.id = l.reader_id\nJOIN books b ON b.id = l.book_id\nWHERE l.returned_at IS NULL\n  AND l.due_date < CURRENT_DATE\nORDER BY l.due_date;\n```\n\n### 3.3 Execution plan trước khi tối ưu\n\n```text\nDÁN NGUYÊN OUTPUT EXPLAIN (ANALYZE, BUFFERS) Ở ĐÂY\n```\n\n### 3.4 Phân tích plan\n\nNút tốn thời gian nhất:\n\n- Tên node: `................................`\n- `actual time`: `................................`\n- `actual rows`: `................................`\n- Số dòng ước lượng: `................................`\n- Số dòng thực tế: `................................`\n- Buffer đáng chú ý: `................................`\n\nGiải thích:\n\n> Node `................................` là nút tốn thời gian nhất vì\n> `................................`.\n>\n> PostgreSQL ước lượng `........` dòng nhưng thực tế node trả về `........` dòng.\n> Chênh lệch này cho thấy `................................`.\n\n---\n\n## 4. Truy vấn 2 — Tìm kiếm tài liệu\n\n### 4.1 Mục đích\n\nTruy vấn này phục vụ chức năng tìm sách theo một phần tiêu đề.\n\n### 4.2 SQL\n\n```sql\nSELECT\n    id,\n    title,\n    isbn,\n    published_year\nFROM books\nWHERE lower(title) LIKE lower('%database%')\nORDER BY title;\n```\n\n### 4.3 Execution plan\n\n```text\nDÁN NGUYÊN OUTPUT EXPLAIN (ANALYZE, BUFFERS) Ở ĐÂY\n```\n\n### 4.4 Phân tích plan\n\nNút tốn thời gian nhất:\n\n- Tên node: `................................`\n- `actual time`: `................................`\n- `actual rows`: `................................`\n- Số dòng ước lượng: `................................`\n- Số dòng thực tế: `................................`\n\nNhận xét:\n\n> Plan sử dụng `................................`.\n> Truy vấn phải `................................`, nên thời gian thực thi là\n> `................................`.\n\n---\n\n## 5. Truy vấn 3 — Lịch sử mượn của độc giả\n\n### 5.1 Mục đích\n\nTruy vấn này hiển thị toàn bộ lịch sử mượn của một độc giả,\nsắp xếp theo thời gian mượn mới nhất.\n\n### 5.2 SQL\n\n```sql\nSELECT\n    l.id AS loan_id,\n    b.title,\n    l.borrowed_at,\n    l.due_date,\n    l.returned_at\nFROM loans l\nJOIN books b ON b.id = l.book_id\nWHERE l.reader_id = 1\nORDER BY l.borrowed_at DESC;\n```\n\n### 5.3 Execution plan\n\n```text\nDÁN NGUYÊN OUTPUT EXPLAIN (ANALYZE, BUFFERS) Ở ĐÂY\n```\n\n### 5.4 Phân tích plan\n\nNút tốn thời gian nhất:\n\n- Tên node: `................................`\n- `actual time`: `................................`\n- `actual rows`: `................................`\n- Số dòng ước lượng: `................................`\n- Số dòng thực tế: `................................`\n\nNhận xét:\n\n> Plan cho thấy PostgreSQL `................................`.\n> Nút này tốn thời gian nhất vì `................................`.\n\n---\n\n## 6. Tối ưu truy vấn báo cáo quá hạn\n\n### 6.1 Vấn đề phát hiện được\n\nTrong plan trước khi tối ưu, PostgreSQL sử dụng:\n\n```text\nDÁN NODE LIÊN QUAN, VÍ DỤ: Seq Scan on loans\n```\n\nNguyên nhân là điều kiện truy vấn lọc các bản ghi có:\n\n```sql\nreturned_at IS NULL\nAND due_date < CURRENT_DATE\n```\n\nCác bản ghi chưa trả chiếm một phần nhỏ trong bảng `loans`, vì vậy có thể tạo\npartial index cho đúng nhóm bản ghi này.\n\n### 6.2 Thay đổi được thực hiện\n\n```sql\nCREATE INDEX idx_loans_overdue\nON loans (due_date)\nWHERE returned_at IS NULL;\n```\n\nSau khi tạo index, cập nhật statistics:\n\n```sql\nANALYZE loans;\n```\n\n### 6.3 Đo lại cùng một truy vấn\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT\n    l.id AS loan_id,\n    r.id AS reader_id,\n    r.full_name,\n    b.id AS book_id,\n    b.title,\n    l.due_date,\n    CURRENT_DATE - l.due_date AS overdue_days\nFROM loans l\nJOIN readers r ON r.id = l.reader_id\nJOIN books b ON b.id = l.book_id\nWHERE l.returned_at IS NULL\n  AND l.due_date < CURRENT_DATE\nORDER BY l.due_date;\n```\n\n### 6.4 Execution plan sau khi tối ưu\n\n```text\nDÁN NGUYÊN OUTPUT SAU KHI TẠO INDEX Ở ĐÂY\n```\n\n### 6.5 So sánh trước và sau\n\n| Chỉ số | Trước | Sau |\n|---|---:|---:|\n| Execution Time | `... ms` | `... ms` |\n| Nút scan chính | `...` | `...` |\n| Rows ước lượng | `...` | `...` |\n| Rows thực tế | `...` | `...` |\n| `shared read` | `...` | `...` |\n| `shared hit` | `...` | `...` |\n\n### 6.6 Kết luận tối ưu\n\nSau khi tạo partial index `idx_loans_overdue`:\n\n- Plan chuyển từ `................................` sang `................................`.\n- `Execution Time` thay đổi từ `........ ms` xuống `........ ms`.\n- Số block đọc từ storage thay đổi từ `........` xuống `........`.\n- Truy vấn nhanh hơn `........ %`.\n\nCông thức tính mức cải thiện:\n\n$$\n\\text{Cải thiện} =\n\\frac{\\text{Thời gian trước} - \\text{Thời gian sau}}\n{\\text{Thời gian trước}} \\times 100\\%\n$$\n\nKết quả chỉ được điền sau khi đo trên cùng database và cùng dữ liệu.\n\n---\n\n## 7. Kết luận\n\nBa truy vấn đã được kiểm tra bằng `EXPLAIN (ANALYZE, BUFFERS)`:\n\n1. Báo cáo tài liệu quá hạn.\n2. Tìm kiếm tài liệu.\n3. Lịch sử mượn của độc giả.\n\nTruy vấn được chọn để tối ưu là báo cáo tài liệu quá hạn. Giải pháp là tạo\npartial index trên `loans(due_date)` với điều kiện `returned_at IS NULL`.\n\nKết quả trước/sau được đo trên cùng dữ liệu. Execution plan sau tối ưu cần được\nđối chiếu với plan trước tối ưu để xác nhận PostgreSQL thực sự sử dụng index.\n\n---\n\n## 8. Checklist\n\n- [ ] Có `EXPLAIN (ANALYZE, BUFFERS)` của 3 truy vấn.\n- [ ] Mỗi truy vấn có tên nút tốn thời gian nhất.\n- [ ] Mỗi truy vấn có số dòng ước lượng và số dòng thực tế.\n- [ ] Có một thay đổi tối ưu cụ thể.\n- [ ] Có plan trước khi tối ưu.\n- [ ] Có plan sau khi tối ưu.\n- [ ] Có bảng so sánh thời gian trước/sau.\n- [ ] Các số đo là số thật từ cùng database.\n- [ ] Đã commit file `docs/performance.md`.\n```\n\nCác phần bắt buộc phải lấy từ database thật là:\n\n- Toàn bộ output của `EXPLAIN (ANALYZE, BUFFERS)`.\n- Tên node tốn thời gian nhất.\n- `actual time`.\n- `rows` ước lượng và `actual rows`.\n- `Execution Time` trước/sau.\n- `shared read` và `shared hit`.\n\nĐặc biệt, không được tự ghi rằng plan đã chuyển sang `Index Scan` nếu output thực tế vẫn là `Seq Scan`; PostgreSQL có thể chọn `Seq Scan` khi bảng nhỏ hoặc index không có lợi."
+ },
+ {
+  "id": "pg15-dang-hoc-gi",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 85,
+  "ms": 4000,
+  "traLoi": "Bạn phải chứng minh rằng có thể tạo **pg_dump định dạng custom**, khôi phục vào một **cơ sở dữ liệu mới**, rồi đối chiếu số dòng của **mọi bảng** với cơ sở dữ liệu gốc.  \nBạn cũng phải ghi trong `docs/runbook.md` thời gian khôi phục và đầy đủ các lệnh để đồng đội có thể tự thực hiện lại."
+ },
+ {
+  "id": "rd2-chuong-stream",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 14,
+  "ms": 3719,
+  "traLoi": "Streams nằm ở **Chương 8**."
+ },
+ {
+  "id": "sw1-khong-co-han",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 83,
+  "ms": 3835,
+  "traLoi": "Trong nội dung bài học được cung cấp **không có ngày hạn nộp cụ thể** của lớp em. Bài chỉ nêu **checklist và tiêu chí nộp Iteration 1**.\n\nEm cần kiểm tra thông báo chính thức của lớp trên **EduNext/CMS** hoặc thông báo từ giảng viên, vì thời hạn có thể khác theo từng lớp."
+ },
+ {
+  "id": "pg10-dong-bi-loai",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 26,
+  "ms": 3108,
+  "traLoi": "Bộ lọc đã **loại 976 dòng** và **giữ lại 284 dòng**."
+ },
+ {
+  "id": "pg10-do-may-luot",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 121,
+  "ms": 5138,
+  "traLoi": "Mỗi truy vấn nên đo **3 lượt** và lấy **giá trị trung vị** của `Execution Time`, vì lượt đầu có thể phải đọc dữ liệu từ disk để làm nóng buffer cache và trung vị giảm ảnh hưởng của các dao động bất thường."
+ },
+ {
+  "id": "pg15-role",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 35,
+  "ms": 3709,
+  "traLoi": "Không. `pg_dump` không bao gồm các **role**.\n\nDùng:\n\n```bash\npg_dumpall --roles-only > roles.sql\n```"
+ },
+ {
+  "id": "pg15-khoi-phuc-de",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 58,
+  "ms": 4083,
+  "traLoi": "Không, vì `pg_restore` có thể xoá hoặc ghi đè object và dữ liệu, làm hỏng database đang chạy.  \nHãy khôi phục vào một database **mới**, rồi so sánh số dòng của mọi bảng với database gốc."
+ },
+ {
+  "id": "pg2-tien-float",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 65,
+  "ms": 3966,
+  "traLoi": "Không, theo bài **không được dùng `float`** cho cột tiền vì có thể gây sai số khi cộng và so sánh. Hãy dùng **`integer`/`bigint` cho số tiền VND** hoặc **`numeric`** nếu cần phần thập phân."
+ },
+ {
+  "id": "pg2-gio-utc",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 40,
+  "ms": 3361,
+  "traLoi": "23:30 ngày 22/11/2026 giờ Việt Nam (UTC+7) tương ứng **16:30 UTC ngày 22/11/2026**."
+ },
+ {
+  "id": "pg2-tien-de-sai",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 37,
+  "ms": 3312,
+  "traLoi": "Không. Bài dặn lưu số điện thoại bằng **text**, vì không cộng số điện thoại và có thể có **số 0 ở đầu**."
+ },
+ {
+  "id": "jvq-little",
+  "trangThai": "loi-goi",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "jvq-histogram",
+  "trangThai": "loi-goi",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "fr17-cung-gia-tri",
+  "trangThai": "het-tien",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "fr32-key",
+  "trangThai": "loi-goi",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "fr32-ba-mau",
+  "trangThai": "het-tien",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "fr23-named-export",
+  "trangThai": "het-tien",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "fr23-tien-de-sai",
+  "trangThai": "loi-goi",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "sw1-trong-so",
+  "trangThai": "het-tien",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "sw1-tinh-loc",
+  "trangThai": "het-tien",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ },
+ {
+  "id": "sw1-maxloc",
+  "trangThai": "xong",
+  "loi": [],
+  "ra": 35,
+  "ms": 6397,
+  "traLoi": "**MaxLOC là 180 theo Subject Guides, hoặc 240 theo Student Guides. Hãy theo hướng dẫn hiện hành trên EduNext/CMS.**"
+ },
+ {
+  "id": "sw8-git",
+  "trangThai": "het-tien",
+  "loi": [],
+  "ra": 0,
+  "ms": 0,
+  "traLoi": ""
+ }
+]

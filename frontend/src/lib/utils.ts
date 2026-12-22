@@ -1,6 +1,7 @@
 import DOMPurify from 'isomorphic-dompurify';
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
+import { thoatDauNhoHon } from './dauNhoHon';
 
 // 14/11/2026: tailwind-merge không biết bóng tuỳ biến trong tailwind.config.ts
 // (theme.extend.boxShadow) ⇒ cn('shadow-neon', 'shadow-lg') giữ CẢ HAI lớp và
@@ -100,7 +101,8 @@ export const formatDate = (dateString: string): string => {
  */
 export function sanitizeHtml(dirty: string): string {
   if (!dirty) return '';
-  return DOMPurify.sanitize(dirty, {
+  // Dấu "<" của công thức (`x<y`) phải thành chữ trước khi lọc, không thì phần sau nó bị nuốt (WEB-48).
+  return DOMPurify.sanitize(thoatDauNhoHon(dirty), {
     ALLOWED_TAGS: [
       'p', 'br', 'strong', 'em', 'u', 's', 'code', 'pre',
       'h1', 'h2', 'h3', 'h4', 'h5', 'h6',

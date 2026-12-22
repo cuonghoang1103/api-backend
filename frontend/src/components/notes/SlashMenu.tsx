@@ -44,6 +44,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { ghiNhanhApi, type MauTrang, type MauTrangKey } from '@/lib/api';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 /** Vùng văn bản của trigger: từ ký tự "/" tới con trỏ. */
 export interface SlashRange { from: number; to: number }
@@ -127,59 +129,59 @@ function buildItems(
 
   return [
     {
-      label: 'Heading 1', hint: '# Tiêu đề lớn', icon: Heading1, group: 'Cơ bản',
+      label: 'Heading 1', hint: dn('# Tiêu đề lớn'), icon: Heading1, group: 'Cơ bản',
       keywords: ['h1', 'tieu de', 'heading', 'tieu de lon'],
       run: (ed, r) => at(ed, r).toggleHeading({ level: 1 }).run(),
     },
     {
-      label: 'Heading 2', hint: '## Tiêu đề vừa', icon: Heading2, group: 'Cơ bản',
+      label: 'Heading 2', hint: dn('## Tiêu đề vừa'), icon: Heading2, group: 'Cơ bản',
       keywords: ['h2', 'tieu de vua', 'heading'],
       run: (ed, r) => at(ed, r).toggleHeading({ level: 2 }).run(),
     },
     {
-      label: 'Heading 3', hint: '### Tiêu đề nhỏ', icon: Heading3, group: 'Cơ bản',
+      label: 'Heading 3', hint: dn('### Tiêu đề nhỏ'), icon: Heading3, group: 'Cơ bản',
       keywords: ['h3', 'tieu de nho', 'heading'],
       run: (ed, r) => at(ed, r).toggleHeading({ level: 3 }).run(),
     },
     {
-      label: 'Quote', hint: '“trích dẫn”', icon: Quote, group: 'Cơ bản',
+      label: 'Quote', hint: dn('“trích dẫn”'), icon: Quote, group: 'Cơ bản',
       keywords: ['quote', 'blockquote', 'trich dan'],
       run: (ed, r) => at(ed, r).toggleBlockquote().run(),
     },
     {
-      label: 'Horizontal rule', hint: '— đường kẻ ngang —', icon: Minus, group: 'Cơ bản',
+      label: 'Horizontal rule', hint: dn('— đường kẻ ngang —'), icon: Minus, group: 'Cơ bản',
       keywords: ['hr', 'rule', 'duong ke', 'divider'],
       run: (ed, r) => at(ed, r).setHorizontalRule().run(),
     },
 
     {
-      label: 'Bulleted list', hint: '• Danh sách', icon: List, group: 'Danh sách',
+      label: 'Bulleted list', hint: dn('• Danh sách'), icon: List, group: 'Danh sách',
       keywords: ['ul', 'bullet', 'list', 'danh sach'],
       run: (ed, r) => at(ed, r).toggleBulletList().run(),
     },
     {
-      label: 'Numbered list', hint: '1. Danh sách có số', icon: ListOrdered, group: 'Danh sách',
+      label: 'Numbered list', hint: dn('1. Danh sách có số'), icon: ListOrdered, group: 'Danh sách',
       keywords: ['ol', 'number', 'numbered', 'list', 'danh sach co so'],
       run: (ed, r) => at(ed, r).toggleOrderedList().run(),
     },
     {
-      label: 'Checklist', hint: '☑ Việc cần làm', icon: ListChecks, group: 'Danh sách',
+      label: 'Checklist', hint: dn('☑ Việc cần làm'), icon: ListChecks, group: 'Danh sách',
       keywords: ['todo', 'task', 'check', 'checklist', 'viec can lam'],
       run: (ed, r) => at(ed, r).toggleTaskList().run(),
     },
 
     {
-      label: 'Code block', hint: '``` ngôn ngữ', icon: Code2, group: 'Khối nội dung',
+      label: 'Code block', hint: dn('``` ngôn ngữ'), icon: Code2, group: 'Khối nội dung',
       keywords: ['code', 'snippet', 'ma nguon'],
       run: (ed, r) => at(ed, r).toggleCodeBlock().run(),
     },
     {
-      label: 'Table 3×3', hint: 'Bảng', icon: Table2, group: 'Khối nội dung',
+      label: 'Table 3×3', hint: dn('Bảng'), icon: Table2, group: 'Khối nội dung',
       keywords: ['table', 'bang'],
       run: (ed, r) => at(ed, r).insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
     },
     ...(onPickImage ? [{
-      label: 'Ảnh', hint: 'Tải ảnh lên', icon: ImagePlus, group: 'Khối nội dung' as Group,
+      label: dn('Ảnh'), hint: dn('Tải ảnh lên'), icon: ImagePlus, group: 'Khối nội dung' as Group,
       keywords: ['image', 'anh', 'hinh', 'photo', 'upload'],
       // Xoá "/" trước rồi mới mở hộp chọn tệp — nếu để ngược, lúc file
       // dialog đóng con trỏ đã dời và range cũ không còn đúng.
@@ -187,7 +189,7 @@ function buildItems(
     }] : []),
 
     {
-      label: 'Toggle', hint: 'Khối thu gọn được', icon: ChevronRight, group: 'Khối nội dung',
+      label: 'Toggle', hint: dn('Khối thu gọn được'), icon: ChevronRight, group: 'Khối nội dung',
       keywords: ['toggle', 'thu gon', 'gap', 'collapse', 'accordion', 'an hien'],
       // Bọc sẵn hai đoạn: đoạn đầu là TIÊU ĐỀ (luôn hiện), đoạn sau là thân
       // (ẩn khi thu gọn). Bọc một đoạn thôi thì thu gọn lại chẳng giấu được
@@ -197,35 +199,35 @@ function buildItems(
           type: 'toggle',
           attrs: { open: true },
           content: [
-            { type: 'paragraph', content: [{ type: 'text', text: 'Tiêu đề' }] },
+            { type: 'paragraph', content: [{ type: 'text', text: dn('Tiêu đề') }] },
             { type: 'paragraph' },
           ],
         })
         .run(),
     },
     ...(onPickVideo ? [{
-      label: 'Video', hint: 'Tải video lên', icon: Clapperboard, group: 'Khối nội dung' as Group,
+      label: 'Video', hint: dn('Tải video lên'), icon: Clapperboard, group: 'Khối nội dung' as Group,
       keywords: ['video', 'phim', 'mp4', 'clip', 'upload'],
       run: (ed: Editor, r: SlashRange) => { at(ed, r).run(); onPickVideo(); },
     }] : []),
     ...(onPickFile ? [{
-      label: 'Tệp đính kèm', hint: 'Tải tệp bất kỳ lên', icon: Paperclip, group: 'Khối nội dung' as Group,
+      label: dn('Tệp đính kèm'), hint: dn('Tải tệp bất kỳ lên'), icon: Paperclip, group: 'Khối nội dung' as Group,
       keywords: ['file', 'tep', 'dinh kem', 'attach', 'pdf', 'tai lieu', 'upload'],
       run: (ed: Editor, r: SlashRange) => { at(ed, r).run(); onPickFile(); },
     }] : []),
     ...(onPickCtworkIssue ? [{
-      label: 'CT Work issue', hint: 'Chèn chip tham chiếu một thẻ CT Work', icon: SquareKanban, group: 'Nâng cao' as Group,
+      label: 'CT Work issue', hint: dn('Chèn chip tham chiếu một thẻ CT Work'), icon: SquareKanban, group: 'Nâng cao' as Group,
       keywords: ['ct work', 'ctwork', 'thẻ', 'the', 'issue', 'task', 'jira', 'viec', 'công việc', 'cong viec', 'ticket'],
       // Xoá "/" trước rồi mới mở modal — con trỏ ở đúng chỗ khi chèn chip sau khi chọn.
       run: (ed: Editor, r: SlashRange) => { at(ed, r).run(); onPickCtworkIssue(); },
     }] : []),
     {
-      label: 'Bookmark', hint: 'Thẻ xem trước một liên kết', icon: Bookmark, group: 'Khối nội dung',
+      label: 'Bookmark', hint: dn('Thẻ xem trước một liên kết'), icon: Bookmark, group: 'Khối nội dung',
       keywords: ['bookmark', 'link', 'lien ket', 'the', 'preview', 'xem truoc'],
       run: (ed, r) => {
         // Hỏi địa chỉ TRƯỚC khi xoá "/": người dùng bấm Huỷ thì mọi thứ y
         // nguyên, không để lại một dòng cụt đã bị xoá mất dấu "/".
-        void hoiMotDong({ tieuDe: 'Dán địa chỉ liên kết', goiY: 'https://…', nhanXong: 'Chèn' })
+        void hoiMotDong({ tieuDe: dn('Dán địa chỉ liên kết'), goiY: 'https://…', nhanXong: dn('Chèn') })
           .then((url) => {
             if (!url?.trim()) return;
             at(ed, r).insertContent({ type: 'bookmark', attrs: { url: url.trim() } }).run();
@@ -233,13 +235,13 @@ function buildItems(
       },
     },
     {
-      label: 'Nhúng', hint: 'YouTube, Vimeo, Figma, Google Docs…', icon: Frame, group: 'Khối nội dung',
+      label: dn('Nhúng'), hint: 'YouTube, Vimeo, Figma, Google Docs…', icon: Frame, group: 'Khối nội dung',
       keywords: ['embed', 'nhung', 'youtube', 'vimeo', 'figma', 'iframe', 'video'],
       run: (ed, r) => {
         void hoiMotDong({
-          tieuDe: 'Dán địa chỉ cần nhúng',
+          tieuDe: dn('Dán địa chỉ cần nhúng'),
           goiY: 'YouTube, Vimeo, Figma, Google Docs, CodePen…',
-          nhanXong: 'Nhúng',
+          nhanXong: dn('Nhúng'),
         }).then((url) => {
           if (!url?.trim()) return;
           // `setEmbed` tự đổi sang bookmark nếu địa chỉ không thuộc nhà cung
@@ -249,7 +251,7 @@ function buildItems(
       },
     },
     {
-      label: 'Bảng dữ liệu', hint: 'Nhúng một database vào trang', icon: Database, group: 'Nâng cao',
+      label: dn('Bảng dữ liệu'), hint: dn('Nhúng một database vào trang'), icon: Database, group: 'Nâng cao',
       keywords: ['database', 'bang', 'du lieu', 'table', 'db', 'nhung'],
       // Chèn khối rỗng: nó tự hiện danh sách bảng của môn để chọn, kèm nút tạo
       // bảng mới. Bắt chọn TRƯỚC khi chèn thì phải dựng một hộp thoại riêng,
@@ -257,22 +259,22 @@ function buildItems(
       run: (ed, r) => at(ed, r).setDatabaseBlock(null).run(),
     },
     {
-      label: 'Khối dùng chung', hint: 'Sửa một chỗ, mọi trang cùng đổi', icon: Unlink, group: 'Nâng cao',
+      label: dn('Khối dùng chung'), hint: dn('Sửa một chỗ, mọi trang cùng đổi'), icon: Unlink, group: 'Nâng cao',
       keywords: ['synced', 'dung chung', 'dong bo', 'sync', 'chia se', 'lap lai'],
       run: (ed, r) => at(ed, r).setSyncedBlock(null).run(),
     },
     {
-      label: 'Callout — Mẹo', hint: 'Mẹo hữu ích', icon: Lightbulb, group: 'Khối nội dung',
+      label: dn('Callout — Mẹo'), hint: dn('Mẹo hữu ích'), icon: Lightbulb, group: 'Khối nội dung',
       keywords: ['callout', 'tip', 'meo'],
       run: (ed, r) => at(ed, r).toggleCallout({ kind: 'tip' }).run(),
     },
     {
-      label: 'Callout — Ghi chú', hint: 'Ghi chú phụ', icon: StickyNote, group: 'Khối nội dung',
+      label: dn('Callout — Ghi chú'), hint: dn('Ghi chú phụ'), icon: StickyNote, group: 'Khối nội dung',
       keywords: ['callout', 'note', 'ghi chu'],
       run: (ed, r) => at(ed, r).toggleCallout({ kind: 'note' }).run(),
     },
     {
-      label: 'Callout — Cảnh báo', hint: 'Cảnh báo / chú ý', icon: TriangleAlert, group: 'Khối nội dung',
+      label: dn('Callout — Cảnh báo'), hint: dn('Cảnh báo / chú ý'), icon: TriangleAlert, group: 'Khối nội dung',
       keywords: ['callout', 'warning', 'canh bao', 'chu y'],
       run: (ed, r) => at(ed, r).toggleCallout({ kind: 'warning' }).run(),
     },
@@ -292,9 +294,9 @@ function buildItems(
         .run(),
     },
     ...([
-      ['ghi-chu-bai-hoc', 'Mẫu: Ghi chú bài học', 'Tóm tắt · Lệnh mới · Lỗi gặp · Thắc mắc', NotebookPen, ['mau', 'template', 'ghi chu bai hoc', 'bai hoc', 'tom tat']],
-      ['so-lenh', 'Mẫu: Sổ lệnh', 'Bảng Lệnh · Nghĩa · Ví dụ · Nhóm · Lỗi', Keyboard, ['mau', 'template', 'so lenh', 'lenh', 'terminal', 'command', 'cheatsheet']],
-      ['nhat-ky-loi', 'Mẫu: Nhật ký lỗi', 'Lỗi → Nguyên nhân → Cách sửa → Bài học', Bug, ['mau', 'template', 'nhat ky loi', 'loi', 'bug', 'debug']],
+      ['ghi-chu-bai-hoc', dn('Mẫu: Ghi chú bài học'), dn('Tóm tắt · Lệnh mới · Lỗi gặp · Thắc mắc'), NotebookPen, ['mau', 'template', 'ghi chu bai hoc', 'bai hoc', 'tom tat']],
+      ['so-lenh', dn('Mẫu: Sổ lệnh'), dn('Bảng Lệnh · Nghĩa · Ví dụ · Nhóm · Lỗi'), Keyboard, ['mau', 'template', 'so lenh', 'lenh', 'terminal', 'command', 'cheatsheet']],
+      ['nhat-ky-loi', dn('Mẫu: Nhật ký lỗi'), dn('Lỗi → Nguyên nhân → Cách sửa → Bài học'), Bug, ['mau', 'template', 'nhat ky loi', 'loi', 'bug', 'debug']],
     ] as [MauTrangKey, string, string, LucideIcon, string[]][]).map(([key, label, hint, icon, keywords]): Item => ({
       label, hint, icon, keywords, group: 'Mẫu trang',
       // Xoá "/" ngay, rồi chèn khi mẫu về (lần đầu mất một nhịp mạng, sau đó
@@ -371,9 +373,10 @@ const SlashMenu = forwardRef<SlashMenuRef, Props>(({ editor, onPickImage, onPick
     isOpen: () => openRef.current,
   }), []);
 
+  const nn = useNgonNguDn();
   const allItems = useMemo(
-    () => buildItems(onPickImage, onPickVideo, onPickFile, onPickCtworkIssue),
-    [onPickImage, onPickVideo, onPickFile, onPickCtworkIssue],
+    () => { void nn; return buildItems(onPickImage, onPickVideo, onPickFile, onPickCtworkIssue); }, // `dn` đọc ngôn ngữ ở biến module
+    [onPickImage, onPickVideo, onPickFile, onPickCtworkIssue, nn],
   );
 
   const matches = useMemo(() => {
@@ -565,7 +568,7 @@ const SlashMenu = forwardRef<SlashMenuRef, Props>(({ editor, onPickImage, onPick
     <div
       ref={boxRef}
       role="listbox"
-      aria-label="Chèn khối"
+      aria-label={dn('Chèn khối')}
       style={style}
       className="flex w-[286px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl backdrop-blur dark:border-white/[0.08] dark:bg-slate-900/95"
     >
@@ -573,7 +576,7 @@ const SlashMenu = forwardRef<SlashMenuRef, Props>(({ editor, onPickImage, onPick
       <div
         onPointerDown={startDrag}
         onDoubleClick={() => setDragged(null)}
-        title="Kéo để di chuyển · Nhấp đúp để về vị trí tự động"
+        title={dn('Kéo để di chuyển · Nhấp đúp để về vị trí tự động')}
         className={`flex shrink-0 items-center gap-1.5 border-b px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
           dragged
             ? 'cursor-grabbing border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300'
@@ -581,22 +584,22 @@ const SlashMenu = forwardRef<SlashMenuRef, Props>(({ editor, onPickImage, onPick
         }`}
       >
         <GripHorizontal className="h-3.5 w-3.5" />
-        <span className="flex-1 truncate">{query ? `Lọc: ${query}` : 'Chèn khối'}</span>
-        {dragged && <span className="normal-case tracking-normal text-[9px] opacity-70">đã ghim</span>}
+        <span className="flex-1 truncate">{query ? dn('Lọc: {0}', query) : dn('Chèn khối')}</span>
+        {dragged && <span className="normal-case tracking-normal text-[9px] opacity-70">{dn('đã ghim')}</span>}
       </div>
 
       <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto p-1">
         {items.length === 0 ? (
           <div className="flex flex-col items-center gap-1 px-3 py-6 text-center">
             <Search className="h-4 w-4 text-slate-400 dark:text-slate-600" />
-            <p className="text-[12px] text-slate-500 dark:text-slate-400">Không có khối nào khớp “{query}”</p>
-            <p className="text-[10.5px] text-slate-400 dark:text-slate-600">Xoá bớt chữ, hoặc Esc để đóng</p>
+            <p className="text-[12px] text-slate-500 dark:text-slate-400">{dn('Không có khối nào khớp “')}{query}”</p>
+            <p className="text-[10.5px] text-slate-400 dark:text-slate-600">{dn('Xoá bớt chữ, hoặc Esc để đóng')}</p>
           </div>
         ) : (
           sections.map((sec) => (
             <div key={sec.group}>
               <div className="px-2.5 pb-0.5 pt-1.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-600">
-                {sec.group}
+                {dn(sec.group)}
               </div>
               {sec.rows.map(({ it, idx }) => {
                 const Icon = it.icon;
@@ -633,7 +636,7 @@ const SlashMenu = forwardRef<SlashMenuRef, Props>(({ editor, onPickImage, onPick
       </div>
 
       <div className="flex shrink-0 items-center gap-2 border-t border-slate-200 px-2.5 py-1 text-[9.5px] text-slate-400 dark:border-white/[0.06] dark:text-slate-600">
-        <span>↑↓ chọn</span><span>↵ chèn</span><span>esc đóng</span>
+        <span>{dn('↑↓ chọn')}</span><span>{dn('↵ chèn')}</span><span>{dn('esc đóng')}</span>
       </div>
     </div>
   );

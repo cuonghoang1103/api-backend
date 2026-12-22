@@ -12,7 +12,7 @@
 import MoscowStrip from './MoscowStrip'; // dm5 G1 (A22)
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  closestCenter, DndContext, DragOverlay, KeyboardSensor, PointerSensor, useDroppable, useSensor, useSensors,
+  DndContext, DragOverlay, KeyboardSensor, TouchSensor, useDroppable, useSensor, useSensors,
   type DragEndEvent, type DragStartEvent,
 } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -23,6 +23,7 @@ import {
   ChevronDown, ChevronRight, MoreHorizontal, Pencil, Play, Plus, Trash2, CheckCircle2, Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ChuotSensor, taoVungThaKanban } from '@/lib/vungThaKanban';
 import {
   workApi, workError, workErrorStatus, type BacklogData, type BacklogIssue, type BulkPatch, type ProjectConfig,
   type SprintFull,
@@ -47,6 +48,8 @@ const noSprintPerm = () => wt('backlog.noSprintPerm');
 
 type Container = number | 'backlog';
 const cid = (c: Container) => `box:${c}`;
+/** Con trỏ nằm trong khung sprint nào thì vào khung đó; `le` rộng để thả lên tiêu đề sprint vẫn nhận. */
+const vungTha = taoVungThaKanban({ laCot: (id) => typeof id === 'string' && id.startsWith('box:'), le: 48 });
 
 // ─── Dòng thẻ ────────────────────────────────────────────────────
 
@@ -130,7 +133,7 @@ function Row({ issue, lk, unit, selected, onSelect, onOpen, editable, epicTitle,
       <div role="gridcell" className="flex h-full min-w-0 flex-1 items-center gap-2">
       <input
         type="checkbox"
-        aria-label={`Select ${lk.issueKey(issue.number)}`}
+        aria-label={wt('tests.selectKey', { key: lk.issueKey(issue.number) })}
         checked={selected}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => { e.stopPropagation(); onSelect(e, issue.id); }}
@@ -398,7 +401,8 @@ export default function Backlog({ config, lk, data, onOpen, filter }: {
   };
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(ChuotSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
@@ -472,7 +476,7 @@ export default function Backlog({ config, lk, data, onOpen, filter }: {
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCenter}
+      collisionDetection={vungTha}
       onDragStart={(e: DragStartEvent) => setActiveId(Number(e.active.id))}
       onDragEnd={onDragEnd}
       onDragCancel={() => setActiveId(null)}

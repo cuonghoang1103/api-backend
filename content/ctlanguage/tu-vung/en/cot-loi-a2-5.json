@@ -35,7 +35,8 @@
     "look for information",
     "look for a flat"
    ],
-   "ghiChu": "look for = đang tìm; find = tìm thấy."
+   "ghiChu": "look for = đang tìm; find = tìm thấy.",
+   "anh": "ai-tu-tim-kiem-9345"
   },
   {
    "chu": "look at",
@@ -65,7 +66,8 @@
     "look it up",
     "look up the address"
    ],
-   "ghiChu": "Đại từ đứng giữa: look IT up (không nói \"look up it\")."
+   "ghiChu": "Đại từ đứng giữa: look IT up (không nói \"look up it\").",
+   "anh": "ai-tu-tra-cuu-27fe"
   },
   {
    "chu": "look around",
@@ -125,7 +127,8 @@
     "what's going on",
     "go on holiday"
    ],
-   "ghiChu": "\"What's going on?\" = Có chuyện gì thế?"
+   "ghiChu": "\"What's going on?\" = Có chuyện gì thế?",
+   "anh": "ai-tu-tiep-tuc-58ad"
   },
   {
    "chu": "go out",
@@ -471,7 +474,8 @@
    "hoTu": [
     "sign-up (n)"
    ],
-   "ghiChu": "sign up FOR something. sign up = tạo tài khoản; sign in = đăng nhập."
+   "ghiChu": "sign up FOR something. sign up = tạo tài khoản; sign in = đăng nhập.",
+   "anh": "ai-tu-dang-ky-9524"
   },
   {
    "chu": "check out",
@@ -489,7 +493,8 @@
    "hoTu": [
     "checkout (n)"
    ],
-   "ghiChu": "\"Check this out!\" = Xem cái này đi!"
+   "ghiChu": "\"Check this out!\" = Xem cái này đi!",
+   "anh": "ai-tu-tra-phong-4f48"
   },
   {
    "chu": "hold on",
@@ -574,7 +579,8 @@
     "stay up late",
     "stay up all night",
     "stay up until midnight"
-   ]
+   ],
+   "anh": "ai-tu-thuc-khuya-4ed5"
   },
   {
    "chu": "wash up",
@@ -591,7 +597,8 @@
    "hoTu": [
     "washing-up (n)"
    ],
-   "ghiChu": "Anh-Mỹ: do the dishes."
+   "ghiChu": "Anh-Mỹ: do the dishes.",
+   "anh": "ai-tu-rua-bat-75da"
   },
   {
    "chu": "wait for",

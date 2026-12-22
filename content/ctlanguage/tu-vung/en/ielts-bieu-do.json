@@ -620,7 +620,8 @@
         "proportion (n)",
         "proportional (adj)"
       ],
-      "ghiChu": "\"The proportion of + danh từ số nhiều\" vẫn chia động từ số ít."
+      "ghiChu": "\"The proportion of + danh từ số nhiều\" vẫn chia động từ số ít.",
+      "anh": "ai-tu-ti-le-364a"
     },
     {
       "chu": "the number of",
@@ -639,7 +640,8 @@
         "number (n/v)",
         "numerous (adj)"
       ],
-      "ghiChu": "\"The number of + N số nhiều + V số ít\"; \"A number of + N số nhiều + V số nhiều\"."
+      "ghiChu": "\"The number of + N số nhiều + V số ít\"; \"A number of + N số nhiều + V số nhiều\".",
+      "anh": "ai-tu-so-luong-2cdc"
     },
     {
       "chu": "the amount of",
@@ -657,7 +659,8 @@
       "hoTu": [
         "amount (n/v)"
       ],
-      "ghiChu": "Lỗi hay gặp: ✗ \"the amount of people\" → ✓ \"the number of people\"."
+      "ghiChu": "Lỗi hay gặp: ✗ \"the amount of people\" → ✓ \"the number of people\".",
+      "anh": "ai-tu-luong-99d7"
     },
     {
       "chu": "the figure for",
@@ -729,7 +732,8 @@
       "hoTu": [
         "quarter (n)"
       ],
-      "ghiChu": "Task 1 nên đổi % sang phân số cho đa dạng: 25% = a quarter, 75% = three quarters."
+      "ghiChu": "Task 1 nên đổi % sang phân số cho đa dạng: 25% = a quarter, 75% = three quarters.",
+      "anh": "ai-tu-mot-phan-tu-4e23"
     },
     {
       "chu": "a third of",
@@ -1240,7 +1244,8 @@
       "hoTu": [
         "estimate (v/n)",
         "estimation (n)"
-      ]
+      ],
+      "anh": "ai-tu-uoc-tinh-5412"
     },
     {
       "chu": "median",
@@ -1374,7 +1379,8 @@
       ],
       "hoTu": [
         "annual (adj)"
-      ]
+      ],
+      "anh": "ai-tu-hang-nam-858d"
     },
     {
       "chu": "the remainder",

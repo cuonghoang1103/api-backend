@@ -10689,9 +10689,6 @@ export default {
           "prompt": "Which statement correctly describes Moore's law?|||Phát biểu nào mô tả đúng định luật Moore?",
           "options": [
             {
-              "text": "The number of transistors that can be put on a single chip doubles roughly every 18–24 months|||Số transistor đặt được trên một chip tăng gấp đôi sau khoảng 18–24 tháng"
-            },
-            {
               "text": "The clock frequency of a processor doubles every year|||Tần số xung nhịp của bộ xử lý tăng gấp đôi mỗi năm"
             },
             {
@@ -10699,10 +10696,13 @@ export default {
             },
             {
               "text": "The number of cores in a processor doubles every two years|||Số nhân của bộ xử lý tăng gấp đôi sau mỗi hai năm"
+            },
+            {
+              "text": "The number of transistors that can be put on a single chip doubles roughly every 18–24 months|||Số transistor đặt được trên một chip tăng gấp đôi sau khoảng 18–24 tháng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">Moore's law is about <b>transistor density</b>, not about clock speed, price or core count. Gordon Moore observed that the number of transistors per chip doubles about every 18–24 months; clock speed actually stopped scaling that way in the mid-2000s because of the power wall.</div><div class=\"ml-vi\">Định luật Moore nói về <b>mật độ transistor</b>, không nói về xung nhịp, giá hay số nhân. Gordon Moore nhận thấy số transistor trên mỗi chip tăng gấp đôi sau khoảng 18–24 tháng; xung nhịp thực tế đã ngừng tăng theo cách đó từ giữa những năm 2000 vì rào cản công suất.</div>"
         },
@@ -10712,20 +10712,20 @@ export default {
           "prompt": "Which technology characterises the third generation of computers?|||Công nghệ nào đặc trưng cho thế hệ máy tính thứ ba?",
           "options": [
             {
-              "text": "Vacuum tubes|||Đèn điện tử chân không"
-            },
-            {
-              "text": "Transistors|||Transistor"
-            },
-            {
               "text": "Integrated circuits (ICs)|||Mạch tích hợp (IC)"
             },
             {
+              "text": "Vacuum tubes|||Đèn điện tử chân không"
+            },
+            {
               "text": "VLSI microprocessors|||Vi xử lý VLSI"
+            },
+            {
+              "text": "Transistors|||Transistor"
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
           "explanation": "<div class=\"ml-en\">Generations: 1st = vacuum tubes, 2nd = transistors, <b>3rd = integrated circuits</b>, 4th onwards = LSI/VLSI microprocessors.</div><div class=\"ml-vi\">Các thế hệ: 1 = đèn chân không, 2 = transistor, <b>3 = mạch tích hợp (IC)</b>, từ thế hệ 4 trở đi = vi xử lý LSI/VLSI.</div>"
         },
@@ -10738,13 +10738,13 @@ export default {
               "text": "6.25 s|||6.25 s"
             },
             {
-              "text": "2.5 s|||2.5 s"
+              "text": "1.25 s|||1.25 s"
             },
             {
               "text": "10 s|||10 s"
             },
             {
-              "text": "1.25 s|||1.25 s"
+              "text": "2.5 s|||2.5 s"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -10761,20 +10761,20 @@ export default {
           "prompt": "When summarising normalised performance ratios (speed-ups relative to a reference machine) over a suite of benchmarks, which average is the appropriate one to use?|||Khi tổng hợp các tỉ số hiệu năng đã chuẩn hoá (tốc độ so với máy tham chiếu) trên một bộ benchmark, nên dùng loại trung bình nào?",
           "options": [
             {
-              "text": "Arithmetic mean|||Trung bình cộng"
-            },
-            {
-              "text": "Geometric mean|||Trung bình nhân"
-            },
-            {
               "text": "Harmonic mean|||Trung bình điều hoà"
             },
             {
               "text": "Median|||Trung vị"
+            },
+            {
+              "text": "Arithmetic mean|||Trung bình cộng"
+            },
+            {
+              "text": "Geometric mean|||Trung bình nhân"
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
           "explanation": "<div class=\"ml-en\">Ratios must be averaged with the <b>geometric mean</b>: it is the only mean that gives the same ranking no matter which machine is chosen as the reference. The arithmetic mean is for times, the harmonic mean for rates.</div><div class=\"ml-vi\">Các tỉ số phải lấy <b>trung bình nhân</b>: đây là loại trung bình duy nhất cho kết quả xếp hạng không đổi dù chọn máy nào làm tham chiếu. Trung bình cộng dùng cho thời gian, trung bình điều hoà dùng cho tốc độ.</div>"
         },
@@ -10784,20 +10784,20 @@ export default {
           "prompt": "In a bus system, what is the purpose of arbitration?|||Trong hệ thống bus, phân xử (arbitration) dùng để làm gì?",
           "options": [
             {
-              "text": "To decide which module is allowed to control the bus at a given moment|||Quyết định mô-đun nào được quyền làm chủ bus tại một thời điểm"
-            },
-            {
               "text": "To convert analog signals into digital data|||Chuyển tín hiệu analog thành dữ liệu số"
             },
             {
               "text": "To increase the number of data lines in the bus|||Tăng số đường dữ liệu của bus"
             },
             {
+              "text": "To decide which module is allowed to control the bus at a given moment|||Quyết định mô-đun nào được quyền làm chủ bus tại một thời điểm"
+            },
+            {
               "text": "To translate virtual addresses into physical addresses|||Dịch địa chỉ ảo sang địa chỉ vật lý"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Only one module may drive the bus at a time. <b>Arbitration</b> (centralised or distributed) chooses the current bus master; the other options describe an ADC, a hardware change and the MMU respectively.</div><div class=\"ml-vi\">Chỉ một mô-đun được điều khiển bus tại một thời điểm. <b>Phân xử</b> (tập trung hoặc phân tán) chọn ra chủ bus hiện thời; các phương án còn lại lần lượt mô tả bộ ADC, việc thay đổi phần cứng và MMU.</div>"
         },
@@ -10807,20 +10807,20 @@ export default {
           "prompt": "Why does attaching more and more devices to a single shared bus degrade its performance?|||Vì sao gắn ngày càng nhiều thiết bị vào một bus dùng chung lại làm giảm hiệu năng của bus?",
           "options": [
             {
-              "text": "Propagation delay and bus contention both increase|||Độ trễ lan truyền tăng và tranh chấp bus cũng tăng"
+              "text": "The bus clock frequency is forced to increase|||Tần số xung của bus buộc phải tăng lên"
             },
             {
               "text": "The number of address lines is automatically reduced|||Số đường địa chỉ tự động bị giảm"
             },
             {
-              "text": "The bus clock frequency is forced to increase|||Tần số xung của bus buộc phải tăng lên"
+              "text": "Propagation delay and bus contention both increase|||Độ trễ lan truyền tăng và tranh chấp bus cũng tăng"
             },
             {
               "text": "The data lines become serial instead of parallel|||Các đường dữ liệu chuyển từ song song thành nối tiếp"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">More devices mean a longer, more heavily loaded bus (greater <b>propagation delay</b>) and more modules competing for the same lines (greater <b>contention</b>), so the usable data rate falls. This is exactly why multiple-bus hierarchies were introduced.</div><div class=\"ml-vi\">Nhiều thiết bị hơn khiến bus dài và tải nặng hơn (<b>độ trễ lan truyền</b> lớn hơn) và nhiều mô-đun cùng tranh nhau một bộ đường (<b>tranh chấp</b> nhiều hơn), nên tốc độ dữ liệu thực tế giảm. Đây chính là lý do người ta đưa ra kiến trúc nhiều bus phân cấp.</div>"
         },
@@ -10830,7 +10830,7 @@ export default {
           "prompt": "Modern systems such as PCI Express replaced the wide shared parallel bus mainly because ____.|||Các hệ thống hiện đại như PCI Express thay thế bus song song dùng chung chủ yếu vì ____.",
           "options": [
             {
-              "text": "point-to-point serial links avoid signal skew and can run at much higher clock rates|||liên kết nối tiếp điểm-điểm tránh được lệch pha tín hiệu và chạy được ở xung nhịp cao hơn nhiều"
+              "text": "parallel buses cannot carry more than 8 bits|||bus song song không thể truyền quá 8 bit"
             },
             {
               "text": "serial links use fewer transistors than parallel links|||liên kết nối tiếp dùng ít transistor hơn liên kết song song"
@@ -10839,11 +10839,11 @@ export default {
               "text": "point-to-point links remove the need for any protocol|||liên kết điểm-điểm loại bỏ hoàn toàn nhu cầu có giao thức"
             },
             {
-              "text": "parallel buses cannot carry more than 8 bits|||bus song song không thể truyền quá 8 bit"
+              "text": "point-to-point serial links avoid signal skew and can run at much higher clock rates|||liên kết nối tiếp điểm-điểm tránh được lệch pha tín hiệu và chạy được ở xung nhịp cao hơn nhiều"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">In a wide parallel bus the bits of one transfer arrive at slightly different times (<b>skew</b>), which caps the clock rate. High-speed <b>point-to-point serial lanes</b> sidestep skew and are simply run in parallel lanes (x1, x4, x16) for bandwidth.</div><div class=\"ml-vi\">Trong bus song song rộng, các bit của cùng một lần truyền tới đích lệch nhau chút ít (<b>skew</b>), khiến xung nhịp bị giới hạn. Các <b>làn nối tiếp điểm-điểm</b> tốc độ cao tránh được skew, và muốn nhiều băng thông thì ghép nhiều làn (x1, x4, x16).</div>"
         },
@@ -10853,26 +10853,26 @@ export default {
           "prompt": "Which statements about SRAM are correct? (Choose two correct answers)|||Những phát biểu nào về SRAM là đúng? (chọn hai đáp án đúng)",
           "options": [
             {
-              "text": "It is faster than DRAM|||SRAM nhanh hơn DRAM"
-            },
-            {
               "text": "It must be refreshed periodically|||SRAM phải được làm tươi (refresh) định kỳ"
             },
             {
-              "text": "It is the technology normally used for cache memory|||SRAM là công nghệ thường dùng cho bộ nhớ cache"
+              "text": "It is faster than DRAM|||SRAM nhanh hơn DRAM"
             },
             {
               "text": "It stores each bit as a charge on a capacitor|||SRAM lưu mỗi bit dưới dạng điện tích trên tụ điện"
+            },
+            {
+              "text": "It is the technology normally used for cache memory|||SRAM là công nghệ thường dùng cho bộ nhớ cache"
             },
             {
               "text": "It is cheaper per bit than DRAM|||SRAM rẻ hơn DRAM tính trên mỗi bit"
             }
           ],
           "correctIndexes": [
-            0,
-            2
+            1,
+            3
           ],
-          "explanation": "<div class=\"ml-en\">SRAM stores a bit in a <b>flip-flop</b>: no refresh, very fast, but big and expensive per bit — ideal for <b>cache</b>. Refreshing and capacitor storage (B, D) describe DRAM, and DRAM is the cheaper one (E).</div><div class=\"ml-vi\">SRAM lưu bit trong một <b>flip-flop</b>: không cần làm tươi, rất nhanh, nhưng tốn diện tích và đắt trên mỗi bit — hợp cho <b>cache</b>. Làm tươi và lưu trên tụ (B, D) là đặc điểm của DRAM, và DRAM mới là loại rẻ hơn (E).</div>"
+          "explanation": "<div class=\"ml-en\">SRAM stores a bit in a <b>flip-flop</b>: no refresh, very fast, but big and expensive per bit — ideal for <b>cache</b>. Refreshing and capacitor storage (A, C) describe DRAM, and DRAM is the cheaper one (E).</div><div class=\"ml-vi\">SRAM lưu bit trong một <b>flip-flop</b>: không cần làm tươi, rất nhanh, nhưng tốn diện tích và đắt trên mỗi bit — hợp cho <b>cache</b>. Làm tươi và lưu trên tụ (A, C) là đặc điểm của DRAM, và DRAM mới là loại rẻ hơn (E).</div>"
         },
         {
           "kind": "MCQ",
@@ -10880,20 +10880,20 @@ export default {
           "prompt": "Why must DRAM be refreshed periodically?|||Vì sao DRAM phải được làm tươi (refresh) định kỳ?",
           "options": [
             {
-              "text": "The charge stored on its capacitors leaks away over time|||Điện tích lưu trên các tụ điện bị rò rỉ dần theo thời gian"
+              "text": "Refreshing raises the effective clock rate of the chip|||Việc làm tươi giúp tăng xung nhịp hiệu dụng của chip"
             },
             {
               "text": "Its flip-flops lose their state when the clock stops|||Các flip-flop của nó mất trạng thái khi dừng xung nhịp"
             },
             {
-              "text": "Refreshing raises the effective clock rate of the chip|||Việc làm tươi giúp tăng xung nhịp hiệu dụng của chip"
+              "text": "The charge stored on its capacitors leaks away over time|||Điện tích lưu trên các tụ điện bị rò rỉ dần theo thời gian"
             },
             {
               "text": "The address decoder must be re-synchronised with the bus|||Bộ giải mã địa chỉ phải được đồng bộ lại với bus"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">A DRAM cell is a tiny capacitor; its charge <b>leaks</b> within milliseconds, so the controller must read and rewrite every row periodically. SRAM (flip-flops) needs no refresh — only power.</div><div class=\"ml-vi\">Ô nhớ DRAM là một tụ điện nhỏ; điện tích <b>rò rỉ</b> chỉ sau vài mili-giây, nên bộ điều khiển phải đọc rồi ghi lại từng hàng định kỳ. SRAM (flip-flop) không cần làm tươi — chỉ cần có nguồn.</div>"
         },
@@ -10903,10 +10903,10 @@ export default {
           "prompt": "Which read-mostly memory is erased by exposing the chip to ultraviolet light?|||Loại bộ nhớ read-mostly nào được xoá bằng cách chiếu tia cực tím vào chip?",
           "options": [
             {
-              "text": "EPROM|||EPROM"
+              "text": "EEPROM|||EEPROM"
             },
             {
-              "text": "EEPROM|||EEPROM"
+              "text": "EPROM|||EPROM"
             },
             {
               "text": "PROM|||PROM"
@@ -10916,7 +10916,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\"><b>EPROM</b> is erased as a whole by ultraviolet light through a quartz window. EEPROM and flash are erased electrically (byte-wise and block-wise); PROM can be written only once and never erased.</div><div class=\"ml-vi\"><b>EPROM</b> được xoá toàn bộ bằng tia cực tím chiếu qua cửa sổ thạch anh. EEPROM và flash xoá bằng điện (theo byte và theo khối); PROM chỉ ghi được một lần và không xoá được.</div>"
         },
@@ -10926,20 +10926,20 @@ export default {
           "prompt": "A loop repeatedly reads and updates the same counter variable. Which principle of locality does this behaviour illustrate?|||Một vòng lặp liên tục đọc và cập nhật cùng một biến đếm. Hành vi này minh hoạ nguyên lý cục bộ nào?",
           "options": [
             {
-              "text": "Temporal locality|||Cục bộ theo thời gian (temporal locality)"
-            },
-            {
-              "text": "Spatial locality|||Cục bộ theo không gian (spatial locality)"
+              "text": "It shows no locality at all|||Hoàn toàn không thể hiện tính cục bộ"
             },
             {
               "text": "Sequential locality|||Cục bộ tuần tự"
             },
             {
-              "text": "It shows no locality at all|||Hoàn toàn không thể hiện tính cục bộ"
+              "text": "Temporal locality|||Cục bộ theo thời gian (temporal locality)"
+            },
+            {
+              "text": "Spatial locality|||Cục bộ theo không gian (spatial locality)"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Reusing the <b>same</b> location again and again in a short interval is <b>temporal locality</b>. Spatial locality would be touching <i>neighbouring</i> addresses, as when scanning an array.</div><div class=\"ml-vi\">Dùng đi dùng lại <b>cùng một</b> ô nhớ trong khoảng thời gian ngắn là <b>cục bộ theo thời gian</b>. Cục bộ theo không gian là truy cập các địa chỉ <i>lân cận</i>, như khi duyệt một mảng.</div>"
         },
@@ -10975,20 +10975,20 @@ export default {
           "prompt": "For a cache of fixed total capacity, what is the drawback of making the line (block) size too large?|||Với một cache có dung lượng tổng cố định, nhược điểm của việc chọn kích thước dòng (khối) quá lớn là gì?",
           "options": [
             {
-              "text": "Fewer lines fit in the cache, so blocks are replaced sooner and the hit ratio can fall|||Số dòng chứa được ít đi nên các khối bị thay thế sớm hơn và tỉ lệ trúng có thể giảm"
+              "text": "The tag field is no longer needed|||Không cần trường tag nữa"
             },
             {
-              "text": "The tag field is no longer needed|||Không cần trường tag nữa"
+              "text": "Spatial locality can no longer be exploited|||Không còn khai thác được tính cục bộ theo không gian"
             },
             {
               "text": "The cache is forced to become fully associative|||Cache buộc phải trở thành liên kết đầy đủ"
             },
             {
-              "text": "Spatial locality can no longer be exploited|||Không còn khai thác được tính cục bộ theo không gian"
+              "text": "Fewer lines fit in the cache, so blocks are replaced sooner and the hit ratio can fall|||Số dòng chứa được ít đi nên các khối bị thay thế sớm hơn và tỉ lệ trúng có thể giảm"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">A bigger block first helps (more spatial locality per fetch) but then hurts: with the capacity fixed, <b>the number of lines shrinks</b>, useful data gets evicted sooner, and each miss transfers more bytes that may never be used.</div><div class=\"ml-vi\">Khối lớn hơn ban đầu có lợi (khai thác cục bộ không gian nhiều hơn mỗi lần nạp) nhưng sau đó gây hại: dung lượng cố định nên <b>số dòng giảm</b>, dữ liệu đang dùng bị đẩy ra sớm, và mỗi lần trượt phải chuyển nhiều byte mà có thể không bao giờ dùng tới.</div>"
         },
@@ -10998,20 +10998,20 @@ export default {
           "prompt": "A fully associative cache uses 32-byte lines. Main memory is byte addressable and has a capacity of 4 GB. How many bits are needed for the tag field of an address?|||Một cache liên kết đầy đủ dùng dòng 32 byte. Bộ nhớ chính định địa chỉ theo byte, dung lượng 4 GB. Trường tag của địa chỉ cần bao nhiêu bit?",
           "options": [
             {
-              "text": "27 bits|||27 bit"
+              "text": "5 bits|||5 bit"
             },
             {
-              "text": "32 bits|||32 bit"
+              "text": "27 bits|||27 bit"
             },
             {
               "text": "22 bits|||22 bit"
             },
             {
-              "text": "5 bits|||5 bit"
+              "text": "32 bits|||32 bit"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">4 GB = 2^32 bytes, so an address is 32 bits. A 32-byte line needs 5 bits for the word offset. In a <b>fully associative</b> cache there is no line/set field, so tag = 32 - 5 = <b>27 bits</b>.</div><div class=\"ml-vi\">4 GB = 2^32 byte nên địa chỉ dài 32 bit. Dòng 32 byte cần 5 bit cho phần word. Trong cache <b>liên kết đầy đủ</b> không có trường line/set, nên tag = 32 - 5 = <b>27 bit</b>.</div>"
         },
@@ -11044,10 +11044,10 @@ export default {
           "prompt": "With a write-back (copy-back) policy, when is main memory updated?|||Với chính sách write-back (copy-back), khi nào bộ nhớ chính được cập nhật?",
           "options": [
             {
-              "text": "Only when the modified cache line is replaced|||Chỉ khi dòng cache đã bị sửa được thay thế"
+              "text": "On every write that hits in the cache|||Mỗi lần ghi trúng vào cache"
             },
             {
-              "text": "On every write that hits in the cache|||Mỗi lần ghi trúng vào cache"
+              "text": "Only when the modified cache line is replaced|||Chỉ khi dòng cache đã bị sửa được thay thế"
             },
             {
               "text": "Main memory is never updated|||Bộ nhớ chính không bao giờ được cập nhật"
@@ -11057,9 +11057,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\">Write-back updates only the cache and sets a <b>dirty bit</b>; main memory is written just once, when that line is evicted. Option B describes write-through, which generates far more bus traffic.</div><div class=\"ml-vi\">Write-back chỉ cập nhật cache và bật <b>bit dirty</b>; bộ nhớ chính chỉ được ghi một lần duy nhất khi dòng đó bị đẩy ra. Phương án B là mô tả của write-through, vốn tạo lưu lượng bus lớn hơn nhiều.</div>"
+          "explanation": "<div class=\"ml-en\">Write-back updates only the cache and sets a <b>dirty bit</b>; main memory is written just once, when that line is evicted. Option A describes write-through, which generates far more bus traffic.</div><div class=\"ml-vi\">Write-back chỉ cập nhật cache và bật <b>bit dirty</b>; bộ nhớ chính chỉ được ghi một lần duy nhất khi dòng đó bị đẩy ra. Phương án A là mô tả của write-through, vốn tạo lưu lượng bus lớn hơn nhiều.</div>"
         },
         {
           "kind": "MCQ",
@@ -11090,20 +11090,20 @@ export default {
           "prompt": "A hard disk spins at 7200 rpm. What is its average rotational latency?|||Một ổ cứng quay ở tốc độ 7200 vòng/phút. Độ trễ quay trung bình của nó là bao nhiêu?",
           "options": [
             {
+              "text": "About 2.08 ms|||Khoảng 2.08 ms"
+            },
+            {
               "text": "About 4.17 ms|||Khoảng 4.17 ms"
             },
             {
               "text": "About 8.33 ms|||Khoảng 8.33 ms"
             },
             {
-              "text": "About 2.08 ms|||Khoảng 2.08 ms"
-            },
-            {
               "text": "About 16.7 ms|||Khoảng 16.7 ms"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">One revolution takes 60 / 7200 s = 8.33 ms. On average the wanted sector is <b>half a revolution</b> away, so the average rotational latency is 8.33 / 2 = <b>4.17 ms</b>.</div><div class=\"ml-vi\">Một vòng quay mất 60 / 7200 giây = 8.33 ms. Trung bình sector cần đọc cách <b>nửa vòng quay</b>, nên độ trễ quay trung bình là 8.33 / 2 = <b>4.17 ms</b>.</div>"
         },
@@ -11113,20 +11113,20 @@ export default {
           "prompt": "Magnetic tape is still widely used for archival backup mainly because ____.|||Băng từ vẫn được dùng rộng rãi để sao lưu lưu trữ chủ yếu vì ____.",
           "options": [
             {
-              "text": "it offers a very low cost per bit and huge capacity, at the price of sequential-only access|||giá trên mỗi bit rất rẻ và dung lượng rất lớn, đổi lại chỉ truy cập tuần tự"
+              "text": "it is a semiconductor memory and therefore never wears out|||nó là bộ nhớ bán dẫn nên không bao giờ hao mòn"
             },
             {
               "text": "it provides the fastest random access of all storage devices|||nó cho tốc độ truy cập ngẫu nhiên nhanh nhất trong các thiết bị lưu trữ"
             },
             {
-              "text": "it needs no controller or drive mechanism|||nó không cần bộ điều khiển hay cơ cấu ổ đĩa nào"
+              "text": "it offers a very low cost per bit and huge capacity, at the price of sequential-only access|||giá trên mỗi bit rất rẻ và dung lượng rất lớn, đổi lại chỉ truy cập tuần tự"
             },
             {
-              "text": "it is a semiconductor memory and therefore never wears out|||nó là bộ nhớ bán dẫn nên không bao giờ hao mòn"
+              "text": "it needs no controller or drive mechanism|||nó không cần bộ điều khiển hay cơ cấu ổ đĩa nào"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Tape sits at the very bottom of the memory hierarchy: the <b>cheapest per bit</b> and the largest capacity, but strictly <b>sequential access</b>, which is acceptable for backups that are rarely read back.</div><div class=\"ml-vi\">Băng từ nằm ở đáy phân cấp bộ nhớ: <b>rẻ nhất trên mỗi bit</b> và dung lượng lớn nhất, nhưng truy cập <b>hoàn toàn tuần tự</b> — điều này chấp nhận được với dữ liệu sao lưu vốn hiếm khi phải đọc lại.</div>"
         },
@@ -11136,7 +11136,7 @@ export default {
           "prompt": "Why does an I/O module provide data buffering?|||Vì sao mô-đun I/O phải có chức năng đệm dữ liệu (buffering)?",
           "options": [
             {
-              "text": "To match the very different transfer rates of the peripheral and of memory or the bus|||Để dung hoà tốc độ truyền rất chênh lệch giữa thiết bị ngoại vi với bộ nhớ hoặc bus"
+              "text": "To arbitrate between competing interrupt requests|||Để phân xử giữa các yêu cầu ngắt cạnh tranh nhau"
             },
             {
               "text": "To detect and correct parity errors on the disk surface|||Để phát hiện và sửa lỗi parity trên bề mặt đĩa"
@@ -11145,11 +11145,11 @@ export default {
               "text": "To decode the instruction currently held in the instruction register|||Để giải mã lệnh đang nằm trong thanh ghi lệnh"
             },
             {
-              "text": "To arbitrate between competing interrupt requests|||Để phân xử giữa các yêu cầu ngắt cạnh tranh nhau"
+              "text": "To match the very different transfer rates of the peripheral and of memory or the bus|||Để dung hoà tốc độ truyền rất chênh lệch giữa thiết bị ngoại vi với bộ nhớ hoặc bus"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">A keyboard delivers a few bytes per second while memory works in nanoseconds. The module <b>buffers</b> data so the slow device never has to hold the fast bus, and the fast side is not slowed to the device's pace.</div><div class=\"ml-vi\">Bàn phím chỉ gửi vài byte mỗi giây trong khi bộ nhớ làm việc ở mức nano giây. Mô-đun <b>đệm</b> dữ liệu để thiết bị chậm không phải chiếm giữ bus nhanh, đồng thời phía nhanh không bị kéo xuống theo nhịp của thiết bị.</div>"
         },
@@ -11159,20 +11159,20 @@ export default {
           "prompt": "During a DMA transfer the DMA module takes over the system bus for one bus cycle at a time, forcing the processor to pause briefly. This technique is called ____.|||Trong quá trình truyền DMA, mô-đun DMA chiếm bus hệ thống mỗi lần một chu kỳ, khiến bộ xử lý phải tạm dừng trong chốc lát. Kỹ thuật này gọi là ____.",
           "options": [
             {
-              "text": "cycle stealing|||ăn cắp chu kỳ (cycle stealing)"
+              "text": "interrupt nesting|||ngắt lồng nhau"
             },
             {
               "text": "polling|||thăm dò (polling)"
             },
             {
-              "text": "handshaking|||bắt tay (handshaking)"
+              "text": "cycle stealing|||ăn cắp chu kỳ (cycle stealing)"
             },
             {
-              "text": "interrupt nesting|||ngắt lồng nhau"
+              "text": "handshaking|||bắt tay (handshaking)"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">The DMA controller does not interrupt the CPU; it simply <b>steals a bus cycle</b> whenever it needs one. The CPU is delayed, not interrupted, so no context is saved and no handler runs.</div><div class=\"ml-vi\">Bộ điều khiển DMA không ngắt CPU; nó chỉ <b>lấy trộm một chu kỳ bus</b> mỗi khi cần. CPU bị làm chậm chứ không bị ngắt, nên không phải lưu ngữ cảnh và không có thủ tục xử lý nào chạy.</div>"
         },
@@ -11182,7 +11182,7 @@ export default {
           "prompt": "An I/O module receives four types of command from the processor. Which of the following is NOT one of them?|||Mô-đun I/O nhận bốn loại lệnh từ bộ xử lý. Loại nào sau đây KHÔNG thuộc bốn loại đó?",
           "options": [
             {
-              "text": "Interrupt|||Interrupt (ngắt)"
+              "text": "Read|||Read (đọc)"
             },
             {
               "text": "Control|||Control (điều khiển)"
@@ -11191,11 +11191,11 @@ export default {
               "text": "Test|||Test (kiểm tra)"
             },
             {
-              "text": "Read|||Read (đọc)"
+              "text": "Interrupt|||Interrupt (ngắt)"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">The four I/O commands are <b>control, test, read and write</b>. An <b>interrupt</b> travels in the opposite direction — it is a signal from the module to the processor, not a command the processor issues.</div><div class=\"ml-vi\">Bốn lệnh I/O là <b>control, test, read và write</b>. <b>Interrupt</b> đi theo chiều ngược lại — nó là tín hiệu từ mô-đun gửi tới bộ xử lý, không phải lệnh do bộ xử lý phát ra.</div>"
         },
@@ -11205,6 +11205,9 @@ export default {
           "prompt": "Which approach to handling multiple interrupts allows a higher-priority interrupt to interrupt the handler of a lower-priority one?|||Cách xử lý nhiều ngắt nào cho phép một ngắt ưu tiên cao hơn ngắt cả thủ tục đang phục vụ ngắt ưu tiên thấp hơn?",
           "options": [
             {
+              "text": "Cycle stealing|||Ăn cắp chu kỳ (cycle stealing)"
+            },
+            {
               "text": "Nested interrupts with a priority scheme|||Ngắt lồng nhau theo cơ chế ưu tiên"
             },
             {
@@ -11212,13 +11215,10 @@ export default {
             },
             {
               "text": "Polling every device in a fixed order|||Thăm dò lần lượt từng thiết bị theo thứ tự cố định"
-            },
-            {
-              "text": "Cycle stealing|||Ăn cắp chu kỳ (cycle stealing)"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">With the <b>nested (priority) approach</b> the handler leaves interrupts enabled, so an urgent request is served immediately. The sequential approach disables interrupts during a handler, so an urgent device must wait.</div><div class=\"ml-vi\">Với <b>cách lồng nhau theo ưu tiên</b>, thủ tục phục vụ vẫn mở ngắt nên yêu cầu khẩn được phục vụ ngay. Cách tuần tự khoá ngắt trong lúc phục vụ nên thiết bị khẩn phải chờ.</div>"
         },
@@ -11228,20 +11228,20 @@ export default {
           "prompt": "What is the main purpose of multiprogramming in an operating system?|||Mục đích chính của đa chương trình (multiprogramming) trong hệ điều hành là gì?",
           "options": [
             {
-              "text": "To keep the processor busy with another job while one job waits for I/O|||Giữ cho bộ xử lý luôn bận với công việc khác trong lúc một công việc đang chờ I/O"
-            },
-            {
-              "text": "To raise the clock frequency of the processor|||Tăng tần số xung nhịp của bộ xử lý"
-            },
-            {
               "text": "To reduce the number of registers a program needs|||Giảm số thanh ghi mà một chương trình cần dùng"
             },
             {
               "text": "To remove the need for the interrupt mechanism|||Loại bỏ nhu cầu dùng cơ chế ngắt"
+            },
+            {
+              "text": "To keep the processor busy with another job while one job waits for I/O|||Giữ cho bộ xử lý luôn bận với công việc khác trong lúc một công việc đang chờ I/O"
+            },
+            {
+              "text": "To raise the clock frequency of the processor|||Tăng tần số xung nhịp của bộ xử lý"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">I/O is thousands of times slower than the CPU. <b>Multiprogramming</b> keeps several jobs in memory so that whenever one blocks on I/O the processor switches to another — utilisation goes up. It actually <i>relies</i> on interrupts rather than removing them.</div><div class=\"ml-vi\">I/O chậm hơn CPU hàng nghìn lần. <b>Đa chương trình</b> giữ nhiều công việc trong bộ nhớ để khi một công việc chờ I/O thì bộ xử lý chuyển sang công việc khác — hiệu suất sử dụng tăng lên. Nó <i>dựa vào</i> ngắt chứ không loại bỏ ngắt.</div>"
         },
@@ -11251,20 +11251,20 @@ export default {
           "prompt": "A system spends most of its time swapping pages in and out of main memory instead of executing useful instructions. This condition is called ____.|||Một hệ thống dành phần lớn thời gian để hoán đổi trang ra/vào bộ nhớ chính thay vì thực thi lệnh hữu ích. Hiện tượng này gọi là ____.",
           "options": [
             {
-              "text": "thrashing|||thrashing"
+              "text": "spooling|||spooling"
             },
             {
               "text": "pipelining|||pipelining (kỹ thuật ống)"
             },
             {
-              "text": "spooling|||spooling"
+              "text": "thrashing|||thrashing"
             },
             {
               "text": "fragmentation|||phân mảnh (fragmentation)"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\"><b>Thrashing</b> happens when too many processes share too little memory: each page brought in evicts a page that is needed again immediately, so the disk is saturated and CPU utilisation collapses.</div><div class=\"ml-vi\"><b>Thrashing</b> xảy ra khi quá nhiều tiến trình chia nhau quá ít bộ nhớ: mỗi trang nạp vào lại đẩy ra một trang mà ngay sau đó cần dùng lại, khiến đĩa bị bão hoà và hiệu suất CPU sụp đổ.</div>"
         },
@@ -11277,13 +11277,13 @@ export default {
               "text": "A page fault occurs and the operating system loads the page from disk|||Xảy ra lỗi trang (page fault) và hệ điều hành nạp trang đó từ đĩa vào"
             },
             {
-              "text": "The program is terminated immediately|||Chương trình bị kết thúc ngay lập tức"
-            },
-            {
               "text": "The MMU converts the page into a segment|||MMU chuyển trang đó thành một phân đoạn (segment)"
             },
             {
               "text": "The reference is silently ignored|||Tham chiếu đó bị bỏ qua một cách im lặng"
+            },
+            {
+              "text": "The program is terminated immediately|||Chương trình bị kết thúc ngay lập tức"
             }
           ],
           "correctIndexes": [
@@ -11297,20 +11297,20 @@ export default {
           "prompt": "What is the decimal value of the 8-bit two's complement number 1110 1110?|||Số bù hai 8 bit 1110 1110 có giá trị thập phân là bao nhiêu?",
           "options": [
             {
-              "text": "-18|||-18"
-            },
-            {
               "text": "-114|||-114"
             },
             {
-              "text": "238|||238"
+              "text": "-17|||-17"
             },
             {
-              "text": "-17|||-17"
+              "text": "-18|||-18"
+            },
+            {
+              "text": "238|||238"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">The sign bit is 1, so the value is negative. Negate it: invert 1110 1110 to 0001 0001 and add 1 to get 0001 0010 = 18. Therefore the number is <b>-18</b>. (238 would be the answer if the number were unsigned.)</div><div class=\"ml-vi\">Bit dấu bằng 1 nên giá trị là số âm. Lấy đối: đảo 1110 1110 thành 0001 0001 rồi cộng 1 được 0001 0010 = 18. Vậy số đó là <b>-18</b>. (238 chỉ đúng nếu coi đây là số không dấu.)</div>"
         },
@@ -11320,20 +11320,20 @@ export default {
           "prompt": "Using 8 bits in two's complement representation, what is the range of integers that can be represented?|||Dùng 8 bit biểu diễn số bù hai, khoảng giá trị nguyên biểu diễn được là bao nhiêu?",
           "options": [
             {
-              "text": "-128 to +127|||-128 đến +127"
+              "text": "-128 to +128|||-128 đến +128"
             },
             {
-              "text": "-127 to +127|||-127 đến +127"
+              "text": "-128 to +127|||-128 đến +127"
             },
             {
               "text": "0 to 255|||0 đến 255"
             },
             {
-              "text": "-128 to +128|||-128 đến +128"
+              "text": "-127 to +127|||-127 đến +127"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">With n bits two's complement covers -2^(n-1) to +2^(n-1) - 1, i.e. <b>-128 to +127</b> for n = 8. The range is asymmetric because zero has only one representation, unlike in sign-magnitude.</div><div class=\"ml-vi\">Với n bit, số bù hai biểu diễn từ -2^(n-1) đến +2^(n-1) - 1, tức <b>-128 đến +127</b> khi n = 8. Khoảng này không đối xứng vì số 0 chỉ có một cách biểu diễn duy nhất, khác với dấu-độ lớn.</div>"
         },
@@ -11343,20 +11343,20 @@ export default {
           "prompt": "In the IEEE 754 single-precision (32-bit) floating-point format, how are the 32 bits allocated?|||Trong định dạng dấu chấm động IEEE 754 độ chính xác đơn (32 bit), 32 bit được phân bổ thế nào?",
           "options": [
             {
-              "text": "1 sign bit, 8 exponent bits, 23 significand bits|||1 bit dấu, 8 bit số mũ, 23 bit phần định trị"
-            },
-            {
               "text": "1 sign bit, 11 exponent bits, 20 significand bits|||1 bit dấu, 11 bit số mũ, 20 bit phần định trị"
             },
             {
-              "text": "1 sign bit, 7 exponent bits, 24 significand bits|||1 bit dấu, 7 bit số mũ, 24 bit phần định trị"
+              "text": "1 sign bit, 8 exponent bits, 23 significand bits|||1 bit dấu, 8 bit số mũ, 23 bit phần định trị"
             },
             {
               "text": "8 sign bits, 1 exponent bit, 23 significand bits|||8 bit dấu, 1 bit số mũ, 23 bit phần định trị"
+            },
+            {
+              "text": "1 sign bit, 7 exponent bits, 24 significand bits|||1 bit dấu, 7 bit số mũ, 24 bit phần định trị"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Single precision = <b>1 + 8 + 23</b>. The 1 + 11 + 52 split belongs to double precision (64 bits). The significand actually carries 24 bits of precision because the leading 1 is implicit.</div><div class=\"ml-vi\">Độ chính xác đơn = <b>1 + 8 + 23</b>. Cách chia 1 + 11 + 52 là của độ chính xác kép (64 bit). Phần định trị thực tế mang 24 bit độ chính xác vì bit 1 dẫn đầu được ngầm hiểu.</div>"
         },
@@ -11389,9 +11389,6 @@ export default {
           "prompt": "Two two's complement numbers of the SAME sign are added. Overflow has occurred if ____.|||Cộng hai số bù hai CÙNG dấu. Tràn số (overflow) xảy ra khi ____.",
           "options": [
             {
-              "text": "the sign of the result differs from the sign of the two operands|||dấu của kết quả khác dấu của hai toán hạng"
-            },
-            {
               "text": "there is any carry out of the most significant bit|||có bất kỳ số nhớ nào tràn ra khỏi bit cao nhất"
             },
             {
@@ -11399,10 +11396,13 @@ export default {
             },
             {
               "text": "the two operands have different magnitudes|||hai toán hạng có độ lớn khác nhau"
+            },
+            {
+              "text": "the sign of the result differs from the sign of the two operands|||dấu của kết quả khác dấu của hai toán hạng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">Adding two positives must give a positive and two negatives must give a negative; if the <b>sign flips</b>, the true result did not fit. A carry out of the MSB alone is not overflow in two's complement — adding two negatives normally produces one.</div><div class=\"ml-vi\">Cộng hai số dương phải ra dương, cộng hai số âm phải ra âm; nếu <b>dấu bị đảo</b> thì kết quả thật đã không vừa. Chỉ riêng việc có số nhớ tràn ra khỏi bit cao nhất KHÔNG phải là tràn số trong bù hai — cộng hai số âm thường vẫn sinh ra số nhớ đó.</div>"
         },
@@ -11412,10 +11412,10 @@ export default {
           "prompt": "Convert the hexadecimal number AF to its binary equivalent.|||Chuyển số thập lục phân AF sang dạng nhị phân tương đương.",
           "options": [
             {
-              "text": "1010 1111|||1010 1111"
+              "text": "1011 1111|||1011 1111"
             },
             {
-              "text": "1011 1111|||1011 1111"
+              "text": "1010 1111|||1010 1111"
             },
             {
               "text": "1010 1011|||1010 1011"
@@ -11425,7 +11425,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Each hex digit is exactly 4 bits: A = 1010 and F = 1111, so AF = <b>1010 1111</b> (= 175 in decimal).</div><div class=\"ml-vi\">Mỗi chữ số hex ứng với đúng 4 bit: A = 1010 và F = 1111, nên AF = <b>1010 1111</b> (= 175 trong hệ thập phân).</div>"
         },
@@ -11435,20 +11435,20 @@ export default {
           "prompt": "Several modules are wired to the same bus line. What is the purpose of placing a tri-state buffer on each module's output?|||Nhiều mô-đun cùng nối vào một đường bus. Đặt bộ đệm ba trạng thái (tri-state buffer) ở đầu ra mỗi mô-đun để làm gì?",
           "options": [
             {
-              "text": "When disabled it presents a high-impedance state, so only the module that currently owns the bus drives the line|||Khi bị vô hiệu, nó ở trạng thái trở kháng cao nên chỉ mô-đun đang làm chủ bus mới điều khiển đường dây"
-            },
-            {
-              "text": "It amplifies the voltage of the bus so that longer cables can be used|||Nó khuếch đại điện áp của bus để dùng được dây dài hơn"
-            },
-            {
               "text": "It converts the parallel bus lines into a serial stream|||Nó chuyển các đường bus song song thành một dòng nối tiếp"
             },
             {
+              "text": "When disabled it presents a high-impedance state, so only the module that currently owns the bus drives the line|||Khi bị vô hiệu, nó ở trạng thái trở kháng cao nên chỉ mô-đun đang làm chủ bus mới điều khiển đường dây"
+            },
+            {
               "text": "It stores the last value that was placed on the bus|||Nó lưu lại giá trị cuối cùng được đặt lên bus"
+            },
+            {
+              "text": "It amplifies the voltage of the bus so that longer cables can be used|||Nó khuếch đại điện áp của bus để dùng được dây dài hơn"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Two modules driving one wire with different levels would short-circuit. A <b>tri-state buffer</b> adds a third, high-impedance (Hi-Z) output state: every module except the current bus master is electrically disconnected, which is exactly what makes a shared bus possible.</div><div class=\"ml-vi\">Hai mô-đun cùng đẩy hai mức điện áp khác nhau lên một sợi dây sẽ gây chập. <b>Bộ đệm ba trạng thái</b> thêm trạng thái thứ ba là trở kháng cao (Hi-Z): mọi mô-đun trừ chủ bus hiện thời đều bị ngắt về mặt điện — chính điều đó khiến bus dùng chung hoạt động được.</div>"
         },
@@ -11458,24 +11458,24 @@ export default {
           "prompt": "Which gates are called universal gates, because any Boolean function can be built using that gate alone? (Choose two correct answers)|||Những cổng nào được gọi là cổng vạn năng, vì chỉ dùng riêng cổng đó cũng xây dựng được mọi hàm Boole? (chọn hai đáp án đúng)",
           "options": [
             {
+              "text": "XOR|||XOR"
+            },
+            {
+              "text": "OR|||OR"
+            },
+            {
               "text": "NAND|||NAND"
             },
             {
               "text": "NOR|||NOR"
             },
             {
-              "text": "XOR|||XOR"
-            },
-            {
               "text": "AND|||AND"
-            },
-            {
-              "text": "OR|||OR"
             }
           ],
           "correctIndexes": [
-            0,
-            1
+            2,
+            3
           ],
           "explanation": "<div class=\"ml-en\"><b>NAND</b> and <b>NOR</b> are functionally complete: each can produce NOT, AND and OR on its own, so a whole circuit can be built from just one gate type. AND and OR cannot produce NOT, and XOR alone cannot either.</div><div class=\"ml-vi\"><b>NAND</b> và <b>NOR</b> là đầy đủ về mặt hàm: mỗi cổng tự nó tạo được NOT, AND và OR, nên có thể xây cả mạch chỉ bằng một loại cổng. AND và OR không tạo được NOT, XOR đứng một mình cũng không.</div>"
         },
@@ -11485,20 +11485,20 @@ export default {
           "prompt": "How many inputs and outputs does a full adder have?|||Bộ cộng đầy đủ (full adder) có bao nhiêu đầu vào và bao nhiêu đầu ra?",
           "options": [
             {
-              "text": "3 inputs and 2 outputs|||3 đầu vào và 2 đầu ra"
-            },
-            {
               "text": "2 inputs and 2 outputs|||2 đầu vào và 2 đầu ra"
             },
             {
-              "text": "3 inputs and 1 output|||3 đầu vào và 1 đầu ra"
+              "text": "3 inputs and 2 outputs|||3 đầu vào và 2 đầu ra"
             },
             {
               "text": "2 inputs and 1 output|||2 đầu vào và 1 đầu ra"
+            },
+            {
+              "text": "3 inputs and 1 output|||3 đầu vào và 1 đầu ra"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">A full adder takes A, B and a carry-in (<b>3 inputs</b>) and produces a sum and a carry-out (<b>2 outputs</b>). A half adder is the 2-input, 2-output version with no carry-in.</div><div class=\"ml-vi\">Bộ cộng đầy đủ nhận A, B và số nhớ vào (<b>3 đầu vào</b>), cho ra tổng và số nhớ ra (<b>2 đầu ra</b>). Bộ cộng bán phần là loại 2 vào 2 ra, không có số nhớ vào.</div>"
         },
@@ -11508,22 +11508,22 @@ export default {
           "prompt": "What is the function of a multiplexer (MUX)?|||Bộ dồn kênh (multiplexer - MUX) có chức năng gì?",
           "options": [
             {
-              "text": "It selects one of several input lines and routes it to a single output line|||Chọn một trong nhiều đường vào và đưa tới một đường ra duy nhất"
-            },
-            {
               "text": "It converts a binary code into one active output line|||Chuyển một mã nhị phân thành một đường ra được kích hoạt"
             },
             {
               "text": "It stores one bit of information|||Lưu trữ một bit thông tin"
             },
             {
+              "text": "It selects one of several input lines and routes it to a single output line|||Chọn một trong nhiều đường vào và đưa tới một đường ra duy nhất"
+            },
+            {
               "text": "It adds two binary numbers|||Cộng hai số nhị phân"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\">A MUX is a <b>data selector</b>: n select lines choose one of 2^n inputs to appear on the output. Option B describes a decoder, C a flip-flop and D an adder.</div><div class=\"ml-vi\">MUX là <b>bộ chọn dữ liệu</b>: n đường chọn sẽ chọn ra một trong 2^n đầu vào để đưa tới đầu ra. Phương án B mô tả bộ giải mã, C là flip-flop và D là bộ cộng.</div>"
+          "explanation": "<div class=\"ml-en\">A MUX is a <b>data selector</b>: n select lines choose one of 2^n inputs to appear on the output. Option A describes a decoder, B a flip-flop and D an adder.</div><div class=\"ml-vi\">MUX là <b>bộ chọn dữ liệu</b>: n đường chọn sẽ chọn ra một trong 2^n đầu vào để đưa tới đầu ra. Phương án A mô tả bộ giải mã, B là flip-flop và D là bộ cộng.</div>"
         },
         {
           "kind": "MCQ",
@@ -11531,20 +11531,20 @@ export default {
           "prompt": "A decoder has n input lines. At most how many output lines can it have?|||Một bộ giải mã có n đường vào. Nó có tối đa bao nhiêu đường ra?",
           "options": [
             {
-              "text": "2^n|||2^n"
-            },
-            {
               "text": "n^2|||n^2"
             },
             {
-              "text": "2n|||2n"
+              "text": "2^n|||2^n"
             },
             {
               "text": "n / 2|||n / 2"
+            },
+            {
+              "text": "2n|||2n"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">n input bits form 2^n different codes and a decoder activates exactly one output for each code, so it has up to <b>2^n</b> outputs (for example a 3-to-8 decoder).</div><div class=\"ml-vi\">n bit đầu vào tạo được 2^n tổ hợp mã khác nhau, và bộ giải mã kích hoạt đúng một đường ra cho mỗi mã, nên có tối đa <b>2^n</b> đường ra (ví dụ bộ giải mã 3 sang 8).</div>"
         },
@@ -11557,13 +11557,13 @@ export default {
               "text": "Flip-flop|||Flip-flop"
             },
             {
-              "text": "Multiplexer|||Bộ dồn kênh (multiplexer)"
+              "text": "Comparator|||Bộ so sánh (comparator)"
             },
             {
               "text": "Decoder|||Bộ giải mã (decoder)"
             },
             {
-              "text": "Comparator|||Bộ so sánh (comparator)"
+              "text": "Multiplexer|||Bộ dồn kênh (multiplexer)"
             }
           ],
           "correctIndexes": [
@@ -11577,9 +11577,6 @@ export default {
           "prompt": "Simplify the Boolean expression A.(A + B).|||Rút gọn biểu thức Boole A.(A + B).",
           "options": [
             {
-              "text": "A|||A"
-            },
-            {
               "text": "A + B|||A + B"
             },
             {
@@ -11587,10 +11584,13 @@ export default {
             },
             {
               "text": "B|||B"
+            },
+            {
+              "text": "A|||A"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">By the absorption law A.(A + B) = <b>A</b>. Proof: A.(A + B) = A.A + A.B = A + A.B = A.(1 + B) = A.1 = A.</div><div class=\"ml-vi\">Theo luật hấp thụ, A.(A + B) = <b>A</b>. Chứng minh: A.(A + B) = A.A + A.B = A + A.B = A.(1 + B) = A.1 = A.</div>"
         },
@@ -11603,13 +11603,13 @@ export default {
               "text": "A'B' + AB|||A'B' + AB"
             },
             {
-              "text": "A'B + AB'|||A'B + AB'"
+              "text": "B'C' + BC|||B'C' + BC"
             },
             {
               "text": "A'C' + AC|||A'C' + AC"
             },
             {
-              "text": "B'C' + BC|||B'C' + BC"
+              "text": "A'B + AB'|||A'B + AB'"
             }
           ],
           "correctIndexes": [
@@ -11623,6 +11623,9 @@ export default {
           "prompt": "An instruction that specifies only the operation, taking both operands from the top of a stack, is called a ____ instruction.|||Lệnh chỉ ghi phép toán, còn hai toán hạng đều lấy từ đỉnh ngăn xếp, được gọi là lệnh ____.",
           "options": [
             {
+              "text": "three-address|||ba địa chỉ"
+            },
+            {
               "text": "zero-address|||không địa chỉ (zero-address)"
             },
             {
@@ -11630,13 +11633,10 @@ export default {
             },
             {
               "text": "two-address|||hai địa chỉ"
-            },
-            {
-              "text": "three-address|||ba địa chỉ"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Stack machines use <b>zero-address</b> instructions such as ADD: the operands are implicitly the top two stack entries and the result is pushed back. One-address machines use an accumulator, and two/three-address machines name their operands explicitly.</div><div class=\"ml-vi\">Máy ngăn xếp dùng lệnh <b>không địa chỉ</b> như ADD: hai toán hạng ngầm định là hai phần tử trên đỉnh ngăn xếp, kết quả được đẩy trở lại. Máy một địa chỉ dùng thanh ghi tích luỹ, còn máy hai/ba địa chỉ ghi rõ toán hạng trong lệnh.</div>"
         },
@@ -11646,20 +11646,20 @@ export default {
           "prompt": "The 32-bit value 12345678 (hexadecimal) is stored starting at address 100 on a little-endian machine. Which byte is stored at address 100?|||Giá trị 32 bit 12345678 (hệ thập lục phân) được lưu bắt đầu từ địa chỉ 100 trên một máy little-endian. Byte nào nằm ở địa chỉ 100?",
           "options": [
             {
-              "text": "78|||78"
-            },
-            {
               "text": "12|||12"
             },
             {
               "text": "34|||34"
             },
             {
+              "text": "78|||78"
+            },
+            {
               "text": "56|||56"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\"><b>Little-endian</b> stores the least significant byte at the lowest address, so address 100 holds <b>78</b>, then 56, 34 and 12. A big-endian machine (used by classic SPARC and by network byte order) would store 12 first.</div><div class=\"ml-vi\"><b>Little-endian</b> lưu byte có trọng số thấp nhất ở địa chỉ thấp nhất, nên địa chỉ 100 chứa <b>78</b>, rồi tới 56, 34 và 12. Máy big-endian (như SPARC cổ điển hay thứ tự byte mạng) sẽ lưu 12 trước.</div>"
         },
@@ -11669,20 +11669,20 @@ export default {
           "prompt": "Which addressing mode obtains the operand directly from the instruction itself, so that no memory reference is needed to fetch the operand?|||Chế độ địa chỉ nào lấy toán hạng ngay trong bản thân lệnh, nên không cần truy cập bộ nhớ để lấy toán hạng?",
           "options": [
             {
-              "text": "Immediate addressing|||Địa chỉ tức thời (immediate)"
-            },
-            {
-              "text": "Direct addressing|||Địa chỉ trực tiếp"
-            },
-            {
               "text": "Indirect addressing|||Địa chỉ gián tiếp"
             },
             {
               "text": "Register indirect addressing|||Địa chỉ gián tiếp qua thanh ghi"
+            },
+            {
+              "text": "Immediate addressing|||Địa chỉ tức thời (immediate)"
+            },
+            {
+              "text": "Direct addressing|||Địa chỉ trực tiếp"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">In <b>immediate</b> addressing the operand value is part of the instruction (MOV EAX, 5), so it costs zero extra memory accesses — the fastest mode, but the value range is limited by the field width. Direct needs one access, indirect two.</div><div class=\"ml-vi\">Với địa chỉ <b>tức thời</b>, giá trị toán hạng nằm ngay trong lệnh (MOV EAX, 5) nên không tốn thêm lần truy cập bộ nhớ nào — nhanh nhất, nhưng khoảng giá trị bị giới hạn bởi độ rộng trường. Trực tiếp cần một lần truy cập, gián tiếp cần hai.</div>"
         },
@@ -11692,20 +11692,20 @@ export default {
           "prompt": "In PC-relative addressing, how is the effective address computed?|||Trong chế độ địa chỉ tương đối theo PC, địa chỉ hiệu dụng được tính thế nào?",
           "options": [
             {
-              "text": "EA = PC + A, where the address field A is a signed offset from the program counter|||EA = PC + A, với trường địa chỉ A là độ dời có dấu tính từ bộ đếm chương trình"
+              "text": "EA = (A), the content of the location whose address is A|||EA = (A), nội dung của ô nhớ có địa chỉ A"
+            },
+            {
+              "text": "EA = R, the content of a register|||EA = R, nội dung của một thanh ghi"
             },
             {
               "text": "EA = A, the address field taken as it is|||EA = A, lấy nguyên trường địa chỉ"
             },
             {
-              "text": "EA = (A), the content of the location whose address is A|||EA = (A), nội dung của ô nhớ có địa chỉ A"
-            },
-            {
-              "text": "EA = R, the content of a register|||EA = R, nội dung của một thanh ghi"
+              "text": "EA = PC + A, where the address field A is a signed offset from the program counter|||EA = PC + A, với trường địa chỉ A là độ dời có dấu tính từ bộ đếm chương trình"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">PC-relative is displacement addressing with the <b>program counter</b> as the implicit base register: EA = PC + A. Because jumps are usually short, A needs few bits and the code becomes position independent.</div><div class=\"ml-vi\">Địa chỉ tương đối theo PC là dạng địa chỉ có độ dời với <b>bộ đếm chương trình</b> làm thanh ghi nền ngầm định: EA = PC + A. Vì các bước nhảy thường ngắn nên A cần ít bit và mã trở nên độc lập vị trí.</div>"
         },
@@ -11718,13 +11718,13 @@ export default {
               "text": "Structural hazard|||Xung đột cấu trúc (structural hazard)"
             },
             {
-              "text": "Data hazard|||Xung đột dữ liệu"
-            },
-            {
               "text": "Control hazard|||Xung đột điều khiển"
             },
             {
               "text": "Branch hazard|||Xung đột rẽ nhánh"
+            },
+            {
+              "text": "Data hazard|||Xung đột dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -11738,20 +11738,20 @@ export default {
           "prompt": "An instruction pipeline has 5 stages. In the ideal case, with no hazards and no stalls, what is the maximum speed-up compared with a non-pipelined processor?|||Một pipeline lệnh có 5 tầng. Trong trường hợp lý tưởng, không có xung đột và không phải dừng, tốc độ tối đa tăng bao nhiêu lần so với bộ xử lý không dùng pipeline?",
           "options": [
             {
-              "text": "5 times|||5 lần"
+              "text": "10 times|||10 lần"
             },
             {
               "text": "1 time (no speed-up)|||1 lần (không tăng)"
             },
             {
-              "text": "10 times|||10 lần"
+              "text": "25 times|||25 lần"
             },
             {
-              "text": "25 times|||25 lần"
+              "text": "5 times|||5 lần"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">The ideal speed-up of a k-stage pipeline is <b>k</b>, because in the steady state one instruction completes per cycle instead of one per k cycles. In practice hazards, stalls and unbalanced stages keep it below 5.</div><div class=\"ml-vi\">Tốc độ tăng lý tưởng của pipeline k tầng là <b>k</b>, vì ở trạng thái ổn định mỗi chu kỳ hoàn thành một lệnh thay vì k chu kỳ mới xong một lệnh. Thực tế xung đột, các lần dừng và các tầng không cân bằng khiến con số thấp hơn 5.</div>"
         },
@@ -11764,13 +11764,13 @@ export default {
               "text": "Out-of-order issue with out-of-order completion|||Phát lệnh không theo thứ tự, hoàn thành không theo thứ tự"
             },
             {
-              "text": "In-order issue with in-order completion|||Phát lệnh theo thứ tự, hoàn thành theo thứ tự"
+              "text": "Issue of one instruction per cycle only|||Chỉ phát đúng một lệnh mỗi chu kỳ"
             },
             {
               "text": "In-order issue with out-of-order completion|||Phát lệnh theo thứ tự, hoàn thành không theo thứ tự"
             },
             {
-              "text": "Issue of one instruction per cycle only|||Chỉ phát đúng một lệnh mỗi chu kỳ"
+              "text": "In-order issue with in-order completion|||Phát lệnh theo thứ tự, hoàn thành theo thứ tự"
             }
           ],
           "correctIndexes": [
@@ -11784,22 +11784,22 @@ export default {
           "prompt": "What does speculative execution mean in a modern processor?|||Thực thi suy đoán (speculative execution) trong bộ xử lý hiện đại nghĩa là gì?",
           "options": [
             {
-              "text": "The processor executes instructions past a branch before the branch outcome is known, and discards the results if the prediction was wrong|||Bộ xử lý thực thi các lệnh sau lệnh rẽ nhánh trước khi biết kết quả rẽ nhánh, và huỷ kết quả nếu dự đoán sai"
-            },
-            {
-              "text": "The processor executes every instruction twice and compares the two results|||Bộ xử lý thực thi mỗi lệnh hai lần rồi so sánh hai kết quả"
+              "text": "The processor executes instructions in a random order to save power|||Bộ xử lý thực thi lệnh theo thứ tự ngẫu nhiên để tiết kiệm điện"
             },
             {
               "text": "The processor delays each branch until all previous instructions have completed|||Bộ xử lý trì hoãn mỗi lệnh rẽ nhánh tới khi mọi lệnh trước đã hoàn thành"
             },
             {
-              "text": "The processor executes instructions in a random order to save power|||Bộ xử lý thực thi lệnh theo thứ tự ngẫu nhiên để tiết kiệm điện"
+              "text": "The processor executes every instruction twice and compares the two results|||Bộ xử lý thực thi mỗi lệnh hai lần rồi so sánh hai kết quả"
+            },
+            {
+              "text": "The processor executes instructions past a branch before the branch outcome is known, and discards the results if the prediction was wrong|||Bộ xử lý thực thi các lệnh sau lệnh rẽ nhánh trước khi biết kết quả rẽ nhánh, và huỷ kết quả nếu dự đoán sai"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\">Combined with branch prediction, <b>speculation</b> keeps the pipeline full: work is done on the predicted path and committed only if the guess was right, otherwise the speculative results are thrown away. Option C describes exactly the stalling that speculation avoids.</div><div class=\"ml-vi\">Kết hợp với dự đoán rẽ nhánh, <b>suy đoán</b> giúp pipeline luôn đầy: máy làm việc theo nhánh được dự đoán và chỉ ghi nhận kết quả nếu đoán đúng, còn sai thì huỷ bỏ. Phương án C chính là kiểu dừng chờ mà suy đoán muốn tránh.</div>"
+          "explanation": "<div class=\"ml-en\">Combined with branch prediction, <b>speculation</b> keeps the pipeline full: work is done on the predicted path and committed only if the guess was right, otherwise the speculative results are thrown away. Option B describes exactly the stalling that speculation avoids.</div><div class=\"ml-vi\">Kết hợp với dự đoán rẽ nhánh, <b>suy đoán</b> giúp pipeline luôn đầy: máy làm việc theo nhánh được dự đoán và chỉ ghi nhận kết quả nếu đoán đúng, còn sai thì huỷ bỏ. Phương án B chính là kiểu dừng chờ mà suy đoán muốn tránh.</div>"
         },
         {
           "kind": "MCQ",
@@ -11807,20 +11807,20 @@ export default {
           "prompt": "In a multiprocessor where every core has its own cache, which problem is the MESI protocol designed to solve?|||Trong hệ đa xử lý mà mỗi nhân có cache riêng, giao thức MESI được thiết kế để giải quyết vấn đề gì?",
           "options": [
             {
-              "text": "Cache coherence — keeping copies of the same memory block consistent across the caches|||Nhất quán cache — giữ cho các bản sao của cùng một khối nhớ đồng nhất giữa các cache"
+              "text": "Arbitration of the system bus between I/O devices|||Phân xử bus hệ thống giữa các thiết bị I/O"
+            },
+            {
+              "text": "Prediction of conditional branches|||Dự đoán các lệnh rẽ nhánh có điều kiện"
             },
             {
               "text": "Page replacement in virtual memory|||Thay thế trang trong bộ nhớ ảo"
             },
             {
-              "text": "Arbitration of the system bus between I/O devices|||Phân xử bus hệ thống giữa các thiết bị I/O"
-            },
-            {
-              "text": "Prediction of conditional branches|||Dự đoán các lệnh rẽ nhánh có điều kiện"
+              "text": "Cache coherence — keeping copies of the same memory block consistent across the caches|||Nhất quán cache — giữ cho các bản sao của cùng một khối nhớ đồng nhất giữa các cache"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">If two cores cache the same block and one writes to it, the other would keep reading stale data. <b>MESI</b> tags every line Modified, Exclusive, Shared or Invalid and snoops the bus so that a write invalidates the other copies.</div><div class=\"ml-vi\">Nếu hai nhân cùng lưu một khối trong cache và một nhân ghi vào đó, nhân kia sẽ đọc phải dữ liệu cũ. <b>MESI</b> gán cho mỗi dòng một trạng thái Modified, Exclusive, Shared hoặc Invalid và theo dõi bus, để một lần ghi sẽ vô hiệu hoá các bản sao còn lại.</div>"
         },
@@ -11833,10 +11833,10 @@ export default {
               "text": "Better incremental scalability and availability, because whole nodes can be added or replaced independently|||Khả năng mở rộng dần và tính sẵn sàng tốt hơn, vì có thể thêm hoặc thay từng nút một cách độc lập"
             },
             {
-              "text": "A single shared memory that every processor accesses with the same latency|||Có một bộ nhớ dùng chung duy nhất mà mọi bộ xử lý truy cập với cùng độ trễ"
+              "text": "Much lower communication latency between processors|||Độ trễ truyền thông giữa các bộ xử lý thấp hơn nhiều"
             },
             {
-              "text": "Much lower communication latency between processors|||Độ trễ truyền thông giữa các bộ xử lý thấp hơn nhiều"
+              "text": "A single shared memory that every processor accesses with the same latency|||Có một bộ nhớ dùng chung duy nhất mà mọi bộ xử lý truy cập với cùng độ trễ"
             },
             {
               "text": "It needs only one copy of the operating system for the whole system|||Cả hệ thống chỉ cần một bản sao hệ điều hành duy nhất"

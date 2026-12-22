@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SHOP_ENABLED, CART_ENABLED, COMMERCE_ENABLED } from '@/lib/featureFlags';
+import { DUONG_KHONG_CO, coCookiePhien, kiemKhoa, slugTrangKhoa } from '@/lib/khoaTonTai';
+import { getServerApiBaseUrl } from '@/lib/server-api';
 
 /**
  * Edge middleware — runs before any admin or learn route.
@@ -22,6 +24,7 @@ import { SHOP_ENABLED, CART_ENABLED, COMMERCE_ENABLED } from '@/lib/featureFlags
  * - /admin/* → admin only (admin_role=1)
  * - /creator/* → admin only (Content Studio, Phase 3+)
  * - /learn/* → any authenticated user (just needs backend_token)
+ * - /my-courses → backend_token or a NextAuth session cookie
  */
 // Commerce routes that are redirected to the homepage while their feature
 // flag is off (see lib/featureFlags.ts). Nothing is deleted — flip the flag
@@ -44,6 +47,13 @@ export async function middleware(request: NextRequest) {
 
  const commerce = commerceRedirect(request, pathname);
  if (commerce) return commerce;
+
+ // Khoá không tồn tại ⇒ 404 thật (lib/khoaTonTai.ts giải thích vì sao phải làm ở đây).
+ const slugKhoa = slugTrangKhoa(pathname);
+ if (slugKhoa !== null) {
+  const khongCo = !coCookiePhien(request.headers.get('cookie') ?? '') && (await kiemKhoa(slugKhoa, getServerApiBaseUrl())) === 'khong-co';
+  return khongCo ? NextResponse.rewrite(new URL(DUONG_KHONG_CO, request.url)) : NextResponse.next();
+ }
 
  if (pathname.startsWith('/admin')) {
  return handleAdminRoute(request, pathname);
@@ -72,6 +82,14 @@ export async function middleware(request: NextRequest) {
   */
  if (pathname.startsWith('/phong-video')) {
  return handleLearnRoute(request, pathname);
+ }
+ // Khoá của tôi (22/12/2026): chuyển hướng TRƯỚC khi vẽ, thay vì để trang hiện khung rồi client mới đẩy đi.
+ // Chỉ xét CÓ cookie hay không: JWT hết hạn mà cookie còn thì client tự làm mới (lib/hetPhien.ts) — không đẩy oan;
+ // người đăng nhập Google/GitHub/Apple có thể mới chỉ có cookie phiên NextAuth.
+ if (pathname === '/my-courses' && !readCookie(request, 'backend_token') && !coPhienNextAuth(request)) {
+  const url = new URL('/login', request.url);
+  url.searchParams.set('callbackUrl', pathname);
+  return NextResponse.redirect(url);
  }
  // CT Work — cần đăng nhập, TRỪ trang lời mời: người chưa có tài khoản phải
  // xem được "ai mời mình vào đâu" trước khi đăng ký (trang đó tự mời đăng nhập).
@@ -105,6 +123,11 @@ function readCookie(request: NextRequest, name: string): string {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const m = header.match(new RegExp(`(?:^|;\\s*)${escaped}=([^;]*)`));
   return m?.[1] ?? '';
+}
+
+/** Cookie phiên NextAuth/Auth.js, kể cả bản `__Secure-` và bản bị chia khúc (`.0`, `.1`). */
+function coPhienNextAuth(request: NextRequest): boolean {
+  return /(?:^|;\s*)(?:__Secure-)?(?:authjs|next-auth)\.session-token(?:\.\d+)?=[^;\s]/.test(request.headers.get('cookie') ?? '');
 }
 
 function redirectToLogin(request: NextRequest, pathname: string, errorCode: string) {
@@ -188,8 +211,12 @@ async function handleLearnRoute(
 
 export const config = {
  matcher: [
+   // ⚠️ PHẢI có mẫu `([^/.]+)`: Next 14 nối `(.json)?` vào sau source, `/courses/:slug` trần thành mẫu chỉ khớp `X.json` ⇒ không bao giờ chạy (prod 22/12).
+   // Trang khoá: chỉ lượt tải TRANG (không phải điều hướng/prefetch trong app — những lượt đó trang tự xử lý).
+   { source: '/courses/:slug([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    '/admin/:path*', '/admin', '/creator/:path*', '/creator', '/learn/:path*',
    '/phong-video/:path*',
+   '/my-courses',
    '/work', '/work/:path*',
    // Commerce routes — intercepted so they redirect home while disabled.
    '/shop/:path*', '/shop', '/cart', '/checkout', '/my-orders',

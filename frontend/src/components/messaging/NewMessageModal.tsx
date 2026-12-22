@@ -75,7 +75,7 @@ export default function NewMessageModal({ open, onClose }: { open: boolean; onCl
             <PenSquare className="h-4 w-4 text-[var(--ms-accent)]" />
             <h2 className="text-sm font-semibold text-text-primary">Tin nhắn mới</h2>
           </div>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-primary">
+          <button aria-label="Close" onClick={onClose} className="rounded-lg p-1.5 text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-primary">
             <X className="h-4 w-4" />
           </button>
         </div>

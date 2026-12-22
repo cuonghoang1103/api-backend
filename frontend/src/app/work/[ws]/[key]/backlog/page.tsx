@@ -16,7 +16,7 @@ import CreateIssueDialog from '@/components/work/CreateIssueDialog';
 import IssueDrawer from '@/components/work/IssueDrawer';
 import StartProjectButton from '@/components/work/onboarding/StartProjectButton';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { CREATE_ISSUE_EVENT, useLookups, useProject, useProjectRealtime, wk } from '@/components/work/hooks';
+import { CREATE_ISSUE_EVENT, useLookups, useProject, useProjectRealtime, wk, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, isTyping, UserAvatar, PageLoading } from '@/components/work/ui';
 import { wt } from '@/components/work/i18n';
 import CuongMiniHoiNhanh from '@/components/work/CuongMiniHoiNhanh';
@@ -229,6 +229,6 @@ function Inner() {
   const params = useParams<{ ws: string; key: string }>();
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} action={<StartProjectButton label={wt('common.startNewProject')} />} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} action={<StartProjectButton label={wt('common.startNewProject')} />} />;
   return <BacklogView config={config} pid={pid} slug={params.ws} />;
 }

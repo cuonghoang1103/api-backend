@@ -9,6 +9,8 @@
  *   • `phude.vi.srt` — dự phòng khi không có/không khớp `thoigian.json` (chỉ có câu, không có phần).
  */
 
+import { khopCauVoiSrt } from './phu-de-van-tay.lib.mjs';
+
 const tron2 = (x) => Math.round(Number(x) * 100) / 100;
 const gon = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
@@ -142,6 +144,19 @@ export function thoiGianKhopVideo(tg, thoiLuongGiay, srtCau, lech = 0) {
 }
 
 /**
+ * SRT có đúng là của video ĐANG PHÁT không? `giayThat` = độ dài tệp trên web (ffprobe — content/course-videos/_thoi-luong.json).
+ * Video luôn dài hơn câu cuối một đoạn ngắn (khung kết ~5–15 giây). Lệch khỏi khoảng đó ⇒ SRT của bản đọc cũ: bỏ, thà không
+ * có phụ đề còn hơn phụ đề trôi mốc. Đo 22/12/2026: 4.434/4.435 video khớp khi lấy SRT ở máy nhà, còn bản chép trên Mac thì
+ * 1.019 tệp là của giọng cũ (câu cuối cách hết video tới 140 giây).
+ */
+export function srtKhopVideo(srtCau, giayThat) {
+  if (!srtCau?.length || !(giayThat > 0)) return { khop: false, lyDo: !srtCau?.length ? 'không có SRT' : 'chưa đo thời lượng tệp trên web' };
+  const cuoi = Math.max(...srtCau.map((c) => c.b));
+  const du = giayThat - cuoi;
+  return du >= -1.5 && du <= 25 ? { khop: true } : { khop: false, lyDo: `SRT không phải của video này (câu cuối ${tron2(cuoi)}s, video ${giayThat}s)` };
+}
+
+/**
  * Dựng MỘT mục phụ đề cho một video.
  *
  * @param {object} p
@@ -167,6 +182,13 @@ export function dungMuc({ thongTin, srt, phan }) {
        thời lượng THẬT của tệp (ffprobe, `thoiLuongVideo`) như `xuat/ghep-phan.mts` làm; thiếu thì lùi về con số kia. */
     lech += Number(p.thoiLuongVideo) || Number(p.thoiLuongGiay) || Number(p.thoiGian?.tong) || 0;
   });
+
+  /* Tổng thời lượng + câu đầu khớp vẫn chưa đủ: hai bản đọc cùng lời có thể dài bằng nhau tới từng phần mười giây mà mốc ở giữa
+     trôi 2 giây (ctw-06, 22/12/2026). So MỌI câu với SRT đã kèm video. */
+  if (dung && cues.length && srtCau.length) {
+    const k = khopCauVoiSrt(cues, srtCau);
+    if (!k.khop) { canhBao.push(`thoigian.json không phải của video này: ${k.lyDo}`); dung = false; parts = []; }
+  }
 
   let nguonCau = 'thoigian';
   if (!dung || !cues.length) {
@@ -217,6 +239,36 @@ export function chiMucUrl(cacBanDo) {
     }
   }
   return ra;
+}
+
+/** `videos/bai-giang/<khoá>/<chương>/<bài>-<băm>.mp4` ⇒ `<khoá>/<chương>/<bài>`; đường dẫn khác ⇒ tên tệp không đuôi. */
+const duongTuUrl = (url) => {
+  let d = String(url).split(/[?#]/)[0];
+  try { d = decodeURIComponent(new URL(d).pathname); } catch { /* đã là đường dẫn */ }
+  d = d.replace(/^\/+/, '').replace(/\.\w+$/, '');
+  const m = /^videos\/bai-giang\/(.+)$/.exec(d);
+  return m ? m[1].replace(/-(?:[0-9a-f]{8}|v\d+)$/i, '') : d.split('/').pop();
+};
+
+/** Chỉ mục phụ của `chiMucUrl`: đường dẫn thư mục video ⇒ URL đang phát. Hai URL cùng một thư mục ⇒ null (không đoán). */
+export function chiMucDuong(theoUrl) {
+  const ra = new Map();
+  for (const url of theoUrl.keys()) {
+    const d = duongTuUrl(url);
+    ra.set(d, ra.has(d) ? null : url);
+  }
+  return ra;
+}
+
+/**
+ * URL đang phát của một thư mục video. Có `r2Url` thì dùng luôn; THIẾU r2Url (video đẩy từ máy khác, máy nhà không biết
+ * link — 39 bài FER202, 22/12/2026) thì tìm theo đường dẫn thư mục, hoặc `<khoa>-<bai>` với tệp không theo khuôn bai-giang.
+ * Có r2Url mà lệch bản đồ thì KHÔNG thay (thư mục đã dựng lại, web còn phát bản cũ).
+ */
+export function urlCuaThuMuc(thongTin, thuMuc, theoUrl, theoDuong) {
+  if (thongTin.r2Url) return thongTin.r2Url;
+  const url = theoDuong.get(String(thuMuc).split('\\').join('/')) ?? theoDuong.get(`${thongTin.khoa}-${thongTin.bai}`) ?? null;
+  return url && theoUrl.has(url) ? url : null;
 }
 
 /** Số từ của các câu (để ghi `soTu`). */

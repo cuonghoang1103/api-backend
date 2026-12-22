@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ChevronRight, CornerDownRight, FileText, Link2, Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { notesApi, type NoteBacklinkBundle, type NoteChildSummary } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   noteId: number;
@@ -35,7 +36,7 @@ export default function NoteBacklinksPanel({
 
   useEffect(() => {
     setLoading(true);
-    load().catch(() => toast.error('Không tải được liên kết')).finally(() => setLoading(false));
+    load().catch(() => toast.error(dn('Không tải được liên kết'))).finally(() => setLoading(false));
   }, [load]);
 
   useEffect(() => {
@@ -63,11 +64,11 @@ export default function NoteBacklinksPanel({
       await notesApi.setParent(noteId, nextParentId);
       await load();
       onMoved();
-      toast.success(nextParentId === null ? 'Đã đưa ra ngoài cùng' : 'Đã chuyển vào trang cha');
+      toast.success(nextParentId === null ? dn('Đã đưa ra ngoài cùng') : dn('Đã chuyển vào trang cha'));
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } })
         .response?.data?.message;
-      toast.error(message || 'Không chuyển được trang');
+      toast.error(message || dn('Không chuyển được trang'));
     } finally { setMoving(false); }
   };
 
@@ -85,13 +86,13 @@ export default function NoteBacklinksPanel({
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 dark:border-white/[0.07]">
           <div className="min-w-0">
             <h2 id="note-links-title" className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              <Link2 className="h-4 w-4" aria-hidden="true" /> Liên kết trang
+              <Link2 className="h-4 w-4" aria-hidden="true" /> {dn('Liên kết trang')}
             </h2>
             <p className="mt-1 truncate text-xs text-slate-500">{noteTitle}</p>
           </div>
           <button
             onClick={onClose}
-            aria-label="Đóng bảng liên kết"
+            aria-label={dn('Đóng bảng liên kết')}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/[0.06]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -106,7 +107,7 @@ export default function NoteBacklinksPanel({
           ) : (
             <div className="space-y-6">
               {bundle && bundle.breadcrumb.length > 0 && (
-                <Section title="Nằm trong">
+                <Section title={dn('Nằm trong')}>
                   <nav className="flex flex-wrap items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
                     {bundle.breadcrumb.map((crumb, index) => (
                       <span key={crumb.id} className="flex items-center gap-1">
@@ -115,7 +116,7 @@ export default function NoteBacklinksPanel({
                           onClick={() => open(crumb.id)}
                           className="min-h-8 rounded px-1 hover:bg-slate-100 hover:text-teal-600 dark:hover:bg-white/[0.05]"
                         >
-                          {crumb.title || 'Không có tiêu đề'}
+                          {crumb.title || dn('Không có tiêu đề')}
                         </button>
                       </span>
                     ))}
@@ -123,9 +124,9 @@ export default function NoteBacklinksPanel({
                 </Section>
               )}
 
-              <Section title="Lồng trang này vào">
+              <Section title={dn('Lồng trang này vào')}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor="note-parent-picker" className="sr-only">Chọn trang cha</label>
+                  <label htmlFor="note-parent-picker" className="sr-only">{dn('Chọn trang cha')}</label>
                   <select
                     id="note-parent-picker"
                     value={parentId ?? ''}
@@ -133,26 +134,25 @@ export default function NoteBacklinksPanel({
                     onChange={(event) => moveInto(event.target.value === '' ? null : Number(event.target.value))}
                     className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-[13px] text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:opacity-60 dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-200"
                   >
-                    <option value="">— Ngoài cùng (không lồng) —</option>
+                    <option value="">{dn('— Ngoài cùng (không lồng) —')}</option>
                     {candidateParents
                       .filter((candidate) => candidate.id !== noteId)
                       .map((candidate) => (
                         <option key={candidate.id} value={candidate.id}>
-                          {candidate.title || 'Không có tiêu đề'}
+                          {candidate.title || dn('Không có tiêu đề')}
                         </option>
                       ))}
                   </select>
                   {moving && <Loader2 className="h-4 w-4 shrink-0 animate-spin text-slate-400" aria-hidden="true" />}
                 </div>
                 <p className="mt-1.5 text-[11px] leading-5 text-slate-500">
-                  Chỉ lồng được trong cùng môn học, tối đa 10 cấp. Chọn một trang con của
-                  chính nó sẽ bị từ chối.
+                  {dn('Chỉ lồng được trong cùng môn học, tối đa 10 cấp. Chọn một trang con của chính nó sẽ bị từ chối.')}
                 </p>
               </Section>
 
               <Section title={`Trang con (${children.length})`}>
                 {children.length === 0 ? (
-                  <Empty>Chưa có trang con.</Empty>
+                  <Empty>{dn('Chưa có trang con.')}</Empty>
                 ) : (
                   <ul className="space-y-1">
                     {children.map((child) => (
@@ -164,9 +164,9 @@ export default function NoteBacklinksPanel({
                 )}
               </Section>
 
-              <Section title={`Được trỏ tới từ (${bundle?.backlinks.length ?? 0})`}>
+              <Section title={dn('Được trỏ tới từ ({0})', bundle?.backlinks.length ?? 0)}>
                 {!bundle || bundle.backlinks.length === 0 ? (
-                  <Empty>Chưa trang nào trỏ tới trang này. Gõ <code className="rounded bg-slate-100 px-1 dark:bg-white/[0.08]">[[{noteTitle}]]</code> trong một trang khác để tạo liên kết.</Empty>
+                  <Empty>{dn('Chưa trang nào trỏ tới trang này. Gõ')} <code className="rounded bg-slate-100 px-1 dark:bg-white/[0.08]">[[{noteTitle}]]</code> {dn('trong một trang khác để tạo liên kết.')}</Empty>
                 ) : (
                   <ul className="space-y-1">
                     {bundle.backlinks.map((ref) => (
@@ -178,9 +178,9 @@ export default function NoteBacklinksPanel({
                 )}
               </Section>
 
-              <Section title={`Trang này trỏ ra (${bundle?.outgoing.length ?? 0})`}>
+              <Section title={dn('Trang này trỏ ra ({0})', bundle?.outgoing.length ?? 0)}>
                 {!bundle || bundle.outgoing.length === 0 ? (
-                  <Empty>Chưa trỏ tới trang nào.</Empty>
+                  <Empty>{dn('Chưa trỏ tới trang nào.')}</Empty>
                 ) : (
                   <ul className="space-y-1">
                     {bundle.outgoing.map((ref) => (
@@ -219,7 +219,7 @@ function RefButton({ title, onClick, icon }: { title: string; onClick: () => voi
       className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-200 dark:hover:bg-white/[0.05]"
     >
       <span className="shrink-0 text-slate-400" aria-hidden="true">{icon}</span>
-      <span className="truncate">{title || 'Không có tiêu đề'}</span>
+      <span className="truncate">{title || dn('Không có tiêu đề')}</span>
     </button>
   );
 }

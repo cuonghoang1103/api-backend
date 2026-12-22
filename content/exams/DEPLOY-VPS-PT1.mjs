@@ -1291,14 +1291,14 @@ export default {
                  '  rsync -a --partial ./ vps:"$BAN/" && break\n' +
                  '  echo "thu lai..." >&2\n' +
                  '  sleep 5\n' +
-                 'done'),
+                 'done') +
             'The server it is deploying to is genuinely down. What does this script do, and why is that worse than no retry at all?',
             'Một bước deploy được bọc trong một vòng thử lại, vì đường truyền chập chờn:' +
             code('while true; do\n' +
                  '  rsync -a --partial ./ vps:"$BAN/" && break\n' +
                  '  echo "thu lai..." >&2\n' +
                  '  sleep 5\n' +
-                 'done'),
+                 'done') +
             'Máy chủ mà nó đang deploy tới thì thật sự đã chết. Script này làm gì, và vì sao thế lại tệ hơn là không thử lại gì cả?',
           ),
           options: [

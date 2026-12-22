@@ -4,19 +4,20 @@
  * /interview/session/[id] — the interview room (STATIC self-assessment).
  * Low-chrome by design: the question, your answer, the timer, and the
  * interviewer's quiet presence. After you answer, the reference answer + rubric
- * are revealed so you self-score; the objective deterministic check is shown
- * alongside. No mid-interview verdict beyond that — the payoff is the report.
+ * are revealed so you self-score. NO score or verdict mid-interview (WEB-28: phòng
+ * hứa vậy nên MCQ đúng/sai, điểm máy và điểm AI đều chỉ nằm ở báo cáo cuối buổi).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Loader2, ArrowRight, Flag, CheckCircle2, XCircle, AlertTriangle, ShieldCheck, Volume2, Square, Mic, MessageCircle } from 'lucide-react';
+import { Loader2, ArrowRight, Flag, CheckCircle2, AlertTriangle, ShieldCheck, Volume2, Square, Mic, MessageCircle } from 'lucide-react';
 import { useSpeech } from '@/hooks/useSpeech';
 import ParticleBackground from '@/components/repos/ParticleBackground';
 import Markdown from '@/components/markdown/Markdown';
 import { interviewApi } from '@/lib/interview-api';
 import { makeT, type ILang } from '@/lib/interview-i18n';
 import type { SessionState, PublicTurn, SubmitAnswerResponse, IntegritySignals } from '@/types/interview';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 function fmtTime(ms: number): string {
   const s = Math.floor(ms / 1000);
@@ -24,6 +25,7 @@ function fmtTime(ms: number): string {
 }
 
 export default function InterviewRoomPage() {
+  useTieuDeTab('Phiên phỏng vấn', 'Interview session');
   const params = useParams();
   const router = useRouter();
   const sessionId = Number(params.id);
@@ -168,18 +170,6 @@ export default function InterviewRoomPage() {
     }
   };
 
-  // Auto-read the AI grade aloud once it appears (user opted into auto-read).
-  // Only AI-graded turns have spoken feedback; STATIC self-assess turns don't.
-  const spokenGradeRef = useRef<number | null>(null);
-  useEffect(() => {
-    if (!session || !revealed?.aiEvaluation || !ttsSupported) return;
-    if (spokenGradeRef.current === order) return; // already read this turn
-    spokenGradeRef.current = order;
-    const lang: 'VI' | 'EN' = session.language === 'EN' ? 'EN' : 'VI';
-    speak(buildGradeSpeech(revealed, lang), lang);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [revealed, session, order, ttsSupported]);
-
   // Voice answer. Groq path records audio → server transcribes; browser path
   // uses SpeechRecognition. Either way the transcript lands in the editable box.
   const onMic = () => {
@@ -231,7 +221,7 @@ export default function InterviewRoomPage() {
     stopSpeak(); // stop any in-progress grade read-out before moving on
     const isLast = order + 1 >= total;
     // AI-graded turns have no self-assessment step; only STATIC turns self-score.
-    if (!isMcq && revealed && !revealed.aiEvaluation) {
+    if (!isMcq && revealed && !revealed.aiEvaluation && Object.keys(ratings).length) { // bỏ qua phần tự chấm thì không gửi 0 điểm
       setAdvancing(true);
       try {
         await interviewApi.selfAssess(sessionId, order, ratings);
@@ -365,16 +355,13 @@ export default function InterviewRoomPage() {
           <div className="space-y-2 mb-4">
             {turn.mcqOptions?.map((o) => {
               const chosen = mcqChoice === o.id;
-              const isCorrect = revealed?.correctOptionId === o.id;
               return (
                 <button
                   key={o.id}
                   disabled={!!revealed}
                   onClick={() => setMcqChoice(o.id)}
                   className={`w-full text-left px-4 py-3 rounded-xl border transition-all ${
-                    revealed
-                      ? isCorrect ? 'border-emerald-500/60 bg-emerald-500/10' : chosen ? 'border-red-500/50 bg-red-500/10' : 'border-[var(--border-light)]'
-                      : chosen ? 'border-amber-500/60 bg-amber-500/10' : 'border-[var(--border-light)] hover:border-slate-500'
+                    chosen ? 'border-amber-500/60 bg-amber-500/10' : 'border-[var(--border-light)] hover:border-slate-500'
                   }`}
                 >
                   <span className="text-text-primary">{o.text}</span>
@@ -440,17 +427,13 @@ export default function InterviewRoomPage() {
             sessionId={sessionId}
             order={order}
             aiAvailable={session.aiAvailable !== false}
-            ttsSupported={ttsSupported}
-            speaking={speaking}
-            onSpeakGrade={() => { const lang: 'VI' | 'EN' = session.language === 'EN' ? 'EN' : 'VI'; speak(buildGradeSpeech(revealed, lang), lang); }}
-            onStopSpeak={stopSpeak}
           />
         )}
       </div>
 
       {/* Focused-mode blur overlay */}
       {blurred && (
-        <div className="fixed inset-0 z-[120] bg-black/70 backdrop-blur-sm flex items-center justify-center">
+        <div className="dark-surface fixed inset-0 z-[120] bg-black/70 backdrop-blur-sm flex items-center justify-center">
           <div className="text-center text-text-primary">
             <ShieldCheck className="w-10 h-10 mx-auto mb-3 opacity-80" />
             <p className="text-lg font-semibold">{t('focusedTitle')}</p>
@@ -462,32 +445,8 @@ export default function InterviewRoomPage() {
   );
 }
 
-// Compose the AI grade into a spoken script: verdict + score + summary, then
-// each criterion (name + score/4 + what was missing). markdown is stripped by
-// speak()'s toPlain, so summary can contain markdown safely.
-function buildGradeSpeech(r: SubmitAnswerResponse, lang: 'VI' | 'EN'): string {
-  const ev = r.aiEvaluation;
-  if (!ev) return '';
-  const vi = lang === 'VI';
-  const parts: string[] = [];
-  parts.push(
-    vi
-      ? `${r.correct ? 'Câu trả lời đạt yêu cầu.' : 'Câu trả lời chưa đạt.'} Điểm ${ev.finalScore} trên 100, xếp loại ${ev.letterGrade}.`
-      : `${r.correct ? 'Answer accepted.' : 'Answer not passing yet.'} Score ${ev.finalScore} out of 100, grade ${ev.letterGrade}.`,
-  );
-  if (ev.summary) parts.push(ev.summary);
-  for (const c of ev.criteria) {
-    const name = r.rubric?.find((x) => x.id === c.id)?.criterion ?? c.id;
-    let line = vi ? `Tiêu chí ${name}: ${c.score} trên 4.` : `Criterion ${name}: ${c.score} out of 4.`;
-    if (c.whatWasMissing) line += vi ? ` Còn thiếu: ${c.whatWasMissing}.` : ` Missing: ${c.whatWasMissing}.`;
-    parts.push(line);
-  }
-  return parts.join(' ');
-}
-
 function Reveal({
   revealed, isMcq, ratings, setRatings, onNext, advancing, isLast, lang, sessionId, order, aiAvailable,
-  ttsSupported, speaking, onSpeakGrade, onStopSpeak,
 }: {
   revealed: SubmitAnswerResponse;
   isMcq: boolean;
@@ -500,21 +459,13 @@ function Reveal({
   sessionId: number;
   order: number;
   aiAvailable: boolean;
-  ttsSupported: boolean;
-  speaking: boolean;
-  onSpeakGrade: () => void;
-  onStopSpeak: () => void;
 }) {
   const t = makeT(lang);
-  const det = revealed.deterministic;
   return (
     <div className="mt-6 space-y-5">
-      {isMcq && (
-        <div className={`flex items-center gap-2 text-sm font-semibold ${revealed.correct ? 'text-tone-emerald' : 'text-tone-red'}`}>
-          {revealed.correct ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-          {revealed.correct ? t('correct') : t('incorrect')}
-        </div>
-      )}
+      <p className="flex items-center gap-2 text-sm text-text-secondary" role="status">
+        <CheckCircle2 className="w-4 h-4 shrink-0" /> {t('daGhi')}
+      </p>
 
       {revealed.injectionAttempted && (
         <div className="flex items-start gap-2 text-xs text-tone-amber bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">
@@ -523,84 +474,11 @@ function Reveal({
         </div>
       )}
 
-      {/* Deterministic coverage. When the keyword pass is unreliable for this
-          answer's language (EN answer vs VI-only keys), we DON'T show the
-          misleading score/miss list — it grades 24/100 on a perfect answer.
-          Show a short note and defer to the AI grade instead. */}
-      {det && (
-        <div className="rounded-xl border border-[var(--border-light)] p-4">
-          <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-3">{t('objectiveGrader')}</div>
-          {det.reliable === false ? (
-            <div className="text-sm text-text-secondary">
-              {t('refScore')} <span className="font-mono text-text-muted italic">{t('objNA')}</span>
-              <p className="mt-1.5 text-xs text-text-muted leading-relaxed">{t('objSkipped')}</p>
-            </div>
-          ) : (
-            <>
-              <div className="flex flex-wrap gap-1.5 mb-2">
-                {det.mustHit.map((k) => <Tag key={k} tone="ok">{k}</Tag>)}
-                {det.mustMiss.map((k) => <Tag key={k} tone="miss">{t('missingTag', { k })}</Tag>)}
-              </div>
-              {det.redFlagsHit.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mb-2">
-                  {det.redFlagsHit.map((k) => <Tag key={k} tone="flag">⚠ {k}</Tag>)}
-                </div>
-              )}
-              <div className="text-sm text-text-secondary">{t('coverage')} <span className="font-mono text-text-primary">{det.mustHit.length}/{det.mustHit.length + det.mustMiss.length}</span> · {t('refScore')} <span className="font-mono text-text-primary">{det.score}/100 ({det.grade})</span></div>
-            </>
-          )}
-        </div>
-      )}
-
       {/* Reference answer */}
       {revealed.referenceAnswer && (
         <div className="rounded-xl border border-[var(--border-light)] p-4 bg-[var(--bg-surface-hover)]">
           <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2">{t('refAnswer')}</div>
           <div className="text-sm text-text-primary leading-relaxed markdown-body"><Markdown mdx={revealed.referenceAnswer} openLinksInNewTab /></div>
-        </div>
-      )}
-
-      {/* AI grading (HYBRID/FULL_AI) — replaces self-assessment on AI turns */}
-      {revealed.aiEvaluation && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.06] p-4">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <div className="text-xs font-semibold uppercase tracking-wide text-tone-amber">{t('aiGrading')}</div>
-            <div className="flex items-center gap-2 shrink-0">
-              {ttsSupported && (
-                <button
-                  onClick={speaking ? onStopSpeak : onSpeakGrade}
-                  title={speaking ? t('stopReading') : t('hearFeedbackTitle')}
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] border transition-colors ${speaking ? 'border-amber-500/50 bg-amber-500/10 text-tone-amber' : 'border-[var(--border-light)] text-text-secondary hover:text-text-primary hover:border-slate-500'}`}
-                >
-                  {speaking ? <Square className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />} {speaking ? t('stop') : t('hearFeedback')}
-                </button>
-              )}
-              <div className="text-sm font-mono text-text-primary">{revealed.aiEvaluation.finalScore}/100 ({revealed.aiEvaluation.letterGrade})</div>
-            </div>
-          </div>
-          {revealed.aiEvaluation.summary && <p className="text-sm text-text-secondary mb-3">{revealed.aiEvaluation.summary}</p>}
-          <div className="space-y-2">
-            {revealed.aiEvaluation.criteria.map((c) => {
-              const rub = revealed.rubric?.find((r) => r.id === c.id);
-              return (
-                <div key={c.id} className="text-sm border-t border-[var(--border-light)] pt-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-text-primary">{rub?.criterion ?? c.id}</span>
-                    <span className="font-mono text-xs shrink-0" style={{ color: c.score >= 3 ? '#84cc16' : c.score >= 2 ? '#f59e0b' : '#ef4444' }}>{c.score}/4</span>
-                  </div>
-                  {c.evidence ? (
-                    <p className="text-xs text-tone-emerald mt-0.5">“{c.evidence}”</p>
-                  ) : (
-                    <p className="text-xs text-text-muted mt-0.5">{t('noEvidence')}</p>
-                  )}
-                  {c.whatWasMissing && <p className="text-xs text-text-secondary mt-0.5">{t('missingLabel', { x: c.whatWasMissing })}</p>}
-                </div>
-              );
-            })}
-          </div>
-          {revealed.aiEvaluation.needsReview && (
-            <p className="text-[11px] text-tone-amber mt-3">{t('needsReview')}</p>
-          )}
         </div>
       )}
 
@@ -659,7 +537,7 @@ function CodeAnswer({ value, onChange, disabled, lang }: { value: string; onChan
   return (
     <div className="rounded-xl border border-[var(--border-light)] overflow-hidden bg-[#0d1117]">
       <div className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border-light)] bg-[var(--bg-surface-hover)]">
-        <span className="text-xs font-mono text-text-muted">&lt;/&gt; {t('codeEditor')}</span>
+        <span className="text-xs font-mono text-text-secondary">&lt;/&gt; {t('codeEditor')}</span>
         <select value={codeLang} onChange={(e) => setCodeLang(e.target.value)} disabled={disabled} className="bg-[#0d1117] text-xs text-slate-300 focus:outline-none border border-[var(--border-light)] rounded px-1.5 py-0.5">
           {CODE_LANGS.map((l) => <option key={l} value={l}>{l}</option>)}
         </select>
@@ -751,12 +629,4 @@ function FollowUp({ sessionId, order, lang }: { sessionId: number; order: number
       )}
     </div>
   );
-}
-
-function Tag({ tone, children }: { tone: 'ok' | 'miss' | 'flag'; children: React.ReactNode }) {
-  const cls =
-    tone === 'ok' ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/30'
-    : tone === 'flag' ? 'bg-red-500/10 text-tone-red border-red-500/30'
-    : 'bg-[var(--bg-surface-hover)] text-text-secondary border-[var(--border-light)]';
-  return <span className={`px-2 py-0.5 rounded-md text-xs border ${cls}`}>{children}</span>;
 }

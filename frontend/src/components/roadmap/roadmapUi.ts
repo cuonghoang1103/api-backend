@@ -88,3 +88,17 @@ export const T = {
   },
 };
 export type Strings = (typeof T)['en'];
+
+/** Khoá đếm của một bước: cả nhóm "chọn MỘT" chung một khoá. */
+const khoaDem = (n: { id: number; nhomChon?: string | null }) => n.nhomChon ?? `#${n.id}`;
+
+/** Số bước (nhóm "chọn MỘT" tính 1) và số bước đã xong (nhóm xong khi có một lựa chọn xong). */
+export function demTienDo(nodes: readonly { id: number; nhomChon?: string | null }[], done: ReadonlySet<number>): { xong: number; tong: number; khoaXong: ReadonlySet<string> } {
+  const khoaXong = new Set(nodes.filter((n) => done.has(n.id)).map(khoaDem));
+  return { xong: khoaXong.size, tong: new Set(nodes.map(khoaDem)).size, khoaXong };
+}
+
+/** Bước không còn phải học: đã xong, hoặc nhóm "chọn MỘT" của nó đã có một lựa chọn xong. */
+export function khoiHoc(n: { id: number; nhomChon?: string | null }, khoaXong: ReadonlySet<string>): boolean {
+  return khoaXong.has(khoaDem(n));
+}

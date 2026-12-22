@@ -69,6 +69,7 @@ caiDnsDuPhong();
 const { config } = await import(path.join(__dirname, 'config', 'env.js'));
 const { prisma, connectDatabase } = await import(path.join(__dirname, 'config', 'database.js'));
 const { errorHandler, notFoundHandler } = await import(path.join(__dirname, 'middleware', 'errorHandler.js'));
+const { ipKhach, taoGioiHanChung } = (await import(path.join(__dirname, 'middleware', 'gioiHanChung.js'))) as typeof import('./middleware/gioiHanChung.js');
 
 // ─── Routes ────────────────────────────────────────────────
 const authRoutes = (await import(path.join(__dirname, 'routes', 'auth.routes.js'))).default;
@@ -266,6 +267,7 @@ const duPhongAdminRoutes = (await import(path.join(__dirname, 'routes', 'duPhong
 const congAnthropicAdminRoutes = (await import(path.join(__dirname, 'routes', 'congAnthropicAdmin.routes.js'))).default;
 // "Học mỗi ngày" trên Bảng tin + dọn bài bot mẫu cũ (10/11/2026)
 const feedHocAdminRoutes = (await import(path.join(__dirname, 'routes', 'feedHocAdmin.routes.js'))).default;
+const quyenKhoaHocAdminRoutes = (await import(path.join(__dirname, 'routes', 'quyenKhoaHocAdmin.routes.js'))).default;
 // Giao diện chung (nền 4 mùa mặc định, nền admin) do admin đặt (27/10/2026)
 const giaoDienRoutes = (await import(path.join(__dirname, 'routes', 'giaoDien.routes.js'))).default;
 // Hộp thư admin — mọi việc cần admin biết đổ về một chỗ (14/09/2026)
@@ -383,6 +385,7 @@ const corsOptions: cors.CorsOptions = {
     'Accept-Ranges',
     'Content-Length',
     'X-CTW-Vai-Nhac',
+    'Retry-After',
   ],
   maxAge: 86400, // Preflight cache 24h
 };
@@ -475,19 +478,9 @@ if (config.r2.sandbox && config.nodeEnv !== 'production') {
 }
 
 // ─── 8. Rate Limiting ───────────────────────────────────────
-// Rate-limit key: the RIGHTMOST X-Forwarded-For entry — the one our
-// own Nginx appended — falling back to req.ip. The first/leftmost
-// entry is client-supplied and therefore spoofable: keying on it let
-// anyone bypass the limiter entirely by rotating fake XFF values
-// (verified 2026-07-07). The rightmost entry is written by our proxy,
-// so clients can't forge it.
-const clientIpKey = (req: Request): string => {
-  const xff = (req.headers['x-forwarded-for'] as string | undefined)
-    ?.split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  return xff?.[xff.length - 1] || req.ip || 'unknown';
-};
+// Khoá theo IP: `req.ip` (trust proxy ở mục 1 chỉ tin mạng nội bộ) — header X-Forwarded-For tự gửi không đổi được khoá.
+// Xem middleware/gioiHanChung.ts.
+const clientIpKey = ipKhach;
 
 // ── Rate-limit store (P1-15) ─────────────────────────────────────────
 // Redis-backed so counters survive deploys and are shared across
@@ -514,23 +507,14 @@ const failOpen = (limiter: RequestHandler): RequestHandler => (req, res, next) =
     next();
   });
 
-// Giới hạn chung cho tất cả /api/* endpoints
-// Raised 100 → 500 → 2000 per 15min: 500 (~33 req/min) was exhausted
-// by a single legitimate power user (several tabs: QuotaIndicator
-// polls every 30s, embed jobs every 10s, messenger, music player),
-// which locked their IP out of the whole API for the rest of the
-// window and looked like a full backend outage (2026-07-07).
-const generalLimiter = rateLimit({
+// Giới hạn chung cho tất cả /api/* endpoints — người đăng nhập tính theo tài khoản, khách theo IP, cộng trần IP cao
+// cho mạng dùng chung (WEB-41, 22/12/2026). Lịch sử mức: 100 → 500 → 2000 mỗi 15 phút (07/07/2026: 500 là một người
+// mở vài tab đã khoá cả IP).
+const gioiHanChung = taoGioiHanChung({
   windowMs: config.rateLimitWindowMs, // 15 phút
-  store: makeRlStore('rl:general:'),
   max: parseInt(process.env.RATE_LIMIT_MAX || '2000', 10),
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: 'Too many requests. Please try again later.',
-    code: 'RATE_LIMIT_EXCEEDED',
-  },
+  maxIp: parseInt(process.env.RATE_LIMIT_IP_MAX || '20000', 10),
+  taoKho: makeRlStore,
   // Skip rate limit for admin/quota/embed-jobs routes (they have own auth)
   skip: (req: Request): boolean => {
     const path = req.path;
@@ -538,7 +522,6 @@ const generalLimiter = rateLimit({
       || path.startsWith('/v1/admin/embed-jobs')
       || path.startsWith('/auth/admin-check');
   },
-  keyGenerator: clientIpKey,
 });
 
 // Giới hạn riêng cho auth endpoints (ngăn brute force)
@@ -615,7 +598,7 @@ const uploadLimiter = rateLimit({
   },
 });
 
-app.use('/api/', failOpen(generalLimiter));
+app.use('/api/', ...gioiHanChung.map(failOpen));
 
 // Tag incoming API requests with the route template so Sentry
 // transactions don't explode into one entry per dynamic id.
@@ -756,6 +739,7 @@ app.use('/api/v1/admin/fable', fableAdminRoutes);
 app.use('/api/v1/admin/du-phong', duPhongAdminRoutes);
 app.use('/api/v1/admin/cong-anthropic', congAnthropicAdminRoutes);
 app.use('/api/v1/admin/feed-hoc', feedHocAdminRoutes);
+app.use('/api/v1/admin/quyen-khoa-hoc', quyenKhoaHocAdminRoutes);
 app.use('/api/v1/giao-dien', giaoDienRoutes);
 app.use('/api/v1/admin/thong-bao', adminThongBaoRoutes);
 // Public CV router FIRST — the main cv router applies `authenticate` to

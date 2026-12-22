@@ -1,5 +1,6 @@
 'use client';
 
+import { pickLang } from '@/lib/utils';
 import { BookMarked, ChevronRight } from 'lucide-react';
 import { trangThai, type MonHoc, type TienDoKhoa } from './chung';
 import { DauTrangThai, NhanMon, NutHoc, ThanhTienDo } from './PhanTu';
@@ -60,7 +61,7 @@ export default function HangMon({
           {coTienDo && td?.baiGanNhat && tt === 'dang' && (
             <p className="mt-1 text-[12px] text-text-muted flex items-center gap-1 min-w-0">
               <BookMarked className="w-3 h-3 shrink-0" />
-              <span className="truncate">Bài gần nhất: {td.baiGanNhat}</span>
+              <span className="truncate">Bài gần nhất: {pickLang(td.baiGanNhat, 'vi')}</span>
             </p>
           )}
         </div>

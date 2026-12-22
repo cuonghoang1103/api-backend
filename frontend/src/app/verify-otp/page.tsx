@@ -9,15 +9,15 @@ export const revalidate = 0;
 export const fetchCache = 'force-no-store';
 
 export const metadata: Metadata = {
-  title: 'Xác thực email - CuongHoangDev',
+  title: 'Xác thực email',
   description: 'Nhập mã OTP để xác thực email tài khoản',
   robots: { index: false, follow: false },
 };
 
 function VerifyOtpFallback() {
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center">
-      <Loader2 className="w-8 h-8 text-neon-violet animate-spin" />
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
+      <Loader2 className="w-8 h-8 text-tone-violet animate-spin" />
     </div>
   );
 }

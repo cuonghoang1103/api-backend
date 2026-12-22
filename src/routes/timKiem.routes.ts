@@ -16,6 +16,9 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import { prisma } from '../config/database.js';
 import type { ApiResponse } from '../types/index.js';
+import { timNhanhLimiter } from '../middleware/orderRateLimit.js';
+import { timNhanh } from '../services/timKiemNhanh.js';
+import { RIENG_ADMIN } from '../services/course/quyenNoiDung.js';
 
 const router = Router();
 
@@ -28,6 +31,17 @@ const TRAN = 20;
  * từ chối (Guideline 5.2 — Intellectual Property). Web giữ nguyên, chỉ app
  * không có lối vào. */
 type Loai = 'tat-ca' | 'nguoi' | 'bai-viet' | 'khoa-hoc';
+
+/** GET /tim-kiem/nhanh?q= — ô ⌘K của web: chỉ tên + slug, không người dùng. Xem services/timKiemNhanh.ts. */
+router.get('/nhanh', timNhanhLimiter, async (req: Request, res: Response<ApiResponse>, next: NextFunction) => {
+  try {
+    const data = await timNhanh(typeof req.query.q === 'string' ? req.query.q : '');
+    res.set('Cache-Control', 'public, max-age=60');
+    res.json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
 
 router.get('/', async (req: Request, res: Response<ApiResponse>, next: NextFunction) => {
   try {
@@ -80,7 +94,7 @@ router.get('/', async (req: Request, res: Response<ApiResponse>, next: NextFunct
 
       can('khoa-hoc')
         ? prisma.course.findMany({
-            where: { isPublished: true,
+            where: { isPublished: true, status: { not: RIENG_ADMIN },
                      OR: [{ title: chua }, { shortDescription: chua }, { courseCode: chua }] },
             select: { id: true, title: true, slug: true, courseCode: true,
                       shortDescription: true, thumbnailUrl: true, level: true },

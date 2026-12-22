@@ -16,7 +16,7 @@ import {
   userName, workError, workStudioApi, workStudioKeys, type ApprovalStatus, type ProjectConfig, type WorkApproval,
 } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading, UserAvatar, formatDate, relativeTime } from '@/components/work/ui';
 import { Select } from '@/components/work/settings/shared';
 import { ApprovalDialog } from '@/components/work/studio/ApprovalDetail';
@@ -137,7 +137,7 @@ function Inner() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   useProjectRealtime(pid);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : undefined} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : undefined} />;
   return (
     <div className="flex h-full flex-col">
       <ProjectHeader config={config} title={wt('studio.mod_approvals')} />

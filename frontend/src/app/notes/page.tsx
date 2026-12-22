@@ -42,6 +42,8 @@ import { Sparkles } from 'lucide-react';
 import { DndContext, PointerSensor, useSensor, useSensors, closestCenter, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, useSortable, horizontalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 // Yjs + Hocuspocus are only needed after a user opens an editable page. Keep
 // the collaboration protocol out of the initial Notes navigation bundle.
@@ -50,7 +52,7 @@ const NoteRealtimeEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex min-h-[320px] items-center justify-center" role="status" aria-label="Đang tải editor cộng tác">
+      <div className="flex min-h-[320px] items-center justify-center" role="status" aria-label={dn('Đang tải editor cộng tác')}>
         <Loader2 className="h-5 w-5 animate-spin text-teal-500 motion-reduce:animate-none" aria-hidden="true" />
       </div>
     ),
@@ -58,6 +60,7 @@ const NoteRealtimeEditor = dynamic(
 );
 
 export default function NotesPage() {
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   // Wrap với theme provider để tất cả component con (sidebar,
   // editor, search, modal, ...) có thể đọc theme qua hook
   // useNotesTheme() và Tailwind utility `dark:` hoạt động
@@ -155,12 +158,12 @@ function SortableTab({
           <FileText className="h-3.5 w-3.5" />
         )}
       </div>
-      <span className="truncate max-w-[120px]">{tab.title || 'Không có tiêu đề'}</span>
+      <span className="truncate max-w-[120px]">{tab.title || dn('Không có tiêu đề')}</span>
       <button
         onClick={(e) => { e.stopPropagation(); onClose(); }}
         onPointerDown={(e) => e.stopPropagation()}
         className="ml-1 flex h-5 w-5 items-center justify-center rounded opacity-0 transition-opacity group-hover:opacity-100 hover:bg-slate-200 dark:hover:bg-white/10"
-        aria-label="Đóng tab"
+        aria-label={dn('Đóng tab')}
       >
         <XCircle className="h-3 w-3" />
       </button>
@@ -218,6 +221,8 @@ function NotesPageInner() {
     window.addEventListener('pointerup', onUp);
   }, []);
   const [tree, setTree] = useState<NoteSubjectTree[]>([]);
+  /** Cây đã về lần đầu — trước đó trang chủ sổ tay không được in "0 môn · 0 trang". */
+  const [cayDaTai, setCayDaTai] = useState(false);
   const [recent, setRecent] = useState<NoteRecent[]>([]);
   const [selected, setSelected] = useState<NoteFull | null>(null);
   const [subjectView, setSubjectView] = useState<NoteSubjectFull | null>(null);
@@ -362,7 +367,7 @@ function NotesPageInner() {
       setSubjectView(null);
       setSharedSelectedNote(null);
     } catch {
-      toast.error('Không tải được nội dung chia sẻ');
+      toast.error(dn('Không tải được nội dung chia sẻ'));
     }
   }, []);
 
@@ -373,7 +378,7 @@ function NotesPageInner() {
       const res = await noteShareApi.getSharedNote(subjectId, noteId);
       setSharedSelectedNote(res.data.data);
     } catch {
-      toast.error('Không tải được nội dung ghi chú');
+      toast.error(dn('Không tải được nội dung ghi chú'));
     }
   }, []);
 
@@ -385,6 +390,7 @@ function NotesPageInner() {
     const res = await notesApi.getTree();
     const data = res.data.data;
     setTree(data.tree);
+    setCayDaTai(true);
     setRecent(data.recent);
     return data.tree;
   }, []);
@@ -486,7 +492,7 @@ function NotesPageInner() {
       // The note may have been deleted or the share revoked since the
       // notification was sent. Land on /notes instead of throwing an
       // unhandled rejection into an otherwise working page.
-      toast.error('Không mở được ghi chú từ thông báo');
+      toast.error(dn('Không mở được ghi chú từ thông báo'));
     });
   }, [isAuthenticated, loading, selectNote, handleOpenSharedSubject, handleOpenSharedNote]);
 
@@ -555,7 +561,7 @@ function NotesPageInner() {
       const res = await notesApi.createSubject({ name });
       await refreshTree();
       return res.data.data.id;
-    } catch (e) { baoLoiTao(e, 'Không tạo được môn'); throw e; }
+    } catch (e) { baoLoiTao(e, dn('Không tạo được môn')); throw e; }
   }, [refreshTree]);
 
   const createChapter = useCallback(async (subjectId: number, title: string) => {
@@ -563,7 +569,7 @@ function NotesPageInner() {
       const res = await notesApi.createChapter({ subjectId, title });
       await refreshTree();
       return res.data.data.id;
-    } catch (e) { baoLoiTao(e, 'Không tạo được chương'); throw e; }
+    } catch (e) { baoLoiTao(e, dn('Không tạo được chương')); throw e; }
   }, [refreshTree]);
 
   const createNote = useCallback(async (subjectId: number, chapterId: number | null, title: string) => {
@@ -572,7 +578,7 @@ function NotesPageInner() {
       await refreshTree();
       void selectNote(res.data.data.id);
       return res.data.data.id;
-    } catch (e) { baoLoiTao(e, 'Không tạo được trang'); throw e; }
+    } catch (e) { baoLoiTao(e, dn('Không tạo được trang')); throw e; }
   }, [refreshTree, selectNote]);
 
   /** Chuyển trang sang môn/chương khác (menu ⋯ › Di chuyển tới…, Hộp thư › Sắp xếp). */
@@ -581,10 +587,10 @@ function NotesPageInner() {
       await notesApi.updateNote(noteId, { subjectId, chapterId });
       const dest = tree.find((s) => s.id === subjectId);
       const ch = chapterId ? dest?.chapters.find((c) => c.id === chapterId) : null;
-      toast.success(`Đã chuyển tới ${dest?.name ?? 'môn'}${ch ? ` › ${ch.title}` : ''}`);
+      toast.success(dn('Đã chuyển tới {0}{1}', dest?.name ?? dn('môn'), ch ? ` › ${ch.title}` : ''));
       setSelected((cur) => (cur && cur.id === noteId ? { ...cur, subjectId, chapterId } : cur));
     } catch (e) {
-      baoLoiTao(e, 'Không chuyển được trang');
+      baoLoiTao(e, dn('Không chuyển được trang'));
     } finally {
       await refreshTree();
     }
@@ -648,28 +654,29 @@ function NotesPageInner() {
   }, [refreshTree]);
 
   const delSubject = useCallback(async (id: number) => {
-    if (!confirm('Xoá môn học này và toàn bộ chương/ghi chú bên trong?')) return;
-    const ok = await xoaVaBaoLoi(() => notesApi.deleteSubject(id), 'Không xoá được môn học');
-    if (ok) { setSelected((s) => (s?.subjectId === id ? null : s)); toast.success('Đã xoá môn học'); }
+    if (!confirm(dn('Xoá môn học này và toàn bộ chương/ghi chú bên trong?'))) return;
+    const ok = await xoaVaBaoLoi(() => notesApi.deleteSubject(id), dn('Không xoá được môn học'));
+    if (ok) { setSelected((s) => (s?.subjectId === id ? null : s)); toast.success(dn('Đã xoá môn học')); }
   }, [xoaVaBaoLoi]);
 
   const delChapter = useCallback(async (id: number) => {
-    if (!confirm('Xoá chương này? (ghi chú bên trong sẽ chuyển về môn học)')) return;
-    const ok = await xoaVaBaoLoi(() => notesApi.deleteChapter(id), 'Không xoá được chương');
-    if (ok) toast.success('Đã xoá chương');
+    if (!confirm(dn('Xoá chương này? (ghi chú bên trong sẽ chuyển về môn học)'))) return;
+    const ok = await xoaVaBaoLoi(() => notesApi.deleteChapter(id), dn('Không xoá được chương'));
+    if (ok) toast.success(dn('Đã xoá chương'));
   }, [xoaVaBaoLoi]);
 
   const delNote = useCallback(async (id: number) => {
-    if (!confirm('Đưa ghi chú này vào Thùng rác? Bạn có thể khôi phục trong 30 ngày.')) return;
-    const ok = await xoaVaBaoLoi(() => notesApi.deleteNote(id), 'Không xoá được ghi chú');
+    if (!confirm(dn('Đưa ghi chú này vào Thùng rác? Bạn có thể khôi phục trong 30 ngày.'))) return;
+    const ok = await xoaVaBaoLoi(() => notesApi.deleteNote(id), dn('Không xoá được ghi chú'));
     if (!ok) return;
     setSelected((s) => (s?.id === id ? null : s));
+    closeTab(makeTabId('note', id)); // tab của ghi chú vừa bỏ không được ở lại (WEB-49)
     if (filter !== 'tree') {
       const res = await notesApi.getFilteredNotes(filter);
       setFilteredNotes(res.data.data.notes);
     }
-    toast.success('Đã chuyển ghi chú vào Thùng rác');
-  }, [xoaVaBaoLoi, filter]);
+    toast.success(dn('Đã chuyển ghi chú vào Thùng rác'));
+  }, [xoaVaBaoLoi, filter, closeTab]);
 
  const restoreDeleted = useCallback(async () => {
    if (!selected || !selected.deletedAt || trashAction) return;
@@ -681,14 +688,14 @@ function NotesPageInner() {
      const trash = await notesApi.getFilteredNotes('trash');
      setFilteredNotes(trash.data.data.notes);
      setFilter('tree');
-     toast.success('Đã khôi phục ghi chú');
-   } catch { toast.error('Không thể khôi phục ghi chú'); }
+     toast.success(dn('Đã khôi phục ghi chú'));
+   } catch { toast.error(dn('Không thể khôi phục ghi chú')); }
    finally { setTrashAction(null); }
  }, [selected, trashAction, refreshTree]);
 
  const deletePermanently = useCallback(async () => {
    if (!selected || !selected.deletedAt || trashAction) return;
-   if (!confirm('Xóa vĩnh viễn ghi chú này? Hành động này không thể hoàn tác.')) return;
+   if (!confirm(dn('Xóa vĩnh viễn ghi chú này? Hành động này không thể hoàn tác.'))) return;
    setTrashAction('delete');
    try {
      const id = selected.id;
@@ -697,8 +704,8 @@ function NotesPageInner() {
      closeTab(makeTabId('note', id));
      const trash = await notesApi.getFilteredNotes('trash');
      setFilteredNotes(trash.data.data.notes);
-     toast.success('Đã xóa vĩnh viễn ghi chú');
-   } catch { toast.error('Không thể xóa vĩnh viễn ghi chú'); }
+     toast.success(dn('Đã xóa vĩnh viễn ghi chú'));
+   } catch { toast.error(dn('Không thể xóa vĩnh viễn ghi chú')); }
    finally { setTrashAction(null); }
  }, [selected, trashAction, closeTab]);
 
@@ -838,9 +845,9 @@ function NotesPageInner() {
       await refreshTree();
       setSelected(copy);
       openTab('note', copy.id, copy.title);
-      toast.success('Đã nhân bản đầy đủ ghi chú');
+      toast.success(dn('Đã nhân bản đầy đủ ghi chú'));
     } catch (error) {
-      toast.error('Không thể nhân bản ghi chú');
+      toast.error(dn('Không thể nhân bản ghi chú'));
       throw error;
     }
   }, [selected, refreshTree, openTab]);
@@ -857,7 +864,7 @@ function NotesPageInner() {
       await exportNoteAsPdf(res.data.data);
     } catch (e) {
       // eslint-disable-next-line no-alert
-      alert('Xuất PDF thất bại: ' + (e instanceof Error ? e.message : 'lỗi không xác định'));
+      alert(dn('Xuất PDF thất bại: ') + (e instanceof Error ? e.message : dn('lỗi không xác định')));
     } finally {
       setPdfBusy(false);
     }
@@ -925,8 +932,8 @@ function NotesPageInner() {
       <div className="flex min-h-[100dvh] items-center justify-center bg-[#0c0f14] px-6 text-center">
         <div>
           <NotebookPen className="mx-auto mb-3 h-8 w-8 text-teal-400/70" />
-          <p className="text-slate-300">Đăng nhập để dùng Sổ tay học tập của bạn.</p>
-          <a href="/login?next=/notes" className="mt-4 inline-block rounded-lg border border-teal-500/30 bg-teal-500/10 px-4 py-2 text-sm text-teal-200 hover:bg-teal-500/20">Đăng nhập</a>
+          <p className="text-slate-300">{dn('Đăng nhập để dùng Sổ tay học tập của bạn.')}</p>
+          <a href="/login?next=/notes" className="mt-4 inline-block rounded-lg border border-teal-500/30 bg-teal-500/10 px-4 py-2 text-sm text-teal-200 hover:bg-teal-500/20">{dn('Đăng nhập')}</a>
         </div>
       </div>
     );
@@ -986,7 +993,7 @@ function NotesPageInner() {
           <div
             onPointerDown={startSidebarResize}
             onDoubleClick={() => setSidebarWidth(288)}
-            title="Kéo để đổi rộng (nhấp đúp để về mặc định)"
+            title={dn('Kéo để đổi rộng (nhấp đúp để về mặc định)')}
             className="absolute -right-0.5 top-0 z-20 h-full w-1.5 cursor-col-resize hover:bg-teal-500/40 active:bg-teal-500/60"
           />
         </aside>
@@ -1008,17 +1015,17 @@ function NotesPageInner() {
             <button
               onClick={() => setSidebarGap((v) => !v)}
               className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.05] md:flex"
-              title={sidebarGap ? 'Hiện cột Sổ tay' : 'Ẩn cột Sổ tay cho rộng'}
-              aria-label={sidebarGap ? 'Hiện cột Sổ tay' : 'Ẩn cột Sổ tay'}
+              title={sidebarGap ? dn('Hiện cột Sổ tay') : dn('Ẩn cột Sổ tay cho rộng')}
+              aria-label={sidebarGap ? dn('Hiện cột Sổ tay') : dn('Ẩn cột Sổ tay')}
               aria-expanded={!sidebarGap}
             >
               {sidebarGap ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
             </button>
-            <button onClick={() => setDrawerOpen(true)} className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.05] md:hidden" aria-label="Mở danh sách">
+            <button onClick={() => setDrawerOpen(true)} className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.05] md:hidden" aria-label={dn('Mở danh sách')}>
               <Menu className="h-5 w-5" />
             </button>
-            <button onClick={() => setPaletteOpen(true)} className="flex min-h-[36px] min-w-0 shrink items-center gap-2 rounded-lg border border-slate-200 bg-black/[0.03] dark:bg-white/[0.03] px-3 py-1.5 text-[13px] text-slate-500 hover:bg-black/[0.06] hover:text-slate-800 dark:border-white/[0.08] dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-200">
-              <Search className="h-4 w-4" /> <span className="hidden sm:inline">Tìm kiếm</span>
+            <button onClick={() => setPaletteOpen(true)} aria-label={dn('Tìm kiếm')} className="flex min-h-[36px] min-w-0 shrink items-center gap-2 rounded-lg border border-slate-200 bg-black/[0.03] dark:bg-white/[0.03] px-3 py-1.5 text-[13px] text-slate-500 hover:bg-black/[0.06] hover:text-slate-800 dark:border-white/[0.08] dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-200">
+              <Search className="h-4 w-4" /> <span className="hidden sm:inline">{dn('Tìm kiếm')}</span>
               <kbd className="ml-1 hidden rounded bg-slate-200 px-1.5 text-[10px] text-slate-500 dark:bg-white/[0.06] md:inline">⌘K</kbd>
             </button>
             <div className="flex-1" />
@@ -1027,15 +1034,15 @@ function NotesPageInner() {
                 người dùng bấm thẳng vào "Trắng" là ra giao diện trắng. */}
             <div className="flex items-center gap-0.5 rounded-lg border border-slate-200 p-0.5 dark:border-white/[0.08]">
               {([
-                { key: 'light', label: 'Trắng', Icon: Sun },
-                { key: 'dark', label: 'Tối', Icon: Moon },
-                { key: 'brown', label: 'Nâu', Icon: Sparkles },
+                { key: 'light', label: dn('Trắng'), Icon: Sun },
+                { key: 'dark', label: dn('Tối'), Icon: Moon },
+                { key: 'brown', label: dn('Nâu'), Icon: Sparkles },
               ] as const).map(({ key, label, Icon }) => (
                 <button
                   key={key}
                   onClick={() => setTheme(key)}
-                  title={`Giao diện ${label}`}
-                  aria-label={`Giao diện ${label}`}
+                  title={dn('Giao diện {0}', label)}
+                  aria-label={dn('Giao diện {0}', label)}
                   aria-pressed={theme === key}
                   className={`flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors ${
                     theme === key
@@ -1051,8 +1058,8 @@ function NotesPageInner() {
             {(selected && !selected.deletedAt || sharedSelectedNote) && (
               <button
                 onClick={() => { setFocusCommentId(null); setCommentsOpen(true); }}
-                title="Bình luận và thảo luận"
-                aria-label="Mở bình luận và thảo luận"
+                title={dn('Bình luận và thảo luận')}
+                aria-label={dn('Mở bình luận và thảo luận')}
                 className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-300 dark:hover:bg-white/[0.05]"
               >
                 <MessageCircle className="h-[18px] w-[18px]" />
@@ -1072,8 +1079,8 @@ function NotesPageInner() {
                   return (
                     <button
                       onClick={() => handleOpenShare(subject)}
-                      title={`Chia sẻ môn "${subject.name}"`}
-                      aria-label={`Chia sẻ môn ${subject.name}`}
+                      title={dn('Chia sẻ môn "{0}"', subject.name)}
+                      aria-label={dn('Chia sẻ môn {0}', subject.name)}
                       className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-300 dark:hover:bg-white/[0.05]"
                     >
                       <Share2 className="h-[18px] w-[18px]" />
@@ -1082,16 +1089,16 @@ function NotesPageInner() {
                 })()}
                 <button
                   onClick={() => setHistoryOpen(true)}
-                  title="Lịch sử phiên bản"
-                  aria-label="Lịch sử phiên bản"
+                  title={dn('Lịch sử phiên bản')}
+                  aria-label={dn('Lịch sử phiên bản')}
                   className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.05]"
                 >
                   <History className="h-[18px] w-[18px]" />
                 </button>
                 <button
                   onClick={() => setLinksOpen(true)}
-                  title="Trang con & liên kết ngược"
-                  aria-label="Trang con và liên kết ngược"
+                  title={dn('Trang con & liên kết ngược')}
+                  aria-label={dn('Trang con và liên kết ngược')}
                   className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-slate-300 dark:hover:bg-white/[0.05]"
                 >
                   <Link2 className="h-[18px] w-[18px]" />
@@ -1099,13 +1106,13 @@ function NotesPageInner() {
                 <button
                   onClick={exportPdf}
                   disabled={pdfBusy}
-                  title="Xuất PDF"
-                  aria-label="Xuất PDF"
+                  title={dn('Xuất PDF')}
+                  aria-label={dn('Xuất PDF')}
                   className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-white/[0.05]"
                 >
                   <FileDown className="h-[18px] w-[18px]" />
                 </button>
-                <button onClick={() => setResourceOpen(true)} title="Tệp & liên kết" className="relative flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.05]" aria-label="Tệp & liên kết">
+                <button onClick={() => setResourceOpen(true)} title={dn('Tệp & liên kết')} className="relative flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.05]" aria-label={dn('Tệp & liên kết')}>
                   <Paperclip className="h-[18px] w-[18px]" />
                   {(() => {
                     // Defence-in-depth: child collections should always be
@@ -1159,12 +1166,12 @@ function NotesPageInner() {
                 className="sticky top-0 z-10 flex items-center gap-2 px-4 sm:px-6 py-2 text-sm text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors border-b border-slate-200 dark:border-white/[0.06] bg-[var(--notes-bg,#ffffff)] dark:bg-[#0c0f14]"
               >
                 <ChevronRight className="h-4 w-4 rotate-180" />
-                Quay lại danh sách
+                {dn('Quay lại danh sách')}
               </button>
               {sharedSelectedNote.myPermission === 'editor' || sharedSelectedNote.myPermission === 'owner' ? (
                 <>
                   <div className="mx-auto mt-4 max-w-[760px] px-4 sm:px-6">
-                    <span className="inline-flex rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">Bạn có quyền chỉnh sửa · mọi thay đổi được lưu vào lịch sử</span>
+                    <span className="inline-flex rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">{dn('Bạn có quyền chỉnh sửa · mọi thay đổi được lưu vào lịch sử')}</span>
                   </div>
                   <NoteRealtimeEditor
                     key={`shared-edit-${sharedSelectedNote.id}`}
@@ -1172,14 +1179,14 @@ function NotesPageInner() {
                     tree={[]}
                     onSave={saveSharedNote}
                     ownerControls={false}
-                    contextLabel={sharedSubject?.name ?? 'Được chia sẻ'}
+                    contextLabel={sharedSubject?.name ?? dn('Được chia sẻ')}
                   />
                 </>
               ) : (
                 <>
                   <div className="mx-auto mt-4 max-w-[760px] px-4 sm:px-6">
                     <span className="inline-flex rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-300">
-                      {sharedSelectedNote.myPermission === 'commenter' ? 'Bạn có thể xem và bình luận' : 'Bạn chỉ có quyền xem'}
+                      {sharedSelectedNote.myPermission === 'commenter' ? dn('Bạn có thể xem và bình luận') : dn('Bạn chỉ có quyền xem')}
                     </span>
                   </div>
                   {/* key remounts TipTap when switching shared notes. */}
@@ -1204,7 +1211,7 @@ function NotesPageInner() {
                 className="mb-4 flex items-center gap-2 text-sm text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 transition-colors"
               >
                 <ChevronRight className="h-4 w-4 rotate-180" />
-                Quay lại Sổ tay của tôi
+                {dn('Quay lại Sổ tay của tôi')}
               </button>
 
               {/* Shared subject header - full width */}
@@ -1222,8 +1229,8 @@ function NotesPageInner() {
                     : 'bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-300'
                 }`}>
                   {sharedSubject.myPermission === 'editor' || sharedSubject.myPermission === 'owner'
-                    ? '✏️ Chỉnh sửa'
-                    : sharedSubject.myPermission === 'commenter' ? '💬 Bình luận' : '👁️ Xem'}
+                    ? dn('✏️ Chỉnh sửa')
+                    : sharedSubject.myPermission === 'commenter' ? dn('💬 Bình luận') : `👁️ ${dn('Xem')}`}
                 </span>
               </div>
 
@@ -1234,7 +1241,7 @@ function NotesPageInner() {
                   {sharedSubject.notes && sharedSubject.notes.length > 0 && (
                     <div className="mb-7">
                       <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">
-                        Ghi chú
+                        {dn('nhieu|Ghi chú')}
                       </h3>
                       <ul className="space-y-1">
                         {sharedSubject.notes.map((note) => (
@@ -1247,7 +1254,7 @@ function NotesPageInner() {
                             >
                               <FileText className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-500" />
                               <span className="truncate text-[13px] text-slate-800 dark:text-slate-200">
-                                {note.title || 'Không có tiêu đề'}
+                                {note.title || dn('Không có tiêu đề')}
                               </span>
                             </button>
                           </li>
@@ -1276,7 +1283,7 @@ function NotesPageInner() {
                                   >
                                     <FileText className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-500" />
                                     <span className="truncate text-[13px] text-slate-800 dark:text-slate-200">
-                                      {note.title || 'Không có tiêu đề'}
+                                      {note.title || dn('Không có tiêu đề')}
                                     </span>
                                   </button>
                                 </li>
@@ -1284,7 +1291,7 @@ function NotesPageInner() {
                             </ul>
                           ) : (
                             <p className="px-1 text-[12px] text-slate-500 dark:text-slate-500 pl-4">
-                              Chưa có ghi chú trong chương này
+                              {dn('Chưa có ghi chú trong chương này')}
                             </p>
                           )}
                         </div>
@@ -1295,7 +1302,7 @@ function NotesPageInner() {
               ) : (
                 <div className="flex h-[40vh] flex-col items-center justify-center text-slate-500">
                   <FileText className="mb-3 h-9 w-9 text-slate-400/50" />
-                  <p className="text-sm">Không có ghi chú nào trong mục này</p>
+                  <p className="text-sm">{dn('Không có ghi chú nào trong mục này')}</p>
                 </div>
               )}
             </div>
@@ -1313,11 +1320,11 @@ function NotesPageInner() {
             <>
               {/* Đường dẫn trang cha, canh cùng bề rộng với thân ghi chú
                   (max-w-[760px] của editor) để không lệch khỏi cột chữ. */}
-              {(breadcrumb.length > 0 || treeSubjectFor(selected.subjectId)) && (
+              {/* Trang gốc: tên môn/chương đã có ngay trên tiêu đề (NoteEditor) ⇒ chỉ hiện khi có trang cha. */}
+              {breadcrumb.length > 0 && (
                 <div className="mx-auto w-full max-w-[760px] px-4 pt-4 sm:px-6">
                   <NoteBreadcrumb
                     trail={breadcrumb}
-                    subjectName={treeSubjectFor(selected.subjectId)?.name ?? null}
                     onOpen={(id) => { void selectNote(id); }}
                   />
                 </div>
@@ -1334,6 +1341,7 @@ function NotesPageInner() {
           ) : (
             <NotesHome
               tree={tree}
+              dangTai={!cayDaTai}
               recent={recent}
               onSelectNote={(id) => { void selectNote(id); }}
               onOpenSubject={(id) => { void openSubject(id); }}
@@ -1362,22 +1370,22 @@ function NotesPageInner() {
               className="fixed inset-y-0 right-0 z-50 w-[88%] max-w-sm overflow-y-auto border-l border-slate-200 bg-white pt-16 dark:border-white/[0.06] dark:bg-[#0e1218]"
             >
               <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-white/[0.06]">
-                <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Tài nguyên</h2>
-                <button onClick={() => setResourceOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/[0.05]" aria-label="Đóng"><X className="h-4 w-4" /></button>
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{dn('Tài nguyên')}</h2>
+                <button onClick={() => setResourceOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/[0.05]" aria-label={dn('Đóng')}><X className="h-4 w-4" /></button>
               </div>
               <div className="space-y-6 p-4">
                 <NoteResourcePanel parent={{ noteId: selected.id }} attachments={selected.attachments} links={selected.links} onChanged={refreshSelected} />
                 <section>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <h3 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                      <GraduationCap className="h-3.5 w-3.5" /> Từ vựng
+                      <GraduationCap className="h-3.5 w-3.5" /> {dn('Từ vựng')}
                     </h3>
                     <button
                       onClick={() => { setResourceOpen(false); setReviewOpen(true); }}
                       className="flex items-center gap-1.5 rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-1 text-[11px] font-medium text-teal-700 hover:bg-teal-500/20 dark:text-teal-200"
-                      aria-label="Ôn tập thẻ"
+                      aria-label={dn('Ôn tập thẻ')}
                     >
-                      <GraduationCap className="h-3 w-3" /> Ôn tập
+                      <GraduationCap className="h-3 w-3" /> {dn('Ôn tập')}
                     </button>
                   </div>
                   <VocabTable noteId={selected.id} />
@@ -1409,11 +1417,11 @@ function NotesPageInner() {
         <button
           type="button"
           onClick={() => setTroLyOpen(true)}
-          title="Hỏi về ghi chú của bạn"
+          title={dn('Hỏi về ghi chú của bạn')}
           className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-violet-600 px-4 py-3 text-sm font-medium text-white shadow-xl hover:bg-violet-500"
         >
           <Sparkles size={16} />
-          Hỏi ghi chú
+          {dn('Hỏi ghi chú')}
         </button>
       )}
       {troLyOpen && (
@@ -1473,7 +1481,7 @@ function NotesPageInner() {
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] flex flex-col bg-slate-50 dark:bg-[#0a0e14]"
-            role="dialog" aria-modal="true" aria-label="Ôn tập thẻ"
+            role="dialog" aria-modal="true" aria-label={dn('Ôn tập thẻ')}
           >
             <FlashcardReview noteId={selected.id} onClose={() => setReviewOpen(false)} />
           </motion.div>

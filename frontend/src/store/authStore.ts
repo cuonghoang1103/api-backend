@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { User, AuthResponse } from '@/types';
 import { ssrSafeStorage } from './ssrSafeStorage';
+import { quenHetLuotGoi } from '@/lib/gopLuotGoi';
 
 interface AuthState {
   user: User | null;
@@ -63,6 +64,7 @@ export const useAuthStore = create<AuthState>()(
           }).catch(() => { /* ignore */ });
         }
 
+        quenHetLuotGoi();
         set({ user: userObj, token: null, isAuthenticated: true, isLoading: false });
       },
 
@@ -141,6 +143,7 @@ export const useAuthStore = create<AuthState>()(
         }
 
         // 5. Clear Zustand state
+        quenHetLuotGoi();
         set({ user: null, token: null, isAuthenticated: false, isLoading: false, isHydrated: true });
 
         // 6. Clear localStorage / sessionStorage

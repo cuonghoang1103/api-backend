@@ -705,7 +705,8 @@
         "accuracy (n)",
         "accurately (adv)",
         "inaccurate (adj)"
-      ]
+      ],
+      "anh": "ai-tu-chinh-xac-0039"
     },
     {
       "chu": "comprehensive",
@@ -1328,7 +1329,8 @@
         "innovation (n)",
         "innovate (v)",
         "innovator (n)"
-      ]
+      ],
+      "anh": "ai-tu-doi-moi-sang-tao-0214"
     },
     {
       "chu": "novel",
@@ -2561,7 +2563,8 @@
         "economy (n)",
         "economically (adv)"
       ],
-      "ghiChu": "Dễ nhầm \"economic\" (thuộc về kinh tế: economic growth)."
+      "ghiChu": "Dễ nhầm \"economic\" (thuộc về kinh tế: economic growth).",
+      "anh": "ai-tu-tiet-kiem-fd86"
     },
     {
       "chu": "prosperous",

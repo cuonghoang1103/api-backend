@@ -19,6 +19,8 @@ export interface DieuHuongBaiV2Props {
   onDanhDauXong: () => void;
   /** Bài trắc nghiệm: nút chính là "Nộp bài" của đề ⇒ "Đánh dấu đã xong" lùi xuống nút phụ. */
   nutPhu?: boolean;
+  /** Đang xem thử ⇒ không có tiến độ để đánh dấu: bỏ nút, "Bài tiếp" thành nút chính. */
+  xemThu?: boolean;
 }
 
 /** D1: End-of-lesson navigation on desktop (`lg+`). */
@@ -33,6 +35,7 @@ export function DieuHuongBaiV2({
   onChonBai,
   onDanhDauXong,
   nutPhu = false,
+  xemThu = false,
 }: DieuHuongBaiV2Props) {
   const tenTruoc = prevLesson ? giaiMa(pickLang(prevLesson.title, locale)) : '';
   const tenTiep = nextLesson ? giaiMa(pickLang(nextLesson.title, locale)) : '';
@@ -67,7 +70,7 @@ export function DieuHuongBaiV2({
 
       {/* Centre: Mark as complete (primary) OR Completed status chip */}
       <div className="justify-self-center">
-        {daXong ? (
+        {xemThu ? null : daXong ? (
           <div
             role="status"
             className="inline-flex h-10 items-center gap-2 rounded-ct-md bg-ct-success-bg px-4 text-ct-sm font-semibold text-ct-success"
@@ -93,7 +96,7 @@ export function DieuHuongBaiV2({
         {nextLesson ? (
           <div className="flex flex-col items-end">
             <Button
-              variant={daXong ? 'primary' : 'secondary'}
+              variant={daXong || xemThu ? 'primary' : 'secondary'}
               size="md"
               rightIcon={<ChevronRight size={16} />}
               onClick={() => onChonBai(nextLesson)}
@@ -109,7 +112,7 @@ export function DieuHuongBaiV2({
               </span>
             )}
           </div>
-        ) : daXong ? (
+        ) : daXong || xemThu ? (
           <Button
             variant="secondary"
             size="md"
@@ -135,6 +138,7 @@ export function ThanhDuoiHocV2({
   onChonBai,
   onDanhDauXong,
   nutPhu = false,
+  xemThu = false,
 }: Omit<DieuHuongBaiV2Props, 'locale'>) {
   return (
     <nav
@@ -156,7 +160,7 @@ export function ThanhDuoiHocV2({
           <ChevronLeft size={20} aria-hidden="true" />
         </Button>
 
-        {!daXong ? (
+        {!daXong && !xemThu ? (
           <Button
             variant={nutPhu ? 'secondary' : 'primary'}
             size="md"

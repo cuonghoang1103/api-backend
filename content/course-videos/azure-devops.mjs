@@ -17,7 +17,7 @@ export default {
     'azd-2-2-rbac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-02-azure-rbac-9ca47e2a.mp4' }, defaultVideoTrack: 'VI'},
     'azd-4-5-aci': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-container/04-05-aci-0bb522d8.mp4' }, defaultVideoTrack: 'VI'},
     'azd-4-2-vmss': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-scale/04-02-san-sang-va-mo-rong-3d431911.mp4' }, defaultVideoTrack: 'VI'},
-    'azd-12-3-van-hanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa-labflow/12-03-van-hanh-0f2fb699.mp4' }, defaultVideoTrack: 'VI'},
+    'azd-12-3-van-hanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa-labflow/12-03-van-hanh-77ccc8c6.mp4' }, defaultVideoTrack: 'VI'},
     'azd-4-1-vm': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-vm-vmss/04-01-virtual-machines-3117f1f3.mp4' }, defaultVideoTrack: 'VI'},
     'azd-5-3-aks-deploy': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-va-aks/05-03-aks-deploy-d74f38ab.mp4' }, defaultVideoTrack: 'VI'},
     'azd-3-4-dns-bastion-vpn': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-04-dns-bastion-vpn-3206c88d.mp4' }, defaultVideoTrack: 'VI'},

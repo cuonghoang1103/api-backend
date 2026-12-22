@@ -55,7 +55,8 @@
     "ガソリンスタンド",
     "ガソリン代"
    ],
-   "ghiChu": "Động từ đi kèm cho nghĩa 'đổ xăng' là 入れる (ガソリンを入れる), không dịch theo tiếng Việt thành 注ぐ. Cây xăng gọi là ガソリンスタンド."
+   "ghiChu": "Động từ đi kèm cho nghĩa 'đổ xăng' là 入れる (ガソリンを入れる), không dịch theo tiếng Việt thành 注ぐ. Cây xăng gọi là ガソリンスタンド.",
+   "anh": "ai-tu-xang-a847"
   },
   {
    "chu": "沸く",
@@ -714,7 +715,8 @@
     "一度も～ない",
     "一度に"
    ],
-   "ghiChu": "Trong câu phủ định, 一度も～ない mang nghĩa 'chưa từng một lần nào'; khác với 一回 (いっかい) thiên về đếm số lần cụ thể, 一度 thường nhấn mạnh trải nghiệm."
+   "ghiChu": "Trong câu phủ định, 一度も～ない mang nghĩa 'chưa từng một lần nào'; khác với 一回 (いっかい) thiên về đếm số lần cụ thể, 一度 thường nhấn mạnh trải nghiệm.",
+   "anh": "ai-tu-mot-lan-236a"
   },
   {
    "chu": "知らせる",
@@ -850,7 +852,8 @@
     "漢字辞典",
     "辞典を引く"
    ],
-   "ghiChu": "Gần nghĩa và hay nhầm với 辞書 (じしょ): 辞書 là cách gọi thông dụng hằng ngày cho mọi từ điển, còn 辞典 thường xuất hiện trong tên chính thức của các bộ từ điển (国語辞典, 漢和辞典)."
+   "ghiChu": "Gần nghĩa và hay nhầm với 辞書 (じしょ): 辞書 là cách gọi thông dụng hằng ngày cho mọi từ điển, còn 辞典 thường xuất hiện trong tên chính thức của các bộ từ điển (国語辞典, 漢和辞典).",
+   "anh": "ai-tu-tu-dien-1da6"
   },
   {
    "chu": "残る",

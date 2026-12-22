@@ -12,6 +12,7 @@
  * (step 'generation', feature 'exphub') + the DocBlock validation from
  * snippets.aiDoc.service — no new vendor/key.
  */
+import { motThucThe, RE_THUC_THE } from '../utils/boTheHtml.js';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { BadRequestError, NotFoundError } from '../middleware/errorHandler.js';
@@ -241,7 +242,7 @@ function plainText(html: string): string {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ')
     // Thẻ đóng biến thành dấu cách, nên `<strong>JavaBean</strong>.` ra
     // "JavaBean ." — dán lại cho câu đọc như câu, vì đây là chữ model đọc.

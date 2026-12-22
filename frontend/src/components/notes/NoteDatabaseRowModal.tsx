@@ -9,6 +9,7 @@ import {
   type NoteDatabaseRow,
 } from '@/lib/api';
 import { editableValue, optionNames, outboundValue, rowTitle } from '@/lib/noteDatabaseValues';
+import { dn } from '@/components/notes/dn';
 
 interface Props {
   properties: NoteDatabaseProperty[];
@@ -74,14 +75,14 @@ export default function NoteDatabaseRowModal({
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } })
         .response?.data?.message;
-      toast.error(message || 'Không lưu được, kiểm tra lại giá trị');
+      toast.error(message || dn('Không lưu được, kiểm tra lại giá trị'));
       return false;
     } finally { setSaving(false); }
   };
 
   const save = async () => {
     if (await saveDraft()) {
-      toast.success('Đã lưu');
+      toast.success(dn('Đã lưu'));
       onClose();
     }
   };
@@ -110,19 +111,19 @@ export default function NoteDatabaseRowModal({
     } catch (error) {
       const message = (error as { response?: { data?: { message?: string } } })
         .response?.data?.message;
-      toast.error(message || 'Không mở được trang của dòng này');
+      toast.error(message || dn('Không mở được trang của dòng này'));
       setOpening(false);
     }
   };
 
   const remove = async () => {
     if (!canEdit) return;
-    if (!window.confirm('Xoá dòng này?')) return;
+    if (!window.confirm(dn('Xoá dòng này?'))) return;
     try {
       await noteDatabaseApi.deleteRow(row.id);
       onDeleted(row.id);
       onClose();
-    } catch { toast.error('Không xoá được dòng'); }
+    } catch { toast.error(dn('Không xoá được dòng')); }
   };
 
   return (
@@ -138,22 +139,22 @@ export default function NoteDatabaseRowModal({
       >
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-white/[0.07]">
           <h2 id="db-row-title" className="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-            {rowTitle(ordered, row.values)}
+            {rowTitle(ordered, row.values, dn('Không có tiêu đề'))}
           </h2>
           <button
             onClick={openPage}
             disabled={opening || saving}
-            title="Mở dòng này như một trang viết được"
+            title={dn('Mở dòng này như một trang viết được')}
             className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-white/[0.12] dark:text-slate-200 dark:hover:bg-white/[0.06]"
           >
             {opening
               ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               : <FileText className="h-3.5 w-3.5" aria-hidden="true" />}
-            Mở trang
+            {dn('Mở trang')}
           </button>
           <button
             onClick={onClose}
-            aria-label="Đóng"
+            aria-label={dn('Đóng')}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/[0.06]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -208,14 +209,14 @@ export default function NoteDatabaseRowModal({
               onClick={remove}
               className="inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-xs text-rose-600 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-300 dark:hover:bg-rose-500/10"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Xoá dòng
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> {dn('Xoá dòng')}
             </button>
             <button
               onClick={save}
               disabled={saving}
               className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-600 px-4 text-sm font-medium text-white hover:bg-teal-500 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
             >
-              {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />} Lưu
+              {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />} {dn('Lưu')}
             </button>
           </footer>
         )}

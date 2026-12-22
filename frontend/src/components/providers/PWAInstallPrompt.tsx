@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { X, Share, Plus, Download } from 'lucide-react';
+import { useTranslation } from '@/context/LocaleContext';
 
 // Lightweight, dismissible "install this app" banner (2026-07-03).
 //
@@ -14,6 +16,8 @@ import { X, Share, Plus, Download } from 'lucide-react';
 
 const DISMISS_KEY = 'pwa-install-dismissed-at';
 const DISMISS_DAYS = 14;
+/** Trang đang gõ / đang làm bài: hộp nổi che đúng chỗ thao tác. */
+const TRANG_LAM_VIEC = /^\/(cv|notes|exam|code-lab|work|interview\/session|login|register|verify-otp|forgot-password)(\/|$)|\/learn(\/|$)/;
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -32,7 +36,9 @@ function recentlyDismissed(): boolean {
 export default function PWAInstallPrompt() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [showIosHint, setShowIosHint] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [duocHien, setVisible] = useState(false);
+  const vi = useTranslation().locale === 'vi';
+  const visible = duocHien && !TRANG_LAM_VIEC.test(usePathname() ?? '');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -112,7 +118,7 @@ export default function PWAInstallPrompt() {
           'calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 88px)',
       }}
       role="dialog"
-      aria-label="Cài đặt ứng dụng"
+      aria-label={vi ? 'Cài đặt ứng dụng' : 'Install the app'}
     >
       <div
         className="mx-auto flex max-w-md items-center gap-3 rounded-2xl border p-3 shadow-xl backdrop-blur-md"
@@ -128,18 +134,18 @@ export default function PWAInstallPrompt() {
           className="h-10 w-10 shrink-0 rounded-xl"
         />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">Cài CuongThai lên màn hình chính</p>
+          <p className="text-sm font-semibold">{vi ? 'Cài CuongThai lên màn hình chính' : 'Add CuongThai to your home screen'}</p>
           {showIosHint ? (
             <p
               className="mt-0.5 flex items-center gap-1 text-xs"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Bấm <Share className="inline h-3.5 w-3.5" /> rồi chọn “Thêm vào MH chính”
+              {vi ? 'Bấm' : 'Tap'} <Share className="inline h-3.5 w-3.5" /> {vi ? 'rồi chọn “Thêm vào MH chính”' : 'then “Add to Home Screen”'}
               <Plus className="inline h-3.5 w-3.5" />
             </p>
           ) : (
             <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Dùng như một app — mở nhanh, toàn màn hình, tự cập nhật.
+              {vi ? 'Dùng như một app: mở nhanh, toàn màn hình, tự cập nhật.' : 'Works like an app: opens fast, full screen, updates itself.'}
             </p>
           )}
         </div>
@@ -150,12 +156,12 @@ export default function PWAInstallPrompt() {
             style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}
           >
             <Download className="h-4 w-4" />
-            Cài đặt
+            {vi ? 'Cài đặt' : 'Install'}
           </button>
         )}
         <button
           onClick={dismiss}
-          aria-label="Đóng"
+          aria-label={vi ? 'Đóng' : 'Close'}
           className="shrink-0 rounded-lg p-1.5"
           style={{ color: 'var(--text-muted)' }}
         >

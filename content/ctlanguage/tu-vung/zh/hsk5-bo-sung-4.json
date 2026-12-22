@@ -20,7 +20,8 @@
         "有价值",
         "实现自身价值"
       ],
-      "ghiChu": "价值观 = hệ giá trị, quan niệm giá trị (hay gặp trong bài viết)."
+      "ghiChu": "价值观 = hệ giá trị, quan niệm giá trị (hay gặp trong bài viết).",
+      "anh": "ai-tu-gia-tri-e8d5"
     },
     {
       "chu": "优势",
@@ -375,7 +376,8 @@
         "初级阶段",
         "现阶段",
         "关键阶段"
-      ]
+      ],
+      "anh": "ai-tu-giai-doan-640e"
     },
     {
       "chu": "领域",
@@ -841,7 +843,8 @@
         "国有企业",
         "大型企业",
         "企业文化"
-      ]
+      ],
+      "anh": "ai-tu-doanh-nghiep-fc50"
     },
     {
       "chu": "行为",
@@ -1258,7 +1261,8 @@
         "风俗习惯",
         "民间风俗",
         "尊重风俗"
-      ]
+      ],
+      "anh": "ai-tu-phong-tuc-9e1e"
     },
     {
       "chu": "地区",
@@ -1288,7 +1292,8 @@
         "发动战争",
         "战争爆发",
         "反对战争"
-      ]
+      ],
+      "anh": "ai-tu-chien-tranh-403b"
     },
     {
       "chu": "和平",
@@ -1379,7 +1384,8 @@
         "先进设备",
         "设备齐全"
       ],
-      "ghiChu": "设备 (máy móc, thiết bị) khác 设施 (cơ sở vật chất, công trình phục vụ: 公共设施)."
+      "ghiChu": "设备 (máy móc, thiết bị) khác 设施 (cơ sở vật chất, công trình phục vụ: 公共设施).",
+      "anh": "ai-tu-thiet-bi-5244"
     },
     {
       "chu": "设施",
@@ -1547,7 +1553,8 @@
         "保守秘密",
         "公开的秘密",
         "秘密地"
-      ]
+      ],
+      "anh": "ai-tu-bi-mat-1d0c"
     },
     {
       "chu": "制度",
@@ -1577,7 +1584,8 @@
         "组织活动",
         "国际组织",
         "组织能力"
-      ]
+      ],
+      "anh": "ai-tu-to-chuc-1054"
     },
     {
       "chu": "主题",
@@ -1665,7 +1673,8 @@
       "cumTu": [
         "跟老板讨价还价"
       ],
-      "ghiChu": "还 ở đây đọc huán (trả lại), không đọc hái."
+      "ghiChu": "还 ở đây đọc huán (trả lại), không đọc hái.",
+      "anh": "ai-tu-mac-ca-fc94"
     },
     {
       "chu": "舍不得",

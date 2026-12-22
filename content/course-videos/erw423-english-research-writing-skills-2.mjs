@@ -1,0 +1,41 @@
+/**
+ * YouTube track cho ERW423 — English Research Writing Skills 2. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/erw423-english-research-writing-skills-2.mjs
+ */
+export default {
+  courseSlug: "erw423-english-research-writing-skills-2",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "erw423-flm-b002": { yt: "duu7NEJ9kGE", credit: "BBC Learning English — Study Skills – Using sources" },
+    "erw423-flm-b003": { yt: "e5fLxoUiv6w", credit: "University of Louisville Writing Center — Writing with Sources: Quoting, Paraphrasing and Summarizing" },
+    "erw423-flm-b004": { yt: "0DeQy7yx504", credit: "DBUWritingCenter — Comparison of MLA and APA Documentation of Sources" },
+    "erw423-flm-b005": { yt: "PLTOVoHbH5c", credit: "libncsu — Evaluating Sources for Credibility" },
+    "erw423-flm-b006": { yt: "H1qo10dG5Gw", credit: "University of Maryland, Baltimore Writing Center — The Art of Paraphrasing: Avoiding Plagiarism" },
+    "erw423-flm-b007": { yt: "JUkTuhJq5cc", credit: "The Nature of Writing — Integrating Quotations | Essay Writing" },
+    "erw423-flm-b008": { yt: "Cl81BElzrz0", credit: "IvyWrite — 6 Approaches to Synthesizing Sources Like a Pro!" },
+    "erw423-flm-b009": { yt: "HGHqTB-yVNw", credit: "Analyn Palugod — The Writing Process: Revising and Editing" },
+    "erw423-flm-b010": { yt: "K50ES8CLk8A", credit: "Writing Better — Revising to Improve Your Essay Writing" },
+    "erw423-flm-b011": { yt: "ghdeUbB1uCo", credit: "Akademiskt skrivande/Academic Writing — Editing for style" },
+    "erw423-flm-b012": { yt: "pYb7p0DiVMI", credit: "David Taylor — How to Proofread Tutorial: 10 Proofreading Techniques They Didn't Teach You in School" },
+    "erw423-flm-b013": { yt: "tY8CX0J3ILc", credit: "MIT Comparative Media Studies/Writing — No One Writes Alone: Peer Review in the Classroom - A Guide For Students" },
+    "erw423-flm-b015": { yt: "N0vxEFA8CgU", credit: "Curry Mitchell — The Reading and Writing Process" },
+    "erw423-flm-b016": { yt: "CNr-E8g35nI", credit: "UT English — 4 - Reading Actively: How to Annotate a Text" },
+    "erw423-flm-b017": { yt: "LBKaUSkPRTU", credit: "Madeline James Writes — Process for Planning a New Writing Project" },
+    "erw423-flm-b019": { yt: "bhtz7RSaKlc", credit: "Learn Academic English — How to Write a Summary of an Academic Article in English: Writing Tips" },
+    "erw423-flm-b021": { yt: "VZAc_VGEsqo", credit: "Dr. Daniel Beugnet — ProfBTV: The Summary/Response Essay" },
+    "erw423-flm-b022": { yt: "5MPn0Seciu8", credit: "The Learning Hive Academy — How to write a Text Response | Essay structure | Lisa Tran" },
+    "erw423-flm-b027": { yt: "UqkgjaRKpRs", credit: "Kaye — Intro. to Informative Writing" },
+    "erw423-flm-b028": { yt: "ZJiKTtX-qCc", credit: "Reem Atallah — Synthesizing Sources Into College-Level Essays" },
+    "erw423-flm-b029": { yt: "yBbN9OYJA4E", credit: "Tutors — Informative Essay | Purpose, Structure, and Examples" },
+    "erw423-flm-b030": { yt: "9hnIkyZrbos", credit: "Academic Bites — Synthesising: How to Combine Your Sources in Academic Writing" },
+    "erw423-flm-b041": { yt: "h2I6N5tsKhc", credit: "britishcouncilsg — How to Write an Argumentative Essay - Thesis Statements and Paragraphs" },
+    "erw423-flm-b043": { yt: "w3IngQDdYv4", credit: "IELTS Ryan — IELTS How to write an argument essay outline (part 1 of 2)" },
+    "erw423-flm-b045": { yt: "GmR82FlyRHw", credit: "Teaching Intentionally — Argumentative Writing Unit - Lesson 5: Body Paragraphs" },
+    "erw423-flm-b047": { yt: "q7MTrpRC_70", credit: "TenMarks Amazon — How to Create Sentence Variety" },
+    "erw423-flm-b048": { yt: "dhxSVncXd50", credit: "MichelleMetzner — Sentence Combining" },
+    "erw423-flm-b051": { yt: "RDpgpgsPc_k", credit: "theLecturette — Writing Concisely: Eliminating Wordiness" },
+    "erw423-flm-b055": { yt: "3GEWmf77E-8", credit: "britishcouncilsg — How to Write an Argumentative Essay - Editing" },
+    "erw423-flm-b056": { yt: "4ZooT3rFn18", credit: "Paola Brown — Revising Your Essay Part 1 of 4" },
+    "erw423-flm-b057": { yt: "a1PJRIQrqTo", credit: "Akademiskt skrivande/Academic Writing — Feedback and peer review" },
+  },
+};

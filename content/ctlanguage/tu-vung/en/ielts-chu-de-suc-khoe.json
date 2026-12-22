@@ -106,7 +106,8 @@
         "nutritious (adj)",
         "nutritional (adj)",
         "nutritionist (n)"
-      ]
+      ],
+      "anh": "ai-tu-dinh-duong-77c4"
     },
     {
       "chu": "nutritious",
@@ -180,7 +181,8 @@
       "cumTu": [
         "risk of heart disease",
         "suffer from heart disease"
-      ]
+      ],
+      "anh": "ai-tu-benh-tim-b61a"
     },
     {
       "chu": "diabetes",
@@ -196,7 +198,8 @@
       ],
       "hoTu": [
         "diabetic (adj/n)"
-      ]
+      ],
+      "anh": "ai-tu-benh-tieu-duong-9d89"
     },
     {
       "chu": "chronic",
@@ -390,7 +393,8 @@
       "hoTu": [
         "diagnosis (n)",
         "diagnostic (adj)"
-      ]
+      ],
+      "anh": "ai-tu-chan-doan-a04f"
     },
     {
       "chu": "medical treatment",

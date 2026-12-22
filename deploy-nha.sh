@@ -248,6 +248,15 @@ if [ -n "$BAN" ]; then
     [[ "$tra_loi" =~ ^[Yy]$ ]] || { info "Dừng theo yêu cầu."; exit 0; }
 fi
 ok "Deploy commit ${SHA} (nhánh ${NHANH})"
+# Video gắn rồi mà chưa đo ⇒ trang khoá ghi "hơn … giờ" thay vì tổng đủ. Chỉ nhắc, không chặn (22/12/2026).
+if ! THIEU_GIAY=$(node scripts/do-thoi-luong-video.mjs --chi-kiem 2>&1); then
+    warn "Có video chưa đo thời lượng (không chặn deploy):"
+    printf '%s\n' "$THIEU_GIAY" | tail -6 | sed 's/^/         /'
+fi
+if ! THIEU_PHUDE=$(node scripts/phu-de-tu-video-rieng.mjs --chi-kiem 2>&1); then
+    warn "Có video thiếu phụ đề hoặc phụ đề không đúng phiên bản video (không chặn deploy):"
+    printf '%s\n' "$THIEU_PHUDE" | head -6 | sed 's/^/         /'
+fi
 
 # ─── 0a. CHỐT CHỐNG LÙI PRODUCTION ─────────────────────────────────────
 #

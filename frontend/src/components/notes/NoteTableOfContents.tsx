@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import { List } from 'lucide-react';
+import { dn } from '@/components/notes/dn';
 
 interface Heading { level: number; text: string; pos: number }
 
@@ -29,7 +30,7 @@ export default function NoteTableOfContents({ editor }: Props) {
         if (node.type.name === 'heading') {
           const level = (node.attrs as { level?: number }).level ?? 1;
           if (level >= 1 && level <= 3) {
-            found.push({ level, text: node.textContent || '(Không tiêu đề)', pos });
+            found.push({ level, text: node.textContent, pos });
           }
         }
       });
@@ -43,9 +44,9 @@ export default function NoteTableOfContents({ editor }: Props) {
   if (headings.length === 0) return null;
 
   return (
-    <nav aria-label="Mục lục" className="my-4 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-100 dark:bg-white/[0.02] p-3">
+    <nav aria-label={dn('Mục lục')} className="my-4 rounded-lg border border-slate-200 dark:border-white/[0.06] bg-slate-100 dark:bg-white/[0.02] p-3">
       <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">
-        <List className="h-3.5 w-3.5" /> Mục lục
+        <List className="h-3.5 w-3.5" /> {dn('Mục lục')}
       </div>
       <ol className="space-y-0.5">
         {headings.map((h, i) => (
@@ -62,7 +63,7 @@ export default function NoteTableOfContents({ editor }: Props) {
               }}
               className="block w-full truncate text-left text-[12.5px] text-slate-700 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-300"
             >
-              {h.text}
+              {h.text || dn('(Không tiêu đề)')}
             </button>
           </li>
         ))}

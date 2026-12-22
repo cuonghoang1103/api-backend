@@ -18,6 +18,8 @@ import Link from 'next/link';
 import { toast } from 'sonner';
 import { Sparkles, Loader2, ListTree, MessageCircleQuestion, Code2, Lock, ArrowRight } from 'lucide-react';
 import { techTrendsApi } from '@/lib/api';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU_BAI_VIET } from './chuBaiViet';
 
 type Gate = 'loading' | 'off' | 'need_pro' | 'ready';
 
@@ -26,6 +28,8 @@ function errMsg(err: unknown, fallback: string): string {
 }
 
 export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: number; hasCodeBlock: boolean }) {
+  const { locale } = useTranslation();
+  const t = CHU_BAI_VIET[locale];
   const [gate, setGate] = useState<Gate>('loading');
   const [busy, setBusy] = useState<null | 'tldr' | 'code' | 'ask'>(null);
   const [tldr, setTldr] = useState<string[] | null>(null);
@@ -59,7 +63,7 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
       const r = await techTrendsApi.tldr(articleId);
       setTldr(r.data.data.tldr);
     } catch (err) {
-      onProError(err, 'Không tạo được tóm tắt');
+      onProError(err, t.loiTomTat);
     } finally {
       setBusy(null);
     }
@@ -71,20 +75,20 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
       const r = await techTrendsApi.explainArticleCode(articleId);
       setCodeExplain(r.data.data.explanation);
     } catch (err) {
-      onProError(err, 'Không giải thích được code');
+      onProError(err, t.loiCode);
     } finally {
       setBusy(null);
     }
   };
 
   const runAsk = async () => {
-    if (!question.trim()) { toast.error('Nhập câu hỏi trước'); return; }
+    if (!question.trim()) { toast.error(t.nhapHoi); return; }
     setBusy('ask');
     try {
       const r = await techTrendsApi.ask(question.trim());
       setAnswer({ text: r.data.data.answer, sources: r.data.data.sources });
     } catch (err) {
-      onProError(err, 'Không trả lời được');
+      onProError(err, t.loiHoi);
     } finally {
       setBusy(null);
     }
@@ -100,17 +104,17 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
         </div>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-text-primary flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-tone-violet" /> Trợ lý AI đọc bài
+            <Sparkles className="w-4 h-4 text-tone-violet" /> {t.aiDoc}
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-neon-violet/20 text-tone-violet">PRO</span>
           </p>
           <p className="text-xs text-text-secondary mt-1 leading-relaxed">
-            Tóm tắt nhanh (TL;DR), hỏi đáp dựa trên blog và giải thích code — dành cho tài khoản Pro.
+            {t.aiDocMoTa}
           </p>
           <Link
             href="/pro"
             className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-xs font-semibold shadow-neon hover:opacity-90 active:scale-95 transition-all"
           >
-            Mở khoá với Pro <ArrowRight className="w-3.5 h-3.5" />
+            {t.moKhoa} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
@@ -121,29 +125,29 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
   return (
     <div className="rounded-2xl border border-neon-violet/30 bg-neon-violet/[0.05] p-5 space-y-4">
       <p className="text-sm font-semibold text-text-primary flex items-center gap-1.5">
-        <Sparkles className="w-4 h-4 text-tone-violet" /> Trợ lý AI
+        <Sparkles className="w-4 h-4 text-tone-violet" /> {t.aiTen}
         <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-neon-violet/20 text-tone-violet">PRO</span>
       </p>
 
       <div className="flex flex-wrap gap-2">
         <button onClick={runTldr} disabled={busy === 'tldr'} className={chip}>
           {busy === 'tldr' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ListTree className="w-3.5 h-3.5" />}
-          Tóm tắt nhanh (TL;DR)
+          {t.tomTat}
         </button>
         {hasCodeBlock && (
           <button onClick={runCode} disabled={busy === 'code'} className={chip}>
             {busy === 'code' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Code2 className="w-3.5 h-3.5" />}
-            Giải thích đoạn code
+            {t.giaiThichCode}
           </button>
         )}
       </div>
 
       {tldr && (
         <ul className="space-y-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-3">
-          {tldr.map((t, i) => (
+          {tldr.map((dong, i) => (
             <li key={i} className="flex gap-2 text-sm text-text-secondary leading-relaxed">
               <span className="text-tone-violet shrink-0">•</span>
-              <span>{t}</span>
+              <span>{dong}</span>
             </li>
           ))}
         </ul>
@@ -158,19 +162,20 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
       {/* Ask the blog */}
       <div className="pt-2 border-t border-neon-violet/15 space-y-2">
         <p className="text-xs text-text-muted flex items-center gap-1.5">
-          <MessageCircleQuestion className="w-3.5 h-3.5" /> Hỏi về blog (trả lời dựa trên các bài đã đăng)
+          <MessageCircleQuestion className="w-3.5 h-3.5" /> {t.hoiVe}
         </p>
         <div className="flex gap-2">
           <input
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') runAsk(); }}
-            placeholder="e.g. How do I handle letterboxed video in a feed?"
+            placeholder={t.viDuHoi}
+            aria-label={t.oHoi}
             className="flex-1 min-w-0 px-3 py-2 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 focus:ring-2 focus:ring-neon-violet/15 transition-all"
           />
           <button onClick={runAsk} disabled={busy === 'ask'} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-xs font-semibold shadow-neon hover:opacity-90 active:scale-95 disabled:opacity-50 transition-all shrink-0">
             {busy === 'ask' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-            Hỏi
+            {t.hoi}
           </button>
         </div>
         {answer && (
@@ -178,7 +183,7 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
             <p className="text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">{answer.text}</p>
             {answer.sources.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                <span className="text-[11px] text-text-muted">Nguồn:</span>
+                <span className="text-[11px] text-text-muted">{t.nguon}</span>
                 {answer.sources.map((s) => (
                   <Link key={s.id} href={`/tech-trends/${s.slug}`} className="text-[11px] text-tone-violet hover:underline">
                     {s.title}
@@ -190,7 +195,7 @@ export default function ReaderAiTools({ articleId, hasCodeBlock }: { articleId: 
         )}
       </div>
 
-      <p className="text-[11px] text-text-muted">⚠️ AI có thể sai — hãy kiểm chứng lại thông tin quan trọng.</p>
+      <p className="text-[11px] text-text-muted">{t.aiCoTheSai}</p>
     </div>
   );
 }

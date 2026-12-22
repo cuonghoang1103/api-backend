@@ -1,6 +1,10 @@
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import ExamRoomClient from './ExamRoomClient';
+
+// Tên đề có sau khi tải xong: ExamRoomClient đặt lại tiêu đề tab theo ngôn ngữ đang chọn.
+export const metadata: Metadata = { title: 'Đề thi — Exam', robots: { index: false, follow: false } };
 
 export const dynamic = 'force-dynamic';
 

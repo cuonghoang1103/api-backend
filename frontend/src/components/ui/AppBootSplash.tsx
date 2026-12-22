@@ -6,7 +6,7 @@ import { apLopUiV2 } from '@/lib/uiV2';
 /**
  * Fades out and removes the boot splash (`#app-splash`) that is rendered
  * directly in the server HTML (see app/layout.tsx). The splash paints
- * instantly on first load / PWA launch (before React hydrates); this
+ * instantly on the home page / PWA launch (before React hydrates); this
  * component dismisses it once the app is interactive.
  *
  * Renders nothing. Keeps a small minimum on-screen time so a fast load
@@ -19,6 +19,9 @@ export default function AppBootSplash() {
     apLopUiV2();
     const el = document.getElementById('app-splash');
     if (!el) return;
+    const html = document.documentElement;
+    // Trang con: splash chưa từng hiện (lib/bootSplash.ts) ⇒ không có gì để tắt.
+    if (!html.hasAttribute('data-splash')) return;
 
     let removed = false;
     const remove = () => {
@@ -26,7 +29,7 @@ export default function AppBootSplash() {
       removed = true;
       el.classList.add('app-splash--hide');
       // Remove from the DOM after the fade so it can't intercept anything.
-      window.setTimeout(() => el.remove(), 500);
+      window.setTimeout(() => { el.remove(); html.removeAttribute('data-splash'); }, 500);
     };
 
     // Show for at least ~400ms (feels intentional, not a flash), then hide

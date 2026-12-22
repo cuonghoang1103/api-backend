@@ -14,12 +14,18 @@ import { ArrowLeft, Loader2, Save, Download, ScanSearch, CheckCircle2, History }
 import { cvApi } from '@/lib/cv-api';
 import CvPreview from '@/components/cv/CvPreview';
 import type { CvDocumentDetail, CvProfile, CvLintResult } from '@/types/cv';
+import { vungNgay, useNgonNguDn } from '@/lib/dichKhu';
+import { dn } from '@/app/cv/dn';
+import { dichSoat } from '@/app/cv/dichSoat';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const inputCls = 'rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2 py-1.5 text-sm text-[var(--text-primary)]';
 const TEMPLATES = [{ v: 'ats', l: 'ATS-Optimized' }, { v: 'technical', l: 'Technical' }, { v: 'vietnam', l: 'Vietnamese' }, { v: 'senior', l: 'Senior' }];
 const LEVELS = ['STUDENT', 'FRESHER', 'JUNIOR', 'MID', 'SENIOR', 'LEAD'];
 
 export default function CvBuilderPage() {
+  useTieuDeTab('Soạn CV', 'Edit CV');
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const { id } = useParams<{ id: string }>();
   const docId = Number(id);
@@ -47,7 +53,7 @@ export default function CvBuilderPage() {
       setSelected(new Set(dd.includedItemIds?.items ?? []));
     } catch (e) {
       if ((e as { response?: { status?: number } })?.response?.status === 401) router.replace('/login');
-      else toast.error('Không tải được CV');
+      else toast.error(dn('Không tải được CV'));
     } finally { setLoading(false); }
   }, [docId, router]);
   useEffect(() => { load(); }, [load]);
@@ -64,15 +70,15 @@ export default function CvBuilderPage() {
         name, templateKey, market, language, experienceLevel: level,
         includedItemIds: { items: includeAll ? [] : [...selected] },
       });
-      toast.success('Đã lưu');
-    } catch { toast.error('Lưu thất bại'); } finally { setSaving(false); }
+      toast.success(dn('Đã lưu'));
+    } catch { toast.error(dn('Lưu thất bại')); } finally { setSaving(false); }
   };
 
   const doLint = async () => {
     await save();
     setLinting(true);
     try { const r = await cvApi.lintDoc(docId); setLint(r.data.data); await load(); }
-    catch { toast.error('Chấm thất bại'); } finally { setLinting(false); }
+    catch { toast.error(dn('Chấm thất bại')); } finally { setLinting(false); }
   };
 
   const download = async (fmt: 'pdf' | 'docx') => {
@@ -85,11 +91,11 @@ export default function CvBuilderPage() {
       const url = URL.createObjectURL(res.data as Blob);
       const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     } catch (e) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Xuất thất bại');
+      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || dn('Xuất thất bại'));
     } finally { setExporting(null); }
   };
 
-  if (loading) return <div className="min-h-screen bg-[var(--bg-primary)] pt-16"><div className="mx-auto max-w-3xl px-4 py-12 flex items-center gap-2 text-[var(--text-secondary)]"><Loader2 className="h-4 w-4 animate-spin" /> Đang tải…</div></div>;
+  if (loading) return <div className="min-h-screen bg-[var(--bg-primary)] pt-16"><div className="mx-auto max-w-3xl px-4 py-12 flex items-center gap-2 text-[var(--text-secondary)]"><Loader2 className="h-4 w-4 animate-spin" /> {dn('Đang tải…')}</div></div>;
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] pt-16">
@@ -97,23 +103,23 @@ export default function CvBuilderPage() {
         <Link href="/cv" className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ArrowLeft className="h-4 w-4" /> CV Builder</Link>
         <div className="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_460px]">
         <div>
-        <input value={name} onChange={(e) => setName(e.target.value)} aria-label="Tên bản CV" className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none" placeholder="CV name (Backend @ KMS)" />
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">Bản CV riêng cho một công việc — chọn nội dung đưa vào, mẫu, thị trường, ngôn ngữ. Bản xem trước cập nhật trực tiếp bên phải.</p>
+        <input value={name} onChange={(e) => setName(e.target.value)} aria-label={dn('Tên bản CV')} className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none" placeholder="CV name (Backend @ KMS)" />
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">{dn('Bản CV riêng cho một công việc — chọn nội dung đưa vào, mẫu, thị trường, ngôn ngữ. Bản xem trước cập nhật trực tiếp bên phải.')}</p>
 
         {/* Settings */}
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <label className="text-xs text-[var(--text-secondary)]">Mẫu<select value={templateKey} onChange={(e) => setTemplateKey(e.target.value)} className={`${inputCls} mt-1 w-full`}>{TEMPLATES.map((t) => <option key={t.v} value={t.v}>{t.l}</option>)}</select></label>
-          <label className="text-xs text-[var(--text-secondary)]">Thị trường<select value={market} onChange={(e) => setMarket(e.target.value)} className={`${inputCls} mt-1 w-full`}><option value="VN">Việt Nam</option><option value="INTERNATIONAL">Quốc tế</option></select></label>
-          <label className="text-xs text-[var(--text-secondary)]">Ngôn ngữ<select value={language} onChange={(e) => setLanguage(e.target.value)} className={`${inputCls} mt-1 w-full`}><option value="VI">Tiếng Việt</option><option value="EN">Tiếng Anh (dịch)</option></select></label>
-          <label className="text-xs text-[var(--text-secondary)]">Cấp<select value={level} onChange={(e) => setLevel(e.target.value)} className={`${inputCls} mt-1 w-full`}>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}</select></label>
+          <label className="text-xs text-[var(--text-secondary)]">{dn('Mẫu')}<select value={templateKey} onChange={(e) => setTemplateKey(e.target.value)} className={`${inputCls} mt-1 w-full`}>{TEMPLATES.map((t) => <option key={t.v} value={t.v}>{t.l}</option>)}</select></label>
+          <label className="text-xs text-[var(--text-secondary)]">{dn('Thị trường')}<select value={market} onChange={(e) => setMarket(e.target.value)} className={`${inputCls} mt-1 w-full`}><option value="VN">{dn('Việt Nam')}</option><option value="INTERNATIONAL">{dn('Quốc tế')}</option></select></label>
+          <label className="text-xs text-[var(--text-secondary)]">{dn('Ngôn ngữ')}<select value={language} onChange={(e) => setLanguage(e.target.value)} className={`${inputCls} mt-1 w-full`}><option value="VI">{dn('Tiếng Việt')}</option><option value="EN">{dn('Tiếng Anh (dịch)')}</option></select></label>
+          <label className="text-xs text-[var(--text-secondary)]">{dn('Cấp')}<select value={level} onChange={(e) => setLevel(e.target.value)} className={`${inputCls} mt-1 w-full`}>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}</select></label>
         </div>
 
         {/* Item selection */}
         <section className="mt-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-          <div className="text-sm font-medium">Nội dung đưa vào bản CV này</div>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">Bỏ chọn mục không liên quan tới job này. (Không chọn gì = lấy tất cả.)</p>
+          <div className="text-sm font-medium">{dn('Nội dung đưa vào bản CV này')}</div>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">{dn('Bỏ chọn mục không liên quan tới job này. (Không chọn gì = lấy tất cả.)')}</p>
           <div className="mt-3 space-y-1.5">
-            {items.length === 0 && <p className="text-sm text-[var(--text-secondary)]">Hồ sơ gốc chưa có mục nào. <Link href="/cv/profile" className="text-[var(--accent-color)]">Thêm ở hồ sơ gốc</Link>.</p>}
+            {items.length === 0 && <p className="text-sm text-[var(--text-secondary)]">{dn('Hồ sơ gốc chưa có mục nào.')} <Link href="/cv/profile" className="text-[var(--accent-color)]">{dn('Thêm ở hồ sơ gốc')}</Link>.</p>}
             {items.map((it) => {
               const on = selected.size === 0 ? true : selected.has(it.id);
               return (
@@ -121,7 +127,7 @@ export default function CvBuilderPage() {
                   <input type="checkbox" checked={on} onChange={() => { if (selected.size === 0) { setSelected(new Set(items.map((x) => x.id).filter((x) => x !== it.id))); } else { toggle(it.id); } }} />
                   <span className="text-[10px] rounded bg-[var(--bg-primary)] px-1.5 py-0.5 text-[var(--text-secondary)]">{it.kind}</span>
                   <span>{it.title}{it.organization ? ` · ${it.organization}` : ''}</span>
-                  <span className="text-xs text-[var(--text-secondary)]">({it.bullets.length} dòng)</span>
+                  <span className="text-xs text-[var(--text-secondary)]">({it.bullets.length} {dn('dòng)', it.bullets.length)}</span>
                 </label>
               );
             })}
@@ -130,8 +136,8 @@ export default function CvBuilderPage() {
 
         {/* Actions */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <button onClick={save} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm hover:bg-[var(--bg-card)]">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Lưu</button>
-          <button onClick={doLint} disabled={linting} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm hover:bg-[var(--bg-card)]">{linting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanSearch className="h-4 w-4" />} Chấm bản này</button>
+          <button onClick={save} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm hover:bg-[var(--bg-card)]">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {dn('Lưu')}</button>
+          <button onClick={doLint} disabled={linting} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm hover:bg-[var(--bg-card)]">{linting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanSearch className="h-4 w-4" />} {dn('Chấm bản này')}</button>
           <button onClick={() => download('pdf')} disabled={exporting !== null} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-color)] px-4 py-2 text-sm font-medium text-white hover:opacity-90">{exporting === 'pdf' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} PDF</button>
           <button onClick={() => download('docx')} disabled={exporting !== null} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm hover:bg-[var(--bg-card)]">{exporting === 'docx' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} DOCX</button>
         </div>
@@ -140,24 +146,24 @@ export default function CvBuilderPage() {
         {lint && (
           <section className="mt-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
             <div className="flex items-center gap-3"><span className="text-2xl font-semibold tabular-nums">{lint.score}</span><span className="text-sm text-[var(--text-secondary)]">/100 · {lint.band}</span></div>
-            <div className="mt-1 text-xs text-[var(--text-secondary)]">{lint.counts.items} mục · {lint.counts.strongBullets} bullet mạnh · {lint.counts.weakBullets} yếu</div>
-            {lint.issues.length > 0 && <ul className="mt-2 space-y-1 text-sm">{lint.issues.slice(0, 6).map((i, k) => <li key={k} className="text-[var(--text-secondary)]">• {i.problem}</li>)}</ul>}
+            <div className="mt-1 text-xs text-[var(--text-secondary)]">{lint.counts.items} {dn('mục ·', lint.counts.items)} {lint.counts.strongBullets} {dn('bullet mạnh ·', lint.counts.strongBullets)} {lint.counts.weakBullets} {dn('yếu')}</div>
+            {lint.issues.length > 0 && <ul className="mt-2 space-y-1 text-sm">{lint.issues.slice(0, 6).map((i, k) => <li key={k} className="text-[var(--text-secondary)]">• {dichSoat(i.problem)}</li>)}</ul>}
           </section>
         )}
 
         {/* Review history (#3) */}
         {doc && doc.reviews.length > 0 && (
           <section className="mt-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
-            <div className="flex items-center gap-2 text-sm font-medium"><History className="h-4 w-4" /> Lịch sử chấm</div>
+            <div className="flex items-center gap-2 text-sm font-medium"><History className="h-4 w-4" /> {dn('Lịch sử chấm')}</div>
             <ul className="mt-2 space-y-1 text-sm">
               {doc.reviews.map((r) => (
                 <li key={r.id} className="flex items-center justify-between text-[var(--text-secondary)]">
-                  <span>{new Date(r.createdAt).toLocaleString('vi-VN')} · {r.mode}</span>
+                  <span>{new Date(r.createdAt).toLocaleString(vungNgay())} · {r.mode}</span>
                   <span className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5" /> {r.score}/100 · {r.verdict}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-[var(--text-secondary)]">Gắn nhãn kết quả thật (vd &quot;được KMS gọi&quot;) để so bản nào hiệu quả — sẽ thêm ở bản sau.</p>
+            <p className="mt-2 text-xs text-[var(--text-secondary)]">{dn('Gắn nhãn kết quả thật (vd "được KMS gọi") để so bản nào hiệu quả — sẽ thêm ở bản sau.')}</p>
           </section>
         )}
         </div>
@@ -165,8 +171,8 @@ export default function CvBuilderPage() {
         {/* Live preview (W1) — the preview is the hero */}
         <div className="lg:sticky lg:top-20 lg:self-start">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">Xem trước trực tiếp — mẫu {templateKey}</span>
-            {language === 'EN' && <span className="text-[10px] text-[var(--text-secondary)]">Nội dung sẽ được AI dịch sang tiếng Anh khi tải xuống</span>}
+            <span className="text-xs font-medium text-[var(--text-secondary)]">{dn('Xem trước trực tiếp — mẫu')} {templateKey}</span>
+            {language === 'EN' && <span className="text-[10px] text-[var(--text-secondary)]">{dn('Nội dung sẽ được AI dịch sang tiếng Anh khi tải xuống')}</span>}
           </div>
           {profile && (
             <CvPreview

@@ -6,6 +6,7 @@
  * - Chấm: người học tự viết câu trả lời; AI so với "ý phải có" — đạt khi nắm đúng ý chính bằng lời của mình (không bắt
  *   đúng chữ). Đạt cả 3 ⇒ `tuKiemDatLuc`. "Ý phải có" chỉ lộ ra SAU khi chấm.
  */
+import { motThucThe, RE_THUC_THE } from '../../utils/boTheHtml.js';
 import { prisma } from '../../config/database.js';
 import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable } from '../interview/llm/index.js';
@@ -23,7 +24,7 @@ export function rutChu(html: string): string {
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<br\s*\/?>|<\/(p|div|li|h[1-6]|pre|tr)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+    .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ')
     .replace(/ *\n */g, '\n')
     .replace(/\n+/g, '\n')

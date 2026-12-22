@@ -70,11 +70,11 @@ function ResetPasswordForm() {
   ];
 
   return (
-    <div className="bg-darkcard border border-darkborder rounded-2xl p-8">
+    <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8">
       {isValid === false ? (
         <div className="text-center space-y-4">
           <div className="w-16 h-16 mx-auto rounded-full bg-red-500/10 flex items-center justify-center">
-            <XCircle className="w-8 h-8 text-red-500" />
+            <XCircle className="w-8 h-8 text-tone-red" />
           </div>
           <h2 className="text-xl font-semibold text-text-primary">Invalid Token</h2>
           <p className="text-text-secondary">
@@ -83,7 +83,7 @@ function ResetPasswordForm() {
           </p>
           <Link
             href="/forgot-password"
-            className="inline-block mt-2 text-neon-violet hover:text-neon-indigo transition-colors font-medium"
+            className="inline-block mt-2 text-tone-violet hover:text-tone-violet transition-colors font-medium"
           >
             Request New Link
           </Link>
@@ -91,7 +91,7 @@ function ResetPasswordForm() {
       ) : isSuccess ? (
         <div className="text-center space-y-4">
           <div className="w-16 h-16 mx-auto rounded-full bg-green-500/10 flex items-center justify-center">
-            <CheckCircle className="w-8 h-8 text-green-500" />
+            <CheckCircle className="w-8 h-8 text-tone-green" />
           </div>
           <h2 className="text-xl font-semibold text-text-primary">Success!</h2>
           <p className="text-text-secondary">
@@ -118,7 +118,7 @@ function ResetPasswordForm() {
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter new password"
                 onChange={(e) => setPasswordValue(e.target.value)}
-                className="w-full pl-12 pr-12 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
+                className="w-full pl-12 pr-12 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
               />
               <button
                 type="button"
@@ -129,14 +129,14 @@ function ResetPasswordForm() {
               </button>
             </div>
             {errors.password && (
-              <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+              <p className="text-tone-red text-sm mt-1">{errors.password.message}</p>
             )}
           </div>
 
           <div className="space-y-1">
             {checks.map((c) => (
               <div key={c.label} className="flex items-center gap-2 text-xs">
-                <span className={c.ok ? 'text-green-500' : 'text-text-muted'}>
+                <span className={c.ok ? 'text-tone-green' : 'text-text-muted'}>
                   {c.ok ? '✓' : '○'} {c.label}
                 </span>
               </div>
@@ -153,7 +153,7 @@ function ResetPasswordForm() {
                 {...register('confirmPassword')}
                 type={showConfirm ? 'text' : 'password'}
                 placeholder="Confirm new password"
-                className="w-full pl-12 pr-12 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
+                className="w-full pl-12 pr-12 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
               />
               <button
                 type="button"
@@ -164,7 +164,7 @@ function ResetPasswordForm() {
               </button>
             </div>
             {errors.confirmPassword && (
-              <p className="text-red-500 text-sm mt-1">{errors.confirmPassword.message}</p>
+              <p className="text-tone-red text-sm mt-1">{errors.confirmPassword.message}</p>
             )}
           </div>
 
@@ -184,7 +184,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-indigo/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-violet/10 rounded-full blur-[150px]" />
@@ -204,8 +204,8 @@ export default function ResetPasswordPage() {
         </div>
 
         <Suspense fallback={
-          <div className="bg-darkcard border border-darkborder rounded-2xl p-8 flex items-center justify-center">
-            <Loader2 className="w-8 h-8 animate-spin text-neon-violet" />
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8 flex items-center justify-center">
+            <Loader2 className="w-8 h-8 animate-spin text-tone-violet" />
           </div>
         }>
           <ResetPasswordForm />

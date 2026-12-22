@@ -239,7 +239,7 @@ export default function ControlPanel({ scenario, options, lang, onSelectScenario
                           </span>
                           <span className="mt-1 block text-[11.5px] leading-relaxed text-[#6f8098]">{tr(s.tagline, lang)}</span>
                           {s.options.some((o) => o.choices.length > 1) ? (
-                            <span className="mt-1 block text-[10.5px] font-semibold text-[#5d6d8c]">
+                            <span className="mt-1 block text-[11px] font-semibold text-[#5d6d8c]">
                               {vi ? 'Nhánh: ' : 'Branches: '}
                               {s.options
                                 .flatMap((o) => o.choices.map((c) => c.label))
@@ -360,7 +360,7 @@ export function ScenarioOptionsEditor({
                 <div className={compact ? 'flex flex-wrap items-center gap-x-3 gap-y-1.5' : 'space-y-2'}>
                   {groups.map((g) => (
                     <div key={g.name} className={compact ? 'flex flex-wrap items-center gap-1.5' : ''}>
-                      <div className={compact ? 'text-[10px] font-semibold uppercase tracking-wider text-[#4d5b76]' : 'mb-1 text-[10px] font-semibold uppercase tracking-wider text-[#4d5b76]'}>
+                      <div className={compact ? 'text-[11px] font-semibold uppercase tracking-wider text-[#4d5b76]' : 'mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4d5b76]'}>
                         {g.name}
                       </div>
                       <div className="flex flex-wrap gap-1.5">{g.choices.map(renderChoice)}</div>

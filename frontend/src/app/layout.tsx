@@ -69,8 +69,10 @@ import LocaleWrapper from '@/components/providers/LocaleWrapper'
 import ClientOnly from '@/components/providers/ClientOnly'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { THEME_BOOT_SCRIPT } from '@/context/themeLogic'
+import { DEFAULT_HTML_LANG, LOCALE_BOOT_SCRIPT } from '@/context/localeBoot'
 import { CHU_DE_MUA_BOOT_SCRIPT } from '@/lib/chuDeMua/logic'
 import { UI_V2_BOOT_SCRIPT } from '@/lib/uiV2'
+import { BOOT_SPLASH_SCRIPT } from '@/lib/bootSplash'
 import ChuDeMuaHost from '@/components/chuDeMua/ChuDeMuaHost'
 import ChuyenTrangMuot from '@/components/providers/ChuyenTrangMuot'
 // Chân trang chung kiểu NVIDIA (21/12/2026) — tự chọn trang để hiện, chỉ dưới html.ui-v2.
@@ -357,7 +359,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="vi"
+      lang={DEFAULT_HTML_LANG}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning className="antialiased">
@@ -366,25 +368,15 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <PageViewTracker />
         </Suspense>
-        {/* Boot splash — rendered in the server HTML so it paints INSTANTLY
-            on first load / PWA launch (before React hydrates). AppBootSplash
-            (a client component below) fades it out once the app is ready.
-            A tiny inline script is the hard fallback so it can never stick. */}
+        {/* Boot splash — nằm sẵn trong HTML nhưng CSS ẩn; script bên dưới chỉ bật nó ở trang chủ và khi mở như app (PWA).
+            Trang con hiện nội dung ngay — lý do + luật ở lib/bootSplash.ts. AppBootSplash làm mờ và gỡ nó sau hydrate. */}
         <div id="app-splash" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/favicon.png" alt="" width={96} height={96} />
           <div className="app-splash__bar" />
           <div className="app-splash__brand">CuongThai</div>
         </div>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              // ẨN chứ KHÔNG gỡ khỏi DOM (07/12/2026). Splash là một nút React: gỡ nó TRƯỚC khi hydrate xong (mạng chậm,
-              // JS về sau 7 s) ⇒ React lỗi #418 ⇒ dựng lại cả cây ⇒ <html> mất lớp `ui-v2` (trang chủ rơi về giao diện
-              // cũ) và người dùng thấy splash hiện lại. Đổi lớp/thuộc tính không làm hỏng hydrate; AppBootSplash gỡ hẳn sau.
-              "setTimeout(function(){var s=document.getElementById('app-splash');if(s){s.classList.add('app-splash--hide');setTimeout(function(){s.style.display='none'},500)}},7000)",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SPLASH_SCRIPT }} />
 
         {/* No-flash theme boot: runs synchronously BEFORE first paint
             so the html element already carries .dark/.light when the
@@ -399,7 +391,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html:
               // + chủ đề mùa (24/10/2026): gắn data-mua trước lần vẽ đầu — Mặc định thì không đụng gì.
-              THEME_BOOT_SCRIPT + CHU_DE_MUA_BOOT_SCRIPT + UI_V2_BOOT_SCRIPT,
+              LOCALE_BOOT_SCRIPT + ';' + THEME_BOOT_SCRIPT + CHU_DE_MUA_BOOT_SCRIPT + UI_V2_BOOT_SCRIPT,
           }}
         />
         {/* Site-wide JSON-LD. The next/script wrapper defers it

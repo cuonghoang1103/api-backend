@@ -459,6 +459,20 @@ report_seed() {
   return 0
 }
 
+# ── Thời lượng video: content/course-videos/_thoi-luong.json (ffprobe) → CSDL ──
+# Chạy HAI lần: ngay bây giờ (vài giây — trang khoá có số giờ đúng liền, khỏi chờ ~1 giờ seed) và sau Step 3.12c.
+# Chạy lại không đổi gì; không đụng tiến độ học.
+chot_thoi_luong() {
+  info "Ghi thời lượng video thật ($1)..."
+  local out rc
+  out=$($DC exec -T backend sh -c 'node scripts/thoi-luong-seed.mjs --apply 2>&1; echo "__SEED_RC__=$?"') || true
+  rc="$(printf '%s\n' "$out" | sed -n 's/^__SEED_RC__=//p' | tail -1)"
+  out="$(printf '%s\n' "$out" | grep -v '^__SEED_RC__=')"
+  report_seed "Thời lượng video" "seed-thoi-luong" "$out" "${rc:-1}" >/dev/null && ok "Thời lượng video complete" || warn "Thời lượng video lỗi (rc=${rc:-?}) — xem $SEED_LOG_DIR/seed-thoi-luong.log"
+  printf '%s\n' "$out" | tail -14 | sed 's/^/ /'
+}
+chot_thoi_luong "trước seed nội dung"
+
 # ── Step 3.5: Idempotent seed (Content Creator demo data) ───────
 # `prisma migrate deploy` does NOT auto-run the seed script.
 # We invoke it explicitly here so the /creator/* pages always
@@ -606,6 +620,10 @@ CVIDEO_SEED_OUT=$($DC exec -T backend sh -c '
 CVIDEO_SEED_RC="$(printf '%s\n' "$CVIDEO_SEED_OUT" | sed -n 's/^__SEED_RC__=//p' | tail -1)"
 CVIDEO_SEED_OUT="$(printf '%s\n' "$CVIDEO_SEED_OUT" | grep -v '^__SEED_RC__=')"
 report_seed "Course video-track seed" "seed-course-videos" "$CVIDEO_SEED_OUT" "${CVIDEO_SEED_RC:-0}" || true
+
+# ── Step 3.12d: chốt thời lượng video THẬT (sau khi mọi link đã gắn) ──
+# Cột của bài và khoá = tổng video mình làm. In trọn tóm tắt (bài nào đổi, cũ → mới, video nào chưa đo).
+chot_thoi_luong "sau khi gắn video"
 
 # ── Step 3.12a: Code Lab — bộ luyện theo môn/khoá (content/codelab/*-practice) ──
 # 28/10/2026. Mỗi thư mục: _track.json (tạo track + module còn thiếu, idempotent)
@@ -1077,6 +1095,9 @@ for route in \
     xuong-remix/trang-thai \
     courses \
     courses/chuong-trinh \
+    courses/quyen-hoc \
+    tim-kiem/nhanh?q=css \
+    admin/quyen-khoa-hoc \
     courses/nodejs/suggestions \
     admin/course-suggestions \
     hub/folders \

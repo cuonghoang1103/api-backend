@@ -13,6 +13,8 @@
  * = đứng đầu chuỗi hoặc ngay sau một khoảng trắng.
  */
 import { Fragment, type ReactNode } from 'react';
+import { vungNgay } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 export function foldVi(input: string): string {
   let out = '';
@@ -84,7 +86,9 @@ export function isInboxSubject(s: { clientId?: string | null; name: string; emoj
 
 /** Tên hiển thị của môn: Hộp thư đã mang sẵn 📥 trong TÊN, bỏ đi để khỏi hiện "📥 📥". */
 export function subjectName(s: { clientId?: string | null; name: string; emoji?: string | null }): string {
-  return isInboxSubject(s) ? s.name.replace(/^📥\s*/u, '') || 'Hộp thư' : s.name;
+  if (!isInboxSubject(s)) return s.name;
+  const ten = s.name.replace(/^📥\s*/u, '');
+  return !ten || ten === 'Hộp thư' ? dn('Hộp thư') : ten;
 }
 /** "emoji Tên" để làm đường dẫn. */
 export function subjectCrumb(s: { clientId?: string | null; name: string; emoji?: string | null }): string {
@@ -95,9 +99,9 @@ export function relTime(iso: string): string {
   const t = new Date(iso).getTime();
   if (!Number.isFinite(t)) return '';
   const diff = Math.max(0, Date.now() - t) / 1000;
-  if (diff < 60) return 'vừa xong';
-  if (diff < 3600) return `${Math.floor(diff / 60)} phút trước`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)} giờ trước`;
-  if (diff < 86400 * 7) return `${Math.floor(diff / 86400)} ngày trước`;
-  return new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+  if (diff < 60) return dn('vừa xong');
+  if (diff < 3600) return dn('{0} phút trước', Math.floor(diff / 60));
+  if (diff < 86400) return dn('{0} giờ trước', Math.floor(diff / 3600));
+  if (diff < 86400 * 7) return dn('{0} ngày trước', Math.floor(diff / 86400));
+  return new Date(iso).toLocaleDateString(vungNgay(), { day: '2-digit', month: '2-digit' });
 }

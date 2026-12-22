@@ -43,6 +43,7 @@ import { pathToFileURL } from 'node:url';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
+import { docBoDem, giayCua } from './thoi-luong-video.lib.mjs';
 
 const prisma = new PrismaClient();
 const args = process.argv.slice(2);
@@ -51,6 +52,7 @@ const val = (f, d) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] :
 const APPLY = has('--apply');
 const ALLOW_NO_CREDIT = has('--cho-phep-thieu-credit');
 const MAP_DIR = './content/course-videos';
+const DEM = docBoDem(path.join(MAP_DIR, '_thoi-luong.json')); // khoá R2 → giây (ffprobe)
 
 const files = has('--all')
   ? readdirSync(MAP_DIR).filter((f) => f.endsWith('.mjs')).sort().map((f) => path.join(MAP_DIR, f))
@@ -108,7 +110,7 @@ for (const file of files) {
 
   const rows = await prisma.lesson.findMany({
     where: { section: { courseId: course.id } },
-    select: { id: true, slug: true, title: true },
+    select: { id: true, slug: true },
   });
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
 
@@ -120,10 +122,12 @@ for (const file of files) {
     const yt = entry.yt ? ytUrl(entry.yt) : null;
     if (entry.yt && !yt) { console.error(`  ✗ ${lessonSlug}: link YouTube không hợp lệ "${entry.yt}"`); bad++; continue; }
 
+    // Giây đi CÙNG link: video mới mà chưa đo thì null, không để số của video cũ nằm lại (4h20 của YouTube từng nằm ở bài
+    // 18 phút). Cột tổng của bài/khoá do scripts/thoi-luong-seed.mjs chép lại ở bước sau.
     const data = {
       ...(yt ? { videoUrlYt: yt, videoYtCredit: entry.credit ?? null } : {}),
-      ...(entry.vi?.url ? { videoUrlVi: entry.vi.url, videoPlatformVi: entry.vi.platform ?? (isYouTube(entry.vi.url) ? 'EMBED' : 'DIRECT') } : {}),
-      ...(entry.en?.url ? { videoUrlEn: entry.en.url, videoPlatformEn: entry.en.platform ?? (isYouTube(entry.en.url) ? 'EMBED' : 'DIRECT') } : {}),
+      ...(entry.vi?.url ? { videoUrlVi: entry.vi.url, videoPlatformVi: entry.vi.platform ?? (isYouTube(entry.vi.url) ? 'EMBED' : 'DIRECT'), videoViSeconds: giayCua(DEM, entry.vi.url) } : {}),
+      ...(entry.en?.url ? { videoUrlEn: entry.en.url, videoPlatformEn: entry.en.platform ?? (isYouTube(entry.en.url) ? 'EMBED' : 'DIRECT'), videoEnSeconds: giayCua(DEM, entry.en.url) } : {}),
     };
     if (!Object.keys(data).length) continue;
 

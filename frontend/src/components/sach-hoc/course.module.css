@@ -2305,3 +2305,78 @@
 /* Mục 79: "Ẩn romaji" trước đây chỉ ẩn dòng .ro dưới ví dụ — romaji dưới 46 ô bảng chữ (khối alphabet, trường ipa)
    vẫn hiện, nên không tự đọc bảng được. Nay ẩn cả romaji trong ô bảng (giữ chỗ để ô không nhảy cỡ). */
 .noRo .letterIpa { visibility: hidden; }
+
+/* Điện thoại, khoá có thêm hai nút furigana/pinyin (Nhật, Trung): một hàng dài 433px nên nút gia sư rơi khỏi mép phải
+   (22/12/2026) ⇒ tên khoá và tốc độ nghe xuống hàng hai. IELTS không có hai nút đó, vừa một hàng, giữ nguyên. */
+@media (max-width: 560px) {
+  .ja .barInner { flex-wrap: wrap; row-gap: 2px; }
+  .ja .barInner > .tutorBtn { margin-left: auto; }
+  .ja .barTitle { order: 1; flex: 1 1 120px; }
+  .ja .rateGroup { order: 2; }
+  .ja .barProgress .chipVach { display: none; }
+}
+
+/* Nút đổi giao diện mới / cũ ở cuối trang tổng quan. */
+.nutVoCuoi { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--lh-line); }
+
+/* ═══════════ Trang tổng quan RIÊNG của khoá (CoursePage › `tongQuan`, 22/12/2026) ═══════════
+   Trang dùng cả bề ngang: mục lục thành ngăn kéo bên trái ở mọi cỡ màn, gia sư vẫn là cột phải từ 1280px.
+   Chỉ khoá truyền `tongQuan` mới có các lớp này. */
+.layout.layoutTrang { gap: 0; padding: 0; grid-template-columns: minmax(0, 1fr); }
+.layoutTrang .toc { display: none; }
+.layoutTrang .article { max-width: none; }
+.layoutTrang .nutVoCuoi { max-width: 1120px; margin: 0 auto; padding: 20px 16px 72px; }
+.tocMan { position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, 0.45); }
+.layoutTrang .tocClose { display: flex; }
+@media (min-width: 640px) {
+  .layoutTrang .tocOpen { right: auto; width: 420px; border-right: 1px solid var(--lh-line); box-shadow: 0 0 40px rgba(0, 0, 0, 0.3); }
+}
+.tocBtn.tocBtnHien { display: inline-flex; }
+@media (min-width: 1280px) {
+  .layout.layoutTrang { grid-template-columns: minmax(0, 1fr) 460px; }
+  .layout.layoutTrang.layoutRong { grid-template-columns: minmax(0, 1fr); }
+  .layout.layoutTrang.layoutRong .article { max-width: none; }
+  .layout.layoutTrang.layoutGiaSuRong { grid-template-columns: minmax(0, 1fr) 560px; }
+  .layoutTrang .tutorCol { margin: 20px 20px 20px 24px; }
+}
+@container ctnoidung (max-width: 1279px) {
+  .layout.layoutTrang, .layout.layoutTrang.layoutGiaSuRong { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Khoá có bảng màu riêng (`khung`): các chỗ khung ghi cứng tím / xanh dương / hồng thì theo màu nhấn của khoá. */
+.root[data-khung] .ghimNut { color: var(--lh-accent-ink); background: var(--lh-accent); box-shadow: none; }
+.root[data-khung] .ghimNut:hover { box-shadow: none; }
+.root[data-khung] .ghimChu small { opacity: 1; }
+.root[data-khung] .ghimIcon { background: color-mix(in srgb, var(--lh-accent-ink) 16%, transparent); }
+.root[data-khung] .btn { background: var(--lh-accent); }
+.root[data-khung] .dayBadge { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.root[data-khung] .nextBox { background: var(--lh-accent-soft); }
+.root[data-khung] .chipVach i { background: var(--lh-good); }
+.root[data-khung] .tutorHead.thMoi { background: var(--lh-surface-2); border-bottom-color: var(--lh-line); }
+.root[data-khung] .thMoi::before { display: none; }
+.root[data-khung] .thChip { color: var(--lh-accent); background: var(--lh-accent-soft); border-color: var(--lh-line); }
+.root[data-khung] .goiMoNut.thGoi { color: var(--lh-accent-ink); background: var(--lh-accent); box-shadow: none; }
+.root[data-khung] .goiMoNut.thGoi::after { border-color: var(--lh-accent); }
+.root[data-khung] .thChao > p { background: var(--lh-surface-2); border-color: var(--lh-line); }
+.root[data-khung] .tutorThe button[data-chon] { background: var(--lh-accent-soft); border-color: var(--lh-line); }
+.root[data-khung] .chipSoft { background: var(--lh-surface-2); }
+.root[data-khung] .hlTiep { color: var(--lh-accent-ink); background: var(--lh-accent); box-shadow: none; }
+.root[data-khung] .hlTiep small { opacity: 1; }
+.root[data-khung] .hlVach i, .root[data-khung] .hlVach i[data-xong] { background: var(--lh-good); }
+.root[data-khung] .hlGoi button:hover { border-color: var(--lh-accent); }
+.root[data-khung] .typing i { background: var(--lh-accent); }
+/* iPad dọc: nhãn chữ của các nút chồng lên nhau ⇒ chỉ còn biểu tượng (nút nào cũng có aria-label + title). */
+@media (max-width: 1023px) {
+  .root[data-khung] .barInner .btnLabel { display: none; }
+  .root[data-khung] .barInner > .iconBtn { min-width: 44px; height: 44px; }
+}
+/* Khoá có bảng màu riêng: nút hàng trên của thanh cao 44px, chia đều bề ngang. */
+@media (max-width: 560px) {
+  .root[data-khung] .barInner { padding: 4px 12px 6px; }
+  .root[data-khung] .barInner > :is(.iconBtn, .tutorBtn) { flex: 1 1 44px; min-width: 0; height: 44px; justify-content: center; }
+  .root[data-khung] .barProgress { font-size: 0; }
+  .root[data-khung] .barProgress svg { width: 18px; height: 18px; }
+  .root[data-khung] .barProgress .chipVach { display: inline-block; width: 16px; margin-left: 0; }
+  .root[data-khung] .barTitle { font-size: 14px; }
+  .root[data-khung] .rateBtn { min-width: 40px; min-height: 32px; }
+}

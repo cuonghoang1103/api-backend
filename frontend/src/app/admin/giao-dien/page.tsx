@@ -4,15 +4,17 @@
  * /admin/giao-dien — admin đặt GIAO DIỆN CHUNG (27/10/2026):
  *   1. Nền 4 mùa mặc định cho web (người chưa tự chọn) + tuỳ chọn ÉP cho mọi người.
  *   2. Nền của chính trang admin: Nâu dịu (mặc định) · Xanh aidev · Theo mùa (có hoa/lá/tuyết rơi).
+ *   3. Giao diện mới / cũ mặc định của khoá ngôn ngữ (đường lùi, 22/12/2026 — lib/voGiaoDien.ts).
  * Backend: GET /api/v1/giao-dien (công khai) · PUT /api/v1/giao-dien/admin. Người dùng nhận thay đổi ở lần tải trang kế
  * tiếp (đệm 60 s ở máy chủ); trang ngoài nạp lúc trình duyệt rảnh nên không làm chậm lần vẽ đầu.
  */
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { CalendarDays, Check, Flower2, Leaf, Loader2, Palette, Snowflake, Sun } from 'lucide-react';
+import { CalendarDays, Check, Flower2, Languages, Leaf, Loader2, Palette, Snowflake, Sun } from 'lucide-react';
 import { PageHeader, Section } from '@/components/admin/ui';
 import { datNenAdminTam, type GiaoDienWeb, type NenAdmin } from '@/components/admin/shell/useNenAdmin';
+import { KHOA_DA_CO_BAN_MOI, TEN_KHOA_VO, type Vo } from '@/lib/voGiaoDien';
 import { CAC_CHU_DE, TEN_CHU_DE, TEN_MUA, giaiMua, type ChuDe } from '@/lib/chuDeMua/logic';
 
 const CanvasXemTruoc = dynamic(() => import('@/components/chuDeMua/CanvasXemTruoc'), { ssr: false });
@@ -27,6 +29,8 @@ const NEN: Array<{ id: NenAdmin; ten: string; mo: string; mau: string }> = [
   { id: 'xanh', ten: 'Xanh than', mo: 'Xanh dương đậm kiểu aidev.edu.vn', mau: 'linear-gradient(135deg, #141a21, #021d6f 50%, #063ba7)' },
   { id: 'mua', ten: 'Theo mùa', mo: 'Màu + hoa, lá, tuyết rơi theo mùa của web', mau: 'linear-gradient(135deg, #100a06, #3a1e0c 55%, #2a1410)' },
 ];
+
+const CAC_VO: Array<{ id: Vo; ten: string }> = [{ id: 'moi', ten: 'Bản mới' }, { id: 'cu', ten: 'Bản cũ' }];
 
 async function goi(init?: RequestInit): Promise<GiaoDienWeb> {
   const r = await fetch(`/api/v1/giao-dien${init ? '/admin' : ''}`, {
@@ -47,7 +51,7 @@ export default function GiaoDienAdminPage() {
     if (!g) return;
     setDangLuu(true);
     const truoc = g;
-    setG({ ...g, ...moi });
+    setG({ ...g, ...moi, voKhoa: { ...g.voKhoa, ...moi.voKhoa } });
     try {
       const v = await goi({ method: 'PUT', body: JSON.stringify(moi) });
       setG(v);
@@ -102,6 +106,31 @@ export default function GiaoDienAdminPage() {
               <span className="block text-[13px] text-[var(--a-text-3)]">Dùng dịp Tết, Noel… Tắt đi thì ai đã chọn riêng lại thấy lựa chọn của họ.</span>
             </span>
           </label>
+        </Section>
+
+        <Section title="Giao diện khoá ngôn ngữ" icon={Languages}>
+          <p className="mb-4 text-[14.5px] text-[var(--a-text-2)]">
+            Bản mặc định cho người <b className="text-[var(--a-text)]">chưa tự chọn</b>. Ai đã bấm đổi giao diện trong khoá thì giữ lựa chọn của họ.
+            Tiến độ, lịch học và đáp án dùng chung cho cả hai bản. Đổi xong khoảng một phút là áp.
+          </p>
+          <div className="space-y-3">
+            {KHOA_DA_CO_BAN_MOI.map((k) => (
+              <div key={k} role="group" aria-label={`Khoá ${TEN_KHOA_VO[k]}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--a-border)] p-3.5">
+                <span className="text-[15px] font-bold text-[var(--a-text)]">{TEN_KHOA_VO[k]}</span>
+                <span className="flex gap-2">
+                  {CAC_VO.map((v) => {
+                    const chon = (g.voKhoa?.[k] ?? 'moi') === v.id;
+                    return (
+                      <button key={v.id} type="button" aria-pressed={chon} disabled={dangLuu} onClick={() => { if (!chon) void luu({ voKhoa: { [k]: v.id } }); }}
+                        className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 text-[14.5px] font-semibold ${chon ? 'border-[var(--a-accent)] text-[var(--a-text)] ring-2 ring-[var(--a-accent)]' : 'border-[var(--a-border)] text-[var(--a-text-2)] hover:border-[var(--a-border-strong)]'}`}>
+                        {chon && <Check className="h-4 w-4 text-[var(--a-accent-text)]" />}{v.ten}
+                      </button>
+                    );
+                  })}
+                </span>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section title="Nền trang quản trị" icon={Palette}>

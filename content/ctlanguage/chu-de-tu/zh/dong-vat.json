@@ -63,7 +63,7 @@
     {"chu":"企鹅","doc":"qǐ'é","nghia":"chim cánh cụt","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Chim","viDu":"企鹅不会飞。","viDuNghia":"Chim cánh cụt không biết bay.","anh":"penguin"},
     {"chu":"天鹅","doc":"tiān'é","nghia":"thiên nga","loai":"n","cap":"HSK6","nhom":"Chim","anh":"swan"},
     {"chu":"海鸥","doc":"hǎi'ōu","nghia":"mòng biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Chim","viDu":"海鸥在船边飞。","viDuNghia":"Mòng biển bay cạnh thuyền."},
-    {"chu":"鸵鸟","doc":"tuóniǎo","nghia":"đà điểu","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Chim"},
+    {"chu":"鸵鸟","doc":"tuóniǎo","nghia":"đà điểu","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Chim","anh":"ai-tu-da-dieu-9c3c"},
     {"chu":"啄木鸟","doc":"zhuómùniǎo","nghia":"chim gõ kiến","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Chim","viDu":"啄木鸟在树上找虫子。","viDuNghia":"Chim gõ kiến tìm sâu trên cây."},
     {"chu":"鱼","doc":"yú","nghia":"cá","loai":"n","cap":"HSK2","nhom":"Cá & sinh vật biển","viDu":"河里有很多鱼。","viDuNghia":"Dưới sông có nhiều cá.","anh":"fish"},
     {"chu":"小鱼","doc":"xiǎoyú","nghia":"cá nhỏ","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"小鱼在水里游。","viDuNghia":"Cá nhỏ bơi trong nước.","anh":"fish"},
@@ -74,7 +74,7 @@
     {"chu":"鲸鱼","doc":"jīngyú","nghia":"cá voi","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"鲸鱼是很大的动物。","viDuNghia":"Cá voi là loài động vật rất lớn.","anh":"whale"},
     {"chu":"章鱼","doc":"zhāngyú","nghia":"bạch tuộc","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"章鱼有八条腕。","viDuNghia":"Bạch tuộc có tám xúc tu.","anh":"octopus"},
     {"chu":"水母","doc":"shuǐmǔ","nghia":"sứa","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","anh":"jellyfish"},
-    {"chu":"海星","doc":"hǎixīng","nghia":"sao biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"沙滩上有一只海星。","viDuNghia":"Trên bãi cát có một con sao biển."},
+    {"chu":"海星","doc":"hǎixīng","nghia":"sao biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"沙滩上有一只海星。","viDuNghia":"Trên bãi cát có một con sao biển.","anh":"ai-tu-sao-bien-f929"},
     {"chu":"海马","doc":"hǎimǎ","nghia":"cá ngựa","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển"},
     {"chu":"海龟","doc":"hǎiguī","nghia":"rùa biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","anh":"turtle"},
     {"chu":"珊瑚","doc":"shānhú","nghia":"san hô","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"热带海洋中的珊瑚礁是重要的生态系统。","viDuNghia":"Rạn san hô ở các vùng biển nhiệt đới là hệ sinh thái quan trọng.","anh":"coral"},
@@ -91,11 +91,11 @@
     {"chu":"蜗牛","doc":"wōniú","nghia":"ốc sên","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"下雨以后，花园里有很多蜗牛。","viDuNghia":"Sau khi mưa, trong vườn có rất nhiều ốc sên.","anh":"snail"},
     {"chu":"蟑螂","doc":"zhāngláng","nghia":"gián","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"厨房里发现了蟑螂,必须赶紧消灭。","viDuNghia":"Phát hiện gián trong bếp, phải nhanh chóng tiêu diệt.","anh":"cockroach"},
     {"chu":"瓢虫","doc":"piáo chóng","nghia":"bọ rùa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"叶子上有一只红色的瓢虫。","viDuNghia":"Trên lá cây có một con bọ rùa màu đỏ.","anh":"lady-beetle"},
-    {"chu":"蜻蜓","doc":"qīng tíng","nghia":"chuồn chuồn","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"蜻蜓会飞。","viDuNghia":"Chuồn chuồn biết bay."},
+    {"chu":"蜻蜓","doc":"qīng tíng","nghia":"chuồn chuồn","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"蜻蜓会飞。","viDuNghia":"Chuồn chuồn biết bay.","anh":"ai-tu-chuon-chuon-80f9"},
     {"chu":"蝉","doc":"chán","nghia":"ve sầu","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏天，蝉叫得很响。","viDuNghia":"Mùa hè, ve sầu kêu rất to."},
     {"chu":"毛毛虫","doc":"máomaochóng","nghia":"sâu róm","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"毛毛虫会变成蝴蝶。","viDuNghia":"Sâu bông sẽ biến thành bướm.","anh":"bug"},
     {"chu":"蟋蟀","doc":"xīshuài","nghia":"dế","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏天的夜晚，蟋蟀的叫声很好听。","viDuNghia":"Những đêm mùa hè, tiếng kêu của con dế rất hay.","anh":"cricket"},
     {"chu":"螳螂","doc":"tángláng","nghia":"bọ ngựa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"螳螂捕蝉，黄雀在后。","viDuNghia":"Bọ ngựa bắt ve sầu, chim vàng anh ở sau (ám chỉ kẻ tham lam bất cẩn)."},
     {"chu":"甲虫","doc":"jiǎchóng","nghia":"bọ cánh cứng","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"他在地上发现了一只蓝色的甲虫。","viDuNghia":"Anh ấy phát hiện một con bọ cánh cứng màu xanh trên mặt đất.","anh":"beetle"},
-    {"chu":"萤火虫","doc":"yínghuǒchóng","nghia":"đom đóm","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏夜的草丛里可以看到萤火虫。","viDuNghia":"Vào những đêm hè, có thể nhìn thấy đom đóm trong bụi cỏ."}
+    {"chu":"萤火虫","doc":"yínghuǒchóng","nghia":"đom đóm","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏夜的草丛里可以看到萤火虫。","viDuNghia":"Vào những đêm hè, có thể nhìn thấy đom đóm trong bụi cỏ.","anh":"ai-tu-dom-dom-8d7b"}
   ]}

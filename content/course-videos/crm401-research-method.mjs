@@ -1,0 +1,42 @@
+/**
+ * YouTube track cho CRM401 — Research Method. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/crm401-research-method.mjs
+ */
+export default {
+  courseSlug: "crm401-research-method",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "crm401-ts-1-1": { yt: "N6IAzlugWw0", credit: "Khan Academy — The scientific method" },
+    "crm401-ts-1-2": { yt: "37jq6ZHmtUw", credit: "Sheffield Arts Humanities — Research in Applied Linguistics | The University of Sheffield" },
+    "crm401-ts-1-3": { yt: "hECPeKv5tPM", credit: "Grad Coach — Qualitative vs Quantitative vs Mixed Methods Research: How To Choose Research Methodology" },
+    "crm401-ts-3-1": { yt: "10nMNh3RMp0", credit: "NurseKillam — Quantitative Research Designs: Descriptive non-experimental, Quasi-experimental or Experimental?" },
+    "crm401-ts-3-2": { yt: "Xg35THajMig", credit: "Dr Jeanne Fredericks — Research Design | Pt 6 - Experiments | Survey | Case Study | Action | Grounded Theory | Ethnography" },
+    "crm401-ts-3-3": { yt: "5vIeDCcApc8", credit: "Grad Coach — Cross-Sectional Study vs Longitudinal Study: Pros, Cons & How To Choose (With Examples)" },
+    "crm401-ts-4-1": { yt: "PdXDLNNXPik", credit: "Khan Academy — Techniques for random sampling and avoiding bias | Study design | AP Statistics | Khan Academy" },
+    "crm401-ts-4-2": { yt: "clAJ1sXwzNQ", credit: "Grad Coach — What Are Validity & Reliability In Research? SIMPLE Explainer (With Examples)" },
+    "crm401-ts-4-3": { yt: "LuBD49SFpWs", credit: "The Organic Chemistry Tutor — Scales of Measurement - Nominal, Ordinal, Interval, & Ratio Scale Data" },
+    "crm401-ts-5-1": { yt: "FkX-t0Pgzzs", credit: "Dr Nic's Maths and Stats — Designing a Questionnaire or Survey - statistics help" },
+    "crm401-ts-5-2": { yt: "6PhcglOGFg8", credit: "Yale University — Fundamentals of Qualitative Research Methods: Interviews (Module 3)" },
+    "crm401-ts-5-3": { yt: "pxsJkAk_eo0", credit: "HFES-GT Student Chapter Georgia Tech — Method Manual: Think Aloud Protocol" },
+    "crm401-ts-5-4": { yt: "Spl_rfEVVnQ", credit: "Lars Hinrichs — Getting started with Praat transcription" },
+    "crm401-ts-6-1": { yt: "ePD46YjYRzQ", credit: "Yassine Iabdounane — #1 Introduction to Corpus Linguistics - What is Corpus Linguistics? (For Absolute Beginners)" },
+    "crm401-ts-6-2": { yt: "gdHWoQWZGkk", credit: "codebasics — Part Of Speech POS Tagging: NLP Tutorial For Beginners - S1 E11" },
+    "crm401-ts-6-3": { yt: "SZ2RtyKzU6o", credit: "Martin Hilpert — Collocation measures in corpus linguistics" },
+    "crm401-ts-7-1": { yt: "SplCk-t1BeA", credit: "Grad Coach — Descriptive Statistics: FULL Tutorial - Mean, Median, Mode, Variance & SD (With Examples)" },
+    "crm401-ts-7-2": { yt: "6E6pB5JFLgM", credit: "Grad Coach — Inferential Statistics FULL Tutorial: T-Test, ANOVA, Chi-Square, Correlation & Regression Analysis" },
+    "crm401-ts-7-3": { yt: "ILD5Jvmokig", credit: "Dr. Todd Grande — Calculate Effect Size for Mann Whitney U Test using SPSS and Excel" },
+    "crm401-ts-7-4": { yt: "8MHkVtE_sVw", credit: "Grad Coach — Qualitative Coding Tutorial: How To Code Qualitative Data For Analysis (4 Steps + Examples)" },
+    "crm401-ts-8-1": { yt: "Yj8AuGDbVPQ", credit: "유지윤 — Contrastive Analysis(CA) and Error Analysis(EA)" },
+    "crm401-ts-8-2": { yt: "EKqXWuWcJvI", credit: "Grad Coach — Discourse Analysis 101: What Is It & When To Use It (With Examples)" },
+    "crm401-ts-8-3": { yt: "gjW1O0VyS_Y", credit: "Dr Ghazi Officialقناة الدكتور غازي — Areas of Research in Translation Studies+ Text Analysis for Translation" },
+    "crm401-ts-8-4": { yt: "JzJNA-3b6NA", credit: "TEDx Talks — The surprising paradox of intercultural communication | Helena Merschdorf | TEDxNelson" },
+    "crm401-ts-9-1": { yt: "hSnEP2njB6c", credit: "Dr Amina Yonis — How To Write A Successful Research Proposal | EASY 3-STEP WRITING GUIDE" },
+    "crm401-ts-9-2": { yt: "m7ePXitjZ3Y", credit: "Grad Coach — How To Write The Abstract For Your Dissertation Or Thesis (+ Examples)" },
+    "crm401-ts-9-3": { yt: "9tnWWiX7VbU", credit: "Survivingresearch- Bernard — Zotero: How to use for citation and referencing (Complete Beginners Guide)" },
+    "crm401-ts-9-4": { yt: "Cq4J8bPBcck", credit: "EAPFoundation.com — What is Academic Writing? 7 Features of Academic Writing" },
+    "crm401-ts-10-1": { yt: "mtLPd2u4DiA", credit: "SciToons — Research Ethics | Ethics in Research" },
+    "crm401-ts-10-2": { yt: "sWrFrB9EsAo", credit: "uwaterloo — Academic Integrity: Plagiarism" },
+    "crm401-ts-10-3": { yt: "eVvvTe_JcaM", credit: "Navigating Academia — How To Prepare For Your Master's Thesis Defense | Top 7 Tips For Master's Thesis Defense" },
+    "crm401-7-1-proposal-writing-apa": { yt: "VEqRqSsNDjc", credit: "Smart Student — How to format your paper in APA style in 2025" },
+  },
+};

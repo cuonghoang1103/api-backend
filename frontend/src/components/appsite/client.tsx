@@ -24,7 +24,7 @@ export function LinhVat({ cam = 'happy', size = 160, nhan }: { cam?: EmoGau; siz
   );
 }
 
-export function ThanhMuc({ goc, muc }: { goc: string; muc: { href: string; nhan: string }[] }) {
+export function ThanhMuc({ goc, muc, nhan }: { goc: string; muc: { href: string; nhan: string }[]; nhan: string }) {
   const p = usePathname() ?? '';
   const ref = useRef<HTMLDivElement>(null);
   // Mục đang mở luôn nằm trong tầm nhìn khi thanh cuộn ngang trên điện thoại.
@@ -32,7 +32,7 @@ export function ThanhMuc({ goc, muc }: { goc: string; muc: { href: string; nhan:
     ref.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [p]);
   return (
-    <div ref={ref} className={s.thanhMuc} role="navigation" aria-label="Mục trang app">
+    <div ref={ref} className={s.thanhMuc} role="navigation" aria-label={nhan}>
       {muc.map((m) => {
         const dangMo = m.href === goc ? p === goc : p === m.href || p.startsWith(`${m.href}/`);
         return (
@@ -45,17 +45,17 @@ export function ThanhMuc({ goc, muc }: { goc: string; muc: { href: string; nhan:
   );
 }
 
-export function MaQr({ url, mau }: { url: string; mau: string }) {
+export function MaQr({ url, mau, nhan, moTa }: { url: string; mau: string; nhan: string; moTa: string }) {
   return (
-    <span className={s.qr} title="Quét bằng camera iPhone để mở App Store">
+    <span className={s.qr} title={moTa}>
       <QRCodeSVG value={url} size={104} level="M" fgColor="#1b1d24" bgColor="#ffffff" marginSize={1} />
-      <small style={{ color: mau }}>Quét để tải</small>
+      <small style={{ color: mau }}>{nhan}</small>
     </span>
   );
 }
 
 /** Dải ảnh màn hình cuộn ngang (snap) + hai nút trước/sau. */
-export function DaiAnh({ anh, ipad = false }: { anh: { anh: string; nhan: string }[]; ipad?: boolean }) {
+export function DaiAnh({ anh, nhanTruoc, nhanSau, ipad = false }: { anh: { anh: string; nhan: string }[]; nhanTruoc: string; nhanSau: string; ipad?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [dau, setDau] = useState(true);
   const [cuoi, setCuoi] = useState(false);
@@ -78,10 +78,10 @@ export function DaiAnh({ anh, ipad = false }: { anh: { anh: string; nhan: string
           </figure>
         ))}
       </div>
-      <button type="button" className={`${s.nutCuon} ${s.nutTrai}`} onClick={() => cuon(-1)} disabled={dau} aria-label="Ảnh trước">
+      <button type="button" className={`${s.nutCuon} ${s.nutTrai}`} onClick={() => cuon(-1)} disabled={dau} aria-label={nhanTruoc}>
         <ChevronLeft size={18} />
       </button>
-      <button type="button" className={`${s.nutCuon} ${s.nutPhai}`} onClick={() => cuon(1)} disabled={cuoi} aria-label="Ảnh sau">
+      <button type="button" className={`${s.nutCuon} ${s.nutPhai}`} onClick={() => cuon(1)} disabled={cuoi} aria-label={nhanSau}>
         <ChevronRight size={18} />
       </button>
     </div>

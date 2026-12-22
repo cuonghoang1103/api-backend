@@ -193,7 +193,8 @@
       "cap": "A2",
       "viDu": "You need your parents' permission to join the trip.",
       "viDuNghia": "Em cần sự cho phép của bố mẹ để tham gia chuyến đi.",
-      "ghiChu": "ask for / give / get permission · động từ permit. Không đếm được: ~~a permission~~."
+      "ghiChu": "ask for / give / get permission · động từ permit. Không đếm được: ~~a permission~~.",
+      "anh": "ai-tu-su-cho-phep-6af2"
     },
     {
       "chu": "surroundings",
@@ -403,7 +404,8 @@
       "cap": "A2",
       "viDu": "I sometimes stay up late to finish my homework.",
       "viDuNghia": "Thỉnh thoảng tôi thức khuya để làm xong bài tập.",
-      "ghiChu": "≠ get up late (dậy muộn). Thức thâu đêm: stay up all night."
+      "ghiChu": "≠ get up late (dậy muộn). Thức thâu đêm: stay up all night.",
+      "anh": "ai-tu-thuc-khuya-4ed5"
     },
     {
       "chu": "go to bed",
@@ -552,7 +554,8 @@
       "cap": "A2",
       "viDu": "Trucks are not allowed in residential streets at night.",
       "viDuNghia": "Xe tải không được vào phố dân cư ban đêm.",
-      "ghiChu": "Danh từ resident (cư dân), residence (nơi cư trú)."
+      "ghiChu": "Danh từ resident (cư dân), residence (nơi cư trú).",
+      "anh": "ai-tu-khu-dan-cu-5b6d"
     },
     {
       "chu": "free of charge",
@@ -653,7 +656,8 @@
       "cap": "A2",
       "viDu": "A technical problem stopped the online exam for twenty minutes.",
       "viDuNghia": "Một sự cố kỹ thuật làm bài thi trực tuyến dừng hai mươi phút.",
-      "ghiChu": "Cùng nghĩa: technical issue / difficulty, (thân mật) glitch /ɡlɪtʃ/. poor internet connection (mạng yếu)."
+      "ghiChu": "Cùng nghĩa: technical issue / difficulty, (thân mật) glitch /ɡlɪtʃ/. poor internet connection (mạng yếu).",
+      "anh": "ai-tu-su-co-ky-thuat-4721"
     },
     {
       "chu": "MOOC",
@@ -733,7 +737,8 @@
       "cap": "A2",
       "viDu": "Tuition fees at private universities have risen sharply.",
       "viDuNghia": "Học phí ở các trường đại học tư đã tăng mạnh.",
-      "ghiChu": "pay / cut / raise tuition fees. Thường dùng số nhiều fees."
+      "ghiChu": "pay / cut / raise tuition fees. Thường dùng số nhiều fees.",
+      "anh": "ai-tu-hoc-phi-abca"
     },
     {
       "chu": "convenient",
@@ -943,7 +948,8 @@
       "cap": "A2",
       "viDu": "Scientists repeated the experiment with a larger group.",
       "viDuNghia": "Các nhà khoa học làm lại thí nghiệm với nhóm lớn hơn.",
-      "ghiChu": "Từ học thuật cùng nghĩa: replicate (lặp lại nghiên cứu). Danh từ repetition (Ngày 13)."
+      "ghiChu": "Từ học thuật cùng nghĩa: replicate (lặp lại nghiên cứu). Danh từ repetition (Ngày 13).",
+      "anh": "ai-tu-lap-lai-14ca"
     },
     {
       "chu": "option",
@@ -983,7 +989,8 @@
       "cap": "A2",
       "viDu": "A forest covered the north-east of the island.",
       "viDuNghia": "Một khu rừng phủ phía đông bắc hòn đảo.",
-      "ghiChu": "Luôn nói north/south TRƯỚC: north-east, south-west (~~east-north~~). Gạch nối có hay không đều được (northeast)."
+      "ghiChu": "Luôn nói north/south TRƯỚC: north-east, south-west (~~east-north~~). Gạch nối có hay không đều được (northeast).",
+      "anh": "ai-tu-phia-dong-bac-a1ce"
     },
     {
       "chu": "south-west",
@@ -993,7 +1000,8 @@
       "cap": "A2",
       "viDu": "The houses in the south-west have remained unchanged.",
       "viDuNghia": "Những ngôi nhà ở phía tây nam vẫn giữ nguyên.",
-      "ghiChu": "Tương tự: north-west (tây bắc), south-east (đông nam)."
+      "ghiChu": "Tương tự: north-west (tây bắc), south-east (đông nam).",
+      "anh": "ai-tu-phia-tay-nam-3d3b"
     },
     {
       "chu": "centre",

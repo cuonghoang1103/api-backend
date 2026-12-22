@@ -11,6 +11,7 @@ import { X } from 'lucide-react';
 import type { NoteSubjectTree } from '@/types';
 import NotesNameInput from './NotesNameInput';
 import { isInboxSubject, subjectCrumb, subjectName } from './notesText';
+import { dn } from '@/components/notes/dn';
 
 export default function NotesNewPageDialog({
   tree, defaultTarget, onCreate, onOpenExisting, onClose,
@@ -49,19 +50,19 @@ export default function NotesNewPageDialog({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Tạo trang mới"
+        aria-label={dn('Tạo trang mới')}
         onMouseDown={(e) => e.stopPropagation()}
         className="w-full max-w-md rounded-xl border border-black/[0.08] bg-[var(--notes-surface,#fff)] p-4 text-[var(--notes-text,#1e293b)] shadow-2xl dark:border-white/[0.1] dark:bg-[#12171f]"
       >
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-[15px] font-semibold">📄 Trang mới</h2>
-          <button type="button" onClick={onClose} aria-label="Đóng" className="flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.06]"><X className="h-4 w-4" /></button>
+          <h2 className="text-[15px] font-semibold">{dn('📄 Trang mới')}</h2>
+          <button type="button" onClick={onClose} aria-label={dn('Đóng')} className="flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.06]"><X className="h-4 w-4" /></button>
         </div>
         {tree.length === 0 ? (
-          <p className="text-[13px] text-slate-500">Chưa có môn nào. Tạo một môn trước bằng nút “+ Mới” ở thanh bên.</p>
+          <p className="text-[13px] text-slate-500">{dn('Chưa có môn nào. Tạo một môn trước bằng nút “+ Mới” ở thanh bên.')}</p>
         ) : (
           <>
-            <label className="mb-1 block text-[11.5px] font-medium text-slate-500">Đặt vào</label>
+            <label className="mb-1 block text-[11.5px] font-medium text-slate-500">{dn('Đặt vào')}</label>
             <select
               value={target}
               onChange={(e) => setTarget(e.target.value)}
@@ -69,16 +70,16 @@ export default function NotesNewPageDialog({
             >
               {ordered.map((s) => (
                 <optgroup key={s.id} label={subjectCrumb(s)}>
-                  <option value={`${s.id}:0`}>{subjectName(s)} — gốc môn</option>
+                  <option value={`${s.id}:0`}>{subjectName(s)} {dn('— gốc môn')}</option>
                   {s.chapters.map((c) => <option key={c.id} value={`${s.id}:${c.id}`}>📂 {c.title}</option>)}
                 </optgroup>
               ))}
             </select>
             <NotesNameInput
-              placeholder="Tên trang…"
-              kindLabel="trang"
+              placeholder={dn('Tên trang…')}
+              kindLabel={dn('trang')}
               icon="📄"
-              siblings={siblings.map((n) => ({ id: n.id, name: n.title || 'Không có tiêu đề' }))}
+              siblings={siblings.map((n) => ({ id: n.id, name: n.title || dn('Không có tiêu đề') }))}
               onSubmit={async (name) => { await onCreate(subjectId!, chapterId, name); onClose(); }}
               onCancel={() => { /* blur khi trống — giữ hộp thoại mở */ }}
               onEscape={onClose}

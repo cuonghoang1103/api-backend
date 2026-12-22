@@ -50,10 +50,10 @@ export const S1_MODULES: Array<{ key: StudioModule; label: string; body: string 
 /** Khoá chừa cho đợt sau — hiện mờ "Coming later" để người dùng biết hướng đi. */
 export const LATER_MODULES: Array<{ key: StudioModule; label: string }> = [];
 
-export const KIND_INFO: Record<ProjectKind, { label: string; short: string; body: string; modules: StudioModule[] }> = {
-  PERSONAL: { get label() { return wt('studio.kind_PERSONAL'); }, get short() { return wt('studio.kindShort_PERSONAL'); }, get body() { return wt('studio.kindBody_PERSONAL'); }, modules: ['resources'] },
-  SCHOOL: { get label() { return wt('studio.kind_SCHOOL'); }, get short() { return wt('studio.kindShort_SCHOOL'); }, get body() { return wt('studio.kindBody_SCHOOL'); }, modules: ['resources'] },
-  SOFTWARE: { get label() { return wt('studio.kind_SOFTWARE'); }, get short() { return wt('studio.kindShort_SOFTWARE'); }, get body() { return wt('studio.kindBody_SOFTWARE'); }, modules: ['resources'] },
+export const KIND_INFO: Record<ProjectKind, { label: string; short: string; body: string; modules: StudioModule[]; /** Điểm riêng của loại này, cách nhau bằng " · " (mô-đun loại nào cũng bật thì không giúp chọn loại). */ diem?: string }> = {
+  PERSONAL: { get label() { return wt('studio.kind_PERSONAL'); }, get short() { return wt('studio.kindShort_PERSONAL'); }, get body() { return wt('studio.kindBody_PERSONAL'); }, modules: ['resources'], get diem() { return wt('studio.kindDiem_PERSONAL'); } },
+  SCHOOL: { get label() { return wt('studio.kind_SCHOOL'); }, get short() { return wt('studio.kindShort_SCHOOL'); }, get body() { return wt('studio.kindBody_SCHOOL'); }, modules: ['resources'], get diem() { return wt('studio.kindDiem_SCHOOL'); } },
+  SOFTWARE: { get label() { return wt('studio.kind_SOFTWARE'); }, get short() { return wt('studio.kindShort_SOFTWARE'); }, get body() { return wt('studio.kindBody_SOFTWARE'); }, modules: ['resources'], get diem() { return wt('studio.kindDiem_SOFTWARE'); } },
   CLIENT: { get label() { return wt('studio.kind_CLIENT'); }, get short() { return wt('studio.kindShort_CLIENT'); }, get body() { return wt('studio.kindBody_CLIENT'); }, modules: ['teams', 'stages', 'approvals', 'handoffs', 'docs', 'clientPortal', 'changeRequests', 'raid', 'meetings', 'finance', 'reports', 'serviceDesk', 'resources'] },
 };
 export const KINDS: ProjectKind[] = ['PERSONAL', 'SCHOOL', 'SOFTWARE', 'CLIENT'];

@@ -84,3 +84,27 @@ export const LEVEL_CONVENTIONS: Record<CvLevel, LevelConventions> = {
     note: 'Lead: lãnh đạo, mentorship, kết quả tổ chức & kinh doanh; tránh liệt kê chi tiết cài đặt cấp thấp.',
   },
 };
+
+/**
+ * Cấp độ khi người dùng chưa chọn: suy từ chức danh và tên vị trí (mới nhất trước). Trước 22/12/2026 luôn là MID nên CV ghi
+ * "Intern" bị soát theo chuẩn 3–5 năm kinh nghiệm (WEB-50). Không có dấu hiệu nào thì vẫn MID.
+ */
+type NguonCapDo = { headline?: string | null; targetRoles?: string[] | null; items?: Array<{ kind: string; title: string }> | null };
+export const doanCapDo = (p: NguonCapDo): CvLevel => dauHieuCapDo(p) ?? 'MID';
+
+/** Như trên nhưng null khi không có dấu hiệu nào — để điền ô "Cấp độ" lúc nhập CV mà không bịa MID. */
+export function dauHieuCapDo(p: NguonCapDo): CvLevel | null {
+  const doan = (s: string): CvLevel | null => {
+    const co = (re: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${re})(?![\\p{L}\\p{N}])`, 'iu').test(s);
+    if (co('intern|internship|thực tập|thực tập sinh|sinh viên|student')) return 'STUDENT';
+    if (co('fresher|fresh graduate|mới tốt nghiệp|mới ra trường|entry[- ]level|trainee')) return 'FRESHER';
+    if (co('junior|jr')) return 'JUNIOR';
+    if (co('lead|tech lead|team lead|principal|staff engineer|head of|trưởng nhóm|trưởng phòng|engineering manager')) return 'LEAD';
+    if (co('senior|sr|cấp cao')) return 'SENIOR';
+    if (co('middle|mid[- ]level')) return 'MID';
+    return null;
+  };
+  const viTri = (p.items ?? []).filter((i) => i.kind === 'EXPERIENCE').map((i) => i.title);
+  for (const s of [p.headline ?? '', ...(p.targetRoles ?? []), ...viTri]) { const c = s ? doan(s) : null; if (c) return c; }
+  return null;
+}

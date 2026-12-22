@@ -34,7 +34,7 @@
        đọc các biến này: sáng = tông 700 (≥ 4.5:1 trên trắng), tối = tông 300 (≥ 8:1 trên #18191a). */
     --tone-amber: #92400e; --tone-emerald: #047857; --tone-cyan: #0e7490; --tone-sky: #0369a1;
     --tone-violet: #6d28d9; --tone-indigo: #4338ca; --tone-fuchsia: #a21caf; --tone-rose: #be123c;
-    --tone-red: #b91c1c; --tone-orange: #c2410c; --tone-yellow: #a16207; --tone-green: #15803d;
+    --tone-red: #b91c1c; --tone-orange: #c2410c; --tone-yellow: #854d0e; --tone-green: #15803d;
     --tone-blue: #1d4ed8; --tone-pink: #be185d; --tone-teal: #0f766e; --tone-lime: #4d7c0f; --tone-purple: #7e22ce;
     --font-nunito: 'Nunito';
     /* Chữ có chân của trang chủ. Tên họ do @fontsource-variable đặt, PHẢI có
@@ -162,7 +162,7 @@
        đọc các biến này: sáng = tông 700 (≥ 4.5:1 trên trắng), tối = tông 300 (≥ 8:1 trên #18191a). */
     --tone-amber: #92400e; --tone-emerald: #047857; --tone-cyan: #0e7490; --tone-sky: #0369a1;
     --tone-violet: #6d28d9; --tone-indigo: #4338ca; --tone-fuchsia: #a21caf; --tone-rose: #be123c;
-    --tone-red: #b91c1c; --tone-orange: #c2410c; --tone-yellow: #a16207; --tone-green: #15803d;
+    --tone-red: #b91c1c; --tone-orange: #c2410c; --tone-yellow: #854d0e; --tone-green: #15803d;
     --tone-blue: #1d4ed8; --tone-pink: #be185d; --tone-teal: #0f766e; --tone-lime: #4d7c0f; --tone-purple: #7e22ce;
   }
 
@@ -2052,9 +2052,11 @@ aside ::-webkit-scrollbar-thumb:hover {
  * to .case-study-body so they don't leak into blog posts
  * or other rich content areas. */
 
+/* Màu theo biến chủ đề (WEB-46, 22/12/2026): trước đây viết cứng cho nền tối nên ở nền sáng câu hỏi phỏng vấn,
+ * đáp án mẫu, trợ giảng… chỉ còn 1.2:1. Khối code giữ nền tối riêng của nó. Nơi có nền tối cố định thì gắn `dark-surface`. */
 /* ── Wrapper & headings ─────────────────────────────── */
 .case-study-body {
- color: rgb(229, 231, 235);
+ color: var(--text-primary);
  font-size: 1rem;
  line-height: 1.75;
  word-break: break-word;
@@ -2066,7 +2068,7 @@ aside ::-webkit-scrollbar-thumb:hover {
 .case-study-body h2,
 .case-study-body h3,
 .case-study-body h4 {
- color: #fff;
+ color: var(--text-primary);
  font-weight: 700;
  line-height: 1.3;
  scroll-margin-top: 6rem;
@@ -2076,7 +2078,7 @@ aside ::-webkit-scrollbar-thumb:hover {
  font-size: 1.875rem;
  margin-top: 2.5rem;
  padding-bottom: 0.5rem;
- border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+ border-bottom: 1px solid var(--border-light);
 }
 .case-study-body h2 {
  font-size: 1.5rem;
@@ -2087,32 +2089,32 @@ aside ::-webkit-scrollbar-thumb:hover {
 .case-study-body h3 {
  font-size: 1.25rem;
  margin-top: 1.75rem;
- color: rgb(196, 181, 253);
+ color: var(--tone-violet);
 }
 .case-study-body h4 {
  font-size: 1.125rem;
  margin-top: 1.5rem;
- color: rgb(167, 139, 250);
+ color: var(--tone-violet);
 }
 
 /* ── Paragraphs & inline ────────────────────────────── */
 .case-study-body p {
- color: rgb(209, 213, 219);
+ color: var(--text-primary);
 }
-.case-study-body strong { color: #fff; font-weight: 600; }
-.case-study-body em { color: rgb(196, 181, 253); }
+.case-study-body strong { color: var(--text-primary); font-weight: 600; }
+.case-study-body em { color: var(--tone-violet); }
 .case-study-body a {
- color: rgb(167, 139, 250);
+ color: var(--tone-violet);
  text-decoration: underline;
  text-underline-offset: 3px;
  transition: color 0.15s;
 }
-.case-study-body a:hover { color: rgb(196, 181, 253); }
+.case-study-body a:hover { color: var(--tone-violet); }
 
 /* ── Inline code ────────────────────────────────────── */
 .case-study-body :not(pre) > code {
  background: rgba(139, 92, 246, 0.15);
- color: rgb(196, 181, 253);
+ color: var(--tone-violet);
  padding: 0.125rem 0.4rem;
  border-radius: 0.25rem;
  font-size: 0.875em;
@@ -2120,18 +2122,18 @@ aside ::-webkit-scrollbar-thumb:hover {
  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 .case-study-body kbd {
- background: rgba(255, 255, 255, 0.08);
- border: 1px solid rgba(255, 255, 255, 0.15);
+ background: var(--border-light);
+ border: 1px solid var(--border-light-hover);
  border-radius: 0.25rem;
  padding: 0.1rem 0.4rem;
  font-size: 0.8em;
  font-family: monospace;
- color: #fff;
- box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+ color: var(--text-primary);
+ box-shadow: 0 1px 0 var(--border-light);
 }
 .case-study-body mark {
  background: rgba(139, 92, 246, 0.3);
- color: rgb(237, 233, 254);
+ color: var(--text-primary);
  padding: 0.05rem 0.2rem;
  border-radius: 0.2rem;
 }
@@ -2197,7 +2199,7 @@ aside ::-webkit-scrollbar-thumb:hover {
 .case-study-body ol { list-style: decimal; }
 .case-study-body li {
  margin-top: 0.5rem;
- color: rgb(209, 213, 219);
+ color: var(--text-primary);
 }
 .case-study-body li::marker { color: rgb(139, 92, 246); }
 .case-study-body li > input[type="checkbox"] {
@@ -2207,11 +2209,11 @@ aside ::-webkit-scrollbar-thumb:hover {
 
 /* ── Blockquote (default, not callout) ──────────────── */
 .case-study-body blockquote {
- border-left: 4px solid rgba(255, 255, 255, 0.15);
+ border-left: 4px solid var(--border-light-hover);
  padding: 0.5rem 0 0.5rem 1rem;
- color: rgb(156, 163, 175);
+ color: var(--text-secondary);
  font-style: italic;
- background: rgba(255, 255, 255, 0.02);
+ background: var(--bg-surface-hover);
  border-radius: 0 0.375rem 0.375rem 0;
 }
 .case-study-body blockquote p { color: inherit; }
@@ -2246,27 +2248,27 @@ aside ::-webkit-scrollbar-thumb:hover {
 .case-study-body .callout-tip {
  background: rgba(59, 130, 246, 0.1);
  border-color: rgba(59, 130, 246, 0.4);
- color: rgb(147, 197, 253);
+ color: var(--text-primary);
 }
-.case-study-body .callout-tip .callout-title { color: rgb(96, 165, 250); }
+.case-study-body .callout-tip .callout-title { color: var(--tone-blue); }
 .case-study-body .callout-note {
  background: rgba(139, 92, 246, 0.1);
  border-color: rgba(139, 92, 246, 0.4);
- color: rgb(196, 181, 253);
+ color: var(--tone-violet);
 }
-.case-study-body .callout-note .callout-title { color: rgb(167, 139, 250); }
+.case-study-body .callout-note .callout-title { color: var(--tone-violet); }
 .case-study-body .callout-warning {
  background: rgba(234, 179, 8, 0.1);
  border-color: rgba(234, 179, 8, 0.4);
- color: rgb(253, 224, 71);
+ color: var(--text-primary);
 }
-.case-study-body .callout-warning .callout-title { color: rgb(250, 204, 21); }
+.case-study-body .callout-warning .callout-title { color: var(--tone-yellow); }
 .case-study-body .callout-danger {
  background: rgba(239, 68, 68, 0.1);
  border-color: rgba(239, 68, 68, 0.4);
- color: rgb(252, 165, 165);
+ color: var(--text-primary);
 }
-.case-study-body .callout-danger .callout-title { color: rgb(248, 113, 113); }
+.case-study-body .callout-danger .callout-title { color: var(--tone-red); }
 
 /* ── Tables (GFM) ───────────────────────────────────── */
 .case-study-body .table-scroll {
@@ -2289,7 +2291,7 @@ aside ::-webkit-scrollbar-thumb:hover {
 }
 .case-study-body th,
 .case-study-body td {
- border: 1px solid rgba(255, 255, 255, 0.1);
+ border: 1px solid var(--border-light);
  padding: 0.5rem 0.75rem;
  text-align: left;
  /* Chỉ ngắt ở khoảng trắng: mã ngắn (S01, WF0, iter1, C3) không bao giờ bị cắt giữa chữ. */
@@ -2298,12 +2300,12 @@ aside ::-webkit-scrollbar-thumb:hover {
  min-width: 3.5rem;
 }
 .case-study-body th {
- background: rgba(255, 255, 255, 0.04);
+ background: var(--bg-surface-hover);
  font-weight: 600;
- color: #fff;
+ color: var(--text-primary);
 }
 .case-study-body tbody tr:nth-child(even) {
- background: rgba(255, 255, 255, 0.02);
+ background: var(--bg-surface-hover);
 }
 
 /* ── Image & figure ─────────────────────────────────── */
@@ -2311,7 +2313,7 @@ aside ::-webkit-scrollbar-thumb:hover {
  max-width: 100%;
  height: auto;
  border-radius: 0.5rem;
- border: 1px solid rgba(255, 255, 255, 0.08);
+ border: 1px solid var(--border-light);
 }
 .case-study-body figure {
  margin: 1.5rem 0;
@@ -2319,26 +2321,26 @@ aside ::-webkit-scrollbar-thumb:hover {
 .case-study-body figcaption {
  text-align: center;
  font-size: 0.875rem;
- color: rgb(156, 163, 175);
+ color: var(--text-secondary);
  margin-top: 0.5rem;
 }
 
 /* ── HR & details/summary ───────────────────────────── */
 .case-study-body hr {
  border: 0;
- border-top: 1px solid rgba(255, 255, 255, 0.1);
+ border-top: 1px solid var(--border-light);
  margin: 2rem 0;
 }
 .case-study-body details {
- background: rgba(255, 255, 255, 0.03);
- border: 1px solid rgba(255, 255, 255, 0.08);
+ background: var(--bg-surface-hover);
+ border: 1px solid var(--border-light);
  border-radius: 0.5rem;
  padding: 0.75rem 1rem;
 }
 .case-study-body summary {
  cursor: pointer;
  font-weight: 600;
- color: #fff;
+ color: var(--text-primary);
 }
 
 /* ============================================================
@@ -2410,6 +2412,13 @@ aside ::-webkit-scrollbar-thumb:hover {
  background-size: 48px 48px;
  background-position: -1px -1px;
 }
+
+/* Lớp nền /projects (ProjectsAmbientField) theo chủ đề. Tối: giữ nguyên màu cũ #0a0a0f. Sáng: dải mép hoà vào nền
+   trang, và quầng tím/lam nhạt bớt để chữ phụ (--text-muted) đặt đè lên vẫn đủ tương phản. */
+.projects-ambient { --ambient-edge: var(--bg-primary); }
+.projects-ambient .ambient-aurora { opacity: 0.35; }
+html.theme-dark .projects-ambient { --ambient-edge: #0a0a0f; }
+html.theme-dark .projects-ambient .ambient-aurora { opacity: 1; }
 
 /* ── SVG noise overlay — adds film grain over the canvas ── */
 /* A single low-opacity data-uri SVG, embedded so we don't
@@ -3827,7 +3836,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 100000;
-  display: flex;
+  display: none; /* bật bằng html[data-splash] — lib/bootSplash.ts */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -3835,6 +3844,7 @@ body {
   background: #0a0a12;
   transition: opacity 0.45s ease;
 }
+html[data-splash] #app-splash { display: flex; }
 html.light #app-splash { background: #f6f7fb; }
 #app-splash.app-splash--hide { opacity: 0; pointer-events: none; }
 #app-splash img {

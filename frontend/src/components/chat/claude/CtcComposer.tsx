@@ -13,6 +13,7 @@ import {
   FILE_ACCEPT, MAX_DOCS, MAX_DOC_BYTES, MAX_IMAGES, compressImage, docMediaType, readAsDataURL,
   buildProjectDoc, filesFromDrop, filesFromZip,
 } from './attachments';
+import { useL } from '@/components/chat/useL';
 
 export interface CtcAttach { images?: string[]; documents?: string[]; documentNames?: string[] }
 export interface CtcComposerHandle { focus: () => void; setText: (t: string) => void }
@@ -60,6 +61,7 @@ function docDuocTep(id: string): boolean {
 }
 
 export function CtcModelPicker({ isPro, disabled, placement = 'up' }: { isPro: boolean; disabled?: boolean; placement?: 'up' | 'down' }) {
+  const L = useL();
   const router = useRouter();
   const { modelId, setModelId } = useChatModelStore();
   const [open, setOpen] = useState(false);
@@ -84,7 +86,7 @@ export function CtcModelPicker({ isPro, disabled, placement = 'up' }: { isPro: b
       </button>
       {open && (
         <div className="ctc-menu ctc-model-menu" data-place={placement} role="menu">
-          <div className="ctc-menu-label">Chọn model</div>
+          <div className="ctc-menu-label">{L('Chọn model', 'Choose model')}</div>
           {CHAT_MODELS.filter((m) => !m.hidden).map((m) => {
             const locked = m.tier !== 'default' && !isPro;
             return (
@@ -97,7 +99,7 @@ export function CtcModelPicker({ isPro, disabled, placement = 'up' }: { isPro: b
                 onClick={() => {
                   setOpen(false);
                   if (locked) {
-                    toast.info(`${m.label} dành cho tài khoản Pro`, { action: { label: 'Nâng cấp', onClick: () => router.push('/pro') } });
+                    toast.info(L(`${m.label} dành cho tài khoản Pro`, `${m.label} is for Pro accounts`), { action: { label: L('Nâng cấp', 'Upgrade'), onClick: () => router.push('/pro') } });
                     return;
                   }
                   setModelId(m.id);
@@ -121,9 +123,10 @@ export function CtcModelPicker({ isPro, disabled, placement = 'up' }: { isPro: b
 }
 
 export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComposer(
-  { onSend, onStop, onVoice, isStreaming, isPro, placeholder = 'Nhắn cho CuongMini…', autoFocus, belowLeft, menuPlacement = 'up', skill, skills, onPickSkill },
+  { onSend, onStop, onVoice, isStreaming, isPro, placeholder, autoFocus, belowLeft, menuPlacement = 'up', skill, skills, onPickSkill },
   ref,
 ) {
+  const L = useL();
   const router = useRouter();
   const [value, setValue] = useState('');
   const [images, setImages] = useState<Img[]>([]);
@@ -162,13 +165,13 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
   // Bảo đảm tài khoản Pro + model đọc file được (chung cho ảnh/doc/dự án).
   const baoDamProDocFile = useCallback((): boolean => {
     if (!isPro) {
-      toast.info('Gửi ảnh và tài liệu cần tài khoản Pro', { action: { label: 'Nâng cấp', onClick: () => router.push('/pro') } });
+      toast.info(L('Gửi ảnh và tài liệu cần tài khoản Pro', 'Sending images and documents needs a Pro account'), { action: { label: L('Nâng cấp', 'Upgrade'), onClick: () => router.push('/pro') } });
       return false;
     }
     if (!docDuocTep(modelId)) {
       // CuongMini 3.11 không đọc được file ⇒ tự chuyển lên Pro 2 và nói ra.
       setModelId('cuongmini-pro-2');
-      toast.info('Đã chuyển sang CuongMini Pro 2 để đọc ảnh/tài liệu');
+      toast.info(L('Đã chuyển sang CuongMini Pro 2 để đọc ảnh/tài liệu', 'Switched to CuongMini Pro 2 to read images/documents'));
     }
     return true;
   }, [isPro, modelId, setModelId, router]);
@@ -176,13 +179,13 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
   // Kéo folder / tải .zip ⇒ gói mọi file code/text thành MỘT tài liệu dự án (đã lọc + trần dung lượng).
   const addProject = useCallback(async (name: string, items: { path: string; file?: File; bytes?: Uint8Array; size: number }[]) => {
     if (!items.length || !baoDamProDocFile()) return;
-    if (docs.length >= MAX_DOCS) { toast.info(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`); return; }
+    if (docs.length >= MAX_DOCS) { toast.info(L(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`, `Up to ${MAX_DOCS} documents per message`)); return; }
     setBusy(true);
     try {
       const doc = await buildProjectDoc(name, items);
-      if (!doc) { toast.error('Không thấy file code/text nào trong đó'); return; }
+      if (!doc) { toast.error(L('Không thấy file code/text nào trong đó', 'No code or text files found in there')); return; }
       setDocs((p) => [...p, { id: `${Date.now()}proj`, name: doc.name, dataUrl: doc.dataUrl }].slice(0, MAX_DOCS));
-      toast.success(`Đã gói ${doc.fileCount} file${doc.truncated ? ' (rút gọn theo trần)' : ''}${doc.skipped ? `, bỏ ${doc.skipped}` : ''}`);
+      toast.success(L(`Đã gói ${doc.fileCount} file${doc.truncated ? ' (rút gọn theo trần)' : ''}${doc.skipped ? `, bỏ ${doc.skipped}` : ''}`, `Packed ${doc.fileCount} files${doc.truncated ? ' (trimmed to the limit)' : ''}${doc.skipped ? `, skipped ${doc.skipped}` : ''}`));
     } finally { setBusy(false); }
   }, [baoDamProDocFile, docs.length]);
 
@@ -193,7 +196,7 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
     if (zips.length) {
       for (const z of zips) {
         try { const ex = await filesFromZip(z); await addProject(z.name.replace(/\.zip$/i, ''), ex.map((x) => ({ path: x.path, bytes: x.bytes, size: x.bytes.length }))); }
-        catch { toast.error(`Không mở được ${z.name}`); }
+        catch { toast.error(L(`Không mở được ${z.name}`, `Could not open ${z.name}`)); }
       }
       files = files.filter((f) => !/\.zip$/i.test(f.name));
       if (!files.length) return;
@@ -201,20 +204,20 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
     if (!baoDamProDocFile()) return;
     const imgs = files.filter((f) => f.type.startsWith('image/'));
     const ds = files.map((f) => ({ f, media: docMediaType(f) })).filter((x): x is { f: File; media: string } => !!x.media);
-    if (files.length - imgs.length - ds.length > 0) toast.error('Chỉ nhận ảnh, PDF, Word, Excel, PowerPoint hoặc .txt/.md/.csv');
+    if (files.length - imgs.length - ds.length > 0) toast.error(L('Chỉ nhận ảnh, PDF, Word, Excel, PowerPoint hoặc .txt/.md/.csv', 'Only images, PDF, Word, Excel, PowerPoint and .txt/.md/.csv are accepted'));
     setBusy(true);
     try {
       if (imgs.length) {
         const room = Math.max(0, MAX_IMAGES - images.length);
-        if (imgs.length > room) toast.info(`Tối đa ${MAX_IMAGES} ảnh mỗi tin`);
+        if (imgs.length > room) toast.info(L(`Tối đa ${MAX_IMAGES} ảnh mỗi tin`, `Up to ${MAX_IMAGES} images per message`));
         const out = await Promise.all(imgs.slice(0, room).map(compressImage));
         setImages((p) => [...p, ...out.map((dataUrl, i) => ({ id: `${Date.now()}i${i}`, dataUrl }))].slice(0, MAX_IMAGES));
       }
       if (ds.length) {
         const room = Math.max(0, MAX_DOCS - docs.length);
-        if (ds.length > room) toast.info(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`);
+        if (ds.length > room) toast.info(L(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`, `Up to ${MAX_DOCS} documents per message`));
         const out = await Promise.all(ds.slice(0, room).map(async ({ f, media }) => {
-          if (f.size > MAX_DOC_BYTES) { toast.error(`"${f.name}" quá lớn (tối đa 6MB)`); return null; }
+          if (f.size > MAX_DOC_BYTES) { toast.error(L(`"${f.name}" quá lớn (tối đa 6MB)`, `"${f.name}" is too large (6 MB max)`)); return null; }
           const raw = await readAsDataURL(f);
           return { name: f.name, dataUrl: `data:${media};base64,${raw.slice(raw.indexOf(',') + 1)}` };
         }));
@@ -264,10 +267,10 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
             const items: { path: string; file?: File; bytes?: Uint8Array; size: number }[] = [];
             for (const z of zips) {
               try { const ex = await filesFromZip(z.file); items.push(...ex.map((x) => ({ path: x.path, bytes: x.bytes, size: x.bytes.length }))); }
-              catch { toast.error(`Không mở được ${z.file.name}`); }
+              catch { toast.error(L(`Không mở được ${z.file.name}`, `Could not open ${z.file.name}`)); }
             }
             for (const f of folderFiles) items.push({ path: f.path, file: f.file, size: f.file.size });
-            const name = (zips[0] ? zips[0].file.name.replace(/\.zip$/i, '') : '') || folderFiles[0]?.path.split('/')[0] || 'Dự án';
+            const name = (zips[0] ? zips[0].file.name.replace(/\.zip$/i, '') : '') || folderFiles[0]?.path.split('/')[0] || L('Dự án', 'Projects');
             if (items.length) await addProject(name, items);
           }
           if (plain.length) await addFiles(plain);
@@ -279,17 +282,17 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
           {images.map((img) => (
             <div key={img.id} className="ctc-comp-thumb">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img.dataUrl} alt="Ảnh đính kèm" />
-              <button type="button" className="ctc-comp-x" aria-label="Bỏ ảnh" onClick={() => setImages((p) => p.filter((x) => x.id !== img.id))}><X size={12} /></button>
+              <img src={img.dataUrl} alt={L('Ảnh đính kèm', 'Attached image')} />
+              <button type="button" className="ctc-comp-x" aria-label={L('Bỏ ảnh', 'Remove image')} onClick={() => setImages((p) => p.filter((x) => x.id !== img.id))}><X size={12} /></button>
             </div>
           ))}
           {docs.map((d) => (
             <div key={d.id} className="ctc-comp-thumb">
               <div className="ctc-file"><span className="ctc-file-ic"><FileText size={16} /></span><span>{d.name}</span></div>
-              <button type="button" className="ctc-comp-x" aria-label="Bỏ tệp" onClick={() => setDocs((p) => p.filter((x) => x.id !== d.id))}><X size={12} /></button>
+              <button type="button" className="ctc-comp-x" aria-label={L('Bỏ tệp', 'Remove file')} onClick={() => setDocs((p) => p.filter((x) => x.id !== d.id))}><X size={12} /></button>
             </div>
           ))}
-          {busy && <div className="ctc-file"><Loader2 size={16} className="animate-spin" /><span>Đang xử lý…</span></div>}
+          {busy && <div className="ctc-file"><Loader2 size={16} className="animate-spin" /><span>{L('Đang xử lý…', 'Processing…')}</span></div>}
         </div>
       )}
 
@@ -297,8 +300,8 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
         ref={taRef}
         rows={1}
         value={value}
-        placeholder={placeholder}
-        aria-label="Nhắn cho CuongMini"
+        placeholder={placeholder ?? L('Nhắn cho CuongMini…', 'Message CuongMini…')}
+        aria-label={L('Nhắn cho CuongMini', 'Message CuongMini')}
         onChange={(e) => setValue(e.target.value)}
         onPaste={(e) => {
           const files = Array.from(e.clipboardData?.files || []);
@@ -312,27 +315,27 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
 
       <div className="ctc-comp-row">
         <div ref={plusRef} style={{ position: 'relative' }}>
-          <button type="button" className="ctc-comp-tool" aria-label="Thêm" title="Thêm tệp, ảnh…" onClick={() => setPlusOpen((v) => !v)}>
+          <button type="button" className="ctc-comp-tool" aria-label={L('Thêm', 'Add')} title={L('Thêm tệp, ảnh…', 'Add files, images…')} onClick={() => setPlusOpen((v) => !v)}>
             <Plus size={17} />
           </button>
           {plusOpen && (
             <div className="ctc-menu ctc-plus-menu" role="menu">
               <button type="button" className="ctc-menu-item" onClick={() => { setPlusOpen(false); fileRef.current?.click(); }}>
-                <Paperclip size={16} /> Tải ảnh hoặc tệp lên
+                <Paperclip size={16} />{L(' Tải ảnh hoặc tệp lên', ' Upload an image or file')}
                 {!isPro && <span className="ctc-lock"><Lock size={10} /> Pro</span>}
               </button>
               {onVoice && (
                 <button type="button" className="ctc-menu-item" onClick={() => { setPlusOpen(false); onVoice(); }}>
-                  <Mic size={16} /> Nói chuyện bằng giọng
+                  <Mic size={16} />{L(' Nói chuyện bằng giọng', ' Voice chat')}
                 </button>
               )}
               {onPickSkill && skills && skills.length > 0 && (
                 <>
                   <div className="ctc-menu-sep" />
-                  <div className="ctc-menu-label">Dùng kỹ năng</div>
+                  <div className="ctc-menu-label">{L('Dùng kỹ năng', 'Use a skill')}</div>
                   {skills.map((k) => (
                     <button key={k.id} type="button" className="ctc-menu-item" onClick={() => { setPlusOpen(false); onPickSkill(skill?.id === k.id ? null : k.id); }}>
-                      <Sparkle size={15} /> {k.ten}
+                      <Sparkle size={15} /> {L(k.ten)}
                       {skill?.id === k.id && <Check size={14} style={{ marginLeft: 'auto' }} />}
                     </button>
                   ))}
@@ -343,8 +346,8 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
         </div>
         {skill && (
           <span className="ctc-skill-chip">
-            <Sparkle size={13} /> {skill.ten}
-            {onPickSkill && <button type="button" aria-label={`Bỏ kỹ năng ${skill.ten}`} onClick={() => onPickSkill(null)}><X size={12} /></button>}
+            <Sparkle size={13} /> {L(skill.ten)}
+            {onPickSkill && <button type="button" aria-label={L(`Bỏ kỹ năng ${skill.ten}`, `Remove skill ${L(skill.ten)}`)} onClick={() => onPickSkill(null)}><X size={12} /></button>}
           </span>
         )}
         <input
@@ -357,15 +360,15 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
         />
         <span className="ctc-comp-spacer" />
         {isStreaming ? (
-          <button type="button" className="ctc-send" data-stop aria-label="Dừng" title="Dừng" onClick={onStop}>
+          <button type="button" className="ctc-send" data-stop aria-label={L('Dừng', 'Stop')} title={L('Dừng', 'Stop')} onClick={onStop}>
             <Square size={13} fill="currentColor" />
           </button>
         ) : canSend || !onVoice ? (
-          <button type="button" className="ctc-send" aria-label="Gửi" title="Gửi (Enter)" disabled={!canSend} onClick={submit} data-testid="ctc-send">
+          <button type="button" className="ctc-send" aria-label={L('Gửi', 'Send')} title={L('Gửi (Enter)', 'Send (Enter)')} disabled={!canSend} onClick={submit} data-testid="ctc-send">
             <ArrowUp size={18} strokeWidth={2.4} />
           </button>
         ) : (
-          <button type="button" className="ctc-voice" aria-label="Nói chuyện bằng giọng" title="Nói chuyện bằng giọng" onClick={onVoice} data-testid="ctc-voice">
+          <button type="button" className="ctc-voice" aria-label={L('Nói chuyện bằng giọng', 'Voice chat')} title={L('Nói chuyện bằng giọng', 'Voice chat')} onClick={onVoice} data-testid="ctc-voice">
             <AudioLines size={18} />
           </button>
         )}

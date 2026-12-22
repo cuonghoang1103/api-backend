@@ -476,7 +476,7 @@ export function NopBai({ roomId, item, ketQua, onCham }: {
                 {[...truot, ...ruiRo].map((r) => (
                   <div key={r.stt} className="rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      <span className="rounded-full px-2 py-0.5 text-[11px] font-bold"
                         style={r.ket === 'truot'
                           ? { color: '#dc2626', background: 'rgba(220,38,38,0.12)' }
                           : { color: '#d97706', background: 'rgba(217,119,6,0.12)' }}>
@@ -542,7 +542,7 @@ export function NopBai({ roomId, item, ketQua, onCham }: {
                   return (
                     <div key={i} className="rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ color: m.mau, background: `color-mix(in srgb, ${m.mau} 14%, transparent)` }}>{m.nhan}</span>
+                        <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ color: m.mau, background: `color-mix(in srgb, ${m.mau} 14%, transparent)` }}>{m.nhan}</span>
                         <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>{r.muc}</span>
                         {r.file && <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>{r.file}{r.dong ? `:${r.dong}` : ''}</span>}
                       </div>

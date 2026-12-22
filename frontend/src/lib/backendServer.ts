@@ -38,6 +38,16 @@ export function headerNoiBoOAuth(): Record<string, string> {
   return { 'x-cuongthai-noi-bo': createHmac('sha256', bi).update('oauth-token-v1').digest('hex') };
 }
 
+/**
+ * IP khách thật, để backend đếm lượt đăng nhập / đăng ký theo TỪNG khách (22/12/2026). Lời gọi Next ⇒ backend mang IP của
+ * container frontend; không chuyển tiếp thì cả site chung MỘT hạn mức 10 lượt/phút của authLimiter.
+ * Chỉ lấy `X-Real-IP`: nginx GHI ĐÈ nó bằng $remote_addr nên khách không giả được (X-Forwarded-For thì nối thêm, giả được).
+ */
+export function headerIpKhach(request: { headers: { get(k: string): string | null } }): Record<string, string> {
+  const ip = request.headers.get('x-real-ip')?.trim();
+  return ip && /^[0-9a-fA-F:.]{3,45}$/.test(ip) ? { 'X-Forwarded-For': ip } : {};
+}
+
 /** Nội bộ trước — cùng mạng Docker, không qua DNS công cộng. */
 const NOI_BO = process.env.BACKEND_INTERNAL_URL || 'http://backend:3001';
 /** Công khai — dự phòng cho khi chạy ngoài Docker (dev trên máy cá nhân). */

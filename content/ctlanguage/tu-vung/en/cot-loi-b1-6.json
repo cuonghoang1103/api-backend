@@ -120,7 +120,8 @@
     "make an appointment with",
     "make an appointment for",
     "make a doctor's appointment"
-   ]
+   ],
+   "anh": "ai-tu-dat-lich-hen-4aad"
   },
   {
    "chu": "make a call",
@@ -164,7 +165,8 @@
     "do some exercise",
     "do exercise regularly",
     "do more exercise"
-   ]
+   ],
+   "anh": "ai-tu-tap-the-duc-4a0f"
   },
   {
    "chu": "do the shopping",
@@ -564,7 +566,8 @@
     "care for the elderly",
     "care for children",
     "care for a patient"
-   ]
+   ],
+   "anh": "ai-tu-cham-soc-961c"
   },
   {
    "chu": "prepare for",

@@ -121,7 +121,8 @@
    "hoTu": [
     "bite (n)"
    ],
-   "ghiChu": "Quá khứ: bit, bitten."
+   "ghiChu": "Quá khứ: bit, bitten.",
+   "anh": "ai-tu-can-d6c2"
   },
   {
    "chu": "bother",
@@ -293,7 +294,8 @@
     "entertainment (n)",
     "entertaining (adj)",
     "entertainer (n)"
-   ]
+   ],
+   "anh": "ai-tu-giai-tri-5311"
   },
   {
    "chu": "examine",
@@ -351,7 +353,8 @@
     "export (n) /ˈekspɔːt/",
     "exporter (n)"
    ],
-   "ghiChu": "Động từ nhấn âm hai, danh từ nhấn âm đầu."
+   "ghiChu": "Động từ nhấn âm hai, danh từ nhấn âm đầu.",
+   "anh": "ai-tu-xuat-khau-325a"
   },
   {
    "chu": "import",
@@ -370,7 +373,8 @@
    "hoTu": [
     "import (n) /ˈɪmpɔːt/",
     "importer (n)"
-   ]
+   ],
+   "anh": "ai-tu-nhap-khau-bae4"
   },
   {
    "chu": "flow",
@@ -689,7 +693,8 @@
     "proof (n)",
     "proven (adj)"
    ],
-   "ghiChu": "\"prove (to be) + tính từ\" = hoá ra là: It proved difficult."
+   "ghiChu": "\"prove (to be) + tính từ\" = hoá ra là: It proved difficult.",
+   "anh": "ai-tu-chung-minh-c59d"
   },
   {
    "chu": "punish",
@@ -781,7 +786,8 @@
    "hoTu": [
     "reminder (n)"
    ],
-   "ghiChu": "remind + người + TO do (nhắc làm) / OF something (gợi nhớ đến)."
+   "ghiChu": "remind + người + TO do (nhắc làm) / OF something (gợi nhớ đến).",
+   "anh": "ai-tu-nhac-nho-5220"
   },
   {
    "chu": "represent",
@@ -801,7 +807,8 @@
     "representative (n, adj)",
     "representation (n)"
    ],
-   "ghiChu": "Task 1: \"X represents 20% of the total\"."
+   "ghiChu": "Task 1: \"X represents 20% of the total\".",
+   "anh": "ai-tu-dai-dien-81e3"
   },
   {
    "chu": "risk",

@@ -45,6 +45,11 @@ export function siteLocale(): WorkLocale {
   return v === 'vi' ? 'vi' : 'en';
 }
 
+/** Người dùng ĐÃ chọn ngôn ngữ cho cả web (LocaleContext chỉ ghi cookie khi bấm đổi) ⇒ CT Work theo đó, không hỏi lại. */
+export function siteLocaleDaChon(): boolean {
+  return typeof document !== 'undefined' && /(?:^|;\s*)locale=(?:vi|en)(?:;|$)/.test(document.cookie);
+}
+
 interface WorkLocaleState {
   /** Ngôn ngữ đang hiển thị. */
   locale: WorkLocale;

@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;When I have $10000 (r), I will go to Spain AND Italy ($p \\wedge q$)\" translates to $r \\rightarrow (p \\wedge q)$, which is (iv).</p></div><div class=\"ml-vi\"><p>&quot;Khi có 10000 đô ($r$), tôi sẽ đi cả Tây Ban Nha VÀ Ý ($p \\wedge q$)&quot; dịch thành $r \\rightarrow (p \\wedge q)$, tức là (iv).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;When I have <span>$</span>10000 (r), I will go to Spain AND Italy ($p \\wedge q$)\" translates to $r \\rightarrow (p \\wedge q)$, which is (iv).</p></div><div class=\"ml-vi\"><p>&quot;Khi có 10000 đô ($r$), tôi sẽ đi cả Tây Ban Nha VÀ Ý ($p \\wedge q$)&quot; dịch thành $r \\rightarrow (p \\wedge q)$, tức là (iv).</p></div>"
         },
         {
           "kind": "MCQ",

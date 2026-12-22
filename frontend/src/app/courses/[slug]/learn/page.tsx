@@ -1,9 +1,10 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+import type { Metadata } from 'next';
 import LearnPageClient from './LearnPageClient';
 import ExamReturnBanner from './ExamReturnBanner';
 
 export const dynamic = 'force-dynamic';
+// Khách mở được trang này từ 22/12/2026, nhưng HTML máy chủ chỉ là khung ⇒ trang để tìm kiếm là /courses/<slug>.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function LearnPageWrapper({ params }: { params: { slug: string } }) {
   // The /learn route was hanging in a permanent spinner because
@@ -24,12 +25,10 @@ export default function LearnPageWrapper({ params }: { params: { slug: string } 
   // hand off to the client component, which can rely on the
   // API client to surface 401s itself without needing the
   // dual auth signal.
-  const cookieStore = cookies();
-  const token = cookieStore.get('backend_token')?.value;
-  if (!token) {
-    const callback = encodeURIComponent(`/courses/${params.slug}/learn`);
-    redirect(`/login?callbackUrl=${callback}`);
-  }
+  //
+  // 22/12/2026: khách KHÔNG còn bị đẩy sang /login ở đây — bài "Học thử" mở được không cần tài khoản. Máy chủ API quyết
+  // khách thấy gì; LearnPageClient hiện ổ khoá + mời đăng nhập cho bài khác, và tự chuyển sang /login khi khoá không có
+  // bài học thử nào.
   return (
     <>
       <ExamReturnBanner />

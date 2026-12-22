@@ -37,6 +37,8 @@ import NoteEmbed from '@/components/notes/extensions/NoteEmbed';
 import NoteDatabaseBlock from '@/components/notes/extensions/NoteDatabaseBlock';
 import NoteSyncedBlock from '@/components/notes/extensions/NoteSyncedBlock';
 import { notesApi, type NoteSapXepResult } from '@/lib/api';
+import { vungNgay } from '@/lib/dichKhu';
+import { dn } from '@/components/notes/dn';
 
 type Doc = Record<string, unknown>;
 
@@ -124,14 +126,14 @@ export default function NoteFormatDiff({
         try {
           editor.schema.nodeFromJSON(kq.doc).check();
         } catch (e) {
-          setTrangThai({ loai: 'loi', thongBao: `Kết quả AI không hợp lệ với trình soạn thảo (${(e as Error).message}). Trang giữ nguyên.` });
+          setTrangThai({ loai: 'loi', thongBao: dn('Kết quả AI không hợp lệ với trình soạn thảo ({0}). Trang giữ nguyên.', (e as Error).message) });
           return;
         }
         setTrangThai({ loai: 'xong', kq });
       })
       .catch((e: unknown) => {
         if (ctl.signal.aborted) return;
-        setTrangThai({ loai: 'loi', thongBao: (e as Error)?.message || 'AI chưa sắp xếp được trang.' });
+        setTrangThai({ loai: 'loi', thongBao: (e as Error)?.message || dn('AI chưa sắp xếp được trang.') });
       });
   }, [editor, noteId]);
 
@@ -172,18 +174,18 @@ export default function NoteFormatDiff({
   const tk = trangThai.loai === 'xong' ? trangThai.kq.thongKe : null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-stretch justify-center bg-black/50 p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="Sắp xếp lại trang bằng AI">
+    <div className="fixed inset-0 z-[70] flex items-stretch justify-center bg-black/50 p-0 sm:p-4" role="dialog" aria-modal="true" aria-label={dn('Sắp xếp lại trang bằng AI')}>
       <div className="flex h-full w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-950 sm:rounded-xl sm:border sm:border-slate-200 sm:dark:border-white/[0.08]">
         {/* Đầu */}
         <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-white/[0.08]">
           <Sparkles className="h-4 w-4 text-violet-500" aria-hidden />
-          <h2 className="flex-1 text-sm font-semibold text-slate-900 dark:text-slate-100">Sắp xếp lại trang</h2>
+          <h2 className="flex-1 text-sm font-semibold text-slate-900 dark:text-slate-100">{dn('Sắp xếp lại trang')}</h2>
           {tk && (
             <span className="hidden text-[11px] text-slate-500 dark:text-slate-400 sm:inline">
-              {[tk.muc && `${tk.muc} mục`, tk.bang && `${tk.bang} bảng`, tk.khoiCode && `${tk.khoiCode} khối code`].filter(Boolean).join(' · ')}
+              {[tk.muc && dn('{0} mục', tk.muc), tk.bang && dn('{0} bảng', tk.bang), tk.khoiCode && dn('{0} khối code', tk.khoiCode)].filter(Boolean).join(' · ')}
             </span>
           )}
-          <button type="button" onClick={onDong} disabled={dangGiu} aria-label="Đóng" className="rounded p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-white/[0.06]">
+          <button type="button" onClick={onDong} disabled={dangGiu} aria-label={dn('Đóng')} className="rounded p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-white/[0.06]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -193,14 +195,14 @@ export default function NoteFormatDiff({
             <Loader2 className="h-6 w-6 animate-spin text-violet-500 motion-reduce:animate-none" aria-hidden />
             <p className="text-sm text-slate-700 dark:text-slate-200" aria-live="polite">
               {trangThai.kyTu > 0
-                ? `AI đang viết lại… ${trangThai.kyTu.toLocaleString('vi-VN')} ký tự`
-                : 'AI đang đọc trang…'}
+                ? dn('AI đang viết lại… {0} ký tự', trangThai.kyTu.toLocaleString(vungNgay()))
+                : dn('AI đang đọc trang…')}
             </p>
             <p className="text-[12px] text-slate-500 dark:text-slate-400">
-              {giay}s · Trang của bạn chưa bị đổi gì. Trang dài có thể mất 1–2 phút.
+              {giay}{dn('s · Trang của bạn chưa bị đổi gì. Trang dài có thể mất 1–2 phút.')}
             </p>
             <button type="button" onClick={onDong} className="mt-2 rounded-md border border-slate-300 px-3 py-1.5 text-[12px] text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]">
-              Huỷ
+              {dn('Huỷ')}
             </button>
           </div>
         )}
@@ -211,10 +213,10 @@ export default function NoteFormatDiff({
             <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">{trangThai.thongBao}</p>
             <div className="flex gap-2">
               <button type="button" onClick={chay} className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-violet-700">
-                <RotateCcw className="h-3.5 w-3.5" /> Thử lại
+                <RotateCcw className="h-3.5 w-3.5" /> {dn('Thử lại')}
               </button>
               <button type="button" onClick={onDong} className="rounded-md border border-slate-300 px-3 py-1.5 text-[12px] text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]">
-                Đóng
+                {dn('Đóng')}
               </button>
             </div>
           </div>
@@ -227,7 +229,7 @@ export default function NoteFormatDiff({
                 {doiRoi && (
                   <p className="flex gap-1.5 font-medium">
                     <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-                    Trang vừa thay đổi kể từ lúc gửi cho AI (bạn hoặc người cùng sửa gõ thêm). Giữ bản mới sẽ bỏ các thay đổi đó — bấm &quot;Vẫn giữ&quot; nếu chắc, hoặc &quot;Chạy lại&quot;.
+                    {dn('Trang vừa thay đổi kể từ lúc gửi cho AI (bạn hoặc người cùng sửa gõ thêm). Giữ bản mới sẽ bỏ các thay đổi đó — bấm "Vẫn giữ" nếu chắc, hoặc "Chạy lại".')}
                   </p>
                 )}
                 {trangThai.kq.canhBao.map((c) => (
@@ -240,7 +242,7 @@ export default function NoteFormatDiff({
 
             {/* Điện thoại: tab chuyển. Màn rộng: hai cột. */}
             <div className="flex border-b border-slate-200 text-[12px] dark:border-white/[0.08] md:hidden" role="tablist">
-              {([['cu', 'Bản cũ'], ['moi', 'Bản mới']] as const).map(([k, nhan]) => (
+              {([['cu', dn('Bản cũ')], ['moi', dn('Bản mới')]] as const).map(([k, nhan]) => (
                 <button
                   key={k}
                   type="button"
@@ -255,31 +257,31 @@ export default function NoteFormatDiff({
             </div>
 
             <div className="grid min-h-0 flex-1 md:grid-cols-2 md:divide-x md:divide-slate-200 md:dark:divide-white/[0.08]">
-              <section className={`min-h-0 overflow-y-auto px-4 py-3 ${tab === 'cu' ? '' : 'hidden'} md:block`} aria-label="Bản cũ">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bản cũ</p>
+              <section className={`min-h-0 overflow-y-auto px-4 py-3 ${tab === 'cu' ? '' : 'hidden'} md:block`} aria-label={dn('Bản cũ')}>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{dn('Bản cũ')}</p>
                 <XemTruoc key={`cu-${luot}`} doc={docCu} subjectId={subjectId} />
               </section>
-              <section className={`min-h-0 overflow-y-auto px-4 py-3 ${tab === 'moi' ? '' : 'hidden'} md:block`} aria-label="Bản mới">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">Bản mới (AI đề xuất)</p>
+              <section className={`min-h-0 overflow-y-auto px-4 py-3 ${tab === 'moi' ? '' : 'hidden'} md:block`} aria-label={dn('Bản mới')}>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">{dn('Bản mới (AI đề xuất)')}</p>
                 <XemTruoc key={`moi-${luot}`} doc={trangThai.kq.doc} subjectId={subjectId} />
               </section>
             </div>
 
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 px-4 py-3 dark:border-white/[0.08]">
               <p className="mr-auto text-[11px] text-slate-500 dark:text-slate-400">
-                Giữ xong vẫn khôi phục được: nút &quot;Khôi phục bản cũ&quot;, Ctrl+Z, hoặc Lịch sử phiên bản.
+                {dn('Giữ xong vẫn khôi phục được: nút "Khôi phục bản cũ", Ctrl+Z, hoặc Lịch sử phiên bản.')}
               </p>
               {doiRoi && (
                 <button type="button" onClick={chay} disabled={dangGiu} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-slate-300 px-3 text-[12.5px] text-slate-700 hover:bg-slate-100 disabled:opacity-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]">
-                  <RotateCcw className="h-3.5 w-3.5" /> Chạy lại
+                  <RotateCcw className="h-3.5 w-3.5" /> {dn('Chạy lại')}
                 </button>
               )}
               <button type="button" onClick={onDong} disabled={dangGiu} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-slate-300 px-3 text-[12.5px] text-slate-700 hover:bg-slate-100 disabled:opacity-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]">
-                <Undo2 className="h-3.5 w-3.5" /> Hoàn tác (bỏ bản mới)
+                <Undo2 className="h-3.5 w-3.5" /> {dn('Hoàn tác (bỏ bản mới)')}
               </button>
               <button type="button" onClick={() => void giu()} disabled={dangGiu} className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-violet-600 px-3 text-[12.5px] font-medium text-white hover:bg-violet-700 disabled:opacity-50">
                 {dangGiu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
-                {doiRoi ? 'Vẫn giữ bản mới' : 'Giữ bản mới'}
+                {doiRoi ? dn('Vẫn giữ bản mới') : dn('Giữ bản mới')}
               </button>
             </div>
           </>

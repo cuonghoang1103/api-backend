@@ -13,9 +13,8 @@
 
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { phanGiaiCongKhai } from '../utils/diaChiMang.js';
 import { nanoid } from 'nanoid';
-import dns from 'node:dns/promises';
-import net from 'node:net';
 
 // ─── Folder CRUD ────────────────────────────────────────────
 
@@ -1124,75 +1123,16 @@ function decodeHtmlEntities(s: string): string {
     });
 }
 
-/** True if an IPv4 dotted string is in a private/reserved range. */
-function isPrivateV4(ip: string): boolean {
-  const p = ip.split('.').map(Number);
-  if (p.length !== 4 || p.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) {
-    return true; // malformed → treat as unsafe
-  }
-  const [a, b] = p;
-  if (a === 0 || a === 10 || a === 127) return true; // this-host / private / loopback
-  if (a === 169 && b === 254) return true; // link-local (incl. 169.254.169.254 metadata)
-  if (a === 172 && b >= 16 && b <= 31) return true; // private
-  if (a === 192 && b === 168) return true; // private
-  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT 100.64.0.0/10
-  if (a >= 224) return true; // multicast + reserved
-  return false;
-}
-
-/** True if a normalized IP literal (v4 or v6) is private/reserved. */
-function isPrivateIp(ipRaw: string): boolean {
-  const ip = ipRaw.replace(/^\[|\]$/g, '').toLowerCase();
-  const fam = net.isIP(ip);
-  if (fam === 4) return isPrivateV4(ip);
-  if (fam === 6) {
-    if (ip === '::1' || ip === '::') return true; // loopback / unspecified
-    if (ip.startsWith('fc') || ip.startsWith('fd')) return true; // unique-local
-    if (ip.startsWith('fe80')) return true; // link-local
-    const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(ip); // IPv4-mapped
-    if (mapped) return isPrivateV4(mapped[1]);
-    // ::ffff:a9fe:a9fe style (hex) — expand the last 32 bits to dotted v4
-    const hexMapped = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(ip);
-    if (hexMapped) {
-      const hi = parseInt(hexMapped[1], 16);
-      const lo = parseInt(hexMapped[2], 16);
-      return isPrivateV4(`${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`);
-    }
-    return false;
-  }
-  return true; // not a recognizable IP → unsafe
-}
-
 /**
  * SSRF guard. Throws if `hostname` is (or resolves to) a private/internal
- * address. Unlike the old string-only check, this:
- *   - handles IPv6 literals (brackets defeated the previous checks),
- *   - resolves DNS names and rejects if ANY resolved A/AAAA is private
- *     (blocks DNS-rebinding names + hosts pointing at cloud metadata),
- *   - covers 100.64/10 CGNAT and multicast/reserved ranges.
+ * address. Ranges and DNS rules live in utils/diaChiMang.ts (shared with the
+ * dubbing station).
  * Note: a determined attacker could still race DNS between this check and
  * fetch()'s own resolution (TOCTOU) — fully closing that needs IP pinning
  * via a custom dispatcher; tracked as a follow-up.
  */
 export async function assertPublicHost(hostname: string): Promise<void> {
-  const h = hostname.replace(/^\[|\]$/g, '').toLowerCase();
-  if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) {
-    throw new Error('blocked internal host');
-  }
-  if (net.isIP(h)) {
-    if (isPrivateIp(h)) throw new Error('blocked private ip');
-    return;
-  }
-  let addrs: Array<{ address: string }>;
-  try {
-    addrs = await dns.lookup(h, { all: true });
-  } catch {
-    throw new Error('dns resolution failed');
-  }
-  if (addrs.length === 0) throw new Error('no dns records');
-  for (const { address } of addrs) {
-    if (isPrivateIp(address)) throw new Error('host resolves to a private ip');
-  }
+  await phanGiaiCongKhai(hostname);
 }
 
 /**

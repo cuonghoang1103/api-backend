@@ -19,7 +19,7 @@ import GettingStartedCard from '@/components/work/onboarding/GettingStartedCard'
 import StartProjectButton from '@/components/work/onboarding/StartProjectButton';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import { CompleteSprintDialog } from '@/components/work/SprintDialogs';
-import { CREATE_ISSUE_EVENT, useLookups, useProject, useProjectRealtime, wk } from '@/components/work/hooks';
+import { CREATE_ISSUE_EVENT, useLookups, useProject, useProjectRealtime, wk, projectErrorTitle } from '@/components/work/hooks';
 import { AgentLeasesProvider, AssigneeKindFilter, assigneeKindOk, projectHasAgents, type AssigneeKind } from '@/components/work/agents/leases';
 import { BoardPageFiltersContext, FilterSection, type BoardPageFilters } from '@/components/work/board/extraFilters';
 import {
@@ -263,7 +263,7 @@ function BoardPageInner() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
   if (error || !config || !pid) {
-    return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} action={<StartProjectButton label={wt('common.startNewProject')} />} />;
+    return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} action={<StartProjectButton label={wt('common.startNewProject')} />} />;
   }
   return <BoardView config={config} pid={pid} slug={params.ws} />;
 }

@@ -149,7 +149,6 @@ const courseData = {
   // `documents: [{ title, url, mo_ta, loai, nhom }]` (có cấu trúc, 28/11/2026) ⇒ JSON vào cùng cột; web đọc bằng docTaiLieuKhoa().
   documentsNote: Array.isArray(c.documents) && c.documents.length ? JSON.stringify(c.documents) : (c.documentsNote ?? null),
   level: c.level ?? 'BEGINNER', language: c.language ?? 'Vietnamese',
-  accessType: 'FREE', isFree: true, price: 0,
   isFeatured: c.isFeatured ?? false,
   status: c.status ?? 'PUBLISHED', isPublished: (c.status ?? 'PUBLISHED') === 'PUBLISHED',
 };
@@ -160,10 +159,12 @@ const coverMap = COVER_MAP[cslug];
 if (coverMap && c.thumbnailUrl && coverMap !== c.thumbnailUrl) console.log(`  ⚠ covers.json thắng spec: ${coverMap} (spec: ${c.thumbnailUrl})`);
 const cover = coverMap ?? c.thumbnailUrl;
 if (cover) courseData.thumbnailUrl = cover;
+// CHỈ cho khoá MỚI. Trước 22/12/2026 ba cột này nằm trong bản patch ⇒ mỗi deploy đặt khoá về miễn phí, giá 0, đè lựa chọn admin.
+const QUYEN_KHOA_MOI = { accessType: 'FREE', isFree: true, price: 0 };
 if (!course) {
   console.log(`  + course "${c.title}" /${cslug} [${courseData.status}]`);
   if (APPLY) course = await prisma.course.create({
-    data: { ...courseData, slug: cslug, publishedAt: courseData.isPublished ? new Date() : null },
+    data: { ...courseData, ...QUYEN_KHOA_MOI, slug: cslug, publishedAt: courseData.isPublished ? new Date() : null },
     select: { id: true, slug: true, academyType: true },
   });
 } else {
@@ -308,7 +309,8 @@ if (course) {
         lessonType: normType(l.type), isFreePreview: l.isFreePreview ?? false, isPublished: l.isPublished ?? true,
         // Only set when present: re-seeding a lesson whose video has not been
         // rendered yet must NOT wipe a video attached in an earlier pass.
-        ...(headlineVideo ? { videoUrl: headlineVideo.url, videoDurationSeconds: headlineVideo.durationSeconds } : {}),
+        // Thời lượng do scripts/thoi-luong-seed.mjs ghi (ffprobe) — ở đây mà đặt 0 thì mỗi lần deploy số của bài nhảy về 0.
+        ...(headlineVideo ? { videoUrl: headlineVideo.url } : {}),
       };
       // LessonDetail carries the teaching notes (the on-camera script), the
       // quiz payload and the video pointer. All optional and patched, never

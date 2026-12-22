@@ -5399,7 +5399,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$\\ln$ requires a strictly positive argument: $3x+6\\gt0\\Rightarrow x\\gt-2$, i.e. $(-2,\\infty)$ — (iii). (The endpoint $-2$ is excluded because $\\ln0$ is undefined.)</div><div class=\"ml-vi\">Hàm $\\ln$ đòi hỏi biểu thức bên trong dương thực sự: $3x+6\\gt0\\Rightarrow x\\gt-2$, tức $(-2,\\infty)$ — (iii). (Loại điểm $-2$ vì $\\ln0$ không xác định.)</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q1.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q48.png"
         },
         {
           "kind": "MCQ",
@@ -5426,7 +5426,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Both points have the same $y$-coordinate, so the line is horizontal: $y=4$ (slope $0$).</div><div class=\"ml-vi\">Hai điểm có cùng tung độ nên đường thẳng nằm ngang: $y=4$ (hệ số góc bằng $0$).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q2.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q47.png"
         },
         {
           "kind": "MCQ",
@@ -5456,7 +5456,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Both functions are continuous at $x=\\pi$: $5\\cos2\\pi+16\\tan\\pi=5(1)+16(0)=5$.</div><div class=\"ml-vi\">Cả hai hàm đều liên tục tại $x=\\pi$: $5\\cos2\\pi+16\\tan\\pi=5(1)+16(0)=5$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q3.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q49.png"
         },
         {
           "kind": "MCQ",
@@ -5486,7 +5486,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">At $x=0$: the left limit is $\\sqrt{0}=0$ but $f(0)=3$ — a jump. At $x=3$: both one-sided limits are $0$, yet $f(3)$ is not defined by any branch — a removable discontinuity. So $f$ is discontinuous at $0$ and $3$.</div><div class=\"ml-vi\">Tại $x=0$: giới hạn trái là $\\sqrt{0}=0$ nhưng $f(0)=3$ — bước nhảy. Tại $x=3$: cả hai giới hạn một phía đều bằng $0$, nhưng $f(3)$ không được định nghĩa ở nhánh nào — gián đoạn khử được. Vậy $f$ gián đoạn tại $0$ và $3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q4.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q50.png"
         },
         {
           "kind": "MCQ",
@@ -5513,7 +5513,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$f(x+h)-f(x)=-(2xh+h^2)+3h$, so dividing by $h$ gives $-2x-h+3$.</div><div class=\"ml-vi\">$f(x+h)-f(x)=-(2xh+h^2)+3h$, chia cho $h$ được $-2x-h+3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q5.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q1.png"
         },
         {
           "kind": "MCQ",
@@ -5540,7 +5540,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">Quotient rule: $y'=\\dfrac{5(9x-2)-9(5x+7)}{(9x-2)^2}=\\dfrac{-73}{(9x-2)^2}$. At $x=1$ the denominator is $49$, so $y'(1)=-\\dfrac{73}{49}$.</div><div class=\"ml-vi\">Quy tắc thương: $y'=\\dfrac{5(9x-2)-9(5x+7)}{(9x-2)^2}=\\dfrac{-73}{(9x-2)^2}$. Tại $x=1$ mẫu bằng $49$, nên $y'(1)=-\\dfrac{73}{49}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q6.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q3.png"
         },
         {
           "kind": "MCQ",
@@ -5567,7 +5567,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Ground: $576-16t^2=0\\Rightarrow t^2=36\\Rightarrow t=6$ s. Velocity $v(t)=s'(t)=-32t$, so $v(6)=-192$ m/s (negative because the ball moves downward).</div><div class=\"ml-vi\">Chạm đất: $576-16t^2=0\\Rightarrow t^2=36\\Rightarrow t=6$ giây. Vận tốc $v(t)=s'(t)=-32t$, nên $v(6)=-192$ m/s (âm vì bóng đi xuống).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q7.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q2.png"
         },
         {
           "kind": "MCQ",
@@ -5594,7 +5594,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$y'=-2x(x^2-1)^{-2}$ and $y''=-2(x^2-1)^{-2}+8x^2(x^2-1)^{-3}$. At $x=2$ ($x^2-1=3$): $-\\dfrac{2}{9}+\\dfrac{32}{27}=\\dfrac{-6+32}{27}=\\dfrac{26}{27}$.</div><div class=\"ml-vi\">$y'=-2x(x^2-1)^{-2}$ và $y''=-2(x^2-1)^{-2}+8x^2(x^2-1)^{-3}$. Tại $x=2$ ($x^2-1=3$): $-\\dfrac{2}{9}+\\dfrac{32}{27}=\\dfrac{-6+32}{27}=\\dfrac{26}{27}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q8.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q5.png"
         },
         {
           "kind": "MCQ",
@@ -5621,7 +5621,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$4x^3y^4+4x^4y^3y'=0\\Rightarrow y'=-\\dfrac{y}{x}$. At $(2,1)$: $y'=-\\dfrac12$.</div><div class=\"ml-vi\">$4x^3y^4+4x^4y^3y'=0\\Rightarrow y'=-\\dfrac{y}{x}$. Tại $(2,1)$: $y'=-\\dfrac12$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q9.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q4.png"
         },
         {
           "kind": "MCQ",
@@ -5648,7 +5648,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">At $z=\\sqrt2$: $4y^2=36-18=18\\Rightarrow y=\\pm\\dfrac{3}{\\sqrt2}$. Differentiating, $8y\\dfrac{dy}{dt}+18z\\dfrac{dz}{dt}=0\\Rightarrow\\dfrac{dy}{dt}=-\\dfrac{18\\sqrt2\\cdot4}{8y}=\\mp6$ — magnitude $\\pm6$, i.e. (iv).</div><div class=\"ml-vi\">Tại $z=\\sqrt2$: $4y^2=36-18=18\\Rightarrow y=\\pm\\dfrac{3}{\\sqrt2}$. Đạo hàm: $8y\\dfrac{dy}{dt}+18z\\dfrac{dz}{dt}=0\\Rightarrow\\dfrac{dy}{dt}=-\\dfrac{18\\sqrt2\\cdot4}{8y}=\\mp6$ — độ lớn $\\pm6$, tức (iv).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q10.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q6.png"
         },
         {
           "kind": "MCQ",
@@ -5672,7 +5672,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Split at $x=\\pi$ where $\\sin x$ changes sign. $\\displaystyle\\int_{\\pi/2}^{\\pi}\\sin x\\,dx=1$ and $\\left|\\displaystyle\\int_{\\pi}^{4\\pi/3}\\sin x\\,dx\\right|=\\left|-\\cos\\dfrac{4\\pi}{3}+\\cos\\pi\\right|=0.5$. Total area $=1+0.5=1.5$.</div><div class=\"ml-vi\">Chia tại $x=\\pi$ nơi $\\sin x$ đổi dấu. $\\displaystyle\\int_{\\pi/2}^{\\pi}\\sin x\\,dx=1$ và $\\left|\\displaystyle\\int_{\\pi}^{4\\pi/3}\\sin x\\,dx\\right|=\\left|-\\cos\\dfrac{4\\pi}{3}+\\cos\\pi\\right|=0.5$. Tổng diện tích $=1+0.5=1.5$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q11.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q7.png"
         },
         {
           "kind": "MCQ",
@@ -5699,7 +5699,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=3x^2-6x=3x(x-2)$, critical points $x=0,2$. Values: $f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(3)=1$. So the maximum is $1$ and the minimum is $-3$.</div><div class=\"ml-vi\">$f'(x)=3x^2-6x=3x(x-2)$, điểm tới hạn $x=0,2$. Giá trị: $f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(3)=1$. Vậy GTLN là $1$ và GTNN là $-3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q12.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q8.png"
         },
         {
           "kind": "MCQ",
@@ -5726,7 +5726,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=6x^2-6x-12=6(x-2)(x+1)\\gt0$ exactly when $x\\lt-1$ or $x\\gt2$.</div><div class=\"ml-vi\">$f'(x)=6x^2-6x-12=6(x-2)(x+1)\\gt0$ đúng khi $x\\lt-1$ hoặc $x\\gt2$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q13.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q9.png"
         },
         {
           "kind": "MCQ",
@@ -5753,7 +5753,7 @@ export default {
             4
           ],
           "explanation": "<div class=\"ml-en\">Divide numerator and denominator by $x\\gt0$: $\\dfrac{\\sqrt{4+1/x^2}}{3-5/x}\\to\\dfrac{2}{3}$.</div><div class=\"ml-vi\">Chia tử và mẫu cho $x\\gt0$: $\\dfrac{\\sqrt{4+1/x^2}}{3-5/x}\\to\\dfrac{2}{3}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q14.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q10.png"
         },
         {
           "kind": "MCQ",
@@ -5780,7 +5780,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">With base $x$ and height $h=\\dfrac{8}{x^2}$, the surface area is $S=x^2+4xh=x^2+\\dfrac{32}{x}$. Then $S'=2x-\\dfrac{32}{x^2}=0\\Rightarrow x^3=16\\Rightarrow x=\\sqrt[3]{16}=2\\sqrt[3]{2}$ — (iii).</div><div class=\"ml-vi\">Với cạnh đáy $x$ và chiều cao $h=\\dfrac{8}{x^2}$, diện tích bề mặt là $S=x^2+4xh=x^2+\\dfrac{32}{x}$. Khi đó $S'=2x-\\dfrac{32}{x^2}=0\\Rightarrow x^3=16\\Rightarrow x=\\sqrt[3]{16}=2\\sqrt[3]{2}$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q15.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q11.png"
         },
         {
           "kind": "MCQ",
@@ -5807,7 +5807,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$f(x)=\\ln(x^2+4)-2x$, $f'(x)=\\dfrac{2x}{x^2+4}-2$. $f(2)=\\ln8-4=-1.92056$, $f'(2)=-1.5\\Rightarrow x_2=0.71963$. Then $f(x_2)=0.06878$, $f'(x_2)=-1.68143\\Rightarrow x_3\\approx0.76054$.</div><div class=\"ml-vi\">$f(x)=\\ln(x^2+4)-2x$, $f'(x)=\\dfrac{2x}{x^2+4}-2$. $f(2)=\\ln8-4=-1.92056$, $f'(2)=-1.5\\Rightarrow x_2=0.71963$. Tiếp: $f(x_2)=0.06878$, $f'(x_2)=-1.68143\\Rightarrow x_3\\approx0.76054$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q16.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q12.png"
         },
         {
           "kind": "MCQ",
@@ -5837,7 +5837,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">$\\Delta x=0.5$ and the left endpoints are $0,\\,0.5,\\,1,\\,1.5$: $0.5\\left(1+\\sqrt2+2+2\\sqrt2\\right)=0.5(7.2426)\\approx3.62$.</div><div class=\"ml-vi\">$\\Delta x=0.5$ và các điểm mút trái là $0,\\,0.5,\\,1,\\,1.5$: $0.5\\left(1+\\sqrt2+2+2\\sqrt2\\right)=0.5(7.2426)\\approx3.62$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q17.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q13.png"
         },
         {
           "kind": "MCQ",
@@ -5864,7 +5864,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Swapping the limits changes the sign: $\\displaystyle\\int_6^4 f=-\\displaystyle\\int_4^6 f=-\\dfrac{6}{57}$.</div><div class=\"ml-vi\">Đổi cận thì đổi dấu: $\\displaystyle\\int_6^4 f=-\\displaystyle\\int_4^6 f=-\\dfrac{6}{57}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q18.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q14.png"
         },
         {
           "kind": "MCQ",
@@ -5891,7 +5891,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">By the Fundamental Theorem plus the chain rule: $g'(x)=f(\\sin x)\\cdot(\\sin x)'=\\dfrac{\\sin^5x+4\\sin x}{e^{5\\sin x}}\\cos x$ — (iii).</div><div class=\"ml-vi\">Theo định lý cơ bản kết hợp quy tắc dây chuyền: $g'(x)=f(\\sin x)\\cdot(\\sin x)'=\\dfrac{\\sin^5x+4\\sin x}{e^{5\\sin x}}\\cos x$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q19.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q15.png"
         },
         {
           "kind": "MCQ",
@@ -5921,7 +5921,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$f_{avg}=\\dfrac{1}{3}\\displaystyle\\int_0^3(x^2-1)dx=\\dfrac13\\left[\\dfrac{x^3}{3}-x\\right]_0^3=\\dfrac13(9-3)=2$.</div><div class=\"ml-vi\">$f_{tb}=\\dfrac{1}{3}\\displaystyle\\int_0^3(x^2-1)dx=\\dfrac13\\left[\\dfrac{x^3}{3}-x\\right]_0^3=\\dfrac13(9-3)=2$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q20.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q16.png"
         },
         {
           "kind": "MCQ",
@@ -5948,7 +5948,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">$\\displaystyle\\int8(y-9)^{-3}dy=8\\cdot\\dfrac{(y-9)^{-2}}{-2}+C=-\\dfrac{4}{(y-9)^2}+C$ — (i).</div><div class=\"ml-vi\">$\\displaystyle\\int8(y-9)^{-3}dy=8\\cdot\\dfrac{(y-9)^{-2}}{-2}+C=-\\dfrac{4}{(y-9)^2}+C$ — (i).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q21.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q17.png"
         },
         {
           "kind": "MCQ",
@@ -5975,7 +5975,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">Two integrations by parts give $\\displaystyle\\int x^2e^{-2x}dx=e^{-2x}\\!\\left(-\\dfrac{x^2}{2}-\\dfrac{x}{2}-\\dfrac14\\right)+C$; multiplying by 4: $-e^{-2x}(2x^2+2x+1)+C$ — (iv). (Check by differentiating.)</div><div class=\"ml-vi\">Tích phân từng phần hai lần cho $\\displaystyle\\int x^2e^{-2x}dx=e^{-2x}\\!\\left(-\\dfrac{x^2}{2}-\\dfrac{x}{2}-\\dfrac14\\right)+C$; nhân 4: $-e^{-2x}(2x^2+2x+1)+C$ — (iv). (Kiểm tra bằng cách đạo hàm.)</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q22.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q19.png"
         },
         {
           "kind": "MCQ",
@@ -5999,7 +5999,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">Simpson's rule pairs consecutive subintervals into parabolic arcs, so $n$ must be even.</div><div class=\"ml-vi\">Quy tắc Simpson ghép từng cặp khoảng liên tiếp thành cung parabol, nên $n$ phải chẵn.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q23.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q18.png"
         },
         {
           "kind": "MCQ",
@@ -6023,7 +6023,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">(i) and (ii) are $p$-integrals with $p=2$ and $p=\\dfrac32$, both $\\gt1$, hence convergent. (iii) splits as $\\displaystyle\\int_1^\\infty\\dfrac{dx}{x}+\\displaystyle\\int_1^\\infty e^{-2x}dx$; the first piece is the harmonic ($p=1$) integral, which diverges.</div><div class=\"ml-vi\">(i) và (ii) là tích phân dạng $p$ với $p=2$ và $p=\\dfrac32$, đều $\\gt1$ nên hội tụ. (iii) tách thành $\\displaystyle\\int_1^\\infty\\dfrac{dx}{x}+\\displaystyle\\int_1^\\infty e^{-2x}dx$; phần đầu là tích phân điều hoà ($p=1$) nên phân kỳ.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q24.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q21.png"
         },
         {
           "kind": "MCQ",
@@ -6050,7 +6050,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">In reduced form every pivot must be the only nonzero entry in its column. Only (ii) satisfies this; (i), (iii) and (iv) still have nonzero entries above a pivot.</div><div class=\"ml-vi\">Ở dạng rút gọn, mỗi phần tử trụ phải là phần tử khác 0 duy nhất trong cột của nó. Chỉ (ii) thoả; (i), (iii) và (iv) vẫn còn số khác 0 phía trên một trụ.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q25.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q20.png"
         },
         {
           "kind": "MCQ",
@@ -6080,7 +6080,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Subtracting the first equation from the second gives $y=\\dfrac12$, hence $x-z=\\dfrac32$. The third equation reads $-(x-z)+3y=m$, i.e. $-\\dfrac32+\\dfrac32=m\\Rightarrow m=0$. So the system is consistent only for $m=0$ and has no solution for every other $m$.</div><div class=\"ml-vi\">Lấy phương trình thứ hai trừ phương trình đầu được $y=\\dfrac12$, suy ra $x-z=\\dfrac32$. Phương trình thứ ba là $-(x-z)+3y=m$, tức $-\\dfrac32+\\dfrac32=m\\Rightarrow m=0$. Vậy hệ chỉ tương thích khi $m=0$, và vô nghiệm với mọi $m$ khác.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q26.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q23.png"
         },
         {
           "kind": "MCQ",
@@ -6110,7 +6110,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Equation 2 minus equation 1 gives $y-z=1$. Equation 3 minus twice equation 1 gives $-y+4z=-1$. Adding: $3z=0\\Rightarrow z=0$.</div><div class=\"ml-vi\">Phương trình 2 trừ phương trình 1 được $y-z=1$. Phương trình 3 trừ 2 lần phương trình 1 được $-y+4z=-1$. Cộng lại: $3z=0\\Rightarrow z=0$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q27.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q24.png"
         },
         {
           "kind": "MCQ",
@@ -6137,7 +6137,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Note $z=2x$, so $\\operatorname{span}\\{x,y,z\\}=\\operatorname{span}\\{x,y\\}$. Solving $ax+by=v$: the third coordinate gives $2a=6\\Rightarrow a=3$, the first gives $b=-2$, but then the second is $3+6(-2)=-9\\neq9$. No combination exists.</div><div class=\"ml-vi\">Chú ý $z=2x$ nên $\\operatorname{span}\\{x,y,z\\}=\\operatorname{span}\\{x,y\\}$. Giải $ax+by=v$: toạ độ thứ ba cho $2a=6\\Rightarrow a=3$, toạ độ đầu cho $b=-2$, nhưng khi đó toạ độ thứ hai là $3+6(-2)=-9\\neq9$. Vậy không tồn tại tổ hợp.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q28.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q22.png"
         },
         {
           "kind": "MCQ",
@@ -6161,7 +6161,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">Write $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$; then $3A-2A^{T}=\\begin{bmatrix}a&3b-2c\\\\3c-2b&d\\end{bmatrix}$. Matching: $a=2$, $d=0$, $3b-2c=4$, $3c-2b=-1\\Rightarrow b=2,\\ c=1$ — (ii).</div><div class=\"ml-vi\">Viết $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$; khi đó $3A-2A^{T}=\\begin{bmatrix}a&3b-2c\\\\3c-2b&d\\end{bmatrix}$. Đồng nhất: $a=2$, $d=0$, $3b-2c=4$, $3c-2b=-1\\Rightarrow b=2,\\ c=1$ — (ii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q29.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q25.png"
         },
         {
           "kind": "MCQ",
@@ -6185,7 +6185,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">(i) is false — a singular $A\\neq0$ has nonzero null vectors, e.g. $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$, $x=(0,1)$. (ii) is true by linearity: $Ax_1-Ax_2=b-b=0$.</div><div class=\"ml-vi\">(i) sai — ma trận suy biến $A\\neq0$ vẫn có vectơ khác 0 trong hạt nhân, ví dụ $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$, $x=(0,1)$. (ii) đúng theo tính tuyến tính: $Ax_1-Ax_2=b-b=0$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q30.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q26.png"
         },
         {
           "kind": "MCQ",
@@ -6209,7 +6209,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">By induction $A^{n}=\\begin{bmatrix}1&n\\\\0&1\\end{bmatrix}$ (a shear composes additively), so $A^{10}=\\begin{bmatrix}1&10\\\\0&1\\end{bmatrix}$ — (i).</div><div class=\"ml-vi\">Bằng quy nạp, $A^{n}=\\begin{bmatrix}1&n\\\\0&1\\end{bmatrix}$ (phép trượt cộng dồn), nên $A^{10}=\\begin{bmatrix}1&10\\\\0&1\\end{bmatrix}$ — (i).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q31.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q27.png"
         },
         {
           "kind": "MCQ",
@@ -6236,7 +6236,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">The coefficient matrix has $\\det=15-16=-1$, so its inverse is $-\\begin{bmatrix}5&-4\\\\-4&3\\end{bmatrix}=\\begin{bmatrix}-5&4\\\\4&-3\\end{bmatrix}$, giving $x=-5a+4b$, $y=4a-3b$ — (ii).</div><div class=\"ml-vi\">Ma trận hệ số có $\\det=15-16=-1$ nên nghịch đảo là $-\\begin{bmatrix}5&-4\\\\-4&3\\end{bmatrix}=\\begin{bmatrix}-5&4\\\\4&-3\\end{bmatrix}$, cho $x=-5a+4b$, $y=4a-3b$ — (ii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q32.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q28.png"
         },
         {
           "kind": "MCQ",
@@ -6263,7 +6263,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$(1,0)=(2,1)-(1,1)$, so by linearity $T(1,0)=(4,3)-(2,3)=(2,0)$.</div><div class=\"ml-vi\">$(1,0)=(2,1)-(1,1)$ nên theo tính tuyến tính $T(1,0)=(4,3)-(2,3)=(2,0)$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q33.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q29.png"
         },
         {
           "kind": "MCQ",
@@ -6290,7 +6290,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Rotation by $\\pi/2$ sends $(x,y)\\mapsto(-y,x)$; reflecting in $y=x$ swaps coordinates: $(-y,x)\\mapsto(x,-y)$. That is exactly reflection in the $x$-axis.</div><div class=\"ml-vi\">Phép quay $\\pi/2$ biến $(x,y)\\mapsto(-y,x)$; đối xứng qua $y=x$ hoán vị hai toạ độ: $(-y,x)\\mapsto(x,-y)$. Đó chính là phép đối xứng qua trục $Ox$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q34.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q30.png"
         },
         {
           "kind": "MCQ",
@@ -6317,7 +6317,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">(i) $\\det(-A)=(-1)^3\\det A=-\\det A$ for $n=3$ — true. (ii) Two equal rows always force $\\det=0$ — true. (iii) is false: e.g. $\\begin{bmatrix}1&2&3\\\\2&4&6\\\\0&0&1\\end{bmatrix}$ has $\\det=0$ with no two equal rows.</div><div class=\"ml-vi\">(i) $\\det(-A)=(-1)^3\\det A=-\\det A$ với $n=3$ — đúng. (ii) Hai hàng bằng nhau luôn khiến $\\det=0$ — đúng. (iii) sai: ví dụ $\\begin{bmatrix}1&2&3\\\\2&4&6\\\\0&0&1\\end{bmatrix}$ có $\\det=0$ nhưng không có hai hàng bằng nhau.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q35.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q31.png"
         },
         {
           "kind": "MCQ",
@@ -6344,7 +6344,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">The second factor has identical first and third columns, so its determinant is $0$. Then $\\det A=\\det(\\text{first})\\cdot0=0$ for every $m$, and $A$ is never invertible.</div><div class=\"ml-vi\">Thừa số thứ hai có cột 1 và cột 3 giống hệt nhau nên định thức bằng $0$. Do đó $\\det A=\\det(\\text{thừa số đầu})\\cdot0=0$ với mọi $m$, và $A$ không bao giờ khả nghịch.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q36.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q32.png"
         },
         {
           "kind": "MCQ",
@@ -6368,7 +6368,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$\\det(AA^{T})=(\\det A)^2$ and $\\det(3I)=3^3=27$, so $(\\det A)^2=27\\Rightarrow\\det A=\\pm3\\sqrt3$ — (iii).</div><div class=\"ml-vi\">$\\det(AA^{T})=(\\det A)^2$ và $\\det(3I)=3^3=27$, nên $(\\det A)^2=27\\Rightarrow\\det A=\\pm3\\sqrt3$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q37.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q33.png"
         },
         {
           "kind": "MCQ",
@@ -6392,7 +6392,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$\\det(A-4I)=13\\neq0$ and $\\det(A-5I)=26\\neq0$, so neither 4 nor 5 is an eigenvalue. (The characteristic polynomial is $-\\lambda^3+12\\lambda^2-34\\lambda+21$, whose roots are $3$ and $\\dfrac{9\\pm\\sqrt{53}}{2}$.)</div><div class=\"ml-vi\">$\\det(A-4I)=13\\neq0$ và $\\det(A-5I)=26\\neq0$ nên cả 4 lẫn 5 đều không phải trị riêng. (Đa thức đặc trưng là $-\\lambda^3+12\\lambda^2-34\\lambda+21$, nghiệm là $3$ và $\\dfrac{9\\pm\\sqrt{53}}{2}$.)</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q38.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q34.png"
         },
         {
           "kind": "MCQ",
@@ -6416,7 +6416,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Expanding along the first column, $c(x)=(x-1)\\left[(x-2)(x-1)+1\\right]=(x-1)(x^2-3x+3)$ — (iii).</div><div class=\"ml-vi\">Khai triển theo cột đầu: $c(x)=(x-1)\\left[(x-2)(x-1)+1\\right]=(x-1)(x^2-3x+3)$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q39.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q35.png"
         },
         {
           "kind": "MCQ",
@@ -6440,7 +6440,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">For $Q$: $x=3\\Rightarrow t=1$, and then $y=-1+2=1$ ✓, $z=1+3=4$ ✓. For $P$: $t=-1$ gives $y=-3\\neq2$. For $R$: $t=0$ gives $y=-1\\neq1$. Only $Q$ lies on the line.</div><div class=\"ml-vi\">Với $Q$: $x=3\\Rightarrow t=1$, khi đó $y=-1+2=1$ ✓, $z=1+3=4$ ✓. Với $P$: $t=-1$ cho $y=-3\\neq2$. Với $R$: $t=0$ cho $y=-1\\neq1$. Chỉ $Q$ nằm trên đường thẳng.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q40.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q36.png"
         },
         {
           "kind": "MCQ",
@@ -6464,7 +6464,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$\\operatorname{proj}_{\\vec v}\\vec u=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec v\\|^2}\\vec v=\\dfrac{3}{5}(0,2,1)=\\left(0,\\dfrac65,\\dfrac35\\right)$; the second coordinate is $\\dfrac65$.</div><div class=\"ml-vi\">$\\operatorname{proj}_{\\vec v}\\vec u=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec v\\|^2}\\vec v=\\dfrac{3}{5}(0,2,1)=\\left(0,\\dfrac65,\\dfrac35\\right)$; toạ độ thứ hai là $\\dfrac65$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q41.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q38.png"
         },
         {
           "kind": "MCQ",
@@ -6488,7 +6488,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">A point of the given line is $P=(1+2t,2-3t,t)$ with direction $d=(2,-3,1)$. Perpendicularity means $\\overrightarrow{OP}\\cdot d=0$: $2(1+2t)-3(2-3t)+t=14t-4=0\\Rightarrow t=\\dfrac27$, giving $\\overrightarrow{OP}=\\left(\\dfrac{11}{7},\\dfrac87,\\dfrac27\\right)\\parallel(11,8,2)$.</div><div class=\"ml-vi\">Một điểm trên đường thẳng đã cho là $P=(1+2t,2-3t,t)$ với vectơ chỉ phương $d=(2,-3,1)$. Điều kiện vuông góc: $\\overrightarrow{OP}\\cdot d=0$: $2(1+2t)-3(2-3t)+t=14t-4=0\\Rightarrow t=\\dfrac27$, cho $\\overrightarrow{OP}=\\left(\\dfrac{11}{7},\\dfrac87,\\dfrac27\\right)\\parallel(11,8,2)$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q42.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q37.png"
         },
         {
           "kind": "MCQ",
@@ -6515,7 +6515,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">The matrix of $T$ is $M=\\begin{bmatrix}2&1&0\\\\2&-1&0\\\\1&0&1\\end{bmatrix}$ with $\\det M=-4$. The original parallelepiped has volume $\\left|\\det[u\\ v\\ w]\\right|=2$, and a linear map scales volume by $|\\det M|$: $4\\times2=8$.</div><div class=\"ml-vi\">Ma trận của $T$ là $M=\\begin{bmatrix}2&1&0\\\\2&-1&0\\\\1&0&1\\end{bmatrix}$ với $\\det M=-4$. Khối hộp ban đầu có thể tích $\\left|\\det[u\\ v\\ w]\\right|=2$, và ánh xạ tuyến tính nhân thể tích với $|\\det M|$: $4\\times2=8$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q43.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q39.png"
         },
         {
           "kind": "MCQ",
@@ -6542,7 +6542,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">The matrix is $\\dfrac{1}{34}\\begin{bmatrix}25&15\\\\15&9\\end{bmatrix}$ with trace $1$ and determinant $0$ — the signature of a projection (a reflection would have trace $0$, determinant $-1$). Its image is spanned by $(5,3)$, the line $y=\\dfrac{3}{5}x$, i.e. $3x-5y=0$.</div><div class=\"ml-vi\">Ma trận là $\\dfrac{1}{34}\\begin{bmatrix}25&15\\\\15&9\\end{bmatrix}$ với vết bằng $1$ và định thức bằng $0$ — đặc trưng của phép chiếu (phép đối xứng sẽ có vết $0$, định thức $-1$). Ảnh của nó sinh bởi $(5,3)$, tức đường thẳng $y=\\dfrac{3}{5}x$, hay $3x-5y=0$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q44.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q40.png"
         },
         {
           "kind": "MCQ",
@@ -6569,7 +6569,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Write $(1,2,t)=a(1,3,4)+b(0,2,2)$. The first coordinate gives $a=1$; the second gives $3+2b=2\\Rightarrow b=-\\dfrac12$; then $t=4+2\\!\\left(-\\dfrac12\\right)=3$.</div><div class=\"ml-vi\">Viết $(1,2,t)=a(1,3,4)+b(0,2,2)$. Toạ độ đầu cho $a=1$; toạ độ thứ hai cho $3+2b=2\\Rightarrow b=-\\dfrac12$; suy ra $t=4+2\\!\\left(-\\dfrac12\\right)=3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q45.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q41.png"
         },
         {
           "kind": "MCQ",
@@ -6596,7 +6596,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">From the first coordinate $a=1$; the third gives $2+b=3\\Rightarrow b=1$. But then the fourth coordinate is $1-2=-1\\neq4$, so no combination works for any $t$.</div><div class=\"ml-vi\">Từ toạ độ đầu, $a=1$; toạ độ thứ ba cho $2+b=3\\Rightarrow b=1$. Nhưng khi đó toạ độ thứ tư là $1-2=-1\\neq4$, nên không có $t$ nào thoả.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q46.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q42.png"
         },
         {
           "kind": "MCQ",
@@ -6620,7 +6620,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$[a,b,a-b]=a[1,0,1]+b[0,1,-1]$, and those two vectors are independent, so (i) is a basis ($\\dim U=2$). (ii) is too small; (iii) is dependent (its second vector is $-1$ times the first).</div><div class=\"ml-vi\">$[a,b,a-b]=a[1,0,1]+b[0,1,-1]$, và hai vectơ này độc lập nên (i) là cơ sở ($\\dim U=2$). (ii) quá ít; (iii) phụ thuộc (vectơ thứ hai bằng $-1$ lần vectơ đầu).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q47.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q43.png"
         },
         {
           "kind": "MCQ",
@@ -6644,7 +6644,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">(i) is obtained from $\\{u,v,w\\}$ by an elementary operation ($v\\mapsto v-w$), which preserves independence. (ii) is dependent: $(u-v)+(u+v)=2u$, so the four vectors satisfy a nontrivial relation.</div><div class=\"ml-vi\">(i) nhận được từ $\\{u,v,w\\}$ bằng một phép biến đổi sơ cấp ($v\\mapsto v-w$), bảo toàn tính độc lập. (ii) phụ thuộc: $(u-v)+(u+v)=2u$, nên bốn vectơ có một hệ thức không tầm thường.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q48.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q44.png"
         },
         {
           "kind": "MCQ",
@@ -6668,7 +6668,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Orthogonality with $[-2,1,0]$ gives $-2+a=0\\Rightarrow a=2$; with $[1,2,3]$: $1+2a+3b=0\\Rightarrow b=-\\dfrac53$. Hence $a-b=2+\\dfrac53=\\dfrac{11}{3}$.</div><div class=\"ml-vi\">Trực giao với $[-2,1,0]$ cho $-2+a=0\\Rightarrow a=2$; với $[1,2,3]$: $1+2a+3b=0\\Rightarrow b=-\\dfrac53$. Vậy $a-b=2+\\dfrac53=\\dfrac{11}{3}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q49.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q45.png"
         },
         {
           "kind": "MCQ",
@@ -6695,7 +6695,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">Rank–nullity for a matrix with 5 columns: $\\operatorname{rank}+\\dim\\operatorname{Null}=5\\Rightarrow\\operatorname{rank}=5-4=1$.</div><div class=\"ml-vi\">Định lý hạng–số khuyết với ma trận 5 cột: $\\operatorname{rank}+\\dim\\operatorname{Null}=5\\Rightarrow\\operatorname{rank}=5-4=1$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q50.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q46.png"
         }
       ]
     },
@@ -12100,7 +12100,7 @@ export default {
           "prompt": "Evaluate $\\lim_{x\\to 2}\\dfrac{x^2-4}{x^2-3x+2}$.|||Tính $\\lim_{x\\to 2}\\dfrac{x^2-4}{x^2-3x+2}$.",
           "options": [
             {
-              "text": "4|||4"
+              "text": "$\\infty$|||$\\infty$"
             },
             {
               "text": "1|||1"
@@ -12109,14 +12109,14 @@ export default {
               "text": "0|||0"
             },
             {
-              "text": "$\\infty$|||$\\infty$"
+              "text": "4|||4"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">Both numerator and denominator vanish at $x=2$, so factor first: $\\dfrac{(x-2)(x+2)}{(x-2)(x-1)}=\\dfrac{x+2}{x-1}$ for $x\\ne 2$. Letting $x\\to 2$ gives $\\dfrac{4}{1}=4$.</div><div class=\"ml-vi\">Cả tử và mẫu đều bằng 0 tại $x=2$ nên phải phân tích thành nhân tử trước: $\\dfrac{(x-2)(x+2)}{(x-2)(x-1)}=\\dfrac{x+2}{x-1}$ với $x\\ne 2$. Cho $x\\to 2$ được $\\dfrac{4}{1}=4$.</div>"
         },
@@ -12132,10 +12132,10 @@ export default {
               "text": "3|||3"
             },
             {
-              "text": "0|||0"
+              "text": "$\\infty$|||$\\infty$"
             },
             {
-              "text": "$\\infty$|||$\\infty$"
+              "text": "0|||0"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12152,23 +12152,23 @@ export default {
           "prompt": "Evaluate $\\lim_{x\\to 0}\\dfrac{\\sin 5x}{3x}$.|||Tính $\\lim_{x\\to 0}\\dfrac{\\sin 5x}{3x}$.",
           "options": [
             {
-              "text": "$\\dfrac53$|||$\\dfrac53$"
+              "text": "0|||0"
             },
             {
               "text": "$\\dfrac35$|||$\\dfrac35$"
             },
             {
-              "text": "1|||1"
+              "text": "$\\dfrac53$|||$\\dfrac53$"
             },
             {
-              "text": "0|||0"
+              "text": "1|||1"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Rewrite as $\\dfrac{5}{3}\\cdot\\dfrac{\\sin 5x}{5x}$. Since $\\lim_{u\\to0}\\dfrac{\\sin u}{u}=1$ with $u=5x$, the limit is $\\dfrac53$.</div><div class=\"ml-vi\">Viết lại thành $\\dfrac{5}{3}\\cdot\\dfrac{\\sin 5x}{5x}$. Vì $\\lim_{u\\to0}\\dfrac{\\sin u}{u}=1$ với $u=5x$ nên giới hạn bằng $\\dfrac53$.</div>"
         },
@@ -12178,13 +12178,13 @@ export default {
           "prompt": "Find the value of $a$ so that $f(x)=\\begin{cases}x^2+a & \\text{if } x\\lt 1\\\\ 3x-2 & \\text{if } x\\ge 1\\end{cases}$ is continuous at $x=1$.|||Tìm giá trị của $a$ để hàm $f(x)=\\begin{cases}x^2+a & \\text{nếu } x\\lt 1\\\\ 3x-2 & \\text{nếu } x\\ge 1\\end{cases}$ liên tục tại $x=1$.",
           "options": [
             {
-              "text": "0|||0"
-            },
-            {
               "text": "1|||1"
             },
             {
               "text": "-1|||-1"
+            },
+            {
+              "text": "0|||0"
             },
             {
               "text": "2|||2"
@@ -12194,7 +12194,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Continuity at $x=1$ requires the two one-sided limits to agree with $f(1)$: $\\lim_{x\\to1^-}f(x)=1+a$ and $f(1)=3(1)-2=1$. So $1+a=1$, giving $a=0$.</div><div class=\"ml-vi\">Liên tục tại $x=1$ đòi hỏi hai giới hạn một phía bằng $f(1)$: $\\lim_{x\\to1^-}f(x)=1+a$ và $f(1)=3(1)-2=1$. Vậy $1+a=1$, suy ra $a=0$.</div>"
         },
@@ -12207,13 +12207,13 @@ export default {
               "text": "$\\dfrac16$|||$\\dfrac16$"
             },
             {
+              "text": "$\\dfrac19$|||$\\dfrac19$"
+            },
+            {
               "text": "$\\dfrac13$|||$\\dfrac13$"
             },
             {
               "text": "0|||0"
-            },
-            {
-              "text": "$\\dfrac19$|||$\\dfrac19$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12230,13 +12230,13 @@ export default {
           "prompt": "Evaluate $\\lim_{x\\to 0^-}\\dfrac{|x|}{x}$.|||Tính $\\lim_{x\\to 0^-}\\dfrac{|x|}{x}$.",
           "options": [
             {
+              "text": "0|||0"
+            },
+            {
               "text": "-1|||-1"
             },
             {
               "text": "1|||1"
-            },
-            {
-              "text": "0|||0"
             },
             {
               "text": "The limit does not exist|||Giới hạn không tồn tại"
@@ -12246,7 +12246,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">For $x\\lt 0$ we have $|x|=-x$, so the quotient is $\\dfrac{-x}{x}=-1$ for every such $x$; the one-sided limit is $-1$. (The two-sided limit does not exist, because the right-hand limit is $+1$ — but the question asks only for the left one.)</div><div class=\"ml-vi\">Với $x\\lt 0$ thì $|x|=-x$ nên thương bằng $\\dfrac{-x}{x}=-1$ với mọi $x$ như vậy; giới hạn một phía bằng $-1$. (Giới hạn hai phía không tồn tại vì giới hạn phải bằng $+1$ — nhưng câu hỏi chỉ hỏi giới hạn trái.)</div>"
         },
@@ -12259,13 +12259,13 @@ export default {
               "text": "$4e$|||$4e$"
             },
             {
-              "text": "$3e$|||$3e$"
+              "text": "$4e^2$|||$4e^2$"
             },
             {
               "text": "$e$|||$e$"
             },
             {
-              "text": "$4e^2$|||$4e^2$"
+              "text": "$3e$|||$3e$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12285,10 +12285,10 @@ export default {
               "text": "$\\dfrac18$|||$\\dfrac18$"
             },
             {
-              "text": "$\\dfrac14$|||$\\dfrac14$"
+              "text": "$-\\dfrac18$|||$-\\dfrac18$"
             },
             {
-              "text": "$-\\dfrac18$|||$-\\dfrac18$"
+              "text": "$\\dfrac14$|||$\\dfrac14$"
             },
             {
               "text": "$\\dfrac{1}{16}$|||$\\dfrac{1}{16}$"
@@ -12308,23 +12308,23 @@ export default {
           "prompt": "Let $y=\\sqrt{x^2+1}$. Find $y'(2)$.|||Cho $y=\\sqrt{x^2+1}$. Tính $y'(2)$.",
           "options": [
             {
-              "text": "$\\dfrac{2}{\\sqrt5}$|||$\\dfrac{2}{\\sqrt5}$"
+              "text": "$\\dfrac{4}{\\sqrt5}$|||$\\dfrac{4}{\\sqrt5}$"
             },
             {
               "text": "$\\dfrac{1}{\\sqrt5}$|||$\\dfrac{1}{\\sqrt5}$"
             },
             {
-              "text": "$\\dfrac{4}{\\sqrt5}$|||$\\dfrac{4}{\\sqrt5}$"
+              "text": "$\\sqrt5$|||$\\sqrt5$"
             },
             {
-              "text": "$\\sqrt5$|||$\\sqrt5$"
+              "text": "$\\dfrac{2}{\\sqrt5}$|||$\\dfrac{2}{\\sqrt5}$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">Chain rule: $y'=\\dfrac{x}{\\sqrt{x^2+1}}$. At $x=2$: $\\dfrac{2}{\\sqrt5}$.</div><div class=\"ml-vi\">Quy tắc dây chuyền: $y'=\\dfrac{x}{\\sqrt{x^2+1}}$. Tại $x=2$: $\\dfrac{2}{\\sqrt5}$.</div>"
         },
@@ -12334,13 +12334,13 @@ export default {
           "prompt": "The curve $x^2+xy+y^2=7$ passes through $(1,2)$. Find $\\dfrac{dy}{dx}$ at that point.|||Đường cong $x^2+xy+y^2=7$ đi qua điểm $(1,2)$. Tính $\\dfrac{dy}{dx}$ tại điểm đó.",
           "options": [
             {
+              "text": "$\\dfrac45$|||$\\dfrac45$"
+            },
+            {
               "text": "$-\\dfrac45$|||$-\\dfrac45$"
             },
             {
               "text": "$-\\dfrac54$|||$-\\dfrac54$"
-            },
-            {
-              "text": "$\\dfrac45$|||$\\dfrac45$"
             },
             {
               "text": "$-\\dfrac13$|||$-\\dfrac13$"
@@ -12350,7 +12350,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Differentiate implicitly: $2x+y+xy'+2yy'=0$, so $y'=-\\dfrac{2x+y}{x+2y}$. At $(1,2)$: $-\\dfrac{2+2}{1+4}=-\\dfrac45$.</div><div class=\"ml-vi\">Đạo hàm hai vế theo ẩn: $2x+y+xy'+2yy'=0$, suy ra $y'=-\\dfrac{2x+y}{x+2y}$. Tại $(1,2)$: $-\\dfrac{2+2}{1+4}=-\\dfrac45$.</div>"
         },
@@ -12359,6 +12359,9 @@ export default {
           "points": 1,
           "prompt": "Let $f(x)=\\sin 2x$. Find $f''\\left(\\dfrac{\\pi}{4}\\right)$.|||Cho $f(x)=\\sin 2x$. Tính $f''\\left(\\dfrac{\\pi}{4}\\right)$.",
           "options": [
+            {
+              "text": "0|||0"
+            },
             {
               "text": "-4|||-4"
             },
@@ -12369,14 +12372,11 @@ export default {
               "text": "-2|||-2"
             },
             {
-              "text": "0|||0"
-            },
-            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=2\\cos 2x$ and $f''(x)=-4\\sin 2x$. At $x=\\dfrac{\\pi}{4}$: $-4\\sin\\dfrac{\\pi}{2}=-4$.</div><div class=\"ml-vi\">$f'(x)=2\\cos 2x$ và $f''(x)=-4\\sin 2x$. Tại $x=\\dfrac{\\pi}{4}$: $-4\\sin\\dfrac{\\pi}{2}=-4$.</div>"
         },
@@ -12386,23 +12386,23 @@ export default {
           "prompt": "Use the linearization of $f(x)=\\sqrt{x}$ at $a=4$ to estimate $\\sqrt{4.02}$.|||Dùng xấp xỉ tuyến tính của $f(x)=\\sqrt{x}$ tại $a=4$ để ước lượng $\\sqrt{4.02}$.",
           "options": [
             {
-              "text": "2.005|||2.005"
+              "text": "2.05|||2.05"
             },
             {
-              "text": "2.05|||2.05"
+              "text": "2.01|||2.01"
             },
             {
               "text": "2.0005|||2.0005"
             },
             {
-              "text": "2.01|||2.01"
+              "text": "2.005|||2.005"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">$L(x)=f(4)+f'(4)(x-4)=2+\\dfrac14(x-4)$. With $x=4.02$: $2+\\dfrac14(0.02)=2.005$.</div><div class=\"ml-vi\">$L(x)=f(4)+f'(4)(x-4)=2+\\dfrac14(x-4)$. Với $x=4.02$: $2+\\dfrac14(0.02)=2.005$.</div>"
         },
@@ -12412,23 +12412,23 @@ export default {
           "prompt": "A ladder 13 ft long leans against a vertical wall. The foot of the ladder slides away from the wall at 2 ft/s. How fast is the top sliding down when the foot is 5 ft from the wall?|||Một cái thang dài 13 ft dựa vào tường thẳng đứng. Chân thang trượt ra xa tường với tốc độ 2 ft/s. Đầu thang tụt xuống nhanh thế nào khi chân thang cách tường 5 ft?",
           "options": [
             {
-              "text": "$\\dfrac56$ ft/s|||$\\dfrac56$ ft/s"
+              "text": "2 ft/s|||2 ft/s"
             },
             {
               "text": "$\\dfrac65$ ft/s|||$\\dfrac65$ ft/s"
             },
             {
-              "text": "$\\dfrac{5}{12}$ ft/s|||$\\dfrac{5}{12}$ ft/s"
+              "text": "$\\dfrac56$ ft/s|||$\\dfrac56$ ft/s"
             },
             {
-              "text": "2 ft/s|||2 ft/s"
+              "text": "$\\dfrac{5}{12}$ ft/s|||$\\dfrac{5}{12}$ ft/s"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">From $x^2+y^2=169$: $2x\\dfrac{dx}{dt}+2y\\dfrac{dy}{dt}=0$. When $x=5$, $y=\\sqrt{169-25}=12$, so $\\dfrac{dy}{dt}=-\\dfrac{x}{y}\\dfrac{dx}{dt}=-\\dfrac{5\\cdot2}{12}=-\\dfrac56$ ft/s; the top falls at $\\dfrac56$ ft/s.</div><div class=\"ml-vi\">Từ $x^2+y^2=169$: $2x\\dfrac{dx}{dt}+2y\\dfrac{dy}{dt}=0$. Khi $x=5$ thì $y=\\sqrt{169-25}=12$, nên $\\dfrac{dy}{dt}=-\\dfrac{x}{y}\\dfrac{dx}{dt}=-\\dfrac{5\\cdot2}{12}=-\\dfrac56$ ft/s; đầu thang tụt xuống với tốc độ $\\dfrac56$ ft/s.</div>"
         },
@@ -12438,13 +12438,13 @@ export default {
           "prompt": "Find all critical numbers of $f(x)=x^3-3x^2-9x+5$.|||Tìm tất cả các điểm tới hạn của $f(x)=x^3-3x^2-9x+5$.",
           "options": [
             {
-              "text": "$x=-1$ and $x=3$|||$x=-1$ và $x=3$"
+              "text": "$x=0$ and $x=3$|||$x=0$ và $x=3$"
             },
             {
               "text": "$x=1$ and $x=-3$|||$x=1$ và $x=-3$"
             },
             {
-              "text": "$x=0$ and $x=3$|||$x=0$ và $x=3$"
+              "text": "$x=-1$ and $x=3$|||$x=-1$ và $x=3$"
             },
             {
               "text": "$x=-1$ only|||Chỉ có $x=-1$"
@@ -12454,7 +12454,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=3x^2-6x-9=3(x^2-2x-3)=3(x-3)(x+1)$, which is zero exactly at $x=3$ and $x=-1$. The derivative is a polynomial, so there are no points where it fails to exist.</div><div class=\"ml-vi\">$f'(x)=3x^2-6x-9=3(x^2-2x-3)=3(x-3)(x+1)$, bằng 0 đúng tại $x=3$ và $x=-1$. Đạo hàm là đa thức nên không có điểm nào đạo hàm không tồn tại.</div>"
         },
@@ -12464,23 +12464,23 @@ export default {
           "prompt": "Find the absolute maximum and absolute minimum values of $f(x)=2x^3-3x^2-12x+1$ on $[-2,3]$.|||Tìm giá trị lớn nhất và nhỏ nhất tuyệt đối của $f(x)=2x^3-3x^2-12x+1$ trên $[-2,3]$.",
           "options": [
             {
-              "text": "Maximum 8, minimum -19|||Lớn nhất 8, nhỏ nhất -19"
+              "text": "Maximum -3, minimum -19|||Lớn nhất -3, nhỏ nhất -19"
             },
             {
               "text": "Maximum 8, minimum -8|||Lớn nhất 8, nhỏ nhất -8"
             },
             {
-              "text": "Maximum -3, minimum -19|||Lớn nhất -3, nhỏ nhất -19"
+              "text": "Maximum 1, minimum -19|||Lớn nhất 1, nhỏ nhất -19"
             },
             {
-              "text": "Maximum 1, minimum -19|||Lớn nhất 1, nhỏ nhất -19"
+              "text": "Maximum 8, minimum -19|||Lớn nhất 8, nhỏ nhất -19"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=6x^2-6x-12=6(x-2)(x+1)$, so the critical numbers inside $[-2,3]$ are $x=-1$ and $x=2$. Values: $f(-2)=-3$, $f(-1)=8$, $f(2)=-19$, $f(3)=-8$. Maximum $=8$, minimum $=-19$.</div><div class=\"ml-vi\">$f'(x)=6x^2-6x-12=6(x-2)(x+1)$ nên các điểm tới hạn trong $[-2,3]$ là $x=-1$ và $x=2$. Giá trị: $f(-2)=-3$, $f(-1)=8$, $f(2)=-19$, $f(3)=-8$. Lớn nhất $=8$, nhỏ nhất $=-19$.</div>"
         },
@@ -12493,13 +12493,13 @@ export default {
               "text": "$(2,2)$|||$(2,2)$"
             },
             {
+              "text": "$(3,0)$|||$(3,0)$"
+            },
+            {
               "text": "$(2,0)$|||$(2,0)$"
             },
             {
               "text": "$(1,4)$|||$(1,4)$"
-            },
-            {
-              "text": "$(3,0)$|||$(3,0)$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12519,13 +12519,13 @@ export default {
               "text": "$100\\ \\text{m}^2$|||$100\\ \\text{m}^2$"
             },
             {
-              "text": "$80\\ \\text{m}^2$|||$80\\ \\text{m}^2$"
-            },
-            {
               "text": "$400\\ \\text{m}^2$|||$400\\ \\text{m}^2$"
             },
             {
               "text": "$50\\ \\text{m}^2$|||$50\\ \\text{m}^2$"
+            },
+            {
+              "text": "$80\\ \\text{m}^2$|||$80\\ \\text{m}^2$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12542,13 +12542,13 @@ export default {
           "prompt": "Apply one step of Newton's method to $f(x)=x^2-5$ starting from $x_0=2$. What is $x_1$?|||Thực hiện một bước của phương pháp Newton cho $f(x)=x^2-5$ với $x_0=2$. Giá trị $x_1$ là bao nhiêu?",
           "options": [
             {
-              "text": "2.25|||2.25"
-            },
-            {
               "text": "2.5|||2.5"
             },
             {
               "text": "2.2|||2.2"
+            },
+            {
+              "text": "2.25|||2.25"
             },
             {
               "text": "1.75|||1.75"
@@ -12558,7 +12558,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">$x_1=x_0-\\dfrac{f(x_0)}{f'(x_0)}=2-\\dfrac{4-5}{4}=2+0.25=2.25$. (For comparison $\\sqrt5\\approx2.2360$, so one step is already close.)</div><div class=\"ml-vi\">$x_1=x_0-\\dfrac{f(x_0)}{f'(x_0)}=2-\\dfrac{4-5}{4}=2+0.25=2.25$. (Để so sánh, $\\sqrt5\\approx2.2360$ nên chỉ một bước đã khá sát.)</div>"
         },
@@ -12568,7 +12568,7 @@ export default {
           "prompt": "The function $f(x)=x^2$ satisfies the hypotheses of the Mean Value Theorem on $[1,3]$. Find the number $c$ that the theorem guarantees.|||Hàm $f(x)=x^2$ thoả các giả thiết của Định lý giá trị trung bình trên $[1,3]$. Tìm số $c$ mà định lý bảo đảm tồn tại.",
           "options": [
             {
-              "text": "2|||2"
+              "text": "$\\sqrt3$|||$\\sqrt3$"
             },
             {
               "text": "1.5|||1.5"
@@ -12577,14 +12577,14 @@ export default {
               "text": "2.5|||2.5"
             },
             {
-              "text": "$\\sqrt3$|||$\\sqrt3$"
+              "text": "2|||2"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">The theorem requires $f'(c)=\\dfrac{f(3)-f(1)}{3-1}=\\dfrac{9-1}{2}=4$. Since $f'(x)=2x$, we solve $2c=4$, so $c=2$, which does lie in $(1,3)$.</div><div class=\"ml-vi\">Định lý đòi hỏi $f'(c)=\\dfrac{f(3)-f(1)}{3-1}=\\dfrac{9-1}{2}=4$. Vì $f'(x)=2x$ nên giải $2c=4$, được $c=2$, và $c=2$ nằm trong $(1,3)$.</div>"
         },
@@ -12594,7 +12594,7 @@ export default {
           "prompt": "Evaluate $\\displaystyle\\int_0^1 (3x^2+2x)\\,dx$.|||Tính $\\displaystyle\\int_0^1 (3x^2+2x)\\,dx$.",
           "options": [
             {
-              "text": "2|||2"
+              "text": "5|||5"
             },
             {
               "text": "1|||1"
@@ -12603,14 +12603,14 @@ export default {
               "text": "3|||3"
             },
             {
-              "text": "5|||5"
+              "text": "2|||2"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">An antiderivative is $x^3+x^2$, so the value is $(1+1)-(0+0)=2$.</div><div class=\"ml-vi\">Một nguyên hàm là $x^3+x^2$ nên giá trị bằng $(1+1)-(0+0)=2$.</div>"
         },
@@ -12620,13 +12620,13 @@ export default {
           "prompt": "Evaluate $\\displaystyle\\int_0^1 xe^x\\,dx$.|||Tính $\\displaystyle\\int_0^1 xe^x\\,dx$.",
           "options": [
             {
-              "text": "1|||1"
-            },
-            {
               "text": "$e-1$|||$e-1$"
             },
             {
               "text": "$e$|||$e$"
+            },
+            {
+              "text": "1|||1"
             },
             {
               "text": "0|||0"
@@ -12636,7 +12636,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Integrate by parts with $u=x$, $dv=e^x dx$: $\\int xe^x dx = xe^x-e^x$. Evaluating from 0 to 1: $(e-e)-(0-1)=1$.</div><div class=\"ml-vi\">Tích phân từng phần với $u=x$, $dv=e^x dx$: $\\int xe^x dx = xe^x-e^x$. Thay cận từ 0 đến 1: $(e-e)-(0-1)=1$.</div>"
         },
@@ -12649,13 +12649,13 @@ export default {
               "text": "$\\ln 2$|||$\\ln 2$"
             },
             {
+              "text": "1|||1"
+            },
+            {
               "text": "$\\dfrac12\\ln 2$|||$\\dfrac12\\ln 2$"
             },
             {
               "text": "$\\ln 3$|||$\\ln 3$"
-            },
-            {
-              "text": "1|||1"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12678,10 +12678,10 @@ export default {
               "text": "1|||1"
             },
             {
-              "text": "$e-1$|||$e-1$"
+              "text": "0|||0"
             },
             {
-              "text": "0|||0"
+              "text": "$e-1$|||$e-1$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12698,23 +12698,23 @@ export default {
           "prompt": "A particle moves along a line with velocity $v(t)=3t^2-2t$ (m/s). Find its displacement between $t=0$ and $t=2$ seconds.|||Một chất điểm chuyển động trên đường thẳng với vận tốc $v(t)=3t^2-2t$ (m/s). Tìm độ dời của nó từ $t=0$ đến $t=2$ giây.",
           "options": [
             {
-              "text": "4 m|||4 m"
-            },
-            {
-              "text": "8 m|||8 m"
-            },
-            {
               "text": "12 m|||12 m"
             },
             {
+              "text": "4 m|||4 m"
+            },
+            {
               "text": "2 m|||2 m"
+            },
+            {
+              "text": "8 m|||8 m"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">By the net change theorem, displacement $=\\int_0^2 v(t)\\,dt=\\big[t^3-t^2\\big]_0^2=(8-4)-0=4$ m. Note that $v(t)\\ge0$ on $[0,2]$ only from $t=\\dfrac23$ on, but the question asks for displacement, not total distance.</div><div class=\"ml-vi\">Theo định lý biến thiên toàn phần, độ dời $=\\int_0^2 v(t)\\,dt=\\big[t^3-t^2\\big]_0^2=(8-4)-0=4$ m. Chú ý $v(t)\\ge0$ trên $[0,2]$ chỉ từ $t=\\dfrac23$ trở đi, nhưng câu hỏi hỏi độ dời chứ không phải quãng đường đi được.</div>"
         },
@@ -12727,13 +12727,13 @@ export default {
               "text": "$2x\\sin(x^2)$|||$2x\\sin(x^2)$"
             },
             {
+              "text": "$-\\cos(x^2)$|||$-\\cos(x^2)$"
+            },
+            {
               "text": "$\\sin(x^2)$|||$\\sin(x^2)$"
             },
             {
               "text": "$2x\\cos(x^2)$|||$2x\\cos(x^2)$"
-            },
-            {
-              "text": "$-\\cos(x^2)$|||$-\\cos(x^2)$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12750,23 +12750,23 @@ export default {
           "prompt": "Evaluate the improper integral $\\displaystyle\\int_1^{\\infty}\\dfrac{1}{x^3}\\,dx$.|||Tính tích phân suy rộng $\\displaystyle\\int_1^{\\infty}\\dfrac{1}{x^3}\\,dx$.",
           "options": [
             {
-              "text": "$\\dfrac12$|||$\\dfrac12$"
-            },
-            {
-              "text": "1|||1"
-            },
-            {
               "text": "$\\dfrac13$|||$\\dfrac13$"
             },
             {
               "text": "The integral diverges|||Tích phân phân kỳ"
             },
             {
+              "text": "1|||1"
+            },
+            {
+              "text": "$\\dfrac12$|||$\\dfrac12$"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">$\\int_1^{b}x^{-3}dx=\\left[-\\dfrac{1}{2x^2}\\right]_1^{b}=\\dfrac12-\\dfrac{1}{2b^2}\\to\\dfrac12$ as $b\\to\\infty$. In general $\\int_1^\\infty x^{-p}dx$ converges exactly when $p\\gt 1$, and here $p=3$.</div><div class=\"ml-vi\">$\\int_1^{b}x^{-3}dx=\\left[-\\dfrac{1}{2x^2}\\right]_1^{b}=\\dfrac12-\\dfrac{1}{2b^2}\\to\\dfrac12$ khi $b\\to\\infty$. Tổng quát, $\\int_1^\\infty x^{-p}dx$ hội tụ đúng khi $p\\gt 1$, ở đây $p=3$.</div>"
         },
@@ -12775,6 +12775,9 @@ export default {
           "points": 1,
           "prompt": "Approximate $\\displaystyle\\int_0^2 x^2\\,dx$ by a Riemann sum with $n=4$ subintervals, using right endpoints.|||Xấp xỉ $\\displaystyle\\int_0^2 x^2\\,dx$ bằng tổng Riemann với $n=4$ đoạn con, dùng mút phải.",
           "options": [
+            {
+              "text": "3.5|||3.5"
+            },
             {
               "text": "3.75|||3.75"
             },
@@ -12785,14 +12788,11 @@ export default {
               "text": "2.5|||2.5"
             },
             {
-              "text": "3.5|||3.5"
-            },
-            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">$\\Delta x=\\dfrac{2-0}{4}=0.5$ and the right endpoints are $0.5,\\ 1,\\ 1.5,\\ 2$. The sum is $0.5(0.25+1+2.25+4)=0.5\\cdot7.5=3.75$. (The exact value is $\\dfrac83\\approx2.67$; a right sum overestimates an increasing function.)</div><div class=\"ml-vi\">$\\Delta x=\\dfrac{2-0}{4}=0.5$ và các mút phải là $0.5,\\ 1,\\ 1.5,\\ 2$. Tổng bằng $0.5(0.25+1+2.25+4)=0.5\\cdot7.5=3.75$. (Giá trị chính xác là $\\dfrac83\\approx2.67$; tổng mút phải cho kết quả lớn hơn với hàm đồng biến.)</div>"
         },
@@ -12802,23 +12802,23 @@ export default {
           "prompt": "Use Simpson's rule with $n=2$ to approximate $\\displaystyle\\int_0^2 x^3\\,dx$.|||Dùng quy tắc Simpson với $n=2$ để xấp xỉ $\\displaystyle\\int_0^2 x^3\\,dx$.",
           "options": [
             {
-              "text": "4|||4"
-            },
-            {
               "text": "3|||3"
             },
             {
-              "text": "6|||6"
+              "text": "4.5|||4.5"
             },
             {
-              "text": "4.5|||4.5"
+              "text": "4|||4"
+            },
+            {
+              "text": "6|||6"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">$h=\\dfrac{2-0}{2}=1$ and Simpson's rule gives $\\dfrac{h}{3}\\big(f(0)+4f(1)+f(2)\\big)=\\dfrac13(0+4+8)=4$. This matches the exact value $\\dfrac{x^4}{4}\\Big|_0^2=4$, because Simpson's rule is exact for polynomials of degree up to 3.</div><div class=\"ml-vi\">$h=\\dfrac{2-0}{2}=1$ và quy tắc Simpson cho $\\dfrac{h}{3}\\big(f(0)+4f(1)+f(2)\\big)=\\dfrac13(0+4+8)=4$. Kết quả trùng với giá trị chính xác $\\dfrac{x^4}{4}\\Big|_0^2=4$, vì quy tắc Simpson chính xác với đa thức bậc không quá 3.</div>"
         },
@@ -12828,23 +12828,23 @@ export default {
           "prompt": "Compute the determinant of $A=\\begin{pmatrix}1&2&3\\\\0&1&4\\\\5&6&0\\end{pmatrix}$.|||Tính định thức của $A=\\begin{pmatrix}1&2&3\\\\0&1&4\\\\5&6&0\\end{pmatrix}$.",
           "options": [
             {
+              "text": "24|||24"
+            },
+            {
+              "text": "0|||0"
+            },
+            {
               "text": "1|||1"
             },
             {
               "text": "-1|||-1"
             },
             {
-              "text": "0|||0"
-            },
-            {
-              "text": "24|||24"
-            },
-            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Expand along the first row: $1(1\\cdot0-4\\cdot6)-2(0\\cdot0-4\\cdot5)+3(0\\cdot6-1\\cdot5)=-24+40-15=1$.</div><div class=\"ml-vi\">Khai triển theo hàng đầu: $1(1\\cdot0-4\\cdot6)-2(0\\cdot0-4\\cdot5)+3(0\\cdot6-1\\cdot5)=-24+40-15=1$.</div>"
         },
@@ -12854,23 +12854,23 @@ export default {
           "prompt": "Find the inverse of $A=\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$.|||Tìm ma trận nghịch đảo của $A=\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$|||$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$"
-            },
-            {
-              "text": "$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$|||$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$"
-            },
-            {
               "text": "$\\begin{pmatrix}-3&1\\\\5&-2\\end{pmatrix}$|||$\\begin{pmatrix}-3&1\\\\5&-2\\end{pmatrix}$"
             },
             {
+              "text": "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$|||$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$"
+            },
+            {
               "text": "$\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$|||$\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$"
+            },
+            {
+              "text": "$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$|||$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">For a $2\\times2$ matrix, $A^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$. Here $\\det A=6-5=1$, so $A^{-1}=\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$; multiplying it by $A$ indeed gives the identity.</div><div class=\"ml-vi\">Với ma trận $2\\times2$, $A^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$. Ở đây $\\det A=6-5=1$ nên $A^{-1}=\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$; nhân với $A$ đúng bằng ma trận đơn vị.</div>"
         },
@@ -12909,13 +12909,13 @@ export default {
               "text": "$\\begin{pmatrix}16&0\\\\0&81\\end{pmatrix}$|||$\\begin{pmatrix}16&0\\\\0&81\\end{pmatrix}$"
             },
             {
-              "text": "$\\begin{pmatrix}8&0\\\\0&12\\end{pmatrix}$|||$\\begin{pmatrix}8&0\\\\0&12\\end{pmatrix}$"
-            },
-            {
               "text": "$\\begin{pmatrix}16&0\\\\0&12\\end{pmatrix}$|||$\\begin{pmatrix}16&0\\\\0&12\\end{pmatrix}$"
             },
             {
               "text": "$\\begin{pmatrix}8&0\\\\0&81\\end{pmatrix}$|||$\\begin{pmatrix}8&0\\\\0&81\\end{pmatrix}$"
+            },
+            {
+              "text": "$\\begin{pmatrix}8&0\\\\0&12\\end{pmatrix}$|||$\\begin{pmatrix}8&0\\\\0&12\\end{pmatrix}$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
@@ -12932,23 +12932,23 @@ export default {
           "prompt": "Use Cramer's rule to find $x$ in the system $\\begin{cases}2x+y=5\\\\x+3y=10\\end{cases}$.|||Dùng quy tắc Cramer để tìm $x$ trong hệ $\\begin{cases}2x+y=5\\\\x+3y=10\\end{cases}$.",
           "options": [
             {
-              "text": "$x=1$|||$x=1$"
+              "text": "$x=5$|||$x=5$"
             },
             {
               "text": "$x=3$|||$x=3$"
             },
             {
-              "text": "$x=5$|||$x=5$"
+              "text": "$x=-1$|||$x=-1$"
             },
             {
-              "text": "$x=-1$|||$x=-1$"
+              "text": "$x=1$|||$x=1$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">$D=\\begin{vmatrix}2&1\\\\1&3\\end{vmatrix}=6-1=5$ and $D_x=\\begin{vmatrix}5&1\\\\10&3\\end{vmatrix}=15-10=5$, so $x=\\dfrac{D_x}{D}=1$. (Similarly $D_y=20-5=15$ gives $y=3$; check: $2(1)+3=5$ and $1+3(3)=10$.)</div><div class=\"ml-vi\">$D=\\begin{vmatrix}2&1\\\\1&3\\end{vmatrix}=6-1=5$ và $D_x=\\begin{vmatrix}5&1\\\\10&3\\end{vmatrix}=15-10=5$, nên $x=\\dfrac{D_x}{D}=1$. (Tương tự $D_y=20-5=15$ cho $y=3$; kiểm tra: $2(1)+3=5$ và $1+3(3)=10$.)</div>"
         },
@@ -12958,23 +12958,23 @@ export default {
           "prompt": "Find the rank of $\\begin{pmatrix}1&2&3&4\\\\2&4&6&8\\\\1&1&1&1\\end{pmatrix}$.|||Tìm hạng của ma trận $\\begin{pmatrix}1&2&3&4\\\\2&4&6&8\\\\1&1&1&1\\end{pmatrix}$.",
           "options": [
             {
-              "text": "2|||2"
-            },
-            {
               "text": "1|||1"
             },
             {
-              "text": "3|||3"
+              "text": "2|||2"
             },
             {
               "text": "4|||4"
+            },
+            {
+              "text": "3|||3"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Row 2 is exactly twice row 1, so it disappears in elimination. Rows 1 and 3 are not proportional, so exactly two rows remain independent: the rank is 2.</div><div class=\"ml-vi\">Hàng 2 đúng bằng 2 lần hàng 1 nên bị triệt tiêu khi khử. Hàng 1 và hàng 3 không tỉ lệ với nhau nên còn đúng hai hàng độc lập: hạng bằng 2.</div>"
         },
@@ -12983,9 +12983,6 @@ export default {
           "points": 1,
           "prompt": "Solve the system $\\begin{cases}2x+3y=8\\\\x-y=-1\\end{cases}$.|||Giải hệ $\\begin{cases}2x+3y=8\\\\x-y=-1\\end{cases}$.",
           "options": [
-            {
-              "text": "$x=1,\\ y=2$|||$x=1,\\ y=2$"
-            },
             {
               "text": "$x=2,\\ y=1$|||$x=2,\\ y=1$"
             },
@@ -12996,11 +12993,14 @@ export default {
               "text": "$x=1,\\ y=-2$|||$x=1,\\ y=-2$"
             },
             {
+              "text": "$x=1,\\ y=2$|||$x=1,\\ y=2$"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">From the second equation $x=y-1$. Substituting: $2(y-1)+3y=8\\Rightarrow 5y=10\\Rightarrow y=2$ and $x=1$. Check: $2(1)+3(2)=8$ and $1-2=-1$.</div><div class=\"ml-vi\">Từ phương trình thứ hai, $x=y-1$. Thế vào: $2(y-1)+3y=8\\Rightarrow 5y=10\\Rightarrow y=2$ và $x=1$. Kiểm tra: $2(1)+3(2)=8$ và $1-2=-1$.</div>"
         },
@@ -13010,23 +13010,23 @@ export default {
           "prompt": "A homogeneous system $Ax=0$ has coefficient matrix $A$ of size $3\\times5$ with rank 2. What is the dimension of its solution space?|||Hệ thuần nhất $Ax=0$ có ma trận hệ số $A$ cỡ $3\\times5$ với hạng bằng 2. Số chiều của không gian nghiệm bằng bao nhiêu?",
           "options": [
             {
-              "text": "3|||3"
-            },
-            {
-              "text": "2|||2"
-            },
-            {
               "text": "5|||5"
             },
             {
               "text": "0|||0"
             },
             {
+              "text": "2|||2"
+            },
+            {
+              "text": "3|||3"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">The number of unknowns is 5 (the number of columns). By the rank-nullity theorem the solution space has dimension $n-\\operatorname{rank}=5-2=3$. The number of rows, 3, plays no role here.</div><div class=\"ml-vi\">Số ẩn bằng 5 (số cột). Theo định lý hạng - số khuyết, không gian nghiệm có số chiều $n-\\operatorname{rank}=5-2=3$. Số hàng (bằng 3) không đóng vai trò gì ở đây.</div>"
         },
@@ -13036,23 +13036,23 @@ export default {
           "prompt": "Let $T:\\mathbb{R}^5\\to\\mathbb{R}^3$ be a linear transformation of rank 3. Find $\\dim(\\ker T)$.|||Cho $T:\\mathbb{R}^5\\to\\mathbb{R}^3$ là ánh xạ tuyến tính có hạng bằng 3. Tính $\\dim(\\ker T)$.",
           "options": [
             {
-              "text": "2|||2"
-            },
-            {
-              "text": "3|||3"
-            },
-            {
               "text": "0|||0"
             },
             {
+              "text": "2|||2"
+            },
+            {
               "text": "5|||5"
+            },
+            {
+              "text": "3|||3"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">Rank-nullity: $\\dim(\\ker T)+\\operatorname{rank}(T)=\\dim(\\mathbb{R}^5)=5$, so $\\dim(\\ker T)=5-3=2$. Note the dimension of the domain is used, not that of the codomain.</div><div class=\"ml-vi\">Định lý hạng - số khuyết: $\\dim(\\ker T)+\\operatorname{rank}(T)=\\dim(\\mathbb{R}^5)=5$, nên $\\dim(\\ker T)=5-3=2$. Chú ý phải dùng số chiều của không gian nguồn, không phải không gian đích.</div>"
         },
@@ -13062,23 +13062,23 @@ export default {
           "prompt": "For which value of $m$ does the system $\\begin{cases}x+2y=3\\\\2x+my=6\\end{cases}$ have infinitely many solutions?|||Với giá trị nào của $m$ thì hệ $\\begin{cases}x+2y=3\\\\2x+my=6\\end{cases}$ có vô số nghiệm?",
           "options": [
             {
-              "text": "$m=4$|||$m=4$"
+              "text": "$m=-4$|||$m=-4$"
             },
             {
               "text": "$m=2$|||$m=2$"
             },
             {
-              "text": "$m=-4$|||$m=-4$"
+              "text": "No value of m|||Không có giá trị $m$ nào"
             },
             {
-              "text": "No value of m|||Không có giá trị $m$ nào"
+              "text": "$m=4$|||$m=4$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">The second equation must be a multiple of the first. Since the constant terms already satisfy $6=2\\cdot3$ and $2=2\\cdot1$, we need $m=2\\cdot2=4$. Then the second row reduces to all zeros: one equation, two unknowns, so infinitely many solutions. For $m\\ne4$ the system has a unique solution.</div><div class=\"ml-vi\">Phương trình thứ hai phải là bội của phương trình thứ nhất. Vì các số hạng tự do đã thoả $6=2\\cdot3$ và hệ số $2=2\\cdot1$, nên cần $m=2\\cdot2=4$. Khi đó hàng thứ hai khử về toàn 0: một phương trình, hai ẩn, do đó vô số nghiệm. Với $m\\ne4$ hệ có nghiệm duy nhất.</div>"
         },
@@ -13088,25 +13088,25 @@ export default {
           "prompt": "Are the vectors $u=(1,2,3)$, $v=(0,1,4)$ and $w=(2,5,10)$ in $\\mathbb{R}^3$ linearly independent?|||Ba vectơ $u=(1,2,3)$, $v=(0,1,4)$, $w=(2,5,10)$ trong $\\mathbb{R}^3$ có độc lập tuyến tính không?",
           "options": [
             {
-              "text": "They are linearly dependent, because the determinant of the matrix formed by them is 0|||Chúng phụ thuộc tuyến tính, vì định thức của ma trận tạo bởi chúng bằng 0"
+              "text": "It cannot be decided without solving a system|||Không thể kết luận nếu chưa giải hệ"
             },
             {
               "text": "They are linearly independent, because that determinant is nonzero|||Chúng độc lập tuyến tính, vì định thức đó khác 0"
             },
             {
-              "text": "They are linearly independent, because three vectors in a 3-dimensional space always are|||Chúng độc lập tuyến tính, vì ba vectơ trong không gian 3 chiều thì luôn độc lập"
+              "text": "They are linearly dependent, because the determinant of the matrix formed by them is 0|||Chúng phụ thuộc tuyến tính, vì định thức của ma trận tạo bởi chúng bằng 0"
             },
             {
-              "text": "It cannot be decided without solving a system|||Không thể kết luận nếu chưa giải hệ"
+              "text": "They are linearly independent, because three vectors in a 3-dimensional space always are|||Chúng độc lập tuyến tính, vì ba vectơ trong không gian 3 chiều thì luôn độc lập"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\">Placing the three vectors as rows gives $\\det\\begin{pmatrix}1&2&3\\\\0&1&4\\\\2&5&10\\end{pmatrix}=0$, so they are dependent. Concretely $w=2u+v$. Option C is a common misconception: the count of vectors alone never proves independence.</div><div class=\"ml-vi\">Xếp ba vectơ thành các hàng, ta có $\\det\\begin{pmatrix}1&2&3\\\\0&1&4\\\\2&5&10\\end{pmatrix}=0$ nên chúng phụ thuộc. Cụ thể $w=2u+v$. Phương án C là ngộ nhận thường gặp: chỉ dựa vào số lượng vectơ thì không bao giờ chứng minh được tính độc lập.</div>"
+          "explanation": "<div class=\"ml-en\">Placing the three vectors as rows gives $\\det\\begin{pmatrix}1&2&3\\\\0&1&4\\\\2&5&10\\end{pmatrix}=0$, so they are dependent. Concretely $w=2u+v$. Option D is a common misconception: the count of vectors alone never proves independence.</div><div class=\"ml-vi\">Xếp ba vectơ thành các hàng, ta có $\\det\\begin{pmatrix}1&2&3\\\\0&1&4\\\\2&5&10\\end{pmatrix}=0$ nên chúng phụ thuộc. Cụ thể $w=2u+v$. Phương án D là ngộ nhận thường gặp: chỉ dựa vào số lượng vectơ thì không bao giờ chứng minh được tính độc lập.</div>"
         },
         {
           "kind": "MCQ",
@@ -13140,6 +13140,9 @@ export default {
           "prompt": "Find the reduced row echelon form of $\\begin{pmatrix}1&2&-1&3\\\\2&4&1&9\\end{pmatrix}$.|||Tìm dạng bậc thang rút gọn theo hàng của $\\begin{pmatrix}1&2&-1&3\\\\2&4&1&9\\end{pmatrix}$.",
           "options": [
             {
+              "text": "$\\begin{pmatrix}1&2&0&3\\\\0&0&1&1\\end{pmatrix}$|||$\\begin{pmatrix}1&2&0&3\\\\0&0&1&1\\end{pmatrix}$"
+            },
+            {
               "text": "$\\begin{pmatrix}1&2&0&4\\\\0&0&1&1\\end{pmatrix}$|||$\\begin{pmatrix}1&2&0&4\\\\0&0&1&1\\end{pmatrix}$"
             },
             {
@@ -13149,16 +13152,13 @@ export default {
               "text": "$\\begin{pmatrix}1&0&0&4\\\\0&1&1&1\\end{pmatrix}$|||$\\begin{pmatrix}1&0&0&4\\\\0&1&1&1\\end{pmatrix}$"
             },
             {
-              "text": "$\\begin{pmatrix}1&2&0&3\\\\0&0&1&1\\end{pmatrix}$|||$\\begin{pmatrix}1&2&0&3\\\\0&0&1&1\\end{pmatrix}$"
-            },
-            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\">$R_2\\to R_2-2R_1$ gives $(0,0,3,3)$, then dividing by 3 gives $(0,0,1,1)$ — this is only row echelon form (option B is that intermediate step). For the REDUCED form we must also clear above the leading 1: $R_1\\to R_1+R_2$ turns $(1,2,-1,3)$ into $(1,2,0,4)$.</div><div class=\"ml-vi\">$R_2\\to R_2-2R_1$ cho $(0,0,3,3)$, chia cho 3 được $(0,0,1,1)$ — đây mới là dạng bậc thang (phương án B chính là bước trung gian này). Muốn dạng RÚT GỌN thì còn phải khử phía trên số 1 dẫn đầu: $R_1\\to R_1+R_2$ biến $(1,2,-1,3)$ thành $(1,2,0,4)$.</div>"
+          "explanation": "<div class=\"ml-en\">$R_2\\to R_2-2R_1$ gives $(0,0,3,3)$, then dividing by 3 gives $(0,0,1,1)$ — this is only row echelon form (option C is that intermediate step). For the REDUCED form we must also clear above the leading 1: $R_1\\to R_1+R_2$ turns $(1,2,-1,3)$ into $(1,2,0,4)$.</div><div class=\"ml-vi\">$R_2\\to R_2-2R_1$ cho $(0,0,3,3)$, chia cho 3 được $(0,0,1,1)$ — đây mới là dạng bậc thang (phương án C chính là bước trung gian này). Muốn dạng RÚT GỌN thì còn phải khử phía trên số 1 dẫn đầu: $R_1\\to R_1+R_2$ biến $(1,2,-1,3)$ thành $(1,2,0,4)$.</div>"
         },
         {
           "kind": "MCQ",
@@ -13166,13 +13166,13 @@ export default {
           "prompt": "Find the dimension of the column space of $A=\\begin{pmatrix}1&0&2\\\\0&1&3\\\\1&1&5\\end{pmatrix}$.|||Tìm số chiều của không gian cột của $A=\\begin{pmatrix}1&0&2\\\\0&1&3\\\\1&1&5\\end{pmatrix}$.",
           "options": [
             {
+              "text": "1|||1"
+            },
+            {
               "text": "2|||2"
             },
             {
               "text": "3|||3"
-            },
-            {
-              "text": "1|||1"
             },
             {
               "text": "0|||0"
@@ -13182,7 +13182,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">The third column is $2\\times$(first) $+\\ 3\\times$(second), and the third row is the sum of the first two, so the rank is 2. The dimension of the column space equals the rank, so it is 2.</div><div class=\"ml-vi\">Cột thứ ba bằng $2\\times$(cột 1) $+\\ 3\\times$(cột 2), và hàng thứ ba bằng tổng hai hàng đầu, nên hạng bằng 2. Số chiều của không gian cột bằng hạng, do đó bằng 2.</div>"
         },
@@ -13192,13 +13192,13 @@ export default {
           "prompt": "Find the eigenvalues of $A=\\begin{pmatrix}3&1\\\\0&2\\end{pmatrix}$.|||Tìm các giá trị riêng của $A=\\begin{pmatrix}3&1\\\\0&2\\end{pmatrix}$.",
           "options": [
             {
-              "text": "$\\lambda=3$ and $\\lambda=2$|||$\\lambda=3$ và $\\lambda=2$"
+              "text": "$\\lambda=1$ and $\\lambda=2$|||$\\lambda=1$ và $\\lambda=2$"
             },
             {
               "text": "$\\lambda=3$ and $\\lambda=1$|||$\\lambda=3$ và $\\lambda=1$"
             },
             {
-              "text": "$\\lambda=1$ and $\\lambda=2$|||$\\lambda=1$ và $\\lambda=2$"
+              "text": "$\\lambda=3$ and $\\lambda=2$|||$\\lambda=3$ và $\\lambda=2$"
             },
             {
               "text": "$\\lambda=5$ and $\\lambda=6$|||$\\lambda=5$ và $\\lambda=6$"
@@ -13208,7 +13208,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">$\\det(A-\\lambda I)=(3-\\lambda)(2-\\lambda)-1\\cdot0=(3-\\lambda)(2-\\lambda)$, so $\\lambda=3$ and $\\lambda=2$. For any triangular matrix the eigenvalues are simply the diagonal entries.</div><div class=\"ml-vi\">$\\det(A-\\lambda I)=(3-\\lambda)(2-\\lambda)-1\\cdot0=(3-\\lambda)(2-\\lambda)$, nên $\\lambda=3$ và $\\lambda=2$. Với mọi ma trận tam giác, các giá trị riêng chính là các phần tử trên đường chéo.</div>"
         },
@@ -13218,13 +13218,13 @@ export default {
           "prompt": "One eigenvalue of $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ is $\\lambda=3$. Which vector is a corresponding eigenvector?|||Một giá trị riêng của $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ là $\\lambda=3$. Vectơ nào là vectơ riêng tương ứng?",
           "options": [
             {
-              "text": "$(1,1)$|||$(1,1)$"
+              "text": "$(2,1)$|||$(2,1)$"
             },
             {
               "text": "$(1,-1)$|||$(1,-1)$"
             },
             {
-              "text": "$(2,1)$|||$(2,1)$"
+              "text": "$(1,1)$|||$(1,1)$"
             },
             {
               "text": "$(0,1)$|||$(0,1)$"
@@ -13234,7 +13234,7 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">$A(1,1)^T=(2+1,\\ 1+2)^T=(3,3)^T=3(1,1)^T$, so $(1,1)$ works. The vector $(1,-1)$ is an eigenvector too, but for the other eigenvalue $\\lambda=1$, since $A(1,-1)^T=(1,-1)^T$.</div><div class=\"ml-vi\">$A(1,1)^T=(2+1,\\ 1+2)^T=(3,3)^T=3(1,1)^T$ nên $(1,1)$ thoả mãn. Vectơ $(1,-1)$ cũng là vectơ riêng nhưng ứng với giá trị riêng còn lại $\\lambda=1$, vì $A(1,-1)^T=(1,-1)^T$.</div>"
         },
@@ -13244,23 +13244,23 @@ export default {
           "prompt": "Find the characteristic polynomial of $A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$.|||Tìm đa thức đặc trưng của $A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$.",
           "options": [
             {
-              "text": "$\\lambda^2-7\\lambda+10$|||$\\lambda^2-7\\lambda+10$"
-            },
-            {
-              "text": "$\\lambda^2+7\\lambda+10$|||$\\lambda^2+7\\lambda+10$"
-            },
-            {
               "text": "$\\lambda^2-7\\lambda-10$|||$\\lambda^2-7\\lambda-10$"
             },
             {
               "text": "$\\lambda^2-\\lambda+10$|||$\\lambda^2-\\lambda+10$"
             },
             {
+              "text": "$\\lambda^2+7\\lambda+10$|||$\\lambda^2+7\\lambda+10$"
+            },
+            {
+              "text": "$\\lambda^2-7\\lambda+10$|||$\\lambda^2-7\\lambda+10$"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
           "explanation": "<div class=\"ml-en\">For a $2\\times2$ matrix the characteristic polynomial is $\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A$. Here the trace is $4+3=7$ and the determinant is $12-2=10$, giving $\\lambda^2-7\\lambda+10$, whose roots are $\\lambda=5$ and $\\lambda=2$.</div><div class=\"ml-vi\">Với ma trận $2\\times2$, đa thức đặc trưng là $\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A$. Ở đây vết bằng $4+3=7$ và định thức bằng $12-2=10$, cho $\\lambda^2-7\\lambda+10$, có nghiệm $\\lambda=5$ và $\\lambda=2$.</div>"
         },
@@ -13270,23 +13270,23 @@ export default {
           "prompt": "Find the cosine of the angle between $u=(1,2,2)$ and $v=(2,0,1)$.|||Tìm côsin của góc giữa $u=(1,2,2)$ và $v=(2,0,1)$.",
           "options": [
             {
-              "text": "$\\dfrac{4}{3\\sqrt5}$|||$\\dfrac{4}{3\\sqrt5}$"
+              "text": "$\\dfrac{4}{15}$|||$\\dfrac{4}{15}$"
             },
             {
-              "text": "$\\dfrac{4}{5}$|||$\\dfrac{4}{5}$"
+              "text": "$\\dfrac{4}{3\\sqrt5}$|||$\\dfrac{4}{3\\sqrt5}$"
             },
             {
               "text": "$\\dfrac{2}{3\\sqrt5}$|||$\\dfrac{2}{3\\sqrt5}$"
             },
             {
-              "text": "$\\dfrac{4}{15}$|||$\\dfrac{4}{15}$"
+              "text": "$\\dfrac{4}{5}$|||$\\dfrac{4}{5}$"
             },
             {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">$u\\cdot v=2+0+2=4$, $|u|=\\sqrt{1+4+4}=3$ and $|v|=\\sqrt{4+0+1}=\\sqrt5$. Hence $\\cos\\theta=\\dfrac{4}{3\\sqrt5}=\\dfrac{4\\sqrt5}{15}\\approx0.596$.</div><div class=\"ml-vi\">$u\\cdot v=2+0+2=4$, $|u|=\\sqrt{1+4+4}=3$ và $|v|=\\sqrt{4+0+1}=\\sqrt5$. Do đó $\\cos\\theta=\\dfrac{4}{3\\sqrt5}=\\dfrac{4\\sqrt5}{15}\\approx0.596$.</div>"
         },
@@ -13296,23 +13296,23 @@ export default {
           "prompt": "Find the area of the parallelogram determined by $u=(1,2,0)$ and $v=(0,3,4)$.|||Tính diện tích hình bình hành xác định bởi $u=(1,2,0)$ và $v=(0,3,4)$.",
           "options": [
             {
-              "text": "$\\sqrt{89}$|||$\\sqrt{89}$"
-            },
-            {
-              "text": "$\\sqrt{74}$|||$\\sqrt{74}$"
-            },
-            {
               "text": "12|||12"
             },
             {
               "text": "$\\dfrac{\\sqrt{89}}{2}$|||$\\dfrac{\\sqrt{89}}{2}$"
             },
             {
+              "text": "$\\sqrt{89}$|||$\\sqrt{89}$"
+            },
+            {
+              "text": "$\\sqrt{74}$|||$\\sqrt{74}$"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">$u\\times v=(2\\cdot4-0\\cdot3,\\ 0\\cdot0-1\\cdot4,\\ 1\\cdot3-2\\cdot0)=(8,-4,3)$, so the area is $|u\\times v|=\\sqrt{64+16+9}=\\sqrt{89}$. Halving it would give the area of the triangle, not the parallelogram.</div><div class=\"ml-vi\">$u\\times v=(2\\cdot4-0\\cdot3,\\ 0\\cdot0-1\\cdot4,\\ 1\\cdot3-2\\cdot0)=(8,-4,3)$, nên diện tích bằng $|u\\times v|=\\sqrt{64+16+9}=\\sqrt{89}$. Nếu chia đôi thì ra diện tích tam giác chứ không phải hình bình hành.</div>"
         },
@@ -13321,9 +13321,6 @@ export default {
           "points": 1,
           "prompt": "Find an equation of the plane through the point $(1,2,3)$ with normal vector $n=(2,-1,4)$.|||Viết phương trình mặt phẳng đi qua điểm $(1,2,3)$ với vectơ pháp tuyến $n=(2,-1,4)$.",
           "options": [
-            {
-              "text": "$2x-y+4z=12$|||$2x-y+4z=12$"
-            },
             {
               "text": "$2x-y+4z=0$|||$2x-y+4z=0$"
             },
@@ -13334,19 +13331,25 @@ export default {
               "text": "$2x+y+4z=16$|||$2x+y+4z=16$"
             },
             {
+              "text": "$2x-y+4z=12$|||$2x-y+4z=12$"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\">The plane is $2(x-1)-1(y-2)+4(z-3)=0$, i.e. $2x-y+4z=2-2+12=12$. Option B is the parallel plane through the origin; option C wrongly uses the point as the normal vector.</div><div class=\"ml-vi\">Mặt phẳng là $2(x-1)-1(y-2)+4(z-3)=0$, tức $2x-y+4z=2-2+12=12$. Phương án B là mặt phẳng song song đi qua gốc; phương án C lấy nhầm toạ độ điểm làm vectơ pháp tuyến.</div>"
+          "explanation": "<div class=\"ml-en\">The plane is $2(x-1)-1(y-2)+4(z-3)=0$, i.e. $2x-y+4z=2-2+12=12$. Option A is the parallel plane through the origin; option B wrongly uses the point as the normal vector.</div><div class=\"ml-vi\">Mặt phẳng là $2(x-1)-1(y-2)+4(z-3)=0$, tức $2x-y+4z=2-2+12=12$. Phương án A là mặt phẳng song song đi qua gốc; phương án B lấy nhầm toạ độ điểm làm vectơ pháp tuyến.</div>"
         },
         {
           "kind": "MCQ",
           "points": 1,
           "prompt": "Find the distance from the point $(1,1,1)$ to the plane $x+2y+2z=6$.|||Tính khoảng cách từ điểm $(1,1,1)$ tới mặt phẳng $x+2y+2z=6$.",
           "options": [
+            {
+              "text": "3|||3"
+            },
             {
               "text": "$\\dfrac13$|||$\\dfrac13$"
             },
@@ -13357,14 +13360,11 @@ export default {
               "text": "$\\dfrac19$|||$\\dfrac19$"
             },
             {
-              "text": "3|||3"
-            },
-            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
           "explanation": "<div class=\"ml-en\">$d=\\dfrac{|ax_0+by_0+cz_0-d_0|}{\\sqrt{a^2+b^2+c^2}}=\\dfrac{|1+2+2-6|}{\\sqrt{1+4+4}}=\\dfrac{1}{3}$. The denominator is the length of the normal vector, so forgetting the square root is the usual mistake.</div><div class=\"ml-vi\">$d=\\dfrac{|ax_0+by_0+cz_0-d_0|}{\\sqrt{a^2+b^2+c^2}}=\\dfrac{|1+2+2-6|}{\\sqrt{1+4+4}}=\\dfrac{1}{3}$. Mẫu số là độ dài vectơ pháp tuyến, nên quên lấy căn là lỗi thường gặp.</div>"
         },
@@ -13374,23 +13374,23 @@ export default {
           "prompt": "A line passes through the point $(1,0,2)$ with direction vector $(2,1,-1)$. Which of the following points also lies on this line?|||Một đường thẳng đi qua điểm $(1,0,2)$ với vectơ chỉ phương $(2,1,-1)$. Điểm nào sau đây cũng nằm trên đường thẳng đó?",
           "options": [
             {
-              "text": "$(3,1,1)$|||$(3,1,1)$"
-            },
-            {
-              "text": "$(2,1,1)$|||$(2,1,1)$"
-            },
-            {
               "text": "$(3,1,3)$|||$(3,1,3)$"
             },
             {
               "text": "$(0,1,2)$|||$(0,1,2)$"
             },
             {
+              "text": "$(3,1,1)$|||$(3,1,1)$"
+            },
+            {
+              "text": "$(2,1,1)$|||$(2,1,1)$"
+            },
+            {
               "text": "None of the other choices is correct|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
           "explanation": "<div class=\"ml-en\">Parametric equations: $(x,y,z)=(1+2t,\\ t,\\ 2-t)$. Taking $t=1$ gives $(3,1,1)$. Checking the others: $(2,1,1)$ would need $t=1$ from $y$ but then $x=3\\ne2$; $(3,1,3)$ fails in $z$; $(0,1,2)$ fails in both $x$ and $z$.</div><div class=\"ml-vi\">Phương trình tham số: $(x,y,z)=(1+2t,\\ t,\\ 2-t)$. Lấy $t=1$ được $(3,1,1)$. Kiểm tra các điểm khác: $(2,1,1)$ thì từ $y$ suy ra $t=1$ nhưng khi đó $x=3\\ne2$; $(3,1,3)$ sai ở $z$; $(0,1,2)$ sai ở cả $x$ và $z$.</div>"
         }

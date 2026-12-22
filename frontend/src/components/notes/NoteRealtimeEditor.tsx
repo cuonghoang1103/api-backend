@@ -3,13 +3,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { HocuspocusProvider, WebSocketStatus } from '@hocuspocus/provider';
 import * as Y from 'yjs';
-import { AlertTriangle, Loader2, RefreshCw, Wifi, WifiOff } from 'lucide-react';
+import { AlertTriangle, Loader2, RefreshCw, WifiOff } from 'lucide-react';
 import { noteShareApi } from '@/lib/api';
 import type { NoteFull, NoteSubjectTree } from '@/types';
+import SharedNoteViewer from '@/components/notes/SharedNoteViewer';
 import NoteEditor, {
   type NoteRealtimeEditorState,
   type NoteSavePatch,
 } from '@/components/notes/NoteEditor';
+import { dn } from '@/components/notes/dn';
 
 interface NoteRealtimeEditorProps {
   note: NoteFull;
@@ -53,7 +55,7 @@ function collaborationUrl(path: string): string {
    * App chạy ở origin `app://cuongthai`. Dựng URL từ đó thì nhánh
    * `protocol === 'https:'` sai, nên nó ra `ws://cuongthai/notes-collaboration`
    * — một host không tồn tại. Kết quả: Notes trong app desktop LUÔN báo
-   * "Không nối được máy chủ cộng tác · đang lưu theo cách thường", trong khi
+   * "Chưa nối được đồng bộ trực tiếp · bài vẫn được lưu bình thường", trong khi
    * chính websocket đó trên máy chủ trả 101 bình thường.
    *
    * Renderer của desktop đặt sẵn `__ctWebOrigin` (lấy từ main lúc khởi động).
@@ -101,7 +103,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
         // shown as a normal HTTP error instead of an opaque WebSocket close.
         let session = (await noteShareApi.getCollaborationToken(props.note.id)).data.data;
         if (cancelled) return;
-        if (!session.canEdit) throw new Error('Bạn không còn quyền chỉnh sửa ghi chú này');
+        if (!session.canEdit) throw new Error(dn('Bạn không còn quyền chỉnh sửa ghi chú này'));
 
         document = new Y.Doc();
         const localUser = {
@@ -128,7 +130,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
           }
           const next = (await noteShareApi.getCollaborationToken(props.note.id)).data.data;
           if (!next.canEdit) {
-            const message = 'Quyền chỉnh sửa của bạn vừa được thay đổi';
+            const message = dn('Quyền chỉnh sửa của bạn vừa được thay đổi');
             if (!cancelled) {
               setError(message);
               setBootState('error');
@@ -172,7 +174,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
           },
           onAuthenticationFailed: ({ reason }) => {
             if (cancelled) return;
-            setError(reason || 'Không thể xác thực phiên cộng tác');
+            setError(reason || dn('Không thể xác thực phiên cộng tác'));
             setBootState('error');
           },
         });
@@ -188,7 +190,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
         await provider.connect();
       } catch (caught) {
         if (cancelled) return;
-        setError(caught instanceof Error ? caught.message : 'Không thể mở phiên cộng tác');
+        setError(caught instanceof Error ? caught.message : dn('Không thể mở phiên cộng tác'));
         setBootState('error');
       }
     })();
@@ -215,7 +217,7 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
               className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200"
             >
               <WifiOff className="h-3 w-3" aria-hidden="true" />
-              Không nối được máy chủ cộng tác · đang lưu theo cách thường
+              {dn('Không nối được máy chủ cộng tác · đang lưu theo cách thường')}
             </span>
           </div>
           <NoteEditor {...props} />
@@ -227,12 +229,20 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
 
   if (editor) return editor;
 
+  // Chưa nối được thì vẫn ĐỌC được: bản đã lưu, chỉ xem. Chỉ mở ô gõ khi đồng bộ xong (gõ vào bản cũ là đè bản chung).
+  const banDoc = (
+    <div className="mx-auto w-full max-w-[760px]">
+      <SharedNoteViewer key={props.note.id} title={props.note.title} contentJson={props.note.contentJson as Record<string, unknown> | null} contentHtml={props.note.contentHtml ?? null} />
+    </div>
+  );
+
   if (bootState === 'error') {
     return (
-      <div className="mx-auto flex min-h-[360px] w-full max-w-[760px] items-center justify-center px-4 py-10">
+      <>
+      <div className="mx-auto flex w-full max-w-[760px] items-center justify-center px-4 py-6">
         <div role="alert" className="w-full max-w-md rounded-2xl border border-amber-300/70 bg-amber-50 p-6 text-center shadow-sm dark:border-amber-400/20 dark:bg-amber-500/[0.08]">
           <AlertTriangle className="mx-auto h-8 w-8 text-amber-600 dark:text-amber-300" aria-hidden="true" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">Chưa kết nối được chế độ cùng chỉnh sửa</h2>
+          <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">{dn('Chưa mở được chế độ chỉnh sửa')}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{error}</p>
           <div className="mt-5 flex justify-center">
             <button
@@ -240,26 +250,27 @@ export default function NoteRealtimeEditor(props: NoteRealtimeEditorProps) {
               onClick={() => setAttempt((value) => value + 1)}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 text-sm font-semibold text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
             >
-              <RefreshCw className="h-4 w-4" aria-hidden="true" /> Thử lại
+              <RefreshCw className="h-4 w-4" aria-hidden="true" /> {dn('Thử lại')}
             </button>
           </div>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Editor được khóa tạm thời để tránh một bản cục bộ cũ ghi đè lên tài liệu chung.</p>
+          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{dn('Bạn vẫn đọc được bản đã lưu bên dưới. Phần gõ tạm khoá để không ghi đè lên bản mới hơn.')}</p>
         </div>
       </div>
+      {banDoc}
+      </>
     );
   }
 
   return (
-    <div className="mx-auto flex min-h-[360px] w-full max-w-[760px] items-center justify-center px-4" role="status" aria-live="polite">
-      <div className="flex flex-col items-center text-center">
-        <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-300">
-          <Wifi className="h-6 w-6" aria-hidden="true" />
-          <Loader2 className="absolute -right-1 -top-1 h-4 w-4 animate-spin rounded-full bg-white text-teal-600 motion-reduce:animate-none dark:bg-slate-950" aria-hidden="true" />
+    <>
+      <div className="mx-auto w-full max-w-[760px] px-4 pt-4 sm:px-6" role="status" aria-live="polite">
+        <span className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600 motion-reduce:animate-none dark:text-teal-300" aria-hidden="true" />
+          {dn('Đang lấy bản mới nhất, bạn đọc trước nhé. Vài giây nữa là gõ được.')}
         </span>
-        <p className="mt-4 text-sm font-medium text-slate-800 dark:text-slate-200">Đang đồng bộ bản mới nhất…</p>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Editor chỉ mở sau khi CRDT sẵn sàng để tránh nhân đôi nội dung.</p>
       </div>
-    </div>
+      {banDoc}
+    </>
   );
 }
 

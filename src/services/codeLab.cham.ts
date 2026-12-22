@@ -61,6 +61,11 @@ export type GradeKind = (typeof GRADE_KINDS)[number];
 export const BROWSER_GRADE_KINDS: ReadonlySet<string> = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts']);
 /** Chấm thuần dữ liệu — máy chủ chấm lại được từ đáp án người học gửi. */
 export const STATIC_GRADE_KINDS: ReadonlySet<string> = new Set(['choice', 'order', 'table']);
+/**
+ * Loại chấm có máy chấm chạy được HÔM NAY — nguồn duy nhất cho con số "đề có máy chấm" (trang chủ, /code-lab, /ct-courses).
+ * 'manual' (tự đánh dấu) và các loại "đợt sau" (python/java/tsql/bash/text-ai) không tính.
+ */
+export const LOAI_CO_MAY_CHAM: string[] = [...BROWSER_GRADE_KINDS];
 
 export const EXERCISE_KINDS = ['practice', 'lab', 'deep-lab', 'pe', 'project'] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];

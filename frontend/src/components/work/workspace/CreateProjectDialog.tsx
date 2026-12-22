@@ -179,7 +179,7 @@ export default function CreateProjectDialog({
       if (skipped.length) toast.warning(wt('g4.setupSkipped', { list: skipped.map((x) => `${x.group}: ${x.reason}`).join('; ') }));
       let sampled = 0;
       if (sample) {
-        try { sampled = (await workApi.addSampleData(p.id)).issues; } catch (err) {
+        try { sampled = (await workApi.addSampleData(p.id, locale)).issues; } catch (err) {
           toast.error(workError(err, wt('create.sampleFailed')));
         }
       }
@@ -270,9 +270,9 @@ export default function CreateProjectDialog({
                     <span className="block text-[13px] font-medium">{info.label}</span>
                     <span className="mt-0.5 block text-[12px] leading-snug text-[var(--w-text-2)]">{info.body}</span>
                     <span className="mt-1.5 flex flex-wrap gap-1">
-                      {info.modules.length ? info.modules.map((m) => (
-                        <span key={m} className="rounded-[4px] bg-[var(--w-accent-soft)] px-1.5 text-[11px] font-medium leading-[18px] text-[var(--w-accent-text)]">{S1_MODULES.find((x) => x.key === m)?.label}</span>
-                      )) : <span className="text-[11px] text-[var(--w-text-3)]">{wt('create.noModules')}</span>}
+                      {(info.diem ? info.diem.split(' · ') : info.modules.map((m) => S1_MODULES.find((x) => x.key === m)?.label ?? m)).map((t) => (
+                        <span key={t} className="rounded-[4px] bg-[var(--w-accent-soft)] px-1.5 text-[11px] font-medium leading-[18px] text-[var(--w-accent-text)]">{t}</span>
+                      ))}
                     </span>
                   </span>
                   <ChevronRight size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--w-text-3)] opacity-0 transition-opacity group-hover:opacity-100" />
@@ -280,8 +280,9 @@ export default function CreateProjectDialog({
               );
             })}
           </div>
-          <div className="mt-4 flex justify-end">
+          <div className="mt-4 flex justify-end gap-2">
             <button type="button" className="w-btn" onClick={onClose}>{wt('create.cancel')}</button>
+            <button type="button" className="w-btn w-btn-primary" onClick={() => pickKind(kind)}>{wt('common.next')}</button>
           </div>
         </div>
       ) : step === 1 ? (

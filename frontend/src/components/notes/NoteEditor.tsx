@@ -59,6 +59,8 @@ import SlashMenu, { type SlashMenuRef } from '@/components/notes/SlashMenu';
 import NoteTableOfContents from '@/components/notes/NoteTableOfContents';
 import NotePropertiesPanel from '@/components/notes/NotePropertiesPanel';
 import NoteFormatDiff from '@/components/notes/NoteFormatDiff';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
+import { dn } from '@/components/notes/dn';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -571,15 +573,15 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
         <div className="flex min-h-5 items-center gap-1.5" aria-live="polite" aria-atomic="true">
           {collaboration ? (
             collaboration.status === 'connected'
-              ? <><Wifi className="h-3 w-3 text-teal-500" aria-hidden="true" /> Đồng bộ thời gian thực</>
+              ? <><Wifi className="h-3 w-3 text-teal-500" aria-hidden="true" /> {dn('Đồng bộ thời gian thực')}</>
               : collaboration.status === 'connecting'
-                ? <><Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" aria-hidden="true" /> Đang kết nối lại…</>
-                : <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-300"><WifiOff className="h-3 w-3" aria-hidden="true" /> Mất kết nối — thay đổi đang chờ đồng bộ</span>
+                ? <><Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" aria-hidden="true" /> {dn('Đang kết nối lại…')}</>
+                : <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-300"><WifiOff className="h-3 w-3" aria-hidden="true" /> {dn('Mất kết nối — thay đổi đang chờ đồng bộ')}</span>
           ) : (
             <>
-              {saveState === 'saving' && (<><Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" /> Đang lưu…</>)}
-              {saveState === 'saved' && (<><Check className="h-3 w-3 text-teal-400" /> Đã lưu</>)}
-              {saveState === 'error' && (<span className="flex items-center gap-1.5 text-amber-400"><CloudOff className="h-3 w-3" /> Lưu thất bại — sẽ thử lại khi bạn gõ tiếp</span>)}
+              {saveState === 'saving' && (<><Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" /> {dn('Đang lưu…')}</>)}
+              {saveState === 'saved' && (<><Check className="h-3 w-3 text-teal-400" /> {dn('Đã lưu')}</>)}
+              {saveState === 'error' && (<span className="flex items-center gap-1.5 text-amber-400"><CloudOff className="h-3 w-3" /> {dn('Lưu thất bại — sẽ thử lại khi bạn gõ tiếp')}</span>)}
             </>
           )}
         </div>
@@ -587,16 +589,16 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
         {/* Right: Undo/Redo buttons */}
         <div className="flex items-center gap-1">
           {collaboration && (
-            <div className="mr-1 flex items-center -space-x-1.5" aria-label={`${collaboration.users.length} người đang mở ghi chú`}>
+            <div className="mr-1 flex items-center -space-x-1.5" aria-label={dn('{0} người đang mở ghi chú', collaboration.users.length)}>
               {collaboration.users.slice(0, 5).map((user) => (
                 <span
                   key={user.id}
                   className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border-2 border-white text-[9px] font-bold text-white shadow-sm dark:border-slate-950"
                   style={{ backgroundColor: user.color }}
-                  title={`${user.name}${user.id === collaboration.localUser.id ? ' (bạn)' : ''}`}
+                  title={`${user.name}${user.id === collaboration.localUser.id ? dn(' (bạn)') : ''}`}
                 >
-                  {user.avatarUrl ? <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" /> : user.name.slice(0, 1).toUpperCase()}
-                  <span className="sr-only">{user.name}{user.id === collaboration.localUser.id ? ' (bạn)' : ''}</span>
+                  <AnhDaiDien src={user.avatarUrl} alt="" className="h-full w-full object-cover" thay={user.name.slice(0, 1).toUpperCase()} />
+                  <span className="sr-only">{user.name}{user.id === collaboration.localUser.id ? dn(' (bạn)') : ''}</span>
                 </span>
               ))}
               {collaboration.users.length > 5 && (
@@ -608,38 +610,38 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
             type="button"
             onClick={() => setSapXepMo(true)}
             disabled={!editor || !editor.isEditable || sapXepMo}
-            title="AI sắp xếp lại cả trang: sửa chính tả, chia mục, bảng, khối code — xem trước rồi mới quyết định"
+            title={dn('AI sắp xếp lại cả trang: sửa chính tả, chia mục, bảng, khối code — xem trước rồi mới quyết định')}
             className="mr-1 flex items-center gap-1 rounded px-2 py-1 font-medium text-violet-700 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-30 dark:text-violet-300 dark:hover:bg-violet-500/10 transition-colors"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
-            <span>Sắp xếp lại</span>
+            <span>{dn('Sắp xếp lại')}</span>
           </button>
           <button
             type="button"
             onClick={() => editor?.chain().focus().undo().run()}
             disabled={!canUndo}
-            title="Hoàn tác (Ctrl+Z)"
+            title={dn('Hoàn tác (Ctrl+Z)')}
             className="flex items-center gap-1 rounded px-2 py-1 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
             <Undo2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Hoàn tác</span>
+            <span className="hidden sm:inline">{dn('Hoàn tác')}</span>
           </button>
           <button
             type="button"
             onClick={() => editor?.chain().focus().redo().run()}
             disabled={!canRedo}
-            title="Làm lại (Ctrl+Shift+Z)"
+            title={dn('Làm lại (Ctrl+Shift+Z)')}
             className="flex items-center gap-1 rounded px-2 py-1 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
             <Redo2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Làm lại</span>
+            <span className="hidden sm:inline">{dn('Làm lại')}</span>
           </button>
         </div>
       </div>
 
       {/* Location breadcrumb — establishes page context before the title. */}
-      <nav aria-label="Vị trí ghi chú" className="mb-3 flex min-w-0 items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400">
-        <span className="truncate">{contextLabel ?? currentSubject?.name ?? 'Môn học'}</span>
+      <nav aria-label={dn('Vị trí ghi chú')} className="mb-3 flex min-w-0 items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400">
+        <span className="truncate">{contextLabel ?? currentSubject?.name ?? dn('mot|Môn học')}</span>
         {currentChapter && (
           <>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
@@ -677,7 +679,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           }}
           icon={<Star className="h-3.5 w-3.5" />}
           activeIcon={<Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />}
-          label="Yêu thích"
+          label={dn('Yêu thích')}
         />
         <FlagButton
           active={note.needsReview}
@@ -687,7 +689,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           }}
           icon={<AlertCircle className="h-3.5 w-3.5" />}
           activeIcon={<AlertCircle className="h-3.5 w-3.5 text-rose-400" />}
-          label="Cần ôn"
+          label={dn('Cần ôn')}
           activeClass="border-rose-500/40 bg-rose-500/15 text-rose-100"
         />
         <FlagButton
@@ -698,7 +700,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           }}
           icon={<Archive className="h-3.5 w-3.5" />}
           activeIcon={<Archive className="h-3.5 w-3.5 text-slate-700 dark:text-slate-300" />}
-          label="Lưu trữ"
+          label={dn('Lưu trữ')}
           activeClass="border-slate-400/40 bg-slate-400/15 text-slate-900 dark:text-slate-100"
         />
         <button
@@ -712,7 +714,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           }`}
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
-          Thuộc tính
+          {dn('Thuộc tính')}
         </button>
       </div>}
 
@@ -731,10 +733,10 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-violet-300/60 bg-violet-50 px-3 py-2 text-[12px] text-violet-900 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-100" role="status">
           <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden />
           <span className="flex-1">
-            Đã sắp xếp lại trang.{' '}
+            {dn('Đã sắp xếp lại trang.')}{' '}
             {banTruocSapXep.phienBan != null
-              ? <>Bản cũ đã lưu vào Lịch sử phiên bản (<History className="inline h-3 w-3" aria-hidden /> #{banTruocSapXep.phienBan}).</>
-              : 'Bản cũ còn giữ trong phiên này — đóng tab là mất, khôi phục ngay nếu cần.'}
+              ? <>{dn('Bản cũ đã lưu vào Lịch sử phiên bản (')}<History className="inline h-3 w-3" aria-hidden /> #{banTruocSapXep.phienBan}).</>
+              : dn('Bản cũ còn giữ trong phiên này — đóng tab là mất, khôi phục ngay nếu cần.')}
           </span>
           <button
             type="button"
@@ -744,9 +746,9 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
             }}
             className="rounded-md border border-violet-400/60 px-2 py-1 font-medium hover:bg-violet-100 dark:hover:bg-violet-500/20"
           >
-            Khôi phục bản cũ
+            {dn('Khôi phục bản cũ')}
           </button>
-          <button type="button" onClick={() => setBanTruocSapXep(null)} aria-label="Ẩn thông báo" className="rounded p-1 hover:bg-violet-100 dark:hover:bg-violet-500/20">
+          <button type="button" onClick={() => setBanTruocSapXep(null)} aria-label={dn('Ẩn thông báo')} className="rounded p-1 hover:bg-violet-100 dark:hover:bg-violet-500/20">
             <X className="h-3 w-3" />
           </button>
         </div>
@@ -785,10 +787,10 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           className="note-bubble"
         >
           {([
-            { key: 'p', icon: Pilcrow, label: 'Văn bản', on: () => editor.isActive('paragraph') && !editor.isActive('blockquote'), run: () => editor.chain().focus().setParagraph().run() },
-            { key: 'h1', icon: Heading1, label: 'Tiêu đề 1', on: () => editor.isActive('heading', { level: 1 }), run: () => editor.chain().focus().toggleHeading({ level: 1 }).run() },
-            { key: 'h2', icon: Heading2, label: 'Tiêu đề 2', on: () => editor.isActive('heading', { level: 2 }), run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
-            { key: 'h3', icon: Heading3, label: 'Tiêu đề 3', on: () => editor.isActive('heading', { level: 3 }), run: () => editor.chain().focus().toggleHeading({ level: 3 }).run() },
+            { key: 'p', icon: Pilcrow, label: dn('Văn bản'), on: () => editor.isActive('paragraph') && !editor.isActive('blockquote'), run: () => editor.chain().focus().setParagraph().run() },
+            { key: 'h1', icon: Heading1, label: dn('Tiêu đề 1'), on: () => editor.isActive('heading', { level: 1 }), run: () => editor.chain().focus().toggleHeading({ level: 1 }).run() },
+            { key: 'h2', icon: Heading2, label: dn('Tiêu đề 2'), on: () => editor.isActive('heading', { level: 2 }), run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
+            { key: 'h3', icon: Heading3, label: dn('Tiêu đề 3'), on: () => editor.isActive('heading', { level: 3 }), run: () => editor.chain().focus().toggleHeading({ level: 3 }).run() },
           ] as const).map(({ key, icon: Icon, label, on, run }) => (
             <button
               key={key}
@@ -806,10 +808,10 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           <span className="note-bubble__sep" />
 
           {([
-            { key: 'bold', icon: Bold, label: 'Đậm (⌘B)', on: () => editor.isActive('bold'), run: () => editor.chain().focus().toggleBold().run() },
-            { key: 'italic', icon: Italic, label: 'Nghiêng (⌘I)', on: () => editor.isActive('italic'), run: () => editor.chain().focus().toggleItalic().run() },
-            { key: 'strike', icon: Strikethrough, label: 'Gạch ngang', on: () => editor.isActive('strike'), run: () => editor.chain().focus().toggleStrike().run() },
-            { key: 'code', icon: CodeIcon, label: 'Mã', on: () => editor.isActive('code'), run: () => editor.chain().focus().toggleCode().run() },
+            { key: 'bold', icon: Bold, label: dn('Đậm (⌘B)'), on: () => editor.isActive('bold'), run: () => editor.chain().focus().toggleBold().run() },
+            { key: 'italic', icon: Italic, label: dn('Nghiêng (⌘I)'), on: () => editor.isActive('italic'), run: () => editor.chain().focus().toggleItalic().run() },
+            { key: 'strike', icon: Strikethrough, label: dn('Gạch ngang'), on: () => editor.isActive('strike'), run: () => editor.chain().focus().toggleStrike().run() },
+            { key: 'code', icon: CodeIcon, label: dn('Mã'), on: () => editor.isActive('code'), run: () => editor.chain().focus().toggleCode().run() },
           ] as const).map(({ key, icon: Icon, label, on, run }) => (
             <button
               key={key}
@@ -832,8 +834,8 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
               điểm, phím Esc và vị trí, mà đổi lại đúng một ô nhập chữ. */}
           <button
             type="button"
-            title={editor.isActive('link') ? 'Gỡ liên kết' : 'Chèn liên kết'}
-            aria-label={editor.isActive('link') ? 'Gỡ liên kết' : 'Chèn liên kết'}
+            title={editor.isActive('link') ? dn('Gỡ liên kết') : dn('Chèn liên kết')}
+            aria-label={editor.isActive('link') ? dn('Gỡ liên kết') : dn('Chèn liên kết')}
             className={`note-bubble__btn${editor.isActive('link') ? ' is-active' : ''}`}
             onClick={() => {
               if (editor.isActive('link')) {
@@ -843,7 +845,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
               const previous = (editor.getAttributes('link').href as string | undefined) ?? '';
               /* `window.prompt` NÉM trong Electron ⇒ nút này chết câm trên bản
                  desktop. Xem `HoiMotDong.tsx`. */
-              void hoiMotDong({ tieuDe: 'Địa chỉ liên kết', banDau: previous, goiY: 'https://…' })
+              void hoiMotDong({ tieuDe: dn('Địa chỉ liên kết'), banDau: previous, goiY: 'https://…' })
                 .then((href) => {
                   if (href === null) return;        // bấm Huỷ — không đụng gì
                   if (href.trim() === '') {
@@ -864,10 +866,10 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           <span className="note-bubble__sep" />
 
           {([
-            { key: 'ul', icon: List, label: 'Danh sách', on: () => editor.isActive('bulletList'), run: () => editor.chain().focus().toggleBulletList().run() },
-            { key: 'ol', icon: ListOrdered, label: 'Danh sách đánh số', on: () => editor.isActive('orderedList'), run: () => editor.chain().focus().toggleOrderedList().run() },
+            { key: 'ul', icon: List, label: dn('Danh sách'), on: () => editor.isActive('bulletList'), run: () => editor.chain().focus().toggleBulletList().run() },
+            { key: 'ol', icon: ListOrdered, label: dn('Danh sách đánh số'), on: () => editor.isActive('orderedList'), run: () => editor.chain().focus().toggleOrderedList().run() },
             { key: 'task', icon: ListChecks, label: 'Checklist', on: () => editor.isActive('taskList'), run: () => editor.chain().focus().toggleTaskList().run() },
-            { key: 'quote', icon: QuoteIcon, label: 'Trích dẫn', on: () => editor.isActive('blockquote'), run: () => editor.chain().focus().toggleBlockquote().run() },
+            { key: 'quote', icon: QuoteIcon, label: dn('Trích dẫn'), on: () => editor.isActive('blockquote'), run: () => editor.chain().focus().toggleBlockquote().run() },
           ] as const).map(({ key, icon: Icon, label, on, run }) => (
             <button
               key={key}
@@ -898,49 +900,49 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
           <button
             type="button"
             onClick={() => editor.chain().focus().addRowAfter().run()}
-            aria-label="Thêm hàng"
-            title="Thêm hàng"
+            aria-label={dn('Thêm hàng')}
+            title={dn('Thêm hàng')}
             className="flex items-center gap-1 rounded px-2 py-1 text-[11px] text-slate-700 dark:text-slate-300 hover:bg-white/10"
           >
-            <Plus className="h-3 w-3" /> Hàng
+            <Plus className="h-3 w-3" /> {dn('Hàng')}
           </button>
           <button
             type="button"
             onClick={() => editor.chain().focus().addColumnAfter().run()}
-            aria-label="Thêm cột"
-            title="Thêm cột"
+            aria-label={dn('Thêm cột')}
+            title={dn('Thêm cột')}
             className="flex items-center gap-1 rounded px-2 py-1 text-[11px] text-slate-700 dark:text-slate-300 hover:bg-white/10"
           >
-            <Plus className="h-3 w-3" /> Cột
+            <Plus className="h-3 w-3" /> {dn('Cột')}
           </button>
           <span className="mx-1 h-4 w-px bg-white/10" />
           <button
             type="button"
             onClick={() => editor.chain().focus().deleteRow().run()}
-            aria-label="Xóa hàng"
-            title="Xóa hàng"
+            aria-label={dn('Xóa hàng')}
+            title={dn('Xóa hàng')}
             className="flex items-center gap-1 rounded px-2 py-1 text-[11px] text-slate-700 dark:text-slate-300 hover:bg-white/10"
           >
-            <Minus className="h-3 w-3" /> Hàng
+            <Minus className="h-3 w-3" /> {dn('Hàng')}
           </button>
           <button
             type="button"
             onClick={() => editor.chain().focus().deleteColumn().run()}
-            aria-label="Xóa cột"
-            title="Xóa cột"
+            aria-label={dn('Xóa cột')}
+            title={dn('Xóa cột')}
             className="flex items-center gap-1 rounded px-2 py-1 text-[11px] text-slate-700 dark:text-slate-300 hover:bg-white/10"
           >
-            <Minus className="h-3 w-3" /> Cột
+            <Minus className="h-3 w-3" /> {dn('Cột')}
           </button>
           <span className="mx-1 h-4 w-px bg-white/10" />
           <button
             type="button"
             onClick={() => editor.chain().focus().deleteTable().run()}
-            aria-label="Xóa bảng"
-            title="Xóa bảng"
+            aria-label={dn('Xóa bảng')}
+            title={dn('Xóa bảng')}
             className="flex items-center gap-1 rounded px-2 py-1 text-[11px] text-red-300 hover:bg-red-500/20"
           >
-            <Trash2 className="h-3 w-3" /> Xóa bảng
+            <Trash2 className="h-3 w-3" /> {dn('Xóa bảng')}
           </button>
         </BubbleMenu>
       )}

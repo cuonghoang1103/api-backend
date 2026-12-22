@@ -21,6 +21,7 @@
  * hoạt render lại, nên kéo thanh tua hay đổi tuỳ chọn không làm giật trang.
  */
 
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 import { linkChiaSe } from '@/components/sach-hoc/moiTruong';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -113,6 +114,7 @@ function readInitialParams() {
 }
 
 export default function SimulationStudio() {
+  useTieuDeTab('Xưởng mô phỏng Code & Mạng', 'Simulation Studio');
   const router = useRouter();
   const initial = useRef(readInitialParams());
 

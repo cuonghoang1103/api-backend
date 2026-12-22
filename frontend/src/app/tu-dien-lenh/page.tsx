@@ -9,7 +9,7 @@ import { layChiMuc, SITE_URL } from './_lay';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Từ điển lệnh — Linux, macOS, Windows, git, docker, kubectl… có ví dụ | CuongThai',
+  title: 'Từ điển lệnh — Linux, macOS, Windows, git, docker, kubectl… có ví dụ',
   description: 'Tra hơn 700 lệnh terminal kỹ sư dùng mỗi ngày: Linux/bash, macOS, PowerShell, cmd, git, docker, kubectl, npm, ssh, systemd, mạng, database, cloud, bảo mật. Giải thích tiếng Việt, ví dụ bấm là chép, output mẫu, lỗi hay gặp.',
   alternates: { canonical: `${SITE_URL}/tu-dien-lenh` },
   openGraph: { title: 'Từ điển lệnh | CuongThai', description: 'Lệnh terminal hằng ngày giải thích bằng tiếng Việt, có ví dụ và lỗi hay gặp.', url: `${SITE_URL}/tu-dien-lenh`, type: 'website' },

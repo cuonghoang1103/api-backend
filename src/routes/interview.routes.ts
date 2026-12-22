@@ -101,6 +101,13 @@ router.get('/sessions/:id/report', async (req: Request, res: Response<ApiRespons
   } catch (err) { next(err); }
 });
 
+// Xoá một phiên của chính mình (WEB-49)
+router.delete('/sessions/:id', async (req: Request, res: Response<ApiResponse>, next) => {
+  try {
+    res.json({ success: true, data: await session.deleteSession(req.userId!, parseId(req.params.id)) });
+  } catch (err) { next(err); }
+});
+
 // History / progress trend
 router.get('/history', async (req: Request, res: Response<ApiResponse>, next) => {
   try {

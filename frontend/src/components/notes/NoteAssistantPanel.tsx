@@ -19,6 +19,7 @@
 import { useState } from 'react';
 import { Loader2, Send, Sparkles, X } from 'lucide-react';
 import { notesApi } from '@/lib/api';
+import { dn } from '@/components/notes/dn';
 
 interface Nguon {
   noteId: number;
@@ -52,18 +53,18 @@ export default function NoteAssistantPanel({
       setNguon(res.data.data.sources ?? []);
     } catch (e) {
       const o = e as { response?: { data?: { message?: string } } };
-      setLoi(o.response?.data?.message ?? 'Chưa hỏi được ghi chú. Thử lại.');
+      setLoi(o.response?.data?.message ?? dn('Chưa hỏi được ghi chú. Thử lại.'));
     } finally {
       setDangHoi(false);
     }
   };
 
   return (
-    <div role="dialog" aria-label="Hỏi ghi chú" className="fixed bottom-4 right-4 z-50 w-[min(420px,calc(100vw-2rem))] rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] shadow-2xl">
+    <div role="dialog" aria-label={dn('Hỏi ghi chú')} className="fixed bottom-4 right-4 z-50 w-[min(420px,calc(100vw-2rem))] rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] shadow-2xl">
       <div className="flex items-center gap-2 border-b border-[var(--border-color)] px-4 py-3">
         <Sparkles size={16} className="text-violet-400" />
-        <span className="flex-1 text-sm font-semibold text-[var(--text-primary)]">Hỏi ghi chú</span>
-        <button type="button" onClick={onDong} aria-label="Đóng" className="rounded p-1 hover:bg-[var(--bg-hover)]">
+        <span className="flex-1 text-sm font-semibold text-[var(--text-primary)]">{dn('Hỏi ghi chú')}</span>
+        <button type="button" onClick={onDong} aria-label={dn('Đóng')} className="rounded p-1 hover:bg-[var(--bg-hover)]">
           <X size={15} />
         </button>
       </div>
@@ -71,14 +72,13 @@ export default function NoteAssistantPanel({
       <div className="max-h-[52vh] overflow-y-auto px-4 py-3">
         {!traLoi && !loi && !dangHoi && (
           <p className="text-xs text-[var(--text-secondary)]">
-            Ví dụ: “tôi ghi gì về Prisma migration?”, “tóm tắt các ghi chú về PostgreSQL”.
-            Chỉ trả lời dựa trên ghi chú của bạn — không thấy thì nói thẳng là không thấy.
+            {dn('Ví dụ: “tôi ghi gì về Prisma migration?”, “tóm tắt các ghi chú về PostgreSQL”. Chỉ trả lời dựa trên ghi chú của bạn — không thấy thì nói thẳng là không thấy.')}
           </p>
         )}
 
         {dangHoi && (
           <p className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-            <Loader2 size={14} className="animate-spin" /> Đang đọc ghi chú của bạn…
+            <Loader2 size={14} className="animate-spin" /> {dn('Đang đọc ghi chú của bạn…')}
           </p>
         )}
 
@@ -91,7 +91,7 @@ export default function NoteAssistantPanel({
         {nguon.length > 0 && (
           <div className="mt-4 border-t border-[var(--border-color)] pt-3">
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Nguồn
+              {dn('Nguồn')}
             </p>
             <ul className="space-y-2">
               {nguon.map((n, i) => (
@@ -122,7 +122,7 @@ export default function NoteAssistantPanel({
             if ((e.nativeEvent as unknown as { isComposing?: boolean }).isComposing) return;
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void gui(); }
           }}
-          placeholder="Hỏi về ghi chú của bạn…"
+          placeholder={dn('Hỏi về ghi chú của bạn…')}
           className="flex-1 resize-none rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-violet-500"
         />
         <button
@@ -130,7 +130,7 @@ export default function NoteAssistantPanel({
           onClick={() => void gui()}
           disabled={dangHoi || !hoi.trim()}
           className="rounded-lg bg-violet-600 px-3 py-2 text-white disabled:opacity-50"
-          aria-label="Gửi câu hỏi"
+          aria-label={dn('Gửi câu hỏi')}
         >
           {dangHoi ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
         </button>

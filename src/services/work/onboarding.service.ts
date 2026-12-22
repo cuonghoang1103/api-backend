@@ -5,7 +5,7 @@
  * createSprint, createTest…) để lịch sử, sự kiện, số thẻ đều như thật. Mọi
  * id tạo ra được ghi vào settings.sampleData ⇒ gỡ ra đúng những gì đã thêm,
  * không đụng thẻ người dùng tự tạo (kể cả khi họ viết thêm việc con dưới thẻ mẫu).
- * Chữ hiển thị bằng tiếng Anh.
+ * Nội dung mẫu viết bằng tiếng Anh; người dùng giao diện tiếng Việt ⇒ dịch lúc ghi (onboarding.sampleVi.ts).
  */
 
 import { Prisma } from '@prisma/client';
@@ -15,6 +15,7 @@ import { auditProject } from './audit.js';
 import { setCustomValues } from './customize.service.js';
 import { emitWorkEvent } from './events.js';
 import { createIssueAs, updateIssueAs } from './issues.service.js';
+import { MAU_VI } from './onboarding.sampleVi.js';
 import { requireProject } from './permissions.js';
 import { upsertLabel } from './projects.service.js';
 import { createSprint, deleteSprint, updateSprint } from './sprints.service.js';
@@ -232,14 +233,18 @@ function pickSet(template: string, type: string): SampleSet {
   return SHOP;
 }
 
-function doc(story?: string, criteria?: string[]): Prisma.InputJsonValue | undefined {
+export type SampleLang = 'en' | 'vi';
+/** Mọi bộ mẫu — test soát bản dịch. */
+export const SAMPLE_SETS = { SHOP, REQUIREMENTS, TESTING, FREELANCE, KANBAN };
+
+function doc(dich: (s: string) => string, story?: string, criteria?: string[]): Prisma.InputJsonValue | undefined {
   const content: unknown[] = [];
-  if (story) content.push({ type: 'paragraph', content: [{ type: 'text', text: story }] });
+  if (story) content.push({ type: 'paragraph', content: [{ type: 'text', text: dich(story) }] });
   if (criteria?.length) {
-    content.push({ type: 'heading', attrs: { level: 3 }, content: [{ type: 'text', text: 'Acceptance criteria' }] });
+    content.push({ type: 'heading', attrs: { level: 3 }, content: [{ type: 'text', text: dich('Acceptance criteria') }] });
     content.push({
       type: 'taskList',
-      content: criteria.map((c) => ({ type: 'taskItem', attrs: { checked: false }, content: [{ type: 'paragraph', content: [{ type: 'text', text: c }] }] })),
+      content: criteria.map((c) => ({ type: 'taskItem', attrs: { checked: false }, content: [{ type: 'paragraph', content: [{ type: 'text', text: dich(c) }] }] })),
     });
   }
   return content.length ? ({ type: 'doc', content } as Prisma.InputJsonValue) : undefined;
@@ -261,7 +266,8 @@ async function saveRecord(projectId: number, record: SampleDataRecord | null) {
 
 // ─── Rải dữ liệu mẫu ─────────────────────────────────────────────
 
-export async function addSampleData(userId: number, projectId: number) {
+export async function addSampleData(userId: number, projectId: number, lang: SampleLang = 'en') {
+  const dich = (x: string) => (lang === 'vi' ? MAU_VI[x] ?? x : x);
   const access = await requireProject(userId, projectId, 'project.settings');
   const project = await prisma.workProject.findUniqueOrThrow({
     where: { id: projectId },
@@ -323,7 +329,7 @@ export async function addSampleData(userId: number, projectId: number) {
       start.setHours(9, 0, 0, 0);
       start.setDate(start.getDate() + 1);
       await updateSprint(userId, projectId, sprintId, {
-        goal: set.sprintGoal ?? null,
+        goal: set.sprintGoal ? dich(set.sprintGoal) : null,
         ...(planned?.startAt ? {} : { startAt: start, endAt: new Date(start.getTime() + len * 86_400_000) }),
       });
     }
@@ -332,7 +338,7 @@ export async function addSampleData(userId: number, projectId: number) {
     const epicType = typeId('EPIC');
     if (epicType) {
       for (const e of set.epics) {
-        const issue = await createIssueAs(userId, projectId, { typeId: epicType, title: e.title, descriptionJson: doc(e.body) });
+        const issue = await createIssueAs(userId, projectId, { typeId: epicType, title: dich(e.title), descriptionJson: doc(dich, e.body) });
         record.issueIds.push(issue.id);
         epicId.set(e.title, issue.id);
       }
@@ -349,8 +355,8 @@ export async function addSampleData(userId: number, projectId: number) {
       if (!t) continue; // mẫu không có loại này (vd SWR302 không có Bug)
       const issue = await createIssueAs(userId, projectId, {
         typeId: t,
-        title: it.title,
-        descriptionJson: doc(it.story, it.criteria),
+        title: dich(it.title),
+        descriptionJson: doc(dich, it.story, it.criteria),
         priority: it.priority,
         ...(hours
           ? (it.hours ? { originalEstimateMin: it.hours * 60 } : {})
@@ -368,7 +374,7 @@ export async function addSampleData(userId: number, projectId: number) {
       if (inProgress && it.inProgress) await updateIssueAs(userId, projectId, issue.number, { statusId: inProgress });
       if (subType) {
         for (const st of it.subtasks ?? []) {
-          const sub = await createIssueAs(userId, projectId, { typeId: subType, title: st, parentId: issue.id, assigneeId: it.sprint ? userId : undefined });
+          const sub = await createIssueAs(userId, projectId, { typeId: subType, title: dich(st), parentId: issue.id, assigneeId: it.sprint ? userId : undefined });
           record.issueIds.push(sub.id);
         }
       }
@@ -380,7 +386,7 @@ export async function addSampleData(userId: number, projectId: number) {
       for (const tc of set.tests) {
         const req = created.get(tc.requirement);
         const r = await createTest(userId, projectId, {
-          title: tc.title, preconditions: tc.preconditions, steps: tc.steps,
+          title: dich(tc.title), preconditions: dich(tc.preconditions), steps: tc.steps.map((x) => ({ action: dich(x.action), expected: dich(x.expected) })),
           requirementKeys: req ? [`${access.key}-${req.number}`] : [],
           labelIds: [labelId.get('regression')].filter((x): x is number => !!x),
         });
@@ -389,7 +395,7 @@ export async function addSampleData(userId: number, projectId: number) {
         if (row) record.issueIds.push(row.id);
       }
       await flush();
-      if (set.planName) record.planIds.push((await createPlan(userId, projectId, { name: set.planName, numbers })).id);
+      if (set.planName) record.planIds.push((await createPlan(userId, projectId, { name: dich(set.planName), numbers })).id);
     }
   } catch (err) {
     await flush().catch(() => undefined);

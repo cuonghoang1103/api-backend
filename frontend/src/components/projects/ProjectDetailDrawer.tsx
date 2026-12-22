@@ -59,7 +59,7 @@ function CopyButton({ code }: { code: string }) {
   return (
     <button
       onClick={(e) => { e.stopPropagation(); handleCopy(); }}
-      className="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono text-[#64748b] hover:text-[#94a3b8] transition-colors"
+      className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-mono text-[#64748b] hover:text-[#94a3b8] transition-colors"
       title="Copy code"
     >
       {copied ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
@@ -90,7 +90,7 @@ const markdownComponents: Components = {
       <div className="relative group my-4 rounded-xl overflow-hidden border border-[#22d3ee]/15">
         {/* Header bar */}
         <div className="flex items-center justify-between px-4 py-2 bg-[#1e2530] border-b border-[#2d3748]">
-          <span className="text-[10px] font-mono font-bold text-[#64748b] uppercase tracking-widest">
+          <span className="text-[11px] font-mono font-bold text-[#64748b] uppercase tracking-widest">
             {match[1]}
           </span>
           <CopyButton code={code} />
@@ -177,7 +177,7 @@ export default function ProjectDetailDrawer({
                   <Layers className="w-4 h-4 text-text-primary" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: '#a855f7' }}>
+                  <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: '#a855f7' }}>
                     Chi tiết dự án
                   </p>
                   <h2 className="text-base font-heading font-bold text-text-primary truncate max-w-[200px] sm:max-w-[300px]">

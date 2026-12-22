@@ -27,6 +27,13 @@
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
 
+### 23/12/2026 — Deploy — dựng ảnh frontend hỏng ở bước `prebuild`, tsc và test đều xanh (PREBUILD2312)
+- **Triệu chứng:** lượt chín dừng lúc 03:45, `Cannot find module …/cau-nen/chuGiaoDien`. Web đang chạy không ảnh hưởng vì chưa tráo container.
+- **Nguyên nhân:** `chamCau.ts` thêm `import … from './chuGiaoDien'` (không đuôi). Webpack và tsc hiểu, nhưng `cau-nen:kiem` chạy bằng Node thuần, thiếu móc `nap-ts-alias.mjs` mà `sach-hoc:xuat` đã dùng.
+- **Cách sửa:** thêm `--import ./scripts/lib/nap-ts-alias.mjs` cho `cau-nen:kiem`; bộ kiểm trước deploy chạy thêm `npm run prebuild` bằng Node 22.
+- **Ảnh hưởng:** chậm deploy khoảng 15 phút.
+- **Bài học:** không chạy được `next build` trên máy thì ít nhất phải chạy đủ các bước phụ của nó.
+
 ### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
 - **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
 - **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.

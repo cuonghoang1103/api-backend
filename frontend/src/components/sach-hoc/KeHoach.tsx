@@ -66,7 +66,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
 
   return (
     <>
-      <header className={s.dayHead}>
+      <header className={s.dayHead} data-ke-hoach>
         <div className={s.dayBadge}>
           <span className={s.dayWord}>Plan</span>
           <span className={s.dayNum}>{doneDays}</span>

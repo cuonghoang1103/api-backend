@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, Share, Plus, Download } from 'lucide-react';
 import { useTranslation } from '@/context/LocaleContext';
+import { choHienHopCai, coHopThoai } from '@/lib/hopCaiApp';
 
 // Lightweight, dismissible "install this app" banner (2026-07-03).
 //
@@ -16,8 +17,6 @@ import { useTranslation } from '@/context/LocaleContext';
 
 const DISMISS_KEY = 'pwa-install-dismissed-at';
 const DISMISS_DAYS = 14;
-/** Trang đang gõ / đang làm bài: hộp nổi che đúng chỗ thao tác. */
-const TRANG_LAM_VIEC = /^\/(cv|notes|exam|code-lab|work|interview\/session|login|register|verify-otp|forgot-password)(\/|$)|\/learn(\/|$)/;
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -38,7 +37,18 @@ export default function PWAInstallPrompt() {
   const [showIosHint, setShowIosHint] = useState(false);
   const [duocHien, setVisible] = useState(false);
   const vi = useTranslation().locale === 'vi';
-  const visible = duocHien && !TRANG_LAM_VIEC.test(usePathname() ?? '');
+  const path = usePathname();
+  const dungTrang = duocHien && choHienHopCai(path);
+  // Màn chào mỗi ngày và các hộp thoại mở, đóng lúc nào không báo ⇒ nhìn lại mỗi nửa giây, chỉ khi hộp này đang muốn hiện.
+  const [vuong, setVuong] = useState(true);
+  useEffect(() => {
+    if (!dungTrang) return;
+    const xem = () => setVuong(coHopThoai(document));
+    xem();
+    const t = window.setInterval(xem, 500);
+    return () => window.clearInterval(t);
+  }, [dungTrang, path]);
+  const visible = dungTrang && !vuong;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

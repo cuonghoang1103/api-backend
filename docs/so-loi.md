@@ -40,6 +40,20 @@
 - **Ảnh hưởng:** 17 CV bịa (Việt, Anh; cả chữ tổ hợp và CRLF) và các CV thử cũ đều đúng. Dự án không ghi ngày, không có dấu đầu dòng, đứng liền nhau vẫn có thể gộp nhầm.
 - **Bài học:** đọc văn bản tự do thì phân loại dòng trước, ghép sau; quyết định từng dòng một là sai từ đầu.
 
+### 22/12/2026 — Web — mỗi trang gọi hai lần session, preferences, unread, online, edit-lock; đổi tài khoản còn thấy cài đặt người trước (WEB-41, GOITRUNG2212)
+- **Triệu chứng:** đo trên cuongthai.com vẫn còn năm đường gọi đôi sau hai lượt sửa.
+- **Nguyên nhân:** năm nguyên nhân khác nhau. session: next-auth phát tin bằng một BroadcastChannel mới nên chính tab đó nghe thấy và đọc lại. preferences: lượt hai là PATCH, vì hai mốc bằng nhau cũng bị coi là phải đẩy. online + unread: `napDauLuc` = 0 nên lượt báo nối thứ hai tưởng đã tải lâu hơn 5 giây. unread: bản nhớ 0,8 giây ngắn hơn lúc socket nối. edit-lock: `workApi.project` và nút khoá cùng hỏi. Bản nhớ 60 giây của preferences không bị xoá khi đăng nhập qua `fetch`.
+- **Cách sửa (commit cùng mục này):** `lib/nhipMoTrang.ts` (ba hàm thuần), `gopLuotGoi.ts` thêm edit-lock và `quenHetLuotGoi()` gọi lúc đăng nhập, đăng xuất.
+- **Ảnh hưởng:** `moTrang.harness.ts` mở trang bằng chính store thật: mã cũ ra 2/2/2 và GET+PATCH, mã mới mỗi đường một lượt; đứt mạng nối lại vẫn tải lại đủ; tab khác vẫn nhận tin đăng nhập. Chưa đo trên trình duyệt.
+- **Bài học:** dựng lại được con số đo ngoài thật rồi mới sửa. Hai lượt trước sửa theo phỏng đoán nên sót.
+
+### 22/12/2026 — Web — tiêu đề tab không theo ngôn ngữ (WEB-31, phần sót)
+- **Triệu chứng:** /cv/review, /interview/session, /interview/report vẫn tiếng Việt ở web tiếng Anh; /login, /register, /my-courses vẫn tiếng Anh ở web tiếng Việt.
+- **Nguyên nhân:** tiêu đề chỉ có ở `metadata` máy chủ (một ngôn ngữ); lượt trước chỉ gắn `useTieuDeTab` cho ba trang đầu mục.
+- **Cách sửa (commit cùng mục này):** gắn `useTieuDeTab` cho mọi trang /cv, /interview, đăng nhập, đăng ký, khoá của tôi. `metadata` giữ nguyên cho máy tìm kiếm.
+- **Ảnh hưởng:** chỉ tiêu đề tab. Chưa xem trên trình duyệt.
+- **Bài học:** `tieuDeTab.test.ts` duyệt thư mục trang, thêm trang mà quên là đỏ.
+
 ### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
 - **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
 - **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.

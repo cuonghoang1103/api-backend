@@ -187,6 +187,23 @@ export function docSoDo(slug: string): SoDoTep {
   return ra;
 }
 
+/**
+ * Tệp hình ⇒ dạng trả ra API. Bìa nhận cả khoá `bia` (bộ vẽ hình ghi) lẫn `_bia` (hợp đồng API), luôn trả `_bia`. Chỉ giữ trường để
+ * HIỂN THỊ: `loiNhac` (câu lệnh vẽ) và `bamMoTa` là chuyện của bộ vẽ, không đưa ra ngoài.
+ */
+export function chuanHinh(d: unknown): Record<string, unknown> | null {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
+  const ra: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(d as Record<string, unknown>)) {
+    if (!v || typeof v !== 'object') continue;
+    const h = v as Record<string, unknown>;
+    if (typeof h.url !== 'string' || !h.url) continue;
+    const { url, url800, rong, cao, alt, chuThich } = h;
+    ra[k === 'bia' ? '_bia' : k] = { url, ...(url800 ? { url800 } : {}), rong, cao, ...(alt ? { alt } : {}), ...(chuThich ? { chuThich } : {}) };
+  }
+  return Object.keys(ra).length ? ra : null;
+}
+
 /** Hình minh hoạ lộ trình: content/roadmap-images/<slug>.json (khoá "_bia" = ảnh bìa). Service chỉ chuyển tiếp; chưa có tệp ⇒ null. */
 const boNhoHinh = new Map<string, Record<string, unknown> | null>();
 export function docHinh(slug: string): Record<string, unknown> | null {
@@ -196,7 +213,7 @@ export function docHinh(slug: string): Record<string, unknown> | null {
   let ra: Record<string, unknown> | null = null;
   try {
     const d: unknown = JSON.parse(fs.readFileSync(path.join(path.resolve(process.env.ROADMAP_IMAGES_DIR || 'content/roadmap-images'), `${slug}.json`), 'utf8'));
-    if (d && typeof d === 'object' && !Array.isArray(d)) ra = d as Record<string, unknown>;
+    ra = chuanHinh(d);
   } catch { /* chưa có tệp hoặc JSON hỏng ⇒ không có hình */ }
   boNhoHinh.set(slug, ra);
   return ra;

@@ -21,6 +21,12 @@
 - **Ảnh hưởng:** chỉ test; ngoài test, khác biệt duy nhất là nối Redis hỏng thì lần gọi sau được thử lại thay vì ôm lời hứa đã hỏng.
 - **Bài học:** kết nối mở lúc import thì test không thấy để đóng; hoặc mở lười, hoặc không cho nó giữ tiến trình.
 
+### 23/12/2026 — Web (/roadmap) — 44 bìa lộ trình vẽ xong nhưng không tấm nào hiện (BIALOTRINH2312)
+- **Triệu chứng:** chạy bản ghép lượt tám trên Next: `content/roadmap-images` có 44 tệp, API trả 0 bìa. Bắt được trước khi lên web.
+- **Nguyên nhân:** bộ vẽ hình ghi khoá `bia`, còn `roadmap.service.ts` và sơ đồ đọc `_bia`. Hai nhánh làm song song theo hai cách hiểu, thiếu khoá thì chỉ "không có hình" nên không ai thấy lỗi. API còn trả nguyên tệp, kèm `loiNhac` (câu lệnh vẽ).
+- **Cách sửa:** `chuanHinh()` trong `roadmap.soDo.ts` nhận cả hai khoá, luôn trả `_bia`, chỉ giữ trường để hiển thị. Test đọc mọi tệp thật và đòi có bìa.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** hai nhánh nối nhau qua tệp dữ liệu thì phải có test đọc TỆP THẬT của bên kia; "thiếu thì ẩn" che mất lỗi sai tên trường.
 
 ### 22/12/2026 — Web (trang học) — API góp ý trả rỗng là cả trang học trắng (GOPY2212)
 - **Triệu chứng:** chạy trang học với API giả trả `data: null` ở `/courses/<slug>/suggestions` thì cả trang vỡ, không chỉ khối góp ý.

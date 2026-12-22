@@ -1,6 +1,6 @@
 // Gọi Gemini (agy) và Claude Code (claude -p) một lượt, trả JSON; mỗi lượt ghi một dòng vào KHO/luot.jsonl để ước tính.
 import { spawn } from 'node:child_process';
-import { mkdirSync, appendFileSync, mkdtempSync } from 'node:fs';
+import { mkdirSync, appendFileSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir, homedir } from 'node:os';
 import path from 'node:path';
 import { KHO } from './chung.mjs';
@@ -8,6 +8,8 @@ const BIN = path.join(homedir(), '.local/bin');
 export const MODEL_VIET = process.env.QUIZ_MODEL_VIET || 'gemini-4-neon-high';
 export const MODEL_SOAT = process.env.QUIZ_MODEL_SOAT || 'claude-sonnet-5-6';
 if (/carbon/i.test(MODEL_VIET)) throw new Error('Không dùng model Carbon (luật user)');
+const TRAN = Number(process.env.QUIZ_TRAN_USD || 0); const TU = process.env.QUIZ_TU || ''; // trần chi phí quy đổi cộng dồn từ mốc QUIZ_TU
+export const daTieu = () => { try { return readFileSync(path.join(KHO, 'luot.jsonl'), 'utf8').trim().split('\n').map((x) => JSON.parse(x)).filter((x) => x.luc >= TU).reduce((s, x) => s + (x.usd || 0), 0); } catch { return 0; } };
 const rong = mkdtempSync(path.join(tmpdir(), 'quiz-ai-')); // thư mục trống: AI không đọc CLAUDE.md/repo
 function chay(lenh, args, vao, giay) {
   return new Promise((xong) => {
@@ -26,7 +28,7 @@ export function layJson(s) {
 }
 function ghi(o) { mkdirSync(KHO, { recursive: true }); appendFileSync(path.join(KHO, 'luot.jsonl'), JSON.stringify({ luc: new Date().toISOString(), ...o }) + '\n'); }
 /** Viết: mặc định Gemini. QUIZ_MODEL_VIET=claude-… ⇒ viết bằng Claude Code (tốn hạn mức gói Claude — chỉ dùng khi được phép). */
-export const viet = (prompt, o) => (MODEL_VIET.startsWith('claude-') ? claude(prompt, { ...o, model: MODEL_VIET, giay: 1200 }) : gemini(prompt, o));
+export const viet = (prompt, o) => (MODEL_VIET.startsWith('claude-') ? claude(prompt, { ...o, model: o.model || MODEL_VIET, giay: 1500 }) : gemini(prompt, o));
 export async function gemini(prompt, { viec, giay = 900 } = {}) {
   for (let lan = 1; lan <= 2; lan++) {
     const t0 = Date.now(); const { ra, loi } = await chay(path.join(BIN, 'agy'), ['-p', prompt, '--model', MODEL_VIET, '--sandbox', '--print-timeout', `${giay}s`, '--output-format', 'json'], '', giay + 30);
@@ -38,6 +40,7 @@ export async function gemini(prompt, { viec, giay = 900 } = {}) {
   throw new Error(`Gemini không trả JSON (${viec}) — xem luot.jsonl`);
 }
 export async function claude(prompt, { viec, giay = 600, model = MODEL_SOAT } = {}) {
+  if (TRAN && daTieu() >= TRAN) throw new Error(`CHẠM TRẦN ${TRAN} $ — dừng`);
   for (let lan = 1; lan <= 2; lan++) {
     const t0 = Date.now(); const { ra, loi } = await chay(path.join(BIN, 'claude'), ['-p', '--model', model, '--output-format', 'json', '--strict-mcp-config', '--tools', '', '--setting-sources', '', '--no-session-persistence'], prompt, giay);
     const d = layJson(ra) || {}; const kq = d.is_error ? null : layJson(d.result);

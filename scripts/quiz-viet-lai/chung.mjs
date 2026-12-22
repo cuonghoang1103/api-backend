@@ -9,6 +9,9 @@ export const GOC = path.resolve(import.meta.dirname, '../..');
 export const KHO = process.env.QUIZ_KHO || '/Users/admin/Documents/claude-scratch-ae6/quiz-viet-lai'; // dữ liệu trung gian, NGOÀI repo
 export const bam = (x) => createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex').slice(0, 12);
 export const tach = (s) => { const [en, ...r] = String(s).split('|||'); return { en: en.trim(), vi: r.join('|||').trim() }; };
+/** Chữ của một ngôn ngữ; chuỗi chỉ có một thứ tiếng (mã lệnh, tiếng Nhật, câu FE tiếng Anh) thì dùng chung. */
+export const lay = (s, nn) => { const t = tach(s); return t[nn] || t.en; };
+export const motNgu = (q) => !(q.options || []).some((o) => String(o).includes('|||')); // cả bốn đáp án gốc không dịch ⇒ giữ một thứ tiếng
 export const tron = (arr, hat) => { // xáo có hạt giống ⇒ chạy lại ra cùng thứ tự
   const a = [...arr]; let h = parseInt(bam(String(hat)).slice(0, 8), 16);
   for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; const j = Math.floor((h / 2 ** 32) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -58,17 +61,17 @@ function phanTich(tep) {
   duyetAst(ast, null, (n, cha) => {
     if (/^(Import|Export(Named|All))Declaration$/.test(n.type) && typeof n.source?.value === 'string') nhap.push(n.source.value);
     // Dạng 1: { question, options: [...], correctIndex }. Dạng 2: Q(…, question, [...options], correctIndex, explanation?) hoặc [question, [...], …]
-    let mang; let hoi = null; let giai; let neo = null; let kieu;
+    let mang; let hoi = null; let nutHoi = null; let giai; let neo = null; let kieu;
     if (n.type === 'ObjectExpression') {
       const p = Object.fromEntries(n.properties.filter((x) => x.type === 'Property' && !x.computed).map((x) => [x.key.name ?? x.key.value, x]));
       if (p.options?.value.type !== 'ArrayExpression') return;
-      mang = p.options.value; hoi = giaTri(p.question?.value); giai = p.explanation?.value; neo = p.correctIndex ?? p.options; kieu = 'doi-tuong';
+      mang = p.options.value; hoi = giaTri(p.question?.value); nutHoi = p.question?.value; giai = p.explanation?.value; neo = p.correctIndex ?? p.options; kieu = 'doi-tuong';
     } else if (n.type === 'ArrayExpression' && cha && (cha.type === 'CallExpression' || cha.type === 'ArrayExpression')) {
       const ds = cha.type === 'CallExpression' ? cha.arguments : cha.elements; const i = ds.indexOf(n);
-      mang = n; hoi = ds.slice(0, i).map(giaTri).filter((x) => x != null); giai = ds.slice(i + 1).find((x) => giaTri(x) != null); kieu = 'tham-so';
+      mang = n; hoi = ds.slice(0, i).map(giaTri).filter((x) => x != null); nutHoi = ds.slice(0, i); giai = ds.slice(i + 1).find((x) => giaTri(x) != null); kieu = 'tham-so';
     } else return;
     const op = mang.elements.map(giaTri);
-    if (op.length > 1 && op.every((x) => x != null)) cau.push({ op, mang, hoi, giai, neo, kieu, vung: n.type === 'ObjectExpression' ? n : cha });
+    if (op.length > 1 && op.every((x) => x != null)) cau.push({ op, mang, hoi, nutHoi, giai, neo, kieu, vung: n.type === 'ObjectExpression' ? n : cha });
   });
   const r = { tep, chu, nhap, cau, sinh: laTepSinh(tep, chu) }; nhoTep.set(tep, r); return r;
 }
@@ -116,6 +119,7 @@ function thayGiaTri(chu, n, moi) { // giữ dạng q('en','vi') nếu đang dùn
 export function doanThay(chu, muc, cu, moi) {
   const ds = [];
   muc.mang.elements.forEach((e, i) => { const j = cu.options.indexOf(muc.op[i]); if (cu.options[j] !== moi.options[j]) ds.push(...thayGiaTri(chu, e, moi.options[j])); });
+  if (moi.question && moi.question !== cu.question) { const n = [].concat(muc.nutHoi || []).find((x) => giaTri(x) === cu.question); if (!n) throw new Error(`không sửa được câu hỏi tại chỗ: ${cu.question.slice(0, 80)}`); ds.push(...thayGiaTri(chu, n, moi.question)); }
   if (moi.explanation && moi.explanation !== cu.explanation) {
     if (muc.giai && giaTri(muc.giai) != null) ds.push(...thayGiaTri(chu, muc.giai, moi.explanation));
     else {

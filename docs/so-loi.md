@@ -4386,3 +4386,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** quét content/courses và content/academy theo hướng dẫn nâng cấp chính thức cùng metadata Boot 4.1.2, chạy thử từng kết luận, ghi rõ bản nào còn đúng và cách viết mới, ghim phiên bản trong lệnh cài; cả VI và EN.
 - **Ảnh hưởng:** chỉ nội dung; 13 khoá và môn, thêm lời giải 5 đề FER202. Cần seed lại. Năm video còn nói theo bản cũ, đã ghi danh sách.
 - **Bài học:** lệnh cài trong bài phải ghim bản lớn; mỗi lần thư viện lên bản lớn thì quét kho theo danh sách "removed" của hãng, ưu tiên thứ bị bỏ qua mà không báo lỗi.
+
+## 23/12/2026 — Câu thi và bài học trỏ vào một tệp chỉ có với một bộ dựng (NEXTSTATS2312)
+- **Triệu chứng:** bốn câu thi Next.js và bài 9.5, 18.1 bảo đọc `.next/diagnostics/route-bundle-stats.json` mà không nói điều kiện; người dựng bằng `--webpack` không thấy tệp. Khi soát lại, tìm chuỗi tên tệp trong gói `next@16.5.3` không ra nên suýt kết luận nhầm là bản mới đã bỏ tệp.
+- **Nguyên nhân:** bài đo trên 16.4.6 với bộ dựng mặc định rồi viết thành quy tắc chung. Còn phép dò chuỗi trong tệp JS không thấy phần mã máy của Turbopack.
+- **Cách sửa:** dựng thật 16.4.6 và 16.5.3, mỗi bản hai bộ dựng: Turbopack có tệp, `--webpack` không có. Câu thi hỏi đại lượng (số byte JavaScript lần tải đầu); tên tệp, phiên bản và bộ dựng chỉ nằm trong lời giải và bài, kèm ngày đo.
+- **Ảnh hưởng:** NEXTJS-FE, FE2, FE4, PT3; số câu, điểm và vị trí đáp án giữ nguyên.
+- **Bài học:** câu thi hỏi kiến thức bền, không hỏi tên tệp; kiểm trên bản mới nhất chứ không chỉ bản lúc soạn; "không tìm thấy chuỗi trong gói" chưa phải bằng chứng, phải chạy lệnh thật.

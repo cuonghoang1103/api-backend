@@ -1320,7 +1320,7 @@ export default function LikeButton({ postId, count }: { postId: number; count: n
   const [n, setN] = useState(count);
   return &lt;button id={'like-' + postId} className="rounded border px-2" onClick={() =&gt; setN(n + 1)}&gt;♥ {n}&lt;/button&gt;;
 }</code></pre>
-<p><code>next build</code> no longer prints sizes; Next.js 16 writes them to <code>.next/diagnostics/route-bundle-stats.json</code> — and they match what Chromium downloaded byte for byte:</p>
+<p><code>next build</code> no longer prints sizes; Next.js 16 with Turbopack writes them to <code>.next/diagnostics/route-bundle-stats.json</code> — and they match what Chromium downloaded byte for byte:</p>
 <div class="out">/feed-a  1,493,185 B JS lần tải đầu (chưa nén)
 /feed-b  457,427 B JS lần tải đầu (chưa nén)
 số chunk chứa highlight.js: 1
@@ -1339,6 +1339,7 @@ chunk đó — chưa nén: 1036115 B · gzip qua mạng: 329096 B</div>
     sanSang: mounted,
   };</div>
 <p>And an observation worth a look: <code>page.tsx: 347 · có use client ở đầu: 262</code> — most pages of this site start with <code>'use client'</code>. Each is a candidate for this lesson's question.</p>
+<div class="callout warn"><p><strong>Which version writes this file.</strong> Built for real on 23 December 2026 with a two-page app: Next.js 16.4.6 and 16.5.3 both write <code>route-bundle-stats.json</code> when Turbopack builds, which is the default. <code>next build --webpack</code> writes no such file in either version. Next.js 15 and earlier print the number in the First Load JS column. From 16.5 you can also run <code>next build --analyze</code> for a full report. The place moves between versions, but the question stays the same: how many bytes of JavaScript does this route send on first load?</p></div>
 <h3>🔁 Run it yourself</h3>
 <pre><code class="language-bash">npm i marked highlight.js date-fns
 npm run build
@@ -1465,7 +1466,7 @@ export default function LikeButton({ postId, count }: { postId: number; count: n
   const [n, setN] = useState(count);
   return &lt;button id={'like-' + postId} className="rounded border px-2" onClick={() =&gt; setN(n + 1)}&gt;♥ {n}&lt;/button&gt;;
 }</code></pre>
-<p><code>next build</code> không còn in kích thước; Next.js 16 ghi chúng vào <code>.next/diagnostics/route-bundle-stats.json</code> — và khớp từng byte với thứ Chromium tải về:</p>
+<p><code>next build</code> không còn in kích thước; Next.js 16 dựng bằng Turbopack ghi chúng vào <code>.next/diagnostics/route-bundle-stats.json</code> — và khớp từng byte với thứ Chromium tải về:</p>
 <div class="out">/feed-a  1,493,185 B JS lần tải đầu (chưa nén)
 /feed-b  457,427 B JS lần tải đầu (chưa nén)
 số chunk chứa highlight.js: 1
@@ -1484,6 +1485,7 @@ chunk đó — chưa nén: 1036115 B · gzip qua mạng: 329096 B</div>
     sanSang: mounted,
   };</div>
 <p>Và một quan sát đáng xem: <code>page.tsx: 347 · có use client ở đầu: 262</code> — phần lớn trang của chính web này mở đầu bằng <code>'use client'</code>. Mỗi trang là một ứng viên cho câu hỏi của bài này.</p>
+<div class="callout warn"><p><strong>Bản nào ghi tệp này.</strong> Dựng thật ngày 23/12/2026 với một app hai trang: Next.js 16.4.6 và 16.5.3 đều ghi <code>route-bundle-stats.json</code> khi dựng bằng Turbopack, cách mặc định. <code>next build --webpack</code> thì không ghi tệp này ở cả hai bản. Next.js 15 trở về trước in con số ở cột First Load JS. Từ 16.5 bạn còn có <code>next build --analyze</code> để lấy báo cáo đầy đủ. Chỗ đọc đổi theo phiên bản, còn câu hỏi thì không đổi: route này gửi bao nhiêu byte JavaScript ở lần tải đầu?</p></div>
 <h3>🔁 Tự chạy lại</h3>
 <pre><code class="language-bash">npm i marked highlight.js date-fns
 npm run build

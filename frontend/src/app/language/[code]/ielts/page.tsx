@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage from '@/components/sach-hoc/CoursePage';
+import coDien from '@/components/sach-hoc/coDien.module.css';
 import { TaiLieuIeltsBai } from '@/components/sach-goc/TaiLieuIelts';
 import { IELTS } from './data';
 
@@ -17,5 +18,5 @@ export default function IeltsPage() {
     );
   }
   // 🔒 Tài liệu riêng: chỉ hiện với tài khoản có 'ielts' trong /sach-rieng/quyen (tên tài liệu chỉ đến từ API).
-  return <CoursePage course={IELTS} lessonExtra={(l) => <TaiLieuIeltsBai lessonId={l.id} />} />;
+  return <CoursePage khung={`${coDien.coDien} ${coDien.anh}`} course={IELTS} lessonExtra={(l) => <TaiLieuIeltsBai lessonId={l.id} />} />;
 }

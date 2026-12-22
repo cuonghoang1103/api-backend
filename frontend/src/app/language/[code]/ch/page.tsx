@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage from '@/components/sach-hoc/CoursePage';
+import coDien from '@/components/sach-hoc/coDien.module.css';
 import { CH } from './data';
 
 /** Khoá CH — tiếng Trung từ 0 đến HSK 6. Nội dung ở data.ts + bai/, bộ khung ở components/sach-hoc. */
@@ -15,5 +16,5 @@ export default function ChPage() {
       </div>
     );
   }
-  return <CoursePage course={CH} />;
+  return <CoursePage khung={`${coDien.coDien} ${coDien.trung}`} course={CH} />;
 }

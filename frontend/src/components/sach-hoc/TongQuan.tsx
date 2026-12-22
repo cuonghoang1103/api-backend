@@ -70,7 +70,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
           {firstTodo && (
             <div className={s.nextBox}>
               <div className="min-w-0">
-                <div className={s.nextLabel}>Học tiếp{tiep ? ` · ${tiep.nhom.bieuTuong} ${tiep.nhom.ten}` : ''}</div>
+                <div className={s.nextLabel}>Học tiếp{tiep ? <> · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</> : null}</div>
                 <div className={s.nextTitle}>{course.label(firstTodo.kind)}: <Inline text={firstTodo.title} /></div>
               </div>
               <button type="button" className={s.btn} onClick={() => onOpen(firstTodo)}>
@@ -87,7 +87,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
             let so = 0;
             return (
               <section className={s.gbox}>
-                <div className={s.gboxTitle}>🎬 Học bằng video — xem theo thứ tự {tongSo} video{tongGiay ? ` (~${Math.round(tongGiay / 60)} phút)` : ''}</div>
+                <div className={s.gboxTitle}><span className={s.emo} aria-hidden>🎬 </span>Học bằng video — xem theo thứ tự {tongSo} video{tongGiay ? ` (~${Math.round(tongGiay / 60)} phút)` : ''}</div>
                 <p className={s.quizSub} style={{ marginBottom: 8 }}>Xem lần lượt từ ① xuống; bấm một video để mở đúng bài chứa nó.</p>
                 {lt.map((g) => (
                   <div key={g.ten} style={{ marginBottom: 10 }}>
@@ -152,7 +152,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
             <section className={s.gbox}>
               <div className={s.gboxTitle}>2. Ngữ pháp của buổi</div>
               <ul className={s.noteList}>
-                {sum.grammar.map((g) => <li key={g} className={s.noteItem}>{g}</li>)}
+                {sum.grammar.map((g, i) => <li key={i} className={s.noteItem}>{g}</li>)}
               </ul>
             </section>
           )}

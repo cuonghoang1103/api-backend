@@ -1,0 +1,128 @@
+/*
+ * Phong cách CỔ ĐIỂN của ba khoá Nhật, Anh, Trung (22/12/2026): trang sách in trên giấy ấm, ban đêm là than ấm. Bố cục và chức năng
+ * của khung sách học giữ nguyên; ở đây chỉ thay màu và bỏ dải màu tím, viền màu, thẻ số, bóng sáng, biểu tượng trang trí.
+ * Mỗi khoá một màu nhấn trầm. Trang truyền `khung={`${coDien.coDien} ${coDien.nhat}`}`, nên các khoá khác không đổi.
+ * Bắt lớp của course.module.css bằng [class*='_ten_'] (khớp cả tên băm của Next lẫn Vite); coDien.test.ts kiểm mọi tên còn tồn tại.
+ */
+.coDien.coDien {
+  --lh-bg: #f5f1e8; --lh-surface: #fdfaf4; --lh-surface-2: #ebe4d6; --lh-ink: #211d18; --lh-ink-2: #433c33; --lh-ink-3: #5f5649; --lh-line: #d5cab7;
+  --lh-accent-ink: #fffdf8; --lh-good: #2c6138; --lh-good-soft: #e0ead9; --lh-bad: #a02c1c; --lh-bad-soft: #f6e0d8; --lh-warn-soft: #f6ecd0; --lh-shadow: none;
+  --cd-chu: var(--font-fraunces), 'Fraunces Variable', Georgia, serif;
+  font-size: 16px;
+}
+.nhat.nhat { --lh-accent: #4a5d2a; --lh-accent-soft: #e3e8d3; }
+.anh.anh { --lh-accent: #96371f; --lh-accent-soft: #f3e0d6; }
+.trung.trung { --lh-accent: #a61f24; --lh-accent-soft: #f6dfda; }
+:global(html.theme-dark) .coDien.coDien {
+  --lh-bg: #1a1714; --lh-surface: #23201b; --lh-surface-2: #302b25; --lh-ink: #f1ebe0; --lh-ink-2: #d3cabb; --lh-ink-3: #b0a696; --lh-line: #403930;
+  --lh-accent-ink: #1a1714; --lh-good: #a5cf9f; --lh-good-soft: rgba(165, 207, 159, 0.13); --lh-bad: #f0a08e; --lh-bad-soft: rgba(240, 160, 142, 0.13); --lh-warn-soft: rgba(230, 200, 130, 0.1);
+}
+:global(html.theme-dark) .nhat.nhat { --lh-accent: #b7ca8b; --lh-accent-soft: rgba(183, 202, 139, 0.14); }
+:global(html.theme-dark) .anh.anh { --lh-accent: #efa58c; --lh-accent-soft: rgba(239, 165, 140, 0.14); }
+:global(html.theme-dark) .trung.trung { --lh-accent: #f49d95; --lh-accent-soft: rgba(244, 157, 149, 0.14); }
+
+/* một màu nhấn: màu theo loại bài (tím, hồng, xanh, cam) quy về màu của khoá */
+.coDien.coDien [class*='_article_'], .coDien.coDien [class*='_tocItem_'] { --k: var(--lh-accent) !important; }
+
+/* thanh trên */
+.coDien.coDien > [class*='_bar_'] { background: var(--lh-bg); backdrop-filter: none; }
+.coDien.coDien [class*='_barTitle_'] { font-family: var(--cd-chu); font-size: 17px; }
+.coDien.coDien [class*='_rateOn_'] { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.coDien.coDien [class*='_boTapPillOn_'] { color: var(--lh-accent-ink); }
+
+/* đầu trang: số buổi thành con số in lớn, không còn vòng tròn màu */
+.coDien.coDien [class*='_dayHead_'] { gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--lh-line); }
+.coDien.coDien [class*='_dayBadge_'] { width: auto; min-width: 58px; height: auto; border-radius: 0; background: none; color: var(--lh-accent); box-shadow: none; animation: none; align-items: flex-start; }
+.coDien.coDien [class*='_dayWord_'] { font-size: 15px; font-weight: 500; }
+.coDien.coDien [class*='_dayNum_'] { margin-top: 3px; font-family: var(--cd-chu); font-size: 46px; font-weight: 500; }
+.coDien.coDien [class*='_dayHead_'][data-ke-hoach] > [class*='_dayBadge_'] { display: none; }
+.coDien.coDien [class*='_dayKind_'] { font-size: 16px; font-weight: 500; color: var(--lh-ink-3); }
+.coDien.coDien [class*='_h1_'] { font-weight: 500; }
+.coDien.coDien [class*='_goal_'] { max-width: 70ch; padding: 0; border: 0; border-radius: 0; background: none; font-size: 17px; }
+
+/* tiến độ: ba thẻ số thành một dòng chữ */
+.coDien.coDien [class*='_statGrid_'] { display: flex; flex-wrap: wrap; gap: 6px 30px; margin-top: 20px; }
+.coDien.coDien [class*='_statBox_'] { display: flex; align-items: baseline; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+.coDien.coDien [class*='_statBig_'] { font-family: var(--cd-chu); font-size: 25px; font-weight: 500; color: var(--lh-ink); }
+.coDien.coDien [class*='_statBig_'] span { font-size: 18px; color: var(--lh-ink-3); }
+.coDien.coDien [class*='_statLbl_'] { margin: 0; font-size: 15px; }
+.coDien.coDien [class*='_progressBar_'] { height: 3px; border-radius: 0; background: var(--lh-line); }
+.coDien.coDien [class*='_progressBar_'] span { border-radius: 0; background: var(--lh-accent); }
+.coDien.coDien [class*='_quizSub_'] { font-size: 15px; }
+
+/* mục: tiêu đề chữ có chân trên một kẻ mảnh, không khung */
+.coDien.coDien [class*='_gbox_'] { margin: 40px 0 20px; padding: 0; border: 0; border-radius: 0; background: none; animation: none; }
+.coDien.coDien [class*='_gboxTitle_'] { position: static; display: block; max-width: none; margin: 0 0 16px; padding: 0 0 9px; border: 0; border-bottom: 1px solid var(--lh-line); border-radius: 0; background: none; font-family: var(--cd-chu); font-size: 23px; font-weight: 550; line-height: 1.25; }
+.coDien.coDien [class*='_h2_'] { font-family: var(--cd-chu); }
+.coDien.coDien [class*='_pill_'] { padding: 0; border: 0; border-radius: 0; background: none; font-family: var(--cd-chu); font-size: 24px; font-weight: 550; }
+.coDien.coDien [class*='_nextBox_'] { padding: 18px 22px; border: 0; border-radius: 4px; background: var(--lh-surface-2); }
+.coDien.coDien [class*='_nextLabel_'] { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.coDien.coDien [class*='_nextTitle_'] { font-family: var(--cd-chu); font-size: 21px; font-weight: 550; }
+.coDien.coDien [class*='_btn_'] { border-radius: 4px; background: var(--lh-accent); color: var(--lh-accent-ink); box-shadow: none; }
+.coDien.coDien [class*='_btnGhost_'] { border-radius: 4px; }
+.coDien.coDien [class*='_eyebrow_'] { letter-spacing: 0; text-transform: none; font-size: 14px; }
+
+/* mục lục */
+.coDien.coDien [class*='_theBai_'] { border-radius: 4px; box-shadow: none; }
+.coDien.coDien [class*='_theBaiDau_'] { border-radius: 4px; }
+.coDien.coDien [class*='_theBaiSo_'] { border-radius: 4px; font-family: var(--cd-chu); font-weight: 550; }
+.coDien.coDien [class*='_theBaiNhan_'] { letter-spacing: 0; text-transform: none; font-size: 13.5px; }
+.coDien.coDien [class*='_theBaiMucLuc_'], .coDien.coDien [class*='_boTapTocHead_'] { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.coDien.coDien [class*='_tocPlan_'], .coDien.coDien [class*='_ghimNut_'], .coDien.coDien [class*='_boTapToc_'] { border-radius: 4px; }
+.coDien.coDien [class*='_tocActive_'] { box-shadow: none; background: var(--lh-accent-soft) !important; }
+
+/* biểu tượng trang trí trước nhãn */
+.coDien.coDien [class*='_emo_'] { display: none; }
+
+/* nội dung bài */
+.coDien.coDien [class*='_note_'] { border: 0; border-top: 1px solid var(--lh-line); border-bottom: 1px solid var(--lh-line); border-radius: 0; background: none; padding: 16px 0; }
+.coDien.coDien [class*='_note_'] [class*='_noteTitle_'] { font-family: var(--cd-chu); font-size: 19px; font-weight: 550; color: var(--lh-ink); }
+.coDien.coDien [class*='_note_warn_'] [class*='_noteTitle_'] { color: var(--lh-bad); }
+.coDien.coDien [class*='_watch_'], .coDien.coDien [class*='_noteIcon_'], .coDien.coDien [class*='_recapTitle_'] > [aria-hidden] { display: none; }
+.coDien.coDien [class*='_recap_'] { padding: 18px 22px; border: 0; border-radius: 4px; background: var(--lh-surface-2); box-shadow: none; }
+.coDien.coDien [class*='_recapTitle_'] { font-family: var(--cd-chu); font-size: 20px; font-weight: 550; color: var(--lh-ink); }
+.coDien.coDien [class*='_rule_'] { border: 0; border-left: 0; border-radius: 4px; background: var(--lh-surface-2); box-shadow: none; }
+.coDien.coDien [class*='_ruleTag_'] { padding: 0; border-radius: 0; background: none; color: var(--lh-accent); letter-spacing: 0; text-transform: none; font-size: 14px; }
+.coDien.coDien [class*='_quiz_'] { padding: 20px 0 0; border: 0; border-top: 2px solid var(--lh-ink); border-radius: 0; background: none; }
+.coDien.coDien [class*='_quizTitle_'] { font-family: var(--cd-chu); font-size: 20px; font-weight: 550; color: var(--lh-ink); }
+.coDien.coDien :is([class*='_tableWrap_'], [class*='_pattern_'], [class*='_vocab_'], [class*='_passage_'], [class*='_dialogue_'], [class*='_chart_'], [class*='_soonBox_']) { border-radius: 4px; }
+.coDien.coDien [class*='_table_'] th { background: var(--lh-surface-2); color: var(--lh-ink); letter-spacing: 0; text-transform: none; }
+.coDien.coDien [class*='_table_'] tbody tr:nth-child(even) [class*='_cell_'] { background: none; }
+.coDien.coDien [class*='_wordChip_'] { border-radius: 4px; }
+.coDien.coDien [class*='_wordChip_'] b { color: var(--lh-ink); }
+.coDien.coDien [class*='_wordPos_'] { background: var(--lh-surface-2); color: var(--lh-ink-2); }
+.coDien.coDien [class*='_ro_'] { color: var(--lh-ink-3); }
+.coDien.coDien :is([class*='_rS_'], [class*='_rN_']) { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.coDien.coDien [class*='_rV_'] { background: var(--lh-ink); color: var(--lh-bg); }
+.coDien.coDien [class*='_rO_'] { background: #e9c874; color: #211d18; }
+.coDien.coDien [class*='_rC_'] { background: #e5b8a4; color: #211d18; }
+.coDien.coDien [class*='_rA_'] { background: #cbd2ad; color: #211d18; }
+.coDien.coDien [class*='_rAdj_'] { background: #efd9ae; color: #211d18; }
+.coDien.coDien [class*='_rAux_'] { background: #cfc5b4; color: #211d18; }
+.coDien.coDien [class*='_mau1_'] { --c: var(--lh-accent); --c-soft: var(--lh-accent-soft); }
+.coDien.coDien [class*='_mau2_'] { --c: var(--lh-ink-2); --c-soft: var(--lh-surface-2); }
+
+/* nghe, hội thoại, viết, video */
+.coDien.coDien [class*='_listenBox_'], .coDien.coDien [class*='_vidBox_'] { border: 1px solid var(--lh-line); border-radius: 4px; background: var(--lh-surface); }
+.coDien.coDien [class*='_vidTag_'] { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.coDien.coDien [class*='_listenLabel_'], .coDien.coDien [class*='_passageHead_'], .coDien.coDien [class*='_essayTask_'] { letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--lh-accent); }
+.coDien.coDien [class*='_playBig_'] { background: var(--lh-accent); color: var(--lh-accent-ink); box-shadow: none; }
+.coDien.coDien [class*='_wave_'] i { background: var(--lh-accent); }
+.coDien.coDien [class*='_tLineOn_'] { background: var(--lh-accent-soft); }
+.coDien.coDien [class*='_dBubble_'] { border: 0; border-radius: 4px; background: var(--lh-surface-2); }
+.coDien.coDien [class*='_dRight_'] [class*='_dBubble_'] { border-radius: 4px; background: var(--lh-accent-soft); }
+.coDien.coDien [class*='_dBubbleOn_'] { box-shadow: 0 0 0 2px var(--lh-accent); transform: none; }
+.coDien.coDien [class*='_dText_']:hover { color: var(--lh-accent); }
+.coDien.coDien [class*='_essay_'] { border: 1px solid var(--lh-line); border-radius: 4px; }
+.coDien.coDien [class*='_essayPrompt_'] { border-radius: 4px; background: var(--lh-surface-2); }
+.coDien.coDien [class*='_essayInput_']:focus { border-color: var(--lh-accent); box-shadow: 0 0 0 2px var(--lh-accent); }
+.coDien.coDien [class*='_paMeter_'] i { background: var(--lh-accent); }
+
+/* CuongMini */
+.coDien.coDien [class*='_turnQ_'] { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.coDien.coDien [class*='_turnA_'] :global(:is(h1, h2, h3, h4)) { padding: 0; border: 0; background: none; font-family: var(--cd-chu); color: var(--lh-ink) !important; }
+.coDien.coDien [class*='_turnA_'] :global(strong) { color: var(--lh-ink) !important; }
+.coDien.coDien [class*='_turnA_'] :global(th) { background: var(--lh-surface-2); }
+.coDien.coDien [class*='_turnA_'] :global(li)::marker { color: var(--lh-accent); }
+.coDien.coDien [class*='_ansTool_']:hover { border-color: var(--lh-accent); color: var(--lh-accent); }
+.coDien.coDien [class*='_tutorCol_'] > div { border-radius: 4px; box-shadow: none; }

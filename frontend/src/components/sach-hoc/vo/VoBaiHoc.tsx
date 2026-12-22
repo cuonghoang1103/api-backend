@@ -147,6 +147,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
           )}
           {p.nutChu?.map((n) => <button key={n.ten} type="button" className={s.nhan} onClick={n.doi}>{n.ten}</button>)}
           {!giaSu && !ao.hoiOMucLuc && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={moHoi}>Hỏi CuongMini</button>}
+          {p.nutPhongCach?.(s.nhan)}
           <NutKhungCanh kc={kc} lop={s.nhan} />
           <div className={s.toc} role="group" aria-label="Tốc độ đọc"><span aria-hidden>Tốc độ</span>{nutToc}</div>
         </header>

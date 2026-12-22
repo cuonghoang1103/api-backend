@@ -103,6 +103,7 @@
 .luyen button:hover { transform: translateY(-2px) rotate(-0.5deg); }
 .luyen b { display: block; font-size: 20px; font-weight: 900; line-height: 1.15; }
 .luyen span { display: block; margin-top: 4px; font-size: 16.5px; line-height: 1.38; }
+.luyen > p b { display: inline; font-size: inherit; }
 
 /* ── Tab "Cả ngày" ── */
 .giay > * + section, .giay > * + ol { margin-top: 30px; }

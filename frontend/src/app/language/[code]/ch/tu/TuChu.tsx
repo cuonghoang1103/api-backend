@@ -30,7 +30,7 @@ const itChuyenDong = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 const coO = (t: string) => ([...t].length > 2 ? 'min(19cqh, 21cqw)' : [...t].length > 1 ? 'min(25cqh, 28cqw)' : 'min(41cqh, 46cqw)');
 
 export default function TuChu(p: TongQuanProps) {
-  const { course, done, plan, savePlan, loggedIn, sanSang, furi, onFuri, onOpen, onOpenDay, onMucLuc, onCongCu, onHoi, nutVo } = p;
+  const { course, done, plan, savePlan, loggedIn, sanSang, furi, onFuri, onOpen, onOpenDay, onMucLuc, onCongCu, onHoi, nutVo, nutPhongCach } = p;
   const DAYS = course.days;
   const kc = useKhungCanh();
   const { theme, toggleTheme } = useTheme();
@@ -87,6 +87,7 @@ export default function TuChu(p: TongQuanProps) {
         </div>
         <div>
           <button type="button" className={s.the} onClick={onFuri}>{furi ? 'Ẩn pinyin' : 'Hiện pinyin'}</button>
+          {nutPhongCach?.(s.the)}
           <NutKhungCanh kc={kc} lop={s.the} />
           <button type="button" className={s.the} onClick={toggleTheme}>{toi ? 'Trời sáng' : 'Trời tối'}</button>
         </div>

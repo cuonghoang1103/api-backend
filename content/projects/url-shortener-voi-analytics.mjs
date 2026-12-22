@@ -167,8 +167,8 @@ model DailyStat {
         'The first time the roadmap has a standalone Express server instead of Next.js API routes. Redis is not decorative caching — without it the redirect path hits Postgres and the system collapses under real load.',
       codeBlock:
         'docker run -d --name url-pg -e POSTGRES_PASSWORD=dev \\\n'
-        + '  -e POSTGRES_DB=shortener -p 5432:5432 postgres:16\n'
-        + 'docker run -d --name url-redis -p 6379:6379 redis:7-alpine\n\n'
+        + '  -e POSTGRES_DB=shortener -p 127.0.0.1:5432:5432 postgres:16\n'
+        + 'docker run -d --name url-redis -p 127.0.0.1:6379:6379 redis:7-alpine\n\n'
         + 'npm init -y && npm i express prisma @prisma/client ioredis nanoid\n'
         + 'npm i -D typescript tsx @types/express @types/node',
       codeLang: 'bash',

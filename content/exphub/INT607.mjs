@@ -40,7 +40,7 @@ npx expo start
         language: 'bash',
         code: `docker run --name gym-db \\
   -e POSTGRES_PASSWORD=gym -e POSTGRES_DB=gym \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Trong thu muc backend:
 npm install express @prisma/client jsonwebtoken bcrypt zod

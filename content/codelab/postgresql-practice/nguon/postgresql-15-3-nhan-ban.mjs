@@ -19,7 +19,7 @@ const LD_TRE = { en: `<h4>Table (snapshot of a primary)</h4>${pre(`stat_replicat
 
 const DUNG = `# replica.sh — a primary and a streaming replica on one machine
 docker network create pgc15net
-docker run -d --name pgc15-pri --network pgc15net -e POSTGRES_PASSWORD=postgres -p 5461:5432 postgres:17
+docker run -d --name pgc15-pri --network pgc15net -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5461:5432 postgres:17
 sleep 4
 docker exec pgc15-pri psql -U postgres -c "CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD 'rep'"
 docker exec pgc15-pri bash -c "echo 'host replication replicator all scram-sha-256' >> \\$PGDATA/pg_hba.conf"
@@ -30,7 +30,7 @@ docker exec pgc15-pri psql -U postgres -c "CREATE TABLE note (id int GENERATED A
 docker volume create pgc15-stdv
 docker run --rm --network pgc15net -e PGPASSWORD=rep -v pgc15-stdv:/var/lib/postgresql/data postgres:17 \\
   pg_basebackup -h pgc15-pri -U replicator -D /var/lib/postgresql/data -S ban_sao_1 -R -X stream -P
-docker run -d --name pgc15-std --network pgc15net -p 5462:5432 -v pgc15-stdv:/var/lib/postgresql/data postgres:17
+docker run -d --name pgc15-std --network pgc15net -p 127.0.0.1:5462:5432 -v pgc15-stdv:/var/lib/postgresql/data postgres:17
 sleep 4
 docker exec pgc15-std psql -U postgres -c "SELECT pg_is_in_recovery()"
 docker exec pgc15-pri psql -U postgres -c "INSERT INTO note (title) VALUES ('Từ primary')"

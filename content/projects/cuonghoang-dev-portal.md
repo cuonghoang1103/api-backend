@@ -110,9 +110,9 @@ Bên `frontend/.env.local`, biến quan trọng nhất là `AUTH_SECRET` (NextAu
 ```bash
 docker run -d --name cuonghoangdev_pg \
   -e POSTGRES_DB=cuonghoangdev_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=123456 \
-  -p 5432:5432 postgis/postgis:16-3.4
+  -p 127.0.0.1:5432:5432 postgis/postgis:16-3.4
 
-docker run -d --name cuonghoangdev_redis -p 6379:6379 redis:7-alpine
+docker run -d --name cuonghoangdev_redis -p 127.0.0.1:6379:6379 redis:7-alpine
 ```
 
 `docker-compose.yml` ở root là bản đầy đủ dùng cho VPS production (backend + frontend + nginx cùng một mạng), không phải file "chạy Postgres+Redis cho dev" — nó đòi hỏi các secret bắt buộc khai kiểu `${VAR:?...}` (thiếu là `docker compose up` dừng ngay với lỗi rõ ràng) và build cả hai image, khá nặng chỉ để lấy DB local. Chạy container Postgres/Redis riêng lẻ như trên thực dụng hơn nhiều cho dev.

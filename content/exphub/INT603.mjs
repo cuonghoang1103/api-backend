@@ -35,7 +35,7 @@ git --version`,
 docker run --name homestay-db \\
   -e POSTGRES_PASSWORD=homestay \\
   -e POSTGRES_DB=homestay \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Bat extension btree_gist (can cho rang buoc EXCLUDE chong chong ngay)
 docker exec -it homestay-db psql -U postgres -d homestay \\

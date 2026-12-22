@@ -34,7 +34,7 @@ git --version`,
 docker run --name helpdesk-db \\
   -e POSTGRES_PASSWORD=helpdesk \\
   -e POSTGRES_DB=helpdesk \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Kiem tra da chay
 docker ps

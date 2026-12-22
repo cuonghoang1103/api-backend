@@ -46,7 +46,7 @@ Cơ sở dữ liệu quan hệ sinh ra để trả lời đúng bốn câu đó.
 Không cần cài gì vào máy, chạy PostgreSQL trong Docker:
 
 \`\`\`bash
-docker run --name hoc-sql -e POSTGRES_PASSWORD=123456 -p 5432:5432 -d postgres:16
+docker run --name hoc-sql -e POSTGRES_PASSWORD=123456 -p 127.0.0.1:5432:5432 -d postgres:16
 docker exec -it hoc-sql psql -U postgres
 \`\`\`
 

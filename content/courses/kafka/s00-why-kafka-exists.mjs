@@ -114,7 +114,7 @@ fraud-detector           |          0/40 |           40/40 | Mới tham gia: đ�
 <p>Look at the numbers from that run (executed on the authoring machine: macOS arm64, Node v26.8.1 — counts are 100% deterministic on your machine): at 10 producers × 10 consumers, direct wiring requires <strong>100</strong> custom links whereas a central event log needs only <strong>20</strong>. During the 15-event deploy outage, direct HTTP push permanently dropped <strong>15/40</strong> events for <code>analytics-service</code>, while the append-only ledger simply built a temporary <strong>peak lag of 15</strong> and caught up to <strong>40/40</strong> upon restart. Better yet, when <code>fraud-detector</code> joined last, it started from offset 0 and read all <strong>40/40</strong> historical events without changing a single line of code in any producer.</p>
 <p>When you spin up a real Apache Kafka 4.4.0 broker in <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>, you will see this exact KRaft-only, ZooKeeper-free setup in action via the official image and CLI (not executed here — requires Docker and a local broker from Lesson 0.2; the equivalent log model ran in Demo 1 above):</p>
 <pre><code class="language-bash"><span class="tok-comment"># Preview of Lesson 0.2: official Apache Kafka 4.4.0 image (KRaft mode — no ZooKeeper container!)</span>
-docker run -d --name kafka -p 9092:9092 apache/kafka:4.4.0
+docker run -d --name kafka -p 127.0.0.1:9092:9092 apache/kafka:4.4.0
 
 <span class="tok-comment"># Create our first topic and verify it with the bundled CLI</span>
 docker exec -it kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic labflow.events --partitions 3 --replication-factor 1
@@ -521,7 +521,7 @@ fraud-detector           |          0/40 |           40/40 | Mới tham gia: đ�
 <p>Nhìn thẳng vào các con số (chạy trên máy soạn: macOS arm64, Node v26.8.1 — kết quả hoàn toàn tất định, máy bạn ra đúng y hệt các số đếm này): khi lên 10 producer × 10 consumer, nối trực tiếp cần tới <strong>100</strong> đường tích hợp trong khi trục sổ sự kiện chỉ cần <strong>20</strong>. Trong cửa sổ deploy tắt máy 15 sự kiện, đẩy trực tiếp làm <code>analytics-service</code> mất vĩnh viễn <strong>15/40</strong> sự kiện, còn sổ chỉ ghi thêm chỉ tích tụ <strong>lag đỉnh 15</strong> rồi tự đọc bù đủ <strong>40/40</strong> khi bật lại. Quan trọng hơn nữa: khi dịch vụ thứ 5 (<code>fraud-detector</code>) mới được triển khai sau cùng, nó chỉ cần đặt mốc bắt đầu ở offset 0 để đọc trọn <strong>40/40</strong> lịch sử mà không phải sửa một dòng code nào ở ba producer.</p>
 <p>Tới <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, bạn sẽ dựng chính cụm Apache Kafka 4.4.0 chế độ KRaft (không còn container ZooKeeper!) trên máy bằng ảnh Docker chính thức và lệnh CLI đi kèm (đoạn này không chạy trong bài — cần Docker và broker Kafka ở máy bạn, dựng ở Bài 0.2; hành vi tương đương của cuốn sổ đã chạy ở Demo 1 phía trên):</p>
 <pre><code class="language-bash"><span class="tok-comment"># Xem trước Bài 0.2: ảnh chính thức Apache Kafka 4.4.0 (chế độ KRaft — không cần ZooKeeper!)</span>
-docker run -d --name kafka -p 9092:9092 apache/kafka:4.4.0
+docker run -d --name kafka -p 127.0.0.1:9092:9092 apache/kafka:4.4.0
 
 <span class="tok-comment"># Tạo topic đầu tiên và kiểm tra bằng công cụ CLI đi kèm</span>
 docker exec -it kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic labflow.events --partitions 3 --replication-factor 1
@@ -2005,7 +2005,7 @@ Kiểm chứng log không bị xoá sau khi 4 nhóm đọc xong: tổng bản gh
 <p>Instead of taking claims about RAM limits on faith, let us run a real script against <strong>Redis 8.2.2</strong> using <code>ioredis</code>. Part 1 sends 10 alerts over Redis Pub/Sub while a second subscriber (<code>subLate</code>) starts after alert #6. Part 2 writes 30 LabFlow late-fee events into a real Redis Stream capped at <code>MAXLEN 10</code> (representing a tight RAM budget): <code>notify-group</code> reads continuously, while <code>audit-group</code> connects afterward from position <code>'0'</code>.</p>
 <p><em>Running on your own machine:</em> The script supports the <code>REDIS_URL</code> and <code>STREAM_MAXLEN</code> environment variables out of the box (no code edits needed). If you have Docker, start a disposable Redis 8.2 container in one terminal and point <code>REDIS_URL</code> at it in another:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Terminal 1: start disposable Redis 8.2 via Docker</span>
-docker run --rm -p 6379:6379 redis:8.2
+docker run --rm -p 127.0.0.1:6379:6379 redis:8.2
 
 <span class="tok-comment"># Terminal 2: run Demo 2 against that container</span>
 REDIS_URL=redis://127.0.0.1:6379 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code></pre>
@@ -2205,7 +2205,7 @@ public class EquipmentListeners {
 <div class="callout ok">
   <ol>
     <li>Run Demo 1 with a slower warehouse group and a later ML join: <code>TOTAL_EVENTS=24 SLOW_RATE=1 LATE_JOIN_AT=18 node chay/kafka-0-1-mo-hinh/01-mo-phong-mot-log-hai-vai-tro.mjs</code>. Record the new peak lag of <code>warehouse-sync-group</code> and the initial lag of <code>ml-anomaly-group</code>.</li>
-    <li><strong>If you have Docker (or a local Redis on port 6379):</strong> start Redis with <code>docker run --rm -p 6379:6379 redis:8.2</code>, run Demo 2 with <code>REDIS_URL=redis://127.0.0.1:6379 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code>, and then re-run with <code>REDIS_URL=redis://127.0.0.1:6379 STREAM_MAXLEN=30 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code> to see <code>audit-group</code> read <code>30/30</code>. <em>(If you do not have Redis/Docker yet, read the measured output in Demo 2 and come back to run this in <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a>.)</em></li>
+    <li><strong>If you have Docker (or a local Redis on port 6379):</strong> start Redis with <code>docker run --rm -p 127.0.0.1:6379:6379 redis:8.2</code>, run Demo 2 with <code>REDIS_URL=redis://127.0.0.1:6379 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code>, and then re-run with <code>REDIS_URL=redis://127.0.0.1:6379 STREAM_MAXLEN=30 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code> to see <code>audit-group</code> read <code>30/30</code>. <em>(If you do not have Redis/Docker yet, read the measured output in Demo 2 and come back to run this in <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a>.)</em></li>
     <li>Run Demo 3 (<code>node chay/kafka-0-1-mo-hinh/03-mo-phong-phat-lai-va-hong-cau-hinh.mjs</code>) and explain in 2 sentences why <code>billing-naive-group</code> overcharged by <code>+200000</code> instead of <code>+100000</code>.</li>
     <li><strong>LabFlow Milestone 0 prep:</strong> List 4 real features in your LabFlow project (e.g., lab booking events, sending a 24-hour pre-lab reminder email, live "typing…" indicator in AI chat, syncing bookings to analytics + audit) and assign each one to <strong>Work Queue</strong>, <strong>Pub/Sub</strong>, or <strong>Kafka Log</strong> with a one-line justification — you will reuse this table in <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a>.</li>
   </ol>
@@ -2406,7 +2406,7 @@ Kiểm chứng log không bị xoá sau khi 4 nhóm đọc xong: tổng bản gh
 <p>Thay vì chỉ tin bằng lời về giới hạn RAM, ta chạy thẳng một script trên <strong>Redis 8.2.2 thật</strong> bằng thư viện <code>ioredis</code>. Phần 1 bắn 10 cảnh báo qua Redis Pub/Sub khi người nghe thứ hai (<code>subLate</code>) chỉ bật lên sau tin #6. Phần 2 ghi 30 sự kiện phí phạt LabFlow vào một Redis Stream đặt trần <code>MAXLEN 10</code> (mô phỏng ngân sách RAM chật): <code>notify-group</code> đọc kịp thời từng nhịp, còn <code>audit-group</code> cắm vào sau và yêu cầu đọc từ đầu (<code>'0'</code>).</p>
 <p><em>Chạy trên máy cá nhân:</em> Script đã hỗ trợ sẵn hai biến môi trường <code>REDIS_URL</code> và <code>STREAM_MAXLEN</code> (không cần sửa một dòng code nào). Nếu máy đã cài Docker, mở một cửa sổ terminal bật container Redis 8.2 tạm rồi chạy script ở cửa sổ thứ hai:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Cửa sổ 1: bật Redis 8.2 tạm bằng Docker</span>
-docker run --rm -p 6379:6379 redis:8.2
+docker run --rm -p 127.0.0.1:6379:6379 redis:8.2
 
 <span class="tok-comment"># Cửa sổ 2: chạy Demo 2 nối vào container đó</span>
 REDIS_URL=redis://127.0.0.1:6379 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code></pre>
@@ -2606,7 +2606,7 @@ public class EquipmentListeners {
 <div class="callout ok">
   <ol>
     <li>Chạy lại Demo 1 với nhóm kho chậm hơn và nhóm ML cắm muộn hơn: <code>TOTAL_EVENTS=24 SLOW_RATE=1 LATE_JOIN_AT=18 node chay/kafka-0-1-mo-hinh/01-mo-phong-mot-log-hai-vai-tro.mjs</code>. Ghi lại <code>lag đỉnh</code> mới của <code>warehouse-sync-group</code> và <code>lag lúc mới vào</code> của <code>ml-anomaly-group</code>.</li>
-    <li><strong>Nếu máy có Docker (hoặc Redis sẵn trên cổng 6379):</strong> bật Redis bằng <code>docker run --rm -p 6379:6379 redis:8.2</code>, chạy Demo 2 với <code>REDIS_URL=redis://127.0.0.1:6379 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code>, rồi chạy lại với <code>REDIS_URL=redis://127.0.0.1:6379 STREAM_MAXLEN=30 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code> để thấy <code>audit-group</code> đọc đủ <code>30/30</code>. <em>(Nếu máy chưa có Docker/Redis, chỉ cần đọc kỹ output đo thật ở Demo 2 và quay lại làm bước này ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a>.)</em></li>
+    <li><strong>Nếu máy có Docker (hoặc Redis sẵn trên cổng 6379):</strong> bật Redis bằng <code>docker run --rm -p 127.0.0.1:6379:6379 redis:8.2</code>, chạy Demo 2 với <code>REDIS_URL=redis://127.0.0.1:6379 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code>, rồi chạy lại với <code>REDIS_URL=redis://127.0.0.1:6379 STREAM_MAXLEN=30 node chay/kafka-0-1-mo-hinh/02-so-sanh-redis-streams-that.mjs</code> để thấy <code>audit-group</code> đọc đủ <code>30/30</code>. <em>(Nếu máy chưa có Docker/Redis, chỉ cần đọc kỹ output đo thật ở Demo 2 và quay lại làm bước này ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a>.)</em></li>
     <li>Chạy Demo 3 (<code>node chay/kafka-0-1-mo-hinh/03-mo-phong-phat-lai-va-hong-cau-hinh.mjs</code>) và tự giải thích trong 2 câu vì sao <code>billing-naive-group</code> bị lệch <code>+200000đ</code> chứ không phải <code>+100000đ</code>.</li>
     <li><strong>Chuẩn bị Mốc dự án 0 (LabFlow):</strong> Liệt kê 4 tính năng thật trong LabFlow (vd sự kiện đặt phòng lab, email nhắc trước giờ lab 24 tiếng, trạng thái "đang gõ…" trong chat AI, đồng bộ lượt đặt phòng sang thống kê + kiểm toán) và gán từng việc vào <strong>Work Queue</strong>, <strong>Pub/Sub</strong> hay <strong>Nhật ký Kafka</strong> kèm 1 câu lý do — bạn sẽ dùng lại bảng này ngay ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a>.</li>
   </ol>
@@ -4244,7 +4244,7 @@ public void onAudit(String payload) {
 
 <h3>🚀 Stretch challenges</h3>
 <ol>
-  <li><strong>Run the real Redis 8.2.2 Streams RAM-ceiling test (fulfilling Lesson 0.1's follow-up):</strong> Now that you have Docker or local Redis (and <code>cong-cu/redis-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>), run <code>chay/kafka-0-3-lab/03-kiem-thu-redis-streams-that.mjs</code> to see on <strong>real Redis 8.2.2</strong> what happens to a late-joining group when tight RAM forces a low <code>MAXLEN</code> cap on a Redis Stream. On your laptop with Docker Redis (<code>docker run --rm -p 6379:6379 redis:8.2</code>), pass <code>REDIS_URL=redis://127.0.0.1:6379</code>:</li>
+  <li><strong>Run the real Redis 8.2.2 Streams RAM-ceiling test (fulfilling Lesson 0.1's follow-up):</strong> Now that you have Docker or local Redis (and <code>cong-cu/redis-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>), run <code>chay/kafka-0-3-lab/03-kiem-thu-redis-streams-that.mjs</code> to see on <strong>real Redis 8.2.2</strong> what happens to a late-joining group when tight RAM forces a low <code>MAXLEN</code> cap on a Redis Stream. On your laptop with Docker Redis (<code>docker run --rm -p 127.0.0.1:6379:6379 redis:8.2</code>), pass <code>REDIS_URL=redis://127.0.0.1:6379</code>:</li>
 </ol>
 
 <pre><code class="language-bash"><span class="tok-comment"># Inside the course workspace (uses cong-cu/redis-tam.mjs automatically)</span>
@@ -4810,7 +4810,7 @@ public void onAudit(String payload) {
 
 <h3>🚀 Thử thách thêm</h3>
 <ol>
-  <li><strong>Chạy kiểm chứng thật trên Redis 8.2.2 về trần RAM của Redis Streams (nối tiếp hẹn ở Bài 0.1):</strong> Giờ bạn đã có Docker/Redis và bộ <code>cong-cu/redis-tam.mjs</code> dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, hãy chạy <code>chay/kafka-0-3-lab/03-kiem-thu-redis-streams-that.mjs</code> để nhìn trực tiếp trên <strong>Redis 8.2.2 thật</strong> điều gì xảy ra với nhóm vào muộn khi áp lực RAM buộc bạn phải đặt ngưỡng <code>MAXLEN</code> chật cho Redis Stream. Trên máy cá nhân dùng Redis Docker (<code>docker run --rm -p 6379:6379 redis:8.2</code>), chỉ cần truyền thêm <code>REDIS_URL=redis://127.0.0.1:6379</code>:</li>
+  <li><strong>Chạy kiểm chứng thật trên Redis 8.2.2 về trần RAM của Redis Streams (nối tiếp hẹn ở Bài 0.1):</strong> Giờ bạn đã có Docker/Redis và bộ <code>cong-cu/redis-tam.mjs</code> dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, hãy chạy <code>chay/kafka-0-3-lab/03-kiem-thu-redis-streams-that.mjs</code> để nhìn trực tiếp trên <strong>Redis 8.2.2 thật</strong> điều gì xảy ra với nhóm vào muộn khi áp lực RAM buộc bạn phải đặt ngưỡng <code>MAXLEN</code> chật cho Redis Stream. Trên máy cá nhân dùng Redis Docker (<code>docker run --rm -p 127.0.0.1:6379:6379 redis:8.2</code>), chỉ cần truyền thêm <code>REDIS_URL=redis://127.0.0.1:6379</code>:</li>
 </ol>
 
 <pre><code class="language-bash"><span class="tok-comment"># Chạy trong kho bài giảng (tự dùng cong-cu/redis-tam.mjs dựng ở Bài 0.2)</span>

@@ -2045,7 +2045,7 @@
     {
      "loi": "MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017",
      "nguyenNhan": "mongod chưa chạy, chạy ở cổng khác hoặc chỉ trong mạng Docker.",
-     "sua": "Kiểm `docker ps` hoặc `systemctl status mongod`; map cổng `-p 27017:27017` khi chạy container."
+     "sua": "Kiểm `docker ps` hoặc `systemctl status mongod`; map cổng `-p 127.0.0.1:27017:27017` khi chạy container."
     },
     {
      "loi": "MongoServerError: Authentication failed.",

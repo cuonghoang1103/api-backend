@@ -244,7 +244,7 @@ services:
       POSTGRES_PASSWORD: test
       POSTGRES_DB: labflow_test
     ports:
-      - "54329:5432"
+      - "127.0.0.1:54329:5432"
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:
@@ -260,7 +260,7 @@ services:
       POSTGRES_PASSWORD: test
       POSTGRES_DB: labflow_test
     ports:
-      - "54339:5432"
+      - "127.0.0.1:54339:5432"
     volumes:
       - db-disk-data:/var/lib/postgresql/data
     healthcheck:

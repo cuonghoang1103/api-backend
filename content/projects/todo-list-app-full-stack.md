@@ -102,7 +102,7 @@ Với người mới, dùng Docker là cân bằng tốt nhất:
 docker run --name todo-pg \
   -e POSTGRES_PASSWORD=devpassword \
   -e POSTGRES_DB=todoapp \
-  -p 5432:5432 \
+  -p 127.0.0.1:5432:5432 \
   -d postgres:16
 ```
 

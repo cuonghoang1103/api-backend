@@ -58,7 +58,7 @@ Full MVC separation (controllers/services/EJS views) comes next in <a href="/cou
 <p><strong>Prerequisites:</strong> Node.js 22 LTS or newer (the authoring machine ran Node 26.8.1, Express 5.3.0, Mongoose 9.11.4, MongoDB driver 7.7.0, and MongoDB 7.0.48), plus MongoDB 7 running locally (via MongoDB Community Server, Docker <code>mongo:7</code>, or MongoDB Atlas free tier) and <code>mongosh</code> / Postman / <code>curl</code>. <em>Note on ports and outputs:</em> on the authoring machine, verification ran MongoDB and Express on isolated temporary ports, masked randomly generated <code>ObjectId</code>/timestamp values as <code>&lt;id&gt;</code> and <code>&lt;iso-time&gt;</code>, and omitted Mongoose&#39;s internal <code>&quot;__v&quot;: 0</code> version key so sample outputs stay concise — on your machine, use port <code>27017</code> for MongoDB and <code>9999</code> for Express (FPTU PE convention), and expect your own 24-hex IDs plus <code>&quot;__v&quot;: 0</code> on Mongoose documents.</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># 1. Start MongoDB 7 via Docker (skip if MongoDB Community Server is already running)</span>
-docker run -d --name sdn-mongo -p 27017:27017 mongo:7
+docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7
 
 <span class="tok-comment"># 2. Create a clean CommonJS project folder</span>
 mkdir labflow-lab3 &amp;&amp; cd labflow-lab3
@@ -1364,7 +1364,7 @@ Cách tách đầy đủ tầng MVC (controller/service/view EJS) sẽ học ở
 <p><strong>Yêu cầu môi trường:</strong> Node.js 22 LTS trở lên (máy soạn chạy Node 26.8.1, Express 5.3.0, Mongoose 9.11.4, driver <code>mongodb</code> 7.7.0 và MongoDB 7.0.48), kèm MongoDB 7 đang chạy (MongoDB Community Server cài máy, Docker <code>mongo:7</code>, hoặc MongoDB Atlas bản miễn phí) cùng <code>mongosh</code> và Postman hoặc <code>curl</code>. <em>Lưu ý về cổng và output:</em> trên máy soạn, bộ kiểm thử chạy MongoDB và Express ở cổng riêng trong dải nội bộ, rút gọn các giá trị sinh ngẫu nhiên (<code>ObjectId</code>, thời gian) thành <code>&lt;id&gt;</code> và <code>&lt;iso-time&gt;</code>, đồng thời lược bớt khoá phiên bản nội bộ <code>&quot;__v&quot;: 0</code> của Mongoose để output mẫu gọn gàng — trên máy bạn, hãy dùng cổng <code>27017</code> cho MongoDB và <code>9999</code> cho Express (đúng thói quen PE FPTU), các chuỗi 24 ký tự hex của bạn sẽ khác và tài liệu Mongoose có thêm <code>&quot;__v&quot;: 0</code> là bình thường.</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># 1. Bật MongoDB 7 bằng Docker (bỏ qua nếu máy bạn đã cài MongoDB Community Server)</span>
-docker run -d --name sdn-mongo -p 27017:27017 mongo:7
+docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7
 
 <span class="tok-comment"># 2. Tạo thư mục dự án CommonJS trống và cài gói cần thiết</span>
 mkdir labflow-lab3 &amp;&amp; cd labflow-lab3

@@ -932,7 +932,7 @@ Consider the following:
 	If you want an embedded database (H2, HSQL or Derby), please put it on the classpath.
 	If you have database settings to be loaded from a particular profile you may need to activate it (no profiles are currently active).`);
 const CMD_PG = bash(`
-docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 5432:5432 postgres:16
+docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 127.0.0.1:5432:5432 postgres:16
 docker exec -it labflow-pg psql -U postgres -d labflow`);
 const SQL_LAB = sql(`
 CREATE TABLE lab (
@@ -1453,7 +1453,7 @@ int count() { return repo.count(); }
 Map<String, Integer> count() { return Map.of("count", service.count()); }`)}
 ${bash(`
 # README: run
-docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 5432:5432 postgres:16
+docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 127.0.0.1:5432:5432 postgres:16
 ./mvnw package -DskipTests && java -jar target/labflow-0.0.1-SNAPSHOT.jar
 # override proof
 LABFLOW_CLOSE_HOUR=22 java -jar target/labflow-0.0.1-SNAPSHOT.jar   # /hours -> {"open":"7h-22h"}`)}

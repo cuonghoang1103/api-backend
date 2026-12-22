@@ -306,7 +306,7 @@ Có người HUỶ ──▶ trả lại chỗ ──▶ đầu WAITLIST tự đ
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don\\'t install it — run it in Docker. <code>docker run --name gym-db -e POSTGRES_PASSWORD=gym -e POSTGRES_DB=gym -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don\\'t install it — run it in Docker. <code>docker run --name gym-db -e POSTGRES_PASSWORD=gym -e POSTGRES_DB=gym -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int607-cai-dat-moi-truong?ref=%2Fcourses%2Fgym-membership-app%2Flearn&reflabel=INT607" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -335,7 +335,7 @@ Có người HUỶ ──▶ trả lại chỗ ──▶ đầu WAITLIST tự đ
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name gym-db -e POSTGRES_PASSWORD=gym -e POSTGRES_DB=gym -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name gym-db -e POSTGRES_PASSWORD=gym -e POSTGRES_DB=gym -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int607-cai-dat-moi-truong?ref=%2Fcourses%2Fgym-membership-app%2Flearn&reflabel=INT607" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -1127,7 +1127,7 @@ app.use(<span class="tok-string">'/classes'</span>, classes);      <span class="
 <div class="out"><b>1.</b> POST /auth/register { "email":"an@mail.com", "password":"Secret123", "fullName":"An" }
    → 201 Created
 <b>2.</b> POST /auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjcsInJvbGUiOi...", "role":"MEMBER" }
+   → 200 { "token": "eyJhbG...", "role":"MEMBER" }
 <b>3.</b> GET /bookings/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...An\\'s bookings... ]
 <b>Wrong password?</b> step 2 → 401 Unauthorized (same message whether email or password is wrong — see pitfall).</div>
@@ -1182,7 +1182,7 @@ app.use(<span class="tok-string">'/classes'</span>, classes);      <span class="
 <div class="out"><b>1.</b> POST /auth/register { "email":"an@mail.com", "password":"Secret123", "fullName":"An" }
    → 201 Created
 <b>2.</b> POST /auth/login    { "email":"an@mail.com", "password":"Secret123" }
-   → 200 { "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjcsInJvbGUiOi...", "role":"MEMBER" }
+   → 200 { "token": "eyJhbG...", "role":"MEMBER" }
 <b>3.</b> GET /bookings/mine   Header: Authorization: Bearer eyJhbGciOiJIUzI1...
    → 200 [ ...các booking của An... ]
 <b>Sai mật khẩu?</b> bước 2 → 401 Unauthorized (cùng một thông báo dù email hay mật khẩu sai — xem bẫy).</div>

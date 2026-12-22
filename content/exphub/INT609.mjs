@@ -28,7 +28,7 @@ git --version`,
         code: `# QUAN TRONG: dung image pgvector, KHONG phai postgres thuong
 docker run --name study-db \\
   -e POSTGRES_PASSWORD=study -e POSTGRES_DB=study \\
-  -p 5432:5432 -d pgvector/pgvector:pg16
+  -p 127.0.0.1:5432:5432 -d pgvector/pgvector:pg16
 
 # Bat extension vector (phai chay TRUOC khi tao cot ::vector)
 docker exec -it study-db psql -U postgres -d study \\

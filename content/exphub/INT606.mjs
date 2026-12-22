@@ -29,10 +29,10 @@ git --version`,
         code: `# Postgres 16 (kho ben — luu ve da ban)
 docker run --name ticketing-db \\
   -e POSTGRES_PASSWORD=ticketing -e POSTGRES_DB=ticketing \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Redis 7 (tang hold ghe — SET NX PX)
-docker run --name ticketing-redis -p 6379:6379 -d redis:7
+docker run --name ticketing-redis -p 127.0.0.1:6379:6379 -d redis:7
 
 # Thu Redis: giu 1 ghe 120s roi kiem
 docker exec -it ticketing-redis redis-cli SET "hold:event:42:seat:A12" 7 NX PX 120000

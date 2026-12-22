@@ -1432,7 +1432,7 @@ const L46_EN = `
 <h3>Setup</h3>
 <ul>
   <li>Java 21, Maven, Docker, and a shell with <code>curl</code>, <code>python3</code> and <code>bc</code> for the grader (Linux, macOS, WSL or Git Bash).</li>
-  <li>Start PostgreSQL and load the data: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 5432:5432 postgres:16</code>, then <code>docker exec -i labflow-pg psql -U postgres -d labflow &lt; schema.sql</code>. <strong>Reload <code>schema.sql</code> before every grading run</strong> — the grader creates and deletes devices.</li>
+  <li>Start PostgreSQL and load the data: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 127.0.0.1:5432:5432 postgres:16</code>, then <code>docker exec -i labflow-pg psql -U postgres -d labflow &lt; schema.sql</code>. <strong>Reload <code>schema.sql</code> before every grading run</strong> — the grader creates and deletes devices.</li>
   <li>Run the app: <code>mvn spring-boot:run</code>; in another terminal: <code>bash cham.sh 8080</code>.</li>
   <li>Change <code>DeviceController</code> and add new files as you like. Do not change <code>schema.sql</code> or <code>cham.sh</code>.</li>
 </ul>
@@ -1524,7 +1524,7 @@ const L46_VI = `
 <h3>Chuẩn bị</h3>
 <ul>
   <li>Java 21, Maven, Docker, và một shell có <code>curl</code>, <code>python3</code>, <code>bc</code> cho bộ chấm (Linux, macOS, WSL hoặc Git Bash).</li>
-  <li>Bật PostgreSQL và nạp dữ liệu: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 5432:5432 postgres:16</code>, rồi <code>docker exec -i labflow-pg psql -U postgres -d labflow &lt; schema.sql</code>. <strong>Nạp lại <code>schema.sql</code> trước mỗi lần chấm</strong> — bộ chấm tạo và xoá thiết bị.</li>
+  <li>Bật PostgreSQL và nạp dữ liệu: <code>docker run -d --name labflow-pg -e POSTGRES_PASSWORD=sb -e POSTGRES_DB=labflow -p 127.0.0.1:5432:5432 postgres:16</code>, rồi <code>docker exec -i labflow-pg psql -U postgres -d labflow &lt; schema.sql</code>. <strong>Nạp lại <code>schema.sql</code> trước mỗi lần chấm</strong> — bộ chấm tạo và xoá thiết bị.</li>
   <li>Chạy ứng dụng: <code>mvn spring-boot:run</code>; ở terminal khác: <code>bash cham.sh 8080</code>.</li>
   <li>Sửa <code>DeviceController</code> và thêm tệp mới tuỳ ý. Không sửa <code>schema.sql</code> hay <code>cham.sh</code>.</li>
 </ul>

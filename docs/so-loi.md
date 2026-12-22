@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá học, bài 🧰, Code Lab — lệnh CSDL mở cổng ra cả mạng với mật khẩu in sẵn (CONGCSDL2312)
+- **Triệu chứng:** người soát nêu: `-p 1433:1433`, `-p 5432:5432`… cho người cùng Wi-Fi đăng nhập bằng mật khẩu ghi trong bài. Có ở hơn 60 tệp nội dung. Bài 0.2 và Code Lab DBI202 còn dựng hai máy chủ khác tên, khác cổng, khác mật khẩu.
+- **Nguyên nhân:** Docker mặc định gắn cổng vào mọi giao diện mạng; bài Docker 8 dạy đúng điều đó nhưng lệnh cài ở các khoá khác chép từ mẫu phổ biến trên mạng.
+- **Cách sửa:** gắn `127.0.0.1:` cho SQL Server, PostgreSQL, MySQL, MongoDB, Redis, Kafka, SonarQube, Mailpit trong mọi lệnh hướng dẫn; giữ nguyên chỗ cố ý dạy hậu quả của việc mở cổng và câu hỏi đề thi. DBI202 dùng một container `sql-hoc` có volume. Thêm sáu bước Rosetta cho Mac chip Apple, sửa câu nói sai về Atlas Functions, cách xử lý volume MinIO cũ.
+- **Ảnh hưởng:** laptop của người học trên mạng chung; web thật không dùng các lệnh này.
+- **Bài học:** lệnh có mật khẩu in trong bài thì phải viết `-p 127.0.0.1:…`. Quét bằng `git grep` trước mỗi lượt thêm bài cài đặt.
+
 ### 23/12/2026 — Deploy — dựng ảnh frontend hỏng ở bước `prebuild`, tsc và test đều xanh (PREBUILD2312)
 - **Triệu chứng:** lượt chín dừng lúc 03:45, `Cannot find module …/cau-nen/chuGiaoDien`. Web đang chạy không ảnh hưởng vì chưa tráo container.
 - **Nguyên nhân:** `chamCau.ts` thêm `import … from './chuGiaoDien'` (không đuôi). Webpack và tsc hiểu, nhưng `cau-nen:kiem` chạy bằng Node thuần, thiếu móc `nap-ts-alias.mjs` mà `sach-hoc:xuat` đã dùng.

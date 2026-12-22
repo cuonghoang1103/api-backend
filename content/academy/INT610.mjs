@@ -318,7 +318,7 @@ NHÀ TUYỂN DỤNG đọc điểm ──▶ SHORTLISTED  hoặc  REJECTED   ←
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres:</strong> don&#39;t install it — run it in Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres:</strong> don&#39;t install it — run it in Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 127.0.0.1:5432:5432 -d postgres:16</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int610-cai-dat-moi-truong?ref=%2Fcourses%2Fai-recruitment-screening%2Flearn&reflabel=INT610" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -346,7 +346,7 @@ NHÀ TUYỂN DỤNG đọc điểm ──▶ SHORTLISTED  hoặc  REJECTED   ←
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres nhanh nhất:</strong> đừng cài — chạy trong Docker. <code>docker run --name screen-db -e POSTGRES_PASSWORD=screen -e POSTGRES_DB=screen -p 127.0.0.1:5432:5432 -d postgres:16</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int610-cai-dat-moi-truong?ref=%2Fcourses%2Fai-recruitment-screening%2Flearn&reflabel=INT610" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>

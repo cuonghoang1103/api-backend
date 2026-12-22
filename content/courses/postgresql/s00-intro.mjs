@@ -432,12 +432,12 @@ ${G003}
 <pre><code class="language-bash"><span class="tok-comment"># Start a throwaway PostgreSQL 17 server</span>
 docker run -d --name pg17 \\
   -e POSTGRES_PASSWORD=123456 \\
-  -p 5444:5432 \\
+  -p 127.0.0.1:5444:5432 \\
   postgres:17
 
 <span class="tok-comment"># Check it's up</span>
 docker ps</code></pre>
-<p>The <code>-e POSTGRES_PASSWORD=123456</code> sets the password for the default <code>postgres</code> superuser. <code>-p 5444:5432</code> means "connect to port 5444 on my machine to reach port 5432 in the container". The data lives inside the container — good enough for learning; Chapter 15 covers keeping it safe with volumes and backups.</p>
+<p>The <code>-e POSTGRES_PASSWORD=123456</code> sets the password for the default <code>postgres</code> superuser. <code>-p 127.0.0.1:5444:5432</code> means "connect to port 5444 on my machine to reach port 5432 in the container"; the <code>127.0.0.1</code> in front keeps that door open to your own machine only, not to everyone on the same Wi-Fi. The data lives inside the container — good enough for learning; Chapter 15 covers keeping it safe with volumes and backups.</p>
 
 <h3>Option B — Native install</h3>
 <div class="kv-grid">
@@ -545,12 +545,12 @@ Indexes:
 <pre><code class="language-bash"><span class="tok-comment"># Khởi động một máy chủ PostgreSQL 17 dùng xong bỏ</span>
 docker run -d --name pg17 \\
   -e POSTGRES_PASSWORD=123456 \\
-  -p 5444:5432 \\
+  -p 127.0.0.1:5444:5432 \\
   postgres:17
 
 <span class="tok-comment"># Kiểm tra nó đang chạy</span>
 docker ps</code></pre>
-<p><code>-e POSTGRES_PASSWORD=123456</code> đặt mật khẩu cho superuser mặc định tên <code>postgres</code>. <code>-p 5444:5432</code> nghĩa là "kết nối tới cổng 5444 trên máy tôi để với tới cổng 5432 trong container". Dữ liệu nằm bên trong container — đủ cho việc học; Chương 15 sẽ nói cách giữ nó an toàn bằng volume và sao lưu.</p>
+<p><code>-e POSTGRES_PASSWORD=123456</code> đặt mật khẩu cho superuser mặc định tên <code>postgres</code>. <code>-p 127.0.0.1:5444:5432</code> nghĩa là "kết nối tới cổng 5444 trên máy tôi để với tới cổng 5432 trong container"; phần <code>127.0.0.1</code> đứng trước khiến cánh cửa đó chỉ mở cho chính máy bạn, không mở cho người cùng Wi-Fi. Dữ liệu nằm bên trong container — đủ cho việc học; Chương 15 sẽ nói cách giữ nó an toàn bằng volume và sao lưu.</p>
 
 <h3>Cách B — Cài bản gốc</h3>
 <div class="kv-grid">

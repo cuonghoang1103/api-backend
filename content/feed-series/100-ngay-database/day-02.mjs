@@ -30,14 +30,14 @@ Cách gọn nhất để có một PostgreSQL sạch là dùng **Docker** — b�
 \`\`\`bash
 docker run --name pg \\
   -e POSTGRES_PASSWORD=123456 \\
-  -p 5432:5432 -d postgres:15
+  -p 127.0.0.1:5432:5432 -d postgres:15
 \`\`\`
 
 Đọc câu lệnh này như một câu tiếng Việt:
 - \`postgres:15\` — lấy **ảnh** PostgreSQL phiên bản 15 (Docker tự tải về).
 - \`--name pg\` — đặt tên container là \`pg\` cho dễ gọi.
 - \`-e POSTGRES_PASSWORD=123456\` — đặt **mật khẩu** cho tài khoản quản trị \`postgres\`.
-- \`-p 5432:5432\` — mở **cổng** 5432 (cổng mặc định của PostgreSQL) ra ngoài để kết nối.
+- \`-p 127.0.0.1:5432:5432\` — nối **cổng** 5432 (cổng mặc định của PostgreSQL) vào máy bạn. \`127.0.0.1\` nghĩa là chỉ máy bạn vào được, người cùng Wi-Fi thì không.
 - \`-d\` — chạy nền (detached).
 
 Vài giây sau, bạn đã có một máy chủ cơ sở dữ liệu đang chạy. (Nếu không thích Docker, bạn cài trực tiếp bằng bộ cài trên postgresql.org cũng ra kết quả y hệt — phần còn lại của bài không đổi.)

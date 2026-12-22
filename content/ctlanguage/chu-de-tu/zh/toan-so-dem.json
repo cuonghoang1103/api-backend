@@ -25,7 +25,7 @@
     {"chu":"乘","doc":"chéng","nghia":"nhân","loai":"v","cap":"HSK5","nhom":"Phép tính","viDu":"三乘二等于六。","viDuNghia":"ba nhân hai bằng sáu","anh":"multiply"},
     {"chu":"除","doc":"chú","nghia":"chia","loai":"v","cap":"HSK6","nhom":"Phép tính","viDu":"六除以二等于三。","viDuNghia":"sáu chia hai bằng ba","anh":"divide"},
     {"chu":"等于","doc":"děngyú","nghia":"bằng","loai":"v","cap":"HSK2","nhom":"Phép tính","viDu":"二加二等于四。","viDuNghia":"hai cộng hai bằng bốn","anh":"heavy-equals-sign"},
-    {"chu":"一共","doc":"yīgòng","nghia":"tổng cộng","loai":"adv","cap":"HSK2","nhom":"Phép tính","viDu":"一共多少钱？","viDuNghia":"Tổng cộng bao nhiêu tiền?"},
+    {"chu":"一共","doc":"yīgòng","nghia":"tổng cộng","loai":"adv","cap":"HSK2","nhom":"Phép tính","viDu":"一共多少钱？","viDuNghia":"Tổng cộng bao nhiêu tiền?","anh":"ai-tu-tong-cong-5a1b"},
     {"chu":"多少","doc":"duōshao","nghia":"bao nhiêu","loai":"pron","cap":"HSK1","nhom":"Phép tính","viDu":"你有多少钱？","viDuNghia":"Bạn có bao nhiêu tiền?","anh":"ai-tu-bao-nhieu-415a"},
     {"chu":"一半","doc":"yībàn","nghia":"một nửa","loai":"n","cap":"HSK1","nhom":"Phép tính","viDu":"苹果我吃了一半。","viDuNghia":"Quả táo tôi ăn một nửa.","anh":"ai-tu-mot-nua-e593"},
     {"chu":"平均","doc":"píngjūn","nghia":"trung bình","loai":"adj","cap":"HSK4","nhom":"Phép tính","viDu":"我们班学生的平均年龄是二十岁。","viDuNghia":"Tuổi trung bình của học sinh lớp chúng tôi là 20."},

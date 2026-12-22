@@ -89,7 +89,7 @@
     {"chu":"打扫卫生","doc":"dǎsǎo wèishēng","nghia":"dọn dẹp nhà cửa","loai":"phr","cap":"HSK3","capUoc":true,"nhom":"Sinh hoạt gia đình","viDu":"周末我们打扫卫生。","viDuNghia":"Cuối tuần chúng tôi dọn nhà."},
     {"chu":"洗衣服","doc":"xǐ yīfu","nghia":"giặt quần áo","loai":"phr","cap":"HSK2","capUoc":true,"nhom":"Sinh hoạt gia đình","viDu":"妈妈在洗衣服。","viDuNghia":"Mẹ đang giặt quần áo."},
     {"chu":"照顾","doc":"zhàogu","nghia":"chăm sóc","loai":"v","cap":"HSK2","nhom":"Sinh hoạt gia đình","viDu":"妈妈在家照顾奶奶。","viDuNghia":"Mẹ ở nhà chăm sóc bà.","anh":"ai-tu-cham-soc-961c"},
-    {"chu":"关心","doc":"guānxīn","nghia":"quan tâm","loai":"v","cap":"HSK2","nhom":"Sinh hoạt gia đình","viDu":"父母很关心孩子的学习。","viDuNghia":"Bố mẹ rất quan tâm việc học của con."},
+    {"chu":"关心","doc":"guānxīn","nghia":"quan tâm","loai":"v","cap":"HSK2","nhom":"Sinh hoạt gia đình","viDu":"父母很关心孩子的学习。","viDuNghia":"Bố mẹ rất quan tâm việc học của con.","anh":"ai-tu-quan-tam-269b"},
     {"chu":"爱","doc":"ài","nghia":"yêu thương","loai":"v","cap":"HSK1","nhom":"Sinh hoạt gia đình","viDu":"我爱妈妈。","viDuNghia":"Tôi yêu mẹ.","anh":"red-heart"},
     {"chu":"想念","doc":"xiǎngniàn","nghia":"nhớ; nhớ nhung","loai":"v","cap":"HSK4","nhom":"Sinh hoạt gia đình","viDu":"毕业以后，我很想念以前的同学。","viDuNghia":"Sau khi tốt nghiệp, tôi rất nhớ các bạn học cũ."},
     {"chu":"吵架","doc":"chǎojià","nghia":"cãi nhau","loai":"v","cap":"HSK3","nhom":"Sinh hoạt gia đình","viDu":"他们昨天因为小事吵架了。","viDuNghia":"Hôm qua họ đã cãi nhau vì chuyện nhỏ.","anh":"ai-tu-cai-nhau-07e7"},

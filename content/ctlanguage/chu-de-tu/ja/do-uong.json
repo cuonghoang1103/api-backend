@@ -11,7 +11,7 @@
     {"chu":"ソーダ","doc":"ソーダ","nghia":"nước soda","loai":"n","cap":"N4","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"ソーダを飲みます。","viDuDoc":"ソーダをのみます。","viDuNghia":"Tôi uống nước soda.","anh":"cup-with-straw"},
     {"chu":"サイダー","doc":"サイダー","nghia":"nước ngọt có ga","loai":"n","cap":"N3","capUoc":true,"nhom":"Nước & nước ngọt","anh":"cup-with-straw"},
     {"chu":"ジンジャーエール","doc":"ジンジャーエール","nghia":"nước ngọt vị gừng","loai":"n","cap":"N3","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"ジンジャーエールをください。","viDuDoc":"ジンジャーエールをください。","viDuNghia":"Cho tôi nước ngọt vị gừng."},
-    {"chu":"スポーツドリンク","doc":"スポーツドリンク","nghia":"nước uống thể thao","loai":"n","cap":"N3","capUoc":true,"nhom":"Nước & nước ngọt"},
+    {"chu":"スポーツドリンク","doc":"スポーツドリンク","nghia":"nước uống thể thao","loai":"n","cap":"N3","capUoc":true,"nhom":"Nước & nước ngọt","anh":"ai-tu-nuoc-uong-the-thao-13bd"},
     {"chu":"レモン水","doc":"レモンすい","nghia":"nước chanh pha loãng","loai":"n","cap":"N3","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"レモン水を作ります。","viDuDoc":"レモンすいをつくります。","viDuNghia":"Tôi pha nước chanh loãng."},
     {"chu":"冷水","doc":"れいすい","nghia":"nước lạnh","loai":"n","cap":"N4","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"冷水で顔を洗う。","viDuDoc":"れいすいでかおをあらう。","viDuNghia":"Rửa mặt bằng nước lạnh."},
     {"chu":"お茶","doc":"おちゃ","nghia":"trà","loai":"n","cap":"N4","nhom":"Trà & cà phê","viDu":"お茶をどうぞ。","viDuDoc":"おちゃをどうぞ。","viDuNghia":"Mời bạn uống trà.","anh":"teacup-without-handle"},

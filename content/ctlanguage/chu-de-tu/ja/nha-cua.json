@@ -53,7 +53,7 @@
     {"chu":"炊飯器","doc":"すいはんき","nghia":"nồi cơm điện","loai":"n","cap":"N1","capUoc":true,"nhom":"Thiết bị điện","viDu":"炊飯器でご飯を炊きます。","viDuDoc":"すいはんきでごはんをたきます。","viDuNghia":"Tôi nấu cơm bằng nồi cơm điện."},
     {"chu":"電気ケトル","doc":"でんきケトル","nghia":"ấm đun nước điện","loai":"n","cap":"N3","capUoc":true,"nhom":"Thiết bị điện","viDu":"電気ケトルでお湯を沸かします。","viDuDoc":"でんきケトルでおゆをわかします。","viDuNghia":"Tôi đun nước bằng ấm điện."},
     {"chu":"目覚まし時計","doc":"めざましどけい","nghia":"đồng hồ báo thức","loai":"n","cap":"N4","capUoc":true,"nhom":"Thiết bị điện","viDu":"目覚まし時計をセットします。","viDuDoc":"めざましどけいをセットします。","viDuNghia":"Tôi đặt đồng hồ báo thức.","anh":"alarm-clock"},
-    {"chu":"食洗機","doc":"しょくせんき","nghia":"máy rửa bát","loai":"n","cap":"N2","capUoc":true,"nhom":"Thiết bị điện","viDu":"食洗機にお皿を入れます。","viDuDoc":"しょくせんきにおさらをいれます。","viDuNghia":"Tôi cho đĩa vào máy rửa bát."},
+    {"chu":"食洗機","doc":"しょくせんき","nghia":"máy rửa bát","loai":"n","cap":"N2","capUoc":true,"nhom":"Thiết bị điện","viDu":"食洗機にお皿を入れます。","viDuDoc":"しょくせんきにおさらをいれます。","viDuNghia":"Tôi cho đĩa vào máy rửa bát.","anh":"ai-tu-may-rua-bat-84f9"},
     {"chu":"アイロン","doc":"アイロン","nghia":"bàn là","loai":"n","cap":"N3","capUoc":true,"nhom":"Thiết bị điện"},
     {"chu":"加湿器","doc":"かしつき","nghia":"máy tạo ẩm","loai":"n","cap":"N2","capUoc":true,"nhom":"Thiết bị điện"},
     {"chu":"空気清浄機","doc":"くうきせいじょうき","nghia":"máy lọc không khí","loai":"n","cap":"N2","capUoc":true,"nhom":"Thiết bị điện"},

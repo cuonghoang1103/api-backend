@@ -769,7 +769,8 @@
         "participation (n)",
         "participant (n)"
       ],
-      "ghiChu": "Đi với \"in\". Trang trọng hơn \"take part in\"."
+      "ghiChu": "Đi với \"in\". Trang trọng hơn \"take part in\".",
+      "anh": "ai-tu-tham-gia-db08"
     },
     {
       "chu": "phase",
@@ -1356,7 +1357,8 @@
       "hoTu": [
         "detection (n)",
         "detector (n)"
-      ]
+      ],
+      "anh": "ai-tu-phat-hien-afbe"
     },
     {
       "chu": "dominate",

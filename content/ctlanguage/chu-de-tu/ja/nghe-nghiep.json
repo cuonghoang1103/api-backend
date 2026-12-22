@@ -76,12 +76,12 @@
     {"chu":"警備員","doc":"けいびいん","nghia":"nhân viên bảo vệ","loai":"n","cap":"N2","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"駅の警備員が説明します。","viDuDoc":"えきのけいびいんがせつめいします。","viDuNghia":"Nhân viên bảo vệ của nhà ga sẽ giải thích.","anh":"guard"},
     {"chu":"弁護士","doc":"べんごし","nghia":"luật sư","loai":"n","cap":"N1","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"弁護士に相談したほうがいいですよ。","viDuDoc":"べんごしにそうだんしたほうがいいですよ。","viDuNghia":"Bạn nên trao đổi với luật sư thì hơn.","anh":"ai-tu-luat-su-0e3f"},
     {"chu":"裁判官","doc":"さいばんかん","nghia":"thẩm phán","loai":"n","cap":"N5","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"おじは裁判官です。","viDuDoc":"おじはさいばんかんです。","viDuNghia":"Chú tôi là thẩm phán.","anh":"judge"},
-    {"chu":"政治家","doc":"せいじか","nghia":"chính trị gia","loai":"n","cap":"N5","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"あの人は政治家です。","viDuDoc":"あのひとはせいじかです。","viDuNghia":"Người đó là chính trị gia."},
+    {"chu":"政治家","doc":"せいじか","nghia":"chính trị gia","loai":"n","cap":"N5","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"あの人は政治家です。","viDuDoc":"あのひとはせいじかです。","viDuNghia":"Người đó là chính trị gia.","anh":"ai-tu-chinh-tri-gia-0cad"},
     {"chu":"刑事","doc":"けいじ","nghia":"cảnh sát hình sự","loai":"n","cap":"N2","nhom":"Công vụ & an ninh","viDu":"刑事が現場を調べます。","viDuDoc":"けいじがげんばをしらべます。","viDuNghia":"Cảnh sát hình sự khám xét hiện trường.","anh":"detective"},
     {"chu":"救急隊員","doc":"きゅうきゅうたいいん","nghia":"nhân viên cấp cứu","loai":"n","cap":"N2","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"救急隊員が到着しました。","viDuDoc":"きゅうきゅうたいいんがとうちゃくしました。","viDuNghia":"Nhân viên cấp cứu đã tới.","anh":"health-worker"},
     {"chu":"自衛官","doc":"じえいかん","nghia":"quân nhân lực lượng phòng vệ","loai":"n","cap":"N2","capUoc":true,"nhom":"Công vụ & an ninh","anh":"military-helmet"},
     {"chu":"検察官","doc":"けんさつかん","nghia":"công tố viên","loai":"n","cap":"N1","capUoc":true,"nhom":"Công vụ & an ninh"},
     {"chu":"外交官","doc":"がいこうかん","nghia":"nhà ngoại giao","loai":"n","cap":"N2","capUoc":true,"nhom":"Công vụ & an ninh"},
     {"chu":"国会議員","doc":"こっかいぎいん","nghia":"nghị sĩ quốc hội","loai":"n","cap":"N2","capUoc":true,"nhom":"Công vụ & an ninh"},
-    {"chu":"市長","doc":"しちょう","nghia":"thị trưởng","loai":"n","cap":"N3","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"市長が演説します。","viDuDoc":"しちょうがえんぜつします。","viDuNghia":"Thị trưởng phát biểu."}
+    {"chu":"市長","doc":"しちょう","nghia":"thị trưởng","loai":"n","cap":"N3","capUoc":true,"nhom":"Công vụ & an ninh","viDu":"市長が演説します。","viDuDoc":"しちょうがえんぜつします。","viDuNghia":"Thị trưởng phát biểu.","anh":"ai-tu-thi-truong-b067"}
   ]}

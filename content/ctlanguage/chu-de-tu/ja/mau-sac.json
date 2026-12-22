@@ -71,7 +71,7 @@
     {"chu":"重い","doc":"おもい","nghia":"nặng","loai":"adj","cap":"N5","nhom":"Kích thước & đường nét","viDu":"このかばんは重いです。","viDuDoc":"このかばんはおもいです。","viDuNghia":"Cái cặp này nặng.","anh":"ai-tu-nang-536d"},
     {"chu":"軽い","doc":"かるい","nghia":"nhẹ","loai":"adj","cap":"N5","nhom":"Kích thước & đường nét","viDu":"このかばんは軽いです。","viDuDoc":"このかばんはかるいです。","viDuNghia":"Cái cặp này nhẹ.","anh":"ai-tu-nhe-235f"},
     {"chu":"深い","doc":"ふかい","nghia":"sâu","loai":"adj","cap":"N4","nhom":"Kích thước & đường nét","viDu":"川が深い。","viDuDoc":"かわがふかい。","viDuNghia":"Con sông sâu.","anh":"ai-tu-sau-905b"},
-    {"chu":"幅","doc":"はば","nghia":"chiều rộng","loai":"n","cap":"N4","nhom":"Kích thước & đường nét","viDu":"この道は幅度が狭いです。","viDuDoc":"このみちはふくどがせまいです。","viDuNghia":"Con đường này có bề rộng hẹp."},
+    {"chu":"幅","doc":"はば","nghia":"chiều rộng","loai":"n","cap":"N4","nhom":"Kích thước & đường nét","viDu":"この道は幅度が狭いです。","viDuDoc":"このみちはふくどがせまいです。","viDuNghia":"Con đường này có bề rộng hẹp.","anh":"ai-tu-chieu-rong-749a"},
     {"chu":"直線","doc":"ちょくせん","nghia":"đường thẳng","loai":"n","cap":"N2","nhom":"Kích thước & đường nét","viDu":"点を直線で結びなさい。","viDuDoc":"てんをちょくせんでむすびなさい。","viDuNghia":"Hãy nối các điểm bằng đường thẳng."},
     {"chu":"曲線","doc":"きょくせん","nghia":"đường cong","loai":"n","cap":"N2","nhom":"Kích thước & đường nét","viDu":"曲線で描かれた図形は美しい。","viDuDoc":"きょくせんでえがかれたずけいはうつくしい。","viDuNghia":"Hình được vẽ bằng đường cong rất đẹp.","anh":"ai-tu-duong-cong-1181"},
     {"chu":"まっすぐ","doc":"まっすぐ","nghia":"thẳng","loai":"adv","cap":"N5","nhom":"Kích thước & đường nét","viDu":"線をまっすぐ引く。","viDuDoc":"せんをまっすぐひく。","viDuNghia":"Kẻ một đường thẳng.","anh":"ai-tu-thang-a229"},

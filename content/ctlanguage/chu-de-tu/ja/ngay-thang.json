@@ -75,8 +75,8 @@
     {"chu":"入学式","doc":"にゅうがくしき","nghia":"lễ nhập học","loai":"n","cap":"N5","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"入学式は四月一日です。","viDuDoc":"にゅうがくしきはしがつついたちです。","viDuNghia":"Lễ nhập học là ngày 1 tháng 4."},
     {"chu":"七夕","doc":"たなばた","nghia":"lễ thất tịch","loai":"n","cap":"N4","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"七夕に願い事を書いた。","viDuDoc":"たなばたにねがいごとをかいた。","viDuNghia":"tôi viết điều ước vào lễ thất tịch","anh":"tanabata-tree"},
     {"chu":"結婚式","doc":"けっこんしき","nghia":"lễ cưới","loai":"n","cap":"N4","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"日曜日は結婚式です。","viDuDoc":"にちようびはけっこんしきです。","viDuNghia":"chủ nhật có lễ cưới","anh":"wedding"},
-    {"chu":"母の日","doc":"ははのひ","nghia":"ngày của mẹ","loai":"n","cap":"N4","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"母の日に花を贈る。","viDuDoc":"ははのひにはなをおくる。","viDuNghia":"tặng hoa vào ngày của mẹ"},
-    {"chu":"父の日","doc":"ちちのひ","nghia":"ngày của cha","loai":"n","cap":"N4","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"父の日は来週です。","viDuDoc":"ちちのひはらいしゅうです。","viDuNghia":"ngày của cha là tuần sau"},
+    {"chu":"母の日","doc":"ははのひ","nghia":"ngày của mẹ","loai":"n","cap":"N4","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"母の日に花を贈る。","viDuDoc":"ははのひにはなをおくる。","viDuNghia":"tặng hoa vào ngày của mẹ","anh":"ai-tu-ngay-cua-me-b9a2"},
+    {"chu":"父の日","doc":"ちちのひ","nghia":"ngày của cha","loai":"n","cap":"N4","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"父の日は来週です。","viDuDoc":"ちちのひはらいしゅうです。","viDuNghia":"ngày của cha là tuần sau","anh":"ai-tu-ngay-cua-cha-aba6"},
     {"chu":"ハロウィン","doc":"ハロウィン","nghia":"lễ hội hóa trang","loai":"n","cap":"N3","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"ハロウィンを楽しむ。","viDuDoc":"ハロウィンをたのしむ。","viDuNghia":"tận hưởng lễ hội hóa trang"},
     {"chu":"お祝い","doc":"おいわい","nghia":"lời chúc mừng; tiệc mừng","loai":"n","cap":"N4","nhom":"Dịp đặc biệt","viDu":"みんなでお祝いしよう。","viDuDoc":"みんなでおいわいしよう。","viDuNghia":"cùng nhau ăn mừng nhé","anh":"party-popper"},
     {"chu":"予定","doc":"よてい","nghia":"dự định; lịch trình","loai":"n","cap":"N5","nhom":"Lịch hẹn & kế hoạch","viDu":"明日は予定がある。","viDuDoc":"あしたはよていがある。","viDuNghia":"ngày mai tôi có lịch rồi"},
@@ -92,6 +92,6 @@
     {"chu":"時間","doc":"じかん","nghia":"thời gian","loai":"n","cap":"N5","nhom":"Lịch hẹn & kế hoạch","viDu":"日本語を勉強する時間がありません。","viDuDoc":"にほんごをべんきょうするじかんがありません。","viDuNghia":"Tôi không có thời gian học tiếng Nhật.","anh":"hourglass-not-done"},
     {"chu":"期間","doc":"きかん","nghia":"khoảng thời gian","loai":"n","cap":"N3","nhom":"Lịch hẹn & kế hoạch","viDu":"試験期間は来週からです。","viDuDoc":"しけんきかんはらいしゅうからです。","viDuNghia":"Kỳ thi sẽ bắt đầu từ tuần sau."},
     {"chu":"期限","doc":"きげん","nghia":"thời hạn","loai":"n","cap":"N3","nhom":"Lịch hẹn & kế hoạch","viDu":"レポートの期限は来週の金曜日です。","viDuDoc":"レポートのきげんはらいしゅうのきんようびです。","viDuNghia":"Hạn nộp báo cáo là thứ Sáu tuần sau."},
-    {"chu":"締め切り","doc":"しめきり","nghia":"hạn chót","loai":"n","cap":"N2","nhom":"Lịch hẹn & kế hoạch","viDu":"レポートの締め切りは今週の金曜日です。","viDuDoc":"レポートのしめきりはこんしゅうのきんようびです。","viDuNghia":"Hạn nộp báo cáo là thứ sáu tuần này."},
+    {"chu":"締め切り","doc":"しめきり","nghia":"hạn chót","loai":"n","cap":"N2","nhom":"Lịch hẹn & kế hoạch","viDu":"レポートの締め切りは今週の金曜日です。","viDuDoc":"レポートのしめきりはこんしゅうのきんようびです。","viDuNghia":"Hạn nộp báo cáo là thứ sáu tuần này.","anh":"ai-tu-han-chot-9634"},
     {"chu":"集合時間","doc":"しゅうごうじかん","nghia":"giờ tập trung","loai":"n","cap":"N3","capUoc":true,"nhom":"Lịch hẹn & kế hoạch","viDu":"集合時間は九時です。","viDuDoc":"しゅうごうじかんはくじです。","viDuNghia":"giờ tập trung là chín giờ"}
   ]}

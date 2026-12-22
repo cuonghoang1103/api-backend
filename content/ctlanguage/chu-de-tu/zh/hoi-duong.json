@@ -8,10 +8,10 @@
     {"chu":"那边","doc":"nàbian","nghia":"phía kia","loai":"pron","cap":"HSK1","nhom":"Phương hướng","viDu":"电影院在那边。","viDuNghia":"Rạp chiếu phim ở bên kia."},
     {"chu":"往","doc":"wǎng","nghia":"về phía","loai":"prep","cap":"HSK2","nhom":"Phương hướng","viDu":"请往前走。","viDuNghia":"Xin hãy đi về phía trước.","anh":"ai-tu-ve-phia-ac88"},
     {"chu":"向","doc":"xiàng","nghia":"hướng về","loai":"prep","cap":"HSK2","nhom":"Phương hướng","viDu":"请向前走五分钟。","viDuNghia":"Mời đi về phía trước năm phút."},
-    {"chu":"东北","doc":"dōngběi","nghia":"phía đông bắc","loai":"n","cap":"HSK2","nhom":"Phương hướng","viDu":"公园在东北边。","viDuNghia":"Công viên ở phía đông bắc."},
+    {"chu":"东北","doc":"dōngběi","nghia":"phía đông bắc","loai":"n","cap":"HSK2","nhom":"Phương hướng","viDu":"公园在东北边。","viDuNghia":"Công viên ở phía đông bắc.","anh":"ai-tu-phia-dong-bac-a1ce"},
     {"chu":"东南","doc":"dōngnán","nghia":"phía đông nam","loai":"n","cap":"HSK2","nhom":"Phương hướng","viDu":"车站在东南边。","viDuNghia":"Nhà ga ở phía đông nam."},
     {"chu":"西北","doc":"xīběi","nghia":"phía tây bắc","loai":"n","cap":"HSK2","nhom":"Phương hướng","viDu":"往西北走。","viDuNghia":"Đi về phía tây bắc."},
-    {"chu":"西南","doc":"xīnán","nghia":"phía tây nam","loai":"n","cap":"HSK2","nhom":"Phương hướng"},
+    {"chu":"西南","doc":"xīnán","nghia":"phía tây nam","loai":"n","cap":"HSK2","nhom":"Phương hướng","anh":"ai-tu-phia-tay-nam-3d3b"},
     {"chu":"这儿","doc":"zhèr","nghia":"ở đây","loai":"pron","cap":"HSK1","nhom":"Vị trí","viDu":"地铁站在这儿。","viDuNghia":"Ga tàu điện ngầm ở đây.","anh":"ai-tu-o-day-ea03"},
     {"chu":"那儿","doc":"nàr","nghia":"ở đó","loai":"pron","cap":"HSK1","nhom":"Vị trí","viDu":"火车站在那儿。","viDuNghia":"Ga tàu hỏa ở đằng kia.","anh":"ai-tu-o-do-4701"},
     {"chu":"哪儿","doc":"nǎr","nghia":"ở đâu","loai":"pron","cap":"HSK1","nhom":"Vị trí","viDu":"你去哪儿？","viDuNghia":"Bạn đi đâu?","anh":"ai-tu-o-dau-055c"},
@@ -76,8 +76,8 @@
     {"chu":"市中心","doc":"shì zhōng xīn","nghia":"trung tâm thành phố","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Địa điểm trong thành phố","viDu":"这家酒店在市中心，交通很方便。","viDuNghia":"Khách sạn này ở trung tâm thành phố, giao thông rất thuận tiện."},
     {"chu":"广场","doc":"guǎngchǎng","nghia":"quảng trường","loai":"n","cap":"HSK2","nhom":"Địa điểm trong thành phố","viDu":"晚上很多人在广场跳舞。","viDuNghia":"Buổi tối có rất nhiều người nhảy múa ở quảng trường."},
     {"chu":"博物馆","doc":"bówùguǎn","nghia":"bảo tàng","loai":"n","cap":"HSK5","nhom":"Địa điểm trong thành phố","viDu":"这个博物馆不要钱。","viDuNghia":"Bảo tàng này không mất tiền.","anh":"classical-building"},
-    {"chu":"入口","doc":"rùkǒu","nghia":"lối vào","loai":"n","cap":"HSK2","nhom":"Địa điểm trong thành phố","viDu":"地铁入口就在银行旁边。","viDuNghia":"Lối vào tàu điện ngầm ngay cạnh ngân hàng."},
+    {"chu":"入口","doc":"rùkǒu","nghia":"lối vào","loai":"n","cap":"HSK2","nhom":"Địa điểm trong thành phố","viDu":"地铁入口就在银行旁边。","viDuNghia":"Lối vào tàu điện ngầm ngay cạnh ngân hàng.","anh":"ai-tu-loi-vao-704f"},
     {"chu":"出口","doc":"chūkǒu","nghia":"lối ra","loai":"n","cap":"HSK2","nhom":"Địa điểm trong thành phố","viDu":"请从二号出口离开地铁站。","viDuNghia":"Hãy rời ga tàu điện ngầm từ lối ra số 2.","anh":"ai-tu-loi-ra-3369"},
     {"chu":"加油站","doc":"jiāyóuzhàn","nghia":"trạm xăng","loai":"n","cap":"HSK4","nhom":"Địa điểm trong thành phố","viDu":"前面不远处有一个加油站。","viDuNghia":"Không xa phía trước có một trạm xăng.","anh":"fuel-pump"},
-    {"chu":"人行道","doc":"rénxíngdào","nghia":"vỉa hè","loai":"n","cap":"HSK6","nhom":"Địa điểm trong thành phố","viDu":"请走人行道，不要在马路中间走。","viDuNghia":"Hãy đi trên lối dành cho người đi bộ, đừng đi giữa lòng đường."}
+    {"chu":"人行道","doc":"rénxíngdào","nghia":"vỉa hè","loai":"n","cap":"HSK6","nhom":"Địa điểm trong thành phố","viDu":"请走人行道，不要在马路中间走。","viDuNghia":"Hãy đi trên lối dành cho người đi bộ, đừng đi giữa lòng đường.","anh":"ai-tu-via-he-e222"}
   ]}

@@ -193,7 +193,8 @@
         "参与决策",
         "积极参与"
       ],
-      "ghiChu": "与 ở đây đọc yù (không phải yǔ). 参与 nhấn \"góp phần vào quá trình\"; 参加 + hoạt động/tổ chức cụ thể."
+      "ghiChu": "与 ở đây đọc yù (không phải yǔ). 参与 nhấn \"góp phần vào quá trình\"; 参加 + hoạt động/tổ chức cụ thể.",
+      "anh": "ai-tu-tham-gia-db08"
     },
     {
       "chu": "发挥",
@@ -923,7 +924,8 @@
         "代替别人",
         "用…代替…",
         "无法代替"
-      ]
+      ],
+      "anh": "ai-tu-thay-the-2b50"
     },
     {
       "chu": "交换",

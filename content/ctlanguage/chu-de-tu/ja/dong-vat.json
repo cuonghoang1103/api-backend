@@ -71,7 +71,7 @@
     {"chu":"クラゲ","doc":"クラゲ","nghia":"sứa","loai":"n","cap":"N3","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"クラゲが海にいます。","viDuDoc":"クラゲがうみにいます。","viDuNghia":"có sứa ở biển","anh":"jellyfish"},
     {"chu":"ウニ","doc":"ウニ","nghia":"nhím biển","loai":"n","cap":"N3","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"ウニを食べてみたいです。","viDuDoc":"ウニをたべてみたいです。","viDuNghia":"tôi muốn ăn thử nhím biển"},
     {"chu":"アザラシ","doc":"アザラシ","nghia":"hải cẩu","loai":"n","cap":"N3","capUoc":true,"nhom":"Cá & sinh vật biển","anh":"seal"},
-    {"chu":"ヒトデ","doc":"ヒトデ","nghia":"sao biển","loai":"n","cap":"N5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"浅い海にヒトデがいる。","viDuDoc":"あさいうみにヒトデがいる。","viDuNghia":"Có sao biển ở vùng biển nông."},
+    {"chu":"ヒトデ","doc":"ヒトデ","nghia":"sao biển","loai":"n","cap":"N5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"浅い海にヒトデがいる。","viDuDoc":"あさいうみにヒトデがいる。","viDuNghia":"Có sao biển ở vùng biển nông.","anh":"ai-tu-sao-bien-f929"},
     {"chu":"フグ","doc":"フグ","nghia":"cá nóc","loai":"n","cap":"N5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"ふぐは有毒な魚です。","viDuDoc":"ふぐはゆうどくなさかなです。","viDuNghia":"Cá nóc là loài cá có độc.","anh":"blowfish"},
     {"chu":"鯉","doc":"こい","nghia":"cá chép","loai":"n","cap":"N1","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"池に鯉がいます。","viDuDoc":"いけにこいがいます。","viDuNghia":"Trong hồ có cá chép.","anh":"fish"},
     {"chu":"虫","doc":"むし","nghia":"côn trùng","loai":"n","cap":"N5","nhom":"Côn trùng & loài nhỏ","viDu":"木に虫がいる。","viDuDoc":"きにむしがいる。","viDuNghia":"Có sâu/insect trên cây.","anh":"bug"},

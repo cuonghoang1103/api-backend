@@ -77,7 +77,7 @@
     {"chu":"実家","doc":"じっか","nghia":"nhà bố mẹ","loai":"n","cap":"N1","nhom":"Sinh hoạt gia đình","viDu":"今週、実家に帰ります。","viDuDoc":"こんしゅう、じっかにかえります。","viDuNghia":"Tuần này tôi về quê nhà.","anh":"house"},
     {"chu":"同居","doc":"どうきょ","nghia":"việc sống cùng nhau","loai":"n","cap":"N1","nhom":"Sinh hoạt gia đình","viDu":"祖父と同居しています。","viDuDoc":"そふとどうきょしています。","viDuNghia":"Tôi sống cùng ông.","anh":"ai-tu-viec-song-cung-nhau-9724"},
     {"chu":"家事","doc":"かじ","nghia":"việc nhà","loai":"n","cap":"N3","nhom":"Sinh hoạt gia đình","viDu":"家事を分担しています。","viDuDoc":"かじをぶんたんしています。","viDuNghia":"Chúng tôi chia nhau việc nhà.","anh":"broom"},
-    {"chu":"食事","doc":"しょくじ","nghia":"bữa ăn","loai":"n","cap":"N3","nhom":"Sinh hoạt gia đình","viDu":"食事の時間になりました。","viDuDoc":"しょくじのじかんになりました。","viDuNghia":"Đã đến giờ ăn."},
+    {"chu":"食事","doc":"しょくじ","nghia":"bữa ăn","loai":"n","cap":"N3","nhom":"Sinh hoạt gia đình","viDu":"食事の時間になりました。","viDuDoc":"しょくじのじかんになりました。","viDuNghia":"Đã đến giờ ăn.","anh":"ai-tu-bua-an-462b"},
     {"chu":"料理する","doc":"りょうりする","nghia":"nấu ăn","loai":"v","cap":"N3","capUoc":true,"nhom":"Sinh hoạt gia đình","viDu":"父が夕飯を料理する。","viDuDoc":"ちちがゆうはんをりょうりする。","viDuNghia":"Bố nấu bữa tối.","anh":"cooking"},
     {"chu":"掃除する","doc":"そうじする","nghia":"dọn dẹp, quét dọn","loai":"v","cap":"N4","capUoc":true,"nhom":"Sinh hoạt gia đình","viDu":"週末に家を掃除する。","viDuDoc":"しゅうまつにいえをそうじする。","viDuNghia":"Cuối tuần dọn nhà.","anh":"broom"},
     {"chu":"片付ける","doc":"かたづける","nghia":"dọn gọn","loai":"v","cap":"N5","nhom":"Sinh hoạt gia đình","viDu":"食後に台所を片付ける。","viDuDoc":"しょくごにだいどころをかたづける。","viDuNghia":"Dọn dẹp nhà bếp sau bữa ăn.","anh":"ai-tu-don-gon-cd14"},

@@ -32,7 +32,7 @@
     {"chu":"账单","doc":"zhàng dān","nghia":"sao kê; hóa đơn","loai":"n","cap":"HSK6","nhom":"Chuyển & rút tiền","viDu":"请把账单给我看一下。","viDuNghia":"Làm ơn cho tôi xem hóa đơn."},
     {"chu":"收据","doc":"shōujù","nghia":"biên lai","loai":"n","cap":"HSK6","nhom":"Chuyển & rút tiền","viDu":"请把收据保存好。","viDuNghia":"Hãy giữ biên lai cẩn thận.","anh":"receipt"},
     {"chu":"退款","doc":"tuì kuǎn","nghia":"tiền hoàn lại","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Chuyển & rút tiền","viDu":"如果商品有问题，商店会给您退款。","viDuNghia":"Nếu sản phẩm có vấn đề, cửa hàng sẽ hoàn tiền cho bạn.","anh":"ai-tu-tien-hoan-lai-b38a"},
-    {"chu":"交易","doc":"jiāo yì","nghia":"giao dịch","loai":"n","cap":"HSK3","nhom":"Chuyển & rút tiền","viDu":"这次交易已经完成了。","viDuNghia":"Giao dịch lần này đã hoàn tất."},
+    {"chu":"交易","doc":"jiāo yì","nghia":"giao dịch","loai":"n","cap":"HSK3","nhom":"Chuyển & rút tiền","viDu":"这次交易已经完成了。","viDuNghia":"Giao dịch lần này đã hoàn tất.","anh":"ai-tu-giao-dich-0b79"},
     {"chu":"支票","doc":"zhī piào","nghia":"séc","loai":"n","cap":"HSK6","nhom":"Chuyển & rút tiền","viDu":"您可以用支票付款。","viDuNghia":"Quý khách có thể thanh toán bằng séc."},
     {"chu":"存钱","doc":"cún qián","nghia":"gửi tiền tiết kiệm","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Vay & tiết kiệm","viDu":"我想在银行存钱。","viDuNghia":"Tôi muốn gửi tiền ở ngân hàng."},
     {"chu":"储蓄","doc":"chǔxù","nghia":"tiết kiệm tiền","loai":"v","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"年轻人应该养成储蓄的好习惯。","viDuNghia":"Người trẻ nên tạo thói quen tiết kiệm tốt."},
@@ -41,7 +41,7 @@
     {"chu":"定期","doc":"dìngqī","nghia":"tiền gửi có kỳ hạn","loai":"n","cap":"HSK3","nhom":"Vay & tiết kiệm","viDu":"我想存一年定期。","viDuNghia":"Tôi muốn gửi tiết kiệm kỳ hạn một năm."},
     {"chu":"活期","doc":"huóqī","nghia":"tiền gửi không kỳ hạn","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"活期存款可以随时取出。","viDuNghia":"Tiền gửi không kỳ hạn có thể rút ra bất cứ lúc nào."},
     {"chu":"利息","doc":"lì xī","nghia":"tiền lãi","loai":"n","cap":"HSK4","nhom":"Vay & tiết kiệm","viDu":"把钱存进银行可以得到一点利息。","viDuNghia":"Gửi tiền vào ngân hàng có thể nhận được một ít tiền lãi."},
-    {"chu":"利率","doc":"lìlǜ","nghia":"lãi suất","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"现在的存款利率是多少？","viDuNghia":"Lãi suất gửi tiền hiện tại là bao nhiêu?"},
+    {"chu":"利率","doc":"lìlǜ","nghia":"lãi suất","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"现在的存款利率是多少？","viDuNghia":"Lãi suất gửi tiền hiện tại là bao nhiêu?","anh":"ai-tu-lai-suat-face"},
     {"chu":"借钱","doc":"jiè qián","nghia":"vay tiền","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Vay & tiết kiệm","viDu":"我想跟银行借钱。","viDuNghia":"Tôi muốn vay tiền từ ngân hàng."},
     {"chu":"贷款","doc":"dài kuǎn","nghia":"khoản vay","loai":"n","cap":"HSK5","nhom":"Vay & tiết kiệm","viDu":"买房子的时候，他向银行贷款了。","viDuNghia":"Khi mua nhà, anh ấy đã vay tiền ngân hàng.","anh":"ai-tu-khoan-vay-084b"},
     {"chu":"房贷","doc":"fángdài","nghia":"khoản vay mua nhà","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Vay & tiết kiệm","viDu":"他们每月都要还房贷。","viDuNghia":"Họ phải trả khoản vay mua nhà mỗi tháng."},
@@ -86,7 +86,7 @@
     {"chu":"花费","doc":"huā fèi","nghia":"khoản chi tiêu","loai":"n","cap":"HSK6","nhom":"Chi tiêu cá nhân","viDu":"这趟旅行花费了我很多钱。","viDuNghia":"Chuyến đi này tiêu tốn của tôi rất nhiều tiền."},
     {"chu":"费用","doc":"fèi yòng","nghia":"chi phí","loai":"n","cap":"HSK3","nhom":"Chi tiêu cá nhân","viDu":"这次旅行的费用有点儿高。","viDuNghia":"Chi phí cho chuyến du lịch lần này hơi cao."},
     {"chu":"预算","doc":"yù suàn","nghia":"ngân sách","loai":"n","cap":"HSK6","nhom":"Chi tiêu cá nhân","viDu":"买手机以前，我先看看自己的预算。","viDuNghia":"Trước khi mua điện thoại, tôi xem ngân sách của mình trước.","anh":"ai-tu-ngan-sach-fa33"},
-    {"chu":"支出","doc":"zhī chū","nghia":"khoản chi","loai":"n","cap":"HSK5","nhom":"Chi tiêu cá nhân","viDu":"这个月的支出比上个月多。","viDuNghia":"Khoản chi tháng này nhiều hơn tháng trước."},
+    {"chu":"支出","doc":"zhī chū","nghia":"khoản chi","loai":"n","cap":"HSK5","nhom":"Chi tiêu cá nhân","viDu":"这个月的支出比上个月多。","viDuNghia":"Khoản chi tháng này nhiều hơn tháng trước.","anh":"ai-tu-khoan-chi-4618"},
     {"chu":"生活费","doc":"shēnghuófèi","nghia":"tiền sinh hoạt","loai":"n","cap":"HSK6","nhom":"Chi tiêu cá nhân","viDu":"这个月生活费不够。","viDuNghia":"Tháng này tiền sinh hoạt không đủ."},
     {"chu":"记账","doc":"jìzhàng","nghia":"ghi chép thu chi","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Chi tiêu cá nhân","viDu":"我每天都记账。","viDuNghia":"Tôi ghi chép thu chi hằng ngày."}
   ]}

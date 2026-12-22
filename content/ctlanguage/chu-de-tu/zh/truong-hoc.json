@@ -57,7 +57,7 @@
     {"chu":"语文","doc":"yǔwén","nghia":"môn ngữ văn","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Môn học","viDu":"今天有语文课。","viDuNghia":"Hôm nay có tiết ngữ văn."},
     {"chu":"英语","doc":"Yīngyǔ","nghia":"tiếng Anh","loai":"n","cap":"HSK2","nhom":"Môn học","viDu":"我最喜欢英语。","viDuNghia":"Tôi thích tiếng Anh nhất.","anh":"ai-tu-tieng-anh-ad17"},
     {"chu":"汉语","doc":"Hànyǔ","nghia":"tiếng Trung","loai":"n","cap":"HSK1","nhom":"Môn học","viDu":"我会说一点儿汉语。","viDuNghia":"Tôi biết nói một chút tiếng Trung.","anh":"ai-tu-tieng-trung-6bfb"},
-    {"chu":"体育","doc":"tǐyù","nghia":"môn thể dục","loai":"n","cap":"HSK2","nhom":"Môn học","viDu":"下午我们上体育课。","viDuNghia":"Chiều nay chúng tôi học thể dục."},
+    {"chu":"体育","doc":"tǐyù","nghia":"môn thể dục","loai":"n","cap":"HSK2","nhom":"Môn học","viDu":"下午我们上体育课。","viDuNghia":"Chiều nay chúng tôi học thể dục.","anh":"ai-tu-mon-the-duc-da04"},
     {"chu":"音乐","doc":"yīnyuè","nghia":"môn âm nhạc","loai":"n","cap":"HSK2","nhom":"Môn học","viDu":"我很喜欢中国音乐。","viDuNghia":"Tôi rất thích âm nhạc Trung Quốc.","anh":"musical-notes"},
     {"chu":"美术","doc":"měishù","nghia":"môn mỹ thuật","loai":"n","cap":"HSK3","nhom":"Môn học","viDu":"我小时候很喜欢上美术课。","viDuNghia":"Lúc nhỏ tôi rất thích học môn mỹ thuật.","anh":"artist-palette"},
     {"chu":"科学","doc":"kē xué","nghia":"môn khoa học","loai":"n","cap":"HSK2","nhom":"Môn học","viDu":"这所学校的科学课很有意思。","viDuNghia":"Lớp khoa học của trường này rất thú vị.","anh":"test-tube"},

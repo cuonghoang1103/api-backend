@@ -17,7 +17,7 @@
     {"chu":"天花板","doc":"tiānhuābǎn","nghia":"trần nhà","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Các phòng & bộ phận nhà","viDu":"天花板上有一些裂缝。","viDuNghia":"Trên trần nhà có vài vết nứt.","anh":"ai-tu-tran-nha-5b76"},
     {"chu":"院子","doc":"yuànzi","nghia":"sân nhà","loai":"n","cap":"HSK2","nhom":"Các phòng & bộ phận nhà","viDu":"孩子在院子里玩。","viDuNghia":"Bé đang chơi ở trong sân."},
     {"chu":"楼层","doc":"lóucéng","nghia":"tầng lầu","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Các phòng & bộ phận nhà","viDu":"我住在五楼层，电梯坏了要爬楼梯。","viDuNghia":"Tôi ở tầng năm, thang máy hỏng phải leo cầu thang."},
-    {"chu":"小区","doc":"xiǎo qū","nghia":"khu dân cư","loai":"n","cap":"HSK6","nhom":"Các phòng & bộ phận nhà","viDu":"这个小区附近有超市和地铁站。","viDuNghia":"Gần khu dân cư này có siêu thị và ga tàu điện ngầm."},
+    {"chu":"小区","doc":"xiǎo qū","nghia":"khu dân cư","loai":"n","cap":"HSK6","nhom":"Các phòng & bộ phận nhà","viDu":"这个小区附近有超市和地铁站。","viDuNghia":"Gần khu dân cư này có siêu thị và ga tàu điện ngầm.","anh":"ai-tu-khu-dan-cu-5b6d"},
     {"chu":"楼上","doc":"lóushàng","nghia":"tầng trên","loai":"n","cap":"HSK1","nhom":"Các phòng & bộ phận nhà","viDu":"楼上的房间比这里安静。","viDuNghia":"Phòng ở tầng trên yên tĩnh hơn chỗ này."},
     {"chu":"桌子","doc":"zhuōzi","nghia":"cái bàn","loai":"n","cap":"HSK1","nhom":"Nội thất","viDu":"桌子上有一本书。","viDuNghia":"Trên bàn có một cuốn sách.","anh":"ai-tu-cai-ban-dcd2"},
     {"chu":"椅子","doc":"yǐzi","nghia":"cái ghế","loai":"n","cap":"HSK2","nhom":"Nội thất","viDu":"房间里有四把椅子。","viDuNghia":"Trong phòng có 4 chiếc ghế.","anh":"chair"},

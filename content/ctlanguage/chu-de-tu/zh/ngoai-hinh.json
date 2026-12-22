@@ -5,7 +5,7 @@
     {"chu":"胖","doc":"pàng","nghia":"béo","loai":"adj","cap":"HSK3","nhom":"Dáng người","viDu":"最近我胖了三公斤。","viDuNghia":"Dạo này tôi béo lên 3 cân."},
     {"chu":"瘦","doc":"shòu","nghia":"gầy","loai":"adj","cap":"HSK5","nhom":"Dáng người","viDu":"她比以前瘦了很多。","viDuNghia":"Cô ấy gầy hơn trước nhiều."},
     {"chu":"个子","doc":"gèzi","nghia":"vóc dáng, chiều cao","loai":"n","cap":"HSK2","nhom":"Dáng người","viDu":"他个子很高。","viDuNghia":"Anh ấy chiều cao khá."},
-    {"chu":"身高","doc":"shēngāo","nghia":"chiều cao","loai":"n","cap":"HSK4","nhom":"Dáng người","viDu":"你的身高是多少？","viDuNghia":"Bạn cao bao nhiêu?"},
+    {"chu":"身高","doc":"shēngāo","nghia":"chiều cao","loai":"n","cap":"HSK4","nhom":"Dáng người","viDu":"你的身高是多少？","viDuNghia":"Bạn cao bao nhiêu?","anh":"ai-tu-chieu-cao-cdbb"},
     {"chu":"身材","doc":"shēncái","nghia":"dáng người","loai":"n","cap":"HSK4","nhom":"Dáng người","viDu":"她身材很好。","viDuNghia":"Cô ấy có dáng đẹp."},
     {"chu":"高个子","doc":"gāogèzi","nghia":"người cao","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Dáng người","viDu":"他是个高个子。","viDuNghia":"Anh ấy là người cao."},
     {"chu":"苗条","doc":"miáotiao","nghia":"thon thả","loai":"adj","cap":"HSK6","nhom":"Dáng người","viDu":"她身材很苗条。","viDuNghia":"Cô ấy có dáng rất thon thả.","anh":"ai-tu-thon-tha-2656"},

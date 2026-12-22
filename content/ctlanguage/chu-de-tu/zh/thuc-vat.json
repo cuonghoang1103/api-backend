@@ -70,7 +70,7 @@
     {"chu":"松土","doc":"sōng tǔ","nghia":"xới đất","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"春天要松土才能播种。","viDuNghia":"Mùa xuân cần xới đất mới gieo trồng được."},
     {"chu":"除草","doc":"chúcǎo","nghia":"làm cỏ","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"农民每天都要到田里除草。","viDuNghia":"Nông dân mỗi ngày phải đi làm cỏ ngoài ruộng."},
     {"chu":"施肥","doc":"shīféi","nghia":"bón phân","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"春天要给果树施肥。","viDuNghia":"Mùa xuân cần bón phân cho cây ăn quả."},
-    {"chu":"肥料","doc":"féiliào","nghia":"phân bón","loai":"n","cap":"HSK6","nhom":"Trồng trọt & làm vườn","viDu":"农民给稻田施了肥料。","viDuNghia":"Nông dân bón phân cho ruộng lúa."},
+    {"chu":"肥料","doc":"féiliào","nghia":"phân bón","loai":"n","cap":"HSK6","nhom":"Trồng trọt & làm vườn","viDu":"农民给稻田施了肥料。","viDuNghia":"Nông dân bón phân cho ruộng lúa.","anh":"ai-tu-phan-bon-67ab"},
     {"chu":"修剪","doc":"xiūjiǎn","nghia":"cắt tỉa","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"园丁每周都要修剪花草。","viDuNghia":"Người làm vườn mỗi tuần đều phải tỉa cây cỏ."},
     {"chu":"收获","doc":"shōuhuò","nghia":"thu hoạch","loai":"v","cap":"HSK4","nhom":"Trồng trọt & làm vườn","viDu":"秋天是收获的季节。","viDuNghia":"Mùa thu là mùa thu hoạch.","anh":"ai-tu-thu-hoach-a2a7"},
     {"chu":"米","doc":"mǐ","nghia":"gạo","loai":"n","cap":"HSK2","nhom":"Cây lương thực","viDu":"今年的米很好吃。","viDuNghia":"Gạo năm nay rất ngon.","anh":"sheaf-of-rice"},

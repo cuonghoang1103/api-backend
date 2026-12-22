@@ -44,7 +44,7 @@
     {"chu":"工程师","doc":"gōng chéng shī","nghia":"kỹ sư","loai":"n","cap":"HSK3","nhom":"Kỹ thuật & sản xuất","viDu":"我哥哥是一名电脑工程师。","viDuNghia":"Anh trai tôi là một kỹ sư máy tính.","anh":"ai-tu-ky-su-1af6"},
     {"chu":"程序员","doc":"chéngxùyuán","nghia":"lập trình viên","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"我哥哥是程序员。","viDuNghia":"Anh trai tôi là lập trình viên.","anh":"man-technologist"},
     {"chu":"电工","doc":"diàngōng","nghia":"thợ điện","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"电工正在修电路。","viDuNghia":"Thợ điện đang sửa mạch điện.","anh":"ai-tu-tho-dien-05cd"},
-    {"chu":"技术员","doc":"jìshùyuán","nghia":"kỹ thuật viên","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất"},
+    {"chu":"技术员","doc":"jìshùyuán","nghia":"kỹ thuật viên","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất","anh":"ai-tu-ky-thuat-vien-7d29"},
     {"chu":"建筑工人","doc":"jiànzhù gōngrén","nghia":"công nhân xây dựng","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"建筑工人正在盖新楼。","viDuNghia":"Công nhân xây dựng đang xây tòa nhà mới.","anh":"construction-worker"},
     {"chu":"建筑师","doc":"jiànzhùshī","nghia":"kiến trúc sư","loai":"n","cap":"HSK6","nhom":"Kỹ thuật & sản xuất","viDu":"这位建筑师设计的大楼成为了城市的新地标。","viDuNghia":"Tòa nhà do kiến trúc sư này thiết kế đã trở thành địa danh mới của thành phố.","anh":"ai-tu-kien-truc-su-d58d"},
     {"chu":"机械师","doc":"jīxièshī","nghia":"thợ cơ khí","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất","anh":"mechanic"},
@@ -77,6 +77,6 @@
     {"chu":"军人","doc":"jūnrén","nghia":"quân nhân","loai":"n","cap":"HSK5","nhom":"Công vụ & an ninh","viDu":"他是一名军人。","viDuNghia":"Anh ấy là quân nhân.","anh":"military-helmet"},
     {"chu":"士兵","doc":"shìbīng","nghia":"binh sĩ","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","anh":"military-helmet"},
     {"chu":"社工","doc":"shègōng","nghia":"nhân viên công tác xã hội","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Công vụ & an ninh","anh":"ai-tu-nhan-vien-cong-tac-xa-hoi-cbb9"},
-    {"chu":"市长","doc":"shìzhǎng","nghia":"thị trưởng","loai":"n","cap":"HSK2","nhom":"Công vụ & an ninh","viDu":"市长负责管理一个城市。","viDuNghia":"Thị trưởng chịu trách nhiệm quản lý một thành phố."},
+    {"chu":"市长","doc":"shìzhǎng","nghia":"thị trưởng","loai":"n","cap":"HSK2","nhom":"Công vụ & an ninh","viDu":"市长负责管理一个城市。","viDuNghia":"Thị trưởng chịu trách nhiệm quản lý một thành phố.","anh":"ai-tu-thi-truong-b067"},
     {"chu":"外交官","doc":"wàijiāoguān","nghia":"nhà ngoại giao","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh"}
   ]}

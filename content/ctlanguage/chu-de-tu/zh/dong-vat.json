@@ -74,7 +74,7 @@
     {"chu":"鲸鱼","doc":"jīngyú","nghia":"cá voi","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"鲸鱼是很大的动物。","viDuNghia":"Cá voi là loài động vật rất lớn.","anh":"whale"},
     {"chu":"章鱼","doc":"zhāngyú","nghia":"bạch tuộc","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"章鱼有八条腕。","viDuNghia":"Bạch tuộc có tám xúc tu.","anh":"octopus"},
     {"chu":"水母","doc":"shuǐmǔ","nghia":"sứa","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","anh":"jellyfish"},
-    {"chu":"海星","doc":"hǎixīng","nghia":"sao biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"沙滩上有一只海星。","viDuNghia":"Trên bãi cát có một con sao biển."},
+    {"chu":"海星","doc":"hǎixīng","nghia":"sao biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"沙滩上有一只海星。","viDuNghia":"Trên bãi cát có một con sao biển.","anh":"ai-tu-sao-bien-f929"},
     {"chu":"海马","doc":"hǎimǎ","nghia":"cá ngựa","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển"},
     {"chu":"海龟","doc":"hǎiguī","nghia":"rùa biển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","anh":"turtle"},
     {"chu":"珊瑚","doc":"shānhú","nghia":"san hô","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cá & sinh vật biển","viDu":"热带海洋中的珊瑚礁是重要的生态系统。","viDuNghia":"Rạn san hô ở các vùng biển nhiệt đới là hệ sinh thái quan trọng.","anh":"coral"},

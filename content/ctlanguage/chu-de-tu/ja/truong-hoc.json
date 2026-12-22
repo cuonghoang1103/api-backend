@@ -60,7 +60,7 @@
     {"chu":"英語","doc":"えいご","nghia":"tiếng Anh","loai":"n","cap":"N5","nhom":"Môn học","viDu":"英語の本を読みます。","viDuDoc":"えいごのほんをよみます。","viDuNghia":"Tôi đọc sách tiếng Anh.","anh":"ai-tu-tieng-anh-ad17"},
     {"chu":"数学","doc":"すうがく","nghia":"môn toán","loai":"n","cap":"N5","nhom":"Môn học","viDu":"数学の授業は月曜日です。","viDuDoc":"すうがくのじゅぎょうはげつようびです。","viDuNghia":"Tiết toán là vào thứ Hai.","anh":"ai-tu-mon-toan-ed03"},
     {"chu":"理科","doc":"りか","nghia":"môn khoa học tự nhiên","loai":"n","cap":"N2","nhom":"Môn học","viDu":"理科はおもしろいです。","viDuDoc":"りかはおもしろいです。","viDuNghia":"Môn khoa học tự nhiên thú vị.","anh":"test-tube"},
-    {"chu":"体育","doc":"たいいく","nghia":"môn thể dục","loai":"n","cap":"N3","nhom":"Môn học","viDu":"今日は体育があります。","viDuDoc":"きょうはたいいくがあります。","viDuNghia":"Hôm nay có môn thể dục."},
+    {"chu":"体育","doc":"たいいく","nghia":"môn thể dục","loai":"n","cap":"N3","nhom":"Môn học","viDu":"今日は体育があります。","viDuDoc":"きょうはたいいくがあります。","viDuNghia":"Hôm nay có môn thể dục.","anh":"ai-tu-mon-the-duc-da04"},
     {"chu":"音楽","doc":"おんがく","nghia":"môn âm nhạc","loai":"n","cap":"N5","nhom":"Môn học","viDu":"音楽の授業が好きです。","viDuDoc":"おんがくのじゅぎょうがすきです。","viDuNghia":"Tôi thích tiết âm nhạc.","anh":"musical-notes"},
     {"chu":"美術","doc":"びじゅつ","nghia":"môn mỹ thuật","loai":"n","cap":"N1","nhom":"Môn học","viDu":"今日は美術の授業があります。","viDuDoc":"きょうはびじゅつのじゅぎょうがあります。","viDuNghia":"Hôm nay có tiết mỹ thuật.","anh":"artist-palette"},
     {"chu":"社会","doc":"しゃかい","nghia":"môn xã hội","loai":"n","cap":"N5","nhom":"Môn học","viDu":"社会の本を読みます。","viDuDoc":"しゃかいのほんをよみます。","viDuNghia":"Tôi đọc sách môn xã hội."},

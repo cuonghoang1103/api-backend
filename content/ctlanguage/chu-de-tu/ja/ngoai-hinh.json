@@ -1,5 +1,5 @@
 {"ma":"ngoai-hinh","nn":"ja","tu":[
-    {"chu":"身長","doc":"しんちょう","nghia":"chiều cao","loai":"n","cap":"N4","nhom":"Dáng người","viDu":"身長が高い。","viDuDoc":"しんちょうがたかい。","viDuNghia":"Cao."},
+    {"chu":"身長","doc":"しんちょう","nghia":"chiều cao","loai":"n","cap":"N4","nhom":"Dáng người","viDu":"身長が高い。","viDuDoc":"しんちょうがたかい。","viDuNghia":"Cao.","anh":"ai-tu-chieu-cao-cdbb"},
     {"chu":"背が高い","doc":"せがたかい","nghia":"cao","loai":"phr","cap":"N5","capUoc":true,"nhom":"Dáng người","viDu":"兄は背が高い。","viDuDoc":"あにはせがたかい。","viDuNghia":"Anh trai tôi cao.","anh":"ai-tu-cao-db10"},
     {"chu":"背が低い","doc":"せがひくい","nghia":"thấp","loai":"phr","cap":"N5","capUoc":true,"nhom":"Dáng người","viDu":"私は背が低い。","viDuDoc":"わたしはせがひくい。","viDuNghia":"Tôi thấp.","anh":"ai-tu-thap-ecd6"},
     {"chu":"体重","doc":"たいじゅう","nghia":"cân nặng","loai":"n","cap":"N3","nhom":"Dáng người","viDu":"体重を毎朝はかります。","viDuDoc":"たいじゅうをまいあさはかります。","viDuNghia":"Tôi đo cân nặng mỗi sáng.","anh":"ai-tu-can-nang-7a9b"},
@@ -69,6 +69,6 @@
     {"chu":"地味","doc":"じみ","nghia":"giản dị, không nổi bật","loai":"adj","cap":"N3","nhom":"Nhận xét vẻ ngoài"},
     {"chu":"さわやか","doc":"さわやか","nghia":"tươi tắn","loai":"adj","cap":"N3","nhom":"Nhận xét vẻ ngoài","viDu":"さわやかな印象だ。","viDuDoc":"さわやかないんしょうだ。","viDuNghia":"Trông rất tươi tắn."},
     {"chu":"見た目","doc":"みため","nghia":"vẻ bề ngoài","loai":"n","cap":"N3","capUoc":true,"nhom":"Nhận xét vẻ ngoài"},
-    {"chu":"印象","doc":"いんしょう","nghia":"ấn tượng","loai":"n","cap":"N4","nhom":"Nhận xét vẻ ngoài","viDu":"面接で良い印象を与えたいです。","viDuDoc":"めんせつでよいいんしょうをあたえたいです。","viDuNghia":"Tôi muốn tạo ấn tượng tốt trong buổi phỏng vấn."},
-    {"chu":"目立つ","doc":"めだつ","nghia":"nổi bật","loai":"v","cap":"N3","nhom":"Nhận xét vẻ ngoài","viDu":"赤い服が目立つ。","viDuDoc":"あかいふくがめだつ。","viDuNghia":"Bộ đồ đỏ rất nổi bật."}
+    {"chu":"印象","doc":"いんしょう","nghia":"ấn tượng","loai":"n","cap":"N4","nhom":"Nhận xét vẻ ngoài","viDu":"面接で良い印象を与えたいです。","viDuDoc":"めんせつでよいいんしょうをあたえたいです。","viDuNghia":"Tôi muốn tạo ấn tượng tốt trong buổi phỏng vấn.","anh":"ai-tu-an-tuong-2e08"},
+    {"chu":"目立つ","doc":"めだつ","nghia":"nổi bật","loai":"v","cap":"N3","nhom":"Nhận xét vẻ ngoài","viDu":"赤い服が目立つ。","viDuDoc":"あかいふくがめだつ。","viDuNghia":"Bộ đồ đỏ rất nổi bật.","anh":"ai-tu-noi-bat-ad9e"}
   ]}

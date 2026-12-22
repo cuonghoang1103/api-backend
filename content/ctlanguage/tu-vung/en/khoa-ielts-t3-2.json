@@ -325,7 +325,8 @@
       "cap": "B2",
       "viDu": "You need a licence to run a restaurant.",
       "viDuNghia": "Bạn cần giấy phép để mở nhà hàng.",
-      "ghiChu": "a driving licence · Anh: licence (n) – license (v); Mỹ: license cho cả hai"
+      "ghiChu": "a driving licence · Anh: licence (n) – license (v); Mỹ: license cho cả hai",
+      "anh": "ai-tu-giay-phep-3061"
     },
     {
       "chu": "logic",
@@ -615,7 +616,8 @@
       "cap": "B2",
       "viDu": "Small and medium-sized enterprises employ most of the country's workers.",
       "viDuNghia": "Doanh nghiệp vừa và nhỏ sử dụng phần lớn lao động của đất nước.",
-      "ghiChu": "small and medium-sized enterprises (SMEs) · a state-owned / private enterprise · free enterprise"
+      "ghiChu": "small and medium-sized enterprises (SMEs) · a state-owned / private enterprise · free enterprise",
+      "anh": "ai-tu-doanh-nghiep-fc50"
     },
     {
       "chu": "corporation",

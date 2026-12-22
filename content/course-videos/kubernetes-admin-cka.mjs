@@ -21,7 +21,7 @@ export default {
     'cka-4-2-snapshot': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-02-snapshot-73205135.mp4' }, defaultVideoTrack: 'VI'},
     'cka-4-3-khoi-phuc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-03-khoi-phuc-etcd-17fdfd19.mp4' }, defaultVideoTrack: 'VI'},
     'cka-2-2-kubeadm-init': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/02-dung-cum-bang-kubeadm/02-02-kubeadm-init-63e0ddd1.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-2-4-kubeadm-config': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/02-dung-cum-bang-kubeadm/02-04-kubeadm-config-7c090c31.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-2-4-kubeadm-config': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/02-dung-cum-bang-kubeadm/02-04-kubeadm-config-868a54bf.mp4' }, defaultVideoTrack: 'VI'},
     'cka-1-5-kubelet-cri': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-05-kubelet-cri-6b427936.mp4' }, defaultVideoTrack: 'VI'},
     'cka-1-1-neu-da-hoc-k8s': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-01-neu-da-hoc-k8s-c8386147.mp4' }, defaultVideoTrack: 'VI'},
     'cka-1-2-apiserver': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-02-apiserver-de140f3c.mp4' }, defaultVideoTrack: 'VI'},

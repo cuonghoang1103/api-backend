@@ -95,6 +95,7 @@ function khoiChay(de, lang) {
  *         main ('Main' | 'main.Main' | lớp harness), tep { 'Main.java': lời giải có dấu //>> //<< } (dưới src/),
  *         khoiDau? { tệp: starter riêng }, harness? { 'KiemTra.java': … } (dưới cham/, kèm Kiem.java khi kiem: true),
  *         ca: [{ ten, vao | phien:[…], tepCa?:{}, an? }], quyTac?: [{ id, en, vi, re, flags?, file?, need? }], lab211?,
+ *         sai?: [{ ten, thay: [['Tệp.java', cũ, mới]] }] (lời giải cài lỗi: _dung.mjs chạy, máy chấm PHẢI bắt; không ghi vào JSON),
  *         java: 8 | 17 (bản javac --release để KIỂM — _dung.mjs), loose?, timeoutMs?, goiY, loiHayGap, giaiThich, thuatNgu?, dangBai? }
  */
 export function deJava(s) {
@@ -148,7 +149,7 @@ export function deJava(s) {
     for (const [f, t] of Object.entries(x.tepCa || {})) mau[`tests/${i + 1}/${f}`] = t;
     if (ra[i] != null) mau[`tests/${i + 1}.out`] = ra[i];
   });
-  if (process.env.PRO192_DUNG) CAN_GHI.push({ id: s.id, bam: khoaBam, coKq, java: javaMin, src, giai, khoi, harness, cham, cases: caGoc });
+  if (process.env.PRO192_DUNG) CAN_GHI.push({ id: s.id, bam: khoaBam, coKq, java: javaMin, src, giai, khoi, harness, cham, cases: caGoc, sai: s.sai || [] });
 
   const moTa = hai(s.moTa), yc = s.yeuCau || { en: [], vi: [] };
   const viDu = s.ca.map((x, i) => [x, i]).filter(([x]) => !x.an).slice(0, s.soViDu ?? 2).map(([x, i]) => ({

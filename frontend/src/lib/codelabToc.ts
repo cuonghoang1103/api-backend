@@ -196,6 +196,8 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     11: '⭐ Chuyên sâu: Java 17, JVM, thiết kế, đa luồng',
     12: 'Dự án cuối khoá — CT Library 1.0',
     13: 'Luyện PE — đề thi thực hành',
+    14: 'Nâng cao 1: Generics, lambda & Stream API',
+    15: 'Nâng cao 2: Nguyên tắc thiết kế, từ PRO192 tới dự án thật',
   },
   // CSD201 (01/11/2026) — số chương theo khoá data-structures-and-algorithms (content/academy/CSD201.mjs); 9 = Nâng cao,
   // 10 = ⭐ Chuyên sâu, 11 = Luyện PE bằng đề thật (tên module "N.M …" do content/codelab/csd201-practice đặt).

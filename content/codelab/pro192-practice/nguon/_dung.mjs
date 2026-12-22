@@ -10,7 +10,8 @@
  *  3. chạy bộ xuất chung `scripts/codelab-xuat-de.mjs --track pro192-practice` (tiến trình mới, đọc cache) ⇒ JSON;
  *  4. từ CHÍNH JSON đã xuất (thứ người học tải về): giải nén code khởi đầu và lời giải ra thư mục tạm, chạy `node cham.mjs`:
  *     lời giải phải ALL CHECKS PASSED (exit 0), khởi đầu phải trượt (exit 1); biên dịch cả hai bằng `javac --release <8|17>`
- *     (đề Ch1–9 phải chạy được trên JDK 8 của phòng thi).
+ *     (đề Ch1–9 phải chạy được trên JDK 8 của phòng thi);
+ *  5. bài làm SAI mẫu (`sai` của đề): lời giải thay một đoạn ⇒ vẫn phải biên dịch được và cham.mjs phải cho trượt.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -160,4 +161,23 @@ const kq = await pool(viec, async ({ mod, i, ex }) => {
 });
 for (const l of kq) console.log('  ' + l);
 console.log(`④ ${tong.dat}/${viec.length} đề: lời giải đạt hết + khởi đầu trượt + javac --release đúng bản${tong.truot ? ` — ✗ ${tong.truot} đề lỗi` : ''}`);
-process.exit(tong.truot || loi ? 1 : 0);
+
+// ── 5. bài làm sai mẫu phải bị bắt (dùng đúng cham.mjs đã xuất ra JSON) ──
+const chamCua = new Map(viec.map(({ ex }) => ex.solutionCodeJson.find((b) => b.name === 'cham.mjs').code).map((code) => [/"id": "([^"]+)"/.exec(code)[1], code]));
+const dsSai = CAN_GHI.filter((d) => chamCua.has(d.id)).flatMap((d) => d.sai.map((x, i) => ({ d, x, i })));
+let lotSai = 0;
+await pool(dsSai, async ({ d, x, i }) => {
+  const tep = { ...d.giai };
+  for (const [f, cu, moi] of x.thay) {
+    const k = `${d.src}/${f}`;
+    if (!tep[k]?.includes(cu)) { lotSai++; console.log(`  ✗ ${d.id} sai mẫu "${x.ten}": không thấy đoạn cần thay trong ${f}`); return; }
+    tep[k] = tep[k].replace(cu, () => moi);
+  }
+  const dir = path.join(TMP, 'sai', `${d.id}-${i}`);
+  viet(dir, { ...tep, ...d.harness, 'cham.mjs': chamCua.get(d.id) });
+  const r = await chay(process.execPath, ['cham.mjs'], { cwd: dir, env: { ...process.env, NO_COLOR: '1' } });
+  const loiBD = /COMPILE ERROR/.test(r.out) || !/Score \/ Điểm/.test(r.out); // máy chấm tự sập cũng không tính là "bắt được"
+  if (r.code !== 1 || loiBD) { lotSai++; console.log(`  ✗ ${d.id} sai mẫu "${x.ten}": ${loiBD ? 'không biên dịch được hoặc máy chấm sập (sai mẫu phải chấm được)' : 'máy chấm KHÔNG bắt'}\n${r.out.split('\n').slice(0, 14).join('\n')}`); }
+});
+console.log(`⑤ ${dsSai.length - lotSai}/${dsSai.length} bài làm sai mẫu bị máy chấm bắt`);
+process.exit(tong.truot || loi || lotSai ? 1 : 0);

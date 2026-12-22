@@ -21,10 +21,12 @@ mỗi đề tải về một thư mục, người học làm trên máy với JD
 | ⭐ CS (Java 17) | `pro192-cs1-on` 5 (max generic, PECS, sắp 4 khoá, Repo<T,ID>, ẩn danh→lambda) · `cs2` 5 (groupingBy, top 3 từ, toMap gộp, câu 3 PE `java: 8`, Optional) · `cs3` 5 (record kiểm dữ liệu, enum + switch expression, sealed + instanceof pattern, text block, về JDK 8 `release: 8`) · `cs4` 4 (equals/hashCode, bất biến, VAT BigDecimal, builder) · `cs5` 4 (rò HashSet, đệ quy sâu, Integer cache, thứ tự static) · `cs6` 4 (bọc thay kế thừa, tiêm Clock, ngoại lệ có mã, bảng biên `java: 8`) · `cs7` 4 (registry Strategy, LSP Stack, Observer tự huỷ, Template Method) · `cs8` 4 (mất cập nhật, khoá chết, invokeAll, BlockingQueue) | 35 |
 | 🏁 Dự án cuối khoá | `pro192-du-an-ct-library` 1 đề lớn (8 TODO DA của starter khoá, 57 tệp, data 200/300/2000, 2 lần chạy; ca 1 = 557 dòng `expected.txt` của khoá + 3 ca ẩn: ngày 22/10, ngày 18/10 + báo cáo trước + cán bộ mới + mở lại, menu sai + mã sai + dời ngày cuối năm) | 1 |
 | 🎯 Luyện PE | `pro192-luyen-pe-1` 3 (câu 1: CoffeeShop PE1, Person PE14, Student PE10) · `-2` 3 (câu 2: Cala PE4, Ladder PE11, Professor PE8) · `-3` 3 (câu 3: Ladder PE11, Watch PE8, Wine PE6) · `-4` 2 (câu 4: MyFile PE10, MyString PE4) — đề thật (prompt Exam Room `content/exams/PRO192-PE*.mjs`), lời giải tự viết của khoá, Main = bản thay Main.class | 11 |
-| **tổng** | 49 module | **142** |
+| Nâng cao 1 (Java 17, 23/12) | `pro192-n1-1-modern-java` 4 (Box<T>, Pair<A, B>, ba vòng lặp thành ba pipeline, tự viết Pipe<T>) | 4 |
+| Nâng cao 2 (23/12) | `pro192-n2-1-solid` 4 (S · O · L · I + D, Java 17) · `pro192-banking` 5 (menu một Scanner, Account, chuyển tiền, khoá đăng nhập, lưu file, Java 8) | 9 |
+| **tổng** | 52 module | **155** |
 
 Tên module đánh số chương để mục lục Code Lab nhóm được: 1.x–9.x như cũ, **10.x** LAB211 (10.0 = L.0), **11.x** ⭐ CS, **12.1** dự án,
-**13.x** luyện PE; `frontend/src/lib/codelabToc.ts` có `KHOA_CUA_TRACK['pro192-practice']` + `TEN_CHUONG['pro192-practice']` 1–13.
+**13.x** luyện PE, **14.x** Nâng cao 1, **15.x** Nâng cao 2; `frontend/src/lib/codelabToc.ts` có `KHOA_CUA_TRACK['pro192-practice']` + `TEN_CHUONG['pro192-practice']` 1–15.
 
 Đăng ký track: `src/services/codeLab.practice.ts` (`'object-oriented-programming': 'pro192-practice'`; PRACTICE_CATALOG có sẵn dòng PRO192).
 
@@ -78,6 +80,7 @@ Tên module đánh số chương để mục lục Code Lab nhóm được: 1.x�
 
 ## Khuôn & lệnh
 
+- Bài làm SAI mẫu: `sai: [{ ten, thay: [['Tệp.java', cũ, mới]] }]` trong spec của `deJava` ⇒ `_dung.mjs` bước ⑤ chạy từng bản và đòi máy chấm cho trượt.
 - Một module = `nguon/<slug-bài-học>.mjs` → `moDun({ slug, ten: 'N.M …', de: [deJava({...}), …] })` (`_chung.mjs`).
   Đề lab/LAB211: `deLab('<lab>', {…, thay: [[cũ, mới]], menuRac: '<lựa chọn liệt kê>'})` — ca 1 = harness chính thức, thêm
   ca ẩn từ chính input đó với dữ liệu khác + một ca "chọn menu sai đủ kiểu".

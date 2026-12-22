@@ -226,6 +226,24 @@
       "description": "Luyện: L.6 — LAB211 J1.S.P0073: Handy Expense (saved to a file)"
     },
     {
+      "slug": "pro192-n1-1-modern-java",
+      "name": "14.1 Modern Java in a nutshell: Box<T>, lambdas, pipelines",
+      "level": "ADVANCED",
+      "description": "Luyện: Box<T>: one parcel locker class for text, numbers and tickets · Pair<A, B>: two type parameters for a lost-property desk · Three loops become three pipelines: filter, map, forEach · Write your own small pipeline: Pipe<T> with filter, map and forEach"
+    },
+    {
+      "slug": "pro192-n2-1-solid",
+      "name": "15.1 Good OO design & SOLID basics",
+      "level": "ADVANCED",
+      "description": "Luyện: S: an Order class that does three jobs, split into three classes · O: a parking lot that accepts electric bikes without being edited · L: a term deposit that surprises the code of its parent · I and D: a course registration service that knows only small interfaces"
+    },
+    {
+      "slug": "pro192-banking",
+      "name": "15.2 Case study: the school’s Banking project",
+      "level": "ADVANCED",
+      "description": "Luyện: Banking step 5: one Scanner and a Logout that really leaves the menu · Banking step 1: an Account that guards its own money · Banking step 4: a transfer that fails before any money moves · Banking open exercise: lock the login after three wrong passwords · Banking step 6: accounts that survive a restart, saved through a temporary file"
+    },
+    {
       "slug": "pro192-cs1-on",
       "name": "11.1 ⭐ CS.1 Generics & lambdas (Java 17)",
       "level": "ADVANCED",

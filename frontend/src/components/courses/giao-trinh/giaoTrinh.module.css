@@ -77,7 +77,8 @@
 .demSo { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .goc pre.nhatKy { min-height: 132px; font-size: 13px; line-height: 1.7; }
 .nhatKy > div { min-height: 1.7em; }
-.dongDo { margin: 3px -8px 0; padding: 2px 8px; border-radius: 5px; background: #5a2320; }
+/* Xám của chữ phụ trên nền đỏ chỉ còn 4,14 ⇒ sáng thêm một nấc. */
+.dongDo { --mau-phu: #aab0c0; margin: 3px -8px 0; padding: 2px 8px; border-radius: 5px; background: #5a2320; }
 .goc .bao { margin-top: 10px; padding: 14px 18px; border-radius: 11px; background: color-mix(in srgb, var(--mau-loi) 15%, var(--m)); font-weight: 500; }
 .goc .ket { margin-top: 10px; padding: 14px 18px; border-radius: 11px; background: var(--m2); font-weight: 500; }
 .goc .loiGiai { margin-top: 10px; }

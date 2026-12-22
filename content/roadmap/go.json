@@ -6,13 +6,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-10-6-runtime",
     "ten": "10.5 — Node, nginx, Netty, Go, asyncio: cùng một epoll bên dưới",
     "nguon": "Operating Systems for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-5-cong-thuc",
     "ten": "4.5 — Công thức: Node, Next.js, Python, Go, trang tĩnh",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -235,13 +235,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-10-6-runtime",
     "ten": "10.5 — Node, nginx, Netty, Go, asyncio: cùng một epoll bên dưới",
     "nguon": "Operating Systems for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-5-cong-thuc",
     "ten": "4.5 — Công thức: Node, Next.js, Python, Go, trang tĩnh",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -255,7 +255,7 @@
     "href": "/courses/nginx/learn?lessonSlug=nginx-10-2-log-json-escape",
     "ten": "10.2 — Log JSON, và cái escape quyết định máy có đọc nổi không",
     "nguon": "Nginx · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -266,7 +266,7 @@
     "href": "/courses/git/learn?lessonSlug=git-7-2-tag-semver",
     "ten": "7.2 — Tag & đánh phiên bản ngữ nghĩa",
     "nguon": "Git & GitHub · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-semver",
@@ -331,7 +331,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-4-1-re-nhanh",
     "ten": "4.1 — Rẽ nhánh: if / else / switch",
     "nguon": "Programming Fundamentals · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -395,7 +395,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-1-con-tro",
     "ten": "6.1 — Con trỏ là gì? Toán tử & và *",
     "nguon": "Programming Fundamentals · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -454,7 +454,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-5-3-scope",
     "ten": "5.3 — Phạm vi biến (scope) · hàm dựng sẵn vs tự định nghĩa",
     "nguon": "Programming Fundamentals · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -462,7 +462,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-1-bien-pham-vi",
     "ten": "1.1 — Biến & phạm vi: var, let, const",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -485,7 +485,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-3-2-uu-tien",
     "ten": "3.2 — Ép kiểu & thứ tự ưu tiên",
     "nguon": "Programming Fundamentals · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -592,7 +592,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-2-ham-closure-this",
     "ten": "1.2 — Hàm, closure và this",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -644,7 +644,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-1-con-tro",
     "ten": "6.1 — Con trỏ là gì? Toán tử & và *",
     "nguon": "Programming Fundamentals · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -715,13 +715,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-4-allocator",
     "ten": "7.4 — Bộ cấp phát và bộ gom rác: malloc, arena, phân mảnh, V8, JVM — và tìm rò rỉ bộ nhớ",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-1-khong-gian",
     "ten": "7.1 — Không gian địa chỉ: stack, heap, code, mmap, ASLR — và RSS vs VSZ vs PSS",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -739,7 +739,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-4-1-re-nhanh",
     "ten": "4.1 — Rẽ nhánh: if / else / switch",
     "nguon": "Programming Fundamentals · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -747,7 +747,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-2-conditions-loops",
     "ten": "4.2 — Điều kiện và vòng lặp",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -870,7 +870,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-4-struct",
     "ten": "8.4 — Struct: dữ liệu phức hợp",
     "nguon": "Programming Fundamentals · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -1088,7 +1088,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-on-ch0",
     "ten": "0.5 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Thuật toán & phân tích độ phức tạp",
     "nguon": "Data Structures and Algorithms · Mục 0",
-    "kieu": "video",
+    "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1141,7 +1141,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-2-ham-closure-this",
     "ten": "1.2 — Hàm, closure và this",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -1180,7 +1180,7 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-6-1-con-tro",
     "ten": "6.1 — Con trỏ là gì? Toán tử & và *",
     "nguon": "Programming Fundamentals · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
    },
@@ -1268,7 +1268,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-2-reading-errors-debugging",
     "ten": "10.2 — Đọc lỗi & vòng lặp gỡ lỗi",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1282,7 +1282,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-1-pthreads",
     "ten": "4.1 — C: fork, pthreads và hàng đợi việc — đo speedup từng lõi một",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -1302,13 +1302,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
     "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore",
     "ten": "5.3 — Semaphore, khoá đọc-ghi, nguyên tử/CAS và tầm nhìn bộ nhớ",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1319,7 +1319,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-7-pipeline",
     "ten": "4.7 — Đường ống với hàng đợi có giới hạn, map-reduce trên một máy, huỷ việc và hạn chờ",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1330,13 +1330,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-7-pipeline",
     "ten": "4.7 — Đường ống với hàng đợi có giới hạn, map-reduce trên một máy, huỷ việc và hạn chờ",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-1-pthreads",
     "ten": "4.1 — C: fork, pthreads và hàng đợi việc — đo speedup từng lõi một",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1358,13 +1358,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-3-kinh-dien",
     "ten": "6.3 — Triết gia ăn tối giải ba cách, đọc-ghi và bộ đệm giới hạn",
     "nguon": "Operating Systems for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-7-pipeline",
     "ten": "4.7 — Đường ống với hàng đợi có giới hạn, map-reduce trên một máy, huỷ việc và hạn chờ",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1375,13 +1375,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
     "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-1-deadlock",
     "ten": "6.1 — Deadlock: bốn điều kiện Coffman, tìm ra bằng gdb và jstack",
     "nguon": "Operating Systems for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1392,7 +1392,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-2-java",
     "ten": "4.2 — Java: Thread, ExecutorService, CompletableFuture, parallelStream, virtual thread",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1403,13 +1403,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-7-pipeline",
     "ten": "4.7 — Đường ống với hàng đợi có giới hạn, map-reduce trên một máy, huỷ việc và hạn chờ",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1420,7 +1420,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-7-pipeline",
     "ten": "4.7 — Đường ống với hàng đợi có giới hạn, map-reduce trên một máy, huỷ việc và hạn chờ",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1431,7 +1431,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-1-pthreads",
     "ten": "4.1 — C: fork, pthreads và hàng đợi việc — đo speedup từng lõi một",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1442,7 +1442,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-7-pipeline",
     "ten": "4.7 — Đường ống với hàng đợi có giới hạn, map-reduce trên một máy, huỷ việc và hạn chờ",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1453,7 +1453,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-1-race",
     "ten": "5.1 — Race condition tái hiện được: counter++ trong C, Java và Node",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1464,13 +1464,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-1-race",
     "ten": "5.1 — Race condition tái hiện được: counter++ trong C, Java và Node",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
     "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
     "nguon": "Operating Systems for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1481,7 +1481,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1505,7 +1505,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -1554,7 +1554,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-3-grep-regex",
     "ten": "3.3 — grep, và vừa đủ biểu thức chính quy",
     "nguon": "Linux & Bash · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1565,7 +1565,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -1582,7 +1582,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
     "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -1599,7 +1599,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-3-1-phan-loai",
     "ten": "3.1 — Stub, mock, spy, fake: mỗi loại là gì",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1613,7 +1613,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-4-5-cong-thuc",
     "ten": "4.5 — Công thức: Node, Next.js, Python, Go, trang tĩnh",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1627,7 +1627,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1658,7 +1658,7 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-1-2-generate-viet-gi",
     "ten": "1.2 — `prisma generate` thật sự viết ra cái gì",
     "nguon": "Prisma ORM · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1713,7 +1713,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-semver",
@@ -1730,7 +1730,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-14-2-unit-test",
     "ten": "14.2 — Test đơn vị, hàng giả, và những bài test không kiểm gì cả",
     "nguon": "Node.js · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/go",
@@ -1747,7 +1747,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-5-http-server",
     "ten": "3.5 — Server HTTP không dùng framework",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rest-api",
@@ -1764,7 +1764,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-3-middleware",
     "ten": "5.3 — Middleware: sợi dây chuyền mọi request đi qua",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-middleware",
@@ -1781,13 +1781,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-1-ket-noi-va-pool",
     "ten": "7.1 — Vì sao cần cơ sở dữ liệu, và một kết nối thật sự tốn gì",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
     "ten": "9.4 — Connection pool, tính bằng số học",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1798,7 +1798,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1806,18 +1806,10 @@
   "body": "Hai thư viện này đại diện cho hai triết lý: **pgx** để bạn tự viết SQL nhưng nhận kiểu Go chính xác; **GORM** để mô tả dữ liệu bằng struct và gọi phương thức thay SQL.\n\n### pgx\nDriver PostgreSQL native của Go. Dùng với `pgxpool` để có pool kết nối, hỗ trợ prepared statement, batch (gửi nhiều câu trong một vòng mạng), `COPY` nạp dữ liệu hàng loạt, `LISTEN/NOTIFY`, và các kiểu riêng của PostgreSQL như mảng, JSONB, UUID.\n\n```go\npool, _ := pgxpool.New(ctx, os.Getenv(\"DATABASE_URL\"))\nvar name string\nerr := pool.QueryRow(ctx, \"SELECT name FROM users WHERE id=$1\", 42).Scan(&name)\n```\n\n### GORM\nORM có API chuỗi: `db.Where(\"age > ?\", 18).Find(&users)`. Cung cấp `AutoMigrate`, quan hệ (`has many`, `belongs to`), `Preload` để nạp quan hệ, hook, transaction.\n\n```go\ntype User struct { ID uint; Name string }\ndb.AutoMigrate(&User{})\ndb.Create(&User{Name: \"An\"})\n```\n\n### Chọn thế nào\n- Cần kiểm soát câu lệnh, hiệu năng, tính năng riêng PostgreSQL: pgx (có thể kèm công cụ sinh code như sqlc).\n- CRUD nhanh, nhiều quan hệ đơn giản: GORM, nhưng nhớ xem SQL thực sinh ra (`db.Debug()`).\n- Hai cái dùng được chung: GORM có thể chạy trên pgx làm driver.\n\nLỗi hay gặp: N+1 query do quên `Preload`; dùng `AutoMigrate` ở production mà không kiểm soát thay đổi lược đồ.",
   "lessons": [
    {
-    "href": "/courses/hsf302-working-with-spring-framework/learn?lessonSlug=hsf302-1-1-jpa",
-    "ten": "1.1 — JPA & ORM: ánh xạ entity",
-    "nguon": "Working with Spring Framework · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "HSF302"
-   },
-   {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
     "ten": "9.4 — Connection pool, tính bằng số học",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1831,13 +1823,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-2-websocket",
     "ten": "9.2 — WebSocket: nâng cấp, frame và nhịp tim",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-11-1-websocket-co-ban",
     "ten": "11.1 — Từ hỏi đi hỏi lại tới được báo: WebSocket",
     "nguon": "Node.js · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=websocket",
@@ -1854,13 +1846,13 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
     "ten": "9.4 — Connection pool, tính bằng số học",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-1-ket-noi-va-pool",
     "ten": "7.1 — Vì sao cần cơ sở dữ liệu, và một kết nối thật sự tốn gì",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1884,13 +1876,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-2-cai-gi-thuoc-ve",
     "ten": "1.2 — Cái gì thuộc về một dòng log, và cái gì không",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-4-chi-phi-that",
     "ten": "1.4 — Một dòng log thật sự tốn bao nhiêu, đo thật",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1901,7 +1893,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-2-cai-gi-thuoc-ve",
     "ten": "1.2 — Cái gì thuộc về một dòng log, và cái gì không",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1912,7 +1904,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-2-websocket",
     "ten": "9.2 — WebSocket: nâng cấp, frame và nhịp tim",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1923,7 +1915,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-3-realtime",
     "ten": "10.4 — API thời gian thực: polling, SSE hay WebSocket — chọn hợp đồng",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=pub-sub",
@@ -1943,7 +1935,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-5-http-server",
     "ten": "3.5 — Server HTTP không dùng framework",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rest-api",
@@ -1960,15 +1952,7 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
     "ten": "9.4 — Connection pool, tính bằng số học",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/hsf302-working-with-spring-framework/learn?lessonSlug=hsf302-1-1-jpa",
-    "ten": "1.1 — JPA & ORM: ánh xạ entity",
-    "nguon": "Working with Spring Framework · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "HSF302"
+    "kieu": "video"
    }
   ]
  },
@@ -1979,13 +1963,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-3-realtime",
     "ten": "10.4 — API thời gian thực: polling, SSE hay WebSocket — chọn hợp đồng",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-2-websocket",
     "ten": "9.2 — WebSocket: nâng cấp, frame và nhịp tim",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=websocket",
@@ -2008,7 +1992,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-15-1-perf",
     "ten": "15.2 — perf và flame graph: lấy mẫu CPU, đọc đường nóng, sửa, đo lại",
     "nguon": "Operating Systems for Developers · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2025,7 +2009,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-1-khong-gian",
     "ten": "7.1 — Không gian địa chỉ: stack, heap, code, mmap, ASLR — và RSS vs VSZ vs PSS",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2053,7 +2037,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2070,7 +2054,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-8-1-do-phu",
     "ten": "8.1 — Độ phủ: đo được gì và không đo được gì",
     "nguon": "Testing · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2099,13 +2083,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-5-3-thu-gom-rac",
     "ten": "5.3 — Thu gom rác: những lần dừng bạn không hề viết ra",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-8-5-gioi-han",
     "ten": "8.5 — Giới hạn bộ nhớ cho Node, JVM, container và Kubernetes",
     "nguon": "Operating Systems for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2122,13 +2106,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-2-chon-anh-nen",
     "ten": "6.2 — Chọn ảnh nền, và cái bẫy musl",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-3-4-da-kien-truc",
     "ten": "3.4 — Ảnh đa kiến trúc và lỗi exec format error",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2139,7 +2123,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-15-1-perf",
     "ten": "15.2 — perf và flame graph: lấy mẫu CPU, đọc đường nóng, sửa, đo lại",
     "nguon": "Operating Systems for Developers · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2153,7 +2137,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-4-da-kien-truc",
     "ten": "3.4 — Ảnh đa kiến trúc và lỗi exec format error",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2167,13 +2151,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-5-3-thu-gom-rac",
     "ten": "5.3 — Thu gom rác: những lần dừng bạn không hề viết ra",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-5-2-bo-nho",
     "ten": "5.2 — RSS, heap, external: con số nào mới là chỗ rò rỉ",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2190,7 +2174,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-1-khong-gian",
     "ten": "7.1 — Không gian địa chỉ: stack, heap, code, mmap, ASLR — và RSS vs VSZ vs PSS",
     "nguon": "Operating Systems for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },

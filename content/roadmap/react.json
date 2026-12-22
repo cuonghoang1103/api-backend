@@ -18,13 +18,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects",
     "ten": "4.4 — Mảng và object: dữ liệu thật",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/javascript",
@@ -59,7 +59,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-2-hooks",
     "ten": "12.2 — Gõ kiểu hooks",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/typescript",
@@ -88,7 +88,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -171,7 +171,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-5-3-chay-hai-lan-dev",
     "ten": "5.3 — Vì sao effect chạy hai lần ở dev",
     "nguon": "Next.js: The React Framework · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -223,7 +223,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-3-2-fragments-conditional",
     "ten": "3.2 — Fragment & render có điều kiện",
     "nguon": "Front-End Web Development with React · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -248,13 +248,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-2-2-children-composition",
     "ten": "2.2 — children & ghép",
     "nguon": "Next.js: The React Framework · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-7-2-render-props",
     "ten": "7.2 — Component tái dùng: children & render props",
     "nguon": "Front-End Web Development with React · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -285,7 +285,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-6-1-events-forms",
     "ten": "6.1 — Event handler, synthetic event & form",
     "nguon": "Front-End Web Development with React · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    }
@@ -362,13 +362,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-7-3-vi-sao-render-lai",
     "ten": "7.3 — Vì sao component render lại",
     "nguon": "Next.js: The React Framework · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-7-1-reconciliation",
     "ten": "7.1 — Reconciliation: React quyết cái gì đã đổi",
     "nguon": "Next.js: The React Framework · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -414,7 +414,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-6-1-useref",
     "ten": "6.1 — useRef: giá trị sống qua các render",
     "nguon": "Next.js: The React Framework · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -449,7 +449,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-6-3-usereducer",
     "ten": "6.3 — useReducer: chuyển trạng thái thành dữ liệu",
     "nguon": "Next.js: The React Framework · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -501,7 +501,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-6-1-useref",
     "ten": "6.1 — useRef: giá trị sống qua các render",
     "nguon": "Next.js: The React Framework · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -547,7 +547,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-6-5-custom-hooks",
     "ten": "6.5 — Hook tự viết: gói lại logic tái dùng",
     "nguon": "Next.js: The React Framework · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-9-3-hook",
@@ -572,7 +572,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-q7-2-chua-quiz",
     "ten": "Chữa quiz Chương 7 (2/2): container, HOC, Context, useParams, form setState — 7 câu FE thật",
     "nguon": "Front-End Web Development with React · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    }
@@ -655,7 +655,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-3-2-state-la-anh-chup",
     "ten": "3.2 — State là một ảnh chụp",
     "nguon": "Next.js: The React Framework · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -672,7 +672,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-6-3-usereducer",
     "ten": "6.3 — useReducer: chuyển trạng thái thành dữ liệu",
     "nguon": "Next.js: The React Framework · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-5-0-slides",
@@ -701,7 +701,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-4-context-generics",
     "ten": "12.4 — Context có kiểu & component generic",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -770,7 +770,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-6-5-custom-hooks",
     "ten": "6.5 — Hook tự viết: gói lại logic tái dùng",
     "nguon": "Next.js: The React Framework · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -793,7 +793,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-4-context-generics",
     "ten": "12.4 — Context có kiểu & component generic",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -816,7 +816,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-14-2-zustand",
     "ten": "14.2 — State client toàn cục với Zustand",
     "nguon": "Next.js: The React Framework · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -835,7 +835,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-1-redux-toolkit",
     "ten": "12.1 — Flux & Redux Toolkit",
     "nguon": "Front-End Web Development with React · Chương 12",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -843,7 +843,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-ex25-redux-thunk",
     "ten": "Exercise 25 — Redux Thunk (async + logger)",
     "nguon": "Front-End Web Development with React · Chương 12",
-    "kieu": "lab",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    }
@@ -883,7 +883,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-14-5-chon-cong-cu",
     "ten": "14.5 — Chọn đúng công cụ cho từng mảnh state",
     "nguon": "Next.js: The React Framework · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -901,6 +901,12 @@
     "ten": "5.1 — Context mà không render lại ồ ạt: Provider, hook báo lỗi, đo số lần render",
     "nguon": "React · Chương 5",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-5",
+    "ten": "🛠 Mốc dự án 5 — State dùng chung đúng chỗ: context, reducer, store và URL",
+    "nguon": "React · Chương 5",
+    "kieu": "lab"
    }
   ]
  },
@@ -998,13 +1004,13 @@
     "href": "/courses/tailwind-css/learn?lessonSlug=tw-0-1-trinh-sinh",
     "ten": "0.1 — Tailwind là một trình SINH, không phải một thư viện",
     "nguon": "Tailwind CSS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-2-tailwind-nen-tang",
     "ten": "13.2 — Nền tảng Tailwind: utility, responsive, trạng thái",
     "nguon": "Next.js: The React Framework · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-1-styling-va-tailwind",
@@ -1074,7 +1080,7 @@
     "href": "/courses/tailwind-css/learn?lessonSlug=tw-0-1-trinh-sinh",
     "ten": "0.1 — Tailwind là một trình SINH, không phải một thư viện",
     "nguon": "Tailwind CSS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1085,19 +1091,19 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-2-tailwind-nen-tang",
     "ten": "13.2 — Nền tảng Tailwind: utility, responsive, trạng thái",
     "nguon": "Next.js: The React Framework · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva",
     "ten": "4.4 — Biến thể: từ chuỗi if tới một ma trận KHAI BÁO",
     "nguon": "Tailwind CSS · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/tailwind-css/learn?lessonSlug=tw-3-4-twmerge",
     "ten": "3.4 — tailwind-merge khôi phục luật cái-sau-thắng",
     "nguon": "Tailwind CSS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1202,13 +1208,13 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-2-hooks",
     "ten": "12.2 — Gõ kiểu hooks",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-12-4-context-generics",
     "ten": "12.4 — Context có kiểu & component generic",
     "nguon": "TypeScript · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-1-2-props",
@@ -1243,7 +1249,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-2-unit-test-vitest",
     "ten": "19.2 — Unit test với Vitest",
     "nguon": "Next.js: The React Framework · Chương 19",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/testing-practice",
@@ -1260,19 +1266,19 @@
     "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
     "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
     "ten": "7.3 — Làm test e2e ổn định",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-4-playwright-e2e",
     "ten": "19.4 — Test end-to-end với Playwright",
     "nguon": "Next.js: The React Framework · Chương 19",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1289,13 +1295,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-2-unit-test-vitest",
     "ten": "19.2 — Unit test với Vitest",
     "nguon": "Next.js: The React Framework · Chương 19",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-13-2-unit-tests",
@@ -1312,7 +1318,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-a2-1-testing",
     "ten": "A2.1 — Jest & React Testing Library",
     "nguon": "Front-End Web Development with React · Nâng cao A2 — Kiểm thử React",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1320,7 +1326,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-9-1-testing-library",
@@ -1355,13 +1361,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-6-1-testing-library",
     "ten": "6.1 — Testing Library: tìm phần tử theo thứ người dùng thấy",
     "nguon": "Testing · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-3-react-testing-library",
     "ten": "19.3 — Test component: test như người dùng",
     "nguon": "Next.js: The React Framework · Chương 19",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1372,25 +1378,25 @@
     "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
     "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
     "ten": "7.2 — Test luồng người dùng thật",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
     "ten": "7.3 — Làm test e2e ổn định",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-4-da-trinh-duyet",
     "ten": "7.4 — Nhiều trình duyệt, thiết bị và kiểm tra hình ảnh",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
@@ -1414,13 +1420,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
     "ten": "7.2 — Test luồng người dùng thật",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
     "ten": "7.3 — Làm test e2e ổn định",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1462,7 +1468,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-14-3-tanstack-query",
     "ten": "14.3 — State server phía client với TanStack Query",
     "nguon": "Next.js: The React Framework · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1473,7 +1479,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-2-axios-json-server",
     "ten": "11.2 — Axios & json-server",
     "nguon": "Front-End Web Development with React · Chương 11",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1500,7 +1506,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/graphql",
@@ -1541,7 +1547,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-4-fetch-apis",
     "ten": "5.4 — fetch: lấy dữ liệu từ API",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1576,7 +1582,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/graphql",
@@ -1593,7 +1599,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1604,7 +1610,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1615,7 +1621,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-2-axios-json-server",
     "ten": "11.2 — Axios & json-server",
     "nguon": "Front-End Web Development with React · Chương 11",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1639,7 +1645,7 @@
     "href": "/courses/web-development-project/learn?lessonSlug=wdp301-4-1-react-api",
     "ten": "4.1 — React routing, axios & gọi API",
     "nguon": "Web Development Project · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "WDP301"
    }
@@ -1652,7 +1658,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-1-redux-toolkit",
     "ten": "12.1 — Flux & Redux Toolkit",
     "nguon": "Front-End Web Development with React · Chương 12",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1671,19 +1677,19 @@
     "href": "/courses/socket-io/learn?lessonSlug=io-0-1-la-gi",
     "ten": "0.1 — Socket.IO là engine.io được BỌC bởi namespace và room",
     "nguon": "Socket.IO · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/socket-io/learn?lessonSlug=io-1-1-connect",
     "ten": "1.1 — Connect: năm event trong chín mili giây",
     "nguon": "Socket.IO · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/socket-io/learn?lessonSlug=io-1-3-reconnect",
     "ten": "1.3 — Reconnect: cái thật sự xảy ra và cái KHÔNG",
     "nguon": "Socket.IO · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=websocket",
@@ -1771,7 +1777,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-16-2-react-hook-form",
     "ten": "16.2 — react-hook-form: form client nhanh",
     "nguon": "Next.js: The React Framework · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-3-5-kiem-tra",
@@ -1794,7 +1800,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-16-3-zod",
     "ten": "16.3 — Validation với Zod: một schema, cả hai phía",
     "nguon": "Next.js: The React Framework · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/typescript/learn?lessonSlug=typescript-13-1-boundary-zod",
@@ -1806,13 +1812,13 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-13-3-schema-source-of-truth",
     "ten": "13.3 — Schema là nguồn sự thật duy nhất",
     "nguon": "TypeScript · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-3-validate-schema",
     "ten": "6.3 — Kiểm tra dữ liệu bằng lược đồ",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1857,7 +1863,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-16-3-zod",
     "ten": "16.3 — Validation với Zod: một schema, cả hai phía",
     "nguon": "Next.js: The React Framework · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-3-2-react-hook-form",
@@ -1909,7 +1915,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-8-2-cac-file-quy-uoc",
     "ten": "8.2 — Các file quy ước: page, layout, loading, error",
     "nguon": "Next.js: The React Framework · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1935,10 +1941,18 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-q10-2-chua-quiz",
+    "ten": "Chữa quiz Chương 10 (2/2): Suspense, fallback, khai báo lazy, đoạn code hoàn chỉnh — 7 câu FE thật",
+    "nguon": "Front-End Web Development with React · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-10-1-lazy-suspense",
     "ten": "10.1 — lazy() & Suspense",
     "nguon": "Front-End Web Development with React · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1946,7 +1960,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-10-4-streaming-suspense",
     "ten": "10.4 — Streaming: loading.tsx, Suspense và bẫy waterfall",
     "nguon": "Next.js: The React Framework · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1978,6 +1992,12 @@
     "ten": "11.4 — Portal và error boundary: thoát thẻ cha, lỗi không làm trắng trang",
     "nguon": "React · Chương 11",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi",
+    "nguon": "React · Chương 11",
+    "kieu": "lab"
    }
   ]
  },

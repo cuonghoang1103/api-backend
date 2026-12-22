@@ -35,6 +35,8 @@ export interface NoiDungBuoc {
   body?: string;
   lessons?: BaiHocLienKet[];
   more?: TaiLieuThem[];
+  /** Dữ liệu sơ đồ soạn tay — xem roadmap.soDo.ts. Khoá đặc biệt "_chang" của tệp giữ tên ngắn từng chặng. */
+  soDo?: import('./roadmap.soDo.js').SoDoBuoc;
 }
 
 export const khoaBuoc = (chang: string, tieuDe: string) => `${chang.trim()} › ${tieuDe.trim()}`;
@@ -53,7 +55,7 @@ export function docNoiDung(slug: string): Record<string, NoiDungBuoc> {
   return d;
 }
 
-const TUYEN_NOI_BO = /^\/(courses|simulation|code-lab|algorithms|cpu-lab|net-lab|os-lab|roadmap|interview|exp-hub|toc-do-mang|exam)(\/|\?|$)/;
+const TUYEN_NOI_BO = /^\/(courses|simulation|code-lab|algorithms|cpu-lab|net-lab|os-lab|roadmap|interview|exp-hub|toc-do-mang|exam|language|cv|ct-work|work|tu-dien-lenh|tech-trends|creator|projects)(\/|\?|$)/;
 
 /** Lỗi cấu trúc của một mục nội dung (rỗng = hợp lệ). Không kiểm tồn tại bài — việc đó làm ở script với chỉ mục bài. */
 export function kiemNoiDung(nd: NoiDungBuoc): string[] {

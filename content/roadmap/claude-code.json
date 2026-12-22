@@ -6,7 +6,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-2-7-doc-cung-claude",
     "ten": "2.7 — Đọc cùng Claude: phiên làm việc thật có chú thích, và bảng tra một trang",
     "nguon": "Operating Systems for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -17,7 +17,7 @@
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-ai-s51",
     "ten": "10.D — 📄 Học theo tài liệu · Buổi 51: AI agent viết code trong servlet — vòng lặp biên dịch và tự sửa",
     "nguon": "Java Web Application Development · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRJ301"
    },
@@ -44,7 +44,7 @@
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-ai-s51",
     "ten": "10.D — 📄 Học theo tài liệu · Buổi 51: AI agent viết code trong servlet — vòng lặp biên dịch và tự sửa",
     "nguon": "Java Web Application Development · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRJ301"
    }
@@ -103,7 +103,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-2-vscode",
     "ten": "1.2 — VS Code: xưởng làm việc của bạn",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -120,7 +120,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-2-7-doc-cung-claude",
     "ten": "2.7 — Đọc cùng Claude: phiên làm việc thật có chú thích, và bảng tra một trang",
     "nguon": "Operating Systems for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -131,7 +131,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-3-tin-hieu",
     "ten": "5.3 — Tín hiệu: Ctrl-C thật ra gửi cái gì",
     "nguon": "Linux & Bash · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -142,7 +142,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-4-tuy-bien-shell",
     "ten": "8.4 — Tuỳ biến shell: bí danh, hàm, dấu nhắc, lịch sử",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -211,7 +211,21 @@
   "body": "`/clear` xoá hết ngữ cảnh hội thoại và bắt đầu lại từ đầu, nhưng vẫn ở cùng thư mục và vẫn nạp lại CLAUDE.md. Dùng khi chuyển sang việc không liên quan: ngữ cảnh cũ làm nhiễu và tốn token. Khác `/compact`: compact giữ tóm tắt, clear bỏ hết. Phải chắc rằng điều quan trọng đã nằm trong file hoặc commit trước khi clear."
  },
  "Lệnh phiên (Session) › /cost": {
-  "body": "`/cost` hiển thị chi phí và lượng token của phiên hiện tại (chủ yếu có ý nghĩa với người dùng API). Dùng để thấy một việc \"đắt\" bao nhiêu và quyết định dùng `/compact`, `/clear` hay model nhẹ hơn. Với gói thuê bao, thông tin này có thể nằm ở lệnh khác như `/usage`; hãy chạy `/help` để xem bản bạn có."
+  "body": "`/cost` hiển thị chi phí và lượng token của phiên hiện tại (chủ yếu có ý nghĩa với người dùng API). Dùng để thấy một việc \"đắt\" bao nhiêu và quyết định dùng `/compact`, `/clear` hay model nhẹ hơn. Với gói thuê bao, thông tin này có thể nằm ở lệnh khác như `/usage`; hãy chạy `/help` để xem bản bạn có.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-2-uoc-luong-chi-phi",
+    "ten": "6.2 — Ước lượng và đặt trần chi phí",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-10-3-chan-chi-phi-an-toan",
+    "ten": "10.3 — Thêm trần chi phí và kiểm tra an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 10",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Lệnh phiên (Session) › /exit": {
   "body": "`/exit` thoát Claude Code. Phiên vẫn được lưu để bạn nối lại sau bằng `claude -c` hoặc `claude -r`. Thoát bằng Ctrl+C hai lần hoặc Ctrl+D tuỳ thiết lập; xem docs."
@@ -250,7 +264,21 @@
   "body": "`/permissions` quản lý luật allow/deny/ask cho công cụ và lệnh, ví dụ cho phép `git diff`, luôn hỏi trước khi sửa file nhạy cảm, chặn đọc file `.env`. Luật chặt chẽ nhưng thông minh giúp bạn đỡ bấm \"đồng ý\" mà vẫn an toàn. Có thể ghi luật vào file settings của dự án để cả nhóm dùng chung. Cú pháp luật xem trang Settings và Permissions trong docs."
  },
  "Cấu hình › /model": {
-  "body": "`/model` đổi model Claude đang dùng trong phiên, như dòng Opus (mạnh nhất, cho việc khó), Sonnet (cân bằng, dùng hằng ngày) hay Haiku (nhanh, rẻ). Tên và phiên bản model cụ thể, cũng như model mặc định, thay đổi theo thời gian; xem trang Model configuration. Việc đơn giản dùng model nhẹ để tiết kiệm; việc kiến trúc phức tạp dùng model mạnh."
+  "body": "`/model` đổi model Claude đang dùng trong phiên, như dòng Opus (mạnh nhất, cho việc khó), Sonnet (cân bằng, dùng hằng ngày) hay Haiku (nhanh, rẻ). Tên và phiên bản model cụ thể, cũng như model mặc định, thay đổi theo thời gian; xem trang Model configuration. Việc đơn giản dùng model nhẹ để tiết kiệm; việc kiến trúc phức tạp dùng model mạnh.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-2-chon-model",
+    "ten": "0.2 — Chọn model: năng lực, độ trễ, chi phí",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-4-chon-model-theo-viec",
+    "ten": "6.4 — Phân việc theo đúng model",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Cấu hình › /agents": {
   "body": "`/agents` quản lý subagent: tạo, sửa, xem các agent chuyên biệt của dự án hoặc người dùng. Mỗi subagent có mô tả, prompt hệ thống riêng và danh sách công cụ được phép. Xem bước \"Subagents\" để hiểu khái niệm, và trang sub-agents trong docs để biết định dạng file."
@@ -268,12 +296,16 @@
   "body": "Ngữ cảnh (context) là toàn bộ chữ mà mô hình \"nhìn thấy\" ở mỗi lượt: prompt hệ thống, CLAUDE.md, tin nhắn của bạn, file đã đọc, kết quả của lệnh, cả định nghĩa công cụ. Nó đo bằng token và có giới hạn. Khi đầy, hoặc khi chứa quá nhiều thứ lộn xộn, chất lượng giảm và chi phí tăng.\n\n### Ý chính\n- Mô hình không có trí nhớ ngoài ngữ cảnh: điều không nằm trong đó thì nó không biết.\n- Xem bằng `/context`; nén bằng `/compact`; làm mới bằng `/clear`.\n- Mẹo: một phiên một chủ đề; để Claude đọc đúng file cần thiết; ghi quyết định lâu dài vào CLAUDE.md; dùng subagent cho việc đọc nhiều để ngữ cảnh chính sạch.\n\n### Lỗi hay gặp\n- Phiên kéo dài nhiều việc không liên quan khiến Claude \"quên\" hoặc lẫn.\n- Dán log khổng lồ nguyên văn thay vì phần liên quan.",
   "lessons": [
    {
-    "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-5-1-llm",
-    "ten": "5.1 — Mô hình ngôn ngữ lớn (LLM)",
-    "nguon": "Generative AI · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "GAI401"
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-1-cau-truc-message",
+    "ten": "1.1 — Cấu trúc message và lịch sử hội thoại",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-1-token-la-gi",
+    "ten": "6.1 — Token là gì và cách đếm",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -281,10 +313,38 @@
   "body": "Claude Code có vài chế độ quyết định mức tự chủ của agent: mặc định (hỏi trước khi sửa file hoặc chạy lệnh), tự chấp nhận chỉnh sửa (auto-accept edits, đỡ hỏi khi sửa file), và Plan mode (chỉ đọc và đề xuất kế hoạch). Một số phiên bản còn có chế độ bỏ qua quyền hạn hoặc chế độ tự động khác; tên và hành vi cụ thể hãy xem trang Permissions/Interactive mode.\n\n### Ý chính\n- Đổi nhanh bằng Shift+Tab, hoặc `/plan`.\n- Việc rủi ro: để mặc định hoặc Plan. Việc lặp, được Git bảo vệ: auto-accept.\n- Không bao giờ dùng chế độ bỏ qua toàn bộ quyền ngoài môi trường cô lập (container, máy ảo).\n\n### Lỗi hay gặp\n- Bật auto-accept rồi quên, nên thay đổi lớn diễn ra mà không được xem."
  },
  "Hiểu các khái niệm › Models": {
-  "body": "Claude có nhiều dòng model, thường chia theo tầng: Opus là tầng mạnh nhất (việc khó, kiến trúc), Sonnet cân bằng cho dùng hằng ngày, Haiku nhanh và rẻ cho việc đơn giản. Tên phiên bản cụ thể và model mặc định của Claude Code thay đổi theo thời gian, nên hãy tra trang Models overview và trang Model configuration thay vì nhớ.\n\n### Cách chọn\n- Hỏi nhanh, sửa nhỏ, nhiều lượt: model nhẹ.\n- Debug khó, thiết kế, refactor lớn: model mạnh hơn.\n- Đổi trong phiên bằng `/model`; cân nhắc chi phí và độ trễ."
+  "body": "Claude có nhiều dòng model, thường chia theo tầng: Opus là tầng mạnh nhất (việc khó, kiến trúc), Sonnet cân bằng cho dùng hằng ngày, Haiku nhanh và rẻ cho việc đơn giản. Tên phiên bản cụ thể và model mặc định của Claude Code thay đổi theo thời gian, nên hãy tra trang Models overview và trang Model configuration thay vì nhớ.\n\n### Cách chọn\n- Hỏi nhanh, sửa nhỏ, nhiều lượt: model nhẹ.\n- Debug khó, thiết kế, refactor lớn: model mạnh hơn.\n- Đổi trong phiên bằng `/model`; cân nhắc chi phí và độ trễ.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-2-chon-model",
+    "ten": "0.2 — Chọn model: năng lực, độ trễ, chi phí",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-4-chon-model-theo-viec",
+    "ten": "6.4 — Phân việc theo đúng model",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Hiểu các khái niệm › Tools": {
-  "body": "Công cụ (tools) là cách Claude tác động lên thế giới: đọc file, ghi/sửa file, tìm kiếm trong mã, chạy lệnh bash, lấy nội dung web, và công cụ từ MCP server. Mô hình tự quyết định gọi công cụ nào, còn Claude Code thực thi và đưa kết quả về. Phần lớn công cụ có ảnh hưởng đều qua cơ chế cấp quyền (xem `/permissions`). Danh sách công cụ cụ thể thay đổi theo phiên bản; xem docs.\n\n### Ý chính\n- Công cụ đọc ít rủi ro, công cụ ghi và chạy lệnh cần duyệt.\n- Bạn kiểm soát bằng luật allow/deny và chế độ.\n- Mỗi công cụ (kể cả của MCP) chiếm một chút ngữ cảnh."
+  "body": "Công cụ (tools) là cách Claude tác động lên thế giới: đọc file, ghi/sửa file, tìm kiếm trong mã, chạy lệnh bash, lấy nội dung web, và công cụ từ MCP server. Mô hình tự quyết định gọi công cụ nào, còn Claude Code thực thi và đưa kết quả về. Phần lớn công cụ có ảnh hưởng đều qua cơ chế cấp quyền (xem `/permissions`). Danh sách công cụ cụ thể thay đổi theo phiên bản; xem docs.\n\n### Ý chính\n- Công cụ đọc ít rủi ro, công cụ ghi và chạy lệnh cần duyệt.\n- Bạn kiểm soát bằng luật allow/deny và chế độ.\n- Mỗi công cụ (kể cả của MCP) chiếm một chút ngữ cảnh.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-1-tool-la-gi",
+    "ten": "5.1 — Tool calling thực chất là gì",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-3-thuc-thi-tool",
+    "ten": "5.3 — Thực thi tool an toàn",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Hiểu các khái niệm › MCP": {
   "body": "MCP (Model Context Protocol) là giao thức mở để cắm công cụ và nguồn dữ liệu bên ngoài vào mô hình theo một chuẩn chung. Một MCP server là chương trình nhỏ cung cấp công cụ (ví dụ đọc issue, truy vấn database, điều khiển trình duyệt); Claude Code đóng vai client và gọi các công cụ đó. Hình dung như cổng USB-C: một chuẩn nối được nhiều thiết bị.\n\n### Vì sao cần biết\nKhông có MCP, agent chỉ thấy repo và shell của bạn. Có MCP, nó đọc được ticket, tài liệu, log, hay chạm vào dịch vụ nội bộ, làm được việc xuyên hệ thống.\n\n### Ý chính\n- Có server chạy cục bộ (qua tiến trình) hoặc từ xa (qua HTTP); thêm bằng `claude mcp add ...` hoặc file cấu hình theo phạm vi dự án/người dùng; cú pháp chính xác xem trang MCP trong docs.\n- Kiểm tra trạng thái bằng `/mcp`.\n- Mỗi server thêm công cụ và chiếm ngữ cảnh; chỉ bật cái cần.\n- Bảo mật: server MCP có thể chạy mã và truy cập dữ liệu. Chỉ cài server đáng tin, cấp quyền tối thiểu, và hãy cẩn thận với dữ liệu không đáng tin trả về qua công cụ (có thể chứa chỉ dẫn độc hại, gọi là prompt injection).\n\n### Ví dụ (kiểm tra tài liệu để lấy cú pháp mới nhất)\n```bash\nclaude mcp add --transport http ten-server https://example.com/mcp\nclaude mcp list\n```\n\n### Lỗi hay gặp\n- Cài quá nhiều server làm phình ngữ cảnh.\n- Cấp token quyền ghi rộng cho server chỉ cần đọc.\n- Không xác thực xong (`/mcp`) nên công cụ không hiện.\n\n### Tự kiểm tra\n- MCP khác một lệnh bash thông thường ở điểm nào?\n- Rủi ro bảo mật chính khi cài MCP server là gì?"
@@ -443,7 +503,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -554,7 +614,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
     "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
    },

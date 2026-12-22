@@ -19,7 +19,8 @@ let ngay1: Lesson[] = [];
 let tatCa: Lesson[] = [];
 before(async () => {
   // Ngày 1 viết thẳng trong data.ts (kéo theo alias @/) ⇒ nạp ở tiến trình con với tsconfig của frontend.
-  const ma = `const m = await import(${JSON.stringify(path.join(IELTS, 'data.ts'))}); process.stdout.write(JSON.stringify(m.DAYS[0].lessons));`;
+  // Node 22 (CI) nạp .ts qua tsx thành CommonJS nên tên xuất nằm trong `default`; Node mới hơn cho thẳng.
+  const ma = `const n = await import(${JSON.stringify(path.join(IELTS, 'data.ts'))}); const m = n.DAYS ? n : n.default; process.stdout.write(JSON.stringify(m.DAYS[0].lessons));`;
   ngay1 = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', ma], { env: { ...process.env, TSX_TSCONFIG_PATH: 'frontend/tsconfig.json', NODE_OPTIONS: '' }, maxBuffer: 1 << 26 }).toString());
   tatCa = [...ngay1];
   for (const t of ['ngay', 'tap-2/ngay', 'tap-3/ngay', 'tap-4/ngay', 'tap-5/ngay']) {

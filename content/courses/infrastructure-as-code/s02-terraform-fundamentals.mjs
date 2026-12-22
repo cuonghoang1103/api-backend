@@ -7294,7 +7294,7 @@ no Origin header (curl, a script): GET -&gt; 200, CORS never stops it</div>
 <p>Two details for debugging real R2, per the docs: a new rule can occasionally take up to about 30 seconds to propagate; and on a custom domain, files already cached do not carry the new CORS headers until the cache is refreshed (purged).</p>
 
 <h3>Destroy the site, the zone stays — and the dependency order</h3>
-<p><code>terraform graph</code> prints the dependency graph. The main edges:</p>
+<p><code>terraform graph -type=plan</code> prints the dependency graph (since Terraform 1.7, without that flag you only get resources and data sources, no <code>local.*</code>). The main edges:</p>
 <div class="out">…
 		"[root] local.fqdn (expand)" -&gt; "[root] local.zone (expand)"
 …
@@ -7363,7 +7363,7 @@ variable "app_origins" {
   type    = list(string)
   default = ["http://localhost:3000"]
 }</code></pre>
-<p>Before running: the test zone has <em>no</em> records with these names (<code>web</code>, <code>www</code>, <code>ssh</code>, <code>mail</code>, MX, SPF) and does not use Cloudflare Email Routing (the provider docs say records held by that feature make the API return error 1046). R2 must already be enabled on the account.</p>
+<p>Before running: the test zone has <em>no</em> records with these names (<code>web</code>, <code>www</code>, <code>ssh</code>, <code>mail</code>, MX, SPF) and does not use Cloudflare Email Routing (the provider docs say records held by that feature make the API return error 1046). R2 must already be enabled on the account: you add an R2 subscription in the dashboard (R2 → Overview → checkout). It has free monthly usage and <strong>anything above that is billed</strong>, so keep only a few small test files and clean up as described below.</p>
 <pre><code class="language-bash">cd ../cloud                         # you are in cf25/site
 read -rs CLOUDFLARE_API_TOKEN &amp;&amp; export CLOUDFLARE_API_TOKEN   # paste the token, Enter
 export TF_VAR_zone_name="your-test-domain"
@@ -8140,7 +8140,7 @@ no Origin header (curl, a script): GET -&gt; 200, CORS never stops it</div>
 <p>Hai chi tiết khi gỡ lỗi trên R2 thật, theo tài liệu: luật mới đôi khi cần tới khoảng 30 giây để lan ra; và với custom domain, tệp đã nằm trong cache chưa mang header CORS mới cho tới khi cache được làm mới (xoá cache — purge).</p>
 
 <h3>Xoá site, zone còn nguyên — và thứ tự phụ thuộc</h3>
-<p><code>terraform graph</code> in đồ thị phụ thuộc. Rút các cạnh chính ra:</p>
+<p><code>terraform graph -type=plan</code> in đồ thị phụ thuộc (từ Terraform 1.7, thiếu cờ này thì chỉ có resource và data source, không có <code>local.*</code>). Rút các cạnh chính ra:</p>
 <div class="out">…
 		"[root] local.fqdn (expand)" -&gt; "[root] local.zone (expand)"
 …
@@ -8209,7 +8209,7 @@ variable "app_origins" {
   type    = list(string)
   default = ["http://localhost:3000"]
 }</code></pre>
-<p>Trước khi chạy: zone thử <em>không</em> có bản ghi trùng tên (<code>web</code>, <code>www</code>, <code>ssh</code>, <code>mail</code>, MX, SPF) và không dùng Cloudflare Email Routing (tài liệu provider ghi các bản ghi do tính năng đó giữ sẽ làm API trả lỗi 1046). R2 phải đã được bật trong tài khoản.</p>
+<p>Trước khi chạy: zone thử <em>không</em> có bản ghi trùng tên (<code>web</code>, <code>www</code>, <code>ssh</code>, <code>mail</code>, MX, SPF) và không dùng Cloudflare Email Routing (tài liệu provider ghi các bản ghi do tính năng đó giữ sẽ làm API trả lỗi 1046). R2 phải đã được bật trong tài khoản: bạn đăng ký gói R2 trên dashboard (R2 → Overview → checkout). Gói có phần miễn phí mỗi tháng, <strong>dùng vượt thì bị tính tiền</strong>, nên chỉ để vài tệp thử nhỏ và dọn như hướng dẫn bên dưới.</p>
 <pre><code class="language-bash">cd ../cloud                         # đang ở cf25/site
 read -rs CLOUDFLARE_API_TOKEN &amp;&amp; export CLOUDFLARE_API_TOKEN   # dán token, Enter
 export TF_VAR_zone_name="ten-mien-thu-cua-ban"
@@ -9034,7 +9034,10 @@ $ cd cloud &amp;&amp; terraform providers
 Providers required by configuration:
 .
 └── provider[registry.terraform.io/cloudflare/cloudflare] 5.30.0</div>
-<p>Copy your <code>records.auto.tfvars</code> over, change every <code>sancau.example</code> name to your test zone, then:</p>
+<p>Before the first <code>init</code>, keep state and plan files out of the project repo. In <code>moc-2/</code> run:</p>
+  <pre><code class="language-bash">printf '%s\\n' .terraform/ '*.tfstate' '*.tfstate.*' '*.tfplan' tfplan plan.json node_modules/ &gt; .gitignore</code></pre>
+  <p><strong>Cost:</strong> to create a bucket you must first add an R2 subscription in the Cloudflare dashboard (a checkout step). There is a free monthly allowance (10 GB-month of Standard storage, read on 22/12/2026); usage above it is billed. If you do not want that, remove the <code>cloudflare_r2_bucket</code> block and create DNS records only.</p>
+  <p>Copy your <code>records.auto.tfvars</code> over, change every <code>sancau.example</code> name to your test zone, then:</p>
 <pre><code class="language-bash">read -rs CLOUDFLARE_API_TOKEN &amp;&amp; export CLOUDFLARE_API_TOKEN   # paste the token, it is not echoed
 export TF_VAR_zone_name="your-test-zone.example"
 export TF_VAR_server_ipv4="203.0.113.40"
@@ -9627,7 +9630,7 @@ FAIL  ttl.tfvars           plan exit 0, expected message: "TTL Auto"
 FAIL  type.tfvars          plan exit 0, expected message: "only manages A, CNAME and TXT"
 4 guardrail(s) missing
 [exit 1]</div>
-<p>Bốn đầu vào sai đều lọt. Ba loại chốt bạn có (đã gặp ở bài 2.4 và 2.5):</p>
+<p>Bốn đầu vào sai đều lọt. Bốn loại chốt bạn có (đã gặp ở bài 2.4 và 2.5):</p>
 <div class="kv-grid">
 <div class="kv"><span class="k">validation (kiểm biến)</span><span class="v">Nằm trong khối variable. Đầu vào sai thì plan thất bại.</span></div>
 <div class="kv"><span class="k">precondition (điều kiện trước)</span><span class="v">Nằm trong lifecycle của tài nguyên, thấy được giá trị đã tính. Sai thì plan thất bại.</span></div>
@@ -9982,7 +9985,10 @@ $ cd cloud &amp;&amp; terraform providers
 Providers required by configuration:
 .
 └── provider[registry.terraform.io/cloudflare/cloudflare] 5.30.0</div>
-<p>Chép <code>records.auto.tfvars</code> sang, đổi mọi tên <code>sancau.example</code> thành zone thử của bạn, rồi:</p>
+<p>Trước lần <code>init</code> đầu tiên, chặn tệp state và plan lọt vào repo dự án. Đứng trong <code>moc-2/</code>, chạy:</p>
+  <pre><code class="language-bash">printf '%s\\n' .terraform/ '*.tfstate' '*.tfstate.*' '*.tfplan' tfplan plan.json node_modules/ &gt; .gitignore</code></pre>
+  <p><strong>Chi phí:</strong> muốn tạo bucket, bạn phải thêm gói đăng ký R2 trong dashboard Cloudflare trước (có bước thanh toán). Mỗi tháng có phần miễn phí (10 GB-tháng lưu trữ Standard, đọc ngày 22/12/2026); dùng quá thì bị tính tiền. Không muốn thì bỏ khối <code>cloudflare_r2_bucket</code> và chỉ tạo bản ghi DNS.</p>
+  <p>Chép <code>records.auto.tfvars</code> sang, đổi mọi tên <code>sancau.example</code> thành zone thử của bạn, rồi:</p>
 <pre><code class="language-bash">read -rs CLOUDFLARE_API_TOKEN &amp;&amp; export CLOUDFLARE_API_TOKEN   # dán token, không hiện trên màn hình
 export TF_VAR_zone_name="your-test-zone.example"
 export TF_VAR_server_ipv4="203.0.113.40"
@@ -10337,7 +10343,7 @@ items:
             "options": [
               "Only vm is replaced; the other two keep pointing at the same address|||Chỉ vm bị thay; hai cái kia vẫn trỏ vào đúng địa chỉ đó",
               "vm and data_disk are replaced, monitor is updated: 2 add, 1 change, 2 destroy|||vm và data_disk bị thay, monitor được sửa: 2 add, 1 change, 2 destroy",
-              "All three are replaced, because all of them read vm.id: 3 add, 3 destroy|||Cả ba bị thay, vì cái nào cũng đọc vm.id: 3 add, 3 destroy",
+              "All three are replaced, because every one of them reads vm.id: 3 add, 0 change, 3 destroy|||Cả ba đều bị thay, vì cái nào cũng đọc vm.id: 3 add, 0 change, 3 destroy",
               "vm is replaced and the others are updated: 1 add, 2 change, 1 destroy|||vm bị thay, hai cái còn lại được sửa: 1 add, 2 change, 1 destroy"
             ],
             "correctIndex": 1,
@@ -10360,7 +10366,7 @@ items:
             "question": "A test zone already has a hand-made DNS-only A record \"shop\" pointing at the old server. Your new configuration declares a cloudflare_dns_record for \"shop\" with the new server's IP. Nothing was imported. What should you expect?|||Zone (vùng tên miền) thử đã có một bản ghi A tạo tay, tên \"shop\", kiểu DNS only (chỉ phân giải tên, không qua proxy là trạm trung gian), trỏ máy cũ. Cấu hình mới của bạn khai một cloudflare_dns_record cho \"shop\" với IP máy mới. Chưa import (đưa vật có sẵn vào state) gì cả. Nên chờ đợi điều gì?",
             "options": [
               "The plan shows ~ on the old record, since the name and type are the same|||Plan ghi ~ trên bản ghi cũ, vì trùng cả tên lẫn loại",
-              "The plan shows -/+, removing the hand-made record before creating yours|||Plan ghi -/+, gỡ bản ghi tạo tay trước rồi mới tạo bản của bạn",
+              "The plan shows -/+, removing the hand-made record before creating your new one|||Plan ghi -/+, gỡ bản ghi tạo tay trước rồi mới tạo bản ghi của bạn",
               "The plan shows 1 to add; after apply the name can answer with two A records|||Plan ghi 1 to add; apply xong tên đó có thể mang hai bản ghi A",
               "The plan stops early, because Terraform lists the zone and finds the clash|||Plan dừng sớm, vì Terraform rà cả zone và thấy bị trùng"
             ],
@@ -10371,7 +10377,7 @@ items:
           {
             "question": "Private CVs are uploaded to an R2 bucket with presigned URLs, and CORS allows only your web origin. A teammate adds cloudflare_r2_custom_domain on that same bucket to serve avatars. There is no WAF or Access rule. What is the result?|||CV riêng tư được tải lên một bucket R2 bằng presigned URL (đường dẫn ký sẵn, có hạn), CORS (luật cho trình duyệt gọi khác nguồn) chỉ cho origin (nguồn) của web bạn. Đồng đội thêm cloudflare_r2_custom_domain (tên miền công khai) cho chính bucket đó để phục vụ ảnh đại diện. Không có luật WAF (tường lửa web) hay Access (lớp đăng nhập) nào. Kết quả?",
             "options": [
-              "CVs stay private, because CORS refuses every origin other than your site|||CV vẫn riêng tư, vì CORS từ chối mọi nguồn khác trang của bạn",
+              "CVs stay private, because CORS refuses every origin other than your own site|||CV vẫn riêng tư, vì CORS từ chối mọi nguồn khác ngoài trang web của bạn",
               "Anyone who knows or guesses a CV path can download it without a signature|||Ai biết hoặc đoán được đường dẫn CV đều tải được, không cần chữ ký",
               "Only avatars become public, since the CVs were uploaded with signed URLs|||Chỉ ảnh đại diện công khai, vì CV đã tải lên bằng URL ký sẵn",
               "CVs stay private until a presigned URL for that same file is created|||CV vẫn riêng tư cho tới khi có URL ký sẵn cho đúng tệp đó"

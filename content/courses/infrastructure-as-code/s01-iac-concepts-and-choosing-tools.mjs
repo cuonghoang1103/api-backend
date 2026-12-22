@@ -19,7 +19,7 @@ export default {
 <h2>A declarative tool takes a goal, compares it with reality, and does only what is missing</h2>
 <p class="lead">Why does a deploy script work perfectly the first time and break the second? This lesson shows the difference between "listing the steps" and "describing the result", using bash scripts, a small simulation and real Terraform on your own machine.</p>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/cloud-aws/learn?lessonSlug=aws-11-1-vi-sao">Cloud AWS 11.1 — why clicking by hand does not scale</a>: infrastructure written as code rebuilds identically, has a plan to preview and a history in Git. We do not measure that again. Here we open up the <em>mechanism</em>: how the tool knows what to do, what happens on a second run, and what happens when it stops halfway.</p></div>
-<p><strong>You need:</strong> bash (macOS, Linux, or WSL/Git Bash on Windows), Node 22 or newer, and Terraform installed as in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1 — Lab setup</a>. No cloud account.</p>
+<p><strong>You need:</strong> bash (macOS, Linux, or WSL on Windows; not Git Bash, because there Terraform runs the <code>local-exec</code> commands with <code>cmd</code>), Node 22 or newer, and Terraform installed as in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1 — Lab setup</a>. No cloud account.</p>
 
 <h3>Ordering a dish, or standing in the kitchen reading out each move</h3>
 <p>In a restaurant you say "one beef pho, light on the onion". You describe the <em>result</em>. The cook knows whether the broth is already boiling and does only what is left. Now the other way: you stand in the kitchen reading "turn the stove knob, pour water, drop the noodles". If the stove is already on, "turn the knob" may switch it off. The steps are right only if you guessed the starting situation correctly.</p>
@@ -469,7 +469,7 @@ Plan: 0 to add, 0 to change, 1 to destroy.
 		"[root] terraform_data.dns_record (expand)" -&gt; "[root] terraform_data.service (expand)"
 …
 		"[root] terraform_data.service (expand)" -&gt; "[root] var.services"</div>
-<p>Read the arrow <code>A -&gt; B</code> as "A depends on B". <code>dns_record</code> points at <code>service</code>, so <code>service</code> goes first. The graph is drawn per <code>resource</code> block, not per <code>web</code> or <code>api</code> instance. Lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-3-phu-thuoc">3.3</a> digs into this graph.</p>
+<p>Read the arrow <code>A -&gt; B</code> as "A depends on B". <code>dns_record</code> points at <code>service</code>, so <code>service</code> goes first. The graph is drawn per <code>resource</code> block, not per <code>web</code> or <code>api</code> instance. This is the output of 1.5.7; since Terraform 1.7 you need <code>terraform graph -type=plan</code> to see <code>var.services</code> and the <code>[root]</code> names. Lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-3-phu-thuoc">3.3</a> digs into this graph.</p>
 
 <h3>A declarative tool can still be non-idempotent</h3>
 <p>Create a <code>tf-time</code> folder next to <code>tf</code>, then save into it a three-line <code>main.tf</code> that records the "deploy time" in a resource:</p>
@@ -677,7 +677,7 @@ Common mistake: assuming declarative is always better.</p>
 <h2>Công cụ khai báo nhận một cái đích, tự so với hiện tại, rồi chỉ làm phần còn thiếu</h2>
 <p class="lead">Vì sao một script deploy chạy lần đầu ngon lành, chạy lần hai lại hỏng? Bài này cho bạn thấy sự khác nhau giữa "liệt kê các bước" và "mô tả kết quả", bằng script bash, một mô phỏng nhỏ và Terraform chạy thật trên máy bạn.</p>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/cloud-aws/learn?lessonSlug=aws-11-1-vi-sao">Cloud AWS 11.1 — Vì sao bấm tay không mở rộng được</a>: hạ tầng viết thành mã thì dựng lại giống nhau, có plan để xem trước, có lịch sử trong Git. Bài này không đo lại chuyện đó. Ta mổ xẻ <em>cơ chế bên trong</em>: công cụ làm sao biết phải làm gì, chạy lại thì sao, và khi nó đứt giữa chừng thì sao.</p></div>
-<p><strong>Cần chuẩn bị:</strong> bash (macOS, Linux, hoặc WSL/Git Bash trên Windows), Node 22 trở lên, và Terraform đã cài ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1 — Dựng lab</a>. Không cần tài khoản cloud nào.</p>
+<p><strong>Cần chuẩn bị:</strong> bash (macOS, Linux, hoặc WSL trên Windows; đừng dùng Git Bash, vì ở đó Terraform chạy lệnh <code>local-exec</code> bằng <code>cmd</code>), Node 22 trở lên, và Terraform đã cài ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1 — Dựng lab</a>. Không cần tài khoản cloud nào.</p>
 
 <h3>Gọi món, hay đứng trong bếp đọc từng thao tác</h3>
 <p>Vào quán, bạn nói "một tô phở bò, ít hành". Bạn mô tả <em>kết quả</em>. Đầu bếp tự biết nồi nước đã sôi chưa, bánh đã trụng chưa, và chỉ làm phần còn thiếu. Giờ thử cách khác: bạn đứng trong bếp đọc "bật bếp, đổ nước, thả bánh". Nếu bếp đã bật sẵn, câu "bật bếp" có thể thành vặn tắt nó. Các bước chỉ đúng khi bạn đoán đúng tình trạng ban đầu.</p>
@@ -1127,7 +1127,7 @@ Plan: 0 to add, 0 to change, 1 to destroy.
 		"[root] terraform_data.dns_record (expand)" -&gt; "[root] terraform_data.service (expand)"
 …
 		"[root] terraform_data.service (expand)" -&gt; "[root] var.services"</div>
-<p>Mũi tên <code>A -&gt; B</code> đọc là "A phụ thuộc B". <code>dns_record</code> trỏ vào <code>service</code>, nên <code>service</code> đi trước. Đồ thị này vẽ theo khối <code>resource</code>, không vẽ riêng từng bản sao <code>web</code>, <code>api</code>. Bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-3-phu-thuoc">3.3</a> đào sâu đồ thị này.</p>
+<p>Mũi tên <code>A -&gt; B</code> đọc là "A phụ thuộc B". <code>dns_record</code> trỏ vào <code>service</code>, nên <code>service</code> đi trước. Đồ thị này vẽ theo khối <code>resource</code>, không vẽ riêng từng bản sao <code>web</code>, <code>api</code>. Đây là output của 1.5.7; từ Terraform 1.7 phải gõ <code>terraform graph -type=plan</code> mới thấy <code>var.services</code> và các tên <code>[root]</code>. Bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-3-phu-thuoc">3.3</a> đào sâu đồ thị này.</p>
 
 <h3>Viết bằng công cụ khai báo vẫn có thể không idempotent</h3>
 <p>Tạo thư mục <code>tf-time</code> cạnh <code>tf</code>, rồi lưu vào đó một tệp <code>main.tf</code> chỉ ba dòng, ghi "giờ deploy" vào tài nguyên:</p>
@@ -1714,7 +1714,7 @@ terraform_data.config["web"]: Creation complete after 0s [id=e1b88ee4-6146-9316-
 terraform_data.config["worker"]: Creation complete after 0s [id=9f6d0f11-83c5-0c9e-bd88-042b5a44f966]
 
 Apply complete! Resources: 4 added, 0 changed, 4 destroyed.</div>
-<p>Read <code>A -&gt; B</code> as "A depends on B": <code>config</code> depends on <code>server</code>. So on replacement the configuration is removed first and the machine second; creation runs the other way round.</p>
+<p>Read <code>A -&gt; B</code> as "A depends on B": <code>config</code> depends on <code>server</code>. (Output of 1.5.7; since Terraform 1.7 add <code>-type=plan</code> to see the <code>var.*</code> lines.) So on replacement the configuration is removed first and the machine second; creation runs the other way round.</p>
 <div class="out">digraph {
 …
 		"[root] terraform_data.config (expand)" -&gt; "[root] terraform_data.server (expand)"
@@ -2374,7 +2374,7 @@ terraform_data.config["web"]: Creation complete after 0s [id=e1b88ee4-6146-9316-
 terraform_data.config["worker"]: Creation complete after 0s [id=9f6d0f11-83c5-0c9e-bd88-042b5a44f966]
 
 Apply complete! Resources: 4 added, 0 changed, 4 destroyed.</div>
-<p>Đọc <code>A -&gt; B</code> là "A phụ thuộc B": <code>config</code> phụ thuộc <code>server</code>. Vì thế lúc thay, cấu hình bị gỡ trước, máy bị gỡ sau; lúc tạo thì ngược lại.</p>
+<p>Đọc <code>A -&gt; B</code> là "A phụ thuộc B": <code>config</code> phụ thuộc <code>server</code>. (Output của 1.5.7; từ Terraform 1.7 thêm <code>-type=plan</code> mới thấy các dòng <code>var.*</code>.) Vì thế lúc thay, cấu hình bị gỡ trước, máy bị gỡ sau; lúc tạo thì ngược lại.</p>
 <div class="out">digraph {
 …
 		"[root] terraform_data.config (expand)" -&gt; "[root] terraform_data.server (expand)"
@@ -6801,9 +6801,9 @@ $ git log --oneline --graph
 <p>Why not import first? While the code still says <code>owner: external</code>, <code>dns-www</code> is not in <code>for_each</code>. An <code>import</code> block (in code, since 1.5) has no target in the configuration, so it fails. And if the <code>terraform import</code> command does get the record into state, the next plan/apply proposes to delete that very real record. Tried on this lab with 1.5.7, the command printed "Import successful!" but <code>terraform state list</code> did not show <code>dns-www</code>, so do not trust the success line on its own.</p>
 <p>Get the ID <em>before</em> you need it: in the lab it is in the <code>Creation complete ... [id=...]</code> line of the first apply (the one for <code>record["dns-www"]</code>, the name before PR 3; renaming keeps the ID); replace <code>&lt;id&gt;</code> with that value. With real DNS, use the resource address and the ID format your provider's documentation gives.</p>
 <pre><code class="language-bash">git switch -c undo-pr-4
-git revert --no-edit HEAD^2   &lt;span class="tok-comment"&gt;# HEAD is "Merge PR 4"; HEAD^2 is the PR 4 commit&lt;/span&gt;
+git revert --no-edit HEAD^2   # HEAD is "Merge PR 4"; HEAD^2 is the PR 4 commit
 cd tf
-terraform import 'terraform_data.dns["dns-www"]' &amp;lt;id&amp;gt;
+terraform import 'terraform_data.dns["dns-www"]' &lt;id&gt;
 terraform plan</code></pre>
 <p>To try it yourself, work on a copy of the whole lab folder (state included), so the Practice section later is not thrown off. A rehearsal on such a copy:</p>
 <div class="out">$ terraform import 'terraform_data.dns["dns-www"]' b1217be9-0a46-73bb-6f5c-9e4b48325b36
@@ -7682,9 +7682,9 @@ $ git log --oneline --graph
 <p>Vì sao không import trước? Khi mã còn ghi <code>owner: external</code>, <code>dns-www</code> không có trong <code>for_each</code>. Khối <code>import</code> (trong mã, từ 1.5) không có đích trong cấu hình nên báo lỗi. Còn nếu lệnh <code>terraform import</code> đưa được bản ghi vào state, plan/apply kế tiếp sẽ đề xuất xoá chính bản ghi thật đó. Thử trên lab này với 1.5.7, lệnh in "Import successful!" nhưng <code>terraform state list</code> không có <code>dns-www</code>, nên đừng tin riêng dòng báo thành công.</p>
 <p>Lấy ID <em>trước khi</em> cần đến nó: với lab, ID nằm trong dòng <code>Creation complete ... [id=...]</code> của lần apply đầu (dòng của <code>record["dns-www"]</code>, tên trước PR 3; đổi tên không đổi ID); thay <code>&lt;id&gt;</code> bằng giá trị đó. Với DNS thật, dùng địa chỉ resource và định dạng ID mà tài liệu provider quy định.</p>
 <pre><code class="language-bash">git switch -c undo-pr-4
-git revert --no-edit HEAD^2   &lt;span class="tok-comment"&gt;# HEAD đang là "Merge PR 4"; HEAD^2 là commit của PR 4&lt;/span&gt;
+git revert --no-edit HEAD^2   # HEAD đang là "Merge PR 4"; HEAD^2 là commit của PR 4
 cd tf
-terraform import 'terraform_data.dns["dns-www"]' &amp;lt;id&amp;gt;
+terraform import 'terraform_data.dns["dns-www"]' &lt;id&gt;
 terraform plan</code></pre>
 <p>Muốn tự thử thì làm trên một bản sao của cả thư mục lab (gồm cả state), để phần Thực hành phía sau không bị lệch. Kết quả diễn tập trên bản sao:</p>
 <div class="out">$ terraform import 'terraform_data.dns["dns-www"]' b1217be9-0a46-73bb-6f5c-9e4b48325b36

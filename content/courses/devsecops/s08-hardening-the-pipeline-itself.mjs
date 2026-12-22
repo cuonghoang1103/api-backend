@@ -1200,7 +1200,22 @@ MÔ PHỎNG — máy dò dấu hiệu tự viết, chỉ quét các dòng THÊM 
 <div class="callout warn"><p><strong>The limit of pinning:</strong> a SHA fixes the content of the <em>action</em>, not what the action downloads at run time (scripts, npm packages, Docker images). tj-actions downloaded a script while running. So pinning is necessary, not sufficient; reducing permissions (<a href="/courses/devsecops/learn?lessonSlug=dso-8-3-quyen">lesson 8.3</a>) and watching the runner's outbound connections (<a href="/courses/devsecops/learn?lessonSlug=dso-8-5-runner">lesson 8.5</a>) are the next two layers. How well a whole repo pins can be measured with OpenSSF Scorecard (<a href="/courses/devsecops/learn?lessonSlug=dso-8-6-scorecard">lesson 8.6</a>).</p></div>
 
 <h3>Set up the bench: type it yourself</h3>
-<p>Work in an empty folder. You need Node 22+, git, and <code>npm i js-yaml@4</code>. Create <code>wf/truoc.yml</code>, <code>wf/sau.yml</code> and <code>wf/that.yml</code> from the blocks above, copy the <code>.mjs</code>/<code>.sh</code> files and <code>dependabot.yml</code>, then run:</p>
+<p>Work in an empty folder. You need Node 22+, git, and <code>npm i js-yaml@4</code>. Create <code>wf/truoc.yml</code> and <code>wf/sau.yml</code> from the blocks above, and <code>wf/that.yml</code> from this block:</p>
+<pre><code class="language-yaml">name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci &amp;&amp; npm test</code></pre>
+<p>Copy the <code>.mjs</code>/<code>.sh</code> files and <code>dependabot.yml</code>, then run:</p>
 <pre><code class="language-bash">node 01-tag-doi.mjs
 node 02-quet-ghim.mjs wf/truoc.yml wf/sau.yml
 node 04-allowlist.mjs
@@ -1636,7 +1651,22 @@ MÔ PHỎNG — máy dò dấu hiệu tự viết, chỉ quét các dòng THÊM 
 <div class="callout warn"><p><strong>Giới hạn của ghim:</strong> SHA cố định nội dung của <em>action</em>, không cố định những thứ action tải về lúc chạy (script, gói npm, ảnh Docker). tj-actions tải một script khi chạy. Vì vậy ghim là điều kiện cần, không phải đủ; giảm quyền (<a href="/courses/devsecops/learn?lessonSlug=dso-8-3-quyen">bài 8.3</a>) và giám sát kết nối ra của runner (<a href="/courses/devsecops/learn?lessonSlug=dso-8-5-runner">bài 8.5</a>) là hai lớp tiếp theo. Mức ghim của cả kho đo được bằng OpenSSF Scorecard (<a href="/courses/devsecops/learn?lessonSlug=dso-8-6-scorecard">bài 8.6</a>).</p></div>
 
 <h3>Dựng bàn thử: tự gõ lại</h3>
-<p>Làm trong một thư mục trống. Cần Node 22+, git, và <code>npm i js-yaml@4</code>. Tạo <code>wf/truoc.yml</code>, <code>wf/sau.yml</code> và <code>wf/that.yml</code> từ các khối ở trên, chép các tệp <code>.mjs</code>/<code>.sh</code> và <code>dependabot.yml</code>, rồi chạy:</p>
+<p>Làm trong một thư mục trống. Cần Node 22+, git, và <code>npm i js-yaml@4</code>. Tạo <code>wf/truoc.yml</code>, <code>wf/sau.yml</code> từ các khối ở trên, và <code>wf/that.yml</code> từ khối này:</p>
+<pre><code class="language-yaml">name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci &amp;&amp; npm test</code></pre>
+<p>Chép các tệp <code>.mjs</code>/<code>.sh</code> và <code>dependabot.yml</code>, rồi chạy:</p>
 <pre><code class="language-bash">node 01-tag-doi.mjs
 node 02-quet-ghim.mjs wf/truoc.yml wf/sau.yml
 node 04-allowlist.mjs
@@ -2125,12 +2155,12 @@ secret của KHO: NPM_READ_TOKEN | secret của environment production: PROD_SSH
 </ul>
 <p>A "code owner" comes from a <code>CODEOWNERS</code> file: a file listing which paths are owned by whom. This is the most important trick of layer 3: make <code>.github/workflows/</code> reviewed by someone other than the person who writes the app.</p>
 <pre><code class="language-text"># CODEOWNERS (at the repository root or in .github/)
+*                    @labflow/dev
 /.github/workflows/  @labflow/bao-an
 /deploy.sh           @labflow/bao-an
 /.github/CODEOWNERS  @labflow/bao-an
-/CODEOWNERS          @labflow/bao-an
-*                    @labflow/dev</code></pre>
-<p>(That is the content of the <code>CODEOWNERS</code> file in the lesson folder; <code>@labflow/bao-an</code> is an imaginary team, replace it with your own team or person. The later line wins when two lines match one path, so putting <code>*</code> last is the intended order. The two <code>CODEOWNERS</code> lines protect the rules file itself: without them, anyone who can edit <code>CODEOWNERS</code> can delete the line guarding <code>.github/workflows/</code> in the same PR that person approves, i.e. remove the rule for themselves. Keep the line that matches where your file really lives: <code>.github/CODEOWNERS</code> or <code>CODEOWNERS</code> at the root.)</p>
+/CODEOWNERS          @labflow/bao-an</code></pre>
+<p>(That is the content of the <code>CODEOWNERS</code> file in the lesson folder; <code>@labflow/bao-an</code> is an imaginary team, replace it with your own team or person. The later line wins when two lines match one path, so the catch-all <code>*</code> must come FIRST and the special paths after it: put <code>*</code> last and it wins for every file, handing <code>.github/workflows/</code> to <code>@labflow/dev</code>. The two <code>CODEOWNERS</code> lines protect the rules file itself: without them, anyone who can edit <code>CODEOWNERS</code> can delete the line guarding <code>.github/workflows/</code> in the same PR with approval from any fellow dev, i.e. remove the rule for themselves. Keep the line that matches where your file really lives: <code>.github/CODEOWNERS</code> or <code>CODEOWNERS</code> at the root.)</p>
 <p>Now try the ruleset on eight situations. This is a <strong>simulation</strong>: it reads exactly the JSON file above and applies the rules, but it is not the real GitHub. It ignores real CODEOWNERS, merge queue and <code>bypass_mode</code>.</p>
 <pre><code class="language-javascript">// SIMULATION (not the real GitHub) — reads the very file ruleset-main.json (the shape of the rulesets REST API)
 // and applies the rules: deletion, non_fast_forward, pull_request, required_status_checks. Rules per the page
@@ -2224,7 +2254,7 @@ gh api repos/OWNER/REPO/rulesets --jq '.[] | {id, name, enforcement}'</code></pr
 <p>You need: Node 22 or newer, <code>actionlint</code> (install per the <a href="https://github.com/rhysd/actionlint" target="_blank" rel="noopener">official page</a>), <code>jq</code> (optional). The course's lab-setup lesson is <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">dso-0-1-lab</a>. All files for this lesson exist in the authoring folder, but you do not have that folder, so create your own:</p>
 <pre><code class="language-bash">mkdir -p labflow-8-3/wf &amp;&amp; cd labflow-8-3
 npm init -y
-npm install js-yaml
+npm install js-yaml@4
 # copy the code blocks above into files with these names:
 #   wf/truoc.yml  wf/sau.yml  wf/hong.yml  wf/rong.yml  wf/quen.yml
 #   wf/ke-xau-giu-env.yml  wf/ke-xau-bo-env.yml
@@ -2251,7 +2281,7 @@ node 04-ruleset.mjs</code></pre>
 <p>By your real setup, the GitHub Actions of cuongthai.com only run lint and typecheck; deployment is the <code>deploy-nha.sh</code> script run by hand from your home machine, and secrets live in <code>/opt/…/.env</code> on the VPS. That means <strong>no production secret is in GitHub today</strong>, so layer 2 has nothing yet to protect. What is worth doing right now, very cheap:</p>
 <ul>
 <li>Add <code>permissions: {}</code> at the top of the workflow and <code>contents: read</code> on the job that needs checkout. A few minutes, no effect on anyone.</li>
-<li>One ruleset for main: forbid force pushes and deletion, require the lint/typecheck checks to be green. Do not require "1 approval": when you work alone GitHub does not let you approve your own PR, so you would lock yourself out. <strong>Check the plan first:</strong> if the private repository is on the Free plan, the ruleset may not be available; then use branch protection (if your plan allows it) or make the repository public, but only after you are sure it contains nothing to hide.</li>
+<li>One ruleset for main: forbid force pushes and deletion. Requiring green lint/typecheck checks only fits once you go through PRs: that rule also rejects a direct push of a commit whose checks have not run yet, so a script that pushes straight to <code>main</code> would be blocked. Do not require "1 approval": when you work alone GitHub does not let you approve your own PR, so you would lock yourself out. <strong>Check the plan first:</strong> if the private repository is on the Free plan, the ruleset may not be available; then use branch protection (if your plan allows it) or make the repository public, but only after you are sure it contains nothing to hide.</li>
 </ul>
 <p>About the scheduled (cron) disk-cleanup job in your setup: if it uses an SSH key stored in GitHub, that is the first production secret living outside the VPS. At that point move the key into its own environment with a main-only branch rule; if it works some other way, no need. An environment with reviewers becomes worth it when: a second person also presses deploy, or deployment moves to run from Actions, or a customer asks for approval evidence. Until then, a VPS plus a hand-run script is an acceptable design: few secrets leave your machine, so there is little to protect.</p>
 
@@ -2712,12 +2742,12 @@ secret của KHO: NPM_READ_TOKEN | secret của environment production: PROD_SSH
 </ul>
 <p>"Chủ mã" (code owner) lấy từ tệp <code>CODEOWNERS</code>: một tệp liệt kê đường dẫn nào do ai chịu trách nhiệm. Đây là mẹo quan trọng nhất của lớp 3: bắt <code>.github/workflows/</code> do người khác với người viết app duyệt.</p>
 <pre><code class="language-text"># CODEOWNERS (đặt ở gốc kho hoặc .github/)
+*                    @labflow/dev
 /.github/workflows/  @labflow/bao-an
 /deploy.sh           @labflow/bao-an
 /.github/CODEOWNERS  @labflow/bao-an
-/CODEOWNERS          @labflow/bao-an
-*                    @labflow/dev</code></pre>
-<p>(Đó là nội dung của tệp <code>CODEOWNERS</code> trong thư mục bài; <code>@labflow/bao-an</code> là nhóm giả định, bạn thay bằng tên nhóm hoặc người thật của bạn. Dòng sau thắng dòng trước nếu cùng khớp một đường dẫn, nên dòng <code>*</code> đặt cuối cùng là đúng ý. Hai dòng <code>CODEOWNERS</code> là để bảo vệ chính tệp luật: nếu không có chúng, ai sửa được tệp <code>CODEOWNERS</code> thì xoá dòng bảo vệ <code>.github/workflows/</code> trong cùng một PR do người đó tự duyệt, tức tự gỡ luật cho mình. Giữ dòng nào khớp vị trí tệp thật của bạn: <code>.github/CODEOWNERS</code> hoặc <code>CODEOWNERS</code> ở gốc.)</p>
+/CODEOWNERS          @labflow/bao-an</code></pre>
+<p>(Đó là nội dung của tệp <code>CODEOWNERS</code> trong thư mục bài; <code>@labflow/bao-an</code> là nhóm giả định, bạn thay bằng tên nhóm hoặc người thật của bạn. Dòng sau thắng dòng trước nếu cùng khớp một đường dẫn, nên dòng chung <code>*</code> phải đứng ĐẦU, các đường dẫn riêng đứng sau: đặt <code>*</code> ở cuối thì nó thắng với mọi tệp, và <code>.github/workflows/</code> rơi về tay <code>@labflow/dev</code>. Hai dòng <code>CODEOWNERS</code> là để bảo vệ chính tệp luật: nếu không có chúng, ai sửa được tệp <code>CODEOWNERS</code> thì xoá dòng bảo vệ <code>.github/workflows/</code> trong cùng một PR chỉ cần một dev bất kỳ duyệt, tức tự gỡ luật cho mình. Giữ dòng nào khớp vị trí tệp thật của bạn: <code>.github/CODEOWNERS</code> hoặc <code>CODEOWNERS</code> ở gốc.)</p>
 <p>Giờ thử ruleset trên tám tình huống. Đây là <strong>mô phỏng</strong>: nó đọc đúng tệp JSON trên và áp quy tắc, nhưng không phải GitHub thật. Nó bỏ qua CODEOWNERS thật, merge queue và <code>bypass_mode</code>.</p>
 <pre><code class="language-javascript">// MÔ PHỎNG (không phải GitHub thật) — đọc CHÍNH tệp ruleset-main.json (hình dạng của REST API rulesets)
 // và áp các rule: deletion, non_fast_forward, pull_request, required_status_checks. Quy tắc theo trang
@@ -2811,7 +2841,7 @@ gh api repos/OWNER/REPO/rulesets --jq '.[] | {id, name, enforcement}'</code></pr
 <p>Cần: Node 22 trở lên, <code>actionlint</code> (cài theo <a href="https://github.com/rhysd/actionlint" target="_blank" rel="noopener">trang chính thức</a>), <code>jq</code> (tuỳ chọn). Bài dựng lab của khoá là <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">dso-0-1-lab</a>. Mọi tệp ở bài này có sẵn trên thư mục của bài soạn, nhưng bạn không có thư mục đó, nên tự tạo:</p>
 <pre><code class="language-bash">mkdir -p labflow-8-3/wf &amp;&amp; cd labflow-8-3
 npm init -y
-npm install js-yaml
+npm install js-yaml@4
 # chép các khối mã ở trên vào đúng tên tệp:
 #   wf/truoc.yml  wf/sau.yml  wf/hong.yml  wf/rong.yml  wf/quen.yml
 #   wf/ke-xau-giu-env.yml  wf/ke-xau-bo-env.yml
@@ -2838,7 +2868,7 @@ node 04-ruleset.mjs</code></pre>
 <p>Theo tình huống thật của bạn, GitHub Actions của cuongthai.com chỉ chạy lint và typecheck; deploy làm bằng script <code>deploy-nha.sh</code> chạy tay từ máy nhà, và bí mật ở <code>/opt/…/.env</code> trên VPS. Nghĩa là <strong>hiện không có bí mật production nào nằm trong GitHub</strong>, nên lớp 2 chưa có thứ để bảo vệ. Việc đáng làm ngay, rất rẻ:</p>
 <ul>
 <li>Thêm <code>permissions: {}</code> ở đầu workflow và <code>contents: read</code> ở job cần checkout. Mất vài phút, không ảnh hưởng ai.</li>
-<li>Một ruleset cho main: cấm force push và xoá nhánh, bắt check lint/typecheck xanh. Không bắt "cần 1 người duyệt": một người làm một mình thì GitHub không cho tự duyệt PR của chính mình, bạn sẽ tự khoá mình. <strong>Kiểm gói trước:</strong> nếu kho riêng tư ở gói Free thì ruleset có thể không bật được; khi đó dùng branch protection (nếu gói cho phép) hoặc đổi kho sang công khai, nhưng chỉ đổi sau khi chắc kho không chứa gì cần giấu.</li>
+<li>Một ruleset cho main: cấm force push và xoá nhánh. Luật "bắt check lint/typecheck xanh" chỉ hợp khi bạn đã đi qua PR: nó từ chối cả push thẳng một commit chưa chạy check, nên script đang đẩy thẳng lên <code>main</code> sẽ bị chặn. Không bắt "cần 1 người duyệt": một người làm một mình thì GitHub không cho tự duyệt PR của chính mình, bạn sẽ tự khoá mình. <strong>Kiểm gói trước:</strong> nếu kho riêng tư ở gói Free thì ruleset có thể không bật được; khi đó dùng branch protection (nếu gói cho phép) hoặc đổi kho sang công khai, nhưng chỉ đổi sau khi chắc kho không chứa gì cần giấu.</li>
 </ul>
 <p>Job dọn đĩa VPS theo lịch (cron) trong tình huống của bạn: nếu nó dùng khoá SSH lưu ở GitHub thì đó là bí mật production đầu tiên nằm ngoài VPS. Lúc đó đáng chuyển khoá vào một environment riêng cùng luật nhánh chỉ main; còn nếu nó chỉ chạy qua một đường khác thì không cần. Environment có người duyệt bắt đầu đáng khi: có người thứ hai cùng bấm deploy, hoặc deploy chuyển sang chạy từ Actions, hoặc khách hàng đòi bằng chứng duyệt. Cho tới lúc đó, một VPS cộng một script chạy tay vẫn là thiết kế chấp nhận được: ít bí mật ra ngoài máy bạn nên ít thứ để bảo vệ.</p>
 
@@ -2945,7 +2975,7 @@ node 04-ruleset.mjs</code></pre>
 <tr><td><code>github.event.comment.body</code>, <code>issue.title</code></td><td>anyone who comments or opens an issue</td><td>workflows triggered by <code>issue_comment</code> often hold a write token</td></tr>
 <tr><td><code>github.event.head_commit.message</code></td><td>the committer</td><td>multi-line, free-form commit message</td></tr>
 <tr><td><code>&#36;{{ }}</code> in the <code>script:</code> input of <code>actions/github-script</code></td><td>any field above</td><td><code>script:</code> is JavaScript; the text is substituted into the code before it runs, so a quote in a branch name closes the string and injects Node code</td></tr>
-<tr><td>text written to <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></td><td>any field above</td><td>the files are read line by line as <code>NAME=value</code>; a newline in outsider text adds a new line, for example setting <code>NODE_OPTIONS</code> for later steps</td></tr>
+<tr><td>text written to <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></td><td>any field above</td><td>the files are read line by line as <code>NAME=value</code>; a newline in outsider text adds a new line, for example setting <code>BASH_ENV</code> for later steps</td></tr>
 </tbody></table>
 
 <h3>See it: a branch name becomes a command, with real bash</h3>
@@ -3010,7 +3040,7 @@ tệp DA-BI-TIEM có tồn tại không? false</div>
 
 <h3>The fix: an intermediate environment variable</h3>
 <p>The rule: <strong>never put <code>&#36;{{ github.event.* }}</code> or <code>github.head_ref</code> in the body of <code>run:</code></strong>. Put it in <code>env:</code>, then use a quoted shell variable in the script. This is also what GitHub's documentation recommends (another way the docs mention: write a JavaScript action that takes the value as an argument).</p>
-<p>The table has two common injection points outside <code>run:</code> that are easy to miss. <strong>(1) The <code>script:</code> input of <code>actions/github-script</code></strong>: the fix is identical, put the value in <code>env:</code> and read <code>process.env.NHANH</code> in the JavaScript; do not paste the expression into <code>script:</code>. <strong>(2) <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></strong>: do not write untrusted data into these files. They are read line by line, so an attacker inserts a newline to set an extra variable such as <code>NODE_OPTIONS</code> and make a later step run their code. Note that passing the text through <code>env:</code> and then doing <code>echo "X=&#36;NHANH" &gt;&gt; "&#36;GITHUB_ENV"</code> is still dangerous, because now you are writing the data out as a configuration line yourself. If you must, check it against an allow-list (letters, digits, dashes, no newline) before writing.</p>
+<p>The table has two common injection points outside <code>run:</code> that are easy to miss. <strong>(1) The <code>script:</code> input of <code>actions/github-script</code></strong>: the fix is identical, put the value in <code>env:</code> and read <code>process.env.NHANH</code> in the JavaScript; do not paste the expression into <code>script:</code>. <strong>(2) <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></strong>: do not write untrusted data into these files. They are read line by line, so an attacker inserts a newline to set an extra variable such as <code>BASH_ENV</code> (a file bash loads before it runs a script) and make a later step run their code. GitHub does block setting <code>NODE_OPTIONS</code> this way, but only that one name. Note that passing the text through <code>env:</code> and then doing <code>echo "X=&#36;NHANH" &gt;&gt; "&#36;GITHUB_ENV"</code> is still dangerous, because now you are writing the data out as a configuration line yourself. If you must, check it against an allow-list (letters, digits, dashes, no newline) before writing.</p>
 <pre><code class="language-yaml"># Illustration (not part of this lesson's real runs)
 # WRONG: the expression sits inside JavaScript text
 - uses: actions/github-script@v7
@@ -3417,7 +3447,7 @@ sai-nhanh.yml      trigger=pull_request  -&gt;  2 vấn đề
 <tr><td><code>github.event.comment.body</code>, <code>issue.title</code></td><td>bất kỳ ai bình luận/mở issue</td><td>workflow kích hoạt bằng <code>issue_comment</code> thường có token ghi</td></tr>
 <tr><td><code>github.event.head_commit.message</code></td><td>người commit</td><td>commit message nhiều dòng, tự do</td></tr>
 <tr><td><code>&#36;{{ }}</code> trong tham số <code>script:</code> của <code>actions/github-script</code></td><td>bất kỳ trường nào ở trên</td><td><code>script:</code> là mã JavaScript; chữ được thay vào văn bản mã trước khi chạy, nên dấu nháy trong tên nhánh đóng chuỗi và chèn lệnh Node</td></tr>
-<tr><td>chữ ghi vào <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></td><td>bất kỳ trường nào ở trên</td><td>tệp đọc theo dòng <code>TÊN=giá trị</code>; ký tự xuống dòng trong chữ lạ thêm được dòng mới, ví dụ đặt <code>NODE_OPTIONS</code> cho các bước sau</td></tr>
+<tr><td>chữ ghi vào <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></td><td>bất kỳ trường nào ở trên</td><td>tệp đọc theo dòng <code>TÊN=giá trị</code>; ký tự xuống dòng trong chữ lạ thêm được dòng mới, ví dụ đặt <code>BASH_ENV</code> cho các bước sau</td></tr>
 </tbody></table>
 
 <h3>Thấy tận mắt: tên nhánh thành lệnh, bằng bash thật</h3>
@@ -3482,7 +3512,7 @@ tệp DA-BI-TIEM có tồn tại không? false</div>
 
 <h3>Cách vá: biến môi trường trung gian</h3>
 <p>Quy tắc: <strong>không bao giờ đặt <code>&#36;{{ github.event.* }}</code> hay <code>github.head_ref</code> vào thân <code>run:</code></strong>. Đặt nó vào <code>env:</code>, rồi trong script dùng biến shell có nháy kép. Đó cũng là cách tài liệu GitHub khuyên (cách khác tài liệu nêu: viết một action JavaScript nhận giá trị làm tham số).</p>
-<p>Bảng trên có hai chỗ tiêm hay gặp mà không nằm trong <code>run:</code>, nên dễ bị bỏ sót. <strong>(1) <code>script:</code> của <code>actions/github-script</code></strong>: cách vá giống hệt, đặt vào <code>env:</code> rồi đọc <code>process.env.NHANH</code> trong mã JavaScript, đừng dán biểu thức vào <code>script:</code>. <strong>(2) <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></strong>: đừng ghi dữ liệu không tin cậy vào hai tệp này. Chúng đọc theo từng dòng, nên kẻ xấu chèn ký tự xuống dòng để đặt thêm biến như <code>NODE_OPTIONS</code> và khiến bước sau chạy mã của họ. Lưu ý: đưa chữ lạ qua <code>env:</code> rồi <code>echo "X=&#36;NHANH" &gt;&gt; "&#36;GITHUB_ENV"</code> vẫn nguy hiểm, vì lúc này biến là dữ liệu mà bạn tự ghi thành dòng lệnh cấu hình. Nếu bắt buộc, kiểm bằng danh sách cho phép (chỉ chữ, số, gạch, không xuống dòng) trước khi ghi.</p>
+<p>Bảng trên có hai chỗ tiêm hay gặp mà không nằm trong <code>run:</code>, nên dễ bị bỏ sót. <strong>(1) <code>script:</code> của <code>actions/github-script</code></strong>: cách vá giống hệt, đặt vào <code>env:</code> rồi đọc <code>process.env.NHANH</code> trong mã JavaScript, đừng dán biểu thức vào <code>script:</code>. <strong>(2) <code>&#36;GITHUB_ENV</code> / <code>&#36;GITHUB_OUTPUT</code></strong>: đừng ghi dữ liệu không tin cậy vào hai tệp này. Chúng đọc theo từng dòng, nên kẻ xấu chèn ký tự xuống dòng để đặt thêm biến như <code>BASH_ENV</code> (tệp mà bash nạp trước khi chạy script) và khiến bước sau chạy mã của họ. GitHub có chặn đặt <code>NODE_OPTIONS</code> bằng đường này, nhưng chỉ chặn đúng tên đó. Lưu ý: đưa chữ lạ qua <code>env:</code> rồi <code>echo "X=&#36;NHANH" &gt;&gt; "&#36;GITHUB_ENV"</code> vẫn nguy hiểm, vì lúc này biến là dữ liệu mà bạn tự ghi thành dòng lệnh cấu hình. Nếu bắt buộc, kiểm bằng danh sách cho phép (chỉ chữ, số, gạch, không xuống dòng) trước khi ghi.</p>
 <pre><code class="language-yaml"># Minh hoạ (không nằm trong các lần chạy thật của bài)
 # SAI: biểu thức nằm trong văn bản JavaScript
 - uses: actions/github-script@v7
@@ -4217,7 +4247,7 @@ DRY-RUN: rm -rf -- /srv/job/job-2</div>
 <p>The wrong version's three mistakes are common in real runner scripts: <code>cd</code> without checking for failure (if the directory is missing, the next commands run somewhere unexpected), unquoted variables, and <code>rm -rf $VAR/*</code> where an empty variable becomes <code>rm -rf /*</code>. The fixes in the right version: <code>set -euo pipefail</code>, double quotes around every variable, and <code>"&#36;{dir:?}"</code> so the script stops instead of deleting the wrong thing.</p>
 <p>Two more technical points for real work (check the official self-hosted runner pages, because details can change):</p>
 <ul>
-<li><strong>The registration token is short-lived.</strong> Get it with the REST API that creates a repository registration token; do not save it to a file or leave it in your shell history.</li>
+<li><strong>The registration token is short-lived.</strong> Get it with the REST API that creates a repository registration token; do not save it to a file or leave it in your shell history. Creating it needs repository admin rights, so do not leave an admin <code>gh</code> login under the OS user that runs the jobs: any job could read it. Fetch the token under a different user or on another machine and hand over only the short-lived value.</li>
 <li><strong>A just-in-time (JIT) runner</strong> is the newer way: you call the API to create a JIT configuration for exactly one runner, then run <code>./run.sh --jitconfig</code> with it. The runner accepts one job and needs no separate <code>config.sh</code> step. Autoscaling systems commonly use this.</li>
 </ul>
 <pre><code class="language-bash"># Commands for you to type on YOUR repository (needs gh logged in, and admin rights on the repository).
@@ -4283,7 +4313,7 @@ jobs:
           persist-credentials: false
       - run: npm ci
       - run: npm test</code></pre>
-<p>Both workflows above passed the real actionlint (see the output in the earlier section: exit code 0). The <code>allowed-endpoints</code> list here is only an example for a simple npm build; your real list must come from audit mode. Harden-Runner is itself third-party code running at the very top of the job, so it must be pinned by SHA and its terms read like any other action (<a href="/courses/devsecops/learn?lessonSlug=dso-8-2-ghim-action">lesson 8.2</a>). Note: its README says self-hosted runners/ARC need their Enterprise plan; without it the step runs but monitors nothing. For self-hosted runners, egress still has to be handled by your own firewall.</p>
+<p>Both workflows above passed the real actionlint (see the output in the earlier section: exit code 0). The <code>allowed-endpoints</code> list here is only an example for a simple npm build; your real list must come from audit mode. Harden-Runner is itself third-party code running at the very top of the job, so it must be pinned by SHA and its terms read like any other action (<a href="/courses/devsecops/learn?lessonSlug=dso-8-2-ghim-action">lesson 8.2</a>). Note: its README says the free tier covers only <strong>public</strong> repositories on GitHub-hosted runners; private repositories and self-hosted runners/ARC need the paid Enterprise plan (on a self-hosted runner without the plan, the step runs but monitors nothing). For self-hosted runners, egress still has to be handled by your own firewall.</p>
 <p><strong>Back to R3–R5 of the simulated scan.</strong> Now that you know Harden-Runner, you can read the remaining three rules. R3 catches a workflow on a hosted runner whose first step is NOT Harden-Runner, so egress is free (this is the shape of every ordinary workflow, so R3 is only "information" level):</p>
 <pre><code class="language-yaml">name: ci-hosted-khong-harden
 on:
@@ -4451,7 +4481,7 @@ danh sách cho phép (allowed-endpoints): registry.example.test
 <p>Right now cuongthai.com has <strong>no self-hosted runner at all</strong>. GitHub Actions only runs lint and typecheck (so it sits on GitHub's runners, a new machine per job). Building Docker images is something you do by hand on the home machine (12 cores, 31 GB), push the image to a registry, and the VPS pulls it and swaps containers, using the script <code>deploy-nha.sh</code>. The reason you build at home is clear: building on the VPS was once killed by the operating system for running out of RAM (exit 137) and the build cache once swelled to 7.6 GB on the same disk as PostgreSQL.</p>
 <p>Notable: the home machine already <em>is</em> a "runner" in the practical sense. It has the right to push images to the registry, and it is also the dev machine. On 10/10/2026, running tests on a personal machine with a real R2 key left junk in the production bucket (98 files cleaned by hand). Use that incident as a yardstick: the home machine holds real keys, so a <em>stranger's</em> code must never run on it.</p>
 <ul>
-<li><strong>When a VPS + script is still enough:</strong> only you push, nobody outside opens PRs that run CI, and the build is run by hand with a script. No self-hosted runner means nothing to harden. A worthwhile, almost free step now: turn on Harden-Runner in <code>audit</code> mode in the existing lint workflow for a week, see which hosts the job really connects to, then consider switching to <code>block</code>.</li>
+<li><strong>When a VPS + script is still enough:</strong> only you push, nobody outside opens PRs that run CI, and the build is run by hand with a script. No self-hosted runner means nothing to harden. A worthwhile step now, free only if the repository is public (a private one needs their paid plan): turn on Harden-Runner in <code>audit</code> mode in the existing lint workflow for a week, see which hosts the job really connects to, then consider switching to <code>block</code>.</li>
 <li><strong>When it is worth turning the home machine into a runner</strong> (so a push builds automatically): only for your own events (a <code>push</code> of a tag, <code>workflow_dispatch</code>, like <code>release-self-hosted.yml</code> above), the repository accepts no PR on that label, an ephemeral runner inside its own VM or container, no mounted home directory, no real <code>.env</code>, no sharing of the dev machine's Docker daemon. A side benefit: a CI job by default checks out exactly the commit that triggered it, which matches the lesson of pinning the SHA after the 23/09/2026 incident.</li>
 <li><strong>Thresholds to change your mind:</strong> when outsiders open PRs that run CI, when you want the runner inside a private network, or when a customer asks for evidence of egress control.</li>
 </ul>
@@ -4469,7 +4499,7 @@ danh sách cho phép (allowed-endpoints): registry.example.test
 <pre><code class="language-bash">brew install actionlint zizmor shellcheck   # macOS
 actionlint --version ; zizmor --version ; shellcheck --version
 mkdir -p lab85/wf &amp;&amp; cd lab85              # create the lab folder; paste files per the list just below
-npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml   # ONLY file 02 needs js-yaml; the other .mjs files use built-in Node</code></pre>
+npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml@4   # ONLY file 02 needs js-yaml; the other .mjs files use built-in Node</code></pre>
 <p>All the code is in this lesson; copy each block verbatim into the file name below. The final <code>lab85/</code> tree looks like this, followed by a table of which file needs what:</p>
 <pre><code class="language-text">lab85/
 ├── 01-may-quet.sh
@@ -4480,7 +4510,7 @@ npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml   # ONLY file 02 needs 
 ├── 04-vong-doi-runner.mjs
 ├── 05-chan-ra.mjs           (must sit NEXT TO 05b)
 ├── 05b-buoc-build.mjs       (must sit NEXT TO 05)
-├── node_modules/            (created by npm install js-yaml)
+├── node_modules/            (created by npm install js-yaml@4)
 └── wf/
     ├── actionlint.yaml
     ├── pr-tren-self-hosted.yml
@@ -4499,7 +4529,11 @@ npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml   # ONLY file 02 needs 
 <tr><td><code>05-chan-ra.mjs</code> + <code>05b-buoc-build.mjs</code></td><td>only built-in Node</td><td>two files side by side; uses ports 20351–20353 on 127.0.0.1</td></tr>
 </tbody></table>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine already has these tools but yours may not) — on your machine you should see:</strong> the three <code>--version</code> commands print version numbers (not "command not found"). The authoring machine uses actionlint 1.7.12, zizmor 1.33.1, shellcheck 0.11.0; other versions print slightly different text but the same idea. <strong>Done when:</strong> all three print a version number.</p></div>
-<p>Then create the files <code>wf/pr-tren-self-hosted.yml</code>, <code>wf/release-self-hosted.yml</code>, <code>wf/actionlint.yaml</code> (declare the label <code>build-nha</code> as described) and run:</p>
+<p>Then create the files <code>wf/pr-tren-self-hosted.yml</code>, <code>wf/release-self-hosted.yml</code>, <code>wf/actionlint.yaml</code> (it declares the label <code>build-nha</code>, content below):</p>
+<pre><code class="language-yaml">self-hosted-runner:
+  labels:
+    - build-nha</code></pre>
+<p>Then run:</p>
 <pre><code class="language-bash">cd wf
 actionlint -config-file actionlint.yaml *.yml ; echo "actionlint: $?"
 zizmor --offline --persona auditor pr-tren-self-hosted.yml | grep -E "^(error|warning|note|info|help)"
@@ -4908,7 +4942,7 @@ DRY-RUN: rm -rf -- /srv/job/job-2</div>
 <p>Ba lỗi của bản sai là loại lỗi thật hay gặp trong script quản runner: <code>cd</code> không kiểm lỗi (nếu thư mục không có, lệnh sau chạy ở chỗ không ngờ), biến không đặt dấu nháy, và <code>rm -rf $VAR/*</code> với biến rỗng thành <code>rm -rf /*</code>. Cách sửa trong bản đúng: <code>set -euo pipefail</code>, nháy kép mọi biến, và <code>"&#36;{dir:?}"</code> để script dừng thay vì xoá nhầm.</p>
 <p>Còn hai điểm kỹ thuật cần biết khi làm thật (đối chiếu trang tài liệu chính thức về self-hosted runner, vì chi tiết có thể đổi):</p>
 <ul>
-<li><strong>Token đăng ký sống ngắn.</strong> Lấy bằng REST API tạo registration token của kho; đừng lưu vào tệp, đừng để nó trong lịch sử shell.</li>
+<li><strong>Token đăng ký sống ngắn.</strong> Lấy bằng REST API tạo registration token của kho; đừng lưu vào tệp, đừng để nó trong lịch sử shell. Lệnh tạo token cần quyền quản trị kho, nên đừng để <code>gh</code> đăng nhập quyền quản trị dưới chính người dùng hệ điều hành chạy job: job nào cũng đọc được nó. Hãy lấy token bằng người dùng khác hoặc máy khác, rồi chỉ chuyển giá trị sống ngắn sang.</li>
 <li><strong>Just-in-time (JIT) runner</strong> (runner "vừa đúng lúc") là cách mới hơn: bạn gọi API tạo cấu hình JIT cho đúng một runner, rồi chạy <code>./run.sh --jitconfig</code> với cấu hình đó. Runner chỉ nhận một job và không cần bước <code>config.sh</code> riêng. Các hệ tự co giãn thường dùng cách này.</li>
 </ul>
 <pre><code class="language-bash"># Lệnh cho bạn gõ trên kho CỦA BẠN (cần gh đã đăng nhập, và quyền quản trị kho).
@@ -4974,7 +5008,7 @@ jobs:
           persist-credentials: false
       - run: npm ci
       - run: npm test</code></pre>
-<p>Hai workflow trên đã qua actionlint thật (xem output ở mục trước: mã thoát 0). Danh sách <code>allowed-endpoints</code> ở đây chỉ là ví dụ cho một build npm đơn giản; danh sách thật của bạn phải lấy từ chế độ audit. Harden-Runner cũng là mã bên thứ ba chạy ngay đầu job, nên chính nó phải được ghim SHA và đọc điều khoản như mọi action khác (<a href="/courses/devsecops/learn?lessonSlug=dso-8-2-ghim-action">bài 8.2</a>). Lưu ý: README ghi runner tự host/ARC cần gói Enterprise của họ; không có gói thì bước đó chạy mà không giám sát gì. Với runner tự host, chiều ra vẫn phải do tường lửa của bạn lo.</p>
+<p>Hai workflow trên đã qua actionlint thật (xem output ở mục trước: mã thoát 0). Danh sách <code>allowed-endpoints</code> ở đây chỉ là ví dụ cho một build npm đơn giản; danh sách thật của bạn phải lấy từ chế độ audit. Harden-Runner cũng là mã bên thứ ba chạy ngay đầu job, nên chính nó phải được ghim SHA và đọc điều khoản như mọi action khác (<a href="/courses/devsecops/learn?lessonSlug=dso-8-2-ghim-action">bài 8.2</a>). Lưu ý: README ghi tầng miễn phí chỉ dành cho kho <strong>công khai</strong> chạy trên runner của GitHub; kho riêng tư và runner tự host/ARC cần gói Enterprise trả phí (trên runner tự host mà không có gói, bước đó chạy nhưng không giám sát gì). Với runner tự host, chiều ra vẫn phải do tường lửa của bạn lo.</p>
 <p><strong>Quay lại R3–R5 của bản quét mô phỏng.</strong> Giờ đã biết Harden-Runner, bạn đọc được ba quy tắc còn lại. R3 bắt workflow chạy trên runner hosted mà bước đầu KHÔNG phải Harden-Runner, tức chiều ra để tự do (đây là hình dạng của mọi workflow thông thường, nên R3 chỉ là mức "thông tin"):</p>
 <pre><code class="language-yaml">name: ci-hosted-khong-harden
 on:
@@ -5142,7 +5176,7 @@ danh sách cho phép (allowed-endpoints): registry.example.test
 <p>Hiện tại cuongthai.com <strong>không có runner tự host nào</strong>. GitHub Actions chỉ chạy lint và typecheck (nên nằm trên runner của GitHub, mỗi job một máy mới). Việc build ảnh Docker là bạn làm tay ở máy nhà (12 nhân, 31 GB), đẩy ảnh lên registry rồi VPS kéo về và tráo, bằng script <code>deploy-nha.sh</code>. Lý do bạn build ở nhà đã rõ: build trên VPS từng bị hệ điều hành giết vì hết RAM (exit 137) và cache build từng phình 7,6 GB trên chính đĩa chứa PostgreSQL.</p>
 <p>Điều đáng chú ý: máy nhà đã <em>là</em> một "runner" theo nghĩa thực tế. Nó có quyền đẩy ảnh lên registry, và nó cũng là máy dev. Ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 thật đã để rác trên bucket production (phải dọn tay 98 tệp). Hãy dùng sự cố đó làm thước đo: máy nhà giữ khoá thật, nên mã của <em>người lạ</em> không bao giờ được chạy trên đó.</p>
 <ul>
-<li><strong>Khi nào VPS + script vẫn đủ:</strong> chỉ mình bạn push, không ai ngoài mở PR chạy CI, build chạy tay bằng script. Không có runner tự host nghĩa là không có gì để siết. Việc đáng làm ngay, gần như miễn phí: bật Harden-Runner ở chế độ <code>audit</code> trong workflow lint hiện có một tuần, xem các host job thật sự nối tới, rồi cân nhắc chuyển sang <code>block</code>.</li>
+<li><strong>Khi nào VPS + script vẫn đủ:</strong> chỉ mình bạn push, không ai ngoài mở PR chạy CI, build chạy tay bằng script. Không có runner tự host nghĩa là không có gì để siết. Việc đáng làm ngay, chỉ miễn phí khi kho công khai (kho riêng tư cần gói trả phí của họ): bật Harden-Runner ở chế độ <code>audit</code> trong workflow lint hiện có một tuần, xem các host job thật sự nối tới, rồi cân nhắc chuyển sang <code>block</code>.</li>
 <li><strong>Khi nào mới đáng biến máy nhà thành runner</strong> (để push là tự build): chỉ cho sự kiện của riêng bạn (<code>push</code> thẻ, <code>workflow_dispatch</code>, như <code>release-self-hosted.yml</code> ở trên), kho không nhận PR chạy trên nhãn đó, runner ephemeral chạy trong VM hoặc container riêng, không mount thư mục nhà, không có <code>.env</code> thật, không dùng chung Docker daemon của máy dev. Một lợi thế phụ: job CI mặc định checkout đúng commit đã kích hoạt nó, đúng bài học chốt SHA sau sự cố 23/09/2026.</li>
 <li><strong>Ngưỡng đổi ý:</strong> khi có người ngoài mở PR chạy CI, khi muốn đưa runner vào mạng riêng, hoặc khi khách hàng yêu cầu bằng chứng kiểm soát chiều ra.</li>
 </ul>
@@ -5160,7 +5194,7 @@ danh sách cho phép (allowed-endpoints): registry.example.test
 <pre><code class="language-bash">brew install actionlint zizmor shellcheck   # macOS
 actionlint --version ; zizmor --version ; shellcheck --version
 mkdir -p lab85/wf &amp;&amp; cd lab85              # tạo thư mục lab; dán tệp theo danh sách ngay dưới
-npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml   # CHỈ tệp 02 cần js-yaml; các tệp .mjs khác dùng Node có sẵn</code></pre>
+npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml@4   # CHỈ tệp 02 cần js-yaml; các tệp .mjs khác dùng Node có sẵn</code></pre>
 <p>Toàn bộ mã nằm ngay trong bài này; chép nguyên văn từng khối vào đúng tên tệp dưới đây. Cây thư mục <code>lab85/</code> cuối cùng trông như sau, rồi đến bảng tệp nào cần gì:</p>
 <pre><code class="language-text">lab85/
 ├── 01-may-quet.sh
@@ -5171,7 +5205,7 @@ npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml   # CHỈ tệp 02 cầ
 ├── 04-vong-doi-runner.mjs
 ├── 05-chan-ra.mjs           (phải nằm CẠNH 05b)
 ├── 05b-buoc-build.mjs       (phải nằm CẠNH 05)
-├── node_modules/            (do npm install js-yaml tạo ra)
+├── node_modules/            (do npm install js-yaml@4 tạo ra)
 └── wf/
     ├── actionlint.yaml
     ├── pr-tren-self-hosted.yml
@@ -5190,7 +5224,11 @@ npm init -y &gt;/dev/null &amp;&amp; npm install js-yaml   # CHỈ tệp 02 cầ
 <tr><td><code>05-chan-ra.mjs</code> + <code>05b-buoc-build.mjs</code></td><td>chỉ Node có sẵn</td><td>hai tệp cạnh nhau; dùng cổng 20351–20353 trên 127.0.0.1</td></tr>
 </tbody></table>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn đã cài sẵn các công cụ này nhưng máy bạn thì chưa chắc) — trên máy bạn, cần thấy:</strong> ba lệnh <code>--version</code> in số phiên bản (không phải "command not found"). Máy soạn dùng actionlint 1.7.12, zizmor 1.33.1, shellcheck 0.11.0; bản khác in chữ hơi khác nhưng ý giống. <strong>Đạt khi:</strong> cả ba in được số phiên bản.</p></div>
-<p>Rồi tạo các tệp <code>wf/pr-tren-self-hosted.yml</code>, <code>wf/release-self-hosted.yml</code>, <code>wf/actionlint.yaml</code> (khai nhãn <code>build-nha</code> như đã nêu) và chạy:</p>
+<p>Rồi tạo các tệp <code>wf/pr-tren-self-hosted.yml</code>, <code>wf/release-self-hosted.yml</code>, <code>wf/actionlint.yaml</code> (khai nhãn <code>build-nha</code>, nội dung ngay dưới):</p>
+<pre><code class="language-yaml">self-hosted-runner:
+  labels:
+    - build-nha</code></pre>
+<p>Rồi chạy:</p>
 <pre><code class="language-bash">cd wf
 actionlint -config-file actionlint.yaml *.yml ; echo "actionlint: $?"
 zizmor --offline --persona auditor pr-tren-self-hosted.yml | grep -E "^(error|warning|note|info|help)"
@@ -5559,10 +5597,10 @@ exit code = 1</div>
 </ol>
 
 <h3>Code to build the lab (no <code>chay/</code> folder needed)</h3>
-<p>Every file used in the walk-through is right below, so you can build it in an empty folder. You need Node.js 18 or newer; <code>actionlint</code> is only needed if you want step 2 (install it from github.com/rhysd/actionlint). Create the folder and install js-yaml:</p>
+<p>Every file used in the walk-through is right below, so you can build it in an empty folder. You need Node.js 22 or newer; <code>actionlint</code> is only needed if you want step 2 (install it from github.com/rhysd/actionlint). Create the folder and install js-yaml:</p>
 <pre><code class="language-bash">mkdir lab-scorecard &amp;&amp; cd lab-scorecard
 npm init -y
-npm install js-yaml</code></pre>
+npm install js-yaml@4</code></pre>
 <p><strong>(a) The two practice repositories.</strong> Save the next block as <code>00-dung-kho.sh</code> and run <code>bash 00-dung-kho.sh</code>. It creates 13 files: <code>repo-truoc</code> (two workflows, <code>Dockerfile</code>, <code>LICENSE</code>, <code>package.json</code>, and <code>tools/helper.bin</code>, a fake binary made of the first 16 bytes of an ELF file) and <code>repo-sau</code> (the fixed <code>ci.yml</code>, <code>codeql.yml</code>, <code>dependabot.yml</code>, <code>SECURITY.md</code>, a digest-pinned <code>Dockerfile</code>, <code>LICENSE</code>, <code>package.json</code>). Note that <code>repo-sau</code> has no <code>pr-comment.yml</code>: the "fix" for that file is to delete it, because the workflow does not need the base repository's privileges.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Build the two practice repos repo-truoc / repo-sau in the current directory (run once).
@@ -5765,7 +5803,7 @@ export function chay(thuMuc) {
 }</code></pre>
 <pre><code class="language-javascript">import { chay, TRONG_SO, BO_QUA } from './mo-phong.mjs';
 import path from 'node:path';
-const goc = path.dirname(new URL(import.meta.url).pathname);
+const goc = import.meta.dirname;
 console.log('MÔ PHỎNG (không phải Scorecard thật) — quy tắc theo https://github.com/ossf/scorecard/blob/main/docs/checks.md; công thức điểm từng kiểm tra đã đơn giản hoá, trọng số theo README');
 for (const ten of ['repo-truoc', 'repo-sau']) {
   const { ketQua, tongDiem } = chay(path.join(goc, ten));
@@ -5776,7 +5814,7 @@ for (const ten of ['repo-truoc', 'repo-sau']) {
 console.log(&#96;&#92;nBỎ QUA (&#36;{BO_QUA.length}, cần API GitHub/lịch sử/dịch vụ ngoài): &#36;{BO_QUA.join(', ')}&#96;);</code></pre>
 <pre><code class="language-javascript">import { chay, TRONG_SO } from './mo-phong.mjs';
 import path from 'node:path';
-const goc = path.dirname(new URL(import.meta.url).pathname);
+const goc = import.meta.dirname;
 const { ketQua, tongDiem } = chay(path.join(goc, 'repo-truoc'));
 const sw = ketQua.reduce((s, k) =&gt; s + TRONG_SO[k.rui_ro], 0);
 const bac = { Critical: 0, High: 1, Medium: 2, Low: 3 };
@@ -5826,7 +5864,7 @@ echo "--- wf/scorecard.yml + wf/scorecard-rieng.yml"
 actionlint -no-color wf/scorecard.yml wf/scorecard-rieng.yml &amp;&amp; echo "(không lỗi)"</code></pre>
 <pre><code class="language-javascript">import fs from 'node:fs';
 import yaml from 'js-yaml';
-const d = new URL('./wf/', import.meta.url).pathname;
+const d = import.meta.dirname + '/wf/';
 for (const t of ['scorecard.yml', 'scorecard-rieng.yml']) {
   const w = yaml.load(fs.readFileSync(d + t, 'utf8'));
   const job = Object.values(w.jobs)[0];
@@ -5839,9 +5877,9 @@ for (const t of ['scorecard.yml', 'scorecard-rieng.yml']) {
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Build the lab from the "Code to build the lab" section: create the folder, <code>npm install js-yaml</code>, run <code>bash 00-dung-kho.sh</code>, then save <code>mo-phong.mjs</code>, <code>02-do-truoc-sau.mjs</code> and <code>03-thu-tu-sua.mjs</code>. If you have the <code>chay/dso-8-6-scorecard/</code> folder, just copy it.</li>
+<li>Build the lab from the "Code to build the lab" section: create the folder, <code>npm install js-yaml@4</code>, run <code>bash 00-dung-kho.sh</code>, then save <code>mo-phong.mjs</code>, <code>02-do-truoc-sau.mjs</code> and <code>03-thu-tu-sua.mjs</code>. If you have the <code>chay/dso-8-6-scorecard/</code> folder, just copy it.</li>
 <li>Run <code>node 02-do-truoc-sau.mjs</code> and note the aggregate of the bad repo.</li>
-<li>Starting from the bad repo, fix only <strong>Dangerous-Workflow</strong> (delete <code>pr-comment.yml</code> or use an intermediate variable), run again, note the score.</li>
+<li>Starting from the bad repo, fix only <strong>Dangerous-Workflow</strong> (delete <code>pr-comment.yml</code> <strong>and</strong> move the PR title in <code>ci.yml</code> into an <code>env:</code> variable; doing only one leaves the check at 0), run again, note the score.</li>
 <li>Fix the rest in the order printed by <code>03-thu-tu-sua.mjs</code>, noting the score after each fix.</li>
 <li>If you own a public repository: run <code>scorecard --repo=github.com/OWNER/REPO --show-details</code> and pick the three checks that lost the most points.</li>
 </ol><p><strong>Done when:</strong> you have a table "aggregate score after each fix" and can explain why Dangerous-Workflow is first on the list.</p></div>
@@ -6178,10 +6216,10 @@ exit code = 1</div>
 </ol>
 
 <h3>Mã để dựng lab (không cần thư mục <code>chay/</code>)</h3>
-<p>Mọi tệp của phần chạy thử đều nằm ngay dưới đây, nên bạn tự dựng được trong một thư mục trống. Cần Node.js 18 trở lên; <code>actionlint</code> chỉ cần nếu muốn làm bước 2 (cài theo trang github.com/rhysd/actionlint). Gõ lệnh sau để tạo thư mục và cài js-yaml:</p>
+<p>Mọi tệp của phần chạy thử đều nằm ngay dưới đây, nên bạn tự dựng được trong một thư mục trống. Cần Node.js 22 trở lên; <code>actionlint</code> chỉ cần nếu muốn làm bước 2 (cài theo trang github.com/rhysd/actionlint). Gõ lệnh sau để tạo thư mục và cài js-yaml:</p>
 <pre><code class="language-bash">mkdir lab-scorecard &amp;&amp; cd lab-scorecard
 npm init -y
-npm install js-yaml</code></pre>
+npm install js-yaml@4</code></pre>
 <p><strong>(a) Hai kho thực hành.</strong> Lưu khối sau thành <code>00-dung-kho.sh</code>, chạy <code>bash 00-dung-kho.sh</code>. Nó tạo 13 tệp: <code>repo-truoc</code> (hai workflow, <code>Dockerfile</code>, <code>LICENSE</code>, <code>package.json</code>, và <code>tools/helper.bin</code>, một tệp nhị phân giả gồm 16 byte đầu của tệp ELF) và <code>repo-sau</code> (<code>ci.yml</code> đã sửa, <code>codeql.yml</code>, <code>dependabot.yml</code>, <code>SECURITY.md</code>, <code>Dockerfile</code> ghim digest, <code>LICENSE</code>, <code>package.json</code>). Lưu ý <code>repo-sau</code> không có <code>pr-comment.yml</code>: bản "sửa" của tệp đó là xoá nó đi, vì workflow này không cần quyền của kho gốc.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Build the two practice repos repo-truoc / repo-sau in the current directory (run once).
@@ -6384,7 +6422,7 @@ export function chay(thuMuc) {
 }</code></pre>
 <pre><code class="language-javascript">import { chay, TRONG_SO, BO_QUA } from './mo-phong.mjs';
 import path from 'node:path';
-const goc = path.dirname(new URL(import.meta.url).pathname);
+const goc = import.meta.dirname;
 console.log('MÔ PHỎNG (không phải Scorecard thật) — quy tắc theo https://github.com/ossf/scorecard/blob/main/docs/checks.md; công thức điểm từng kiểm tra đã đơn giản hoá, trọng số theo README');
 for (const ten of ['repo-truoc', 'repo-sau']) {
   const { ketQua, tongDiem } = chay(path.join(goc, ten));
@@ -6395,7 +6433,7 @@ for (const ten of ['repo-truoc', 'repo-sau']) {
 console.log(&#96;&#92;nBỎ QUA (&#36;{BO_QUA.length}, cần API GitHub/lịch sử/dịch vụ ngoài): &#36;{BO_QUA.join(', ')}&#96;);</code></pre>
 <pre><code class="language-javascript">import { chay, TRONG_SO } from './mo-phong.mjs';
 import path from 'node:path';
-const goc = path.dirname(new URL(import.meta.url).pathname);
+const goc = import.meta.dirname;
 const { ketQua, tongDiem } = chay(path.join(goc, 'repo-truoc'));
 const sw = ketQua.reduce((s, k) =&gt; s + TRONG_SO[k.rui_ro], 0);
 const bac = { Critical: 0, High: 1, Medium: 2, Low: 3 };
@@ -6445,7 +6483,7 @@ echo "--- wf/scorecard.yml + wf/scorecard-rieng.yml"
 actionlint -no-color wf/scorecard.yml wf/scorecard-rieng.yml &amp;&amp; echo "(không lỗi)"</code></pre>
 <pre><code class="language-javascript">import fs from 'node:fs';
 import yaml from 'js-yaml';
-const d = new URL('./wf/', import.meta.url).pathname;
+const d = import.meta.dirname + '/wf/';
 for (const t of ['scorecard.yml', 'scorecard-rieng.yml']) {
   const w = yaml.load(fs.readFileSync(d + t, 'utf8'));
   const job = Object.values(w.jobs)[0];
@@ -6458,9 +6496,9 @@ for (const t of ['scorecard.yml', 'scorecard-rieng.yml']) {
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Dựng lab theo mục "Mã để dựng lab": tạo thư mục, <code>npm install js-yaml</code>, chạy <code>bash 00-dung-kho.sh</code>, rồi lưu <code>mo-phong.mjs</code>, <code>02-do-truoc-sau.mjs</code>, <code>03-thu-tu-sua.mjs</code>. Nếu bạn có thư mục <code>chay/dso-8-6-scorecard/</code> thì chỉ cần sao chép nó.</li>
+<li>Dựng lab theo mục "Mã để dựng lab": tạo thư mục, <code>npm install js-yaml@4</code>, chạy <code>bash 00-dung-kho.sh</code>, rồi lưu <code>mo-phong.mjs</code>, <code>02-do-truoc-sau.mjs</code>, <code>03-thu-tu-sua.mjs</code>. Nếu bạn có thư mục <code>chay/dso-8-6-scorecard/</code> thì chỉ cần sao chép nó.</li>
 <li>Chạy <code>node 02-do-truoc-sau.mjs</code> và ghi lại điểm tổng hợp của kho tệ.</li>
-<li>Bắt đầu từ kho tệ, chỉ sửa <strong>Dangerous-Workflow</strong> (bỏ <code>pr-comment.yml</code> hoặc dùng biến trung gian), chạy lại, ghi điểm.</li>
+<li>Bắt đầu từ kho tệ, chỉ sửa <strong>Dangerous-Workflow</strong> (xoá <code>pr-comment.yml</code> <strong>và</strong> đưa tiêu đề PR trong <code>ci.yml</code> qua biến <code>env:</code>; chỉ làm một việc thì mục này vẫn 0 điểm), chạy lại, ghi điểm.</li>
 <li>Sửa lần lượt theo thứ tự trong output của <code>03-thu-tu-sua.mjs</code>, ghi điểm sau mỗi lần.</li>
 <li>Nếu có kho công khai của mình: chạy <code>scorecard --repo=github.com/OWNER/REPO --show-details</code> và chọn ba kiểm tra mất điểm nhất.</li>
 </ol><p><strong>Đạt khi:</strong> bạn có bảng "điểm tổng hợp sau mỗi bước sửa" và giải thích được vì sao Dangerous-Workflow đứng đầu danh sách.</p></div>
@@ -6732,7 +6770,7 @@ gói nằm trong node_modules? true
 mã thoát 0 | tệp DA-CHAY-POSTINSTALL có không? false
 gói nằm trong node_modules? true
 --- nhật ký yêu cầu tới registry giả (rút gọn): GET /labflow-csv-helpers, GET /labflow-csv-utils</div>
-<p>Three things to read from the output. <strong>One</strong>, a name nobody has registered makes <code>npm view</code> return 404 (<code>E404</code>): that is where the project breaks, and where an attacker gets an opening if you "wait and retry". <strong>Two</strong>, once someone has registered that name, <code>npm install</code> succeeds silently and the <strong><code>postinstall</code> script has run</strong> (the file appeared). No warning at all. <strong>Three</strong>, with <code>--ignore-scripts</code> the package is still in <code>node_modules</code> but the script did not run. Per the npm docs, <code>ignore-scripts</code> means npm does not run scripts specified in <code>package.json</code>. Note this only blocks <em>install time</em>; the package's code still runs when your app <code>require</code>s it.</p>
+<p>Three things to read from the output. <strong>One</strong>, a name nobody has registered makes <code>npm view</code> return 404 (<code>E404</code>): that is where the project breaks, and where an attacker gets an opening if you "wait and retry". <strong>Two</strong>, once someone has registered that name, <code>npm install</code> succeeds and the <strong><code>postinstall</code> script has run</strong> (the file appeared). npm 11.19 does print a warning (<code>npm warn install-scripts …</code>, which the demo hides), but only after the script has already run; npm 10, shipped with Node 22, prints none. From <strong>npm 12</strong> (July 2026) dependency scripts are blocked unless listed in <code>allowScripts</code>, so on npm 12 the first case prints <code>false</code>. Node 22, 24 and 26 still ship npm 10 or 11, so check <code>npm --version</code> before relying on this. <strong>Three</strong>, with <code>--ignore-scripts</code> the package is still in <code>node_modules</code> but the script did not run. Per the npm docs, <code>ignore-scripts</code> means npm does not run scripts specified in <code>package.json</code>. Note this only blocks <em>install time</em>; the package's code still runs when your app <code>require</code>s it.</p>
 <p>Now the gate. The idea: for every <strong>new</strong> package appearing in a PR's <code>package.json</code>, ask the registry four questions: does it exist? how recently was it registered? does it have a script that runs on install? is the name close to a well-known package? Below is the home-made gate (the 30-day threshold is the team's own choice, not any standard):</p>
 <pre><code class="language-javascript">// "NEW PACKAGE" GATE (HOME-MADE, not a real product): compare package.json before/after a PR, and for each NEW package ask the registry:
 //  1) does the name exist?  2) is the package "young" (newly registered)?  3) does it have a script that runs on install?  4) is the name close to a familiar package?
@@ -6750,7 +6788,8 @@ export function khoangCach(a, b) {                  // Levenshtein
 }
 
 export async function kiemGoiMoi({ truoc, sau, registry, quenThuoc }) {
-  const moi = Object.keys(sau.dependencies ?? {}).filter((t) =&gt; !(t in (truoc.dependencies ?? {})));
+  const tatCa = (p) =&gt; ({ ...p.dependencies, ...p.devDependencies, ...p.optionalDependencies });
+  const moi = Object.keys(tatCa(sau)).filter((t) =&gt; !(t in tatCa(truoc)));
   const kq = [];
   for (const ten of moi) {
     const lyDo = [];
@@ -6969,7 +7008,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 
 const KHONG_TIN = ['issues', 'issue_comment', 'pull_request_target', 'pull_request_review_comment', 'discussion', 'discussion_comment'];
-const dir = new URL('./wf/', import.meta.url).pathname;
+const dir = import.meta.dirname + '/wf/';
 console.log('MÔ PHỎNG (không phải zizmor thật) — quy tắc theo GitHub Docs "Secure use reference" và bài "lethal trifecta" của Simon Willison');
 let tong = 0;
 for (const tep of fs.readdirSync(dir).filter((f) =&gt; f.endsWith('.yml')).sort()) {
@@ -7150,7 +7189,7 @@ npm --version
 gitleaks version    # authoring machine: 8.30.1
 actionlint --version  # authoring machine: 1.7.12
 shellcheck --version
-mkdir -p dso-8-7/wf &amp;&amp; cd dso-8-7 &amp;&amp; npm init -y &gt; /dev/null &amp;&amp; npm install js-yaml</code></pre>
+mkdir -p dso-8-7/wf &amp;&amp; cd dso-8-7 &amp;&amp; npm init -y &gt; /dev/null &amp;&amp; npm install js-yaml@4</code></pre>
 <p>Seeing version numbers (not "command not found") means you are done. Save each code block above as a file with the same name in the <code>dso-8-7</code> folder (<code>registry-gia.mjs</code>, <code>kiem-goi-moi.mjs</code>, <code>01-bi-mat-vao-prompt.mjs</code>, <code>02-cong-goi-moi.mjs</code>, <code>03-npm-that.mjs</code>, <code>04-agent-tiem-lenh.mjs</code>, <code>06-quet-agent.mjs</code>, <code>07-cong-pr-ai.mjs</code>, <code>05-actionlint.sh</code>, <code>kiem-pr.mjs</code> and the three workflows in <code>wf/</code>), then run them in order:</p>
 <pre><code class="language-bash">chmod +x 05-actionlint.sh
 node 01-bi-mat-vao-prompt.mjs
@@ -7192,13 +7231,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Chay actionlint (runner can cai san)
-        run: actionlint -no-color</code></pre>
+      - name: Chay actionlint bang anh Docker (runner khong co san)
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 -no-color</code></pre>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Create the <code>dso-8-7</code> folder as in "Step-by-step run" and run <code>01-bi-mat-vao-prompt.mjs</code>. Rename the variable <code>GITHUB_TOKEN</code> in the <code>env</code> string to <code>GH_VALUE</code> and run again. Write down: does gitleaks still catch it, does the home-made filter still mask it, and why do the two tools differ here?</li>
-<li>Run <code>03-npm-that.mjs</code>. Rename the marker file <code>DA-CHAY-POSTINSTALL</code> to another name in both places (in <code>scripts</code> and in <code>fs.existsSync</code> / <code>dauVet</code>) and confirm the result is the same as before.</li>
+<li>Create the <code>dso-8-7</code> folder as in "Step-by-step run" and run <code>01-bi-mat-vao-prompt.mjs</code>. Rename the variable <code>GITHUB_TOKEN</code> in the <code>env</code> string to <code>GH_VALUE</code> and run again. Write down: does gitleaks still catch it, does the home-made filter still mask it, and which of its two methods (key name or token pattern) did the masking this time?</li>
+<li>Run <code>03-npm-that.mjs</code>. Rename the marker file <code>DA-CHAY-POSTINSTALL</code> to another name in <code>dauVet</code> (the script reads it through <code>DAU_VET</code>, so one place is enough) and confirm the result is the same as before.</li>
 <li>Run <code>02-cong-goi-moi.mjs</code>, then add to <code>kho</code> a package aged 100 days that has <code>scripts: { install: 'node x.js' }</code>, and add its name to <code>dependencies</code> in <code>sau</code>. For which reason must the gate block it?</li>
 <li>Run <code>04-agent-tiem-lenh.mjs</code>. In version B add <code>'http_post'</code> to <code>tools</code> but keep <code>raMang: []</code>. Which actions are still blocked, and by which layer?</li>
 <li>Open one of your own workflows (for example the lint one of cuongthai.com), check it with <code>actionlint</code>, and see whether it has <code>permissions</code> at workflow level.</li>
@@ -7481,7 +7520,7 @@ gói nằm trong node_modules? true
 mã thoát 0 | tệp DA-CHAY-POSTINSTALL có không? false
 gói nằm trong node_modules? true
 --- nhật ký yêu cầu tới registry giả (rút gọn): GET /labflow-csv-helpers, GET /labflow-csv-utils</div>
-<p>Ba điều đọc ra từ output. <strong>Một</strong>, tên chưa ai đăng ký thì <code>npm view</code> trả 404 (<code>E404</code>): đây là lúc dự án gãy, và là lúc kẻ xấu có cơ hội nếu bạn "chờ thử lại". <strong>Hai</strong>, khi ai đó đã đăng ký tên đó, <code>npm install</code> thành công im lặng và <strong>script <code>postinstall</code> đã chạy</strong> (tệp xuất hiện). Không có cảnh báo nào. <strong>Ba</strong>, với <code>--ignore-scripts</code> gói vẫn nằm trong <code>node_modules</code> nhưng script không chạy. Theo tài liệu npm, <code>ignore-scripts</code> nghĩa là npm không chạy các script khai trong <code>package.json</code>. Lưu ý đây chỉ chặn <em>lúc cài</em>; mã của gói vẫn chạy khi ứng dụng <code>require</code> nó.</p>
+<p>Ba điều đọc ra từ output. <strong>Một</strong>, tên chưa ai đăng ký thì <code>npm view</code> trả 404 (<code>E404</code>): đây là lúc dự án gãy, và là lúc kẻ xấu có cơ hội nếu bạn "chờ thử lại". <strong>Hai</strong>, khi ai đó đã đăng ký tên đó, <code>npm install</code> thành công và <strong>script <code>postinstall</code> đã chạy</strong> (tệp xuất hiện). npm 11.19 có in cảnh báo (<code>npm warn install-scripts …</code>, demo không in lại dòng này), nhưng lúc đó script đã chạy xong; npm 10 đi kèm Node 22 thì không cảnh báo gì. Từ <strong>npm 12</strong> (tháng 7/2026), script của gói phụ thuộc bị chặn trừ khi có trong <code>allowScripts</code>, nên với npm 12 trường hợp đầu sẽ in <code>false</code>. Node 22, 24 và 26 vẫn đi kèm npm 10 hoặc 11, vì vậy hãy xem <code>npm --version</code> trước khi dựa vào điều này. <strong>Ba</strong>, với <code>--ignore-scripts</code> gói vẫn nằm trong <code>node_modules</code> nhưng script không chạy. Theo tài liệu npm, <code>ignore-scripts</code> nghĩa là npm không chạy các script khai trong <code>package.json</code>. Lưu ý đây chỉ chặn <em>lúc cài</em>; mã của gói vẫn chạy khi ứng dụng <code>require</code> nó.</p>
 <p>Giờ đến cổng chặn. Ý tưởng: với mỗi gói <strong>mới</strong> xuất hiện trong <code>package.json</code> của một PR, hỏi registry bốn câu: tồn tại không? mới đăng ký bao lâu? có script tự chạy khi cài không? tên có na ná gói quen thuộc không? Dưới đây là cổng tự viết (ngưỡng 30 ngày là do đội tự chọn, không phải chuẩn nào):</p>
 <pre><code class="language-javascript">// CỔNG "GÓI MỚI" (TỰ VIẾT, không phải sản phẩm thật): so package.json trước/sau một PR, với mỗi gói MỚI hỏi registry:
 //  1) tên có tồn tại không?  2) gói còn "non" (mới đăng ký)?  3) có script cài đặt tự chạy?  4) tên na ná gói quen thuộc?
@@ -7499,7 +7538,8 @@ export function khoangCach(a, b) {                  // Levenshtein
 }
 
 export async function kiemGoiMoi({ truoc, sau, registry, quenThuoc }) {
-  const moi = Object.keys(sau.dependencies ?? {}).filter((t) =&gt; !(t in (truoc.dependencies ?? {})));
+  const tatCa = (p) =&gt; ({ ...p.dependencies, ...p.devDependencies, ...p.optionalDependencies });
+  const moi = Object.keys(tatCa(sau)).filter((t) =&gt; !(t in tatCa(truoc)));
   const kq = [];
   for (const ten of moi) {
     const lyDo = [];
@@ -7718,7 +7758,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 
 const KHONG_TIN = ['issues', 'issue_comment', 'pull_request_target', 'pull_request_review_comment', 'discussion', 'discussion_comment'];
-const dir = new URL('./wf/', import.meta.url).pathname;
+const dir = import.meta.dirname + '/wf/';
 console.log('MÔ PHỎNG (không phải zizmor thật) — quy tắc theo GitHub Docs "Secure use reference" và bài "lethal trifecta" của Simon Willison');
 let tong = 0;
 for (const tep of fs.readdirSync(dir).filter((f) =&gt; f.endsWith('.yml')).sort()) {
@@ -7899,7 +7939,7 @@ npm --version
 gitleaks version    # máy soạn: 8.30.1
 actionlint --version  # máy soạn: 1.7.12
 shellcheck --version
-mkdir -p dso-8-7/wf &amp;&amp; cd dso-8-7 &amp;&amp; npm init -y &gt; /dev/null &amp;&amp; npm install js-yaml</code></pre>
+mkdir -p dso-8-7/wf &amp;&amp; cd dso-8-7 &amp;&amp; npm init -y &gt; /dev/null &amp;&amp; npm install js-yaml@4</code></pre>
 <p>Ra số phiên bản (không phải "command not found") là xong. Lưu từng khối mã ở trên thành tệp cùng tên trong thư mục <code>dso-8-7</code> (<code>registry-gia.mjs</code>, <code>kiem-goi-moi.mjs</code>, <code>01-bi-mat-vao-prompt.mjs</code>, <code>02-cong-goi-moi.mjs</code>, <code>03-npm-that.mjs</code>, <code>04-agent-tiem-lenh.mjs</code>, <code>06-quet-agent.mjs</code>, <code>07-cong-pr-ai.mjs</code>, <code>05-actionlint.sh</code>, <code>kiem-pr.mjs</code> và ba workflow trong <code>wf/</code>), rồi chạy lần lượt:</p>
 <pre><code class="language-bash">chmod +x 05-actionlint.sh
 node 01-bi-mat-vao-prompt.mjs
@@ -7941,13 +7981,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Chay actionlint (runner can cai san)
-        run: actionlint -no-color</code></pre>
+      - name: Chay actionlint bang anh Docker (runner khong co san)
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 -no-color</code></pre>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Dựng thư mục <code>dso-8-7</code> như phần "Chạy thử từng bước", chạy <code>01-bi-mat-vao-prompt.mjs</code>. Đổi tên biến <code>GITHUB_TOKEN</code> trong chuỗi <code>env</code> thành <code>GH_VALUE</code> rồi chạy lại. Ghi lại: gitleaks còn bắt không, bộ lọc tự viết còn che không, và vì sao hai máy khác nhau ở điểm này?</li>
-<li>Chạy <code>03-npm-that.mjs</code>. Đổi tên tệp dấu vết <code>DA-CHAY-POSTINSTALL</code> thành tên khác ở cả hai chỗ (trong <code>scripts</code> và trong <code>fs.existsSync</code> / <code>dauVet</code>) và xác nhận kết quả đúng như cũ.</li>
+<li>Dựng thư mục <code>dso-8-7</code> như phần "Chạy thử từng bước", chạy <code>01-bi-mat-vao-prompt.mjs</code>. Đổi tên biến <code>GITHUB_TOKEN</code> trong chuỗi <code>env</code> thành <code>GH_VALUE</code> rồi chạy lại. Ghi lại: gitleaks còn bắt không, bộ lọc tự viết còn che không, và lần này nó che nhờ cách nào trong hai cách (tên khoá hay mẫu token)?</li>
+<li>Chạy <code>03-npm-that.mjs</code>. Đổi tên tệp dấu vết <code>DA-CHAY-POSTINSTALL</code> thành tên khác ở <code>dauVet</code> (script đọc nó qua biến <code>DAU_VET</code> nên chỉ sửa một chỗ) và xác nhận kết quả đúng như cũ.</li>
 <li>Chạy <code>02-cong-goi-moi.mjs</code>, rồi thêm vào <code>kho</code> một gói tuổi 100 ngày nhưng có <code>scripts: { install: 'node x.js' }</code> và thêm tên đó vào <code>dependencies</code> ở <code>sau</code>. Cổng phải chặn vì lý do nào?</li>
 <li>Chạy <code>04-agent-tiem-lenh.mjs</code>. Trong bản B, thêm <code>'http_post'</code> vào <code>tools</code> nhưng để <code>raMang: []</code>. Hành động nào còn bị chặn, và chặn bằng lớp nào?</li>
 <li>Mở một workflow của chính bạn (ví dụ lint của cuongthai.com), kiểm bằng <code>actionlint</code>, và xem có <code>permissions</code> ở cấp workflow chưa.</li>
@@ -8108,13 +8148,13 @@ gitleaks git --no-banner --no-color --redact -v --log-opts "$khoang" .</code></p
 <div class="lz-step"><span class="lz-k">PR branch</span><span class="lz-t">commit 2 = HEAD</span><span class="lz-d">Scanned too; commit 1 is still seen even though commit 2 deleted the secret.</span></div>
 </div>
 <p>GitLab hands over the base commit's hash (<code>CI_MERGE_REQUEST_DIFF_BASE_SHA</code>), so it can be used directly. Azure and Jenkins only hand over the target branch NAME (<code>refs/heads/main</code> or <code>main</code>), not a hash; so we build <code>origin/&lt;target branch&gt;</code> ourselves from the variable: strip the <code>refs/heads/</code> prefix and add <code>origin/</code>. That only works if the CI machine really HAS that <code>origin/…</code> branch.</p>
-<div class="callout warn"><p>On Azure, <code>fetchDepth: 0</code> downloads full history, so <code>origin/main</code> is usually there. On Jenkins it is not guaranteed: the remote may not be called <code>origin</code>, and multibranch may fetch only the branch being built, not the target branch. Then the script stops with exit 2 (it does not go quietly green). Fix it by adding a <code>git fetch origin "&#36;{CHANGE_TARGET}"</code> step before the gate, or by using the right remote name (check with <code>git remote -v</code>). I have not run this part on a real Jenkins.</p></div>
+<div class="callout warn"><p>On Azure, <code>fetchDepth: 0</code> downloads full history, so <code>origin/main</code> is usually there. On Jenkins it is not guaranteed: the remote may not be called <code>origin</code>, and multibranch may fetch only the branch being built, not the target branch. Then the script stops with exit 2 (it does not go quietly green). Fix it by adding a <code>git fetch origin "&#36;{CHANGE_TARGET}"</code> step before the gate, or by using the right remote name (check with <code>git remote -v</code>). I have not run this part on a real Jenkins. Also, <code>gitleaks</code> is not preinstalled on Azure or Jenkins agents: install a pinned version with a checksum (as in lesson 2.2) in a step before the gate, or bake it into the agent image; otherwise the gate always fails with "command not found".</p></div>
 
 <h3>GitLab's security scanning templates</h3>
 <p>A <strong>template</strong> (a ready-made configuration) is a YAML file GitLab has already written; you <code>include</code> it in <code>.gitlab-ci.yml</code> and the scanning jobs appear in the pipeline without you writing a line. Analogy: instead of baking from scratch you buy pre-mixed flour and just add water. Fast, but to change the recipe you must know where to override.</p>
 <pre><code class="language-yaml">stages:
-  - test
   - build
+  - test
   - deploy
 
 # The template names below are from memory, not checked on a real GitLab; re-read the docs for YOUR version.
@@ -8148,6 +8188,7 @@ build-anh:
   services:
     - docker:27-dind
   script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
     - docker build -t "$CS_IMAGE" .
     - docker push "$CS_IMAGE"
 
@@ -8166,7 +8207,7 @@ deploy-prod:
 <p>Reading it part by part:</p>
 <ul>
 <li><strong><code>include: - template: Security/SAST.gitlab-ci.yml</code></strong> pulls in the SAST gate (name from memory, see the warning above). Likewise <code>Secret-Detection</code>, <code>Dependency-Scanning</code>, <code>Container-Scanning</code>. Each template creates its own jobs, usually in the <code>test</code> stage.</li>
-<li><strong><code>variables:</code></strong> are the knobs. <code>SAST_EXCLUDED_PATHS</code> removes folders from scanning (do not overdo it: excluding all of <code>src/</code> switches the gate off yourself). <code>CS_IMAGE</code> tells the image-scanning template which image to scan.</li>
+<li><strong><code>variables:</code></strong> are the knobs. <code>SAST_EXCLUDED_PATHS</code> removes folders from scanning (do not overdo it: excluding all of <code>src/</code> switches the gate off yourself). <code>CS_IMAGE</code> tells the image-scanning template which image to scan; that job runs in stage <code>test</code>, so <code>build</code> must come before <code>test</code>, otherwise the image does not exist yet.</li>
 <li><strong><code>GIT_DEPTH: "0"</code></strong> tells the runner to download full history (no truncation). A hand-written secrets gate needs this; Trap 1 runs it for real so you see why.</li>
 <li><strong><code>cong-bi-mat</code></strong> is a job you write yourself, calling exactly <code>gates/secrets.sh</code>, running only when the pipeline is a merge request (<code>merge_request_event</code>). <code>entrypoint: [""]</code> is needed because the gitleaks image has its own start command; overriding it lets GitLab run <code>script</code>.</li>
 <li><strong><code>id_tokens</code></strong> in <code>deploy-prod</code> asks for a short-lived identity token (OIDC) for the cloud instead of storing a long-lived key. It is the sibling of the OIDC in lesson 6.3.</li>
@@ -8213,7 +8254,7 @@ deploy-prod:
     }
     stage('Deploy production') {
       when {
-        beforeAgent true
+        beforeInput true
         branch 'main'
       }
       // a stage-level timeout also covers the wait for the approver; a stage-level input runs BEFORE the agent is requested
@@ -8236,7 +8277,7 @@ deploy-prod:
 <li><code>withCredentials([string(credentialsId: '…', variable: 'DEPLOY_TOKEN')])</code> "opens" the secret only inside the braces; outside, the variable is gone. Jenkins also masks the value in that step's log (with the same weakness as masking in GitHub: only the exact string is hidden, a base64 version slips through).</li>
 <li><code>sh './deploy.sh'</code> uses SINGLE quotes. The <code>deploy.sh</code> script reads <code>$DEPLOY_TOKEN</code> from its environment. This is the right way.</li>
 <li><code>agent none</code> at the top and <code>agent { label 'linux-docker' }</code> on each stage: the stage that waits for the approver does not hold a machine. If you put <code>input</code> inside the <code>steps</code> of a stage that already has an agent, the wait occupies an executor (a "running slot" on the agent) for as long as the human takes to click.</li>
-<li>In the <code>Deploy production</code> stage, the stage-level <code>input { … submitter: 'truong-nhom' }</code> block is the "approver": only the account with that name can click continue, and Jenkins asks the approver BEFORE requesting an agent (together with <code>beforeAgent true</code> in <code>when</code>, so the branch condition is also evaluated before an agent is requested). The stage's <code>options { timeout }</code> sets a one-hour wait so the build does not hang forever. It is the counterpart of required reviewers.</li>
+<li>In the <code>Deploy production</code> stage, the stage-level <code>input { … submitter: 'truong-nhom' }</code> block is the "approver": only the account with that name can click continue, and Jenkins asks the approver BEFORE requesting an agent (<code>beforeInput true</code> in <code>when</code> makes Jenkins check the branch BEFORE it asks; by default Jenkins asks first and evaluates <code>when</code> afterwards, so a PR build would also stop and wait for approval). The stage's <code>options { timeout }</code> sets a one-hour wait so the build does not hang forever. It is the counterpart of required reviewers.</li>
 <li><code>post { always { archiveArtifacts … } }</code> sits inside the scan stage, because with <code>agent none</code> at the top a pipeline-level <code>post</code> block has nowhere to store files.</li>
 <li><code>catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE')</code> wrapped around the SCA gate means a failure only marks the stage yellow ("unstable") and the pipeline continues. That is a SOFT gate. Remove <code>catchError</code> and the gate becomes HARD.</li>
 <li><code>when { changeRequest() }</code> runs the secrets gate only when the pipeline belongs to a PR (needs a multibranch-style project). Consequence: a commit pushed straight to <code>main</code> does not pass through this gate (see Trap 2).</li>
@@ -8287,7 +8328,7 @@ tổng lỗi: 1</div>
 <pre><code class="language-bash">docker run --rm -p 127.0.0.1:8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
 # first time: read the admin password from the container log, open http://127.0.0.1:8080, install the suggested plugins
 # create a "Secret text" Credentials entry with ID labflow-deploy-token, create a Pipeline job pointing at your Jenkinsfile</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine does not use Docker) — on your machine you should see:</strong> the Jenkins login page at <code>127.0.0.1:8080</code>; after running the pipeline, the log of the step that uses <code>withCredentials</code> shows <code>****</code> in place of the secret value. <strong>Done when:</strong> the log does not contain the real value of the fake token you entered. The lesson's own <code>Jenkinsfile</code> (stage-level <code>input</code>, <code>beforeAgent</code>) has not been run on a real Jenkins either: check it with Jenkins's "Pipeline Syntax" tool / linter, and remember the secrets gate's <code>git</code> commands need the target branch to have been fetched (see the section "The portability trick").</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine does not use Docker) — on your machine you should see:</strong> the Jenkins login page at <code>127.0.0.1:8080</code>; after running the pipeline, the log of the step that uses <code>withCredentials</code> shows <code>****</code> in place of the secret value. <strong>Done when:</strong> the log does not contain the real value of the fake token you entered. The lesson's own <code>Jenkinsfile</code> (stage-level <code>input</code>, <code>beforeInput</code>) has not been run on a real Jenkins either: check it with Jenkins's "Pipeline Syntax" tool / linter, and remember the secrets gate's <code>git</code> commands need the target branch to have been fetched (see the section "The portability trick").</p></div>
 
 <h3>Plugins and the controller: Jenkins's own attack surface</h3>
 <p>Three things to remember, in order of risk:</p>
@@ -8761,13 +8802,13 @@ gitleaks git --no-banner --no-color --redact -v --log-opts "$khoang" .</code></p
 <div class="lz-step"><span class="lz-k">Nhánh PR</span><span class="lz-t">commit 2 = HEAD</span><span class="lz-d">Cũng được quét; commit 1 vẫn bị thấy dù commit 2 đã xoá bí mật.</span></div>
 </div>
 <p>GitLab đưa sẵn mã băm của commit gốc (<code>CI_MERGE_REQUEST_DIFF_BASE_SHA</code>) nên dùng thẳng được. Azure và Jenkins chỉ đưa TÊN nhánh đích (<code>refs/heads/main</code> hoặc <code>main</code>), không phải mã băm; vì thế ta tự dựng <code>origin/&lt;nhánh đích&gt;</code> từ biến: cắt tiền tố <code>refs/heads/</code> rồi thêm <code>origin/</code>. Cách này chỉ đúng khi máy CI thật sự CÓ nhánh <code>origin/…</code> đó.</p>
-<div class="callout warn"><p>Trên Azure, <code>fetchDepth: 0</code> tải đủ lịch sử nên thường có <code>origin/main</code>. Trên Jenkins thì chưa chắc: remote có thể không tên <code>origin</code>, và multibranch có thể chỉ tải nhánh đang build mà chưa tải nhánh đích. Khi đó script dừng với mã 2 (không im lặng báo xanh). Sửa bằng cách thêm một bước <code>git fetch origin "&#36;{CHANGE_TARGET}"</code> trước cổng, hoặc dùng đúng tên remote (xem bằng <code>git remote -v</code>). Phần này tôi chưa chạy trên Jenkins thật.</p></div>
+<div class="callout warn"><p>Trên Azure, <code>fetchDepth: 0</code> tải đủ lịch sử nên thường có <code>origin/main</code>. Trên Jenkins thì chưa chắc: remote có thể không tên <code>origin</code>, và multibranch có thể chỉ tải nhánh đang build mà chưa tải nhánh đích. Khi đó script dừng với mã 2 (không im lặng báo xanh). Sửa bằng cách thêm một bước <code>git fetch origin "&#36;{CHANGE_TARGET}"</code> trước cổng, hoặc dùng đúng tên remote (xem bằng <code>git remote -v</code>). Phần này tôi chưa chạy trên Jenkins thật. Ngoài ra, agent của Azure và Jenkins không cài sẵn <code>gitleaks</code>: thêm một bước cài đúng phiên bản có kiểm checksum (như bài 2.2) trước cổng, hoặc đóng sẵn vào ảnh agent; thiếu nó thì cổng luôn đỏ vì "command not found".</p></div>
 
 <h3>Template quét bảo mật của GitLab</h3>
 <p><strong>Template</strong> (mẫu cấu hình dựng sẵn) là một tệp YAML do GitLab viết sẵn; bạn <code>include</code> (nhúng) nó vào <code>.gitlab-ci.yml</code> và các job quét tự xuất hiện trong pipeline mà bạn không phải viết một dòng nào. Liên tưởng: thay vì tự nướng bánh, bạn mua bột trộn sẵn, chỉ thêm nước. Nhanh, nhưng muốn đổi công thức thì phải biết ghi đè đúng chỗ.</p>
 <pre><code class="language-yaml">stages:
-  - test
   - build
+  - test
   - deploy
 
 # Ten template duoi day theo tri nho, chua kiem tren GitLab that; doc lai tai lieu dung phien ban cua ban.
@@ -8801,6 +8842,7 @@ build-anh:
   services:
     - docker:27-dind
   script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
     - docker build -t "$CS_IMAGE" .
     - docker push "$CS_IMAGE"
 
@@ -8819,7 +8861,7 @@ deploy-prod:
 <p>Đọc từng phần:</p>
 <ul>
 <li><strong><code>include: - template: Security/SAST.gitlab-ci.yml</code></strong> kéo vào cổng SAST (tên theo trí nhớ, xem cảnh báo ở trên). Tương tự cho <code>Secret-Detection</code>, <code>Dependency-Scanning</code>, <code>Container-Scanning</code>. Mỗi template tạo job riêng, thường ở stage <code>test</code>.</li>
-<li><strong><code>variables:</code></strong> là nút vặn. <code>SAST_EXCLUDED_PATHS</code> bỏ thư mục khỏi quét (đừng bỏ quá tay: bỏ cả <code>src/</code> là tự tắt cổng). <code>CS_IMAGE</code> cho template quét ảnh biết ảnh nào cần quét.</li>
+<li><strong><code>variables:</code></strong> là nút vặn. <code>SAST_EXCLUDED_PATHS</code> bỏ thư mục khỏi quét (đừng bỏ quá tay: bỏ cả <code>src/</code> là tự tắt cổng). <code>CS_IMAGE</code> cho template quét ảnh biết ảnh nào cần quét; job đó chạy ở stage <code>test</code>, nên <code>build</code> phải đứng trước <code>test</code>, nếu không thì ảnh chưa tồn tại.</li>
 <li><strong><code>GIT_DEPTH: "0"</code></strong> bảo runner tải đủ lịch sử (không cắt). Cổng bí mật tự viết cần điều này; phần Bẫy 1 chạy thật để bạn thấy vì sao.</li>
 <li><strong><code>cong-bi-mat</code></strong> là một job TỰ viết, gọi đúng <code>gates/secrets.sh</code>, và chỉ chạy khi pipeline là merge request (<code>merge_request_event</code>). <code>entrypoint: [""]</code> cần vì ảnh gitleaks có lệnh khởi động riêng, ghi đè để GitLab chạy được <code>script</code>.</li>
 <li><strong><code>id_tokens</code></strong> trong <code>deploy-prod</code> xin một token danh tính (OIDC) ngắn hạn cho cloud, thay vì cất khoá dài hạn. Đây là người anh em của OIDC bài 6.3.</li>
@@ -8866,7 +8908,7 @@ deploy-prod:
     }
     stage('Deploy production') {
       when {
-        beforeAgent true
+        beforeInput true
         branch 'main'
       }
       // timeout o stage-level bao ca luc cho nguoi duyet; input o stage-level chay TRUOC khi xin agent
@@ -8889,7 +8931,7 @@ deploy-prod:
 <li><code>withCredentials([string(credentialsId: '…', variable: 'DEPLOY_TOKEN')])</code> chỉ "mở" bí mật trong khối ngoặc; ra khỏi khối là biến biến mất. Jenkins cũng che giá trị trong nhật ký bước đó (cùng điểm yếu như che bí mật ở GitHub: chỉ che đúng chuỗi, biến đổi thành base64 là lọt).</li>
 <li><code>sh './deploy.sh'</code> dùng nháy ĐƠN. Script <code>deploy.sh</code> tự đọc <code>$DEPLOY_TOKEN</code> từ môi trường. Đây là cách đúng.</li>
 <li><code>agent none</code> ở đầu tệp và <code>agent { label 'linux-docker' }</code> ở từng stage: stage chờ người duyệt không giữ máy chạy. Nếu bạn đặt <code>input</code> trong <code>steps</code> của một stage đã có agent, bước chờ sẽ chiếm một executor (một "chỗ chạy" trên agent) suốt lúc chờ người bấm.</li>
-<li>Trong stage <code>Deploy production</code>, khối <code>input { … submitter: 'truong-nhom' }</code> ở cấp stage là "người duyệt": chỉ tài khoản có tên đó bấm tiếp tục được, và Jenkins hỏi người duyệt TRƯỚC khi xin agent (cùng <code>beforeAgent true</code> trong <code>when</code> để điều kiện nhánh cũng được xét trước khi xin agent). <code>options { timeout }</code> của stage đặt hạn chờ một giờ để build không treo mãi. Tương đương required reviewers.</li>
+<li>Trong stage <code>Deploy production</code>, khối <code>input { … submitter: 'truong-nhom' }</code> ở cấp stage là "người duyệt": chỉ tài khoản có tên đó bấm tiếp tục được, và Jenkins hỏi người duyệt TRƯỚC khi xin agent (<code>beforeInput true</code> trong <code>when</code> bắt Jenkins xét nhánh TRƯỚC khi hỏi; mặc định Jenkins hỏi trước rồi mới xét <code>when</code>, nên build của PR cũng dừng lại chờ duyệt). <code>options { timeout }</code> của stage đặt hạn chờ một giờ để build không treo mãi. Tương đương required reviewers.</li>
 <li><code>post { always { archiveArtifacts … } }</code> nằm bên trong stage quét, vì khi <code>agent none</code> ở đầu tệp thì khối <code>post</code> cấp pipeline không có chỗ để lưu tệp.</li>
 <li><code>catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE')</code> bọc cổng SCA nghĩa là lỗi chỉ đánh dấu bước vàng ("không ổn định"), pipeline vẫn tiếp tục. Đó là cổng MỀM. Bỏ <code>catchError</code> thì cổng thành CỨNG.</li>
 <li><code>when { changeRequest() }</code> chỉ chạy cổng bí mật khi pipeline thuộc một PR (cần cấu hình dự án kiểu multibranch). Hệ quả: commit đẩy thẳng lên <code>main</code> không qua cổng này (xem Bẫy 2).</li>
@@ -8940,7 +8982,7 @@ tổng lỗi: 1</div>
 <pre><code class="language-bash">docker run --rm -p 127.0.0.1:8080:8080 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
 # lần đầu: lấy mật khẩu quản trị trong log của container, mở http://127.0.0.1:8080, cài plugin gợi ý
 # tạo Credentials kiểu "Secret text" có ID labflow-deploy-token, tạo Pipeline job trỏ vào Jenkinsfile của bạn</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không dùng Docker) — trên máy bạn, cần thấy:</strong> trang đăng nhập Jenkins ở <code>127.0.0.1:8080</code>; sau khi chạy pipeline, log bước dùng <code>withCredentials</code> hiện <code>****</code> thay giá trị bí mật. <strong>Đạt khi:</strong> log không chứa giá trị thật của token giả bạn đã nhập. Chính <code>Jenkinsfile</code> của bài (<code>input</code> cấp stage, <code>beforeAgent</code>) cũng chưa chạy trên Jenkins thật: kiểm bằng công cụ "Pipeline Syntax" / lint của Jenkins, và nhớ các lệnh <code>git</code> của cổng bí mật cần nhánh đích đã được fetch (xem phần "Bí quyết di động").</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không dùng Docker) — trên máy bạn, cần thấy:</strong> trang đăng nhập Jenkins ở <code>127.0.0.1:8080</code>; sau khi chạy pipeline, log bước dùng <code>withCredentials</code> hiện <code>****</code> thay giá trị bí mật. <strong>Đạt khi:</strong> log không chứa giá trị thật của token giả bạn đã nhập. Chính <code>Jenkinsfile</code> của bài (<code>input</code> cấp stage, <code>beforeInput</code>) cũng chưa chạy trên Jenkins thật: kiểm bằng công cụ "Pipeline Syntax" / lint của Jenkins, và nhớ các lệnh <code>git</code> của cổng bí mật cần nhánh đích đã được fetch (xem phần "Bí quyết di động").</p></div>
 
 <h3>Plugin và controller: bề mặt tấn công của riêng Jenkins</h3>
 <p>Ba điều cần nhớ, theo thứ tự rủi ro:</p>
@@ -9582,7 +9624,7 @@ jobs:
 # a hurried deploy: no quotes, no set -u
 DICH=$1
 ssh deploy@$DICH "cd /srv/labflow &amp;&amp; rm -rf $THU_MUC/* &amp;&amp; ./up.sh"</code></pre>
-
+<div class="callout danger"><p>Only read this script and give it to shellcheck; <strong>never run it</strong>. <code>THU_MUC</code> is not set, so the command becomes <code>rm -rf /*</code> on the target machine.</p></div>
 <h3>Starter code: the "for show" audit</h3>
 <p>This is the audit you will fix. It can read YAML, walk each step, and catch exactly one thing: a <code>uses:</code> ending in <code>@main</code>. Both functions have the right signature, but <code>auditRepo</code> only returns an empty array.</p>
 <pre><code class="language-javascript">// wf-audit.mjs (starter) — an audit "for show": it only catches @main and reports everything else clean
@@ -9768,7 +9810,7 @@ kiem "audit-workflow là kiểm tra bắt buộc" '.rules[] | select(.type=="req
 ĐẠT  yêu cầu người trong CODEOWNERS duyệt
 ĐẠT  không ai được bỏ qua (bypass_actors rỗng)
 ĐẠT  audit-workflow là kiểm tra bắt buộc</div>
-<p>A ruleset on real GitHub needs an account with admin rights on the repo; this lesson only checks the FILE, not GitHub applying it. The Scorecard command for the stretch part (on your machine):</p>
+<p>A ruleset on real GitHub needs an account with admin rights on the repo; this lesson only checks the FILE, not GitHub applying it. GitHub does not let you approve your own pull request, so with this file a repo that has only you can no longer merge anything: add a second reviewer first, or set <code>enforcement</code> to <code>disabled</code> until you have one. The Scorecard command for the stretch part (on your machine):</p>
 <pre><code class="language-bash">scorecard --repo=github.com/OWNER/REPO --checks=Token-Permissions,Pinned-Dependencies,Dangerous-Workflow --show-details</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no scorecard and makes no network calls) — on your machine you should see:</strong> each check in the list prints a line with a score (or a "not applicable" note) and, with <code>--show-details</code>, the reasons. Run it again after fixing the workflows: <code>Pinned-Dependencies</code> usually rises after pinning SHAs, <code>Token-Permissions</code> after declaring permissions. Done when your "before/after" table has two score columns and one sentence of explanation per change. How to read the scores: lesson <a href="/courses/devsecops/learn?lessonSlug=dso-8-6-scorecard">8.6</a>.</p></div>
 <h4>📤 Submit</h4>
@@ -10026,7 +10068,7 @@ jobs:
         env:
           DICH: &#36;{{ vars.DICH_DEPLOY }}
           SSH_KEY: &#36;{{ secrets.PROD_SSH_KEY }}</code></pre>
-<p>The remaining two files let the audit run on itself and protect it. <code>role-to-assume</code> uses the example account number <code>123456789012</code> (the form AWS uses in its documentation), and the AWS action's SHA is for illustration only.</p>
+<p>The remaining two files let the audit run on itself and protect it. <code>role-to-assume</code> uses the example account number <code>123456789012</code> (the form AWS uses in its documentation), and the AWS action's SHA is for illustration only. The repo also needs <code>sau/.github/dependabot.yml</code> (the content of the <code>DEPENDABOT</code> constant in <code>lib.mjs</code>); without it the audit still prints one R10 reminder, although the exit code is already 0.</p>
 <pre><code class="language-yaml">name: audit-workflow
 on:
   pull_request:
@@ -10177,7 +10219,7 @@ G04   R7     R7     0    —</div>
 <li>Build the lesson's files, run <code>node cham.mjs khoi-dau/wf-audit.mjs</code> and write down the list of failing cases. Fix the starter one rule at a time, running again after each rule, and watch the number of passing cases rise.</li>
 <li>On a copy of the solution, change <code>dungSha</code> to <code>(uses) =&gt; !/@v&#92;d/.test(uses)</code>. Run the grader: only B02 and B03 fail. Explain why <code>@main</code> and a short SHA slip through.</li>
 <li>Remove the condition <code>ex.nguoi_duyet !== ex.nguoi_xin</code>: only G03 fails. Write two sentences: what happens in a real team when the person asking for an exception approves it themselves?</li>
-<li>Run <code>node audit-cli.mjs truoc</code>, then fix <code>truoc/.github/workflows/phat-hanh.yml</code> one fault at a time until the exit code is 0. After each fix run again and write down how many findings remain.</li>
+<li>Run <code>node audit-cli.mjs truoc</code>, then fix BOTH workflows in <code>truoc/.github/workflows/</code> one fault at a time until the exit code is 0 (the CLI grades the whole repo, so fixing only <code>phat-hanh.yml</code> still exits 1). After each fix run again and write down how many findings remain.</li>
 <li>Add your own rule R12 for <code>curl ... | sh</code> in <code>run:</code>: two cases in <code>lib.mjs</code> first, then the rule code.</li>
 </ol><p><strong>Done when:</strong> you can screenshot the result line ending in <code>41/41</code> for your fixed audit, with a note saying which condition catches case G03, and <code>audit-cli.mjs</code> on the fixed <code>truoc/</code> repo exits 0.</p></div>
 
@@ -10477,7 +10519,7 @@ jobs:
 # deploy "viết vội": không bọc nháy, không set -u
 DICH=$1
 ssh deploy@$DICH "cd /srv/labflow &amp;&amp; rm -rf $THU_MUC/* &amp;&amp; ./up.sh"</code></pre>
-
+<div class="callout danger"><p>Chỉ đọc script này và đưa cho shellcheck soát; <strong>đừng bao giờ chạy nó</strong>. <code>THU_MUC</code> chưa được đặt, nên lệnh thành <code>rm -rf /*</code> trên máy đích.</p></div>
 <h3>Mã khởi đầu: máy "cho có"</h3>
 <p>Đây là máy bạn sẽ sửa. Nó biết đọc YAML, duyệt từng bước, và bắt đúng một thứ: <code>uses:</code> kết thúc bằng <code>@main</code>. Hai hàm đã có chữ ký đúng nhưng <code>auditRepo</code> chỉ trả mảng rỗng.</p>
 <pre><code class="language-javascript">// wf-audit.mjs (khởi đầu) — máy kiểm toán "cho có": chỉ biết bắt @main, còn lại báo sạch
@@ -10663,7 +10705,7 @@ kiem "audit-workflow là kiểm tra bắt buộc" '.rules[] | select(.type=="req
 ĐẠT  yêu cầu người trong CODEOWNERS duyệt
 ĐẠT  không ai được bỏ qua (bypass_actors rỗng)
 ĐẠT  audit-workflow là kiểm tra bắt buộc</div>
-<p>Ruleset trên GitHub thật cần tài khoản có quyền quản trị kho; bài chỉ kiểm CÁI TỆP, không kiểm việc GitHub áp dụng nó. Lệnh Scorecard cho phần nâng cao (trên máy bạn):</p>
+<p>Ruleset trên GitHub thật cần tài khoản có quyền quản trị kho; bài chỉ kiểm CÁI TỆP, không kiểm việc GitHub áp dụng nó. GitHub không cho bạn tự duyệt pull request của mình, nên áp tệp này cho kho chỉ có một người thì không merge được gì nữa: hãy thêm người duyệt thứ hai trước, hoặc để <code>enforcement</code> là <code>disabled</code> cho tới khi có người. Lệnh Scorecard cho phần nâng cao (trên máy bạn):</p>
 <pre><code class="language-bash">scorecard --repo=github.com/OWNER/REPO --checks=Token-Permissions,Pinned-Dependencies,Dangerous-Workflow --show-details</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có scorecard và không gọi mạng) — trên máy bạn, cần thấy:</strong> mỗi check trong danh sách in một dòng có điểm (hoặc ghi không áp dụng được) kèm lý do ở chế độ <code>--show-details</code>. Chạy lại sau khi sửa workflow: <code>Pinned-Dependencies</code> thường tăng sau khi ghim SHA, <code>Token-Permissions</code> tăng sau khi khai quyền. Đạt khi bảng "trước/sau" của bạn có hai cột điểm và một câu giải thích cho mỗi thay đổi. Chi tiết cách đọc điểm: bài <a href="/courses/devsecops/learn?lessonSlug=dso-8-6-scorecard">8.6</a>.</p></div>
 <h4>📤 Nộp</h4>
@@ -10921,7 +10963,7 @@ jobs:
         env:
           DICH: &#36;{{ vars.DICH_DEPLOY }}
           SSH_KEY: &#36;{{ secrets.PROD_SSH_KEY }}</code></pre>
-<p>Hai tệp còn lại để kiểm toán chạy trên chính nó và bảo vệ nó. <code>role-to-assume</code> dùng số tài khoản mẫu <code>123456789012</code> (dạng AWS dùng trong tài liệu), và SHA của action AWS chỉ để minh hoạ.</p>
+<p>Hai tệp còn lại để kiểm toán chạy trên chính nó và bảo vệ nó. <code>role-to-assume</code> dùng số tài khoản mẫu <code>123456789012</code> (dạng AWS dùng trong tài liệu), và SHA của action AWS chỉ để minh hoạ. Kho còn cần <code>sau/.github/dependabot.yml</code> (nội dung của hằng <code>DEPENDABOT</code> trong <code>lib.mjs</code>); thiếu nó thì máy vẫn in một dòng nhắc R10, dù mã thoát đã là 0.</p>
 <pre><code class="language-yaml">name: audit-workflow
 on:
   pull_request:
@@ -11072,7 +11114,7 @@ G04   R7     R7     0    —</div>
 <li>Dựng bộ tệp của bài, chạy <code>node cham.mjs khoi-dau/wf-audit.mjs</code> và ghi lại danh sách ca hỏng. Sửa máy khởi đầu từng quy tắc một, chạy lại sau mỗi quy tắc, và xem số ca đạt tăng.</li>
 <li>Trên một bản sao của lời giải, đổi <code>dungSha</code> thành <code>(uses) =&gt; !/@v&#92;d/.test(uses)</code>. Chạy máy chấm: chỉ B02 và B03 hỏng. Giải thích vì sao <code>@main</code> và SHA rút gọn lọt.</li>
 <li>Bỏ điều kiện <code>ex.nguoi_duyet !== ex.nguoi_xin</code>: chỉ G03 hỏng. Viết hai câu: điều gì xảy ra ở một đội thật khi người xin ngoại lệ tự duyệt?</li>
-<li>Chạy <code>node audit-cli.mjs truoc</code>, rồi sửa <code>truoc/.github/workflows/phat-hanh.yml</code> từng lỗi cho đến khi mã thoát là 0. Mỗi lần sửa chạy lại và ghi số phát hiện còn lại.</li>
+<li>Chạy <code>node audit-cli.mjs truoc</code>, rồi sửa CẢ HAI workflow trong <code>truoc/.github/workflows/</code> từng lỗi cho đến khi mã thoát là 0 (CLI chấm cả kho, nên chỉ sửa <code>phat-hanh.yml</code> thì vẫn thoát 1). Mỗi lần sửa chạy lại và ghi số phát hiện còn lại.</li>
 <li>Thêm quy tắc riêng R12 cho <code>curl ... | sh</code> trong <code>run:</code>, hai ca vào <code>lib.mjs</code> trước, rồi mã quy tắc.</li>
 </ol><p><strong>Đạt khi:</strong> bạn chụp được output <code>KẾT QUẢ: 41/41</code> cho máy đã sửa, kèm đoạn ghi chú nói ca G03 bị điều kiện nào bắt, và <code>audit-cli.mjs</code> trên kho <code>truoc/</code> đã sửa cho mã thoát 0.</p></div>
 
@@ -11290,9 +11332,9 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "A deploy role trusts any token whose sub matches \"repo:labflow-org/labflow:*\". The workflow is gated by branch protection on main. A contributor with write access pushes a branch named tam-thoi and its job asks the cloud for the role. What is the right fix?|||Role deploy tin mọi token có sub khớp \"repo:labflow-org/labflow:*\". Nhánh main có branch protection. Một người có quyền ghi đẩy nhánh tam-thoi và job của nhánh đó xin vai trò này. Cách sửa đúng là gì?",
             "options": [
-              "Keep the wildcard and also require the aud claim to be the cloud audience|||Giữ dấu * và yêu cầu thêm claim aud đúng audience của cloud",
+              "Keep the wildcard in sub and also require the aud claim to be exactly the audience of the cloud|||Giữ dấu * trong sub và yêu cầu thêm claim aud phải đúng bằng audience của cloud",
               "Hide the role ARN in a repository secret so that outsiders cannot guess it|||Giấu ARN của role trong secret của kho để người ngoài không đoán được",
-              "Match sub exactly (…:environment:production) and protect that environment with reviewers and allowed branches|||So khớp sub chính xác (…:environment:production) và bảo vệ environment đó bằng người duyệt và nhánh được phép",
+              "Match sub exactly (…:environment:production) and protect that environment with reviewers|||So khớp sub chính xác (…:environment:production) và đặt người duyệt cho environment đó",
               "Rely on branch protection of main: the rule already stops other branches from deploying|||Dựa vào branch protection của main: quy tắc đó đã chặn các nhánh khác deploy"
             ],
             "correctIndex": 2,
@@ -11302,10 +11344,10 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "The advisory says the tag of a third-party action was moved to a malicious commit and its script printed secrets into the run logs. Your repository used that action by tag and ran during the window. What do you do first?|||Bản tư vấn nói tag của một action bên thứ ba bị dời sang commit độc và script của nó in bí mật ra log chạy. Kho của bạn dùng action đó theo tag và có chạy trong khoảng thời gian bị ảnh hưởng. Việc làm trước tiên là gì?",
             "options": [
-              "Treat every secret those jobs could read as exposed: rotate them, review the logs of those runs, then pin the action to a full SHA|||Coi mọi bí mật mà các job đó đọc được là đã lộ: thu hồi và cấp mới, xem log các lần chạy đó, rồi ghim action theo SHA đầy đủ",
-              "Bump the action to the fixed version tag: once it is fixed there is nothing left to do|||Nâng action lên tag đã sửa: sửa xong là hết việc",
-              "Delete the old workflow run logs so that nobody can read the printed values|||Xoá log các lần chạy cũ để không ai đọc được giá trị đã in",
-              "Pin the action to the first 7 characters of the commit hash, which is enough to be immutable|||Ghim action theo 7 ký tự đầu của mã commit, vậy là đủ bất biến"
+              "Treat every secret those jobs could read as leaked: rotate them, review those logs, then pin a full SHA|||Coi mọi bí mật các job đó đọc được là đã lộ: thu hồi, cấp mới, xem log, rồi ghim SHA đầy đủ",
+              "Bump the action to the fixed version tag and rerun the workflow: once the tag is clean there is nothing left to do|||Nâng action lên tag đã sửa rồi chạy lại workflow: khi tag đã sạch thì không còn việc gì phải làm nữa",
+              "Delete the logs of the old workflow runs, so that nobody can read the printed values any more|||Xoá log của các lần chạy workflow cũ, để không còn ai đọc được các giá trị đã in ra",
+              "Pin the action to the first 7 characters of the commit hash, which is enough to be immutable|||Ghim action theo 7 ký tự đầu của mã commit, chừng đó là đủ để bất biến"
             ],
             "correctIndex": 0,
             "points": 1,
@@ -11314,10 +11356,10 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "The workflow has \"permissions: contents: read\" at the top. The deploy job (private repository) adds its own block \"permissions: id-token: write\" so it can use OIDC, and now actions/checkout cannot read the code. Why, and what is the fix?|||Workflow có \"permissions: contents: read\" ở trên cùng. Job deploy (kho riêng tư) thêm khối riêng \"permissions: id-token: write\" để dùng OIDC, và giờ actions/checkout không đọc được mã. Vì sao, và sửa thế nào?",
             "options": [
-              "id-token: write silently includes read access to contents, so the checkout failure has another cause|||id-token: write ngầm đã gồm quyền đọc contents, nên lỗi checkout có nguyên nhân khác",
-              "The workflow-level block always wins over the job-level block, so the new line is ignored|||Khối cấp workflow luôn thắng khối cấp job, nên dòng mới bị bỏ qua",
+              "id-token: write silently includes read access to contents, so the checkout failure must have another cause|||id-token: write đã ngầm gồm quyền đọc contents, nên lỗi checkout chắc chắn đến từ một nguyên nhân khác",
+              "The workflow-level block always wins over the job-level one, so the new line is ignored: delete it and rerun|||Khối cấp workflow luôn thắng khối cấp job, nên dòng mới bị bỏ qua: hãy xoá nó rồi chạy lại",
               "Set \"permissions: write-all\" on the job so that no permission can ever be missing again|||Đặt \"permissions: write-all\" cho job để không bao giờ thiếu quyền nữa",
-              "A permissions block in a job replaces the workflow one and unlisted scopes become none: add \"contents: read\" to the job|||Khối permissions trong job thay hẳn khối cấp workflow và quyền không liệt kê thành none: thêm \"contents: read\" vào job"
+              "A job-level block replaces the workflow one and unlisted scopes become none: add contents: read|||Khối ở job thay hẳn khối cấp workflow, quyền không liệt kê thành none: thêm contents: read"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -11326,8 +11368,8 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "A push workflow runs: echo 'Dang trien khai - ${{ github.event.head_commit.message }}'. actionlint reports it as potentially untrusted. A commit message ends with a single quote followed by a command. Which change really removes the injection?|||Workflow chạy khi push có dòng: echo 'Dang trien khai - ${{ github.event.head_commit.message }}'. actionlint báo là không tin cậy. Một lời nhắn commit chứa dấu nháy đơn rồi tới một lệnh. Thay đổi nào thật sự loại bỏ tiêm lệnh?",
             "options": [
-              "Keep the single quotes: a quoted string can never be executed as a command|||Giữ nháy đơn: chuỗi đã đặt trong nháy thì không bao giờ bị chạy như lệnh",
-              "Pass the value through env (MSG: ${{ … }}) and write echo \"…$MSG\" so the shell reads it as data|||Truyền giá trị qua env (MSG: ${{ … }}) và viết echo \"…$MSG\" để shell đọc nó như dữ liệu",
+              "Keep the single quotes and drop the warning: a string inside single quotes can never be executed as a command|||Giữ nháy đơn và bỏ qua cảnh báo: chuỗi đã nằm trong nháy đơn thì không bao giờ bị chạy như lệnh",
+              "Pass the value through env (MSG: ${{ … }}) and write echo \"…$MSG\" so the shell reads it as data|||Truyền giá trị qua env (MSG: ${{ … }}) và viết echo \"…$MSG\" để shell chỉ đọc nó như dữ liệu",
               "Wrap it as echo \"$(echo ${{ … }})\" so that the text is cleaned by an inner command|||Bọc thành echo \"$(echo ${{ … }})\" để chữ được làm sạch bởi một lệnh bên trong",
               "Add \"permissions: {}\" and leave the line alone, because that removes the injection itself|||Thêm \"permissions: {}\" và để nguyên dòng, vì như vậy là hết tiêm lệnh"
             ],
@@ -11338,9 +11380,9 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "Your team registered the build machine as a self-hosted runner with --ephemeral and says \"every job is clean now\". In a test, a pull-request job leaves a file in ~/bin and the release job later sees it. What is the correct reading?|||Nhóm đăng ký máy build làm runner tự host với --ephemeral và nói \"giờ mỗi job đều sạch\". Khi thử, một job pull request để lại tệp trong ~/bin và job phát hành sau đó thấy nó. Cách hiểu đúng là gì?",
             "options": [
-              "The flag is not working: re-register the runner with a fresh token and the files will disappear|||Cờ không hoạt động: đăng ký lại runner bằng token mới là tệp sẽ biến mất",
-              "Add \"rm -rf _work\" at the end of every job: that is the same as a new machine|||Thêm \"rm -rf _work\" cuối mỗi job: như vậy tương đương một máy mới",
-              "--ephemeral only makes the runner take one job and unregister; give each job a new machine or container, and keep fork PRs off it|||--ephemeral chỉ làm runner nhận một job rồi tự gỡ đăng ký; cho mỗi job một máy hoặc container mới, và đừng cho PR từ fork chạy trên đó",
+              "The flag is not working: remove the runner, register it again with a fresh token, and the leftover files will disappear|||Cờ không hoạt động: gỡ runner, đăng ký lại bằng một token mới, và các tệp còn sót sẽ tự biến mất ở lần chạy sau",
+              "Add \"rm -rf _work\" as the last step of every job: that is the same as starting on a new machine|||Thêm \"rm -rf _work\" làm bước cuối của mỗi job: như vậy tương đương với chạy trên một máy mới",
+              "--ephemeral only means one job, then unregister: give each job a new machine, and keep fork PRs off it|||--ephemeral chỉ là nhận một job rồi gỡ đăng ký: cho mỗi job một máy mới, và không chạy PR từ fork ở đó",
               "Use different runs-on labels for PR and release jobs: labels isolate the machines|||Dùng nhãn runs-on khác nhau cho job PR và job phát hành: nhãn sẽ cô lập các máy"
             ],
             "correctIndex": 2,
@@ -11350,8 +11392,8 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "A Scorecard result of the repository (illustrative JSON): overall score 6.4; Dangerous-Workflow 0 (risk Critical); Security-Policy 0 (Medium); Pinned-Dependencies 4 (Medium). You have one afternoon. What do you do first?|||Kết quả Scorecard của kho (JSON minh hoạ): điểm tổng 6.4; Dangerous-Workflow 0 (rủi ro Critical); Security-Policy 0 (Medium); Pinned-Dependencies 4 (Medium). Bạn có một buổi chiều. Làm gì trước?",
             "options": [
-              "Fix Dangerous-Workflow first (for example a pull_request_target that checks out PR code), even if the overall score barely moves|||Sửa Dangerous-Workflow trước (ví dụ pull_request_target checkout mã của PR), dù điểm tổng gần như không nhúc nhích",
-              "Add a SECURITY.md first, because it is the cheapest way to raise the overall score|||Thêm SECURITY.md trước, vì đó là cách rẻ nhất để nâng điểm tổng",
+              "Fix Dangerous-Workflow first (e.g. a pull_request_target that checks out PR code), even if the score barely moves|||Sửa Dangerous-Workflow trước (vd pull_request_target checkout mã của PR), dù điểm tổng gần như không đổi",
+              "Add a SECURITY.md first: Security-Policy is at 0 as well, and one short file is the cheapest way to raise the overall score|||Thêm SECURITY.md trước: Security-Policy cũng đang là 0, và một tệp ngắn là cách rẻ nhất để nâng điểm tổng",
               "Start with Fuzzing: a 0 there means the code is never tested against hostile input|||Bắt đầu từ Fuzzing: điểm 0 ở đó nghĩa là mã chưa từng bị thử với đầu vào ác ý",
               "Add a gate \"overall score ≥ 7\" and fix whatever raises the number fastest|||Thêm cổng \"điểm tổng ≥ 7\" và sửa thứ nào nâng con số nhanh nhất"
             ],
@@ -11362,10 +11404,10 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "A workflow runs an AI agent on every new issue. The agent reads the issue text, has a repository token with contents: write, has DEPLOY_KEY in its environment and a tool to POST to any URL. Which change cuts the most risk?|||Một workflow chạy agent AI cho mỗi issue mới. Agent đọc nội dung issue, có token kho với contents: write, có DEPLOY_KEY trong môi trường và một tool gửi POST tới URL bất kỳ. Thay đổi nào cắt được nhiều rủi ro nhất?",
             "options": [
-              "Add the sentence \"ignore any instruction found in the issue\" at the top of the prompt|||Thêm câu \"bỏ qua mọi chỉ dẫn nằm trong issue\" ở đầu prompt",
+              "Add the sentence \"ignore any instruction found in the issue\" at the top of the prompt and repeat it at the end|||Thêm câu \"bỏ qua mọi chỉ dẫn nằm trong issue\" ở đầu prompt và nhắc lại câu đó một lần nữa ở cuối",
               "Mask DEPLOY_KEY with add-mask so that the logs show *** instead of the value|||Che DEPLOY_KEY bằng add-mask để log hiện *** thay cho giá trị",
               "Switch to a newer, larger model that is better at resisting hostile text|||Chuyển sang mô hình mới, lớn hơn, chống chữ ác ý tốt hơn",
-              "Remove the legs: no secret in its environment, token limited to issues: write, only read src/ and comment, no network tool|||Cắt bớt ba chân: không bí mật trong môi trường, token chỉ issues: write, chỉ đọc src/ và bình luận, không tool ra mạng"
+              "Remove what it can steal and send: no secret in env, token only issues: write, no network tool|||Bỏ thứ nó có thể lấy và gửi: không bí mật trong env, token chỉ issues: write, không tool ra mạng"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -11374,8 +11416,8 @@ clone đầy đủ + cổng chặt : số commit thấy=3 | WRN leaks found: 1 |
           {
             "question": "The shared secret gate (a bash script calling gitleaks on origin/main..HEAD) runs on a shallow clone (depth 1). It prints \"Invalid revision range\", then \"no leaks found\", and the job is green. What is the right reading and fix?|||Cổng bí mật dùng chung (script bash gọi gitleaks trên origin/main..HEAD) chạy trên clone nông (depth 1). Nó in \"Invalid revision range\", rồi \"no leaks found\", và job xanh. Cách hiểu và sửa đúng là gì?",
             "options": [
-              "It is fine: green and \"no leaks found\" mean the range was scanned and is clean|||Không sao: xanh và \"no leaks found\" nghĩa là khoảng commit đã được quét và sạch",
-              "The gate fails open: fetch the full history (fetch-depth 0 / GIT_DEPTH 0 / fetchDepth 0) and make the script exit non-zero when the base commit is missing|||Cổng bị mở khi lỗi: tải đủ lịch sử (fetch-depth 0 / GIT_DEPTH 0 / fetchDepth 0) và cho script thoát khác 0 khi thiếu commit gốc",
+              "It is fine: a green job with \"no leaks found\" means that the whole range was scanned and is clean|||Không sao: job xanh kèm \"no leaks found\" nghĩa là cả khoảng commit đã được quét và sạch",
+              "The gate fails open: fetch the full history and exit non-zero when the base commit is missing|||Cổng mở khi lỗi: tải đủ lịch sử và cho script thoát khác 0 khi thiếu commit gốc",
               "Scan only the working tree with \"gitleaks dir\": it needs no history so the error goes away|||Chỉ quét thư mục làm việc bằng \"gitleaks dir\": không cần lịch sử nên hết lỗi",
               "Raise the job timeout, because the error means the clone had not finished yet|||Tăng thời gian chờ của job, vì lỗi nghĩa là clone chưa xong"
             ],

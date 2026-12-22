@@ -6,7 +6,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-quiz-3",
@@ -33,7 +33,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -52,19 +52,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-1-bon-he-csdl",
     "ten": "17.1 — Bốn hệ cơ sở dữ liệu",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-4-chon-he-nao",
     "ten": "17.4 — Chọn hệ nào?",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -75,7 +75,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-cong-cu",
     "ten": "0.4 — Công cụ & cài đặt môi trường",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Mục 0",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -111,7 +111,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -132,7 +132,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -145,19 +145,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-4-chon-he-nao",
     "ten": "17.4 — Chọn hệ nào?",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-11-3-phong-van",
+    "ten": "11.3 — Ngân hàng câu hỏi phỏng vấn MongoDB",
+    "nguon": "MongoDB · Chương 11",
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-1-3-vs-alternatives",
@@ -174,7 +180,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-cong-cu",
     "ten": "0.4 — Công cụ & cài đặt môi trường",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Mục 0",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -208,7 +214,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -229,7 +235,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -249,7 +255,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-5-1-population",
@@ -283,7 +289,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -311,7 +317,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -339,7 +345,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -348,6 +354,12 @@
  "Data Model & Data Types › Double": {
   "body": "`Double` là số thực dấu phẩy động 64-bit theo chuẩn IEEE 754, cùng kiểu với `number` trong JavaScript hay `double` trong Java. Nó lưu được số thập phân và phạm vi rất rộng, nhưng **không chính xác tuyệt đối** với phần thập phân.\n\n```js\ndb.measure.insertOne({ temp: 36.6, ratio: 0.1 + 0.2 })\ndb.measure.find({ ratio: 0.3 })          // có thể KHÔNG khớp\n// ratio được lưu là 0.30000000000000004\n```\n\n### Ý chính\n- Hợp cho dữ liệu đo lường, toạ độ, thống kê, điểm số — những giá trị mà sai số cực nhỏ không quan trọng.\n- Không hợp để lưu **tiền tệ** hoặc nơi cần so sánh bằng chính xác; dùng `Decimal128` hoặc số nguyên theo đơn vị nhỏ nhất (đồng, xu).\n- Số nguyên và số thực có thể so sánh với nhau trong truy vấn: `{ price: { $gt: 100 } }` khớp cả Int32, Long và Double.\n- Double biểu diễn chính xác số nguyên chỉ tới 2^53; lớn hơn thì có thể mất chính xác.\n- Có giá trị đặc biệt `NaN`, `Infinity`, `-Infinity`.\n\n### Lỗi hay gặp\n- Truy vấn bằng đúng (`$eq`) trên số thực sau phép tính; dùng khoảng (`$gte`/`$lte`) hoặc làm tròn.\n- Dùng Double cho tiền rồi cộng dồn sai số sau hàng nghìn giao dịch.\n- Giả định kiểu lưu giống kiểu bạn nghĩ: số nguyên nhỏ có thể được lưu là Int32 thay vì Double; kiểm bằng `$type`.",
   "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-1-2-bson-kieu-du-lieu",
+    "ten": "1.2 — Kiểu BSON: Date, Decimal128, int với double và bẫy tiền",
+    "nguon": "MongoDB · Chương 1",
+    "kieu": "video"
+   },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-3-2-nosql-mongodb",
     "ten": "Slot 3.2 — 📑 CSDL NoSQL với MongoDB (slide gốc)",
@@ -360,7 +372,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -381,7 +393,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -402,7 +414,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -411,6 +423,12 @@
  "Data Model & Data Types › Date": {
   "body": "Kiểu `Date` trong BSON lưu một thời điểm dưới dạng số nguyên 64-bit có dấu: **số mili giây kể từ Unix epoch** (00:00:00 UTC ngày 1/1/1970). Vì có dấu nên ngày trước 1970 vẫn lưu được. Luôn lưu ở **UTC**; hiển thị theo múi giờ là việc của tầng giao diện.\n\n```js\ndb.events.insertOne({ name: \"Khai giảng\", at: new Date(\"2026-09-05T01:00:00Z\") })\ndb.events.find({ at: { $gte: new Date(\"2026-09-01\"), $lt: new Date(\"2026-10-01\") } })\ndb.events.updateOne({}, { $currentDate: { updatedAt: true } })\n```\n\n### Ý chính\n- Tạo bằng `new Date(...)` (hoặc `ISODate(\"...\")` trong shell). Hãy đưa chuỗi ISO 8601 có `Z` hoặc offset để tránh nhập nhằng múi giờ.\n- Lọc theo khoảng thời gian dùng `$gte`/`$lt` — nửa mở `[từ, đến)` tránh trùng biên.\n- Aggregation có `$dateToString`, `$dateTrunc`, `$year`, `$month`... để nhóm theo ngày/tháng.\n- Có thể đặt **TTL index** trên field `Date` để tự xoá document hết hạn (session, log).\n- `Date` có độ chính xác mili giây; muốn độ chính xác cao hơn cần lưu thêm trường khác.\n\n### Lỗi hay gặp\n- Gọi `Date()` **không có `new`** trong shell trả về chuỗi chứ không phải đối tượng Date.\n- Lưu ngày dạng chuỗi (\"15/01/2026\"): sắp xếp lệch và lọc khoảng không đúng.\n- Tạo ngày theo giờ địa phương rồi so sánh với dữ liệu UTC khiến sai lệch 7 giờ khi ở Việt Nam.\n- Lưu ngày sinh (chỉ có ngày, không có giờ) như một thời điểm rồi bị dịch ngày vì múi giờ.",
   "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-1-2-bson-kieu-du-lieu",
+    "ten": "1.2 — Kiểu BSON: Date, Decimal128, int với double và bẫy tiền",
+    "nguon": "MongoDB · Chương 1",
+    "kieu": "video"
+   },
    {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-3-2-nosql-mongodb",
     "ten": "Slot 3.2 — 📑 CSDL NoSQL với MongoDB (slide gốc)",
@@ -423,7 +441,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -464,7 +482,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -485,7 +503,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -552,6 +570,12 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-2-1-so",
     "ten": "2.1 — Số: số nguyên, numeric & cạm bẫy tiền bạc",
     "nguon": "PostgreSQL · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-1-2-bson-kieu-du-lieu",
+    "ten": "1.2 — Kiểu BSON: Date, Decimal128, int với double và bẫy tiền",
+    "nguon": "MongoDB · Chương 1",
     "kieu": "video"
    }
   ],
@@ -624,7 +648,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -656,7 +680,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -677,7 +701,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -695,10 +719,16 @@
   "body": "`bulkWrite()` gửi **nhiều thao tác ghi trong một request** tới server. Thay vì 1.000 lần round-trip mạng cho 1.000 lệnh đơn lẻ, bạn gửi một lần (driver tự chia lô khi quá lớn), nhanh hơn đáng kể.\n\n```js\ndb.inventory.bulkWrite([\n  { insertOne: { document: { sku: \"A1\", qty: 10 } } },\n  { updateOne: { filter: { sku: \"B2\" }, update: { $inc: { qty: -3 } } } },\n  { deleteOne: { filter: { sku: \"OLD\" } } }\n])\n```\n\n### Vì sao cần biết\nNhập hàng loạt, đồng bộ dữ liệu từ hệ thống khác, hoặc xử lý hàng đợi cập nhật: mỗi lần gọi riêng lẻ tốn một chuyến mạng và một lần xác nhận ghi. Gộp lại tiết kiệm đáng kể thời gian.\n\n### Ý chính\n- Mỗi phần tử trong mảng là một thao tác: `insertOne`, `updateOne`, `updateMany`, `replaceOne`, `deleteOne`, `deleteMany`.\n- Mặc định **`ordered: true`**: thực thi tuần tự và **dừng ở lỗi đầu tiên**. Với `ordered: false` server có thể chạy song song và tiếp tục khi có lỗi.\n- Kết quả trả về số lượng đã chèn/khớp/sửa/xoá/upsert.\n- Một lần gọi `collection.bulkWrite()` chỉ làm việc trên **một collection**.\n\n### Lỗi hay gặp\n- Cho rằng `bulkWrite` là một giao dịch: **không**, các thao tác không tự động nguyên tử với nhau. Cần tính nguyên tử trọn lô phải dùng transaction.\n- Gửi mảng rỗng gây lỗi.",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-5-xoa-nguyen-tu",
+    "ten": "2.5 — Xoá, findOneAndUpdate và bulkWrite",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -726,7 +756,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -754,7 +784,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -782,7 +812,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -810,7 +840,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -838,7 +868,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -866,7 +896,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -894,7 +924,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -932,7 +962,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -953,7 +983,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -971,10 +1001,16 @@
   "body": "`update()` là phương thức **cũ**, gộp nhiều hành vi vào một lệnh: sửa một document, sửa nhiều, hoặc thay thế cả document, tuỳ vào đối số bạn đưa. Chính sự mơ hồ đó là lý do nó bị thay bằng `updateOne`, `updateMany` và `replaceOne`.\n\n```js\n// cũ\ndb.users.update({ name: \"An\" }, { $set: { age: 20 } })                       // sửa 1 document\ndb.users.update({ active: false }, { $set: { archived: true } }, { multi: true })  // sửa nhiều\ndb.users.update({ name: \"An\" }, { name: \"An\", age: 21 })                     // THAY THẾ cả document!\ndb.users.update({ name: \"Ly\" }, { $set: { age: 19 } }, { upsert: true })\n\n// nên dùng\ndb.users.updateOne({ name: \"An\" }, { $set: { age: 20 } })\ndb.users.updateMany({ active: false }, { $set: { archived: true } })\n```\n\n### Ý chính\n- Mặc định `update()` chỉ sửa **một** document; muốn nhiều phải thêm `multi: true`.\n- Nếu tham số thứ hai **không** chứa toán tử (`$set`...), nó **thay thế toàn bộ document** (giữ lại `_id`), làm mất các field khác — một cái bẫy nổi tiếng.\n- `upsert: true` tạo mới khi không khớp.\n- Phương thức mới tách rõ ý định và từ chối update không có toán tử, an toàn hơn.\n\n### Lỗi hay gặp\nQuên `$set` và vô tình ghi đè cả document; hoặc quên `multi: true` rồi thắc mắc sao chỉ một document đổi.",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-4-cap-nhat",
+    "ten": "2.4 — Cập nhật: toán tử, upsert, arrayFilters và cập nhật bằng pipeline",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -992,10 +1028,16 @@
   "body": "Tên cũ của thao tác xoá trong shell là **`remove()`**, nhận filter và một tuỳ chọn `justOne` để chỉ xoá một document. Hiện nay thay bằng `deleteOne()` và `deleteMany()` — ý định rõ ràng hơn ngay từ tên lệnh.\n\n```js\n// cũ\ndb.users.remove({ banned: true })               // xoá tất cả khớp\ndb.users.remove({ banned: true }, { justOne: true })   // chỉ xoá một\ndb.users.remove({})                             // xoá tất cả document\n\n// nên dùng\ndb.users.deleteOne({ banned: true })\ndb.users.deleteMany({ banned: true })\n```\n\n### Ý chính\n- Với `remove()` cũ, mặc định xoá **tất cả** document khớp; `justOne: true` mới giới hạn một. Ngược với `update()` cũ vốn mặc định sửa một — một nguồn nhầm lẫn nữa.\n- Mọi hàm xoá không xoá collection hay index: để xoá hẳn collection dùng `drop()`.\n- Bản mới trả về `deletedCount` rõ ràng.\n- Nếu muốn xoá an toàn: kiểm tra trước bằng `find` cùng filter, và cân nhắc xoá mềm hoặc TTL index.\n\n### Lỗi hay gặp\nChạy `remove({})` hay `deleteMany({})` với filter rỗng ở sai môi trường (production thay vì dev) — đã nhiều sự cố mất dữ liệu bắt nguồn từ đây. Luôn kiểm tra tên database (`db.getName()`) trước khi xoá hàng loạt.",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-10-7-lab",
+    "ten": "10.7 — Lab: xoá nhầm lúc 14:03 — khôi phục không mất đơn nào",
+    "nguon": "MongoDB · Chương 10",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1016,7 +1058,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1044,7 +1086,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1072,7 +1114,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1100,7 +1142,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1128,7 +1170,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1156,7 +1198,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1184,7 +1226,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1212,7 +1254,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1245,7 +1287,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1273,7 +1315,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1301,7 +1343,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1329,7 +1371,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1357,7 +1399,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1392,6 +1434,12 @@
     "ten": "11.5 — Biểu thức chính quy, vừa đủ dùng",
     "nguon": "Nền tảng Lập trình Web · Chương 11",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-9-3-nosql-injection",
+    "ten": "9.3 — NoSQL injection: chèn toán tử, $where và regex DoS",
+    "nguon": "MongoDB · Chương 9",
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1406,6 +1454,12 @@
   "body": "Toán tử `$and` gộp nhiều điều kiện lại và chỉ trả về những document thoả **tất cả** chúng. Hình dung như một bảo vệ cổng kiểm từng giấy tờ: thiếu một thứ là không cho qua.\n\n### Vì sao cần biết\nPhần lớn truy vấn thật đều có nhiều điều kiện: \"đơn đã thanh toán, giá trị trên 500 nghìn, tạo trong tháng này\". MongoDB đã ngầm hiểu AND khi bạn viết nhiều trường trong cùng một filter, nên `$and` chỉ thật sự cần trong vài tình huống cụ thể.\n\n### Ý chính\n- Viết nhiều trường trong một object là **AND ngầm**: `{ status: \"paid\", total: { $gt: 500000 } }`.\n- Nhiều toán tử trên **cùng một trường** cũng gộp được: `{ price: { $gt: 10, $lt: 20 } }`.\n- Dùng `$and` tường minh khi cần **lặp cùng một khoá** (vì object JavaScript không cho hai khoá trùng tên, khoá sau đè khoá trước) hoặc khi ghép các nhánh `$or` với nhau.\n\n```js\n// Hai nhánh $or phải nằm trong $and, nếu không khoá \"$or\" bị trùng\ndb.products.find({\n  $and: [\n    { $or: [{ category: \"laptop\" }, { category: \"phone\" }] },\n    { $or: [{ price: { $lt: 5000000 } }, { onSale: true }] }\n  ]\n})\n```\n\n- `$and` nhận một **mảng** các biểu thức; mảng rỗng là lỗi.\n- MongoDB dừng đánh giá sớm khi một điều kiện đã sai (short-circuit), nên đặt điều kiện loại nhiều document nhất lên trước.\n- Index vẫn được dùng: optimizer chọn index phù hợp nhất cho các nhánh, nên thường một compound index cho các trường lọc bằng là đủ.\n\n### Lỗi hay gặp\n- Viết `{ $or: [...], $or: [...] }` trong shell hoặc driver: nhánh `$or` đầu bị im lặng bỏ mất. Hãy bọc bằng `$and`.\n- Dùng `$and` khi AND ngầm đã đủ, làm truy vấn dài và khó đọc.\n- Quên rằng `$and` trong aggregation `$match` vẫn là toán tử truy vấn, còn trong biểu thức (`$project`, `$expr`) thì `$and` nhận mảng biểu thức khác và trả `true/false`.\n\n### Tự kiểm tra\n1. Khi nào hai điều kiện trên cùng một trường vẫn không cần `$and`?\n2. Vì sao hai khoá `$or` trong cùng một object lại nguy hiểm?",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-2-truy-van",
+    "ten": "2.2 — Tìm: toán tử so sánh, logic và projection",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-3-3-node-mongodb",
     "ten": "Slot 3.3 — 📑 NodeJS với MongoDB (slide gốc)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
@@ -1417,7 +1471,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1427,6 +1481,12 @@
   "body": "`$or` trả về document thoả **ít nhất một** trong các điều kiện. Nếu `$and` là \"phải đủ giấy tờ\", thì `$or` là \"mang một trong các giấy tờ này cũng được\".\n\n### Vì sao cần biết\nTìm kiếm thực tế thường mơ hồ: khách nhập email *hoặc* số điện thoại, đơn hàng \"đang chờ *hoặc* đang xử lý\", sản phẩm \"giảm giá *hoặc* mới về\". Đó là chỗ của `$or`.\n\n### Ý chính\n- Cú pháp: `{ $or: [ {điều kiện 1}, {điều kiện 2}, ... ] }`.\n- Cùng một trường, nhiều giá trị: dùng `$in` thay cho `$or`, ngắn hơn và tận dụng index tốt hơn.\n- Mỗi nhánh của `$or` có thể dùng **index riêng**, và MongoDB gộp kết quả. Muốn truy vấn nhanh thì **mỗi nhánh** nên có index hỗ trợ; một nhánh thiếu index kéo cả truy vấn về quét toàn collection.\n- Có thể kết hợp với AND ngầm: các điều kiện nằm ngoài `$or` luôn phải đúng.\n\n```js\n// đang chờ hoặc đang xử lý, VÀ thuộc khách hàng này\ndb.orders.find({\n  customerId: 42,\n  $or: [{ status: \"pending\" }, { status: \"processing\" }]\n})\n\n// cách viết gọn tương đương\ndb.orders.find({ customerId: 42, status: { $in: [\"pending\", \"processing\"] } })\n\n// hai trường khác nhau thì phải dùng $or\ndb.users.find({ $or: [{ email: \"a@x.vn\" }, { phone: \"0900000000\" }] })\n```\n\n### Lỗi hay gặp\n- Một nhánh không có index khiến cả `$or` chậm: dùng `explain()` kiểm tra có `COLLSCAN` hay không.\n- Dùng `$or` cho cùng một trường thay vì `$in`.\n- Trộn `$or` với `$sort` và `$limit` mà không có index phù hợp: server phải gom hết rồi sắp xếp.\n- Lặp khoá `$or` trong cùng object (khoá sau đè khoá trước), cần bọc trong `$and`.\n\n### Tự kiểm tra\n1. Khi nào nên đổi `$or` thành `$in`?\n2. Vì sao mỗi nhánh của `$or` đều nên có index?",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-2-2-truy-van",
+    "ten": "2.2 — Tìm: toán tử so sánh, logic và projection",
+    "nguon": "MongoDB · Chương 2",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-goc-3-3-node-mongodb",
     "ten": "Slot 3.3 — 📑 NodeJS với MongoDB (slide gốc)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
@@ -1438,7 +1498,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1451,7 +1511,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1489,7 +1549,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1510,7 +1570,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1551,7 +1611,15 @@
   "body": "Geospatial index giúp MongoDB trả lời các câu hỏi kiểu \"quán cà phê nào gần tôi nhất?\" hoặc \"những cửa hàng nào nằm trong quận này?\".\n\n### Vì sao cần biết\nỨng dụng giao đồ ăn, gọi xe, tìm cửa hàng, theo dõi đội xe đều cần truy vấn không gian. Tự tính khoảng cách cho từng document ở tầng ứng dụng là quá chậm; index làm việc đó trong database.\n\n### Ý chính\n- **`2dsphere`**: loại index chuẩn cho dữ liệu trên mặt cầu (Trái Đất), lưu theo **GeoJSON**: `{ type: \"Point\", coordinates: [kinh độ, vĩ độ] }`. Hỗ trợ Point, LineString, Polygon...\n- **`2d`**: loại cũ cho mặt phẳng, dùng cặp toạ độ phẳng, hiếm khi cần.\n- Toán tử chính: `$near` / `$nearSphere` (gần nhất, sắp xếp theo khoảng cách), `$geoWithin` (nằm trong hình), `$geoIntersects` (giao nhau). Trong aggregation có stage `$geoNear` (phải là stage đầu tiên).\n- Khoảng cách của `$near` với GeoJSON tính bằng **mét**.\n\n```js\ndb.shops.createIndex({ location: \"2dsphere\" })\n\ndb.shops.find({\n  location: {\n    $near: {\n      $geometry: { type: \"Point\", coordinates: [106.6297, 10.8231] },\n      $maxDistance: 1500\n    }\n  }\n})\n```\n\n### Lỗi hay gặp\n- Đảo thứ tự toạ độ thành `[vĩ độ, kinh độ]`: điểm rơi sai chỗ hoặc báo lỗi giá trị vượt phạm vi.\n- Lưu toạ độ thành hai trường riêng `lat`, `lng` rồi mong index địa lý chạy được: phải gộp thành GeoJSON.\n- Quên tạo index: `$near` bắt buộc có index địa lý.\n\n### Ý chính bổ sung\n- `$geoWithin` kết hợp `$centerSphere` hoặc `$geometry` (Polygon) để tìm điểm nằm trong một vùng; `$geoWithin` **không** cần index nhưng có index sẽ nhanh hơn nhiều.\n- Có thể ghép với điều kiện khác: lọc theo vị trí **và** loại cửa hàng, rồi `limit()`.\n- Với dữ liệu lớn, hãy lọc bằng điều kiện thường trước khi tính khoảng cách để giảm số document phải xét.\n\n### Tự kiểm tra\n1. Thứ tự toạ độ trong GeoJSON là gì?\n2. `$near` và `$geoWithin` khác nhau thế nào?"
  },
  "Indexes › Atlas Search Indexes": {
-  "body": "Atlas Search là dịch vụ tìm kiếm toàn văn bản tích hợp trong MongoDB Atlas, chạy trên nền **Apache Lucene**. Nó mạnh hơn nhiều so với text index thông thường.\n\n### Vì sao cần biết\nÔ tìm kiếm trên web hiện đại cần gợi ý khi gõ, chịu được gõ sai chính tả, xếp hạng theo độ liên quan, đánh dấu từ khớp. Text index cơ bản không làm được những việc đó.\n\n### Ý chính\n- Index tìm kiếm được định nghĩa riêng (JSON), tách khỏi index B-tree thường, và được đồng bộ tự động từ collection.\n- Truy vấn qua stage `$search` (và `$searchMeta` cho thống kê, facet) trong aggregation pipeline, nên kết hợp được với `$match`, `$lookup`...\n- Toán tử phổ biến: `text`, `phrase`, `autocomplete`, `compound` (must/should/filter), `range`, `geoWithin`.\n- Có **fuzzy search** (cho phép sai vài ký tự), **scoring** tuỳ chỉnh (boost), highlight, và analyzer theo ngôn ngữ.\n- Không cần dựng thêm cụm Elasticsearch và pipeline đồng bộ dữ liệu riêng.\n\n```js\ndb.products.aggregate([\n  { $search: {\n      index: \"default\",\n      text: { query: \"laptop gaming\", path: \"name\", fuzzy: { maxEdits: 1 } }\n  } },\n  { $limit: 10 },\n  { $project: { name: 1, score: { $meta: \"searchScore\" } } }\n])\n```\n\n### Lỗi hay gặp\n- Cố chạy `$search` trên MongoDB tự dựng mà không có thành phần tìm kiếm tương ứng: stage này gắn với Atlas (hoặc bản có hỗ trợ riêng).\n- Quên định nghĩa trường trong index (hoặc dùng dynamic mapping quá rộng) làm index lớn.\n- Chưa đặt analyzer phù hợp cho tiếng Việt, kết quả khớp kém."
+  "body": "Atlas Search là dịch vụ tìm kiếm toàn văn bản tích hợp trong MongoDB Atlas, chạy trên nền **Apache Lucene**. Nó mạnh hơn nhiều so với text index thông thường.\n\n### Vì sao cần biết\nÔ tìm kiếm trên web hiện đại cần gợi ý khi gõ, chịu được gõ sai chính tả, xếp hạng theo độ liên quan, đánh dấu từ khớp. Text index cơ bản không làm được những việc đó.\n\n### Ý chính\n- Index tìm kiếm được định nghĩa riêng (JSON), tách khỏi index B-tree thường, và được đồng bộ tự động từ collection.\n- Truy vấn qua stage `$search` (và `$searchMeta` cho thống kê, facet) trong aggregation pipeline, nên kết hợp được với `$match`, `$lookup`...\n- Toán tử phổ biến: `text`, `phrase`, `autocomplete`, `compound` (must/should/filter), `range`, `geoWithin`.\n- Có **fuzzy search** (cho phép sai vài ký tự), **scoring** tuỳ chỉnh (boost), highlight, và analyzer theo ngôn ngữ.\n- Không cần dựng thêm cụm Elasticsearch và pipeline đồng bộ dữ liệu riêng.\n\n```js\ndb.products.aggregate([\n  { $search: {\n      index: \"default\",\n      text: { query: \"laptop gaming\", path: \"name\", fuzzy: { maxEdits: 1 } }\n  } },\n  { $limit: 10 },\n  { $project: { name: 1, score: { $meta: \"searchScore\" } } }\n])\n```\n\n### Lỗi hay gặp\n- Cố chạy `$search` trên MongoDB tự dựng mà không có thành phần tìm kiếm tương ứng: stage này gắn với Atlas (hoặc bản có hỗ trợ riêng).\n- Quên định nghĩa trường trong index (hoặc dùng dynamic mapping quá rộng) làm index lớn.\n- Chưa đặt analyzer phù hợp cho tiếng Việt, kết quả khớp kém.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-10-6-nang-cap-atlas",
+    "ten": "10.6 — Nâng cấp, FCV, và Atlas với tự vận hành",
+    "nguon": "MongoDB · Chương 10",
+    "kieu": "video"
+   }
+  ]
  },
  "Aggregation Pipeline › Pipelines, Stages & Operators": {
   "body": "Aggregation pipeline là cách MongoDB xử lý dữ liệu qua **một chuỗi các chặng (stage)**: dữ liệu vào chặng đầu, kết quả của mỗi chặng trở thành đầu vào của chặng kế tiếp. Hình dung một băng chuyền trong nhà máy, mỗi trạm làm một việc: lọc, nhóm, sắp xếp, cắt.\n\n### Vì sao cần biết\nBáo cáo, dashboard, thống kê (\"doanh thu theo tháng\", \"top 5 khách hàng\") đều cần tính toán trên nhiều document. Làm trong database, chỉ trả kết quả cuối, nhanh hơn nhiều so với kéo cả trăm nghìn document về Node rồi lặp. Với người từng học SQL: pipeline thay cho `WHERE`, `GROUP BY`, `JOIN`, `ORDER BY`, `LIMIT` gộp lại.\n\n### Ý chính\n- Gọi bằng `db.collection.aggregate([ stage1, stage2, ... ])`.\n- Các stage thường gặp: `$match` (như WHERE), `$group` (GROUP BY), `$sort`, `$limit`, `$skip`, `$project` (chọn/biến đổi trường), `$lookup` (JOIN), `$unwind` (tách mảng).\n- **Operator/biểu thức** bên trong stage dùng tiền tố `$` cho cả toán tử (`$sum`) lẫn tham chiếu trường (`\"$amount\"` là \"giá trị của trường amount\").\n- Mỗi stage tạo ra document có **hình dạng mới**; sau `$group`, các trường gốc không còn.\n- Thứ tự quan trọng: `$match` và `$limit` đặt sớm để giảm dữ liệu cho các stage sau.\n\n```js\n// 5 khách hàng trả nhiều tiền nhất\ndb.orders.aggregate([\n  { $match: { status: \"paid\" } },\n  { $group: { _id: \"$userId\", total: { $sum: \"$amount\" }, orders: { $sum: 1 } } },\n  { $sort: { total: -1 } },\n  { $limit: 5 }\n])\n```\n\n### Lỗi hay gặp\n- Thiếu dấu `$` trước tên trường: `$sum: \"amount\"` cộng... chuỗi chữ, không phải giá trị trường.\n- Đặt `$match` sau `$group` rồi thắc mắc vì sao không ra gì: trường gốc đã mất.\n- Truyền `id` dạng chuỗi vào `$match` mà không đổi sang `ObjectId`: aggregation không tự ép kiểu.\n\n### Tự kiểm tra\n1. Vì sao `$match` nên đứng đầu pipeline?\n2. Sau `$group`, document có những trường nào?",
@@ -1560,7 +1628,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1576,10 +1644,16 @@
   "body": "Ba stage nền tảng của hầu hết pipeline: `$match` lọc, `$group` gom nhóm, `$sort` sắp xếp.\n\n`$match` dùng cú pháp giống `find()`. Đặt càng sớm càng tốt vì nó giảm số document phải đi qua các stage sau, và khi đứng đầu pipeline nó có thể dùng index.\n\n`$group` gom document theo `_id` (khoá nhóm) và tính các accumulator như `$sum`, `$avg`, `$min`, `$max`, `$push`. `_id: null` nghĩa là gom tất cả vào một nhóm.\n\n`$sort` sắp xếp theo `1` (tăng) hoặc `-1` (giảm).\n\n```js\ndb.orders.aggregate([\n  { $match: { status: \"paid\", createdAt: { $gte: ISODate(\"2026-01-01\") } } },\n  { $group: { _id: \"$category\", revenue: { $sum: \"$amount\" } } },\n  { $sort: { revenue: -1 } }\n])\n```\n\n### Lỗi hay gặp\n- Quên `\"$\"` trước tên trường trong `$group`.\n- Dùng `_id` như thể nó vẫn là `_id` gốc của document: sau `$group` nó là khoá nhóm.",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-5-1-pipeline-co-ban",
+    "ten": "5.1 — Pipeline cơ bản: $match, $project, $group, $sort",
+    "nguon": "MongoDB · Chương 5",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1589,10 +1663,16 @@
   "body": "`$lookup` là \"JOIN\" của MongoDB: với mỗi document, nó đi sang một collection khác tìm các document khớp rồi gắn kết quả vào dưới dạng một **mảng**. `$unwind` thì tách một mảng thành nhiều document, mỗi phần tử một document.\n\n### Vì sao cần biết\nDù MongoDB khuyến khích nhúng dữ liệu liên quan vào cùng document, vẫn có lúc phải tham chiếu giữa các collection (đơn hàng và khách hàng). `$lookup` giải quyết chuyện đó mà không cần nhiều truy vấn từ ứng dụng.\n\n### Ý chính\n- Dạng cơ bản: `{ $lookup: { from, localField, foreignField, as } }`. `as` là tên trường mảng chứa kết quả; không khớp thì mảng rỗng (giống LEFT JOIN).\n- Collection ở `from` phải nằm cùng database, và với sharded cluster có điều kiện riêng.\n- `$unwind: \"$as\"` làm phẳng mảng; mặc định bỏ document có mảng rỗng, dùng `preserveNullAndEmptyArrays: true` để giữ lại.\n- Đặt `$lookup` **sau** `$match` và `$limit` để chỉ join cho số ít document, vì join tốn kém.\n- Phía collection được join nên có **index trên `foreignField`**.\n\n```js\ndb.orders.aggregate([\n  { $match: { status: \"paid\" } },\n  { $lookup: { from: \"users\", localField: \"userId\", foreignField: \"_id\", as: \"buyer\" } },\n  { $unwind: \"$buyer\" },\n  { $project: { amount: 1, \"buyer.name\": 1, \"buyer.email\": 1 } }\n])\n```\n\n### Lỗi hay gặp\n- `localField` là chuỗi mà `foreignField` là `ObjectId` nên không khớp gì.\n- Lạm dụng `$lookup` ở khắp nơi, biến MongoDB thành database quan hệ chậm: cân nhắc nhúng dữ liệu.\n- Quên `$unwind` rồi làm việc với mảng một phần tử như thể nó là object.\n\n### Tự kiểm tra\n1. Khi `$lookup` không tìm thấy gì, trường `as` có giá trị gì?\n2. Vì sao nên đặt `$lookup` sau `$match`?",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-5-2-unwind-lookup",
+    "ten": "5.2 — $unwind và $lookup: nối, và cái giá của nó",
+    "nguon": "MongoDB · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1613,7 +1693,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1634,7 +1714,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1647,7 +1727,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1660,7 +1740,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1670,10 +1750,16 @@
   "body": "Ngoài các stage cơ bản, aggregation có những stage cho phân tích phức tạp: `$bucket`, `$bucketAuto`, `$facet`, `$setWindowFields`, `$merge`/`$out`...\n\n### Vì sao cần biết\nDashboard thật thường cần nhiều thống kê trên cùng dữ liệu cùng lúc: phân bố theo khoảng giá, đếm theo danh mục, danh sách trang hiện tại. Không có các stage này, bạn phải chạy nhiều truy vấn riêng.\n\n### Ý chính\n- **`$bucket`**: phân document vào các khoảng giá trị bạn chỉ định (`boundaries`), ví dụ giá 0–100k, 100k–500k.\n- **`$bucketAuto`**: tự chia thành N khoảng sao cho đều nhau.\n- **`$facet`**: chạy **nhiều pipeline song song** trên cùng một đầu vào, trả một document chứa kết quả của từng nhánh. Rất hợp cho trang lọc/tìm kiếm có đếm theo danh mục kèm danh sách.\n- **`$setWindowFields`** (5.0+): hàm cửa sổ như tổng luỹ kế, trung bình trượt, xếp hạng.\n- **`$out` / `$merge`**: ghi kết quả vào collection khác để làm báo cáo dựng sẵn.\n- Mỗi stage bị giới hạn **100MB bộ nhớ**; vượt thì cần `allowDiskUse: true` (từ 6.0 mặc định cho phép tuỳ cấu hình).\n\n```js\ndb.products.aggregate([\n  { $facet: {\n      byPrice: [ { $bucket: { groupBy: \"$price\", boundaries: [0, 1e6, 5e6, 2e7], default: \"khac\" } } ],\n      byCategory: [ { $sortByCount: \"$category\" } ],\n      page: [ { $sort: { price: 1 } }, { $limit: 10 } ]\n  } }\n])\n```\n\n### Lỗi hay gặp\n- `$facet` không dùng được index cho các nhánh bên trong và tổng output giới hạn 16MB.\n- Quên `default` trong `$bucket`: gặp giá trị ngoài khoảng là lỗi.",
   "lessons": [
    {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-moc-5",
+    "ten": "🛠 Mốc dự án 5 — Ba báo cáo bằng aggregation pipeline",
+    "nguon": "MongoDB · Chương 5",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1686,7 +1772,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1707,7 +1793,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1720,7 +1806,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1779,7 +1865,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-8-1-nestjs-hono",
     "ten": "⭐ Chuyên sâu 8.1 — NestJS, Hono đo thật & aggregation pipeline",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -1811,13 +1897,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Performance & Transactions › Transactions (đa document)": {
   "body": "Transaction đa document cho phép nhiều thao tác ghi trên nhiều document, nhiều collection **cùng thành công hoặc cùng thất bại**, đúng tính chất ACID. Ví dụ chuyển tiền: trừ tài khoản A và cộng tài khoản B phải là một khối không tách rời.\n\n### Vì sao cần biết\nMỗi thao tác trên **một** document trong MongoDB vốn đã nguyên tử, kể cả khi sửa nhiều trường và mảng lồng bên trong. Nhưng khi nghiệp vụ trải rộng qua nhiều document (đơn hàng, tồn kho, ví), bạn cần transaction để tránh trạng thái nửa vời.\n\n### Ý chính\n- Yêu cầu **replica set** (hoặc sharded cluster từ 4.2); standalone không có transaction.\n- Dùng session: `session.withTransaction(async () => { ... })`. Trong callback, mọi thao tác phải truyền `{ session }`.\n- Có giới hạn thời gian (mặc định 60 giây) và giữ khoá/snapshot nên transaction dài làm giảm hiệu năng.\n- Lỗi tạm thời (`TransientTransactionError`) như xung đột ghi: thử lại cả transaction; `withTransaction` của driver lo việc này.\n- **Nguyên tắc**: thiết kế schema để phần lớn nghiệp vụ chỉ chạm một document (nhúng dữ liệu liên quan), dùng transaction khi thật sự cần.\n\n```js\nconst session = client.startSession();\ntry {\n  await session.withTransaction(async () => {\n    await accounts.updateOne({ _id: \"A\" }, { $inc: { balance: -100 } }, { session });\n    await accounts.updateOne({ _id: \"B\" }, { $inc: { balance: 100 } }, { session });\n  });\n} finally {\n  await session.endSession();\n}\n```\n\n### Lỗi hay gặp\n- Quên truyền `{ session }` vào một thao tác: thao tác đó chạy ngoài transaction.\n- Dùng transaction cho mọi thứ như database quan hệ, trả giá bằng hiệu năng.\n- Giữ transaction mở trong khi gọi API bên ngoài.\n\n### Tự kiểm tra\n1. Vì sao thao tác một document không cần transaction?\n2. `withTransaction` xử lý lỗi tạm thời như thế nào?",
   "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-6-2-transaction",
+    "ten": "6.2 — Transaction nhiều tài liệu: session, thử lại và giới hạn",
+    "nguon": "MongoDB · Chương 6",
+    "kieu": "video"
+   },
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-4-1-transactions-acid",
     "ten": "4.1 — Giao dịch, ACID & điều khiển đồng thời",
@@ -1830,7 +1922,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-transaction-acid",
     "ten": "8.3 — Giao dịch, ACID & mức cô lập",
     "nguon": "Database Systems · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -1843,7 +1935,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1868,7 +1960,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -1903,7 +1995,15 @@
   "body": "`mongod.conf` (file YAML) là nơi cấu hình tiến trình `mongod`: đường dẫn dữ liệu, cổng, bộ nhớ, bảo mật, replica set. Tuning đúng giúp ổn định và hiệu quả, tuning sai còn tệ hơn mặc định.\n\n### Ý chính\n- **`storage.wiredTiger.engineConfig.cacheSizeGB`**: kích thước cache của WiredTiger. Mặc định khoảng 50% của (RAM trừ 1GB). Trên máy dùng chung hoặc container, hãy đặt tường minh và nhớ MongoDB còn dùng bộ nhớ ngoài cache (kết nối, sắp xếp, cache hệ điều hành).\n- **`net.maxIncomingConnections`**: trần số kết nối đồng thời.\n- **`operationProfiling.slowOpThresholdMs`**: ngưỡng (mặc định 100ms) coi một thao tác là chậm để ghi log.\n- **`security.authorization: enabled`**: bật kiểm soát truy cập.\n- **`net.bindIp`**: chỉ lắng nghe trên địa chỉ cần thiết, đừng mở `0.0.0.0` khi không bảo vệ.\n- **`replication.replSetName`**: tên replica set.\n\n```yaml\nstorage:\n  dbPath: /var/lib/mongodb\n  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 4\nnet:\n  port: 27017\n  bindIp: 127.0.0.1\nsecurity:\n  authorization: enabled\noperationProfiling:\n  slowOpThresholdMs: 100\n```\n\n### Lỗi hay gặp\n- Đặt cache bằng gần hết RAM, gây OOM kill.\n- Bỏ `bindIp` hoặc mở rộng ra mọi giao diện mà không bật xác thực, một nguyên nhân kinh điển khiến database bị lộ.\n- Thay đổi cấu hình rồi không restart `mongod` (hầu hết thiết lập cần khởi động lại).\n\n### Vì sao cần biết\nCấu hình mặc định hợp lý cho máy phát triển nhưng không phải lúc nào cũng cho production: máy chung với dịch vụ khác, container giới hạn bộ nhớ, hoặc cụm phục vụ hàng nghìn kết nối. Đặt vài tham số quan trọng cho đúng giúp tránh OOM kill, tránh cạn kết nối, và khoá bảo mật ngay từ đầu.\n\n### Tự kiểm tra\n1. Vì sao không nên đặt `cacheSizeGB` bằng gần hết RAM?\n2. Tham số nào giúp phát hiện truy vấn chậm?"
  },
  "Performance & Transactions › Queryable Encryption (Mã hóa có thể truy vấn)": {
-  "body": "Queryable Encryption mã hoá dữ liệu **phía client** nhưng vẫn cho phép server thực hiện một số truy vấn trên dữ liệu đã mã hoá, mà server **không bao giờ thấy bản rõ** lẫn khoá.\n\nVí dụ: số CMND hoặc số thẻ được mã hoá trong ứng dụng; bạn vẫn tra được `{ ssn: \"123...\" }` bằng so sánh bằng (`$eq`, `$in`). Nhờ vậy ngay cả quản trị viên database hay kẻ trộm file dữ liệu cũng không đọc được nội dung. Khoá do bạn quản lý qua KMS (AWS, Azure, GCP, KMIP). Phiên bản đầu hỗ trợ truy vấn so sánh bằng, các bản sau mở rộng thêm truy vấn khoảng.\n\nĐiểm cần cân nhắc: cần driver hỗ trợ, thành phần mã hoá tự động (thường thuộc bản Enterprise/Atlas), chỉ một số loại truy vấn, và kích thước dữ liệu/chỉ mục tăng. Nó khác **CSFLE** ở chỗ truy vấn dùng cấu trúc mã hoá có thể tìm kiếm được thay vì mã hoá tất định.\n\n### Lỗi hay gặp\n- Mất khoá trong KMS: dữ liệu mất vĩnh viễn.\n- Kỳ vọng mọi toán tử đều chạy được trên trường mã hoá."
+  "body": "Queryable Encryption mã hoá dữ liệu **phía client** nhưng vẫn cho phép server thực hiện một số truy vấn trên dữ liệu đã mã hoá, mà server **không bao giờ thấy bản rõ** lẫn khoá.\n\nVí dụ: số CMND hoặc số thẻ được mã hoá trong ứng dụng; bạn vẫn tra được `{ ssn: \"123...\" }` bằng so sánh bằng (`$eq`, `$in`). Nhờ vậy ngay cả quản trị viên database hay kẻ trộm file dữ liệu cũng không đọc được nội dung. Khoá do bạn quản lý qua KMS (AWS, Azure, GCP, KMIP). Phiên bản đầu hỗ trợ truy vấn so sánh bằng, các bản sau mở rộng thêm truy vấn khoảng.\n\nĐiểm cần cân nhắc: cần driver hỗ trợ, thành phần mã hoá tự động (thường thuộc bản Enterprise/Atlas), chỉ một số loại truy vấn, và kích thước dữ liệu/chỉ mục tăng. Nó khác **CSFLE** ở chỗ truy vấn dùng cấu trúc mã hoá có thể tìm kiếm được thay vì mã hoá tất định.\n\n### Lỗi hay gặp\n- Mất khoá trong KMS: dữ liệu mất vĩnh viễn.\n- Kỳ vọng mọi toán tử đều chạy được trên trường mã hoá.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-9-4-ma-hoa-kiem-toan",
+    "ten": "9.4 — Mã hoá, mã hoá theo trường và kiểm toán",
+    "nguon": "MongoDB · Chương 9",
+    "kieu": "video"
+   }
+  ]
  },
  "Scaling MongoDB › Replica Sets": {
   "body": "Replica set là một nhóm tiến trình `mongod` giữ **cùng một bản dữ liệu**. Một node là **primary** nhận mọi lần ghi; các node còn lại là **secondary** sao chép liên tục. Primary sập thì các node tự bầu một primary mới, thường trong vài giây.\n\n### Vì sao cần biết\nMột máy đơn lẻ là điểm chết duy nhất. Replica set cho **tính sẵn sàng cao** (failover tự động), **bền dữ liệu** (nhiều bản sao), và khả năng đọc từ secondary. Mọi môi trường production nghiêm túc đều dùng nó; transaction cũng cần nó.\n\n### Ý chính\n- Primary ghi thao tác vào **oplog** (nhật ký thao tác); secondary đọc oplog và áp dụng lại.\n- Nên có **số lẻ node** (ít nhất 3) để bầu cử có đa số rõ ràng. Arbiter chỉ bỏ phiếu, không giữ dữ liệu, ít khi nên dùng.\n- **Write concern `majority`** đảm bảo dữ liệu đã nằm trên đa số node, sống sót qua failover.\n- **Read preference**: `primary` (mặc định), `secondary`, `nearest`... Đọc từ secondary có thể thấy dữ liệu cũ do độ trễ sao chép.\n- Khởi tạo và kiểm tra: `rs.initiate()`, `rs.status()`.\n\n```js\nrs.initiate({\n  _id: \"rs0\",\n  members: [\n    { _id: 0, host: \"mongo1:27017\" },\n    { _id: 1, host: \"mongo2:27017\" },\n    { _id: 2, host: \"mongo3:27017\" }\n  ]\n})\nrs.status()\n```\n\n```\nmongodb://mongo1,mongo2,mongo3/?replicaSet=rs0&w=majority\n```\n\n### Lỗi hay gặp\n- Chỉ chạy 2 node: mất một node là không còn đa số, không bầu được primary.\n- Đọc từ secondary rồi ngạc nhiên vì dữ liệu cũ.\n- Dùng replica set như bản sao lưu: lệnh xoá nhầm cũng được sao chép đi, vẫn cần backup riêng.\n\n### Tự kiểm tra\n1. Vì sao nên dùng số lẻ node?\n2. Replica set có thay thế được backup không?",
@@ -1920,7 +2020,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-7-1-replica-set",
+    "ten": "7.1 — Replica set: oplog, bầu chọn và cụm ba máy",
+    "nguon": "MongoDB · Chương 7",
+    "kieu": "video"
    }
   ]
  },
@@ -1939,7 +2045,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
     "ten": "9.4 — Định danh, phân trang và bộ lọc sống sót qua sharding",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1958,7 +2064,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
     "ten": "9.4 — Định danh, phân trang và bộ lọc sống sót qua sharding",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1982,7 +2088,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
     "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-3-1-encryption",
@@ -2017,7 +2123,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi",
     "ten": "6.3 — Chứng chỉ, chuỗi tin cậy và CA",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2054,7 +2160,15 @@
   ]
  },
  "Bảo mật › Client-Side Field Level Encryption (CSFLE)": {
-  "body": "CSFLE (Client-Side Field Level Encryption) mã hoá **từng trường cụ thể** trong document **ngay tại ứng dụng** trước khi gửi tới MongoDB. Server chỉ nhận và lưu **ciphertext**, không có khoá nên không giải mã được, kể cả quản trị viên database hay nhà cung cấp đám mây.\n\n### Vì sao cần biết\nSố CMND, thẻ ngân hàng, hồ sơ y tế là loại dữ liệu mà một sự cố ở database không được phép làm lộ. CSFLE thu hẹp phạm vi tin cậy: chỉ ứng dụng của bạn giữ khoá.\n\n### Ý chính\n- **Hai tầng khoá**: *Data Encryption Key (DEK)* mã hoá dữ liệu, lưu trong collection \"key vault\"; *Customer Master Key (CMK)* mã hoá các DEK, nằm ở **KMS** (AWS KMS, Azure Key Vault, GCP KMS, KMIP) hoặc cục bộ để thử.\n- **Hai thuật toán**: *deterministic* (cùng bản rõ ra cùng ciphertext, cho phép tìm bằng) và *random* (an toàn hơn nhưng không truy vấn được).\n- **Mã hoá tự động** (cần Enterprise/Atlas, cấu hình bằng JSON schema) hoặc **mã hoá tường minh** (có ở mọi bản, ứng dụng gọi hàm encrypt/decrypt).\n- Với trường *random* hoặc nhiều giá trị bí mật, chỉ có thể đọc/ghi, không lọc, sắp xếp được.\n\n```js\n// mã hoá tường minh (ý tưởng)\nconst encrypted = await clientEncryption.encrypt(\"123456789\", {\n  keyId: dataKeyId,\n  algorithm: \"AEAD_AES_256_CBC_HMAC_SHA_512-Deterministic\"\n});\nawait db.collection(\"patients\").insertOne({ name: \"An\", ssn: encrypted });\n```\n\n### Lỗi hay gặp\n- Dùng thuật toán random cho trường cần tìm kiếm: không truy vấn được.\n- Làm mất CMK hoặc key vault: dữ liệu mất vĩnh viễn.\n- Quên rằng index trên trường mã hoá random vô nghĩa."
+  "body": "CSFLE (Client-Side Field Level Encryption) mã hoá **từng trường cụ thể** trong document **ngay tại ứng dụng** trước khi gửi tới MongoDB. Server chỉ nhận và lưu **ciphertext**, không có khoá nên không giải mã được, kể cả quản trị viên database hay nhà cung cấp đám mây.\n\n### Vì sao cần biết\nSố CMND, thẻ ngân hàng, hồ sơ y tế là loại dữ liệu mà một sự cố ở database không được phép làm lộ. CSFLE thu hẹp phạm vi tin cậy: chỉ ứng dụng của bạn giữ khoá.\n\n### Ý chính\n- **Hai tầng khoá**: *Data Encryption Key (DEK)* mã hoá dữ liệu, lưu trong collection \"key vault\"; *Customer Master Key (CMK)* mã hoá các DEK, nằm ở **KMS** (AWS KMS, Azure Key Vault, GCP KMS, KMIP) hoặc cục bộ để thử.\n- **Hai thuật toán**: *deterministic* (cùng bản rõ ra cùng ciphertext, cho phép tìm bằng) và *random* (an toàn hơn nhưng không truy vấn được).\n- **Mã hoá tự động** (cần Enterprise/Atlas, cấu hình bằng JSON schema) hoặc **mã hoá tường minh** (có ở mọi bản, ứng dụng gọi hàm encrypt/decrypt).\n- Với trường *random* hoặc nhiều giá trị bí mật, chỉ có thể đọc/ghi, không lọc, sắp xếp được.\n\n```js\n// mã hoá tường minh (ý tưởng)\nconst encrypted = await clientEncryption.encrypt(\"123456789\", {\n  keyId: dataKeyId,\n  algorithm: \"AEAD_AES_256_CBC_HMAC_SHA_512-Deterministic\"\n});\nawait db.collection(\"patients\").insertOne({ name: \"An\", ssn: encrypted });\n```\n\n### Lỗi hay gặp\n- Dùng thuật toán random cho trường cần tìm kiếm: không truy vấn được.\n- Làm mất CMK hoặc key vault: dữ liệu mất vĩnh viễn.\n- Quên rằng index trên trường mã hoá random vô nghĩa.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-9-4-ma-hoa-kiem-toan",
+    "ten": "9.4 — Mã hoá, mã hoá theo trường và kiểm toán",
+    "nguon": "MongoDB · Chương 9",
+    "kieu": "video"
+   }
+  ]
  },
  "Bảo mật › TLS / SSL Encryption": {
   "body": "TLS mã hoá mọi dữ liệu truyền giữa MongoDB client và server, chống nghe lén và tấn công xen giữa (man-in-the-middle). Nó cũng cho client biết mình đang nói chuyện đúng server nhờ chứng chỉ.\n\n### Vì sao cần biết\nKhông có TLS, mật khẩu (sau SCRAM) và toàn bộ dữ liệu truy vấn chạy trên mạng dạng thô; bất kỳ ai trên đường đi đều có thể đọc. Đặc biệt quan trọng khi database nằm ở một máy hoặc mạng khác ứng dụng, hoặc trên đám mây.\n\n### Ý chính\n- Cấu hình trong `mongod.conf` dưới `net.tls`: `mode` (`disabled`, `allowTLS`, `preferTLS`, `requireTLS`), `certificateKeyFile` (chứng chỉ + khoá riêng của server), `CAFile` (CA để kiểm chứng client/đối tác).\n- Production nên đặt **`requireTLS`** để từ chối kết nối không mã hoá.\n- Client bật `tls=true` và nên trỏ `tlsCAFile` để **kiểm chứng chứng chỉ server**; tắt kiểm chứng (`tlsAllowInvalidCertificates`) chỉ để thử.\n- Dùng cho cả kết nối giữa các node trong replica set/sharded cluster.\n- Hiện đại chỉ nên dùng TLS 1.2 trở lên; các phiên bản cũ (TLS 1.0/1.1) đã bị vô hiệu hoá.\n\n```yaml\nnet:\n  tls:\n    mode: requireTLS\n    certificateKeyFile: /etc/ssl/mongodb.pem\n    CAFile: /etc/ssl/ca.pem\n```\n\n```bash\nmongosh \"mongodb://db.example.com/?tls=true&tlsCAFile=ca.pem\"\n```\n\n### Lỗi hay gặp\n- Chứng chỉ không khớp tên host mà client kết nối: lỗi xác minh.\n- Bật `tlsAllowInvalidCertificates` ở production, vô hiệu hoá mục đích của TLS.\n- Chứng chỉ hết hạn không ai nhắc.\n\n### Tự kiểm tra\n1. Chế độ `requireTLS` khác `preferTLS` thế nào?\n2. Vì sao không nên bật `tlsAllowInvalidCertificates` ở production?\n\n### Ghi nhớ\nTLS bảo vệ **đường truyền**, không thay thế xác thực và phân quyền. Một kết nối được mã hoá hoàn hảo vẫn để kẻ biết mật khẩu truy cập dữ liệu. Hãy dùng TLS cùng với xác thực, RBAC và giới hạn mạng.",
@@ -2063,13 +2177,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
     "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-2-bat-tay-tls",
     "ten": "6.2 — Bắt tay TLS 1.3, từng bước",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2101,7 +2215,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-2-mongoose",
     "ten": "⭐ Chuyên sâu 3.2 — Mongoose: bẫy validation & population (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    },
@@ -2117,7 +2231,7 @@
     "href": "/courses/web-development-project/learn?lessonSlug=wdp301-2-1-express-crud",
     "ten": "2.1 — Express app, model Mongoose & CRUD",
     "nguon": "Web Development Project · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "WDP301"
    }
@@ -2138,7 +2252,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-10-1-tao-sao-luu",
     "ten": "10.1 — Làm một bản sao lưu tốn bao nhiêu",
     "nguon": "Deploy lên VPS · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2157,7 +2271,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }
@@ -2180,7 +2294,15 @@
   ]
  },
  "Ecosystem › MongoDB Atlas Search & ElasticSearch": {
-  "body": "Cả Atlas Search và Elasticsearch đều dựa trên **Apache Lucene** để làm tìm kiếm toàn văn bản; khác biệt chính là **dữ liệu nằm ở đâu**.\n\n- **Atlas Search**: chạy ngay cạnh dữ liệu MongoDB trên Atlas, truy vấn bằng stage `$search` trong aggregation. Không cần dựng cụm thứ hai, không phải tự đồng bộ dữ liệu.\n- **Elasticsearch** (hoặc OpenSearch): cụm riêng, hệ sinh thái rộng, rất mạnh cho log, phân tích, tìm kiếm quy mô lớn. Đổi lại phải **đồng bộ** dữ liệu từ MongoDB (bằng Change Streams, Kafka Connector hoặc công cụ ETL) và chịu nhiều thứ phải vận hành, cũng như rủi ro lệch dữ liệu giữa hai nơi.\n\nChọn Atlas Search khi đã dùng Atlas và nhu cầu tìm kiếm ở mức sản phẩm thông thường (gợi ý, fuzzy, lọc theo facet). Chọn Elasticsearch khi cần tính năng chuyên sâu, hệ sinh thái sẵn có, hoặc không dùng Atlas.\n\n### Lỗi hay gặp\n- Dựng Elasticsearch mà không tính chuyện đồng bộ và độ trễ giữa hai hệ.\n- Dùng `$text` của text index cho tìm kiếm cần xếp hạng và fuzzy."
+  "body": "Cả Atlas Search và Elasticsearch đều dựa trên **Apache Lucene** để làm tìm kiếm toàn văn bản; khác biệt chính là **dữ liệu nằm ở đâu**.\n\n- **Atlas Search**: chạy ngay cạnh dữ liệu MongoDB trên Atlas, truy vấn bằng stage `$search` trong aggregation. Không cần dựng cụm thứ hai, không phải tự đồng bộ dữ liệu.\n- **Elasticsearch** (hoặc OpenSearch): cụm riêng, hệ sinh thái rộng, rất mạnh cho log, phân tích, tìm kiếm quy mô lớn. Đổi lại phải **đồng bộ** dữ liệu từ MongoDB (bằng Change Streams, Kafka Connector hoặc công cụ ETL) và chịu nhiều thứ phải vận hành, cũng như rủi ro lệch dữ liệu giữa hai nơi.\n\nChọn Atlas Search khi đã dùng Atlas và nhu cầu tìm kiếm ở mức sản phẩm thông thường (gợi ý, fuzzy, lọc theo facet). Chọn Elasticsearch khi cần tính năng chuyên sâu, hệ sinh thái sẵn có, hoặc không dùng Atlas.\n\n### Lỗi hay gặp\n- Dựng Elasticsearch mà không tính chuyện đồng bộ và độ trễ giữa hai hệ.\n- Dùng `$text` của text index cho tìm kiếm cần xếp hạng và fuzzy.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-10-6-nang-cap-atlas",
+    "ten": "10.6 — Nâng cấp, FCV, và Atlas với tự vận hành",
+    "nguon": "MongoDB · Chương 10",
+    "kieu": "video"
+   }
+  ]
  },
  "Ecosystem › Backup với mongodump": {
   "body": "`mongodump` xuất dữ liệu ra định dạng **BSON** (kèm file `.metadata.json` chứa index và tuỳ chọn collection). Có thể xuất cả server, một database, hoặc một collection, kèm điều kiện lọc.\n\n### Ý chính\n- Cấu trúc đầu ra: thư mục `dump/<database>/<collection>.bson` và `<collection>.metadata.json`.\n- Tuỳ chọn thường dùng: `--uri`, `--db`, `--collection`, `--query` (chỉ xuất document khớp, cần `--collection`), `--out` (thư mục), `--gzip` (nén), `--archive=file` (gom vào một file).\n- `--oplog` (với replica set, khi dump toàn bộ instance) ghi thêm các thao tác diễn ra trong lúc dump để có bản sao **nhất quán tại một thời điểm**.\n- Dump không chứa dữ liệu của `local`, và với instance bật xác thực cần user có role `backup`.\n- Khác snapshot đĩa: dump đọc qua server, nên tốn thời gian và tải với dữ liệu lớn.\n\n```bash\n# cả database, nén\nmongodump --uri=\"mongodb://backup:***@host/?authSource=admin\" --db shop --gzip --out ./dump\n\n# một collection, có lọc\nmongodump --uri=\"...\" --db shop --collection orders --query '{ \"status\": \"paid\" }' --out ./dump\n\n# toàn instance, nhất quán, một file nén\nmongodump --uri=\"...\" --oplog --gzip --archive=full-2026-01-15.gz\n```\n\n### Lỗi hay gặp\n- `--query` cần dùng JSON mở rộng hợp lệ (ngày tháng ghi dạng `{\"$date\": \"...\"}`).\n- Quên rằng dump không nhất quán nếu không có `--oplog` trong lúc ghi diễn ra.\n- Chạy dump bằng quyền `root` thay vì user `backup` chuyên dụng.\n\n### Vì sao cần biết\nSao lưu tốt là bản bạn khôi phục được đúng lúc cần. Chọn đúng tuỳ chọn khi dump quyết định bản sao có nhất quán không, có nhỏ gọn không, và có an toàn không.\n\n### Tự kiểm tra\n1. Tuỳ chọn `--oplog` giải quyết vấn đề gì?\n2. Vì sao nên dùng user có role `backup` thay vì `root`?",
@@ -2189,7 +2311,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-10-1-tao-sao-luu",
     "ten": "10.1 — Làm một bản sao lưu tốn bao nhiêu",
     "nguon": "Deploy lên VPS · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-8-1-security-backup",
@@ -2198,6 +2320,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DBD301"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-10-1-sao-luu",
+    "ten": "10.1 — Sao lưu và khôi phục: mongodump, --oplog và khôi phục tới thời điểm",
+    "nguon": "MongoDB · Chương 10",
+    "kieu": "video"
    }
   ]
  },
@@ -2208,7 +2336,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-10-3-noi-doi",
     "ten": "10.3 — Bản sao lưu HỎNG và cú phục hồi NÓI DỐI",
     "nguon": "Deploy lên VPS · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-8-1-security-backup",
@@ -2235,7 +2363,7 @@
     "href": "/courses/server-side-development-nodejs-express-mongodb/learn?lessonSlug=sdn302-3-1-mongodb-crud",
     "ten": "⭐ Chuyên sâu 3.1 — CRUD MongoDB & bẫy truy vấn (chạy thật)",
     "nguon": "Server-Side Development with Node.js, Express & MongoDB · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SDN302"
    }

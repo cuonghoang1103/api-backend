@@ -230,7 +230,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-4-2-structural-behavioral",
     "ten": "4.2 — Nhóm structural & behavioral",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -238,7 +238,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-5-1-design-patterns",
     "ten": "5.1 — SOLID & design pattern trong .NET",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -253,17 +253,7 @@
   ]
  },
  "Chọn ngôn ngữ & Game Loop › Python cho phát triển Game": {
-  "body": "Python hiếm khi là ngôn ngữ chạy gameplay chính của game thương mại, nhưng lại rất hữu ích xung quanh game: công cụ, tự động hoá và nguyên mẫu.\n\n### Dùng để làm gì\n- **Prototype**: thử ý tưởng cơ chế game nhanh bằng Pygame hoặc Arcade trước khi làm thật.\n- **Tooling pipeline**: script xử lý tài nguyên hàng loạt (đổi tên, nén ảnh, xuất dữ liệu cấp độ ra JSON). Blender, Maya, Houdini đều có Python API; nhiều studio viết công cụ dựng asset bằng Python.\n- **Sinh nội dung thủ tục**: sinh bản đồ, bảng số liệu cân bằng, phân tích log của người chơi.\n- **Automation**: build, test, triển khai.\n- **Machine learning cho game AI** thường prototype bằng Python.\n\n### Ý chính\n- Cú pháp gọn, thụt lề định nghĩa khối, kiểu động.\n- Chậm hơn nhiều so với C#/C++ nên không phù hợp cho vòng lặp nóng của game.\n- Godot có GDScript giống Python; học Python giúp nhập môn GDScript nhanh.\n\n### Ví dụ\n```python\nimport json, pathlib\nfor f in pathlib.Path(\"levels\").glob(\"*.json\"):\n    data = json.loads(f.read_text())\n    print(f.name, len(data[\"enemies\"]))\n```",
-  "lessons": [
-   {
-    "href": "/courses/prp201c-python-programming/learn?lessonSlug=prp201c-1-1-basics",
-    "ten": "1.1 — Python cơ bản: biến, kiểu, nhập/xuất",
-    "nguon": "Python programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRP201c"
-   }
-  ]
+  "body": "Python hiếm khi là ngôn ngữ chạy gameplay chính của game thương mại, nhưng lại rất hữu ích xung quanh game: công cụ, tự động hoá và nguyên mẫu.\n\n### Dùng để làm gì\n- **Prototype**: thử ý tưởng cơ chế game nhanh bằng Pygame hoặc Arcade trước khi làm thật.\n- **Tooling pipeline**: script xử lý tài nguyên hàng loạt (đổi tên, nén ảnh, xuất dữ liệu cấp độ ra JSON). Blender, Maya, Houdini đều có Python API; nhiều studio viết công cụ dựng asset bằng Python.\n- **Sinh nội dung thủ tục**: sinh bản đồ, bảng số liệu cân bằng, phân tích log của người chơi.\n- **Automation**: build, test, triển khai.\n- **Machine learning cho game AI** thường prototype bằng Python.\n\n### Ý chính\n- Cú pháp gọn, thụt lề định nghĩa khối, kiểu động.\n- Chậm hơn nhiều so với C#/C++ nên không phù hợp cho vòng lặp nóng của game.\n- Godot có GDScript giống Python; học Python giúp nhập môn GDScript nhanh.\n\n### Ví dụ\n```python\nimport json, pathlib\nfor f in pathlib.Path(\"levels\").glob(\"*.json\"):\n    data = json.loads(f.read_text())\n    print(f.name, len(data[\"enemies\"]))\n```"
  },
  "Chọn ngôn ngữ & Game Loop › C# trong Unity": {
   "body": "C# là ngôn ngữ chính để viết gameplay trong Unity. Các class kế thừa `MonoBehaviour` được gắn vào GameObject, và engine gọi các hàm vòng đời như `Awake`, `Start`, `Update`, `FixedUpdate`. Ngoài cú pháp cơ bản, ba tính năng sau dùng rất thường xuyên.\n\n### Ý chính\n- **Coroutine** (`IEnumerator`, `yield return`): chạy việc kéo dài nhiều khung hình mà code vẫn đọc tuần tự, ví dụ chờ 2 giây, fade màn hình. Không phải đa luồng, vẫn chạy trên luồng chính.\n- **async/await**: dùng với `Task` cho I/O (tải file, mạng). Unity 2023+ có `Awaitable` chuyên cho engine. Nhớ rằng API của Unity chỉ gọi được trên luồng chính.\n- **LINQ**: truy vấn collection gọn (`Where`, `Select`, `OrderBy`). Tiện nhưng **cấp phát bộ nhớ** nên tránh trong `Update` chạy mỗi khung.\n- **Delegate/event**: nền cho hệ thống sự kiện (Observer).\n- **Gom rác (GC)**: cấp phát tạm quá nhiều gây giật; tái dùng object, tránh tạo chuỗi và danh sách mới mỗi khung.\n\n### Ví dụ\n```csharp\nIEnumerator Fade() {\n    for (float a = 1f; a > 0f; a -= Time.deltaTime) {\n        canvasGroup.alpha = a;\n        yield return null;       // chờ khung kế tiếp\n    }\n}\n```\n\n### Lỗi hay gặp\n- Dùng `Find`/`GetComponent` mỗi khung thay vì lưu tham chiếu.\n- Gọi API Unity từ luồng khác.\n- Quên rằng coroutine dừng khi object bị huỷ hoặc tắt.\n\n### Tự kiểm tra\n1. Coroutine có phải đa luồng không?\n2. Vì sao nên tránh LINQ trong `Update`?",
@@ -272,7 +262,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-2-1-csharp-basics",
     "ten": "2.1 — C# cơ bản: kiểu, luồng & ngoại lệ",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -280,7 +270,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-3-1-oop",
     "ten": "3.1 — OOP trong C#: class, kế thừa, interface",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -288,7 +278,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-6-1-delegates-linq",
     "ten": "6.1 — Delegate, event & LINQ",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -296,7 +286,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-11-1-concurrency",
     "ten": "11.1 — Đồng thời: async/await & Task",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 11",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -331,14 +321,6 @@
     "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-8-1-modern-cpp",
     "ten": "8.1 — C++ hiện đại & nhúng ô tô",
     "nguon": "C++ Programming · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-5-1-inheritance-polymorphism",
-    "ten": "5.1 — Kế thừa & đa hình",
-    "nguon": "C++ Programming · Chapter 5",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PCP291"
@@ -386,18 +368,10 @@
     "ma": "PRF193"
    },
    {
-    "href": "/courses/pcp291-c-programming/learn?lessonSlug=pcp291-3-1-pointers-memory",
-    "ten": "3.1 — Con trỏ, tham chiếu & quản lý bộ nhớ",
-    "nguon": "C++ Programming · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PCP291"
-   },
-   {
     "href": "/courses/computer-organization-and-architecture/learn?lessonSlug=cea201-4-1-locality",
     "ten": "4.1 — Tính cục bộ & nguyên lý cache",
     "nguon": "Computer Organization and Architecture · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CEA201"
    }
@@ -410,7 +384,7 @@
     "href": "/courses/computer-organization-and-architecture/learn?lessonSlug=cea201-4-1-locality",
     "ten": "4.1 — Tính cục bộ & nguyên lý cache",
     "nguon": "Computer Organization and Architecture · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CEA201"
    },
@@ -437,7 +411,7 @@
     "href": "/courses/mathematics-for-engineering/learn?lessonSlug=mae101-2-1-dao-ham",
     "ten": "2.1 — Đạo hàm là tốc độ thay đổi",
     "nguon": "Mathematics for Engineering · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAE101"
    }
@@ -561,7 +535,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-so-sanh-sap-xep",
     "ten": "6.7 — Chọn thuật toán sắp xếp: bảng so sánh đầy đủ",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -574,7 +548,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bst",
     "ten": "4.4 — Cây nhị phân tìm kiếm (BST)",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -649,7 +623,7 @@
     "href": "/courses/mathematics-for-engineering/learn?lessonSlug=mae101-2-1-dao-ham",
     "ten": "2.1 — Đạo hàm là tốc độ thay đổi",
     "nguon": "Mathematics for Engineering · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MAE101"
    },
@@ -994,14 +968,6 @@
     "kieu": "slide",
     "academy": true,
     "ma": "SWD392"
-   },
-   {
-    "href": "/courses/swe202c-introduction-to-software-engineering/learn?lessonSlug=swe202c-2-2-state-machine",
-    "ten": "M2.2 — Sơ đồ máy trạng thái",
-    "nguon": "Introduction to Software Engineering · Module 2 — UML modeling",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "SWE202c"
    }
   ]
  },
@@ -1020,17 +986,9 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bfs",
     "ten": "5.4 — BFS & đường đi ngắn nhất trên đồ thị không trọng số",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
-   },
-   {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-7-1-graphs",
-    "ten": "7.1 — Đồ thị: BFS, DFS, Dijkstra & MST",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 7",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
    },
    {
     "href": "/algorithms",
@@ -1134,14 +1092,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "IPY111"
-   },
-   {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-8-1-classification",
-    "ten": "8.1 — Phân loại (decision tree, Naive Bayes)",
-    "nguon": "Data Mining · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
    }
   ]
  },
@@ -1155,14 +1105,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DAM311"
-   },
-   {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-8-1-classification",
-    "ten": "8.1 — Phân loại (decision tree, Naive Bayes)",
-    "nguon": "Data Mining · Chapter 8",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
    },
    {
     "href": "/courses/dtm301-data-mining-and-predictive-analytics/learn?lessonSlug=dtm301-3-1-classification",
@@ -1186,14 +1128,6 @@
     "ma": "DPL302m"
    },
    {
-    "href": "/courses/ail304m-machine-learning/learn?lessonSlug=ail304m-2-1-neural-networks",
-    "ten": "M2.1 — Mạng nơ-ron fully-connected",
-    "nguon": "Machine Learning · Module 2 — Neural networks",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "AIL304m"
-   },
-   {
     "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-8-4",
     "ten": "8.4 — Mạng nơ-ron và học tăng cường: hiểu bằng trực giác",
     "nguon": "Introduction to Robotics and Artificial Intelligence · Chương 8",
@@ -1207,28 +1141,12 @@
   "body": "**Deep Learning** là học máy bằng mạng nơ-ron *nhiều lớp ẩn*. Chữ \"sâu\" nghĩa là các lớp xếp chồng, mỗi lớp học một biểu diễn trừu tượng hơn lớp trước: với ảnh, lớp đầu bắt cạnh, lớp giữa bắt hình khối, lớp cuối bắt vật thể. Nhờ đó mạng tự rút đặc trưng từ dữ liệu thô thay vì bạn thiết kế tay.\n\n### Các họ mạng chính\n- **CNN** (tích chập): chia sẻ trọng số qua các filter, hợp với ảnh và lưới (màn hình game, bản đồ).\n- **RNN/LSTM/GRU**: xử lý chuỗi, nhớ ngữ cảnh trước đó.\n- **Transformer**: dùng cơ chế attention, nền tảng của các mô hình ngôn ngữ lớn và nhiều mô hình sinh nội dung.\n- **GAN/diffusion/autoencoder**: sinh ảnh, texture, âm thanh.\n\n### Dùng trong game\n- **NPC học từ người chơi** (imitation, kết hợp học tăng cường); AI chơi trực tiếp từ pixel màn hình.\n- **Sinh nội dung procedural**: texture, bản đồ, nhạc, thoại do mô hình sinh, thường được kiểm duyệt bằng luật.\n- **Nhận diện** giọng nói, cử chỉ, hành vi gian lận (anti-cheat).\n- **Công cụ phát triển**: upscale ảnh theo thời gian thực (kiểu DLSS), chuyển động nhân vật tạo từ dữ liệu mocap.\n\n### Ý chính\n- Cần **nhiều dữ liệu và sức tính toán** (GPU); huấn luyện thường làm offline, game chỉ chạy suy luận.\n- **Transfer learning**: lấy mô hình đã huấn luyện sẵn rồi tinh chỉnh với ít dữ liệu của mình.\n- Kiểm soát chi phí suy luận: lượng tử hoá, mô hình nhỏ, chạy cách frame, chạy trên server.\n- Khó dự đoán và khó gỡ lỗi, nên game thường *bọc* mô hình bằng luật an toàn.\n\n### Lỗi hay gặp\n- Dùng deep learning khi bài toán chỉ cần cây quyết định hay luật, tốn kém mà không tốt hơn.\n- Dữ liệu huấn luyện không đại diện, nên NPC hành xử lạ ở tình huống mới.\n- Quên ngân sách hiệu năng: mô hình ngốn frame time của game.\n\n### Tự kiểm tra\n1. Điểm khác giữa mạng nông và mạng sâu là gì, vì sao sâu hơn lại có lợi?\n2. Khi nào nên chọn CNN, khi nào chọn Transformer?",
   "lessons": [
    {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-2-shallow-deep",
-    "ten": "1.2 — Mạng nông & mạng sâu",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
-   },
-   {
     "href": "/courses/gai401-generative-ai/learn?lessonSlug=gai401-2-1-deep-learning",
     "ten": "2.1 — Nền tảng học sâu",
     "nguon": "Generative AI · Chapter 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "GAI401"
-   },
-   {
-    "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-1-cnn-foundations",
-    "ten": "4.1 — Nền tảng CNN",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPL302m"
    }
   ]
  },
@@ -1290,7 +1208,7 @@
     "href": "/courses/content-creator/learn?lessonSlug=cr-17-2-keyframe-easing",
     "ten": "17.2 — Keyframe & easing",
     "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 17",
-    "kieu": "video"
+    "kieu": "bai-doc"
    },
    {
     "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-4-2",

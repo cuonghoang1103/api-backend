@@ -9,7 +9,7 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-6-2-bieu-dien",
     "ten": "6.2 — Biểu diễn thuật toán: lưu đồ, mã giả, UML",
     "nguon": "Introduction to Computer Science · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
    },
@@ -41,14 +41,6 @@
     "kieu": "video",
     "academy": true,
     "ma": "CSD201"
-   },
-   {
-    "href": "/courses/csd203-data-structures-and-algorithm-with-python/learn?lessonSlug=csd203-0-1-overview",
-    "ten": "Tổng quan môn: CTDL & giải thuật với Python",
-    "nguon": "Data Structures and Algorithm with Python · Course introduction",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD203"
    }
   ]
  },
@@ -59,7 +51,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-1-luong",
     "ten": "3.1 — Luồng: chia sẻ gì và không chia sẻ gì",
     "nguon": "Operating Systems for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs8-1",
@@ -91,14 +83,6 @@
   "body": "Python là lựa chọn phổ biến để học DSA vì cú pháp ngắn: một vòng lặp hay một cấu trúc dữ liệu thường chỉ vài dòng, nên bạn dành sức cho ý tưởng thuật toán thay vì khai báo. Nó cũng là ngôn ngữ chủ lực của data science và AI.\n\n### Khi nào chọn\n- Muốn học nhanh và viết nhanh trên bảng khi phỏng vấn.\n- Làm việc với dữ liệu, học máy hoặc script tự động hoá.\n\n### Ý chính\n- Cấu trúc dựng sẵn rất mạnh: `list` (mảng động), `dict` (hash map), `set`, `tuple`; module `collections` (`deque`, `Counter`) và `heapq` (hàng đợi ưu tiên dạng min-heap).\n- Sắp xếp có sẵn: `sorted()` và `list.sort()` dùng Timsort, ổn định, độ phức tạp O(n log n).\n- Kiểu động và số nguyên không tràn giúp code gọn, nhưng cũng làm bạn khó thấy chi phí bộ nhớ thật.\n\n```python\nfrom collections import deque\nimport heapq\n\nq = deque([1, 2, 3]); q.append(4); q.popleft()   # hàng đợi O(1) hai đầu\nh = []; heapq.heappush(h, 5); heapq.heappush(h, 2)\nprint(heapq.heappop(h))   # 2: phần tử nhỏ nhất\n```\n\n### Lỗi hay gặp\n- `list.pop(0)` và `list.insert(0, x)` là O(n); dùng `deque` khi cần thao tác ở đầu.\n- Đệ quy sâu vượt giới hạn mặc định (khoảng 1000 tầng) gây `RecursionError`.\n- Python chậm hơn C++/Java rõ rệt; một số bài thi đấu khắt khe về thời gian có thể bị quá giờ.",
   "lessons": [
    {
-    "href": "/courses/csd203-data-structures-and-algorithm-with-python/learn?lessonSlug=csd203-0-1-overview",
-    "ten": "Tổng quan môn: CTDL & giải thuật với Python",
-    "nguon": "Data Structures and Algorithm with Python · Course introduction",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD203"
-   },
-   {
     "href": "/code-lab/python",
     "ten": "Python",
     "nguon": "Code Lab · luyện có chấm",
@@ -119,13 +103,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-3-functions",
     "ten": "4.3 — Hàm: logic dùng lại được",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects",
     "ten": "4.4 — Mảng và object: dữ liệu thật",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/javascript",
@@ -142,7 +126,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -150,7 +134,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-java-list-api",
     "ten": "1.4 — Java thực chiến: ArrayList vs LinkedList",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -175,7 +159,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-2-1-csharp-basics",
     "ten": "2.1 — C# cơ bản: kiểu, luồng & ngoại lệ",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    },
@@ -183,7 +167,7 @@
     "href": "/courses/prn212-basis-cross-platform-application-programming-with-net/learn?lessonSlug=prn212-4-1-collections-generics",
     "ten": "4.1 — Collections & Generics",
     "nguon": "Basis Cross-Platform Application Programming With .NET · Chapter 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRN212"
    }
@@ -253,7 +237,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -274,7 +258,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-2-conditions-loops",
     "ten": "4.2 — Điều kiện và vòng lặp",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-2-1-control-flow",
@@ -301,7 +285,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-3-functions",
     "ten": "4.3 — Hàm: logic dùng lại được",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prf193-programming-fundamentals/learn?lessonSlug=prf193-4-1-functions",
@@ -320,7 +304,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-1-tu-duy-oo",
     "ten": "1.1 — Vì sao đối tượng? Thủ tục vs OO",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -328,7 +312,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-2-1-lop-doi-tuong",
     "ten": "2.1 — Trường, phương thức & constructor",
     "nguon": "Object-Oriented Programming · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -342,7 +326,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-3-1-dong-goi",
     "ten": "3.1 — Đóng gói & trừu tượng",
     "nguon": "Object-Oriented Programming · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -350,7 +334,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-2-da-hinh",
     "ten": "4.2 — Đa hình",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    }
@@ -409,14 +393,6 @@
     "ma": "CSD201"
    },
    {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-1-1-complexity",
-    "ten": "1.1 — Phân tích độ phức tạp (Big-O)",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
-   },
-   {
     "href": "/algorithms",
     "ten": "Trực quan thuật toán",
     "nguon": "Công cụ học trên web",
@@ -460,7 +436,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bang-tra-do-phuc-tap",
     "ten": "9.3 — Bảng tra độ phức tạp & 12 bẫy đề thi",
     "nguon": "Data Structures and Algorithms · Ôn thi cuối kỳ (PE & FE)",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -479,7 +455,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bang-tra-do-phuc-tap",
     "ten": "9.3 — Bảng tra độ phức tạp & 12 bẫy đề thi",
     "nguon": "Data Structures and Algorithms · Ôn thi cuối kỳ (PE & FE)",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -527,7 +503,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-de-quy-phan-tich",
     "ten": "3.3 — Phân tích đệ quy: cây đệ quy & định lý Thợ",
     "nguon": "Data Structures and Algorithms · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -556,7 +532,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mang",
     "ten": "1.1 — Mảng & mảng động",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -564,7 +540,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bam",
     "ten": "7.1 — Bảng băm & va chạm",
     "nguon": "Data Structures and Algorithms · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -591,7 +567,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bst",
     "ten": "4.4 — Cây nhị phân tìm kiếm (BST)",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -610,7 +586,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-co-ban",
     "ten": "6.1 — Sắp xếp cơ bản (O(n²))",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -653,7 +629,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-de-quy",
     "ten": "3.1 — Đệ quy & call stack",
     "nguon": "Data Structures and Algorithms · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -729,14 +705,6 @@
     "ma": "CSD201"
    },
    {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-1-1-complexity",
-    "ten": "1.1 — Phân tích độ phức tạp (Big-O)",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
-   },
-   {
     "href": "/algorithms",
     "ten": "Trực quan thuật toán",
     "nguon": "Công cụ học trên web",
@@ -759,7 +727,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mang",
     "ten": "1.1 — Mảng & mảng động",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -767,7 +735,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-linked-list",
     "ten": "1.2 — Danh sách liên kết đơn, vòng & đôi",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -775,7 +743,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-doubly-sentinel",
     "ten": "1.3 — Danh sách liên kết đôi & nút lính canh",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -791,6 +759,12 @@
   "body": "**Stack (ngăn xếp)** và **Queue (hàng đợi)** là hai cấu trúc \"hạn chế\": chỉ cho thêm/lấy ở những đầu nhất định, nhưng chính sự hạn chế đó làm chúng đơn giản và rất hữu dụng.\n\n- **Stack — LIFO** (Last In, First Out): vào sau ra trước, như chồng đĩa. Thao tác: `push` (đặt lên đỉnh), `pop` (lấy khỏi đỉnh), `peek` (xem đỉnh). Tất cả O(1).\n- **Queue — FIFO** (First In, First Out): vào trước ra trước, như hàng chờ mua vé. Thao tác: `enqueue` (thêm cuối), `dequeue` (lấy đầu). Tất cả O(1).\n\n### Ứng dụng\n- **Stack**: hoàn tác (undo), nút Back của trình duyệt, kiểm tra ngoặc cân bằng, tính biểu thức hậu tố, **call stack** của lời gọi hàm, DFS (duyệt đồ thị theo chiều sâu).\n- **Queue**: hàng đợi tác vụ (job queue), đệm dữ liệu mạng, **BFS** (duyệt theo chiều rộng), lập lịch round-robin.\n- **Deque** (hàng đợi hai đầu): thêm/lấy cả hai đầu, dùng cho cửa sổ trượt.\n\n### Cài đặt\nBằng mảng hoặc danh sách liên kết. Hàng đợi bằng mảng nên dùng **mảng vòng** (đầu và cuối quay vòng) để tránh dồn phần tử.\n\n```python\n# kiểm tra ngoặc cân bằng bằng stack\ndef can_bang(s):\n    cap = {')': '(', ']': '[', '}': '{'}\n    st = []\n    for c in s:\n        if c in '([{': st.append(c)\n        elif c in cap:\n            if not st or st.pop() != cap[c]: return False\n    return not st\n```\n\n### Lỗi hay gặp\n- `pop` hoặc `dequeue` trên cấu trúc rỗng; luôn kiểm tra trước.\n- Cài hàng đợi bằng `list.pop(0)` của Python (O(n)); dùng `collections.deque`.\n- Nhầm khi nào dùng stack (DFS) và khi nào dùng queue (BFS).\n\n### Tự kiểm tra\n- Dùng hai stack để cài một queue: `dequeue` có độ phức tạp khấu hao bao nhiêu?\n- Vì sao đệ quy \"tự dùng\" stack?",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-3",
+    "ten": "🧪 Lab 3 — Bộ xử lý lệnh, hàng đợi & cache LabFlow (Stack, Queue & Danh sách liên kết)",
+    "nguon": "Coding Interview Prep · Chương 3",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-csd5-1",
     "ten": "2.A — 📑 Học theo từng slide · Ngăn xếp (2A-Stacks, slide 1–19)",
     "nguon": "Data Structures and Algorithms · Chương 2",
@@ -802,7 +776,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-stack-queue",
     "ten": "2.1 — Ngăn xếp (LIFO) & Hàng đợi (FIFO)",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -810,7 +784,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-stack-ung-dung",
     "ten": "2.3 — Ứng dụng ngăn xếp: dấu ngoặc, RPN, undo",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -826,7 +800,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-stack-queue-cai-dat",
     "ten": "2.2 — Cài đặt stack & queue: mảng vòng vs liên kết",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -847,7 +821,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bam",
     "ten": "7.1 — Bảng băm & va chạm",
     "nguon": "Data Structures and Algorithms · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -855,7 +829,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-ham-bam",
     "ten": "7.2 — Hàm băm & giao ước hashCode/equals",
     "nguon": "Data Structures and Algorithms · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -863,7 +837,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-va-cham",
     "ten": "7.3 — Xử lý va chạm chuyên sâu",
     "nguon": "Data Structures and Algorithms · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -890,7 +864,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-duyet",
     "ten": "4.1 — Cây & phép duyệt",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -898,7 +872,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-nhi-phan",
     "ten": "4.2 — Cây nhị phân: tính chất & hai cách cài đặt",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -917,7 +891,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -936,7 +910,7 @@
     "href": "/courses/csi106-introduction-to-computer-science/learn?lessonSlug=csi106-10-1-file-structure",
     "ten": "10.1 — Cấu trúc tệp & phương pháp truy cập",
     "nguon": "Introduction to Computer Science · Chapter 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI106"
    },
@@ -944,7 +918,7 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-10-2-truy-cap-tep",
     "ten": "10.2 — Phương thức truy cập tệp",
     "nguon": "Introduction to Computer Science · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
    }
@@ -998,7 +972,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bang-tra-do-phuc-tap",
     "ten": "9.3 — Bảng tra độ phức tạp & 12 bẫy đề thi",
     "nguon": "Data Structures and Algorithms · Ôn thi cuối kỳ (PE & FE)",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -1008,18 +982,10 @@
   "body": "Năm cấu trúc cơ bản mà mọi lập trình viên cần nắm chắc:\n\n- **Array**: truy cập theo chỉ số O(1); chèn/xoá giữa O(n).\n- **Linked list**: chèn/xoá tại vị trí đã biết O(1); truy cập O(n).\n- **Stack**: LIFO, `push`/`pop` O(1).\n- **Queue**: FIFO, `enqueue`/`dequeue` O(1).\n- **Hash table**: tra/chèn/xoá O(1) trung bình.\n\n### Ý chính\n- Gần như mọi cấu trúc nâng cao dựng từ các khối này: heap là mảng có luật; cây dùng nút + con trỏ; đồ thị dùng danh sách kề (mảng/hash các danh sách).\n- Mỗi cấu trúc là một sự **đánh đổi**: không có cái nào tốt nhất cho mọi thao tác. Truy cập nhanh thì chèn chậm (mảng), chèn nhanh thì truy cập chậm (danh sách).\n- Ngôn ngữ nào cũng có sẵn: `list/dict/set/deque` (Python), `ArrayList/HashMap/ArrayDeque` (Java), `vector/unordered_map/stack/queue` (C++).\n\n### Lỗi hay gặp\n- Chỉ biết dùng thư viện mà không biết chi phí các thao tác bên trong.\n- Dùng `LinkedList` của Java rồi truy cập `get(i)` trong vòng lặp (O(n²)).\n\n### Tự kiểm tra\n- Điền vào bảng độ phức tạp của năm cấu trúc cho: truy cập, tìm, chèn, xoá.",
   "lessons": [
    {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-2-1-linear",
-    "ten": "2.1 — Mảng, danh sách, ngăn xếp & hàng đợi",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
-   },
-   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-linked-list",
     "ten": "1.2 — Danh sách liên kết đơn, vòng & đôi",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1027,7 +993,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-stack-queue",
     "ten": "2.1 — Ngăn xếp (LIFO) & Hàng đợi (FIFO)",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1035,7 +1001,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bam",
     "ten": "7.1 — Bảng băm & va chạm",
     "nguon": "Data Structures and Algorithms · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -1059,7 +1025,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-co-ban",
     "ten": "6.1 — Sắp xếp cơ bản (O(n²))",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1067,7 +1033,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-hieu-qua",
     "ten": "6.2 — Sắp xếp hiệu quả: quick, merge, heap",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1075,7 +1041,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-so-sanh-sap-xep",
     "ten": "6.7 — Chọn thuật toán sắp xếp: bảng so sánh đầy đủ",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1094,17 +1060,9 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-6-3-tim-kiem",
     "ten": "6.3 — Thuật toán tìm kiếm: tuyến tính & nhị phân",
     "nguon": "Introduction to Computer Science · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
-   },
-   {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-5-1-search-hash",
-    "ten": "5.1 — Tìm kiếm & bảng băm",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
    },
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs1-1",
@@ -1137,7 +1095,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-co-ban",
     "ten": "6.1 — Sắp xếp cơ bản (O(n²))",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1164,7 +1122,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-co-ban",
     "ten": "6.1 — Sắp xếp cơ bản (O(n²))",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1183,7 +1141,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-co-ban",
     "ten": "6.1 — Sắp xếp cơ bản (O(n²))",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1210,7 +1168,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mergesort",
     "ten": "6.4 — Merge-sort & tính ổn định",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1218,7 +1176,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-hieu-qua",
     "ten": "6.2 — Sắp xếp hiệu quả: quick, merge, heap",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1253,7 +1211,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-quicksort",
     "ten": "6.3 — Quick-sort: phân hoạch chi tiết",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1269,7 +1227,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-hieu-qua",
     "ten": "6.2 — Sắp xếp hiệu quả: quick, merge, heap",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1288,7 +1246,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-heapsort",
     "ten": "6.5 — Heap-sort",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1296,7 +1254,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-heap-cai-dat",
     "ten": "4.7 — Dựng heap: sift-up, sift-down, Floyd",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1304,7 +1262,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-priority-queue-heap",
     "ten": "2.5 — Hàng đợi ưu tiên & Heap",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1334,7 +1292,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-tuyen-tinh",
     "ten": "6.6 — Sắp xếp tuyến tính: bucket & radix",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1369,7 +1327,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-sap-xep-tuyen-tinh",
     "ten": "6.6 — Sắp xếp tuyến tính: bucket & radix",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1404,7 +1362,7 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-6-3-tim-kiem",
     "ten": "6.3 — Thuật toán tìm kiếm: tuyến tính & nhị phân",
     "nguon": "Introduction to Computer Science · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
    },
@@ -1412,17 +1370,9 @@
     "href": "/courses/programming-fundamentals/learn?lessonSlug=prf192-8-3-tim-sap-xep",
     "ten": "8.3 — Tìm kiếm & sắp xếp cơ bản",
     "nguon": "Programming Fundamentals · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRF192"
-   },
-   {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-5-1-search-hash",
-    "ten": "5.1 — Tìm kiếm & bảng băm",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
    },
    {
     "href": "/algorithms",
@@ -1439,7 +1389,7 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-6-3-tim-kiem",
     "ten": "6.3 — Thuật toán tìm kiếm: tuyến tính & nhị phân",
     "nguon": "Introduction to Computer Science · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
    },
@@ -1463,7 +1413,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập: 7 bài tìm kiếm nhị phân kiểu phỏng vấn (từ phiên bản lỗi đầu tiên tới trung vị hai mảng)",
     "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1482,25 +1432,9 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-6-3-tim-kiem",
     "ten": "6.3 — Thuật toán tìm kiếm: tuyến tính & nhị phân",
     "nguon": "Introduction to Computer Science · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
-   },
-   {
-    "href": "/courses/csd204-data-structures-and-algorithm-with-python/learn?lessonSlug=csd204-5-1-search-hash",
-    "ten": "5.1 — Tìm kiếm & bảng băm",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD204"
-   },
-   {
-    "href": "/courses/csd203-data-structures-and-algorithm-with-python/learn?lessonSlug=csd203-3-1-sorting-searching",
-    "ten": "3.1 — Sắp xếp & tìm kiếm",
-    "nguon": "Data Structures and Algorithm with Python · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CSD203"
    },
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs1-1",
@@ -1556,7 +1490,7 @@
     "href": "/courses/introduction-to-computer-science/learn?lessonSlug=csi104-10-2-truy-cap-tep",
     "ten": "10.2 — Phương thức truy cập tệp",
     "nguon": "Introduction to Computer Science · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI104"
    },
@@ -1564,7 +1498,7 @@
     "href": "/courses/csi106-introduction-to-computer-science/learn?lessonSlug=csi106-10-1-file-structure",
     "ten": "10.1 — Cấu trúc tệp & phương pháp truy cập",
     "nguon": "Introduction to Computer Science · Chapter 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI106"
    }
@@ -1585,7 +1519,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-duyet",
     "ten": "4.1 — Cây & phép duyệt",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1593,7 +1527,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-duyet-cay",
     "ten": "4.3 — Bốn phép duyệt & cây biểu thức",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1601,7 +1535,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-nhi-phan",
     "ten": "4.2 — Cây nhị phân: tính chất & hai cách cài đặt",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -1614,7 +1548,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bst",
     "ten": "4.4 — Cây nhị phân tìm kiếm (BST)",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1622,7 +1556,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bst-chen-xoa",
     "ten": "4.5 — BST: chèn & ba trường hợp xoá",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1630,7 +1564,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-avl",
     "ten": "4.6 — Cây AVL: bốn phép xoay",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1648,10 +1582,16 @@
   "body": "**Heap** là cây nhị phân **hoàn chỉnh** (các tầng đầy, tầng cuối điền từ trái sang) thoả tính chất heap: trong **min-heap** mỗi nút **nhỏ hơn hoặc bằng** các con, nên phần tử nhỏ nhất ở gốc; **max-heap** ngược lại. **Priority queue (hàng đợi ưu tiên)** là kiểu dữ liệu trừu tượng: mỗi lần lấy ra phần tử có độ ưu tiên cao nhất; heap là cách cài đặt phổ biến nhất.\n\nVí dụ: phòng cấp cứu — bệnh nhân nặng nhất được khám trước chứ không theo thứ tự đến.\n\n### Cách heap hoạt động\nHeap lưu trong **mảng**; với chỉ số từ 0, con của nút `i` là `2i + 1` và `2i + 2`, cha là `(i − 1) // 2`. Không cần con trỏ.\n- **Insert / push**: thêm vào cuối mảng, rồi **sift-up** (đổi chỗ với cha nếu vi phạm): O(log n).\n- **Extract-min / pop**: lấy gốc, đưa phần tử cuối lên gốc, rồi **sift-down**: O(log n).\n- **Peek**: xem gốc, O(1).\n- **Xây heap** từ `n` phần tử bằng heapify: O(n).\n\n### Ứng dụng\nDijkstra, thuật toán Prim, heap sort, lập lịch tác vụ, tìm **k phần tử lớn nhất** (giữ min-heap cỡ `k`), trộn `k` danh sách đã sắp, tìm trung vị luồng dữ liệu (hai heap).\n\n```python\nimport heapq\nh = []\nfor x in (5, 1, 8, 3): heapq.heappush(h, x)\nprint(heapq.heappop(h))   # 1 (heapq là min-heap)\n\n# top-3 lớn nhất của luồng dữ liệu\ntop = []\nfor x in [4, 9, 1, 7, 3, 8]:\n    heapq.heappush(top, x)\n    if len(top) > 3: heapq.heappop(top)\n```\n\n### Lỗi hay gặp\n- Nhầm min-heap với max-heap (Python chỉ có min-heap; muốn max-heap thì đẩy số âm; Java `PriorityQueue` mặc định là min-heap).\n- Cho rằng heap duyệt được theo thứ tự đã sắp: **không**, chỉ gốc được đảm bảo.\n- Tìm một phần tử bất kỳ trong heap là O(n).\n\n### Tự kiểm tra\n- Vì sao `push` và `pop` đều O(log n)?\n- Để lấy `k` phần tử nhỏ nhất của `n` phần tử, dùng heap có độ phức tạp bao nhiêu?",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-1-heap",
+    "ten": "6.1 — Heap và hàng đợi ưu tiên: top-k, gộp k danh sách, tự viết heap",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-priority-queue-heap",
     "ten": "2.5 — Hàng đợi ưu tiên & Heap",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1659,7 +1599,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-heap-cai-dat",
     "ten": "4.7 — Dựng heap: sift-up, sift-down, Floyd",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1704,7 +1644,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs7-on",
     "ten": "⭐ CS.7 — 🧪 Bài tập: 7 bài cây nâng cao kiểu phỏng vấn (từ nhỏ thứ k trong BST tới gần-trùng trong cửa sổ)",
     "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1731,7 +1671,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1747,6 +1687,12 @@
   "body": "Duyệt cây là đi qua **mọi nút đúng một lần** theo một thứ tự xác định. Khác với mảng (chỉ có một chiều), cây có nhiều lựa chọn \"đi đâu trước\", nên có hai họ chính: **DFS** (đi sâu hết một nhánh rồi mới quay lại) và **BFS** (đi từng tầng).\n\n### Bốn thứ tự phổ biến\nVới cây nhị phân:\n```\n      4\n     / \\\n    2   6\n   / \\ / \\\n  1  3 5  7\n```\n- **Pre-order** (gốc, trái, phải): 4 2 1 3 6 5 7\n- **In-order** (trái, gốc, phải): 1 2 3 4 5 6 7 — với BST cho dãy tăng dần\n- **Post-order** (trái, phải, gốc): 1 3 2 5 7 6 4\n- **Level-order** (từng tầng, dùng queue): 4 2 6 1 3 5 7\n\nBa cái đầu là DFS, chỉ khác thời điểm \"thăm\" nút so với hai lần đệ quy.\n\n### Code\n```js\nfunction inorder(node, out = []) {\n  if (!node) return out;      // base case\n  inorder(node.left, out);\n  out.push(node.val);         // đổi vị trí dòng này để thành pre/post\n  inorder(node.right, out);\n  return out;\n}\n\nfunction levelOrder(root) {\n  const res = [], q = root ? [root] : [];\n  while (q.length) {\n    const size = q.length;    // số nút của tầng hiện tại\n    const level = [];\n    for (let i = 0; i < size; i++) {\n      const n = q.shift();\n      level.push(n.val);\n      if (n.left) q.push(n.left);\n      if (n.right) q.push(n.right);\n    }\n    res.push(level);\n  }\n  return res;\n}\n```\n\n### Ý chính\n- Độ phức tạp thời gian đều O(n); bộ nhớ phụ là O(h) với DFS (h là chiều cao, đệ quy chiếm stack) và O(w) với BFS (w là bề rộng lớn nhất).\n- DFS dùng stack (hoặc đệ quy), BFS dùng queue.\n- Chọn thứ tự theo việc cần làm: sao chép/serialize dùng pre-order, lấy dữ liệu có thứ tự dùng in-order, xoá/tính từ dưới lên dùng post-order, \"tầng nào\" dùng level-order.\n\n### Lỗi hay gặp\n- Quên base case `if (!node)` dẫn đến lỗi trên nút null.\n- Cây lệch thành danh sách có thể làm đệ quy tràn stack.\n- Dùng `shift()` trên mảng lớn khiến BFS chậm; nên dùng chỉ số đầu hoặc deque.\n\n### Tự kiểm tra\n1. Với cây trên, thứ tự post-order là gì?\n2. Vì sao BFS cần biết `size` của tầng trước khi lặp?\n3. Cây lệch 100.000 nút ảnh hưởng đệ quy thế nào?",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-1-duyet",
+    "ten": "5.1 — Duyệt cây: DFS (trước/giữa/sau) và BFS theo tầng",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-csd8-1",
     "ten": "4.A — 📑 Học theo từng slide · Cây, phần 1a: thuật ngữ & phép duyệt (4A-Trees1, slide 1–17)",
     "nguon": "Data Structures and Algorithms · Chương 4",
@@ -1758,7 +1704,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-duyet",
     "ten": "4.1 — Cây & phép duyệt",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1766,7 +1712,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-duyet-cay",
     "ten": "4.3 — Bốn phép duyệt & cây biểu thức",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1782,10 +1728,16 @@
   "body": "Cây nhị phân có đúng ba cách duyệt theo chiều sâu, và tên của chúng cho biết **gốc được thăm lúc nào** so với hai cây con:\n\n| Phép duyệt | Thứ tự | Gốc được thăm |\n|---|---|---|\n| Pre-order | gốc → trái → phải | trước |\n| In-order | trái → gốc → phải | giữa |\n| Post-order | trái → phải → gốc | sau |\n\nCả ba chỉ khác nhau đúng một dòng trong hàm đệ quy: dòng \"xử lý nút\" nằm trước, giữa hay sau hai lời gọi đệ quy.\n\n### Ví dụ\nBiểu thức `(3 + 4) * 5` biểu diễn bằng cây: gốc `*`, con trái là `+` (với lá 3 và 4), con phải là lá 5.\n- Pre-order cho ký pháp Ba Lan: `* + 3 4 5`\n- In-order cho dạng quen thuộc: `3 + 4 * 5` (cần thêm ngoặc để đúng nghĩa)\n- Post-order cho ký pháp RPN: `3 4 + 5 *` — đúng thứ tự máy tính toán bằng stack.\n\n### Ý chính\n- In-order trên BST luôn cho dãy **tăng dần**; đây là cách kiểm tra BST hợp lệ.\n- Biết hai trong ba dãy (có một dãy in-order) thì dựng lại được duy nhất cây; chỉ pre và post thì chưa chắc.\n- Cả ba đều O(n) thời gian, O(h) bộ nhớ.\n\n### Cách nhớ\nNhìn vị trí chữ \"pre/in/post\" so với *gốc*: pre = gốc đứng trước, in = gốc ở giữa, post = gốc đứng sau.\n\n### Lỗi hay gặp\n- Nhầm in-order với \"thứ tự từ trái sang phải trên hình vẽ\": chỉ đúng với BST khi nhìn theo giá trị.\n- Với cây không nhị phân (nhiều con), \"in-order\" không có định nghĩa tự nhiên.\n\n### Tự kiểm tra\n1. Pre-order là `A B D E C`, in-order là `D B E A C`. Cây trông thế nào?\n2. Vì sao post-order phù hợp để tính giá trị biểu thức?",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-1-duyet",
+    "ten": "5.1 — Duyệt cây: DFS (trước/giữa/sau) và BFS theo tầng",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-duyet-cay",
     "ten": "4.3 — Bốn phép duyệt & cây biểu thức",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1812,7 +1764,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1833,7 +1785,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -1858,7 +1810,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1883,7 +1835,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-duyet-cay",
     "ten": "4.3 — Bốn phép duyệt & cây biểu thức",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1891,7 +1843,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bst",
     "ten": "4.4 — Cây nhị phân tìm kiếm (BST)",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1915,10 +1867,16 @@
   "body": "Pre-order là phép duyệt **gốc → trái → phải**: gặp nút nào thì xử lý ngay, rồi mới đi vào hai con. Vì gốc luôn xuất hiện trước, dãy pre-order cho biết \"ai là cha\" ngay khi đọc đến con.\n\n### Dùng để làm gì\n- **Sao chép cây**: tạo nút mới cho gốc trước, rồi sao chép các con và gắn vào.\n- **Serialize / deserialize**: ghi cây thành chuỗi (ví dụ `4,2,1,#,#,3,#,#,6,...` với `#` là null) rồi dựng lại đúng cấu trúc.\n- Sinh biểu thức dạng tiền tố (ký pháp Ba Lan).\n- In cấu trúc thư mục: thư mục cha in trước các mục con.\n- DFS thông thường trên cây khi cần quyết định tại nút trước khi đi sâu (ví dụ thu thập đường đi gốc-lá).\n\n### Code\n```js\nfunction preorder(node, out = []) {\n  if (!node) return out;\n  out.push(node.val);        // xử lý gốc trước\n  preorder(node.left, out);\n  preorder(node.right, out);\n  return out;\n}\n\n// lặp: đẩy phải trước để trái được pop trước\nfunction preorderIter(root) {\n  const out = [], st = root ? [root] : [];\n  while (st.length) {\n    const n = st.pop();\n    out.push(n.val);\n    if (n.right) st.push(n.right);\n    if (n.left) st.push(n.left);\n  }\n  return out;\n}\n```\n\n### Ý chính\n- Thời gian O(n), bộ nhớ phụ O(h).\n- Nếu ghi cả nút null (`#`), một dãy pre-order là đủ để dựng lại duy nhất một cây nhị phân. Không ghi null thì cần thêm dãy in-order.\n- Nút đầu tiên của pre-order luôn là gốc.\n\n### Lỗi hay gặp\n- Khi duyệt lặp bằng stack, đẩy con trái trước con phải làm đảo thứ tự.\n- Serialize bỏ qua null rồi không dựng lại được cây.",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-1-duyet",
+    "ten": "5.1 — Duyệt cây: DFS (trước/giữa/sau) và BFS theo tầng",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-duyet-cay",
     "ten": "4.3 — Bốn phép duyệt & cây biểu thức",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1950,10 +1908,16 @@
   "body": "Post-order là phép duyệt **trái → phải → gốc**: chỉ xử lý một nút sau khi cả hai cây con của nó đã xong. Nói cách khác, đi **từ dưới lên**: khi đến lượt nút cha, mọi thông tin của con đã có sẵn.\n\n### Dùng để làm gì\n- **Xoá/giải phóng cây** (đặc biệt trong C/C++): phải xoá con trước, nếu xoá gốc trước sẽ mất đường tới con.\n- **Tính giá trị biểu thức** từ cây biểu thức: tính hai toán hạng rồi mới áp toán tử (tương ứng ký pháp RPN).\n- Các bài \"tổng hợp từ con\": chiều cao cây, đường kính, kích thước cây con, tổng đường đi lớn nhất.\n- Tính dung lượng thư mục: cần dung lượng các mục con trước.\n- Sắp xếp phụ thuộc: xử lý phần phụ thuộc trước khi xử lý phần phụ thuộc vào nó.\n\n### Code\n```js\nfunction height(node) {\n  if (!node) return 0;\n  const l = height(node.left);    // xong con trái\n  const r = height(node.right);   // xong con phải\n  return 1 + Math.max(l, r);      // rồi mới tính cho nút này\n}\n\nfunction postorder(node, out = []) {\n  if (!node) return out;\n  postorder(node.left, out);\n  postorder(node.right, out);\n  out.push(node.val);\n  return out;\n}\n```\n\n### Ý chính\n- Thời gian O(n), bộ nhớ O(h).\n- Nút cuối cùng của dãy post-order luôn là gốc.\n- Duyệt lặp khó hơn pre/in-order vì phải biết lúc nào cả hai con đã xong (dùng hai stack, hoặc lưu nút vừa thăm).\n\n### Lỗi hay gặp\n- Xoá nút cha trước khi duyệt con (use-after-free).\n- Quên rằng bài đệ quy \"trả giá trị lên cha\" thực chất là post-order.",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-1-duyet",
+    "ten": "5.1 — Duyệt cây: DFS (trước/giữa/sau) và BFS theo tầng",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-duyet-cay",
     "ten": "4.3 — Bốn phép duyệt & cây biểu thức",
     "nguon": "Data Structures and Algorithms · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1988,7 +1952,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bfs",
     "ten": "5.4 — BFS & đường đi ngắn nhất trên đồ thị không trọng số",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -1996,7 +1960,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dfs",
     "ten": "5.3 — DFS: chu trình, thành phần liên thông, sắp xếp tô-pô",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2012,10 +1976,16 @@
   "body": "Ba thuật toán cho bài toán **đường đi ngắn nhất trên đồ thị có trọng số**, mỗi thuật toán hợp một hoàn cảnh:\n\n- **Dijkstra**: trọng số cạnh **không âm**; dùng hàng đợi ưu tiên (min-heap), độ phức tạp O((V + E) log V). Chọn mãi đỉnh có khoảng cách tạm nhỏ nhất rồi \"chốt\".\n- **Bellman-Ford**: chịu được cạnh **âm** và phát hiện được chu trình âm; thả lỏng (relax) mọi cạnh V − 1 lượt, O(V·E), chậm hơn.\n- **A\\***: Dijkstra có thêm **heuristic** `h(v)` ước lượng khoảng cách còn lại tới đích, nên ưu tiên đỉnh có `g + h` nhỏ nhất. Nếu heuristic không đánh giá quá cao (admissible) thì kết quả vẫn tối ưu, nhưng khám phá ít đỉnh hơn nhiều. Dùng trong game, bản đồ.\n\n### Chọn thế nào\n- Đồ thị không trọng số: BFS là đủ.\n- Trọng số dương, một nguồn: Dijkstra.\n- Có trọng số âm hoặc cần phát hiện chu trình âm: Bellman-Ford.\n- Một nguồn, một đích, có thông tin hình học: A\\*.\n- Mọi cặp đỉnh: Floyd-Warshall, O(V³).\n\n### Lỗi hay gặp\n- Dùng Dijkstra khi có cạnh âm cho kết quả sai mà không báo lỗi.",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-7-4-dijkstra",
+    "ten": "7.4 — Đường ngắn nhất có trọng số và union-find: Dijkstra, Bellman-Ford, gộp nhóm",
+    "nguon": "Coding Interview Prep · Chương 7",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra",
     "ten": "5.5 — Dijkstra từng bước",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2047,10 +2017,18 @@
   "body": "Với đồ thị vô hướng, liên thông, có trọng số, **cây khung** (spanning tree) là tập cạnh nối *mọi* đỉnh mà không tạo chu trình (đúng V − 1 cạnh). **Cây khung nhỏ nhất (MST)** là cây khung có tổng trọng số bé nhất.\n\nVí dụ: nối cáp mạng cho nhiều toà nhà sao cho ai cũng liên lạc được với nhau mà tổng chiều dài cáp ngắn nhất.\n\n### Hai thuật toán, cùng nguyên lý tham lam\n- **Kruskal**: sắp xếp mọi cạnh tăng dần; lần lượt lấy cạnh nếu nó **không tạo chu trình** (kiểm bằng Union-Find). Độ phức tạp O(E log E). Hợp với đồ thị thưa.\n- **Prim**: bắt đầu từ một đỉnh, mỗi lần thêm cạnh rẻ nhất nối cây hiện tại với đỉnh ngoài cây (dùng min-heap). O(E log V). Hợp với đồ thị dày.\n\nCả hai đúng nhờ **tính chất cắt (cut property)**: cạnh nhẹ nhất đi qua một \"lát cắt\" bất kỳ luôn thuộc một MST nào đó.\n\n### Ý chính\n- MST có đúng V − 1 cạnh; nếu đồ thị không liên thông thì thu được rừng khung.\n- Nếu mọi trọng số khác nhau thì MST là duy nhất.\n- MST **không** cho đường đi ngắn nhất giữa hai đỉnh; đó là việc của Dijkstra.\n\n### Dùng ở đâu\nThiết kế mạng điện, mạng cáp, gom cụm (clustering), xấp xỉ bài toán người bán hàng.\n\n### Lỗi hay gặp\n- Nhầm MST với cây đường đi ngắn nhất.\n- Chạy trên đồ thị có hướng (bài toán khác).\n\n### Tự kiểm tra\nKhi nào Prim tốt hơn Kruskal?",
   "lessons": [
    {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d8-6-cay-khung-nho-nhat",
+    "ten": "8.6 — Cây khung nhỏ nhất: thuật toán Prim và Kruskal",
+    "nguon": "Discrete Mathematics · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mst",
     "ten": "5.6 — Cây khung nhỏ nhất: Prim & Kruskal",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2066,7 +2044,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra-mst",
     "ten": "A.2 — Union-Find & phân tích khấu hao",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2085,7 +2063,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra-mst",
     "ten": "A.2 — Union-Find & phân tích khấu hao",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2101,7 +2079,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mst",
     "ten": "5.6 — Cây khung nhỏ nhất: Prim & Kruskal",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2128,7 +2106,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-do-thi",
     "ten": "5.1 — Biểu diễn & duyệt đồ thị",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2136,7 +2114,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-do-thi-bieu-dien",
     "ten": "5.2 — Ba cách lưu một đồ thị",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -2149,7 +2127,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dfs",
     "ten": "5.3 — DFS: chu trình, thành phần liên thông, sắp xếp tô-pô",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2157,7 +2135,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bfs",
     "ten": "5.4 — BFS & đường đi ngắn nhất trên đồ thị không trọng số",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2173,10 +2151,18 @@
   "body": "Bài toán: cho đồ thị và hai đỉnh, tìm đường có tổng \"chi phí\" nhỏ nhất. Cách giải phụ thuộc vào loại đồ thị:\n\n| Tình huống | Thuật toán | Độ phức tạp |\n|---|---|---|\n| Không trọng số | BFS | O(V + E) |\n| Trọng số 0/1 | 0-1 BFS (deque) | O(V + E) |\n| Trọng số không âm | Dijkstra (heap) | O((V + E) log V) |\n| Có trọng số âm / phát hiện chu trình âm | Bellman-Ford | O(V·E) |\n| Đích xác định, có heuristic | A\\* | phụ thuộc heuristic |\n| Mọi cặp đỉnh | Floyd-Warshall | O(V³) |\n| DAG | Quy hoạch động theo thứ tự topo | O(V + E) |\n\n### Ý chính\n- Tất cả đều dựa trên phép **thả lỏng cạnh** (relaxation): nếu `dist[u] + w(u, v) < dist[v]` thì cập nhật `dist[v]`. Khác nhau ở thứ tự thả lỏng.\n- Đường đi ngắn nhất có tính **cấu trúc con tối ưu**: mọi đoạn con của đường ngắn nhất cũng là đường ngắn nhất.\n- Để dựng lại đường (không chỉ độ dài), lưu thêm `parent[v]`.\n- Chu trình âm làm bài toán vô nghĩa (đi vòng mãi cho chi phí giảm dần).\n\n### Lỗi hay gặp\n- Chọn Dijkstra cho đồ thị có cạnh âm.\n- Dùng ma trận kề cho đồ thị thưa khiến mất O(V²) bộ nhớ.\n- Nhầm trọng số với số cạnh nên dùng BFS khi cạnh có chi phí khác nhau.\n\n### Tự kiểm tra\nMạng 1 triệu nút chỉ có cạnh trọng số 1: bạn dùng thuật toán nào và vì sao không cần heap?",
   "lessons": [
    {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d7-7-dijkstra",
+    "ten": "7.7 — Đường đi ngắn nhất: thuật toán Dijkstra từng bước",
+    "nguon": "Discrete Mathematics · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra",
     "ten": "5.5 — Dijkstra từng bước",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2184,7 +2170,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-bfs",
     "ten": "5.4 — BFS & đường đi ngắn nhất trên đồ thị không trọng số",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2221,7 +2207,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra",
     "ten": "5.5 — Dijkstra từng bước",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2237,10 +2223,18 @@
   "body": "Dijkstra tìm đường ngắn nhất từ **một đỉnh nguồn tới mọi đỉnh khác** trong đồ thị có trọng số **không âm**.\n\nÝ tưởng tham lam: luôn *chốt* đỉnh chưa chốt có khoảng cách tạm nhỏ nhất, vì với trọng số không âm sẽ không còn đường vòng nào làm nó nhỏ hơn nữa. Rồi từ đỉnh đó thả lỏng các cạnh ra ngoài.\n\n### Các bước\n1. `dist[nguồn] = 0`, còn lại `∞`. Đưa nguồn vào min-heap.\n2. Lấy đỉnh `u` có `dist` nhỏ nhất. Nếu bản ghi trong heap đã cũ thì bỏ qua.\n3. Với mỗi cạnh `(u, v, w)`: nếu `dist[u] + w < dist[v]` thì cập nhật `dist[v]` và đẩy vào heap.\n4. Lặp đến khi heap rỗng.\n\n```js\nfunction dijkstra(graph, s) {            // graph: Map<u, [[v, w], ...]>\n  const dist = new Map([[s, 0]]);\n  const pq = new MinHeap();              // phần tử [khoảng cách, đỉnh]\n  pq.push([0, s]);\n  while (pq.size()) {\n    const [d, u] = pq.pop();\n    if (d > (dist.get(u) ?? Infinity)) continue;   // bản ghi cũ\n    for (const [v, w] of graph.get(u) ?? []) {\n      const nd = d + w;\n      if (nd < (dist.get(v) ?? Infinity)) { dist.set(v, nd); pq.push([nd, v]); }\n    }\n  }\n  return dist;\n}\n```\n(JavaScript không có heap sẵn; cần tự cài `MinHeap` hoặc dùng thư viện.)\n\n### Ý chính\n- Với heap nhị phân: O((V + E) log V). Với mảng thường: O(V²).\n- Lưu `parent[v]` để dựng lại đường đi.\n- Khoảng cách mỗi đỉnh chỉ được chốt một lần khi nó ra khỏi heap.\n\n### Lỗi hay gặp\n- **Cạnh âm** làm giả định \"đã chốt là cuối cùng\" sai.\n- Không bỏ qua bản ghi cũ trong heap làm tốn thời gian.\n- Dùng cho đồ thị không trọng số (BFS đơn giản và nhanh hơn).\n\n### Tự kiểm tra\nVì sao một cạnh âm có thể phá hỏng tính đúng đắn?",
   "lessons": [
    {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d7-7-dijkstra",
+    "ten": "7.7 — Đường đi ngắn nhất: thuật toán Dijkstra từng bước",
+    "nguon": "Discrete Mathematics · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra",
     "ten": "5.5 — Dijkstra từng bước",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2275,7 +2269,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập: 7 bài đồ thị nâng cao kiểu phỏng vấn (từ bảng chữ cái lạ tới đường tăng dài nhất)",
     "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2299,10 +2293,18 @@
   "body": "Prim xây **cây khung nhỏ nhất** bằng cách *lớn dần một cây duy nhất*, giống mọc rễ từ một điểm: mỗi bước, trong các cạnh nối cây hiện tại với một đỉnh còn ở ngoài, chọn cạnh **rẻ nhất** rồi thêm vào.\n\n### Các bước\n1. Chọn một đỉnh bất kỳ làm khởi đầu, đưa vào cây.\n2. Đưa mọi cạnh kề đỉnh đó vào min-heap.\n3. Lấy cạnh nhỏ nhất `(u, v, w)`. Nếu `v` đã ở trong cây thì bỏ; nếu chưa thì thêm `v` và cạnh này vào cây, rồi đẩy các cạnh kề `v` vào heap.\n4. Lặp đến khi cây có V đỉnh.\n\n```js\nfunction prim(graph, start) {              // graph: Map<u, [[v, w], ...]>\n  const inTree = new Set([start]);\n  const pq = new MinHeap();                // phần tử [w, u, v]\n  for (const [v, w] of graph.get(start)) pq.push([w, start, v]);\n  let total = 0;\n  while (pq.size() && inTree.size < graph.size) {\n    const [w, u, v] = pq.pop();\n    if (inTree.has(v)) continue;\n    inTree.add(v); total += w;\n    for (const [x, wx] of graph.get(v)) if (!inTree.has(x)) pq.push([wx, v, x]);\n  }\n  return total;\n}\n```\n\n### Ý chính\n- Độ phức tạp O(E log V) với heap nhị phân; O(V²) với ma trận kề (tốt cho đồ thị dày).\n- Giống Dijkstra về hình dáng (cũng dùng heap), nhưng ưu tiên theo **trọng số cạnh**, không phải khoảng cách cộng dồn từ nguồn.\n- Đúng nhờ cut property: cạnh nhẹ nhất qua lát cắt (cây | phần còn lại) luôn an toàn.\n\n### Lỗi hay gặp\n- Nhầm Prim với Dijkstra: hai thuật toán cho kết quả khác.\n- Đồ thị không liên thông chỉ được cây khung của thành phần chứa đỉnh bắt đầu.\n\n### Tự kiểm tra\nTổng trọng số của MST có phụ thuộc đỉnh bắt đầu không?",
   "lessons": [
    {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d8-6-cay-khung-nho-nhat",
+    "ten": "8.6 — Cây khung nhỏ nhất: thuật toán Prim và Kruskal",
+    "nguon": "Discrete Mathematics · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mst",
     "ten": "5.6 — Cây khung nhỏ nhất: Prim & Kruskal",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2326,10 +2328,18 @@
   "body": "Kruskal xây **cây khung nhỏ nhất** theo hướng khác Prim: nhìn đồ thị như *một túi cạnh*, lấy từ rẻ nhất lên và nhặt cạnh nào **không tạo chu trình**. Cây lớn lên từ nhiều mảnh rời, các mảnh dần hợp lại.\n\n### Các bước\n1. Sắp xếp mọi cạnh tăng dần theo trọng số.\n2. Khởi tạo DSU: mỗi đỉnh là một nhóm riêng.\n3. Duyệt từng cạnh `(u, v, w)`: nếu `find(u) ≠ find(v)` (hai đầu thuộc hai mảnh khác nhau) thì nhận cạnh và `union(u, v)`; ngược lại bỏ qua vì sẽ tạo chu trình.\n4. Dừng khi đủ V − 1 cạnh.\n\n```js\nfunction kruskal(n, edges) {               // edges: [u, v, w]\n  edges.sort((a, b) => a[2] - b[2]);\n  const dsu = new DSU(n);                  // xem bước Union-Find\n  let total = 0, used = 0;\n  for (const [u, v, w] of edges) {\n    if (dsu.union(u, v)) { total += w; if (++used === n - 1) break; }\n  }\n  return used === n - 1 ? total : null;    // null: đồ thị không liên thông\n}\n```\n\n### Ý chính\n- Độ phức tạp O(E log E), chủ yếu do sắp xếp; phần DSU gần như O(E).\n- Hợp với đồ thị **thưa** và khi cạnh đã được liệt kê sẵn.\n- Khi dừng giữa chừng trên đồ thị không liên thông, kết quả là *rừng khung nhỏ nhất*.\n- Cạnh trùng trọng số có thể chọn theo thứ tự nào cũng được; tổng trọng số vẫn tối thiểu.\n\n### Lỗi hay gặp\n- Quên dùng Union-Find mà kiểm chu trình bằng DFS mỗi cạnh, làm chậm đáng kể.\n- Cài DSU thiếu nén đường đi.\n\n### Tự kiểm tra\nVì sao việc bỏ qua cạnh nối hai đỉnh đã cùng nhóm không làm mất tính tối ưu?",
   "lessons": [
    {
+    "href": "/courses/discrete-mathematics/learn?lessonSlug=mad101-d8-6-cay-khung-nho-nhat",
+    "ten": "8.6 — Cây khung nhỏ nhất: thuật toán Prim và Kruskal",
+    "nguon": "Discrete Mathematics · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAD101"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mst",
     "ten": "5.6 — Cây khung nhỏ nhất: Prim & Kruskal",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2345,7 +2355,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra-mst",
     "ten": "A.2 — Union-Find & phân tích khấu hao",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2401,6 +2411,12 @@
   "body": "Quay lui (backtracking) là **vét cạn có tỉa nhánh**: xây lời giải từng bước, mỗi bước chọn một lựa chọn; nếu đi vào ngõ cụt thì **quay lại** bỏ lựa chọn vừa rồi và thử cái khác. Có thể hình dung là duyệt DFS trên một \"cây trạng thái\".\n\n### Khuôn chung: chọn → đệ quy → bỏ chọn\n```js\nfunction subsets(nums) {\n  const res = [], path = [];\n  (function dfs(start) {\n    res.push([...path]);                 // mỗi trạng thái hợp lệ là một tập con\n    for (let i = start; i < nums.length; i++) {\n      path.push(nums[i]);                // chọn\n      dfs(i + 1);                        // đệ quy\n      path.pop();                        // bỏ chọn (quay lui)\n    }\n  })(0);\n  return res;\n}\n```\n\n### Bài điển hình\nSinh tập con, hoán vị, tổ hợp, N-Queens, Sudoku, tìm từ trên lưới, chia chuỗi thành các phần đối xứng, sinh ngoặc hợp lệ, tô màu đồ thị.\n\n### Ý chính\n- Độ phức tạp thường mũ (n!, 2ⁿ), nên giá trị nằm ở **cắt tỉa** (pruning): dừng sớm khi biết nhánh này không thể thành lời giải.\n- Với nhánh có thể lặp (mảng có phần tử trùng) cần sắp xếp và bỏ qua giá trị trùng ở cùng mức.\n- Nhớ **trả trạng thái về như cũ** sau khi đệ quy, nếu không các nhánh sau bị nhiễm.\n- Khi có bài toán con lặp lại, thử memo hoá để thành DP.\n\n### Lỗi hay gặp\n- Quên sao chép `path` khi lưu kết quả (`[...path]`), cuối cùng toàn thứ rỗng.\n- Quên thao tác bỏ chọn.\n- Không cắt tỉa nên chạy quá giờ.\n\n### Tự kiểm tra\nVì sao hoán vị cần mảng `used[]` còn tập con thì không?",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-8",
+    "ten": "🧪 Lab 8 — Bộ tổ hợp kiểm thử, gói thiết bị & xếp lịch thi LabFlow (Quay lui)",
+    "nguon": "Coding Interview Prep · Chương 8",
+    "kieu": "lab"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs6-1",
     "ten": "⭐ CS.6 — 📑 Quay lui: khuôn chọn/đệ quy/bỏ chọn, cây trạng thái, tập con, hoán vị, tổ hợp (slide 1–12)",
     "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
@@ -2449,7 +2465,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mergesort",
     "ten": "6.4 — Merge-sort & tính ổn định",
     "nguon": "Data Structures and Algorithms · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -2458,6 +2474,12 @@
  "Kỹ thuật giải bài › Recursion": {
   "body": "Đệ quy là khi một hàm **tự gọi lại chính nó** để giải phiên bản nhỏ hơn của cùng bài toán. Như búp bê Nga: mở ra thì thấy búp bê nhỏ hơn bên trong, cho đến con nhỏ nhất, không mở được nữa.\n\nMọi hàm đệ quy cần hai phần:\n- **Base case** (điều kiện dừng): trường hợp đủ nhỏ để trả lời ngay.\n- **Recursive case**: thu bài toán về một bài nhỏ hơn *tiến gần đến* base case.\n\n```js\nfunction factorial(n) {\n  if (n <= 1) return 1;            // base case\n  return n * factorial(n - 1);     // bài nhỏ hơn\n}\n```\n\n### Cách máy chạy\nMỗi lời gọi tạo một **khung** (stack frame) trên **call stack**. Khi chạm base case, các khung được trả lại từng cái một. Đệ quy quá sâu (khoảng vài chục nghìn tầng trong JS) gây *stack overflow*.\n\n### Vì sao cần biết\nĐệ quy là nền của duyệt cây/đồ thị (DFS), chia để trị, quay lui, quy hoạch động top-down. Nghĩ theo kiểu \"giả sử hàm đã giải đúng bài nhỏ hơn, mình ghép thế nào\" giúp viết code rất ngắn.\n\n### Ý chính\n- Hàm đệ quy nhiều nhánh có thể bùng nổ: `fib(n)` ngây thơ tốn O(2ⁿ); memo hoá hạ xuống O(n).\n- **Đệ quy đuôi** (lời gọi là việc cuối) có thể chuyển thành vòng lặp; JS thường *không* tự tối ưu việc này.\n- Mọi đệ quy đều có thể viết lại bằng vòng lặp + stack tự quản.\n- Độ phức tạp tính bằng cây đệ quy hoặc định lý Master.\n\n### Lỗi hay gặp\n- Quên base case hoặc bài con không tiến gần base case, dẫn đến lặp vô hạn.\n- Sửa mảng/đối tượng dùng chung giữa các lời gọi mà không hoàn tác.\n- Truyền bản sao lớn qua mỗi tầng làm chậm.\n\n### Tự kiểm tra\nViết `sum(arr, i)` tính tổng mảng bằng đệ quy; base case là gì? Độ sâu stack là bao nhiêu?",
   "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-5-2-de-quy",
+    "ten": "5.2 — Đệ quy trên cây: \"hàm trả gì cho cha?\"",
+    "nguon": "Coding Interview Prep · Chương 5",
+    "kieu": "video"
+   },
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-csd7-1",
     "ten": "3.A — 📑 Học theo từng slide · Đệ quy (3-Recursion, slide 1–25)",
@@ -2470,7 +2492,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-de-quy",
     "ten": "3.1 — Đệ quy & call stack",
     "nguon": "Data Structures and Algorithms · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2478,7 +2500,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-de-quy-vi-du",
     "ten": "3.2 — Bốn ví dụ đệ quy kinh điển",
     "nguon": "Data Structures and Algorithms · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2486,7 +2508,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-de-quy-phan-tich",
     "ten": "3.3 — Phân tích đệ quy: cây đệ quy & định lý Thợ",
     "nguon": "Data Structures and Algorithms · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -2515,7 +2537,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2523,7 +2545,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-dijkstra-mst",
     "ten": "A.2 — Union-Find & phân tích khấu hao",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -2549,7 +2571,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-kmp",
     "ten": "8.2 — So khớp mẫu: vét cạn & KMP",
     "nguon": "Data Structures and Algorithms · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -2570,14 +2592,28 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
   ]
  },
  "Kỹ thuật giải bài › Kỹ thuật con trỏ nhanh-chậm (Fast & Slow Pointers)": {
-  "body": "Hai con trỏ đi trên cùng một dãy (thường là linked list) nhưng **tốc độ khác nhau**: `slow` đi 1 bước, `fast` đi 2 bước mỗi lần. Như hai người chạy cùng đường đua: nếu đường là vòng tròn thì người nhanh sẽ vượt và gặp lại người chậm.\n\n### Phát hiện chu trình (thuật toán Floyd)\n```js\nfunction hasCycle(head) {\n  let slow = head, fast = head;\n  while (fast && fast.next) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow === fast) return true;   // gặp nhau => có chu trình\n  }\n  return false;                        // fast chạm null => không có\n}\n```\nO(n) thời gian, **O(1) bộ nhớ** (không cần Set các nút đã thăm).\n\n### Tìm điểm giữa\nKhi `fast` tới cuối, `slow` ở giữa danh sách; dùng để cắt đôi list trong merge sort hay kiểm palindrome.\n\n### Tìm điểm bắt đầu chu trình\nSau khi hai con trỏ gặp nhau, đặt một con trỏ về đầu, rồi cho cả hai đi mỗi lần 1 bước; chỗ gặp lại là nút đầu chu trình.\n\n### Ý chính\n- Dùng cho linked list và các bài \"dãy lặp\" như số hạnh phúc (happy number) hay tìm số trùng (mảng coi như đồ thị hàm).\n- Phải kiểm cả `fast` và `fast.next` để không đọc null.\n\n### Lỗi hay gặp\n- Quên kiểm `fast.next` → lỗi trên null.\n- Nhầm điều kiện dừng khi list rỗng.\n\n### Tự kiểm tra\n1. Vì sao `fast` đi 2 bước còn `slow` đi 1 bước thì chắc chắn gặp nhau trong chu trình?\n2. Danh sách có 5 nút, `slow` kết thúc ở nút thứ mấy khi `fast` chạm cuối?"
+  "body": "Hai con trỏ đi trên cùng một dãy (thường là linked list) nhưng **tốc độ khác nhau**: `slow` đi 1 bước, `fast` đi 2 bước mỗi lần. Như hai người chạy cùng đường đua: nếu đường là vòng tròn thì người nhanh sẽ vượt và gặp lại người chậm.\n\n### Phát hiện chu trình (thuật toán Floyd)\n```js\nfunction hasCycle(head) {\n  let slow = head, fast = head;\n  while (fast && fast.next) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow === fast) return true;   // gặp nhau => có chu trình\n  }\n  return false;                        // fast chạm null => không có\n}\n```\nO(n) thời gian, **O(1) bộ nhớ** (không cần Set các nút đã thăm).\n\n### Tìm điểm giữa\nKhi `fast` tới cuối, `slow` ở giữa danh sách; dùng để cắt đôi list trong merge sort hay kiểm palindrome.\n\n### Tìm điểm bắt đầu chu trình\nSau khi hai con trỏ gặp nhau, đặt một con trỏ về đầu, rồi cho cả hai đi mỗi lần 1 bước; chỗ gặp lại là nút đầu chu trình.\n\n### Ý chính\n- Dùng cho linked list và các bài \"dãy lặp\" như số hạnh phúc (happy number) hay tìm số trùng (mảng coi như đồ thị hàm).\n- Phải kiểm cả `fast` và `fast.next` để không đọc null.\n\n### Lỗi hay gặp\n- Quên kiểm `fast.next` → lỗi trên null.\n- Nhầm điều kiện dừng khi list rỗng.\n\n### Tự kiểm tra\n1. Vì sao `fast` đi 2 bước còn `slow` đi 1 bước thì chắc chắn gặp nhau trong chu trình?\n2. Danh sách có 5 nút, `slow` kết thúc ở nút thứ mấy khi `fast` chạm cuối?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-3-nhanh-cham",
+    "ten": "2.3 — Con trỏ nhanh chậm: chu trình, điểm giữa và danh sách ẩn",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-lab-2",
+    "ten": "🧪 Lab 2 — Bộ xử lý luồng, giới hạn tốc độ & chu trình LabFlow (Hai con trỏ & Cửa sổ)",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "lab"
+   }
+  ]
  },
  "Kỹ thuật giải bài › Sắp xếp vòng (Cyclic Sort)": {
   "body": "Cyclic Sort sắp xếp một mảng chứa các số **từ 1 đến n** (hoặc 0 đến n − 1) trong O(n) thời gian và O(1) bộ nhớ, bằng cách đặt mỗi số về đúng chỗ của nó: số `x` thuộc vị trí `x − 1`.\n\n### Cách làm\nDuyệt `i` từ đầu. Nếu `a[i]` chưa ở đúng chỗ (`a[i] !== i + 1`) thì **hoán đổi** nó về vị trí đúng; chỉ khi `a[i]` đã đúng chỗ hoặc là bản sao của số đã có ở đó mới tăng `i`.\n```js\nfunction cyclicSort(a) {                // a là hoán vị của 1..n\n  let i = 0;\n  while (i < a.length) {\n    const j = a[i] - 1;                 // vị trí đúng của a[i]\n    if (a[i] !== a[j]) [a[i], a[j]] = [a[j], a[i]];\n    else i++;\n  }\n  return a;\n}\n```\nMỗi lần hoán đổi đặt được ít nhất một số về đúng chỗ, nên tổng số hoán đổi tối đa n − 1: O(n).\n\n### Dùng để làm gì\nKhi đề cho mảng có giá trị nằm trong khoảng 1..n:\n- Tìm số **bị thiếu** hoặc số **bị lặp**.\n- Tìm số dương nhỏ nhất bị thiếu (First Missing Positive, bỏ qua giá trị ngoài khoảng).\n- Tìm tất cả số lặp, mà không dùng thêm bộ nhớ.\n\n### Ý chính\n- Điều kiện áp dụng: giá trị có thể ánh xạ trực tiếp thành chỉ số.\n- Chỉ sắp xếp trong O(n) vì dựa vào đặc điểm của dữ liệu, không phải sắp xếp dựa trên so sánh.\n- Phải xử lý phần tử lặp (kiểm `a[i] !== a[j]`) để tránh vòng lặp vô hạn.\n\n### Lỗi hay gặp\n- Quên kiểm trùng làm lặp vô hạn.\n- Dùng với giá trị ngoài khoảng mà không lọc.",
@@ -2593,6 +2629,12 @@
  "Kỹ thuật giải bài › Merge Intervals": {
   "body": "Bài toán: cho danh sách các **khoảng** `[start, end]`, gộp những khoảng chồng lên nhau. Ví dụ `[[1,3],[2,6],[8,10],[15,18]]` → `[[1,6],[8,10],[15,18]]`.\n\n### Cách làm\n1. **Sắp xếp** theo `start`.\n2. Duyệt lần lượt, giữ khoảng \"đang gộp\" ở cuối kết quả: nếu `start` của khoảng mới ≤ `end` của khoảng cuối thì chúng chồng nhau, cập nhật `end = max(end cũ, end mới)`; ngược lại thêm khoảng mới.\n```js\nfunction merge(intervals) {\n  intervals.sort((a, b) => a[0] - b[0]);\n  const res = [];\n  for (const [s, e] of intervals) {\n    if (res.length && s <= res[res.length - 1][1])\n      res[res.length - 1][1] = Math.max(res[res.length - 1][1], e);\n    else res.push([s, e]);\n  }\n  return res;\n}\n```\nĐộ phức tạp O(n log n) do sắp xếp; bước quét chỉ O(n).\n\n### Các biến thể cùng gốc\n- **Chèn khoảng** vào danh sách đã sắp xếp.\n- **Giao** của hai danh sách khoảng (hai con trỏ).\n- **Số phòng họp tối thiểu**: sắp theo `start`, dùng min-heap các `end`; hoặc sắp riêng các điểm bắt đầu và kết thúc.\n- **Bỏ ít khoảng nhất** để không chồng nhau (tham lam theo `end`).\n\n### Ý chính\n- Quyết định có dùng `<` hay `<=` (khoảng `[1,2]` và `[2,3]` có tính là chồng nhau không) phụ thuộc đề.\n- Sắp xếp là bước then chốt: sau khi sắp, chỉ cần so với khoảng ngay trước.\n\n### Lỗi hay gặp\n- Quên dùng `max` cho `end`, mất trường hợp khoảng nằm gọn trong khoảng khác.\n- Sửa trực tiếp mảng đầu vào khi đề yêu cầu giữ nguyên.",
   "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-3-khoang",
+    "ten": "6.3 — Bài toán khoảng: gộp, chèn, xếp lịch, đếm số phòng",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "video"
+   },
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-slide-cs5-1",
     "ten": "⭐ CS.5 — 📑 Tham lam: khi nào đúng, lập luận đổi chỗ, xếp lịch khoảng, phòng họp, jump game (slide 1–13)",
@@ -2610,7 +2652,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-priority-queue-heap",
     "ten": "2.5 — Hàng đợi ưu tiên & Heap",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2628,10 +2670,16 @@
   "body": "Two Heaps dùng **một max-heap** chứa nửa nhỏ của dữ liệu và **một min-heap** chứa nửa lớn, để luôn lấy được **trung vị** (median) trong O(1) dù dữ liệu liên tục được thêm vào.\n\n### Mô hình\n- `lo` (max-heap): các phần tử nhỏ hơn hoặc bằng trung vị; đỉnh là phần tử lớn nhất của nửa nhỏ.\n- `hi` (min-heap): các phần tử lớn hơn; đỉnh là phần tử nhỏ nhất của nửa lớn.\n- Giữ cân bằng: `lo.size == hi.size` hoặc `lo.size == hi.size + 1`.\n- Trung vị: nếu tổng lẻ thì là đỉnh `lo`, nếu chẵn thì trung bình hai đỉnh.\n\n```js\nclass MedianFinder {\n  constructor() { this.lo = new MaxHeap(); this.hi = new MinHeap(); }\n  add(x) {\n    this.lo.push(x);\n    this.hi.push(this.lo.pop());                     // đẩy lớn nhất của lo sang hi\n    if (this.hi.size() > this.lo.size()) this.lo.push(this.hi.pop());\n  }\n  median() {\n    return this.lo.size() > this.hi.size()\n      ? this.lo.peek() : (this.lo.peek() + this.hi.peek()) / 2;\n  }\n}\n```\nThêm một phần tử O(log n), lấy trung vị O(1).\n\n### Ý chính\n- Cách ngây thơ (chèn vào mảng đã sắp xếp) tốn O(n) mỗi lần thêm.\n- Ý tưởng \"hai nửa\" còn dùng cho trung vị cửa sổ trượt (cần xoá phần tử bất kỳ, dùng lazy deletion) và bài lập lịch kiểu IPO.\n\n### Lỗi hay gặp\n- Quên cân bằng sau mỗi lần thêm.\n- Sai khi dùng max-heap trong ngôn ngữ chỉ có min-heap (thường đảo dấu giá trị).\n\n### Tự kiểm tra\nKhi tổng số phần tử là chẵn, trung vị lấy từ đâu?",
   "lessons": [
    {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-6-2-trung-vi",
+    "ten": "6.2 — Hai heap: trung vị động",
+    "nguon": "Coding Interview Prep · Chương 6",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-priority-queue-heap",
     "ten": "2.5 — Hàng đợi ưu tiên & Heap",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2669,7 +2717,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập: 7 bài tham lam và chia để trị kiểu phỏng vấn (từ bỏ ít khoảng nhất tới đếm cặp ngược)",
     "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2723,7 +2771,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-deque",
     "ten": "2.4 — Deque & bài toán cửa sổ trượt",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2736,7 +2784,21 @@
   ]
  },
  "Luyện tập › Nền tảng luyện đề": {
-  "body": "Hiểu thuật toán là một chuyện, **giải nhanh và đúng dưới áp lực** là kỹ năng riêng, chỉ có được bằng luyện đề. Các nền tảng phổ biến: LeetCode (kho lớn nhất, hay gặp trong phỏng vấn), NeetCode (lộ trình theo pattern, có video giải), HackerRank/Codility (bài thi online của nhiều công ty), Codeforces/AtCoder (thi đấu).\n\n### Luyện thế nào cho hiệu quả\n- **Theo pattern, không theo số lượng**: mỗi tuần một nhóm (hai con trỏ, cửa sổ trượt, cây, đồ thị, DP…), làm 5–8 bài cùng nhóm, từ dễ đến vừa.\n- **Tự giải trước**: dành 20–30 phút nghĩ. Chưa ra mới xem gợi ý, rồi xem lời giải và **tự viết lại không nhìn** vào hôm sau.\n- **Ghi sổ lỗi**: mỗi bài sai ghi lại \"nhầm ở đâu, pattern nào\".\n- **Ôn cách quãng**: làm lại bài cũ sau 3–7–14 ngày.\n- **Nói to khi làm**: phỏng vấn đánh giá cách bạn suy nghĩ, không chỉ đáp án.\n\n### Một lộ trình mẫu\nTuần 1–2: mảng, chuỗi, hash map, hai con trỏ, cửa sổ trượt. Tuần 3: stack, queue, linked list, tìm kiếm nhị phân. Tuần 4–5: cây, đồ thị, heap. Tuần 6: DP, quay lui và phỏng vấn thử.\n\n### Lỗi hay gặp\n- Xem lời giải quá sớm nên chỉ \"nhận ra\" chứ không tự nghĩ được.\n- Làm hàng trăm bài dễ mà tránh dạng mình yếu."
+  "body": "Hiểu thuật toán là một chuyện, **giải nhanh và đúng dưới áp lực** là kỹ năng riêng, chỉ có được bằng luyện đề. Các nền tảng phổ biến: LeetCode (kho lớn nhất, hay gặp trong phỏng vấn), NeetCode (lộ trình theo pattern, có video giải), HackerRank/Codility (bài thi online của nhiều công ty), Codeforces/AtCoder (thi đấu).\n\n### Luyện thế nào cho hiệu quả\n- **Theo pattern, không theo số lượng**: mỗi tuần một nhóm (hai con trỏ, cửa sổ trượt, cây, đồ thị, DP…), làm 5–8 bài cùng nhóm, từ dễ đến vừa.\n- **Tự giải trước**: dành 20–30 phút nghĩ. Chưa ra mới xem gợi ý, rồi xem lời giải và **tự viết lại không nhìn** vào hôm sau.\n- **Ghi sổ lỗi**: mỗi bài sai ghi lại \"nhầm ở đâu, pattern nào\".\n- **Ôn cách quãng**: làm lại bài cũ sau 3–7–14 ngày.\n- **Nói to khi làm**: phỏng vấn đánh giá cách bạn suy nghĩ, không chỉ đáp án.\n\n### Một lộ trình mẫu\nTuần 1–2: mảng, chuỗi, hash map, hai con trỏ, cửa sổ trượt. Tuần 3: stack, queue, linked list, tìm kiếm nhị phân. Tuần 4–5: cây, đồ thị, heap. Tuần 6: DP, quay lui và phỏng vấn thử.\n\n### Lỗi hay gặp\n- Xem lời giải quá sớm nên chỉ \"nhận ra\" chứ không tự nghĩ được.\n- Làm hàng trăm bài dễ mà tránh dạng mình yếu.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-2-khung",
+    "ten": "0.2 — Khung giải mọi đề",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-4-luyen",
+    "ten": "1.5 — Bộ luyện 1: tám đề có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "video"
+   }
+  ]
  },
  "Luyện tập › Luyện trực quan (Algorithms)": {
   "body": "Đọc mô tả thuật toán rất dễ \"gật đầu\" mà không thật sự hiểu. Cách nhanh hơn là **nhìn nó chạy từng bước**: mỗi so sánh, hoán đổi, mỗi đỉnh vào queue hay stack hiện ra trên màn hình, và bạn tự đổi đầu vào để xem điều gì thay đổi.\n\nTrang `/algorithms` trên CuongThai làm đúng việc này, gồm các nhóm: sắp xếp, tìm kiếm, đồ thị (BFS, DFS, Dijkstra, Bellman-Ford, Prim, Kruskal, A\\*, Union-Find), quy hoạch động, quay lui, cây (Trie, BST, duyệt cây, heap, Fenwick, Segment Tree), chuỗi, hai con trỏ/cửa sổ trượt, tham lam và nhiều nhóm khác.\n\n### Dùng thế nào cho có ích\n1. **Dự đoán trước, bấm sau**: nhìn đầu vào, đoán bước kế tiếp rồi bấm xem có đúng không.\n2. **Thử đầu vào \"xấu\"**: mảng đã sắp xếp, mảng ngược, nhiều phần tử trùng; xem thuật toán nào chậm lại hoặc đổi hành vi (ví dụ quick sort chọn chốt đầu).\n3. **So sánh hai thuật toán** cùng đầu vào để thấy số phép so sánh khác nhau.\n4. **Chạy chậm một bước** ở đoạn bạn chưa hiểu, rồi tự viết lại thành code.\n5. Sau khi hiểu, thử cài đặt **không nhìn** và đối chiếu với kết quả trực quan.\n\n### Ý chính\n- Mô phỏng giúp hiểu *vì sao*, còn luyện bài giúp *làm được*; nên kết hợp cả hai.\n- Hình dung được trạng thái cấu trúc dữ liệu (stack, queue, heap) ở mỗi bước là kỹ năng cốt lõi khi debug.\n\n### Lỗi hay gặp\n- Chỉ xem mà không tự viết lại code.\n- Chỉ thử một đầu vào đẹp, nên bỏ sót các trường hợp biên.",
@@ -2787,7 +2849,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
     "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
     "nguon": "Data Structures and Algorithms · Nâng cao — Ngoài giáo trình",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2806,7 +2868,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-do-thi-bieu-dien",
     "ten": "5.2 — Ba cách lưu một đồ thị",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -2822,7 +2884,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-do-thi",
     "ten": "5.1 — Biểu diễn & duyệt đồ thị",
     "nguon": "Data Structures and Algorithms · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }

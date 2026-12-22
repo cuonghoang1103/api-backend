@@ -112,6 +112,10 @@ variable "content" {
 output "fqdn" {
   description = "Full name"
   value       = local.fqdn
+}
+# --- modules/record/versions.tf ---
+terraform {
+  required_version = ">= 1.5.0"
 }</code></pre>
 
 <h3>Checker 1 — terraform fmt: one writing style for the whole team</h3>
@@ -381,7 +385,7 @@ $ cp .tflint.hcl tflint.tf; cp tflint-aws-vi-du.hcl tflint-aws-vi-du.tf; terrafo
 tflint --recursive            # check every subfolder that has .tf files
 tflint --recursive --minimum-failure-severity=warning --config "$(pwd)/.tflint.hcl"
 echo $?                       # 0 clean · 1 error while running · 2 findings</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no tflint) — on your machine you should see:</strong> for the <code>unused</code> folder in the next section, tflint (recommended preset) lists warnings like "variable/local declared but not used" and "variable has no type" (plus "variable has no description", because that rule was switched on by hand in the <code>.tflint.hcl</code> above), then exits with code 2 (per the documentation: 2 = no run error but there are findings). Done when: tflint exits 2 on the faulty folder and 0 on the <code>good</code> folder. A note from the documentation: with <code>--recursive</code> the <code>format</code> and <code>force</code> settings in the config file are ignored and must be given as command-line flags; use an absolute path for <code>--config</code>.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no tflint) — on your machine you should see:</strong> for the <code>unused</code> folder in the next section, tflint (recommended preset) lists warnings like "variable/local declared but not used" and "variable has no type" (plus "variable has no description", because that rule was switched on by hand in the <code>.tflint.hcl</code> above), then exits with code 2 (per the documentation: 2 = no run error but there are findings). Done when: tflint exits 2 on the faulty folder and 0 on the <code>good</code> folder (with <code>--recursive</code>, tflint checks every folder as its own root, so <code>modules/record</code> needs its own <code>versions.tf</code> too). A note from the documentation: with <code>--recursive</code> the <code>format</code> and <code>force</code> settings in the config file are ignored and must be given as command-line flags; use an absolute path for <code>--config</code>.</p></div>
 <p><code>--minimum-failure-severity</code> decides which level makes the exit code non-zero (<code>error</code>, <code>warning</code> or <code>notice</code>). It is the dial for introducing tflint into an old repository full of warnings: start at <code>error</code>, tighten gradually.</p>
 <p><strong>Two things people on the job often trip over when putting tflint into CI.</strong> One: <code>tflint --init</code> downloads plugins from GitHub (release assets), through GitHub's API. With no token the calls count against the anonymous quota — very low (per GitHub's documentation, 60 requests per hour per IP address) and runners share IPs — so the init step sometimes goes red from <em>rate limiting</em>, not from a mistake of yours. The cure is to hand the workflow's built-in token to exactly that step: <code>env: GITHUB_TOKEN: &#36;{{ github.token }}</code>. That token still fits the <code>permissions: contents: read</code> at the top of the workflow, because it only reads public releases and needs no extra permission. Two: downloaded plugins live in <code>~/.tflint.d/plugins</code>; cache that folder (the workflow in this lesson uses <code>actions/cache</code> with a key built from the hash of <code>.tflint.hcl</code>), and pin each plugin's <code>version</code> in that same file — change a version ⇒ the hash changes ⇒ a fresh cache, so a stale build is never reused by mistake. An honest note: the <code>terraform</code> ruleset ships inside tflint, so nothing is downloaded for it; both problems only show up once you add an outside plugin such as <code>aws</code>, but configuring them from the start saves a fix later.</p>
 
@@ -851,6 +855,10 @@ variable "content" {
 output "fqdn" {
   description = "Full name"
   value       = local.fqdn
+}
+# --- modules/record/versions.tf ---
+terraform {
+  required_version = ">= 1.5.0"
 }</code></pre>
 
 <h3>Máy soát 1 — terraform fmt: một kiểu viết cho cả đội</h3>
@@ -1120,7 +1128,7 @@ $ cp .tflint.hcl tflint.tf; cp tflint-aws-vi-du.hcl tflint-aws-vi-du.tf; terrafo
 tflint --recursive            # kiểm mọi thư mục con có tệp .tf
 tflint --recursive --minimum-failure-severity=warning --config "$(pwd)/.tflint.hcl"
 echo $?                       # 0 sạch · 1 có lỗi khi chạy · 2 có phát hiện</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tflint) — trên máy bạn, cần thấy:</strong> với thư mục <code>unused</code> ở mục sau, tflint (preset recommended) liệt kê các cảnh báo kiểu "biến/local khai báo mà không dùng" và "biến không có type" (cùng "biến thiếu description", vì luật đó đã được bật riêng trong <code>.tflint.hcl</code> ở trên), rồi thoát với mã 2 (theo tài liệu: 2 = không có lỗi chạy nhưng có phát hiện). Đạt khi: tflint thoát mã 2 trên thư mục lỗi và mã 0 trên thư mục <code>good</code>. Lưu ý từ tài liệu: khi dùng <code>--recursive</code> thì <code>format</code> và <code>force</code> trong tệp cấu hình bị bỏ qua, phải đặt bằng cờ dòng lệnh; nên dùng đường dẫn tuyệt đối cho <code>--config</code>.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tflint) — trên máy bạn, cần thấy:</strong> với thư mục <code>unused</code> ở mục sau, tflint (preset recommended) liệt kê các cảnh báo kiểu "biến/local khai báo mà không dùng" và "biến không có type" (cùng "biến thiếu description", vì luật đó đã được bật riêng trong <code>.tflint.hcl</code> ở trên), rồi thoát với mã 2 (theo tài liệu: 2 = không có lỗi chạy nhưng có phát hiện). Đạt khi: tflint thoát mã 2 trên thư mục lỗi và mã 0 trên thư mục <code>good</code> (với <code>--recursive</code>, tflint soát mỗi thư mục như một root riêng, nên <code>modules/record</code> cũng phải có <code>versions.tf</code>). Lưu ý từ tài liệu: khi dùng <code>--recursive</code> thì <code>format</code> và <code>force</code> trong tệp cấu hình bị bỏ qua, phải đặt bằng cờ dòng lệnh; nên dùng đường dẫn tuyệt đối cho <code>--config</code>.</p></div>
 <p><code>--minimum-failure-severity</code> quyết định mức nào thì mã thoát khác 0 (<code>error</code>, <code>warning</code> hay <code>notice</code>). Đó là núm vặn để đưa tflint vào một kho cũ đầy cảnh báo: bắt đầu ở <code>error</code>, siết dần.</p>
 <p><strong>Khi đưa tflint vào CI, có hai chỗ người đi làm hay vấp.</strong> Một: <code>tflint --init</code> tải plugin từ GitHub (các bản phát hành), qua API của GitHub. Không có token thì lời gọi tính vào hạn mức của người dùng ẩn danh — rất thấp (theo tài liệu GitHub, 60 yêu cầu mỗi giờ cho mỗi địa chỉ IP) và các runner dùng chung IP — nên thỉnh thoảng bước init đỏ vì <em>rate limit</em> chứ không phải vì lỗi của bạn. Cách chữa là đưa token có sẵn của workflow vào đúng bước đó: <code>env: GITHUB_TOKEN: &#36;{{ github.token }}</code>. Token này vẫn khớp với <code>permissions: contents: read</code> ở đầu workflow, vì chỉ đọc bản phát hành công khai, không cần thêm quyền. Hai: plugin tải về nằm ở <code>~/.tflint.d/plugins</code>; hãy cache thư mục đó (workflow trong bài dùng <code>actions/cache</code> với khoá lấy từ hash của <code>.tflint.hcl</code>), và ghim <code>version</code> của từng plugin trong chính tệp đó — đổi phiên bản ⇒ hash đổi ⇒ cache mới, không bao giờ dùng nhầm bản cũ. Lưu ý trung thực: bộ <code>terraform</code> đi kèm sẵn trong tflint nên không phải tải; hai vấn đề trên chỉ nổi lên khi bạn thêm plugin ngoài như <code>aws</code>, nhưng cấu hình sẵn từ đầu thì khỏi phải sửa khi thêm.</p>
 
@@ -3105,7 +3113,7 @@ FAILED     RDS_PUBLIC               aws_db_instance.labflow  (main.tf:55)  publi
 FAILED     RDS_ENCRYPT              aws_db_instance.labflow  (main.tf:56)  storage_encrypted = false
 passed: 0  failed: 7  skipped: 0  unresolved: 0
 (exit code 1)</div>
-<p>Read line by line: bucket <code>media</code> has no public-access block and no encryption; the ACL is <code>public-read</code> (line 16); the security group opens ports 22 and 5432 to <code>0.0.0.0/0</code>; RDS is both public and unencrypted. The exit code is 1 — that is what turns CI red.</p>
+<p>Read line by line: bucket <code>media</code> has no public-access block and declares no encryption (on real AWS, S3 has encrypted every new object with its own key, SSE-S3, since 5 January 2023 even without this block, so the real Checkov may let <code>CKV_AWS_19</code> pass here; the toy rule only asks you to state it in code); the ACL is <code>public-read</code> (line 16); the security group opens ports 22 and 5432 to <code>0.0.0.0/0</code>; RDS is both public and unencrypted. The exit code is 1 — that is what turns CI red.</p>
 <p>Notice <strong>what the machine does not report</strong>: port 443 open to everyone (the last rule of the security group). That is a website's HTTPS port — open on purpose. Good rules target admin and database ports rather than forbid everything open. If an image bucket really must be public (like a website's public images), that belongs to the "Exceptions with a reason" part below — not to switching the scanner off.</p>
 <div class="callout warn"><p><strong>What this simulation keeps and drops.</strong> It reads <em>the file above itself</em> with a tiny HCL reader, then applies seven hand-written rules modelled on the <a href="https://www.checkov.io/5.Policy%20Index/terraform.html" target="_blank" rel="noopener">Checkov rule index</a>. It <strong>drops</strong>: functions, variables, modules, hundreds of other rules, severity levels, the full reference graph. Do not read its result as Checkov's result.</p></div>
 <p>The core of a toy rule is short enough to read in one breath — so you can see there is no magic:</p>
@@ -3431,7 +3439,7 @@ steps:
     # "|| true" so the scan step does not stop the job: we want the upload step to run
   - uses: github/codeql-action/upload-sarif@&lt;SHA&gt;
     with:
-      sarif_file: results/results.sarif   # check the real file name inside results</code></pre>
+      sarif_file: results/results_sarif.sarif   # the name Checkov uses inside that folder</code></pre>
 <p>Two notes: private repositories may need a paid GitHub plan to use Code scanning (<strong>not certain</strong>, read the GitHub page); and because <code>|| true</code> swallows the exit code, keep another scan step (like the workflow above) as the blocking gate.</p>
 <p>Rolling a scanner into an existing repo usually produces a lot of old warnings. Do not switch blocking on at once: first run in report-only mode (Checkov has a <code>--soft-fail</code> flag — it still exits 0), let the team read, fix the most serious gradually, then switch blocking on and block only <em>new</em> findings. The concrete technique is a <strong>baseline</strong>: record the list of current warnings and from then on report only what is not in the list. Checkov does it with <code>--create-baseline</code> (writes a <code>.checkov.baseline</code> file) and then <code>--baseline .checkov.baseline</code> on later runs. This is familiar ground from the DevSecOps course, where you will learn it in depth.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — downloading the scanner from the Internet and running it directly.</strong> A line like <code>curl … | bash</code> in CI means you run someone else's code with your secrets. The <strong>Codecov</strong> incident (official security notice, updated from April 2021): the "Bash Uploader" script was modified to send the CI's environment variables out, and customers had to rotate all CI secrets. A security scanner is software too — pin its version and take it from the official source.</p></div>
@@ -3735,7 +3743,7 @@ FAILED     RDS_PUBLIC               aws_db_instance.labflow  (main.tf:55)  publi
 FAILED     RDS_ENCRYPT              aws_db_instance.labflow  (main.tf:56)  storage_encrypted = false
 passed: 0  failed: 7  skipped: 0  unresolved: 0
 (exit code 1)</div>
-<p>Đọc từng dòng: bucket <code>media</code> thiếu khối chặn công khai và thiếu mã hoá; ACL đặt <code>public-read</code> (dòng 16); security group mở cổng 22 và cổng 5432 ra <code>0.0.0.0/0</code>; RDS vừa công khai vừa không mã hoá. Mã thoát là 1 — đó là thứ làm CI đỏ.</p>
+<p>Đọc từng dòng: bucket <code>media</code> thiếu khối chặn công khai và không khai mã hoá (trên AWS thật, từ 05/01/2023 S3 tự mã hoá mọi đối tượng mới bằng khoá của chính nó, SSE-S3, kể cả khi thiếu khối này, nên Checkov thật có thể cho <code>CKV_AWS_19</code> đạt ở đây; luật đồ chơi chỉ đòi bạn ghi rõ trong mã); ACL đặt <code>public-read</code> (dòng 16); security group mở cổng 22 và cổng 5432 ra <code>0.0.0.0/0</code>; RDS vừa công khai vừa không mã hoá. Mã thoát là 1 — đó là thứ làm CI đỏ.</p>
 <p>Để ý <strong>cái máy không báo</strong>: cổng 443 mở ra mọi nơi (dòng cuối của security group). Đó là cổng HTTPS của một website — mở là <em>chủ ý</em>. Quy tắc tốt nhắm vào cổng quản trị và cổng cơ sở dữ liệu chứ không cấm mọi thứ mở. Nếu bucket ảnh cần công khai thật (như ảnh công khai của một website), đó là chuyện của phần "Ngoại lệ có lý do" dưới đây — không phải chuyện tắt máy quét.</p>
 <div class="callout warn"><p><strong>Mô phỏng này giữ gì và bỏ gì.</strong> Nó đọc <em>chính tệp trên</em> bằng một bộ đọc HCL tí hon, rồi áp bảy quy tắc tự viết theo mô hình của <a href="https://www.checkov.io/5.Policy%20Index/terraform.html" target="_blank" rel="noopener">mục lục quy tắc Checkov</a>. Nó <strong>bỏ</strong>: hàm, biến, module, hàng trăm quy tắc khác, mức độ nghiêm trọng, đồ thị tham chiếu đầy đủ. Đừng đọc kết quả của nó như kết quả của Checkov.</p></div>
 <p>Phần lõi của một quy tắc đồ chơi ngắn đến mức đọc được trong một hơi — để thấy không có phép màu:</p>
@@ -4061,7 +4069,7 @@ steps:
     # "|| true" để bước quét không dừng job: ta muốn bước upload vẫn chạy
   - uses: github/codeql-action/upload-sarif@&lt;SHA&gt;
     with:
-      sarif_file: results/results.sarif   # kiểm tên tệp thật trong thư mục results</code></pre>
+      sarif_file: results/results_sarif.sarif   # tên Checkov đặt trong thư mục đó</code></pre>
 <p>Hai lưu ý: kho riêng tư có thể cần gói GitHub trả phí để dùng Code scanning (<strong>Chưa chắc</strong>, đọc trang GitHub); và vì <code>|| true</code> nuốt mã thoát, hãy giữ một bước quét khác (như trong workflow ở trên) làm cổng chặn.</p>
 <p>Triển khai một máy quét vào repo đã có sẵn thường cho ra rất nhiều cảnh báo cũ. Đừng bật chế độ chặn ngay: chạy trước ở chế độ chỉ báo cáo (Checkov có cờ <code>--soft-fail</code> — vẫn thoát mã 0), cho đội đọc, sửa dần các nặng nhất, rồi mới bật chặn và chỉ chặn cảnh báo <em>mới</em>. Cách làm cụ thể là <strong>mốc nền</strong> (<em>baseline</em>): ghi lại danh sách cảnh báo hiện có, từ nay chỉ báo cái không có trong danh sách. Checkov làm bằng <code>--create-baseline</code> (ghi tệp <code>.checkov.baseline</code>) rồi <code>--baseline .checkov.baseline</code> ở các lần sau. Đây là phần quen thuộc ở khoá DevSecOps mà bạn sẽ học kỹ ở đó.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — tải máy quét về chạy thẳng từ Internet.</strong> Dòng kiểu <code>curl … | bash</code> trong CI nghĩa là bạn chạy mã của người khác với bí mật của bạn. Vụ <strong>Codecov</strong> (trang thông báo bảo mật chính thức, cập nhật từ tháng 4/2021): script "Bash Uploader" bị sửa để gửi biến môi trường của CI ra ngoài, và khách hàng phải xoay toàn bộ bí mật CI. Máy quét bảo mật cũng là phần mềm — cũng phải ghim phiên bản và lấy từ nguồn chính thức.</p></div>
@@ -4785,6 +4793,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: example-org/iac-policies # placeholder name
+          # if that repo is private, add "token:" (read-only PAT or GitHub App token): the default GITHUB_TOKEN only sees this repo
           ref: v1.4.0
           path: policy-src
           persist-credentials: false
@@ -5536,6 +5545,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: example-org/iac-policies # tên giả
+          # nếu kho đó private thì thêm "token:" (PAT chỉ đọc hoặc token của GitHub App): GITHUB_TOKEN mặc định chỉ thấy kho này
           ref: v1.4.0
           path: policy-src
           persist-credentials: false
@@ -6862,7 +6872,7 @@ echo "exit code: $?"</code></pre>
 <tbody>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-1-kiem-tra">10.1 Static checks</a></td><td>Check 1 <code>fmt</code>, check 2 <code>validate</code></td><td><code>gate.mjs</code>; the pre-commit hook</td></tr>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-2-test">10.2 Testing</a></td><td>Check 3 <code>plan</code> (with <code>check</code>); and a test for the gate itself</td><td><code>suite.mjs</code>, <code>policy.test.mjs</code>, the "inject a bug into the gate" challenge</td></tr>
-<tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-3-bao-mat">10.3 Security scanning</a></td><td>Rules <code>SSH-WORLD</code>, <code>PROXY-PROD-A</code>; gitleaks in the hook</td><td><code>policy.mjs</code>; <code>04-gitleaks-hook</code></td></tr>
+<tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-3-bao-mat">10.3 Security scanning</a></td><td>Rules <code>SSH-WORLD</code>, <code>PROXY-PROD-A</code>; gitleaks in the hook</td><td><code>policy.mjs</code>; <code>hooks/pre-commit</code></td></tr>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-4-policy">10.4 Policy as code</a></td><td>Check 4 <code>policy</code>: <code>PROD-NO-DELETE</code>, <code>SIZE-ALLOW</code>, exceptions with an expiry</td><td><code>policy.mjs</code>, <code>exceptions.json</code></td></tr>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-5-chi-phi-pr">10.5 Cost on every PR</a></td><td>Rule <code>COST-BUDGET</code></td><td><code>policy.mjs</code> (the lab's assumed price table)</td></tr>
 </tbody>
@@ -7388,6 +7398,14 @@ terraform fmt -check -recursive -no-color
 
 echo "pre-commit: gitleaks (chỉ quét phần đã git add)"
 gitleaks git --pre-commit --staged --redact --verbose --no-banner --no-color</code></pre>
+<p>To repeat it on your machine, save the hook as <code>labflow/hooks/pre-commit</code>, then use a throwaway repository:</p>
+<pre><code class="language-bash">cd ~/iac-lab/ch10 &amp;&amp; git init -q thu-hook &amp;&amp; cd thu-hook
+cp ../labflow/main.tf ../labflow/terraform.tfvars .
+cp ../labflow/hooks/pre-commit .git/hooks/pre-commit &amp;&amp; chmod +x .git/hooks/pre-commit
+git add main.tf terraform.tfvars &amp;&amp; git commit -m "ha tang LabFlow ban dau"
+node -e "const c=require('node:crypto');require('node:fs').writeFileSync('secrets.auto.tfvars','cloudflare_api_token = \\"'+['gh','p_'].join('')+c.randomBytes(18).toString('hex')+'\\"\\n')"
+git add secrets.auto.tfvars &amp;&amp; git commit -m "them token (lo tay)"   # must be blocked
+cd .. &amp;&amp; rm -rf thu-hook</code></pre>
 <p>Authoring machine: I built a scratch Git repo, installed this hook, made one clean commit, then tried to commit a file <code>secrets.auto.tfvars</code> holding a fake token. The fake token is <em>assembled at run time</em> from two string pieces and 36 random characters, so no whole token string exists in the code of this lesson; gitleaks ran with <code>--redact</code> so it does not print the token either. Entropy is a measure of how random the string looks and changes on every run.</p>
 <div class="out">$ git commit -m "ha tang LabFlow ban dau"
 [master (root-commit) 1981eba] ha tang LabFlow ban dau
@@ -7920,13 +7938,13 @@ Not caught: drift, unknown values after apply, faults at application run time</c
 <tbody>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-1-kiem-tra">10.1 Kiểm tĩnh</a></td><td>Cửa 1 <code>fmt</code>, cửa 2 <code>validate</code></td><td><code>gate.mjs</code>; hook pre-commit</td></tr>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-2-test">10.2 Kiểm thử</a></td><td>Cửa 3 <code>plan</code> (kèm <code>check</code>); và bài test của chính cổng</td><td><code>suite.mjs</code>, <code>policy.test.mjs</code>, thử thách "cài lỗi vào cổng"</td></tr>
-<tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-3-bao-mat">10.3 Quét bảo mật</a></td><td>Luật <code>SSH-WORLD</code>, <code>PROXY-PROD-A</code>; gitleaks ở hook</td><td><code>policy.mjs</code>; <code>04-gitleaks-hook</code></td></tr>
+<tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-3-bao-mat">10.3 Quét bảo mật</a></td><td>Luật <code>SSH-WORLD</code>, <code>PROXY-PROD-A</code>; gitleaks ở hook</td><td><code>policy.mjs</code>; <code>hooks/pre-commit</code></td></tr>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-4-policy">10.4 Policy as code</a></td><td>Cửa 4 <code>policy</code>: <code>PROD-NO-DELETE</code>, <code>SIZE-ALLOW</code>, ngoại lệ có hạn</td><td><code>policy.mjs</code>, <code>exceptions.json</code></td></tr>
 <tr><td><a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-5-chi-phi-pr">10.5 Chi phí trên PR</a></td><td>Luật <code>COST-BUDGET</code></td><td><code>policy.mjs</code> (bảng giá giả định của lab)</td></tr>
 </tbody>
 </table>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">Cửa 1</span><span class="lz-t">fmt</span><span class="lz-d">Tệp đúng định dạng chưa? Mất một phần nghìn giây, loại lỗi cẩu thả.</span></div>
+<div class="lz-step"><span class="lz-k">Cửa 1</span><span class="lz-t">fmt</span><span class="lz-d">Tệp đúng định dạng chưa? Chưa tới một giây, loại lỗi cẩu thả.</span></div>
 <div class="lz-step"><span class="lz-k">Cửa 2</span><span class="lz-t">validate</span><span class="lz-d">Tham chiếu và kiểu có thật không? Chưa nhìn giá trị biến.</span></div>
 <div class="lz-step"><span class="lz-k">Cửa 3</span><span class="lz-t">plan + check</span><span class="lz-d">Bây giờ mới có giá trị thật. Lỗi validation của biến hiện ở đây. check chỉ cảnh báo.</span></div>
 <div class="lz-step"><span class="lz-k">Cửa 4</span><span class="lz-t">policy</span><span class="lz-d">Đọc plan JSON: xoá prod? SSH mở? Quá đắt? Có ngoại lệ hợp lệ không?</span></div>
@@ -8446,6 +8464,14 @@ terraform fmt -check -recursive -no-color
 
 echo "pre-commit: gitleaks (chỉ quét phần đã git add)"
 gitleaks git --pre-commit --staged --redact --verbose --no-banner --no-color</code></pre>
+<p>Muốn làm lại trên máy bạn, lưu hook thành <code>labflow/hooks/pre-commit</code> rồi dùng một kho Git thử, xong thì xoá:</p>
+<pre><code class="language-bash">cd ~/iac-lab/ch10 &amp;&amp; git init -q thu-hook &amp;&amp; cd thu-hook
+cp ../labflow/main.tf ../labflow/terraform.tfvars .
+cp ../labflow/hooks/pre-commit .git/hooks/pre-commit &amp;&amp; chmod +x .git/hooks/pre-commit
+git add main.tf terraform.tfvars &amp;&amp; git commit -m "ha tang LabFlow ban dau"
+node -e "const c=require('node:crypto');require('node:fs').writeFileSync('secrets.auto.tfvars','cloudflare_api_token = \\"'+['gh','p_'].join('')+c.randomBytes(18).toString('hex')+'\\"\\n')"
+git add secrets.auto.tfvars &amp;&amp; git commit -m "them token (lo tay)"   # phải bị chặn
+cd .. &amp;&amp; rm -rf thu-hook</code></pre>
 <p>Máy soạn: tôi dựng một kho Git tạm, cài hook này, commit một lần sạch, rồi cố commit một tệp <code>secrets.auto.tfvars</code> chứa token giả. Token giả được <em>ghép lúc chạy</em> từ hai mảnh chuỗi và 36 ký tự ngẫu nhiên, nên không có chuỗi nguyên khối nào trong mã của bài này; gitleaks chạy với <code>--redact</code> nên nó cũng không in token ra. Entropy là số đo độ ngẫu nhiên của chuỗi, đổi mỗi lần chạy.</p>
 <div class="out">$ git commit -m "ha tang LabFlow ban dau"
 [master (root-commit) 1981eba] ha tang LabFlow ban dau
@@ -9048,8 +9074,8 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
             "question": "A module \"record\" has a validation rule \"ttl must be at least 60\". The root passes ttl = var.record_ttl, and terraform.tfvars sets record_ttl = 5. CI runs terraform validate and it is green. What happens at terraform plan?|||Module \"record\" có luật validation \"ttl phải ≥ 60\". Root truyền ttl = var.record_ttl, còn terraform.tfvars đặt record_ttl = 5. CI chạy terraform validate và xanh. Chuyện gì xảy ra ở terraform plan?",
             "options": [
               "Plan is green too, and the bad value is caught only when the provider rejects it at apply|||Plan cũng xanh, và giá trị sai chỉ bị bắt khi nhà cung cấp từ chối ở bước apply",
-              "Plan is green; validate already ran every validation rule with the values from terraform.tfvars|||Plan xanh; validate đã chạy mọi luật validation với giá trị lấy từ terraform.tfvars",
-              "Plan fails with \"Invalid value for variable\"; validate does not know the value of a root variable, so green validate is not green plan|||Plan lỗi \"Invalid value for variable\"; validate không biết giá trị của biến root, nên validate xanh chưa phải plan xanh",
+              "Plan is green; validate already ran every validation rule with the values from terraform.tfvars|||Plan xanh; validate đã chạy mọi luật validation với các giá trị lấy từ terraform.tfvars",
+              "Plan fails with \"Invalid value for variable\", because validate never sees root variable values|||Plan lỗi \"Invalid value for variable\", vì validate không biết giá trị của biến root",
               "Plan fails only if you also pass -var record_ttl=5; terraform.tfvars is never read by plan|||Plan chỉ lỗi nếu bạn truyền thêm -var record_ttl=5; plan không bao giờ đọc terraform.tfvars"
             ],
             "correctIndex": 2,
@@ -9059,7 +9085,7 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
           {
             "question": "The team has a pre-commit hook that runs terraform fmt -check. A teammate in a hurry runs git commit --no-verify with a badly formatted main.tf and pushes. What actually stops it from reaching the main branch?|||Nhóm có hook pre-commit chạy terraform fmt -check. Một bạn vội chạy git commit --no-verify với main.tf sai định dạng rồi push. Cái gì thật sự chặn nó khỏi nhánh main?",
             "options": [
-              "A CI job that runs the same terraform fmt -check -recursive on the server and is a required check, because a hook lives on one laptop and can be skipped|||Một job CI chạy đúng lệnh terraform fmt -check -recursive trên máy chủ và là check bắt buộc, vì hook nằm trên một laptop và bỏ qua được",
+              "A required CI check that runs the same terraform fmt -check on the server|||Một check bắt buộc ở CI, chạy đúng lệnh terraform fmt -check đó trên máy chủ",
               "The hook itself: git still runs it on push even when --no-verify was used at commit time|||Chính cái hook: git vẫn chạy nó lúc push dù lúc commit đã dùng --no-verify",
               "Nothing needs to stop it: formatting is cosmetic and terraform plan ignores badly formatted files|||Không cần chặn gì: định dạng chỉ là chuyện thẩm mỹ và terraform plan bỏ qua tệp sai định dạng",
               "Git refuses --no-verify on a branch that has a pre-commit hook installed|||Git từ chối --no-verify trên nhánh đã cài hook pre-commit"
@@ -9071,10 +9097,10 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
           {
             "question": "A module test suite runs terraform plan and checks the plan: all green. The temporary-environment job then runs terraform apply and fails: the provisioner got \"ttl rejected\" from the API and exited with status 7. Why could no plan-only test see this?|||Bộ test của module chạy terraform plan và kiểm plan: tất cả xanh. Job môi trường tạm sau đó chạy terraform apply và đỏ: provisioner nhận \"ttl rejected\" từ API rồi thoát với mã 7. Vì sao test chỉ dựa vào plan không thể thấy điều này?",
             "options": [
-              "Plan is unreliable for modules; the fix is to raise the test timeout|||Plan không đáng tin với module; cách sửa là tăng thời gian chờ của test",
+              "Plan is unreliable for modules, because it skips their resources; the fix is to raise the test timeout and run it again|||Plan không đáng tin với module vì bỏ qua tài nguyên bên trong; cách sửa là tăng thời gian chờ của test rồi chạy lại",
               "The plan was cached from an earlier run; terraform plan -refresh=false would have shown it|||Plan bị lấy từ bộ nhớ đệm của lần chạy trước; terraform plan -refresh=false sẽ cho thấy lỗi",
               "A mock provider shows it, because mocks call the real API for the failing resource|||Mock provider sẽ cho thấy, vì mock gọi API thật cho tài nguyên bị lỗi",
-              "Plan only computes changes from code and state; a rejection by the real system or a script happens during apply, so one layer must really apply in a throwaway environment and destroy it|||Plan chỉ tính thay đổi từ mã và state; việc hệ thống thật hay script từ chối xảy ra lúc apply, nên phải có một tầng thật sự apply trong môi trường tạm rồi huỷ"
+              "Plan only computes changes from code and state; the API says no at apply, so some test must really apply|||Plan chỉ tính thay đổi từ mã và state; API từ chối lúc apply, nên phải có test thật sự apply"
             ],
             "correctIndex": 3,
             "explanation": "D. In the run for this quiz, plan said \"Plan: 1 to add, 0 to change, 0 to destroy.\" and apply stopped with \"local-exec provisioner error … exit status 7\"; the half-made resource was left in state marked tainted, which is why cleanup needs a sweeper as well. C is the opposite of the truth: a mock replaces the provider, so it can never reveal a rejection from the real API. Plan-level tests are cheap and stay; apply-level tests are slow and few (lesson 10.2).|||D. Trong phép chạy cho quiz này, plan in \"Plan: 1 to add, 0 to change, 0 to destroy.\" còn apply dừng với \"local-exec provisioner error … exit status 7\"; tài nguyên dở dang vẫn nằm trong state, bị đánh dấu tainted — vì thế dọn dẹp cần thêm bộ quét rác. C ngược với sự thật: mock thay chính nhà cung cấp, nên không bao giờ lộ ra việc API thật từ chối. Test ở mức plan rẻ nên giữ; test ở mức apply chậm nên ít (bài 10.2).",
@@ -9084,8 +9110,8 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
             "question": "Your module has two plan-level tests: \"the plan creates exactly one record\" and \"the record has a ttl that is a number\". A teammate quietly changes the code to ttl = var.ttl, removing the proxied rule. You run the suite and see all green. What does that tell you, and what do you do?|||Module của bạn có hai test mức plan: \"plan tạo đúng một bản ghi\" và \"bản ghi có ttl là một số\". Một bạn lặng lẽ đổi mã thành ttl = var.ttl, bỏ luật proxied. Bạn chạy bộ test và thấy xanh hết. Điều đó nói gì, và bạn làm gì?",
             "options": [
               "The change is safe; green means the module still behaves as specified|||Thay đổi an toàn; xanh nghĩa là module vẫn đúng như đặc tả",
-              "The suite does not really check the proxied rule; plant a bug on purpose (a mutation) and make sure at least one test turns red, then strengthen the suite (for example add \"proxied ⇒ ttl 1\")|||Bộ test không thật sự kiểm luật proxied; hãy cài lỗi có chủ đích (một đột biến), bảo đảm ít nhất một test đỏ, rồi làm bộ test chặt hơn (ví dụ thêm \"proxied ⇒ ttl 1\")",
-              "The tests are fine; run them twice, since a flaky first run can hide a failure|||Test ổn; chạy hai lần, vì lần đầu chập chờn có thể che mất một lỗi",
+              "The suite never checked that rule; plant a bug on purpose and strengthen it until a test turns red|||Bộ test chưa hề kiểm luật đó; cài lỗi có chủ đích và siết test tới khi có test đỏ",
+              "The tests are fine; run the whole suite twice more, since a flaky first run can hide a real failure|||Test ổn; chạy lại cả bộ thêm hai lần, vì lần đầu chập chờn có thể che mất một lỗi thật",
               "Delete the second test; a test that has never failed is just noise, and the suite runs faster without it|||Xoá test thứ hai; test chưa từng đỏ chỉ là nhiễu, bỏ đi bộ test chạy nhanh hơn"
             ],
             "correctIndex": 1,
@@ -9095,8 +9121,8 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
           {
             "question": "A scanner that reads the .tf text reports zero findings. The file says cidr = var.db_cidr for a database port 5432 rule, and terraform.tfvars sets db_cidr = \"0.0.0.0/0\". How do you read \"zero findings\"?|||Một máy quét đọc chữ trong tệp .tf báo không có lỗi. Tệp ghi cidr = var.db_cidr cho luật cổng cơ sở dữ liệu 5432, còn terraform.tfvars đặt db_cidr = \"0.0.0.0/0\". Bạn hiểu \"không có lỗi\" thế nào?",
             "options": [
-              "It proves nothing yet: the source holds only var.db_cidr, so also scan the resolved plan JSON, where the real value appears|||Chưa chứng minh gì: nguồn chỉ có var.db_cidr, nên quét thêm plan JSON đã giải giá trị, nơi giá trị thật xuất hiện",
-              "The database is safe; variables are checked by the scanner at its default severity|||Cơ sở dữ liệu an toàn; biến được máy quét kiểm ở mức nghiêm trọng mặc định",
+              "It proves little: the source holds only var.db_cidr, so scan the plan JSON too|||Chưa chứng minh gì: nguồn chỉ có var.db_cidr, nên quét cả plan JSON",
+              "The database is safe; variables are resolved and checked by the scanner at its default severity|||Cơ sở dữ liệu an toàn; máy quét đã giải và kiểm mọi biến ở mức nghiêm trọng mặc định",
               "The scanner is broken; a correct scanner always finds 0.0.0.0/0 in the source|||Máy quét hỏng; máy quét đúng luôn tìm thấy 0.0.0.0/0 trong nguồn",
               "Add checkov:skip with a reason, so the finding stops appearing in the report|||Thêm checkov:skip kèm lý do, để lỗi thôi xuất hiện trong báo cáo"
             ],
@@ -9107,10 +9133,10 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
           {
             "question": "A policy says \"never delete resources labelled prod\" and is written as: block when change.actions equals [\"delete\"]. A PR changes a trigger so that Terraform replaces the prod web server. The policy stays green. What is wrong?|||Chính sách \"không bao giờ xoá tài nguyên nhãn prod\" được viết là: chặn khi change.actions bằng [\"delete\"]. Một PR đổi một trigger khiến Terraform thay thế máy chủ web prod. Chính sách vẫn xanh. Sai ở đâu?",
             "options": [
-              "The policy is right; a replacement is an update, and an update never deletes anything|||Chính sách đúng; thay thế là một bản cập nhật, và cập nhật không bao giờ xoá gì",
+              "The policy is right; a replacement counts as an update, and an update never deletes a running resource|||Chính sách đúng; thay thế được tính là cập nhật, mà cập nhật thì không bao giờ xoá tài nguyên",
               "plan JSON hides replacements; only terraform apply output shows them|||plan JSON giấu việc thay thế; chỉ output của terraform apply mới cho thấy",
               "The rule should compare with [\"create\"], because replacement starts with creating|||Luật nên so với [\"create\"], vì thay thế bắt đầu bằng việc tạo",
-              "A replacement is [\"delete\",\"create\"] (or [\"create\",\"delete\"] with create_before_destroy); test whether \"delete\" is IN actions, not whether the list equals [\"delete\"]|||Thay thế là [\"delete\",\"create\"] (hoặc [\"create\",\"delete\"] khi có create_before_destroy); phải kiểm \"delete\" có TRONG actions, không phải danh sách bằng [\"delete\"]"
+              "A replacement is [\"delete\",\"create\"]; test whether \"delete\" is IN the list, not equality|||Thay thế là [\"delete\",\"create\"]; phải kiểm \"delete\" có TRONG danh sách, không so bằng"
             ],
             "correctIndex": 3,
             "explanation": "D. The run for this quiz read real plan JSON: removing the resource gives [\"delete\"]; replacing it gives [\"delete\",\"create\"]; with create_before_destroy it gives [\"create\",\"delete\"]. The equality rule blocked only the first. The sound rule (\"delete\" is in actions) blocked all three. The checks were two lines of Node, not Rego or Conftest, but the data is the real thing a Conftest rule would read (lesson 10.4). A is the dangerous belief: a replaced server is destroyed and rebuilt, so whatever lived only on it is gone.|||D. Phép chạy cho quiz này đọc plan JSON thật: xoá tài nguyên cho [\"delete\"]; thay thế cho [\"delete\",\"create\"]; có create_before_destroy thì cho [\"create\",\"delete\"]. Luật so bằng chỉ chặn trường hợp đầu. Luật đúng (\"delete\" nằm trong actions) chặn cả ba. Phép kiểm chỉ là hai dòng Node, không phải Rego hay Conftest, nhưng dữ liệu là đúng thứ mà một luật Conftest sẽ đọc (bài 10.4). A là niềm tin nguy hiểm: máy bị thay thế là bị huỷ rồi dựng lại, thứ gì chỉ nằm trên nó đều mất.",
@@ -9119,8 +9145,8 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
           {
             "question": "The pipeline saves plan-a, runs the policy check on it (green) and waits for approval. Meanwhile a colleague applies a different plan, plan-b. Then the pipeline runs terraform apply plan-a. What happens, and why is that the safe outcome?|||Pipeline lưu plan-a, chạy kiểm chính sách trên nó (xanh) rồi chờ duyệt. Trong lúc đó đồng nghiệp apply một plan khác, plan-b. Sau đó pipeline chạy terraform apply plan-a. Chuyện gì xảy ra, và vì sao đó là kết cục an toàn?",
             "options": [
-              "It applies anyway: a saved plan file is self-contained, so approval is still valid|||Nó vẫn apply: tệp plan đã lưu tự đủ, nên sự phê duyệt vẫn còn hiệu lực",
-              "Terraform refuses with \"Saved plan is stale\": the state changed after the plan was made, so what was checked and approved is never applied; re-plan and re-check|||Terraform từ chối với \"Saved plan is stale\": state đã đổi sau khi plan được tạo, nên thứ đã kiểm và duyệt không bao giờ được apply; plan lại và kiểm lại",
+              "It applies anyway: a saved plan file is self-contained, so the green policy check and the approval are still valid|||Nó vẫn apply: tệp plan đã lưu tự đủ, nên kết quả kiểm chính sách và sự phê duyệt vẫn còn hiệu lực",
+              "Terraform refuses with \"Saved plan is stale\": the state has changed, so plan again and re-check|||Terraform từ chối với \"Saved plan is stale\": state đã đổi, nên phải plan lại và kiểm lại",
               "It applies only the parts of plan-a that do not conflict with plan-b|||Nó chỉ apply những phần của plan-a không xung đột với plan-b",
               "It silently re-plans and applies the new plan, which is fine because policy ran once|||Nó âm thầm plan lại và apply plan mới, ổn thôi vì chính sách đã chạy một lần"
             ],
@@ -9132,8 +9158,8 @@ Không bắt được: drift, giá trị chưa biết sau apply, lỗi lúc ứn
             "question": "A cost gate reads the plan JSON and prices each resource. A PR adds a server whose size comes from another resource's attribute that is \"known after apply\". The comment says \"+0.00 / month\" and the gate is green. What is the right design?|||Một cổng chi phí đọc plan JSON và định giá từng tài nguyên. Một PR thêm máy chủ có cỡ lấy từ thuộc tính của tài nguyên khác \"known after apply\". Bình luận ghi \"+0.00 / tháng\" và cổng xanh. Thiết kế đúng là gì?",
             "options": [
               "Trust the 0.00: a resource the tool cannot price is free until the bill says otherwise|||Tin con số 0.00: tài nguyên mà công cụ không định giá được thì miễn phí cho tới khi hoá đơn nói khác",
-              "Block every PR that contains any unknown value, forever, with no way to approve|||Chặn mọi PR có giá trị chưa biết, vĩnh viễn, không có cách duyệt",
-              "Report the resource as \"not priced: value unknown at plan time\" and require a human approval, never count it as 0.00|||Báo tài nguyên là \"chưa định giá: giá trị chưa biết lúc plan\" và đòi người duyệt, không bao giờ tính nó là 0.00",
+              "Block every PR that contains any unknown value, forever, with no way for a person to approve it|||Chặn vĩnh viễn mọi PR có giá trị chưa biết, không có cách nào để người duyệt cho qua",
+              "Report it as \"not priced: value unknown at plan time\" and require a human approval|||Báo là \"chưa định giá: giá trị chưa biết lúc plan\" và đòi người duyệt",
               "Re-run the estimate after apply and revert the server if it turns out to be expensive|||Chạy lại ước tính sau apply và gỡ máy chủ nếu hoá ra đắt"
             ],
             "correctIndex": 2,

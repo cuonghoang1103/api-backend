@@ -5405,26 +5405,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Lint to SARIF (one file per Dockerfile)
+      - name: Lint to SARIF (one run for all Dockerfiles)
         run: |
           # mount the whole repo (read-only) so SARIF carries real file paths instead of "-"
-          mkdir -p sarif-out
-          n=0
-          while IFS= read -r -d '' f; do
-            n=$((n + 1))
-            docker run --rm -v "$PWD:/work:ro" -w /work ghcr.io/hadolint/hadolint:v2.16.1 &#92;
-              hadolint --config /work/.hadolint.yaml --format sarif --failure-threshold none "$f" &gt; "sarif-out/$n.sarif"
-          done &lt; &lt;(find . -name 'Dockerfile*' -not -path './node_modules/*' -print0)
+          mapfile -d '' files &lt; &lt;(find . -name 'Dockerfile*' -not -path './node_modules/*' -print0)
+          docker run --rm -v "$PWD:/work:ro" -w /work ghcr.io/hadolint/hadolint:v2.16.1 &#92;
+            hadolint --config /work/.hadolint.yaml --format sarif --failure-threshold none "&#36;{files[@]}" &gt; hadolint.sarif
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          sarif_file: sarif-out
+          sarif_file: hadolint.sarif
           category: hadolint</code></pre>
 <ul>
 <li>Mount the whole repo (<code>-v "$PWD:/work:ro"</code>) and pass the file path instead of stdin, so SARIF records real file names (read from stdin, the name is <code>-</code>, which points at no line anywhere).</li>
 <li>It needs <code>security-events: write</code>; a private repository needs GitHub Code Security enabled, as said in 5.2, and PRs from forks usually have no write permission so the upload step may fail. If you cannot use it, keep only the blocking job — you lose the display, not the gate.</li>
-<li>The <code>sarif_file</code> input of <code>upload-sarif</code> accepts a file or a directory of SARIF files (checked against <code>action.yml</code> on 09/12/2026); the action's SHA is copied from lesson 5.2.</li>
+<li>All Dockerfiles go through <strong>one</strong> Hadolint call, so there is one SARIF file with one run. Do not write one file per Dockerfile and upload the folder under a single <code>category</code>: since July 2025 GitHub rejects several runs with the same category and the upload step fails. The action's SHA is copied from lesson 5.2.</li>
 </ul>
-<div class="callout warn"><p><strong>Not run in this lesson (no GitHub runner, no Code Security) — on your repository you should see:</strong> after the PR runs, the Security → Code scanning tab holds entries carrying <code>DL…</code> codes. <strong>Done when:</strong> an <code>info</code> finding of <code>bad/Dockerfile</code> appears in that tab even though the blocking job is not red because of it. The workflow syntax passed actionlint (see the output above).</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (no GitHub runner, no Code Security) — on your repository you should see:</strong> after the PR runs, open Security → Code scanning and set the filter to <code>pr:&lt;PR number&gt;</code> (the default view shows only the default branch, and this workflow runs only on PRs; add a <code>push</code> trigger for <code>main</code> if you also want the default view). It holds entries carrying <code>DL…</code> codes. <strong>Done when:</strong> an <code>info</code> finding of <code>bad/Dockerfile</code> appears in that tab even though the blocking job is not red because of it. The workflow syntax passed actionlint (see the output above).</p></div>
 
 <h3>Hands-on 3: what Hadolint does not see</h3>
 <p>Hadolint reads the text of the Dockerfile. It does not know the contents of the build folder, whether the image runs, or whether a library inside has a vulnerability. Demo: a Dockerfile of just <code>COPY . .</code> and an array-form <code>CMD</code> — Hadolint has nothing to say. But the build folder holds a <code>.env</code> with a fake key generated at run time (never in the source):</p>
@@ -5467,7 +5463,7 @@ CÓ .dockerignore chứa .env: gitleaks exit 0, 0 phát hiện</div>
 <div class="callout ok"><ol>
 <li>Create a test folder, copy the <code>bad</code> Dockerfile above into <code>bad/Dockerfile</code> and the fixed one into <code>fixed/Dockerfile</code>.</li>
 <li>Run the real Hadolint on <code>bad/Dockerfile</code> (the docker command in the install section). Compare each code with the table in the lesson: which code does the lesson have that the real tool does not report, or the reverse? Write it down — that is where the simulation differs from the real thing.</li>
-<li>Run the real tool on <code>user-none</code> (a Dockerfile with no <code>USER</code>) and record: is there a DL3002 or not? This is the question I could not answer.</li>
+<li>Run the real tool on <code>user-none</code> (the <code>fixed</code> Dockerfile with its <code>USER node</code> line removed) and record: is there a DL3002 or not? This is the question I could not answer.</li>
 <li>Copy <code>hadolint.yml</code> into <code>.github/workflows/</code> and <code>hadolint-config.yaml</code> as <code>.hadolint.yaml</code> at the root of a test repository, open a PR adding <code>bad/Dockerfile</code>, see the PR go red; fix it following <code>fixed/Dockerfile</code> and see it go green.</li>
 </ol><p><strong>Done when:</strong> you have a "simulation vs real" comparison table and one PR that went from red to green.</p></div>
 
@@ -5814,26 +5810,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Lint to SARIF (one file per Dockerfile)
+      - name: Lint to SARIF (one run for all Dockerfiles)
         run: |
           # mount cả kho (chỉ đọc) để SARIF ghi đúng đường dẫn tệp thay vì "-"
-          mkdir -p sarif-out
-          n=0
-          while IFS= read -r -d '' f; do
-            n=$((n + 1))
-            docker run --rm -v "$PWD:/work:ro" -w /work ghcr.io/hadolint/hadolint:v2.16.1 &#92;
-              hadolint --config /work/.hadolint.yaml --format sarif --failure-threshold none "$f" &gt; "sarif-out/$n.sarif"
-          done &lt; &lt;(find . -name 'Dockerfile*' -not -path './node_modules/*' -print0)
+          mapfile -d '' files &lt; &lt;(find . -name 'Dockerfile*' -not -path './node_modules/*' -print0)
+          docker run --rm -v "$PWD:/work:ro" -w /work ghcr.io/hadolint/hadolint:v2.16.1 &#92;
+            hadolint --config /work/.hadolint.yaml --format sarif --failure-threshold none "&#36;{files[@]}" &gt; hadolint.sarif
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          sarif_file: sarif-out
+          sarif_file: hadolint.sarif
           category: hadolint</code></pre>
 <ul>
 <li>Mount cả kho (<code>-v "$PWD:/work:ro"</code>) và đưa đường dẫn tệp thay vì stdin, để SARIF ghi đúng tên tệp (đọc qua stdin thì tên là <code>-</code>, không trỏ được tới dòng nào).</li>
 <li>Cần <code>security-events: write</code>; repo riêng tư cần bật GitHub Code Security như đã nói ở 5.2, và PR từ fork thường không có quyền ghi nên bước tải lên có thể lỗi. Nếu không dùng được, giữ nguyên chỉ job chặn — mất phần hiển thị, không mất cổng.</li>
-<li>Tham số <code>sarif_file</code> của <code>upload-sarif</code> nhận một tệp hoặc một thư mục chứa nhiều tệp SARIF (đối chiếu <code>action.yml</code> ngày 09/12/2026); SHA của action chép từ bài 5.2.</li>
+<li>Mọi Dockerfile đi qua <strong>một</strong> lần gọi Hadolint, nên chỉ có một tệp SARIF với một run. Đừng ghi mỗi Dockerfile một tệp rồi tải cả thư mục lên cùng một <code>category</code>: từ tháng 7/2025 GitHub từ chối nhiều run trùng category và bước tải lên sẽ lỗi. SHA của action chép từ bài 5.2.</li>
 </ul>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (không có runner GitHub, không có Code Security) — trên kho của bạn, cần thấy:</strong> sau khi PR chạy, tab Security → Code scanning có các mục mang mã <code>DL…</code>. <strong>Đạt khi:</strong> một phát hiện <code>info</code> của <code>bad/Dockerfile</code> hiện trong tab đó dù job chặn không đỏ vì nó. Cú pháp workflow đã qua actionlint (xem output ở trên).</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (không có runner GitHub, không có Code Security) — trên kho của bạn, cần thấy:</strong> sau khi PR chạy, mở Security → Code scanning rồi đặt bộ lọc <code>pr:&lt;số PR&gt;</code> (mặc định tab chỉ hiện nhánh mặc định, mà workflow này chỉ chạy trên PR; muốn thấy ở chế độ mặc định thì thêm trigger <code>push</code> cho <code>main</code>). Ở đó có các mục mang mã <code>DL…</code>. <strong>Đạt khi:</strong> một phát hiện <code>info</code> của <code>bad/Dockerfile</code> hiện trong tab đó dù job chặn không đỏ vì nó. Cú pháp workflow đã qua actionlint (xem output ở trên).</p></div>
 
 <h3>Chạy thử 3: những thứ Hadolint không thấy</h3>
 <p>Hadolint đọc chữ trong Dockerfile. Nó không biết nội dung thư mục dựng, không biết ảnh chạy được hay không, không biết thư viện bên trong có lỗ hổng. Demo: Dockerfile chỉ gồm <code>COPY . .</code> và <code>CMD</code> dạng mảng — Hadolint không có gì để nói. Nhưng thư mục dựng chứa một <code>.env</code> với khoá giả, sinh ra lúc chạy (không nằm trong mã nguồn):</p>
@@ -5876,7 +5868,7 @@ CÓ .dockerignore chứa .env: gitleaks exit 0, 0 phát hiện</div>
 <div class="callout ok"><ol>
 <li>Tạo thư mục thử, chép Dockerfile <code>bad</code> ở trên vào <code>bad/Dockerfile</code> và bản sửa vào <code>fixed/Dockerfile</code>.</li>
 <li>Chạy Hadolint thật trên <code>bad/Dockerfile</code> (lệnh docker ở mục cài đặt). Đối chiếu từng mã với bảng trong bài: mã nào bài có mà bản thật không báo, hoặc ngược lại? Ghi lại — đó là chỗ mô phỏng khác thật.</li>
-<li>Chạy bản thật trên <code>user-none</code> (Dockerfile không có <code>USER</code>) và ghi lại: có DL3002 hay không? Đây là câu hỏi tôi chưa trả lời được.</li>
+<li>Chạy bản thật trên <code>user-none</code> (lấy bản <code>fixed</code> rồi xoá dòng <code>USER node</code>) và ghi lại: có DL3002 hay không? Đây là câu hỏi tôi chưa trả lời được.</li>
 <li>Chép <code>hadolint.yml</code> vào <code>.github/workflows/</code> và <code>hadolint-config.yaml</code> thành <code>.hadolint.yaml</code> ở gốc của một kho thử, mở PR đưa <code>bad/Dockerfile</code> vào, thấy PR đỏ; sửa theo <code>fixed/Dockerfile</code> rồi thấy xanh.</li>
 </ol><p><strong>Đạt khi:</strong> bạn có bảng đối chiếu "mô phỏng vs thật" và một PR từ đỏ sang xanh.</p></div>
 
@@ -5932,7 +5924,7 @@ CÓ .dockerignore chứa .env: gitleaks exit 0, 0 phát hiện</div>
 <span class="eyebrow">Chapter 5 · Lesson 5.5 · 🧪 Lab 5 + 🛠 Project milestone 5</span>
 <h2>One gate for the image, the Dockerfile, compose and the plan: block the right things, and close when it cannot tell</h2>
 <p class="lead">The four earlier lessons of this chapter taught the tools one by one. This lab makes you assemble them into ONE gate for LabFlow: read the image scan report, the Dockerfile, <code>docker-compose.yml</code> and the infrastructure plan, then answer "pass, block, or cannot decide". At the end you repeat the work on your own project.</p>
-<p>Set aside one long evening or two short ones. You need Node.js 22 or newer, Git and a bash-style terminal (macOS, Linux, or WSL2 on Windows). You need the <code>js-yaml</code> package, version 4, installed in your <code>dso-lab</code> folder as in the <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab setup lesson 0.1</a>. The lab itself needs no Docker, no Terraform and no network. The result boxes are output measured on the authoring machine (macOS arm64, Node 26.8.1, Git 2.51.1, Terraform 1.5.7, actionlint 1.7.12, ShellCheck 0.11.0). Your machine will differ in paths and wherever a date or time appears.</p>
+<p>Set aside one long evening or two short ones. You need Node.js 22 or newer, Git and a bash-style terminal (macOS, Linux, or WSL2 on Windows). You need the <code>js-yaml</code> package, version 4, installed in the <code>dso-lab</code> folder you made in <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab setup lesson 0.1</a>: that lesson does not install it, so run <code>cd dso-lab &amp;&amp; npm install js-yaml@4.2.0</code> now. The lab itself needs no Docker, no Terraform and no network. The result boxes are output measured on the authoring machine (macOS arm64, Node 26.8.1, Git 2.51.1, Terraform 1.5.7, actionlint 1.7.12, ShellCheck 0.11.0). Your machine will differ in paths and wherever a date or time appears.</p>
 <div class="callout warn"><p><strong>All data in this lab is invented.</strong> The <code>demo-*</code> packages, the <code>DEMO-2026-*</code> advisories, the domain <code>registry.example.invalid</code> and the image digests do not exist. <code>gate.mjs</code> is code written for learning, NOT Trivy, Hadolint or Checkov; the rule codes (<code>DF-USER</code>, <code>CP-PORT</code>…) are this lab's own. The image report keeps the field names of Trivy's JSON (already used in lesson 5.1), and <code>plan.json</code> is a shortened form of <code>terraform show -json</code>.</p></div>
 
 <h3>Context: "all four lessons are green, so why is the customer still asking?"</h3>
@@ -5964,7 +5956,7 @@ CÓ .dockerignore chứa .env: gitleaks exit 0, 0 phát hiện</div>
 </div>
 
 <h3>See it first: what a real plan JSON looks like</h3>
-<p>Before writing rules for the plan, look at a real plan. The lab uses <strong>real Terraform</strong> (version 1.5.7 on the authoring machine) but only with the built-in <code>terraform_data</code> resource (no cloud provider, no network) and a local module. <code>terraform_data</code> only stores the values you give it, so for learning it can stand in for a "firewall rule": all we need to see is how the plan JSON is organised. Two configuration files:</p>
+<p>Before writing rules for the plan, look at a real plan. The lab uses <strong>real Terraform</strong> (version 1.5.7 on the authoring machine) but only with the built-in <code>terraform_data</code> resource (no cloud provider, no network) and a local module. <code>terraform_data</code> only stores the values you give it, so for learning it can stand in for a "firewall rule": all we need to see is how the plan JSON is organised. This part is optional and needs Terraform; without it, just read the output. Two configuration files, saved as <code>lab5/tf-that/main.tf</code> and <code>lab5/tf-that/modules/net/main.tf</code>:</p>
 <pre><code class="language-text">variable "ssh_cidr" {
   type    = string
   default = "0.0.0.0/0"
@@ -5993,7 +5985,7 @@ resource "terraform_data" "ssh" {
     cidr_blocks = [var.ssh_cidr]
   }
 }</code></pre>
-<p>The script below runs <code>terraform init</code>, <code>plan</code> and <code>show -json</code>, prints two regions of the plan JSON, then runs <code>apply</code>, removes the module from the source and plans again to show a delete action:</p>
+<p>The script below (<code>lab5/01-plan-that.mjs</code>) runs <code>terraform init</code>, <code>plan</code> and <code>show -json</code>, prints two regions of the plan JSON, then runs <code>apply</code>, removes the module from the source and plans again to show a delete action:</p>
 <pre><code class="language-javascript">// REAL terraform 1.5.7 produces the plan JSON; only terraform_data + a local module (no network).
 // Goal: see for yourself where a module's resources sit in the plan JSON, and what a "delete" action looks like.
 import fs from 'node:fs';
@@ -6055,7 +6047,7 @@ terraform fmt -check: sạch</div>
 <li><strong>Output:</strong> one line per finding: <code>BLOCK|WARN</code>, the subject, the rule code, the reason. The last line is <code>=&gt; N blocking, M warnings</code>. Exit 1 if N &gt; 0. The grader reads exactly this shape.</li>
 </ol>
 <p>The 30 days, the list of database ports and the list of secret keywords are this lab's choices, not a universal standard; real teams set their own and write them in the policy. Reading <code>docker-compose.yml</code> with <code>js-yaml</code> (instead of searching for text) is deliberate: YAML can write the same thing in several ways (for example <code>ports</code> as a string or as an object).</p>
-<div class="callout warn"><p><strong><code>requireClasses</code> is set per image, it is not a fixed rule for every image.</strong> The lab demands both <code>os-pkgs</code> and <code>lang-pkgs</code> because the sample image has both an operating system and a Node lockfile. But a Result exists only when Trivy finds something to scan in that class: a <code>scratch</code> or distroless image has no OS packages, so there is no <code>os-pkgs</code> Result; an image with no Node lockfile has no <code>lang-pkgs</code>. Demanding both for every image makes the gate permanently red (exit 2) even when the report is perfectly valid. How to set it: look at the base of your Dockerfile. An Alpine or Debian base with <code>npm ci</code> ⇒ demand both; a static app with no lockfile ⇒ drop <code>lang-pkgs</code>; if each service has a different image, each image gets its own <code>requireClasses</code>. The authoring machine did not check this Trivy behaviour (see the "not run" note in Milestone 5), so look at your real file.</p>
+<div class="callout warn"><p><strong><code>requireClasses</code> is set per image, it is not a fixed rule for every image.</strong> The lab demands both <code>os-pkgs</code> and <code>lang-pkgs</code> because the sample image has both an operating system and a Node lockfile. But a Result exists only when Trivy finds something to scan in that class: a <code>scratch</code> image holding only one binary has no OS packages, so there is no <code>os-pkgs</code> Result (Google’s distroless images are different: Trivy does detect the packages pre-installed in them); an image with no Node lockfile has no <code>lang-pkgs</code>. Demanding both for every image makes the gate permanently red (exit 2) even when the report is perfectly valid. How to set it: look at the base of your Dockerfile. An Alpine or Debian base with <code>npm ci</code> ⇒ demand both; a static app with no lockfile ⇒ drop <code>lang-pkgs</code>; if each service has a different image, each image gets its own <code>requireClasses</code>. The authoring machine did not check this Trivy behaviour (see the "not run" note in Milestone 5), so look at your real file.</p>
 <p><strong>Self-check question:</strong> <em>which Results does my image have, and what <code>Class</code> is each?</em> Answer it with one command on your real report:</p>
 <pre><code class="language-bash">jq '[.Results[] | {Class, Type, Target}]' app/scan/image.json</code></pre></div>
 
@@ -6516,7 +6508,7 @@ const git = (...a) =&gt; execFileSync('git', ['-c', 'user.name=lab', '-c', 'user
 execFileSync('node', [&#96;&#36;{here}/tao-du-lieu.mjs&#96;, &#96;&#36;{repo}/app&#96;, '--sach'], { encoding: 'utf8' });
 fs.copyFileSync(&#96;&#36;{here}/loi-giai/gate.mjs&#96;, &#96;&#36;{repo}/tools/gate.mjs&#96;);
 fs.copyFileSync(&#96;&#36;{here}/ci/gate-ci.sh&#96;, &#96;&#36;{repo}/tools/gate-ci.sh&#96;);
-fs.symlinkSync(path.resolve(here, '../../node_modules'), &#96;&#36;{repo}/node_modules&#96;);
+fs.symlinkSync(path.resolve(here, '../node_modules'), &#96;&#36;{repo}/node_modules&#96;);
 fs.writeFileSync(&#96;&#36;{repo}/.gitignore&#96;, 'node_modules&#92;n');
 git('init', '-q', '-b', 'main');
 git('add', '.'); git('commit', '-q', '-m', 'gốc: cổng + chính sách chặt');
@@ -6615,7 +6607,7 @@ $ shellcheck ci/gate-ci.sh              → exit 0
 $ terraform fmt -check -recursive tf-that → exit 0
 js-yaml đọc image-gate.yml: khoá cấp cao = name, on, permissions, jobs | bước của job gate = 5
 js-yaml đọc docker-compose.yml: services = api, db</div>
-<p>The versions of <code>trivy-action</code> (v0.36.0) and Trivy (v0.70.0) are taken from lesson 5.2; beyond that, check the official release page before using them in a real project. The workflow above has not run on a GitHub runner (the authoring machine has none), so "what you should see" on your machine is: the job is green when the report is clean, red when there is a BLOCK, and red (exit 2) when the report is missing. Trivy normally records <code>RepoDigests</code> only for an image that has a digest on a registry; check this on your own real file.</p>
+<p>The versions of <code>trivy-action</code> (v0.36.0) and Trivy (v0.70.0) are taken from lesson 5.2; beyond that, check the official release page before using them in a real project. The workflow above also has no step that generates <code>app/infra/plan.json</code>: until you add one (<code>terraform plan</code>, then <code>terraform show -json</code>), a repository that correctly keeps that file out of Git always gets exit 2. It has not run on a GitHub runner (the authoring machine has none), so "what you should see" on your machine is: the job is green when the report is clean, red when there is a BLOCK, and red (exit 2) when the report is missing. Trivy normally records <code>RepoDigests</code> only for an image that has a digest on a registry; check this on your own real file.</p>
 <p><strong>Done when:</strong> a PR that adds a flaw is blocked; inside the job, the gate runs with the base branch's policy; turning off the scan step or breaking the report makes the job red; every exception has an owner and a deadline under 30 days (or the ceiling you chose); and you can say in one minute what your gate does <em>not</em> see.</p>
 
 <h3>How companies do it</h3>
@@ -6640,7 +6632,7 @@ js-yaml đọc docker-compose.yml: services = api, db</div>
 <p><strong>3+ years — "How do you stop developers from loosening the gate themselves?"</strong><br>Model answer: run the gate code and policy from the base commit or a separate repository; CODEOWNERS for the policy; required checks; review exceptions periodically. <em>Follow-up:</em> the job's <code>npm ci</code> still reads the PR's lockfile, and the <code>plan.json</code> is committed by the PR; what then? And what if the workflow is also part of the PR? Protect the workflow path with a ruleset (branch rules) too, or put the gate where a PR cannot edit it. <em>Common mistake:</em> "we trust each other".</p>
 
 <h3>✅ Reference solution (read after you finish)</h3>
-<p><code>cua-toi/gate.mjs</code>. The parts "lower to WARN when an exception exists" and "remember <code>USER</code> per stage" are the two easiest to get wrong:</p>
+<p>Save it as <code>loi-giai/gate.mjs</code> (create the folder first): scripts 05, 07, 09 and the grading command below call exactly that path. The parts "lower to WARN when an exception exists" and "remember <code>USER</code> per stage" are the two easiest to get wrong:</p>
 <pre><code class="language-javascript">// The Lab 5 gate: image + Dockerfile + compose + plan.   node gate.mjs &lt;app&gt; &lt;YYYY-MM-DD&gt;
 // Exit 0 = pass · 1 = has BLOCK · 2 = cannot decide (input missing or broken)
 import fs from 'node:fs';
@@ -6959,7 +6951,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
 <p>There is more, inferred from the code: the gate trusts everything in the image report and does not rescan; it does not read <code>.env</code> or runtime environment variables; it does not understand an exception stored in a file other than the policy; and it cannot know a vulnerability nobody has published. The xz-utils case (CVE-2024-3094, the oss-security mail of 29/03/2024) is of the last kind: the backdoor sat in the library's official release and was found because someone noticed ssh logins using unusual CPU, not thanks to any advisory register.</p>
 
 <h3>🧪 Practice (15–20 min)</h3>
-<div class="callout ok"><p>Do this after you have a 25/25 set in <code>cua-toi/</code>. After each step, put the file back as it was.</p>
+<div class="callout ok"><p>Do this after you have a 25/25 set in <code>cua-toi/</code>. First put the clean data in place: <code>node tao-du-lieu.mjs cua-toi/app --sach</code> (this overwrites the sample files in <code>cua-toi/app</code>, so copy your own fixes elsewhere if you want to keep them). After each step, put the file back as it was.</p>
 <ol>
 <li>In <code>cua-toi/gate.mjs</code>, change <code>ex.expires &gt;= today</code> to <code>true</code> (dropping the expiry check) and run <code>node cham.mjs cua-toi</code>. Predict which case breaks.</li>
 <li>In <code>cua-toi/app/policy/policy.json</code>, change <code>"expires": "2026-12-20"</code> to <code>"expires": "2027-03-01"</code> and run <code>node cua-toi/gate.mjs cua-toi/app 2026-12-09</code>.</li>
@@ -7018,7 +7010,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
 <span class="eyebrow">Chương 5 · Bài 5.5 · 🧪 Lab 5 + 🛠 Mốc dự án 5</span>
 <h2>Một cổng cho ảnh, Dockerfile, compose và plan: chặn đúng thứ cần chặn, và hỏng thì đóng</h2>
 <p class="lead">Bốn bài trước của chương dạy từng công cụ riêng lẻ. Lab này bắt bạn ráp chúng thành MỘT cổng cho LabFlow: đọc báo cáo quét ảnh, Dockerfile, <code>docker-compose.yml</code> và plan hạ tầng, rồi trả lời “cho qua, chặn, hay không quyết được”. Cuối lab, bạn làm lại việc đó trên dự án của mình.</p>
-<p>Dành một buổi tối dài hoặc hai buổi ngắn. Cần Node.js 22 trở lên, Git và cửa sổ dòng lệnh kiểu bash (macOS, Linux, hoặc WSL2 trên Windows). Cần gói <code>js-yaml</code> bản 4 đã cài ở thư mục <code>dso-lab</code> theo <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài dựng lab 0.1</a>. Phần lab không cần Docker, Terraform hay mạng. Các ô kết quả là output đo trên máy soạn (macOS arm64, Node 26.8.1, Git 2.51.1, Terraform 1.5.7, actionlint 1.7.12, ShellCheck 0.11.0). Máy bạn sẽ khác ở đường dẫn và chỗ có ngày giờ.</p>
+<p>Dành một buổi tối dài hoặc hai buổi ngắn. Cần Node.js 22 trở lên, Git và cửa sổ dòng lệnh kiểu bash (macOS, Linux, hoặc WSL2 trên Windows). Cần gói <code>js-yaml</code> bản 4 cài trong thư mục <code>dso-lab</code> đã tạo ở <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài dựng lab 0.1</a>: bài đó chưa cài gói này, nên giờ hãy chạy <code>cd dso-lab &amp;&amp; npm install js-yaml@4.2.0</code>. Phần lab không cần Docker, Terraform hay mạng. Các ô kết quả là output đo trên máy soạn (macOS arm64, Node 26.8.1, Git 2.51.1, Terraform 1.5.7, actionlint 1.7.12, ShellCheck 0.11.0). Máy bạn sẽ khác ở đường dẫn và chỗ có ngày giờ.</p>
 <div class="callout warn"><p><strong>Mọi dữ liệu trong lab đều bịa.</strong> Gói <code>demo-*</code>, tư vấn <code>DEMO-2026-*</code>, tên miền <code>registry.example.invalid</code> và digest ảnh đều không tồn tại. <code>gate.mjs</code> là mã tự viết để học, KHÔNG phải Trivy, Hadolint hay Checkov; tên mã luật (<code>DF-USER</code>, <code>CP-PORT</code>…) do lab đặt. Báo cáo ảnh giữ tên trường của JSON Trivy (đã dùng ở bài 5.1), còn <code>plan.json</code> là bản rút gọn theo dạng <code>terraform show -json</code>.</p></div>
 
 <h3>Bối cảnh: “xanh cả bốn bài, sao khách vẫn hỏi?”</h3>
@@ -7050,7 +7042,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
 </div>
 
 <h3>Nhìn tận mắt: plan JSON thật trông thế nào</h3>
-<p>Trước khi viết luật cho plan, hãy xem một plan thật. Lab dùng <strong>Terraform thật</strong> (bản 1.5.7 trên máy soạn) nhưng chỉ với tài nguyên dựng sẵn <code>terraform_data</code> (không cần nhà cung cấp cloud, không cần mạng) và một module cục bộ. <code>terraform_data</code> chỉ lưu giá trị bạn đưa vào, nên nó thay được “luật tường lửa” cho mục đích học: ta chỉ cần xem plan JSON được chia thế nào. Hai tệp cấu hình:</p>
+<p>Trước khi viết luật cho plan, hãy xem một plan thật. Lab dùng <strong>Terraform thật</strong> (bản 1.5.7 trên máy soạn) nhưng chỉ với tài nguyên dựng sẵn <code>terraform_data</code> (không cần nhà cung cấp cloud, không cần mạng) và một module cục bộ. <code>terraform_data</code> chỉ lưu giá trị bạn đưa vào, nên nó thay được “luật tường lửa” cho mục đích học: ta chỉ cần xem plan JSON được chia thế nào. Phần này không bắt buộc và cần Terraform; không có thì chỉ đọc output. Hai tệp cấu hình, lưu thành <code>lab5/tf-that/main.tf</code> và <code>lab5/tf-that/modules/net/main.tf</code>:</p>
 <pre><code class="language-text">variable "ssh_cidr" {
   type    = string
   default = "0.0.0.0/0"
@@ -7079,7 +7071,7 @@ resource "terraform_data" "ssh" {
     cidr_blocks = [var.ssh_cidr]
   }
 }</code></pre>
-<p>Script dưới chạy <code>terraform init</code>, <code>plan</code>, <code>show -json</code>, in hai khu vực của plan JSON, rồi <code>apply</code>, gỡ module khỏi mã nguồn và plan lần nữa để xem hành động xoá:</p>
+<p>Script dưới (<code>lab5/01-plan-that.mjs</code>) chạy <code>terraform init</code>, <code>plan</code>, <code>show -json</code>, in hai khu vực của plan JSON, rồi <code>apply</code>, gỡ module khỏi mã nguồn và plan lần nữa để xem hành động xoá:</p>
 <pre><code class="language-javascript">// terraform 1.5.7 THẬT sinh plan JSON; chỉ dùng terraform_data + module cục bộ (không cần mạng).
 // Mục đích: nhìn tận mắt chỗ nào trong plan JSON có tài nguyên nằm trong module, và hành động "delete" trông ra sao.
 import fs from 'node:fs';
@@ -7141,7 +7133,7 @@ terraform fmt -check: sạch</div>
 <li><strong>Đầu ra:</strong> mỗi phát hiện một dòng <code>BLOCK|WARN</code>, đối tượng, mã luật, lý do. Dòng cuối <code>=&gt; N blocking, M warnings</code>. Thoát 1 nếu N &gt; 0. Máy chấm đọc đúng khuôn này.</li>
 </ol>
 <p>Các con số 30 ngày, danh sách cổng cơ sở dữ liệu hay danh sách từ khoá bí mật là lựa chọn của lab, không phải chuẩn chung; đội thật tự đặt và ghi trong chính sách. Việc đọc <code>docker-compose.yml</code> bằng <code>js-yaml</code> (thay vì tìm chữ) là chủ ý: YAML có thể viết cùng một thứ theo nhiều cách (ví dụ <code>ports</code> là chuỗi hoặc là đối tượng).</p>
-<div class="callout warn"><p><strong><code>requireClasses</code> đặt theo từng ảnh, không phải luật cứng cho mọi ảnh.</strong> Lab đòi cả <code>os-pkgs</code> lẫn <code>lang-pkgs</code> vì ảnh mẫu có cả hệ điều hành lẫn lockfile Node. Nhưng một Result chỉ có khi Trivy tìm thấy thứ để quét ở lớp đó: ảnh <code>scratch</code> hoặc distroless không có gói hệ điều hành thì không có Result <code>os-pkgs</code>; ảnh không chứa lockfile Node thì không có <code>lang-pkgs</code>. Nếu bắt cả hai cho mọi ảnh, cổng sẽ đỏ (mã 2) vĩnh viễn dù báo cáo hoàn toàn hợp lệ. Cách đặt: nhìn Dockerfile nền. Nền Alpine hay Debian và có <code>npm ci</code> ⇒ đòi cả hai; nền chỉ có app tĩnh không lockfile ⇒ bỏ <code>lang-pkgs</code>; mỗi dịch vụ có ảnh khác nhau thì mỗi ảnh một <code>requireClasses</code>. Máy soạn chưa kiểm hành vi này của Trivy (xem ghi chú “chưa chạy” ở Mốc 5), nên hãy xem tệp thật của bạn.</p>
+<div class="callout warn"><p><strong><code>requireClasses</code> đặt theo từng ảnh, không phải luật cứng cho mọi ảnh.</strong> Lab đòi cả <code>os-pkgs</code> lẫn <code>lang-pkgs</code> vì ảnh mẫu có cả hệ điều hành lẫn lockfile Node. Nhưng một Result chỉ có khi Trivy tìm thấy thứ để quét ở lớp đó: ảnh <code>scratch</code> chỉ chứa một tệp chạy thì không có gói hệ điều hành, nên không có Result <code>os-pkgs</code> (ảnh distroless của Google thì khác: Trivy vẫn nhận ra các gói cài sẵn trong đó); ảnh không chứa lockfile Node thì không có <code>lang-pkgs</code>. Nếu bắt cả hai cho mọi ảnh, cổng sẽ đỏ (mã 2) vĩnh viễn dù báo cáo hoàn toàn hợp lệ. Cách đặt: nhìn Dockerfile nền. Nền Alpine hay Debian và có <code>npm ci</code> ⇒ đòi cả hai; nền chỉ có app tĩnh không lockfile ⇒ bỏ <code>lang-pkgs</code>; mỗi dịch vụ có ảnh khác nhau thì mỗi ảnh một <code>requireClasses</code>. Máy soạn chưa kiểm hành vi này của Trivy (xem ghi chú “chưa chạy” ở Mốc 5), nên hãy xem tệp thật của bạn.</p>
 <p><strong>Câu tự kiểm:</strong> <em>ảnh của tôi có những Result nào, mỗi cái có <code>Class</code> gì?</em> Trả lời bằng một lệnh trên tệp báo cáo thật:</p>
 <pre><code class="language-bash">jq '[.Results[] | {Class, Type, Target}]' app/scan/image.json</code></pre></div>
 
@@ -7602,7 +7594,7 @@ const git = (...a) =&gt; execFileSync('git', ['-c', 'user.name=lab', '-c', 'user
 execFileSync('node', [&#96;&#36;{here}/tao-du-lieu.mjs&#96;, &#96;&#36;{repo}/app&#96;, '--sach'], { encoding: 'utf8' });
 fs.copyFileSync(&#96;&#36;{here}/loi-giai/gate.mjs&#96;, &#96;&#36;{repo}/tools/gate.mjs&#96;);
 fs.copyFileSync(&#96;&#36;{here}/ci/gate-ci.sh&#96;, &#96;&#36;{repo}/tools/gate-ci.sh&#96;);
-fs.symlinkSync(path.resolve(here, '../../node_modules'), &#96;&#36;{repo}/node_modules&#96;);
+fs.symlinkSync(path.resolve(here, '../node_modules'), &#96;&#36;{repo}/node_modules&#96;);
 fs.writeFileSync(&#96;&#36;{repo}/.gitignore&#96;, 'node_modules&#92;n');
 git('init', '-q', '-b', 'main');
 git('add', '.'); git('commit', '-q', '-m', 'gốc: cổng + chính sách chặt');
@@ -7701,7 +7693,7 @@ $ shellcheck ci/gate-ci.sh              → exit 0
 $ terraform fmt -check -recursive tf-that → exit 0
 js-yaml đọc image-gate.yml: khoá cấp cao = name, on, permissions, jobs | bước của job gate = 5
 js-yaml đọc docker-compose.yml: services = api, db</div>
-<p>Số phiên bản của <code>trivy-action</code> (v0.36.0) và Trivy (v0.70.0) lấy từ bài 5.2; ngoài đó hãy kiểm trang phát hành chính thức trước khi dùng trong dự án thật. Workflow trên chưa chạy trên runner GitHub (máy soạn không có), nên “cần thấy” ở máy bạn là: job xanh khi báo cáo sạch, đỏ khi có BLOCK, và đỏ (mã 2) khi báo cáo thiếu. Trivy bản thường chỉ ghi <code>RepoDigests</code> cho ảnh đã có digest trên registry; kiểm trên tệp thật của bạn.</p>
+<p>Số phiên bản của <code>trivy-action</code> (v0.36.0) và Trivy (v0.70.0) lấy từ bài 5.2; ngoài đó hãy kiểm trang phát hành chính thức trước khi dùng trong dự án thật. Workflow trên cũng chưa có bước sinh <code>app/infra/plan.json</code>: khi bạn chưa thêm bước đó (<code>terraform plan</code> rồi <code>terraform show -json</code>), kho nào giữ đúng tệp này ngoài Git sẽ luôn nhận mã 2. Nó chưa chạy trên runner GitHub (máy soạn không có), nên “cần thấy” ở máy bạn là: job xanh khi báo cáo sạch, đỏ khi có BLOCK, và đỏ (mã 2) khi báo cáo thiếu. Trivy bản thường chỉ ghi <code>RepoDigests</code> cho ảnh đã có digest trên registry; kiểm trên tệp thật của bạn.</p>
 <p><strong>Đạt khi:</strong> PR thêm lỗi bị chặn; trong job, cổng chạy bằng chính sách của nhánh gốc; tắt bước quét hoặc làm hỏng báo cáo thì job đỏ; mọi ngoại lệ có người nhận và hạn dưới 30 ngày (hoặc trần bạn chọn); và bạn nói được trong một phút cổng của mình <em>không</em> thấy gì.</p>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -7726,7 +7718,7 @@ js-yaml đọc docker-compose.yml: services = api, db</div>
 <p><strong>3+ năm — “Làm sao để lập trình viên không tự nới được cổng?”</strong><br>Trả lời mẫu: chạy mã cổng và chính sách từ commit gốc hoặc kho riêng; CODEOWNERS cho chính sách; check bắt buộc; xem lại ngoại lệ định kỳ. <em>Hỏi tiếp:</em> <code>npm ci</code> trong job vẫn đọc lockfile của PR, <code>plan.json</code> do PR commit thì sao? Nếu workflow cũng nằm trong PR thì sao? Phải bảo vệ cả đường dẫn workflow bằng ruleset (quy tắc nhánh), hoặc đặt cổng ở nơi PR không sửa được. <em>Lỗi hay gặp:</em> “bọn em tin nhau”.</p>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p><code>cua-toi/gate.mjs</code>. Phần “hạ xuống WARN khi có ngoại lệ” và “nhớ <code>USER</code> theo từng stage” là hai chỗ dễ viết sai nhất:</p>
+<p>Lưu thành <code>loi-giai/gate.mjs</code> (tạo thư mục trước): các script 05, 07, 09 và lệnh chấm bên dưới gọi đúng đường dẫn này. Phần “hạ xuống WARN khi có ngoại lệ” và “nhớ <code>USER</code> theo từng stage” là hai chỗ dễ viết sai nhất:</p>
 <pre><code class="language-javascript">// Cổng của Lab 5: ảnh + Dockerfile + compose + plan.   node gate.mjs &lt;app&gt; &lt;YYYY-MM-DD&gt;
 // Thoát 0 = cho qua · 1 = có BLOCK · 2 = không quyết được (đầu vào thiếu/hỏng)
 import fs from 'node:fs';
@@ -8045,7 +8037,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
 <p>Còn nữa, suy từ mã: cổng tin mọi thứ trong báo cáo ảnh và không tự quét lại; nó không đọc <code>.env</code> hay biến môi trường lúc chạy; nó không hiểu ngoại lệ nằm ở tệp khác chính sách; nó không biết một lỗ hổng chưa ai công bố. Vụ xz-utils (CVE-2024-3094, thư oss-security ngày 29/03/2024) thuộc loại cuối: cửa hậu nằm trong bản phát hành chính thức của thư viện, và được phát hiện vì một người để ý đăng nhập ssh tốn CPU bất thường, không phải nhờ sổ tư vấn nào.</p>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
-<div class="callout ok"><p>Làm sau khi đã có bộ đạt 25/25 trong <code>cua-toi/</code>. Mỗi bước xong thì trả tệp về như cũ.</p>
+<div class="callout ok"><p>Làm sau khi đã có bộ đạt 25/25 trong <code>cua-toi/</code>. Trước tiên dựng dữ liệu sạch: <code>node tao-du-lieu.mjs cua-toi/app --sach</code> (lệnh này ghi đè các tệp mẫu trong <code>cua-toi/app</code>; muốn giữ bản bạn đã vá thì chép ra chỗ khác). Mỗi bước xong thì trả tệp về như cũ.</p>
 <ol>
 <li>Trong <code>cua-toi/gate.mjs</code>, đổi <code>ex.expires &gt;= today</code> thành <code>true</code> (bỏ kiểm hạn) rồi chạy <code>node cham.mjs cua-toi</code>. Đoán trước ca nào hỏng.</li>
 <li>Trong <code>cua-toi/app/policy/policy.json</code>, đổi <code>"expires": "2026-12-20"</code> thành <code>"expires": "2027-03-01"</code> rồi chạy <code>node cua-toi/gate.mjs cua-toi/app 2026-12-09</code>.</li>
@@ -8214,7 +8206,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
           {
             "question": "LabFlow runs release 1.1.1 (digest ending aaa111). Release 1.0.0 (digest ending bbb222) is kept as the rollback target. The nightly rescan reads only the running digest. Tonight a CRITICAL advisory is published for demo-libssl below 3.0.8; 1.1.1 ships 3.0.9 and 1.0.0 ships 3.0.7. The nightly job is green. What is wrong, and what next?|||LabFlow đang chạy bản 1.1.1 (digest đuôi aaa111). Bản 1.0.0 (digest đuôi bbb222) được giữ làm đích quay lui. Job quét lại hằng đêm chỉ đọc digest đang chạy. Tối nay có tư vấn CRITICAL cho demo-libssl dưới 3.0.8; 1.1.1 mang 3.0.9, còn 1.0.0 mang 3.0.7. Job đêm xanh. Sai ở đâu, và làm gì tiếp?",
             "options": [
-              "The list is too short: add the rollback digest, open one ticket for 1.0.0, and do not roll back to it by reflex|||Danh sách quá ngắn: thêm digest quay lui, mở một việc cho 1.0.0, và đừng quay lui về nó theo phản xạ",
+              "The list is too short: add the rollback digest and open a ticket for 1.0.0|||Danh sách quá ngắn: thêm digest quay lui và mở một việc cho 1.0.0",
               "Nothing: 1.0.0 is not running, so nobody can exploit it and the green job is correct|||Không sai gì: 1.0.0 không chạy nên không ai khai thác được và job xanh là đúng",
               "Rescan the main branch each night instead of released digests, because main is the newest code|||Hằng đêm quét nhánh main thay cho các digest đã phát hành, vì main là mã mới nhất",
               "Delete 1.0.0 from the registry, so the nightly job has nothing left to miss|||Xoá 1.0.0 khỏi registry, để job đêm không còn gì để bỏ sót"
@@ -8229,7 +8221,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
               "No: exit code 0 means the scan found nothing critical|||Không: mã thoát 0 nghĩa là lượt quét không thấy gì nghiêm trọng",
               "Yes, but it only appears after you add LOW to --severity|||Có, nhưng nó chỉ hiện ra sau khi bạn thêm LOW vào --severity",
               "No: --ignore-unfixed removes only findings that wait for a patch, and this one is not waiting|||Không: --ignore-unfixed chỉ bỏ những lỗi đang chờ bản vá, và lỗi này không chờ",
-              "Yes: --ignore-unfixed also hides will_not_fix; change the base image or record accepted risk with owner and expiry|||Có: --ignore-unfixed còn giấu cả will_not_fix; đổi ảnh nền hoặc ghi nhận rủi ro có người chịu trách nhiệm và hạn"
+              "Yes: the filter also hides will_not_fix; change the base image or record the risk|||Có: bộ lọc còn giấu will_not_fix; đổi ảnh nền hoặc ghi nhận rủi ro có hạn"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -8238,8 +8230,8 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
           {
             "question": "A workflow step has no shell key and runs: trivy image --severity HIGH,CRITICAL --exit-code 5 \"$IMAGE\" | tee scan.log. The log shows two HIGH findings, yet the step is green. Why, and what is the right fix?|||Một step workflow không khai shell và chạy: trivy image --severity HIGH,CRITICAL --exit-code 5 \"$IMAGE\" | tee scan.log. Log hiện hai lỗi HIGH nhưng step vẫn xanh. Vì sao, và sửa thế nào cho đúng?",
             "options": [
-              "The runner ignores exit code 5 because it is above 1; use --exit-code 1 instead|||Runner bỏ qua mã thoát 5 vì lớn hơn 1; hãy dùng --exit-code 1",
-              "The pipeline returns tee's code, which is 0; declare shell: bash, or write the report with --output and no pipe|||Đường ống trả mã của tee, tức 0; khai shell: bash, hoặc ghi báo cáo bằng --output và không dùng ống",
+              "The runner ignores exit code 5 because it is above 1; use --exit-code 1 so it is noticed|||Runner bỏ qua mã thoát 5 vì nó lớn hơn 1; hãy dùng --exit-code 1 để runner nhận ra lỗi",
+              "The pipeline returns tee's code, 0; declare shell: bash, or use --output, no pipe|||Đường ống trả mã 0 của tee; khai shell: bash, hoặc dùng --output thay cho ống",
               "tee runs first and clears the findings; swap the order of the two commands|||tee chạy trước và xoá các phát hiện; hãy đổi thứ tự hai lệnh",
               "The step needs continue-on-error: true so that the next step can read scan.log|||Step cần continue-on-error: true để step sau đọc được scan.log"
             ],
@@ -8250,9 +8242,9 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
           {
             "question": "A VPS project has docker-compose.yml with nginx (ports \"80:80\" and \"443:443\"), db using postgres with ports \"5432:5432\", and redis with ports \"127.0.0.1:6379:6379\". CI runs trivy config . and checkov -d . and both are green. What do you conclude?|||Một dự án trên VPS có docker-compose.yml với nginx (cổng \"80:80\" và \"443:443\"), db dùng postgres với cổng \"5432:5432\", và redis với cổng \"127.0.0.1:6379:6379\". CI chạy trivy config . và checkov -d . , cả hai đều xanh. Bạn kết luận gì?",
             "options": [
-              "Green says nothing about this file: neither tool's document lists Compose. Add your own rule, then bind db to 127.0.0.1 or drop its ports|||Xanh không nói gì về tệp này: tài liệu của cả hai công cụ không liệt kê Compose. Tự thêm luật, rồi buộc db vào 127.0.0.1 hoặc bỏ cổng của nó",
-              "The file is safe, because the VPS firewall (ufw) denies port 5432 anyway|||Tệp an toàn, vì tường lửa của VPS (ufw) vốn đã chặn cổng 5432",
-              "Redis is the risky service, because it is the only one with 127.0.0.1 written in its port|||Redis mới là dịch vụ rủi ro, vì chỉ nó có 127.0.0.1 ghi trong cổng",
+              "Green proves nothing: neither tool lists Compose; add a rule and bind db to 127.0.0.1|||Xanh không chứng minh gì: cả hai không liệt kê Compose; tự thêm luật, buộc db vào 127.0.0.1",
+              "The file is safe, because the VPS firewall (ufw) denies port 5432 from outside anyway|||Tệp an toàn, vì tường lửa của VPS (ufw) vốn đã chặn cổng 5432 từ bên ngoài",
+              "Redis is the risky service, because it is the only one with 127.0.0.1 written in its port|||Redis mới là dịch vụ rủi ro, vì chỉ dòng cổng của nó có ghi địa chỉ 127.0.0.1 phía trước số cổng",
               "A long random Postgres password is the fix, and the port can stay public|||Một mật khẩu Postgres dài và ngẫu nhiên là đủ, cổng cứ để công khai"
             ],
             "correctIndex": 0,
@@ -8262,10 +8254,10 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
           {
             "question": "Hadolint is a required check and it is green on this Dockerfile: FROM node:22-bookworm-slim, WORKDIR /app, COPY . ., USER node, CMD [\"node\", \"server.js\"]. The repo root holds a .env file with a real token (kept out of Git by .gitignore) and there is no .dockerignore. Does the green prove the image is clean?|||Hadolint là check bắt buộc và xanh trên Dockerfile này: FROM node:22-bookworm-slim, WORKDIR /app, COPY . ., USER node, CMD [\"node\", \"server.js\"]. Gốc kho có tệp .env chứa token thật (được .gitignore giữ khỏi Git) và không có .dockerignore. Xanh có chứng minh ảnh sạch không?",
             "options": [
-              "Yes: Hadolint scans the whole build context, so a secret would be reported|||Có: Hadolint quét cả ngữ cảnh dựng, nên có bí mật là nó báo",
+              "Yes: Hadolint scans the whole build context, so a secret in .env would have been reported|||Có: Hadolint quét cả ngữ cảnh dựng, nên có bí mật trong .env là nó đã báo rồi",
               "Yes: a secret only matters when it is committed to Git, and this one is not|||Có: bí mật chỉ đáng lo khi đã commit vào Git, còn cái này thì chưa",
-              "No: lowering the failure threshold to info makes Hadolint report the copied file|||Không: hạ ngưỡng chặn xuống info thì Hadolint sẽ báo tệp bị chép vào",
-              "No: Hadolint reads only the Dockerfile text; scan the context, add .dockerignore, build, scan the image, then run it|||Không: Hadolint chỉ đọc chữ trong Dockerfile; quét ngữ cảnh, thêm .dockerignore, dựng, quét ảnh, rồi chạy thử"
+              "No: lowering the failure threshold to info makes Hadolint report the copied file|||Không: nhưng chỉ cần hạ ngưỡng chặn xuống info là Hadolint sẽ báo tệp bị chép vào",
+              "No: Hadolint reads only the Dockerfile; add .dockerignore, scan context and image|||Không: Hadolint chỉ đọc Dockerfile; thêm .dockerignore, quét ngữ cảnh và ảnh"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -8275,8 +8267,8 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
             "question": "A plan gate is: const bad = plan.planned_values.root_module.resources.filter(r => r.type === \"aws_security_group\" && opensRdpToWorld(r)); process.exit(bad.length ? 1 : 0). A teammate adds a group inside module \"edge\", which calls module \"fw\". The gate stays green, and the plan creates a group open to 0.0.0.0/0 on port 3389. What is the right fix?|||Một cổng plan là: const bad = plan.planned_values.root_module.resources.filter(r => r.type === \"aws_security_group\" && opensRdpToWorld(r)); process.exit(bad.length ? 1 : 0). Một bạn thêm nhóm tường lửa bên trong module \"edge\", module này gọi module \"fw\". Cổng vẫn xanh, trong khi plan tạo một nhóm mở 0.0.0.0/0 ở cổng 3389. Sửa thế nào cho đúng?",
             "options": [
               "Move the group into the root module so the existing filter can see it|||Chuyển nhóm vào module gốc để bộ lọc hiện tại nhìn thấy nó",
-              "Read plan.resource_changes, keep create and update actions, and check change.after, which is null on delete|||Đọc plan.resource_changes, giữ hành động create và update, và kiểm change.after, vốn là null khi xoá",
-              "Run terraform plan with -target=module.edge so that the module is listed at the root|||Chạy terraform plan với -target=module.edge để module hiện ở mức gốc",
+              "Read plan.resource_changes, keep create/update actions and check change.after|||Đọc plan.resource_changes, giữ hành động create, update và kiểm change.after",
+              "Run terraform plan with -target=module.edge so that the module is listed at the root|||Chạy terraform plan với -target=module.edge để module này được liệt kê ở mức gốc",
               "Run terraform validate before the gate, because it reports ports open to the world|||Chạy terraform validate trước cổng, vì nó báo các cổng mở ra cả thế giới"
             ],
             "correctIndex": 1,
@@ -8288,7 +8280,7 @@ cong-tran exit 1  =&gt; 1 blocking, 3 warnings</div>
             "options": [
               "Keep the fallback, print a warning line, and still exit 0 so tool errors never block the pipeline|||Giữ giá trị dự phòng, in một dòng cảnh báo, vẫn thoát 0 để lỗi công cụ không chặn đường ống",
               "Return 1, the same as any policy block|||Trả 1, giống mọi lần chính sách chặn",
-              "Remove the fallback; if the file is missing, unreadable or not valid JSON, print the reason and exit 2|||Bỏ giá trị dự phòng; nếu tệp thiếu, không đọc được hoặc không phải JSON hợp lệ thì in lý do và thoát 2",
+              "Remove the fallback; if the file is missing or not valid JSON, print why and exit 2|||Bỏ giá trị dự phòng; tệp thiếu hoặc không phải JSON hợp lệ thì in lý do, thoát 2",
               "Retry the read three times, then use the empty fallback|||Thử đọc lại ba lần, rồi mới dùng giá trị dự phòng rỗng"
             ],
             "correctIndex": 2,

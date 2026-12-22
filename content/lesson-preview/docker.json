@@ -461,6 +461,2021 @@
      }
     ]
    }
+  },
+  "dk-1-1-container-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trên máy chủ, container của bạn là một tiến trình bình thường mang số 40122. Bên trong, nó thấy mình là số 1. Cùng một tiến trình, và không có cái máy ảo nào ở giữa.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bức tường làm bằng gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Nó thấy gì",
+         "mau": [
+          {
+           "v": "",
+           "t": "uts -> uts:["
+          },
+          {
+           "v": "ok",
+           "t": "4026532609"
+          },
+          {
+           "v": "",
+           "t": "]\nuts uts:["
+          },
+          {
+           "v": "gv",
+           "t": "4026531838"
+          },
+          {
+           "v": "",
+           "t": "]\nuser -> user:["
+          },
+          {
+           "v": "xa",
+           "t": "4026531837"
+          },
+          {
+           "v": "",
+           "t": "]\nuser user:["
+          },
+          {
+           "v": "xa",
+           "t": "4026531837"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "4026532609",
+           "nghia": "Tên máy của container: một không gian riêng."
+          },
+          {
+           "v": "gv",
+           "t": "4026531838",
+           "nghia": "Của máy chủ. Khác số là khác không gian."
+          },
+          {
+           "v": "xa",
+           "t": "4026531837",
+           "nghia": "Danh sách người dùng thì trùng số, tức là dùng chung. Vì thế root trong container cũng là root của máy chủ, trừ khi bật user namespace."
+          }
+         ]
+        },
+        {
+         "ten": "Nó dùng được gì",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "268435456"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "50000 100000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "268435456",
+           "nghia": "Trần bộ nhớ tính bằng byte, tức 256 MB. Docker chỉ ghi con số này vào một tệp của Linux."
+          },
+          {
+           "v": "ca",
+           "t": "50000 100000",
+           "nghia": "Được 50 ms CPU trong mỗi 100 ms, tức nửa nhân. Vượt thì bị làm chậm, không bị giết."
+          }
+         ]
+        },
+        {
+         "ten": "Nhân của ai",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "6.8.0-45-generic"
+          },
+          {
+           "v": "",
+           "t": "\nNAME=\""
+          },
+          {
+           "v": "gv",
+           "t": "Alpine Linux"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6.8.0-45-generic",
+           "nghia": "Hỏi trong container mà ra nhân của máy chủ. Trên Mac và Windows thì ra nhân của máy ảo mà Docker Desktop chạy."
+          },
+          {
+           "v": "gv",
+           "t": "Alpine Linux",
+           "nghia": "Chỉ phần tệp và công cụ là của Alpine."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chạm trần bộ nhớ",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --name oom --memory 128m --memory-swap 128m alpine dd if=/dev/zero of=/dev/null bs=200M count=1",
+       "ketQua": [
+        [
+         "thoát: 137"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "Xin 200 MB khi trần là 128. Đặt `--memory-swap` bằng `--memory` để cấm mượn thêm từ đĩa."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "docker inspect -f 'OOMKilled={{.State.OOMKilled}} ExitCode={{.State.ExitCode}}' oom",
+       "ketQua": [
+        [
+         "OOMKilled=true ExitCode=137"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "137 chỉ nói tiến trình bị giết. Trường `OOMKilled` mới nói là vì hết bộ nhớ."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Máy chủ chạy Fedora, container dùng ảnh `ubuntu:24.04`. `uname -r` trong container in nhân của ai?",
+      "dapAn": [
+       "Của Ubuntu, vì ảnh là Ubuntu",
+       "Một nhân nhỏ do Docker cung cấp riêng",
+       "Của máy chủ Fedora"
+      ],
+      "dung": 2,
+      "vi": "Ảnh mang theo tệp và công cụ, không mang theo nhân."
+     },
+     {
+      "hoi": "Bạn tải một script lạ và muốn chạy thử. Bỏ vào container thường là đủ an toàn chưa?",
+      "dapAn": [
+       "Chưa, nó vẫn dùng chung nhân với máy chủ",
+       "Chưa, phải chặn thêm mọi cổng mạng của nó nữa mới đủ",
+       "Rồi, container không nhìn thấy gì bên ngoài"
+      ],
+      "dung": 0,
+      "vi": "Lỗ hổng của nhân là đường thoát ra. Mã không tin được thì dùng máy ảo."
+     },
+     {
+      "hoi": "Hai container cùng nghe cổng 80 trên một máy. Có đụng nhau không?",
+      "dapAn": [
+       "Có, một cổng chỉ một tiến trình được dùng",
+       "Không, mỗi container có mạng riêng",
+       "Không, Docker tự đổi một cái sang cổng 81"
+      ],
+      "dung": 1,
+      "vi": "Chỉ khi mở ra cùng một cổng của máy chủ thì mới đụng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "On the host, your container is an ordinary process with number 40122. From the inside it sees itself as number 1. One process, and no virtual machine in between.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What the walls are made of",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "What it sees",
+         "mau": [
+          {
+           "v": "",
+           "t": "uts -> uts:["
+          },
+          {
+           "v": "ok",
+           "t": "4026532609"
+          },
+          {
+           "v": "",
+           "t": "]\nuts uts:["
+          },
+          {
+           "v": "gv",
+           "t": "4026531838"
+          },
+          {
+           "v": "",
+           "t": "]\nuser -> user:["
+          },
+          {
+           "v": "xa",
+           "t": "4026531837"
+          },
+          {
+           "v": "",
+           "t": "]\nuser user:["
+          },
+          {
+           "v": "xa",
+           "t": "4026531837"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "4026532609",
+           "nghia": "The container's host name: a space of its own."
+          },
+          {
+           "v": "gv",
+           "t": "4026531838",
+           "nghia": "The host's. A different number means a different space."
+          },
+          {
+           "v": "xa",
+           "t": "4026531837",
+           "nghia": "The user space has the same number on both sides, so it is shared. That is why root in the container is root on the host too, unless user namespaces are switched on."
+          }
+         ]
+        },
+        {
+         "ten": "What it may use",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "268435456"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "50000 100000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "268435456",
+           "nghia": "The memory limit in bytes, which is 256 MB. All Docker does is write this number into a Linux file."
+          },
+          {
+           "v": "ca",
+           "t": "50000 100000",
+           "nghia": "50 ms of CPU in every 100 ms, half a core. Go over it and you are slowed down, not killed."
+          }
+         ]
+        },
+        {
+         "ten": "Whose kernel",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "6.8.0-45-generic"
+          },
+          {
+           "v": "",
+           "t": "\nNAME=\""
+          },
+          {
+           "v": "gv",
+           "t": "Alpine Linux"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6.8.0-45-generic",
+           "nghia": "Asked inside the container, and the answer is the host's kernel. On a Mac or Windows it is the kernel of the virtual machine Docker Desktop runs."
+          },
+          {
+           "v": "gv",
+           "t": "Alpine Linux",
+           "nghia": "Only the files and tools are Alpine's."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hitting the memory limit",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --name oom --memory 128m --memory-swap 128m alpine dd if=/dev/zero of=/dev/null bs=200M count=1",
+       "ketQua": [
+        [
+         "exit: 137"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "It asks for 200 MB under a limit of 128. Setting `--memory-swap` equal to `--memory` forbids borrowing from disk."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "docker inspect -f 'OOMKilled={{.State.OOMKilled}} ExitCode={{.State.ExitCode}}' oom",
+       "ketQua": [
+        [
+         "OOMKilled=true ExitCode=137"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "137 only says the process was killed. The `OOMKilled` field says it ran out of memory."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The host runs Fedora and the container uses `ubuntu:24.04`. Whose kernel does `uname -r` print inside?",
+      "dapAn": [
+       "Ubuntu's, because the image is Ubuntu",
+       "A small kernel that Docker supplies",
+       "The Fedora host's"
+      ],
+      "dung": 2,
+      "vi": "An image brings files and tools, never a kernel."
+     },
+     {
+      "hoi": "You found a script you do not trust and want to try it. Is an ordinary container safe enough?",
+      "dapAn": [
+       "No, it still shares the host's kernel",
+       "No, not until you have blocked all of its ports",
+       "Yes, a container cannot see anything outside"
+      ],
+      "dung": 0,
+      "vi": "A hole in the kernel is a way out. For code you cannot trust, use a virtual machine."
+     },
+     {
+      "hoi": "Two containers on one machine both listen on port 80. Do they clash?",
+      "dapAn": [
+       "Yes, a port can only belong to one process",
+       "No, each container has its own network",
+       "No, Docker moves one of them to port 81"
+      ],
+      "dung": 1,
+      "vi": "They clash only if you publish both on the same host port."
+     }
+    ]
+   }
+  },
+  "dk-1-2-tang-anh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Dockerfile chép `.env` vào, dòng sau xoá nó đi. Mở container ra thì không thấy tệp đâu. Nhưng ai kéo ảnh về cũng đọc được mật khẩu trong đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một chồng tầng chỉ đọc",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "history",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "0B"
+          },
+          {
+           "v": "",
+           "t": "        CMD [\"node\"]\n"
+          },
+          {
+           "v": "xa",
+           "t": "156MB"
+          },
+          {
+           "v": "",
+           "t": "     RUN /bin/sh -c addgroup -g 1000 node     && …\n"
+          },
+          {
+           "v": "ok",
+           "t": "9.31MB"
+          },
+          {
+           "v": "",
+           "t": "    ADD alpine-minirootfs-3.24.1-aarch64.tar.gz …"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "9.31MB",
+           "nghia": "Tầng dưới cùng: hệ thống tệp của Alpine. Đọc từ dưới lên là đọc lại Dockerfile."
+          },
+          {
+           "v": "xa",
+           "t": "156MB",
+           "nghia": "Một dòng RUN chiếm gần hết ảnh."
+          },
+          {
+           "v": "gv",
+           "t": "0B",
+           "nghia": "Chỉ đổi phần cấu hình, không thêm tệp nào."
+          }
+         ]
+        },
+        {
+         "ten": "Tệp \"đã xoá\"",
+         "mau": [
+          {
+           "v": "",
+           "t": "-rw-r--r--  0 0      0          17 Sep 23 20:36 "
+          },
+          {
+           "v": "xa",
+           "t": "app/.env"
+          },
+          {
+           "v": "",
+           "t": "\n----------  0 0      0           0 Jan  1  1970 "
+          },
+          {
+           "v": "gv",
+           "t": "app/.wh..env"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "DB_PASS=bimat123"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "app/.wh..env",
+           "nghia": "Lệnh xoá chỉ thêm một dấu nhỏ này: \"coi như không có\"."
+          },
+          {
+           "v": "xa",
+           "t": "DB_PASS=bimat123",
+           "nghia": "Tầng bên dưới vẫn giữ nguyên tệp. Mở ảnh ra là đọc được."
+          }
+         ]
+        },
+        {
+         "ten": "Sửa một tệp",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "C"
+          },
+          {
+           "v": "",
+           "t": " /usr/local/bin/docker-entrypoint.sh\nn1 "
+          },
+          {
+           "v": "xa",
+           "t": "32.8kB"
+          },
+          {
+           "v": "",
+           "t": " (virtual 170MB)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "C",
+           "nghia": "Chỉ nối thêm vài byte, nhưng cả tệp được chép lên tầng ghi trước."
+          },
+          {
+           "v": "xa",
+           "t": "32.8kB",
+           "nghia": "Phần riêng của container này. 170 MB kia thuộc về ảnh, mọi container của ảnh cùng dùng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đọc, ghi, xoá",
+     "gioiThieu": "Container chỉ có một tầng ghi được, nằm trên cùng.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Container",
+         "phu": "n1"
+        },
+        {
+         "id": "g",
+         "ten": "Tầng ghi",
+         "phu": "của riêng nó"
+        },
+        {
+         "id": "a",
+         "ten": "Tầng ảnh",
+         "phu": "chỉ đọc",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "c",
+         "nhan": "đọc",
+         "ketQua": "duoc",
+         "dong": "Đọc thì không cần chép"
+        },
+        {
+         "tu": "a",
+         "den": "g",
+         "nhan": "chép lên",
+         "dong": "C /usr/local/bin/docker-entrypoint.sh"
+        },
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "ghi",
+         "ketQua": "duoc",
+         "dong": "n1 32.8kB (virtual 170MB)"
+        },
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "xoá",
+         "dong": "D /usr/local/bin/docker-entrypoint.sh"
+        }
+       ],
+       "trong": "Bấm Chạy để xem tệp đi đâu.",
+       "ketLuan": "Xoá container là xoá tầng ghi. Tầng ảnh không bao giờ đổi, nên thứ bí mật đã vào đó thì ở lại đó."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Làm sao đưa một khoá bí mật vào lúc dựng ảnh mà không để nó lại trong ảnh?",
+      "dapAn": [
+       "COPY vào, dùng xong thì RUN rm ở dòng dưới",
+       "Dùng `RUN --mount=type=secret`",
+       "Truyền qua ARG cho khỏi thành tệp"
+      ],
+      "dung": 1,
+      "vi": "ARG còn hiện ra ngay trong `docker history`."
+     },
+     {
+      "hoi": "Chạy 100 container từ cùng một ảnh. Phần tệp của ảnh chiếm đĩa bao nhiêu lần?",
+      "dapAn": [
+       "100 lần, mỗi container một bản",
+       "Một lần, tất cả dùng chung",
+       "Tuỳ mỗi container đang mở bao nhiêu tệp"
+      ],
+      "dung": 1,
+      "vi": "Mỗi container chỉ thêm tầng ghi của riêng nó."
+     },
+     {
+      "hoi": "Hai ảnh đều ghi \"alpine\" trong tên. Chúng có chắc dùng chung tầng nền không?",
+      "dapAn": [
+       "Không, phải giống nhau từng byte",
+       "Có, vì Alpine chỉ có một bản duy nhất",
+       "Không, mỗi ảnh luôn giữ một bản tầng riêng của mình"
+      ],
+      "dung": 0,
+      "vi": "Dựng trên hai bản Alpine khác nhau là ra hai tầng khác nhau."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The Dockerfile copies `.env` in, and the next line deletes it. Open the container and the file is gone. Anyone who pulls the image can still read the password.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A stack of read-only layers",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "history",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "0B"
+          },
+          {
+           "v": "",
+           "t": "        CMD [\"node\"]\n"
+          },
+          {
+           "v": "xa",
+           "t": "156MB"
+          },
+          {
+           "v": "",
+           "t": "     RUN /bin/sh -c addgroup -g 1000 node     && …\n"
+          },
+          {
+           "v": "ok",
+           "t": "9.31MB"
+          },
+          {
+           "v": "",
+           "t": "    ADD alpine-minirootfs-3.24.1-aarch64.tar.gz …"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "9.31MB",
+           "nghia": "The bottom layer: Alpine's file system. Read upwards and you are reading the Dockerfile."
+          },
+          {
+           "v": "xa",
+           "t": "156MB",
+           "nghia": "A single RUN makes up nearly the whole image."
+          },
+          {
+           "v": "gv",
+           "t": "0B",
+           "nghia": "This only changes the settings and adds no files."
+          }
+         ]
+        },
+        {
+         "ten": "A \"deleted\" file",
+         "mau": [
+          {
+           "v": "",
+           "t": "-rw-r--r--  0 0      0          17 Sep 23 20:36 "
+          },
+          {
+           "v": "xa",
+           "t": "app/.env"
+          },
+          {
+           "v": "",
+           "t": "\n----------  0 0      0           0 Jan  1  1970 "
+          },
+          {
+           "v": "gv",
+           "t": "app/.wh..env"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "DB_PASS=bimat123"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "app/.wh..env",
+           "nghia": "Deleting only adds this little marker: \"pretend it is not there\"."
+          },
+          {
+           "v": "xa",
+           "t": "DB_PASS=bimat123",
+           "nghia": "The layer below still holds the file. Unpack the image and there it is."
+          }
+         ]
+        },
+        {
+         "ten": "Changing a file",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "C"
+          },
+          {
+           "v": "",
+           "t": " /usr/local/bin/docker-entrypoint.sh\nn1 "
+          },
+          {
+           "v": "xa",
+           "t": "32.8kB"
+          },
+          {
+           "v": "",
+           "t": " (virtual 170MB)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "C",
+           "nghia": "A few bytes were added, and the whole file was copied up first."
+          },
+          {
+           "v": "xa",
+           "t": "32.8kB",
+           "nghia": "What belongs to this container alone. The 170 MB is the image, shared by every container made from it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Read, write, delete",
+     "gioiThieu": "A container has one writable layer, on the top.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Container",
+         "phu": "n1"
+        },
+        {
+         "id": "g",
+         "ten": "Writable",
+         "phu": "its own"
+        },
+        {
+         "id": "a",
+         "ten": "Image",
+         "phu": "read only",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "c",
+         "nhan": "read",
+         "ketQua": "duoc",
+         "dong": "Reading needs no copy"
+        },
+        {
+         "tu": "a",
+         "den": "g",
+         "nhan": "copy up",
+         "dong": "C /usr/local/bin/docker-entrypoint.sh"
+        },
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "write",
+         "ketQua": "duoc",
+         "dong": "n1 32.8kB (virtual 170MB)"
+        },
+        {
+         "tu": "c",
+         "den": "g",
+         "nhan": "delete",
+         "dong": "D /usr/local/bin/docker-entrypoint.sh"
+        }
+       ],
+       "trong": "Press Run to see where the file goes.",
+       "ketLuan": "Remove the container and its writable layer goes. The image layers never change, so a secret that got in stays in."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How do you use a secret while building without leaving it in the image?",
+      "dapAn": [
+       "COPY it in, use it, then RUN rm on the next line",
+       "Use `RUN --mount=type=secret`",
+       "Pass it as an ARG, so that it is never a file"
+      ],
+      "dung": 1,
+      "vi": "An ARG even shows up in `docker history`."
+     },
+     {
+      "hoi": "You run 100 containers from one image. How many times do the image files take up disk space?",
+      "dapAn": [
+       "100 times, a copy for each container",
+       "Once, they all share it",
+       "It depends on how many files each one has open"
+      ],
+      "dung": 1,
+      "vi": "Each container only adds its own writable layer."
+     },
+     {
+      "hoi": "Two images both have \"alpine\" in their names. Do they surely share the base layer?",
+      "dapAn": [
+       "No, only if the bytes are identical",
+       "Yes, there is only one Alpine",
+       "No, every image always keeps its own copy of a layer"
+      ],
+      "dung": 0,
+      "vi": "Built on two Alpine releases, they get two different layers."
+     }
+    ]
+   }
+  },
+  "dk-2-1-docker-run": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lệnh in ra một ID, vậy là chạy rồi chứ? Trình duyệt thì không mở được gì. Hai cái cờ vẫn còn đó, chỉ nằm sai phía của tên ảnh.",
+    "moXe": {
+     "nhan": "Đọc câu lệnh",
+     "tieuDe": "Tên ảnh là ranh giới",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đúng chỗ",
+         "mau": [
+          {
+           "v": "",
+           "t": "docker run "
+          },
+          {
+           "v": "ca",
+           "t": "-d -p 8080:80"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "nginx:1.27-alpine"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "nginx -g 'daemon off;'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "-d -p 8080:80",
+           "nghia": "Trước tên ảnh: dặn Docker. Chạy nền, nối cổng 8080 của máy bạn vào cổng 80 bên trong."
+          },
+          {
+           "v": "ok",
+           "t": "nginx:1.27-alpine",
+           "nghia": "Ảnh nào, bản nào."
+          },
+          {
+           "v": "gv",
+           "t": "nginx -g 'daemon off;'",
+           "nghia": "Sau tên ảnh: đưa hết cho container, Docker không đọc."
+          }
+         ]
+        },
+        {
+         "ten": "Sai chỗ",
+         "mau": [
+          {
+           "v": "",
+           "t": "/docker-entrypoint.sh: exec: line 47: illegal option "
+          },
+          {
+           "v": "xa",
+           "t": "-p"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-p",
+           "nghia": "Cờ mở cổng bị hiểu thành tên chương trình cần chạy. Container thoát ngay, và không cổng nào được mở."
+          }
+         ]
+        },
+        {
+         "ten": "Ai vào được",
+         "mau": [
+          {
+           "v": "",
+           "t": "80/tcp -> "
+          },
+          {
+           "v": "xa",
+           "t": "0.0.0.0"
+          },
+          {
+           "v": "",
+           "t": ":18020\n80/tcp -> "
+          },
+          {
+           "v": "ok",
+           "t": "127.0.0.1"
+          },
+          {
+           "v": "",
+           "t": ":18021"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0.0.0.0",
+           "nghia": "Mọi card mạng. Người cùng Wi-Fi cũng vào được, và ufw trên máy chủ không chặn nổi."
+          },
+          {
+           "v": "ok",
+           "t": "127.0.0.1",
+           "nghia": "Chỉ máy này. Nên dùng cho cơ sở dữ liệu."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Gõ sai tên thư mục",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --rm -v \"$PWD/khong-co:/work\" alpine ls -la /work; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "exit=0"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "-v",
+       "giaiThich": "Docker lặng lẽ tạo một thư mục rỗng rồi gắn vào. Ứng dụng chạy mà không có tệp nào."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --rm --mount type=bind,source=\"$PWD/khong-co\",target=/work alpine ls /work; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "exit=125"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "--mount",
+       "sac": "hong",
+       "giaiThich": "Báo lỗi ngay, chưa tạo container. Hợp để dùng trong script."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`docker run alpine -it` báo không tìm thấy `-it`. Vì sao?",
+      "dapAn": [
+       "Phải viết tách ra thành `-i -t`, không được viết liền",
+       "Ảnh alpine không hỗ trợ chế độ tương tác",
+       "`-it` đứng sau tên ảnh nên thành lệnh cần chạy"
+      ],
+      "dung": 2,
+      "vi": "Mã thoát là 127, nghĩa là không tìm thấy lệnh."
+     },
+     {
+      "hoi": "PostgreSQL chạy trên máy chủ có địa chỉ công khai. Ghi cổng thế nào cho an toàn?",
+      "dapAn": [
+       "`-p 5432:5432`, vì đã có ufw chặn bên ngoài",
+       "`-p 127.0.0.1:5432:5432`",
+       "`-P` để Docker chọn một cổng khó đoán"
+      ],
+      "dung": 1,
+      "vi": "Docker tự ghi luật cổng của nó, và luật đó được xét trước luật của ufw."
+     },
+     {
+      "hoi": "`docker run --rm nginx:1.27-alpine nginx -v` thay phần nào của ảnh?",
+      "dapAn": [
+       "Chỉ ENTRYPOINT",
+       "Cả ENTRYPOINT lẫn CMD",
+       "Chỉ CMD"
+      ],
+      "dung": 2,
+      "vi": "ENTRYPOINT vẫn chạy trước. Muốn thay nó thì dùng `--entrypoint`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The command printed an ID, so it is running, right? The browser says otherwise. Both flags are there. They are on the wrong side of the image name.",
+    "moXe": {
+     "nhan": "Read the command",
+     "tieuDe": "The image name is the border",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Right place",
+         "mau": [
+          {
+           "v": "",
+           "t": "docker run "
+          },
+          {
+           "v": "ca",
+           "t": "-d -p 8080:80"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "nginx:1.27-alpine"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "nginx -g 'daemon off;'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "-d -p 8080:80",
+           "nghia": "Before the image: orders for Docker. Run in the background, and join port 8080 on your machine to port 80 inside."
+          },
+          {
+           "v": "ok",
+           "t": "nginx:1.27-alpine",
+           "nghia": "Which image, which version."
+          },
+          {
+           "v": "gv",
+           "t": "nginx -g 'daemon off;'",
+           "nghia": "After the image: all of it goes to the container, and Docker does not read it."
+          }
+         ]
+        },
+        {
+         "ten": "Wrong place",
+         "mau": [
+          {
+           "v": "",
+           "t": "/docker-entrypoint.sh: exec: line 47: illegal option "
+          },
+          {
+           "v": "xa",
+           "t": "-p"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-p",
+           "nghia": "The port flag was taken for the program to run. The container quit at once and no port was opened."
+          }
+         ]
+        },
+        {
+         "ten": "Who can reach it",
+         "mau": [
+          {
+           "v": "",
+           "t": "80/tcp -> "
+          },
+          {
+           "v": "xa",
+           "t": "0.0.0.0"
+          },
+          {
+           "v": "",
+           "t": ":18020\n80/tcp -> "
+          },
+          {
+           "v": "ok",
+           "t": "127.0.0.1"
+          },
+          {
+           "v": "",
+           "t": ":18021"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0.0.0.0",
+           "nghia": "Every network card. Anyone on the same Wi-Fi can reach it, and ufw on a server will not stop them."
+          },
+          {
+           "v": "ok",
+           "t": "127.0.0.1",
+           "nghia": "This machine only. The right choice for a database."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A typo in the folder name",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --rm -v \"$PWD/khong-co:/work\" alpine ls -la /work; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "exit=0"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "-v",
+       "giaiThich": "Docker quietly creates an empty folder and mounts that. Your app starts with no files at all."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --rm --mount type=bind,source=\"$PWD/khong-co\",target=/work alpine ls /work; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "exit=125"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "--mount",
+       "sac": "hong",
+       "giaiThich": "It fails straight away, before any container exists. A good fit for scripts."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`docker run alpine -it` says it cannot find `-it`. Why?",
+      "dapAn": [
+       "The two letters have to be written apart, as `-i -t`",
+       "The alpine image has no interactive mode",
+       "`-it` comes after the image, so it is the command"
+      ],
+      "dung": 2,
+      "vi": "The exit code is 127, which means command not found."
+     },
+     {
+      "hoi": "PostgreSQL runs on a server with a public address. How do you write the port safely?",
+      "dapAn": [
+       "`-p 5432:5432`, since ufw keeps strangers out",
+       "`-p 127.0.0.1:5432:5432`",
+       "`-P`, so that Docker picks a port nobody can guess"
+      ],
+      "dung": 1,
+      "vi": "Docker writes its own port rules, and they are checked before ufw's."
+     },
+     {
+      "hoi": "What does `docker run --rm nginx:1.27-alpine nginx -v` replace in the image?",
+      "dapAn": [
+       "Only ENTRYPOINT",
+       "Both ENTRYPOINT and CMD",
+       "Only CMD"
+      ],
+      "dung": 2,
+      "vi": "ENTRYPOINT still runs first. To replace that one, use `--entrypoint`."
+     }
+    ]
+   }
+  },
+  "dk-4-1-dockerfile-dau-tien": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trong `docker build -t demo:1.0 .`, dấu chấm quyết định những tệp nào được gửi đi. Một dự án nhỏ chưa dặn gì đã gửi 397.69MB, kèm luôn mật khẩu.",
+    "moXe": {
+     "nhan": "Đọc từng dòng",
+     "tieuDe": "Sáu dòng đủ dùng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Dockerfile",
+         "mau": [
+          {
+           "v": "",
+           "t": "FROM "
+          },
+          {
+           "v": "gv",
+           "t": "node:22-alpine"
+          },
+          {
+           "v": "",
+           "t": "\nWORKDIR /app\nCOPY "
+          },
+          {
+           "v": "ok",
+           "t": "package.json package-lock.json"
+          },
+          {
+           "v": "",
+           "t": " ./\nRUN "
+          },
+          {
+           "v": "ca",
+           "t": "npm ci"
+          },
+          {
+           "v": "",
+           "t": " --omit=dev\nCOPY "
+          },
+          {
+           "v": "tu",
+           "t": "src"
+          },
+          {
+           "v": "",
+           "t": " ./src\nCMD [\"node\", \"src/server.js\"]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "node:22-alpine",
+           "nghia": "Nền có sẵn Node. Ghi rõ phiên bản, đừng để trống."
+          },
+          {
+           "v": "ok",
+           "t": "package.json package-lock.json",
+           "nghia": "Chép danh sách thư viện trước, vì nó ít đổi."
+          },
+          {
+           "v": "ca",
+           "t": "npm ci",
+           "nghia": "Cài đúng theo tệp khoá, và báo lỗi nếu tệp khoá không khớp."
+          },
+          {
+           "v": "tu",
+           "t": "src",
+           "nghia": "Mã nguồn sau cùng, vì ngày nào cũng đổi."
+          }
+         ]
+        },
+        {
+         "ten": "Gửi đi những gì",
+         "mau": [
+          {
+           "v": "",
+           "t": "#5 transferring context: "
+          },
+          {
+           "v": "xa",
+           "t": "397.69MB"
+          },
+          {
+           "v": "",
+           "t": " 4.2s done\n#7 0.174 11582\n"
+          },
+          {
+           "v": "xa",
+           "t": ".env.local"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": ".git"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "397.69MB",
+           "nghia": "Vì Dockerfile viết `COPY . .` và chưa có tệp loại trừ."
+          },
+          {
+           "v": "gv",
+           "t": ".git",
+           "nghia": "Toàn bộ lịch sử dự án cũng nằm trong ảnh."
+          }
+         ]
+        },
+        {
+         "ten": ".dockerignore",
+         "mau": [
+          {
+           "v": "",
+           "t": "#5 transferring context: "
+          },
+          {
+           "v": "ok",
+           "t": "32.25kB"
+          },
+          {
+           "v": "",
+           "t": " done\n#7 0.089 72.0K\t/ctx\n#7 0.089 "
+          },
+          {
+           "v": "ok",
+           "t": "8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "32.25kB",
+           "nghia": "Cùng thư mục đó, thêm một tệp loại trừ."
+          },
+          {
+           "v": "ok",
+           "t": "8",
+           "nghia": "Còn đúng tám tệp được gửi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Tệp đi đường nào vào ảnh",
+     "gioiThieu": "Bộ dựng không đọc được đĩa của bạn. Nó chỉ thấy thứ được gửi sang.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "m",
+         "ten": "Máy bạn",
+         "phu": "dấu chấm"
+        },
+        {
+         "id": "b",
+         "ten": "Bộ dựng",
+         "phu": "BuildKit"
+        },
+        {
+         "id": "a",
+         "ten": "Ảnh",
+         "phu": "demo:1.0",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "m",
+         "den": "b",
+         "nhan": "gửi",
+         "dong": "=> => transferring context: 29.59kB"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "COPY",
+         "ketQua": "duoc",
+         "dong": "COPY src ./src"
+        },
+        {
+         "tu": "m",
+         "den": "b",
+         "nhan": "../shared",
+         "ketQua": "hong",
+         "dong": "COPY ../shared /app"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "đặt tên",
+         "ketQua": "duoc",
+         "dong": "=> => naming to docker.io/library/demo:1.0"
+        }
+       ],
+       "trong": "Bấm Chạy để theo các tệp.",
+       "ketLuan": "Thư mục cha nằm ngoài dấu chấm nên không bao giờ lấy được. Thứ nằm trong dấu chấm thì `COPY . .` lấy hết."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Kho mã có hai dự án con, dựng từ thư mục gốc. `.dockerignore` ghi `node_modules` và `.env`. Còn sót gì không?",
+      "dapAn": [
+       "Còn, chỉ loại ở gốc, phải thêm `**/`",
+       "Còn, tệp ẩn thì không loại được",
+       "Không, giống `.gitignore`, nó loại ở mọi cấp"
+      ],
+      "dung": 0,
+      "vi": "Viết `**/node_modules` và `**/.env` thì mới loại cả trong thư mục con."
+     },
+     {
+      "hoi": "Dockerfile có `EXPOSE 3000`, bạn chạy không kèm `-p`. Trình duyệt mở được không?",
+      "dapAn": [
+       "Không, phải thêm cả `-P` lẫn `-p` thì mới được",
+       "Được, EXPOSE đã mở cổng đó ra máy bạn",
+       "Không, EXPOSE chỉ là lời ghi chú"
+      ],
+      "dung": 2,
+      "vi": "Muốn mở thật thì dùng `-p 3000:3000` lúc chạy."
+     },
+     {
+      "hoi": "`RUN cd /app` rồi dòng dưới `RUN npm ci`. Lệnh thứ hai chạy ở đâu?",
+      "dapAn": [
+       "Trong `/app`, vì vừa chuyển vào đó",
+       "Ở thư mục làm việc cũ",
+       "Trong thư mục riêng của người dùng root"
+      ],
+      "dung": 1,
+      "vi": "Mỗi RUN là một shell mới. Muốn giữ chỗ đứng thì dùng `WORKDIR`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "In `docker build -t demo:1.0 .` the dot decides which files get sent. A small project with no instructions sent 397.69MB, passwords included.",
+    "moXe": {
+     "nhan": "Line by line",
+     "tieuDe": "Six lines that do the job",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Dockerfile",
+         "mau": [
+          {
+           "v": "",
+           "t": "FROM "
+          },
+          {
+           "v": "gv",
+           "t": "node:22-alpine"
+          },
+          {
+           "v": "",
+           "t": "\nWORKDIR /app\nCOPY "
+          },
+          {
+           "v": "ok",
+           "t": "package.json package-lock.json"
+          },
+          {
+           "v": "",
+           "t": " ./\nRUN "
+          },
+          {
+           "v": "ca",
+           "t": "npm ci"
+          },
+          {
+           "v": "",
+           "t": " --omit=dev\nCOPY "
+          },
+          {
+           "v": "tu",
+           "t": "src"
+          },
+          {
+           "v": "",
+           "t": " ./src\nCMD [\"node\", \"src/server.js\"]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "node:22-alpine",
+           "nghia": "A base that already has Node. Name the version, do not leave it out."
+          },
+          {
+           "v": "ok",
+           "t": "package.json package-lock.json",
+           "nghia": "The list of libraries first, because it rarely changes."
+          },
+          {
+           "v": "ca",
+           "t": "npm ci",
+           "nghia": "Installs exactly what the lockfile says, and fails if it does not match."
+          },
+          {
+           "v": "tu",
+           "t": "src",
+           "nghia": "Your code last, since it changes every day."
+          }
+         ]
+        },
+        {
+         "ten": "What was sent",
+         "mau": [
+          {
+           "v": "",
+           "t": "#5 transferring context: "
+          },
+          {
+           "v": "xa",
+           "t": "397.69MB"
+          },
+          {
+           "v": "",
+           "t": " 4.2s done\n#7 0.174 11582\n"
+          },
+          {
+           "v": "xa",
+           "t": ".env.local"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": ".git"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "397.69MB",
+           "nghia": "Because the Dockerfile says `COPY . .` and nothing is excluded."
+          },
+          {
+           "v": "gv",
+           "t": ".git",
+           "nghia": "The project's whole history is in the image too."
+          }
+         ]
+        },
+        {
+         "ten": ".dockerignore",
+         "mau": [
+          {
+           "v": "",
+           "t": "#5 transferring context: "
+          },
+          {
+           "v": "ok",
+           "t": "32.25kB"
+          },
+          {
+           "v": "",
+           "t": " done\n#7 0.089 72.0K\t/ctx\n#7 0.089 "
+          },
+          {
+           "v": "ok",
+           "t": "8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "32.25kB",
+           "nghia": "The same folder, plus one file that says what to leave out."
+          },
+          {
+           "v": "ok",
+           "t": "8",
+           "nghia": "Just eight files are sent."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "How a file gets into the image",
+     "gioiThieu": "The builder cannot read your disk. It only sees what is sent over.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "m",
+         "ten": "Your disk",
+         "phu": "the dot"
+        },
+        {
+         "id": "b",
+         "ten": "Builder",
+         "phu": "BuildKit"
+        },
+        {
+         "id": "a",
+         "ten": "Image",
+         "phu": "demo:1.0",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "m",
+         "den": "b",
+         "nhan": "send",
+         "dong": "=> => transferring context: 29.59kB"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "COPY",
+         "ketQua": "duoc",
+         "dong": "COPY src ./src"
+        },
+        {
+         "tu": "m",
+         "den": "b",
+         "nhan": "../shared",
+         "ketQua": "hong",
+         "dong": "COPY ../shared /app"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "name it",
+         "ketQua": "duoc",
+         "dong": "=> => naming to docker.io/library/demo:1.0"
+        }
+       ],
+       "trong": "Press Run to follow the files.",
+       "ketLuan": "The parent folder is outside the dot, so it can never be copied. Whatever is inside, `COPY . .` takes it all."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A repository holds two sub-projects and is built from the root. `.dockerignore` lists `node_modules` and `.env`. Is anything missed?",
+      "dapAn": [
+       "Yes, only the root ones go, so add `**/`",
+       "Yes, hidden files cannot be excluded",
+       "No, like `.gitignore` it applies at every level"
+      ],
+      "dung": 0,
+      "vi": "Write `**/node_modules` and `**/.env` to cover the subfolders too."
+     },
+     {
+      "hoi": "The Dockerfile says `EXPOSE 3000` and you run it without `-p`. Can the browser reach it?",
+      "dapAn": [
+       "No, it takes both `-P` and `-p`",
+       "Yes, EXPOSE opened that port on your machine",
+       "No, EXPOSE is only a note"
+      ],
+      "dung": 2,
+      "vi": "To really open it, use `-p 3000:3000` when you run it."
+     },
+     {
+      "hoi": "`RUN cd /app`, and on the next line `RUN npm ci`. Where does the second one run?",
+      "dapAn": [
+       "In `/app`, since you just moved there",
+       "In the old working directory",
+       "In the root user's home folder"
+      ],
+      "dung": 1,
+      "vi": "Every RUN gets a fresh shell. To stay in a folder, use `WORKDIR`."
+     }
+    ]
+   }
+  },
+  "dk-5-1-cache-quyet-dinh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng một dự án, lúc dựng chưa tới một giây, lúc gần 6 giây. Không phải hên xui. Trước mỗi bước, Docker hỏi đúng một câu: đầu vào có gì khác lần trước không?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bước nào chạy lại",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Thêm thư viện",
+         "mau": [
+          {
+           "v": "",
+           "t": "#8 [2/5] WORKDIR /app\n#8 "
+          },
+          {
+           "v": "ok",
+           "t": "CACHED"
+          },
+          {
+           "v": "",
+           "t": "\n#9 [3/5] COPY package.json package-lock.json ./\n#9 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 0.0s"
+          },
+          {
+           "v": "",
+           "t": "\n#10 [4/5] RUN npm ci --omit=dev\n#10 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 1.2s"
+          },
+          {
+           "v": "",
+           "t": "\n#11 [5/5] COPY app.js ./\n#11 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 0.0s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "CACHED",
+           "nghia": "Đầu vào y như cũ, dùng lại kết quả."
+          },
+          {
+           "v": "xa",
+           "t": "DONE 1.2s",
+           "nghia": "Bước này chạy thật. Từ bước đầu tiên bị đổi, mọi bước sau đều chạy lại, kể cả `app.js` không ai đụng tới."
+          }
+         ]
+        },
+        {
+         "ten": "Một ngày tháng",
+         "mau": [
+          {
+           "v": "",
+           "t": "ARG "
+          },
+          {
+           "v": "xa",
+           "t": "BUILD_DATE"
+          },
+          {
+           "v": "",
+           "t": "\n#9 [3/5] COPY package.json package-lock.json ./\n#9 "
+          },
+          {
+           "v": "ok",
+           "t": "CACHED"
+          },
+          {
+           "v": "",
+           "t": "\n#10 [4/5] RUN npm ci --omit=dev\n#10 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 1.1s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BUILD_DATE",
+           "nghia": "Khai báo ở đầu tệp thì mọi RUN phía dưới đều nhìn thấy nó, nên đổi ngày là cài lại thư viện."
+          },
+          {
+           "v": "ok",
+           "t": "CACHED",
+           "nghia": "COPY không dùng tới nó nên không sao."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba lần dựng, một dự án",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Giây",
+       "moTa": "Đo trên một máy của khoá học. Máy và mạng khác thì số khác, thứ tự vẫn vậy.",
+       "nhom": [
+        {
+         "ten": "nguội",
+         "ghiChu": "lần đầu, phải cài thư viện",
+         "so": 5.902
+        },
+        {
+         "ten": "chỉ COPY cuối đổi",
+         "ghiChu": "sửa một dòng trong app.js",
+         "so": 0.641
+        },
+        {
+         "ten": "mọi thứ đều có cache",
+         "ghiChu": "không đổi gì",
+         "so": 0.318
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn chạy `touch app.js`, không sửa chữ nào, rồi dựng lại. Bước COPY tệp đó thế nào?",
+      "dapAn": [
+       "Vẫn lấy từ cache",
+       "Báo lỗi vì tệp không khớp với lần trước",
+       "Chạy lại, vì giờ sửa tệp đã đổi"
+      ],
+      "dung": 0,
+      "vi": "Khoá của COPY tính theo nội dung, không theo giờ."
+     },
+     {
+      "hoi": "Thêm một gói vào dòng `apt-get install` thì gặp 404, dù mạng vẫn tốt. Nghi gì?",
+      "dapAn": [
+       "Tên gói mới phải được khai báo thêm bằng ARG ở đầu Dockerfile",
+       "Kho của Debian đang bảo trì",
+       "`apt-get update` nằm ở RUN khác và lấy từ cache cũ"
+      ],
+      "dung": 2,
+      "vi": "Gộp hai lệnh vào một RUN thì đổi danh sách gói là làm mới cả danh mục."
+     },
+     {
+      "hoi": "`RUN git clone` một kho trên GitHub. Kho đó vừa có bản mới, bạn dựng lại. Ảnh có bản mới không?",
+      "dapAn": [
+       "Không, nếu bước đó còn trong cache",
+       "Không, trong lúc dựng ảnh thì không có mạng",
+       "Có, lệnh clone lúc nào cũng lấy bản mới nhất"
+      ],
+      "dung": 0,
+      "vi": "Docker chỉ so chữ trong câu lệnh. Ghi hẳn phiên bản vào lệnh thì đổi bản là đổi khoá."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One project, and a build takes under a second one time and nearly 6 the next. It is not luck. Before each step Docker asks a single question: is anything about the input different from last time?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Which steps run again",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "New library",
+         "mau": [
+          {
+           "v": "",
+           "t": "#8 [2/5] WORKDIR /app\n#8 "
+          },
+          {
+           "v": "ok",
+           "t": "CACHED"
+          },
+          {
+           "v": "",
+           "t": "\n#9 [3/5] COPY package.json package-lock.json ./\n#9 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 0.0s"
+          },
+          {
+           "v": "",
+           "t": "\n#10 [4/5] RUN npm ci --omit=dev\n#10 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 1.2s"
+          },
+          {
+           "v": "",
+           "t": "\n#11 [5/5] COPY app.js ./\n#11 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 0.0s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "CACHED",
+           "nghia": "Same input as before, so the old result is used."
+          },
+          {
+           "v": "xa",
+           "t": "DONE 1.2s",
+           "nghia": "This step really ran. From the first change on, every step runs again, even `app.js`, which nobody touched."
+          }
+         ]
+        },
+        {
+         "ten": "Just a date",
+         "mau": [
+          {
+           "v": "",
+           "t": "ARG "
+          },
+          {
+           "v": "xa",
+           "t": "BUILD_DATE"
+          },
+          {
+           "v": "",
+           "t": "\n#9 [3/5] COPY package.json package-lock.json ./\n#9 "
+          },
+          {
+           "v": "ok",
+           "t": "CACHED"
+          },
+          {
+           "v": "",
+           "t": "\n#10 [4/5] RUN npm ci --omit=dev\n#10 "
+          },
+          {
+           "v": "xa",
+           "t": "DONE 1.1s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BUILD_DATE",
+           "nghia": "Declared at the top, it is visible to every RUN below, so a new date reinstalls the libraries."
+          },
+          {
+           "v": "ok",
+           "t": "CACHED",
+           "nghia": "COPY does not use it, so nothing changes there."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three builds of one project",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Seconds",
+       "moTa": "Timed on a course machine. Yours will differ, the order will not.",
+       "nhom": [
+        {
+         "ten": "cold",
+         "ghiChu": "first time, installs the libraries",
+         "so": 5.902
+        },
+        {
+         "ten": "only the last COPY changed",
+         "ghiChu": "one line edited in app.js",
+         "so": 0.641
+        },
+        {
+         "ten": "everything cached",
+         "ghiChu": "nothing changed",
+         "so": 0.318
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You run `touch app.js`, change nothing in it, and build again. What about the step that copies it?",
+      "dapAn": [
+       "It still comes from the cache",
+       "It fails, because the file no longer matches",
+       "It runs again, the file's time stamp is new"
+      ],
+      "dung": 0,
+      "vi": "The key for COPY comes from the contents and not from the time."
+     },
+     {
+      "hoi": "You add a package to the `apt-get install` line and get a 404, though the network is fine. What is going on?",
+      "dapAn": [
+       "The new package name must also be declared with ARG at the top",
+       "The Debian servers are being repaired",
+       "`apt-get update` is in another RUN and came from an old cache"
+      ],
+      "dung": 2,
+      "vi": "Put both in one RUN, and changing the packages refreshes the index as well."
+     },
+     {
+      "hoi": "`RUN git clone` fetches a repository from GitHub. It just got a new commit and you build again. Is the commit in your image?",
+      "dapAn": [
+       "No, not while that step is cached",
+       "No, there is no network while an image is being built",
+       "Yes, a clone always gets the latest"
+      ],
+      "dung": 0,
+      "vi": "Docker only compares the text of the command. Put the version in it, and a new version means a new key."
+     }
+    ]
+   }
   }
  }
 }

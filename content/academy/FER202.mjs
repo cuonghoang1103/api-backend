@@ -401,8 +401,8 @@ btn.<span class="tok-function">addEventListener</span>(<span class="tok-string">
   <span class="tok-keyword">return</span> &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Likes: {count}&lt;/button&gt;;
 }</code></pre>
 <div class="out"><b>Result:</b> click → "Likes: 1" → "Likes: 2" … React updates the number, you never touch the DOM.</div>
-<h3>React 19 in one line</h3>
-<p>React is a <strong>library</strong> (not a full framework) for building UI from components. Version 19 adds a smarter compiler, Actions and improved Suspense — but the core mental model you learn here is unchanged.</p>
+<h3>React in one line</h3>
+<p>React is a <strong>library</strong> (not a full framework) for building UI from components. This course uses React 18. Version 19 adds Actions, improved Suspense and support for a separate compiler, and the core mental model you learn here stays the same.</p>
 <h3>Ví dụ có lời giải · Worked example (SPA vs multi-page)</h3>
 <p>A traditional site loads a new HTML page per click (full reload). A React app is a <strong>Single-Page Application (SPA)</strong>: the browser loads one HTML shell + JS bundle once, then JavaScript swaps the visible content instantly. That's why Gmail or Facebook feel instant after the first load — no white flash between pages. Chapter 9 (Routing) makes this navigation work without full reloads.</p>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The Virtual DOM &amp; reconciliation.</b> React never reads the real DOM to decide changes. It keeps a lightweight in-memory tree (the <em>virtual DOM</em>). On each state change it builds a new tree, <b>diffs</b> it against the previous one, and applies only the minimal set of real-DOM operations. This "diff then patch" step is called <b>reconciliation</b> — it is why React is fast even though your component re-runs entirely on every render. <em>Understanding this explains almost every React performance rule you will meet later.</em></div>
@@ -440,8 +440,8 @@ btn.<span class="tok-function">addEventListener</span>(<span class="tok-string">
   <span class="tok-keyword">return</span> &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Likes: {count}&lt;/button&gt;;
 }</code></pre>
 <div class="out"><b>Kết quả:</b> bấm → "Likes: 1" → "Likes: 2" … React cập nhật con số, bạn không bao giờ chạm DOM.</div>
-<h3>React 19 trong một dòng</h3>
-<p>React là một <strong>thư viện</strong> (không phải framework đầy đủ) để dựng UI từ component. Bản 19 thêm compiler thông minh hơn, Actions và Suspense cải tiến — nhưng mô hình tư duy cốt lõi bạn học ở đây không đổi.</p>
+<h3>React trong một dòng</h3>
+<p>React là một <strong>thư viện</strong> (không phải framework đầy đủ) để dựng UI từ component. Môn học dùng React 18. Bản 19 thêm Actions, Suspense cải tiến và hỗ trợ một compiler đi riêng, còn mô hình tư duy cốt lõi bạn học ở đây vẫn vậy.</p>
 <h3>Ví dụ có lời giải · SPA vs nhiều trang</h3>
 <p>Web truyền thống tải một trang HTML mới mỗi lần bấm (reload toàn bộ). App React là một <strong>Single-Page Application (SPA)</strong>: trình duyệt tải một khung HTML + bundle JS một lần, rồi JavaScript thay nội dung ngay lập tức. Vì thế Gmail hay Facebook cảm giác tức thì sau lần tải đầu — không có chớp trắng giữa các trang. Chương 9 (Routing) làm việc điều hướng này chạy mà không reload toàn trang.</p>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Virtual DOM &amp; reconciliation.</b> React không bao giờ đọc DOM thật để quyết định thay đổi. Nó giữ một cây nhẹ trong bộ nhớ (<em>virtual DOM</em>). Mỗi lần state đổi, nó dựng cây mới, <b>so sánh (diff)</b> với cây cũ, và chỉ áp tập thao tác DOM thật tối thiểu. Bước "diff rồi vá" này gọi là <b>reconciliation</b> — đó là lý do React nhanh dù component chạy lại toàn bộ ở mỗi lần render. <em>Hiểu điều này giải thích gần như mọi quy tắc hiệu năng React bạn gặp về sau.</em></div>

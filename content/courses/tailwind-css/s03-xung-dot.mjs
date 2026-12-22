@@ -898,7 +898,7 @@ src/components/chat/claude/CuongMiniPanda.tsx</div>
 <p>A convention that relies on remembering is a convention that decays — the 66.5% here is evidence of exactly that, since <code>cn()</code> exists and is used 1,091 times, so the team knows about it. The fix is to make the wrong version hard to write:</p>
 
 <pre><code class="language-js">// eslint.config.js, inside rules: { … } — flag template literals in className
-// (ESLint 9 and later no longer read .eslintrc)
+// (ESLint 9 ignores .eslintrc by default, ESLint 10 removed it)
 'no-restricted-syntax': ['warn', {
   selector: 'JSXAttribute[name.name="className"] &gt; JSXExpressionContainer &gt; TemplateLiteral',
   message: 'Use cn() so Tailwind conflicts resolve; template literals do not merge.',
@@ -1063,11 +1063,11 @@ src/components/chat/claude/CuongMiniPanda.tsx</div>
 <h3>Làm cho cái luật CƯỠNG CHẾ ĐƯỢC</h3>
 <p>Một quy ước dựa vào việc GHI NHỚ là một quy ước sẽ MỤC — con số 66,5% ở đây chính là bằng chứng, vì <code>cn()</code> CÓ tồn tại và được dùng 1.091 lần, nên đội ngũ BIẾT về nó. Cách vá là làm cho bản SAI KHÓ viết:</p>
 
-<pre><code class="language-js">// eslint.config.js, trong rules: { … } — canh bao chuoi mau trong className
-// (tu ESLint 9, tep .eslintrc khong con duoc doc)
+<pre><code class="language-js">// eslint.config.js, trong rules: { … } — cảnh báo chuỗi mẫu trong className
+// (ESLint 9 mặc định bỏ qua .eslintrc, ESLint 10 đã gỡ hẳn)
 'no-restricted-syntax': ['warn', {
   selector: 'JSXAttribute[name.name="className"] &gt; JSXExpressionContainer &gt; TemplateLiteral',
-  message: 'Dung cn() de xung dot Tailwind duoc phan giai; chuoi mau KHONG hop nhat.',
+  message: 'Dùng cn() để xung đột Tailwind được phân giải; chuỗi mẫu không hợp nhất.',
 }],
 </code></pre>
 

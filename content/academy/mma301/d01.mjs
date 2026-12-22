@@ -5304,7 +5304,7 @@ Clean RN style traps: 0</div>
 <p><code>StyleSheet</code> also ships three handy built-in helpers you will use in real apps:</p>
 <ul>
   <li><code>StyleSheet.hairlineWidth</code>: the thinnest crisp line the current device can draw (1 physical pixel: <code>0.5dp</code> on a <code>2x</code> phone, <code>0.33dp</code> on a <code>3x</code> phone). Ideal for list dividers and header bottom borders.</li>
-  <li><code>StyleSheet.absoluteFill</code>: shorthand for <code>{ position: &#39;absolute&#39;, left: 0, right: 0, top: 0, bottom: 0 }</code> — saves typing when building dark modal backdrops or image overlays. Need to change one side? Spread it: <code>{ ...StyleSheet.absoluteFill, top: 40 }</code>. Older code uses <code>StyleSheet.absoluteFillObject</code>, which React Native 0.85 removed: <code>...StyleSheet.absoluteFillObject</code> now spreads nothing, so the overlay loses its position and no error appears.</li>
+  <li><code>StyleSheet.absoluteFill</code>: shorthand for <code>{ position: &#39;absolute&#39;, left: 0, right: 0, top: 0, bottom: 0 }</code> — saves typing when building dark modal backdrops or image overlays. Need to change one side? Spread it: <code>{ ...StyleSheet.absoluteFill, top: 40 }</code>. Older code uses <code>StyleSheet.absoluteFillObject</code>, which React Native 0.85 removed: <code>...StyleSheet.absoluteFillObject</code> now spreads nothing, so the overlay loses its position and no error appears. On React Native 0.81 and older with TypeScript, keep the old name: there <code>absoluteFill</code> is typed as a number and spreading it does not compile.</li>
   <li><code>StyleSheet.flatten(style)</code>: merges an array of styles into one plain JS object when you need to inspect a computed style value in code or unit tests.</li>
 </ul>
 
@@ -6073,7 +6073,7 @@ Clean RN style traps: 0</div>
 <p>Ngoài <code>create</code>, module <code>StyleSheet</code> còn tặng sẵn 3 tiện ích cực hay khi làm app thật:</p>
 <ul>
   <li><code>StyleSheet.hairlineWidth</code>: độ dày mảnh nhất đúng bằng 1 điểm ảnh vật lý mà màn hình vẽ được (<code>0.5dp</code> trên màn <code>2x</code>, <code>0.33dp</code> trên màn <code>3x</code>). Dùng kẻ đường ngăn cách danh sách hay viền dưới header siêu sắc nét.</li>
-  <li><code>StyleSheet.absoluteFill</code>: viết tắt chuẩn cho <code>{ position: &#39;absolute&#39;, left: 0, right: 0, top: 0, bottom: 0 }</code> — dùng dựng nền mờ cho Modal hay lớp phủ ảnh chỉ với một dòng. Cần đổi một cạnh thì trải nó ra: <code>{ ...StyleSheet.absoluteFill, top: 40 }</code>. Mã cũ hay dùng <code>StyleSheet.absoluteFillObject</code>, thứ React Native 0.85 đã gỡ: <code>...StyleSheet.absoluteFillObject</code> nay trải ra rỗng, nên lớp phủ mất vị trí mà không báo lỗi nào.</li>
+  <li><code>StyleSheet.absoluteFill</code>: viết tắt chuẩn cho <code>{ position: &#39;absolute&#39;, left: 0, right: 0, top: 0, bottom: 0 }</code> — dùng dựng nền mờ cho Modal hay lớp phủ ảnh chỉ với một dòng. Cần đổi một cạnh thì trải nó ra: <code>{ ...StyleSheet.absoluteFill, top: 40 }</code>. Mã cũ hay dùng <code>StyleSheet.absoluteFillObject</code>, thứ React Native 0.85 đã gỡ: <code>...StyleSheet.absoluteFillObject</code> nay trải ra rỗng, nên lớp phủ mất vị trí mà không báo lỗi nào. Ở React Native 0.81 trở xuống mà dùng TypeScript thì giữ tên cũ: ở đó <code>absoluteFill</code> mang kiểu số nên trải ra không biên dịch được.</li>
   <li><code>StyleSheet.flatten(style)</code>: gộp một mảng style thành đúng một object JS phẳng khi bạn cần đọc giá trị cuối cùng trong code hoặc viết unit test.</li>
 </ul>
 

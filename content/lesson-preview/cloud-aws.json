@@ -1,0 +1,190 @@
+{
+ "khoa": "cloud-aws",
+ "bai": {
+  "aws-4-4-imds": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Máy EC2 nào cũng hỏi được địa chỉ `169.254.169.254`, kể cả để xin khoá tạm. Từ ngoài thì không ai với tới, trừ khi ứng dụng của bạn chịu tải hộ một liên kết.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Lễ tân đưa thẻ cho ai gọi từ trong phòng",
+       "mau": "169.254.169.254"
+      },
+      {
+       "cau": "Dịch vụ gọi hộ bất kỳ số nào bạn gõ",
+       "mau": "http://10.144.1.40:8080/preview?url="
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc phản hồi",
+     "tieuDe": "Thứ kẻ tấn công lấy được",
+     "gioiThieu": "Khoá ở đây là chỗ giữ của bộ giả lập, không phải khoá thật.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Khoá tạm",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"AccessKeyId\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "\"ASIAEXAMPLE0000000NN\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Token\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"EXAMPLE-SESSION-TOKEN\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Expiration\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"2026-11-19T22:00:00Z\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"ASIAEXAMPLE0000000NN\"",
+           "nghia": "Bắt đầu bằng ASIA là khoá tạm của role gắn vào máy."
+          },
+          {
+           "v": "ca",
+           "t": "\"Token\"",
+           "nghia": "Khoá tạm luôn đi kèm token này."
+          },
+          {
+           "v": "ca",
+           "t": "\"Expiration\"",
+           "nghia": "Lúc khoá hết hạn. Lỗ hổng còn mở thì kẻ xấu lại lấy bộ mới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Nhờ máy chủ hỏi hộ",
+     "gioiThieu": "Ứng dụng \"xem trước liên kết\" tự tải URL người dùng đưa vào.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "h",
+         "ten": "Kẻ tấn công",
+         "phu": "ở ngoài"
+        },
+        {
+         "id": "app",
+         "ten": "Ứng dụng",
+         "phu": "/preview"
+        },
+        {
+         "id": "md",
+         "ten": "IMDS",
+         "phu": "169.254.169.254",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "h",
+         "den": "md",
+         "nhan": "hỏi thẳng",
+         "ketQua": "hong",
+         "dong": "từ ngoài: không tới được 169.254.169.254"
+        },
+        {
+         "tu": "h",
+         "den": "app",
+         "nhan": "nhờ tải hộ",
+         "dong": "curl -s \"http://10.144.1.40:8080/preview?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/\"; echo"
+        },
+        {
+         "tu": "app",
+         "den": "md",
+         "nhan": "tải hộ",
+         "dong": "http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+        },
+        {
+         "tu": "app",
+         "den": "h",
+         "nhan": "tên role",
+         "ketQua": "hong",
+         "dong": "labflow-ec2-role",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Bật IMDSv2 bắt buộc thì cùng lệnh đó nhận `upstream HTTP 401`: phải mở phiên bằng PUT trước, SSRF thông thường không làm được."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Địa chỉ `169.254.169.254` không gọi được từ Internet. Vậy đã an toàn chưa?",
+      "dapAn": [
+       "Rồi",
+       "Chưa, ứng dụng trong máy có thể bị nhờ hỏi hộ",
+       "Chỉ cần đổi cổng"
+      ],
+      "dung": 1,
+      "vi": "Đó chính là SSRF: máy chủ ở bên trong nên IMDS trả lời."
+     },
+     {
+      "hoi": "Vì sao IMDSv2 chặn được SSRF thông thường?",
+      "dapAn": [
+       "Vì mã hoá dữ liệu",
+       "Vì cần PUT lấy token rồi GET kèm header",
+       "Vì đổi địa chỉ"
+      ],
+      "dung": 1,
+      "vi": "SSRF thông thường chỉ gửi được GET và không thêm được header."
+     },
+     {
+      "hoi": "Bật IMDSv2 rồi, SDK trong máy có hỏng không?",
+      "dapAn": [
+       "Có",
+       "Không, SDK tự lấy token",
+       "Phải viết lại mã"
+      ],
+      "dung": 1,
+      "vi": "Chỉ phần mềm quá cũ mới gặp chuyện."
+     }
+    ]
+   }
+  }
+ }
+}

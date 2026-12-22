@@ -1,0 +1,223 @@
+{
+ "khoa": "deploy-vps",
+ "bai": {
+  "deploy-3-3-xanh-lam": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ứng dụng mất 1,5 giây để khởi động. Deploy mà không ai gặp lỗi nào vẫn làm được: dựng bản mới bên cạnh, hỏi tới khi nó trả lời, rồi mới chuyển khách sang.",
+    "moXe": {
+     "nhan": "Đọc nhật ký",
+     "tieuDe": "Đọc nhật ký một lần chuyển",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bàn giao",
+         "mau": [
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "gv",
+           "t": "+1028ms"
+          },
+          {
+           "v": "",
+           "t": "  1. khoi dong B tren 3102\n  "
+          },
+          {
+           "v": "gv",
+           "t": "+2699ms"
+          },
+          {
+           "v": "",
+           "t": "  2. B /health "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " (cho "
+          },
+          {
+           "v": "gv",
+           "t": "1669 ms"
+          },
+          {
+           "v": "",
+           "t": ")\n  "
+          },
+          {
+           "v": "gv",
+           "t": "+2708ms"
+          },
+          {
+           "v": "",
+           "t": "  3. upstream → 3102, reload\n  "
+          },
+          {
+           "v": "gv",
+           "t": "+3716ms"
+          },
+          {
+           "v": "",
+           "t": "  4. "
+          },
+          {
+           "v": "ai",
+           "t": "SIGTERM"
+          },
+          {
+           "v": "",
+           "t": " A"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "+1028ms",
+           "nghia": "Mốc tính từ lúc bắt đầu."
+          },
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "Bản mới thật sự trả lời, không phải đoán bằng sleep."
+          },
+          {
+           "v": "ai",
+           "t": "SIGTERM",
+           "nghia": "Bản cũ được mời ra sau cùng, còn thời gian làm nốt việc."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Bốn bước, đúng thứ tự",
+     "gioiThieu": "Nginx giữ cổng cố định, ứng dụng đổi giữa hai cổng phía sau.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "sc",
+         "ten": "Script",
+         "phu": "deploy"
+        },
+        {
+         "id": "ng",
+         "ten": "Nginx",
+         "phu": ":3200"
+        },
+        {
+         "id": "a",
+         "ten": "Bản A",
+         "phu": ":3101"
+        },
+        {
+         "id": "b",
+         "ten": "Bản B",
+         "phu": ":3102"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "sc",
+         "den": "b",
+         "nhan": "khởi động",
+         "dong": "1. khoi dong B tren 3102"
+        },
+        {
+         "tu": "b",
+         "den": "sc",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "2. B /health 200 (cho 1669 ms)"
+        },
+        {
+         "tu": "sc",
+         "den": "ng",
+         "nhan": "chuyển",
+         "ketQua": "duoc",
+         "dong": "3. upstream → 3102, reload"
+        },
+        {
+         "tu": "sc",
+         "den": "a",
+         "nhan": "SIGTERM",
+         "dong": "4. SIGTERM A"
+        }
+       ],
+       "ketLuan": "494 yêu cầu, 494 lần 200. Không khách nào biết vừa có deploy."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thay vòng hỏi bằng sleep thì sao",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số yêu cầu hỏng",
+       "moTa": "Cùng kịch bản, chỉ khác cách chờ bản mới.",
+       "nhom": [
+        {
+         "ten": "XANH/LAM",
+         "ghiChu": "hỏi /health tới khi 200",
+         "so": 0
+        },
+        {
+         "ten": "C2-sleep1-chua-nghe",
+         "ghiChu": "chưa mở cổng, 502",
+         "so": 34
+        },
+        {
+         "ten": "C3-sleep1-nghe-nhung-lanh",
+         "ghiChu": "mở cổng nhưng chưa nóng, 500",
+         "so": 33
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cổng đã mở theo `ss -ltn`. Chuyển khách sang được chưa?",
+      "dapAn": [
+       "Được",
+       "Chưa, phải `/health` trả 200",
+       "Chờ thêm một giây rồi chuyển"
+      ],
+      "dung": 1,
+      "vi": "App mở cổng nhưng còn lạnh vẫn trả 500."
+     },
+     {
+      "hoi": "Vì sao phải chờ một chút sau reload rồi mới dừng bản cũ?",
+      "dapAn": [
+       "Cho đẹp",
+       "Worker Nginx cũ còn chuyển yêu cầu tới bản cũ",
+       "Để ghi log"
+      ],
+      "dung": 1,
+      "vi": "Lệnh reload trả về trước khi cú chuyển hoàn tất."
+     },
+     {
+      "hoi": "`proxy_next_upstream` làm gì?",
+      "dapAn": [
+       "Tăng tốc",
+       "Thử lại yêu cầu ở máy khác khi máy được chọn hỏng",
+       "Chặn IP"
+      ],
+      "dung": 1,
+      "vi": "Nó phủ vết nứt trong lúc chuyển."
+     }
+    ]
+   }
+  }
+ }
+}

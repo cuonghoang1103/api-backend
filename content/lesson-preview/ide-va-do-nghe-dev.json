@@ -1,0 +1,204 @@
+{
+ "khoa": "ide-va-do-nghe-dev",
+ "bai": {
+  "ide-4-5-redos": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một biểu thức chính quy và một chuỗi vài chục ký tự là đủ làm máy chủ đứng hình. Không cần lũ lưu lượng, chỉ cần một mẫu có quá nhiều cách khớp.",
+    "moXe": {
+     "nhan": "Đọc bảng đo",
+     "tieuDe": "Đọc bảng đo",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lồng nhau",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "1)"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "/^(a+)+$/"
+          },
+          {
+           "v": "",
+           "t": " trên \"a\"×n + \"!\" (không khớp)\n   n = "
+          },
+          {
+           "v": "gv",
+           "t": "24"
+          },
+          {
+           "v": "",
+           "t": "                            "
+          },
+          {
+           "v": "gv",
+           "t": "77.1 ms"
+          },
+          {
+           "v": "",
+           "t": "\n   n = "
+          },
+          {
+           "v": "gv",
+           "t": "26"
+          },
+          {
+           "v": "",
+           "t": "                           "
+          },
+          {
+           "v": "xa",
+           "t": "309.6 ms"
+          },
+          {
+           "v": "",
+           "t": "\n   n = "
+          },
+          {
+           "v": "gv",
+           "t": "28"
+          },
+          {
+           "v": "",
+           "t": "                          "
+          },
+          {
+           "v": "xa",
+           "t": "1241.7 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "/^(a+)+$/",
+           "nghia": "Hai dấu cộng lồng nhau: cùng một dãy chữ a chia được theo vô số cách."
+          },
+          {
+           "v": "xa",
+           "t": "1241.7 ms",
+           "nghia": "Cứ thêm hai ký tự thì lâu gấp bốn."
+          }
+         ]
+        },
+        {
+         "ten": "Viết lại",
+         "mau": [
+          {
+           "v": "",
+           "t": "cùng ý, viết "
+          },
+          {
+           "v": "ok",
+           "t": "/^a+$/"
+          },
+          {
+           "v": "",
+           "t": " , n = "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "0.2 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "/^a+$/",
+           "nghia": "Cùng ý nghĩa, chỉ còn một cách khớp."
+          },
+          {
+           "v": "ok",
+           "t": "0.2 ms",
+           "nghia": "Một trăm nghìn ký tự mà gần như tức thì."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thêm hai ký tự, thời gian gấp bốn",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để kết luận \"không khớp\"",
+       "moTa": "Đo bằng Node v22.21.1 với mẫu lồng nhau.",
+       "nhom": [
+        {
+         "ten": "n = 22",
+         "ghiChu": "22 chữ a",
+         "so": 19.4
+        },
+        {
+         "ten": "n = 24",
+         "ghiChu": "24 chữ a",
+         "so": 77.1
+        },
+        {
+         "ten": "n = 26",
+         "ghiChu": "26 chữ a",
+         "so": 309.6
+        },
+        {
+         "ten": "n = 28",
+         "ghiChu": "28 chữ a",
+         "so": 1241.7
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Câu hỏi nào giúp nhận ra một mẫu nguy hiểm?",
+      "dapAn": [
+       "Mẫu có dài không",
+       "Cùng những ký tự đó có khớp được theo nhiều cách không",
+       "Có dùng dấu ngoặc không"
+      ],
+      "dung": 1,
+      "vi": "Nhiều cách khớp, cộng với phần sau có thể hỏng, là quay lui nhân lên."
+     },
+     {
+      "hoi": "Trong Node.js, một regex quay lui một giây thì các yêu cầu khác ra sao?",
+      "dapAn": [
+       "Vẫn chạy ở luồng khác",
+       "Tất cả phải chờ",
+       "Bị từ chối"
+      ],
+      "dung": 1,
+      "vi": "Regex chạy trên luồng JavaScript duy nhất."
+     },
+     {
+      "hoi": "Cắt khoảng trắng cuối chuỗi nên dùng gì?",
+      "dapAn": [
+       "`trimEnd()`",
+       "`[\\s\\u200c]+$`",
+       "Vòng lặp thay từng dấu cách"
+      ],
+      "dung": 0,
+      "vi": "Mẫu không neo đầu phải thử lại từ mọi vị trí. Stack Overflow từng sập vì đúng mẫu đó."
+     }
+    ]
+   }
+  }
+ }
+}

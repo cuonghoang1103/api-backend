@@ -162,7 +162,7 @@ function Dem({ k }: { k: KhoiDemRa }) {
         {k.nhom.map((x) => (
           <div key={x.ten}><b>{x.ten}</b>{x.ghiChu && <small>{x.ghiChu}</small>}
             {cham ? <span role="img" aria-label={String(x.so)}>{Array.from({ length: x.so }, (_, i) => <i key={i} />)}</span>
-              : <><span className="mau-giatri" style={{ fontWeight: 600 }}>{x.so.toLocaleString('vi-VN')}</span><span className={s.thanh} style={{ width: `${(x.so / lon) * 100}%` }} /></>}
+              : <><span className="mau-giatri" style={{ fontWeight: 600 }}>{x.so.toLocaleString('vi-VN')}</span>{x.so > 0 && <span className={s.thanh} style={{ width: `${(x.so / lon) * 100}%` }} />}</>}
           </div>
         ))}
       </div>

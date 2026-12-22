@@ -1,0 +1,179 @@
+{
+ "khoa": "prisma-orm",
+ "bai": {
+  "pr-4-1-sau-cach-doc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Prisma có sáu cách đọc, khác nhau ở hai điều: nhận về bao nhiêu hàng, và chuyện gì xảy ra khi không có hàng nào. Chọn sai là giấu một hàng thiếu tới tận ba hàm sau.",
+    "moXe": {
+     "nhan": "Đọc lỗi",
+     "tieuDe": "Hai kiểu báo tin",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lúc biên dịch",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "sai.ts"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "4,32"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "error TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type '{ title: string; }' is not assignable to type "
+          },
+          {
+           "v": "ca",
+           "t": "'PostWhereUniqueInput'"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "error TS2322",
+           "nghia": "`findUnique` chỉ nhận trường duy nhất. Tiêu đề không phải."
+          },
+          {
+           "v": "ca",
+           "t": "'PostWhereUniqueInput'",
+           "nghia": "Kiểu sinh từ đúng các ràng buộc unique của model."
+          }
+         ]
+        },
+        {
+         "ten": "Lúc chạy",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "code"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "'P2025'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "meta"
+          },
+          {
+           "v": "",
+           "t": ": { modelName: "
+          },
+          {
+           "v": "gv",
+           "t": "'Setting'"
+          },
+          {
+           "v": "",
+           "t": ", cause: "
+          },
+          {
+           "v": "gv",
+           "t": "'No record was found for a query.'"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'P2025'",
+           "nghia": "Mã của các biến thể OrThrow khi không có hàng nào."
+          },
+          {
+           "v": "gv",
+           "t": "'Setting'",
+           "nghia": "Model bị thiếu hàng. Lỗi hiện ngay tại câu truy vấn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bài mới nhất, nhưng không phải",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "findFirst thiếu orderBy",
+       "sac": "xa",
+       "ma": "typescript",
+       "tinh": true,
+       "lenh": "const latest = await prisma.post.findFirst({ where: { published: true } });",
+       "ketQua": [
+        [
+         "findFirst before update: id 2 · after updating row 2: id 4"
+        ]
+       ],
+       "giaiThich": "Chỉ cập nhật một hàng là \"bài đầu tiên\" đổi. Không có `orderBy` thì không có thứ tự nào được bảo đảm."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tra người dùng theo email, có thể chưa đăng ký. Dùng gì?",
+      "dapAn": [
+       "findUnique",
+       "findUniqueOrThrow",
+       "findMany"
+      ],
+      "dung": 0,
+      "vi": "Vắng mặt là chuyện bình thường, nên nhận `null` rồi trả 404."
+     },
+     {
+      "hoi": "Thêm `!` sau kết quả Prisma để hết lỗi TypeScript. Hại gì?",
+      "dapAn": [
+       "Không hại",
+       "Lỗi dời tới một dòng ở rất xa nguyên nhân",
+       "Truy vấn chậm hơn"
+      ],
+      "dung": 1,
+      "vi": "Nếu chắc chắn phải có thì dùng `OrThrow`, nó hỏng ngay tại câu truy vấn."
+     },
+     {
+      "hoi": "`findMany` không tìm thấy gì thì trả về?",
+      "dapAn": [
+       "`null`",
+       "`[]`",
+       "Ném lỗi"
+      ],
+      "dung": 1,
+      "vi": "Mảng rỗng là một câu trả lời hợp lệ."
+     }
+    ]
+   }
+  }
+ }
+}

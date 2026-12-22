@@ -1,0 +1,235 @@
+{
+ "khoa": "nginx",
+ "bai": {
+  "nginx-2-1-bon-loai-location": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Gần như ai cũng nghĩ Nginx đọc các khối `location` từ trên xuống rồi lấy cái khớp đầu tiên. Nó không làm vậy. Tiền tố đua nhau bằng độ dài, regex đua nhau bằng vị trí.",
+    "moXe": {
+     "nhan": "Đọc cấu hình",
+     "tieuDe": "Bốn cách viết location",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cấu hình",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "="
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "^~"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a/tinh"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "~"
+          },
+          {
+           "v": "",
+           "t": " \\.php\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "~*"
+          },
+          {
+           "v": "",
+           "t": " \\.(jpg|gif)\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "=",
+           "nghia": "Khớp chính xác từng ký tự. Trúng là dừng ngay, không khối nào khác được xét."
+          },
+          {
+           "v": "gv",
+           "t": "^~",
+           "nghia": "Tiền tố ưu tiên: đã là tiền tố dài nhất thì bỏ qua hẳn vòng regex."
+          },
+          {
+           "v": "ai",
+           "t": "~",
+           "nghia": "Regex, phân biệt hoa thường."
+          },
+          {
+           "v": "ai",
+           "t": "~*",
+           "nghia": "Regex, không phân biệt hoa thường."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Vì sao /a/x.php rơi vào khối 3",
+     "gioiThieu": "Một yêu cầu đi qua ba vòng xét.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "kh",
+         "ten": "Yêu cầu",
+         "phu": "/a/x.php"
+        },
+        {
+         "id": "bang",
+         "ten": "Khớp = và ^~",
+         "phu": "bước 1, 3"
+        },
+        {
+         "id": "tt",
+         "ten": "Tiền tố",
+         "phu": "bước 2"
+        },
+        {
+         "id": "rx",
+         "ten": "Regex",
+         "phu": "bước 4"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "kh",
+         "den": "bang",
+         "nhan": "bằng đúng?",
+         "ketQua": "hong",
+         "dong": "Có cái nào khớp CHÍNH XÁC không?"
+        },
+        {
+         "tu": "kh",
+         "den": "tt",
+         "nhan": "dài nhất?",
+         "ketQua": "duoc",
+         "dong": "Tìm tiền tố khớp DÀI NHẤT"
+        },
+        {
+         "tu": "tt",
+         "den": "rx",
+         "nhan": "thử regex",
+         "dong": "Thử đám regex, theo thứ tự file"
+        },
+        {
+         "tu": "rx",
+         "den": "kh",
+         "nhan": "thắng",
+         "ketQua": "duoc",
+         "dong": "/a/x.php             -> 3. ~ .php          (regex, phan biet hoa thuong)"
+        }
+       ],
+       "trong": "Bấm Chạy để xem Nginx xét từng vòng.",
+       "ketLuan": "Tiền tố dài nhất là `/a` thường, không có `^~`, nên regex được thử và nó thắng. Có `^~` thì yêu cầu đã dừng ở tiền tố."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Kéo một khối tiền tố lên đầu tệp thì đổi gì?",
+      "dapAn": [
+       "Nó được ưu tiên hơn",
+       "Không đổi gì",
+       "Nginx báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Tiền tố so bằng độ dài, không phải vị trí. Thứ tự trong tệp chỉ có nghĩa với regex."
+     },
+     {
+      "hoi": "`location /api` có vớ luôn `/api-docs` không?",
+      "dapAn": [
+       "Có",
+       "Không, vì khác đoạn đường dẫn",
+       "Chỉ khi có dấu ~"
+      ],
+      "dung": 0,
+      "vi": "Tiền tố nghĩa là \"bắt đầu bằng\", không dừng ở dấu gạch chéo."
+     },
+     {
+      "hoi": "Điểm health-check bị gọi mỗi giây nên viết kiểu nào?",
+      "dapAn": [
+       "~*",
+       "= ",
+       "^~"
+      ],
+      "dung": 1,
+      "vi": "Khớp chính xác kết thúc ngay sau một phép so sánh."
+     }
+    ]
+   }
+  }
+ }
+}

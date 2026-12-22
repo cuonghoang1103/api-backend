@@ -1,0 +1,263 @@
+{
+ "khoa": "authentication",
+ "bai": {
+  "auth-5-5-cuoc-dua-refresh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai tab của cùng một trình duyệt cùng đổi token một lúc. Bộ phát hiện trộm ngây thơ thấy một token dùng hai lần và đăng xuất người thật. Một chốt bảo mật như vậy sớm muộn cũng bị tắt.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Hai thu ngân cùng chộp một phiếu giảm giá",
+       "mau": "tab B → new token lfid_rt_n7li… (raced=true)"
+      },
+      {
+       "cau": "Quy tắc cứng nhắc: dùng hai lần là gian lận",
+       "mau": "tab B → REUSE_DETECTED"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai lần chạy, khác nhau một con số",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Có ân hạn",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "grace window"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "10 s"
+          },
+          {
+           "v": "",
+           "t": " (LabFlow ID default):\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab A"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_n7li…"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab B"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_n7li…"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "raced=true"
+          },
+          {
+           "v": "",
+           "t": ")\n  "
+          },
+          {
+           "v": "ca",
+           "t": "same token?"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "grace window",
+           "nghia": "Khoảng ân hạn: trong đó, lần dùng thứ hai nhận lại đúng token mới của lần đầu."
+          },
+          {
+           "v": "ok",
+           "t": "raced=true",
+           "nghia": "Hệ thống nhận ra đây là cuộc đua, không phải trộm."
+          }
+         ]
+        },
+        {
+         "ten": "Không ân hạn",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "grace window"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " (naive rotation — the false positive):\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab A"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_2EKL…"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab B"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "xa",
+           "t": "REUSE_DETECTED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "Không có ân hạn: token đã dùng thì luôn bị coi là tái dùng."
+          },
+          {
+           "v": "xa",
+           "t": "REUSE_DETECTED",
+           "nghia": "Cả họ token bị thu hồi. Người thật vừa bị đăng xuất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai tab, một cookie",
+     "gioiThieu": "Tab B đến sau tab A chừng 50 ms, vẫn trong khoảng ân hạn.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Tab A",
+         "phu": "cùng cookie"
+        },
+        {
+         "id": "b",
+         "ten": "Tab B",
+         "phu": "cùng cookie"
+        },
+        {
+         "id": "sv",
+         "ten": "Máy chủ",
+         "phu": "/refresh",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "sv",
+         "nhan": "refresh",
+         "ketQua": "duoc",
+         "dong": "xoay token, đánh dấu đã dùng, cache cái con mới"
+        },
+        {
+         "tu": "b",
+         "den": "sv",
+         "nhan": "refresh",
+         "ketQua": "hong",
+         "dong": "cùng cookie, ~50 ms sau, token giờ đã dùng"
+        },
+        {
+         "tu": "sv",
+         "den": "b",
+         "nhan": "token mới",
+         "ketQua": "duoc",
+         "dong": "trả cái con đã cache ⇒ cả hai tab vẫn đăng nhập"
+        }
+       ],
+       "ketLuan": "Đến sau 11 giây thì hết ân hạn: vẫn là `REUSE_DETECTED`. Chịu được cuộc đua mà vẫn bắt được kẻ cắp."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đặt khoảng ân hạn mười phút cho chắc. Hỏng ở đâu?",
+      "dapAn": [
+       "Tốn RAM",
+       "Token bị trộm đã xoay vẫn dùng được trong mười phút",
+       "Tab B bị đăng xuất"
+      ],
+      "dung": 1,
+      "vi": "Cửa sổ quá dài là dựng lại đúng cái lỗ mình vừa đóng."
+     },
+     {
+      "hoi": "Chạy hai máy chủ sau bộ cân tải. Bộ nhớ ân hạn phải để ở đâu?",
+      "dapAn": [
+       "Trong từng tiến trình",
+       "Chỗ dùng chung giữa các máy chủ",
+       "Trong trình duyệt"
+      ],
+      "dung": 1,
+      "vi": "Tab A và tab B có thể rơi vào hai máy khác nhau."
+     },
+     {
+      "hoi": "Vì sao một cảnh báo giả ở đây tệ đến thế?",
+      "dapAn": [
+       "Tốn băng thông",
+       "Chốt bảo mật phạt người thật sẽ bị tắt, và bảo vệ biến mất",
+       "Làm chậm máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Tính đúng của một chốt gồm cả việc không phạt người ngay thẳng."
+     }
+    ]
+   }
+  }
+ }
+}

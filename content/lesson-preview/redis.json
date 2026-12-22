@@ -1,0 +1,180 @@
+{
+ "khoa": "redis",
+ "bai": {
+  "rd-2-3-scan-unlink": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Liệt kê khoá và xoá khoá trông tầm thường mà đánh sập được máy chủ thật. Cả hai đều có một dạng an toàn và một dạng nguy hiểm, khác nhau ở chỗ cái luồng duy nhất bị giữ bao lâu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc câu trả lời của SCAN",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Một mẻ",
+         "mau": [
+          {
+           "v": "",
+           "t": "1) "
+          },
+          {
+           "v": "ca",
+           "t": "\"4096\""
+          },
+          {
+           "v": "",
+           "t": "\n2) 1) "
+          },
+          {
+           "v": "tu",
+           "t": "\"user:1042:profile\""
+          },
+          {
+           "v": "",
+           "t": "\n   2) "
+          },
+          {
+           "v": "tu",
+           "t": "\"user:1042:sessions\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"4096\"",
+           "nghia": "Con trỏ cho lần gọi sau. Không phải vị trí, đừng diễn giải nó."
+          },
+          {
+           "v": "tu",
+           "t": "\"user:1042:profile\"",
+           "nghia": "Một khoá khớp mẫu trong mẻ này. Có thể gặp lại ở mẻ khác."
+          }
+         ]
+        },
+        {
+         "ten": "Mẻ cuối",
+         "mau": [
+          {
+           "v": "",
+           "t": "1) "
+          },
+          {
+           "v": "ok",
+           "t": "\"0\""
+          },
+          {
+           "v": "",
+           "t": "\n2) 1) "
+          },
+          {
+           "v": "tu",
+           "t": "\"user:2091:profile\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"0\"",
+           "nghia": "Con trỏ về 0 mới là đã xong. Mẻ rỗng thì chưa chắc."
+          },
+          {
+           "v": "tu",
+           "t": "\"user:2091:profile\"",
+           "nghia": "Khoá cuối cùng tìm thấy."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Duyệt hết mà không chặn ai",
+     "gioiThieu": "Mỗi lần gọi chỉ làm một phần việc rồi trả con trỏ.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "redis-cli",
+         "phu": "client"
+        },
+        {
+         "id": "r",
+         "ten": "Redis",
+         "phu": "một luồng",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "r",
+         "nhan": "từ 0",
+         "dong": "redis-cli SCAN 0 MATCH 'user:*' COUNT 100"
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "4096",
+         "ketQua": "duoc",
+         "dong": "1) \"4096\""
+        },
+        {
+         "tu": "c",
+         "den": "r",
+         "nhan": "từ 4096",
+         "dong": "redis-cli SCAN 4096 MATCH 'user:*' COUNT 100"
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "0",
+         "ketQua": "duoc",
+         "dong": "1) \"0\""
+        }
+       ],
+       "trong": "Bấm Chạy để xem hai mẻ.",
+       "ketLuan": "Giữa hai lần gọi, Redis phục vụ người khác. Đó là toàn bộ lý do dùng `SCAN`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "SCAN trả về mẻ rỗng nhưng con trỏ khác 0. Làm gì?",
+      "dapAn": [
+       "Dừng, hết khoá rồi",
+       "Gọi tiếp với con trỏ đó",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "`MATCH` lọc sau khi đã lấy về, nên mẻ rỗng là chuyện thường."
+     },
+     {
+      "hoi": "Đặt `COUNT` thật lớn cho nhanh. Hỏng ở đâu?",
+      "dapAn": [
+       "Không hỏng gì",
+       "Mỗi lời gọi thành một thao tác chặn kéo dài",
+       "Mất khoá"
+      ],
+      "dung": 1,
+      "vi": "Quá cao thì phá hỏng ý nghĩa của SCAN. Khoảng hữu dụng là 100 tới 1000."
+     },
+     {
+      "hoi": "Cùng một khoá xuất hiện ở hai mẻ. Có phải lỗi không?",
+      "dapAn": [
+       "Có",
+       "Không, SCAN không bảo đảm không trùng",
+       "Chỉ ở bản cũ"
+      ],
+      "dung": 1,
+      "vi": "Cần chính xác thì khử trùng lặp bằng một `Set`."
+     }
+    ]
+   }
+  }
+ }
+}

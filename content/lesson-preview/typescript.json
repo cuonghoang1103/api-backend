@@ -1,0 +1,158 @@
+{
+ "khoa": "typescript",
+ "bai": {
+  "typescript-5-3-discriminated-union": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một lượt đặt không phải một cờ đúng sai. Nó đang nháp, không hợp lệ, chờ duyệt, đã xác nhận hoặc bị huỷ, và mỗi trạng thái mang dữ liệu riêng. Union có nhãn mô hình hoá đúng điều đó.",
+    "moXe": {
+     "nhan": "Đọc kiểu",
+     "tieuDe": "Nhãn nói bạn đang ở đâu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kiểu",
+         "mau": "type BookingState =\n  | { step: 'draft' }\n  | { step: 'invalid'; code: SlotCode }\n  | { step: 'pending'; record: BookingRecord }",
+         "truong": [
+          {
+           "v": "",
+           "t": "step",
+           "nghia": "Trường chung, mỗi thành viên một giá trị khác nhau. Đây là nhãn."
+          },
+          {
+           "v": "",
+           "t": "code",
+           "nghia": "Chỉ có khi không hợp lệ."
+          },
+          {
+           "v": "",
+           "t": "record",
+           "nghia": "Chỉ có khi đã lưu. Đang nháp thì đừng hòng đọc tới."
+          }
+         ],
+         "ma": "typescript"
+        },
+        {
+         "ten": "Lỗi tsc",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "demo5/ts-05-3/nonarrow/bad.ts"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "10,16"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "error TS2339"
+          },
+          {
+           "v": "",
+           "t": ": Property "
+          },
+          {
+           "v": "gv",
+           "t": "'record'"
+          },
+          {
+           "v": "",
+           "t": " does not exist on type "
+          },
+          {
+           "v": "gv",
+           "t": "'BookingState'"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "10,16",
+           "nghia": "Dòng 10, cột 16."
+          },
+          {
+           "v": "xa",
+           "t": "error TS2339",
+           "nghia": "Đọc một trường không có trên mọi thành viên. Phải thử nhãn trước."
+          },
+          {
+           "v": "gv",
+           "t": "'record'",
+           "nghia": "Trường bị đọc quá sớm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thu hẹp rồi mới đọc",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsc -p demo5/ts-05-3/label && node demo5/ts-05-3/label/state.ts",
+       "ketQua": [
+        [
+         "Draft",
+         "Invalid: TOO_LONG",
+         "Cancelled #7 (exam week)"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "switch theo nhãn",
+       "sac": "ok",
+       "giaiThich": "Trong từng nhánh `case`, cả object được thu hẹp: chỗ này có `code`, chỗ kia có `record`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao không dùng năm cờ `boolean` thay cho nhãn?",
+      "dapAn": [
+       "Vì chậm hơn",
+       "Vì cờ cho phép những tổ hợp vô nghĩa, và tsc không biết dữ liệu nào đi kèm",
+       "Vì TypeScript cấm"
+      ],
+      "dung": 1,
+      "vi": "Nhãn bảo đảm mỗi lúc chỉ ở đúng một trạng thái, kèm đúng dữ liệu của nó."
+     },
+     {
+      "hoi": "Hàm trả về `state is ActiveState` viết sai điều kiện. tsc báo gì?",
+      "dapAn": [
+       "Lỗi biên dịch",
+       "Không báo gì, sập lúc chạy",
+       "Cảnh báo"
+      ],
+      "dung": 1,
+      "vi": "Type predicate là một lời hứa, tsc tin chứ không kiểm thân hàm."
+     },
+     {
+      "hoi": "Gặp TS2339 khi đọc `state.record`. Sửa thế nào?",
+      "dapAn": [
+       "Ép kiểu bằng `as any`",
+       "Thử `state.step` trước rồi mới đọc",
+       "Thêm dấu ?"
+      ],
+      "dung": 1,
+      "vi": "Thu hẹp về thành viên có trường đó."
+     }
+    ]
+   }
+  }
+ }
+}

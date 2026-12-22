@@ -1,0 +1,59 @@
+{
+ "khoa": "kafka",
+ "bai": {
+  "kafka-1-1-topic-partition": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Topic là tên sổ, partition là quyển tách ra để nhiều người ghi song song, còn offset là số dòng trong một quyển. Thứ tự chỉ được bảo đảm trong từng quyển, không phải cả topic.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Tên của một loại sổ giao ca",
+       "mau": "labflow.bookings"
+      },
+      {
+       "cau": "Tách thành nhiều quyển để viết song song",
+       "mau": "P0, P1, P2"
+      },
+      {
+       "cau": "Số dòng, chỉ viết thêm vào cuối",
+       "mau": "0, 1, 2, …"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hai sự kiện của cùng một lượt đặt phải đúng thứ tự. Làm sao?",
+      "dapAn": [
+       "Gửi cách nhau một giây",
+       "Dùng cùng một key",
+       "Tăng số partition"
+      ],
+      "dung": 1,
+      "vi": "Cùng key thì vào cùng một partition, chừng nào số partition không đổi."
+     },
+     {
+      "hoi": "Topic có 3 partition, nhóm có 5 consumer. Mấy cái có việc?",
+      "dapAn": [
+       "5",
+       "3",
+       "1"
+      ],
+      "dung": 1,
+      "vi": "Mỗi partition chỉ một consumer trong nhóm đọc. Hai cái còn lại ngồi chờ."
+     },
+     {
+      "hoi": "Offset 0 của P0 và offset 0 của P1 là gì của nhau?",
+      "dapAn": [
+       "Cùng một bản ghi",
+       "Hai bản ghi hoàn toàn khác nhau",
+       "Bản sao của nhau"
+      ],
+      "dung": 1,
+      "vi": "Mỗi partition có dãy số riêng."
+     }
+    ]
+   }
+  }
+ }
+}

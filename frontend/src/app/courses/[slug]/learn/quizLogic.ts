@@ -93,3 +93,12 @@ export function hatGiongMoi(ds: readonly QuizQuestion[], cu: number | null, ngau
   }
   return h;
 }
+
+/** Chữ cái của phương án theo thứ tự ĐANG HIỆN: 0 ⇒ "A". */
+export const chuPhuongAn = (viTri: number): string => String.fromCharCode(65 + viTri);
+
+/** Phím A, B, C… ⇒ chỉ số GỐC của phương án đang mang chữ đó; phím khác, có Ctrl/⌘/Alt, hoặc vượt số phương án ⇒ null. */
+export function phimChonPhuongAn(e: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean }, thuTu: readonly number[]): number | null {
+  if (e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key)) return null;
+  return thuTu[e.key.toUpperCase().charCodeAt(0) - 65] ?? null;
+}

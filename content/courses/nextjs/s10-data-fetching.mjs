@@ -1998,7 +1998,7 @@ for u in an binh; do curl -s -H "Cookie: u=$u" localhost:3000/&lt;trang dữ li�
             question: 'A user just published a post and you must refresh exactly the affected data now. Use…|||Một người dùng vừa đăng bài và bạn phải làm mới đúng dữ liệu bị ảnh hưởng ngay. Dùng…',
             options: [
               'wait for the time window to elapse|||chờ cửa sổ thời gian trôi qua',
-              "revalidatePath('/blog') or revalidateTag('posts')|||revalidatePath('/blog') hoặc revalidateTag('posts')",
+              "revalidatePath('/blog') or updateTag('posts')|||revalidatePath('/blog') hoặc updateTag('posts')",
               'clear the browser cache|||xoá cache trình duyệt',
               'restart the server|||khởi động lại server',
             ],

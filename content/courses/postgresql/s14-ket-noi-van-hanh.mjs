@@ -214,6 +214,8 @@ ERROR 53300: remaining connection slots are reserved for roles with the SUPERUSE
 cuongthai.com:  12 × 10 = 120   >   max_connections = 100   ❌</div>
 <p>Two honest ways out. Either shrink the pools until the product fits under the limit with headroom — 12 × 6 = 72 leaves room for <code>psql</code>, migrations and the reserve — or put a pooler in front so the 120 application-side connections share far fewer real ones.</p>
 
+<div class="callout warn"><p><strong>Prisma 7 reads its pool settings somewhere else.</strong> The pool now belongs to the driver adapter, and node-postgres ignores <code>connection_limit</code> and <code>pool_timeout</code> in the URL without a word. Measured on 23 December 2026 with Prisma 7.10.1: the URL said <code>connection_limit=2</code>, yet 12 half-second queries finished in 1.0 second, so the pool was still the <code>pg</code> default of 10. On Prisma 7 set it in code: <code>new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000 })</code>. By default <code>connectionTimeoutMillis</code> waits for ever.</p></div>
+
 <h3>PgBouncer: a pool for the pools</h3>
 <p>An application pool holds real PostgreSQL connections open. <strong>PgBouncer</strong> sits between the application and the database and multiplexes: hundreds of client connections, a handful of server connections. It is a tiny single-process daemon, and for a fleet of processes it is the standard answer.</p>
 <div class="lz-flow">
@@ -271,6 +273,8 @@ cuongthai.com:  12 × 10 = 120   >   max_connections = 100   ❌</div>
 
 cuongthai.com:  12 × 10 = 120   >   max_connections = 100   ❌</div>
 <p>Có hai lối ra trung thực. Hoặc thu nhỏ các pool cho tới khi tích số lọt xuống dưới giới hạn và còn dư chỗ — 12 × 6 = 72 chừa chỗ cho <code>psql</code>, migration và phần dự trữ — hoặc đặt một bộ pool phía trước để 120 kết nối phía ứng dụng dùng chung ít kết nối thật hơn nhiều.</p>
+
+<div class="callout warn"><p><strong>Prisma 7 đọc cấu hình bể ở chỗ khác.</strong> Bể nay thuộc về driver adapter, và node-postgres lờ <code>connection_limit</code> lẫn <code>pool_timeout</code> trên URL mà không báo gì. Đo ngày 23/12/2026 với Prisma 7.10.1: URL ghi <code>connection_limit=2</code>, vậy mà 12 truy vấn nửa giây xong trong 1,0 giây, tức bể vẫn là 10 kết nối mặc định của <code>pg</code>. Ở Prisma 7 hãy đặt trong mã: <code>new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000 })</code>. Mặc định của <code>connectionTimeoutMillis</code> là chờ mãi.</p></div>
 
 <h3>PgBouncer: một pool cho các pool</h3>
 <p>Pool của ứng dụng giữ mở các kết nối PostgreSQL THẬT. <strong>PgBouncer</strong> đứng giữa ứng dụng và cơ sở dữ liệu rồi ghép kênh: hàng trăm kết nối client, một nhúm kết nối máy chủ. Nó là một daemon một-tiến-trình bé xíu, và với một đàn tiến trình thì nó là câu trả lời tiêu chuẩn.</p>

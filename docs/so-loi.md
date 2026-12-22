@@ -4344,3 +4344,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chỉ xoá khoảng trắng khi sau dấu không phải chữ hay số; chọn loại mục một lần cho cả hai thứ tiếng; tên dài thì giữ; bốn test trong `rut.test.ts`, có hai bài thật.
 - **Ảnh hưởng:** so trước và sau trên 7.332 bài gồm cả quiz: 527 lượt tăng mục, 0 lượt giảm; số bài lệch loại VI/EN từ 120 còn 74. Cần chạy lại bước đổ bảng xem trước khi deploy.
 - **Bài học:** đổi bộ rút thì so cả kho theo số mục từng bài, gồm quiz; điều kiện "không bài nào ít mục hơn" phải là con số in ra, không phải cảm giác từ mẫu.
+
+## 23/12/2026 — Bài học dạy API và tham số mà bản mới im lặng bỏ qua (LOITHOI2312)
+- **Triệu chứng:** làm đúng theo bài mà không có gì xảy ra và không có lỗi: `propTypes` không cảnh báo, `defaultProps` ra `undefined`, `connection_limit` trên URL không đổi cỡ pool, `...StyleSheet.absoluteFillObject` làm lớp phủ mất vị trí, `prisma db seed` thoát mã 0 mà bảng trống.
+- **Nguyên nhân:** React 19, Prisma 7, React Native 0.85, Next.js 16, Tailwind 4 và Spring Boot 4 đổi hoặc gỡ các tên này; bài viết theo bản cũ mà không ghi bản nào, còn lệnh cài không ghim phiên bản nên người học nhận bản mới.
+- **Cách sửa:** quét content/courses và content/academy theo hướng dẫn nâng cấp chính thức cùng metadata Boot 4.1.2, chạy thử từng kết luận, ghi rõ bản nào còn đúng và cách viết mới, ghim phiên bản trong lệnh cài; cả VI và EN.
+- **Ảnh hưởng:** chỉ nội dung; 13 khoá và môn, thêm lời giải 5 đề FER202. Cần seed lại. Năm video còn nói theo bản cũ, đã ghi danh sách.
+- **Bài học:** lệnh cài trong bài phải ghim bản lớn; mỗi lần thư viện lên bản lớn thì quét kho theo danh sách "removed" của hãng, ưu tiên thứ bị bỏ qua mà không báo lỗi.

@@ -762,7 +762,7 @@ POSTGRES_PASSWORD=change-me-in-production
 POSTGRES_DB=blog
 DATABASE_URL=postgresql://blog:change-me-in-production@db:5432/blog?schema=public&amp;connection_limit=10
 REDIS_URL=redis://cache:6379</code></pre>
-<div class="callout"><strong><code>connection_limit</code> is not optional advice on a small server.</strong> Prisma opens a pool per process; with an API, a worker and a migration container all connecting, three pools of the default size can exhaust <code>max_connections=100</code> on their own — and then every request fails with "too many clients". Set it explicitly, and set it low: <code>10</code> per service is generous for a small application, and leaves headroom for <code>psql</code> when you need to look at something.</div>
+<div class="callout"><strong><code>connection_limit</code> is not optional advice on a small server.</strong> Prisma opens a pool per process; with an API, a worker and a migration container all connecting, three pools of the default size can exhaust <code>max_connections=100</code> on their own — and then every request fails with "too many clients". Set it explicitly, and set it low: <code>10</code> per service is generous for a small application, and leaves headroom for <code>psql</code> when you need to look at something. This works for the Prisma 5.22 used here and for Prisma 6. <strong>Prisma 7 ignores <code>connection_limit</code> in the URL</strong>: there you write <code>max: 10</code> on the driver adapter.</div>
 
 <h3>Upgrading a major version</h3>
 ${slide('dk-10', 12, 'Nâng 16 → 17: đổ ra, đổ lại')}
@@ -1029,7 +1029,7 @@ POSTGRES_PASSWORD=change-me-in-production
 POSTGRES_DB=blog
 DATABASE_URL=postgresql://blog:change-me-in-production@db:5432/blog?schema=public&amp;connection_limit=10
 REDIS_URL=redis://cache:6379</code></pre>
-<div class="callout"><strong><code>connection_limit</code> không phải lời khuyên tuỳ chọn trên một máy chủ nhỏ.</strong> Prisma mở một bể kết nối cho mỗi tiến trình; với một API, một worker và một container migration cùng kết nối, ba cái bể ở kích thước mặc định có thể một mình ăn hết <code>max_connections=100</code> — và rồi mọi yêu cầu chết với thông báo "too many clients". Hãy đặt nó tường minh, và đặt thấp: <code>10</code> cho mỗi dịch vụ đã là rộng rãi với một ứng dụng nhỏ, và còn chừa chỗ cho <code>psql</code> khi bạn cần vào xem gì đó.</div>
+<div class="callout"><strong><code>connection_limit</code> không phải lời khuyên tuỳ chọn trên một máy chủ nhỏ.</strong> Prisma mở một bể kết nối cho mỗi tiến trình; với một API, một worker và một container migration cùng kết nối, ba cái bể ở kích thước mặc định có thể một mình ăn hết <code>max_connections=100</code> — và rồi mọi yêu cầu chết với thông báo "too many clients". Hãy đặt nó tường minh, và đặt thấp: <code>10</code> cho mỗi dịch vụ đã là rộng rãi với một ứng dụng nhỏ, và còn chừa chỗ cho <code>psql</code> khi bạn cần vào xem gì đó. Cách này đúng với Prisma 5.22 dùng ở đây và với Prisma 6. <strong>Prisma 7 lờ <code>connection_limit</code> trên URL</strong>: ở đó bạn ghi <code>max: 10</code> ở driver adapter.</div>
 
 <h3>Nâng một phiên bản chính</h3>
 ${slide('dk-10', 12, 'Nâng 16 → 17: đổ ra, đổ lại')}

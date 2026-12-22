@@ -882,7 +882,7 @@ console.log((await prisma.$metrics.json()).gauges);   <span class="tok-comment">
 <div class="kv-grid">
   <div class="kv"><span class="k">21 = 10 × 2 + 1</span><span class="v">On a 10-core machine (measured 12 Nov 2026, Apple-silicon laptop, PostgreSQL 16.14 in Docker (4 CPUs, 2 GB), Prisma 6.19.3) the default pool opened 21 connections and 39 queries waited. That is per process: four such processes hold 84.</span></div>
   <div class="kv"><span class="k">A PrismaPromise is lazy</span><span class="v">A query built and never awaited (or .then-ed) never runs. Mapping queries into an array starts nothing until Promise.all touches it.</span></div>
-  <div class="kv"><span class="k">$metrics</span><span class="v">Behind the <code>metrics</code> preview, which Prisma 6.19.3 reports as deprecated on generate. pg_stat_activity (below) needs no flag.</span></div>
+  <div class="kv"><span class="k">$metrics</span><span class="v">Behind the <code>metrics</code> preview, which Prisma 6.19.3 reports as deprecated on generate and Prisma 7 removed. pg_stat_activity (below) needs no flag.</span></div>
 </div>
 <pre><code class="language-bash">docker run --rm --cpus=2 node:22-alpine node -e "…os.cpus().length, os.availableParallelism()"</code></pre>
 <div class="out">os.cpus().length = 10 · availableParallelism() = 2
@@ -911,6 +911,7 @@ console.log((await prisma.$metrics.json()).gauges);   <span class="tok-comment">
   <div class="kv"><span class="k">Count the workers too</span><span class="v">Every process with a PrismaClient is another pool. A background worker usually needs 3 or 4.</span></div>
 </div>
 
+<div class="callout warn"><p><strong>Prisma 7 reads its pool settings somewhere else.</strong> The pool now belongs to the driver adapter, and node-postgres ignores <code>connection_limit</code> and <code>pool_timeout</code> in the URL without a word. Measured on 23 December 2026 with Prisma 7.10.1: the URL said <code>connection_limit=2</code>, yet 12 half-second queries finished in 1.0 second, so the pool was still the <code>pg</code> default of 10. On Prisma 7 set it in code: <code>new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000 })</code>. By default <code>connectionTimeoutMillis</code> waits for ever.</p></div>
 <h3>Measure it</h3>
 <pre><code class="language-javascript">// an "HTTP call" of 3 s inside an interactive transaction, six real queries meanwhile
 const tx = prisma.$transaction(async (t) =&gt; { await t.post.findFirst(); await ngu(3000); }, { timeout: 10000 });</code></pre>
@@ -990,7 +991,7 @@ console.log((await prisma.$metrics.json()).gauges);   <span class="tok-comment">
 <div class="kv-grid">
   <div class="kv"><span class="k">21 = 10 × 2 + 1</span><span class="v">Trên máy 10 nhân (đo ngày 12/11/2026, laptop Apple silicon, PostgreSQL 16.14 trong Docker (4 CPU, 2 GB), Prisma 6.19.3) pool mặc định mở 21 kết nối và 39 truy vấn phải chờ. Đó là cho MỖI tiến trình: bốn tiến trình như thế giữ 84.</span></div>
   <div class="kv"><span class="k">PrismaPromise là lười</span><span class="v">Một truy vấn tạo ra mà không await (hay .then) thì không bao giờ chạy. map ra một mảng truy vấn chưa khởi động gì cho tới khi Promise.all chạm vào.</span></div>
-  <div class="kv"><span class="k">$metrics</span><span class="v">Nằm sau bản thử nghiệm <code>metrics</code>, mà Prisma 6.19.3 báo đã khai tử lúc generate. pg_stat_activity (bên dưới) không cần cờ nào.</span></div>
+  <div class="kv"><span class="k">$metrics</span><span class="v">Nằm sau bản thử nghiệm <code>metrics</code>, mà Prisma 6.19.3 báo đã khai tử lúc generate và Prisma 7 đã gỡ. pg_stat_activity (bên dưới) không cần cờ nào.</span></div>
 </div>
 <pre><code class="language-bash">docker run --rm --cpus=2 node:22-alpine node -e "…os.cpus().length, os.availableParallelism()"</code></pre>
 <div class="out">os.cpus().length = 10 · availableParallelism() = 2
@@ -1019,6 +1020,7 @@ console.log((await prisma.$metrics.json()).gauges);   <span class="tok-comment">
   <div class="kv"><span class="k">Đếm cả worker</span><span class="v">Mỗi tiến trình có một PrismaClient là thêm một pool. Worker nền thường chỉ cần 3 hoặc 4.</span></div>
 </div>
 
+<div class="callout warn"><p><strong>Prisma 7 đọc cấu hình bể ở chỗ khác.</strong> Bể nay thuộc về driver adapter, và node-postgres lờ <code>connection_limit</code> lẫn <code>pool_timeout</code> trên URL mà không báo gì. Đo ngày 23/12/2026 với Prisma 7.10.1: URL ghi <code>connection_limit=2</code>, vậy mà 12 truy vấn nửa giây xong trong 1,0 giây, tức bể vẫn là 10 kết nối mặc định của <code>pg</code>. Ở Prisma 7 hãy đặt trong mã: <code>new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000 })</code>. Mặc định của <code>connectionTimeoutMillis</code> là chờ mãi.</p></div>
 <h3>Đo nó</h3>
 <pre><code class="language-javascript">// một "lời gọi HTTP" 3 s trong giao dịch tương tác, cùng lúc sáu truy vấn thật
 const tx = prisma.$transaction(async (t) =&gt; { await t.post.findFirst(); await ngu(3000); }, { timeout: 10000 });</code></pre>

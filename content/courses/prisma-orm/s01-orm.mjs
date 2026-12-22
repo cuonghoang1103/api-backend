@@ -1080,7 +1080,7 @@ export default defineConfig({
   },
 });</code></pre>
 <div class="callout ok">
-<p><strong>Version reality check.</strong> This course teaches Prisma 6, which is what most production codebases run — the CuongThai backend itself is on 5.22 and pinned. Prisma 7 finishes moving configuration into <code>prisma.config.ts</code> (already present in 6.19, as above) and makes the WASM engine the default; the schema language, the client API and everything in Chapters 2–10 are unchanged. Where a difference matters, this course says so at that point rather than making you track two versions in your head.</p>
+<p><strong>Version reality check.</strong> This course teaches Prisma 6, which is what most production codebases run — the CuongThai backend itself is on 5.22 and pinned. Prisma 7 finishes moving configuration into <code>prisma.config.ts</code> (already present in 6.19, as above) and makes the WASM engine the default; the schema language and the client API of Chapters 2–10 stay almost the same. The one change you will not be told about is the connection pool: Prisma 7 no longer reads <code>connection_limit</code> from the URL, see lesson 9.4. Where a difference matters, this course says so at that point rather than making you track two versions in your head.</p>
 </div>
 
 <h3>Splitting a schema that got too big</h3>
@@ -1197,7 +1197,7 @@ export default defineConfig({
   },
 });</code></pre>
 <div class="callout ok">
-<p><strong>Đối chiếu phiên bản cho tỉnh táo.</strong> Khoá này dạy Prisma 6, tức thứ phần lớn kho mã production đang chạy — bản thân backend CuongThai đang ở 5.22 và đã ghim. Prisma 7 dời nốt cấu hình vào <code>prisma.config.ts</code> (đã có từ 6.19, như trên) và lấy engine WASM làm mặc định; ngôn ngữ lược đồ, API của Client và mọi thứ ở Chương 2–10 không đổi. Chỗ nào khác biệt có ảnh hưởng, khoá này nói ngay tại chỗ đó thay vì bắt bạn ôm hai phiên bản trong đầu.</p>
+<p><strong>Đối chiếu phiên bản cho tỉnh táo.</strong> Khoá này dạy Prisma 6, tức thứ phần lớn kho mã production đang chạy — bản thân backend CuongThai đang ở 5.22 và đã ghim. Prisma 7 dời nốt cấu hình vào <code>prisma.config.ts</code> (đã có từ 6.19, như trên) và lấy engine WASM làm mặc định; ngôn ngữ lược đồ và API của Client ở Chương 2–10 gần như giữ nguyên. Thay đổi không ai báo cho bạn là bể kết nối: Prisma 7 không còn đọc <code>connection_limit</code> trên URL, xem bài 9.4. Chỗ nào khác biệt có ảnh hưởng, khoá này nói ngay tại chỗ đó thay vì bắt bạn ôm hai phiên bản trong đầu.</p>
 </div>
 
 <h3>Chẻ một lược đồ đã quá to</h3>

@@ -10,6 +10,7 @@
  * a local EN/VN toggle flips language for this page only, without touching the
  * global site locale. Each visit starts in English again.
  */
+import { useNgonNguDe } from './useNgonNguDe';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -120,7 +121,7 @@ function filterLabel(f: Filter, isVi: boolean): string {
 }
 
 export default function ExamPortalClient() {
-  const [L, setL] = useState<'en' | 'vi'>('en'); // exams default to English
+  const [L, setL] = useNgonNguDe();
   const isVi = L === 'vi';
 
   const [tab, setTab] = useState<Tab>('browse');

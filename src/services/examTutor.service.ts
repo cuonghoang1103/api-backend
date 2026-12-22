@@ -22,6 +22,7 @@
  *     câu), nên ai đã hỏi một chip ở Phòng thi thì người luyện chương nhận
  *     ngay câu trả lời đó, và ngược lại.
  */
+import { RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
@@ -105,7 +106,7 @@ function plain(html: string | null | undefined, cap = 6000): string {
   return String(html || '')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|pre|tr|div)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(RE_THE_HTML, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/[ \t]+/g, ' ')

@@ -14,6 +14,7 @@
  * toggle works everywhere. Every grader degrades to a graceful error (never a
  * hang) when AI is off, and returns a normalized 0..points score.
  */
+import { RE_THE_HTML } from '../utils/boTheHtml.js';
 import AdmZip from 'adm-zip';
 import { isAiAvailable, aiOffReason, extractJson, checkTokenQuota } from './interview/llm/index.js';
 import { goiChamThi } from './exam/aiChamCong.js';
@@ -361,7 +362,7 @@ export async function nhanXetTinhPe(params: {
 }): Promise<NhanXetTinhPe & { model: string; inputTokens: number; outputTokens: number }> {
   ensureAi();
   if (!(await checkTokenQuota(params.userId))) throw new AppError('Bạn đã đạt giới hạn AI trong ngày. Thử lại vào ngày mai nhé.', 429);
-  const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const strip = (s: string) => s.replace(RE_THE_HTML, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const system =
     'You review a student\'s React practical-exam project by READING the source code only. You cannot run it, so never claim something "works" — say what the code appears to do and what is missing or risky. ' +
     'For every question, judge each rubric criterion as "yes" (clearly implemented), "partial", "no" (missing/wrong) or "unclear" (cannot tell from the code). ' +

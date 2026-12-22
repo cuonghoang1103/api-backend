@@ -12,6 +12,7 @@
  *
  * Là sản phẩm của cuongthai.com để quen QUY TRÌNH thi — không mô phỏng giao diện/phần mềm thi của trường.
  */
+import { useNgonNguDe } from '../useNgonNguDe';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -37,7 +38,7 @@ export default function MoPhongClient() {
   const course = (sp.get('course') || '').toUpperCase();
   const tabDau = (sp.get('tab') as Tab) || 'fe';
 
-  const [L, setL] = useState<L>('vi');
+  const [L, setL] = useNgonNguDe();
   const isVi = L === 'vi';
   const [tab, setTab] = useState<Tab>(['fe', 'pe', 'tien-bo'].includes(tabDau) ? tabDau : 'fe');
   const [ov, setOv] = useState<MockOverview | null>(null);

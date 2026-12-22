@@ -10,6 +10,8 @@
  * Server-authoritative countdown (expiresAt); auto-submits on timeout. EN/VN
  * toggle throughout. Anti-cheat: counts tab/window blur events.
  */
+import { useNgonNguDe } from '../useNgonNguDe';
+import { thoatDauNhoHon } from '@/lib/dauNhoHon';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -45,12 +47,12 @@ function fmt(ms: number): string {
 
 export default function ExamRoomClient({ examId }: { examId: number }) {
   const router = useRouter();
-  // Exams default to English; local toggle only (does not change site locale).
-  const [L, setL] = useState<'en' | 'vi'>('en');
+  const [L, setL] = useNgonNguDe();
   const isVi = L === 'vi';
 
   const [phase, setPhase] = useState<Phase>('loading');
   const [exam, setExam] = useState<FullExam | null>(null);
+  useEffect(() => { if (exam) document.title = `${tenHien(exam.title, L)}${exam.code ? ` (${exam.code})` : ''} | CuongThai`; }, [exam, L]);
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [aiAssisted, setAiAssisted] = useState(false);
   // Đảo thứ tự CÂU (12/12/2026): id câu theo thứ tự hiển thị; null = thứ tự gốc. Đáp án KHÔNG đảo —
@@ -258,7 +260,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
     if (!dangThi) return { loai: 'luyen-thi' as const, tieuDe: ten, buoc: L === 'vi' ? 'Đang ở trang giới thiệu đề (chưa vào làm bài)' : 'On the exam intro page' };
     const cau = dsCau[idx];
     if (!cau) return { loai: 'luyen-thi' as const, tieuDe: ten };
-    const boThe = (h: string) => giaiMaThucThe(h.replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, ' ')).replace(/[ \t]+/g, ' ').trim();
+    const boThe = (h: string) => giaiMaThucThe(thoatDauNhoHon(h).replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, ' ')).replace(/[ \t]+/g, ' ').trim();
     const chon = answers[cau.id] ?? [];
     const luaChon = (cau.options ?? []).map((o, i) => `${String.fromCharCode(65 + i)}. ${boThe(pickLang(o.text, L))}${chon.includes(i) ? '   ← người học đang chọn' : ''}`).join('\n');
     return {

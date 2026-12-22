@@ -18,6 +18,7 @@
  *    gì về nội dung. Dựng lại bài giữ nguyên id (để giữ tiến độ học viên) thì
  *    cache vẫn trả lời theo bài CŨ, mãi mãi. Nay: khoá cache mang vân tay nội dung.
  */
+import { RE_THE_HTML } from '../utils/boTheHtml.js';
 import { createHash } from 'node:crypto';
 
 /** Trần ký tự nội dung bài (MỘT thứ tiếng) — xem mục 1 ở đầu file. */
@@ -30,7 +31,7 @@ export function plain(html: string | null | undefined, cap = 8000): string {
   return String(html || '')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|pre|tr|div)>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(RE_THE_HTML, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/[ \t]+/g, ' ')

@@ -1,4 +1,5 @@
 import DOMPurify from 'isomorphic-dompurify';
+import { thoatDauNhoHon } from './dauNhoHon';
 
 /**
  * Sanitize editor-/markdown-authored HTML before passing it to
@@ -21,5 +22,5 @@ import DOMPurify from 'isomorphic-dompurify';
  */
 export function sanitizeHtml(dirty: string | null | undefined): string {
   if (!dirty) return '';
-  return DOMPurify.sanitize(dirty);
+  return DOMPurify.sanitize(thoatDauNhoHon(dirty));
 }

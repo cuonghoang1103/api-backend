@@ -30,7 +30,8 @@ export async function synthesizeAiReport(params: {
   trackName: string;
   level: string;
   language: 'VI' | 'EN';
-  overallScore: number;
+  /** null = có câu AI chưa chấm: không đưa con số dò từ cho AI như thể là điểm. */
+  overallScore: number | null;
   turns: TurnSummary[];
 }): Promise<AiReport | null> {
   const system = await renderPrompt('report_system', {
@@ -42,7 +43,7 @@ export async function synthesizeAiReport(params: {
     .join('\n');
 
   const user = [
-    `TRACK: ${params.trackName} · LEVEL: ${params.level} · OVERALL: ${params.overallScore}/100`,
+    `TRACK: ${params.trackName} · LEVEL: ${params.level} · OVERALL: ${params.overallScore == null ? 'not graded' : `${params.overallScore}/100`}`,
     '',
     'PER-QUESTION RESULTS:',
     turnsText,

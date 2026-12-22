@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { coAnhDe } from './_exam-hoan-vi.mjs';
 
 const GOC = path.resolve(import.meta.dirname, '../content/exams');
 const GHI = process.argv.includes('--ghi');
@@ -97,7 +98,7 @@ function keHoach(tep, ma, cauHoi) {
     const soCuoi = laKhongCai(vb.at(-1)) ? 1 : 0;
     if (vb.slice(0, soCuoi ? -1 : undefined).some(laKhongCai)) throw new Error(`${khoa}: "none/all" không ở cuối`);
     let boQua = BO_QUA[khoa] ?? null;
-    if (!boQua && (q.imageUrl || /<img/i.test(q.prompt + JSON.stringify(q.options)))) boQua = 'câu có ảnh';
+    if (!boQua && coAnhDe(q)) boQua = 'câu có ảnh';
     if (!boQua && dangXepTheoSo(soCuoi ? vb.slice(0, -1) : vb)) boQua = 'phương án số đang tăng dần';
     if (!boQua && q.correctIndexes.some((d) => d >= vb.length - soCuoi)) boQua = 'đáp án đúng là "none/all"';
     return { i, khoa, vb, soCuoi, dung: q.correctIndexes, boQua };

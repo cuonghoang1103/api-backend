@@ -1327,6 +1327,9 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D29/q50.png",
           "options": [
             {
+              "text": "(iv)|||(iv)"
+            },
+            {
               "text": "(i)|||(i)"
             },
             {
@@ -1334,13 +1337,10 @@ export default {
             },
             {
               "text": "(iii)|||(iii)"
-            },
-            {
-              "text": "(iv)|||(iv)"
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
           "explanation": "<div class=\"ml-en\"><p>Write $\\Delta x=\\pi/(4n)$ and the argument as $\\frac{i\\pi}{4n}+\\frac{\\pi}{4} = i\\Delta x + \\pi/4$. This is a right-endpoint Riemann sum $\\sum f(\\pi/4 + i\\Delta x)\\Delta x$ for $f(x)=\\sin x$ over $x\\in[\\pi/4, \\pi/4+n\\Delta x]=[\\pi/4,\\pi/2]$. So the limit equals $\\int_{\\pi/4}^{\\pi/2}\\sin x\\,dx$, the area under $\\sin x$ from $\\pi/4$ to $\\pi/2$, option (iii).</p></div><div class=\"ml-vi\"><p>Viết $\\Delta x=\\pi/(4n)$ và biểu thức trong ngoặc là $\\frac{i\\pi}{4n}+\\frac{\\pi}{4} = i\\Delta x + \\pi/4$. Đây là tổng Riemann điểm phải $\\sum f(\\pi/4 + i\\Delta x)\\Delta x$ cho $f(x)=\\sin x$ trên $x\\in[\\pi/4, \\pi/4+n\\Delta x]=[\\pi/4,\\pi/2]$. Vậy giới hạn bằng $\\int_{\\pi/4}^{\\pi/2}\\sin x\\,dx$, diện tích dưới đồ thị $\\sin x$ từ $\\pi/4$ đến $\\pi/2$, đáp án (iii).</p></div>"
         }

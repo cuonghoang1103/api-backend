@@ -33,6 +33,55 @@
 - **Ảnh hưởng:** khoá tiếng Trung bị y như vậy (hai nút pinyin), đã sửa cùng cách ở `.ja .barInner`. IELTS không có hai nút đó nên vừa màn hình, giữ nguyên.
 - **Bài học:** trang không cuộn ngang chưa chắc là vừa màn hình; đo mép phải của từng nút. Trần chống lặp phải suy từ đầu vào.
 
+### 22/12/2026 — Phỏng vấn — câu nói ngược hoàn toàn được "Phủ ý 85%", cao hơn hai câu đúng (WEB-24, WEB24DOTU2212)
+- **Triệu chứng:** phiên 53: "setTimeout chạy trước Promise… macrotask được ưu tiên hơn" ra 85%; hai câu đúng 62% và 42%. Đã sửa hai lần bằng thêm đồng nghĩa và luật bắt câu ngược, vẫn hỏng.
+- **Nguyên nhân:** `services/interview/scoring.ts` dò TỪ. Câu ngược và câu đúng dùng cùng một bộ từ, nên không bảng từ hay luật mẫu câu nào tách được hai câu đó. Con số được trưng ra như thể đo được đúng/sai.
+- **Cách sửa (commit cùng mục này):** không có AI chấm thì không còn số nào của máy: báo cáo, lịch sử, PDF, bản đọc, thẻ ôn chỉ có "Ý có nhắc tới" / "Ý chưa thấy", đáp án mẫu, và ô tự chấm (`components/interview/DoiChieuY.tsx`). API bỏ số của máy lúc ĐỌC (`kieuDiem.ts › boSoCuaMay`), CSDL giữ nguyên nên phiên cũ hiện theo cách mới. Thẻ ôn theo điểm tự chấm, máy không đè nữa. Thêm khái niệm min-heap = "đống nhỏ nhất".
+- **Ảnh hưởng:** `report.overallScore` vẫn trả số cũ vì app cũ hiện null thành 0. App iOS và desktop bản cũ còn thấy số tổng này tới khi cập nhật. Đường có AI chấm không đổi.
+- **Bài học:** vá lần thứ ba cùng một chỗ là dấu hiệu phép đo sai loại, không phải thiếu luật. Không đo được thì đừng in số.
+
+### 22/12/2026 — Phòng thi — đề tiếng Việt ghi "như trên" mà phía trên trống; 11 câu mất hẳn bản Việt (WEB-52, WEB52THIEU2212)
+- **Triệu chứng:** /exam/112: "(i)-(iv) như trên", "(M),(N) như trên", chỉ bản Anh có công thức. Đề Deploy VPS: bản Anh cụt câu hỏi, bản "Việt" là câu hỏi tiếng Anh.
+- **Nguyên nhân:** bản dịch viết tắt khi soạn, coi như người đọc thấy cả hai bản. Đề VPS: `B(en, vi)` bị gọi với BỐN tham số (dấu phẩy thay cho dấu +), JavaScript bỏ im hai tham số cuối.
+- **Cách sửa (commit cùng mục này):** chép dữ kiện từ bản Anh vào 85 câu của 15 đề (MAD101-PT 46, SSL101c 9, CSD201 7, DBI202 6, VPS 11, Git/Linux/PostgreSQL/Tailwind 6), 1 câu PRO192 trỏ rõ về Câu 2. `soSanhCau` coi đề được CHÉP THÊM phần thiếu là vẫn câu đó.
+- **Ảnh hưởng:** không đổi đáp án, mã câu, lượt thi cũ.
+- **Bài học:** `scripts/exam-noi-dung.test.mjs` chặn cả hai kiểu ở mọi đề. Hàm nhận đúng hai tham số thì nên ném lỗi khi thừa.
+
+### 22/12/2026 — Phòng thi — chữ cái phương án lệch ảnh; 6 đề gắn ảnh của câu KHÁC (WEB-52, WEB52ANH2212)
+- **Triệu chứng:** /exam/112 câu 1: ảnh B = (iv), E = (ii), web ngược lại, trong khi trang nói "khớp ảnh đề". Rà tiếp: cả 50 câu MAE101 đề 5 hiện ảnh của câu khác.
+- **Nguyên nhân:** KHÔNG phải do đợt xếp lại đáp án 22/12: đợt đó đổi 664 câu, 0 câu có ảnh. Hai câu chép sai thứ tự từ ngày soạn. Ảnh lệch vì đánh số ảnh theo thứ tự chụp, còn câu theo thứ tự khác (thiếu, trùng, hoặc bỏ một ảnh là lệch cả dãy).
+- **Cách sửa (commit cùng mục này):** đọc chữ trong ảnh bằng Vision của macOS rồi so với đề. Xếp lại 2 câu (MAD101 PT1-D6 câu 1, MAE101 D29 câu 50); đổi 202 đường dẫn ảnh về đúng câu ở MAE101 đề 5 (50), MAD101 đề 2 (12), ITE302c FE7 (28), MMA301 FE1 (12), PRO192 D31 (49), SWR302 FE19 (51).
+- **Ảnh hưởng:** seed tự đổi chỉ số lượt thi cũ; thử trên CSDL tạm: lượt trước, giữa và sau đợt 22/12 đều hiện đúng phương án đã chọn, điểm không đổi, seed lần hai không đổi gì (`exam.anhGoc.db.test.ts`). Đã soi đủ 1.274 câu MAD101/MAE101 (đề thật) và 40 câu mỗi môn còn lại; các môn đó có thể còn đề lệch ảnh.
+- **Bài học:** "nghi do lần sửa gần nhất" phải kiểm bằng git trước khi trả lại. Ảnh và câu nối nhau bằng số thứ tự thì phải có phép so nội dung.
+
+### 22/12/2026 — Phòng thi — rê chuột lên phương án trông như đã chọn (WEB-52)
+- **Triệu chứng:** viền tím khi rê giống hệt viền tím khi chọn; trên điện thoại, phương án vừa chạm rồi bỏ vẫn tím.
+- **Nguyên nhân:** `exam.css › .exam-opt:hover` dùng `--exam-accent`, cùng màu với `[data-selected]`; màn cảm ứng giữ `:hover` sau khi chạm.
+- **Cách sửa (commit cùng mục này):** rê chỉ đậm viền xám, đặt trong `@media (hover: hover) and (pointer: fine)`, không áp cho phương án đã chọn.
+- **Ảnh hưởng:** chỉ phòng thi; trang xem lại đã sửa ở WEB-47.
+- **Bài học:** một màu một nghĩa: màu "đã chọn" không dùng cho "đang trỏ vào".
+
+### 22/12/2026 — CV — ngày nằm ở dòng riêng thì một mục tách thành hai (WEB-53, CVNGAY2212)
+- **Triệu chứng:** "Thực tập sinh…" không có dòng nào, mục tên "06/2026" công ty "09/2026" ôm hết thành tích; trường và ngành thành hai mục.
+- **Nguyên nhân:** `import.service.ts › parseItems` coi mọi dòng không có dấu đầu dòng là mục mới, rồi tách "06/2026 - 09/2026" ở dấu gạch thành tên và công ty.
+- **Cách sửa (commit cùng mục này):** `services/cv/tachMuc.ts`: phân loại từng dòng (ngày, tiêu đề, tiêu đề kèm ngày, thành tích, thông tin phụ) rồi mới ghép, có nhìn dòng kế tiếp. Nhận ngày đứng trước/sau/cùng dòng, "Tháng 6/2026 – nay", "Jun 2026 - Present", dd/mm/yyyy; dòng công nghệ, đường dẫn, GPA vào đúng ô. Ô Cấp độ còn trống thì điền theo chức danh; nút thêm ngoại ngữ có tên.
+- **Ảnh hưởng:** 17 CV bịa (Việt, Anh; cả chữ tổ hợp và CRLF) và các CV thử cũ đều đúng. Dự án không ghi ngày, không có dấu đầu dòng, đứng liền nhau vẫn có thể gộp nhầm.
+- **Bài học:** đọc văn bản tự do thì phân loại dòng trước, ghép sau; quyết định từng dòng một là sai từ đầu.
+
+### 22/12/2026 — Web — mỗi trang gọi hai lần session, preferences, unread, online, edit-lock; đổi tài khoản còn thấy cài đặt người trước (WEB-41, GOITRUNG2212)
+- **Triệu chứng:** đo trên cuongthai.com vẫn còn năm đường gọi đôi sau hai lượt sửa.
+- **Nguyên nhân:** năm nguyên nhân khác nhau. session: next-auth phát tin bằng một BroadcastChannel mới nên chính tab đó nghe thấy và đọc lại. preferences: lượt hai là PATCH, vì hai mốc bằng nhau cũng bị coi là phải đẩy. online + unread: `napDauLuc` = 0 nên lượt báo nối thứ hai tưởng đã tải lâu hơn 5 giây. unread: bản nhớ 0,8 giây ngắn hơn lúc socket nối. edit-lock: `workApi.project` và nút khoá cùng hỏi. Bản nhớ 60 giây của preferences không bị xoá khi đăng nhập qua `fetch`.
+- **Cách sửa (commit cùng mục này):** `lib/nhipMoTrang.ts` (ba hàm thuần), `gopLuotGoi.ts` thêm edit-lock và `quenHetLuotGoi()` gọi lúc đăng nhập, đăng xuất.
+- **Ảnh hưởng:** `moTrang.harness.ts` mở trang bằng chính store thật: mã cũ ra 2/2/2 và GET+PATCH, mã mới mỗi đường một lượt; đứt mạng nối lại vẫn tải lại đủ; tab khác vẫn nhận tin đăng nhập. Chưa đo trên trình duyệt.
+- **Bài học:** dựng lại được con số đo ngoài thật rồi mới sửa. Hai lượt trước sửa theo phỏng đoán nên sót.
+
+### 22/12/2026 — Web — tiêu đề tab không theo ngôn ngữ (WEB-31, phần sót)
+- **Triệu chứng:** /cv/review, /interview/session, /interview/report vẫn tiếng Việt ở web tiếng Anh; /login, /register, /my-courses vẫn tiếng Anh ở web tiếng Việt.
+- **Nguyên nhân:** tiêu đề chỉ có ở `metadata` máy chủ (một ngôn ngữ); lượt trước chỉ gắn `useTieuDeTab` cho ba trang đầu mục.
+- **Cách sửa (commit cùng mục này):** gắn `useTieuDeTab` cho mọi trang /cv, /interview, đăng nhập, đăng ký, khoá của tôi. `metadata` giữ nguyên cho máy tìm kiếm.
+- **Ảnh hưởng:** chỉ tiêu đề tab. Chưa xem trên trình duyệt.
+- **Bài học:** `tieuDeTab.test.ts` duyệt thư mục trang, thêm trang mà quên là đỏ.
+
 ### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
 - **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
 - **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.

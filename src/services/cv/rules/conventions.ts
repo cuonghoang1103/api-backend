@@ -89,7 +89,11 @@ export const LEVEL_CONVENTIONS: Record<CvLevel, LevelConventions> = {
  * Cấp độ khi người dùng chưa chọn: suy từ chức danh và tên vị trí (mới nhất trước). Trước 22/12/2026 luôn là MID nên CV ghi
  * "Intern" bị soát theo chuẩn 3–5 năm kinh nghiệm (WEB-50). Không có dấu hiệu nào thì vẫn MID.
  */
-export function doanCapDo(p: { headline?: string | null; targetRoles?: string[] | null; items?: Array<{ kind: string; title: string }> | null }): CvLevel {
+type NguonCapDo = { headline?: string | null; targetRoles?: string[] | null; items?: Array<{ kind: string; title: string }> | null };
+export const doanCapDo = (p: NguonCapDo): CvLevel => dauHieuCapDo(p) ?? 'MID';
+
+/** Như trên nhưng null khi không có dấu hiệu nào — để điền ô "Cấp độ" lúc nhập CV mà không bịa MID. */
+export function dauHieuCapDo(p: NguonCapDo): CvLevel | null {
   const doan = (s: string): CvLevel | null => {
     const co = (re: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${re})(?![\\p{L}\\p{N}])`, 'iu').test(s);
     if (co('intern|internship|thực tập|thực tập sinh|sinh viên|student')) return 'STUDENT';
@@ -102,5 +106,5 @@ export function doanCapDo(p: { headline?: string | null; targetRoles?: string[] 
   };
   const viTri = (p.items ?? []).filter((i) => i.kind === 'EXPERIENCE').map((i) => i.title);
   for (const s of [p.headline ?? '', ...(p.targetRoles ?? []), ...viTri]) { const c = s ? doan(s) : null; if (c) return c; }
-  return 'MID';
+  return null;
 }

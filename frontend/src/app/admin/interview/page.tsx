@@ -261,7 +261,7 @@ function Flagged() {
     <div className="space-y-3">
       <p className="text-sm text-slate-400">Câu bị người dùng gắn cờ "điểm sai" HOẶC bị hệ thống đánh dấu (AI lệch máy chấm nhiều / phát hiện gian lận). Rà xong bấm "Đã xử lý".</p>
       {items.map((t) => {
-        const final = t.turnScore?.final ?? t.deterministicScore?.score ?? null;
+        const final = t.turnScore?.final ?? t.deterministicScore?.score ?? null; // null = câu chỉ được dò từ
         return (
           <div key={t.id} className="rounded-xl border border-amber-500/30 bg-amber-500/[0.05] p-4">
             <div className="flex items-start justify-between gap-3 mb-2">

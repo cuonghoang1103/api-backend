@@ -9,7 +9,7 @@
 import { prisma } from '../../config/database.js';
 import type { InterviewHireRecommendation } from '@prisma/client';
 import { letterGrade } from './scoring.js';
-import { daTuCham, kieuDiem } from './kieuDiem.js';
+import { chiDoTu, daTuCham, diemTuCham, kieuDiem, loiKhuyenDoTu } from './kieuDiem.js';
 import * as knowledge from './knowledge/knowledge.service.js';
 
 interface StoredDeterministic {
@@ -68,8 +68,6 @@ export async function generateStaticReport(sessionId: number) {
   // Per-topic aggregation from the deterministic (objective) score.
   const topicAgg = new Map<number, { name: string; scores: number[]; redFlags: number }>();
   let redFlagTotal = 0;
-  let selfSum = 0;
-  let selfCount = 0;
   const detScores: number[] = [];
 
   for (const t of session.turns) {
@@ -88,14 +86,10 @@ export async function generateStaticReport(sessionId: number) {
     const rf = det?.redFlagsHit?.length ?? 0;
     agg.redFlags += rf;
     redFlagTotal += rf;
-    if (ts?.self != null && daTuCham(t.selfScore, t.question?.type === 'MCQ')) {
-      selfSum += ts.self;
-      selfCount++;
-    }
   }
 
   const overall = detScores.length ? Math.round(detScores.reduce((a, b) => a + b, 0) / detScores.length) : 0;
-  const selfAvg = selfCount ? Math.round(selfSum / selfCount) : null;
+  const selfAvg = diemTuCham(session.turns);
 
   const byTopic = Array.from(topicAgg.entries())
     .filter(([id]) => id !== 0 || isPersonalized)
@@ -114,32 +108,33 @@ export async function generateStaticReport(sessionId: number) {
   const kieu = kieuDiem(session.turns);
   const weakest = byTopic.slice(0, 3);
   const adviceLines: string[] = [];
-  if (weakest.length) {
-    const topics = weakest.map((t) => `${t.topic} (${t.avgScore}/100)`).join(', ');
-    if (kieu === 'PHU_Y') adviceLines.push(isEn
-      ? `**Lowest idea coverage:** ${topics}. Compare with the model answers: if you made the same point in other words, count it as done.`
-      : `**Phủ ý thấp nhất:** ${topics}. Hãy đối chiếu với đáp án mẫu: ý nào bạn đã nói bằng cách khác thì coi như đạt.`);
-    else adviceLines.push(isEn ? `**Review first:** ${topics}.` : `**Ưu tiên ôn lại:** ${topics}.`);
+  if (kieu === 'PHU_Y') {
+    adviceLines.push(loiKhuyenDoTu(isEn, redFlagTotal, session.turns.filter((t) => chiDoTu(t) && !daTuCham(t.selfScore, false)).length));
+  } else {
+    if (weakest.length) {
+      const topics = weakest.map((t) => `${t.topic} (${t.avgScore}/100)`).join(', ');
+      adviceLines.push(isEn ? `**Review first:** ${topics}.` : `**Ưu tiên ôn lại:** ${topics}.`);
+    }
+    if (redFlagTotal > 0) {
+      adviceLines.push(isEn
+        ? `**${redFlagTotal} statement(s) look like they contradict the model answer.** Reread those questions first.`
+        : `Có **${redFlagTotal} chỗ có vẻ nói ngược đáp án mẫu.** Đọc lại đáp án của các câu đó trước.`);
+    }
+    if (selfAvg != null && Math.abs(selfAvg - overall) >= 15) {
+      adviceLines.push(isEn
+        ? `You self-scored **${selfAvg}/100**, the grader gave **${overall}/100**. When the two are far apart, reread the model answers to see which one is right.`
+        : `Bạn tự chấm **${selfAvg}/100**, máy chấm **${overall}/100**. Hai số lệch nhiều thì đối chiếu đáp án mẫu để biết bên nào đúng.`);
+    }
+    if (!adviceLines.length) adviceLines.push(isEn
+      ? 'Good coverage across the criteria. Keep practising other variants of the same concept to make sure you understand it rather than memorise it.'
+      : 'Bao phủ tốt các tiêu chí. Tiếp tục luyện biến thể khác của cùng khái niệm để chắc chắn là hiểu chứ không phải học thuộc.');
   }
-  if (redFlagTotal > 0) {
-    adviceLines.push(isEn
-      ? `**${redFlagTotal} statement(s) look like they contradict the model answer.** Reread those questions first.`
-      : `Có **${redFlagTotal} chỗ có vẻ nói ngược đáp án mẫu.** Đọc lại đáp án của các câu đó trước.`);
-  }
-  if (selfAvg != null && Math.abs(selfAvg - overall) >= 15) {
-    adviceLines.push(isEn
-      ? `You self-scored **${selfAvg}/100**, ${kieu === 'PHU_Y' ? 'idea coverage is' : 'the grader gave'} **${overall}/100**. When the two are far apart, reread the model answers to see which one is right.`
-      : `Bạn tự chấm **${selfAvg}/100**, ${kieu === 'PHU_Y' ? 'mức phủ ý là' : 'máy chấm'} **${overall}/100**. Hai số lệch nhiều thì đối chiếu đáp án mẫu để biết bên nào đúng.`);
-  }
-  if (!adviceLines.length) adviceLines.push(isEn
-    ? 'Good coverage across the criteria. Keep practising other variants of the same concept to make sure you understand it rather than memorise it.'
-    : 'Bao phủ tốt các tiêu chí. Tiếp tục luyện biến thể khác của cùng khái niệm để chắc chắn là hiểu chứ không phải học thuộc.');
 
   const scoreBreakdown = {
     byTopic,
     self: selfAvg,
     deterministic: overall,
-    divergence: selfAvg != null ? selfAvg - overall : null,
+    divergence: selfAvg != null && kieu === 'CHAM' ? selfAvg - overall : null,
     redFlagTotal,
     answered: answered.length,
     total: session.turns.length,
@@ -160,6 +155,7 @@ export async function generateStaticReport(sessionId: number) {
     }),
   );
 
+  // Phiên PHU_Y vẫn lưu overallScore/letterGrade cho app cũ; giao diện mới không hiện hai số này (WEB-24).
   return prisma.interviewReport.upsert({
     where: { sessionId },
     create: {

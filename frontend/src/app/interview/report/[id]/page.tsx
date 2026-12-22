@@ -18,9 +18,11 @@ import ParticleBackground from '@/components/repos/ParticleBackground';
 import Markdown from '@/components/markdown/Markdown';
 import { useSpeech } from '@/hooks/useSpeech';
 import { interviewApi } from '@/lib/interview-api';
+import DoiChieuY from '@/components/interview/DoiChieuY';
 import { downloadPdf } from '@/lib/chatExport';
 import { makeT, type ILang } from '@/lib/interview-i18n';
 import type { InterviewReport, ReportResponse, ReportTurn } from '@/types/interview';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const HIRE_LABEL: Record<string, { label: string; cls: string }> = {
   STRONG_YES: { label: 'Strong Hire', cls: 'text-tone-emerald' },
@@ -41,53 +43,62 @@ const scoreColor = (s?: number | null) =>
 
 // Compose the final report into a spoken script: overall verdict + strengths +
 // weaknesses + advice. markdown/list text is read as plain sentences.
-function buildReportSpeech(r: InterviewReport, lang: 'VI' | 'EN', phuY: boolean): string {
+function buildReportSpeech(r: InterviewReport, lang: 'VI' | 'EN', phuY: boolean, tuCham: number | null): string {
   const vi = lang === 'VI';
   const hire = !phuY && r.hireRecommendation ? HIRE_LABEL[r.hireRecommendation]?.label ?? '' : '';
   const parts: string[] = [];
   if (phuY) parts.push(vi
-    ? `Kết quả buổi phỏng vấn: phủ được ${r.overallScore ?? 0} phần trăm ý trong đáp án mẫu. Đây không phải điểm kiến thức.`
-    : `Interview result: you covered ${r.overallScore ?? 0} percent of the ideas in the model answers. This is not a knowledge score.`);
+    ? `Buổi này chưa có AI chấm nên không có điểm của máy.${tuCham != null ? ` Bạn tự chấm ${tuCham} trên 100.` : ' Bạn chưa tự chấm.'}`
+    : `No AI graded this session, so there is no machine score.${tuCham != null ? ` You scored yourself ${tuCham} out of 100.` : ' You have not scored yourself yet.'}`);
   else parts.push(
     vi
       ? `Kết quả buổi phỏng vấn: điểm tổng ${r.overallScore ?? 0} trên 100, xếp loại ${r.letterGrade ?? 'chưa có'}.${hire ? ` Đề xuất tuyển dụng: ${hire}.` : ''}`
       : `Interview result: overall score ${r.overallScore ?? 0} out of 100, grade ${r.letterGrade ?? 'n/a'}.${hire ? ` Recommendation: ${hire}.` : ''}`,
   );
-  if (r.strengths?.length) parts.push((vi ? 'Điểm mạnh: ' : 'Strengths: ') + r.strengths.join('; ') + '.');
-  if (r.weaknesses?.length) parts.push((vi ? 'Cần cải thiện: ' : 'Areas to improve: ') + r.weaknesses.join('; ') + '.');
+  if (!phuY && r.strengths?.length) parts.push((vi ? 'Điểm mạnh: ' : 'Strengths: ') + r.strengths.join('; ') + '.');
+  if (!phuY && r.weaknesses?.length) parts.push((vi ? 'Cần cải thiện: ' : 'Areas to improve: ') + r.weaknesses.join('; ') + '.');
   if (r.actionableAdvice) parts.push((vi ? 'Lời khuyên: ' : 'Advice: ') + r.actionableAdvice);
   return parts.join(' ');
 }
 
-/** Câu tự luận chỉ được máy dò thuật ngữ (AI không chấm): con số là mức phủ ý, không phải điểm. */
+/** Câu tự luận AI không chấm: máy chỉ dò từ, không có điểm của máy (WEB-24). */
 const laPhuY = (tn: ReportTurn) => !tn.mcq && tn.turnScore?.final == null;
+/** Người học đã tự cho điểm câu này chưa. */
+const tuChamCua = (tn: ReportTurn) => (!tn.mcq && Object.keys(tn.selfScore?.ratings ?? {}).length ? tn.selfScore!.score : null);
 
 /** Compose the full report as Markdown for the PDF export. */
-function buildReportMarkdown(r: InterviewReport, turns: ReportTurn[], lang: 'VI' | 'EN', phuY: boolean): string {
+function buildReportMarkdown(r: InterviewReport, turns: ReportTurn[], lang: 'VI' | 'EN', phuY: boolean, tuCham: number | null): string {
   const vi = lang === 'VI';
   const hire = !phuY && r.hireRecommendation ? HIRE_LABEL[r.hireRecommendation]?.label ?? r.hireRecommendation : '';
   const bd = r.scoreBreakdown;
   const L = (v: string, e: string) => (vi ? v : e);
   const md: string[] = [];
   md.push(`# ${L('Báo cáo phỏng vấn', 'Interview Report')}`);
-  if (phuY) md.push(`${L('Phủ ý', 'Coverage')}: **${r.overallScore ?? 0}%**\n\n${L('Máy chỉ đếm ý có nhắc tới, đây không phải điểm kiến thức.', 'This only counts ideas you mentioned; it is not a knowledge score.')}`);
+  if (phuY) md.push(`${L('Bạn tự chấm', 'You self-scored')}: **${tuCham == null ? L('chưa tự chấm', 'not scored') : `${tuCham}/100`}**\n\n${makeT(lang)('doTuGiaiThich')}`);
   else md.push(`${L('Điểm tổng', 'Overall score')}: **${r.overallScore ?? 0}/100** · ${L('Xếp loại', 'Grade')}: **${r.letterGrade ?? '—'}**${hire ? ` · ${L('Đề xuất', 'Recommendation')}: **${hire}**` : ''}`);
-  md.push(`${L('Đã trả lời', 'Answered')}: ${bd?.answered ?? 0}/${bd?.total ?? 0}${bd?.redFlagTotal ? ` · ${L('Chỗ có vẻ nói ngược đáp án mẫu', 'Possible contradictions')}: ${bd.redFlagTotal}` : ''}`);
-  if (r.strengths?.length) { md.push(`## ${L('Điểm mạnh', 'Strengths')}`); r.strengths.forEach((s) => md.push(`- ${s}`)); }
-  if (r.weaknesses?.length) { md.push(`## ${L('Cần cải thiện', 'Areas to improve')}`); r.weaknesses.forEach((s) => md.push(`- ${s}`)); }
+  md.push(`${L('Đã trả lời', 'Answered')}: ${bd?.answered ?? 0}/${bd?.total ?? 0}${bd?.redFlagTotal ? ` · ${L('Chỗ có thể ngược với đáp án mẫu', 'Possible contradictions')}: ${bd.redFlagTotal}` : ''}`);
+  if (!phuY && r.strengths?.length) { md.push(`## ${L('Điểm mạnh', 'Strengths')}`); r.strengths.forEach((s) => md.push(`- ${s}`)); }
+  if (!phuY && r.weaknesses?.length) { md.push(`## ${L('Cần cải thiện', 'Areas to improve')}`); r.weaknesses.forEach((s) => md.push(`- ${s}`)); }
   if (r.actionableAdvice) { md.push(`## ${L('Lời khuyên', 'Advice')}`); md.push(r.actionableAdvice.replace(/\*\*/g, '')); }
   md.push(`## ${L('Chi tiết từng câu', 'Per-question detail')}`);
   turns.forEach((tn) => {
     const sc = tn.turnScore?.final ?? tn.turnScore?.deterministic ?? tn.deterministicScore?.score ?? null;
-    md.push(`### #${tn.order + 1} ${tn.topic ? `(${tn.topic})` : ''} — ${sc == null ? '—' : laPhuY(tn) ? `${L('phủ ý', 'coverage')} ${sc}%` : `${sc}/100`}`);
+    md.push(`### #${tn.order + 1} ${tn.topic ? `(${tn.topic})` : ''} — ${laPhuY(tn) ? (tuChamCua(tn) == null ? L('chưa tự chấm', 'not scored') : `${L('tự chấm', 'self-scored')} ${tuChamCua(tn)}/100`) : sc == null ? '—' : `${sc}/100`}`);
     md.push(`**${L('Câu hỏi', 'Question')}:** ${tn.questionText}`);
     md.push(`**${L('Câu trả lời của bạn', 'Your answer')}:** ${tn.userAnswer || L('(bỏ trống)', '(blank)')}`);
+    const det = tn.deterministicScore;
+    if (laPhuY(tn) && det && det.reliable !== false) {
+      const co = [...det.mustHit, ...det.shouldHit]; const thieu = [...det.mustMiss, ...det.shouldMiss];
+      if (co.length) md.push(`**${makeT(lang)('yCoNhac')}:** ${co.join('; ')}`);
+      if (thieu.length) md.push(`**${makeT(lang)('yChuaThay')}:** ${thieu.join('; ')}`);
+    }
     if (tn.referenceAnswer) md.push(`**${L('Đáp án mẫu', 'Model answer')}:** ${tn.referenceAnswer}`);
   });
   return md.join('\n\n');
 }
 
 export default function InterviewReportPage() {
+  useTieuDeTab('Báo cáo phỏng vấn', 'Interview report');
   const { id } = useParams();
   const sessionId = Number(id);
   const [data, setData] = useState<ReportResponse | null>(null);
@@ -101,7 +112,7 @@ export default function InterviewReportPage() {
     if (!data) return;
     setPdfBusy(true);
     try {
-      const md = buildReportMarkdown(data.report, data.turns, displayLang === 'EN' ? 'EN' : 'VI', data.kieuDiem === 'PHU_Y');
+      const md = buildReportMarkdown(data.report, data.turns, displayLang === 'EN' ? 'EN' : 'VI', data.kieuDiem === 'PHU_Y', data.diemTuCham ?? null);
       await downloadPdf(md, `interview-report-${sessionId}.pdf`);
     } catch {
       toast.error(displayLang === 'EN' ? 'PDF export failed' : 'Xuất PDF thất bại');
@@ -109,6 +120,8 @@ export default function InterviewReportPage() {
       setPdfBusy(false);
     }
   };
+
+  const taiLai = async () => { setData((await interviewApi.report(sessionId)).data.data); };
 
   useEffect(() => {
     interviewApi.report(sessionId).then((res) => {
@@ -123,7 +136,7 @@ export default function InterviewReportPage() {
     if (!data || !ttsSupported || spokenRef.current) return;
     spokenRef.current = true;
     const lang: 'VI' | 'EN' = data.language === 'EN' ? 'EN' : 'VI';
-    speak(buildReportSpeech(data.report, lang, data.kieuDiem === 'PHU_Y'), lang);
+    speak(buildReportSpeech(data.report, lang, data.kieuDiem === 'PHU_Y', data.diemTuCham ?? null), lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, ttsSupported]);
   // Stop reading if the user leaves the report.
@@ -136,6 +149,7 @@ export default function InterviewReportPage() {
   const bd = report.scoreBreakdown;
   const radarData = (bd?.byTopic ?? []).map((t) => ({ topic: t.topic, score: t.avgScore }));
   const phuY = data.kieuDiem === 'PHU_Y';
+  const tuCham = data.diemTuCham ?? null;
   const hire = !phuY && report.hireRecommendation ? HIRE_LABEL[report.hireRecommendation] : null;
 
   return (
@@ -145,19 +159,17 @@ export default function InterviewReportPage() {
         {/* Verdict header */}
         <div className="flex flex-col md:flex-row md:items-center gap-6 mb-8">
           <div className="flex items-center gap-5">
-            <div className="w-24 h-24 rounded-2xl flex flex-col items-center justify-center border-2" style={{ borderColor: phuY ? 'var(--border-light-hover)' : gradeColor(report.letterGrade) }}>
-              {phuY ? (<>
-                <span className="text-3xl font-bold text-text-primary">{report.overallScore ?? 0}%</span>
-                <span className="text-xs text-text-secondary">{t('phuY')}</span>
-              </>) : (<>
+            {!phuY && (
+              <div className="w-24 h-24 rounded-2xl flex flex-col items-center justify-center border-2" style={{ borderColor: gradeColor(report.letterGrade) }}>
                 <span className="text-4xl font-bold" style={{ color: gradeColor(report.letterGrade) }}>{report.letterGrade ?? '—'}</span>
                 <span className="text-xs font-mono text-text-secondary">{report.overallScore ?? 0}/100</span>
-              </>)}
-            </div>
+              </div>
+            )}
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-text-secondary mb-1">{t('interviewResult')}</p>
               {hire && <p className={`text-2xl font-bold ${hire.cls}`}>{hire.label}</p>}
               <p className="text-sm text-text-secondary mt-1">{t('answeredSummary', { a: bd?.answered ?? 0, total: bd?.total ?? 0 })}{bd?.redFlagTotal ? ` · ${t('nghiSai', { rf: bd.redFlagTotal })}` : ''}</p>
+              {phuY && <p className="text-sm text-text-primary mt-1">{t('youSelfScored')}: <b>{tuCham == null ? t('chuaTuCham') : `${tuCham}/100`}</b></p>}
             </div>
           </div>
           <div className="md:ml-auto flex gap-2 items-center">
@@ -175,7 +187,7 @@ export default function InterviewReportPage() {
             </div>
             {ttsSupported && (
               <button
-                onClick={speaking ? stopSpeak : () => { const lang: 'VI' | 'EN' = data.language === 'EN' ? 'EN' : 'VI'; speak(buildReportSpeech(report, lang, phuY), lang); }}
+                onClick={speaking ? stopSpeak : () => { const lang: 'VI' | 'EN' = data.language === 'EN' ? 'EN' : 'VI'; speak(buildReportSpeech(report, lang, phuY, tuCham), lang); }}
                 title={speaking ? t('stopReading') : t('hearEvalTitle')}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border transition-colors ${speaking ? 'border-amber-500/50 bg-amber-500/10 text-tone-amber' : 'border-[var(--border-light)] text-text-secondary hover:text-text-primary hover:border-slate-500'}`}
               >
@@ -195,11 +207,11 @@ export default function InterviewReportPage() {
           </div>
         </div>
 
-        {phuY && <p className="mb-6 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 text-sm text-text-primary leading-relaxed" role="note">{t('phuYGiaiThich')}</p>}
+        {phuY && <p className="mb-6 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 text-sm text-text-primary leading-relaxed" role="note">{t('doTuGiaiThich')}</p>}
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Radar by topic */}
-          {radarData.length >= 3 && (
+          {!phuY && radarData.length >= 3 && (
             <div className="rounded-2xl border border-[var(--border-light)] p-4">
               <div className="text-sm font-semibold text-text-primary mb-2">{t('competencyByTopic')}</div>
               <ResponsiveContainer width="100%" height={240}>
@@ -214,17 +226,17 @@ export default function InterviewReportPage() {
 
           {/* Self vs objective + advice */}
           <div className="rounded-2xl border border-[var(--border-light)] p-4">
-            <div className="text-sm font-semibold text-text-primary mb-3">{t('selfVsObjective')}</div>
-            <div className="flex items-end gap-6 mb-4">
+            <div className="text-sm font-semibold text-text-primary mb-3">{phuY ? t('nenLam') : t('selfVsObjective')}</div>
+            {!phuY && <div className="flex items-end gap-6 mb-4">
               <Metric label={t('youSelfScored')} value={bd?.self ?? null} suffix="/100" trong={t('chuaTuCham')} />
-              <Metric label={phuY ? t('phuY') : t('objectiveScore')} value={bd?.deterministic ?? 0} suffix={phuY ? '%' : '/100'} />
+              <Metric label={t('objectiveScore')} value={bd?.deterministic ?? 0} suffix="/100" />
               {bd?.divergence != null && (
                 <div>
                   <div className="text-xs text-text-secondary">{t('divergence')}</div>
                   <div className={`text-2xl font-bold ${Math.abs(bd.divergence) >= 15 ? 'text-tone-amber' : 'text-text-primary'}`}>{bd.divergence > 0 ? '+' : ''}{bd.divergence}</div>
                 </div>
               )}
-            </div>
+            </div>}
             {report.actionableAdvice && (
               <p className="text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">{report.actionableAdvice.replace(/\*\*/g, '')}</p>
             )}
@@ -232,10 +244,10 @@ export default function InterviewReportPage() {
         </div>
 
         {/* Strengths / weaknesses */}
-        <div className="grid sm:grid-cols-2 gap-4 mb-8">
+        {!phuY && <div className="grid sm:grid-cols-2 gap-4 mb-8">
           <ListCard title={t('strengths')} items={report.strengths} tone="ok" empty={t('emptyStrengths')} />
           <ListCard title={t('weaknesses')} items={report.weaknesses} tone="weak" empty={t('emptyWeaknesses')} />
-        </div>
+        </div>}
 
         {/* Study plan — resources grounded in the knowledge base (source-traceable) */}
         {Array.isArray(report.suggestedResources) && report.suggestedResources.some((r) => r.sources?.length) && (
@@ -269,7 +281,7 @@ export default function InterviewReportPage() {
         {/* Per-question drill-down */}
         <div className="rounded-2xl border border-[var(--border-light)] overflow-hidden">
           <div className="px-4 py-3 border-b border-[var(--border-light)] text-sm font-semibold text-text-primary">{t('perQuestion')}</div>
-          {turns.map((tn) => <TurnRow key={tn.order} turn={tn} sessionId={sessionId} lang={displayLang} />)}
+          {turns.map((tn) => <TurnRow key={tn.order} turn={tn} sessionId={sessionId} lang={displayLang} onTuCham={taiLai} />)}
         </div>
 
         {/* Interview → CV (P9): a topic you explained well here may be worth adding to your CV.
@@ -314,16 +326,17 @@ function ListCard({ title, items, tone, empty }: { title: string; items: string[
   );
 }
 
-function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: number; lang: ILang }) {
+function TurnRow({ turn, sessionId, lang, onTuCham }: { turn: ReportTurn; sessionId: number; lang: ILang; onTuCham: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [flagged, setFlagged] = useState(false);
   const t = makeT(lang);
   const det = turn.deterministicScore;
   const ai = turn.turnScore?.criteria?.length ? turn.turnScore.criteria : null;
   const score = turn.turnScore?.final ?? turn.turnScore?.deterministic ?? det?.score ?? null;
+  const tuCham = tuChamCua(turn);
 
   const flag = async () => {
-    const reason = window.prompt(t('flagPrompt'));
+    const reason = window.prompt(t(laPhuY(turn) ? 'baoSaiYHoi' : 'flagPrompt'));
     if (reason === null) return;
     try {
       await interviewApi.flagTurn(sessionId, turn.order, reason || '');
@@ -340,7 +353,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
         <span className="flex-1 text-sm text-text-primary line-clamp-1">{turn.questionText}</span>
         {turn.injectionAttempted && <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />}
         {turn.topic && <span className="text-xs text-text-secondary hidden sm:inline">{turn.topic}</span>}
-        <span className="text-sm font-mono font-semibold shrink-0" style={{ color: laPhuY(turn) ? 'var(--text-primary)' : scoreColor(score) }}>{score == null ? '—' : laPhuY(turn) ? `${t('phuY')} ${score}%` : score}</span>
+        <span className="text-sm font-mono font-semibold shrink-0" style={{ color: laPhuY(turn) ? 'var(--text-secondary)' : scoreColor(score) }}>{laPhuY(turn) ? (turn.userAnswer ? (tuCham == null ? t('chuaTuCham') : t('tuChamSo', { n: tuCham })) : '—') : score ?? '—'}</span>
         <ChevronDown className={`w-4 h-4 text-text-secondary transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -351,7 +364,8 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
               {turn.mcq.correct ? t('correct') : t('incorrect')}{!turn.mcq.correct && turn.mcq.correctText ? ` · ${t('dapAnDung')} ${turn.mcq.correctText}` : ''}
             </p>
           )}
-          {!turn.mcq && det && (det.reliable === false ? (
+          {laPhuY(turn) && turn.userAnswer && <DoiChieuY turn={turn} sessionId={sessionId} lang={lang} onTuCham={onTuCham} />}
+          {!turn.mcq && !laPhuY(turn) && det && (det.reliable === false ? (
             <p className="text-xs text-text-secondary leading-relaxed">{t('objSkipped')}</p>
           ) : (
             <div className="text-xs">
@@ -361,7 +375,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
               {det.redFlagsHit.map((k) => <span key={k} className="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded bg-red-500/10 text-tone-red border border-red-500/30">⚠ {k}</span>)}
             </div>
           ))}
-          {det?.keywordList && <p className="text-xs text-tone-amber">{t('chiLietKe')}</p>}
+          {!laPhuY(turn) && det?.keywordList && <p className="text-xs text-tone-amber">{t('chiLietKe')}</p>}
           {ai && (
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.06] p-4">
               <div className="text-xs font-semibold uppercase tracking-wide text-tone-amber mb-3">{t('aiGrading')}</div>
@@ -381,10 +395,10 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
               {turn.needsReview && <p className="text-[11px] text-tone-amber mt-3">{t('needsReview')}</p>}
             </div>
           )}
-          {turn.referenceAnswer && <Block label={t('modelAnswerShort')} text={turn.referenceAnswer} md />}
+          {turn.referenceAnswer && !(laPhuY(turn) && turn.userAnswer) && <Block label={t('modelAnswerShort')} text={turn.referenceAnswer} md />}
           <div className="flex justify-end">
             <button onClick={flag} disabled={flagged} className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-tone-amber disabled:text-tone-emerald">
-              <Flag className="w-3.5 h-3.5" /> {flagged ? t('flagged') : t('flagWrong')}
+              <Flag className="w-3.5 h-3.5" /> {flagged ? t('flagged') : laPhuY(turn) ? t('baoSaiY') : t('flagWrong')}
             </button>
           </div>
         </div>

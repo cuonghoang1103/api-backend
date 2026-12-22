@@ -12,6 +12,7 @@ import MyCourseCard from '@/components/academy/MyCourseCard';
 import type { Enrollment } from '@/types';
 import { useTranslation } from '@/context/LocaleContext';
 import { pickLang } from '@/lib/utils';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const CHU = {
   en: {
@@ -27,6 +28,7 @@ const CHU = {
 };
 
 export default function MyCoursesPage() {
+  useTieuDeTab('Khoá học của tôi', 'My courses');
   const { data: session, status } = useSession();
   const { isAuthenticated: isBackendAuth, isLoading: isBackendLoading } = useAuthStore();
   const router = useRouter();

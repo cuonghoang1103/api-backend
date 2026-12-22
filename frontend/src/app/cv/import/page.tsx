@@ -22,6 +22,7 @@ import { cvApi } from '@/lib/cv-api';
 import type { ParsedDraft, ConfidenceFlag, DraftItem, GhCandidate } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const inputCls =
   'w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm ' +
@@ -37,6 +38,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 export default function CvImportPage() {
+  useTieuDeTab('Nhập CV có sẵn', 'Import a CV');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [mode, setMode] = useState<'input' | 'review' | 'github'>('input');

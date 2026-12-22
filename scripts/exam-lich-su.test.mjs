@@ -19,6 +19,11 @@ test('soSanhCau: giữ nguyên, thêm bản dịch, đổi thứ tự, sửa đ�
   assert.equal(soSanhCau(c(a.prompt, dai), c(a.prompt, [dai[0].replace('exactly', 'just'), ...dai.slice(1)])), null, 'sửa chữ');
   assert.equal(soSanhCau(c(a.prompt, dai), c(a.prompt, [dai[0].replace('5', '6'), ...dai.slice(1)])), 'p', 'đổi con số là đổi ý');
   assert.equal(soSanhCau(a, c(a.prompt, ['one', 'two', 'three', 'four'], [1])), 0);
+  // Chép thêm phần đề bị thiếu: vẫn là câu đó khi đề cũ còn nguyên và phương án y hệt; phương án khác thì không.
+  const thieu = c('A migration file starts with these two lines: SET lock_timeout', dai);
+  const du = c(`${thieu.prompt}. A colleague argues the first line is pointless because the statement itself is metadata-only and finishes in milliseconds. What is the counter-argument here?`, dai);
+  assert.equal(soSanhCau(thieu, du), null);
+  assert.equal(soSanhCau(thieu, { ...du, options: dai.map((x) => `${x} indeed`) }), 0);
   // "<" và "\\le" chuẩn hoá thành một: đổi chỗ hai phương án đó vẫn phải thấy là đổi chỗ.
   assert.deepEqual(soSanhCau(c(a.prompt, ['$x<5$', '$x\\le 5$'], [0]), c(a.prompt, ['$x\\le 5$', '$x<5$'], [1])), [1, 0]);
 });

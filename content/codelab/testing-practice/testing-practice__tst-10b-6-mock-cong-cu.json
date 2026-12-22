@@ -1,0 +1,611 @@
+{
+  "trackSlug": "testing-practice",
+  "moduleSlug": "tst-10b-6-mock-cong-cu",
+  "lesson": {
+    "course": "testing",
+    "slug": "tst-10b-6-mock-cong-cu"
+  },
+  "exercises": [
+    {
+      "title": "What can a mock tell you? Seven situations",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "mock server",
+        "example",
+        "validating proxy",
+        "Prefer header"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>The mobile team starts before the backend exists. You run Prism from the OpenAPI contract, and later point the same collection at the real API.</p><p><i>This set has 7 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhóm mobile bắt đầu khi backend chưa có. Bạn chạy Prism từ hợp đồng OpenAPI, rồi về sau trỏ cùng collection đó vào API thật.</p><p><i>Bộ này có 7 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Shape or behaviour? A mock knows the first and has none of the second.|||Hình dạng hay hành vi? Mock biết cái thứ nhất và không có cái thứ hai.",
+        "Ask what the mock would answer to a different person with the same request.|||Hỏi: cùng request đó mà người khác gửi thì mock trả gì."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What can a mock tell you? Seven situations\n\nAnswer in the answer panel (no code needed).\n\n1. The contract declares only types and patterns, no examples. The mock answers a booking from the year 1898 that ends at 28:44. What is wrong?Hợp đồng chỉ khai kiểu và pattern, không có ví dụ. Mock trả một lượt đặt năm 1898, kết thúc lúc 28:44. Sai ở đâu?\n2. You send \"start\": \"09:15\" to the mock. It answers 201 and the body says 09:00. Why?Bạn gửi \"start\": \"09:15\" cho mock. Nó trả 201 và body ghi 09:00. Vì sao?\n3. The app must show a message when the slot is taken. How do you get a 409 from the mock?App phải hiện thông báo khi khung giờ đã có người. Làm sao để mock trả 409?\n4. The collection runs against the mock: 10 of 43 assertions are red. Which group do they belong to?Collection chạy vào mock: 10 trong 43 assertion đỏ. Chúng thuộc nhóm nào?\n5. \"Admin lists all contains our booking\" is green against the mock. Is that good news?\"Admin lists all contains our booking\" xanh khi chạy với mock. Đó có phải tin tốt không?\n6. The real API is finished. Now you want to notice when it drifts away from the contract. What do you start?API thật đã xong. Giờ bạn muốn biết khi nó lệch dần khỏi hợp đồng. Bạn chạy cái gì?\n7. The contract with the customer forbids request data in a third-party cloud, and the team wants to review requests in pull requests. Which tool fits best?Hợp đồng với khách cấm đưa dữ liệu request lên đám mây bên thứ ba, và nhóm muốn duyệt request trong pull request. Công cụ nào hợp nhất?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What can a mock tell you? Seven situations — answer key\n\n1. The contract declares only types and patterns, no examples. The mock answers a booking from the year 1898 that ends at 28:44. What is wrong?Hợp đồng chỉ khai kiểu và pattern, không có ví dụ. Mock trả một lượt đặt năm 1898, kết thúc lúc 28:44. Sai ở đâu?\n   Answer: d) Nothing in the mock: the contract needs examples\n   28:44 really matches ^[0-2][0-9]:[0-5][0-9]$. A mock can only be as realistic as the contract it reads.VI: 28:44 đúng là khớp ^[0-2][0-9]:[0-5][0-9]$. Mock chỉ giống thật được tới mức hợp đồng nó đọc.\n\n2. You send \"start\": \"09:15\" to the mock. It answers 201 and the body says 09:00. Why?Bạn gửi \"start\": \"09:15\" cho mock. Nó trả 201 và body ghi 09:00. Vì sao?\n   Answer: b) It returns the saved example; it does not know the 30-minute rule\n   The example in the contract is a 09:00 booking and the mock sends it to everybody. The real API answers 422 OFF_GRID.VI: Ví dụ trong hợp đồng là một lượt lúc 09:00 và mock gửi nó cho tất cả mọi người. API thật trả 422 OFF_GRID.\n\n3. The app must show a message when the slot is taken. How do you get a 409 from the mock?App phải hiện thông báo khi khung giờ đã có người. Làm sao để mock trả 409?\n   Answer: b) Send the header Prefer: code=409\n   The mock keeps no state, so booking twice gives 201 twice. The header asks for the example of that status.VI: Mock không giữ trạng thái nên đặt hai lần thì cả hai lần đều 201. Header đó xin đúng ví dụ của mã trạng thái này.\n\n4. The collection runs against the mock: 10 of 43 assertions are red. Which group do they belong to?Collection chạy vào mock: 10 trong 43 assertion đỏ. Chúng thuộc nhóm nào?\n   Answer: c) Rules and permissions, such as overlap and admin only\n   Shapes and types come from the contract, so those checks are green. Whatever depends on who asks or what happened before needs the real API.VI: Hình dạng và kiểu lấy từ hợp đồng nên các phép kiểm đó xanh. Thứ gì phụ thuộc người hỏi là ai hay trước đó đã xảy ra gì thì cần API thật.\n\n5. \"Admin lists all contains our booking\" is green against the mock. Is that good news?\"Admin lists all contains our booking\" xanh khi chạy với mock. Đó có phải tin tốt không?\n   Answer: d) No: the generated id happens to be 1, the same id the collection saved\n   The mock stores nothing and does not know roles. The ids agree by luck; add an example to the contract and the test is green on purpose.VI: Mock không lưu gì và không biết vai trò. Hai id trùng nhau nhờ may; thêm ví dụ vào hợp đồng thì test xanh có chủ ý.\n\n6. The real API is finished. Now you want to notice when it drifts away from the contract. What do you start?API thật đã xong. Giờ bạn muốn biết khi nó lệch dần khỏi hợp đồng. Bạn chạy cái gì?\n   Answer: d) Prism as a proxy in front of the real API, with the same collection\n   The proxy forwards every request and validates requests and responses against the contract. A renamed field appears as a violation.VI: Proxy chuyển tiếp mọi request và kiểm cả request lẫn phản hồi theo hợp đồng. Một trường bị đổi tên sẽ hiện ra thành vi phạm.\n\n7. The contract with the customer forbids request data in a third-party cloud, and the team wants to review requests in pull requests. Which tool fits best?Hợp đồng với khách cấm đưa dữ liệu request lên đám mây bên thứ ba, và nhóm muốn duyệt request trong pull request. Công cụ nào hợp nhất?\n   Answer: b) Bruno: one .bru text file per request in the repository\n   Bruno keeps everything in the repository and needs no account, and a changed assertion is a one-line diff.VI: Bruno giữ mọi thứ trong repo, không cần tài khoản, và đổi một assertion là diff một dòng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> Nothing in the mock: the contract needs examples</p><p>28:44 really matches ^[0-2][0-9]:[0-5][0-9]$. A mock can only be as realistic as the contract it reads.</p><p><i>VI: 28:44 đúng là khớp ^[0-2][0-9]:[0-5][0-9]$. Mock chỉ giống thật được tới mức hợp đồng nó đọc.</i></p></li><li><p><b>b)</b> It returns the saved example; it does not know the 30-minute rule</p><p>The example in the contract is a 09:00 booking and the mock sends it to everybody. The real API answers 422 OFF_GRID.</p><p><i>VI: Ví dụ trong hợp đồng là một lượt lúc 09:00 và mock gửi nó cho tất cả mọi người. API thật trả 422 OFF_GRID.</i></p></li><li><p><b>b)</b> Send the header <code>Prefer: code=409</code></p><p>The mock keeps no state, so booking twice gives 201 twice. The header asks for the example of that status.</p><p><i>VI: Mock không giữ trạng thái nên đặt hai lần thì cả hai lần đều 201. Header đó xin đúng ví dụ của mã trạng thái này.</i></p></li><li><p><b>c)</b> Rules and permissions, such as overlap and admin only</p><p>Shapes and types come from the contract, so those checks are green. Whatever depends on who asks or what happened before needs the real API.</p><p><i>VI: Hình dạng và kiểu lấy từ hợp đồng nên các phép kiểm đó xanh. Thứ gì phụ thuộc người hỏi là ai hay trước đó đã xảy ra gì thì cần API thật.</i></p></li><li><p><b>d)</b> No: the generated id happens to be 1, the same id the collection saved</p><p>The mock stores nothing and does not know roles. The ids agree by luck; add an example to the contract and the test is green on purpose.</p><p><i>VI: Mock không lưu gì và không biết vai trò. Hai id trùng nhau nhờ may; thêm ví dụ vào hợp đồng thì test xanh có chủ ý.</i></p></li><li><p><b>d)</b> Prism as a proxy in front of the real API, with the same collection</p><p>The proxy forwards every request and validates requests and responses against the contract. A renamed field appears as a violation.</p><p><i>VI: Proxy chuyển tiếp mọi request và kiểm cả request lẫn phản hồi theo hợp đồng. Một trường bị đổi tên sẽ hiện ra thành vi phạm.</i></p></li><li><p><b>b)</b> Bruno: one <code>.bru</code> text file per request in the repository</p><p>Bruno keeps everything in the repository and needs no account, and a changed assertion is a one-line diff.</p><p><i>VI: Bruno giữ mọi thứ trong repo, không cần tài khoản, và đổi một assertion là diff một dòng.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>The contract declares only types and patterns, no examples. The mock answers a booking from the year 1898 that ends at 28:44. What is wrong?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hợp đồng chỉ khai kiểu và pattern, không có ví dụ. Mock trả một lượt đặt năm 1898, kết thúc lúc 28:44. Sai ở đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The clock of the machine is wrong"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The mock has copied the data of another project"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Prism is broken: a mock must never answer with an impossible date"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Nothing in the mock: the contract needs examples"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>28:44 really matches ^[0-2][0-9]:[0-5][0-9]$. A mock can only be as realistic as the contract it reads.</p><p><i>VI: 28:44 đúng là khớp ^[0-2][0-9]:[0-5][0-9]$. Mock chỉ giống thật được tới mức hợp đồng nó đọc.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>You send <code>\"start\": \"09:15\"</code> to the mock. It answers <code>201</code> and the body says 09:00. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn gửi <code>\"start\": \"09:15\"</code> cho mock. Nó trả <code>201</code> và body ghi 09:00. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It rounds the time down to the 30-minute grid, as the real API does for students"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It returns the saved example; it does not know the 30-minute rule"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It read the request wrongly, because the JSON was invalid"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It created the booking and corrected the time"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The example in the contract is a 09:00 booking and the mock sends it to everybody. The real API answers 422 OFF_GRID.</p><p><i>VI: Ví dụ trong hợp đồng là một lượt lúc 09:00 và mock gửi nó cho tất cả mọi người. API thật trả 422 OFF_GRID.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>The app must show a message when the slot is taken. How do you get a <code>409</code> from the mock?</p><p style=\"opacity:.75;font-size:.92em\"><i>App phải hiện thông báo khi khung giờ đã có người. Làm sao để mock trả <code>409</code>?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Wait until two people use the mock at the same time"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Send the header <code>Prefer: code=409</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Send <code>\"status\": 409</code> in the body"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Book the same slot twice"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The mock keeps no state, so booking twice gives 201 twice. The header asks for the example of that status.</p><p><i>VI: Mock không giữ trạng thái nên đặt hai lần thì cả hai lần đều 201. Header đó xin đúng ví dụ của mã trạng thái này.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The collection runs against the mock: 10 of 43 assertions are red. Which group do they belong to?</p><p style=\"opacity:.75;font-size:.92em\"><i>Collection chạy vào mock: 10 trong 43 assertion đỏ. Chúng thuộc nhóm nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Wrong field names and wrong types in the bodies of the answers"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Slow answers of more than 500 ms"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Rules and permissions, such as overlap and admin only"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Requests that the network lost"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Shapes and types come from the contract, so those checks are green. Whatever depends on who asks or what happened before needs the real API.</p><p><i>VI: Hình dạng và kiểu lấy từ hợp đồng nên các phép kiểm đó xanh. Thứ gì phụ thuộc người hỏi là ai hay trước đó đã xảy ra gì thì cần API thật.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>\"Admin lists all contains our booking\" is green against the mock. Is that good news?</p><p style=\"opacity:.75;font-size:.92em\"><i>\"Admin lists all contains our booking\" xanh khi chạy với mock. Đó có phải tin tốt không?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "No: a green test against a mock always means that the test is wrong"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Yes: the mock has stored the booking from the earlier request"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Yes: the mock checked that the caller is an admin"
+              },
+              {
+                "ma": "d",
+                "noiDung": "No: the generated id happens to be 1, the same id the collection saved"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The mock stores nothing and does not know roles. The ids agree by luck; add an example to the contract and the test is green on purpose.</p><p><i>VI: Mock không lưu gì và không biết vai trò. Hai id trùng nhau nhờ may; thêm ví dụ vào hợp đồng thì test xanh có chủ ý.</i></p>"
+          },
+          {
+            "ma": "c6",
+            "de": "<p>The real API is finished. Now you want to notice when it drifts away from the contract. What do you start?</p><p style=\"opacity:.75;font-size:.92em\"><i>API thật đã xong. Giờ bạn muốn biết khi nó lệch dần khỏi hợp đồng. Bạn chạy cái gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The mock again, this time with one example for every status in the contract"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The mock and the real API on the same port"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A second collection without tests"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Prism as a proxy in front of the real API, with the same collection"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The proxy forwards every request and validates requests and responses against the contract. A renamed field appears as a violation.</p><p><i>VI: Proxy chuyển tiếp mọi request và kiểm cả request lẫn phản hồi theo hợp đồng. Một trường bị đổi tên sẽ hiện ra thành vi phạm.</i></p>"
+          },
+          {
+            "ma": "c7",
+            "de": "<p>The contract with the customer forbids request data in a third-party cloud, and the team wants to review requests in pull requests. Which tool fits best?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hợp đồng với khách cấm đưa dữ liệu request lên đám mây bên thứ ba, và nhóm muốn duyệt request trong pull request. Công cụ nào hợp nhất?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Screenshots of the requests in the ticket"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Bruno: one <code>.bru</code> text file per request in the repository"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A public Postman workspace"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A Postman mock server in the cloud, with real data in its examples"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Bruno keeps everything in the repository and needs no account, and a changed assertion is a one-line diff.</p><p><i>VI: Bruno giữ mọi thứ trong repo, không cần tài khoản, và đổi một assertion là diff một dòng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reporting \"all green against the mock\" as if the rules were tested.|||Báo \"chạy với mock xanh hết\" như thể luật đã được kiểm."
+        },
+        {
+          "loi": "Making the mock smarter and smarter until it is a second backend with its own bugs.|||Làm mock thông minh dần tới khi nó thành backend thứ hai với lỗi của riêng nó."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Build a tiny mock server from a contract",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "mock server",
+        "contract",
+        "Prefer: code"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>Write <code>mock(contract, request)</code>, the heart of a mock server. The contract is a shortened form of OpenAPI:</p>\n<pre>{\n  paths: {\n    'POST /api/bookings': {\n      security: true,\n      required: ['lab', 'date', 'start', 'end', 'seats'],\n      examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } },\n    },\n    'GET /api/health': { examples: { 200: { status: 'ok' } } },\n  },\n}</pre>\n<p><code>request</code> has <code>method</code>, <code>path</code>, <code>headers</code> (names in lower case) and sometimes <code>body</code> (an object). Return <code>{ code, body }</code> by these steps, in this order:</p>\n<ol><li>an unknown route: <code>404</code> with <code>{ error: \"NO_ROUTE\" }</code>;</li>\n<li><code>security: true</code> and no <code>authorization</code> header starting with <code>Bearer </code>: the 401 example;</li>\n<li>a header <code>prefer: code=409</code>: the example of that status, if the contract has one;</li>\n<li>a missing required field in the body: the 422 example;</li>\n<li>otherwise the example with the lowest status from 200 to 299.</li></ol>\n<p>Your mock does not read the values of the fields. That is not a mistake; it is what a mock is.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>code is a number.</li>\n  <li>A Prefer code that the contract does not have is ignored.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>mock(contract, request)</code>, phần lõi của một mock server. Hợp đồng là dạng rút gọn của OpenAPI:</p>\n<pre>{\n  paths: {\n    'POST /api/bookings': {\n      security: true,\n      required: ['lab', 'date', 'start', 'end', 'seats'],\n      examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } },\n    },\n    'GET /api/health': { examples: { 200: { status: 'ok' } } },\n  },\n}</pre>\n<p><code>request</code> có <code>method</code>, <code>path</code>, <code>headers</code> (tên viết thường) và đôi khi có <code>body</code> (một object). Trả <code>{ code, body }</code> theo các bước sau, đúng thứ tự:</p>\n<ol><li>route lạ: <code>404</code> với <code>{ error: \"NO_ROUTE\" }</code>;</li>\n<li><code>security: true</code> mà không có header <code>authorization</code> bắt đầu bằng <code>Bearer </code>: ví dụ của 401;</li>\n<li>có header <code>prefer: code=409</code>: ví dụ của mã đó, nếu hợp đồng có;</li>\n<li>body thiếu một trường bắt buộc: ví dụ của 422;</li>\n<li>còn lại: ví dụ có mã nhỏ nhất trong khoảng 200 tới 299.</li></ol>\n<p>Mock của bạn không đọc giá trị các trường. Đó không phải thiếu sót; mock là như thế.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>code là số.</li>\n  <li>Mã trong Prefer mà hợp đồng không có thì bỏ qua.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Bearer x' }, body: { lab: 'BE-201', date: '2026-12-01', start: '09:15', end: '11:00', seats: 20 } })",
+          "output": "{\"code\":201,\"body\":{\"id\":1,\"lab\":\"BE-201\"}}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Write one early return for each step; the order of the returns is the order of the list.|||Mỗi bước là một lệnh return sớm; thứ tự các return chính là thứ tự trong danh sách.",
+        "The keys of an object are strings. Turn the code into a number only when you return it.|||Khoá của object là chuỗi. Chỉ đổi mã thành số lúc trả về."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function mock(contract, request) {\n  const route = contract.paths[request.method + ' ' + request.path];\n  // TODO: unknown route, security, Prefer, required fields\n  return { code: 201, body: route.examples[201] };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function mock(contract, request) {\n  const route = contract.paths[request.method + ' ' + request.path];\n  if (!route) return { code: 404, body: { error: 'NO_ROUTE' } };\n  const headers = request.headers || {};\n  const example = (code) => ({ code: Number(code), body: route.examples[code] });\n\n  if (route.security && !(headers.authorization || '').startsWith('Bearer ')) return example(401);\n\n  const wanted = /code=(\\d{3})/.exec(headers.prefer || '');\n  if (wanted && route.examples[wanted[1]] !== undefined) return example(wanted[1]);\n\n  const body = request.body || {};\n  if ((route.required || []).some((field) => body[field] === undefined)) return example(422);\n\n  const ok = Object.keys(route.examples).map(Number).filter((code) => code >= 200 && code < 300);\n  return example(Math.min(...ok));\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>About fifteen lines are enough for a useful mock, because it only needs the shapes. Compare the first case with the real API: 201 here, 422 OFF_GRID there. That difference is exactly what a collection finds when you switch the base URL from the mock to the backend.</p>",
+      "solutionExplanationHtmlVi": "<p>Chừng mười lăm dòng là đủ cho một mock dùng được, vì nó chỉ cần hình dạng. So ca đầu tiên với API thật: ở đây 201, ở kia 422 OFF_GRID. Đó chính là thứ collection tìm ra khi bạn đổi baseUrl từ mock sang backend.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "09:15 is off the grid, the mock says 201",
+              "vi": "09:15 lệch lưới, mock vẫn trả 201"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Bearer x' }, body: { lab: 'BE-201', date: '2026-12-01', start: '09:15', end: '11:00', seats: 20 } })",
+            "mongDoi": {
+              "code": 201,
+              "body": {
+                "id": 1,
+                "lab": "BE-201"
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Prefer: code=409",
+              "vi": "Prefer: code=409"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Bearer x', prefer: 'code=409' }, body: { lab: 'BE-201', date: '2026-12-01', start: '09:00', end: '11:00', seats: 20 } })",
+            "mongDoi": {
+              "code": 409,
+              "body": {
+                "error": "OVERLAP"
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "No token comes before a bad body",
+              "vi": "Thiếu token được xét trước body sai"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: {}, body: { lab: 'BE-201' } })",
+            "mongDoi": {
+              "code": 401,
+              "body": {
+                "error": "UNAUTHENTICATED"
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Required fields are missing",
+              "vi": "Thiếu trường bắt buộc"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Bearer x' }, body: { lab: 'BE-201', seats: 500 } })",
+            "mongDoi": {
+              "code": 422,
+              "body": {
+                "error": "OFF_GRID"
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'GET', path: '/api/health', headers: {} })",
+            "mongDoi": {
+              "code": 200,
+              "body": {
+                "status": "ok"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Prefer without a token",
+              "vi": "Có Prefer mà không có token"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { prefer: 'code=409' }, body: {} })",
+            "mongDoi": {
+              "code": 401,
+              "body": {
+                "error": "UNAUTHENTICATED"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'GET', path: '/api/login', headers: { prefer: 'code=201' } })",
+            "mongDoi": {
+              "code": 404,
+              "body": {
+                "error": "NO_ROUTE"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Unknown Prefer code; empty values are present values",
+              "vi": "Mã Prefer lạ; giá trị rỗng vẫn là có mặt"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Bearer x', prefer: 'code=418' }, body: { lab: '', date: '', start: '', end: '', seats: 0 } })",
+            "mongDoi": {
+              "code": 201,
+              "body": {
+                "id": 1,
+                "lab": "BE-201"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Two successful examples, no headers at all",
+              "vi": "Hai ví dụ thành công, không có headers"
+            },
+            "goi": "mock({ paths: { 'GET /x': { examples: { 404: { e: 1 }, 204: { n: 1 }, 200: { ok: true } } } } }, { method: 'GET', path: '/x' })",
+            "mongDoi": {
+              "code": 200,
+              "body": {
+                "ok": true
+              }
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking the 30-minute grid in the mock: now there are two implementations of the rule, and they will disagree one day.|||Kiểm lưới 30 phút ngay trong mock: giờ luật có hai bản cài đặt và một ngày nào đó chúng lệch nhau."
+        },
+        {
+          "loi": "Using !body[field] for \"missing\": 0 seats is a wrong value, not a missing one.|||Dùng !body[field] để hỏi \"thiếu\": 0 chỗ là giá trị sai, không phải giá trị thiếu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "HTTPie in a script: = or := ?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "HTTPie",
+        "JSON types",
+        "400 and 422"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>Each row replaces the last part of this command; the lab is free every time and <code>$T</code> is a valid token:<pre>http --ignore-stdin --check-status POST :43180/api/bookings \\\n  \"Authorization:Bearer $T\" lab=BE-501 date=2026-12-02 start=09:00 end=10:00 …</pre>With <code>key=value</code> HTTPie sends a JSON string, with <code>key:=value</code> it sends raw JSON; a later value for the same key wins. What type does <code>seats</code> have in the body, and which status does the API answer?</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi hàng thay phần cuối của lệnh này; lần nào phòng cũng trống và <code>$T</code> là token hợp lệ:<pre>http --ignore-stdin --check-status POST :43180/api/bookings \\\n  \"Authorization:Bearer $T\" lab=BE-501 date=2026-12-02 start=09:00 end=10:00 …</pre>Với <code>key=value</code> HTTPie gửi chuỗi JSON, với <code>key:=value</code> nó gửi JSON thô; cùng một khoá thì giá trị viết sau thắng. <code>seats</code> trong body có kiểu gì, và API trả mã nào?</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Write down the JSON body for each row first; the status follows from it.|||Viết ra body JSON của từng hàng trước; mã trạng thái suy ra từ đó.",
+        "400 means \"I cannot accept this request as written\", 422 means \"I understood it, and it is against a rule\".|||400 nghĩa là \"tôi không nhận được request viết như thế này\", 422 nghĩa là \"tôi hiểu, nhưng nó trái luật\"."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# HTTPie in a script: = or := ?\n\nAnswer in the answer panel (no code needed).\n\n1. Fill in both columns.Điền cả hai cột.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# HTTPie in a script: = or := ? — answer key\n\n1. Fill in both columns.Điền cả hai cột.\n   - r1.kieu: string\n   - r1.st: 400\n   - r2.kieu: number\n   - r2.st: 201\n   - r3.kieu: string\n   - r3.st: 400\n   - r4.kieu: number\n   - r4.st: 400\n   - r5.kieu: number\n   - r5.st: 400\n   - r6.kieu: number\n   - r6.st: 400\n   - r7.kieu: number\n   - r7.st: 422\n   seats=12 sends \"12\": the schema wants a number, so 400. := with quotes that reach HTTPie (the single quotes protect them from the shell) is a string again. 0 and 12.5 are numbers but not allowed values: still 400. An unknown key such as role is refused by the strict schema. 09:15 is well formed and breaks a rule, so it is 422, not 400. The statuses come from running the API.VI: seats=12 gửi \"12\": schema cần số nên 400. := mà ngoặc kép tới được HTTPie (nháy đơn che chúng khỏi shell) thì lại là chuỗi. 0 và 12.5 là số nhưng không phải giá trị cho phép: vẫn 400. Khoá lạ như role bị schema chặt từ chối. 09:15 đúng dạng nhưng trái luật nên là 422, không phải 400. Các mã này do chạy API mà có.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>seats=12 sends \"12\": the schema wants a number, so 400. := with quotes that reach HTTPie (the single quotes protect them from the shell) is a string again. 0 and 12.5 are numbers but not allowed values: still 400. An unknown key such as role is refused by the strict schema. 09:15 is well formed and breaks a rule, so it is 422, not 400. The statuses come from running the API.</p><p><i>VI: seats=12 gửi \"12\": schema cần số nên 400. := mà ngoặc kép tới được HTTPie (nháy đơn che chúng khỏi shell) thì lại là chuỗi. 0 và 12.5 là số nhưng không phải giá trị cho phép: vẫn 400. Khoá lạ như role bị schema chặt từ chối. 09:15 đúng dạng nhưng trái luật nên là 422, không phải 400. Các mã này do chạy API mà có.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Fill in both columns.</p><p style=\"opacity:.75;font-size:.92em\"><i>Điền cả hai cột.</i></p>",
+            "cot": [
+              {
+                "ma": "d",
+                "ten": "end of the command"
+              },
+              {
+                "ma": "kieu",
+                "ten": "type of seats",
+                "luaChon": [
+                  "string",
+                  "number"
+                ]
+              },
+              {
+                "ma": "st",
+                "ten": "status",
+                "luaChon": [
+                  "201",
+                  "400",
+                  "422"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "d": "seats=12"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "d": "seats:=12"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "d": "seats:='\"12\"'"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "d": "seats:=0"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "d": "seats:=12.5"
+                }
+              },
+              {
+                "ma": "r6",
+                "o": {
+                  "d": "role=ADMIN seats:=12"
+                }
+              },
+              {
+                "ma": "r7",
+                "o": {
+                  "d": "start=09:15 seats:=12"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.kieu": "string",
+              "r1.st": "400",
+              "r2.kieu": "number",
+              "r2.st": "201",
+              "r3.kieu": "string",
+              "r3.st": "400",
+              "r4.kieu": "number",
+              "r4.st": "400",
+              "r5.kieu": "number",
+              "r5.st": "400",
+              "r6.kieu": "number",
+              "r6.st": "400",
+              "r7.kieu": "number",
+              "r7.st": "422"
+            },
+            "giaiThich": "<p>seats=12 sends \"12\": the schema wants a number, so 400. := with quotes that reach HTTPie (the single quotes protect them from the shell) is a string again. 0 and 12.5 are numbers but not allowed values: still 400. An unknown key such as role is refused by the strict schema. 09:15 is well formed and breaks a rule, so it is 422, not 400. The statuses come from running the API.</p><p><i>VI: seats=12 gửi \"12\": schema cần số nên 400. := mà ngoặc kép tới được HTTPie (nháy đơn che chúng khỏi shell) thì lại là chuỗi. 0 và 12.5 là số nhưng không phải giá trị cho phép: vẫn 400. Khoá lạ như role bị schema chặt từ chối. 09:15 đúng dạng nhưng trái luật nên là 422, không phải 400. Các mã này do chạy API mà có.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking that := only matters for true and false. Every number needs it, too.|||Tưởng := chỉ cần cho true và false. Mọi con số cũng cần nó."
+        },
+        {
+          "loi": "Forgetting --ignore-stdin in CI: HTTPie then refuses to mix the body from stdin with key=value.|||Quên --ignore-stdin trong CI: HTTPie sẽ từ chối trộn body từ stdin với key=value."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

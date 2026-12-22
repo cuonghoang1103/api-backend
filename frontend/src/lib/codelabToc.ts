@@ -244,15 +244,15 @@ export interface ModuleToc {
 }
 
 /**
- * Số chương của một module. Ưu tiên tên "N.M …" (vd "2.1 HTML là gì" ⇒ 2); track
+ * Số chương của một module. Ưu tiên tên "N.M …" (vd "2.1 HTML là gì" ⇒ 2; chương chèn "10B.1 …" ⇒ 10); track
  * luyện tập (`*-practice`) còn được đọc từ slug `wf-3-3-flexbox` / `fer202-6-ex16-…`.
  * Không xác định ⇒ null.
  */
 export function soChuongCuaModule(m: Pick<ModuleToc, 'name' | 'slug'>, trackSlug = ''): number | null {
-  const ten = /^\s*(\d{1,2})\.(\d{1,2})\b/.exec(m.name || '');
+  const ten = /^\s*(\d{1,2})[A-Z]?\.(\d{1,2})\b/.exec(m.name || '');
   if (ten) return Number(ten[1]);
   if (trackSlug.endsWith('-practice')) {
-    const s = /^[a-z][a-z0-9]*-(\d{1,2})-/.exec(m.slug || '');
+    const s = /^[a-z][a-z0-9]*-(\d{1,2})[a-z]?-/.exec(m.slug || '');
     if (s) return Number(s[1]);
   }
   return null;
@@ -260,18 +260,18 @@ export function soChuongCuaModule(m: Pick<ModuleToc, 'name' | 'slug'>, trackSlug
 
 /** Số chương của một slug bài học/module (`wf-3-0-slides` ⇒ 3) — dùng cho bộ "cả chương". */
 export function soChuongTuSlug(slug: string): number | null {
-  const s = /^[a-z][a-z0-9]*-(\d{1,2})-/.exec(slug || '');
+  const s = /^[a-z][a-z0-9]*-(\d{1,2})[a-z]?-/.exec(slug || '');
   return s ? Number(s[1]) : null;
 }
 
 /** "3.3 Flexbox: …" ⇒ "Flexbox: …" (số thứ tự hiện riêng ở cột trái). Không có số ⇒ giữ nguyên. */
 export function tenBoSo(name: string): string {
-  return (name || '').replace(/^\s*\d{1,2}\.\d{1,2}\s*[—–:.-]?\s*/, '') || name;
+  return (name || '').replace(/^\s*\d{1,2}[A-Z]?\.\d{1,2}\s*[—–:.-]?\s*/, '') || name;
 }
 
 /** "3.3" của "3.3 Flexbox" — null nếu tên không đánh số. */
 export function soBaiTrongTen(name: string): string | null {
-  const m = /^\s*(\d{1,2}\.\d{1,2})\b/.exec(name || '');
+  const m = /^\s*(\d{1,2}[A-Z]?\.\d{1,2})\b/.exec(name || '');
   return m ? m[1] : null;
 }
 

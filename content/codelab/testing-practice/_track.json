@@ -304,6 +304,48 @@
       "description": "Lab 10: đặt lịch hằng tuần viết test trước, phí câu lạc bộ được ghim rồi refactor — 9 đột biến. Chấm đột biến ngay trong trình duyệt."
     },
     {
+      "slug": "tst-10b-1-collection-bien",
+      "name": "10B.1 Postman from zero: collections, environments, scopes",
+      "level": "INTERMEDIATE",
+      "description": "Collection, environment và năm tầng biến: đặt gì ở đâu, giá trị nào thật sự được gửi, viết replaceIn, dò địa chỉ máy chủ gõ tay trong collection của khách."
+    },
+    {
+      "slug": "tst-10b-2-test-script",
+      "name": "10B.2 Test scripts: pm.test, Chai and seven traps",
+      "level": "INTERMEDIATE",
+      "description": "Viết test script Postman thật và chấm ngay trên web: Create booking, danh sách admin, test IDOR không xanh nhờ may mắn, tám test xanh/đỏ/không chạy."
+    },
+    {
+      "slug": "tst-10b-3-xac-thuc",
+      "name": "10B.3 APIs behind authentication: refresh, forged tokens, leaks",
+      "level": "ADVANCED",
+      "description": "Token hết hạn giữa lượt chạy, bốn token API phải từ chối, client credentials, quét báo cáo tìm bí mật bị lộ."
+    },
+    {
+      "slug": "tst-10b-4-du-lieu",
+      "name": "10B.4 Data-driven tests: boundaries from a table",
+      "level": "ADVANCED",
+      "description": "Bảng giá trị biên, đọc CSV có BOM và ngoặc kép, bẫy \"{{seats}}\", viết tệp dữ liệu bắt chín lỗi biên."
+    },
+    {
+      "slug": "tst-10b-5-newman-ci",
+      "name": "10B.5 Newman in CI: flags, exit codes, JUnit",
+      "level": "ADVANCED",
+      "description": "Cờ và mã thoát của Newman, thứ tự job CI, mô phỏng --bail và --folder, đọc JUnit tìm nguyên nhân đầu tiên."
+    },
+    {
+      "slug": "tst-10b-6-mock-cong-cu",
+      "name": "10B.6 Mock servers and other tools",
+      "level": "ADVANCED",
+      "description": "Mock nói được gì và không nói được gì, tự viết một mock từ hợp đồng, HTTPie = hay :=."
+    },
+    {
+      "slug": "tst-10b-7-lab-postman",
+      "name": "10B.7 Lab: a collection that catches planted bugs",
+      "level": "ADVANCED",
+      "description": "Lab 10B ngay trên trình duyệt: bắt đủ 8 lỗi của bài, rồi 7 lỗi nữa chỉ từ lời than của người dùng."
+    },
+    {
       "slug": "tst-11-1-ke-hoach",
       "name": "11.1 A traceability matrix that tells the truth",
       "level": "ADVANCED",

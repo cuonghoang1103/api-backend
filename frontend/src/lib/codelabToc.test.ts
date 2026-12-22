@@ -29,6 +29,9 @@ describe('soChuongCuaModule', () => {
   it('đọc từ tên "N.M …"', () => {
     assert.equal(soChuongCuaModule({ name: '2.1 HTML là gì', slug: 'x' }), 2);
     assert.equal(soChuongCuaModule({ name: '12.3 Grid nâng cao', slug: 'x' }), 12);
+    // chương chèn (Testing 10B): thuộc chương 10, số bài hiện nguyên "10B.1"
+    assert.equal(soChuongCuaModule({ name: '10B.1 Postman from zero', slug: 'tst-10b-1-collection-bien' }, 'testing-practice'), 10);
+    assert.equal(tenBoSo('10B.1 Postman from zero'), 'Postman from zero');
   });
   it('track *-practice: lùi về slug khi tên không đánh số', () => {
     assert.equal(soChuongCuaModule({ name: 'Bài 16: Event handling', slug: 'fer202-6-ex16-event-handling' }, 'fer202-practice'), 6);

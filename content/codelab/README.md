@@ -249,6 +249,14 @@ tests: {
   `npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track testing-practice [--app]`. Đề `manual`: kiểm thật `cham-tai-may.mjs` trên một
   bản sao `_labflow-lite` đã `npm ci` (lời giải N/N exit 0, khởi đầu xanh nhưng exit 1).
 
+### 3d″. Chương 10B của khoá Testing — script Postman chấm trên web (23/12/2026)
+- `testing-practice/nguon/_postman/newman.js` = Newman thu gọn chạy trên máy chấm `mutation` (API `pm` thật: test, expect kiểu Chai, response, năm tầng
+  biến, sendRequest, iterationData, lỗi script được tính như Newman); `_postman/api.js` = API LabFlow Lite trong bộ nhớ. Đề dựng bằng `dePm()` (`nguon/_pm.mjs`).
+- Sửa một trong hai tệp đó ⇒ chạy `node content/codelab/testing-practice/nguon/_postman/_doi-chieu.mjs`: chạy collection THẬT của khoá rồi so với số đo bằng
+  Newman 6.2.3 trong bài (42/42 · Lab 4/8, 6/8, 8/8 · DDT 15/15, 12 đỏ, 7 đỏ · token 2 giây · bảng tám test).
+- `_chung/saiMauJs.mjs › soatSaiMau(de, sai)`: đề `js` kèm bài làm SAI mẫu, máy chấm không bắt được thì bộ dựng ném lỗi.
+- `codelab-kiem-noi-dung.mjs --chi <tiền tố>`: soát thêm chữ của đề mới (HTML lọt vào cột chữ thường, `<` chưa escape trong Lỗi hay gặp, gạch ngang dài).
+
 ## 3e. Máy chấm TypeScript (`loai: 'ts'`, 01/11/2026) — khoá TypeScript
 
 - Nguồn đề = của KHOÁ: `content/courses/typescript/_de-codelab-ts.json` (máy chấm mẫu của khoá: `scripts/ts/kiem-de-ts.mjs`, tsc 7.0.2 + Node 22).

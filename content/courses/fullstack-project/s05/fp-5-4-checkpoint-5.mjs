@@ -510,7 +510,7 @@ ${BANG_EN}
 <div class="out">${OUT_GIT}</div>
 <p>Six commits on <code>ch5/binh-luan</code>, a README section "Quyết định Chương 5", merged with <code>--no-ff</code> so <code>main</code> reads one line per chapter, tagged <code>ch5</code>. Lab containers stopped and removed (with their volumes).</p>
 
-${spring(false, 'In a Spring project the same checkpoint is a <code>@SpringBootTest</code> with Testcontainers: insert the tie case with <code>JdbcTemplate</code>, walk your keyset endpoint with <code>TestRestTemplate</code>/<code>MockMvc</code>, count statements with Hibernate statistics (<code>getPrepareStatementCount()</code>) for 5 and 50 items, and assert every error body is a <code>ProblemDetail</code>.', [
+${spring(false, 'In a Spring project the same checkpoint is a <code>@SpringBootTest</code> with Testcontainers: insert the tie case with <code>JdbcTemplate</code>, walk your keyset endpoint with <code>TestRestTemplate</code>/<code>MockMvc</code> (Spring Boot 4 only creates them if you add <code>@AutoConfigureTestRestTemplate</code> or <code>@AutoConfigureMockMvc</code>), count statements with Hibernate statistics (<code>getPrepareStatementCount()</code>) for 5 and 50 items, and assert every error body is a <code>ProblemDetail</code>.', [
   ['sb-11-4-testcontainers', 'Spring Boot 11.4 — Testcontainers: tests against a real database'],
   ['sb-7-1-n-cong-1', 'Spring Boot 7.1 — The N+1 problem: detect and fix'],
 ])}
@@ -608,7 +608,7 @@ ${BANG_VI}
 <div class="out">${OUT_GIT}</div>
 <p>Sáu commit trên <code>ch5/binh-luan</code>, một mục README "Quyết định Chương 5", merge bằng <code>--no-ff</code> để <code>main</code> đọc mỗi chương một dòng, gắn tag <code>ch5</code>. Container lab đã dừng và xoá (kèm volume).</p>
 
-${spring(false, 'Trong dự án Spring, checkpoint này là một <code>@SpringBootTest</code> với Testcontainers: chèn ca trùng giờ bằng <code>JdbcTemplate</code>, đi hết endpoint keyset bằng <code>TestRestTemplate</code>/<code>MockMvc</code>, đếm câu lệnh bằng Hibernate statistics (<code>getPrepareStatementCount()</code>) cho 5 và 50 phần tử, và khẳng định mọi thân lỗi là <code>ProblemDetail</code>.', [
+${spring(false, 'Trong dự án Spring, checkpoint này là một <code>@SpringBootTest</code> với Testcontainers: chèn ca trùng giờ bằng <code>JdbcTemplate</code>, đi hết endpoint keyset bằng <code>TestRestTemplate</code>/<code>MockMvc</code> (Spring Boot 4 chỉ tạo hai thứ này khi bạn thêm <code>@AutoConfigureTestRestTemplate</code> hoặc <code>@AutoConfigureMockMvc</code>), đếm câu lệnh bằng Hibernate statistics (<code>getPrepareStatementCount()</code>) cho 5 và 50 phần tử, và khẳng định mọi thân lỗi là <code>ProblemDetail</code>.', [
   ['sb-11-4-testcontainers', 'Spring Boot 11.4 — Testcontainers: test với CSDL thật'],
   ['sb-7-1-n-cong-1', 'Spring Boot 7.1 — Vấn đề N+1: phát hiện và sửa'],
 ])}

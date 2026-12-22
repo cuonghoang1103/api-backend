@@ -4618,7 +4618,7 @@ Kiem tra lo email/key trong log: false</div>
 import OpenAI from 'openai';
 import Anthropic from '@anthropic-ai/sdk';
 
-// Explicit timeout (well below Cloudflare ~100s) and maxRetries: 0 if your wrapper owns failover/retries
+// Explicit timeout (well below Cloudflare's default 125 s) and maxRetries: 0 if your wrapper owns failover/retries
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
   timeout: 25_000,
@@ -5645,7 +5645,7 @@ Kiem tra lo email/key trong log: false</div>
 import OpenAI from 'openai';
 import Anthropic from '@anthropic-ai/sdk';
 
-// Đặt timeout rõ ràng (thấp hơn nhiều ngưỡng ~100 giây của Cloudflare) và maxRetries: 0 khi bạn tự điều phối
+// Đặt timeout rõ ràng (thấp hơn nhiều ngưỡng mặc định 125 giây của Cloudflare) và maxRetries: 0 khi bạn tự điều phối
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
   timeout: 25_000,

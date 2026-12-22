@@ -75,7 +75,7 @@ const E2 = tinh({
     { o: { s: 'Nothing listens on the upstream port' }, a: { c: '502', k: 'is the backend process running and listening?' } },
     { o: { s: 'The backend takes 3 s, the proxy waits 1 s' }, a: { c: '504', k: 'how long does the backend take (TTFB)?' } },
     { o: { s: 'Every backend failed its health check' }, a: { c: '503', k: 'how many backends are healthy right now?' } },
-    { o: { s: 'Cloudflare waited about 100 s for the origin' }, a: { c: '524', k: 'does the request finish within the edge limit?' } },
+    { o: { s: 'Cloudflare waited 125 s for the origin' }, a: { c: '524', k: 'does the request finish within the edge limit?' } },
   ], ['502 = the proxy could not get a valid answer (dead, crashed, wrong port); 504 = it connected but the answer was too slow; 503 = there was no healthy capacity to send it to; 524 = Cloudflare\'s own edge timeout. Reading the code first tells you which team and which log to open.', '502 = proxy không lấy được câu trả lời hợp lệ (chết, sập, sai cổng); 504 = đã nối được nhưng trả lời quá chậm; 503 = không còn năng lực khoẻ mạnh nào để gửi tới; 524 = timeout riêng ở biên của Cloudflare. Đọc mã trước cho bạn biết đội nào và log nào cần mở.'])],
   goiY: ['Too slow and absent are different failures.', '524 is specific to Cloudflare.'],
   loiHayGap: ['Restarting a healthy backend because of a 504 caused by a slow query.', 'Calling every 5xx "the server is down".'],

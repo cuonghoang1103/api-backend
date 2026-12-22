@@ -6613,14 +6613,14 @@ Che do Read-Only: BAT (mac dinh)
 
 <p>In production behind <code>nginx</code>, you pair application-level timeout budgets with reverse-proxy timeout bounds and stale-cache fallback for public GET endpoints <em>(this snippet does not run in this lesson because <code>nginx</code> is not installed on the authoring host; equivalent timeout and stale read-only behavior was verified live in Demo 2 and Demo 3 above)</em>:</p>
 
-<pre><code class="language-text"># Reference nginx config — timeout budget strictly under Cloudflare's ~100s 524 ceiling
+<pre><code class="language-text"># Reference nginx config — timeout budget strictly under Cloudflare's 125s 524 ceiling
 # + serving stale cached GET responses if origin Express returns 5xx or times out
 proxy_cache_path /var/cache/nginx/labflow levels=1:2 keys_zone=rooms_cache:10m max_size=256m inactive=10m;
 
 location = /api/rooms {
     proxy_pass http://labflow_express;
     proxy_connect_timeout 2s;
-    proxy_read_timeout    8s;      # strictly below Cloudflare ~100s and user patience
+    proxy_read_timeout    8s;      # strictly below Cloudflare 125s and user patience
     proxy_cache           rooms_cache;
     proxy_cache_valid     200 10s;
     proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
@@ -6647,7 +6647,7 @@ location = /api/rooms {
 <tr><th>ID</th><th>Dependency</th><th>Type</th><th>Tier affected</th><th>Timeout budget</th><th>Fallback / Design around failure</th></tr>
 </thead>
 <tbody>
-<tr><td><code>DEP-01</code></td><td>Cloudflare DNS &amp; Proxy</td><td><code>HARD</code></td><td>Tier 0, 1, 2</td><td>Edge layer (~100s 524 cap)</td><td>Keep direct-origin runbook / backup DNS-only subdomain for emergency bypass if edge proxy fails (lesson from Cloudflare 18/11/2025).</td></tr>
+<tr><td><code>DEP-01</code></td><td>Cloudflare DNS &amp; Proxy</td><td><code>HARD</code></td><td>Tier 0, 1, 2</td><td>Edge layer (125s 524 cap)</td><td>Keep direct-origin runbook / backup DNS-only subdomain for emergency bypass if edge proxy fails (lesson from Cloudflare 18/11/2025).</td></tr>
 <tr><td><code>DEP-02</code></td><td>PostgreSQL Primary</td><td><code>HARD</code></td><td>Tier 0 (writes — strictly <code>HARD</code>); Tier 1 reads can degrade to snapshot</td><td>1,500 ms</td><td>Writes fail fast with <code>503 READ_ONLY_MODE</code>; reads fall back to Redis snapshot (only softens DB for the read journey, never for Tier 0 writes); upgrade to Managed Multi-AZ when 99.9% Tier 0 is committed.</td></tr>
 <tr><td><code>DEP-03</code></td><td>Express + nginx Origin</td><td><code>HARD</code></td><td>Tier 0, 1, 2</td><td>Outer app handler</td><td>Build image off-host, pre-push startup check, post-deploy smoke-test, fast rollback; scale to 2 nodes behind LB to remove SPOF.</td></tr>
 <tr><td><code>DEP-04</code></td><td>Redis (Cache &amp; Snapshot)</td><td><code>SOFT</code></td><td>Tier 0, 1</td><td>80 ms</td><td>Fail-open to PostgreSQL (with rate limit protection) so a Redis restart never returns <code>500</code> on room browsing.</td></tr>
@@ -6755,7 +6755,7 @@ Tong so canh bao phat hien: 4</div>
 </li>
 <li><strong>[Mid-level, 2–3 years] “Design a timeout and failover strategy for an API that sits behind Cloudflare and calls two external gateways plus PostgreSQL.”</strong>
   <ul>
-  <li><em>Strong sample answer:</em> First set an end-to-end timeout budget strictly beneath Cloudflare’s ~100s 524 limit and the user’s patience — e.g., nginx 8s, Express overall budget 6s, PostgreSQL query 1.5s, each external gateway attempt 1.5s with at most one failover attempt so worst-case latency stays under 5s, propagating remaining time via <code>AbortSignal.any</code>. Add a circuit breaker per gateway that opens on <code>5xx</code>/timeouts and auth failures (<code>401</code>/<code>403</code>) with periodic half-open probes, while never tripping on user <code>400</code>/<code>422</code> errors and handling <code>429</code> with per-turn failover plus <code>Retry-After</code> backoff rather than a global trip. For long AI workloads that exceed synchronous budgets, switch to streaming or async queues.</li>
+  <li><em>Strong sample answer:</em> First set an end-to-end timeout budget strictly beneath Cloudflare’s 125s 524 limit and the user’s patience — e.g., nginx 8s, Express overall budget 6s, PostgreSQL query 1.5s, each external gateway attempt 1.5s with at most one failover attempt so worst-case latency stays under 5s, propagating remaining time via <code>AbortSignal.any</code>. Add a circuit breaker per gateway that opens on <code>5xx</code>/timeouts and auth failures (<code>401</code>/<code>403</code>) with periodic half-open probes, while never tripping on user <code>400</code>/<code>422</code> errors and handling <code>429</code> with per-turn failover plus <code>Retry-After</code> backoff rather than a global trip. For long AI workloads that exceed synchronous budgets, switch to streaming or async queues.</li>
   <li><em>Follow-up “Why?” question:</em> “What happens if your inner timeout is longer than nginx’s timeout?” (Answer: nginx cuts the connection and returns <code>504</code>, the user retries, while Express keeps running the abandoned “zombie” request and holds DB locks/connections — amplifying load during an incident.)</li>
   <li><em>Common mistake:</em> Putting 5 retries with exponential backoff on a synchronous HTTP dependency, making worst-case latency 30+ seconds and triggering cascading timeouts at the edge.</li>
   </ul>
@@ -6797,7 +6797,7 @@ Tong so canh bao phat hien: 4</div>
 <li>A provider’s SLA is a commercial refund formula paid in small next-month service credits with strict exclusions — it never restores lost uptime or revenue.</li>
 <li>Always compute your <strong>remaining self-budget</strong> (<code>Budget_target − Budget_hard_deps</code>): four 99.95% hard dependencies in series leave negative minutes against a 99.9% SLO before your own code even runs.</li>
 <li>A soft dependency without a tight timeout, concurrency bulkhead, and verified fallback silently turns into a hard dependency during a grey failure (proven live: <code>16.7%</code> vs. <code>100.0%</code> SLI).</li>
-<li>Design around provider outages with four levers: strict end-to-end timeout budgets (well below Cloudflare’s ~100s <code>524</code> cap), multi-provider failover with smart auth/5xx circuit breakers, honest Redis-backed read-only mode, and async queues for side effects.</li>
+<li>Design around provider outages with four levers: strict end-to-end timeout budgets (well below Cloudflare’s 125s <code>524</code> cap), multi-provider failover with smart auth/5xx circuit breakers, honest Redis-backed read-only mode, and async queues for side effects.</li>
 <li>Watch for hidden transitive dependencies (AWS <code>us-east-1</code> Oct 2025) and circular recovery dependencies (Meta Oct 2021; Cloudflare Nov 2025 status page) by keeping out-of-band tools on an independent failure domain.</li>
 <li>Maintain LabFlow’s Dependency Register as auditable code in Git — so every single-VPS SPOF, shared-fate cluster, and accidental synchronous third-party call shows up before registration day.</li>
 </ul>
@@ -7154,14 +7154,14 @@ Che do Read-Only: BAT (mac dinh)
 
 <p>Trên máy chủ thật đứng sau <code>nginx</code>, bạn ghép ngân sách timeout trong mã ứng dụng với giới hạn timeout ở proxy ngược và cơ chế phục vụ bản đệm cũ cho các route GET công khai <em>(đoạn này không chạy trong bài — máy soạn không cài <code>nginx</code>; hành vi timeout và chế độ chỉ đọc tương đương đã chạy thật ở Demo 2 và Demo 3 phía trên)</em>:</p>
 
-<pre><code class="language-text"># Cau hinh nginx tham khao — timeout nam chat duoi tran ~100s 524 cua Cloudflare
+<pre><code class="language-text"># Cau hinh nginx tham khao — timeout nam chat duoi tran 125s 524 cua Cloudflare
 # + phuc vu ban dem cu (stale) neu Express goc tra 5xx hoac het gio
 proxy_cache_path /var/cache/nginx/labflow levels=1:2 keys_zone=rooms_cache:10m max_size=256m inactive=10m;
 
 location = /api/rooms {
     proxy_pass http://labflow_express;
     proxy_connect_timeout 2s;
-    proxy_read_timeout    8s;      # nho hon han tran ~100s Cloudflare va nguong kien nhan nguoi dung
+    proxy_read_timeout    8s;      # nho hon han tran 125s Cloudflare va nguong kien nhan nguoi dung
     proxy_cache           rooms_cache;
     proxy_cache_valid     200 10s;
     proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
@@ -7188,7 +7188,7 @@ location = /api/rooms {
 <tr><th>Mã</th><th>Phụ thuộc</th><th>Loại</th><th>Hành trình ảnh hưởng</th><th>Ngân sách Timeout</th><th>Phương án dự phòng / né khi chết</th></tr>
 </thead>
 <tbody>
-<tr><td><code>DEP-01</code></td><td>Cloudflare DNS &amp; Proxy</td><td><code>HARD</code></td><td>Tier 0, 1, 2</td><td>Lớp biên (trần <code>524</code> ~100s)</td><td>Giữ runbook tên miền phụ DNS-only để đi thẳng origin khi khẩn cấp nếu proxy biên gặp sự cố (bài học Cloudflare 18/11/2025).</td></tr>
+<tr><td><code>DEP-01</code></td><td>Cloudflare DNS &amp; Proxy</td><td><code>HARD</code></td><td>Tier 0, 1, 2</td><td>Lớp biên (trần <code>524</code> 125 giây)</td><td>Giữ runbook tên miền phụ DNS-only để đi thẳng origin khi khẩn cấp nếu proxy biên gặp sự cố (bài học Cloudflare 18/11/2025).</td></tr>
 <tr><td><code>DEP-02</code></td><td>PostgreSQL chính</td><td><code>HARD</code></td><td>Tier 0 (ghi — luôn <code>HARD</code>); Tier 1 (đọc lùi sang bản chụp)</td><td>1.500 ms</td><td>Ghi trả nhanh <code>503 READ_ONLY_MODE</code>; đọc lùi sang bản chụp Redis (chỉ làm DB thành mềm cho riêng hành trình đọc, tuyệt đối không làm mềm lệnh ghi Tier 0); nâng lên Managed Multi-AZ khi cam kết 99,9% cho Tier 0.</td></tr>
 <tr><td><code>DEP-03</code></td><td>Express + nginx (máy chủ gốc)</td><td><code>HARD</code></td><td>Tier 0, 1, 2</td><td>Lớp ứng dụng ngoài</td><td>Build ảnh ngoài VPS, kiểm khởi động trước khi đẩy, smoke-test sau deploy, rollback nhanh; lên 2 node sau LB để xoá SPOF.</td></tr>
 <tr><td><code>DEP-04</code></td><td>Redis (Bộ đệm &amp; Bản chụp)</td><td><code>SOFT</code></td><td>Tier 0, 1</td><td>80 ms</td><td>Fail-open rẽ sang PostgreSQL (có giới hạn tần suất bảo vệ) để Redis khởi động lại không làm trang xem phòng báo <code>500</code>.</td></tr>
@@ -7296,7 +7296,7 @@ Tong so canh bao phat hien: 4</div>
 </li>
 <li><strong>[Mid-level, 2–3 năm] “Hãy thiết kế chiến lược timeout và dự phòng cho một API đứng sau Cloudflare, gọi ra hai cổng dịch vụ ngoài và PostgreSQL.”</strong>
   <ul>
-  <li><em>Câu trả lời mẫu ngắn:</em> Đầu tiên lập ngân sách timeout đầu–cuối nằm gọn dưới trần ~100 giây lỗi <code>524</code> của Cloudflare và ngưỡng kiên nhẫn người dùng — ví dụ nginx 8 giây, ngân sách tổng Express 6 giây, truy vấn PostgreSQL 1,5 giây, mỗi lượt gọi cổng ngoài 1,5 giây và tối đa 1 lần chuyển dự phòng để tổng trường hợp xấu nhất vẫn dưới 5 giây, kèm truyền thời hạn còn lại bằng <code>AbortSignal.any</code>. Thêm cầu dao cho từng cổng mở khi gặp <code>5xx</code>/timeout và lỗi xác thực (<code>401</code>/<code>403</code>) kèm dò lại định kỳ, nhưng tuyệt đối không mở cầu dao vì lỗi <code>400</code>/<code>422</code> do người dùng gửi sai và không mở cầu dao toàn cục khi gặp <code>429</code> (chỉ chuyển cổng cho lượt đó + backoff theo <code>Retry-After</code>). Các tác vụ AI dài quá ngân sách đồng bộ phải tách sang stream hoặc hàng đợi chạy nền.</li>
+  <li><em>Câu trả lời mẫu ngắn:</em> Đầu tiên lập ngân sách timeout đầu–cuối nằm gọn dưới trần 125 giây lỗi <code>524</code> của Cloudflare và ngưỡng kiên nhẫn người dùng — ví dụ nginx 8 giây, ngân sách tổng Express 6 giây, truy vấn PostgreSQL 1,5 giây, mỗi lượt gọi cổng ngoài 1,5 giây và tối đa 1 lần chuyển dự phòng để tổng trường hợp xấu nhất vẫn dưới 5 giây, kèm truyền thời hạn còn lại bằng <code>AbortSignal.any</code>. Thêm cầu dao cho từng cổng mở khi gặp <code>5xx</code>/timeout và lỗi xác thực (<code>401</code>/<code>403</code>) kèm dò lại định kỳ, nhưng tuyệt đối không mở cầu dao vì lỗi <code>400</code>/<code>422</code> do người dùng gửi sai và không mở cầu dao toàn cục khi gặp <code>429</code> (chỉ chuyển cổng cho lượt đó + backoff theo <code>Retry-After</code>). Các tác vụ AI dài quá ngân sách đồng bộ phải tách sang stream hoặc hàng đợi chạy nền.</li>
   <li><em>Câu đào sâu “vì sao?”:</em> “Chuyện gì xảy ra nếu timeout trong Express dài hơn timeout của nginx?” (Trả lời: nginx ngắt kết nối trả <code>504</code>, người dùng bấm F5 gọi lại, còn Express vẫn chạy tiếp yêu cầu xác sống và giữ khoá CSDL — làm tải nhân lên đúng lúc hệ thống đang yếu.)</li>
   <li><em>Lỗi trả lời hay gặp:</em> Đặt thử lại 5 lần lùi dần theo cấp số nhân ngay trên luồng HTTP đồng bộ, đẩy độ trễ lên hơn 30 giây và gây bão timeout ở biên.</li>
   </ul>
@@ -7338,7 +7338,7 @@ Tong so canh bao phat hien: 4</div>
 <li>SLA của nhà cung cấp là công thức hoàn tín dụng tháng sau kèm nhiều điều khoản loại trừ — nó không bao giờ trả lại uptime hay doanh thu đã mất.</li>
 <li>Luôn tính <strong>ngân sách tự lo còn lại</strong> (<code>Budget_target − Budget_hard_deps</code>): bốn phụ thuộc cứng 99,95% mắc nối tiếp đã khiến ngân sách tự lo của mục tiêu 99,9% bị âm trước cả khi mã của bạn có lỗi.</li>
 <li>Một phụ thuộc mềm thiếu timeout chặt, vách ngăn đồng thời (bulkhead) và fallback đã kiểm chứng sẽ âm thầm biến thành phụ thuộc cứng khi hỏng xám (đo thật: <code>16,7%</code> so với <code>100,0%</code> SLI).</li>
-<li>Bốn đòn bẩy thiết kế né phụ thuộc chết: ngân sách timeout chặt (dưới trần <code>524</code> ~100s của Cloudflare), dự phòng đa cổng có cầu dao phân biệt 401/403 và 5xx, chế độ chỉ đọc từ bản chụp Redis thật, và đẩy tác vụ phụ ra hàng đợi bất đồng bộ.</li>
+<li>Bốn đòn bẩy thiết kế né phụ thuộc chết: ngân sách timeout chặt (dưới trần <code>524</code> 125 giây của Cloudflare), dự phòng đa cổng có cầu dao phân biệt 401/403 và 5xx, chế độ chỉ đọc từ bản chụp Redis thật, và đẩy tác vụ phụ ra hàng đợi bất đồng bộ.</li>
 <li>Cảnh giác phụ thuộc bắc cầu ẩn (AWS <code>us-east-1</code> 10/2025) và phụ thuộc vòng tròn ở công cụ cứu hộ (Meta 10/2021; trang trạng thái Cloudflare 11/2025) bằng cách tách công cụ ngoài băng sang miền lỗi độc lập.</li>
 <li>Giữ Bảng phụ thuộc vận hành của LabFlow dưới dạng mã kiểm toán được trong Git để mọi SPOF trên 1 VPS, nhóm chung số phận và lời gọi đồng bộ lén lút đều bị lộ trước ngày cao điểm.</li>
 </ul>

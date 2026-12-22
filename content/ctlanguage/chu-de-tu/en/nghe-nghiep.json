@@ -104,7 +104,7 @@
     {"chu":"tailor","doc":"/ˈteɪlə(r)/","nghia":"thợ may","loai":"n","cap":"B1","capUoc":true,"nhom":"Dịch vụ","viDu":"The tailor made me a new suit.","viDuNghia":"Thợ may may cho tôi một bộ vest mới.","anh":"sewing-needle"},
     {"chu":"makeup artist","doc":"/ˈmeɪkʌp ˈɑːtɪst/","nghia":"chuyên viên trang điểm","loai":"phr","cap":"B1","capUoc":true,"nhom":"Dịch vụ"},
     {"chu":"truck driver","doc":"/trʌk ˈdraɪvə(r)/","nghia":"tài xế xe tải","loai":"phr","cap":"A2","capUoc":true,"nhom":"Dịch vụ"},
-    {"chu":"welder","doc":"/ˈweldə(r)/","nghia":"thợ hàn","loai":"n","cap":"C1","capUoc":true,"nhom":"Kỹ thuật & sản xuất"},
+    {"chu":"welder","doc":"/ˈweldə(r)/","nghia":"thợ hàn","loai":"n","cap":"C1","capUoc":true,"nhom":"Kỹ thuật & sản xuất","anh":"ai-tu-tho-han-e2ac"},
     {"chu":"fisherman","doc":"/ˈfɪʃəmən/","nghia":"ngư dân","loai":"n","cap":"A2","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"My grandfather was a fisherman.","viDuNghia":"Ông tôi từng là ngư dân.","anh":"fishing-pole"},
     {"chu":"software engineer","doc":"/ˈsɒftweər ˌendʒɪˈnɪə(r)/","nghia":"kỹ sư phần mềm","loai":"phr","cap":"B1","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"He works as a software engineer in Hanoi.","viDuNghia":"Anh ấy làm kỹ sư phần mềm ở Hà Nội."},
     {"chu":"author","doc":"/ˈɔːθə(r)/","nghia":"tác giả","loai":"n","cap":"B1","capUoc":true,"nhom":"Nghệ thuật & truyền thông","anh":"writing-hand"},

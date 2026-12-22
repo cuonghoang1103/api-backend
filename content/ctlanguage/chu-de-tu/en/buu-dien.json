@@ -1,7 +1,7 @@
 {"ma":"buu-dien","nn":"en","tu":[
     {"chu":"mail","doc":"/meɪl/","nghia":"thư từ","loai":"n","cap":"A2","nhom":"Gửi thư & bưu phẩm","viDu":"I need to send this mail today.","viDuNghia":"Tôi cần gửi thư này hôm nay.","anh":"incoming-envelope"},
     {"chu":"letter","doc":"/ˈletər/","nghia":"lá thư","loai":"n","cap":"A2","nhom":"Gửi thư & bưu phẩm","viDu":"I wrote a letter to my grandmother.","viDuNghia":"Tôi đã viết một bức thư cho bà ngoại.","anh":"envelope"},
-    {"chu":"send","doc":"/send/","nghia":"gửi","loai":"v","cap":"A1","nhom":"Gửi thư & bưu phẩm","viDu":"I need to send this letter today.","viDuNghia":"tôi cần gửi lá thư này hôm nay"},
+    {"chu":"send","doc":"/send/","nghia":"gửi","loai":"v","cap":"A1","nhom":"Gửi thư & bưu phẩm","viDu":"I need to send this letter today.","viDuNghia":"tôi cần gửi lá thư này hôm nay","anh":"ai-tu-gui-2625"},
     {"chu":"post office","doc":"/ˈpəʊst ˌɒfɪs/","nghia":"bưu điện","loai":"n","cap":"A2","nhom":"Gửi thư & bưu phẩm","viDu":"The post office closes at five.","viDuNghia":"bưu điện đóng cửa lúc năm giờ","anh":"post-office"},
     {"chu":"envelope","doc":"/ˈenvələʊp/","nghia":"phong bì","loai":"n","cap":"A2","nhom":"Gửi thư & bưu phẩm","viDu":"Please put the letter in an envelope.","viDuNghia":"Hãy bỏ thư vào phong bì.","anh":"envelope"},
     {"chu":"stamp","doc":"/stæmp/","nghia":"tem bưu chính","loai":"n","cap":"A2","nhom":"Gửi thư & bưu phẩm","viDu":"I bought a stamp for my letter.","viDuNghia":"Tôi mua một con tem cho lá thư của mình.","anh":"ai-tu-tem-buu-chinh-6874"},
@@ -84,7 +84,7 @@
     {"chu":"mailbox","doc":"/ˈmeɪlbɒks/","nghia":"hộp thư","loai":"n","cap":"A2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"I checked the mailbox this morning.","viDuNghia":"Sáng nay tôi đã xem hộp thư.","anh":"closed-mailbox-with-raised-flag"},
     {"chu":"greeting card","doc":"/ˈɡriːtɪŋ kɑːd/","nghia":"thiệp chúc mừng","loai":"phr","cap":"A2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"I sent her a greeting card for her birthday.","viDuNghia":"Tôi gửi cô ấy một tấm thiệp mừng sinh nhật."},
     {"chu":"first-class mail","doc":"/ˌfɜːst klɑːs ˈmeɪl/","nghia":"thư hạng nhất (đi nhanh)","loai":"phr","cap":"B2","capUoc":true,"nhom":"Gửi thư & bưu phẩm"},
-    {"chu":"postmark","doc":"/ˈpəʊstmɑːk/","nghia":"dấu bưu điện","loai":"n","cap":"C1","capUoc":true,"nhom":"Gửi thư & bưu phẩm"},
+    {"chu":"postmark","doc":"/ˈpəʊstmɑːk/","nghia":"dấu bưu điện","loai":"n","cap":"C1","capUoc":true,"nhom":"Gửi thư & bưu phẩm","anh":"ai-tu-dau-buu-dien-242a"},
     {"chu":"handle with care","doc":"/ˈhændl wɪð keə(r)/","nghia":"xin nhẹ tay","loai":"phr","cap":"B1","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"Write \"handle with care\" on the box.","viDuNghia":"Ghi \"xin nhẹ tay\" lên thùng."},
     {"chu":"cardboard box","doc":"/ˈkɑːdbɔːd bɒks/","nghia":"thùng các-tông","loai":"phr","cap":"A2","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"Pack the books in a cardboard box.","viDuNghia":"Đóng sách vào thùng các-tông."},
     {"chu":"padded envelope","doc":"/ˈpædɪd ˈenvələʊp/","nghia":"phong bì có lót đệm","loai":"phr","cap":"B2","capUoc":true,"nhom":"Gửi thư & bưu phẩm"},

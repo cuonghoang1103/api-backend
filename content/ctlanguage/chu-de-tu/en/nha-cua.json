@@ -78,7 +78,7 @@
     {"chu":"wipe","doc":"/waɪp/","nghia":"lau","loai":"v","cap":"A2","nhom":"Việc nhà","viDu":"Wipe the table after breakfast.","viDuNghia":"Lau bàn sau bữa sáng.","anh":"ai-tu-lau-94dd"},
     {"chu":"scrub","doc":"/skrʌb/","nghia":"cọ rửa","loai":"v","cap":"A2","nhom":"Việc nhà","viDu":"I have to scrub the bathroom floor on Saturday.","viDuNghia":"Tôi phải cọ rửa sàn nhà tắm vào thứ Bảy.","anh":"sponge"},
     {"chu":"sponge","doc":"/spʌndʒ/","nghia":"miếng bọt biển","loai":"n","cap":"A1","nhom":"Việc nhà","viDu":"I use a sponge to wash the dishes.","viDuNghia":"Tôi dùng miếng bông xốp để rửa bát.","anh":"sponge"},
-    {"chu":"detergent","doc":"/dɪˈtɜːdʒənt/","nghia":"nước giặt, chất tẩy rửa","loai":"n","cap":"B2","nhom":"Việc nhà","viDu":"Use a mild detergent to clean the wooden floor.","viDuNghia":"Hãy dùng chất tẩy rửa nhẹ để làm sạch sàn gỗ."},
+    {"chu":"detergent","doc":"/dɪˈtɜːdʒənt/","nghia":"nước giặt, chất tẩy rửa","loai":"n","cap":"B2","nhom":"Việc nhà","viDu":"Use a mild detergent to clean the wooden floor.","viDuNghia":"Hãy dùng chất tẩy rửa nhẹ để làm sạch sàn gỗ.","anh":"ai-tu-nuoc-giat-chat-tay-rua-858b"},
     {"chu":"laundry basket","doc":"/ˈlɔːndri ˈbæskɪt/","nghia":"giỏ đựng quần áo bẩn","loai":"n","cap":"A1","nhom":"Việc nhà","viDu":"I put dirty clothes in the laundry basket.","viDuNghia":"Tôi cho quần áo bẩn vào rổ đựng quần áo.","anh":"basket"},
     {"chu":"hang up the laundry","nghia":"phơi quần áo","loai":"phr","cap":"B1","capUoc":true,"nhom":"Việc nhà"},
     {"chu":"apartment","doc":"/əˈpɑː(r)tmənt/","nghia":"căn hộ","loai":"n","cap":"A2","nhom":"Thuê nhà & chuyển nhà","viDu":"We found an apartment near work.","viDuNghia":"Chúng tôi tìm được căn hộ gần chỗ làm.","anh":"ai-tu-can-ho-5080"},

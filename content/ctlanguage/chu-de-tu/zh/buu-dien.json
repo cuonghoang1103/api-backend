@@ -1,9 +1,9 @@
 {"ma":"buu-dien","nn":"zh","tu":[
     {"chu":"邮局","doc":"yóujú","nghia":"bưu điện","loai":"n","cap":"HSK4","nhom":"Gửi thư & bưu phẩm","viDu":"我在邮局寄信。","viDuNghia":"Tôi gửi thư ở bưu điện.","anh":"post-office"},
     {"chu":"信","doc":"xìn","nghia":"thư","loai":"n","cap":"HSK2","nhom":"Gửi thư & bưu phẩm","viDu":"我收到你的信了。","viDuNghia":"Tôi đã nhận được thư của bạn rồi.","anh":"envelope"},
-    {"chu":"寄","doc":"jì","nghia":"gửi","loai":"v","cap":"HSK4","nhom":"Gửi thư & bưu phẩm","viDu":"我想寄一张明信片。","viDuNghia":"Tôi muốn gửi một tấm bưu thiếp."},
+    {"chu":"寄","doc":"jì","nghia":"gửi","loai":"v","cap":"HSK4","nhom":"Gửi thư & bưu phẩm","viDu":"我想寄一张明信片。","viDuNghia":"Tôi muốn gửi một tấm bưu thiếp.","anh":"ai-tu-gui-2625"},
     {"chu":"信封","doc":"xìn fēng","nghia":"phong bì","loai":"n","cap":"HSK3","nhom":"Gửi thư & bưu phẩm","viDu":"请把地址写在信封上。","viDuNghia":"Hãy viết địa chỉ lên phong bì.","anh":"envelope"},
-    {"chu":"邮票","doc":"yóu piào","nghia":"tem thư","loai":"n","cap":"HSK3","nhom":"Gửi thư & bưu phẩm","viDu":"这张邮票多少钱？","viDuNghia":"Con tem này giá bao nhiêu?"},
+    {"chu":"邮票","doc":"yóu piào","nghia":"tem thư","loai":"n","cap":"HSK3","nhom":"Gửi thư & bưu phẩm","viDu":"这张邮票多少钱？","viDuNghia":"Con tem này giá bao nhiêu?","anh":"ai-tu-tem-thu-bd92"},
     {"chu":"邮件","doc":"yóujiàn","nghia":"thư, bưu phẩm","loai":"n","cap":"HSK3","nhom":"Gửi thư & bưu phẩm","viDu":"今天有我的邮件吗？","viDuNghia":"Hôm nay có thư của tôi không?","anh":"envelope"},
     {"chu":"包裹","doc":"bāoguǒ","nghia":"bưu kiện","loai":"n","cap":"HSK4","nhom":"Gửi thư & bưu phẩm","viDu":"你的包裹到了。","viDuNghia":"Bưu kiện của bạn đã đến rồi.","anh":"package"},
     {"chu":"快递","doc":"kuàidì","nghia":"chuyển phát nhanh","loai":"n","cap":"HSK4","nhom":"Gửi thư & bưu phẩm","viDu":"你的快递到了，下楼拿一下。","viDuNghia":"Hàng của bạn đến rồi, xuống lấy nhé.","anh":"delivery-truck"},

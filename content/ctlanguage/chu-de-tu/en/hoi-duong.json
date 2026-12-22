@@ -98,7 +98,7 @@
     {"chu":"go up","doc":"/ɡəʊ ʌp/","nghia":"đi lên","loai":"phr","cap":"A1","capUoc":true,"nhom":"Chỉ đường","viDu":"Go up the stairs and turn left.","viDuNghia":"Đi lên cầu thang rồi rẽ trái.","anh":"ai-tu-di-len-1eef"},
     {"chu":"go down","doc":"/ɡəʊ daʊn/","nghia":"đi xuống, đi dọc theo","loai":"phr","cap":"A1","capUoc":true,"nhom":"Chỉ đường","viDu":"Go down this street for two blocks.","viDuNghia":"Đi dọc con phố này qua hai dãy nhà.","anh":"ai-tu-di-xuong-di-doc-theo-0929"},
     {"chu":"straight on","doc":"/streɪt ɒn/","nghia":"cứ đi thẳng tiếp","loai":"phr","cap":"A2","capUoc":true,"nhom":"Chỉ đường","viDu":"Go straight on until you see the church.","viDuNghia":"Cứ đi thẳng cho tới khi thấy nhà thờ."},
-    {"chu":"signpost","doc":"/ˈsaɪnpəʊst/","nghia":"biển chỉ đường","loai":"n","cap":"B2","capUoc":true,"nhom":"Chỉ đường"},
+    {"chu":"signpost","doc":"/ˈsaɪnpəʊst/","nghia":"biển chỉ đường","loai":"n","cap":"B2","capUoc":true,"nhom":"Chỉ đường","anh":"ai-tu-bien-chi-duong-8d8f"},
     {"chu":"GPS","doc":"/ˌdʒiː piː ˈes/","nghia":"định vị GPS","loai":"n","cap":"B1","capUoc":true,"nhom":"Chỉ đường","viDu":"The GPS says turn right in 200 meters.","viDuNghia":"Định vị bảo rẽ phải sau 200 mét.","anh":"ai-tu-dinh-vi-gps-f579"},
     {"chu":"city center","doc":"/ˈsɪti ˈsentə(r)/","nghia":"trung tâm thành phố","loai":"phr","cap":"A2","capUoc":true,"nhom":"Địa điểm trong thành phố","viDu":"How do I get to the city center?","viDuNghia":"Làm sao tôi tới trung tâm thành phố?"},
     {"chu":"avenue","doc":"/ˈævənjuː/","nghia":"đại lộ","loai":"n","cap":"B1","capUoc":true,"nhom":"Địa điểm trong thành phố","anh":"ai-tu-dai-lo-75b6"},
@@ -106,5 +106,5 @@
     {"chu":"main road","doc":"/meɪn rəʊd/","nghia":"đường chính","loai":"phr","cap":"A2","capUoc":true,"nhom":"Địa điểm trong thành phố"},
     {"chu":"city hall","doc":"/ˈsɪti hɔːl/","nghia":"toà thị chính","loai":"phr","cap":"B1","capUoc":true,"nhom":"Địa điểm trong thành phố"},
     {"chu":"taxi stand","doc":"/ˈtæksi stænd/","nghia":"điểm đón taxi","loai":"phr","cap":"B1","capUoc":true,"nhom":"Địa điểm trong thành phố","viDu":"Is there a taxi stand near here?","viDuNghia":"Gần đây có điểm đón taxi không?"},
-    {"chu":"dead end","doc":"/ˌded ˈend/","nghia":"ngõ cụt","loai":"n","cap":"B2","capUoc":true,"nhom":"Địa điểm trong thành phố","viDu":"Don't go that way, it's a dead end.","viDuNghia":"Đừng đi lối đó, ngõ cụt đấy."}
+    {"chu":"dead end","doc":"/ˌded ˈend/","nghia":"ngõ cụt","loai":"n","cap":"B2","capUoc":true,"nhom":"Địa điểm trong thành phố","viDu":"Don't go that way, it's a dead end.","viDuNghia":"Đừng đi lối đó, ngõ cụt đấy.","anh":"ai-tu-ngo-cut-9fc0"}
   ]}

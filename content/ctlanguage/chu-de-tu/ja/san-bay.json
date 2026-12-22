@@ -52,7 +52,7 @@
     {"chu":"酸素マスク","doc":"さんそマスク","nghia":"mặt nạ dưỡng khí","loai":"n","cap":"N2","capUoc":true,"nhom":"Trên máy bay"},
     {"chu":"機長","doc":"きちょう","nghia":"cơ trưởng","loai":"n","nhom":"Trên máy bay","anh":"pilot"},
     {"chu":"揺れる","doc":"ゆれる","nghia":"rung lắc","loai":"v","cap":"N4","nhom":"Trên máy bay","viDu":"飛行機が少し揺れます。","viDuDoc":"ひこうきがすこしゆれます。","viDuNghia":"Máy bay rung lắc một chút."},
-    {"chu":"到着","doc":"とうちゃく","nghia":"sự đến nơi","loai":"n","cap":"N3","nhom":"Đến nơi & hành lý","viDu":"飛行機は十時に到着します。","viDuDoc":"ひこうきはじゅうじにとうちゃくします。","viDuNghia":"Máy bay sẽ đến lúc 10 giờ."},
+    {"chu":"到着","doc":"とうちゃく","nghia":"sự đến nơi","loai":"n","cap":"N3","nhom":"Đến nơi & hành lý","viDu":"飛行機は十時に到着します。","viDuDoc":"ひこうきはじゅうじにとうちゃくします。","viDuNghia":"Máy bay sẽ đến lúc 10 giờ.","anh":"ai-tu-su-den-noi-534c"},
     {"chu":"到着ロビー","doc":"とうちゃくロビー","nghia":"sảnh đến","loai":"n","nhom":"Đến nơi & hành lý","viDu":"到着ロビーで名前のボードを持ってお待ちしています。","viDuDoc":"とうちゃくロビーでなまえのボードをもっておまちしています。","viDuNghia":"Tôi cầm bảng tên chờ quý khách ở sảnh đến.","anh":"airplane-arrival"},
     {"chu":"出口","doc":"でぐち","nghia":"lối ra","loai":"n","cap":"N5","nhom":"Đến nơi & hành lý","viDu":"出口はあそこです。","viDuDoc":"でぐちはあそこです。","viDuNghia":"Lối ra ở đằng kia.","anh":"ai-tu-loi-ra-3369"},
     {"chu":"荷物","doc":"にもつ","nghia":"hành lý","loai":"n","cap":"N5","nhom":"Đến nơi & hành lý","viDu":"荷物をホテルに預けました。","viDuDoc":"にもつをホテルにあずけました。","viDuNghia":"Tôi đã gửi hành lý ở khách sạn.","anh":"luggage"},

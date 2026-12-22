@@ -95,8 +95,8 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
         bang={hep ? null : bang}
         themDau={(
           <>
-            <Link href="/roadmap" className={s.nutNho}><ArrowLeft size={16} aria-hidden="true" />{t.ve}</Link>
-            <a href={`/roadmap/${slug}?kieu=cu`} className={s.nutNho}><List size={16} aria-hidden="true" />{t.kieuCu}</a>
+            <Link href="/roadmap" className={s.nutNho} aria-label={t.ve} title={t.ve}><ArrowLeft size={16} aria-hidden="true" /><span className={s.chuNut}>{t.ve}</span></Link>
+            <a href={`/roadmap/${slug}?kieu=cu`} className={s.nutNho} aria-label={t.kieuCu} title={t.kieuCu}><List size={16} aria-hidden="true" /><span className={s.chuNut}>{t.kieuCu}</span></a>
           </>
         )}
         dauTrai={(

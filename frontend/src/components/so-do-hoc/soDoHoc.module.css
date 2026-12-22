@@ -49,6 +49,7 @@
 .nutNho:hover { color: var(--c); background: var(--m2); }
 
 /* ── Thân: sơ đồ + bảng chi tiết (thu sơ đồ lại, không đè) ── */
+.chuNut { display: inline; }
 .than { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
 .mot { grid-template-columns: minmax(0, 1fr); }
 .trai { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
@@ -206,6 +207,8 @@ button.chuong:hover { border-color: var(--n2); }
 .hep .than { grid-template-columns: minmax(0, 1fr); }
 .hep .dau { flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px; }
 .hep .ten { flex: 1; font-size: 15px; }
+/* Điện thoại: nút đầu trang chỉ còn biểu tượng, nhường chỗ cho tên lộ trình. */
+.hep .chuNut { display: none; }
 .hep .tim { order: 5; width: 100%; }
 .hep .kq { left: 0; right: 0; width: auto; }
 .hep .viTri { display: none; }

@@ -97,4 +97,4 @@ Tên module đánh số chương để mục lục Code Lab nhóm được: 1.x�
   trượt, `javac --release 8|17` cho cả hai. Lab/LAB211: ca 1 phải trùng `harness/expected.txt` của khoá.
 - Văn bản đề: EN + VI; mọi `<` trong chữ đề phải escape (`c('List<String>')` hoặc `&lt;`) — kiem-noi-dung bắt.
 
-- 23/12/2026 (soát độc lập): nới luật soi mã chấm oan, thêm `chuoi` (soi cả chữ trong chuỗi) và `dung` (bài đúng viết kiểu khác phải đạt, bước ⑥ của `_dung.mjs`). Chấm lại cả 155 đề: 155/155 · bài sai 48/48 · bài đúng kiểu khác 20/20.
+- 23/12/2026 (soát độc lập): nới luật soi mã chấm oan, thêm `chuoi` (soi cả chữ trong chuỗi) và `dung` (bài đúng viết kiểu khác phải đạt, bước ⑥ của `_dung.mjs`). Chấm lại cả 155 đề: 155/155 · bài sai 51/51 · bài đúng kiểu khác 21/21.

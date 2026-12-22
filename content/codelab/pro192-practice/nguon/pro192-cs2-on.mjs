@@ -108,7 +108,7 @@ const de2 = deJava({
   dauVao: { en: 'Any number of lines (possibly none).', vi: 'Số dòng bất kỳ (có thể không có).' },
   dauRa: { en: 'Two lines.', vi: 'Hai dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'the top 3 uses sorted(...) and limit(3)', vi: 'top 3 dùng sorted(...) và limit(3)', re: String.raw`\.limit\s*\(`, need: true }],
+  quyTac: [{ id: 'R1', en: 'the top 3 uses sorted(...) and limit(3)', vi: 'top 3 dùng sorted(...) và limit(3)', re: String.raw`\.limit\s*\(\s*(3|[A-Za-z_]\w*)\s*\)`, need: true }],
   tep: {
     'Main.java': j`
 import java.util.ArrayList;
@@ -163,6 +163,9 @@ public class Main {
   dung: [
     { ten: "limit nhận hằng số", thay: [["Main.java", ".limit(3)", ".limit(TOP)"], ["Main.java", "    static final Pattern WORD", "    static final int TOP = 3;\n    static final Pattern WORD"]] },
   ],
+  sai: [
+    { ten: "limit(1000) rồi subList", thay: [["Main.java", ".limit(3)", ".limit(1000)"], ["Main.java", "System.out.println(\"top: \" + top);", "System.out.println(\"top: \" + top.subList(0, Math.min(3, top.size())));"]] },
+  ],
   goiY: [
     { en: 'Map.Entry.<String, Long>comparingByValue(Comparator.reverseOrder()).thenComparing(Map.Entry.comparingByKey()) — the explicit type arguments help the compiler.', vi: 'Map.Entry.<String, Long>comparingByValue(Comparator.reverseOrder()).thenComparing(Map.Entry.comparingByKey()) — đối số kiểu tường minh giúp trình biên dịch.' },
     { en: 'flatMap turns a stream of lines into a stream of words.', vi: 'flatMap biến stream các dòng thành stream các từ.' },
@@ -192,7 +195,7 @@ const de3 = deJava({
   dauVao: { en: 'CSV lines code,name,price.', vi: 'Các dòng CSV code,name,price.' },
   dauRa: { en: 'Two lines, then one line per distinct code.', vi: 'Hai dòng, rồi mỗi mã khác nhau một dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'the kept-the-dearest map uses toMap with a merge function and LinkedHashMap::new', vi: 'map giữ dòng đắt dùng toMap có hàm gộp và LinkedHashMap::new', re: String.raw`toMap\s*\([\s\S]*?(LinkedHashMap\s*(<[^>]*>)?\s*::\s*new|new\s+LinkedHashMap\s*<)`, need: true }],
+  quyTac: [{ id: 'R1', en: 'the kept-the-dearest map uses toMap with a merge function and LinkedHashMap::new', vi: 'map giữ dòng đắt dùng toMap có hàm gộp và LinkedHashMap::new', re: String.raw`toMap\s*\((?:[^;{]|\{(?:[^{}]|\{[^{}]*\})*\})*?(LinkedHashMap\s*(<[^>]*>)?\s*::\s*new|new\s+LinkedHashMap\s*<)`, need: true }],
   tep: {
     'Main.java': j`
 import java.util.ArrayList;
@@ -245,7 +248,11 @@ public class Main {
     { ten: { en: 'three times the same code with a tie on price', vi: 'ba lần cùng mã, hoà giá' }, vao: 'Z9,Old,100\nY1,Ruler,7000\nZ9,New,300\nZ9,Newer,300\n', an: true },
   ],
   dung: [
+    { ten: "hàm gộp viết bằng khối lệnh", thay: [["Main.java", "(a, b) -> b.price() > a.price() ? b : a", "(a, b) -> {\n                    if (b.price() > a.price()) {\n                        return b;\n                    }\n                    return a;\n                }"]] },
     { ten: "map viết bằng lambda", thay: [["Main.java", "LinkedHashMap::new", "() -> new LinkedHashMap<>()"]] },
+  ],
+  sai: [
+    { ten: "tự viết vòng lặp thay toMap có hàm gộp", thay: [["Main.java", "Map<String, Product> dearest = rows.stream()\n                .collect(Collectors.toMap(Product::code, p -> p, (a, b) -> b.price() > a.price() ? b : a, LinkedHashMap::new));", "Map<String, Product> dearest = new LinkedHashMap<>();\n        for (Product p : rows) {\n            Product old = dearest.get(p.code());\n            if (old == null || p.price() > old.price()) {\n                dearest.put(p.code(), p);\n            }\n        }"]] },
   ],
   goiY: [
     { en: 'toMap(Product::code, p -> p, (a, b) -> b.price() > a.price() ? b : a, LinkedHashMap::new) — the merge function receives the old value first.', vi: 'toMap(Product::code, p -> p, (a, b) -> b.price() > a.price() ? b : a, LinkedHashMap::new) — hàm gộp nhận giá trị cũ trước.' },
@@ -408,7 +415,7 @@ const de5 = deJava({
   dauRa: { en: 'One line per user, then the database call count.', vi: 'Mỗi người một dòng, rồi số lần gọi cơ sở dữ liệu.' },
   main: 'Main',
   quyTac: [
-    { id: 'R1', en: 'no Optional field', vi: 'không trường Optional', re: String.raw`\b(private|protected|public)\s+((static|final|transient)\s+)*Optional\s*<[^;(]*>\s+\w+\s*[=;]`, flags: 'gm' },
+    { id: 'R1', en: 'no Optional field', vi: 'không trường Optional', re: String.raw`\b(private|protected|public)\s+((static|final|transient)\s+)*Optional\s*<[^;(]*>\s+\w+\s*[=;]|^\s*((static|final|transient)\s+)*Optional\s*<[^;(]*>\s+\w+\s*;`, flags: 'gm' },
     { id: 'R2', en: 'no bare Optional.get()', vi: 'không gọi get() trần trên Optional', re: String.raw`\.get\s*\(\s*\)`, file: '^(Account|Directory)\\.java$' },
   ],
   tep: {
@@ -521,6 +528,9 @@ public class Directory {
   ],
   dung: [
     { ten: "có biến cục bộ kiểu Optional", thay: [["Directory.java", "return cache.lookup(user).orElseGet(", "java.util.Optional<Account> hit = cache.lookup(user);\n        return hit.orElseGet("]] },
+  ],
+  sai: [
+    { ten: "trường Optional không ghi private", thay: [["Account.java", "private final String phone;", "final Optional<String> phone;"], ["Account.java", "this.phone = phone;", "this.phone = Optional.ofNullable(phone);"], ["Account.java", "return Optional.ofNullable(phone);", "return phone;"]] },
   ],
   goiY: [
     { en: 'orElse(x) evaluates x before the call — even when the Optional has a value. orElseGet(() -> x) evaluates it only when empty.', vi: 'orElse(x) tính x TRƯỚC khi gọi — kể cả khi Optional có giá trị. orElseGet(() -> x) chỉ tính khi rỗng.' },

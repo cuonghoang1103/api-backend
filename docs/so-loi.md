@@ -11,8 +11,8 @@
 - **Triệu chứng:** bài đúng viết `final private`, đổi thứ tự khai báo, tham số `final`, Scanner gán trong khối static, hàm riêng `now()`, hay bảng mã `"UTF-8"` đều bị trượt. Ngược lại, viết sẵn `"MEMBER"` trong registry (CS7 đề 1) vẫn đạt.
 - **Nguyên nhân:** luật là biểu thức chính quy khớp đúng một cách viết. Máy chấm `_cham-mau.mjs` xoá nội dung chuỗi trước khi soi, nên ba luật có dấu `"…"` không bao giờ khớp. Bộ dựng chỉ thử bài sai, chưa thử bài đúng viết kiểu khác.
 - **Cách sửa:** nới 6 luật của 3 module mới và 20 luật của các đề cũ (cộng luật chung L3), thêm cờ `chuoi` để soi cả chữ trong chuỗi; `_dung.mjs` có bước ⑥: `dung` = bài đúng viết kiểu khác phải ALL CHECKS PASSED. Bịt thêm 5 chỗ để lọt bài sai.
-- **Ảnh hưởng:** các đề cũ đang trên web, người học làm đúng có thể đã bị báo trượt. Chấm lại 155/155 đề, 48/48 bài sai bị bắt, 20/20 bài đúng kiểu khác được nhận.
-- **Bài học:** mỗi luật soi mã cần hai phép thử: một bài sai phải trượt, một bài đúng viết kiểu khác phải đạt.
+- **Ảnh hưởng:** các đề cũ đang trên web, người học làm đúng có thể đã bị báo trượt. Lượt soát hai thấy bản nới đầu làm CS2 đề 2, 3, 5 để lọt bài sai mà luật cũ bắt được; đã siết lại. Chấm lại 155/155 đề, 51/51 bài sai bị bắt, 21/21 bài đúng kiểu khác được nhận.
+- **Bài học:** mỗi luật soi mã cần hai phép thử: một bài sai phải trượt, một bài đúng viết kiểu khác phải đạt. Nới một luật thì thử lại chính bài sai mà luật cũ từng bắt.
 
 ### 23/12/2026 — Testing 10B — Newman thu gọn xanh im lặng với từ nó không biết (NEWMANIM2312)
 - **Triệu chứng:** trong Code Lab 10B, `pm.expect(undefined).to.exist`, `pm.response.to.be.notFound` với phản hồi 201 và cả từ gõ nhầm `to.be.tru` đều xanh; ngược lại bài đúng dùng `jsonBody({…})` hay `at.least` bị chấm oan.

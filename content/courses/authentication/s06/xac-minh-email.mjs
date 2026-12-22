@@ -69,6 +69,8 @@ ${ma('javascript', ISSUE_CONSUME)}
   <div class="kv"><span class="k">Not a JWT</span><span class="v">A signed token cannot be marked used, cannot be revoked when the user asks to resend, and cannot be expired early. Verification needs all three and gets them from one database row.</span></div>
 </div>
 
+<p><strong>One gap to remember.</strong> <code>consumeToken</code> reads <code>usedAt</code> and then marks it: two steps. Two requests at the same instant can both see an unused token. Lesson 10.5 reproduces this race and closes it with one statement, <code>UPDATE … WHERE used_at IS NULL RETURNING</code>. In a real service, use that form from the start.</p>
+
 <h3>The scanner that clicks your link before the user does</h3>
 <p>Outlook Safe Links, Proofpoint, Mimecast, Slack unfurling and half a dozen antivirus suites fetch every URL in an incoming mail to check it. They arrive seconds after delivery, they follow redirects, and they do not run your JavaScript. Any side effect you attach to that <code>GET</code> has already happened by the time the human opens the message.</p>
 <div class="pitfall co-tieu-de">
@@ -143,6 +145,8 @@ ${ma('javascript', ISSUE_CONSUME)}
   <div class="kv"><span class="k">Dùng một lần, có hạn</span><span class="v"><code>usedAt</code> khiến nó chạy đúng một lần; <code>expiresAt</code> (30 phút cho xác minh) giết một đường dẫn nằm lại trong một hộp thư lưu trữ.</span></div>
   <div class="kv"><span class="k">Không phải JWT</span><span class="v">Một token đã ký không đánh dấu được là đã dùng, không thu hồi được khi người dùng xin gửi lại, và không cho hết hạn sớm được. Xác minh cần cả ba và có cả ba từ một dòng cơ sở dữ liệu.</span></div>
 </div>
+
+<p><strong>Một kẽ hở cần nhớ.</strong> <code>consumeToken</code> đọc <code>usedAt</code> rồi mới đánh dấu: hai bước. Hai request tới cùng lúc có thể cùng thấy token chưa dùng. Bài 10.5 dựng lại cuộc đua này và đóng nó bằng một câu lệnh, <code>UPDATE … WHERE used_at IS NULL RETURNING</code>. Ở dịch vụ thật, hãy dùng dạng đó ngay từ đầu.</p>
 
 <h3>Cái máy quét bấm đường dẫn của bạn trước khi người dùng bấm</h3>
 <p>Outlook Safe Links, Proofpoint, Mimecast, Slack unfurl và cả tá bộ diệt virus tải mọi URL trong một thư đến để kiểm. Chúng tới vài giây sau khi thư được giao, chúng theo chuyển hướng, và chúng không chạy JavaScript của bạn. Bất kỳ tác dụng phụ nào bạn gắn vào cái <code>GET</code> đó đều đã xảy ra xong trước lúc con người mở thư.</p>

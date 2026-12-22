@@ -17,10 +17,10 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/NGX';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'ngx-01-1': 'v2' }. */
-const VER = { 'ngx-02-5': 'v2', 'ngx-04-5': 'v2' };   // 12/11: slide 4 chữ đè (tiers) ⇒ dựng lại, đẩy NGX/v2
+const VER = { 'ngx-02-5': 'v2', 'ngx-04-5': 'v2', 'ngx-09-4': 'v2' };   // 12/11: slide 4 chữ đè (tiers) ⇒ dựng lại, đẩy NGX/v2
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.toUpperCase().replace(/^NGX-0?(\d+)-(\d+)$/, 'NGX $1.$2');
 

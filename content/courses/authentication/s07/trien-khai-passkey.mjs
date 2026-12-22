@@ -31,6 +31,7 @@ ${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.5</span>
 <h2>Shipping passkeys: the tables, the two ceremonies, the migration</h2>
+<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul><li><strong>At 1:45</strong>, the video says: the server expects the next counter to be higher, and a lower one means the credential was copied.<br><strong>Correct:</strong> if both numbers are <strong>0</strong>, skip the comparison: synced passkeys usually always report 0. Otherwise a number that does not grow is a sign of a copy, not proof.</li></ul></div>
 <p class="lead">7.4 showed why passkeys resist phishing. This lesson is the engineering: what you store, how the two ceremonies become four routes, the counter that catches a cloned authenticator, and — the part that sinks real rollouts — how you move a population off passwords without locking anyone out on a lost phone.</p>
 
 <div class="callout ok">
@@ -47,10 +48,22 @@ ${ma('javascript', ROUTES)}
 ${ra(OUT['74-passkey'])}
 <div class="kv-grid">
   <div class="kv"><span class="k">Server-made, one-shot challenge</span><span class="v">Each <code>options</code> call mints a fresh random challenge, stored server-side; <code>verify</code> checks exactly that one. A reused or client-chosen challenge lets an attacker pre-sign — freshness is half the security.</span></div>
-  <div class="kv"><span class="k">The signature counter</span><span class="v">Each authenticator increments a counter per signature; <code>bumpCounter</code> stores the new value and the library flags a counter that goes backwards — a sign of a cloned credential.</span></div>
+  <div class="kv"><span class="k">The signature counter</span><span class="v">Some authenticators, mostly hardware keys, raise a counter with each signature. If a number that should grow does not, the credential may have been copied. The rule has one exception, explained below.</span></div>
   <div class="kv"><span class="k">Do not leak at the door</span><span class="v"><code>auth/options</code> returns the same shape whether or not the email has passkeys — the Chapter 6 enumeration rule, at the login door.</span></div>
   <div class="kv"><span class="k">The private key is never yours</span><span class="v">You store a public key and a counter. Even a full database dump leaves an attacker unable to produce a single valid signature.</span></div>
 </div>
+
+<h3>Reading the counter without locking real people out</h3>
+<p>A passkey synced through iCloud Keychain or Google Password Manager lives on several devices at once, so it has no single counter to keep. It normally reports <strong>0</strong> every time. "The next number must be higher" would then reject every login of a real user. WebAuthn compares the stored number with the new one like this:</p>
+<table>
+<thead><tr><th>Stored</th><th>New</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>No counter. <strong>Skip the comparison</strong> and accept the login.</td></tr>
+<tr><td>4</td><td>5</td><td>It grew. Accept, and store 5.</td></tr>
+<tr><td>5</td><td>5, or anything lower</td><td>A signal, <strong>not proof</strong>, of a copy. It can also be a faulty device, or two logins processed out of order.</td></tr>
+</tbody>
+</table>
+<p>In the last case the standard lets you choose: refuse, or accept and look closer. LabFlow ID refuses, because <code>@simplewebauthn/server</code> throws an error there; it also skips the 0 and 0 case for you. Whatever you choose, write an audit event and offer another way to sign in, since the person may be the real owner.</p>
 
 <h3>Migrating off passwords, without the cliff</h3>
 <div class="pitfall co-tieu-de">
@@ -78,7 +91,7 @@ ${ra(OUT['74-passkey'])}
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">credential id</span><span class="v">The per-authenticator key looked up at login; the <code>passkeys</code> primary key.</span></div>
-  <div class="kv"><span class="k">signature counter</span><span class="v">A per-signature counter; going backwards signals a cloned authenticator.</span></div>
+  <div class="kv"><span class="k">signature counter</span><span class="v">A number some authenticators raise with each signature. If it does not grow, the credential may be copied; 0 and 0 means there is no counter.</span></div>
   <div class="kv"><span class="k">transports</span><span class="v">How an authenticator is reachable (internal, usb, nfc, ble) — a UI hint.</span></div>
   <div class="kv"><span class="k">attestation</span><span class="v">Optional proof of the authenticator's make; LabFlow ID uses <code>none</code>.</span></div>
   <div class="kv"><span class="k">resident key / discoverable credential</span><span class="v">A passkey the authenticator can list without a username — usernameless login.</span></div>
@@ -89,7 +102,7 @@ ${ra(OUT['74-passkey'])}
 <ul>
 <li>One row per authenticator: credential id, public key, counter, transports — never the private key.</li>
 <li>Two ceremonies become four routes; the library parses CBOR, you own the challenge store and origin policy.</li>
-<li>The challenge must be server-made and one-shot; the signature counter catches clones.</li>
+<li>The challenge must be server-made and one-shot; a signature counter that fails to grow is a sign of a copy, unless both numbers are 0.</li>
 <li><code>auth/options</code> must not reveal who has passkeys — the Chapter 6 enumeration rule at the door.</li>
 <li>Migrate gradually and always keep a recovery path — a single passkey on one device is a lockout waiting to happen.</li>
 </ul>
@@ -100,6 +113,7 @@ ${lienKet({ khoa: 'authentication', bai: 'auth-6-5-doi-email-va-xoa', title: 'Re
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.5</span>
 <h2>Đưa passkey lên production: các bảng, hai nghi thức, và cuộc di trú</h2>
+<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul><li><strong>Phút 1:45</strong>, video nói: máy chủ mong bộ đếm kế tiếp cao hơn, và đi lùi nghĩa là credential bị sao chép.<br><strong>Đúng là:</strong> nếu cả hai số đều là <strong>0</strong> thì bỏ qua phép so: passkey đồng bộ thường luôn báo 0. Còn lại, số không tăng là dấu hiệu có bản sao, chưa phải bằng chứng.</li></ul></div>
 <p class="lead">7.4 cho thấy vì sao passkey chống lừa đảo. Bài này là phần kỹ thuật: bạn lưu gì, hai nghi thức thành bốn tuyến ra sao, cái counter bắt một bộ xác thực bị sao chép, và — phần nhấn chìm các đợt triển khai thật — cách chuyển một cộng đồng rời mật khẩu mà không khoá ai ra ngoài vì một cú rơi điện thoại.</p>
 
 <div class="callout ok">
@@ -116,10 +130,22 @@ ${ma('javascript', ROUTES)}
 ${ra(OUT['74-passkey'])}
 <div class="kv-grid">
   <div class="kv"><span class="k">Challenge do máy chủ tạo, dùng-một-lần</span><span class="v">Mỗi lời gọi <code>options</code> đúc một challenge ngẫu nhiên mới, lưu phía máy chủ; <code>verify</code> kiểm đúng cái đó. Một challenge dùng lại hay do client chọn cho kẻ tấn công ký trước — độ tươi là nửa sự an toàn.</span></div>
-  <div class="kv"><span class="k">Bộ đếm chữ ký</span><span class="v">Mỗi bộ xác thực tăng một counter mỗi chữ ký; <code>bumpCounter</code> lưu giá trị mới và thư viện báo một counter đi lùi — dấu hiệu một credential bị sao chép.</span></div>
+  <div class="kv"><span class="k">Bộ đếm chữ ký</span><span class="v">Một số bộ xác thực, chủ yếu là khoá phần cứng, tăng một bộ đếm sau mỗi chữ ký. Con số đáng lẽ phải tăng mà không tăng thì credential có thể đã bị sao chép. Luật này có một ngoại lệ, giải thích ngay dưới.</span></div>
   <div class="kv"><span class="k">Đừng rò ở cửa</span><span class="v"><code>auth/options</code> trả cùng hình dạng dù email có passkey hay không — luật dò tài khoản của Chương 6, ngay cửa đăng nhập.</span></div>
   <div class="kv"><span class="k">Khoá riêng không bao giờ của bạn</span><span class="v">Bạn lưu một khoá công khai và một counter. Kể cả một bản dump cơ sở dữ liệu đầy đủ cũng để kẻ tấn công không tạo nổi một chữ ký hợp lệ.</span></div>
 </div>
+
+<h3>Đọc bộ đếm mà không chặn nhầm người thật</h3>
+<p>Passkey đồng bộ qua iCloud Keychain hay Google Password Manager nằm trên nhiều thiết bị cùng lúc, nên không có một bộ đếm chung để giữ. Lần nào nó cũng thường báo <strong>0</strong>. Khi đó luật "số sau phải cao hơn" sẽ chặn mọi lần đăng nhập của người thật. WebAuthn so số đã lưu với số mới như sau:</p>
+<table>
+<thead><tr><th>Đã lưu</th><th>Số mới</th><th>Nghĩa là gì</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>Không có bộ đếm. <strong>Bỏ qua phép so</strong> và nhận đăng nhập.</td></tr>
+<tr><td>4</td><td>5</td><td>Có tăng. Nhận, và lưu 5.</td></tr>
+<tr><td>5</td><td>5, hoặc nhỏ hơn</td><td>Dấu hiệu, <strong>chưa phải bằng chứng</strong>, của một bản sao. Cũng có thể do thiết bị lỗi, hoặc hai lần đăng nhập được xử lý lộn thứ tự.</td></tr>
+</tbody>
+</table>
+<p>Ở trường hợp cuối, chuẩn cho bạn chọn: từ chối, hoặc nhận rồi xem kỹ hơn. LabFlow ID từ chối, vì <code>@simplewebauthn/server</code> ném lỗi ở đó; thư viện này cũng tự bỏ qua trường hợp 0 và 0 giúp bạn. Chọn cách nào cũng nên ghi một sự kiện kiểm toán và đưa ra một đường đăng nhập khác, vì người đó có thể là chủ thật.</p>
 
 <h3>Di trú rời mật khẩu, không có vách đứng</h3>
 <div class="pitfall co-tieu-de">
@@ -147,7 +173,7 @@ ${ra(OUT['74-passkey'])}
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">credential id</span><span class="v">Khoá mỗi-bộ-xác-thực tra lúc đăng nhập; khoá chính của <code>passkeys</code>.</span></div>
-  <div class="kv"><span class="k">signature counter (bộ đếm chữ ký)</span><span class="v">Một counter mỗi chữ ký; đi lùi báo một bộ xác thực bị sao chép.</span></div>
+  <div class="kv"><span class="k">signature counter (bộ đếm chữ ký)</span><span class="v">Con số mà một số bộ xác thực tăng sau mỗi chữ ký. Không tăng thì credential có thể đã bị sao chép; 0 và 0 nghĩa là không có bộ đếm.</span></div>
   <div class="kv"><span class="k">transports</span><span class="v">Cách một bộ xác thực với tới được (internal, usb, nfc, ble) — một gợi ý UI.</span></div>
   <div class="kv"><span class="k">attestation</span><span class="v">Bằng chứng tuỳ chọn về hãng của bộ xác thực; LabFlow ID dùng <code>none</code>.</span></div>
   <div class="kv"><span class="k">resident key / discoverable credential</span><span class="v">Một passkey bộ xác thực liệt kê được mà không cần tên — đăng nhập không tên.</span></div>
@@ -158,7 +184,7 @@ ${ra(OUT['74-passkey'])}
 <ul>
 <li>Một dòng mỗi bộ xác thực: credential id, khoá công khai, counter, transports — không bao giờ khoá riêng.</li>
 <li>Hai nghi thức thành bốn tuyến; thư viện phân tích CBOR, bạn giữ kho challenge và chính sách origin.</li>
-<li>Challenge phải do máy chủ tạo và dùng-một-lần; bộ đếm chữ ký bắt bản sao.</li>
+<li>Challenge phải do máy chủ tạo và dùng-một-lần; bộ đếm chữ ký không tăng là dấu hiệu có bản sao, trừ khi cả hai số đều là 0.</li>
 <li><code>auth/options</code> không được lộ ai có passkey — luật dò tài khoản Chương 6 ngay cửa.</li>
 <li>Di trú từ từ và luôn giữ một đường khôi phục — một passkey trên một thiết bị là một cú khoá chờ sẵn.</li>
 </ul>

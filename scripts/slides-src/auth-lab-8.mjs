@@ -4,7 +4,8 @@ import { OUT, CODE } from '../../content/courses/authentication/s08/_ma.mjs';
 const clip = (s, n = 58) => s.split('\n').map((l) => (l.length > n ? l.slice(0, n) + '…' : l)).join('\n');
 const body = (k) => clip(OUT[k].split('\n').slice(1).join('\n'));
 const GR = CODE.grader8.split('\n');
-const GR_T2 = clip(GR.slice(GR.findIndex((l) => l.includes('T2 a bad signature')), GR.findIndex((l) => l.includes('T3 the wrong issuer'))).join('\n').trim(), 56);
+const GR_T2 = GR.slice(GR.findIndex((l) => l.includes('T2 a bad signature')), GR.findIndex((l) => l.includes('T3 the wrong issuer'))).join('\n').trim()
+  .replace(' (the critical one)', '').replace('{ expect(v(', '{\n  expect(v(').replace(", 'signatureValid:", ",\n    'signatureValid:").replace('); });', ');\n});');
 export const deck = { key: 'auth-lab-8', code: 'AUTH Lab 8', title: "LabFlow API's ID-token check", sub: 'Machine-graded: the seven checks, and the two bypasses' };
 export const slides = lamDeck({ chuong: 'Chapter 8 — OAuth 2.1 and OpenID Connect', bai: 'Lab 8' }, [
   { cover: true, t: 'Lab 8 — LabFlow API’s<br>ID-token check', sub: 'Chapter 8 · 30–60 min — the seven checks, as a pure function' },
@@ -24,11 +25,11 @@ export const slides = lamDeck({ chuong: 'Chapter 8 — OAuth 2.1 and OpenID Conn
     <tr><td>T4 the wrong audience (string or array)</td><td>2</td></tr>
     <tr><td>T5 expired and future-dated rejected</td><td>1.5</td></tr>
     <tr><td>T6 wrong nonce; malformed never crashes</td><td>1.5</td></tr></table>` +
-      box('The signature is the highest-value check', 'skip it and every other check is meaningless — a forged token walks in.', 'do2') },
+      box('T2 and T4 carry the most points', 'skip the signature (T2) and every other check is meaningless: a forged token walks in.', 'do2') },
   { t: 'The critical check: T2', body: js(GR_T2, { sm: true }) +
-      two(box('Why it is worth the most', 'without the signature, anyone can mint an ID token claiming any sub.', 'xanh'),
+      two(box('Why it comes first', 'without the signature, anyone can mint an ID token claiming any sub.', 'xanh'),
           box('signatureValid is passed in', 'the real signature check needs the provider’s JWKS; the lab hands you the result, and you must still gate on it.', 'lam')) +
-      box('A client that trusts an unsigned "who is this"', 'is an open door — which is why T2 carries the most points of any check.', 'do2') },
+      box('A client that trusts an unsigned "who is this"', 'is an open door. T2 and T4 carry the most points: a forged token, and a token made for another client.', 'do2') },
   { t: 'A first attempt that "logs the user in"', body: sh(body('lab-yeu').split('\n').slice(-1).join('\n'), { title: 'node scripts/cham-lab-8.mjs lab8/yeu', sm: true }) +
       two(box('3/10 — runs, not safe', 'it checks iss and expiry — enough for a quick manual test.', 'do2'),
           box('Each miss is a bypass', 'no signature (forgery), no audience (another client’s token), no nonce (replay).', 'do2')) +

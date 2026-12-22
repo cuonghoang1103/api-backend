@@ -25,7 +25,7 @@ app.post('/verify-email', async (req, res) => {
 })`;
 
 export const slides = lamDeck({ chuong: 'Chapter 6 — The account lifecycle', bai: '6.2' }, [
-  { cover: true, t: 'Email verification, and the scanner<br>that clicks your links', sub: 'Chapter 6 · Lesson 6.2 — a one-time token a mail gateway cannot burn' },
+  { cover: true, voiCao: true, t: 'Email verification, and the scanner<br>that clicks your links', sub: 'Chapter 6 · Lesson 6.2 — a one-time token a mail gateway cannot burn' },
   { t: 'What you will take away from this lesson', to: true, giua: true, body: `<ul>
     <li>Verification proves one thing: this person can read mail at this address</li>
     <li>The token is Chapter 1’s primitive: random, hashed, single-use, purpose-bound, short-lived</li>

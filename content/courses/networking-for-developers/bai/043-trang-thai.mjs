@@ -19,6 +19,7 @@ export default {
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.4</span>
 <h2>Connection states, TIME_WAIT and port exhaustion</h2>
+<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul><li><strong>At 3:20</strong>, the video says: the kernel shows <code>tcp_fin_timeout</code> at 60 seconds, in the part about TIME_WAIT.<br><strong>Correct:</strong> that setting is for <strong>FIN_WAIT_2</strong>. TIME_WAIT lasts 60 s because the kernel fixes it, and no <code>sysctl</code> changes it.</li></ul></div>
 <p class="lead">When a service “gets stuck under load”, the answer is almost always visible in one command: <code>ss</code>. A TCP connection is a small state machine, and every socket on the machine is sitting in exactly one of its states. This lesson reads those states, explains the most misunderstood one — TIME_WAIT — reproduces the classic “we ran out of ports” failure, and shows the accept queue that quietly drops connections when your app cannot keep up.</p>
 
 <h3>A connection is a state machine</h3>
@@ -35,10 +36,14 @@ ${run('c44-timewait', 'echo "TIME-WAIT', 1)}
 <p>The <strong>client</strong> is holding the TIME-WAIT sockets, because the client did the <strong>active close</strong> each time. If the server had closed instead (for example by sending <code>Connection: close</code>), they would pile up on the <em>server</em>. This matters in practice: a reverse proxy or API gateway that closes upstream connections accumulates TIME-WAIT on itself, not on the backend.</p>
 
 <h3>Why TIME_WAIT is there</h3>
-<p>TIME_WAIT is the most “let me just disable this” state, and that instinct is wrong. After a connection closes, a packet from it — delayed, duplicated by a flaky router — might still be wandering the network. If the exact same 4-tuple (source IP:port, destination IP:port) were reused immediately, that stray packet could be accepted as data on the <em>new</em> connection. So the active closer holds the 4-tuple for <strong>2 × MSL</strong> (maximum segment lifetime), about 60 s on Linux, until any such packet must have died. Two knobs bound it:</p>
-${run('c44-timewait', 'sysctl net.ipv4.tcp_fin_timeout', 1)}
+<p>TIME_WAIT is the most “let me just disable this” state, and that instinct is wrong. After a connection closes, a packet from it — delayed, duplicated by a flaky router — might still be wandering the network. If the exact same 4-tuple (source IP:port, destination IP:port) were reused immediately, that stray packet could be accepted as data on the <em>new</em> connection. So the active closer holds the 4-tuple for <strong>2 × MSL</strong> (maximum segment lifetime), about 60 s on Linux, until any such packet must have died. That length is fixed in the kernel source; no <code>sysctl</code> changes it. What you can see is the cap on how many there may be:</p>
 ${run('c44-timewait', 'cat /proc/sys/net/ipv4/tcp_max_tw_buckets', 1)}
-<p><code>tcp_max_tw_buckets</code> caps how many TIME_WAIT sockets the kernel keeps (32768 here); beyond that it drops them, with a kernel log line. TIME_WAIT is a feature — the bug it prevents is a real, data-corrupting one.</p>
+<p><code>tcp_max_tw_buckets</code> caps how many TIME_WAIT sockets the kernel keeps (32768 here); beyond that it destroys the extra ones at once and prints a warning. The kernel documentation says not to lower it. TIME_WAIT is a feature: the bug it prevents is a real, data-corrupting one.</p>
+<div class="pitfall co-tieu-de">
+<p><strong><code>tcp_fin_timeout</code> does not control TIME_WAIT.</strong> Many tuning guides say it does, partly because its default is also 60:</p>
+${run('c44-timewait', 'sysctl net.ipv4.tcp_fin_timeout', 1)}
+<p>It covers another state, <strong>FIN_WAIT_2</strong>: your side has closed, the program has already let go of the socket, and the kernel is still waiting for the other side’s FIN. Lower it to 10 and those sockets go away sooner, while TIME_WAIT still lasts 60 s.</p>
+</div>
 
 <h3>Port exhaustion: the classic client-side outage</h3>
 <p>A client opening a connection picks a free <strong>ephemeral port</strong> as its source. There is a finite range (usually ~32768–60999). If you churn short connections to one destination and leave each in TIME_WAIT, you run out. Force the range down to three ports to see it in seconds:</p>
@@ -46,7 +51,7 @@ ${run('c44-exhaust', 'for i', 1)}
 <p>The first three connections get ports 50010–50012; the <strong>fourth cannot bind one</strong> and <code>curl</code> fails with <strong>exit 45</strong> (“couldn’t bind local address”). In production this shows up as <code>EADDRNOTAVAIL</code> / “cannot assign requested address” on a service that makes thousands of short HTTP calls — a payment gateway, a webhook fan-out — to a single upstream.</p>
 
 <div class="pitfall co-tieu-de">
-<p><strong>“Cannot assign requested address” is a port problem, not a DNS or firewall problem.</strong> It means the client ran out of ephemeral ports to a given destination — almost always because it opens a fresh connection per request instead of pooling. The fix is a keep-alive connection pool in the HTTP client (lesson 4.5), optionally with a wider <code>ip_local_port_range</code>. Shrinking <code>tcp_fin_timeout</code> or enabling <code>tcp_tw_reuse</code> for outbound connections buys headroom, but pooling removes the problem.</p>
+<p><strong>“Cannot assign requested address” is a port problem, not a DNS or firewall problem.</strong> It means the client ran out of ephemeral ports to a given destination — almost always because it opens a fresh connection per request instead of pooling. The fix is a keep-alive connection pool in the HTTP client (lesson 4.5), optionally with a wider <code>ip_local_port_range</code>. Enabling <code>tcp_tw_reuse</code> for outbound connections also buys headroom, but pooling removes the problem. Lowering <code>tcp_fin_timeout</code> does nothing here: these sockets are in TIME_WAIT, not FIN_WAIT_2.</p>
 </div>
 
 <h3>The accept queue: where finished handshakes wait</h3>
@@ -63,7 +68,7 @@ ${run('c44-backlog', 'sysctl net.core.somaxconn', 1)}
 <h3>Where this lives in the computer</h3>
 <ul>
 <li>The <strong>state</strong> is a field in the kernel’s socket struct; <code>ss -tan</code> and <code>/proc/net/tcp</code> expose it. No userspace library tracks it — the kernel owns the state machine.</li>
-<li><strong>TIME_WAIT</strong> is the active closer holding the 4-tuple for ~60 s; bounded by <code>tcp_fin_timeout</code> and <code>tcp_max_tw_buckets</code>.</li>
+<li><strong>TIME_WAIT</strong> is the active closer holding the 4-tuple for 60 s, a length fixed in the kernel; <code>tcp_max_tw_buckets</code> caps how many there may be. <code>tcp_fin_timeout</code> only applies to FIN_WAIT_2.</li>
 <li><strong>Ephemeral ports</strong> come from <code>ip_local_port_range</code>; a connection is unique by its 4-tuple, so you only exhaust ports <em>per destination</em>.</li>
 <li>The <strong>accept queue</strong> is per listening socket, capped by <code>min(backlog, somaxconn)</code>; the SYN queue is separate.</li>
 </ul>
@@ -80,7 +85,7 @@ ${cauNoi('en', { ...NWC, bai: 'nwc204-13-1-tang-giao-van-va-so-hieu-cong', so: '
 </ol>
 <p><strong>Done when:</strong> you have shown TIME-WAIT building up, reproduced exit 45 on the 4th forced-port request, and shown keep-alive doing all four requests on one connection — and your fix names a pooled, keep-alive client (not a timer tweak).</p>
 <details><summary>Solution</summary>
-<p>The loop leaves ~20 TIME-WAIT sockets on the client. Forcing three ports, the 4th <code>curl</code> exits 45 (“couldn’t bind local address”) because all three are in TIME_WAIT. With keep-alive, <code>num_connects=1</code> then <code>0,0,0</code> — one connection for all four. Fix: “The job opens a new connection per call and churns ephemeral ports until they are all in TIME_WAIT (EADDRNOTAVAIL), then recovers as they expire. Use a keep-alive connection pool in the HTTP client so the calls reuse a handful of connections; port/timer tuning is only a stopgap.”</p>
+<p>The loop leaves ~20 TIME-WAIT sockets on the client. Forcing three ports, the 4th <code>curl</code> exits 45 (“couldn’t bind local address”) because all three are in TIME_WAIT. With keep-alive, <code>num_connects=1</code> then <code>0,0,0</code> — one connection for all four. Fix: “The job opens a new connection per call and churns ephemeral ports until they are all in TIME_WAIT (EADDRNOTAVAIL), then recovers as they expire. Use a keep-alive connection pool in the HTTP client so the calls reuse a handful of connections; a wider port range is only a stopgap.”</p>
 </details>
 </div>
 
@@ -99,9 +104,9 @@ ${kv([
 <h3>📌 Summary</h3>
 <ul>
 <li>Every socket is in one TCP state; read them with <code>ss -tan</code> and census the machine with <code>ss -s</code>.</li>
-<li>TIME_WAIT lands on the active closer and exists so stray old packets cannot poison a reused 4-tuple; bounded by <code>tcp_fin_timeout</code> and <code>tcp_max_tw_buckets</code>.</li>
+<li>TIME_WAIT lands on the active closer and exists so stray old packets cannot poison a reused 4-tuple. Its 60 s are fixed; <code>tcp_max_tw_buckets</code> caps the number, and <code>tcp_fin_timeout</code> is about FIN_WAIT_2.</li>
 <li>Port exhaustion hits a client that churns short connections — the 4th of 3 forced ports failed with exit 45.</li>
-<li>The fix is keep-alive / pooling; widening ports or shrinking timers only buys headroom.</li>
+<li>The fix is keep-alive / pooling; widening the port range only buys headroom.</li>
 <li>The accept queue (Send-Q, capped by <code>somaxconn</code>) silently drops connections when the app accepts too slowly.</li>
 </ul>
 ${L('https://man7.org/linux/man-pages/man8/ss.8.html', '📄', 'man 8 ss', 'Every state and filter you will use to read TCP sockets.', 'Open')}
@@ -113,6 +118,7 @@ ${L('https://www.rfc-editor.org/rfc/rfc9293', '📄', 'RFC 9293 — TCP', 'The s
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.4</span>
 <h2>Trạng thái kết nối, TIME_WAIT và cạn cổng</h2>
+<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul><li><strong>Phút 3:20</strong>, video nói: <code>tcp_fin_timeout</code> là 60 giây, ngay trong phần nói về TIME_WAIT.<br><strong>Đúng là:</strong> thiết lập đó dành cho <strong>FIN_WAIT_2</strong>. TIME_WAIT dài 60 giây vì nhân đặt cố định, không <code>sysctl</code> nào đổi được.</li></ul></div>
 <p class="lead">Khi một dịch vụ “kẹt khi tải cao”, câu trả lời gần như luôn hiện ra trong một lệnh: <code>ss</code>. Một kết nối TCP là một máy trạng thái nhỏ, và mọi socket trên máy đang nằm ở đúng một trong các trạng thái của nó. Bài này đọc các trạng thái đó, giải thích cái bị hiểu lầm nhiều nhất — TIME_WAIT — dựng lại kiểu hỏng kinh điển “hết cổng”, và chỉ ra hàng đợi accept âm thầm vứt kết nối khi ứng dụng của bạn không theo kịp.</p>
 
 <h3>Một kết nối là một máy trạng thái</h3>
@@ -129,10 +135,14 @@ ${run('c44-timewait', 'echo "TIME-WAIT', 1)}
 <p><strong>Client</strong> đang giữ các socket TIME-WAIT, vì client làm <strong>cú đóng chủ động</strong> mỗi lần. Nếu máy chủ đóng thay (ví dụ gửi <code>Connection: close</code>), chúng sẽ dồn ở <em>máy chủ</em>. Điều này quan trọng thực tế: một reverse proxy hay API gateway đóng kết nối upstream sẽ tích TIME-WAIT trên chính nó, không phải trên backend.</p>
 
 <h3>Vì sao TIME_WAIT có mặt</h3>
-<p>TIME_WAIT là trạng thái bị “để tôi tắt nó đi” nhiều nhất, và bản năng đó sai. Sau khi một kết nối đóng, một gói của nó — bị trễ, bị một router chập chờn nhân đôi — có thể vẫn đang lang thang trong mạng. Nếu đúng cùng bộ-4 (IP:cổng nguồn, IP:cổng đích) được dùng lại ngay, gói lạc đó có thể bị nhận làm dữ liệu trên kết nối <em>mới</em>. Nên bên đóng chủ động giữ bộ-4 trong <strong>2 × MSL</strong> (maximum segment lifetime — thời gian sống tối đa của một đoạn), khoảng 60 s trên Linux, tới khi gói như vậy chắc chắn đã chết. Hai núm chặn nó:</p>
-${run('c44-timewait', 'sysctl net.ipv4.tcp_fin_timeout', 1)}
+<p>TIME_WAIT là trạng thái bị “để tôi tắt nó đi” nhiều nhất, và bản năng đó sai. Sau khi một kết nối đóng, một gói của nó — bị trễ, bị một router chập chờn nhân đôi — có thể vẫn đang lang thang trong mạng. Nếu đúng cùng bộ-4 (IP:cổng nguồn, IP:cổng đích) được dùng lại ngay, gói lạc đó có thể bị nhận làm dữ liệu trên kết nối <em>mới</em>. Nên bên đóng chủ động giữ bộ-4 trong <strong>2 × MSL</strong> (maximum segment lifetime — thời gian sống tối đa của một đoạn), khoảng 60 s trên Linux, tới khi gói như vậy chắc chắn đã chết. Độ dài này viết cố định trong mã nguồn nhân, không <code>sysctl</code> nào đổi được. Thứ bạn xem được là trần số lượng:</p>
 ${run('c44-timewait', 'cat /proc/sys/net/ipv4/tcp_max_tw_buckets', 1)}
-<p><code>tcp_max_tw_buckets</code> chặn số socket TIME_WAIT nhân giữ (32768 ở đây); quá đó nó vứt bớt, kèm một dòng log của nhân. TIME_WAIT là một tính năng — lỗi nó ngăn là một lỗi thật, làm hỏng dữ liệu.</p>
+<p><code>tcp_max_tw_buckets</code> chặn số socket TIME_WAIT mà nhân giữ (32768 ở đây); quá số đó thì cái dư bị huỷ ngay, kèm một dòng cảnh báo. Tài liệu của nhân dặn đừng hạ số này xuống. TIME_WAIT là một tính năng: lỗi nó ngăn là lỗi thật, làm hỏng dữ liệu.</p>
+<div class="pitfall co-tieu-de">
+<p><strong><code>tcp_fin_timeout</code> không điều khiển TIME_WAIT.</strong> Nhiều bài hướng dẫn tinh chỉnh nói là có, một phần vì mặc định của nó cũng là 60:</p>
+${run('c44-timewait', 'sysctl net.ipv4.tcp_fin_timeout', 1)}
+<p>Nó lo một trạng thái khác, <strong>FIN_WAIT_2</strong>: bên bạn đã đóng, chương trình đã buông socket, còn nhân vẫn chờ FIN của bên kia. Hạ nó xuống 10 thì các socket đó biến mất sớm hơn, còn TIME_WAIT vẫn dài 60 giây.</p>
+</div>
 
 <h3>Cạn cổng: sự cố kinh điển phía client</h3>
 <p>Một client mở kết nối chọn một <strong>cổng tạm (ephemeral port)</strong> trống làm cổng nguồn. Dải này hữu hạn (thường ~32768–60999). Nếu bạn xoay vòng kết nối ngắn tới một đích và để mỗi cái trong TIME_WAIT, bạn sẽ hết. Ép dải xuống ba cổng để thấy nó trong vài giây:</p>
@@ -140,7 +150,7 @@ ${run('c44-exhaust', 'for i', 1)}
 <p>Ba kết nối đầu lấy cổng 50010–50012; <strong>cái thứ tư không bind được</strong> và <code>curl</code> hỏng với <strong>exit 45</strong> (“couldn’t bind local address”). Trong sản xuất điều này hiện ra là <code>EADDRNOTAVAIL</code> / “cannot assign requested address” trên một dịch vụ gọi hàng nghìn lần HTTP ngắn — một cổng thanh toán, một đợt bắn webhook — tới một upstream duy nhất.</p>
 
 <div class="pitfall co-tieu-de">
-<p><strong>“Cannot assign requested address” là vấn đề cổng, không phải DNS hay tường lửa.</strong> Nó nghĩa là client hết cổng tạm tới một đích — gần như luôn vì nó mở kết nối mới mỗi yêu cầu thay vì pool. Cách sửa là một pool kết nối keep-alive trong HTTP client (bài 4.5), có thể kèm nới <code>ip_local_port_range</code>. Giảm <code>tcp_fin_timeout</code> hay bật <code>tcp_tw_reuse</code> cho kết nối đi ra mua thêm khoảng trống, nhưng pool mới gỡ bỏ vấn đề.</p>
+<p><strong>“Cannot assign requested address” là vấn đề cổng, không phải DNS hay tường lửa.</strong> Nó nghĩa là client hết cổng tạm tới một đích — gần như luôn vì nó mở kết nối mới mỗi yêu cầu thay vì pool. Cách sửa là một pool kết nối keep-alive trong HTTP client (bài 4.5), có thể kèm nới <code>ip_local_port_range</code>. Bật <code>tcp_tw_reuse</code> cho kết nối đi ra cũng mua thêm khoảng trống, nhưng pool mới gỡ bỏ vấn đề. Hạ <code>tcp_fin_timeout</code> không giúp gì ở đây: các socket này đang ở TIME_WAIT, không phải FIN_WAIT_2.</p>
 </div>
 
 <h3>Hàng đợi accept: nơi cú bắt tay xong chờ</h3>
@@ -157,7 +167,7 @@ ${run('c44-backlog', 'sysctl net.core.somaxconn', 1)}
 <h3>Nó nằm ở đâu trong máy tính</h3>
 <ul>
 <li><strong>Trạng thái</strong> là một trường trong cấu trúc socket của nhân; <code>ss -tan</code> và <code>/proc/net/tcp</code> phơi nó ra. Không thư viện userspace nào theo dõi nó — nhân sở hữu máy trạng thái.</li>
-<li><strong>TIME_WAIT</strong> là bên đóng chủ động giữ bộ-4 ~60 s; bị chặn bởi <code>tcp_fin_timeout</code> và <code>tcp_max_tw_buckets</code>.</li>
+<li><strong>TIME_WAIT</strong> là bên đóng chủ động giữ bộ-4 trong 60 giây, độ dài cố định trong nhân; <code>tcp_max_tw_buckets</code> chặn số lượng. <code>tcp_fin_timeout</code> chỉ áp cho FIN_WAIT_2.</li>
 <li><strong>Cổng tạm</strong> đến từ <code>ip_local_port_range</code>; một kết nối là duy nhất theo bộ-4, nên bạn chỉ cạn cổng <em>theo từng đích</em>.</li>
 <li><strong>Hàng đợi accept</strong> là theo từng socket nghe, bị chặn bởi <code>min(backlog, somaxconn)</code>; hàng đợi SYN là riêng.</li>
 </ul>
@@ -193,9 +203,9 @@ ${kv([
 <h3>📌 Tóm tắt</h3>
 <ul>
 <li>Mỗi socket ở một trạng thái TCP; đọc bằng <code>ss -tan</code> và điểm danh máy bằng <code>ss -s</code>.</li>
-<li>TIME_WAIT rơi vào bên đóng chủ động và tồn tại để gói cũ lạc không đầu độc một bộ-4 dùng lại; bị chặn bởi <code>tcp_fin_timeout</code> và <code>tcp_max_tw_buckets</code>.</li>
+<li>TIME_WAIT rơi vào bên đóng chủ động và tồn tại để gói cũ lạc không đầu độc một bộ-4 dùng lại. 60 giây là cố định; <code>tcp_max_tw_buckets</code> chặn số lượng, còn <code>tcp_fin_timeout</code> là chuyện của FIN_WAIT_2.</li>
 <li>Cạn cổng đánh vào một client xoay vòng kết nối ngắn — cái thứ 4 trong 3 cổng ép hỏng với exit 45.</li>
-<li>Cách sửa là keep-alive / pool; nới cổng hay giảm bộ đếm chỉ mua thêm khoảng trống.</li>
+<li>Cách sửa là keep-alive / pool; nới dải cổng chỉ mua thêm khoảng trống.</li>
 <li>Hàng đợi accept (Send-Q, bị chặn bởi <code>somaxconn</code>) âm thầm vứt kết nối khi ứng dụng accept quá chậm.</li>
 </ul>
 ${L('https://man7.org/linux/man-pages/man8/ss.8.html', '📄', 'man 8 ss', 'Mọi trạng thái và bộ lọc bạn sẽ dùng để đọc socket TCP.', 'Mở')}

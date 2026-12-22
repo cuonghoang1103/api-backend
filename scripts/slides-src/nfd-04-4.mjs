@@ -39,7 +39,7 @@ ${term(ra('c44-timewait', 'echo "TIME-WAIT', 1), { sm: true, title: 'after 20 sh
 ${box('', 'The client made 20 short requests and closed each one, so <b>TIME-WAIT piles up on the client</b>. Had the server closed (e.g. <code class="i">Connection: close</code>), the sockets would sit on the server instead. The side doing the <b>active close</b> pays.', 'lam')}
 ${steps([
     'A reverse proxy that closes upstream connections accumulates TIME_WAIT on <b>itself</b>, not the backend',
-    '<code class="i">tcp_fin_timeout</code> (60 s) and <code class="i">tcp_max_tw_buckets</code> (32768) bound how long and how many',
+    'The 60 s are fixed in the kernel; <code class="i">tcp_max_tw_buckets</code> (32768) caps how many',
     'Do not “disable” it — the next slide is why',
   ])}` },
 
@@ -49,7 +49,7 @@ ${steps([
     'If the same 4-tuple (src ip:port · dst ip:port) were reused immediately, that stray packet could be mistaken for new data',
     'So the active closer waits <b>2 × MSL</b> (~60 s on Linux) before the 4-tuple is free',
   ])}
-${box('', 'TIME_WAIT is a feature, not a leak. <code class="i">net.ipv4.tcp_fin_timeout</code> and <code class="i">tcp_max_tw_buckets</code> bound it. The dangerous “fix” is reusing ports too aggressively — the stray-packet bug TIME_WAIT prevents is real.', 'lam')}` },
+${box('', 'TIME_WAIT is a feature, not a leak. <code class="i">tcp_fin_timeout</code> does not shorten it: that setting is for FIN_WAIT_2. The dangerous “fix” is reusing ports too aggressively — the stray-packet bug TIME_WAIT prevents is real.', 'lam')}` },
 
   { t: 'Port exhaustion', giua: true, body: `
 ${term(ra('c44-exhaust', 'for i', 1, { cut: 92 }), { sm: true, title: 'force just 3 source ports, no keep-alive' })}
@@ -67,7 +67,7 @@ ${bang(['Lever', 'Effect'], [
     ['<code class="i">SO_REUSEADDR</code> on the server', 'lets a server rebind its listen port in TIME_WAIT — safe'],
     ['<code class="i">tcp_tw_reuse</code> (outbound)', 'reuse a TIME_WAIT 4-tuple for new <b>outbound</b> connections — careful'],
   ], { fs: 19 })}
-${box('', 'If your service makes many short HTTP calls to one upstream, the cure is a <b>pooled client</b> with keep-alive. Tuning ports and timers only buys time.', 'xanh')}` },
+${box('', 'If your service makes many short HTTP calls to one upstream, the cure is a <b>pooled client</b> with keep-alive. Tuning ports only buys time.', 'xanh')}` },
 
   { t: 'The accept queue (backlog)', body: `
 ${term(ra('c44-backlog', 'ss -ltn', 1, { max: 4 }), { sm: true, title: 'listening sockets: Send-Q = backlog capacity' })}
@@ -84,7 +84,7 @@ ${box('Fix', 'Raise <code class="i">somaxconn</code> AND the app’s <code class
   { t: 'Where this lives in the computer', giua: true, body: `
 ${bang(['Piece', 'What it is'], [
     ['the state', 'a field in the kernel socket struct; <code class="i">ss -tan</code> reads it'],
-    ['TIME_WAIT', 'the active closer holding the 4-tuple ~60 s (<code class="i">tcp_fin_timeout</code>, <code class="i">tcp_max_tw_buckets</code>)'],
+    ['TIME_WAIT', 'the active closer holding the 4-tuple for a fixed 60 s; <code class="i">tcp_max_tw_buckets</code> caps how many'],
     ['ephemeral ports', '<code class="i">ip_local_port_range</code>, ~32768–60999 — the client’s pool of source ports'],
     ['accept queue', 'per-listen-socket, capped by <code class="i">min(listen backlog, somaxconn)</code>'],
   ], { fs: 20 })}` },
@@ -94,7 +94,7 @@ ${bang(['Piece', 'What it is'], [
 <li>Every socket is in one TCP <b>state</b>; read them with <code class="i">ss -tan</code> and census with <code class="i">ss -s</code></li>
 <li><b>TIME_WAIT</b> lands on the side that closes first; it exists so stray old packets cannot poison a new connection</li>
 <li><b>Port exhaustion</b> hits a busy client that churns short connections — the 4th of 3 ports failed with exit 45</li>
-<li>The fix is <b>keep-alive / pooling</b>, not just widening ports or shrinking timers</li>
+<li>The fix is <b>keep-alive / pooling</b>, not just widening the port range</li>
 <li>The <b>accept queue</b> (Send-Q, capped by <code class="i">somaxconn</code>) drops connections when your app accepts too slowly</li>
 </ul>
 <p style="margin:0">${kw('ESTABLISHED', 'đã thiết lập')} ${kw('TIME_WAIT', 'chờ tàn')} ${kw('ephemeral port', 'cổng tạm')} ${kw('port exhaustion', 'cạn cổng')} ${kw('backlog', 'hàng đợi accept')}</p>` },

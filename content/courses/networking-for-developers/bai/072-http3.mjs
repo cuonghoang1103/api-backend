@@ -58,7 +58,7 @@ ${run('c73-server', 'ss -tlnp', 1, { cut: 100 })}
 <p>The headline is the first row: HTTP/2 removed head-of-line blocking at the HTTP layer, and HTTP/3 removes it at the <strong>TCP layer</strong> too, because each QUIC stream is ordered independently (lessons 4.2, 5.2). But — as in Chapter 5 — these wins show up on <strong>lossy and high-latency</strong> links (mobile, far servers, congested Wi-Fi). On a clean, low-latency LAN, HTTP/2 and HTTP/3 are often indistinguishable. Enable HTTP/3 (it is cheap and safe thanks to the Alt-Svc fallback), but benchmark on the networks your users actually have.</p>
 
 <h3>QPACK: HPACK redesigned for out-of-order streams</h3>
-<p>HTTP/2’s HPACK (lesson 7.2) compresses headers against a shared table, and it quietly assumes headers arrive <strong>in order</strong> — which is true over TCP. Over QUIC, streams arrive <em>independently</em>, so a header table that could block waiting for a missing update from another stream would re-introduce exactly the head-of-line blocking QUIC exists to avoid. HTTP/3 therefore uses <strong>QPACK</strong>: the same compression idea, re-engineered so that decoding a stream’s headers never has to wait on another stream. You get HPACK’s saving on repeated headers without giving back the HoL win.</p>
+<p>HTTP/2’s HPACK (lesson 7.2) compresses headers against a shared table, and it quietly assumes headers arrive <strong>in order</strong> — which is true over TCP. Over QUIC, streams arrive <em>independently</em>, so a header table that could block waiting for a missing update from another stream would re-introduce exactly the head-of-line blocking QUIC exists to avoid. HTTP/3 therefore uses <strong>QPACK</strong>: the same compression idea, re-engineered so that most headers can be decoded without waiting for another stream. Waiting is still possible when a header refers to a table entry that has not arrived yet, so the receiver caps how many streams may wait (<code>SETTINGS_QPACK_BLOCKED_STREAMS</code>, 0 by default). You get HPACK’s saving on repeated headers and keep nearly all of the HoL win.</p>
 
 <div class="pitfall co-tieu-de">
 <p><strong>Enabling HTTP/3 is a config + fallback, not a rewrite.</strong> Your application code does not change — HTTP semantics are identical. You turn it on at the edge (nginx <code>listen 443 quic</code> + the <code>Alt-Svc</code> header, or one toggle on Cloudflare). The two things to verify: the server has a <strong>UDP 443 listener</strong>, and clients can actually reach it (a network that blocks UDP 443 just keeps using HTTP/2 — slower, never broken, lesson 5.3). Never build a feature that <em>requires</em> HTTP/3; it must always degrade to HTTP/2 over TCP.</p>
@@ -88,7 +88,7 @@ ${kv([
   ['HTTP/3', 'HTTP semantics over QUIC (RFC 9114): same methods/status/streams, new transport.'],
   ['QUIC', 'The transport under HTTP/3 (Chapter 5): reliable, multiplexed, encrypted, on UDP.'],
   ['Alt-Svc', 'The response header advertising h3 on UDP 443; how a browser discovers HTTP/3.'],
-  ['QPACK (nén header)', 'HTTP/3’s header compression, redesigned so decoding never blocks on another stream.'],
+  ['QPACK (nén header)', 'HTTP/3’s header compression, redesigned so decoding rarely waits for another stream, with a cap the receiver sets.'],
   ['independent streams (luồng độc lập)', 'Each QUIC stream is ordered on its own — no TCP head-of-line blocking.'],
   ['connection migration', 'Keeping the connection alive across an IP change via the QUIC Connection ID.'],
   ['UDP listener', 'A server socket on UDP 443 — the unmistakable sign of HTTP/3.'],
@@ -99,7 +99,7 @@ ${kv([
 <li>HTTP/3 is HTTP semantics over QUIC (RFC 9114) — same methods, status, streams; a new transport.</li>
 <li>A browser reaches it via <code>Alt-Svc</code>: TCP first, then HTTP/3 next time — opt-in and reversible.</li>
 <li>It removes TCP head-of-line blocking (each QUIC stream ordered on its own) and saves a handshake RTT.</li>
-<li>QPACK gives HPACK’s header saving without re-introducing blocking over out-of-order streams.</li>
+<li>QPACK gives HPACK’s header saving while avoiding most of the blocking on out-of-order streams.</li>
 <li>Server proof = a UDP listener + <code>Alt-Svc</code>; read the protocol from the browser, not tcpdump; HTTP/3 must always fall back to HTTP/2.</li>
 </ul>
 ${L('https://www.rfc-editor.org/rfc/rfc9114', '📄', 'RFC 9114 — HTTP/3', 'Mapping HTTP onto QUIC: streams, frames, and the Alt-Svc upgrade.', 'Open')}
@@ -151,7 +151,7 @@ ${run('c73-server', 'ss -tlnp', 1, { cut: 100 })}
 <p>Điểm chính là dòng đầu: HTTP/2 bỏ nghẽn đầu hàng ở tầng HTTP, và HTTP/3 bỏ nó ở <strong>tầng TCP</strong> nữa, vì mỗi stream QUIC sắp thứ tự độc lập (bài 4.2, 5.2). Nhưng — như Chương 5 — các thắng lợi này hiện ra trên các đường <strong>hay mất gói và độ trễ cao</strong> (di động, máy chủ xa, Wi-Fi nghẽn). Trên một LAN sạch, độ trễ thấp, HTTP/2 và HTTP/3 thường không phân biệt được. Bật HTTP/3 (rẻ và an toàn nhờ đường lùi Alt-Svc), nhưng đo trên mạng người dùng của bạn thật sự có.</p>
 
 <h3>QPACK: HPACK thiết kế lại cho stream sai thứ tự</h3>
-<p>HPACK của HTTP/2 (bài 7.2) nén header với một bảng chung, và nó âm thầm giả định header tới <strong>đúng thứ tự</strong> — đúng với TCP. Trên QUIC, stream tới <em>độc lập</em>, nên một bảng header có thể kẹt chờ một cập nhật thiếu từ một stream khác sẽ tái lập đúng nghẽn đầu hàng mà QUIC sinh ra để tránh. Vì vậy HTTP/3 dùng <strong>QPACK</strong>: cùng ý tưởng nén, dựng lại để giải mã header của một stream không bao giờ phải chờ một stream khác. Bạn được khoản tiết kiệm của HPACK trên header lặp mà không trả lại thắng lợi HoL.</p>
+<p>HPACK của HTTP/2 (bài 7.2) nén header với một bảng chung, và nó âm thầm giả định header tới <strong>đúng thứ tự</strong> — đúng với TCP. Trên QUIC, stream tới <em>độc lập</em>, nên một bảng header có thể kẹt chờ một cập nhật thiếu từ một stream khác sẽ tái lập đúng nghẽn đầu hàng mà QUIC sinh ra để tránh. Vì vậy HTTP/3 dùng <strong>QPACK</strong>: cùng ý tưởng nén, dựng lại để phần lớn header giải mã được mà không phải chờ stream khác. Vẫn có lúc phải chờ, khi header trỏ tới một mục bảng chưa tới nơi, nên bên nhận đặt trần số stream được phép chờ (<code>SETTINGS_QPACK_BLOCKED_STREAMS</code>, mặc định 0). Bạn được khoản tiết kiệm của HPACK trên header lặp và giữ gần trọn thắng lợi HoL.</p>
 
 <div class="pitfall co-tieu-de">
 <p><strong>Bật HTTP/3 là cấu hình + đường lùi, không phải viết lại.</strong> Code ứng dụng của bạn không đổi — ngữ nghĩa HTTP y nguyên. Bạn bật nó ở biên (nginx <code>listen 443 quic</code> + header <code>Alt-Svc</code>, hoặc một công tắc trên Cloudflare). Hai thứ cần xác minh: máy chủ có một <strong>socket nghe UDP 443</strong>, và client thật sự tới được nó (một mạng chặn UDP 443 chỉ tiếp tục dùng HTTP/2 — chậm hơn, không bao giờ hỏng, bài 5.3). Đừng bao giờ dựng một tính năng <em>đòi</em> HTTP/3; nó phải luôn xuống cấp về HTTP/2 trên TCP.</p>
@@ -181,7 +181,7 @@ ${kv([
   ['HTTP/3', 'Ngữ nghĩa HTTP trên QUIC (RFC 9114): cùng method/trạng thái/stream, tầng vận chuyển mới.'],
   ['QUIC', 'Tầng vận chuyển dưới HTTP/3 (Chương 5): đáng tin, ghép kênh, mã hoá, trên UDP.'],
   ['Alt-Svc', 'Header câu trả lời quảng cáo h3 trên UDP 443; cách một trình duyệt khám phá HTTP/3.'],
-  ['QPACK (nén header)', 'Nén header của HTTP/3, dựng lại để giải mã không bao giờ kẹt vì một stream khác.'],
+  ['QPACK (nén header)', 'Nén header của HTTP/3, dựng lại để giải mã hiếm khi phải chờ stream khác, có trần do bên nhận đặt.'],
   ['independent streams (luồng độc lập)', 'Mỗi stream QUIC sắp thứ tự riêng — không nghẽn đầu hàng tầng TCP.'],
   ['connection migration', 'Giữ kết nối sống qua một lần đổi IP nhờ Connection ID của QUIC.'],
   ['UDP listener', 'Một socket máy chủ trên UDP 443 — dấu hiệu không thể nhầm của HTTP/3.'],
@@ -192,7 +192,7 @@ ${kv([
 <li>HTTP/3 là ngữ nghĩa HTTP trên QUIC (RFC 9114) — cùng method, trạng thái, stream; một tầng vận chuyển mới.</li>
 <li>Một trình duyệt tới nó qua <code>Alt-Svc</code>: TCP trước, rồi HTTP/3 lần sau — tự chọn và đảo ngược được.</li>
 <li>Nó bỏ nghẽn đầu hàng tầng TCP (mỗi stream QUIC sắp thứ tự riêng) và tiết kiệm một vòng bắt tay.</li>
-<li>QPACK cho khoản tiết kiệm header của HPACK mà không tái lập kẹt trên stream sai thứ tự.</li>
+<li>QPACK cho khoản tiết kiệm header của HPACK mà tránh được phần lớn chuyện kẹt trên stream sai thứ tự.</li>
 <li>Bằng chứng máy chủ = một socket nghe UDP + <code>Alt-Svc</code>; đọc giao thức từ trình duyệt, không phải tcpdump; HTTP/3 phải luôn lùi về HTTP/2.</li>
 </ul>
 ${L('https://www.rfc-editor.org/rfc/rfc9114', '📄', 'RFC 9114 — HTTP/3', 'Mapping HTTP lên QUIC: stream, frame, và cú nâng Alt-Svc.', 'Mở')}

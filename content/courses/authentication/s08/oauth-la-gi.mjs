@@ -48,6 +48,7 @@ ${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.1</span>
 <h2>What OAuth is for, and the three things it is confused with</h2>
+<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul><li><strong>At 2:05</strong>, the video says: a token in the URL fragment is logged, cached and leaked in the <code>Referer</code> header.<br><strong>Correct:</strong> browsers do not send the fragment to the server or in <code>Referer</code>. The token leaks through browser history, scripts on the page, copied links and open redirects.</li></ul></div>
 <p class="lead">By now LabFlow ID can prove who a user is, keep them signed in, and recover their account. Chapter 8 asks a different question: how does a <em>different</em> application — LabFlow API, a mobile app, "Sign in with LabFlow" on a partner site — let a user bring that identity along, without ever seeing the password? That is OAuth, and almost everything said about it confuses it with three other things.</p>
 
 <div class="callout ok">
@@ -86,7 +87,14 @@ ${ma('javascript', DISCOVERY)}
 ${ra(OUT['81-oidc-flow'])}
 <p>The measured discovery (line 1 of the demo) advertises <code>code_challenge_methods_supported: ["S256"]</code> — PKCE is required and <code>plain</code> is deliberately absent. The rest of the run is the full login and the attacks the parameters stop; the next four lessons take it apart.</p>
 <div class="pitfall co-tieu-de">
-<p><strong>Trap — "the implicit flow is simpler for a SPA."</strong> The implicit flow returned tokens directly in the URL fragment, where they landed in browser history, server logs and the <code>Referer</code> header. OAuth 2.1 removes it entirely: <em>every</em> client, single-page apps included, uses the authorization code flow with PKCE (lesson 8.2). If a tutorial tells you to use implicit, it is describing a web that no longer exists.</p>
+<p><strong>Trap — "the implicit flow is simpler for a SPA."</strong> The implicit flow returned the access token directly in the URL fragment, the part after <code>#</code>. OAuth 2.1 removes it entirely: <em>every</em> client, single-page apps included, uses the authorization code flow with PKCE (lesson 8.2). If a tutorial tells you to use implicit, it is describing a web that no longer exists.</p>
+<p>Browsers do not send the fragment in the request or in the <code>Referer</code> header, so server logs are not where it leaks. The real risks (RFC 9700) are these:</p>
+<ul>
+<li><strong>History and copy-paste.</strong> The token sits in the address bar until the page clears it: it stays in browser history and travels with a copied link.</li>
+<li><strong>Every script on the page.</strong> Any JavaScript there can read <code>location.hash</code>, including a third-party tag or an extension.</li>
+<li><strong>Open redirects.</strong> When a server answers with a redirect that has no fragment of its own, the browser attaches the old one to the new address. One open redirect on your callback domain hands the token to the attacker’s page.</li>
+<li><strong>Nothing to redeem.</strong> A stolen token works at once. A stolen authorization code is useless without the PKCE verifier.</li>
+</ul>
 </div>
 
 <h3>In interviews / at work</h3>
@@ -103,7 +111,7 @@ ${ra(OUT['81-oidc-flow'])}
 <li>For each of the four roles, name the LabFlow component that plays it.</li>
 <li>Explain, in one sentence each, why an access token is the wrong thing to authenticate a user with, and why the implicit flow was removed.</li>
 </ol>
-<p><strong>Solution:</strong> (1) <code>["S256"]</code> only — PKCE is mandatory and the weaker <code>plain</code> method is not offered. (2) owner = the user (An); client = LabFlow API; authorization server/provider = LabFlow ID; resource server = the API holding the data. (3) an access token is for the resource server and may be opaque, so it says nothing reliable about identity; implicit put tokens in the URL where they leaked.</p>
+<p><strong>Solution:</strong> (1) <code>["S256"]</code> only — PKCE is mandatory and the weaker <code>plain</code> method is not offered. (2) owner = the user (An); client = LabFlow API; authorization server/provider = LabFlow ID; resource server = the API holding the data. (3) an access token is for the resource server and may be opaque, so it says nothing reliable about identity; implicit put the token in the URL fragment, where history, any script on the page and an open redirect can expose it, and a stolen token works at once.</p>
 <p><strong>Done when:</strong> you can state what OAuth delegates and how OIDC differs, without using the word "login" for both.</p>
 </div>
 
@@ -132,6 +140,7 @@ ${lienKet({ khoa: 'api-design', bai: 'api-6-1-xac-thuc', title: 'Compare in API 
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.1</span>
 <h2>OAuth dùng để làm gì, và ba thứ nó bị lẫn với</h2>
+<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul><li><strong>Phút 2:05</strong>, video nói: token trong fragment của URL bị log, bị cache và rò trong header <code>Referer</code>.<br><strong>Đúng là:</strong> trình duyệt không gửi fragment lên máy chủ hay trong <code>Referer</code>. Token lộ qua lịch sử trình duyệt, script trên trang, link được chép và chuyển hướng mở.</li></ul></div>
 <p class="lead">Tới giờ LabFlow ID chứng minh được một người dùng là ai, giữ họ đăng nhập, và khôi phục tài khoản họ. Chương 8 hỏi một câu khác: làm sao một ứng dụng <em>khác</em> — LabFlow API, một app di động, "Đăng nhập bằng LabFlow" trên một site đối tác — cho một người dùng mang danh tính đó theo, mà không bao giờ thấy mật khẩu? Đó là OAuth, và gần như mọi điều người ta nói về nó đều lẫn nó với ba thứ khác.</p>
 
 <div class="callout ok">
@@ -170,7 +179,14 @@ ${ma('javascript', DISCOVERY)}
 ${ra(OUT['81-oidc-flow'])}
 <p>Discovery đo được (dòng 1 của demo) khai <code>code_challenge_methods_supported: ["S256"]</code> — PKCE bắt buộc và <code>plain</code> cố ý vắng. Phần còn lại của lượt chạy là đăng nhập đầy đủ và các cú tấn công mà tham số chặn; bốn bài tới mổ nó ra.</p>
 <div class="pitfall co-tieu-de">
-<p><strong>Bẫy — "luồng implicit đơn giản hơn cho một SPA."</strong> Luồng implicit trả token thẳng trong fragment URL, nơi chúng rơi vào lịch sử trình duyệt, log máy chủ và header <code>Referer</code>. OAuth 2.1 bỏ nó hoàn toàn: <em>mọi</em> client, kể cả ứng dụng một trang, dùng luồng authorization code kèm PKCE (bài 8.2). Nếu một hướng dẫn bảo bạn dùng implicit, nó đang mô tả một web không còn tồn tại.</p>
+<p><strong>Bẫy — "luồng implicit đơn giản hơn cho một SPA."</strong> Luồng implicit trả access token thẳng trong fragment của URL, tức phần sau dấu <code>#</code>. OAuth 2.1 bỏ nó hoàn toàn: <em>mọi</em> client, kể cả ứng dụng một trang, dùng luồng authorization code kèm PKCE (bài 8.2). Nếu một hướng dẫn bảo bạn dùng implicit, nó đang mô tả một web không còn tồn tại.</p>
+<p>Trình duyệt không gửi fragment trong request hay trong header <code>Referer</code>, nên token không rò qua log máy chủ. Rủi ro thật (RFC 9700) là những thứ sau:</p>
+<ul>
+<li><strong>Lịch sử và chép link.</strong> Token nằm trên thanh địa chỉ cho tới khi trang xoá nó: nó ở lại trong lịch sử trình duyệt và đi theo cái link được chép.</li>
+<li><strong>Mọi script trên trang.</strong> JavaScript nào ở đó cũng đọc được <code>location.hash</code>, kể cả một thẻ của bên thứ ba hay một tiện ích mở rộng.</li>
+<li><strong>Chuyển hướng mở (open redirect).</strong> Khi máy chủ trả một chuyển hướng không có fragment riêng, trình duyệt gắn fragment cũ vào địa chỉ mới. Chỉ một chỗ chuyển hướng mở trên tên miền callback là token tới tay trang của kẻ tấn công.</li>
+<li><strong>Không phải đổi gì thêm.</strong> Token bị lấy là dùng được ngay. Còn authorization code bị lấy thì vô dụng nếu thiếu PKCE verifier.</li>
+</ul>
 </div>
 
 <h3>Khi phỏng vấn / khi đi làm</h3>
@@ -187,7 +203,7 @@ ${ra(OUT['81-oidc-flow'])}
 <li>Với mỗi vai trong bốn vai, gọi tên thành phần LabFlow đóng nó.</li>
 <li>Giải thích, mỗi cái một câu, vì sao một access token là thứ sai để xác thực một người dùng, và vì sao luồng implicit bị bỏ.</li>
 </ol>
-<p><strong>Lời giải:</strong> (1) chỉ <code>["S256"]</code> — PKCE bắt buộc và phương pháp <code>plain</code> yếu hơn không được mời. (2) chủ = người dùng (An); client = LabFlow API; máy chủ uỷ quyền/provider = LabFlow ID; máy chủ tài nguyên = API giữ dữ liệu. (3) một access token dành cho máy chủ tài nguyên và có thể mờ đục, nên không nói gì đáng tin về danh tính; implicit đặt token trong URL nơi chúng rò.</p>
+<p><strong>Lời giải:</strong> (1) chỉ <code>["S256"]</code> — PKCE bắt buộc và phương pháp <code>plain</code> yếu hơn không được mời. (2) chủ = người dùng (An); client = LabFlow API; máy chủ uỷ quyền/provider = LabFlow ID; máy chủ tài nguyên = API giữ dữ liệu. (3) một access token dành cho máy chủ tài nguyên và có thể mờ đục, nên không nói gì đáng tin về danh tính; implicit đặt token trong fragment của URL, nơi lịch sử, mọi script trên trang và một chỗ chuyển hướng mở đều có thể làm lộ, và token bị lấy là dùng được ngay.</p>
 <p><strong>Đạt khi:</strong> bạn nói được OAuth uỷ quyền cái gì và OIDC khác ra sao, mà không dùng từ "đăng nhập" cho cả hai.</p>
 </div>
 

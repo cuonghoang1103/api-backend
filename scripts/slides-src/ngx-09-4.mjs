@@ -82,11 +82,11 @@ location /api/ {
     ], 2),
     en: 'Why each line. Without keepalive there is no pool, so Nginx closes after every response. Without version one point one, Nginx speaks HTTP one point oh upstream, one request per connection. Without the empty Connection header, Nginx sends Connection close, as in lesson three point two, and the backend hangs up. Only all three together gave one connection.' },
   { t: 'TIME_WAIT: the cost you do not see', body: tn([L('dem', 2, 4), L('dem', 6, 11)].join('\n'), { fs: 18, wrap: 110 }) + icards([
-      ['warn', '101 sockets in TIME_WAIT', 'every closed connection waits ~60 s — on both machines, at thousands per second'],
+      ['warn', '101 sockets in TIME_WAIT', 'every closed connection waits ~60 s on the side that closed first; at thousands per second they pile up'],
       ['plug', 'Ephemeral port exhaustion', 'fails as "connect() failed", not as "you ran out of ports"'],
       ['check', 'With keepalive: no new ones', 'the count stayed at 101 — and one ESTABLISHED connection nginx keeps'],
     ], 3),
-    en: 'TIME WAIT, the cost you do not see. After the hundred requests without keepalive, one hundred and one sockets sat in TIME WAIT; the hundred with keepalive added none. Each closed connection waits about a minute. At a few thousand requests per second that is tens of thousands of sockets, and eventually ephemeral port exhaustion — which shows up as a connection error, not as a message about ports.' },
+    en: 'TIME WAIT, the cost you do not see. After the hundred requests without keepalive, one hundred and one sockets sat in TIME WAIT; the hundred with keepalive added none. Each closed connection waits about a minute, on the side that closed first. At a few thousand requests per second that is tens of thousands of sockets, and eventually ephemeral port exhaustion — which shows up as a connection error, not as a message about ports.' },
   { t: 'keepalive 32 is not "32 connections"', body: tiers([
       ['stack', 'IDLE, not a cap', 'nginx opens what it needs, keeps 32 when they go idle', '#008a34'],
       ['cpu', 'Per worker process', '32 × worker_processes 8 = up to 256 idle to one upstream', '#2563eb'],

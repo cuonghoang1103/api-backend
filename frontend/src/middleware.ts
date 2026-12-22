@@ -211,8 +211,9 @@ async function handleLearnRoute(
 
 export const config = {
  matcher: [
+   // ⚠️ PHẢI có mẫu `([^/.]+)`: Next 14 nối `(.json)?` vào sau source, `/courses/:slug` trần thành mẫu chỉ khớp `X.json` ⇒ không bao giờ chạy (prod 22/12).
    // Trang khoá: chỉ lượt tải TRANG (không phải điều hướng/prefetch trong app — những lượt đó trang tự xử lý).
-   { source: '/courses/:slug', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/courses/:slug([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    '/admin/:path*', '/admin', '/creator/:path*', '/creator', '/learn/:path*',
    '/phong-video/:path*',
    '/my-courses',

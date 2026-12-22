@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { NextRequest } from 'next/server';
+import { getMiddlewareMatchers } from 'next/dist/build/analysis/get-page-static-info';
 import { config, middleware } from './middleware';
 import { DUONG_KHONG_CO } from './lib/khoaTonTai';
 
@@ -18,5 +19,12 @@ test('middleware: khoá không có ⇒ viết lại sang đường không tồn 
   assert.equal(await di('/courses/khong-co-that', 503), null);
   assert.equal(await di('/courses/khong-co-that', 404, 'backend_token=x'), null);
   assert.equal(await di('/courses/co-that', 200), null);
-  assert.ok(config.matcher.some((m) => typeof m === 'object' && m.source === '/courses/:slug'));
+});
+
+test('matcher biên dịch bằng CHÍNH hàm của Next: khớp trang khoá, không khớp trang con', () => {
+  // Bản trước chỉ so chuỗi `source` nên xanh trong khi prod không bao giờ chạy: Next nối `(.json)?` sau `:slug`.
+  const m = getMiddlewareMatchers(config.matcher as never, {} as never).find((x: { originalSource: string }) => x.originalSource.startsWith('/courses/'))!;
+  const re = new RegExp(m.regexp);
+  for (const d of ['/courses/redis', '/courses/khong-co-that', '/courses/java-core-chuyen-sau/']) assert.ok(re.test(d), d);
+  for (const d of ['/courses', '/courses/redis/learn', '/api/v1/courses/redis']) assert.ok(!re.test(d), d);
 });

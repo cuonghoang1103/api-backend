@@ -3690,3 +3690,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** xoá `NODE_OPTIONS` cho tiến trình con trong test đó.
 - **Ảnh hưởng:** chưa lên main; nếu lọt sẽ làm bước kiểm trước push đỏ.
 - **Bài học:** thêm test vào `npm test` thì chạy bằng chính `npm test`; phép thử mã thoát cần thêm dấu hiệu phân biệt lý do.
+
+### 22/12/2026 — Web — khoá không tồn tại vẫn trả 200 dù đã có middleware chặn (MATCHER2212)
+- **Triệu chứng:** sau deploy 2807a3c0f, `curl -I /courses/khong-co-that` = 200; test middleware vẫn xanh.
+- **Nguyên nhân:** `frontend/src/middleware.ts` khai matcher `/courses/:slug`. Next 14 nối `(.json)?` vào sau source, thành `:slug(.json)?` ⇒ biểu thức chỉ khớp `X.json`, middleware không bao giờ chạy cho trang khoá. Test cũ chỉ so chuỗi `source`.
+- **Cách sửa:** `/courses/:slug([^/.]+)`; test biên dịch matcher bằng chính `getMiddlewareMatchers` của Next.
+- **Ảnh hưởng:** chỉ SEO; trang vẫn hiện "Course not found" kèm noindex.
+- **Bài học:** test cấu hình của framework phải chạy qua đúng bộ biên dịch của framework; luôn xem `middleware-manifest.json` trên bản dựng thật.

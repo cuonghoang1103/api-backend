@@ -1,5 +1,6 @@
 'use client';
 
+import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
@@ -166,6 +167,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const router = useRouter();
   const { locale, setLocale } = useTranslation();
   const [course, setCourse] = useState<Course | null>(null);
+  useMoTaBaiEn(slug, course, setCourse, locale);
   const [currentLesson, setCurrentLesson] = useState<LessonDto | null>(null);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
   const [loading, setLoading] = useState(true);
@@ -884,8 +886,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           xong={daXongBai}
           hienTai={currentLesson?.id ?? null}
           lang={locale === 'en' ? 'en' : 'vi'}
-          yeuCau={course.requirements ? course.requirements.split(/\n+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
-          hocDuoc={course.whatYouLearn ? course.whatYouLearn.split(/\n+|;\s+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
+          yeuCau={course.requirements ? pickLang(course.requirements, locale).split(/\n+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
+          hocDuoc={course.whatYouLearn ? pickLang(course.whatYouLearn, locale).split(/\n+|;\s+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
           onDong={() => setSoDoMo(false)}
           onVaoHoc={(id) => {
             const f = flatLessons.find(x => x.lesson.id === id);

@@ -3,6 +3,8 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
+import { randomBytes } from 'crypto';
+import { moTaBaiEn, themMoTaEn } from '../services/course/moTaEn.js';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -1654,6 +1656,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
       },
       include: {
         details: true,
+        section: { select: { course: { select: { slug: true } } } },
         documents: { where: { isActive: true }, orderBy: { createdAt: 'asc' } },
         assignments: {
           orderBy: { sortOrder: 'asc' },
@@ -1681,6 +1684,8 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
       success: true,
       data: {
         ...lesson,
+        section: undefined, // chỉ lấy để tra bản EN
+        ...moTaBaiEn(lesson.section.course.slug, lesson.description),
         isFreePreview: quyen.laHocThu,
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
         sourceCodeUrl: lesson.details?.sourceCodeUrl,
@@ -2028,10 +2033,11 @@ router.get('/:slug', optionalAuthConHan, async (req, res: Response<ApiResponse>,
         : null;
       if (!daGhiDanh) throw new AppError('Course not found', 404);
     }
-    const serializedCourse = await serializeCourse(
+    // Bản EN của mô tả thêm ở đây chứ không ở serializeCourse: màn soạn `/admin/:id` phải nhận đúng dữ liệu trong CSDL.
+    const serializedCourse = themMoTaEn(await serializeCourse(
       course.id,
       req.userId ? { userId: req.userId, includeDraftLessons: isAdminViewer } : undefined,
-    );
+    ), String(req.query.en || '') === '1');
 
     // Khoá "Sắp ra mắt": người thường chỉ thấy KHUNG — tên chương/bài, không nội dung, mọi cờ truy cập tắt.
     // Admin / giảng viên của khoá vẫn thấy bản đầy đủ để soạn.

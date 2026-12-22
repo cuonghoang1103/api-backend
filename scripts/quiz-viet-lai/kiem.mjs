@@ -16,7 +16,8 @@ const tuKhoa = (s, nn) => { // từ mang nội dung của câu hỏi: EN ≥5 ch
   const t = gon(s).split(/[^\p{L}\p{N}_*]+/u).filter(Boolean);
   return new Set((nn === 'en' ? t.filter((x) => x.length >= 5) : t.filter((x) => /^[A-Za-z_*0-9]{4,}$/.test(x))).map((x) => x.toLowerCase().replace(/(ing|ed|es|s)$/, '')).filter((x) => !DUNG_EN.has(x) && !/^\d+$/.test(x)));
 };
-const giong = (a, b) => { const A = new Set(chuanSo(a).split(' ')); const B = new Set(chuanSo(b).split(' ')); const g = [...A].filter((x) => B.has(x)).length; return g / (A.size + B.size - g || 1); };
+const doi = (s) => { const t = chuanSo(s).split(' '); return new Set(t.map((x, i) => `${x} ${t[i + 1] ?? ''}`)); }; // so theo cặp từ liền nhau: cùng từ mà đảo vai (A 5 lần, B 1 lần) không phải trùng
+const giong = (a, b) => { const A = doi(a); const B = doi(b); const g = [...A].filter((x) => B.has(x)).length; return g / (A.size + B.size - g || 1); };
 
 /** Hạng độ dài của đáp án đúng: 1 = dài nhất. Bằng nhau ⇒ hạng giữa. */
 export function hang(options, dung, nn) { const L = options.map((o) => dai(lay(o, nn))); const h = L.filter((x, i) => i !== dung && x > L[dung]).length; const b = L.filter((x, i) => i !== dung && x === L[dung]).length; return 1 + h + Math.floor(b / 2); }

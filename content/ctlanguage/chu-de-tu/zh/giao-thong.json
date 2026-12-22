@@ -76,7 +76,7 @@
     {"chu":"红灯","doc":"hóngdēng","nghia":"đèn đỏ","loai":"n","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"看到红灯要停下来。","viDuNghia":"Thấy đèn đỏ phải dừng lại.","anh":"vertical-traffic-light"},
     {"chu":"绿灯","doc":"lǜdēng","nghia":"đèn xanh","loai":"n","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"绿灯亮了，我们可以走了。","viDuNghia":"Đèn xanh bật sáng, chúng ta có thể đi rồi."},
     {"chu":"交通灯","doc":"jiāo tōng dēng","nghia":"đèn giao thông","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"过马路时要注意交通灯。","viDuNghia":"Khi qua đường phải chú ý đèn giao thông.","anh":"vertical-traffic-light"},
-    {"chu":"安全带","doc":"ān quán dài","nghia":"dây an toàn","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"坐车时请系好安全带。","viDuNghia":"Khi đi xe, hãy thắt dây an toàn cẩn thận."},
+    {"chu":"安全带","doc":"ān quán dài","nghia":"dây an toàn","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"坐车时请系好安全带。","viDuNghia":"Khi đi xe, hãy thắt dây an toàn cẩn thận.","anh":"ai-tu-day-an-toan-81ba"},
     {"chu":"速度","doc":"sùdù","nghia":"tốc độ","loai":"n","cap":"HSK3","nhom":"Lái xe & luật giao thông","viDu":"这条路上开车的速度不能太快。","viDuNghia":"Lái xe trên con đường này không được chạy với tốc độ quá nhanh.","anh":"ai-tu-toc-do-b54a"},
     {"chu":"行人","doc":"xíng rén","nghia":"người đi bộ","loai":"n","cap":"HSK2","nhom":"Lái xe & luật giao thông","viDu":"开车经过学校时，要注意行人。","viDuNghia":"Khi lái xe đi qua trường học, phải chú ý người đi bộ.","anh":"person-walking"},
     {"chu":"加油站","doc":"jiāyóuzhàn","nghia":"trạm xăng","loai":"n","cap":"HSK4","nhom":"Lái xe & luật giao thông","viDu":"前面不远处有一个加油站。","viDuNghia":"Không xa phía trước có một trạm xăng.","anh":"fuel-pump"},

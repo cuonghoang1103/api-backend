@@ -56,7 +56,7 @@
     {"chu":"聞く","doc":"きく","nghia":"lắng nghe, hỏi","loai":"v","cap":"N5","nhom":"Giao tiếp xã hội","viDu":"毎日、音楽を聞きます。","viDuDoc":"まいにち、おんがくをききます。","viDuNghia":"Ngày nào tôi cũng nghe nhạc.","anh":"ear"},
     {"chu":"会う","doc":"あう","nghia":"gặp gỡ","loai":"v","cap":"N5","nhom":"Giao tiếp xã hội","viDu":"駅で友達に会った。","viDuDoc":"えきでともだちにあった。","viDuNghia":"tôi gặp bạn ở ga."},
     {"chu":"話","doc":"はなし","nghia":"câu chuyện","loai":"n","cap":"N5","nhom":"Giao tiếp xã hội","viDu":"友達とお話をしました。","viDuDoc":"ともだちとおはなしをしました。","viDuNghia":"Tôi đã nói chuyện với bạn.","anh":"ai-tu-cau-chuyen-117e"},
-    {"chu":"電話番号","doc":"でんわばんごう","nghia":"số điện thoại","loai":"n","cap":"N5","capUoc":true,"nhom":"Giao tiếp xã hội","viDu":"電話番号を教えてください。","viDuDoc":"でんわばんごうをおしえてください。","viDuNghia":"Xin hãy cho tôi biết số điện thoại."},
+    {"chu":"電話番号","doc":"でんわばんごう","nghia":"số điện thoại","loai":"n","cap":"N5","capUoc":true,"nhom":"Giao tiếp xã hội","viDu":"電話番号を教えてください。","viDuDoc":"でんわばんごうをおしえてください。","viDuNghia":"Xin hãy cho tôi biết số điện thoại.","anh":"ai-tu-so-dien-thoai-dd6c"},
     {"chu":"メールアドレス","doc":"メールアドレス","nghia":"địa chỉ thư điện tử","loai":"n","cap":"N5","capUoc":true,"nhom":"Giao tiếp xã hội","viDu":"メールアドレスを教えてもいいですか。","viDuDoc":"メールアドレスをおしえてもいいですか。","viDuNghia":"Tôi có thể biết địa chỉ email được không?"},
     {"chu":"手紙","doc":"てがみ","nghia":"thư","loai":"n","cap":"N5","nhom":"Giao tiếp xã hội","viDu":"友達に手紙を書きました。","viDuDoc":"ともだちにてがみをかきました。","viDuNghia":"Tôi đã viết thư cho bạn."},
     {"chu":"頼む","doc":"たのむ","nghia":"nhờ, yêu cầu","loai":"v","cap":"N5","nhom":"Giao tiếp xã hội","viDu":"友達に手伝いを頼んだ。","viDuDoc":"ともだちにてつだいをたのんだ。","viDuNghia":"Tôi đã nhờ bạn giúp đỡ."},

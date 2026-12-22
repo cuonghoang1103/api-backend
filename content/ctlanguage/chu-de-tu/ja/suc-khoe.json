@@ -78,7 +78,7 @@
     {"chu":"休養","doc":"きゅうよう","nghia":"nghỉ dưỡng bệnh","loai":"n","cap":"N2","nhom":"Thuốc & điều trị","viDu":"もっと 休養 を 取って ください。","viDuDoc":"もっと きゅうよう を とって ください。","viDuNghia":"Hãy nghỉ ngơi nhiều hơn."},
     {"chu":"元気","doc":"げんき","nghia":"khỏe mạnh","loai":"adj","cap":"N5","nhom":"Giữ gìn sức khoẻ","viDu":"おかげさまで元気です。","viDuDoc":"おかげさまでげんきです。","viDuNghia":"Nhờ trời tôi vẫn khoẻ.","anh":"ai-tu-khoe-manh-f06b"},
     {"chu":"休む","doc":"やすむ","nghia":"nghỉ ngơi","loai":"v","cap":"N5","nhom":"Giữ gìn sức khoẻ","viDu":"熱があるので、今日は会社を休みます。","viDuDoc":"ねつがあるので、きょうはかいしゃをやすみます。","viDuNghia":"Vì bị sốt nên hôm nay tôi nghỉ làm.","anh":"person-in-bed"},
-    {"chu":"健康","doc":"けんこう","nghia":"sức khỏe","loai":"n","cap":"N3","nhom":"Giữ gìn sức khoẻ","viDu":"毎日運動して、健康を保っています。","viDuDoc":"まいにちうんどうして、けんこうをたもっています。","viDuNghia":"Tôi tập thể dục mỗi ngày để giữ gìn sức khỏe."},
+    {"chu":"健康","doc":"けんこう","nghia":"sức khỏe","loai":"n","cap":"N3","nhom":"Giữ gìn sức khoẻ","viDu":"毎日運動して、健康を保っています。","viDuDoc":"まいにちうんどうして、けんこうをたもっています。","viDuNghia":"Tôi tập thể dục mỗi ngày để giữ gìn sức khỏe.","anh":"ai-tu-suc-khoe-9af0"},
     {"chu":"食事","doc":"しょくじ","nghia":"bữa ăn","loai":"n","cap":"N3","nhom":"Giữ gìn sức khoẻ","viDu":"食事の時間になりました。","viDuDoc":"しょくじのじかんになりました。","viDuNghia":"Đã đến giờ ăn."},
     {"chu":"睡眠","doc":"すいみん","nghia":"giấc ngủ","loai":"n","cap":"N3","nhom":"Giữ gìn sức khoẻ","viDu":"、睡眠は大切です。","viDuDoc":"、すいみんはたいせつです。","viDuNghia":"Giấc ngủ rất quan trọng.","anh":"sleeping-face"},
     {"chu":"手を洗う","doc":"てをあらう","nghia":"rửa tay","loai":"phr","cap":"N5","capUoc":true,"nhom":"Giữ gìn sức khoẻ","viDu":"食べる前に手を洗います。","viDuDoc":"たべるまえにてをあらいます。","viDuNghia":"Tôi rửa tay trước khi ăn.","anh":"soap"},

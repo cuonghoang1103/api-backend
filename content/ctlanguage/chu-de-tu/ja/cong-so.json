@@ -42,7 +42,7 @@
     {"chu":"打合せ","doc":"うちあわせ","nghia":"buổi trao đổi công việc","loai":"n","cap":"N2","nhom":"Họp & báo cáo","viDu":"明日、お客さんと打合せがあります。","viDuDoc":"あした、おきゃくさんとうちあわせがあります。","viDuNghia":"Ngày mai tôi có buổi trao đổi với khách hàng."},
     {"chu":"参加","doc":"さんか","nghia":"tham gia","loai":"v","cap":"N4","nhom":"Họp & báo cáo","viDu":"会議に参加します。","viDuDoc":"かいぎにさんかします。","viDuNghia":"Tôi tham gia cuộc họp."},
     {"chu":"議題","doc":"ぎだい","nghia":"chủ đề cuộc họp","loai":"n","nhom":"Họp & báo cáo","viDu":"今日の議題は来期の予算です。","viDuDoc":"きょうのぎだいはらいきのよさんです。","viDuNghia":"Chủ đề hôm nay là ngân sách kỳ tới."},
-    {"chu":"意見","doc":"いけん","nghia":"ý kiến","loai":"n","cap":"N4","nhom":"Họp & báo cáo","viDu":"意見を聞かせてください。","viDuDoc":"いけんをきかせてください。","viDuNghia":"Xin cho tôi biết ý kiến."},
+    {"chu":"意見","doc":"いけん","nghia":"ý kiến","loai":"n","cap":"N4","nhom":"Họp & báo cáo","viDu":"意見を聞かせてください。","viDuDoc":"いけんをきかせてください。","viDuNghia":"Xin cho tôi biết ý kiến.","anh":"ai-tu-y-kien-bc74"},
     {"chu":"相談","doc":"そうだん","nghia":"bàn bạc, hỏi ý kiến","loai":"v","cap":"N5","nhom":"Họp & báo cáo","viDu":"少しご相談したいことがあるのですが。","viDuDoc":"すこしごそうだんしたいことがあるのですが。","viDuNghia":"Tôi có chút việc muốn hỏi ý anh/chị ạ.","anh":"ai-tu-ban-bac-hoi-y-kien-2d0a"},
     {"chu":"説明","doc":"せつめい","nghia":"giải thích","loai":"v","cap":"N4","nhom":"Họp & báo cáo","viDu":"製品を説明します。","viDuDoc":"せいひんをせつめいします。","viDuNghia":"Giải thích về sản phẩm.","anh":"ai-tu-giai-thich-5e50"},
     {"chu":"発表","doc":"はっぴょう","nghia":"trình bày","loai":"v","cap":"N4","nhom":"Họp & báo cáo","viDu":"結果を発表します。","viDuDoc":"けっかをはっぴょうします。","viDuNghia":"Tôi trình bày kết quả."},

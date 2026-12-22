@@ -38,7 +38,7 @@
     {"chu":"乗客","doc":"じょうきゃく","nghia":"hành khách","loai":"n","cap":"N3","nhom":"Trên máy bay","viDu":"乗客がいます。","viDuDoc":"じょうきゃくがいます。","viDuNghia":"Có hành khách.","anh":"ai-tu-hanh-khach-bbaf"},
     {"chu":"客室乗務員","doc":"きゃくしつじょうむいん","nghia":"tiếp viên hàng không","loai":"n","nhom":"Trên máy bay","viDu":"客室乗務員にブランケットを頼みました。","viDuDoc":"きゃくしつじょうむいんにブランケットをたのみました。","viDuNghia":"Tôi nhờ tiếp viên lấy chăn.","anh":"ai-tu-tiep-vien-hang-khong-8a38"},
     {"chu":"搭乗開始","doc":"とうじょうかいし","nghia":"bắt đầu lên máy bay","loai":"n","nhom":"Trên máy bay","viDu":"ただいまより搭乗開始いたします。","viDuDoc":"ただいまよりとうじょうかいしいたします。","viDuNghia":"Bây giờ bắt đầu cho hành khách lên máy bay."},
-    {"chu":"シートベルト","doc":"シートベルト","nghia":"dây an toàn","loai":"n","nhom":"Trên máy bay","viDu":"シートベルトをしっかりお締めください。","viDuDoc":"シートベルトをしっかりおしめください。","viDuNghia":"Xin quý khách thắt chặt dây an toàn."},
+    {"chu":"シートベルト","doc":"シートベルト","nghia":"dây an toàn","loai":"n","nhom":"Trên máy bay","viDu":"シートベルトをしっかりお締めください。","viDuDoc":"シートベルトをしっかりおしめください。","viDuNghia":"Xin quý khách thắt chặt dây an toàn.","anh":"ai-tu-day-an-toan-81ba"},
     {"chu":"トイレ","doc":"トイレ","nghia":"nhà vệ sinh","loai":"n","cap":"N5","nhom":"Trên máy bay","viDu":"トイレは後ろにあります。","viDuDoc":"トイレはうしろにあります。","viDuNghia":"Nhà vệ sinh ở phía sau.","anh":"restroom"},
     {"chu":"飲み物","doc":"のみもの","nghia":"đồ uống","loai":"n","cap":"N5","nhom":"Trên máy bay","viDu":"飲み物はいかがですか。","viDuDoc":"のみものはいかがですか。","viDuNghia":"Quý khách dùng đồ uống chứ?","anh":"ai-tu-do-uong-4bcf"},
     {"chu":"機内食","doc":"きないしょく","nghia":"suất ăn trên máy bay","loai":"n","nhom":"Trên máy bay","viDu":"機内食は魚とチキンからお選びいただけます。","viDuDoc":"きないしょくはさかなとチキンからおえらびいただけます。","viDuNghia":"Suất ăn quý khách có thể chọn cá hoặc gà."},

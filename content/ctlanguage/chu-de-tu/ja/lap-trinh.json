@@ -54,7 +54,7 @@
     {"chu":"暗号化","doc":"あんごうか","nghia":"mã hóa dữ liệu","loai":"n","cap":"N2","capUoc":true,"nhom":"Dữ liệu & mạng"},
     {"chu":"移行","doc":"いこう","nghia":"di chuyển dữ liệu","loai":"n","cap":"N2","nhom":"Dữ liệu & mạng","viDu":"旧システムからデータを移行します。","viDuDoc":"きゅうシステムからデータをいこうします。","viDuNghia":"Chuyển dữ liệu từ hệ thống cũ sang."},
     {"chu":"負荷","doc":"ふか","nghia":"tải của máy chủ","loai":"n","cap":"N2","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"アクセスが多くてサーバーの負荷が高いです。","viDuDoc":"アクセスがおおくてサーバーのふかがたかいです。","viDuNghia":"Truy cập nhiều nên tải máy chủ cao."},
-    {"chu":"プロジェクト","doc":"プロジェクト","nghia":"dự án","loai":"n","cap":"N3","capUoc":true,"nhom":"Dự án phần mềm","viDu":"新しいプロジェクトが始まります。","viDuDoc":"あたらしいプロジェクトがはじまります。","viDuNghia":"Dự án mới bắt đầu."},
+    {"chu":"プロジェクト","doc":"プロジェクト","nghia":"dự án","loai":"n","cap":"N3","capUoc":true,"nhom":"Dự án phần mềm","viDu":"新しいプロジェクトが始まります。","viDuDoc":"あたらしいプロジェクトがはじまります。","viDuNghia":"Dự án mới bắt đầu.","anh":"ai-tu-du-an-dc04"},
     {"chu":"タスク","doc":"タスク","nghia":"đầu việc","loai":"n","cap":"N3","capUoc":true,"nhom":"Dự án phần mềm","viDu":"今日のタスクを確認します。","viDuDoc":"きょうのタスクをかくにんします。","viDuNghia":"Tôi kiểm tra đầu việc hôm nay."},
     {"chu":"機能","doc":"きのう","nghia":"chức năng","loai":"n","cap":"N3","nhom":"Dự án phần mềm","viDu":"ログイン機能に不具合があります。","viDuDoc":"ログインきのうにふぐあいがあります。","viDuNghia":"Chức năng đăng nhập có lỗi."},
     {"chu":"スケジュール","doc":"スケジュール","nghia":"lịch trình","loai":"n","cap":"N3","nhom":"Dự án phần mềm","viDu":"スケジュールを見直しましょう。","viDuDoc":"スケジュールをみなおしましょう。","viDuNghia":"Hãy xem lại lịch trình.","anh":"spiral-calendar"},

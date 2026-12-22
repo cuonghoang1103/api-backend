@@ -45,7 +45,7 @@
     {"chu":"window seat","nghia":"ghế cạnh cửa sổ","loai":"n","nhom":"Trên máy bay","viDu":"Could I have a window seat, please?","viDuNghia":"Cho tôi ghế cạnh cửa sổ được không?"},
     {"chu":"aisle seat","nghia":"ghế cạnh lối đi","loai":"n","nhom":"Trên máy bay","viDu":"I prefer an aisle seat on long flights.","viDuNghia":"Bay đường dài tôi thích ghế cạnh lối đi.","anh":"seat"},
     {"chu":"flight attendant","doc":"/ˌflaɪt əˈtendənt/","nghia":"tiếp viên hàng không","loai":"n","cap":"A1","nhom":"Trên máy bay","viDu":"Ask the flight attendant for a blanket.","viDuNghia":"Hỏi tiếp viên xin chăn.","anh":"ai-tu-tiep-vien-hang-khong-8a38"},
-    {"chu":"seat belt","doc":"/siːt belt/","nghia":"dây an toàn","loai":"n","cap":"A2","nhom":"Trên máy bay","viDu":"Please fasten your seat belt.","viDuNghia":"Quý khách vui lòng thắt dây an toàn."},
+    {"chu":"seat belt","doc":"/siːt belt/","nghia":"dây an toàn","loai":"n","cap":"A2","nhom":"Trên máy bay","viDu":"Please fasten your seat belt.","viDuNghia":"Quý khách vui lòng thắt dây an toàn.","anh":"ai-tu-day-an-toan-81ba"},
     {"chu":"fasten your seat belt","nghia":"thắt dây an toàn","loai":"phr","cap":"A2","capUoc":true,"nhom":"Trên máy bay","viDu":"Please fasten your seat belt.","viDuNghia":"Vui lòng thắt dây an toàn."},
     {"chu":"overhead bin","nghia":"ngăn hành lý phía trên","loai":"n","nhom":"Trên máy bay","viDu":"Put your bag in the overhead bin.","viDuNghia":"Đặt túi lên ngăn hành lý phía trên."},
     {"chu":"tray table","nghia":"bàn gập trước ghế","loai":"n","nhom":"Trên máy bay","viDu":"Please put your tray table up for landing.","viDuNghia":"Vui lòng gập bàn ăn để chuẩn bị hạ cánh."},

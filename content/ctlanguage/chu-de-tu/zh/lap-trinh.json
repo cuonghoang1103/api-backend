@@ -47,7 +47,7 @@
     {"chu":"网址","doc":"wǎngzhǐ","nghia":"địa chỉ trang web","loai":"n","cap":"HSK4","nhom":"Dữ liệu & mạng","viDu":"请把网站的网址发给我。","viDuNghia":"Hãy gửi cho tôi địa chỉ của trang web."},
     {"chu":"下载","doc":"xiàzǎi","nghia":"tải xuống","loai":"v","cap":"HSK4","nhom":"Dữ liệu & mạng","viDu":"先下载这个文件。","viDuNghia":"Tải tệp này xuống trước.","anh":"down-arrow"},
     {"chu":"上传","doc":"shàngchuán","nghia":"tải lên","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"请上传你的照片。","viDuNghia":"Hãy tải ảnh của bạn lên.","anh":"up-arrow"},
-    {"chu":"账号","doc":"zhànghào","nghia":"tài khoản","loai":"n","cap":"HSK6","nhom":"Dữ liệu & mạng","viDu":"新员工的账号开好了。","viDuNghia":"Tài khoản của nhân viên mới đã mở xong."},
+    {"chu":"账号","doc":"zhànghào","nghia":"tài khoản","loai":"n","cap":"HSK6","nhom":"Dữ liệu & mạng","viDu":"新员工的账号开好了。","viDuNghia":"Tài khoản của nhân viên mới đã mở xong.","anh":"ai-tu-tai-khoan-4ff2"},
     {"chu":"密码","doc":"mìmǎ","nghia":"mật khẩu","loai":"n","cap":"HSK4","nhom":"Dữ liệu & mạng","viDu":"密码要定期修改。","viDuNghia":"Mật khẩu phải đổi định kỳ.","anh":"locked-with-key"},
     {"chu":"用户","doc":"yònghù","nghia":"người dùng","loai":"n","cap":"HSK5","nhom":"Dữ liệu & mạng","viDu":"用户反馈页面打不开。","viDuNghia":"Người dùng phản ánh trang không mở được."},
     {"chu":"权限","doc":"quánxiàn","nghia":"quyền truy cập","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"我没有这个文件夹的权限。","viDuNghia":"Tôi không có quyền vào thư mục này."},

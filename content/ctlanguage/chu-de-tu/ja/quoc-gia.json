@@ -1,5 +1,5 @@
 {"ma":"quoc-gia","nn":"ja","tu":[
-    {"chu":"国","doc":"くに","nghia":"quốc gia","loai":"n","cap":"N5","nhom":"Châu lục & quốc gia","viDu":"お国は どちらですか。","viDuDoc":"おくには どちらですか。","viDuNghia":"Bạn đến từ nước nào?"},
+    {"chu":"国","doc":"くに","nghia":"quốc gia","loai":"n","cap":"N5","nhom":"Châu lục & quốc gia","viDu":"お国は どちらですか。","viDuDoc":"おくには どちらですか。","viDuNghia":"Bạn đến từ nước nào?","anh":"ai-tu-quoc-gia-6b6d"},
     {"chu":"日本","doc":"にほん","nghia":"Nhật Bản","loai":"name","cap":"N3","nhom":"Châu lục & quốc gia","viDu":"日本は きれいな 国です。","viDuDoc":"にほんは きれいな くにです。","viDuNghia":"Nhật Bản là một đất nước đẹp.","anh":"map-of-japan"},
     {"chu":"ベトナム","doc":"ベトナム","nghia":"Việt Nam","loai":"name","cap":"N5","capUoc":true,"nhom":"Châu lục & quốc gia","viDu":"ベトナムに住んでいます。","viDuDoc":"ベトナムにすんでいます。","viDuNghia":"Tôi sống ở Việt Nam.","anh":"ai-tu-viet-nam-b3cc"},
     {"chu":"アメリカ","doc":"アメリカ","nghia":"Mỹ","loai":"name","cap":"N5","nhom":"Châu lục & quốc gia","viDu":"私は アメリカじんです。","viDuDoc":"わたしは アメリカじんです。","viDuNghia":"Tôi là người Mỹ."},

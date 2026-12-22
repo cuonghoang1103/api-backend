@@ -81,7 +81,7 @@
     {"chu":"试管","doc":"shìguǎn","nghia":"ống nghiệm","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Thí nghiệm & nghiên cứu","viDu":"把水倒进试管。","viDuNghia":"Đổ nước vào ống nghiệm.","anh":"test-tube"},
     {"chu":"观察","doc":"guānchá","nghia":"quan sát","loai":"v","cap":"HSK3","nhom":"Thí nghiệm & nghiên cứu","viDu":"科学家用望远镜观察星空。","viDuNghia":"Nhà khoa học dùng kính viễn vọng để quan sát bầu trời sao."},
     {"chu":"测量","doc":"cèliáng","nghia":"đo lường","loai":"v","cap":"HSK4","nhom":"Thí nghiệm & nghiên cứu","viDu":"先测量长度。","viDuNghia":"Trước tiên đo chiều dài.","anh":"straight-ruler"},
-    {"chu":"信息","doc":"xìnxī","nghia":"thông tin","loai":"n","cap":"HSK2","nhom":"Thí nghiệm & nghiên cứu","viDu":"我在网上找到了很多有用的信息。","viDuNghia":"Tôi đã tìm được rất nhiều thông tin hữu ích trên mạng."},
+    {"chu":"信息","doc":"xìnxī","nghia":"thông tin","loai":"n","cap":"HSK2","nhom":"Thí nghiệm & nghiên cứu","viDu":"我在网上找到了很多有用的信息。","viDuNghia":"Tôi đã tìm được rất nhiều thông tin hữu ích trên mạng.","anh":"ai-tu-thong-tin-3525"},
     {"chu":"数据","doc":"shù jù","nghia":"dữ liệu","loai":"n","cap":"HSK4","nhom":"Thí nghiệm & nghiên cứu","viDu":"这些数据需要分析后才能使用。","viDuNghia":"Những dữ liệu này cần phân tích mới có thể sử dụng.","anh":"bar-chart"},
     {"chu":"分析","doc":"fēnxī","nghia":"phân tích","loai":"v","cap":"HSK5","nhom":"Thí nghiệm & nghiên cứu","viDu":"老师让我们分析这篇课文","viDuNghia":"Giáo viên yêu cầu chúng tôi phân tích bài học này"},
     {"chu":"结果","doc":"jiéguǒ","nghia":"kết quả","loai":"n","cap":"HSK2","nhom":"Thí nghiệm & nghiên cứu","viDu":"实验结果出来了。","viDuNghia":"Đã có kết quả thí nghiệm.","anh":"ai-tu-ket-qua-9f8a"},

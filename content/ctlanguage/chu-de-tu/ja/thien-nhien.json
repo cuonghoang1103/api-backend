@@ -76,7 +76,7 @@
     {"chu":"日光","doc":"にっこう","nghia":"ánh nắng mặt trời","loai":"n","cap":"N3","nhom":"Bầu trời","viDu":"日光が強い日は帽子をかぶりましょう。","viDuDoc":"にっこうがつよいひはぼうしをかぶりましょう。","viDuNghia":"Những ngày ánh nắng mạnh, hãy đội mũ nhé.","anh":"sun"},
     {"chu":"気候","doc":"きこう","nghia":"khí hậu","loai":"n","cap":"N3","nhom":"Bầu trời","viDu":"この町は一年中温暖な気候です。","viDuDoc":"このまちはいちねんじゅうおんだんなきこうです。","viDuNghia":"Thị trấn này có khí hậu ấm áp quanh năm."},
     {"chu":"自然","doc":"しぜん","nghia":"thiên nhiên","loai":"n","cap":"N3","nhom":"Môi trường","viDu":"自然を守りましょう。","viDuDoc":"しぜんをまもりましょう。","viDuNghia":"hãy bảo vệ thiên nhiên.","anh":"ai-tu-thien-nhien-aed7"},
-    {"chu":"環境","doc":"かんきょう","nghia":"môi trường","loai":"n","cap":"N4","nhom":"Môi trường","viDu":"環境について考えます。","viDuDoc":"かんきょうについてかんがえます。","viDuNghia":"tôi suy nghĩ về môi trường."},
+    {"chu":"環境","doc":"かんきょう","nghia":"môi trường","loai":"n","cap":"N4","nhom":"Môi trường","viDu":"環境について考えます。","viDuDoc":"かんきょうについてかんがえます。","viDuNghia":"tôi suy nghĩ về môi trường.","anh":"ai-tu-moi-truong-0329"},
     {"chu":"地球","doc":"ちきゅう","nghia":"trái đất","loai":"n","cap":"N4","nhom":"Môi trường","viDu":"地球は青い星です。","viDuDoc":"ちきゅうはあおいほしです。","viDuNghia":"Trái Đất là một hành tinh màu xanh.","anh":"globe-showing-asia-australia"},
     {"chu":"ごみ","doc":"ごみ","nghia":"rác","loai":"n","cap":"N5","nhom":"Môi trường","viDu":"ごみを拾います。","viDuDoc":"ごみをひろいます。","viDuNghia":"tôi nhặt rác.","anh":"wastebasket"},
     {"chu":"リサイクル","doc":"リサイクル","nghia":"tái chế","loai":"n","cap":"N3","capUoc":true,"nhom":"Môi trường","viDu":"紙をリサイクルします。","viDuDoc":"かみをリサイクルします。","viDuNghia":"tôi tái chế giấy.","anh":"recycling-symbol"},

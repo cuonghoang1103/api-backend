@@ -2,7 +2,7 @@
     {"chu":"電話","doc":"でんわ","nghia":"điện thoại","loai":"n","cap":"N5","nhom":"Điện thoại","viDu":"電話が鳴った。","viDuDoc":"でんわがなった。","viDuNghia":"Điện thoại reo rồi.","anh":"telephone"},
     {"chu":"スマホ","doc":"スマホ","nghia":"điện thoại thông minh","loai":"n","cap":"N5","capUoc":true,"nhom":"Điện thoại","viDu":"毎日、スマホを使います。","viDuDoc":"まいにち、スマホをつかいます。","viDuNghia":"Ngày nào tôi cũng dùng điện thoại thông minh.","anh":"mobile-phone"},
     {"chu":"携帯","doc":"けいたい","nghia":"điện thoại di động","loai":"n","cap":"N3","nhom":"Điện thoại","viDu":"携帯を なくしました。","viDuDoc":"けいたいを なくしました。","viDuNghia":"Tôi đã làm mất điện thoại di động.","anh":"mobile-phone"},
-    {"chu":"番号","doc":"ばんごう","nghia":"số điện thoại","loai":"n","cap":"N5","nhom":"Điện thoại","viDu":"電話番号を教えてください。","viDuDoc":"でんわばんごうをおしえてください。","viDuNghia":"Xin hãy cho tôi biết số điện thoại."},
+    {"chu":"番号","doc":"ばんごう","nghia":"số điện thoại","loai":"n","cap":"N5","nhom":"Điện thoại","viDu":"電話番号を教えてください。","viDuDoc":"でんわばんごうをおしえてください。","viDuNghia":"Xin hãy cho tôi biết số điện thoại.","anh":"ai-tu-so-dien-thoai-dd6c"},
     {"chu":"電話をかける","doc":"でんわをかける","nghia":"gọi điện thoại","loai":"phr","cap":"N5","capUoc":true,"nhom":"Điện thoại","viDu":"友達に電話をかけました。","viDuDoc":"ともだちにでんわをかけました。","viDuNghia":"Tôi đã gọi điện cho bạn."},
     {"chu":"電話に出る","doc":"でんわにでる","nghia":"nghe máy","loai":"phr","cap":"N5","capUoc":true,"nhom":"Điện thoại","viDu":"電話に出てください。","viDuDoc":"でんわにでてください。","viDuNghia":"Hãy nghe máy điện thoại.","anh":"telephone-receiver"},
     {"chu":"通話","doc":"つうわ","nghia":"cuộc gọi","loai":"n","cap":"N5","capUoc":true,"nhom":"Điện thoại","viDu":"通話時間が長いです。","viDuDoc":"つうわじかんがながいです。","viDuNghia":"Thời gian gọi dài.","anh":"telephone-receiver"},
@@ -58,7 +58,7 @@
     {"chu":"アプリ","doc":"アプリ","nghia":"ứng dụng","loai":"n","cap":"N5","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"友達と話すアプリは何ですか。","viDuDoc":"ともだちとはなすアプリはなんですか。","viDuNghia":"Ứng dụng nói chuyện với bạn là gì?","anh":"ai-tu-ung-dung-7ced"},
     {"chu":"メール","doc":"メール","nghia":"email","loai":"n","cap":"N5","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"昨日、メールを送りました。","viDuDoc":"きのう、メールをおくりました。","viDuNghia":"Hôm qua tôi đã gửi email.","anh":"e-mail"},
     {"chu":"パスワード","doc":"パスワード","nghia":"mật khẩu","loai":"n","cap":"N5","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"パスワードを入れます。","viDuDoc":"パスワードをいれます。","viDuNghia":"Nhập mật khẩu vào.","anh":"locked-with-key"},
-    {"chu":"アカウント","doc":"アカウント","nghia":"tài khoản","loai":"n","cap":"N4","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"アカウントを作る。","viDuDoc":"アカウントをつくる。","viDuNghia":"Tạo tài khoản."},
+    {"chu":"アカウント","doc":"アカウント","nghia":"tài khoản","loai":"n","cap":"N4","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"アカウントを作る。","viDuDoc":"アカウントをつくる。","viDuNghia":"Tạo tài khoản.","anh":"ai-tu-tai-khoan-4ff2"},
     {"chu":"ログイン","doc":"ログイン","nghia":"đăng nhập","loai":"n","cap":"N5","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"ここにログインします。","viDuDoc":"ここにログインします。","viDuNghia":"Đăng nhập ở đây."},
     {"chu":"ログアウト","doc":"ログアウト","nghia":"đăng xuất","loai":"n","cap":"N5","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"ログアウトしてもいいですか。","viDuDoc":"ログアウトしてもいいですか。","viDuNghia":"Có thể đăng xuất không?"},
     {"chu":"動画","doc":"どうが","nghia":"video","loai":"n","cap":"N3","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"自分で動画を撮るのが好きです。","viDuDoc":"じぶんでどうがをとるのがすきです。","viDuNghia":"Tôi thích tự quay video.","anh":"video-camera"},
@@ -84,7 +84,7 @@
     {"chu":"故障","doc":"こしょう","nghia":"sự hỏng hóc","loai":"n","cap":"N4","nhom":"Lỗi & sửa máy","viDu":"テレビが故障しました。","viDuDoc":"テレビがこしょうしました。","viDuNghia":"Ti vi bị hỏng rồi."},
     {"chu":"遅い","doc":"おそい","nghia":"chậm","loai":"adj","cap":"N5","nhom":"Lỗi & sửa máy","viDu":"電車が遅いです。","viDuDoc":"でんしゃがおそいです。","viDuNghia":"Tàu hỏa chạy chậm.","anh":"ai-tu-cham-a0bf"},
     {"chu":"重い","doc":"おもい","nghia":"chạy chậm, ì ạch","loai":"adj","cap":"N5","nhom":"Lỗi & sửa máy","viDu":"このアプリ、重い。","viDuDoc":"このアプリ、おもい。","viDuNghia":"Ứng dụng này chạy ì ạch."},
-    {"chu":"フリーズする","doc":"フリーズする","nghia":"bị đơ","loai":"v","cap":"N4","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"画面がフリーズした。","viDuDoc":"がめんがフリーズした。","viDuNghia":"Màn hình bị đơ."},
+    {"chu":"フリーズする","doc":"フリーズする","nghia":"bị đơ","loai":"v","cap":"N4","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"画面がフリーズした。","viDuDoc":"がめんがフリーズした。","viDuNghia":"Màn hình bị đơ.","anh":"ai-tu-bi-do-6d55"},
     {"chu":"不具合","doc":"ふぐあい","nghia":"trục trặc","loai":"n","cap":"N2","capUoc":true,"nhom":"Lỗi & sửa máy"},
     {"chu":"ウイルス","doc":"ウイルス","nghia":"vi-rút máy tính","loai":"n","cap":"N3","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"コンピュータウイルスはシステムに被害を与えます。","viDuDoc":"コンピュータウイルスはシステムにひがいをあたえます。","viDuNghia":"Virus máy tính gây hại cho hệ thống.","anh":"bug"}
   ]}

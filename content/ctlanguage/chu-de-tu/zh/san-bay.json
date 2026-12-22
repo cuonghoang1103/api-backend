@@ -32,7 +32,7 @@
     {"chu":"飞机","doc":"fēijī","nghia":"máy bay","loai":"n","cap":"HSK1","nhom":"Trên máy bay","viDu":"飞机十点起飞。","viDuNghia":"Máy bay cất cánh lúc 10 giờ.","anh":"airplane"},
     {"chu":"登机","doc":"dēngjī","nghia":"lên máy bay","loai":"v","cap":"HSK6","nhom":"Trên máy bay","viDu":"飞机三十分钟后开始登机。","viDuNghia":"30 phút nữa bắt đầu lên máy bay.","anh":"ai-tu-len-may-bay-6ff3"},
     {"chu":"座位","doc":"zuòwèi","nghia":"chỗ ngồi","loai":"n","cap":"HSK2","nhom":"Trên máy bay","viDu":"这节车厢的座位很宽敞。","viDuNghia":"Những chỗ ngồi trong toa xe này rất rộng rãi.","anh":"seat"},
-    {"chu":"安全带","doc":"ānquándài","nghia":"dây an toàn","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Trên máy bay","viDu":"请系好安全带。","viDuNghia":"Xin thắt dây an toàn."},
+    {"chu":"安全带","doc":"ānquándài","nghia":"dây an toàn","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Trên máy bay","viDu":"请系好安全带。","viDuNghia":"Xin thắt dây an toàn.","anh":"ai-tu-day-an-toan-81ba"},
     {"chu":"乘务员","doc":"chéngwùyuán","nghia":"tiếp viên hàng không","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Trên máy bay","viDu":"有需要请按铃叫乘务员。","viDuNghia":"Cần gì xin bấm chuông gọi tiếp viên.","anh":"ai-tu-tiep-vien-hang-khong-8a38"},
     {"chu":"起飞","doc":"qǐfēi","nghia":"cất cánh","loai":"v","cap":"HSK2","nhom":"Trên máy bay","viDu":"飞机马上起飞，请关手机。","viDuNghia":"Máy bay sắp cất cánh, xin tắt điện thoại.","anh":"airplane-departure"},
     {"chu":"降落","doc":"jiàngluò","nghia":"hạ cánh","loai":"v","cap":"HSK4","nhom":"Trên máy bay","viDu":"飞机已经降落在桃园机场。","viDuNghia":"Máy bay đã hạ cánh xuống sân bay Đào Viên.","anh":"airplane-arrival"},
@@ -67,7 +67,7 @@
     {"chu":"误机","doc":"wùjī","nghia":"lỡ chuyến bay","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Sự cố chuyến bay","viDu":"路上堵车，我误机了。","viDuNghia":"Kẹt xe trên đường nên tôi lỡ chuyến."},
     {"chu":"故障","doc":"gùzhàng","nghia":"sự cố kỹ thuật","loai":"n","cap":"HSK6","nhom":"Sự cố chuyến bay","viDu":"飞机出现了故障。","viDuNghia":"Máy bay gặp sự cố kỹ thuật."},
     {"chu":"等候","doc":"děnghòu","nghia":"chờ đợi","loai":"v","cap":"HSK5","nhom":"Sự cố chuyến bay","viDu":"请在登机口等候。","viDuNghia":"Vui lòng chờ ở cửa lên máy bay.","anh":"ai-tu-cho-doi-69ad"},
-    {"chu":"通知","doc":"tōngzhī","nghia":"thông báo","loai":"n","cap":"HSK2","nhom":"Sự cố chuyến bay","viDu":"请留意最新通知。","viDuNghia":"Vui lòng chú ý thông báo mới nhất."},
+    {"chu":"通知","doc":"tōngzhī","nghia":"thông báo","loai":"n","cap":"HSK2","nhom":"Sự cố chuyến bay","viDu":"请留意最新通知。","viDuNghia":"Vui lòng chú ý thông báo mới nhất.","anh":"ai-tu-thong-bao-4ade"},
     {"chu":"退款","doc":"tuìkuǎn","nghia":"hoàn tiền","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Sự cố chuyến bay","viDu":"取消航班可以退款吗？","viDuNghia":"Hủy chuyến có được hoàn tiền không?"},
     {"chu":"赔偿","doc":"péicháng","nghia":"bồi thường","loai":"v","cap":"HSK5","nhom":"Sự cố chuyến bay","viDu":"航空公司会赔偿吗？","viDuNghia":"Hãng hàng không có bồi thường không?"}
   ]}

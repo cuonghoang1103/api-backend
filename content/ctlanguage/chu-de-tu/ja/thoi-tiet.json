@@ -91,5 +91,5 @@
     {"chu":"寒波","doc":"かんぱ","nghia":"đợt rét đậm","loai":"n","cap":"N2","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"寒波の影響で、各地で雪が降った。","viDuDoc":"かんぱのえいきょうで、かくちでゆきがふった。","viDuNghia":"Do ảnh hưởng của đợt không khí lạnh, tuyết đã rơi ở nhiều nơi.","anh":"cold-face"},
     {"chu":"異常気象","doc":"いじょうきしょう","nghia":"thời tiết bất thường","loai":"n","cap":"N2","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"近年、世界各地で異常気象が増えている。","viDuDoc":"きんねん、せかいかくちでいじょうきしょうがふえている。","viDuNghia":"Trong những năm gần đây, hiện tượng thời tiết bất thường đang gia tăng ở nhiều nơi trên thế giới."},
     {"chu":"土砂崩れ","doc":"どしゃくずれ","nghia":"sạt lở đất","loai":"n","cap":"N2","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"大雨の後、山道で土砂崩れが発生した。","viDuDoc":"おおあめのあと、やまみちでどしゃくずれがはっせいした。","viDuNghia":"Sau cơn mưa lớn, đã xảy ra sạt lở đất trên đường núi."},
-    {"chu":"干ばつ","doc":"かんばつ","nghia":"hạn hán","loai":"n","cap":"N2","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"この夏、干ばつが続いている。","viDuDoc":"このなつ、かんばつがつづいている。","viDuNghia":"Mùa hè này hạn hán kéo dài."}
+    {"chu":"干ばつ","doc":"かんばつ","nghia":"hạn hán","loai":"n","cap":"N2","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"この夏、干ばつが続いている。","viDuDoc":"このなつ、かんばつがつづいている。","viDuNghia":"Mùa hè này hạn hán kéo dài.","anh":"ai-tu-han-han-2542"}
   ]}

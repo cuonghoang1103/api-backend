@@ -35,7 +35,7 @@
     {"chu":"等しい","doc":"ひとしい","nghia":"bằng nhau","loai":"adj","cap":"N3","nhom":"Phép tính","viDu":"二つの数は等しいです。","viDuDoc":"ふたつのかずはひとしいです。","viDuNghia":"Hai số bằng nhau."},
     {"chu":"合計","doc":"ごうけい","nghia":"tổng cộng","loai":"n","cap":"N3","nhom":"Phép tính","viDu":"合計は千円です。","viDuDoc":"ごうけいはせんえんです。","viDuNghia":"Tổng cộng là một nghìn yên."},
     {"chu":"差","doc":"さ","nghia":"hiệu; chênh lệch","loai":"n","cap":"N3","nhom":"Phép tính"},
-    {"chu":"余り","doc":"あまり","nghia":"số dư","loai":"n","cap":"N5","nhom":"Phép tính","viDu":"余りは一です。","viDuDoc":"あまりはいちです。","viDuNghia":"Số dư là một."},
+    {"chu":"余り","doc":"あまり","nghia":"số dư","loai":"n","cap":"N5","nhom":"Phép tính","viDu":"余りは一です。","viDuDoc":"あまりはいちです。","viDuNghia":"Số dư là một.","anh":"ai-tu-so-du-c22a"},
     {"chu":"小数","doc":"しょうすう","nghia":"số thập phân","loai":"n","cap":"N3","nhom":"Phép tính"},
     {"chu":"分数","doc":"ぶんすう","nghia":"phân số","loai":"n","cap":"N2","nhom":"Phép tính","viDu":"分数の問題を解きました。","viDuDoc":"ぶんすうのもんだいをときました。","viDuNghia":"Tôi đã giải bài toán phân số."},
     {"chu":"形","doc":"かたち","nghia":"hình dạng","loai":"n","cap":"N5","nhom":"Hình học & số đo","viDu":"この形は丸いです。","viDuDoc":"このかたちはまるいです。","viDuNghia":"Hình dạng này tròn.","anh":"ai-tu-hinh-dang-d8b8"},

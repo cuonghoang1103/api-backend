@@ -93,7 +93,7 @@
     {"chu":"遮断機","doc":"しゃだんき","nghia":"rào chắn đường sắt","loai":"n","cap":"N3","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"踏切で遮断機が下がりました。","viDuDoc":"ふみきりでしゃだんきがさがりました。","viDuNghia":"Ở đường sắt, rào chắn đã hạ xuống."},
     {"chu":"駐車場","doc":"ちゅうしゃじょう","nghia":"bãi đỗ xe","loai":"n","cap":"N4","nhom":"Lái xe & luật giao thông","viDu":"駐車場はあそこです。","viDuDoc":"ちゅうしゃじょうはあそこです。","viDuNghia":"Bãi đỗ xe ở đằng kia.","anh":"p-button"},
     {"chu":"運転免許証","doc":"うんてんめんきょしょう","nghia":"bằng lái xe","loai":"n","cap":"N3","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"免許証を見せてください。","viDuDoc":"めんきょしょうをみせてください。","viDuNghia":"Vui lòng cho xem bằng lái xe.","anh":"identification-card"},
-    {"chu":"シートベルト","doc":"シートベルト","nghia":"dây an toàn","loai":"n","cap":"N3","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"シートベルトを締めてください。","viDuDoc":"シートベルトをしめてください。","viDuNghia":"Hãy thắt dây an toàn."},
+    {"chu":"シートベルト","doc":"シートベルト","nghia":"dây an toàn","loai":"n","cap":"N3","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"シートベルトを締めてください。","viDuDoc":"シートベルトをしめてください。","viDuNghia":"Hãy thắt dây an toàn.","anh":"ai-tu-day-an-toan-81ba"},
     {"chu":"ブレーキ","doc":"ブレーキ","nghia":"phanh","loai":"n","cap":"N3","nhom":"Lái xe & luật giao thông","viDu":"ブレーキを踏んでください。","viDuDoc":"ブレーキをふんでください。","viDuNghia":"Hãy đạp phanh."},
     {"chu":"アクセル","doc":"アクセル","nghia":"bàn đạp ga","loai":"n","cap":"N1","nhom":"Lái xe & luật giao thông"},
     {"chu":"制限速度","doc":"せいげんそくど","nghia":"tốc độ tối đa cho phép","loai":"n","cap":"N3","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"制限速度を守りましょう。","viDuDoc":"せいげんそくどをまもりましょう。","viDuNghia":"Hãy tuân thủ tốc độ tối đa."},

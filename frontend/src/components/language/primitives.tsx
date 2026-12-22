@@ -13,6 +13,10 @@ import { speakVocabEntry, detectVocabLang, type VocabLang } from '@/lib/notesTts
 import { AoTieng } from './ao/AoTieng';
 import { useAuthStore } from '@/store/authStore';
 import type { LangLearnStatus } from '@/types/language';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_TU_VUNG } from '@/app/language/chu/tuVung';
+
+type Tx = (typeof CHU_TU_VUNG)['vi'];
 
 // ─── Auth helper ─────────────────────────────────────────────────
 export function useLangUser() {
@@ -43,7 +47,7 @@ export function SpeakerButton({
   rate,
   size = 18,
   className = '',
-  label = 'Phát âm',
+  label: nhan,
 }: {
   text: string;
   reading?: string | null;
@@ -55,6 +59,8 @@ export function SpeakerButton({
   className?: string;
   label?: string;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
+  const label = nhan ?? tx.phatAm;
   const [busy, setBusy] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -101,14 +107,15 @@ export function SpeakerButton({
 export { detectVocabLang };
 
 // ─── Status pill ─────────────────────────────────────────────────
-const STATUS_STYLE: Record<LangLearnStatus, { label: string; cls: string }> = {
-  NEW: { label: 'Mới', cls: 'bg-[var(--bg-surface)] text-text-muted ring-1 ring-[var(--border-color)]' },
-  LEARNING: { label: 'Đang học', cls: 'bg-ao-cam/15 text-ao-cam ring-1 ring-ao-cam/30' },
-  REVIEWING: { label: 'Ôn tập', cls: 'bg-ao-phu/15 text-ao-phu ring-1 ring-ao-phu/30' },
-  MASTERED: { label: 'Thành thạo', cls: 'bg-ao-dung/15 text-ao-dung ring-1 ring-ao-dung/30' },
-};
+const STATUS_STYLE = (tx: Tx): Record<LangLearnStatus, { label: string; cls: string }> => ({
+  NEW: { label: tx.ttMoi, cls: 'bg-[var(--bg-surface)] text-text-muted ring-1 ring-[var(--border-color)]' },
+  LEARNING: { label: tx.ttDangHoc, cls: 'bg-ao-cam/15 text-ao-cam ring-1 ring-ao-cam/30' },
+  REVIEWING: { label: tx.ttOnTap, cls: 'bg-ao-phu/15 text-ao-phu ring-1 ring-ao-phu/30' },
+  MASTERED: { label: tx.ttThanhThao, cls: 'bg-ao-dung/15 text-ao-dung ring-1 ring-ao-dung/30' },
+});
 export function StatusPill({ status, onClick }: { status: LangLearnStatus; onClick?: () => void }) {
-  const s = STATUS_STYLE[status] ?? STATUS_STYLE.NEW;
+  const tx = useChu(CHU_TU_VUNG);
+  const s = STATUS_STYLE(tx)[status] ?? STATUS_STYLE(tx).NEW;
   return (
     <button
       type="button"
@@ -185,6 +192,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
  *  to pop — a page opened from a shared link or a fresh tab has none, and
  *  router.back() there either leaves the site or does nothing at all. */
 export function BackButton({ code, className = '' }: { code?: string; className?: string }) {
+  const tx = useChu(CHU_TU_VUNG);
   const router = useRouter();
   const [canGoBack, setCanGoBack] = useState(false);
   useEffect(() => {
@@ -200,7 +208,7 @@ export function BackButton({ code, className = '' }: { code?: string; className?
     <button
       type="button"
       onClick={go}
-      aria-label="Quay lại trang trước"
+      aria-label={tx.quayLai}
       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-ao-nhan active:scale-95 ${className}`}
     >
       <ArrowLeft size={20} />

@@ -15,11 +15,12 @@ import type { MucTuCTL, NnCTL } from '@/lib/ctlanguage/soTu';
 import { usePro } from '@/hooks/usePro';
 import { AoTieng } from '../ao/AoTieng';
 import s from './ctl.module.css';
+import { type Tieng, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 export { s as css };
 
 export const GIONG_MAC_DINH: Record<NnCTL, Voice> = { en: 'us-nu', ja: 'ja-nu', zh: 'zh-nu' };
-export const TEN_NN: Record<NnCTL, string> = { en: 'Tiếng Anh', ja: 'Tiếng Nhật', zh: 'Tiếng Trung' };
 
 /** Màu theo cấp (app `MauCapPodcast`): dễ = xanh lá → khó = đỏ mận, chung một thang cho ba ngôn ngữ. */
 export function mauCap(cap: string): [string, string] {
@@ -27,11 +28,12 @@ export function mauCap(cap: string): [string, string] {
     : ['B2', 'N2', 'HSK4'].includes(cap) ? 3 : 4;
   return [['#22c55e', '#15803d'], ['#14b8a6', '#0e7490'], ['#3b82f6', '#1d4ed8'], ['#d97706', '#9a4b00'], ['#be185d', '#8a1446']][bac] as [string, string];
 }
-export function moTaCap(cap: string): string {
+export function moTaCap(cap: string, nt: Tieng): string {
+  const tx = CHU_LUYEN[nt];
   const m: Record<string, string> = {
-    A1: 'Mới bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Nâng cao', C2: 'Thành thạo',
-    N5: 'Nhập môn', N4: 'Sơ cấp', N3: 'Trung cấp', N2: 'Trung cao cấp', N1: 'Cao cấp',
-    HSK1: 'Nhập môn', HSK2: 'Sơ cấp', HSK3: 'Trung cấp', HSK4: 'Trung cao cấp', HSK5: 'Cao cấp', HSK6: 'Thành thạo',
+    A1: tx.cMoi, A2: tx.cSo, B1: tx.cTrung, B2: tx.cTrungCao, C1: tx.cNang, C2: tx.cThanhThao,
+    N5: tx.cNhap, N4: tx.cSo, N3: tx.cTrung, N2: tx.cTrungCao, N1: tx.cCao,
+    HSK1: tx.cNhap, HSK2: tx.cSo, HSK3: tx.cTrung, HSK4: tx.cTrungCao, HSK5: tx.cCao, HSK6: tx.cThanhThao,
   };
   return m[cap] ?? '';
 }
@@ -39,23 +41,24 @@ export const capCss = (cap: string) => { const [a, b] = mauCap(cap); return { '-
 
 // ─── Khung trang ──────────────────────────────────────────────────────────────────────────────────────────────────
 
-const MUC = [
-  { ma: 'hoc-tu-vung', ten: 'Học từ vựng' },
+const cacMuc = (tx: (typeof CHU_LUYEN)['vi']) => [
+  { ma: 'hoc-tu-vung', ten: tx.hocTuVung },
   { ma: 'podcast', ten: 'Podcast' },
-  { ma: 'so-chuyen-nganh', ten: 'Sổ chuyên ngành' },
+  { ma: 'so-chuyen-nganh', ten: tx.kScn },
   // Trò chơi (29/11/2026) — trang riêng /language/<nn>/tro-choi, chung sổ nhớ + bảng điểm với app iOS.
-  { ma: 'tro-choi', ten: 'Trò chơi' },
+  { ma: 'tro-choi', ten: tx.kTroChoi },
 ] as const;
 
 export function KhungCTL({ code, dangO, quayVe, tieuDe, children, hep }: {
-  code: string; dangO: (typeof MUC)[number]['ma'] | 'han-viet'; quayVe?: string; tieuDe: string; children: ReactNode; hep?: boolean;
+  code: string; dangO: ReturnType<typeof cacMuc>[number]['ma'] | 'han-viet'; quayVe?: string; tieuDe: string; children: ReactNode; hep?: boolean;
 }) {
+  const tx = useChu(CHU_LUYEN);
   // ⭐ Cầu Hán Việt (29/11/2026) — chỉ tiếng Nhật / tiếng Trung.
-  const muc = code === 'ja' || code === 'zh' ? [...MUC, { ma: 'han-viet', ten: 'Cầu Hán Việt' } as const] : MUC;
+  const muc = code === 'ja' || code === 'zh' ? [...cacMuc(tx), { ma: 'han-viet', ten: tx.kHanViet } as const] : cacMuc(tx);
   return (
     <AoTieng code={code} the={muc.map((m) => ({ href: `/language/${code}/${m.ma}`, ten: m.ten, dang: m.ma === dangO }))} phai={<TrangThaiDongBo />}>
       <div className={s.root} data-ctl-root>
-        {quayVe && <Link href={quayVe} className={s.back}><ArrowLeft size={18} aria-hidden /> Tất cả {dangO === 'podcast' ? 'tập podcast' : 'bộ từ'}</Link>}
+        {quayVe && <Link href={quayVe} className={s.back}><ArrowLeft size={18} aria-hidden /> {tx.tatCaDs(dangO === 'podcast' ? tx.tapPodcast : tx.boTu)}</Link>}
         <div className={hep ? s.wrapHep : undefined}>{children}</div>
       </div>
     </AoTieng>
@@ -64,11 +67,13 @@ export function KhungCTL({ code, dangO, quayVe, tieuDe, children, hep }: {
 
 /** Đèn đồng bộ với tài khoản (thẻ ôn lặp + sổ dùng chung với app điện thoại). */
 export function TrangThaiDongBo() {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const { trang, loi, cho, dangNhap } = useSoTu();
-  if (!dangNhap) return <Link href="/login" className={s.dongBo} title="Đăng nhập để tiến độ đi theo tài khoản, học tiếp trên app điện thoại"><CloudOff size={15} /><span className={s.anHep}>Chưa đăng nhập</span></Link>;
-  if (trang === 'dangTai') return <span className={s.dongBo}><Loader2 size={15} className={s.spin} /><span className={s.anHep}>Đang đồng bộ…</span></span>;
-  if (loi || trang === 'loi') return <span className={s.dongBo} data-loi title={loi ?? ''}><CloudOff size={15} /><span className={s.anHep}>{cho ? `${cho} thay đổi chờ gửi` : 'Chưa đồng bộ'}</span></span>;
-  return <span className={s.dongBo} title="Đã đồng bộ với tài khoản — mở app CT Language trên điện thoại là thấy"><Cloud size={15} /><span className={s.anHep}>Đã đồng bộ</span></span>;
+  if (!dangNhap) return <Link href="/login" className={s.dongBo} title={tx.dangNhapDongBo}><CloudOff size={15} /><span className={s.anHep}>{tx.chuaDangNhap}</span></Link>;
+  if (trang === 'dangTai') return <span className={s.dongBo}><Loader2 size={15} className={s.spin} /><span className={s.anHep}>{tx.dangDongBo}</span></span>;
+  if (loi || trang === 'loi') return <span className={s.dongBo} data-loi title={loi && nt === 'vi' ? loi : tx.chuaDongBo}><CloudOff size={15} /><span className={s.anHep}>{cho ? tx.choGui(cho) : tx.chuaDongBo}</span></span>;
+  return <span className={s.dongBo} title={tx.daDongBoMo}><Cloud size={15} /><span className={s.anHep}>{tx.daDongBo}</span></span>;
 }
 
 // ─── Nghe ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -82,6 +87,7 @@ export function phat(clips: Clip | Clip[], onEnd?: () => void, opt?: Parameters<
 let demNghe = 0;
 /** Nút loa nhỏ: bấm lần nữa khi đang đọc ⇒ dừng. */
 export function NutNghe({ chu, nn, giong, cham, mau, nhan }: { chu: string; nn: NnCTL; giong?: Voice; cham?: boolean; mau?: string; nhan?: string }) {
+  const tx = useChu(CHU_LUYEN);
   const [dang, setDang] = useState(false);
   const toi = useRef(0);
   return (
@@ -90,8 +96,8 @@ export function NutNghe({ chu, nn, giong, cham, mau, nhan }: { chu: string; nn: 
       className={s.icoBtn}
       style={mau ? ({ '--c': mau } as CSSProperties) : undefined}
       data-on={dang || undefined}
-      aria-label={nhan ?? `Nghe “${chu}”`}
-      title={nhan ?? 'Nghe'}
+      aria-label={nhan ?? tx.ngheChu(chu)}
+      title={nhan ?? tx.nghe}
       onClick={(e) => {
         e.stopPropagation();
         if (dang) { stopAudio(); return; }
@@ -161,8 +167,9 @@ export function TraNhanh({ chu, nn, san, dong, ngoaiTru }: {
   /** Tên nhân vật trong tập — chạm vào ⇒ thẻ "Tên người", không tra nhầm từ điển. */
   ngoaiTru?: Record<string, string>;
 }) {
+  const tx = useChu(CHU_LUYEN);
   const [kq, setKq] = useState<MucGon[] | null>(null);
-  const [loi, setLoi] = useState<string | null>(null);
+  const [loiTra, setLoiTra] = useState(false);
   const tenNguoi = ngoaiTru?.[chu];
   const coSan = useMemo(() => (san ?? []).filter((m) => m.chu.toLowerCase() === chu.toLowerCase()
     || (nn === 'en' ? ungVienEn(chu).includes(m.chu.toLowerCase())
@@ -183,7 +190,7 @@ export function TraNhanh({ chu, nn, san, dong, ngoaiTru }: {
           if (!ra.length) ra = r.slice(0, 3);
         }
         if (song) setKq(ra);
-      } catch { if (song) setLoi('Chưa tra được (mạng?).'); }
+      } catch { if (song) setLoiTra(true); }
     })();
     return () => { song = false; };
   }, [chu, nn, tenNguoi]);
@@ -195,27 +202,27 @@ export function TraNhanh({ chu, nn, san, dong, ngoaiTru }: {
   }, [dong]);
 
   return (
-    <div className={s.mo} onClick={dong} role="dialog" aria-modal="true" aria-label={`Tra “${chu}”`}>
+    <div className={s.mo} onClick={dong} role="dialog" aria-modal="true" aria-label={tx.traChu(chu)}>
       <div className={s.moHop} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 24, fontWeight: 900, flex: 1, minWidth: 0 }}>{chu}</span>
           <NutNghe chu={chu} nn={nn} />
-          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label="Đóng"><X size={16} /></button>
+          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label={tx.dong}><X size={16} /></button>
         </div>
         {tenNguoi ? (
-          <p className={s.note} style={{ marginTop: 10 }}>Tên người · {tenNguoi} trong tập này.</p>
+          <p className={s.note} style={{ marginTop: 10 }}>{tx.tenNguoi(tenNguoi)}</p>
         ) : (
           <div style={{ marginTop: 12 }}>
             {coSan.map((m, i) => (
               <div key={`s${i}`} className={s.mucTra}>
-                <div><b>{m.chu}</b>{m.doc ? <span className={s.vocabDoc}>{m.doc}</span> : null} <span className={s.chip + ' ' + s.chipNho} style={{ marginLeft: 6 }}>trong bài</span></div>
+                <div><b>{m.chu}</b>{m.doc ? <span className={s.vocabDoc}>{m.doc}</span> : null} <span className={s.chip + ' ' + s.chipNho} style={{ marginLeft: 6 }}>{tx.trongBai}</span></div>
                 <div className={s.vocabNghia}>{m.nghia}</div>
                 {m.vd ? <div className={s.vocabVd}>{m.vd}</div> : null}
                 <NutLuu nn={nn} muc={{ id: idMucSan(nn, m.chu), chu: m.chu, doc: m.doc ?? null, nghiaVi: m.nghia }} />
               </div>
             ))}
-            {kq === null && !loi ? <p className={s.note}><Loader2 size={14} className={s.spin} style={{ display: 'inline' }} /> Đang tra…</p> : null}
-            {loi ? <p className={s.note}>{loi}</p> : null}
+            {kq === null && !loiTra ? <p className={s.note}><Loader2 size={14} className={s.spin} style={{ display: 'inline' }} /> {tx.dangTra}</p> : null}
+            {loiTra ? <p className={s.note}>{tx.loiTra}</p> : null}
             {kq?.map((m) => (
               <div key={m.id} className={s.mucTra}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
@@ -227,7 +234,7 @@ export function TraNhanh({ chu, nn, san, dong, ngoaiTru }: {
                 <NutLuu nn={nn} muc={m} />
               </div>
             ))}
-            {kq && !kq.length && !coSan.length ? <p className={s.note}>Từ điển chưa có mục này.</p> : null}
+            {kq && !kq.length && !coSan.length ? <p className={s.note}>{tx.tuDienChua}</p> : null}
           </div>
         )}
       </div>
@@ -245,20 +252,21 @@ export function idMucSan(_nn: NnCTL, chu: string): number {
 
 /** Lưu một từ vào sổ của tài khoản ("Tất cả từ đã lưu" — app tự hiện, ôn lặp được). */
 export function NutLuu({ nn, muc, nho }: { nn: NnCTL; muc: MucTuCTL; nho?: boolean }) {
+  const tx = useChu(CHU_LUYEN);
   const so = useSoTu();
   const { isPro } = usePro();
   const [bao, setBao] = useState<string | null>(null);
   const co = useMemo(() => [...so.guong.the.values()].some((t) => t.nn === nn && (t.muc.id === muc.id || t.muc.chu === muc.chu)), [so.guong, nn, muc.id, muc.chu]);
   const bam = useCallback(() => {
-    if (!so.dangNhap) { setBao('Đăng nhập để lưu từ vào sổ (đồng bộ với app điện thoại).'); return; }
-    if (so.trang !== 'san') { setBao('Sổ đang đồng bộ, thử lại sau giây lát.'); return; }
+    if (!so.dangNhap) { setBao(tx.dangNhapLuu); return; }
+    if (so.trang !== 'san') { setBao(tx.soDangDb); return; }
     const kq = luuTu(nn, [{ ...muc, thongDung: muc.thongDung ?? true }], { laPro: isPro, soId: null });
-    setBao(kq.chan ? 'Sổ bản miễn phí tối đa 200 từ — nâng Pro để lưu thêm.' : 'Đã lưu vào sổ · ôn lặp trên web và app.');
-  }, [so.dangNhap, so.trang, nn, muc, isPro]);
+    setBao(kq.chan ? tx.soToiDa : tx.daLuuSo);
+  }, [so.dangNhap, so.trang, nn, muc, isPro, tx]);
   return (
     <div style={{ marginTop: nho ? 0 : 8 }}>
       <button type="button" className={`${s.chip} ${s.chipNho}`} onClick={bam} disabled={co} data-on={co || undefined}>
-        {co ? <><Check size={13} /> Đã có trong sổ</> : <><BookmarkPlus size={13} /> Lưu vào sổ</>}
+        {co ? <><Check size={13} /> {tx.daCoTrongSo}</> : <><BookmarkPlus size={13} /> {tx.luuVaoSo}</>}
       </button>
       {bao && !co ? <span className={s.note} style={{ marginLeft: 8 }}>{bao}</span> : null}
     </div>

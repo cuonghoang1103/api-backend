@@ -9,38 +9,44 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Briefcase, Check, ChevronRight, GraduationCap, Search } from 'lucide-react';
-import { KhungCTL, TEN_NN, css as s } from '@/components/language/ctl/chung';
+import { KhungCTL, css as s } from '@/components/language/ctl/chung';
 import { apiSoChuyenNganh, laBoDeThi, loiMang, nnTuCode, type BoChuyenNganh } from '@/lib/ctlanguage/api';
 import { useSoTu } from '@/lib/ctlanguage/dongBo';
 import { nguonSoCn, soTheoNguon, theTrongSo } from '@/lib/ctlanguage/soTu';
+import { tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
-const monCua = (b: BoChuyenNganh) => (b.ma.startsWith('doc-de-thi') ? 'Đọc hiểu đề thi' : b.ten.split(' · ')[0] ?? b.ten);
+const monCua = (b: BoChuyenNganh, docDeThi: string) => (b.ma.startsWith('doc-de-thi') ? docDeThi : b.ten.split(' · ')[0] ?? b.ten);
 
 export default function SoChuyenNganhPage() {
+  const tx = useChu(CHU_CHU_CAI);
+  const nt = useTieng();
   const code = String(useParams().code);
   const nn = nnTuCode(code);
   const so = useSoTu();
   const [bo, setBo] = useState<BoChuyenNganh[] | null>(null);
-  const [loi, setLoi] = useState<string | null>(null);
+  const [loiGoc, setLoi] = useState<unknown>(null);
+  const loi = loiGoc ? loiMang(loiGoc, nt) : null;
   const [tim, setTim] = useState('');
 
   useEffect(() => {
     if (!nn) return;
     let song = true;
-    apiSoChuyenNganh.danhSach(nn).then((d) => song && setBo(d.bo)).catch((e) => song && setLoi(loiMang(e)));
+    apiSoChuyenNganh.danhSach(nn).then((d) => song && setBo(d.bo)).catch((e) => song && setLoi(e));
     return () => { song = false; };
   }, [nn]);
 
   const q = tim.trim().toLowerCase();
-  const loc = useMemo(() => (bo ?? []).filter((b) => !q || b.ten.toLowerCase().includes(q) || (b.moTa ?? '').toLowerCase().includes(q) || (b.mau ?? []).some((m) => m.toLowerCase().includes(q))), [bo, q]);
+  const loc = useMemo(() => (bo ?? []).filter((b) => !q || b.ten.toLowerCase().includes(q) || (b.moTa ?? '').toLowerCase().includes(q) || tenNoiDung(b.ten, nt).toLowerCase().includes(q) || (b.mau ?? []).some((m) => m.toLowerCase().includes(q))), [bo, q, nt]);
   const deThi = loc.filter((b) => laBoDeThi(b.ma));
   const nghe = loc.filter((b) => !laBoDeThi(b.ma));
   const theoMon = useMemo(() => {
     const m = new Map<string, BoChuyenNganh[]>();
-    for (const b of deThi) m.set(monCua(b), [...(m.get(monCua(b)) ?? []), b]);
+    for (const b of deThi) m.set(monCua(b, tx.docDeThi), [...(m.get(monCua(b, tx.docDeThi)) ?? []), b]);
     return [...m.entries()];
-  }, [deThi]);
-  const soMon = new Set((bo ?? []).filter((b) => laBoDeThi(b.ma) && !b.ma.startsWith('doc-de-thi')).map(monCua)).size;
+  }, [deThi, tx]);
+  const soMon = new Set((bo ?? []).filter((b) => laBoDeThi(b.ma) && !b.ma.startsWith('doc-de-thi')).map((b) => monCua(b, tx.docDeThi))).size;
 
   const daLuu = (b: BoChuyenNganh) => {
     if (!nn || !so.dangNhap) return null;
@@ -48,7 +54,7 @@ export default function SoChuyenNganhPage() {
     return ids.length ? theTrongSo(so.guong, nn, ids).length : null;
   };
 
-  if (!nn) return <KhungCTL code={code} dangO="so-chuyen-nganh" tieuDe="Sổ chuyên ngành"><div className={s.trong}>Sổ chuyên ngành có cho tiếng Anh, tiếng Nhật và tiếng Trung.</div></KhungCTL>;
+  if (!nn) return <KhungCTL code={code} dangO="so-chuyen-nganh" tieuDe={tx.soChuyenNganh}><div className={s.trong}>{tx.scnCo}</div></KhungCTL>;
 
   const the = (b: BoChuyenNganh) => {
     const n = daLuu(b);
@@ -56,10 +62,10 @@ export default function SoChuyenNganhPage() {
       <Link key={b.ma} href={`/language/${code}/so-chuyen-nganh/${b.ma}`} className={s.epCard} style={{ '--c1': 'var(--lh-accent)' } as CSSProperties}>
         <span className={s.loIco}>{laBoDeThi(b.ma) ? <GraduationCap size={20} /> : <Briefcase size={20} />}</span>
         <span className={s.minh}>
-          <span className={s.epTitle} style={{ display: 'block' }}>{b.ten}</span>
-          <span className={s.baiMau} style={{ display: 'block' }}>{b.soTu ?? 0} từ · {(b.mau ?? []).slice(0, 3).join(' · ')}</span>
-          {b.moTa ? <span className={`${s.note} ${s.ten2}`}>{b.moTa}</span> : null}
-          {n != null ? <span className={s.xong} style={{ fontSize: 12.5 }}><Check size={12} style={{ display: 'inline' }} /> Đã lưu {n}/{b.soTu ?? 0} từ vào sổ</span> : null}
+          <span className={s.epTitle} style={{ display: 'block' }}>{tenNoiDung(b.ten, nt)}</span>
+          <span className={s.baiMau} style={{ display: 'block' }}>{tx.scnTu(b.soTu ?? 0, (b.mau ?? []).slice(0, 3).join(' · '))}</span>
+          {b.moTa ? <span className={`${s.note} ${s.ten2}`}>{tenNoiDung(b.moTa, nt)}</span> : null}
+          {n != null ? <span className={s.xong} style={{ fontSize: 12.5 }}><Check size={12} style={{ display: 'inline' }} /> {tx.daLuuVaoSo(n, b.soTu ?? 0)}</span> : null}
         </span>
         <ChevronRight size={16} style={{ color: 'var(--lh-ink-3)', flex: 'none', alignSelf: 'center' }} />
       </Link>
@@ -67,26 +73,23 @@ export default function SoChuyenNganhPage() {
   };
 
   return (
-    <KhungCTL code={code} dangO="so-chuyen-nganh" tieuDe={`Sổ chuyên ngành · ${TEN_NN[nn]}`}>
-      <p className={s.eyebrow}>{TEN_NN[nn]} · Sổ tay</p>
-      <h1 className={s.h1}>Sổ chuyên ngành</h1>
-      <p className={s.lede}>
-        Từ vựng theo môn học và theo nghề — có cách đọc, nghĩa Việt và câu ví dụ trong tình huống thật.
-        {nn === 'en' && soMon ? ' Phần “Từ theo đề thi” gom từ hay gặp trong đề các môn FPT, chia theo môn.' : ''} Lưu cả bộ vào sổ là ôn lặp được trên web lẫn app.
-      </p>
+    <KhungCTL code={code} dangO="so-chuyen-nganh" tieuDe={tx.scnTieuDe(tenTieng(nn, nt))}>
+      <p className={s.eyebrow}>{tx.soTayNn(tenTieng(nn, nt))}</p>
+      <h1 className={s.h1}>{tx.soChuyenNganh}</h1>
+      <p className={s.lede}>{tx.scnMo(nn === 'en' && soMon ? tx.scnMoDe : '')}</p>
       <label className={s.chip} style={{ marginTop: 18, width: '100%', maxWidth: 420 }}>
         <Search size={14} />
-        <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm môn, chủ đề, từ… (vd. SWT301, cache)"
-          style={{ background: 'transparent', outline: 'none', border: 0, flex: 1, minWidth: 0, color: 'var(--lh-ink)' }} aria-label="Tìm bộ từ" />
+        <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder={tx.timScn}
+          style={{ background: 'transparent', outline: 'none', border: 0, flex: 1, minWidth: 0, color: 'var(--lh-ink)' }} aria-label={tx.timBo} />
       </label>
       {loi ? <div className={s.loi} style={{ marginTop: 20 }}>{loi}</div> : null}
-      {!bo && !loi ? <div className={s.trong}>Đang tải các bộ…</div> : null}
+      {!bo && !loi ? <div className={s.trong}>{tx.dangTaiBo}</div> : null}
 
       {theoMon.length ? (
         <section className={s.section}>
           <div className={s.sectionHead}>
-            <h2 className={s.h2}>Từ theo đề thi</h2>
-            <span className={s.note}>{deThi.length} bộ · {theoMon.length} nhóm{nn === 'en' ? ' · học theo bài ở Học từ vựng › Theo chủ đề' : ''}</span>
+            <h2 className={s.h2}>{tx.tuTheoDe}</h2>
+            <span className={s.note}>{tx.boNhom(deThi.length, theoMon.length, nn === 'en' ? tx.hocTheoBaiO : '')}</span>
           </div>
           {theoMon.map(([mon, ds]) => (
             <div key={mon} style={{ marginTop: 14 }}>
@@ -99,11 +102,11 @@ export default function SoChuyenNganhPage() {
 
       {nghe.length ? (
         <section className={s.section}>
-          <div className={s.sectionHead}><h2 className={s.h2}>Theo nghề</h2><span className={s.note}>{nghe.length} bộ</span></div>
+          <div className={s.sectionHead}><h2 className={s.h2}>{tx.theoNghe}</h2><span className={s.note}>{tx.soBo(nghe.length)}</span></div>
           <div className={s.grid}>{nghe.map(the)}</div>
         </section>
       ) : null}
-      {bo && !loc.length ? <div className={s.trong}>Không có bộ nào khớp “{tim}”.</div> : null}
+      {bo && !loc.length ? <div className={s.trong}>{tx.khongBoKhop(tim)}</div> : null}
     </KhungCTL>
   );
 }

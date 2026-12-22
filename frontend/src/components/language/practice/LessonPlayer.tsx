@@ -24,6 +24,8 @@ import { dailyMascot, pickMascot } from '@/lib/mascotData';
 import { Confetti } from '@/components/language/ui/Confetti';
 import { TactileButton } from '@/components/language/ui/TactileButton';
 import { useMotion, useCountUp, SPRING_SOFT } from '@/lib/motion';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 function speakLang(code: string): VocabLang | undefined {
   const c = (code || '').toLowerCase();
@@ -137,8 +139,10 @@ export default function LessonPlayer({
   onClose: () => void;
   onFinished: (result: PracticeCompleteResult) => void;
 }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<'can4Tu' | 'loiTaiBai' | null>(null);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [index, setIndex] = useState(0);
   const [hearts, setHearts] = useState(initialHearts);
@@ -179,10 +183,10 @@ export default function LessonPlayer({
       .then((res) => {
         if (!alive) return;
         const words = (res.data.data ?? []).filter((w) => w.word && w.meaningVi);
-        if (words.length < 4) { setLoadError('Bài học cần ít nhất 4 từ.'); return; }
+        if (words.length < 4) { setLoadError('can4Tu'); return; }
         setExercises(buildExercises(words, code, isPro));
       })
-      .catch(() => alive && setLoadError('Không tải được bài học, thử lại sau.'))
+      .catch(() => alive && setLoadError('loiTaiBai'))
       .finally(() => alive && setLoading(false));
     return () => { alive = false; };
   }, [code, lesson.categoryId, isPro]);
@@ -212,7 +216,7 @@ export default function LessonPlayer({
       setPhase('correct');
       setRunStreak((s) => {
         const next = s + 1;
-        setCoachLine(praisePhrase(next));
+        setCoachLine(praisePhrase(next, nt));
         playMascotSound(next >= 3 ? 'cheer' : 'praise');
         return next;
       });
@@ -222,10 +226,10 @@ export default function LessonPlayer({
       setWrongIds((a) => [...a, wordId]);
       setPhase('wrong');
       setRunStreak(0);
-      setCoachLine(comfortPhrase());
+      setCoachLine(comfortPhrase(nt));
       playMascotSound('sad');
     }
-  }, []);
+  }, [nt]);
 
   const isArrangeReady = ex?.type === 'arrange' && built.length === ex.tokens.length;
   const canCheck =
@@ -264,19 +268,19 @@ export default function LessonPlayer({
         // score, which read as passing a word you never pronounced. Stay on the
         // answer step so the learner can record again, or press "Bỏ qua" to skip.
         setSpeakResult(null);
-        toast.error('Chưa chấm được phát âm lúc này. Hãy thử ghi âm lại, hoặc bấm "Bỏ qua".');
+        toast.error(tx.loiChamPa);
       } finally {
         setScoring(false);
       }
     });
-  }, [recording, ex, code, startRecording, stopRecording, mark]);
+  }, [recording, ex, code, startRecording, stopRecording, mark, tx]);
 
   const skipSpeak = useCallback(() => {
     if (!ex || ex.type !== 'speak') return;
-    setSpeakResult({ target: ex.word.word, heard: '', score: 0, verdict: 'ok', feedback: 'Đã bỏ qua câu nói.', tips: [] });
+    setSpeakResult({ target: ex.word.word, heard: '', score: 0, verdict: 'ok', feedback: tx.daBoQuaNoi, tips: [] });
     setCorrect((c) => c + 1);
     setPhase('correct');
-  }, [ex]);
+  }, [ex, tx]);
 
   const finish = useCallback(async (finalCorrect: number, finalMistakes: number) => {
     setFinishing(true);
@@ -324,8 +328,8 @@ export default function LessonPlayer({
   if (loadError) {
     return shell(
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-text-secondary">{loadError}</p>
-        <button onClick={onClose} className="rounded-full bg-ao-nhan px-5 py-2 text-sm font-semibold text-ao-tren">Đóng</button>
+        <p className="text-text-secondary">{tx[loadError]}</p>
+        <button onClick={onClose} className="rounded-full bg-ao-nhan px-5 py-2 text-sm font-semibold text-ao-tren">{tx.dong}</button>
       </div>,
     );
   }
@@ -354,7 +358,7 @@ export default function LessonPlayer({
         {/* Big enough to hit with a thumb — this is the only way out. */}
         <button
           onClick={onClose}
-          aria-label="Thoát bài học"
+          aria-label={tx.thoatBai}
           className="-ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-text-primary active:scale-95"
         >
           <X size={22} />
@@ -416,14 +420,14 @@ export default function LessonPlayer({
               </div>
               <div className="min-w-0 flex-1">
                 <p className={`text-sm font-semibold ${phase === 'correct' ? 'text-ao-dung' : 'text-ao-cam'}`}>
-                  {coachLine || (phase === 'correct' ? 'Chính xác!' : 'Chưa đúng')}
+                  {coachLine || (phase === 'correct' ? tx.chinhXac : tx.chuaDung)}
                   {ex.type === 'speak' && speakResult ? ` · ${speakResult.score}/100` : ''}
                 </p>
                 {(phase === 'wrong' || ex.type === 'speak') && feedbackAnswer && (
                   // Wraps, and scrolls only if the AI really runs on — capped so
                   // a long explanation cannot push the Tiếp tục button off screen.
                   <p className="mt-0.5 max-h-28 overflow-y-auto break-words text-xs leading-relaxed text-text-secondary sm:max-h-20">
-                    {ex.type === 'speak' ? feedbackAnswer : <>Đáp án: <span className="font-medium text-text-primary">{feedbackAnswer}</span></>}
+                    {ex.type === 'speak' ? feedbackAnswer : <>{tx.dapAn}{' '}<span className="font-medium text-text-primary">{feedbackAnswer}</span></>}
                   </p>
                 )}
               </div>
@@ -431,13 +435,9 @@ export default function LessonPlayer({
           )}
           {phase === 'answer' ? (
             ex.type === 'speak' ? (
-              <button onClick={skipSpeak} disabled={scoring || recording} className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-text-primary disabled:opacity-40">
-                Bỏ qua
-              </button>
+              <button onClick={skipSpeak} disabled={scoring || recording} className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-text-primary disabled:opacity-40">{tx.boQua}</button>
             ) : (
-              <button onClick={check} disabled={!canCheck} className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-8 py-3 text-sm font-bold text-ao-tren transition hover:opacity-90 disabled:opacity-40">
-                Kiểm tra
-              </button>
+              <button onClick={check} disabled={!canCheck} className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-8 py-3 text-sm font-bold text-ao-tren transition hover:opacity-90 disabled:opacity-40">{tx.kiemTra}</button>
             )
           ) : (
             <TactileButton
@@ -447,7 +447,7 @@ export default function LessonPlayer({
               size="lg"
               className="w-full shrink-0 sm:ml-auto sm:w-auto"
             >
-              {finishing ? <Loader2 size={16} className="animate-spin" /> : index + 1 >= total ? 'Hoàn thành' : 'Tiếp tục'}
+              {finishing ? <Loader2 size={16} className="animate-spin" /> : index + 1 >= total ? tx.hoanThanh : tx.tiepTuc}
             </TactileButton>
           )}
         </div>
@@ -469,6 +469,7 @@ function LessonComplete({ result, correct, total, mistakes, onContinue }: {
   mistakes: number;
   onContinue: () => void;
 }) {
+  const tx = useChu(CHU_LUYEN);
   const m = useMotion();
   const perfect = mistakes === 0;
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
@@ -484,19 +485,18 @@ function LessonComplete({ result, correct, total, mistakes, onContinue }: {
       <Mascot character={cast.mascot} emotion={perfect || result.leveledUp ? 'cheer' : 'happy'} size={130} />
 
       <motion.h2 variants={m.popIn} initial="hidden" animate="show" className="font-round text-2xl font-extrabold text-text-primary">
-        {result.leveledUp ? `Vương miện ${result.crown}! 👑` : perfect ? 'Hoàn hảo! 🏆' : pct >= 50 ? 'Hoàn thành bài học 🎉' : 'Hoàn thành — ôn thêm nhé 📚'}
+        {result.leveledUp ? tx.vuongMien(result.crown) : perfect ? tx.hoanHao : pct >= 50 ? tx.xongBaiHoc : tx.xongOnThem}
       </motion.h2>
 
       <motion.div variants={m.pageEnter} initial="hidden" animate="show" className="flex flex-wrap items-center justify-center gap-3">
         <StatCard variants={m.childEnter} icon={<Zap size={16} />} value={`+${xp}`} label="XP" tone="violet" />
-        <StatCard variants={m.childEnter} icon={<Target size={16} />} value={`${acc}%`} label="chính xác" tone="green" />
+        <StatCard variants={m.childEnter} icon={<Target size={16} />} value={`${acc}%`} label={tx.chinhXacNho} tone="green" />
         {result.state && result.state.streak > 0 && (
-          <StatCard variants={m.childEnter} icon={<Flame size={16} />} value={String(result.state.streak)} label="ngày" tone="orange" />
+          <StatCard variants={m.childEnter} icon={<Flame size={16} />} value={String(result.state.streak)} label={tx.ngay} tone="orange" />
         )}
       </motion.div>
 
-      <TactileButton onClick={onContinue} tone="success" size="lg" className="mt-2">
-        Tiếp tục <ArrowRight size={16} />
+      <TactileButton onClick={onContinue} tone="success" size="lg" className="mt-2">{tx.tiepTuc}{' '}<ArrowRight size={16} />
       </TactileButton>
     </div>
   );
@@ -539,6 +539,7 @@ function ExerciseView({
   speakResult: PronunciationResult | null;
   onMic: () => void;
 }) {
+  const tx = useChu(CHU_LUYEN);
   const locked = phase !== 'answer';
 
   // Type-what-you-hear: replay audio + free-text input.
@@ -546,8 +547,8 @@ function ExerciseView({
     const correctAns = phase === 'correct';
     return (
       <div className="flex flex-1 flex-col items-center text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Nghe và gõ lại từ</p>
-        <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25" aria-label="Nghe lại">
+        <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.ngheGoLai}</p>
+        <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25" aria-label={tx.ngheLai}>
           <Volume2 size={28} />
         </button>
         <input
@@ -556,7 +557,7 @@ function ExerciseView({
           disabled={locked}
           onChange={(e) => setTyped(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') onEnter(); }}
-          placeholder="Type the word you heard…"
+          placeholder={tx.goTuNghe}
           className={`mt-6 w-full max-w-sm rounded-xl border bg-[var(--bg-surface)] px-4 py-3 text-center text-lg text-text-primary outline-none transition ${
             locked ? (correctAns ? 'border-ao-dung/50' : 'border-ao-cam/50') : 'border-[var(--border-color)] focus:border-ao-nhan/60'
           }`}
@@ -568,7 +569,7 @@ function ExerciseView({
   if (ex.type === 'fill-blank') {
     return (
       <div className="flex flex-1 flex-col">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Điền từ còn thiếu</p>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.dienTu}</p>
         <p className="mb-1 text-lg leading-relaxed text-text-primary">
           {ex.before} <span className="mx-1 inline-block min-w-[3rem] rounded-md border-b-2 border-dashed border-ao-nhan/60 px-2 text-center align-middle text-ao-nhan">{locked ? ex.answer : '____'}</span> {ex.after}
         </p>
@@ -581,19 +582,19 @@ function ExerciseView({
   if (ex.type === 'speak') {
     return (
       <div className="flex flex-1 flex-col items-center text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Đọc to từ này</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.docTo}</p>
         <p className="mt-3 text-3xl font-bold text-text-primary">{ex.word.word}</p>
         {reading(ex.word) && <p className="mt-1 text-sm text-text-muted">{reading(ex.word)}</p>}
         <p className="mt-1 text-sm text-text-secondary">{ex.word.meaningVi}</p>
 
         {!recordSupported ? (
-          <p className="mt-8 max-w-xs text-sm text-text-muted">Thiết bị không hỗ trợ ghi âm — hãy bấm “Bỏ qua”.</p>
+          <p className="mt-8 max-w-xs text-sm text-text-muted">{tx.khongGhiAm}</p>
         ) : (
           <button
             type="button"
             onClick={onMic}
             disabled={scoring || locked}
-            aria-label={recording ? 'Dừng' : 'Ghi âm'}
+            aria-label={recording ? tx.dung : tx.ghiAm}
             className={`mt-8 inline-flex h-20 w-20 items-center justify-center rounded-full ring-4 transition disabled:opacity-50 ${
               recording ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/30 hover:bg-ao-nhan/25'
             }`}
@@ -601,10 +602,10 @@ function ExerciseView({
             {scoring ? <Loader2 size={30} className="animate-spin" /> : recording ? <Square size={28} /> : <Mic size={30} />}
           </button>
         )}
-        <p className="mt-3 text-xs text-text-muted">{scoring ? 'Đang chấm…' : recording ? 'Đang nghe… bấm để dừng' : recordSupported ? 'Bấm micro rồi đọc to' : ''}</p>
+        <p className="mt-3 text-xs text-text-muted">{scoring ? tx.dangCham : recording ? tx.dangNgheDung : recordSupported ? tx.bamMicDoc : ''}</p>
 
         {speakResult && speakResult.heard && (
-          <p className="mt-4 rounded-xl bg-[var(--bg-surface)] px-3 py-2 text-xs text-text-secondary ring-1 ring-[var(--border-color)]">Nghe được: “{speakResult.heard}”</p>
+          <p className="mt-4 rounded-xl bg-[var(--bg-surface)] px-3 py-2 text-xs text-text-secondary ring-1 ring-[var(--border-color)]">{tx.ngheDuoc(speakResult.heard)}</p>
         )}
       </div>
     );
@@ -615,7 +616,7 @@ function ExerciseView({
     const builtTokens = built.map((k) => keyToken(k));
     return (
       <div className="flex flex-1 flex-col">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Sắp xếp thành câu đúng</p>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.sapXepCau}</p>
         <p className="mb-5 text-lg font-medium text-text-primary">{ex.word.word} <span className="text-sm text-text-muted">— {ex.word.meaningVi}</span></p>
         <div className="flex min-h-[52px] flex-wrap gap-2 rounded-xl border border-dashed border-[var(--border-color)] p-2.5">
           {builtTokens.map((t, i) => (
@@ -635,27 +636,27 @@ function ExerciseView({
 
   const prompt = ex.type === 'choose-meaning' ? (
     <>
-      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Nghĩa của từ này là?</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.nghiaLaGi}</p>
       {img && <img src={img} alt="" className="mx-auto mt-3 h-28 w-auto max-w-full rounded-xl object-contain ring-1 ring-[var(--border-color)]" />}
       <p className="mt-2 text-3xl font-bold text-text-primary">{ex.word.word}</p>
       {reading(ex.word) && <p className="mt-1 text-sm text-text-muted">{reading(ex.word)}</p>}
     </>
   ) : ex.type === 'image-choose' ? (
     <>
-      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Hình này là từ nào?</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.hinhLaTuGi}</p>
       {img && <img src={img} alt="" className="mx-auto mt-3 h-40 w-auto max-w-full rounded-2xl object-contain ring-1 ring-[var(--border-color)]" />}
       <p className="mt-2 text-sm text-text-muted">{ex.word.meaningVi}</p>
     </>
   ) : ex.type === 'choose-word' ? (
     <>
-      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Chọn từ đúng</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.chonTu}</p>
       {img && <img src={img} alt="" className="mx-auto mt-3 h-24 w-auto max-w-full rounded-xl object-contain ring-1 ring-[var(--border-color)]" />}
       <p className="mt-2 text-2xl font-semibold text-text-primary">{ex.word.meaningVi}</p>
     </>
   ) : (
     <>
-      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Nghe và chọn từ đúng</p>
-      <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25" aria-label="Nghe lại">
+      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.ngheChonTu}</p>
+      <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25" aria-label={tx.ngheLai}>
         <Volume2 size={28} />
       </button>
     </>

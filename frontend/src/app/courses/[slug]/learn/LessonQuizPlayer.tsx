@@ -1,12 +1,12 @@
 'use client';
 
-import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { CheckCircle, XCircle, Clock, Play, RotateCcw, Trophy, Lightbulb } from 'lucide-react';
 import { CodeBlock } from '@/components/social/CodeBlock';
 import { pickLang } from '@/lib/utils';
 import { coursesApi } from '@/lib/api';
 import { CHU_QUIZ } from './chuQuiz';
-import { correctSet, hatGiongMoi, laDung, thuTuHienThi, type QuizQuestion, type QuizQuestionType } from './quizLogic';
+import { chuPhuongAn, correctSet, hatGiongMoi, laDung, phimChonPhuongAn, thuTuHienThi, type QuizQuestion, type QuizQuestionType } from './quizLogic';
 
 export type { QuizQuestion, QuizQuestionType };
 export interface QuizData {
@@ -147,6 +147,21 @@ export default function LessonQuizPlayer({
       return { ...a, [qid]: next };
     });
 
+  /** Phím A–D: chọn cho câu đang có tiêu điểm; vừa bắt đầu (chưa vào câu nào) thì tính cho câu trắc nghiệm đầu tiên chưa trả lời. */
+  const bamPhim = (e: KeyboardEvent<HTMLDivElement>) => {
+    const o = e.target as HTMLElement;
+    if (submitted || o.tagName === 'TEXTAREA' || (o instanceof HTMLInputElement && !/^(radio|checkbox)$/.test(o.type))) return;
+    const trong = o.closest<HTMLElement>('[data-cau]')?.dataset.cau;
+    const i = trong !== undefined ? Number(trong) : questions.findIndex((x) => x.type !== 'ESSAY' && !mcAnswers[x.id]?.length);
+    const q = questions[i];
+    if (!q || q.type === 'ESSAY') return;
+    const oi = phimChonPhuongAn(e, thuTu.get(q.id) ?? []);
+    if (oi === null) return;
+    e.preventDefault();
+    chon(q.id, oi, correctSet(q).size > 1);
+    e.currentTarget.querySelector<HTMLInputElement>(`[data-cau="${i}"] input[data-goc="${oi}"]`)?.focus();
+  };
+
   const answeredCount =
     mcQuestions.filter((q) => (mcAnswers[q.id]?.length ?? 0) > 0).length +
     questions.filter((q) => q.type === 'ESSAY' && (essayAnswers[q.id]?.trim() ?? '') !== '').length;
@@ -204,7 +219,7 @@ export default function LessonQuizPlayer({
 
       {/* Questions */}
       {hatGiong !== null && (
-        <div ref={cauDauRef} tabIndex={-1} className="p-5 space-y-6 focus:outline-none">
+        <div ref={cauDauRef} tabIndex={-1} onKeyDown={bamPhim} className="p-5 space-y-6 focus:outline-none">
           {questions.map((q, idx) => {
             const isEssay = q.type === 'ESSAY';
             const correct = correctSet(q);
@@ -213,7 +228,7 @@ export default function LessonQuizPlayer({
             const mcCorrect = !isEssay && laDung(q, daChon);
             const idDe = `${goc}-${idx}`;
             return (
-              <div key={q.id} className="border-b border-darkborder/20 pb-5 last:border-0 last:pb-0">
+              <div key={q.id} data-cau={idx} className="border-b border-darkborder/20 pb-5 last:border-0 last:pb-0">
                 <div className="flex gap-3">
                   <span className="text-text-muted font-semibold shrink-0">{idx + 1}.</span>
                   <div className="flex-1 min-w-0">
@@ -248,7 +263,7 @@ export default function LessonQuizPlayer({
                       </div>
                     ) : (
                       <div className="space-y-2" role={nhieu ? 'group' : 'radiogroup'} aria-labelledby={idDe}>
-                        {(thuTu.get(q.id) ?? []).map((oi) => {
+                        {(thuTu.get(q.id) ?? []).map((oi, viTri) => {
                           const picked = daChon.includes(oi);
                           const isCorrect = correct.has(oi);
                           let cls = 'border-darkborder hover:border-neon-violet/40';
@@ -264,11 +279,13 @@ export default function LessonQuizPlayer({
                               <input
                                 type={nhieu ? 'checkbox' : 'radio'}
                                 name={idDe}
+                                data-goc={oi}
                                 checked={picked}
                                 disabled={submitted}
                                 onChange={() => chon(q.id, oi, nhieu)}
                                 className="accent-neon-violet shrink-0 w-4 h-4"
                               />
+                              <span className="text-sm font-semibold text-text-primary shrink-0">{chuPhuongAn(viTri)}.{' '}</span>
                               <span className="text-sm text-text-secondary flex-1 min-w-0"><ChuCoMa chu={pickLang(q.options[oi], locale)} /></span>
                               {submitted && isCorrect && <CheckCircle className="w-4 h-4 text-green-400 shrink-0" aria-label={t.dapAnDung} />}
                               {submitted && picked && !isCorrect && <XCircle className="w-4 h-4 text-red-400 shrink-0" aria-label={t.banChon} />}

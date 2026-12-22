@@ -1,7 +1,7 @@
 {"ma":"phap-luat","nn":"ja","tu":[
     {"chu":"警察","doc":"けいさつ","nghia":"cảnh sát","loai":"n","cap":"N4","nhom":"Cảnh sát & báo án","viDu":"警察が犯人を捕まえた。","viDuDoc":"けいさつがはんにんをつかまえた。","viDuNghia":"Cảnh sát đã bắt được thủ phạm.","anh":"police-officer"},
     {"chu":"警察官","doc":"けいさつかん","nghia":"cảnh sát viên","loai":"n","cap":"N5","capUoc":true,"nhom":"Cảnh sát & báo án","viDu":"道が分からなくて、警察官に聞きました。","viDuDoc":"みちがわからなくて、けいさつかんにききました。","viDuNghia":"Không biết đường nên tôi đã hỏi cảnh sát.","anh":"police-officer"},
-    {"chu":"交番","doc":"こうばん","nghia":"đồn cảnh sát khu vực","loai":"n","cap":"N5","nhom":"Cảnh sát & báo án","viDu":"近くの交番に行きます。","viDuDoc":"ちかくのこうばんにいきます。","viDuNghia":"Tôi đến đồn cảnh sát gần đây."},
+    {"chu":"交番","doc":"こうばん","nghia":"đồn cảnh sát khu vực","loai":"n","cap":"N5","nhom":"Cảnh sát & báo án","viDu":"近くの交番に行きます。","viDuDoc":"ちかくのこうばんにいきます。","viDuNghia":"Tôi đến đồn cảnh sát gần đây.","anh":"ai-tu-don-canh-sat-khu-vuc-56fd"},
     {"chu":"警察署","doc":"けいさつしょ","nghia":"đồn cảnh sát","loai":"n","cap":"N3","capUoc":true,"nhom":"Cảnh sát & báo án","anh":"ai-tu-don-canh-sat-3064"},
     {"chu":"パトカー","doc":"パトカー","nghia":"xe tuần tra cảnh sát","loai":"n","cap":"N1","nhom":"Cảnh sát & báo án","anh":"police-car"},
     {"chu":"電話する","doc":"でんわする","nghia":"gọi điện","loai":"v","cap":"N5","capUoc":true,"nhom":"Cảnh sát & báo án","viDu":"警察に電話します。","viDuDoc":"けいさつにでんわします。","viDuNghia":"Tôi gọi điện cho cảnh sát.","anh":"telephone-receiver"},

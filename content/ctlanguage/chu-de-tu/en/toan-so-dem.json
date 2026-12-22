@@ -70,7 +70,7 @@
     {"chu":"foot","doc":"/fʊt/","nghia":"foot, đơn vị chiều dài","loai":"n","cap":"A1","nhom":"Đơn vị đo","viDu":"I wash my foot every day.","viDuNghia":"Tôi rửa chân mỗi ngày."},
     {"chu":"mile","nghia":"dặm","loai":"n","cap":"B1","capUoc":true,"nhom":"Đơn vị đo","viDu":"The town is five miles away.","viDuNghia":"thị trấn cách đây năm dặm","anh":"ai-tu-dam-5048"},
     {"chu":"pound","doc":"/paʊnd/","nghia":"pao, đơn vị khối lượng","loai":"n","cap":"A1","nhom":"Đơn vị đo","viDu":"This costs five pounds.","viDuNghia":"Cái này giá năm bảng Anh."},
-    {"chu":"degree","doc":"/dɪˈɡriː/","nghia":"độ","loai":"n","cap":"B1","nhom":"Đơn vị đo","viDu":"It's twenty degrees outside.","viDuNghia":"ngoài trời hai mươi độ"},
+    {"chu":"degree","doc":"/dɪˈɡriː/","nghia":"độ","loai":"n","cap":"B1","nhom":"Đơn vị đo","viDu":"It's twenty degrees outside.","viDuNghia":"ngoài trời hai mươi độ","anh":"ai-tu-do-5bca"},
     {"chu":"decade","doc":"/ˈdekeɪd/","nghia":"thập kỷ","loai":"n","cap":"A1","nhom":"Đơn vị đo","viDu":"My grandfather lived through five decades.","viDuNghia":"Ông tôi đã sống qua năm thập kỷ."},
     {"chu":"century","doc":"/ˈsentʃəri/","nghia":"thế kỷ","loai":"n","cap":"A1","nhom":"Đơn vị đo","viDu":"The building is over two hundred years old. It is more than two centuries old.","viDuNghia":"Tòa nhà hơn hai trăm năm tuổi. Nó hơn hai thế kỷ tuổi."},
     {"chu":"number","doc":"/ˈnʌm.bər/","nghia":"số lượng","loai":"n","cap":"A1","nhom":"Cách đếm & lượng từ","viDu":"Count the number of chairs.","viDuNghia":"đếm số ghế","anh":"ai-tu-so-luong-2cdc"},

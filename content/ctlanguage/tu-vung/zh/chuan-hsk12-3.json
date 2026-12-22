@@ -1381,7 +1381,8 @@
     "发短信",
     "发烧"
    ],
-   "ghiChu": "Lưu ý trật tự câu: \"给 + người nhận + 发 + nội dung\" (给你发消息), không đặt \"给你\" ra sau như tiếng Việt. Tránh nhầm với âm đọc \"fà\" trong \"头发\" (tóc)."
+   "ghiChu": "Lưu ý trật tự câu: \"给 + người nhận + 发 + nội dung\" (给你发消息), không đặt \"给你\" ra sau như tiếng Việt. Tránh nhầm với âm đọc \"fà\" trong \"头发\" (tóc).",
+   "anh": "ai-tu-gui-2625"
   },
   {
    "chu": "方便",

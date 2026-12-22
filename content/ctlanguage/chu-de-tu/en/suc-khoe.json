@@ -1,7 +1,7 @@
 {"ma":"suc-khoe","nn":"en","tu":[
     {"chu":"symptom","doc":"/ˈsɪmptəm/","nghia":"triệu chứng","loai":"n","cap":"A2","nhom":"Triệu chứng","viDu":"When did the symptoms start?","viDuNghia":"Các triệu chứng bắt đầu từ khi nào?","anh":"ai-tu-trieu-chung-6cc6"},
     {"chu":"fever","doc":"/ˈfiːvər/","nghia":"sốt","loai":"n","cap":"A1","nhom":"Triệu chứng","viDu":"She has a fever.","viDuNghia":"Cô ấy bị sốt.","anh":"face-with-thermometer"},
-    {"chu":"cough","doc":"/kɒf/","nghia":"cơn ho","loai":"n","cap":"A1","nhom":"Triệu chứng","viDu":"I have a bad cough.","viDuNghia":"Tôi bị ho nặng."},
+    {"chu":"cough","doc":"/kɒf/","nghia":"cơn ho","loai":"n","cap":"A1","nhom":"Triệu chứng","viDu":"I have a bad cough.","viDuNghia":"Tôi bị ho nặng.","anh":"ai-tu-con-ho-a828"},
     {"chu":"headache","doc":"/ˈhɛdeɪk/","nghia":"đau đầu","loai":"n","cap":"A1","nhom":"Triệu chứng","viDu":"She has a headache today.","viDuNghia":"Cô ấy bị đau đầu hôm nay.","anh":"face-with-head-bandage"},
     {"chu":"tired","doc":"/ˈtaɪərd/","nghia":"mệt","loai":"adj","cap":"A1","nhom":"Triệu chứng","viDu":"I am very tired today.","viDuNghia":"Hôm nay tôi rất mệt.","anh":"tired-face"},
     {"chu":"pain","doc":"/peɪn/","nghia":"cơn đau","loai":"n","cap":"A1","nhom":"Triệu chứng","viDu":"I feel pain in my head.","viDuNghia":"Tôi cảm thấy đau ở đầu.","anh":"ai-tu-con-dau-6f2f"},

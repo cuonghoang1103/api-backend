@@ -56,6 +56,7 @@
   border-bottom: 1px solid var(--lh-line);
   background: color-mix(in srgb, var(--lh-bg) 90%, transparent);
   backdrop-filter: blur(10px);
+  container: thanhkhoa / inline-size; /* nhãn các nút ẩn theo bề ngang THẬT của thanh (khối cuối tệp) */
 }
 .barInner {
   max-width: 88rem;
@@ -2306,17 +2307,7 @@
    vẫn hiện, nên không tự đọc bảng được. Nay ẩn cả romaji trong ô bảng (giữ chỗ để ô không nhảy cỡ). */
 .noRo .letterIpa { visibility: hidden; }
 
-/* Điện thoại, khoá có thêm hai nút furigana/pinyin (Nhật, Trung): một hàng dài 433px nên nút gia sư rơi khỏi mép phải
-   (22/12/2026) ⇒ tên khoá và tốc độ nghe xuống hàng hai. IELTS không có hai nút đó, vừa một hàng, giữ nguyên. */
-@media (max-width: 560px) {
-  .ja .barInner { flex-wrap: wrap; row-gap: 2px; }
-  .ja .barInner > .tutorBtn { margin-left: auto; }
-  .ja .barTitle { order: 1; flex: 1 1 120px; }
-  .ja .rateGroup { order: 2; }
-  .ja .barProgress .chipVach { display: none; }
-}
-
-/* Nút đổi giao diện mới / cũ ở cuối trang tổng quan. */
+/* Chỗ đổi phong cách học ở cuối trang tổng quan. */
 .nutVoCuoi { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--lh-line); }
 
 /* ═══════════ Trang tổng quan RIÊNG của khoá (CoursePage › `tongQuan`, 22/12/2026) ═══════════
@@ -2365,18 +2356,75 @@
 .root[data-khung] .hlVach i, .root[data-khung] .hlVach i[data-xong] { background: var(--lh-good); }
 .root[data-khung] .hlGoi button:hover { border-color: var(--lh-accent); }
 .root[data-khung] .typing i { background: var(--lh-accent); }
-/* iPad dọc: nhãn chữ của các nút chồng lên nhau ⇒ chỉ còn biểu tượng (nút nào cũng có aria-label + title). */
+/* iPad dọc: chỉ còn biểu tượng, nút đủ 44px. */
 @media (max-width: 1023px) {
-  .root[data-khung] .barInner .btnLabel { display: none; }
   .root[data-khung] .barInner > .iconBtn { min-width: 44px; height: 44px; }
 }
 /* Khoá có bảng màu riêng: nút hàng trên của thanh cao 44px, chia đều bề ngang. */
 @media (max-width: 560px) {
   .root[data-khung] .barInner { padding: 4px 12px 6px; }
-  .root[data-khung] .barInner > :is(.iconBtn, .tutorBtn) { flex: 1 1 44px; min-width: 0; height: 44px; justify-content: center; }
+  .root[data-khung] .barInner > :is(.iconBtn, .tutorBtn):not(.phongCachNut) { flex: 1 1 44px; min-width: 0; height: 44px; justify-content: center; }
   .root[data-khung] .barProgress { font-size: 0; }
   .root[data-khung] .barProgress svg { width: 18px; height: 18px; }
   .root[data-khung] .barProgress .chipVach { display: inline-block; width: 16px; margin-left: 0; }
   .root[data-khung] .barTitle { font-size: 14px; }
   .root[data-khung] .rateBtn { min-width: 40px; min-height: 32px; }
 }
+
+/* Thanh tiến độ bài nghe: chỉ vẽ trong vỏ trang bài mới (VoMoiCtx). */
+.ngheThanh { height: 8px; margin-top: 12px; padding: 2px; background: var(--lh-ink); }
+.ngheThanh i { display: block; height: 100%; background: var(--vo-to, var(--lh-accent)); transition: width 0.3s linear; }
+/* Trang tổng quan tràn màn không có cột gia sư ⇒ ngăn kéo gia sư hiện ở mọi cỡ màn. */
+.tutorSheet.luonHien, .scrim.luonHien { display: block; }
+/* Nhãn nhỏ thay câu "phần này sách chưa có" và loa cạnh câu mẫu trong bảng: chỉ vẽ trong vỏ trang bài mới. */
+.boSung { display: inline-block; margin-right: 9px; padding: 3px 8px; border-radius: 2px; background: var(--vo-muc, #1c1310); color: #fff; font-size: 13px; font-weight: 700; font-stretch: 100%; line-height: 1.2; letter-spacing: 0; vertical-align: 0.18em; white-space: nowrap; }
+.cauLoa { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; align-items: start; }
+
+/* Thanh trên của khoá (WEB 22/12/2026): nút không được co lại dưới chữ của nó — trước đây ở 561–1250px chữ của các nút đè lên
+   nhau. Thiếu chỗ thì bỏ nhãn, còn biểu tượng (nút nào cũng có aria-label + title). Áp cho mọi khoá, cả hai giao diện. */
+.barInner > :not(.barTitle) { flex-shrink: 0; }
+@container thanhkhoa (max-width: 1279px) {
+  .barInner .btnLabel { display: none; }
+}
+/* Hẹp hơn nữa (điện thoại, cửa sổ nửa màn): hai hàng. Hàng trên là các nút, hàng dưới là tên khoá, Phong cách học, tốc độ nghe. */
+@container thanhkhoa (max-width: 880px) {
+  .barInner { flex-wrap: wrap; row-gap: 4px; }
+  .barInner > .tutorBtn { margin-left: auto; }
+  .barTitle { order: 1; flex: 1 1 90px; }
+  .phongCachNut { order: 2; }
+  .rateGroup { order: 3; }
+}
+@container thanhkhoa (max-width: 620px) {
+  .barProgress .chipVach { display: none; }
+}
+@container thanhkhoa (max-width: 480px) {
+  .barTitle { display: none; } /* tên khoá đã có ở đầu trang */
+  .phongCachNut { flex: 1; }
+}
+/* Nút "Phong cách học": luôn có chữ và viền để không ai phải đi tìm. */
+.iconBtn.phongCachNut { min-height: 36px; padding: 0 12px; border: 1px solid var(--lh-accent); color: var(--lh-accent); font-weight: 650; }
+.iconBtn.phongCachNut:hover { background: var(--lh-accent-soft); color: var(--lh-accent); }
+
+/* ═══════════ Màn chào mỗi ngày theo bộ màu của khoá (22/12/2026) ═══════════
+   Khoá có bảng màu riêng thì màn chào dùng giấy, mực, màu nhấn của khoá đó thay cho nền tím. Linh vật, lời chào, nút giữ nguyên. */
+.root[data-khung] .chao { background: color-mix(in srgb, var(--lh-bg) 86%, transparent); backdrop-filter: blur(5px); }
+.root[data-khung] .chaoKhoi { border: 1px solid var(--lh-line); border-radius: 10px; background: var(--lh-surface); color: var(--lh-ink); box-shadow: 0 24px 60px -24px rgba(20, 14, 8, 0.55); }
+.root[data-khung] .chaoDong { width: 44px; height: 44px; border-radius: 6px; background: none; color: var(--lh-ink-2); }
+.root[data-khung] .chaoDong:hover { background: var(--lh-surface-2); }
+.root[data-khung] .chaoKhoa { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--lh-accent); }
+.root[data-khung] .chaoCau { color: var(--lh-ink); }
+.root[data-khung] .chaoVi { font-size: 15.5px; color: var(--lh-ink-2); }
+.root[data-khung] .chaoChuoi, .root[data-khung] .chaoChuoi[data-chay] { border: 1px solid var(--lh-line); border-radius: 6px; background: none; color: var(--lh-accent); }
+.root[data-khung] .chaoChuoi[data-chay] svg { filter: none; animation: none; }
+.root[data-khung] .chaoChuoi b, .root[data-khung] .chaoChuoi span { color: var(--lh-ink); }
+.root[data-khung] .chaoChuoi small { font-size: 13px; color: var(--lh-ink-3); }
+.root[data-khung] .chaoKyLuc { font-size: 13px; background: var(--lh-accent); color: var(--lh-accent-ink); }
+.root[data-khung] .chaoTuan span { border-radius: 2px; background: var(--lh-surface-2); }
+.root[data-khung] .chaoTuan span[data-co] { background: var(--lh-accent); box-shadow: none; }
+.root[data-khung] .chaoTuan span[data-nay] { outline-color: var(--lh-ink-3); }
+.root[data-khung] .chaoTom { padding: 12px 0 0; border-top: 1px solid var(--lh-line); border-radius: 0; background: none; font-size: 15px; color: var(--lh-ink-2); }
+.root[data-khung] .chaoVach { background: var(--lh-surface-2); }
+.root[data-khung] .chaoVach i { background: var(--lh-accent); }
+.root[data-khung] .chaoTat { min-height: 44px; font-size: 14px; color: var(--lh-ink-2); }
+/* biểu tượng đứng trước một nhãn: phong cách Cổ điển ẩn đi */
+.emo { font-weight: 400; }

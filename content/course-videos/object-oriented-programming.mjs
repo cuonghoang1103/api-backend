@@ -119,5 +119,7 @@ export default {
     'pro192-luyen-pe-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-03-luyen-pe-1-tron-02a5fffd.mp4' }, defaultVideoTrack: 'VI'},
     'pro192-luyen-pe-3': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-05-luyen-pe-3-tron-d664d799.mp4' }, defaultVideoTrack: 'VI'},
     'pro192-luyen-pe-4': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-06-luyen-pe-4-tron-cbeae726.mp4' }, defaultVideoTrack: 'VI'},
+    'pro192-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/14-chua-tron-de-pe/15-00-practical-exam-19d65b10.mp4' }, defaultVideoTrack: 'VI'},
+    'pro192-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/15-chua-tron-de-fe/15-00-final-exam-7684e33c.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

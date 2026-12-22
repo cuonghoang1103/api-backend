@@ -205,7 +205,7 @@ async function main() {
     const can = readdirSync(srcDir).sort().filter((id) => {
       if (BO_QUA.some((b) => id === b || (b.endsWith('-') && id.startsWith(b)))) return false;
       const kb = path.join(srcDir, id, 'kichban.ts');
-      return existsSync(kb) && (coThoiGian(id) || coTheCan(kb));
+      return existsSync(kb) && ((!CHI_KHOA && coThoiGian(id)) || coTheCan(kb)); // --khoa: khỏi nạp hàng nghìn kịch bản của khoá khác
     });
     // Nạp theo LÔ, mỗi lô một tiến trình con — xem đầu `phu-de-doc-kichban.mjs` vì sao (heap luồng hook của tsx).
     const docLo = (lo) => execFileSync(
@@ -213,7 +213,7 @@ async function main() {
       ['--import', 'tsx', path.join(ROOT, 'scripts/phu-de-doc-kichban.mjs'), NGUON_DIR, ...lo],
       { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'inherit'] },
     );
-    const LO = 120;
+    const LO = 40; // 22/12/2026: 120 kịch bản/lô làm nổ heap ⇒ rơi về nạp từng tệp, 10 phút chưa xong một khoá
     for (let i = 0; i < can.length; i += LO) {
       const lo = can.slice(i, i + LO);
       // PHUDE_DEM=1 in tiến độ.

@@ -21,7 +21,7 @@ export function NutHocTiep({ nhom, done, onOpen, gon }: { nhom: NhomDaXep[]; don
     <button type="button" className={`${s.nhHocTiep} ${gon ? s.nhHocTiepGon : ''}`} onClick={() => onOpen(tiep.lesson)}>
       <PlayCircle size={gon ? 18 : 20} className={s.nhHocTiepIcon} aria-hidden />
       <span className="min-w-0">
-        <span className={s.nhHocTiepNhan}>Học tiếp · {tiep.nhom.bieuTuong} {tiep.nhom.ten}</span>
+        <span className={s.nhHocTiepNhan}>Học tiếp · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</span>
         <span className={s.nhHocTiepTen}><Inline text={tiep.lesson.title} /></span>
       </span>
     </button>
@@ -54,7 +54,7 @@ export function NhomHocList({ nhom, done, moKey, mo, setMo, activeId, renderItem
             <button type="button" className={s.nhDau} aria-expanded={moN} onClick={() => setMo({ ...mo, [k]: !moN })}>
               <span className={`${s.nhSo} ${xongNhom ? s.nhSoXong : ''}`} aria-hidden>{xongNhom ? <Check size={13} strokeWidth={3} /> : i + 1}</span>
               <span className={s.nhChu}>
-                <span className={s.nhTen}><span aria-hidden>{g.nhom.bieuTuong}</span> {g.nhom.ten}</span>
+                <span className={s.nhTen}><span className={s.emo} aria-hidden>{g.nhom.bieuTuong} </span>{g.nhom.ten}</span>
                 <span className={s.nhDem}>
                   {g.lessons.length} mục · {daXong}/{coBai.length} xong
                   {g.nhom.id === hienTai && <em className={s.nhDangHoc}>đang học</em>}

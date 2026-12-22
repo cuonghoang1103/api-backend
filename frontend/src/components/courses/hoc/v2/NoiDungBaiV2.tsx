@@ -518,6 +518,8 @@ export function NoiDungBaiV2({
               /\.pdf(\?|$)/i.test(d.title || ''),
           );
           if (!pdf) {
+            // Lab của khoá Courses là bài viết + video, không có PDF ⇒ chỉ báo thiếu khi bài thật sự trống.
+            if (videoTracks.length > 0 || currentLesson.content || currentLesson.content === undefined) return null;
             return (
               <div className="mt-6 rounded-ct-lg border border-ct-border bg-ct-surface p-6 text-ct-sm text-ct-text-3">
                 {h.chuaCoPdf}

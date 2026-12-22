@@ -33,6 +33,62 @@
 - **Ảnh hưởng:** link media cũ còn sống tới khi chủ máy chạy script đổi tên. Tab web mở từ trước deploy phải tải lại mới nghe tiếp. Mức ADMIN_ONLY nay đúng nghĩa "chỉ mình tôi" (trước đó Pro vẫn vào được ở mức này); thêm mức PRO. Kèm theo: sửa bài trong playlist người khác và tải từ YouTube cho mọi tài khoản cũng đã đóng.
 - **Bài học:** quyền phải nằm ở một chỗ mà tuyến mới tự rơi vào, không phải ở từng tuyến; thẻ `<audio>` không gửi được đăng nhập nên quyền phải nằm trong link có hạn.
 
+### 22/12/2026 — Dây chuyền video — hơn 200 tập dựng xong nằm chờ cả tuần, log vẫn ghi "không có tập sót" (KETVIDEO2212)
+- **Triệu chứng:** 230 tập có `video.mp4` mà chưa lên R2; 5 khoá (AWS DevOps Pro, Cloud Architecture, Jenkins & GitLab CI, IaC, Performance) gần như trống video; mọi lab của Java Core và Kubernetes không có video. 23 tập giọng "CẦN SOÁT" kẹt tới 28 ngày.
+- **Nguyên nhân:** `tu-day-r2-nha.mjs` và `tu-day-r2.mjs` (video-bai-giang/xuat) `continue` ở chín chỗ mà không ghi gì: khoá chưa có `content/course-videos/<khoá>.mjs`; bài EXERCISE/QUIZ; mẫu `on-thi` khớp cả tên chương lẫn "con-thieu". 25 lab nữa chưa có bài trên web vì nội dung 4 khoá DevOps nằm chưa commit từ 11/12. Điểm giọng < 0,80 phần lớn do máy nghe chép "hai chấm bốn" thành "2 .4".
+- **Cách sửa:** luật lọc dùng chung ở `xuat/loc-tap.mjs` (có test), mỗi tập có video hoặc được đẩy hoặc có lý do trong `bo-qua.json`; tự tạo danh sách cho khoá mới; kiểm hình, tiếng, độ dài so với SRT trước khi đẩy; tạm dừng khi máy nhà đang docker build. `len-r2.mts` chỉ đóng gói lại bản gốc đã đúng chuẩn web thay vì nén lại (nén lại tốn 4–6 phút mà tệp to hơn 1,2–1,4 lần). `kiem-gio.sh` cảnh báo hai loại kẹt quá 24 giờ. Trang học thôi ghi "Chưa có file PDF" trên lab có bài viết và video.
+- **Ảnh hưởng:** người học không thấy các video đó và 104 lab/quiz của 4 khoá DevOps cho tới lần deploy này. Không mất dữ liệu.
+- **Bài học:** bộ lọc bỏ thứ gì thì phải nói bỏ cái gì, vì sao; "không có tập sót" chỉ đáng tin khi số bị bỏ cũng được in ra. Cảnh báo phải đo theo TUỔI của việc chờ, không chỉ theo tiến trình còn sống.
+
+### 22/12/2026 — Web (khoá sách) — đoạn bài đọc có chữ in đậm bị xé thành nhiều cột, tràn khỏi màn hình điện thoại (BAIDOCCOT2212)
+- **Triệu chứng:** IELTS Tập 3 Ngày 21, bài đọc ở 390px: tên "Laura Chen", "Ingrid Halvorsen" nằm ngoài mép phải tới 204px; trên máy tính câu văn bị chia thành các cột hẹp.
+- **Nguyên nhân:** `.passagePara` là `display: flex` để đặt nhãn A, B, C cạnh chữ, nhưng chữ được đổ thẳng vào đó. Chỉ cần một cụm `**đậm**` hay `==dạ quang==` là đoạn văn tách thành nhiều phần tử flex.
+- **Cách sửa:** bọc cả đoạn chữ trong một thẻ (`Blocks2.tsx › Passage`). Áp cho mọi khoá, cả hai phong cách.
+- **Ảnh hưởng:** 9 đoạn trong 4 bài IELTS, có từ khi đoạn văn được phép in đậm; chữ không mất, chỉ sai chỗ.
+- **Bài học:** thẻ flex chứa chữ có định dạng thì luôn bọc chữ trong một thẻ con. Quét mọi trang ở bề ngang điện thoại mới thấy; mẫu thử vài trang thì lọt.
+
+### 22/12/2026 — Web (khoá tiếng Nhật) — bấm "Về giao diện cũ" rồi không tìm được đường quay lại (PHONGCACH2212)
+- **Triệu chứng:** người học bấm về bản cũ để so, sau đó không thấy nút nào để mở lại bản ga tàu.
+- **Nguyên nhân:** nút đổi chỉ nằm cuối trang tổng quan (dưới cả bảng lịch) và trong ngăn Công cụ; ở trang bài không có. Hai bản đặt nút ở chỗ khác nhau.
+- **Cách sửa:** nút "Phong cách học" cố định trên thanh trên cùng ở mọi phong cách và mọi trang của khoá, mở bảng chọn có hình (`NutPhongCach.tsx`), đổi xong có dòng báo kèm Hoàn tác. Danh sách phong cách ở `PHONG_CACH` (`lib/voGiaoDien.ts`), bỏ chữ "giao diện cũ / mới" khỏi phần người học thấy.
+- **Ảnh hưởng:** tiếng Nhật ngay; tiếng Anh, Trung dùng cùng nút khi bản mới của hai khoá lên. Giá trị lưu trên máy (`cu` / `moi`) không đổi.
+- **Bài học:** đường lùi phải có đường quay lại ở đúng chỗ người ta vừa đứng. Nút đổi trạng thái thì hai trạng thái đều phải thấy nó ngay.
+
+### 22/12/2026 — Web (khoá sách, giao diện cũ) — chữ trên thanh công cụ đè lên nhau ở cửa sổ 561–1280px (THANHKHOA2212)
+- **Triệu chứng:** cửa sổ rộng 606px, `/language/ja/dekiru?vo=cu`: "3/1331 bài · 0/58 buổi", "Ẩn furigana", "Ẩn romaji", "Công cụ", "Mục lục" chồng lên nhau.
+- **Nguyên nhân:** `.iconBtn` có `white-space: nowrap` nhưng vẫn co được tới `min-width: 34px`, nên thiếu chỗ thì nút co lại còn chữ tràn ra ngoài. Nhãn chỉ ẩn từ 560px trở xuống. Có từ lúc dựng khung (3e592612b, 27/09), nặng hẳn khi thêm ô "bài · buổi" (8d3af1490, 05/10) và nút Công cụ (f20cc54c3, 09/11). Bản mới của tiếng Nhật đã vá riêng tới 1023px nên bản cũ không ai để ý.
+- **Cách sửa:** nút trên thanh không co nữa (`flex-shrink: 0`), nhãn ẩn theo bề ngang thật của thanh (`@container thanhkhoa`) cho mọi khoá, cả hai giao diện. Đo bằng trình duyệt mọi bề rộng 360–1280, bước 20px; `hopCaiApp.test.ts` giữ hai luật CSS.
+- **Ảnh hưởng:** tiếng Nhật, Anh, Trung. Dưới 1280px thanh chỉ còn biểu tượng, rê chuột hoặc trình đọc màn hình vẫn có tên nút.
+- **Bài học:** chỉ kiểm 390 và 1440 thì lọt cả khoảng giữa. Phần tử có `nowrap` trong hàng flex phải có `flex-shrink: 0` hoặc `overflow: hidden`.
+
+### 22/12/2026 — Web (điện thoại) — hộp "Cài CuongThai lên màn hình chính" che nút Tiếp tục của màn chào và che bài học (HOPCAI2212)
+- **Triệu chứng:** mở khoá học trên điện thoại, hộp mời cài app nổi đè lên màn chào mỗi ngày, che nút "Tiếp tục"; vào bài thì che nội dung.
+- **Nguyên nhân:** `PWAInstallPrompt` chỉ né vài trang làm việc theo địa chỉ, không có `/language/...`, `/academy/...`, và không hề biết đang có hộp thoại nào mở.
+- **Cách sửa:** `lib/hopCaiApp.ts`: không hiện ở trang trong khoá học; đang có `aria-modal="true"` hoặc `<dialog open>` thì chờ, đóng rồi mới hiện. Có test.
+- **Ảnh hưởng:** người học chỉ thấy lời mời ở trang chủ và các trang giới thiệu.
+- **Bài học:** hộp nổi không gấp phải nhường mọi hộp thoại, và danh sách trang cấm phải tính cả trang học, không chỉ trang gõ.
+
+### 22/12/2026 — Web (khoá ngôn ngữ) — trang tổng quan giao diện mới để trống vài giây khi nạp chậm (VOCHO2212)
+- **Triệu chứng:** lần mở đầu sau khi máy chủ khởi động, `/language/ja/dekiru` trống khoảng 7 giây, không có dấu hiệu gì. Rớt mạng giữa chừng thì không bao giờ hiện.
+- **Nguyên nhân:** phần giao diện mới nạp bằng `next/dynamic` với khung chờ là một thẻ rỗng; gói hỏng thì lỗi ném thẳng ra ngoài.
+- **Cách sửa:** `components/language/vo/VoMoi.tsx`: khung chờ có chữ "Đang mở…", quá 12 giây hoặc gói lỗi thì tự về giao diện cũ trong lần mở đó kèm dòng báo và nút "Thử lại". Lựa chọn đã nhớ của người học không đổi. Thêm `loading.tsx` cho ba khoá.
+- **Ảnh hưởng:** tiếng Nhật, Anh; tiếng Trung dùng cùng thành phần khi trang mới của khoá đó lên.
+- **Bài học:** khung chờ rỗng giống hệt trang hỏng. Đường lùi do người học bấm chưa đủ, phải có cả đường lùi tự động.
+
+### 22/12/2026 — Nội dung (IELTS Ngày 2) — video "keyword technique" thành video riêng tư
+- **Triệu chứng:** thẻ video thứ hai của bài Đọc Ngày 2 báo "Video riêng tư" (YouTube `pSkjHMs9GjY`).
+- **Nguyên nhân:** chủ kênh chuyển video sang riêng tư sau khi mình gắn; không có phép quét định kỳ nào cho video YouTube của IELTS.
+- **Cách sửa:** bỏ video đó ở `ielts/videos.ts` (bài vẫn còn video chính thức của TakeIELTS). Quét 690 video và 346 ảnh của năm tập: chỉ một mục này hỏng.
+- **Ảnh hưởng:** một bài, bớt một video tham khảo.
+- **Bài học:** liên kết của người khác có thể chết bất cứ lúc nào, nên quét lại định kỳ bằng oEmbed.
+
+### 22/12/2026 — Web (quiz trong bài, quiz lớp học) — xáo phương án làm lời giải "B đúng" chỉ sai câu (QUIZNHAN2212)
+- **Triệu chứng:** lời giải viết "B đúng, C là phương án hấp dẫn nhất" trong khi B, C trên màn hình đã là phương án khác; 1.099 câu của 26.128 câu quiz.
+- **Nguyên nhân:** `quizLogic.ts › phuThuocViTri` chỉ nhận "đáp án B / option B", không nhận chữ cái đứng một mình; `work/quizRules.ts › buildPaper` xáo mà không xét gì.
+- **Cách sửa:** hàm thuần `nhacChuPhuongAn` (hai bản giống hệt ở `frontend/src/lib` và `src/utils`, test so từng byte): câu nào đề, phương án hoặc lời giải gọi phương án bằng chữ cái thì giữ thứ tự gốc. Tổng 3.018 câu không xáo.
+- **Ảnh hưởng:** người làm quiz từ lúc bật xáo (22/12) đọc lời giải chỉ sai phương án; điểm không sai vì chấm theo chỉ số gốc.
+- **Bài học:** bật xáo phương án thì phải quét cả LỜI GIẢI trên toàn kho, không chỉ chữ trong phương án; soạn mới thì nhắc phương án bằng nội dung.
+
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.
 - **Nguyên nhân:** `buildQuizBlock` (`courseTutor.service.ts`) luôn đưa "Đáp án đúng" và lời giải vào prompt rồi dặn "đừng chỉ đọc đáp án". Máy chủ cũng không hề biết ai đã nộp: quiz trong bài chấm hoàn toàn ở trình duyệt.

@@ -8,6 +8,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons microsoftazure + azuredevops).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './azure-devops/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -26,7 +27,7 @@ export default {
     requirements: 'Đã học khoá Cloud AWS trên trang này (IAM, VPC, EC2, S3, chi phí); GitHub Actions hoặc Jenkins & GitLab CI (khái niệm CI/CD); Docker; Linux dòng lệnh. Một tài khoản Azure miễn phí (cần thẻ để xác minh — đặt ngân sách và cảnh báo NGAY bài dựng lab) và một tổ chức Azure DevOps miễn phí.',
     documentsNote: 'Tài liệu chính: learn.microsoft.com/azure (từng dịch vụ) • learn.microsoft.com/azure/architecture/aws-professional (bản đối chiếu AWS ↔ Azure chính thức) • learn.microsoft.com/azure/devops (Pipelines, YAML schema, Boards, Repos) • learn.microsoft.com/entra • learn.microsoft.com/cli/azure • learn.microsoft.com/azure/azure-resource-manager/bicep • registry.terraform.io/providers/hashicorp/azurerm • trang chứng chỉ AZ-900, AZ-104, AZ-400 trên learn.microsoft.com/credentials • Khoá Cloud AWS và Cloud Architecture (Ch11) trên trang này.',
   },
-  sections: khung('azd', [
+  sections: daSoan(khung('azd', [
     ['Section 0 — Azure through AWS eyes', 'Mục 0 — Nhìn Azure bằng con mắt người đã học AWS', 'Không học lại cloud — chỉ học chỗ Azure khác.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What Azure and Azure DevOps are, a short history, and why outsourcing projects use them', 'Bắt đầu tại đây (1/2) — Azure và Azure DevOps là gì, lịch sử ngắn, và vì sao dự án outsourcing dùng chúng', 'Mốc ra đời có nguồn · Azure DevOps (trước là VSTS/TFS) · Khách hàng hệ Microsoft: Entra ID, Office 365, .NET · Vị trí Intern DevOps và câu hỏi phỏng vấn'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — The first week on an Azure project, and how to study this course', 'Bắt đầu tại đây (2/2) — Tuần đầu ở một dự án Azure, và cách học khoá này', 'Được thêm vào tenant của khách hàng: thấy gì, được làm gì · Hoá đơn bất ngờ vì quên tắt tài nguyên · Lộ trình: đối chiếu → danh tính → tính toán → dữ liệu → Azure DevOps → IaC · Dự án xuyên suốt LabFlow trên Azure'],
@@ -106,5 +107,5 @@ export default {
       ['pipeline', 'Azure Pipelines: build, test, scan, deploy staging, approve production', 'Azure Pipelines: build, test, quét, deploy staging, duyệt production', 'Service connection không bí mật · Slot swap hoặc rollout trên AKS · Smoke test và quay lui'],
       ['van-hanh', 'Operate and hand over: dashboards, alerts, runbook, cost report', 'Vận hành và bàn giao: dashboard, cảnh báo, runbook, báo cáo chi phí', 'Diễn tập sự cố · Báo cáo chi phí thật của lab · Tài liệu bàn giao như cho khách hàng'],
     ]],
-  ]),
+  ])),
 };

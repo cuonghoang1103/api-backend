@@ -1,0 +1,12 @@
+/* Khung chờ: một tấm biển mờ, đủ chỗ để trang không giật khi phần thật hiện ra. */
+.cho { display: grid; place-content: center; justify-items: center; gap: 16px; min-height: 70vh; padding: 24px; color: var(--lh-ink-2, var(--text-secondary)); }
+.cho[data-thap] { min-height: 240px; }
+.cho p { font-size: 18px; font-weight: 700; }
+.bien { display: grid; gap: 12px; width: min(420px, 78vw); padding: 26px 28px; border: 2px solid currentColor; border-radius: 6px; opacity: 0.4; }
+.bien i { height: 14px; border-radius: 3px; background: currentColor; }
+.bien i:first-child { width: 58%; height: 26px; }
+.bien i:last-child { width: 74%; }
+@media (prefers-reduced-motion: no-preference) { .bien i { animation: tho 1.4s ease-in-out infinite alternate; } .bien i:nth-child(2) { animation-delay: 0.2s; } .bien i:nth-child(3) { animation-delay: 0.4s; } }
+@keyframes tho { from { opacity: 0.35; } }
+.bao { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0; padding: 10px 20px; background: #fbeebc; color: #1c1310; font-size: 16px; line-height: 1.45; }
+.bao button { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

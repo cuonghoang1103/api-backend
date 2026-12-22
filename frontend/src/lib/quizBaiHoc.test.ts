@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { hatGiongMoi, laDung, phuThuocViTri, thuTuHienThi, type QuizQuestion } from '../app/courses/[slug]/learn/quizLogic';
+import { chuPhuongAn, hatGiongMoi, laDung, phimChonPhuongAn, phuThuocViTri, thuTuHienThi, type QuizQuestion } from '../app/courses/[slug]/learn/quizLogic';
 
 const q = (options: string[], them: Partial<QuizQuestion> = {}): QuizQuestion => ({ id: 'q1', question: 'Why?|||Vì sao?', options, correctIndex: 1, points: 1, ...them });
 const THUONG = ['Disk I/O|||Đọc ghi đĩa', 'The network round trip|||Vòng đi về của mạng', 'JSON|||JSON', 'Waiting|||Chờ'];
@@ -58,4 +58,13 @@ test('VẪN đảo câu thường dù có chữ dễ nhầm', () => {
     ['Tất cả yêu cầu bị từ chối', 'Một phần qua', 'Tự thử lại'], ['404 Not Found trả về khi không có trang nào khớp', '200 OK', '500']])
     assert.ok(!phuThuocViTri(q(ds)), ds.join(' | '));
   assert.ok(!phuThuocViTri(q(THUONG, { explanation: 'The answer is a round trip.|||Phương án này dùng mạng.' })));
+});
+
+test('chữ A–D theo thứ tự đang hiện; phím trả về chỉ số gốc', () => {
+  const tt = thuTuHienThi(q(THUONG), 7);
+  assert.deepEqual(tt.map((_, i) => chuPhuongAn(i)), ['A', 'B', 'C', 'D']);
+  tt.forEach((goc, i) => { assert.equal(phimChonPhuongAn({ key: chuPhuongAn(i) }, tt), goc); assert.equal(phimChonPhuongAn({ key: chuPhuongAn(i).toLowerCase() }, tt), goc); });
+  for (const e of [{ key: 'E' }, { key: '1' }, { key: 'Enter' }, { key: 'Tab' }, { key: 'a', ctrlKey: true }, { key: 'c', metaKey: true }, { key: 'd', altKey: true }]) assert.equal(phimChonPhuongAn(e, tt), null, e.key);
+  const nhac = q(THUONG, { explanation: 'B is right.|||B đúng.' });
+  assert.equal(phimChonPhuongAn({ key: 'b' }, thuTuHienThi(nhac, 99)), 1, 'câu không xáo: chữ B trên màn hình là phương án B của lời giải');
 });

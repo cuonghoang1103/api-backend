@@ -1,0 +1,48 @@
+.khung { color: var(--vo-muc); font-family: var(--vo-phong); font-size: 18px; line-height: 1.45; }
+.che { display: flex; flex-wrap: wrap; gap: 6px; padding: 18px 16px 0; }
+.che button {
+  min-height: 48px; padding: 6px 18px 12px; border-radius: 9px 9px 0 0; background: var(--vo-bia); color: var(--vo-bia-chu); font-weight: 800; font-size: 17px;
+  transform: translateY(7px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 2px -1px 5px rgba(12, 5, 2, 0.35);
+}
+.che button[aria-pressed='true'] { transform: none; background: var(--vo-giay-mau); color: var(--vo-muc); position: relative; z-index: 1; }
+.to {
+  position: relative; padding: clamp(22px, 4vw, 48px) clamp(18px, 4.4vw, 58px) 34px; background: var(--vo-giay) var(--vo-giay-mau);
+  box-shadow: 1px 2px 0 #cfc3ba, 2px 4px 0 #b7aaa1, 3px 6px 3px rgba(15, 6, 2, 0.5), 9px 16px 22px rgba(15, 6, 2, 0.45);
+}
+.to header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; padding-bottom: 8px; border-bottom: 2.5px solid var(--vo-muc); }
+.to h2 { font-size: clamp(25px, 3vw, 36px); font-weight: 900; font-stretch: 88%; line-height: 1.05; letter-spacing: -0.02em; }
+.to header button { min-height: 44px; padding: 0 12px; font-weight: 700; font-size: 16px; border-radius: 4px; }
+.to header button[aria-pressed='true'] { background: var(--vo-to); }
+.loi { list-style: none; margin: 12px 0 0; padding: 0; }
+.loi li { padding: 8px 0; border-bottom: 1px solid var(--vo-ke); }
+.loi li > div { display: flex; flex-wrap: wrap; gap: 2px 0.26em; align-items: center; font-size: 19px; font-weight: 600; }
+.loi li[data-nay] > div { font-size: clamp(23px, 2.8vw, 34px); font-weight: 800; line-height: 1.25; letter-spacing: -0.012em; }
+.loi li p { margin-top: 2px; font-size: 16.5px; color: var(--vo-muc-2); }
+.tu, .dan { min-height: 32px; padding: 0 0.08em; font: inherit; letter-spacing: inherit; border-radius: 0.3em 0.12em 0.35em 0.1em; }
+.loi li[data-nay] .tu, .loi li[data-nay] .dan { min-height: 44px; }
+.tu:hover, .tu[data-to], .dan[data-to] { background: var(--vo-to); color: var(--vo-muc); }
+.dan { background: var(--vo-nhan-do); color: #fff; padding: 0 0.3em; border-radius: 2px; }
+.trong { display: inline-block; width: 4.2em; height: 1.2em; border-bottom: 3px solid var(--vo-muc); }
+.the { margin-top: 14px; padding: 10px 14px; background: var(--vo-vang); font-size: 18px; }
+.the b { font-size: 21px; font-weight: 900; }
+.the [data-ipa] { font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; font-size: 16px; }
+.nhac { min-height: 52px; margin-top: 14px; font-weight: 700; }
+.nhac[data-sai] { color: var(--vo-do); }
+.nhai { margin-top: 12px; }
+.nhai > p { max-width: 66ch; margin-bottom: 8px; }
+.dai { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; padding: 20px 8px 30px; min-height: 90px; }
+.nhan {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; background: var(--vo-nhan); color: #fff; font-weight: 700; font-size: 19px; letter-spacing: 0.02em; border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 2px 3px 3px rgba(12, 5, 2, 0.45), 4px 7px 9px rgba(12, 5, 2, 0.3); touch-action: none; user-select: none; transition: transform 0.25s;
+}
+.nhan.do { background: var(--vo-nhan-do); }
+.nhan[data-mo] { opacity: 0.6; }
+.khung button:focus-visible { outline: 3px solid #ffd23e; outline-offset: 2px; box-shadow: 0 0 0 7px #1c1310; }
+@media (prefers-reduced-motion: no-preference) {
+  .to[data-rung='a'] { animation: rungA 0.4s ease-in-out; }
+  .to[data-rung='b'] { animation: rungB 0.4s ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) { .nhan { transition: none; } }
+@keyframes rungA { 30% { transform: rotate(-1deg) translateX(-7px); } 60% { transform: rotate(0.5deg) translateX(6px); } }
+@keyframes rungB { 30% { transform: rotate(-1deg) translateX(-7px); } 60% { transform: rotate(0.5deg) translateX(6px); } }
+@media (max-width: 760px) { .che { gap: 4px; padding: 14px 6px 0; } .che button { padding: 6px 11px 12px; font-size: 16px; } }

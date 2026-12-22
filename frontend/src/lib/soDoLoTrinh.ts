@@ -35,18 +35,27 @@ export function dichLoTrinh<D extends { stages: unknown[] }>(d: D, lang: 'vi' | 
   return {
     ...(doiChu(d as unknown as Obj, ['title', 'description'], en) as unknown as D),
     stages: (d.stages as Obj[]).map((st) => ({
-      ...doiChu(st, ['stageLabel', 'tenNgan'], en),
+      ...boSoChang(doiChu(st, ['stageLabel', 'tenNgan'], en)),
       // Hình khai theo nhãn chặng gốc ⇒ giữ lại khoá gốc sau khi dịch.
       khoaHinh: st.stageLabel,
       nodes: (st.nodes as Obj[]).map((n) => ({
-        ...doiChu(n, ['title', 'subtitle', 'description', 'lamDuoc'], en),
-        ...(en && coViet(n.subtitle) ? { subtitle: null } : {}),
+        ...boPhuTrung(doiChu(n, ['title', 'subtitle', 'description', 'lamDuoc'], en), en),
         lessons: mang(n.lessons, ['ten', 'nguon']), resources: mang(n.resources, ['title']),
       })),
     })),
   };
 }
 export const dichDanhSach = <R extends object>(ds: readonly R[], lang: 'vi' | 'en'): R[] => ds.map((r) => doiChu(r as unknown as Obj, ['title', 'description'], lang === 'en') as unknown as R);
+/** "5 · Lãi lỗ và quyết định" ở chặng 5 ⇒ bỏ số, vì sơ đồ và bảng bước đã ghi "Chặng 5". */
+const boSoChang = (st: Obj): Obj => {
+  const bo = (v: unknown) => (typeof v === 'string' ? v.replace(new RegExp(`^${Number(st.stage) + 1}\\s*[·.:)–—-]\\s*(?=\\S)`, 'u'), '') : v);
+  return { ...st, stageLabel: bo(st.stageLabel), ...(st.tenNgan === undefined ? {} : { tenNgan: bo(st.tenNgan) }) };
+};
+/** Phụ đề lặp lại đúng tên bước (chỉ khác hoa thường) hoặc còn tiếng Việt ở bản Anh ⇒ không hiện. */
+const boPhuTrung = (n: Obj, en: boolean): Obj => {
+  const gon = (v: unknown) => String(v ?? '').toLowerCase().replace(/[\s.…]+/g, ' ').trim();
+  return n.subtitle && (gon(n.subtitle) === gon(n.title) || (en && coViet(n.subtitle))) ? { ...n, subtitle: null } : n;
+};
 const coViet = (v: unknown) => typeof v === 'string' && coChuViet(v);
 
 /** Sơ đồ dài hơn mức này mở ra ở mức tổng quan (chỉ chặng + tiến độ); ngắn hơn thì hiện hết như khoá học. */

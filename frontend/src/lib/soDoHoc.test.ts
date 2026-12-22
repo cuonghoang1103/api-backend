@@ -158,3 +158,10 @@ test('catVua: vừa số dòng, luôn cắt ở ranh giới từ, không để d
   assert.equal(catVua('một từ, hai từ', 9, 1, w), 'một từ…');
   assert.equal(catVua('supercalifragilistic', 5, 1, w), 'supercalifragilistic');
 });
+
+test('dichLoTrinh: bỏ số chặng lặp và phụ đề trùng tên bước', () => {
+  const d = { stages: [{ stage: 4, stageLabel: '5 · Profit and Loss', nodes: [{ id: 1, title: 'Getting Paid', subtitle: 'Getting paid', kind: 'primary' }, { id: 2, title: 'IP', subtitle: 'Internet Protocol', kind: 'primary' }] }, { stage: 5, stageLabel: '2 ngôn ngữ', nodes: [] }] };
+  const r = dichLoTrinh(d, 'en');
+  assert.deepEqual([r.stages[0].stageLabel, r.stages[1].stageLabel], ['Profit and Loss', '2 ngôn ngữ']);
+  assert.deepEqual(r.stages[0].nodes.map((n) => n.subtitle), [null, 'Internet Protocol']);
+});

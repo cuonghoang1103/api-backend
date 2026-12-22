@@ -201,11 +201,11 @@ function HangBaiHoc({
             </Badge>
           )}
         </span>
-        <span className="mt-0.5 line-clamp-2 text-ct-sm font-medium text-ct-text">
+        <span title={l.ten} className="mt-0.5 line-clamp-2 break-words text-ct-sm font-medium text-ct-text">
           {l.ten}
         </span>
         {l.nguon && (
-          <span className="mt-0.5 block truncate text-ct-caption text-ct-text-3">
+          <span title={l.nguon} className="mt-0.5 block truncate text-ct-caption text-ct-text-3">
             {l.nguon}
           </span>
         )}
@@ -596,10 +596,10 @@ export default function BangBuocV2({
         {/* Sticky drawer header */}
         <header className="shrink-0 border-b border-ct-border px-4 pb-4 pt-2.5 sm:px-6 sm:pt-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-ct-caption tabular-nums text-ct-text-3">
-              <span>{c.changSo(stageNo, stageLabel)}</span>
-              <span aria-hidden="true"> · </span>
+            <p title={`${c.changSo(stageNo, stageLabel)} · ${c.buocViTri(stepIndex + 1, totalSteps)}`} className="min-w-0 truncate text-ct-caption tabular-nums text-ct-text-3">
               <span>{c.buocViTri(stepIndex + 1, totalSteps)}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{c.changSo(stageNo, stageLabel)}</span>
             </p>
 
             <div className="flex shrink-0 items-center gap-0.5">
@@ -646,7 +646,7 @@ export default function BangBuocV2({
             id={headingId}
             ref={headingRef}
             tabIndex={-1}
-            className="mt-2 font-ct-heading text-ct-h2 font-semibold text-ct-text focus:outline-none"
+            className="mt-2 break-words font-ct-heading text-ct-h2 font-semibold text-ct-text [overflow-wrap:anywhere] focus:outline-none"
           >
             {node.title}
           </h2>
@@ -690,7 +690,7 @@ export default function BangBuocV2({
             <section>
               <h3 className="text-ct-h4 font-semibold text-ct-text">{c.hocNgayTieuDe}</h3>
               <p className="mt-0.5 text-ct-sm text-ct-text-2">{c.hocNgayPhu}</p>
-              <div className="mt-3 grid gap-2">
+              <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
                 {baiHoc.map((l, idx) => (
                   <HangBaiHoc
                     key={l.href}
@@ -752,7 +752,7 @@ export default function BangBuocV2({
           {([[c.thucHanhTieuDe, baiThu], [c.tuKiemTraTieuDe, baiKiem]] as const).map(([tieuDe, ds]) => ds.length > 0 && (
             <section key={tieuDe}>
               <h3 className="text-ct-h4 font-semibold text-ct-text">{tieuDe}</h3>
-              <div className="mt-3 grid gap-2">
+              <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
                 {ds.map((l) => (
                   <HangBaiHoc key={l.href} l={l} lang={lang} c={c} featured={false} />
                 ))}

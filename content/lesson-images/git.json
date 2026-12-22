@@ -169,8 +169,8 @@
    "en": "A sunlit archaeological dig with a string grid, a clay jar half exposed, a brush and a small pick beside it."
   },
   "chuThich": {
-   "vi": "Vật nằm ở lớp nào thì thuộc thời đó. blame cho biết dòng mã này vào từ commit nào, và lý do lúc ấy.",
-   "en": "The layer tells you the era. blame shows which commit brought a line in, and why at the time."
+   "vi": "Vật nằm ở lớp nào thì thuộc thời đó. blame cho biết dòng mã này vào từ commit nào, mở commit ấy ra đọc mới biết lý do.",
+   "en": "The layer tells you the era. blame shows which commit brought a line in; open that commit to read why."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hố khai quật khảo cổ dưới nắng có lưới dây chia ô, một chiếc bình gốm lộ ra nửa thân, cạnh là chổi lông và cuốc nhỏ.\nVật chính: chiếc bình gốm lộ ra trong hố khai quật. Chỉ một điểm nhấn màu đỏ ở cán chiếc chổi lông.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "096315a773"
@@ -233,8 +233,8 @@
    "en": "A wooden toy train on a bright floor, two wagons taken off a side track and hooked to the end of the main train."
   },
   "chuThich": {
-   "vi": "Tháo các toa ra gắn lại sau đoàn chính thì đường ray thẳng tắp. Rebase phát lại commit của bạn sau commit mới nhất.",
-   "en": "Unhook the wagons, attach them behind the main train, and the line is straight. Rebase replays your commits after the latest one."
+   "vi": "Gắn các toa vào sau đoàn chính thì đường ray thẳng tắp. Rebase phát lại việc của bạn thành các commit mới, đặt sau commit mới nhất của main.",
+   "en": "Hook the wagons on behind the main train and the line runs straight. Rebase replays your work as new commits after the latest one on main."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chuỗi toa tàu gỗ đồ chơi trên sàn sáng, hai toa vừa được tháo khỏi đường ray nhánh và gắn vào cuối đoàn tàu chính.\nVật chính: hai toa gỗ gắn vào cuối đoàn tàu. Chỉ một điểm nhấn màu đỏ ở toa tàu cuối cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "04ea16fc44"
@@ -297,8 +297,8 @@
    "en": "A bright modelling desk where a tray of half-assembled parts is being slid into an open drawer."
   },
   "chuThich": {
-   "vi": "Có việc gấp thì cất nguyên khay vào ngăn kéo, lát lấy ra làm tiếp. git stash cất phần dở dang mà không cần commit.",
-   "en": "Something urgent? Slide the whole tray into a drawer and take it out later. git stash does that without a commit."
+   "vi": "Có việc gấp thì cất cả khay vào ngăn kéo, lát lấy ra làm tiếp. git stash cũng vậy, có file mới tạo thì thêm -u kẻo bị bỏ lại.",
+   "en": "Something urgent? Slide the tray into a drawer and pick it up later. git stash does the same; add -u or brand-new files stay behind."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn làm mô hình sáng, một chiếc khay đựng dở các mảnh lắp ráp đang được đẩy vào ngăn kéo mở.\nVật chính: khay mảnh lắp dở trong ngăn kéo. Chỉ một điểm nhấn màu đỏ ở một mảnh lắp trên khay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "c507cf383b"
@@ -313,8 +313,8 @@
    "en": "A mailbox by a garden fence in daylight, its door open, a few blank letters inside not yet taken."
   },
   "chuThich": {
-   "vi": "fetch là ra xem hộp thư có gì. pull là mang thư vào rồi trộn luôn với giấy tờ trên bàn. Nên biết mình đang làm việc nào.",
-   "en": "fetch checks the mailbox. pull brings the letters in and mixes them with the papers on your desk. Know which one you are doing."
+   "vi": "fetch là nhận thư về hộp, giấy tờ trên bàn vẫn y nguyên. pull là nhận thư rồi trộn luôn vào chồng giấy bạn đang làm.",
+   "en": "fetch puts the letters in your mailbox and leaves your desk alone. pull also mixes them straight into the papers you are working on."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hộp thư cạnh hàng rào trước nhà ban ngày, nắp mở, bên trong có vài lá thư trống chưa lấy ra.\nVật chính: hộp thư mở có thư chưa lấy. Chỉ một điểm nhấn màu đỏ ở lá cờ báo trên hộp thư.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "d0184695c8"
@@ -409,8 +409,8 @@
    "en": "A construction site entrance by day with the barrier down, hard hats and a reflective vest on a rack by the booth."
   },
   "chuThich": {
-   "vi": "Chưa đội mũ thì chưa vào, kể cả là sếp. Bảo vệ nhánh main bắt mọi thay đổi qua review và kiểm tự động.",
-   "en": "No hard hat, no entry, not even for the boss. Protecting main makes every change pass review and automatic checks."
+   "vi": "Chưa đội mũ thì chưa vào. Bảo vệ nhánh main bắt mọi thay đổi qua review và kiểm tự động; muốn áp cả cho admin thì phải bật thêm.",
+   "en": "No hard hat, no entry. Protecting main makes every change pass review and automatic checks; covering admins too is an extra setting."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng an ninh lối vào công trường ban ngày: thanh chắn hạ xuống, hai mũ bảo hộ và áo phản quang treo trên giá cạnh chòi.\nVật chính: thanh chắn hạ ở cổng công trường. Chỉ một điểm nhấn màu đỏ ở sọc trên thanh chắn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "8227c84c6f"
@@ -425,8 +425,8 @@
    "en": "A motorway junction from high above by day, one straight main road with short slip lanes."
   },
   "chuThich": {
-   "vi": "Nhánh càng ngắn thì nhập lại càng êm. Trunk-based, GitHub flow và git-flow khác nhau chủ yếu ở độ dài các nhánh đó.",
-   "en": "The shorter the slip road, the smoother the merge. Trunk-based, GitHub flow and git-flow differ mostly in how long branches live."
+   "vi": "Đường nào hợp thì tuỳ xe đi đâu. Trunk-based, GitHub flow hay git-flow: chọn theo cách bạn phát hành, và giữ nhánh càng ngắn càng êm.",
+   "en": "The right junction depends on where the traffic goes. Pick trunk-based, GitHub flow or git-flow by how you release, and keep branches short."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Nút giao đường cao tốc nhìn từ trên cao ban ngày, một trục chính thẳng với các nhánh ra vào ngắn.\nVật chính: trục đường chính và các nhánh ngắn. Chỉ một điểm nhấn màu đỏ ở một chiếc xe trên nhánh nhập vào.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "c6ac8a5eab"
@@ -617,8 +617,8 @@
    "en": "A morning beach where a line of footprints stops halfway, the sand beyond freshly smoothed by a wave."
   },
   "chuThich": {
-   "vi": "Lùi về dấu chân cũ thì đoạn sau biến mất khỏi bãi cát. reset dời nhánh về commit trước, nên chỉ dùng khi chưa ai đi theo.",
-   "en": "Step back and the later prints are gone. reset moves the branch to an earlier commit, so use it only before others follow."
+   "vi": "Lùi về dấu chân cũ, đoạn sau không còn trên bãi. reset dời nhánh về commit trước; riêng --hard còn xoá luôn phần bạn đang sửa dở.",
+   "en": "Step back and the later prints are gone. reset moves the branch to an earlier commit; only --hard also wipes the edits you have not committed."
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bãi cát biển buổi sáng: một hàng dấu chân đi từ phía gần rồi dừng hẳn giữa bãi, từ đó trở đi cát phẳng lì vừa được sóng xoá sạch, bọt nước rút dần.\nVật chính: hàng dấu chân dừng lại trước vùng cát phẳng. Chỉ một điểm nhấn màu đỏ ở vỏ sò cạnh dấu chân cuối cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "0a0743f154"

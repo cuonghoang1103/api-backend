@@ -8,6 +8,14 @@ export interface To {
   certificateNumber: string; issuedAt: string | null; courseTitle: string; userName: string;
   loai: Loai; soBai: number | null; diem: number | null; hang: number | null; theoMonFptu: boolean;
 }
+/** Bản đọc từ máy chủ. Người lạ chỉ nhận phần đầu; `laChu` có khi đúng chủ tờ đang mở. */
+export interface ToDu extends To {
+  trangThai: 'HIEU_LUC' | 'THU_HOI' | 'RIENG_TU'; diemPhan?: { ten: string; phanTram: number }[]; quizTrungBinh?: number | null; khoaSlug?: string | null; choTimKiem?: boolean; ngonNgu?: NN;
+  thuHoiLuc?: string | null; thuHoiLyDo?: string | null; laChu?: boolean; hienThi?: 'CONG_KHAI' | 'RIENG_TU'; daXem?: boolean; trongCv?: boolean;
+}
+export type ToTra = ToDu | { trangThai: 'RIENG_TU'; certificateNumber: string };
+export const coNoiDung = (t: ToTra): t is ToDu => 'courseTitle' in t;
+
 /** Một nửa của chuỗi "EN|||VI". Tự viết lại (không import pickLang) để test chạy được ngoài Next. */
 export function phan(s: string | null | undefined, nn: NN): string {
   const [en = '', vi = ''] = (s ?? '').split('|||').map((x) => x.trim()); return nn === 'vi' ? vi || en : en || vi;
@@ -61,3 +69,7 @@ export function tieuDeChiaSe(t: To, nn: NN): string {
 }
 export const tepCua = (ma: string, tep: 'hoa-van.webp' | 'chia-se.png' | 'to.png' | 'to.pdf', nn: NN, tai = false) =>
   `/api/v1/certificates/tep/${encodeURIComponent(ma)}/${tep}?nn=${nn}${tai ? '&tai=1' : ''}`;
+/** Người ta dán đủ kiểu: cả đường dẫn, chữ thường, dư khoảng trắng. Ra mã chuẩn, hoặc '' nếu trống. */
+export function gonMa(s: string): string {
+  const t = s.trim().replace(/[?#].*$/, '').replace(/\/+$/, ''); return (t.split('/').pop() ?? '').trim().toUpperCase().replace(/[\u2010-\u2015\s]+/g, '-').slice(0, 64);
+}

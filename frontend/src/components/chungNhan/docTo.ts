@@ -3,9 +3,9 @@ import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
 import { headerIpKhach } from '@/lib/backendServer';
 import { getServerApiBaseUrl } from '@/lib/server-api';
-import type { NN, To } from './chu';
+import type { NN, ToTra } from './chu';
 
-export type KetQua = { tt: 'co'; to: To } | { tt: 'khong-co' | 'loi' };
+export type KetQua = { tt: 'co'; to: ToTra } | { tt: 'khong-co' | 'loi' };
 export const docTo = cache(async (ma: string): Promise<KetQua> => {
   try {
     const r = await fetch(`${getServerApiBaseUrl()}/api/v1/certificates/verify/${encodeURIComponent(ma)}`, {
@@ -13,7 +13,7 @@ export const docTo = cache(async (ma: string): Promise<KetQua> => {
     });
     if (r.status === 404 || r.status === 400) return { tt: 'khong-co' };
     if (!r.ok) return { tt: 'loi' };
-    const j = await r.json(); return j?.data ? { tt: 'co', to: j.data as To } : { tt: 'loi' };
+    const j = await r.json(); return j?.data ? { tt: 'co', to: { trangThai: 'HIEU_LUC', ...j.data } as ToTra } : { tt: 'loi' };
   } catch { return { tt: 'loi' }; }
 });
 /** Ngôn ngữ trang: ?nn trên đường dẫn, rồi lựa chọn đã lưu, rồi mặc định của tờ. */

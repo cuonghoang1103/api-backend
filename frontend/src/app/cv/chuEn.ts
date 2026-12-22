@@ -16,6 +16,8 @@ export const CV_EN: Record<string, string> = {
   "Dòng thành tích": "Achievement lines",
   "Kỹ năng": "Skills",
   "Chứng chỉ": "Certificates",
+  "Tờ của web và tờ nơi khác cấp nằm ở trang Chứng nhận, bấm Đưa vào CV ở đó là hiện ở đây.": "Certificates from this site and elsewhere live on the Certificates page. Press Add to CV there and they show up here.",
+  "Mở trang Chứng nhận": "Open Certificates",
   "CV theo từng công việc": "CVs for each job",
   "Tạo CV mới": "Create a CV",
   "Mỗi công việc một bản CV riêng — chọn nội dung, mẫu, thị trường, ngôn ngữ khác nhau từ cùng một hồ sơ gốc.": "One CV per job — pick different content, template, market and language from the same master record.",

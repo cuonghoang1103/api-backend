@@ -136,6 +136,8 @@ export interface NoiDungBaiV2Props {
   daDangNhap: boolean;
   xemThu: boolean;
   certificate: { id: number; certificateNumber: string } | null;
+  /** Học đủ bài nhưng chưa đủ quiz nên chưa có chứng nhận. */
+  thieuQuiz?: boolean;
   redeemCode: { code: string; expiresAt: string | null } | null;
   redeeming: boolean;
   handleRedeem: () => Promise<void>;
@@ -225,6 +227,7 @@ export function NoiDungBaiV2({
   daDangNhap,
   xemThu,
   certificate,
+  thieuQuiz,
   redeemCode,
   redeeming,
   handleRedeem,
@@ -431,6 +434,21 @@ export function NoiDungBaiV2({
                   )}
                 </p>
               )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {thieuQuiz && (
+        <section className="mb-8 rounded-ct-lg border border-ct-border bg-ct-surface p-5">
+          <div className="flex items-start gap-3">
+            <Award size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-ct-text-3" />
+            <div className="min-w-0 flex-1">
+              <h2 className="text-ct-h4 font-semibold text-ct-text">{h.thieuQuizTieuDe}</h2>
+              <p className="mt-1 text-ct-sm text-ct-text-2">{h.thieuQuizMoTa}</p>
+              <Button variant="secondary" size="sm" href="/certificates/my" className="mt-3 max-lg:min-h-11">
+                {h.xemConThieu}
+              </Button>
             </div>
           </div>
         </section>

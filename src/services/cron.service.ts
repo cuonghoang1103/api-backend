@@ -794,6 +794,18 @@ export function startCronJobs(): void {
     }
   }, { timezone: 'UTC' });
 
+  // ─── Nhắc chứng chỉ sắp hết hạn, mốc 90, 30, 7 ngày — 08:30 giờ VN (01:30 UTC) ───
+  cron.schedule('30 1 * * *', async () => {
+    try {
+      const { nhacHetHan } = await import('./chungNhan/ngoai.js'); const { nhacChungChi } = await import('./notification.service.js');
+      const admin = await prisma.user.findFirst({ where: { roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } }, select: { id: true }, orderBy: { id: 'asc' } });
+      const n = await nhacHetHan((u, t, b) => nhacChungChi(u, admin?.id ?? null, t, b));
+      if (n) logger.info('cron nhắc chứng chỉ sắp hết hạn', { daGui: n });
+    } catch (err) {
+      logger.error('cron nhắc chứng chỉ sắp hết hạn failed', { error: (err as Error).message });
+    }
+  }, { timezone: 'UTC' });
+
   // ─── IndexNow — báo Bing/Coc Coc/Yandex crawl URL (mỗi 6 giờ) ───
   // Nộp toàn bộ URL trong sitemap.xml cho IndexNow. Rẻ, idempotent,
   // và service tự nuốt mọi lỗi (không bao giờ throw) — nên đây chỉ

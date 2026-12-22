@@ -1,11 +1,15 @@
-import { Router, type Request, type Response } from 'express';
+import { Router, type NextFunction, type Request, type Response } from 'express';
+import rateLimit from 'express-rate-limit';
+import multer from 'multer';
 import { prisma } from '../config/database.js';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { ipKhach } from '../middleware/gioiHanChung.js';
 import { taoChongDo } from '../services/chungNhan/chongDo.js';
-import { cuaNguoi, docTo } from '../services/chungNhan/dichVu.js';
-import { laNN, type NN, type ToGiay } from '../services/chungNhan/chu.js';
+import { banCongKhai, banCuaChu, boThuHoi, capNeuDu, cuaNguoi, datCv, docCuaToi, docTo, raNgoai, suaTo, thuHoi, xinCap } from '../services/chungNhan/dichVu.js';
+import * as ngoai from '../services/chungNhan/ngoai.js';
+import { tongQuan } from '../services/chungNhan/tongQuan.js';
+import { laNN, type NN } from '../services/chungNhan/chu.js';
 import { DongQua, veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
 import { vePdf } from '../services/chungNhan/pdf.js';
 import { saveUserCode } from './savedCodes.routes.js';
@@ -13,18 +17,12 @@ import type { ApiResponse } from '../types/index.js';
 
 const router = Router();
 
-/** Trường công khai của một tờ. `certificateNumber/issuedAt/courseTitle/userName` là tên cũ mà app đang đọc. */
-const raNgoai = (t: ToGiay) => ({
-  certificateNumber: t.ma, issuedAt: t.ngayCap, courseTitle: t.khoa, userName: t.ten,
-  loai: t.loai, soBai: t.soBai, diem: t.diem, hang: t.hang, theoMonFptu: t.theoMonFptu,
-});
-
 // ─── GET /api/v1/certificates/my ──────────────────────
 router.get('/my', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const ds = await cuaNguoi(req.userId);
     // `course` giữ cho app và trang cũ.
-    res.json({ success: true, data: ds.map((c) => ({ id: c.id, ...raNgoai(c.to), course: c.course })) });
+    res.json({ success: true, data: ds.map((c) => ({ id: c.id, trangThai: c.tt, ...raNgoai(c.to), course: c.hang.course && { id: c.hang.course.id, title: c.hang.course.title, thumbnailUrl: c.hang.course.thumbnailUrl } })) });
   } catch (error) { next(error); }
 });
 
@@ -52,10 +50,10 @@ function idDuong(s: string | undefined): number {
 }
 
 // ─── GET /api/v1/certificates/verify/:number ──────────
-// Công khai: chỉ tên người học, tên khoá, ngày cấp, loại.
+// Công khai: tờ còn hiệu lực thì có tên, khoá, ngày, điểm từng phần; tờ thu hồi có lý do; tờ riêng tư chỉ nói là riêng tư.
 router.get('/verify/:number', async (req, res: Response<ApiResponse>, next) => {
   try {
-    res.json({ success: true, data: raNgoai((await traTo(req, res)).to) });
+    res.json({ success: true, data: banCongKhai(await traTo(req, res)) });
   } catch (error) { next(error); }
 });
 
@@ -64,14 +62,17 @@ router.get('/verify/:number', async (req, res: Response<ApiResponse>, next) => {
 const TEP = {
   'hoa-van.webp': ['image/webp', veHoaVan], 'chia-se.png': ['image/png', veChiaSe], 'to.png': ['image/png', veTo], 'to.pdf': ['application/pdf', vePdf],
 } as const;
-router.get('/tep/:number/:tep', async (req: Request, res: Response, next) => {
+router.get('/tep/:number/:tep', optionalAuth, async (req: Request, res: Response, next) => {
   try {
     const muc = Object.hasOwn(TEP, req.params.tep!) ? TEP[req.params.tep as keyof typeof TEP] : null; if (!muc) throw KHONG_CO();
     const c = await traTo(req, res);
+    // Tờ đã thu hồi hoặc riêng tư: người lạ không tải được gì, trả y như mã không có. Chủ tờ riêng tư vẫn tải được của mình.
+    const chu = req.userId === c.userId;
+    if (c.tt === 'THU_HOI' || (c.tt === 'RIENG_TU' && !chu)) throw KHONG_CO();
     const nn: NN = laNN(req.query.nn) ? req.query.nn : 'vi';
     const b = await muc[1](c.to, nn);
     res.setHeader('Content-Type', muc[0]);
-    res.setHeader('Cache-Control', 'public, max-age=600');
+    res.setHeader('Cache-Control', c.tt === 'HIEU_LUC' ? 'public, max-age=600' : 'private, no-store');
     if (req.query.tai === '1') res.setHeader('Content-Disposition', `attachment; filename="CuongThai-${c.to.ma}.${req.params.tep!.split('.')[1]}"`);
     res.send(b);
   } catch (error) {
@@ -85,17 +86,80 @@ router.get('/tep/:number/:tep', async (req: Request, res: Response, next) => {
   }
 });
 
+const nnCua = (req: Request): NN => { const c = req.body?.nn ?? req.cookies?.locale; return laNN(c) ? c : 'vi'; };
+
+// ─── Trang Của tôi ────────────────────────────────────
+router.get('/tong-quan', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await tongQuan(req.userId!) }); } catch (error) { next(error); }
+});
+// Xin cấp: máy chủ tự tính, thân request không mang được gì ngoài mã khoá. Chưa đủ ⇒ 409 kèm phần còn thiếu.
+router.post('/xin-cap/:courseId(\\d+)', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await xinCap(req.userId!, idDuong(req.params.courseId), nnCua(req)) }); } catch (error) { next(error); }
+});
+router.get('/cua-toi/:number', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await banCuaChu(await docCuaToi(req.userId!, req.params.number)) }); } catch (error) { next(error); }
+});
+router.patch('/cua-toi/:number', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await suaTo(req.userId!, req.params.number, req.body ?? {}) }); } catch (error) { next(error); }
+});
+router.put('/cua-toi/:number/cv', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await datCv(req.userId!, req.params.number, req.body?.co === true, nnCua(req)) }); } catch (error) { next(error); }
+});
+
+// ─── Chứng chỉ nơi khác cấp ───────────────────────────
+const nhanTep = multer({ storage: multer.memoryStorage(), limits: { fileSize: ngoai.TEP_TOI_DA, files: 1, fields: 12, fieldSize: 4096 } }).single('tep');
+const mangTep = (req: Request, res: Response, next: NextFunction) => nhanTep(req, res, (e: unknown) => {
+  if (!e) return next();
+  const lon = e instanceof multer.MulterError && e.code === 'LIMIT_FILE_SIZE';
+  next(new AppError(lon ? 'Tệp lớn hơn 10 MB. / The file is larger than 10 MB.' : 'Không đọc được tệp gửi lên. / Could not read the upload.', lon ? 413 : 400, lon ? 'EXT_CERT_TOO_BIG' : 'EXT_CERT_UPLOAD'));
+});
+const gioiHanTep = rateLimit({ windowMs: 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => `cn-ngoai:${(req as Request).userId}`, message: { success: false, code: 'RATE_LIMIT_EXCEEDED', message: 'Bạn thao tác hơi nhanh, đợi một phút. / Too fast. Wait a minute.' } });
+router.get('/ngoai', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ngoai.danhSach(req.userId!) }); } catch (error) { next(error); }
+});
+router.post('/ngoai', authenticate, gioiHanTep, mangTep, async (req, res: Response<ApiResponse>, next) => {
+  try { res.status(201).json({ success: true, data: await ngoai.them(req.userId!, req.body ?? {}, req.file) }); } catch (error) { next(error); }
+});
+router.patch('/ngoai/:id(\\d+)', authenticate, gioiHanTep, mangTep, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ngoai.sua(req.userId!, idDuong(req.params.id), req.body ?? {}, req.file) }); } catch (error) { next(error); }
+});
+router.delete('/ngoai/:id(\\d+)', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { await ngoai.xoa(req.userId!, idDuong(req.params.id)); res.json({ success: true }); } catch (error) { next(error); }
+});
+router.put('/ngoai/:id(\\d+)/cv', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ngoai.datCvNgoai(req.userId!, idDuong(req.params.id), req.body?.co === true) }); } catch (error) { next(error); }
+});
+router.get('/ngoai/:id(\\d+)/tep', authenticate, async (req, res: Response, next) => {
+  try {
+    const t = await ngoai.docTep(req.userId!, idDuong(req.params.id));
+    res.setHeader('Content-Type', t.loai); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Content-Disposition', `inline; filename="chung-chi"; filename*=UTF-8''${encodeURIComponent(t.ten).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`);
+    if (t.co) res.setHeader('Content-Length', String(t.co));
+    t.stream.on('error', (e) => { if (res.headersSent) res.destroy(e as Error); else next(e); }); res.on('close', () => t.stream.destroy()); t.stream.pipe(res);
+  } catch (error) { next(error); }
+});
+
+// ─── Quản trị: thu hồi, kèm lý do hiện ở trang kiểm tra ──
+router.post('/admin/:number/thu-hoi', authenticate, requireAdmin(), async (req, res: Response<ApiResponse>, next) => {
+  try { await thuHoi(req.params.number, req.body?.lyDo, req.body?.lyDoEn); res.json({ success: true }); } catch (error) { next(error); }
+});
+router.delete('/admin/:number/thu-hoi', authenticate, requireAdmin(), async (req, res: Response<ApiResponse>, next) => {
+  try { await boThuHoi(req.params.number); res.json({ success: true }); } catch (error) { next(error); }
+});
+
 // ─── GET /api/v1/certificates/course/:courseId ─────────
 // The signed-in user's certificate for a specific course (or 404).
 // Used by the learn page to show the completion banner + redeem CTA.
 router.get('/course/:courseId', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const courseId = idDuong(req.params.courseId);
+    // Đủ điều kiện từ trước mà chưa có tờ (lần cấp trước hỏng giữa chừng): cấp ở đây, gọi lại vẫn chỉ một tờ.
+    await capNeuDu(req.userId, courseId, nnCua(req));
     const cert = await prisma.certificate.findUnique({
       where: { userId_courseId: { userId: req.userId, courseId } },
       include: { course: { select: { id: true, title: true, thumbnailUrl: true } } },
     });
-    if (!cert) throw new AppError('Certificate not found for this course', 404);
+    if (!cert || cert.thuHoiLuc) throw new AppError('Certificate not found for this course', 404);
     res.json({ success: true, data: cert });
   } catch (error) { next(error); }
 });
@@ -111,6 +175,7 @@ router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiRespo
     const cert = await prisma.certificate.findUnique({ where: { id } });
     if (!cert) throw new AppError('Certificate not found', 404);
     if (cert.userId !== req.userId) throw new AppError('Không có quyền với chứng nhận này', 403);
+    if (cert.thuHoiLuc) throw new AppError('Tờ này đã bị thu hồi', 409, 'CERT_REVOKED');
 
     const code = `CERT10-${cert.id}`;
 

@@ -183,7 +183,12 @@ function targetUrl(n: SocialNotification): string {
   if (n.type === 'HUB_SHARE') return '/hub';
   if (n.type === 'GAME_INVITE') return gameUrl(n);
   if (isWorkType(n.type)) return workUrl(n);
-  if (n.type === 'ADMIN_ANNOUNCEMENT') return n.entityId ? `/forum/${n.entityId}` : '/forum';
+  if (n.type === 'ADMIN_ANNOUNCEMENT') {
+    // Thông báo có đường dẫn riêng (cùng luật với NotificationDropdown) — chỉ nhận đường nội bộ.
+    const url = typeof n.payload?.url === 'string' ? n.payload.url : '';
+    if (url.startsWith('/') && !url.startsWith('//')) return url;
+    return n.entityId ? `/forum/${n.entityId}` : '/forum';
+  }
   if (n.entityId) {
     const params = new URLSearchParams();
     params.set('post', String(n.entityId));

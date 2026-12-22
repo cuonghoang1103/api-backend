@@ -3,11 +3,11 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
-import { randomBytes } from 'crypto';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
 import { docSlideHoi } from '../services/courseTutor.context.js';
@@ -2275,6 +2275,11 @@ router.post('/:id/enroll', authenticate, async (req, res: Response<ApiResponse>,
   } catch (error) { next(error); }
 });
 
+/** Cấp chứng nhận nếu đã đủ; hỏng thì chỉ ghi log. */
+async function capTo(req: Request, courseId: number): Promise<string | null> {
+  try { return await capNeuDu(req.userId!, courseId, req.cookies?.locale === 'en' ? 'en' : 'vi'); } catch (e) { logger.warn('chứng nhận: cấp tờ hỏng', { courseId, userId: req.userId, error: (e as Error).message }); return null; }
+}
+
 router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const courseId = parseInt(req.params.id);
@@ -2363,39 +2368,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
       },
     });
 
-    // Issue a certificate the moment the student reaches 100%. Idempotent:
-    // one certificate per (user, course). We swallow a unique-constraint
-    // race (two lessons finishing near-simultaneously) so it never 500s.
-    let certificateNumber: string | undefined;
-    if (isCourseComplete) {
-      const existingCert = await prisma.certificate.findUnique({
-        where: { userId_courseId: { userId: req.userId!, courseId } },
-        select: { certificateNumber: true },
-      });
-      if (existingCert) {
-        certificateNumber = existingCert.certificateNumber;
-      } else {
-        certificateNumber = `CUONGTHAI-${new Date().getFullYear()}-${randomBytes(5).toString('hex').toUpperCase()}`;
-        try {
-          await prisma.certificate.create({
-            data: {
-              userId: req.userId!,
-              courseId,
-              enrollmentId: enrollment.id,
-              certificateNumber,
-              issuedAt: new Date(),
-            },
-          });
-        } catch {
-          // Lost a race — read back whatever landed.
-          const c = await prisma.certificate.findUnique({
-            where: { userId_courseId: { userId: req.userId!, courseId } },
-            select: { certificateNumber: true },
-          });
-          certificateNumber = c?.certificateNumber;
-        }
-      }
-    }
+    // Chứng nhận: máy chủ tự tính lại đủ điều kiện (đủ bài VÀ quiz từng chương từ 80%), không tin "đã xong" ở lời gọi này.
+    // Lỗi khi cấp không được làm hỏng việc lưu tiến độ; lần đánh dấu hoặc lần nộp quiz sau sẽ cấp lại.
+    const certificateNumber = isCompleted ? (await capTo(req, courseId)) ?? undefined : undefined;
 
     res.json({ success: true, data: { ...progress, isCourseComplete, certificateNumber } });
   } catch (error) { next(error); }
@@ -3263,7 +3238,10 @@ router.post('/lessons/:id(\\d+)/quiz/start', authenticate, gioiHanQuiz, async (r
 router.post('/lessons/:id(\\d+)/quiz/submit', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
-    res.json({ success: true, data: await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers) });
+    const kq = await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers);
+    // Quiz có thể là phần cuối cùng còn thiếu của chứng nhận.
+    const bai = await prisma.lesson.findUnique({ where: { id: Number(req.params.id) }, select: { section: { select: { courseId: true } } } });
+    res.json({ success: true, data: { ...kq, certificateNumber: (bai && await capTo(req, bai.section.courseId)) ?? undefined } });
   } catch (e) { next(e); }
 });
 

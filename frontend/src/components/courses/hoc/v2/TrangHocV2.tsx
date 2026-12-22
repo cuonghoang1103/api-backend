@@ -81,6 +81,7 @@ export interface TrangHocV2Props {
   /** Khách / chưa ghi danh: chỉ mở bài học thử, giấu mọi thứ cần tài khoản. */
   xemThu: boolean;
   certificate: { id: number; certificateNumber: string } | null;
+  thieuQuiz?: boolean;
   redeemCode: { code: string; expiresAt: string | null } | null;
   redeeming: boolean;
   handleRedeem: () => Promise<void>;
@@ -142,6 +143,7 @@ export default function TrangHocV2({
   daDangNhap,
   xemThu,
   certificate,
+  thieuQuiz,
   redeemCode,
   redeeming,
   handleRedeem,
@@ -492,6 +494,7 @@ export default function TrangHocV2({
             daDangNhap={daDangNhap}
             xemThu={xemThu}
             certificate={certificate}
+            thieuQuiz={thieuQuiz}
             redeemCode={redeemCode}
             redeeming={redeeming}
             handleRedeem={handleRedeem}

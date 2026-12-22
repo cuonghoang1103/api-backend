@@ -77,6 +77,81 @@ describe('chứng nhận (HTTP + CSDL)', { skip: !RUN ? 'không có CSDL' : fals
     const pdf = await goi(null, `/certificates/tep/${maA}/to.pdf?tai=1`); assert.equal(pdf.buf.subarray(0, 5).toString(), '%PDF-'); assert.match(pdf.h.get('content-disposition')!, new RegExp(maA));
     for (const p of [`${maA}/constructor`, `${maA}/..%2f..%2fx`, 'CUONGTHAI-2026-KHONGCO/to.pdf']) assert.equal((await goi(null, `/certificates/tep/${p}`)).status, 404, p);
   });
+  describe('cấp tờ: chỉ máy chủ quyết', () => {
+    let c = 0; const bai: number[] = []; let q1 = 0; let q2 = 0; let quizKhac = 0; let nhap = 0; let C: U;
+    const DE = (n: number) => ({ questions: Array.from({ length: n }, (_, i) => ({ id: `q${i}`, question: `Câu ${i}`, options: ['a', 'b'], correctIndex: 1, points: 1 })) });
+    const lam = (n: number, dung: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`q${i}`, [i < dung ? 1 : 0]]));
+    const xong = (u: U, k: number, l: number) => goi(u, `/courses/${k}/progress`, { method: 'POST', body: JSON.stringify({ lessonId: l, isCompleted: true }) });
+    before(async () => {
+      C = await nguoi('c', { fullName: 'Lê Quốc Việt' });
+      const k = await prisma.course.create({ data: { title: `Docker ${tag}|||Docker căn bản ${tag}`, slug: `${tag}-docker`, isPublished: true, isFree: true, accessType: 'FREE', status: 'PUBLISHED' } }); c = k.id; khoa.push(k.id);
+      const s1 = await prisma.courseSection.create({ data: { courseId: c, title: 'One|||Một', sortOrder: 1 } }); const s2 = await prisma.courseSection.create({ data: { courseId: c, title: 'Two|||Hai', sortOrder: 2 } });
+      const tao = async (sectionId: number, d: object) => (await prisma.lesson.create({ data: { sectionId, title: 'Bài', isPublished: true, ...d } })).id;
+      bai.push(await tao(s1.id, { sortOrder: 1 }), await tao(s2.id, { sortOrder: 1 }));
+      q1 = await tao(s1.id, { sortOrder: 2, lessonType: 'QUIZ', details: { create: { quizData: DE(10) } } }); q2 = await tao(s2.id, { sortOrder: 2, lessonType: 'QUIZ', details: { create: { quizData: DE(5) } } }); bai.push(q1, q2);
+      nhap = await tao(s2.id, { sortOrder: 9, isPublished: false });
+      const kk = await prisma.course.create({ data: { title: `Khác ${tag}`, slug: `${tag}-khac`, isPublished: true, isFree: true, accessType: 'FREE', status: 'PUBLISHED' } }); khoa.push(kk.id);
+      quizKhac = await tao((await prisma.courseSection.create({ data: { courseId: kk.id, title: 'K' } })).id, {});
+    });
+    const soTo = () => prisma.certificate.count({ where: { userId: C.id, courseId: c } });
+
+    it('gọi thẳng API khi chưa đủ ⇒ 409, dù thân request tự nhận là đủ', async () => {
+      assert.equal((await goi(null, `/certificates/xin-cap/${c}`, { method: 'POST' })).status, 401);
+      const r = await goi(C, `/certificates/xin-cap/${c}`, { method: 'POST', body: JSON.stringify({ du: true, diem: 100, loai: 'DAT' }) });
+      assert.equal(r.status, 409); assert.equal(r.j.code, 'CERT_NOT_READY'); assert.equal(await soTo(), 0);
+    });
+    it('đánh dấu xong mọi bài, thêm bài khoá khác cho đủ số ⇒ vẫn chưa cấp vì thiếu quiz', async () => {
+      for (const l of [...bai, quizKhac]) await xong(C, c, l);
+      assert.equal((await goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })).status, 409); assert.equal(await soTo(), 0);
+    });
+    it('một chương 80%, chương kia dưới ⇒ chưa; đủ cả hai ⇒ cấp ngay khi nộp quiz', async () => {
+      const a = await goi(C, `/courses/lessons/${q1}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(10, 8), correct: 10 }) }); assert.equal(a.data.correct, 8); assert.equal(a.data.certificateNumber, undefined);
+      const b = await goi(C, `/courses/lessons/${q2}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(5, 3) }) }); assert.equal(b.data.certificateNumber, undefined); assert.equal(await soTo(), 0);
+      const tq = await goi(C, '/certificates/tong-quan'); const d = tq.data.dangIn.find((x: any) => x.courseId === c); assert.equal(d.phanTram, 99, 'chưa cấp thì không ghi 100%'); assert.deepEqual([d.quiz.tong, d.quiz.dat], [2, 1]); assert.match(d.hocTiep, new RegExp(`lessonId=${q2}$`), 'dẫn thẳng tới quiz còn thiếu');
+      const [x, y] = await Promise.all([goi(C, `/courses/lessons/${q2}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(5, 4) }) }), goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })]);
+      assert.match(x.data.certificateNumber, /^CT-\d{4}-[2-9A-HJKMNP-Z]{8}$/); assert.ok([200, 409].includes(y.status)); assert.equal(await soTo(), 1, 'hai lời gọi song song vẫn một tờ');
+      assert.equal((await goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })).data.certificateNumber, x.data.certificateNumber, 'gọi lại trả đúng tờ cũ');
+    });
+    it('bản chụp: đổi tên khoá, tên người, làm lại quiz kém hơn ⇒ tờ không đổi', async () => {
+      const ma = (await prisma.certificate.findFirstOrThrow({ where: { userId: C.id, courseId: c } })).certificateNumber;
+      await prisma.course.update({ where: { id: c }, data: { title: 'Đã đổi tên' } }); await prisma.user.update({ where: { id: C.id }, data: { fullName: 'Tên Khác' } });
+      const r = await goi(null, `/certificates/verify/${ma}`); assert.equal(r.data.userName, 'Lê Quốc Việt'); assert.match(r.data.courseTitle, /Docker căn bản/); assert.equal(r.data.soBai, 4, 'bài nháp không tính'); assert.ok(nhap);
+      assert.deepEqual(r.data.diemPhan, [{ ten: 'One|||Một', phanTram: 80 }, { ten: 'Two|||Hai', phanTram: 80 }]); assert.equal(r.data.trangThai, 'HIEU_LUC');
+      assert.doesNotMatch(r.chu, new RegExp(`${tag}_c|example\\.invalid|2003|"userId"|hienThi|trongCv`));
+    });
+    it('riêng tư: người lạ chỉ thấy chữ riêng tư, không tải được tệp; chủ vẫn xem và tải', async () => {
+      const ma = (await prisma.certificate.findFirstOrThrow({ where: { userId: C.id, courseId: c } })).certificateNumber;
+      assert.equal((await goi(B, `/certificates/cua-toi/${ma}`)).status, 404); assert.equal((await goi(B, `/certificates/cua-toi/${ma}`, { method: 'PATCH', body: '{"hienThi":"RIENG_TU"}' })).status, 404);
+      const s = await goi(C, `/certificates/cua-toi/${ma}`, { method: 'PATCH', body: JSON.stringify({ choTimKiem: true }) }); assert.equal(s.data.choTimKiem, true);
+      await goi(C, `/certificates/cua-toi/${ma}`, { method: 'PATCH', body: JSON.stringify({ hienThi: 'RIENG_TU' }) });
+      const r = await goi(null, `/certificates/verify/${ma}`); assert.deepEqual(r.data, { trangThai: 'RIENG_TU', certificateNumber: ma });
+      assert.equal((await goi(null, `/certificates/tep/${ma}/to.pdf`)).status, 404); assert.equal((await goi(B, `/certificates/tep/${ma}/hoa-van.webp`)).status, 404);
+      const cua = await goi(C, `/certificates/tep/${ma}/to.pdf`); assert.equal(cua.status, 200); assert.match(cua.h.get('cache-control')!, /no-store/);
+      const m = await goi(C, `/certificates/cua-toi/${ma}`); assert.equal(m.data.userName, 'Lê Quốc Việt'); assert.equal(m.data.choTimKiem, false);
+    });
+    it('đưa vào CV: bấm hai lần cùng lúc một dòng, bấm lại thì gỡ', async () => {
+      const ma = (await prisma.certificate.findFirstOrThrow({ where: { userId: C.id, courseId: c } })).certificateNumber; const cv = (co: boolean) => goi(C, `/certificates/cua-toi/${ma}/cv`, { method: 'PUT', body: JSON.stringify({ co, nn: 'vi' }) });
+      for (const r of await Promise.all([cv(true), cv(true), cv(true)])) assert.equal(r.status, 200); const ds = await prisma.cvCertification.findMany({ where: { profile: { userId: C.id } } }); assert.equal(ds.length, 1); assert.equal(ds[0]!.credentialId, ma); assert.match(ds[0]!.name, /^Docker căn bản/);
+      assert.equal((await goi(C, `/certificates/cua-toi/${ma}`)).data.trongCv, true); await cv(false); assert.equal(await prisma.cvCertification.count({ where: { profile: { userId: C.id } } }), 0);
+    });
+    it('thu hồi: chỉ quản trị; người lạ thấy lý do, không tải được; khoá đó không cấp lại', async () => {
+      const ma = (await prisma.certificate.findFirstOrThrow({ where: { userId: C.id, courseId: c } })).certificateNumber; const { thuHoi } = await import('../services/chungNhan/dichVu.js');
+      assert.equal((await goi(C, `/certificates/admin/${ma}/thu-hoi`, { method: 'POST', body: '{"lyDo":"thử thu hồi"}' })).status, 403);
+      await thuHoi(ma, 'Bài làm không phải của người học', 'The work was not done by the learner'); const r = await goi(null, `/certificates/verify/${ma}`);
+      assert.equal(r.data.trangThai, 'THU_HOI'); assert.equal(r.data.thuHoiLyDo, 'The work was not done by the learner|||Bài làm không phải của người học'); assert.equal(r.data.diemPhan, undefined);
+      assert.equal((await goi(null, `/certificates/tep/${ma}/to.png`)).status, 404); assert.equal((await goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })).j.code, 'CERT_REVOKED'); assert.equal(await soTo(), 1);
+    });
+    it('xoá tài khoản: bản chụp họ tên trên tờ cũng mất, tờ thành riêng tư', async () => {
+      const X = await nguoi('x', { fullName: 'Phạm Xoá Tên' }); const ma = `CT-2026-${tag.toUpperCase()}X`;
+      await prisma.certificate.create({ data: { userId: X.id, courseId: c, certificateNumber: ma, issuedAt: new Date(), tenNguoiHoc: 'Phạm Xoá Tên', tenKhoa: 'K' } });
+      const { anonymizeAccount } = await import('../services/dataRights.service.js'); await anonymizeAccount(X.id);
+      const r = await goi(null, `/certificates/verify/${ma}`); assert.equal(r.data.trangThai, 'RIENG_TU'); assert.equal((await prisma.certificate.findUniqueOrThrow({ where: { certificateNumber: ma } })).tenNguoiHoc, null);
+    });
+    it('tài khoản mới tinh: có khoá để bắt đầu hoặc danh sách rỗng, không lỗi', async () => {
+      const r = await goi(B, '/certificates/tong-quan'); assert.equal(r.status, 200); assert.equal(r.data.daCo.length, 1); const D = await nguoi('d'); const m = await goi(D, '/certificates/tong-quan'); assert.equal(m.status, 200); assert.deepEqual([m.data.daCo, m.data.dangIn], [[], []]); assert.equal(m.data.ten, '');
+    });
+  });
+
   it('dò mã: 30 lần sai thì chặn, kể cả mã đúng lẫn trong đó', async () => {
     let bi = 0; for (let i = 0; i < 40; i++) if ((await goi(null, `/certificates/verify/CT-2026-SAI${100 + i}`)).status === 429) bi++;
     assert.ok(bi >= 8, `chặn ${bi}`); assert.equal((await goi(null, `/certificates/verify/${maA}`)).status, 429);

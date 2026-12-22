@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Code Lab OSG202 Nâng cao 1 — luật tự đặt mà không nói là mô hình, và một câu trái với đề khác (MOHINHOSG2312)
+- **Triệu chứng:** đề ballooning và di trú trực tiếp dễ làm người học tin hypervisor thật chạy đúng như vậy; đề trap-and-emulate nói PUSHF, POPF gây trap, trái với bảng x86 cũ ở module sau; đề chọn phương án không nói xử lý khi bằng giá nên chấm oan.
+- **Nguyên nhân:** `osg202-on-n1`, `osg202-slide-osg7-1`, `osg202-n1-1-cloud-container` đơn giản hoá để viết được hàm mà không ghi giả định vào đề.
+- **Cách sửa:** ghi rõ mô hình và giả định ở đầu đề (VI + EN), nói rõ cách chọn khi bằng giá, thêm 4 ca kiểm cho 4 bài sai từng lọt.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** luật nào do người ra đề đặt thì nói thẳng là mô hình và nêu máy thật khác ở đâu; hai đề cùng chương phải dùng cùng giả định.
+
 ### 23/12/2026 — Code Lab OSG202 — ba đề để lọt bài sai, có một lỗi bảo mật (LOTOSG2312)
 - **Triệu chứng:** bộ lọc gói tin không so địa chỉ đích vẫn đạt; bài chia việc xoay vòng cho pool vẫn đạt; tra tên dừng ở 7 hoặc 9 liên kết vẫn đạt.
 - **Nguyên nhân:** ca kiểm trong `osg202-slide-osg9-2`, `osg202-cs3-on`, `osg202-slide-osg11-1` không ca nào để riêng điều kiện đó quyết định kết quả; người viết chỉ thử các bài sai tự nghĩ ra.

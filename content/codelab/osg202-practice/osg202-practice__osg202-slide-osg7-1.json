@@ -638,8 +638,8 @@
       "tags": [
         "osg202"
       ],
-      "problemHtml": "<p>Play the hypervisor for one virtual CPU. It keeps the <b>virtual</b> interrupt flag (at the beginning <code>1</code> = on) and the stack of the guest. <code>events</code> is a list of texts:</p><ul><li><code>\"CLI\"</code> sets the virtual flag to 0, <code>\"STI\"</code> to 1;</li><li><code>\"PUSHF\"</code> pushes the virtual flag on the stack, <code>\"POPF\"</code> takes the top value off and makes it the flag;</li><li><code>\"TIMER\"</code>: a real interrupt for this guest. When the virtual flag is 1 it is delivered at once, otherwise it waits. As soon as the flag becomes 1 again, all waiting interrupts are delivered;</li><li>anything else runs directly on the CPU.</li></ul><p>The four instructions CLI, STI, PUSHF and POPF trap. Write <code>virtualCpu(events)</code> and return <code>{ flag, traps, delivered, waiting }</code>: the flag at the end, the number of traps, and the interrupts delivered and still waiting. POPF is never used with an empty stack.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
-      "problemHtmlVi": "<p>Hãy đóng vai hypervisor cho một CPU ảo. Nó giữ cờ ngắt <b>ảo</b> (lúc đầu là <code>1</code> = bật) và ngăn xếp của guest. <code>events</code> là danh sách chuỗi:</p><ul><li><code>\"CLI\"</code> đặt cờ ảo thành 0, <code>\"STI\"</code> thành 1;</li><li><code>\"PUSHF\"</code> đẩy cờ ảo vào ngăn xếp, <code>\"POPF\"</code> lấy giá trị trên cùng ra làm cờ;</li><li><code>\"TIMER\"</code>: một ngắt thật dành cho guest này. Cờ ảo đang là 1 thì giao ngay, không thì cho chờ. Hễ cờ trở lại 1 là giao hết các ngắt đang chờ;</li><li>mọi thứ khác chạy thẳng trên CPU.</li></ul><p>Bốn lệnh CLI, STI, PUSHF, POPF gây trap. Viết <code>virtualCpu(events)</code>, trả <code>{ flag, traps, delivered, waiting }</code>: cờ lúc cuối, số lần trap, số ngắt đã giao và số ngắt còn chờ. Không bao giờ gặp POPF khi ngăn xếp rỗng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "problemHtml": "<p>Play the hypervisor for one virtual CPU. It keeps the <b>virtual</b> interrupt flag (at the beginning <code>1</code> = on) and the stack of the guest. <code>events</code> is a list of texts:</p><ul><li><code>\"CLI\"</code> sets the virtual flag to 0, <code>\"STI\"</code> to 1;</li><li><code>\"PUSHF\"</code> pushes the virtual flag on the stack, <code>\"POPF\"</code> takes the top value off and makes it the flag;</li><li><code>\"TIMER\"</code>: a real interrupt for this guest. When the virtual flag is 1 it is delivered at once, otherwise it waits. As soon as the flag becomes 1 again, all waiting interrupts are delivered;</li><li>anything else runs directly on the CPU.</li></ul><p>Assume a CPU that keeps the rule of Popek and Goldberg: all four instructions CLI, STI, PUSHF and POPF trap (the old x86 did not: PUSHF and POPF were silent). Write <code>virtualCpu(events)</code> and return <code>{ flag, traps, delivered, waiting }</code>: the flag at the end, the number of traps, and the interrupts delivered and still waiting. POPF is never used with an empty stack.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy đóng vai hypervisor cho một CPU ảo. Nó giữ cờ ngắt <b>ảo</b> (lúc đầu là <code>1</code> = bật) và ngăn xếp của guest. <code>events</code> là danh sách chuỗi:</p><ul><li><code>\"CLI\"</code> đặt cờ ảo thành 0, <code>\"STI\"</code> thành 1;</li><li><code>\"PUSHF\"</code> đẩy cờ ảo vào ngăn xếp, <code>\"POPF\"</code> lấy giá trị trên cùng ra làm cờ;</li><li><code>\"TIMER\"</code>: một ngắt thật dành cho guest này. Cờ ảo đang là 1 thì giao ngay, không thì cho chờ. Hễ cờ trở lại 1 là giao hết các ngắt đang chờ;</li><li>mọi thứ khác chạy thẳng trên CPU.</li></ul><p>Giả sử CPU giữ đúng luật Popek và Goldberg: cả bốn lệnh CLI, STI, PUSHF, POPF đều gây trap (x86 cũ thì không: PUSHF và POPF im lặng). Viết <code>virtualCpu(events)</code>, trả <code>{ flag, traps, delivered, waiting }</code>: cờ lúc cuối, số lần trap, số ngắt đã giao và số ngắt còn chờ. Không bao giờ gặp POPF khi ngăn xếp rỗng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -763,8 +763,36 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 7",
-              "vi": "Ca ẩn 7"
+              "en": "The value pushed last comes off first",
+              "vi": "Giá trị đẩy vào sau cùng được lấy ra trước"
+            },
+            "goi": "virtualCpu(['PUSHF', 'CLI', 'PUSHF', 'CLI', 'POPF', 'TIMER', 'POPF'])",
+            "mongDoi": {
+              "flag": 1,
+              "traps": 6,
+              "delivered": 1,
+              "waiting": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "PUSHF does not change the flag",
+              "vi": "PUSHF không làm đổi cờ"
+            },
+            "goi": "virtualCpu(['PUSHF', 'TIMER', 'CLI', 'TIMER'])",
+            "mongDoi": {
+              "flag": 0,
+              "traps": 2,
+              "delivered": 1,
+              "waiting": 1
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
             },
             "goi": "virtualCpu([])",
             "mongDoi": {

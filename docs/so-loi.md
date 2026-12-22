@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Spring, Java, PostgreSQL — sáu bài gốc thiếu điều kiện, bài phân quyền không cho thấy chỗ bật ổ khoá (GTDOT3-2312)
+- **Triệu chứng:** bài Spring 9.6 dạy `@PreAuthorize` mà `@EnableMethodSecurity` chỉ nằm trong một gạch đầu dòng, trỏ về bài 9.3 nơi không hề có mã đó; làm theo mà quên thì STUDENT vẫn nhận 200. Bài 8.3 nói đổi placeholder "không bao giờ được áp", sai với tệp `R__`.
+- **Nguyên nhân:** kết luận đo trên một trường hợp (tệp `V4`, đối số hằng số, `maxage` chưa chạm `maxsize`) được viết thành câu chung.
+- **Cách sửa:** 9.6 có mã bật, hộp bẫy và bước gọi thử phải ra 403; thêm điều kiện ở 8.3, 6.3, 9.2, Java 12.2, PostgreSQL 12.1; sửa 9 bài giáo trình tương ứng và 5 chỗ nhẹ. Người soát chạy lại trên Spring Boot 4.1.2, Flyway 12.4.0, PostgreSQL 18.4, JDK 21.
+- **Ảnh hưởng:** sáu bài gốc đang chạy trên web; người học bài 9.6 có thể để hở quyền mà không biết.
+- **Bài học:** dạy một chốt bảo mật thì phải kèm cách bật và một phép thử cho thấy nó thật sự chặn.
+
 ### 23/12/2026 — Khoá Mạng — dạy lỗi 524 theo mốc cũ "khoảng 100 giây" và nói 502 là "proxy tới được backend" (NET524-2312)
 - **Triệu chứng:** 11 tệp của khoá Mạng ghi Cloudflare cắt ở ~100 giây; bài 8.4, 10.4 và quiz chương 10 định nghĩa 502 là "tới được backend nhưng trả lời hỏng", trong khi lab của chính bài cho 502 khi không ai nghe ở cổng.
 - **Nguyên nhân:** nội dung chép theo tài liệu cũ, không đối chiếu lại trang của hãng; định nghĩa 502 rút gọn làm mất trường hợp không nối được.

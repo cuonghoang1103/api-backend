@@ -13825,7 +13825,7 @@
           {
            "v": "ok",
            "t": "maxage=10m",
-           "nghia": "Luôn có mười phút gần nhất."
+           "nghia": "Giữ nhiều nhất mười phút gần đây. Nếu 50 MB đầy trước thì còn ít hơn, nên chọn hai số cho khớp nhau."
           }
          ]
         },
@@ -13898,7 +13898,7 @@
           {
            "v": "xa",
            "t": "db.password",
-           "nghia": "Tham số khởi động nằm nguyên trong tệp. Chạy `jfr scrub`, rồi mở ra kiểm lại trước khi gửi cho ai."
+           "nghia": "Tham số khởi động nằm nguyên trong tệp. `jfr scrub` phải kèm `--exclude-events` cho cả bốn loại: InitialEnvironmentVariable, InitialSystemProperty, JVMInformation, SystemProcess. Chạy trần thì không xoá gì. Xong mở ra kiểm lại."
           }
          ]
         }
@@ -14011,7 +14011,7 @@
           {
            "v": "ok",
            "t": "maxage=10m",
-           "nghia": "You always have the last ten minutes."
+           "nghia": "Keeps ten minutes at most. If the 50 MB fill up first you have less, so choose the two numbers together."
           }
          ]
         },
@@ -14084,7 +14084,7 @@
           {
            "v": "xa",
            "t": "db.password",
-           "nghia": "Startup settings sit in the file as they are. Run `jfr scrub`, then check the result before you send it to anyone."
+           "nghia": "Startup settings sit in the file as they are. `jfr scrub` needs `--exclude-events` with all four: InitialEnvironmentVariable, InitialSystemProperty, JVMInformation, SystemProcess. On its own it removes nothing. Then check the result."
           }
          ]
         }
@@ -14655,7 +14655,7 @@
           {
            "v": "xa",
            "t": "Unable to create twice.hprof: File exists",
-           "nghia": "Tệp cũ còn đó thì JVM không ghi đè. Trỏ `HeapDumpPath` vào một thư mục."
+           "nghia": "Tệp cũ còn đó thì JVM không ghi đè. Trỏ `HeapDumpPath` vào một thư mục để tên có số PID. Trong container PID thường trùng nhau, nên phải dời tệp cũ đi trước khi khởi động lại."
           }
          ]
         }
@@ -14827,7 +14827,7 @@
           {
            "v": "xa",
            "t": "Unable to create twice.hprof: File exists",
-           "nghia": "The JVM never overwrites. Point `HeapDumpPath` at a folder."
+           "nghia": "The JVM never overwrites. Point `HeapDumpPath` at a folder so the name carries the PID. In a container the PID is usually the same each time, so move the old file away before restarting."
           }
          ]
         }

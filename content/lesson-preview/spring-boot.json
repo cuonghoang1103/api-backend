@@ -11704,7 +11704,7 @@
           {
            "v": "tu",
            "t": "null",
-           "nghia": "Không nhắc tới: giữ nguyên."
+           "nghia": "Không nhắc tới: giữ nguyên. Chỉ lớp có setter mới phân biệt được; với record, trường vắng mặt cũng thành `Optional.empty()` và ghi chú bị xoá nhầm."
           },
           {
            "v": "xa",
@@ -11820,7 +11820,7 @@
           {
            "v": "tu",
            "t": "null",
-           "nghia": "Not mentioned: keep it."
+           "nghia": "Not mentioned: keep it. Only a class with setters can tell: in a record a missing field also becomes `Optional.empty()`, and the note is wiped by mistake."
           },
           {
            "v": "xa",
@@ -12012,14 +12012,14 @@
       "vi": "Hibernate chỉ ghi theo phía này."
      },
      {
-      "hoi": "Gỡ lượt đặt khỏi danh sách của phòng mà cơ sở dữ liệu không đổi. Vì sao?",
+      "hoi": "Quan hệ không khai `orphanRemoval`. Gỡ lượt đặt khỏi danh sách của phòng mà cơ sở dữ liệu không đổi. Vì sao?",
       "dapAn": [
        "Danh sách là phía nghịch đảo, phải `setLab(null)`",
        "Lỗi Hibernate",
        "Hibernate chỉ ghi khi gọi `save` cho từng phần tử của danh sách"
       ],
       "dung": 0,
-      "vi": "Viết một hàm nhỏ sửa cả hai phía."
+      "vi": "Viết một hàm nhỏ sửa cả hai phía. Còn nếu khai `orphanRemoval = true` thì gỡ khỏi danh sách là xoá luôn dòng đó."
      },
      {
       "hoi": "`@ManyToMany` nên dùng `List` hay `Set`?",
@@ -12143,14 +12143,14 @@
       "vi": "Hibernate only writes from this side."
      },
      {
-      "hoi": "You remove a booking from the lab's list and nothing changes in the database. Why?",
+      "hoi": "The relation has no `orphanRemoval`. You remove a booking from the lab's list and nothing changes in the database. Why?",
       "dapAn": [
        "The list is the inverse side, you must call `setLab(null)`",
        "A Hibernate bug",
        "Hibernate only writes when you `save` each item of the list again"
       ],
       "dung": 0,
-      "vi": "Write a small method that updates both sides."
+      "vi": "Write a small method that updates both sides. With `orphanRemoval = true`, taking it off the list deletes the row."
      },
      {
       "hoi": "`@ManyToMany`: `List` or `Set`?",
@@ -12964,7 +12964,7 @@
   "sb-8-2-viet-migration": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Bạn chỉ thêm một dòng chú thích vào `V1`, và ứng dụng không khởi động nữa. Còn tệp viết thiếu một dấu gạch dưới thì bị bỏ qua mà không ai báo lỗi. Flyway chặt ở chỗ này và lặng lẽ ở chỗ kia.",
+    "cauHoi": "Bạn chỉ thêm một dòng chú thích vào `V1`, và ứng dụng không khởi động nữa. Còn tệp viết thiếu một dấu gạch dưới thì bị bỏ qua mà không có lỗi nào. Flyway chặt ở chỗ này và lặng lẽ ở chỗ kia.",
     "moXe": {
      "nhan": "Đọc thông báo",
      "tieuDe": "Ba thông báo của Flyway",
@@ -13047,7 +13047,7 @@
           {
            "v": "xa",
            "t": "v4__add_floor.sql",
-           "nghia": "Chữ `v` thường. Mặc định cả hai bị bỏ qua, chỉ khi bật kiểm tên mới báo."
+           "nghia": "Chữ `v` thường. Mặc định cả hai bị bỏ qua, chỉ có một dòng INFO không nói tệp nào. Bật kiểm tên thì mới thấy tên tệp."
           }
          ]
         },
@@ -13213,7 +13213,7 @@
           {
            "v": "xa",
            "t": "v4__add_floor.sql",
-           "nghia": "A small `v`. By default both are skipped. You must turn name checking on to hear about it."
+           "nghia": "A small `v`. By default both are skipped with one INFO line that does not name the file. Turn name checking on to see which."
           }
          ]
         },
@@ -13372,7 +13372,7 @@
           {
            "v": "ok",
            "t": "repeatable",
-           "nghia": "Không có số, chạy sau cùng, và chạy lại mỗi khi nội dung đổi."
+           "nghia": "Không có số, chạy sau cùng trong mỗi lần khởi động, và chạy lại mỗi khi nội dung đổi. Hai dòng ở đây là hai lần khởi động khác nhau."
           },
           {
            "v": "ok",
@@ -13407,14 +13407,14 @@
       "vi": "Và ai đọc được mã nguồn cũng biết mật khẩu."
      },
      {
-      "hoi": "Đổi giá trị placeholder rồi khởi động lại. Dữ liệu cũ có đổi không?",
+      "hoi": "Một migration có số dùng placeholder. Đổi giá trị rồi khởi động lại, dữ liệu cũ có đổi không?",
       "dapAn": [
        "Có, Flyway chạy lại tệp có giá trị mới",
        "Báo lỗi",
        "Không, migration đó đã chạy rồi"
       ],
       "dung": 2,
-      "vi": "Checksum tính trên tệp gốc nên Flyway thấy không có gì mới."
+      "vi": "Với tệp V, checksum tính trên tệp gốc nên Flyway thấy không có gì mới. Tệp R thì khác: checksum tính sau khi thay giá trị, nên nó chạy lại."
      }
     ]
    },
@@ -13492,7 +13492,7 @@
           {
            "v": "ok",
            "t": "repeatable",
-           "nghia": "No number, runs last, and runs again whenever it changes."
+           "nghia": "No number, runs last within each start, and runs again whenever it changes. The two lines here come from two separate starts."
           },
           {
            "v": "ok",
@@ -13527,14 +13527,14 @@
       "vi": "And anyone who can read the code knows the password."
      },
      {
-      "hoi": "You change a placeholder and restart. Does the old data change?",
+      "hoi": "A numbered migration uses a placeholder. You change the value and restart. Does the old data change?",
       "dapAn": [
        "Yes, Flyway runs the changed file again",
        "An error",
        "No, that migration has already run"
       ],
       "dung": 2,
-      "vi": "The checksum is taken from the raw file, so Flyway sees nothing new."
+      "vi": "For a V file the checksum is taken from the raw file, so Flyway sees nothing new. An R file is different: its checksum is taken after the value is filled in, so it runs again."
      }
     ]
    }
@@ -13592,6 +13592,12 @@
         },
         {
          "tu": "a",
+         "den": "r",
+         "nhan": "anonymous",
+         "dong": "AnonymousAuthenticationToken anonymousUser [ROLE_ANONYMOUS]"
+        },
+        {
+         "tu": "r",
          "den": "c",
          "nhan": "401",
          "ketQua": "hong",
@@ -13617,7 +13623,7 @@
          "dong": "[\"IOT-01\",\"NET-02\",\"AI-03\"]"
         }
        ],
-       "ketLuan": "Bị chặn ở lớp nào thì các lớp sau không hề biết. Muốn tìm lỗi, hãy hỏi: nó dừng ở đâu?"
+       "ketLuan": "Bị chặn ở lớp nào thì các lớp sau không hề biết. Muốn tìm lỗi, hãy hỏi: nó dừng ở đâu? Chưa đăng nhập vẫn qua được lớp Auth với tên ẩn danh, tới lớp luật mới bị chặn."
       }
      ]
     },
@@ -13705,6 +13711,12 @@
         },
         {
          "tu": "a",
+         "den": "r",
+         "nhan": "anonymous",
+         "dong": "AnonymousAuthenticationToken anonymousUser [ROLE_ANONYMOUS]"
+        },
+        {
+         "tu": "r",
          "den": "c",
          "nhan": "401",
          "ketQua": "hong",
@@ -13730,7 +13742,7 @@
          "dong": "[\"IOT-01\",\"NET-02\",\"AI-03\"]"
         }
        ],
-       "ketLuan": "Whoever stops the request, the guards behind never hear of it. To find a fault, ask where it stopped."
+       "ketLuan": "Whoever stops the request, the guards behind never hear of it. To find a fault, ask where it stopped. Without a login you still pass the Auth guard as anonymous, and the rules stop you."
       }
      ]
     },
@@ -13900,7 +13912,7 @@
        "Biết đã băm bằng gì, để sau này đổi thuật toán dần dần"
       ],
       "dung": 2,
-      "vi": "Người dùng đăng nhập lần tới thì băm lại bằng cách mới."
+      "vi": "Khai thêm một `UserDetailsPasswordService` thì lần đăng nhập tới Spring băm lại bằng cách mới. Không khai thì hash cũ nằm nguyên."
      }
     ]
    },
@@ -14034,7 +14046,7 @@
        "It says which algorithm was used, so you can move on gradually"
       ],
       "dung": 2,
-      "vi": "At the next login you hash again the new way."
+      "vi": "Declare a `UserDetailsPasswordService` and Spring hashes again the new way at the next login. Without it the old hash stays."
      }
     ],
     "dichTu": {
@@ -14858,7 +14870,7 @@
   "sb-9-6-phan-quyen-role": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Binh đăng nhập đàng hoàng, rồi huỷ lượt đặt của Lan bằng cách đổi một con số trong địa chỉ. \"Đã đăng nhập\" không có nghĩa là \"được phép\".",
+    "cauHoi": "Binh đăng nhập đàng hoàng, rồi huỷ lượt đặt của Lan bằng cách đổi một con số trong địa chỉ. \"Đã đăng nhập\" không có nghĩa là \"được phép\". Và ổ khoá `@PreAuthorize` chỉ là hình vẽ nếu bạn quên bật nó.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Ai được làm gì",
@@ -14936,7 +14948,7 @@
           {
            "v": "tu",
            "t": "@quyen.chuHoacAdmin",
-           "nghia": "\"Có phải chủ, hoặc admin không?\" Sai thì 403 trước khi mã của bạn chạy."
+           "nghia": "\"Có phải chủ, hoặc admin không?\" Sai thì 403 trước khi mã của bạn chạy. Phải đặt `@EnableMethodSecurity` trên một lớp cấu hình: thiếu nó thì annotation này bị bỏ qua, không báo gì."
           }
          ]
         },
@@ -14990,7 +15002,7 @@
        "Chưa, họ gọi thẳng API"
       ],
       "dung": 2,
-      "vi": "Ẩn nút là cho gọn. Kiểm quyền phải ở máy chủ."
+      "vi": "Ẩn nút là cho gọn. Kiểm quyền phải ở máy chủ, và phải thử: gọi API bằng một tài khoản không đủ quyền, đúng thì ra 403."
      },
      {
       "hoi": "Lượt đặt không tồn tại mà cũng trả 403 cho người lạ. Vì sao?",
@@ -15015,7 +15027,7 @@
     ]
    },
    "en": {
-    "cauHoi": "Binh logs in properly, then cancels Lan's booking by changing a number in the address. \"Logged in\" does not mean \"allowed\".",
+    "cauHoi": "Binh logs in properly, then cancels Lan's booking by changing a number in the address. \"Logged in\" does not mean \"allowed\". And the `@PreAuthorize` lock is only a drawing if you forget to switch it on.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "Who may do what",
@@ -15093,7 +15105,7 @@
           {
            "v": "tu",
            "t": "@quyen.chuHoacAdmin",
-           "nghia": "\"Owner, or admin?\" If not, 403 before your code runs."
+           "nghia": "\"Owner, or admin?\" If not, 403 before your code runs. Put `@EnableMethodSecurity` on a configuration class: without it this annotation is ignored and nothing warns you."
           }
          ]
         },
@@ -15147,7 +15159,7 @@
        "No, they can call the API"
       ],
       "dung": 2,
-      "vi": "Hiding is for tidiness. The check belongs on the server."
+      "vi": "Hiding is for tidiness. The check belongs on the server, and it has to be tried: call the API with an account that lacks the right and expect a 403."
      },
      {
       "hoi": "A booking that does not exist also returns 403 to strangers. Why?",

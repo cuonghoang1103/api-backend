@@ -20127,7 +20127,7 @@
           {
            "v": "ok",
            "t": "1",
-           "nghia": "\"Cùng đầu vào, mãi mãi cùng đầu ra\", nên tính một lần rồi dùng lại."
+           "nghia": "\"Cùng đầu vào, mãi mãi cùng đầu ra\", nên với đối số cố định thì tính một lần rồi dùng lại. Đưa một cột vào thì vẫn chạy cho từng dòng."
           }
          ]
         },
@@ -20198,14 +20198,14 @@
     },
     "cauHoi3": [
      {
-      "hoi": "Hàm chỉ đọc bảng, không ghi. Khai gì để nhanh mà vẫn đúng?",
+      "hoi": "Hàm chỉ đọc bảng, không ghi. Nhãn nào đúng?",
       "dapAn": [
        "STABLE",
        "VOLATILE",
        "IMMUTABLE"
       ],
       "dung": 0,
-      "vi": "Cùng đối số thì trong một câu lệnh kết quả không đổi, sang câu sau có thể đổi."
+      "vi": "Trong một câu lệnh kết quả không đổi, sang câu sau có thể đổi. Nhãn này cho phép dùng index khi so cột với kết quả hàm, nhưng đặt trong SELECT thì hàm vẫn chạy cho từng dòng."
      },
      {
       "hoi": "Muốn đánh index trên kết quả của hàm thì hàm phải thế nào?",
@@ -20274,7 +20274,7 @@
           {
            "v": "ok",
            "t": "1",
-           "nghia": "\"Same input, same output, for ever\", so once is enough."
+           "nghia": "\"Same input, same output, for ever\", so for a fixed argument once is enough. Pass a column and it still runs for every row."
           }
          ]
         },
@@ -20345,14 +20345,14 @@
     },
     "cauHoi3": [
      {
-      "hoi": "A function reads a table and writes nothing. Which label is fast and still correct?",
+      "hoi": "A function reads a table and writes nothing. Which label is right?",
       "dapAn": [
        "STABLE",
        "VOLATILE",
        "IMMUTABLE"
       ],
       "dung": 0,
-      "vi": "For the same arguments it stays put within a statement and may change in the next."
+      "vi": "The result holds within a statement and may change in the next. The label lets an index be used when a column is compared with the result, but in the SELECT list it still runs for every row."
      },
      {
       "hoi": "You want an index on a function's result. What must the function be?",
@@ -20421,7 +20421,7 @@
           {
            "v": "ok",
            "t": "3.9M",
-           "nghia": "Đã nén. Khôi phục được từng bảng, chạy song song được."
+           "nghia": "Đã nén. Khôi phục được từng bảng, và khôi phục song song được. Xuất song song thì chỉ dạng thư mục."
           }
          ]
         },
@@ -20556,7 +20556,7 @@
           {
            "v": "ok",
            "t": "3.9M",
-           "nghia": "Compressed. You can restore single tables and run in parallel."
+           "nghia": "Compressed. You can restore single tables, and restore in parallel. Only the directory format dumps in parallel."
           }
          ]
         },
@@ -21599,7 +21599,7 @@
           {
            "v": "xa",
            "t": "Msg 1222",
-           "nghia": "SQL Server mặc định bắt người đọc đứng đợi. PostgreSQL và MySQL cho đọc ngay bản cũ."
+           "nghia": "SQL Server mặc định bắt người đọc đứng đợi. Bài đặt hạn chờ 3 giây nên mới có lỗi này; không đặt thì đợi mãi. PostgreSQL và MySQL cho đọc ngay bản cũ."
           }
          ]
         },
@@ -21722,7 +21722,7 @@
           {
            "v": "xa",
            "t": "Msg 1222",
-           "nghia": "SQL Server makes readers wait by default. PostgreSQL and MySQL show the old version at once."
+           "nghia": "SQL Server makes readers wait by default. The lesson sets a 3-second limit, hence the error; without one it waits for ever. PostgreSQL and MySQL show the old version at once."
           }
          ]
         },

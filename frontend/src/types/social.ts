@@ -11,6 +11,8 @@ export interface MusicTrackMini {
   coverImage?: string | null;
   audioUrl?: string | null;
   durationSeconds?: number | null;
+  /** Bài của trang nhạc mà người xem chưa được nghe — máy chủ không gửi tên, bìa, link. */
+  khoa?: boolean;
 }
 
 export interface SocialAuthor {

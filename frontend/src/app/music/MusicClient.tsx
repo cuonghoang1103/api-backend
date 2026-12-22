@@ -12,9 +12,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Headphones, RefreshCw, Maximize2, AlertTriangle, Keyboard } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
-import { useMusicAccess } from '@/hooks/useMusicAccess';
 import ClientOnly from '@/components/providers/ClientOnly';
 import CyberBackground from '@/components/music/CyberBackground';
 import CyberPlayer from '@/components/music/CyberPlayer';
@@ -110,16 +107,6 @@ export default function CyberMusicPage() {
   // hiện một khung. Từ xl trở lên cả hai khung luôn hiện.
   const [mobilePane, setMobilePane] = useState<'list' | 'player'>('list');
 
-  // Quyền vào trang (ADMIN_ONLY | SPECIFIC | EVERYONE) — mất quyền giữa chừng thì socket đổi cờ và trang tự rời.
-  const router = useRouter();
-  const { hasAccess, isLoading: accessLoading } = useMusicAccess();
-  useEffect(() => {
-    if (!accessLoading && !hasAccess) {
-      toast.error('Bạn không có quyền truy cập trang nhạc');
-      router.replace('/');
-    }
-  }, [accessLoading, hasAccess, router]);
-
   // Chỉ thư viện THƯỜNG (REMIX nằm ở /music/remix). `all`: nạp hết các trang — máy chủ chặn 100 bài/trang.
   const { data, isLoading, isError, refetch } = useTracks({ size: 100, category: 'NORMAL', all: true });
 
@@ -178,7 +165,6 @@ export default function CyberMusicPage() {
   }, [refetch]);
 
   if (!isMounted) return <CyberShell />;
-  if (accessLoading || !hasAccess) return <CyberShell />;
 
   const showEmpty = !isLoading && !isError && storeTracks.length === 0;
 

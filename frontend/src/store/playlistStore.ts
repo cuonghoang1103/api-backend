@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { toast } from 'sonner';
 import type { Track } from '@/types';
 import { getQueryClient } from '@/lib/queryClient';
+import { getMediaUrl } from '@/lib/utils';
 
 // Keep the TanStack-driven playlist UI (PlaylistSection / PlaylistView on
 // the /music page) in sync after a store mutation. The list key is
@@ -58,7 +59,7 @@ function parseTrack(raw: any): Track {
       typeof raw.durationSeconds === 'number'
         ? `${Math.floor(raw.durationSeconds / 60)}:${String(raw.durationSeconds % 60).padStart(2, '0')}`
         : String(raw.duration ?? '0:00'),
-    audioUrl: raw.audioUrl ?? '',
+    audioUrl: getMediaUrl(raw.localPath, raw.audioUrl, raw.id),
     coverImage: raw.coverImage ?? '',
   };
 }

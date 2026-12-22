@@ -16,10 +16,10 @@ function syncPlaylistStore() {
 // ─── API fetch helpers ────────────────────────────────────────────────────────
 
 async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
-    ...options,
-    credentials: 'include',
-  });
+  const goi = () => fetch(url, { ...options, credentials: 'include' });
+  let res = await goi();
+  // JWT 24 giờ hết hạn ⇒ gia hạn một lần rồi gọi lại (cổng nhạc trả 401 thay vì coi như khách).
+  if (res.status === 401 && (await import('@/lib/hetPhien').then((m) => m.lamMoiPhien())) === 'ok') res = await goi();
   if (!res.ok) {
     const err = await res.json().catch(() => ({ message: `HTTP ${res.status}` }));
     throw Object.assign(new Error(err.message || `HTTP ${res.status}`), { status: res.status });

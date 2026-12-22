@@ -20,6 +20,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { linkCoVe } from '@/lib/veNhac';
 import { Search, Play, Pause, X, Check, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { publicSongsApi, musicApi, type AdminSong } from '@/lib/api';
@@ -168,7 +169,7 @@ export default function MusicPickerModal({ open, onClose, onPick }: MusicPickerM
       setPreviewingId(null);
       return;
     }
-    audioRef.current.src = row.audioUrl!;
+    audioRef.current.src = linkCoVe(row.audioUrl!);
     audioRef.current.currentTime = 0;
     audioRef.current.play().then(() => {
       setPreviewingId(row.id);

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import CongTrangNhac from '@/components/music/CongTrangNhac';
 import './nhac.css';
 
 // Metadata-only layout (SEO audit 2026-07-05). The page itself is a client
@@ -8,10 +9,11 @@ import './nhac.css';
 export const metadata: Metadata = {
   title: 'Nhạc',
   alternates: { canonical: 'https://cuongthai.com/music' },
-  description:
-    'Nghe nhạc trên CuongThai — thư viện chung, playlist, bài đã thích, lời bài hát, remix, nghe cùng nhau; dán link YouTube để mở đúng bài.',
+  description: 'Trang nhạc của CuongThai, dành cho thành viên.',
+  // Trang sau cổng quyền ⇒ không cho máy tìm kiếm lập chỉ mục (đã bỏ khỏi sitemap).
+  robots: { index: false, follow: false },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <CongTrangNhac>{children}</CongTrangNhac>;
 }

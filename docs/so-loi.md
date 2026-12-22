@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
+- **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
+- **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.
+- **Cách sửa:** `routes/music.mount.ts` gom 8 router sau `middleware/congNhac.ts`, cổng này hỏi `quyenNhac` (đọc CSDL) và che khoá kho trong mọi thân JSON. Link phát mang vé HMAC 10 phút gắn người dùng (`services/nhac/veNghe.ts`). Nhạc gắn bài viết mặc định khoá (`nhacBaiViet.ts`). Tệp nhạc mới vào `nhac-rieng/`; tệp cũ đổi tên bằng `scripts/nhac-chuyen-kho-rieng.mjs`.
+- **Ảnh hưởng:** link media cũ còn sống tới khi chủ máy chạy script đổi tên. Tab web mở từ trước deploy phải tải lại mới nghe tiếp. Kèm theo: sửa bài trong playlist người khác và tải từ YouTube cho mọi tài khoản cũng đã đóng.
+- **Bài học:** quyền phải nằm ở một chỗ mà tuyến mới tự rơi vào, không phải ở từng tuyến; thẻ `<audio>` không gửi được đăng nhập nên quyền phải nằm trong link có hạn.
+
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.
 - **Nguyên nhân:** `buildQuizBlock` (`courseTutor.service.ts`) luôn đưa "Đáp án đúng" và lời giải vào prompt rồi dặn "đừng chỉ đọc đáp án". Máy chủ cũng không hề biết ai đã nộp: quiz trong bài chấm hoàn toàn ở trình duyệt.

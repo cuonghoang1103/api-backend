@@ -1,8 +1,9 @@
 /** Giao diện mới / cũ của khoá ngôn ngữ. Chạy từ gốc repo: npx tsx --test frontend/src/lib/voGiaoDien.test.ts */
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { THUOC_TINH_CHO, bootScript, chonVo, datRieng, docRieng, macDinhTu } from './voGiaoDien';
+import { MAC_DINH_KHOA, THUOC_TINH_CHO, bootScript, chonVo, datRieng, docRieng, macDinhTu } from './voGiaoDien';
 import { docBaiLam, ghiBaiLam } from '../components/sach-hoc/nhoBaiLam';
 
 class Kho { m = new Map<string, string>(); getItem(k: string) { return this.m.get(k) ?? null; } setItem(k: string, v: string) { this.m.set(k, String(v)); } removeItem(k: string) { this.m.delete(k); } }
@@ -21,6 +22,16 @@ test('giá trị lạ ở tầng nào thì bỏ qua tầng đó, không chặn t
   assert.equal(chonVo({ url: null, rieng: 1, macDinh: {} }), 'moi');
   for (const d of [null, undefined, 'x', {}, { voKhoa: null }, { voKhoa: { nhat: 'v3' } }, { voKhoa: { anh: 'cu' } }]) assert.equal(macDinhTu(d, 'nhat'), 'moi');
   assert.equal(macDinhTu({ voKhoa: { nhat: 'cu' } }, 'nhat'), 'cu');
+});
+
+test('mặc định theo khoá: tiếng Nhật bản mới, tiếng Anh bản cũ cho tới khi duyệt; admin đặt thì theo admin', () => {
+  for (const d of [null, {}, { voKhoa: {} }, { voKhoa: { anh: 'v3' } }]) assert.equal(macDinhTu(d, 'anh'), 'cu');
+  assert.equal(macDinhTu({ voKhoa: { anh: 'moi' } }, 'anh'), 'moi');
+  assert.equal(macDinhTu(null, 'nhat'), 'moi');
+  assert.equal(chonVo({ url: 'moi', macDinh: macDinhTu(null, 'anh') }), 'moi', '?vo=moi xem được bản mới');
+  // Mặc định ở trang và ở máy chủ phải khớp (đọc chữ, không import: backend kéo theo Prisma).
+  const mayChu = readFileSync('src/services/giaoDien/giaoDienWeb.ts', 'utf8').match(/voKhoa: \{ ([^}]+) \}, capNhat/)![1];
+  assert.equal(mayChu, Object.entries(MAC_DINH_KHOA).map(([k, v]) => `${k}: '${v}'`).join(', '));
 });
 
 test('đổi qua đổi lại không đụng tiến độ, lịch, điểm, đáp án đã nhớ', () => {

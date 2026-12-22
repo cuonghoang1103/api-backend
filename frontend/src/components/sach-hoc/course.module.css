@@ -2380,3 +2380,9 @@
   .root[data-khung] .barTitle { font-size: 14px; }
   .root[data-khung] .rateBtn { min-width: 40px; min-height: 32px; }
 }
+
+/* Thanh tiến độ bài nghe: chỉ vẽ trong vỏ trang bài mới (VoMoiCtx). */
+.ngheThanh { height: 8px; margin-top: 12px; padding: 2px; background: var(--lh-ink); }
+.ngheThanh i { display: block; height: 100%; background: var(--vo-to, var(--lh-accent)); transition: width 0.3s linear; }
+/* Trang tổng quan tràn màn không có cột gia sư ⇒ ngăn kéo gia sư hiện ở mọi cỡ màn. */
+.tutorSheet.luonHien, .scrim.luonHien { display: block; }

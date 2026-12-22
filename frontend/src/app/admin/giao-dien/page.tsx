@@ -14,7 +14,7 @@ import { toast } from 'sonner';
 import { CalendarDays, Check, Flower2, Languages, Leaf, Loader2, Palette, Snowflake, Sun } from 'lucide-react';
 import { PageHeader, Section } from '@/components/admin/ui';
 import { datNenAdminTam, type GiaoDienWeb, type NenAdmin } from '@/components/admin/shell/useNenAdmin';
-import { KHOA_DA_CO_BAN_MOI, TEN_KHOA_VO, type Vo } from '@/lib/voGiaoDien';
+import { KHOA_DA_CO_BAN_MOI, MAC_DINH_KHOA, TEN_KHOA_VO, type Vo } from '@/lib/voGiaoDien';
 import { CAC_CHU_DE, TEN_CHU_DE, TEN_MUA, giaiMua, type ChuDe } from '@/lib/chuDeMua/logic';
 
 const CanvasXemTruoc = dynamic(() => import('@/components/chuDeMua/CanvasXemTruoc'), { ssr: false });
@@ -119,7 +119,7 @@ export default function GiaoDienAdminPage() {
                 <span className="text-[15px] font-bold text-[var(--a-text)]">{TEN_KHOA_VO[k]}</span>
                 <span className="flex gap-2">
                   {CAC_VO.map((v) => {
-                    const chon = (g.voKhoa?.[k] ?? 'moi') === v.id;
+                    const chon = (g.voKhoa?.[k] ?? MAC_DINH_KHOA[k]) === v.id;
                     return (
                       <button key={v.id} type="button" aria-pressed={chon} disabled={dangLuu} onClick={() => { if (!chon) void luu({ voKhoa: { [k]: v.id } }); }}
                         className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 text-[14.5px] font-semibold ${chon ? 'border-[var(--a-accent)] text-[var(--a-text)] ring-2 ring-[var(--a-accent)]' : 'border-[var(--a-border)] text-[var(--a-text-2)] hover:border-[var(--a-border-strong)]'}`}>

@@ -26,3 +26,6 @@ export const useTutor = () => useContext(TutorCtx);
 import type { Course } from './course';
 export const CourseCtx = createContext<Course | null>(null);
 export const useCourse = () => useContext(CourseCtx);
+
+/** true = khối đang nằm trong vỏ trang bài mới (components/sach-hoc/vo): bài nghe hiện thanh tiến độ và lời thoại sáng theo tiếng. */
+export const VoMoiCtx = createContext(false);

@@ -1,0 +1,25 @@
+/* Áo "bàn đĩa than" của trang bài: chỉ đặt biến --vo-* và vật trang trí. Bố cục ở components/sach-hoc/vo/vo.module.css. */
+.ao {
+  --vo-phong: var(--phong-dia, 'Arial Narrow', Arial, sans-serif);
+  --vo-tay: var(--phong-tay, 'Bradley Hand', 'Segoe Print', cursive);
+  --vo-ban: radial-gradient(1000px 700px at 16% 40px, rgba(255, 214, 160, 0.26), transparent 70%), url(./anh/ban.webp) 50% 0/1300px 1300px;
+  --vo-ban-mau: #3a2114;
+  --vo-giay: url(./anh/giay_nen.webp);
+  --vo-giay-mau: #f2ece8;
+  --vo-muc: #1c1310;
+  --vo-muc-2: #4d3b32;
+  --vo-ke: rgba(40, 20, 10, 0.3);
+  --vo-do: #a8270d;
+  --vo-to: #ffd83a;
+  --vo-vang: #ffd23a;
+  --vo-hong: #efa5b4;
+  --vo-cam: #c02f11;
+  --vo-xanh: #1b5c33;
+  --vo-nhan: linear-gradient(180deg, #3a3331, #171211 18%, #1d1716 80%, #0b0807);
+  --vo-nhan-do: linear-gradient(180deg, #d14a2c, #b92a0f 18%, #b92a0f 80%, #8a1c08);
+  --vo-bia: linear-gradient(#dcb77d, #c99d5a);
+  --vo-bia-chu: #2f1b0b;
+  --vo-chu-ban: #ffe8cc;
+}
+.biaTo { display: block; transform: rotate(-2deg); }
+.diaNho { display: block; width: 100%; aspect-ratio: 1; background: url(./anh/dia_nho.webp) 50%/contain no-repeat; }

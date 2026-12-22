@@ -246,6 +246,12 @@ export function dangPhatTieng(): boolean {
   try { return !!window.speechSynthesis?.speaking; } catch { return false; }
 }
 
+/** Đang phát tới đâu trong tệp hiện tại (0–1) — tô chữ chạy theo tiếng. null khi không phát hoặc đang dùng giọng trình duyệt. */
+export function phanDaPhat(): number | null {
+  if (!audio || audio.ended || !Number.isFinite(audio.duration) || audio.duration <= 0) return null;
+  return Math.min(1, audio.currentTime / audio.duration);
+}
+
 /* Rời trang, ẩn tab trình duyệt: dừng — không để tiếng chạy khi người học đã đi chỗ khác. */
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', () => stopAudio());

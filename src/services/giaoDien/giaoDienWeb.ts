@@ -22,7 +22,7 @@ export type VoKhoa = Record<(typeof KHOA_CO_VO)[number], (typeof VO_HOP_LE)[numb
 export interface GiaoDienWeb { chuDeMacDinh: ChuDeWeb; epTatCa: boolean; nenAdmin: NenAdmin; voKhoa: VoKhoa; capNhat: string | null }
 
 const KHOA = 'giao_dien_web';
-export const GIAO_DIEN_MAC_DINH: GiaoDienWeb = { chuDeMacDinh: 'macDinh', epTatCa: false, nenAdmin: 'nau', voKhoa: { nhat: 'moi', anh: 'moi', trung: 'moi' }, capNhat: null };
+export const GIAO_DIEN_MAC_DINH: GiaoDienWeb = { chuDeMacDinh: 'macDinh', epTatCa: false, nenAdmin: 'nau', voKhoa: { nhat: 'moi', anh: 'cu', trung: 'moi' }, capNhat: null }; // anh: 'cu' tới khi chủ web duyệt bản mới (khớp MAC_DINH_KHOA ở frontend/src/lib/voGiaoDien.ts)
 
 let dem: { v: GiaoDienWeb; luc: number } | null = null;
 const DEM_MS = 60_000;
@@ -33,7 +33,7 @@ export function chuanHoaGiaoDien(raw: unknown, capNhat: string | null = null): G
   const cd = CHU_DE_HOP_LE.includes(o.chuDeMacDinh as ChuDeWeb) ? (o.chuDeMacDinh as ChuDeWeb) : GIAO_DIEN_MAC_DINH.chuDeMacDinh;
   const na = NEN_ADMIN_HOP_LE.includes(o.nenAdmin as NenAdmin) ? (o.nenAdmin as NenAdmin) : GIAO_DIEN_MAC_DINH.nenAdmin;
   const vo = (o.voKhoa && typeof o.voKhoa === 'object' ? o.voKhoa : {}) as Record<string, unknown>;
-  const voKhoa = Object.fromEntries(KHOA_CO_VO.map((k) => [k, vo[k] === 'cu' ? 'cu' : 'moi'])) as VoKhoa;
+  const voKhoa = Object.fromEntries(KHOA_CO_VO.map((k) => [k, VO_HOP_LE.includes(vo[k] as never) ? vo[k] : GIAO_DIEN_MAC_DINH.voKhoa[k]])) as VoKhoa;
   return { chuDeMacDinh: cd, epTatCa: o.epTatCa === true && cd !== 'macDinh', nenAdmin: na, voKhoa, capNhat };
 }
 

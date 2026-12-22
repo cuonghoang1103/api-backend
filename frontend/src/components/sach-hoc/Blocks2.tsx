@@ -5,7 +5,7 @@
  * AI chấm, biểu đồ Task 1, luyện nói có ghi âm. Tách khỏi Blocks.tsx để mỗi
  * tệp giữ được một việc — Blocks.tsx là phần "sách" (lý thuyết + bài tập).
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Play, Square, Eye, EyeOff, Mic, Volume2, Sparkles, RotateCcw } from 'lucide-react';
 import api from '@/lib/api';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
@@ -15,7 +15,7 @@ import { dungLoiDan } from './nghe';
 import { DemDocCau } from './DemDocCau';
 import dynamic from 'next/dynamic';
 import { Inline, Kj } from './Blocks';
-import { useCourse, useTutor } from './tutorContext';
+import { useCourse, useTutor, VoMoiCtx } from './tutorContext';
 import { useBanNho } from './nhoBaiLam';
 import HandEssay from './HandEssay';
 import WriteBlock from './WriteBlock';
@@ -143,6 +143,7 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
   const [plays, setPlays] = useState(0);
   const [show, setShow] = useState(false);
   const [line, setLine] = useState<number | null>(null);
+  const voMoi = useContext(VoMoiCtx);
   // Người thứ hai cùng giới ⇒ giọng thứ hai (tachGiong).
   const giongNghe = useMemo(() => tachGiong(b.lines.map((l) => l.voice), b.lines.map((l) => l.who)), [b.lines]);
   /** Đang ở đâu trong băng: lời dẫn đầu / hội thoại / lời kết (chỉ khi có `b.dan`). */
@@ -156,8 +157,9 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
     const bai = b.lines.map((l, i) => ({ text: l.text, voice: giongNghe[i] }));
     const { mo, ket } = b.dan ? dungLoiDan({ ...b.dan, tieuDe: b.title }) : { mo: [], ket: [] };
     const all: Clip[] = [...mo, ...bai, ...ket];
-    play(all, () => { setPlaying(false); setDoan(null); setCho(null); }, {
+    play(all, () => { setPlaying(false); setDoan(null); setCho(null); if (voMoi) setLine(null); }, {
       onClip: (i) => {
+        if (voMoi) setLine(i >= mo.length && i < mo.length + bai.length ? i - mo.length : null);
         setDoan(i < mo.length ? 'mo' : i < mo.length + bai.length ? 'bai' : 'ket');
         setCho(all[i].pauseMs ? Date.now() + all[i].pauseMs! : null);
       },
@@ -193,6 +195,11 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
               <button type="button" className={s.btnGhost} onClick={skipClip}>⏭ Bỏ qua đoạn này</button>
             </>
           )}
+        </div>
+      )}
+      {voMoi && (
+        <div className={s.ngheThanh} role="progressbar" aria-label="Tiến độ bài nghe" aria-valuemin={0} aria-valuemax={b.lines.length} aria-valuenow={line === null ? 0 : line + 1}>
+          <i style={{ width: `${line === null ? 0 : ((line + 1) / b.lines.length) * 100}%` }} />
         </div>
       )}
       <button type="button" className={s.linkBtn} onClick={() => setShow(!show)} style={{ marginTop: 10 }}>

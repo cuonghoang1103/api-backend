@@ -3,7 +3,7 @@
  * Dùng chung cho tiếng Nhật, Anh, Trung. Hai bản chỉ khác cách vẽ: nội dung, tiến độ, lịch, đáp án là MỘT.
  *
  * Thứ tự: `?vo=cu|moi` trên URL (ghi nhớ luôn) → lựa chọn của người học trên máy → mặc định chung do admin đặt
- * (/admin/giao-dien) → 'moi'. Giá trị lạ ở bất kỳ tầng nào thì bỏ qua tầng đó.
+ * (/admin/giao-dien) → MAC_DINH_KHOA. Giá trị lạ ở bất kỳ tầng nào thì bỏ qua tầng đó.
  *
  * Tệp này THUẦN (không React). Hook: lib/useVoGiaoDien.ts. Phần máy chủ: components/language/vo/NenVoGiaoDien.tsx.
  * Thêm một khoá: bọc layout của khoá bằng NenVoGiaoDien, gọi hook ở trang, thêm mã khoá vào KHOA_DA_CO_BAN_MOI.
@@ -13,7 +13,12 @@ export type KhoaVo = 'nhat' | 'anh' | 'trung';
 
 export const TEN_KHOA_VO: Record<KhoaVo, string> = { nhat: 'Tiếng Nhật', anh: 'Tiếng Anh', trung: 'Tiếng Trung' };
 /** Khoá nào thật sự có hai bản thì mới hiện ô chọn ở trang admin. */
-export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat'];
+export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh'];
+/**
+ * Bản dùng khi admin chưa đặt gì. Tiếng Anh để 'cu' cho tới khi chủ web duyệt bản mới (mới xong Ngày 1): xem thử bằng `?vo=moi`.
+ * Phải khớp GIAO_DIEN_MAC_DINH.voKhoa ở src/services/giaoDien/giaoDienWeb.ts.
+ */
+export const MAC_DINH_KHOA: Record<KhoaVo, Vo> = { nhat: 'moi', anh: 'cu', trung: 'moi' };
 export const khoaLuu = (khoa: KhoaVo) => `ct-vo-${khoa}`;
 
 export const docGiaTri = (v: unknown): Vo | null => (v === 'moi' || v === 'cu' ? v : null);
@@ -22,10 +27,10 @@ export function chonVo(x: { url?: unknown; rieng?: unknown; macDinh?: unknown })
   return docGiaTri(x.url) ?? docGiaTri(x.rieng) ?? docGiaTri(x.macDinh) ?? 'moi';
 }
 
-/** Mặc định chung của một khoá trong câu trả lời `GET /api/v1/giao-dien`. Hỏng hay thiếu ⇒ 'moi'. */
+/** Mặc định chung của một khoá trong câu trả lời `GET /api/v1/giao-dien`. Hỏng hay thiếu ⇒ MAC_DINH_KHOA. */
 export function macDinhTu(data: unknown, khoa: KhoaVo): Vo {
   const vo = (data as { voKhoa?: Partial<Record<KhoaVo, unknown>> } | null | undefined)?.voKhoa;
-  return docGiaTri(vo?.[khoa]) ?? 'moi';
+  return docGiaTri(vo?.[khoa]) ?? MAC_DINH_KHOA[khoa];
 }
 
 /* ── Lựa chọn của người học trên máy này ── */

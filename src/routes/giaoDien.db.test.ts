@@ -55,7 +55,7 @@ describe('Giao diện mới / cũ của khoá', { skip: process.env.WORK_DB_TEST
     const r = await goi('GET', '/');
     assert.equal(r.status, 200);
     assert.equal(r.cache, 'public, max-age=60');
-    assert.deepEqual(r.data?.voKhoa, { nhat: 'moi', anh: 'moi', trung: 'moi' });
+    assert.deepEqual(r.data?.voKhoa, { nhat: 'moi', anh: 'cu', trung: 'moi' });
   });
 
   it('chỉ admin đổi được', async () => {
@@ -68,9 +68,9 @@ describe('Giao diện mới / cũ của khoá', { skip: process.env.WORK_DB_TEST
     assert.equal((await goi('PUT', '/admin', 'admin', { nenAdmin: 'xanh' })).status, 200);
     const r = await goi('PUT', '/admin', 'admin', { voKhoa: { nhat: 'cu' } });
     assert.equal(r.status, 200);
-    assert.deepEqual([r.data?.voKhoa, r.data?.nenAdmin], [{ nhat: 'cu', anh: 'moi', trung: 'moi' }, 'xanh']);
+    assert.deepEqual([r.data?.voKhoa, r.data?.nenAdmin], [{ nhat: 'cu', anh: 'cu', trung: 'moi' }, 'xanh']);
     assert.equal((await goi('PUT', '/admin', 'admin', { voKhoa: { nhat: 'v2' } })).status, 400);
     _xoaDemGiaoDien();
-    assert.deepEqual((await goi('GET', '/')).data?.voKhoa, { nhat: 'cu', anh: 'moi', trung: 'moi' });
+    assert.deepEqual((await goi('GET', '/')).data?.voKhoa, { nhat: 'cu', anh: 'cu', trung: 'moi' });
   });
 });

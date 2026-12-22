@@ -4,7 +4,7 @@
  */
 .tu {
   position: relative; isolation: isolate; container: tu / inline-size; overflow: hidden; background: #1d0c08; color: #2a0f08;
-  font-family: 'Be Vietnam Pro', var(--phong-han, serif), sans-serif; font-size: 18px; font-weight: 500; line-height: 1.4;
+  font-family: 'Be Vietnam Pro', Inter, var(--phong-han, serif), sans-serif; font-size: 18px; font-weight: 500; line-height: 1.4;
 }
 .tu [lang='zh'], .chuNgan { font-family: var(--phong-han), 'Noto Serif SC', 'Songti SC', serif; font-weight: 700; }
 .tu button { touch-action: manipulation; }
@@ -45,6 +45,7 @@
 .ngan[data-tiep] > button { box-shadow: 0 0 0 3px #ffd77a inset, 0 0 26px rgba(255, 205, 110, 0.55); }
 .soNgan { position: absolute; left: 5.5%; top: 9%; pointer-events: none; font-style: normal; font-size: clamp(13px, 13cqh, 19px); font-weight: 700; line-height: 1; color: #ffe0a0; text-shadow: 0 1px 2px #3b0a02, 0 0 3px #3b0a02; }
 .nhanNgan { position: absolute; left: 23.5%; top: 14.5%; width: 53%; height: 52.2%; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; color: #22100b; }
+.pinNgan, .amNghia { font-family: Inter, sans-serif; }
 .pinNgan { font-size: max(12.5px, 11.5cqh); font-weight: 600; line-height: 1; }
 .chuNgan { font-size: 35cqh; line-height: 1.08; }
 .chuNgan[data-to] { font-size: 45cqh; }
@@ -148,7 +149,8 @@
 
 /* Máy tính bảng: ngăn nhỏ quá thì bỏ pinyin trên nhãn, giữ chữ; ngăn kéo ra được cao hơn căn phòng. */
 @media (min-width: 761px) and (max-width: 1100px) {
-  .pinNgan { display: none; }
+  .pinNgan, .amNghia { font-family: Inter, sans-serif; }
+.pinNgan { display: none; }
   .chuNgan { font-size: 42cqh; }
   .loi { top: 2.5%; }
   .loi .giay { font-size: 14.5px; }
@@ -159,11 +161,14 @@
   .xa { justify-content: center; }
   .xa > div { justify-content: center; }
   .the { padding-inline: 13px; font-size: 15.5px; }
+  .xa .the { padding-inline: 10px; font-size: 14.5px; }
+  .xa, .xa > div { gap: 8px 7px; }
   .phong { aspect-ratio: 880 / 2463; }
   .may { transform-origin: var(--gd, 50% 50%); }
   .may[data-gan] { transform: scale(2.3); }
   .ngan { left: var(--xd); top: var(--yd); width: 26.882%; height: 7.632%; }
-  .pinNgan { font-size: 13px; }
+  .pinNgan, .amNghia { font-family: Inter, sans-serif; }
+.pinNgan { font-size: 13px; }
   .chuNgan { font-size: 33cqh; }
   .soNgan { left: 6%; top: 10%; font-size: 14px; }
   .cuaSo { display: none; }

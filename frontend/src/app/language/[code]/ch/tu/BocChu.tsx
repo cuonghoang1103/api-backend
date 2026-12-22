@@ -13,7 +13,7 @@ import s from './luyen.module.css';
 
 type Buoc = 'chon' | 'viet' | 'xong';
 
-export function BocChu({ lessons, onVe }: { lessons: Lesson[]; onVe: () => void }) {
+export function BocChu({ lessons, xong }: { lessons: Lesson[]; xong: { ten: string; mo: () => void } }) {
   const ds = useMemo(() => chuBoc(lessons), [lessons]);
   const [i, setI] = useState(0);
   const [lay, setLay] = useState<string[]>([]);
@@ -76,7 +76,7 @@ export function BocChu({ lessons, onVe }: { lessons: Lesson[]; onVe: () => void 
           )}
         </div>
         <div className={s.loi} aria-live="polite">
-          {buoc !== 'chon' && <b className={s.pin}>{c.pin}</b>}
+          {buoc !== 'chon' && <b className={s.pin}>{c.pin} </b>}
           <p>
             {buoc === 'chon'
               ? truot ? `Chưa đúng: ${lay[0]} và ${lay[1]} không ra chữ này.`
@@ -95,7 +95,7 @@ export function BocChu({ lessons, onVe }: { lessons: Lesson[]; onVe: () => void 
           {buoc === 'xong' && <button type="button" className={s.the} onClick={vietLai}>Viết lại</button>}
           {(buoc === 'xong' || loi) && (i < ds.length - 1
             ? <button type="button" className={`${s.the} ${s.son}`} onClick={() => sang(i + 1)}>Chữ tiếp theo</button>
-            : <button type="button" className={`${s.the} ${s.son}`} onClick={onVe}>Xong, về bài học</button>)}
+            : <button type="button" className={`${s.the} ${s.son}`} onClick={xong.mo}>{xong.ten}</button>)}
           {buoc === 'chon' && sai >= 2 && <button type="button" className={s.the} onClick={() => sang((i + 1) % ds.length)}>Bỏ qua chữ này</button>}
         </div>
       </div>

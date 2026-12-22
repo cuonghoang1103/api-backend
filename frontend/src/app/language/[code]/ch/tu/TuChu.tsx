@@ -96,7 +96,7 @@ export default function TuChu(p: TongQuanProps) {
         <div className={s.may} data-gan={zoom !== null || undefined} data-mo={mo !== null || undefined} {...(mo !== null ? ({ inert: '' } as object) : null)} style={zoom === null ? undefined : tamNgan(zoom)}>
           <picture>
             <source media="(max-width: 760px)" srcSet={ANH.tuDt} width={880} height={2463} />
-            <img className={s.anhTu} src={ANH.tu} alt="Tủ gỗ hai mươi mốt ngăn, treo biển 百字柜" width={1840} height={1190} fetchPriority="high" />
+            <img className={s.anhTu} src={ANH.tu} alt="Tủ gỗ hai mươi mốt ngăn, treo biển 百字柜" width={1840} height={1190} />
           </picture>
           {/* Cửa sổ trên tường: nhìn ra đúng khung cảnh người học đang chọn. */}
           <div className={s.cuaSo} aria-hidden><div className={s.ngoaiTroi}><NenKhungCanh kc={kc} kieu="bai" /></div></div>

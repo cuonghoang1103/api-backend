@@ -7,7 +7,7 @@ import { ANH } from './anh';
 import { DAU, duongCaoDo, gocCan, KE, LUOT, type KhoThanh } from './thanh';
 import s from './luyen.module.css';
 
-export function CanThanh({ onVe }: { onVe: () => void }) {
+export function CanThanh({ xong }: { xong: { ten: string; mo: () => void } }) {
   const [kho, setKho] = useState<KhoThanh | null>(null);
   const [hong, setHong] = useState(false);
   const [lan, setLan] = useState(0);
@@ -84,7 +84,7 @@ export function CanThanh({ onVe }: { onVe: () => void }) {
         <div className={s.loi} aria-live="polite">
           <p>
             {hong ? 'Chưa tải được tiếng đọc.'
-              : dung ? <>Đúng rồi. <b>{DAU[am][thanh - 1]}</b> là {nghia}. {KE[thanh - 1]}</>
+              : dung ? <>Đúng rồi. <b>{DAU[am][thanh - 1]}</b> nghĩa là “{nghia}”. {KE[thanh - 1]}</>
                 : chon ? <>Chưa đúng. Bạn vừa nghe <b>{DAU[am][chon - 1]}</b>, đường đỏ chấm. So với đường mực rồi chọn lại.</>
                   : daNghe ? 'Đường mực là giọng người thật vừa đọc. Chọn quả cân hợp với nó.' : 'Nghe đọc và nhìn đĩa cân: giọng lên thì đĩa lên.'}
           </p>
@@ -92,7 +92,7 @@ export function CanThanh({ onVe }: { onVe: () => void }) {
         <div className={s.viec}>
           {hong ? <button type="button" className={s.the} onClick={() => setLan((x) => x + 1)}>Tải lại</button>
             : <button type="button" className={`${s.the} ${dung ? '' : s.son}`} disabled={!kho || !!chay} onClick={() => nghe(kDung)}>{!kho ? 'Đang tải tiếng…' : chay ? 'Đang cân…' : daNghe ? 'Nghe lại' : 'Đặt chữ lên cân'}</button>}
-          {dung && !chay && (i < LUOT.length - 1 ? <button type="button" className={`${s.the} ${s.son}`} onClick={tiep}>Cân chữ khác</button> : <button type="button" className={`${s.the} ${s.son}`} onClick={onVe}>Xong, về bài học</button>)}
+          {dung && !chay && (i < LUOT.length - 1 ? <button type="button" className={`${s.the} ${s.son}`} onClick={tiep}>Cân chữ khác</button> : <button type="button" className={`${s.the} ${s.son}`} onClick={xong.mo}>{xong.ten}</button>)}
         </div>
         <p className={s.nguon}>Người bản xứ đọc, bộ Audio-CMN của Chen Wang, Yue Tan, Hugo Lopez (<a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noreferrer">nguồn</a>, CC BY-SA 4.0).</p>
       </div>

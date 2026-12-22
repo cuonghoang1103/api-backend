@@ -1,7 +1,7 @@
 /** `npx tsx --test frontend/src/lib/soDoHoc.test.ts` — lõi sơ đồ dùng chung cho khoá học và lộ trình. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canHaiBen, catTu, chiaPhan, chuSach, danhSoBai, gioChu, KT, lienQuan, mmss, soNhieu, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
+import { canHaiBen, catTu, catVua, chiaPhan, chuSach, danhSoBai, gioChu, KT, lienQuan, mmss, soNhieu, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
 import { dichLoTrinh, dungSoDoLoTrinh, dungToanCanh, loaiBuoc, type BuocVao, type LoTrinhVao } from './soDoLoTrinh';
 
 const o = (id: number, p: Partial<OSoDo> = {}): OSoDo => ({ id, so: null, ten: `Bài ${id}`, phu: '', tenDu: `Bài ${id}`, moTa: '', loai: 'bai', ben: 'trai', trangThai: 'chua', phut: 10, thuTu: id, ...p });
@@ -148,4 +148,13 @@ test('dichLoTrinh: bản Anh thay chữ, thiếu thì lùi về tiếng Việt; 
   assert.equal(dichLoTrinh(d, 'vi').stages[0].nodes[0].title, 'Địa chỉ IP');
   const h = { 'Nền tảng': { url: 'u.webp', rong: 16, cao: 9 } };
   assert.equal(dungSoDoLoTrinh(en.stages, new Set(), null, 'en', h).chang[0].anh?.url, 'u.webp', 'hình tra theo nhãn gốc');
+});
+
+test('catVua: vừa số dòng, luôn cắt ở ranh giới từ, không để dấu treo trước "…"', () => {
+  const w = (t: string) => t.length;
+  assert.equal(catVua('Your home router and Wi-Fi network', 25, 1, w), 'Your home router and…');
+  assert.equal(catVua('Probes, resources, autoscaling and a shutdown that works', 26, 2, w), 'Probes, resources, autoscaling and a…');
+  assert.equal(catVua('ngắn thôi', 25, 1, w), 'ngắn thôi');
+  assert.equal(catVua('một từ, hai từ', 9, 1, w), 'một từ…');
+  assert.equal(catVua('supercalifragilistic', 5, 1, w), 'supercalifragilistic');
 });

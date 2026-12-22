@@ -173,6 +173,25 @@ export function catTu(s: string, n: number): string {
   const c = s.slice(0, n - 1); const k = c.lastIndexOf(' ');
   return `${(k > n * 0.6 ? c.slice(0, k) : c).replace(/[\s,;:.·—–-]+$/u, '')}…`;
 }
+/**
+ * Cắt chữ cho vừa `dong` dòng rộng `rong` px, LUÔN ở ranh giới từ (CSS ellipsis cắt giữa từ: "Wi-F…", "shutdown th…").
+ * `do_` = hàm đo bề rộng (canvas trong trình duyệt, giả lập trong test). Một từ dài hơn cả dòng thì để CSS lo.
+ */
+export function catVua(s: string, rong: number, dong: number, do_: (t: string) => number): string {
+  const tu = s.split(/\s+/).filter(Boolean); const hang: string[] = [];
+  let cuoi = '';
+  for (let i = 0; i < tu.length; i++) {
+    const thu = cuoi ? `${cuoi} ${tu[i]}` : tu[i];
+    if (!cuoi || do_(thu) <= rong) { cuoi = thu; continue; }
+    if (hang.length === dong - 1) {
+      let w = cuoi.split(' ');
+      while (w.length > 1 && do_(`${w.join(' ').replace(/[\s,;:.·—–&(-]+$/u, '')}…`) > rong) w = w.slice(0, -1);
+      return [...hang, `${w.join(' ').replace(/[\s,;:.·—–&(-]+$/u, '')}…`].join(' ');
+    }
+    hang.push(cuoi); cuoi = tu[i];
+  }
+  return s;
+}
 export const coChuViet = (s: string): boolean => /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|[áàãéèíìĩóòõúùũý]/i.test(s);
 
 /** Chữ lùi về tiếng Việt vì chưa có bản Anh: gắn `lang="vi"` để trình đọc đọc đúng giọng và bộ quét nhận ra là lùi có chủ ý. */

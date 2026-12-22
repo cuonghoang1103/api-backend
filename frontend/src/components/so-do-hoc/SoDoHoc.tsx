@@ -12,7 +12,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, ChevronDown, Crosshair, Flag, GraduationCap, X, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { canHaiBen, chiaPhan, gioChu, KT, nguCua, soNhieu, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from '@/lib/soDoHoc';
+import { canHaiBen, catVua, chiaPhan, gioChu, KT, nguCua, soNhieu, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from '@/lib/soDoHoc';
 import s from './soDoHoc.module.css';
 
 export type NguSoDo = 'vi' | 'en';
@@ -99,7 +99,29 @@ function nutNguoi(c: ChangSoDo, lang: NguSoDo, donVi: SoDoHocProps['donVi']) {
   return [`${c.xong}/${c.tong} ${donVi(c.tong)}`, gioChu(c.phut, lang)].filter(Boolean).join(', ');
 }
 
+// Đo chữ bằng canvas (nhớ kết quả) để cắt tên ở ranh giới từ. Phông về sau lần vẽ đầu ⇒ `useDoChu` cho vẽ lại đúng một lần.
+let but: CanvasRenderingContext2D | null = null;
+const soDo = new Map<string, number>();
+const doChu = (phong: string) => (t: string) => {
+  const k = `${phong}|${t}`; const cu = soDo.get(k); if (cu !== undefined) return cu;
+  but ??= document.createElement('canvas').getContext('2d'); if (!but) return 0;
+  but.font = `${phong} Inter, system-ui, sans-serif`; const r = but.measureText(t).width;
+  if (soDo.size > 8000) soDo.clear();
+  soDo.set(k, r); return r;
+};
+function useDoChu(): number {
+  const [luot, setLuot] = useState(0);
+  useEffect(() => {
+    let song = true;
+    void Promise.all(['600 15px Inter', '700 17px Inter', '400 13px Inter'].map((f) => document.fonts?.load(f, 'ếộữ abc'))).then(() => { if (song) { soDo.clear(); setLuot(1); } }).catch(() => { /* giữ bản đo bằng phông hệ thống */ });
+    return () => { song = false; };
+  }, []);
+  return luot;
+}
+
 interface KhoiProps {
+  /** Bề rộng một ô (350 px trên máy tính, theo khung trên điện thoại) và lượt đo phông — đổi thì vẽ lại. */
+  rongO: number; luotDo: number;
   c: ChangSoDo; lang: NguSoDo; donVi: SoDoHocProps['donVi']; loai: Record<string, LoaiO>; dangId: number | null; the: TheDang | null;
   /** "12:tr,15:sa,20:xem" — chuỗi để memo so sánh rẻ. */
   dau: string;
@@ -107,13 +129,15 @@ interface KhoiProps {
   onChon: (id: number) => void; onHocTiep: () => void; onDaoChang: (id: number) => void;
 }
 
-const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, dau, dong, bamDuoc, tomTat, onChon, onHocTiep, onDaoChang }: KhoiProps) {
+const KhoiChang = memo(function KhoiChang({ rongO, luotDo, c, lang, donVi, loai, dangId, the, dau, dong, bamDuoc, tomTat, onChon, onHocTiep, onDaoChang }: KhoiProps) {
+  void luotDo; // chỉ để memo vẽ lại sau khi phông về
   const t = CHU[lang];
   const xep = useMemo(() => (tomTat ? null : xepChang(c, dangId)), [c, dangId, tomTat]);
   const cao = xep?.cao ?? KT.chuongCao + 20;
   const giua = cao / 2;
   const danhDau = useMemo(() => new Map(dau.split(',').filter(Boolean).map((x) => { const [i, k] = x.split(':'); return [Number(i), k]; })), [dau]);
   const laDang = c.trangThai === 'dang';
+  const rongChuong = rongO === KT.cot ? 196 : rongO - 42;
   const The = bamDuoc ? 'button' : 'div';
   const theTom = useMemo(() => {
     if (!tomTat) return [];
@@ -153,14 +177,14 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
         className={cn(s.chuong, c.trangThai === 'xong' && s.chuongXong, laDang && s.chuongDang, phanSau && s.phanSau)} style={{ top: giua }} title={[c.phu ? `${c.ten}: ${c.phu}` : c.ten, c.moTa === c.ten || nguCua(c.moTa, lang) ? '' : c.moTa].filter(Boolean).join('\n')} lang={nguCua(c.ten + c.phu, lang)}
       >
         <small>{c.trangThai === 'xong' && <Check size={13} strokeWidth={3} aria-hidden="true" />}{c.nhan}{c.phan ? `, ${t.phan(c.phan.thu, c.phan.tong)}` : ''}</small>
-        <b>{c.ten}</b>
-        {c.phu && <p>{c.phu}</p>}
+        <b>{catVua(c.ten, rongChuong, 2, doChu('700 17px'))}</b>
+        {c.phu && <p>{catVua(c.phu, rongChuong, 2, doChu('400 12.5px'))}</p>}
         <em>{nutNguoi(c, lang, donVi)}</em>
         {bamDuoc && <ChevronDown size={18} aria-hidden="true" className={s.muiTen} style={dong ? undefined : { rotate: '180deg' }} />}
       </The>
       {theTom.map((k) => (
         <button key={k.x} type="button" className={s.tomTat} style={{ left: k.x, top: giua - 41 }} title={`${k.b}\n${k.n}`} lang={nguCua(k.b + k.n, lang)} onClick={() => onDaoChang(c.id)}>
-          <b>{k.b}</b><small>{k.n}</small>
+          <b>{catVua(k.b, 314, 1, doChu('600 15px'))}</b><small>{catVua(k.n, 314, 2, doChu('400 12.5px'))}</small>
         </button>
       ))}
       {xep?.coAnh && c.anh && <AnhChang anh={c.anh} top={giua + KT.chuongCao / 2 + 8} />}
@@ -173,8 +197,8 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
               <div className={cn(s.khungNhom, nhom.xong && s.khungNhomXong)} style={{ left: nhom.x, top: nhom.y, width: nhom.w, height: nhom.h }}><span>{nhom.xong ? t.chonMotXong : t.chonMot}</span></div>
             )}
             {id === dangId && the
-              ? <TheDangHoc o={o} the={the} style={{ left: x, top: y, height: h }} lang={lang} onChon={onChon} onHocTiep={onHocTiep} lop={nhom ? s.trongNhom : undefined} />
-              : <OBai o={o} dau={danhDau.get(id)} style={{ left: x, top: y }} lang={lang} loai={loai[o.loai]} onChon={onChon} lop={nhom ? s.trongNhom : undefined} />}
+              ? <TheDangHoc rongO={rongO} o={o} the={the} style={{ left: x, top: y, height: h }} lang={lang} onChon={onChon} onHocTiep={onHocTiep} lop={nhom ? s.trongNhom : undefined} />
+              : <OBai rongO={rongO} o={o} dau={danhDau.get(id)} style={{ left: x, top: y }} lang={lang} loai={loai[o.loai]} onChon={onChon} lop={nhom ? s.trongNhom : undefined} />}
           </OVaKhung>
         );
       })}
@@ -195,38 +219,41 @@ function AnhChang({ anh, top }: { anh: NonNullable<ChangSoDo['anh']>; top: numbe
   );
 }
 
-function OBai({ o, dau, style, lang, loai, onChon, lop }: { o: OSoDo; dau?: string; style: CSSProperties; lang: NguSoDo; loai?: LoaiO; onChon: (id: number) => void; lop?: string }) {
+function OBai({ rongO, o, dau, style, lang, loai, onChon, lop }: { rongO: number; o: OSoDo; dau?: string; style: CSSProperties; lang: NguSoDo; loai?: LoaiO; onChon: (id: number) => void; lop?: string }) {
   const t = CHU[lang];
   const xong = o.trangThai === 'xong';
   const Icon = xong ? Check : loai?.icon ?? Check;
   // Tên dài: bước thực hành (tên là một câu hỏi) hoặc tên không có phần phụ ⇒ cho hai dòng, phần phụ còn trong tooltip.
   const phuGoc = [o.tuyChon ? t.tuyChon : '', o.phu || (o.ben === 'phai' && !o.don ? loai?.nhan ?? '' : '')].filter(Boolean).join(' · ');
-  const haiDong = o.ten.length > 30 && (!phuGoc || (o.ben === 'phai' && !o.don));
-  const phu = haiDong && !o.tuyChon ? '' : haiDong ? t.tuyChon : phuGoc;
   const thoiGian = gioChu(o.phut, lang);
+  const tenO = `${o.so ? `${o.so} ` : ''}${o.ten}`;
+  const rongTen = rongO - 61 - (thoiGian ? doChu('400 12.5px')(thoiGian) + 11 : 10);
+  const daiQua = doChu('600 15px')(tenO) > rongTen;
+  const haiDong = daiQua && !o.tuyChon && (!phuGoc || (o.ben === 'phai' && !o.don));
+  const phu = haiDong ? '' : phuGoc;
   return (
     <button
       type="button" data-o={o.id} data-tt={o.thuTu} title={`${o.so ? `${o.so} ` : ''}${o.tenDu}`} style={style} onClick={() => onChon(o.id)}
       aria-label={[`${o.so ?? ''} ${o.tenDu}`.trim(), loai?.nhan, thoiGian, xong ? t.daHoc : t.chuaHoc, o.tuyChon ? t.tuyChon : '', dau === 'tr' ? t.canTruoc : dau === 'sa' ? t.dungLai : ''].filter(Boolean).join(', ')}
       aria-current={dau === 'xem' ? 'true' : undefined} lang={nguCua(o.tenDu + o.phu, lang)}
-      className={cn(s.bai, (o.ben === 'phai') !== Boolean(o.don) && s.phaiO, haiDong && !phu && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
+      className={cn(s.bai, (o.ben === 'phai') !== Boolean(o.don) && s.phaiO, haiDong && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
     >
       <Icon aria-hidden="true" strokeWidth={xong ? 2.6 : 2} />
-      <b>{o.so ? `${o.so} ` : ''}{o.ten}</b>
+      <b>{catVua(tenO, rongTen, haiDong ? 2 : 1, doChu('600 15px'))}</b>
       {thoiGian ? <u>{thoiGian}</u> : <u />}
-      {phu && <small>{phu}</small>}
+      {phu && <small>{catVua(phu, rongO - 61, 1, doChu('400 12.5px'))}</small>}
       {(dau === 'tr' || dau === 'sa') && <i className={s.nhan}>{dau === 'tr' ? t.canTruoc : t.dungLai}</i>}
     </button>
   );
 }
 
-function TheDangHoc({ o, the, style, lang, onChon, onHocTiep, lop }: { o: OSoDo; the: TheDang; style: CSSProperties; lang: NguSoDo; onChon: (id: number) => void; onHocTiep: () => void; lop?: string }) {
+function TheDangHoc({ rongO, o, the, style, lang, onChon, onHocTiep, lop }: { rongO: number; o: OSoDo; the: TheDang; style: CSSProperties; lang: NguSoDo; onChon: (id: number) => void; onHocTiep: () => void; lop?: string }) {
   const t = CHU[lang];
   return (
     <div className={cn(s.the, lop)} style={style} data-dang="1" lang={nguCua(o.tenDu + o.phu, lang)}>
       <div className={s.o}><span>{t.oDay}</span><span>{the.con}</span></div>
-      <button type="button" className={s.t} data-o={o.id} data-tt={o.thuTu} title={o.tenDu} aria-current="step" onClick={() => onChon(o.id)}>{o.so ? `${o.so} ` : ''}{o.ten}</button>
-      <p title={o.tenDu}>{o.phu}</p>
+      <button type="button" className={cn(s.t, !o.phu && s.tHaiDong)} data-o={o.id} data-tt={o.thuTu} title={o.tenDu} aria-current="step" onClick={() => onChon(o.id)}>{catVua(`${o.so ? `${o.so} ` : ''}${o.ten}`, rongO - 38, o.phu ? 1 : 2, doChu('700 17px'))}</button>
+      {o.phu && <p title={o.tenDu}>{catVua(o.phu, rongO - 38, 1, doChu('400 13px'))}</p>}
       <div className={s.vach} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={the.phanTram} aria-label={o.ten}><div style={{ width: `${the.phanTram}%` }} /></div>
       <div className={s.nh}>
         <button type="button" className={s.chinh} onClick={onHocTiep}>{the.nut}</button>
@@ -246,6 +273,8 @@ export default function SoDoHoc({
   const timRef = useRef<HTMLInputElement>(null);
   const [co, setCo] = useState<CoKhung>(() => (typeof window === 'undefined' ? 'rong' : coCuaRong(window.innerWidth)));
   const hep = co === 'hep';
+  const [rongGoc, setRongGoc] = useState(() => (typeof window === 'undefined' ? 390 : window.innerWidth));
+  const luotDo = useDoChu();
   const [z, setZ] = useState(1);
   const [q, setQ] = useState('');
   const [kqChon, setKqChon] = useState(0);
@@ -264,7 +293,7 @@ export default function SoDoHoc({
 
   useLayoutEffect(() => {
     const el = gocRef.current; if (!el) return;
-    const do_ = () => setCo(coCuaRong(el.clientWidth));
+    const do_ = () => { setCo(coCuaRong(el.clientWidth)); setRongGoc(el.clientWidth); };
     do_();
     const ro = new ResizeObserver(do_); ro.observe(el);
     return () => ro.disconnect();
@@ -452,7 +481,7 @@ export default function SoDoHoc({
             <div className={s.zo}>
               {tongQuan && <button type="button" onClick={() => setMo(mo.size >= chang.length ? new Set() : new Set(chang.map((c) => c.id)))}>{mo.size >= chang.length ? t.gonHet : t.moHet}</button>}
               <div className={s.thuPhong}>
-                <button type="button" aria-label={t.nho} onClick={() => doiZ((v) => v - 0.1)}>−</button>
+                <button type="button" aria-label={t.nho} onClick={() => doiZ((v) => v - 0.1)}>–</button>
                 <button type="button" aria-label={t.ve100} onClick={() => doiZ(() => 1)}>{Math.round(z * 100)}%</button>
                 <button type="button" aria-label={t.to} onClick={() => doiZ((v) => v + 0.1)}>+</button>
                 <button type="button" onClick={() => doiZ(() => ((banRef.current?.clientWidth ?? KT.rong) - 24) / KT.rong)}>{t.vua}</button>
@@ -478,7 +507,7 @@ export default function SoDoHoc({
                 {khoi.map((c) => {
                   const dong = gapDuoc && !mo.has(c.id);
                   return (
-                    <KhoiChang key={`${c.id}-${c.phan?.thu ?? 1}`} c={c} lang={lang} donVi={donVi} loai={loai} dangId={c.o.some((o) => o.id === dangId) ? dangId : null} the={c.o.some((o) => o.id === dangId) ? the : null}
+                    <KhoiChang key={`${c.id}-${c.phan?.thu ?? 1}`} rongO={hep ? rongGoc - 42 : KT.cot} luotDo={luotDo} c={c} lang={lang} donVi={donVi} loai={loai} dangId={c.o.some((o) => o.id === dangId) ? dangId : null} the={c.o.some((o) => o.id === dangId) ? the : null}
                       dau={dauTheoChang.get(c.id) ?? ''} dong={dong} bamDuoc={gapDuoc} tomTat={tongQuan && dong} onChon={chon} onHocTiep={onHocTiep} onDaoChang={daoChang} />
                   );
                 })}

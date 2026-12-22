@@ -114,6 +114,7 @@ export function WriteAnswerStage({ target, onResult, onNext, reduced }: StagePro
 
 // ─── Stages 5 & 6: Write a word / Write text ─────────────────────
 function WordStage({ word, onResult, onNext, reduced, hint }: StageProps & { hint: string }) {
+  const tx = useChu(CHU_CHU_CAI);
   const kana = word.map((w) => w.kana).join('');
   const solution = word.map((w) => w.romaji).join('');
   return (

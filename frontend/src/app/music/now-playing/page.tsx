@@ -49,7 +49,7 @@ export default function NowPlayingPage() {
           )}
         </header>
 
-        <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-32 pt-4 sm:px-6">
+        <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 pb-32 md:gap-6 pt-4 sm:px-6">
           {!bai ? (
             <div className="text-center">
               <p className="text-base text-slate-300">{dangTai ? 'Đang mở lại bài đang nghe…' : 'Chưa chọn bài nào.'}</p>
@@ -60,8 +60,8 @@ export default function NowPlayingPage() {
               {laBaiYouTube(bai) ? <OYouTube className="w-full max-w-xl" />
                 : bia ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={bia} alt="" className="nhac-bia aspect-square w-[min(300px,70vw)] rounded-3xl object-cover shadow-2xl" onError={() => setBiaHong(bai.id)} />
-                ) : <div className="flex aspect-square w-[min(300px,70vw)] items-center justify-center rounded-3xl bg-violet-700 text-7xl font-bold text-white/50" aria-hidden>{bai.title.charAt(0)}</div>}
+                  <img src={bia} alt="" className="nhac-bia aspect-square w-[min(300px,70vw,27vh)] md:w-[min(300px,70vw)] rounded-3xl object-cover shadow-2xl" onError={() => setBiaHong(bai.id)} />
+                ) : <div className="flex aspect-square w-[min(300px,70vw,27vh)] md:w-[min(300px,70vw)] items-center justify-center rounded-3xl bg-violet-700 text-7xl font-bold text-white/50" aria-hidden>{bai.title.charAt(0)}</div>}
 
               <div className="max-w-xl text-center">
                 <h1 className="text-balance text-2xl font-bold sm:text-3xl">{bai.title}</h1>

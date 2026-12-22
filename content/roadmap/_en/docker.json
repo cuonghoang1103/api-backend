@@ -414,7 +414,7 @@
   "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
  },
  "Tiếp tục học › Sang Kubernetes": {
-  "ten": "Sang Kubernetes",
+  "ten": "Moving to Kubernetes",
   "moTa": "Orchestrate containers at large scale, when a single host or Compose is not enough."
  },
  "Tiếp tục học › Database trong Container": {

@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/software-architect/bia-ea6bed8832.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/software-architect/bia-ea6bed8832-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn kiến trúc sư bên cửa sổ có bản vẽ nét mảnh không chữ, thước tỉ lệ trơn, compa và mô hình nhà bằng bìa.",
+   "en": "An architect's table by the window with a fine line drawing without text, a compass and a cardboard house model."
+  },
+  "chuThich": {
+   "vi": "Sửa trên bản vẽ thì rẻ, sửa khi tường đã xây thì đắt. Kiến trúc sư phần mềm quyết định những thứ khó đổi về sau.",
+   "en": "Changing a drawing is cheap, moving a wall is not. A software architect decides the things that are hard to change later."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn kiến trúc sư bên cửa sổ có bản vẽ nét mảnh không chữ, thước tỉ lệ trơn, compa và mô hình nhà bằng bìa.\nVật chính: mô hình nhà bìa trên bản vẽ. Chỉ một điểm nhấn màu đỏ ở chiếc compa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a2eb944775"
+ }
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { docTo, nnTrang, type KetQua } from '@/components/chungNhan/docTo';
-import { coNoiDung, mienTru, ngay, phan, tenLoai, tieuDeChiaSe, type NN } from '@/components/chungNhan/chu';
+import { coNoiDung, giaiMa, mienTru, ngay, phan, tenLoai, tieuDeChiaSe, type NN } from '@/components/chungNhan/chu';
 import ChiTietTo from '@/components/chungNhan/ChiTietTo';
 import KiemTra from '@/components/chungNhan/KiemTra';
 
@@ -27,8 +27,7 @@ export async function generateMetadata({ params, searchParams }: P): Promise<Met
   };
 }
 
-function maDoc(s: string): string { try { return decodeURIComponent(s).slice(0, 64); } catch { return s.slice(0, 64); } }
 export default async function Page({ params, searchParams }: P) {
   const k = await docTo(params.number); const nn = nnTrang(searchParams.nn, macDinh(k));
-  return k.tt === 'co' ? <ChiTietTo dau={k.to} nnDau={nn} /> : <KiemTra ketQua={k.tt} ma={maDoc(params.number)} nnDau={nn} />;
+  return k.tt === 'co' ? <ChiTietTo dau={k.to} nnDau={nn} /> : <KiemTra ketQua={k.tt} ma={giaiMa(params.number)} nnDau={nn} />;
 }

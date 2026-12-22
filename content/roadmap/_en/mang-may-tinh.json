@@ -1,0 +1,136 @@
+{
+ "_": {
+  "ten": "Networking for Developers",
+  "moTa": "Know where a request goes, read packets, and diagnose the right layer when the network fails. Enough for backend, DevOps, security and interviews; no vendor device configuration."
+ },
+ "_chang": {
+  "1 · Bức tranh toàn cảnh": {
+   "ten": "1 · The Big Picture",
+   "tenNgan": "The Big Picture"
+  },
+  "2 · Địa chỉ, định tuyến, DNS": {
+   "ten": "2 · Addressing, Routing, DNS",
+   "tenNgan": "Addressing, Routing, DNS"
+  },
+  "3 · TCP, UDP và TLS": {
+   "ten": "3 · TCP, UDP and TLS",
+   "tenNgan": "TCP, UDP and TLS"
+  },
+  "4 · HTTP, cache, cân bằng tải": {
+   "ten": "4 · HTTP, Caching, Load Balancing",
+   "tenNgan": "HTTP & Load Balancing"
+  },
+  "5 · Chẩn đoán và phỏng vấn": {
+   "ten": "5 · Diagnosis and Interviews",
+   "tenNgan": "Diagnosis and Interviews"
+  }
+ },
+ "1 · Bức tranh toàn cảnh › Hành trình của một địa chỉ web": {
+  "ten": "What Happens When You Open a URL",
+  "moTa": "You can describe the path of a request with measurements."
+ },
+ "1 · Bức tranh toàn cảnh › Mô hình tầng và đóng gói": {
+  "ten": "Layers and Encapsulation",
+  "moTa": "You can read a packet layer by layer."
+ },
+ "1 · Bức tranh toàn cảnh › Cổng và socket": {
+  "ten": "Ports and Sockets",
+  "moTa": "You can fix port and listen-address errors."
+ },
+ "1 · Bức tranh toàn cảnh › Dự án: giải phẫu một request": {
+  "ten": "Project: Dissect One Request",
+  "moTa": "You can prove the path of a request with real data."
+ },
+ "1 · Bức tranh toàn cảnh › Kiểm tra chặng: Bức tranh chung": {
+  "ten": "Stage Check: The Big Picture",
+  "moTa": "You know which parts of \"The Big Picture\" you have mastered and which to revisit."
+ },
+ "2 · Địa chỉ, định tuyến, DNS › IPv4, CIDR và chia mạng con": {
+  "ten": "IPv4, CIDR and Subnetting",
+  "moTa": "You can divide an address range for a system."
+ },
+ "2 · Địa chỉ, định tuyến, DNS › NAT và mạng Docker": {
+  "ten": "NAT and Docker Networks",
+  "moTa": "You can explain and fix connection errors between containers."
+ },
+ "2 · Địa chỉ, định tuyến, DNS › DNS từ gốc tới bản ghi": {
+  "ten": "DNS from Root to Record",
+  "moTa": "You can read DNS and plan changes without downtime."
+ },
+ "2 · Địa chỉ, định tuyến, DNS › Dự án: chuyển máy chủ không gián đoạn": {
+  "ten": "Project: Move a Server",
+  "moTa": "You can move a service to another machine with a rollback plan."
+ },
+ "2 · Địa chỉ, định tuyến, DNS › Kiểm tra chặng: Địa chỉ & DNS": {
+  "ten": "Stage Check: Addressing, Routing, DNS",
+  "moTa": "You know which parts of \"Addressing, Routing, DNS\" you have mastered and which to revisit."
+ },
+ "3 · TCP, UDP và TLS › TCP: bắt tay, tin cậy, đóng": {
+  "ten": "TCP End to End",
+  "moTa": "You can read the life cycle of a TCP connection."
+ },
+ "3 · TCP, UDP và TLS › UDP và QUIC": {
+  "ten": "UDP and QUIC",
+  "moTa": "You can choose between TCP and UDP and say why."
+ },
+ "3 · TCP, UDP và TLS › TLS và chứng chỉ": {
+  "ten": "TLS and Certificates",
+  "moTa": "You can check and monitor a site's certificates."
+ },
+ "3 · TCP, UDP và TLS › Dự án: siết HTTPS cho một trang": {
+  "ten": "Project: Harden HTTPS",
+  "moTa": "You can harden HTTPS and prove the result."
+ },
+ "3 · TCP, UDP và TLS › Kiểm tra chặng: Vận chuyển & TLS": {
+  "ten": "Stage Check: TCP, UDP and TLS",
+  "moTa": "You know which parts of \"TCP, UDP and TLS\" you have mastered and which to revisit."
+ },
+ "4 · HTTP, cache, cân bằng tải › HTTP từ 1.1 tới 3": {
+  "ten": "HTTP 1.1 to 3",
+  "moTa": "You can read and write semantically correct HTTP requests."
+ },
+ "4 · HTTP, cache, cân bằng tải › Cache và CDN": {
+  "ten": "Caching and CDNs",
+  "moTa": "You can write a safe caching policy."
+ },
+ "4 · HTTP, cache, cân bằng tải › Proxy và cân bằng tải": {
+  "ten": "Proxies and Load Balancing",
+  "moTa": "You can read gateway errors correctly and configure load balancing."
+ },
+ "4 · HTTP, cache, cân bằng tải › Kết nối thời gian thực": {
+  "ten": "Real-Time Connections",
+  "moTa": "You can choose the right kind of real-time connection."
+ },
+ "4 · HTTP, cache, cân bằng tải › Dự án: tầng vào của một hệ thống": {
+  "ten": "Project: Build the Edge",
+  "moTa": "You can build an edge layer that survives a failed server."
+ },
+ "4 · HTTP, cache, cân bằng tải › Kiểm tra chặng: HTTP & cân bằng tải": {
+  "ten": "Stage Check: HTTP & Load Balancing",
+  "moTa": "You know which parts of \"HTTP & Load Balancing\" you have mastered and which to revisit."
+ },
+ "5 · Chẩn đoán và phỏng vấn › Công cụ đo đường đi": {
+  "ten": "Path Measurement Tools",
+  "moTa": "You can measure and say where the network is slow."
+ },
+ "5 · Chẩn đoán và phỏng vấn › Bắt và đọc gói tin": {
+  "ten": "Capture and Read Packets",
+  "moTa": "You can use packets as evidence when debugging."
+ },
+ "5 · Chẩn đoán và phỏng vấn › Bảng kiểm theo tầng": {
+  "ten": "Layer-by-Layer Checklist",
+  "moTa": "You have your own checklist for isolating network faults."
+ },
+ "5 · Chẩn đoán và phỏng vấn › Trả lời câu hỏi mạng khi phỏng vấn": {
+  "ten": "Networking Interview Answers",
+  "moTa": "You can answer the classic networking question fluently."
+ },
+ "5 · Chẩn đoán và phỏng vấn › Dự án: chẩn đoán một sự cố": {
+  "ten": "Project: Diagnose an Outage",
+  "moTa": "You can diagnose a network outage end to end and write it up."
+ },
+ "5 · Chẩn đoán và phỏng vấn › Kiểm tra chặng: Chẩn đoán mạng": {
+  "ten": "Stage Check: Diagnosis and Interviews",
+  "moTa": "You know which parts of \"Diagnosis and Interviews\" you have mastered and which to revisit."
+ }
+}

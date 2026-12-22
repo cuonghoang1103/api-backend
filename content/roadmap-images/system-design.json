@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/system-design/bia-53c09c23f9.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/system-design/bia-53c09c23f9-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mô hình quy hoạch một thị trấn bằng gỗ trắng trên bàn lớn: đường, cầu, khu nhà và bể nước nối với nhau.",
+   "en": "A white wooden scale model of a town on a large table, roads, a bridge, housing blocks and a water tower connected."
+  },
+  "chuThich": {
+   "vi": "Trước khi xây phải biết xe đi đường nào, nước tới từ đâu, chỗ nào sẽ kẹt. Thiết kế hệ thống cũng hỏi đúng những câu đó.",
+   "en": "Before building you ask where cars go, where water comes from and what will jam. System design asks the same."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mô hình quy hoạch một thị trấn bằng gỗ trắng trên bàn lớn: đường, cầu, khu nhà và bể nước nối với nhau.\nVật chính: mô hình thị trấn có đường và cầu. Chỉ một điểm nhấn màu đỏ ở chiếc cầu trong mô hình.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d341325da8"
+ }
+}

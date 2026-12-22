@@ -21,6 +21,7 @@ import { courseSuggestionsApi } from '@/lib/api';
 import {
   CHU_GOP_Y, CHU_GOP_Y_NHANH, LOAI_NHANH, dinhDangMoc, docMoc,
   type GopYKhoa, type LoaiGopY, type NguonVideoGopY, type TrangThaiGopY,
+  docTrangGopY,
 } from '@/lib/gopYKhoa';
 
 type LoaiNhanh = (typeof LOAI_NHANH)[number];
@@ -102,19 +103,23 @@ export default function GopYNhanhBai({
   const [trang, setTrang] = useState(1);
   const [soTrang, setSoTrang] = useState(1);
   const [dangTai, setDangTai] = useState(true);
+  /** Không lấy được góp ý ⇒ ẩn cả khối này, bài học vẫn đọc bình thường. */
+  const [hong, setHong] = useState(false);
   const [moHet, setMoHet] = useState(false);
 
   const taiDs = useCallback(async (p: number) => {
     setDangTai(true);
     try {
       const r = await courseSuggestionsApi.list(courseSlug, { lessonId, limit: 20, page: p, sapXep: 'moi' });
-      const d = r.data.data;
+      const d = docTrangGopY(r.data?.data);
+      if (!d) { if (p === 1) setHong(true); return; }
+      setHong(false);
       setDs((cu) => (p === 1 ? d.items : [...cu, ...d.items.filter((x) => !cu.some((c) => c.id === x.id))]));
       setTong(d.total);
       setTrang(d.page);
       setSoTrang(d.totalPages);
     } catch {
-      // Danh sách không tải được không được làm hỏng trang học — chỉ để trống.
+      if (p === 1) setHong(true); // không được làm hỏng trang học
     } finally {
       setDangTai(false);
     }
@@ -194,6 +199,8 @@ export default function GopYNhanhBai({
   const hien = moHet ? ds : ds.slice(0, SO_HIEN_DAU);
   const conLai = Math.max(0, tong - hien.length);
   const callbackUrl = typeof window !== 'undefined' ? window.location.pathname + window.location.search : `/courses/${courseSlug}/learn`;
+
+  if (hong) return null;
 
   return (
     <section

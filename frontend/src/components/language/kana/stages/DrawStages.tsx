@@ -69,7 +69,7 @@ export function StrokeOrderStage({ target, onResult, onNext }: StageProps) {
             onResult(true);
             onNext();
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-neon-violet px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren transition hover:opacity-90"
         >
           Tiếp <ArrowRight size={16} />
         </button>
@@ -103,7 +103,7 @@ export function DrawKanaStage({ target, onResult, onNext, reduced }: StageProps)
           type="button"
           onClick={speak}
           aria-label="Phát âm"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-neon-violet transition hover:bg-neon-violet/15"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ao-nhan transition hover:bg-ao-nhan/15"
         >
           <Volume2 size={16} />
         </button>
@@ -125,14 +125,14 @@ export function DrawKanaStage({ target, onResult, onNext, reduced }: StageProps)
           <button
             type="button"
             onClick={() => grade(false)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neon-red/50 bg-neon-red/10 px-4 py-2.5 text-sm font-semibold text-neon-red transition hover:bg-neon-red/20"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-ao-sai/50 bg-ao-sai/10 px-4 py-2.5 text-sm font-semibold text-ao-sai transition hover:bg-ao-sai/20"
           >
             <X size={16} /> Sai
           </button>
           <button
             type="button"
             onClick={() => grade(true)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neon-green/50 bg-neon-green/10 px-4 py-2.5 text-sm font-semibold text-neon-green transition hover:bg-neon-green/20"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-ao-dung/50 bg-ao-dung/10 px-4 py-2.5 text-sm font-semibold text-ao-dung transition hover:bg-ao-dung/20"
           >
             <Check size={16} /> Đúng
           </button>

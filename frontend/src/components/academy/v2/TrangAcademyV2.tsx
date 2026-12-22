@@ -202,7 +202,7 @@ export default function TrangAcademyV2({
             </h2>
             <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {dangHoc.map((m) => (
-                <MucHocTiepV2 key={m.id} m={m} nn={nn} c={cCourses} />
+                <MucHocTiepV2 key={m.id} td={tienDo[m.slug]} m={m} nn={nn} c={cCourses} />
               ))}
             </ul>
           </section>

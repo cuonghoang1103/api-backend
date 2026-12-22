@@ -17,7 +17,7 @@ import type { VoBaiProps } from './vo/kieu';
 import { chiaTrang, mocTrang } from './vo/chiaTrang';
 import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
-import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
+import { setDefaultVoice, AI_TIMEOUT, dangPhatTieng, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo, type Plan } from './useTienDo';
 import { TongQuanBuoi, dayDone } from './TongQuan';
 import { NhomHocList, NutHocTiep } from './NhomHocList';
@@ -35,6 +35,7 @@ const ChaoBuoiSang = dynamic(() => import('./ChaoBuoiSang'), { ssr: false });
 import { daChaoHomNay, ghiDaChao } from './chaoNgay';
 import { HuanLuyen } from './HuanLuyen';
 import { CongCu } from './CongCu';
+import NutTiengNen from '@/components/tieng-nen/NutTiengNen';
 // 📖 Bản sách (in được) — chunk riêng, chỉ tải khi mở ?sach=N.
 const BanSach = dynamic(() => import('./BanSach'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang dựng bản sách…</div> });
 import s from './course.module.css';
@@ -93,7 +94,7 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, nutPhongCach, voBai, tran = false }: {
+export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, mucAmThanh, nutPhongCach, voBai, tran = false }: {
   course: Course;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
@@ -105,6 +106,8 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   khung?: string;
   /** Chỗ thứ hai để đổi phong cách học (NutVoGiaoDien): cuối trang tổng quan và trong ngăn Công cụ. */
   nutVo?: ReactNode;
+  /** Mục Âm thanh trong ngăn Công cụ (language/vo/MucAmThanh). */
+  mucAmThanh?: ReactNode;
   /** Nút "Phong cách học" trên thanh trên cùng, nhận lớp nút của khung đang đứng (NutPhongCach). Khoá có một phong cách thì không truyền. */
   nutPhongCach?: (lop: string) => ReactNode;
   /** Vỏ trang bài học mới (chia trang, tab các phần) cho những buổi nó nhận. Không truyền ⇒ trang bài như cũ. */
@@ -621,6 +624,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
             <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
               <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
             </button>
+            <NutTiengNen lang="vi" className={s.iconBtn} coGiong={dangPhatTieng} coIcon={17} />
             <button type="button" className={`${s.iconBtn} ${s.tocBtn} ${rongTrang ? s.tocBtnHien : ''}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
               <List size={17} /><span className={s.btnLabel}>Mục lục</span>
             </button>
@@ -952,7 +956,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
         </div>}
 
         {/* Thẻ chữ Hán: chạm chữ Hán bất kỳ trong bài (chỉ khoá có dữ liệu chữ Hán). */}
-        <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} dau={nutVo} />
+        <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} dau={mucAmThanh ? <>{mucAmThanh}{nutVo}</> : nutVo} />
         {course.kanji && <KanjiHost course={course} />}
 
         {chaoMo && (

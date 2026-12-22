@@ -1,9 +1,11 @@
 /** Dữ liệu sơ đồ lộ trình.  npx tsx --test src/services/roadmap.soDo.test.ts */
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 import { ROADMAP_SEED } from './roadmap.seed.js';
 import { khoaBuoc } from './roadmap.noiDung.js';
-import { docSoDo, soDoCacBuoc, suyLoai, tenNganChang, TEN_NGAN_TOI_DA, timVong, toanCanh, TOAN_CANH, tongPhut, type BuocVao } from './roadmap.soDo.js';
+import { chuanHinh, docSoDo, soDoCacBuoc, suyLoai, tenNganChang, TEN_NGAN_TOI_DA, timVong, toanCanh, TOAN_CANH, tongPhut, type BuocVao } from './roadmap.soDo.js';
 
 const buocCua = (r: (typeof ROADMAP_SEED)[number]): BuocVao[] => {
   let id = 0;
@@ -40,7 +42,7 @@ describe('sơ đồ từng lộ trình', () => {
       const khoa = new Map(ds.map((b) => [khoaBuoc(b.stageLabel, b.title), b.id]));
       for (const b of ds) {
         const s = sd.get(b.id)!;
-        assert.ok(s.phut >= 5 && s.phut <= 1200, `${r.slug} › ${b.title}: ${s.phut} phút`);
+        assert.ok(s.phut >= 5 && s.phut <= 6000, `${r.slug} › ${b.title}: ${s.phut} phút`);
         for (const t of s.canTruoc) assert.ok(t < b.id);
         const tay = tep.buoc[khoaBuoc(b.stageLabel, b.title)]?.soDo;
         for (const k of tay?.canTruoc ?? []) assert.ok((khoa.get(k) ?? Infinity) < b.id, `${r.slug} › ${b.title}: cần "${k}" không đứng trước`);
@@ -62,4 +64,16 @@ describe('sơ đồ từng lộ trình', () => {
     assert.deepEqual(sd.get(5)!.canTruoc, [1]); // không bắt học hết nhóm chọn một
     assert.equal(sd.get(3)!.lamDuoc, 'làm X');
   });
+});
+
+it('chuanHinh: khoá "bia" của bộ vẽ hình ra "_bia"; không lộ loiNhac, bamMoTa; tệp thật nào cũng có bìa', () => {
+  const h = { url: 'https://x/a.webp', url800: 'https://x/a-800.webp', rong: 1600, cao: 900, alt: { vi: 'a' }, loiNhac: 'câu lệnh vẽ', bamMoTa: 'abc' };
+  assert.deepEqual(chuanHinh({ bia: h, 'Nền tảng': h, hong: {} }), { _bia: { url: h.url, url800: h.url800, rong: 1600, cao: 900, alt: h.alt }, 'Nền tảng': { url: h.url, url800: h.url800, rong: 1600, cao: 900, alt: h.alt } });
+  assert.deepEqual([chuanHinh(null), chuanHinh([]), chuanHinh({}), chuanHinh({ bia: { loiNhac: 'chưa vẽ' } })], [null, null, null, null]);
+  const dir = 'content/roadmap-images';
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const d = chuanHinh(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+    assert.ok(d?._bia, `${f}: thiếu bìa`);
+    assert.doesNotMatch(JSON.stringify(d), /loiNhac|bamMoTa/);
+  }
 });

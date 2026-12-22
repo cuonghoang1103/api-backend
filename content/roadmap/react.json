@@ -1317,7 +1317,7 @@
    {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-a2-1-testing",
     "ten": "A2.1 — Jest & React Testing Library",
-    "nguon": "Front-End Web Development with React · Nâng cao A2 — Kiểm thử React",
+    "nguon": "Front-End Web Development with React · Nâng cao A2",
     "kieu": "video",
     "academy": true,
     "ma": "FER202"
@@ -1414,7 +1414,7 @@
   ]
  },
  "Testing › Cypress": {
-  "body": "Cypress là công cụ test E2E (và component test) chạy **ngay bên trong trình duyệt** cùng với ứng dụng của bạn. Điểm hấp dẫn nhất là trải nghiệm phát triển: bạn mở Test Runner, thấy ứng dụng ở bên phải và từng lệnh test ở bên trái, rê chuột vào lệnh nào là thấy trạng thái trang tại thời điểm đó (\"time-travel\").\n\n### Vì sao cần biết\nNhiều dự án React hiện có đã dùng Cypress, và công cụ này đặc biệt dễ tiếp cận với người mới nhờ vòng lặp phản hồi nhanh. Khái niệm E2E bạn học ở đây (luồng người dùng, độ ổn định, dữ liệu cô lập) dùng được cho cả Playwright.\n\n### Ý chính\n- Lệnh viết dạng chuỗi: `cy.visit()`, `cy.get()`, `cy.contains()`, rồi `.click()`, `.type()`, `.should()`.\n- Cypress **tự thử lại** các câu lệnh truy vấn và assertion đến hết thời gian chờ, nên không cần chờ thủ công.\n- `cy.intercept()` để theo dõi hoặc giả lập request mạng.\n- Mở giao diện bằng `npx cypress open`, chạy không giao diện (CI) bằng `npx cypress run`.\n- Cypress Cloud là dịch vụ trả phí để lưu kết quả, chạy song song và xem lại.\n\n```js\ndescribe('đăng nhập', () => {\n  it('vào được trang chủ', () => {\n    cy.visit('/login');\n    cy.get('input[name=email]').type('an@example.com');\n    cy.get('input[name=password]').type('matkhau-thu');\n    cy.contains('button', 'Đăng nhập').click();\n    cy.contains('h1', 'Trang chủ').should('be.visible');\n  });\n});\n```\n\n### So với Playwright\nCypress có DX rất tốt nhưng chạy trong một trình duyệt và có những giới hạn về nhiều tab hay nhiều origin; Playwright điều khiển trình duyệt từ bên ngoài, hỗ trợ cả WebKit và song song hóa sẵn. Chọn công cụ theo đội và dự án, đừng chọn theo sở thích.\n\n### Lỗi hay gặp\n- Cố viết `await cy.get(...)` như code async thông thường — lệnh Cypress được xếp hàng, không trả Promise đúng nghĩa.\n- Selector dính vào class CSS; nên dùng thuộc tính riêng như `data-testid`.\n\nLưu ý: các bài học bên dưới dạy bằng Playwright, nhưng phần luồng người dùng thật và làm test ổn định áp dụng y nguyên cho Cypress.",
+  "body": "Cypress là công cụ test E2E (và component test) chạy **ngay bên trong trình duyệt** cùng với ứng dụng của bạn. Điểm hấp dẫn nhất là trải nghiệm phát triển: bạn mở Test Runner, thấy ứng dụng ở bên phải và từng lệnh test ở bên trái, rê chuột vào lệnh nào là thấy trạng thái trang tại thời điểm đó (\"time-travel\").\n\n### Vì sao cần biết\nNhiều dự án React hiện có đã dùng Cypress, và công cụ này đặc biệt dễ tiếp cận với người mới nhờ vòng lặp phản hồi nhanh. Khái niệm E2E bạn học ở đây (luồng người dùng, độ ổn định, dữ liệu cô lập) dùng được cho cả Playwright.\n\n### Ý chính\n- Lệnh viết dạng chuỗi: `cy.visit()`, `cy.get()`, `cy.contains()`, rồi `.click()`, `.type()`, `.should()`.\n- Cypress **tự thử lại** các câu lệnh truy vấn và assertion đến hết thời gian chờ, nên không cần chờ thủ công.\n- `cy.intercept()` để theo dõi hoặc giả lập request mạng.\n- Mở giao diện bằng `npx cypress open`, chạy không giao diện (CI) bằng `npx cypress run`.\n- Cypress Cloud là dịch vụ trả phí để lưu kết quả, chạy song song và xem lại.\n\n```js\ndescribe('đăng nhập', () => {\n  it('vào được trang chủ', () => {\n    cy.visit('/login');\n    cy.get('input[name=email]').type('an@example.com');\n    cy.get('input[name=password]').type('matkhau-thu');\n    cy.contains('button', 'Đăng nhập').click();\n    cy.contains('h1', 'Trang chủ').should('be.visible');\n  });\n});\n```\n\n### So với Playwright\nCypress có DX rất tốt nhưng chạy trong một trình duyệt và có những giới hạn về nhiều tab hay nhiều origin; Playwright điều khiển trình duyệt từ bên ngoài, hỗ trợ cả WebKit và song song hoá sẵn. Chọn công cụ theo đội và dự án, đừng chọn theo sở thích.\n\n### Lỗi hay gặp\n- Cố viết `await cy.get(...)` như code async thông thường — lệnh Cypress được xếp hàng, không trả Promise đúng nghĩa.\n- Selector dính vào class CSS; nên dùng thuộc tính riêng như `data-testid`.\n\nLưu ý: các bài học bên dưới dạy bằng Playwright, nhưng phần luồng người dùng thật và làm test ổn định áp dụng y nguyên cho Cypress.",
   "lessons": [
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
@@ -1438,7 +1438,7 @@
   ]
  },
  "Gọi API › TanStack Query (react-query)": {
-  "body": "TanStack Query (trước đây là React Query) quản lý **server state**: dữ liệu nằm ở máy chủ mà giao diện chỉ giữ bản sao. Thay vì tự viết `useEffect` + `useState` cho loading, lỗi, thử lại, bạn khai báo \"dữ liệu này lấy bằng hàm nào, ứng với khóa nào\" và thư viện lo phần còn lại: cache, gộp request trùng, làm mới nền, thử lại.\n\n### Vì sao cần biết\nHầu hết ứng dụng React thực tế là giao diện đứng trên API. Tự xử lý fetch trong effect dễ dính race condition (kết quả của request cũ ghi đè request mới), quên hủy, quên thử lại. TanStack Query là chuẩn de-facto của cộng đồng cho việc này.\n\n### Ý chính\n- **`useQuery({ queryKey, queryFn })`**: `queryKey` là \"địa chỉ\" của dữ liệu trong cache, ví dụ `['doctors', { specialty }]`. Khóa đổi thì tự tải lại.\n- **`staleTime`** (bao lâu dữ liệu được coi là còn tươi) và **`gcTime`** (bao lâu dữ liệu không ai dùng thì bị xóa khỏi cache).\n- **`status`** (có dữ liệu chưa: pending/error/success) khác **`fetchStatus`** (có đang gọi mạng không).\n- **`useMutation`** cho thao tác ghi; sau khi ghi gọi `queryClient.invalidateQueries({ queryKey })` để dữ liệu liên quan tải lại.\n- Cập nhật lạc quan (optimistic update): cập nhật giao diện trước, hoàn tác nếu server báo lỗi.\n\n```tsx\nimport { useQuery } from '@tanstack/react-query';\n\nfunction Doctors() {\n  const { data, isPending, error } = useQuery({\n    queryKey: ['doctors'],\n    queryFn: () => fetch('/api/doctors').then((r) => {\n      if (!r.ok) throw new Error('Không tải được danh sách');\n      return r.json();\n    }),\n  });\n  if (isPending) return <p>Đang tải…</p>;\n  if (error) return <p>{error.message}</p>;\n  return <ul>{data.map((d) => <li key={d.id}>{d.name}</li>)}</ul>;\n}\n```\nCần bọc app trong `QueryClientProvider` với một `QueryClient`.\n\n### Lỗi hay gặp\n- `fetch` không ném lỗi với HTTP 404/500; phải tự kiểm `res.ok` rồi `throw`, nếu không Query coi là thành công.\n- Đặt `queryKey` thiếu tham số (ví dụ quên `specialty`) nên các danh sách khác nhau dùng chung một cache.\n- Nhét dữ liệu server vào `useState`/Redux rồi tự đồng bộ — mất hết lợi ích của cache.\n- Quên `invalidateQueries` sau mutation nên màn hình vẫn hiện dữ liệu cũ.\n\n### Tự kiểm tra\n1. `status` và `fetchStatus` khác nhau thế nào? Khi nào dữ liệu có sẵn mà vẫn đang `fetching`?\n2. Sau khi tạo một lịch hẹn mới, bạn làm gì để danh sách lịch hẹn cập nhật?",
+  "body": "TanStack Query (trước đây là React Query) quản lý **server state**: dữ liệu nằm ở máy chủ mà giao diện chỉ giữ bản sao. Thay vì tự viết `useEffect` + `useState` cho loading, lỗi, thử lại, bạn khai báo \"dữ liệu này lấy bằng hàm nào, ứng với khoá nào\" và thư viện lo phần còn lại: cache, gộp request trùng, làm mới nền, thử lại.\n\n### Vì sao cần biết\nHầu hết ứng dụng React thực tế là giao diện đứng trên API. Tự xử lý fetch trong effect dễ dính race condition (kết quả của request cũ ghi đè request mới), quên huỷ, quên thử lại. TanStack Query là chuẩn de-facto của cộng đồng cho việc này.\n\n### Ý chính\n- **`useQuery({ queryKey, queryFn })`**: `queryKey` là \"địa chỉ\" của dữ liệu trong cache, ví dụ `['doctors', { specialty }]`. Khoá đổi thì tự tải lại.\n- **`staleTime`** (bao lâu dữ liệu được coi là còn tươi) và **`gcTime`** (bao lâu dữ liệu không ai dùng thì bị xoá khỏi cache).\n- **`status`** (có dữ liệu chưa: pending/error/success) khác **`fetchStatus`** (có đang gọi mạng không).\n- **`useMutation`** cho thao tác ghi; sau khi ghi gọi `queryClient.invalidateQueries({ queryKey })` để dữ liệu liên quan tải lại.\n- Cập nhật lạc quan (optimistic update): cập nhật giao diện trước, hoàn tác nếu server báo lỗi.\n\n```tsx\nimport { useQuery } from '@tanstack/react-query';\n\nfunction Doctors() {\n  const { data, isPending, error } = useQuery({\n    queryKey: ['doctors'],\n    queryFn: () => fetch('/api/doctors').then((r) => {\n      if (!r.ok) throw new Error('Không tải được danh sách');\n      return r.json();\n    }),\n  });\n  if (isPending) return <p>Đang tải…</p>;\n  if (error) return <p>{error.message}</p>;\n  return <ul>{data.map((d) => <li key={d.id}>{d.name}</li>)}</ul>;\n}\n```\nCần bọc app trong `QueryClientProvider` với một `QueryClient`.\n\n### Lỗi hay gặp\n- `fetch` không ném lỗi với HTTP 404/500; phải tự kiểm `res.ok` rồi `throw`, nếu không Query coi là thành công.\n- Đặt `queryKey` thiếu tham số (ví dụ quên `specialty`) nên các danh sách khác nhau dùng chung một cache.\n- Nhét dữ liệu server vào `useState`/Redux rồi tự đồng bộ — mất hết lợi ích của cache.\n- Quên `invalidateQueries` sau mutation nên màn hình vẫn hiện dữ liệu cũ.\n\n### Tự kiểm tra\n1. `status` và `fetchStatus` khác nhau thế nào? Khi nào dữ liệu có sẵn mà vẫn đang `fetching`?\n2. Sau khi tạo một lịch hẹn mới, bạn làm gì để danh sách lịch hẹn cập nhật?",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-6-0-slides",
@@ -1473,7 +1473,7 @@
   ]
  },
  "Gọi API › Axios / swr": {
-  "body": "Hai công cụ này giải quyết hai bài toán gần nhau nhưng khác tầng. **Axios** là HTTP client: gửi request và nhận response, thay cho `fetch` với vài tiện ích. **SWR** là thư viện lấy dữ liệu cho React: quản lý cache và làm mới dữ liệu quanh một hàm fetcher do bạn cung cấp (hàm đó có thể dùng `fetch` hoặc Axios).\n\n### Ý chính\n- Axios tự parse JSON, ném lỗi khi HTTP status là 4xx/5xx (khác `fetch`), có `baseURL`, `timeout` và **interceptor** để gắn token hoặc xử lý 401 ở một chỗ.\n- SWR theo mô hình *stale-while-revalidate*: trả ngay dữ liệu cũ trong cache, đồng thời gọi lại để cập nhật. Tự làm mới khi người dùng quay lại tab hoặc mạng nối lại.\n- Hai thứ hay đi cùng nhau: Axios làm tầng gọi mạng, SWR (hoặc TanStack Query) làm tầng cache.\n\n```tsx\nimport axios from 'axios';\nimport useSWR from 'swr';\n\nconst api = axios.create({ baseURL: '/api', timeout: 8000 });\nconst fetcher = (url: string) => api.get(url).then((res) => res.data);\n\nfunction Profile() {\n  const { data, error, isLoading } = useSWR('/me', fetcher);\n  if (isLoading) return <p>Đang tải…</p>;\n  if (error) return <p>Có lỗi</p>;\n  return <p>Xin chào {data.name}</p>;\n}\n```\n\nBên dưới là các bài về `fetch`/Axios trong React; phần SWR thì dùng bài TanStack Query để học mô hình cache vì hai thư viện cùng triết lý.\n\n### Lỗi hay gặp\n- Quên rằng `fetch` không ném lỗi theo HTTP status, rồi chuyển sang Axios mà vẫn viết code kiểm `res.ok`.\n- Truyền object mới mỗi lần render làm khóa SWR đổi liên tục.\n- Đặt token trong từng lời gọi thay vì interceptor, sót chỗ.",
+  "body": "Hai công cụ này giải quyết hai bài toán gần nhau nhưng khác tầng. **Axios** là HTTP client: gửi request và nhận response, thay cho `fetch` với vài tiện ích. **SWR** là thư viện lấy dữ liệu cho React: quản lý cache và làm mới dữ liệu quanh một hàm fetcher do bạn cung cấp (hàm đó có thể dùng `fetch` hoặc Axios).\n\n### Ý chính\n- Axios tự parse JSON, ném lỗi khi HTTP status là 4xx/5xx (khác `fetch`), có `baseURL`, `timeout` và **interceptor** để gắn token hoặc xử lý 401 ở một chỗ.\n- SWR theo mô hình *stale-while-revalidate*: trả ngay dữ liệu cũ trong cache, đồng thời gọi lại để cập nhật. Tự làm mới khi người dùng quay lại tab hoặc mạng nối lại.\n- Hai thứ hay đi cùng nhau: Axios làm tầng gọi mạng, SWR (hoặc TanStack Query) làm tầng cache.\n\n```tsx\nimport axios from 'axios';\nimport useSWR from 'swr';\n\nconst api = axios.create({ baseURL: '/api', timeout: 8000 });\nconst fetcher = (url: string) => api.get(url).then((res) => res.data);\n\nfunction Profile() {\n  const { data, error, isLoading } = useSWR('/me', fetcher);\n  if (isLoading) return <p>Đang tải…</p>;\n  if (error) return <p>Có lỗi</p>;\n  return <p>Xin chào {data.name}</p>;\n}\n```\n\nBên dưới là các bài về `fetch`/Axios trong React; phần SWR thì dùng bài TanStack Query để học mô hình cache vì hai thư viện cùng triết lý.\n\n### Lỗi hay gặp\n- Quên rằng `fetch` không ném lỗi theo HTTP status, rồi chuyển sang Axios mà vẫn viết code kiểm `res.ok`.\n- Truyền object mới mỗi lần render làm khoá SWR đổi liên tục.\n- Đặt token trong từng lời gọi thay vì interceptor, sót chỗ.",
   "lessons": [
    {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-2-axios-json-server",
@@ -1500,7 +1500,7 @@
   ]
  },
  "Gọi API › Apollo / Relay / urql (GraphQL)": {
-  "body": "GraphQL là ngôn ngữ truy vấn cho API: client mô tả **chính xác trường dữ liệu mình cần**, server trả đúng hình dạng đó trong một request. Một GraphQL client cho React lo việc gửi query/mutation, lưu cache và cập nhật giao diện khi dữ liệu đổi.\n\n### Ba lựa chọn phổ biến\n- **Apollo Client**: đầy đủ nhất, cache chuẩn hóa theo `id`, hỗ trợ subscription, hệ sinh thái lớn.\n- **Relay**: do Meta phát triển, ép bạn khai báo dữ liệu theo từng component bằng *fragment* và có compiler; mạnh khi ứng dụng rất lớn nhưng đường học dốc.\n- **urql**: nhẹ, mở rộng bằng các *exchange* (cache, auth, retry).\n\n### Ý chính\n- Cache **theo tài liệu** (đơn giản: cache theo cả câu query) khác cache **chuẩn hóa** (tách thành từng thực thể, cập nhật một chỗ là mọi query dùng thực thể đó tự đổi).\n- Hook `useQuery`/`useMutation` trả về trạng thái loading, error và data tương tự TanStack Query.\n- Chọn client cũng là chọn cách cache; đừng dùng GraphQL client nếu API của bạn là REST.\n\n```tsx\nimport { gql, useQuery } from '@apollo/client';\n\nconst DOCTORS = gql`\n  query { doctors { id name specialty } }\n`;\n\nfunction Doctors() {\n  const { data, loading, error } = useQuery(DOCTORS);\n  if (loading) return <p>Đang tải…</p>;\n  if (error) return <p>{error.message}</p>;\n  return <ul>{data.doctors.map((d) => <li key={d.id}>{d.name}</li>)}</ul>;\n}\n```\n\n### Lỗi hay gặp\n- GraphQL trả HTTP 200 kể cả khi có lỗi; lỗi nằm trong trường `errors` của body, nên phải kiểm cả hai.\n- Query lồng quá sâu làm server tốn kém (N+1); cần giới hạn độ sâu ở server.\n- Chọn công cụ nặng cho dự án nhỏ.\n\nBài học bên dưới giải thích GraphQL (đánh đổi so với REST) và có luyện tập; chưa có bài riêng cho từng client.",
+  "body": "GraphQL là ngôn ngữ truy vấn cho API: client mô tả **chính xác trường dữ liệu mình cần**, server trả đúng hình dạng đó trong một request. Một GraphQL client cho React lo việc gửi query/mutation, lưu cache và cập nhật giao diện khi dữ liệu đổi.\n\n### Ba lựa chọn phổ biến\n- **Apollo Client**: đầy đủ nhất, cache chuẩn hoá theo `id`, hỗ trợ subscription, hệ sinh thái lớn.\n- **Relay**: do Meta phát triển, ép bạn khai báo dữ liệu theo từng component bằng *fragment* và có compiler; mạnh khi ứng dụng rất lớn nhưng đường học dốc.\n- **urql**: nhẹ, mở rộng bằng các *exchange* (cache, auth, retry).\n\n### Ý chính\n- Cache **theo tài liệu** (đơn giản: cache theo cả câu query) khác cache **chuẩn hoá** (tách thành từng thực thể, cập nhật một chỗ là mọi query dùng thực thể đó tự đổi).\n- Hook `useQuery`/`useMutation` trả về trạng thái loading, error và data tương tự TanStack Query.\n- Chọn client cũng là chọn cách cache; đừng dùng GraphQL client nếu API của bạn là REST.\n\n```tsx\nimport { gql, useQuery } from '@apollo/client';\n\nconst DOCTORS = gql`\n  query { doctors { id name specialty } }\n`;\n\nfunction Doctors() {\n  const { data, loading, error } = useQuery(DOCTORS);\n  if (loading) return <p>Đang tải…</p>;\n  if (error) return <p>{error.message}</p>;\n  return <ul>{data.doctors.map((d) => <li key={d.id}>{d.name}</li>)}</ul>;\n}\n```\n\n### Lỗi hay gặp\n- GraphQL trả HTTP 200 kể cả khi có lỗi; lỗi nằm trong trường `errors` của body, nên phải kiểm cả hai.\n- Query lồng quá sâu làm server tốn kém (N+1); cần giới hạn độ sâu ở server.\n- Chọn công cụ nặng cho dự án nhỏ.\n\nBài học bên dưới giải thích GraphQL (đánh đổi so với REST) và có luyện tập; chưa có bài riêng cho từng client.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
@@ -1517,7 +1517,7 @@
   ]
  },
  "Gọi API › API Calls": {
-  "body": "Gọi API là cách giao diện React nói chuyện với backend: lấy danh sách, gửi form, xóa một bản ghi. Điểm khó không nằm ở câu lệnh `fetch`, mà ở mọi thứ xung quanh: đang tải, lỗi, dữ liệu rỗng, thử lại, và làm mới khi dữ liệu đổi.\n\n### Vì sao cần biết\nMột màn hình gọi API thiếu xử lý trạng thái sẽ trắng trang khi mạng chậm, hiện dữ liệu cũ sau khi lưu, hoặc hiển thị kết quả của một request đã lỗi thời. Đây là nguồn bug phổ biến nhất ở frontend.\n\n### Ý chính\n- Mọi khu dữ liệu có **bốn trạng thái**: đang tải, lỗi, rỗng, có dữ liệu. Kiểm đúng thứ tự.\n- `fetch` **không ném lỗi** với HTTP 404/500, chỉ ném khi mất mạng. Phải kiểm `response.ok`.\n- Gọi trong `useEffect` cần dọn dẹp: hủy bằng `AbortController` để request cũ không ghi đè request mới (race condition).\n- Thay vì tự viết hết, dùng thư viện (TanStack Query, SWR, RTK Query) để có cache, thử lại và gộp request.\n- Thao tác ghi (POST/PUT/DELETE) cần xử lý riêng: tránh gửi hai lần, báo kết quả, làm mới danh sách.\n\n```tsx\nuseEffect(() => {\n  const controller = new AbortController();\n  fetch('/api/doctors', { signal: controller.signal })\n    .then((r) => { if (!r.ok) throw new Error(r.statusText); return r.json(); })\n    .then(setDoctors)\n    .catch((e) => { if (e.name !== 'AbortError') setError(e); });\n  return () => controller.abort();\n}, []);\n```\n\n### Lỗi hay gặp\n- Không kiểm `res.ok`, coi trang lỗi là dữ liệu hợp lệ.\n- Không hủy request khi component unmount hoặc tham số đổi.\n- Đặt URL cứng thay vì biến môi trường nên bản build trỏ nhầm môi trường.\n- Dùng `localhost` làm địa chỉ API trong app chạy trên thiết bị khác.",
+  "body": "Gọi API là cách giao diện React nói chuyện với backend: lấy danh sách, gửi form, xoá một bản ghi. Điểm khó không nằm ở câu lệnh `fetch`, mà ở mọi thứ xung quanh: đang tải, lỗi, dữ liệu rỗng, thử lại, và làm mới khi dữ liệu đổi.\n\n### Vì sao cần biết\nMột màn hình gọi API thiếu xử lý trạng thái sẽ trắng trang khi mạng chậm, hiện dữ liệu cũ sau khi lưu, hoặc hiển thị kết quả của một request đã lỗi thời. Đây là nguồn bug phổ biến nhất ở frontend.\n\n### Ý chính\n- Mọi khu dữ liệu có **bốn trạng thái**: đang tải, lỗi, rỗng, có dữ liệu. Kiểm đúng thứ tự.\n- `fetch` **không ném lỗi** với HTTP 404/500, chỉ ném khi mất mạng. Phải kiểm `response.ok`.\n- Gọi trong `useEffect` cần dọn dẹp: huỷ bằng `AbortController` để request cũ không ghi đè request mới (race condition).\n- Thay vì tự viết hết, dùng thư viện (TanStack Query, SWR, RTK Query) để có cache, thử lại và gộp request.\n- Thao tác ghi (POST/PUT/DELETE) cần xử lý riêng: tránh gửi hai lần, báo kết quả, làm mới danh sách.\n\n```tsx\nuseEffect(() => {\n  const controller = new AbortController();\n  fetch('/api/doctors', { signal: controller.signal })\n    .then((r) => { if (!r.ok) throw new Error(r.statusText); return r.json(); })\n    .then(setDoctors)\n    .catch((e) => { if (e.name !== 'AbortError') setError(e); });\n  return () => controller.abort();\n}, []);\n```\n\n### Lỗi hay gặp\n- Không kiểm `res.ok`, coi trang lỗi là dữ liệu hợp lệ.\n- Không huỷ request khi component unmount hoặc tham số đổi.\n- Đặt URL cứng thay vì biến môi trường nên bản build trỏ nhầm môi trường.\n- Dùng `localhost` làm địa chỉ API trong app chạy trên thiết bị khác.",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-6-0-slides",
@@ -1559,7 +1559,7 @@
   ]
  },
  "Gọi API › SWR": {
-  "body": "SWR (của Vercel) là một hook lấy dữ liệu nhỏ gọn, đặt tên theo chiến lược HTTP *stale-while-revalidate* (RFC 5861): **trả ngay dữ liệu cũ từ cache, rồi gọi lại để cập nhật**. Người dùng thấy giao diện tức thì, và dữ liệu tự tươi lên ở nền.\n\n### Vì sao cần biết\nSWR có API rất nhỏ, phù hợp dự án không cần nhiều tính năng nâng cao. Hiểu nó cũng giúp hiểu chung mô hình \"cache theo khóa + làm mới nền\" mà TanStack Query và RTK Query cùng dùng.\n\n### Ý chính\n- `useSWR(key, fetcher)` trả về `data`, `error`, `isLoading`, `isValidating`, `mutate`.\n- **Khóa** (`key`) xác định mục cache; hai component dùng cùng khóa chia sẻ một request.\n- Tự **revalidate** khi tab được focus lại, khi mạng nối lại, hoặc theo chu kỳ (`refreshInterval`).\n- `mutate` để cập nhật cache thủ công (cập nhật lạc quan) hoặc ép tải lại.\n- Khóa có thể là `null` để tạm không tải (dữ liệu phụ thuộc).\n\n```tsx\nimport useSWR from 'swr';\n\nconst fetcher = (url: string) =>\n  fetch(url).then((r) => {\n    if (!r.ok) throw new Error('Lỗi tải');\n    return r.json();\n  });\n\nfunction Notifications() {\n  const { data, error, isLoading } = useSWR('/api/notifications', fetcher, {\n    refreshInterval: 30000,\n  });\n  if (isLoading) return <p>Đang tải…</p>;\n  if (error) return <p>Không tải được</p>;\n  return <p>Bạn có {data.length} thông báo</p>;\n}\n```\n\n### So với TanStack Query\nSWR gọn nhẹ hơn nhưng ít công cụ hơn cho mutation, phân trang vô hạn có cấu trúc và DevTools. Dự án nhiều thao tác ghi thường chọn TanStack Query.\n\nCác bài học bên dưới dạy bằng TanStack Query; phần cache, tươi/cũ và làm mới nền dùng chung cho SWR.\n\n### Lỗi hay gặp\n- Quên rằng `fetcher` phải tự ném lỗi khi HTTP lỗi.\n- Dùng khóa thay đổi mỗi lần render (object mới) nên không bao giờ trúng cache.",
+  "body": "SWR (của Vercel) là một hook lấy dữ liệu nhỏ gọn, đặt tên theo chiến lược HTTP *stale-while-revalidate* (RFC 5861): **trả ngay dữ liệu cũ từ cache, rồi gọi lại để cập nhật**. Người dùng thấy giao diện tức thì, và dữ liệu tự tươi lên ở nền.\n\n### Vì sao cần biết\nSWR có API rất nhỏ, phù hợp dự án không cần nhiều tính năng nâng cao. Hiểu nó cũng giúp hiểu chung mô hình \"cache theo khoá + làm mới nền\" mà TanStack Query và RTK Query cùng dùng.\n\n### Ý chính\n- `useSWR(key, fetcher)` trả về `data`, `error`, `isLoading`, `isValidating`, `mutate`.\n- **Khoá** (`key`) xác định mục cache; hai component dùng cùng khoá chia sẻ một request.\n- Tự **revalidate** khi tab được focus lại, khi mạng nối lại, hoặc theo chu kỳ (`refreshInterval`).\n- `mutate` để cập nhật cache thủ công (cập nhật lạc quan) hoặc ép tải lại.\n- Khoá có thể là `null` để tạm không tải (dữ liệu phụ thuộc).\n\n```tsx\nimport useSWR from 'swr';\n\nconst fetcher = (url: string) =>\n  fetch(url).then((r) => {\n    if (!r.ok) throw new Error('Lỗi tải');\n    return r.json();\n  });\n\nfunction Notifications() {\n  const { data, error, isLoading } = useSWR('/api/notifications', fetcher, {\n    refreshInterval: 30000,\n  });\n  if (isLoading) return <p>Đang tải…</p>;\n  if (error) return <p>Không tải được</p>;\n  return <p>Bạn có {data.length} thông báo</p>;\n}\n```\n\n### So với TanStack Query\nSWR gọn nhẹ hơn nhưng ít công cụ hơn cho mutation, phân trang vô hạn có cấu trúc và DevTools. Dự án nhiều thao tác ghi thường chọn TanStack Query.\n\nCác bài học bên dưới dạy bằng TanStack Query; phần cache, tươi/cũ và làm mới nền dùng chung cho SWR.\n\n### Lỗi hay gặp\n- Quên rằng `fetcher` phải tự ném lỗi khi HTTP lỗi.\n- Dùng khoá thay đổi mỗi lần render (object mới) nên không bao giờ trúng cache.",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-6-0-slides",
@@ -1576,7 +1576,7 @@
   ]
  },
  "Gọi API › Apollo Client": {
-  "body": "Apollo Client là GraphQL client đầy đủ tính năng nhất cho React. Nó gửi query/mutation, **lưu kết quả trong một cache chuẩn hóa** và tự cập nhật mọi component đang dùng dữ liệu đó khi cache đổi.\n\n### Vì sao cần biết\nNếu backend đã là GraphQL, Apollo là lựa chọn mặc định của nhiều đội. Cache chuẩn hóa giúp: sửa một bác sĩ ở trang chi tiết thì danh sách bác sĩ cũng tự đổi, không cần tải lại.\n\n### Ý chính\n- Tạo `ApolloClient` với `uri` và `cache: new InMemoryCache()`, bọc app bằng `ApolloProvider`.\n- `useQuery` và `useMutation` trả về `loading`, `error`, `data`.\n- **Cache chuẩn hóa**: mỗi object được lưu theo `__typename` + `id`; query khác nhau trỏ về cùng một bản ghi.\n- `fetchPolicy` điều khiển cách đọc: `cache-first` (mặc định), `network-only`, `cache-and-network`.\n- Sau mutation, cập nhật cache bằng `update`, `refetchQueries` hoặc trả về object đủ trường để cache tự hợp nhất.\n- Hỗ trợ subscription (qua WebSocket) cho dữ liệu thời gian thực.\n\n```tsx\nconst client = new ApolloClient({\n  uri: '/graphql',\n  cache: new InMemoryCache(),\n});\n\nconst RENAME = gql`\n  mutation Rename($id: ID!, $name: String!) {\n    renameDoctor(id: $id, name: $name) { id name }\n  }\n`;\nconst [rename] = useMutation(RENAME); // trả về id + name nên cache tự cập nhật\n```\n\n### Lỗi hay gặp\n- Quên lấy trường `id` trong query nên cache không chuẩn hóa được.\n- Chỉ kiểm `error` của hook mà bỏ sót lỗi GraphQL trong `errors`.\n- Dùng Apollo chỉ để gọi một vài query đơn giản — nặng hơn mức cần.\n\nBài học bên dưới cho cái nhìn tổng thể về GraphQL và đánh đổi so với REST; chưa có bài riêng cho Apollo.",
+  "body": "Apollo Client là GraphQL client đầy đủ tính năng nhất cho React. Nó gửi query/mutation, **lưu kết quả trong một cache chuẩn hoá** và tự cập nhật mọi component đang dùng dữ liệu đó khi cache đổi.\n\n### Vì sao cần biết\nNếu backend đã là GraphQL, Apollo là lựa chọn mặc định của nhiều đội. Cache chuẩn hoá giúp: sửa một bác sĩ ở trang chi tiết thì danh sách bác sĩ cũng tự đổi, không cần tải lại.\n\n### Ý chính\n- Tạo `ApolloClient` với `uri` và `cache: new InMemoryCache()`, bọc app bằng `ApolloProvider`.\n- `useQuery` và `useMutation` trả về `loading`, `error`, `data`.\n- **Cache chuẩn hoá**: mỗi object được lưu theo `__typename` + `id`; query khác nhau trỏ về cùng một bản ghi.\n- `fetchPolicy` điều khiển cách đọc: `cache-first` (mặc định), `network-only`, `cache-and-network`.\n- Sau mutation, cập nhật cache bằng `update`, `refetchQueries` hoặc trả về object đủ trường để cache tự hợp nhất.\n- Hỗ trợ subscription (qua WebSocket) cho dữ liệu thời gian thực.\n\n```tsx\nconst client = new ApolloClient({\n  uri: '/graphql',\n  cache: new InMemoryCache(),\n});\n\nconst RENAME = gql`\n  mutation Rename($id: ID!, $name: String!) {\n    renameDoctor(id: $id, name: $name) { id name }\n  }\n`;\nconst [rename] = useMutation(RENAME); // trả về id + name nên cache tự cập nhật\n```\n\n### Lỗi hay gặp\n- Quên lấy trường `id` trong query nên cache không chuẩn hoá được.\n- Chỉ kiểm `error` của hook mà bỏ sót lỗi GraphQL trong `errors`.\n- Dùng Apollo chỉ để gọi một vài query đơn giản — nặng hơn mức cần.\n\nBài học bên dưới cho cái nhìn tổng thể về GraphQL và đánh đổi so với REST; chưa có bài riêng cho Apollo.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
@@ -1593,7 +1593,7 @@
   ]
  },
  "Gọi API › Relay": {
-  "body": "Relay là GraphQL client do Meta tạo ra và dùng cho chính ứng dụng của họ. Ý tưởng trung tâm: **mỗi component tự khai báo dữ liệu nó cần bằng một fragment**, rồi compiler của Relay ghép các fragment thành query tối ưu cho cả màn hình.\n\n### Vì sao cần biết\nỞ quy mô rất lớn, nhiều đội cùng sửa một màn hình, việc \"thêm một trường mà không làm hỏng component khác\" trở nên khó. Relay giải bằng cách ràng buộc dữ liệu chặt với component và kiểm tra lúc build.\n\n### Ý chính\n- **Fragment colocation**: component viết `graphql` fragment ngay cạnh code của nó và đọc bằng `useFragment`.\n- **Compiler** (`relay-compiler`) đọc mọi thẻ `graphql`, kiểm tra với schema và sinh mã/kiểu.\n- Component cha không biết con cần trường nào; che dữ liệu (data masking) giúp con không bị ảnh hưởng khi cha đổi.\n- Cache bất biến, chuẩn hóa theo id, dùng giao thức node/connection (phân trang theo cursor).\n- Yêu cầu schema GraphQL theo quy ước của Relay (ví dụ `Node` interface, connection), nên backend phải chuẩn bị trước.\n\n```tsx\n// Ví dụ minh họa dạng fragment trong component\nconst data = useFragment(\n  graphql`\n    fragment DoctorCard_doctor on Doctor { name specialty }\n  `,\n  doctorRef,\n);\n```\n\n### Khi nào chọn\nRelay hợp với ứng dụng lớn, đội đông, backend GraphQL theo chuẩn. Với dự án nhỏ hay vừa, Apollo hoặc urql thường đủ và dễ học hơn.\n\n### Lỗi hay gặp\n- Quên chạy compiler nên mã sinh ra lỗi thời.\n- Cố dùng Relay với schema không theo quy ước của nó.\n\nBài học bên dưới giải thích nền tảng GraphQL; chưa có bài riêng cho Relay.",
+  "body": "Relay là GraphQL client do Meta tạo ra và dùng cho chính ứng dụng của họ. Ý tưởng trung tâm: **mỗi component tự khai báo dữ liệu nó cần bằng một fragment**, rồi compiler của Relay ghép các fragment thành query tối ưu cho cả màn hình.\n\n### Vì sao cần biết\nỞ quy mô rất lớn, nhiều đội cùng sửa một màn hình, việc \"thêm một trường mà không làm hỏng component khác\" trở nên khó. Relay giải bằng cách ràng buộc dữ liệu chặt với component và kiểm tra lúc build.\n\n### Ý chính\n- **Fragment colocation**: component viết `graphql` fragment ngay cạnh code của nó và đọc bằng `useFragment`.\n- **Compiler** (`relay-compiler`) đọc mọi thẻ `graphql`, kiểm tra với schema và sinh mã/kiểu.\n- Component cha không biết con cần trường nào; che dữ liệu (data masking) giúp con không bị ảnh hưởng khi cha đổi.\n- Cache bất biến, chuẩn hoá theo id, dùng giao thức node/connection (phân trang theo cursor).\n- Yêu cầu schema GraphQL theo quy ước của Relay (ví dụ `Node` interface, connection), nên backend phải chuẩn bị trước.\n\n```tsx\n// Ví dụ minh hoạ dạng fragment trong component\nconst data = useFragment(\n  graphql`\n    fragment DoctorCard_doctor on Doctor { name specialty }\n  `,\n  doctorRef,\n);\n```\n\n### Khi nào chọn\nRelay hợp với ứng dụng lớn, đội đông, backend GraphQL theo chuẩn. Với dự án nhỏ hay vừa, Apollo hoặc urql thường đủ và dễ học hơn.\n\n### Lỗi hay gặp\n- Quên chạy compiler nên mã sinh ra lỗi thời.\n- Cố dùng Relay với schema không theo quy ước của nó.\n\nBài học bên dưới giải thích nền tảng GraphQL; chưa có bài riêng cho Relay.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
@@ -1604,7 +1604,7 @@
   ]
  },
  "Gọi API › urql": {
-  "body": "urql (đọc \"ur-quill\") là GraphQL client nhẹ và dễ mở rộng cho React. Thay vì một khối lớn đầy tính năng, nó có lõi nhỏ và bạn ghép thêm tính năng bằng **exchange** — các mảnh xử lý request/response nối thành một chuỗi.\n\n### Vì sao cần biết\nNếu bạn muốn trải nghiệm GraphQL đơn giản hơn Apollo, kích thước bundle nhỏ hơn và kiểm soát được từng bước (cache, auth, retry), urql là lựa chọn đáng cân nhắc.\n\n### Ý chính\n- Tạo `createClient({ url, exchanges })` và bọc app bằng `Provider`.\n- `useQuery({ query })` trả về một mảng `[result, reexecute]`; `result` có `data`, `fetching`, `error`.\n- **Document cache** (mặc định): cache theo cả câu query, mutation làm mất hiệu lực các query liên quan theo kiểu (`__typename`).\n- Muốn cache chuẩn hóa như Apollo thì thêm gói riêng `@urql/exchange-graphcache`.\n- Exchange tùy biến: gắn token (`authExchange`), thử lại, log, v.v.\n\n```tsx\nimport { Provider, createClient, cacheExchange, fetchExchange, useQuery } from 'urql';\n\nconst client = createClient({\n  url: '/graphql',\n  exchanges: [cacheExchange, fetchExchange],\n});\n\nfunction Doctors() {\n  const [{ data, fetching, error }] = useQuery({\n    query: '{ doctors { id name } }',\n  });\n  if (fetching) return <p>Đang tải…</p>;\n  if (error) return <p>{error.message}</p>;\n  return <ul>{data.doctors.map((d) => <li key={d.id}>{d.name}</li>)}</ul>;\n}\n// <Provider value={client}><Doctors /></Provider>\n```\n\n### Lỗi hay gặp\n- Quên thêm `fetchExchange` khi tự khai báo danh sách exchange — request không bao giờ ra mạng.\n- Nhầm document cache với cache chuẩn hóa nên nghĩ dữ liệu tự đồng bộ giữa các query.\n\nBài học bên dưới giải thích nền tảng GraphQL; chưa có bài riêng cho urql.",
+  "body": "urql (đọc \"ur-quill\") là GraphQL client nhẹ và dễ mở rộng cho React. Thay vì một khối lớn đầy tính năng, nó có lõi nhỏ và bạn ghép thêm tính năng bằng **exchange** — các mảnh xử lý request/response nối thành một chuỗi.\n\n### Vì sao cần biết\nNếu bạn muốn trải nghiệm GraphQL đơn giản hơn Apollo, kích thước bundle nhỏ hơn và kiểm soát được từng bước (cache, auth, retry), urql là lựa chọn đáng cân nhắc.\n\n### Ý chính\n- Tạo `createClient({ url, exchanges })` và bọc app bằng `Provider`.\n- `useQuery({ query })` trả về một mảng `[result, reexecute]`; `result` có `data`, `fetching`, `error`.\n- **Document cache** (mặc định): cache theo cả câu query, mutation làm mất hiệu lực các query liên quan theo kiểu (`__typename`).\n- Muốn cache chuẩn hoá như Apollo thì thêm gói riêng `@urql/exchange-graphcache`.\n- Exchange tuỳ biến: gắn token (`authExchange`), thử lại, log, v.v.\n\n```tsx\nimport { Provider, createClient, cacheExchange, fetchExchange, useQuery } from 'urql';\n\nconst client = createClient({\n  url: '/graphql',\n  exchanges: [cacheExchange, fetchExchange],\n});\n\nfunction Doctors() {\n  const [{ data, fetching, error }] = useQuery({\n    query: '{ doctors { id name } }',\n  });\n  if (fetching) return <p>Đang tải…</p>;\n  if (error) return <p>{error.message}</p>;\n  return <ul>{data.doctors.map((d) => <li key={d.id}>{d.name}</li>)}</ul>;\n}\n// <Provider value={client}><Doctors /></Provider>\n```\n\n### Lỗi hay gặp\n- Quên thêm `fetchExchange` khi tự khai báo danh sách exchange — request không bao giờ ra mạng.\n- Nhầm document cache với cache chuẩn hoá nên nghĩ dữ liệu tự đồng bộ giữa các query.\n\nBài học bên dưới giải thích nền tảng GraphQL; chưa có bài riêng cho urql.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
@@ -1615,7 +1615,7 @@
   ]
  },
  "Gọi API › Axios": {
-  "body": "Axios là HTTP client dựa trên Promise, chạy được cả trình duyệt lẫn Node. So với `fetch` có sẵn, nó bớt việc lặp: tự chuyển JSON, ném lỗi khi HTTP status là 4xx/5xx, có `timeout`, và đặc biệt là **interceptor** để xử lý chung cho mọi request.\n\n### Vì sao cần biết\nTrong dự án thật, mọi request đều cần cùng vài thứ: base URL, header xác thực, xử lý khi token hết hạn. Gom chúng vào một instance Axios giúp code gọi API ở các component ngắn gọn và nhất quán.\n\n### Ý chính\n- `axios.create({ baseURL, timeout })` tạo một instance riêng cho API của bạn.\n- **Request interceptor** gắn token vào header; **response interceptor** bắt lỗi 401 để làm mới token hoặc đăng xuất.\n- Lỗi có cấu trúc: `error.response` (server có trả lời), `error.request` (không có phản hồi), còn lại là lỗi cấu hình.\n- Hủy request bằng `AbortController` (truyền `signal`).\n- Đặt các hàm gọi API vào một lớp riêng, rồi bọc trong custom hook hoặc TanStack Query để tái sử dụng.\n\n```ts\nimport axios from 'axios';\n\nexport const api = axios.create({ baseURL: import.meta.env.VITE_API_URL, timeout: 10000 });\n\napi.interceptors.request.use((config) => {\n  const token = localStorage.getItem('token');\n  if (token) config.headers.Authorization = `Bearer ${token}`;\n  return config;\n});\n\napi.interceptors.response.use(\n  (res) => res,\n  (error) => {\n    if (error.response?.status === 401) {\n      // đăng xuất hoặc làm mới token ở đây\n    }\n    return Promise.reject(error);\n  },\n);\n```\n\n### Lỗi hay gặp\n- Gọi `axios.get` trực tiếp ở khắp nơi, rồi mỗi chỗ tự gắn token một kiểu.\n- Interceptor 401 gọi làm mới token vô hạn khi chính request làm mới cũng trả 401.\n- Lưu token ở `localStorage` mà không cân nhắc rủi ro XSS.\n- Quên timeout nên request treo mãi.",
+  "body": "Axios là HTTP client dựa trên Promise, chạy được cả trình duyệt lẫn Node. So với `fetch` có sẵn, nó bớt việc lặp: tự chuyển JSON, ném lỗi khi HTTP status là 4xx/5xx, có `timeout`, và đặc biệt là **interceptor** để xử lý chung cho mọi request.\n\n### Vì sao cần biết\nTrong dự án thật, mọi request đều cần cùng vài thứ: base URL, header xác thực, xử lý khi token hết hạn. Gom chúng vào một instance Axios giúp code gọi API ở các component ngắn gọn và nhất quán.\n\n### Ý chính\n- `axios.create({ baseURL, timeout })` tạo một instance riêng cho API của bạn.\n- **Request interceptor** gắn token vào header; **response interceptor** bắt lỗi 401 để làm mới token hoặc đăng xuất.\n- Lỗi có cấu trúc: `error.response` (server có trả lời), `error.request` (không có phản hồi), còn lại là lỗi cấu hình.\n- Huỷ request bằng `AbortController` (truyền `signal`).\n- Đặt các hàm gọi API vào một lớp riêng, rồi bọc trong custom hook hoặc TanStack Query để tái sử dụng.\n\n```ts\nimport axios from 'axios';\n\nexport const api = axios.create({ baseURL: import.meta.env.VITE_API_URL, timeout: 10000 });\n\napi.interceptors.request.use((config) => {\n  const token = localStorage.getItem('token');\n  if (token) config.headers.Authorization = `Bearer ${token}`;\n  return config;\n});\n\napi.interceptors.response.use(\n  (res) => res,\n  (error) => {\n    if (error.response?.status === 401) {\n      // đăng xuất hoặc làm mới token ở đây\n    }\n    return Promise.reject(error);\n  },\n);\n```\n\n### Lỗi hay gặp\n- Gọi `axios.get` trực tiếp ở khắp nơi, rồi mỗi chỗ tự gắn token một kiểu.\n- Interceptor 401 gọi làm mới token vô hạn khi chính request làm mới cũng trả 401.\n- Lưu token ở `localStorage` mà không cân nhắc rủi ro XSS.\n- Quên timeout nên request treo mãi.",
   "lessons": [
    {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-2-axios-json-server",
@@ -1671,7 +1671,7 @@
   ]
  },
  "Gọi API › Socket.IO-client (WebSockets)": {
-  "body": "Khi cần dữ liệu **đẩy từ server xuống client ngay lập tức** (chat, thông báo, cập nhật giá, cùng chỉnh sửa tài liệu), HTTP request/response không đủ. WebSocket mở một kênh hai chiều lâu dài; Socket.IO là thư viện phổ biến xây trên đó, thêm kết nối lại tự động, room, ack và tự lùi về long-polling khi cần.\n\n### Vì sao cần biết\nMọi ứng dụng \"trực tiếp\" đều cần client giữ kết nối, lắng nghe sự kiện và xử lý khi mất mạng rồi nối lại. Phần client trong React có vài bẫy riêng liên quan đến vòng đời component.\n\n### Ý chính\n- Tạo socket bằng `io(url)` từ `socket.io-client`; các sự kiện hệ thống `connect`, `disconnect`, `connect_error`.\n- Gửi bằng `socket.emit('ten-su-kien', data)`, nghe bằng `socket.on('ten-su-kien', handler)`.\n- **Tự động kết nối lại** với backoff, nhưng sau khi nối lại bạn có `socket.id` mới, room trống, và sự kiện trong lúc mất kết nối bị mất — nên cần đồng bộ lại trạng thái.\n- Xác thực qua tùy chọn `auth` khi tạo socket.\n- Chỉ tạo **một** socket dùng chung cho cả app, không tạo mỗi lần render.\n\n```tsx\nimport { useEffect, useState } from 'react';\nimport { socket } from './socket'; // const socket = io(URL, { autoConnect: false })\n\nfunction Chat() {\n  const [messages, setMessages] = useState<string[]>([]);\n  useEffect(() => {\n    const onMsg = (m: string) => setMessages((prev) => [...prev, m]);\n    socket.connect();\n    socket.on('message', onMsg);\n    return () => {\n      socket.off('message', onMsg);\n      socket.disconnect();\n    };\n  }, []);\n  return <ul>{messages.map((m, i) => <li key={i}>{m}</li>)}</ul>;\n}\n```\n\n### Lỗi hay gặp\n- Quên `socket.off` trong cleanup nên mỗi lần mount lại đăng ký thêm một handler, tin nhắn hiện nhiều lần (Strict Mode ở môi trường dev làm lỗi này lộ ra sớm).\n- Giả định mọi tin nhắn đều tới nơi (mặc định là \"tối đa một lần\", không bảo đảm).\n- Cập nhật state theo kiểu `setMessages([...messages, m])` trong handler cũ nên bị closure cũ.",
+  "body": "Khi cần dữ liệu **đẩy từ server xuống client ngay lập tức** (chat, thông báo, cập nhật giá, cùng chỉnh sửa tài liệu), HTTP request/response không đủ. WebSocket mở một kênh hai chiều lâu dài; Socket.IO là thư viện phổ biến xây trên đó, thêm kết nối lại tự động, room, ack và tự lùi về long-polling khi cần.\n\n### Vì sao cần biết\nMọi ứng dụng \"trực tiếp\" đều cần client giữ kết nối, lắng nghe sự kiện và xử lý khi mất mạng rồi nối lại. Phần client trong React có vài bẫy riêng liên quan đến vòng đời component.\n\n### Ý chính\n- Tạo socket bằng `io(url)` từ `socket.io-client`; các sự kiện hệ thống `connect`, `disconnect`, `connect_error`.\n- Gửi bằng `socket.emit('ten-su-kien', data)`, nghe bằng `socket.on('ten-su-kien', handler)`.\n- **Tự động kết nối lại** với backoff, nhưng sau khi nối lại bạn có `socket.id` mới, room trống, và sự kiện trong lúc mất kết nối bị mất — nên cần đồng bộ lại trạng thái.\n- Xác thực qua tuỳ chọn `auth` khi tạo socket.\n- Chỉ tạo **một** socket dùng chung cho cả app, không tạo mỗi lần render.\n\n```tsx\nimport { useEffect, useState } from 'react';\nimport { socket } from './socket'; // const socket = io(URL, { autoConnect: false })\n\nfunction Chat() {\n  const [messages, setMessages] = useState<string[]>([]);\n  useEffect(() => {\n    const onMsg = (m: string) => setMessages((prev) => [...prev, m]);\n    socket.connect();\n    socket.on('message', onMsg);\n    return () => {\n      socket.off('message', onMsg);\n      socket.disconnect();\n    };\n  }, []);\n  return <ul>{messages.map((m, i) => <li key={i}>{m}</li>)}</ul>;\n}\n```\n\n### Lỗi hay gặp\n- Quên `socket.off` trong cleanup nên mỗi lần mount lại đăng ký thêm một handler, tin nhắn hiện nhiều lần (Strict Mode ở môi trường dev làm lỗi này lộ ra sớm).\n- Giả định mọi tin nhắn đều tới nơi (mặc định là \"tối đa một lần\", không bảo đảm).\n- Cập nhật state theo kiểu `setMessages([...messages, m])` trong handler cũ nên bị closure cũ.",
   "lessons": [
    {
     "href": "/courses/socket-io/learn?lessonSlug=io-0-1-la-gi",
@@ -1706,7 +1706,7 @@
   ]
  },
  "Gọi API › Server APIs": {
-  "body": "React chỉ lo giao diện; dữ liệu thật nằm ở backend. \"Server APIs\" là phần nối hai bên: cách giao diện gọi REST hoặc GraphQL, xử lý đang tải/lỗi, và giữ giao diện khớp với dữ liệu trên server.\n\n### Vì sao cần biết\nGần như mọi công việc frontend là đọc và ghi dữ liệu qua API. Hiểu vòng đời của một request (từ lúc bấm nút tới lúc màn hình đổi) giúp bạn debug nhanh khi giao diện \"đơ\", hiện dữ liệu cũ hoặc báo lỗi mơ hồ.\n\n### Ý chính\n- **REST**: tài nguyên + phương thức HTTP (GET đọc, POST tạo, PUT/PATCH sửa, DELETE xóa), mã trạng thái cho biết kết quả (2xx thành công, 4xx lỗi phía client, 5xx lỗi phía server).\n- **GraphQL**: một endpoint, client chọn trường cần lấy.\n- Phân biệt **server state** (bản sao dữ liệu từ máy chủ, cần cache/làm mới) với **client state** (trạng thái giao diện như hộp thoại đang mở).\n- Luôn có ba trạng thái hiển thị ngoài dữ liệu: đang tải, lỗi, rỗng.\n- Với API thật: phải tính tới hết giờ, mất mạng, thử lại có giới hạn, và lỗi 401 (hết phiên).\n- Biến môi trường cho địa chỉ API (`VITE_API_URL` với Vite) để cùng một mã chạy được ở dev và production; lưu ý mọi biến này nằm công khai trong bundle nên không đặt khóa bí mật vào đó.\n\n```ts\n// Một lớp mỏng gọi API, tách khỏi component\nexport async function getDoctors(signal?: AbortSignal) {\n  const res = await fetch(`${import.meta.env.VITE_API_URL}/doctors`, { signal });\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return (await res.json()) as Doctor[];\n}\n```\n\n### Lỗi hay gặp\n- Gọi API trực tiếp trong JSX hoặc rải khắp component, không có chỗ trung tâm xử lý lỗi.\n- Gắn khóa bí mật (API key) vào biến môi trường phía client.\n- Coi mọi lỗi như nhau thay vì phân biệt lỗi mạng, lỗi 4xx và lỗi 5xx.",
+  "body": "React chỉ lo giao diện; dữ liệu thật nằm ở backend. \"Server APIs\" là phần nối hai bên: cách giao diện gọi REST hoặc GraphQL, xử lý đang tải/lỗi, và giữ giao diện khớp với dữ liệu trên server.\n\n### Vì sao cần biết\nGần như mọi công việc frontend là đọc và ghi dữ liệu qua API. Hiểu vòng đời của một request (từ lúc bấm nút tới lúc màn hình đổi) giúp bạn debug nhanh khi giao diện \"đơ\", hiện dữ liệu cũ hoặc báo lỗi mơ hồ.\n\n### Ý chính\n- **REST**: tài nguyên + phương thức HTTP (GET đọc, POST tạo, PUT/PATCH sửa, DELETE xoá), mã trạng thái cho biết kết quả (2xx thành công, 4xx lỗi phía client, 5xx lỗi phía server).\n- **GraphQL**: một endpoint, client chọn trường cần lấy.\n- Phân biệt **server state** (bản sao dữ liệu từ máy chủ, cần cache/làm mới) với **client state** (trạng thái giao diện như hộp thoại đang mở).\n- Luôn có ba trạng thái hiển thị ngoài dữ liệu: đang tải, lỗi, rỗng.\n- Với API thật: phải tính tới hết giờ, mất mạng, thử lại có giới hạn, và lỗi 401 (hết phiên).\n- Biến môi trường cho địa chỉ API (`VITE_API_URL` với Vite) để cùng một mã chạy được ở dev và production; lưu ý mọi biến này nằm công khai trong bundle nên không đặt khoá bí mật vào đó.\n\n```ts\n// Một lớp mỏng gọi API, tách khỏi component\nexport async function getDoctors(signal?: AbortSignal) {\n  const res = await fetch(`${import.meta.env.VITE_API_URL}/doctors`, { signal });\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return (await res.json()) as Doctor[];\n}\n```\n\n### Lỗi hay gặp\n- Gọi API trực tiếp trong JSX hoặc rải khắp component, không có chỗ trung tâm xử lý lỗi.\n- Gắn khoá bí mật (API key) vào biến môi trường phía client.\n- Coi mọi lỗi như nhau thay vì phân biệt lỗi mạng, lỗi 4xx và lỗi 5xx.",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-6-0-slides",
@@ -1753,7 +1753,7 @@
   ]
  },
  "Forms & Validation › React Hook Form": {
-  "body": "React Hook Form (RHF) là thư viện quản lý form tập trung vào **hiệu năng**: thay vì lưu từng giá trị ô nhập vào state (mỗi phím gõ render lại cả form), nó dùng input *không kiểm soát* (uncontrolled) và đọc giá trị qua ref. Kết quả là ít render lại hơn, code ngắn hơn và dễ gắn validation.\n\n### Vì sao cần biết\nForm là nơi người dùng đưa dữ liệu vào hệ thống nên sai ở đây là mất dữ liệu hoặc mất khách. RHF xử lý giúp bạn các chuyện lặp lại: theo dõi lỗi, trạng thái đang gửi, đặt lại form, validate khi blur hoặc submit.\n\n### Ý chính\n- `useForm()` trả về `register`, `handleSubmit`, `formState` (có `errors`, `isSubmitting`, `isDirty`).\n- `register('email', { required: 'Bắt buộc' })` nối ô nhập vào form.\n- `handleSubmit(onValid)` chỉ gọi hàm của bạn khi dữ liệu hợp lệ.\n- Tùy chọn `mode` quyết định validate lúc nào: `onSubmit` (mặc định), `onBlur`, `onChange`, `onTouched`.\n- Với component không hỗ trợ ref (UI library), dùng `Controller` hoặc `useController`.\n- Kết hợp schema (ví dụ Zod qua `@hookform/resolvers`) để một schema vừa kiểm dữ liệu vừa suy ra kiểu.\n\n```tsx\nimport { useForm } from 'react-hook-form';\n\ntype Values = { email: string; name: string };\n\nexport function BookingForm() {\n  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Values>();\n  const onSubmit = async (values: Values) => { await save(values); };\n\n  return (\n    <form onSubmit={handleSubmit(onSubmit)}>\n      <input {...register('email', { required: 'Nhập email' })} />\n      {errors.email && <p role=\"alert\">{errors.email.message}</p>}\n      <input {...register('name', { required: 'Nhập tên', minLength: 2 })} />\n      <button disabled={isSubmitting}>Gửi</button>\n    </form>\n  );\n}\n```\n\n### Lỗi hay gặp\n- Dùng `watch()` ở cấp form khiến lại render mỗi lần gõ; ưu tiên `useWatch` ở component con khi cần.\n- Gắn `value`/`onChange` kiểu controlled lên ô đã `register`, làm hai cơ chế xung đột.\n- Chỉ dùng `isSubmitting` để chặn gửi hai lần mà quên rằng lỗi trả về từ server cũng cần gắn vào đúng ô (`setError`).\n- Quên `defaultValues` nên form báo \"uncontrolled to controlled\".\n\n### Tự kiểm tra\n1. Vì sao RHF ít render lại hơn cách `useState` + `onChange`?\n2. Khi nào bạn cần `Controller` thay vì `register`?",
+  "body": "React Hook Form (RHF) là thư viện quản lý form tập trung vào **hiệu năng**: thay vì lưu từng giá trị ô nhập vào state (mỗi phím gõ render lại cả form), nó dùng input *không kiểm soát* (uncontrolled) và đọc giá trị qua ref. Kết quả là ít render lại hơn, code ngắn hơn và dễ gắn validation.\n\n### Vì sao cần biết\nForm là nơi người dùng đưa dữ liệu vào hệ thống nên sai ở đây là mất dữ liệu hoặc mất khách. RHF xử lý giúp bạn các chuyện lặp lại: theo dõi lỗi, trạng thái đang gửi, đặt lại form, validate khi blur hoặc submit.\n\n### Ý chính\n- `useForm()` trả về `register`, `handleSubmit`, `formState` (có `errors`, `isSubmitting`, `isDirty`).\n- `register('email', { required: 'Bắt buộc' })` nối ô nhập vào form.\n- `handleSubmit(onValid)` chỉ gọi hàm của bạn khi dữ liệu hợp lệ.\n- Tuỳ chọn `mode` quyết định validate lúc nào: `onSubmit` (mặc định), `onBlur`, `onChange`, `onTouched`.\n- Với component không hỗ trợ ref (UI library), dùng `Controller` hoặc `useController`.\n- Kết hợp schema (ví dụ Zod qua `@hookform/resolvers`) để một schema vừa kiểm dữ liệu vừa suy ra kiểu.\n\n```tsx\nimport { useForm } from 'react-hook-form';\n\ntype Values = { email: string; name: string };\n\nexport function BookingForm() {\n  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Values>();\n  const onSubmit = async (values: Values) => { await save(values); };\n\n  return (\n    <form onSubmit={handleSubmit(onSubmit)}>\n      <input {...register('email', { required: 'Nhập email' })} />\n      {errors.email && <p role=\"alert\">{errors.email.message}</p>}\n      <input {...register('name', { required: 'Nhập tên', minLength: 2 })} />\n      <button disabled={isSubmitting}>Gửi</button>\n    </form>\n  );\n}\n```\n\n### Lỗi hay gặp\n- Dùng `watch()` ở cấp form khiến lại render mỗi lần gõ; ưu tiên `useWatch` ở component con khi cần.\n- Gắn `value`/`onChange` kiểu controlled lên ô đã `register`, làm hai cơ chế xung đột.\n- Chỉ dùng `isSubmitting` để chặn gửi hai lần mà quên rằng lỗi trả về từ server cũng cần gắn vào đúng ô (`setError`).\n- Quên `defaultValues` nên form báo \"uncontrolled to controlled\".\n\n### Tự kiểm tra\n1. Vì sao RHF ít render lại hơn cách `useState` + `onChange`?\n2. Khi nào bạn cần `Controller` thay vì `register`?",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-3-0-slides",
@@ -1885,7 +1885,7 @@
   ]
  },
  "Animation, Error Boundary & Suspense › Error Boundaries": {
-  "body": "Nếu một component ném lỗi trong lúc render, React mặc định **gỡ cả cây giao diện** và người dùng thấy trang trắng. *Error boundary* là một component đặc biệt đứng bên trên, bắt lỗi của các con và hiện giao diện dự phòng (fallback) thay vì làm sập cả ứng dụng.\n\n### Vì sao cần biết\nMột widget lỗi (biểu đồ, bình luận) không nên làm chết cả trang. Đặt ranh giới lỗi ở những khu vực độc lập cho phép phần còn lại tiếp tục dùng được, và có chỗ để ghi log lỗi.\n\n### Ý chính\n- Hiện vẫn phải viết bằng **class component** với `static getDerivedStateFromError` (đổi sang trạng thái lỗi để hiện fallback) và `componentDidCatch` (ghi log). Không có hook tương đương; thực tế thường dùng gói `react-error-boundary`.\n- Bắt được: lỗi lúc render, trong lifecycle, trong constructor của các component con.\n- **Không** bắt được: lỗi trong event handler (`onClick`), code bất đồng bộ (`setTimeout`, Promise), render phía server, và lỗi của chính boundary.\n- Đặt nhiều ranh giới theo vùng thay vì một cái duy nhất ở gốc.\n- Cho người dùng cách thử lại: reset boundary khi khóa đổi hoặc bấm nút.\n\n```tsx\nimport { Component, type ReactNode } from 'react';\n\nclass ErrorBoundary extends Component<\n  { fallback: ReactNode; children: ReactNode },\n  { hasError: boolean }\n> {\n  state = { hasError: false };\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n  componentDidCatch(error: Error) {\n    console.error(error); // gửi tới dịch vụ ghi log lỗi\n  }\n  render() {\n    return this.state.hasError ? this.props.fallback : this.props.children;\n  }\n}\n// <ErrorBoundary fallback={<p>Có lỗi xảy ra</p>}><Chart /></ErrorBoundary>\n```\n\nTrong Next.js App Router, file `error.tsx` của một segment chính là error boundary.\n\n### Lỗi hay gặp\n- Mong error boundary bắt lỗi trong `onClick`; phải dùng `try/catch` ở handler.\n- Chỉ đặt một boundary ở gốc nên mọi lỗi đều thành trang lỗi toàn màn hình.\n- Fallback không có cách thử lại.",
+  "body": "Nếu một component ném lỗi trong lúc render, React mặc định **gỡ cả cây giao diện** và người dùng thấy trang trắng. *Error boundary* là một component đặc biệt đứng bên trên, bắt lỗi của các con và hiện giao diện dự phòng (fallback) thay vì làm sập cả ứng dụng.\n\n### Vì sao cần biết\nMột widget lỗi (biểu đồ, bình luận) không nên làm chết cả trang. Đặt ranh giới lỗi ở những khu vực độc lập cho phép phần còn lại tiếp tục dùng được, và có chỗ để ghi log lỗi.\n\n### Ý chính\n- Hiện vẫn phải viết bằng **class component** với `static getDerivedStateFromError` (đổi sang trạng thái lỗi để hiện fallback) và `componentDidCatch` (ghi log). Không có hook tương đương; thực tế thường dùng gói `react-error-boundary`.\n- Bắt được: lỗi lúc render, trong lifecycle, trong constructor của các component con.\n- **Không** bắt được: lỗi trong event handler (`onClick`), code bất đồng bộ (`setTimeout`, Promise), render phía server, và lỗi của chính boundary.\n- Đặt nhiều ranh giới theo vùng thay vì một cái duy nhất ở gốc.\n- Cho người dùng cách thử lại: reset boundary khi khoá đổi hoặc bấm nút.\n\n```tsx\nimport { Component, type ReactNode } from 'react';\n\nclass ErrorBoundary extends Component<\n  { fallback: ReactNode; children: ReactNode },\n  { hasError: boolean }\n> {\n  state = { hasError: false };\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n  componentDidCatch(error: Error) {\n    console.error(error); // gửi tới dịch vụ ghi log lỗi\n  }\n  render() {\n    return this.state.hasError ? this.props.fallback : this.props.children;\n  }\n}\n// <ErrorBoundary fallback={<p>Có lỗi xảy ra</p>}><Chart /></ErrorBoundary>\n```\n\nTrong Next.js App Router, file `error.tsx` của một segment chính là error boundary.\n\n### Lỗi hay gặp\n- Mong error boundary bắt lỗi trong `onClick`; phải dùng `try/catch` ở handler.\n- Chỉ đặt một boundary ở gốc nên mọi lỗi đều thành trang lỗi toàn màn hình.\n- Fallback không có cách thử lại.",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-11-0-slides",
@@ -2002,7 +2002,7 @@
   ]
  },
  "Framework & Mobile › Next.js": {
-  "body": "Next.js là **framework** xây trên React. React thuần chỉ lo giao diện; Next.js thêm những thứ một ứng dụng thật cần: định tuyến theo thư mục, render phía server, tối ưu ảnh/font, API routes, build và deploy.\n\n### Vì sao cần biết\nMột SPA React thuần gửi về trình duyệt một trang HTML gần như rỗng rồi chạy JavaScript mới có nội dung, kém cho SEO và cho thời gian hiện nội dung đầu tiên. Next.js có thể gửi sẵn HTML có nội dung, và là lựa chọn phổ biến khi cần SEO hoặc muốn cả frontend lẫn phần server trong một dự án.\n\n### Ý chính\n- **App Router**: mỗi thư mục trong `app/` là một route; các file quy ước như `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`.\n- **Server Components** là mặc định: chạy trên server, không gửi JavaScript của chúng xuống client; thêm `'use client'` ở file cần tương tác (state, effect, sự kiện).\n- **Các cách render**: CSR, SSR (mỗi request), SSG (dựng sẵn lúc build), ISR (dựng sẵn rồi làm mới theo lịch hoặc theo yêu cầu).\n- **Route Handlers** (`route.ts`) làm API ngay trong dự án; **Server Actions** để submit form gọi hàm chạy trên server.\n- Tối ưu có sẵn: component `Image`, `Link` prefetch, font, metadata cho SEO.\n\n```tsx\n// app/doctors/page.tsx — Server Component, tải dữ liệu ngay trên server\nexport default async function DoctorsPage() {\n  const res = await fetch('https://api.example.com/doctors');\n  const doctors: { id: number; name: string }[] = await res.json();\n  return (\n    <ul>\n      {doctors.map((d) => <li key={d.id}>{d.name}</li>)}\n    </ul>\n  );\n}\n```\n\n### Khi nào chọn Next.js, khi nào Vite SPA là đủ\nChọn Next.js khi cần SEO, nội dung công khai, hay muốn một nơi cho cả giao diện và server. Một SPA Vite thường đủ cho ứng dụng nội bộ sau đăng nhập, nơi SEO không quan trọng.\n\n### Lỗi hay gặp\n- Dùng hook/sự kiện trong Server Component mà quên `'use client'`.\n- Biến môi trường `NEXT_PUBLIC_*` bị nhúng vào bundle lúc build, nên không đặt khóa bí mật ở đó và đổi giá trị thì phải build lại.\n- Nghĩ cache mặc định \"luôn tươi\"; hành vi cache đổi theo phiên bản, cần đọc tài liệu đúng phiên bản bạn dùng.\n\n### Tự kiểm tra\n1. Server Component và Client Component khác nhau thế nào về nơi chạy và JavaScript gửi xuống?\n2. Trang nào của dự án nên SSG, trang nào cần SSR?",
+  "body": "Next.js là **framework** xây trên React. React thuần chỉ lo giao diện; Next.js thêm những thứ một ứng dụng thật cần: định tuyến theo thư mục, render phía server, tối ưu ảnh/font, API routes, build và deploy.\n\n### Vì sao cần biết\nMột SPA React thuần gửi về trình duyệt một trang HTML gần như rỗng rồi chạy JavaScript mới có nội dung, kém cho SEO và cho thời gian hiện nội dung đầu tiên. Next.js có thể gửi sẵn HTML có nội dung, và là lựa chọn phổ biến khi cần SEO hoặc muốn cả frontend lẫn phần server trong một dự án.\n\n### Ý chính\n- **App Router**: mỗi thư mục trong `app/` là một route; các file quy ước như `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`.\n- **Server Components** là mặc định: chạy trên server, không gửi JavaScript của chúng xuống client; thêm `'use client'` ở file cần tương tác (state, effect, sự kiện).\n- **Các cách render**: CSR, SSR (mỗi request), SSG (dựng sẵn lúc build), ISR (dựng sẵn rồi làm mới theo lịch hoặc theo yêu cầu).\n- **Route Handlers** (`route.ts`) làm API ngay trong dự án; **Server Actions** để submit form gọi hàm chạy trên server.\n- Tối ưu có sẵn: component `Image`, `Link` prefetch, font, metadata cho SEO.\n\n```tsx\n// app/doctors/page.tsx — Server Component, tải dữ liệu ngay trên server\nexport default async function DoctorsPage() {\n  const res = await fetch('https://api.example.com/doctors');\n  const doctors: { id: number; name: string }[] = await res.json();\n  return (\n    <ul>\n      {doctors.map((d) => <li key={d.id}>{d.name}</li>)}\n    </ul>\n  );\n}\n```\n\n### Khi nào chọn Next.js, khi nào Vite SPA là đủ\nChọn Next.js khi cần SEO, nội dung công khai, hay muốn một nơi cho cả giao diện và server. Một SPA Vite thường đủ cho ứng dụng nội bộ sau đăng nhập, nơi SEO không quan trọng.\n\n### Lỗi hay gặp\n- Dùng hook/sự kiện trong Server Component mà quên `'use client'`.\n- Biến môi trường `NEXT_PUBLIC_*` bị nhúng vào bundle lúc build, nên không đặt khoá bí mật ở đó và đổi giá trị thì phải build lại.\n- Nghĩ cache mặc định \"luôn tươi\"; hành vi cache đổi theo phiên bản, cần đọc tài liệu đúng phiên bản bạn dùng.\n\n### Tự kiểm tra\n1. Server Component và Client Component khác nhau thế nào về nơi chạy và JavaScript gửi xuống?\n2. Trang nào của dự án nên SSG, trang nào cần SSR?",
   "lessons": [
    {
     "href": "/courses/react/learn?lessonSlug=rx-7-4-sang-nextjs",
@@ -2060,5 +2060,764 @@
     "kieu": "code-lab"
    }
   ]
+ },
+ "Chuẩn bị › Thực hành chặng: Chuẩn bị": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 12 — Component & hook có kiểu**: Lab Chương 12 — viết một BookingForm có kiểu cho LabFlow: một hook useBookingForm giữ state form (mã lab, số ghế) với handler thay đổi có kiểu và submit() dựng một CreateBooking, cùng một component BookingFormView kiểu F.\n- **Mốc dự án 1 — App của bạn thành cây component có kiểu**: Mốc dự án 1/14 (sau Chương 1 — Component và props): App của bạn thành cây component có kiểu — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 14 — Bản production: xác thực, API client thật, bảo mật và deploy**: Mốc dự án 14/14 (sau Chương 14 — Lên production): Bản production: xác thực, API client thật, bảo mật và deploy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: JavaScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: TypeScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-6-lab-form-co-kieu",
+    "ten": "Lab 12 — Component & hook có kiểu",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-1",
+    "ten": "🛠 Mốc dự án 1 — App của bạn thành cây component có kiểu",
+    "nguon": "React · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-14",
+    "ten": "🛠 Mốc dự án 14 — Bản production: xác thực, API client thật, bảo mật và deploy",
+    "nguon": "React · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "Code Lab: JavaScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/typescript",
+    "ten": "Code Lab: TypeScript",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chuẩn bị."
+  }
+ },
+ "Chuẩn bị › Kiểm tra chặng: Chuẩn bị": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Mục 0: cài đặt, JSX và JavaScript qua tình huống thật (React)\n- Kiểm tra Chương 12 — 10 câu tình huống (TypeScript)\n\n### Tự trả lời\n\n1. `[1,2,3].map(x => x * 2)` trả về gì, và mảng gốc có đổi không?\n2. Khác biệt giữa `npm run dev` và `npm run build` là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-0-4-kiem-tra",
+    "ten": "0.4 — Kiểm tra Mục 0: cài đặt, JSX và JavaScript qua tình huống thật",
+    "nguon": "React · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-5-quiz",
+    "ten": "Kiểm tra Chương 12 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chuẩn bị › Thực hành chặng: Chuẩn bị"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chuẩn bị, phần nào cần học lại."
+  }
+ },
+ "Component & Rendering › Thực hành chặng: Component & Rendering": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Màn hình chính biết phản hồi**: Mốc dự án 2/14 (sau Chương 2 — State và sự kiện): Màn hình chính biết phản hồi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 11 — Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi**: Mốc dự án 11/14 (sau Chương 11 — React bên trong): Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 4 — Đồng bộ với thế giới bên ngoài — và bỏ effect không cần**: Mốc dự án 4/14 (sau Chương 4 — Effect): Đồng bộ với thế giới bên ngoài — và bỏ effect không cần — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Màn hình chính biết phản hồi",
+    "nguon": "React · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi",
+    "nguon": "React · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Đồng bộ với thế giới bên ngoài — và bỏ effect không cần",
+    "nguon": "React · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Component & Rendering."
+  }
+ },
+ "Component & Rendering › Kiểm tra chặng: Component & Rendering": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (React)\n- 2.6 — Kiểm tra Chương 2 (React)\n\n### Tự trả lời\n\n1. JSX được biến thành gì sau khi biên dịch?\n2. Con có được gán `props.x = 5` không? Vì sao?\n3. Render khác commit ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-1-5-kiem-tra",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "React · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-2-6-kiem-tra",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "React · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Component & Rendering › Thực hành chặng: Component & Rendering"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Component & Rendering, phần nào cần học lại."
+  }
+ },
+ "Hooks › Thực hành chặng: Hooks": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được**: Mốc dự án 8/14 (sau Chương 8 — Hiệu năng và khả năng tiếp cận): Hiệu năng có số đo và một app ai cũng dùng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 5 — State dùng chung đúng chỗ: context, reducer, store và URL**: Mốc dự án 5/14 (sau Chương 5 — Chia sẻ state): State dùng chung đúng chỗ: context, reducer, store và URL — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n**: Mốc dự án 13/14 (sau Chương 13 — Mẫu thiết kế & kiến trúc): Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được",
+    "nguon": "React · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-5",
+    "ten": "🛠 Mốc dự án 5 — State dùng chung đúng chỗ: context, reducer, store và URL",
+    "nguon": "React · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n",
+    "nguon": "React · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hooks."
+  }
+ },
+ "Hooks › Kiểm tra chặng: Hooks": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.5 — Kiểm tra Chương 4 (React)\n- 8.5 — Kiểm tra Chương 8: số đo đã nói gì (React)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-4-5-kiem-tra",
+    "ten": "4.5 — Kiểm tra Chương 4",
+    "nguon": "React · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-8-5-kiem-tra",
+    "ten": "8.5 — Kiểm tra Chương 8: số đo đã nói gì",
+    "nguon": "React · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hooks › Thực hành chặng: Hooks"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hooks, phần nào cần học lại."
+  }
+ },
+ "State Management › Thực hành chặng: State Management": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Exercise 24 — Giới thiệu Redux**: Cài @reduxjs/toolkit + react-redux, tạo counterSlice, configureStore, bọc Provider, và nối counter bằng useSelector/useDispatch.\n- **Exercise 25 — Redux Thunk (async + logger)**: Viết một thunk async (fetch dữ liệu bằng axios, dispatch start/success/failure) và thêm logger middleware in log mọi action lên store.\n- **Lab 12.1 — Slice giỏ hàng bằng Redux Toolkit: reducer, prepare & selector ghi nhớ**: Viết cartSlice (addItem gộp số lượng, changeQty về 0 thì xoá, removeItem, applyCoupon có prepare, clearCart) + selector suy ra (count, subtotal, total có mã giảm giá) bằng createSelector — chạy store bằng Node, tự kiểm 1.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-ex24-intro-redux",
+    "ten": "Exercise 24 — Giới thiệu Redux",
+    "nguon": "Front-End Web Development with React · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-ex25-redux-thunk",
+    "ten": "Exercise 25 — Redux Thunk (async + logger)",
+    "nguon": "Front-End Web Development with React · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-12-lab1-cart-slice-selectors",
+    "ten": "Lab 12.1 — Slice giỏ hàng bằng Redux Toolkit: reducer, prepare & selector ghi nhớ",
+    "nguon": "Front-End Web Development with React · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng State Management."
+  }
+ },
+ "State Management › Kiểm tra chặng: State Management": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5 (React)\n- 14.6 — Kiểm tra chương 14 (Next.js: The React Framework)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-5-6-kiem-tra",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "React · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-14-6-quiz",
+    "ten": "14.6 — Kiểm tra chương 14",
+    "nguon": "Next.js: The React Framework · Chương 14",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "State Management › Thực hành chặng: State Management"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng State Management, phần nào cần học lại."
+  }
+ },
+ "Routing › Thực hành chặng: Routing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được**: Mốc dự án 7/14 (sau Chương 7 — Định tuyến và cấu trúc): Trang, layout, chặn truy cập và cấu trúc mở rộng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được",
+    "nguon": "React · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Routing."
+  }
+ },
+ "Routing › Kiểm tra chặng: Routing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (React)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-7-6-kiem-tra",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "React · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Routing › Thực hành chặng: Routing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Routing, phần nào cần học lại."
+  }
+ },
+ "Viết CSS trong React › Thực hành chặng: Viết CSS trong React": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — Hệ thống thiết kế nhỏ và chế độ tối**: Mốc dự án 12/15 — áp kiến thức Chương 12 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Tailwind CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Hệ thống thiết kế nhỏ và chế độ tối",
+    "nguon": "Nền tảng Lập trình Web · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/tailwind-css",
+    "ten": "Code Lab: Tailwind CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Viết CSS trong React."
+  }
+ },
+ "Viết CSS trong React › Kiểm tra chặng: Viết CSS trong React": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.6 — Kiểm tra chương 13 (Next.js: The React Framework)\n- 13.5 — Kiểm tra Chương 13 (React)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-6-quiz",
+    "ten": "13.6 — Kiểm tra chương 13",
+    "nguon": "Next.js: The React Framework · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-13-5-kiem-tra",
+    "ten": "13.5 — Kiểm tra Chương 13",
+    "nguon": "React · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Viết CSS trong React › Thực hành chặng: Viết CSS trong React"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Viết CSS trong React, phần nào cần học lại."
+  }
+ },
+ "Component / Headless Libraries › Thực hành chặng: Component / Headless Libraries": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n**: Mốc dự án 13/14 (sau Chương 13 — Mẫu thiết kế & kiến trúc): Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được**: Mốc dự án 8/14 (sau Chương 8 — Hiệu năng và khả năng tiếp cận): Hiệu năng có số đo và một app ai cũng dùng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 12 — Component & hook có kiểu**: Lab Chương 12 — viết một BookingForm có kiểu cho LabFlow: một hook useBookingForm giữ state form (mã lab, số ghế) với handler thay đổi có kiểu và submit() dựng một CreateBooking, cùng một component BookingFormView kiểu F.\n- **Code Lab: Tailwind CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n",
+    "nguon": "React · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-8",
+    "ten": "🛠 Mốc dự án 8 — Hiệu năng có số đo và một app ai cũng dùng được",
+    "nguon": "React · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-12-6-lab-form-co-kieu",
+    "ten": "Lab 12 — Component & hook có kiểu",
+    "nguon": "TypeScript · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/tailwind-css",
+    "ten": "Code Lab: Tailwind CSS",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Component / Headless Libraries."
+  }
+ },
+ "Component / Headless Libraries › Kiểm tra chặng: Component / Headless Libraries": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Tailwind CSS)\n- 3.6 — Kiểm tra Chương 3 (Tailwind CSS)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/tailwind-css/learn?lessonSlug=tw-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Tailwind CSS · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tailwind-css/learn?lessonSlug=tw-3-6-quiz",
+    "ten": "3.6 — Kiểm tra Chương 3",
+    "nguon": "Tailwind CSS · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Component / Headless Libraries › Thực hành chặng: Component / Headless Libraries"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Component / Headless Libraries, phần nào cần học lại."
+  }
+ },
+ "Testing › Thực hành chặng: Testing": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server**: Lab Chương 7, thang chấm 10 điểm: viết e2e/dang-nhap.spec.js và e2e/dat-phong.spec.js bằng Playwright; script dot-bien-7.mjs cài 8 bug ở chỗ nối mà không unit test nào chạm tới (nhầm vai trò, đăng xuất không xoá phiên, t.\n- **Mốc dự án 9 — Test bắt được lỗi thật**: Mốc dự án 9/14 (sau Chương 9 — Test React): Test bắt được lỗi thật — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến**: Lab Chương 1 có thang chấm 10 điểm: viết trọn bộ test cho luật LabFlow Lite (checkSlot, BR-05, BR-06, parseTime/formatTime), rồi script dot-bien.mjs cài 8 bug từng con một — bộ test tốt phải đỏ với cả 8. Có output thật c.\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
+    "ten": "Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server",
+    "nguon": "Testing · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Test bắt được lỗi thật",
+    "nguon": "React · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-5-lab-quy-tac",
+    "ten": "Lab 1 — Test luật LabFlow Lite và diệt 8 đột biến",
+    "nguon": "Testing · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Testing."
+  }
+ },
+ "Testing › Kiểm tra chặng: Testing": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 7 — 10 câu tình huống (Testing)\n- 9.5 — Kiểm tra Chương 9 (React)\n\n### Tự trả lời\n\n1. Vì sao `await expect(locator).toBeVisible()` ổn định hơn kiểm một lần rồi so sánh?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-6-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "Testing · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-9-5-kiem-tra",
+    "ten": "9.5 — Kiểm tra Chương 9",
+    "nguon": "React · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Testing › Thực hành chặng: Testing"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Testing, phần nào cần học lại."
+  }
+ },
+ "Gọi API › Thực hành chặng: Gọi API": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 6 — Dữ liệu server qua TanStack Query**: Mốc dự án 6/14 (sau Chương 6 — Lấy dữ liệu): Dữ liệu server qua TanStack Query — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Exercise 26 — Dựng server bằng json-server**: Cài json-server, tạo db.json, chạy REST API giả (GET/POST/PUT/DELETE) và phục vụ nội dung tĩnh từ thư mục public — backend cho các bài fetch/axios.\n- **Exercise 27 — Axios (fetch & hiển thị)**: Dựng AxiosDemo: fetch dữ liệu bằng axios trong useEffect với loading/error/data, và mở rộng sang POST/PUT/DELETE.\n- **Code Lab: GraphQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Socket.IO & Realtime**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Dữ liệu server qua TanStack Query",
+    "nguon": "React · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-ex26-json-server",
+    "ten": "Exercise 26 — Dựng server bằng json-server",
+    "nguon": "Front-End Web Development with React · Chương 11",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-ex27-axios",
+    "ten": "Exercise 27 — Axios (fetch & hiển thị)",
+    "nguon": "Front-End Web Development with React · Chương 11",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/graphql",
+    "ten": "Code Lab: GraphQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/socket-io",
+    "ten": "Code Lab: Socket.IO & Realtime",
+    "nguon": "120 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Gọi API."
+  }
+ },
+ "Gọi API › Kiểm tra chặng: Gọi API": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.5 — Kiểm tra Chương 6: lấy dữ liệu (React)\n- Quiz chương 11 (Front-End Web Development with React)\n\n### Tự trả lời\n\n1. `status` và `fetchStatus` khác nhau thế nào? Khi nào dữ liệu có sẵn mà vẫn đang `fetching`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-6-5-kiem-tra",
+    "ten": "6.5 — Kiểm tra Chương 6: lấy dữ liệu",
+    "nguon": "React · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-11-quiz",
+    "ten": "Quiz chương 11",
+    "nguon": "Front-End Web Development with React · Chương 11",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "FER202"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Gọi API › Thực hành chặng: Gọi API"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Gọi API, phần nào cần học lại."
+  }
+ },
+ "Forms & Validation › Thực hành chặng: Forms & Validation": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 3 — Form tạo và sửa đủ chuẩn để phát hành**: Mốc dự án 3/14 (sau Chương 3 — Form): Form tạo và sửa đủ chuẩn để phát hành — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 13 — Schema là nguồn sự thật duy nhất**: Lab Chương 13 — viết createBooking(raw: unknown) cho LabFlow: một schema Zod validate body đến, kiểu suy ra của nó là BookingInput duy nhất, và hàm trả một kết quả có kiểu ({ success: true; data } | { success: false; err.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Form tạo và sửa đủ chuẩn để phát hành",
+    "nguon": "React · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-6-lab-schema-nguon-su-that",
+    "ten": "Lab 13 — Schema là nguồn sự thật duy nhất",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Forms & Validation."
+  }
+ },
+ "Forms & Validation › Kiểm tra chặng: Forms & Validation": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.5 — Kiểm tra Chương 3: form (React)\n- 16.6 — Kiểm tra chương 16 (Next.js: The React Framework)\n\n### Tự trả lời\n\n1. Vì sao RHF ít render lại hơn cách `useState` + `onChange`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-3-5-kiem-tra",
+    "ten": "3.5 — Kiểm tra Chương 3: form",
+    "nguon": "React · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-16-6-quiz",
+    "ten": "16.6 — Kiểm tra chương 16",
+    "nguon": "Next.js: The React Framework · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Forms & Validation › Thực hành chặng: Forms & Validation"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Forms & Validation, phần nào cần học lại."
+  }
+ },
+ "Animation, Error Boundary & Suspense › Thực hành chặng: Animation, Error Boundary & Suspense": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — React 19 ở chỗ giúp được người dùng**: Mốc dự án 12/14 (sau Chương 12 — React 19 & concurrent): React 19 ở chỗ giúp được người dùng — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Exercise 23 — Lazy loading (tính năng User & Post)**: Lazy-load hai tính năng User và Post (mỗi cái fetch từ API), bọc trong Suspense với fallback — thấy bundle chỉ tải khi cần.\n- **Mốc dự án 10 — Tải lười các trang nặng**: Mốc dự án 10/13: Tải lười các trang nặng. Áp kiến thức Chương 10 — Tách code vào đề tài đã chọn — yêu cầu bắt buộc, nâng cao, \"Đạt khi\", khung mẫu, gợi ý theo tầng, nộp link repo + ảnh.\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-12",
+    "ten": "🛠 Mốc dự án 12 — React 19 ở chỗ giúp được người dùng",
+    "nguon": "React · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-10-ex23-lazy",
+    "ten": "Exercise 23 — Lazy loading (tính năng User & Post)",
+    "nguon": "Front-End Web Development with React · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Tải lười các trang nặng",
+    "nguon": "Front-End Web Development with React · Chương 10",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "FER202"
+   },
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Animation, Error Boundary & Suspense."
+  }
+ },
+ "Animation, Error Boundary & Suspense › Kiểm tra chặng: Animation, Error Boundary & Suspense": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Kiểm tra Chương 11 (React)\n- 12.5 — Kiểm tra Chương 12 (React)\n\n### Tự trả lời\n\n1. Điều gì xảy ra khi một component con trong `<Suspense>` \"treo\"?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-11-6-kiem-tra",
+    "ten": "11.6 — Kiểm tra Chương 11",
+    "nguon": "React · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-12-5-kiem-tra",
+    "ten": "12.5 — Kiểm tra Chương 12",
+    "nguon": "React · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Animation, Error Boundary & Suspense › Thực hành chặng: Animation, Error Boundary & Suspense"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Animation, Error Boundary & Suspense, phần nào cần học lại."
+  }
+ },
+ "Framework & Mobile › Thực hành chặng: Framework & Mobile": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được**: Mốc dự án 7/14 (sau Chương 7 — Định tuyến và cấu trúc): Trang, layout, chặn truy cập và cấu trúc mở rộng được — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: React Native**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Next.js**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Trang, layout, chặn truy cập và cấu trúc mở rộng được",
+    "nguon": "React · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/react-native",
+    "ten": "Code Lab: React Native",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/nextjs",
+    "ten": "Code Lab: Next.js",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Framework & Mobile."
+  }
+ },
+ "Framework & Mobile › Kiểm tra chặng: Framework & Mobile": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra chương 8 (Next.js: The React Framework)\n- 17.6 — Kiểm tra chương 17 (Next.js: The React Framework)\n\n### Tự trả lời\n\n1. Server Component và Client Component khác nhau thế nào về nơi chạy và JavaScript gửi xuống?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-8-6-quiz",
+    "ten": "8.6 — Kiểm tra chương 8",
+    "nguon": "Next.js: The React Framework · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-6-quiz",
+    "ten": "17.6 — Kiểm tra chương 17",
+    "nguon": "Next.js: The React Framework · Chương 17",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Framework & Mobile › Thực hành chặng: Framework & Mobile"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Framework & Mobile, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng quản lý có dữ liệu máy chủ": {
+  "body": "**Vì sao cần:** Phần khó của React là dữ liệu, trạng thái và hiệu năng, không phải JSX.\n\n### Yêu cầu\n\n- Danh sách có tìm, lọc, phân trang trên địa chỉ\n- Form tạo và sửa có kiểm dữ liệu\n- Dữ liệu máy chủ có cache\n- Test\n\n### Làm từng bước\n\n1. Dựng route và khung\n2. Làm danh sách với đủ trạng thái\n3. Thêm form\n4. Đo số lần vẽ lại, sửa chỗ đáng sửa\n5. Viết test\n\n**Đạt khi:** tải lại trang giữ nguyên bộ lọc, mất mạng báo lỗi đúng, test xanh.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-10-4-tong-ket",
+    "ten": "10.4 — Build, deploy, checklist cả khoá và rubric tự chấm",
+    "nguon": "React · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-14-2-api-that",
+    "ten": "14.2 — API thật: hết giờ, thử lại, mất mạng, idempotency, báo lỗi, biến môi trường Vite",
+    "nguon": "React · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/fer202-practice",
+    "ten": "Code Lab: FER202 — Luyện tập",
+    "nguon": "276 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có ứng dụng React hoàn chỉnh với dữ liệu máy chủ."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. State nào đáng lẽ tính được?\n2. Vì sao danh sách cần key ổn định?\n3. Bạn đã bỏ được effect nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: ứng dụng quản lý có dữ liệu máy chủ"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

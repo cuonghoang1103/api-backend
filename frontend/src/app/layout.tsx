@@ -8,6 +8,8 @@ import '@/app/ui-v2.css'
 // ui-v3 (21/12/2026): Be Vietnam Pro + hiệu ứng/khung chờ/focus/toast + khung trái /feed. Tệp riêng để dễ gộp và dễ
 // lùi — bỏ dòng này là về đúng v2. Phải nạp SAU ui-v2.css (đè biến font của v2).
 import '@/styles/ui-v3.css'
+// Tám màu nghĩa của lệnh, log, mã trong bài học (máy chủ gắn lớp sẵn).
+import '@/app/mau-lenh.css'
 import type { Metadata, Viewport } from 'next'
 // Self-hosted fonts via @fontsource (npm) instead of next/font/google.
 // The Google-Fonts build-time fetch (fonts.gstatic.com) was flaky from
@@ -64,7 +66,10 @@ import AuthBoot from '@/components/providers/AuthBoot'
 import GacHoiDanhGia from '@/components/gopY/GacHoiDanhGia'
 import BaoHoatDong from '@/components/providers/BaoHoatDong'
 import MusicAudioController from '@/components/music/MusicAudioController'
+import ChoTiengNen from '@/components/tieng-nen/ChoTiengNen'
 import MusicHistoryRecorder from '@/components/music/MusicHistoryRecorder'
+import NenNgheNhac from '@/components/music/NenNgheNhac'
+import KhungYouTube from '@/components/music/KhungYouTube'
 import LocaleWrapper from '@/components/providers/LocaleWrapper'
 import ClientOnly from '@/components/providers/ClientOnly'
 import { ThemeProvider } from '@/context/ThemeContext'
@@ -440,8 +445,11 @@ export default function RootLayout({
             <ClientOnly>
               <MusicAudioController />
               <MusicHistoryRecorder />
+              <NenNgheNhac />
+              <KhungYouTube />
               <GlobalMusicPlayer />
               <ListenTogetherSync />
+              <ChoTiengNen />
               <LoiMoiDoiKhang />
               <FloatingAIAssistant />
               <ProExpiryReminder />

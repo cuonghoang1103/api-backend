@@ -9,6 +9,7 @@
  * Theme-aware (CSS vars, never `dark:`). The Pro gate + non-Pro redirect lives
  * in the trigger button on each page — this modal only opens for Pro users.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
@@ -142,11 +143,11 @@ export function AiExplainModal({
         >
           {/* Header */}
           <div className="flex items-center gap-2.5 border-b border-[var(--border-color)] px-4 py-3.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neon-violet/15 text-neon-violet">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan">
               <Sparkles size={17} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-neon-violet">Gia sư AI</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-ao-nhan">Gia sư AI</p>
               <p className="truncate font-heading text-base font-semibold text-text-primary">{title}</p>
             </div>
             <button
@@ -163,18 +164,18 @@ export function AiExplainModal({
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
             {loading ? (
               <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
-                <Loader2 size={28} className="animate-spin text-neon-violet" />
+                <Loader2 size={28} className="animate-spin text-ao-nhan" />
                 <p className="text-sm text-text-muted">Đang soạn lời giải thích…</p>
               </div>
             ) : error ? (
-              <div className="flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+              <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
                 <AlertTriangle size={18} className="mt-0.5 shrink-0" />
                 <p className="text-sm">{error}</p>
               </div>
             ) : data ? (
               <div className="space-y-4">
                 {data.summary && (
-                  <p className="rounded-xl bg-neon-violet/10 p-3 text-sm font-medium text-text-primary ring-1 ring-neon-violet/25">
+                  <p className="rounded-xl bg-ao-nhan/10 p-3 text-sm font-medium text-text-primary ring-1 ring-ao-nhan/25">
                     {data.summary}
                   </p>
                 )}
@@ -216,7 +217,7 @@ export function AiExplainModal({
                 )}
 
                 {data.tips.length > 0 && (
-                  <div className="flex items-start gap-2 rounded-xl bg-neon-cyan/10 p-3 text-neon-cyan ring-1 ring-neon-cyan/30">
+                  <div className="flex items-start gap-2 rounded-xl bg-ao-phu/10 p-3 text-ao-phu ring-1 ring-ao-phu/30">
                     <Lightbulb size={18} className="mt-0.5 shrink-0" />
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wide">Mẹo & lưu ý</p>
@@ -234,7 +235,7 @@ export function AiExplainModal({
                   onClick={saveToNotebook}
                   disabled={saving || saved}
                   className={`inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition ${
-                    saved ? 'bg-neon-green/15 text-neon-green ring-neon-green/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-violet hover:ring-neon-violet/40'
+                    saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'
                   } disabled:opacity-70`}
                 >
                   {saving ? <Loader2 size={15} className="animate-spin" /> : saved ? <Check size={15} /> : <BookmarkPlus size={15} />}
@@ -248,7 +249,7 @@ export function AiExplainModal({
         </motion.div>
       </motion.div>
     </AnimatePresence>,
-    document.body,
+    noiCong(),
   );
 }
 
@@ -267,12 +268,12 @@ export function AiExplainButton({ isPro, onOpen, className = '' }: { isPro: bool
       title="Giải thích bằng AI"
       /* Secondary: outline. Same shape as the primary, deliberately lighter —
          this is the optional extra, not the point of the card. */
-      className={`inline-flex items-center gap-1.5 rounded-full bg-transparent px-3.5 py-1.5 text-xs font-bold text-cat-ai-icon ring-1 ring-cat-ai-icon/40 transition hover:bg-cat-ai-icon/10 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full bg-transparent px-3.5 py-1.5 text-xs font-bold text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/10 ${className}`}
     >
       <Sparkles size={14} />
       <span>Giải thích AI</span>
       {!isPro && (
-        <span className="rounded-full bg-neon-violet/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide">
+        <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide">
           Pro
         </span>
       )}

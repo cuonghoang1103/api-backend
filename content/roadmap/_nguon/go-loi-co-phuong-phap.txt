@@ -1,0 +1,227 @@
+@slug go-loi-co-phuong-phap
+@title Gỡ lỗi có phương pháp
+@type skill
+@icon Bug
+@color #be123c
+@mota Tìm nguyên nhân thay vì đoán: tái hiện, khoanh vùng, thử một giả thuyết mỗi lần, rồi chặn lỗi quay lại. Có trình gỡ lỗi, trình duyệt, API, cơ sở dữ liệu, Git và sự cố khi đang chạy thật.
+# 1 · Phương pháp | Phương pháp gỡ lỗi
+## Vòng lặp gỡ lỗi | The debugging loop | hoc | 35
+vi: Đoán đúng một lần làm bạn tưởng mình giỏi. Phương pháp giúp đúng cả khi không may mắn.
+y: Tái hiện, khoanh vùng, giả thuyết, thử, sửa, chặn ;; Mỗi lần thử phải loại được một khả năng ;; Ghi nhật ký
+loi: Đổi ba thứ cùng lúc ;; Sửa triệu chứng
+lam: Lấy một lỗi bạn từng gặp, viết lại theo sáu bước, đánh dấu bước bạn đã bỏ qua.
+dat: Chỉ ra được bước bỏ qua đã tốn bao nhiêu thời gian.
+hoi: Phép thử tốt có đặc điểm gì? ;; Khi nào nên dừng và nhờ người khác?
+hoc: dbg:1.1 dbg:1.4
+nguon: Debugging: 9 Indispensable Rules => https://debuggingrules.com/
+duoc: Có trình tự cố định khi gặp lỗi.
+## Tái hiện chắc chắn | Reproduce reliably | thuc-hanh | 40
+vi: Không tái hiện được thì không biết đã sửa xong chưa.
+y: Ghi môi trường, dữ liệu, thao tác ;; Rút gọn tới mức nhỏ nhất ;; Lỗi lúc có lúc không: đo tỉ lệ
+loi: Báo "thỉnh thoảng lỗi" mà không có số
+lam: Lấy một lỗi trong bài lab, rút xuống dưới 20 dòng code vẫn còn lỗi.
+dat: Người khác chạy bản rút gọn gặp lỗi ngay lần đầu.
+hoi: Bỏ dòng nào thì hết lỗi? ;; Điều đó nói gì?
+hoc: dbg:1.2 dbg:0.1
+nguon: *Stack Overflow: minimal reproducible example => https://stackoverflow.com/help/minimal-reproducible-example
+duoc: Tạo được bản tái hiện nhỏ nhất.
+truoc: Vòng lặp gỡ lỗi
+## Khoanh vùng bằng chia đôi | Bisect the problem | thuc-hanh | 35
+vi: Hệ thống 10 tầng chỉ cần bốn lần kiểm.
+y: Kiểm ở giữa ;; Chia theo tầng, theo commit, theo dữ liệu ;; Bằng chứng ở ranh giới
+loi: Kiểm lần lượt từ đầu
+lam: Tệp 1.000 dòng có một dòng làm chương trình vỡ. Tìm nó bằng chia đôi, đếm số lần chạy.
+dat: Tìm ra trong tối đa 10 lần.
+hoi: Có hai dòng hỏng thì sao? ;; Chia theo thời gian làm thế nào?
+hoc: dbg:1.3 dbg:9.1
+nguon: *git bisect => https://git-scm.com/docs/git-bisect
+duoc: Thu hẹp phạm vi lỗi bằng ít lần thử nhất.
+## Đọc thông báo và stack trace | Read messages and traces | hoc | 45
+vi: Câu trả lời thường nằm ngay trong thông báo mà mọi người lướt qua.
+y: Loại lỗi, thông điệp, dòng của mình ;; "Caused by" cuối cùng là gốc ;; Mỗi ngôn ngữ một thứ tự
+loi: Dán cả trace lên AI mà chưa đọc dòng đầu
+lam: Làm lab "Mười stack trace thật". Mỗi trace viết một câu: hỏng ở đâu, vì sao.
+dat: Đúng từ 8 trên 10 trước khi xem đáp án.
+hoi: Dòng nào trong trace là code của bạn? ;; Trace bất đồng bộ thiếu gì?
+hoc: dbg:2.1 dbg:2.2 dbg:2.3 dbg:2.4 dbg:2.6
+nguon: *Node.js: Errors => https://nodejs.org/api/errors.html
+duoc: Rút được nguyên nhân từ stack trace.
+## Dự án: năm lỗi, năm nhật ký | Project: five bugs, five logs | du-an | 60
+vi: Thói quen ghi nhật ký hình thành khi làm trên lỗi nhỏ.
+y: Giả thuyết viết trước khi thử ;; Kết quả đúng hoặc sai ;; Bài học một dòng
+loi: Viết nhật ký sau khi đã sửa xong
+lam: Làm lab chương 1 của khoá Debug.
+dat: Năm nhật ký, mỗi cái có ít nhất một giả thuyết bị bác.
+hoi: Giả thuyết đầu của bạn đúng mấy lần? ;; Lỗi nào mất lâu nhất, vì bỏ bước nào?
+hoc: dbg:1.5
+nguon: *Chromium: bug reporting guidelines => https://www.chromium.org/for-testers/bug-reporting-guidelines/
+duoc: Có mẫu nhật ký gỡ lỗi của riêng mình.
+du: Trước khi sửa, bạn luôn nói được mình đang thử điều gì.
+# 2 · Trình gỡ lỗi | Trình gỡ lỗi
+## Breakpoint và đi từng bước | Breakpoints and stepping | thuc-hanh | 45
+vi: Nhìn giá trị thật nhanh hơn thêm mười dòng in.
+y: Bước vào, bước qua, bước ra ;; Breakpoint có điều kiện ;; Logpoint in mà không sửa code
+loi: Dừng ở vòng lặp 10.000 lần không đặt điều kiện
+lam: Tìm lỗi trong lab VS Code mà không thêm dòng `console.log` nào.
+dat: Tìm đủ bốn lỗi chỉ bằng trình gỡ lỗi.
+hoi: Khi nào in vẫn tốt hơn dừng? ;; Watch dùng để làm gì?
+hoc: dbg:3.1 dbg:3.2 dbg:3.3 dbg:3.6
+nguon: *VS Code: Debugging => https://code.visualstudio.com/docs/debugtest/debugging
+duoc: Dùng trình gỡ lỗi thay cho in ra màn hình.
+## Gỡ lỗi Java và Spring | Debug Java and Spring | hoc | 50
+vi: Lỗi Spring thường nằm ở bean và cấu hình, không ở dòng bạn vừa viết.
+y: Frame và Evaluate trong IntelliJ ;; Đọc lỗi khởi động từ dưới lên ;; Gắn từ xa vào container
+loi: Tắt tính năng để hết lỗi mà không hiểu
+lam: Làm lab săn lỗi Spring Boot với bốn kỹ thuật.
+dat: Mỗi lỗi nêu được kỹ thuật nào tìm ra và vì sao.
+hoi: Bean không được tạo thì kiểm gì trước? ;; Drop Frame giúp gì?
+hoc: dbg:4.1 dbg:4.2 dbg:4.4 dbg:4.5 dbg:4.6
+nguon: *IntelliJ IDEA: Debugging => https://www.jetbrains.com/help/idea/debugging-code.html
+duoc: Gỡ lỗi được ứng dụng Spring Boot.
+## Gắn vào tiến trình đang chạy | Attach to a running process | hoc | 35 | tuychon
+vi: Có lỗi chỉ xảy ra trong container hoặc sau vài giờ.
+y: `--inspect` cho Node, JDWP cho Java ;; Không mở cổng gỡ lỗi ra Internet ;; Dừng luồng ảnh hưởng người dùng
+loi: Để cổng gỡ lỗi mở trên máy chủ thật
+lam: Chạy ứng dụng trong Docker, gắn trình gỡ lỗi từ máy bạn qua localhost.
+dat: Dừng được ở breakpoint, cổng chỉ nghe ở localhost.
+hoi: Vì sao cổng này nguy hiểm? ;; Thay thế gì trên production?
+hoc: dbg:3.4 dbg:4.5
+nguon: *Node.js: Debugging => https://nodejs.org/en/learn/getting-started/debugging
+duoc: Gắn trình gỡ lỗi vào ứng dụng trong container.
+## Dự án: dạy lại một ca khó | Project: teach a hard bug | du-an | 60
+vi: Giải thích lại buộc bạn hiểu nguyên nhân gốc, không chỉ cách sửa.
+y: Bối cảnh, triệu chứng, đường đi, nguyên nhân ;; Ảnh trình gỡ lỗi ;; Người nghe đoán trước
+loi: Kể kết quả ngay từ đầu
+lam: Quay hoặc trình bày 5 phút về lỗi khó nhất bạn vừa sửa.
+dat: Người nghe nói lại đúng nguyên nhân và cách ngăn.
+hoi: Khúc nào người nghe hỏi nhiều nhất? ;; Bạn có bằng chứng cho nguyên nhân không?
+hoc: dbg:11.2 agl:7.3
+nguon: *VS Code: Node.js debugging => https://code.visualstudio.com/docs/nodejs/nodejs-debugging
+duoc: Kể được một ca gỡ lỗi có đầu có đuôi.
+du: Gặp lỗi, tay bạn đặt breakpoint trước khi gõ lệnh in.
+# 3 · Web, API, cơ sở dữ liệu | Web, API & dữ liệu
+## DevTools của trình duyệt | Browser DevTools | thuc-hanh | 45
+vi: Trình duyệt cho xem gần như mọi thứ, chỉ cần biết mở tab nào.
+y: Console, Network, Sources, Application ;; Giữ log khi chuyển trang ;; React DevTools xem state
+loi: Kết luận máy chủ sai khi chưa mở tab Network
+lam: Làm lab năm lỗi giao diện React.
+dat: Mỗi lỗi ghi rõ tab nào cho bằng chứng.
+hoi: CORS báo ở đâu và do ai? ;; Vì sao tắt cache khi gỡ lỗi?
+hoc: dbg:5.1 dbg:5.2 dbg:5.3 dbg:5.4 dbg:5.5
+nguon: *Chrome DevTools => https://developer.chrome.com/docs/devtools
+duoc: Tìm lỗi giao diện bằng đúng tab DevTools.
+## Lần theo một request | Follow a request | hoc | 45
+vi: Giao diện nói API sai, API nói giao diện sai. Request là bằng chứng chung.
+y: Tái hiện bằng `curl` ;; So request hỏng với request tốt ;; Mã yêu cầu đi xuyên dịch vụ
+loi: Sửa ở nơi báo lỗi thay vì nơi gây lỗi
+lam: Làm lab "Một API chỉ lỗi khi gọi từ giao diện".
+dat: Chỉ ra đúng một khác biệt giữa hai request gây ra lỗi.
+hoi: Khác biệt nào hay gặp nhất? ;; Thiếu mã yêu cầu thì lần thế nào?
+hoc: dbg:6.1 dbg:6.2 dbg:6.3 dbg:6.4 dbg:6.5
+nguon: *curl manual => https://curl.se/docs/manpage.html
+duoc: Xác định đúng tầng gây lỗi API.
+## Lỗi ở cơ sở dữ liệu | Database bugs | hoc | 50
+vi: Kết quả sai mà không có thông báo lỗi là loại lỗi khó chịu nhất.
+y: Xem SQL thật do ORM sinh ra ;; NULL và JOIN nhân dòng ;; EXPLAIN, khoá, deadlock
+loi: Thêm DISTINCT để giấu JOIN sai
+lam: Làm lab ba lỗi cơ sở dữ liệu.
+dat: Mỗi lỗi có truy vấn trước, sau và lý do.
+hoi: `NOT IN` gặp NULL thì sao? ;; Ai đang giữ khoá, xem ở đâu?
+hoc: dbg:7.1 dbg:7.2 dbg:7.3 dbg:7.4 dbg:7.5
+nguon: *PostgreSQL: Using EXPLAIN => https://www.postgresql.org/docs/current/using-explain.html
+duoc: Tìm được lỗi kết quả sai, truy vấn chậm và deadlock.
+## Dự án: một lỗi xuyên ba tầng | Project: a three-layer bug | du-an | 90
+vi: Lỗi thật ít khi nằm gọn trong một tầng.
+y: Bắt đầu từ triệu chứng người dùng ;; Bằng chứng ở mỗi ranh giới ;; Sửa đúng tầng
+loi: Mỗi tầng vá một ít
+lam: Trong dự án của bạn, nhờ AI hoặc bạn bè cài một lỗi ở tầng bất kỳ. Tìm ra và sửa, thêm test chặn.
+dat: Test đỏ khi có lỗi, xanh khi đã sửa, chỉ một tầng bị đổi.
+hoi: Tầng nào bạn nghi oan? ;; Test đặt ở tầng nào rẻ nhất?
+hoc: dbg:12.1 dbg:12.2 tst:4.1
+nguon: *Playwright: Trace viewer => https://playwright.dev/docs/trace-viewer
+duoc: Truy được một lỗi từ giao diện tới dữ liệu.
+du: Bạn chứng minh được lỗi nằm ở tầng nào trước khi mở code tầng đó.
+# 4 · Lỗi khó và lỗi quay lại | Lỗi khó
+## Đồng thời, thời gian, trạng thái cũ | Concurrency, time, stale state | hoc | 55
+vi: Ba nhóm lỗi "chạy lại thì hết". Chúng luôn quay lại vào lúc xấu nhất.
+y: Kiểm rồi ghi là khe hở ;; Lưu UTC, hiện theo múi giờ ;; Cache và bản build cũ
+loi: Thêm `sleep` cho hết lỗi
+lam: Làm lab chương 8: một race, một lỗi thời gian, một trạng thái cũ.
+dat: Làm lỗi xảy ra theo ý muốn trước khi sửa.
+hoi: Vì sao thêm log làm race biến mất? ;; Tháng 2 làm hỏng code ra sao?
+hoc: dbg:8.1 dbg:8.2 dbg:8.3 dbg:8.5
+nguon: *PostgreSQL: Concurrency Control => https://www.postgresql.org/docs/current/mvcc.html
+duoc: Tái hiện và sửa được lỗi phụ thuộc thời điểm.
+## Tìm commit và thư viện gây lỗi | Find the breaking change | thuc-hanh | 45
+vi: "Hôm qua còn chạy" là manh mối tốt nhất bạn có.
+y: `git bisect run` tự tìm ;; So lockfile ;; So môi trường khi "máy em chạy mà"
+loi: Nâng cấp mọi thư viện để hết lỗi
+lam: Làm lab chương 9: tìm commit và thư viện gây lỗi bằng script kiểm tự động.
+dat: `bisect` chạy hết không cần bạn trả lời lần nào.
+hoi: Commit không build được thì làm gì? ;; Vì sao cần lockfile trong repo?
+hoc: dbg:9.1 dbg:9.2 dbg:9.3 dbg:9.4
+nguon: *git bisect => https://git-scm.com/docs/git-bisect
+duoc: Tìm đúng thay đổi gây lỗi bằng máy.
+## Rò rỉ bộ nhớ và chậm dần | Leaks and slowdowns | hoc | 45 | tuychon
+vi: Ứng dụng khởi động lại mỗi đêm cho đỡ chậm là đang giấu lỗi.
+y: Đo theo thời gian ;; So hai ảnh chụp heap ;; Thứ giữ tham chiếu mới là thủ phạm
+loi: Tăng RAM thay vì tìm nguyên nhân
+lam: Viết chương trình rò rỉ có chủ ý, chụp heap hai lần, chỉ ra đối tượng tăng.
+dat: Biểu đồ bộ nhớ phẳng sau khi sửa.
+hoi: Cache không giới hạn có phải rò rỉ không? ;; Tăng rồi giảm có đáng lo?
+hoc: dbg:8.4 nd:16.1
+nguon: *Chrome DevTools: Memory => https://developer.chrome.com/docs/devtools/memory-problems
+duoc: Nhận ra và tìm được chỗ rò rỉ bộ nhớ.
+## Dự án: chặn lỗi quay lại | Project: prevent regressions | du-an | 75
+vi: Sửa xong mà không chặn thì sẽ sửa lần nữa.
+y: Test đỏ trước, sửa sau ;; Nguyên nhân gốc và chỗ tương tự ;; Ghi vào sổ lỗi
+loi: Test chỉ chạy đúng ca đã sửa
+lam: Chọn ba lỗi đã sửa trong lộ trình này, thêm test, rồi tìm trong repo chỗ có cùng kiểu lỗi.
+dat: Tìm được ít nhất một chỗ tương tự hoặc chứng minh không có.
+hoi: Lỗi này công cụ tĩnh bắt được không? ;; Ai cần đọc sổ lỗi?
+hoc: dbg:11.2 tst:10.1
+nguon: Google Testing Blog => https://testing.googleblog.com/
+duoc: Biến mỗi lỗi đã sửa thành một lớp chắn.
+du: Lỗi "lúc có lúc không" không còn làm bạn bỏ cuộc.
+# 5 · Khi đang chạy thật | Sự cố production
+## Gỡ lỗi trên production an toàn | Debug production safely | hoc | 45
+vi: Một lệnh vội có thể biến lỗi nhỏ thành sự cố lớn.
+y: Chỉ đọc trước ;; Giảm thiệt hại trước, tìm nguyên nhân sau ;; Quay lui là một cách sửa
+loi: Sửa trực tiếp trên máy chủ rồi quên đưa vào repo
+lam: Viết danh sách lệnh chỉ đọc bạn được dùng khi có sự cố, và danh sách cấm.
+dat: Người mới vào nhóm dùng được danh sách mà không hỏi.
+hoi: Khi nào quay lui, khi nào vá tiếp? ;; Ai cần được báo?
+hoc: dbg:10.1 dbg:10.3 vh:1.1
+nguon: *Google SRE Book: Effective Troubleshooting => https://sre.google/sre-book/effective-troubleshooting/
+duoc: Có quy tắc an toàn khi chạm vào hệ thống thật.
+## Log và chỉ số làm trình gỡ lỗi | Logs and metrics as a debugger | hoc | 45
+vi: Trên máy chủ thật không đặt breakpoint được. Log tốt là trình gỡ lỗi của bạn.
+y: Log có cấu trúc và mã yêu cầu ;; Bật mức chi tiết tạm thời ;; Từ cảnh báo tới trace tới log
+loi: Ghi mật khẩu vào log ;; Ghi mọi thứ ở mức error
+lam: Thêm mã yêu cầu vào API của bạn, tìm mọi dòng log của một yêu cầu hỏng bằng một lệnh.
+dat: Kể lại được yêu cầu đó làm gì chỉ từ log.
+hoi: Dòng log nào thừa? ;; Thiếu trường nào bạn phải đoán?
+hoc: dbg:10.2 dbg:10.4 log:2.1 nd:15.1
+nguon: *OpenTelemetry: Observability primer => https://opentelemetry.io/docs/concepts/observability-primer/
+duoc: Dựng lại chuyện đã xảy ra từ log.
+## Báo lỗi và postmortem | Bug reports and postmortems | thuc-hanh | 45
+vi: Lỗi được báo tốt đã sửa xong một nửa.
+y: Bước tái hiện, mong đợi, thực tế, môi trường ;; Postmortem không đổ lỗi ;; Việc phòng ngừa có người nhận
+loi: Tiêu đề "Không chạy" ;; Postmortem kết bằng "cẩn thận hơn"
+lam: Viết lại ba báo cáo lỗi tệ thành tốt, rồi một postmortem một trang.
+dat: Người chưa biết tái hiện được lỗi từ báo cáo của bạn.
+hoi: Câu nào trong postmortem đang đổ lỗi? ;; Việc phòng ngừa đo bằng gì?
+hoc: dbg:11.1 dbg:11.3 dbg:11.4
+nguon: *Google SRE Book: Postmortem Culture => https://sre.google/sre-book/postmortem-culture/
+duoc: Viết báo cáo lỗi và postmortem người khác dùng được.
+## Dự án cuối: mười lỗi | Capstone: ten bugs | du-an | 300
+vi: Mười báo cáo lỗi, một ứng dụng, đủ loại nguyên nhân. Đây là bài kiểm tra thật.
+y: Xếp thứ tự theo ảnh hưởng ;; Mỗi lỗi một nhật ký ;; Bấm giờ
+loi: Làm theo thứ tự danh sách
+lam: Làm chương 12 của khoá Debug: mười lỗi, báo cáo cuối và một postmortem.
+dat: Sửa ít nhất 8 lỗi, mỗi lỗi có test chặn, tự kể lại một ca trong 3 phút.
+hoi: Nhóm lỗi nào bạn chậm nhất? ;; Kỹ thuật nào bạn chưa từng dùng?
+hoc: dbg:12.1 dbg:12.2 dbg:12.3 dbg:12.4 dbg:12.5
+nguon: *Google SRE Book: Managing Incidents => https://sre.google/sre-book/managing-incidents/
+duoc: Có mười ca gỡ lỗi làm bằng chứng nghề.
+du: Bạn bình tĩnh trước lỗi lạ vì biết bước tiếp theo là gì. Học tiếp Người kiểm soát AI hoặc QA.

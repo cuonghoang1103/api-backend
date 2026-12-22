@@ -13,6 +13,7 @@ import { TutorCtx, useTutor } from '../tutorContext';
 import { stopAudio } from '../audio';
 import { docTruyVan, ghiTruyVan } from '../moiTruong';
 import { inKhung } from '../inKhung';
+import { keu } from '@/lib/amThanhHoc';
 import { chiaCot, chiaTrang, trangCuaBaiTap } from './chiaTrang';
 import { HaiCot } from './HaiCot';
 import { CaNgay } from './CaNgay';
@@ -107,8 +108,9 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
   const cachLuyen = useMemo(() => (p.noiDung ? ao.luyen?.(p.noiDung) ?? [] : []), [ao, p.noiDung]);
   const moLuyen = (ma: string) => { stopAudio(); setLuyen(ma); setMenu(false); lenDau(); };
   const veBai = useCallback(() => { stopAudio(); setLuyen(null); lenDau(); }, [lenDau]);
+  const danhDau = (id: string, xong: boolean) => { if (xong && ao.tiengXong) keu(ao.tiengXong); p.onDanhDau(id, xong); };
   const xongVaSang = () => {
-    if (lesson && !daHoc(lesson)) p.onDanhDau(lesson.id, true);
+    if (lesson && !daHoc(lesson)) danhDau(lesson.id, true);
     if (baiSau) p.onMoBai(baiSau); else p.onMoNgay();
   };
   /** Nhóm bài đứng ngoài các buổi (mở đầu, tra cứu): không có tab đầu, tab mang tên bài. */
@@ -228,7 +230,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
                         {!cuoi && <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={() => lat(mo + 1)}><span>Lật sang: <Inline text={trang[mo + 1].ten} /></span></button>}
                         {cuoi && (
                           <>
-                            <button type="button" className={s.nut} aria-pressed={daHoc(lesson)} onClick={() => p.onDanhDau(lesson.id, !daHoc(lesson))}>{daHoc(lesson) ? 'Đã học xong' : 'Đánh dấu đã học'}</button>
+                            <button type="button" className={s.nut} aria-pressed={daHoc(lesson)} onClick={() => danhDau(lesson.id, !daHoc(lesson))}>{daHoc(lesson) ? 'Đã học xong' : 'Đánh dấu đã học'}</button>
                             {p.onXoaDiem && <button type="button" className={s.nut} onClick={p.onXoaDiem}>Xoá điểm và làm lại</button>}
                             <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={xongVaSang}>{tiep?.ten}</button>
                           </>

@@ -3,7 +3,7 @@
  * My Language — Vocabulary section.
  * Three modes (List / Flashcards / Quiz) over a language's vocab categories,
  * plus an SRS review deck via `?mode=review`.
- * Theme-aware (CSS vars, never `dark:`), neon-violet accents, mobile-first.
+ * Theme-aware (CSS vars, never `dark:`), ao-nhan accents, mobile-first.
  */
 import React, {
   Suspense,
@@ -437,7 +437,7 @@ function VocabInner() {
           onClick={exportCsv}
           title="Tải CSV"
           aria-label="Tải CSV"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
         >
           <Download size={16} />
         </button>
@@ -449,9 +449,9 @@ function VocabInner() {
   const empty = !loading && words.length === 0;
 
   return (
-    <SectionShell code={code} title="Từ vựng" icon={<BookOpen className="text-neon-violet" />} right={headerRight}>
+    <SectionShell code={code} title="Từ vựng" icon={<BookOpen className="text-ao-nhan" />} right={headerRight}>
       {reviewMode && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl bg-neon-cyan/10 px-3 py-2 text-sm text-neon-cyan ring-1 ring-neon-cyan/25">
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-ao-phu/10 px-3 py-2 text-sm text-ao-phu ring-1 ring-ao-phu/25">
           <RotateCcw size={15} />
           Bộ ôn tập hôm nay · {words.length} từ
         </div>
@@ -517,7 +517,7 @@ function VocabInner() {
               <button
                 type="button"
                 onClick={() => setCollSheet('manage')}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
               >
                 <Plus size={13} /> Bộ sưu tập
               </button>
@@ -526,7 +526,7 @@ function VocabInner() {
                   type="button"
                   onClick={() => setCollSheet({ categoryId: activeCat })}
                   title="Lưu cả chủ đề này vào một bộ sưu tập"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
                 >
                   <FolderPlus size={13} /> Lưu cả chủ đề
                 </button>
@@ -542,7 +542,7 @@ function VocabInner() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search vocabulary…"
-              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2.5 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-muted focus:border-neon-violet/50 focus:outline-none focus:ring-2 focus:ring-neon-violet/20"
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2.5 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-muted focus:border-ao-nhan/50 focus:outline-none focus:ring-2 focus:ring-ao-nhan/20"
             />
             {search && (
               <button
@@ -668,8 +668,8 @@ function HeartButton({ active, onClick, size = 15 }: { active: boolean; onClick:
       aria-pressed={active}
       className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${
         active
-          ? 'text-neon-pink'
-          : 'text-text-muted hover:text-neon-pink'
+          ? 'text-ao-nhan'
+          : 'text-text-muted hover:text-ao-nhan'
       }`}
     >
       <Heart size={size} className={active ? 'fill-current' : ''} />
@@ -754,7 +754,7 @@ function ListView({
                       onClick={() => onAddToCollection(w)}
                       title="Lưu vào bộ sưu tập"
                       aria-label="Lưu vào bộ sưu tập"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-neon-violet"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-ao-nhan"
                     >
                       <FolderPlus size={15} />
                     </button>
@@ -764,7 +764,7 @@ function ListView({
                         onClick={() => onRemoveFromCollection(w)}
                         title="Gỡ khỏi bộ sưu tập này"
                         aria-label="Gỡ khỏi bộ sưu tập này"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-neon-pink"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-ao-nhan"
                       >
                         <X size={15} />
                       </button>
@@ -776,7 +776,7 @@ function ListView({
               {/* Meaning is what the learner came for — accent colour lifts it
                   out of the grey block; the example sentences step down a size
                   and a shade so the eye lands on the meaning first. */}
-              <p className="mt-2 font-medium text-cat-vocab-icon">{w.meaningVi}</p>
+              <p className="mt-2 font-medium text-ao-nhan">{w.meaningVi}</p>
               {w.exampleSentence && (
                 <p className="mt-1.5 text-[13px] leading-relaxed text-text-secondary">{w.exampleSentence}</p>
               )}
@@ -797,7 +797,7 @@ function ListView({
             type="button"
             onClick={onLoadMore}
             disabled={loadingMore}
-            className="rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30 disabled:opacity-60"
+            className="rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30 disabled:opacity-60"
           >
             {loadingMore ? 'Đang tải…' : 'Tải thêm'}
           </button>
@@ -809,10 +809,10 @@ function ListView({
 
 // ─── Flashcards view ─────────────────────────────────────────────
 const RATINGS: { label: string; quality: number; cls: string }[] = [
-  { label: 'Again', quality: 2, cls: 'bg-neon-pink/15 text-neon-pink ring-neon-pink/30' },
-  { label: 'Hard', quality: 3, cls: 'bg-neon-orange/15 text-neon-orange ring-neon-orange/30' },
-  { label: 'Good', quality: 4, cls: 'bg-neon-cyan/15 text-neon-cyan ring-neon-cyan/30' },
-  { label: 'Easy', quality: 5, cls: 'bg-neon-green/15 text-neon-green ring-neon-green/30' },
+  { label: 'Again', quality: 2, cls: 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/30' },
+  { label: 'Hard', quality: 3, cls: 'bg-ao-cam/15 text-ao-cam ring-ao-cam/30' },
+  { label: 'Good', quality: 4, cls: 'bg-ao-phu/15 text-ao-phu ring-ao-phu/30' },
+  { label: 'Easy', quality: 5, cls: 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' },
 ];
 
 function FlashcardsView({
@@ -904,7 +904,7 @@ function FlashcardsView({
         <button
           type="button"
           onClick={restart}
-          className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30"
+          className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30"
         >
           <RotateCcw size={15} /> Ôn lại
         </button>
@@ -992,7 +992,7 @@ function FlashcardsView({
             <button
               type="button"
               onClick={advance}
-              className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30"
+              className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30"
             >
               Tiếp <ChevronRight size={15} />
             </button>
@@ -1145,7 +1145,7 @@ function QuizView({
           type="button"
           onClick={mode === 'ai' ? loadAiQuiz : regenerate}
           disabled={aiLoading}
-          className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30 disabled:opacity-60"
         >
           <RotateCcw size={15} /> {aiLoading ? 'Đang tạo…' : 'Làm lại'}
         </button>
@@ -1180,7 +1180,7 @@ function QuizView({
           type="button"
           onClick={() => { if (mode !== 'static') regenerate(); }}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition ${
-            mode === 'static' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-text-primary'
+            mode === 'static' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-text-primary'
           }`}
         >
           Quiz thường
@@ -1190,24 +1190,24 @@ function QuizView({
           onClick={loadAiQuiz}
           disabled={aiLoading}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition disabled:opacity-60 ${
-            mode === 'ai' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'bg-neon-violet/10 text-neon-violet ring-neon-violet/30 hover:bg-neon-violet/20'
+            mode === 'ai' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-ao-nhan/10 text-ao-nhan ring-ao-nhan/30 hover:bg-ao-nhan/20'
           }`}
         >
           {aiLoading ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} />}
           {aiLoading ? 'Đang tạo…' : 'Quiz AI'}
-          {!isPro && <span className="rounded-full bg-neon-violet/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+          {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
         </button>
       </div>
 
       {aiError && (
-        <p className="mb-3 rounded-xl bg-neon-orange/10 p-2.5 text-center text-xs text-neon-orange ring-1 ring-neon-orange/30">{aiError}</p>
+        <p className="mb-3 rounded-xl bg-ao-cam/10 p-2.5 text-center text-xs text-ao-cam ring-1 ring-ao-cam/30">{aiError}</p>
       )}
 
       <div className="mb-3 flex items-center justify-between text-sm font-medium text-text-muted">
         <span>
           Câu {index + 1} / {questions.length}
         </span>
-        <span className="text-neon-violet">Điểm: {score}</span>
+        <span className="text-ao-nhan">Điểm: {score}</span>
       </div>
 
       <AnimatePresence mode="wait">
@@ -1230,10 +1230,10 @@ function QuizView({
               const isCorrect = opt === q.correct;
               const isPicked = opt === selected;
               let cls =
-                'border-[var(--border-color)] bg-[var(--bg-card)] text-text-primary hover:border-neon-violet/40';
+                'border-[var(--border-color)] bg-[var(--bg-card)] text-text-primary hover:border-ao-nhan/40';
               if (answered) {
-                if (isCorrect) cls = 'border-neon-green/50 bg-neon-green/15 text-neon-green';
-                else if (isPicked) cls = 'border-neon-pink/50 bg-neon-pink/15 text-neon-pink';
+                if (isCorrect) cls = 'border-ao-dung/50 bg-ao-dung/15 text-ao-dung';
+                else if (isPicked) cls = 'border-ao-nhan/50 bg-ao-nhan/15 text-ao-nhan';
                 else cls = 'border-[var(--border-color)] bg-[var(--bg-card)] text-text-muted';
               }
               return (
@@ -1255,8 +1255,8 @@ function QuizView({
       </AnimatePresence>
 
       {answered && q.explanation && (
-        <p className="mt-4 rounded-xl bg-neon-violet/10 p-3 text-sm text-text-secondary ring-1 ring-neon-violet/25">
-          <span className="font-semibold text-neon-violet">Giải thích: </span>{q.explanation}
+        <p className="mt-4 rounded-xl bg-ao-nhan/10 p-3 text-sm text-text-secondary ring-1 ring-ao-nhan/25">
+          <span className="font-semibold text-ao-nhan">Giải thích: </span>{q.explanation}
         </p>
       )}
 
@@ -1265,7 +1265,7 @@ function QuizView({
           <button
             type="button"
             onClick={next}
-            className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30"
+            className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30"
           >
             {index + 1 >= questions.length ? 'Xem kết quả' : 'Tiếp'} <ChevronRight size={15} />
           </button>
@@ -1392,13 +1392,13 @@ function CollectionSheet({
             }}
             placeholder="New collection name… (e.g. Hard words, N5 review)"
             maxLength={120}
-            className="min-w-0 flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-neon-violet/50 focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-ao-nhan/50 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => void create()}
             disabled={busy || !name.trim()}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-neon-violet/20 px-3 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30 disabled:opacity-50"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-ao-nhan/20 px-3 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30 disabled:opacity-50"
           >
             <Plus size={14} /> Tạo
           </button>
@@ -1427,13 +1427,13 @@ function CollectionSheet({
                       }}
                       maxLength={120}
                       autoFocus
-                      className="min-w-0 flex-1 rounded-lg border border-neon-violet/40 bg-[var(--bg-card)] px-2 py-1 text-sm text-text-primary focus:outline-none"
+                      className="min-w-0 flex-1 rounded-lg border border-ao-nhan/40 bg-[var(--bg-card)] px-2 py-1 text-sm text-text-primary focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => void rename(cl.id)}
                       disabled={busy}
-                      className="rounded-full p-1.5 text-neon-green hover:bg-neon-green/10"
+                      className="rounded-full p-1.5 text-ao-dung hover:bg-ao-dung/10"
                       aria-label="Lưu tên"
                     >
                       <Check size={15} />
@@ -1446,7 +1446,7 @@ function CollectionSheet({
                       onClick={() => (target ? onPick(cl.id) : undefined)}
                       disabled={busy}
                       className={`flex min-w-0 flex-1 items-center gap-2 text-left text-sm text-text-primary ${
-                        target ? 'cursor-pointer hover:text-neon-violet' : 'cursor-default'
+                        target ? 'cursor-pointer hover:text-ao-nhan' : 'cursor-default'
                       }`}
                     >
                       <span aria-hidden>{cl.icon || <Folder size={15} className="text-text-muted" />}</span>
@@ -1460,7 +1460,7 @@ function CollectionSheet({
                         setEditingId(cl.id);
                         setEditName(cl.name);
                       }}
-                      className="rounded-full p-1.5 text-text-muted hover:text-neon-violet"
+                      className="rounded-full p-1.5 text-text-muted hover:text-ao-nhan"
                       aria-label={`Đổi tên ${cl.name}`}
                     >
                       <Pencil size={13} />
@@ -1468,7 +1468,7 @@ function CollectionSheet({
                     <button
                       type="button"
                       onClick={() => void remove(cl)}
-                      className="rounded-full p-1.5 text-text-muted hover:text-neon-pink"
+                      className="rounded-full p-1.5 text-text-muted hover:text-ao-nhan"
                       aria-label={`Xoá ${cl.name}`}
                     >
                       <Trash2 size={13} />

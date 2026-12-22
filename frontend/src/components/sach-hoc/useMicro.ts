@@ -22,6 +22,10 @@ export type TrangThaiMicro = 'nghi' | 'mo' | 'ghi';
 /** Có micro nào đang mở trên trang không — âm nền của khung cảnh học phải im để không lọt vào bản ghi. */
 let soDangGhi = 0;
 export const dangGhiAm = () => soDangGhi > 0;
+/** Gọi NGAY khi micro bắt đầu mở hoặc vừa đóng — tiếng động khoá học cắt tức thì, không chờ nhịp kiểm. */
+const ngheMicro = new Set<() => void>();
+export const ngheGhiAm = (f: () => void) => { ngheMicro.add(f); return () => { ngheMicro.delete(f); }; };
+const doiSoGhi = (d: number) => { soDangGhi += d; ngheMicro.forEach((f) => f()); };
 
 export function useMicro(o: {
   /** `coTieng` = false khi suốt lượt ghi không có tiếng nói (bấm nhầm, im lặng) — bên gọi
@@ -39,8 +43,8 @@ export function useMicro(o: {
   const [trangThai, setTrangThai] = useState<TrangThaiMicro>('nghi');
   useEffect(() => {
     if (trangThai === 'nghi') return;
-    soDangGhi += 1;
-    return () => { soDangGhi -= 1; };
+    doiSoGhi(1);
+    return () => doiSoGhi(-1);
   }, [trangThai]);
   const [muc, setMuc] = useState(0);
   const [loi, setLoi] = useState('');

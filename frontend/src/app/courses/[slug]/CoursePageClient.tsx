@@ -16,6 +16,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { useTranslation } from '@/context/LocaleContext';
 import { pickLang } from '@/lib/utils';
+import { baiHocDau } from '@/lib/hocNhanh';
 import { toast } from 'sonner';
 import { getPrerequisites, hasAcknowledgedPrereq, acknowledgePrereq } from '@/lib/coursePrerequisites';
 import { PrerequisiteModal, PrerequisiteBanner } from '@/components/courses/PrerequisiteGate';
@@ -353,6 +354,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const c = CHU[en ? 'en' : 'vi'];
   const [course, setCourse] = useState<Course | null>(initialCourse);
   const [reviews, setReviews] = useState<CourseReview[]>([]);
+  const [moSoDo, setMoSoDo] = useState(false);
   const [loading, setLoading] = useState(!initialCourse);
   /** Tải hỏng vì máy chủ/mạng (không phải 404) — nói đúng chuyện đó, đừng bảo khoá không tồn tại. */
   const [loiTai, setLoiTai] = useState(false);
@@ -607,7 +609,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   // ── Số liệu thật — số 0 KHÔNG hiện ("0 phút · 0 học viên" trông như khoá chết).
   const sections = course.sections ?? [];
   const allLessons = sections.flatMap((sec) => sec.lessons ?? []);
-  const firstLesson = allLessons[0];
+  const firstLesson = baiHocDau(allLessons); // KH-13: bỏ qua bài đề cương
   const bg = course.baoGom ?? null;
   const soChuong = sapRaMat ? (khungSRM.soChuongDuKien ?? sections.length) : sections.length;
   const soBai = sapRaMat ? (khungSRM.soBaiDuKien ?? allLessons.length) : (allLessons.length || course.totalLessons || 0);
@@ -912,16 +914,24 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
         {/* 🗺 Roadmap sơ đồ (28/11/2026): tổng quan cả khoá kiểu roadmap.sh — bấm ô ⇒ học gì / cần biết trước /
             làm được gì / kết hợp với + "Vào học" mở thẳng đúng bài. Khoá "Sắp ra mắt" chỉ có khung ⇒ không vẽ. */}
         {!sapRaMat && sections.length > 0 && (
+          <button type="button" onClick={() => setMoSoDo(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold" style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
+            🗺 {en ? 'Open the course map' : 'Mở sơ đồ khoá học'}
+          </button>
+        )}
+        {moSoDo && (
           <SoDoKhoa
             slug={course.slug}
             sections={sections}
+            tenKhoa={pickLang(course.title, locale)}
             xong={laBaiXong}
             lang={en ? 'en' : 'vi'}
             yeuCau={requirementsList}
             hocDuoc={whatYouLearnList}
             nhanVao={(id) => (vaoDuoc || laHocThu(id) ? undefined : (en ? 'Enroll to start' : 'Đăng ký để học'))}
+            onDong={() => setMoSoDo(false)}
             onVaoHoc={(id) => {
               if (vaoDuoc || laHocThu(id)) { router.push(duongBai(id)); return; }
+              setMoSoDo(false);
               toast.info(en ? 'Enroll in the course to open this lesson' : 'Đăng ký khoá học để mở bài này');
               void batDauHoc();
             }}

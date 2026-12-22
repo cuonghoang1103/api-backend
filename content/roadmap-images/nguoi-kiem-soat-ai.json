@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/nguoi-kiem-soat-ai/bia-740de4ec72.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/nguoi-kiem-soat-ai/bia-740de4ec72-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trạm kiểm định cuối dây chuyền lắp ráp ban ngày: băng chuyền đưa các hộp giống nhau tới, một bàn tay cầm hộp soi dưới kính lúp gắn giá.",
+   "en": "An inspection station at the end of a daylight assembly line, identical boxes arriving and a hand holding one under a mounted magnifier."
+  },
+  "chuThich": {
+   "vi": "Máy làm nhanh nhưng người ký tên chịu trách nhiệm. Người kiểm soát AI biết khi nào nhận, khi nào bấm dừng.",
+   "en": "Machines work fast, the person who signs is responsible. Whoever oversees AI knows when to accept and when to press stop."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trạm kiểm định cuối dây chuyền lắp ráp ban ngày: băng chuyền đưa các hộp giống nhau tới, một bàn tay cầm hộp soi dưới kính lúp gắn giá.\nVật chính: chiếc hộp được soi dưới kính lúp. Chỉ một điểm nhấn màu đỏ ở nút dừng dây chuyền.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3ffe571679"
+ }
+}

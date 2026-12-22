@@ -1,0 +1,152 @@
+{
+ "_": {
+  "ten": "Problem-Solving Mindset",
+  "moTa": "A short roadmap that trains how you think before you code: reading problems, breaking them down, estimating, tracing line by line, choosing an approach, debugging methodically, asking questions and learning actively. Every step has a 15 to 30 minute exercise on this site."
+ },
+ "_chang": {
+  "1 · Hiểu bài toán": {
+   "ten": "1 · Understand the Problem",
+   "tenNgan": "Understand the Problem"
+  },
+  "2 · Chia nhỏ và ước lượng": {
+   "ten": "2 · Decompose and Estimate",
+   "tenNgan": "Decompose and Estimate"
+  },
+  "3 · Truy vết và giải thuật nền": {
+   "ten": "3 · Tracing and Basic Algorithms",
+   "tenNgan": "Tracing & Algorithms"
+  },
+  "4 · Gỡ lỗi như làm khoa học": {
+   "ten": "4 · Debug Like a Scientist",
+   "tenNgan": "Debug Like a Scientist"
+  },
+  "5 · Hỏi, ghi chép và học chủ động": {
+   "ten": "5 · Asking, Note-Taking and Active Learning",
+   "tenNgan": "Active Learning"
+  }
+ },
+ "1 · Hiểu bài toán › Đọc đề: đầu vào, đầu ra, ràng buộc": {
+  "ten": "Read the Problem Precisely",
+  "moTa": "You can restate a problem in your own words with its inputs, outputs and constraints."
+ },
+ "1 · Hiểu bài toán › Làm tay một ví dụ nhỏ": {
+  "ten": "Work a Small Example by Hand",
+  "moTa": "You can turn an \"obvious\" solution into explicit steps."
+ },
+ "1 · Hiểu bài toán › Tìm ca biên trước khi code": {
+  "ten": "Find Edge Cases First",
+  "moTa": "You can list edge cases with expected results before writing code."
+ },
+ "1 · Hiểu bài toán › Hỏi lại cho rõ": {
+  "ten": "Ask Clarifying Questions",
+  "moTa": "You can ask clarifying questions that state your assumptions."
+ },
+ "1 · Hiểu bài toán › Dự án: phiếu phân tích đề của riêng bạn": {
+  "ten": "Project: Your Problem Sheet",
+  "moTa": "You have a problem analysis sheet that works for any problem."
+ },
+ "1 · Hiểu bài toán › Kiểm tra chặng: Hiểu bài toán": {
+  "ten": "Stage Check: Understand the Problem",
+  "moTa": "You know which parts of \"Understand the Problem\" you have mastered and which to revisit."
+ },
+ "2 · Chia nhỏ và ước lượng › Chia bài toán thành phần nhỏ": {
+  "ten": "Decompose the Problem",
+  "moTa": "You can cut a problem into pieces, each with an input, an output and a check."
+ },
+ "2 · Chia nhỏ và ước lượng › Viết mã giả": {
+  "ten": "Write Pseudocode",
+  "moTa": "You can write pseudocode clear enough to turn straight into code."
+ },
+ "2 · Chia nhỏ và ước lượng › Ước lượng độ lớn và thời gian": {
+  "ten": "Estimate Size and Time",
+  "moTa": "You can estimate data size, step count and working time."
+ },
+ "2 · Chia nhỏ và ước lượng › Nhận ra dạng bài quen": {
+  "ten": "Recognize Patterns",
+  "moTa": "You can guess the problem type and name the clue that gave it away."
+ },
+ "2 · Chia nhỏ và ước lượng › Dự án: giải một bài theo đủ bốn bước": {
+  "ten": "Project: Solve One End to End",
+  "moTa": "You can solve a medium problem end to end by process, with timings."
+ },
+ "2 · Chia nhỏ và ước lượng › Kiểm tra chặng: Chia nhỏ & ước lượng": {
+  "ten": "Stage Check: Decompose and Estimate",
+  "moTa": "You know which parts of \"Decompose and Estimate\" you have mastered and which to revisit."
+ },
+ "3 · Truy vết và giải thuật nền › Truy vết từng dòng bằng bảng": {
+  "ten": "Trace Code Line by Line",
+  "moTa": "You can predict each variable after every line without running the code."
+ },
+ "3 · Truy vết và giải thuật nền › Bất biến của vòng lặp": {
+  "ten": "Loop Invariants",
+  "moTa": "You write loops for a reason, not by adding and subtracting one until they work."
+ },
+ "3 · Truy vết và giải thuật nền › Duyệt hết trước, tối ưu sau": {
+  "ten": "Brute Force First",
+  "moTa": "You can go from correct but slow to fast, with your own checks."
+ },
+ "3 · Truy vết và giải thuật nền › Đệ quy: tin vào lời gọi con": {
+  "ten": "Recursion Without Fear",
+  "moTa": "You can write a recursive function and say clearly what it returns."
+ },
+ "3 · Truy vết và giải thuật nền › Kiểm chứng lời giải của mình": {
+  "ten": "Check Your Own Answer",
+  "moTa": "You find mistakes in your solution before submitting."
+ },
+ "3 · Truy vết và giải thuật nền › Dự án: sổ mười bài đã hiểu": {
+  "ten": "Project: Ten Problems You Own",
+  "moTa": "You have a notebook of ten problem types and can solve them again when needed."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Tái hiện lỗi": {
+  "ten": "Reproduce It",
+  "moTa": "You can reproduce a bug in the fewest steps."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Giả thuyết và phép thử": {
+  "ten": "Hypothesis and Test",
+  "moTa": "You debug with hypotheses and evidence, and keep a log."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Chia đôi để khoanh vùng": {
+  "ten": "Bisect the Search Space",
+  "moTa": "You can narrow down a bug by halving the search space."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Dùng debugger thay vì in lung tung": {
+  "ten": "Use a Real Debugger",
+  "moTa": "You can use a debugger to see the exact moment data goes wrong."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Tìm nguyên nhân gốc và viết lại": {
+  "ten": "Root Cause and Write-up",
+  "moTa": "You can find the root cause and write it up so others avoid it."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Dự án: nhật ký ba lỗi thật": {
+  "ten": "Project: A Three-Bug Journal",
+  "moTa": "You have a three-bug journal that shows how you debug."
+ },
+ "4 · Gỡ lỗi như làm khoa học › Kiểm tra chặng: Gỡ lỗi khoa học": {
+  "ten": "Stage Check: Debug Like a Scientist",
+  "moTa": "You know which parts of \"Debug Like a Scientist\" you have mastered and which to revisit."
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Đặt câu hỏi để được trả lời": {
+  "ten": "Ask Questions That Get Answers",
+  "moTa": "You can write technical questions that busy people want to answer."
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Ghi chép để dùng lại": {
+  "ten": "Notes You Will Reuse",
+  "moTa": "You take notes you can find again and understand at once."
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Tự nhớ lại và giải thích lại": {
+  "ten": "Recall and Explain",
+  "moTa": "You can check how well you really understand something."
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Dùng AI để nghĩ sâu hơn, không nghĩ hộ": {
+  "ten": "Use AI to Think, Not Instead of Thinking",
+  "moTa": "You use AI to question you, not to hand you answers."
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Nhịp luyện ba mươi phút mỗi ngày": {
+  "ten": "A 30-minute Daily Loop",
+  "moTa": "You have kept a daily practice loop going for more than a week."
+ },
+ "5 · Hỏi, ghi chép và học chủ động › Dự án cuối: giải một vấn đề thật quanh bạn": {
+  "ten": "Final Project: A Real Problem",
+  "moTa": "You can take a real problem from vague to used by someone."
+ }
+}

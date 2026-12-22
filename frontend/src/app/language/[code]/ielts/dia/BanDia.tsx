@@ -13,6 +13,7 @@ import { isReady } from '@/components/sach-hoc/course';
 import { buildIcs, fmtDate, lichGoiY, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
 import { ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
+import { keu, nen, useIm } from '@/lib/amThanhHoc';
 import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
 import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
@@ -80,10 +81,13 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
   }, [chay, kicked]);
   const gocTro = (e: PointerEvent) => { const b = mamRef.current!.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 57.29578; };
 
-  const tat = useCallback(() => { stopAudio(); setChay(false); setDoc(-1); }, []);
+  const im = useIm();
+  const tat = useCallback(() => { stopAudio(); setChay(false); setDoc(-1); keu('gatCan'); }, []);
+  useEffect(() => { if (!chay) return; nen('buiDia'); return () => nen(null); }, [chay]);
   const batTat = () => {
     if (chay) { tat(); return; }
     if (!sum.vocab.length) return;
+    keu('datKim', { truocGiong: true });
     void play(sum.vocab.map((w) => ({ text: w.w })), () => { setChay(false); setDoc(-1); }, { onClip: setDoc, gapMs: 500 });
     setChay(true); setDoc(0);
   };
@@ -92,12 +96,12 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
   useEffect(() => setAm(getVolume()), []);
 
   /* ── Chồng đĩa ── */
-  const chuyen = (k: number) => { if (chay) tat(); setChon(((k % n) + n) % n); };
+  const chuyen = (k: number) => { if (chay) tat(); setChon(((k % n) + n) % n); keu('rutBia'); };
   const keo = useRef<{ x: number; i: number; xa: number } | null>(null);
   const vuaKeo = useRef(0);
   const la = DAYS.map((d, k) => { let o = k - i; if (o > n / 2) o -= n; if (o < -n / 2) o += n; return { d, k, o }; }).filter((x) => Math.abs(x.o) <= 6);
 
-  const moLuyen = () => { ghiTruyVan((q) => q.set('luyen', 'dien')); onOpenDay(ngay.n); };
+  const moLuyen = () => { keu('cassette'); ghiTruyVan((q) => q.set('luyen', 'dien')); onOpenDay(ngay.n); };
   const tap = course.boTap?.findIndex((_, k) => course.stage === `sach${k + 1}`) ?? -1;
   const kc = useKhungCanh();
   const ghiChu = !sanSang ? 'Học lần lượt từ 1 tới 4 nhé!'
@@ -159,17 +163,17 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
           </div>
           <img className={s.can} src={ANH.can} alt="" width={380} height={1000} style={{ transform: `rotate(${chay ? RANH + (doc / Math.max(1, sum.vocab.length)) * 16 : NGHI}deg)` }} />
 
-          <div className={s.toc} role="group" aria-label="Tốc độ đọc">
-            {[0.75, 1, 1.25].map((r) => <button key={r} type="button" aria-pressed={rate === r} aria-label={`Tốc độ đọc ${String(r).replace('.', ',')}`} onClick={() => onRate(r)}><i />{String(r).replace('.', ',')}</button>)}
+          <div className={s.toc} {...im} role="group" aria-label="Tốc độ đọc">
+            {[0.75, 1, 1.25].map((r) => <button key={r} type="button" aria-pressed={rate === r} aria-label={`Tốc độ đọc ${String(r).replace('.', ',')}`} onClick={() => { keu('cassette'); onRate(r); }}><i />{String(r).replace('.', ',')}</button>)}
           </div>
-          {sum.vocab.length > 0 && <button type="button" className={s.nguon} aria-pressed={chay} onClick={batTat}><span>{chay ? 'Dừng' : 'Nghe từ'}</span></button>}
+          {sum.vocab.length > 0 && <button type="button" className={s.nguon} {...im} aria-pressed={chay} onClick={batTat}><span>{chay ? 'Dừng' : 'Nghe từ'}</span></button>}
           <label className={s.am}>
             <span>Âm lượng</span>
             <input type="range" min={0} max={100} value={Math.round(am * 100)} onChange={(e) => { const x = Number(e.target.value) / 100; setAm(x); setVolume(x); }} aria-label="Âm lượng giọng đọc" />
             <img src={ANH.num} alt="" width={140} height={140} style={{ top: `${64.6 - am * 19}%` }} />
           </label>
-          <div className={s.vaoHoc}>
-            <button type="button" className={`${s.nhan} ${s.do}`} disabled={!sum.ready} onClick={() => onOpenDay(ngay.n)}>Vào học {course.dayName(ngay.n).toLowerCase()}</button>
+          <div className={s.vaoHoc} {...im}>
+            <button type="button" className={`${s.nhan} ${s.do}`} disabled={!sum.ready} onClick={() => { keu('cassette'); onOpenDay(ngay.n); }}>Vào học {course.dayName(ngay.n).toLowerCase()}</button>
             {sum.vocab.length > 0 && <button type="button" className={s.nhan} onClick={moLuyen}>Luyện: điền lời</button>}
           </div>
           <p className={s.docTu} aria-live="off">{doc >= 0 && sum.vocab[doc] ? <><b lang="en">{sum.vocab[doc].w}</b> {sum.vocab[doc].vi}</> : null}</p>
@@ -183,7 +187,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
           </nav>
         )}
         <div
-          className={s.trai}
+          className={s.trai} {...im}
           onPointerDown={(e) => { keo.current = { x: e.clientX, i, xa: 0 }; }}
           onPointerMove={(e) => { const k = keo.current; if (!k) return; const d = k.x - e.clientX; k.xa = Math.max(k.xa, Math.abs(d)); const m = k.i + Math.round(d / 70); if (k.xa > 10 && ((m % n) + n) % n !== i) chuyen(m); }}
           onPointerUp={() => { if ((keo.current?.xa ?? 0) > 10) vuaKeo.current = Date.now(); keo.current = null; }}
@@ -196,12 +200,12 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
                 key={d.n} type="button" className={s.la} tabIndex={x > 3 ? -1 : 0} aria-pressed={o === 0}
                 aria-label={`${course.dayName(d.n)}, ${t.ten}${t.nghia ? ` (${t.nghia})` : ''}${sanSang && xongNgay[k] ? ', đã nghe' : ''}`}
                 style={{ zIndex: 20 - x, transform: o === 0 ? `translateY(-14px) rotate(${lech / 2}deg) scale(1.07)` : `translateX(${Math.sign(o) * (62 + (x - 1) * 41)}%) translateY(${8 + x * 3}px) rotate(${lech + o * 1.3}deg)` }}
-                onClick={() => { if (Date.now() - vuaKeo.current > 250) chuyen(k); }}
+                onClick={() => { if (Date.now() - vuaKeo.current > 250 && k !== i) chuyen(k); }}
               ><BiaDia i={k} ten={t.ten} lang={t.lang} daNghe={sanSang && xongNgay[k]} /></button>
             );
           })}
         </div>
-        <div className={s.chongDuoi}>
+        <div className={s.chongDuoi} {...im}>
           <button type="button" className={s.nhan} onClick={() => chuyen(i - 1)}>Đĩa trước</button>
           <p><b>{course.dayName(ngay.n)} trên {n}{dia.nghia ? `: ${dia.nghia}` : ''}</b>{sanSang && <span>Đã nghe {diaXong} trên {n} đĩa, {baiXong} trên {baiCo.length} bài</span>}</p>
           <button type="button" className={s.nhan} onClick={() => chuyen(i + 1)}>Đĩa sau</button>
@@ -214,7 +218,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
           <h2>Luyện thêm</h2>
           <div>
             {BANG.map(([href, ten, mo, mau], k) => (
-              <Link key={href} href={href} className={s.bang} style={xoay([-3, 2, 1, -2, 3, -1, 2][k])}>
+              <Link key={href} href={href} className={s.bang} {...im} onClick={() => keu('cassette')} style={xoay([-3, 2, 1, -2, 3, -1, 2][k])}>
                 <span className={s.vo}><img src={ANH.bang} alt="" width={560} height={426} loading="lazy" /><i style={{ background: mau }} /><b>{ten}</b></span>
                 <small>{mo}</small>
               </Link>
@@ -246,6 +250,7 @@ function LichDien({ course, plan, savePlan, sanSang, xongNgay, loggedIn, onOpenD
   useEffect(() => setHomNay(todayIso()), []);
   const [nhap, setNhap] = useState<Plan | null>(null);
   const [du, setDu] = useState(false);
+  const im = useIm();
   const goc: Plan = plan ?? lichGoiY(course, homNay || null);
   const p = nhap ?? goc;
   const hien = sanSang && !!homNay;
@@ -266,17 +271,17 @@ function LichDien({ course, plan, savePlan, sanSang, xongNgay, loggedIn, onOpenD
       <div>
         <h2>Lịch diễn</h2>
         <p>Khoanh những ngày bạn học trong tuần.</p>
-        <div className={s.thu} role="group" aria-label="Học vào các thứ">
+        <div className={s.thu} {...im} role="group" aria-label="Học vào các thứ">
           {WEEKDAYS.map((t, i) => {
             const bat = hien && p.days.includes(i);
-            return <button key={t} type="button" aria-pressed={bat} disabled={!hien} onClick={() => doi({ days: bat ? p.days.filter((x) => x !== i) : [...p.days, i].sort() })}>{t}{bat && <svg aria-hidden viewBox="0 0 50 46"><path d={NET[i % 3]} /></svg>}</button>;
+            return <button key={t} type="button" aria-pressed={bat} disabled={!hien} onClick={() => { if (!bat) keu('butKhoanh'); doi({ days: bat ? p.days.filter((x) => x !== i) : [...p.days, i].sort() }); }}>{t}{bat && <svg aria-hidden viewBox="0 0 50 46"><path d={NET[i % 3]} /></svg>}</button>;
           })}
         </div>
         <div className={s.gio}>
           <label>Bắt đầu <input type="date" value={hien ? p.start : ''} disabled={!hien} onChange={(e) => doi({ start: e.target.value })} /></label>
           <label>Giờ học <input type="time" value={p.time} disabled={!hien} onChange={(e) => doi({ time: e.target.value })} /></label>
         </div>
-        {hien && (nhap || !plan) && <button type="button" className={`${s.nhan} ${s.do}`} disabled={!p.days.length || !p.start} onClick={() => { savePlan(p); setNhap(null); }}>Lưu lịch này</button>}
+        {hien && (nhap || !plan) && <button type="button" className={`${s.nhan} ${s.do}`} {...im} disabled={!p.days.length || !p.start} onClick={() => { keu('mayBam'); savePlan(p); setNhap(null); }}>Lưu lịch này</button>}
         <ol>
           {lich.slice(0, du ? undefined : 7).map((x, i) => (
             <li key={x} data-xong={xongNgay[i] || undefined}><button type="button" onClick={() => onOpenDay(i + 1)}><span>{fmtDate(x)}</span><TenHaiThu {...tenDia(course, course.days[i])} />{xongNgay[i] ? <small>đã học</small> : x === homNay ? <small>hôm nay</small> : null}</button></li>

@@ -17,7 +17,7 @@
   ]
  },
  "Nền tảng › Performance vs Scalability": {
-  "body": "**Performance** hỏi: một request đơn lẻ nhanh đến đâu? **Scalability** hỏi: khi số request tăng gấp 10, gấp 100, hệ thống có giữ được tốc độ đó mà chỉ cần thêm tài nguyên không? Hai mục tiêu này liên quan nhưng không đồng nghĩa.\n\nVí dụ: một trang web trả lời trong 50 ms khi có 10 người dùng nhưng chậm thành 5 giây khi có 1.000 người, tức là nhanh nhưng không scale. Ngược lại, hệ thống có thể mỗi request mất 300 ms (không nhanh) nhưng thêm máy là chịu thêm được tải gần như tuyến tính, tức là scale tốt.\n\n### Cách nhận ra bạn đang gặp vấn đề nào\n- **Vấn đề performance**: hệ thống chậm ngay cả khi chỉ một người dùng. Hướng xử lý: tối ưu truy vấn, thêm index, cache, đổi thuật toán, giảm số vòng đi về.\n- **Vấn đề scalability**: nhanh khi ít người, chậm khi nhiều người. Hướng xử lý: tách trạng thái ra khỏi server (stateless) để thêm máy, phân mảnh dữ liệu, dùng hàng đợi để san tải.\n\n### Ý chính\n- Tối ưu performance thường là việc cục bộ (một hàm, một truy vấn); scalability là việc kiến trúc (cách chia việc, chia dữ liệu).\n- Thứ không scale là thứ có điểm tập trung: một database ghi duy nhất, một khóa toàn cục, một session lưu trong RAM của một máy.\n- Đo trước khi sửa: không có số đo thì không biết bạn đang chữa performance hay scalability.\n\n### Lỗi hay gặp\n- Thêm máy để chữa một câu truy vấn chậm: tốn tiền mà vẫn chậm.\n- Tối ưu vi mô một đoạn code trong khi điểm nghẽn là cả hệ thống dùng chung một database.\n\n### Tự kiểm tra\n- Một API mất 2 giây dù chỉ có một người dùng: đây là vấn đề nào, và bạn thử gì trước?\n- Vì sao session lưu trong bộ nhớ của từng server cản trở scalability?",
+  "body": "**Performance** hỏi: một request đơn lẻ nhanh đến đâu? **Scalability** hỏi: khi số request tăng gấp 10, gấp 100, hệ thống có giữ được tốc độ đó mà chỉ cần thêm tài nguyên không? Hai mục tiêu này liên quan nhưng không đồng nghĩa.\n\nVí dụ: một trang web trả lời trong 50 ms khi có 10 người dùng nhưng chậm thành 5 giây khi có 1.000 người, tức là nhanh nhưng không scale. Ngược lại, hệ thống có thể mỗi request mất 300 ms (không nhanh) nhưng thêm máy là chịu thêm được tải gần như tuyến tính, tức là scale tốt.\n\n### Cách nhận ra bạn đang gặp vấn đề nào\n- **Vấn đề performance**: hệ thống chậm ngay cả khi chỉ một người dùng. Hướng xử lý: tối ưu truy vấn, thêm index, cache, đổi thuật toán, giảm số vòng đi về.\n- **Vấn đề scalability**: nhanh khi ít người, chậm khi nhiều người. Hướng xử lý: tách trạng thái ra khỏi server (stateless) để thêm máy, phân mảnh dữ liệu, dùng hàng đợi để san tải.\n\n### Ý chính\n- Tối ưu performance thường là việc cục bộ (một hàm, một truy vấn); scalability là việc kiến trúc (cách chia việc, chia dữ liệu).\n- Thứ không scale là thứ có điểm tập trung: một database ghi duy nhất, một khoá toàn cục, một session lưu trong RAM của một máy.\n- Đo trước khi sửa: không có số đo thì không biết bạn đang chữa performance hay scalability.\n\n### Lỗi hay gặp\n- Thêm máy để chữa một câu truy vấn chậm: tốn tiền mà vẫn chậm.\n- Tối ưu vi mô một đoạn code trong khi điểm nghẽn là cả hệ thống dùng chung một database.\n\n### Tự kiểm tra\n- Một API mất 2 giây dù chỉ có một người dùng: đây là vấn đề nào, và bạn thử gì trước?\n- Vì sao session lưu trong bộ nhớ của từng server cản trở scalability?",
   "lessons": [
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd8-1",
@@ -50,8 +50,20 @@
   ]
  },
  "Nền tảng › Latency vs Throughput": {
-  "body": "**Latency** (độ trễ) là thời gian để hoàn tất một thao tác: từ lúc gửi request tới lúc nhận xong phản hồi, tính bằng mili giây. **Throughput** (thông lượng) là số thao tác hoàn tất trong một đơn vị thời gian, ví dụ request mỗi giây (RPS) hoặc MB mỗi giây.\n\nHình dung một đường cao tốc: latency là thời gian một chiếc xe chạy hết quãng đường; throughput là số xe qua trạm mỗi giờ. Mở thêm làn tăng throughput nhưng không làm mỗi xe đi nhanh hơn.\n\n### Vì sao cần biết\nHai chỉ số này kéo nhau theo hướng ngược lại khi hệ thống gần quá tải: đẩy throughput lên cao thì hàng đợi dài ra và latency tăng vọt. Biết cả hai giúp bạn đặt mục tiêu đúng (ví dụ \"p99 dưới 300 ms ở 2.000 RPS\").\n\n### Ý chính\n- Đừng nhìn trung bình: hãy nhìn phân vị. p50 (median) là người dùng điển hình, p99 là 1% chậm nhất. Trung bình dễ che giấu cái đuôi chậm.\n- Quan hệ gần đúng (định luật Little): số request đang xử lý đồng thời ≈ throughput × latency. Latency 200 ms ở 1.000 RPS nghĩa là khoảng 200 request cùng bay trong hệ thống.\n- Batching và pipelining thường tăng throughput nhưng đổi lại latency của từng phần tử.\n- Cache giảm latency; thêm máy và song song hóa tăng throughput.\n\n### Lỗi hay gặp\n- Báo cáo \"latency trung bình 80 ms\" trong khi p99 là 4 giây.\n- Đo latency của một request đơn lẻ rồi suy ra hệ thống chịu được tải cao.\n\n### Tự kiểm tra\n- Nếu mỗi request cần 50 ms và bạn có 10 worker chạy song song, throughput tối đa xấp xỉ bao nhiêu?\n- Vì sao latency tăng mạnh khi mức sử dụng CPU tiến gần 100%?",
+  "body": "**Latency** (độ trễ) là thời gian để hoàn tất một thao tác: từ lúc gửi request tới lúc nhận xong phản hồi, tính bằng mili giây. **Throughput** (thông lượng) là số thao tác hoàn tất trong một đơn vị thời gian, ví dụ request mỗi giây (RPS) hoặc MB mỗi giây.\n\nHình dung một đường cao tốc: latency là thời gian một chiếc xe chạy hết quãng đường; throughput là số xe qua trạm mỗi giờ. Mở thêm làn tăng throughput nhưng không làm mỗi xe đi nhanh hơn.\n\n### Vì sao cần biết\nHai chỉ số này kéo nhau theo hướng ngược lại khi hệ thống gần quá tải: đẩy throughput lên cao thì hàng đợi dài ra và latency tăng vọt. Biết cả hai giúp bạn đặt mục tiêu đúng (ví dụ \"p99 dưới 300 ms ở 2.000 RPS\").\n\n### Ý chính\n- Đừng nhìn trung bình: hãy nhìn phân vị. p50 (median) là người dùng điển hình, p99 là 1% chậm nhất. Trung bình dễ che giấu cái đuôi chậm.\n- Quan hệ gần đúng (định luật Little): số request đang xử lý đồng thời ≈ throughput × latency. Latency 200 ms ở 1.000 RPS nghĩa là khoảng 200 request cùng bay trong hệ thống.\n- Batching và pipelining thường tăng throughput nhưng đổi lại latency của từng phần tử.\n- Cache giảm latency; thêm máy và song song hoá tăng throughput.\n\n### Lỗi hay gặp\n- Báo cáo \"latency trung bình 80 ms\" trong khi p99 là 4 giây.\n- Đo latency của một request đơn lẻ rồi suy ra hệ thống chịu được tải cao.\n\n### Tự kiểm tra\n- Nếu mỗi request cần 50 ms và bạn có 10 worker chạy song song, throughput tối đa xấp xỉ bao nhiêu?\n- Vì sao latency tăng mạnh khi mức sử dụng CPU tiến gần 100%?",
   "lessons": [
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-1-do-tre",
+    "ten": "1.1 — Độ trễ: p50, p95, p99 và vì sao trung bình nói dối",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-2-thong-luong",
+    "ten": "1.2 — Thông lượng, độ đồng thời và định luật Little",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "video"
+   },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
@@ -67,7 +79,7 @@
   ]
  },
  "Nền tảng › CAP Theorem": {
-  "body": "Định lý **CAP** nói về một hệ thống lưu trữ phân tán: khi mạng giữa các node bị chia cắt (partition), bạn không thể vừa giữ **Consistency** vừa giữ **Availability**. Phải chọn một.\n\n- **Consistency (C)**: mọi lần đọc thấy dữ liệu ghi gần nhất (hoặc báo lỗi), như thể chỉ có một bản dữ liệu.\n- **Availability (A)**: mọi request tới node còn sống đều nhận được phản hồi (không lỗi), dù có thể là dữ liệu cũ.\n- **Partition tolerance (P)**: hệ thống vẫn chạy khi một số thông điệp giữa các node bị mất hoặc trễ.\n\n### Vì sao hay bị hiểu sai\nCách nói \"chọn 2 trong 3\" dễ gây hiểu nhầm. Trong hệ phân tán thực tế, partition là thứ không thể loại trừ (mạng luôn có thể đứt), nên P gần như mặc định. Lựa chọn thật sự xảy ra **khi có partition**: ưu tiên C (từ chối hoặc chặn thao tác ở phía thiểu số để khỏi trả dữ liệu sai) hay ưu tiên A (vẫn trả lời, chấp nhận dữ liệu có thể cũ rồi đồng bộ sau). Khi mạng bình thường, bạn có thể có cả hai.\n\n### Ý chính\n- **CP**: ưu tiên đúng. Ví dụ số dư tài khoản, tồn kho cuối cùng, khóa phân tán. Chấp nhận có lúc từ chối phục vụ.\n- **AP**: ưu tiên luôn trả lời. Ví dụ bảng tin, đếm lượt xem, giỏ hàng. Chấp nhận dữ liệu lệch tạm thời (eventual consistency).\n- CAP chỉ nói về lúc có partition; trong điều kiện bình thường còn đánh đổi giữa latency và consistency.\n- Chữ \"Consistency\" trong CAP là tính tuyến tính (linearizability), khác với chữ C trong ACID của giao dịch.\n\n### Lỗi hay gặp\n- Nói \"MongoDB là CP, Cassandra là AP\" như nhãn cố định: nhiều hệ cho cấu hình mức nhất quán theo từng truy vấn.\n- Nghĩ rằng chọn AP nghĩa là dữ liệu sẽ sai mãi: thường chỉ là lệch tạm thời rồi hội tụ.\n\n### Tự kiểm tra\n- Hai trung tâm dữ liệu mất liên lạc với nhau. Hệ thống đặt vé xem phim nên chọn C hay A, vì sao?\n- Vì sao nói \"partition tolerance không phải lựa chọn\"?",
+  "body": "Định lý **CAP** nói về một hệ thống lưu trữ phân tán: khi mạng giữa các node bị chia cắt (partition), bạn không thể vừa giữ **Consistency** vừa giữ **Availability**. Phải chọn một.\n\n- **Consistency (C)**: mọi lần đọc thấy dữ liệu ghi gần nhất (hoặc báo lỗi), như thể chỉ có một bản dữ liệu.\n- **Availability (A)**: mọi request tới node còn sống đều nhận được phản hồi (không lỗi), dù có thể là dữ liệu cũ.\n- **Partition tolerance (P)**: hệ thống vẫn chạy khi một số thông điệp giữa các node bị mất hoặc trễ.\n\n### Vì sao hay bị hiểu sai\nCách nói \"chọn 2 trong 3\" dễ gây hiểu nhầm. Trong hệ phân tán thực tế, partition là thứ không thể loại trừ (mạng luôn có thể đứt), nên P gần như mặc định. Lựa chọn thật sự xảy ra **khi có partition**: ưu tiên C (từ chối hoặc chặn thao tác ở phía thiểu số để khỏi trả dữ liệu sai) hay ưu tiên A (vẫn trả lời, chấp nhận dữ liệu có thể cũ rồi đồng bộ sau). Khi mạng bình thường, bạn có thể có cả hai.\n\n### Ý chính\n- **CP**: ưu tiên đúng. Ví dụ số dư tài khoản, tồn kho cuối cùng, khoá phân tán. Chấp nhận có lúc từ chối phục vụ.\n- **AP**: ưu tiên luôn trả lời. Ví dụ bảng tin, đếm lượt xem, giỏ hàng. Chấp nhận dữ liệu lệch tạm thời (eventual consistency).\n- CAP chỉ nói về lúc có partition; trong điều kiện bình thường còn đánh đổi giữa latency và consistency.\n- Chữ \"Consistency\" trong CAP là tính tuyến tính (linearizability), khác với chữ C trong ACID của giao dịch.\n\n### Lỗi hay gặp\n- Nói \"MongoDB là CP, Cassandra là AP\" như nhãn cố định: nhiều hệ cho cấu hình mức nhất quán theo từng truy vấn.\n- Nghĩ rằng chọn AP nghĩa là dữ liệu sẽ sai mãi: thường chỉ là lệch tạm thời rồi hội tụ.\n\n### Tự kiểm tra\n- Hai trung tâm dữ liệu mất liên lạc với nhau. Hệ thống đặt vé xem phim nên chọn C hay A, vì sao?\n- Vì sao nói \"partition tolerance không phải lựa chọn\"?",
   "lessons": [
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-7-1-nosql-distributed",
@@ -131,7 +143,7 @@
   ]
  },
  "Nền tảng › Bảo mật trong System Design": {
-  "body": "Bảo mật trong thiết kế hệ thống nghĩa là coi an toàn là một yêu cầu kiến trúc ngay từ đầu, không phải lớp sơn thêm vào cuối. Vá một lỗ hổng ở tầng code dễ hơn vá một kiến trúc mà mọi dịch vụ đều tin nhau vô điều kiện.\n\n### Vì sao cần biết\nKhi hệ thống tách thành nhiều thành phần (client, API, database, hàng đợi, dịch vụ bên thứ ba), mỗi ranh giới là một chỗ kẻ tấn công có thể thử. Câu hỏi thiết kế không phải \"có an toàn không\" mà là \"nếu một lớp bị phá thì lớp tiếp theo có chặn được không\".\n\n### Ý chính\n- **Least privilege**: mỗi người dùng, dịch vụ, tài khoản database chỉ có đúng quyền cần dùng. Dịch vụ chỉ đọc không cần quyền ghi.\n- **Defense in depth**: nhiều lớp bảo vệ độc lập (tường lửa, xác thực, phân quyền, kiểm tra đầu vào, mã hóa, giám sát) để một lớp thủng không đủ để mất hết.\n- **Xác thực (authentication) và phân quyền (authorization)** là hai việc khác nhau. Phải kiểm quyền trên từng đối tượng được truy cập, không chỉ kiểm \"đã đăng nhập chưa\" (lỗi BOLA nằm trong danh sách OWASP API Top 10).\n- **Mã hóa**: dữ liệu khi truyền (TLS) và khi lưu (at rest); mật khẩu phải băm bằng thuật toán chậm có muối, không bao giờ lưu dạng thô.\n- **Không tin đầu vào**: kiểm tra, giới hạn kích thước, dùng truy vấn tham số hóa để tránh injection.\n- **Giới hạn tần suất (rate limit)** và giám sát/ghi log để phát hiện lạm dụng.\n- Bí mật (khóa API, mật khẩu DB) để trong cấu hình/secret manager, không nằm trong mã nguồn.\n\n### Lỗi hay gặp\n- Chỉ bảo vệ cổng vào ngoài cùng, bên trong mọi dịch vụ gọi nhau không cần xác thực.\n- Tin vào việc client đã kiểm tra dữ liệu.\n- Ghi log dữ liệu nhạy cảm (token, số thẻ).\n\n### Tự kiểm tra\n- \"Defense in depth\" khác gì với việc đặt một tường lửa thật mạnh?\n- Người dùng A sửa id trong URL để xem đơn hàng của B và thấy được. Thiếu cơ chế nào?",
+  "body": "Bảo mật trong thiết kế hệ thống nghĩa là coi an toàn là một yêu cầu kiến trúc ngay từ đầu, không phải lớp sơn thêm vào cuối. Vá một lỗ hổng ở tầng code dễ hơn vá một kiến trúc mà mọi dịch vụ đều tin nhau vô điều kiện.\n\n### Vì sao cần biết\nKhi hệ thống tách thành nhiều thành phần (client, API, database, hàng đợi, dịch vụ bên thứ ba), mỗi ranh giới là một chỗ kẻ tấn công có thể thử. Câu hỏi thiết kế không phải \"có an toàn không\" mà là \"nếu một lớp bị phá thì lớp tiếp theo có chặn được không\".\n\n### Ý chính\n- **Least privilege**: mỗi người dùng, dịch vụ, tài khoản database chỉ có đúng quyền cần dùng. Dịch vụ chỉ đọc không cần quyền ghi.\n- **Defense in depth**: nhiều lớp bảo vệ độc lập (tường lửa, xác thực, phân quyền, kiểm tra đầu vào, mã hoá, giám sát) để một lớp thủng không đủ để mất hết.\n- **Xác thực (authentication) và phân quyền (authorization)** là hai việc khác nhau. Phải kiểm quyền trên từng đối tượng được truy cập, không chỉ kiểm \"đã đăng nhập chưa\" (lỗi BOLA nằm trong danh sách OWASP API Top 10).\n- **Mã hoá**: dữ liệu khi truyền (TLS) và khi lưu (at rest); mật khẩu phải băm bằng thuật toán chậm có muối, không bao giờ lưu dạng thô.\n- **Không tin đầu vào**: kiểm tra, giới hạn kích thước, dùng truy vấn tham số hoá để tránh injection.\n- **Giới hạn tần suất (rate limit)** và giám sát/ghi log để phát hiện lạm dụng.\n- Bí mật (khoá API, mật khẩu DB) để trong cấu hình/secret manager, không nằm trong mã nguồn.\n\n### Lỗi hay gặp\n- Chỉ bảo vệ cổng vào ngoài cùng, bên trong mọi dịch vụ gọi nhau không cần xác thực.\n- Tin vào việc client đã kiểm tra dữ liệu.\n- Ghi log dữ liệu nhạy cảm (token, số thẻ).\n\n### Tự kiểm tra\n- \"Defense in depth\" khác gì với việc đặt một tường lửa thật mạnh?\n- Người dùng A sửa id trong URL để xem đơn hàng của B và thấy được. Thiếu cơ chế nào?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc",
@@ -218,7 +230,7 @@
   ]
  },
  "Consistency & Availability Patterns › Fail-over & Replication": {
-  "body": "**Replication** là giữ nhiều bản sao dữ liệu trên nhiều máy. **Fail-over** là tự động (hoặc thủ công) chuyển vai trò sang một máy dự phòng khi máy chính hỏng. Hai khái niệm đi cùng nhau để có độ sẵn sàng cao và để đọc được nhiều hơn.\n\n### Hai cách bố trí thường gặp\n- **Active-passive (primary-replica)**: một máy nhận ghi, các bản sao chỉ đọc và nhận thay đổi từ máy chính. Máy chính chết thì một bản sao được \"thăng cấp\". Đơn giản, hay dùng với PostgreSQL và Redis (Sentinel).\n- **Active-active**: nhiều máy cùng nhận ghi; phải xử lý xung đột khi hai bên sửa cùng dữ liệu. Phức tạp hơn nhiều.\n\n### Ý chính\n- Nhân bản thường **bất đồng bộ**: máy chính xác nhận ghi trước khi bản sao kịp nhận. Nếu máy chính chết đúng lúc đó, những lượt ghi chưa kịp sang bản sao có thể mất. Nhân bản đồng bộ tránh được điều này nhưng làm ghi chậm hơn.\n- Có độ trễ nhân bản (replication lag): đọc từ bản sao có thể thấy dữ liệu cũ.\n- Fail-over cần cơ chế phát hiện lỗi (heartbeat) và bầu máy mới; nếu làm không khéo sẽ xảy ra **split-brain**, tức là hai máy cùng tin mình là chính và cùng nhận ghi.\n- Bản sao không thay thế sao lưu: xóa nhầm dữ liệu cũng bị nhân bản sang mọi nơi.\n\n### Lỗi hay gặp\n- Không bao giờ diễn tập fail-over rồi phát hiện nó hỏng đúng lúc sự cố thật.\n- Tin rằng có bản sao nghĩa là không mất dữ liệu.\n\n### Tự kiểm tra\n- Vì sao nhân bản bất đồng bộ có thể làm mất dữ liệu khi fail-over?",
+  "body": "**Replication** là giữ nhiều bản sao dữ liệu trên nhiều máy. **Fail-over** là tự động (hoặc thủ công) chuyển vai trò sang một máy dự phòng khi máy chính hỏng. Hai khái niệm đi cùng nhau để có độ sẵn sàng cao và để đọc được nhiều hơn.\n\n### Hai cách bố trí thường gặp\n- **Active-passive (primary-replica)**: một máy nhận ghi, các bản sao chỉ đọc và nhận thay đổi từ máy chính. Máy chính chết thì một bản sao được \"thăng cấp\". Đơn giản, hay dùng với PostgreSQL và Redis (Sentinel).\n- **Active-active**: nhiều máy cùng nhận ghi; phải xử lý xung đột khi hai bên sửa cùng dữ liệu. Phức tạp hơn nhiều.\n\n### Ý chính\n- Nhân bản thường **bất đồng bộ**: máy chính xác nhận ghi trước khi bản sao kịp nhận. Nếu máy chính chết đúng lúc đó, những lượt ghi chưa kịp sang bản sao có thể mất. Nhân bản đồng bộ tránh được điều này nhưng làm ghi chậm hơn.\n- Có độ trễ nhân bản (replication lag): đọc từ bản sao có thể thấy dữ liệu cũ.\n- Fail-over cần cơ chế phát hiện lỗi (heartbeat) và bầu máy mới; nếu làm không khéo sẽ xảy ra **split-brain**, tức là hai máy cùng tin mình là chính và cùng nhận ghi.\n- Bản sao không thay thế sao lưu: xoá nhầm dữ liệu cũng bị nhân bản sang mọi nơi.\n\n### Lỗi hay gặp\n- Không bao giờ diễn tập fail-over rồi phát hiện nó hỏng đúng lúc sự cố thật.\n- Tin rằng có bản sao nghĩa là không mất dữ liệu.\n\n### Tự kiểm tra\n- Vì sao nhân bản bất đồng bộ có thể làm mất dữ liệu khi fail-over?",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
@@ -305,7 +317,7 @@
   ]
  },
  "DNS & CDN › Content Delivery Network (Push/Pull CDN)": {
-  "body": "**CDN (Content Delivery Network)** là mạng lưới server đặt ở nhiều nơi trên thế giới (gọi là edge hoặc PoP), lưu bản sao của nội dung tĩnh như ảnh, CSS, JavaScript, video để phục vụ người dùng từ điểm gần nhất thay vì từ server gốc (origin) ở xa.\n\n### Vì sao cần biết\nÁnh sáng đi qua cáp quang cũng mất thời gian: người dùng ở Việt Nam kéo ảnh từ server ở Mỹ chịu hàng trăm mili giây mỗi vòng đi về. CDN rút ngắn quãng đường đó, giảm tải cho origin và hấp thụ lượng truy cập đột biến.\n\n### Hai mô hình nạp nội dung\n- **Pull CDN**: CDN tự lấy nội dung từ origin ở lần request đầu tiên (cache miss), rồi giữ lại. Dễ dùng nhất.\n- **Push CDN**: bạn chủ động đẩy nội dung lên CDN khi có cập nhật. Kiểm soát chặt hơn, hợp với nội dung ít đổi.\n\n### Ý chính\n- Điều khiển bằng header như `Cache-Control` (max-age, public/private) và `ETag`.\n- Khóa cache thường gồm URL đầy đủ (kể cả query), nên `?v=1` và `?v=2` là hai mục riêng.\n- Cách làm hiệu quả: đặt tên file kèm mã băm nội dung (`app.3f9a1c.js`), cache gần như vĩnh viễn, muốn cập nhật thì đổi tên file.\n- Không phải gì cũng nên cache: dữ liệu cá nhân hóa hoặc nhạy cảm cần `private` hay `no-store`.\n- Làm mới (invalidate/purge) bản cache cũ là phần khó nhất.\n\n### Lỗi hay gặp\n- Cache nhầm nội dung riêng tư của một người rồi phục vụ cho người khác.\n- Đặt TTL dài cho file không có hash trong tên rồi không cập nhật được.\n- Quên rằng CDN thường cũng đứng làm lớp chịu tải và chống DDoS cơ bản.\n\n### Tự kiểm tra\n- Vì sao file JavaScript có hash trong tên có thể cache một năm mà vẫn cập nhật được?",
+  "body": "**CDN (Content Delivery Network)** là mạng lưới server đặt ở nhiều nơi trên thế giới (gọi là edge hoặc PoP), lưu bản sao của nội dung tĩnh như ảnh, CSS, JavaScript, video để phục vụ người dùng từ điểm gần nhất thay vì từ server gốc (origin) ở xa.\n\n### Vì sao cần biết\nÁnh sáng đi qua cáp quang cũng mất thời gian: người dùng ở Việt Nam kéo ảnh từ server ở Mỹ chịu hàng trăm mili giây mỗi vòng đi về. CDN rút ngắn quãng đường đó, giảm tải cho origin và hấp thụ lượng truy cập đột biến.\n\n### Hai mô hình nạp nội dung\n- **Pull CDN**: CDN tự lấy nội dung từ origin ở lần request đầu tiên (cache miss), rồi giữ lại. Dễ dùng nhất.\n- **Push CDN**: bạn chủ động đẩy nội dung lên CDN khi có cập nhật. Kiểm soát chặt hơn, hợp với nội dung ít đổi.\n\n### Ý chính\n- Điều khiển bằng header như `Cache-Control` (max-age, public/private) và `ETag`.\n- Khoá cache thường gồm URL đầy đủ (kể cả query), nên `?v=1` và `?v=2` là hai mục riêng.\n- Cách làm hiệu quả: đặt tên file kèm mã băm nội dung (`app.3f9a1c.js`), cache gần như vĩnh viễn, muốn cập nhật thì đổi tên file.\n- Không phải gì cũng nên cache: dữ liệu cá nhân hoá hoặc nhạy cảm cần `private` hay `no-store`.\n- Làm mới (invalidate/purge) bản cache cũ là phần khó nhất.\n\n### Lỗi hay gặp\n- Cache nhầm nội dung riêng tư của một người rồi phục vụ cho người khác.\n- Đặt TTL dài cho file không có hash trong tên rồi không cập nhật được.\n- Quên rằng CDN thường cũng đứng làm lớp chịu tải và chống DDoS cơ bản.\n\n### Tự kiểm tra\n- Vì sao file JavaScript có hash trong tên có thể cache một năm mà vẫn cập nhật được?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
@@ -334,7 +346,7 @@
   ]
  },
  "DNS & CDN › CDN đẩy (Push CDN)": {
-  "body": "Với **Push CDN**, chính bạn chịu trách nhiệm đưa nội dung lên CDN: mỗi khi có file mới hoặc file đổi, hệ thống của bạn tải (upload) nó lên các edge, rồi mới trỏ người dùng tới đó.\n\n### Khi nào hợp\n- Nội dung ít đổi, kích thước lớn, và bạn biết trước nó sẽ được dùng: bản cài đặt, gói tài nguyên game, video đã xử lý xong, trang tĩnh xuất bản.\n- Bạn muốn kiểm soát chính xác lúc nào nội dung có mặt và phiên bản nào, thay vì để người dùng đầu tiên gánh độ trễ của cache miss.\n\n### Ý chính\n- Ưu điểm: origin ít bị gọi (nội dung đã nằm sẵn trên CDN), không có cú \"miss lạnh\" cho người dùng đầu tiên, kiểm soát phiên bản rõ ràng.\n- Nhược điểm: phải tự viết quy trình đẩy lên và dọn dẹp; nếu đẩy nội dung ít ai xem thì tốn chỗ lưu trữ (và tiền) vô ích; dễ lệch giữa nguồn và bản trên CDN nếu quy trình lỗi.\n- Thực hành tốt là dùng tên file bất biến có hash để mỗi phiên bản là một đường dẫn riêng, tránh phải xóa cache.\n\n### Lỗi hay gặp\n- Quên bước dọn file cũ, lưu trữ phình dần.\n- Cập nhật ghi đè cùng tên file mà CDN vẫn phục vụ bản cũ do còn cache ở edge.\n\n### Tự kiểm tra\n- Một trang tải ứng dụng chỉ đổi 2 lần mỗi năm với file 500 MB: push hay pull hợp hơn, vì sao?",
+  "body": "Với **Push CDN**, chính bạn chịu trách nhiệm đưa nội dung lên CDN: mỗi khi có file mới hoặc file đổi, hệ thống của bạn tải (upload) nó lên các edge, rồi mới trỏ người dùng tới đó.\n\n### Khi nào hợp\n- Nội dung ít đổi, kích thước lớn, và bạn biết trước nó sẽ được dùng: bản cài đặt, gói tài nguyên game, video đã xử lý xong, trang tĩnh xuất bản.\n- Bạn muốn kiểm soát chính xác lúc nào nội dung có mặt và phiên bản nào, thay vì để người dùng đầu tiên gánh độ trễ của cache miss.\n\n### Ý chính\n- Ưu điểm: origin ít bị gọi (nội dung đã nằm sẵn trên CDN), không có cú \"miss lạnh\" cho người dùng đầu tiên, kiểm soát phiên bản rõ ràng.\n- Nhược điểm: phải tự viết quy trình đẩy lên và dọn dẹp; nếu đẩy nội dung ít ai xem thì tốn chỗ lưu trữ (và tiền) vô ích; dễ lệch giữa nguồn và bản trên CDN nếu quy trình lỗi.\n- Thực hành tốt là dùng tên file bất biến có hash để mỗi phiên bản là một đường dẫn riêng, tránh phải xoá cache.\n\n### Lỗi hay gặp\n- Quên bước dọn file cũ, lưu trữ phình dần.\n- Cập nhật ghi đè cùng tên file mà CDN vẫn phục vụ bản cũ do còn cache ở edge.\n\n### Tự kiểm tra\n- Một trang tải ứng dụng chỉ đổi 2 lần mỗi năm với file 500 MB: push hay pull hợp hơn, vì sao?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
@@ -351,7 +363,7 @@
   ]
  },
  "DNS & CDN › CDN kéo (Pull CDN)": {
-  "body": "Với **Pull CDN**, bạn không đẩy gì cả. Bạn chỉ trỏ CDN về origin của mình; lần đầu có người xin một file, edge thấy chưa có (cache miss), tự kéo (pull) từ origin về, lưu lại theo TTL, và những người sau được phục vụ ngay từ edge.\n\n### Khi nào hợp\nTrang web và API có nhiều nội dung, tần suất truy cập không đều, hoặc thay đổi thường xuyên: ảnh sản phẩm, bài viết, file tĩnh của ứng dụng. Bạn không cần biết trước file nào sẽ được dùng.\n\n### Ý chính\n- Ưu điểm: gần như không phải làm gì thêm, chỉ lưu những thứ thực sự được xem, dễ triển khai.\n- Nhược điểm: người dùng đầu tiên (hoặc đầu tiên sau khi hết hạn) chịu độ trễ đầy đủ của cache miss; nếu nhiều edge cùng miss một lúc, origin có thể bị dồn tải. Một số CDN có tính năng gộp request miss lại (request collapsing) hay lớp cache trung gian để giảm hiện tượng này.\n- TTL quyết định độ tươi: ngắn thì tươi nhưng origin chịu nhiều tải hơn; dài thì ngược lại.\n- Header của origin (`Cache-Control`, `Vary`) điều khiển hành vi; proxy ở giữa có thể vô tình ghi đè chúng.\n\n### Lỗi hay gặp\n- Origin không gửi header cache, CDN dùng mặc định không như ý.\n- Cho phép query string tùy ý vào khóa cache khiến mỗi giá trị lạ tạo một mục mới và làm loãng tỉ lệ hit.\n- Quên `Vary` nên phục vụ nhầm bản nén hoặc ngôn ngữ.\n\n### Tự kiểm tra\n- Vì sao một đợt tăng đột biến truy cập vào file chưa từng được cache vẫn có thể gây tải lên origin?",
+  "body": "Với **Pull CDN**, bạn không đẩy gì cả. Bạn chỉ trỏ CDN về origin của mình; lần đầu có người xin một file, edge thấy chưa có (cache miss), tự kéo (pull) từ origin về, lưu lại theo TTL, và những người sau được phục vụ ngay từ edge.\n\n### Khi nào hợp\nTrang web và API có nhiều nội dung, tần suất truy cập không đều, hoặc thay đổi thường xuyên: ảnh sản phẩm, bài viết, file tĩnh của ứng dụng. Bạn không cần biết trước file nào sẽ được dùng.\n\n### Ý chính\n- Ưu điểm: gần như không phải làm gì thêm, chỉ lưu những thứ thực sự được xem, dễ triển khai.\n- Nhược điểm: người dùng đầu tiên (hoặc đầu tiên sau khi hết hạn) chịu độ trễ đầy đủ của cache miss; nếu nhiều edge cùng miss một lúc, origin có thể bị dồn tải. Một số CDN có tính năng gộp request miss lại (request collapsing) hay lớp cache trung gian để giảm hiện tượng này.\n- TTL quyết định độ tươi: ngắn thì tươi nhưng origin chịu nhiều tải hơn; dài thì ngược lại.\n- Header của origin (`Cache-Control`, `Vary`) điều khiển hành vi; proxy ở giữa có thể vô tình ghi đè chúng.\n\n### Lỗi hay gặp\n- Origin không gửi header cache, CDN dùng mặc định không như ý.\n- Cho phép query string tuỳ ý vào khoá cache khiến mỗi giá trị lạ tạo một mục mới và làm loãng tỉ lệ hit.\n- Quên `Vary` nên phục vụ nhầm bản nén hoặc ngôn ngữ.\n\n### Tự kiểm tra\n- Vì sao một đợt tăng đột biến truy cập vào file chưa từng được cache vẫn có thể gây tải lên origin?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
@@ -374,7 +386,7 @@
   ]
  },
  "Load Balancer › Load Balancer vs Reverse Proxy": {
-  "body": "**Reverse proxy** là một server đứng trước các server ứng dụng, nhận request thay cho chúng rồi chuyển tiếp. Client chỉ thấy proxy, không biết (và không cần biết) có bao nhiêu server phía sau. **Load balancer** là một vai trò cụ thể: chia request tới nhiều server phía sau để dàn tải và loại bỏ server hỏng.\n\nNói gọn: load balancer luôn là một loại reverse proxy (hoặc làm việc ở tầng thấp hơn), nhưng reverse proxy không nhất thiết cân bằng tải. Một reverse proxy trước một server duy nhất vẫn hữu ích.\n\n### Reverse proxy làm được gì\n- **Kết thúc TLS (TLS termination)**: giải mã HTTPS tại proxy, server phía sau nói HTTP thường.\n- **Cache** phản hồi, **nén** dữ liệu, phục vụ file tĩnh.\n- **Che giấu hạ tầng**: ẩn địa chỉ thật của server, bảo vệ khỏi truy cập trực tiếp.\n- **Định tuyến theo đường dẫn hoặc host**: `/api` tới dịch vụ này, `/` tới dịch vụ kia.\n- Giới hạn tần suất, thêm header, ghi log tập trung.\n\n### Ý chính\n- Load balancer: tập trung vào phân phối tải và kiểm tra sức khỏe backend.\n- Reverse proxy: tập trung vào xử lý request/response ở rìa. Nginx, HAProxy, Envoy thường kiêm cả hai.\n- Cả hai đều là điểm trung tâm: nếu chỉ có một proxy thì nó thành single point of failure; thường chạy nhiều proxy với IP ảo hoặc DNS.\n\n### Lỗi hay gặp\n- Quên chuyển địa chỉ IP thật của client qua header (như `X-Forwarded-For`) nên log toàn thấy IP của proxy.\n- Timeout của proxy ngắn hơn thời gian xử lý của backend, trả 504 dù backend vẫn đang làm.\n\n### Tự kiểm tra\n- Một reverse proxy trước đúng một server có lợi gì?\n- Vì sao cần cấu hình `X-Forwarded-For`?",
+  "body": "**Reverse proxy** là một server đứng trước các server ứng dụng, nhận request thay cho chúng rồi chuyển tiếp. Client chỉ thấy proxy, không biết (và không cần biết) có bao nhiêu server phía sau. **Load balancer** là một vai trò cụ thể: chia request tới nhiều server phía sau để dàn tải và loại bỏ server hỏng.\n\nNói gọn: load balancer luôn là một loại reverse proxy (hoặc làm việc ở tầng thấp hơn), nhưng reverse proxy không nhất thiết cân bằng tải. Một reverse proxy trước một server duy nhất vẫn hữu ích.\n\n### Reverse proxy làm được gì\n- **Kết thúc TLS (TLS termination)**: giải mã HTTPS tại proxy, server phía sau nói HTTP thường.\n- **Cache** phản hồi, **nén** dữ liệu, phục vụ file tĩnh.\n- **Che giấu hạ tầng**: ẩn địa chỉ thật của server, bảo vệ khỏi truy cập trực tiếp.\n- **Định tuyến theo đường dẫn hoặc host**: `/api` tới dịch vụ này, `/` tới dịch vụ kia.\n- Giới hạn tần suất, thêm header, ghi log tập trung.\n\n### Ý chính\n- Load balancer: tập trung vào phân phối tải và kiểm tra sức khoẻ backend.\n- Reverse proxy: tập trung vào xử lý request/response ở rìa. Nginx, HAProxy, Envoy thường kiêm cả hai.\n- Cả hai đều là điểm trung tâm: nếu chỉ có một proxy thì nó thành single point of failure; thường chạy nhiều proxy với IP ảo hoặc DNS.\n\n### Lỗi hay gặp\n- Quên chuyển địa chỉ IP thật của client qua header (như `X-Forwarded-For`) nên log toàn thấy IP của proxy.\n- Timeout của proxy ngắn hơn thời gian xử lý của backend, trả 504 dù backend vẫn đang làm.\n\n### Tự kiểm tra\n- Một reverse proxy trước đúng một server có lợi gì?\n- Vì sao cần cấu hình `X-Forwarded-For`?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
@@ -409,7 +421,7 @@
   ]
  },
  "Load Balancer › Layer 4 vs Layer 7 Load Balancing": {
-  "body": "Load balancer có thể làm việc ở hai tầng của mô hình mạng, và tầng quyết định nó \"nhìn thấy\" gì.\n\n- **Layer 4 (tầng giao vận)**: quyết định dựa trên địa chỉ IP và cổng TCP/UDP. Nó không đọc nội dung HTTP, chỉ chuyển các gói/kết nối tới backend. Rất nhanh, tốn ít tài nguyên, dùng được cho mọi giao thức dựa trên TCP/UDP (cơ sở dữ liệu, game, MQTT).\n- **Layer 7 (tầng ứng dụng)**: giải mã và đọc HTTP, nên có thể định tuyến theo đường dẫn, host, header, cookie; chèn header; kết thúc TLS; nén; chặn theo quy tắc. Linh hoạt hơn nhưng tốn CPU hơn và phải hiểu giao thức.\n\n### Ví dụ\n- Muốn gửi `/api/*` tới cụm API và `/static/*` tới cụm file tĩnh, hoặc giữ một người dùng luôn về cùng backend theo cookie: cần L7.\n- Muốn cân bằng hàng chục nghìn kết nối TCP tới cụm cơ sở dữ liệu hay broker với độ trễ tối thiểu: L4 phù hợp.\n\n### Ý chính\n- L4 nhanh và đơn giản nhưng \"mù\" nội dung; L7 thông minh nhưng đắt hơn.\n- Thường kết hợp: L4 phía ngoài chia tải cho một đội L7 phía sau.\n- Với HTTPS, L7 phải giữ chứng chỉ để giải mã; L4 có thể chuyển tiếp nguyên dạng mã hóa (TLS passthrough).\n- Cả hai đều cần kiểm tra sức khỏe backend để ngừng gửi tải tới máy hỏng.\n\n### Lỗi hay gặp\n- Dùng L4 rồi mong định tuyến theo URL.\n- Dùng L7 cho lưu lượng không phải HTTP.\n\n### Tự kiểm tra\n- Bạn cần đưa cùng một người dùng về đúng một server dựa trên cookie phiên: dùng tầng nào?",
+  "body": "Load balancer có thể làm việc ở hai tầng của mô hình mạng, và tầng quyết định nó \"nhìn thấy\" gì.\n\n- **Layer 4 (tầng giao vận)**: quyết định dựa trên địa chỉ IP và cổng TCP/UDP. Nó không đọc nội dung HTTP, chỉ chuyển các gói/kết nối tới backend. Rất nhanh, tốn ít tài nguyên, dùng được cho mọi giao thức dựa trên TCP/UDP (cơ sở dữ liệu, game, MQTT).\n- **Layer 7 (tầng ứng dụng)**: giải mã và đọc HTTP, nên có thể định tuyến theo đường dẫn, host, header, cookie; chèn header; kết thúc TLS; nén; chặn theo quy tắc. Linh hoạt hơn nhưng tốn CPU hơn và phải hiểu giao thức.\n\n### Ví dụ\n- Muốn gửi `/api/*` tới cụm API và `/static/*` tới cụm file tĩnh, hoặc giữ một người dùng luôn về cùng backend theo cookie: cần L7.\n- Muốn cân bằng hàng chục nghìn kết nối TCP tới cụm cơ sở dữ liệu hay broker với độ trễ tối thiểu: L4 phù hợp.\n\n### Ý chính\n- L4 nhanh và đơn giản nhưng \"mù\" nội dung; L7 thông minh nhưng đắt hơn.\n- Thường kết hợp: L4 phía ngoài chia tải cho một đội L7 phía sau.\n- Với HTTPS, L7 phải giữ chứng chỉ để giải mã; L4 có thể chuyển tiếp nguyên dạng mã hoá (TLS passthrough).\n- Cả hai đều cần kiểm tra sức khoẻ backend để ngừng gửi tải tới máy hỏng.\n\n### Lỗi hay gặp\n- Dùng L4 rồi mong định tuyến theo URL.\n- Dùng L7 cho lưu lượng không phải HTTP.\n\n### Tự kiểm tra\n- Bạn cần đưa cùng một người dùng về đúng một server dựa trên cookie phiên: dùng tầng nào?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
@@ -426,7 +438,7 @@
   ]
  },
  "Load Balancer › Horizontal vs Vertical Scaling": {
-  "body": "Có hai cách để hệ thống chịu thêm tải.\n\n- **Vertical scaling (scale up)**: nâng cấp máy hiện có, thêm CPU, RAM, ổ đĩa nhanh hơn.\n- **Horizontal scaling (scale out)**: thêm nhiều máy và chia tải giữa chúng.\n\n### So sánh\n**Vertical** đơn giản nhất: không phải đổi kiến trúc, không cần phân tán dữ liệu. Nhưng có trần (máy to nhất cũng có giới hạn), giá tăng nhanh hơn tuyến tính ở phần cao cấp, và vẫn là một điểm hỏng duy nhất, nâng cấp thường phải tắt máy.\n\n**Horizontal** gần như không có trần và cho độ sẵn sàng tốt hơn (một máy chết, các máy khác vẫn chạy). Nhưng đòi hỏi thiết kế: cần load balancer, và ứng dụng nên **stateless** (không giữ trạng thái người dùng trong RAM của một máy).\n\n### Điều kiện để scale ngang\n- Phiên đăng nhập dùng token tự chứa (như JWT) hoặc lưu ở kho dùng chung (Redis), không ở bộ nhớ từng server.\n- Giới hạn tần suất, khóa phân tán, idempotency key phải dùng chung giữa các instance, nếu không mỗi máy đếm riêng và các cơ chế này bị sai.\n- File tải lên không lưu trên đĩa của một máy mà đưa vào object storage.\n- Tầng database thường là chỗ khó scale ngang nhất, cần nhân bản và phân mảnh.\n\n### Lỗi hay gặp\n- Thêm máy mà server vẫn giữ session trong RAM, người dùng bị đá ra khi request rơi vào máy khác.\n- Scale ngang tầng ứng dụng trong khi nút thắt thật là một database duy nhất.\n\n### Tự kiểm tra\n- Vì sao một bộ đếm giới hạn tần suất lưu trong bộ nhớ từng máy cho kết quả sai khi có nhiều instance?\n- Khi nào vertical scaling vẫn là lựa chọn hợp lý?",
+  "body": "Có hai cách để hệ thống chịu thêm tải.\n\n- **Vertical scaling (scale up)**: nâng cấp máy hiện có, thêm CPU, RAM, ổ đĩa nhanh hơn.\n- **Horizontal scaling (scale out)**: thêm nhiều máy và chia tải giữa chúng.\n\n### So sánh\n**Vertical** đơn giản nhất: không phải đổi kiến trúc, không cần phân tán dữ liệu. Nhưng có trần (máy to nhất cũng có giới hạn), giá tăng nhanh hơn tuyến tính ở phần cao cấp, và vẫn là một điểm hỏng duy nhất, nâng cấp thường phải tắt máy.\n\n**Horizontal** gần như không có trần và cho độ sẵn sàng tốt hơn (một máy chết, các máy khác vẫn chạy). Nhưng đòi hỏi thiết kế: cần load balancer, và ứng dụng nên **stateless** (không giữ trạng thái người dùng trong RAM của một máy).\n\n### Điều kiện để scale ngang\n- Phiên đăng nhập dùng token tự chứa (như JWT) hoặc lưu ở kho dùng chung (Redis), không ở bộ nhớ từng server.\n- Giới hạn tần suất, khoá phân tán, idempotency key phải dùng chung giữa các instance, nếu không mỗi máy đếm riêng và các cơ chế này bị sai.\n- File tải lên không lưu trên đĩa của một máy mà đưa vào object storage.\n- Tầng database thường là chỗ khó scale ngang nhất, cần nhân bản và phân mảnh.\n\n### Lỗi hay gặp\n- Thêm máy mà server vẫn giữ session trong RAM, người dùng bị đá ra khi request rơi vào máy khác.\n- Scale ngang tầng ứng dụng trong khi nút thắt thật là một database duy nhất.\n\n### Tự kiểm tra\n- Vì sao một bộ đếm giới hạn tần suất lưu trong bộ nhớ từng máy cho kết quả sai khi có nhiều instance?\n- Khi nào vertical scaling vẫn là lựa chọn hợp lý?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
@@ -455,7 +467,7 @@
   ]
  },
  "Load Balancer › Load Balancers": {
-  "body": "**Load balancer** nhận mọi request từ client và phân phối chúng tới một trong nhiều server backend, để không máy nào quá tải và để hệ thống vẫn chạy khi một vài máy hỏng.\n\n### Nó giải quyết gì\n- **Dàn tải**: tải chia đều (hoặc theo trọng số) cho nhiều máy.\n- **Độ sẵn sàng**: kiểm tra sức khỏe (health check) định kỳ; máy không phản hồi bị loại khỏi vòng cho đến khi hồi phục.\n- **Mở rộng linh hoạt**: thêm hoặc bớt backend mà client không hề hay biết.\n- Có thể kiêm kết thúc TLS, nén và giới hạn kết nối.\n\n### Phần cứng, phần mềm và dịch vụ đám mây\nCó thể là thiết bị chuyên dụng, phần mềm như Nginx/HAProxy/Envoy, hoặc dịch vụ quản lý của nhà cung cấp đám mây. Về nguyên lý như nhau.\n\n### Ý chính\n- Bản thân load balancer cũng có thể là điểm hỏng duy nhất; thường triển khai theo cặp active-passive hoặc nhiều bản sau một IP ảo/DNS.\n- **Health check bị động** (đếm lỗi thực của request) và **chủ động** (định kỳ gọi một endpoint kiểm tra) bổ trợ nhau.\n- Cần một cách để backend đang chết không nhận thêm request mới nhưng vẫn kịp xử lý nốt request đang chạy khi triển khai bản mới (connection draining).\n- Sticky session hoạt động được nhưng làm tải lệch; ưu tiên stateless.\n\n### Lỗi hay gặp\n- Health check chỉ kiểm tra \"process còn sống\" chứ không kiểm tra kết nối tới database.\n- Một backend chậm (chưa chết) vẫn nhận tải làm kéo chậm cả hệ thống nếu thuật toán chỉ là round robin.\n\n### Tự kiểm tra\n- Khi nào nên dùng health check chủ động thay vì chỉ bị động?\n- Làm sao triển khai bản mới mà không rớt request đang xử lý?",
+  "body": "**Load balancer** nhận mọi request từ client và phân phối chúng tới một trong nhiều server backend, để không máy nào quá tải và để hệ thống vẫn chạy khi một vài máy hỏng.\n\n### Nó giải quyết gì\n- **Dàn tải**: tải chia đều (hoặc theo trọng số) cho nhiều máy.\n- **Độ sẵn sàng**: kiểm tra sức khoẻ (health check) định kỳ; máy không phản hồi bị loại khỏi vòng cho đến khi hồi phục.\n- **Mở rộng linh hoạt**: thêm hoặc bớt backend mà client không hề hay biết.\n- Có thể kiêm kết thúc TLS, nén và giới hạn kết nối.\n\n### Phần cứng, phần mềm và dịch vụ đám mây\nCó thể là thiết bị chuyên dụng, phần mềm như Nginx/HAProxy/Envoy, hoặc dịch vụ quản lý của nhà cung cấp đám mây. Về nguyên lý như nhau.\n\n### Ý chính\n- Bản thân load balancer cũng có thể là điểm hỏng duy nhất; thường triển khai theo cặp active-passive hoặc nhiều bản sau một IP ảo/DNS.\n- **Health check bị động** (đếm lỗi thực của request) và **chủ động** (định kỳ gọi một endpoint kiểm tra) bổ trợ nhau.\n- Cần một cách để backend đang chết không nhận thêm request mới nhưng vẫn kịp xử lý nốt request đang chạy khi triển khai bản mới (connection draining).\n- Sticky session hoạt động được nhưng làm tải lệch; ưu tiên stateless.\n\n### Lỗi hay gặp\n- Health check chỉ kiểm tra \"process còn sống\" chứ không kiểm tra kết nối tới database.\n- Một backend chậm (chưa chết) vẫn nhận tải làm kéo chậm cả hệ thống nếu thuật toán chỉ là round robin.\n\n### Tự kiểm tra\n- Khi nào nên dùng health check chủ động thay vì chỉ bị động?\n- Làm sao triển khai bản mới mà không rớt request đang xử lý?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
@@ -490,7 +502,7 @@
   ]
  },
  "Load Balancer › Load Balancing Algorithms": {
-  "body": "Thuật toán cân bằng tải trả lời: với request này, chọn backend nào?\n\n- **Round Robin**: lần lượt từng máy theo vòng. Đơn giản, mặc định tốt khi các máy ngang nhau và request có chi phí tương đương.\n- **Weighted Round Robin**: như trên nhưng máy mạnh hơn nhận nhiều lượt hơn theo trọng số.\n- **Least Connections**: chọn máy đang có ít kết nối đang mở nhất. Hợp khi thời gian xử lý mỗi request chênh nhau nhiều (có request nặng, có request nhẹ).\n- **IP Hash / Consistent Hashing**: băm theo IP client (hoặc một khóa như user id) để cùng người dùng luôn về cùng backend. Hữu ích cho cache cục bộ hoặc phiên dính (sticky). Consistent hashing giúp khi thêm bớt máy chỉ một phần nhỏ khóa phải chuyển chỗ.\n- **Random / Power of two choices**: chọn ngẫu nhiên hai máy rồi lấy cái ít tải hơn; đơn giản mà cân bằng khá tốt.\n\n### Health check đi kèm thuật toán\nThuật toán tốt đến mấy cũng vô nghĩa nếu gửi request vào máy đã chết. Cần kiểm tra bị động (loại máy sau số lần lỗi liên tiếp) và/hoặc chủ động (gọi endpoint kiểm tra định kỳ).\n\n### Ý chính\n- Round robin ổn khi request đồng đều; least connections ổn khi request không đồng đều.\n- Hash theo khóa giúp \"tính dính\" nhưng làm tải có thể lệch (một khóa quá nóng).\n- Một thuật toán nào đó dồn cả lô request vào một máy có thể vẫn đúng với cấu hình của nó (ví dụ hash theo một khóa duy nhất); hãy hiểu nó đang băm theo cái gì.\n\n### Lỗi hay gặp\n- Dùng round robin khi có một vài request cực nặng, một máy bị kẹt trong khi máy khác nhàn rỗi.\n- Dùng IP hash sau một NAT lớn, nhiều người dùng chung một IP làm dồn tải.\n\n### Tự kiểm tra\n- Trường hợp nào least connections tốt hơn round robin?\n- Vì sao consistent hashing hữu ích khi thêm một máy cache vào cụm?",
+  "body": "Thuật toán cân bằng tải trả lời: với request này, chọn backend nào?\n\n- **Round Robin**: lần lượt từng máy theo vòng. Đơn giản, mặc định tốt khi các máy ngang nhau và request có chi phí tương đương.\n- **Weighted Round Robin**: như trên nhưng máy mạnh hơn nhận nhiều lượt hơn theo trọng số.\n- **Least Connections**: chọn máy đang có ít kết nối đang mở nhất. Hợp khi thời gian xử lý mỗi request chênh nhau nhiều (có request nặng, có request nhẹ).\n- **IP Hash / Consistent Hashing**: băm theo IP client (hoặc một khoá như user id) để cùng người dùng luôn về cùng backend. Hữu ích cho cache cục bộ hoặc phiên dính (sticky). Consistent hashing giúp khi thêm bớt máy chỉ một phần nhỏ khoá phải chuyển chỗ.\n- **Random / Power of two choices**: chọn ngẫu nhiên hai máy rồi lấy cái ít tải hơn; đơn giản mà cân bằng khá tốt.\n\n### Health check đi kèm thuật toán\nThuật toán tốt đến mấy cũng vô nghĩa nếu gửi request vào máy đã chết. Cần kiểm tra bị động (loại máy sau số lần lỗi liên tiếp) và/hoặc chủ động (gọi endpoint kiểm tra định kỳ).\n\n### Ý chính\n- Round robin ổn khi request đồng đều; least connections ổn khi request không đồng đều.\n- Hash theo khoá giúp \"tính dính\" nhưng làm tải có thể lệch (một khoá quá nóng).\n- Một thuật toán nào đó dồn cả lô request vào một máy có thể vẫn đúng với cấu hình của nó (ví dụ hash theo một khoá duy nhất); hãy hiểu nó đang băm theo cái gì.\n\n### Lỗi hay gặp\n- Dùng round robin khi có một vài request cực nặng, một máy bị kẹt trong khi máy khác nhàn rỗi.\n- Dùng IP hash sau một NAT lớn, nhiều người dùng chung một IP làm dồn tải.\n\n### Tự kiểm tra\n- Trường hợp nào least connections tốt hơn round robin?\n- Vì sao consistent hashing hữu ích khi thêm một máy cache vào cụm?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
@@ -552,7 +564,7 @@
   ]
  },
  "Kiến trúc ứng dụng › Service Discovery": {
-  "body": "**Service discovery** là cơ chế để một dịch vụ tìm ra địa chỉ (IP và cổng) của dịch vụ khác trong môi trường mà địa chỉ liên tục thay đổi: container được tạo và hủy, tự động scale ra thêm bản sao, chuyển node.\n\nNếu địa chỉ cố định trong file cấu hình thì mỗi lần một instance đổi chỗ là phải sửa tay. Thay vào đó có một **service registry** (sổ đăng ký): mỗi instance tự đăng ký khi khởi động và gỡ khi tắt; nơi cần gọi thì tra sổ.\n\n### Hai kiểu\n- **Client-side discovery**: client hỏi registry rồi tự chọn một instance để gọi.\n- **Server-side discovery**: client gọi một địa chỉ ổn định (load balancer hoặc proxy), bộ phận này tra registry và chuyển tiếp. Kubernetes làm theo cách này với Service và DNS nội bộ.\n\n### Ý chính\n- Registry cần health check để loại instance chết.\n- Ví dụ thực tế: DNS nội bộ của Kubernetes hay Docker Compose, Consul, etcd, Eureka.\n- Discoverability là một trong các nguyên tắc thiết kế dịch vụ trong kiến trúc hướng dịch vụ (SOA).\n\nLỗi hay gặp: cache địa chỉ quá lâu ở client nên vẫn gọi vào instance đã biến mất.",
+  "body": "**Service discovery** là cơ chế để một dịch vụ tìm ra địa chỉ (IP và cổng) của dịch vụ khác trong môi trường mà địa chỉ liên tục thay đổi: container được tạo và huỷ, tự động scale ra thêm bản sao, chuyển node.\n\nNếu địa chỉ cố định trong file cấu hình thì mỗi lần một instance đổi chỗ là phải sửa tay. Thay vào đó có một **service registry** (sổ đăng ký): mỗi instance tự đăng ký khi khởi động và gỡ khi tắt; nơi cần gọi thì tra sổ.\n\n### Hai kiểu\n- **Client-side discovery**: client hỏi registry rồi tự chọn một instance để gọi.\n- **Server-side discovery**: client gọi một địa chỉ ổn định (load balancer hoặc proxy), bộ phận này tra registry và chuyển tiếp. Kubernetes làm theo cách này với Service và DNS nội bộ.\n\n### Ý chính\n- Registry cần health check để loại instance chết.\n- Ví dụ thực tế: DNS nội bộ của Kubernetes hay Docker Compose, Consul, etcd, Eureka.\n- Discoverability là một trong các nguyên tắc thiết kế dịch vụ trong kiến trúc hướng dịch vụ (SOA).\n\nLỗi hay gặp: cache địa chỉ quá lâu ở client nên vẫn gọi vào instance đã biến mất.",
   "lessons": [
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-slide-swd21-1",
@@ -596,7 +608,7 @@
   ]
  },
  "Database › SQL vs NoSQL": {
-  "body": "**SQL** (cơ sở dữ liệu quan hệ như PostgreSQL, MySQL) lưu dữ liệu thành bảng có lược đồ chặt, quan hệ qua khóa ngoại, truy vấn bằng SQL và có giao dịch ACID. **NoSQL** là nhóm đa dạng không theo mô hình bảng: key-value (Redis), document (MongoDB), wide-column (Cassandra), graph (Neo4j), mỗi loại tối ưu cho một mẫu truy cập.\n\n### Chọn theo mẫu truy cập, không theo mốt\n- Dữ liệu có quan hệ chặt, cần JOIN, cần giao dịch nhiều bảng (đơn hàng, thanh toán, tồn kho): SQL.\n- Cần truy vấn linh hoạt chưa biết trước, báo cáo, ràng buộc toàn vẹn: SQL.\n- Đọc/ghi cực lớn theo khóa đơn giản, yêu cầu mở rộng ngang dễ dàng, dữ liệu dạng tài liệu độc lập: NoSQL có thể hợp hơn.\n- Dữ liệu lệch lược đồ hoặc đổi liên tục: document store, hoặc cột JSONB trong PostgreSQL.\n\n### Ý chính\n- SQL hiện đại cũng scale được xa (nhân bản đọc, phân mảnh, partition) và PostgreSQL có JSONB nên nhiều khi một hệ đủ cho cả hai nhu cầu.\n- NoSQL thường đánh đổi: bỏ JOIN và giao dịch đa tài liệu để đổi lấy khả năng phân mảnh dễ và độ trễ thấp; truy vấn mới ngoài mẫu đã thiết kế thường khó.\n- Với NoSQL, bạn thiết kế dữ liệu **theo truy vấn** (lặp dữ liệu có chủ đích); với SQL, thiết kế theo thực thể rồi truy vấn thế nào cũng được.\n- Có thể dùng nhiều kho cùng nhau (polyglot persistence): PostgreSQL làm nguồn sự thật, Redis làm cache, Elasticsearch làm tìm kiếm.\n\n### Lỗi hay gặp\n- Chọn NoSQL \"để scale\" khi dữ liệu mới vài GB, rồi mất JOIN và giao dịch.\n- Lưu mảng không giới hạn trong một document, tài liệu phình tới vài MB.\n\n### Tự kiểm tra\n- Một ứng dụng ngân hàng và một hệ thống lưu log sự kiện: mỗi bên chọn gì và vì sao?",
+  "body": "**SQL** (cơ sở dữ liệu quan hệ như PostgreSQL, MySQL) lưu dữ liệu thành bảng có lược đồ chặt, quan hệ qua khoá ngoại, truy vấn bằng SQL và có giao dịch ACID. **NoSQL** là nhóm đa dạng không theo mô hình bảng: key-value (Redis), document (MongoDB), wide-column (Cassandra), graph (Neo4j), mỗi loại tối ưu cho một mẫu truy cập.\n\n### Chọn theo mẫu truy cập, không theo mốt\n- Dữ liệu có quan hệ chặt, cần JOIN, cần giao dịch nhiều bảng (đơn hàng, thanh toán, tồn kho): SQL.\n- Cần truy vấn linh hoạt chưa biết trước, báo cáo, ràng buộc toàn vẹn: SQL.\n- Đọc/ghi cực lớn theo khoá đơn giản, yêu cầu mở rộng ngang dễ dàng, dữ liệu dạng tài liệu độc lập: NoSQL có thể hợp hơn.\n- Dữ liệu lệch lược đồ hoặc đổi liên tục: document store, hoặc cột JSONB trong PostgreSQL.\n\n### Ý chính\n- SQL hiện đại cũng scale được xa (nhân bản đọc, phân mảnh, partition) và PostgreSQL có JSONB nên nhiều khi một hệ đủ cho cả hai nhu cầu.\n- NoSQL thường đánh đổi: bỏ JOIN và giao dịch đa tài liệu để đổi lấy khả năng phân mảnh dễ và độ trễ thấp; truy vấn mới ngoài mẫu đã thiết kế thường khó.\n- Với NoSQL, bạn thiết kế dữ liệu **theo truy vấn** (lặp dữ liệu có chủ đích); với SQL, thiết kế theo thực thể rồi truy vấn thế nào cũng được.\n- Có thể dùng nhiều kho cùng nhau (polyglot persistence): PostgreSQL làm nguồn sự thật, Redis làm cache, Elasticsearch làm tìm kiếm.\n\n### Lỗi hay gặp\n- Chọn NoSQL \"để scale\" khi dữ liệu mới vài GB, rồi mất JOIN và giao dịch.\n- Lưu mảng không giới hạn trong một document, tài liệu phình tới vài MB.\n\n### Tự kiểm tra\n- Một ứng dụng ngân hàng và một hệ thống lưu log sự kiện: mỗi bên chọn gì và vì sao?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
@@ -627,7 +639,7 @@
   ]
  },
  "Database › Replication & Sharding": {
-  "body": "**Replication** (nhân bản) giữ nhiều bản sao dữ liệu để tăng khả năng **đọc** và chịu lỗi. **Sharding** (phân mảnh ngang) chia dữ liệu thành nhiều phần, mỗi phần ở một máy, để tăng khả năng **ghi** và dung lượng khi một máy không đủ.\n\n### Phân biệt\n- Replication: cùng dữ liệu, nhiều bản. Ghi vào bản chính rồi lan sang các bản sao. Đọc có thể rải ra các bản sao nhưng có độ trễ nhân bản.\n- Sharding: dữ liệu khác nhau ở các máy khác nhau. Mỗi shard giữ một tập hàng, chọn theo **khóa phân mảnh (shard key)**, ví dụ băm `user_id` rồi chia dư.\nHai kỹ thuật dùng cùng nhau: mỗi shard lại có bản sao riêng.\n\n### Cái giá của sharding\n- Truy vấn xuyên shard (JOIN, tổng hợp, sắp xếp toàn cục) khó và chậm.\n- Chọn sai khóa phân mảnh gây lệch tải (hot shard).\n- Chia lại shard khi thêm máy là việc nặng.\n- ID, phân trang và bộ lọc phải được thiết kế để vẫn đúng khi dữ liệu nằm ở nhiều nơi.\n\n### Ý chính\n- Chỉ sharding khi đã thử các cách rẻ hơn: index, cache, bản sao đọc, partition trong cùng một máy.\n- Chọn khóa phân mảnh theo mẫu truy cập phổ biến nhất để đa số truy vấn chạm đúng một shard.\n- Partition của PostgreSQL chia một bảng thành nhiều mảnh trên cùng một máy: hữu ích để xóa dữ liệu cũ nhanh và cắt tỉa mảnh khi truy vấn, nhưng không phải sharding.\n\n### Lỗi hay gặp\n- Sharding quá sớm.\n- Dùng bản sao đọc rồi đọc ngay sau khi ghi và thấy dữ liệu cũ.\n\n### Tự kiểm tra\n- Một hệ có 95% đọc và dữ liệu vừa đủ một máy: ưu tiên replication hay sharding?",
+  "body": "**Replication** (nhân bản) giữ nhiều bản sao dữ liệu để tăng khả năng **đọc** và chịu lỗi. **Sharding** (phân mảnh ngang) chia dữ liệu thành nhiều phần, mỗi phần ở một máy, để tăng khả năng **ghi** và dung lượng khi một máy không đủ.\n\n### Phân biệt\n- Replication: cùng dữ liệu, nhiều bản. Ghi vào bản chính rồi lan sang các bản sao. Đọc có thể rải ra các bản sao nhưng có độ trễ nhân bản.\n- Sharding: dữ liệu khác nhau ở các máy khác nhau. Mỗi shard giữ một tập hàng, chọn theo **khoá phân mảnh (shard key)**, ví dụ băm `user_id` rồi chia dư.\nHai kỹ thuật dùng cùng nhau: mỗi shard lại có bản sao riêng.\n\n### Cái giá của sharding\n- Truy vấn xuyên shard (JOIN, tổng hợp, sắp xếp toàn cục) khó và chậm.\n- Chọn sai khoá phân mảnh gây lệch tải (hot shard).\n- Chia lại shard khi thêm máy là việc nặng.\n- ID, phân trang và bộ lọc phải được thiết kế để vẫn đúng khi dữ liệu nằm ở nhiều nơi.\n\n### Ý chính\n- Chỉ sharding khi đã thử các cách rẻ hơn: index, cache, bản sao đọc, partition trong cùng một máy.\n- Chọn khoá phân mảnh theo mẫu truy cập phổ biến nhất để đa số truy vấn chạm đúng một shard.\n- Partition của PostgreSQL chia một bảng thành nhiều mảnh trên cùng một máy: hữu ích để xoá dữ liệu cũ nhanh và cắt tỉa mảnh khi truy vấn, nhưng không phải sharding.\n\n### Lỗi hay gặp\n- Sharding quá sớm.\n- Dùng bản sao đọc rồi đọc ngay sau khi ghi và thấy dữ liệu cũ.\n\n### Tự kiểm tra\n- Một hệ có 95% đọc và dữ liệu vừa đủ một máy: ưu tiên replication hay sharding?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
@@ -662,7 +674,7 @@
   ]
  },
  "Database › Federation & Denormalization": {
-  "body": "**Federation** (chia theo chức năng) tách một database lớn thành nhiều database nhỏ theo miền chức năng: một cho người dùng, một cho sản phẩm, một cho đơn hàng. Mỗi cái có tải đọc/ghi riêng, ít tranh chấp hơn, dễ scale độc lập. Cái giá: JOIN giữa các database không còn đơn giản, giao dịch xuyên database khó, ứng dụng phải biết dữ liệu nào ở đâu.\n\n**Denormalization** (phi chuẩn hóa) là cố ý lặp dữ liệu hoặc gộp bảng để truy vấn đọc nhanh hơn, tránh JOIN tốn kém. Ví dụ lưu sẵn tên tác giả trong bảng bài viết thay vì JOIN sang bảng người dùng mỗi lần.\n\n### Ý chính\n- Chuẩn hóa tốt cho ghi và tính toàn vẹn; phi chuẩn hóa tốt cho đọc nhanh, nên hợp hệ đọc nhiều hơn ghi.\n- Cái giá: dữ liệu trùng lặp phải được cập nhật đồng bộ, nếu quên thì lệch (cùng một thông tin có hai giá trị).\n- Các dạng thực tế: cột tính sẵn (tổng, đếm), bảng tổng hợp, materialized view, hoặc document lồng nhau trong NoSQL.\n- Chỉ phi chuẩn hóa khi đã đo thấy JOIN là điểm nghẽn thật, và có cơ chế giữ dữ liệu trùng nhất quán (trigger, job làm mới, cập nhật trong cùng giao dịch).\n\n### Lỗi hay gặp\n- Phi chuẩn hóa từ đầu \"cho nhanh\" rồi chịu cả gánh nặng giữ nhất quán.\n- Federation quá chi li nên mọi nghiệp vụ đều cần JOIN xuyên database.\n\n### Tự kiểm tra\n- Khi nào phi chuẩn hóa đáng giá, và rủi ro lớn nhất của nó là gì?\n- Federation khác sharding ở chỗ nào?",
+  "body": "**Federation** (chia theo chức năng) tách một database lớn thành nhiều database nhỏ theo miền chức năng: một cho người dùng, một cho sản phẩm, một cho đơn hàng. Mỗi cái có tải đọc/ghi riêng, ít tranh chấp hơn, dễ scale độc lập. Cái giá: JOIN giữa các database không còn đơn giản, giao dịch xuyên database khó, ứng dụng phải biết dữ liệu nào ở đâu.\n\n**Denormalization** (phi chuẩn hoá) là cố ý lặp dữ liệu hoặc gộp bảng để truy vấn đọc nhanh hơn, tránh JOIN tốn kém. Ví dụ lưu sẵn tên tác giả trong bảng bài viết thay vì JOIN sang bảng người dùng mỗi lần.\n\n### Ý chính\n- Chuẩn hoá tốt cho ghi và tính toàn vẹn; phi chuẩn hoá tốt cho đọc nhanh, nên hợp hệ đọc nhiều hơn ghi.\n- Cái giá: dữ liệu trùng lặp phải được cập nhật đồng bộ, nếu quên thì lệch (cùng một thông tin có hai giá trị).\n- Các dạng thực tế: cột tính sẵn (tổng, đếm), bảng tổng hợp, materialized view, hoặc document lồng nhau trong NoSQL.\n- Chỉ phi chuẩn hoá khi đã đo thấy JOIN là điểm nghẽn thật, và có cơ chế giữ dữ liệu trùng nhất quán (trigger, job làm mới, cập nhật trong cùng giao dịch).\n\n### Lỗi hay gặp\n- Phi chuẩn hoá từ đầu \"cho nhanh\" rồi chịu cả gánh nặng giữ nhất quán.\n- Federation quá chi li nên mọi nghiệp vụ đều cần JOIN xuyên database.\n\n### Tự kiểm tra\n- Khi nào phi chuẩn hoá đáng giá, và rủi ro lớn nhất của nó là gì?\n- Federation khác sharding ở chỗ nào?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
@@ -720,7 +732,7 @@
   ]
  },
  "Database › Key-Value Store": {
-  "body": "**Key-value store** là kho dữ liệu đơn giản nhất: mỗi mục là một cặp khóa và giá trị, truy cập chủ yếu qua khóa (`GET`, `SET`, `DELETE`). Redis và Memcached là ví dụ nổi tiếng; DynamoDB cũng có thể dùng theo kiểu này.\n\n### Vì sao nhanh\nKhông có JOIN, không có truy vấn phức tạp: tra theo khóa gần như O(1). Redis giữ dữ liệu trong RAM và xử lý lệnh trên một luồng nên mỗi thao tác chỉ vài chục micro giây tới dưới mili giây.\n\n### Dùng để làm gì\n- **Cache**: lưu kết quả truy vấn đắt hoặc phản hồi API.\n- **Session** và token tạm.\n- **Bộ đếm**, giới hạn tần suất, bảng xếp hạng (sorted set).\n- Hàng đợi nhẹ, pub/sub, khóa phân tán.\n\n### Ý chính\n- Giá trị có thể là chuỗi hoặc cấu trúc phong phú hơn (list, set, hash, sorted set trong Redis).\n- Thiết kế **tên khóa** có quy ước (`user:42:profile`) để dễ quản lý và xóa theo nhóm.\n- Dữ liệu tạm thời thường có TTL: tự hết hạn, tránh phình bộ nhớ.\n- Bộ nhớ là tài nguyên giới hạn; có chính sách đẩy khóa cũ (eviction) khi đầy.\n- Không phù hợp để truy vấn theo giá trị hay quan hệ phức tạp, và không nên coi là nguồn dữ liệu duy nhất nếu chưa cấu hình lưu bền.\n\n### Lỗi hay gặp\n- Bỏ quên TTL, cache phình mãi.\n- Dùng lệnh quét toàn bộ khóa (như `KEYS *`) trên hệ thống thật.\n- Coi key-value là database chính mà không có sao lưu hay bền vững.\n\n### Tự kiểm tra\n- Vì sao Redis dùng một luồng vẫn nhanh?\n- Chọn tên khóa thế nào để dễ xóa toàn bộ dữ liệu cache của một người dùng?",
+  "body": "**Key-value store** là kho dữ liệu đơn giản nhất: mỗi mục là một cặp khoá và giá trị, truy cập chủ yếu qua khoá (`GET`, `SET`, `DELETE`). Redis và Memcached là ví dụ nổi tiếng; DynamoDB cũng có thể dùng theo kiểu này.\n\n### Vì sao nhanh\nKhông có JOIN, không có truy vấn phức tạp: tra theo khoá gần như O(1). Redis giữ dữ liệu trong RAM và xử lý lệnh trên một luồng nên mỗi thao tác chỉ vài chục micro giây tới dưới mili giây.\n\n### Dùng để làm gì\n- **Cache**: lưu kết quả truy vấn đắt hoặc phản hồi API.\n- **Session** và token tạm.\n- **Bộ đếm**, giới hạn tần suất, bảng xếp hạng (sorted set).\n- Hàng đợi nhẹ, pub/sub, khoá phân tán.\n\n### Ý chính\n- Giá trị có thể là chuỗi hoặc cấu trúc phong phú hơn (list, set, hash, sorted set trong Redis).\n- Thiết kế **tên khoá** có quy ước (`user:42:profile`) để dễ quản lý và xoá theo nhóm.\n- Dữ liệu tạm thời thường có TTL: tự hết hạn, tránh phình bộ nhớ.\n- Bộ nhớ là tài nguyên giới hạn; có chính sách đẩy khoá cũ (eviction) khi đầy.\n- Không phù hợp để truy vấn theo giá trị hay quan hệ phức tạp, và không nên coi là nguồn dữ liệu duy nhất nếu chưa cấu hình lưu bền.\n\n### Lỗi hay gặp\n- Bỏ quên TTL, cache phình mãi.\n- Dùng lệnh quét toàn bộ khoá (như `KEYS *`) trên hệ thống thật.\n- Coi key-value là database chính mà không có sao lưu hay bền vững.\n\n### Tự kiểm tra\n- Vì sao Redis dùng một luồng vẫn nhanh?\n- Chọn tên khoá thế nào để dễ xoá toàn bộ dữ liệu cache của một người dùng?",
   "lessons": [
    {
     "href": "/courses/redis/learn?lessonSlug=rd-0-1-van-de",
@@ -755,7 +767,7 @@
   ]
  },
  "Database › Document Store": {
-  "body": "**Document store** lưu dữ liệu dạng tài liệu (JSON hoặc BSON), mỗi tài liệu tự mô tả và có thể có cấu trúc lồng nhau, lược đồ linh hoạt. MongoDB, CouchDB, Firestore là ví dụ.\n\n### Ví dụ\nMột đơn hàng lưu thành một tài liệu duy nhất, gồm cả danh sách sản phẩm bên trong:\n```json\n{ \"_id\": \"o_1001\", \"customer\": {\"id\": 42, \"name\": \"An\"},\n  \"items\": [{\"sku\": \"A1\", \"qty\": 2, \"price\": 90000}],\n  \"status\": \"paid\" }\n```\nĐọc cả đơn hàng chỉ cần một lần truy cập, không phải JOIN nhiều bảng.\n\n### Khi nào hợp\n- Dữ liệu tự nhiên dạng tài liệu độc lập, thường đọc và ghi nguyên khối: hồ sơ, danh mục sản phẩm có thuộc tính khác nhau, nội dung CMS.\n- Lược đồ thay đổi thường xuyên.\n- Cần phân mảnh ngang dễ dàng theo khóa tài liệu.\n\n### Ý chính\n- Mô hình hóa **theo mẫu truy cập**: những gì đọc cùng nhau thì lưu cùng nhau (nhúng); thứ dùng chung nhiều nơi thì tham chiếu.\n- Điểm yếu: sửa một phần nhỏ của tài liệu lớn, truy vấn xuyên nhiều tài liệu và quan hệ nhiều-nhiều kém hơn SQL; mảng lồng nhau không giới hạn có thể làm tài liệu phình.\n- PostgreSQL có cột `JSONB` với index GIN, thường đáp ứng nhu cầu document mà vẫn giữ giao dịch và JOIN của SQL.\n\n### Lỗi hay gặp\n- Nhúng danh sách vô hạn (bình luận) vào một tài liệu.\n- Lặp dữ liệu ở nhiều tài liệu mà không có cách cập nhật nhất quán.\n\n### Tự kiểm tra\n- Khi nào bạn nhúng, khi nào bạn tham chiếu?",
+  "body": "**Document store** lưu dữ liệu dạng tài liệu (JSON hoặc BSON), mỗi tài liệu tự mô tả và có thể có cấu trúc lồng nhau, lược đồ linh hoạt. MongoDB, CouchDB, Firestore là ví dụ.\n\n### Ví dụ\nMột đơn hàng lưu thành một tài liệu duy nhất, gồm cả danh sách sản phẩm bên trong:\n```json\n{ \"_id\": \"o_1001\", \"customer\": {\"id\": 42, \"name\": \"An\"},\n  \"items\": [{\"sku\": \"A1\", \"qty\": 2, \"price\": 90000}],\n  \"status\": \"paid\" }\n```\nĐọc cả đơn hàng chỉ cần một lần truy cập, không phải JOIN nhiều bảng.\n\n### Khi nào hợp\n- Dữ liệu tự nhiên dạng tài liệu độc lập, thường đọc và ghi nguyên khối: hồ sơ, danh mục sản phẩm có thuộc tính khác nhau, nội dung CMS.\n- Lược đồ thay đổi thường xuyên.\n- Cần phân mảnh ngang dễ dàng theo khoá tài liệu.\n\n### Ý chính\n- Mô hình hoá **theo mẫu truy cập**: những gì đọc cùng nhau thì lưu cùng nhau (nhúng); thứ dùng chung nhiều nơi thì tham chiếu.\n- Điểm yếu: sửa một phần nhỏ của tài liệu lớn, truy vấn xuyên nhiều tài liệu và quan hệ nhiều-nhiều kém hơn SQL; mảng lồng nhau không giới hạn có thể làm tài liệu phình.\n- PostgreSQL có cột `JSONB` với index GIN, thường đáp ứng nhu cầu document mà vẫn giữ giao dịch và JOIN của SQL.\n\n### Lỗi hay gặp\n- Nhúng danh sách vô hạn (bình luận) vào một tài liệu.\n- Lặp dữ liệu ở nhiều tài liệu mà không có cách cập nhật nhất quán.\n\n### Tự kiểm tra\n- Khi nào bạn nhúng, khi nào bạn tham chiếu?",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
@@ -784,7 +796,7 @@
   ]
  },
  "Database › Wide Column Store": {
-  "body": "**Wide column store** (như Apache Cassandra, HBase, Google Bigtable, ScyllaDB) lưu dữ liệu theo hàng nhưng mỗi hàng có thể có tập cột khác nhau và rất nhiều cột; dữ liệu được nhóm theo **khóa phân vùng (partition key)** và sắp xếp bên trong phân vùng theo **khóa cụm (clustering key)**.\n\n### Nó giỏi gì\nThiết kế cho **ghi rất nhiều** và mở rộng ngang gần tuyến tính trên hàng trăm máy, không có điểm hỏng duy nhất. Hợp với dữ liệu chuỗi thời gian, log sự kiện, dữ liệu cảm biến, lịch sử tin nhắn: ghi liên tục, đọc theo khóa và theo khoảng.\n\n### Ý chính\n- Ghi vào cấu trúc kiểu LSM (bộ nhớ trước rồi gộp xuống đĩa theo mẻ) nên ghi rất nhanh.\n- Truy vấn phải bám theo khóa: bạn **thiết kế bảng theo từng truy vấn**, thường lặp dữ liệu qua nhiều bảng để mỗi truy vấn chạm một phân vùng.\n- Không có JOIN, giao dịch đa hàng hạn chế, truy vấn tùy ý (ad hoc) khó.\n- Mức nhất quán chỉnh được theo từng truy vấn, thuộc nhóm ưu tiên availability (eventual consistency mặc định).\n\n### Ví dụ thiết kế theo truy vấn\nMuốn xem tin nhắn mới nhất của một cuộc trò chuyện, bạn tạo bảng với khóa phân vùng là `conversation_id` và khóa cụm là `sent_at` giảm dần. Mọi tin của một cuộc trò chuyện nằm cùng một phân vùng và đã được sắp sẵn theo thời gian, nên đọc 50 tin mới nhất chỉ chạm một nơi. Muốn xem theo người gửi, bạn dựng thêm một bảng thứ hai khóa theo `sender_id`, ghi dữ liệu vào cả hai.\n\n### Lỗi hay gặp\n- Chọn khóa phân vùng làm tập trung ghi vào ít phân vùng (hot partition).\n- Mang tư duy SQL (truy vấn tùy ý, JOIN) sang rồi thất vọng.",
+  "body": "**Wide column store** (như Apache Cassandra, HBase, Google Bigtable, ScyllaDB) lưu dữ liệu theo hàng nhưng mỗi hàng có thể có tập cột khác nhau và rất nhiều cột; dữ liệu được nhóm theo **khoá phân vùng (partition key)** và sắp xếp bên trong phân vùng theo **khoá cụm (clustering key)**.\n\n### Nó giỏi gì\nThiết kế cho **ghi rất nhiều** và mở rộng ngang gần tuyến tính trên hàng trăm máy, không có điểm hỏng duy nhất. Hợp với dữ liệu chuỗi thời gian, log sự kiện, dữ liệu cảm biến, lịch sử tin nhắn: ghi liên tục, đọc theo khoá và theo khoảng.\n\n### Ý chính\n- Ghi vào cấu trúc kiểu LSM (bộ nhớ trước rồi gộp xuống đĩa theo mẻ) nên ghi rất nhanh.\n- Truy vấn phải bám theo khoá: bạn **thiết kế bảng theo từng truy vấn**, thường lặp dữ liệu qua nhiều bảng để mỗi truy vấn chạm một phân vùng.\n- Không có JOIN, giao dịch đa hàng hạn chế, truy vấn tuỳ ý (ad hoc) khó.\n- Mức nhất quán chỉnh được theo từng truy vấn, thuộc nhóm ưu tiên availability (eventual consistency mặc định).\n\n### Ví dụ thiết kế theo truy vấn\nMuốn xem tin nhắn mới nhất của một cuộc trò chuyện, bạn tạo bảng với khoá phân vùng là `conversation_id` và khoá cụm là `sent_at` giảm dần. Mọi tin của một cuộc trò chuyện nằm cùng một phân vùng và đã được sắp sẵn theo thời gian, nên đọc 50 tin mới nhất chỉ chạm một nơi. Muốn xem theo người gửi, bạn dựng thêm một bảng thứ hai khoá theo `sender_id`, ghi dữ liệu vào cả hai.\n\n### Lỗi hay gặp\n- Chọn khoá phân vùng làm tập trung ghi vào ít phân vùng (hot partition).\n- Mang tư duy SQL (truy vấn tuỳ ý, JOIN) sang rồi thất vọng.",
   "lessons": [
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-7-1-nosql-distributed",
@@ -810,7 +822,7 @@
   ]
  },
  "Database › Materialized View": {
-  "body": "**Materialized view** là kết quả của một truy vấn phức tạp được **lưu sẵn thành bảng vật lý**. Khác view thường (chỉ là một truy vấn có tên, chạy lại mỗi lần gọi), materialized view đọc rất nhanh vì kết quả đã tính, nhưng dữ liệu có thể cũ cho tới lần làm mới tiếp theo.\n\n### Vì sao cần biết\nBáo cáo tổng hợp, bảng xếp hạng, thống kê gộp từ hàng triệu dòng: chạy mỗi lần người dùng mở trang là quá chậm và tốn tải. Tính trước một lần rồi phục vụ kết quả là một cách phi chuẩn hóa có kiểm soát.\n\n### Ví dụ PostgreSQL\n```sql\nCREATE MATERIALIZED VIEW doanh_thu_ngay AS\nSELECT date_trunc('day', created_at) AS ngay, sum(total) AS tong\nFROM orders GROUP BY 1;\n\nCREATE UNIQUE INDEX ON doanh_thu_ngay (ngay);\nREFRESH MATERIALIZED VIEW CONCURRENTLY doanh_thu_ngay;\n```\n\n### Ý chính\n- Đánh đổi: tốc độ đọc đổi lấy độ tươi dữ liệu. Chọn tần suất làm mới (theo lịch, hoặc khi dữ liệu nguồn đổi) hợp với mức cũ chấp nhận được.\n- `REFRESH MATERIALIZED VIEW` khóa việc đọc trong lúc làm mới; `CONCURRENTLY` cho đọc song song nhưng cần một unique index.\n- PostgreSQL không tự làm mới: bạn phải gọi bằng job định kỳ hoặc trigger.\n- Có thể đặt index lên materialized view để truy vấn lọc thêm trên đó cũng nhanh.\n\n### Lỗi hay gặp\n- Quên lịch làm mới nên người dùng thấy số liệu cũ mà không biết.\n- Làm mới quá dày làm tải database không giảm mà còn tăng.\n\n### Tự kiểm tra\n- Khi nào view thường là đủ, khi nào cần materialized view?",
+  "body": "**Materialized view** là kết quả của một truy vấn phức tạp được **lưu sẵn thành bảng vật lý**. Khác view thường (chỉ là một truy vấn có tên, chạy lại mỗi lần gọi), materialized view đọc rất nhanh vì kết quả đã tính, nhưng dữ liệu có thể cũ cho tới lần làm mới tiếp theo.\n\n### Vì sao cần biết\nBáo cáo tổng hợp, bảng xếp hạng, thống kê gộp từ hàng triệu dòng: chạy mỗi lần người dùng mở trang là quá chậm và tốn tải. Tính trước một lần rồi phục vụ kết quả là một cách phi chuẩn hoá có kiểm soát.\n\n### Ví dụ PostgreSQL\n```sql\nCREATE MATERIALIZED VIEW doanh_thu_ngay AS\nSELECT date_trunc('day', created_at) AS ngay, sum(total) AS tong\nFROM orders GROUP BY 1;\n\nCREATE UNIQUE INDEX ON doanh_thu_ngay (ngay);\nREFRESH MATERIALIZED VIEW CONCURRENTLY doanh_thu_ngay;\n```\n\n### Ý chính\n- Đánh đổi: tốc độ đọc đổi lấy độ tươi dữ liệu. Chọn tần suất làm mới (theo lịch, hoặc khi dữ liệu nguồn đổi) hợp với mức cũ chấp nhận được.\n- `REFRESH MATERIALIZED VIEW` khoá việc đọc trong lúc làm mới; `CONCURRENTLY` cho đọc song song nhưng cần một unique index.\n- PostgreSQL không tự làm mới: bạn phải gọi bằng job định kỳ hoặc trigger.\n- Có thể đặt index lên materialized view để truy vấn lọc thêm trên đó cũng nhanh.\n\n### Lỗi hay gặp\n- Quên lịch làm mới nên người dùng thấy số liệu cũ mà không biết.\n- Làm mới quá dày làm tải database không giảm mà còn tăng.\n\n### Tự kiểm tra\n- Khi nào view thường là đủ, khi nào cần materialized view?",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-4-materialized-view",
@@ -827,7 +839,7 @@
   ]
  },
  "Database › Index Table": {
-  "body": "**Index table** (bảng chỉ mục) là một bảng riêng, được tạo để tra cứu nhanh theo một thuộc tính **không phải khóa chính**. Với kho dữ liệu chỉ hỗ trợ truy vấn hiệu quả theo khóa chính hoặc khóa phân vùng (như nhiều NoSQL), muốn truy vấn theo cột khác bạn tự dựng một bảng thứ hai có khóa là cột đó, giá trị trỏ về khóa chính của bảng gốc.\n\n### Ví dụ\nBảng `users` có khóa chính `user_id`, nhưng ta hay tra theo email. Tạo thêm bảng `users_by_email(email -> user_id)`. Tra email trước, lấy `user_id`, rồi tra bảng chính.\n\n### Trong cơ sở dữ liệu quan hệ\nChính `CREATE INDEX` của SQL là cơ chế này, nhưng database tự duy trì và luôn cập nhật cùng giao dịch ghi. Với PostgreSQL, bạn có B-tree cho tìm kiếm và sắp xếp, GIN cho mảng/JSONB/tìm kiếm văn bản, BRIN cho dữ liệu rất lớn có thứ tự tự nhiên.\n\n### Ý chính\n- Index tăng tốc đọc, đổi lấy chi phí ghi (mỗi lần ghi phải cập nhật cả index) và dung lượng.\n- Chỉ tạo index cho truy vấn thật sự phổ biến; kiểm tra plan để biết index có được dùng.\n- Index tổ hợp, index bao phủ (covering) và index một phần (partial) cho phép tinh chỉnh.\n- Khi tự dựng bảng chỉ mục trong NoSQL, bạn phải tự giữ nó nhất quán với bảng gốc (cập nhật cả hai, chấp nhận độ trễ hoặc dùng giao dịch nếu có).\n\n### Lỗi hay gặp\n- Tạo quá nhiều index, ghi chậm hẳn.\n- Bảng chỉ mục tự quản lệch khỏi bảng gốc vì một bên ghi thất bại.",
+  "body": "**Index table** (bảng chỉ mục) là một bảng riêng, được tạo để tra cứu nhanh theo một thuộc tính **không phải khoá chính**. Với kho dữ liệu chỉ hỗ trợ truy vấn hiệu quả theo khoá chính hoặc khoá phân vùng (như nhiều NoSQL), muốn truy vấn theo cột khác bạn tự dựng một bảng thứ hai có khoá là cột đó, giá trị trỏ về khoá chính của bảng gốc.\n\n### Ví dụ\nBảng `users` có khoá chính `user_id`, nhưng ta hay tra theo email. Tạo thêm bảng `users_by_email(email -> user_id)`. Tra email trước, lấy `user_id`, rồi tra bảng chính.\n\n### Trong cơ sở dữ liệu quan hệ\nChính `CREATE INDEX` của SQL là cơ chế này, nhưng database tự duy trì và luôn cập nhật cùng giao dịch ghi. Với PostgreSQL, bạn có B-tree cho tìm kiếm và sắp xếp, GIN cho mảng/JSONB/tìm kiếm văn bản, BRIN cho dữ liệu rất lớn có thứ tự tự nhiên.\n\n### Ý chính\n- Index tăng tốc đọc, đổi lấy chi phí ghi (mỗi lần ghi phải cập nhật cả index) và dung lượng.\n- Chỉ tạo index cho truy vấn thật sự phổ biến; kiểm tra plan để biết index có được dùng.\n- Index tổ hợp, index bao phủ (covering) và index một phần (partial) cho phép tinh chỉnh.\n- Khi tự dựng bảng chỉ mục trong NoSQL, bạn phải tự giữ nó nhất quán với bảng gốc (cập nhật cả hai, chấp nhận độ trễ hoặc dùng giao dịch nếu có).\n\n### Lỗi hay gặp\n- Tạo quá nhiều index, ghi chậm hẳn.\n- Bảng chỉ mục tự quản lệch khỏi bảng gốc vì một bên ghi thất bại.",
   "lessons": [
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-1-chi-muc-la-gi",
@@ -850,7 +862,7 @@
   ]
  },
  "Caching › Cache-Aside / Write-Through / Write-Behind": {
-  "body": "Ba chiến lược này khác nhau ở chỗ **ai** cập nhật cache và **lúc nào**.\n\n### Cache-aside (lazy loading)\nỨng dụng tự quản lý: đọc thì xem cache trước; nếu trượt (miss), đọc database, rồi ghi kết quả vào cache. Ghi thì cập nhật database và xóa (hoặc cập nhật) khóa trong cache.\n```js\nasync function getUser(id) {\n  const cached = await redis.get(`user:${id}`);\n  if (cached) return JSON.parse(cached);\n  const user = await db.user.findUnique({ where: { id } });\n  await redis.set(`user:${id}`, JSON.stringify(user), 'EX', 300);\n  return user;\n}\n```\nƯu: chỉ cache dữ liệu thực sự được đọc; cache chết thì hệ thống vẫn chạy (chậm hơn). Nhược: lần đọc đầu tiên chậm, dữ liệu có thể cũ.\n\n### Write-through\nMỗi lần ghi, ứng dụng ghi vào cache và cache đồng bộ ghi xuống database. Cache luôn mới, nhưng mỗi lần ghi chậm hơn và có thể cache dữ liệu chẳng ai đọc.\n\n### Write-behind (write-back)\nGhi vào cache rồi trả về ngay; việc ghi xuống database làm sau, bất đồng bộ theo lô. Ghi rất nhanh và gom được nhiều thay đổi, nhưng nếu cache chết trước khi ghi xuống thì **mất dữ liệu**.\n\n### Ý chính\n- Cache-aside là mặc định phổ biến nhất.\n- Phải có TTL và cách vô hiệu hóa khi dữ liệu nguồn đổi: đây là phần khó thật sự của caching.\n- Bảo vệ khỏi **cache stampede**: khi một khóa nóng hết hạn, hàng loạt request cùng trượt và đổ vào database; dùng khóa single-flight hoặc jitter cho TTL.\n\n### Lỗi hay gặp\n- Xóa cache trước khi ghi database xong khiến request chen vào nạp lại dữ liệu cũ.\n- Dùng write-behind cho dữ liệu không được phép mất.\n\n### Tự kiểm tra\n- Vì sao cache-aside chịu được việc Redis sập tốt hơn write-through?\n- Rủi ro lớn nhất của write-behind là gì?",
+  "body": "Ba chiến lược này khác nhau ở chỗ **ai** cập nhật cache và **lúc nào**.\n\n### Cache-aside (lazy loading)\nỨng dụng tự quản lý: đọc thì xem cache trước; nếu trượt (miss), đọc database, rồi ghi kết quả vào cache. Ghi thì cập nhật database và xoá (hoặc cập nhật) khoá trong cache.\n```js\nasync function getUser(id) {\n  const cached = await redis.get(`user:${id}`);\n  if (cached) return JSON.parse(cached);\n  const user = await db.user.findUnique({ where: { id } });\n  await redis.set(`user:${id}`, JSON.stringify(user), 'EX', 300);\n  return user;\n}\n```\nƯu: chỉ cache dữ liệu thực sự được đọc; cache chết thì hệ thống vẫn chạy (chậm hơn). Nhược: lần đọc đầu tiên chậm, dữ liệu có thể cũ.\n\n### Write-through\nMỗi lần ghi, ứng dụng ghi vào cache và cache đồng bộ ghi xuống database. Cache luôn mới, nhưng mỗi lần ghi chậm hơn và có thể cache dữ liệu chẳng ai đọc.\n\n### Write-behind (write-back)\nGhi vào cache rồi trả về ngay; việc ghi xuống database làm sau, bất đồng bộ theo lô. Ghi rất nhanh và gom được nhiều thay đổi, nhưng nếu cache chết trước khi ghi xuống thì **mất dữ liệu**.\n\n### Ý chính\n- Cache-aside là mặc định phổ biến nhất.\n- Phải có TTL và cách vô hiệu hoá khi dữ liệu nguồn đổi: đây là phần khó thật sự của caching.\n- Bảo vệ khỏi **cache stampede**: khi một khoá nóng hết hạn, hàng loạt request cùng trượt và đổ vào database; dùng khoá single-flight hoặc jitter cho TTL.\n\n### Lỗi hay gặp\n- Xoá cache trước khi ghi database xong khiến request chen vào nạp lại dữ liệu cũ.\n- Dùng write-behind cho dữ liệu không được phép mất.\n\n### Tự kiểm tra\n- Vì sao cache-aside chịu được việc Redis sập tốt hơn write-through?\n- Rủi ro lớn nhất của write-behind là gì?",
   "lessons": [
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-1-bon-khuon",
@@ -891,7 +903,7 @@
   ]
  },
  "Caching › Client/CDN/Web Server/App/DB Caching": {
-  "body": "Cache không nằm ở một chỗ mà ở **nhiều tầng** dọc theo đường đi của một request. Mỗi tầng chặn một phần tải trước khi nó đi sâu hơn vào hệ thống.\n\n### Các tầng\n1. **Client (trình duyệt, app)**: cache HTTP theo `Cache-Control`, `ETag`; nhanh nhất vì không đi mạng.\n2. **CDN**: giữ nội dung tĩnh (và đôi khi cả API công khai) ở edge gần người dùng.\n3. **Web server / reverse proxy**: Nginx có thể cache phản hồi của backend.\n4. **Tầng ứng dụng**: cache trong tiến trình hoặc Redis/Memcached cho kết quả tính toán, truy vấn.\n5. **Database**: bộ nhớ đệm trang dữ liệu (buffer cache), kết quả view đã materialize.\n\n### Ý chính\n- Request thành công ở tầng càng ngoài thì càng rẻ và nhanh. Mục tiêu là tỉ lệ hit cao ở các tầng ngoài.\n- Mỗi tầng thêm một nguồn dữ liệu cũ tiềm tàng. Cần chính sách rõ: ai có quyền giữ dữ liệu bao lâu.\n- Dữ liệu cá nhân hóa dùng `private` hoặc `no-store`, nếu cache chung có thể rò rỉ dữ liệu giữa người dùng.\n- Dùng khóa cache và phiên bản (hash trong tên file, version trong khóa) để vô hiệu hóa chính xác.\n- Đo tỉ lệ hit từng tầng; cache không giúp được gì nếu hit rate thấp.\n\n### Lỗi hay gặp\n- Chồng nhiều tầng cache rồi không biết dữ liệu cũ nằm ở tầng nào khi gỡ lỗi.\n- Một proxy ở giữa ghi đè hoặc xóa header cache nên cấu hình ở ứng dụng không có hiệu lực.",
+  "body": "Cache không nằm ở một chỗ mà ở **nhiều tầng** dọc theo đường đi của một request. Mỗi tầng chặn một phần tải trước khi nó đi sâu hơn vào hệ thống.\n\n### Các tầng\n1. **Client (trình duyệt, app)**: cache HTTP theo `Cache-Control`, `ETag`; nhanh nhất vì không đi mạng.\n2. **CDN**: giữ nội dung tĩnh (và đôi khi cả API công khai) ở edge gần người dùng.\n3. **Web server / reverse proxy**: Nginx có thể cache phản hồi của backend.\n4. **Tầng ứng dụng**: cache trong tiến trình hoặc Redis/Memcached cho kết quả tính toán, truy vấn.\n5. **Database**: bộ nhớ đệm trang dữ liệu (buffer cache), kết quả view đã materialize.\n\n### Ý chính\n- Request thành công ở tầng càng ngoài thì càng rẻ và nhanh. Mục tiêu là tỉ lệ hit cao ở các tầng ngoài.\n- Mỗi tầng thêm một nguồn dữ liệu cũ tiềm tàng. Cần chính sách rõ: ai có quyền giữ dữ liệu bao lâu.\n- Dữ liệu cá nhân hoá dùng `private` hoặc `no-store`, nếu cache chung có thể rò rỉ dữ liệu giữa người dùng.\n- Dùng khoá cache và phiên bản (hash trong tên file, version trong khoá) để vô hiệu hoá chính xác.\n- Đo tỉ lệ hit từng tầng; cache không giúp được gì nếu hit rate thấp.\n\n### Lỗi hay gặp\n- Chồng nhiều tầng cache rồi không biết dữ liệu cũ nằm ở tầng nào khi gỡ lỗi.\n- Một proxy ở giữa ghi đè hoặc xoá header cache nên cấu hình ở ứng dụng không có hiệu lực.",
   "lessons": [
    {
     "href": "/simulation?scenario=cache-layers",
@@ -920,7 +932,7 @@
   ]
  },
  "Caching › Refresh Ahead": {
-  "body": "**Refresh-ahead** là chiến lược làm mới cache **trước khi** nó hết hạn, dựa trên dự đoán mục nào sắp được dùng. Thay vì để người dùng đầu tiên sau khi hết TTL phải chịu cú trượt chậm, hệ thống đã nạp lại bản mới ở nền.\n\n### Cách hoạt động\nKhi một khóa được đọc mà sắp hết hạn (ví dụ còn dưới 20% TTL), cache vẫn trả bản hiện tại ngay, đồng thời kích hoạt một tác vụ nền nạp lại từ nguồn. Lần đọc kế tiếp thấy bản mới. Một biến thể quen thuộc ở HTTP là `stale-while-revalidate`: phục vụ bản cũ tức thì và làm tươi ở nền.\n\n### Vì sao hữu ích\n- Giảm latency đuôi: người dùng không phải chờ cú trượt cache.\n- Giảm nguy cơ **cache stampede** vì việc nạp lại chỉ xảy ra một lần ở nền thay vì hàng loạt request cùng trượt.\n\n### Ý chính\n- Hợp với dữ liệu nóng, đọc đều và dự đoán được (trang chủ, bảng xếp hạng, cấu hình).\n- Nếu dự đoán sai (nạp trước thứ không ai cần) thì tốn tài nguyên vô ích.\n- Cần chống nạp trùng: chỉ một tác vụ nền cho mỗi khóa.\n- Phức tạp hơn cache-aside đơn giản; chỉ dùng khi cú trượt thực sự gây đau.\n\n### Lỗi hay gặp\n- Làm mới trước hạn quá sớm nên gần như không còn lợi ích của TTL.\n- Quên rằng nếu nguồn lỗi thì cần chính sách: vẫn phục vụ bản cũ hay trả lỗi.\n\n### Tự kiểm tra\n- Refresh-ahead giúp tránh stampede như thế nào?",
+  "body": "**Refresh-ahead** là chiến lược làm mới cache **trước khi** nó hết hạn, dựa trên dự đoán mục nào sắp được dùng. Thay vì để người dùng đầu tiên sau khi hết TTL phải chịu cú trượt chậm, hệ thống đã nạp lại bản mới ở nền.\n\n### Cách hoạt động\nKhi một khoá được đọc mà sắp hết hạn (ví dụ còn dưới 20% TTL), cache vẫn trả bản hiện tại ngay, đồng thời kích hoạt một tác vụ nền nạp lại từ nguồn. Lần đọc kế tiếp thấy bản mới. Một biến thể quen thuộc ở HTTP là `stale-while-revalidate`: phục vụ bản cũ tức thì và làm tươi ở nền.\n\n### Vì sao hữu ích\n- Giảm latency đuôi: người dùng không phải chờ cú trượt cache.\n- Giảm nguy cơ **cache stampede** vì việc nạp lại chỉ xảy ra một lần ở nền thay vì hàng loạt request cùng trượt.\n\n### Ý chính\n- Hợp với dữ liệu nóng, đọc đều và dự đoán được (trang chủ, bảng xếp hạng, cấu hình).\n- Nếu dự đoán sai (nạp trước thứ không ai cần) thì tốn tài nguyên vô ích.\n- Cần chống nạp trùng: chỉ một tác vụ nền cho mỗi khoá.\n- Phức tạp hơn cache-aside đơn giản; chỉ dùng khi cú trượt thực sự gây đau.\n\n### Lỗi hay gặp\n- Làm mới trước hạn quá sớm nên gần như không còn lợi ích của TTL.\n- Quên rằng nếu nguồn lỗi thì cần chính sách: vẫn phục vụ bản cũ hay trả lỗi.\n\n### Tự kiểm tra\n- Refresh-ahead giúp tránh stampede như thế nào?",
   "lessons": [
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
@@ -949,7 +961,7 @@
   ]
  },
  "Caching › Cache tầng ứng dụng (Application-Level Caching)": {
-  "body": "**Cache tầng ứng dụng** là cache do chính code ứng dụng quản lý: lưu kết quả tính toán hoặc truy vấn đắt ở nơi đọc nhanh hơn nguồn gốc. Có hai nơi chính.\n\n- **Cache trong tiến trình (in-process)**: một `Map` hay thư viện LRU trong RAM của chính ứng dụng. Nhanh nhất (không đi mạng), nhưng mỗi instance có bản riêng, dễ lệch nhau và mất khi khởi động lại.\n- **Cache phân tán (distributed)**: Redis hoặc Memcached dùng chung cho mọi instance. Chậm hơn một chút vì đi qua mạng nhưng nhất quán giữa các máy và sống qua lần khởi động lại ứng dụng.\n\n### Chọn cái nào\n- Dữ liệu nhỏ, ít đổi, chấp nhận lệch ngắn hạn (cấu hình, bảng tra cứu): in-process.\n- Dữ liệu cần dùng chung hoặc phải vô hiệu hóa đồng loạt (profile người dùng, kết quả truy vấn): Redis.\n- Hay kết hợp hai tầng: in-process rất ngắn trước, Redis phía sau.\n\n### Ý chính\n- Khóa cache có quy ước, kèm phiên bản hoặc tham số truy vấn để tránh nhầm.\n- Mọi mục có TTL; thêm jitter ngẫu nhiên để các khóa không cùng hết hạn một lúc.\n- Chiến lược xóa khi dữ liệu đổi: xóa tường minh lúc ghi, khóa có phiên bản, hoặc chỉ dựa TTL tùy mức chấp nhận độ cũ.\n- Đo tỉ lệ hit trước khi tin rằng cache có tác dụng; cache hit rate thấp chỉ thêm độ phức tạp.\n- Cache chỉ tốn kém đúng chỗ đắt: đừng cache thứ vốn đã rẻ.\n\n### Lỗi hay gặp\n- Cache in-process không giới hạn kích thước, bộ nhớ rò rỉ.\n- Cache kết quả theo từng người dùng rồi phục vụ nhầm cho người khác do khóa thiếu `userId`.\n\n### Tự kiểm tra\n- Với 10 instance, vì sao cache in-process có thể trả hai giá trị khác nhau cho cùng một khóa?",
+  "body": "**Cache tầng ứng dụng** là cache do chính code ứng dụng quản lý: lưu kết quả tính toán hoặc truy vấn đắt ở nơi đọc nhanh hơn nguồn gốc. Có hai nơi chính.\n\n- **Cache trong tiến trình (in-process)**: một `Map` hay thư viện LRU trong RAM của chính ứng dụng. Nhanh nhất (không đi mạng), nhưng mỗi instance có bản riêng, dễ lệch nhau và mất khi khởi động lại.\n- **Cache phân tán (distributed)**: Redis hoặc Memcached dùng chung cho mọi instance. Chậm hơn một chút vì đi qua mạng nhưng nhất quán giữa các máy và sống qua lần khởi động lại ứng dụng.\n\n### Chọn cái nào\n- Dữ liệu nhỏ, ít đổi, chấp nhận lệch ngắn hạn (cấu hình, bảng tra cứu): in-process.\n- Dữ liệu cần dùng chung hoặc phải vô hiệu hoá đồng loạt (profile người dùng, kết quả truy vấn): Redis.\n- Hay kết hợp hai tầng: in-process rất ngắn trước, Redis phía sau.\n\n### Ý chính\n- Khoá cache có quy ước, kèm phiên bản hoặc tham số truy vấn để tránh nhầm.\n- Mọi mục có TTL; thêm jitter ngẫu nhiên để các khoá không cùng hết hạn một lúc.\n- Chiến lược xoá khi dữ liệu đổi: xoá tường minh lúc ghi, khoá có phiên bản, hoặc chỉ dựa TTL tuỳ mức chấp nhận độ cũ.\n- Đo tỉ lệ hit trước khi tin rằng cache có tác dụng; cache hit rate thấp chỉ thêm độ phức tạp.\n- Cache chỉ tốn kém đúng chỗ đắt: đừng cache thứ vốn đã rẻ.\n\n### Lỗi hay gặp\n- Cache in-process không giới hạn kích thước, bộ nhớ rò rỉ.\n- Cache kết quả theo từng người dùng rồi phục vụ nhầm cho người khác do khoá thiếu `userId`.\n\n### Tự kiểm tra\n- Với 10 instance, vì sao cache in-process có thể trả hai giá trị khác nhau cho cùng một khoá?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
@@ -984,7 +996,7 @@
   ]
  },
  "Caching › Cache tầng Database (Database Caching)": {
-  "body": "**Cache tầng database** có hai nghĩa thực tế. Một là cache mà **database tự có**: bộ nhớ đệm các trang dữ liệu và index đã đọc (buffer cache), nên lần truy vấn sau nhanh hơn mà bạn không phải làm gì. Hai là đặt một **lớp cache (Redis, Memcached) giữa ứng dụng và database** để lưu kết quả truy vấn thường dùng và giảm tải cho database.\n\n### Khi nào nên đặt lớp cache phía trước database\nDatabase thường là phần khó scale nhất. Khi truy vấn đọc lặp lại nhiều lần với cùng kết quả (danh sách danh mục, hồ sơ người dùng, thống kê gộp từ hàng triệu dòng), cache chuyển phần lớn lượt đọc ra khỏi database.\n\n### Ý chính\n- Cache-aside là khuôn thường dùng: trượt thì đọc database rồi nạp cache.\n- Khóa cache gắn với tham số truy vấn; kết quả phải nhất quán với thứ database sẽ trả.\n- Vấn đề khó nhất là **vô hiệu hóa**: khi dữ liệu ghi vào database thì cache phải được xóa hoặc cập nhật, nếu không người dùng thấy dữ liệu cũ.\n- Cache dùng thứ tự sai gây \"đọc thấy bản cũ sau khi ghi\" (read-after-write) nên cần xóa cache sau khi ghi database xong và cân nhắc khóa ngắn hạn.\n- Truy vấn đã có index tốt, chạy vài mili giây, đôi khi không cần cache; hãy đo trước.\n\n### Lỗi hay gặp\n- Cache kết quả của truy vấn bị ảnh hưởng bởi quyền của từng người dùng rồi lộ dữ liệu.\n- Tin rằng cache sẽ che được truy vấn chậm tận gốc, trong khi nên sửa index hoặc truy vấn.\n- Cache stampede khi một khóa nóng hết hạn.\n\n### Tự kiểm tra\n- Thứ tự \"ghi database rồi xóa cache\" hay \"xóa cache rồi ghi database\" an toàn hơn, vì sao?",
+  "body": "**Cache tầng database** có hai nghĩa thực tế. Một là cache mà **database tự có**: bộ nhớ đệm các trang dữ liệu và index đã đọc (buffer cache), nên lần truy vấn sau nhanh hơn mà bạn không phải làm gì. Hai là đặt một **lớp cache (Redis, Memcached) giữa ứng dụng và database** để lưu kết quả truy vấn thường dùng và giảm tải cho database.\n\n### Khi nào nên đặt lớp cache phía trước database\nDatabase thường là phần khó scale nhất. Khi truy vấn đọc lặp lại nhiều lần với cùng kết quả (danh sách danh mục, hồ sơ người dùng, thống kê gộp từ hàng triệu dòng), cache chuyển phần lớn lượt đọc ra khỏi database.\n\n### Ý chính\n- Cache-aside là khuôn thường dùng: trượt thì đọc database rồi nạp cache.\n- Khoá cache gắn với tham số truy vấn; kết quả phải nhất quán với thứ database sẽ trả.\n- Vấn đề khó nhất là **vô hiệu hoá**: khi dữ liệu ghi vào database thì cache phải được xoá hoặc cập nhật, nếu không người dùng thấy dữ liệu cũ.\n- Cache dùng thứ tự sai gây \"đọc thấy bản cũ sau khi ghi\" (read-after-write) nên cần xoá cache sau khi ghi database xong và cân nhắc khoá ngắn hạn.\n- Truy vấn đã có index tốt, chạy vài mili giây, đôi khi không cần cache; hãy đo trước.\n\n### Lỗi hay gặp\n- Cache kết quả của truy vấn bị ảnh hưởng bởi quyền của từng người dùng rồi lộ dữ liệu.\n- Tin rằng cache sẽ che được truy vấn chậm tận gốc, trong khi nên sửa index hoặc truy vấn.\n- Cache stampede khi một khoá nóng hết hạn.\n\n### Tự kiểm tra\n- Thứ tự \"ghi database rồi xoá cache\" hay \"xoá cache rồi ghi database\" an toàn hơn, vì sao?",
   "lessons": [
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-1-bon-khuon",
@@ -1013,7 +1025,7 @@
   ]
  },
  "Asynchronism › Message Queues (Kafka/RabbitMQ)": {
-  "body": "**Message queue** (hàng đợi thông điệp) là một bộ đệm trung gian: bên gửi (producer) đặt thông điệp vào hàng đợi rồi đi tiếp, bên nhận (consumer) lấy ra xử lý khi sẵn sàng. Hai bên không cần chạy cùng lúc, không cần biết nhau.\n\n### Vì sao cần\n- **Tách rời (decoupling)**: dịch vụ gửi email chậm hay chết không kéo theo dịch vụ đặt hàng.\n- **San tải**: lúc cao điểm hàng đợi dài ra, consumer xử lý theo nhịp của mình thay vì bị đổ ngập.\n- **Độ tin cậy**: thông điệp được lưu cho tới khi xử lý xong; consumer lỗi thì thử lại.\n- **Phản hồi nhanh**: API trả `202 Accepted` ngay, việc nặng chạy nền.\n\n### RabbitMQ và Kafka\n- **RabbitMQ** (broker truyền thống): định tuyến linh hoạt, thông điệp bị xóa sau khi được xác nhận. Hợp với hàng đợi tác vụ.\n- **Kafka**: nhật ký sự kiện phân vùng, bền vững, thông điệp được giữ theo thời gian và đọc lại được; thông lượng rất cao. Hợp với luồng sự kiện, event sourcing, phân tích.\n- Với quy mô nhỏ, một công cụ nhẹ như BullMQ chạy trên Redis, hoặc Redis Streams, thường đủ.\n\n### Ý chính\n- Mặc định phổ biến là giao **ít nhất một lần** (at-least-once): thông điệp có thể tới trùng, nên consumer phải **idempotent**.\n- Có dead-letter queue để chứa thông điệp lỗi mãi không xử lý được.\n- Thử lại cần backoff lũy thừa để không dồn dập vào hệ thống đang yếu.\n- Thứ tự thông điệp chỉ được đảm bảo trong phạm vi nhất định (một phân vùng hoặc một hàng đợi một consumer).\n\n### Lỗi hay gặp\n- Hàng đợi không giới hạn, đầy bộ nhớ khi consumer tụt lại.\n- Consumer không idempotent nên xử lý trùng gây hậu quả (trừ tiền hai lần).\n\n### Tự kiểm tra\n- Vì sao \"giao ít nhất một lần\" bắt buộc consumer phải idempotent?",
+  "body": "**Message queue** (hàng đợi thông điệp) là một bộ đệm trung gian: bên gửi (producer) đặt thông điệp vào hàng đợi rồi đi tiếp, bên nhận (consumer) lấy ra xử lý khi sẵn sàng. Hai bên không cần chạy cùng lúc, không cần biết nhau.\n\n### Vì sao cần\n- **Tách rời (decoupling)**: dịch vụ gửi email chậm hay chết không kéo theo dịch vụ đặt hàng.\n- **San tải**: lúc cao điểm hàng đợi dài ra, consumer xử lý theo nhịp của mình thay vì bị đổ ngập.\n- **Độ tin cậy**: thông điệp được lưu cho tới khi xử lý xong; consumer lỗi thì thử lại.\n- **Phản hồi nhanh**: API trả `202 Accepted` ngay, việc nặng chạy nền.\n\n### RabbitMQ và Kafka\n- **RabbitMQ** (broker truyền thống): định tuyến linh hoạt, thông điệp bị xoá sau khi được xác nhận. Hợp với hàng đợi tác vụ.\n- **Kafka**: nhật ký sự kiện phân vùng, bền vững, thông điệp được giữ theo thời gian và đọc lại được; thông lượng rất cao. Hợp với luồng sự kiện, event sourcing, phân tích.\n- Với quy mô nhỏ, một công cụ nhẹ như BullMQ chạy trên Redis, hoặc Redis Streams, thường đủ.\n\n### Ý chính\n- Mặc định phổ biến là giao **ít nhất một lần** (at-least-once): thông điệp có thể tới trùng, nên consumer phải **idempotent**.\n- Có dead-letter queue để chứa thông điệp lỗi mãi không xử lý được.\n- Thử lại cần backoff luỹ thừa để không dồn dập vào hệ thống đang yếu.\n- Thứ tự thông điệp chỉ được đảm bảo trong phạm vi nhất định (một phân vùng hoặc một hàng đợi một consumer).\n\n### Lỗi hay gặp\n- Hàng đợi không giới hạn, đầy bộ nhớ khi consumer tụt lại.\n- Consumer không idempotent nên xử lý trùng gây hậu quả (trừ tiền hai lần).\n\n### Tự kiểm tra\n- Vì sao \"giao ít nhất một lần\" bắt buộc consumer phải idempotent?",
   "lessons": [
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-5-chon-cong-cu",
@@ -1048,7 +1060,7 @@
   ]
  },
  "Asynchronism › Task Queues & Back Pressure": {
-  "body": "**Task queue** là hàng đợi dành riêng cho các **công việc** (job) cần làm nền: gửi email, tạo thumbnail, xuất báo cáo. **Back pressure** là cơ chế để phía chậm báo ngược cho phía nhanh làm chậm lại, tránh bị đổ ngập.\n\n### Quan hệ giữa hai khái niệm\nTask queue giúp tách producer khỏi consumer, nhưng nếu producer đẩy vào nhanh hơn consumer xử lý thì hàng đợi dài mãi, tốn bộ nhớ và độ trễ của từng job tăng lên. Back pressure là cách giữ hệ thống ổn định khi điều đó xảy ra.\n\n### Các cách áp dụng\n- **Giới hạn độ dài hàng đợi**: đầy thì từ chối (trả `429`/`503` kèm `Retry-After`) hoặc chặn producer.\n- **Bóp tốc độ (rate limiting) ở phía worker** để không làm quá tải dịch vụ phía sau.\n- **Tăng số worker** khi hàng đợi dài (autoscale theo độ dài hàng đợi).\n- **Bỏ bớt tải (load shedding)**: có chủ đích bỏ việc ít quan trọng khi quá tải.\n\n### Ý chính\n- Theo dõi độ dài hàng đợi và tuổi của job cũ nhất, đây là chỉ số sức khỏe quan trọng.\n- Đặt độ ưu tiên để việc quan trọng không bị kẹt sau việc nặng.\n- Thử lại có backoff và có giới hạn; job lỗi mãi chuyển sang dead-letter queue.\n- Một worker chết giữa chừng không được làm mất job: cần cơ chế khóa có hạn và nhận lại.\n\n### Lỗi hay gặp\n- Không giới hạn hàng đợi nên một đợt tăng đột biến làm cạn bộ nhớ.\n- Thử lại ngay lập tức không backoff khiến hệ thống đang yếu càng yếu thêm.",
+  "body": "**Task queue** là hàng đợi dành riêng cho các **công việc** (job) cần làm nền: gửi email, tạo thumbnail, xuất báo cáo. **Back pressure** là cơ chế để phía chậm báo ngược cho phía nhanh làm chậm lại, tránh bị đổ ngập.\n\n### Quan hệ giữa hai khái niệm\nTask queue giúp tách producer khỏi consumer, nhưng nếu producer đẩy vào nhanh hơn consumer xử lý thì hàng đợi dài mãi, tốn bộ nhớ và độ trễ của từng job tăng lên. Back pressure là cách giữ hệ thống ổn định khi điều đó xảy ra.\n\n### Các cách áp dụng\n- **Giới hạn độ dài hàng đợi**: đầy thì từ chối (trả `429`/`503` kèm `Retry-After`) hoặc chặn producer.\n- **Bóp tốc độ (rate limiting) ở phía worker** để không làm quá tải dịch vụ phía sau.\n- **Tăng số worker** khi hàng đợi dài (autoscale theo độ dài hàng đợi).\n- **Bỏ bớt tải (load shedding)**: có chủ đích bỏ việc ít quan trọng khi quá tải.\n\n### Ý chính\n- Theo dõi độ dài hàng đợi và tuổi của job cũ nhất, đây là chỉ số sức khoẻ quan trọng.\n- Đặt độ ưu tiên để việc quan trọng không bị kẹt sau việc nặng.\n- Thử lại có backoff và có giới hạn; job lỗi mãi chuyển sang dead-letter queue.\n- Một worker chết giữa chừng không được làm mất job: cần cơ chế khoá có hạn và nhận lại.\n\n### Lỗi hay gặp\n- Không giới hạn hàng đợi nên một đợt tăng đột biến làm cạn bộ nhớ.\n- Thử lại ngay lập tức không backoff khiến hệ thống đang yếu càng yếu thêm.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
@@ -1155,7 +1167,7 @@
   ]
  },
  "Asynchronism › Schedule Driven (Cron Job / Scheduled Tasks)": {
-  "body": "**Schedule-driven** là mô hình chạy tác vụ theo **lịch cố định** thay vì theo yêu cầu: mỗi đêm dọn dữ liệu cũ, mỗi giờ tổng hợp báo cáo, mỗi 5 phút đồng bộ. Công cụ cổ điển là **cron**; trong ứng dụng có scheduler hoặc job định kỳ của hàng đợi.\n\n### Cú pháp cron cơ bản\n```\n┌ phút (0-59)\n│ ┌ giờ (0-23)\n│ │ ┌ ngày trong tháng\n│ │ │ ┌ tháng\n│ │ │ │ ┌ thứ trong tuần\n* * * * *\n30 2 * * *     # 02:30 mỗi ngày\n*/5 * * * *    # mỗi 5 phút\n```\n\n### Ý chính\n- Lịch là \"không sớm hơn\", không phải \"đúng giây\": có độ trễ do tải và khởi động.\n- **Chạy trùng khi có nhiều instance**: nếu mỗi bản sao ứng dụng đều chạy cron của mình thì tác vụ chạy N lần. Cần một nơi duy nhất giữ lịch (job định kỳ trong hàng đợi dùng chung, khóa phân tán, hoặc một scheduler riêng).\n- Tác vụ phải **idempotent** và chịu được bị bỏ lỡ hoặc chạy chồng.\n- Đừng dùng `setInterval` trong ứng dụng cho việc quan trọng: mất khi khởi động lại, nhân lên theo số instance.\n- Ghi nhận chạy thành công/thất bại và có cảnh báo nếu lịch không chạy.\n- Chú ý múi giờ và giờ mùa hè khi đặt lịch.\n\n### Lỗi hay gặp\n- Hai lần chạy chồng nhau (lần trước chưa xong thì lần sau bắt đầu) làm hỏng dữ liệu.\n- Lịch chạy vào đúng giờ cao điểm.",
+  "body": "**Schedule-driven** là mô hình chạy tác vụ theo **lịch cố định** thay vì theo yêu cầu: mỗi đêm dọn dữ liệu cũ, mỗi giờ tổng hợp báo cáo, mỗi 5 phút đồng bộ. Công cụ cổ điển là **cron**; trong ứng dụng có scheduler hoặc job định kỳ của hàng đợi.\n\n### Cú pháp cron cơ bản\n```\n┌ phút (0-59)\n│ ┌ giờ (0-23)\n│ │ ┌ ngày trong tháng\n│ │ │ ┌ tháng\n│ │ │ │ ┌ thứ trong tuần\n* * * * *\n30 2 * * *     # 02:30 mỗi ngày\n*/5 * * * *    # mỗi 5 phút\n```\n\n### Ý chính\n- Lịch là \"không sớm hơn\", không phải \"đúng giây\": có độ trễ do tải và khởi động.\n- **Chạy trùng khi có nhiều instance**: nếu mỗi bản sao ứng dụng đều chạy cron của mình thì tác vụ chạy N lần. Cần một nơi duy nhất giữ lịch (job định kỳ trong hàng đợi dùng chung, khoá phân tán, hoặc một scheduler riêng).\n- Tác vụ phải **idempotent** và chịu được bị bỏ lỡ hoặc chạy chồng.\n- Đừng dùng `setInterval` trong ứng dụng cho việc quan trọng: mất khi khởi động lại, nhân lên theo số instance.\n- Ghi nhận chạy thành công/thất bại và có cảnh báo nếu lịch không chạy.\n- Chú ý múi giờ và giờ mùa hè khi đặt lịch.\n\n### Lỗi hay gặp\n- Hai lần chạy chồng nhau (lần trước chưa xong thì lần sau bắt đầu) làm hỏng dữ liệu.\n- Lịch chạy vào đúng giờ cao điểm.",
   "lessons": [
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
@@ -1178,7 +1190,7 @@
   ]
  },
  "Asynchronism › Returning Results cho Background Jobs": {
-  "body": "Khi một việc chạy nền, request ban đầu đã trả lời xong (thường `202 Accepted`). Vậy kết quả đến tay client bằng cách nào? Có ba cách chính.\n\n### 1. Polling (hỏi lại)\nPhản hồi `202` kèm `Location` trỏ tới một **tài nguyên công việc** (`/jobs/123`) và `Retry-After`. Client định kỳ gọi để biết trạng thái (`queued`, `running`, `succeeded`, `failed`), tiến độ và khi xong có đường dẫn kết quả. Đơn giản, hoạt động mọi nơi, nhưng tốn request lặp và có độ trễ bằng chu kỳ hỏi.\n\n### 2. Webhook (gọi ngược)\nClient cung cấp một URL; khi xong server gọi POST tới đó. Hiệu quả cho giao tiếp giữa các máy chủ. Bên nhận phải xác thực chữ ký, xử lý được lần gọi trùng và gọi sai thứ tự.\n\n### 3. Đẩy thời gian thực\nServer-Sent Events hoặc WebSocket đẩy cập nhật cho trình duyệt đang mở. Tức thì, hợp với giao diện cần tiến độ, nhưng phải giữ kết nối mở.\n\n### Ý chính\n- Tài nguyên công việc cần: id, trạng thái, tiến độ, kết quả hoặc lỗi, và hạn sử dụng (hết hạn thì trả `410`).\n- Trạng thái nên lưu bền (database), không chỉ trong RAM.\n- Cho phép hủy và dùng idempotency key để bấm lại không tạo việc mới.\n- Chọn theo người nhận: người dùng ở trình duyệt thì polling/SSE; hệ thống khác thì webhook.\n\n### Lỗi hay gặp\n- Polling quá dày làm tải cho server.\n- Webhook không có thử lại nên mất thông báo khi bên nhận tạm sập.",
+  "body": "Khi một việc chạy nền, request ban đầu đã trả lời xong (thường `202 Accepted`). Vậy kết quả đến tay client bằng cách nào? Có ba cách chính.\n\n### 1. Polling (hỏi lại)\nPhản hồi `202` kèm `Location` trỏ tới một **tài nguyên công việc** (`/jobs/123`) và `Retry-After`. Client định kỳ gọi để biết trạng thái (`queued`, `running`, `succeeded`, `failed`), tiến độ và khi xong có đường dẫn kết quả. Đơn giản, hoạt động mọi nơi, nhưng tốn request lặp và có độ trễ bằng chu kỳ hỏi.\n\n### 2. Webhook (gọi ngược)\nClient cung cấp một URL; khi xong server gọi POST tới đó. Hiệu quả cho giao tiếp giữa các máy chủ. Bên nhận phải xác thực chữ ký, xử lý được lần gọi trùng và gọi sai thứ tự.\n\n### 3. Đẩy thời gian thực\nServer-Sent Events hoặc WebSocket đẩy cập nhật cho trình duyệt đang mở. Tức thì, hợp với giao diện cần tiến độ, nhưng phải giữ kết nối mở.\n\n### Ý chính\n- Tài nguyên công việc cần: id, trạng thái, tiến độ, kết quả hoặc lỗi, và hạn sử dụng (hết hạn thì trả `410`).\n- Trạng thái nên lưu bền (database), không chỉ trong RAM.\n- Cho phép huỷ và dùng idempotency key để bấm lại không tạo việc mới.\n- Chọn theo người nhận: người dùng ở trình duyệt thì polling/SSE; hệ thống khác thì webhook.\n\n### Lỗi hay gặp\n- Polling quá dày làm tải cho server.\n- Webhook không có thử lại nên mất thông báo khi bên nhận tạm sập.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
@@ -1207,7 +1219,7 @@
   ]
  },
  "Asynchronism › Back Pressure": {
-  "body": "**Back pressure** (áp lực ngược) là cơ chế để thành phần xử lý chậm báo cho thành phần gửi nhanh biết \"chậm lại\", thay vì để dữ liệu dồn ứ không kiểm soát. Hình dung ống nước: nếu đầu ra bị nghẽn, áp suất dội ngược về nguồn và nguồn giảm lưu lượng.\n\n### Vì sao quan trọng\nKhông có back pressure, bộ đệm giữa hai bên phình mãi: bộ nhớ cạn, độ trễ tăng vô hạn rồi hệ thống sập, thường kéo theo cả những phần đang khỏe. Quá tải mà tiếp tục nhận hết mọi việc thì **không ai** được phục vụ tốt (goodput giảm mạnh); từ chối bớt việc để phục vụ tốt phần còn lại là có lợi hơn.\n\n### Các hình thức\n- **Chặn hoặc làm chậm producer** khi bộ đệm đầy: như `stream.pipe()` trong Node tạm dừng nguồn đọc khi nơi ghi chưa kịp.\n- **Từ chối sớm**: trả `503` kèm `Retry-After` hoặc `429` khi hàng đợi/hệ thống vượt ngưỡng (load shedding).\n- **Giới hạn bộ đệm** (hàng đợi có kích thước tối đa).\n- **Giới hạn đồng thời** (số request/kết nối xử lý cùng lúc) và timeout rõ ràng.\n- Phía client: tôn trọng `Retry-After`, lùi dần kèm jitter để không dồn dập thử lại.\n\n### Ý chính\n- Mọi bộ đệm nên có giới hạn; bộ đệm vô hạn chỉ che giấu sự cố cho tới khi hết RAM.\n- Back pressure nên được truyền ngược suốt chuỗi, không chỉ ở một mắt xích.\n- Chọn `429` (bạn gửi quá nhiều) hay `503` (tôi đang quá tải) đúng ngữ nghĩa.\n\n### Lỗi hay gặp\n- Hàng đợi không giới hạn giữa hai dịch vụ.\n- Client thử lại ngay lập tức, nhân đôi tải đúng lúc hệ thống yếu.\n\n### Tự kiểm tra\n- Vì sao từ chối bớt request đôi khi lại làm tổng số request thành công tăng lên?",
+  "body": "**Back pressure** (áp lực ngược) là cơ chế để thành phần xử lý chậm báo cho thành phần gửi nhanh biết \"chậm lại\", thay vì để dữ liệu dồn ứ không kiểm soát. Hình dung ống nước: nếu đầu ra bị nghẽn, áp suất dội ngược về nguồn và nguồn giảm lưu lượng.\n\n### Vì sao quan trọng\nKhông có back pressure, bộ đệm giữa hai bên phình mãi: bộ nhớ cạn, độ trễ tăng vô hạn rồi hệ thống sập, thường kéo theo cả những phần đang khoẻ. Quá tải mà tiếp tục nhận hết mọi việc thì **không ai** được phục vụ tốt (goodput giảm mạnh); từ chối bớt việc để phục vụ tốt phần còn lại là có lợi hơn.\n\n### Các hình thức\n- **Chặn hoặc làm chậm producer** khi bộ đệm đầy: như `stream.pipe()` trong Node tạm dừng nguồn đọc khi nơi ghi chưa kịp.\n- **Từ chối sớm**: trả `503` kèm `Retry-After` hoặc `429` khi hàng đợi/hệ thống vượt ngưỡng (load shedding).\n- **Giới hạn bộ đệm** (hàng đợi có kích thước tối đa).\n- **Giới hạn đồng thời** (số request/kết nối xử lý cùng lúc) và timeout rõ ràng.\n- Phía client: tôn trọng `Retry-After`, lùi dần kèm jitter để không dồn dập thử lại.\n\n### Ý chính\n- Mọi bộ đệm nên có giới hạn; bộ đệm vô hạn chỉ che giấu sự cố cho tới khi hết RAM.\n- Back pressure nên được truyền ngược suốt chuỗi, không chỉ ở một mắt xích.\n- Chọn `429` (bạn gửi quá nhiều) hay `503` (tôi đang quá tải) đúng ngữ nghĩa.\n\n### Lỗi hay gặp\n- Hàng đợi không giới hạn giữa hai dịch vụ.\n- Client thử lại ngay lập tức, nhân đôi tải đúng lúc hệ thống yếu.\n\n### Tự kiểm tra\n- Vì sao từ chối bớt request đôi khi lại làm tổng số request thành công tăng lên?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
@@ -1236,7 +1248,7 @@
   ]
  },
  "Asynchronism › Task Queues": {
-  "body": "**Task queue** là kiến trúc hàng đợi chuyên cho việc nặng hoặc chậm: tách chúng ra khỏi request chính để chạy ở các tiến trình **worker** riêng. Celery (Python), Sidekiq (Ruby), Bull/BullMQ (Node.js) là các công cụ quen thuộc.\n\n### Các thành phần\n- **Producer**: nơi sinh công việc (API của bạn), đẩy job vào queue kèm dữ liệu cần thiết.\n- **Broker/Queue**: nơi lưu job (Redis, RabbitMQ, database).\n- **Worker**: tiến trình lấy job, thực thi, báo kết quả. Có thể chạy nhiều worker song song để tăng thông lượng.\n- **Kho kết quả** (tùy chọn): lưu trạng thái và kết quả để client truy vấn.\n\n### Ví dụ với BullMQ\n```js\n// producer\nawait emailQueue.add('send-welcome', { userId: 42 },\n  { attempts: 5, backoff: { type: 'exponential', delay: 2000 } });\n\n// worker\nnew Worker('email', async (job) => {\n  await sendWelcomeEmail(job.data.userId);\n}, { connection });\n```\n\n### Ý chính\n- Cấu hình **thử lại** có backoff; mặc định nhiều công cụ không thử lại.\n- Job phải **idempotent**: cùng một job chạy hai lần không gây hậu quả kép.\n- Hỗ trợ độ trễ, ưu tiên, giới hạn tốc độ, job lặp theo lịch.\n- Tắt êm: worker nhận SIGTERM thì làm xong job đang chạy rồi mới thoát; job của worker bị giết đột ngột sẽ được nhận lại sau khi hết thời hạn khóa.\n- Chỉ truyền id và dữ liệu nhỏ trong job, dữ liệu lớn để ở kho khác.\n\n### Lỗi hay gặp\n- Để job treo vì không có timeout.\n- Cho worker kết nối database quá nhiều làm cạn pool.\n\n### Tự kiểm tra\n- Tăng số worker từ 1 lên 3 thì điều gì thay đổi, và có rủi ro gì với thứ tự job?",
+  "body": "**Task queue** là kiến trúc hàng đợi chuyên cho việc nặng hoặc chậm: tách chúng ra khỏi request chính để chạy ở các tiến trình **worker** riêng. Celery (Python), Sidekiq (Ruby), Bull/BullMQ (Node.js) là các công cụ quen thuộc.\n\n### Các thành phần\n- **Producer**: nơi sinh công việc (API của bạn), đẩy job vào queue kèm dữ liệu cần thiết.\n- **Broker/Queue**: nơi lưu job (Redis, RabbitMQ, database).\n- **Worker**: tiến trình lấy job, thực thi, báo kết quả. Có thể chạy nhiều worker song song để tăng thông lượng.\n- **Kho kết quả** (tuỳ chọn): lưu trạng thái và kết quả để client truy vấn.\n\n### Ví dụ với BullMQ\n```js\n// producer\nawait emailQueue.add('send-welcome', { userId: 42 },\n  { attempts: 5, backoff: { type: 'exponential', delay: 2000 } });\n\n// worker\nnew Worker('email', async (job) => {\n  await sendWelcomeEmail(job.data.userId);\n}, { connection });\n```\n\n### Ý chính\n- Cấu hình **thử lại** có backoff; mặc định nhiều công cụ không thử lại.\n- Job phải **idempotent**: cùng một job chạy hai lần không gây hậu quả kép.\n- Hỗ trợ độ trễ, ưu tiên, giới hạn tốc độ, job lặp theo lịch.\n- Tắt êm: worker nhận SIGTERM thì làm xong job đang chạy rồi mới thoát; job của worker bị giết đột ngột sẽ được nhận lại sau khi hết thời hạn khoá.\n- Chỉ truyền id và dữ liệu nhỏ trong job, dữ liệu lớn để ở kho khác.\n\n### Lỗi hay gặp\n- Để job treo vì không có timeout.\n- Cho worker kết nối database quá nhiều làm cạn pool.\n\n### Tự kiểm tra\n- Tăng số worker từ 1 lên 3 thì điều gì thay đổi, và có rủi ro gì với thứ tự job?",
   "lessons": [
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-2-bullmq-co-ban",
@@ -1265,7 +1277,7 @@
   ]
  },
  "Asynchronism › Messaging": {
-  "body": "**Messaging** (nhắn tin giữa các dịch vụ) dùng một **message broker** làm trung gian để các dịch vụ trao đổi thông điệp mà không gọi trực tiếp nhau. Đây là **giao tiếp bất đồng bộ, ghép lỏng (loose coupling)**: bên gửi không cần biết ai nhận hay nhận lúc nào.\n\n### Hai mô hình chính\n- **Point-to-point (hàng đợi)**: mỗi thông điệp được đúng một consumer xử lý. Dùng để chia việc.\n- **Publish/subscribe**: một thông điệp được gửi tới tất cả bên đăng ký. Dùng để thông báo sự kiện.\n\n### Vì sao cần\nGọi đồng bộ (HTTP) thì bên gọi phải chờ và phụ thuộc vào sức khỏe của bên nhận. Messaging cho phép bên nhận chậm hoặc tạm chết mà bên gửi vẫn chạy; thông điệp được giữ lại và xử lý sau.\n\n### Ý chính\n- Thông điệp có phong bì (id, loại, thời gian, phiên bản) và nội dung. Thiết kế hợp đồng thông điệp cẩn thận vì nhiều bên đọc nó.\n- Đảm bảo giao: tối đa một lần (có thể mất), ít nhất một lần (có thể trùng, phổ biến nhất), đúng một lần (khó, thường mô phỏng bằng consumer idempotent).\n- Thứ tự thông điệp thường chỉ được giữ trong phạm vi nhỏ (một phân vùng).\n- Phải xử lý thông điệp lỗi (dead-letter queue) và thông điệp không đọc được.\n- Mất tính đồng bộ nên khó gỡ lỗi: cần id tương quan (correlation id) xuyên các dịch vụ.\n\n### Lỗi hay gặp\n- Coi messaging như gọi hàm từ xa rồi chờ phản hồi ngay.\n- Đổi định dạng thông điệp làm vỡ consumer cũ.",
+  "body": "**Messaging** (nhắn tin giữa các dịch vụ) dùng một **message broker** làm trung gian để các dịch vụ trao đổi thông điệp mà không gọi trực tiếp nhau. Đây là **giao tiếp bất đồng bộ, ghép lỏng (loose coupling)**: bên gửi không cần biết ai nhận hay nhận lúc nào.\n\n### Hai mô hình chính\n- **Point-to-point (hàng đợi)**: mỗi thông điệp được đúng một consumer xử lý. Dùng để chia việc.\n- **Publish/subscribe**: một thông điệp được gửi tới tất cả bên đăng ký. Dùng để thông báo sự kiện.\n\n### Vì sao cần\nGọi đồng bộ (HTTP) thì bên gọi phải chờ và phụ thuộc vào sức khoẻ của bên nhận. Messaging cho phép bên nhận chậm hoặc tạm chết mà bên gửi vẫn chạy; thông điệp được giữ lại và xử lý sau.\n\n### Ý chính\n- Thông điệp có phong bì (id, loại, thời gian, phiên bản) và nội dung. Thiết kế hợp đồng thông điệp cẩn thận vì nhiều bên đọc nó.\n- Đảm bảo giao: tối đa một lần (có thể mất), ít nhất một lần (có thể trùng, phổ biến nhất), đúng một lần (khó, thường mô phỏng bằng consumer idempotent).\n- Thứ tự thông điệp thường chỉ được giữ trong phạm vi nhỏ (một phân vùng).\n- Phải xử lý thông điệp lỗi (dead-letter queue) và thông điệp không đọc được.\n- Mất tính đồng bộ nên khó gỡ lỗi: cần id tương quan (correlation id) xuyên các dịch vụ.\n\n### Lỗi hay gặp\n- Coi messaging như gọi hàm từ xa rồi chờ phản hồi ngay.\n- Đổi định dạng thông điệp làm vỡ consumer cũ.",
   "lessons": [
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-1-pubsub",
@@ -1323,7 +1335,7 @@
   ]
  },
  "Asynchronism › Competing Consumers": {
-  "body": "**Competing Consumers** là mẫu thiết kế trong đó **nhiều consumer cùng đọc từ một hàng đợi**, tranh nhau lấy thông điệp; mỗi thông điệp chỉ được **đúng một** consumer xử lý. Thêm consumer là tăng thông lượng, gần như tuyến tính nếu công việc độc lập với nhau.\n\n### Vì sao hữu ích\n- **Mở rộng**: hàng đợi dài thì thêm worker, ngắn thì bớt.\n- **Chịu lỗi**: một worker chết thì các worker còn lại tiếp tục; việc đang dở của nó được trả lại hàng đợi để người khác nhận.\n- **Cân bằng tải tự nhiên**: worker nhanh lấy nhiều việc hơn, không cần thuật toán phân phối riêng.\n\n### Ví dụ\nMột lô 6 việc, mỗi việc mất vài giây: một worker mất khoảng 30 giây, ba worker song song chỉ còn khoảng 10 giây. Với Redis Streams, **consumer group** làm đúng việc này: mỗi tin chỉ giao cho một thành viên, tin chưa được xác nhận (ACK) nằm trong danh sách chờ để nhận lại nếu cần.\n\n### Ý chính\n- Cần cơ chế **xác nhận (ACK)** và thời hạn khóa: consumer lấy việc nhưng chết trước khi xong thì việc phải quay lại hàng.\n- Hậu quả là việc có thể bị xử lý **hai lần**, nên consumer phải idempotent.\n- **Thứ tự** không được đảm bảo giữa các consumer. Nếu cần thứ tự theo khóa (theo từng người dùng) thì dùng phân vùng theo khóa để các thông điệp cùng khóa vào cùng một consumer.\n- Giới hạn số kết nối tới tài nguyên dùng chung (database) khi tăng số worker.\n\n### Lỗi hay gặp\n- Giả định thứ tự xử lý khi có nhiều consumer.\n- Tăng worker lên nhưng nút thắt là database nên không nhanh hơn.\n\n### Tự kiểm tra\n- Vì sao cần ACK và hạn khóa khi có nhiều consumer?",
+  "body": "**Competing Consumers** là mẫu thiết kế trong đó **nhiều consumer cùng đọc từ một hàng đợi**, tranh nhau lấy thông điệp; mỗi thông điệp chỉ được **đúng một** consumer xử lý. Thêm consumer là tăng thông lượng, gần như tuyến tính nếu công việc độc lập với nhau.\n\n### Vì sao hữu ích\n- **Mở rộng**: hàng đợi dài thì thêm worker, ngắn thì bớt.\n- **Chịu lỗi**: một worker chết thì các worker còn lại tiếp tục; việc đang dở của nó được trả lại hàng đợi để người khác nhận.\n- **Cân bằng tải tự nhiên**: worker nhanh lấy nhiều việc hơn, không cần thuật toán phân phối riêng.\n\n### Ví dụ\nMột lô 6 việc, mỗi việc mất vài giây: một worker mất khoảng 30 giây, ba worker song song chỉ còn khoảng 10 giây. Với Redis Streams, **consumer group** làm đúng việc này: mỗi tin chỉ giao cho một thành viên, tin chưa được xác nhận (ACK) nằm trong danh sách chờ để nhận lại nếu cần.\n\n### Ý chính\n- Cần cơ chế **xác nhận (ACK)** và thời hạn khoá: consumer lấy việc nhưng chết trước khi xong thì việc phải quay lại hàng.\n- Hậu quả là việc có thể bị xử lý **hai lần**, nên consumer phải idempotent.\n- **Thứ tự** không được đảm bảo giữa các consumer. Nếu cần thứ tự theo khoá (theo từng người dùng) thì dùng phân vùng theo khoá để các thông điệp cùng khoá vào cùng một consumer.\n- Giới hạn số kết nối tới tài nguyên dùng chung (database) khi tăng số worker.\n\n### Lỗi hay gặp\n- Giả định thứ tự xử lý khi có nhiều consumer.\n- Tăng worker lên nhưng nút thắt là database nên không nhanh hơn.\n\n### Tự kiểm tra\n- Vì sao cần ACK và hạn khoá khi có nhiều consumer?",
   "lessons": [
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-3-consumer-group",
@@ -1369,7 +1381,7 @@
   ]
  },
  "Asynchronism › Claim Check": {
-  "body": "**Claim Check** (phiếu nhận đồ) là mẫu để gửi dữ liệu lớn qua hệ thống nhắn tin mà không nhét nguyên dữ liệu vào thông điệp. Bạn **cất payload lớn** (file, ảnh, tài liệu) vào một kho ngoài như object storage, rồi chỉ gửi trong thông điệp một **tham chiếu nhỏ** (khóa, URL). Bên nhận dùng tham chiếu để lấy dữ liệu khi cần, như đưa phiếu để nhận lại hành lý đã gửi.\n\n### Vì sao cần\nBroker thường giới hạn kích thước thông điệp (hàng trăm KB tới vài MB) và thông điệp lớn làm chậm broker, tốn RAM, khó thử lại. Giữ thông điệp nhỏ thì hàng đợi nhanh và ổn định.\n\n### Ý chính\n- Quy trình: producer tải payload lên object storage, nhận khóa; gửi thông điệp chứa khóa và vài metadata; consumer đọc khóa, tải về, xử lý.\n- Với upload từ client, dùng **presigned URL** để trình duyệt đẩy file thẳng lên object storage, không đi qua API của bạn.\n- Dọn dẹp: khi xử lý xong hoặc hết hạn thì xóa payload để khỏi tích lũy. Đặt quy tắc vòng đời (lifecycle) cho bucket.\n- Bảo mật: tham chiếu không đoán được, quyền truy cập có thời hạn.\n- Cách \"sự kiện mỏng\" (chỉ id, người nghe tự đọc chi tiết) cũng là cùng tinh thần.\n\n### Lỗi hay gặp\n- Payload bị xóa trước khi consumer kịp đọc.\n- Quên dọn payload mồ côi (có tham chiếu nhưng thông điệp không bao giờ được xử lý).\n- Ký URL không ràng buộc loại tệp hay kích thước nên bị lạm dụng.",
+  "body": "**Claim Check** (phiếu nhận đồ) là mẫu để gửi dữ liệu lớn qua hệ thống nhắn tin mà không nhét nguyên dữ liệu vào thông điệp. Bạn **cất payload lớn** (file, ảnh, tài liệu) vào một kho ngoài như object storage, rồi chỉ gửi trong thông điệp một **tham chiếu nhỏ** (khoá, URL). Bên nhận dùng tham chiếu để lấy dữ liệu khi cần, như đưa phiếu để nhận lại hành lý đã gửi.\n\n### Vì sao cần\nBroker thường giới hạn kích thước thông điệp (hàng trăm KB tới vài MB) và thông điệp lớn làm chậm broker, tốn RAM, khó thử lại. Giữ thông điệp nhỏ thì hàng đợi nhanh và ổn định.\n\n### Ý chính\n- Quy trình: producer tải payload lên object storage, nhận khoá; gửi thông điệp chứa khoá và vài metadata; consumer đọc khoá, tải về, xử lý.\n- Với upload từ client, dùng **presigned URL** để trình duyệt đẩy file thẳng lên object storage, không đi qua API của bạn.\n- Dọn dẹp: khi xử lý xong hoặc hết hạn thì xoá payload để khỏi tích luỹ. Đặt quy tắc vòng đời (lifecycle) cho bucket.\n- Bảo mật: tham chiếu không đoán được, quyền truy cập có thời hạn.\n- Cách \"sự kiện mỏng\" (chỉ id, người nghe tự đọc chi tiết) cũng là cùng tinh thần.\n\n### Lỗi hay gặp\n- Payload bị xoá trước khi consumer kịp đọc.\n- Quên dọn payload mồ côi (có tham chiếu nhưng thông điệp không bao giờ được xử lý).\n- Ký URL không ràng buộc loại tệp hay kích thước nên bị lạm dụng.",
   "lessons": [
    {
     "href": "/simulation?scenario=upload",
@@ -1392,7 +1404,7 @@
   ]
  },
  "Asynchronism › Async Request Reply": {
-  "body": "**Async Request-Reply** cho phép client gửi một yêu cầu, **không chờ kết quả** trong cùng kết nối, mà nhận kết quả sau. Dùng khi việc xử lý lâu hơn một vòng HTTP bình thường chịu được (hàng chục giây tới vài phút), như xuất báo cáo, chuyển mã video.\n\n### Vì sao cần\nGiữ một kết nối HTTP mở lâu là mong manh: proxy, load balancer và trình duyệt đều có timeout. Trong ví dụ thực tế, một tác vụ 114 giây đứng sau proxy giới hạn 100 giây trả `524` dù server vẫn đang làm; người dùng bấm lại thì việc bị nhân đôi.\n\n### Luồng chuẩn\n1. Client `POST /exports`.\n2. Server kiểm tra hợp lệ, tạo công việc, trả ngay **`202 Accepted`** kèm `Location: /exports/123` và tùy chọn `Retry-After: 5`.\n3. Client `GET /exports/123` để thấy `running`, `succeeded`, `failed`.\n4. Khi xong, tài nguyên chứa đường dẫn kết quả (hoặc client được chuyển tới đó bằng `303 See Other`).\n\nThay polling có thể dùng webhook (server gọi ngược) hoặc kênh đẩy (SSE/WebSocket).\n\n### Ý chính\n- Công việc là một **tài nguyên** có vòng đời: id, trạng thái, tiến độ, kết quả/lỗi, thời điểm hết hạn.\n- Dùng **idempotency key** để bấm lại không tạo công việc thứ hai.\n- Chỉ chủ sở hữu mới xem được công việc của mình (kiểm quyền; trả 404 cho việc của người khác).\n- Có đường hủy; trạng thái lưu bền, không chỉ trong RAM.\n\n### Lỗi hay gặp\n- Trả 200 kèm \"đang xử lý\" thay vì 202, làm client hiểu nhầm là đã xong.\n- Polling dày không có `Retry-After`.",
+  "body": "**Async Request-Reply** cho phép client gửi một yêu cầu, **không chờ kết quả** trong cùng kết nối, mà nhận kết quả sau. Dùng khi việc xử lý lâu hơn một vòng HTTP bình thường chịu được (hàng chục giây tới vài phút), như xuất báo cáo, chuyển mã video.\n\n### Vì sao cần\nGiữ một kết nối HTTP mở lâu là mong manh: proxy, load balancer và trình duyệt đều có timeout. Trong ví dụ thực tế, một tác vụ 114 giây đứng sau proxy giới hạn 100 giây trả `524` dù server vẫn đang làm; người dùng bấm lại thì việc bị nhân đôi.\n\n### Luồng chuẩn\n1. Client `POST /exports`.\n2. Server kiểm tra hợp lệ, tạo công việc, trả ngay **`202 Accepted`** kèm `Location: /exports/123` và tuỳ chọn `Retry-After: 5`.\n3. Client `GET /exports/123` để thấy `running`, `succeeded`, `failed`.\n4. Khi xong, tài nguyên chứa đường dẫn kết quả (hoặc client được chuyển tới đó bằng `303 See Other`).\n\nThay polling có thể dùng webhook (server gọi ngược) hoặc kênh đẩy (SSE/WebSocket).\n\n### Ý chính\n- Công việc là một **tài nguyên** có vòng đời: id, trạng thái, tiến độ, kết quả/lỗi, thời điểm hết hạn.\n- Dùng **idempotency key** để bấm lại không tạo công việc thứ hai.\n- Chỉ chủ sở hữu mới xem được công việc của mình (kiểm quyền; trả 404 cho việc của người khác).\n- Có đường huỷ; trạng thái lưu bền, không chỉ trong RAM.\n\n### Lỗi hay gặp\n- Trả 200 kèm \"đang xử lý\" thay vì 202, làm client hiểu nhầm là đã xong.\n- Polling dày không có `Retry-After`.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
@@ -1498,7 +1510,7 @@
   ]
  },
  "Communication › REST vs GraphQL vs RPC/gRPC": {
-  "body": "Ba phong cách thiết kế API để các dịch vụ hoặc client nói chuyện với nhau, mỗi cái mạnh ở một bối cảnh.\n\n### REST\nMô hình hóa **tài nguyên** (`/orders/42`) và dùng các phương thức HTTP chuẩn (GET, POST, PUT, DELETE). Dựa trên HTTP nên tận dụng được cache, công cụ, trình duyệt; đơn giản và phổ biến nhất. Điểm yếu: over-fetching (lấy dư trường) hoặc under-fetching (phải gọi nhiều lần để ghép dữ liệu).\n\n### GraphQL\nClient gửi một truy vấn nói rõ cần **đúng những trường nào**, server trả đúng cấu trúc đó trong một lần gọi. Hợp với client đa dạng (web, mobile) cần dữ liệu khác nhau. Cái giá: dễ rơi vào N+1 phía server (cần DataLoader), client có thể gửi truy vấn sâu tốn kém (cần giới hạn độ sâu và độ phức tạp), cache HTTP khó hơn, và lỗi thường vẫn trả HTTP 200.\n\n### gRPC\nGọi hàm từ xa (RPC) dùng **Protocol Buffers** (định dạng nhị phân gọn) trên HTTP/2, hỗ trợ streaming hai chiều và sinh code client/server từ file hợp đồng. Nhanh và gọn, hợp với giao tiếp **giữa các dịch vụ nội bộ**. Trình duyệt không gọi trực tiếp dễ dàng, và payload nhị phân khó đọc bằng mắt.\n\n### Chọn thế nào\n- API công khai, nhiều bên tích hợp: REST (kèm OpenAPI).\n- Nhiều loại client cần dữ liệu linh hoạt, quan hệ phức tạp: cân nhắc GraphQL.\n- Gọi nội bộ hiệu năng cao, streaming, đa ngôn ngữ: gRPC.\n- Có thể dùng cùng nhau: REST/GraphQL ở biên, gRPC bên trong.\n\n### Lỗi hay gặp\n- Chọn GraphQL hoặc gRPC vì mốt khi REST đã đủ.\n- Không đo thực tế: chênh lệch hiệu năng phụ thuộc rất nhiều vào tải cụ thể.",
+  "body": "Ba phong cách thiết kế API để các dịch vụ hoặc client nói chuyện với nhau, mỗi cái mạnh ở một bối cảnh.\n\n### REST\nMô hình hoá **tài nguyên** (`/orders/42`) và dùng các phương thức HTTP chuẩn (GET, POST, PUT, DELETE). Dựa trên HTTP nên tận dụng được cache, công cụ, trình duyệt; đơn giản và phổ biến nhất. Điểm yếu: over-fetching (lấy dư trường) hoặc under-fetching (phải gọi nhiều lần để ghép dữ liệu).\n\n### GraphQL\nClient gửi một truy vấn nói rõ cần **đúng những trường nào**, server trả đúng cấu trúc đó trong một lần gọi. Hợp với client đa dạng (web, mobile) cần dữ liệu khác nhau. Cái giá: dễ rơi vào N+1 phía server (cần DataLoader), client có thể gửi truy vấn sâu tốn kém (cần giới hạn độ sâu và độ phức tạp), cache HTTP khó hơn, và lỗi thường vẫn trả HTTP 200.\n\n### gRPC\nGọi hàm từ xa (RPC) dùng **Protocol Buffers** (định dạng nhị phân gọn) trên HTTP/2, hỗ trợ streaming hai chiều và sinh code client/server từ file hợp đồng. Nhanh và gọn, hợp với giao tiếp **giữa các dịch vụ nội bộ**. Trình duyệt không gọi trực tiếp dễ dàng, và payload nhị phân khó đọc bằng mắt.\n\n### Chọn thế nào\n- API công khai, nhiều bên tích hợp: REST (kèm OpenAPI).\n- Nhiều loại client cần dữ liệu linh hoạt, quan hệ phức tạp: cân nhắc GraphQL.\n- Gọi nội bộ hiệu năng cao, streaming, đa ngôn ngữ: gRPC.\n- Có thể dùng cùng nhau: REST/GraphQL ở biên, gRPC bên trong.\n\n### Lỗi hay gặp\n- Chọn GraphQL hoặc gRPC vì mốt khi REST đã đủ.\n- Không đo thực tế: chênh lệch hiệu năng phụ thuộc rất nhiều vào tải cụ thể.",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
@@ -1521,7 +1533,7 @@
   ]
  },
  "Communication › Idempotent Operations": {
-  "body": "Một thao tác là **idempotent** nếu thực hiện nó **một lần hay nhiều lần cho cùng kết quả** cuối cùng. Ví dụ đặt `status = \"paid\"` là idempotent; \"cộng thêm 100.000 vào số dư\" thì không.\n\n### Vì sao bắt buộc trong hệ phân tán\nMạng có thể mất phản hồi: server đã xử lý nhưng client không nhận được gì, nên client **thử lại**. Hàng đợi giao ít nhất một lần nên cũng có thể gửi trùng. Nếu thao tác không idempotent, một lần bấm có thể trừ tiền hai lần.\n\n### Trong HTTP\n- `GET`, `PUT`, `DELETE` được thiết kế để idempotent; `POST` thì không mặc định.\n- Với `POST` tạo mới, dùng **Idempotency-Key**: client gửi kèm một khóa duy nhất; server lưu khóa cùng kết quả, nếu thấy lại cùng khóa thì trả lại kết quả cũ thay vì làm lần nữa.\n```http\nPOST /payments\nIdempotency-Key: 7c1f4e0a-...\n```\n\n### Ý chính\n- Khóa idempotency phải được lưu ở nơi **dùng chung** giữa các instance (database, Redis), và việc kiểm tra \"đã thấy chưa\" cùng ghi kết quả nên nằm trong cùng giao dịch.\n- Lưu cả \"dấu vân tay\" của body: cùng khóa nhưng nội dung khác là lỗi của client (trả 422).\n- Kết hợp với thử lại có backoff và timeout phía client.\n- Consumer của hàng đợi dùng id thông điệp hoặc ràng buộc `UNIQUE` trong database để bỏ qua bản trùng.\n\n### Lỗi hay gặp\n- Đánh dấu \"đã xử lý\" trước khi xử lý xong, hoặc ngoài giao dịch: chết giữa chừng thì mất việc hay làm trùng.\n- Lưu khóa trong RAM từng instance nên instance khác không thấy.\n\n### Tự kiểm tra\n- Vì sao `DELETE` được coi là idempotent dù lần hai trả 404?\n- Làm sao thiết kế endpoint chuyển tiền để người dùng bấm hai lần không bị trừ hai lần?",
+  "body": "Một thao tác là **idempotent** nếu thực hiện nó **một lần hay nhiều lần cho cùng kết quả** cuối cùng. Ví dụ đặt `status = \"paid\"` là idempotent; \"cộng thêm 100.000 vào số dư\" thì không.\n\n### Vì sao bắt buộc trong hệ phân tán\nMạng có thể mất phản hồi: server đã xử lý nhưng client không nhận được gì, nên client **thử lại**. Hàng đợi giao ít nhất một lần nên cũng có thể gửi trùng. Nếu thao tác không idempotent, một lần bấm có thể trừ tiền hai lần.\n\n### Trong HTTP\n- `GET`, `PUT`, `DELETE` được thiết kế để idempotent; `POST` thì không mặc định.\n- Với `POST` tạo mới, dùng **Idempotency-Key**: client gửi kèm một khoá duy nhất; server lưu khoá cùng kết quả, nếu thấy lại cùng khoá thì trả lại kết quả cũ thay vì làm lần nữa.\n```http\nPOST /payments\nIdempotency-Key: 7c1f4e0a-...\n```\n\n### Ý chính\n- Khoá idempotency phải được lưu ở nơi **dùng chung** giữa các instance (database, Redis), và việc kiểm tra \"đã thấy chưa\" cùng ghi kết quả nên nằm trong cùng giao dịch.\n- Lưu cả \"dấu vân tay\" của body: cùng khoá nhưng nội dung khác là lỗi của client (trả 422).\n- Kết hợp với thử lại có backoff và timeout phía client.\n- Consumer của hàng đợi dùng id thông điệp hoặc ràng buộc `UNIQUE` trong database để bỏ qua bản trùng.\n\n### Lỗi hay gặp\n- Đánh dấu \"đã xử lý\" trước khi xử lý xong, hoặc ngoài giao dịch: chết giữa chừng thì mất việc hay làm trùng.\n- Lưu khoá trong RAM từng instance nên instance khác không thấy.\n\n### Tự kiểm tra\n- Vì sao `DELETE` được coi là idempotent dù lần hai trả 404?\n- Làm sao thiết kế endpoint chuyển tiền để người dùng bấm hai lần không bị trừ hai lần?",
   "lessons": [
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
@@ -1556,7 +1568,7 @@
   ]
  },
  "Communication › REST fundamentals": {
-  "body": "**REST** (Representational State Transfer) là phong cách thiết kế API dựa trên **tài nguyên** và các phương thức chuẩn của HTTP. Thay vì gọi \"hàm\" (`/createUser`, `/getOrders`), bạn nói về **danh từ**: `/users`, `/users/42`, `/users/42/orders`.\n\n### Các khái niệm cốt lõi\n- **Tài nguyên** có URL ổn định; mỗi lần gọi trả về một **biểu diễn** (thường JSON).\n- **Phương thức HTTP** nói hành động: `GET` đọc (an toàn, không đổi dữ liệu), `POST` tạo, `PUT` thay thế toàn bộ, `PATCH` sửa một phần, `DELETE` xóa.\n- **Mã trạng thái** có ý nghĩa: `200` OK, `201` Created, `204` No Content, `400`/`422` dữ liệu sai, `401` chưa xác thực, `403` không đủ quyền, `404` không có, `409` xung đột, `429` quá nhiều request, `5xx` lỗi server.\n- **Không trạng thái (stateless)**: mỗi request mang đủ thông tin (token, tham số) để server xử lý, không phụ thuộc request trước. Nhờ đó dễ scale ngang.\n- **Có thể cache**: phản hồi nên nói rõ cache được không (`Cache-Control`, `ETag`).\n- **HATEOAS** (siêu liên kết trong phản hồi chỉ ra bước tiếp theo) thuộc lý thuyết REST đầy đủ nhưng ít khi áp dụng trọn vẹn trong thực tế.\n\n### Ví dụ\n```http\nGET /orders/42 HTTP/1.1\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n{ \"id\": 42, \"status\": \"paid\", \"items\": [ ... ] }\n```\n\n### Ý chính\n- Đặt tên danh từ số nhiều, quan hệ lồng nhau vừa phải; đừng đưa động từ vào URL.\n- Mô hình hóa tài nguyên chứ không bê nguyên bảng database ra ngoài.\n- Có phân trang, lọc, sắp xếp cho danh sách; dùng phiên bản khi cần thay đổi phá vỡ.\n- Lỗi theo một định dạng thống nhất (như Problem Details).\n\n### Lỗi hay gặp\n- Dùng `POST` cho mọi thứ, hoặc `GET` để thay đổi dữ liệu.\n- Luôn trả `200` kể cả khi lỗi.\n- Đổi tên trường phá vỡ client cũ mà không báo trước.\n\n### Tự kiểm tra\n- `PUT` và `PATCH` khác nhau thế nào?\n- Vì sao stateless giúp scale?",
+  "body": "**REST** (Representational State Transfer) là phong cách thiết kế API dựa trên **tài nguyên** và các phương thức chuẩn của HTTP. Thay vì gọi \"hàm\" (`/createUser`, `/getOrders`), bạn nói về **danh từ**: `/users`, `/users/42`, `/users/42/orders`.\n\n### Các khái niệm cốt lõi\n- **Tài nguyên** có URL ổn định; mỗi lần gọi trả về một **biểu diễn** (thường JSON).\n- **Phương thức HTTP** nói hành động: `GET` đọc (an toàn, không đổi dữ liệu), `POST` tạo, `PUT` thay thế toàn bộ, `PATCH` sửa một phần, `DELETE` xoá.\n- **Mã trạng thái** có ý nghĩa: `200` OK, `201` Created, `204` No Content, `400`/`422` dữ liệu sai, `401` chưa xác thực, `403` không đủ quyền, `404` không có, `409` xung đột, `429` quá nhiều request, `5xx` lỗi server.\n- **Không trạng thái (stateless)**: mỗi request mang đủ thông tin (token, tham số) để server xử lý, không phụ thuộc request trước. Nhờ đó dễ scale ngang.\n- **Có thể cache**: phản hồi nên nói rõ cache được không (`Cache-Control`, `ETag`).\n- **HATEOAS** (siêu liên kết trong phản hồi chỉ ra bước tiếp theo) thuộc lý thuyết REST đầy đủ nhưng ít khi áp dụng trọn vẹn trong thực tế.\n\n### Ví dụ\n```http\nGET /orders/42 HTTP/1.1\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n{ \"id\": 42, \"status\": \"paid\", \"items\": [ ... ] }\n```\n\n### Ý chính\n- Đặt tên danh từ số nhiều, quan hệ lồng nhau vừa phải; đừng đưa động từ vào URL.\n- Mô hình hoá tài nguyên chứ không bê nguyên bảng database ra ngoài.\n- Có phân trang, lọc, sắp xếp cho danh sách; dùng phiên bản khi cần thay đổi phá vỡ.\n- Lỗi theo một định dạng thống nhất (như Problem Details).\n\n### Lỗi hay gặp\n- Dùng `POST` cho mọi thứ, hoặc `GET` để thay đổi dữ liệu.\n- Luôn trả `200` kể cả khi lỗi.\n- Đổi tên trường phá vỡ client cũ mà không báo trước.\n\n### Tự kiểm tra\n- `PUT` và `PATCH` khác nhau thế nào?\n- Vì sao stateless giúp scale?",
   "lessons": [
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-0-slides",
@@ -1597,7 +1609,7 @@
   ]
  },
  "Communication › Backends for Frontend (BFF)": {
-  "body": "**Backends for Frontend (BFF)** là mẫu kiến trúc tạo một lớp API chuyên biệt cho **từng loại client** (web, mobile, TV, đối tác). Mỗi BFF do chính đội làm client đó sở hữu, đứng giữa client và các dịch vụ lõi.\n\n### Vấn đề nó giải quyết\nMột API chung \"cho mọi người\" thường không vừa ai: ứng dụng di động cần payload nhỏ và ít lần gọi do mạng yếu; web cần nhiều dữ liệu hơn để vẽ giao diện giàu; thiết bị khác cần định dạng riêng. Dồn mọi nhu cầu vào một API làm nó phình to, đầy cờ tùy chọn, và mỗi thay đổi cho client này có thể làm hỏng client khác.\n\n### Ý chính\n- BFF **gộp (aggregate)** nhiều lời gọi tới dịch vụ lõi thành một phản hồi vừa khít với màn hình, giảm số vòng đi về của client.\n- BFF **biến đổi dữ liệu** sang hình dạng client cần và có thể xử lý đăng nhập, cache hoặc giới hạn riêng cho client đó.\n- Mỗi client một BFF: đội mobile tự phát hành BFF mobile, không chờ đội khác.\n- Khác **API gateway**: gateway là cổng chung xử lý các việc xuyên suốt (xác thực, giới hạn tần suất, định tuyến); BFF chứa logic riêng cho từng client. Hai thứ có thể kết hợp.\n- Với GraphQL, một số đội dùng nó như một lớp BFF linh hoạt.\n\n### Lỗi hay gặp\n- Để logic nghiệp vụ cốt lõi lọt vào BFF rồi bị lặp ở nhiều BFF.\n- Tạo quá nhiều BFF với mã trùng lặp mà không cần thiết: nếu hai client giống nhau thì một API đủ.\n- BFF thành điểm hỏng đơn lẻ nếu không được dự phòng.\n\n### Tự kiểm tra\n- Khi nào một API chung vẫn đủ và không cần BFF?"
+  "body": "**Backends for Frontend (BFF)** là mẫu kiến trúc tạo một lớp API chuyên biệt cho **từng loại client** (web, mobile, TV, đối tác). Mỗi BFF do chính đội làm client đó sở hữu, đứng giữa client và các dịch vụ lõi.\n\n### Vấn đề nó giải quyết\nMột API chung \"cho mọi người\" thường không vừa ai: ứng dụng di động cần payload nhỏ và ít lần gọi do mạng yếu; web cần nhiều dữ liệu hơn để vẽ giao diện giàu; thiết bị khác cần định dạng riêng. Dồn mọi nhu cầu vào một API làm nó phình to, đầy cờ tuỳ chọn, và mỗi thay đổi cho client này có thể làm hỏng client khác.\n\n### Ý chính\n- BFF **gộp (aggregate)** nhiều lời gọi tới dịch vụ lõi thành một phản hồi vừa khít với màn hình, giảm số vòng đi về của client.\n- BFF **biến đổi dữ liệu** sang hình dạng client cần và có thể xử lý đăng nhập, cache hoặc giới hạn riêng cho client đó.\n- Mỗi client một BFF: đội mobile tự phát hành BFF mobile, không chờ đội khác.\n- Khác **API gateway**: gateway là cổng chung xử lý các việc xuyên suốt (xác thực, giới hạn tần suất, định tuyến); BFF chứa logic riêng cho từng client. Hai thứ có thể kết hợp.\n- Với GraphQL, một số đội dùng nó như một lớp BFF linh hoạt.\n\n### Lỗi hay gặp\n- Để logic nghiệp vụ cốt lõi lọt vào BFF rồi bị lặp ở nhiều BFF.\n- Tạo quá nhiều BFF với mã trùng lặp mà không cần thiết: nếu hai client giống nhau thì một API đủ.\n- BFF thành điểm hỏng đơn lẻ nếu không được dự phòng.\n\n### Tự kiểm tra\n- Khi nào một API chung vẫn đủ và không cần BFF?"
  },
  "Performance Antipatterns › Busy Database / Busy Frontend": {
   "body": "**Busy Database** và **Busy Frontend** là hai phản mẫu hiệu năng cùng gốc: đặt nhầm công việc ở tầng không phù hợp, khiến một tầng quá tải trong khi tầng khác nhàn rỗi.\n\n### Busy Database\nĐẩy quá nhiều xử lý vào database: stored procedure phức tạp, tính toán, định dạng chuỗi, logic nghiệp vụ nặng, truy vấn kéo cả bảng rồi lọc. Database là tài nguyên khó và đắt để scale (thường chỉ một máy ghi), nên mỗi giây CPU bạn tiêu ở đó là thứ hiếm. Dấu hiệu: CPU database cao, truy vấn chậm dù đã có index, ứng dụng gần như rỗi.\n\nCách sửa: giữ database làm việc nó giỏi (lưu trữ, lọc, join có index, tổng hợp) và chuyển phần tính toán nặng sang tầng ứng dụng, nơi dễ thêm máy; dùng cache và bản sao đọc để giảm tải; sửa truy vấn thay vì kéo dữ liệu rồi lọc ở ứng dụng.\n\n### Busy Frontend\nĐẩy quá nhiều xử lý nặng xuống client hoặc chạy nặng ngay trên luồng xử lý request của server giao diện: tính toán lớn, xử lý ảnh, gộp dữ liệu từ nhiều API trong trình duyệt. Trên server Node, một phép tính nặng chạy đồng bộ chặn event loop làm mọi request khác đứng chờ.\n\nCách sửa: chuyển việc nặng ra worker hoặc hàng đợi, tính trước và phục vụ kết quả, để server trả dữ liệu đã sẵn sàng thay vì bắt client tự ghép.\n\n### Ý chính\n- Đo thời gian thật sự nằm ở đâu trước khi chuyển việc: nhiều khi nút thắt không ở chỗ bạn đoán.\n- Mỗi tầng nên làm việc nó hợp: client trình bày, ứng dụng xử lý nghiệp vụ, database lưu trữ và truy vấn.\n- Nhìn cả hai chiều: không phải việc gì cũng chuyển sang ứng dụng, một phép lọc/tổng hợp trong SQL thường rẻ hơn nhiều so với kéo dữ liệu thô về.\n\n### Lỗi hay gặp\n- Kéo toàn bộ bảng về ứng dụng để tự lọc.\n- Chặn event loop bằng tính toán đồng bộ nặng.",
@@ -2464,7 +2476,7 @@
   ]
  },
  "Cloud Design Patterns › Gatekeeper": {
-  "body": "**Gatekeeper** là một thành phần trung gian (thường là proxy hoặc dịch vụ riêng) đứng giữa internet và các dịch vụ thực sự xử lý, làm nhiệm vụ **kiểm tra trước khi cho vào**. Nó xác thực, kiểm tra hình dạng dữ liệu, chặn yêu cầu xấu, và chỉ chuyển tiếp những gì hợp lệ. Ý tưởng cốt lõi: dịch vụ chứa dữ liệu và logic quan trọng không bao giờ tiếp xúc trực tiếp với đầu vào chưa được kiểm soát.\n\n### Vì sao cần biết\nNếu dịch vụ có quyền truy cập database cũng là chỗ nhận input của kẻ lạ, một lỗ hổng trong việc phân tích dữ liệu đầu vào cho kẻ tấn công đứng ngay chỗ có quyền. Với gatekeeper, kẻ tấn công trước hết phải vượt qua một thành phần *ít quyền*, rồi mới tới thành phần quyền cao. Đây là **phòng thủ nhiều lớp** và nguyên tắc **đặc quyền tối thiểu**.\n\n### Ý chính\n- **Gatekeeper làm gì**: xác thực và ủy quyền cơ bản, kiểm tra schema và kích thước payload, rate limit, lọc chuỗi nguy hiểm, và làm sạch input.\n- **Tách quyền**: gatekeeper không có quyền truy cập kho dữ liệu; dịch vụ phía sau chỉ nhận request từ gatekeeper (khoá bằng tường lửa hoặc mTLS) chứ không từ internet.\n- **Các hiện thực quen thuộc**: reverse proxy, API gateway, WAF, middleware xác thực trước khi vào router.\n- **Giữ gatekeeper đơn giản**: ít code, ít phụ thuộc, vì nó là bề mặt tấn công bị lộ nhiều nhất.\n- **Không thay thế kiểm tra ở dịch vụ trong**: vẫn phải kiểm tra lại, vì gatekeeper có thể bị vượt.\n- **Chống lạm dụng**: giới hạn tần suất, giới hạn kích thước request, timeout ngắn để chặn kẻ chiếm kết nối chậm.\n\n### Lỗi hay gặp\n- Cho phép dịch vụ phía sau mở cổng ra internet nên có thể đi vòng qua gatekeeper.\n- Gatekeeper làm quá nhiều việc nghiệp vụ.\n- Một gatekeeper duy nhất là điểm nghẽn hoặc điểm lỗi, cần nhiều bản và giám sát.\n- Tin header như `X-Forwarded-For` do client tự gửi mà không kiểm soát chuỗi proxy.",
+  "body": "**Gatekeeper** là một thành phần trung gian (thường là proxy hoặc dịch vụ riêng) đứng giữa internet và các dịch vụ thực sự xử lý, làm nhiệm vụ **kiểm tra trước khi cho vào**. Nó xác thực, kiểm tra hình dạng dữ liệu, chặn yêu cầu xấu, và chỉ chuyển tiếp những gì hợp lệ. Ý tưởng cốt lõi: dịch vụ chứa dữ liệu và logic quan trọng không bao giờ tiếp xúc trực tiếp với đầu vào chưa được kiểm soát.\n\n### Vì sao cần biết\nNếu dịch vụ có quyền truy cập database cũng là chỗ nhận input của kẻ lạ, một lỗ hổng trong việc phân tích dữ liệu đầu vào cho kẻ tấn công đứng ngay chỗ có quyền. Với gatekeeper, kẻ tấn công trước hết phải vượt qua một thành phần *ít quyền*, rồi mới tới thành phần quyền cao. Đây là **phòng thủ nhiều lớp** và nguyên tắc **đặc quyền tối thiểu**.\n\n### Ý chính\n- **Gatekeeper làm gì**: xác thực và uỷ quyền cơ bản, kiểm tra schema và kích thước payload, rate limit, lọc chuỗi nguy hiểm, và làm sạch input.\n- **Tách quyền**: gatekeeper không có quyền truy cập kho dữ liệu; dịch vụ phía sau chỉ nhận request từ gatekeeper (khoá bằng tường lửa hoặc mTLS) chứ không từ internet.\n- **Các hiện thực quen thuộc**: reverse proxy, API gateway, WAF, middleware xác thực trước khi vào router.\n- **Giữ gatekeeper đơn giản**: ít code, ít phụ thuộc, vì nó là bề mặt tấn công bị lộ nhiều nhất.\n- **Không thay thế kiểm tra ở dịch vụ trong**: vẫn phải kiểm tra lại, vì gatekeeper có thể bị vượt.\n- **Chống lạm dụng**: giới hạn tần suất, giới hạn kích thước request, timeout ngắn để chặn kẻ chiếm kết nối chậm.\n\n### Lỗi hay gặp\n- Cho phép dịch vụ phía sau mở cổng ra internet nên có thể đi vòng qua gatekeeper.\n- Gatekeeper làm quá nhiều việc nghiệp vụ.\n- Một gatekeeper duy nhất là điểm nghẽn hoặc điểm lỗi, cần nhiều bản và giám sát.\n- Tin header như `X-Forwarded-For` do client tự gửi mà không kiểm soát chuỗi proxy.",
   "lessons": [
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-7-5-lop-phong-thu",
@@ -2762,5 +2774,786 @@
     "kieu": "code-lab"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB**: Phỏng vấn thử 45 phút có kịch bản người hỏi: viết design doc 6 mục và OpenAPI 3.1 cho hệ thống sự kiện CLB (hàng chờ, check-in khi mất mạng), tự chấm bằng lab/grade-lab11.mjs (khởi đầu 0/10, lời giải 10/10) và thang 6 ti.\n- **8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)**: Lab chương: báo cáo 335 ms chặn event loop (người xem phòng chờ 3,1 s); limitInflight không giúp; một lượt quét 516/s giống từng byte, cache 60 s 4.532/s; giới hạn ×2 khi hai bản; OpenAPI + SLO; thang chấm 10 điểm, gói d.\n- **6.5 — Lab 6: soát bảo mật — tìm ra, chứng minh, vá lại (có thang chấm)**: Lab chương: bản dựng có công tắc mở lỗ hổng, tìm bằng bộ kiểm, khai thác bằng curl, vá và viết test bảo mật xanh/đỏ; thang chấm 10 điểm, lời giải và transcript thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-7-lab",
+    "ten": "Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-7-lab",
+    "ten": "8.7 — Lab 8: báo cáo dùng phòng làm LabFlow đứng hình — đo, sửa, bảo vệ, cam kết (có thang chấm)",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-6-5-lab",
+    "ten": "6.5 — Lab 6: soát bảo mật — tìm ra, chứng minh, vá lại (có thang chấm)",
+    "nguon": "API & System Design · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 11 (API & System Design)\n- 8.8 — Kiểm tra Chương 8: tư duy hệ thống (API & System Design)\n\n### Tự trả lời\n\n1. Một API mất 2 giây dù chỉ có một người dùng: đây là vấn đề nào, và bạn thử gì trước?\n2. Nếu mỗi request cần 50 ms và bạn có 10 worker chạy song song, throughput tối đa xấp xỉ bao nhiêu?\n3. Hai trung tâm dữ liệu mất liên lạc với nhau. Hệ thống đặt vé xem phim nên chọn C hay A, vì sao?\n4. Kể ba yêu cầu phi chức năng của một ứng dụng đặt xe và cách mỗi yêu cầu ảnh hưởng tới thiết kế.\n5. \"Defense in depth\" khác gì với việc đặt một tường lửa thật mạnh?\n6. Ước lượng RPS đỉnh và dung lượng lưu trữ cho một ứng dụng chat có 10 triệu người dùng hoạt động mỗi ngày, mỗi người gửi 40 tin.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-8-quiz",
+    "ten": "Kiểm tra Chương 11",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-8-quiz",
+    "ten": "8.8 — Kiểm tra Chương 8: tư duy hệ thống",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Consistency & Availability Patterns › Thực hành chặng: Consistency & Availability Patterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Mở rộng Redis cho LabFlow: Nhân bản, Sentinel, Cluster và tính dung lượng**: Tự tay xử lý 6 bài toán mở rộng Redis Chương 11 trên Redis thật và ioredis cho LabFlow: dựng nhân bản + dây chuyền + tránh FULLRESYNC bằng repl-backlog-size và masterauth, tái hiện mất lượt ghi bất đồng bộ + kiểm giá trị.\n- **Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n- **Mốc dự án 15 — Sao lưu và diễn tập khôi phục**: Mốc dự án 15/17 (sau Chương 15 — Sao lưu, nhân bản & mở rộng): Sao lưu và diễn tập khôi phục — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-11",
+    "ten": "🧪 Lab 11 — Mở rộng Redis cho LabFlow: Nhân bản, Sentinel, Cluster và tính dung lượng",
+    "nguon": "Redis · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Sao lưu và diễn tập khôi phục",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Consistency & Availability Patterns."
+  }
+ },
+ "Consistency & Availability Patterns › Kiểm tra chặng: Consistency & Availability Patterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Trắc nghiệm: nhân bản, Sentinel và Cluster (Redis)\n- 15.5 — Kiểm tra Chương 15 (PostgreSQL)\n\n### Tự trả lời\n\n1. Người dùng đổi ảnh đại diện nhưng tải lại trang vẫn thấy ảnh cũ. Đây là mức nhất quán nào và sửa thế nào?\n2. Vì sao nhân bản bất đồng bộ có thể làm mất dữ liệu khi fail-over?\n3. 99,9% mỗi tháng (30 ngày) tương đương bao nhiêu phút lỗi tối đa?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-6-quiz",
+    "ten": "11.6 — Trắc nghiệm: nhân bản, Sentinel và Cluster",
+    "nguon": "Redis · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-5-quiz",
+    "ten": "15.5 — Kiểm tra Chương 15",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Consistency & Availability Patterns › Thực hành chặng: Consistency & Availability Patterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Consistency & Availability Patterns, phần nào cần học lại."
+  }
+ },
+ "DNS & CDN › Thực hành chặng: DNS & CDN": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố**: Lab chương 3 (phần 3 dự án xuyên khoá): vẽ bản đồ uỷ quyền của LabFlow, thêm bản ghi cho đợt ra mắt mà không làm hỏng vùng, chuyển api sang máy chủ mới theo đúng thứ tự TTL và đo lại, chẩn đoán hai sự cố cài sẵn (uỷ quyề.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-5-lab-cdn-labflow",
+    "ten": "Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-6-lab-dns-labflow",
+    "ten": "Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng DNS & CDN."
+  }
+ },
+ "DNS & CDN › Kiểm tra chặng: DNS & CDN": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 8: CDN và cache (Networking for Developers)\n- Quiz — Chương 3: DNS tới tận gốc (Networking for Developers)\n\n### Tự trả lời\n\n1. Vì sao nên hạ TTL trước khi di chuyển server sang IP mới?\n2. Vì sao file JavaScript có hash trong tên có thể cache một năm mà vẫn cập nhật được?\n3. Một trang tải ứng dụng chỉ đổi 2 lần mỗi năm với file 500 MB: push hay pull hợp hơn, vì sao?\n4. Vì sao một đợt tăng đột biến truy cập vào file chưa từng được cache vẫn có thể gây tải lên origin?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-6-quiz",
+    "ten": "Quiz — Chương 8: CDN và cache",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-7-quiz",
+    "ten": "Quiz — Chương 3: DNS tới tận gốc",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "DNS & CDN › Thực hành chặng: DNS & CDN"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng DNS & CDN, phần nào cần học lại."
+  }
+ },
+ "Load Balancer › Thực hành chặng: Load Balancer": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Mốc dự án 16 — Đo, tìm nút thắt, sửa một chỗ**: Mốc dự án 16/18 (sau Chương 16 — Hiệu năng): Đo, tìm nút thắt, sửa một chỗ — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance**: Viết migration 004_issues.sql (index duy nhất có điều kiện, cột hạng) và store issues-pg.js (transaction hai bảng, UPDATE có điều kiện); bộ chấm lab/grade-lab12.mjs trên hai instance: khởi đầu 0/10, lời giải 10/10.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
+    "ten": "Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Đo, tìm nút thắt, sửa một chỗ",
+    "nguon": "Node.js · Chương 16",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-9-lab",
+    "ten": "Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Load Balancer."
+  }
+ },
+ "Load Balancer › Kiểm tra chặng: Load Balancer": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 10: Cân bằng tải và proxy (Networking for Developers)\n- 16.7 — Kiểm tra chương 16 (Node.js)\n\n### Tự trả lời\n\n1. Một reverse proxy trước đúng một server có lợi gì?\n2. Bạn cần đưa cùng một người dùng về đúng một server dựa trên cookie phiên: dùng tầng nào?\n3. Vì sao một bộ đếm giới hạn tần suất lưu trong bộ nhớ từng máy cho kết quả sai khi có nhiều instance?\n4. Khi nào nên dùng health check chủ động thay vì chỉ bị động?\n5. Trường hợp nào least connections tốt hơn round robin?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-6-quiz",
+    "ten": "Quiz — Chương 10: Cân bằng tải và proxy",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-16-7-quiz",
+    "ten": "16.7 — Kiểm tra chương 16",
+    "nguon": "Node.js · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Load Balancer › Thực hành chặng: Load Balancer"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Load Balancer, phần nào cần học lại."
+  }
+ },
+ "Kiến trúc ứng dụng › Thực hành chặng: Kiến trúc ứng dụng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 18 — Cấu trúc sạch, quyết định được ghi lại, README cho người lạ**: Mốc dự án 18/18 (sau Chương 18 — Kiến trúc): Cấu trúc sạch, quyết định được ghi lại, README cho người lạ — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **3.3 — Thực hành + Thuật ngữ + Tóm tắt · Kiến trúc một hệ thống từ đầu tới cuối + LabFlow AI**: 8 bài tập kiến trúc trên case \"FU Smart Parking\" (đã mô hình hoá ở bài 2.3) bám Assignment03 Design-Model §III và câu 4 của PE: chọn kiểu kiến trúc theo quality attribute (trả lời đúng khuôn PE: tên, lý do, một ưu, một n.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-18",
+    "ten": "🛠 Mốc dự án 18 — Cấu trúc sạch, quyết định được ghi lại, README cho người lạ",
+    "nguon": "Node.js · Chương 18",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-on-ch3",
+    "ten": "3.3 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Kiến trúc một hệ thống từ đầu tới cuối + LabFlow AI",
+    "nguon": "Software Architecture and Design · Chương 3",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến trúc ứng dụng."
+  }
+ },
+ "Kiến trúc ứng dụng › Kiểm tra chặng: Kiến trúc ứng dụng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 18.7 — Kiểm tra chương 18 (Node.js)\n- Quiz 3 — Kiến trúc & chất lượng (Software Architecture and Design)\n\n### Tự trả lời\n\n1. Đội 5 người, ứng dụng mới ra mắt: bạn chọn gì và vì sao?\n2. Vì sao tách tầng ứng dụng khỏi tầng web giúp scale tốt hơn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-7-quiz",
+    "ten": "18.7 — Kiểm tra chương 18",
+    "nguon": "Node.js · Chương 18",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-quiz-3",
+    "ten": "Quiz 3 — Kiến trúc & chất lượng",
+    "nguon": "Software Architecture and Design · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "SWD392"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến trúc ứng dụng › Thực hành chặng: Kiến trúc ứng dụng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến trúc ứng dụng, phần nào cần học lại."
+  }
+ },
+ "Database › Thực hành chặng: Database": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn**: Mốc dự án 9/17 (sau Chương 9 — Chỉ mục): Kế hoạch chỉ mục xuất phát từ truy vấn của bạn — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **9.6 — Lab 9: luồng ghi chú cache được, nhất quán và sẵn sàng phân mảnh (có thang chấm)**: Lab chương: id công khai UUIDv7, phân trang cursor, ETag rẻ cho 304 không chạm CSDL, Vary cho token nhất quán, hợp đồng OpenAPI + SLO; thang chấm 10 điểm, lời giải đo thật, gói dự án.\n- **Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này**: Mốc dự án 17/17 (sau Chương 17 — SQL Server · MySQL · PostgreSQL · MongoDB): Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: PostgreSQL — Luyện tập SQL chấm thật**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-6-lab",
+    "ten": "9.6 — Lab 9: luồng ghi chú cache được, nhất quán và sẵn sàng phân mảnh (có thang chấm)",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Bản ghi quyết định kiến trúc: vì sao chọn cơ sở dữ liệu này",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/postgresql",
+    "ten": "Code Lab: PostgreSQL",
+    "nguon": "210 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/postgresql-practice",
+    "ten": "Code Lab: PostgreSQL — Luyện tập SQL chấm thật",
+    "nguon": "292 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Database."
+  }
+ },
+ "Database › Kiểm tra chặng: Database": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.5 — Kiểm tra Chương 9 (PostgreSQL)\n- 9.7 — Kiểm tra Chương 9: dữ liệu khi lớn lên (API & System Design)\n\n### Tự trả lời\n\n1. Một ứng dụng ngân hàng và một hệ thống lưu log sự kiện: mỗi bên chọn gì và vì sao?\n2. Một hệ có 95% đọc và dữ liệu vừa đủ một máy: ưu tiên replication hay sharding?\n3. Khi nào phi chuẩn hoá đáng giá, và rủi ro lớn nhất của nó là gì?\n4. Plan hiện Seq Scan trên bảng 10 triệu dòng dù có index trên cột lọc. Vài nguyên nhân có thể là gì?\n5. Vì sao Redis dùng một luồng vẫn nhanh?\n6. Khi nào bạn nhúng, khi nào bạn tham chiếu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-5-quiz",
+    "ten": "9.5 — Kiểm tra Chương 9",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-7-quiz",
+    "ten": "9.7 — Kiểm tra Chương 9: dữ liệu khi lớn lên",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Database › Thực hành chặng: Database"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Database, phần nào cần học lại."
+  }
+ },
+ "Caching › Thực hành chặng: Caching": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả**: Tự tay xử lý 6 bài toán bộ đệm thực chiến chương 6 trên Redis thật và ioredis cho LabFlow: nâng cấp cache-aside năm dòng (try/catch suy giảm an toàn, đệm dấu hiệu rỗng, rắc nhiễu TTL, chọn đúng tầng DTO và chọn khuôn), l.\n- **Mốc dự án 12 — Cache một lượt đọc nóng và giữ một luật bằng Redis**: Mốc dự án 12/18 (sau Chương 12 — Redis): Cache một lượt đọc nóng và giữ một luật bằng Redis — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **3.6 — Lab 3: Kiểm toán 5 Khối Xây dựng (ParcelBay) & Mốc dự án 3**: Tổng hợp toàn bộ Chương 3 qua bài lab thực chiến kiểm toán 5 khối xây dựng của ParcelBay (chọn CSDL theo mẫu truy cập & Postgres-first, mẫu Cache/Coalescing/L1+L2/Hot-Big Key, Hàng đợi vs Nhật ký vs Pub/Sub & Backpressur.\n- **Code Lab: Redis**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-6",
+    "ten": "🧪 Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả",
+    "nguon": "Redis · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Cache một lượt đọc nóng và giữ một luật bằng Redis",
+    "nguon": "Node.js · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-3-6-lab",
+    "ten": "3.6 — 🧪 Lab 3: Kiểm toán 5 Khối Xây dựng (ParcelBay) & 🛠 Mốc dự án 3",
+    "nguon": "System Design in Practice · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/redis",
+    "ten": "Code Lab: Redis",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Caching."
+  }
+ },
+ "Caching › Kiểm tra chặng: Caching": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Trắc nghiệm: làm bộ đệm (Redis)\n- 12.7 — Kiểm tra: Redis (Node.js)\n\n### Tự trả lời\n\n1. Vì sao cache-aside chịu được việc Redis sập tốt hơn write-through?\n2. Refresh-ahead giúp tránh stampede như thế nào?\n3. Với 10 instance, vì sao cache in-process có thể trả hai giá trị khác nhau cho cùng một khoá?\n4. Thứ tự \"ghi database rồi xoá cache\" hay \"xoá cache rồi ghi database\" an toàn hơn, vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-6-6-quiz",
+    "ten": "6.6 — Trắc nghiệm: làm bộ đệm",
+    "nguon": "Redis · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-7-quiz",
+    "ten": "12.7 — Kiểm tra: Redis",
+    "nguon": "Node.js · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Caching › Thực hành chặng: Caching"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Caching, phần nào cần học lại."
+  }
+ },
+ "Asynchronism › Thực hành chặng: Asynchronism": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Dời việc chậm sang hàng đợi chịu được lỗi**: Mốc dự án 13/18 (sau Chương 13 — Tác vụ nền và hàng đợi): Dời việc chậm sang hàng đợi chịu được lỗi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 10 — Báo cáo dùng phòng thành việc nền có webhook**: Báo cáo dùng phòng cả trường 92 ngày (23,3 s đồng bộ) thành việc nền: 202 + Location, Idempotency-Key, phân quyền, tiến độ theo ngày, huỷ, kết quả có hạn, webhook report.ready có chữ ký chỉ tới người tạo; thang chấm 10 đ.\n- **Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết**: Tự tay xử lý 6 bài toán nhắn tin và hàng đợi Chương 8 trên Redis thật và ioredis cho LabFlow: chứng minh 3 giới hạn của Pub/Sub và dùng đúng với duplicate() cùng SPUBLISH, chặn rò RAM Stream bằng MAXLEN ~/MINID thay cho.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Dời việc chậm sang hàng đợi chịu được lỗi",
+    "nguon": "Node.js · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-7-lab",
+    "ten": "Lab 10 — Báo cáo dùng phòng thành việc nền có webhook",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-8",
+    "ten": "🧪 Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết",
+    "nguon": "Redis · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Asynchronism."
+  }
+ },
+ "Asynchronism › Kiểm tra chặng: Asynchronism": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.6 — Kiểm tra: tác vụ nền (Node.js)\n- Kiểm tra Chương 10 (API & System Design)\n\n### Tự trả lời\n\n1. Vì sao \"giao ít nhất một lần\" bắt buộc consumer phải idempotent?\n2. Job \"trừ tiền\" bị chạy hai lần. Làm sao thiết kế để chỉ trừ một lần?\n3. Vì sao từ chối bớt request đôi khi lại làm tổng số request thành công tăng lên?\n4. Tăng số worker từ 1 lên 3 thì điều gì thay đổi, và có rủi ro gì với thứ tự job?\n5. Đỉnh 10.000 việc/phút kéo dài 5 phút, consumer xử lý 2.000 việc/phút: hàng đợi lớn nhất khoảng bao nhiêu và mất bao lâu để tiêu hết sau đỉnh nếu tải bình thường là 1.000 việc/phút?\n6. Vì sao cần ACK và hạn khoá khi có nhiều consumer?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-6-quiz",
+    "ten": "13.6 — Kiểm tra: tác vụ nền",
+    "nguon": "Node.js · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-8-quiz",
+    "ten": "Kiểm tra Chương 10",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Asynchronism › Thực hành chặng: Asynchronism"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Asynchronism, phần nào cần học lại."
+  }
+ },
+ "Communication › Thực hành chặng: Communication": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 6 — Một hợp đồng REST thật: CRUD, mã trạng thái, kiểm dữ liệu, phân trang**: Mốc dự án 6/18 (sau Chương 6 — Thiết kế REST API): Một hợp đồng REST thật: CRUD, mã trạng thái, kiểm dữ liệu, phân trang — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)**: Lab chương: thiết kế tài nguyên báo hỏng thiết bị trên giấy, dựng bằng Express 5, chứng minh 8 bước bằng curl; thang chấm 10 điểm, lời giải mẫu và transcript chạy thật.\n- **5.5 — Lab 5: báo hỏng sống sót dưới tầng hầm (idempotency, giới hạn, ETag — có thang chấm)**: Lab chương: báo hỏng đúng một lần qua mất response, 3 báo hỏng/phút/người với header, xử lý đồng thời bằng If-Match/412, 304; thang chấm 10 điểm, lời giải và transcript thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Một hợp đồng REST thật: CRUD, mã trạng thái, kiểm dữ liệu, phân trang",
+    "nguon": "Node.js · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-5-lab",
+    "ten": "1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-5-lab",
+    "ten": "5.5 — Lab 5: báo hỏng sống sót dưới tầng hầm (idempotency, giới hạn, ETag — có thang chấm)",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Communication."
+  }
+ },
+ "Communication › Kiểm tra chặng: Communication": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Kiểm tra chương 6 (Node.js)\n- 1.6 — Kiểm tra Chương 1: tài nguyên, phương thức, mã trạng thái, đặt tên (API & System Design)\n\n### Tự trả lời\n\n1. Vì sao cuộc gọi video thường dùng UDP?\n2. Vì sao `DELETE` được coi là idempotent dù lần hai trả 404?\n3. `PUT` và `PATCH` khác nhau thế nào?\n4. Khi nào một API chung vẫn đủ và không cần BFF?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-6-quiz",
+    "ten": "6.6 — Kiểm tra chương 6",
+    "nguon": "Node.js · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1: tài nguyên, phương thức, mã trạng thái, đặt tên",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Communication › Thực hành chặng: Communication"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Communication, phần nào cần học lại."
+  }
+ },
+ "Performance Antipatterns › Thực hành chặng: Performance Antipatterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 7 — Cơ sở dữ liệu thật: schema, migration, một transaction**: Mốc dự án 7/18 (sau Chương 7 — PostgreSQL và Prisma): Cơ sở dữ liệu thật: schema, migration, một transaction — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 2 — Tìm thứ sẽ chặn event loop của bạn — và dời nó đi**: Mốc dự án 2/18 (sau Chương 2 — Bên trong runtime): Tìm thứ sẽ chặn event loop của bạn — và dời nó đi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 1 — Miền nghiệp vụ của bạn bằng JavaScript thuần**: Mốc dự án 1/18 (sau Chương 1 — JavaScript cho backend): Miền nghiệp vụ của bạn bằng JavaScript thuần — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Cơ sở dữ liệu thật: schema, migration, một transaction",
+    "nguon": "Node.js · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Tìm thứ sẽ chặn event loop của bạn — và dời nó đi",
+    "nguon": "Node.js · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Miền nghiệp vụ của bạn bằng JavaScript thuần",
+    "nguon": "Node.js · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Performance Antipatterns."
+  }
+ },
+ "Performance Antipatterns › Kiểm tra chặng: Performance Antipatterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5: độ tin cậy (API & System Design)\n- 7.7 — Kiểm tra chương 7 (Node.js)\n\n### Tự trả lời\n\n1. Một trang hiển thị 50 đơn hàng và tên khách, hiện chạy 51 truy vấn. Bạn sửa thế nào?\n2. Vì sao backoff không jitter vẫn gây \"bầy đàn\"?\n3. Nếu 10 instance, mỗi instance pool 20, thì database cần chịu tối đa bao nhiêu kết nối?\n4. Với từng loại dữ liệu trong ứng dụng đặt phòng (đơn đặt, ảnh phòng, session, log truy cập), bạn chọn kho nào và vì sao?\n5. Khi nào cache làm hệ thống chậm hơn?\n6. Một trần rate limit toàn cục 1.000 req/s bảo vệ được tenant nhỏ khỏi tenant lớn không? Vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5: độ tin cậy",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-7-quiz",
+    "ten": "7.7 — Kiểm tra chương 7",
+    "nguon": "Node.js · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Performance Antipatterns › Thực hành chặng: Performance Antipatterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Performance Antipatterns, phần nào cần học lại."
+  }
+ },
+ "Monitoring & Observability › Thực hành chặng: Monitoring & Observability": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 15 — Nhìn được bên trong app đang chạy**: Mốc dự án 15/18 (sau Chương 15 — Log và quan sát hệ thống): Nhìn được bên trong app đang chạy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng**: Thực hành tổng hợp Chương 4 trên LabFlow: tự dựng bốn loại chỉ số và định dạng văn bản Prometheus bằng thuần Node.js, chứng minh trung bình che đuôi cùng bẫy lỗi nhanh 503, tự cài histogram_quantile và chỉnh 16 ô kéo sai.\n- **Lab 8 — Kiểm sức khoẻ LabFlow: 4 probe, cửa sổ deploy, smoke test & kiểm ngoài**: Thực hành tổng hợp Chương 8 trên LabFlow bằng thuần Node.js: tách 4 lượt thăm dò và vá bẫy HTTP 200 nói dối, sửa healthcheck Docker tránh cơn bão 27 kết nối khi Postgres nấc, bịt hai cửa sổ chết request khi deploy (bind.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Nhìn được bên trong app đang chạy",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-4",
+    "ten": "🧪 Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-8",
+    "ten": "🧪 Lab 8 — Kiểm sức khoẻ LabFlow: 4 probe, cửa sổ deploy, smoke test & kiểm ngoài",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Monitoring & Observability."
+  }
+ },
+ "Monitoring & Observability › Kiểm tra chặng: Monitoring & Observability": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.7 — Kiểm tra chương 15 (Node.js)\n- 4.6 — Kiểm tra chương 4 (Observability & Monitoring (Node.js trên VPS))\n\n### Tự trả lời\n\n1. Vì sao p99 quan trọng hơn trung bình khi một request của người dùng gọi nhiều dịch vụ?\n2. Khác nhau giữa liveness và readiness; mỗi loại thất bại thì hệ thống làm gì?\n3. SLO 99,95% trong 30 ngày cho bao nhiêu phút lỗi?\n4. Vì sao p99 của từng dịch vụ lại ảnh hưởng nhiều tới người dùng hơn cảm giác ban đầu khi một trang gọi 10 dịch vụ?\n5. Ba trụ cột trả lời ba loại câu hỏi nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-7-quiz",
+    "ten": "15.7 — Kiểm tra chương 15",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Monitoring & Observability › Thực hành chặng: Monitoring & Observability"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Monitoring & Observability, phần nào cần học lại."
+  }
+ },
+ "Cloud Design Patterns › Thực hành chặng: Cloud Design Patterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Circuit Breaker & Retry**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Sidecar & Strangler Fig**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Queue-Based Load Leveling & Competing Consumers**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cloud Design Patterns."
+  }
+ },
+ "Cloud Design Patterns › Kiểm tra chặng: Cloud Design Patterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao cầu dao cần trạng thái half-open?\n2. Vì sao worker phải idempotent trong mô hình at-least-once?\n3. Vì sao \"build một lần, chạy nhiều môi trường\" cần cấu hình nằm ngoài ảnh?\n4. Vì sao 404 không nên được thử lại, còn 503 thì có?\n5. Khác nhau giữa access token và ID token là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cloud Design Patterns › Thực hành chặng: Cloud Design Patterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cloud Design Patterns, phần nào cần học lại."
+  }
+ },
+ "Reliability & Security Patterns › Thực hành chặng: Reliability & Security Patterns": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 17 — Đưa lên mạng: một lệnh ở máy, HTTPS ở production**: Mốc dự án 17/18 (sau Chương 17 — Docker và triển khai): Đưa lên mạng: một lệnh ở máy, HTTPS ở production — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 3 — Chuỗi, bộ đếm, bitmap, HyperLogLog và giới hạn tần suất cho LabFlow**: Tự tay xử lý 5 bài toán thực chiến chương 3 trên Redis thật và ioredis: soi 3 kiểu mã hoá chuỗi và vá lỗi phình APPEND/4 MB blob, sửa race bộ đếm và lỗi số thực INCRBYFLOAT, chặn bom RAM bitmap ID thưa và đo 200k sinh vi.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-17",
+    "ten": "🛠 Mốc dự án 17 — Đưa lên mạng: một lệnh ở máy, HTTPS ở production",
+    "nguon": "Node.js · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-3",
+    "ten": "🧪 Lab 3 — Chuỗi, bộ đếm, bitmap, HyperLogLog và giới hạn tần suất cho LabFlow",
+    "nguon": "Redis · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Reliability & Security Patterns."
+  }
+ },
+ "Reliability & Security Patterns › Kiểm tra chặng: Reliability & Security Patterns": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 17.7 — Kiểm tra chương 17 (Node.js)\n- 3.6 — Trắc nghiệm: chuỗi, bộ đếm và kiểu xác suất (Redis)\n\n### Tự trả lời\n\n1. Vì sao cửa sổ cố định có thể cho lọt gấp đôi giới hạn?\n2. Ba dịch vụ nối tiếp, mỗi cái 99,9%: tổng thể xấp xỉ bao nhiêu?\n3. Nêu thứ tự hợp lý của timeout, retry và circuit breaker khi gọi một dịch vụ ngoài.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-7-quiz",
+    "ten": "17.7 — Kiểm tra chương 17",
+    "nguon": "Node.js · Chương 17",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-3-6-quiz",
+    "ten": "3.6 — Trắc nghiệm: chuỗi, bộ đếm và kiểu xác suất",
+    "nguon": "Redis · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Reliability & Security Patterns › Thực hành chặng: Reliability & Security Patterns"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Reliability & Security Patterns, phần nào cần học lại."
+  }
+ },
+ "Thực hành › Thực hành chặng: Thực hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB**: Phỏng vấn thử 45 phút có kịch bản người hỏi: viết design doc 6 mục và OpenAPI 3.1 cho hệ thống sự kiện CLB (hàng chờ, check-in khi mất mạng), tự chấm bằng lab/grade-lab11.mjs (khởi đầu 0/10, lời giải 10/10) và thang 6 ti.\n- **Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance**: Viết migration 004_issues.sql (index duy nhất có điều kiện, cột hạng) và store issues-pg.js (transaction hai bảng, UPDATE có điều kiện); bộ chấm lab/grade-lab12.mjs trên hai instance: khởi đầu 0/10, lời giải 10/10.\n- **Code Lab: API & System Design — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-7-lab",
+    "ten": "Lab 11 — Phỏng vấn thử: thiết kế API đăng ký và check-in sự kiện CLB",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-9-lab",
+    "ten": "Lab 12 — Chuyển báo hỏng thiết bị lên PostgreSQL, và chứng minh trên hai instance",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/api-design-practice",
+    "ten": "Code Lab: API & System Design — Luyện tập",
+    "nguon": "243 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Thực hành."
+  }
+ },
+ "Thực hành › Kiểm tra chặng: Thực hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 11 (API & System Design)\n- Bài thi cuối khoá — cả khoá trong 20 tình huống (API & System Design)\n\n### Tự trả lời\n\n1. Với rút gọn link 100 triệu lượt đọc/ngày, QPS đọc trung bình và đỉnh ước lượng bao nhiêu?\n2. Liệt kê ba loại trạng thái đang nằm trong RAM của một API và cách đưa mỗi loại ra ngoài.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-8-quiz",
+    "ten": "Kiểm tra Chương 11",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-12-10-thi-cuoi-khoa",
+    "ten": "Bài thi cuối khoá — cả khoá trong 20 tình huống",
+    "nguon": "API & System Design · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Thực hành › Thực hành chặng: Thực hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Thực hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: bản thiết kế có số liệu cho hệ thống bán vé": {
+  "body": "**Vì sao cần:** Thiết kế tốt trả lời bằng con số và đánh đổi, không bằng tên công nghệ.\n\n### Yêu cầu\n\n- Yêu cầu và ước lượng tải\n- Sơ đồ tổng thể và luồng dữ liệu\n- Hai điểm nghẽn và cách xử lý\n- Phương án đã loại\n- Cách theo dõi\n\n### Làm từng bước\n\n1. Đặt câu hỏi, chốt phạm vi\n2. Ước lượng\n3. Vẽ bản đơn giản nhất chạy được\n4. Tìm nút thắt, nâng từng bước\n5. Trình bày 30 phút\n\n**Đạt khi:** người nghe hỏi \"nếu tải gấp 10 thì sao\" và bạn trả lời bằng con số.",
+  "lessons": [
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Kiểm toán Đặt vé Chống Double-Booking (StagePass) & 🛠 Mốc dự án 9",
+    "nguon": "System Design in Practice · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-9-2-chong-trung",
+    "ten": "9.2 — Chống bán trùng: ràng buộc, khoá, cập nhật có điều kiện",
+    "nguon": "System Design in Practice · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-4-dat-lich",
+    "ten": "11.6 — Phỏng vấn: thiết kế API cho hệ thống đặt lịch",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Có một bản thiết kế hệ thống trình bày được khi phỏng vấn."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Chỗ nào chấp nhận dữ liệu trễ?\n2. Vì sao chưa cần microservice?\n3. Một thành phần chết thì người dùng thấy gì?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: bản thiết kế có số liệu cho hệ thống bán vé"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

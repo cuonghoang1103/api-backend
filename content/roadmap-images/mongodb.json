@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/mongodb/bia-66a982b3f5.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/mongodb/bia-66a982b3f5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn làm đồ thủ công sáng màu có nhiều hộp nhựa trong khác cỡ, mỗi hộp đựng trọn bộ vật liệu của một món đồ riêng.",
+   "en": "A bright craft table with clear boxes of different sizes, each holding the full set of materials for one project."
+  },
+  "chuThich": {
+   "vi": "Mỗi hộp chứa đủ thứ cho một món, mở ra là làm được ngay. MongoDB lưu dữ liệu theo từng tài liệu trọn vẹn như thế.",
+   "en": "Each box holds everything one project needs. MongoDB stores data as complete documents in that way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn làm đồ thủ công sáng màu có nhiều hộp nhựa trong khác cỡ, mỗi hộp đựng trọn bộ vật liệu của một món đồ riêng.\nVật chính: các hộp đựng trọn bộ vật liệu. Chỉ một điểm nhấn màu đỏ ở nắp của một chiếc hộp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9a91605833"
+ }
+}

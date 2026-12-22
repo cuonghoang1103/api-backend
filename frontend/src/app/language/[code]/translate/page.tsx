@@ -134,7 +134,7 @@ export default function TranslatePage() {
   };
 
   return (
-    <SectionShell code={code} title="Dịch văn bản" icon={<Languages className="text-neon-blue" />}>
+    <SectionShell code={code} title="Dịch văn bản" icon={<Languages className="text-ao-phu" />}>
       <div className="mx-auto max-w-2xl space-y-4">
         <p className="text-sm text-text-muted">
           Dịch hai chiều chuẩn ngữ pháp — kèm phiên âm, nghĩa sát từng phần, ghi chú ngữ pháp và các cách diễn đạt khác để bạn học được từ bản dịch.
@@ -147,7 +147,7 @@ export default function TranslatePage() {
             type="button"
             onClick={swap}
             aria-label="Đảo chiều dịch"
-            className="rounded-full bg-neon-blue/15 p-2 text-neon-blue ring-1 ring-neon-blue/30 transition hover:bg-neon-blue/25"
+            className="rounded-full bg-ao-phu/15 p-2 text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/25"
           >
             <ArrowLeftRight size={16} />
           </button>
@@ -163,7 +163,7 @@ export default function TranslatePage() {
               onClick={() => setTone(t.key)}
               className={`rounded-full px-3 py-1 text-xs font-medium ring-1 transition ${
                 tone === t.key
-                  ? 'bg-neon-blue/15 text-neon-blue ring-neon-blue/40'
+                  ? 'bg-ao-phu/15 text-ao-phu ring-ao-phu/40'
                   : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-text-secondary'
               }`}
             >
@@ -178,7 +178,7 @@ export default function TranslatePage() {
             onChange={(e) => setText(e.target.value)}
             placeholder={direction === 'to' ? 'Enter Vietnamese text to translate…' : `Enter text to translate…`}
             rows={6}
-            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 pr-11 text-sm text-text-primary outline-none focus:border-neon-blue/60"
+            className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 pr-11 text-sm text-text-primary outline-none focus:border-ao-phu/60"
           />
           {recordSupported && (
             <button
@@ -188,8 +188,8 @@ export default function TranslatePage() {
               aria-label={recording ? 'Dừng ghi âm' : 'Nhập bằng giọng nói'}
               className={`absolute right-2 top-2 rounded-full p-2 ring-1 transition disabled:opacity-60 ${
                 recording
-                  ? 'animate-pulse bg-neon-pink/20 text-neon-pink ring-neon-pink/40'
-                  : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-neon-blue'
+                  ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
+                  : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-ao-phu'
               }`}
             >
               {transcribing ? <Loader2 size={15} className="animate-spin" /> : recording ? <Square size={15} /> : <Mic size={15} />}
@@ -203,16 +203,16 @@ export default function TranslatePage() {
             type="button"
             onClick={run}
             disabled={loading || !text.trim()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-neon-blue/15 px-4 py-2 text-sm font-semibold text-neon-blue ring-1 ring-neon-blue/30 transition hover:bg-neon-blue/25 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ao-phu/15 px-4 py-2 text-sm font-semibold text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/25 disabled:opacity-50"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
             {loading ? 'Đang dịch…' : 'Dịch'}
-            {!isPro && <span className="rounded-full bg-neon-blue/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+            {!isPro && <span className="rounded-full bg-ao-phu/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
           </button>
         </div>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+          <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
             <AlertTriangle size={18} className="mt-0.5 shrink-0" />
             <p className="text-sm">{error}</p>
           </div>
@@ -222,13 +222,13 @@ export default function TranslatePage() {
           <div className="space-y-4">
             <div className="rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
               <div className="mb-2 flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wide text-neon-blue">{dstLabel}</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-ao-phu">{dstLabel}</span>
                 {canSpeak && <SpeakerButton text={result.translation} forceLang={outLang} size={15} className="h-6 w-6" rate={0.9} />}
                 <button
                   type="button"
                   onClick={() => copy(result.translation)}
                   aria-label="Sao chép bản dịch"
-                  className="ml-auto rounded-full p-1.5 text-text-muted transition hover:text-neon-blue"
+                  className="ml-auto rounded-full p-1.5 text-text-muted transition hover:text-ao-phu"
                 >
                   <Copy size={14} />
                 </button>
@@ -245,8 +245,8 @@ export default function TranslatePage() {
             )}
 
             {result.notes && (
-              <div className="rounded-xl bg-neon-violet/10 p-3 ring-1 ring-neon-violet/30">
-                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-neon-violet">Ghi chú ngữ pháp</h3>
+              <div className="rounded-xl bg-ao-nhan/10 p-3 ring-1 ring-ao-nhan/30">
+                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ao-nhan">Ghi chú ngữ pháp</h3>
                 <p className="whitespace-pre-wrap text-sm text-text-secondary">{result.notes}</p>
               </div>
             )}
@@ -272,7 +272,7 @@ export default function TranslatePage() {
               type="button"
               onClick={saveToNotebook}
               disabled={saved}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-neon-green/15 text-neon-green ring-neon-green/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-blue hover:ring-neon-blue/40'}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-phu hover:ring-ao-phu/40'}`}
             >
               {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
             </button>

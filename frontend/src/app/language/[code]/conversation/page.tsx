@@ -57,7 +57,7 @@ function MiniAudio({ src, label }: { src: string; label: string }) {
       <button
         type="button"
         onClick={toggle}
-        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-cyan ring-1 ring-neon-cyan/30 transition hover:bg-neon-cyan/10"
+        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
       >
         {playing ? <Pause size={13} /> : <Play size={13} />} {label}
       </button>
@@ -170,7 +170,7 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
         <button
           type="button"
           onClick={start}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/10"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/10"
         >
           <Mic size={13} /> Ghi âm
         </button>
@@ -178,9 +178,9 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
         <button
           type="button"
           onClick={stop}
-          className="inline-flex items-center gap-1.5 rounded-full bg-neon-orange/15 px-2.5 py-1 text-xs font-medium text-neon-orange ring-1 ring-neon-orange/40 transition hover:bg-neon-orange/25"
+          className="inline-flex items-center gap-1.5 rounded-full bg-ao-cam/15 px-2.5 py-1 text-xs font-medium text-ao-cam ring-1 ring-ao-cam/40 transition hover:bg-ao-cam/25"
         >
-          <span className="h-2 w-2 animate-pulse rounded-full bg-neon-orange" />
+          <span className="h-2 w-2 animate-pulse rounded-full bg-ao-cam" />
           <Square size={12} /> Dừng
         </button>
       )}
@@ -191,7 +191,7 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
           <button
             type="button"
             onClick={replay}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-cyan ring-1 ring-neon-cyan/30 transition hover:bg-neon-cyan/10"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
           >
             <Play size={13} /> Nghe lại
           </button>
@@ -201,7 +201,7 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
               <button
                 type="button"
                 onClick={compare}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-blue ring-1 ring-neon-blue/30 transition hover:bg-neon-blue/10"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
               >
                 <Play size={13} /> So sánh mẫu
               </button>
@@ -269,7 +269,7 @@ function ConversationCard({
 
       {/* Answer bubble (right) */}
       <div className="mt-3 flex flex-col items-end">
-        <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-neon-violet/20 px-3.5 py-2 ring-1 ring-neon-violet/30">
+        <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-ao-nhan/20 px-3.5 py-2 ring-1 ring-ao-nhan/30">
           <p className="break-words text-sm text-text-primary">{item.answer}</p>
         </div>
         <div className="mt-1 flex min-w-0 flex-wrap items-center justify-end gap-2 pr-1">
@@ -308,7 +308,7 @@ function ConversationCard({
             type="button"
             onClick={() => setShowMeaning((v) => !v)}
             aria-expanded={showMeaning}
-            className="text-xs font-medium text-text-muted transition hover:text-neon-violet"
+            className="text-xs font-medium text-text-muted transition hover:text-ao-nhan"
           >
             {showMeaning ? 'Ẩn nghĩa' : 'Xem nghĩa'}
           </button>
@@ -360,7 +360,7 @@ export default function ConversationPage() {
   }, [code]);
 
   return (
-    <SectionShell code={code} title="Giao tiếp" icon={<MessagesSquare size={26} className="text-neon-violet" />}>
+    <SectionShell code={code} title="Giao tiếp" icon={<MessagesSquare size={26} className="text-ao-nhan" />}>
       {(() => {
         const lvls = [...new Set((items ?? []).map((x) => x.level).filter(Boolean))] as string[];
         if (lvls.length < 2) return null;

@@ -5,11 +5,12 @@ import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { ipKhach } from '../middleware/gioiHanChung.js';
+import { taoChongDo } from '../services/chungNhan/chongDo.js';
 import { banCongKhai, banCuaChu, boThuHoi, cuaNguoi, datCv, docCuaToi, docTo, raNgoai, suaTo, thuHoi, xinCap } from '../services/chungNhan/dichVu.js';
 import * as ngoai from '../services/chungNhan/ngoai.js';
 import { tongQuan } from '../services/chungNhan/tongQuan.js';
 import { laNN, type NN } from '../services/chungNhan/chu.js';
-import { veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
+import { DongQua, veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
 import { vePdf } from '../services/chungNhan/pdf.js';
 import { saveUserCode } from './savedCodes.routes.js';
 import type { ApiResponse } from '../types/index.js';
@@ -26,18 +27,33 @@ router.get('/my', authenticate, async (req: any, res: Response<ApiResponse>, nex
 });
 
 // Chống dò mã: chỉ đếm lượt tra KHÔNG ra tờ nào. Người tra đúng mã, hay cả lớp cùng mở một tờ, không bị chặn.
-const chongDoMa = rateLimit({
-  windowMs: 10 * 60_000, max: 30, skipSuccessfulRequests: true, standardHeaders: true, legacyHeaders: false, keyGenerator: ipKhach,
-  handler: (_req, res) => { res.status(429).json({ success: false, code: 'CERT_LOOKUP_LIMITED', message: 'Bạn tra sai mã quá nhiều lần, thử lại sau ít phút. / Too many wrong numbers. Try again in a few minutes.' }); },
-});
+const doMa = taoChongDo();
 const KHONG_CO = () => new AppError('Không có chứng nhận nào mang mã này. / No certificate has this number.', 404, 'CERT_NOT_FOUND');
+function chanNeuDo(req: Request, res: Response): void {
+  const giay = doMa.conChan(ipKhach(req)); if (!giay) return;
+  res.setHeader('Retry-After', String(giay));
+  throw new AppError('Bạn tra sai mã quá nhiều lần, thử lại sau ít phút. / Too many wrong numbers. Try again in a few minutes.', 429, 'CERT_LOOKUP_LIMITED');
+}
+async function traTo(req: Request, res: Response) {
+  chanNeuDo(req, res);
+  const c = await docTo(req.params.number);
+  // Hỏi lại sau khi tra: dội hàng loạt cùng lúc thì các lượt tra đã qua cửa đầu vẫn bị chặn ở đây.
+  chanNeuDo(req, res);
+  if (!c) { doMa.ghiSai(ipKhach(req)); throw KHONG_CO(); }
+  return c;
+}
+/** id trong đường dẫn: số nguyên dương vừa cột INT, không thì 400 (NaN đưa vào Prisma là 500). */
+function idDuong(s: string | undefined): number {
+  const n = /^\d{1,10}$/.test(s ?? '') ? Number(s) : 0;
+  if (n < 1 || n > 2_147_483_647) throw new AppError('Mã số không hợp lệ. / Invalid id.', 400, 'INVALID_ID');
+  return n;
+}
 
 // ─── GET /api/v1/certificates/verify/:number ──────────
 // Công khai: tờ còn hiệu lực thì có tên, khoá, ngày, điểm từng phần; tờ thu hồi có lý do; tờ riêng tư chỉ nói là riêng tư.
-router.get('/verify/:number', chongDoMa, async (req, res: Response<ApiResponse>, next) => {
+router.get('/verify/:number', async (req, res: Response<ApiResponse>, next) => {
   try {
-    const c = await docTo(req.params.number); if (!c) throw KHONG_CO();
-    res.json({ success: true, data: banCongKhai(c) });
+    res.json({ success: true, data: banCongKhai(await traTo(req, res)) });
   } catch (error) { next(error); }
 });
 
@@ -46,20 +62,28 @@ router.get('/verify/:number', chongDoMa, async (req, res: Response<ApiResponse>,
 const TEP = {
   'hoa-van.webp': ['image/webp', veHoaVan], 'chia-se.png': ['image/png', veChiaSe], 'to.png': ['image/png', veTo], 'to.pdf': ['application/pdf', vePdf],
 } as const;
-router.get('/tep/:number/:tep', chongDoMa, optionalAuth, async (req: Request, res: Response, next) => {
+router.get('/tep/:number/:tep', optionalAuth, async (req: Request, res: Response, next) => {
   try {
     const muc = Object.hasOwn(TEP, req.params.tep!) ? TEP[req.params.tep as keyof typeof TEP] : null; if (!muc) throw KHONG_CO();
-    const c = await docTo(req.params.number);
+    const c = await traTo(req, res);
     // Tờ đã thu hồi hoặc riêng tư: người lạ không tải được gì, trả y như mã không có. Chủ tờ riêng tư vẫn tải được của mình.
-    const chu = !!c && req.userId === c.userId;
-    if (!c || c.tt === 'THU_HOI' || (c.tt === 'RIENG_TU' && !chu)) throw KHONG_CO();
+    const chu = req.userId === c.userId;
+    if (c.tt === 'THU_HOI' || (c.tt === 'RIENG_TU' && !chu)) throw KHONG_CO();
     const nn: NN = laNN(req.query.nn) ? req.query.nn : 'vi';
     const b = await muc[1](c.to, nn);
     res.setHeader('Content-Type', muc[0]);
     res.setHeader('Cache-Control', c.tt === 'HIEU_LUC' ? 'public, max-age=600' : 'private, no-store');
     if (req.query.tai === '1') res.setHeader('Content-Disposition', `attachment; filename="CuongThai-${c.to.ma}.${req.params.tep!.split('.')[1]}"`);
     res.send(b);
-  } catch (error) { next(error); }
+  } catch (error) {
+    // Trả thẳng, không qua errorHandler: đông người là chuyện thường, không phải lỗi 500 để báo Sentry, và khách cần đọc được lời nhắn.
+    if (error instanceof DongQua) {
+      res.setHeader('Retry-After', '10'); res.setHeader('Cache-Control', 'no-store');
+      res.status(503).json({ success: false, code: 'CERT_RENDER_BUSY', message: 'Máy chủ đang dựng nhiều tờ cùng lúc, thử lại sau 10 giây. / Many certificates are being prepared. Try again in 10 seconds.' });
+      return;
+    }
+    next(error);
+  }
 });
 
 const nnCua = (req: Request): NN => { const c = req.body?.nn ?? req.cookies?.locale; return laNN(c) ? c : 'vi'; };
@@ -70,7 +94,7 @@ router.get('/tong-quan', authenticate, async (req, res: Response<ApiResponse>, n
 });
 // Xin cấp: máy chủ tự tính, thân request không mang được gì ngoài mã khoá. Chưa đủ ⇒ 409 kèm phần còn thiếu.
 router.post('/xin-cap/:courseId(\\d+)', authenticate, async (req, res: Response<ApiResponse>, next) => {
-  try { res.json({ success: true, data: await xinCap(req.userId!, Number(req.params.courseId), nnCua(req)) }); } catch (error) { next(error); }
+  try { res.json({ success: true, data: await xinCap(req.userId!, idDuong(req.params.courseId), nnCua(req)) }); } catch (error) { next(error); }
 });
 router.get('/cua-toi/:number', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await banCuaChu(await docCuaToi(req.userId!, req.params.number)) }); } catch (error) { next(error); }
@@ -97,17 +121,17 @@ router.post('/ngoai', authenticate, gioiHanTep, mangTep, async (req, res: Respon
   try { res.status(201).json({ success: true, data: await ngoai.them(req.userId!, req.body ?? {}, req.file) }); } catch (error) { next(error); }
 });
 router.patch('/ngoai/:id(\\d+)', authenticate, gioiHanTep, mangTep, async (req, res: Response<ApiResponse>, next) => {
-  try { res.json({ success: true, data: await ngoai.sua(req.userId!, Number(req.params.id), req.body ?? {}, req.file) }); } catch (error) { next(error); }
+  try { res.json({ success: true, data: await ngoai.sua(req.userId!, idDuong(req.params.id), req.body ?? {}, req.file) }); } catch (error) { next(error); }
 });
 router.delete('/ngoai/:id(\\d+)', authenticate, async (req, res: Response<ApiResponse>, next) => {
-  try { await ngoai.xoa(req.userId!, Number(req.params.id)); res.json({ success: true }); } catch (error) { next(error); }
+  try { await ngoai.xoa(req.userId!, idDuong(req.params.id)); res.json({ success: true }); } catch (error) { next(error); }
 });
 router.put('/ngoai/:id(\\d+)/cv', authenticate, async (req, res: Response<ApiResponse>, next) => {
-  try { res.json({ success: true, data: await ngoai.datCvNgoai(req.userId!, Number(req.params.id), req.body?.co === true) }); } catch (error) { next(error); }
+  try { res.json({ success: true, data: await ngoai.datCvNgoai(req.userId!, idDuong(req.params.id), req.body?.co === true) }); } catch (error) { next(error); }
 });
 router.get('/ngoai/:id(\\d+)/tep', authenticate, async (req, res: Response, next) => {
   try {
-    const t = await ngoai.docTep(req.userId!, Number(req.params.id));
+    const t = await ngoai.docTep(req.userId!, idDuong(req.params.id));
     res.setHeader('Content-Type', t.loai); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'private, no-store');
     res.setHeader('Content-Disposition', `inline; filename="chung-chi"; filename*=UTF-8''${encodeURIComponent(t.ten).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`);
     if (t.co) res.setHeader('Content-Length', String(t.co));
@@ -128,8 +152,7 @@ router.delete('/admin/:number/thu-hoi', authenticate, requireAdmin(), async (req
 // Used by the learn page to show the completion banner + redeem CTA.
 router.get('/course/:courseId', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
-    const courseId = parseInt(req.params.courseId, 10);
-    if (isNaN(courseId)) throw new AppError('Invalid course ID', 400);
+    const courseId = idDuong(req.params.courseId);
     const cert = await prisma.certificate.findUnique({
       where: { userId_courseId: { userId: req.userId, courseId } },
       include: { course: { select: { id: true, title: true, thumbnailUrl: true } } },
@@ -146,9 +169,7 @@ router.get('/course/:courseId', authenticate, async (req: any, res: Response<Api
 // returns the same code instead of minting a second one.
 router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
-    const id = parseInt(req.params.id, 10);
-    if (isNaN(id)) throw new AppError('Invalid certificate ID', 400);
-
+    const id = idDuong(req.params.id);
     const cert = await prisma.certificate.findUnique({ where: { id } });
     if (!cert) throw new AppError('Certificate not found', 404);
     if (cert.userId !== req.userId) throw new AppError('Không có quyền với chứng nhận này', 403);
@@ -204,7 +225,7 @@ router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiRespo
 router.get('/enrollment/:id', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const cert = await prisma.certificate.findUnique({
-      where: { enrollmentId: parseInt(req.params.id, 10) },
+      where: { enrollmentId: idDuong(req.params.id) },
       include: {
         course: { select: { id: true, title: true, thumbnailUrl: true } },
       },

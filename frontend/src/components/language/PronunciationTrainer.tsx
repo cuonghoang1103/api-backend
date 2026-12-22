@@ -10,6 +10,7 @@
  * Audio is never persisted server-side. The Pro gate + non-Pro redirect live in
  * PronounceButton — this modal only opens for Pro users.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,9 +30,9 @@ function speakLang(code: string): VocabLang | undefined {
 }
 
 const VERDICT: Record<PronunciationResult['verdict'], { label: string; ring: string; text: string }> = {
-  good: { label: 'Tốt', ring: 'text-neon-green', text: 'text-neon-green' },
-  ok: { label: 'Khá', ring: 'text-neon-cyan', text: 'text-neon-cyan' },
-  poor: { label: 'Cần luyện thêm', ring: 'text-neon-orange', text: 'text-neon-orange' },
+  good: { label: 'Tốt', ring: 'text-ao-dung', text: 'text-ao-dung' },
+  ok: { label: 'Khá', ring: 'text-ao-phu', text: 'text-ao-phu' },
+  poor: { label: 'Cần luyện thêm', ring: 'text-ao-cam', text: 'text-ao-cam' },
 };
 
 export function PronunciationTrainer({
@@ -154,11 +155,11 @@ export function PronunciationTrainer({
         >
           {/* Header */}
           <div className="flex items-center gap-2.5 border-b border-[var(--border-color)] px-4 py-3.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neon-violet/15 text-neon-violet">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan">
               <Mic size={17} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-neon-violet">Luyện phát âm</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-ao-nhan">Luyện phát âm</p>
               <p className="truncate font-heading text-base font-semibold text-text-primary">{title}</p>
             </div>
             <button
@@ -183,7 +184,7 @@ export function PronunciationTrainer({
             </div>
 
             {!recordSupported ? (
-              <div className="flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+              <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
                 <AlertTriangle size={18} className="mt-0.5 shrink-0" />
                 <p className="text-sm">Trình duyệt không hỗ trợ ghi âm. Hãy thử trên Chrome/Safari mới.</p>
               </div>
@@ -197,8 +198,8 @@ export function PronunciationTrainer({
                     disabled={scoring}
                     className={`inline-flex h-16 w-16 items-center justify-center rounded-full ring-1 transition disabled:opacity-50 ${
                       recording
-                        ? 'animate-pulse bg-neon-pink/20 text-neon-pink ring-neon-pink/40'
-                        : 'bg-neon-violet/15 text-neon-violet ring-neon-violet/40 hover:bg-neon-violet/25'
+                        ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
+                        : 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/40 hover:bg-ao-nhan/25'
                     }`}
                     aria-label={recording ? 'Dừng ghi' : 'Bắt đầu đọc'}
                   >
@@ -211,12 +212,12 @@ export function PronunciationTrainer({
 
                 {scoring && (
                   <div className="mt-4 flex items-center justify-center gap-2 text-sm text-text-muted">
-                    <Loader2 size={18} className="animate-spin text-neon-violet" /> Đang phân tích phát âm…
+                    <Loader2 size={18} className="animate-spin text-ao-nhan" /> Đang phân tích phát âm…
                   </div>
                 )}
 
                 {error && !scoring && (
-                  <div className="mt-4 flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+                  <div className="mt-4 flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
                     <AlertTriangle size={18} className="mt-0.5 shrink-0" />
                     <p className="text-sm">{error}</p>
                   </div>
@@ -239,7 +240,7 @@ export function PronunciationTrainer({
                           <button
                             type="button"
                             onClick={replay}
-                            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-neon-violet hover:underline"
+                            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ao-nhan hover:underline"
                           >
                             <Play size={12} /> Nghe lại bản ghi
                           </button>
@@ -248,11 +249,11 @@ export function PronunciationTrainer({
                     </div>
 
                     {result.feedback && (
-                      <p className="rounded-xl bg-neon-violet/10 p-3 text-sm text-text-primary ring-1 ring-neon-violet/25">{result.feedback}</p>
+                      <p className="rounded-xl bg-ao-nhan/10 p-3 text-sm text-text-primary ring-1 ring-ao-nhan/25">{result.feedback}</p>
                     )}
 
                     {result.tips.length > 0 && (
-                      <div className="flex items-start gap-2 rounded-xl bg-neon-cyan/10 p-3 text-neon-cyan ring-1 ring-neon-cyan/30">
+                      <div className="flex items-start gap-2 rounded-xl bg-ao-phu/10 p-3 text-ao-phu ring-1 ring-ao-phu/30">
                         <Lightbulb size={18} className="mt-0.5 shrink-0" />
                         <ul className="min-w-0 list-disc space-y-1 pl-4 text-sm text-text-secondary">
                           {result.tips.map((t, i) => <li key={i}>{t}</li>)}
@@ -264,7 +265,7 @@ export function PronunciationTrainer({
                       <button
                         type="button"
                         onClick={toggleRecord}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
                       >
                         <RotateCcw size={15} /> Thử lại
                       </button>
@@ -272,7 +273,7 @@ export function PronunciationTrainer({
                         type="button"
                         onClick={() => saveToNotebook(result)}
                         disabled={saved}
-                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-neon-green/15 text-neon-green ring-neon-green/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-violet hover:ring-neon-violet/40'}`}
+                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'}`}
                       >
                         {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu' : 'Lưu vào sổ tay'}
                       </button>
@@ -285,7 +286,7 @@ export function PronunciationTrainer({
         </motion.div>
       </motion.div>
     </AnimatePresence>,
-    document.body,
+    noiCong(),
   );
 }
 
@@ -304,7 +305,7 @@ export function PronounceButton({ isPro, onOpen, className = '' }: { isPro: bool
       title="Luyện phát âm"
       /* Primary: filled. Speaking the word is the main thing to DO with a
          vocabulary card, so it must not look like a peer of the AI button. */
-      className={`inline-flex items-center gap-1.5 rounded-full bg-neon-cyan px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:opacity-90 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full bg-ao-phu px-3.5 py-1.5 text-xs font-bold text-ao-tren shadow-sm transition hover:opacity-90 ${className}`}
     >
       <Mic size={14} />
       <span>Luyện đọc</span>

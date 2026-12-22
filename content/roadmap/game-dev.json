@@ -218,7 +218,10 @@
     "nguon": "Code Lab · luyện có chấm",
     "kieu": "code-lab"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Chọn ngôn ngữ & Game Loop › C# / C++ / Rust": {
   "body": "Ba ngôn ngữ này chiếm gần hết phần lập trình game chuyên nghiệp, mỗi ngôn ngữ đi cùng một hệ sinh thái:\n\n- **C#** là ngôn ngữ gameplay của Unity (và Godot có bản C#). Có bộ gom rác (garbage collector), an toàn bộ nhớ, tốc độ viết code nhanh.\n- **C++** là ngôn ngữ của Unreal Engine và phần lớn engine tự viết/AAA. Kiểm soát trực tiếp bộ nhớ và bố cục dữ liệu nên có hiệu năng cao nhất, nhưng dễ lỗi (con trỏ treo, rò rỉ bộ nhớ).\n- **Rust** là ngôn ngữ mới: hiệu năng ngang C++, hệ thống sở hữu (ownership) và mượn (borrow) bắt lỗi bộ nhớ và race condition ngay lúc biên dịch. Engine tiêu biểu là Bevy, hệ sinh thái nhỏ hơn nhưng đang lớn.\n\n### Cách chọn\nMuốn ra game nhanh, làm indie, mobile: C# với Unity. Muốn vào studio AAA hay làm đồ hoạ, engine: C++. Muốn học thứ mới, an toàn: Rust. Điều quan trọng hơn ngôn ngữ là khái niệm (vòng lặp game, hướng đối tượng, cấu trúc dữ liệu); chúng chuyển giao được giữa các ngôn ngữ.\n\n### Lỗi hay gặp\n- Chọn ngôn ngữ trước, chọn dự án sau; nên chọn engine và loại game rồi ngôn ngữ đi theo.\n- Dùng C++ cho game đầu tiên rồi sa lầy vào quản lý bộ nhớ thay vì làm gameplay.\n\n### Tự kiểm tra\n1. Ba ngôn ngữ này khác nhau thế nào về quản lý bộ nhớ?\n2. Bạn chọn gì nếu muốn ra game 2D mobile sớm?"
@@ -245,7 +248,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-slide-cs7-2",
     "ten": "⭐ CS.7 — 📑 Học theo từng slide · Mẫu thiết kế (2): Strategy, Factory, Singleton, Builder, Observer, Template (slide 13–26)",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu — Java hiện đại & sẵn sàng",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "slide",
     "academy": true,
     "ma": "PRO192"
@@ -754,7 +757,7 @@
   "body": "Metalness (độ kim loại) là một tham số trong workflow PBR metal/roughness, thường nằm trong khoảng 0–1 nhưng trên thực tế gần như chỉ là **0 (phi kim) hoặc 1 (kim loại)**. Nó cho engine biết vật liệu hành xử như kim loại hay như chất cách điện (dielectric) như nhựa, gỗ, đá.\n\n### Vì sao cần biết\nMột tham số duy nhất điều khiển cả F0 (phản xạ ở góc nhìn vuông góc) lẫn phần diffuse, nên hiểu nó là hiểu nửa việc làm vật liệu PBR.\n\n### Ý chính\n- **Phi kim (metallic = 0)**: F0 gần như hằng, khoảng 0,04 (4%) cho phần lớn vật liệu; màu base color là phần diffuse.\n- **Kim loại (metallic = 1)**: không có diffuse; F0 lấy từ base color (vàng ám vàng, đồng ám đồng, sắt gần xám).\n- Hai cực này được nội suy: `F0 = mix(vec3(0.04), baseColor, metallic)` và `diffuse = baseColor * (1 - metallic)`.\n- Texture metallic thường là ảnh xám: trắng là kim loại, đen là phi kim. Vùng giữa chỉ dành cho chuyển tiếp như bụi, gỉ sét, sơn bong.\n\n### Lỗi hay gặp\n- Đặt metallic 0,5 cho \"nửa kim loại\" thay vì dùng mặt nạ; trông không giống thật.\n- Gán base color tối cho kim loại (nên là màu phản xạ sáng); kim loại thật có base color khá sáng.\n\n### Ví dụ thực tế\nMột khẩu súng kim loại sơn đỏ: thân súng là kim loại nên metallic = 1 với base color xám sáng; phần sơn là phi kim nên metallic = 0 với base color đỏ; chỗ sơn trầy lộ kim loại bên dưới là vùng chuyển tiếp trong mặt nạ metallic. Nhờ vậy một material duy nhất vẽ được cả hai loại bề mặt.\n\n### Tự kiểm tra\n- Vì sao kim loại gần như không có thành phần diffuse?\n- F0 của phi kim thường là bao nhiêu và lấy ở đâu cho kim loại?"
  },
  "Đồ hoạ máy tính › Microsurface Scattering (Microfacet)": {
-  "body": "Microfacet model coi một bề mặt, dù nhìn trơn, thật ra gồm vô số **mặt phẳng cực nhỏ (microfacet)** mỗi mặt là một gương hoàn hảo. Hướng của các mặt nhỏ này phân bố theo một quy luật thống kê; độ nhám càng cao thì phân bố càng rộng. BRDF Cook-Torrance dựa trên ý đó.\n\n### Vì sao cần biết\nĐây là lý do một quả cầu nhựa nhám có highlight to và mờ, còn quả cầu bóng có highlight nhỏ và gắt: không cần hệ số \"shininess\" tuỳ ý.\n\n### Ý chính\nCông thức specular: `f = D(h) · F(v,h) · G(l,v,h) / (4 (n·l)(n·v))`\n- **D** (normal distribution function): tỷ lệ microfacet có pháp tuyến bằng vector nửa góc `h`. GGX/Trowbridge-Reitz phổ biến vì có \"đuôi\" dài, giống highlight thật.\n- **F** (Fresnel): tỷ lệ phản xạ phụ thuộc góc; càng nhìn lướt càng phản xạ mạnh. Xấp xỉ Schlick: `F = F0 + (1 − F0)(1 − h·v)^5`.\n- **G** (geometry/shadowing-masking): một số microfacet bị microfacet khác che hoặc che khuất đi; tính bằng Smith với Schlick-GGX.\n- Tham số `roughness` điều khiển độ rộng phân bố (thường dùng `α = roughness²`).\n\n### Lỗi hay gặp\n- Dùng roughness trực tiếp thay vì bình phương trong D: thang độ nhám không đều.\n- Chia cho 0 khi `n·l` hoặc `n·v` bằng 0; thêm epsilon nhỏ.\n\n### Ví dụ thực tế\nBa quả cầu cùng chất liệu với roughness 0,1 / 0,5 / 0,9: quả đầu có highlight nhỏ và rất sáng như thủy tinh, quả giữa highlight vừa như nhựa, quả cuối highlight to và mờ như phấn. Không có hệ số \"shininess\" nào được chỉnh tay: chỉ roughness thay đổi độ rộng của phân bố D.\n\n### Tự kiểm tra\n- D, F, G mỗi thành phần mô tả hiện tượng nào?\n- Vì sao dùng `α = roughness²` thay vì roughness trực tiếp?"
+  "body": "Microfacet model coi một bề mặt, dù nhìn trơn, thật ra gồm vô số **mặt phẳng cực nhỏ (microfacet)** mỗi mặt là một gương hoàn hảo. Hướng của các mặt nhỏ này phân bố theo một quy luật thống kê; độ nhám càng cao thì phân bố càng rộng. BRDF Cook-Torrance dựa trên ý đó.\n\n### Vì sao cần biết\nĐây là lý do một quả cầu nhựa nhám có highlight to và mờ, còn quả cầu bóng có highlight nhỏ và gắt: không cần hệ số \"shininess\" tuỳ ý.\n\n### Ý chính\nCông thức specular: `f = D(h) · F(v,h) · G(l,v,h) / (4 (n·l)(n·v))`\n- **D** (normal distribution function): tỷ lệ microfacet có pháp tuyến bằng vector nửa góc `h`. GGX/Trowbridge-Reitz phổ biến vì có \"đuôi\" dài, giống highlight thật.\n- **F** (Fresnel): tỷ lệ phản xạ phụ thuộc góc; càng nhìn lướt càng phản xạ mạnh. Xấp xỉ Schlick: `F = F0 + (1 − F0)(1 − h·v)^5`.\n- **G** (geometry/shadowing-masking): một số microfacet bị microfacet khác che hoặc che khuất đi; tính bằng Smith với Schlick-GGX.\n- Tham số `roughness` điều khiển độ rộng phân bố (thường dùng `α = roughness²`).\n\n### Lỗi hay gặp\n- Dùng roughness trực tiếp thay vì bình phương trong D: thang độ nhám không đều.\n- Chia cho 0 khi `n·l` hoặc `n·v` bằng 0; thêm epsilon nhỏ.\n\n### Ví dụ thực tế\nBa quả cầu cùng chất liệu với roughness 0,1 / 0,5 / 0,9: quả đầu có highlight nhỏ và rất sáng như thuỷ tinh, quả giữa highlight vừa như nhựa, quả cuối highlight to và mờ như phấn. Không có hệ số \"shininess\" nào được chỉnh tay: chỉ roughness thay đổi độ rộng của phân bố D.\n\n### Tự kiểm tra\n- D, F, G mỗi thành phần mô tả hiện tượng nào?\n- Vì sao dùng `α = roughness²` thay vì roughness trực tiếp?"
  },
  "Đồ hoạ máy tính › Phản xạ (Reflection)": {
   "body": "Phản xạ (reflection) là hiện tượng tia sáng bật lại khỏi bề mặt theo quy luật: **góc tới bằng góc phản xạ**, tia tới, tia phản xạ và pháp tuyến cùng nằm trong một mặt phẳng.\n\n### Vì sao cần biết\nĐây là cơ sở của highlight, gương, nước và mọi vật bóng.\n\n### Ý chính\n- Công thức vector: với tia tới `I` (hướng đi vào bề mặt) và pháp tuyến `N` đã chuẩn hoá: `R = I − 2(N·I)N`. GLSL có sẵn `reflect(I, N)`.\n- **Specular highlight** (Phong): cường độ ~ `(R·V)^shininess`; Blinn-Phong dùng vector nửa góc `H = normalize(L+V)` với `(N·H)^shininess`, rẻ hơn.\n- **Phản xạ môi trường**: tra cube map bằng `R`.\n- **Gương phẳng**: render cảnh lần nữa từ camera đối xứng qua mặt phẳng gương (planar reflection); **screen-space reflection** (SSR) tìm phản xạ trong ảnh đã vẽ.\n- Phân biệt phản xạ gương (specular) với khuếch tán (diffuse): diffuse tán ra mọi hướng, không phụ thuộc hướng nhìn.\n\n```glsl\nvec3 R = reflect(-V, N);          // V: hướng từ điểm tới camera\nvec3 envColor = texture(env, R).rgb;\n```\n\n### Lỗi hay gặp\n- Nhầm dấu hướng của `I`: `reflect` cần tia đi *vào* bề mặt, nên dùng `-V`.\n- Pháp tuyến chưa chuẩn hoá làm công thức sai.\n\n### Ví dụ thực tế\nMặt hồ phẳng: dùng phản xạ phẳng (planar) hoặc SSR để thấy cây bên bờ lật ngược. Quả bóng kim loại ở giữa phòng: tra cube map bằng vector `R` cho cảm giác phản chiếu môi trường. Highlight trên mặt tường bóng: Blinn-Phong là đủ.\n\n### Tự kiểm tra\n- Viết công thức vector phản xạ và nêu điều kiện về hướng của `I`.\n- Vì sao highlight Blinn-Phong ổn định hơn ở góc nhìn lướt?"
@@ -1062,7 +1065,7 @@
   "body": "**Steering behavior** (do Craig Reynolds phổ biến) mô tả chuyển động của nhân vật tự hành bằng các **lực/vector điều hướng** cộng lại, thay vì tính cả đường đi từ trước. Mỗi frame, nhân vật tính \"vận tốc mong muốn\", lấy hiệu với vận tốc hiện tại để ra lực lái (`steering = desired - velocity`, cắt theo lực tối đa), rồi cộng vào vận tốc.\n\n### Ý chính\n- **Seek** hướng tới mục tiêu; **flee** chạy ngược lại; **arrive** như seek nhưng giảm tốc khi gần để dừng êm; **pursue/evade** đón đầu vị trí dự đoán của mục tiêu; **wander** đổi hướng ngẫu nhiên nhẹ nhàng; **obstacle/wall avoidance** né vật cản.\n- **Flocking** (đàn chim, cá) gồm ba luật: separation (tránh chen), alignment (cùng hướng), cohesion (tụ lại).\n- Nhiều hành vi được kết hợp bằng **tổng có trọng số** hoặc ưu tiên (né vật cản thắng seek).\n- Rẻ, chạy mỗi frame cho hàng trăm agent. Steering lo chuyển động cục bộ, còn **pathfinding** (A*) lo tìm đường toàn cục; hai thứ thường dùng chung.\n\n```python\ndef seek(pos, vel, target, max_speed, max_force):\n    desired = normalize(target - pos) * max_speed\n    return truncate(desired - vel, max_force)\n```\n\n### Lỗi hay gặp\n- Quên giới hạn `max_force` và `max_speed` nên nhân vật quay ngoắt không tự nhiên.\n- Trọng số các hành vi không cân bằng làm nhân vật rung lắc hay kẹt.\n- Dùng steering thay cho pathfinding trong mê cung nên bị kẹt ở góc lõm."
  },
  "Game AI › Monte Carlo Tree Search (MCTS)": {
-  "body": "**MCTS** tìm nước đi tốt trong game bằng cách *thử rất nhiều ván ngẫu nhiên* thay vì tính toán đầy đủ như minimax. Hình dung bạn không biết nước nào hay, nên bạn chơi thử mỗi nước đi hàng nghìn ván nhanh tới cuối, nước nào thắng nhiều hơn thì có vẻ tốt hơn, rồi bạn dồn thêm công sức cho các nước hứa hẹn. MCTS làm đúng việc này nhưng có tổ chức, bằng một cây được lớn dần.\n\n### Vì sao cần biết\nMinimax cần hàm đánh giá tốt, mà với game như cờ vây hay các game chiến thuật có nhánh rộng, rất khó viết hàm đó. MCTS chỉ cần luật chơi để mô phỏng tới kết thúc, nên dùng được ngay cả khi bạn không có tri thức chuyên gia. Nó là nền cho AlphaGo (kết hợp với mạng nơ-ron) và nhiều AI game bàn cờ, thẻ bài.\n\n### Ý chính: bốn bước lặp\n1. **Selection**: từ gốc, đi xuống theo nút \"hứa hẹn nhất\" theo công thức **UCT/UCB1**: `w/n + c·sqrt(ln N / n)`; số hạng đầu là tỉ lệ thắng (khai thác), số hạng sau khuyến khích thử nút ít được thăm (khám phá).\n2. **Expansion**: gặp nút chưa mở hết thì thêm một nút con.\n3. **Simulation (rollout)**: từ nút mới chơi ngẫu nhiên (hoặc theo chính sách nhẹ) tới khi game kết thúc.\n4. **Backpropagation**: đẩy kết quả thắng/thua ngược lên các nút trên đường đi, cập nhật `n` và `w`.\n\nLặp tới khi hết thời gian, rồi chọn nước con của gốc có số lượt thăm nhiều nhất.\n\n```python\ndef mcts(root, iters):\n    for _ in range(iters):\n        node = select(root)          # UCT\n        node = expand(node)\n        result = rollout(node.state) # chơi ngẫu nhiên\n        backpropagate(node, result)\n    return max(root.children, key=lambda c: c.visits)\n```\n\n### Lỗi hay gặp\n- Hằng số khám phá `c` quá lớn hay quá nhỏ làm AI hoặc dàn trải, hoặc kẹt ở nước quen.\n- Rollout ngẫu nhiên thuần túy quá yếu ở game có \"bẫy\"; dùng chính sách rollout có heuristic.\n- Quên đảo góc nhìn thắng/thua theo lượt của người chơi khi backpropagate.\n\n### Tự kiểm tra\n1. Vì sao MCTS không cần hàm đánh giá thế cờ?\n2. Công thức UCT cân bằng khai thác và khám phá ra sao?",
+  "body": "**MCTS** tìm nước đi tốt trong game bằng cách *thử rất nhiều ván ngẫu nhiên* thay vì tính toán đầy đủ như minimax. Hình dung bạn không biết nước nào hay, nên bạn chơi thử mỗi nước đi hàng nghìn ván nhanh tới cuối, nước nào thắng nhiều hơn thì có vẻ tốt hơn, rồi bạn dồn thêm công sức cho các nước hứa hẹn. MCTS làm đúng việc này nhưng có tổ chức, bằng một cây được lớn dần.\n\n### Vì sao cần biết\nMinimax cần hàm đánh giá tốt, mà với game như cờ vây hay các game chiến thuật có nhánh rộng, rất khó viết hàm đó. MCTS chỉ cần luật chơi để mô phỏng tới kết thúc, nên dùng được ngay cả khi bạn không có tri thức chuyên gia. Nó là nền cho AlphaGo (kết hợp với mạng nơ-ron) và nhiều AI game bàn cờ, thẻ bài.\n\n### Ý chính: bốn bước lặp\n1. **Selection**: từ gốc, đi xuống theo nút \"hứa hẹn nhất\" theo công thức **UCT/UCB1**: `w/n + c·sqrt(ln N / n)`; số hạng đầu là tỉ lệ thắng (khai thác), số hạng sau khuyến khích thử nút ít được thăm (khám phá).\n2. **Expansion**: gặp nút chưa mở hết thì thêm một nút con.\n3. **Simulation (rollout)**: từ nút mới chơi ngẫu nhiên (hoặc theo chính sách nhẹ) tới khi game kết thúc.\n4. **Backpropagation**: đẩy kết quả thắng/thua ngược lên các nút trên đường đi, cập nhật `n` và `w`.\n\nLặp tới khi hết thời gian, rồi chọn nước con của gốc có số lượt thăm nhiều nhất.\n\n```python\ndef mcts(root, iters):\n    for _ in range(iters):\n        node = select(root)          # UCT\n        node = expand(node)\n        result = rollout(node.state) # chơi ngẫu nhiên\n        backpropagate(node, result)\n    return max(root.children, key=lambda c: c.visits)\n```\n\n### Lỗi hay gặp\n- Hằng số khám phá `c` quá lớn hay quá nhỏ làm AI hoặc dàn trải, hoặc kẹt ở nước quen.\n- Rollout ngẫu nhiên thuần tuý quá yếu ở game có \"bẫy\"; dùng chính sách rollout có heuristic.\n- Quên đảo góc nhìn thắng/thua theo lượt của người chơi khi backpropagate.\n\n### Tự kiểm tra\n1. Vì sao MCTS không cần hàm đánh giá thế cờ?\n2. Công thức UCT cân bằng khai thác và khám phá ra sao?",
   "lessons": [
    {
     "href": "/courses/ipy111-introduction-to-probability/learn?lessonSlug=ipy111-ts-2-4",
@@ -1122,7 +1125,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-1-nn-basics",
     "ten": "1.1 — Cơ bản mạng nơ-ron",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
+    "nguon": "Deep Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
@@ -1227,5 +1230,360 @@
     "ma": "RAI101"
    }
   ]
+ },
+ "Toán học cho Game › Thực hành chặng: Toán học cho Game": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: OpenGL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/opengl",
+    "ten": "Code Lab: OpenGL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Toán học cho Game."
+  }
+ },
+ "Toán học cho Game › Kiểm tra chặng: Toán học cho Game": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 6: Toạ độ đồng nhất và đồ hoạ (Matrices and Linear Transformations)\n- Quiz — Chương 1: Vector và tích ma trận – vector (Matrices and Linear Transformations)\n\n### Tự trả lời\n\n1. Dot của hai vector đơn vị bằng 0.5 thì góc giữa chúng là bao nhiêu?\n2. Client-side prediction giải quyết vấn đề gì và vì sao vẫn cần server kiểm tra?\n3. Vì sao GPU thường chỉ vẽ tam giác?\n4. Một hộp có 8 đỉnh, 12 cạnh: có bao nhiêu mặt theo công thức Euler?\n5. Điểm khác vector ở chỗ nào, và vì sao `w = 0` cho hướng?\n6. Tiếp tuyến lớn ảnh hưởng hình dạng đoạn Hermite ra sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mlt201-matrices-and-linear-transformations/learn?lessonSlug=mlt201-ts-quiz-6",
+    "ten": "Quiz — Chương 6: Toạ độ đồng nhất và đồ hoạ",
+    "nguon": "Matrices and Linear Transformations · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MLT201"
+   },
+   {
+    "href": "/courses/mlt201-matrices-and-linear-transformations/learn?lessonSlug=mlt201-ts-quiz-1",
+    "ten": "Quiz — Chương 1: Vector và tích ma trận – vector",
+    "nguon": "Matrices and Linear Transformations · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MLT201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Toán học cho Game › Thực hành chặng: Toán học cho Game"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Toán học cho Game, phần nào cần học lại."
+  }
+ },
+ "Chọn ngôn ngữ & Game Loop › Thực hành chặng: Chọn ngôn ngữ & Game Loop": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Unity (C#)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chọn ngôn ngữ & Game Loop."
+  }
+ },
+ "Chọn ngôn ngữ & Game Loop › Kiểm tra chặng: Chọn ngôn ngữ & Game Loop": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Ba ngôn ngữ này khác nhau thế nào về quản lý bộ nhớ?\n2. Coroutine có phải đa luồng không?\n3. RAII là gì và smart pointer áp dụng nó ra sao?\n4. Nêu ba yếu tố quyết định chọn ngôn ngữ cho một dự án game.\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chọn ngôn ngữ & Game Loop › Thực hành chặng: Chọn ngôn ngữ & Game Loop"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chọn ngôn ngữ & Game Loop, phần nào cần học lại."
+  }
+ },
+ "Game Engine › Thực hành chặng: Game Engine": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Unity (C#)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Game Engine."
+  }
+ },
+ "Game Engine › Kiểm tra chặng: Game Engine": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. GameObject và Component khác nhau thế nào?\n2. ECS khác kế thừa ở điểm nào?\n3. Vì sao duyệt mảng nhanh hơn duyệt danh sách liên kết?\n4. Job System và Burst Compiler mỗi cái lo việc gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Game Engine › Thực hành chặng: Game Engine"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Game Engine, phần nào cần học lại."
+  }
+ },
+ "Vật lý & Va chạm (Game Physics) › Thực hành chặng: Vật lý & Va chạm": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: OpenGL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Unity (C#)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/opengl",
+    "ten": "Code Lab: OpenGL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Vật lý & Va chạm."
+  }
+ },
+ "Vật lý & Va chạm (Game Physics) › Kiểm tra chặng: Vật lý & Va chạm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 3: Bộ sưu tập các phép biến đổi (Matrices and Linear Transformations)\n- Quiz — Chương 1: Vectơ, tích vô hướng, ma trận (Linear Algebra)\n\n### Tự trả lời\n\n1. Viết bước cập nhật Euler nửa tường minh.\n2. Quan hệ `v = ω × r` cho biết điều gì?\n3. Bao lồi dùng để làm gì trong game?\n4. Hàm support trả về gì?\n5. Vì sao BVH cho truy vấn gần `O(log n)`?\n6. Z-buffer giải quyết bài toán gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mlt201-matrices-and-linear-transformations/learn?lessonSlug=mlt201-ts-quiz-3",
+    "ten": "Quiz — Chương 3: Bộ sưu tập các phép biến đổi",
+    "nguon": "Matrices and Linear Transformations · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MLT201"
+   },
+   {
+    "href": "/courses/maa102-linear-algebra/learn?lessonSlug=maa102-ts-quiz-1",
+    "ten": "Quiz — Chương 1: Vectơ, tích vô hướng, ma trận",
+    "nguon": "Linear Algebra · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAA102"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Vật lý & Va chạm (Game Physics) › Thực hành chặng: Vật lý & Va chạm"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Vật lý & Va chạm, phần nào cần học lại."
+  }
+ },
+ "Đồ hoạ máy tính › Thực hành chặng: Đồ hoạ máy tính": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Unity (C#)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Đồ hoạ máy tính."
+  }
+ },
+ "Đồ hoạ máy tính › Kiểm tra chặng: Đồ hoạ máy tính": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 7: Ánh xạ tuyến tính (Linear Algebra)\n\n### Tự trả lời\n\n1. BRDF mô tả gì? D, F, G trong Cook-Torrance làm nhiệm vụ nào?\n2. Vì sao vật trong suốt phải vẽ sau vật đặc và theo thứ tự xa đến gần?\n3. Vì sao kim loại gần như không có thành phần diffuse?\n4. D, F, G mỗi thành phần mô tả hiện tượng nào?\n5. Viết công thức vector phản xạ và nêu điều kiện về hướng của `I`.\n6. Vì sao cần bước chia cho w?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/maa102-linear-algebra/learn?lessonSlug=maa102-ts-quiz-7",
+    "ten": "Quiz — Chương 7: Ánh xạ tuyến tính",
+    "nguon": "Linear Algebra · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAA102"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Đồ hoạ máy tính › Thực hành chặng: Đồ hoạ máy tính"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Đồ hoạ máy tính, phần nào cần học lại."
+  }
+ },
+ "Graphics API › Thực hành chặng: Graphics API": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: OpenGL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/opengl",
+    "ten": "Code Lab: OpenGL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Graphics API."
+  }
+ },
+ "Graphics API › Kiểm tra chặng: Graphics API": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 1: Vector và tích ma trận – vector (Matrices and Linear Transformations)\n\n### Tự trả lời\n\n1. VBO, VAO, EBO khác nhau thế nào?\n2. Khác biệt giữa đèn realtime và đèn baked về chi phí lúc chạy và về khả năng thay đổi?\n3. Giải thích vì sao đèn vô cực không có suy giảm khoảng cách.\n4. Vì sao mặt nước ở góc nhìn lướt trông giống gương?\n5. Vì sao exponential fog tự nhiên hơn linear fog?\n6. Semaphore khác fence ở chỗ nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mlt201-matrices-and-linear-transformations/learn?lessonSlug=mlt201-ts-quiz-1",
+    "ten": "Quiz — Chương 1: Vector và tích ma trận – vector",
+    "nguon": "Matrices and Linear Transformations · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MLT201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Graphics API › Thực hành chặng: Graphics API"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Graphics API, phần nào cần học lại."
+  }
+ },
+ "Game AI › Thực hành chặng: Game AI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.8 — Thực hành + Thuật ngữ + Tóm tắt · Đồ thị**: 8 bài tập kiểu đề PE trên đồ thị cho bằng ma trận kề (bậc và định lý bắt tay, BFS/DFS có khởi động lại, thành phần liên thông và kiểm cây, tô màu tuần tự, Dijkstra in đường đi, Floyd có cạnh âm, cây khung nhỏ nhất Prim/K.\n- **Code Lab: Unity (C#)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-on-ch5",
+    "ten": "5.8 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Đồ thị",
+    "nguon": "Data Structures and Algorithms · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Game AI."
+  }
+ },
+ "Game AI › Kiểm tra chặng: Game AI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 7: Tìm kiếm & lập kế hoạch đường đi (Introduction to Robotics and Artificial Intelligence)\n- Quiz — Chương 8: Học máy cơ bản (Introduction to Robotics and Artificial Intelligence)\n\n### Tự trả lời\n\n1. Vẽ FSM cho một con quái đơn giản và liệt kê các điều kiện chuyển.\n2. Vì sao gọi là \"không nhớ\"? Nó khác gì máy trạng thái xác định?\n3. Vì sao minimax giả định đối thủ chơi tối ưu, và điều gì xảy ra nếu đối thủ chơi tệ?\n4. Vì sao MCTS không cần hàm đánh giá thế cờ?\n5. Information gain đo cái gì và vì sao chọn đặc trưng gain lớn nhất?\n6. Điểm khác giữa mạng nông và mạng sâu là gì, vì sao sâu hơn lại có lợi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-quiz-7",
+    "ten": "Quiz — Chương 7: Tìm kiếm & lập kế hoạch đường đi",
+    "nguon": "Introduction to Robotics and Artificial Intelligence · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "RAI101"
+   },
+   {
+    "href": "/courses/rai101-introduction-to-robotics-and-artificial-intelligence/learn?lessonSlug=rai101-ts-quiz-8",
+    "ten": "Quiz — Chương 8: Học máy cơ bản",
+    "nguon": "Introduction to Robotics and Artificial Intelligence · Chương 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "RAI101"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Game AI › Thực hành chặng: Game AI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Game AI, phần nào cần học lại."
+  }
+ },
+ "Âm thanh, Animation & Tối ưu › Thực hành chặng: Âm thanh, Animation & Tối ưu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Unity (C#)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Âm thanh, Animation & Tối ưu."
+  }
+ },
+ "Âm thanh, Animation & Tối ưu › Kiểm tra chặng: Âm thanh, Animation & Tối ưu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. State, transition và parameter khác nhau thế nào trong Animator?\n2. Kể ba khác biệt giữa build PC và mobile mà bạn phải xử lý.\n3. Vì sao dùng quaternion cho xoay 3D thay vì Euler?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Âm thanh, Animation & Tối ưu › Thực hành chặng: Âm thanh, Animation & Tối ưu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Âm thanh, Animation & Tối ưu, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: một trò chơi nhỏ hoàn chỉnh": {
+  "body": "**Vì sao cần:** Hoàn thành một trò nhỏ dạy nhiều hơn ba trò lớn dở dang.\n\n### Yêu cầu\n\n- Vòng chơi có thắng và thua\n- Va chạm, âm thanh, menu\n- 60 khung hình trên máy yếu\n- Bản chơi được cho người khác\n\n### Làm từng bước\n\n1. Làm bản ô vuông chơi được trong 2 ngày\n2. Cho 3 người chơi thử\n3. Thêm hình và tiếng\n4. Đo và sửa chỗ giật\n5. Đóng gói\n\n**Đạt khi:** 5 người chơi hết một ván không cần giải thích.",
+  "lessons": [
+   {
+    "href": "/code-lab/unity-c",
+    "ten": "Code Lab: Unity (C#)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/opengl",
+    "ten": "Code Lab: OpenGL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Có một trò chơi hoàn chỉnh người khác chơi được."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Vì sao dùng delta time?\n2. Va chạm kiểm ở đâu cho rẻ?\n3. Người chơi bỏ cuộc ở chỗ nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: một trò chơi nhỏ hoàn chỉnh"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

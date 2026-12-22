@@ -1,0 +1,986 @@
+{
+ "_chang": {
+  "1 · Tiền của bản thân": {
+   "tenNgan": "Tiền cá nhân"
+  },
+  "2 · Báo giá và hợp đồng": {
+   "tenNgan": "Báo giá & hợp đồng"
+  },
+  "3 · Hộ kinh doanh hay công ty": {
+   "tenNgan": "Hộ hay công ty"
+  },
+  "4 · Khách hàng, dữ liệu, tuân thủ": {
+   "tenNgan": "Dữ liệu & tuân thủ"
+  },
+  "5 · Lãi lỗ và quyết định": {
+   "tenNgan": "Lãi lỗ & quyết định"
+  }
+ },
+ "1 · Tiền của bản thân › Dòng tiền cá nhân và ngân sách": {
+  "body": "**Vì sao cần:** Người làm tự do và người khởi nghiệp chết vì hết tiền mặt, không phải vì lỗ trên giấy.\n\n### Ý chính\n\n- Ghi thu, chi thật trong 30 ngày\n- Tách tiền sinh hoạt khỏi tiền làm sản phẩm ngay từ đầu\n- Biết mình cần tối thiểu bao nhiêu mỗi tháng\n\n### Lỗi hay gặp\n\n- Tính bằng trí nhớ\n- Dùng chung một tài khoản cho mọi thứ\n\n### Làm ngay (45 phút)\n\nLập bảng 1 tháng: thu, chi cố định, chi thay đổi. Tính số tháng bạn sống được nếu không có thu nhập.\n\n**Đạt khi:** Sai lệch giữa bảng và số dư thật dưới 5%.\n\n### Tự kiểm tra\n\n1. Khoản nào cắt được mà không ảnh hưởng việc học?\n2. Tháng nào chi tăng vọt?",
+  "lessons": [
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-2-1",
+    "ten": "2.1 — Dòng tiền và các phương pháp lập ngân sách",
+    "nguon": "Personal Finance · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-1-1",
+    "ten": "1.1 — Quy trình lập kế hoạch tài chính và mục tiêu",
+    "nguon": "Personal Finance · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-1-2",
+    "ten": "1.2 — Tài sản thuần và bảng cân đối cá nhân",
+    "nguon": "Personal Finance · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Biết chính xác tiền vào, tiền ra và số tháng chịu được."
+  }
+ },
+ "1 · Tiền của bản thân › Quỹ dự phòng và rủi ro": {
+  "body": "**Vì sao cần:** Máy hỏng, ốm, khách trả chậm là chuyện sẽ xảy ra. Có quỹ thì không phải vay gấp.\n\n### Ý chính\n\n- Mục tiêu nhỏ trước, rồi tăng dần tới vài tháng chi tối thiểu\n- Để nơi rút được ngay\n- Bảo hiểm y tế là lớp bảo vệ rẻ nhất\n\n### Lỗi hay gặp\n\n- Lấy quỹ dự phòng đi chạy quảng cáo\n\n### Làm ngay (30 phút)\n\nĐặt mục tiêu quỹ của bạn và lịch góp hằng tháng, dù nhỏ.\n\n**Đạt khi:** Có con số, ngày đạt và nơi để riêng.\n\n### Tự kiểm tra\n\n1. Tình huống nào được dùng quỹ?\n2. Nếu mất thu nhập 2 tháng thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-2-2",
+    "ten": "2.2 — Tiết kiệm và quỹ khẩn cấp",
+    "nguon": "Personal Finance · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-5-1",
+    "ten": "5.1 — Rủi ro và nguyên tắc bảo hiểm",
+    "nguon": "Personal Finance · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-2-3",
+    "ten": "2.3 — Dịch vụ ngân hàng và bảo hiểm tiền gửi",
+    "nguon": "Personal Finance · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có kế hoạch quỹ dự phòng thực tế.",
+   "canTruoc": [
+    "1 · Tiền của bản thân › Dòng tiền cá nhân và ngân sách"
+   ]
+  }
+ },
+ "1 · Tiền của bản thân › Nợ: cái nào tuyệt đối tránh": {
+  "body": "**Vì sao cần:** Khoản vay sai giết ý tưởng tốt và cả sức khoẻ tinh thần. Hiểu lãi trước khi ký.\n\n### Ý chính\n\n- Tính tổng phải trả, không nhìn số trả mỗi ngày\n- Lãi do hai bên thoả thuận không vượt 20% mỗi năm của khoản vay, trừ khi luật khác có quy định khác (Bộ luật Dân sự 2015, Điều 468)\n- Không vay để đầu tư, quảng cáo hay \"giữ suất\" việc làm\n\n### Lỗi hay gặp\n\n- Vay qua ứng dụng lạ, đưa danh bạ và ảnh giấy tờ\n- Đứng tên vay hộ\n\n### Làm ngay (45 phút)\n\nTính tổng tiền trả cho khoản 10 triệu, lãi 3% mỗi tháng trong 12 tháng, theo dư nợ ban đầu và theo dư nợ giảm dần. So hai kết quả.\n\n**Đạt khi:** Ra hai con số và giải thích được vì sao khác nhau.\n\n### Tự kiểm tra\n\n1. 3% mỗi tháng tương đương khoảng bao nhiêu mỗi năm?\n2. Ai sẽ trả nếu bạn mất thu nhập?\n\n> Nếu đang bị đe doạ vì nợ, hãy báo công an nơi gần nhất và nói với người thân; đừng vay khoản mới để trả khoản cũ.",
+  "lessons": [
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-3-2",
+    "ten": "3.2 — Thẻ tín dụng và chi phí vay thực",
+    "nguon": "Personal Finance · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-3-3",
+    "ten": "3.3 — Khoản vay: học phí, ô tô và vay nóng",
+    "nguon": "Personal Finance · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-3-4",
+    "ten": "3.4 — Trả nợ và xử lý thu hồi nợ",
+    "nguon": "Personal Finance · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được chi phí thật của một khoản vay và biết từ chối.",
+   "canTruoc": [
+    "1 · Tiền của bản thân › Dòng tiền cá nhân và ngân sách"
+   ]
+  }
+ },
+ "1 · Tiền của bản thân › Dự án: kế hoạch tiền sáu tháng": {
+  "body": "**Vì sao cần:** Biết trước mức chịu lỗ thì dám thử mà không liều.\n\n### Ý chính\n\n- Thu, chi, quỹ, số tối đa dành cho thử nghiệm\n- Kịch bản xấu: thu giảm nửa\n- Điểm dừng viết bằng số\n\n### Lỗi hay gặp\n\n- Kế hoạch chỉ có kịch bản đẹp\n\n### Làm ngay (120 phút)\n\nLập kế hoạch 6 tháng với hai kịch bản và một con số \"mất tối đa\" cho dự án riêng.\n\n**Đạt khi:** Kịch bản xấu vẫn đủ tiền sinh hoạt và học phí.\n\n### Tự kiểm tra\n\n1. Con số mất tối đa của bạn là bao nhiêu?\n2. Ai sẽ nhắc khi bạn vượt?\n\n### Biết khi nào là đủ\n\nBạn biết mình được phép mất bao nhiêu và đã viết nó ra trước khi bắt đầu.",
+  "lessons": [
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-1-1",
+    "ten": "1.1 — Quy trình lập kế hoạch tài chính và mục tiêu",
+    "nguon": "Personal Finance · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-4-chi-phi",
+    "ten": "2.4 — Chi phí trên mỗi người dùng: kinh tế đơn vị, hoá đơn ẩn và cắt chi phí mà không cắt độ tin cậy",
+    "nguon": "Operating Systems at Millions-of-Users Scale · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Có kế hoạch tiền giúp thử nghiệm mà không ảnh hưởng cuộc sống.",
+   "canTruoc": [
+    "1 · Tiền của bản thân › Quỹ dự phòng và rủi ro",
+    "1 · Tiền của bản thân › Nợ: cái nào tuyệt đối tránh"
+   ]
+  }
+ },
+ "2 · Báo giá và hợp đồng › Báo giá dự án phần mềm": {
+  "body": "**Vì sao cần:** Báo giá theo cảm tính khiến bạn làm không công nửa cuối dự án.\n\n### Ý chính\n\n- Chia việc, ước lượng khoảng, cộng phần quản lý, sửa đổi, rủi ro\n- Trọn gói khi phạm vi rõ, theo thời gian khi chưa rõ\n- Thu theo mốc, có tạm ứng\n\n### Lỗi hay gặp\n\n- Quên thời gian họp, triển khai, bảo hành\n- Giảm giá mà không giảm phạm vi\n\n### Làm ngay (60 phút)\n\nBáo giá một trang web đặt lịch: bảng việc, khoảng giờ, giá, điều không bao gồm.\n\n**Đạt khi:** Người đọc biết trả tiền cho cái gì và thứ gì nằm ngoài.\n\n### Tự kiểm tra\n\n1. Nếu khách thêm một chức năng thì sao?\n2. Giá sàn của bạn là bao nhiêu?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-6-uoc-luong-man-day",
+    "ten": "9.6 — Ước lượng bằng man-day: WBS, dự phòng, ước lượng ba điểm và rủi ro",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-1-mo-hinh-hop-dong",
+    "ten": "9.1 — Mô hình hợp đồng và vai trò: ODC, trọn gói, T&M, onsite/offshore, BrSE",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-2-2",
+    "ten": "2.2 — BATNA và điểm giới hạn",
+    "nguon": "Negotiation · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   },
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-6-1",
+    "ten": "6.1 Các cách tiếp cận định giá",
+    "nguon": "Marketing Management · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Lập được báo giá có phạm vi, mốc và điều không bao gồm."
+  }
+ },
+ "2 · Báo giá và hợp đồng › Hợp đồng cần có gì": {
+  "body": "**Vì sao cần:** Hợp đồng để hai bên nhớ đúng điều đã hứa, nhất là khi không còn vui vẻ.\n\n### Ý chính\n\n- Các bên, phạm vi, giá, mốc thanh toán, nghiệm thu\n- Ai sở hữu code, bảo mật, bảo hành\n- Chấm dứt và xử lý tranh chấp\n- Thay đổi phải bằng văn bản\n\n### Lỗi hay gặp\n\n- Chỉ nhắn tin rồi làm\n- Ký mẫu trên mạng mà không đọc\n\n### Làm ngay (60 phút)\n\nLấy một mẫu hợp đồng dịch vụ, đánh dấu từng mục ở trên là có hoặc thiếu, viết 5 câu hỏi cho luật sư.\n\n**Đạt khi:** Tìm ra ít nhất 2 điều khoản thiếu hoặc bất lợi.\n\n### Tự kiểm tra\n\n1. Khi nào sản phẩm được coi là nghiệm thu?\n2. Ai giữ mã nguồn nếu khách chưa trả hết?\n\n> Dự án lớn hoặc có điều khoản phạt: nhờ luật sư đọc trước khi ký.",
+  "lessons": [
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-4-1",
+    "ten": "4.1 — Hình thành hợp đồng hợp lệ",
+    "nguon": "Law and Ethics in Business and Investment · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-4-2",
+    "ten": "4.2 — Thực hiện, vi phạm và biện pháp khắc phục",
+    "nguon": "Law and Ethics in Business and Investment · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-6-2",
+    "ten": "6.2 — Hợp đồng điện tử và click-wrap",
+    "nguon": "Law and Ethics in Digital Technology · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-1-mo-hinh-hop-dong",
+    "ten": "9.1 — Mô hình hợp đồng và vai trò: ODC, trọn gói, T&M, onsite/offshore, BrSE",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được hợp đồng dịch vụ và biết thiếu gì.",
+   "canTruoc": [
+    "2 · Báo giá và hợp đồng › Báo giá dự án phần mềm"
+   ]
+  }
+ },
+ "2 · Báo giá và hợp đồng › Quyền với phần mềm bạn viết": {
+  "body": "**Vì sao cần:** \"Em viết thì là của em\" chưa chắc đúng, nhất là khi làm thuê hoặc theo đơn đặt hàng.\n\n### Ý chính\n\n- Chương trình máy tính được bảo hộ quyền tác giả\n- Người đi làm và người nhận đặt hàng phải xem hợp đồng để biết ai giữ quyền tài sản\n- Mã nguồn mở có điều kiện: đọc giấy phép trước khi bán\n- Tên và logo là chuyện nhãn hiệu, phải đăng ký riêng\n\n### Lỗi hay gặp\n\n- Bán lại code viết cho khách cũ\n- Dùng thư viện GPL trong phần mềm đóng mà không đọc điều kiện\n\n### Làm ngay (45 phút)\n\nLiệt kê giấy phép của 10 thư viện trong dự án của bạn và đánh dấu cái nào có điều kiện phải mở mã.\n\n**Đạt khi:** Mỗi thư viện có tên giấy phép và kết luận dùng được cho mục đích của bạn hay chưa rõ.\n\n### Tự kiểm tra\n\n1. Hợp đồng lao động của bạn nói gì về code viết ngoài giờ?\n2. Thư viện nào cần hỏi thêm?\n\n> Luật 131/2025/QH15 sửa đổi Luật Sở hữu trí tuệ, hiệu lực từ 01/4/2026. Khi có tranh chấp hoặc chuyển nhượng, hãy hỏi luật sư.",
+  "lessons": [
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-5-2",
+    "ten": "5.2 — Bản quyền, phần mềm và sử dụng hợp lý",
+    "nguon": "Law and Ethics in Digital Technology · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-5-4",
+    "ten": "5.4 — Giấy phép phần mềm và mã nguồn mở",
+    "nguon": "Law and Ethics in Digital Technology · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-5-1",
+    "ten": "5.1 — Sáng chế, nhãn hiệu, bản quyền và bí mật kinh doanh",
+    "nguon": "Law and Ethics in Business and Investment · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-4-5-giay-phep",
+    "ten": "4.5 — Tuân thủ giấy phép và chính sách phụ thuộc",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Biết ai sở hữu code và dùng mã nguồn mở đúng điều kiện."
+  }
+ },
+ "2 · Báo giá và hợp đồng › Nghiệm thu, thu tiền, khách trả chậm": {
+  "body": "**Vì sao cần:** Làm xong mới là một nửa công việc. Nửa còn lại là nhận được tiền.\n\n### Ý chính\n\n- Mốc nhỏ, mỗi mốc có tiêu chí và thời hạn phản hồi\n- Gửi biên bản, nhắc lịch sự theo lịch\n- Dừng việc theo đúng điều khoản, không giữ dữ liệu của khách làm con tin\n\n### Lỗi hay gặp\n\n- Giao hết mã nguồn trước khi nhận khoản cuối\n- Ngại nhắc\n\n### Làm ngay (45 phút)\n\nViết 3 thư nhắc thanh toán: trước hạn, quá hạn 3 ngày, quá hạn 15 ngày.\n\n**Đạt khi:** Thư lịch sự, có số tiền, căn cứ, hạn và bước tiếp theo.\n\n### Tự kiểm tra\n\n1. Điều khoản nào cho phép bạn dừng việc?\n2. Bằng chứng nghiệm thu nằm ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-1-cau-truc",
+    "ten": "4.1 — Cấu trúc email công việc: tiêu đề, mở đầu, ý chính, đề nghị, kết",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-4-bao-su-co",
+    "ten": "4.4 — Báo sự cố và cập nhật tiếp theo",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-8-2",
+    "ten": "8.2 — Đối tác khó và bế tắc",
+    "nguon": "Negotiation · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-6-1",
+    "ten": "6.1 — Thương lượng và hoà giải",
+    "nguon": "Law and Ethics in Business and Investment · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có quy trình nghiệm thu và nhắc thanh toán.",
+   "canTruoc": [
+    "2 · Báo giá và hợp đồng › Hợp đồng cần có gì"
+   ]
+  }
+ },
+ "2 · Báo giá và hợp đồng › Dự án: bộ hồ sơ nhận việc tự do": {
+  "body": "**Vì sao cần:** Có sẵn bộ mẫu thì lần sau chỉ sửa, không viết lại trong lúc vội.\n\n### Ý chính\n\n- Báo giá, phạm vi, hợp đồng đã được người có chuyên môn xem, biên bản nghiệm thu, thư nhắc\n- Quy tắc nhận và từ chối khách\n\n### Lỗi hay gặp\n\n- Dùng bộ mẫu mà không hiểu từng điều khoản\n\n### Làm ngay (240 phút)\n\nLàm bộ hồ sơ và chạy thử với một bạn đóng vai khách khó tính.\n\n**Đạt khi:** Qua buổi thử không có tình huống nào bạn không biết xem điều khoản nào.\n\n### Tự kiểm tra\n\n1. Khách kiểu nào bạn sẽ từ chối?\n2. Điều khoản nào cần luật sư xem?\n\n### Biết khi nào là đủ\n\nBạn nói được giá, phạm vi và điều kiện dừng việc trong 5 phút mà không bối rối.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-5-qa-cr",
+    "ten": "9.5 — Q&A list với khách và change request (CR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-8-lab",
+    "ten": "9.8 — Lab: một ticket theo quy trình outsourcing, từ DD tới báo cáo ngày",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-4-3",
+    "ten": "4.3 — Đạo đức trong đàm phán và bán hàng",
+    "nguon": "Law and Ethics in Business and Investment · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-4-3",
+    "ten": "4.3 — Đề nghị nhiều vấn đề và gói thoả thuận",
+    "nguon": "Negotiation · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ hồ sơ nhận việc dùng lại được.",
+   "canTruoc": [
+    "2 · Báo giá và hợp đồng › Quyền với phần mềm bạn viết",
+    "2 · Báo giá và hợp đồng › Nghiệm thu, thu tiền, khách trả chậm"
+   ]
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Đọc một văn bản pháp luật": {
+  "body": "**Vì sao cần:** Luật thay đổi nhanh hơn bài viết trên mạng. Biết tự mở văn bản gốc thì không bị dẫn sai.\n\n### Ý chính\n\n- Tìm ở Công báo, cổng văn bản Chính phủ hoặc trang của bộ\n- Xem ba thứ trước: số hiệu, ngày hiệu lực, văn bản nào sửa đổi hoặc thay thế\n- Đọc phần đối tượng áp dụng trước khi đọc quy định\n\n### Lỗi hay gặp\n\n- Đọc bài báo rồi coi là luật\n- Dùng bản đã hết hiệu lực\n\n### Làm ngay (45 phút)\n\nMở Nghị định 141/2026/NĐ-CP ở nguồn bên dưới. Ghi: số hiệu, ngày ban hành, sửa văn bản nào, áp dụng cho ai, ngưỡng mới là bao nhiêu.\n\n**Đạt khi:** Năm mục đúng, và bạn chỉ ra được câu gốc cho con số ngưỡng.\n\n### Tự kiểm tra\n\n1. Văn bản này còn hiệu lực không, bạn kiểm ở đâu?\n2. Bạn có thuộc đối tượng áp dụng không?",
+  "lessons": [
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-2-1",
+    "ten": "2.1 — Nguồn luật và cách đọc văn bản pháp luật",
+    "nguon": "Law and Ethics in Digital Technology · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-1-2",
+    "ten": "1.2 — Nguồn luật và hệ thống pháp luật",
+    "nguon": "Law and Ethics in Business and Investment · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự tìm và đọc đúng văn bản gốc còn hiệu lực."
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Khi nào cần đăng ký kinh doanh": {
+  "body": "**Vì sao cần:** Bán thường xuyên khác với bán thử một lần. Hỏi sớm rẻ hơn sửa muộn.\n\n### Ý chính\n\n- Hoạt động kinh doanh thường xuyên thì phải xem nghĩa vụ đăng ký\n- Nghị định 168/2025/NĐ-CP (hiệu lực 01/7/2025) quy định đăng ký hộ kinh doanh; một số trường hợp nhỏ lẻ, thu nhập thấp không phải đăng ký\n- Ngành nghề có điều kiện có thêm yêu cầu\n\n### Lỗi hay gặp\n\n- \"Khi nào to rồi tính\"\n- Dựa vào bài đăng mạng xã hội không ghi văn bản nào\n\n### Làm ngay (45 phút)\n\nViết mô tả hoạt động của bạn trong 5 dòng và 5 câu hỏi để gửi cơ quan đăng ký kinh doanh cấp xã hoặc luật sư.\n\n**Đạt khi:** Mỗi câu hỏi trả lời được bằng có, không hoặc một điều khoản.\n\n### Tự kiểm tra\n\n1. Bạn bán gì, cho ai, bao lâu một lần?\n2. Bạn thuộc trường hợp không phải đăng ký hay không, căn cứ điều nào?",
+  "lessons": [
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-3-1",
+    "ten": "3.1 — Chọn loại hình kinh doanh",
+    "nguon": "Law and Ethics in Business and Investment · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/experiential-entrepreneurship-1/learn?lessonSlug=exe101-8-2-managing",
+    "ten": "8.2 — Quản trị startup: pháp lý, chỉ số, tập trung",
+    "nguon": "Experiential Entrepreneurship 1 · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE101"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Biết hỏi đúng cơ quan về nghĩa vụ đăng ký của mình."
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › So hộ kinh doanh và công ty": {
+  "body": "**Vì sao cần:** Chọn sai loại hình làm bạn gánh thêm rủi ro hoặc thủ tục không cần.\n\n### Ý chính\n\n- Hộ kinh doanh: đơn giản hơn, chủ hộ chịu trách nhiệm bằng tài sản của mình\n- Công ty: tư cách pháp nhân, trách nhiệm trong phạm vi vốn góp với công ty TNHH, sổ sách chặt hơn\n- Bán cho doanh nghiệp, gọi vốn, nhiều người góp thường nghiêng về công ty\n\n### Lỗi hay gặp\n\n- Mở công ty chỉ để có danh xưng\n- Góp vốn với bạn mà không có thoả thuận bằng văn bản\n\n### Làm ngay (60 phút)\n\nLập bảng so sánh theo 6 tiêu chí: trách nhiệm, thuế, sổ sách, hoá đơn, chi phí duy trì, khách hàng. Chọn một và nêu lý do.\n\n**Đạt khi:** Ô nào chưa chắc thì ghi \"hỏi cơ quan thuế\" hoặc \"hỏi luật sư\", không đoán.\n\n### Tự kiểm tra\n\n1. Rủi ro lớn nhất của sản phẩm bạn là gì?\n2. Ai chịu nếu khách kiện?",
+  "lessons": [
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-3-1",
+    "ten": "3.1 — Chọn loại hình kinh doanh",
+    "nguon": "Law and Ethics in Business and Investment · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-3-2",
+    "ten": "3.2 — Tư cách pháp nhân và trách nhiệm hữu hạn",
+    "nguon": "Law and Ethics in Business and Investment · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/experiential-entrepreneurship-1/learn?lessonSlug=exe101-2-1-team-equity",
+    "ten": "2.1 — Đồng sáng lập, vai trò & cổ phần",
+    "nguon": "Experiential Entrepreneurship 1 · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE101"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "So sánh được hai loại hình theo tình huống của mình.",
+   "canTruoc": [
+    "3 · Hộ kinh doanh hay công ty › Khi nào cần đăng ký kinh doanh"
+   ]
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Thuế: ngưỡng và nghĩa vụ hiện hành": {
+  "body": "**Vì sao cần:** Luật thuế cho hộ và cá nhân kinh doanh thay đổi mạnh trong năm 2026. Bài viết cũ trên mạng rất dễ sai.\n\n### Ý chính\n\n- Từ 01/01/2026 bỏ thuế khoán, hộ và cá nhân kinh doanh chuyển sang tự khai, tự nộp\n- Ngưỡng doanh thu không phải nộp thuế GTGT và thuế TNCN là từ 1 tỷ đồng mỗi năm trở xuống: Nghị định 141/2026/NĐ-CP ban hành 29/4/2026 nâng từ mức 500 triệu của Nghị định 68/2026/NĐ-CP, áp dụng từ 01/01/2026\n- Luật Quản lý thuế 108/2025/QH15 hiệu lực từ 01/7/2026, riêng phần của hộ và cá nhân kinh doanh áp dụng từ 01/01/2026\n- Dưới ngưỡng không có nghĩa là không có nghĩa vụ khai báo nào\n\n### Lỗi hay gặp\n\n- Dùng con số 100 triệu hoặc 200 triệu của các bài viết cũ\n- Tưởng thu nhập nhận từ nước ngoài thì không phải khai\n\n### Làm ngay (60 phút)\n\nViết tình huống của bạn: loại thu nhập, doanh thu dự kiến, khách trong hay ngoài nước. Soạn 5 câu hỏi gửi cơ quan thuế quản lý bạn.\n\n**Đạt khi:** Có câu trả lời kèm số văn bản cho ít nhất 3 câu, phần còn lại ghi rõ là chưa chắc.\n\n### Tự kiểm tra\n\n1. Thu nhập của bạn là tiền công hay kinh doanh?\n2. Văn bản bạn dựa vào còn hiệu lực không?\n\n> Người làm tự do nhận tiền từ nền tảng hoặc khách nước ngoài: cách xếp loại thu nhập chưa rõ trong các nguồn đã kiểm, hãy hỏi cơ quan thuế. Số liệu ở bước này kiểm ngày 22/12/2026.",
+  "lessons": [
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-4-1",
+    "ten": "4.1 — Thuế thu nhập cơ bản",
+    "nguon": "Personal Finance · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-4-2",
+    "ten": "4.2 — Khấu trừ, ưu đãi và khai thuế",
+    "nguon": "Personal Finance · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Biết ngưỡng hiện hành, văn bản gốc và điều cần hỏi cơ quan thuế.",
+   "canTruoc": [
+    "3 · Hộ kinh doanh hay công ty › Khi nào cần đăng ký kinh doanh"
+   ]
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Hoá đơn và sổ sách tối thiểu": {
+  "body": "**Vì sao cần:** Ghi đủ từ ngày đầu thì khai thuế, tính lãi và vay vốn đều dễ.\n\n### Ý chính\n\n- Mỗi khoản thu chi: ngày, nội dung, số tiền, chứng từ\n- Hộ và cá nhân kinh doanh có doanh thu năm trên 1 tỷ đồng phải dùng hoá đơn điện tử theo Nghị định 141/2026/NĐ-CP; dưới mức đó có thể đăng ký nếu đủ điều kiện và có nhu cầu\n- Tài khoản riêng cho việc kinh doanh\n\n### Lỗi hay gặp\n\n- Dồn hoá đơn cuối năm\n- Trộn tiền cá nhân\n\n### Làm ngay (60 phút)\n\nLập sổ thu chi mẫu cho 1 tháng với 15 giao dịch giả định, đối chiếu với sao kê giả định.\n\n**Đạt khi:** Tổng khớp, giao dịch nào cũng chỉ ra được chứng từ.\n\n### Tự kiểm tra\n\n1. Khoản nào không có chứng từ?\n2. Doanh thu luỹ kế của bạn đang ở mức nào so với ngưỡng?",
+  "lessons": [
+   {
+    "href": "/courses/acc101-principles-of-accounting/learn?lessonSlug=acc101-1-2-double-entry",
+    "ten": "1.2 — Ghi chép nghiệp vụ: Nợ, Có, nhật ký & sổ cái",
+    "nguon": "Principles of Accounting · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ACC101"
+   },
+   {
+    "href": "/courses/acc101-principles-of-accounting/learn?lessonSlug=acc101-4-3-liabilities-payroll-vat",
+    "ten": "4.3 — Nợ ngắn hạn, tiền lương & thuế GTGT Việt Nam",
+    "nguon": "Principles of Accounting · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ACC101"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Giữ được sổ sách đủ để khai báo và nhìn ra lãi lỗ.",
+   "canTruoc": [
+    "3 · Hộ kinh doanh hay công ty › Thuế: ngưỡng và nghĩa vụ hiện hành"
+   ]
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Dự án: một buổi tư vấn chuẩn bị kỹ": {
+  "body": "**Vì sao cần:** Một giờ với người có chuyên môn đáng giá hơn mười giờ đọc diễn đàn, nếu bạn chuẩn bị đúng.\n\n### Ý chính\n\n- Tóm tắt hoạt động một trang\n- Câu hỏi xếp theo mức rủi ro\n- Ghi lại câu trả lời kèm căn cứ và ngày\n\n### Lỗi hay gặp\n\n- Hỏi \"em có phải đóng thuế không ạ?\" mà không có số liệu\n\n### Làm ngay (180 phút)\n\nChuẩn bị hồ sơ một trang và 10 câu hỏi, gặp cơ quan thuế, bộ phận một cửa hoặc luật sư.\n\n**Đạt khi:** Mỗi câu trả lời có tên văn bản hoặc người chịu trách nhiệm trả lời.\n\n### Tự kiểm tra\n\n1. Câu trả lời nào khác điều bạn vẫn tin?\n2. Việc gì phải làm trong 30 ngày tới?\n\n### Biết khi nào là đủ\n\nBạn biết mình thuộc loại nào, phải khai gì, khi nào, và căn cứ ở văn bản nào.",
+  "lessons": [
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-2-1",
+    "ten": "2.1 — Nguồn luật và cách đọc văn bản pháp luật",
+    "nguon": "Law and Ethics in Digital Technology · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-1-2",
+    "ten": "1.2 — Nguồn luật và hệ thống pháp luật",
+    "nguon": "Law and Ethics in Business and Investment · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có câu trả lời chính thức cho tình huống của mình.",
+   "canTruoc": [
+    "3 · Hộ kinh doanh hay công ty › So hộ kinh doanh và công ty",
+    "3 · Hộ kinh doanh hay công ty › Hoá đơn và sổ sách tối thiểu"
+   ]
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Bảo vệ dữ liệu cá nhân của người dùng": {
+  "body": "**Vì sao cần:** Chỉ cần thu email và số điện thoại là bạn đã xử lý dữ liệu cá nhân.\n\n### Ý chính\n\n- Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP cùng có hiệu lực từ 01/01/2026, thay cho Nghị định 13/2023/NĐ-CP\n- Thu ít nhất, nói rõ mục đích, có sự đồng ý, cho xem và xoá\n- Doanh nghiệp nhỏ, khởi nghiệp, hộ kinh doanh, doanh nghiệp siêu nhỏ được nới một số thủ tục, nhưng không được miễn trách nhiệm bảo vệ dữ liệu, và có ngoại lệ\n\n### Lỗi hay gặp\n\n- Chép chính sách của trang khác\n- Giữ dữ liệu mãi mãi \"phòng khi cần\"\n\n### Làm ngay (60 phút)\n\nVẽ bản đồ dữ liệu cho sản phẩm của bạn: thu gì, để làm gì, lưu ở đâu, ai xem được, xoá khi nào.\n\n**Đạt khi:** Xoá được ít nhất một trường không cần thiết và thử được luồng xoá tài khoản.\n\n### Tự kiểm tra\n\n1. Bạn có gửi dữ liệu cho bên thứ ba nào không?\n2. Nếu lộ dữ liệu, việc đầu tiên là gì?\n\n> Bài học trên web về Nghị định 13/2023 được soạn trước khi luật mới có hiệu lực; phần nguyên tắc vẫn dùng được, phần thủ tục phải theo văn bản mới. Dữ liệu nhạy cảm, trẻ em hoặc lượng lớn người dùng: hỏi luật sư.",
+  "lessons": [
+   {
+    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-ts-6-1",
+    "ten": "6.1 — Các nguyên tắc xử lý dữ liệu cốt lõi",
+    "nguon": "Data Security and Privacy · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DPY391"
+   },
+   {
+    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-ts-6-3",
+    "ten": "6.3 — Căn cứ pháp lý và sự đồng ý",
+    "nguon": "Data Security and Privacy · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DPY391"
+   },
+   {
+    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-ts-8-2",
+    "ten": "8.2 — Ứng phó sự cố và thông báo rò rỉ",
+    "nguon": "Data Security and Privacy · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DPY391"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-3-5",
+    "ten": "3.5 — Riêng tư ngay từ thiết kế và ứng phó sự cố",
+    "nguon": "Law and Ethics in Digital Technology · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có bản đồ dữ liệu và biết nghĩa vụ chính với người dùng."
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Bán hàng trực tuyến đúng luật": {
+  "body": "**Vì sao cần:** Trang web nhận đặt hàng và thanh toán có nghĩa vụ riêng với người mua.\n\n### Ý chính\n\n- Luật Thương mại điện tử 122/2025/QH15 có hiệu lực từ 01/7/2026\n- Công khai người bán, giá, cách giao, đổi trả, khiếu nại\n- Không dùng thiết kế đánh lừa: gia hạn ngầm, nút huỷ giấu kín\n\n### Lỗi hay gặp\n\n- Trang điều khoản để trống\n- Thu tiền gia hạn mà không báo\n\n### Làm ngay (45 phút)\n\nSoát trang bán của bạn: 8 mục thông tin phải có, tìm chỗ khó huỷ hoặc dễ hiểu nhầm.\n\n**Đạt khi:** Người lạ huỷ được dịch vụ trong dưới 1 phút và biết liên hệ ai.\n\n### Tự kiểm tra\n\n1. Hoạt động của bạn thuộc loại nào theo luật mới?\n2. Bạn hoàn tiền trong trường hợp nào?\n\n> Nghĩa vụ thông báo hoặc đăng ký tuỳ mô hình (bán hàng của mình hay làm sàn): hỏi Sở Công Thương hoặc luật sư.",
+  "lessons": [
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-6-1",
+    "ten": "6.1 — Cơ bản pháp lý về thương mại điện tử",
+    "nguon": "Law and Ethics in Digital Technology · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-6-4",
+    "ten": "6.4 — Bảo vệ người tiêu dùng và thiết kế đánh lừa",
+    "nguon": "Law and Ethics in Digital Technology · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-8-3",
+    "ten": "8.3 — Pháp luật, riêng tư và đạo đức trực tuyến",
+    "nguon": "Digital Marketing and E-commerce · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-6-2",
+    "ten": "6.2 — Dark patterns và thiết kế thao túng",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có trang bán minh bạch và biết văn bản cần theo."
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Tên, tên miền và nhãn hiệu": {
+  "body": "**Vì sao cần:** Đổi tên sau khi có khách rất tốn. Kiểm trước mất một giờ.\n\n### Ý chính\n\n- Tên miền, tên doanh nghiệp và nhãn hiệu là ba việc đăng ký khác nhau\n- Tra trùng trước khi in ấn, đặt tên ứng dụng\n- Giữ tên miền bằng tài khoản của bạn, bật gia hạn tự động\n\n### Lỗi hay gặp\n\n- Mua tên miền rồi nghĩ là đã có nhãn hiệu\n- Để bên thiết kế đứng tên tên miền\n\n### Làm ngay (45 phút)\n\nChọn 3 tên, tra tên miền, tìm trên Google, kho ứng dụng và tra cứu nhãn hiệu. Loại tên dễ nhầm với bên khác.\n\n**Đạt khi:** Còn ít nhất 1 tên không trùng ở cả bốn nơi, hoặc có lý do vẫn dùng được cần hỏi thêm.\n\n### Tự kiểm tra\n\n1. Ai đang đứng tên tên miền của bạn?\n2. Tên này có mô tả chung chung quá không?\n\n> Đăng ký nhãn hiệu nên hỏi Cục Sở hữu trí tuệ hoặc tổ chức đại diện sở hữu công nghiệp.",
+  "lessons": [
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-5-1",
+    "ten": "5.1 — Sáng chế, nhãn hiệu, bản quyền và bí mật kinh doanh",
+    "nguon": "Law and Ethics in Business and Investment · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-5-3",
+    "ten": "5.3 — Sáng chế, nhãn hiệu và bí mật kinh doanh",
+    "nguon": "Law and Ethics in Digital Technology · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-7-4",
+    "ten": "7.4 — Nhãn hiệu, phỉ báng và quyền nhân thân",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được tên ít rủi ro và biết việc nào phải đăng ký riêng."
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Làm thuê, làm thêm và làm riêng": {
+  "body": "**Vì sao cần:** Dự án riêng có thể vướng hợp đồng lao động đang có. Đọc trước khi bắt đầu.\n\n### Ý chính\n\n- Xem điều khoản bảo mật, sở hữu trí tuệ, cấm cạnh tranh\n- Không dùng máy, dữ liệu, giờ làm của công ty\n- Hỏi và giữ câu trả lời bằng văn bản\n\n### Lỗi hay gặp\n\n- Dùng ý tưởng hoặc dữ liệu khách của công ty\n\n### Làm ngay (45 phút)\n\nĐọc hợp đồng hoặc nội quy của bạn (hoặc mẫu), đánh dấu 3 điều khoản ảnh hưởng dự án riêng.\n\n**Đạt khi:** Biết điều gì được phép, điều gì phải hỏi, điều gì không được.\n\n### Tự kiểm tra\n\n1. Ai sở hữu code bạn viết buổi tối?\n2. Bạn cần xin phép ai?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-1-nda",
+    "ten": "10.1 — NDA và những gì được nói: mạng xã hội, CV, GitHub, phỏng vấn",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-3-du-lieu-khach",
+    "ten": "10.3 — Dữ liệu và mã của khách: không mang ra, không repo cá nhân, không AI công cộng",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-9-3",
+    "ten": "9.3 — Tố giác và xung đột lợi ích",
+    "nguon": "Law and Ethics in Digital Technology · Chương 9",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Làm dự án riêng mà không vi phạm cam kết với nơi làm việc."
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Dự án: bộ trang pháp lý của sản phẩm": {
+  "body": "**Vì sao cần:** Đây là phần người dùng cần khi có chuyện, và cổng thanh toán thường đòi trước khi duyệt.\n\n### Ý chính\n\n- Điều khoản, chính sách dữ liệu, hoàn tiền, liên hệ\n- Viết bằng tiếng thường, đúng với cách hệ thống thật sự làm\n- Có ngày cập nhật\n\n### Lỗi hay gặp\n\n- Hứa trong chính sách điều hệ thống không làm được\n\n### Làm ngay (240 phút)\n\nViết 4 trang cho sản phẩm của bạn, đối chiếu từng câu với cách hệ thống đang chạy, nhờ người có chuyên môn xem.\n\n**Đạt khi:** Không câu nào sai với thực tế, có danh sách chỗ cần luật sư duyệt.\n\n### Tự kiểm tra\n\n1. Câu nào bạn không chắc về mặt pháp lý?\n2. Người dùng xoá dữ liệu bằng cách nào?\n\n### Biết khi nào là đủ\n\nKhi người dùng hỏi \"dữ liệu của tôi đang ở đâu và xoá thế nào\", bạn trả lời được ngay.",
+  "lessons": [
+   {
+    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-ts-6-4",
+    "ten": "6.4 — Quyền của chủ thể dữ liệu",
+    "nguon": "Data Security and Privacy · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DPY391"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-3-3",
+    "ten": "3.3 — Quyền của chủ thể dữ liệu",
+    "nguon": "Law and Ethics in Digital Technology · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-5-4",
+    "ten": "5.4 — Trách nhiệm giải trình: hồ sơ, DPIA, vi phạm và phạt",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ trang pháp lý trung thực cho sản phẩm.",
+   "canTruoc": [
+    "4 · Khách hàng, dữ liệu, tuân thủ › Bảo vệ dữ liệu cá nhân của người dùng",
+    "4 · Khách hàng, dữ liệu, tuân thủ › Bán hàng trực tuyến đúng luật"
+   ]
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Đọc lãi lỗ và dòng tiền sản phẩm": {
+  "body": "**Vì sao cần:** Có lãi vẫn có thể hết tiền, vì khách trả chậm còn hoá đơn máy chủ thì không.\n\n### Ý chính\n\n- Doanh thu, chi phí biến đổi, chi phí cố định, công của bạn\n- Lãi khác tiền mặt\n- Điểm hoà vốn: cần bao nhiêu khách\n\n### Lỗi hay gặp\n\n- Không tính công của mình\n- Coi tiền trả trước cả năm là lãi tháng này\n\n### Làm ngay (60 phút)\n\nLập bảng lãi lỗ và bảng dòng tiền 6 tháng cho một sản phẩm thuê bao giả định.\n\n**Đạt khi:** Chỉ ra được tháng thiếu tiền mặt dù bảng lãi lỗ dương.\n\n### Tự kiểm tra\n\n1. Chi phí nào tăng theo số khách?\n2. Bao nhiêu khách thì hoà vốn?",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-6-2",
+    "ten": "6.2 Phân tích hoà vốn và độ co giãn theo giá",
+    "nguon": "Marketing Management · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MMG301"
+   },
+   {
+    "href": "/courses/experiential-entrepreneurship-1/learn?lessonSlug=exe101-10-1-unit-economics",
+    "ten": "10.1 ★ — Unit economics: CAC, LTV & hoàn vốn",
+    "nguon": "Experiential Entrepreneurship 1 · Chương 10",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE101"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-8-2",
+    "ten": "8.2 — Chỉ số thương mại điện tử và kinh tế đơn vị",
+    "nguon": "Digital Marketing and E-commerce · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được sức khoẻ tài chính của một sản phẩm nhỏ."
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Nhận thanh toán và đối soát": {
+  "body": "**Vì sao cần:** Tiền vào mà không khớp đơn là nguồn cãi nhau và khai sai.\n\n### Ý chính\n\n- Chuyển khoản, cổng thanh toán, kho ứng dụng: mỗi nơi phí và thời gian về tiền khác nhau\n- Đối soát hằng tuần: đơn, tiền về, phí, hoàn\n- Mỗi giao dịch có mã đơn\n\n### Lỗi hay gặp\n\n- Chỉ nhìn số dư\n- Quên trừ phí và hoàn tiền\n\n### Làm ngay (60 phút)\n\nĐối soát 20 giao dịch giả định gồm 2 khoản hoàn và 1 khoản thiếu mã đơn.\n\n**Đạt khi:** Tìm ra đúng 3 dòng lệch và giải thích từng dòng.\n\n### Tự kiểm tra\n\n1. Phí thật trên mỗi đơn của bạn là bao nhiêu?\n2. Khách đòi hoàn sau khi tiền chưa về thì xử lý thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-8-3-nhat-quan",
+    "ten": "8.3 — Idempotency, đối soát và chuyển tiền đúng một lần",
+    "nguon": "System Design in Practice · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-8-2-luong-thanh-toan",
+    "ten": "8.2 — Máy trạng thái thanh toán và cổng bên ngoài",
+    "nguon": "System Design in Practice · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-6-4",
+    "ten": "6.4 — Thanh toán, niềm tin và bảo mật",
+    "nguon": "Digital Marketing and E-commerce · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Đối soát được tiền về với đơn hàng và biết phí thật.",
+   "canTruoc": [
+    "5 · Lãi lỗ và quyết định › Đọc lãi lỗ và dòng tiền sản phẩm"
+   ]
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Góp vốn, chia phần, làm chung": {
+  "body": "**Vì sao cần:** Bạn thân làm chung hay tan vì chuyện chưa nói từ đầu.\n\n### Ý chính\n\n- Ai làm gì, bao nhiêu giờ, góp gì\n- Phần sở hữu nhận dần theo thời gian\n- Nói trước chuyện chia tay\n\n### Lỗi hay gặp\n\n- Chia 50/50 trong quán cà phê rồi không ghi lại\n\n### Làm ngay (45 phút)\n\nViết bản thoả thuận sơ bộ một trang cho hai người, có tình huống một người nghỉ giữa chừng.\n\n**Đạt khi:** Cả hai trả lời giống nhau 5 câu hỏi khó về tiền và quyền quyết định.\n\n### Tự kiểm tra\n\n1. Ai quyết khi bất đồng?\n2. Người nghỉ sau 3 tháng giữ bao nhiêu?\n\n> Trước khi góp tiền thật hoặc lập công ty, nhờ luật sư soạn thoả thuận.",
+  "lessons": [
+   {
+    "href": "/courses/experiential-entrepreneurship-1/learn?lessonSlug=exe101-2-1-team-equity",
+    "ten": "2.1 — Đồng sáng lập, vai trò & cổ phần",
+    "nguon": "Experiential Entrepreneurship 1 · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EXE101"
+   },
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-3-3",
+    "ten": "3.3 — Giám đốc, người quản lý và cổ đông",
+    "nguon": "Law and Ethics in Business and Investment · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-4-2",
+    "ten": "4.2 — Tạo giá trị: đánh đổi và logrolling",
+    "nguon": "Negotiation · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Nói được chuyện khó trước khi làm chung."
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Tránh lừa đảo và lời hứa làm giàu": {
+  "body": "**Vì sao cần:** Người mới kinh doanh là mục tiêu của khoá học thần tốc, sàn đầu tư giả và \"việc nhẹ lương cao\".\n\n### Ý chính\n\n- Lợi nhuận cam kết là dấu hiệu nguy hiểm\n- Giục quyết ngay, đòi chuyển khoản cá nhân, xin mã OTP\n- Kiểm tên công ty, giấy phép, hỏi người thứ ba\n\n### Lỗi hay gặp\n\n- Chuyển thêm tiền để \"rút được tiền\"\n\n### Làm ngay (30 phút)\n\nPhân tích 3 quảng cáo kiếm tiền bạn gặp: họ hứa gì, bằng chứng đâu, ai chịu rủi ro.\n\n**Đạt khi:** Với mỗi cái nêu được ít nhất 2 dấu hiệu và cách kiểm.\n\n### Tự kiểm tra\n\n1. Nếu lỡ chuyển tiền, bạn gọi ai trước?\n2. Ai trong nhà cần biết các dấu hiệu này?",
+  "lessons": [
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-5-4",
+    "ten": "5.4 — Trộm danh tính và gian lận tài chính",
+    "nguon": "Personal Finance · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-7-3",
+    "ten": "7.3 — Cố vấn, dấu hiệu lừa đảo và bảo vệ nhà đầu tư",
+    "nguon": "Personal Finance · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-6-lua-dao",
+    "ten": "10.6 — Lừa đảo và tấn công phi kỹ thuật nhắm vào lập trình viên",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-1-tim-viec",
+    "ten": "0.1 — Tìm việc ở đâu, đọc tin tuyển dụng thế nào, và nhận ra tin lừa đảo",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Nhận ra các dấu hiệu lừa đảo và biết dừng."
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Dự án cuối: bản đồ tài chính và pháp lý một trang": {
+  "body": "**Vì sao cần:** Khi mọi thứ nằm trên một trang, bạn biết mình đang ổn ở đâu và hở ở đâu.\n\n### Ý chính\n\n- Loại hình, nghĩa vụ thuế và ngày hạn, hợp đồng, quyền sở hữu, dữ liệu, tiền dự phòng\n- Mỗi ô có trạng thái và căn cứ\n- Xem lại mỗi quý vì luật thay đổi\n\n### Lỗi hay gặp\n\n- Làm một lần rồi cất\n\n### Làm ngay (300 phút)\n\nLập bản đồ cho sản phẩm hoặc việc tự do của bạn, tô màu: rõ, chưa chắc, thiếu. Đặt lịch xem lại quý sau.\n\n**Đạt khi:** Mọi ô \"chưa chắc\" đều có người sẽ hỏi và hạn hỏi.\n\n### Tự kiểm tra\n\n1. Rủi ro lớn nhất nằm ở ô nào?\n2. Văn bản nào bạn cần theo dõi thay đổi?\n\n### Biết khi nào là đủ\n\nBạn biết điều gì mình tự lo được, điều gì phải hỏi cơ quan thuế, kế toán hoặc luật sư.",
+  "lessons": [
+   {
+    "href": "/courses/lei201-law-and-ethics-in-business-and-investment/learn?lessonSlug=lei201-ts-9-2",
+    "ten": "9.2 — Chương trình tuân thủ và quản trị rủi ro",
+    "nguon": "Law and Ethics in Business and Investment · Chương 9",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "LEI201"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-9-4",
+    "ten": "9.4 — Dự án tổng kết: khuyến nghị tuân thủ",
+    "nguon": "Law and Ethics in Digital Technology · Chương 9",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "ITE304"
+   },
+   {
+    "href": "/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-4-chi-phi",
+    "ten": "2.4 — Chi phí trên mỗi người dùng: kinh tế đơn vị, hoá đơn ẩn và cắt chi phí mà không cắt độ tin cậy",
+    "nguon": "Operating Systems at Millions-of-Users Scale · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Có bản đồ một trang về tiền và pháp lý, biết việc cần làm tiếp.",
+   "canTruoc": [
+    "5 · Lãi lỗ và quyết định › Đọc lãi lỗ và dòng tiền sản phẩm",
+    "3 · Hộ kinh doanh hay công ty › Dự án: một buổi tư vấn chuẩn bị kỹ",
+    "4 · Khách hàng, dữ liệu, tuân thủ › Dự án: bộ trang pháp lý của sản phẩm"
+   ]
+  }
+ },
+ "1 · Tiền của bản thân › Kiểm tra chặng: Tiền cá nhân": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Khoản nào cắt được mà không ảnh hưởng việc học?\n2. Tình huống nào được dùng quỹ?\n3. 3% mỗi tháng tương đương khoảng bao nhiêu mỗi năm?\n4. Con số mất tối đa của bạn là bao nhiêu?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tiền cá nhân đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Báo giá và hợp đồng › Kiểm tra chặng: Báo giá & hợp đồng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 9.9 — Kiểm tra Chương 9 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Nếu khách thêm một chức năng thì sao?\n2. Khi nào sản phẩm được coi là nghiệm thu?\n3. Hợp đồng lao động của bạn nói gì về code viết ngoài giờ?\n4. Điều khoản nào cho phép bạn dừng việc?\n5. Khách kiểu nào bạn sẽ từ chối?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-9-quiz",
+    "ten": "9.9 — Kiểm tra Chương 9",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Báo giá & hợp đồng đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Hộ kinh doanh hay công ty › Kiểm tra chặng: Hộ hay công ty": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Văn bản này còn hiệu lực không, bạn kiểm ở đâu?\n2. Bạn bán gì, cho ai, bao lâu một lần?\n3. Rủi ro lớn nhất của sản phẩm bạn là gì?\n4. Thu nhập của bạn là tiền công hay kinh doanh?\n5. Khoản nào không có chứng từ?\n6. Câu trả lời nào khác điều bạn vẫn tin?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Hộ hay công ty đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Khách hàng, dữ liệu, tuân thủ › Kiểm tra chặng: Dữ liệu & tuân thủ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Bạn có gửi dữ liệu cho bên thứ ba nào không?\n2. Hoạt động của bạn thuộc loại nào theo luật mới?\n3. Ai đang đứng tên tên miền của bạn?\n4. Ai sở hữu code bạn viết buổi tối?\n5. Câu nào bạn không chắc về mặt pháp lý?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dữ liệu & tuân thủ đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Lãi lỗ và quyết định › Kiểm tra chặng: Lãi lỗ & quyết định": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 6 (Marketing Management)\n\n### Tự trả lời\n\n1. Chi phí nào tăng theo số khách?\n2. Phí thật trên mỗi đơn của bạn là bao nhiêu?\n3. Ai quyết khi bất đồng?\n4. Nếu lỡ chuyển tiền, bạn gọi ai trước?\n5. Rủi ro lớn nhất nằm ở ô nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/mmg301-marketing-management/learn?lessonSlug=mmg301-ts-quiz-6",
+    "ten": "Quiz — Chương 6",
+    "nguon": "Marketing Management · Chương 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MMG301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Lãi lỗ & quyết định đã nắm, phần nào cần học lại."
+  }
+ }
+}

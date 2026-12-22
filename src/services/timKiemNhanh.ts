@@ -75,3 +75,26 @@ export async function timNhanh(q: string): Promise<KetQuaTimNhanh> {
   ]);
   return { khoaHoc, monAcademy, loTrinh, baiViet };
 }
+
+export interface BaiKhopTim { slug: string; title: string; khoaSlug: string; khoaTen: string }
+
+/**
+ * KH-07: tìm BÀI HỌC trong các khoá công khai (ô tìm ở /courses). Chỉ tên + mô tả ngắn; không đụng thân bài. Bài nháp, khoá nháp,
+ * "Sắp ra mắt", riêng admin không bao giờ ra. Mỗi khoá tối đa 3 bài để một khoá không chiếm hết danh sách.
+ */
+export async function timBaiHoc(q: string, tran = 12): Promise<BaiKhopTim[]> {
+  const tu = tachTu(q);
+  if (!tu.length) return [];
+  const k = khop(tu, Prisma.sql`l.title`, Prisma.sql`l.description`);
+  // Đủ mọi từ trong TÊN (thứ tự nào cũng được) luôn đứng trước bài chỉ khớp nhờ mô tả.
+  const duTrongTen = Prisma.join(tu.map((w) => Prisma.sql`${khongDau(Prisma.sql`l.title`)} LIKE ${`%${w}%`}`), ' AND ');
+  const hang = Prisma.sql`CASE WHEN ${duTrongTen} THEN LEAST(${k.hang}, 2) ELSE 3 END`;
+  return prisma.$queryRaw<BaiKhopTim[]>`
+    SELECT slug, title, "khoaSlug", "khoaTen" FROM (
+      SELECT l.slug, l.title, c.slug AS "khoaSlug", c.title AS "khoaTen", ${hang} AS hang, l.id,
+             row_number() OVER (PARTITION BY c.id ORDER BY ${hang}, l.id) AS thu
+      FROM lessons l JOIN course_sections s ON s.id = l.section_id JOIN courses c ON c.id = s.course_id
+      WHERE l.is_published = true AND l.slug IS NOT NULL AND c.is_published = true AND c.status NOT IN (${SAP_RA_MAT}, ${RIENG_ADMIN})
+        AND c.semester_id IS NULL AND ${k.dieuKien}
+    ) x WHERE thu <= 3 ORDER BY hang, id LIMIT ${tran}`;
+}

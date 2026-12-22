@@ -1,0 +1,350 @@
+{
+ "khoa": "prisma-orm",
+ "bai": {
+  "pr-4-1-sau-cach-doc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Prisma có sáu cách đọc, khác nhau ở hai điều: nhận về bao nhiêu hàng, và chuyện gì xảy ra khi không có hàng nào. Chọn sai là giấu một hàng thiếu tới tận ba hàm sau.",
+    "moXe": {
+     "nhan": "Đọc lỗi",
+     "tieuDe": "Hai kiểu báo tin",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lúc biên dịch",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "sai.ts"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "4,32"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "error TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type '{ title: string; }' is not assignable to type "
+          },
+          {
+           "v": "ca",
+           "t": "'PostWhereUniqueInput'"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "error TS2322",
+           "nghia": "`findUnique` chỉ nhận trường duy nhất. Tiêu đề không phải."
+          },
+          {
+           "v": "ca",
+           "t": "'PostWhereUniqueInput'",
+           "nghia": "Kiểu sinh từ đúng các ràng buộc unique của model."
+          }
+         ]
+        },
+        {
+         "ten": "Lúc chạy",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "code"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "'P2025'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "meta"
+          },
+          {
+           "v": "",
+           "t": ": { modelName: "
+          },
+          {
+           "v": "gv",
+           "t": "'Setting'"
+          },
+          {
+           "v": "",
+           "t": ", cause: "
+          },
+          {
+           "v": "gv",
+           "t": "'No record was found for a query.'"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'P2025'",
+           "nghia": "Mã của các biến thể OrThrow khi không có hàng nào."
+          },
+          {
+           "v": "gv",
+           "t": "'Setting'",
+           "nghia": "Model bị thiếu hàng. Lỗi hiện ngay tại câu truy vấn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bài mới nhất, nhưng không phải",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "findFirst thiếu orderBy",
+       "sac": "xa",
+       "ma": "typescript",
+       "tinh": true,
+       "lenh": "const latest = await prisma.post.findFirst({ where: { published: true } });",
+       "ketQua": [
+        [
+         "findFirst before update: id 2 · after updating row 2: id 4"
+        ]
+       ],
+       "giaiThich": "Chỉ cập nhật một hàng là \"bài đầu tiên\" đổi. Không có `orderBy` thì không có thứ tự nào được bảo đảm."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tra người dùng theo email, có thể chưa đăng ký. Dùng gì?",
+      "dapAn": [
+       "findUnique",
+       "findUniqueOrThrow",
+       "findMany"
+      ],
+      "dung": 0,
+      "vi": "Vắng mặt là chuyện bình thường, nên nhận `null` rồi trả 404."
+     },
+     {
+      "hoi": "Thêm `!` sau kết quả Prisma để hết lỗi TypeScript. Hại gì?",
+      "dapAn": [
+       "Không hại",
+       "Lỗi dời tới một dòng ở rất xa nguyên nhân",
+       "Truy vấn chậm hơn"
+      ],
+      "dung": 1,
+      "vi": "Nếu chắc chắn phải có thì dùng `OrThrow`, nó hỏng ngay tại câu truy vấn."
+     },
+     {
+      "hoi": "`findMany` không tìm thấy gì thì trả về?",
+      "dapAn": [
+       "`null`",
+       "`[]`",
+       "Ném lỗi"
+      ],
+      "dung": 1,
+      "vi": "Mảng rỗng là một câu trả lời hợp lệ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Prisma has six ways to read, and they differ in two things: how many rows you get, and what happens when there are none. Pick the wrong one and you hide a missing row until three functions later.",
+    "moXe": {
+     "nhan": "Read the error",
+     "tieuDe": "Two ways to hear about it",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "At compile time",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "sai.ts"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "4,32"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "error TS2322"
+          },
+          {
+           "v": "",
+           "t": ": Type '{ title: string; }' is not assignable to type "
+          },
+          {
+           "v": "ca",
+           "t": "'PostWhereUniqueInput'"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "error TS2322",
+           "nghia": "`findUnique` only accepts unique fields. The title is not one."
+          },
+          {
+           "v": "ca",
+           "t": "'PostWhereUniqueInput'",
+           "nghia": "A type generated from exactly the unique constraints of the model."
+          }
+         ]
+        },
+        {
+         "ten": "At run time",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "code"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "'P2025'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "meta"
+          },
+          {
+           "v": "",
+           "t": ": { modelName: "
+          },
+          {
+           "v": "gv",
+           "t": "'Setting'"
+          },
+          {
+           "v": "",
+           "t": ", cause: "
+          },
+          {
+           "v": "gv",
+           "t": "'No record was found for a query.'"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'P2025'",
+           "nghia": "The code the OrThrow variants throw when no row is found."
+          },
+          {
+           "v": "gv",
+           "t": "'Setting'",
+           "nghia": "The model whose row is missing. The error appears right at the query."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The latest post, except it is not",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "findFirst without orderBy",
+       "sac": "xa",
+       "ma": "typescript",
+       "tinh": true,
+       "lenh": "const latest = await prisma.post.findFirst({ where: { published: true } });",
+       "ketQua": [
+        [
+         "findFirst before update: id 2 · after updating row 2: id 4"
+        ]
+       ],
+       "giaiThich": "Updating a single row changes which post comes \"first\". Without `orderBy`, no order is guaranteed."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You look a user up by email and they may not be registered. What do you use?",
+      "dapAn": [
+       "findUnique",
+       "findUniqueOrThrow",
+       "findMany"
+      ],
+      "dung": 0,
+      "vi": "Not finding anyone is normal here, so take the `null` and return a 404."
+     },
+     {
+      "hoi": "You add `!` after a Prisma result to silence TypeScript. What is the harm?",
+      "dapAn": [
+       "None",
+       "The failure moves to a line far away from its cause",
+       "The query gets slower"
+      ],
+      "dung": 1,
+      "vi": "If the row must exist, use `OrThrow`: it fails right at the query."
+     },
+     {
+      "hoi": "What does `findMany` return when it finds nothing?",
+      "dapAn": [
+       "`null`",
+       "`[]`",
+       "It throws an error"
+      ],
+      "dung": 1,
+      "vi": "An empty array is a valid answer."
+     }
+    ]
+   }
+  }
+ }
+}

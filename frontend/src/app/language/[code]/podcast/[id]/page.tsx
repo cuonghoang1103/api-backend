@@ -24,7 +24,7 @@ import { ghiXongPodcast, khoPodcast } from '@/lib/ctlanguage/khoTrinhDuyet';
 type CheDo = 'songNgu' | 'goc' | 'ngheTruoc';
 const CHE_DO: { ma: CheDo; ten: string }[] = [{ ma: 'songNgu', ten: 'Song ngữ' }, { ma: 'goc', ten: 'Chỉ tiếng gốc' }, { ma: 'ngheTruoc', ten: 'Nghe trước' }];
 const TOC = [0.6, 0.75, 0.9, 1, 1.15, 1.3];
-const MAU_NGUOI = ['var(--lh-accent)', '#ed7a45', '#5c9e6b'];
+const MAU_NGUOI = ['var(--lh-accent)', 'rgb(var(--a-cam))', 'rgb(var(--a-phu))'];
 const KHOA_CHE_DO = 'ctl:podcast:che-do';
 const KHOA_CACH_DOC = 'ctl:podcast:cach-doc';
 
@@ -273,7 +273,7 @@ export default function TapPodcastPage() {
                           </div>
                         ) : null}
                         {moNp.has(i) && d.np?.length ? (
-                          <div className={s.box} style={{ '--c': '#7c3aed' } as CSSProperties}>
+                          <div className={s.box} style={{ '--c': 'rgb(var(--a-phu))' } as CSSProperties}>
                             {d.np.map((g, j) => (
                               <div key={j} className={s.boxItem}>
                                 <div className={s.npMau}>{g.mau}</div>
@@ -285,7 +285,7 @@ export default function TapPodcastPage() {
                                       {nn !== 'en' && g.vdDoc && g.vdDoc !== g.vd ? <div className={s.lineDoc}>{g.vdDoc}</div> : null}
                                       {g.vdV ? <div className={s.vocabNghia}>{g.vdV}</div> : null}
                                     </div>
-                                    <NutNghe chu={g.vd} nn={nn} mau="#7c3aed" />
+                                    <NutNghe chu={g.vd} nn={nn} mau="rgb(var(--a-phu))" />
                                   </div>
                                 ) : null}
                               </div>
@@ -317,7 +317,7 @@ export default function TapPodcastPage() {
             <div style={{ display: 'grid', gap: 14 }}>
               {tap.meo?.length ? (
                 <div className={`${s.card} ${s.cardPad}`}>
-                  <div className={s.h3} style={{ color: '#ea7a0c', display: 'flex', gap: 6, alignItems: 'center' }}><Lightbulb size={17} /> Mẹo dùng tiếng</div>
+                  <div className={s.h3} style={{ color: 'var(--lh-warn)', display: 'flex', gap: 6, alignItems: 'center' }}><Lightbulb size={17} /> Mẹo dùng tiếng</div>
                   <ul style={{ marginTop: 8, display: 'grid', gap: 6, paddingLeft: 18, listStyle: 'disc', fontSize: 14, lineHeight: 1.55 }}>
                     {tap.meo.map((m, i) => <li key={i}>{m}</li>)}
                   </ul>
@@ -340,7 +340,7 @@ export default function TapPodcastPage() {
                 </div>
               </div>
               <div className={`${s.card} ${s.cardPad}`}>
-                <div className={s.h3} style={{ color: '#db2777', display: 'flex', gap: 6, alignItems: 'center' }}><Heart size={17} /> Điều đáng nhớ</div>
+                <div className={s.h3} style={{ color: 'var(--lh-accent)', display: 'flex', gap: 6, alignItems: 'center' }}><Heart size={17} /> Điều đáng nhớ</div>
                 <p style={{ marginTop: 8, fontSize: 14.5, lineHeight: 1.6 }}>{tap.yNghia}</p>
               </div>
               <div className={`${s.card} ${s.cardPad}`} id="kiem-tra-hieu" tabIndex={-1} style={{ scrollMarginTop: 80, outline: 'none' }}>

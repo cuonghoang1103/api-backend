@@ -470,5 +470,345 @@
  },
  "Tiếp tục › Học sâu Claude Code": {
   "body": "OpenClaw thường dùng Claude Code làm \"bộ não lập trình\" qua tuỳ chọn đăng nhập Claude CLI: onboarding có thể tự dùng lại đăng nhập Claude Code có sẵn, và model Anthropic có thể đi qua backend `claude-cli`. Vì vậy hiểu Claude Code giúp bạn hiểu cả cách agent trong OpenClaw hành xử.\n\n### Các khái niệm đối ứng\nPhần lớn khái niệm bạn gặp ở OpenClaw có họ hàng trong Claude Code:\n- File hướng dẫn dự án (`CLAUDE.md` ↔ `AGENTS.md` của workspace OpenClaw).\n- Skills dạng `SKILL.md`.\n- MCP server để thêm tool.\n- Sub-agent cho việc song song.\n- Hook chạy theo sự kiện, và chế độ quyền hỏi trước hoặc tự động.\nHiểu một bên thì bên kia học nhanh hơn nhiều.\n\n### Học thế nào\nLộ trình riêng về Claude Code có trên chính nền tảng này (xem phần đọc thêm). Nên học song song: cài Claude Code, viết một file hướng dẫn dự án, thử một skill nhỏ, rồi quay lại OpenClaw và thấy các khái niệm gặp lại.\n\n### Lưu ý\nTôi chỉ nói về các khái niệm chung; chi tiết lệnh và tên tính năng của Claude Code thay đổi theo bản phát hành, nên hãy đối chiếu tài liệu chính thức của nó."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Dữ liệu nào của bạn sẽ nằm trên máy tự host, và bạn sao lưu nó thế nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Cài đặt & nền tảng › Thực hành chặng: Cài đặt & nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cài đặt & nền tảng."
+  }
+ },
+ "Cài đặt & nền tảng › Kiểm tra chặng: Cài đặt & nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra: chạy container (Docker)\n\n### Tự trả lời\n\n1. Khác biệt giữa Quick start và Custom setup là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-2-6-quiz",
+    "ten": "2.6 — Kiểm tra: chạy container",
+    "nguon": "Docker · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cài đặt & nền tảng › Thực hành chặng: Cài đặt & nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cài đặt & nền tảng, phần nào cần học lại."
+  }
+ },
+ "Gateway (lõi luôn chạy) › Thực hành chặng: Gateway": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 15 — Nhìn được bên trong app đang chạy**: Mốc dự án 15/18 (sau Chương 15 — Log và quan sát hệ thống): Nhìn được bên trong app đang chạy — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Lab 11 — Nhật ký kiểm toán và runbook**: Lab Chương 11, thang 10 điểm (đạt 7) chấm bằng máy: viết HAI hàm thuần chạy dịch vụ. safeAudit(event) ⇒ một mục log GIỮ đủ (ts, actor, action, outcome, ip, requestId, userAgent) + một severity (refresh_reuse/mfa_disabled.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Nhìn được bên trong app đang chạy",
+    "nguon": "Node.js · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-7-lab-audit-runbook",
+    "ten": "Lab 11 — Nhật ký kiểm toán và runbook",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Gateway."
+  }
+ },
+ "Gateway (lõi luôn chạy) › Kiểm tra chặng: Gateway": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao mỗi máy chỉ nên có một Gateway?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Gateway (lõi luôn chạy) › Thực hành chặng: Gateway"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Gateway, phần nào cần học lại."
+  }
+ },
+ "Model providers › Thực hành chặng: Model providers": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Providers tổng quan**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Model providers."
+  }
+ },
+ "Model providers › Kiểm tra chặng: Model providers": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. `provider/model` nghĩa là gì và đổi model chính bằng lệnh nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Model providers › Thực hành chặng: Model providers"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Model providers, phần nào cần học lại."
+  }
+ },
+ "Channels (nhắn tin) › Thực hành chặng: Channels": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Channels tổng quan**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Channels."
+  }
+ },
+ "Channels (nhắn tin) › Kiểm tra chặng: Channels": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Pairing bảo vệ bạn khỏi điều gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Channels (nhắn tin) › Thực hành chặng: Channels"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Channels, phần nào cần học lại."
+  }
+ },
+ "Web, Nodes & thiết bị › Thực hành chặng: Web, Nodes & thiết bị": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Web Control UI**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **Nodes (thiết bị)**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web, Nodes & thiết bị."
+  }
+ },
+ "Web, Nodes & thiết bị › Kiểm tra chặng: Web, Nodes & thiết bị": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Tại sao Control UI được coi là bề mặt quản trị?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web, Nodes & thiết bị › Thực hành chặng: Web, Nodes & thiết bị"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web, Nodes & thiết bị, phần nào cần học lại."
+  }
+ },
+ "Tools (năng lực agent) › Thực hành chặng: Tools": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Tools tổng quan**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tools."
+  }
+ },
+ "Tools (năng lực agent) › Kiểm tra chặng: Tools": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khi nào dùng skill thay vì viết tool mới?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tools (năng lực agent) › Thực hành chặng: Tools"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tools, phần nào cần học lại."
+  }
+ },
+ "Skills & ClawHub › Thực hành chặng: Skills & ClawHub": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Skills**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **ClawHub (marketplace)**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Skills & ClawHub."
+  }
+ },
+ "Skills & ClawHub › Kiểm tra chặng: Skills & ClawHub": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khác biệt giữa skill và tool?\n2. Lệnh nào tìm và cài một skill từ ClawHub, và lệnh nào cập nhật tất cả?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Skills & ClawHub › Thực hành chặng: Skills & ClawHub"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Skills & ClawHub, phần nào cần học lại."
+  }
+ },
+ "Tự động hoá (24/7) › Thực hành chặng: Tự động hoá": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Dời việc chậm sang hàng đợi chịu được lỗi**: Mốc dự án 13/18 (sau Chương 13 — Tác vụ nền và hàng đợi): Dời việc chậm sang hàng đợi chịu được lỗi — yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Dời việc chậm sang hàng đợi chịu được lỗi",
+    "nguon": "Node.js · Chương 13",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tự động hoá."
+  }
+ },
+ "Tự động hoá (24/7) › Kiểm tra chặng: Tự động hoá": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 13.6 — Kiểm tra: tác vụ nền (Node.js)\n\n### Tự trả lời\n\n1. Khi nào chọn automation, khi nào chọn webhook?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-6-quiz",
+    "ten": "13.6 — Kiểm tra: tác vụ nền",
+    "nguon": "Node.js · Chương 13",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tự động hoá (24/7) › Thực hành chặng: Tự động hoá"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tự động hoá, phần nào cần học lại."
+  }
+ },
+ "CLI & bảo mật › Thực hành chặng: CLI & bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
+    "ten": "Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CLI & bảo mật."
+  }
+ },
+ "CLI & bảo mật › Kiểm tra chặng: CLI & bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz: vận hành nó (Authentication)\n- 8.6 — Trắc nghiệm: mạng (Docker)\n\n### Tự trả lời\n\n1. Bạn dùng lệnh nào khi nghi cấu hình hỏng? Khi nghi một kênh không nhận tin?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-11-6-quiz",
+    "ten": "Quiz: vận hành nó",
+    "nguon": "Authentication · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-8-6-quiz",
+    "ten": "8.6 — Trắc nghiệm: mạng",
+    "nguon": "Docker · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CLI & bảo mật › Thực hành chặng: CLI & bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CLI & bảo mật, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục › Thực hành chặng: Tiếp tục": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục."
+  }
+ },
+ "Tiếp tục › Kiểm tra chặng: Tiếp tục": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục › Thực hành chặng: Tiếp tục"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: một trợ lý tự host chạy ổn hai tuần": {
+  "body": "**Vì sao cần:** Chạy một buổi thì ai cũng làm được. Hai tuần mới lộ chuyện khởi động lại, hết đĩa và lộ khoá.\n\n### Yêu cầu\n\n- Chạy như dịch vụ, tự lên lại khi máy khởi động\n- Quyền tối thiểu cho từng công cụ\n- Log và cảnh báo khi chết\n- Sao lưu cấu hình\n\n### Làm từng bước\n\n1. Cài và chạy với một kênh nhắn tin\n2. Bật một việc tự động có ích mỗi ngày\n3. Tắt máy đột ngột để thử tự phục hồi\n4. Soát quyền và khoá\n\n**Đạt khi:** chạy 14 ngày, có nhật ký sự cố, và không công cụ nào có quyền thừa.\n\n> Không mở cổng quản trị ra Internet khi chưa có xác thực.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-1-systemd-unit",
+    "ten": "11.1 — Unit của systemd: chạy ứng dụng của bạn như một dịch vụ",
+    "nguon": "Linux & Bash · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-3-tu-dong-hoa-giam-sat",
+    "ten": "16.3 — Tự động hoá và giám sát: sao lưu, xoay vòng log, cảnh báo và báo cáo buổi sáng",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-7-1-env",
+    "ten": "7.1 — Bí mật sống ở đâu, và không được ở đâu",
+    "nguon": "Web Security · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Vận hành được một trợ lý tự host an toàn trong hai tuần."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Việc nào bạn bắt buộc phải bấm xác nhận?\n2. Nếu lộ token thì làm gì trước?\n3. Bạn biết nó chết bằng cách nào?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: một trợ lý tự host chạy ổn hai tuần"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

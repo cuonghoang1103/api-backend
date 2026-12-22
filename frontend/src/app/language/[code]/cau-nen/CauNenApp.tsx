@@ -23,6 +23,7 @@ import { PhanKhung, PhanTuVung, PhanNghe, PhanHoiThoai, PhanVietTay, BanIn } fro
 import { Anh } from './Chu';
 import { xao, hatTu, homNay, denHan } from './onLap';
 import type { NgayCauNen, Cau } from './kieu';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './caunen.module.css';
 
 type View = { t: 'tong' } | { t: 'ngay'; n: number; buoc: BuocUi } | { t: 'in'; n: number } | { t: 'on' };
@@ -41,10 +42,7 @@ const BUOC: { k: BuocUi; ten: string; luu?: Buoc }[] = [
 const BUOC_LUU: Buoc[] = ['khung', 'nghe', 'viet', 'hieu', 'on', 'kiem'];
 
 /** Màu theo chặng 5 ngày. */
-const MAU: [string, string][] = [['#f97316', '#ec4899'], ['#14b8a6', '#2563eb'], ['#8b5cf6', '#ec4899'], ['#22c55e', '#0ea5e9'], ['#3b82f6', '#6366f1'], ['#ef4444', '#f59e0b']];
 const TEN_CHANG = ['Chặng 1 · Câu đầu tiên', 'Chặng 2 · Hỏi & trả lời', 'Chặng 3 · Bây giờ & hôm qua', 'Chặng 4 · Kế hoạch & lựa chọn', 'Chặng 5 · Lịch sự & nối câu', 'Chặng 6 · Đi thực tập & về đích'];
-const mauNgay = (n: number) => MAU[Math.min(5, Math.floor((n - 1) / 5))];
-const styleMau = (n: number) => ({ ['--c1' as string]: mauNgay(n)[0], ['--c2' as string]: mauNgay(n)[1] });
 
 function viewTuUrl(): View {
   const q = docTruyVan();
@@ -76,12 +74,14 @@ export default function CauNenApp() {
   }, []);
 
   return (
+    <AoTieng code="en">
     <div className={s.root}>
       {view.t === 'tong' && <TongQuan td={td} di={di} />}
       {view.t === 'ngay' && <ManNgay n={view.n} buoc={view.buoc} td={td} di={di} />}
       {view.t === 'in' && <ManIn n={view.n} di={di} />}
       {view.t === 'on' && <ManOnTong td={td} di={di} />}
     </div>
+    </AoTieng>
   );
 }
 
@@ -94,8 +94,7 @@ function TongQuan({ td, di }: { td: TD; di: (v: View) => void }) {
   const pct = Math.round((tk.thuoc / TONG_CAU) * 100);
   return (
     <div className={s.wrap}>
-      <Link href="/language/en" className={s.back}><ArrowLeft size={15} /> Tiếng Anh</Link>
-      <div className={s.hero} style={styleMau(1)}>
+      <div className={s.hero}>
         <div className={s.heroTop}>
           <Anh anh="speaking-head" alt="" className={s.heroImg} />
           <div>
@@ -125,7 +124,7 @@ function TongQuan({ td, di }: { td: TD; di: (v: View) => void }) {
       {TEN_CHANG.map((ten, c) => {
         const ds = MUC_LUC.slice(c * 5, c * 5 + 5);
         return (
-          <div key={c} className={s.chang} style={styleMau(c * 5 + 1)}>
+          <div key={c} className={s.chang}>
             <div className={s.changHead}><span className={s.changDot} /><span className={s.changTen}>{ten}</span><span className={s.changMo}>Ngày {c * 5 + 1}–{c * 5 + 5}</span></div>
             <div className={s.grid}>
               {ds.map((m) => {
@@ -183,7 +182,7 @@ function ManNgay({ n, buoc, td, di }: { n: number; buoc: BuocUi; td: TD; di: (v:
   const trongNgay = td.ngay[n];
 
   return (
-    <div className={s.wrap} style={styleMau(n)}>
+    <div className={s.wrap}>
       <button type="button" className={s.back} onClick={() => di({ t: 'tong' })}><ArrowLeft size={15} /> Lộ trình 30 ngày</button>
       <div className={s.dayHero}>
         <div className={s.heroTop}>
@@ -336,7 +335,7 @@ function ManOnTong({ td, di }: { td: TD; di: (v: View) => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <div className={s.wrap} style={styleMau(1)}>
+    <div className={s.wrap}>
       <button type="button" className={s.back} onClick={() => di({ t: 'tong' })}><ArrowLeft size={15} /> Lộ trình 30 ngày</button>
       <div className={s.dayHero}>
         <div className={s.heroKicker}>Ôn lặp ngắt quãng</div>

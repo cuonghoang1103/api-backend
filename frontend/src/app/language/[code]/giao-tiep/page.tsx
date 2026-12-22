@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import CoursePage from '@/components/sach-hoc/CoursePage';
+import { KhoaPhu } from '@/components/language/vo/KhoaPhu';
+import khung from '../ielts/dia/khung.module.css';
 import { GIAO_TIEP } from './data';
 
 /** Tiếng Anh giao tiếp (24/11/2026) — nội dung ở data.ts + ngay/, bộ khung ở components/sach-hoc. */
@@ -15,5 +16,5 @@ export default function GiaoTiepPage() {
       </div>
     );
   }
-  return <CoursePage course={GIAO_TIEP} />;
+  return <KhoaPhu course={GIAO_TIEP} khoa="anh" mau={khung.khung} />;
 }

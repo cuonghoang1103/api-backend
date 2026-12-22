@@ -45,7 +45,11 @@ interface Props {
   tuChay?: boolean;
 }
 
-const MAU_CU = { strokeColor: '#a78bfa', radicalColor: '#22d3ee', outlineColor: 'rgba(148,163,184,0.28)', drawingColor: '#22c55e', highlightColor: '#f59e0b' };
+/** Màu nét theo áo của trang đang đứng (biến --a-* ở components/language/ao). hanzi-writer chỉ hiểu "rgb(r,g,b)" nên phải đọc ra số. */
+function mauTheoAo(o: HTMLElement) {
+  const v = getComputedStyle(o), doc = (ten: string, lui: string) => `rgb(${(v.getPropertyValue(ten).trim() || lui).split(/\s+/).join(',')})`;
+  return { strokeColor: doc('--a-nhan', '156 32 24'), radicalColor: doc('--a-phu', '32 80 104'), outlineColor: 'rgba(148,120,90,0.32)', drawingColor: doc('--a-dung', '34 92 52'), highlightColor: doc('--a-cam', '201 138 20') };
+}
 /** Bộ thủ vẫn khác màu phần còn lại: đó là móc để nhớ chữ. */
 const MAU_GIAY = { strokeColor: '#1a0f0c', radicalColor: '#a01c10', outlineColor: 'rgba(60,30,20,0.2)', drawingColor: '#1a0f0c', highlightColor: '#c2392a' };
 
@@ -107,7 +111,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
           strokeAnimationSpeed: 1,
           delayBetweenStrokes: 180,
           // The radical keeps its own colour — it is the memory hook.
-          ...(kieu === 'giay' ? MAU_GIAY : MAU_CU),
+          ...(kieu === 'giay' ? MAU_GIAY : mauTheoAo(holder.current)),
           drawingWidth: 22,
           // Beginners' strokes are rough; the library's default is unforgiving
           // enough that a correct stroke often reads as wrong.
@@ -208,7 +212,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
       <div ref={holder} className="absolute inset-0 touch-none" />
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="h-6 w-6 animate-spin rounded-full border-2 border-neon-violet border-t-transparent" />
+          <span className="h-6 w-6 animate-spin rounded-full border-2 border-ao-nhan border-t-transparent" />
         </div>
       )}
     </div>

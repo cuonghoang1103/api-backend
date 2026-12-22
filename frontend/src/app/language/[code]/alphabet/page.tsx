@@ -130,7 +130,7 @@ export default function AlphabetPage() {
       {code === 'ja' && (
         <Link
           href={`/language/${code}/alphabet/practice`}
-          className="inline-flex items-center gap-1.5 rounded-full bg-neon-gradient px-3.5 py-1.5 text-sm font-semibold text-white shadow-neon transition hover:opacity-95"
+          className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-3.5 py-1.5 text-sm font-semibold text-ao-tren transition hover:opacity-95"
         >
           <Dumbbell size={16} /> Luyện tập
         </Link>
@@ -141,7 +141,7 @@ export default function AlphabetPage() {
         aria-pressed={hideRomaji}
         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition ${
           hideRomaji
-            ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40'
+            ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
             : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
         }`}
       >

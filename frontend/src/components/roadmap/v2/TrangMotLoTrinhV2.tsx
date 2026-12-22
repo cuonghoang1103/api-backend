@@ -398,6 +398,11 @@ export default function TrangMotLoTrinhV2({
   return (
     <div className="min-h-screen bg-ct-canvas pb-20 pt-20 text-ct-text sm:pt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {data && (
+          <p className="mb-3 text-ct-sm">
+            <a href={`/roadmap/${slug}`} className="ct-focus rounded-ct-xs font-medium text-ct-accent-text underline-offset-4 hover:underline">{c.xemSoDo}</a>
+          </p>
+        )}
         {/* Mobile back link */}
         <Link
           href="/roadmap"

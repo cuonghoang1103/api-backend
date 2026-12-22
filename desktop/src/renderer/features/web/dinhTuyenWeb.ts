@@ -40,7 +40,8 @@ export interface TuyenWeb {
 
 const TUYEN_KHAC: readonly TuyenWeb[] = [
   /* ── Ngoại ngữ ── */
-  { mau: '/language', nap: () => import('@/app/language/page') },
+  // Phần client của trang: page.tsx là component MÁY CHỦ (hỏi App Store, đọc phong cách mặc định), app không vẽ được.
+  { mau: '/language', nap: () => import('@/app/language/LanguageLanding') },
   // TĨNH trước ĐỘNG — xem cảnh báo ở đầu tệp.
   { mau: '/language/notebook', nap: () => import('@/app/language/notebook/page') },
   // Trang trình diễn linh vật Gấu CT (29/11/2026, chưa gắn menu) — tĩnh, đứng trước `/language/:code`.
@@ -249,6 +250,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/courses/:slug/learn', nap: () => import('./trangKhoaHocApp').then((m) => ({ default: m.KhoaHocHoc })) },
   /* Góp ý & bổ sung cho khoá (14/11/2026) — component client của web, không có trang máy chủ cần bắt chước. */
   { mau: '/courses/:slug/gop-y', nap: () => import('@/components/courses/gop-y/GopYKhoaClient') },
+  /* Trang bài kiểu giáo trình (22/12/2026). */
+  { mau: '/courses/:slug/giao-trinh/:bai', nap: () => import('./trangKhoaHocApp').then((m) => ({ default: m.KhoaHocGiaoTrinh })) },
 
   /* ── Tech Trends ──
      TĨNH TRƯỚC ĐỘNG. Sáu trang chuyên đề (`/news`, `/ielts`, `/hoc-sql`…) đều

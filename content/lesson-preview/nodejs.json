@@ -1,0 +1,406 @@
+{
+ "khoa": "nodejs",
+ "bai": {
+  "nodejs-2-2-event-loop": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Vì sao các dòng không in ra theo đúng thứ tự bạn viết? Vì có một vòng lặp quyết định việc nào chạy tiếp: xong thì chạy callback của nó, chưa xong thì chờ.",
+    "lienTuong": {
+     "ten": "bưu điện một nhân viên, sáu quầy",
+     "chu": "Một bưu điện chỉ có một nhân viên và sáu quầy. Anh ấy đi qua các quầy theo đúng một thứ tự, hết vòng lại đi tiếp. Quầy có việc thì làm rồi đi tiếp. Không có việc gì thì ngồi đợi ở quầy thư."
+    },
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Quầy hẹn giờ",
+       "mau": "timers"
+      },
+      {
+       "cau": "Quầy thư, nơi anh ấy ngồi đợi",
+       "mau": "poll"
+      },
+      {
+       "cau": "Quầy ngay sau quầy thư",
+       "mau": "check"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc mã",
+     "tieuDe": "Sáu dòng, ai chạy trước?",
+     "gioiThieu": "Số trong ngoặc là thứ tự in thật, không phải thứ tự viết.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "order.js",
+         "mau": "console.log('[1] đồng bộ: dòng đầu');\nsetTimeout(()  => console.log('[5] setTimeout 0   — pha timers'), 0);\nsetImmediate(() => console.log('[6] setImmediate   — pha check'));\nPromise.resolve().then(() => console.log('[4] Promise.then   — microtask'));\nprocess.nextTick(() => console.log('[3] process.nextTick — hàng đợi riêng, chạy trước'));\nconsole.log('[2] đồng bộ: dòng cuối');",
+         "truong": [
+          {
+           "v": "",
+           "t": "console.log",
+           "nghia": "Code đồng bộ: chạy xong hết trước tiên, luôn luôn."
+          },
+          {
+           "v": "",
+           "t": "process.nextTick",
+           "nghia": "Hàng đợi riêng của Node, xả ngay sau code đồng bộ."
+          },
+          {
+           "v": "",
+           "t": "Promise.resolve().then",
+           "nghia": "Hàng microtask, xả sau nextTick trong tệp CommonJS."
+          },
+          {
+           "v": "",
+           "t": "setImmediate",
+           "nghia": "Chạy ở pha check."
+          },
+          {
+           "v": "",
+           "t": "setTimeout",
+           "nghia": "Chạy ở pha timers. Số 0 thật ra nghĩa là ít nhất 1 mili giây."
+          }
+         ],
+         "ma": "javascript"
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đi hết một vòng",
+     "gioiThieu": "Đoán dòng kế tiếp trước khi bấm Từng bước.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "ma",
+         "ten": "Mã của bạn",
+         "phu": "order.js"
+        },
+        {
+         "id": "hang",
+         "ten": "Hai hàng chen ngang",
+         "phu": "nextTick, Promise"
+        },
+        {
+         "id": "pha",
+         "ten": "Các pha",
+         "phu": "check, timers"
+        },
+        {
+         "id": "in",
+         "ten": "Màn hình",
+         "phu": "console",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "ma",
+         "den": "in",
+         "nhan": "đồng bộ",
+         "dong": "[1] đồng bộ: dòng đầu"
+        },
+        {
+         "tu": "ma",
+         "den": "in",
+         "nhan": "đồng bộ",
+         "dong": "[2] đồng bộ: dòng cuối"
+        },
+        {
+         "tu": "hang",
+         "den": "in",
+         "nhan": "nextTick",
+         "dong": "[3] process.nextTick — hàng đợi riêng, chạy trước"
+        },
+        {
+         "tu": "hang",
+         "den": "in",
+         "nhan": "microtask",
+         "dong": "[4] Promise.then   — microtask"
+        },
+        {
+         "tu": "pha",
+         "den": "in",
+         "nhan": "check",
+         "dong": "[6] setImmediate   — pha check"
+        },
+        {
+         "tu": "pha",
+         "den": "in",
+         "nhan": "timers",
+         "dong": "[5] setTimeout 0   — pha timers"
+        }
+       ],
+       "trong": "Bấm Chạy để các dòng in ra ở đây.",
+       "ketLuan": "Bốn dòng đầu lúc nào cũng theo thứ tự này. Hai dòng cuối có thể đổi chỗ giữa các lần chạy."
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Đo 300 lần",
+     "tieuDe": "Hai dòng cuối: đừng đoán",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "300 lần chạy ngoài callback I/O",
+       "moTa": "`setTimeout(0)` đua với `setImmediate` trên một máy nhanh. Không lần nào đoán chắc được.",
+       "nhom": [
+        {
+         "ten": "immediate",
+         "ghiChu": "ra trước",
+         "so": 292
+        },
+        {
+         "ten": "timeout",
+         "ghiChu": "ra trước",
+         "so": 8
+        }
+       ]
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "Muốn chắc thứ tự",
+       "chu": "Trong callback của `fs.readFile`, `immediate` luôn ra trước vì pha `check` nằm ngay sau `poll`. Ngoài chỗ đó, hai việc buộc phải theo thứ tự thì viết bằng `await`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong tệp `.js` CommonJS, cái nào chạy trước?",
+      "dapAn": [
+       "Promise.then",
+       "process.nextTick",
+       "setTimeout 0"
+      ],
+      "dung": 1,
+      "vi": "Hàng nextTick được xả trước hàng microtask. Trong tệp `.mjs` thì ngược lại."
+     },
+     {
+      "hoi": "`setTimeout(fn, 100)` hứa điều gì?",
+      "dapAn": [
+       "Chạy đúng sau 100 ms",
+       "Không sớm hơn 100 ms",
+       "Chạy trước mọi Promise"
+      ],
+      "dung": 1,
+      "vi": "Luồng đang bận thì callback phải xếp hàng chờ."
+     },
+     {
+      "hoi": "Hai việc buộc phải theo thứ tự. Viết thế nào?",
+      "dapAn": [
+       "setTimeout 0 rồi setImmediate",
+       "Dùng `await`",
+       "setInterval"
+      ],
+      "dung": 1,
+      "vi": "Đừng hy vọng bộ lập lịch chiều mình. Code phụ thuộc thời điểm sẽ gãy lúc tải cao."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Why do the lines not print in the order you wrote them? Because a loop decides what runs next: when something finishes, its callback runs, and until then it waits.",
+    "lienTuong": {
+     "ten": "one postal clerk, six counters",
+     "chu": "A post office has a single clerk and six counters. He visits them in one fixed order, and when the round is over he starts again. If a counter has work he does it and moves on. If there is nothing to do anywhere, he sits and waits at the mail counter."
+    },
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The timer counter",
+       "mau": "timers"
+      },
+      {
+       "cau": "The mail counter, where he sits and waits",
+       "mau": "poll"
+      },
+      {
+       "cau": "The counter right after the mail counter",
+       "mau": "check"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the code",
+     "tieuDe": "Six lines: who runs first?",
+     "gioiThieu": "The numbers in brackets are the real printing order, not the order in the file.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "order.js",
+         "mau": "console.log('[1] sync: first line');\nsetTimeout(()  => console.log('[5] setTimeout 0   — timers phase'), 0);\nsetImmediate(() => console.log('[6] setImmediate   — check phase'));\nPromise.resolve().then(() => console.log('[4] Promise.then   — microtask'));\nprocess.nextTick(() => console.log('[3] process.nextTick — its own queue, runs first'));\nconsole.log('[2] sync: last line');",
+         "truong": [
+          {
+           "v": "",
+           "t": "console.log",
+           "nghia": "Synchronous code: it always finishes first."
+          },
+          {
+           "v": "",
+           "t": "process.nextTick",
+           "nghia": "Node's own queue, drained right after the synchronous code."
+          },
+          {
+           "v": "",
+           "t": "Promise.resolve().then",
+           "nghia": "The microtask queue, drained after nextTick in a CommonJS file."
+          },
+          {
+           "v": "",
+           "t": "setImmediate",
+           "nghia": "Runs in the check phase."
+          },
+          {
+           "v": "",
+           "t": "setTimeout",
+           "nghia": "Runs in the timers phase. The 0 really means at least 1 millisecond."
+          }
+         ],
+         "ma": "javascript"
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Once around the loop",
+     "gioiThieu": "Guess the next line before you press Step.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "ma",
+         "ten": "Your code",
+         "phu": "order.js"
+        },
+        {
+         "id": "hang",
+         "ten": "Two queues that cut in",
+         "phu": "nextTick, Promise"
+        },
+        {
+         "id": "pha",
+         "ten": "The phases",
+         "phu": "check, timers"
+        },
+        {
+         "id": "in",
+         "ten": "Screen",
+         "phu": "console",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "ma",
+         "den": "in",
+         "nhan": "sync",
+         "dong": "[1] sync: first line"
+        },
+        {
+         "tu": "ma",
+         "den": "in",
+         "nhan": "sync",
+         "dong": "[2] sync: last line"
+        },
+        {
+         "tu": "hang",
+         "den": "in",
+         "nhan": "nextTick",
+         "dong": "[3] process.nextTick — its own queue, runs first"
+        },
+        {
+         "tu": "hang",
+         "den": "in",
+         "nhan": "microtask",
+         "dong": "[4] Promise.then   — microtask"
+        },
+        {
+         "tu": "pha",
+         "den": "in",
+         "nhan": "check",
+         "dong": "[6] setImmediate   — check phase"
+        },
+        {
+         "tu": "pha",
+         "den": "in",
+         "nhan": "timers",
+         "dong": "[5] setTimeout 0   — timers phase"
+        }
+       ],
+       "trong": "Press Run and the lines print here.",
+       "ketLuan": "The first four lines always come in this order. The last two may swap from run to run."
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "300 runs",
+     "tieuDe": "The last two lines: do not guess",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "300 runs outside an I/O callback",
+       "moTa": "`setTimeout(0)` races `setImmediate` on a fast machine. You can never be sure who wins.",
+       "nhom": [
+        {
+         "ten": "immediate",
+         "ghiChu": "came first",
+         "so": 292
+        },
+        {
+         "ten": "timeout",
+         "ghiChu": "came first",
+         "so": 8
+        }
+       ]
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "When you need the order guaranteed",
+       "chu": "Inside a `fs.readFile` callback, `immediate` always comes first, because the `check` phase follows right after `poll`. Anywhere else, if two things must happen in order, write them with `await`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "In a CommonJS `.js` file, which one runs first?",
+      "dapAn": [
+       "Promise.then",
+       "process.nextTick",
+       "setTimeout 0"
+      ],
+      "dung": 1,
+      "vi": "The nextTick queue is drained before the microtask queue. In an `.mjs` file it is the other way round."
+     },
+     {
+      "hoi": "What does `setTimeout(fn, 100)` promise?",
+      "dapAn": [
+       "To run after exactly 100 ms",
+       "To run no sooner than 100 ms",
+       "To run before any Promise"
+      ],
+      "dung": 1,
+      "vi": "If the thread is busy, the callback waits in line."
+     },
+     {
+      "hoi": "Two things must happen in order. How do you write it?",
+      "dapAn": [
+       "setTimeout 0, then setImmediate",
+       "With `await`",
+       "setInterval"
+      ],
+      "dung": 1,
+      "vi": "Do not count on the scheduler to be kind. Code that depends on timing breaks under load."
+     }
+    ]
+   }
+  }
+ }
+}

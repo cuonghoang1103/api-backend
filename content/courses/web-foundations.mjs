@@ -33,7 +33,7 @@ export default {
   category: { slug: 'frontend', name: 'Frontend', icon: 'Layout', sortOrder: 2 },
   course: {
     slug: 'web-foundations',
-    title: 'Nền tảng Lập trình Web',
+    title: 'Web Programming Foundations|||Nền tảng Lập trình Web',
     level: 'BEGINNER',
     language: 'Vietnamese',
     status: 'PUBLISHED',

@@ -1,5 +1,7 @@
 'use client';
 
+import { mmss } from '@/lib/soDoHoc';
+import type { TienDoKhoa } from '@/components/courses/lo-trinh/chung';
 import { Fragment } from 'react';
 import Link from 'next/link';
 import type { MonChuongTrinh } from '@/types';
@@ -326,16 +328,20 @@ export function MucHocTiepV2({
   m,
   nn,
   c,
+  td,
 }: {
+  /** KH-11: bài đang học và chỗ dừng (từ useTienDo). */
+  td?: TienDoKhoa;
   m: MonChuongTrinh;
   nn: NgonNgu;
   c: BoChu;
 }) {
   const ten = pickLang(m.title, nn);
+  const bai = td?.baiGanNhat ? pickLang(td.baiGanNhat, nn) : '';
   return (
     <li className="min-w-0">
       <Link
-        href={`/courses/${m.slug}`}
+        href={td?.duong ?? `/courses/${m.slug}`}
         className="group ct-anim flex items-center gap-3 rounded-ct-lg border border-ct-border bg-ct-surface p-3 transition-[border-color,box-shadow] duration-[120ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
       >
         <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2">
@@ -348,6 +354,11 @@ export function MucHocTiepV2({
           >
             {ten}
           </p>
+          {bai && (
+            <p className="mt-0.5 truncate text-ct-xs text-ct-text-2" title={bai}>
+              {bai}{td?.giay && td.giay >= 5 ? ` · ${nn === 'en' ? 'at' : 'phút'} ${mmss(td.giay)}` : ''}
+            </p>
+          )}
           <div className="mt-2">
             <ThanhTienDoV2 p={m.progress ?? 0} c={c} />
           </div>

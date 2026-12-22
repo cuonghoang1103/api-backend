@@ -21,6 +21,8 @@
  * ============================================================
  */
 
+import { catBiaVuong } from './nhac/catBia.js';
+import { doAmLuong } from './nhac/amLuong.js';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { randomBytes } from 'crypto';
@@ -58,6 +60,8 @@ export interface ExtractResult {
   key: string;
   url: string;
   size: number;
+  /** Độ to đo lúc rút (đều âm lượng giữa các bài). null = không đo được. */
+  amLuong: { lufs: number; dinhDb: number } | null;
 }
 
 /**
@@ -86,9 +90,12 @@ export async function downloadImageToR2(
     await assertPublicHost(parsedHost);
     const resp = await fetch(imageUrl, { redirect: 'error', signal: AbortSignal.timeout(15_000) });
     if (!resp.ok) return null;
-    const buffer = Buffer.from(await resp.arrayBuffer());
-    if (buffer.length === 0) return null;
-    const mimetype = resp.headers.get('content-type') || 'image/jpeg';
+    const tho = Buffer.from(await resp.arrayBuffer());
+    if (tho.length === 0) return null;
+    // Bìa YouTube là khung ngang có viền đen trên dưới ⇒ cắt giữa thành hình vuông (MUS-10).
+    const vuong = await catBiaVuong(tho);
+    const buffer = vuong ?? tho;
+    const mimetype = vuong ? 'image/jpeg' : resp.headers.get('content-type') || 'image/jpeg';
     const stored = await uploadImage(
       { buffer, originalName: 'cover.jpg', mimetype, size: buffer.length },
       'images/playlist-covers',
@@ -184,6 +191,7 @@ export async function extractYoutubeAudioToR2(
       );
     }
 
+    const amLuong = await doAmLuong(buffer);
     const stored = await uploadAudio(
       {
         buffer,
@@ -195,7 +203,7 @@ export async function extractYoutubeAudioToR2(
     );
 
     logger.info(`[ytdl] extracted ${youtubeUrl} → R2 ${stored.key} (${buffer.length}B)`);
-    return { key: stored.key, url: stored.url, size: stored.size };
+    return { key: stored.key, url: stored.url, size: stored.size, amLuong };
   } catch (err) {
     if (err instanceof YoutubeAudioError) throw err;
     const msg = (err as Error)?.message || String(err);

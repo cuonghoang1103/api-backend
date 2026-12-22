@@ -57,3 +57,7 @@ test('hoa văn: cùng mã giống nhau, khác mã khác nhau; ký tự lạ bị
 test('tên hiện trên tờ không bao giờ là email hay tên đăng nhập', () => {
   assert.equal(may.tenHienThi({ fullName: null, displayName: null }), ''); assert.equal(may.tenHienThi({ fullName: 'a@b.com', displayName: ' Minh  Anh ' }), 'Minh Anh');
 });
+
+test('mã trên đường dẫn: giải mã được thì hiện chữ, rác thì hiện nguyên văn chứ không ném lỗi', () => {
+  assert.equal(web.giaiMa('CT-2026-A%20B'), 'CT-2026-A B'); assert.equal(web.giaiMa('%E0%A4%A'), '%E0%A4%A'); assert.equal(web.giaiMa('a'.repeat(200)).length, 64);
+});

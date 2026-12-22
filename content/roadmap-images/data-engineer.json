@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/data-engineer/bia-705f8f2937.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/data-engineer/bia-705f8f2937-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hệ thống kênh tưới trên ruộng bậc thang ban ngày, nước chảy từ kênh chính qua các cửa cống nhỏ vào từng thửa.",
+   "en": "Irrigation channels on terraced fields by day, water flowing from the main canal through small gates into each plot."
+  },
+  "chuThich": {
+   "vi": "Ruộng nào cũng cần nước sạch, đúng lúc, đủ lượng. Kỹ sư dữ liệu xây đường ống để dữ liệu chảy tới đúng nơi.",
+   "en": "Every plot needs clean water, on time, in the right amount. Data engineers build the channels that carry data."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hệ thống kênh tưới trên ruộng bậc thang ban ngày, nước chảy từ kênh chính qua các cửa cống nhỏ vào từng thửa.\nVật chính: kênh nước và các cửa cống nhỏ. Chỉ một điểm nhấn màu đỏ ở một cánh cửa cống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0d2aa9e1de"
+ }
+}

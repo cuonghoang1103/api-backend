@@ -1,0 +1,500 @@
+@slug sinh-vien-se
+@title Sinh viên SE: từ năm nhất tới việc làm
+@type role
+@icon Route
+@color #6d28d9
+@mota Bản đồ cả chặng đại học ngành Kỹ thuật phần mềm: học gì trước, gì sau, khoá nào trên web, mốc đồ án, mốc OJT và hai hướng đi sâu DevOps, AI. Mỗi chặng có một dự án làm thật và câu trả lời cho "biết khi nào là đủ".
+// ───────────
+# 1 · Bắt đầu đúng | Bắt đầu đúng
+## Ngành phần mềm có những việc gì | What software jobs look like | hoc | 30
+vi: Biết đích trông thế nào thì mới chọn được môn đáng học kỹ. Nhiều bạn học lan man hai năm đầu vì chưa hình dung công việc hằng ngày.
+y: Backend lo dữ liệu và luật nghiệp vụ, frontend lo thứ người dùng chạm vào, QA lo rủi ro, DevOps lo hệ thống chạy ổn, BA và PM lo làm đúng thứ cần làm ;; Hai năm đầu mọi hướng học chung một nền: lập trình, cấu trúc dữ liệu, cơ sở dữ liệu, mạng, Git ;; Chọn hướng ở năm ba vẫn kịp, miễn nền chắc
+loi: Chọn hướng theo lương nghe được trên mạng ;; Học năm framework trong một kỳ, không dự án nào xong
+lam: Đọc 5 tin tuyển thực tập sinh ở công ty bạn muốn vào. Ghi lại kỹ năng xuất hiện từ 3 lần trở lên vào một bảng, đánh dấu cái bạn đã biết.
+dat: Có bảng ít nhất 8 kỹ năng, mỗi dòng ghi số lần gặp và trạng thái "biết / chưa".
+hoi: Bốn vai trong một đội phần mềm khác nhau ở điểm nào? ;; Kỹ năng nào xuất hiện nhiều nhất trong 5 tin bạn đọc?
+hoc: pv:0.1 pv:0.2 agl:0.1
+duoc: Nói được công việc của từng vai và biết mình thiếu kỹ năng nào.
+nguon: roadmap.sh — Developer Roadmaps => https://roadmap.sh/
+## Dựng máy và thạo đồ nghề | Set up your dev machine | thuc-hanh | 60
+vi: Bạn sẽ dùng terminal, IDE và Git mỗi ngày trong nhiều năm. Thạo sớm thì mọi môn sau đều nhanh hơn.
+y: Một IDE chính (VS Code cho web, IntelliJ IDEA cho Java), biết tìm tệp, tìm chữ, nhảy tới định nghĩa bằng phím ;; Terminal: di chuyển thư mục, xem tệp, chạy chương trình ;; Sinh viên được dùng miễn phí bản đầy đủ của nhiều công cụ qua GitHub Student Pack
+loi: Cài mười extension mà không biết cái nào làm gì ;; Bấm nút Run mà không biết lệnh thật phía sau
+lam: Cài VS Code, Git và Node.js. Từ terminal: tạo thư mục, tạo tệp hello.js, chạy nó, rồi mở đúng thư mục đó trong VS Code bằng lệnh.
+dat: Làm lại toàn bộ từ đầu trong 5 phút mà không nhìn hướng dẫn.
+hoi: Terminal, shell và IDE khác nhau thế nào? ;; Lệnh nào cho biết bạn đang ở thư mục nào?
+hoc: wf:0.3 ide:0.1 ide:1.1 wf:1.1
+duoc: Tự dựng máy làm việc và chạy chương trình từ dòng lệnh.
+nguon: *VS Code — Tips and Tricks => https://code.visualstudio.com/docs/getstarted/tips-and-tricks
+## Cách học không quên | Learn so it sticks | hoc | 30
+vi: Đọc lại slide cho cảm giác đã hiểu, nhưng vài ngày sau là quên. Tự nhớ lại và ôn ngắt quãng mới giữ được lâu.
+y: Học xong gấp sách, viết ra những gì nhớ được, rồi mới mở lại để so ;; Ôn lại sau 1 ngày, 3 ngày, 1 tuần thay vì dồn một đêm ;; Với lập trình: tự gõ, tự sửa lỗi, rồi giải thích lại cho người khác
+loi: Chép code mà không chạy ;; Xem video liền ba tiếng và coi đó là đã học
+lam: Chọn bài học hôm qua. Không mở tài liệu, viết ra giấy 5 ý chính và một ví dụ code. Mở lại bài, đánh dấu chỗ thiếu.
+dat: Có danh sách chỗ thiếu và lịch ôn lại đúng những chỗ đó.
+hoi: Vì sao nhớ lại hiệu quả hơn đọc lại? ;; Lịch ôn tuần này của bạn là gì?
+hoc: wf:0.4 wf:10.4
+duoc: Có cách học và lịch ôn riêng, đo được bằng thứ mình tự nhớ lại.
+nguon: The Learning Scientists — Six Strategies => https://www.learningscientists.org/downloadable-materials
+## Dự án 1: trang giới thiệu bản thân trên GitHub | Project 1: your first public repo | du-an | 90
+vi: Một kho công khai có tên bạn là bằng chứng đầu tiên rằng bạn làm được việc, và là chỗ để mọi dự án sau nối vào.
+y: Một repo, một tệp README rõ ràng, một trang HTML đơn giản ;; Commit nhỏ, mỗi commit một ý ;; GitHub Pages cho bạn một địa chỉ công khai miễn phí
+loi: Đẩy tệp chứa mật khẩu hoặc số điện thoại lên kho công khai ;; Một commit tên "update" chứa tất cả
+lam: Tạo repo, viết trang HTML có tên, ngành, mục tiêu năm nay và 3 liên kết. Đẩy lên GitHub, bật Pages.
+dat: Mở được trang bằng điện thoại của người khác, repo có ít nhất 5 commit có nghĩa.
+hoi: Commit và push khác nhau thế nào? ;; Thứ gì không bao giờ được đưa lên kho công khai?
+hoc: git:1.3 wf:2.1 git:15.2 git:1.5
+nguon: *GitHub Pages => https://docs.github.com/en/pages
+truoc: Dựng máy và thạo đồ nghề
+duoc: Có trang cá nhân đang chạy trên Internet và repo đầu tiên.
+du: Bạn mở terminal không sợ, tự đẩy được code lên GitHub và có một trang công khai. Đủ rồi, sang chặng 2, chưa cần trang đẹp.
+// ───────────
+# 2 · Nền lập trình (năm 1) | Nền lập trình
+## Biến, điều kiện, vòng lặp, hàm | Core programming building blocks | hoc | 60
+vi: Mọi ngôn ngữ đều xây từ bốn viên gạch này. Chắc ở đây thì đổi ngôn ngữ chỉ mất vài tuần.
+y: Biến là tên gắn với giá trị; kiểu quyết định phép toán nào dùng được ;; Vòng lặp cần ba thứ: bắt đầu, điều kiện dừng, bước tiến ;; Hàm nhận đầu vào, trả đầu ra, làm một việc
+loi: Lệch một đơn vị ở điều kiện dừng ;; Hàm vừa tính vừa in vừa đọc bàn phím
+lam: Viết chương trình đọc n số, in tổng, lớn nhất, nhỏ nhất và trung bình. Tách mỗi phép tính thành một hàm. Không dùng hàm có sẵn.
+dat: Chạy đúng với n = 1, với số âm và với dãy toàn số bằng nhau.
+hoi: Vì sao trung bình của số nguyên hay ra sai? ;; Khi nào vòng lặp chạy mãi?
+hoc: wf:4.1 wf:4.2 wf:4.3 khoa:programming-fundamentals=PRF192_—_Nhập_môn_lập_trình cl:c=Code_Lab_C
+duoc: Viết được chương trình nhỏ chia hàm rõ ràng.
+nguon: CS50x — Harvard (miễn phí) => https://cs50.harvard.edu/x/
+## Đọc lỗi và gỡ lỗi từ ngày đầu | Read errors, debug early | thuc-hanh | 45
+vi: Người mới mất nhiều thời gian nhất vì sợ thông báo lỗi. Thông báo lỗi là câu trả lời, chỉ cần biết đọc.
+y: Đọc dòng đầu: loại lỗi và lý do; tìm dòng thuộc tệp của mình ;; Tái hiện được lỗi rồi mới sửa ;; Đổi một thứ mỗi lần
+loi: Sửa ba chỗ cùng lúc rồi không biết chỗ nào đúng ;; Dán lỗi cho AI trước khi tự đọc
+lam: Lấy một bài đã chạy đúng, cố tình tạo 3 lỗi: sai kiểu, sai chỉ số mảng, chia cho 0. Đọc từng thông báo và ghi nó nói gì.
+dat: Với mỗi lỗi, chỉ ra đúng dòng gây ra và giải thích bằng một câu.
+hoi: Lỗi cú pháp khác lỗi lúc chạy thế nào? ;; Bước đầu tiên khi gặp lỗi là gì?
+hoc: wf:10.2 dbg:1.1 dbg:2.1
+duoc: Đọc hiểu thông báo lỗi và khoanh được dòng gây lỗi.
+nguon: *MDN — What went wrong? => https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong
+## Lập trình hướng đối tượng với Java | OOP with Java | hoc | 90
+vi: Hầu hết hệ thống doanh nghiệp và môn đồ án đều viết theo hướng đối tượng. Hiểu lớp và đối tượng thì đọc được Spring, Android, C#.
+y: Lớp là khuôn, đối tượng là thứ được đúc ra ;; Đóng gói: dữ liệu private, thay đổi qua phương thức có luật ;; Kế thừa cho quan hệ "là một", kết hợp cho quan hệ "có một"
+loi: Tạo getter, setter cho mọi trường rồi coi là đóng gói ;; Kế thừa chỉ để dùng lại vài dòng code
+lam: Viết lớp TaiKhoan có số dư, nạp, rút. Không cho rút quá số dư, không cho sửa số dư từ bên ngoài.
+dat: Mọi cách làm số dư âm từ hàm main đều bị từ chối và có thông báo rõ.
+hoi: Đóng gói bảo vệ điều gì? ;; Khi nào dùng kết hợp thay vì kế thừa?
+hoc: khoa:object-oriented-programming=PRO192_—_Lập_trình_hướng_đối_tượng cl:pro192-practice=PRO192_—_Luyện_tập cl:java-core=Code_Lab_Java_Core
+duoc: Thiết kế được vài lớp có luật dữ liệu rõ ràng.
+nguon: *Dev.java — Objects, Classes => https://dev.java/learn/oop/
+truoc: Biến, điều kiện, vòng lặp, hàm
+## Máy tính, hệ điều hành và mạng đủ dùng | Computers, OS and networks, just enough | hoc | 60
+vi: Khi web chậm hay không kết nối được, câu trả lời thường nằm ở bộ nhớ, tiến trình, cổng hoặc DNS, không nằm trong code.
+y: Tiến trình có bộ nhớ riêng, luồng dùng chung bộ nhớ ;; Gõ một địa chỉ web: DNS, kết nối TCP, TLS, HTTP, hiển thị ;; Cổng là số phòng trong cùng một toà nhà IP
+loi: Học thuộc bảy tầng OSI mà không giải thích được một lần mở trang web
+lam: Mở DevTools tab Network, tải lại một trang, chọn yêu cầu đầu tiên và ghi thời gian DNS, kết nối, chờ, tải.
+dat: Kể lại được hành trình của yêu cầu đó bằng 6 câu, có số đo thật.
+hoi: Tiến trình và luồng khác nhau thế nào? ;; DNS trả lời câu hỏi gì?
+hoc: wf:0.2 net:1.2 os:0-8-bat-dau-tai-day trang:/os-lab=OS_Lab trang:/net-lab=Net_Lab
+duoc: Giải thích được chuyện gì xảy ra từ lúc gõ địa chỉ tới lúc thấy trang.
+nguon: *MDN — How the web works => https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
+## Dự án 2: chương trình quản lý trên dòng lệnh | Project 2: a console manager app | du-an | 240
+vi: Đây là lần đầu bạn tự quyết chia tệp, chia lớp và xử lý người dùng nhập sai. Kỹ năng này dùng lại ở mọi đồ án.
+y: Menu, thêm, sửa, xoá, tìm, lưu tệp ;; Kiểm dữ liệu nhập ở một chỗ, không rải khắp nơi ;; Tách phần hiển thị khỏi phần xử lý
+loi: Viết tất cả trong hàm main ;; Chương trình chết khi gõ chữ vào chỗ cần số
+lam: Làm chương trình quản lý thiết bị phòng lab bằng Java: thêm, mượn, trả, tìm, lưu ra tệp và đọc lại.
+dat: Tắt chương trình mở lại vẫn còn dữ liệu; gõ sai 5 kiểu khác nhau không làm chương trình dừng.
+hoi: Lớp nào trong bài của bạn biết về bàn phím? Lớp nào không được biết? ;; Bạn kiểm dữ liệu ở đâu?
+hoc: cl:lab211=LAB211_—_bài_luyện_theo_LOC cl:pro192-practice=PRO192_—_Luyện_tập
+nguon: *Java — Reading, Writing files => https://dev.java/learn/java-io/reading-writing/
+truoc: Lập trình hướng đối tượng với Java;;Đọc lỗi và gỡ lỗi từ ngày đầu
+duoc: Tự làm trọn một chương trình có lưu dữ liệu và chịu được nhập sai.
+du: Bạn viết được chương trình 300 đến 500 dòng chia lớp hợp lý mà không chép mẫu, và tự tìm ra lỗi của mình trong đa số trường hợp.
+// ───────────
+# 3 · Dữ liệu và giải thuật (năm 1–2) | Dữ liệu & giải thuật
+## Độ phức tạp và cấu trúc dữ liệu căn bản | Big-O and core data structures | hoc | 90
+vi: Chọn đúng cấu trúc dữ liệu thường tăng tốc hơn mọi mẹo tối ưu. Đây cũng là phần được hỏi ở vòng code.
+y: Big-O mô tả thời gian tăng thế nào khi dữ liệu lớn lên ;; Mảng đọc nhanh theo chỉ số, bảng băm tìm nhanh theo khoá, cây giữ thứ tự ;; Hai vòng lặp lồng nhau trên cùng dữ liệu thường là dấu hiệu để nghĩ tới bảng băm
+loi: Nói Big-O mà không nói n là gì ;; Dùng danh sách rồi tìm tuyến tính hàng nghìn lần
+lam: Đếm số lần xuất hiện của mỗi từ trong một đoạn văn 1.000 từ theo hai cách: hai vòng lặp và bảng băm. Đo thời gian.
+dat: Có hai số đo và một câu giải thích vì sao khác nhau.
+hoi: Khi nào mảng tốt hơn bảng băm? ;; n trong bài của bạn là gì?
+hoc: dsa:0.1 dsa:1.1 khoa:data-structures-and-algorithms=CSD201_—_Cấu_trúc_dữ_liệu_và_giải_thuật trang:/algorithms=Trực_quan_thuật_toán
+duoc: Ước lượng được độ phức tạp và chọn cấu trúc dữ liệu có lý do.
+nguon: VisuAlgo => https://visualgo.net/en
+## Luyện giải bài đều đặn | Steady problem practice | thuc-hanh | 45
+vi: Giải thuật là kỹ năng, chỉ lên bằng luyện đều. Mỗi ngày một bài hơn mười bài một ngày chủ nhật.
+y: Đọc đề, làm tay một ví dụ, nói cách làm rồi mới code ;; Kẹt quá 25 phút thì xem gợi ý, hôm sau tự làm lại ;; Ghi lại dạng bài, không ghi lời giải
+loi: Học thuộc lời giải ;; Chỉ làm bài dễ để thấy xanh
+lam: Làm một bài mức Easy trong Code Lab của khoá DSA theo đúng thứ tự: ví dụ tay, nói cách làm, code, tự test 3 ca biên.
+dat: Qua máy chấm và viết được một câu "bài này thuộc dạng…".
+hoi: Ca biên nào bạn đã thử? ;; Nếu dữ liệu gấp 100 lần thì cách của bạn còn chạy không?
+hoc: dsa:0.2 cl:dsa-interview-practice=Luyện_giải_thuật_có_máy_chấm trang:/code-lab/phong-van=Bài_phỏng_vấn_mỗi_ngày
+duoc: Có nhịp luyện đều và sổ ghi các dạng bài.
+nguon: *LeetCode — Study plan => https://leetcode.com/studyplan/
+truoc: Độ phức tạp và cấu trúc dữ liệu căn bản
+## Cơ sở dữ liệu và SQL | Databases and SQL | hoc | 90
+vi: Gần như phần mềm nào cũng đọc ghi dữ liệu. SQL ra đời từ thập niên 1970 và vẫn là kỹ năng được hỏi nhiều.
+y: Bảng, khoá chính, khoá ngoại, ràng buộc ;; Bốn câu lệnh gốc và JOIN; GROUP BY để thống kê ;; Chỉ mục giúp đọc nhanh nhưng ghi chậm hơn
+loi: Lưu danh sách trong một cột ngăn bằng dấu phẩy ;; Quên WHERE khi UPDATE hoặc DELETE
+lam: Thiết kế 4 bảng cho việc mượn thiết bị. Viết câu truy vấn: ai đang giữ thiết bị nào, quá hạn bao nhiêu ngày.
+dat: Truy vấn đúng cả khi có thiết bị chưa ai mượn và người mượn nhiều món.
+hoi: INNER JOIN và LEFT JOIN khác nhau thế nào? ;; Vì sao cần khoá ngoại?
+hoc: wf:8.1 pg:1.1 pg:5.1 khoa:introduction-to-databases=DBI202_—_Hệ_cơ_sở_dữ_liệu cl:sql=Code_Lab_SQL
+duoc: Thiết kế được lược đồ nhỏ và viết truy vấn nối nhiều bảng.
+nguon: SQLBolt (bài tập tương tác) => https://sqlbolt.com/ ;; *PostgreSQL — Tutorial => https://www.postgresql.org/docs/current/tutorial.html
+## Tiếng Anh đọc tài liệu | Read technical English | thuc-hanh | 20
+vi: Tài liệu gốc, thông báo lỗi và câu trả lời tốt nhất phần lớn bằng tiếng Anh. Bắt đầu từ đọc, 15 phút mỗi ngày.
+y: Đọc để tìm câu trả lời, không dịch từng chữ ;; Ghi từ theo cụm, kèm câu gốc ;; Viết commit và README bằng tiếng Anh đơn giản
+loi: Đợi giỏi tiếng Anh rồi mới đọc tài liệu ;; Bật dịch tự động cho mọi thứ nên không bao giờ quen mặt chữ
+lam: Đọc phần "Getting started" của một thư viện bạn đang dùng. Viết lại 5 câu tiếng Việt và ghi 10 cụm từ mới kèm câu gốc.
+dat: Hôm sau nhìn cụm từ nhớ được nghĩa ít nhất 7 trên 10.
+hoi: Phần nào của trang tài liệu nên đọc trước? ;; "Deprecated" nghĩa là gì với bạn khi chọn hàm để dùng?
+hoc: tak:1.1 tak:1.2 tak:0.1 trang:/language=Khoá_ngoại_ngữ
+duoc: Đọc được tài liệu và thông báo lỗi tiếng Anh để tự tìm câu trả lời.
+nguon: *Google — Technical Writing => https://developers.google.com/tech-writing
+## Dự án 3: ứng dụng có cơ sở dữ liệu thật | Project 3: an app on a real database | du-an | 300
+vi: Ghép ba thứ đã học: lập trình, thiết kế dữ liệu và xử lý lỗi. Đây là dự án đầu tiên đáng ghi vào CV.
+y: Vẽ lược đồ trước, viết code sau ;; Câu truy vấn luôn dùng tham số, không nối chuỗi ;; Có dữ liệu mẫu để người khác chạy thử ngay
+loi: Nối chuỗi SQL từ dữ liệu nhập ;; Mật khẩu cơ sở dữ liệu nằm trong code
+lam: Đưa chương trình quản lý thiết bị sang PostgreSQL. Thêm báo cáo top 5 thiết bị được mượn nhiều nhất theo tháng.
+dat: Người khác làm theo README chạy được trong 10 phút; nhập dấu nháy đơn vào ô tìm kiếm không gây lỗi.
+hoi: SQL injection xảy ra khi nào? ;; Vì sao cần dữ liệu mẫu?
+hoc: pg:17.4 ws:1.1 agl:5.1
+nguon: *OWASP — SQL Injection Prevention => https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+truoc: Cơ sở dữ liệu và SQL;;Dự án 2: chương trình quản lý trên dòng lệnh
+duoc: Làm được ứng dụng có cơ sở dữ liệu, người khác cài và chạy được.
+du: Bạn tự vẽ lược đồ cho một bài toán mới, viết truy vấn nối ba bảng và giải được đa số bài Easy trong 30 phút.
+// ───────────
+# 4 · Web từ đầu tới cuối (năm 2) | Web trọn vẹn
+## HTML, CSS và JavaScript | The web platform | hoc | 120
+vi: Web là cách nhanh nhất để người khác dùng được thứ bạn làm. Framework đổi, ba thứ này vẫn ở lại.
+y: HTML mang nghĩa, CSS mang hình, JavaScript mang hành vi ;; Bố cục bằng flexbox và grid, thử ở màn hình điện thoại trước ;; Mã bất đồng bộ: gọi API, chờ, xử lý lỗi
+loi: Dùng div cho mọi thứ nên bàn phím không bấm được ;; Quên trạng thái đang tải và lỗi
+lam: Dựng trang danh sách thiết bị đọc dữ liệu từ một API công khai, có ô tìm, trạng thái đang tải, rỗng và lỗi.
+dat: Tắt mạng rồi tải lại, trang báo lỗi dễ hiểu thay vì trắng; dùng được bằng phím Tab.
+hoi: Event loop giúp trình duyệt không bị đơ thế nào? ;; Vì sao button tốt hơn div?
+hoc: wf:2.3 wf:3.3 wf:5.4 cl:html-css=Code_Lab_HTML_CSS cl:javascript=Code_Lab_JavaScript
+duoc: Làm được trang web đọc dữ liệu từ API, đủ trạng thái.
+nguon: *MDN — Learn web development => https://developer.mozilla.org/en-US/docs/Learn_web_development
+## React và TypeScript | React with TypeScript | hoc | 120
+vi: React là lựa chọn phổ biến ở tin tuyển dụng frontend, và là nội dung môn FER202. TypeScript bắt lỗi trước khi chạy.
+y: Giao diện là hàm của trạng thái ;; Trạng thái đặt ở nơi thấp nhất mà các phần cần dùng chung ;; TypeScript mô tả hình dạng dữ liệu, nhất là dữ liệu từ API
+loi: Chép dữ liệu tính được vào state ;; Dùng any cho mọi thứ khó
+lam: Chuyển trang danh sách thiết bị sang React và TypeScript, tách ít nhất 3 component có props rõ kiểu.
+dat: Không còn any, tắt mạng vẫn báo lỗi đúng, lọc và phân trang hoạt động.
+hoi: Khi nào component vẽ lại? ;; Vì sao danh sách cần key ổn định?
+hoc: rx:1.2 rx:1.3 ts:0-8-bat-dau-tai-day khoa:front-end-web-development-with-react=FER202_—_React cl:fer202-practice=FER202_—_Luyện_tập
+duoc: Viết được giao diện React có kiểu rõ ràng.
+nguon: *React — Learn => https://react.dev/learn ;; *TypeScript Handbook => https://www.typescriptlang.org/docs/handbook/intro.html
+truoc: HTML, CSS và JavaScript
+## Backend: chọn Node.js hoặc Spring Boot | Pick one backend stack | hoc | 120
+vi: Học sâu một bên hơn biết sơ cả hai. Node.js nối tiếp JavaScript, Spring Boot nối tiếp Java và hay gặp ở doanh nghiệp.
+y: Cấu trúc ba tầng: nhận yêu cầu, xử lý luật, đọc ghi dữ liệu ;; REST: tài nguyên, phương thức, mã trạng thái ;; Kiểm dữ liệu vào ở biên, trả lỗi thống nhất
+loi: Viết luật nghiệp vụ trong controller ;; Trả mã 200 kèm chữ "lỗi"
+lam: Viết API cho thiết bị: danh sách có phân trang, chi tiết, thêm, sửa, xoá. Kiểm dữ liệu vào, trả 400 và 404 đúng chỗ.
+dat: Gọi bằng curl đủ 5 đường dẫn, mỗi đường thử một ca đúng và một ca sai.
+hoi: 401 và 403 khác nhau thế nào? ;; Tầng nào được biết về SQL?
+hoc: nd:0.1 sb:0-8-bat-dau-tai-day api:0.1 cl:nodejs-express=Code_Lab_Node.js_(Express) cl:spring-boot=Code_Lab_Spring_Boot
+duoc: Viết được REST API có kiểm dữ liệu và lỗi rõ ràng.
+nguon: *Express — Getting started => https://expressjs.com/en/starter/installing.html ;; *Spring — Building a RESTful Web Service => https://spring.io/guides/gs/rest-service
+truoc: Cơ sở dữ liệu và SQL
+## Đăng nhập và phân quyền | Auth and access control | hoc | 60
+vi: Lỗi phân quyền làm lộ dữ liệu người khác và rất dễ mắc. Đồ án nào có đăng nhập cũng bị hỏi phần này.
+y: Mật khẩu băm bằng bcrypt hoặc argon2, không bao giờ lưu chữ thường ;; Xác thực là "bạn là ai", phân quyền là "bạn được làm gì" ;; Quyền kiểm ở máy chủ, ẩn nút trên giao diện không phải là bảo mật
+loi: Chỉ kiểm quyền ở giao diện ;; Đổi id trên địa chỉ là xem được đơn của người khác
+lam: Thêm đăng nhập cho API thiết bị, hai vai: sinh viên và quản lý. Viết 4 lời gọi thử truy cập trái phép.
+dat: Cả 4 lời gọi trái phép đều bị chặn đúng mã 401 hoặc 403.
+hoi: Vì sao không được tự nghĩ ra cách băm mật khẩu? ;; IDOR là gì?
+hoc: auth:0-8-bat-dau-tai-day ws:3.1 wf:7.1 wf:7.4 cl:authentication-practice=Luyện_xác_thực
+duoc: Thêm được đăng nhập, phân quyền và tự thử phá nó.
+nguon: *OWASP — Authorization Cheat Sheet => https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+truoc: Backend: chọn Node.js hoặc Spring Boot
+## Dự án 4: web hoàn chỉnh có đăng nhập | Project 4: a full-stack app | du-an | 600
+vi: Một sản phẩm đủ giao diện, API, dữ liệu, đăng nhập và đang chạy trên mạng nói thay bạn nhiều hơn danh sách công nghệ.
+y: Phạm vi nhỏ, làm trọn: 5 đến 8 màn hình ;; Viết ghi chú quyết định: vì sao chọn cách này ;; Đưa lên mạng sớm, cập nhật nhiều lần
+loi: Ôm chat, thanh toán, AI cùng lúc nên không xong gì ;; Chỉ chạy được trên máy mình
+lam: Làm hệ đặt phòng lab: xem lịch trống, đặt, huỷ, quản lý duyệt. Đưa lên một dịch vụ chạy miễn phí hoặc VPS.
+dat: Hai người đặt cùng phòng cùng giờ thì chỉ một người thành công, và bạn giải thích được vì sao.
+hoi: Điều gì chặn đặt trùng khi hai yêu cầu đến cùng lúc? ;; Nếu có thêm một tuần bạn sửa gì trước?
+hoc: khoa:fullstack-project=Dự_án_Full-stack dbg:8.1 dep:bat-dau-tai-day trang:/projects/labflow-ai=Dự_án_mẫu_LabFlow_AI
+nguon: *Vercel — Deployments => https://vercel.com/docs/deployments
+truoc: React và TypeScript;;Đăng nhập và phân quyền
+duoc: Có một sản phẩm web chạy thật, có người ngoài dùng thử.
+du: Bạn vẽ được đường đi của một yêu cầu từ nút bấm tới cơ sở dữ liệu và ngược lại, chỉ ra mỗi bước nằm ở tệp nào.
+// ───────────
+# 5 · Làm nhóm và đồ án (năm 2–3) | Làm nhóm & đồ án
+## Yêu cầu: làm đúng thứ cần làm | Requirements that can be checked | hoc | 60
+vi: Nhiều đồ án trễ vì hiểu sai yêu cầu, không phải vì code chậm. Yêu cầu tốt là yêu cầu kiểm được.
+y: User story nói ai cần gì để làm gì; tiêu chí chấp nhận nói thế nào là xong ;; Hỏi bằng ví dụ cụ thể, có số ;; Ghi lại điều đã chốt
+loi: "Giao diện thân thiện", "chạy nhanh" mà không có cách đo ;; Tự đoán thay vì hỏi
+lam: Lấy một yêu cầu mơ hồ của đồ án, viết lại thành 1 user story và 4 tiêu chí theo mẫu Given / When / Then, có một ca lỗi.
+dat: Bạn khác đọc xong tự viết được test mà không hỏi thêm.
+hoi: Tiêu chí nào của bạn chưa đo được? ;; Ai xác nhận yêu cầu này?
+hoc: dm5:4.5 dm5:4.1 swr:1.1 cl:swr302-practice=SWR302_—_Luyện_tập
+duoc: Viết được yêu cầu mà người khác kiểm được.
+nguon: Atlassian — User stories => https://www.atlassian.com/agile/project-management/user-stories
+## Git trong nhóm: nhánh, PR, review | Branches, pull requests, review | thuc-hanh | 60
+vi: Đồ án nhóm hỏng nhiều nhất ở ngày gộp code. Nhánh nhỏ và pull request sớm tránh được phần lớn.
+y: Một nhánh cho một việc, sống dưới vài ngày ;; Pull request nhỏ, mô tả vì sao và đã kiểm thế nào ;; Review nói về code, không nói về người
+loi: Dồn hai tuần vào một PR 3.000 dòng ;; Bấm duyệt mà không chạy thử
+lam: Cùng một bạn: mỗi người mở một PR sửa cùng một tệp để tạo xung đột, rồi giải quyết và gộp.
+dat: main vẫn chạy sau hai lần gộp, mỗi PR có ít nhất một nhận xét cụ thể.
+hoi: Khi có xung đột, bạn quyết giữ dòng nào bằng cách nào? ;; PR bao nhiêu dòng thì còn đọc kỹ được?
+hoc: git:6.1 git:6.2 git:18.2 agl:3.2
+duoc: Làm việc nhóm qua nhánh, pull request và review.
+nguon: *GitHub — About pull requests => https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+truoc: Dự án 1: trang giới thiệu bản thân trên GitHub
+## Chia việc và chạy sprint trên CT Work | Plan and run sprints | thuc-hanh | 45
+vi: Nhìn thấy việc thì mới biết đang trễ. Bảng việc còn là bằng chứng đóng góp khi chấm đồ án.
+y: Thẻ việc nhỏ làm xong trong một hai ngày ;; Mỗi thẻ có người chịu trách nhiệm và định nghĩa "xong" ;; Cuối tuần nhìn lại: cái gì trễ, vì sao
+loi: Thẻ tên "Làm backend" kéo dài ba tuần ;; Cập nhật bảng vào đêm trước khi nộp
+lam: Tạo dự án trên CT Work, chia một tính năng thành 6 đến 10 thẻ, ước lượng và xếp vào sprint một tuần.
+dat: Không thẻ nào ước quá 2 ngày, thẻ nào cũng có tiêu chí xong.
+hoi: Dấu hiệu nào cho thấy thẻ quá to? ;; Khi trễ, bạn cắt gì trước?
+hoc: agl:2.2 agl:2.3 agl:2.4 dm5:2.2 trang:/ct-work=CT_Work
+duoc: Chia nhỏ và theo dõi được một sprint thật.
+nguon: Scrum Guide => https://scrumguides.org/scrum-guide.html
+truoc: Yêu cầu: làm đúng thứ cần làm
+## Kiểm thử đủ để ngủ ngon | Testing that earns trust | hoc | 90
+vi: Đồ án có test thì sửa thoải mái tới phút cuối. Đi làm, code không có test thường không qua được review.
+y: Nhiều test đơn vị nhanh, ít test đầu cuối cho luồng quan trọng nhất ;; Chọn ca bằng phân vùng và giá trị biên ;; Gặp lỗi thì viết test tái hiện trước khi sửa
+loi: Chạy theo phần trăm độ phủ ;; Test chép lại đúng cách code đang làm
+lam: Viết 8 test cho luật đặt phòng: trùng giờ, sát giờ, quá khứ, ngày nghỉ. Cố tình làm hỏng code để thấy test đỏ.
+dat: Mỗi lần làm hỏng một luật, ít nhất một test đỏ và nói rõ luật nào hỏng.
+hoi: Giá trị biên của giờ đặt phòng là gì? ;; Test nào của bạn sẽ không bao giờ đỏ?
+hoc: tst:0.2 tst:1.4 khoa:software-testing=SWT301_—_Kiểm_thử_phần_mềm cl:testing-practice=Luyện_testing
+duoc: Viết được bộ test bắt lỗi thật cho luật nghiệp vụ.
+nguon: Martin Fowler — Test Pyramid => https://martinfowler.com/bliki/TestPyramid.html
+truoc: Backend: chọn Node.js hoặc Spring Boot
+## Dự án 5: đồ án nhóm có quy trình | Project 5: a team project done properly | du-an | 1200
+vi: Đây là lần tập gần nhất với công việc thật: yêu cầu, chia việc, review, test, demo, báo cáo.
+y: Demo được mỗi tuần, dù nhỏ ;; Mỗi người nhận một luồng dọc từ giao diện tới dữ liệu ;; Tài liệu viết song song, không dồn cuối kỳ
+loi: Một người làm frontend, một người làm backend, tuần cuối mới ráp ;; Không ai chịu trách nhiệm phần triển khai
+lam: Chạy trọn môn SWP391 hoặc một đồ án tương đương với bảng việc, PR, test và bản demo mỗi tuần.
+dat: Có bản chạy trên mạng, lịch sử PR của mọi thành viên và một bản kể lại sự cố kèm cách sửa.
+hoi: Bạn đóng góp phần nào, chứng minh bằng gì? ;; Quyết định nào của nhóm sai và sửa thế nào?
+hoc: khoa:software-development-project=SWP391_—_Đồ_án_phần_mềm khoa:du-an-mot-minh-5-vai=Dự_án_một_mình_năm_vai git:16.2 agl:12.3
+nguon: *GitHub Flow => https://docs.github.com/en/get-started/using-github/github-flow
+truoc: Git trong nhóm: nhánh, PR, review;;Chia việc và chạy sprint trên CT Work;;Kiểm thử đủ để ngủ ngon
+duoc: Cùng nhóm đưa một sản phẩm từ yêu cầu tới bản demo.
+du: Bạn kể lại đồ án trong 3 phút: bài toán, phần mình làm, một quyết định khó và kết quả đo được.
+// ───────────
+# 6 · Đưa lên chạy thật (năm 3) | Chạy thật
+## Linux và dòng lệnh | Linux on the command line | hoc | 90
+vi: Máy chủ của bạn gần như chắc chắn chạy Linux. Đây cũng là nền của Docker, CI và cloud.
+y: Tệp, quyền, tiến trình, dịch vụ, log ;; Ống dẫn ghép lệnh nhỏ thành câu trả lời ;; SSH bằng khoá, không dùng mật khẩu
+loi: chmod 777 cho qua lỗi quyền ;; Chép lệnh có sudo và rm mà không đọc
+lam: Từ một tệp access log mẫu, tìm 5 địa chỉ gọi nhiều nhất và số lỗi 5xx bằng một dòng lệnh mỗi câu.
+dat: Giải thích được từng đoạn trong dòng lệnh của mình.
+hoi: Quyền 640 nghĩa là gì? ;; Xem log của một dịch vụ bằng lệnh nào?
+hoc: lnx:3.2 lnx:4.1 lnx:9.3 log:2.3 cl:linux-bash=Code_Lab_Linux trang:/tu-dien-lenh=Từ_điển_lệnh
+duoc: Làm việc được trên máy chủ Linux và tự tìm câu trả lời trong log.
+nguon: Linux Journey => https://linuxjourney.com/
+## Docker | Containers with Docker | hoc | 90
+vi: Hết cảnh "máy em chạy mà". Công ty nào chạy web cũng gần như có Docker ở đâu đó.
+y: Image là bản đóng gói, container là bản đang chạy ;; Dockerfile nhiều giai đoạn cho ảnh nhỏ ;; Dữ liệu để ở volume, bí mật không nằm trong image
+loi: Đưa tệp .env vào image ;; Chạy bằng root khi không cần
+lam: Đóng gói dự án 4: một Dockerfile cho API và một tệp Compose chạy cả API lẫn PostgreSQL.
+dat: Máy sạch chỉ có Docker, gõ một lệnh là chạy; xoá container dựng lại vẫn còn dữ liệu.
+hoi: Image và container khác nhau thế nào? ;; Vì sao thứ tự lệnh trong Dockerfile ảnh hưởng tốc độ build?
+hoc: doc:0.1 doc:0-5-bat-dau-tai-day doc:4.5 cl:docker=Code_Lab_Docker khoa:docker=Khoá_Docker
+duoc: Đóng gói ứng dụng để máy nào cũng chạy giống nhau.
+nguon: *Docker — Get started => https://docs.docker.com/get-started/
+truoc: Linux và dòng lệnh
+## CI/CD với GitHub Actions | CI/CD pipelines | thuc-hanh | 60
+vi: Máy tự chạy test mỗi lần đẩy code thì lỗi bị bắt trong vài phút, không phải trong buổi demo.
+y: CI: mỗi PR đều build và test ;; CD: gộp xong thì đưa lên môi trường chạy ;; Bí mật để trong kho bí mật của CI
+loi: Pipeline đỏ mà vẫn gộp ;; In khoá bí mật ra log
+lam: Thêm workflow chạy lint, test và build ở mỗi PR. Bật quy tắc không cho gộp khi đỏ.
+dat: Mở một PR cố tình làm hỏng test và nút gộp bị khoá.
+hoi: CI khác CD ở đâu? ;; Khi pipeline chậm, bạn xem gì trước?
+hoc: git:11.2 ga:0.2 tst:9.1 cl:github-actions=Code_Lab_GitHub_Actions
+duoc: Dựng được pipeline chặn code hỏng.
+nguon: *GitHub Actions — Quickstart => https://docs.github.com/en/actions/get-started/quickstart
+truoc: Kiểm thử đủ để ngủ ngon
+## Triển khai, giám sát, sao lưu | Deploy, observe, back up | hoc | 90
+vi: Sản phẩm chỉ thật khi có người dùng và bạn biết nó đang hỏng trước khi họ nhắn tin.
+y: Tên miền, HTTPS, reverse proxy, biến môi trường ;; Log, chỉ số, cảnh báo cho vài thứ quan trọng nhất ;; Bản sao lưu chưa thử khôi phục thì chưa phải bản sao lưu
+loi: Sửa trực tiếp trên máy chủ ;; Không có cách quay về bản trước
+lam: Đưa dự án lên một VPS hoặc dịch vụ miễn phí, bật kiểm tra sống mỗi phút, viết 5 dòng cách quay về bản trước rồi làm thử.
+dat: Quay về bản trước trong dưới 5 phút, làm được khi có người bấm giờ.
+hoi: Bạn biết web chết bằng cách nào? ;; Lần cuối thử khôi phục bản sao lưu là khi nào?
+hoc: dep:bat-dau-tai-day ngx:bat-dau-1 obs:0-8-bat-dau-tai-day dbg:10.3
+duoc: Đưa sản phẩm lên mạng, theo dõi và quay lui được.
+nguon: *Google SRE Book — Monitoring => https://sre.google/sre-book/monitoring-distributed-systems/
+truoc: Docker
+## Dự án 6: đường phát hành cho đồ án | Project 6: a release pipeline | du-an | 360
+vi: Biến đồ án thành hệ thống có người vận hành. Đây là phần ít sinh viên có nên rất dễ nổi bật khi phỏng vấn.
+y: Từ commit tới bản chạy không cần thao tác tay ;; Có kiểm tra sau khi lên và cách quay lui ;; Có trang ghi sự cố
+loi: Tự động hoá một quy trình chưa từng chạy tay thành công
+lam: Nối Docker, CI và máy chủ: gộp vào main thì tự build, đẩy ảnh, triển khai, kiểm tra sống; hỏng thì giữ bản cũ.
+dat: Cố tình đẩy một bản hỏng và người dùng không thấy lỗi.
+hoi: Bước nào trong đường phát hành dễ gãy nhất? ;; Ai nhận thông báo khi gãy?
+hoc: jg:9.1 ga:0.2 lnx:16.2 vh:0-8-bat-dau-tai-day
+nguon: DORA — Continuous delivery => https://dora.dev/capabilities/continuous-delivery/
+truoc: CI/CD với GitHub Actions;;Triển khai, giám sát, sao lưu
+duoc: Có đường phát hành tự động, chịu được bản lỗi.
+du: Bạn đưa một thay đổi nhỏ từ máy mình lên bản chạy thật trong 15 phút và quay lui được, không cần ai giúp.
+// ───────────
+# 7 · Hướng đi sâu: chọn một | Đi sâu một hướng
+## Hướng DevOps và Cloud | DevOps and cloud track | hoc | 60 | tuychon
+vi: Hợp nếu bạn thích hệ thống, tự động hoá và tìm nguyên nhân sự cố.
+y: Thứ tự: Linux, mạng, Docker, CI/CD, hạ tầng bằng code, một cloud, Kubernetes ;; Học một cloud cho kỹ rồi mới so sánh ;; Kubernetes sau khi đã vận hành được Docker thật
+loi: Nhảy vào Kubernetes khi chưa tự triển khai nổi một ứng dụng ;; Gom chứng chỉ mà không có dự án
+lam: Mở lộ trình DevOps, đánh dấu bước đã biết, chọn 5 bước tiếp theo cho tháng này.
+dat: Có danh sách 5 bước, mỗi bước kèm ngày và một sản phẩm nhỏ làm ra.
+hoi: Vì sao học hạ tầng bằng code trước Kubernetes? ;; Dự án nào của bạn sẽ dùng làm nơi tập?
+hoc: iac:0-8-bat-dau-tai-day k:0-8-bat-dau-tai-day aws:0.6 trang:/roadmap/devops=Lộ_trình_DevOps trang:/roadmap/kubernetes=Lộ_trình_Kubernetes
+duoc: Có kế hoạch học DevOps một tháng gắn với dự án của mình.
+nguon: DORA — Capabilities => https://dora.dev/capabilities/
+truoc: Docker
+## Hướng AI ứng dụng | Applied AI track | hoc | 60 | tuychon
+vi: Hợp nếu bạn thích xây sản phẩm dùng mô hình có sẵn. Phần khó nằm ở dữ liệu, đánh giá và an toàn.
+y: Bắt đầu từ gọi API, prompt, structured output, gọi công cụ ;; Rồi tới RAG, agent và bộ đo chất lượng ;; Toán và học máy sâu cần khi muốn hiểu hoặc huấn luyện mô hình
+loi: Làm chatbot mà không có bộ câu hỏi kiểm tra ;; Gửi khoá API xuống trình duyệt
+lam: Gọi một mô hình để phân loại 20 phản hồi người dùng, bắt trả đúng JSON, so với nhãn bạn tự gán.
+dat: Có tỉ lệ đúng trên 20 câu và danh sách câu sai.
+hoi: Khi nào không nên dùng AI? ;; Bạn biết bản prompt mới tốt hơn bằng cách nào?
+hoc: llm:0-8-bat-dau-tai-day llm:4.2 llm:2.4 trang:/roadmap/ai-engineer=Lộ_trình_AI_Engineer
+duoc: Làm được một tính năng AI nhỏ có số đo chất lượng.
+nguon: *Anthropic — Courses => https://github.com/anthropics/courses
+truoc: Backend: chọn Node.js hoặc Spring Boot
+## Hướng Backend chuyên sâu | Deep backend track | hoc | 60 | tuychon
+vi: Hợp nếu bạn thích dữ liệu, hiệu năng và thiết kế hệ thống. Đây là hướng có nhiều chỗ thực tập.
+y: Sâu một ngôn ngữ: bộ nhớ, đa luồng, thư viện chuẩn ;; Cơ sở dữ liệu: chỉ mục, giao dịch, đọc kế hoạch truy vấn ;; Cache, hàng đợi và thiết kế hệ thống nhỏ
+loi: Thêm Redis và Kafka vì "cho giống công ty lớn"
+lam: Lấy câu truy vấn chậm nhất của đồ án, đọc EXPLAIN ANALYZE, thêm chỉ mục và đo lại.
+dat: Có số trước và sau, giải thích được dòng thay đổi trong kế hoạch truy vấn.
+hoi: Vì sao chỉ mục có khi không được dùng? ;; Cache làm sai dữ liệu khi nào?
+hoc: jv:0-8-bat-dau-tai-day pg:9.3 rd:1.1 trang:/roadmap/backend=Lộ_trình_Backend trang:/roadmap/phong-van-java-backend=Phỏng_vấn_Java_Backend
+duoc: Đo và sửa được một nút thắt hiệu năng thật.
+nguon: Use The Index, Luke => https://use-the-index-luke.com/
+truoc: Cơ sở dữ liệu và SQL
+## Làm việc cùng AI mà vẫn hiểu | Use AI without losing the skill | hoc | 45
+vi: AI viết code nhanh, nhưng người ký tên chịu trách nhiệm là bạn. Phỏng vấn vẫn hỏi bạn, không hỏi AI.
+y: Tự làm trước, dùng AI để soi lại ;; Không gộp dòng nào mình không giải thích được ;; Kiểm bằng test, log và số đo, không kiểm bằng cảm giác
+loi: Nhờ AI làm hết đồ án rồi không trả lời được câu hỏi ;; Dán dữ liệu thật của khách vào công cụ AI
+lam: Nhờ AI viết một hàm có luật nghiệp vụ. Trước khi chạy, ghi 3 chỗ bạn nghi sai, rồi viết test cho 3 chỗ đó.
+dat: Ít nhất một chỗ nghi được chứng minh đúng hoặc sai bằng test.
+hoi: Dòng nào trong hàm đó bạn chưa giải thích được? ;; Dữ liệu gì không được gửi cho AI?
+hoc: ide:2.6 dm5:6.5 trang:/roadmap/nguoi-kiem-soat-ai=Lộ_trình_Người_kiểm_soát_AI
+duoc: Dùng AI để nhanh hơn mà vẫn làm chủ code.
+nguon: *OWASP — Top 10 for LLM Applications => https://genai.owasp.org/llm-top-10/
+## Dự án 7: đào sâu một mảng của đồ án | Project 7: go deep on one part | du-an | 480
+vi: Nhà tuyển dụng nhớ người làm rất kỹ một thứ hơn người biết mười thứ. Đây là câu chuyện chính khi phỏng vấn.
+y: Chọn một vấn đề đo được: chậm, hay hỏng, khó triển khai, trả lời sai ;; Đo trước, sửa, đo sau ;; Viết lại thành bài ngắn
+loi: Đổi công nghệ mà không có số đo nào
+lam: Chọn một trong ba hướng, cải thiện đồ án và viết bài kể lại 500 đến 800 chữ có hai biểu đồ hoặc bảng số.
+dat: Người ngoài nhóm đọc bài, nói lại đúng vấn đề và kết quả.
+hoi: Con số nào chứng minh việc bạn làm có ích? ;; Bạn đã bỏ phương án nào, vì sao?
+hoc: pv:1.2 perf:1.1 agl:5.2
+nguon: *Google — Technical Writing => https://developers.google.com/tech-writing/overview
+truoc: Dự án 6: đường phát hành cho đồ án
+duoc: Có một câu chuyện kỹ thuật sâu, có số liệu, để kể khi phỏng vấn.
+du: Bạn trả lời được 5 câu hỏi "vì sao" liên tiếp về phần mình chọn mà không phải nói "em không rõ".
+// ───────────
+# 8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) | Chuẩn bị OJT
+## Đọc điều kiện OJT và lập lịch ngược | Plan OJT backwards | hoc | 30
+vi: Kỳ thực tập doanh nghiệp có điều kiện môn học và hạn nộp. Biết muộn thì mất một kỳ.
+y: Điều kiện môn, tín chỉ và hạn đăng ký lấy từ phòng đào tạo và thông báo chính thức của trường ;; Doanh nghiệp thường tuyển trước ngày bắt đầu, nên lập lịch ngược từ hạn đó ;; Có phương án hai: công ty khác, tự xin, dự án thay thế nếu trường cho phép
+loi: Dựa vào kinh nghiệm khoá trước vì quy định có thể đã đổi ;; Còn nợ môn điều kiện mà không biết
+lam: Viết một trang: kỳ OJT mục tiêu, các môn còn thiếu, hạn nộp, 10 công ty muốn vào. Hỏi phòng đào tạo điều chưa chắc.
+dat: Mỗi mốc có ngày cụ thể và nguồn (thông báo, email, người trả lời).
+hoi: Môn nào đang chặn bạn? ;; Nếu công ty đầu tiên từ chối, bước tiếp theo là gì?
+hoc: pv:0.1 pv:0.3
+luuy: Ví dụ lịch: OJT vào kỳ hè thì CV và dự án nên xong từ đầu năm, luyện phỏng vấn trong khoảng tháng 2 đến tháng 4.
+nguon: Trường ĐH FPT => https://daihoc.fpt.edu.vn/
+duoc: Có lịch OJT lập ngược từ hạn thật, biết rõ thứ đang thiếu.
+## CV một trang và hồ sơ GitHub | One-page CV and GitHub profile | thuc-hanh | 90
+vi: Người tuyển đọc lướt. CV tốt giúp họ tìm thấy bằng chứng ngay: dự án, vai trò, kết quả.
+y: Mỗi dự án: bài toán, phần mình làm, kết quả có số ;; Chỉ ghi thứ trả lời được khi bị hỏi ;; Ghim 3 repo có README và ảnh chạy thật
+loi: Thanh phần trăm kỹ năng ;; Ghi dự án nhóm như thể làm một mình
+lam: Viết CV một trang bằng trình tạo CV trên web, ghim 3 repo, sửa README của repo tốt nhất.
+dat: Một người lạ đọc 30 giây nói lại đúng bạn làm được gì.
+hoi: Dòng nào trong CV bạn sợ bị hỏi nhất? ;; Con số nào trong CV có bằng chứng?
+hoc: pv:1.1 pv:1.2 pv:1.3 git:15.1 trang:/cv=Trình_tạo_CV
+duoc: Có CV một trang và hồ sơ GitHub khớp nhau.
+nguon: *GitHub — Profile README => https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme
+truoc: Dự án 7: đào sâu một mảng của đồ án
+## Luyện phỏng vấn kỹ thuật và hành vi | Interview practice | thuc-hanh | 60
+vi: Biết và nói được là hai kỹ năng. Nói thử ra tiếng vài lần là khác hẳn.
+y: Tự giới thiệu 90 giây ;; Ba câu chuyện theo STAR: khó khăn, bất đồng, thất bại ;; Vòng code: nói cách nghĩ trước khi gõ
+loi: Học thuộc câu trả lời ;; Im lặng khi bí
+lam: Làm một buổi phỏng vấn thử 30 phút trên web, ghi lại 3 câu trả lời kém nhất và viết lại.
+dat: Lần hai trả lời 3 câu đó trong 2 phút mỗi câu, có ví dụ thật.
+hoi: Câu chuyện thất bại của bạn dạy bạn điều gì? ;; Bạn hỏi lại người phỏng vấn câu gì?
+hoc: pv:2.1 pv:2.2 pv:7.1 trang:/interview=Luyện_phỏng_vấn_với_AI trang:/code-lab/phong-van=Bài_code_phỏng_vấn_mỗi_ngày
+duoc: Trả lời gọn, có ví dụ thật và nói được cách nghĩ khi code.
+nguon: Tech Interview Handbook => https://www.techinterviewhandbook.org/
+truoc: Luyện giải bài đều đặn
+## Tiếng Anh cho phỏng vấn và công việc | English for work | thuc-hanh | 30
+vi: Nhiều công ty có bài kiểm tra hoặc vòng nói tiếng Anh. Chuẩn bị đúng phần hay gặp là đủ để bắt đầu.
+y: Tự giới thiệu, kể dự án, hỏi lại khi chưa hiểu ;; Viết được ticket, mô tả PR và email ngắn ;; Nói mỗi ngày 15 phút, ghi âm nghe lại
+loi: Chỉ học ngữ pháp mà không mở miệng
+lam: Ghi âm 60 giây kể dự án bằng tiếng Anh. Nghe lại, sửa 3 chỗ, ghi âm lần hai.
+dat: Bản hai không dừng quá 3 giây và người nghe hiểu dự án làm gì.
+hoi: Nói "tôi chưa hiểu câu hỏi" bằng tiếng Anh lịch sự thế nào? ;; Từ kỹ thuật nào bạn hay đọc sai?
+hoc: pv:8.1 pv:8.2 tak:8.5 tak:7.2 trang:/language=Khoá_ngoại_ngữ
+duoc: Giới thiệu bản thân và dự án bằng tiếng Anh trong một phút.
+nguon: *BBC Learning English => https://www.bbc.co.uk/learningenglish/
+## Dự án 8: nộp 10 đơn có theo dõi | Project 8: ten tracked applications | du-an | 180
+vi: Xin việc là một quy trình, đo được thì sửa được. Mỗi lần từ chối cho biết nên sửa CV, kỹ năng hay cách nói.
+y: Mỗi đơn chỉnh CV theo tin tuyển ;; Ghi ngày nộp, phản hồi, vòng trượt ;; Sau mỗi buổi viết lại câu hỏi đã gặp
+loi: Gửi một CV cho 100 nơi ;; Đóng tiền hoặc nộp giấy tờ gốc để được "nhận việc"
+lam: Lập bảng theo dõi, nộp 10 đơn thực tập trong 2 tuần, mỗi đơn kèm một câu nói vì sao hợp với công ty.
+dat: Bảng đủ 10 dòng, có ít nhất một thay đổi CV rút ra từ phản hồi.
+hoi: Bạn trượt nhiều nhất ở vòng nào? ;; Dấu hiệu nào cho thấy tin tuyển là lừa đảo?
+hoc: pv:0.3 pv:9.2 pv:9.3 dsa:11.5
+nguon: Tech Interview Handbook — Resume => https://www.techinterviewhandbook.org/resume/
+truoc: CV một trang và hồ sơ GitHub;;Luyện phỏng vấn kỹ thuật và hành vi
+duoc: Chạy được quy trình xin thực tập có số liệu và cải thiện theo phản hồi.
+du: Bạn đã có buổi phỏng vấn thật, và sau mỗi buổi biết chính xác cần học gì tiếp. Không cần đợi tới lúc "biết hết" mới nộp.
+// ───────────
+# 9 · OJT và sau OJT | OJT & việc làm
+## Tuần đầu ở công ty | Your first weeks | hoc | 45
+vi: Ấn tượng đầu đến từ cách bạn hỏi, ghi chép và báo tiến độ, không phải từ việc biết hết.
+y: Chạy được dự án trên máy, sửa README nếu thấy thiếu ;; Hỏi kèm: đã thử gì, đang nghĩ gì, cần gì ;; Báo sớm khi kẹt hoặc trễ
+loi: Kẹt hai ngày không nói ;; Mang code hoặc dữ liệu công ty về máy cá nhân
+lam: Viết mẫu câu hỏi của riêng bạn gồm 4 dòng: mục tiêu, đã thử, kết quả, câu hỏi. Dùng thử cho một vấn đề đang gặp.
+dat: Người nhận trả lời được ngay mà không phải hỏi ngược.
+hoi: Kẹt bao lâu thì nên hỏi? ;; Thông tin gì không được chia sẻ ra ngoài?
+hoc: agl:8.1 agl:8.2 agl:8.3 agl:10.1 lgc:0-8-bat-dau-tai-day
+duoc: Vào dự án mới, hỏi đúng cách và giữ bí mật công việc.
+nguon: The XY Problem => https://xyproblem.info/
+## Đọc và sửa code người khác | Work in existing code | thuc-hanh | 60
+vi: Công việc đầu tiên thường là sửa lỗi trong hệ thống có sẵn. Đọc code là phần lớn thời gian.
+y: Lần theo một yêu cầu từ giao diện tới dữ liệu ;; Khoá hành vi bằng test trước khi sửa ;; Sửa nhỏ nhất đủ giải quyết
+loi: Viết lại vì "code xấu" ;; Sửa mà không hiểu vì sao nó từng như vậy
+lam: Chọn một dự án mã nguồn mở nhỏ, chạy nó, lần theo một chức năng và vẽ sơ đồ 6 đến 10 ô.
+dat: Chỉ ra được tệp và dòng cần sửa để đổi một câu chữ trên màn hình.
+hoi: Lệnh nào cho biết vì sao dòng này được thêm? ;; Test nào bảo vệ chỗ bạn sắp sửa?
+hoc: lgc:2.2 lgc:2.4 lgc:3.1 lgc:8.2
+duoc: Vào được một kho code lạ và sửa an toàn một chỗ nhỏ.
+nguon: *GitHub — Finding ways to contribute => https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github
+## Đồ án tốt nghiệp gắn với hướng đi | Capstone aligned with your track | hoc | 60
+vi: Đồ án cuối là sản phẩm lớn nhất bạn có khi ra trường. Chọn đề tài phục vụ hướng nghề thì một công đôi việc.
+y: Bài toán có người dùng thật ;; Có phần khó đúng hướng của bạn: phát hành, dữ liệu, AI ;; Phạm vi chốt sớm, cắt được
+loi: Chọn đề tài to để gây ấn tượng ;; Để tài liệu tới tháng cuối
+lam: Viết một trang đề xuất: ai dùng, vấn đề, 5 chức năng, phần khó, thứ sẽ không làm.
+dat: Giảng viên hoặc người đi làm đọc xong đặt được câu hỏi về phần khó, không hỏi "làm gì vậy".
+hoi: Nếu chỉ còn một tháng, bạn giữ 3 chức năng nào? ;; Ai sẽ dùng thử bản đầu?
+hoc: dm5:2.1 dm5:2.4 dm5:0.3 trang:/projects/labflow-ai=LabFlow_AI_—_đồ_án_mẫu
+duoc: Chọn được đề tài đồ án vừa sức, có người dùng và đúng hướng nghề.
+nguon: *Google SRE — Service level objectives => https://sre.google/sre-book/service-level-objectives/
+truoc: Tuần đầu ở công ty
+## Nhận việc đầu tiên và kế hoạch 12 tháng | First job, first year plan | hoc | 45
+vi: Việc đầu tiên quan trọng ở chỗ học được gì và học từ ai. Lương là một phần, không phải tất cả.
+y: So offer theo: việc làm hằng ngày, người hướng dẫn, thu nhập, hợp đồng ;; Đọc kỹ hợp đồng thử việc và cam kết đào tạo trước khi ký ;; Mỗi quý chọn một kỹ năng, có sản phẩm chứng minh
+loi: Nhận lời ngay trong cuộc gọi ;; Ký cam kết bồi thường mà chưa đọc
+lam: Viết kế hoạch 12 tháng: 4 quý, mỗi quý một kỹ năng, một sản phẩm và người sẽ góp ý.
+dat: Mỗi quý có một thứ người khác xem được.
+hoi: Điều khoản nào trong offer bạn cần hỏi lại? ;; Bạn đo tiến bộ bằng gì?
+hoc: pv:9.3 agl:8.4 psf:2.1
+duoc: So được các offer và có kế hoạch phát triển năm đầu.
+nguon: *Bộ luật Lao động 2019 (45/2019/QH14) => https://vanban.chinhphu.vn/?pageid=27160&docid=198540
+## Dự án 9: hồ sơ tốt nghiệp | Project 9: your graduation portfolio | du-an | 240
+vi: Gom ba năm làm thật về một chỗ để ai cũng thấy bạn làm được gì trong vài phút.
+y: Ba dự án, mỗi dự án một trang: vấn đề, cách làm, kết quả, bài học ;; Bản chạy thật hoặc video ngắn ;; Một bài kể sự cố và cách xử lý
+loi: Mười dự án giống bài hướng dẫn trên mạng
+lam: Làm trang portfolio từ trang đầu tiên của chặng 1, thêm 3 dự án và một bài kể sự cố.
+dat: Ba người đi làm xem và mỗi người hỏi được một câu về kỹ thuật.
+hoi: Dự án nào thể hiện đúng hướng bạn chọn? ;; Bạn đã xoá gì để trang gọn hơn?
+hoc: git:15.2 pv:1.3 agl:5.4
+nguon: *GitHub Pages — Quickstart => https://docs.github.com/en/pages/quickstart
+truoc: Đồ án tốt nghiệp gắn với hướng đi
+duoc: Có portfolio kể được ba câu chuyện kỹ thuật thật.
+du: Bạn có việc làm hoặc có phỏng vấn đều đặn, và biết quý tới học gì. Lộ trình này xong, chuyển sang lộ trình nghề bạn chọn.

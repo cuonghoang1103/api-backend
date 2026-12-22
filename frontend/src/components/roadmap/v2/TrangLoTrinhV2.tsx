@@ -10,13 +10,14 @@ import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { cn } from '@/lib/utils';
 import {
   CHU_DANH_SACH_V2,
-  chuanHoaTim,
   dinhSo,
   type BoChuDanhSachV2,
   type Lang,
   type LoaiLoTrinh,
 } from './chuDanhSachV2';
+import { chiaNhom, goiYBatDau, khopTim, nhomTuUrl, theoNgonNgu } from './nhomLoTrinhV2';
 import { MucDangHocLoTrinhV2, TheLoTrinhV2 } from './TheLoTrinhV2';
+import ToanCanh from '../so-do/ToanCanh';
 
 const LUOI_THE = 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4';
 
@@ -28,21 +29,15 @@ export interface TrangLoTrinhV2Props {
 }
 
 function docLoaiTuUrl(): LoaiLoTrinh {
-  if (typeof window === 'undefined') return 'all';
-  const v = new URLSearchParams(window.location.search).get('loai');
-  return v === 'role' || v === 'skill' ? v : 'all';
+  return typeof window === 'undefined' ? 'all' : nhomTuUrl(window.location.search);
 }
 
 function ghiLoaiLenUrl(loai: LoaiLoTrinh) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
-  if (loai === 'role' || loai === 'skill') {
-    if (params.get('loai') === loai) return;
-    params.set('loai', loai);
-  } else {
-    if (!params.has('loai')) return;
-    params.delete('loai');
-  }
+  params.delete('loai');
+  if (loai === 'all') params.delete('nhom');
+  else params.set('nhom', loai);
   const qs = params.toString();
   const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
   window.history.replaceState(window.history.state, '', next);
@@ -72,7 +67,7 @@ export default function TrangLoTrinhV2({
     ghiLoaiLenUrl(next);
   }, []);
 
-  const all = useMemo(() => [...role, ...skill], [role, skill]);
+  const all = useMemo(() => [...role, ...skill].map((r) => theoNgonNgu(r, lang)), [role, skill, lang]);
 
   const thongKeTong = useMemo(
     () => ({
@@ -97,55 +92,22 @@ export default function TrangLoTrinhV2({
   );
 
   const timGon = tim.trim();
-  const tuKhoa = useMemo(() => chuanHoaTim(timGon), [timGon]);
-  const coTim = tuKhoa.length > 0;
+  const coTim = timGon.length > 0;
 
-  const locDanhSach = useCallback(
-    (ds: RoadmapListItemT[]) => {
-      if (!tuKhoa) return ds;
-      return ds.filter((r) =>
-        chuanHoaTim(`${r.title} ${r.slug} ${r.description ?? ''}`).includes(tuKhoa),
-      );
-    },
-    [tuKhoa],
+  const nhomTatCa = useMemo(() => chiaNhom(all), [all]);
+  const nhomHienThi = useMemo(
+    () => chiaNhom(all.filter((r) => khopTim(r, timGon))).filter((n) => tab === 'all' || n.id === tab),
+    [all, timGon, tab],
   );
-
-  const roleLoc = useMemo(
-    () => (tab === 'skill' ? [] : locDanhSach(role)),
-    [tab, role, locDanhSach],
-  );
-  const skillLoc = useMemo(
-    () => (tab === 'role' ? [] : locDanhSach(skill)),
-    [tab, skill, locDanhSach],
-  );
-  const tongKhop = roleLoc.length + skillLoc.length;
+  const tongKhop = nhomHienThi.reduce((a, n) => a + n.items.length, 0);
+  const goiY = useMemo(() => goiYBatDau(all), [all]);
 
   const tabItems = useMemo<readonly TabItem<LoaiLoTrinh>[]>(
     () => [
       { id: 'all', label: c.tabTatCa, count: all.length },
-      { id: 'role', label: c.tabVaiTro, count: role.length },
-      { id: 'skill', label: c.tabKyNang, count: skill.length },
+      ...nhomTatCa.map((n) => ({ id: n.id, label: c.nhom[n.id].tab, count: n.items.length })),
     ],
-    [c.tabTatCa, c.tabVaiTro, c.tabKyNang, all.length, role.length, skill.length],
-  );
-
-  const nhomHienThi = useMemo(
-    () =>
-      [
-        {
-          id: 'role' as const,
-          tieuDe: c.mucVaiTro,
-          phuDe: c.mucVaiTroPhu,
-          items: roleLoc,
-        },
-        {
-          id: 'skill' as const,
-          tieuDe: c.mucKyNang,
-          phuDe: c.mucKyNangPhu,
-          items: skillLoc,
-        },
-      ].filter((nhom) => nhom.items.length > 0),
-    [c.mucVaiTro, c.mucVaiTroPhu, c.mucKyNang, c.mucKyNangPhu, roleLoc, skillLoc],
+    [c, all.length, nhomTatCa],
   );
 
   return (
@@ -174,6 +136,8 @@ export default function TrangLoTrinhV2({
           </section>
         ) : null}
 
+        <ToanCanh ds={all} loading={loading} lang={lang} />
+
         {loading ? (
           <KhungChoLoTrinhV2 c={c} />
         ) : all.length === 0 ? (
@@ -186,8 +150,32 @@ export default function TrangLoTrinhV2({
           </main>
         ) : (
           <>
-            <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
-              <div className="relative min-w-0 flex-1 sm:min-w-[240px] sm:max-w-md">
+            {goiY.length > 0 && !coTim && tab === 'all' ? (
+              <section aria-labelledby="roadmap-bat-dau" className="mt-8">
+                <h2 id="roadmap-bat-dau" className="font-ct-heading text-ct-h3 font-semibold text-ct-text">
+                  {c.batDauTuDau}
+                </h2>
+                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
+                  {goiY.map(({ id, r }) => (
+                    <li key={id} className="min-w-0">
+                      <Link
+                        href={`/roadmap/${r.slug}`}
+                        className="group ct-anim ct-focus flex h-full min-h-16 flex-col justify-between gap-2 rounded-ct-lg border border-ct-border bg-ct-surface px-3.5 py-3 transition-[border-color,box-shadow] duration-[120ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-1"
+                      >
+                        <span className="text-ct-sm text-ct-text-2">{c.goiY[id].hoi}</span>
+                        <span className="inline-flex items-start gap-1.5 text-ct-sm font-semibold text-ct-accent-text">
+                          <span className="min-w-0">{r.title}</span>
+                          <ArrowRight size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
+              <div className="relative min-w-0 flex-1 sm:max-w-md lg:min-w-[220px]">
                 <label htmlFor={searchId} className="sr-only">
                   {c.timKiemNhan}
                 </label>
@@ -222,14 +210,16 @@ export default function TrangLoTrinhV2({
                 ) : null}
               </div>
 
+              <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
               <Tabs
                 items={tabItems}
                 value={tab}
                 onChange={chonTab}
                 size="md"
                 ariaLabel={c.nhomTabAria}
-                className="flex w-full max-lg:p-0.5 max-lg:[&>[role=tab]]:h-10 max-sm:[&>[role=tab]]:gap-1 max-sm:[&>[role=tab]]:px-2 max-sm:[&>[role=tab]]:text-ct-xs [&>[role=tab]]:flex-1 sm:inline-flex sm:w-auto sm:[&>[role=tab]]:flex-initial"
+                className="w-max max-lg:p-0.5 [&>[role=tab]]:shrink-0 max-lg:[&>[role=tab]]:h-10"
               />
+              </div>
             </div>
 
             <p
@@ -265,12 +255,12 @@ export default function TrangLoTrinhV2({
                           id={`muc-lo-trinh-${nhom.id}`}
                           className="font-ct-heading text-ct-h2 font-semibold text-ct-text"
                         >
-                          {nhom.tieuDe}{' '}
+                          {c.nhom[nhom.id].ten}{' '}
                           <span className="font-normal tabular-nums text-ct-text-3">
                             · {dinhSo(nhom.items.length, lang)}
                           </span>
                         </h2>
-                        <p className="mt-1 text-ct-sm text-ct-text-2">{nhom.phuDe}</p>
+                        <p className="mt-1 text-ct-sm text-ct-text-2">{c.nhom[nhom.id].phu}</p>
                       </div>
 
                       <ul className={LUOI_THE}>

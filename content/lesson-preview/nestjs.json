@@ -1,0 +1,523 @@
+{
+ "khoa": "nestjs",
+ "bai": {
+  "nst-7-5-throttler-helmet": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Chặn yêu cầu quá nhiều chỉ cần ba dòng. Khó là đếm cho đúng: đứng sau proxy, địa chỉ IP bạn thấy là của ai?",
+    "moXe": {
+     "nhan": "Đọc phản hồi",
+     "tieuDe": "Đọc phản hồi lúc bị chặn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Yêu cầu thứ tư",
+         "mau": [
+          {
+           "v": "",
+           "t": "GET "
+          },
+          {
+           "v": "tu",
+           "t": "/rooms"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "nh",
+           "t": "#3"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ca",
+           "t": "limit"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "remaining"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "reset"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "60"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "retry-after"
+          },
+          {
+           "v": "",
+           "t": "=-\nGET "
+          },
+          {
+           "v": "tu",
+           "t": "/rooms"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "nh",
+           "t": "#4"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "xa",
+           "t": "429"
+          },
+          {
+           "v": "",
+           "t": "  limit=- remaining=- reset=- "
+          },
+          {
+           "v": "ca",
+           "t": "retry-after"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "60"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "remaining",
+           "nghia": "Còn mấy lượt. Khách tử tế nhìn số này để tự chậm lại."
+          },
+          {
+           "v": "xa",
+           "t": "429",
+           "nghia": "Quá giới hạn."
+          },
+          {
+           "v": "ca",
+           "t": "retry-after",
+           "nghia": "Chờ chừng ấy giây rồi thử lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Kẻ xấu làm người thật bị chặn",
+     "gioiThieu": "Chưa đặt `trust proxy`, mọi kết nối trông như tới từ nginx.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "x",
+         "ten": "Kẻ tấn công",
+         "phu": "5.6.7.8"
+        },
+        {
+         "id": "n",
+         "ten": "Người thật",
+         "phu": "9.9.9.9"
+        },
+        {
+         "id": "app",
+         "ten": "NestJS",
+         "phu": "một xô chung",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "lần 1",
+         "ketQua": "duoc",
+         "dong": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.1) → 200"
+        },
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "lần 2",
+         "ketQua": "duoc",
+         "dong": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.2) → 200"
+        },
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "lần 3",
+         "ketQua": "duoc",
+         "dong": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.3) → 200"
+        },
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "lần 4",
+         "ketQua": "hong",
+         "dong": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.4) → 429"
+        },
+        {
+         "tu": "n",
+         "den": "app",
+         "nhan": "lần đầu",
+         "ketQua": "hong",
+         "dong": "người thật  9.9.9.9                → 429",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Đặt `trust proxy` bằng đúng số proxy bạn chạy. Đặt `true` thì kẻ tấn công tự chọn IP mới cho từng yêu cầu."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hai bản ứng dụng, mỗi bản cho 3 yêu cầu mỗi phút. Khách thật sự được mấy?",
+      "dapAn": [
+       "3",
+       "6",
+       "Không giới hạn"
+      ],
+      "dung": 1,
+      "vi": "Kho đếm mặc định nằm trong từng tiến trình. Muốn đếm chung thì dùng Redis."
+     },
+     {
+      "hoi": "Botnet dò mật khẩu, mỗi IP thử vài lần. Đếm theo gì?",
+      "dapAn": [
+       "IP",
+       "Email của tài khoản bị dò",
+       "Trình duyệt"
+      ],
+      "dung": 1,
+      "vi": "Đếm theo IP thì cả bảy lần đoán đều lọt. Cái giá: chủ tài khoản cũng có thể bị khoá."
+     },
+     {
+      "hoi": "Đặt `trust proxy` là `true` cho ứng dụng mở ra Internet. Hỏng ở đâu?",
+      "dapAn": [
+       "Chậm hơn",
+       "Kẻ tấn công tự viết `X-Forwarded-For` và lọt hết",
+       "Mất cookie"
+      ],
+      "dung": 1,
+      "vi": "Mục bên trái nhất do khách tự ghi, không tin được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Blocking too many requests takes three lines. Counting them properly is the hard part: behind a proxy, whose IP address are you looking at?",
+    "moXe": {
+     "nhan": "Read the response",
+     "tieuDe": "The response at the moment you are blocked",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The fourth request",
+         "mau": [
+          {
+           "v": "",
+           "t": "GET "
+          },
+          {
+           "v": "tu",
+           "t": "/rooms"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "nh",
+           "t": "#3"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ca",
+           "t": "limit"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "remaining"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "reset"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "60"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "retry-after"
+          },
+          {
+           "v": "",
+           "t": "=-\nGET "
+          },
+          {
+           "v": "tu",
+           "t": "/rooms"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "nh",
+           "t": "#4"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "xa",
+           "t": "429"
+          },
+          {
+           "v": "",
+           "t": "  limit=- remaining=- reset=- "
+          },
+          {
+           "v": "ca",
+           "t": "retry-after"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "60"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "remaining",
+           "nghia": "How many you have left. A polite client watches this number and slows down."
+          },
+          {
+           "v": "xa",
+           "t": "429",
+           "nghia": "Over the limit."
+          },
+          {
+           "v": "ca",
+           "t": "retry-after",
+           "nghia": "Wait this many seconds, then try again."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "An attacker gets a real user blocked",
+     "gioiThieu": "`trust proxy` is not set, so every connection seems to come from nginx. The lab prints this output in Vietnamese; it is translated here.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "x",
+         "ten": "Attacker",
+         "phu": "5.6.7.8"
+        },
+        {
+         "id": "n",
+         "ten": "Real user",
+         "phu": "9.9.9.9"
+        },
+        {
+         "id": "app",
+         "ten": "NestJS",
+         "phu": "one shared bucket",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "1st try",
+         "ketQua": "duoc",
+         "dong": "attacker 5.6.7.8 (forged XFF 10.0.0.1) → 200"
+        },
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "2nd try",
+         "ketQua": "duoc",
+         "dong": "attacker 5.6.7.8 (forged XFF 10.0.0.2) → 200"
+        },
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "3rd try",
+         "ketQua": "duoc",
+         "dong": "attacker 5.6.7.8 (forged XFF 10.0.0.3) → 200"
+        },
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "4th try",
+         "ketQua": "hong",
+         "dong": "attacker 5.6.7.8 (forged XFF 10.0.0.4) → 429"
+        },
+        {
+         "tu": "n",
+         "den": "app",
+         "nhan": "1st request",
+         "ketQua": "hong",
+         "dong": "real user  9.9.9.9                → 429",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Set `trust proxy` to exactly the number of proxies you run. Set it to `true` and the attacker picks a new IP for every request."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Two copies of the app each allow 3 requests a minute. How many does a client really get?",
+      "dapAn": [
+       "3",
+       "6",
+       "No limit"
+      ],
+      "dung": 1,
+      "vi": "By default each process keeps its own counters. To count together, use Redis."
+     },
+     {
+      "hoi": "A botnet guesses passwords, a few tries per IP. What do you count by?",
+      "dapAn": [
+       "IP",
+       "The email of the account under attack",
+       "The browser"
+      ],
+      "dung": 1,
+      "vi": "Counting by IP lets all seven guesses through. The price: the account's real owner can get locked out too."
+     },
+     {
+      "hoi": "`trust proxy` is `true` on an application open to the Internet. What goes wrong?",
+      "dapAn": [
+       "It is slower",
+       "The attacker writes `X-Forwarded-For` themselves and is never blocked",
+       "Cookies are lost"
+      ],
+      "dung": 1,
+      "vi": "The leftmost entry is written by the client, so you cannot trust it."
+     }
+    ],
+    "dichTu": {
+     "attacker 5.6.7.8 (forged XFF 10.0.0.1) → 200": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.1) → 200",
+     "attacker 5.6.7.8 (forged XFF 10.0.0.2) → 200": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.2) → 200",
+     "attacker 5.6.7.8 (forged XFF 10.0.0.3) → 200": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.3) → 200",
+     "attacker 5.6.7.8 (forged XFF 10.0.0.4) → 429": "kẻ tấn công 5.6.7.8 (giả XFF 10.0.0.4) → 429",
+     "real user  9.9.9.9                → 429": "người thật  9.9.9.9                → 429"
+    }
+   }
+  }
+ }
+}

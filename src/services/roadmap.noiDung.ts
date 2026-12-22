@@ -22,6 +22,8 @@ export interface BaiHocLienKet {
   ten: string;
   /** Tên khoá / nguồn hiển thị phụ ("Khoá React · Chương 2", "Xưởng mô phỏng"…). */
   nguon?: string;
+  /** Bản tiếng Anh, thêm lúc trả API (roadmap.en.ts) — không lưu trong tệp nội dung. */
+  tenEn?: string; nguonEn?: string;
   kieu: KieuBai;
   /** Môn trường (Academy) hay khoá Courses — để hiện nhãn. */
   academy?: boolean;

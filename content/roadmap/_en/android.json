@@ -1,0 +1,644 @@
+{
+ "_": {
+  "ten": "Android",
+  "moTa": "The full Android path: choosing a language, foundations (Git, DSA, Gradle), app components, UI and navigation, architecture (MVVM), storage, networking and async, common services (Firebase, Maps), dependency injection, testing and debugging, and release."
+ },
+ "_chang": {
+  "Chọn ngôn ngữ": {
+   "ten": "Choosing a Language",
+   "tenNgan": "Choosing a Language"
+  },
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "App Components": {
+   "ten": "App Components",
+   "tenNgan": "App Components"
+  },
+  "Giao diện & Điều hướng": {
+   "ten": "UI & Navigation",
+   "tenNgan": "UI & Navigation"
+  },
+  "Kiến trúc & Design Pattern": {
+   "ten": "Architecture & Design Patterns",
+   "tenNgan": "Architecture & Patterns"
+  },
+  "Lưu trữ": {
+   "ten": "Storage",
+   "tenNgan": "Storage"
+  },
+  "Mạng & Bất đồng bộ": {
+   "ten": "Networking & Async",
+   "tenNgan": "Networking & Async"
+  },
+  "Dịch vụ phổ biến": {
+   "ten": "Common Services",
+   "tenNgan": "Common Services"
+  },
+  "Dependency Injection": {
+   "ten": "Dependency Injection",
+   "tenNgan": "Dependency Injection"
+  },
+  "Testing & Debug": {
+   "ten": "Testing & Debug",
+   "tenNgan": "Testing & Debug"
+  },
+  "Phát hành": {
+   "ten": "Release",
+   "tenNgan": "Release"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Chọn ngôn ngữ › Kotlin": {
+  "ten": "Kotlin",
+  "moTa": "Android's official language, with null safety, coroutines and concise syntax."
+ },
+ "Chọn ngôn ngữ › Java": {
+  "ten": "Java",
+  "moTa": "The older language. Many long-lived Android codebases still use Java."
+ },
+ "Chọn ngôn ngữ › Tổng quan chọn ngôn ngữ lập trình": {
+  "ten": "Choosing a Programming Language: Overview",
+  "moTa": "Pick your main language for Android development: Kotlin is the modern choice Google encourages, and Java is the traditional language with a rich ecosystem. This decision affects the rest of your learning path."
+ },
+ "Chọn ngôn ngữ › Kotlin — Ngôn ngữ chính thức": {
+  "ten": "Kotlin: The Official Language",
+  "moTa": "Choose Kotlin as your main language when you start learning Android: concise syntax, null safety, full Java interoperability, and the official language Google recommends for modern Android development."
+ },
+ "Chọn ngôn ngữ › Java — Ngôn ngữ truyền thống": {
+  "ten": "Java: The Traditional Language",
+  "moTa": "Choose Java when you need to maintain an older Android project, work with legacy code, or understand the foundation Android was built on. Java has rich documentation and libraries."
+ },
+ "Chọn ngôn ngữ › Kiến thức cơ bản về lập trình": {
+  "ten": "Programming Basics",
+  "moTa": "Master the basic programming concepts: variables and data types, loops, conditions, functions, and debugging simple errors. This is the prerequisite before you learn any programming language."
+ },
+ "Chọn ngôn ngữ › Chọn ngôn ngữ lập trình": {
+  "ten": "Choosing a Programming Language",
+  "moTa": "Pick the language to start learning Android with. Kotlin is the official language Google encourages, with modern, concise syntax. Java is the traditional language and is still common in legacy projects."
+ },
+ "Chọn ngôn ngữ › Chọn ngôn ngữ lập trình Android": {
+  "ten": "Choosing a Language for Android",
+  "moTa": "Android supports two main languages: Kotlin (official, recommended by Google since 2019) and Java (the traditional language with a wide community). Choose based on your current programming background and career goals."
+ },
+ "Chọn ngôn ngữ › Thực hành chặng: Chọn ngôn ngữ": {
+  "ten": "Stage Practice: Choosing a Language",
+  "moTa": "You can do the main work of the \"Choosing a Language\" stage on your own."
+ },
+ "Chọn ngôn ngữ › Kiểm tra chặng: Chọn ngôn ngữ": {
+  "ten": "Stage Check: Choosing a Language",
+  "moTa": "You know which parts of \"Choosing a Language\" you have mastered and which to revisit."
+ },
+ "Nền tảng › Android Studio & Gradle": {
+  "ten": "Android Studio & Gradle",
+  "moTa": "The official IDE, the Gradle build system, project structure and the emulator."
+ },
+ "Nền tảng › Git & Version Control": {
+  "ten": "Git & Version Control",
+  "moTa": "Source code management, required in every software project."
+ },
+ "Nền tảng › Data Structures & Algorithms": {
+  "ten": "Data Structures & Algorithms",
+  "moTa": "The algorithmic thinking foundation for Android interviews."
+ },
+ "Nền tảng › Hệ thống build Gradle": {
+  "ten": "The Gradle Build System",
+  "moTa": "Understand how Gradle manages the build, declares dependencies, creates tasks and configures build variants. Gradle is indispensable when you debug, build a release or customize how your app compiles."
+ },
+ "Nền tảng › Bảo mật ứng dụng Android": {
+  "ten": "Android App Security",
+  "moTa": "How to protect your app: encrypt preferences with EncryptedSharedPreferences, secure the network with TLS, use ProGuard/R8 to obfuscate code, and declare a Network Security Config. Never store sensitive data in a public location."
+ },
+ "Nền tảng › Android Studio (IDE)": {
+  "ten": "Android Studio (IDE)",
+  "moTa": "Android Studio is Google's official IDE for Android development, with a built-in code editor, emulator, profiler and build tools. Every Android developer needs to be fluent in it as their daily working environment."
+ },
+ "Nền tảng › Gradle — Hệ thống build": {
+  "ten": "Gradle: The Build System",
+  "moTa": "Gradle is the build automation system Android Studio uses to compile code, manage dependencies and package APK/AAB files. Understanding the structure of build.gradle and dependencies is required for Android development."
+ },
+ "Nền tảng › Tạo ứng dụng Hello World đầu tiên": {
+  "ten": "Creating Your First Hello World App",
+  "moTa": "Create the simplest possible Android app, one that shows the text \"Hello World\". It teaches you the project folder structure, how to run on an emulator or device, and the basic Android development workflow."
+ },
+ "Nền tảng › GitHub": {
+  "ten": "GitHub",
+  "moTa": "GitHub is the world's largest source code hosting platform and uses Git for version control. It supports public and private repositories, pull requests, code review and GitHub Actions to automate CI/CD."
+ },
+ "Nền tảng › Bitbucket": {
+  "ten": "Bitbucket",
+  "moTa": "Bitbucket is Atlassian's Git platform, deeply integrated with Jira, Trello and Confluence. It fits when your team already uses the Atlassian ecosystem and wants source code in the same system as project management."
+ },
+ "Nền tảng › GitLab": {
+  "ten": "GitLab",
+  "moTa": "GitLab is a DevOps platform that combines CI/CD, a container registry, security scanning and source code management in one product. It fits when you want an all-in-one solution instead of combining many separate tools."
+ },
+ "Nền tảng › Gradle là gì và cách sử dụng": {
+  "ten": "What Gradle Is and How to Use It",
+  "moTa": "Gradle is the build automation system for Android projects. It manages dependencies and build configuration. Most Android projects use Gradle instead of Ant or Maven."
+ },
+ "Nền tảng › Nền tảng lập trình cơ bản": {
+  "ten": "Programming Fundamentals",
+  "moTa": "Master the basic programming concepts (variables, data types, control structures, functions, object-oriented programming) before you start Android development. This is general knowledge that applies to every programming language."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "App Components › Activity & Lifecycle": {
+  "ten": "Activity & Lifecycle",
+  "moTa": "The screen lifecycle (onCreate to onDestroy) and the back stack."
+ },
+ "App Components › Intent (Explicit/Implicit) & Intent Filters": {
+  "ten": "Intent (Explicit/Implicit) & Intent Filters",
+  "moTa": "Open another screen or app, pass data, and declare which intents your app handles."
+ },
+ "App Components › Services & Broadcast Receiver": {
+  "ten": "Services & Broadcast Receiver",
+  "moTa": "Run background tasks without a UI, and listen for system-wide events across the app."
+ },
+ "App Components › Content Provider": {
+  "ten": "Content Provider",
+  "moTa": "Share structured data between apps (contacts, media and so on)."
+ },
+ "App Components › Tổng quan App Components": {
+  "ten": "App Components Overview",
+  "moTa": "Learn Activity, Service, BroadcastReceiver and ContentProvider, the four core components every Android app is built from. Understanding their roles and how they interact gives you the overall architecture of the system."
+ },
+ "App Components › BroadcastReceiver": {
+  "ten": "BroadcastReceiver",
+  "moTa": "A BroadcastReceiver lets an app listen for system events (low battery, network change) or send and receive events between apps. Register it in the manifest (implicit) or with context.registerReceiver() (dynamic). For foreground-only receivers use LocalBroadcastManager (now deprecated, replaced by Flow or an event bus)."
+ },
+ "App Components › Services": {
+  "ten": "Services",
+  "moTa": "A Service runs long tasks in the background without a UI. Know the types: Started Service (starts and then runs on its own), Bound Service (tied to a component's lifecycle) and Foreground Service (runs in the background with a persistent notification, required since Android 9). IntentService and JobIntentService are deprecated; use WorkManager or coroutines."
+ },
+ "App Components › RecyclerView — Danh sách cuộn hiệu năng cao": {
+  "ten": "RecyclerView: High-Performance Scrolling Lists",
+  "moTa": "RecyclerView is the component for showing scrolling lists efficiently by reusing views, which saves memory with long lists or large data sets."
+ },
+ "App Components › Thực hành chặng: App Components": {
+  "ten": "Stage Practice: App Components",
+  "moTa": "You can do the main work of the \"App Components\" stage on your own."
+ },
+ "App Components › Kiểm tra chặng: App Components": {
+  "ten": "Stage Check: App Components",
+  "moTa": "You know which parts of \"App Components\" you have mastered and which to revisit."
+ },
+ "Giao diện & Điều hướng › Jetpack Compose": {
+  "ten": "Jetpack Compose",
+  "moTa": "Modern declarative UI that replaces XML, and Google's latest recommended standard."
+ },
+ "Giao diện & Điều hướng › Navigation Component": {
+  "ten": "Navigation Component",
+  "moTa": "Navigate between many screens, pass arguments and handle deep links."
+ },
+ "Giao diện & Điều hướng › Material Design 3": {
+  "ten": "Material Design 3",
+  "moTa": "Google's official design system: components, themes and dynamic color."
+ },
+ "Giao diện & Điều hướng › RecyclerView / Fragments": {
+  "ten": "RecyclerView / Fragments",
+  "moTa": "High-performance lists and reusable UI modules (the older XML style, still common in many projects)."
+ },
+ "Giao diện & Điều hướng › State Changes (Thay đổi trạng thái)": {
+  "ten": "State Changes",
+  "moTa": "Handle situations where state changes, such as screen rotation, a language change or multi-window mode. Learn how an Activity or Fragment saves and restores state through onSaveInstanceState and a ViewModel to avoid losing data."
+ },
+ "Giao diện & Điều hướng › Tasks & Back Stack": {
+  "ten": "Tasks & Back Stack",
+  "moTa": "Understand how Android manages tasks, which are sets of activities, in the back stack. Know the Intent flags such as FLAG_ACTIVITY_NEW_TASK and FLAG_ACTIVITY_CLEAR_TOP, and launchMode, to control navigation flow precisely."
+ },
+ "Giao diện & Điều hướng › Scaffold — khung màn hình ứng dụng": {
+  "ten": "Scaffold: The App Screen Frame",
+  "moTa": "Scaffold provides a standard screen frame with a TopAppBar, BottomBar and FAB. Knowing Scaffold lets you build a UI that is consistent with Material Design 3 without managing complex layout state yourself."
+ },
+ "Giao diện & Điều hướng › Column và Row — bố cục tuyến tính": {
+  "ten": "Column and Row: Linear Layouts",
+  "moTa": "Column stacks elements vertically and Row horizontally. They are the two most basic composables in Compose, and almost every UI is built from them together with modifiers such as Arrangement, Alignment and padding."
+ },
+ "Giao diện & Điều hướng › ConstraintLayout trong Compose": {
+  "ten": "ConstraintLayout in Compose",
+  "moTa": "ConstraintLayout lets you set position constraints between elements relative to each other, like XML but in Kotlin code. Use it when Column and Row are not flexible enough for a complex layout and you want to avoid deep nesting."
+ },
+ "Giao diện & Điều hướng › TextField — ô nhập liệu": {
+  "ten": "TextField: Text Input",
+  "moTa": "A TextField lets users enter and edit text. Compose has OutlinedTextField and BasicTextField, with support for error states, hints, prefixes and suffixes, and keyboard options. It is the foundation of every input form."
+ },
+ "Giao diện & Điều hướng › Button — nút bấm và các biến thể": {
+  "ten": "Button and Its Variants",
+  "moTa": "A Button is the most basic interactive element. Compose offers variants such as FilledButton, OutlinedButton, TextButton and IconButton, each suited to a different context. Handling onClick and the enabled/disabled state is essential."
+ },
+ "Giao diện & Điều hướng › Card — thẻ hiển thị nội dung": {
+  "ten": "Card: Content Cards",
+  "moTa": "A Card is a Surface with rounded corners and elevation that can be tapped. Use it to group related content (image, title, description) into one unit, common in product lists, news and user profiles."
+ },
+ "Giao diện & Điều hướng › BottomSheet — tấm trượt từ dưới lên": {
+  "ten": "BottomSheet: A Panel That Slides Up",
+  "moTa": "A BottomSheet slides up from the bottom edge of the screen and holds extra content without covering the whole UI. Compose supports ModalBottomSheet and StandardBottomSheet, with flexible expanded, partial and hidden states."
+ },
+ "Giao diện & Điều hướng › Dialog và AlertDialog": {
+  "ten": "Dialog and AlertDialog",
+  "moTa": "A Dialog shows content over the current UI and asks the user to act or confirm before continuing. AlertDialog is the most common form, with a title, message and action buttons, suited to delete confirmations, warnings or errors."
+ },
+ "Giao diện & Điều hướng › TabRow — thanh tab chuyển nội dung": {
+  "ten": "TabRow: Tabs That Switch Content",
+  "moTa": "TabRow combined with Tab creates a tab bar that switches content by page, similar to ViewPager2. Use it when you have 2 to 5 peer content sections (for example Home, Trending, Search), so users navigate quickly without changing screens."
+ },
+ "Giao diện & Điều hướng › Icon — biểu tượng trong giao diện": {
+  "ten": "Icon: Icons in the UI",
+  "moTa": "An Icon in Compose shows an icon from the Material Icons set (or a custom set) at any size and color. Combine it with IconButton to make an icon button, or place it in a Button, ListItem or TopAppBar. Learn tint and contentDescription so it displays correctly and supports accessibility."
+ },
+ "Giao diện & Điều hướng › RecyclerView — danh sách hiệu suất cao": {
+  "ten": "RecyclerView: High-Performance Lists",
+  "moTa": "RecyclerView shows large lists with view pooling, which optimizes memory and speed. Unlike ListView, it requires a ViewHolder and supports custom layout managers, item animators and DiffUtil. You need this skill when you work with older or XML-based Android projects."
+ },
+ "Giao diện & Điều hướng › App Shortcuts — lối tắt ứng dụng": {
+  "ten": "App Shortcuts",
+  "moTa": "App shortcuts give users quick access to a specific function of your app straight from the home screen (Android 7.1+). Static shortcuts are declared in XML and dynamic shortcuts are created at runtime depending on context. Knowing how to create and handle them improves the user experience."
+ },
+ "Giao diện & Điều hướng › Navigation Component — điều hướng giữa màn hình": {
+  "ten": "Navigation Component: Moving Between Screens",
+  "moTa": "The Navigation Component manages navigation between destinations (Fragments or Composables) through a NavHost and a declared NavGraph. It supports deep links, type-safe arguments through Safe Args, transition animations and synchronized bottom navigation. It is the standard for modern Android navigation."
+ },
+ "Giao diện & Điều hướng › Giao diện & Điều hướng trong Compose": {
+  "ten": "UI and Navigation in Compose",
+  "moTa": "The basic UI structure in Jetpack Compose uses Row (horizontal), Column (vertical), Box (stacked layers) and Surface (background). Knowing how to combine them to build any complex layout is the foundation of declarative UI programming."
+ },
+ "Giao diện & Điều hướng › LazyColumn & LazyRow": {
+  "ten": "LazyColumn & LazyRow",
+  "moTa": "LazyColumn and LazyRow show large lists without loading every item at once; they render only the items in the viewport. Compared with RecyclerView, they remove a lot of boilerplate and have built-in animations."
+ },
+ "Giao diện & Điều hướng › ConstraintLayout": {
+  "ten": "ConstraintLayout",
+  "moTa": "ConstraintLayout lets you place and connect views using constraints between elements or guidelines, instead of nesting many LinearLayouts. It is especially useful for responsive layouts across many screen sizes."
+ },
+ "Giao diện & Điều hướng › Navigation Drawer": {
+  "ten": "Navigation Drawer",
+  "moTa": "A navigation drawer is a common Material Design navigation pattern that shows the main menu in a panel sliding in from the left edge of the screen. In Compose use ModalNavigationDrawer; in XML use DrawerLayout with NavigationView."
+ },
+ "Giao diện & Điều hướng › Animations trong Android": {
+  "ten": "Animations in Android",
+  "moTa": "Android supports several kinds of animation: view animations (tween and frame), property animations (ObjectAnimator, ValueAnimator), the Transition framework and the Compose Animation APIs. Animation noticeably improves the user experience when you change screens or show and hide elements."
+ },
+ "Giao diện & Điều hướng › NavHost & Navigation Graph": {
+  "ten": "NavHost & Navigation Graph",
+  "moTa": "NavHost is the container that holds the destinations in the Navigation Component. Each destination is declared in the navigation graph with a route, arguments and actions. It supports deep linking, nested graphs and type-safe arguments through the SafeArgs plugin."
+ },
+ "Giao diện & Điều hướng › RecyclerView — Danh sách hiệu năng cao": {
+  "ten": "RecyclerView: High-Performance Lists",
+  "moTa": "RecyclerView displays large lists vertically or horizontally in a memory-efficient way, thanks to the ViewHolder pattern and view recycling. It is still common in traditional XML projects."
+ },
+ "Giao diện & Điều hướng › TextView — Hiển thị văn bản": {
+  "ten": "TextView: Displaying Text",
+  "moTa": "TextView is the most basic UI element in Android for showing static text. It supports a wide range of formatting: font, color, size, spans and styles."
+ },
+ "Giao diện & Điều hướng › ImageView — Hiển thị hình ảnh": {
+  "ten": "ImageView: Displaying Images",
+  "moTa": "ImageView is the XML layout element for showing an image from a resource or URL. You need it when you work on Android projects that use XML layouts instead of Jetpack Compose."
+ },
+ "Giao diện & Điều hướng › Navigation Component — Điều hướng màn hình": {
+  "ten": "Navigation Component: Moving Between Screens",
+  "moTa": "The Navigation Component manages navigation between destinations (screens) through a navigation graph. It supports deep links, transition animations and an automatic back stack. It is the standard approach to Android navigation."
+ },
+ "Giao diện & Điều hướng › RecyclerView — Hiển thị danh sách cuộn hiệu quả": {
+  "ten": "RecyclerView: Efficient Scrolling Lists",
+  "moTa": "RecyclerView is the Android component for showing large lists vertically or horizontally in a memory-efficient way, by recycling views that have scrolled off screen instead of creating new ones."
+ },
+ "Giao diện & Điều hướng › Thực hành chặng: Giao diện & Điều hướng": {
+  "ten": "Stage Practice: UI & Navigation",
+  "moTa": "You can do the main work of the \"UI & Navigation\" stage on your own."
+ },
+ "Giao diện & Điều hướng › Kiểm tra chặng: Giao diện & Điều hướng": {
+  "ten": "Stage Check: UI & Navigation",
+  "moTa": "You know which parts of \"UI & Navigation\" you have mastered and which to revisit."
+ },
+ "Kiến trúc & Design Pattern › ViewModel & State (MVVM)": {
+  "ten": "ViewModel & State (MVVM)",
+  "moTa": "Separate the UI from logic with StateFlow or LiveData, lifecycle-aware; the officially recommended architecture."
+ },
+ "Kiến trúc & Design Pattern › MVI / MVC / MVP": {
+  "ten": "MVI / MVC / MVP",
+  "moTa": "Alternative architectures to MVVM. MVI is used a lot with Compose and one-way state."
+ },
+ "Kiến trúc & Design Pattern › Repository Pattern": {
+  "ten": "Repository Pattern",
+  "moTa": "A middle layer that gathers data from many sources (local database and network) for the ViewModel."
+ },
+ "Kiến trúc & Design Pattern › Lập trình hướng đối tượng (OOP)": {
+  "ten": "Object-Oriented Programming (OOP)",
+  "moTa": "Master the principles of class, object, inheritance, polymorphism, encapsulation and abstraction. They are the thinking foundation for designing code that is organized and easy to maintain and extend in Android."
+ },
+ "Kiến trúc & Design Pattern › MVI (Model-View-Intent)": {
+  "ten": "MVI (Model-View-Intent)",
+  "moTa": "MVI is a pattern with one-way data flow: the View emits an Intent, a Processor handles the logic and produces a new State, and the UI updates from that State. State is immutable and each interaction creates a single Intent, so the app is predictable, easy to debug and its state is easy to test."
+ },
+ "Kiến trúc & Design Pattern › MVVM — kiến trúc ViewModel trung tâm": {
+  "ten": "MVVM: The ViewModel-Centered Architecture",
+  "moTa": "MVVM uses the ViewModel as the single source of truth for UI state, and it survives configuration changes. The View only observes state and holds no business logic. A clear split between the display layer and the logic layer makes the ViewModel easy to test and maintain."
+ },
+ "Kiến trúc & Design Pattern › MVP — Presenter điều khiển View": {
+  "ten": "MVP: The Presenter Drives the View",
+  "moTa": "MVP uses a Presenter that holds presentation logic and talks to the View through an interface. The View is passive and only displays what the Presenter tells it. It is less common in modern Android, but it is easy to understand, easy to migrate from older projects, and a stepping stone for comparing with MVVM."
+ },
+ "Kiến trúc & Design Pattern › MVC — Controller xử lý đầu vào người dùng": {
+  "ten": "MVC: The Controller Handles User Input",
+  "moTa": "MVC uses a Controller to receive user input and coordinate between the Model and the View. In Android, an Activity or Fragment often plays the Controller. Pure MVC is rarely used today, but understanding it shows why modern architecture patterns appeared and evolved."
+ },
+ "Kiến trúc & Design Pattern › Repository Pattern — tầng trừu tượng dữ liệu": {
+  "ten": "Repository Pattern: A Data Abstraction Layer",
+  "moTa": "A repository abstracts data sources by giving the rest of the app a clean API. It decides whether to fetch from the network or the database, applies caching when needed, and hides implementation details from the UI layer. It is the bridge between the ViewModel and data sources (Room, Retrofit, DataStore)."
+ },
+ "Kiến trúc & Design Pattern › Builder Pattern": {
+  "ten": "Builder Pattern",
+  "moTa": "Learn to build a complex object by setting each property explicitly, which avoids long constructors and ensures immutability."
+ },
+ "Kiến trúc & Design Pattern › Factory Pattern": {
+  "ten": "Factory Pattern",
+  "moTa": "Separate creation logic from the client by delegating to a factory class, so you can change the type of object created without editing client code."
+ },
+ "Kiến trúc & Design Pattern › Observer Pattern": {
+  "ten": "Observer Pattern",
+  "moTa": "An object automatically notifies its observers when its state changes. It is the foundation of LiveData and the reactive libraries in Android."
+ },
+ "Kiến trúc & Design Pattern › Clean Architecture": {
+  "ten": "Clean Architecture",
+  "moTa": "Clean Architecture splits an app into presentation, domain and data layers. Each layer depends only on the layer inside it, which makes each part easy to unit test and maintain over the long term."
+ },
+ "Kiến trúc & Design Pattern › Xác thực người dùng (Authentication)": {
+  "ten": "User Authentication",
+  "moTa": "Firebase Authentication offers quick email/password, Google and Facebook sign-in. OAuth2 and JWT fit when you integrate your own backend. Biometric authentication protects sensitive actions. Choosing the right method makes the app both secure and convenient for users."
+ },
+ "Kiến trúc & Design Pattern › remember / State trong Compose": {
+  "ten": "Remember / State in Compose",
+  "moTa": "The remember function keeps a value across recompositions without recreating it. State<T> creates an observable value; when it changes, Compose recomposes automatically. State hoisting (moving state up to the parent composable) is the key pattern for reuse and testing."
+ },
+ "Kiến trúc & Design Pattern › ViewModel State Management": {
+  "ten": "ViewModel State Management",
+  "moTa": "A ViewModel exposes state through StateFlow or Compose State with collectAsState(). collectAsStateWithLifecycle saves resources by collecting only while the UI is active. Separating UI state, domain state and data state keeps the architecture clear."
+ },
+ "Kiến trúc & Design Pattern › Side Effects trong Compose": {
+  "ten": "Side Effects in Compose",
+  "moTa": "Side effects are operations that must run outside recomposition: calling an API, showing a Snackbar, navigating. LaunchedEffect runs a coroutine when entering the composition, DisposableEffect cleans up on exit, and SideEffect syncs state with non-Compose state."
+ },
+ "Kiến trúc & Design Pattern › Clean Architecture — Kiến trúc phân lớp": {
+  "ten": "Clean Architecture: A Layered Architecture",
+  "moTa": "Clean Architecture organizes code into layers (Presentation, Domain, Data) under the Dependency Rule: inner layers do not depend on outer layers. It fits large apps that need easy testing and long-term maintenance."
+ },
+ "Kiến trúc & Design Pattern › Lập trình hướng đối tượng (OOP) cơ bản": {
+  "ten": "Object-Oriented Programming (OOP) Basics",
+  "moTa": "Master the 4 OOP principles: encapsulation, inheritance, polymorphism and abstraction. OOP is the foundation for understanding Android architecture and design patterns."
+ },
+ "Kiến trúc & Design Pattern › Thực hành chặng: Kiến trúc & Design Pattern": {
+  "ten": "Stage Practice: Architecture & Patterns",
+  "moTa": "You can do the main work of the \"Architecture & Patterns\" stage on your own."
+ },
+ "Kiến trúc & Design Pattern › Kiểm tra chặng: Kiến trúc & Design Pattern": {
+  "ten": "Stage Check: Architecture & Patterns",
+  "moTa": "You know which parts of \"Architecture & Patterns\" you have mastered and which to revisit."
+ },
+ "Lưu trữ › Room Database": {
+  "ten": "Room Database",
+  "moTa": "The official SQLite ORM, with DAOs, migrations and type-safe queries."
+ },
+ "Lưu trữ › DataStore / SharedPreferences": {
+  "ten": "DataStore / SharedPreferences",
+  "moTa": "Store settings and small data. DataStore (newer, async) replaces SharedPreferences (older, sync)."
+ },
+ "Lưu trữ › Firestore / File System": {
+  "ten": "Firestore / File System",
+  "moTa": "Firestore is Firebase's real-time cloud NoSQL database. The file system stores files locally and directly."
+ },
+ "Lưu trữ › SharedPreferences": {
+  "ten": "SharedPreferences",
+  "moTa": "SharedPreferences stores key-value pairs for small data such as user settings and toggle states. Use apply() for async writes or commit() when you need a synchronous result."
+ },
+ "Lưu trữ › DataStore": {
+  "ten": "DataStore",
+  "moTa": "DataStore replaces SharedPreferences with a reactive API based on coroutines and Flow. It supports Preferences DataStore (key-value) and Proto DataStore (a typed schema through Protocol Buffers)."
+ },
+ "Lưu trữ › File System": {
+  "ten": "File System",
+  "moTa": "Use Context.getFilesDir() for private files, getExternalFilesDir() for files in shared external storage, and Scoped Storage to comply with permissions on Android 10+."
+ },
+ "Lưu trữ › Firestore & Cloud Storage": {
+  "ten": "Firestore & Cloud Storage",
+  "moTa": "Cloud Firestore stores NoSQL data in real time and syncs offline automatically. Cloud Storage holds large files, with security rules that control access based on Firebase Auth."
+ },
+ "Lưu trữ › Box Cloud Storage": {
+  "ten": "Box Cloud Storage",
+  "moTa": "Box is an enterprise cloud storage platform that provides an SDK to integrate into Android apps. It fits when your app needs to access and manage files in Box Enterprise Storage."
+ },
+ "Lưu trữ › Thực hành chặng: Lưu trữ": {
+  "ten": "Stage Practice: Storage",
+  "moTa": "You can do the main work of the \"Storage\" stage on your own."
+ },
+ "Lưu trữ › Kiểm tra chặng: Lưu trữ": {
+  "ten": "Stage Check: Storage",
+  "moTa": "You know which parts of \"Storage\" you have mastered and which to revisit."
+ },
+ "Mạng & Bất đồng bộ › Coroutines & Flow": {
+  "ten": "Coroutines & Flow",
+  "moTa": "Kotlin's standard approach to async work. Flow is a reactive data stream."
+ },
+ "Mạng & Bất đồng bộ › Retrofit & OkHttp": {
+  "ten": "Retrofit & OkHttp",
+  "moTa": "Call REST APIs in a type-safe way (Retrofit) on top of the OkHttp HTTP client."
+ },
+ "Mạng & Bất đồng bộ › WorkManager": {
+  "ten": "WorkManager",
+  "moTa": "Schedule background work that is guaranteed to run even if the app is killed or the device restarts."
+ },
+ "Mạng & Bất đồng bộ › RxJava/RxKotlin": {
+  "ten": "RxJava/RxKotlin",
+  "moTa": "Reactive Extensions, an older approach than Flow that you still find in long-lived codebases."
+ },
+ "Mạng & Bất đồng bộ › LiveData": {
+  "ten": "LiveData",
+  "moTa": "Understand how LiveData holds data and emits it only to observers in the STARTED or RESUMED state, and unregisters automatically when destroyed to avoid memory leaks."
+ },
+ "Mạng & Bất đồng bộ › Asynchronism": {
+  "ten": "Asynchronism",
+  "moTa": "Tell the async models apart: callbacks, Promise/Future, coroutines and reactive streams. This is the foundation for choosing the right tool for each Android problem."
+ },
+ "Mạng & Bất đồng bộ › Threads & Handler": {
+  "ten": "Threads & Handler",
+  "moTa": "Learn Handler, Looper and MessageQueue for communication between threads. Understand the main thread vs. background threads, and avoid ANRs when doing heavy work on the UI thread."
+ },
+ "Mạng & Bất đồng bộ › Coroutines": {
+  "ten": "Coroutines",
+  "moTa": "Coroutines let you write async code in a sequential style, cancel automatically when the scope is canceled, and manage exceptions centrally. Use launch for fire-and-forget and async when you need a result."
+ },
+ "Mạng & Bất đồng bộ › Flow": {
+  "ten": "Flow",
+  "moTa": "Flow is a cold asynchronous stream in Kotlin that emits several values in sequence. Use it instead of LiveData when you need to transform, filter and combine reactive data declaratively."
+ },
+ "Mạng & Bất đồng bộ › Retrofit": {
+  "ten": "Retrofit",
+  "moTa": "Retrofit turns API endpoints into a Kotlin interface and parses JSON automatically with a converter (Moshi, Gson, Kotlin Serialization), with less boilerplate than plain HttpURLConnection."
+ },
+ "Mạng & Bất đồng bộ › OkHttp": {
+  "ten": "OkHttp",
+  "moTa": "OkHttp handles connection pooling, gzip compression and HTTP response caching, and lets you add interceptors to log, retry and authenticate declaratively."
+ },
+ "Mạng & Bất đồng bộ › Apollo-Android": {
+  "ten": "Apollo-Android",
+  "moTa": "Apollo-Android generates type-safe models from a GraphQL schema and supports smart caching on a normalized graph. It reduces over-fetching compared with REST and fits complex APIs."
+ },
+ "Mạng & Bất đồng bộ › Push Notification (FCM)": {
+  "ten": "Push Notification (FCM)",
+  "moTa": "Firebase Cloud Messaging sends push notifications to users in real time. Set up the FCM server key, register the token, and handle messages separately when the app is in the foreground and background. Topic subscriptions make it efficient to send notifications to groups of users."
+ },
+ "Mạng & Bất đồng bộ › Thực hành chặng: Mạng & Bất đồng bộ": {
+  "ten": "Stage Practice: Networking & Async",
+  "moTa": "You can do the main work of the \"Networking & Async\" stage on your own."
+ },
+ "Mạng & Bất đồng bộ › Kiểm tra chặng: Mạng & Bất đồng bộ": {
+  "ten": "Stage Check: Networking & Async",
+  "moTa": "You know which parts of \"Networking & Async\" you have mastered and which to revisit."
+ },
+ "Dịch vụ phổ biến › Firebase (Cloud Messaging/Crashlytics)": {
+  "ten": "Firebase (Cloud Messaging/Crashlytics)",
+  "moTa": "Push notifications, crash reporting, remote config and analytics."
+ },
+ "Dịch vụ phổ biến › Google Maps & Play Services": {
+  "ten": "Google Maps & Play Services",
+  "moTa": "Integrate maps, location and the other Google Play Services APIs."
+ },
+ "Dịch vụ phổ biến › Dịch vụ phổ biến": {
+  "ten": "Popular Services",
+  "moTa": "Firebase Remote Config lets you change app behavior without a Store update. In-App Billing integrates product and subscription payments. App Links and Dynamic Links support deep navigation from outside the app. Combining these services makes your app flexible and improves the user experience."
+ },
+ "Dịch vụ phổ biến › Quảng cáo di động (AdMob)": {
+  "ten": "Mobile Ads (AdMob)",
+  "moTa": "Google AdMob lets you earn revenue from your app through common ad formats: banner, interstitial, rewarded and native ads. Follow AdMob policy, optimize ad placement, and balance user experience against revenue."
+ },
+ "Dịch vụ phổ biến › Google Play Services": {
+  "ten": "Google Play Services",
+  "moTa": "Google Play Services provides cloud APIs that run on Android devices: Sign-In for quick sign-in with a Google account, the Drive API for data storage, the Cast API for streaming content and the Vision API for image recognition. Integrating Play Services lets your app use the Google ecosystem."
+ },
+ "Dịch vụ phổ biến › Google Maps & Location": {
+  "ten": "Google Maps & Location",
+  "moTa": "The Google Maps Android SDK shows maps, markers, polylines and camera control. The Fused Location Provider gets accurate location while saving battery. Geofencing triggers events when a user enters or leaves a geographic area. Real uses: delivery, travel and check-in."
+ },
+ "Dịch vụ phổ biến › Google AdMob — Quảng cáo di động": {
+  "ten": "Google AdMob: Mobile Advertising",
+  "moTa": "AdMob is Google's advertising platform for mobile apps and supports several formats: banner, interstitial, rewarded and native ads. Use it when you want to earn revenue from an Android app by showing ads."
+ },
+ "Dịch vụ phổ biến › Thực hành chặng: Dịch vụ phổ biến": {
+  "ten": "Stage Practice: Common Services",
+  "moTa": "You can do the main work of the \"Common Services\" stage on your own."
+ },
+ "Dịch vụ phổ biến › Kiểm tra chặng: Dịch vụ phổ biến": {
+  "ten": "Stage Check: Common Services",
+  "moTa": "You know which parts of \"Common Services\" you have mastered and which to revisit."
+ },
+ "Dependency Injection › Hilt": {
+  "ten": "Hilt",
+  "moTa": "Google's official DI for Android, built on Dagger with less boilerplate."
+ },
+ "Dependency Injection › Dagger / Koin": {
+  "ten": "Dagger / Koin",
+  "moTa": "Dagger is powerful original DI but complex. Koin is pure Kotlin DI, simpler and with no code generation."
+ },
+ "Dependency Injection › Dependency Injection (DI)": {
+  "ten": "Dependency Injection (DI)",
+  "moTa": "Understand the principle of Inversion of Control: an object receives its dependencies from outside instead of creating them. It makes code easier to test, more modular and less dependent on hard-coded dependencies."
+ },
+ "Dependency Injection › Dagger": {
+  "ten": "Dagger",
+  "moTa": "Dagger builds the dependency graph at compile time, catches errors early and generates code directly with no reflection. It fits when you need high performance and strict type safety."
+ },
+ "Dependency Injection › Koin": {
+  "ten": "Koin",
+  "moTa": "Koin uses a friendly Kotlin DSL, generates no code and is quick to learn. It fits when you need a fast setup and accept the runtime cost and weaker compile-time safety than Dagger."
+ },
+ "Dependency Injection › Thực hành chặng: Dependency Injection": {
+  "ten": "Stage Practice: Dependency Injection",
+  "moTa": "You can do the main work of the \"Dependency Injection\" stage on your own."
+ },
+ "Dependency Injection › Kiểm tra chặng: Dependency Injection": {
+  "ten": "Stage Check: Dependency Injection",
+  "moTa": "You know which parts of \"Dependency Injection\" you have mastered and which to revisit."
+ },
+ "Testing & Debug › JUnit & Espresso": {
+  "ten": "JUnit & Espresso",
+  "moTa": "JUnit is for unit tests; Espresso is for UI tests that automate user actions."
+ },
+ "Testing & Debug › Ktlint / Detekt (Linting)": {
+  "ten": "Ktlint / Detekt (Linting)",
+  "moTa": "Format code and catch code smells automatically in Kotlin."
+ },
+ "Testing & Debug › LeakCanary / Timber (Debugging)": {
+  "ten": "LeakCanary / Timber (Debugging)",
+  "moTa": "LeakCanary detects memory leaks; Timber gives better contextual logging than the default Log."
+ },
+ "Testing & Debug › Kiểm tra mã tĩnh (Linting)": {
+  "ten": "Static Code Analysis (Linting)",
+  "moTa": "Ktlint checks Kotlin code against consistent rules and integrates with CI/CD to catch errors early. Detekt analyzes Kotlin code in depth for complexity, potential bugs and style. Android Lint checks resources, the manifest and security. Set up a CI gate to keep bad code out of the codebase."
+ },
+ "Testing & Debug › Gỡ lỗi ứng dụng (Debugging)": {
+  "ten": "Debugging Apps",
+  "moTa": "Timber provides structured logging, groups logs by tag and automatically drops logs in release builds. LeakCanary detects memory leaks automatically during real use. Chucker shows HTTP requests and responses in a notification, which speeds up network debugging without a proxy."
+ },
+ "Testing & Debug › Benchmark hiệu năng (Jetpack Benchmark)": {
+  "ten": "Performance Benchmarking (Jetpack Benchmark)",
+  "moTa": "Jetpack Benchmark measures code execution time on real devices. It supports Macrobenchmark (app startup, scroll performance) and Microbenchmark (specific functions). The results help you find bottlenecks and compare performance before and after optimization in numbers."
+ },
+ "Testing & Debug › Kiểm thử tự động (Testing)": {
+  "ten": "Automated Testing",
+  "moTa": "JUnit is the foundation for unit tests of business logic, ViewModels and repositories. Espresso automates UI actions such as clicking, typing and verifying displayed text. Combining JUnit and Espresso in a CI pipeline makes sure each change does not break existing functionality."
+ },
+ "Testing & Debug › LeakCanary — Phát hiện rò rỉ bộ nhớ": {
+  "ten": "LeakCanary: Detecting Memory Leaks",
+  "moTa": "LeakCanary is a library that automatically detects and reports memory leaks in an Android app when you run a debug build. It integrates simply as a dependency and helps you find leaks quickly during development."
+ },
+ "Testing & Debug › Thực hành chặng: Testing & Debug": {
+  "ten": "Stage Practice: Testing & Debug",
+  "moTa": "You can do the main work of the \"Testing & Debug\" stage on your own."
+ },
+ "Testing & Debug › Kiểm tra chặng: Testing & Debug": {
+  "ten": "Stage Check: Testing & Debug",
+  "moTa": "You know which parts of \"Testing & Debug\" you have mastered and which to revisit."
+ },
+ "Phát hành › Signed APK / App Bundle": {
+  "ten": "Signed APK / App Bundle",
+  "moTa": "Sign the app with a keystore and package an App Bundle (.aab), the standard format for Play Store submission."
+ },
+ "Phát hành › Google Play Store & Firebase App Distribution": {
+  "ten": "Google Play Store & Firebase App Distribution",
+  "moTa": "Submit the app to the Play Store; use App Distribution to send beta builds to internal testers."
+ },
+ "Phát hành › Google Play Store": {
+  "ten": "Google Play Store",
+  "moTa": "Register a Developer Console account, configure tracks (Internal, Closed, Open), Remote Config and App Signing by Play, and monitor crashes (Crashlytics) and analytics to keep improving the app."
+ },
+ "Phát hành › Phân phối ứng dụng": {
+  "ten": "Distributing Your App",
+  "moTa": "Firebase App Distribution sends test builds to testers by email or a Firebase link, without going through the Store. Google Play Console provides internal, closed and open testing tracks. Writing release notes, managing tester groups and configuring staged rollouts helps you collect feedback before the official release."
+ },
+ "Phát hành › Thực hành chặng: Phát hành": {
+  "ten": "Stage Practice: Release",
+  "moTa": "You can do the main work of the \"Release\" stage on your own."
+ },
+ "Phát hành › Kiểm tra chặng: Phát hành": {
+  "ten": "Stage Check: Release",
+  "moTa": "You know which parts of \"Release\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng Android ngoại tuyến trước": {
+  "ten": "Project: An Offline-First Android App",
+  "moTa": "You have an Android app that works well even without a network connection."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

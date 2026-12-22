@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/data-scientist/bia-9208dd27a5.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/data-scientist/bia-9208dd27a5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn thí nghiệm sáng có ba chậu cây con giống nhau mọc cao thấp khác nhau, bên cạnh là bình tưới và ống đong trơn.",
+   "en": "A bright lab bench with three identical pots whose seedlings have grown to different heights, a watering can and a plain cylinder beside."
+  },
+  "chuThich": {
+   "vi": "Đổi một điều kiện, giữ nguyên phần còn lại, rồi so. Khoa học dữ liệu kiểm giả thuyết bằng số liệu, không bằng cảm giác.",
+   "en": "Change one condition, keep the rest, then compare. Data science tests ideas with evidence, not with a feeling."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn thí nghiệm sáng có ba chậu cây con giống nhau mọc cao thấp khác nhau, bên cạnh là bình tưới và ống đong trơn.\nVật chính: ba chậu cây con cao thấp khác nhau. Chỉ một điểm nhấn màu đỏ ở chiếc bình tưới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "60221a57ec"
+ }
+}

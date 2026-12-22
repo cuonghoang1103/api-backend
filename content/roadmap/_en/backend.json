@@ -1,0 +1,1124 @@
+{
+ "_": {
+  "ten": "Backend",
+  "moTa": "The full path for backend developers: Internet foundations, one language, version control, relational and NoSQL databases, APIs, authentication, caching, testing, security, CI/CD, architecture, containers, web servers, message brokers, real-time, scaling and observability."
+ },
+ "_chang": {
+  "Nền tảng Internet": {
+   "ten": "Internet Foundations",
+   "tenNgan": "Internet Foundations"
+  },
+  "Chọn MỘT ngôn ngữ": {
+   "ten": "Choose ONE Language",
+   "tenNgan": "Choose ONE Language"
+  },
+  "Version Control & Repo Hosting": {
+   "ten": "Version Control & Repo Hosting",
+   "tenNgan": "Version Control & Hosting"
+  },
+  "Cơ sở dữ liệu quan hệ": {
+   "ten": "Relational Databases",
+   "tenNgan": "Relational Databases"
+  },
+  "API": {
+   "ten": "API",
+   "tenNgan": "API"
+  },
+  "Authentication": {
+   "ten": "Authentication",
+   "tenNgan": "Authentication"
+  },
+  "Caching": {
+   "ten": "Caching",
+   "tenNgan": "Caching"
+  },
+  "Kiểm thử (Testing)": {
+   "ten": "Testing",
+   "tenNgan": "Testing"
+  },
+  "Bảo mật Web": {
+   "ten": "Web Security",
+   "tenNgan": "Web Security"
+  },
+  "CI/CD": {
+   "ten": "CI/CD",
+   "tenNgan": "CI/CD"
+  },
+  "Chuyên sâu Database": {
+   "ten": "Databases in Depth",
+   "tenNgan": "Databases in Depth"
+  },
+  "Mở rộng Database (Scaling)": {
+   "ten": "Scaling Databases",
+   "tenNgan": "Scaling Databases"
+  },
+  "Kiến trúc phần mềm": {
+   "ten": "Software Architecture",
+   "tenNgan": "Software Architecture"
+  },
+  "Nguyên tắc thiết kế": {
+   "ten": "Design Principles",
+   "tenNgan": "Design Principles"
+  },
+  "Container hoá": {
+   "ten": "Containerization",
+   "tenNgan": "Containerization"
+  },
+  "Web Server & Search Engine": {
+   "ten": "Web Server & Search Engine",
+   "tenNgan": "Web Server & Search Engine"
+  },
+  "Message Broker & Real-time": {
+   "ten": "Message Broker & Real-Time",
+   "tenNgan": "Message Broker & Real-Time"
+  },
+  "NoSQL Database": {
+   "ten": "NoSQL Database",
+   "tenNgan": "NoSQL Database"
+  },
+  "Thiết kế cho quy mô lớn": {
+   "ten": "Designing for Scale",
+   "tenNgan": "Designing for Scale"
+  },
+  "Observability": {
+   "ten": "Observability",
+   "tenNgan": "Observability"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Nền tảng Internet › Internet hoạt động thế nào": {
+  "ten": "How the Internet Works",
+  "moTa": "TCP/IP and client-server: how a request goes from the client to the server and back."
+ },
+ "Nền tảng Internet › HTTP là gì": {
+  "ten": "What HTTP Is",
+  "moTa": "Methods, headers, status codes, and HTTP/1.1 vs HTTP/2."
+ },
+ "Nền tảng Internet › Tên miền & Hosting": {
+  "ten": "Domain Names and Hosting",
+  "moTa": "Domains and DNS, and the types of hosting for a backend (VPS/cloud/serverless)."
+ },
+ "Nền tảng Internet › Terminal & Linux cơ bản": {
+  "ten": "Terminal and Linux Basics",
+  "moTa": "The command line, process management, permissions, and systemd: the foundation of every server."
+ },
+ "Nền tảng Internet › Giới thiệu Backend Development": {
+  "ten": "Introduction to Backend Development",
+  "moTa": "Understand that backend development means building server-side logic and handling data and APIs. Tell frontend, backend, and database apart in a modern web application architecture."
+ },
+ "Nền tảng Internet › DNS và cách nó hoạt động": {
+  "ten": "DNS and How It Works",
+  "moTa": "DNS translates domain names into the IP addresses computers understand. A backend developer needs to understand DNS to configure domains and records and to troubleshoot connection problems."
+ },
+ "Nền tảng Internet › Trình duyệt hoạt động thế nào": {
+  "ten": "How the Browser Works",
+  "moTa": "The browser does a DNS lookup, sets up a TLS connection, sends an HTTP request, receives the response, parses HTML/CSS/JS, and renders the page. Understanding this helps a backend developer optimize API responses and debug related problems."
+ },
+ "Nền tảng Internet › Hosting là gì": {
+  "ten": "What Hosting Is",
+  "moTa": "Hosting is where an application lives so users can reach it. Telling the types of hosting apart helps a backend developer choose infrastructure that fits the project's requirements and budget."
+ },
+ "Nền tảng Internet › Frontend cơ bản cho Backend Developer": {
+  "ten": "Frontend Basics for Backend Developers",
+  "moTa": "Backend developers need to understand how clients interact with the server over HTTP, how browsers behave, and how APIs are consumed. Frontend knowledge helps you design better REST APIs, debug issues that involve both client and server, and work effectively with the frontend team in a full-stack environment."
+ },
+ "Nền tảng Internet › HTML": {
+  "ten": "HTML",
+  "moTa": "HTML (HyperText Markup Language) is the foundational markup language for structuring web content. Backend developers need HTML to understand how browsers render content, build email templates, generate reports, and create web services that return HTML. Semantic HTML matters especially for SEO and accessibility."
+ },
+ "Nền tảng Internet › CSS": {
+  "ten": "CSS",
+  "moTa": "CSS (Cascading Style Sheets) styles and lays out web pages. Backend developers should know selectors, the box model, flexbox, grid, and responsive design to work effectively with the frontend team, build HTML templates, and create consistent user experiences in full-stack development."
+ },
+ "Nền tảng Internet › Học các nguyên tắc cơ bản": {
+  "ten": "Learn the Fundamentals",
+  "moTa": "Solid basics such as asymptotic notation, data structures, the OSI networking model, and basic security help you debug and design systems far better than people who take shortcuts."
+ },
+ "Nền tảng Internet › AI Agents": {
+  "ten": "AI Agents",
+  "moTa": "Design an AI agent system using tool calling, the ReAct pattern, multi-step reasoning, and planning. The backend provides the tools, memory store, and guardrails so the agent can carry out real tasks."
+ },
+ "Nền tảng Internet › Tên miền (Domain Name)": {
+  "ten": "Domain Names",
+  "moTa": "Understand the hierarchy of a domain (TLD, SLD, subdomain), the types of TLD (gTLD, ccTLD), how to register and renew, and the rules for naming your application."
+ },
+ "Nền tảng Internet › DNS chi tiết": {
+  "ten": "DNS in Detail",
+  "moTa": "Know the DNS record types (A, AAAA, CNAME, MX, TXT, NS), how TTL affects cache time, how recursive and iterative queries work, and how DNS propagation really works when you change records."
+ },
+ "Nền tảng Internet › Mô hình OSI và TCP/IP": {
+  "ten": "The OSI and TCP/IP Models",
+  "moTa": "Understanding the 7 OSI layers and the 4 TCP/IP layers helps you debug network issues and design distributed systems effectively."
+ },
+ "Nền tảng Internet › Các loại bản ghi DNS": {
+  "ten": "DNS Record Types",
+  "moTa": "Knowing A, AAAA, CNAME, MX, TXT, NS, PTR, and SOA records helps you configure a domain correctly and debug DNS issues fast."
+ },
+ "Nền tảng Internet › Cơ chế Rendering của Trình duyệt (Critical Rendering Path)": {
+  "ten": "How the Browser Renders (Critical Rendering Path)",
+  "moTa": "Learn the critical rendering path: the order in which the browser parses HTML, builds the DOM/CSSOM, runs JavaScript, and paints pixels to the screen. You need it to debug layout shift, optimize First Contentful Paint, or design APIs that return data suited to the frontend."
+ },
+ "Nền tảng Internet › Thực hành chặng: Nền tảng Internet": {
+  "ten": "Stage Practice: Internet Foundations",
+  "moTa": "You can do the main work of the \"Internet Foundations\" stage on your own."
+ },
+ "Nền tảng Internet › Kiểm tra chặng: Nền tảng Internet": {
+  "ten": "Stage Check: Internet Foundations",
+  "moTa": "You know which parts of \"Internet Foundations\" you have mastered and which to revisit."
+ },
+ "Chọn MỘT ngôn ngữ › Chọn một ngôn ngữ để đi sâu": {
+  "ten": "Pick One Language to Go Deep On",
+  "moTa": "Do not learn several languages at once. Pick one, master the fundamentals, then expand."
+ },
+ "Chọn MỘT ngôn ngữ › Node.js": {
+  "ten": "Node.js",
+  "moTa": "Express/NestJS, non-blocking I/O, and the event loop."
+ },
+ "Chọn MỘT ngôn ngữ › Python": {
+  "ten": "Python",
+  "moTa": "Django/FastAPI: concise and strong for data and AI."
+ },
+ "Chọn MỘT ngôn ngữ › Java": {
+  "ten": "Java",
+  "moTa": "Spring Boot: the enterprise standard with a large ecosystem."
+ },
+ "Chọn MỘT ngôn ngữ › Go": {
+  "ten": "Go",
+  "moTa": "Fast, concise, and statically compiled: microservices and infrastructure."
+ },
+ "Chọn MỘT ngôn ngữ › C#": {
+  "ten": "C#",
+  "moTa": "ASP.NET Core: high performance and the Microsoft enterprise standard."
+ },
+ "Chọn MỘT ngôn ngữ › PHP": {
+  "ten": "PHP",
+  "moTa": "Laravel: still popular, fast to develop in, with cheap hosting."
+ },
+ "Chọn MỘT ngôn ngữ › Rust": {
+  "ten": "Rust",
+  "moTa": "Memory safety without a GC: extremely high-performance backends."
+ },
+ "Chọn MỘT ngôn ngữ › Ruby": {
+  "ten": "Ruby",
+  "moTa": "Ruby on Rails: convention over configuration and fast MVP development."
+ },
+ "Chọn MỘT ngôn ngữ › JavaScript (Node.js)": {
+  "ten": "JavaScript (Node.js)",
+  "moTa": "Use Node.js to write a backend in JavaScript and draw on npm's hundreds of thousands of packages. It handles asynchronous I/O efficiently, and the popular frameworks are Express, Fastify, and NestJS."
+ },
+ "Chọn MỘT ngôn ngữ › C# / .NET": {
+  "ten": "C# / .NET",
+  "moTa": "Learn C# with .NET and ASP.NET Core to build powerful cross-platform backends, with LINQ, Entity Framework, and deep integration with the Microsoft Azure and enterprise ecosystem."
+ },
+ "Chọn MỘT ngôn ngữ › Pick a Backend Language": {
+  "ten": "Pick a Backend Language",
+  "moTa": "Weigh performance, library ecosystem, hiring demand in Vietnam, learning resources, and debuggability to choose your main backend language. Go deep on one language instead of learning many halfway."
+ },
+ "Chọn MỘT ngôn ngữ › Thực hành chặng: Chọn MỘT ngôn ngữ": {
+  "ten": "Stage Practice: Choose ONE Language",
+  "moTa": "You can do the main work of the \"Choose ONE Language\" stage on your own."
+ },
+ "Chọn MỘT ngôn ngữ › Kiểm tra chặng: Chọn MỘT ngôn ngữ": {
+  "ten": "Stage Check: Choose ONE Language",
+  "moTa": "You know which parts of \"Choose ONE Language\" you have mastered and which to revisit."
+ },
+ "Version Control & Repo Hosting › Git": {
+  "ten": "Git",
+  "moTa": "Commit, branch, merge, rebase: required for every backend developer."
+ },
+ "Version Control & Repo Hosting › GitHub": {
+  "ten": "GitHub",
+  "moTa": "Repo hosting, pull requests, issues, and Actions (CI/CD)."
+ },
+ "Version Control & Repo Hosting › GitLab / Bitbucket": {
+  "ten": "GitLab / Bitbucket",
+  "moTa": "Alternatives to GitHub: GitLab has deep CI/CD integration and Bitbucket ties into Jira."
+ },
+ "Version Control & Repo Hosting › Version Control Systems": {
+  "ten": "Version Control Systems",
+  "moTa": "Understand the kinds of VCS: local, centralized (CVS, SVN), and distributed (Git, Mercurial). Know how a VCS supports branching strategy, code review, rollback, and traceability in large projects."
+ },
+ "Version Control & Repo Hosting › GitLab": {
+  "ten": "GitLab",
+  "moTa": "Use GitLab: repo hosting, merge requests, built-in CI/CD pipelines, a container registry, security scanning, and a self-hosted option for companies that need their own infrastructure."
+ },
+ "Version Control & Repo Hosting › Repo Hosting Services": {
+  "ten": "Repo Hosting Services",
+  "moTa": "Compare the hosting platforms: GitHub (the largest for open source), GitLab (built-in CI/CD, self-hosted), and Bitbucket (Jira integration, free private repos). Choose what fits your team and workflow."
+ },
+ "Version Control & Repo Hosting › Thực hành chặng: Version Control & Repo Hosting": {
+  "ten": "Stage Practice: Version Control & Hosting",
+  "moTa": "You can do the main work of the \"Version Control & Hosting\" stage on your own."
+ },
+ "Version Control & Repo Hosting › Kiểm tra chặng: Version Control & Repo Hosting": {
+  "ten": "Stage Check: Version Control & Hosting",
+  "moTa": "You know which parts of \"Version Control & Hosting\" you have mastered and which to revisit."
+ },
+ "Cơ sở dữ liệu quan hệ › PostgreSQL": {
+  "ten": "PostgreSQL",
+  "moTa": "Relations, indexes, transactions, and joins: the most powerful open-source relational database."
+ },
+ "Cơ sở dữ liệu quan hệ › MySQL / MariaDB": {
+  "ten": "MySQL / MariaDB",
+  "moTa": "The most widely used RDBMS in the world. MariaDB is a compatible open-source fork."
+ },
+ "Cơ sở dữ liệu quan hệ › MS SQL Server / Oracle": {
+  "ten": "MS SQL Server / Oracle",
+  "moTa": "Commercial RDBMSs, common in large enterprises."
+ },
+ "Cơ sở dữ liệu quan hệ › SQLite": {
+  "ten": "SQLite",
+  "moTa": "An embedded database in a single file with no separate server. It suits small apps, mobile, and testing."
+ },
+ "Cơ sở dữ liệu quan hệ › MS SQL Server": {
+  "ten": "MS SQL Server",
+  "moTa": "Learn MS SQL Server: T-SQL, stored procedures, triggers, views, functions, and partitioning. Tools: SSMS and Azure Data Studio. It integrates deeply with the Microsoft ecosystem: Azure, Power BI, and SSIS."
+ },
+ "Cơ sở dữ liệu quan hệ › MySQL": {
+  "ten": "MySQL",
+  "moTa": "Learn MySQL: the InnoDB engine, MySQL Workbench, replication (primary-replica, multi-primary), partitioning, and query optimization. It is the most common choice on shared hosting and at startups."
+ },
+ "Cơ sở dữ liệu quan hệ › Oracle Database": {
+  "ten": "Oracle Database",
+  "moTa": "Learn Oracle Database: PL/SQL, stored procedures, packages, partitioning, RAC (Real Application Clusters), and Data Guard. Use SQL*Plus and Oracle SQL Developer. It is common in banking and telecom in Vietnam."
+ },
+ "Cơ sở dữ liệu quan hệ › MariaDB": {
+  "ten": "MariaDB",
+  "moTa": "Learn MariaDB: MySQL compatibility, a variety of storage engines (InnoDB, Aria, ColumnStore, Galera cluster), thread pools, and virtual columns. It is an open-source alternative to MySQL with a freer license."
+ },
+ "Cơ sở dữ liệu quan hệ › Relational Databases": {
+  "ten": "Relational Databases",
+  "moTa": "Master the RDBMS foundations: tables, rows, columns, primary keys, foreign keys, constraints, joins (INNER, LEFT, RIGHT, FULL), normalization (1NF to 3NF), transactions, and ACID. Every backend developer needs to be fluent in this."
+ },
+ "Cơ sở dữ liệu quan hệ › Giới thiệu ORM": {
+  "ten": "Introduction to ORMs",
+  "moTa": "An ORM lets developers work with the database through objects in code instead of writing raw SQL. It reduces boilerplate and improves maintainability, but it also has performance trade-offs you need to understand well."
+ },
+ "Cơ sở dữ liệu quan hệ › ACID": {
+  "ten": "ACID",
+  "moTa": "Atomicity, Consistency, Isolation, and Durability are the 4 properties a database must guarantee for every transaction so the data stays consistent even when the system fails."
+ },
+ "Cơ sở dữ liệu quan hệ › Transactions": {
+  "ten": "Transactions",
+  "moTa": "A transaction groups several SQL operations into one unit: either all of them succeed or all of them roll back, which avoids half-finished data."
+ },
+ "Cơ sở dữ liệu quan hệ › Database Failure Modes": {
+  "ten": "Database Failure Modes",
+  "moTa": "Understanding common failure modes such as crashes, deadlocks, corruption, and network partitions helps you design more fault-tolerant systems instead of just hoping the database always works perfectly."
+ },
+ "Cơ sở dữ liệu quan hệ › Performance Profiling": {
+  "ten": "Performance Profiling",
+  "moTa": "Use EXPLAIN, EXPLAIN ANALYZE, the slow query log, and monitoring tools to find which queries are causing bottlenecks, then optimize in time before users are affected."
+ },
+ "Cơ sở dữ liệu quan hệ › bcrypt": {
+  "ten": "bcrypt",
+  "moTa": "bcrypt is a password hashing algorithm with a cost factor that resists brute force. Backend developers must use bcrypt, not MD5/SHA, to store passwords securely."
+ },
+ "Cơ sở dữ liệu quan hệ › scrypt": {
+  "ten": "scrypt",
+  "moTa": "scrypt uses a lot of memory, which makes attacks with specialized hardware extremely expensive. Backend developers should know scrypt is the choice when you need stronger security than bcrypt."
+ },
+ "Cơ sở dữ liệu quan hệ › MD5 và SHA — không dùng cho mật khẩu": {
+  "ten": "MD5 and SHA: Not for Passwords",
+  "moTa": "MD5 and SHA are fast hash functions suited to file checksums or hash lookups, but they are not safe for storing passwords. Backend developers need to tell the right context for each algorithm."
+ },
+ "Cơ sở dữ liệu quan hệ › ORMs chi tiết": {
+  "ten": "ORMs in Detail",
+  "moTa": "Understand how an ORM maps table relationships to objects, manage lazy and eager loading, and implement a unit of work to keep data consistent."
+ },
+ "Cơ sở dữ liệu quan hệ › Thực hành chặng: Cơ sở dữ liệu quan hệ": {
+  "ten": "Stage Practice: Relational Databases",
+  "moTa": "You can do the main work of the \"Relational Databases\" stage on your own."
+ },
+ "Cơ sở dữ liệu quan hệ › Kiểm tra chặng: Cơ sở dữ liệu quan hệ": {
+  "ten": "Stage Check: Relational Databases",
+  "moTa": "You know which parts of \"Relational Databases\" you have mastered and which to revisit."
+ },
+ "API › REST API": {
+  "ten": "REST API",
+  "moTa": "Resources, versioning, status codes, pagination, and JSON."
+ },
+ "API › JSON APIs": {
+  "ten": "JSON APIs",
+  "moTa": "The most common data exchange format: Content-Type application/json."
+ },
+ "API › GraphQL": {
+  "ten": "GraphQL",
+  "moTa": "Flexible queries where the client picks the fields, with a single endpoint."
+ },
+ "API › gRPC": {
+  "ten": "gRPC",
+  "moTa": "High-performance RPC using Protocol Buffers, for communication between microservices."
+ },
+ "API › SOAP": {
+  "ten": "SOAP",
+  "moTa": "An older XML-based protocol with the WSDL standard. You still see it in enterprise and banking systems."
+ },
+ "API › HATEOAS & OpenAPI Specs": {
+  "ten": "HATEOAS & OpenAPI Specs",
+  "moTa": "Pure REST includes navigation links; OpenAPI (Swagger) describes the API and generates its docs."
+ },
+ "API › OpenAPI Specs": {
+  "ten": "OpenAPI Specs",
+  "moTa": "Learn to write and read the OpenAPI Specification (OAS) in YAML/JSON to describe an API clearly and generate documentation and client SDKs automatically. It lets the team communicate precisely and turn the contract into tooling."
+ },
+ "API › Learn about APIs": {
+  "ten": "Learn About APIs",
+  "moTa": "Get solid on the idea of an API, how client and server communicate over HTTP, HTTP methods, status codes, headers, authentication, and versioning. This is the foundation before you study specific kinds of API."
+ },
+ "API › Testing": {
+  "ten": "Testing",
+  "moTa": "Testing is not only about finding bugs. It makes sure the code behaves to spec, guards against regressions, and lets you refactor with confidence. Backend developers need a firm grasp of the kinds of testing and where to apply them."
+ },
+ "API › REST API Design": {
+  "ten": "REST API Design",
+  "moTa": "REST is more than using HTTP verbs. Resource-oriented URLs, the right status codes, API versioning, pagination, filtering, and HATEOAS make an API easy to understand, easy to extend, and developer-friendly."
+ },
+ "API › Versioning API": {
+  "ten": "Versioning API",
+  "moTa": "When an API has to change but keep backward compatibility, you need a clear versioning strategy. The right choice (URL path, header, query) keeps clients from breaking when the backend changes."
+ },
+ "API › AI trong Ứng dụng": {
+  "ten": "AI in Applications",
+  "moTa": "Integrating AI into a backend is more than calling an API. You need to manage rate limits, retry logic, token counting, cost tracking, and a fallback strategy. You know how to design an AI-driven application reliably."
+ },
+ "API › Streaming": {
+  "ten": "Streaming",
+  "moTa": "Streaming lets you receive an LLM response chunk by chunk instead of waiting for all of it, which cuts perceived latency considerably. It is essential for chatbots and real-time applications."
+ },
+ "API › Structured Outputs": {
+  "ten": "Structured Outputs",
+  "moTa": "Structured outputs (JSON mode, guided generation) force the LLM to return a response in a predefined schema. They matter when you need to parse AI output into typed objects for further processing in the backend."
+ },
+ "API › Function Calling": {
+  "ten": "Function Calling",
+  "moTa": "Function calling lets an LLM recognize when to call an internal API, a database, or an external service based on the user's question. It is the core of building an AI agent that can carry out real tasks."
+ },
+ "API › Integration Patterns": {
+  "ten": "Integration Patterns",
+  "moTa": "The common patterns are async AI processing (a job queue), a synchronous AI gateway, an AI fallback when the service is down, and response caching. Knowing the right pattern keeps an AI system stable in production."
+ },
+ "API › Retrieval-Augmented Generation (RAG)": {
+  "ten": "Retrieval-Augmented Generation (RAG)",
+  "moTa": "RAG is a pattern that lets AI answer questions from your own data by searching for relevant context first and putting it in the prompt. Backend developers need it to build a question-answering chatbot over internal documents."
+ },
+ "API › Ứng dụng (Applications) trong kiến trúc Web": {
+  "ten": "Applications in Web Architecture",
+  "moTa": "Tell the types of web application apart: single-page apps (SPA), server-rendered apps (SSR), and progressive web apps (PWA), and how each interacts with the backend API differently in caching, authentication, and real-time."
+ },
+ "API › Thực hành chặng: API": {
+  "ten": "Stage Practice: API",
+  "moTa": "You can do the main work of the \"API\" stage on your own."
+ },
+ "API › Kiểm tra chặng: API": {
+  "ten": "Stage Check: API",
+  "moTa": "You know which parts of \"API\" you have mastered and which to revisit."
+ },
+ "Authentication › JWT": {
+  "ten": "JWT",
+  "moTa": "A self-contained token signed with a secret or key. It is popular for APIs."
+ },
+ "Authentication › OAuth 2.0 / OpenID Connect": {
+  "ten": "OAuth 2.0 / OpenID Connect",
+  "moTa": "Third-party authorization (Google sign-in and so on). OIDC adds an identity authentication layer."
+ },
+ "Authentication › Session & Cookie-based Auth": {
+  "ten": "Session & Cookie-Based Auth",
+  "moTa": "The server stores the session and sends a session ID cookie. It is the classic approach for traditional web apps."
+ },
+ "Authentication › Basic / Token Authentication": {
+  "ten": "Basic / Token Authentication",
+  "moTa": "Basic auth sends user:pass encoded in base64 on every request; token auth uses a fixed API key or token."
+ },
+ "Authentication › SAML / OpenID": {
+  "ten": "SAML / OpenID",
+  "moTa": "Single sign-on standards for enterprises (SAML uses XML; OpenID is built on OAuth2)."
+ },
+ "Authentication › Basic Authentication": {
+  "ten": "Basic Authentication",
+  "moTa": "Basic Auth sends credentials on every request. It is simple but needs HTTPS. Backend developers need to know when to use it, how to implement it safely, and its limits compared with other methods."
+ },
+ "Authentication › Xác thực bằng Token (Token Authentication)": {
+  "ten": "Token Authentication",
+  "moTa": "Token authentication sends credentials with every request instead of keeping state on the server. Common types include bearer tokens, API keys, and JWT. It is stateless, which makes systems easy to scale, and it underlies most modern APIs."
+ },
+ "Authentication › OAuth 2.0": {
+  "ten": "OAuth 2.0",
+  "moTa": "OAuth 2.0 is a framework that lets users grant a third-party application access to their resources on a site without sharing their password. The common grant types are Authorization Code, Client Credentials, and Refresh Token. Knowing OAuth lets you build third-party sign-in (Google, Facebook) and secure APIs."
+ },
+ "Authentication › Cookie-Based Authentication": {
+  "ten": "Cookie-Based Authentication",
+  "moTa": "Cookie-based authentication keeps the login state on the server and sends a session ID in an HTTP cookie. It is not the most modern method, but it is still common in traditional web apps, and it lets you revoke access immediately by deleting the server-side session."
+ },
+ "Authentication › OpenID Connect": {
+  "ten": "OpenID Connect",
+  "moTa": "OpenID Connect (OIDC) is an identity layer built on OAuth 2.0. It handles user authentication as well as authorization of access. OIDC returns an ID token that carries user information and supports single sign-on (SSO) across several applications securely."
+ },
+ "Authentication › SAML 2.0": {
+  "ten": "SAML 2.0",
+  "moTa": "SAML 2.0 is an XML-based protocol for single sign-on (SSO) in enterprise environments. Unlike OAuth/OIDC, SAML uses XML assertions and usually integrates with enterprise identity providers such as Okta, Azure AD, and ADFS. Backend developers need to understand SAML to integrate systems with enterprise IT infrastructure."
+ },
+ "Authentication › Thực hành chặng: Authentication": {
+  "ten": "Stage Practice: Authentication",
+  "moTa": "You can do the main work of the \"Authentication\" stage on your own."
+ },
+ "Authentication › Kiểm tra chặng: Authentication": {
+  "ten": "Stage Check: Authentication",
+  "moTa": "You know which parts of \"Authentication\" you have mastered and which to revisit."
+ },
+ "Caching › Redis": {
+  "ten": "Redis",
+  "moTa": "An in-memory key-value store: cache, session store, rate limiting, and pub/sub."
+ },
+ "Caching › Memcached": {
+  "ten": "Memcached",
+  "moTa": "A pure in-memory cache. It is simpler than Redis, without the rich data structures."
+ },
+ "Caching › Server-side vs Client-side Caching": {
+  "ten": "Server-Side vs Client-Side Caching",
+  "moTa": "Caching on the server (Redis/DB query cache) vs caching in the browser (HTTP cache headers)."
+ },
+ "Caching › CDN": {
+  "ten": "CDN",
+  "moTa": "Cache static assets near users (at the edge) to reduce load on the origin server and speed things up."
+ },
+ "Caching › HTTP Caching": {
+  "ten": "HTTP Caching",
+  "moTa": "HTTP caching reduces server load by storing responses in the browser or an intermediate proxy. Knowing Cache-Control, ETag, Last-Modified, and Expires lets the backend return the right headers so clients cache effectively."
+ },
+ "Caching › Caching Strategies": {
+  "ten": "Caching Strategies",
+  "moTa": "A caching strategy decides when to read, write, and evict the cache. Cache-aside is the most common, write-through ensures consistency, and read-through populates automatically. Cache invalidation (when and how) is the hard part."
+ },
+ "Caching › Redis nâng cao": {
+  "ten": "Advanced Redis",
+  "moTa": "Beyond caching, Redis supports persistence (RDB, AOF), replication for high availability, Lua scripting for complex atomic operations, and specialized data structures such as sorted sets and HyperLogLog."
+ },
+ "Caching › Memcached chi tiết": {
+  "ten": "Memcached in Detail",
+  "moTa": "Memcached is simple in-memory caching that stores only strings and serialized objects. It is light and fast, and it fits when you only need simple caching without Redis's richer features."
+ },
+ "Caching › CDN và Caching chiến lược": {
+  "ten": "CDN and Caching Strategy",
+  "moTa": "A CDN puts content near users, reducing latency and the load on the origin server. Backend developers need to know how to set cache headers, invalidate caches, and tell caching for static and dynamic content apart."
+ },
+ "Caching › Thực hành chặng: Caching": {
+  "ten": "Stage Practice: Caching",
+  "moTa": "You can do the main work of the \"Caching\" stage on your own."
+ },
+ "Caching › Kiểm tra chặng: Caching": {
+  "ten": "Stage Check: Caching",
+  "moTa": "You know which parts of \"Caching\" you have mastered and which to revisit."
+ },
+ "Kiểm thử (Testing) › Unit Testing": {
+  "ten": "Unit Testing",
+  "moTa": "Test each function or module in isolation and mock dependencies."
+ },
+ "Kiểm thử (Testing) › Integration Testing": {
+  "ten": "Integration Testing",
+  "moTa": "Test several modules or services working together (an API with a real DB or a test container)."
+ },
+ "Kiểm thử (Testing) › Functional Testing": {
+  "ten": "Functional Testing",
+  "moTa": "Test from the business point of view: does the system do what was required?"
+ },
+ "Kiểm thử (Testing) › Code Reviews": {
+  "ten": "Code Reviews",
+  "moTa": "Code review is a required quality step: it catches bugs early, shares knowledge, and keeps style consistent. Backend developers need to know how to review and how to respond to reviews effectively."
+ },
+ "Kiểm thử (Testing) › Thực hành chặng: Kiểm thử": {
+  "ten": "Stage Practice: Testing",
+  "moTa": "You can do the main work of the \"Testing\" stage on your own."
+ },
+ "Kiểm thử (Testing) › Kiểm tra chặng: Kiểm thử": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "Bảo mật Web › OWASP Top 10 & Server Security": {
+  "ten": "OWASP Top 10 & Server Security",
+  "moTa": "SQL injection, XSS, CSRF, and broken auth: a security checklist you cannot skip."
+ },
+ "Bảo mật Web › HTTPS & SSL/TLS": {
+  "ten": "HTTPS & SSL/TLS",
+  "moTa": "Encrypting the channel, certificates, and the handshake: required for production."
+ },
+ "Bảo mật Web › CORS": {
+  "ten": "CORS",
+  "moTa": "The same-origin policy, preflight, and the Access-Control-Allow-* headers."
+ },
+ "Bảo mật Web › CSP": {
+  "ten": "CSP",
+  "moTa": "Content Security Policy: block unknown scripts and styles from running on the page."
+ },
+ "Bảo mật Web › Hashing — bcrypt/scrypt/MD5/SHA": {
+  "ten": "Hashing: bcrypt/scrypt/MD5/SHA",
+  "moTa": "Use bcrypt/scrypt to hash passwords (salted and deliberately slow). Do NOT use MD5/SHA for passwords."
+ },
+ "Bảo mật Web › Web Security": {
+  "ten": "Web Security",
+  "moTa": "The OWASP Top 10 lists the most common vulnerabilities: SQL injection, XSS, CSRF, IDOR, SSRF, and more. Backend developers need to know how attacks work so they can build the right barriers from the start."
+ },
+ "Bảo mật Web › SSL/TLS và HTTPS": {
+  "ten": "SSL/TLS and HTTPS",
+  "moTa": "SSL/TLS creates an encrypted channel between client and server, and HTTPS protects data from eavesdropping and tampering. Backend developers need to know how to configure and renew certificates and understand the certificate chain."
+ },
+ "Bảo mật Web › OWASP Risks": {
+  "ten": "OWASP Risks",
+  "moTa": "The OWASP Top 10 lists the most common vulnerabilities such as injection, broken auth, and sensitive data exposure. Backend developers must understand and prevent each of these risks in system design."
+ },
+ "Bảo mật Web › Server Security Hardening": {
+  "ten": "Server Security Hardening",
+  "moTa": "Hardening includes updating the operating system, configuring the firewall, disabling unneeded services, and limiting access. It is the last line of defense before code runs in production."
+ },
+ "Bảo mật Web › Thực hành chặng: Bảo mật Web": {
+  "ten": "Stage Practice: Web Security",
+  "moTa": "You can do the main work of the \"Web Security\" stage on your own."
+ },
+ "Bảo mật Web › Kiểm tra chặng: Bảo mật Web": {
+  "ten": "Stage Check: Web Security",
+  "moTa": "You know which parts of \"Web Security\" you have mastered and which to revisit."
+ },
+ "CI/CD › CI/CD": {
+  "ten": "CI/CD",
+  "moTa": "Build, test, and deploy automatically on every push: GitHub Actions, GitLab CI, Jenkins."
+ },
+ "CI/CD › Tích hợp liên tục (CI)": {
+  "ten": "Continuous Integration (CI)",
+  "moTa": "Continuous integration automatically runs tests and quality checks on every change, catching errors early and lowering the risk when you merge code."
+ },
+ "CI/CD › Triển khai liên tục (CD)": {
+  "ten": "Continuous Deployment (CD)",
+  "moTa": "Continuous deployment automatically pushes tested code to staging or production, shortening the time from commit to release."
+ },
+ "CI/CD › Thực hành chặng: CI/CD": {
+  "ten": "Stage Practice: CI/CD",
+  "moTa": "You can do the main work of the \"CI/CD\" stage on your own."
+ },
+ "CI/CD › Kiểm tra chặng: CI/CD": {
+  "ten": "Stage Check: CI/CD",
+  "moTa": "You know which parts of \"CI/CD\" you have mastered and which to revisit."
+ },
+ "Chuyên sâu Database › ORM": {
+  "ten": "ORM",
+  "moTa": "Prisma/TypeORM/SQLAlchemy: type-safe database access and migrations."
+ },
+ "Chuyên sâu Database › ACID & Transactions": {
+  "ten": "ACID & Transactions",
+  "moTa": "Atomicity, Consistency, Isolation, Durability: guarantees of data integrity."
+ },
+ "Chuyên sâu Database › Normalization": {
+  "ten": "Normalization",
+  "moTa": "1NF/2NF/3NF: normalize the schema to avoid duplication and data anomalies."
+ },
+ "Chuyên sâu Database › N+1 Problem": {
+  "ten": "N+1 Problem",
+  "moTa": "The classic ORM performance bug: 1 parent query plus N repeated child queries. Fix it with eager loading or a join."
+ },
+ "Chuyên sâu Database › Database Failure Modes & Profiling": {
+  "ten": "Database Failure Modes & Profiling",
+  "moTa": "Understand how a DB fails (deadlock, timeout, disk full) and how to profile slow queries (EXPLAIN ANALYZE)."
+ },
+ "Chuyên sâu Database › Loadshifting": {
+  "ten": "Loadshifting",
+  "moTa": "Load shifting moves heavy work from peak times to off-peak times to balance load. Backend developers use it to cut infrastructure cost and avoid overload."
+ },
+ "Chuyên sâu Database › Database Indexing chiến lược": {
+  "ten": "Database Indexing Strategy",
+  "moTa": "Indexes make queries fast but cost extra memory and slow down writes. Backend developers need to analyze query plans, choose the right index type (B-tree, Hash, GIN, GiST), and avoid over-indexing."
+ },
+ "Chuyên sâu Database › Database nâng cao": {
+  "ten": "Advanced Databases",
+  "moTa": "Learn the advanced techniques: table partitioning to manage large tables, materialized views to cache complex results, window functions for in-query analysis, and CTEs to write readable queries."
+ },
+ "Chuyên sâu Database › Database Connection Pooling": {
+  "ten": "Database Connection Pooling",
+  "moTa": "Connection pooling reduces the overhead of creating new connections. Use it when the application sends many concurrent requests to the database, to avoid exhaustion."
+ },
+ "Chuyên sâu Database › Thực hành chặng: Chuyên sâu Database": {
+  "ten": "Stage Practice: Databases in Depth",
+  "moTa": "You can do the main work of the \"Databases in Depth\" stage on your own."
+ },
+ "Chuyên sâu Database › Kiểm tra chặng: Chuyên sâu Database": {
+  "ten": "Stage Check: Databases in Depth",
+  "moTa": "You know which parts of \"Databases in Depth\" you have mastered and which to revisit."
+ },
+ "Mở rộng Database (Scaling) › Database Indexes": {
+  "ten": "Database Indexes",
+  "moTa": "B-tree/hash indexes speed up queries at the cost of write speed and storage."
+ },
+ "Mở rộng Database (Scaling) › Migrations": {
+  "ten": "Migrations",
+  "moTa": "Versioned schema changes that you can apply and roll back safely over time."
+ },
+ "Mở rộng Database (Scaling) › Data Replication": {
+  "ten": "Data Replication",
+  "moTa": "Copy data to other nodes to increase read capacity and fault tolerance."
+ },
+ "Mở rộng Database (Scaling) › Sharding Strategies": {
+  "ten": "Sharding Strategies",
+  "moTa": "Split data across several DB nodes by key, to scale writes when one machine is not enough."
+ },
+ "Mở rộng Database (Scaling) › CAP Theorem": {
+  "ten": "CAP Theorem",
+  "moTa": "Consistency, Availability, Partition tolerance: you can only pick 2 of 3 when the network partitions."
+ },
+ "Mở rộng Database (Scaling) › Scaling Databases": {
+  "ten": "Scaling Databases",
+  "moTa": "Vertical scaling (upgrading hardware) has limits, while horizontal scaling (read replicas, sharding, partitioning) is the sustainable path. Knowing when to use which is key to backend architecture."
+ },
+ "Mở rộng Database (Scaling) › Backpressure": {
+  "ten": "Backpressure",
+  "moTa": "Backpressure is a mechanism where an upstream tells the downstream it is overloaded so it slows down sending. Backend developers use backpressure to keep the system from crashing when traffic spikes."
+ },
+ "Mở rộng Database (Scaling) › Load Balancing": {
+  "ten": "Load Balancing",
+  "moTa": "A load balancer distributes requests across several servers so none is overloaded. Backend developers need to know load balancing algorithms and how health checks remove failed nodes."
+ },
+ "Mở rộng Database (Scaling) › Thực hành chặng: Mở rộng Database": {
+  "ten": "Stage Practice: Scaling Databases",
+  "moTa": "You can do the main work of the \"Scaling Databases\" stage on your own."
+ },
+ "Mở rộng Database (Scaling) › Kiểm tra chặng: Mở rộng Database": {
+  "ten": "Stage Check: Scaling Databases",
+  "moTa": "You know which parts of \"Scaling Databases\" you have mastered and which to revisit."
+ },
+ "Kiến trúc phần mềm › Monolithic vs Microservices": {
+  "ten": "Monolithic vs Microservices",
+  "moTa": "Monolith: one codebase and a simple deployment. Microservices: split by domain and scale independently."
+ },
+ "Kiến trúc phần mềm › SOA": {
+  "ten": "SOA",
+  "moTa": "Service-oriented architecture, the predecessor of microservices, communicating through an ESB."
+ },
+ "Kiến trúc phần mềm › Serverless": {
+  "ten": "Serverless",
+  "moTa": "Run functions on events (AWS Lambda and so on), with no servers to manage, and pay per invocation."
+ },
+ "Kiến trúc phần mềm › Service Mesh": {
+  "ten": "Service Mesh",
+  "moTa": "An infrastructure layer that manages communication between microservices (Istio/Linkerd): retries, mTLS, and observability."
+ },
+ "Kiến trúc phần mềm › Twelve-Factor App": {
+  "ten": "Twelve-Factor App",
+  "moTa": "12 principles for building modern SaaS: config through env, stateless, dev/prod parity."
+ },
+ "Kiến trúc phần mềm › Kiến trúc Monolith": {
+  "ten": "Monolith Architecture",
+  "moTa": "A monolithic architecture packs all the logic (interface, processing, data) into a single codebase. It suits the start of a project, so you understand the business before splitting into microservices."
+ },
+ "Kiến trúc phần mềm › Các mẫu kiến trúc phần mềm (Architectural Patterns)": {
+  "ten": "Architectural Patterns",
+  "moTa": "Patterns such as layered, event-driven, and space-based solve common design problems. Knowing several lets you pick the right architecture for each context instead of applying one mechanically."
+ },
+ "Kiến trúc phần mềm › Microservices": {
+  "ten": "Microservices",
+  "moTa": "Microservices is an architecture that decomposes a monolith into small, independent services that you can deploy separately. Each service owns its own database (database per service) and communicates through an API or a message queue. Backend developers need to understand inter-service communication, service discovery, distributed tracing, and how to manage data consistency between services."
+ },
+ "Kiến trúc phần mềm › Thực hành chặng: Kiến trúc phần mềm": {
+  "ten": "Stage Practice: Software Architecture",
+  "moTa": "You can do the main work of the \"Software Architecture\" stage on your own."
+ },
+ "Kiến trúc phần mềm › Kiểm tra chặng: Kiến trúc phần mềm": {
+  "ten": "Stage Check: Software Architecture",
+  "moTa": "You know which parts of \"Software Architecture\" you have mastered and which to revisit."
+ },
+ "Nguyên tắc thiết kế › GOF Design Patterns": {
+  "ten": "GOF Design Patterns",
+  "moTa": "Singleton, Factory, Observer, Strategy, and so on: the classic design patterns."
+ },
+ "Nguyên tắc thiết kế › Domain-Driven Design": {
+  "ten": "Domain-Driven Design",
+  "moTa": "Model software around the business domain: ubiquitous language and bounded contexts."
+ },
+ "Nguyên tắc thiết kế › Test-Driven Development": {
+  "ten": "Test-Driven Development",
+  "moTa": "Write the test before the code: Red, Green, Refactor."
+ },
+ "Nguyên tắc thiết kế › CQRS & Event Sourcing": {
+  "ten": "CQRS & Event Sourcing",
+  "moTa": "Separate the read and write models (CQRS); store a sequence of events instead of the final state (event sourcing)."
+ },
+ "Nguyên tắc thiết kế › Refactoring": {
+  "ten": "Refactoring",
+  "moTa": "Refactoring is restructuring code to improve readability, maintainability, and performance without changing external behavior. It is an essential skill for keeping a backend codebase healthy over the long term."
+ },
+ "Nguyên tắc thiết kế › Thực hành chặng: Nguyên tắc thiết kế": {
+  "ten": "Stage Practice: Design Principles",
+  "moTa": "You can do the main work of the \"Design Principles\" stage on your own."
+ },
+ "Nguyên tắc thiết kế › Kiểm tra chặng: Nguyên tắc thiết kế": {
+  "ten": "Stage Check: Design Principles",
+  "moTa": "You know which parts of \"Design Principles\" you have mastered and which to revisit."
+ },
+ "Container hoá › Docker": {
+  "ten": "Docker",
+  "moTa": "Package an app and its dependencies into an image that runs the same everywhere."
+ },
+ "Container hoá › Container vs Virtual Machine": {
+  "ten": "Container vs Virtual Machine",
+  "moTa": "Containers share the host kernel (light and fast); VMs virtualize a whole OS (heavier, more isolated)."
+ },
+ "Container hoá › Kubernetes": {
+  "ten": "Kubernetes",
+  "moTa": "Orchestrate containers at scale: scaling, self-healing, and rolling updates."
+ },
+ "Container hoá › LXC — Linux Containers": {
+  "ten": "LXC: Linux Containers",
+  "moTa": "LXC provides operating-system-level virtualization, letting you run several isolated Linux systems on one kernel. It is lighter than Docker because it does not virtualize the kernel, and it suits environments that need high performance."
+ },
+ "Container hoá › Thực hành chặng: Container hoá": {
+  "ten": "Stage Practice: Containerization",
+  "moTa": "You can do the main work of the \"Containerization\" stage on your own."
+ },
+ "Container hoá › Kiểm tra chặng: Container hoá": {
+  "ten": "Stage Check: Containerization",
+  "moTa": "You know which parts of \"Containerization\" you have mastered and which to revisit."
+ },
+ "Web Server & Search Engine › Nginx": {
+  "ten": "Nginx",
+  "moTa": "Reverse proxy, load balancer, and static file serving: a standard piece of modern web infrastructure."
+ },
+ "Web Server & Search Engine › Apache / Caddy / IIS": {
+  "ten": "Apache / Caddy / IIS",
+  "moTa": "Apache is the classic; Caddy does HTTPS automatically; IIS is the Windows/.NET standard."
+ },
+ "Web Server & Search Engine › Elasticsearch / Solr": {
+  "ten": "Elasticsearch / Solr",
+  "moTa": "Full-text search engines built on Lucene, for searching and analyzing large data."
+ },
+ "Web Server & Search Engine › Search Engines": {
+  "ten": "Search Engines",
+  "moTa": "Learn how search engines work: inverted index, scoring, ranking, and faceted search. Use Elasticsearch or Meilisearch to build powerful search features for your application."
+ },
+ "Web Server & Search Engine › Web Servers tổng quan": {
+  "ten": "Web Servers Overview",
+  "moTa": "A web server receives HTTP requests from clients, processes them, and returns responses. Understanding how a web server works (request lifecycle, virtual hosting, connection handling) is the basis for configuring and tuning server performance."
+ },
+ "Web Server & Search Engine › Caddy": {
+  "ten": "Caddy",
+  "moTa": "Caddy is a web server written in Go, known for automatic HTTPS (Let's Encrypt) and simple configuration files. It suits quick deployments, reverse proxying, and static site hosting."
+ },
+ "Web Server & Search Engine › Elasticsearch": {
+  "ten": "Elasticsearch",
+  "moTa": "Elasticsearch is an open-source distributed search engine built on Apache Lucene, optimized for full-text search, analytics, and real-time data ingestion. It stores data as JSON and offers a RESTful API for queries. Use it to build search in e-commerce, log analysis (ELK Stack), and application search."
+ },
+ "Web Server & Search Engine › Apache Solr": {
+  "ten": "Apache Solr",
+  "moTa": "Apache Solr is an open-source search platform built on Apache Lucene, with strong search features including full-text search, faceted navigation, highlighting, and spell checking. Solr is used in enterprise systems that need complex search and high scalability."
+ },
+ "Web Server & Search Engine › Microsoft IIS": {
+  "ten": "Microsoft IIS",
+  "moTa": "Learn IIS, the native Windows web server. Configure application pools, request-handling modules, and URL rewrite, and know when to choose IIS over Nginx/Apache."
+ },
+ "Web Server & Search Engine › Web Server nâng cao": {
+  "ten": "Advanced Web Servers",
+  "moTa": "Go deeper on web servers: reverse proxy vs forward proxy, how to do SSL termination, layer-7 load balancing, rate limiting, and production configuration for high performance."
+ },
+ "Web Server & Search Engine › Thực hành chặng: Web Server & Search Engine": {
+  "ten": "Stage Practice: Web Server & Search Engine",
+  "moTa": "You can do the main work of the \"Web Server & Search Engine\" stage on your own."
+ },
+ "Web Server & Search Engine › Kiểm tra chặng: Web Server & Search Engine": {
+  "ten": "Stage Check: Web Server & Search Engine",
+  "moTa": "You know which parts of \"Web Server & Search Engine\" you have mastered and which to revisit."
+ },
+ "Message Broker & Real-time › Message Queue (RabbitMQ/Kafka)": {
+  "ten": "Message Queue (RabbitMQ/Kafka)",
+  "moTa": "Asynchronous processing, decoupling services, and absorbing traffic spikes."
+ },
+ "Message Broker & Real-time › WebSockets": {
+  "ten": "WebSockets",
+  "moTa": "A two-way real-time channel: chat, notifications, and live updates."
+ },
+ "Message Broker & Real-time › Server-Sent Events": {
+  "ten": "Server-Sent Events",
+  "moTa": "A one-way server-to-client channel over HTTP. It is lighter than WebSocket for streaming notifications."
+ },
+ "Message Broker & Real-time › Long / Short Polling": {
+  "ten": "Long / Short Polling",
+  "moTa": "The client asks the server again at intervals (short), or the server holds the request until data arrives (long). The old approach before WebSocket."
+ },
+ "Message Broker & Real-time › RabbitMQ": {
+  "ten": "RabbitMQ",
+  "moTa": "RabbitMQ is a message broker that supports several protocols (AMQP, MQTT, STOMP) and decouples services with message queues. It suits systems that need reliable messaging with pub/sub and work queue patterns."
+ },
+ "Message Broker & Real-time › Apache Kafka": {
+  "ten": "Apache Kafka",
+  "moTa": "Kafka is a distributed streaming system that stores messages as an append-only log. It handles millions of messages per second and suits event-driven architecture, real-time analytics, and data pipelines."
+ },
+ "Message Broker & Real-time › Message Brokers tổng quan": {
+  "ten": "Message Brokers Overview",
+  "moTa": "Each message broker has its own strengths: Kafka for very high throughput, RabbitMQ for protocol flexibility, and NATS for simplicity and speed. Understanding the differences helps you pick the right tool for a specific problem."
+ },
+ "Message Broker & Real-time › Dữ liệu thời gian thực (Real-Time Data)": {
+  "ten": "Real-Time Data",
+  "moTa": "Real-time data is processed and delivered as soon as it is created, with no significant delay. Common architectures include event-driven systems, streaming platforms (Kafka), and real-time databases. Common uses: chat, live notifications, collaborative editing, and real-time dashboards."
+ },
+ "Message Broker & Real-time › Long Polling & Short Polling": {
+  "ten": "Long Polling & Short Polling",
+  "moTa": "Short polling sends HTTP requests at intervals to check for new data, while long polling keeps the connection open until the server has new data or a timeout occurs. These HTTP techniques simulate real time when WebSockets are not available, with trade-offs among resource usage, latency, and server load."
+ },
+ "Message Broker & Real-time › Thực hành chặng: Message Broker & Real-time": {
+  "ten": "Stage Practice: Message Broker & Real-Time",
+  "moTa": "You can do the main work of the \"Message Broker & Real-Time\" stage on your own."
+ },
+ "Message Broker & Real-time › Kiểm tra chặng: Message Broker & Real-time": {
+  "ten": "Stage Check: Message Broker & Real-Time",
+  "moTa": "You know which parts of \"Message Broker & Real-Time\" you have mastered and which to revisit."
+ },
+ "NoSQL Database › MongoDB": {
+  "ten": "MongoDB",
+  "moTa": "A document store with a flexible schema, and the most popular NoSQL database."
+ },
+ "NoSQL Database › DynamoDB / Firebase": {
+  "ten": "DynamoDB / Firebase",
+  "moTa": "DynamoDB (AWS) is a fully managed key-value/document store; Firebase (Google) is a realtime database for apps."
+ },
+ "NoSQL Database › Cassandra / CouchDB": {
+  "ten": "Cassandra / CouchDB",
+  "moTa": "Cassandra: wide-column, extremely fast writes, distributed with no single point of failure. CouchDB: documents with offline-first sync."
+ },
+ "NoSQL Database › Neo4j (Graph DB)": {
+  "ten": "Neo4j (Graph DB)",
+  "moTa": "A graph database: queries over complex relationships (social networks, recommendations) are orders of magnitude faster than SQL joins."
+ },
+ "NoSQL Database › InfluxDB / TimescaleDB": {
+  "ten": "InfluxDB / TimescaleDB",
+  "moTa": "Time-series databases, optimized for time-based data (metrics, IoT, logs)."
+ },
+ "NoSQL Database › NoSQL Databases": {
+  "ten": "NoSQL Databases",
+  "moTa": "Learn the 4 kinds of NoSQL: document (MongoDB), key-value (Redis, DynamoDB), column-family (Cassandra), and graph (Neo4j). Know when to use NoSQL instead of an RDBMS: flexible schema, write scaling, and nested data."
+ },
+ "NoSQL Database › MongoDB chi tiết": {
+  "ten": "MongoDB in Detail",
+  "moTa": "MongoDB stores data as BSON documents with a flexible schema. You need to master the aggregation pipeline, compound indexes, schema design patterns, and sharding to use it well."
+ },
+ "NoSQL Database › CouchDB": {
+  "ten": "CouchDB",
+  "moTa": "CouchDB is a document database with a RESTful API and synchronization between instances (multi-primary replication). It suits offline-first applications and data sync across many devices."
+ },
+ "NoSQL Database › Neo4j — Cơ sở dữ liệu đồ thị": {
+  "ten": "Neo4j: The Graph Database",
+  "moTa": "Neo4j stores data as nodes and relationships, optimized for problems that need deep relationship queries: social networks, recommendation engines, fraud detection, and graph traversal."
+ },
+ "NoSQL Database › Vector Database": {
+  "ten": "Vector Database",
+  "moTa": "A vector database stores embeddings and supports similarity search, and is used in RAG and AI applications. Backend developers need to know how to integrate vector search into an application."
+ },
+ "NoSQL Database › Time-Series Database": {
+  "ten": "Time-Series Database",
+  "moTa": "A time-series database is optimized for data tracked over time, such as metrics, sensor data, and logs. Backend developers need to know how to choose a TSDB and query data over time ranges efficiently."
+ },
+ "NoSQL Database › RethinkDB": {
+  "ten": "RethinkDB",
+  "moTa": "RethinkDB is an open-source distributed document database designed for real-time applications. Its special feature is changefeeds, which let an application get a notification when data changes instead of polling. It supports joins, subqueries, and the flexible ReQL query language. It suits apps that need real-time dashboards and collaborative features."
+ },
+ "NoSQL Database › InfluxDB": {
+  "ten": "InfluxDB",
+  "moTa": "InfluxDB is a time-series database optimized for storing and querying time-based data: metrics, events, and analytics. It uses InfluxQL (similar to SQL) and supports data retention policies. Common uses: IoT sensor data, monitoring systems, APM, and financial data. Backend developers need it when building systems that require time-based analysis."
+ },
+ "NoSQL Database › TimescaleDB": {
+  "ten": "TimescaleDB",
+  "moTa": "TimescaleDB is a PostgreSQL extension designed for time-series data, combining SQL capabilities with time-series optimizations. It uses hypertables and chunks to handle high write throughput and fast time-based queries. Its advantage is compatibility with the PostgreSQL ecosystem (ORMs, tools), and it can serve both relational and time-series workloads."
+ },
+ "NoSQL Database › Apache Cassandra": {
+  "ten": "Apache Cassandra",
+  "moTa": "Cassandra is a distributed NoSQL database designed to handle massive amounts of data across many nodes with no single point of failure. It uses eventual consistency and CQL (Cassandra Query Language), which is similar to SQL. It suits write-heavy workloads such as IoT data collection, activity logging, and recommendation systems. It requires data modeling that differs from a relational DB."
+ },
+ "NoSQL Database › AWS Neptune": {
+  "ten": "AWS Neptune",
+  "moTa": "AWS Neptune is a managed graph database service that supports both property graphs (Apache TinkerPop Gremlin, Neptune Frames) and RDF (SPARQL). Graph databases store data as nodes and relationships, so complex relationship queries are very efficient. Use cases: social networks, recommendation engines, fraud detection, and knowledge graphs."
+ },
+ "NoSQL Database › ClickHouse": {
+  "ten": "ClickHouse",
+  "moTa": "ClickHouse is a column-oriented database optimized for analytical (OLAP) queries over billions of rows at high speed. Backend developers need it when a system must handle real-time analytics."
+ },
+ "NoSQL Database › ScyllaDB": {
+  "ten": "ScyllaDB",
+  "moTa": "ScyllaDB is a columnar NoSQL database compatible with the Cassandra API, written in pure C++ for very low latency. You need it when the system requires huge throughput while keeping latency low."
+ },
+ "NoSQL Database › DGraph": {
+  "ten": "DGraph",
+  "moTa": "DGraph is a distributed graph database that uses GraphQL natively, optimized for data with complex relationships between entities (social networks, recommendation systems)."
+ },
+ "NoSQL Database › Vector Databases & Semantic Search": {
+  "ten": "Vector Databases & Semantic Search",
+  "moTa": "Learn to store and search vector embeddings with pgvector, Pinecone, Weaviate, or Qdrant. A vector DB enables semantic search, unlike traditional keyword search."
+ },
+ "NoSQL Database › Embeddings": {
+  "ten": "Embeddings",
+  "moTa": "Create embedding vectors from text, images, and audio with OpenAI Embeddings, Vertex AI, or open-source models such as sentence-transformers. Embeddings are the foundation for RAG and semantic search."
+ },
+ "NoSQL Database › Thực hành chặng: NoSQL Database": {
+  "ten": "Stage Practice: NoSQL Database",
+  "moTa": "You can do the main work of the \"NoSQL Database\" stage on your own."
+ },
+ "NoSQL Database › Kiểm tra chặng: NoSQL Database": {
+  "ten": "Stage Check: NoSQL Database",
+  "moTa": "You know which parts of \"NoSQL Database\" you have mastered and which to revisit."
+ },
+ "Thiết kế cho quy mô lớn › Types of Scaling": {
+  "ten": "Types of Scaling",
+  "moTa": "Vertical (a stronger machine) vs horizontal (more machines plus a load balancer)."
+ },
+ "Thiết kế cho quy mô lớn › Migration Strategies": {
+  "ten": "Migration Strategies",
+  "moTa": "Blue-green, canary, and rolling deploys: change a production system with no downtime."
+ },
+ "Thiết kế cho quy mô lớn › Graceful Degradation & Circuit Breaker": {
+  "ten": "Graceful Degradation & Circuit Breaker",
+  "moTa": "The system keeps working (with fewer features) when part of it fails; a circuit breaker stops calls to a failing service."
+ },
+ "Thiết kế cho quy mô lớn › Throttling & Backpressure": {
+  "ten": "Throttling & Backpressure",
+  "moTa": "Limit the request rate (rate limiting) and signal back to the producer when the consumer is overloaded."
+ },
+ "Thiết kế cho quy mô lớn › Building for Scale": {
+  "ten": "Building for Scale",
+  "moTa": "Designing for scale is not only about technology but also about process. Read about horizontal vs vertical scaling, stateless design, database optimization, caching strategy, and how to measure so you know when to scale."
+ },
+ "Thiết kế cho quy mô lớn › Thực hành chặng: Thiết kế cho quy mô lớn": {
+  "ten": "Stage Practice: Designing for Scale",
+  "moTa": "You can do the main work of the \"Designing for Scale\" stage on your own."
+ },
+ "Thiết kế cho quy mô lớn › Kiểm tra chặng: Thiết kế cho quy mô lớn": {
+  "ten": "Stage Check: Designing for Scale",
+  "moTa": "You know which parts of \"Designing for Scale\" you have mastered and which to revisit."
+ },
+ "Observability › Instrumentation & Monitoring": {
+  "ten": "Instrumentation & Monitoring",
+  "moTa": "Measure and collect system metrics (CPU, latency, error rate) with Prometheus and Grafana."
+ },
+ "Observability › Telemetry & Observability": {
+  "ten": "Telemetry & Observability",
+  "moTa": "Logs, metrics, and traces (the 3 pillars), with OpenTelemetry to standardize collection."
+ },
+ "Observability › Observability trong hệ thống phân tán": {
+  "ten": "Observability in Distributed Systems",
+  "moTa": "Observability is the ability to understand a system's internal state from its external signals. Backend developers need the three pillars: metrics, logs, and traces (following a request) to debug and optimize."
+ },
+ "Observability › Monitoring và Alerting": {
+  "ten": "Monitoring and Alerting",
+  "moTa": "Monitoring collects and displays metrics in real time, and alerting notifies you when a threshold is crossed. Backend developers need to set up monitoring properly, avoid alert fatigue, and tell symptoms from causes."
+ },
+ "Observability › Telemetry và Distributed Tracing": {
+  "ten": "Telemetry and Distributed Tracing",
+  "moTa": "Telemetry sends observability data from the application to a backend. Distributed tracing follows a request across many services, helping you pinpoint where a microservices architecture slows down."
+ },
+ "Observability › Observability": {
+  "ten": "Observability",
+  "moTa": "Observability is the ability to understand a system's internal state from its external outputs, including logging, metrics, and distributed tracing. Unlike monitoring (watching health checks), observability helps you debug systems when an unforeseen incident happens. Backend developers need it to build systems that can be debugged in production."
+ },
+ "Observability › Thực hành chặng: Observability": {
+  "ten": "Stage Practice: Observability",
+  "moTa": "You can do the main work of the \"Observability\" stage on your own."
+ },
+ "Observability › Kiểm tra chặng: Observability": {
+  "ten": "Stage Check: Observability",
+  "moTa": "You know which parts of \"Observability\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: API đặt phòng chịu được tranh chấp": {
+  "ten": "Project: A Booking API That Survives Contention",
+  "moTa": "You have an API that holds up under contention, and you prove it with tests."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Tiếp: DevOps": {
+  "ten": "Next: DevOps",
+  "moTa": "Deeper CI/CD, Kubernetes, and infrastructure monitoring."
+ },
+ "Tiếp tục học › Tiếp: System Design": {
+  "ten": "Next: System Design",
+  "moTa": "Design large systems: load balancers, caches, message queues, and databases at the architecture level."
+ },
+ "Tiếp tục học › AI-assisted backend dev": {
+  "ten": "AI-Assisted Backend Dev",
+  "moTa": "Claude Code and Cursor generate services, migrations, and tests quickly. You still need to understand the architecture above to judge what is right and wrong."
+ },
+ "Tiếp tục học › AI-assisted Backend Development": {
+  "ten": "AI-Assisted Backend Development",
+  "moTa": "AI helps backend developers write code, debug, create tests, and optimize queries. Using it properly speeds up development while keeping quality and your understanding of what the AI produces."
+ },
+ "Tiếp tục học › Claude Code": {
+  "ten": "Claude Code",
+  "moTa": "Claude Code is Anthropic's CLI tool for working with Claude directly in the terminal. It reads and edits files, runs commands, and carries out programming tasks end to end."
+ },
+ "Tiếp tục học › GitHub Copilot": {
+  "ten": "GitHub Copilot",
+  "moTa": "Copilot suggests code from context in real time right inside the IDE. Knowing how to use it speeds up writing boilerplate, tests, and refactors considerably."
+ },
+ "Tiếp tục học › Cursor": {
+  "ten": "Cursor",
+  "moTa": "Cursor is an IDE built around AI. It supports collaborative (multiplayer) editing, smart diff views, and AI modes such as Agent and Composer for modern workflows."
+ },
+ "Tiếp tục học › Antigravity": {
+  "ten": "Antigravity",
+  "moTa": "Google Antigravity is Google's \"agent-first\" coding tool: the agent plans, edits code, runs commands, and checks in a browser, then presents the result for a person to approve. It is NOT a mode of Claude Code (Claude Code has its own agent loop in the terminal). With any tool, read the diff and run the tests before you merge."
+ },
+ "Tiếp tục học › LLM hoạt động thế nào": {
+  "ten": "How LLMs Work",
+  "moTa": "Understanding how a large language model processes text through tokenization, embeddings, and the attention mechanism helps backend developers work with AI APIs more effectively (better prompts, handling output)."
+ },
+ "Tiếp tục học › AI-assisted vs Traditional Coding": {
+  "ten": "AI-Assisted vs Traditional Coding",
+  "moTa": "AI-assisted coding suits boilerplate, tests, refactors, and documentation. Writing by hand is still needed for complex business logic, system architecture, and maintaining critical code. Knowing the difference is a core skill."
+ },
+ "Tiếp tục học › Documentation Generation": {
+  "ten": "Documentation Generation",
+  "moTa": "AI can generate docstrings, READMEs, changelogs, and API docs from source code automatically. This keeps documentation up to date without manual effort."
+ },
+ "Tiếp tục học › AI-assisted Coding": {
+  "ten": "AI-Assisted Coding",
+  "moTa": "AI does more than suggest code: it analyzes logs, writes migrations, generates test cases, and debugs production issues. Using AI at the right step of the SDLC raises productivity considerably."
+ },
+ "Tiếp tục học › Prompting Techniques": {
+  "ten": "Prompting Techniques",
+  "moTa": "Prompt techniques such as zero-shot, few-shot, chain-of-thought, and role-based prompting get more accurate output from an LLM. Backend developers use good prompts to generate code, write specs, and analyze data."
+ },
+ "Tiếp tục học › Google Gemini API": {
+  "ten": "Google Gemini API",
+  "moTa": "Gemini is Google's LLM. It supports text, images, audio, and video, and has a context window of up to millions of tokens. It suits long context or multimodal data in the backend."
+ },
+ "Tiếp tục học › OpenAI API": {
+  "ten": "OpenAI API",
+  "moTa": "OpenAI offers GPT-4, GPT-4o, and newer models through an API, and it is the de facto standard for many AI applications. Backend developers need to know how to integrate it, handle errors, and optimize cost."
+ },
+ "Tiếp tục học › Anthropic API": {
+  "ten": "Anthropic API",
+  "moTa": "The Anthropic API offers Claude 3.5 with Constitutional AI for safer responses, vision support, and strong tool use. It suits cases where you need reliable AI for important backend business logic."
+ },
+ "Tiếp tục học › MCP (Model Context Protocol)": {
+  "ten": "MCP (Model Context Protocol)",
+  "moTa": "Learn MCP, the standard protocol for connecting an LLM to your databases, APIs, filesystem, and tools. MCP lets the backend become a trusted source of context for AI."
+ },
+ "Tiếp tục học › LLM Integration Skills": {
+  "ten": "LLM Integration Skills",
+  "moTa": "Get solid on streaming responses, function calling, structured output (JSON mode), retry logic, token budgeting, cost optimization, and fallbacks when integrating an LLM API into a backend service."
+ },
+ "Tiếp tục học › RAG (Retrieval-Augmented Generation)": {
+  "ten": "RAG (Retrieval-Augmented Generation)",
+  "moTa": "RAG combines retrieval (vector search) with an LLM to produce accurate, up-to-date answers. Understand chunking strategy, embedding models, vector stores, and how to evaluate RAG quality."
+ },
+ "Tiếp tục học › RAGs (Retrieval-Augmented Generation Systems)": {
+  "ten": "RAGs (Retrieval-Augmented Generation Systems)",
+  "moTa": "Learn the RAG architecture: chunk text, embed it as vectors, store it in a vector database, retrieve the relevant passages for a query, then pass them to the LLM. Use it when the LLM must answer accurately from your own data (internal documents, a codebase, a knowledge base)."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

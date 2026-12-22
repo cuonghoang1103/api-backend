@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage, { type TongQuanProps, type VoBai } from '@/components/sach-hoc/CoursePage';
 import coDien from '@/components/sach-hoc/coDien.module.css';
+import { MucAmThanh } from '@/components/language/vo/MucAmThanh';
+import { NutLoa } from '@/components/language/vo/NutLoa';
 import { BaoDoiPhongCach, NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { NutVoGiaoDien } from '@/components/language/vo/NutVoGiaoDien';
 import { BaoLuiVo, GiuVoMoi, KhungChoVo, khungCho } from '@/components/language/vo/VoMoi';
@@ -17,6 +19,8 @@ import khung from './tu/khung.module.css';
 const cho = khungCho('trung');
 const TuChu = dynamic(() => import('./tu/TuChu'), { loading: cho });
 const BaiTu = dynamic(() => import('./tu/aoTu'), { loading: cho });
+const AM = { ma: 'amSoi', ten: { vi: 'Ấm nước sôi', en: 'Simmering kettle' }, mo: { vi: 'Lăn tăn, rất nhỏ, trong lúc bạn học.', en: 'A very quiet simmer while you study.' } } as const;
+const SAN = ['nganGo', 'dayNgan', 'khoiGo', 'butLong'] as const;
 const veTongQuan = (p: TongQuanProps) => <GiuVoMoi khoa="trung"><TuChu {...p} /></GiuVoMoi>;
 const Bai = (p: VoBaiProps) => <GiuVoMoi khoa="trung"><BaiTu {...p} /></GiuVoMoi>;
 const VO_BAI: VoBai = { Bai, nhanBuoi: () => true };
@@ -46,7 +50,8 @@ export default function ChPage() {
       tran={moi}
       voBai={moi ? VO_BAI : undefined}
       nutVo={<NutVoGiaoDien khoa="trung" vo={vo} />}
-      nutPhongCach={(lop) => <NutPhongCach khoa="trung" vo={vo} lop={lop} bieuTuong={!moi} />}
+      mucAmThanh={moi && <MucAmThanh thu="nganGo" nen={AM} />}
+      nutPhongCach={(lop) => <>{moi && <NutLoa lop={lop} thu="nganGo" san={SAN} nen={AM.ma} />}<NutPhongCach khoa="trung" vo={vo} lop={lop} bieuTuong={!moi} /></>}
     />
     </>
   );

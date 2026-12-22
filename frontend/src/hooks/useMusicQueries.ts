@@ -42,18 +42,31 @@ interface RawTrack {
   category?: string | null;
   /** Link YouTube gốc của bài đã rút về R2 (máy chủ chỉ trả khi là link YouTube). */
   publicId?: string | null;
+  cachNghe?: 'tep' | 'youtube' | 'can-tim' | null;
+  lufs?: number | null;
+  dinhDb?: number | null;
+  giayPhep?: string | null;
+  linkGiayPhep?: string | null;
+  linkNguon?: string | null;
+  tamTrang?: string | null;
+  coQuyenPhat?: boolean | null;
+  nguonQuyen?: string | null;
+  hocBai?: boolean | null;
 }
 
 /**
  * Normalize a raw backend track to the frontend Track format.
  * Converts numeric IDs to strings and builds a valid audioUrl.
  */
+/** Tên lấy từ YouTube từng lưu cả mã HTML (“&amp;”, “&#39;”). */
+const boMaHtml = (s?: string | null) => (s ?? '').replace(/&(amp|quot|#0?39|apos|lt|gt);/g, (_m, k: string) => ({ amp: '&', quot: '"', lt: '<', gt: '>' } as Record<string, string>)[k] ?? "'").trim();
+
 export function normalizeTrack(raw: RawTrack): Track {
   const audioUrl = buildPlaybackUrl(raw);
   return {
     id: String(raw.id),
-    title: raw.title ?? 'Unknown',
-    artist: raw.artist ?? 'Unknown Artist',
+    title: boMaHtml(raw.title) || 'Chưa có tên',
+    artist: boMaHtml(raw.artist) || 'Không rõ ca sĩ',
     // Chưa biết thời lượng ⇒ để TRỐNG (giao diện ẩn), không hiện "0:00" như bài hỏng (08/12/2026).
     // Trình phát nạp xong file sẽ biết số thật và báo lên máy chủ (useBaoThoiLuong).
     duration: raw.durationSeconds ? formatDuration(raw.durationSeconds) : '',
@@ -66,10 +79,22 @@ export function normalizeTrack(raw: RawTrack): Track {
     createdAt: raw.createdAt ?? undefined,
     category: raw.category ?? undefined,
     publicId: raw.publicId ?? undefined,
+    cachNghe: raw.cachNghe ?? undefined,
+    lufs: raw.lufs ?? undefined,
+    dinhDb: raw.dinhDb ?? undefined,
+    giayPhep: raw.giayPhep ?? undefined,
+    linkGiayPhep: raw.linkGiayPhep ?? undefined,
+    linkNguon: raw.linkNguon ?? undefined,
+    tamTrang: raw.tamTrang ?? undefined,
+    coQuyenPhat: raw.coQuyenPhat ?? undefined,
+    nguonQuyen: raw.nguonQuyen ?? undefined,
+    hocBai: raw.hocBai ?? undefined,
   };
 }
 
 function buildPlaybackUrl(raw: RawTrack): string {
+  // Chưa có mã YouTube: không có link nào — trình phát sẽ xin bản tìm được lúc bấm phát.
+  if (raw.cachNghe === 'can-tim') return '';
   // Resolves R2 keys, legacy local paths, and remote audio URLs
   // through the shared helper. See lib/utils.ts#getMediaUrl.
   return getMediaUrl(raw.localPath, raw.audioUrl, raw.id);
@@ -218,8 +243,9 @@ export function useAdminTracks(params?: { page?: number; size?: number; keyword?
  * Fetch user's listening history from PostgreSQL (authenticated).
  * This is the persistent history — survives browser close.
  */
-export function useMusicHistory() {
+export function useMusicHistory(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: musicKeys.history(),
     queryFn: () => fetchJson<{ success: boolean; data: (Track & { playedAt?: string })[] }>('/api/v1/music/history'),
     staleTime: 1 * 60 * 1000,
@@ -595,16 +621,7 @@ export interface LikedTrackDTO {
  * Same audioUrl resolution logic as the queue hooks.
  */
 function normalizeLikedTrack(dto: LikedTrackDTO): Track {
-  return {
-    id: String(dto.trackId),
-    title: dto.title ?? 'Unknown',
-    artist: dto.artist ?? 'Unknown Artist',
-    duration: dto.durationSeconds ? formatDuration(dto.durationSeconds) : '0:00',
-    durationSeconds: dto.durationSeconds ?? undefined,
-    audioUrl: getMediaUrl(dto.localPath, dto.audioUrl, dto.trackId),
-    coverImage: dto.coverImage ?? '',
-    localPath: dto.localPath ?? undefined,
-  };
+  return normalizeTrack({ ...dto, id: dto.trackId });
 }
 
 /**
@@ -623,17 +640,7 @@ export interface MostPlayedTrackDTO {
 }
 
 function normalizeMostPlayed(dto: MostPlayedTrackDTO): Track & { count: number } {
-  return {
-    id: String(dto.trackId),
-    title: dto.title ?? 'Unknown',
-    artist: dto.artist ?? 'Unknown Artist',
-    duration: dto.durationSeconds ? formatDuration(dto.durationSeconds) : '0:00',
-    durationSeconds: dto.durationSeconds ?? undefined,
-    audioUrl: getMediaUrl(dto.localPath, dto.audioUrl, dto.trackId),
-    coverImage: dto.coverImage ?? '',
-    localPath: dto.localPath ?? undefined,
-    count: dto.count,
-  };
+  return { ...normalizeTrack({ ...dto, id: dto.trackId }), count: dto.count };
 }
 
 /**

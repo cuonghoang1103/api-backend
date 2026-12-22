@@ -140,7 +140,7 @@ export default function RolePlayPage() {
   };
 
   return (
-    <SectionShell code={code} title="Hội thoại AI" icon={<Bot className="text-neon-cyan" />}>
+    <SectionShell code={code} title="Hội thoại AI" icon={<Bot className="text-ao-phu" />}>
       <div className="mx-auto max-w-2xl">
         {!started ? (
           <div className="space-y-4">
@@ -153,8 +153,8 @@ export default function RolePlayPage() {
                   onClick={() => { setScenario(s.value); setCustom(''); }}
                   className={`flex flex-col items-start gap-1 rounded-2xl p-3 text-left ring-1 transition ${
                     scenario === s.value && !custom.trim()
-                      ? 'bg-neon-violet/15 ring-neon-violet/40'
-                      : 'bg-[var(--bg-surface)] ring-[var(--border-color)] hover:ring-neon-violet/30'
+                      ? 'bg-ao-nhan/15 ring-ao-nhan/40'
+                      : 'bg-[var(--bg-surface)] ring-[var(--border-color)] hover:ring-ao-nhan/30'
                   }`}
                 >
                   <span className="text-2xl">{s.emoji}</span>
@@ -166,13 +166,13 @@ export default function RolePlayPage() {
               value={custom}
               onChange={(e) => setCustom(e.target.value)}
               placeholder="…or describe your own scenario"
-              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet/60"
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
             />
             <button
               type="button"
               onClick={begin}
               disabled={!custom.trim() && !scenario}
-              className="inline-flex items-center gap-2 rounded-full bg-neon-violet px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-full bg-ao-nhan px-5 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90 disabled:opacity-40"
             >
               <Bot size={16} /> Bắt đầu
               {!isPro && <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
@@ -182,9 +182,9 @@ export default function RolePlayPage() {
           <div className="flex h-[calc(100dvh-220px)] min-h-[420px] flex-col">
             {/* Scenario bar */}
             <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--bg-surface)] px-3 py-2 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
-              <Bot size={16} className="shrink-0 text-neon-cyan" />
+              <Bot size={16} className="shrink-0 text-ao-phu" />
               <p className="min-w-0 flex-1 truncate text-xs text-text-secondary">{scenario}</p>
-              <button type="button" onClick={restart} title="Đổi tình huống" className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-neon-violet">
+              <button type="button" onClick={restart} title="Đổi tình huống" className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan">
                 <RotateCcw size={13} /> Đổi
               </button>
             </div>
@@ -195,7 +195,7 @@ export default function RolePlayPage() {
                 <div key={i} className={`flex flex-col ${t.role === 'user' ? 'items-end' : 'items-start'}`}>
                   <div className={`max-w-[85%] rounded-2xl px-3.5 py-2 ring-1 ${
                     t.role === 'user'
-                      ? 'rounded-tr-sm bg-neon-violet/20 ring-neon-violet/30'
+                      ? 'rounded-tr-sm bg-ao-nhan/20 ring-ao-nhan/30'
                       : 'rounded-tl-sm bg-[var(--bg-surface)] ring-[var(--border-color)]'
                   }`}>
                     <p className="break-words text-sm text-text-primary">{t.content}</p>
@@ -203,7 +203,7 @@ export default function RolePlayPage() {
                       <div className="mt-1 flex items-center gap-1">
                         <SpeakerButton text={t.content} forceLang={forceLang} size={14} className="h-6 w-6" rate={0.9} />
                         {t.translation && (
-                          <button type="button" onClick={() => setShowTrans((s) => ({ ...s, [i]: !s[i] }))} className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-text-muted hover:text-neon-violet">
+                          <button type="button" onClick={() => setShowTrans((s) => ({ ...s, [i]: !s[i] }))} className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-text-muted hover:text-ao-nhan">
                             <Languages size={12} /> {showTrans[i] ? 'Ẩn' : 'Dịch'}
                           </button>
                         )}
@@ -214,7 +214,7 @@ export default function RolePlayPage() {
                     )}
                   </div>
                   {t.role === 'user' && t.correction && (
-                    <p className="mt-1 max-w-[85%] rounded-xl bg-neon-orange/10 px-2.5 py-1.5 text-[11px] text-neon-orange ring-1 ring-neon-orange/25">
+                    <p className="mt-1 max-w-[85%] rounded-xl bg-ao-cam/10 px-2.5 py-1.5 text-[11px] text-ao-cam ring-1 ring-ao-cam/25">
                       ✏️ {t.correction}
                     </p>
                   )}
@@ -222,13 +222,13 @@ export default function RolePlayPage() {
               ))}
               {sending && (
                 <div className="flex items-center gap-2 text-sm text-text-muted">
-                  <Loader2 size={16} className="animate-spin text-neon-cyan" /> AI đang trả lời…
+                  <Loader2 size={16} className="animate-spin text-ao-phu" /> AI đang trả lời…
                 </div>
               )}
             </div>
 
             {error && (
-              <div className="mb-2 flex items-start gap-2 rounded-xl bg-neon-orange/10 p-2.5 text-neon-orange ring-1 ring-neon-orange/30">
+              <div className="mb-2 flex items-start gap-2 rounded-xl bg-ao-cam/10 p-2.5 text-ao-cam ring-1 ring-ao-cam/30">
                 <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                 <p className="text-xs">{error}</p>
               </div>
@@ -243,7 +243,7 @@ export default function RolePlayPage() {
                   disabled={transcribing || sending}
                   title={recording ? 'Dừng' : 'Nói'}
                   className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 transition disabled:opacity-50 ${
-                    recording ? 'animate-pulse bg-neon-pink/20 text-neon-pink ring-neon-pink/40' : 'bg-[var(--bg-surface)] text-neon-violet ring-[var(--border-color)] hover:ring-neon-violet/40'
+                    recording ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-[var(--bg-surface)] text-ao-nhan ring-[var(--border-color)] hover:ring-ao-nhan/40'
                   }`}
                 >
                   {transcribing ? <Loader2 size={18} className="animate-spin" /> : recording ? <Square size={18} /> : <Mic size={18} />}
@@ -257,13 +257,13 @@ export default function RolePlayPage() {
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submitMsg(); } }}
                 placeholder="Type your reply…"
                 rows={1}
-                className="max-h-32 min-h-[40px] flex-1 resize-none rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-neon-violet/60"
+                className="max-h-32 min-h-[40px] flex-1 resize-none rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
               />
               <button
                 type="button"
                 onClick={submitMsg}
                 disabled={!input.trim() || sending}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neon-violet text-white transition hover:opacity-90 disabled:opacity-40"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ao-nhan text-ao-tren transition hover:opacity-90 disabled:opacity-40"
                 aria-label="Gửi"
               >
                 <Send size={17} />

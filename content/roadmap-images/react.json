@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/react/bia-7dfecc7652.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/react/bia-7dfecc7652-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bộ gạch xếp hình bằng gỗ nhiều khối vuông và tròn trên thảm sáng màu, một ngôi nhà đang lắp dở từ các khối giống nhau.",
+   "en": "Wooden building blocks on a light rug, a house half assembled from repeating identical pieces."
+  },
+  "chuThich": {
+   "vi": "Khối nào làm một lần rồi dùng lại nhiều chỗ. React dựng giao diện từ những component như vậy.",
+   "en": "Make a block once and use it in many places. React builds interfaces from components in the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bộ gạch xếp hình bằng gỗ nhiều khối vuông và tròn trên thảm sáng màu, một ngôi nhà đang lắp dở từ các khối giống nhau.\nVật chính: ngôi nhà lắp từ các khối gỗ. Chỉ một điểm nhấn màu đỏ ở khối mái nhà.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "40e6dab3b3"
+ }
+}

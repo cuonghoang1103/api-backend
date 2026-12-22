@@ -1,0 +1,640 @@
+{
+ "_": {
+  "ten": "Rust",
+  "moTa": "The full Rust path: memory safety without a garbage collector, with C++-level performance. From basic syntax, ownership, error handling, collections, modules and crates, testing, concurrency, traits, generics, lifetimes and macros to web frameworks, async, databases, CLI apps and WebAssembly."
+ },
+ "_chang": {
+  "Giới thiệu": {
+   "ten": "Introduction",
+   "tenNgan": "Introduction"
+  },
+  "Cú pháp cơ bản": {
+   "ten": "Basic Syntax",
+   "tenNgan": "Basic Syntax"
+  },
+  "Ownership — Trái tim của Rust": {
+   "ten": "Ownership: The Heart of Rust",
+   "tenNgan": "Ownership"
+  },
+  "Struct, Enum & Traits": {
+   "ten": "Struct, Enum & Traits",
+   "tenNgan": "Struct, Enum & Traits"
+  },
+  "Error Handling": {
+   "ten": "Error Handling",
+   "tenNgan": "Error Handling"
+  },
+  "Collections & Modules": {
+   "ten": "Collections & Modules",
+   "tenNgan": "Collections & Modules"
+  },
+  "Testing": {
+   "ten": "Testing",
+   "tenNgan": "Testing"
+  },
+  "Concurrency & Async": {
+   "ten": "Concurrency & Async",
+   "tenNgan": "Concurrency & Async"
+  },
+  "Generics, Lifetimes & Macros": {
+   "ten": "Generics, Lifetimes & Macros",
+   "tenNgan": "Generics, Lifetimes & Macros"
+  },
+  "Web, Database & CLI": {
+   "ten": "Web, Database & CLI",
+   "tenNgan": "Web, Database & CLI"
+  },
+  "Nâng cao & Triển khai": {
+   "ten": "Advanced Topics & Deployment",
+   "tenNgan": "Advanced & Deployment"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Giới thiệu › What is Rust & Why use it": {
+  "ten": "What Is Rust & Why Use It",
+  "moTa": "Memory safety without a garbage collector: the compiler catches memory errors at compile time."
+ },
+ "Giới thiệu › Cài đặt Rust & Cargo": {
+  "ten": "Installing Rust and Cargo",
+  "moTa": "rustup and cargo: the built-in package manager and build tool."
+ },
+ "Giới thiệu › Giới thiệu Rust": {
+  "ten": "Introduction to Rust",
+  "moTa": "An overview of Rust: its history at Mozilla, its distinctive ownership model, and where Rust stands in systems programming, web, embedded and other fields."
+ },
+ "Giới thiệu › IDE và Rust Toolchains": {
+  "ten": "IDEs and Rust Toolchains",
+  "moTa": "Install and configure rust-analyzer for VS Code, CLion or Neovim, and use Cargo, rustfmt and Clippy to manage a project and check code quality."
+ },
+ "Giới thiệu › Networking trong Rust": {
+  "ten": "Networking in Rust",
+  "moTa": "Rust has strong networking capabilities through async libraries. Learn the client-server models, socket programming, and how Rust handles network I/O to build distributed applications."
+ },
+ "Giới thiệu › smol — Async runtime nhẹ": {
+  "ten": "smol: A Lightweight Async Runtime",
+  "moTa": "smol is a small async runtime that does not pull in huge dependencies the way Tokio does. It fits when you need a simple async executor for embedded work or a project that must minimize binary size."
+ },
+ "Giới thiệu › reqwest — HTTP Client": {
+  "ten": "reqwest: HTTP Client",
+  "moTa": "reqwest is the most popular HTTP client in Rust, with sync/async and HTTPS support. Learn to use it to call REST APIs, download data from the internet, and handle responses ergonomically."
+ },
+ "Giới thiệu › hyper — HTTP Server": {
+  "ten": "hyper: HTTP Server",
+  "moTa": "hyper is a foundational HTTP server and client library used underneath many web frameworks such as Axum. Understanding hyper shows you how HTTP works at a low level and helps you tune performance."
+ },
+ "Giới thiệu › quinn — QUIC protocol": {
+  "ten": "quinn: QUIC Protocol",
+  "moTa": "quinn implements the QUIC protocol (RFC 9000), a UDP-based protocol with multiplexed connections and a 0-RTT handshake. It matters for applications that need low latency and reliable streaming."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "ten": "Stage Practice: Introduction",
+  "moTa": "You can do the main work of the \"Introduction\" stage on your own."
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "ten": "Stage Check: Introduction",
+  "moTa": "You know which parts of \"Introduction\" you have mastered and which to revisit."
+ },
+ "Cú pháp cơ bản › Variables, Data Types & Constants": {
+  "ten": "Variables, Data Types & Constants",
+  "moTa": "let/mut, integer, float, bool and char types, and immutable by default."
+ },
+ "Cú pháp cơ bản › Control Flow & Functions": {
+  "ten": "Control Flow & Functions",
+  "moTa": "if/loop/while/for, fn, and every block is an expression that returns a value."
+ },
+ "Cú pháp cơ bản › Pattern Matching & Destructuring": {
+  "ten": "Pattern Matching & Destructuring",
+  "moTa": "match must cover every branch (exhaustive), which makes it safer than switch."
+ },
+ "Cú pháp cơ bản › Tuple": {
+  "ten": "Tuple",
+  "moTa": "A tuple groups values of different types into a fixed structure. It is very useful for returning several values from a function or organizing heterogeneous data."
+ },
+ "Cú pháp cơ bản › Hàm (Functions) và cú pháp Method": {
+  "ten": "Functions and Method Syntax",
+  "moTa": "Learn to define functions with fn, pass parameters, return values, and use an impl block to attach methods to a struct or enum. Use it when you need to reuse logic or package behavior into a data type."
+ },
+ "Cú pháp cơ bản › Số nguyên (Integers)": {
+  "ten": "Integers",
+  "moTa": "Know the signed (i8 to i128) and unsigned (u8 to u128) integer types, and tell isize/usize apart by machine architecture. Understand checked, unwrap, saturating and wrapping overflow to avoid run-time errors."
+ },
+ "Cú pháp cơ bản › Boolean": {
+  "ten": "Boolean",
+  "moTa": "The bool type has only two values, true and false, used in if, while and while let. The && and || operators short-circuit: the second operand is not evaluated if the result is already decided."
+ },
+ "Cú pháp cơ bản › Số thực dấu phẩy động (Floats)": {
+  "ten": "Floating-Point Numbers",
+  "moTa": "Two float types: f32 (IEEE-754 single) and f64 (IEEE-754 double, the default). Use f64 when you need high precision in scientific or financial calculations; use f32 when you need to save memory and for GPU/WASM speed."
+ },
+ "Cú pháp cơ bản › Ký tự (Character)": {
+  "ten": "Characters",
+  "moTa": "The char type in Rust holds one Unicode scalar value (4 bytes), not an ASCII byte as in many other languages. Use char to work with single characters; use String/&str for text."
+ },
+ "Cú pháp cơ bản › Mảng (Array)": {
+  "ten": "Arrays",
+  "moTa": "An array in Rust has a fixed length checked at compile time: [T; N]. Use it when the number of elements is known in advance (tuple structs, fixed buffers). When you need a dynamic length, use Vec instead of an array."
+ },
+ "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản": {
+  "ten": "Stage Practice: Basic Syntax",
+  "moTa": "You can do the main work of the \"Basic Syntax\" stage on your own."
+ },
+ "Cú pháp cơ bản › Kiểm tra chặng: Cú pháp cơ bản": {
+  "ten": "Stage Check: Basic Syntax",
+  "moTa": "You know which parts of \"Basic Syntax\" you have mastered and which to revisit."
+ },
+ "Ownership — Trái tim của Rust › Ownership Rules & Memory Safety": {
+  "ten": "Ownership Rules & Memory Safety",
+  "moTa": "Every value has exactly one owner, and it is freed automatically when it goes out of scope, so no GC is needed."
+ },
+ "Ownership — Trái tim của Rust › Borrowing, References & Slices": {
+  "ten": "Borrowing, References & Slices",
+  "moTa": "Borrow a reference (&/&mut) instead of transferring ownership. The compiler checks it at compile time."
+ },
+ "Ownership — Trái tim của Rust › Stack vs Heap (Deep Dive)": {
+  "ten": "Stack vs Heap (Deep Dive)",
+  "moTa": "Understand why ownership exists: fixed-size data goes on the stack and dynamically sized data goes on the heap."
+ },
+ "Ownership — Trái tim của Rust › Box<T> — Smart pointer heap allocation": {
+  "ten": "Box<T>: Smart Pointer Heap Allocation",
+  "moTa": "Box<T> allocates a value of type T on the heap instead of the stack, and returns a single pointer with automatic drop. You need it for recursive types, trait objects (dyn Trait), and returning a large type from a function without moving ownership."
+ },
+ "Ownership — Trái tim của Rust › Thực hành chặng: Ownership — Trái tim của Rust": {
+  "ten": "Stage Practice: Ownership",
+  "moTa": "You can do the main work of the \"Ownership\" stage on your own."
+ },
+ "Ownership — Trái tim của Rust › Kiểm tra chặng: Ownership — Trái tim của Rust": {
+  "ten": "Stage Check: Ownership",
+  "moTa": "You know which parts of \"Ownership\" you have mastered and which to revisit."
+ },
+ "Struct, Enum & Traits › Structs & Impl Blocks": {
+  "ten": "Structs & Impl Blocks",
+  "moTa": "Group related data and attach methods through impl."
+ },
+ "Struct, Enum & Traits › Enums & Option/Result": {
+  "ten": "Enums & Option/Result",
+  "moTa": "Option<T> replaces null and Result<T,E> replaces exceptions, forcing you to handle them at compile time."
+ },
+ "Struct, Enum & Traits › Traits": {
+  "ten": "Traits",
+  "moTa": "Define shared behavior, much like an interface, with support for default methods."
+ },
+ "Struct, Enum & Traits › Trait Definitions & Implementations": {
+  "ten": "Trait Definitions & Implementations",
+  "moTa": "Learn to define a trait with default methods, implement a trait for a third-party type (impl Trait for Type), and use a trait as a bound on a generic function."
+ },
+ "Struct, Enum & Traits › Trait Bounds and Associated Types": {
+  "ten": "Trait Bounds and Associated Types",
+  "moTa": "Complex trait bounds with where clauses, associated types in traits (Iterator<Item=T>), supertrait bounds and blanket implementations. They are the foundation for reading library code."
+ },
+ "Struct, Enum & Traits › Thực hành chặng: Struct, Enum & Traits": {
+  "ten": "Stage Practice: Struct, Enum & Traits",
+  "moTa": "You can do the main work of the \"Struct, Enum & Traits\" stage on your own."
+ },
+ "Struct, Enum & Traits › Kiểm tra chặng: Struct, Enum & Traits": {
+  "ten": "Stage Check: Struct, Enum & Traits",
+  "moTa": "You know which parts of \"Struct, Enum & Traits\" you have mastered and which to revisit."
+ },
+ "Error Handling › Propagating Errors & ? Operator": {
+  "ten": "Propagating Errors & ? Operator",
+  "moTa": "The ? operator returns Err early and automatically, so error-handling code is much shorter."
+ },
+ "Error Handling › Custom Error Types": {
+  "ten": "Custom Error Types",
+  "moTa": "impl std::error::Error: define your own errors with their own context for a crate."
+ },
+ "Error Handling › Thực hành chặng: Error Handling": {
+  "ten": "Stage Practice: Error Handling",
+  "moTa": "You can do the main work of the \"Error Handling\" stage on your own."
+ },
+ "Error Handling › Kiểm tra chặng: Error Handling": {
+  "ten": "Stage Check: Error Handling",
+  "moTa": "You know which parts of \"Error Handling\" you have mastered and which to revisit."
+ },
+ "Collections & Modules › Vector, HashMap & String": {
+  "ten": "Vector, HashMap & String",
+  "moTa": "The most common built-in collections: Vec<T>, HashMap<K,V>, and String (UTF-8)."
+ },
+ "Collections & Modules › Iterators & Closures": {
+  "ten": "Iterators & Closures",
+  "moTa": "map/filter/fold with lazy evaluation, as fast as a hand-written loop."
+ },
+ "Collections & Modules › Modules & Crates (Cargo)": {
+  "ten": "Modules & Crates (Cargo)",
+  "moTa": "mod and pub, and Cargo.toml (the counterpart of go.mod): manage dependencies and publish to crates.io."
+ },
+ "Collections & Modules › HashSet": {
+  "ten": "HashSet",
+  "moTa": "HashSet stores unique values, with O(1) average insert and lookup. It fits when you need to check membership or remove duplicates in a data set."
+ },
+ "Collections & Modules › LinkedList": {
+  "ten": "LinkedList",
+  "moTa": "Learn std::collections::LinkedList, a doubly linked list. Know when to use LinkedList instead of Vec (inserting and removing at the ends is O(1), but random access is slow)."
+ },
+ "Collections & Modules › Stack": {
+  "ten": "Stack",
+  "moTa": "A stack works LIFO. In Rust, Vec is already a complete stack with push and pop. Tell a stack overflow in memory apart from a stack as a data structure."
+ },
+ "Collections & Modules › Queue": {
+  "ten": "Queue",
+  "moTa": "A queue works FIFO. Rust provides VecDeque, a double-ended queue with push and pop on both sides, which is much more efficient than Vec."
+ },
+ "Collections & Modules › BTreeMap": {
+  "ten": "BTreeMap",
+  "moTa": "BTreeMap stores key-value pairs ordered by key (keys must be comparable), so you can search by range. Choose BTreeMap when you need ordered data or range queries."
+ },
+ "Collections & Modules › BTreeSet": {
+  "ten": "BTreeSet",
+  "moTa": "BTreeSet is like HashSet but stores items in order. It supports set operations (union, intersection, difference) and range queries, which is ideal when you need to traverse data in order."
+ },
+ "Collections & Modules › Code Organization & Namespacing": {
+  "ten": "Code Organization & Namespacing",
+  "moTa": "Learn to organize code with mod, use, pub, crate, super and extern crate. Name modules in snake_case, and control item visibility with pub(crate) and pub(super) to encapsulate internal logic."
+ },
+ "Collections & Modules › Dependency Management with Cargo": {
+  "ten": "Dependency Management with Cargo",
+  "moTa": "Declare dependencies in Cargo.toml with semantic versioning. Use Cargo.lock to pin versions. Configure a workspace for a multi-crate project. Manage profiles (dev, release) and build flags."
+ },
+ "Collections & Modules › Publishing on Crates.io": {
+  "ten": "Publishing on Crates.io",
+  "moTa": "Prepare a crate for publishing: pick a name, write a README, add metadata in Cargo.toml, and set the version by semver. Covers the login and publish process and updating later releases. Introduces cargo-search and crates.io."
+ },
+ "Collections & Modules › Serialization / Deserialization": {
+  "ten": "Serialization / Deserialization",
+  "moTa": "Serialization converts Rust data into bytes or a string for storage or transmission. Deserialization is the reverse. It is the foundation of every application that communicates through an API or files."
+ },
+ "Collections & Modules › json-rust, toml-rust & csv": {
+  "ten": "Json-Rust, Toml-Rust & Csv",
+  "moTa": "json-rust handles JSON in pure Rust with no allocator dependency. csv reads and writes CSV files with good performance. Combine them with Serde to serialize and deserialize directly to these formats."
+ },
+ "Collections & Modules › Thực hành chặng: Collections & Modules": {
+  "ten": "Stage Practice: Collections & Modules",
+  "moTa": "You can do the main work of the \"Collections & Modules\" stage on your own."
+ },
+ "Collections & Modules › Kiểm tra chặng: Collections & Modules": {
+  "ten": "Stage Check: Collections & Modules",
+  "moTa": "You know which parts of \"Collections & Modules\" you have mastered and which to revisit."
+ },
+ "Testing › Unit & Integration Testing": {
+  "ten": "Unit & Integration Testing",
+  "moTa": "#[test] and cargo test: tests in the same file (unit) or in tests/ (integration)."
+ },
+ "Testing › Benchmarking (Criterion.rs)": {
+  "ten": "Benchmarking (Criterion.rs)",
+  "moTa": "Accurate performance measurement: the most popular benchmark library outside std."
+ },
+ "Testing › Mocking & Property-Based Testing": {
+  "ten": "Mocking & Property-Based Testing",
+  "moTa": "Mock a trait to replace dependencies in a unit test; use proptest or quickcheck to generate random data and check invariants instead of writing each case by hand."
+ },
+ "Testing › Fuzzing với libFuzzer & cargo-fuzz": {
+  "ten": "Fuzzing with libFuzzer and cargo-fuzz",
+  "moTa": "Fuzzing generates random inputs automatically to find edge cases that cause a panic, crash or undefined behavior. It is a strong complement to unit tests."
+ },
+ "Testing › Thực hành chặng: Testing": {
+  "ten": "Stage Practice: Testing",
+  "moTa": "You can do the main work of the \"Testing\" stage on your own."
+ },
+ "Testing › Kiểm tra chặng: Testing": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "Concurrency & Async › Threads, Arc & Mutex": {
+  "ten": "Threads, Arc & Mutex",
+  "moTa": "\"Fearless concurrency\": the compiler prevents data races at compile time."
+ },
+ "Concurrency & Async › Channels & Message Passing": {
+  "ten": "Channels & Message Passing",
+  "moTa": "mpsc channels: \"share memory by communicating\" instead of a shared lock."
+ },
+ "Concurrency & Async › Async/Await & Tokio": {
+  "ten": "Async/Await & Tokio",
+  "moTa": "The most popular async runtime, the basis of most Rust web frameworks."
+ },
+ "Concurrency & Async › Arc — Atomic Reference Counting": {
+  "ten": "Arc: Atomic Reference Counting",
+  "moTa": "Arc<T> is the thread-safe version of Rc. Use it to share read-only data between threads. For mutable data, use Arc<Mutex<T>> or Arc<RwLock<T>>."
+ },
+ "Concurrency & Async › Mutex — Mutual Exclusion": {
+  "ten": "Mutex: Mutual Exclusion",
+  "moTa": "Mutex<T> protects access to mutable data between threads. Only one thread reads or writes at a time. Always use unwrap() or handle the poisoned state when you call lock()."
+ },
+ "Concurrency & Async › RwLock — Read/Write Lock": {
+  "ten": "RwLock: Read/Write Lock",
+  "moTa": "RwLock<T> allows many threads to read at once but only one to write at a time. It fits when the workload is much more read-heavy than write-heavy, compared with Mutex."
+ },
+ "Concurrency & Async › Concurrency & Parallelism": {
+  "ten": "Concurrency & Parallelism",
+  "moTa": "Tell concurrency (splitting work up, waiting on I/O) apart from parallelism (running in parallel on several cores). Rust guarantees thread safety through the type system, with no garbage collector."
+ },
+ "Concurrency & Async › Futures and Async/Await Paradigm": {
+  "ten": "Futures and Async/Await Paradigm",
+  "moTa": "A future is a value that represents a computation that has not finished yet. Rust uses async/await to write asynchronous code that reads like synchronous code. You need to understand how a future is polled to use async correctly."
+ },
+ "Concurrency & Async › Tokio — Async runtime mặc định": {
+  "ten": "Tokio: The Default Async Runtime",
+  "moTa": "Tokio provides the runtime for async/await with a work-stealing scheduler, timers and an I/O driver. Most async crates (axum, sqlx, reqwest) are built on Tokio. Choosing a multi-threaded or single-threaded runtime is an important decision."
+ },
+ "Concurrency & Async › async-std — Thư viện async đồng nhất": {
+  "ten": "async-std: A std-like Async Library",
+  "moTa": "async-std mirrored the standard library's API (Stream instead of Iterator, AsyncRead/AsyncWrite). It was once an alternative to Tokio but has been discontinued; new projects should use Tokio or smol."
+ },
+ "Concurrency & Async › Pin & Unpin — Self-Referential Types": {
+  "ten": "Pin & Unpin: Self-Referential Types",
+  "moTa": "Pin<T> prevents a value from being moved after it is constructed, which Future and generators need. Unpin is a marker trait that allows free movement. You need to understand Pin to use async Rust correctly."
+ },
+ "Concurrency & Async › Thực hành chặng: Concurrency & Async": {
+  "ten": "Stage Practice: Concurrency & Async",
+  "moTa": "You can do the main work of the \"Concurrency & Async\" stage on your own."
+ },
+ "Concurrency & Async › Kiểm tra chặng: Concurrency & Async": {
+  "ten": "Stage Check: Concurrency & Async",
+  "moTa": "You know which parts of \"Concurrency & Async\" you have mastered and which to revisit."
+ },
+ "Generics, Lifetimes & Macros › Generics & Trait Bounds": {
+  "ten": "Generics & Trait Bounds",
+  "moTa": "Write functions and structs shared across many types, constrained by traits (T: Display)."
+ },
+ "Generics, Lifetimes & Macros › Lifetimes": {
+  "ten": "Lifetimes",
+  "moTa": "Annotate the lifetime of references ('a). The compiler prevents dangling references."
+ },
+ "Generics, Lifetimes & Macros › Smart Pointers (Box/Rc/RefCell)": {
+  "ten": "Smart Pointers (Box/Rc/RefCell)",
+  "moTa": "Box: heap allocation. Rc: shared ownership (single thread). RefCell: mutable borrow checking at run time."
+ },
+ "Generics, Lifetimes & Macros › Macros (macro_rules! & Derive)": {
+  "ten": "Macros (macro_rules! & derive)",
+  "moTa": "Generate code at compile time. #[derive(Debug)] is a procedural macro."
+ },
+ "Generics, Lifetimes & Macros › Generics & Type-Level Programming": {
+  "ten": "Generics & Type-Level Programming",
+  "moTa": "Rust uses the type system to encode invariants and logical constraints. Marker types, PhantomData and the type-state pattern let the compiler catch errors at compile time instead of run time."
+ },
+ "Generics, Lifetimes & Macros › Explicit Lifetime Annotations": {
+  "ten": "Explicit Lifetime Annotations",
+  "moTa": "When references from several sources coexist, the compiler needs lifetime annotations ('a) to work out how long they live. Writing them correctly avoids borrow checker errors."
+ },
+ "Generics, Lifetimes & Macros › Lifetime Elision Rules": {
+  "ten": "Lifetime Elision Rules",
+  "moTa": "Rust infers lifetimes for functions by three rules. Knowing which rule applies helps you write short signatures and debug when the compiler asks for an explicit annotation."
+ },
+ "Generics, Lifetimes & Macros › Covariant & Contravariant Lifetimes": {
+  "ten": "Covariant & Contravariant Lifetimes",
+  "moTa": "A lifetime can be covariant ('static >= 'a >= 'b) or contravariant depending on its position in a type. Understanding variance helps you debug lifetime errors and use PhantomData correctly."
+ },
+ "Generics, Lifetimes & Macros › Declarative Macros with macro_rules!": {
+  "ten": "Declarative Macros with macro_rules!",
+  "moTa": "macro_rules! lets you define recursive macros, match complex patterns, and use repetition ($()*). Use it to write small DSLs, reduce repeated code, and create utility macros."
+ },
+ "Generics, Lifetimes & Macros › Procedural Macros & Custom Derive": {
+  "ten": "Procedural Macros & Custom Derive",
+  "moTa": "A proc macro takes a TokenStream as input and returns a TokenStream. A custom derive (#[derive(MyTrait)]) implements a trait for a struct or enum automatically. It is the foundation of serde, diesel and axum."
+ },
+ "Generics, Lifetimes & Macros › Domain Specific Languages (DSLs)": {
+  "ten": "Domain Specific Languages (DSLs)",
+  "moTa": "Combine macros and the type system to create a type-safe DSL. Examples: a query builder, a config language, a routing DSL. A DSL in Rust is checked at compile time, with no run-time interpreter."
+ },
+ "Generics, Lifetimes & Macros › Thực hành chặng: Generics, Lifetimes & Macros": {
+  "ten": "Stage Practice: Generics, Lifetimes & Macros",
+  "moTa": "You can do the main work of the \"Generics, Lifetimes & Macros\" stage on your own."
+ },
+ "Generics, Lifetimes & Macros › Kiểm tra chặng: Generics, Lifetimes & Macros": {
+  "ten": "Stage Check: Generics, Lifetimes & Macros",
+  "moTa": "You know which parts of \"Generics, Lifetimes & Macros\" you have mastered and which to revisit."
+ },
+ "Web, Database & CLI › Axum / Actix / Rocket": {
+  "ten": "Axum / Actix / Rocket",
+  "moTa": "High-performance web frameworks. Axum (from the Tokio team) is the most popular today."
+ },
+ "Web, Database & CLI › Serde (Serialization)": {
+  "ten": "Serde (Serialization)",
+  "moTa": "The standard serialization and deserialization library: JSON, TOML and YAML through derive macros."
+ },
+ "Web, Database & CLI › sqlx / Diesel (Database)": {
+  "ten": "Sqlx / Diesel (Database)",
+  "moTa": "sqlx: async, with SQL checked at compile time. Diesel: a fuller type-safe ORM."
+ },
+ "Web, Database & CLI › clap (Building CLIs)": {
+  "ten": "clap (Building CLIs)",
+  "moTa": "The standard way to parse command-line arguments in the Rust ecosystem."
+ },
+ "Web, Database & CLI › Axum — Web Framework hiện đại": {
+  "ten": "Axum: A Modern Web Framework",
+  "moTa": "Axum is built on Tower and Hyper, supports extractors (Json, Path, Query) and middleware, and integrates well with async-graphql and sqlx. It is currently the most popular choice for a Rust web backend."
+ },
+ "Web, Database & CLI › Actix-web — Kinh điển và nhanh": {
+  "ten": "Actix-Web: The Classic, and Fast",
+  "moTa": "Actix is based on the actor model, is extremely fast (top of TechEmpower), and has a rich plugin ecosystem. It fits when you need an actor architecture or use many community crates."
+ },
+ "Web, Database & CLI › Leptos — Full-stack reactive framework": {
+  "ten": "Leptos: Full-Stack Reactive Framework",
+  "moTa": "Leptos uses fine-grained reactivity (signals) instead of a virtual DOM. It compiles to WASM for the frontend and uses server functions for the backend, a full-stack experience in pure Rust."
+ },
+ "Web, Database & CLI › Loco — Rails-like framework cho Rust": {
+  "ten": "Loco: Rails-Like Framework for Rust",
+  "moTa": "Loco brings a Rails style to Rust: scaffolding, migrations, session auth, a mailer, and an opinionated directory structure. It suits developers coming from Ruby or Python who want to start fast."
+ },
+ "Web, Database & CLI › Rocket — Ergonomic web framework": {
+  "ten": "Rocket: Ergonomic Web Framework",
+  "moTa": "Rocket uses macro-driven type-safe routing, request guards for authorization, and a templating engine. It puts developer experience first, with strong compile-time checks."
+ },
+ "Web, Database & CLI › Database & ORM": {
+  "ten": "Database & ORM",
+  "moTa": "Rust offers many options for working with a database: from a full-featured ORM (Diesel) to an async query builder (sqlx) and low-level access (rusqlite). Choose the tool that fits your project's requirements."
+ },
+ "Web, Database & CLI › Diesel ORM": {
+  "ten": "Diesel ORM",
+  "moTa": "Diesel is the most mature ORM in Rust and checks SQL queries at compile time. It provides a type-safe query builder for PostgreSQL, MySQL and SQLite. It suits projects that need schema migrations and complex relationships."
+ },
+ "Web, Database & CLI › sqlx — Async database toolkit": {
+  "ten": "sqlx: Async Database Toolkit",
+  "moTa": "sqlx connects asynchronously to PostgreSQL, MySQL and SQLite through a connection pool. SQL queries are checked at compile time by the sqlx! macro, with no ORM. It suits applications that need fast response times."
+ },
+ "Web, Database & CLI › rusqlite — SQLite nhẹ": {
+  "ten": "rusqlite: Lightweight SQLite",
+  "moTa": "rusqlite is a pure Rust binding for SQLite that needs no C compiler. It is ideal for desktop, embedded or CLI applications that need a lightweight database without a separate database server."
+ },
+ "Web, Database & CLI › CLI Utilities trong Rust": {
+  "ten": "CLI Utilities in Rust",
+  "moTa": "Rust is a great fit for writing CLI tools thanks to small binaries, fast startup and type safety. The CLI ecosystem is strong, with clap/structopt for argument parsing and termion for terminal control."
+ },
+ "Web, Database & CLI › structopt — Declarative argument parsing": {
+  "ten": "structopt: Declarative Argument Parsing",
+  "moTa": "structopt (now merged into clap) lets you declare CLI arguments with a struct and a derive macro. It shortens code and generates help text and shell completion automatically. It is the de facto standard for Rust CLIs."
+ },
+ "Web, Database & CLI › termion — Terminal control thuần Rust": {
+  "ten": "termion: Pure Rust Terminal Control",
+  "moTa": "termion gives low-level access to the terminal: colors, cursor control, raw mode and terminal size. Use it to build a TUI (terminal UI), a game that runs in the terminal, or a tool that needs interactive input."
+ },
+ "Web, Database & CLI › Thực hành chặng: Web, Database & CLI": {
+  "ten": "Stage Practice: Web, Database & CLI",
+  "moTa": "You can do the main work of the \"Web, Database & CLI\" stage on your own."
+ },
+ "Web, Database & CLI › Kiểm tra chặng: Web, Database & CLI": {
+  "ten": "Stage Check: Web, Database & CLI",
+  "moTa": "You know which parts of \"Web, Database & CLI\" you have mastered and which to revisit."
+ },
+ "Nâng cao & Triển khai › WebAssembly (wasm-pack)": {
+  "ten": "WebAssembly (wasm-pack)",
+  "moTa": "Compile Rust to WASM to run in the browser, with near-native performance."
+ },
+ "Nâng cao & Triển khai › Game Dev (Bevy) / GUI (Tauri)": {
+  "ten": "Game Dev (Bevy) / GUI (Tauri)",
+  "moTa": "Bevy: a game engine with ECS, in Rust. Tauri: lightweight desktop apps (a replacement for Electron)."
+ },
+ "Nâng cao & Triển khai › Documenting (rustdoc) & Profiling": {
+  "ten": "Documenting (Rustdoc) & Profiling",
+  "moTa": "cargo doc generates docs from /// comments; profiling tunes real performance."
+ },
+ "Nâng cao & Triển khai › BinaryHeap": {
+  "ten": "BinaryHeap",
+  "moTa": "BinaryHeap turns a Vec into a max-heap (or min-heap). It fits finding the K largest elements, scheduling, and Dijkstra's algorithm."
+ },
+ "Nâng cao & Triển khai › Rc — Reference Counting": {
+  "ten": "Rc: Reference Counting",
+  "moTa": "Rc<T> allows many owners of the same heap value by counting references. When the count reaches 0, the value is freed automatically. It is not safe for concurrency."
+ },
+ "Nâng cao & Triển khai › Atomic Operations & Memory Barriers": {
+  "ten": "Atomic Operations & Memory Barriers",
+  "moTa": "Atomic types (AtomicI32, AtomicPtr...) and memory ordering (Relaxed, Release, Acquire, SeqCst) let you synchronize without heavy locks. You need to understand the memory model well to avoid subtle race conditions."
+ },
+ "Nâng cao & Triển khai › WebAssembly với wasm-pack": {
+  "ten": "WebAssembly with wasm-pack",
+  "moTa": "wasm-pack compiles Rust to .wasm that runs in the browser. Combined with wasm-bindgen, you call JS from Rust and the other way around. Use it for compute-intensive work on the web and for edge computing."
+ },
+ "Nâng cao & Triển khai › Tauri — GUI desktop với web frontend": {
+  "ten": "Tauri: Desktop GUIs with a Web Frontend",
+  "moTa": "Tauri uses a webview instead of a full Chromium (as Electron does), producing a very small binary (about 8MB). A Rust backend handles system calls and talks to the frontend over IPC through commands."
+ },
+ "Nâng cao & Triển khai › Bevy — Game Engine thuần Rust": {
+  "ten": "Bevy: A Pure Rust Game Engine",
+  "moTa": "Bevy is a data-oriented game engine built on ECS (Entity-Component-System). It is pure Rust and open source, and supports 2D/3D, hot reloading and a plugin ecosystem."
+ },
+ "Nâng cao & Triển khai › rustdoc & Cargo.toml Metadata": {
+  "ten": "Rustdoc & Cargo.toml Metadata",
+  "moTa": "rustdoc generates HTML docs from doc comments (///). Complete docs in the code are your API contract with users. Cargo.toml has many metadata fields for publishing a crate properly."
+ },
+ "Nâng cao & Triển khai › Cryptography trong Rust": {
+  "ten": "Cryptography in Rust",
+  "moTa": "Rust has a strong cryptography ecosystem with many specialized libraries. Learn the common cryptographic primitives (symmetric, asymmetric, hashing, MAC) so you can build secure applications."
+ },
+ "Nâng cao & Triển khai › ring — Crypto nguyên thủy hiệu năng cao": {
+  "ten": "ring: High-Performance Crypto Primitives",
+  "moTa": "ring provides cryptographic primitives (AES-GCM, ChaCha20-Poly1305, Ed25519, RSA) optimized with assembly. It is written in Rust combined with assembly and reaches performance comparable to C libraries."
+ },
+ "Nâng cao & Triển khai › sodiumoxide — Libsodium binding": {
+  "ten": "sodiumoxide: Libsodium Binding",
+  "moTa": "sodiumoxide is a Rust binding for libsodium and offers a high-level API for encryption, hashing and key derivation. It is easier to use than ring and fits when you need many platforms without configuring assembly yourself."
+ },
+ "Nâng cao & Triển khai › rust-crypto": {
+  "ten": "rust-crypto",
+  "moTa": "rust-crypto provides cryptographic algorithms written entirely in Rust (AES, Blowfish, MD5, SHA-1/2, bcrypt). It has no C library dependency, which helps on platforms that do not support assembly."
+ },
+ "Nâng cao & Triển khai › Game Development trong Rust": {
+  "ten": "Game Development in Rust",
+  "moTa": "Rust has several options for game development: a lightweight 2D engine (ggez), a professional 3D engine (Fyrox), or a full ECS framework (Bevy). Learn them to pick the engine that fits your type of game."
+ },
+ "Nâng cao & Triển khai › Bevy Engine": {
+  "ten": "Bevy Engine",
+  "moTa": "Bevy is a game engine written in Rust that uses the ECS (Entity Component System) architecture. It has a strong community and a rich plugin system. It suits both prototypes and production games."
+ },
+ "Nâng cao & Triển khai › Fyrox": {
+  "ten": "Fyrox",
+  "moTa": "Fyrox (formerly rg3d) is a 3D game engine written in Rust with an integrated scene editor. It supports PBR rendering, animation and physics, and suits 3D games with more complex graphics."
+ },
+ "Nâng cao & Triển khai › ggez": {
+  "ten": "ggez",
+  "moTa": "ggez is a lightweight, approachable 2D game framework based on SDL2. It fits beginners in game development, or anyone who needs to prototype a simple 2D game quickly without learning a complex system."
+ },
+ "Nâng cao & Triển khai › macroquad — Game 2D đa nền tảng": {
+  "ten": "macroquad: Cross-Platform 2D Games",
+  "moTa": "macroquad provides a game loop, 2D rendering, input handling and scene management in one simple API. It suits learning cross-platform game programming without complex setup."
+ },
+ "Nâng cao & Triển khai › wgpu — Lập trình GPU hiện đại": {
+  "ten": "wgpu: Modern GPU Programming",
+  "moTa": "wgpu is a safe Rust wrapper for GPU graphics APIs. Learn to render with shaders and manage buffers and textures across several backends, the foundation of every high-end graphics application in Rust."
+ },
+ "Nâng cao & Triển khai › Phát triển GUI Desktop với gtk-rs & Iced": {
+  "ten": "Desktop GUI Development with gtk-rs and Iced",
+  "moTa": "gtk-rs binds Rust to GTK for native Linux applications. Iced provides cross-platform UI in an immediate-mode style. Learn how to create windows, handle events and lay out widgets."
+ },
+ "Nâng cao & Triển khai › Tauri — Desktop app với web stack": {
+  "ten": "Tauri: Desktop Apps with a Web Stack",
+  "moTa": "Tauri uses Rust for the backend and a web view for the frontend, producing executables much smaller than Electron. Learn to call Rust commands from JavaScript and manage the system tray and native dialogs."
+ },
+ "Nâng cao & Triển khai › Embedded Systems — Hệ thống nhúng": {
+  "ten": "Embedded Systems",
+  "moTa": "Rust achieves memory safety on bare-metal hardware. Learn embedded architecture, no_std, the panic handler, and how to deploy to a real ARM Cortex-M microcontroller."
+ },
+ "Nâng cao & Triển khai › embedded-hal — Giao diện phần cứng trừu tượng": {
+  "ten": "embedded-hal: An Abstract Hardware Interface",
+  "moTa": "embedded-hal defines traits for common hardware interfaces: GPIO, I2C, SPI, PWM. You write a driver once and it runs on any chip that supports these traits, from many different vendors."
+ },
+ "Nâng cao & Triển khai › rppal — Raspberry Pi GPIO": {
+  "ten": "rppal: Raspberry Pi GPIO",
+  "moTa": "rppal gives a safe Rust API for Raspberry Pi hardware: reading sensors through GPIO, talking to devices over I2C/SPI, and controlling PWM. It is used in real IoT and robotics applications."
+ },
+ "Nâng cao & Triển khai › nrf-hal — Nordic Semiconductor": {
+  "ten": "nrf-hal: Nordic Semiconductor",
+  "moTa": "nrf-hal implements embedded-hal for Nordic's nRF chips, especially popular in Bluetooth Low Energy applications. Learn BLE peripheral programming and embedded networking."
+ },
+ "Nâng cao & Triển khai › WebAssembly — Chạy Rust trên trình duyệt": {
+  "ten": "WebAssembly: Running Rust in the Browser",
+  "moTa": "WebAssembly lets you run Rust code directly in the browser with near-native performance. Learn the execution model, the memory layout, and use cases for WASM in the web frontend."
+ },
+ "Nâng cao & Triển khai › wasm-bindgen — Giao diện Rust ↔ JavaScript": {
+  "ten": "wasm-bindgen: The Rust and JavaScript Interface",
+  "moTa": "wasm-bindgen creates the binding layer between Rust and JavaScript in a WASM environment. It lets you export Rust functions to JS, import JS objects into Rust, and pass complex data across the boundary."
+ },
+ "Nâng cao & Triển khai › wasm-pack — Build, Test & Publish WASM": {
+  "ten": "wasm-pack: Build, Test & Publish WASM",
+  "moTa": "wasm-pack automates the whole workflow: compiling to the WASM target, running wasm-bindgen, packaging, and publishing to npm as a JavaScript module. It integrates directly with webpack and Vite."
+ },
+ "Nâng cao & Triển khai › wasmer — WebAssembly runtime": {
+  "ten": "wasmer: WebAssembly Runtime",
+  "moTa": "wasmer is a WASM runtime that runs on a server, in a CLI, or embedded in a Rust application. It supports several compiler backends (Cranelift, LLVM) and lets you run WASM modules without a browser."
+ },
+ "Nâng cao & Triển khai › rust-gdb — Gỡ lỗi với GDB": {
+  "ten": "rust-gdb: Debugging with GDB",
+  "moTa": "rust-gdb is a GDB wrapper that ships with Rust and displays Rust types properly instead of raw memory. Learn to set breakpoints, inspect variables, and trace execution on a compiled binary."
+ },
+ "Nâng cao & Triển khai › rust-lldb — Gỡ lỗi với LLDB": {
+  "ten": "rust-lldb: Debugging with LLDB",
+  "moTa": "rust-lldb is an LLDB wrapper with pretty-printer support for Rust types. It gives a debugging experience similar to GDB but integrates better on macOS and BSD. Choose GDB or LLDB depending on your platform."
+ },
+ "Nâng cao & Triển khai › rustdoc — Tạo tài liệu API": {
+  "ten": "rustdoc: Generating API Documentation",
+  "moTa": "rustdoc reads doc comments (/// and //!) from your source code and produces standard HTML documentation. Write full docs in the source and the docs.rs page is generated automatically, which makes your crate easier to approach."
+ },
+ "Nâng cao & Triển khai › Criterion.rs — Đo hiệu năng code": {
+  "ten": "Criterion.rs: Measuring Code Performance",
+  "moTa": "Criterion.rs runs a benchmark many times and uses statistical analysis to tell noise from real improvement. It avoids misleading benchmarks caused by compiler optimization. Results are compared across runs and charted."
+ },
+ "Nâng cao & Triển khai › GPUI — UI được tăng tốc GPU": {
+  "ten": "GPUI: A GPU-Accelerated UI",
+  "moTa": "GPUI is a GPU-accelerated immediate-mode UI library used inside the Zed editor. Learn the immediate-mode model, GPU rendering for UI, and how to build high-performance interfaces in Rust."
+ },
+ "Nâng cao & Triển khai › Performance and Profiling": {
+  "ten": "Performance and Profiling",
+  "moTa": "Use tools such as cargo-flamegraph, perf and Criterion.rs to measure execution time, find bottlenecks, and tune Rust code to native-level performance."
+ },
+ "Nâng cao & Triển khai › Thực hành chặng: Nâng cao & Triển khai": {
+  "ten": "Stage Practice: Advanced & Deployment",
+  "moTa": "You can do the main work of the \"Advanced & Deployment\" stage on your own."
+ },
+ "Nâng cao & Triển khai › Kiểm tra chặng: Nâng cao & Triển khai": {
+  "ten": "Stage Check: Advanced & Deployment",
+  "moTa": "You know which parts of \"Advanced & Deployment\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: công cụ dòng lệnh xử lý tệp lớn bằng Rust": {
+  "ten": "Project: A Command-Line Tool for Processing Large Files in Rust",
+  "moTa": "You have a Rust tool that is fast and memory safe."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

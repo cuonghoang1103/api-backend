@@ -95,6 +95,14 @@ export function maCuaKhung(ho: HoSoNganh, coLoc: boolean): Set<string> | null {
   return s;
 }
 
+/** KH-12: kỳ của một môn THEO KHUNG ngành người học đã chọn (đúng số mà /academy đang xếp); null = chưa chọn ngành / ngoài khung. */
+export function kyTheoKhung(ho: HoSoNganh, ma: string | null | undefined): number | null {
+  if (!ma || ho.isStudent !== true) return null;
+  const can = ma.trim().toUpperCase();
+  const p = leafSemesterPlan(ho.faculty ?? null, ho.major ?? null, ho.combo ?? null).find((x) => x.codes.some((c) => c.trim().toUpperCase() === can));
+  return p ? p.semester : null;
+}
+
 /** Một nhóm kỳ để hiển thị — hình dạng đủ dùng thay cho bản ghi `Semester`. */
 export interface NhomKy {
   id: number;

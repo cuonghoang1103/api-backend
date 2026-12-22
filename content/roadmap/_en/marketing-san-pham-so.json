@@ -1,0 +1,164 @@
+{
+ "_": {
+  "ten": "Marketing and Advertising for Digital Products",
+  "moTa": "Bring a product to the right people on a small budget: positioning, landing pages, SEO, content, email and community, and only then Facebook, Google and TikTok ads. The focus is on measuring, learning and cutting losses in time. No formula guarantees results."
+ },
+ "_chang": {
+  "1 · Nền tảng: ai, gì, vì sao": {
+   "ten": "1 · Foundations: Who, What, Why",
+   "tenNgan": "Audience & Positioning"
+  },
+  "2 · Trang đích và đo lường": {
+   "ten": "2 · Landing Pages and Measurement",
+   "tenNgan": "Landing Pages & Metrics"
+  },
+  "3 · SEO và nội dung": {
+   "ten": "3 · SEO and Content",
+   "tenNgan": "SEO and Content"
+  },
+  "4 · Email, cộng đồng, giới thiệu": {
+   "ten": "4 · Email, Community, Referrals",
+   "tenNgan": "Email & Community"
+  },
+  "5 · Quảng cáo trả phí": {
+   "ten": "5 · Paid Advertising",
+   "tenNgan": "Paid Advertising"
+  },
+  "6 · Vận hành và phát triển": {
+   "ten": "6 · Operating and Growing",
+   "tenNgan": "Operating and Growing"
+  }
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Marketing là gì với người làm sản phẩm": {
+  "ten": "What Marketing Means for Makers",
+  "moTa": "You can describe the customer journey from unaware to returning."
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Khách hàng mục tiêu bằng dữ liệu thật": {
+  "ten": "Define the Audience",
+  "moTa": "You can describe your target customers in their own words."
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Định vị và thông điệp": {
+  "ten": "Positioning and Message",
+  "moTa": "You have a positioning line strangers understand at once."
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Quảng bá trung thực và đúng luật": {
+  "ten": "Honest, Lawful Promotion",
+  "moTa": "You can check promotional content so it misleads no one and follows Vietnamese advertising rules."
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Dự án: một trang chiến lược": {
+  "ten": "Project: One-Page Strategy",
+  "moTa": "You have a one-page strategy you can act on."
+ },
+ "1 · Nền tảng: ai, gì, vì sao › Kiểm tra chặng: Nền tảng & định vị": {
+  "ten": "Stage Check: Audience & Positioning",
+  "moTa": "You know which parts of \"Audience & Positioning\" you have mastered and which to revisit."
+ },
+ "2 · Trang đích và đo lường › Trang đích một mục tiêu": {
+  "ten": "A Single-Purpose Landing Page",
+  "moTa": "You can build a clear, fast landing page with one goal."
+ },
+ "2 · Trang đích và đo lường › Gắn đo lường đúng mức": {
+  "ten": "Measurement Setup",
+  "moTa": "You can measure where visitors come from and what they do."
+ },
+ "2 · Trang đích và đo lường › Thử nghiệm mà không tự lừa mình": {
+  "ten": "Honest Experiments",
+  "moTa": "You can design experiments that suit your traffic."
+ },
+ "2 · Trang đích và đo lường › Dự án: vòng cải thiện trang đích": {
+  "ten": "Project: Improve the Page Twice",
+  "moTa": "You can improve a landing page from observation and data."
+ },
+ "2 · Trang đích và đo lường › Kiểm tra chặng: Trang đích & đo": {
+  "ten": "Stage Check: Landing Pages & Metrics",
+  "moTa": "You know which parts of \"Landing Pages & Metrics\" you have mastered and which to revisit."
+ },
+ "3 · SEO và nội dung › Người ta tìm gì trên Google": {
+  "ten": "Search Intent and Keywords",
+  "moTa": "You can pick topics people search for and you can answer."
+ },
+ "3 · SEO và nội dung › SEO kỹ thuật cho lập trình viên": {
+  "ten": "Technical SEO",
+  "moTa": "Your pages can be found and displayed correctly."
+ },
+ "3 · SEO và nội dung › Viết nội dung có ích": {
+  "ten": "Helpful Content",
+  "moTa": "You can write an article that fully answers one question."
+ },
+ "3 · SEO và nội dung › Video ngắn và mạng xã hội": {
+  "ten": "Short Video and Social",
+  "moTa": "You can make a short product video and read its numbers."
+ },
+ "3 · SEO và nội dung › Dự án: kho nội dung bốn tuần": {
+  "ten": "Project: A Four-Week Content Engine",
+  "moTa": "You have a content rhythm and the data to choose topics."
+ },
+ "3 · SEO và nội dung › Kiểm tra chặng: SEO & nội dung": {
+  "ten": "Stage Check: SEO and Content",
+  "moTa": "You know which parts of \"SEO and Content\" you have mastered and which to revisit."
+ },
+ "4 · Email, cộng đồng, giới thiệu › Email có sự đồng ý": {
+  "ten": "Permission-Based Email",
+  "moTa": "You can build a welcome email sequence with proper consent."
+ },
+ "4 · Email, cộng đồng, giới thiệu › Có mặt trong cộng đồng": {
+  "ten": "Community Without Spamming",
+  "moTa": "You can build a useful presence in a community."
+ },
+ "4 · Email, cộng đồng, giới thiệu › Bằng chứng và giới thiệu": {
+  "ten": "Proof and Referrals",
+  "moTa": "You can collect genuine proof with permission."
+ },
+ "4 · Email, cộng đồng, giới thiệu › Dự án: 100 người đầu tiên": {
+  "ten": "Project: Your First 100 People",
+  "moTa": "You have your first 100 users and know where they came from."
+ },
+ "4 · Email, cộng đồng, giới thiệu › Kiểm tra chặng: Email & cộng đồng": {
+  "ten": "Stage Check: Email & Community",
+  "moTa": "You know which parts of \"Email & Community\" you have mastered and which to revisit."
+ },
+ "5 · Quảng cáo trả phí › Khi nào nên trả tiền": {
+  "ten": "When Paid Ads Make Sense",
+  "moTa": "You can decide whether to run ads and set a spending cap."
+ },
+ "5 · Quảng cáo trả phí › Google Ads: bắt người đang tìm": {
+  "ten": "Google Search Ads",
+  "moTa": "You can build a small search campaign with a cap and tracking."
+ },
+ "5 · Quảng cáo trả phí › Facebook và Instagram Ads": {
+  "ten": "Meta Ads",
+  "moTa": "You can prepare a small Meta campaign with several angles."
+ },
+ "5 · Quảng cáo trả phí › TikTok Ads": {
+  "ten": "TikTok Ads",
+  "moTa": "You can prepare a short video ad script that fits the platform."
+ },
+ "5 · Quảng cáo trả phí › Đọc số và dừng lỗ": {
+  "ten": "Read Results, Cut Losses",
+  "moTa": "You can read ad reports and cut losses by a set rule."
+ },
+ "5 · Quảng cáo trả phí › Dự án: thử nghiệm quảng cáo có trần": {
+  "ten": "Project: A Capped Ad Test",
+  "moTa": "You can run a disciplined ad test from start to finish."
+ },
+ "5 · Quảng cáo trả phí › Kiểm tra chặng: Quảng cáo trả phí": {
+  "ten": "Stage Check: Paid Advertising",
+  "moTa": "You know which parts of \"Paid Advertising\" you have mastered and which to revisit."
+ },
+ "6 · Vận hành và phát triển › Nhịp tuần của người làm một mình": {
+  "ten": "A Solo Weekly Rhythm",
+  "moTa": "You have a weekly marketing rhythm you can sustain."
+ },
+ "6 · Vận hành và phát triển › Dùng AI trong marketing có kiểm soát": {
+  "ten": "AI in Marketing, Under Control",
+  "moTa": "You use AI to go faster without losing trust."
+ },
+ "6 · Vận hành và phát triển › Dự án cuối: chiến dịch ra mắt sáu tuần": {
+  "ten": "Capstone: A Six-Week Launch",
+  "moTa": "You can run and report on a complete campaign."
+ },
+ "6 · Vận hành và phát triển › Kiểm tra chặng: Vận hành marketing": {
+  "ten": "Stage Check: Operating and Growing",
+  "moTa": "You know which parts of \"Operating and Growing\" you have mastered and which to revisit."
+ }
+}

@@ -127,6 +127,8 @@ export async function cauHinhQuyen(): Promise<CauHinhQuyen> {
   return v;
 }
 export const xoaDemQuyen = () => { dem = null; };
+/** Chỉ cho test: giữ cấu hình mặc định trong tiến trình này — các tệp test chạy song song trên cùng một CSDL. Ngoài `node --test` thì không làm gì. */
+export const giuMacDinhChoTest = () => { if (process.env.NODE_TEST_CONTEXT) dem = { v: structuredClone(MAC_DINH), het: Infinity }; };
 
 /** Chế độ đang hiệu lực của một khoá. */
 export async function hieuLucKhoa(c: KhoaXet): Promise<HieuLuc> {

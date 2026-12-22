@@ -1,0 +1,510 @@
+{
+ "khoa": "spring-boot",
+ "bai": {
+  "sb-7-1-n-cong-1": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một màn hình 100 lượt đặt, một lời gọi repository trông vô hại, và Hibernate gửi 116 câu SQL. Cùng màn hình đó phục vụ được bằng một câu.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Một chuyến lấy hộp phiếu mượn",
+       "mau": "from bookings b1_0 where b1_0.status=?"
+      },
+      {
+       "cau": "Mỗi phiếu lại đi xuống kho hồ sơ tra một cái tên",
+       "mau": "100× select s1_0.id,s1_0.email,s1_0.student_code from students s1_0 where s1_0.id=?"
+      },
+      {
+       "cau": "Đưa kho hồ sơ một danh sách tất cả tên cần tra",
+       "mau": "where s1_0.id = any (?)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc log SQL",
+     "tieuDe": "Đọc dấu vết của N+1",
+     "gioiThieu": "Dấu `N×` ở đầu là số lần câu đó được gửi đi.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Log SQL",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "1×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " b1_0.id,b1_0.end_at,b1_0.lab_id,b1_0.start_at,b1_0.status,b1_0.student_id "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "bookings"
+          },
+          {
+           "v": "",
+           "t": " b1_0 where b1_0.status=? order by b1_0.id fetch first ? rows only\n"
+          },
+          {
+           "v": "xa",
+           "t": "15×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " l1_0.id,l1_0.capacity,l1_0.code,l1_0.name "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": " l1_0 where l1_0.id=?\n"
+          },
+          {
+           "v": "xa",
+           "t": "100×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " s1_0.id,s1_0.email,s1_0.student_code "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "students"
+          },
+          {
+           "v": "",
+           "t": " s1_0 where s1_0.id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1×",
+           "nghia": "Câu lấy 100 lượt đặt. Đây là số 1 trong \"N+1\"."
+          },
+          {
+           "v": "xa",
+           "t": "15×",
+           "nghia": "Mỗi phòng khác nhau một câu. Cùng một phòng gặp lại thì lấy từ cache cấp 1."
+          },
+          {
+           "v": "xa",
+           "t": "100×",
+           "nghia": "Mỗi sinh viên khác nhau một câu. Cùng một câu lặp nhiều lần chỉ khác tham số là dấu hiệu của N+1."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "gv",
+           "t": "bao nhiêu lần"
+          },
+          {
+           "v": "tu",
+           "t": "bảng nào"
+          },
+          {
+           "v": "xa",
+           "t": "chỗ lặp thừa"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Năm cách",
+     "tieuDe": "Cùng một màn hình, bốn con số",
+     "gioiThieu": "Đo trên PostgreSQL thật với 20 phòng, 200 sinh viên.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số câu SQL gửi đi",
+       "moTa": "Batch fetching là khi không sửa được câu truy vấn: đỡ nhiều nhưng vẫn tăng theo dữ liệu.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "chạm từng dòng",
+         "so": 116
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "nhóm 16",
+         "so": 9
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "một câu",
+         "so": 1
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Thời gian, tính bằng mili giây",
+       "moTa": "Máy đo đang bận và cơ sở dữ liệu nằm sát bên. Qua mạng thật, 115 câu thừa còn đắt hơn nhiều.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "116 câu",
+         "so": 223
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "9 câu",
+         "so": 176
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "1 câu",
+         "so": 37
+        },
+        {
+         "ten": "DTO",
+         "ghiChu": "1 câu, 3 cột",
+         "so": 10
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao N+1 trốn kỹ lúc phát triển?",
+      "dapAn": [
+       "Vì IDE giấu log",
+       "Vì dữ liệu thử ít phòng, cache cấp 1 che gần hết số câu",
+       "Vì chỉ xảy ra ở Oracle"
+      ],
+      "dung": 1,
+      "vi": "N là số phía cha khác nhau. Dữ liệu thử có ba phòng thì chỉ thừa ba câu."
+     },
+     {
+      "hoi": "Danh sách chỉ đọc, cần đúng ba cột. Cách nào rẻ nhất?",
+      "dapAn": [
+       "DTO projection",
+       "LAZY rồi chạm từng dòng",
+       "Batch fetching"
+      ],
+      "dung": 0,
+      "vi": "Một câu, ba cột, 0 entity được nạp, 10 ms trong phép đo."
+     },
+     {
+      "hoi": "Không sửa được câu truy vấn vì nằm trong thư viện. Làm gì trước?",
+      "dapAn": [
+       "Bỏ thư viện",
+       "Đặt `hibernate.default_batch_fetch_size`",
+       "Tăng RAM"
+      ],
+      "dung": 1,
+      "vi": "116 câu còn 9 câu mà không sửa dòng mã nào. Nhưng đó là giảm nhẹ, không phải thiết kế."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One screen of 100 bookings, one innocent-looking repository call, and Hibernate sends 116 SQL statements. The same screen can be served with a single one.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "One trip to fetch the box of loan slips",
+       "mau": "from bookings b1_0 where b1_0.status=?"
+      },
+      {
+       "cau": "For every slip, another walk down to the archive to look up one name",
+       "mau": "100× select s1_0.id,s1_0.email,s1_0.student_code from students s1_0 where s1_0.id=?"
+      },
+      {
+       "cau": "Handing the archive one list with every name you need",
+       "mau": "where s1_0.id = any (?)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the SQL log",
+     "tieuDe": "The fingerprint of N+1",
+     "gioiThieu": "The `N×` in front is how many times that statement was sent.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "SQL log",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "1×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " b1_0.id,b1_0.end_at,b1_0.lab_id,b1_0.start_at,b1_0.status,b1_0.student_id "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "bookings"
+          },
+          {
+           "v": "",
+           "t": " b1_0 where b1_0.status=? order by b1_0.id fetch first ? rows only\n"
+          },
+          {
+           "v": "xa",
+           "t": "15×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " l1_0.id,l1_0.capacity,l1_0.code,l1_0.name "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": " l1_0 where l1_0.id=?\n"
+          },
+          {
+           "v": "xa",
+           "t": "100×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " s1_0.id,s1_0.email,s1_0.student_code "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "students"
+          },
+          {
+           "v": "",
+           "t": " s1_0 where s1_0.id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1×",
+           "nghia": "The query that fetches the 100 bookings. This is the 1 in \"N+1\"."
+          },
+          {
+           "v": "xa",
+           "t": "15×",
+           "nghia": "One query per different room. A room it has already met comes from the first-level cache."
+          },
+          {
+           "v": "xa",
+           "t": "100×",
+           "nghia": "One query per different student. The same statement repeated with only the parameter changing is the mark of N+1."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "gv",
+           "t": "how many times"
+          },
+          {
+           "v": "tu",
+           "t": "which table"
+          },
+          {
+           "v": "xa",
+           "t": "the repeated part"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Five ways",
+     "tieuDe": "The same screen, four numbers",
+     "gioiThieu": "Measured on a real PostgreSQL with 20 rooms and 200 students.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "SQL statements sent",
+       "moTa": "Batch fetching is for when you cannot change the query: a big help, but it still grows with the data.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "touch every row",
+         "so": 116
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "groups of 16",
+         "so": 9
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "one query",
+         "so": 1
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Time, in milliseconds",
+       "moTa": "The test machine was busy and the database sits right next to it. Over a real network the 115 extra queries cost far more.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "116 queries",
+         "so": 223
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "9 queries",
+         "so": 176
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "1 query",
+         "so": 37
+        },
+        {
+         "ten": "DTO",
+         "ghiChu": "1 query, 3 columns",
+         "so": 10
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does N+1 hide so well during development?",
+      "dapAn": [
+       "The IDE hides the log",
+       "Test data has few rooms, and the first-level cache covers most of the queries",
+       "It only happens on Oracle"
+      ],
+      "dung": 1,
+      "vi": "N is the number of different parents. With three rooms in the test data, only three queries are wasted."
+     },
+     {
+      "hoi": "A read-only list that needs exactly three columns. What is cheapest?",
+      "dapAn": [
+       "DTO projection",
+       "LAZY, then touching each row",
+       "Batch fetching"
+      ],
+      "dung": 0,
+      "vi": "One query, three columns, 0 entities loaded, 10 ms in the measurement."
+     },
+     {
+      "hoi": "You cannot change the query because it lives in a library. What do you do first?",
+      "dapAn": [
+       "Drop the library",
+       "Set `hibernate.default_batch_fetch_size`",
+       "Add RAM"
+      ],
+      "dung": 1,
+      "vi": "From 116 queries down to 9 without touching a line of code. But that is relief, not a design."
+     }
+    ]
+   }
+  }
+ }
+}

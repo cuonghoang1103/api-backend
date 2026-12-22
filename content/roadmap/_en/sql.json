@@ -1,0 +1,668 @@
+{
+ "_": {
+  "ten": "SQL",
+  "moTa": "The full SQL path: RDBMS foundations, DDL and DML, constraints, joins and subqueries, advanced functions, views, indexes, transactions and security, performance tuning, and advanced SQL (window functions, CTEs, recursive queries)."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "DDL — Định nghĩa dữ liệu": {
+   "ten": "DDL: Defining Data",
+   "tenNgan": "DDL: Defining Data"
+  },
+  "DML — Thao tác dữ liệu": {
+   "ten": "DML: Changing Data",
+   "tenNgan": "DML: Changing Data"
+  },
+  "Truy vấn tổng hợp": {
+   "ten": "Aggregate Queries",
+   "tenNgan": "Aggregate Queries"
+  },
+  "JOIN & Subquery": {
+   "ten": "JOIN & Subquery",
+   "tenNgan": "JOIN & Subquery"
+  },
+  "View & Index": {
+   "ten": "View & Index",
+   "tenNgan": "View & Index"
+  },
+  "Transactions & Bảo mật": {
+   "ten": "Transactions & Security",
+   "tenNgan": "Transactions & Security"
+  },
+  "Tối ưu hiệu năng": {
+   "ten": "Performance Tuning",
+   "tenNgan": "Performance Tuning"
+  },
+  "SQL nâng cao": {
+   "ten": "Advanced SQL",
+   "tenNgan": "Advanced SQL"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Nền tảng › Relational Databases là gì": {
+  "ten": "What Relational Databases Are",
+  "moTa": "Tables, rows, columns and keys: the relational data model. SQL vs NoSQL: when to use which."
+ },
+ "Nền tảng › SQL Keywords & Data Types": {
+  "ten": "SQL Keywords & Data Types",
+  "moTa": "INT/VARCHAR/DATE/BOOLEAN/JSON... and the basic syntax of SQL statements."
+ },
+ "Nền tảng › Cơ sở dữ liệu quan hệ (Relational Databases)": {
+  "ten": "Relational Databases",
+  "moTa": "A relational database stores data in tables of rows and columns, and tables are linked through foreign keys. This foundational model keeps data integrity intact and gives consistent retrieval through relational algebra."
+ },
+ "Nền tảng › Ưu điểm và hạn chế của RDBMS": {
+  "ten": "Advantages and Limits of an RDBMS",
+  "moTa": "An RDBMS gives you consistency through ACID transactions, a powerful query language, and a rich ecosystem of tools. It struggles to scale horizontally, though, and does not suit unstructured data."
+ },
+ "Nền tảng › SQL là gì": {
+  "ten": "What SQL Is",
+  "moTa": "SQL (Structured Query Language) is the standard language for working with an RDBMS. It covers querying, manipulating and defining data, and access control. Most database systems follow the ANSI/ISO SQL standard."
+ },
+ "Nền tảng › SQL vs NoSQL Databases": {
+  "ten": "SQL vs NoSQL Databases",
+  "moTa": "NoSQL suits unstructured data, scales out easily and has a flexible schema. SQL is stronger on consistency, complex queries and the integrity of structured data."
+ },
+ "Nền tảng › Kiểu dữ liệu trong SQL": {
+  "ten": "SQL Data Types",
+  "moTa": "SQL offers numeric types (INT, DECIMAL, FLOAT), strings (VARCHAR, TEXT), date and time types (DATE, DATETIME, TIMESTAMP), and binary (BLOB). Choosing the right type saves memory and keeps values accurate."
+ },
+ "Nền tảng › Thiết kế bảng và Chuẩn hoá (Normalization)": {
+  "ten": "Table Design and Normalization",
+  "moTa": "Normalization organizes data to minimize duplication through normal forms: 1NF removes composite columns, 2NF removes partial dependencies, 3NF removes transitive dependencies. A normalized design saves storage and avoids data anomalies."
+ },
+ "Nền tảng › So sánh MySQL và PostgreSQL": {
+  "ten": "MySQL vs PostgreSQL",
+  "moTa": "MySQL is fast, easy to use, and suits web applications and read-heavy workloads. PostgreSQL supports more data types, complex constraints and advanced features such as window functions, so it suits big data and analytics. The RDBMS you pick has a large effect on performance and scalability."
+ },
+ "Nền tảng › Cơ sở dữ liệu (Database)": {
+  "ten": "Databases",
+  "moTa": "A database is a collection of data organized by a given model, so you can store, retrieve and manage information. Understanding how data is organized is the foundation before you learn SQL."
+ },
+ "Nền tảng › Ngôn ngữ định nghĩa dữ liệu (DDL)": {
+  "ten": "Data Definition Language (DDL)",
+  "moTa": "DDL (Data Definition Language) is the set of statements for creating, altering and dropping database objects such as tables, indexes and constraints. These are the core commands that shape a database schema."
+ },
+ "Nền tảng › Kiến trúc Database": {
+  "ten": "Database Architecture",
+  "moTa": "Knowing how systems such as MySQL, PostgreSQL, SQL Server, Oracle and MongoDB differ helps you pick the right tool for each problem. Each DBMS has its own storage architecture, concurrency model and features."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "DDL — Định nghĩa dữ liệu › CREATE / ALTER / DROP TABLE": {
+  "ten": "CREATE / ALTER / DROP TABLE",
+  "moTa": "Create, alter the structure of, and drop tables."
+ },
+ "DDL — Định nghĩa dữ liệu › Primary Key / Foreign Key": {
+  "ten": "Primary Key / Foreign Key",
+  "moTa": "A primary key uniquely identifies each row; a foreign key links tables together."
+ },
+ "DDL — Định nghĩa dữ liệu › Data Constraints (NOT NULL/UNIQUE/CHECK)": {
+  "ten": "Data Constraints (NOT NULL/UNIQUE/CHECK)",
+  "moTa": "Constraints enforce data integrity at the database layer itself."
+ },
+ "DDL — Định nghĩa dữ liệu › Câu lệnh tạo bảng (CREATE TABLE)": {
+  "ten": "CREATE TABLE Statement",
+  "moTa": "CREATE TABLE defines the table name, columns with their data types and constraints, the primary key and foreign keys from the start. Declaring everything when you create the table saves you from changing the structure later."
+ },
+ "DDL — Định nghĩa dữ liệu › Sửa đổi bảng (ALTER TABLE)": {
+  "ten": "Altering Tables (ALTER TABLE)",
+  "moTa": "ALTER TABLE lets you add a new column, change a data type, set a default value, or drop a column. Think it through before you run it, because it affects existing data and dependent statements."
+ },
+ "DDL — Định nghĩa dữ liệu › Xoá bảng (DROP TABLE)": {
+  "ten": "Dropping Tables (DROP TABLE)",
+  "moTa": "DROP TABLE removes a table and all its data from the database completely. It cannot be undone, so check for foreign keys that reference the table before you run it."
+ },
+ "DDL — Định nghĩa dữ liệu › Ràng buộc dữ liệu (Data Constraints)": {
+  "ten": "Data Constraints",
+  "moTa": "Data constraints are rules enforced at the table level so data stays valid and consistent: NOT NULL disallows empty values, UNIQUE disallows duplicates, CHECK limits values, and PRIMARY KEY and FOREIGN KEY establish relationships. With constraints mastered, the database blocks bad data on its own, even data coming from the application layer."
+ },
+ "DDL — Định nghĩa dữ liệu › PRIMARY KEY": {
+  "ten": "PRIMARY KEY",
+  "moTa": "A PRIMARY KEY is a column (or set of columns) that uniquely identifies each record in a table. Its value cannot be NULL or duplicated. A table has only one PRIMARY KEY, and it is the foundation of every relational design."
+ },
+ "DDL — Định nghĩa dữ liệu › FOREIGN KEY": {
+  "ten": "FOREIGN KEY",
+  "moTa": "A FOREIGN KEY is a column that references the PRIMARY KEY of another table, creating a relationship between the two tables. This constraint makes it impossible to add an order with a customer ID that does not exist, which keeps relational data consistent."
+ },
+ "DDL — Định nghĩa dữ liệu › Ràng buộc NOT NULL": {
+  "ten": "NOT NULL Constraint",
+  "moTa": "The NOT NULL constraint requires a column to always have a value, never NULL. Use it for required fields such as customer email, product code and order date. It lets the database catch missing data at write time."
+ },
+ "DDL — Định nghĩa dữ liệu › Ràng buộc UNIQUE": {
+  "ten": "UNIQUE Constraint",
+  "moTa": "The UNIQUE constraint ensures all values in a column are distinct. Unlike PRIMARY KEY, UNIQUE allows NULL (one or several NULLs, depending on the database system). Use it for email, phone number and employee ID: fields that are not the primary key but must not repeat."
+ },
+ "DDL — Định nghĩa dữ liệu › Ràng buộc CHECK": {
+  "ten": "CHECK Constraint",
+  "moTa": "The CHECK constraint defines a condition that every value must satisfy, for example a product price must be greater than 0, or an age must be between 0 and 150. CHECK is the strongest way to validate data right in the database, so you depend less on application logic."
+ },
+ "DDL — Định nghĩa dữ liệu › Cột (Column)": {
+  "ten": "Columns",
+  "moTa": "A column is the vertical structure in a table that defines the name, data type and constraints of each field. The data type and constraints you choose for a column directly affect storage size and query performance."
+ },
+ "DDL — Định nghĩa dữ liệu › Thực hành chặng: DDL — Định nghĩa dữ liệu": {
+  "ten": "Stage Practice: DDL: Defining Data",
+  "moTa": "You can do the main work of the \"DDL: Defining Data\" stage on your own."
+ },
+ "DDL — Định nghĩa dữ liệu › Kiểm tra chặng: DDL — Định nghĩa dữ liệu": {
+  "ten": "Stage Check: DDL: Defining Data",
+  "moTa": "You know which parts of \"DDL: Defining Data\" you have mastered and which to revisit."
+ },
+ "DML — Thao tác dữ liệu › SELECT, WHERE, ORDER BY": {
+  "ten": "SELECT, WHERE, ORDER BY",
+  "moTa": "Filtering, sorting, and LIMIT/OFFSET: the basic queries."
+ },
+ "DML — Thao tác dữ liệu › INSERT / UPDATE / DELETE": {
+  "ten": "INSERT / UPDATE / DELETE",
+  "moTa": "Change data safely, and UPSERT (ON CONFLICT)."
+ },
+ "DML — Thao tác dữ liệu › Toán tử & hàm chuỗi/ngày": {
+  "ten": "String and Date Operators and Functions",
+  "moTa": "LIKE, IN, BETWEEN, CONCAT/SUBSTRING, DATE/TIMESTAMP."
+ },
+ "DML — Thao tác dữ liệu › Chèn dữ liệu (INSERT)": {
+  "ten": "Inserting Data (INSERT)",
+  "moTa": "INSERT INTO adds new rows to a table. You can insert one row at a time with a column list, or several rows at once. Inserting from a subquery lets you copy data between tables."
+ },
+ "DML — Thao tác dữ liệu › Cập nhật dữ liệu (UPDATE)": {
+  "ten": "Updating Data (UPDATE)",
+  "moTa": "UPDATE changes the values of one or more columns on the rows that meet the WHERE condition. If you leave out WHERE, the whole table is updated. Run a SELECT first to confirm which rows will be affected."
+ },
+ "DML — Thao tác dữ liệu › Xoá dữ liệu (DELETE)": {
+  "ten": "Deleting Data (DELETE)",
+  "moTa": "DELETE removes the rows that meet the WHERE condition and keeps the table structure. Unlike DROP TABLE, DELETE can be rolled back inside a transaction. It is slower than TRUNCATE but safer because it is logged."
+ },
+ "DML — Thao tác dữ liệu › Xoá nhanh toàn bộ dữ liệu (TRUNCATE)": {
+  "ten": "Fast Delete of All Data (TRUNCATE)",
+  "moTa": "TRUNCATE removes all data faster than DELETE because it does not log each row, but it cannot be rolled back and it resets AUTO_INCREMENT. DROP removes the whole table, TRUNCATE removes only the data, and DELETE lets you delete conditionally."
+ },
+ "DML — Thao tác dữ liệu › Biểu thức điều kiện (CASE WHEN)": {
+  "ten": "Conditional Expressions (CASE WHEN)",
+  "moTa": "CASE WHEN builds conditional logic into a query: it compares a value against conditions and returns the matching result. You can use it in SELECT, WHERE, ORDER BY, and even UPDATE to assign values by condition."
+ },
+ "DML — Thao tác dữ liệu › Hàm SUM": {
+  "ten": "SUM Function",
+  "moTa": "SUM adds up all values in a numeric column. Use it for total revenue, total quantity of products, or any other sum over your data."
+ },
+ "DML — Thao tác dữ liệu › Hàm COUNT": {
+  "ten": "COUNT Function",
+  "moTa": "COUNT counts the records that meet a condition. COUNT(*) counts every row, while COUNT(column) skips NULL values. Use it to count customers, orders and products."
+ },
+ "DML — Thao tác dữ liệu › Hàm AVG": {
+  "ten": "AVG Function",
+  "moTa": "AVG calculates the arithmetic mean of a numeric column. Use it for average salary, average order value and average score, all very common in reports."
+ },
+ "DML — Thao tác dữ liệu › Hàm MIN & MAX": {
+  "ten": "MIN and MAX Functions",
+  "moTa": "MIN and MAX return the smallest and largest value in a column. Use them to find the lowest price, the youngest age or the most recent date, which every basic statistical report needs."
+ },
+ "DML — Thao tác dữ liệu › Mệnh đề GROUP BY": {
+  "ten": "GROUP BY Clause",
+  "moTa": "GROUP BY splits data into groups by column value, and together with aggregate functions it computes results for each group. It is the foundation of every data analysis report."
+ },
+ "DML — Thao tác dữ liệu › Mệnh đề HAVING": {
+  "ten": "HAVING Clause",
+  "moTa": "HAVING filters results after GROUP BY has formed the groups, unlike WHERE, which filters only before grouping. Use it when you need to keep groups with total revenue above 10 million, or with more than 5 orders."
+ },
+ "DML — Thao tác dữ liệu › Câu lệnh INSERT": {
+  "ten": "INSERT Statement",
+  "moTa": "The INSERT statement adds new records to a table. It can insert one row with VALUES, several rows at once, or rows taken from the result of another SELECT. It is the most basic way to write data."
+ },
+ "DML — Thao tác dữ liệu › Câu lệnh UPDATE": {
+  "ten": "UPDATE Statement",
+  "moTa": "The UPDATE statement changes column values in existing records. Always pair it with WHERE to avoid updating the whole table by mistake, which is the most common cause of data incidents."
+ },
+ "DML — Thao tác dữ liệu › Câu lệnh DELETE": {
+  "ten": "DELETE Statement",
+  "moTa": "The DELETE statement removes records from a table by condition. Be extremely careful with DELETE without WHERE, because the data is lost for good. Know it well to avoid serious mistakes in operations."
+ },
+ "DML — Thao tác dữ liệu › Subqueries (Truy vấn con)": {
+  "ten": "Subqueries",
+  "moTa": "A subquery is a SELECT query nested inside the WHERE, FROM or SELECT of the main query. It lets you make complex comparisons, such as finding employees paid above the average, or use data from a secondary table as a filter."
+ },
+ "DML — Thao tác dữ liệu › Data Integrity Constraints": {
+  "ten": "Data Integrity Constraints",
+  "moTa": "Data integrity constraints are rules enforced at the table level so data does not go wrong. Besides the NOT NULL, UNIQUE, CHECK and FOREIGN KEY you already know, you need to understand when to use a column-level constraint and when a table-level one, and how to give constraints meaningful names so they are easy to manage."
+ },
+ "DML — Thao tác dữ liệu › Ngôn ngữ thao tác dữ liệu (DML)": {
+  "ten": "Data Manipulation Language (DML)",
+  "moTa": "DML (Data Manipulation Language) is the set of statements for adding, changing, deleting and querying data in tables. DML is the group of commands used most often in real application development."
+ },
+ "DML — Thao tác dữ liệu › Mệnh đề FROM": {
+  "ten": "FROM Clause",
+  "moTa": "The FROM clause specifies the tables or data sources a query reads from. It supports aliases, references to several tables, and querying through a subquery or CTE right in the FROM clause."
+ },
+ "DML — Thao tác dữ liệu › Hàm vô hướng (Scalar Functions)": {
+  "ten": "Scalar Functions",
+  "moTa": "Scalar functions return a single value for each row processed, and you use them to convert, calculate or format data right in a SELECT statement. Examples: UPPER(), ROUND(), CAST(), COALESCE()."
+ },
+ "DML — Thao tác dữ liệu › Toán tử trong SQL": {
+  "ten": "Operators in SQL",
+  "moTa": "SQL uses comparison operators (=, !=, <, >, <=, >=) in WHERE, logical operators (AND, OR, NOT) to combine conditions, and set operators (IN, BETWEEN, LIKE) to filter by range and pattern. The right operator makes a query run faster and read more easily."
+ },
+ "DML — Thao tác dữ liệu › Thực hành chặng: DML — Thao tác dữ liệu": {
+  "ten": "Stage Practice: DML: Changing Data",
+  "moTa": "You can do the main work of the \"DML: Changing Data\" stage on your own."
+ },
+ "DML — Thao tác dữ liệu › Kiểm tra chặng: DML — Thao tác dữ liệu": {
+  "ten": "Stage Check: DML: Changing Data",
+  "moTa": "You know which parts of \"DML: Changing Data\" you have mastered and which to revisit."
+ },
+ "Truy vấn tổng hợp › Aggregate Queries": {
+  "ten": "Aggregate Queries",
+  "moTa": "COUNT/SUM/AVG/MIN/MAX combined with GROUP BY/HAVING."
+ },
+ "Truy vấn tổng hợp › Advanced Functions (ROUND/FLOOR/CEILING...)": {
+  "ten": "Advanced Functions (ROUND/FLOOR/CEILING...)",
+  "moTa": "Advanced math and string functions used in SELECT."
+ },
+ "Truy vấn tổng hợp › Toán tử so sánh và logic trong WHERE": {
+  "ten": "Comparison and Logical Operators in WHERE",
+  "moTa": "WHERE uses comparison operators (=, <>, <, >), BETWEEN for ranges, IN for lists, LIKE for string patterns, and IS NULL for empty values. Combine them with AND/OR/NOT for complex conditions."
+ },
+ "Truy vấn tổng hợp › Sắp xếp kết quả (ORDER BY)": {
+  "ten": "Sorting Results (ORDER BY)",
+  "moTa": "ORDER BY sorts query results by one or more columns, ascending (ASC) by default, and DESC for descending. Sorting by several columns lets you set a clear priority between them."
+ },
+ "Truy vấn tổng hợp › Hàm tổng hợp (Aggregate Functions)": {
+  "ten": "Aggregate Functions",
+  "moTa": "Aggregate functions compute over a group of rows: COUNT counts rows, SUM adds them up, AVG takes the mean, and MIN/MAX return the smallest and largest value. They are the foundation of every report and data analysis."
+ },
+ "Truy vấn tổng hợp › Điều kiện lọc nhóm (HAVING)": {
+  "ten": "Filtering Groups (HAVING)",
+  "moTa": "HAVING filters results after GROUP BY has formed the groups, unlike WHERE, which filters individual rows before grouping. HAVING must go together with GROUP BY and is usually used with aggregate functions to filter on group values."
+ },
+ "Truy vấn tổng hợp › Phân trang kết quả (LIMIT / OFFSET)": {
+  "ten": "Pagination (LIMIT / OFFSET)",
+  "moTa": "LIMIT caps the number of rows returned, and OFFSET skips a number of leading rows. This pagination technique is essential for showing data page by page, so you do not return so many results that the application slows down."
+ },
+ "Truy vấn tổng hợp › Loại bỏ trùng lặp (DISTINCT)": {
+  "ten": "Removing Duplicates (DISTINCT)",
+  "moTa": "DISTINCT removes duplicate rows from the result and keeps only unique values. Use it to count distinct values or list items without duplicates, with no need for GROUP BY."
+ },
+ "Truy vấn tổng hợp › Câu lệnh CASE & xử lý NULL": {
+  "ten": "CASE Statement and NULL Handling",
+  "moTa": "CASE lets you write conditional logic directly in a query. NULLIF returns NULL when two values are equal, which avoids division-by-zero errors. COALESCE returns the first non-NULL value in a list, an essential tool for handling NULL data safely."
+ },
+ "Truy vấn tổng hợp › Kiểu dữ liệu thời gian": {
+  "ten": "Date and Time Data Types",
+  "moTa": "SQL clearly distinguishes DATE (the day), TIME (hours, minutes, seconds) and TIMESTAMP (date plus time, with a time zone). INTERVAL lets you do arithmetic on time values. Knowing these types lets you store and compare time data accurately."
+ },
+ "Truy vấn tổng hợp › Hàm trích xuất thời gian": {
+  "ten": "Date and Time Extraction Functions",
+  "moTa": "EXTRACT (or DATE_PART) pulls out a specific part of a time value, such as the year, month, day or hour. DATE_TRUNC truncates a timestamp to the unit you specify. These functions are not fully standardized across databases, so check the exact syntax for each system."
+ },
+ "Truy vấn tổng hợp › Hàm toán học nâng cao": {
+  "ten": "Advanced Math Functions",
+  "moTa": "Besides ROUND, which you already know, ABS (absolute value), MOD (remainder), FLOOR (round down) and CEILING (round up) help you do numeric calculations precisely. They are common in statistical reports, pagination math and financial calculations."
+ },
+ "Truy vấn tổng hợp › Hàm xử lý chuỗi nâng cao": {
+  "ten": "Advanced String Functions",
+  "moTa": "Beyond concatenation, LENGTH counts characters, SUBSTRING extracts a part of a string, REPLACE substitutes text, and TRIM removes extra whitespace. You need these functions to clean user-entered data, standardize formats and build reports."
+ },
+ "Truy vấn tổng hợp › Hàm DATEADD trong SQL": {
+  "ten": "DATEADD Function in SQL",
+  "moTa": "DATEADD adds or subtracts a time interval (days, months, years, hours...) to or from a date value. Each system has its own syntax: SQL Server uses DATEADD(), MySQL uses DATE_ADD() with INTERVAL, and PostgreSQL uses the + operator with an interval. You need it to compute due dates, ages and time gaps."
+ },
+ "Truy vấn tổng hợp › Thực hành chặng: Truy vấn tổng hợp": {
+  "ten": "Stage Practice: Aggregate Queries",
+  "moTa": "You can do the main work of the \"Aggregate Queries\" stage on your own."
+ },
+ "Truy vấn tổng hợp › Kiểm tra chặng: Truy vấn tổng hợp": {
+  "ten": "Stage Check: Aggregate Queries",
+  "moTa": "You know which parts of \"Aggregate Queries\" you have mastered and which to revisit."
+ },
+ "JOIN & Subquery › JOIN": {
+  "ten": "JOIN",
+  "moTa": "Combine tables through keys. This is the most important SQL skill."
+ },
+ "JOIN & Subquery › Self Join": {
+  "ten": "Self Join",
+  "moTa": "JOIN a table to itself, for hierarchical data (employee and manager)."
+ },
+ "JOIN & Subquery › Nested & Correlated Subqueries": {
+  "ten": "Nested & Correlated Subqueries",
+  "moTa": "Queries nested in WHERE/SELECT; a correlated subquery references the outer table."
+ },
+ "JOIN & Subquery › UNION & Set Operations": {
+  "ten": "UNION & Set Operations",
+  "moTa": "UNION/UNION ALL/INTERSECT/EXCEPT merge the results of several queries."
+ },
+ "JOIN & Subquery › Các loại JOIN trong SQL": {
+  "ten": "JOIN Types in SQL",
+  "moTa": "INNER JOIN returns matching rows from both tables, LEFT JOIN keeps everything on the left, RIGHT JOIN keeps everything on the right, and FULL OUTER JOIN keeps both sides including rows with no match. The JOIN type you choose decides whether the query result is complete."
+ },
+ "JOIN & Subquery › Phép hợp, giao, hiệu tập hợp": {
+  "ten": "Union, Intersection and Difference of Sets",
+  "moTa": "UNION combines the results of several SELECTs and removes duplicates by default; UNION ALL keeps them. INTERSECT takes the rows both result sets share, and EXCEPT takes the difference. These operators let you process data from several sources in one query."
+ },
+ "JOIN & Subquery › INNER JOIN": {
+  "ten": "INNER JOIN",
+  "moTa": "INNER JOIN returns only the records with matching values in both tables. It is the most common JOIN in practice, used to get orders with the customer name, or products with the category name."
+ },
+ "JOIN & Subquery › LEFT JOIN": {
+  "ten": "LEFT JOIN",
+  "moTa": "LEFT JOIN returns all records from the left table and the matching records from the right; records with no match get NULL values. Use it to list all customers, including those with no orders yet."
+ },
+ "JOIN & Subquery › RIGHT JOIN": {
+  "ten": "RIGHT JOIN",
+  "moTa": "RIGHT JOIN returns all records from the right table and the matching records from the left. It is used less than LEFT JOIN but is needed when you want to keep all the data of the secondary table, for example listing every product in a category even if nobody has bought it yet."
+ },
+ "JOIN & Subquery › FULL OUTER JOIN": {
+  "ten": "FULL OUTER JOIN",
+  "moTa": "FULL OUTER JOIN returns all records from both tables; records with no match get NULL on the other side. Use it when you compare two data sets to see which records exist in one table but not in the other."
+ },
+ "JOIN & Subquery › CROSS JOIN": {
+  "ten": "CROSS JOIN",
+  "moTa": "CROSS JOIN produces a Cartesian product: every record of table A is paired with every record of table B, giving m×n rows. Use it to generate combinations, calendars and matrices, or when you deliberately need every possible pairing."
+ },
+ "JOIN & Subquery › Truy vấn JOIN nhiều bảng": {
+  "ten": "Querying with Multi-Table JOINs",
+  "moTa": "When you need data from several related tables, you JOIN them one at a time through foreign keys. Understanding the order of JOINs and choosing the right type (INNER/LEFT/RIGHT) is an essential skill when writing real queries."
+ },
+ "JOIN & Subquery › Thực hành chặng: JOIN & Subquery": {
+  "ten": "Stage Practice: JOIN & Subquery",
+  "moTa": "You can do the main work of the \"JOIN & Subquery\" stage on your own."
+ },
+ "JOIN & Subquery › Kiểm tra chặng: JOIN & Subquery": {
+  "ten": "Stage Check: JOIN & Subquery",
+  "moTa": "You know which parts of \"JOIN & Subquery\" you have mastered and which to revisit."
+ },
+ "View & Index › Views": {
+  "ten": "Views",
+  "moTa": "Create, alter and drop views: wrap a complex query into a \"virtual table\"."
+ },
+ "View & Index › Indexes": {
+  "ten": "Indexes",
+  "moTa": "B-tree indexes speed up SELECT at the cost of write speed."
+ },
+ "View & Index › Stored Procedures & Functions": {
+  "ten": "Stored Procedures & Functions",
+  "moTa": "Package business logic to run inside the database: reusable and fewer round trips."
+ },
+ "View & Index › Tạo View (CREATE VIEW)": {
+  "ten": "Creating Views (CREATE VIEW)",
+  "moTa": "CREATE VIEW saves a frequently used SELECT query as a virtual table in the database. Views simplify complex queries, hide the real table structure, and let you reuse query logic in many places without rewriting it."
+ },
+ "View & Index › Sửa đổi View (ALTER VIEW)": {
+  "ten": "Altering Views (ALTER VIEW)",
+  "moTa": "ALTER VIEW changes the definition of a view without dropping and recreating it. This keeps the privileges already granted on the view and avoids disrupting applications that use it. The syntax is like CREATE VIEW but uses the ALTER keyword."
+ },
+ "View & Index › Xóa View (DROP VIEW)": {
+  "ten": "Dropping Views (DROP VIEW)",
+  "moTa": "The DROP VIEW statement removes a view definition from the database. Check dependent objects (other views, stored procedures) before dropping to avoid cascade errors. Use OR REPLACE to replace a view safely instead of dropping and recreating it."
+ },
+ "View & Index › Quản lý Index (CREATE/DROP INDEX)": {
+  "ten": "Managing Indexes (CREATE/DROP INDEX)",
+  "moTa": "An index is a separate data structure that lets the database system search quickly instead of scanning the whole table. A suitable index on the columns used in WHERE, JOIN and ORDER BY can cut query time from minutes to milliseconds. However, indexes slow down INSERT/UPDATE/DELETE because the data and the index must be updated together."
+ },
+ "View & Index › Thực hành chặng: View & Index": {
+  "ten": "Stage Practice: View & Index",
+  "moTa": "You can do the main work of the \"View & Index\" stage on your own."
+ },
+ "View & Index › Kiểm tra chặng: View & Index": {
+  "ten": "Stage Check: View & Index",
+  "moTa": "You know which parts of \"View & Index\" you have mastered and which to revisit."
+ },
+ "Transactions & Bảo mật › Transactions & ACID": {
+  "ten": "Transactions & ACID",
+  "moTa": "BEGIN/COMMIT/ROLLBACK/SAVEPOINT, which guarantee Atomicity, Consistency, Isolation and Durability."
+ },
+ "Transactions & Bảo mật › Transaction Isolation Levels": {
+  "ten": "Transaction Isolation Levels",
+  "moTa": "Read Committed/Repeatable Read/Serializable: the trade-off between consistency and performance."
+ },
+ "Transactions & Bảo mật › GRANT/REVOKE & Security Best Practices": {
+  "ten": "GRANT/REVOKE & Security Best Practices",
+  "moTa": "Grant permissions per user and role, and apply the principle of least privilege."
+ },
+ "Transactions & Bảo mật › Thao tác giao dịch (COMMIT / ROLLBACK)": {
+  "ten": "Transaction Control (COMMIT / ROLLBACK)",
+  "moTa": "A transaction groups several DML operations into one unit: COMMIT saves them permanently, ROLLBACK cancels them all. Transactions guarantee atomicity: either everything succeeds or nothing changes."
+ },
+ "Transactions & Bảo mật › BEGIN, COMMIT và ROLLBACK": {
+  "ten": "BEGIN, COMMIT and ROLLBACK",
+  "moTa": "BEGIN (or START TRANSACTION) starts a transaction block. COMMIT confirms every change in the block and saves it permanently to the database. ROLLBACK cancels all the changes and returns the data to its state before BEGIN. These three commands guarantee the atomicity of a group of operations."
+ },
+ "Transactions & Bảo mật › SAVEPOINT trong SQL": {
+  "ten": "SAVEPOINT in SQL",
+  "moTa": "SAVEPOINT sets a marker inside a transaction so you can ROLLBACK to that point only, instead of canceling the whole transaction. It is very useful for long chains of complex operations: you can try step by step without losing all your work if one step fails."
+ },
+ "Transactions & Bảo mật › Data Integrity & Security": {
+  "ten": "Data Integrity & Security",
+  "moTa": "Data integrity keeps data accurate, consistent and valid through constraints and triggers. Database security controls who may access, manipulate or change data through permissions and encryption. Together they are the foundation of any trustworthy database system."
+ },
+ "Transactions & Bảo mật › GRANT và REVOKE": {
+  "ten": "GRANT and REVOKE",
+  "moTa": "GRANT gives permissions (SELECT, INSERT, UPDATE, DELETE, EXECUTE...) on tables, views and stored procedures to a user or role. REVOKE takes back permissions already granted. Granting permissions by the principle of least privilege limits the damage when an account is compromised or an employee abuses their access."
+ },
+ "Transactions & Bảo mật › DB Security Best Practices": {
+  "ten": "DB Security Best Practices",
+  "moTa": "Database security covers: strong passwords with rotation, TLS to encrypt connections, role-based access, disabling guest accounts, limiting superuser rights, and turning on audit logs and watching for unusual access. This is the last line of defense protecting sensitive data."
+ },
+ "Transactions & Bảo mật › Thực hành chặng: Transactions & Bảo mật": {
+  "ten": "Stage Practice: Transactions & Security",
+  "moTa": "You can do the main work of the \"Transactions & Security\" stage on your own."
+ },
+ "Transactions & Bảo mật › Kiểm tra chặng: Transactions & Bảo mật": {
+  "ten": "Stage Check: Transactions & Security",
+  "moTa": "You know which parts of \"Transactions & Security\" you have mastered and which to revisit."
+ },
+ "Tối ưu hiệu năng › Query Analysis — EXPLAIN/ANALYZE": {
+  "ten": "Query Analysis: EXPLAIN/ANALYZE",
+  "moTa": "Read the query plan to see which step makes a query slow."
+ },
+ "Tối ưu hiệu năng › Optimizing Joins & Using Indexes": {
+  "ten": "Optimizing Joins & Using Indexes",
+  "moTa": "Index the right join and filter columns, avoid N+1, and avoid SELECT *."
+ },
+ "Tối ưu hiệu năng › Chuẩn hoá (Normalization)": {
+  "ten": "Normalization",
+  "moTa": "1NF to 3NF: clean data, with no duplication and no anomalies on update."
+ },
+ "Tối ưu hiệu năng › Kỹ thuật phân tích truy vấn (Query Analysis)": {
+  "ten": "Query Analysis Techniques",
+  "moTa": "Read the output of EXPLAIN/EXPLAIN ANALYZE to understand how the optimizer executes a query, spot table scans where an index scan should be, and find the bottleneck in a SQL statement."
+ },
+ "Tối ưu hiệu năng › Thực hành chặng: Tối ưu hiệu năng": {
+  "ten": "Stage Practice: Performance Tuning",
+  "moTa": "You can do the main work of the \"Performance Tuning\" stage on your own."
+ },
+ "Tối ưu hiệu năng › Kiểm tra chặng: Tối ưu hiệu năng": {
+  "ten": "Stage Check: Performance Tuning",
+  "moTa": "You know which parts of \"Performance Tuning\" you have mastered and which to revisit."
+ },
+ "SQL nâng cao › Window Functions": {
+  "ten": "Window Functions",
+  "moTa": "ROW_NUMBER, RANK, LAG/LEAD, running totals: calculations that \"look across rows\" without collapsing groups."
+ },
+ "SQL nâng cao › Common Table Expressions (CTE)": {
+  "ten": "Common Table Expressions (CTE)",
+  "moTa": "WITH names a subquery, which makes query code easier to read."
+ },
+ "SQL nâng cao › Recursive Queries": {
+  "ten": "Recursive Queries",
+  "moTa": "WITH RECURSIVE walks hierarchical data (folder trees, org charts)."
+ },
+ "SQL nâng cao › Pivot / Unpivot & Dynamic SQL": {
+  "ten": "Pivot / Unpivot & Dynamic SQL",
+  "moTa": "Rotate rows into columns (for reports), and build SQL dynamically at runtime (watch out for injection)."
+ },
+ "SQL nâng cao › PostgreSQL chuyên sâu": {
+  "ten": "PostgreSQL in Depth",
+  "moTa": "JSONB, Row-Level Security, full-text search, PostGIS."
+ },
+ "SQL nâng cao › SQL nâng cao & Dynamic SQL": {
+  "ten": "Advanced SQL and Dynamic SQL",
+  "moTa": "Use nested CASE WHEN, IF/IIF statements in SQL, and Dynamic SQL (EXEC, EXECUTE IMMEDIATE) to build queries that adapt to conditions at runtime instead of hard-coding them."
+ },
+ "SQL nâng cao › Hàm ROW_NUMBER()": {
+  "ten": "ROW_NUMBER() Function",
+  "moTa": "ROW_NUMBER() assigns a consecutive sequence number (1, 2, 3...) to each row within a partition. Use it for pagination, removing duplicate rows, or picking the first row in each group."
+ },
+ "SQL nâng cao › Hàm RANK() và DENSE_RANK()": {
+  "ten": "RANK() and DENSE_RANK() Functions",
+  "moTa": "RANK() and DENSE_RANK() rank rows by value but handle ties differently: RANK() skips ranks (1, 1, 3) while DENSE_RANK() does not (1, 1, 2). Use them for leaderboards and top-N queries."
+ },
+ "SQL nâng cao › Hàm LEAD() và LAG()": {
+  "ten": "LEAD() and LAG() Functions",
+  "moTa": "LAG() reads the value from the previous row and LEAD() reads the value from the next row in the partition, with no self-join. They suit period-over-period growth, price differences and time series."
+ },
+ "SQL nâng cao › Hàm FIRST_VALUE() và LAST_VALUE()": {
+  "ten": "FIRST_VALUE() and LAST_VALUE() Functions",
+  "moTa": "FIRST_VALUE() returns the first value of the window frame and LAST_VALUE() returns the last. Use them to compare each row with the baseline of its group, for example a price difference against the launch-day price."
+ },
+ "SQL nâng cao › Hàm NTILE()": {
+  "ten": "NTILE() Function",
+  "moTa": "NTILE(n) divides the rows in a partition into exactly n groups of roughly equal size. Use it for quantiles (quartiles, percentiles), grouping scores into bands, or splitting customers by spending level."
+ },
+ "SQL nâng cao › Window Frame và ORDER BY trong Window Functions": {
+  "ten": "Window Frames and ORDER BY in Window Functions",
+  "moTa": "Tell ROWS (a fixed number of rows) from RANGE (a logical value range), and understand UNBOUNDED PRECEDING / FOLLOWING and CURRENT ROW so you control the calculation window exactly. The frame decides the result of LAST_VALUE(), SUM() and AVG()."
+ },
+ "SQL nâng cao › PARTITION BY trong Window Functions": {
+  "ten": "PARTITION BY in Window Functions",
+  "moTa": "PARTITION BY splits the data set into independent groups so a window function resets for each group. Combined with ORDER BY inside OVER(), it computes rankings, running totals, or moving averages separately for each category."
+ },
+ "SQL nâng cao › Ranking Functions — ROW_NUMBER, RANK, DENSE_RANK, NTILE": {
+  "ten": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE",
+  "moTa": "Pick the ranking function for your purpose: ROW_NUMBER() when you need a unique order, RANK() when skipped ranks are acceptable, DENSE_RANK() when you need continuous ranks, NTILE() when you need equal-sized groups. Mixing them up leads to wrong results."
+ },
+ "SQL nâng cao › Analytic Functions — LEAD, LAG, FIRST_VALUE, LAST_VALUE": {
+  "ten": "Analytic Functions: LEAD, LAG, FIRST_VALUE, LAST_VALUE",
+  "moTa": "Use the right function to compare values across rows: LEAD() and LAG() reach neighboring rows, FIRST_VALUE() and LAST_VALUE() reach the edges of the window. They suit time-series analysis, finance, and growth reports."
+ },
+ "SQL nâng cao › Thao tác Pivot / Unpivot": {
+  "ten": "Pivot / Unpivot Operations",
+  "moTa": "Pivot turns the values in a column into several new columns (for example, turning a list of months into month columns), and Unpivot does the reverse. Use them to build matrix-style reports or to normalize data from a wide table."
+ },
+ "SQL nâng cao › Thực hành chặng: SQL nâng cao": {
+  "ten": "Stage Practice: Advanced SQL",
+  "moTa": "You can do the main work of the \"Advanced SQL\" stage on your own."
+ },
+ "SQL nâng cao › Kiểm tra chặng: SQL nâng cao": {
+  "ten": "Stage Check: Advanced SQL",
+  "moTa": "You know which parts of \"Advanced SQL\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: kho dữ liệu cửa hàng một triệu đơn": {
+  "ten": "Project: A Data Warehouse for a Store with One Million Orders",
+  "moTa": "You can design, query and optimize a large database."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › NoSQL đối chiếu": {
+  "ten": "NoSQL for Comparison",
+  "moTa": "When to use MongoDB or Redis instead of relational SQL."
+ },
+ "Tiếp tục học › Tài nguyên học tập SQL": {
+  "ten": "SQL Learning Resources",
+  "moTa": "Learning SQL takes both theory and practice: W3Schools for basic exercises, SQLZoo and LeetCode to practice complex queries, and the official MySQL/PostgreSQL documentation to understand each system's own features in depth."
+ },
+ "Tiếp tục học › Tối ưu hóa truy vấn (Query Optimization)": {
+  "ten": "Query Optimization",
+  "moTa": "Query optimization means analyzing the execution plan (EXPLAIN/EXPLAIN ANALYZE) to see how the DBMS processes a query, then adjusting the SQL or the table structure to reduce I/O, CPU cost and response time. It is a core skill for a database administrator."
+ },
+ "Tiếp tục học › Performance Optimization": {
+  "ten": "Performance Optimization",
+  "moTa": "Performance optimization is a broad set of strategies: analyzing the execution plan (EXPLAIN/ANALYZE), creating suitable indexes, rewriting queries, optimizing JOINs, reducing the number of subqueries, limiting results with LIMIT/TOP, and weighing the trade-off between denormalization and read performance."
+ },
+ "Tiếp tục học › Using Indexes": {
+  "ten": "Using Indexes",
+  "moTa": "An index is not always a good thing. You need to know when to create an index on a column (columns used in WHERE, JOIN, ORDER BY, with high selectivity) and when not to (columns with few distinct values, small tables, heavily updated tables). Column order matters in a composite index: put columns with equality conditions (=) first and range columns after."
+ },
+ "Tiếp tục học › Optimizing Joins": {
+  "ten": "Optimizing Joins",
+  "moTa": "When a query touches several tables, JOIN order has a big effect on performance. The principle: put the table with the smallest filtered result first (the driving table), use indexes on JOIN columns, avoid joining on columns that contain NULL, and limit unnecessary CROSS JOINs. In PostgreSQL you can use hints or SET join_collapse_limit to control the order."
+ },
+ "Tiếp tục học › Reducing Subqueries": {
+  "ten": "Reducing Subqueries",
+  "moTa": "A correlated subquery runs once for every result row and is very slow on large data sets. In many cases you can rewrite it with a JOIN, a CTE (WITH) or a window function, so the table is scanned once instead of many times. Rewriting the query often pays off more than just adding an index."
+ },
+ "Tiếp tục học › Selective Projection": {
+  "ten": "Selective Projection",
+  "moTa": "SELECT * pulls every column into the application even when you may need only 2 or 3 fields, wasting network I/O and memory. Projection means naming exactly the columns you need in SELECT, which matters most when a table has many BLOB/TEXT columns or the query crosses the network. Avoiding SELECT * also keeps queries from breaking when the table structure changes."
+ },
+ "Tiếp tục học › Backup & Restore Database": {
+  "ten": "Backup & Restore Database",
+  "moTa": "A backup is a copy of the database state at a point in time, and a restore brings the database back to the state of a backup. Common backup types: Full (the whole database), Differential (changes since the last full backup), and Log/Point-in-time (recover to a specific moment). Test your backups regularly and store them somewhere safe, separate from the production server."
+ },
+ "Tiếp tục học › Database Logging": {
+  "ten": "Database Logging",
+  "moTa": "The database log records every data change (INSERT, UPDATE, DELETE) for two main purposes: crash recovery and point-in-time recovery (PITR). Understanding the log structure (WAL in PostgreSQL, the transaction log in SQL Server) helps an administrator set the checkpoint interval, log size and a suitable backup strategy."
+ },
+ "Tiếp tục học › Database Mirroring & Replication": {
+  "ten": "Database Mirroring & Replication",
+  "moTa": "Mirroring and replication copy data from the primary server to one or more secondary servers (standby/replica). Mirroring is fully synchronous and serves high availability (HA). Replication can be synchronous or asynchronous and serves both HA and read scaling. Knowing synchronous vs asynchronous helps you pick the model that fits your RTO/RPO requirements."
+ },
+ "Tiếp tục học › Table Partitioning": {
+  "ten": "Table Partitioning",
+  "moTa": "Partitioning splits a large table into smaller parts (partitions) based on a column value, usually a date or region. A query touches only the partitions that hold the data it needs (partition pruning) instead of scanning the whole table, which cuts query time and I/O considerably. Partitioning also helps manage data: dropping an old partition is faster than running DELETE on millions of rows."
+ },
+ "Tiếp tục học › PL/SQL — Procedural Language Extension": {
+  "ten": "PL/SQL: Procedural Language Extension",
+  "moTa": "PL/SQL is Oracle's own procedural language. It lets you write complex logic with variables, loops, conditions, exception handling and cursors inside the database itself. PL/SQL is used to write stored procedures, triggers, functions and packages. Efficient PL/SQL reduces network traffic because the logic runs on the server instead of in the application."
+ },
+ "Tiếp tục học › T-SQL — Transact-SQL Extension": {
+  "ten": "T-SQL: Transact-SQL Extension",
+  "moTa": "T-SQL is the SQL dialect of Microsoft SQL Server and Azure SQL Database. On top of standard SQL, T-SQL adds variables, control flow (IF, WHILE), error handling (TRY/CATCH), the OUTPUT clause, MERGE, and many special functions. It is the main tool for developing stored procedures, triggers and batch scripts on Microsoft infrastructure."
+ },
+ "Tiếp tục học › Database Migration": {
+  "ten": "Database Migration",
+  "moTa": "Migration means moving a database from an old version to a new one, from one database system to another, or to the cloud. Plan it in detail: assess schema compatibility, convert data types, convert stored procedures, test on a staging environment, and have a rollback plan in case it fails."
+ },
+ "Tiếp tục học › Data Export & Import": {
+  "ten": "Data Export & Import",
+  "moTa": "Export and import move data out of or into a database. Common formats are CSV (COPY in PostgreSQL, LOAD DATA INFILE in MySQL), JSON (for semi-structured data), XML, and binary dumps. The right tool and format make a migration fast, with few errors, and keep the original data types."
+ },
+ "Tiếp tục học › Thực hành SQL nâng cao": {
+  "ten": "Advanced SQL Practice",
+  "moTa": "Apply window functions to real problems: rank best-selling products by category, compute the monthly running total of revenue, find the top-spending customer each quarter, and analyze time series with LEAD/LAG."
+ },
+ "Tiếp tục học › Tiếp tục học — SQL nâng cao": {
+  "ten": "Keep Learning: Advanced SQL",
+  "moTa": "After the SQL roadmap, keep going with data-analysis SQL (BI), tuning large queries (partitioning, sharding), a specific database (PostgreSQL/Oracle), or move to a data ecosystem such as Python + pandas, data warehouses and Spark SQL."
+ },
+ "Tiếp tục học › Database Engine & Storage": {
+  "ten": "Database Engine & Storage",
+  "moTa": "The database engine manages how data is physically stored on disk, how it is read and written, and how concurrent operations are handled. Each engine (InnoDB, MyISAM, PostgreSQL MVCC) has different strengths and weaknesses in performance and reliability."
+ },
+ "Tiếp tục học › Database Administration": {
+  "ten": "Database Administration",
+  "moTa": "Database administration covers regular backups (full/incremental), disaster recovery planning, performance monitoring, user account management and rolling out security policies. It is an essential skill for a database administrator (DBA)."
+ },
+ "Tiếp tục học › Tích hợp dữ liệu (Data Integration)": {
+  "ten": "Data Integration",
+  "moTa": "Data integration combines data from many different sources into one unified system. It includes the ETL process (Extract, Transform, Load) and cross-database queries through a linked server or foreign data wrapper, and it supports consolidated reporting and multidimensional analysis."
+ },
+ "Tiếp tục học › SQL nâng cao — Tiếp tục học": {
+  "ten": "Advanced SQL: Keep Learning",
+  "moTa": "The next advanced topics include analytic functions, recursive CTEs, Dynamic SQL, full-text search, JSON handling, and advanced optimization. This is the milestone where you go from using SQL to designing and tuning in depth."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

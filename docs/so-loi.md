@@ -5,6 +5,66 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+
+
+### 23/12/2026 — Web (mọi trang) — trình phát YouTube đo màn hình 60 lần mỗi giây dù không nghe gì (KHUNGYT2312)
+- **Triệu chứng:** người soát mã thấy vòng `requestAnimationFrame` không bao giờ dừng ở mọi trang, kể cả khi chưa mở bài nào.
+- **Nguyên nhân:** `KhungYouTube.tsx` gắn ở layout gốc, vòng lặp chỉ thoát sớm từng nhịp chứ không tự dừng.
+- **Cách sửa:** không phải bài YouTube thì giấu khung một lần rồi thôi; đang phát hoặc khung đang hiện mới đo theo khung hình; đang dừng mà khuất thì ngó mỗi 500 ms. Khung lúc mới tạo đã ở dạng giấu, vì vòng lặp không còn chạy để giấu hộ.
+- **Ảnh hưởng:** tốn pin và CPU trên điện thoại; chưa lên web.
+- **Bài học:** thành phần gắn ở layout gốc chạy cho cả người không dùng nó. Vòng theo khung hình phải có điều kiện dừng, không phải điều kiện bỏ qua.
+
+### 23/12/2026 — Web (chứng nhận) — cả lớp chung một Wi-Fi mở một tờ đúng có thể bị báo "tra sai mã quá nhiều" (CNDOMA2312)
+- **Triệu chứng:** người soát chỉ ra; test mở 80 lượt cùng lúc một tờ đúng xác nhận phải ra 200 hết.
+- **Nguyên nhân:** `skipSuccessfulRequests` của express-rate-limit cộng TRƯỚC rồi trừ sau khi trả lời, nên hơn 30 lượt đang chạy cùng lúc là chạm trần; lỗi 5xx cũng bị tính là dò. Hàng chờ dựng ảnh/PDF thì không có trần, `/enrollment/abc` đưa NaN vào Prisma thành 500.
+- **Cách sửa:** `chungNhan/chongDo.ts` chỉ cộng khi tra ra 404, hỏi lại sau khi tra để không lách bằng cách dội cùng lúc. Hàng chờ quá 20 thì 503 kèm `Retry-After: 10`. id rác thì 400.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** "bỏ qua lượt thành công" của thư viện là trừ lại sau, không phải không đếm.
+
+### 22/12/2026 — CT Work Docs — bấm "Fill from project" làm mất chữ người khác vừa gõ (DOCSFILL2212)
+- **Triệu chứng:** test `work.ctwk3b` "Fill from project khi có người ĐANG GÕ" lúc đạt lúc hỏng, hỏng cả trên main `b6637daef`. Không phải test chập chờn: chữ `LIVE-NOTE` biến mất khỏi tài liệu của người đang gõ.
+- **Nguyên nhân:** `autofillPage` đọc trang, tính nội dung mới rồi gọi `updatePage`; `updatePage` lấy bản trong CSDL lúc ghi làm gốc để gộp ba chiều. Nếu chữ đang gõ được lưu xuống đúng khoảng giữa hai lần đọc thì gốc có chữ, bản mới không có, phép gộp hiểu là "bị xoá".
+- **Cách sửa:** `updatePage` nhận `computedFrom` (bản mà nội dung mới được tính từ đó, chỉ mã máy chủ truyền được); `docs3a.service.ts` truyền đúng bản đã đọc. Sau sửa chạy riêng 5/5 đạt.
+- **Ảnh hưởng:** ai đang gõ trong tài liệu mà người khác bấm tự điền đúng lúc đó. CHƯA sửa cùng mẫu này ở `sds`, `diagrams`, `srs`, `swr`, `dm5b`, `finalReport`, `aiDocs`, `specReview`.
+- **Bài học:** gộp ba chiều chỉ đúng khi gốc là bản mà phía sửa đã thật sự nhìn thấy; test chập chờn về dữ liệu người dùng thì phải tìm tới cùng.
+
+### 22/12/2026 — Hạ tầng test — `npm test` không bao giờ xong: tệp test xong hết phép kiểm mà tiến trình không thoát (TESTTREO2212)
+- **Triệu chứng:** `course.sapRaMat.db.test.ts` và `quyenKhoaHoc.db.test.ts` in đủ dấu đạt rồi đứng; `node --test` chờ mãi. Trên Mac có 6 tiến trình như vậy sống hơn 16 giờ. Treo sẵn trên main `874b2be41`. Kèm theo: `course.hocThu` lúc hỏng lúc không.
+- **Nguyên nhân:** nạp `payment.routes` là bộ đếm tạo đơn (`orderRateLimit.ts`) mở kết nối Redis ngay, không ai đóng; Redis tắt thì vòng nối lại chạy mãi. `course.hocThu` và `course.chuongTrinh` cùng tạo học kỳ `ordinal: 99` (cột duy nhất) nên chạy song song thì một bên vỡ.
+- **Cách sửa:** `config/redis.ts` và `quota.service.ts`: trong `node --test` (`NODE_TEST_CONTEXT`) thì `client.unref()`, và khi `WORK_DB_TEST=1` mà thử nối 3 lần không được thì báo "Không có Redis để chạy test" (test đơn vị ở CI không có Redis giữ như cũ). Ba tệp test dùng `ordinal` ngẫu nhiên. `course.hocThu` và `course.sapRaMat` giữ cấu hình quyền mặc định trong tiến trình (`giuMacDinhChoTest`), vì `quyenKhoaHoc` chạy cùng lúc đang đổi cấu hình chung.
+- **Ảnh hưởng:** chỉ test; ngoài test, khác biệt duy nhất là nối Redis hỏng thì lần gọi sau được thử lại thay vì ôm lời hứa đã hỏng.
+- **Bài học:** kết nối mở lúc import thì test không thấy để đóng; hoặc mở lười, hoặc không cho nó giữ tiến trình.
+
+### 23/12/2026 — Web (/roadmap) — 44 bìa lộ trình vẽ xong nhưng không tấm nào hiện (BIALOTRINH2312)
+- **Triệu chứng:** chạy bản ghép lượt tám trên Next: `content/roadmap-images` có 44 tệp, API trả 0 bìa. Bắt được trước khi lên web.
+- **Nguyên nhân:** bộ vẽ hình ghi khoá `bia`, còn `roadmap.service.ts` và sơ đồ đọc `_bia`. Hai nhánh làm song song theo hai cách hiểu, thiếu khoá thì chỉ "không có hình" nên không ai thấy lỗi. API còn trả nguyên tệp, kèm `loiNhac` (câu lệnh vẽ).
+- **Cách sửa:** `chuanHinh()` trong `roadmap.soDo.ts` nhận cả hai khoá, luôn trả `_bia`, chỉ giữ trường để hiển thị. Test đọc mọi tệp thật và đòi có bìa.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** hai nhánh nối nhau qua tệp dữ liệu thì phải có test đọc TỆP THẬT của bên kia; "thiếu thì ẩn" che mất lỗi sai tên trường.
+
+### 22/12/2026 — Web (trang học) — API góp ý trả rỗng là cả trang học trắng (GOPY2212)
+- **Triệu chứng:** chạy trang học với API giả trả `data: null` ở `/courses/<slug>/suggestions` thì cả trang vỡ, không chỉ khối góp ý.
+- **Nguyên nhân:** `GopYNhanhBai.tsx` có `try/catch`, nhưng `d.items` nằm TRONG hàm cập nhật của `setDs(...)`. React chạy hàm đó lúc vẽ, ngoài tầm `catch`, nên lỗi bung lên tận gốc trang.
+- **Cách sửa:** `docTrangGopY()` kiểm dữ liệu trước khi gọi `setState` (có test); hỏng ở trang đầu thì ẩn khối góp ý. Trang `/gop-y` của khoá dùng chung hàm này.
+- **Ảnh hưởng:** chưa thấy xảy ra trên web thật, vì API thật luôn trả đủ trường.
+- **Bài học:** `try/catch` quanh `setState(fn)` không bắt được lỗi trong `fn`. Kiểm dữ liệu trước rồi mới đưa vào state.
+
+### 23/12/2026 — Web (thanh trên, điện thoại) — đã đăng nhập thì nút menu bị cắt ở máy 360 tới 375px (MENU360)
+- **Triệu chứng:** trang có nút lùi, đã đăng nhập: nút ≡ nằm từ 346 tới 384px, máy 360px chỉ thấy một mẩu; ở 390px nút lùi bị ép còn 20px.
+- **Nguyên nhân:** `nav.module.css › .barInner` giữ khoảng cách như máy rộng; đăng nhập thêm chuông và tin nhắn nên tổng bề ngang khoảng 396px. Lúc soát 360px dùng chế độ khách nên không thấy.
+- **Cách sửa:** dưới 400px thu lề, khoảng cách và cỡ chữ tên web; bốn nút giữ 38px.
+- **Ảnh hưởng:** mọi trang con ở máy hẹp, không riêng khoá ngoại ngữ. Không mất dữ liệu.
+- **Bài học:** soát máy hẹp ở cả hai trạng thái khách và đã đăng nhập.
+
+
+
+### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
+- **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
+- **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
+- **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
+- **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
+- **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
+
 ### 23/12/2026 — Web (Chứng nhận) — ai cũng gom được mã và tên đăng nhập của người học (CC-03, CC-04)
 - **Triệu chứng:** gọi `/api/v1/certificates/enrollment/1, 2, 3…` khi chưa đăng nhập là ra mã của từng người; tra mã thì tên đăng nhập hiện ra nếu người đó chưa khai tên thật. Link dán vào Zalo, Facebook hiện ảnh chung của web.
 - **Nguyên nhân:** `src/routes/certificate.routes.ts` để tuyến theo số ghi danh ở `optionalAuth` mà không so chủ; `userName: fullName || username`. Trang `/certificates/[number]` chỉ chạy ở trình duyệt nên máy chủ gửi thẻ mô tả mặc định.
@@ -74,6 +134,63 @@
 - **Cách sửa:** `focus({ preventScroll: true })`; đo bằng `getBoundingClientRect` so với khung cuộn; chương chỉ tím khi chứa bài đang mở (`roadmapKhoa.ts`, có test).
 - **Ảnh hưởng:** mọi khoá và môn Academy có video. Không mất dữ liệu.
 - **Bài học:** `focus()` lúc mở trang luôn kèm `preventScroll`; `offsetTop` chỉ đúng khi biết chắc offsetParent là khung cuộn.
+
+### 22/12/2026 — Web (trang học) — kết quả terminal và log nhiều dòng dồn thành một đoạn văn (OUTDONG2212)
+- **Triệu chứng:** ô kết quả dưới lệnh (`.out`) in "196 197 198" trên một dòng; sáu dòng auth.log nối đuôi nhau, không biết dòng nào bắt đầu ở đâu. JSON, bảng `free -m` mất hết căn cột.
+- **Nguyên nhân:** `.rich-content .out` (globals.css) không có `white-space`, nên trình duyệt gộp mọi xuống dòng thành dấu cách. Bộ soạn (`_chung.mjs`) xuất chữ có `\n` thật và tin là khung giữ dòng.
+- **Cách sửa:** `white-space: pre-wrap; overflow-wrap: anywhere` cho `.out` trong `frontend/src/app/mau-lenh.css`; test giữ dòng này ở `frontend/src/lib/mauLenh.test.ts`.
+- **Ảnh hưởng:** 45.735 khối ở gần như mọi khoá, từ ngày có lớp `.out`. Chữ không mất, chép ra vẫn đúng dòng; nhìn thì gần như không đọc được.
+- **Bài học:** kiểm nội dung bằng `textContent` hay đếm khối thì thấy đủ mà mắt vẫn không đọc nổi. Lớp chứa chữ dán từ terminal phải khai `white-space` ngay lúc đặt ra nó.
+
+### 22/12/2026 — Web (trang giáo trình) — bản tiếng Anh còn lẫn chữ Việt, có dấu và không dấu (VIETLOTEN2212)
+- **Triệu chứng:** bản EN của bài 8.3 hiện "Colours keep one meaning: ai, where from…"; khoảng 11.000 đoạn ở 3.072 bài EN còn tiếng Việt; lời giải câu hỏi mở bằng "EN:" / "VI:".
+- **Nguyên nhân:** bài có nhánh `ml-en` nhưng thuật ngữ, thẻ liên kết, khung bài mới chỉ viết tiếng Việt, bộ rút lấy nguyên; phép quét chỉ tìm chữ CÓ DẤU nên "ai", "cho", "theo" lọt; quiz giữ nhãn dành cho người soạn.
+- **Cách sửa:** `chiTiengAnh` trong `services/course/xemTruoc/rut.ts` bỏ phần chỉ có tiếng Việt; `scripts/chu-viet-khong-dau.mjs` bắt chữ không dấu và nhãn y hệt ở hai thứ tiếng; bài soạn thiếu bản EN thì `kiem-giao-trinh.mjs` đỏ. Commit `882b0fdab`, `fde07fe89`.
+- **Ảnh hưởng:** chưa lên web, bắt được trước khi gộp.
+- **Bài học:** "không còn dấu tiếng Việt" không có nghĩa là "không còn tiếng Việt". So hai bản với nhau, chỗ nào giống hệt thì xem lại.
+
+### 22/12/2026 — Web (sơ đồ khoá) — "Cần biết trước" bịa ra bài liền trước cho 95/97 khoá (BIETTRUOC2212)
+- **Triệu chứng:** bài 7.5 ghi "Học xong bài trước: 7.4" và kết hợp với hai bài kế, trong khi bài thật sự dựa trên 7.2, 7.4 và dùng lại ở 13.1. Ngăn chi tiết trống, báo "đang được soạn" ở bài đã viết xong.
+- **Nguyên nhân:** `GET /courses/:slug/roadmap` đọc tệp soạn tay, chỉ có 2 khoá; `roadmapKhoa.ts` thiếu dữ liệu thì tự điền bài liền trước như thể đó là kiến thức cần có.
+- **Cách sửa:** bảng `lesson_previews` rút khái niệm, tóm tắt, nguồn và số bài được nhắc ngay từ thân bài (`services/course/xemTruoc/rut.ts`), nối bài theo lời văn; bài không dựa vào bài nào thì để trống.
+- **Ảnh hưởng:** sơ đồ của mọi khoá trừ `postgresql`, `nodejs`. Không mất dữ liệu.
+- **Bài học:** thiếu dữ liệu thì ẩn. Điền đại một câu nghe hợp lý thì không ai biết là thiếu nữa.
+
+### 22/12/2026 — Web (Không gian) — cảnh động không hiện, chỉ còn ảnh tĩnh, không báo lỗi (KGCANH2212)
+- **Triệu chứng:** mở /music/khong-gian trong `next dev`: chỉ thấy ảnh tĩnh dù máy có WebGL2; bản dựng thử ngoài Next thì cảnh chạy.
+- **Nguyên nhân:** `CanhSong.huy()` (`frontend/src/lib/khongGian/canhSong.ts`) gọi `loseContext()`. React StrictMode chạy effect hai lần trên CÙNG một canvas ⇒ lần hai `getContext` trả lại đúng ngữ cảnh đã mất.
+- **Cách sửa:** `huy()` chỉ xoá texture và chương trình, không bỏ ngữ cảnh; ảnh tải về sau khi đã đóng thì bỏ (commit `074b9d49f`).
+- **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
+- **Bài học:** dọn dẹp trong effect phải để phần tử DOM dùng lại được; thử trong Next thật, bản dựng riêng không có StrictMode nên không lộ.
+
+### 22/12/2026 — Hạ tầng test — `npm test` không bao giờ xong: tệp test xong hết phép kiểm mà tiến trình không thoát (TESTTREO2212)
+- **Triệu chứng:** `course.sapRaMat.db.test.ts` và `quyenKhoaHoc.db.test.ts` in đủ dấu đạt rồi đứng; `node --test` chờ mãi. Trên Mac có 6 tiến trình như vậy sống hơn 16 giờ. Treo sẵn trên main `874b2be41`. Kèm theo: `course.hocThu` lúc hỏng lúc không.
+- **Nguyên nhân:** nạp `payment.routes` là bộ đếm tạo đơn (`orderRateLimit.ts`) mở kết nối Redis ngay, không ai đóng; Redis tắt thì vòng nối lại chạy mãi. `course.hocThu` và `course.chuongTrinh` cùng tạo học kỳ `ordinal: 99` (cột duy nhất) nên chạy song song thì một bên vỡ.
+- **Cách sửa:** `config/redis.ts` và `quota.service.ts`: trong `node --test` (`NODE_TEST_CONTEXT`) thì `client.unref()`, thử nối 3 lần không được thì báo "Không có Redis để chạy test". Ba tệp test dùng `ordinal` ngẫu nhiên. `course.hocThu` và `course.sapRaMat` giữ cấu hình quyền mặc định trong tiến trình (`giuMacDinhChoTest`), vì `quyenKhoaHoc` chạy cùng lúc đang đổi cấu hình chung.
+- **Ảnh hưởng:** chỉ test; ngoài test, khác biệt duy nhất là nối Redis hỏng thì lần gọi sau được thử lại thay vì ôm lời hứa đã hỏng.
+- **Bài học:** kết nối mở lúc import thì test không thấy để đóng; hoặc mở lười, hoặc không cho nó giữ tiến trình.
+
+### 22/12/2026 — Web (trang nhạc) — giây đang nghe của bài này bị áp sang bài khác (MUS-01, NHACVITRI2212)
+- **Triệu chứng:** ở /music/remix nghe tới 0:24 rồi dừng, mở /music: bài đầu thư viện đứng sẵn ở 0:24 dù chưa nghe lần nào.
+- **Nguyên nhân:** `cuong-music-v2` giữ MỘT `currentTime` chung; `setTracks` lấy số đó cho cả trường hợp không khôi phục được bài cũ và rơi về bài đầu. Ngoài ra `scheduleSave(loadPersisted)` lưu lại đúng thứ vừa đọc, còn `flushSave` ghi đè làm mất tốc độ phát và hàng đợi.
+- **Cách sửa:** `lib/nhac/viTri.ts` nhớ theo từng id, gửi lên tài khoản (`music_positions`); chỉ nối tiếp khi khôi phục đúng bài; ghi localStorage bằng cách trộn. Bài dài từ 10 phút bấm lại thì nghe tiếp.
+- **Ảnh hưởng:** mọi người chuyển qua lại giữa hai mục nhạc.
+- **Bài học:** trạng thái "đang ở đâu" phải đi kèm khoá của thứ nó thuộc về; giá trị mặc định khi không tìm thấy phải là rỗng, không phải của món khác.
+
+### 22/12/2026 — Web (trang nhạc) — kệ Remix không có bìa; nút Menu lọt khỏi màn hình 390px; bảng âm lượng bị cắt; toàn màn hình bị đẩy lệch (MUS-03, 04, 07, 13, NHACHINH2212)
+- **Triệu chứng:** /music/remix hiện biểu tượng đĩa thay bìa. Ở 390px nút Menu nằm từ 388 tới 432. Bấm loa thì bảng âm lượng mất nửa phải. Mở "Thông tin" ở toàn màn hình thì trang lệch trái 138px.
+- **Nguyên nhân:** `getMediaUrl(link bìa https, null)` coi link là khoá tệp nên trả rỗng. Thanh trên của ui-v2 thêm nút Tin nhắn mà không co chỗ khác. Bảng nổi nằm trong khung `overflow-hidden`. `overflow: hidden` vẫn cuộn được bằng mã khi trình duyệt đưa phần tử vào tầm nhìn.
+- **Cách sửa:** dùng thẳng `coverImage`; dưới 480px cụm nút khít lại, huy hiệu Pro nhường chỗ (`nav.module.css`); thanh âm lượng nằm cạnh nút; `overflow-clip`.
+- **Ảnh hưởng:** nút Menu ảnh hưởng mọi trang trên điện thoại của người đã đăng nhập, không riêng trang nhạc.
+- **Bài học:** hàm dựng link phải nhận đúng loại đầu vào; muốn cấm cuộn thật thì dùng `clip`, không phải `hidden`.
+
+### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
+- **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
+- **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
+- **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
+- **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
+- **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
+
 
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.

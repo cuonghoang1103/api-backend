@@ -17,6 +17,7 @@
  */
 
 import { useEffect } from 'react';
+import { chuDeChep, coLenhTrongPhien } from './chepLenh';
 
 /** Ngôn ngữ cho phép đoán khi khối code KHÔNG khai báo `language-…`. */
 const DOAN_TRONG = ['c', 'cpp', 'java', 'python', 'javascript', 'typescript', 'sql', 'bash', 'json', 'xml', 'css'];
@@ -35,7 +36,12 @@ const NHAN_NGON_NGU: Record<string, string> = {
   html: 'HTML', css: 'CSS', yaml: 'YAML', go: 'Go', rust: 'Rust', php: 'PHP', kotlin: 'Kotlin',
 };
 
-function themNutChep(pre: HTMLPreElement, code: HTMLElement, nhan: string) {
+/** Chữ của khung mà nút chép nằm ngay trong đó (`.out` không có thẻ code bên trong). */
+function chuKhongThanh(khung: HTMLElement): string {
+  return [...khung.childNodes].filter((n) => !(n instanceof HTMLElement && n.classList.contains('khoi-code-thanh'))).map((n) => n.textContent ?? '').join('');
+}
+
+function themNutChep(pre: HTMLElement, code: HTMLElement, nhan: string) {
   if (pre.querySelector('.khoi-code-thanh')) return;
   pre.classList.add('khoi-code');
 
@@ -55,8 +61,8 @@ function themNutChep(pre: HTMLPreElement, code: HTMLElement, nhan: string) {
   nut.textContent = 'Sao chép';
   nut.setAttribute('aria-label', 'Sao chép đoạn code');
   nut.addEventListener('click', async () => {
-    // textContent lấy đúng code gốc — các thẻ <span> tô màu không ảnh hưởng.
-    const chu = code.textContent || '';
+    // textContent lấy đúng code gốc — các thẻ <span> tô màu không ảnh hưởng. Phiên terminal chỉ chép phần lệnh.
+    const chu = chuDeChep(code === pre ? chuKhongThanh(pre) : code.textContent || '');
     try {
       await navigator.clipboard.writeText(chu);
     } catch {
@@ -77,9 +83,27 @@ function themNutChep(pre: HTMLPreElement, code: HTMLElement, nhan: string) {
   pre.appendChild(thanh);
 }
 
+/** Khối máy chủ đã tô (`mau-xong`, mục 4b): chỉ gắn nút chép, không tải highlight.js và không đoán lại màu. */
+function gomKhoiDaTo(goc: HTMLElement) {
+  for (const khoi of goc.querySelectorAll<HTMLElement>('.mau-xong')) {
+    if (khoi.dataset.daToMau) continue;
+    khoi.dataset.daToMau = '1';
+    if (khoi.tagName !== 'PRE') {
+      if (coLenhTrongPhien(khoi.textContent || '')) themNutChep(khoi, khoi, '');
+      continue;
+    }
+    const code = khoi.querySelector<HTMLElement>(':scope > code');
+    if (!code) { themNutChep(khoi, khoi, ''); continue; }
+    code.dataset.daToMau = '1';
+    const ma = ([...code.classList].find((c) => c.startsWith('language-')) ?? '').slice('language-'.length).toLowerCase();
+    themNutChep(khoi, code, NHAN_NGON_NGU[ma] || (ma && ma !== 'text' && ma !== 'plaintext' ? ma.toUpperCase() : ''));
+  }
+}
+
 /** Tô màu + gắn nút chép cho mọi `<pre><code>` bên trong `goc`. */
 export async function toMauTrong(goc: HTMLElement | null) {
   if (!goc) return;
+  gomKhoiDaTo(goc);
   const khoi = [...goc.querySelectorAll<HTMLElement>('pre > code')].filter((c) => {
     if (c.dataset.daToMau) return false;
     // ⚠️ Chừa sơ đồ mermaid: nó cũng là <pre><code> nhưng sẽ được mermaid

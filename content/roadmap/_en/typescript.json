@@ -1,0 +1,480 @@
+{
+ "_": {
+  "ten": "TypeScript",
+  "moTa": "The full TypeScript path: setup, the type system, inference and compatibility, combining types, interfaces, type guards and narrowing, functions and classes, generics, utility types, advanced types, modules and the ecosystem."
+ },
+ "_chang": {
+  "Giới thiệu": {
+   "ten": "Introduction",
+   "tenNgan": "Introduction"
+  },
+  "Kiểu cơ bản": {
+   "ten": "Basic Types",
+   "tenNgan": "Basic Types"
+  },
+  "Type Inference & Compatibility": {
+   "ten": "Type Inference & Compatibility",
+   "tenNgan": "Inference & Compatibility"
+  },
+  "Kết hợp kiểu": {
+   "ten": "Combining Types",
+   "tenNgan": "Combining Types"
+  },
+  "Interface": {
+   "ten": "Interface",
+   "tenNgan": "Interface"
+  },
+  "Type Guards & Narrowing": {
+   "ten": "Type Guards & Narrowing",
+   "tenNgan": "Type Guards & Narrowing"
+  },
+  "Function & Class": {
+   "ten": "Function & Class",
+   "tenNgan": "Function & Class"
+  },
+  "Generics": {
+   "ten": "Generics",
+   "tenNgan": "Generics"
+  },
+  "Utility Types": {
+   "ten": "Utility Types",
+   "tenNgan": "Utility Types"
+  },
+  "Kiểu nâng cao": {
+   "ten": "Advanced Types",
+   "tenNgan": "Advanced Types"
+  },
+  "Modules & Namespaces": {
+   "ten": "Modules & Namespaces",
+   "tenNgan": "Modules & Namespaces"
+  },
+  "Hệ sinh thái & Thực chiến": {
+   "ten": "Ecosystem & Real Projects",
+   "tenNgan": "Ecosystem & Real Projects"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Giới thiệu › TypeScript vs JavaScript": {
+  "ten": "TypeScript vs JavaScript",
+  "moTa": "TypeScript is JS plus static types, compiled down to plain JS to run."
+ },
+ "Giới thiệu › Cài đặt & Running TypeScript": {
+  "ten": "Installing and Running TypeScript",
+  "moTa": "tsc, ts-node (run directly with no build step), and the TS Playground (try it online)."
+ },
+ "Giới thiệu › tsconfig.json & Compiler Options": {
+  "ten": "tsconfig.json & Compiler Options",
+  "moTa": "strict mode, target/module, outDir: configure how tsc compiles."
+ },
+ "Giới thiệu › TS/JS Interoperability": {
+  "ten": "TS/JS Interoperability",
+  "moTa": "Use plain JS libraries in TS through type declaration files (.d.ts)."
+ },
+ "Giới thiệu › Giới thiệu TypeScript": {
+  "ten": "Introduction to TypeScript",
+  "moTa": "TypeScript is a superset of JavaScript that adds a static type system, so you catch errors early at compile time instead of at run time. It gives you IntelliSense, safe refactoring and documentation through types."
+ },
+ "Giới thiệu › TypeScript Playground": {
+  "ten": "TypeScript Playground",
+  "moTa": "The TypeScript Playground is an online tool for writing, compiling and sharing TypeScript code right in the browser. It supports TS to JS conversion, shows type errors in real time, and lets you pick the TypeScript version, which makes it ideal for learning and quick demos."
+ },
+ "Giới thiệu › TypeScript là gì": {
+  "ten": "What TypeScript Is",
+  "moTa": "TypeScript is a statically typed superset of JavaScript. It adds a compile-time type system that catches errors early and gives IDEs much stronger support than plain JavaScript."
+ },
+ "Giới thiệu › Cài đặt và Cấu hình (Installation & Configuration)": {
+  "ten": "Installation and Configuration",
+  "moTa": "How to install TypeScript with npm/yarn, initialize a project with tsc --init, configure the compiler and run scripts directly. This is the first step before you write any code."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "ten": "Stage Practice: Introduction",
+  "moTa": "You can do the main work of the \"Introduction\" stage on your own."
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "ten": "Stage Check: Introduction",
+  "moTa": "You know which parts of \"Introduction\" you have mastered and which to revisit."
+ },
+ "Kiểu cơ bản › string/number/boolean/Array/Tuple": {
+  "ten": "string/number/boolean/Array/Tuple",
+  "moTa": "Primitive types, plus arrays with a fixed length or fixed types (tuples)."
+ },
+ "Kiểu cơ bản › any / unknown / never / void": {
+  "ten": "any / unknown / never / void",
+  "moTa": "any turns off type checking; unknown is safer; never means it never returns; void means it returns nothing."
+ },
+ "Kiểu cơ bản › Enum": {
+  "ten": "Enum",
+  "moTa": "A set of named constants, numeric or string."
+ },
+ "Kiểu cơ bản › Type Aliases": {
+  "ten": "Type Aliases",
+  "moTa": "Give a type a name (including unions and objects) so you can reuse it."
+ },
+ "Kiểu cơ bản › Kiểu void": {
+  "ten": "The void Type",
+  "moTa": "The void type marks a function that returns no meaningful value (undefined is allowed, but no useful value is returned). Unlike undefined, void needs a function call to produce its value, while undefined can be assigned directly to a variable."
+ },
+ "Kiểu cơ bản › undefined và null": {
+  "ten": "undefined and null",
+  "moTa": "undefined means a variable has been declared but not assigned a value; null means a variable has been deliberately assigned an empty value. With strictNullChecks on, you must handle both explicitly, which avoids \"undefined is not a function\" errors."
+ },
+ "Kiểu cơ bản › Kiểu object": {
+  "ten": "The Object Type",
+  "moTa": "The object type covers every value that is not a primitive (string, number, boolean, null, undefined, symbol, bigint). Instead of Object or {}, describe the exact shape with an interface or type alias to get the full benefit of static typing."
+ },
+ "Kiểu cơ bản › ts-node": {
+  "ten": "ts-node",
+  "moTa": "ts-node lets you run TypeScript files directly without compiling by hand with tsc. It transpiles on the fly, which is handy for running scripts, quick tests, or Node.js development without a build step."
+ },
+ "Kiểu cơ bản › Type Assertions": {
+  "ten": "Type Assertions",
+  "moTa": "Type assertions let you declare a specific type for a value when TypeScript cannot infer it. Use the as syntax or <type> to force the type. They are common when working with the DOM or with externally sourced data of unclear structure."
+ },
+ "Kiểu cơ bản › Non-null Assertion Operator": {
+  "ten": "Non-Null Assertion Operator",
+  "moTa": "The postfix ! operator (non-null assertion) tells TypeScript that the value at that point cannot be null or undefined. Use it only when you are sure about the value, because a wrong assumption causes a runtime error. Prefer optional chaining (?.) and nullish coalescing (??) when you can."
+ },
+ "Kiểu cơ bản › never": {
+  "ten": "never",
+  "moTa": "never is the type for values that never occur, for example a function that always throws an exception or an infinite loop. TypeScript uses never in type narrowing to rule out impossible branches. Understanding never lets you write exhaustive checking logic, a feature that is often overlooked in switch/if."
+ },
+ "Kiểu cơ bản › Cài đặt và cấu hình TypeScript": {
+  "ten": "Installing and Configuring TypeScript",
+  "moTa": "Install TypeScript with npm/yarn, create tsconfig.json, and choose the target and strict mode. Use it when you start a new TypeScript project from scratch."
+ },
+ "Kiểu cơ bản › Thực hành chặng: Kiểu cơ bản": {
+  "ten": "Stage Practice: Basic Types",
+  "moTa": "You can do the main work of the \"Basic Types\" stage on your own."
+ },
+ "Kiểu cơ bản › Kiểm tra chặng: Kiểu cơ bản": {
+  "ten": "Stage Check: Basic Types",
+  "moTa": "You know which parts of \"Basic Types\" you have mastered and which to revisit."
+ },
+ "Type Inference & Compatibility › Type Inference": {
+  "ten": "Type Inference",
+  "moTa": "TS infers the type from the initial value, so you do not always need to declare it explicitly."
+ },
+ "Type Inference & Compatibility › Type Compatibility (Structural Typing)": {
+  "ten": "Type Compatibility (Structural Typing)",
+  "moTa": "TS matches types by structure (duck typing), not by type name as Java and C# do."
+ },
+ "Type Inference & Compatibility › as any — ép kiểu mạnh": {
+  "ten": "as any: Forced Type Assertion",
+  "moTa": "Casts a value to any and skips all type checking. Use it only for legacy code with no types or when integrating a poorly typed library. Overusing it breaks type safety."
+ },
+ "Type Inference & Compatibility › Từ khóa satisfies": {
+  "ten": "The Satisfies Keyword",
+  "moTa": "Confirms that a value matches a type while keeping its original literal type instead of widening it. Use it when you want TypeScript to check correctness but still keep the specific original type."
+ },
+ "Type Inference & Compatibility › Thực hành chặng: Type Inference & Compatibility": {
+  "ten": "Stage Practice: Inference & Compatibility",
+  "moTa": "You can do the main work of the \"Inference & Compatibility\" stage on your own."
+ },
+ "Type Inference & Compatibility › Kiểm tra chặng: Type Inference & Compatibility": {
+  "ten": "Stage Check: Inference & Compatibility",
+  "moTa": "You know which parts of \"Inference & Compatibility\" you have mastered and which to revisit."
+ },
+ "Kết hợp kiểu › Union Types": {
+  "ten": "Union Types",
+  "moTa": "The type A | B: a value can be one of several types."
+ },
+ "Kết hợp kiểu › Intersection Types": {
+  "ten": "Intersection Types",
+  "moTa": "The type A & B: merges all fields of both types into one."
+ },
+ "Kết hợp kiểu › keyof / typeof Operator": {
+  "ten": "Keyof / Typeof Operator",
+  "moTa": "keyof gets the union of a type's field names; typeof gets the type of a value or variable."
+ },
+ "Kết hợp kiểu › as const / satisfies": {
+  "ten": "as const / satisfies",
+  "moTa": "as const freezes literal types; satisfies checks that the type matches without casting the variable."
+ },
+ "Kết hợp kiểu › Combining Types": {
+  "ten": "Combining Types",
+  "moTa": "Union types (A | B) mean a value belongs to A or B; intersection types (A & B) mean a value must belong to both A and B at once. Choosing correctly between union and intersection is the basis of clear type design: union for mutually exclusive cases, intersection for extension."
+ },
+ "Kết hợp kiểu › Thực hành chặng: Kết hợp kiểu": {
+  "ten": "Stage Practice: Combining Types",
+  "moTa": "You can do the main work of the \"Combining Types\" stage on your own."
+ },
+ "Kết hợp kiểu › Kiểm tra chặng: Kết hợp kiểu": {
+  "ten": "Stage Check: Combining Types",
+  "moTa": "You know which parts of \"Combining Types\" you have mastered and which to revisit."
+ },
+ "Interface › Interface Declaration": {
+  "ten": "Interface Declaration",
+  "moTa": "Shape an object: properties, optional (?), readonly."
+ },
+ "Interface › Extending Interfaces": {
+  "ten": "Extending Interfaces",
+  "moTa": "interface B extends A inherits fields from another interface."
+ },
+ "Interface › Types vs Interfaces": {
+  "ten": "Types vs Interfaces",
+  "moTa": "An interface can be extended (declaration merging), while a type is more flexible (union/mapped). Use interface for public API objects."
+ },
+ "Interface › Khái niệm Interface": {
+  "ten": "Interface Concepts",
+  "moTa": "An interface is a type contract that describes the structure an object must follow. It defines property names, types and optionality, so TypeScript can validate your code explicitly and give accurate IntelliSense."
+ },
+ "Interface › TypeScript Interfaces": {
+  "ten": "TypeScript Interfaces",
+  "moTa": "An interface defines the shape an object must follow. Unlike a type alias, an interface carries a clearer contract meaning in API design, especially when several classes need to implement the same interface. Interface is the default choice for object shapes in most TypeScript projects."
+ },
+ "Interface › Hybrid Types": {
+  "ten": "Hybrid Types",
+  "moTa": "Hybrid types let an interface describe an object that can be called like a function and also has properties. This is useful when a wrapper library needs to keep a flexible API that works as both a function and an object."
+ },
+ "Interface › Thực hành chặng: Interface": {
+  "ten": "Stage Practice: Interface",
+  "moTa": "You can do the main work of the \"Interface\" stage on your own."
+ },
+ "Interface › Kiểm tra chặng: Interface": {
+  "ten": "Stage Check: Interface",
+  "moTa": "You know which parts of \"Interface\" you have mastered and which to revisit."
+ },
+ "Type Guards & Narrowing › typeof / instanceof Narrowing": {
+  "ten": "Typeof / Instanceof Narrowing",
+  "moTa": "Narrow a union type at runtime with typeof (primitives) or instanceof (classes)."
+ },
+ "Type Guards & Narrowing › Truthiness & Equality Narrowing": {
+  "ten": "Truthiness & Equality Narrowing",
+  "moTa": "if(x) or === comparison removes null/undefined from a type."
+ },
+ "Type Guards & Narrowing › Type Predicates (is)": {
+  "ten": "Type Predicates (Is)",
+  "moTa": "A user-defined function that returns \"x is Type\" is a reusable custom type guard."
+ },
+ "Type Guards & Narrowing › Discriminated Union": {
+  "ten": "Discriminated Union",
+  "moTa": "A union with a common field (kind/type) so you can switch/narrow exactly on each branch."
+ },
+ "Type Guards & Narrowing › Type Guards & Narrowing": {
+  "ten": "Type Guards & Narrowing",
+  "moTa": "Type narrowing is the technique of narrowing a variable's type inside a block of code based on a check. typeof works for primitive types, instanceof for class instances, and equality checks (===, !==) rule out specific values such as null. Mastering narrowing helps TypeScript understand the exact type in each code branch."
+ },
+ "Type Guards & Narrowing › Thực hành chặng: Type Guards & Narrowing": {
+  "ten": "Stage Practice: Type Guards & Narrowing",
+  "moTa": "You can do the main work of the \"Type Guards & Narrowing\" stage on your own."
+ },
+ "Type Guards & Narrowing › Kiểm tra chặng: Type Guards & Narrowing": {
+  "ten": "Stage Check: Type Guards & Narrowing",
+  "moTa": "You know which parts of \"Type Guards & Narrowing\" you have mastered and which to revisit."
+ },
+ "Function & Class › Typing Functions & Overloading": {
+  "ten": "Typing Functions & Overloading",
+  "moTa": "Parameter and return types, optional and default parameters, function overloads."
+ },
+ "Function & Class › Classes — Access Modifiers": {
+  "ten": "Classes: Access Modifiers",
+  "moTa": "public/private/protected, and constructor parameter properties."
+ },
+ "Function & Class › Abstract Classes & Inheritance": {
+  "ten": "Abstract Classes & Inheritance",
+  "moTa": "An abstract class serves as a template; use inheritance and method overriding."
+ },
+ "Function & Class › Decorators": {
+  "ten": "Decorators",
+  "moTa": "Metadata for classes and methods, used heavily in NestJS and Angular."
+ },
+ "Function & Class › TypeScript Functions": {
+  "ten": "TypeScript Functions",
+  "moTa": "TypeScript lets you declare types for function parameters and return values. Function declarations, expressions and arrow functions all support annotations. TypeScript uses contextual typing to infer the type of a callback automatically when a function is passed as an argument, so code is both safe and concise."
+ },
+ "Function & Class › Constructor Parameters": {
+  "ten": "Constructor Parameters",
+  "moTa": "Parameter properties let you declare and initialize class properties right in the constructor parameters with an access modifier. This removes repeated code and makes classes much shorter."
+ },
+ "Function & Class › Constructor Overloading": {
+  "ten": "Constructor Overloading",
+  "moTa": "Constructor overloading lets a class have several ways to be constructed, with different parameters. TypeScript handles it by declaring several signatures and then implementing a single constructor."
+ },
+ "Function & Class › Inheritance vs Polymorphism": {
+  "ten": "Inheritance vs Polymorphism",
+  "moTa": "Inheritance (extends) is the mechanism for sharing code between classes, while polymorphism is the ability of an object to take many forms through the same interface. Understanding the boundary between them helps you design an effective class hierarchy."
+ },
+ "Function & Class › Method Overriding": {
+  "ten": "Method Overriding",
+  "moTa": "Method overriding lets a subclass provide a new implementation for a method defined in the parent class. The super keyword calls the original logic again, which avoids duplicated code when you want to extend rather than fully replace it."
+ },
+ "Function & Class › Constructor Parameters — Rút gọn thuộc tính": {
+  "ten": "Constructor Parameters: Shorthand Properties",
+  "moTa": "Use access modifiers in the constructor to declare and assign properties automatically. Classes are shorter than when you declare a field separately and then assign it again in the constructor."
+ },
+ "Function & Class › Thực hành chặng: Function & Class": {
+  "ten": "Stage Practice: Function & Class",
+  "moTa": "You can do the main work of the \"Function & Class\" stage on your own."
+ },
+ "Function & Class › Kiểm tra chặng: Function & Class": {
+  "ten": "Stage Check: Function & Class",
+  "moTa": "You know which parts of \"Function & Class\" you have mastered and which to revisit."
+ },
+ "Generics › Generic Types & Functions": {
+  "ten": "Generic Types & Functions",
+  "moTa": "Parameterized types <T>: write functions and classes that you can reuse with many types."
+ },
+ "Generics › Generic Constraints": {
+  "ten": "Generic Constraints",
+  "moTa": "<T extends X> restricts a generic to satisfy a type condition."
+ },
+ "Generics › Thực hành chặng: Generics": {
+  "ten": "Stage Practice: Generics",
+  "moTa": "You can do the main work of the \"Generics\" stage on your own."
+ },
+ "Generics › Kiểm tra chặng: Generics": {
+  "ten": "Stage Check: Generics",
+  "moTa": "You know which parts of \"Generics\" you have mastered and which to revisit."
+ },
+ "Utility Types › Partial / Pick / Omit / Record": {
+  "ten": "Partial / Pick / Omit / Record",
+  "moTa": "The four most used utility types, which transform existing object types."
+ },
+ "Utility Types › Readonly / Exclude / Extract / NonNullable": {
+  "ten": "Readonly / Exclude / Extract / NonNullable",
+  "moTa": "More utility types: immutability, filtering unions, removing null/undefined."
+ },
+ "Utility Types › ReturnType / Awaited / InstanceType": {
+  "ten": "ReturnType / Awaited / InstanceType",
+  "moTa": "Extract a function's return type, the type after awaiting a Promise, and the instance type of a class."
+ },
+ "Utility Types › Extract": {
+  "ten": "Extract",
+  "moTa": "The utility type Extract<T, U> pulls out the types in the union T that are assignable to U. The opposite of Exclude, Extract keeps the intersection of two unions."
+ },
+ "Utility Types › Parameters": {
+  "ten": "Parameters",
+  "moTa": "The utility type Parameters<T> extracts a tuple type containing the types of all parameters of function T. It lets you reuse a function signature elsewhere without declaring it again by hand."
+ },
+ "Utility Types › Kiểu Awaited": {
+  "ten": "The Awaited Type",
+  "moTa": "The type `Awaited<T>` extracts the final result type of a Promise, including nested Promises. It lets you work with asynchronous results precisely without awaiting by hand."
+ },
+ "Utility Types › Thực hành chặng: Utility Types": {
+  "ten": "Stage Practice: Utility Types",
+  "moTa": "You can do the main work of the \"Utility Types\" stage on your own."
+ },
+ "Utility Types › Kiểm tra chặng: Utility Types": {
+  "ten": "Stage Check: Utility Types",
+  "moTa": "You know which parts of \"Utility Types\" you have mastered and which to revisit."
+ },
+ "Kiểu nâng cao › Mapped Types": {
+  "ten": "Mapped Types",
+  "moTa": "Create a new type by looping over the fields of another type. It is the basis of Partial and Pick."
+ },
+ "Kiểu nâng cao › Conditional Types & infer": {
+  "ten": "Conditional Types & Infer",
+  "moTa": "T extends U ? X : Y: conditional logic right inside the type system."
+ },
+ "Kiểu nâng cao › Template Literal Types": {
+  "ten": "Template Literal Types",
+  "moTa": "Combine string literal types (a type like \"on${Capitalize<T>}\"): type-safe event names and more."
+ },
+ "Kiểu nâng cao › Recursive Types": {
+  "ten": "Recursive Types",
+  "moTa": "A type that refers to itself: JSON values, nested trees."
+ },
+ "Kiểu nâng cao › Advanced Types": {
+  "ten": "Advanced Types",
+  "moTa": "The remaining TypeScript utility types: `Required<T>` makes every property required, `Readonly<T>` blocks writes, `NonNullable<T>` removes null/undefined. They let you transform types in a controlled way when you need to."
+ },
+ "Kiểu nâng cao › Literal Types": {
+  "ten": "Literal Types",
+  "moTa": "Literal types restrict a variable to one specific value instead of a broad type. Combined with unions, they model finite sets of values such as statuses, error codes or configuration options."
+ },
+ "Kiểu nâng cao › Thực hành chặng: Kiểu nâng cao": {
+  "ten": "Stage Practice: Advanced Types",
+  "moTa": "You can do the main work of the \"Advanced Types\" stage on your own."
+ },
+ "Kiểu nâng cao › Kiểm tra chặng: Kiểu nâng cao": {
+  "ten": "Stage Check: Advanced Types",
+  "moTa": "You know which parts of \"Advanced Types\" you have mastered and which to revisit."
+ },
+ "Modules & Namespaces › TypeScript Modules (import/export)": {
+  "ten": "TypeScript Modules (import/export)",
+  "moTa": "Standard ES modules: how to organize large TS code into many files."
+ },
+ "Modules & Namespaces › Namespaces & Ambient Modules": {
+  "ten": "Namespaces & Ambient Modules",
+  "moTa": "The old way before ES modules; an ambient module declares types for a package that has no .d.ts."
+ },
+ "Modules & Namespaces › Namespaces": {
+  "ten": "Namespaces",
+  "moTa": "Namespaces are TypeScript's way of organizing code with the `namespace` keyword, accessed with dots. They are rarely used in new projects, but you need to be able to read them when you maintain a legacy codebase."
+ },
+ "Modules & Namespaces › Ambient Modules": {
+  "ten": "Ambient Modules",
+  "moTa": "Ambient modules use `declare module` to declare types for external JavaScript libraries. See how declaration files (.d.ts) work and how the community provides types through DefinitelyTyped."
+ },
+ "Modules & Namespaces › Namespace Augmentation": {
+  "ten": "Namespace Augmentation",
+  "moTa": "Namespace augmentation lets you extend an existing namespace or module by redeclaring it and adding new properties, methods or types. It is useful when you need to add types to a third-party library."
+ },
+ "Modules & Namespaces › Global Augmentation": {
+  "ten": "Global Augmentation",
+  "moTa": "Global augmentation lets you add types to the global scope without an import. Use `declare global` to extend built-in types such as Array, String or Window, which fits when you write a library or plugin."
+ },
+ "Modules & Namespaces › External Modules — ESM & CommonJS": {
+  "ten": "External Modules: ESM & CommonJS",
+  "moTa": "Use import/export to split code into separate files. ES modules (import/export) are the modern standard; CommonJS (require) is still used in older Node.js. Use them when a large codebase needs to be organized into many files."
+ },
+ "Modules & Namespaces › Thực hành chặng: Modules & Namespaces": {
+  "ten": "Stage Practice: Modules & Namespaces",
+  "moTa": "You can do the main work of the \"Modules & Namespaces\" stage on your own."
+ },
+ "Modules & Namespaces › Kiểm tra chặng: Modules & Namespaces": {
+  "ten": "Stage Check: Modules & Namespaces",
+  "moTa": "You know which parts of \"Modules & Namespaces\" you have mastered and which to revisit."
+ },
+ "Hệ sinh thái & Thực chiến › Linting & Formatting": {
+  "ten": "Linting & Formatting",
+  "moTa": "ESLint with typescript-eslint, and Prettier: keep code clean and consistent."
+ },
+ "Hệ sinh thái & Thực chiến › TypeScript với React": {
+  "ten": "TypeScript with React",
+  "moTa": "Types for props, state, events and hooks."
+ },
+ "Hệ sinh thái & Thực chiến › TypeScript với Node": {
+  "ten": "TypeScript with Node",
+  "moTa": "A type-safe backend with Express or NestJS."
+ },
+ "Hệ sinh thái & Thực chiến › Migrate JS → TS": {
+  "ten": "Migrate JS → TS",
+  "moTa": "Move a JS project to TS step by step: allowJs and checkJs before you rename file extensions."
+ },
+ "Hệ sinh thái & Thực chiến › Ecosystem & Packages": {
+  "ten": "Ecosystem & Packages",
+  "moTa": "Explore the TypeScript library ecosystem: Zod and Valibot for runtime validation, tRPC for end-to-end type-safe APIs, Prisma for a typed ORM, ts-pattern for pattern matching, and DefinitelyTyped for types of JavaScript libraries."
+ },
+ "Hệ sinh thái & Thực chiến › Formatting & Linting": {
+  "ten": "Formatting & Linting",
+  "moTa": "Set up ESLint with @typescript-eslint to catch type and style errors, and add Prettier to format code consistently and automatically. This workflow protects code quality and reduces review overhead in a team."
+ },
+ "Hệ sinh thái & Thực chiến › Build Tools": {
+  "ten": "Build Tools",
+  "moTa": "See how build tools compile TypeScript in real projects: Vite and Rollup support TS natively, esbuild and SWC compile extremely fast (written in Go and Rust), and ts-node runs TypeScript directly on Node."
+ },
+ "Hệ sinh thái & Thực chiến › Package hữu ích cho TypeScript": {
+  "ten": "Useful Packages for TypeScript",
+  "moTa": "Libraries that extend TypeScript: Zod (runtime validation), tRPC (end-to-end type-safe APIs), ts-pattern (pattern matching), and type-fest (extra utility types). Use them when a real project needs more than the built-in types."
+ },
+ "Hệ sinh thái & Thực chiến › Thực hành chặng: Hệ sinh thái & Thực chiến": {
+  "ten": "Stage Practice: Ecosystem & Real Projects",
+  "moTa": "You can do the main work of the \"Ecosystem & Real Projects\" stage on your own."
+ },
+ "Hệ sinh thái & Thực chiến › Kiểm tra chặng: Hệ sinh thái & Thực chiến": {
+  "ten": "Stage Check: Ecosystem & Real Projects",
+  "moTa": "You know which parts of \"Ecosystem & Real Projects\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: chuyển một dự án JavaScript sang TypeScript nghiêm ngặt": {
+  "ten": "Project: Migrate a JavaScript Project to Strict TypeScript",
+  "moTa": "You can migrate a project to strict TypeScript."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

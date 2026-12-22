@@ -1,0 +1,312 @@
+@slug ky-nang-di-lam
+@title Kỹ năng đi làm cho người làm phần mềm
+@type skill
+@icon MessageSquare
+@color #0369a1
+@mota Phần không nằm trong code nhưng quyết định bạn được giao việc gì: giao tiếp, viết, họp, nhận góp ý, ước lượng, tiếng Anh kỹ thuật, bảo mật thông tin, tìm việc và phỏng vấn. Bước nào cũng có một việc làm ngay.
+# 1 · Giao tiếp hằng ngày | Giao tiếp hằng ngày
+## Báo tiến độ ngắn gọn | Status updates people read | thuc-hanh | 20
+vi: Người quản lý lo nhất là im lặng. Ba câu mỗi ngày giúp bạn được tin tưởng.
+y: Đã xong gì, đang làm gì, vướng gì ;; Nói kết quả trước, chi tiết sau ;; Trễ thì nói sớm kèm phương án
+loi: "Em vẫn đang làm ạ" ;; Kể lại cả ngày thay vì kết quả
+lam: Viết bản cập nhật cho hôm nay trong 60 giây đọc, rồi cắt còn một nửa.
+dat: Người không cùng nhóm đọc xong biết bạn cần giúp gì.
+hoi: Câu nào bỏ đi vẫn không mất thông tin? ;; Vướng mắc của bạn cần ai xử lý?
+hoc: agl:6.1 tak:6.1 agl:6.3 dm5:3.3
+duoc: Báo tiến độ trong một phút, có kết quả và vướng mắc rõ.
+nguon: Atlassian — Stand-ups => https://www.atlassian.com/agile/scrum/standups
+## Hỏi và nhờ giúp đúng cách | Asking for help | thuc-hanh | 20
+vi: Hỏi quá sớm thì phiền, quá muộn thì trễ cả nhóm. Có một mức ở giữa.
+y: Tự thử có thời hạn, ví dụ 30 đến 45 phút ;; Gửi: mục tiêu, đã thử, kết quả, câu hỏi ;; Báo lại khi giải được để người sau đỡ mất công
+loi: Nhắn "anh ơi" rồi chờ trả lời ;; Hỏi cùng câu hai lần vì không ghi lại
+lam: Viết một câu hỏi thật theo mẫu bốn dòng và gửi vào kênh chung thay vì nhắn riêng.
+dat: Nhận được câu trả lời dùng được mà không bị hỏi ngược.
+hoi: Giới hạn thời gian tự thử của bạn là bao lâu? ;; Vì sao nên hỏi ở kênh chung?
+hoc: agl:8.2 dbg:2.5 tak:4.2
+duoc: Đặt câu hỏi giúp người khác trả lời ngay.
+nguon: No Hello => https://nohello.net/en/
+## Làm việc bất đồng bộ | Async and remote work | hoc | 25
+vi: Nhóm ở nhiều nơi, nhiều múi giờ sống nhờ chữ viết. Tin nhắn tự đủ ý tiết kiệm nửa ngày chờ.
+y: Một tin nhắn đủ bối cảnh, câu hỏi, hạn trả lời ;; Quyết định ghi vào nơi tìm lại được, không để trôi trong chat ;; Chọn kênh theo độ gấp
+loi: Chốt việc quan trọng trong tin nhắn riêng
+lam: Lấy một quyết định gần đây chỉ nằm trong chat, viết lại thành 5 dòng ở tài liệu chung: bối cảnh, chốt gì, ai làm, hạn.
+dat: Người nghỉ hôm đó đọc 5 dòng là hiểu.
+hoi: Việc nào thật sự cần gọi ngay? ;; Nhóm bạn tìm quyết định cũ ở đâu?
+hoc: agl:6.4 tak:4.5 agl:11.3
+duoc: Viết tin nhắn tự đủ ý và ghi lại quyết định đúng chỗ.
+nguon: *GitLab Handbook — Communication => https://handbook.gitlab.com/handbook/communication/
+## Dự án: một tuần giao tiếp có đo | Project: a measured week | du-an | 60
+vi: Đo thử mới biết tin nhắn của mình có rõ không.
+y: Đếm số lần bị hỏi ngược ;; Sửa mẫu câu theo chỗ hay bị hỏi ;; Xin một người nhận xét
+loi: Tự thấy rõ ràng rồi thôi
+lam: Trong 5 ngày, gửi cập nhật hằng ngày và ghi số lần người khác phải hỏi lại. Cuối tuần sửa mẫu của bạn.
+dat: Số lần hỏi lại giảm so với ngày đầu, có mẫu tin nhắn của riêng bạn.
+hoi: Thông tin nào bạn hay thiếu? ;; Người nhận góp ý gì?
+hoc: agl:6.6
+truoc: Báo tiến độ ngắn gọn;;Hỏi và nhờ giúp đúng cách
+duoc: Có mẫu giao tiếp riêng đã kiểm trong một tuần thật.
+du: Nghỉ một ngày mà việc của bạn vẫn chạy, vì mọi thứ cần biết đã được viết ra.
+# 2 · Viết trong công việc | Viết trong công việc
+## Email và tin nhắn công việc | Work email | thuc-hanh | 25
+vi: Email rõ ràng được trả lời nhanh. Đây là ấn tượng đầu với khách và nhà tuyển dụng.
+y: Tiêu đề nói việc và hạn ;; Dòng đầu là điều bạn cần ;; Mỗi email một mục đích
+loi: Mở đầu ba câu xã giao rồi mới tới việc ;; Trả lời tất cả khi chỉ cần một người
+lam: Viết email xin lùi hạn nộp 2 ngày: lý do, ảnh hưởng, kế hoạch mới. Không quá 120 chữ.
+dat: Người nhận trả lời được bằng một chữ "đồng ý".
+hoi: Tiêu đề của bạn có nói rõ việc cần làm không? ;; Câu nào thừa?
+hoc: ssg:B4.5 tak:4.1 tak:4.3
+duoc: Viết email ngắn, rõ việc cần làm và hạn.
+nguon: *British Council — LearnEnglish Writing => https://learnenglish.britishcouncil.org/skills/writing
+## Ticket và báo lỗi | Tickets and bug reports | thuc-hanh | 30
+vi: Ticket tốt giúp người khác làm được khi bạn không ở đó.
+y: Bối cảnh, việc cần làm, tiêu chí xong ;; Báo lỗi: bước tái hiện, mong đợi, thực tế, môi trường ;; Đính kèm log hoặc ảnh đúng chỗ
+loi: Tiêu đề "Lỗi đăng nhập" ;; Mong đợi và thực tế viết lẫn nhau
+lam: Viết lại hai ticket kém trong dự án của bạn theo mẫu.
+dat: Bạn khác tái hiện được lỗi trong 3 phút chỉ từ ticket.
+hoi: Tiêu chí xong của bạn đo được không? ;; Thiếu môi trường nào?
+hoc: agl:2.1 dbg:11.1 tak:2.2 cl:swt301-practice=SWT301_—_Luyện_tập
+duoc: Viết ticket và báo lỗi người khác làm được ngay.
+nguon: *Mozilla — Bug writing guidelines => https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html
+## Commit, PR và README | Commits, PRs and READMEs | thuc-hanh | 30
+vi: Đây là chữ viết mà đồng nghiệp đọc nhiều nhất, và nhà tuyển dụng cũng đọc.
+y: Commit nói vì sao, không chỉ nói gì ;; PR: bối cảnh, thay đổi, cách kiểm, ảnh nếu có giao diện ;; README: dự án làm gì, chạy thế nào, cần gì
+loi: "fix bug", "update", "final 2"
+lam: Chấm README của một dự án cũ bằng bài Code Lab, rồi sửa README của chính bạn.
+dat: Người lạ chạy được dự án trong 10 phút theo README.
+hoi: Commit gần nhất của bạn trả lời được "vì sao" không? ;; README thiếu bước nào?
+hoc: tak:3.1 tak:3.2 agl:5.1 cl:ky-nang-practice/docs-1-audit-a-bad-readme=Soát_một_README_tệ cl:ky-nang-practice/docs-3-pick-the-commit-message-conventional-commits=Chọn_lời_commit_đúng
+duoc: Viết commit, PR và README mà người lạ hiểu được.
+nguon: How to Write a Git Commit Message => https://cbea.ms/git-commit/
+## Viết tài liệu kỹ thuật ngắn | Short technical documents | thuc-hanh | 40
+vi: Người viết được đề xuất một trang thường là người được quyết định.
+y: Kết luận trước, lý do sau ;; Câu đo được: có số, có đơn vị ;; Một ý một đoạn, dùng danh sách và bảng khi so sánh
+loi: Viết theo thứ tự mình nghĩ ra thay vì thứ tự người đọc cần
+lam: Viết đề xuất một trang chọn giữa hai cách làm trong dự án, có bảng so sánh và khuyến nghị.
+dat: Người đọc nắm khuyến nghị trong 20 giây đầu.
+hoi: Câu nào chưa có số đo? ;; Bạn đã nêu nhược điểm của phương án mình chọn chưa?
+hoc: agl:5.3 agl:5.2 cl:ky-nang-practice/writing-3-bottom-line-up-front-choose-the-first-sentence=Kết_luận_đặt_lên_đầu
+truoc: Email và tin nhắn công việc
+duoc: Viết đề xuất kỹ thuật một trang có khuyến nghị rõ.
+nguon: *Google — Technical Writing One => https://developers.google.com/tech-writing/one
+## Dự án: gói tài liệu cho một dự án thật | Project: a doc pack | du-an | 150
+vi: Gom mọi kỹ năng viết vào một chỗ có người dùng thật.
+y: README, một ADR, hướng dẫn góp code, sổ sự cố ;; Mỗi tệp dưới hai trang ;; Có người ngoài đọc thử
+loi: Viết dài cho đủ
+lam: Làm gói tài liệu 4 tệp cho dự án của bạn, nhờ một người chưa biết dự án đọc và ghi chỗ họ khựng lại.
+dat: Sửa hết các chỗ khựng, người thứ hai đọc không khựng nữa.
+hoi: Tệp nào được mở nhiều nhất? ;; Bạn đã xoá bao nhiêu chữ?
+hoc: agl:5.5 cl:ky-nang-practice/linter-2-lintreport-the-whole-report-linter=Bộ_soát_báo_cáo
+truoc: Viết tài liệu kỹ thuật ngắn;;Commit, PR và README
+duoc: Có bộ tài liệu dự án mà người mới dùng được.
+du: Đồng nghiệp gửi tài liệu của bạn cho người khác thay vì tự giải thích lại.
+# 3 · Họp, trình bày, góp ý | Họp & góp ý
+## Họp ra được việc | Meetings with outcomes | hoc | 25
+vi: Cuộc họp không có người ghi lại việc cần làm thì gần như chưa họp.
+y: Trước họp: mục đích và câu hỏi cần chốt ;; Trong họp: giữ giờ, ghi quyết định ;; Sau họp: ai, làm gì, hạn nào, gửi trong ngày
+loi: Mời mười người cho việc hai người quyết
+lam: Viết chương trình cho buổi họp nhóm tới trong 5 dòng và biên bản mẫu 6 dòng.
+dat: Sau họp mọi việc đều có tên người và ngày.
+hoi: Buổi họp nào có thể thay bằng một tin nhắn? ;; Ai không cần dự?
+hoc: agl:6.2 dm5:3.6 ssg:B4.3 tak:6.3
+duoc: Chuẩn bị, dẫn và chốt được một cuộc họp ngắn.
+nguon: Atlassian — How to run effective meetings => https://www.atlassian.com/blog/teamwork/how-to-run-effective-meetings
+## Nhận góp ý mà không tự ái | Receiving feedback | hoc | 25
+vi: Review code là góp ý mỗi ngày. Ai nhận tốt thì tiến nhanh.
+y: Nghe hết, hỏi lại ví dụ cụ thể ;; Tách code khỏi bản thân ;; Chọn làm hay không, nhưng luôn trả lời
+loi: Giải thích ngay lập tức vì sao mình đúng ;; Sửa im lặng, không phản hồi
+lam: Xin một người góp ý một thứ cụ thể: "Đoạn nào trong PR này khó đọc nhất?". Ghi lại và trả lời từng ý.
+dat: Mỗi ý có trạng thái: đã sửa, không sửa kèm lý do, hoặc cần hỏi thêm.
+hoi: Góp ý nào làm bạn khó chịu, vì sao? ;; Có gì đúng trong đó?
+hoc: agl:4.3 agl:8.4 git:6.2
+duoc: Nhận góp ý, xử lý từng ý và phản hồi lịch sự.
+nguon: *Google — Handling reviewer comments => https://google.github.io/eng-practices/review/developer/handling-comments.html
+## Góp ý cho người khác | Giving feedback | thuc-hanh | 25
+vi: Góp ý đúng cách giúp nhóm giỏi lên mà không mất lòng.
+y: Nói về hành vi hoặc code, không nói về con người ;; Nêu ảnh hưởng và đề xuất ;; Phân biệt "phải sửa" với "gợi ý"
+loi: "Code gì mà khó hiểu vậy" ;; Khen chung chung
+lam: Viết lại 3 nhận xét gay gắt thành nhận xét có ích theo mẫu: thấy gì, ảnh hưởng gì, đề xuất gì.
+dat: Người nhận biết chính xác phải làm gì tiếp.
+hoi: Ý nào là sở thích cá nhân của bạn? ;; Bạn đã nói điều tốt cụ thể nào?
+hoc: agl:4.2 tak:3.3 ssg:4.1
+duoc: Viết nhận xét cụ thể, tôn trọng và làm theo được.
+nguon: *Google — How to write code review comments => https://google.github.io/eng-practices/review/reviewer/comments.html
+## Trình bày ba phút | A three-minute talk | thuc-hanh | 45
+vi: Demo, báo cáo đồ án, họp với khách đều cần nói ngắn mà rõ.
+y: Mở bằng vấn đề hoặc con số, không mở bằng "em xin phép" ;; Mỗi slide một ý, tiêu đề là kết luận ;; Tập có bấm giờ, chuẩn bị khi demo hỏng
+loi: Đọc slide ;; Demo lần đầu trên sân khấu
+lam: Viết kịch bản 3 phút về dự án của bạn, quay video, xem lại và cắt 20%.
+dat: Đúng 3 phút, người ngoài ngành nói lại được bạn giải quyết vấn đề gì.
+hoi: Câu mở đầu có làm người nghe muốn nghe tiếp không? ;; Nếu mạng hỏng, bạn demo thế nào?
+hoc: ssg:B4.2 tak:6.2 cl:ky-nang-practice/talk-1-order-the-blocks-of-a-3-minute-technical-talk=Sắp_xếp_bài_nói_3_phút cl:ky-nang-practice/team-4-when-the-demo-goes-wrong=Khi_demo_hỏng
+duoc: Trình bày dự án trong ba phút, có demo dự phòng.
+nguon: *MIT — How to Speak (Patrick Winston) => https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/
+## Xử lý bất đồng trong nhóm | Handling disagreement | hoc | 30
+vi: Nhóm nào cũng có lúc trễ, im lặng, cãi nhau. Có cách nói thì không phải chịu đựng.
+y: Nói sớm, nói riêng, nói về việc ;; Tìm lý do phía sau ý kiến ;; Chốt bằng tiêu chí hoặc thử nghiệm nhỏ
+loi: Chịu đựng tới tuần cuối rồi nổ ;; Biểu quyết khi chưa nghe hết
+lam: Viết kịch bản 5 câu nói chuyện với một thành viên trễ việc lần thứ hai.
+dat: Có một câu hỏi thật lòng, một ảnh hưởng cụ thể và một đề xuất có hạn.
+hoi: Bạn giả định gì về người kia? ;; Khi nào cần báo giảng viên hoặc quản lý?
+hoc: agl:6.5 ssg:B3.3 ssn:2.1 pv:3.1
+duoc: Nói được chuyện khó mà vẫn giữ được việc và quan hệ.
+nguon: Harvard PON — Principled negotiation => https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/
+## Dự án: demo cho người ngoài nhóm | Project: demo to outsiders | du-an | 90
+vi: Người ngoài cho bạn biết phần nào thật sự dễ hiểu.
+y: Mời 3 người, 15 phút ;; Hỏi họ hiểu gì trước khi giải thích ;; Ghi góp ý và trả lời từng ý
+loi: Vừa demo vừa xin lỗi
+lam: Tổ chức một buổi demo 15 phút: 3 phút nói, 5 phút demo, 7 phút hỏi đáp. Ghi lại mọi câu hỏi.
+dat: Có danh sách câu hỏi, câu trả lời và ít nhất 2 thay đổi rút ra.
+hoi: Câu nào bạn không trả lời được? ;; Bạn nói "em chưa biết" thế nào?
+hoc: agl:12.3 cl:ky-nang-practice/defence-3-i-dont-know-said-honestly-and-usefully=Nói_"em_chưa_biết"_cho_đúng
+truoc: Trình bày ba phút;;Nhận góp ý mà không tự ái
+duoc: Tự tổ chức được một buổi demo và dùng góp ý để cải thiện.
+du: Bạn dẫn được một buổi họp 20 phút có quyết định, và không né tránh góp ý khó.
+# 4 · Quản lý việc và thời gian | Quản lý việc
+## Chia việc và ước lượng | Breaking down and estimating | thuc-hanh | 35
+vi: Ước lượng sai thì ai cũng sai. Người giỏi sai ít hơn và báo sớm hơn.
+y: Chia tới mức một ngày ;; Đưa khoảng, không đưa một con số ;; So với thực tế rồi điều chỉnh
+loi: Ước lượng để làm vui lòng người hỏi ;; Quên thời gian review, test, triển khai
+lam: Ước lượng 5 việc tuần này bằng ba con số: tốt nhất, thường, xấu nhất. Cuối tuần ghi số thật.
+dat: Ít nhất 3 việc rơi trong khoảng của bạn, việc lệch có lý do.
+hoi: Loại việc nào bạn luôn ước thiếu? ;; Bạn chừa bao nhiêu cho việc phát sinh?
+hoc: agl:2.3 agl:9.6 dm5:2.3
+duoc: Ước lượng bằng khoảng và học từ sai lệch.
+nguon: Atlassian — Estimation => https://www.atlassian.com/agile/project-management/estimation
+## Ưu tiên khi quá nhiều việc | Prioritising | hoc | 25
+vi: Làm nhanh việc không quan trọng vẫn là trễ việc quan trọng.
+y: Hỏi hạn thật và ảnh hưởng nếu trễ ;; Một việc chính mỗi ngày ;; Nói không kèm lựa chọn: "Em làm A thì B lùi tới thứ Năm, anh chọn giúp em"
+loi: Việc nào kêu to thì làm trước
+lam: Liệt kê mọi việc đang có, chia bốn ô khẩn và quan trọng, chọn một việc bỏ hẳn.
+dat: Có đúng một việc chính cho ngày mai và một việc đã bỏ.
+hoi: Ai quyết định thứ tự này? ;; Việc nào trễ mà không ai sao?
+hoc: agl:1.3 dm5:3.1 pv:3.2
+duoc: Chọn được việc quan trọng nhất và từ chối có phương án.
+nguon: Todoist — Eisenhower Matrix => https://www.todoist.com/productivity-methods/eisenhower-matrix
+## Tập trung sâu và chăm sức khoẻ | Focus and sustainable pace | thuc-hanh | 25
+vi: Nghề này ngồi nhiều, nghĩ nhiều. Không giữ sức thì không đi đường dài được.
+y: Khối 60 đến 90 phút không thông báo ;; Ngủ đủ và đứng dậy thường xuyên ;; Thấy kiệt sức, mất ngủ, chán kéo dài thì nói với người tin cậy hoặc chuyên gia
+loi: Thức trắng trước hạn rồi mất ba ngày hồi phục
+lam: Đặt hai khối tập trung cho ngày mai, tắt thông báo, ghi lại bạn làm xong gì.
+dat: Giữ được ít nhất một khối trọn vẹn và biết điều gì đã cắt ngang.
+hoi: Giờ nào bạn tỉnh nhất? ;; Dấu hiệu mệt của bạn là gì?
+hoc: ssg:B3.4 wf:0.4
+luuy: Bước này không thay lời khuyên y tế. Khi căng thẳng ảnh hưởng tới sinh hoạt, hãy gặp bác sĩ hoặc phòng tư vấn tâm lý của trường.
+duoc: Có khối thời gian tập trung và nhịp làm việc giữ được lâu.
+nguon: *WHO — Doing What Matters in Times of Stress => https://www.who.int/publications/i/item/9789240003927
+## Giữ bí mật và an toàn thông tin | Confidentiality and security | hoc | 30
+vi: Một lần chụp màn hình khoe việc có thể vi phạm hợp đồng. Lỗi này khó gỡ hơn lỗi code.
+y: Không đưa code, dữ liệu khách ra ngoài, kể cả vào công cụ AI chưa được phép ;; Trình quản lý mật khẩu và xác thực hai lớp ;; Nghi ngờ link lạ, báo ngay khi lỡ bấm
+loi: Đẩy code công ty lên GitHub cá nhân
+lam: Tự kiểm tra an ninh cá nhân theo lab: mật khẩu, hai lớp, khoá SSH, quyền ứng dụng.
+dat: Tài khoản email và GitHub đều có hai lớp và không còn mật khẩu dùng chung.
+hoi: Bạn kể về dự án công ty trong CV tới mức nào? ;; Lỡ bấm link lạ thì báo ai?
+hoc: agl:10.1 agl:10.3 agl:10.6 agl:10.8
+duoc: Giữ đúng cam kết bảo mật và bảo vệ được tài khoản của mình.
+nguon: *CISA — Secure Our World => https://www.cisa.gov/secure-our-world
+## Dự án: hai tuần làm việc có nhật ký | Project: a two-week work log | du-an | 90
+vi: Nhật ký công việc là nguyên liệu cho đánh giá cuối kỳ, CV và phỏng vấn.
+y: Mỗi ngày 3 dòng: xong gì, học gì, vướng gì ;; Cuối tuần tổng kết ước lượng và thực tế ;; Giữ kết quả có số
+loi: Viết khi nhớ ra
+lam: Ghi nhật ký 10 ngày làm việc hoặc học, cuối kỳ viết một trang tổng kết 3 kết quả đáng kể.
+dat: Ba kết quả có số hoặc bằng chứng, dùng được ngay cho CV.
+hoi: Bạn dành thời gian nhiều nhất cho việc gì? ;; Kết quả nào đáng kể khi phỏng vấn?
+hoc: agl:9.7 agl:8.5
+truoc: Chia việc và ước lượng;;Ưu tiên khi quá nhiều việc
+duoc: Có nhật ký công việc và ba kết quả kể được.
+du: Khi được hỏi "tuần này thế nào", bạn trả lời bằng kết quả và số, không phải bằng cảm giác bận.
+# 5 · Tiếng Anh kỹ thuật | Tiếng Anh kỹ thuật
+## Đọc tài liệu và thông báo lỗi | Reading docs and errors | thuc-hanh | 20
+vi: Đọc là kỹ năng tiếng Anh cho lợi ích nhanh nhất trong nghề này.
+y: Đọc lướt tiêu đề và ví dụ trước ;; Bám vào động từ và danh từ kỹ thuật ;; Ghi cụm từ kèm câu gốc
+loi: Dịch cả trang rồi không nhớ từ nào
+lam: Đọc release note của một thư viện bạn dùng, tìm 3 thay đổi ảnh hưởng tới bạn.
+dat: Tóm tắt bằng 3 câu tiếng Anh đơn giản và một câu tiếng Việt.
+hoi: "Breaking change" nằm ở mục nào? ;; Từ nào xuất hiện nhiều nhất?
+hoc: tak:1.1 tak:1.2 tak:1.3 trang:/language=Khoá_ngoại_ngữ
+duoc: Tìm được thông tin cần trong tài liệu tiếng Anh.
+nguon: *MDN — Glossary => https://developer.mozilla.org/en-US/docs/Glossary
+## Viết tiếng Anh ngắn mà đúng | Writing simple English | thuc-hanh | 30
+vi: Commit, PR, ticket, email bằng tiếng Anh chỉ cần câu ngắn và đúng nghĩa.
+y: Câu chủ động, một ý ;; Mẫu câu dùng lại được cho các tình huống quen ;; Dùng công cụ sửa lỗi, nhưng tự hiểu vì sao sửa
+loi: Dịch từng chữ từ câu tiếng Việt dài
+lam: Viết một mô tả PR và một báo lỗi bằng tiếng Anh, mỗi cái dưới 100 từ.
+dat: Người đọc không biết tiếng Việt hiểu đúng việc cần làm.
+hoi: Câu nào của bạn dài quá 20 từ? ;; Động từ mở đầu commit là gì?
+hoc: tak:3.1 tak:3.4 tak:2.2 tak:7.3
+duoc: Viết được PR, ticket và email ngắn bằng tiếng Anh.
+nguon: *Microsoft Writing Style Guide => https://learn.microsoft.com/en-us/style-guide/welcome/
+## Nói trong standup, demo, phỏng vấn | Speaking at work | thuc-hanh | 30
+vi: Không cần giọng hay, cần người nghe hiểu và bạn không im lặng khi chưa hiểu.
+y: Chuẩn bị 5 câu cứu nguy: xin nhắc lại, nói chậm, xác nhận lại ;; Nói câu ngắn ;; Ghi âm và nghe lại
+loi: Gật đầu khi chưa hiểu
+lam: Ghi âm một standup 60 giây và một đoạn giới thiệu dự án 90 giây.
+dat: Nghe lại hiểu hết, sửa được 3 từ phát âm sai.
+hoi: Câu xin nhắc lại của bạn là gì? ;; Từ nào bạn né vì sợ sai?
+hoc: tak:6.1 tak:6.3 tak:7.2 pv:8.4
+truoc: Viết tiếng Anh ngắn mà đúng
+duoc: Nói được phần việc của mình và hỏi lại khi chưa hiểu.
+nguon: *BBC Learning English — Pronunciation => https://www.bbc.co.uk/learningenglish/
+## Dự án: một ngày làm việc bằng tiếng Anh | Project: one workday in English | du-an | 120
+vi: Dùng thật một ngày đáng giá hơn một tháng học mẹo.
+y: Commit, PR, ticket, cập nhật, ghi chú đều bằng tiếng Anh ;; Giữ danh sách cụm từ bí ;; Nhờ một người đọc lại
+loi: Nhờ AI viết hết rồi gửi
+lam: Chọn một ngày, viết mọi thứ liên quan tới dự án bằng tiếng Anh. Tối đó tra lại các cụm đã bí.
+dat: Có ít nhất 6 đoạn viết và 15 cụm từ mới dùng được.
+hoi: Tình huống nào bí nhất? ;; Mẫu câu nào sẽ dùng lại mai?
+hoc: tak:8.2 tak:8.3
+truoc: Đọc tài liệu và thông báo lỗi;;Nói trong standup, demo, phỏng vấn
+duoc: Làm trọn một ngày việc kỹ thuật bằng tiếng Anh.
+du: Bạn nhận một ticket tiếng Anh, hỏi lại chỗ chưa rõ và gửi PR mà không cần ai dịch hộ.
+# 6 · Tìm việc và phỏng vấn | Tìm việc & phỏng vấn
+## Đọc tin tuyển dụng và chọn chỗ | Reading job posts | thuc-hanh | 30
+vi: Biết chỗ nào hợp thì nộp 10 đơn đáng giá hơn 100 đơn.
+y: Tách bắt buộc và cộng điểm ;; Tìm dấu hiệu tốt: người hướng dẫn, quy trình review, sản phẩm thật ;; Dấu hiệu xấu: thu phí, giữ giấy tờ gốc, mô tả mù mờ
+loi: Không nộp vì thiếu một dòng trong mười
+lam: Chấm 5 tin tuyển theo bảng: hợp kỹ năng, học được gì, điều kiện, dấu hiệu lạ.
+dat: Chọn được 2 tin và nói rõ vì sao bỏ 3 tin kia.
+hoi: Tin nào cần kiểm tra thêm về công ty? ;; Bạn thiếu kỹ năng bắt buộc nào?
+hoc: pv:0.1 pv:0.2
+duoc: Đọc tin tuyển dụng và chọn nơi nộp có lý do.
+nguon: *Cổng thông tin quốc gia về đăng ký doanh nghiệp (tra công ty) => https://dangkykinhdoanh.gov.vn/
+## CV và hồ sơ có bằng chứng | CV with evidence | thuc-hanh | 60
+vi: Mỗi dòng CV là một lời mời hỏi sâu. Chỉ viết dòng bạn muốn được hỏi.
+y: Một trang, kết quả có số ;; Chỉnh theo từng tin tuyển ;; Liên kết tới sản phẩm chạy thật
+loi: Liệt kê 25 công nghệ
+lam: Viết lại 3 dòng dự án theo khuôn: làm gì, bằng cách nào, kết quả ra sao.
+dat: Mỗi dòng trả lời được hai câu hỏi "vì sao" và "bằng chứng đâu".
+hoi: Dòng nào có thể bỏ? ;; Số liệu này bạn đo thế nào?
+hoc: pv:1.1 pv:1.2 pv:1.4 trang:/cv=Trình_tạo_CV
+duoc: Có CV một trang mà mọi dòng đều chứng minh được.
+nguon: Tech Interview Handbook — Resume => https://www.techinterviewhandbook.org/resume/
+## Phỏng vấn hành vi bằng câu chuyện thật | Behavioural interviews | thuc-hanh | 45
+vi: Người phỏng vấn đoán tương lai từ việc bạn đã làm. Chuẩn bị chuyện thật thì không sợ câu lạ.
+y: Năm câu chuyện dùng cho nhiều câu hỏi ;; STAR: tình huống, việc, hành động, kết quả ;; Kể cả thất bại và điều đã đổi
+loi: Nói "bọn em" suốt nên không ai biết bạn làm gì
+lam: Viết 2 câu chuyện, kể thành tiếng, mỗi chuyện dưới 2 phút. Dùng phần luyện phỏng vấn trên web để được hỏi vặn.
+dat: Trả lời được 2 câu hỏi vặn cho mỗi chuyện.
+hoi: Trong chuyện này bạn đã quyết định điều gì? ;; Kết quả đo bằng gì?
+hoc: pv:2.2 pv:2.3 pv:3.4 trang:/interview=Luyện_phỏng_vấn_với_AI
+truoc: CV và hồ sơ có bằng chứng
+duoc: Kể được các câu chuyện thật gọn, rõ phần mình làm.
+nguon: *Amazon Jobs — Interviewing (STAR) => https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon
+## Đàm phán và đọc offer | Offers and negotiation | hoc | 40
+vi: Một cuộc nói chuyện mười phút có thể đổi cả năm. Hỏi lịch sự không làm mất offer.
+y: Biết mức chung và phương án khác của mình ;; Hỏi cả: người hướng dẫn, thử việc, giờ làm, bảo hiểm, cam kết đào tạo ;; Xin thời gian đọc trước khi trả lời
+loi: Nói con số trước khi biết công việc ;; Ký ngay vì ngại
+lam: Viết 5 câu hỏi cho một offer giả định và một câu đề nghị có lý do.
+dat: Câu đề nghị nêu giá trị bạn mang lại và con số hoặc điều kiện cụ thể.
+hoi: Phương án thay thế tốt nhất của bạn là gì? ;; Điều khoản nào bắt buộc phải có bằng văn bản?
+hoc: pv:9.3 ssn:2.2 ssn:3.1 ssn:8.3
+duoc: Đọc hiểu offer và đề nghị điều chỉnh lịch sự.
+nguon: *Bộ luật Lao động 2019 (45/2019/QH14) => https://vanban.chinhphu.vn/?pageid=27160&docid=198540
+## Dự án cuối: chiến dịch tìm việc ba tuần | Capstone: a three-week job search | du-an | 600
+vi: Gom mọi kỹ năng vào một mục tiêu có kết quả thật.
+y: Bảng theo dõi, 15 đơn chọn lọc, 3 buổi phỏng vấn thử ;; Mỗi tuần đổi một thứ theo số liệu ;; Cảm ơn và hỏi góp ý sau mỗi vòng
+loi: Dừng lại chờ kết quả một nơi
+lam: Chạy chiến dịch 3 tuần với mục tiêu số đơn, số buổi thử, số người góp ý.
+dat: Có ít nhất một buổi phỏng vấn thật hoặc một thay đổi rõ ràng rút ra từ dữ liệu.
+hoi: Tỉ lệ phản hồi thay đổi thế nào sau khi sửa CV? ;; Vòng nào cần luyện nhất?
+hoc: pv:10.1 pv:9.2 pv:9.1 trang:/code-lab/phong-van=Bài_code_phỏng_vấn_mỗi_ngày
+truoc: Đọc tin tuyển dụng và chọn chỗ;;Phỏng vấn hành vi bằng câu chuyện thật
+duoc: Tự chạy được một chiến dịch tìm việc có số liệu.
+du: Bạn biết chính xác mình yếu ở khâu nào của việc tìm việc và đang sửa khâu đó.

@@ -11,7 +11,7 @@ import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
 import { chamOnThe } from '@/lib/ctlanguage/dongBo';
 import { CHAM_ON, chamThe, moTaCham, type ChamOn, type NnCTL, type TheTuCTL } from '@/lib/ctlanguage/soTu';
 
-const MAU: Record<ChamOn, string> = { quen: '#dc2626', kho: '#d97706', nho: '#2563eb', de: '#16a34a' };
+const MAU: Record<ChamOn, string> = { quen: 'rgb(var(--a-sai))', kho: 'rgb(var(--a-cam))', nho: 'rgb(var(--a-phu))', de: 'rgb(var(--a-dung))' };
 
 export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; dong: () => void; tuDoc: boolean }) {
   const [hang, setHang] = useState(the);
@@ -64,7 +64,7 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
           <div className={s.phienNoiIn}>
             {t ? (
               <>
-                <div className={`${s.theTu} ${s.lat}`} onClick={() => setLat(true)} role="button" tabIndex={0} aria-label={lat ? 'Mặt sau' : 'Lật thẻ'}>
+                <div className={`${s.theTu} ${s.lat}`} data-lat={lat || undefined} onClick={() => setLat(true)} role="button" tabIndex={0} aria-label={lat ? 'Mặt sau' : 'Lật thẻ'}>
                   <div className={s.dangLabel}>Ôn lặp · {lat ? 'bạn nhớ tới đâu?' : 'nhớ nghĩa rồi lật thẻ'}</div>
                   <div className={s.theChu}>{t.muc.chu}</div>
                   <div onClick={(e) => e.stopPropagation()}><NutNghe chu={t.muc.chu} nn={nn} /></div>

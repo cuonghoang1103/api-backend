@@ -434,18 +434,20 @@ function TheHoc({ w, nn }: { w: TuHoc & { nhanLoai?: string | null; cumTu?: stri
   const d = docHien(w);
   return (
     <div className={s.theTu}>
-      <div className={s.dangLabel}>Từ mới</div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10 }}>
-        <div className={s.minh}>
-          <div className={s.theChu}>{w.chu}</div>
-          {d || w.hanViet ? <div className={s.theDoc}>{d}{w.hanViet ? ` · ${w.hanViet}` : ''}</div> : null}
-        </div>
+      <div className={s.theHai} data-anh={w.anhUrl ? '' : undefined}>
         {w.anhUrl ? <img src={w.anhUrl} alt="" className={s.anh} /> : null}
-        <NutNghe chu={w.chu} nn={nn} />
-        <NutNghe chu={w.chu} nn={nn} cham nhan="Nghe chậm" />
+        <div className={s.minh}>
+          <div className={s.dangLabel}>Từ mới</div>
+          <div className={s.theChu} lang={nn}>{w.chu}</div>
+          {d || w.hanViet ? <div className={s.theDoc}>{d}{w.hanViet ? `, ${w.hanViet}` : ''}</div> : null}
+          <div className={s.theNghia}>{w.nghia}</div>
+          <div className={s.nutNghe}>
+            <NutNghe chu={w.chu} nn={nn} />
+            <NutNghe chu={w.chu} nn={nn} cham nhan="Nghe chậm" />
+            <NutPhatAm cau={w.chu} doc={w.doc} nghia={w.nghia} nn={nn} />
+          </div>
+        </div>
       </div>
-      <div className={s.theNghia}>{w.nghia}</div>
-      <div style={{ marginTop: 10 }}><NutPhatAm cau={w.chu} doc={w.doc} nghia={w.nghia} nn={nn} /></div>
       <div className={s.theMeta}>
         {w.nhanLoai ? <span className={`${s.chip} ${s.chipNho}`}>{w.nhanLoai}</span> : null}
         {w.cap ? <span className={`${s.chip} ${s.chipNho}`}>{w.cap}</span> : null}
@@ -546,7 +548,7 @@ function CauNguPhapView({ diem, c, chon, daCham, chonPA }: { diem: TomTatNguPhap
   const kq = (i: number) => (!daCham ? undefined : i === c.da ? 'dung' : i === chon ? 'sai' : undefined);
   return (
     <div>
-      <div className={s.dangLabel} style={{ color: '#7c3aed', display: 'flex', alignItems: 'center', gap: 6 }}><BookOpenCheck size={15} /> Ngữ pháp · {diem.cap}</div>
+      <div className={s.dangLabel} style={{ color: 'rgb(var(--a-phu))', display: 'flex', alignItems: 'center', gap: 6 }}><BookOpenCheck size={15} /> Ngữ pháp · {diem.cap}</div>
       <div className={s.note} style={{ marginTop: 6, fontWeight: 700 }}>{diem.tieuDe}{diem.mau ? <span className={s.npMau} style={{ marginLeft: 8 }}>{diem.mau}</span> : null}</div>
       <div className={s.deVua}>{c.h}</div>
       <div className={s.pa}>

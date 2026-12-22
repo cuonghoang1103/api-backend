@@ -1,0 +1,298 @@
+@slug tu-lam-san-pham
+@title Tự làm sản phẩm: từ ý tưởng tới doanh thu
+@type role
+@icon Rocket
+@color #c2410c
+@mota Dành cho người viết được code và muốn tự đưa một sản phẩm nhỏ ra đời: tìm vấn đề thật, phỏng vấn người dùng, kiểm chứng trước khi code, cắt MVP, định giá, ra mắt, giữ chân, hỗ trợ và vận hành một mình. Không hứa doanh thu; mỗi chặng có điểm dừng để bạn quyết định đi tiếp hay bỏ.
+# 1 · Tìm vấn đề đáng giải | Tìm vấn đề
+## Vấn đề trước, ý tưởng sau | Problems before ideas | hoc | 30
+vi: Phần lớn sản phẩm nhỏ thất bại vì không ai cần, không phải vì code kém. Bắt đầu từ vấn đề giảm rủi ro đó.
+y: Vấn đề tốt: xảy ra thường xuyên, tốn thời gian hoặc tiền, người ta đang tự xoay xở ;; Bắt đầu gần bạn: nghề, trường, sở thích ;; Một nhóm người cụ thể hơn là "tất cả mọi người"
+loi: Yêu ý tưởng của mình ;; Chọn thị trường mình không gặp được ai
+lam: Ghi 10 điều gây khó chịu bạn thấy trong tuần này. Chấm mỗi điều theo tần suất, thiệt hại, và bạn gặp được bao nhiêu người bị.
+dat: Có 3 vấn đề điểm cao nhất, mỗi vấn đề kể được tên 3 người thật đang gặp.
+hoi: Người ta đang giải quyết nó bằng cách nào? ;; Nếu không làm gì thì họ mất gì?
+hoc: exe1:3.1 exe1:1.1 dxp:2.1
+duoc: Có danh sách vấn đề thật, xếp hạng, gắn với người thật.
+nguon: Paul Graham — How to Get Startup Ideas => https://www.paulgraham.com/startupideas.html
+## Phỏng vấn người dùng đúng cách | Talking to users | thuc-hanh | 60
+vi: Hỏi "bạn có dùng không?" thì ai cũng nói có. Hỏi chuyện đã xảy ra thì có sự thật.
+y: Hỏi về lần gần nhất, không hỏi về tương lai ;; Nghe 80%, không giới thiệu ý tưởng ;; Tìm hành động đã làm: đã trả tiền, đã tự làm bảng tính
+loi: Hỏi dẫn dắt ;; Chỉ hỏi bạn thân
+lam: Phỏng vấn 3 người, mỗi người 15 phút, về một vấn đề ở bước trước. Ghi nguyên văn câu nói.
+dat: Có ít nhất 5 câu trích và một hành động cụ thể người ta đã làm để tự giải quyết.
+hoi: Câu nào làm bạn đổi ý? ;; Ai đã từng trả tiền cho việc này?
+hoc: exe1:4.1 dxp:2.2 ede:2.2
+truoc: Vấn đề trước, ý tưởng sau
+duoc: Phỏng vấn người dùng và rút ra bằng chứng về hành vi.
+nguon: The Mom Test (trang của tác giả) => https://www.momtestbook.com/ ;; YC — How to talk to users => https://www.ycombinator.com/library/Iq-how-to-talk-to-users
+## Nhìn đối thủ và cách đang dùng | Alternatives and competitors | thuc-hanh | 45
+vi: Đối thủ lớn nhất thường là Excel, Zalo hoặc không làm gì cả.
+y: Liệt kê mọi cách hiện tại, kể cả làm tay ;; Đọc đánh giá 2 và 3 sao để tìm chỗ khó chịu ;; Không có đối thủ thường là dấu hiệu chưa có nhu cầu
+loi: Kết luận "không ai làm" sau 5 phút tìm
+lam: Lập bảng 5 lựa chọn hiện có: giá, điểm mạnh, 3 lời phàn nàn lặp lại, ai dùng.
+dat: Chỉ ra được một chỗ khó chịu lặp lại ở nhiều nguồn mà bạn sửa được.
+hoi: Vì sao người ta chưa rời bỏ cách cũ? ;; Bạn hơn ở điểm nào người dùng quan tâm?
+hoc: dxp:3.1 mmg:4.3 exe1:7.1
+truoc: Phỏng vấn người dùng đúng cách
+duoc: Biết người dùng đang có lựa chọn nào và khoảng trống ở đâu.
+nguon: YC Startup Library => https://www.ycombinator.com/library
+## Dự án: hồ sơ vấn đề một trang | Project: a one-page problem brief | du-an | 120
+vi: Một trang này ngăn bạn code hai tháng cho thứ sai.
+y: Ai, vấn đề gì, bằng chứng, cách đang dùng, vì sao bây giờ ;; Có câu trích nguyên văn ;; Có điều kiện dừng: khi nào thì bỏ
+loi: Viết như bài quảng cáo
+lam: Viết hồ sơ một trang từ ít nhất 5 cuộc phỏng vấn, kèm một câu "tôi sẽ bỏ nếu…".
+dat: Người ngoài đọc xong tin rằng vấn đề có thật và nói được ai bị.
+hoi: Bằng chứng yếu nhất trong trang là gì? ;; Điều gì khiến bạn dừng lại?
+hoc: exe1:0.5 dxp:2.3 exe1:4.2
+truoc: Nhìn đối thủ và cách đang dùng
+duoc: Có hồ sơ vấn đề dựa trên bằng chứng để quyết định làm hay bỏ.
+du: Năm người không quen bạn kể cùng một khó khăn bằng lời của họ. Chưa có thì phỏng vấn tiếp, đừng code.
+# 2 · Kiểm chứng trước khi code | Kiểm chứng
+## Giả định rủi ro nhất | Riskiest assumption | hoc | 30
+vi: Kiểm điều dễ làm thì vui, kiểm điều dễ chết mới có ích.
+y: Liệt kê giả định: có người cần, họ tìm thấy mình, họ trả tiền, mình làm được ;; Xếp theo mức rủi ro ;; Thử cái rẻ nhất cho giả định nguy hiểm nhất
+loi: Bắt đầu bằng logo và tên miền
+lam: Viết 8 giả định, chọn 1 cái mà nếu sai thì mọi thứ sụp, thiết kế phép thử dưới 3 ngày.
+dat: Phép thử có con số quyết định trước: đạt bao nhiêu thì đi tiếp.
+hoi: Con số đó dựa vào đâu? ;; Nếu kết quả lưng chừng thì sao?
+hoc: dxp:5.1 dxp:3.3 exe1:6.1
+duoc: Chọn được điều cần kiểm trước và ngưỡng quyết định.
+nguon: YC — How to build an MVP => https://www.ycombinator.com/library/Io-how-to-build-an-mvp
+## Trang đích thử nhu cầu | A smoke-test landing page | thuc-hanh | 120
+vi: Một trang nói rõ lời hứa cho biết người lạ có quan tâm không, trước khi có sản phẩm.
+y: Một lời hứa, một nhóm người, một nút hành động ;; Nói thật là sản phẩm đang làm ;; Đo số người vào và số người để lại liên hệ
+loi: Đếm lượt thích của bạn bè ;; Thu dữ liệu mà không nói để làm gì
+lam: Dựng trang đích một ngày, đưa cho 50 người đúng nhóm qua nơi họ có mặt, xin email.
+dat: Có tỉ lệ đăng ký thật và 3 cuộc nói chuyện với người đã đăng ký.
+hoi: Tiêu đề nào làm người ta dừng lại? ;; Bạn hứa gì mà chưa làm được?
+hoc: dme:6.3 ede:4.2 wf:14.3
+truoc: Giả định rủi ro nhất
+duoc: Đo được mức quan tâm bằng một trang đích trung thực.
+nguon: Mailchimp — What is a landing page? => https://mailchimp.com/marketing-glossary/landing-pages/
+## Bán trước hoặc làm tay trước | Presell or do it by hand | thuc-hanh | 90
+vi: Trả tiền là câu "có" đáng tin nhất. Làm tay cho vài người dạy bạn đúng thứ cần tự động hoá.
+y: Đề nghị rõ: nhận gì, giá bao nhiêu, khi nào ;; Phục vụ 3 người bằng tay với công cụ có sẵn ;; Hoàn tiền dễ dàng nếu không làm được
+loi: Tự động hoá trước khi biết quy trình ;; Nhận tiền mà không có điều khoản hoàn
+lam: Đề nghị 5 người đúng nhóm dùng bản làm tay có giá, dù nhỏ. Ghi lý do đồng ý và từ chối.
+dat: Có ít nhất một người đồng ý trả hoặc 5 lý do từ chối rõ ràng.
+hoi: Lý do từ chối nào lặp lại? ;; Bước nào làm tay tốn thời gian nhất?
+hoc: exe2:3.1 exe2:5.1 smg:1.3
+truoc: Trang đích thử nhu cầu
+duoc: Có bằng chứng trả tiền hoặc lý do từ chối cụ thể.
+nguon: Paul Graham — Do Things that Don't Scale => https://www.paulgraham.com/ds.html
+## Dự án: quyết định đi tiếp hay dừng | Project: go / no-go | du-an | 60
+vi: Dừng sớm là thắng: bạn giữ lại được thời gian cho ý tưởng sau.
+y: So kết quả với ngưỡng đã đặt trước ;; Ba lựa chọn: đi tiếp, đổi hướng, dừng ;; Viết lại bài học
+loi: Đổi ngưỡng sau khi thấy kết quả
+lam: Viết quyết định nửa trang, dán số liệu, cho một người khó tính phản biện.
+dat: Quyết định dựa trên số và câu trích, người phản biện không tìm ra lỗ hổng lớn.
+hoi: Bạn có đang tự thuyết phục mình không? ;; Nếu dừng, giữ lại được gì?
+hoc: exe1:4.2 dxp:3.4
+truoc: Bán trước hoặc làm tay trước
+duoc: Ra quyết định dựa trên bằng chứng, biết dừng đúng lúc.
+du: Có người lạ trả tiền, đặt cọc hoặc dùng bản làm tay lần thứ hai. Nếu chỉ có lời khen, quay lại chặng 1.
+# 3 · Làm MVP | Làm MVP
+## Cắt phạm vi tới bản dùng được | Scoping the MVP | hoc | 40
+vi: Bản đầu chỉ cần giải một việc cho một nhóm người. Mỗi chức năng thêm vào là một tuần chậm ra mắt.
+y: Viết luồng chính trong 5 bước ;; MoSCoW: phải có, nên có, có thì tốt, chưa làm ;; Dùng dịch vụ có sẵn cho đăng nhập, thanh toán, email
+loi: Làm trang quản trị đẹp trước khi có người dùng
+lam: Viết danh sách mọi chức năng, gạch cho tới khi còn thứ làm xong trong 2 đến 4 tuần.
+dat: Còn không quá 5 chức năng, mỗi cái gắn với câu trích của người dùng.
+hoi: Bỏ chức năng nào thì sản phẩm vẫn có ích? ;; Phần nào làm tay được tới khi có 20 khách?
+hoc: dxp:6.2 dm5:2.1 exe2:1.1
+duoc: Chốt được phạm vi bản đầu làm trong vài tuần.
+nguon: Basecamp — Shape Up (sách miễn phí) => https://basecamp.com/shapeup
+## Chọn công nghệ bạn đã thạo | Boring technology | hoc | 30
+vi: Mục tiêu là ra mắt và sống được, không phải thử công nghệ.
+y: Dùng thứ bạn sửa được lúc nửa đêm ;; Một khối, một cơ sở dữ liệu, một máy chủ ;; Tính chi phí tháng khi có 0, 100 và 1.000 người dùng
+loi: Microservice cho 10 người dùng
+lam: Viết bảng công nghệ và chi phí hằng tháng ở ba mức người dùng, tổng mức đầu càng gần 0 càng tốt.
+dat: Mỗi dòng có lý do "tôi đã làm với nó" và giá tra từ trang chính thức.
+hoi: Phần nào khó thay nhất về sau? ;; Khoá chặt vào nhà cung cấp nào?
+hoc: sysd:2.1 sysd:1.3 dm5:5.1
+duoc: Chọn được bộ công nghệ rẻ, quen tay, vận hành một mình được.
+nguon: Choose Boring Technology => https://mcfunley.com/choose-boring-technology
+## Giao diện đủ rõ để không cần hỏi | Usable enough UI | thuc-hanh | 90
+vi: Bạn không ngồi cạnh từng người dùng để giải thích.
+y: Mỗi màn hình một việc chính ;; Trạng thái rỗng nói bước tiếp theo ;; Xem 3 người dùng thử mà không nhắc
+loi: Chỉ thử trên màn hình lớn của mình
+lam: Vẽ luồng chính bằng giấy hoặc Figma, cho 3 người thử, im lặng quan sát và ghi chỗ họ khựng.
+dat: Người thứ ba làm xong việc chính mà không hỏi câu nào.
+hoi: Họ khựng ở đâu? ;; Chữ nào trên nút gây hiểu nhầm?
+hoc: ede:7.1 ede:1.2 dxp:4.4 wf:wireframes
+truoc: Cắt phạm vi tới bản dùng được
+duoc: Có luồng chính người lạ tự dùng được.
+nguon: *Nielsen Norman Group — 10 Usability Heuristics => https://www.nngroup.com/articles/ten-usability-heuristics/
+## Nền tối thiểu phải đúng | Non-negotiables | hoc | 60
+vi: Được phép xấu, không được phép làm mất dữ liệu, lộ dữ liệu hay tính sai tiền.
+y: Phân quyền ở máy chủ, sao lưu có thử khôi phục ;; Thanh toán: xác nhận bằng webhook có chữ ký, xử lý lặp lại an toàn ;; Trang điều khoản, chính sách dữ liệu, cách liên hệ
+loi: Tin thông báo "đã thanh toán" từ trình duyệt
+lam: Lập danh sách 10 điều phải đúng trước khi mở cho người lạ, tự kiểm từng điều.
+dat: Mỗi điều có cách kiểm và kết quả, không có ô "chắc là ổn".
+hoi: Nếu webhook đến hai lần thì sao? ;; Xoá tài khoản thì dữ liệu còn ở đâu?
+hoc: sysd:8.3 sysd:8.2 ws:10.1 dpy:6.1 ite:6.1
+duoc: Biết và kiểm được những thứ bản đầu tiên không được phép sai.
+nguon: *Stripe — Webhooks best practices => https://docs.stripe.com/webhooks#best-practices
+## Dự án: bản đầu có người dùng thật | Project: MVP with real users | du-an | 2400
+vi: Mục tiêu không phải hoàn thiện mà là có người thật dùng để học.
+y: Hạn cứng 4 tuần ;; Mỗi tuần cho người dùng xem một lần ;; Trễ thì cắt chức năng, không lùi hạn
+loi: "Sửa nốt cái này rồi mới cho dùng"
+lam: Làm và mở cho 5 đến 10 người đã phỏng vấn. Ngồi xem ít nhất 3 người dùng.
+dat: Có 5 người dùng ngoài bạn bè hoàn thành việc chính trên bản chạy thật.
+hoi: Họ dùng khác bạn nghĩ ở chỗ nào? ;; Chức năng nào không ai chạm tới?
+hoc: khoa:fullstack-project=Dự_án_Full-stack exe2:1.1 dep:bat-dau-tai-day tst:7.2
+truoc: Giao diện đủ rõ để không cần hỏi;;Nền tối thiểu phải đúng;;Dự án: quyết định đi tiếp hay dừng
+duoc: Có sản phẩm chạy thật với người dùng đầu tiên.
+du: Vài người quay lại dùng mà bạn không nhắc. Nếu không ai quay lại, nói chuyện với họ trước khi thêm chức năng.
+# 4 · Giá và doanh thu | Giá & doanh thu
+## Mô hình doanh thu | Revenue models | hoc | 40
+vi: Cách thu tiền ảnh hưởng tới sản phẩm, hỗ trợ và số người dùng cần có.
+y: Trả một lần, thuê bao, theo mức dùng, dịch vụ kèm phần mềm ;; Miễn phí có giới hạn chỉ hợp khi chi phí mỗi người rất thấp ;; Bán cho doanh nghiệp: ít khách, giá cao, chu kỳ dài
+loi: Mặc định quảng cáo khi chỉ có vài trăm người dùng
+lam: Với sản phẩm của bạn, tính số khách cần để đủ chi phí tháng theo 3 mô hình.
+dat: Có bảng 3 dòng với phép tính, chọn một và nêu lý do.
+hoi: Mô hình nào hợp với tần suất dùng? ;; Bạn hỗ trợ nổi bao nhiêu khách?
+hoc: dme:1.2 exe1:7.1 dxp:8.4
+duoc: Chọn được cách thu tiền hợp sản phẩm.
+nguon: Stripe — SaaS pricing models => https://stripe.com/resources/more/saas-pricing-models-101
+## Định giá và thử giá | Pricing | thuc-hanh | 60
+vi: Giá theo giá trị khách nhận được, không theo số giờ bạn viết code.
+y: Hỏi họ đang tốn bao nhiêu cho cách cũ ;; Ít gói, khác nhau rõ ;; Tăng giá cho khách mới dễ hơn cho khách cũ
+loi: Lấy giá rẻ nhất để dễ bán ;; Năm gói khó phân biệt
+lam: Viết bảng giá 2 gói, đưa cho 5 người đúng nhóm và hỏi gói nào, vì sao, điều gì khiến họ ngại.
+dat: Có câu trả lời kèm lý do của cả 5 người và một thay đổi rút ra.
+hoi: Ở giá nào họ bắt đầu nghi ngờ chất lượng? ;; Bạn được gì nếu mất nửa số khách nhưng tăng gấp đôi giá?
+hoc: mmg:6.1 mmg:6.3 dme:7.2 ssn:3.4
+truoc: Mô hình doanh thu
+duoc: Đưa ra mức giá có căn cứ và đã thử với người thật.
+nguon: Stripe — SaaS pricing models => https://stripe.com/resources/more/saas-pricing-models-101
+## Kinh tế trên mỗi khách | Unit economics | hoc | 45
+vi: Lỗ trên mỗi khách thì càng nhiều khách càng lỗ.
+y: Doanh thu mỗi khách trừ chi phí phục vụ, gồm cả máy chủ, phí thanh toán, giờ hỗ trợ ;; Chi phí để có một khách ;; Thời gian hoàn vốn
+loi: Quên tính công của mình ;; Quên phí cổng thanh toán và thuế
+lam: Lập bảng tính cho 1 khách trong 12 tháng với ba kịch bản: xấu, thường, tốt.
+dat: Kịch bản xấu cho biết bạn chịu được bao lâu và ngưỡng phải dừng.
+hoi: Con số nào ảnh hưởng mạnh nhất? ;; Bạn đang đoán con số nào?
+hoc: exe1:10-1-unit-economics dme:8.2 mmg:6.2 vh:2.4
+truoc: Định giá và thử giá
+duoc: Biết mỗi khách lời hay lỗ và vì sao.
+nguon: a16z — 16 Startup Metrics => https://a16z.com/16-startup-metrics/
+## Dự án: đồng doanh thu đầu tiên | Project: your first paid customer | du-an | 300
+vi: Một khách trả tiền thật dạy nhiều hơn một nghìn lượt xem.
+y: Nói chuyện trực tiếp, không trông chờ trang giá ;; Quy trình thu tiền, hoá đơn, hoàn tiền rõ ràng ;; Hỏi pháp lý và thuế trước khi thu thường xuyên
+loi: Đợi có cổng thanh toán tự động mới bán
+lam: Bán cho 1 đến 3 khách đầu tiên, tự tay hướng dẫn họ dùng.
+dat: Có tiền về, có biên nhận đúng quy định và khách dùng được sản phẩm.
+hoi: Khách mua vì lý do gì? ;; Bạn cần hỏi cơ quan thuế điều gì?
+hoc: exe2:5.1 smg:1.3 trang:/roadmap/kinh-doanh-phap-ly=Lộ_trình_Tiền,_thuế_và_pháp_lý
+truoc: Kinh tế trên mỗi khách;;Dự án: bản đầu có người dùng thật
+duoc: Bán được cho khách đầu tiên và phục vụ trọn vẹn.
+du: Có khách trả tiền không phải người quen, và họ dùng tiếp sau tháng đầu.
+# 5 · Ra mắt và tăng trưởng | Ra mắt & tăng trưởng
+## Chuẩn bị ra mắt | Launch preparation | thuc-hanh | 90
+vi: Ra mắt là nhiều lần nhỏ, không phải một ngày lớn.
+y: Một câu nói sản phẩm làm gì cho ai ;; Ảnh hoặc video ngắn cho thấy kết quả ;; Nơi đăng là nơi người dùng của bạn có mặt
+loi: Đăng một lần, không ai xem rồi bỏ
+lam: Viết bộ ra mắt: một câu, một đoạn, 3 ảnh, 5 câu hỏi thường gặp, danh sách 5 nơi đăng kèm quy định của từng nơi.
+dat: Người lạ đọc một câu là nói lại được sản phẩm dành cho ai.
+hoi: Nơi nào cấm tự quảng cáo? ;; Bạn trả lời phản hồi xấu thế nào?
+hoc: exe2:2.1 exe2:2.2 dme:4.1 trang:/roadmap/marketing-san-pham-so=Lộ_trình_Marketing
+duoc: Có bộ tài liệu ra mắt và danh sách nơi đăng phù hợp.
+nguon: *Product Hunt — Launch guide => https://www.producthunt.com/launch
+## Chọn một kênh và làm tới nơi | One channel at a time | hoc | 45
+vi: Năm kênh mỗi kênh một ít thì không kênh nào đủ dữ liệu để biết đúng sai.
+y: Chọn kênh theo nơi khách tìm giải pháp ;; Đặt thử nghiệm 4 tuần có con số ;; Dừng hoặc nhân đôi theo kết quả
+loi: Đổi kênh mỗi tuần
+lam: Liệt kê 6 kênh, chấm theo hợp khách, chi phí, tốc độ học. Chọn 1 và viết kế hoạch 4 tuần.
+dat: Kế hoạch có việc mỗi tuần và ngưỡng quyết định cuối tuần 4.
+hoi: Vì sao khách của bạn ở kênh này? ;; Bạn đo bằng gì?
+hoc: exe2:4.2 exe2:4.1 mda:2.3
+truoc: Chuẩn bị ra mắt
+duoc: Chọn một kênh tăng trưởng và thử có kỷ luật.
+nguon: YC Startup Library — Growth => https://www.ycombinator.com/library/search?query=growth
+## Giữ chân trước khi kéo thêm | Retention first | hoc | 45
+vi: Rót nước vào xô thủng là cách đốt tiền nhanh nhất.
+y: Đo theo nhóm người đăng ký cùng tuần ;; Tìm hành động đầu tiên khiến người ta ở lại ;; Hỏi người bỏ đi vì sao
+loi: Mừng vì tổng số đăng ký tăng
+lam: Lập bảng cohort 4 tuần từ dữ liệu sản phẩm (hoặc dữ liệu mẫu trong bài học), tìm tuần rơi nhiều nhất.
+dat: Có một giả thuyết vì sao rơi và một thay đổi để thử.
+hoi: Người ở lại đã làm gì trong ngày đầu? ;; Bao nhiêu phần trăm quay lại tuần thứ tư?
+hoc: dxp:8.3 mda:4.4 exe2:8-1-cohorts-economics
+duoc: Đọc được bảng giữ chân và biết chỗ cần sửa.
+nguon: Amplitude — Cohort retention analysis => https://amplitude.com/blog/cohorts-to-improve-your-retention
+## Vài con số đáng nhìn mỗi tuần | A weekly metrics habit | thuc-hanh | 45
+vi: Nhìn hai mươi con số thì không thấy gì. Năm con số giúp quyết định.
+y: Người dùng hoạt động, người mới, giữ chân, doanh thu, lỗi ;; Mỗi số có người chịu trách nhiệm và việc phải làm khi xấu ;; Thu thập tối thiểu, xin đồng ý khi cần
+loi: Theo dõi lượt xem trang và coi đó là thành công
+lam: Dựng bảng tính 5 con số, điền 4 tuần (thật hoặc giả định), viết một câu nhận xét mỗi tuần.
+dat: Mỗi nhận xét dẫn tới một việc cụ thể.
+hoi: Số nào là số khoe khoang? ;; Số nào đổi thì bạn đổi kế hoạch?
+hoc: exe2:6.1 dxp:8.1 mda:1.2 dpy:6.1
+truoc: Giữ chân trước khi kéo thêm
+duoc: Có nhịp xem số hằng tuần dẫn tới hành động.
+nguon: *GA4 — About events => https://support.google.com/analytics/answer/9322688
+## Dự án: một vòng tăng trưởng 30 ngày | Project: a 30-day growth loop | du-an | 900
+vi: Học cách học từ thị trường quan trọng hơn trúng ngay.
+y: Mỗi tuần: một giả thuyết, một thay đổi, một kết quả ;; Ghi cả thất bại ;; Nói chuyện với 2 người dùng mỗi tuần
+loi: Đổi ba thứ cùng lúc
+lam: Chạy 4 vòng thử nghiệm trên một kênh và một điểm giữ chân, viết báo cáo một trang.
+dat: Có ít nhất một thay đổi được giữ lại nhờ số liệu và một thay đổi bị bỏ.
+hoi: Thử nghiệm nào bạn đoán sai? ;; Kết quả đủ lớn để tin chưa?
+hoc: dxp:8.2 mda:6.3 exe2:6.1
+truoc: Chọn một kênh và làm tới nơi;;Vài con số đáng nhìn mỗi tuần
+duoc: Chạy được vòng thử nghiệm tăng trưởng có số liệu.
+du: Bạn biết khách mới đến từ đâu, vì sao họ ở lại, và một con số chứng minh cho mỗi điều.
+# 6 · Vận hành một mình | Vận hành một mình
+## Hỗ trợ khách mà không kiệt sức | Support that scales to one person | thuc-hanh | 45
+vi: Hỗ trợ tốt là lợi thế của người làm nhỏ, và là nguồn ý tưởng tốt nhất.
+y: Một kênh nhận, giờ trả lời rõ ràng ;; Câu hỏi lặp lại lần ba thì sửa sản phẩm hoặc viết hướng dẫn ;; Xin lỗi thật, sửa nhanh, báo lại
+loi: Trả lời ở năm ứng dụng chat ;; Tranh cãi với khách
+lam: Viết 5 mẫu trả lời: hỏi cách dùng, báo lỗi, hoàn tiền, xin tính năng, khách giận.
+dat: Mỗi mẫu có bước tiếp theo và thời hạn.
+hoi: Câu nào nên thành trang trợ giúp? ;; Khi nào bạn từ chối một yêu cầu?
+hoc: dme:7.3 agl:7.4 tak:4.4
+duoc: Có quy trình hỗ trợ gọn cho một người.
+nguon: Help Scout — Customer service skills => https://www.helpscout.com/blog/customer-service-skills/
+## Tự động hoá việc lặp lại | Automate the boring parts | thuc-hanh | 90
+vi: Một mình bạn là cả công ty, nên giờ của bạn là chi phí lớn nhất.
+y: Ghi việc lặp trong một tuần ;; Tự động hoá việc hay làm và dễ sai: triển khai, sao lưu, nhắc hoá đơn ;; Vẫn giữ cách làm tay khi tự động hỏng
+loi: Mất hai ngày tự động hoá việc 5 phút mỗi tháng
+lam: Chọn một việc lặp, viết script hoặc lịch chạy, có thông báo khi hỏng.
+dat: Chạy đúng 3 lần liên tiếp không đụng tay, và báo khi bạn cố tình làm hỏng.
+hoi: Tiết kiệm được bao nhiêu giờ mỗi tháng? ;; Ai biết khi nó hỏng?
+hoc: lnx:16.3 lnx:11.2 bg:4.1 ga:0.2
+duoc: Bỏ được việc lặp lại mà vẫn biết khi nó hỏng.
+nguon: *GitHub Actions — Schedule => https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+## Khi bạn nghỉ, sản phẩm vẫn sống | Staying up while you sleep | hoc | 60
+vi: Bạn sẽ ốm, đi thi, đi chơi. Sản phẩm phải chịu được.
+y: Theo dõi sống từ bên ngoài ;; Sổ tay sự cố đủ để người khác làm theo ;; Sao lưu ngoài máy chủ và thử khôi phục hằng tháng
+loi: Mọi mật khẩu chỉ nằm trong đầu bạn
+lam: Viết sổ tay một trang cho 3 sự cố dễ xảy ra nhất và thử khôi phục dữ liệu trên máy khác.
+dat: Khôi phục xong trong thời gian bạn đã hứa với khách.
+hoi: Nếu mất máy chủ hôm nay, bạn mất bao nhiêu dữ liệu? ;; Ai có thể giúp khi bạn vắng?
+hoc: vh:1.1 ws:9.4 agl:5.4 lnx:16.4
+duoc: Có theo dõi, sao lưu và sổ tay để nghỉ được vài ngày.
+nguon: *Google SRE — Data integrity => https://sre.google/sre-book/data-integrity/
+## Khi nào nên dừng hoặc bán lại | When to stop | hoc | 30
+vi: Dừng một sản phẩm đàng hoàng cũng là kỹ năng và giữ được uy tín.
+y: Đặt điều kiện dừng khi còn tỉnh táo: tiền, thời gian, số liệu ;; Báo khách sớm, cho tải dữ liệu, hoàn phần chưa dùng ;; Viết lại bài học
+loi: Vay tiền để kéo dài thứ không ai dùng ;; Biến mất không nói gì
+lam: Viết 3 điều kiện dừng có con số và một thư thông báo đóng dịch vụ mẫu.
+dat: Điều kiện đủ rõ để người khác quyết định thay bạn.
+hoi: Bạn chịu lỗ tối đa bao nhiêu? ;; Khách lấy lại dữ liệu bằng cách nào?
+hoc: exe1:8.2 psf:2.2
+luuy: Không vay nợ cá nhân hay dùng tiền sinh hoạt, học phí để nuôi sản phẩm chưa có doanh thu.
+duoc: Có điều kiện dừng và cách đóng sản phẩm tử tế.
+nguon: Our Incredible Journey (các thư đóng dịch vụ) => https://ourincrediblejourney.tumblr.com/
+## Dự án cuối: ba tháng vận hành thật | Capstone: run it for a quarter | du-an | 3600
+vi: Ba tháng đủ để thấy cả vui, chán và sự cố. Đây là trải nghiệm không khoá học nào thay được.
+y: Nhịp tuần: 1 cải tiến, 1 nội dung, 2 cuộc nói chuyện, 1 lần xem số ;; Nhật ký công khai nếu bạn muốn ;; Cuối kỳ quyết định: nhân đôi, giữ, dừng
+loi: Chỉ code vì dễ chịu hơn nói chuyện với khách
+lam: Vận hành sản phẩm 12 tuần, giữ nhật ký một dòng mỗi ngày, viết báo cáo quý một trang.
+dat: Báo cáo có doanh thu, chi phí, giữ chân, 3 bài học và quyết định cho quý sau.
+hoi: Tuần nào khó nhất, vì sao? ;; Nếu làm lại, bạn bỏ việc gì?
+hoc: exe2:8-1-cohorts-economics exe2:0.1 agl:12.3
+truoc: Hỗ trợ khách mà không kiệt sức;;Khi bạn nghỉ, sản phẩm vẫn sống;;Dự án: một vòng tăng trưởng 30 ngày
+duoc: Đã vận hành một sản phẩm thật trong một quý với số liệu đầy đủ.
+du: Bạn biết sản phẩm này đáng làm tiếp hay không, và nói được vì sao bằng số.

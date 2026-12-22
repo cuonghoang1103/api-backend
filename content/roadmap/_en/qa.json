@@ -1,0 +1,756 @@
+{
+ "_": {
+  "ten": "QA & Testing",
+  "moTa": "The full QA and automation path: testing foundations, SDLC models, functional and non-functional techniques, manual testing, frontend, backend and mobile automation, accessibility, load and performance testing, security testing, CI/CD, and reporting and monitoring."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "SDLC Delivery Model": {
+   "ten": "SDLC Delivery Model",
+   "tenNgan": "SDLC Delivery Model"
+  },
+  "Kỹ thuật Testing": {
+   "ten": "Testing Techniques",
+   "tenNgan": "Testing Techniques"
+  },
+  "Manual Testing": {
+   "ten": "Manual Testing",
+   "tenNgan": "Manual Testing"
+  },
+  "Frontend Automation": {
+   "ten": "Frontend Automation",
+   "tenNgan": "Frontend Automation"
+  },
+  "Backend & API Automation": {
+   "ten": "Backend & API Automation",
+   "tenNgan": "Backend & API Automation"
+  },
+  "Mobile Automation": {
+   "ten": "Mobile Automation",
+   "tenNgan": "Mobile Automation"
+  },
+  "Accessibility Testing": {
+   "ten": "Accessibility Testing",
+   "tenNgan": "Accessibility Testing"
+  },
+  "Load & Performance Testing": {
+   "ten": "Load & Performance Testing",
+   "tenNgan": "Load & Performance Testing"
+  },
+  "Security Testing": {
+   "ten": "Security Testing",
+   "tenNgan": "Security Testing"
+  },
+  "CI/CD & Reporting": {
+   "ten": "CI/CD & Reporting",
+   "tenNgan": "CI/CD & Reporting"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng › Quality Assurance là gì & QA Mindset": {
+  "ten": "What Is Quality Assurance, and the QA Mindset",
+  "moTa": "A mindset of preventing defects (not just finding bugs). QA is the responsibility of the whole team, not only testers."
+ },
+ "Nền tảng › Test Oracles & Test Prioritization": {
+  "ten": "Test Oracles & Test Prioritization",
+  "moTa": "The basis for knowing whether a result is right or wrong, and for deciding which test cases matter most when time is limited."
+ },
+ "Nền tảng › White/Gray/Black Box Testing": {
+  "ten": "White/Gray/Black Box Testing",
+  "moTa": "White box: you know the code inside. Black box: you test only through the UI or API. Gray box: a combination of both."
+ },
+ "Nền tảng › Một ngôn ngữ (JS/Python)": {
+  "ten": "A Programming Language (JS/Python)",
+  "moTa": "For writing automation scripts."
+ },
+ "Nền tảng › Test Strategy và Test Policy": {
+  "ten": "Test Strategy and Test Policy",
+  "moTa": "A test policy is an organization-level document that defines quality goals and the QA role. A test strategy is a project-level test plan that defines scope, coverage, tools, and completion criteria."
+ },
+ "Nền tảng › Test Estimation": {
+  "ten": "Test Estimation",
+  "moTa": "Test estimation is the skill of estimating the effort, time, and resources QA activities need. Common methods: expert judgment, work breakdown structure, three-point estimation, and function point analysis."
+ },
+ "Nền tảng › Test Environment Management": {
+  "ten": "Test Environment Management",
+  "moTa": "Test environment management covers setting up, configuring, updating, and maintaining the dev, staging, and production environments. Make sure the environments are stable, keep data separate, and stay as close to production as possible."
+ },
+ "Nền tảng › Test Data Management": {
+  "ten": "Test Data Management",
+  "moTa": "Test data management covers creating, maintaining, and securing test data that is rich and realistic enough. Techniques include manual creation, copying from production (anonymized), synthetic data, and data subsetting."
+ },
+ "Nền tảng › Software Quality Metrics": {
+  "ten": "Software Quality Metrics",
+  "moTa": "Software quality metrics are the indicators that measure QA effectiveness: defect detection percentage (DDP), defect leakage, test coverage, mean time to detect (MTTD), and automation coverage ratio. Use them to report on and improve the process."
+ },
+ "Nền tảng › Ajax (Asynchronous JavaScript and XML)": {
+  "ten": "Ajax (Asynchronous JavaScript and XML)",
+  "moTa": "Ajax lets a web page send and receive data in the background without reloading the whole page. You need to understand how to test asynchronous requests and how to handle race conditions and the loading state."
+ },
+ "Nền tảng › Caching": {
+  "ten": "Caching",
+  "moTa": "Caching speeds up web applications but is also a common source of bugs. You need to know how to test with the cache on and off, verify that the latest data is shown, and tell the different cache layers apart."
+ },
+ "Nền tảng › SPA, PWA & JAMStack": {
+  "ten": "SPA, PWA & JAMStack",
+  "moTa": "SPA (single-page application), PWA (progressive web app), and JAMStack are common architecture models. Each has its own traits in navigation, offline behavior, and rendering that you need to know to choose a suitable testing strategy."
+ },
+ "Nền tảng › Client-Side Rendering vs Server-Side Rendering": {
+  "ten": "Client-Side Rendering vs Server-Side Rendering",
+  "moTa": "CSR renders in the browser, SSR renders on the server. The difference directly affects SEO, first contentful paint (FCP), and how you write tests. It matters especially for frameworks like Next.js (SSR) and React (CSR by default)."
+ },
+ "Nền tảng › Responsive vs Adaptive Design": {
+  "ten": "Responsive vs Adaptive Design",
+  "moTa": "Responsive uses flexible CSS; adaptive uses several fixed layouts, one per breakpoint. You need to understand both models to pick the right viewports to test and to catch layout breaks."
+ },
+ "Nền tảng › Version Control System": {
+  "ten": "Version Control System",
+  "moTa": "A system that stores versions of source code and lets many people work on the same codebase without conflicts. VCS is a required foundation for managing test scripts, CI pipelines, and test documentation."
+ },
+ "Nền tảng › Git": {
+  "ten": "Git",
+  "moTa": "Learn the basic commands: init, clone, add, commit, push, pull, branch, merge, rebase, stash, and resolving conflicts. Git is an essential skill for QA to manage test scripts, take part in code review, and work effectively with developers."
+ },
+ "Nền tảng › Repo Hosting Services": {
+  "ten": "Repo Hosting Services",
+  "moTa": "Cloud services that host Git repositories, such as GitHub, GitLab, and Bitbucket, provide a web interface, pull requests, code review, and built-in CI. Understanding repo hosting helps QA join collaborative workflows and automate tests more easily."
+ },
+ "Nền tảng › GitHub": {
+  "ten": "GitHub",
+  "moTa": "Store test scripts, create pull requests, do code review, and run CI pipelines with GitHub Actions, which is free for public repos. GitHub is where most open-source projects and startups keep their code, and QA needs to be fluent in it to take part in most modern projects."
+ },
+ "Nền tảng › Bitbucket": {
+  "ten": "Bitbucket",
+  "moTa": "Especially suitable when the team already uses Jira and Confluence. Bitbucket Pipelines has built-in CI/CD and connects automatically with Atlassian tools, so QA can manage test artifacts and defects seamlessly in this ecosystem."
+ },
+ "Nền tảng › GitLab": {
+  "ten": "GitLab",
+  "moTa": "Provides a Git repository, GitLab CI/CD, a container registry, and security scanning in one platform. GitLab is common in large enterprises that need a DevSecOps pipeline, and QA should be familiar with it to run tests and view results right in the GitLab interface."
+ },
+ "Nền tảng › Học các nguyên lý cơ bản (Learn the Fundamentals)": {
+  "ten": "Learn the Fundamentals",
+  "moTa": "Master the foundational concepts: the software testing life cycle (STLC), the bug life cycle, the test levels (unit, integration, system, acceptance), and the role of QA in the team."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "SDLC Delivery Model › Agile / Scrum / Kanban": {
+  "ten": "Agile / Scrum / Kanban",
+  "moTa": "The most common development model today. QA takes part throughout the sprint, not only at the end."
+ },
+ "SDLC Delivery Model › Waterfall / V-Model": {
+  "ten": "Waterfall / V-Model",
+  "moTa": "Older sequential models. You still meet them in large projects and fixed-scope contracts."
+ },
+ "SDLC Delivery Model › Quản lý dự án với Assembla": {
+  "ten": "Project Management with Assembla",
+  "moTa": "Assembla is a project management platform that combines version control (Git, SVN), task management, a wiki, and CI/CD integration. It suits teams that need one central workspace."
+ },
+ "SDLC Delivery Model › Quản lý dự án với YouTrack": {
+  "ten": "Project Management with YouTrack",
+  "moTa": "YouTrack is a JetBrains tool that supports Agile boards, Kanban, Scrum, issue tracking, time tracking, and project reports. It integrates well with JetBrains development tools."
+ },
+ "SDLC Delivery Model › Quản lý dự án với Trello": {
+  "ten": "Project Management with Trello",
+  "moTa": "Trello uses a Kanban board model with cards and lists. It suits small teams or personal projects. It is easy to set up, visual, and integrates with many other tools through Power-Ups."
+ },
+ "SDLC Delivery Model › Mô hình V (V-Model)": {
+  "ten": "V-Model",
+  "moTa": "The V-Model extends Waterfall: each development phase has a matching testing phase. It stresses early testing and gives a strict structure to projects with clear requirements."
+ },
+ "SDLC Delivery Model › Mô hình Waterfall": {
+  "ten": "Waterfall Model",
+  "moTa": "Waterfall is a linear, sequential model where each phase is fully complete before the next begins. It suits projects with stable, predictable requirements that need complete documentation."
+ },
+ "SDLC Delivery Model › Mô hình Agile": {
+  "ten": "Agile Model",
+  "moTa": "Agile is a software development philosophy based on the principles of the Agile Manifesto: individuals and interactions over heavy process, working software over complete documentation, and customer collaboration over contract negotiation."
+ },
+ "SDLC Delivery Model › Kanban": {
+  "ten": "Kanban",
+  "moTa": "Kanban is a workflow management method that uses a Kanban board and limits on WIP (work in progress). It focuses on optimizing flow and continuous delivery, without requiring fixed sprints or mandatory ceremonies."
+ },
+ "SDLC Delivery Model › Scrum": {
+  "ten": "Scrum",
+  "moTa": "Scrum is a structured Agile framework that organizes work into fixed sprints (usually 2-4 weeks) with roles (Product Owner, Scrum Master, Development Team) and ceremonies (Sprint Planning, Daily Standup, Review, Retrospective)."
+ },
+ "SDLC Delivery Model › Extreme Programming (XP)": {
+  "ten": "Extreme Programming (XP)",
+  "moTa": "XP is an Agile method focused on engineering practices: pair programming, TDD, continuous refactoring, simple design, and collective ownership. It stresses code quality and fast feedback from the customer."
+ },
+ "SDLC Delivery Model › SAFe (Scaled Agile Framework)": {
+  "ten": "SAFe (Scaled Agile Framework)",
+  "moTa": "SAFe is a framework that scales Agile for large organizations with many teams working in parallel. It provides structures such as the Agile Release Train and PI Planning to synchronize teams and stay consistent as you scale."
+ },
+ "SDLC Delivery Model › Phát triển hướng kiểm thử (TDD)": {
+  "ten": "Test-Driven Development (TDD)",
+  "moTa": "TDD is a method where you write the unit test before the business code. The red-green-refactor cycle guides design, reduces defects, and builds a broad test suite from the start, which supports CI/CD well."
+ },
+ "SDLC Delivery Model › Mô hình Spiral": {
+  "ten": "Spiral Model",
+  "moTa": "Spiral combines iterative development and waterfall by splitting development into loops (spirals), each with: setting objectives, risk assessment, development, and review. Understanding Spiral helps you apply risk-driven testing more effectively."
+ },
+ "SDLC Delivery Model › Thực hành chặng: SDLC Delivery Model": {
+  "ten": "Stage Practice: SDLC Delivery Model",
+  "moTa": "You can do the main work of the \"SDLC Delivery Model\" stage on your own."
+ },
+ "SDLC Delivery Model › Kiểm tra chặng: SDLC Delivery Model": {
+  "ten": "Stage Check: SDLC Delivery Model",
+  "moTa": "You know which parts of \"SDLC Delivery Model\" you have mastered and which to revisit."
+ },
+ "Kỹ thuật Testing › Functional Testing": {
+  "ten": "Functional Testing",
+  "moTa": "Check whether features work as the business requirements say."
+ },
+ "Kỹ thuật Testing › Regression / Smoke / Sanity Testing": {
+  "ten": "Regression / Smoke / Sanity Testing",
+  "moTa": "Regression: make sure a new change doesn't break existing features. Smoke and sanity: a quick check before deeper testing."
+ },
+ "Kỹ thuật Testing › Non-Functional Testing (Performance/Security/Accessibility)": {
+  "ten": "Non-Functional Testing (Performance/Security/Accessibility)",
+  "moTa": "Check quality beyond function: speed, security, and accessibility."
+ },
+ "Kỹ thuật Testing › Exploratory Testing": {
+  "ten": "Exploratory Testing",
+  "moTa": "Testing without a script prepared in advance. It relies on experience and intuition to find unexpected bugs."
+ },
+ "Kỹ thuật Testing › Boundary Value Analysis và Equivalence Partitioning": {
+  "ten": "Boundary Value Analysis and Equivalence Partitioning",
+  "moTa": "Two techniques for choosing the minimum test values that still give high coverage. They reduce the number of test cases without missing the defects that typically appear at value boundaries."
+ },
+ "Kỹ thuật Testing › Mutation Testing": {
+  "ten": "Mutation Testing",
+  "moTa": "Mutation testing deliberately changes the source code (a mutant), then runs the unit tests to see whether they notice the change. If the tests don't fail, the mutant survives, which means the test suite is weak."
+ },
+ "Kỹ thuật Testing › Pair Testing": {
+  "ten": "Pair Testing",
+  "moTa": "In pair testing, two people (a developer and a tester, or two testers) test a feature together in real time. It finds defects faster and shares knowledge effectively."
+ },
+ "Kỹ thuật Testing › Risk-based Testing": {
+  "ten": "Risk-Based Testing",
+  "moTa": "Risk-based testing assesses the risk of each feature (probability of occurring x impact) so you test the high-risk parts first and make the best use of time and resources."
+ },
+ "Kỹ thuật Testing › State Transition Testing": {
+  "ten": "State Transition Testing",
+  "moTa": "State transition testing draws the application's states (login, logout, pending, approved, and so on) and tests both valid and invalid transitions between states to find logic errors."
+ },
+ "Kỹ thuật Testing › Decision Table Testing": {
+  "ten": "Decision Table Testing",
+  "moTa": "Decision table testing lays out all combinations of input conditions and the matching actions as a table. It makes sure you don't miss an important combination when conditions depend on each other."
+ },
+ "Kỹ thuật Testing › Kiểm thử chấp nhận người dùng (UAT)": {
+  "ten": "User Acceptance Testing (UAT)",
+  "moTa": "UAT is the phase where end users or the customer test the fully integrated software, to confirm it meets the real business requirements before handover."
+ },
+ "Kỹ thuật Testing › Kiểm thử tương thích (Compatibility Testing)": {
+  "ten": "Compatibility Testing",
+  "moTa": "Compatibility testing verifies that the software works correctly across many browsers (Chrome, Firefox, Safari, Edge), operating systems (Windows, macOS, Linux), devices (desktop, tablet, mobile), and software versions."
+ },
+ "Kỹ thuật Testing › Email Testing": {
+  "ten": "Email Testing",
+  "moTa": "Use the Selenium library or an API to read the mailbox and check the content, subject, attachments, and verification code in an email. Email is an important channel for authentication, marketing, and system notifications."
+ },
+ "Kỹ thuật Testing › Mailinator": {
+  "ten": "Mailinator",
+  "moTa": "Create a temporary @mailinator.com inbox to test email flows without a real email address. QA uses the public inbox to verify verification emails, password reset, and automated invoices."
+ },
+ "Kỹ thuật Testing › Gmail Tester": {
+  "ten": "Gmail Tester",
+  "moTa": "Connect the Gmail API (IMAP/SMTP) to read mail in a staging environment and verify the HTML and plain-text content, inline attachments, and send and receive timing. It suits testing on a real domain with a test account."
+ },
+ "Kỹ thuật Testing › ATDD (Acceptance Test-Driven Development)": {
+  "ten": "ATDD (Acceptance Test-Driven Development)",
+  "moTa": "ATDD defines acceptance criteria from the user's point of view before coding. These acceptance tests become the contract between developers and stakeholders, making sure the product meets the actual business requirements."
+ },
+ "Kỹ thuật Testing › BDD (Behavior-Driven Development)": {
+  "ten": "BDD (Behavior-Driven Development)",
+  "moTa": "BDD extends TDD by using natural language (Gherkin) to describe system behavior. Cucumber, JBehave, and Behat are popular frameworks that let developers, QA, and BAs write tests together from business scenarios."
+ },
+ "Kỹ thuật Testing › Phân tích nguyên nhân gốc rễ (RCA)": {
+  "ten": "Root Cause Analysis (RCA)",
+  "moTa": "RCA is the process of digging into the real cause of a defect, not just fixing the surface symptom. Techniques such as 5 Whys and the Ishikawa diagram help QA write better bug reports and help developers fix the right place."
+ },
+ "Kỹ thuật Testing › Mocking trong Testing": {
+  "ten": "Mocking in Testing",
+  "moTa": "Mocking replaces dependencies (database, API, service) with fake objects so unit tests run fast and stay stable. Frameworks such as Mockito (Java), Jest.fn() (JS), and unittest.mock (Python) are core tools every QA engineer needs to know."
+ },
+ "Kỹ thuật Testing › Quản lý dữ liệu test (Test Data Management)": {
+  "ten": "Test Data Management",
+  "moTa": "Test data management covers creating, refreshing, anonymizing, and versioning test data across environments. Good management keeps regression tests stable, avoids hard-coded data, and protects data privacy when you use production data."
+ },
+ "Kỹ thuật Testing › Thực hành chặng: Kỹ thuật Testing": {
+  "ten": "Stage Practice: Testing Techniques",
+  "moTa": "You can do the main work of the \"Testing Techniques\" stage on your own."
+ },
+ "Kỹ thuật Testing › Kiểm tra chặng: Kỹ thuật Testing": {
+  "ten": "Stage Check: Testing Techniques",
+  "moTa": "You know which parts of \"Testing Techniques\" you have mastered and which to revisit."
+ },
+ "Manual Testing › Test Cases & Test Planning": {
+  "ten": "Test Cases & Test Planning",
+  "moTa": "Write clear test cases with reproduction steps. The foundation of every QA activity."
+ },
+ "Manual Testing › Verification & Validation": {
+  "ten": "Verification & Validation",
+  "moTa": "Verification: \"building it right\" (according to the spec). Validation: \"building the right thing\" (what the user actually needs)."
+ },
+ "Manual Testing › Bug Tracking (Jira/TestRail/Zephyr)": {
+  "ten": "Bug Tracking (Jira/TestRail/Zephyr)",
+  "moTa": "Standard tools in companies for managing test cases and reporting defects."
+ },
+ "Manual Testing › Quản lý kiểm thử với qTest": {
+  "ten": "Test Management with qTest",
+  "moTa": "qTest is Tricentis's enterprise test management tool. It supports requirements, test cases, test runs, defects, and consolidated reports across many projects."
+ },
+ "Manual Testing › Quản lý kiểm thử với TestLink": {
+  "ten": "Test Management with TestLink",
+  "moTa": "TestLink is a popular open-source tool for managing test cases, planning tests, tracking results, and assigning permissions to members of a QA team."
+ },
+ "Manual Testing › Quản lý kiểm thử với Zephyr": {
+  "ten": "Test Management with Zephyr",
+  "moTa": "Zephyr is a test management plugin built directly into Jira. You can create test cycles, assign test cases, track results, and manage defects right in your familiar Jira workspace."
+ },
+ "Manual Testing › Usability Testing": {
+  "ten": "Usability Testing",
+  "moTa": "Usability testing asks users to perform tasks on the product to measure completion time, success rate, and satisfaction. It finds UX barriers before release."
+ },
+ "Manual Testing › Internationalization (i18n) và Localization (l10n) Testing": {
+  "ten": "Internationalization (i18n) and Localization (l10n) Testing",
+  "moTa": "i18n testing verifies that the application supports multiple languages without code changes. L10n testing checks that content, date formats, currency, and RTL (right-to-left) text suit each region."
+ },
+ "Manual Testing › Kiểm thử thủ công (Manual Testing)": {
+  "ten": "Manual Testing",
+  "moTa": "Manual testing is the process of running tests by hand to find software defects. It is a foundational skill that helps a QA engineer understand application behavior from the user's point of view and find problems automation easily misses."
+ },
+ "Manual Testing › Lập kế hoạch kiểm thử (Test Planning)": {
+  "ten": "Test Planning",
+  "moTa": "Test planning is the process of building a test plan document that defines scope, test strategy, timeline, resource allocation, environments, pass/fail criteria, and risk management. It is the basis for the whole team to agree on testing goals."
+ },
+ "Manual Testing › Test Cases và Test Scenarios": {
+  "ten": "Test Cases and Test Scenarios",
+  "moTa": "A test case describes the input conditions, steps, and expected result to verify one specific function. A test scenario covers a complete business flow. Boundary value analysis and equivalence partitioning help you design tests efficiently."
+ },
+ "Manual Testing › Cách tiếp cận kiểm thử (Testing Approaches)": {
+  "ten": "Testing Approaches",
+  "moTa": "The main testing approaches are preventive (testing before code is written), reactive (testing after the product exists), and hybrid. Choose preventive when requirements are clear, and reactive when you need flexibility in an Agile project."
+ },
+ "Manual Testing › Phương pháp kiểm thử (Testing Methodologies)": {
+  "ten": "Testing Methodologies",
+  "moTa": "Tell the methods apart: verification (checking the process) vs. validation (checking the result), static vs. dynamic testing, and black-box vs. white-box. Each method suits a different phase and goal."
+ },
+ "Manual Testing › Delphix": {
+  "ten": "Delphix",
+  "moTa": "Delphix is a data virtualization platform that creates database copies quickly (in minutes instead of hours) to supply test data to many environments. It suits projects that need independent, secure test data that is refreshed continuously."
+ },
+ "Manual Testing › Thực hành chặng: Manual Testing": {
+  "ten": "Stage Practice: Manual Testing",
+  "moTa": "You can do the main work of the \"Manual Testing\" stage on your own."
+ },
+ "Manual Testing › Kiểm tra chặng: Manual Testing": {
+  "ten": "Stage Check: Manual Testing",
+  "moTa": "You know which parts of \"Manual Testing\" you have mastered and which to revisit."
+ },
+ "Frontend Automation › Playwright / Cypress": {
+  "ten": "Playwright / Cypress",
+  "moTa": "The most popular E2E test frameworks today, with strong auto-waiting and visual debugging."
+ },
+ "Frontend Automation › Selenium / WebdriverIO": {
+  "ten": "Selenium / WebdriverIO",
+  "moTa": "The more classic automation framework, supporting the most browsers and languages."
+ },
+ "Frontend Automation › HTML, CSS, JavaScript": {
+  "ten": "HTML, CSS, JavaScript",
+  "moTa": "Understand the DOM and selectors so you can write accurate, durable automation scripts."
+ },
+ "Frontend Automation › Cross-browser Testing": {
+  "ten": "Cross-Browser Testing",
+  "moTa": "Cross-browser testing checks the web interface on many browsers (Chrome, Firefox, Safari, Edge) and operating systems. Use tools such as BrowserStack and Sauce Labs, or set up your own grid."
+ },
+ "Frontend Automation › HTML, CSS, JavaScript cho QA": {
+  "ten": "HTML, CSS, JavaScript for QA",
+  "moTa": "HTML builds the page structure, CSS styles the interface, and JavaScript handles interaction. Understanding these three web foundations helps QA write accurate locators, verify the DOM, and debug UI defects more effectively."
+ },
+ "Frontend Automation › Trình duyệt và Developer Tools": {
+  "ten": "Browsers and Developer Tools",
+  "moTa": "Browser DevTools (Chrome, Firefox) are built into the browser and let QA inspect HTML structure, debug CSS and JavaScript, watch network requests and responses, read the console log, and analyze page performance to verify UI defects."
+ },
+ "Frontend Automation › Selenium IDE": {
+  "ten": "Selenium IDE",
+  "moTa": "Selenium IDE is a browser extension that records your actions and creates test scripts without code. It suits quickly creating basic automated tests and learning how Selenium locates elements."
+ },
+ "Frontend Automation › Ghost Inspector": {
+  "ten": "Ghost Inspector",
+  "moTa": "Ghost Inspector is a cloud tool that records tests in a real browser and runs them on many browsers at once. It needs no complicated environment setup, which suits getting started quickly."
+ },
+ "Frontend Automation › BugBug": {
+  "ten": "BugBug",
+  "moTa": "BugBug is a record-and-replay E2E tool with a simple interface that needs no code. It has basic CI/CD integration and suits testing the UI quickly without deep programming knowledge."
+ },
+ "Frontend Automation › QA Wolf": {
+  "ten": "QA Wolf",
+  "moTa": "QA Wolf creates Playwright tests in minutes by recording your actions. The generated code is customizable, and it supports parallel runs and CI integration, which speeds up initial E2E coverage."
+ },
+ "Frontend Automation › Puppeteer": {
+  "ten": "Puppeteer",
+  "moTa": "Puppeteer is a Node.js library that controls Chrome through the DevTools Protocol, with a powerful API for scraping, screenshots, and testing. It is especially useful when you need deep low-level control of the browser."
+ },
+ "Frontend Automation › Jasmine": {
+  "ten": "Jasmine",
+  "moTa": "Jasmine is a BDD framework written in JavaScript, commonly used for Angular testing. It has a clear describe/it syntax and supports spies, mocks, and assertions. It is a foundation for frontend unit testing."
+ },
+ "Frontend Automation › Jest": {
+  "ten": "Jest",
+  "moTa": "Jest is Facebook's testing framework. It is the default in Create React App and is widely used with React, Vue, and TypeScript. It supports snapshot testing, strong mocking, and very fast parallel test runs."
+ },
+ "Frontend Automation › Robot Framework": {
+  "ten": "Robot Framework",
+  "moTa": "Robot Framework is an open-source framework with keyword-driven syntax that testers and developers can both read easily. It supports web (SeleniumLibrary), API, and database testing, and has a rich ecosystem of libraries."
+ },
+ "Frontend Automation › Nightwatch.js": {
+  "ten": "Nightwatch.js",
+  "moTa": "Nightwatch.js is an E2E framework written in Node.js that uses Selenium WebDriver. It has simple syntax with chainable commands, built-in CI support, and the page object pattern. It is a lightweight alternative to more complex frameworks."
+ },
+ "Frontend Automation › Chrome DevTools cho QA": {
+  "ten": "Chrome DevTools for QA",
+  "moTa": "Chrome DevTools provides a network inspector, console logging, JavaScript breakpoints, the Application tab, and coverage analysis. QA uses DevTools to analyze requests, view console errors, check local storage, and profile performance right in the browser."
+ },
+ "Frontend Automation › Headless Browser Testing": {
+  "ten": "Headless Browser Testing",
+  "moTa": "A headless browser runs a real browser (Chrome, Firefox) without showing a UI. It is faster than HTMLUnit yet still executes JavaScript fully, which suits CI pipelines and server-side automation."
+ },
+ "Frontend Automation › Zombie.js": {
+  "ten": "Zombie.js",
+  "moTa": "Zombie.js is a lightweight headless browser that runs on Node.js and doesn't depend on a real Chrome or Firefox. It suits quick tests of simple web applications or mocking HTTP requests in a light CI environment."
+ },
+ "Frontend Automation › HTMLUnit": {
+  "ten": "HTMLUnit",
+  "moTa": "HTMLUnit is a Java headless browser that simulates the DOM and JavaScript, commonly used in Java projects (Spring, JUnit). It runs fast inside the JVM without a real browser, which suits integration tests in the Java ecosystem."
+ },
+ "Frontend Automation › Trình duyệt và DevTools cho QA": {
+  "ten": "Browsers and DevTools for QA",
+  "moTa": "Use DevTools (Elements, Console, Network, Application, Performance) to inspect the DOM, debug JavaScript, watch requests and responses, and check local storage and cookies. An essential skill before you automate."
+ },
+ "Frontend Automation › Headless Chrome": {
+  "ten": "Headless Chrome",
+  "moTa": "Headless Chrome runs the Chrome browser without a GUI, which suits CI/CD and server-side testing. Use it with Puppeteer or Playwright to automate quickly and save resources."
+ },
+ "Frontend Automation › Headless Firefox": {
+  "ten": "Headless Firefox",
+  "moTa": "Headless Firefox uses Geckodriver to control a browser without a GUI. It suits cross-browser testing in a CI environment that has no graphical container."
+ },
+ "Frontend Automation › CSR vs SSR": {
+  "ten": "CSR vs SSR",
+  "moTa": "CSR renders in the browser (React or Vue SPA), so QA must wait for the DOM to finish loading before interacting. SSR renders on the server (Next.js or Nuxt) and returns complete HTML, which is easier for SEO but needs testing of both server-side routing and hydration."
+ },
+ "Frontend Automation › Testing SWAs, PWAs & JAMStack": {
+  "ten": "Testing SWAs, PWAs & JAMStack",
+  "moTa": "PWAs need testing of the service worker, cache, and offline mode; SWAs (Azure Static Web Apps) need their build output verified on the CDN; JAMStack needs pre-rendered content and hydration to be checked after deployment."
+ },
+ "Frontend Automation › Thực hành chặng: Frontend Automation": {
+  "ten": "Stage Practice: Frontend Automation",
+  "moTa": "You can do the main work of the \"Frontend Automation\" stage on your own."
+ },
+ "Frontend Automation › Kiểm tra chặng: Frontend Automation": {
+  "ten": "Stage Check: Frontend Automation",
+  "moTa": "You know which parts of \"Frontend Automation\" you have mastered and which to revisit."
+ },
+ "Backend & API Automation › Postman / Newman": {
+  "ten": "Postman / Newman",
+  "moTa": "Test APIs manually and automatically. The most popular tools for API testing."
+ },
+ "Backend & API Automation › REST Assured / SoapUI": {
+  "ten": "REST Assured / SoapUI",
+  "moTa": "REST Assured is for Java; SoapUI supports both REST and legacy SOAP."
+ },
+ "Backend & API Automation › Unit & Integration Testing": {
+  "ten": "Unit & Integration Testing",
+  "moTa": "Jest, Vitest, and pytest: test the low levels before you reach E2E."
+ },
+ "Backend & API Automation › GraphQL Testing": {
+  "ten": "GraphQL Testing",
+  "moTa": "GraphQL testing focuses on testing the queries, mutations, and subscriptions of a GraphQL API: verifying the schema, checking resolvers, validating returned data, and handling errors."
+ },
+ "Backend & API Automation › SoapUI": {
+  "ten": "SoapUI",
+  "moTa": "SoapUI is a powerful API testing tool that supports both SOAP and REST. It has a visual interface, data-driven testing, rich assertions, and mock services, which suits enterprise API testing."
+ },
+ "Backend & API Automation › Karate Framework": {
+  "ten": "Karate Framework",
+  "moTa": "Karate is an open-source framework that combines API testing with BDD using Gherkin-like syntax. You don't need to write Java code, and it supports API, UI (WebDriver), and performance testing in the same script file."
+ },
+ "Backend & API Automation › Thực hành chặng: Backend & API Automation": {
+  "ten": "Stage Practice: Backend & API Automation",
+  "moTa": "You can do the main work of the \"Backend & API Automation\" stage on your own."
+ },
+ "Backend & API Automation › Kiểm tra chặng: Backend & API Automation": {
+  "ten": "Stage Check: Backend & API Automation",
+  "moTa": "You know which parts of \"Backend & API Automation\" you have mastered and which to revisit."
+ },
+ "Mobile Automation › Appium": {
+  "ten": "Appium",
+  "moTa": "The most popular cross-platform (iOS and Android) automation framework."
+ },
+ "Mobile Automation › Espresso (Android) / XCUITest (iOS)": {
+  "ten": "Espresso (Android) / XCUITest (iOS)",
+  "moTa": "The official native frameworks. Faster than Appium but each runs on only one platform."
+ },
+ "Mobile Automation › Detox cho React Native": {
+  "ten": "Detox for React Native",
+  "moTa": "Detox is an automated E2E framework for React Native. It lets QA simulate real user interactions and verify that the app works correctly on both Android and iOS, without depending on enzyme or snapshot testing."
+ },
+ "Mobile Automation › SwiftTesting cho iOS": {
+  "ten": "SwiftTesting for iOS",
+  "moTa": "Swift Testing is Apple's new-generation testing framework, replacing XCTest in many scenarios. QA needs to know how to write tests with Swift Testing to test native iOS apps effectively and to Apple's standard."
+ },
+ "Mobile Automation › Thực hành chặng: Mobile Automation": {
+  "ten": "Stage Practice: Mobile Automation",
+  "moTa": "You can do the main work of the \"Mobile Automation\" stage on your own."
+ },
+ "Mobile Automation › Kiểm tra chặng: Mobile Automation": {
+  "ten": "Stage Check: Mobile Automation",
+  "moTa": "You know which parts of \"Mobile Automation\" you have mastered and which to revisit."
+ },
+ "Accessibility Testing › AXE / WAVE / Lighthouse": {
+  "ten": "AXE / WAVE / Lighthouse",
+  "moTa": "Tools that automatically scan for accessibility errors (ARIA, contrast, alt text)."
+ },
+ "Accessibility Testing › WAVE Web Accessibility Tool": {
+  "ten": "WAVE Web Accessibility Tool",
+  "moTa": "WAVE is a browser accessibility checker that helps QA quickly spot ARIA errors, missing alt text, poor contrast, and failed WCAG criteria while browsing the web."
+ },
+ "Accessibility Testing › Kiểm thử Accessibility (Accessibility Tests)": {
+  "ten": "Accessibility Testing",
+  "moTa": "Accessibility testing makes sure the application is usable by people with disabilities (visually or hearing impaired). QA checks contrast, ARIA labels, keyboard navigation, and screen reader compatibility against the WCAG 2.1 standard."
+ },
+ "Accessibility Testing › Thực hành chặng: Accessibility Testing": {
+  "ten": "Stage Practice: Accessibility Testing",
+  "moTa": "You can do the main work of the \"Accessibility Testing\" stage on your own."
+ },
+ "Accessibility Testing › Kiểm tra chặng: Accessibility Testing": {
+  "ten": "Stage Check: Accessibility Testing",
+  "moTa": "You know which parts of \"Accessibility Testing\" you have mastered and which to revisit."
+ },
+ "Load & Performance Testing › k6 / JMeter": {
+  "ten": "K6 / JMeter",
+  "moTa": "Measure how much load the system can take: how many concurrent users before it falls over."
+ },
+ "Load & Performance Testing › Gatling / Locust / Artillery": {
+  "ten": "Gatling / Locust / Artillery",
+  "moTa": "Alternative load testing tools. Locust is written in Python; Artillery uses JS and YAML."
+ },
+ "Load & Performance Testing › Load Testing": {
+  "ten": "Load Testing",
+  "moTa": "Load testing simulates a normal number of concurrent users and transactions to confirm the system runs stably under the expected load before release."
+ },
+ "Load & Performance Testing › Performance Testing": {
+  "ten": "Performance Testing",
+  "moTa": "Performance testing measures metrics such as response time, throughput, CPU, and memory under different load conditions, to make sure the application meets its speed SLA."
+ },
+ "Load & Performance Testing › Stress Testing": {
+  "ten": "Stress Testing",
+  "moTa": "Stress testing raises the load beyond normal until the system fails, to find the breaking point, the recovery time, and how the system handles errors under extreme conditions."
+ },
+ "Load & Performance Testing › Lighthouse cho Performance Audit": {
+  "ten": "Lighthouse for Performance Audit",
+  "moTa": "Lighthouse automatically scores a web page on Performance, Accessibility, Best Practices, and SEO. QA uses Lighthouse to spot poor Core Web Vitals, find render-blocking resources, and produce an objective report on page quality."
+ },
+ "Load & Performance Testing › WebPageTest": {
+  "ten": "WebPageTest",
+  "moTa": "WebPageTest lets you test page load speed from many locations and browsers, and shows a waterfall chart, a filmstrip view, and baseline comparison. QA uses it to dig into what slows a page down instead of looking only at the overall score."
+ },
+ "Load & Performance Testing › Gatling": {
+  "ten": "Gatling",
+  "moTa": "Gatling is a powerful load testing tool that uses Scala to write scripts simulating thousands of concurrent users. QA uses Gatling to measure throughput and latency and to find the system's breaking point under heavy load."
+ },
+ "Load & Performance Testing › Locust": {
+  "ten": "Locust",
+  "moTa": "Locust is an open-source load testing tool in Python. You write user simulation scripts in plain Python code with no GUI. QA chooses Locust when the team already knows Python and needs to add load tests to the CI pipeline."
+ },
+ "Load & Performance Testing › Artillery": {
+  "ten": "Artillery",
+  "moTa": "Artillery is a load testing tool built on Node.js that supports HTTP, WebSocket, Socket.io, and gRPC. QA uses it to load test REST APIs and real-time WebSockets and to measure latency under load, with simple YAML syntax."
+ },
+ "Load & Performance Testing › JMeter cho Load Testing chuyên sâu": {
+  "ten": "JMeter for In-Depth Load Testing",
+  "moTa": "Apache JMeter is a powerful enterprise load testing tool. It supports many protocols (HTTP, JDBC, LDAP, JMS), data correlation, distributed testing, and detailed reports. QA uses JMeter for complex load tests of large systems and to feed the results into CI."
+ },
+ "Load & Performance Testing › Vegeta": {
+  "ten": "Vegeta",
+  "moTa": "Vegeta is an HTTP load testing tool written in Go and used from the command line, giving stable results that are easy to integrate into CI. It suits stress testing an API endpoint at high throughput and reporting with plots."
+ },
+ "Load & Performance Testing › Thực hành chặng: Load & Performance Testing": {
+  "ten": "Stage Practice: Load & Performance Testing",
+  "moTa": "You can do the main work of the \"Load & Performance Testing\" stage on your own."
+ },
+ "Load & Performance Testing › Kiểm tra chặng: Load & Performance Testing": {
+  "ten": "Stage Check: Load & Performance Testing",
+  "moTa": "You know which parts of \"Load & Performance Testing\" you have mastered and which to revisit."
+ },
+ "Security Testing › OWASP Top 10 & Vulnerability Scanning": {
+  "ten": "OWASP Top 10 & Vulnerability Scanning",
+  "moTa": "Check for common security vulnerabilities before release."
+ },
+ "Security Testing › Authentication/Authorization Testing": {
+  "ten": "Authentication/Authorization Testing",
+  "moTa": "Check that permissions are correct: user A can't reach user B's data."
+ },
+ "Security Testing › Security Testing Fundamentals": {
+  "ten": "Security Testing Fundamentals",
+  "moTa": "Security testing is the process of finding security vulnerabilities before an attacker exploits them. QA needs to understand the basics, such as the CIA triad (confidentiality, integrity, availability), threat modeling, and vulnerability classification, to assess the risk of each defect."
+ },
+ "Security Testing › Authentication và Authorization Testing": {
+  "ten": "Authentication and Authorization Testing",
+  "moTa": "QA tests authentication vulnerabilities such as brute force, credential stuffing, session hijacking, JWT manipulation, and MFA bypass. Authorization testing focuses on horizontal and vertical privilege escalation and IDOR, to make sure users reach only the resources they are allowed to."
+ },
+ "Security Testing › Vulnerability Scanning": {
+  "ten": "Vulnerability Scanning",
+  "moTa": "Vulnerability scanners such as OWASP ZAP, Nessus, and OpenVAS automatically find known CVEs, server misconfigurations, and outdated services. QA uses a scanner to quickly screen the whole application, then manually confirms false positives and assesses real severity."
+ },
+ "Security Testing › Secrets Management": {
+  "ten": "Secrets Management",
+  "moTa": "Secrets such as API keys, passwords, and tokens cause serious harm if exposed in code or logs. QA needs to know how to find hardcoded secrets with tools like TruffleHog and Gitleaks, check that environment variables are configured correctly in CI, and verify that a vault (HashiCorp Vault, AWS Secrets Manager) is used instead of committing secrets directly."
+ },
+ "Security Testing › OWASP Top 10": {
+  "ten": "OWASP Top 10",
+  "moTa": "The OWASP Top 10 is a list of the 10 most common web vulnerabilities, based on data from millions of applications. QA needs to know each one well (A01 Broken Access Control, A02 Cryptographic Failures, A03 Injection, A04 Insecure Design, A05 Security Misconfiguration, A06 Vulnerable Components, A07 Auth Failures, A08 Data Integrity Failures, A09 Logging Failures, A10 SSRF) so testing is focused and risk is assessed accurately."
+ },
+ "Security Testing › Attack Vectors": {
+  "ten": "Attack Vectors",
+  "moTa": "QA needs to understand how attacks work: SQL injection exploits queries, XSS injects malicious scripts, CSRF tricks a user into an unwanted action, SSRF reaches internal resources, XXE reads system files, and path traversal reaches unauthorized files. Knowing how attacks work helps QA write test cases that find vulnerabilities and confirm fixes."
+ },
+ "Security Testing › Thực hành chặng: Security Testing": {
+  "ten": "Stage Practice: Security Testing",
+  "moTa": "You can do the main work of the \"Security Testing\" stage on your own."
+ },
+ "Security Testing › Kiểm tra chặng: Security Testing": {
+  "ten": "Stage Check: Security Testing",
+  "moTa": "You know which parts of \"Security Testing\" you have mastered and which to revisit."
+ },
+ "CI/CD & Reporting › Chạy test trong CI/CD": {
+  "ten": "Running Tests in CI/CD",
+  "moTa": "GitHub Actions, Jenkins, or GitLab CI: tests run automatically on every push, and a failure blocks the merge."
+ },
+ "CI/CD & Reporting › Test Reporting (Allure/jUnit XML)": {
+  "ten": "Test Reporting (Allure/JUnit XML)",
+  "moTa": "Clear test result reports. They are important for the team and managers to see the state of quality."
+ },
+ "CI/CD & Reporting › Monitoring (Sentry/Datadog)": {
+  "ten": "Monitoring (Sentry/Datadog)",
+  "moTa": "Watch for real errors in production. QA doesn't stop after release."
+ },
+ "CI/CD & Reporting › Reporting": {
+  "ten": "Reporting",
+  "moTa": "Combine test results from many sources (manual, automated, API) into a dashboard or summary report. Clear reports help the team understand product quality at every point in development."
+ },
+ "CI/CD & Reporting › TestRail": {
+  "ten": "TestRail",
+  "moTa": "A tool for managing test cases, tracking test runs, and reporting pass and fail rates by milestone. TestRail helps a QA team organize and report manual testing progress systematically."
+ },
+ "CI/CD & Reporting › Allure": {
+  "ten": "Allure",
+  "moTa": "A framework that builds visual HTML reports from test results (JUnit, TestNG, Pytest, Mocha). Allure groups results by feature, severity, and history trend, so you quickly see the state of the system after each run."
+ },
+ "CI/CD & Reporting › JUnit": {
+  "ten": "JUnit",
+  "moTa": "An industry-standard XML output format (JUnit XML) that most CI servers and test management tools can read. Knowing the structure of a JUnit test report is the foundation for integrating reports into any pipeline."
+ },
+ "CI/CD & Reporting › Monitoring & Logs": {
+  "ten": "Monitoring & Logs",
+  "moTa": "Collect logs from servers, containers, and applications to debug errors and spot problems early. A good logging system helps QA reproduce bugs faster and supports a stable production rollout."
+ },
+ "CI/CD & Reporting › Grafana": {
+  "ten": "Grafana",
+  "moTa": "Connect Prometheus, InfluxDB, and Datadog to draw dashboards that track the system's health, throughput, and error rate. Grafana gives QA and ops teams an overview of application state in staging and production."
+ },
+ "CI/CD & Reporting › New Relic": {
+  "ten": "New Relic",
+  "moTa": "An application performance monitoring (APM) tool that tracks response time, transactions, database queries, and runtime errors. New Relic helps QA find performance bottlenecks and gives data for writing performance test cases."
+ },
+ "CI/CD & Reporting › RunScope": {
+  "ten": "RunScope",
+  "moTa": "Periodically monitors the health and response time of API endpoints and alerts when an endpoint returns errors or is slower than the SLA. RunScope helps QA keep the API stable before users are affected."
+ },
+ "CI/CD & Reporting › Sentry": {
+  "ten": "Sentry",
+  "moTa": "Collects stack traces and error context from production in real time, groups errors by fingerprint, and alerts through Slack or email. Sentry helps QA see users' real errors so they can write suitable regression tests."
+ },
+ "CI/CD & Reporting › Kibana": {
+  "ten": "Kibana",
+  "moTa": "An interface for querying and visualizing logs from Elasticsearch (usually run with the ELK stack). Kibana lets you search logs by time, filter by field, and build visualizations of error trends, which helps QA debug and verify whether a bug is fixed."
+ },
+ "CI/CD & Reporting › Datadog": {
+  "ten": "Datadog",
+  "moTa": "Combines infrastructure monitoring, APM, log management, and alerts in one dashboard. Datadog integrates with most languages and frameworks, so QA and DevOps can watch the whole stack from code to infrastructure."
+ },
+ "CI/CD & Reporting › PagerDuty": {
+  "ten": "PagerDuty",
+  "moTa": "Routes alerts from monitoring tools to the right person, and manages on-call schedules, escalation policies, and post-mortems. PagerDuty helps QA understand the incident response process so they can write test cases for incident handling."
+ },
+ "CI/CD & Reporting › CI / CD": {
+  "ten": "CI / CD",
+  "moTa": "Continuous integration runs tests automatically whenever code changes; continuous delivery or deployment pushes code through the environments automatically. CI/CD reduces manual errors, speeds up feedback, and is the backbone of modern QA automation."
+ },
+ "CI/CD & Reporting › CircleCI": {
+  "ten": "CircleCI",
+  "moTa": "A cloud CI service that runs tests automatically on every commit or pull request, configured through a .circleci/config.yml file. CircleCI supports Docker, parallelism, and caching well, so you can run test suites fast in the cloud without your own server."
+ },
+ "CI/CD & Reporting › Drone": {
+  "ten": "Drone",
+  "moTa": "Open-source CI/CD that integrates deeply with Docker and runs each pipeline in its own container for isolation. Drone is lightweight, configured through .drone.yml, and can be self-hosted on your own server. It suits teams that need control over CI infrastructure."
+ },
+ "CI/CD & Reporting › Jenkins": {
+  "ten": "Jenkins",
+  "moTa": "A self-hosted CI/CD server with thousands of plugins that runs on Windows, Linux, and macOS. Jenkins suits teams that need to control the whole infrastructure, integrate deeply with internal tools, and run tests on many different environments."
+ },
+ "CI/CD & Reporting › Travis CI": {
+  "ten": "Travis CI",
+  "moTa": "Travis CI is a CI service widely used with open-source projects on GitHub. Knowing Travis helps you understand how to define a pipeline in a .travis.yml file and run tests automatically on every commit."
+ },
+ "CI/CD & Reporting › GitLab CI / GitLab Runner": {
+  "ten": "GitLab CI / GitLab Runner",
+  "moTa": "GitLab CI runs pipelines from a .gitlab-ci.yml file right in the repository. With GitLab Runner, you can automate tests across many stages without an external CI server."
+ },
+ "CI/CD & Reporting › Bamboo": {
+  "ten": "Bamboo",
+  "moTa": "Atlassian Bamboo works tightly with Jira and Bitbucket, and suits teams already in the Atlassian ecosystem. Understanding Bamboo helps you set up CI/CD in an enterprise environment."
+ },
+ "CI/CD & Reporting › TeamCity": {
+  "ten": "TeamCity",
+  "moTa": "JetBrains TeamCity supports build matrices, parallel builds, and many kinds of runtimes (Java, .NET, Ruby, and more). Knowing TeamCity helps you set up CI for complex multi-platform projects."
+ },
+ "CI/CD & Reporting › Azure DevOps Pipelines": {
+  "ten": "Azure DevOps Pipelines",
+  "moTa": "Azure DevOps Pipelines supports YAML pipelines, multi-platform builds (Linux, macOS, Windows), containers, and deployment to Azure. It is a popular choice for .NET and cloud-native projects."
+ },
+ "CI/CD & Reporting › Azure DevOps Services": {
+  "ten": "Azure DevOps Services",
+  "moTa": "Azure DevOps provides a full toolchain: Azure Pipelines (CI/CD), Azure Test Plans (manual test management), Boards (backlog), and Artifacts. It suits enterprise projects on the Microsoft ecosystem."
+ },
+ "CI/CD & Reporting › Thực hành chặng: CI/CD & Reporting": {
+  "ten": "Stage Practice: CI/CD & Reporting",
+  "moTa": "You can do the main work of the \"CI/CD & Reporting\" stage on your own."
+ },
+ "CI/CD & Reporting › Kiểm tra chặng: CI/CD & Reporting": {
+  "ten": "Stage Check: CI/CD & Reporting",
+  "moTa": "You know which parts of \"CI/CD & Reporting\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: bộ kiểm thử cho một ứng dụng thật": {
+  "ten": "Project: A Test Suite for a Real Application",
+  "moTa": "You have a test suite and bug reports you can show as evidence of your skills."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

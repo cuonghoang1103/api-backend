@@ -13,6 +13,7 @@ import type { Enrollment } from '@/types';
 import { useTranslation } from '@/context/LocaleContext';
 import { pickLang } from '@/lib/utils';
 import { useTieuDeTab } from '@/hooks/useTieuDeTab';
+import { xepGanNhat } from '@/lib/hocNhanh';
 
 const CHU = {
   en: {
@@ -91,7 +92,7 @@ export default function MyCoursesPage() {
     setLoiTai(false);
     try {
       const res = await coursesApi.getAllMyCourses();
-      setEnrollments(res.data.data || []);
+      setEnrollments(xepGanNhat<Enrollment>(res.data.data || [])); // KH-10: khoá vừa học đứng đầu
     } catch {
       setLoiTai(true); // giữ danh sách đang có: lỗi tạm không được xoá khoá khỏi màn hình
     } finally {
@@ -123,7 +124,7 @@ export default function MyCoursesPage() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -145,7 +146,7 @@ export default function MyCoursesPage() {
           ].map((stat) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
               className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-4 text-center"
@@ -228,8 +229,8 @@ export default function MyCoursesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filtered.map((enrollment, i) => (
-              <MyCourseCard key={enrollment.id} enrollment={enrollment} index={i} />
+            {filtered.map((enrollment) => (
+              <MyCourseCard key={enrollment.id} enrollment={enrollment} />
             ))}
           </div>
         )}

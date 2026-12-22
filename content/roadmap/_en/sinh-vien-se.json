@@ -1,0 +1,256 @@
+{
+ "_": {
+  "ten": "Software Engineering Student: First Year to First Job",
+  "moTa": "A map of a whole software engineering degree: what to learn first, which courses on this site, project and OJT milestones, and two deeper tracks, DevOps and AI. Each stage has a real project and an answer to \"how do I know it's enough?\"."
+ },
+ "_chang": {
+  "1 · Bắt đầu đúng": {
+   "ten": "1 · A Good Start",
+   "tenNgan": "A Good Start"
+  },
+  "2 · Nền lập trình (năm 1)": {
+   "ten": "2 · Programming Foundations (Year 1)",
+   "tenNgan": "Programming Foundations"
+  },
+  "3 · Dữ liệu và giải thuật (năm 1–2)": {
+   "ten": "3 · Data and Algorithms (Years 1–2)",
+   "tenNgan": "Data & Algorithms"
+  },
+  "4 · Web từ đầu tới cuối (năm 2)": {
+   "ten": "4 · The Web, End to End (Year 2)",
+   "tenNgan": "The Web, End to End"
+  },
+  "5 · Làm nhóm và đồ án (năm 2–3)": {
+   "ten": "5 · Teamwork and Capstones (Years 2–3)",
+   "tenNgan": "Teamwork & Capstones"
+  },
+  "6 · Đưa lên chạy thật (năm 3)": {
+   "ten": "6 · Shipping for Real (Year 3)",
+   "tenNgan": "Shipping for Real"
+  },
+  "7 · Hướng đi sâu: chọn một": {
+   "ten": "7 · Going Deep: Pick One Track",
+   "tenNgan": "Pick One Track"
+  },
+  "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng)": {
+   "ten": "8 · Getting Ready for OJT (4–6 Months Ahead)",
+   "tenNgan": "Getting Ready for OJT"
+  },
+  "9 · OJT và sau OJT": {
+   "ten": "9 · OJT and Beyond",
+   "tenNgan": "OJT and Beyond"
+  }
+ },
+ "1 · Bắt đầu đúng › Ngành phần mềm có những việc gì": {
+  "ten": "What Software Jobs Look Like",
+  "moTa": "You can describe each role's work and know which skills you lack."
+ },
+ "1 · Bắt đầu đúng › Dựng máy và thạo đồ nghề": {
+  "ten": "Set up Your Dev Machine",
+  "moTa": "You can set up your machine and run programs from the command line."
+ },
+ "1 · Bắt đầu đúng › Cách học không quên": {
+  "ten": "Learn so It Sticks",
+  "moTa": "You have your own study method and review schedule, measured by what you can recall."
+ },
+ "1 · Bắt đầu đúng › Dự án 1: trang giới thiệu bản thân trên GitHub": {
+  "ten": "Project 1: Your First Public Repo",
+  "moTa": "You have a personal page live on the Internet and your first repo."
+ },
+ "1 · Bắt đầu đúng › Kiểm tra chặng: Bắt đầu đúng": {
+  "ten": "Stage Check: A Good Start",
+  "moTa": "You know which parts of \"A Good Start\" you have mastered and which to revisit."
+ },
+ "2 · Nền lập trình (năm 1) › Biến, điều kiện, vòng lặp, hàm": {
+  "ten": "Core Programming Building Blocks",
+  "moTa": "You can write small programs split into clear functions."
+ },
+ "2 · Nền lập trình (năm 1) › Đọc lỗi và gỡ lỗi từ ngày đầu": {
+  "ten": "Read Errors, Debug Early",
+  "moTa": "You can read error messages and find the line at fault."
+ },
+ "2 · Nền lập trình (năm 1) › Lập trình hướng đối tượng với Java": {
+  "ten": "OOP with Java",
+  "moTa": "You can design a few classes with clear data rules."
+ },
+ "2 · Nền lập trình (năm 1) › Máy tính, hệ điều hành và mạng đủ dùng": {
+  "ten": "Computers, OS and Networks, Just Enough",
+  "moTa": "You can explain what happens between typing an address and seeing the page."
+ },
+ "2 · Nền lập trình (năm 1) › Dự án 2: chương trình quản lý trên dòng lệnh": {
+  "ten": "Project 2: A Console Manager App",
+  "moTa": "You can build a complete program that saves data and survives bad input."
+ },
+ "2 · Nền lập trình (năm 1) › Kiểm tra chặng: Nền lập trình": {
+  "ten": "Stage Check: Programming Foundations",
+  "moTa": "You know which parts of \"Programming Foundations\" you have mastered and which to revisit."
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Độ phức tạp và cấu trúc dữ liệu căn bản": {
+  "ten": "Big-O and Core Data Structures",
+  "moTa": "You can estimate complexity and choose data structures with reasons."
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Luyện giải bài đều đặn": {
+  "ten": "Steady Problem Practice",
+  "moTa": "You have a steady practice rhythm and a notebook of problem types."
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Cơ sở dữ liệu và SQL": {
+  "ten": "Databases and SQL",
+  "moTa": "You can design a small schema and write queries that join several tables."
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Tiếng Anh đọc tài liệu": {
+  "ten": "Read Technical English",
+  "moTa": "You can read English docs and error messages to find answers yourself."
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Dự án 3: ứng dụng có cơ sở dữ liệu thật": {
+  "ten": "Project 3: An App on a Real Database",
+  "moTa": "You can build a database-backed app that others can install and run."
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Kiểm tra chặng: Dữ liệu & giải thuật": {
+  "ten": "Stage Check: Data & Algorithms",
+  "moTa": "You know which parts of \"Data & Algorithms\" you have mastered and which to revisit."
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › HTML, CSS và JavaScript": {
+  "ten": "The Web Platform",
+  "moTa": "You can build a page that reads from an API and handles every state."
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › React và TypeScript": {
+  "ten": "React with TypeScript",
+  "moTa": "You can write a React UI with clear types."
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Backend: chọn Node.js hoặc Spring Boot": {
+  "ten": "Pick One Backend Stack",
+  "moTa": "You can write a REST API with validation and clear errors."
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Đăng nhập và phân quyền": {
+  "ten": "Auth and Access Control",
+  "moTa": "You can add login and permissions, then try to break them."
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Dự án 4: web hoàn chỉnh có đăng nhập": {
+  "ten": "Project 4: A Full-Stack App",
+  "moTa": "You have a live web product that people outside your circle have tried."
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Kiểm tra chặng: Web trọn vẹn": {
+  "ten": "Stage Check: The Web, End to End",
+  "moTa": "You know which parts of \"The Web, End to End\" you have mastered and which to revisit."
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Yêu cầu: làm đúng thứ cần làm": {
+  "ten": "Requirements That Can Be Checked",
+  "moTa": "You can write requirements others can check."
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Git trong nhóm: nhánh, PR, review": {
+  "ten": "Branches, Pull Requests, Review",
+  "moTa": "You can work in a team with branches, pull requests and reviews."
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Chia việc và chạy sprint trên CT Work": {
+  "ten": "Plan and Run Sprints",
+  "moTa": "You can break down and track a real sprint."
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm thử đủ để ngủ ngon": {
+  "ten": "Testing That Earns Trust",
+  "moTa": "You can write tests that catch real bugs in business rules."
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Dự án 5: đồ án nhóm có quy trình": {
+  "ten": "Project 5: A Team Project Done Properly",
+  "moTa": "You and your team can take a product from requirements to a demo."
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm tra chặng: Làm nhóm & đồ án": {
+  "ten": "Stage Check: Teamwork & Capstones",
+  "moTa": "You know which parts of \"Teamwork & Capstones\" you have mastered and which to revisit."
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Linux và dòng lệnh": {
+  "ten": "Linux on the Command Line",
+  "moTa": "You can work on a Linux server and find answers in the logs."
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Docker": {
+  "ten": "Docker",
+  "moTa": "You can package an application so it runs the same everywhere."
+ },
+ "6 · Đưa lên chạy thật (năm 3) › CI/CD với GitHub Actions": {
+  "ten": "CI/CD Pipelines",
+  "moTa": "You can build a pipeline that blocks broken code."
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Triển khai, giám sát, sao lưu": {
+  "ten": "Deploy, Observe, Back Up",
+  "moTa": "You can put a product online, monitor it and roll it back."
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Dự án 6: đường phát hành cho đồ án": {
+  "ten": "Project 6: A Release Pipeline",
+  "moTa": "You have an automated release path that survives a bad build."
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Kiểm tra chặng: Chạy thật": {
+  "ten": "Stage Check: Shipping for Real",
+  "moTa": "You know which parts of \"Shipping for Real\" you have mastered and which to revisit."
+ },
+ "7 · Hướng đi sâu: chọn một › Hướng DevOps và Cloud": {
+  "ten": "DevOps and Cloud Track",
+  "moTa": "You have a one-month DevOps plan tied to your own project."
+ },
+ "7 · Hướng đi sâu: chọn một › Hướng AI ứng dụng": {
+  "ten": "Applied AI Track",
+  "moTa": "You can build a small AI feature with quality metrics."
+ },
+ "7 · Hướng đi sâu: chọn một › Hướng Backend chuyên sâu": {
+  "ten": "Deep Backend Track",
+  "moTa": "You can measure and fix a real performance bottleneck."
+ },
+ "7 · Hướng đi sâu: chọn một › Làm việc cùng AI mà vẫn hiểu": {
+  "ten": "Use AI Without Losing the Skill",
+  "moTa": "You use AI to go faster while staying in control of the code."
+ },
+ "7 · Hướng đi sâu: chọn một › Dự án 7: đào sâu một mảng của đồ án": {
+  "ten": "Project 7: Go Deep on One Part",
+  "moTa": "You have a deep technical story, with numbers, for interviews."
+ },
+ "7 · Hướng đi sâu: chọn một › Kiểm tra chặng: Đi sâu một hướng": {
+  "ten": "Stage Check: Pick One Track",
+  "moTa": "You know which parts of \"Pick One Track\" you have mastered and which to revisit."
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Đọc điều kiện OJT và lập lịch ngược": {
+  "ten": "Plan OJT Backwards",
+  "moTa": "You have an OJT schedule worked back from the real deadline and know what is missing."
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › CV một trang và hồ sơ GitHub": {
+  "ten": "One-Page CV and GitHub Profile",
+  "moTa": "You have a one-page CV and a GitHub profile that match."
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Luyện phỏng vấn kỹ thuật và hành vi": {
+  "ten": "Interview Practice",
+  "moTa": "You can answer concisely with real examples and think aloud while coding."
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Tiếng Anh cho phỏng vấn và công việc": {
+  "ten": "English for Work",
+  "moTa": "You can introduce yourself and a project in English in one minute."
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Dự án 8: nộp 10 đơn có theo dõi": {
+  "ten": "Project 8: Ten Tracked Applications",
+  "moTa": "You can run an internship search with numbers and improve from feedback."
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Kiểm tra chặng: Chuẩn bị OJT": {
+  "ten": "Stage Check: Getting Ready for OJT",
+  "moTa": "You know which parts of \"Getting Ready for OJT\" you have mastered and which to revisit."
+ },
+ "9 · OJT và sau OJT › Tuần đầu ở công ty": {
+  "ten": "Your First Weeks",
+  "moTa": "You can join a new project, ask well and keep work confidential."
+ },
+ "9 · OJT và sau OJT › Đọc và sửa code người khác": {
+  "ten": "Work in Existing Code",
+  "moTa": "You can enter an unfamiliar codebase and safely change one small thing."
+ },
+ "9 · OJT và sau OJT › Đồ án tốt nghiệp gắn với hướng đi": {
+  "ten": "Capstone Aligned with Your Track",
+  "moTa": "You can pick a capstone topic that fits your ability, your users and your career."
+ },
+ "9 · OJT và sau OJT › Nhận việc đầu tiên và kế hoạch 12 tháng": {
+  "ten": "First Job, First Year Plan",
+  "moTa": "You can compare offers and have a first-year growth plan."
+ },
+ "9 · OJT và sau OJT › Dự án 9: hồ sơ tốt nghiệp": {
+  "ten": "Project 9: Your Graduation Portfolio",
+  "moTa": "You have a portfolio that tells three real technical stories."
+ },
+ "9 · OJT và sau OJT › Kiểm tra chặng: OJT & việc làm": {
+  "ten": "Stage Check: OJT and Beyond",
+  "moTa": "You know which parts of \"OJT and Beyond\" you have mastered and which to revisit."
+ }
+}

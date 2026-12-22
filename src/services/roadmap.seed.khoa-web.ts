@@ -120,7 +120,7 @@ const DATA_ENGINEER: SeedRoadmap = {
         resources: [ off('Apache Airflow Docs', 'https://airflow.apache.org/docs/') ] },
       { title: 'Data quality & contracts', kind: 'info', side: 'right', description: 'Kiểm dữ liệu như kiểm code: null, trùng, lệch phân phối; hợp đồng dữ liệu giữa nhóm nguồn và nhóm dùng.',
         resources: [ off('Great Expectations Docs', 'https://docs.greatexpectations.io/') ] },
-      { title: 'Chi phí & quản trị dữ liệu', side: 'left', description: 'Phân quyền, dữ liệu cá nhân (Nghị định 13/2023), chi phí lưu trữ và truy vấn.', link: kh('privacy-data-law'),
+      { title: 'Chi phí & quản trị dữ liệu', side: 'left', description: 'Phân quyền, dữ liệu cá nhân (Luật 91/2025/QH15), chi phí lưu trữ và truy vấn.', link: kh('privacy-data-law'),
         resources: [ art('roadmap.sh — Data Engineer', 'https://roadmap.sh/data-engineer') ] },
     ]},
   ],

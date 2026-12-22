@@ -2316,12 +2316,16 @@
   .ja .barProgress .chipVach { display: none; }
 }
 
+/* Nút đổi giao diện mới / cũ ở cuối trang tổng quan. */
+.nutVoCuoi { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--lh-line); }
+
 /* ═══════════ Trang tổng quan RIÊNG của khoá (CoursePage › `tongQuan`, 22/12/2026) ═══════════
    Trang dùng cả bề ngang: mục lục thành ngăn kéo bên trái ở mọi cỡ màn, gia sư vẫn là cột phải từ 1280px.
    Chỉ khoá truyền `tongQuan` mới có các lớp này. */
 .layout.layoutTrang { gap: 0; padding: 0; grid-template-columns: minmax(0, 1fr); }
 .layoutTrang .toc { display: none; }
 .layoutTrang .article { max-width: none; }
+.layoutTrang .nutVoCuoi { max-width: 1120px; margin: 0 auto; padding: 20px 16px 72px; }
 .tocMan { position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, 0.45); }
 .layoutTrang .tocClose { display: flex; }
 @media (min-width: 640px) {

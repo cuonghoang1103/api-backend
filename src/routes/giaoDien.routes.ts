@@ -5,7 +5,8 @@
  */
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
-import { datGiaoDienWeb, docGiaoDienWeb } from '../services/giaoDien/giaoDienWeb.js';
+import { AppError } from '../middleware/errorHandler.js';
+import { datGiaoDienWeb, docGiaoDienWeb, docVoKhoa } from '../services/giaoDien/giaoDienWeb.js';
 
 const router = Router();
 
@@ -20,10 +21,13 @@ router.get('/', async (_req: Request, res: Response) => {
 router.put('/admin', authenticate, requireAdmin(), async (req: Request, res: Response, next: NextFunction) => {
   try {
     const b = (req.body ?? {}) as Record<string, unknown>;
+    const voKhoa = b.voKhoa === undefined ? undefined : docVoKhoa(b.voKhoa);
+    if (voKhoa === null) throw new AppError('Giao diện khoá học không hợp lệ', 400, 'VALIDATION');
     const v = await datGiaoDienWeb({
       ...(b.chuDeMacDinh !== undefined ? { chuDeMacDinh: b.chuDeMacDinh as never } : {}),
       ...(b.epTatCa !== undefined ? { epTatCa: b.epTatCa === true } : {}),
       ...(b.nenAdmin !== undefined ? { nenAdmin: b.nenAdmin as never } : {}),
+      ...(voKhoa ? { voKhoa } : {}),
     });
     res.json({ success: true, data: v });
   } catch (err) { next(err); }

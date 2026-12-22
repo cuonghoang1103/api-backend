@@ -17,13 +17,15 @@ import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo, type Plan } from './useTienDo';
-import { TongQuanBuoi, KeHoach, dayDone } from './TongQuan';
+import { TongQuanBuoi, dayDone } from './TongQuan';
 import { NhomHocList, NutHocTiep } from './NhomHocList';
 import { xepNhomHoc } from './nhomHoc';
 import { KanjiHost } from './KanjiSheet';
 import { DanhSachVideoBai, VideoBai, VideoTheoMuc, chiaNeo, neoId, veLessonVideo } from './VideoBai';
 import { docTruyVan, ghiTruyVan, laAppDesktop } from './moiTruong';
 import dynamic from 'next/dynamic';
+// Nạp chậm nhưng vẫn dựng ở máy chủ: khoá có trang tổng quan riêng thì không tải.
+const KeHoach = dynamic(() => import('./KeHoach'));
 const GoiGiaSu = dynamic(() => import('./GoiGiaSu'), { ssr: false });
 // Màn chào mỗi ngày (05/10/2026) — tải chậm: chỉ khi hôm nay chưa chào khoá này.
 const ChaoBuoiSang = dynamic(() => import('./ChaoBuoiSang'), { ssr: false });
@@ -76,7 +78,7 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung }: {
+export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo }: {
   course: Course;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
@@ -86,6 +88,8 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   tracNghiem?: ComponentType<{ b: KhoiMcq }> | null;
   /** Lớp CSS đặt lại biến màu --lh-* cho riêng khoá này. Không truyền ⇒ bộ màu chung. */
   khung?: string;
+  /** Nút đổi giao diện mới / cũ của khoá (NutVoGiaoDien) — hiện cuối trang tổng quan và trong ngăn Công cụ. */
+  nutVo?: ReactNode;
 }) {
   const DAYS = course.days;
   const INTRO = course.intro;
@@ -126,6 +130,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   const [phuMo, setPhuMo] = useState<boolean | null>(null);
   /** 🧰 Ngăn Công cụ & tra cứu (mặc định ẩn). */
   const [congCuMo, setCongCuMo] = useState(false);
+  useEffect(() => { setCongCuMo(false); setTocOpen(false); }, [khung]); // vừa đổi giao diện ⇒ đóng ngăn đang mở để thấy trang
   /** Trang tổng quan riêng dùng cả bề ngang: cột mục lục thành ngăn kéo (nút "Mục lục"), gia sư vẫn ở bên phải. */
   const rongTrang = !!tongQuan && view.t === 'plan';
   useEffect(() => {
@@ -450,7 +455,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
     <CourseCtx.Provider value={course}>
     <TutorCtx.Provider value={ctx}>
     <TracNghiemCtx.Provider value={tracNghiem}>
-      <div ref={gocRef} data-khung={khung ? '' : undefined} className={`${s.root} ${khung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
+      <div ref={gocRef} data-khung={khung ? '' : undefined} data-vo-noi={nutVo ? '' : undefined} className={`${s.root} ${khung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
         <div className={s.bar}>
           <div className={s.barInner}>
             <Link href={course.backHref} className={s.iconBtn} aria-label="Quay lại">
@@ -695,6 +700,8 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               />
             )}
 
+            {view.t === 'plan' && nutVo && <div className={s.nutVoCuoi}>{nutVo}</div>}
+
             {view.t === 'sach' && (
               <BanSach course={course} n={view.n} onBack={() => go({ t: 'day', n: view.n })} />
             )}
@@ -826,7 +833,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
         </div>
 
         {/* Thẻ chữ Hán: chạm chữ Hán bất kỳ trong bài (chỉ khoá có dữ liệu chữ Hán). */}
-        <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} />
+        <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} dau={nutVo} />
         {course.kanji && <KanjiHost course={course} />}
 
         {chaoMo && (

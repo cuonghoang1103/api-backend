@@ -9,7 +9,7 @@
   --le: clamp(16px, 4cqw, 44px);
   --rong-ga: 110px;
   container-type: inline-size;
-  padding-bottom: 72px;
+  padding-bottom: 40px;
   color: var(--lh-ink);
   font-family: 'Be Vietnam Pro', var(--font-inter), system-ui, sans-serif;
   font-size: 16px;

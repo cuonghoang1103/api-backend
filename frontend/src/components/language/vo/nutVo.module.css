@@ -1,0 +1,8 @@
+.o { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.o small { font-size: 13px; line-height: 1.45; color: var(--lh-ink-3, inherit); }
+.nut {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--lh-line, currentColor); border-radius: 10px;
+  background: var(--lh-surface, transparent); color: var(--lh-ink, inherit); font-size: 14.5px; font-weight: 600;
+}
+.nut:hover { border-color: var(--lh-accent, currentColor); }
+.nut:focus-visible { outline: 3px solid var(--lh-accent, currentColor); outline-offset: 3px; }

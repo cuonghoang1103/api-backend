@@ -352,7 +352,7 @@ số phòng trong CSDL: trước=3 sau=0  | lệnh xoá server đã chạy: 3
   [Low] 10037 Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) ×9
   [Low] 10010 Cookie No HttpOnly Flag ×9</div>
 <p>Read three things carefully. (1) <strong>No request carried a payload</strong>: baseline keeps its promise of "only observing". (2) All five alert types are <em>passive</em> ones: missing headers, leaked <code>X-Powered-By</code>, cookie. (3) But look at the line about rooms: <strong>all 3 rooms vanished</strong>. The spider saw the <code>Delete room</code> link on every room page and <em>clicked</em> it, because to a spider it is just one more GET link.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — "only observing" does not mean "harmless".</strong> Baseline sends no payloads, but the spider still <em>calls</em> every GET link it sees. If your app changes data with GET (delete, log out, approve an order through a link), baseline changes data too. How to avoid it: (a) changing data must use POST/PUT/DELETE, not GET — an HTTP design rule, and the reason the <code>fixed</code> build only accepts POST; (b) run on a throwaway environment with fake data, so losing it does not matter; (c) tell the scan to skip dangerous paths. A concrete way for the packaged scans: ZAP's baseline documentation says you can add a line to the rules file (the <code>-c</code> file) of the form <code>rule-id&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;regex</code>; for example <code>*&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;.*/admin/delete.*</code> ignores every URL containing <code>/admin/delete</code> for all rules (its own example is <code>.*&#92;.js</code>). Run once and check the scan log to confirm the path was not called. For the desktop app and fine-grained control, look up "Contexts" and the exclusion options in <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">zaproxy.org/docs</a>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — "only observing" does not mean "harmless".</strong> Baseline sends no payloads, but the spider still <em>calls</em> every GET link it sees. If your app changes data with GET (delete, log out, approve an order through a link), baseline changes data too. How to avoid it: (a) changing data must use POST/PUT/DELETE, not GET — an HTTP design rule, and the reason the <code>fixed</code> build only accepts POST; (b) run on a throwaway environment with fake data, so losing it does not matter; (c) tell the scan to skip dangerous paths. A concrete way for the packaged scans: ZAP's baseline documentation says you can add a line to the rules file (the <code>-c</code> file) of the form <code>rule-id&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;regex</code>; for example <code>*&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;.*/admin/delete.*</code> ignores every URL containing <code>/admin/delete</code> for all rules (its own example is <code>.*&#92;.js</code>). Run once and check the scan log to confirm the path was not called. This works for <strong>baseline only</strong>: in the full and API scripts <code>OUTOFSCOPE</code> merely hides the alerts, the requests are still sent, so there you must exclude the path in a context file (<code>-n</code>). For the desktop app and fine-grained control, look up "Contexts" and the exclusion options in <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">zaproxy.org/docs</a>.</p></div>
 
 <h3>Run 2: a full scan attacks</h3>
 <p>Full adds a third step: for every parameter the spider found, send payloads. Save <code>02-full.mjs</code> and run <code>node --no-warnings 02-full.mjs</code>:</p>
@@ -617,14 +617,14 @@ mkdir -p zap-out
 cp zap-rules.tsv zap-out/
 chmod 777 zap-out
 case "$mode" in
-  baseline) script="zap-baseline.py" ;;
-  full) script="zap-full-scan.py" ;;
-  api) script="zap-api-scan.py" ;;
+  baseline) cmd=(zap-baseline.py) ;;
+  full) cmd=(zap-full-scan.py) ;;
+  api) cmd=(zap-api-scan.py -f openapi) ;; # target = URL of openapi.json
   *) echo "unknown mode: $mode" &gt;&amp;2; exit 64 ;;
 esac
 set +e
 docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" "$image" &#92;
-  "$script" -t "$target" -c zap-rules.tsv -r report.html -J report.json
+  "&#36;{cmd[@]}" -t "$target" -c zap-rules.tsv -r report.html -J report.json
 rc=$?
 set -e
 # 0 clean, 1 FAIL, 2 WARN only, 3 other failure
@@ -687,7 +687,7 @@ permissions: {"contents":"read"}
 bước: actions/checkout | Start the app, scan it, stop it | actions/upload-artifact</div>
 <p>Use <code>pull_request</code> (not <code>pull_request_target</code>) for DAST: code from a fork runs with low privileges and no secrets. The <code>upload-artifact</code> step in the example uses the <code>v4</code> tag for brevity; when you ship it, replace it with a full SHA as <a href="/courses/devsecops/learn?lessonSlug=dso-8-2-ghim-action">lesson 8.2</a> teaches.</p>
 <p><strong>Which tool will you meet at work?</strong> The <code>zap-*.py</code> scripts used above are the simplest way to start. ZAP's documentation now points toward the <strong>Automation Framework</strong> (one YAML plan run with <code>zap.sh -cmd -autorun plan.yaml</code>), saying the packaged scans are being migrated to it (not removed). The official GitHub Action <strong>ZAP Baseline Scan</strong> (<code>zaproxy/action-baseline</code>) wraps the same baseline script. Pipelines you inherit will often use one of these; check the current Docker and Automation pages on <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">zaproxy.org/docs</a> before copying, since options change.</p>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitHub runner and does not use Docker):</strong> the workflow above was only syntax-checked by actionlint and read back by js-yaml. On your repository you should see: the <code>dast</code> job runs, the <code>zap-report</code> artifact appears, and the job goes red when the rules file has a matching FAIL. <strong>Done when:</strong> a PR that deliberately adds an XSS flaw turns the job red, and fixing it turns it green.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitHub runner and does not use Docker):</strong> the workflow above was only syntax-checked by actionlint and read back by js-yaml. On your repository you should see: the <code>dast</code> job runs, the <code>zap-report</code> artifact appears, and the job goes red when the rules file has a matching FAIL. <strong>Done when:</strong> you change the <code>10038</code> line in <code>zap-rules.tsv</code> to FAIL, a PR that drops the CSP header turns the job red, and restoring it turns it green. Do not test this job with XSS or SQL injection: <code>40012</code> and <code>40018</code> are <em>active</em> rules and baseline never runs them, so those two FAIL lines only matter in a full or API scan (the nightly job).</p></div>
 
 <h3>The attacker's view: the scanner is a small-scale attacker</h3>
 <p>What ZAP does — following links, probing parameters with payloads — is what attackers do automatically against every address they can reach. What you scan first is what they will meet first; that is why DAST is worth having. But the other side of the coin is <strong>side effects of scanning</strong>. A real incident at cuongthai.com itself, 10/10/2026: running tests/dev on a personal machine with the real R2 key left test junk on the production bucket (98 files cleaned by hand), and one automated run sent real report emails out and caused dozens of bounces to fake addresses. The project's fix was a storage and email "sandbox" whenever the environment is not production. An active scan that presses every button and fills every form is the identical scenario: if the app under scan still holds real keys, ZAP will send real email and write real files. How to prevent it: the throwaway environment uses fake credentials, fake storage, email that only prints to a log, and has no network path to the real thing (built in <a href="/courses/devsecops/learn?lessonSlug=dso-6-2-moi-truong">lesson 6.2</a>).</p>
@@ -1101,7 +1101,7 @@ số phòng trong CSDL: trước=3 sau=0  | lệnh xoá server đã chạy: 3
   [Low] 10037 Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) ×9
   [Low] 10010 Cookie No HttpOnly Flag ×9</div>
 <p>Đọc kỹ ba điều. (1) <strong>Không request nào mang payload</strong>: đúng tinh thần "baseline chỉ quan sát". (2) Cả năm loại cảnh báo đều là loại <em>thụ động</em>: thiếu header, lộ <code>X-Powered-By</code>, cookie. (3) Nhưng nhìn dòng "số phòng": <strong>3 phòng biến mất</strong>. Spider thấy liên kết <code>Xoá phòng</code> trên mỗi trang phòng và <em>bấm</em> nó, vì với spider đó chỉ là một liên kết GET như mọi liên kết khác.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — "chỉ quan sát" không có nghĩa là "vô hại".</strong> Baseline không gửi payload, nhưng spider vẫn <em>gọi</em> mọi liên kết GET nó thấy. Nếu app của bạn đổi dữ liệu bằng GET (xoá, đăng xuất, duyệt đơn qua một đường link), baseline cũng đổi dữ liệu theo. Cách tránh: (a) việc đổi dữ liệu phải dùng POST/PUT/DELETE chứ không phải GET — đây là quy tắc thiết kế HTTP, và là lý do bản <code>fixed</code> của app chỉ nhận POST; (b) chạy trên môi trường tạm với dữ liệu giả để mất cũng không sao; (c) bảo lượt quét bỏ qua các đường nguy hiểm. Một cách cụ thể cho các script đóng gói: tài liệu baseline của ZAP nói bạn có thể thêm vào tệp luật (tệp <code>-c</code>) một dòng dạng <code>mã-luật&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;regex</code>; ví dụ <code>*&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;.*/admin/delete.*</code> bỏ qua mọi URL chứa <code>/admin/delete</code> với mọi luật (ví dụ trong tài liệu là <code>.*&#92;.js</code>). Chạy thử một lần và xem nhật ký quét để chắc đường đó không bị gọi. Với ZAP bản desktop và kiểm soát mịn hơn, tra mục "Contexts" và các tuỳ chọn loại trừ ở <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">zaproxy.org/docs</a>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — "chỉ quan sát" không có nghĩa là "vô hại".</strong> Baseline không gửi payload, nhưng spider vẫn <em>gọi</em> mọi liên kết GET nó thấy. Nếu app của bạn đổi dữ liệu bằng GET (xoá, đăng xuất, duyệt đơn qua một đường link), baseline cũng đổi dữ liệu theo. Cách tránh: (a) việc đổi dữ liệu phải dùng POST/PUT/DELETE chứ không phải GET — đây là quy tắc thiết kế HTTP, và là lý do bản <code>fixed</code> của app chỉ nhận POST; (b) chạy trên môi trường tạm với dữ liệu giả để mất cũng không sao; (c) bảo lượt quét bỏ qua các đường nguy hiểm. Một cách cụ thể cho các script đóng gói: tài liệu baseline của ZAP nói bạn có thể thêm vào tệp luật (tệp <code>-c</code>) một dòng dạng <code>mã-luật&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;regex</code>; ví dụ <code>*&lt;TAB&gt;OUTOFSCOPE&lt;TAB&gt;.*/admin/delete.*</code> bỏ qua mọi URL chứa <code>/admin/delete</code> với mọi luật (ví dụ trong tài liệu là <code>.*&#92;.js</code>). Chạy thử một lần và xem nhật ký quét để chắc đường đó không bị gọi. Cách này <strong>chỉ đúng với baseline</strong>: ở script full và API, <code>OUTOFSCOPE</code> chỉ giấu cảnh báo, request vẫn được gửi, nên phải loại đường đó trong tệp context (<code>-n</code>). Với ZAP bản desktop và kiểm soát mịn hơn, tra mục "Contexts" và các tuỳ chọn loại trừ ở <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">zaproxy.org/docs</a>.</p></div>
 
 <h3>Chạy thử 2: full scan thì tấn công</h3>
 <p>Full thêm bước thứ ba: với mỗi tham số spider tìm được, gửi payload. Lưu <code>02-full.mjs</code>, chạy <code>node --no-warnings 02-full.mjs</code>:</p>
@@ -1366,14 +1366,14 @@ mkdir -p zap-out
 cp zap-rules.tsv zap-out/
 chmod 777 zap-out
 case "$mode" in
-  baseline) script="zap-baseline.py" ;;
-  full) script="zap-full-scan.py" ;;
-  api) script="zap-api-scan.py" ;;
+  baseline) cmd=(zap-baseline.py) ;;
+  full) cmd=(zap-full-scan.py) ;;
+  api) cmd=(zap-api-scan.py -f openapi) ;; # target = URL of openapi.json
   *) echo "unknown mode: $mode" &gt;&amp;2; exit 64 ;;
 esac
 set +e
 docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" "$image" &#92;
-  "$script" -t "$target" -c zap-rules.tsv -r report.html -J report.json
+  "&#36;{cmd[@]}" -t "$target" -c zap-rules.tsv -r report.html -J report.json
 rc=$?
 set -e
 # 0 clean, 1 FAIL, 2 WARN only, 3 other failure
@@ -1436,7 +1436,7 @@ permissions: {"contents":"read"}
 bước: actions/checkout | Start the app, scan it, stop it | actions/upload-artifact</div>
 <p>Dùng <code>pull_request</code> (không phải <code>pull_request_target</code>) cho DAST: mã từ fork chạy với quyền thấp, không có bí mật. Bước <code>upload-artifact</code> trong ví dụ dùng thẻ <code>v4</code> cho gọn; khi đưa lên thật, thay bằng SHA đầy đủ như <a href="/courses/devsecops/learn?lessonSlug=dso-8-2-ghim-action">bài 8.2</a> dạy.</p>
 <p><strong>Ở công ty bạn sẽ gặp công cụ nào?</strong> Các script <code>zap-*.py</code> dùng ở trên là cách đơn giản nhất để bắt đầu. Tài liệu ZAP hiện hướng sang <strong>Automation Framework</strong> (một kế hoạch YAML chạy bằng <code>zap.sh -cmd -autorun plan.yaml</code>) và nói các scan đóng gói đang được chuyển sang đó (không bị gỡ). Action GitHub chính thức <strong>ZAP Baseline Scan</strong> (<code>zaproxy/action-baseline</code>) bọc đúng script baseline. Pipeline bạn tiếp quản thường dùng một trong hai; hãy kiểm các trang Docker và Automation ở <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">zaproxy.org/docs</a> trước khi chép, vì tuỳ chọn hay đổi.</p>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có runner GitHub và không dùng Docker):</strong> workflow trên chỉ được kiểm cú pháp bằng actionlint, và đọc lại bằng js-yaml. Trên repo của bạn, cần thấy: job <code>dast</code> chạy, artifact <code>zap-report</code> xuất hiện, và job đỏ khi tệp luật có FAIL khớp. <strong>Đạt khi:</strong> một PR cố ý thêm lỗi XSS làm job đỏ, sửa lỗi thì xanh.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có runner GitHub và không dùng Docker):</strong> workflow trên chỉ được kiểm cú pháp bằng actionlint, và đọc lại bằng js-yaml. Trên repo của bạn, cần thấy: job <code>dast</code> chạy, artifact <code>zap-report</code> xuất hiện, và job đỏ khi tệp luật có FAIL khớp. <strong>Đạt khi:</strong> bạn đổi dòng <code>10038</code> trong <code>zap-rules.tsv</code> thành FAIL, một PR bỏ header CSP làm job đỏ, trả header lại thì xanh. Đừng thử job này bằng XSS hay SQL injection: <code>40012</code> và <code>40018</code> là luật <em>chủ động</em>, baseline không bao giờ chạy chúng, nên hai dòng FAIL đó chỉ có tác dụng ở lượt full hoặc API (job ban đêm).</p></div>
 
 <h3>Góc kẻ xấu: người quét chính là kẻ tấn công thu nhỏ</h3>
 <p>Những gì ZAP làm — đi theo liên kết, thử tham số bằng payload — là việc kẻ xấu làm tự động trên mọi địa chỉ có thể với tới. Cái bạn quét trước là cái họ sẽ gặp trước; đó là lý do DAST đáng có. Nhưng mặt khác của đồng xu là <strong>tác dụng phụ khi quét</strong>. Sự cố thật của chính cuongthai.com, ngày 10/10/2026: chạy test/dev ở máy cá nhân với khoá R2 thật khiến rác test nằm trên bucket production (phải dọn tay 98 tệp), và một lượt chạy tự động gửi email báo cáo thật ra ngoài, gây hàng chục thư bị trả về tới địa chỉ giả. Cách sửa của dự án là "hộp cát" lưu trữ và email khi không phải production. Một lần quét chủ động bấm mọi nút và điền mọi form là kịch bản y hệt: nếu app đang quét còn cầm khoá thật, ZAP sẽ gửi email thật và ghi file thật. Cách phòng: môi trường tạm dùng thông tin đăng nhập giả, kho lưu trữ giả, email chỉ in ra log, và không có đường mạng tới thứ thật (làm ở <a href="/courses/devsecops/learn?lessonSlug=dso-6-2-moi-truong">bài 6.2</a>).</p>
@@ -2050,7 +2050,7 @@ set -euo pipefail
 port="&#36;{1:?port}"
 node "$(dirname "$0")/../serve.mjs" "$port" 20 &amp;
 app_pid=$!
-# invoked indirectly through the trap
+# shellcheck disable=SC2329  # called indirectly via trap
 cleanup() {
   echo "cleanup: stopping app pid (trap ran)"
   kill "$app_pid" 2&gt;/dev/null || true
@@ -2084,7 +2084,7 @@ console.log(dong(x.stdout + x.stderr));
 console.log(&#96;  job thoát mã &#36;{x.status}; app còn sống sau job? &#36;{await song(20354)}&#96;);
 
 console.log('B. không có trap:');
-const pidFile = &#96;&#36;{D}/../../tmp/dso-6-2-demo.pid&#96;;
+const pidFile = &#96;&#36;{D}/dso-6-2-demo.pid&#96;;
 x = r(['dast-run-notrap.sh', '20355', pidFile]);
 console.log(dong(x.stdout + x.stderr));
 console.log(&#96;  job thoát mã &#36;{x.status}; app còn sống sau job? &#36;{await song(20355)}&#96;);
@@ -2193,6 +2193,40 @@ jobs:
 
 <h3>Let machines check the configuration: actionlint, shellcheck, js-yaml, gitleaks</h3>
 <p>The configuration of an ephemeral environment is code, so it also needs "marking" before it runs. Four tools, all really run on the authoring machine (<code>07-lint.sh</code>, <code>08-yaml.mjs</code>, <code>09-gitleaks.mjs</code>). Install actionlint, shellcheck, jq and gitleaks from each tool's official page (see the links at the end).</p>
+<p>Three files are wrong on purpose so the tools have something to catch. <code>ci/dast-bad.yml</code>:</p>
+<pre><code class="language-yaml">name: dast-bad
+on:
+  pull_request:
+jobs:
+  dast:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Up
+        run: docker compose -p dast-&#36;{{ github.head_ref }} up -d
+      - name: Scan
+        run: ./ci/scan.sh &#36;{{ github.event.pull_request.title }}</code></pre>
+<p><code>ci/scan-bad.sh</code>:</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+project=$1
+cd $WORKDIR
+docker compose -p $project down -v
+rm -rf $WORKDIR/zap-out/*</code></pre>
+<p><code>compose/docker-compose.bad.yml</code>:</p>
+<pre><code class="language-yaml"># BAD VERSION: common mistakes
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_PASSWORD: dast
+    ports:
+      - "5432:5432"
+  app:
+    image: ghcr.io/example/labflow:latest
+    environment:
+      DATABASE_URL: postgres://dast:dast@db:5432/labflow
+    ports:
+      - "3000:3000"</code></pre>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Demo 7: REAL actionlint + shellcheck on the good and the bad versions
 cd "$(dirname "$0")" || exit 1
@@ -2249,7 +2283,7 @@ For more information:
   https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
 mã thoát: 1</div>
 <p>Read three things. <strong>The good workflow passes clean</strong> (exit 0). <strong>The bad workflow trips two script-injection findings</strong> (an attacker names a branch or PR title with shell commands, and <code>&#36;{{ … }}</code> pastes that string straight into <code>run:</code> before the shell runs). The branch name <code>github.head_ref</code> looks harmless when you use it to name a Compose project — exactly this lesson's temptation. The correct way: put the value into the step's environment (<code>env:</code>) and use <code>"$VAR"</code> with quotes; details in <a href="/courses/devsecops/learn?lessonSlug=dso-8-4-tiem-lenh">lesson 8.4</a> and <a href="/courses/github-actions/learn?lessonSlug=ga-14-2-bao-mat-chuoi-cung-ung">GitHub Actions 14.2</a>. <strong>Shellcheck catches four spots</strong> in the bad script: a <code>cd</code> without <code>|| exit</code>, and three unquoted variables — among them <code>rm -rf $WORKDIR/zap-out/*</code>, which with an empty <code>WORKDIR</code> becomes <code>rm -rf /zap-out/*</code>.</p>
-<p>Next, <code>08-yaml.mjs</code> re-reads the YAML files with js-yaml (wrong indentation fails at once) and runs <strong>a home-made check</strong> on the Compose files — not <code>docker compose config</code> — with the four rules mentioned: pinned image versions, ports bound to 127.0.0.1 only, no password written inline, an <code>internal</code> network present. You need <code>npm install js-yaml</code> in <code>lab-dast/</code> to run it.</p>
+<p>Next, <code>08-yaml.mjs</code> re-reads the YAML files with js-yaml (wrong indentation fails at once) and runs <strong>a home-made check</strong> on the Compose files — not <code>docker compose config</code> — with the four rules mentioned: pinned image versions, ports bound to 127.0.0.1 only, no password written inline, an <code>internal</code> network present. You need <code>npm install js-yaml@4</code> in <code>lab-dast/</code> to run it.</p>
 <pre><code class="language-javascript">// Demo 8: re-read the YAML with js-yaml + a self-written check on the Compose files (NOT docker compose config)
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -2295,7 +2329,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 const D = import.meta.dirname;
-const tmp = path.resolve(D, '../../tmp/dso-6-2-gitleaks');
+const tmp = path.resolve(D, 'tmp-gitleaks');
 fs.rmSync(tmp, { recursive: true, force: true });
 fs.mkdirSync(tmp, { recursive: true });
 const gl = (dir) =&gt; spawnSync('gitleaks', ['dir', dir, '--redact', '--no-banner', '--no-color', '-v'], { encoding: 'utf8' });
@@ -2358,7 +2392,7 @@ B. thêm .env.dast có khoá cloud → mã thoát 1; leaks found: 1
 <li>In <code>02-seed.mjs</code> change <code>seed(db)</code> to <code>seed(db, { students: 5 })</code>. Predict the number of users (hint: 2 fixed accounts + the number of students), run again, and confirm the second run still creates no new passwords.</li>
 <li>In <code>05-xac-thuc.mjs</code> change <code>tokenTtlMs: 600</code> to <code>tokenTtlMs: 5000</code>. Run again. Which code does the "after 0.7 seconds" line return, and how many endpoints does part 3 "no re-login" reach? Explain with rule (a) from the lesson.</li>
 <li>Copy <code>ci/dast-bad.yml</code> and <code>ci/scan-bad.sh</code>, run <code>actionlint ci/dast-bad.yml</code> and <code>shellcheck ci/scan-bad.sh</code>. Fix the line <code>docker compose -p dast-…</code>: add <code>env: HEAD_REF: &#36;{{ github.head_ref }}</code> to that step and use <code>"dast-$HEAD_REF"</code>. Run actionlint again: how many errors remain?</li>
-</ol><p><strong>Done when:</strong> you read from your own machine: the second reason of case E (<code>MAIL_DRIVER=smtp</code>), 7 users in exercise 2, code 200 and 7/9 in exercise 3 (the token lives 5 seconds so it does not expire during the run), and actionlint reporting exactly 1 error left (the line using the PR title) in exercise 4. Then explain why the scanner's password must be generated fresh on every run.</p></div>
+</ol><p><strong>Done when:</strong> you read from your own machine: the only reason case E is refused (<code>MAIL_DRIVER=smtp</code>), 7 users in exercise 2, code 200 and 7/9 in exercise 3 (the token lives 5 seconds so it does not expire during the run), and actionlint reporting exactly 1 error left (the line using the PR title) in exercise 4. Then explain why the scanner's password must be generated fresh on every run.</p></div>
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -2970,7 +3004,7 @@ console.log(dong(x.stdout + x.stderr));
 console.log(&#96;  job thoát mã &#36;{x.status}; app còn sống sau job? &#36;{await song(20354)}&#96;);
 
 console.log('B. không có trap:');
-const pidFile = &#96;&#36;{D}/../../tmp/dso-6-2-demo.pid&#96;;
+const pidFile = &#96;&#36;{D}/dso-6-2-demo.pid&#96;;
 x = r(['dast-run-notrap.sh', '20355', pidFile]);
 console.log(dong(x.stdout + x.stderr));
 console.log(&#96;  job thoát mã &#36;{x.status}; app còn sống sau job? &#36;{await song(20355)}&#96;);
@@ -3079,6 +3113,40 @@ jobs:
 
 <h3>Để máy kiểm chính cấu hình: actionlint, shellcheck, js-yaml, gitleaks</h3>
 <p>Cấu hình của môi trường tạm là mã; nên nó cũng cần "kiểm tra bài" trước khi chạy. Bốn công cụ, tất cả đã chạy thật trên máy soạn (<code>07-lint.sh</code>, <code>08-yaml.mjs</code>, <code>09-gitleaks.mjs</code>). Cài actionlint, shellcheck, jq và gitleaks theo trang chính thức của từng công cụ (xem link cuối bài).</p>
+<p>Có ba tệp cố ý sai để máy có cái mà bắt. <code>ci/dast-bad.yml</code>:</p>
+<pre><code class="language-yaml">name: dast-bad
+on:
+  pull_request:
+jobs:
+  dast:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Up
+        run: docker compose -p dast-&#36;{{ github.head_ref }} up -d
+      - name: Scan
+        run: ./ci/scan.sh &#36;{{ github.event.pull_request.title }}</code></pre>
+<p><code>ci/scan-bad.sh</code>:</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+project=$1
+cd $WORKDIR
+docker compose -p $project down -v
+rm -rf $WORKDIR/zap-out/*</code></pre>
+<p><code>compose/docker-compose.bad.yml</code>:</p>
+<pre><code class="language-yaml"># BẢN SAI: các lỗi hay gặp
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_PASSWORD: dast
+    ports:
+      - "5432:5432"
+  app:
+    image: ghcr.io/example/labflow:latest
+    environment:
+      DATABASE_URL: postgres://dast:dast@db:5432/labflow
+    ports:
+      - "3000:3000"</code></pre>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Demo 7: actionlint + shellcheck THẬT trên bản đúng và bản sai
 cd "$(dirname "$0")" || exit 1
@@ -3135,7 +3203,7 @@ For more information:
   https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
 mã thoát: 1</div>
 <p>Đọc ba điều. <strong>Workflow đúng qua sạch</strong> (mã thoát 0). <strong>Workflow sai bị bắt hai lỗi tiêm lệnh</strong> (script injection — kẻ xấu đặt tên nhánh hay tiêu đề PR chứa lệnh shell, và <code>&#36;{{ … }}</code> dán thẳng chuỗi đó vào <code>run:</code> trước khi shell chạy). Tên nhánh <code>github.head_ref</code> trông vô hại khi bạn dùng nó để đặt tên dự án Compose — đúng cám dỗ của bài này. Cách đúng: đưa giá trị vào biến môi trường của bước (<code>env:</code>) rồi dùng <code>"$BIEN"</code> có ngoặc kép; chi tiết ở <a href="/courses/devsecops/learn?lessonSlug=dso-8-4-tiem-lenh">bài 8.4</a> và <a href="/courses/github-actions/learn?lessonSlug=ga-14-2-bao-mat-chuoi-cung-ung">GitHub Actions 14.2</a>. <strong>Shellcheck bắt bốn chỗ</strong> ở script sai: <code>cd</code> không có <code>|| exit</code>, và ba biến không có ngoặc kép — trong đó <code>rm -rf $WORKDIR/zap-out/*</code> với <code>WORKDIR</code> rỗng sẽ thành <code>rm -rf /zap-out/*</code>.</p>
-<p>Tiếp theo, <code>08-yaml.mjs</code> đọc lại các tệp YAML bằng js-yaml (nếu thụt lề sai thì lỗi ngay) và chạy <strong>một bộ kiểm tự viết</strong> trên tệp Compose — không phải <code>docker compose config</code> — với bốn quy tắc đã nêu: ảnh ghim phiên bản, cổng chỉ bind 127.0.0.1, không mật khẩu viết thẳng, có mạng <code>internal</code>. Bạn cần <code>npm install js-yaml</code> trong <code>lab-dast/</code> để chạy.</p>
+<p>Tiếp theo, <code>08-yaml.mjs</code> đọc lại các tệp YAML bằng js-yaml (nếu thụt lề sai thì lỗi ngay) và chạy <strong>một bộ kiểm tự viết</strong> trên tệp Compose — không phải <code>docker compose config</code> — với bốn quy tắc đã nêu: ảnh ghim phiên bản, cổng chỉ bind 127.0.0.1, không mật khẩu viết thẳng, có mạng <code>internal</code>. Bạn cần <code>npm install js-yaml@4</code> trong <code>lab-dast/</code> để chạy.</p>
 <pre><code class="language-javascript">// Demo 8: đọc lại YAML bằng js-yaml + kiểm tự viết trên tệp Compose (KHÔNG phải docker compose config)
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -3181,7 +3249,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 const D = import.meta.dirname;
-const tmp = path.resolve(D, '../../tmp/dso-6-2-gitleaks');
+const tmp = path.resolve(D, 'tmp-gitleaks');
 fs.rmSync(tmp, { recursive: true, force: true });
 fs.mkdirSync(tmp, { recursive: true });
 const gl = (dir) =&gt; spawnSync('gitleaks', ['dir', dir, '--redact', '--no-banner', '--no-color', '-v'], { encoding: 'utf8' });
@@ -3244,7 +3312,7 @@ B. thêm .env.dast có khoá cloud → mã thoát 1; leaks found: 1
 <li>Trong <code>02-seed.mjs</code>, đổi <code>seed(db)</code> thành <code>seed(db, { students: 5 })</code>. Dự đoán số người dùng (gợi ý: 2 tài khoản cố định + số sinh viên), chạy lại, và xác nhận lần 2 vẫn không tạo mật khẩu mới.</li>
 <li>Trong <code>05-xac-thuc.mjs</code>, đổi <code>tokenTtlMs: 600</code> thành <code>tokenTtlMs: 5000</code>. Chạy lại. Dòng "sau 0,7 giây" trả mã nào, và phần 3 "không tự đăng nhập lại" chạm được bao nhiêu endpoint? Giải thích bằng quy tắc (a) trong bài.</li>
 <li>Chép <code>ci/dast-bad.yml</code> và <code>ci/scan-bad.sh</code>, chạy <code>actionlint ci/dast-bad.yml</code> và <code>shellcheck ci/scan-bad.sh</code>. Sửa dòng <code>docker compose -p dast-…</code>: thêm <code>env: HEAD_REF: &#36;{{ github.head_ref }}</code> cho bước đó và dùng <code>"dast-$HEAD_REF"</code>. Chạy lại actionlint: còn mấy lỗi?</li>
-</ol><p><strong>Đạt khi:</strong> bạn đọc từ máy mình: lý do thứ hai của tình huống E (<code>MAIL_DRIVER=smtp</code>), số người dùng 7 ở bài 2, mã 200 và 7/9 ở bài 3 (token sống 5 giây nên không hết hạn trong lúc chạy), và actionlint còn đúng 1 lỗi (dòng dùng tiêu đề PR) ở bài 4. Rồi giải thích vì sao mật khẩu của scanner phải sinh mới mỗi lần chạy.</p></div>
+</ol><p><strong>Đạt khi:</strong> bạn đọc từ máy mình: lý do duy nhất khiến tình huống E bị từ chối (<code>MAIL_DRIVER=smtp</code>), số người dùng 7 ở bài 2, mã 200 và 7/9 ở bài 3 (token sống 5 giây nên không hết hạn trong lúc chạy), và actionlint còn đúng 1 lỗi (dòng dùng tiêu đề PR) ở bài 4. Rồi giải thích vì sao mật khẩu của scanner phải sinh mới mỗi lần chạy.</p></div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
@@ -3463,14 +3531,14 @@ export async function runMatrix(base, cred, { reportFile } = {}) {
 }
 
 // compare via pathToFileURL so it also works on Windows (C:&#92;&#92;… paths contain backslashes)
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const e = process.env;
   const { lines, fails, rows } = await runMatrix(process.argv[2], { a: { email: e.USER_A, password: e.PASS_A }, b: { email: e.USER_B, password: e.PASS_B }, admin: { email: e.ADMIN, password: e.ADMIN_PASS } }, { reportFile: e.REPORT });
   console.log(lines.join('&#92;n'));
   console.log(&#96;&#92;nTổng: &#36;{rows.length} thao tác, &#36;{fails} vi phạm&#96;);
   process.exit(fails ? 1 : 0);
 }</code></pre>
-<p>The last lines (<code>if (import.meta.url === pathToFileURL(process.argv[1]).href)</code>) mean "run the part below only when this file is invoked directly with <code>node authz-matrix.mjs</code>, not when another file <code>import</code>s it". The comparison must go through <code>pathToFileURL</code> because Windows paths look like <code>C:&#92;…</code> (backslashes, a drive letter); comparing with a hand-built <code>file://</code> string makes the condition false and the command finishes <em>printing nothing at all</em>. In Windows PowerShell set variables with <code>$env:USER_A = "…"</code> instead of <code>USER_A=…</code>.</p>
+<p>The last lines (<code>if (import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href)</code>) mean "run the part below only when this file is invoked directly with <code>node authz-matrix.mjs</code>, not when another file <code>import</code>s it". The comparison must go through <code>pathToFileURL</code> because Windows paths look like <code>C:&#92;…</code> (backslashes, a drive letter); comparing with a hand-built <code>file://</code> string makes the condition false and the command finishes <em>printing nothing at all</em>. <code>realpathSync</code> resolves symlinks (on macOS <code>/tmp</code> is one); without it the gate would silently exit 0, the trap from lesson 5.1. In Windows PowerShell set variables with <code>$env:USER_A = "…"</code> instead of <code>USER_A=…</code>.</p>
 <div class="callout warn"><p><strong>The checker's assumptions — your API must match, or you edit the code:</strong></p>
 <ul>
 <li><strong>Login:</strong> <code>POST /api/login</code> with body <code>{"email","password"}</code>, returning JSON with a <code>token</code>; the token goes in <code>Authorization: Bearer …</code>. A different API (path, field names, session cookie) ⇒ edit the <code>login</code> function.</li>
@@ -3717,7 +3785,7 @@ nuclei -validate -t nuclei/
 nuclei -u http://127.0.0.1:8080 -t nuclei/ &#92;
   -V "token_a=$TOKEN_A" -V "token_b=$TOKEN_B" &#92;
   -duc -silent -jsonl -o nuclei-findings.jsonl</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson — this is an EXPECTATION, not output I saw.</strong> The authoring machine has no Nuclei. <strong>Two points I could not check on a real Nuclei, and they decide the result:</strong> (1) whether <code>{{Hostname}}</code> in a raw request carries the port (<code>127.0.0.1:8080</code>); (2) whether the <code>json</code> extractor with <code>.id</code> really puts the id into the internal variable <code>{{bid}}</code> for the second request. If (2) fails, template 1 <em>does not match</em> (the second request sends <code>/api/bookings/{{bid}}</code> unreplaced), so you would see 2 findings, not 3. <strong>How to debug:</strong> add the <code>-debug</code> flag to print every request/response and check the real <code>Host</code> and path sent; if <code>Host</code> is wrong try changing <code>{{Hostname}}</code> to <code>{{Host}}</code> (or use <code>{{BaseURL}}</code> in the path line); if <code>{{bid}}</code> is still literal, compare with the "extractors" docs page. <strong>Expectation if the templates run correctly:</strong> <code>-validate</code> reports no syntax error; against the unpatched app, three findings (<code>high</code>, <code>high</code>, <code>medium</code>), each one JSON line in <code>nuclei-findings.jsonl</code>; against the patched app the file is empty. Flags: <code>-duc</code> disables the update check, <code>-silent</code> prints findings only, <code>-jsonl</code> + <code>-o</code> write to a file. The docs do not state which exit code Nuclei uses on a finding, so the CI script below checks <em>whether the result file has lines</em> instead of trusting the exit code. <strong>Done when:</strong> the unpatched build leaves findings in the file (expect 3), the patched build 0.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson — this is an EXPECTATION, not output I saw.</strong> The authoring machine has no Nuclei. <strong>Two points I could not check on a real Nuclei, and they decide the result:</strong> (1) <code>{{Hostname}}</code> in a raw request must carry the port (<code>127.0.0.1:8080</code>) — the Nuclei docs say it does, while <code>{{Host}}</code> does not; (2) whether the <code>json</code> extractor with <code>.id</code> really puts the id into the internal variable <code>{{bid}}</code> for the second request. If (2) fails, template 1 <em>does not match</em> (the second request sends <code>/api/bookings/{{bid}}</code> unreplaced), so you would see 2 findings, not 3. <strong>How to debug:</strong> add the <code>-debug</code> flag to print every request/response and check the real <code>Host</code> and path sent; if <code>Host</code> is wrong try changing <code>{{Hostname}}</code> to <code>{{Host}}:{{Port}}</code> (or use <code>{{BaseURL}}</code> in the path line); if <code>{{bid}}</code> is still literal, compare with the "extractors" docs page. <strong>Expectation if the templates run correctly:</strong> <code>-validate</code> reports no syntax error; against the unpatched app, three findings (<code>high</code>, <code>high</code>, <code>medium</code>), each one JSON line in <code>nuclei-findings.jsonl</code>; against the patched app the file is empty. Flags: <code>-duc</code> disables the update check, <code>-silent</code> prints findings only, <code>-jsonl</code> + <code>-o</code> write to a file. The docs do not state which exit code Nuclei uses on a finding, so the CI script below checks <em>whether the result file has lines</em> instead of trusting the exit code. <strong>Done when:</strong> the unpatched build leaves findings in the file (expect 3), the patched build 0.</p></div>
 <div class="callout warn"><p><strong>SIMULATION — not Nuclei.</strong> <code>nuclei-sim.mjs</code> reads <em>the three YAML files above</em> with js-yaml and applies a subset of the matchers/extractors docs: raw requests, internal <code>json</code> extractor, <code>status</code> and <code>word</code> matchers, <code>matchers-condition</code>, <code>condition</code>, <code>negative</code>. It <strong>skips</strong> DSL, workflows, interactsh, rate limiting and every protocol except HTTP. It proves only that the <em>logic of the three templates</em> is right against our app — not that real Nuclei accepts the syntax (that is <code>-validate</code>'s job).</p></div>
 <div class="out">MÔ PHỎNG (không phải Nuclei thật) — quy tắc theo https://docs.projectdiscovery.io/templates/reference/matchers.md — bản chưa vá
 [HIT ] [high] labflow-admin-export-open
@@ -3813,7 +3881,9 @@ set -euo pipefail
 # mask the tokens in logs; they are on the command line so visible via ps (low risk on a single-use runner)
 echo "::add-mask::&#36;{TOKEN_A}"
 echo "::add-mask::&#36;{TOKEN_B}"
-nuclei -u "&#36;{BASE_URL}" -t nuclei/ -V "token_a=&#36;{TOKEN_A}" -V "token_b=&#36;{TOKEN_B}" &#92;
+# GitHub runners do not ship nuclei, so run the pinned image
+docker run --rm --network host -v "&#36;{PWD}:/work" -w /work projectdiscovery/nuclei:v3.11.1 &#92;
+  -u "&#36;{BASE_URL}" -t nuclei/ -V "token_a=&#36;{TOKEN_A}" -V "token_b=&#36;{TOKEN_B}" &#92;
   -duc -silent -jsonl -o nuclei-findings.jsonl
 # nuclei writes findings to the file; the gate is red if it has any line
 if [ -s nuclei-findings.jsonl ]; then
@@ -4148,14 +4218,14 @@ export async function runMatrix(base, cred, { reportFile } = {}) {
 }
 
 // So sánh qua pathToFileURL để chạy đúng cả trên Windows (đường dẫn C:&#92;&#92;… có dấu gạch ngược)
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const e = process.env;
   const { lines, fails, rows } = await runMatrix(process.argv[2], { a: { email: e.USER_A, password: e.PASS_A }, b: { email: e.USER_B, password: e.PASS_B }, admin: { email: e.ADMIN, password: e.ADMIN_PASS } }, { reportFile: e.REPORT });
   console.log(lines.join('&#92;n'));
   console.log(&#96;&#92;nTổng: &#36;{rows.length} thao tác, &#36;{fails} vi phạm&#96;);
   process.exit(fails ? 1 : 0);
 }</code></pre>
-<p>Dòng cuối mã (<code>if (import.meta.url === pathToFileURL(process.argv[1]).href)</code>) nghĩa là "chỉ chạy phần dưới khi tệp này được gọi thẳng bằng <code>node authz-matrix.mjs</code>, không chạy khi tệp khác <code>import</code> nó". Phải so qua <code>pathToFileURL</code> vì trên Windows đường dẫn có dạng <code>C:&#92;…</code> (gạch ngược, ổ đĩa); so với chuỗi <code>file://</code> ghép tay thì điều kiện sai và lệnh chạy xong <em>không in gì cả</em>. Trên Windows PowerShell đặt biến bằng <code>$env:USER_A = "…"</code> thay vì <code>USER_A=…</code>.</p>
+<p>Dòng cuối mã (<code>if (import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href)</code>) nghĩa là "chỉ chạy phần dưới khi tệp này được gọi thẳng bằng <code>node authz-matrix.mjs</code>, không chạy khi tệp khác <code>import</code> nó". Phải so qua <code>pathToFileURL</code> vì trên Windows đường dẫn có dạng <code>C:&#92;…</code> (gạch ngược, ổ đĩa); so với chuỗi <code>file://</code> ghép tay thì điều kiện sai và lệnh chạy xong <em>không in gì cả</em>. <code>realpathSync</code> gỡ symlink (trên macOS <code>/tmp</code> là symlink); thiếu nó, cổng sẽ im lặng thoát 0, đúng cái bẫy ở bài 5.1. Trên Windows PowerShell đặt biến bằng <code>$env:USER_A = "…"</code> thay vì <code>USER_A=…</code>.</p>
 <div class="callout warn"><p><strong>Giả định của máy kiểm — API của bạn phải khớp, hoặc bạn sửa mã:</strong></p>
 <ul>
 <li><strong>Đăng nhập:</strong> <code>POST /api/login</code> với thân <code>{"email","password"}</code>, trả JSON có <code>token</code>; token gửi bằng header <code>Authorization: Bearer …</code>. API khác (đường dẫn, tên trường, cookie phiên) ⇒ sửa hàm <code>login</code>.</li>
@@ -4402,7 +4472,7 @@ nuclei -validate -t nuclei/
 nuclei -u http://127.0.0.1:8080 -t nuclei/ &#92;
   -V "token_a=$TOKEN_A" -V "token_b=$TOKEN_B" &#92;
   -duc -silent -jsonl -o nuclei-findings.jsonl</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài — đây là KỲ VỌNG, không phải output đã thấy.</strong> Máy soạn không có Nuclei. <strong>Hai điểm tôi chưa kiểm được trên Nuclei thật, và chúng quyết định kết quả:</strong> (1) biến <code>{{Hostname}}</code> trong request thô có mang cả cổng (<code>127.0.0.1:8080</code>) hay không; (2) extractor <code>json</code> với <code>.id</code> có đưa được id vào biến nội bộ <code>{{bid}}</code> cho request thứ hai hay không. Nếu (2) lỗi thì template 1 <em>không khớp</em> (request thứ hai gửi <code>/api/bookings/{{bid}}</code> chưa được thay), nên số phát hiện sẽ chỉ là 2, không phải 3. <strong>Cách gỡ:</strong> chạy thêm cờ <code>-debug</code> để in từng request/phản hồi và xem <code>Host</code> cùng đường dẫn thật được gửi; nếu <code>Host</code> sai thì thử đổi <code>{{Hostname}}</code> sang <code>{{Host}}</code> (hoặc dùng <code>{{BaseURL}}</code> trong dòng đường dẫn), nếu <code>{{bid}}</code> còn nguyên chữ thì đối chiếu trang "extractors" của tài liệu. <strong>Kỳ vọng nếu template chạy đúng:</strong> <code>-validate</code> không báo lỗi cú pháp; với app chưa vá, ba phát hiện (<code>high</code>, <code>high</code>, <code>medium</code>), mỗi phát hiện một dòng JSON trong <code>nuclei-findings.jsonl</code>; với app đã vá, tệp rỗng. Cờ: <code>-duc</code> tắt kiểm cập nhật, <code>-silent</code> chỉ in phát hiện, <code>-jsonl</code> + <code>-o</code> ghi ra tệp. Tài liệu không nói rõ Nuclei thoát mã nào khi có phát hiện, nên script CI ở dưới kiểm <em>tệp kết quả có dòng không</em> thay vì tin vào mã thoát. <strong>Đạt khi:</strong> bản chưa vá để lại phát hiện trong tệp (kỳ vọng 3), bản đã vá để lại 0.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài — đây là KỲ VỌNG, không phải output đã thấy.</strong> Máy soạn không có Nuclei. <strong>Hai điểm tôi chưa kiểm được trên Nuclei thật, và chúng quyết định kết quả:</strong> (1) biến <code>{{Hostname}}</code> trong request thô phải mang cả cổng (<code>127.0.0.1:8080</code>) — tài liệu Nuclei ghi là có, còn <code>{{Host}}</code> thì không; (2) extractor <code>json</code> với <code>.id</code> có đưa được id vào biến nội bộ <code>{{bid}}</code> cho request thứ hai hay không. Nếu (2) lỗi thì template 1 <em>không khớp</em> (request thứ hai gửi <code>/api/bookings/{{bid}}</code> chưa được thay), nên số phát hiện sẽ chỉ là 2, không phải 3. <strong>Cách gỡ:</strong> chạy thêm cờ <code>-debug</code> để in từng request/phản hồi và xem <code>Host</code> cùng đường dẫn thật được gửi; nếu <code>Host</code> sai thì thử đổi <code>{{Hostname}}</code> sang <code>{{Host}}:{{Port}}</code> (hoặc dùng <code>{{BaseURL}}</code> trong dòng đường dẫn), nếu <code>{{bid}}</code> còn nguyên chữ thì đối chiếu trang "extractors" của tài liệu. <strong>Kỳ vọng nếu template chạy đúng:</strong> <code>-validate</code> không báo lỗi cú pháp; với app chưa vá, ba phát hiện (<code>high</code>, <code>high</code>, <code>medium</code>), mỗi phát hiện một dòng JSON trong <code>nuclei-findings.jsonl</code>; với app đã vá, tệp rỗng. Cờ: <code>-duc</code> tắt kiểm cập nhật, <code>-silent</code> chỉ in phát hiện, <code>-jsonl</code> + <code>-o</code> ghi ra tệp. Tài liệu không nói rõ Nuclei thoát mã nào khi có phát hiện, nên script CI ở dưới kiểm <em>tệp kết quả có dòng không</em> thay vì tin vào mã thoát. <strong>Đạt khi:</strong> bản chưa vá để lại phát hiện trong tệp (kỳ vọng 3), bản đã vá để lại 0.</p></div>
 <div class="callout warn"><p><strong>MÔ PHỎNG — không phải Nuclei.</strong> <code>nuclei-sim.mjs</code> đọc <em>chính ba tệp YAML ở trên</em> bằng js-yaml và áp tập con quy tắc của tài liệu matchers/extractors: request thô, extractor <code>json</code> nội bộ, matcher <code>status</code> và <code>word</code>, <code>matchers-condition</code>, <code>condition</code>, <code>negative</code>. Nó <strong>bỏ qua</strong> DSL, workflow, interactsh, giới hạn tần suất và mọi giao thức ngoài HTTP. Nó chỉ chứng minh rằng <em>logic của ba template</em> đúng trước app của ta — không chứng minh Nuclei thật chấp nhận cú pháp (việc đó là của <code>-validate</code>).</p></div>
 <div class="out">MÔ PHỎNG (không phải Nuclei thật) — quy tắc theo https://docs.projectdiscovery.io/templates/reference/matchers.md — bản chưa vá
 [HIT ] [high] labflow-admin-export-open
@@ -4498,7 +4568,9 @@ set -euo pipefail
 # che token trong log; token nằm trên dòng lệnh nên thấy được qua ps (rủi ro thấp trên runner dùng một lần)
 echo "::add-mask::&#36;{TOKEN_A}"
 echo "::add-mask::&#36;{TOKEN_B}"
-nuclei -u "&#36;{BASE_URL}" -t nuclei/ -V "token_a=&#36;{TOKEN_A}" -V "token_b=&#36;{TOKEN_B}" &#92;
+# runner GitHub không có sẵn nuclei nên chạy bằng ảnh đã ghim phiên bản
+docker run --rm --network host -v "&#36;{PWD}:/work" -w /work projectdiscovery/nuclei:v3.11.1 &#92;
+  -u "&#36;{BASE_URL}" -t nuclei/ -V "token_a=&#36;{TOKEN_A}" -V "token_b=&#36;{TOKEN_B}" &#92;
   -duc -silent -jsonl -o nuclei-findings.jsonl
 # nuclei in kết quả ra tệp; cổng đỏ nếu tệp có dòng
 if [ -s nuclei-findings.jsonl ]; then
@@ -5153,7 +5225,7 @@ số bước: 3 | bước cuối chạy: node 04-gate.mjs</div>
 ]</code></pre>
 <pre><code class="language-javascript">// Demo 7: turn a (FICTIONAL) pentest report into a work list: which finding already has an automated test, which is still human work.
 import fs from 'node:fs';
-const here = new URL('.', import.meta.url).pathname;
+const here = import.meta.dirname + '/';
 const findings = JSON.parse(fs.readFileSync(here + 'bao-cao-mau.json', 'utf8'));
 const covered = new Set([...fs.readFileSync(here + 'flow-test.mjs', 'utf8').matchAll(/^&#92;s*&#92;/&#92;/ (R&#92;d):/gm)].map((m) =&gt; m[1]));
 console.log(&#96;luật có test tự động trong flow-test.mjs: &#36;{[...covered].join(' ')}&#96;);
@@ -5211,7 +5283,7 @@ tóm tắt: 4/6 phát hiện đã thành test hồi quy; 2 còn cần viết tes
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Create <code>logic-lab/</code> as in the <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab setup lesson</a>, and copy <code>app/labflow-logic.mjs</code>, <code>flow-test.mjs</code>, <code>03-flow.mjs</code> from the lesson. Run <code>node 03-flow.mjs</code>: the unpatched build must report violations (R1 above 2 bookings, 8 R2 cells, R3, R4), the patched build 0.</li>
+<li>Create <code>logic-lab/</code> as in the <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab setup lesson</a>, and copy <code>app/labflow-logic.mjs</code>, <code>flow-test.mjs</code>, <code>03-flow.mjs</code>, <code>07-bao-cao.mjs</code> and <code>bao-cao-mau.json</code> from the lesson. Run <code>node 03-flow.mjs</code>: the unpatched build must report violations (R1 above 2 bookings, 8 R2 cells, R3, R4), the patched build 0.</li>
 <li>Add rule <strong>R5: two people may not book the same room in the same time slot</strong>. In <code>flowTests</code> (<code>flow-test.mjs</code>) also log in <code>binh@example.test</code>, let binh book <code>roomId: 4, slot: 10</code>, then <code>admin@example.test</code> books exactly that room and slot; expect the second to return <code>409</code>. Add a <code>// R5:</code> comment line so <code>07-bao-cao.mjs</code> recognizes the rule.</li>
 <li>Run again: the R5 test must be <strong>red on both builds</strong> (the app has no such rule yet). Then patch <code>createBooking</code> — for the <code>fixed</code> build only — by refusing when a non-cancelled booking for the same room and slot already exists.</li>
 <li>Thinking question: if binh and admin book <em>at the same time</em>, is the sample app's per-user lock enough? (Hint: two different people use two different locks.) Add a parallel test for R5. Do not simply swap the per-person lock for one keyed by <code>room:slot</code>: R1 (at most 2 bookings per person, checked per person) would then race again, because two requests from the same person for different rooms/slots are no longer serialized. Keep <strong>both</strong> locks (always acquired in one fixed order, e.g. the person lock first, then the <code>room:slot</code> lock, to avoid deadlock), or use a single shared lock around all of <code>createBooking</code> in the sample app. The real-world way: a <code>UNIQUE (room_id, slot)</code> constraint in the database for R5, plus a lock/transaction per person for R1.</li>
@@ -5729,7 +5801,7 @@ số bước: 3 | bước cuối chạy: node 04-gate.mjs</div>
 ]</code></pre>
 <pre><code class="language-javascript">// Demo 7: biến báo cáo pentest (HƯ CẤU) thành danh sách việc: lỗi nào đã có test tự động, lỗi nào còn là việc của con người.
 import fs from 'node:fs';
-const here = new URL('.', import.meta.url).pathname;
+const here = import.meta.dirname + '/';
 const findings = JSON.parse(fs.readFileSync(here + 'bao-cao-mau.json', 'utf8'));
 const covered = new Set([...fs.readFileSync(here + 'flow-test.mjs', 'utf8').matchAll(/^&#92;s*&#92;/&#92;/ (R&#92;d):/gm)].map((m) =&gt; m[1]));
 console.log(&#96;luật có test tự động trong flow-test.mjs: &#36;{[...covered].join(' ')}&#96;);
@@ -5787,7 +5859,7 @@ tóm tắt: 4/6 phát hiện đã thành test hồi quy; 2 còn cần viết tes
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Dựng thư mục <code>logic-lab/</code> theo <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài dựng lab</a>, chép các tệp <code>app/labflow-logic.mjs</code>, <code>flow-test.mjs</code>, <code>03-flow.mjs</code> từ bài. Chạy <code>node 03-flow.mjs</code>: bản chưa vá phải báo vi phạm (R1 nhiều hơn 2 lượt, 8 ô R2, R3, R4), bản đã vá báo 0.</li>
+<li>Dựng thư mục <code>logic-lab/</code> theo <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài dựng lab</a>, chép các tệp <code>app/labflow-logic.mjs</code>, <code>flow-test.mjs</code>, <code>03-flow.mjs</code>, <code>07-bao-cao.mjs</code>, <code>bao-cao-mau.json</code> từ bài. Chạy <code>node 03-flow.mjs</code>: bản chưa vá phải báo vi phạm (R1 nhiều hơn 2 lượt, 8 ô R2, R3, R4), bản đã vá báo 0.</li>
 <li>Thêm luật <strong>R5: hai người không được đặt cùng một phòng cùng một khung giờ</strong>. Trong <code>flowTests</code> (<code>flow-test.mjs</code>) đăng nhập thêm <code>binh@example.test</code> rồi để binh đặt <code>roomId: 4, slot: 10</code>, sau đó <code>admin@example.test</code> đặt đúng phòng và giờ đó; kỳ vọng lần hai trả <code>409</code>. Thêm dòng chú thích <code>// R5:</code> để <code>07-bao-cao.mjs</code> nhận ra luật.</li>
 <li>Chạy lại: test R5 phải <strong>đỏ trên cả hai bản</strong> (app chưa có luật này). Rồi vá trong <code>createBooking</code> — chỉ cho bản <code>fixed</code> — bằng cách từ chối khi đã có lượt đặt chưa huỷ cùng phòng và slot.</li>
 <li>Câu hỏi suy nghĩ: nếu binh và admin đặt <em>đồng thời</em>, khoá theo người dùng của app mẫu có đủ không? (Gợi ý: hai người khác nhau dùng hai khoá khác nhau.) Viết thêm test song song cho R5. Đừng thay hẳn khoá theo người bằng khoá theo <code>phòng:slot</code>: khi đó R1 (tối đa 2 lượt mỗi người, kiểm theo người) lại đua được, vì hai request cùng một người nhưng khác phòng/khung giờ không còn bị tuần tự hoá. Hãy giữ <strong>cả hai</strong> khoá (luôn lấy theo một thứ tự cố định, ví dụ khoá người trước rồi khoá <code>phòng:slot</code>, để khỏi deadlock), hoặc dùng một khoá chung cho toàn bộ <code>createBooking</code> ở app mẫu. Hướng làm thật: đặt ràng buộc <code>UNIQUE (room_id, slot)</code> trong CSDL cho R5 và khoá/giao dịch theo người cho R1.</li>
@@ -6616,7 +6688,7 @@ jobs:
         working-directory: runtime-lab
         env:
           BUILD: fixed
-        run: node 05-gate.mjs</code></pre>
+        run: mkdir -p tmp &amp;&amp; node 05-gate.mjs # git does not keep the empty tmp/ folder</code></pre>
 <div class="out">$ shellcheck 05-gate.sh
 shellcheck: sạch
 $ actionlint ci/iast-gate.yml
@@ -6639,7 +6711,7 @@ services:
     environment:
       NODE_OPTIONS: "--require /opt/agent/mini-agent.cjs"
       AGENT_MODE: "rasp-monitor"
-      AGENT_REPORT: "/var/log/agent/report.jsonl"
+      AGENT_REPORT: "/tmp/agent-report.jsonl"
     volumes:
       - ./agent:/opt/agent:ro</code></pre>
 <p>For a Java application (Spring Boot, which you are also learning), the same idea is a JVM flag, for example <code>JAVA_TOOL_OPTIONS=-javaagent:/opt/agent/agent.jar</code> (the jar's name comes from the product):</p>
@@ -7503,7 +7575,7 @@ jobs:
         working-directory: runtime-lab
         env:
           BUILD: fixed
-        run: node 05-gate.mjs</code></pre>
+        run: mkdir -p tmp &amp;&amp; node 05-gate.mjs # git does not keep the empty tmp/ folder</code></pre>
 <div class="out">$ shellcheck 05-gate.sh
 shellcheck: sạch
 $ actionlint ci/iast-gate.yml
@@ -7526,7 +7598,7 @@ services:
     environment:
       NODE_OPTIONS: "--require /opt/agent/mini-agent.cjs"
       AGENT_MODE: "rasp-monitor"
-      AGENT_REPORT: "/var/log/agent/report.jsonl"
+      AGENT_REPORT: "/tmp/agent-report.jsonl"
     volumes:
       - ./agent:/opt/agent:ro</code></pre>
 <p>Với một ứng dụng Java (Spring Boot, bạn đang học thêm), cùng ý tưởng là cờ JVM, ví dụ <code>JAVA_TOOL_OPTIONS=-javaagent:/opt/agent/agent.jar</code> (tên tệp jar do sản phẩm cung cấp):</p>
@@ -7629,7 +7701,7 @@ services:
 <span class="eyebrow">Chapter 6 · Lesson 6.6 · 🧪 Lab 6 + 🛠 Project milestone 6</span>
 <h2>One DAST gate for LabFlow: scan the running app, check authorization, and fail closed</h2>
 <p class="lead">The five lessons before this one taught the pieces: scan a running app (ZAP), build a temporary environment, check authorization with two accounts, see where scanners are blind, and look inside the app. This lab makes you assemble them into ONE gate for pull requests: read two reports, answer “pass, block, or not enough evidence”, then fix the bugs one group at a time and scan again until it is clean. At the end you repeat the work on your own project topic.</p>
-<p>Plan one long evening or two short ones. You need Node.js 22.13 or newer (the sample app uses <code>node:sqlite</code>; older versions need an experimental flag, and Node 22 may print an “ExperimentalWarning” line about SQLite, which you can ignore), Git, and a bash-style terminal (macOS, Linux, or WSL2 on Windows). You need the <code>js-yaml</code> package, version 4, installed in your <code>dso-lab</code> folder as in <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab setup lesson 0.1</a>. The lab needs no Docker and no network. The output boxes were measured on the authoring machine (macOS arm64, Node 26.8.1, actionlint 1.7.12, ShellCheck 0.11.0, bash). Your machine will differ in busy ports, paths and the order of a few lines.</p>
+<p>Plan one long evening or two short ones. You need Node.js 22.13 or newer (the sample app uses <code>node:sqlite</code>; older versions need an experimental flag, and Node 22 may print an “ExperimentalWarning” line about SQLite, which you can ignore), Git, and a bash-style terminal (macOS, Linux, or WSL2 on Windows). You need the <code>js-yaml</code> package, version 4, installed in the <code>dso-lab</code> folder you made in <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab setup lesson 0.1</a>: that lesson does not install it, so run <code>cd dso-lab &amp;&amp; npm install js-yaml@4.2.0</code> if you have not done so in lesson 5.5. The lab needs no Docker and no network. The output boxes were measured on the authoring machine (macOS arm64, Node 26.8.1, actionlint 1.7.12, ShellCheck 0.11.0, bash). Your machine will differ in busy ports, paths and the order of a few lines.</p>
 <div class="callout warn"><p><strong>Three things to know before you type the first command.</strong> (1) Every “attack” in this lab targets only an app you build yourself, listening on <code>127.0.0.1</code>, on a port from 20350 to 20399. The lab scanner also has its own <em>scope fence</em>: any other address is refused before the first request is sent. In real life, scan only your own systems or systems you have written permission to scan. (2) <code>mini-dast.mjs</code> is a <strong>SIMULATION written for this lab</strong>, NOT OWASP ZAP; it keeps the idea “observe responses + send a few probe payloads” and drops almost everything else (a real spider, hundreds of rules, multi-role login). The rule names <code>DAST-SQLI</code>, <code>DAST-XSS</code>… are the lab’s own. (3) The accounts <code>ann</code> and <code>bao</code> and their passwords are invented data for the temporary environment; so are <code>ngoai-le.json</code> and every report.</p></div>
 
 <h3>Scenario: “the DAST job was green for a month, so why did the client still find bugs?”</h3>
@@ -7679,8 +7751,9 @@ services:
 <h3>Starter code 1: the app with bugs</h3>
 <p>Create the folders, then copy each file. Keep the exact names and paths, because later files <code>import</code> each other:</p>
 <pre><code class="language-bash">cd dso-lab
-mkdir -p lab6/app lab6/scan lab6/khoi-dau lab6/loi-giai lab6/ci lab6/bao-cao
+mkdir -p lab6/app lab6/scan lab6/khoi-dau lab6/cua-toi lab6/loi-giai lab6/ci lab6/bao-cao
 cd lab6</code></pre>
+<p>Where the files without a “save as” line go, in order of appearance, all inside <code>lab6/</code>: <code>app/iot.mjs</code>, <code>lib.mjs</code>, <code>serve.mjs</code>, <code>scan/mini-dast.mjs</code>, <code>scan/authz.mjs</code>, <code>02-quet.mjs</code>, <code>policy.json</code>, <code>khoi-dau/gate.mjs</code>, <code>gate-cli.mjs</code>, <code>cham.mjs</code>, <code>loi-giai/flow-test.mjs</code>, <code>07-luong.mjs</code>, <code>ci/run-dast.sh</code>, <code>ci/dast-gate.yml</code>, <code>10-yaml.mjs</code>.</p>
 <p>The first file is the app. It is an API that serves sensor readings for lab rooms (one piece of LabFlow: collecting IoT data). Seven things can go wrong; each has a “fix flag” you turn on later, so the app is both the practice target and the fixed version. It listens on <code>127.0.0.1</code> only. The code marks only <em>two</em> places with a comment containing <code>BUG</code> (SQL injection and the leaked stack trace). The other five (IDOR, XSS, headers, cookie, calibration offset) carry no comment: find them yourself by reading the code and matching it against the list of seven fix flags below:</p>
 <pre><code class="language-javascript">// LabFlow IoT mini: an API that serves lab sensor readings. It has bugs ON PURPOSE so we can scan it. Listens on 127.0.0.1 only.
 // Each bug has a "fix flag" in the fixes parameter: turn the flag on =&gt; the bug is gone. Uses node:sqlite (Node 22.13+).
@@ -8096,7 +8169,7 @@ export function evaluate({ scan, authz, policy, waivers, today }) {
   }
   return { code: blocked.length ? 1 : 0, blocked, warned, waived, notes: [], undecided: [] };
 }</code></pre>
-<p>A small wrapper, <code>gate-cli.mjs</code>, turns the function into a command: it reads the files, calls <code>evaluate</code>, prints the result and exits with the right code. It defaults to the reference gate; point it at yours with <code>--gate cua-toi/gate.mjs</code>. The key detail: <em>every file-read error</em> becomes <code>null</code> (missing), never “clean”:</p>
+<p>A small wrapper, <code>gate-cli.mjs</code>, turns the function into a command: it reads the files, calls <code>evaluate</code>, prints the result and exits with the right code. It defaults to the reference gate (<code>loi-giai/gate.mjs</code>); point it at yours with <code>--gate cua-toi/gate.mjs</code>. The scripts <code>06-vong.mjs</code>, <code>07-luong.mjs</code> and <code>08-dong.mjs</code> below do not pass <code>--gate</code>, so to test <em>your</em> gate add <code>'--gate', 'cua-toi/gate.mjs'</code> to the argument array that starts with <code>'gate-cli.mjs'</code> in each of them. The key detail: <em>every file-read error</em> becomes <code>null</code> (missing), never “clean”:</p>
 <pre><code class="language-javascript">// Usage: node gate-cli.mjs --scan s.json --authz a.json [--policy policy.json] [--waivers w.json] --today YYYY-MM-DD [--gate path-to-gate.mjs]
 // Exit code: 0 pass, 1 block, 2 not enough evidence. Any file-read error becomes "missing" (null), never "clean".
 import fs from 'node:fs';
@@ -8859,7 +8932,7 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
 <span class="eyebrow">Chương 6 · Bài 6.6 · 🧪 Lab 6 + 🛠 Mốc dự án 6</span>
 <h2>Một cổng DAST cho LabFlow: quét app đang chạy, kiểm phân quyền, và hỏng thì đóng</h2>
 <p class="lead">Năm bài trước của chương dạy từng mảnh: quét app đang chạy (ZAP), dựng môi trường tạm, kiểm phân quyền bằng hai tài khoản, nhìn ra chỗ máy quét mù, và nhìn vào bên trong app. Lab này bắt bạn ráp các mảnh đó thành MỘT cổng cho pull request: đọc hai báo cáo, trả lời “cho qua, chặn, hay chưa đủ bằng chứng”, rồi vá từng lỗi và quét lại cho tới khi sạch. Cuối lab, bạn làm lại việc đó trên đề tài của mình.</p>
-<p>Dành một buổi tối dài hoặc hai buổi ngắn. Cần Node.js 22.13 trở lên (app mẫu dùng <code>node:sqlite</code>; bản cũ hơn cần thêm cờ thử nghiệm, và Node 22 có thể in một dòng cảnh báo “ExperimentalWarning” về SQLite, bỏ qua được), Git, và cửa sổ dòng lệnh kiểu bash (macOS, Linux, hoặc WSL2 trên Windows). Cần gói <code>js-yaml</code> bản 4 đã cài ở thư mục <code>dso-lab</code> theo <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài dựng lab 0.1</a>. Phần lab không cần Docker và không cần mạng. Các ô kết quả là output đo trên máy soạn (macOS arm64, Node 26.8.1, actionlint 1.7.12, ShellCheck 0.11.0, bash). Máy bạn sẽ khác ở số cổng bận, đường dẫn và thứ tự dòng trong vài chỗ.</p>
+<p>Dành một buổi tối dài hoặc hai buổi ngắn. Cần Node.js 22.13 trở lên (app mẫu dùng <code>node:sqlite</code>; bản cũ hơn cần thêm cờ thử nghiệm, và Node 22 có thể in một dòng cảnh báo “ExperimentalWarning” về SQLite, bỏ qua được), Git, và cửa sổ dòng lệnh kiểu bash (macOS, Linux, hoặc WSL2 trên Windows). Cần gói <code>js-yaml</code> bản 4 cài trong thư mục <code>dso-lab</code> đã tạo ở <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài dựng lab 0.1</a>: bài đó chưa cài gói này, nên nếu chưa làm ở bài 5.5 thì hãy chạy <code>cd dso-lab &amp;&amp; npm install js-yaml@4.2.0</code>. Phần lab không cần Docker và không cần mạng. Các ô kết quả là output đo trên máy soạn (macOS arm64, Node 26.8.1, actionlint 1.7.12, ShellCheck 0.11.0, bash). Máy bạn sẽ khác ở số cổng bận, đường dẫn và thứ tự dòng trong vài chỗ.</p>
 <div class="callout warn"><p><strong>Ba điều cần biết trước khi gõ lệnh đầu tiên.</strong> (1) Mọi cuộc “tấn công” trong lab chỉ nhắm vào app do bạn tự dựng, nghe ở <code>127.0.0.1</code>, cổng trong dải 20350–20399. Máy quét của lab còn có <em>hàng rào phạm vi</em> riêng: địa chỉ khác bị từ chối trước khi gửi request đầu tiên. Ngoài đời, chỉ quét hệ thống của bạn hoặc hệ thống bạn có văn bản cho phép. (2) <code>mini-dast.mjs</code> là <strong>MÔ PHỎNG tự viết</strong>, KHÔNG phải OWASP ZAP; nó giữ ý “quan sát phản hồi + gửi vài tải thử” và bỏ gần hết phần còn lại (spider thật, hàng trăm luật, đăng nhập nhiều vai). Tên luật <code>DAST-SQLI</code>, <code>DAST-XSS</code>… do lab đặt. (3) Tài khoản <code>ann</code>, <code>bao</code> và mật khẩu của chúng là dữ liệu bịa cho môi trường tạm; <code>ngoai-le.json</code> và mọi báo cáo cũng vậy.</p></div>
 
 <h3>Bối cảnh: “job DAST xanh cả tháng, sao khách vẫn tìm ra lỗi?”</h3>
@@ -8909,8 +8982,9 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
 <h3>Mã khởi đầu 1: app có lỗi</h3>
 <p>Tạo các thư mục rồi chép từng tệp. Giữ đúng tên và đường dẫn, vì các tệp sau <code>import</code> lẫn nhau:</p>
 <pre><code class="language-bash">cd dso-lab
-mkdir -p lab6/app lab6/scan lab6/khoi-dau lab6/loi-giai lab6/ci lab6/bao-cao
+mkdir -p lab6/app lab6/scan lab6/khoi-dau lab6/cua-toi lab6/loi-giai lab6/ci lab6/bao-cao
 cd lab6</code></pre>
+<p>Các tệp không có dòng “lưu thành” thì đặt như sau, theo thứ tự xuất hiện, tất cả nằm trong <code>lab6/</code>: <code>app/iot.mjs</code>, <code>lib.mjs</code>, <code>serve.mjs</code>, <code>scan/mini-dast.mjs</code>, <code>scan/authz.mjs</code>, <code>02-quet.mjs</code>, <code>policy.json</code>, <code>khoi-dau/gate.mjs</code>, <code>gate-cli.mjs</code>, <code>cham.mjs</code>, <code>loi-giai/flow-test.mjs</code>, <code>07-luong.mjs</code>, <code>ci/run-dast.sh</code>, <code>ci/dast-gate.yml</code>, <code>10-yaml.mjs</code>.</p>
 <p>Tệp đầu tiên là app. Nó là API đọc số liệu cảm biến cho phòng lab (một mảnh của LabFlow: thu dữ liệu IoT). Có bảy chỗ có thể sai; mỗi chỗ có một “cờ vá” để bật sau, nên app vừa là bia tập vừa là bản đã vá. Chỉ nghe <code>127.0.0.1</code>. Mã chỉ đánh dấu sẵn <em>hai</em> chỗ bằng chú thích có chữ <code>LỖI</code> (SQL injection và lộ stack trace). Năm chỗ còn lại (IDOR, XSS, header, cookie, offset hiệu chuẩn) không có chú thích nào: hãy tự tìm bằng cách đọc mã và đối chiếu với danh sách bảy cờ vá ở dưới:</p>
 <pre><code class="language-javascript">// LabFlow IoT mini: API đọc số liệu cảm biến phòng lab. CỐ Ý có lỗi để quét. Chỉ nghe 127.0.0.1.
 // Mỗi lỗi có một "cờ vá" trong tham số fixes: bật cờ =&gt; lỗi biến mất. Dùng node:sqlite (Node 22.13+).
@@ -9326,7 +9400,7 @@ export function evaluate({ scan, authz, policy, waivers, today }) {
   }
   return { code: blocked.length ? 1 : 0, blocked, warned, waived, notes: [], undecided: [] };
 }</code></pre>
-<p>Một lớp bọc nhỏ, <code>gate-cli.mjs</code>, biến hàm thành lệnh: đọc các tệp, gọi <code>evaluate</code>, in kết quả và thoát bằng đúng mã. Nó mặc định dùng cổng lời giải; bạn chỉ vào cổng của mình bằng <code>--gate cua-toi/gate.mjs</code>. Chi tiết quan trọng: <em>mọi lỗi đọc tệp</em> thành <code>null</code> (thiếu), không bao giờ thành “sạch”:</p>
+<p>Một lớp bọc nhỏ, <code>gate-cli.mjs</code>, biến hàm thành lệnh: đọc các tệp, gọi <code>evaluate</code>, in kết quả và thoát bằng đúng mã. Nó mặc định dùng cổng lời giải (<code>loi-giai/gate.mjs</code>); bạn chỉ vào cổng của mình bằng <code>--gate cua-toi/gate.mjs</code>. Các script <code>06-vong.mjs</code>, <code>07-luong.mjs</code> và <code>08-dong.mjs</code> bên dưới không truyền <code>--gate</code>, nên muốn thử cổng <em>của bạn</em> thì thêm <code>'--gate', 'cua-toi/gate.mjs'</code> vào mảng đối số bắt đầu bằng <code>'gate-cli.mjs'</code> trong từng tệp. Chi tiết quan trọng: <em>mọi lỗi đọc tệp</em> thành <code>null</code> (thiếu), không bao giờ thành “sạch”:</p>
 <pre><code class="language-javascript">// Dùng: node gate-cli.mjs --scan s.json --authz a.json [--policy policy.json] [--waivers w.json] --today YYYY-MM-DD [--gate đường-dẫn-gate.mjs]
 // Mã thoát: 0 cho qua, 1 chặn, 2 không đủ bằng chứng. Mọi lỗi đọc tệp thành "thiếu" (null), không phải "sạch".
 import fs from 'node:fs';
@@ -10199,8 +10273,8 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
           {
             "question": "A pull-request job runs the ZAP baseline script with a rules file (-c). The report has two passive alerts: 10038 \"Content Security Policy (CSP) Header Not Set\" and 10020 \"Missing Anti-clickjacking Header\". The rules file has one line: 10020, a tab, IGNORE. The step ends with exit code 2. A teammate says: \"2 means a FAIL rule matched, so fix the code.\" What is true, and what do you change so a missing CSP blocks the merge?|||Một job PR chạy script baseline của ZAP kèm tệp luật (-c). Báo cáo có hai cảnh báo thụ động: 10038 \"Content Security Policy (CSP) Header Not Set\" và 10020 \"Missing Anti-clickjacking Header\". Tệp luật chỉ có một dòng: 10020, một dấu tab, IGNORE. Bước kết thúc với mã thoát 2. Đồng đội nói: \"2 nghĩa là có luật FAIL khớp, hãy sửa mã\". Điều gì đúng, và bạn đổi gì để thiếu CSP chặn được merge?",
             "options": [
-              "2 means at least one FAIL, so open the report and fix the code; the rules file needs no change|||2 nghĩa là có ít nhất một FAIL, nên mở báo cáo và sửa mã; tệp luật không cần đổi",
-              "2 means only warnings: no line gives 10038 an action, so it defaults to WARN; add a 10038 FAIL line, then expect 1 until it is fixed|||2 nghĩa là chỉ có cảnh báo: không dòng nào cho 10038 một hành động, nên nó mặc định là WARN; thêm dòng 10038 FAIL, rồi chờ mã 1 cho tới khi sửa xong",
+              "2 means at least one FAIL, so open the report and fix the code; the rules file needs no change|||2 nghĩa là có ít nhất một FAIL, nên hãy mở báo cáo và sửa mã; tệp luật hiện tại không cần đổi gì",
+              "2 means only warnings: 10038 has no line, so it defaults to WARN; add 10038 FAIL|||2 nghĩa là chỉ có cảnh báo: 10038 không có dòng nào nên mặc định WARN; thêm 10038 FAIL",
               "2 means the scanner could not finish; rerun the job with a longer timeout|||2 nghĩa là máy quét không chạy xong; hãy chạy lại job với thời gian chờ dài hơn",
               "2 means clean with notes; append || true so the step stops turning red|||2 nghĩa là sạch kèm ghi chú; thêm || true để bước đó khỏi đỏ"
             ],
@@ -10212,9 +10286,9 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
             "question": "The nightly scan of the LabFlow API reports \"0 High alerts\" and a manager wants to call it safe. The log shows that of 8 endpoints in the list, 2 returned 200 (health check and login page) and 6 returned 401. The scanner was given no credentials. What do you conclude, and what is the next step?|||Lượt quét hằng đêm của API LabFlow báo \"0 cảnh báo High\" và một quản lý muốn kết luận là an toàn. Log cho thấy trong 8 endpoint của danh sách, 2 cái trả 200 (kiểm tra sống và trang đăng nhập) và 6 cái trả 401. Máy quét không được cấp thông tin đăng nhập nào. Bạn kết luận gì, và bước tiếp theo là gì?",
             "options": [
               "The 401s prove the API is well protected, so the green report is trustworthy|||Các mã 401 chứng minh API được bảo vệ tốt, nên báo cáo xanh đáng tin",
-              "Give the scanner a real administrator token from production so it can see every endpoint|||Đưa cho máy quét token quản trị thật từ production để nó thấy mọi endpoint",
+              "Give the scanner a real administrator token from production so it can see every endpoint|||Đưa cho máy quét token quản trị thật lấy từ production, để nó thấy và kiểm được mọi endpoint",
               "Switch from baseline to full scan: attack payloads get past the login|||Chuyển từ baseline sang full scan: payload tấn công sẽ vượt được màn đăng nhập",
-              "Green here means \"saw almost nothing\": give the scanner a dedicated low-privilege account in the temporary environment and rerun|||Xanh ở đây nghĩa là \"hầu như chưa thấy gì\": cấp cho máy quét một tài khoản riêng, quyền thấp, trong môi trường tạm rồi chạy lại"
+              "Green here means \"saw almost nothing\": give the scanner its own low-privilege account|||Xanh ở đây là \"hầu như chưa thấy gì\": cấp cho máy quét một tài khoản riêng, quyền thấp"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -10223,10 +10297,10 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
           {
             "question": "A DAST job script starts with set -euo pipefail, launches the app in the background, runs the scan, and ends with the line kill \"$APP_PID\". On a High finding the scan command exits 3. The next run fails with \"port already in use\". Why, and what is the right fix?|||Script của một job DAST mở đầu bằng set -euo pipefail, chạy app ở nền, chạy quét, và kết thúc bằng dòng kill \"$APP_PID\". Khi có lỗi High, lệnh quét thoát 3. Lượt chạy sau báo \"port already in use\". Vì sao, và sửa thế nào cho đúng?",
             "options": [
-              "set -e leaves the script at the failing scan, so the final kill never runs; register the cleanup with trap … EXIT (or an if: always() step)|||set -e rời script ngay tại lệnh quét hỏng, nên dòng kill cuối không bao giờ chạy; đăng ký dọn dẹp bằng trap … EXIT (hoặc một step if: always())",
+              "set -e exits at the failing scan, so the final kill never runs; use trap … EXIT|||set -e thoát ngay ở lệnh quét hỏng nên dòng kill cuối không chạy; dùng trap … EXIT",
               "kill sends a signal the app can ignore; use kill -9 on the last line and the problem is gone|||kill gửi tín hiệu mà app có thể phớt lờ; dùng kill -9 ở dòng cuối là hết",
               "The app needs a moment to release the port; add sleep 5 before the last line|||App cần một lúc để nhả cổng; thêm sleep 5 trước dòng cuối",
-              "Remove set -e so the script keeps going to the kill line; the job still fails because the scan failed|||Bỏ set -e để script đi tiếp tới dòng kill; job vẫn đỏ vì lệnh quét đã hỏng"
+              "Remove set -e so the script keeps going to the kill line; the job still fails because the scan failed|||Bỏ set -e để script đi tiếp tới dòng kill; job vẫn đỏ vì lệnh quét ở trên đã thoát mã khác 0"
             ],
             "correctIndex": 0,
             "points": 1,
@@ -10237,8 +10311,8 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
             "options": [
               "A false positive: both answers are 200 with valid JSON, so the API behaves consistently|||Báo giả: cả hai phản hồi đều 200 với JSON hợp lệ, nên API nhất quán",
               "A missing security header; add Content-Security-Policy and the leak disappears|||Thiếu header bảo mật; thêm Content-Security-Policy là hết rò rỉ",
-              "Broken object-level authorization (IDOR): have An create the object, have Binh request it, expect 403 or 404 with no private data, and fail the job otherwise|||Hỏng phân quyền ở cấp đối tượng (IDOR): cho An tạo đồ, cho Bình gọi nó, kỳ vọng 403 hoặc 404 và không có dữ liệu riêng, nếu khác thì làm job đỏ",
-              "A malformed-input bug; schema-based fuzzing from the OpenAPI file will find it on its own|||Lỗi dữ liệu sai dạng; fuzzing theo tệp OpenAPI sẽ tự tìm ra nó"
+              "Broken object-level authorization (IDOR): An creates it, Binh must get 403 or 404|||Hỏng phân quyền cấp đối tượng (IDOR): An tạo đồ, Bình gọi phải nhận 403 hoặc 404",
+              "A malformed-input bug; schema-based fuzzing from the OpenAPI file will find it on its own|||Lỗi dữ liệu sai dạng; fuzzing theo lược đồ trong tệp OpenAPI sẽ tự nó tìm ra lỗi này"
             ],
             "correctIndex": 2,
             "points": 1,
@@ -10247,7 +10321,7 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
           {
             "question": "A two-account matrix accepts 403 or 404 for \"Binh touches An's object\". For DELETE /api/devices/2 sent by Binh, the API answers 403 and the matrix shows green. A minute later An's GET /api/devices/2 returns 404. What is missing from the matrix, and what is the real fix?|||Một ma trận hai tài khoản chấp nhận 403 hoặc 404 cho \"Bình đụng vào đồ của An\". Với DELETE /api/devices/2 do Bình gửi, API trả 403 và ma trận xanh. Một phút sau GET /api/devices/2 của An trả 404. Ma trận còn thiếu gì, và cách sửa thật là gì?",
             "options": [
-              "After every write by Binh, An must re-read the object and find it intact; the server must check ownership before it deletes, not after|||Sau mỗi thao tác ghi của Bình, An phải đọc lại và thấy đồ còn nguyên; server phải kiểm quyền trước khi xoá, không phải sau",
+              "An must re-read after every write by Binh; the server must check before deleting|||An phải đọc lại sau mỗi lần Bình ghi; server phải kiểm quyền trước khi xoá",
               "Nothing: 403 is the contract, and An's 404 is a separate problem for the owner to chase|||Không thiếu gì: 403 là hợp đồng, còn 404 của An là chuyện riêng để chủ đồ tự lo",
               "Accept only 404 and never 403, so the answer reveals less|||Chỉ chấp nhận 404, không bao giờ 403, để phản hồi lộ ít hơn",
               "Run the matrix twice; the second run will show the missing object|||Chạy ma trận hai lần; lần hai sẽ lộ ra đồ bị mất"
@@ -10261,8 +10335,8 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
             "options": [
               "Add more sequential test cases so every stock value from 0 to 10 is covered|||Thêm nhiều ca test tuần tự để phủ mọi tồn kho từ 0 đến 10",
               "Add a per-IP rate limit; fewer requests per second means fewer overlaps|||Thêm giới hạn tốc độ theo IP; ít request mỗi giây thì ít chồng chéo hơn",
-              "Make check and write one atomic step: UPDATE … SET stock = stock - 1 WHERE id = 1 AND stock >= 1, then approve only if one row changed|||Gộp kiểm và ghi thành một bước nguyên tử: UPDATE … SET stock = stock - 1 WHERE id = 1 AND stock >= 1, rồi chỉ duyệt khi đúng một dòng bị đổi",
-              "Read the stock a second time right before the write; two reads are safer than one|||Đọc tồn kho lần hai ngay trước khi ghi; hai lần đọc an toàn hơn một"
+              "Check and write in one UPDATE … WHERE stock >= 1; approve only if one row changed|||Gộp kiểm và ghi vào một UPDATE … WHERE stock >= 1; chỉ duyệt khi đúng một dòng đổi",
+              "Read the stock a second time right before the write and compare; two reads are safer than one|||Đọc tồn kho lần hai ngay trước khi ghi rồi so với lần đầu; hai lần đọc an toàn hơn một lần"
             ],
             "correctIndex": 2,
             "points": 1,
@@ -10274,7 +10348,7 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
               "Close the finding as a false alarm: IAST proves a flaw only when an attack payload makes the app misbehave|||Đóng phát hiện vì báo giả: IAST chỉ chứng minh lỗ hổng khi payload tấn công làm app hành xử sai",
               "Turn on RASP in block mode instead; blocking at run time replaces fixing the code|||Bật RASP chế độ chặn thay vào đó; chặn lúc chạy thay cho việc sửa mã",
               "Fix /api/export and consider archive clean, because the agent would have reported any flaw it had seen|||Sửa /api/export và coi archive là sạch, vì tác tử sẽ báo mọi lỗi nó đã thấy",
-              "The flow is real evidence, since IAST watches data reach the sink without needing a payload; archive is \"not observed\", not \"clean\", so add a test for archive, and if the agent records the same flow there, fix that sink too|||Luồng này là bằng chứng thật, vì IAST theo dõi dữ liệu đi tới đích mà không cần payload; archive là \"chưa quan sát\" chứ không phải \"sạch\", nên thêm test cho archive, và nếu tác tử ghi nhận cùng luồng ở đó thì sửa cả đích đó"
+              "The flow is real evidence; archive is \"not observed\", not clean: add a test for it|||Luồng này là bằng chứng thật; archive là \"chưa quan sát\", chưa phải sạch: thêm test"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -10283,8 +10357,8 @@ GATE: chặn 0, cảnh báo 0, miễn 0, thiếu bằng chứng 0 -&gt; mã tho�
           {
             "question": "A DAST gate in CI reads ci/policy.json (blockRisk: [\"High\"]). A feature pull request also edits that file to blockRisk: []. The scan finds one High alert, the gate, run from the PR's checkout, exits 0, and the check is green. What went wrong, and what do you set up?|||Một cổng DAST trong CI đọc ci/policy.json (blockRisk: [\"High\"]). Một pull request tính năng cũng sửa tệp đó thành blockRisk: []. Lượt quét thấy một cảnh báo High, cổng chạy từ bản checkout của PR thoát 0, và check xanh. Sai ở đâu, và bạn thiết lập gì?",
             "options": [
-              "Nothing: the policy lives in the repository, so the newest version in the PR is the one that rules|||Không sai gì: chính sách nằm trong kho, nên bản mới nhất trong PR là bản có hiệu lực",
-              "The PR rewrote the rule that judges it; read the policy and the gate from the base branch, and require CODEOWNERS review for ci/ changes|||PR đã viết lại luật dùng để chấm chính nó; đọc chính sách và cổng từ nhánh gốc, và bắt buộc CODEOWNERS duyệt mọi thay đổi trong ci/",
+              "Nothing: the policy lives in the repository, so the newest version in the PR is the one that rules|||Không sai gì: chính sách nằm trong kho, nên phiên bản mới nhất ở trong PR là bản đang có hiệu lực",
+              "The PR rewrote its own rule; read policy and gate from base, add CODEOWNERS for ci/|||PR tự viết lại luật chấm nó; đọc chính sách và cổng từ nhánh gốc, CODEOWNERS giữ ci/",
               "Make policy.json read-only with chmod on the runner so the job cannot modify it|||Đặt policy.json chỉ-đọc bằng chmod trên runner để job không sửa được",
               "Add more scan types, so some other check still catches the High alert|||Thêm nhiều loại quét, để một check khác vẫn bắt được cảnh báo High"
             ],

@@ -5419,7 +5419,7 @@ missed by both: 2 of 9</div>
             "options": [
               "Rewrite the history to drop that commit, force-push, then scan again until it is clean|||Viết lại lịch sử để bỏ commit đó, force-push (đẩy đè), rồi quét lại tới khi sạch",
               "Add the finding's fingerprint to .gitleaksignore so that the pipeline turns green again|||Thêm dấu vân tay của phát hiện vào .gitleaksignore để đường ống xanh trở lại",
-              "Revoke the key at the provider and issue a new one, then tell the owner and check usage logs|||Thu hồi khoá ở nhà cung cấp và cấp khoá mới, rồi báo người phụ trách và xem log sử dụng",
+              "Revoke the key at the provider and issue a new one, then tell the owner|||Thu hồi khoá ở nhà cung cấp, cấp khoá mới, rồi báo người phụ trách",
               "Nothing urgent: the scan of the current files is clean, so the key is no longer exposed|||Chưa cần gấp: quét tệp hiện tại đã sạch nên khoá không còn bị lộ"
             ],
             "correctIndex": 2,
@@ -5442,7 +5442,7 @@ missed by both: 2 of 9</div>
             "question": "A release script run by bash has three lines: \"set -e\", then \"node security/gate.mjs . | tee gate.log\", then \"echo releasing\". The gate finds a blocking issue and exits with code 1. What happens?|||Một script phát hành chạy bằng bash có ba dòng: \"set -e\", rồi \"node security/gate.mjs . | tee gate.log\", rồi \"echo releasing\". Cổng thấy lỗi chặn và thoát mã 1. Chuyện gì xảy ra?",
             "options": [
               "The script stops at the second line because set -e reacts to every failing command|||Script dừng ở dòng hai vì set -e phản ứng với mọi lệnh hỏng",
-              "The script prints \"releasing\" but then ends with exit code 1, so CI still goes red|||Script vẫn in \"releasing\" nhưng kết thúc bằng mã thoát 1 nên CI vẫn đỏ",
+              "The script prints \"releasing\" but then ends with exit code 1, so the CI job still goes red|||Script vẫn in \"releasing\" nhưng kết thúc bằng mã thoát 1, nên job trên CI vẫn đỏ",
               "The script stops because tee refuses to write the output of a program that failed|||Script dừng vì tee không chịu ghi output của chương trình đã hỏng",
               "The script prints \"releasing\" and ends with exit code 0, as if the gate had passed|||Script in \"releasing\" và kết thúc bằng mã thoát 0, như thể cổng đã cho qua"
             ],
@@ -5453,8 +5453,8 @@ missed by both: 2 of 9</div>
           {
             "question": "The gate was green yesterday. Today, with no code change, it prints \"BLOCK sca:high DEMO-2026-0001 demo-upload@1.2.0 (exception expired 2026-12-31)\". Version 1.3.0 fixes it. A release is due. What is the best move?|||Hôm qua cổng còn xanh. Hôm nay, không sửa dòng mã nào, nó in \"BLOCK sca:high DEMO-2026-0001 demo-upload@1.2.0 (exception expired 2026-12-31)\". Bản 1.3.0 đã vá. Sắp tới giờ phát hành. Nên làm gì?",
             "options": [
-              "Change \"expires\" to a date far in the future so that this finding never blocks again|||Đổi \"expires\" sang một ngày thật xa, để phát hiện này không chặn nữa",
-              "Upgrade to 1.3.0, run the tests and the gate; if that fails, ask an approver for a dated exception|||Nâng lên 1.3.0, chạy test và cổng; nếu không được thì xin người có quyền cấp ngoại lệ có hạn",
+              "Change \"expires\" to a date far in the future so that this finding never blocks again|||Đổi \"expires\" sang một ngày thật xa, để phát hiện này không bao giờ chặn nữa",
+              "Upgrade to 1.3.0 and run tests and gate; if that fails, ask for a dated exception|||Nâng lên 1.3.0, chạy test và cổng; nếu hỏng thì xin ngoại lệ có hạn",
               "Remove \"sca:high\" from the blocking list for now and put it back after the release|||Tạm bỏ \"sca:high\" khỏi danh sách chặn, phát hành xong thì thêm lại",
               "Re-run the job a few times, since nothing in the code changed since it was green|||Chạy lại job vài lần, vì mã không đổi gì từ lúc nó còn xanh"
             ],
@@ -5503,7 +5503,7 @@ missed by both: 2 of 9</div>
             "options": [
               "Yes: only the one step that declares it in env can ever read the value of the key|||Rồi: chỉ đúng bước khai nó trong env mới đọc được khoá, người trong nhóm không có đường nào khác",
               "Yes, as long as main requires a reviewed pull request before anything is merged|||Rồi, miễn là nhánh main bắt buộc mọi thay đổi đi qua pull request có người duyệt trước khi merge",
-              "No: they can edit a workflow on a branch; use an environment secret limited to a protected main|||Chưa: bạn ấy sửa được workflow trên nhánh khác; dùng secret của environment chỉ cho main đã được bảo vệ",
+              "No: they can edit a workflow on a branch; use an environment secret limited to main|||Chưa: bạn ấy sửa được workflow trên nhánh khác; dùng secret của environment chỉ cho main",
               "No: but pinning every action to a full commit SHA closes this remaining path|||Chưa: nhưng ghim mọi action theo SHA đầy đủ của commit là bịt được đường này"
             ],
             "correctIndex": 2,

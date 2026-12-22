@@ -4003,3 +4003,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ghép 11 bản `-tron` trên máy nhà, gắn link mới, cập nhật mốc phần theo mo-ta-chuong.txt, đo lại thời lượng, sinh lại phụ đề.
 - **Ảnh hưởng:** người học ba môn mở bài chỉ xem được 1/4 tới 1/7 đề mà không được báo.
 - **Bài học:** bài nhiều phần thì URL trong bản đồ phải là bản `-tron`; ghép lại mỗi khi đọc lại giọng một phần.
+
+## 22/12/2026 — Bốn khoá DevOps (CKA, Azure, DevSecOps, IaC): lab thiếu tệp, lệnh hỏng, quiz đoán được (SOAT4DEVOPS2212)
+- **Triệu chứng:** 73 bài CKA và 32 bài Azure bảo chạy `node chay/…` mà không in chương trình, người học kẹt ngay lệnh đầu; ~79% câu quiz có đáp án đúng là phương án dài nhất; `npm install js-yaml` kéo bản 5 (bỏ default export) làm bộ chấm chết.
+- **Nguyên nhân:** bộ kiểm máy chỉ so output với lần chạy trên máy soạn, không thử lại như người học từ thư mục trống; không đo độ dài phương án; không ghim phiên bản gói.
+- **Cách sửa:** gói tải `frontend/public/tai-lieu/<khoá>-tep-bai.zip` + hộp hướng dẫn trong bài; soát trọn 4 khoá, sửa lỗi kiến thức hai ngôn ngữ; cân lại quiz; ghim `js-yaml@4`; đổi `URL.pathname` sang `fileURLToPath`.
+- **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
+- **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.

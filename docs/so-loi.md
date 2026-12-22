@@ -4358,3 +4358,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** khung đọc bản Anh ở `_chung/khung-en/<khoá>.json`, dịch tay 37 bài đầu; `scripts/dich-khung-en.mts` xuất, nhận và kiểm phần còn lại; `rut.ts` nhận thêm tiêu đề và bỏ dòng điểm.
 - **Ảnh hưởng:** 49 bài hết trống; còn 1.618 bài, trong đó 1.613 bài chờ dịch. 10 bài lab ít mục hơn vì bỏ dòng điểm. Cần seed lại các khoá khung và chạy lại bước đổ bảng xem trước.
 - **Bài học:** ô trống ở bản dịch thì xem chữ trong nguồn trước khi sửa bộ đọc.
+
+## 23/12/2026 — Khoá Docker: ".dockerignore cùng luật với .gitignore" và ví dụ dùng chung tầng sai số (DOCKERGOC2312)
+- **Triệu chứng:** đọc lại bài gốc để soạn giáo trình thì thấy: bài 4.1 bảo hai tệp cùng luật mẫu; bài 1.2 nói ba ảnh node và nginx đỡ được 134 MB nhờ chung tầng, và "nối hai byte" thành 391 byte; bài 5.1 nói bộ dựng cũ tính cả giờ sửa file; bài 1.1 vừa nói Docker 29 cấp namespace time vừa nói Docker không dùng.
+- **Nguyên nhân:** số ví dụ viết tay từ bản đầu của khoá, không đo. Manifest trên Docker Hub ngày 23/12 cho thấy node:20-alpine, node:22-alpine và nginx:1.27-alpine không chung tầng nào.
+- **Cách sửa:** `content/courses/docker/s01-mo-hinh.mjs`, `s04-dockerfile.mjs`, `s05-cache.mjs` cả hai thứ tiếng: thêm `**/`, thay ví dụ bằng danh sách tầng đọc thật, sửa số byte, bỏ câu về bộ dựng cũ. Khoá Git: 3.1 thêm trường hợp nhánh nằm trong packed-refs, 5.1 bỏ câu "lệnh mạng duy nhất".
+- **Ảnh hưởng:** ai chép nguyên .gitignore sang kho có nhiều dự án con có thể gửi `.env` và `node_modules` của thư mục con vào ảnh. Cần seed lại khoá Docker và Git. Hai video Docker còn nói luật cũ, đã ghi vào danh sách video cần sửa.
+- **Bài học:** con số minh hoạ cũng phải đo hoặc cộng thử; hai tệp trông giống nhau thì vẫn phải đọc luật riêng của từng tệp.

@@ -183,7 +183,7 @@ ${gallery('git-03', [
 git branch feature/login
 cat .git/refs/heads/feature/login</code></pre>
 <div class="out">3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d</div>
-<p>That is the entire branch: a file containing one commit hash — 40 characters plus a newline, 41 bytes. Creating it copied nothing, and took under a millisecond. Deleting it deletes 41 bytes.</p>
+<p>That is the entire branch: a file containing one commit hash — 40 characters plus a newline, 41 bytes. Creating it copied nothing, and took under a millisecond. Deleting it deletes 41 bytes. (After <code>git gc</code> or <code>git pack-refs</code> the small file is gone: the same hash sits on one line of <code>.git/packed-refs</code>. The branch still works, and <code>git show-ref</code> shows it either way.)</p>
 <div class="callout ok">This is the single most freeing fact in Git. Branches are so cheap that the correct instinct is to make one for <em>everything</em> — an experiment you will probably throw away, a spike, a "let me just try something". You are not committing to anything by branching. You are creating a 41-byte bookmark.</div>
 
 <h3>Where you are: HEAD</h3>
@@ -300,7 +300,7 @@ hint: If you are sure you want to delete it, run 'git branch -D thu/nhanh'</code
 git branch feature/login
 cat .git/refs/heads/feature/login</code></pre>
 <div class="out">3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d</div>
-<p>Đó là TOÀN BỘ cái nhánh: một file chứa một mã băm commit — 40 ký tự cộng một dấu xuống dòng, 41 byte. Tạo nó không chép gì cả, và mất chưa tới một phần nghìn giây. Xoá nó là xoá 41 byte.</p>
+<p>Đó là TOÀN BỘ cái nhánh: một file chứa một mã băm commit — 40 ký tự cộng một dấu xuống dòng, 41 byte. Tạo nó không chép gì cả, và mất chưa tới một phần nghìn giây. Xoá nó là xoá 41 byte. (Sau <code>git gc</code> hay <code>git pack-refs</code> thì file nhỏ đó biến mất: mã băm nằm thành một dòng trong <code>.git/packed-refs</code>. Nhánh vẫn chạy bình thường, và <code>git show-ref</code> hiện nó trong cả hai trường hợp.)</p>
 <div class="callout ok">Đây là sự thật giải phóng nhất trong Git. Nhánh rẻ tới mức bản năng đúng là tạo một cái cho <em>mọi thứ</em> — một thí nghiệm chắc sẽ vứt đi, một lần thử nhanh, một cái "để tôi thử cái này xem". Bạn không cam kết với điều gì khi tạo nhánh. Bạn đang tạo một cái đánh dấu trang 41 byte.</div>
 
 <h3>Bạn đang ở đâu: HEAD</h3>

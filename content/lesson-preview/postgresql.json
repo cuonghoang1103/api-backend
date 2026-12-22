@@ -22325,6 +22325,30 @@
           },
           {
            "v": "",
+           "t": "';\nALTER ROLE "
+          },
+          {
+           "v": "ca",
+           "t": "ctshop_app"
+          },
+          {
+           "v": "",
+           "t": " SET "
+          },
+          {
+           "v": "tu",
+           "t": "idle_in_transaction_session_timeout"
+          },
+          {
+           "v": "",
+           "t": " = '"
+          },
+          {
+           "v": "ok",
+           "t": "30s"
+          },
+          {
+           "v": "",
            "t": "';"
           }
          ],
@@ -22338,6 +22362,11 @@
            "v": "gv",
            "t": "5s",
            "nghia": "Câu nào chạy quá năm giây thì bị huỷ."
+          },
+          {
+           "v": "ok",
+           "t": "30s",
+           "nghia": "Phiên mở giao dịch rồi bỏ đó quá ba mươi giây thì bị ngắt, và khoá được nhả."
           }
          ]
         }
@@ -22461,6 +22490,30 @@
           },
           {
            "v": "",
+           "t": "';\nALTER ROLE "
+          },
+          {
+           "v": "ca",
+           "t": "ctshop_app"
+          },
+          {
+           "v": "",
+           "t": " SET "
+          },
+          {
+           "v": "tu",
+           "t": "idle_in_transaction_session_timeout"
+          },
+          {
+           "v": "",
+           "t": " = '"
+          },
+          {
+           "v": "ok",
+           "t": "30s"
+          },
+          {
+           "v": "",
            "t": "';"
           }
          ],
@@ -22474,6 +22527,11 @@
            "v": "gv",
            "t": "5s",
            "nghia": "Any statement over five seconds is cancelled."
+          },
+          {
+           "v": "ok",
+           "t": "30s",
+           "nghia": "A session that opens a transaction and sits idle for thirty seconds is closed, and its locks go with it."
           }
          ]
         }

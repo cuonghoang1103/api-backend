@@ -15351,7 +15351,7 @@
       "vi": "Xoá cột cũ là việc của lần deploy sau, khi không còn bản cũ nào chạy."
      },
      {
-      "hoi": "`create index concurrently` đứng một mình trong tệp mà Flyway treo mãi. Nó đang chờ ai?",
+      "hoi": "Trên một cơ sở dữ liệu không ai khác dùng, `create index concurrently` đứng một mình trong tệp mà Flyway vẫn treo mãi. Nó đang chờ ai?",
       "dapAn": [
        "Ổ đĩa còn chỗ trống",
        "Một người dùng đang ghi vào bảng",
@@ -15534,7 +15534,7 @@
       "vi": "Dropping the old one belongs to a later deploy, once no old version is running."
      },
      {
-      "hoi": "`create index concurrently` is alone in its file and Flyway hangs. What is it waiting for?",
+      "hoi": "Nobody else is using the database, `create index concurrently` is alone in its file, and Flyway still hangs. What is it waiting for?",
       "dapAn": [
        "Free space on the disk",
        "A user who is writing to the table",
@@ -16534,7 +16534,7 @@
        "Khi token được gửi trong header Authorization"
       ],
       "dung": 2,
-      "vi": "CSRF dựa vào thứ trình duyệt tự gắn. Header thì phải có mã của bạn gắn vào."
+      "vi": "CSRF dựa vào thứ trình duyệt tự gắn, còn header thì phải có mã của bạn gắn vào. SameSite=Lax cũng không chặn được một tên miền con bị chiếm."
      },
      {
       "hoi": "Token để trong cookie gửi được sang trang khác (SameSite đặt là None), đã bật chống CSRF của Spring, mà yêu cầu giả từ trang khác vẫn lọt. Vì sao?",
@@ -16657,7 +16657,7 @@
        "When the token travels in the Authorization header"
       ],
       "dung": 2,
-      "vi": "CSRF relies on what the browser attaches by itself. A header has to be added by your own code."
+      "vi": "CSRF relies on what the browser attaches by itself, while a header has to be added by your own code. SameSite=Lax does not stop a hijacked subdomain either."
      },
      {
       "hoi": "The token is in a cookie that is sent across sites (SameSite set to None), Spring's CSRF protection is on, and a forged request from another site still gets through. Why?",

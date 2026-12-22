@@ -15653,7 +15653,7 @@
       "dapAn": [
        "An toàn, miễn n là một số chẵn",
        "An toàn, trị tuyệt đối không bao giờ âm",
-       "Không, với số nhỏ nhất của int nó vẫn âm"
+       "Không, với số nhỏ nhất của int nó có thể âm"
       ],
       "dung": 2,
       "vi": "Dùng `Math.floorMod`, hoặc phép `&` khi số ngăn là luỹ thừa của 2."
@@ -15780,7 +15780,7 @@
       "dapAn": [
        "Yes, as long as n is even",
        "Yes, an absolute value is never negative",
-       "No, for the smallest int it is still negative"
+       "No, for the smallest int it can be negative"
       ],
       "dung": 2,
       "vi": "Use `Math.floorMod`, or `&` when the number of buckets is a power of two."

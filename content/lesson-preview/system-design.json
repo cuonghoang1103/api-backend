@@ -1,0 +1,232 @@
+{
+ "khoa": "system-design",
+ "bai": {
+  "sysd-8-1-so-cai": {
+   "trangThai": "da-soat",
+   "vi": {
+    "lienTuong": {
+     "ten": "cuốn sổ nợ của tiệm tạp hoá",
+     "chu": "Cô chủ tiệm tạp hoá không bao giờ lấy bút xoá tẩy con số tổng nợ hôm qua rồi viết đè số mới lên. Lỡ ghi nhầm 500.000đ thay vì 50.000đ, cô ghi một dòng điều chỉnh mới ngay bên dưới trừ lại 450.000đ. Cuối tháng đối chiếu, cả hai bên đều nhìn thấy rõ sai ở đâu."
+    },
+    "cauHoi": "Tiền không được mất, không được tự sinh ra, không được tiêu hai lần. Một cột `balance` cộng trừ trực tiếp gãy ở cả ba điều đó. Sổ cái bút toán kép hơn 500 năm tuổi thì không.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Cô chủ tiệm không tẩy số nợ hôm qua, chỉ ghi thêm một dòng điều chỉnh",
+       "mau": "BEFORE UPDATE OR DELETE"
+      },
+      {
+       "cau": "Mỗi đồng rời túi này phải chui vào túi kia",
+       "mau": "SUM(DEBIT) === SUM(CREDIT)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc kết quả hai người rút cùng lúc",
+     "gioiThieu": "Kết quả chạy thật của thí nghiệm B trong bài.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lost update",
+         "mau": [
+          {
+           "v": "ai",
+           "t": "Req-1"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "THANH CONG"
+          },
+          {
+           "v": "",
+           "t": " (doc "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ", tru "
+          },
+          {
+           "v": "gv",
+           "t": "60000"
+          },
+          {
+           "v": "",
+           "t": ", ghi "
+          },
+          {
+           "v": "gv",
+           "t": "40000"
+          },
+          {
+           "v": "",
+           "t": ")\n"
+          },
+          {
+           "v": "ai",
+           "t": "Req-2"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "THANH CONG"
+          },
+          {
+           "v": "",
+           "t": " (doc "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ", tru "
+          },
+          {
+           "v": "gv",
+           "t": "60000"
+          },
+          {
+           "v": "",
+           "t": ", ghi "
+          },
+          {
+           "v": "gv",
+           "t": "40000"
+          },
+          {
+           "v": "",
+           "t": ")\n=> So du cuoi trong DB: "
+          },
+          {
+           "v": "xa",
+           "t": "40,000 VND"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "Req-1",
+           "nghia": "Yêu cầu thứ nhất đọc số dư 100000 rồi ghi 40000."
+          },
+          {
+           "v": "ai",
+           "t": "Req-2",
+           "nghia": "Yêu cầu thứ hai cũng đọc 100000, vì yêu cầu kia chưa kịp ghi."
+          },
+          {
+           "v": "xa",
+           "t": "40,000 VND",
+           "nghia": "Khách đã rút 120,000 VND từ ví 100,000 VND mà cơ sở dữ liệu vẫn còn 40,000 VND."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai lần rút chen nhau",
+     "gioiThieu": "Ví có 100,000 VND. Hai yêu cầu cùng rút 60000.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "r1",
+         "ten": "Yêu cầu 1",
+         "phu": "Req-1"
+        },
+        {
+         "id": "r2",
+         "ten": "Yêu cầu 2",
+         "phu": "Req-2"
+        },
+        {
+         "id": "db",
+         "ten": "Cột balance",
+         "phu": "100000",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "r1",
+         "den": "db",
+         "nhan": "đọc 100000",
+         "ketQua": "duoc",
+         "dong": "Req-1: doc 100000",
+         "suyTu": [
+          "Req-1: THANH CONG (doc 100000"
+         ]
+        },
+        {
+         "tu": "r2",
+         "den": "db",
+         "nhan": "đọc 100000",
+         "ketQua": "duoc",
+         "dong": "Req-2: doc 100000",
+         "suyTu": [
+          "Req-2: THANH CONG (doc 100000"
+         ]
+        },
+        {
+         "tu": "r1",
+         "den": "db",
+         "nhan": "ghi 40000",
+         "ketQua": "duoc",
+         "dong": "Req-1: THANH CONG (doc 100000, tru 60000, ghi 40000)"
+        },
+        {
+         "tu": "r2",
+         "den": "db",
+         "nhan": "ghi 40000",
+         "ketQua": "hong",
+         "dong": "Req-2: THANH CONG (doc 100000, tru 60000, ghi 40000)",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Lần ghi sau đè lên lần ghi trước: hai lần trừ mà số dư chỉ giảm một lần. Sổ cái tránh được vì mỗi lần rút là một dòng mới, không ghi đè số cũ."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Ghi nhầm một bút toán. Sửa thế nào cho đúng kiểu sổ cái?",
+      "dapAn": [
+       "UPDATE dòng sai",
+       "DELETE dòng sai",
+       "Ghi thêm một bút toán đảo"
+      ],
+      "dung": 2,
+      "vi": "Sổ cái chỉ ghi thêm. Cả dòng sai lẫn dòng sửa đều còn, nên truy được sai ở đâu."
+     },
+     {
+      "hoi": "Vì sao không lưu tiền bằng số thập phân kiểu float?",
+      "dapAn": [
+       "Tốn chỗ",
+       "0.1 + 0.2 không ra đúng 0.3, cộng dồn thì lệch tiền",
+       "Chạy chậm"
+      ],
+      "dung": 1,
+      "vi": "Dùng số nguyên của đơn vị nhỏ nhất."
+     }
+    ]
+   }
+  }
+ }
+}

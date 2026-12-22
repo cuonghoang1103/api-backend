@@ -1,0 +1,609 @@
+{
+ "khoa": "networking-for-developers",
+ "bai": {
+  "netdev-4-1-bat-tay": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trước khi một byte nào của yêu cầu rời khỏi máy, hai máy tính chưa từng nói chuyện phải đồng ý nói, bằng đúng ba gói tin. Hết bài, TCP là thứ bạn chỉ tay được trong bản bắt gói.",
+    "moXe": {
+     "nhan": "Đọc gói tin",
+     "tieuDe": "Đọc một gói tin",
+     "gioiThieu": "Ba dòng `tcpdump` thật từ lab, đã bỏ phần options.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "SYN",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "1793769988.336105"
+          },
+          {
+           "v": "",
+           "t": " IP "
+          },
+          {
+           "v": "tu",
+           "t": "10.10.1.10.59942"
+          },
+          {
+           "v": "",
+           "t": " > "
+          },
+          {
+           "v": "tu",
+           "t": "10.10.2.10.80"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "Flags [S]"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "seq"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "3749331381"
+          },
+          {
+           "v": "",
+           "t": ", win 64240"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "10.10.1.10.59942",
+           "nghia": "Client và cổng tạm của nó."
+          },
+          {
+           "v": "tu",
+           "t": "10.10.2.10.80",
+           "nghia": "Máy chủ, cổng 80."
+          },
+          {
+           "v": "ca",
+           "t": "Flags [S]",
+           "nghia": "SYN: xin mở kết nối."
+          },
+          {
+           "v": "ca",
+           "t": "seq",
+           "nghia": "Số thứ tự khởi đầu của client."
+          }
+         ]
+        },
+        {
+         "ten": "SYN-ACK",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "1793769988.361565"
+          },
+          {
+           "v": "",
+           "t": " IP "
+          },
+          {
+           "v": "tu",
+           "t": "10.10.2.10.80"
+          },
+          {
+           "v": "",
+           "t": " > "
+          },
+          {
+           "v": "tu",
+           "t": "10.10.1.10.59942"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "Flags [S.]"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "seq"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "4216899339"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "ack"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "3749331382"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Flags [S.]",
+           "nghia": "SYN-ACK. Dấu chấm là cờ ACK. Gói này về sau SYN 25 ms: đó chính là vòng khứ hồi."
+          },
+          {
+           "v": "ca",
+           "t": "ack",
+           "nghia": "Số của client cộng 1: \"tôi nhận được số của anh\"."
+          }
+         ]
+        },
+        {
+         "ten": "Bị từ chối",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "1793770211.311933"
+          },
+          {
+           "v": "",
+           "t": " IP "
+          },
+          {
+           "v": "tu",
+           "t": "10.10.2.20.4999"
+          },
+          {
+           "v": "",
+           "t": " > "
+          },
+          {
+           "v": "tu",
+           "t": "10.10.1.10.38900"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "Flags [R.]"
+          },
+          {
+           "v": "",
+           "t": ", seq 0, "
+          },
+          {
+           "v": "ca",
+           "t": "ack"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "4171142744"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Flags [R.]",
+           "nghia": "RST: không ai nghe ở cổng này. Lời gọi hỏng ngay, curl báo `exit=7`."
+          },
+          {
+           "v": "tu",
+           "t": "10.10.2.20.4999",
+           "nghia": "Cổng đóng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một yêu cầu, từ bắt tay tới đóng",
+     "gioiThieu": "Đếm xem có mấy gói đi qua trước khi trang web bắt đầu chảy.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Client",
+         "phu": "10.10.1.10"
+        },
+        {
+         "id": "s",
+         "ten": "Máy chủ",
+         "phu": "10.10.2.10:80",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "SYN",
+         "dong": "10.10.1.10.59942 > 10.10.2.10.80: Flags [S], seq 3749331381"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "SYN-ACK",
+         "ketQua": "duoc",
+         "dong": "10.10.2.10.80 > 10.10.1.10.59942: Flags [S.], seq 4216899339, ack 3749331382"
+        },
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "ACK",
+         "ketQua": "duoc",
+         "dong": "10.10.1.10.59942 > 10.10.2.10.80: Flags [.], ack 1"
+        },
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "GET /",
+         "dong": "10.10.1.10.59942 > 10.10.2.10.80: Flags [P.], seq 1:75, ack 1"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "ACK",
+         "dong": "10.10.2.10.80 > 10.10.1.10.59942: Flags [.], ack 75"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "200 OK",
+         "ketQua": "duoc",
+         "dong": "10.10.2.10.80 > 10.10.1.10.59942: Flags [P.], seq 1:169, ack 75"
+        },
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "FIN",
+         "dong": "10.10.1.10.59942 > 10.10.2.10.80: Flags [F.], seq 75, ack 169"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "FIN",
+         "dong": "10.10.2.10.80 > 10.10.1.10.59942: Flags [F.], seq 169, ack 76"
+        },
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "ACK",
+         "dong": "10.10.1.10.59942 > 10.10.2.10.80: Flags [.], ack 170"
+        }
+       ],
+       "ketLuan": "Dữ liệu chỉ được chảy sau gói thứ ba, nên byte đầu tiên luôn chờ trọn một vòng khứ hồi. Bên gửi FIN trước (client) ở lại trạng thái TIME_WAIT khoảng một phút."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bắt tay tốn bao lâu, và cách khỏi trả lần hai",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl -so /dev/null -w \"keepalive new-conn=%{num_connects}  ttfb=%{time_starttransfer}s\\n\" http://10.10.2.10/ http://10.10.2.10/ http://10.10.2.10/",
+       "ketQua": [
+        [
+         "keepalive new-conn=1  ttfb=0.061934s",
+         "keepalive new-conn=0  ttfb=0.028308s",
+         "keepalive new-conn=0  ttfb=0.026578s"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Ba yêu cầu trên một kết nối",
+       "sac": "ok",
+       "giaiThich": "`new-conn=0` nghĩa là dùng lại kết nối đang mở. Hai yêu cầu sau chỉ tốn một vòng khứ hồi, không bắt tay lại."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl -s --max-time 3 http://10.10.2.20:4999/ ; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "exit=7"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Cổng không ai nghe",
+       "sac": "xa",
+       "giaiThich": "`exit=7` là \"Connection refused\". Hỏng nhanh và rõ là kiểu hỏng tốt. Gói bị vứt âm thầm thì phải chờ hết giờ."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao byte đầu tiên của yêu cầu phải chờ trọn một vòng khứ hồi?",
+      "dapAn": [
+       "Vì máy chủ xử lý chậm",
+       "Vì dữ liệu chỉ được chảy sau gói thứ ba của cú bắt tay",
+       "Vì DNS chậm"
+      ],
+      "dung": 1,
+      "vi": "Client gửi SYN, chờ SYN-ACK về, rồi mới gửi ACK kèm dữ liệu."
+     },
+     {
+      "hoi": "Trong tcpdump, `[R.]` trả lời một SYN nghĩa là gì?",
+      "dapAn": [
+       "Cổng không ai nghe hoặc bị từ chối",
+       "Kết nối đã mở",
+       "Máy chủ đang bận"
+      ],
+      "dung": 0,
+      "vi": "RST là lời \"không\" rõ ràng, tức thì. Không cú bắt tay nào hoàn tất."
+     },
+     {
+      "hoi": "SYN gửi đi, không có gì quay về, nhân gửi lại nhiều lần. Đoán gì?",
+      "dapAn": [
+       "Cổng đóng",
+       "Gói bị vứt âm thầm trên đường, hoặc máy kia đã biến mất",
+       "Sai mật khẩu"
+      ],
+      "dung": 1,
+      "vi": "Cổng đóng thì có RST ngay. Im lặng là dấu hiệu gói bị chặn mà không từ chối."
+     }
+    ]
+   }
+  },
+  "netdev-10-4-ma-loi-gateway": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một lỗi 5xx không phải câu mơ hồ \"site hỏng\". Con số cụ thể nói chỗ lỗi nằm ở đâu, và gần như luôn do tầng đứng trước ứng dụng của bạn nói ra.",
+    "moXe": {
+     "nhan": "Đọc mã lỗi",
+     "tieuDe": "Đọc đúng con số",
+     "gioiThieu": "Cả bốn đến từ phía trước app của bạn. Mã `500` thì khác: đó là mã của chính bạn ném lỗi.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bốn mã, một 500",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "502"
+          },
+          {
+           "v": "",
+           "t": " Bad Gateway\n"
+          },
+          {
+           "v": "xa",
+           "t": "503"
+          },
+          {
+           "v": "",
+           "t": " Service Unavailable\n"
+          },
+          {
+           "v": "xa",
+           "t": "504"
+          },
+          {
+           "v": "",
+           "t": " Gateway Timeout\n"
+          },
+          {
+           "v": "xa",
+           "t": "524"
+          },
+          {
+           "v": "",
+           "t": " (Cloudflare)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "502",
+           "nghia": "Proxy tới được backend nhưng nhận trả lời hỏng hoặc rỗng."
+          },
+          {
+           "v": "xa",
+           "t": "503",
+           "nghia": "Không có backend khoẻ nào để gửi tới."
+          },
+          {
+           "v": "xa",
+           "t": "504",
+           "nghia": "Backend đang chạy nhưng quá chậm, vượt timeout đọc."
+          },
+          {
+           "v": "xa",
+           "t": "524",
+           "nghia": "Riêng Cloudflare: máy gốc im quá khoảng 100 giây."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai backend hỏng, hai con số",
+     "gioiThieu": "Cùng một nginx, hai backend có bệnh khác nhau. Bấm chạy để xem mã nào quay về.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "k",
+         "ten": "Client",
+         "phu": "curl"
+        },
+        {
+         "id": "chet",
+         "ten": "Backend chết",
+         "phu": "không ai nghe"
+        },
+        {
+         "id": "cham",
+         "ten": "Backend chậm",
+         "phu": "mất 3 giây"
+        },
+        {
+         "id": "ng",
+         "ten": "nginx",
+         "phu": "10.10.2.10"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "k",
+         "den": "ng",
+         "nhan": ":8082",
+         "dong": "http://10.10.2.10:8082/"
+        },
+        {
+         "tu": "ng",
+         "den": "chet",
+         "nhan": "nối tới",
+         "ketQua": "hong",
+         "dong": "tới một cổng không ai nghe"
+        },
+        {
+         "tu": "ng",
+         "den": "k",
+         "nhan": "502",
+         "ketQua": "hong",
+         "dong": "dead upstream (:8082) -> 502"
+        },
+        {
+         "tu": "k",
+         "den": "ng",
+         "nhan": "/slow",
+         "dong": "http://10.10.2.10:8080/slow"
+        },
+        {
+         "tu": "ng",
+         "den": "cham",
+         "nhan": "chờ 1 giây",
+         "ketQua": "hong",
+         "dong": "mất 3 giây so với proxy_read_timeout 1 giây",
+         "suyTu": [
+          "mất 3 giây so với",
+          "proxy_read_timeout",
+          "1 giây"
+         ]
+        },
+        {
+         "tu": "ng",
+         "den": "k",
+         "nhan": "504",
+         "ketQua": "hong",
+         "dong": "slow backend 3s vs 1s timeout -> 504",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Mã nhận được đã nói bạn có loại bài toán nào, trước cả khi mở log của backend: `502` là backend hỏng, `504` là backend chậm."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Tự hỏi từng chặng bằng curl",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl -s -o /dev/null -w \"dead upstream (:8082)        -> %{http_code}\\n\" http://10.10.2.10:8082/",
+       "ketQua": [
+        [
+         "dead upstream (:8082)        -> 502"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Cổng không ai nghe",
+       "sac": "xa"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl -s -o /dev/null -w \"slow backend 3s vs 1s timeout -> %{http_code}\\n\" http://10.10.2.10:8080/slow",
+       "ketQua": [
+        [
+         "slow backend 3s vs 1s timeout -> 504"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Backend chậm",
+       "sac": "xa",
+       "giaiThich": "Hỏi thẳng backend trước, bỏ qua proxy. Rồi hỏi qua proxy trên cùng đường và so hai câu trả lời."
+      }
+     ]
+    },
+    "chuyenThat": [
+     {
+      "loai": "hacker",
+      "ten": "cuongthai.com, 06/07/2026",
+      "chu": "Một lần deploy làm container backend khởi động lại liên tục rồi thoát với `Exited(137)`. nginx không có backend khoẻ nên trả `502` suốt bảy phút. Chạy lại một container khoẻ là xong: proxy không hỏng, nó chỉ nói sự thật."
+     }
+    ],
+    "cauHoi3": [
+     {
+      "hoi": "Trang trả 502 đều đặn. Kiểm gì trước?",
+      "dapAn": [
+       "Cấu hình nginx",
+       "Backend có thật sự đang chạy và nghe không",
+       "DNS"
+      ],
+      "dung": 1,
+      "vi": "502 nghĩa là proxy ổn nhưng backend hành xử sai. Gọi thẳng backend bằng `curl`."
+     },
+     {
+      "hoi": "504 khác 502 ở chỗ nào?",
+      "dapAn": [
+       "504 là backend đang chạy nhưng quá chậm",
+       "504 là do trình duyệt",
+       "504 là app ném lỗi"
+      ],
+      "dung": 0,
+      "vi": "504: vượt timeout đọc. Tăng tốc backend, hoặc đưa việc dài ra khỏi yêu cầu."
+     },
+     {
+      "hoi": "Mã nào là lỗi do chính mã của bạn ném ra?",
+      "dapAn": [
+       "502",
+       "500",
+       "503"
+      ],
+      "dung": 1,
+      "vi": "500 là app hỏng. 502 là proxy nói backend hỏng."
+     }
+    ]
+   }
+  }
+ }
+}

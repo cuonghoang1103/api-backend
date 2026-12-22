@@ -1,0 +1,219 @@
+{
+ "khoa": "git",
+ "bai": {
+  "git-3-2-hai-kieu-merge": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`git merge` làm một trong hai việc tuỳ hình dạng lịch sử. Hiểu hai việc đó là trả lời được câu \"sao lúc thì có commit hợp nhất, lúc thì không?\".",
+    "moXe": {
+     "nhan": "Đọc đồ thị",
+     "tieuDe": "Đọc đồ thị từ dưới lên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "git log --graph",
+         "mau": "*   8c4f2a1 (HEAD -> main) Merge branch 'feature/login'\n|\\\n| * 1a2b3c4 (feature/login) fix: reject expired refresh tokens\n| * 9e2d4b7 feat(auth): add refresh token rotation\n* | 5f7a9c2 fix(feed): stop 500 when a post has no author\n|/\n* 7b3e9d1 refactor(api): extract pagination into a helper",
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7b3e9d1",
+           "nghia": "Điểm gốc hợp nhất: tổ tiên chung, chỗ hai bên tách ra."
+          },
+          {
+           "v": "gv",
+           "t": "5f7a9c2",
+           "nghia": "Việc của người khác, đã vào `main` trong lúc bạn làm."
+          },
+          {
+           "v": "gv",
+           "t": "1a2b3c4",
+           "nghia": "Commit cuối của nhánh bạn."
+          },
+          {
+           "v": "gv",
+           "t": "8c4f2a1",
+           "nghia": "Commit hợp nhất, có hai cha: `HEAD^1` là phía main, `HEAD^2` là phía nhánh."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hợp nhất ba chiều, từng bước",
+     "gioiThieu": "Cả hai nhánh đều đã tiến, nên Git không thể chỉ dời con trỏ.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "main",
+         "ten": "main",
+         "phu": "5f7a9c2"
+        },
+        {
+         "id": "nhanh",
+         "ten": "feature/login",
+         "phu": "1a2b3c4"
+        },
+        {
+         "id": "goc",
+         "ten": "Tổ tiên chung",
+         "phu": "7b3e9d1"
+        },
+        {
+         "id": "merge",
+         "ten": "Commit mới",
+         "phu": "8c4f2a1",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "main",
+         "den": "goc",
+         "nhan": "tìm gốc",
+         "dong": "git merge-base main feature/login"
+        },
+        {
+         "tu": "goc",
+         "den": "nhanh",
+         "nhan": "so A→C",
+         "dong": "So A→C và A→D"
+        },
+        {
+         "tu": "goc",
+         "den": "main",
+         "nhan": "so A→D",
+         "dong": "Mỗi bên đã đổi gì so với điểm xuất phát chung?"
+        },
+        {
+         "tu": "main",
+         "den": "merge",
+         "nhan": "cha 1",
+         "ketQua": "duoc",
+         "dong": "cha 1 = main (D)"
+        },
+        {
+         "tu": "nhanh",
+         "den": "merge",
+         "nhan": "cha 2",
+         "ketQua": "duoc",
+         "dong": "cha 2 = feature (C)"
+        },
+        {
+         "tu": "main",
+         "den": "merge",
+         "nhan": "xong",
+         "ketQua": "duoc",
+         "dong": "Merge made by the 'ort' strategy.",
+         "nhanManh": false
+        }
+       ],
+       "trong": "Bấm Chạy để xem Git làm gì.",
+       "ketLuan": "Nhờ biết tổ tiên chung, Git phân biệt được \"bạn thêm dòng này\" với \"họ xoá nó\". Cùng những dòng bị cả hai bên sửa thì thành xung đột."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng một lệnh, hai kết quả",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git merge feature/login",
+       "ketQua": [
+        [
+         "Updating 7b3e9d1..1a2b3c4",
+         "Fast-forward"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "main chưa nhúc nhích",
+       "sac": "ok",
+       "giaiThich": "Không có commit mới. Git chỉ trượt con trỏ `main` tới `1a2b3c4`, lịch sử là một đường thẳng."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git merge feature/login",
+       "ketQua": [
+        [
+         "Merge made by the 'ort' strategy."
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Cả hai bên đều đã tiến",
+       "giaiThich": "Có một commit hợp nhất mới với hai cha."
+      },
+      {
+       "kieu": "truong",
+       "muc": [
+        {
+         "v": "ca",
+         "t": "--no-ff",
+         "nghia": "Luôn tạo commit hợp nhất, để mỗi tính năng còn dấu vết trong lịch sử."
+        },
+        {
+         "v": "ca",
+         "t": "--ff-only",
+         "nghia": "Từ chối nếu không fast-forward được. Rất hợp với `git pull`."
+        },
+        {
+         "v": "ca",
+         "t": "--squash",
+         "nghia": "Gom mọi thay đổi của nhánh thành một cục, bạn commit một lần."
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git merge --abort",
+       "ketQua": [
+        [
+         ""
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Đổi ý giữa chừng",
+       "giaiThich": "Đang giữa xung đột: trả mọi thứ về trước lúc merge."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn rẽ nhánh, làm hai commit, `main` chưa có gì mới. `git merge` làm gì?",
+      "dapAn": [
+       "Tạo commit hợp nhất",
+       "Chỉ dời con trỏ main tới commit cuối của nhánh",
+       "Báo xung đột"
+      ],
+      "dung": 1,
+      "vi": "Đó là fast-forward: main là tổ tiên của nhánh nên không có gì phải điều hoà."
+     },
+     {
+      "hoi": "\"Ba\" trong hợp nhất ba chiều là những gì?",
+      "dapAn": [
+       "Ba nhánh",
+       "Hai đầu nhánh cộng tổ tiên chung",
+       "Ba người review"
+      ],
+      "dung": 1,
+      "vi": "Git so mỗi đầu nhánh với tổ tiên chung để biết bên nào thêm, bên nào xoá."
+     },
+     {
+      "hoi": "Muốn `git pull` báo lỗi thay vì âm thầm tạo commit hợp nhất?",
+      "dapAn": [
+       "--squash",
+       "--no-ff",
+       "--ff-only"
+      ],
+      "dung": 2,
+      "vi": "`--ff-only` từ chối hợp nhất trừ khi đó là fast-forward."
+     }
+    ]
+   }
+  }
+ }
+}

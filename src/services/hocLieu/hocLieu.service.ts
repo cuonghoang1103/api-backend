@@ -13,12 +13,13 @@
  * không đủ quyền ⇒ chỉ mục lục + mô tả, không có nội dung. Đáp án đề thi chỉ qua `buildReview` (sau khi nộp — như web).
  * Hàm nào cũng CHỈ ĐỌC.
  */
+import { duocXemDapAnTheoBai } from '../course/nopQuiz.js';
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
 import { coQuyenHocKhoa, laAdminNguoiDung, quyenXemBai } from '../course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../course/hocThu.js';
-import { quizTuDuLieuBai } from '../courseTutor.context.js';
+import { boKhoiGap, quizTuDuLieuBai } from '../courseTutor.context.js';
 import * as phuDeSvc from '../video/phuDe.service.js';
 import * as codeLab from '../codeLab.service.js';
 import * as examSvc from '../exam.service.js';
@@ -156,10 +157,12 @@ export async function noiDungBaiKhoa(userId: number, slug: string, lesson: strin
   }
   const en = !!o.english;
   const phan: string[] = [`# ${viTieuDe(l.title)}`, `_Khoá ${viTieuDe(c.title)} › ${viTieuDe(l.section.title)} · ${l.lessonType}_ · ${link}`];
-  if (l.content) phan.push(htmlSangMd(l.content, en));
+  /* Cùng luật với gia sư trên web (QUIZLO2212): bài quiz chưa nộp thì công cụ đọc học liệu cũng không đưa đáp án. */
+  const mo = await duocXemDapAnTheoBai(userId, l.id);
+  if (l.content) phan.push(htmlSangMd(mo ? l.content : boKhoiGap(l.content), en));
   const quiz = quizTuDuLieuBai((l.details as { quizData?: unknown } | null)?.quizData, en);
   if (quiz.length) {
-    phan.push('## Câu hỏi của bài (kèm đáp án để chấm)\n' + quiz.map((q) => `${q.n}. ${q.prompt}\n${q.options.map((op, j) => `   ${String.fromCharCode(65 + j)}. ${op}`).join('\n')}${q.correctIndexes.length ? `\n   - Đáp án: ${q.correctIndexes.map((i) => String.fromCharCode(65 + i)).join(', ')}` : ''}${q.explanation ? `\n   - Giải thích: ${q.explanation}` : ''}`).join('\n'));
+    phan.push((mo ? '## Câu hỏi của bài (kèm đáp án để chấm)\n' : '## Câu hỏi của bài (người học chưa nộp quiz trên web nên không kèm đáp án; hãy gợi ý, đừng giải hộ)\n') + quiz.map((q) => `${q.n}. ${q.prompt}\n${q.options.map((op, j) => `   ${String.fromCharCode(65 + j)}. ${op}`).join('\n')}${mo && q.correctIndexes.length ? `\n   - Đáp án: ${q.correctIndexes.map((i) => String.fromCharCode(65 + i)).join(', ')}` : ''}${mo && q.explanation ? `\n   - Giải thích: ${q.explanation}` : ''}`).join('\n'));
   }
   // Lời giảng video (phụ đề) — cùng cửa phòng học; không có thì bỏ qua.
   if (l.videoUrl) {

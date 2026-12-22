@@ -1068,6 +1068,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     key={currentLesson.id}
                     quiz={(currentLesson as { quizData?: QuizData }).quizData as QuizData}
                     locale={locale}
+                    luuLuotCho={daDangNhap ? currentLesson.id : undefined}
                     onSubmitted={() => { if (!isCompleted(currentLesson.id)) markComplete(); }}
                   />
                 </div>

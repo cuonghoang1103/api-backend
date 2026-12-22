@@ -7,6 +7,7 @@ import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
 import { docSlideHoi } from '../services/courseTutor.context.js';
 import { uploadDocument, deleteByUrl, UploadError } from '../storage/uploadService.js';
@@ -3236,6 +3237,21 @@ export function docAnhDan(raw: unknown): { media_type: string; data: string }[] 
   return ra.length ? ra : undefined;
 }
 
+// ─── Quiz trong bài: máy chủ ghi lượt làm (QUIZLO2212) ───────────────
+// Trình duyệt vẫn tự chấm để hiện kết quả ngay; hai tuyến này để máy chủ biết ai ĐÃ NỘP — gia sư chỉ được thấy đáp án khi đó.
+router.post('/lessons/:id(\d+)/quiz/start', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    await chanBaiKhongQuyen(req.userId, Number(req.params.id));
+    res.json({ success: true, data: await batDauQuiz(req.userId!, Number(req.params.id)) });
+  } catch (e) { next(e); }
+});
+router.post('/lessons/:id(\d+)/quiz/submit', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    await chanBaiKhongQuyen(req.userId, Number(req.params.id));
+    res.json({ success: true, data: await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers) });
+  } catch (e) { next(e); }
+});
+
 // POST /api/v1/courses/lessons/:id/ai/ask — hỏi bất cứ điều gì về bài đang học.
 router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
@@ -3245,6 +3261,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
       question: String(req.body?.question || ''),
       history: Array.isArray(req.body?.history) ? req.body.history : [],
       english: req.body?.english === true,
+      ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
       cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 40) : undefined,
       // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
       // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
@@ -3269,7 +3286,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
     // đó đúng là lúc người dùng ít để ý nhất.
     await luuLuotHoi(
       Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out.answer, req.body?.english === true,
+      String(req.body?.question || ''), out.answer, out.english,
     );
   } catch (e) { next(e); }
 });
@@ -3299,6 +3316,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
         question: String(req.body?.question || ''),
         history: Array.isArray(req.body?.history) ? req.body.history : [],
         english: req.body?.english === true,
+        ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
         cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 40) : undefined,
         // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
         // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
@@ -3321,13 +3339,13 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
     );
     // cached:true ⇒ out.answer là bản có sẵn, không có delta nào trước đó → frontend
     // hiện thẳng answer + gắn nhãn "⚡ Trả lời có sẵn".
-    send({ type: 'done', answer: out.answer, cached: out.cached });
+    send({ type: 'done', answer: out.answer, cached: out.cached, english: out.english });
     /* Lưu SAU khi đã gửi xong cho người dùng: ghi vào DB không được nằm giữa
        họ và câu trả lời. Lưu cả lượt lấy từ cache — mục "Câu hỏi thường gặp"
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
     await luuLuotHoi(
       Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out.answer, req.body?.english === true,
+      String(req.body?.question || ''), out.answer, out.english,
     );
   } catch (e) {
     send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.' });
@@ -3401,8 +3419,10 @@ router.get('/lessons/:id(\\d+)/ai/asks', authenticate, async (req, res: Response
        Phân trang theo ID chứ không `skip`: `skip` trượt khi có câu mới chen
        vào giữa hai lần gọi, và người đọc sẽ thấy lặp hoặc hụt mất một câu. */
     const truoc = Number(req.query.truoc);
+    /* Bài QUIZ mà người xem chưa nộp: câu trả lời cho người ĐÃ nộp có thể nêu đáp án ⇒ chỉ thấy câu của chính mình (QUIZLO2212). */
+    const xemHet = await duocXemDapAnTheoBai(req.userId, lessonId);
     const rows = await prisma.lessonTutorAsk.findMany({
-      where: { lessonId, ...(Number.isFinite(truoc) && truoc > 0 ? { id: { lt: truoc } } : {}) },
+      where: { lessonId, ...(xemHet ? {} : { userId: req.userId! }), ...(Number.isFinite(truoc) && truoc > 0 ? { id: { lt: truoc } } : {}) },
       orderBy: { id: 'desc' },
       take: 41,
       select: {

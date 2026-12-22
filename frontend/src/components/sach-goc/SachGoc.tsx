@@ -22,6 +22,7 @@ import { useLangUser } from '@/components/language/primitives';
 import { GiaSu, type Turn } from '@/components/sach-hoc/GiaSu';
 import { AI_TIMEOUT, setDefaultVoice } from '@/components/sach-hoc/audio';
 import type { TutorAsk } from '@/components/sach-hoc/tutorContext';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import cs from '@/components/sach-hoc/course.module.css';
 import { TrangAnh } from './TrangAnh';
 import { AnhNho } from './AnhNho';
@@ -239,6 +240,7 @@ export default function SachGoc() {
     <div className={`${cs.root} ${cs.ja} ${st.goc}`}>
       <div className={st.thanh}>
         <div className={st.thanhTrong}>
+          <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
           <Link href={veBai} className={cs.iconBtn} aria-label="Về bài học"><ArrowLeft size={18} /></Link>
           <div className={st.tieuDe}>
             <span>📷 Sách gốc</span>

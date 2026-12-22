@@ -23,6 +23,7 @@ import { NhomHocList, NutHocTiep } from './NhomHocList';
 import { xepNhomHoc } from './nhomHoc';
 import { KanjiHost } from './KanjiSheet';
 import { DanhSachVideoBai, VideoBai, VideoTheoMuc, chiaNeo, neoId, veLessonVideo } from './VideoBai';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import { docTruyVan, ghiTruyVan, laAppDesktop } from './moiTruong';
 import dynamic from 'next/dynamic';
 // Nạp chậm nhưng vẫn dựng ở máy chủ: khoá có trang tổng quan riêng thì không tải.
@@ -548,9 +549,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
         )}
         {!dungVoBai && !tranMan && <div className={s.bar}>
           <div className={s.barInner}>
-            <Link href={course.backHref} className={s.iconBtn} aria-label="Quay lại">
-              <ArrowLeft size={18} />
-            </Link>
+            <NutDoiNgonNgu lop={`${s.iconBtn} ${s.doiNgonNgu}`} />
             <span className={s.barTitle}>{course.title}</span>
             {course.boTap && course.boTap.length > 1 && (
               <nav className={s.boTapBar} aria-label="Chọn tập">

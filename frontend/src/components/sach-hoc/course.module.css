@@ -2363,7 +2363,7 @@
 /* Khoá có bảng màu riêng: nút hàng trên của thanh cao 44px, chia đều bề ngang. */
 @media (max-width: 560px) {
   .root[data-khung] .barInner { padding: 4px 12px 6px; }
-  .root[data-khung] .barInner > :is(.iconBtn, .tutorBtn):not(.phongCachNut) { flex: 1 1 44px; min-width: 0; height: 44px; justify-content: center; }
+  .root[data-khung] .barInner > :is(.iconBtn, .tutorBtn):not(.phongCachNut, .doiNgonNgu) { flex: 1 1 44px; min-width: 0; height: 44px; justify-content: center; }
   .root[data-khung] .barProgress { font-size: 0; }
   .root[data-khung] .barProgress svg { width: 18px; height: 18px; }
   .root[data-khung] .barProgress .chipVach { display: inline-block; width: 16px; margin-left: 0; }
@@ -2386,24 +2386,28 @@
 @container thanhkhoa (max-width: 1279px) {
   .barInner .btnLabel { display: none; }
 }
-/* Hẹp hơn nữa (điện thoại, cửa sổ nửa màn): hai hàng. Hàng trên là các nút, hàng dưới là tên khoá, Phong cách học, tốc độ nghe. */
+/* Hẹp hơn nữa (điện thoại, cửa sổ nửa màn): hai hàng. Hàng trên: Ngôn ngữ khác (lối ra), tên khoá, Phong cách học, tốc độ nghe. Hàng dưới: các nút. */
 @container thanhkhoa (max-width: 880px) {
   .barInner { flex-wrap: wrap; row-gap: 4px; }
+  .barInner::before { content: ''; order: -1; flex: 0 0 100%; } /* ngắt hàng */
   .barInner > .tutorBtn { margin-left: auto; }
-  .barTitle { order: 1; flex: 1 1 90px; }
-  .phongCachNut { order: 2; }
-  .rateGroup { order: 3; }
+  .doiNgonNgu { order: -5; }
+  .barTitle { order: -4; flex: 1 1 90px; }
+  .phongCachNut { order: -3; }
+  .rateGroup { order: -2; }
 }
 @container thanhkhoa (max-width: 620px) {
   .barProgress .chipVach { display: none; }
 }
 @container thanhkhoa (max-width: 480px) {
   .barTitle { display: none; } /* tên khoá đã có ở đầu trang */
-  .phongCachNut { flex: 1; }
+  .phongCachNut, .doiNgonNgu { flex: 1 0 auto; }
+  .barInner { column-gap: 6px; }
 }
 /* Nút "Phong cách học": luôn có chữ và viền để không ai phải đi tìm. */
-.iconBtn.phongCachNut { min-height: 36px; padding: 0 12px; border: 1px solid var(--lh-accent); color: var(--lh-accent); font-weight: 650; }
-.iconBtn.phongCachNut:hover { background: var(--lh-accent-soft); color: var(--lh-accent); }
+.iconBtn:is(.phongCachNut, .doiNgonNgu) { min-height: 36px; padding: 0 12px; border: 1px solid var(--lh-accent); color: var(--lh-accent); font-weight: 650; }
+@container thanhkhoa (max-width: 480px) { .iconBtn:is(.phongCachNut, .doiNgonNgu) { min-height: 44px; padding: 0 8px; gap: 5px; } }
+.iconBtn:is(.phongCachNut, .doiNgonNgu):hover { background: var(--lh-accent-soft); color: var(--lh-accent); }
 
 /* ═══════════ Màn chào mỗi ngày theo bộ màu của khoá (22/12/2026) ═══════════
    Khoá có bảng màu riêng thì màn chào dùng giấy, mực, màu nhấn của khoá đó thay cho nền tím. Linh vật, lời chào, nút giữ nguyên. */

@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (tiếng Anh, bàn đĩa than) — tờ danh sách bài mất chữ, tên bài cụt giữa chừng (GHIDIA2212)
+- **Triệu chứng:** đổi sang đĩa khác, tờ giấy kèm đĩa chỉ còn vài dòng chữ: có dòng kẻ mà không có tên bài, "Listening Part 2 — độc thoại bối…" bị cắt ngang. Người học gặp trên Cốc Cốc; dựng lại được 4/5 lần bằng Chrome thật có GPU, Chromium không màn hình thì không bao giờ thấy.
+- **Nguyên nhân:** không phải chiều cao cố định hay hiệu ứng: bố cục đo ra đủ chữ. `.ghi` mang `filter: drop-shadow` trên khối vừa xoay vừa có chữ thay đổi (`dia/ban.module.css`), Chromium vẽ lại sót từng ô của lớp đó.
+- **Cách sửa:** bóng đổ chuyển sang một lớp giấy riêng (`::before`), khối chữ không còn `filter`. Tờ "Lịch diễn" cũng vậy: bóng nằm ở ảnh. `tienDoBaKhoa.test.ts` giữ luật này.
+- **Ảnh hưởng:** mọi người dùng Chrome, Cốc Cốc, Edge trên máy có GPU, từ khi bàn đĩa than lên web (lượt sáu). Không mất dữ liệu.  Tờ giấy của "Tủ trăm chữ" (tiếng Trung) dùng cùng cách vẽ, đã sửa trước khi lên web.
+- **Bài học:** không đặt `filter` lên khối có chữ sẽ đổi. Soát giao diện có `filter`, `mix-blend-mode` thì chụp cả bằng Chrome thật (`channel: 'chrome'`, `--use-angle=metal`), chỉ Chromium không màn hình là chưa đủ.
+
+### 22/12/2026 — Web (ngoại ngữ) — vào khoá theo phong cách mới thì không có lối ra để học tiếng khác (LOIRA2212)
+- **Triệu chứng:** bàn đĩa than và trang bài mới không có nút nào về trang Ngoại ngữ; người học phải mở menu web hoặc bấm Back.
+- **Nguyên nhân:** trang tổng quan tràn màn (`tran`) bỏ thanh trên chung, mà mũi tên quay lại chỉ nằm trên thanh đó (`CoursePage.tsx`). Bảng đối chiếu chức năng lúc làm vỏ mới liệt kê khối bài học, không liệt kê thanh điều hướng.
+- **Cách sửa:** `components/language/loi-ra/NutDoiNgonNgu.tsx`, nút đầu tiên bên trái ở mọi khung của ba khoá, cả hai phong cách và các trang phụ (thi trên máy, thẻ từ, sổ lỗi, kho đề, sách gốc…).
+- **Ảnh hưởng:** tiếng Anh năm tập và mọi trang bài mới; tiếng Nhật chỉ có một mũi tên không chữ.
+- **Bài học:** thay vỏ thì đối chiếu cả lối vào, lối ra, không chỉ nội dung. Test giữ: mọi khung đều có nút này ở vị trí đầu.
+
+### 22/12/2026 — Web (trang học) — mở bài thì tên bài bị thanh trên che, mục lục đứng sai chỗ, sơ đồ tím hết (SODO2212)
+- **Triệu chứng:** mở `/learn?lessonId=51412` trang tự cuộn xuống, dòng đầu tên bài nằm dưới thanh trên; cột mục lục mở chương 7 nhưng bài 7.5 ở dưới mép; sơ đồ khoá học 0% mà cả 19 chương tô màu "Đang học".
+- **Nguyên nhân:** trình phát video gọi `focus()` lúc gắn vào trang (`LearnPageClient.tsx`, `CourseVideoPlayer`) nên trình duyệt cuộn tới nó. `MucLucHocV2.tsx` dùng `offsetTop`, mà `<ol>` của chương có `position: relative` nên số đo tính từ chương chứ không từ khung cuộn. `SoDoKhoa` tô mọi chương cùng một biến màu nhấn.
+- **Cách sửa:** `focus({ preventScroll: true })`; đo bằng `getBoundingClientRect` so với khung cuộn; chương chỉ tím khi chứa bài đang mở (`roadmapKhoa.ts`, có test).
+- **Ảnh hưởng:** mọi khoá và môn Academy có video. Không mất dữ liệu.
+- **Bài học:** `focus()` lúc mở trang luôn kèm `preventScroll`; `offsetTop` chỉ đúng khi biết chắc offsetParent là khung cuộn.
+
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
 - **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.

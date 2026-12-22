@@ -23,7 +23,9 @@
 .the:active { transform: translateY(2px); }
 .the:disabled { filter: grayscale(0.6) brightness(0.85); cursor: default; }
 .son { background: linear-gradient(rgba(150, 18, 14, 0.9), rgba(120, 10, 10, 0.93)), url(./anh/go.webp) 50% 50%/420px; color: #ffe3a8; text-shadow: 0 1px 1px rgba(50, 0, 0, 0.9); }
-.giay { background: url(./anh/giay_do.webp) 0 0/100% 100%; filter: drop-shadow(1px 2px 1px rgba(15, 6, 2, 0.45)) drop-shadow(6px 11px 12px rgba(15, 6, 2, 0.42)); }
+/* Bóng nằm ở lớp giấy riêng, khối có chữ không mang filter (Chromium vẽ lại sót chữ, xem GHIDIA2212 trong docs/so-loi.md). */
+.giay { position: relative; isolation: isolate; }
+.giay::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(./anh/giay_do.webp) 0 0/100% 100%; filter: drop-shadow(1px 2px 1px rgba(15, 6, 2, 0.45)) drop-shadow(6px 11px 12px rgba(15, 6, 2, 0.42)); }
 
 /* xà gỗ trên cùng: các nút, biển 百字柜 treo dưới nó */
 .xa {

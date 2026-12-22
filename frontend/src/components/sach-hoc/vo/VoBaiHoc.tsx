@@ -22,6 +22,7 @@ import type { Ao, VoBaiProps } from './kieu';
 import { NenKhungCanh } from './khung-canh/NenKhungCanh';
 import { NutKhungCanh } from './khung-canh/NutKhungCanh';
 import { useKhungCanh } from './khung-canh/useKhungCanh';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './vo.module.css';
 import k from './khoi.module.css';
 
@@ -139,6 +140,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
       <NenKhungCanh kc={kc} kieu="bai" />
       <div className={s.khung}>
         <header className={s.dau}>
+          <NutDoiNgonNgu lop={s.nhan} />
           <button type="button" className={s.nhan} onClick={p.onVe}>{ao.nhanVe}</button>
           {lesson && !dangLuyen && (
             <button type="button" className={s.nhan} aria-pressed={trai} onClick={() => { stopAudio(); setTrai(!trai); lenDau(); }}>{trai ? 'Lật từng trang' : 'Trải cả bài để in'}</button>

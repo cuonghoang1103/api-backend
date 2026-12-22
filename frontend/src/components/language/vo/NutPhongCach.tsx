@@ -19,7 +19,7 @@ const CHU = {
 const useChu = () => { const vi = useTranslation().locale === 'vi'; return { c: CHU[vi ? 'vi' : 'en'], nn: (vi ? 'vi' : 'en') as 'vi' | 'en' }; };
 
 /** Ảnh thu nhỏ vẽ bằng SVG: Cổ điển là trang sách có mục lục; mỗi khoá một cảnh riêng. */
-function Hinh({ khoa, ma }: { khoa: KhoaVo; ma: Vo }) {
+export function HinhPhongCach({ khoa, ma }: { khoa: KhoaVo; ma: Vo }) {
   if (ma === 'cu') return (
     <svg viewBox="0 0 120 76" aria-hidden><path fill="#f5f1e8" d="M0 0h120v76H0z" /><path fill="#fffdf8" stroke="#cfc4b1" d="M8 10h26v58H8zM42 10h70v58H42z" /><path stroke="#8b7f6c" strokeWidth="2.5" d="M13 19h16M13 27h12M13 35h15M13 43h11" /><path stroke="#2a241c" strokeWidth="4.5" d="M50 22h34" /><path stroke="#b9ad99" strokeWidth="2.5" d="M50 33h54M50 41h54M50 49h40" /><path stroke={{ nhat: '#4a5d2a', anh: '#96371f', trung: '#a61f24' }[khoa]} strokeWidth="3" d="M50 59h30" /></svg>
   );
@@ -66,7 +66,7 @@ export function NutPhongCach({ khoa, vo, lop, bieuTuong = true }: { khoa: KhoaVo
           <div role="radiogroup" aria-label={c.nut} className={s.luoi}>
             {PHONG_CACH[khoa].map((p) => (
               <button key={p.ma} type="button" role="radio" aria-checked={p.ma === vo} onClick={() => chon(p.ma)}>
-                <Hinh khoa={khoa} ma={p.ma} />
+                <HinhPhongCach khoa={khoa} ma={p.ma} />
                 <span><b>{p.ten[nn]}</b><small>{p.mo[nn]}</small>{p.ma === vo && <em><Check size={15} strokeWidth={3} aria-hidden /> {c.dang}</em>}</span>
               </button>
             ))}

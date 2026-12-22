@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Inline } from '@/components/sach-hoc/Blocks';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import cs from '@/components/sach-hoc/course.module.css';
 import { KHOA_TAI_LIEU, khoaCuaLesson, laFileBoSung, layNghe, layTaiLieu, taiAmThanh, useQuyenSachRieng, type KhoaTaiLieu, type TrackNghe } from './useSachRieng';
 
@@ -66,7 +67,8 @@ export default function NgheRieng() {
 
   return (
     <div className={`${cs.root} ${cs.ja}`} style={{ maxWidth: 860, margin: '0 auto', padding: '16px 16px 80px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
         <Link href="/language/ja/dekiru/sach-goc" className={cs.iconBtn} aria-label="Về sách gốc"><ArrowLeft size={18} /></Link>
         <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>🎧 Bản chép file nghe (riêng)</h1>
       </div>

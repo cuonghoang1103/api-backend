@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
+- **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
+- **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.
+- **Cách sửa:** `routes/music.mount.ts` gom 8 router sau `middleware/congNhac.ts`, cổng này hỏi `quyenNhac` (đọc CSDL) và che khoá kho trong mọi thân JSON. Link phát mang vé HMAC 10 phút gắn người dùng (`services/nhac/veNghe.ts`). Nhạc gắn bài viết mặc định khoá (`nhacBaiViet.ts`). Tệp nhạc mới vào `nhac-rieng/`; tệp cũ đổi tên bằng `scripts/nhac-chuyen-kho-rieng.mjs`.
+- **Ảnh hưởng:** link media cũ còn sống tới khi chủ máy chạy script đổi tên. Tab web mở từ trước deploy phải tải lại mới nghe tiếp. Mức ADMIN_ONLY nay đúng nghĩa "chỉ mình tôi" (trước đó Pro vẫn vào được ở mức này); thêm mức PRO. Kèm theo: sửa bài trong playlist người khác và tải từ YouTube cho mọi tài khoản cũng đã đóng.
+- **Bài học:** quyền phải nằm ở một chỗ mà tuyến mới tự rơi vào, không phải ở từng tuyến; thẻ `<audio>` không gửi được đăng nhập nên quyền phải nằm trong link có hạn.
+
+### 22/12/2026 — Dây chuyền video — hơn 200 tập dựng xong nằm chờ cả tuần, log vẫn ghi "không có tập sót" (KETVIDEO2212)
+- **Triệu chứng:** 230 tập có `video.mp4` mà chưa lên R2; 5 khoá (AWS DevOps Pro, Cloud Architecture, Jenkins & GitLab CI, IaC, Performance) gần như trống video; mọi lab của Java Core và Kubernetes không có video. 23 tập giọng "CẦN SOÁT" kẹt tới 28 ngày.
+- **Nguyên nhân:** `tu-day-r2-nha.mjs` và `tu-day-r2.mjs` (video-bai-giang/xuat) `continue` ở chín chỗ mà không ghi gì: khoá chưa có `content/course-videos/<khoá>.mjs`; bài EXERCISE/QUIZ; mẫu `on-thi` khớp cả tên chương lẫn "con-thieu". 25 lab nữa chưa có bài trên web vì nội dung 4 khoá DevOps nằm chưa commit từ 11/12. Điểm giọng < 0,80 phần lớn do máy nghe chép "hai chấm bốn" thành "2 .4".
+- **Cách sửa:** luật lọc dùng chung ở `xuat/loc-tap.mjs` (có test), mỗi tập có video hoặc được đẩy hoặc có lý do trong `bo-qua.json`; tự tạo danh sách cho khoá mới; kiểm hình, tiếng, độ dài so với SRT trước khi đẩy; tạm dừng khi máy nhà đang docker build. `len-r2.mts` chỉ đóng gói lại bản gốc đã đúng chuẩn web thay vì nén lại (nén lại tốn 4–6 phút mà tệp to hơn 1,2–1,4 lần). `kiem-gio.sh` cảnh báo hai loại kẹt quá 24 giờ. Trang học thôi ghi "Chưa có file PDF" trên lab có bài viết và video.
+- **Ảnh hưởng:** người học không thấy các video đó và 104 lab/quiz của 4 khoá DevOps cho tới lần deploy này. Không mất dữ liệu.
+- **Bài học:** bộ lọc bỏ thứ gì thì phải nói bỏ cái gì, vì sao; "không có tập sót" chỉ đáng tin khi số bị bỏ cũng được in ra. Cảnh báo phải đo theo TUỔI của việc chờ, không chỉ theo tiến trình còn sống.
+
 ### 22/12/2026 — Web (khoá sách) — đoạn bài đọc có chữ in đậm bị xé thành nhiều cột, tràn khỏi màn hình điện thoại (BAIDOCCOT2212)
 - **Triệu chứng:** IELTS Tập 3 Ngày 21, bài đọc ở 390px: tên "Laura Chen", "Ingrid Halvorsen" nằm ngoài mép phải tới 204px; trên máy tính câu văn bị chia thành các cột hẹp.
 - **Nguyên nhân:** `.passagePara` là `display: flex` để đặt nhãn A, B, C cạnh chữ, nhưng chữ được đổ thẳng vào đó. Chỉ cần một cụm `**đậm**` hay `==dạ quang==` là đoạn văn tách thành nhiều phần tử flex.
@@ -46,6 +60,13 @@
 - **Cách sửa:** bỏ video đó ở `ielts/videos.ts` (bài vẫn còn video chính thức của TakeIELTS). Quét 690 video và 346 ảnh của năm tập: chỉ một mục này hỏng.
 - **Ảnh hưởng:** một bài, bớt một video tham khảo.
 - **Bài học:** liên kết của người khác có thể chết bất cứ lúc nào, nên quét lại định kỳ bằng oEmbed.
+
+### 22/12/2026 — Web (quiz trong bài, quiz lớp học) — xáo phương án làm lời giải "B đúng" chỉ sai câu (QUIZNHAN2212)
+- **Triệu chứng:** lời giải viết "B đúng, C là phương án hấp dẫn nhất" trong khi B, C trên màn hình đã là phương án khác; 1.099 câu của 26.128 câu quiz.
+- **Nguyên nhân:** `quizLogic.ts › phuThuocViTri` chỉ nhận "đáp án B / option B", không nhận chữ cái đứng một mình; `work/quizRules.ts › buildPaper` xáo mà không xét gì.
+- **Cách sửa:** hàm thuần `nhacChuPhuongAn` (hai bản giống hệt ở `frontend/src/lib` và `src/utils`, test so từng byte): câu nào đề, phương án hoặc lời giải gọi phương án bằng chữ cái thì giữ thứ tự gốc. Tổng 3.018 câu không xáo.
+- **Ảnh hưởng:** người làm quiz từ lúc bật xáo (22/12) đọc lời giải chỉ sai phương án; điểm không sai vì chấm theo chỉ số gốc.
+- **Bài học:** bật xáo phương án thì phải quét cả LỜI GIẢI trên toàn kho, không chỉ chữ trong phương án; soạn mới thì nhắc phương án bằng nội dung.
 
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.

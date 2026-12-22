@@ -1287,8 +1287,8 @@ export const noteDatabaseApi = {
 };
 
 // Music API
-// Music-page access control (3-tier: ADMIN_ONLY | SPECIFIC | EVERYONE).
-export type MusicAccessMode = 'ADMIN_ONLY' | 'SPECIFIC' | 'EVERYONE';
+// Music-page access control (ADMIN_ONLY = chỉ mình tôi | PRO = gói Pro | EVERYONE = mọi người).
+export type MusicAccessMode = 'ADMIN_ONLY' | 'PRO' | 'EVERYONE';
 export const musicAccessApi = {
   // Public (optionalAuth): does the current viewer get the /music page?
   check: () =>

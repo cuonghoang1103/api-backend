@@ -30,7 +30,7 @@
     {"chu":"風景","doc":"ふうけい","nghia":"phong cảnh","loai":"n","cap":"N4","nhom":"Tham quan","viDu":"日本の秋の風景は美しいです。","viDuDoc":"にほんのあきのふうけいはうつくしいです。","viDuNghia":"Phong cảnh mùa thu Nhật Bản rất đẹp.","anh":"ai-tu-phong-canh-da09"},
     {"chu":"記念写真","doc":"きねんしゃしん","nghia":"ảnh kỷ niệm","loai":"n","cap":"N4","capUoc":true,"nhom":"Tham quan","viDu":"友達と記念写真を撮りました。","viDuDoc":"ともだちときねんしゃしんをとりました。","viDuNghia":"Tôi đã chụp ảnh kỷ niệm với bạn bè."},
     {"chu":"ビーチ","doc":"ビーチ","nghia":"bãi biển","loai":"n","cap":"N4","capUoc":true,"nhom":"Tham quan","viDu":"ハワイのビーチがきれいです。","viDuDoc":"ハワイのビーチがきれいです。","viDuNghia":"Bãi biển ở Hawaii rất đẹp.","anh":"beach-with-umbrella"},
-    {"chu":"寺","doc":"てら","nghia":"chùa","loai":"n","cap":"N4","nhom":"Tham quan","viDu":"古いお寺を見ました。","viDuDoc":"ふるいおてらをみました。","viDuNghia":"Tôi đã thăm một ngôi chùa cổ."},
+    {"chu":"寺","doc":"てら","nghia":"chùa","loai":"n","cap":"N4","nhom":"Tham quan","viDu":"古いお寺を見ました。","viDuDoc":"ふるいおてらをみました。","viDuNghia":"Tôi đã thăm một ngôi chùa cổ.","anh":"ai-tu-chua-4400"},
     {"chu":"神社","doc":"じんじゃ","nghia":"đền thờ thần đạo","loai":"n","cap":"N5","nhom":"Tham quan","viDu":"神社に行きました。","viDuDoc":"じんじゃにいきました。","viDuNghia":"Tôi đã đến đền thờ thần đạo.","anh":"shinto-shrine"},
     {"chu":"美術館","doc":"びじゅつかん","nghia":"bảo tàng mỹ thuật","loai":"n","cap":"N5","nhom":"Tham quan","viDu":"美術館で絵を見ます。","viDuDoc":"びじゅつかんでえをみます。","viDuNghia":"Tôi xem tranh ở bảo tàng mỹ thuật.","anh":"framed-picture"},
     {"chu":"博物館","doc":"はくぶつかん","nghia":"bảo tàng","loai":"n","cap":"N3","nhom":"Tham quan","viDu":"博物館は駅の近くです。","viDuDoc":"はくぶつかんはえきのちかくです。","viDuNghia":"Bảo tàng ở gần ga.","anh":"classical-building"},

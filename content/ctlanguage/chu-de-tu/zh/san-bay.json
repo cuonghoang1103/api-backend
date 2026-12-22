@@ -12,7 +12,7 @@
     {"chu":"手提行李","doc":"shǒutí xíngli","nghia":"hành lý xách tay","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Làm thủ tục","viDu":"手提行李不能超过七公斤。","viDuNghia":"Hành lý xách tay không được quá 7 kg.","anh":"ai-tu-hanh-ly-xach-tay-9768"},
     {"chu":"超重","doc":"chāozhòng","nghia":"quá cân","loai":"adj","cap":"HSK2","capUoc":true,"nhom":"Làm thủ tục","viDu":"行李超重了，要补钱。","viDuNghia":"Hành lý quá cân, phải trả thêm tiền."},
     {"chu":"经济舱","doc":"jīngjìcāng","nghia":"hạng phổ thông","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Làm thủ tục","anh":"ai-tu-hang-pho-thong-8e89"},
-    {"chu":"商务舱","doc":"shāngwùcāng","nghia":"hạng thương gia","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Làm thủ tục","viDu":"商务舱旅客优先登机。","viDuNghia":"Khách hạng thương gia lên máy bay trước."},
+    {"chu":"商务舱","doc":"shāngwùcāng","nghia":"hạng thương gia","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Làm thủ tục","viDu":"商务舱旅客优先登机。","viDuNghia":"Khách hạng thương gia lên máy bay trước.","anh":"ai-tu-hang-thuong-gia-6c37"},
     {"chu":"靠窗","doc":"kàochuāng","nghia":"gần cửa sổ","loai":"phr","cap":"HSK4","capUoc":true,"nhom":"Làm thủ tục","viDu":"我想要靠窗的座位。","viDuNghia":"Tôi muốn ghế cạnh cửa sổ."},
     {"chu":"往返","doc":"wǎngfǎn","nghia":"khứ hồi","loai":"adj","cap":"HSK6","nhom":"Làm thủ tục","viDu":"往返机票多少钱？","viDuNghia":"Vé khứ hồi bao nhiêu tiền?"},
     {"chu":"单程","doc":"dānchéng","nghia":"một chiều","loai":"adj","cap":"HSK4","capUoc":true,"nhom":"Làm thủ tục","viDu":"我想买一张去岘港的单程票。","viDuNghia":"Tôi muốn mua một vé một chiều đi Đà Nẵng."},

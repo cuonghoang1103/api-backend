@@ -352,6 +352,22 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { void loadTracks(); }, [loadTracks]);
 
+  /** Vé nghe đang giữ. Xin lại mỗi 6 phút khi có mạng để bấm bài nào cũng có link dùng ngay. */
+  const lanNapLai = useRef(0);
+  const veRef = useRef<{ ma: string; het: number } | null>(null);
+  const xinVe = useCallback(async () => {
+    if (!api || userId === null || !online) return;
+    try {
+      const r = await api.request<{ ve: string; songGiay: number }>('/api/v1/music/ve');
+      veRef.current = { ma: r.ve, het: Date.now() + r.songGiay * 1000 };
+    } catch { veRef.current = null; /* chưa được mở trang nhạc, hoặc máy chủ cũ chưa có tuyến này */ }
+  }, [api, userId, online]);
+  useEffect(() => {
+    void xinVe();
+    const t = setInterval(() => { void xinVe(); }, 6 * 60_000);
+    return () => { clearInterval(t); veRef.current = null; };
+  }, [xinVe]);
+
   /*
    * CHỐT CANH CÂM.
    *
@@ -415,7 +431,10 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     // Bài còn trỏ vào YouTube thì `/stream/:id` trả 400 — chặn ở đây để báo cho
     // ra lý do, thay vì để thẻ <audio> ném ra "Không phát được bài này".
     if (laBaiYouTube(track)) return null;
-    return `${api?.baseUrlForForms() ?? ''}/api/v1/music/stream/${track.id}`;
+    // Vé nghe 10 phút (máy chủ đòi từ 22/12/2026): thẻ <audio> không gửi được Bearer nên quyền nằm trong link.
+    const v = veRef.current;
+    const ve = v && v.het > Date.now() + 5000 ? `?ve=${encodeURIComponent(v.ma)}` : '';
+    return `${api?.baseUrlForForms() ?? ''}/api/v1/music/stream/${track.id}${ve}`;
   }, [downloaded, online, api]);
 
   const playTrack = useCallback((track: Track, danhSach?: Track[]) => {
@@ -551,7 +570,22 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       if (at === list.length - 1 && repeat === 'off' && !shuffle) { setPlaying(false); return; }
       step(1);
     };
-    const onError = () => { setError('Không phát được bài này.'); setPlaying(false); };
+    const onError = () => {
+      // Link nghe hết hạn (dừng lâu rồi nghe tiếp, máy chủ vừa khởi động lại) ⇒ xin vé mới, quay lại đúng giây — một lần mỗi 20 giây.
+      const dangDo = element.src;
+      if (/\/music\/stream\/\d+/.test(dangDo) && Date.now() - lanNapLai.current > 20_000) {
+        lanNapLai.current = Date.now();
+        const giay = element.currentTime;
+        void xinVe().then(() => {
+          if (element.src !== dangDo || !veRef.current) { setError('Không phát được bài này.'); setPlaying(false); return; }
+          element.addEventListener('loadedmetadata', () => { try { element.currentTime = giay; } catch { /* chịu */ } }, { once: true });
+          element.src = `${dangDo.split('?')[0]}?ve=${encodeURIComponent(veRef.current.ma)}`;
+          void element.play().then(() => setPlaying(true), () => setPlaying(false));
+        });
+        return;
+      }
+      setError('Không phát được bài này.'); setPlaying(false);
+    };
 
     element.addEventListener('timeupdate', onTime);
     element.addEventListener('loadedmetadata', onMeta);
@@ -567,7 +601,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       element.removeEventListener('ended', onEnded);
       element.removeEventListener('error', onError);
     };
-  }, [repeat, queue, tracks, currentId, shuffle, step]);
+  }, [repeat, queue, tracks, currentId, shuffle, step, xinVe]);
 
   // Âm lượng: nhớ lại giữa các lần mở app.
   useEffect(() => {

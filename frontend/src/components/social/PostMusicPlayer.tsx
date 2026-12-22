@@ -18,8 +18,8 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX, Music2 } from 'lucide-react';
-import { getMediaUrl } from '@/lib/utils';
+import { Lock, Volume2, VolumeX, Music2 } from 'lucide-react';
+import { api } from '@/lib/api';
 import { useFeedMusicStore } from '@/store/feedMusicStore';
 import type { MusicTrackMini } from '@/types/social';
 
@@ -61,7 +61,8 @@ export default function PostMusicPlayer({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const inViewRef = useRef(false);
 
-  const src = getMediaUrl(null, track.audioUrl ?? null, track.id);
+  // Máy chủ trả link có vé 10 phút, chỉ mở đúng bài này (không rơi về /music/stream/<id>: id ở đây là của bảng `songs`).
+  const src = track.khoa ? '' : (track.audioUrl ?? '');
   const playable = !!src && /^https?:\/\//i.test(src) && !/(?:youtube\.com|youtu\.be)/i.test(src);
   const effEnd = endSec != null && endSec > startSec ? endSec : null;
 
@@ -92,6 +93,15 @@ export default function PostMusicPlayer({
       try { a.currentTime = s; } catch { /* ignore */ }
       // Auto-repeat while the speaker is on and the post is in view.
       if (inViewRef.current && !mutedRef.current) void a.play().catch(() => {});
+    });
+    // Cuộn tới bài sau khi vé đã hết hạn ⇒ xin link mới một lần rồi phát tiếp.
+    let daXin = false;
+    a.addEventListener('error', () => {
+      if (daXin) return;
+      daXin = true;
+      api.get<{ data: { audioUrl: string | null } }>(`/songs/${track.id}/ve`)
+        .then((r) => { const u = r.data.data.audioUrl; if (u) { a.src = u; daXin = false; retry(); } })
+        .catch(() => { /* mất quyền hoặc mất mạng ⇒ im lặng, bài viết vẫn đọc được */ });
     });
     a.addEventListener('play', () => setPlaying(true));
     a.addEventListener('pause', () => setPlaying(false));
@@ -194,7 +204,7 @@ export default function PostMusicPlayer({
             loading="lazy"
           />
         ) : (
-          <Music2 className="h-4 w-4 text-white" />
+          track.khoa ? <Lock className="h-4 w-4 text-white" aria-hidden /> : <Music2 className="h-4 w-4 text-white" />
         )}
         {playable && (
           <span className="absolute inset-0 flex items-center justify-center bg-black/40">

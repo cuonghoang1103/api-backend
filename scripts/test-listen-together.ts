@@ -38,12 +38,13 @@ function makeIO(emitted: Emitted[]) {
   } as any;
 }
 
-function makeClient(io: any, emitted: Emitted[], userId: number, username: string) {
+function makeClient(io: any, emitted: Emitted[], userId: number, username: string, duoc = true) {
   const handlers = new Map<string, (...a: any[]) => void>();
   const joined = new Set<string>();
   const socket = {
     id: `sock-${userId}-${Math.random().toString(36).slice(2)}`,
     data: { user: { id: userId, username, roles: [] } },
+    rooms: joined,
     join: (r: string) => joined.add(r),
     leave: (r: string) => joined.delete(r),
     to: (room: string) => ({
@@ -55,7 +56,7 @@ function makeClient(io: any, emitted: Emitted[], userId: number, username: strin
     on: (ev: string, h: (...a: any[]) => void) => handlers.set(ev, h),
   } as any;
   io._register(socket);
-  registerListenTogether(io, socket, { id: userId, username, roles: [] });
+  registerListenTogether(io, socket, { id: userId, username, roles: [] }, async () => ({ duoc }));
   return {
     socket,
     joined,
@@ -67,7 +68,7 @@ function makeClient(io: any, emitted: Emitted[], userId: number, username: strin
         const h = handlers.get(ev);
         if (!h) return resolve(undefined);
         h(payload, (res: any) => resolve(res));
-        setTimeout(() => resolve(undefined), 0);
+        setTimeout(() => resolve(undefined), 5);
       }),
   };
 }
@@ -178,6 +179,16 @@ async function main(): Promise<void> {
   await u1.fire('disconnect');
   const list3 = await guest.fire('nowplaying:list');
   assert(!list3.items.some((i: any) => i.userId === 11), 'disconnect clears now-listening (last socket)');
+
+  // [10] Chưa được nghe nhạc (MUS-14): không tạo, không vào phòng, không thấy ai đang nghe gì
+  console.log('\n[10] No music access');
+  const la = makeClient(io, emitted, 21, 'la', false);
+  emitted.length = 0;
+  assert((await la.fire('listen:create', { track: trackA }))?.error === 'khong_co_quyen', 'create refused');
+  assert((await la.fire('nowplaying:list'))?.error === 'khong_co_quyen', 'nowplaying:list refused');
+  await la.fire('nowplaying:set', { track: trackA });
+  assert(emitted.length === 0, 'nothing broadcast');
+  assert(!la.joined.has('nhac:duoc-nghe') && u1.joined.has('nhac:duoc-nghe'), 'only allowed sockets sit in the now-playing room');
 
   console.log('\n=== Result ===');
   if (failures === 0) {

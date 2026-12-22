@@ -74,7 +74,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/academy`, changeFrequency: 'weekly', priority: 0.8 },
     // /shop only listed while the shop is enabled (lib/featureFlags.ts)
     ...(SHOP_ENABLED ? [{ url: `${SITE_URL}/shop`, changeFrequency: 'daily' as const, priority: 0.9 }] : []),
-    { url: `${SITE_URL}/music`, changeFrequency: 'weekly', priority: 0.7 },
     // `/blog` is not listed: it 301s to /tech-trends since the two blogs were
     // merged (2026-08-05). A redirecting URL in a sitemap is a soft error.
     // Individual `/blog/<slug>` resource posts DO still resolve and are

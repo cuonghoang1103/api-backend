@@ -73,7 +73,7 @@
     {"chu":"平局","doc":"píngjú","nghia":"trận hòa","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Thi đấu","viDu":"这场比赛打成了平局。","viDuNghia":"trận đấu này kết thúc với tỉ số hòa","anh":"ai-tu-tran-hoa-dfe2"},
     {"chu":"罚球","doc":"fáqiú","nghia":"quả phạt","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Thi đấu","anh":"ai-tu-qua-phat-0996"},
     {"chu":"奖牌","doc":"jiǎngpái","nghia":"huy chương","loai":"n","cap":"HSK6","nhom":"Thi đấu","viDu":"她赢得了一枚奖牌。","viDuNghia":"cô ấy giành được một huy chương","anh":"sports-medal"},
-    {"chu":"运动","doc":"yùndòng","nghia":"thể thao","loai":"n","cap":"HSK2","nhom":"Tập luyện & thể hình","viDu":"多运动对身体好。","viDuNghia":"Vận động nhiều tốt cho sức khoẻ."},
+    {"chu":"运动","doc":"yùndòng","nghia":"thể thao","loai":"n","cap":"HSK2","nhom":"Tập luyện & thể hình","viDu":"多运动对身体好。","viDuNghia":"Vận động nhiều tốt cho sức khoẻ.","anh":"ai-tu-the-thao-31ef"},
     {"chu":"锻炼","doc":"duànliàn","nghia":"tập thể dục","loai":"v","cap":"HSK4","nhom":"Tập luyện & thể hình","viDu":"爷爷每天早上锻炼身体。","viDuNghia":"Sáng nào ông cũng tập thể dục.","anh":"ai-tu-tap-the-duc-4a0f"},
     {"chu":"训练","doc":"xùn liàn","nghia":"tập luyện","loai":"v","cap":"HSK3","nhom":"Tập luyện & thể hình","viDu":"运动员每天都要进行高强度的训练。","viDuNghia":"Vận động viên mỗi ngày đều phải tập luyện cường độ cao.","anh":"ai-tu-tap-luyen-a469"},
     {"chu":"练","doc":"liàn","nghia":"luyện tập","loai":"v","cap":"HSK2","nhom":"Tập luyện & thể hình","viDu":"我每天练两个小时钢琴。","viDuNghia":"Tôi mỗi ngày luyện tập hai tiếng đàn piano.","anh":"ai-tu-luyen-tap-5123"},

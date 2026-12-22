@@ -285,7 +285,8 @@
       "cap": "C1",
       "viDu": "Extreme weather events are becoming more frequent.",
       "viDuNghia": "Các hiện tượng thời tiết cực đoan đang xảy ra thường xuyên hơn.",
-      "ghiChu": "extreme weather events (đếm được nhờ events; weather không đếm được)"
+      "ghiChu": "extreme weather events (đếm được nhờ events; weather không đếm được)",
+      "anh": "ai-tu-thoi-tiet-cuc-doan-7254"
     },
     {
       "chu": "sea-level rise",
@@ -385,7 +386,8 @@
       "cap": "C1",
       "viDu": "Wetlands act as natural flood defences.",
       "viDuNghia": "Vùng đất ngập nước đóng vai trò như lá chắn lũ tự nhiên.",
-      "ghiChu": "drain a wetland (rút cạn) · protect / restore wetlands"
+      "ghiChu": "drain a wetland (rút cạn) · protect / restore wetlands",
+      "anh": "ai-tu-vung-dat-ngap-nuoc-106d"
     },
     {
       "chu": "coral reef",

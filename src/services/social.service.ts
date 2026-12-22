@@ -20,6 +20,7 @@ import { registerSocketEmitter } from '../socket/messaging.socket.js';
 import { deleteByUrls } from '../storage/uploadService.js';
 import { getAcceptedFriendIds } from './friend.service.js';
 import { logger } from '../utils/logger.js';
+import { moKhoaNhac, moKhoaNhacMot, nhacChoBaiViet } from './nhac/nhacBaiViet.js';
 import { damBaoMfaAdmin, type MfaClaims } from './mfa/adminMfa.js';
 
 // ─── Huy hiệu PRO trên bình luận (13/09/2026) ─────────────────────────────
@@ -519,10 +520,10 @@ export async function createPost(input: CreatePostInput) {
     });
   }
 
-  return serializePost(post, {
+  return moKhoaNhacMot(serializePost(post, {
     currentUserId: input.authorId,
     pollUserVotes: freshUserVotes,
-  });
+  }), input.authorId);
 }
 
 // ─── Phase 5 home upgrade: socket ping for "X bài viết mới" ─────
@@ -644,12 +645,12 @@ export async function getPostById(postId: number, currentUserId?: number) {
     if (song) (post as any)._song = song;
   }
 
-  return serializePost(post, {
+  return moKhoaNhacMot(serializePost(post, {
     currentUserId,
     pollUserVotes,
     reactionBreakdown,
     myReactionType,
-  });
+  }), currentUserId);
 }
 
 export async function deletePost(postId: number, userId: number, mfaClaims?: MfaClaims) {
@@ -725,6 +726,7 @@ export async function updatePost(postId: number, userId: number, data: {
 
   return {
     ...updated,
+    postMusic: null, // không trả dòng Song thô (có link R2) — giao diện chỉ cần nội dung vừa sửa
     likesCount: updated._count.likes,
     commentsCount: updated._count.comments,
     savesCount: updated._count.saves,
@@ -925,7 +927,7 @@ export async function getFeed(options: FeedOptions & { currentUserId?: number })
   }
 
   return {
-    data: items.map((post: any) => {
+    data: await moKhoaNhac(items.map((post: any) => {
       // Attach the pre-loaded song as `_song` for legacy posts so
       // serializePost can read it without a per-post query.
       if (post.musicTrackId && !post.postMusic?.song && songsById.has(post.musicTrackId)) {
@@ -941,7 +943,7 @@ export async function getFeed(options: FeedOptions & { currentUserId?: number })
         myReactionType:
           (post.likes as Array<{ type: string }> | undefined)?.[0]?.type ?? null,
       });
-    }),
+    }), currentUserId),
     pagination: {
       nextCursor,
       hasNextPage,
@@ -1112,31 +1114,9 @@ export function serializePost(
     // End of the trimmed snippet (null = play to the track's end). Only the
     // PostMusic join carries this; there's no denormalized column.
     musicEndSec: post.postMusic?.endSec ?? null,
-    musicTrack: post.postMusic?.song
-      ? {
-          id: post.postMusic.song.id,
-          title: post.postMusic.song.title,
-          artist: post.postMusic.song.artist,
-          coverImage: post.postMusic.song.coverImage ?? null,
-          audioUrl: post.postMusic.song.audioUrl ?? null,
-          durationSeconds: post.postMusic.song.durationSec ?? null,
-        }
-      : post._song
-      ? {
-          // Legacy posts (Phase 3/4) only have the `musicTrackId`
-          // column populated — no PostMusic join row exists.
-          // getFeed/getPostById bulk-load the Song row for these
-          // posts and attach it as `post._song` so we can ship the
-          // same shape as the canonical join path without a
-          // per-post query.
-          id: post._song.id,
-          title: post._song.title,
-          artist: post._song.artist,
-          coverImage: post._song.coverImage ?? null,
-          audioUrl: post._song.audioUrl ?? null,
-          durationSeconds: post._song.durationSec ?? null,
-        }
-      : ((post as any).musicTrack ?? null),
+    // Mặc định KHOÁ; `moKhoaNhac` (services/nhac/nhacBaiViet.ts) mở cho người được nghe. Bài cũ chỉ có cột
+    // `musicTrackId` thì getFeed/getPostById đã gắn sẵn dòng Song vào `post._song`.
+    musicTrack: nhacChoBaiViet(post.postMusic?.song ?? post._song) ?? ((post as any).musicTrack ?? null),
     // Content-type bucket for the feed tabs / per-type badge. Falls back
     // to POST for any row/query that didn't select it.
     type: post.type ?? 'POST',
@@ -2330,12 +2310,12 @@ export async function listAllSavedPosts(
   const hasMore = rows.length > limit;
   const sliced = rows.slice(0, limit);
   return {
-    items: sliced.map((r: any) => ({
+    items: await Promise.all(sliced.map(async (r: any) => ({
       saveId: r.id,
       savedAt: r.createdAt,
       folder: r.folder,
-      post: serializePost(r.post, { currentUserId: userId }),
-    })),
+      post: await moKhoaNhacMot(serializePost(r.post, { currentUserId: userId }), userId),
+    }))),
     nextCursor: hasMore ? sliced[sliced.length - 1].id : null,
   };
 }
@@ -2391,12 +2371,12 @@ export async function listSavedPostsInCollection(
     const hasMore = legacyRows.length > limit;
     const sliced = legacyRows.slice(0, limit);
     return {
-      items: sliced.map((r: any) => ({
+      items: await Promise.all(sliced.map(async (r: any) => ({
         saveId: r.id,
         savedAt: r.createdAt,
         folder: r.folder,
-        post: serializePost(r.post, { currentUserId: userId }),
-      })),
+        post: await moKhoaNhacMot(serializePost(r.post, { currentUserId: userId }), userId),
+      }))),
       nextCursor: hasMore ? sliced[sliced.length - 1].id : null,
     };
   }
@@ -2424,9 +2404,9 @@ export async function listSavedPostsInCollection(
   const hasMore = rows.length > limit;
   const sliced = rows.slice(0, limit);
   return {
-    items: sliced.map((r: any) => {
+    items: await Promise.all(sliced.map(async (r: any) => {
       // Pass collection name so savedFolder appears correctly on the card.
-      const serialized = serializePost(r.post, { currentUserId: userId });
+      const serialized = await moKhoaNhacMot(serializePost(r.post, { currentUserId: userId }), userId);
       serialized.savedFolder = r.collection?.name ?? null;
       return {
         saveId: r.id,
@@ -2434,7 +2414,7 @@ export async function listSavedPostsInCollection(
         collectionId: r.collectionId,
         post: serialized,
       };
-    }),
+    })),
     nextCursor: hasMore ? sliced[sliced.length - 1].id : null,
   };
 }

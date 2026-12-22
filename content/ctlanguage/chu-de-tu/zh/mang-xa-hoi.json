@@ -25,7 +25,7 @@
     {"chu":"消息","doc":"xiāo xi","nghia":"tin nhắn","loai":"n","cap":"HSK3","nhom":"Nhắn tin & gọi","viDu":"你听到这个消息了吗？","viDuNghia":"Bạn đã nghe tin này chưa?","anh":"ai-tu-tin-nhan-c4e1"},
     {"chu":"聊天","doc":"liáotiān","nghia":"trò chuyện","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"我们晚上再聊天。","viDuNghia":"Tối nay mình nói chuyện tiếp nhé.","anh":"speech-balloon"},
     {"chu":"私信","doc":"sīxìn","nghia":"tin nhắn riêng","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"我给你发了私信。","viDuNghia":"Tôi đã nhắn riêng cho bạn.","anh":"ai-tu-tin-nhan-rieng-46be"},
-    {"chu":"发送","doc":"fā sòng","nghia":"gửi","loai":"v","cap":"HSK3","nhom":"Nhắn tin & gọi","viDu":"照片已经发送到你的手机了。","viDuNghia":"Ảnh đã được gửi đến điện thoại của bạn rồi."},
+    {"chu":"发送","doc":"fā sòng","nghia":"gửi","loai":"v","cap":"HSK3","nhom":"Nhắn tin & gọi","viDu":"照片已经发送到你的手机了。","viDuNghia":"Ảnh đã được gửi đến điện thoại của bạn rồi.","anh":"ai-tu-gui-2625"},
     {"chu":"接收","doc":"jiē shōu","nghia":"nhận","loai":"v","cap":"HSK6","nhom":"Nhắn tin & gọi","viDu":"手机没有接收到验证码。","viDuNghia":"Điện thoại chưa nhận được mã xác minh.","anh":"ai-tu-nhan-852d"},
     {"chu":"回复","doc":"huífù","nghia":"trả lời","loai":"v","cap":"HSK4","nhom":"Nhắn tin & gọi","viDu":"他很快就回复了我的消息。","viDuNghia":"Anh ấy trả lời tin nhắn của tôi rất nhanh.","anh":"ai-tu-tra-loi-e180"},
     {"chu":"短信","doc":"duǎnxìn","nghia":"tin nhắn văn bản","loai":"n","cap":"HSK2","nhom":"Nhắn tin & gọi","viDu":"我给你发了一条短信。","viDuNghia":"Tôi đã gửi cho bạn một tin nhắn.","anh":"ai-tu-tin-nhan-van-ban-436b"},

@@ -11,7 +11,7 @@
     {"chu":"飞机","doc":"fēijī","nghia":"máy bay","loai":"n","cap":"HSK1","nhom":"Phương tiện","viDu":"飞机十点起飞。","viDuNghia":"Máy bay cất cánh lúc 10 giờ.","anh":"airplane"},
     {"chu":"船","doc":"chuán","nghia":"thuyền","loai":"n","cap":"HSK2","nhom":"Phương tiện","viDu":"我们坐船过河。","viDuNghia":"Chúng tôi đi thuyền qua sông.","anh":"motor-boat"},
     {"chu":"轮船","doc":"lún chuán","nghia":"tàu thủy","loai":"n","cap":"HSK4","nhom":"Phương tiện","viDu":"我们坐轮船去那个海岛旅游。","viDuNghia":"Chúng tôi đi tàu thủy đến hòn đảo đó du lịch.","anh":"ship"},
-    {"chu":"电动车","doc":"diàndòngchē","nghia":"xe điện","loai":"n","cap":"HSK4","nhom":"Phương tiện","viDu":"我骑电动车上班。","viDuNghia":"Tôi đi xe điện đi làm."},
+    {"chu":"电动车","doc":"diàndòngchē","nghia":"xe điện","loai":"n","cap":"HSK4","nhom":"Phương tiện","viDu":"我骑电动车上班。","viDuNghia":"Tôi đi xe điện đi làm.","anh":"ai-tu-xe-dien-13bb"},
     {"chu":"卡车","doc":"kǎchē","nghia":"xe tải","loai":"n","cap":"HSK6","nhom":"Phương tiện","viDu":"卡车正在运货。","viDuNghia":"Xe tải đang chở hàng.","anh":"delivery-truck"},
     {"chu":"面包车","doc":"miànbāochē","nghia":"xe van","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Phương tiện","anh":"minibus"},
     {"chu":"救护车","doc":"jiùhùchē","nghia":"xe cứu thương","loai":"n","cap":"HSK6","nhom":"Phương tiện","viDu":"救护车来了。","viDuNghia":"Xe cứu thương đến rồi.","anh":"ambulance"},
@@ -90,7 +90,7 @@
     {"chu":"倒车","doc":"dǎochē","nghia":"lùi xe","loai":"v","cap":"HSK4","nhom":"Lái xe & luật giao thông","viDu":"倒车的时候要小心后面。","viDuNghia":"Khi lùi xe cần cẩn thận phía sau.","anh":"ai-tu-lui-xe-fef9"},
     {"chu":"掉头","doc":"diào tóu","nghia":"quay đầu xe","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"前面不能左转，只能在前面掉头。","viDuNghia":"Ở phía trước không thể rẽ trái, chỉ có thể quay đầu ở phía trước."},
     {"chu":"变道","doc":"biàn dào","nghia":"chuyển làn","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"请提前变道，否则会错过出口。","viDuNghia":"Xin hãy chuyển làn trước, nếu không sẽ bỏ lỡ lối ra."},
-    {"chu":"超车","doc":"chāochē","nghia":"vượt xe","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"请不要在隧道里超车，很危险。","viDuNghia":"Xin đừng vượt xe trong đường hầm, rất nguy hiểm."},
+    {"chu":"超车","doc":"chāochē","nghia":"vượt xe","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"请不要在隧道里超车，很危险。","viDuNghia":"Xin đừng vượt xe trong đường hầm, rất nguy hiểm.","anh":"ai-tu-vuot-xe-21cc"},
     {"chu":"超速","doc":"chāosù","nghia":"chạy quá tốc độ","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"司机因为超速被警察罚款了。","viDuNghia":"Tài xế bị cảnh sát phạt vì chạy quá tốc độ."},
     {"chu":"逆行","doc":"nì xíng","nghia":"đi ngược chiều","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"在高速公路上逆行非常危险。","viDuNghia":"Đi ngược chiều trên đường cao tốc rất nguy hiểm."},
     {"chu":"罚款","doc":"fákuǎn","nghia":"phạt tiền","loai":"v","cap":"HSK5","nhom":"Lái xe & luật giao thông","viDu":"超速驾驶会被罚款。","viDuNghia":"Lái xe vượt tốc độ sẽ bị phạt tiền."}

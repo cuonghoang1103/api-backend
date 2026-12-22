@@ -259,6 +259,12 @@ export const getMediaUrl = (
   if (lp.startsWith('blob:') || lp.startsWith('data:')) return lp;
   if (au.startsWith('blob:') || au.startsWith('data:')) return au;
 
+  // (0b) Link phát của trang nhạc (máy chủ trả kèm vé 10 phút, 22/12/2026) ⇒ giữ dạng KHÔNG vé làm địa chỉ cố định của bài;
+  // MusicAudioController ghép vé tươi ngay lúc phát (lib/veNhac.ts).
+  if (trackId != null && /\/api\/v1\/music\/stream\/\d+/.test(au)) {
+    return `${apiBase}/api/v1/music/stream/${trackId}`;
+  }
+
   // (1) R2 key → backend stream endpoint. We deliberately go
   // through the API instead of pointing directly at
   // `https://media.cuongthai.com/<key>` because:

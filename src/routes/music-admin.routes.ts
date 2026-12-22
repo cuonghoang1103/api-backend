@@ -68,7 +68,7 @@ router.post(
             mimetype: audioFile.mimetype,
             size: audioFile.size,
           },
-          { userId: req.userId, kind: 'songs' },
+          { userId: req.userId, kind: 'nhac' },
         );
         audioKey = res2.key;
         audioFileSize = res2.size;

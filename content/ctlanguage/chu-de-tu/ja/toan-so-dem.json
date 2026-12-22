@@ -73,7 +73,7 @@
     {"chu":"キログラム","doc":"キログラム","nghia":"ki-lô-gam","loai":"mw","cap":"N5","nhom":"Đơn vị đo","viDu":"米を二キログラム買います。","viDuDoc":"こめをにキログラムかいます。","viDuNghia":"Mua hai ki-lô-gam gạo."},
     {"chu":"リットル","doc":"リットル","nghia":"lít","loai":"mw","cap":"N2","nhom":"Đơn vị đo","viDu":"水を一リットル飲みます。","viDuDoc":"みずをいちリットルのみます。","viDuNghia":"Uống một lít nước."},
     {"chu":"ミリリットル","doc":"ミリリットル","nghia":"mi-li-lít","loai":"mw","cap":"N4","capUoc":true,"nhom":"Đơn vị đo"},
-    {"chu":"度","doc":"ど","nghia":"độ","loai":"mw","cap":"N5","nhom":"Đơn vị đo","viDu":"今日は三十度です。","viDuDoc":"きょうはさんじゅうどです。","viDuNghia":"Hôm nay là ba mươi độ."},
+    {"chu":"度","doc":"ど","nghia":"độ","loai":"mw","cap":"N5","nhom":"Đơn vị đo","viDu":"今日は三十度です。","viDuDoc":"きょうはさんじゅうどです。","viDuNghia":"Hôm nay là ba mươi độ.","anh":"ai-tu-do-5bca"},
     {"chu":"パーセント","doc":"パーセント","nghia":"phần trăm","loai":"mw","cap":"N4","nhom":"Đơn vị đo","viDu":"十パーセント安いです。","viDuDoc":"じゅっパーセントやすいです。","viDuNghia":"Rẻ hơn mười phần trăm."},
     {"chu":"平方メートル","doc":"へいほうメートル","nghia":"mét vuông","loai":"mw","cap":"N3","capUoc":true,"nhom":"Đơn vị đo"},
     {"chu":"トン","doc":"トン","nghia":"tấn","loai":"mw","cap":"N3","nhom":"Đơn vị đo"},

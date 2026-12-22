@@ -76,5 +76,5 @@
     {"chu":"ストロー","doc":"ストロー","nghia":"ống hút","loai":"n","cap":"N1","nhom":"Gọi đồ uống & quán","anh":"ai-tu-ong-hut-62ce"},
     {"chu":"お代わり","doc":"おかわり","nghia":"phần gọi thêm","loai":"n","cap":"N2","nhom":"Gọi đồ uống & quán","viDu":"お水のお代わりをください。","viDuDoc":"おみずのおかわりをください。","viDuNghia":"Làm ơn cho tôi thêm một phần nước."},
     {"chu":"お持ち帰り","doc":"おもちかえり","nghia":"đồ mang về","loai":"n","cap":"N4","capUoc":true,"nhom":"Gọi đồ uống & quán","viDu":"お持ち帰りでお願いします。","viDuDoc":"おもちかえりでおねがいします。","viDuNghia":"Xin cho mang về.","anh":"takeout-box"},
-    {"chu":"会計","doc":"かいけい","nghia":"thanh toán, tính tiền","loai":"n","cap":"N3","nhom":"Gọi đồ uống & quán","viDu":"すみません、お会計をお願いします。","viDuDoc":"すみません、おかいけいをおねがいします。","viDuNghia":"Xin lỗi, cho tôi thanh toán."}
+    {"chu":"会計","doc":"かいけい","nghia":"thanh toán, tính tiền","loai":"n","cap":"N3","nhom":"Gọi đồ uống & quán","viDu":"すみません、お会計をお願いします。","viDuDoc":"すみません、おかいけいをおねがいします。","viDuNghia":"Xin lỗi, cho tôi thanh toán.","anh":"ai-tu-thanh-toan-tinh-tien-5e48"}
   ]}

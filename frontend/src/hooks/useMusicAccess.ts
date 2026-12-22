@@ -3,7 +3,7 @@
 /**
  * useMusicAccess — whether the current viewer may see the /music page.
  *
- * Driven by the global mode (ADMIN_ONLY | SPECIFIC | EVERYONE) + the
+ * Driven by the global mode (ADMIN_ONLY | PRO | EVERYONE) + the
  * per-user flag, resolved server-side at GET /music/access. Stays live:
  * useNotificationSocket re-broadcasts the `music:access-changed` socket
  * event as a window event, which we listen for and refetch — so the nav

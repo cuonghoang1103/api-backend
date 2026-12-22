@@ -20,7 +20,7 @@
     {"chu":"やぎ","doc":"やぎ","nghia":"dê","loai":"n","cap":"N5","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"山に やぎが います。","viDuDoc":"やまに やぎが います。","viDuNghia":"Có con dê ở trên núi.","anh":"goat"},
     {"chu":"あひる","doc":"あひる","nghia":"vịt","loai":"n","cap":"N5","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"あの子はあひるがすきです。","viDuDoc":"あのこはあひるがすきです。","viDuNghia":"Đứa trẻ kia thích con vịt.","anh":"duck"},
     {"chu":"ひよこ","doc":"ひよこ","nghia":"gà con","loai":"n","cap":"N4","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"ひよこが歩いています。","viDuDoc":"ひよこがあるいています。","viDuNghia":"gà con đang đi","anh":"baby-chick"},
-    {"chu":"ポニー","doc":"ポニー","nghia":"ngựa con giống nhỏ","loai":"n","cap":"N5","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"子供はポニーに乗るのが好きです。","viDuDoc":"こどもはポニーにのるのがすきです。","viDuNghia":"Trẻ em thích cưỡi ngựa pony."},
+    {"chu":"ポニー","doc":"ポニー","nghia":"ngựa con giống nhỏ","loai":"n","cap":"N5","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"子供はポニーに乗るのが好きです。","viDuDoc":"こどもはポニーにのるのがすきです。","viDuNghia":"Trẻ em thích cưỡi ngựa pony.","anh":"ai-tu-ngua-con-giong-nho-a977"},
     {"chu":"ロバ","doc":"ロバ","nghia":"lừa","loai":"n","cap":"N3","capUoc":true,"nhom":"Gia súc & gia cầm","anh":"donkey"},
     {"chu":"七面鳥","doc":"しちめんちょう","nghia":"gà tây","loai":"n","cap":"N3","capUoc":true,"nhom":"Gia súc & gia cầm","anh":"turkey"},
     {"chu":"乳牛","doc":"にゅうぎゅう","nghia":"bò sữa","loai":"n","cap":"N3","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"乳牛を育てています。","viDuDoc":"にゅうぎゅうをそだてています。","viDuNghia":"họ đang nuôi bò sữa","anh":"cow"},
@@ -50,8 +50,8 @@
     {"chu":"ペンギン","doc":"ペンギン","nghia":"chim cánh cụt","loai":"n","cap":"N5","capUoc":true,"nhom":"Chim","viDu":"ペンギンは みずの なかを およぎます。","viDuDoc":"ペンギンは みずの なかを およぎます。","viDuNghia":"Chim cánh cụt bơi trong nước.","anh":"penguin"},
     {"chu":"フクロウ","doc":"フクロウ","nghia":"cú mèo","loai":"n","cap":"N5","capUoc":true,"nhom":"Chim","viDu":"フクロウは夜に動きます。","viDuDoc":"フクロウはよるにうごきます。","viDuNghia":"Con cú hoạt động vào ban đêm.","anh":"owl"},
     {"chu":"インコ","doc":"インコ","nghia":"vẹt","loai":"n","cap":"N5","capUoc":true,"nhom":"Chim","viDu":"ペットショップのインコはかわいいです。","viDuDoc":"ペットショップのインコはかわいいです。","viDuNghia":"Con vẹt ở cửa hàng thú cưng rất dễ thương.","anh":"parrot"},
-    {"chu":"かもめ","doc":"かもめ","nghia":"mòng biển","loai":"n","cap":"N5","capUoc":true,"nhom":"Chim","viDu":"海でかもめが飛んでいます。","viDuDoc":"うみでかもめがとんでいます。","viDuNghia":"Mòe biển đang bay trên biển."},
-    {"chu":"燕","doc":"つばめ","nghia":"chim én","loai":"n","cap":"N1","capUoc":true,"nhom":"Chim","viDu":"窓に燕が巣を作った。","viDuDoc":"まどにつばめがすをつくった。","viDuNghia":"Con chim én làm tổ ở cửa sổ."},
+    {"chu":"かもめ","doc":"かもめ","nghia":"mòng biển","loai":"n","cap":"N5","capUoc":true,"nhom":"Chim","viDu":"海でかもめが飛んでいます。","viDuDoc":"うみでかもめがとんでいます。","viDuNghia":"Mòe biển đang bay trên biển.","anh":"ai-tu-mong-bien-4121"},
+    {"chu":"燕","doc":"つばめ","nghia":"chim én","loai":"n","cap":"N1","capUoc":true,"nhom":"Chim","viDu":"窓に燕が巣を作った。","viDuDoc":"まどにつばめがすをつくった。","viDuNghia":"Con chim én làm tổ ở cửa sổ.","anh":"ai-tu-chim-en-5f35"},
     {"chu":"ワシ","doc":"ワシ","nghia":"đại bàng","loai":"n","cap":"N3","capUoc":true,"nhom":"Chim","viDu":"ワシが空を飛んでいます。","viDuDoc":"ワシがそらをとんでいます。","viDuNghia":"đại bàng đang bay trên trời","anh":"eagle"},
     {"chu":"ダチョウ","doc":"ダチョウ","nghia":"đà điểu","loai":"n","cap":"N3","capUoc":true,"nhom":"Chim","anh":"ai-tu-da-dieu-9c3c"},
     {"chu":"孔雀","doc":"くじゃく","nghia":"chim công","loai":"n","cap":"N1","capUoc":true,"nhom":"Chim","viDu":"動物園に孔雀がいます。","viDuDoc":"どうぶつえんにくじゃくがいます。","viDuNghia":"Ở sở thú có chim công.","anh":"peacock"},
@@ -81,7 +81,7 @@
     {"chu":"ハチ","doc":"ハチ","nghia":"ong","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"花にハチがとまっている。","viDuDoc":"はなにハチがとまっている。","viDuNghia":"Con ong đậu trên hoa.","anh":"honeybee"},
     {"chu":"はえ","doc":"はえ","nghia":"ruồi","loai":"n","cap":"N4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"食べ物にはえが来ました。","viDuDoc":"たべものにはえがきました。","viDuNghia":"Ruồi đã bay đến chỗ thức ăn.","anh":"fly"},
     {"chu":"ゴキブリ","doc":"ゴキブリ","nghia":"gián","loai":"n","cap":"N4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"台所でゴキブリを見ました。","viDuDoc":"だいどころでゴキブリをみました。","viDuNghia":"Tôi đã thấy gián trong bếp.","anh":"cockroach"},
-    {"chu":"セミ","doc":"セミ","nghia":"ve sầu","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏になるとセミが鳴く。","viDuDoc":"なつになるとセミがなく。","viDuNghia":"Khi mùa hè đến, ve sầu kêu."},
+    {"chu":"セミ","doc":"セミ","nghia":"ve sầu","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏になるとセミが鳴く。","viDuDoc":"なつになるとセミがなく。","viDuNghia":"Khi mùa hè đến, ve sầu kêu.","anh":"ai-tu-ve-sau-c028"},
     {"chu":"とんぼ","doc":"とんぼ","nghia":"chuồn chuồn","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"とんぼが そらを とんでいます。","viDuDoc":"とんぼが そらを とんでいます。","viDuNghia":"Con chuồn chuồn đang bay trên trời.","anh":"ai-tu-chuon-chuon-80f9"},
     {"chu":"てんとう虫","doc":"てんとうむし","nghia":"bọ rùa","loai":"n","cap":"N2","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"てんとう虫が葉の上にいます。","viDuDoc":"てんとうむしがはのうえにいます。","viDuNghia":"Có một con bọ rùa ở trên lá.","anh":"lady-beetle"},
     {"chu":"カマキリ","doc":"カマキリ","nghia":"bọ ngựa","loai":"n","cap":"N4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"庭でカマキリを捕まえた。","viDuDoc":"にわでカマキリをつかまえた。","viDuNghia":"Bắt được con bọ ngựa ở vườn."},
@@ -92,7 +92,7 @@
     {"chu":"蛙","doc":"かえる","nghia":"ếch","loai":"n","cap":"N1","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"池に蛙がいます。","viDuDoc":"いけにかえるがいます。","viDuNghia":"Có con ếch ở trong ao.","anh":"frog"},
     {"chu":"とかげ","doc":"とかげ","nghia":"thằn lằn","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"とかげが いしの うえに います。","viDuDoc":"とかげが いしの うえに います。","viDuNghia":"Có một con thằn lằn ở trên hòn đá.","anh":"lizard"},
     {"chu":"ミミズ","doc":"ミミズ","nghia":"giun đất","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"雨の後、ミミズが道にいます。","viDuDoc":"あめのあと、ミミズがみちにいます。","viDuNghia":"Có giun đất trên đường sau cơn mưa.","anh":"worm"},
-    {"chu":"おたまじゃくし","doc":"おたまじゃくし","nghia":"nòng nọc","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"池におたまじゃくしがいます。","viDuDoc":"いけにおたまじゃくしがいます。","viDuNghia":"Có nòng nọc trong ao."},
+    {"chu":"おたまじゃくし","doc":"おたまじゃくし","nghia":"nòng nọc","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"池におたまじゃくしがいます。","viDuDoc":"いけにおたまじゃくしがいます。","viDuNghia":"Có nòng nọc trong ao.","anh":"ai-tu-nong-noc-e6bb"},
     {"chu":"いもむし","doc":"いもむし","nghia":"sâu bướm","loai":"n","cap":"N5","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"葉の上にいもむしがいます。","viDuDoc":"はのうえにいもむしがいます。","viDuNghia":"Có một con sâu non ở trên lá.","anh":"bug"},
-    {"chu":"刺す","doc":"さす","nghia":"đốt, chích","loai":"v","cap":"N3","nhom":"Côn trùng & loài nhỏ","viDu":"蜂に刺されたのは痛かった。","viDuDoc":"はちにさされたのはいたかった。","viDuNghia":"Bị ong đốt rất đau."}
+    {"chu":"刺す","doc":"さす","nghia":"đốt, chích","loai":"v","cap":"N3","nhom":"Côn trùng & loài nhỏ","viDu":"蜂に刺されたのは痛かった。","viDuDoc":"はちにさされたのはいたかった。","viDuNghia":"Bị ong đốt rất đau.","anh":"ai-tu-dot-chich-f8f7"}
   ]}

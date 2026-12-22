@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 import api from '@/lib/api';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
-import { THUOC_TINH_CHO, chonVo, datRieng, docGiaTri, docRieng, macDinhTu, type KhoaVo, type Vo } from './voGiaoDien';
+import { MAC_DINH_KHOA, THUOC_TINH_CHO, chonVo, datRieng, docGiaTri, docRieng, macDinhTu, type KhoaVo, type Vo } from './voGiaoDien';
 
 /** Mặc định chung do máy chủ gửi kèm trang (NenVoGiaoDien). null = không có, vd. app desktop không chạy layout của web. */
 export const VoMacDinhCtx = createContext<{ khoa: KhoaVo; vo: Vo } | null>(null);
@@ -17,7 +17,7 @@ function dangKy(f: () => void) {
   return () => { nghe.delete(f); window.removeEventListener('storage', f); };
 }
 
-/** Không có mặc định kèm trang ⇒ hỏi máy chủ một lần; hỏng hay quá 2,5 giây thì dùng 'moi'. */
+/** Không có mặc định kèm trang ⇒ hỏi máy chủ một lần; hỏng hay quá 2,5 giây thì dùng MAC_DINH_KHOA. */
 let chung: { data: unknown } | null = null;
 let dangTai = false;
 function taiChung() {
@@ -54,7 +54,7 @@ export function useVoGiaoDien(khoa: KhoaVo): { vo: Vo; sanSang: boolean } {
   const ctx = useContext(VoMacDinhCtx);
   const kem = ctx?.khoa === khoa ? ctx.vo : null;
   const rieng = () => docGiaTri(docTruyVan().get('vo')) ?? docRieng(khoa);
-  const vo = useSyncExternalStore(dangKy, () => (dangLui[khoa] ? 'cu' : chonVo({ rieng: rieng(), macDinh: kem ?? macDinhTu(chung?.data, khoa) })), () => kem ?? 'moi');
+  const vo = useSyncExternalStore(dangKy, () => (dangLui[khoa] ? 'cu' : chonVo({ rieng: rieng(), macDinh: kem ?? macDinhTu(chung?.data, khoa) })), () => kem ?? MAC_DINH_KHOA[khoa]);
   const sanSang = useSyncExternalStore(dangKy, () => kem !== null || chung !== null || rieng() !== null, () => kem !== null);
 
   useEffect(() => {

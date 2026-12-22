@@ -2371,6 +2371,15 @@
   .root[data-khung] .rateBtn { min-width: 40px; min-height: 32px; }
 }
 
+/* Thanh tiến độ bài nghe: chỉ vẽ trong vỏ trang bài mới (VoMoiCtx). */
+.ngheThanh { height: 8px; margin-top: 12px; padding: 2px; background: var(--lh-ink); }
+.ngheThanh i { display: block; height: 100%; background: var(--vo-to, var(--lh-accent)); transition: width 0.3s linear; }
+/* Trang tổng quan tràn màn không có cột gia sư ⇒ ngăn kéo gia sư hiện ở mọi cỡ màn. */
+.tutorSheet.luonHien, .scrim.luonHien { display: block; }
+/* Nhãn nhỏ thay câu "phần này sách chưa có" và loa cạnh câu mẫu trong bảng: chỉ vẽ trong vỏ trang bài mới. */
+.boSung { display: inline-block; margin-right: 9px; padding: 3px 8px; border-radius: 2px; background: var(--vo-muc, #1c1310); color: #fff; font-size: 13px; font-weight: 700; font-stretch: 100%; line-height: 1.2; letter-spacing: 0; vertical-align: 0.18em; white-space: nowrap; }
+.cauLoa { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; align-items: start; }
+
 /* Thanh trên của khoá (WEB 22/12/2026): nút không được co lại dưới chữ của nó — trước đây ở 561–1250px chữ của các nút đè lên
    nhau. Thiếu chỗ thì bỏ nhãn, còn biểu tượng (nút nào cũng có aria-label + title). Áp cho mọi khoá, cả hai giao diện. */
 .barInner > :not(.barTitle) { flex-shrink: 0; }

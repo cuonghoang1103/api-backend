@@ -1,0 +1,74 @@
+/* Khung cảnh học: lớp nền sau tờ giấy (.nen) và bảng chọn (.bang). */
+.nen { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #dcbd92 url(./anh/go-sang.webp) 50% 0/1000px 1000px; }
+.man { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+/* Trang tổng quan: đồ vật nằm trên bàn, phong cảnh chỉ là phần nhìn qua cửa sổ ở phía trên rồi mờ dần vào mặt bàn. */
+.nen[data-kieu='ban'] .man { position: absolute; inset: 0 0 auto; height: min(100%, 1500px); }
+.man > * { position: absolute; }
+
+/* mặt bàn theo cảnh và theo buổi: một ảnh gỗ sáng, nhân với một màu */
+.nen[data-nen='xuan'] { background-color: #fff3ea; background-blend-mode: multiply; }
+.nen[data-nen='ha'] { background-color: #fff7e2; background-blend-mode: multiply; }
+.nen[data-nen='thu'] { background-color: #efbd8c; background-blend-mode: multiply; }
+.nen[data-nen='dong'] { background-color: #dde7ee; background-blend-mode: multiply; }
+.nen[data-nen='mua-dem'] { background-color: #5a5358; background-blend-mode: multiply; }
+.nen[data-nen='bien'] { background-color: #fff1de; background-blend-mode: multiply; }
+.nen[data-nen='rung'] { background-color: #dcdcbc; background-blend-mode: multiply; }
+.nen[data-nen='giay-tron'] { background: #e4dcd2; }
+.nen[data-kieu='bai'][data-nen='mua-dem'] { background: #1b2a3e; }
+.nen[data-kieu='bai'][data-nen='bien'] { background: #e2cba0; }
+.nen[data-kieu='bai'][data-nen='rung'] { background: #2c5540; }
+.nen::after { content: ''; position: absolute; inset: 0; background: none; }
+.nen[data-buoi='som']:not([data-nen='bien'], [data-nen='rung'])::after { background: linear-gradient(200deg, rgba(255, 196, 160, 0.34), rgba(255, 236, 214, 0.08) 60%); }
+.nen[data-buoi='chieu']::after { background: linear-gradient(160deg, rgba(222, 104, 34, 0.32), rgba(120, 50, 20, 0.22)); }
+.nen[data-buoi='toi']:not([data-nen='mua-dem'])::after { background: radial-gradient(70% 720px at 50% 180px, rgba(120, 62, 20, 0.2), rgba(38, 18, 12, 0.5)); }
+:global(html.theme-dark) .nen::after { background: rgba(16, 9, 6, 0.46) !important; }
+:global(html.theme-dark) .nen[data-kieu='bai'][data-nen='mua-dem']::after { background: rgba(8, 10, 18, 0.12) !important; }
+
+.canh { inset: 0; width: 100%; height: 100%; }
+.nen[data-kieu='ban'] .canh { height: 620px; -webkit-mask-image: linear-gradient(#000 38%, transparent); mask-image: linear-gradient(#000 38%, transparent); }
+.nang { inset: 0; }
+.nang[data-mau='hong'] { background: radial-gradient(60% 70% at 84% 0, rgba(255, 240, 236, 0.85), transparent 75%); }
+.nang[data-mau='vang'] { background: radial-gradient(70% 80% at 80% 0, rgba(255, 250, 220, 0.95), transparent 75%); }
+.nang[data-mau='cam'] { background: radial-gradient(60% 70% at 82% 0, rgba(255, 224, 160, 0.6), transparent 75%); }
+.nang[data-mau='tuyet'] { background: linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.1) 130px, transparent 300px), radial-gradient(50% 40% at 0 100%, rgba(255, 255, 255, 0.6), transparent 70%); }
+.tia { inset: 0; background: repeating-linear-gradient(116deg, transparent 0 150px, rgba(255, 252, 226, 0.42) 175px 300px, transparent 325px 420px); -webkit-mask-image: linear-gradient(200deg, #000, transparent 78%); mask-image: linear-gradient(200deg, #000, transparent 78%); }
+.bongLa { inset: 0; width: 100%; height: 100%; color: #6b4a1c; opacity: 0.24; filter: blur(5px); }
+.goc { height: auto; filter: drop-shadow(3px 6px 4px rgba(60, 25, 10, 0.28)); }
+.phaiTren { right: 0; top: -14px; width: clamp(240px, 34vw, 560px); }
+.traiDuoi { left: 0; bottom: 0; width: clamp(200px, 25vw, 400px); transform: rotate(180deg); }
+.traiDuoiThuong { left: 0; bottom: 0; width: clamp(200px, 26vw, 420px); }
+.senGoc { left: -22px; bottom: -34px; width: clamp(170px, 19vw, 300px); }
+.nen[data-kieu='ban'] :is(.traiDuoi, .traiDuoiThuong, .senGoc) { bottom: auto; top: 1180px; }
+.hat { inset: 0; width: 100%; height: 100%; }
+.nen[data-kieu='ban'] .canh ~ .hat { height: 600px; }
+
+/* ── bảng chọn ── */
+.bang {
+  position: fixed; z-index: 90; width: min(364px, calc(100vw - 16px)); max-height: min(78vh, 720px); overflow-y: auto; padding: 14px 16px 16px; background: #fbf8f5; color: #1c1310; border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(28, 19, 16, 0.25), 0 18px 44px rgba(12, 5, 2, 0.45); font-size: 16px; line-height: 1.35;
+}
+.bang :is(button, input):focus-visible { outline: 3px solid #1c1310; outline-offset: 1px; box-shadow: 0 0 0 6px #ffd23e; }
+.bang header { display: flex; justify-content: space-between; align-items: center; }
+.bang h2 { font-size: 20px; font-weight: 800; }
+.bang header button { min-height: 44px; padding: 0 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.luoi { display: grid; gap: 2px; }
+.luoi button { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 4px 8px 4px 5px; text-align: left; border-radius: 3px; }
+.luoi button:hover { background: rgba(60, 30, 10, 0.08); }
+.luoi button[aria-checked='true'] { background: #ffd83a; color: #1c1310; }
+.luoi i { flex: 0 0 56px; height: 40px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(28, 19, 16, 0.35); }
+.bang b { display: block; font-weight: 700; }
+.bang small { display: block; font-size: 14px; opacity: 0.86; }
+.cong { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; padding: 10px 5px; border-top: 1px solid rgba(60, 30, 10, 0.25); cursor: pointer; }
+.cong input { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 2px; accent-color: #1b5c33; }
+.am { padding: 10px 5px 0; border-top: 1px solid rgba(60, 30, 10, 0.25); }
+.am > div { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.am button { min-height: 44px; padding: 0 13px; border-radius: 3px; font-weight: 700; box-shadow: 0 0 0 1.5px currentColor inset; }
+.am button[aria-pressed='true'] { background: #1c1310; color: #fff; }
+.am label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.am input { flex: 1; accent-color: #1c1310; }
+:global(html.theme-dark) .bang { background: #281a13; color: #f6ebe0; box-shadow: 0 0 0 1px rgba(246, 235, 224, 0.28), 0 18px 44px rgba(0, 0, 0, 0.6); }
+:global(html.theme-dark) .bang :is(.luoi button, .am button):hover { background-color: rgba(246, 235, 224, 0.1); }
+:global(html.theme-dark) .luoi button[aria-checked='true'] { background: #ffd83a; color: #1c1310; }
+:global(html.theme-dark) .am button[aria-pressed='true'] { background: #f6ebe0; color: #1c1310; }
+:global(html.theme-dark) .am input, :global(html.theme-dark) .cong input { accent-color: #ffd83a; }
+@media print { .nen { display: none; } }

@@ -8,11 +8,12 @@ import api from '@/lib/api';
 import RobotAI from '@/components/academy/RobotAI';
 import { useLangUser } from '@/components/language/primitives';
 import { isReady, lessonText, type Course } from './course';
-import type { Lesson } from './types';
+import type { Block, Lesson } from './types';
 import { Blocks, Inline } from './Blocks';
 import { GiaSu, type Turn } from './GiaSu';
 import { docLichSu, ghiLichSu, khoaLichSu, vaLuot } from './lichSuGiaSu';
-import { TutorCtx, CourseCtx, type TutorAsk } from './tutorContext';
+import { TutorCtx, CourseCtx, VoMoiCtx, type TutorAsk } from './tutorContext';
+import type { VoBaiProps } from './vo/kieu';
 import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
@@ -52,7 +53,17 @@ export type TongQuanProps = {
   onOpenDay: (n: number) => void;
   onMucLuc: () => void;
   onCongCu: () => void;
+  /** Mở khung CuongMini. */
+  onHoi: () => void;
+  rate: number;
+  onRate: (r: number) => void;
+  nutVo?: ReactNode;
+  /** Trang tự đặt nút trên cùng của mình (`tran`) phải vẽ nút này. */
+  nutPhongCach?: (lop: string) => ReactNode;
 };
+
+/** Vỏ trang bài học mới của một khoá (components/sach-hoc/vo). `n` = 0: các bài đứng ngoài buổi (mở đầu, tra cứu). Buổi không nhận thì mở bằng giao diện cũ. */
+export type VoBai = { Bai: ComponentType<VoBaiProps>; nhanBuoi: (n: number) => boolean };
 
 /** Trang đang mở: một bài, tổng quan một buổi, hoặc kế hoạch & tiến độ. */
 type View = { t: 'lesson'; id: string } | { t: 'day'; n: number } | { t: 'plan' } | { t: 'sach'; n: number };
@@ -78,7 +89,7 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, nutPhongCach }: {
+export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, nutPhongCach, voBai, tran = false }: {
   course: Course;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
@@ -92,6 +103,10 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   nutVo?: ReactNode;
   /** Nút "Phong cách học" trên thanh trên cùng, nhận lớp nút của khung đang đứng (NutPhongCach). Khoá có một phong cách thì không truyền. */
   nutPhongCach?: (lop: string) => ReactNode;
+  /** Vỏ trang bài học mới (chia trang, tab các phần) cho những buổi nó nhận. Không truyền ⇒ trang bài như cũ. */
+  voBai?: VoBai;
+  /** Trang tổng quan riêng tràn cả màn: không thanh trên, không cột gia sư (tự đặt nút của mình). */
+  tran?: boolean;
 }) {
   const DAYS = course.days;
   const INTRO = course.intro;
@@ -203,7 +218,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
     setTocOpen(false);
     setSelection('');
     const [k, val] = viewToQuery(v);
-    ghiTruyVan((q) => { ['bai', 'buoi', 'xem', 'sach'].forEach((x) => q.delete(x)); q.set(k, val); });
+    ghiTruyVan((q) => { ['bai', 'buoi', 'xem', 'sach', 'trang'].forEach((x) => q.delete(x)); q.set(k, val); });
     window.scrollTo({ top: 0 });
   }, []);
   const open = useCallback((l: Lesson) => {
@@ -278,14 +293,22 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   const prev = idx > 0 ? READY_LESSONS[idx - 1] : null;
   const next = idx >= 0 && idx < READY_LESSONS.length - 1 ? READY_LESSONS[idx + 1] : null;
 
-  const viewTitle = lesson ? lesson.title : view.t === 'day' ? `Tổng quan buổi ${view.n}` : view.t === 'sach' ? `Bản sách — ${course.dayName(view.n)}` : 'Kế hoạch & tiến độ';
+  /** Vỏ bài mới báo trang đang mở ⇒ gia sư nhận đúng nội dung trang đó thay vì cả bài (bị cắt ở 4.000 ký tự). */
+  const [trangMo, setTrangMo] = useState<{ ten: string; blocks: Block[] } | null>(null);
+  /** Bài đứng ngoài các buổi (Bắt đầu tại đây, tra cứu) cũng vào vỏ mới, như một buổi số 0. */
+  const dayVo = useMemo(() => day ?? (lesson ? { n: 0, lessons: [INTRO, ...(course.extras ?? [])] } : undefined), [day, lesson, INTRO, course]);
+  const dungVoBai = !!voBai && !!dayVo && (view.t === 'lesson' || view.t === 'day') && voBai.nhanBuoi(dayVo.n) && dayVo.lessons.some(isReady);
+  const tranMan = tran && !!tongQuan && view.t === 'plan';
+
+  const viewTitle = lesson && trangMo && dungVoBai ? `${lesson.title} · ${trangMo.ten}` : lesson ? lesson.title : view.t === 'day' ? `Tổng quan buổi ${view.n}` : view.t === 'sach' ? `Bản sách — ${course.dayName(view.n)}` : 'Kế hoạch & tiến độ';
   const contextText = useMemo(() => {
     // Chưa tải xong thì gia sư chỉ có tên + mục tiêu bài.
+    if (lesson && trangMo && dungVoBai) return lessonText({ ...lesson, title: `${lesson.title} · ${trangMo.ten}`, blocks: trangMo.blocks });
     if (lesson) return lessonText(full ?? lesson);
     if (view.t === 'day' || view.t === 'sach') return (course.contentOf(view.n) ?? DAYS[view.n - 1].lessons).map(lessonText).join('\n').slice(0, 3900);
     return course.planContext;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson, full, view, DAYS, course, tick]);
+  }, [lesson, full, view, DAYS, course, tick, trangMo, dungVoBai]);
 
   // Chữ người học bôi đen TRONG BÀI — để hỏi gia sư đúng chỗ đó.
   useEffect(() => {
@@ -453,12 +476,71 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   // Video theo MỤC của bài đang mở (videoNeo) — hàm thuần, tính một lần mỗi lần vẽ.
   const neoBai = lesson ? chiaNeo(lesson.id, course.videoNeo?.[lesson.id], full?.blocks) : null;
 
+  /* Khoá có vỏ bài mới mà buổi này chưa làm bản mới ⇒ trang bài cũ giữ nguyên bộ màu cũ. */
+  const lopKhung = khung && (!voBai || dungVoBai || (tongQuan && view.t === 'plan')) ? khung : undefined;
+  const dauBai = lesson ? (
+    <>
+      {lessonExtra?.(lesson, day?.n)}
+      {/* Video theo MỤC (videoNeo): danh sách "🎬 Video của bài" + video đầu bài; video của
+          từng mục chèn ngay dưới tiêu đề mục đó (Blocks › sauTieuDe). Chưa tải nội dung bài
+          thì chưa biết neo nào khớp ⇒ tạm chỉ hiện video đầu bài. */}
+      {full && neoBai?.coMuc && <DanhSachVideoBai nhom={neoBai.tatCa} />}
+      <VideoBai
+        videos={[...(course.videos?.[lesson.id] ?? []), ...(neoBai?.dauBai ?? []).flatMap((n) => n.videos.map(veLessonVideo))]}
+        id={neoBai?.dauBai[0]?.id ?? neoId(lesson.id, 'dau-bai')}
+      />
+      {neoBai?.dauBai.slice(1).map((n) => <span key={n.id} id={n.id} />)}
+    </>
+  ) : null;
+  const sauTieuDe = neoBai?.coMuc ? (i: number) => {
+    const nhom = neoBai.theoKhoi.get(i);
+    return nhom ? <VideoTheoMuc nhom={nhom} /> : null;
+  } : undefined;
+
   return (
     <CourseCtx.Provider value={course}>
     <TutorCtx.Provider value={ctx}>
     <TracNghiemCtx.Provider value={tracNghiem}>
-      <div ref={gocRef} data-khung={khung ? '' : undefined} data-vo-noi={nutVo ? '' : undefined} className={`${s.root} ${khung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
-        <div className={s.bar}>
+      <div ref={gocRef} data-khung={lopKhung ? '' : undefined} data-vo-noi={nutVo ? '' : undefined} className={`${s.root} ${lopKhung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
+        {dungVoBai && voBai && dayVo && (
+          <VoMoiCtx.Provider value>
+            <voBai.Bai
+              course={course}
+              day={dayVo}
+              lesson={lesson}
+              full={full}
+              noiDung={dayVo.n ? course.contentOf(dayVo.n) : dayVo.lessons}
+              loiTai={loadErr === dayVo.n}
+              onThuLai={() => setRetry((r) => r + 1)}
+              done={tien.done}
+              scores={tien.scores}
+              plan={tien.plan}
+              sanSang={tien.sanSang}
+              loggedIn={isAuthenticated}
+              onMoBai={open}
+              onMoNgay={() => go(dayVo.n ? { t: 'day', n: dayVo.n } : { t: 'plan' })}
+              onVe={() => go({ t: 'plan' })}
+              onSach={() => go({ t: 'sach', n: dayVo.n })}
+              onDanhDau={tien.setDone}
+              onXoaDiem={daLam.length > 0 ? xoaDiem : undefined}
+              luotLam={luotLam}
+              dauBai={dauBai}
+              sauTieuDe={sauTieuDe}
+              onMoBaiTap={(id, quizId) => { setNeoBaiTap(quizId); go({ t: 'lesson', id }); }}
+              neoBaiTap={neoBaiTap}
+              onTrang={setTrangMo}
+              rate={rate}
+              onRate={setRate}
+              giaSu={anGiaSu ? null : <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel="Ẩn gia sư (bài giảng rộng hơn)" />}
+              onHoi={moGiaSu}
+              onTuKiem={() => ask({ label: `Kiểm tra cả buổi ${dayVo.n}`, y: 'kiemtra', chu: `Buổi ${dayVo.n}` })}
+              giayRef={articleRef}
+              nutVo={nutVo}
+              nutPhongCach={nutPhongCach}
+            />
+          </VoMoiCtx.Provider>
+        )}
+        {!dungVoBai && !tranMan && <div className={s.bar}>
           <div className={s.barInner}>
             <Link href={course.backHref} className={s.iconBtn} aria-label="Quay lại">
               <ArrowLeft size={18} />
@@ -507,9 +589,9 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               <RobotAI size={22} /><span className={s.btnLabel}>Gia sư</span>
             </button>
           </div>
-        </div>
+        </div>}
 
-        <div className={`${s.layout} ${rongTrang ? s.layoutTrang : ''} ${anGiaSu ? s.layoutRong : giaSuRong ? s.layoutGiaSuRong : ''}`}>
+        {!dungVoBai && <div className={`${s.layout} ${rongTrang ? s.layoutTrang : ''} ${anGiaSu || tranMan ? s.layoutRong : giaSuRong ? s.layoutGiaSuRong : ''}`}>
           {rongTrang && tocOpen && <div className={s.tocMan} onClick={() => setTocOpen(false)} />}
           <nav className={tocOpen ? s.tocOpen : s.toc} aria-label="Mục lục khoá học">
             <div className={s.tocClose}>
@@ -689,6 +771,11 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               onOpenDay: (n) => go({ t: 'day', n }),
               onMucLuc: () => setTocOpen(true),
               onCongCu: () => setCongCuMo(true),
+              onHoi: () => (tranMan ? setSheetOpen(true) : moGiaSu()),
+              rate,
+              onRate: setRate,
+              nutVo,
+              nutPhongCach,
             })}
             {view.t === 'plan' && !tongQuan && (
               <KeHoach
@@ -703,7 +790,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               />
             )}
 
-            {view.t === 'plan' && nutVo && <div className={s.nutVoCuoi}>{nutVo}</div>}
+            {view.t === 'plan' && !tranMan && nutVo && <div className={s.nutVoCuoi}>{nutVo}</div>}
 
             {view.t === 'sach' && (
               <BanSach course={course} n={view.n} onBack={() => go({ t: 'day', n: view.n })} />
@@ -754,26 +841,14 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                     </button>
                   </div>
                 )}
-                {lessonExtra?.(lesson, day?.n)}
-                {/* Video theo MỤC (videoNeo): danh sách "🎬 Video của bài" + video đầu bài; video của
-                    từng mục chèn ngay dưới tiêu đề mục đó (Blocks › sauTieuDe). Chưa tải nội dung bài
-                    thì chưa biết neo nào khớp ⇒ tạm chỉ hiện video đầu bài. */}
-                {full && neoBai?.coMuc && <DanhSachVideoBai nhom={neoBai.tatCa} />}
-                <VideoBai
-                  videos={[...(course.videos?.[lesson.id] ?? []), ...(neoBai?.dauBai ?? []).flatMap((n) => n.videos.map(veLessonVideo))]}
-                  id={neoBai?.dauBai[0]?.id ?? neoId(lesson.id, 'dau-bai')}
-                />
-                {neoBai?.dauBai.slice(1).map((n) => <span key={n.id} id={n.id} />)}
+                {dauBai}
 
                 {full ? (
                   <Blocks
                     key={`${lesson.id}:${luotLam}`}
                     blocks={full.blocks ?? []}
                     framed={lesson.kind === 'grammar'}
-                    sauTieuDe={neoBai?.coMuc ? (i) => {
-                      const nhom = neoBai.theoKhoi.get(i);
-                      return nhom ? <VideoTheoMuc nhom={nhom} /> : null;
-                    } : undefined}
+                    sauTieuDe={sauTieuDe}
                   />
                 ) : loadErr === day?.n ? (
                   <div className={s.soonBox} role="alert">
@@ -828,12 +903,12 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
             )}
           </article>
 
-          {!anGiaSu && (
+          {!anGiaSu && !tranMan && (
             <aside className={s.tutorCol}>
               <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel="Ẩn gia sư (bài giảng rộng hơn)" />
             </aside>
           )}
-        </div>
+        </div>}
 
         {/* Thẻ chữ Hán: chạm chữ Hán bất kỳ trong bài (chỉ khoá có dữ liệu chữ Hán). */}
         <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} dau={nutVo} />
@@ -859,8 +934,8 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
 
         {sheetOpen && (
           <>
-            <div className={s.scrim} onClick={() => setSheetOpen(false)} />
-            <div className={`${s.tutorSheet} ${giaSuRong ? s.tutorSheetRong : ''}`}>
+            <div className={`${s.scrim} ${tranMan ? s.luonHien : ''}`} onClick={() => setSheetOpen(false)} />
+            <div className={`${s.tutorSheet} ${tranMan ? s.luonHien : ''} ${giaSuRong ? s.tutorSheetRong : ''}`}>
               <GiaSu {...tutorProps} onClose={() => setSheetOpen(false)} />
             </div>
           </>

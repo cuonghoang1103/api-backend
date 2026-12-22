@@ -21,6 +21,7 @@ import {
   hetGio, loiNhacNop, luuDang, nhanXet, soDaLam, tachNghe, taoLuot, tiepTuc, tongDiem, xoaDang,
   type CheDoThi, type KetQuaThi, type KhoDT, type LuotThi,
 } from './deThiThuan';
+import { useImKhiThi } from '@/lib/amThanhHoc';
 import st from './dethi.module.css';
 
 const CHU = 'ABCD';
@@ -108,6 +109,7 @@ export default function DeThi50({
 
   // Đồng hồ: cộng dồn thời gian thật giữa hai nhịp (tab ẩn vẫn tính — như phòng thi). Hết giờ ⇒ tự nộp.
   const dangThi = !!luot;
+  useImKhiThi(dangThi);
   useEffect(() => {
     if (!dangThi) return;
     let truoc = Date.now();

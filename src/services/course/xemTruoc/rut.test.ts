@@ -158,3 +158,10 @@ test('bài lab: dòng điểm bị bỏ, mục đánh số chỉ thành điều 
 test('mã trong câu giữ nguyên dấu cách trước dấu chấm, chữ quanh nó vẫn được dọn', () => {
   assert.deepEqual(rutXemTruoc('<h3>📌 Tóm tắt</h3><ul><li><code>COPY . .</code> , rồi <code>git add .</code> .</li></ul>').namDuoc, ['`COPY . .`, rồi `git add .`.']);
 });
+
+test('số mũ, chỉ số dưới và ký hiệu có dấu chấm hỏi không bị nuốt', () => {
+  const r = (s: string) => rutXemTruoc(`<h3>📌 Tóm tắt</h3><ul><li>${s}</li></ul>`).namDuoc[0];
+  assert.equal(r('2<sup>32−p</sup> − 2 host, 2<sup>53</sup>, log<sub>2</sub> n'), '2^(32−p) − 2 host, 2⁵³, log₂ n');
+  assert.equal(r('e<sup>−x</sup>, A<sup>T</sup>, x<sub>i</sub>, x<sub>n−1</sub>, H<sub>max</sub>, f<sup>(k)</sup>'), 'e^(−x), A^T, x_i, x_(n−1), H_max, f^(k)');
+  assert.equal(r('ngày 1<sup>st</sup>, chuỗi optional chaining ?. và a ?? b, rồi spread ... xong !'), 'ngày 1st, chuỗi optional chaining ?. và a ?? b, rồi spread ... xong!');
+});

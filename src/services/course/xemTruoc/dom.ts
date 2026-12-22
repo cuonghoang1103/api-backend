@@ -29,11 +29,25 @@ export function moiThe(goc: { childNodes: Nut[] }, loc: (e: The) => boolean, bo?
 
 const KHOI = new Set(['p', 'div', 'li', 'ul', 'ol', 'table', 'tr', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'blockquote', 'section', 'br', 'dd', 'dt', 'figure', 'figcaption']);
 
+const MU: Record<string, string> = { '+': '⁺', '-': '⁻', '−': '⁻', '(': '⁽', ')': '⁾', n: 'ⁿ' };
+/**
+ * Số mũ và chỉ số dưới ghi bằng chữ thường: mất thẻ là sai nghĩa, 2<sup>32−p</sup> không được thành "232−p".
+ * Toàn số thì dùng ký tự nhỏ (2⁵³, x₁), còn lại ghi ^ và _ (2^(32−p), e^x, x_i). "1st", dấu chú thích thì để nguyên.
+ */
+export function soMu(s: string, tren: boolean): string {
+  const t = s.trim();
+  if (!t || /^(?:st|nd|rd|th|TM|SM|[^\p{L}\p{N}∞+\-−]+)$/u.test(t) || t.length > 24) return s;
+  if (tren ? /^[\d+\-−()n]+$/.test(t) : /^\d+$/.test(t)) return t.replace(/./gu, (c) => (/\d/.test(c) ? (tren ? '⁰¹²³⁴⁵⁶⁷⁸⁹' : '₀₁₂₃₄₅₆₇₈₉')[Number(c)]! : MU[c] ?? c));
+  const dau = tren ? '^' : '_';
+  return t.length === 1 || /^\(.*\)$/.test(t) || (!tren && /^[\p{L}\p{N}]+$/u.test(t)) ? dau + t : `${dau}(${t})`;
+}
+
 /** Chữ thô, giữ nguyên xuống dòng (cho khối mã, kết quả terminal). */
 export function chuTho(n: Nut | { childNodes: Nut[] }): string {
   if ('value' in n && typeof n.value === 'string') return n.value;
   if ('tagName' in n && n.tagName === 'br') return '\n';
-  return 'childNodes' in n ? n.childNodes.map(chuTho).join('') : '';
+  const s = 'childNodes' in n ? n.childNodes.map(chuTho).join('') : '';
+  return 'tagName' in n && (n.tagName === 'sup' || n.tagName === 'sub') ? soMu(s, n.tagName === 'sup') : s;
 }
 
 /** Dấu ` nằm sẵn trong bài (phím Alt+`): giữ riêng để không lẫn với dấu đánh mã; `chuHtml` trả lại nguyên hình. */
@@ -48,12 +62,14 @@ function gom(n: Nut | { childNodes: Nut[] }, ma: boolean): string {
     if (n.tagName === 'code' && ma) { const t = chuTho(n).replace(/\s+/g, ' ').trim(); return t && `\`${t.replace(/`/g, NHAY_THAT)}\``; }
   }
   const s = n.childNodes.map((c) => gom(c, ma)).join('');
+  if ('tagName' in n && (n.tagName === 'sup' || n.tagName === 'sub')) return soMu(s, n.tagName === 'sup');
   return 'tagName' in n && KHOI.has(n.tagName) ? ` ${s} ` : s;
 }
 // "tệp .class", "mục :root": dấu chấm hay hai chấm mở đầu một tên thì khoảng trắng trước nó là của bài.
+// "optional chaining ?.", "spread ...", "a ?? b": ký hiệu, không phải dấu câu, nên giữ dấu cách.
 // Đoạn mã giữa hai dấu ` thì để nguyên: `COPY . .` không được thành `COPY..`.
 const gon = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').split(/(`[^`]*`)/)
-  .map((x, i) => (i % 2 ? x : x.replace(/ ([,;!?)]|[.:](?![\p{L}\p{N}_]))/gu, '$1'))).join('').trim();
+  .map((x, i) => (i % 2 ? x : x.replace(/ ([,;)]|[!?](?![.?=])|[.:](?![\p{L}\p{N}_.:=]))/gu, '$1'))).join('').trim();
 /** Chữ một dòng, không đánh dấu mã. */
 export const chu = (n: The | { childNodes: Nut[] } | null | undefined): string => (n ? gon(gom(n, false)) : '');
 /** Chữ một dòng, mã trong câu nằm giữa hai dấu `…`. */

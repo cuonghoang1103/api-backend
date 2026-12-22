@@ -13,7 +13,7 @@ export default function Rung({ hieuUng }: CanhProps) {
       <svg className={s.canh} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
         <defs>
           <linearGradient id="kc-suong" x2="0" y2="1"><stop stopColor="#eef2dc" /><stop offset=".6" stopColor="#dbe7cf" /><stop offset="1" stopColor="#bcd3b8" /></linearGradient>
-          <linearGradient id="kc-mo" x2="0" y2="1"><stop stopColor="#eef4e2" stopOpacity="0" /><stop offset="1" stopColor="#eef4e2" stopOpacity=".72" /></linearGradient>
+          <linearGradient id="kc-mo" x2="0" y2="1"><stop stopColor="#eef4e2" stopOpacity="0" /><stop offset=".7" stopColor="#eef4e2" stopOpacity=".7" /><stop offset="1" stopColor="#eef4e2" stopOpacity="0" /></linearGradient>
           <linearGradient id="kc-vet" x2="0" y2="1"><stop stopColor="#fff8d6" stopOpacity=".85" /><stop offset="1" stopColor="#fff8d6" stopOpacity="0" /></linearGradient>
         </defs>
         <path d="M0 0h1600v900H0z" fill="url(#kc-suong)" />

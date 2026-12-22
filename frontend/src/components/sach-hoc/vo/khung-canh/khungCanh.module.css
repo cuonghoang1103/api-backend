@@ -6,13 +6,13 @@
 .man > * { position: absolute; }
 
 /* mặt bàn theo cảnh và theo buổi: một ảnh gỗ sáng, nhân với một màu */
-.nen[data-nen='xuan'] { background-color: #f6e6d3; background-blend-mode: multiply; }
-.nen[data-nen='ha'] { background-color: #fff0d2; background-blend-mode: multiply; }
-.nen[data-nen='thu'] { background-color: #e2ab74; background-blend-mode: multiply; }
-.nen[data-nen='dong'] { background-color: #c9d6de; background-blend-mode: multiply; }
+.nen[data-nen='xuan'] { background-color: #fff3ea; background-blend-mode: multiply; }
+.nen[data-nen='ha'] { background-color: #fff7e2; background-blend-mode: multiply; }
+.nen[data-nen='thu'] { background-color: #efbd8c; background-blend-mode: multiply; }
+.nen[data-nen='dong'] { background-color: #dde7ee; background-blend-mode: multiply; }
 .nen[data-nen='mua-dem'] { background-color: #5a5358; background-blend-mode: multiply; }
-.nen[data-nen='bien'] { background-color: #f3e6d2; background-blend-mode: multiply; }
-.nen[data-nen='rung'] { background-color: #b9c39c; background-blend-mode: multiply; }
+.nen[data-nen='bien'] { background-color: #fff1de; background-blend-mode: multiply; }
+.nen[data-nen='rung'] { background-color: #dcdcbc; background-blend-mode: multiply; }
 .nen[data-nen='giay-tron'] { background: #e4dcd2; }
 .nen[data-kieu='bai'][data-nen='mua-dem'] { background: #1b2a3e; }
 .nen[data-kieu='bai'][data-nen='bien'] { background: #e2cba0; }
@@ -20,7 +20,7 @@
 .nen::after { content: ''; position: absolute; inset: 0; background: none; }
 .nen[data-buoi='som']:not([data-nen='bien'], [data-nen='rung'])::after { background: linear-gradient(200deg, rgba(255, 196, 160, 0.34), rgba(255, 236, 214, 0.08) 60%); }
 .nen[data-buoi='chieu']::after { background: linear-gradient(160deg, rgba(222, 104, 34, 0.32), rgba(120, 50, 20, 0.22)); }
-.nen[data-buoi='toi']:not([data-nen='mua-dem'])::after { background: radial-gradient(70% 720px at 50% 180px, rgba(120, 62, 20, 0.28), rgba(38, 18, 12, 0.66)); }
+.nen[data-buoi='toi']:not([data-nen='mua-dem'])::after { background: radial-gradient(70% 720px at 50% 180px, rgba(120, 62, 20, 0.2), rgba(38, 18, 12, 0.5)); }
 :global(html.theme-dark) .nen::after { background: rgba(16, 9, 6, 0.6) !important; }
 :global(html.theme-dark) .nen[data-kieu='bai']:is([data-nen='mua-dem'])::after { background: rgba(8, 10, 18, 0.3) !important; }
 
@@ -40,6 +40,7 @@
 .senGoc { left: -22px; bottom: -34px; width: clamp(170px, 19vw, 300px); }
 .nen[data-kieu='ban'] :is(.traiDuoi, .traiDuoiThuong, .senGoc) { bottom: auto; top: 1180px; }
 .hat { inset: 0; width: 100%; height: 100%; }
+.nen[data-kieu='ban'] .canh ~ .hat { height: 600px; }
 
 /* ── bảng chọn ── */
 .bang {

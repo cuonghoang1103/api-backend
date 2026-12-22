@@ -15,7 +15,7 @@ import s from './luyen.module.css';
 
 type TraLoi = Record<number, string>;
 
-export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, onVe, tiep }: KhungLuyenProps) {
+export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, onVe, tiep: phanSau }: KhungLuyenProps) {
   const cach = useMemo(() => cachLuyen(lessons), [lessons]);
   const tatCa = useMemo(() => dungCau(lessons), [lessons]);
   const nhai = useMemo(() => cauNhai(lessons), [lessons]);
@@ -163,8 +163,8 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
         {ma === 'nghe' && <button type="button" className={`${s.nhan} ${s.do}`} onClick={() => (dangPhat ? stopAudio() : nghe(0, true))}>{dangPhat ? 'Dừng' : 'Nghe cả 6 câu'}</button>}
         {ma !== 'nhai' && (het || ma === 'nghe') && tatCa.length > cau.length && <button type="button" className={s.nhan} onClick={() => setLuot(luot + 1)}>Đổi 6 câu khác</button>}
         {het && <button type="button" className={s.nhan} onClick={lamLai}>Làm lại</button>}
-        <button type="button" className={`${s.nhan} ${het && !tiep ? s.do : ''}`} onClick={onVe}>Về bài học</button>
-        {tiep && (het || ma !== 'dien') && <button type="button" className={`${s.nhan} ${het ? s.do : ''}`} onClick={tiep.mo}>{tiep.ten}</button>}
+        <button type="button" className={`${s.nhan} ${het && !phanSau ? s.do : ''}`} onClick={onVe}>Về bài học</button>
+        {phanSau && (het || ma !== 'dien') && <button type="button" className={`${s.nhan} ${het ? s.do : ''}`} onClick={phanSau.mo}>{phanSau.ten}</button>}
       </div>
     </section>
   );

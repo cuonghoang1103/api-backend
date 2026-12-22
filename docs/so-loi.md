@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Web (IELTS) — Sàng lọc hiện hướng dẫn của Reading "3 passages and 40 questions, 60 minutes" (SANGLOC2312)
+- **Triệu chứng:** màn trước khi thi của phần Sàng lọc (30 câu, 10 phút) hiện hướng dẫn Reading. Luyện một bài đọc, một Task viết hay một Part nghe cũng hiện như thi đủ đề; luyện cả hai Task viết "theo đề" chỉ được 40 phút.
+- **Nguyên nhân:** `ManTruocThi.tsx` có ba đoạn chữ chết và `HD[de.kyNang] ?? HD.doc`; kỹ năng `sangloc` thêm sau không có mục nên rơi về Reading. `ThiMay.tsx` tính phút luyện bằng số chép tay.
+- **Cách sửa:** `chuHuongDan.ts` dựng hướng dẫn Việt và Anh từ đề và lượt đang mở; phòng làm bài ghi "Screening", phút luyện cộng từ đề.
+- **Ảnh hưởng:** ai làm test đầu vào từ 12/11. Đồng hồ và cách chấm vẫn đúng.
+- **Bài học:** đừng `?? giá trị của loại khác` cho thứ phân theo loại; dùng `switch` đủ nhánh để TypeScript báo thiếu.
+
 ### 23/12/2026 — Backend — nhiều nơi kiểm IP của link rồi để `fetch` hỏi DNS lần nữa (REBIND2312)
 - **Triệu chứng:** người soát nêu; thử bằng DNS giả: tên miền trả IP công khai lúc kiểm, 127.0.0.1 lúc nối là vào được mạng nội bộ. Dính `doc_web`, webhook, Resources, Hub, bìa nhạc. GitLab tự host chỉ xét TÊN, không xét IP, nên tên miền trỏ thẳng vào trong cũng lọt.
 - **Nguyên nhân:** kiểm và nối là hai lần hỏi DNS. Ngoài ra link bài hát của tài khoản bất kỳ (`/music/tracks/remote`) được đưa nguyên cho ffmpeg của robot và yt-dlp; ffmpeg làm ảnh bìa video nhận cả danh sách phát m3u8 đội lốt .mp4.

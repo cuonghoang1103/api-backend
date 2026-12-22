@@ -22,6 +22,7 @@ import { bandTuDiem, bandTong, dinhDangGio, type KetQuaCau } from './cham';
 import { PhongLam, chamLuot, type TrangThaiLam } from './PhongLam';
 import { PhongViet, type TrangThaiViet } from './PhongViet';
 import { ManTruocThi } from './ManTruocThi';
+import type { DeCoManTruoc } from './chuHuongDan';
 import { PhieuDiemDocNghe, PhieuDiemViet, PhieuDiemBo, bandLuot, type KetLuot, type KetQuaBo } from './PhieuDiem';
 import { HopThoai } from './ThanhThi';
 import { dongSoLoi } from './soLoiTuDe';
@@ -45,7 +46,7 @@ type TienTrinhBo = { bo: (typeof BO_DE)[number]; buoc: { kyNang: KyNang; id: str
 type Dang =
   | { o: 'ds' }
   | { o: 'de'; id: string; tab: Tab }
-  | { o: 'truoc'; de: De; cheDo: 'practice' | 'full'; phanChon: number[]; phut: number | null; bo?: TienTrinhBo }
+  | { o: 'truoc'; de: DeCoManTruoc; cheDo: 'practice' | 'full'; phanChon: number[]; phut: number | null; bo?: TienTrinhBo }
   | { o: 'lam'; de: De; cheDo: 'practice' | 'full'; phanChon: number[]; bo?: TienTrinhBo }
   | { o: 'nghi'; bo: TienTrinhBo }
   | { o: 'noi'; de: DeNoi; bo?: TienTrinhBo }
@@ -642,7 +643,7 @@ function TrangDe({ muc, de, tab, setTab, tim, setTim, veDs, batDau, moLuot, dang
     thiDsLuot(muc.id).then((r) => setLuot(r.items)).catch((e) => { setLuot([]); setLoiDs(loiMang(e).message ?? chuLuc(CHU).loiKetQua); });
   }, [tab, muc.id, dangNhap]);
 
-  const phutMacDinh = muc.kyNang === 'doc' ? 20 : muc.kyNang === 'viet' ? (chon.includes(2) ? 40 : 20) : 0;
+  const phutTheoDe = muc.kyNang === 'doc' ? 20 * Math.max(1, chon.length) : de?.kyNang === 'viet' ? de.task.filter((t) => chon.includes(t.so)).reduce((n, t) => n + t.phut, 0) : muc.phut;
   const bo = boCuaDe(muc.id);
 
   return (
@@ -686,13 +687,13 @@ function TrangDe({ muc, de, tab, setTab, tim, setTim, veDs, batDau, moLuot, dang
           {muc.kyNang !== 'nghe' && (
             <label className={s.mo} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 14 }}>{tx.thoiGianHai}<select value={gioiHan} onChange={(e) => setGioiHan(Number(e.target.value))} style={{ height: 30 }}>
                 <option value={0}>{tx.khongGioiHan}</option>
-                <option value={-1}>{tx.theoDe(phutMacDinh * Math.max(1, muc.kyNang === 'doc' ? chon.length : 1))}</option>
+                <option value={-1}>{tx.theoDe(phutTheoDe)}</option>
                 {[10, 15, 30, 45].map((m) => <option key={m} value={m}>{tx.phut(m)}</option>)}
               </select>
             </label>
           )}
           <button type="button" className={s.batDau} disabled={chon.length === 0}
-            onClick={() => batDau(de, 'practice', chon, gioiHan === 0 ? null : gioiHan === -1 ? phutMacDinh * Math.max(1, muc.kyNang === 'doc' ? chon.length : 1) : gioiHan)}>Start</button>
+            onClick={() => batDau(de, 'practice', chon, gioiHan === 0 ? null : gioiHan === -1 ? phutTheoDe : gioiHan)}>Start</button>
         </>
       )}
 

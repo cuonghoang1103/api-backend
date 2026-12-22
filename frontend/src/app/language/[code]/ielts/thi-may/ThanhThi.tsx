@@ -42,7 +42,7 @@ export function useDongHo(batDau: number, hetLuc: number | null, dung: boolean, 
 
 type Props = {
   tenBai: string;
-  kyNang: 'Listening' | 'Reading' | 'Writing';
+  kyNang: 'Listening' | 'Reading' | 'Writing' | 'Screening';
   cheDo: string;
   con: number | null;
   daQua: number;

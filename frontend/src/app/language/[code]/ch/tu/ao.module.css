@@ -86,6 +86,9 @@
 .khoiTo { display: grid; place-items: center; aspect-ratio: 1; background: url(./anh/khoi.webp) 50% 50%/152% 152%; }
 .khoiTo > span { color: #3b1508; font-size: clamp(58px, 8.4cqw, 118px); line-height: 1; text-shadow: 0 1px 0 rgba(255, 232, 196, 0.6), 0 -1px 1px rgba(30, 8, 0, 0.75); }
 
+/* pinyin dài ở cuối dòng thò ra vài px: nằm trong lề giấy, không làm trang cuộn ngang */
+.ao.ao.ao section[class*='_trang_'] { overflow-x: clip; overflow-clip-margin: 20px; }
+
 /* ── tab "Cả bài" ── */
 .ao.ao.ao [class*='_phan_'] button { grid-template-columns: 96px minmax(0, 1fr) auto; border-top: 1.5px solid #b5251a; }
 .ao.ao.ao [class*='_phanSo_'] { font-size: 34px; font-weight: 700; font-stretch: normal; line-height: 1.1; white-space: nowrap; }
@@ -167,11 +170,12 @@
 
 /* ── hội thoại: con dấu người nói, chữ to ── */
 .ao.ao.ao [class*='_dialogueHead_'] { border-bottom: 5px double #b5251a; font-size: 23px; }
-.ao.ao.ao [class*='_dBubble_'], .ao.ao.ao [class*='_dRight_'] [class*='_dBubble_'] { max-width: none; flex: 1; padding: 2px 10px 8px; background: none; box-shadow: none; }
+.ao.ao.ao [class*='_dBubble_'], .ao.ao.ao [class*='_dRight_'] [class*='_dBubble_'] { min-width: 0; max-width: none; flex: 1; padding: 2px 10px 8px; background: none; box-shadow: none; }
 .ao.ao.ao [class*='_dRight_'] { flex-direction: row; margin-left: min(12%, 90px); text-align: left; }
 .ao.ao.ao [class*='_dBubble_'][class*='_dBubbleOn_'] { background: #ffe2a3; box-shadow: none; }
 .ao.ao.ao [class*='_dWho_'] { font-size: 16px; font-weight: 600; color: var(--vo-muc-2); }
 .ao.ao.ao [class*='_dText_'] { font-size: 31px; line-height: 1.5; font-weight: 600; }
+.ao.ao.ao [class*='_dText_'] { overflow-wrap: anywhere; }
 .ao.ao.ao [class*='_dVi_'] { font-size: 19px; }
 
 /* ── bài nghe: mặt trống; bài đọc ── */

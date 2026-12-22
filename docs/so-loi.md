@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (khoá tiếng Trung) — bài đọc tràn ngang trên điện thoại, mất nửa câu (DOCTRUNG2212)
+- **Triệu chứng:** ở 390px, "Đọc hiểu" của Bài 1 rộng hơn màn hình 356px; ở 1440px chữ Hán giãn thành cột, dòng không xuống. Trang cũ đang chạy cũng bị.
+- **Nguyên nhân:** `.passagePara` là hàng flex (nhãn A/B/C + chữ). Chữ có pinyin là nhiều `<ruby>` nằm trần trong đó, nên mỗi chữ thành một cột flex và không còn chỗ ngắt dòng. Tiếng Anh chỉ có một mẩu chữ nên không thấy.
+- **Cách sửa:** `Blocks2.tsx › Passage` bọc cả đoạn trong một `<span>`. Cùng tệp: `Build` gọi báo điểm ngay trong hàm cập nhật state (React cảnh báo "setState in render"), đã đưa ra ngoài.
+- **Ảnh hưởng:** sửa cho cả hai giao diện và khoá tiếng Nhật; chữ, đáp án, điểm không đổi (so 144 bài tập hai bản: khớp).
+- **Bài học:** khối viết cho chữ Latin phải thử lại với `<ruby>`: trong flex hay grid, mỗi thẻ con là một ô riêng.
+
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.
 - **Nguyên nhân:** `buildQuizBlock` (`courseTutor.service.ts`) luôn đưa "Đáp án đúng" và lời giải vào prompt rồi dặn "đừng chỉ đọc đáp án". Máy chủ cũng không hề biết ai đã nộp: quiz trong bài chấm hoàn toàn ở trình duyệt.

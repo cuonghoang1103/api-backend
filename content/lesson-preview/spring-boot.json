@@ -1383,7 +1383,7 @@
       "dapAn": [
        "Vì kẻ gian thêm trường admin là được cấp quyền",
        "Vì Jackson không đọc được JSON vào lớp có `@Entity`",
-       "Vì JSON không hợp"
+       "Entity không có constructor rỗng"
       ],
       "dung": 0,
       "vi": "Dùng một record chỉ có đúng những trường cho phép gửi lên."
@@ -1550,7 +1550,7 @@
       "dapAn": [
        "Someone adds an admin field and gets the role",
        "Jackson cannot read JSON into an `@Entity` class",
-       "JSON does not fit"
+       "Entities have no empty constructor"
       ],
       "dung": 0,
       "vi": "Use a record holding only the fields clients may send."
@@ -2235,7 +2235,7 @@
      {
       "hoi": "Why does `Runnable r = () -> count++;` not compile?",
       "dapAn": [
-       "A `Runnable` may not touch any outside variable at all",
+       "A `Runnable` may not call any other method at all",
        "No return type",
        "A local variable used in a lambda must not change"
       ],
@@ -3066,10 +3066,10 @@
     },
     "cauHoi3": [
      {
-      "hoi": "Viết xong pipeline mà không thấy gì in ra. Vì sao?",
+      "hoi": "Danh sách có năm phần tử, viết xong pipeline mà không thấy gì in ra. Vì sao?",
       "dapAn": [
        "Lỗi in",
-       "Danh sách ban đầu rỗng nên không có gì để in ra",
+       "Stream chỉ in khi chạy trên hàm `main` chứ không phải ở chỗ khác",
        "Thiếu thao tác kết thúc như toList hay count"
       ],
       "dung": 2,
@@ -3226,10 +3226,10 @@
     },
     "cauHoi3": [
      {
-      "hoi": "You wrote a pipeline and nothing is printed. Why?",
+      "hoi": "The list has five elements, you wrote a pipeline, and nothing is printed. Why?",
       "dapAn": [
        "Printing failed",
-       "The source list was empty, so there was nothing to print",
+       "A stream only prints when the program runs inside main",
        "There is no terminal operation such as toList or count"
       ],
       "dung": 2,
@@ -3721,7 +3721,7 @@
       "dapAn": [
        "Quên tắt executor, luồng của nó vẫn chờ việc",
        "Vì `main` phải gọi `System.exit` thì mới thoát",
-       "Thiếu System.exit"
+       "Còn chữ chưa in hết ra màn hình"
       ],
       "dung": 0,
       "vi": "Dùng try-with-resources hoặc gọi `shutdown()`."
@@ -3884,7 +3884,7 @@
       "dapAn": [
        "The executor was never shut down and its threads wait for work",
        "Every Java program has to call System.exit at the end to stop",
-       "No System.exit"
+       "Some output is still waiting to be printed"
       ],
       "dung": 0,
       "vi": "Use try-with-resources, or call `shutdown()`."
@@ -5463,7 +5463,7 @@
       "dapAn": [
        "Trường để final được, test không cần Spring, thiếu là biết ngay",
        "Vì constructor chạy nhanh hơn việc gán trường, và Spring bắt buộc vậy",
-       "Vì chạy nhanh hơn"
+       "Chỉ cách này mới tiêm được nhiều phụ thuộc"
       ],
       "dung": 0,
       "vi": "Constructor dài quá cũng là tín hiệu: lớp này ôm quá nhiều việc."
@@ -5629,7 +5629,7 @@
       "dapAn": [
        "Fields can be final, tests need no Spring, and anything missing shows at once",
        "A constructor runs faster than setting a field, and Spring requires it anyway",
-       "It runs faster"
+       "Only this way can inject several dependencies"
       ],
       "dung": 0,
       "vi": "A constructor that is too long is a signal too: the class does too much."
@@ -5776,8 +5776,8 @@
       "hoi": "`@Repository` có gì hơn `@Component`?",
       "dapAn": [
        "Lỗi cơ sở dữ liệu được đổi sang lỗi chung của Spring",
-       "Nó tự sinh ra câu SQL từ tên của các hàm trong lớp đó",
-       "Tự viết SQL"
+       "Nó mở giao dịch cho mọi hàm",
+       "Nó tự sinh ra câu SQL từ tên của các hàm trong lớp đó"
       ],
       "dung": 0,
       "vi": "Đổi loại cơ sở dữ liệu thì phần bắt lỗi không phải sửa."
@@ -5921,8 +5921,8 @@
       "hoi": "What does `@Repository` add to `@Component`?",
       "dapAn": [
        "Database errors are translated into Spring's own",
-       "It writes the SQL for you from the names of the methods",
-       "It writes SQL"
+       "It opens a transaction for every method",
+       "It writes the SQL for you from the names of the methods"
       ],
       "dung": 0,
       "vi": "Change databases and your error handling stays the same."
@@ -7681,7 +7681,7 @@
       "hoi": "PUT và PATCH khác nhau thế nào?",
       "dapAn": [
        "PUT thay cả đối tượng, PATCH chỉ sửa phần gửi lên",
-       "PATCH để tạo mới",
+       "Không khác",
        "PUT để tạo mới, PATCH để thay cả đối tượng đã có sẵn rồi"
       ],
       "dung": 0,
@@ -7884,7 +7884,7 @@
       "hoi": "How do PUT and PATCH differ?",
       "dapAn": [
        "PUT replaces the whole thing, PATCH changes only what you send",
-       "PATCH creates",
+       "They do not",
        "PUT creates a new thing, and PATCH replaces the whole existing one"
       ],
       "dung": 0,
@@ -9345,8 +9345,8 @@
      {
       "hoi": "Lỗi không lường trước thì trả gì cho người gọi?",
       "dapAn": [
+       "500 kèm cả stack trace",
        "200 kèm một trường error mô tả chi tiết lỗi",
-       "200 kèm chữ lỗi",
        "500, một câu chung và một mã để tra"
       ],
       "dung": 2,
@@ -9489,8 +9489,8 @@
      {
       "hoi": "What do you return for an unexpected error?",
       "dapAn": [
+       "500 with the full stack trace",
        "200 with an error field that describes every detail of it",
-       "200 with the word error",
        "500, a general sentence and an id to look up"
       ],
       "dung": 2,
@@ -10147,7 +10147,7 @@
           {
            "v": "gv",
            "t": "9 409",
-           "nghia": "Chín lần còn lại được báo là đang xử lý rồi."
+           "nghia": "Chín lần còn lại tới khi lần đầu chưa xong nên được báo \"đang xử lý\". Gọi lại sau đó thì nhận đúng kết quả cũ."
           },
           {
            "v": "xa",
@@ -10240,7 +10240,7 @@
        "Vì chậm"
       ],
       "dung": 0,
-      "vi": "Một đường link xoá bị công cụ tìm kiếm bấm vào là chuyện có thật."
+      "vi": "Một đường link xoá mà bị trình thu thập của công cụ tìm kiếm mở ra thì dữ liệu mất thật."
      }
     ]
    },
@@ -10286,7 +10286,7 @@
           {
            "v": "gv",
            "t": "9 409",
-           "nghia": "The other nine hear that it is already in progress."
+           "nghia": "The other nine arrive before the first is done and hear \"in progress\". Ask again later and they get the first answer back."
           },
           {
            "v": "xa",
@@ -10379,7 +10379,7 @@
        "It is slow"
       ],
       "dung": 0,
-      "vi": "Search engines have followed delete links before."
+      "vi": "If a search engine's crawler opens a delete link, the data is really gone."
      }
     ]
    }
@@ -10493,7 +10493,7 @@
        "Chỉ xấu"
       ],
       "dung": 1,
-      "vi": "Truyền như một tham số, đừng nối chuỗi."
+      "vi": "Bản mới mặc định không tính biểu thức, nhưng chỉ cần ai đó bật lên là dính. Truyền như một tham số, đừng nối chuỗi."
      }
     ]
    },
@@ -10604,7 +10604,7 @@
        "It just looks bad"
       ],
       "dung": 1,
-      "vi": "Pass it as a parameter, never by joining strings."
+      "vi": "Recent versions do not evaluate it by default, but one setting brings it back. Pass it as a parameter, never by joining strings."
      }
     ]
    }
@@ -10721,7 +10721,7 @@
        "Đủ, vì giao dịch chạy lần lượt từng cái một"
       ],
       "dung": 1,
-      "vi": "Phải thêm khoá, hoặc trừ ngay trong câu UPDATE."
+      "vi": "Ở mức cô lập mặc định thì phải thêm khoá, hoặc trừ ngay trong câu UPDATE."
      },
      {
       "hoi": "`readOnly = true` để làm gì?",
@@ -10845,7 +10845,7 @@
        "Yes, transactions always run one after another"
       ],
       "dung": 1,
-      "vi": "Add a lock, or subtract inside the UPDATE itself."
+      "vi": "At the default isolation level you need a lock, or you subtract inside the UPDATE itself."
      },
      {
       "hoi": "What is `readOnly = true` for?",
@@ -10950,7 +10950,7 @@
           {
            "v": "xa",
            "t": "database queries may be performed during view rendering",
-           "nghia": "Nó giấu lỗi lười tải trên máy bạn, rồi làm cạn kho kết nối trên máy thật."
+           "nghia": "Nó giấu lỗi lười tải trên máy bạn, rồi có thể làm cạn kho kết nối trên máy thật."
           }
          ]
         }
@@ -10972,9 +10972,9 @@
      {
       "hoi": "Tắt open-in-view xong gặp `LazyInitializationException`. Sửa ở đâu?",
       "dapAn": [
-       "Đổi hết sang EAGER",
+       "Đổi hết quan hệ sang EAGER để luôn có sẵn dữ liệu",
        "Lấy đủ dữ liệu trong service, trả về DTO",
-       "Đổi hết quan hệ sang EAGER để luôn có sẵn dữ liệu"
+       "Tăng cỡ kho kết nối"
       ],
       "dung": 1,
       "vi": "Lỗi đó chỉ đúng chỗ truy vấn còn thiếu."
@@ -11079,7 +11079,7 @@
           {
            "v": "xa",
            "t": "database queries may be performed during view rendering",
-           "nghia": "It hides lazy-loading mistakes on your laptop and drains the pool in production."
+           "nghia": "It hides lazy-loading mistakes on your laptop and can drain the pool in production."
           }
          ]
         }
@@ -11101,9 +11101,9 @@
      {
       "hoi": "You turn off open-in-view and get `LazyInitializationException`. Where is the fix?",
       "dapAn": [
-       "Make everything EAGER",
+       "Make every relation EAGER so that the data is always there",
        "Load what you need in the service and return a DTO",
-       "Make every relation EAGER so that the data is always there"
+       "Make the connection pool bigger"
       ],
       "dung": 1,
       "vi": "That error points at the query you forgot."
@@ -11265,7 +11265,7 @@
       "vi": "Kho kết nối nhỏ có thể tự khoá."
      },
      {
-      "hoi": "Bỏ qua một món lỗi trong lô mà vẫn giữ các món khác?",
+      "hoi": "Cả lô chạy trong một giao dịch, mỗi món gọi một hàm có giao dịch của bean khác. Muốn bỏ qua món lỗi mà giữ các món còn lại? Món lỗi vi phạm ràng buộc của cơ sở dữ liệu.",
       "dapAn": [
        "Không làm được",
        "Chỉ cần try/catch quanh từng món trong vòng lặp",
@@ -11418,7 +11418,7 @@
       "vi": "A small pool can lock itself up."
      },
      {
-      "hoi": "Skip one bad item in a batch and keep the rest?",
+      "hoi": "A batch runs in one transaction and each item calls a transactional method on another bean. How do you skip a bad item and keep the rest? The bad item breaks a database constraint.",
       "dapAn": [
        "Impossible",
        "Just put a try/catch around each item in the loop",

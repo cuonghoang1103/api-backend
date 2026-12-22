@@ -109,7 +109,7 @@
      {
       "hoi": "Dấu hiệu nào gợi ý hai con trỏ?",
       "dapAn": [
-       "\"đếm tần suất\" và \"chuỗi con dài nhất\"",
+       "\"đếm tần suất\" và \"thứ tự xuất hiện\"",
        "\"đường đi ngắn nhất\"",
        "\"mảng đã sắp xếp\" và \"tại chỗ\""
       ],
@@ -224,7 +224,7 @@
      {
       "hoi": "Which clue suggests two pointers?",
       "dapAn": [
-       "\"count the frequency\" and \"longest substring\"",
+       "\"count the frequency\" and \"order of appearance\"",
        "\"shortest path\"",
        "\"sorted array\" and \"in place\""
       ],

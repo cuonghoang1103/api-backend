@@ -78,3 +78,9 @@ test('đáp án đúng cứ dài nhất thì bị nhắc', () => {
   const bai = Object.fromEntries([0, 1, 2, 3].map((b) => [`b${b}`, { trangThai: 'da-soat', vi: { cauHoi3: [0, 1, 2].map((i) => ({ hoi: 'h', dapAn: ['a', 'b', 'c'].map((x, j) => (j === i ? 'câu đúng dài hẳn' : x)), dung: i, vi: 'v' })) } }]));
   assert.match(soiDapAn(bai).join(), /12\/12 câu có đáp án đúng dài nhất/);
 });
+
+test('lời giải không gọi phương án theo chỗ đứng', () => {
+  const b = (vi) => ({ cauHoi3: [{ hoi: 'h', dapAn: ['a', 'b', 'c'], dung: 0, vi }] });
+  for (const x of ['Cách thứ ba vẫn sai.', 'Đáp án B thiếu điều kiện.', 'Hai cái đầu đếm bài.', 'Option B is wrong.', 'The third is still wrong.', 'The first two count posts.']) assert.match(kiemBai(b(x), '<p>x</p>').join(), /chỗ đứng/, x);
+  for (const x of ['Bước đầu tiên là đo.', 'Người thứ hai phải chờ.', 'Ép sang long vẫn sai.', 'The first run is slow.']) assert.deepEqual(kiemBai(b(x), '<p>x</p>'), [], x);
+});

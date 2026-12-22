@@ -229,7 +229,7 @@
      {
       "hoi": "Đặt khoảng ân hạn mười phút cho chắc. Hỏng ở đâu?",
       "dapAn": [
-       "Tab B bị đăng xuất",
+       "Access token cũng sống thêm mười phút",
        "Tab B bị đăng xuất mỗi mười phút dù không ai trộm token",
        "Token bị trộm đã xoay vẫn dùng được trong mười phút"
       ],
@@ -484,7 +484,7 @@
      {
       "hoi": "You set the grace window to ten minutes to be safe. What goes wrong?",
       "dapAn": [
-       "Tab B gets logged out",
+       "The access token lives ten minutes longer too",
        "Tab B gets logged out every ten minutes even when nobody stole a token",
        "A stolen token that was already rotated keeps working for ten minutes"
       ],

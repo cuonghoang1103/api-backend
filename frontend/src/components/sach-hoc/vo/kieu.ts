@@ -9,7 +9,7 @@ import type { Block, Day, Lesson } from '../types';
 import type { Plan } from '../lichHoc';
 
 export type KieuLuyen = { ma: string; ten: string; mo: string };
-export type KhungLuyenProps = { ma: string; course: Course; day: Day; lessons: Lesson[]; loggedIn: boolean; onDoi: (ma: string) => void; onVe: () => void };
+export type KhungLuyenProps = { ma: string; course: Course; day: Day; lessons: Lesson[]; loggedIn: boolean; onDoi: (ma: string) => void; onVe: () => void; /** Phần học kế tiếp, để luyện xong đi thẳng sang. */ tiep?: { ten: string; mo: () => void } | null };
 
 export type Ao = {
   /** Lớp đặt biến --vo-* và hoạ tiết của khoá. */
@@ -19,7 +19,7 @@ export type Ao = {
   /** Tab đầu: "Cả ngày" · "Cả bài". */
   nhanNgay: string;
   /** Tên lớn của buổi trên tab đầu. */
-  tenNgay: (course: Course, day: Day) => { ten: string; lang?: string };
+  tenNgay: (course: Course, day: Day) => { ten: string; lang?: string; /** Nghĩa tiếng Việt khi `ten` là tiếng nước ngoài. */ nghia?: string };
   /** Tên một phần trên tab, danh sách và nút (mặc định `course.label(kind)`) — bài pinyin của tiếng Trung có năm phần cùng loại. */
   tenPhan?: (course: Course, lesson: Lesson) => string;
   /** Chữ lớn thay số thứ tự của một phần: 会话, 生词… (tiếng Trung). */
@@ -38,6 +38,7 @@ export type Ao = {
 /** Thứ CoursePage giao cho vỏ bài. Mọi trạng thái học (đã học, điểm, lịch, gia sư) vẫn do CoursePage giữ. */
 export type VoBaiProps = {
   course: Course;
+  /** `n` = 0: nhóm bài đứng ngoài các buổi (Bắt đầu tại đây, các mục tra cứu): không có tab đầu. */
   day: Day;
   /** null = đang ở tab "Cả ngày". */
   lesson: Lesson | null;

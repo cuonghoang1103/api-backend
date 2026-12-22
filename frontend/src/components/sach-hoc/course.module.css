@@ -2386,3 +2386,6 @@
 .ngheThanh i { display: block; height: 100%; background: var(--vo-to, var(--lh-accent)); transition: width 0.3s linear; }
 /* Trang tổng quan tràn màn không có cột gia sư ⇒ ngăn kéo gia sư hiện ở mọi cỡ màn. */
 .tutorSheet.luonHien, .scrim.luonHien { display: block; }
+/* Nhãn nhỏ thay câu "phần này sách chưa có" và loa cạnh câu mẫu trong bảng: chỉ vẽ trong vỏ trang bài mới. */
+.boSung { display: inline-block; margin-right: 9px; padding: 3px 8px; border-radius: 2px; background: var(--vo-muc, #1c1310); color: #fff; font-size: 13px; font-weight: 700; font-stretch: 100%; line-height: 1.2; letter-spacing: 0; vertical-align: 0.18em; white-space: nowrap; }
+.cauLoa { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; align-items: start; }

@@ -2,12 +2,12 @@
 .khung.khung {
   --lh-bg: #f2ece8; --lh-surface: #fbf8f5; --lh-surface-2: #e8dfd8; --lh-ink: #1c1310; --lh-ink-2: #3a2a22; --lh-ink-3: #5a473d; --lh-line: #cdbfb4;
   --lh-accent: #a8270d; --lh-accent-ink: #ffffff; --lh-accent-soft: #f6dfd6; --lh-good: #1b5c33; --lh-good-soft: #dcebdc; --lh-bad: #a8270d; --lh-bad-soft: #f6dcd4; --lh-warn-soft: #fbeebc;
-  background: #3a2114;
+  background: #dcbd92;
 }
 :global(html.theme-dark) .khung.khung {
   --lh-bg: #1b110c; --lh-surface: #281a13; --lh-surface-2: #37251b; --lh-ink: #f6ebe0; --lh-ink-2: #e0cfc0; --lh-ink-3: #c4b0a0; --lh-line: #4d372a;
   --lh-accent: #ff9b7a; --lh-accent-ink: #1b110c; --lh-accent-soft: rgba(255, 155, 122, 0.14); --lh-good: #8fd3a5; --lh-good-soft: rgba(143, 211, 165, 0.14); --lh-bad: #ff9b7a; --lh-bad-soft: rgba(255, 155, 122, 0.14); --lh-warn-soft: rgba(255, 210, 58, 0.12);
-  background: #1b110c;
+  background: #4a3524;
 }
 /* Câu người học hỏi: màu nhấn của khoá thay cho tím. */
 .khung.khung [class*='_turnQ_'] { background: var(--lh-accent); color: var(--lh-accent-ink); }

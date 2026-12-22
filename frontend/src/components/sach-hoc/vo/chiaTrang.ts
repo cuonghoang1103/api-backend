@@ -10,7 +10,11 @@
  *  4. Bài nghe / bài đọc và câu hỏi của nó KHÔNG BAO GIỜ tách trang: từ lúc gặp bài nghe tới hết loạt câu hỏi đi liền sau
  *     nó thì quy tắc 2, 3 tạm nghỉ. Nhiều bài đặt "Questions 1–5" thành một tiêu đề riêng ngay sau bài nghe/đọc: tiêu đề
  *     đó nằm lại cùng trang.
+ *  5. Hết câu hỏi của một bài nghe/đọc mà gặp bài nghe/đọc khác ⇒ trang mới cho bài kia.
+ *  6. Loạt bài luyện dài (không gắn với bài nghe/đọc): quá 20 câu một trang thì bài luyện sau sang trang mới.
+ *     Ở quy tắc 5 và 6, lời dẫn (`p`) đứng sát trước bài sau đi theo nó.
  */
+import { tachBoSung } from './chuBoSung';
 import type { Block } from '../types';
 
 export type Trang = {
@@ -32,7 +36,7 @@ export const laNguon = (b: Block) => NGUON.has(b.t);
 
 /** Bỏ markup, số thứ tự và biểu tượng đứng đầu: "2. Thì **hiện tại**" → "Thì hiện tại". */
 export function tenGon(t: string): string {
-  const x = t
+  const x = tachBoSung(t).chu
     .replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1')
     .replace(/\*\*|==|~~/g, '')
     .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
@@ -40,6 +44,10 @@ export function tenGon(t: string): string {
     .trim();
   return x ? x[0].toUpperCase() + x.slice(1) : 'Trang';
 }
+
+/** Số câu của một bài luyện (bài viết, đọc chữ… tính một). */
+export const soCau = (b: Block) => (!laBaiLuyen(b) ? 0 : 'items' in b && Array.isArray(b.items) ? b.items.length : 'questions' in b ? b.questions.length : 1);
+const CAU_MOI_TRANG = 20;
 
 function tenKhoi(b: Block): string {
   const t = 'title' in b && typeof b.title === 'string' ? b.title : '';
@@ -76,7 +84,16 @@ export function chiaTrang(blocks: readonly Block[], tenDau = 'Mở đầu'): Tra
     // Loạt câu hỏi của bài nghe vừa hết (gặp khối khác sau bài luyện) ⇒ các quy tắc cắt chạy lại.
     if (choHoi && truocLaLuyen && !luyen) choHoi = false;
     if (b.t === 'h' && c.blocks.some(laNguon)) choHoi = true; // "Questions 6–10" của cùng bài nghe
-    if (!choHoi && c.blocks.length > 0) {
+    const cuoiLuyen = c.blocks.map(laBaiLuyen).lastIndexOf(true);
+    const nguonDaXong = laNguon(b) && c.blocks.slice(0, cuoiLuyen + 1).some(laNguon);
+    const daCo = c.blocks.reduce((n, x) => n + soCau(x), 0);
+    if (cuoiLuyen >= 0 && (nguonDaXong || (luyen && !c.blocks.some(laNguon) && daCo + soCau(b) > CAU_MOI_TRANG))) {
+      let tu = c.blocks.length;
+      while (tu > cuoiLuyen + 1 && c.blocks[tu - 1].t === 'p') tu -= 1;
+      const theo = c.blocks.splice(tu), viTriTheo = c.viTri.splice(tu);
+      mo(tenKhoi(b), null, null);
+      c.blocks.push(...theo); c.viTri.push(...viTriTheo);
+    } else if (!choHoi && c.blocks.length > 0) {
       const cat = (b.t === 'sodo' && c.blocks.length >= 4)
         || (b.t === 'hinh' && c.blocks.length >= 3)
         || (luyen && !truocLaLuyen && giang >= 3)
@@ -89,6 +106,24 @@ export function chiaTrang(blocks: readonly Block[], tenDau = 'Mở đầu'): Tra
   });
   dong();
   return ra;
+}
+
+/**
+ * Trang có bài đọc (hoặc bài nghe) dài đi với câu hỏi ⇒ đặt cạnh nhau: màn rộng hai cột, màn hẹp hai thẻ. Trả ranh giới
+ * [trước | nguồn | câu hỏi | sau], thứ tự khối không đổi; null ⇒ xếp dọc như thường (bài ngắn, ít câu).
+ */
+export type Cot = { kieu: 'doc' | 'nghe'; nguon: number; hoi: number; sau: number };
+export function chiaCot(blocks: readonly Block[]): Cot | null {
+  const nguon = blocks.findIndex(laNguon);
+  const cuoi = blocks.map(laBaiLuyen).lastIndexOf(true);
+  if (nguon < 0 || cuoi < nguon || blocks.slice(0, nguon).some(laBaiLuyen)) return null;
+  let hoi = nguon;
+  while (hoi < blocks.length && laNguon(blocks[hoi])) hoi += 1;
+  const cau = blocks.reduce((n, b) => n + soCau(b), 0);
+  const chu = blocks.slice(nguon, hoi).reduce((n, b) => n + (b.t === 'passage' ? b.paras.reduce((m, p) => m + p.text.length, 0) : 0), 0);
+  const doc = chu > 0;
+  if (doc ? chu < 900 || cau < 3 : cau < 8) return null;
+  return { kieu: doc ? 'doc' : 'nghe', nguon, hoi, sau: cuoi + 1 };
 }
 
 /** Trang chứa khối thứ `i` của bài gốc (tiêu đề hoặc nội dung); không thấy ⇒ 0. */

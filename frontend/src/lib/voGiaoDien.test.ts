@@ -24,11 +24,11 @@ test('giá trị lạ ở tầng nào thì bỏ qua tầng đó, không chặn t
   assert.equal(macDinhTu({ voKhoa: { nhat: 'cu' } }, 'nhat'), 'cu');
 });
 
-test('mặc định theo khoá: tiếng Nhật bản mới, tiếng Anh bản cũ cho tới khi duyệt; admin đặt thì theo admin', () => {
-  for (const d of [null, {}, { voKhoa: {} }, { voKhoa: { anh: 'v3' } }]) assert.equal(macDinhTu(d, 'anh'), 'cu');
-  assert.equal(macDinhTu({ voKhoa: { anh: 'moi' } }, 'anh'), 'moi');
+test('mặc định theo khoá: cả ba khoá dùng bản mới; admin đặt thì theo admin', () => {
+  for (const d of [null, {}, { voKhoa: {} }, { voKhoa: { anh: 'v3' } }]) assert.equal(macDinhTu(d, 'anh'), 'moi');
+  assert.equal(macDinhTu({ voKhoa: { anh: 'cu' } }, 'anh'), 'cu');
   assert.equal(macDinhTu(null, 'nhat'), 'moi');
-  assert.equal(chonVo({ url: 'moi', macDinh: macDinhTu(null, 'anh') }), 'moi', '?vo=moi xem được bản mới');
+  assert.equal(chonVo({ url: 'cu', macDinh: macDinhTu(null, 'anh') }), 'cu', '?vo=cu về được bản cũ');
   // Mặc định ở trang và ở máy chủ phải khớp (đọc chữ, không import: backend kéo theo Prisma).
   const mayChu = readFileSync('src/services/giaoDien/giaoDienWeb.ts', 'utf8').match(/voKhoa: \{ ([^}]+) \}, capNhat/)![1];
   assert.equal(mayChu, Object.entries(MAC_DINH_KHOA).map(([k, v]) => `${k}: '${v}'`).join(', '));

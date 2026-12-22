@@ -7,8 +7,11 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { chiaTrang, demBenTrong, laBaiLuyen, tenGon, trangCuaBaiTap, trangCuaKhoi } from './chiaTrang';
+import { chiaCot, chiaTrang, demBenTrong, laBaiLuyen, soCau, tenGon, trangCuaBaiTap, trangCuaKhoi } from './chiaTrang';
 import { cachLuyen, choCuaTu, chonLuot, dungCau, manhDangDoc } from '../../../app/language/[code]/ielts/dia/cauLuyen';
+import { cauDocDuoc, coSoRieng, tachBoSung } from './chuBoSung';
+import { DS_CANH, buoiCua, canhLuc, docLuaChon, khoaCanh, muaCua } from './khung-canh/khungCanh';
+import { TEN_NGAY } from '../../../app/language/[code]/ielts/dia/tenNgay';
 import type { Block, Lesson } from '../types';
 
 const IELTS = path.resolve('frontend/src/app/language/[code]/ielts');
@@ -113,4 +116,60 @@ test('mọi tên lớp khoi.module.css bắt theo còn tồn tại trong ba tệ
   const vo = [...new Set([...doc('vo/vo.module.css').matchAll(/\.([a-zA-Z][a-zA-Z0-9]*)/g)].map((m) => m[1]))].filter((n) => !['dau', 'khung'].includes(n));
   assert.deepEqual(vo.filter((n) => dung.includes(n)), []);
   assert.doesNotMatch(css + doc('vo/vo.module.css'), /dark:/);
+});
+
+test('trang dài: bài đọc / nghe đi với câu hỏi thì đặt cạnh nhau, khối vẫn đủ và đúng thứ tự', () => {
+  const dai = (b: Block) => (b.t === 'passage' ? b.paras.reduce((n, x) => n + x.text.length, 0) : 0);
+  let haiCot = 0;
+  for (const l of tatCa) for (const t of chiaTrang(l.blocks!)) {
+    const c = chiaCot(t.blocks);
+    if (c) {
+      haiCot += 1;
+      assert.ok(0 <= c.nguon && c.nguon < c.hoi && c.hoi < c.sau && c.sau <= t.blocks.length, `${l.id}: ${t.ten}`);
+      assert.ok(t.blocks.slice(c.nguon, c.hoi).every((b) => b.t === 'passage' || b.t === 'listen'));
+      assert.ok(!t.blocks.slice(c.sau).some(laBaiLuyen), l.id);
+    } else {
+      const cau = t.blocks.reduce((n, b) => n + soCau(b), 0);
+      assert.ok(cau <= 30 || t.blocks.filter(laBaiLuyen).length === 1, `${l.id}: "${t.ten}" có ${cau} câu trên một trang`);
+      const i = t.blocks.findIndex((b) => dai(b) >= 900);
+      assert.ok(i < 0 || t.blocks.slice(i).reduce((n, b) => n + soCau(b), 0) < 3 || t.blocks.slice(0, i).some(laBaiLuyen), `${l.id}: "${t.ten}" bài đọc dài mà không hai cột`);
+    }
+  }
+  assert.ok(haiCot > 150, `mới có ${haiCot} trang hai cột`);
+});
+
+test('chữ "phần này sách chưa có" thành nhãn, phần còn lại của tiêu đề giữ nguyên', () => {
+  assert.deepEqual(tachBoSung('Phần này sách chưa có — động từ "to be"'), { chu: 'Động từ "to be"', co: true });
+  assert.deepEqual(tachBoSung('Trả lời ngắn (phần này sách chưa có) — lặp lại do/does'), { chu: 'Trả lời ngắn — lặp lại do/does', co: true });
+  assert.deepEqual(tachBoSung('Âm /ə/ (schwa) — phần sách chưa có'), { chu: 'Âm /ə/ (schwa)', co: true });
+  assert.deepEqual(tachBoSung('Phần này sách chưa có nhưng rất hay ra'), { chu: 'Phần này sách chưa có nhưng rất hay ra', co: false });
+  assert.equal(tenGon('5. Luyện tập từ vựng (phần này sách chưa có)'), 'Luyện tập từ vựng');
+});
+
+test('loa trong bảng chỉ gắn vào câu tiếng Anh trọn vẹn; câu đã mang số của đề thì không in thêm số', () => {
+  assert.equal(cauDocDuoc('She **posts** photos every day.'), 'She posts photos every day.');
+  for (const x of ['~~She post photos.~~', 'S + V + O.', 'go / goes.', 'Tôi đi học.', 'post', 'I like…', 'Good morning.', 'The ___ is red.']) assert.equal(cauDocDuoc(x), null, x);
+  for (const x of ['14. What', '**27** The', '(3) What', '7', '5 ___ km']) assert.ok(coSoRieng(x), x);
+  for (const x of ['3 people came', 'What is 5?', '2024 was good']) assert.ok(!coSoRieng(x), x);
+});
+
+test('đủ tên đĩa tiếng Anh kèm nghĩa tiếng Việt cho 129 ngày của năm tập', () => {
+  assert.deepEqual(Object.values(TEN_NGAY).map((x) => x.length), [15, 24, 30, 30, 30]);
+  const het = Object.values(TEN_NGAY).flat();
+  assert.equal(new Set(het.map((x) => x[0])).size, het.length, 'tên trùng');
+  for (const [en, vi] of het) { assert.ok(vi.trim() && /^[\x20-\x7e]+$/.test(en), en); assert.ok(Math.max(...en.split(' ').map((w) => w.length)) <= 13, en); }
+});
+
+test('khung cảnh: theo giờ và mùa ở Việt Nam, giá trị lạ về mặc định, mỗi người một lựa chọn', () => {
+  assert.deepEqual([1, 2, 4, 5, 7, 8, 10, 11, 12].map(muaCua), ['dong', 'xuan', 'xuan', 'ha', 'ha', 'thu', 'thu', 'dong', 'dong']);
+  assert.deepEqual([4, 5, 8, 16, 17, 19, 23].map(buoiCua), ['toi', 'som', 'ngay', 'ngay', 'chieu', 'toi', 'toi']);
+  assert.deepEqual(canhLuc('tu-dong', new Date('2026-07-31T18:30:00Z')), { canh: 'thu', buoi: 'toi' }, '01:30 ngày 1/8 ở Việt Nam');
+  assert.deepEqual(canhLuc('mua-dem', new Date()), { canh: 'mua-dem', buoi: 'toi' });
+  for (const x of [null, 'hỏng', '{}', '{"canh":"la"}', '[]', '1']) assert.deepEqual(docLuaChon(x), { canh: 'tu-dong', hieuUng: true }, String(x));
+  assert.deepEqual(docLuaChon('{"canh":"bien","hieuUng":false}'), { canh: 'bien', hieuUng: false });
+  assert.notEqual(khoaCanh(7), khoaCanh(null));
+  assert.equal(DS_CANH.length, 9);
+  // Hiệu ứng phải tự dừng: rời thẻ, đang gõ, đang có tiếng, đang ghi âm, người dùng xin giảm chuyển động.
+  const hat = readFileSync(path.resolve('frontend/src/components/sach-hoc/vo/khung-canh/HatRoi.tsx'), 'utf8');
+  for (const x of ['document.hidden', 'oGo(document.activeElement)', 'dangCoLuotPhat()', 'dangGhiAm()', 'prefers-reduced-motion']) assert.ok(hat.includes(x), x);
 });

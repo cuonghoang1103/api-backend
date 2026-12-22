@@ -15,10 +15,10 @@ export const TEN_KHOA_VO: Record<KhoaVo, string> = { nhat: 'Tiếng Nhật', anh
 /** Khoá nào thật sự có hai bản thì mới hiện ô chọn ở trang admin. */
 export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh'];
 /**
- * Bản dùng khi admin chưa đặt gì. Tiếng Anh để 'cu' cho tới khi chủ web duyệt bản mới (mới xong Ngày 1): xem thử bằng `?vo=moi`.
+ * Bản dùng khi admin chưa đặt gì. Tiếng Anh thành 'moi' từ 22/12/2026, sau khi chủ web xem và đồng ý đưa cả năm tập lên.
  * Phải khớp GIAO_DIEN_MAC_DINH.voKhoa ở src/services/giaoDien/giaoDienWeb.ts.
  */
-export const MAC_DINH_KHOA: Record<KhoaVo, Vo> = { nhat: 'moi', anh: 'cu', trung: 'moi' };
+export const MAC_DINH_KHOA: Record<KhoaVo, Vo> = { nhat: 'moi', anh: 'moi', trung: 'moi' };
 export const khoaLuu = (khoa: KhoaVo) => `ct-vo-${khoa}`;
 
 export const docGiaTri = (v: unknown): Vo | null => (v === 'moi' || v === 'cu' ? v : null);

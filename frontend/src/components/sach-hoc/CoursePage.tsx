@@ -62,7 +62,7 @@ export type TongQuanProps = {
   nutVo?: ReactNode;
 };
 
-/** Vỏ trang bài học mới của một khoá (components/sach-hoc/vo). Buổi không nhận thì mở bằng giao diện cũ. */
+/** Vỏ trang bài học mới của một khoá (components/sach-hoc/vo). `n` = 0: các bài đứng ngoài buổi (mở đầu, tra cứu). Buổi không nhận thì mở bằng giao diện cũ. */
 export type VoBai = { Bai: ComponentType<VoBaiProps>; nhanBuoi: (n: number) => boolean };
 
 /** Trang đang mở: một bài, tổng quan một buổi, hoặc kế hoạch & tiến độ. */
@@ -293,7 +293,9 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
 
   /** Vỏ bài mới báo trang đang mở ⇒ gia sư nhận đúng nội dung trang đó thay vì cả bài (bị cắt ở 4.000 ký tự). */
   const [trangMo, setTrangMo] = useState<{ ten: string; blocks: Block[] } | null>(null);
-  const dungVoBai = !!voBai && !!day && (view.t === 'lesson' || view.t === 'day') && voBai.nhanBuoi(day.n) && day.lessons.some(isReady);
+  /** Bài đứng ngoài các buổi (Bắt đầu tại đây, tra cứu) cũng vào vỏ mới, như một buổi số 0. */
+  const dayVo = useMemo(() => day ?? (lesson ? { n: 0, lessons: [INTRO, ...(course.extras ?? [])] } : undefined), [day, lesson, INTRO, course]);
+  const dungVoBai = !!voBai && !!dayVo && (view.t === 'lesson' || view.t === 'day') && voBai.nhanBuoi(dayVo.n) && dayVo.lessons.some(isReady);
   const tranMan = tran && !!tongQuan && view.t === 'plan';
 
   const viewTitle = lesson && trangMo && dungVoBai ? `${lesson.title} · ${trangMo.ten}` : lesson ? lesson.title : view.t === 'day' ? `Tổng quan buổi ${view.n}` : view.t === 'sach' ? `Bản sách — ${course.dayName(view.n)}` : 'Kế hoạch & tiến độ';
@@ -498,15 +500,15 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
     <TutorCtx.Provider value={ctx}>
     <TracNghiemCtx.Provider value={tracNghiem}>
       <div ref={gocRef} data-khung={lopKhung ? '' : undefined} data-vo-noi={nutVo ? '' : undefined} className={`${s.root} ${lopKhung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
-        {dungVoBai && voBai && day && (
+        {dungVoBai && voBai && dayVo && (
           <VoMoiCtx.Provider value>
             <voBai.Bai
               course={course}
-              day={day}
+              day={dayVo}
               lesson={lesson}
               full={full}
-              noiDung={course.contentOf(day.n)}
-              loiTai={loadErr === day.n}
+              noiDung={dayVo.n ? course.contentOf(dayVo.n) : dayVo.lessons}
+              loiTai={loadErr === dayVo.n}
               onThuLai={() => setRetry((r) => r + 1)}
               done={tien.done}
               scores={tien.scores}
@@ -514,9 +516,9 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               sanSang={tien.sanSang}
               loggedIn={isAuthenticated}
               onMoBai={open}
-              onMoNgay={() => go({ t: 'day', n: day.n })}
+              onMoNgay={() => go(dayVo.n ? { t: 'day', n: dayVo.n } : { t: 'plan' })}
               onVe={() => go({ t: 'plan' })}
-              onSach={() => go({ t: 'sach', n: day.n })}
+              onSach={() => go({ t: 'sach', n: dayVo.n })}
               onDanhDau={tien.setDone}
               onXoaDiem={daLam.length > 0 ? xoaDiem : undefined}
               luotLam={luotLam}
@@ -529,7 +531,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               onRate={setRate}
               giaSu={anGiaSu ? null : <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel="Ẩn gia sư (bài giảng rộng hơn)" />}
               onHoi={moGiaSu}
-              onTuKiem={() => ask({ label: `Kiểm tra cả buổi ${day.n}`, y: 'kiemtra', chu: `Buổi ${day.n}` })}
+              onTuKiem={() => ask({ label: `Kiểm tra cả buổi ${dayVo.n}`, y: 'kiemtra', chu: `Buổi ${dayVo.n}` })}
               nutChu={isZh ? [
                 { ten: furi ? 'Ẩn pinyin trên chữ' : 'Hiện pinyin trên chữ', doi: () => setFuri(!furi) },
                 { ten: roma ? 'Ẩn dòng pinyin' : 'Hiện dòng pinyin', doi: () => setRoma(!roma) },

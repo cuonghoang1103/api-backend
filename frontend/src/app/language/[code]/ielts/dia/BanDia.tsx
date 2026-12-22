@@ -12,22 +12,24 @@ import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
 import { isReady } from '@/components/sach-hoc/course';
 import { buildIcs, fmtDate, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
 import { ghiTruyVan } from '@/components/sach-hoc/moiTruong';
+import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
+import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
+import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
 import { ANH } from './anh';
 import { BiaDia } from './BiaDia';
-import { ngayBanMoi } from './phamVi';
 import { tenDia } from './tenDia';
 import s from './ban.module.css';
 
 const NET = ['M8 24 C6 8 40 2 44 20 C47 38 12 46 8 27 C7 19 14 12 24 9', 'M10 20 C14 4 46 8 43 26 C40 44 6 42 8 22 C9 16 14 11 20 9', 'M7 26 C4 10 34 0 43 15 C50 34 18 48 9 32 C6 26 8 18 13 13'];
-/** Bảy cuộn băng: đuôi địa chỉ trong `course.links` → nhãn ngắn + một dòng nói bên trong có gì. */
-const BANG: [duoi: string, ten: string, mo: string, mau: string][] = [
-  ['/thi-may', 'Thi trên máy', 'Reading, Listening, Writing', '#E8501C'],
-  ['/the-tu', 'Thẻ từ', '100 từ mỗi ngày, lặp ngắt quãng', '#F2BC2E'],
-  ['/so-loi', 'Sổ lỗi', 'Câu từng sai, làm lại cho nhớ', '#9E2213'],
-  ['/phong-thi', 'Phòng thi thử', 'Đề đủ ba phần, có tính giờ', '#EFA5B4'],
-  ['/luyen-them', 'Luyện theo chặng', 'Bài luyện thêm từ 0 tới 7.5', '#E8501C'],
-  ['/kho-de', 'Kho đề nói, viết', 'Kèm bài mẫu band 7 và 8', '#C9C2B6'],
-  ['/nhan-xet-tuan', 'Nhận xét tuần', 'Điểm yếu và kế hoạch tuần sau', '#F2BC2E'],
+/** Bảy cuộn băng dùng chung cho cả năm tập: địa chỉ → nhãn ngắn + một dòng nói bên trong có gì. */
+const BANG: [href: string, ten: string, mo: string, mau: string][] = [
+  ['/language/en/ielts/thi-may', 'Thi trên máy', 'Reading, Listening, Writing', '#E8501C'],
+  ['/language/en/ielts/the-tu', 'Thẻ từ', '100 từ mỗi ngày, lặp ngắt quãng', '#F2BC2E'],
+  ['/language/en/ielts/so-loi', 'Sổ lỗi', 'Câu từng sai, làm lại cho nhớ', '#9E2213'],
+  ['/language/en/ielts/phong-thi', 'Phòng thi thử', 'Đề đủ ba phần, có tính giờ', '#EFA5B4'],
+  ['/language/en/ielts/luyen-them', 'Luyện theo chặng', 'Bài luyện thêm từ 0 tới 7.5', '#E8501C'],
+  ['/language/en/ielts/kho-de', 'Kho đề nói, viết', 'Kèm bài mẫu band 7 và 8', '#C9C2B6'],
+  ['/language/en/nhan-xet-tuan', 'Nhận xét tuần', 'Điểm yếu và kế hoạch tuần sau', '#F2BC2E'],
 ];
 const NGHI = 21.5, RANH = 31; // góc cần: nghỉ, chạm rãnh ngoài
 const itChuyenDong = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,31 +97,37 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
   const la = DAYS.map((d, k) => { let o = k - i; if (o > n / 2) o -= n; if (o < -n / 2) o += n; return { d, k, o }; }).filter((x) => Math.abs(x.o) <= 6);
 
   const moLuyen = () => { ghiTruyVan((q) => q.set('luyen', 'dien')); onOpenDay(ngay.n); };
-  const banMoi = ngayBanMoi(course.stage, ngay.n);
+  const tap = course.boTap?.findIndex((_, k) => course.stage === `sach${k + 1}`) ?? -1;
+  const kc = useKhungCanh();
   const ghiChu = !sanSang ? 'Học lần lượt từ 1 tới 4 nhé!'
     : xongNgay[i] ? 'Đĩa này nghe rồi, nghe lại cho nhớ.'
       : i === nayI ? 'Học lần lượt từ trên xuống nhé!'
         : i > nayI ? `Còn ${i - nayI} đĩa nữa mới tới lượt.` : 'Đĩa này còn phần chưa học.';
 
   return (
-    <div className={s.ban} data-ban-dia>
+    <div className={s.ban} data-ban-dia data-canh={kc.canh ?? undefined}>
+      <NenKhungCanh kc={kc} kieu="ban" />
       <div className={s.nutTren}>
         <div>
           <button type="button" className={s.nhan} onClick={onMucLuc}>Danh sách bài</button>
           <button type="button" className={s.nhan} onClick={onHoi}>Hỏi CuongMini</button>
           <button type="button" className={s.nhan} onClick={onCongCu}>Công cụ</button>
         </div>
-        <button type="button" className={s.nhan} aria-pressed={toi} onClick={toggleTheme}>{toi ? 'Bật đèn' : 'Tắt đèn'}</button>
+        <div>
+          <NutKhungCanh kc={kc} lop={s.nhan} />
+          <button type="button" className={s.nhan} aria-pressed={toi} onClick={toggleTheme}>{toi ? 'Bật đèn' : 'Tắt đèn'}</button>
+        </div>
       </div>
 
       <div className={s.canh}>
         <img className={s.tach} src={ANH.tach} alt="" width={420} height={420} />
-        <div className={s.biaLon}><BiaDia i={i} {...dia} /></div>
+        <div className={s.biaLon}><BiaDia i={i} ten={dia.ten} lang={dia.lang} /></div>
 
         <section className={s.ghi} aria-label={`Danh sách bài của ${course.dayName(ngay.n).toLowerCase()}`}>
           <div>
-            <p className={s.ghiTren}>{course.boTap?.[0]?.ten ?? course.title}, {course.dayName(ngay.n).toLowerCase()}</p>
+            <p className={s.ghiTren}>{course.boTap?.[tap]?.ten ?? course.title}, {course.dayName(ngay.n).toLowerCase()}</p>
             <h1 lang={dia.lang}>{dia.ten}</h1>
+            {dia.nghia && <p className={s.ghiNghia}>{dia.nghia}</p>}
             <ol>
               {ngay.lessons.map((l, k) => (
                 <li key={l.id}>
@@ -130,7 +138,6 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
               ))}
             </ol>
             <p className={s.tay}>{ghiChu}</p>
-            {!banMoi && <p className={s.ghiCu}>Ngày này đang mở bằng giao diện cũ.</p>}
           </div>
         </section>
         <img className={s.but} src={ANH.but} alt="" width={640} height={213} />
@@ -160,7 +167,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
           </label>
           <div className={s.vaoHoc}>
             <button type="button" className={`${s.nhan} ${s.do}`} disabled={!sum.ready} onClick={() => onOpenDay(ngay.n)}>Vào học {course.dayName(ngay.n).toLowerCase()}</button>
-            {banMoi && <button type="button" className={s.nhan} onClick={moLuyen}>Luyện: điền lời</button>}
+            {sum.vocab.length > 0 && <button type="button" className={s.nhan} onClick={moLuyen}>Luyện: điền lời</button>}
           </div>
           <p className={s.docTu} aria-live="off">{doc >= 0 && sum.vocab[doc] ? <><b lang="en">{sum.vocab[doc].w}</b> {sum.vocab[doc].vi}</> : null}</p>
         </div>
@@ -169,7 +176,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
       <section className={s.chong} aria-label="Chọn ngày học">
         {course.boTap && (
           <nav className={s.vach} aria-label="Chọn tập">
-            {course.boTap.map((t, k) => <Link key={t.href} href={t.href} aria-current={k === 0 ? 'page' : undefined}><b>{t.ten}</b><small>{t.mota.split(' · ')[0]}</small></Link>)}
+            {course.boTap.map((t, k) => <Link key={t.href} href={t.href} aria-current={k === tap ? 'page' : undefined}><b>{t.ten}</b><small>{t.mota.split(' · ')[0]}</small></Link>)}
           </nav>
         )}
         <div
@@ -184,16 +191,16 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
             return (
               <button
                 key={d.n} type="button" className={s.la} tabIndex={x > 3 ? -1 : 0} aria-pressed={o === 0}
-                aria-label={`${course.dayName(d.n)}, ${t.ten}${sanSang && xongNgay[k] ? ', đã nghe' : ''}`}
+                aria-label={`${course.dayName(d.n)}, ${t.ten}${t.nghia ? ` (${t.nghia})` : ''}${sanSang && xongNgay[k] ? ', đã nghe' : ''}`}
                 style={{ zIndex: 20 - x, transform: o === 0 ? `translateY(-14px) rotate(${lech / 2}deg) scale(1.07)` : `translateX(${Math.sign(o) * (62 + (x - 1) * 41)}%) translateY(${8 + x * 3}px) rotate(${lech + o * 1.3}deg)` }}
                 onClick={() => { if (Date.now() - vuaKeo.current > 250) chuyen(k); }}
-              ><BiaDia i={k} {...t} daNghe={sanSang && xongNgay[k]} /></button>
+              ><BiaDia i={k} ten={t.ten} lang={t.lang} daNghe={sanSang && xongNgay[k]} /></button>
             );
           })}
         </div>
         <div className={s.chongDuoi}>
           <button type="button" className={s.nhan} onClick={() => chuyen(i - 1)}>Đĩa trước</button>
-          <p><b>{course.dayName(ngay.n)} trên {n}</b>{sanSang && <span>Đã nghe {diaXong} trên {n} đĩa, {baiXong} trên {baiCo.length} bài</span>}</p>
+          <p><b>{course.dayName(ngay.n)} trên {n}{dia.nghia ? `: ${dia.nghia}` : ''}</b>{sanSang && <span>Đã nghe {diaXong} trên {n} đĩa, {baiXong} trên {baiCo.length} bài</span>}</p>
           <button type="button" className={s.nhan} onClick={() => chuyen(i + 1)}>Đĩa sau</button>
         </div>
       </section>
@@ -203,15 +210,12 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
         <section className={s.bangs} aria-label="Luyện thêm">
           <h2>Luyện thêm</h2>
           <div>
-            {BANG.map(([duoi, ten, mo, mau], k) => {
-              const l = course.links?.find((x) => x.href.endsWith(duoi));
-              return l && (
-                <Link key={duoi} href={l.href} className={s.bang} style={xoay([-3, 2, 1, -2, 3, -1, 2][k])}>
-                  <span className={s.vo}><img src={ANH.bang} alt="" width={560} height={426} loading="lazy" /><i style={{ background: mau }} /><b>{ten}</b></span>
-                  <small>{mo}</small>
-                </Link>
-              );
-            })}
+            {BANG.map(([href, ten, mo, mau], k) => (
+              <Link key={href} href={href} className={s.bang} style={xoay([-3, 2, 1, -2, 3, -1, 2][k])}>
+                <span className={s.vo}><img src={ANH.bang} alt="" width={560} height={426} loading="lazy" /><i style={{ background: mau }} /><b>{ten}</b></span>
+                <small>{mo}</small>
+              </Link>
+            ))}
           </div>
           <ul className={s.khac}>
             <li><button type="button" onClick={() => onOpen(course.intro)}>{course.intro.title}</button></li>
@@ -229,6 +233,9 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
     </div>
   );
 }
+
+/** Tên tiếng Anh, nghĩa tiếng Việt ở dòng dưới. */
+const TenHaiThu = ({ ten, lang, nghia }: ReturnType<typeof tenDia>) => <b><span lang={lang}>{ten}</span>{nghia && <em>{nghia}</em>}</b>;
 
 /** Tờ "Lịch diễn": khoanh ngày học trong tuần. Đổi xong phải bấm Lưu mới ghi vào lịch chung. */
 function LichDien({ course, plan, savePlan, sanSang, xongNgay, loggedIn, onOpenDay }: Pick<TongQuanProps, 'course' | 'plan' | 'savePlan' | 'sanSang' | 'loggedIn' | 'onOpenDay'> & { xongNgay: boolean[] }) {
@@ -269,7 +276,7 @@ function LichDien({ course, plan, savePlan, sanSang, xongNgay, loggedIn, onOpenD
         {hien && (nhap || !plan) && <button type="button" className={`${s.nhan} ${s.do}`} disabled={!p.days.length || !p.start} onClick={() => { savePlan(p); setNhap(null); }}>Lưu lịch này</button>}
         <ol>
           {lich.slice(0, du ? undefined : 7).map((x, i) => (
-            <li key={x} data-xong={xongNgay[i] || undefined}><button type="button" onClick={() => onOpenDay(i + 1)}><span>{fmtDate(x)}</span><b>{tenDia(course, course.days[i]).ten}</b>{xongNgay[i] ? <small>đã học</small> : x === homNay ? <small>hôm nay</small> : null}</button></li>
+            <li key={x} data-xong={xongNgay[i] || undefined}><button type="button" onClick={() => onOpenDay(i + 1)}><span>{fmtDate(x)}</span><TenHaiThu {...tenDia(course, course.days[i])} />{xongNgay[i] ? <small>đã học</small> : x === homNay ? <small>hôm nay</small> : null}</button></li>
           ))}
         </ol>
         {hien && <button type="button" className={s.gap} onClick={() => setDu(!du)}>{du ? 'Gấp lại' : `Xem đủ ${course.days.length} ngày`}</button>}

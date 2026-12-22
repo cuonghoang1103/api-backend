@@ -34,7 +34,7 @@ export function CongThuc({ text, children }: { text: string; children: ReactNode
 }
 
 /** Ô bảng bắt đầu bằng chữ Hán thì có loa đọc đúng phần tiếng Trung (câu gạch sai thì không đọc). */
-export function OBang({ text, children }: { text: string; children: ReactNode }) {
+export function OBangTrung({ text, children }: { text: string; children: ReactNode }) {
   const moi = useTrungMoi();
   const doc = moi ? docDuoc(text) : '';
   if (!doc) return <>{children}</>;

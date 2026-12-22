@@ -16,11 +16,7 @@ const SO = JSON.parse(fs.readFileSync(path.join(GOC, 'scripts/so-slide.json'), '
 const ANH = /images\/((?:academy|courses)\/[^"'\\\s<>]+?)\/(\d{3})\.webp/g;
 
 /** Bộ còn lệch, đang sửa theo đợt trên nhánh noi-dung/xep-giang-2312. Sửa xong thì XOÁ khỏi đây (test đòi). */
-const DANG_SUA = new Set([
-  'academy/AUTH/v1/auth-12-3', 'academy/AUTH/v1/auth-12-4', 'academy/AUTH/v1/auth-12-5', 'academy/AUTH/v1/auth-lab-8',
-  'academy/TS/v1/ts-08-4', 'academy/TS/v1/ts-09-1', 'academy/TS/v1/ts-09-2', 'academy/TS/v1/ts-09-3',
-  'academy/TS/v1/ts-09-4',
-]);
+const DANG_SUA = new Set([]);
 
 export function slideHong(chu, so = SO) {
   const hong = new Map();

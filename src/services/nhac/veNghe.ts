@@ -32,7 +32,7 @@ export function taoVe(userId: number | null, phamVi: PhamViVe = 'n', giay = VE_S
 const dangPhat = new Map<string, { dau: number; cuoi: number }>();
 
 /** Kiểm vé cho MỘT tệp (`tep` = id bài). Ghi nhận lượt phát để vé hết hạn giữa bài vẫn nghe hết bài đó. */
-export function kiemVe(ve: string, phamVi: PhamViVe, tep: number, bayGio = Date.now()): KetQuaVe {
+export function kiemVe(ve: string, phamVi: PhamViVe, tep: number | string, bayGio = Date.now()): KetQuaVe {
   const p = ve.split('.');
   if (p.length !== 4 || ve.length > 120) return { ok: false, lyDo: 'sai' };
   const than = p.slice(0, 3).join('.');

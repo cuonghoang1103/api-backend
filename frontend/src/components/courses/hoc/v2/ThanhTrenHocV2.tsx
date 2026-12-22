@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { LessonDto } from '@/types';
 import { Button } from '@/components/ui/Button';
+import NutTiengNen from '@/components/tieng-nen/NutTiengNen';
 import { cn, pickLang } from '@/lib/utils';
 import { giaiMa, type BoChuHocV2 } from './chuHocV2';
 import s from './hocV2.module.css';
@@ -168,6 +169,13 @@ export function ThanhTrenHocV2({
             <span className="hidden xl:inline">{h.soDoKhoaHoc}</span>
           </Button>
         )}
+
+        {/* Tiếng nền + đồng hồ học (22/12/2026): mọi người, kể cả đang xem thử. */}
+        <NutTiengNen
+          lang={locale}
+          coIcon={20}
+          className="ct-anim ct-focus ct-press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-ct-md text-ct-text hover:bg-ct-surface-2"
+        />
 
         {/* 6. Language segmented switch */}
         <div

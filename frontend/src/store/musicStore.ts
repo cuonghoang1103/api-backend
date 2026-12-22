@@ -1,9 +1,11 @@
 import { create } from 'zustand';
 import type { Track } from '@/types';
+import { BAI_DAI_GIAY, docViTri } from '@/lib/nhac/viTri';
 
 type RepeatMode = 'none' | 'one' | 'all';
 
 const brokenLocalTracks = new Set<string>();
+let shuffleDaChon: Track | null = null;
 
 // ── localStorage keys ──────────────────────────────────────────────────────────
 const LS_KEY = 'cuong-music-v2';
@@ -11,7 +13,6 @@ const BLOB_STORAGE_KEY = 'music-audio-blobs-v2';
 const HISTORY_KEY = 'cuong-music-history-v1';
 
 const MAX_HISTORY = 50;
-const SAVE_DEBOUNCE_MS = 1000;
 
 // ── Persisted state ────────────────────────────────────────────────────────────
 interface PersistedState {
@@ -123,17 +124,10 @@ function saveHistory(state: HistoryState) {
 // ── Debounced persist ────────────────────────────────────────────────────────────
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 
-function scheduleSave(getter: () => PersistedState) {
-  if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    savePersisted(getter());
-    saveTimer = null;
-  }, SAVE_DEBOUNCE_MS);
-}
-
 function savePersisted(p: PersistedState) {
   if (typeof window === 'undefined') return;
-  try { localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch { /* ignore */ }
+  // Trộn: vài chỗ gọi không kèm playbackRate / manualQueueIds, ghi đè thẳng là mất hai thứ đó.
+  try { localStorage.setItem(LS_KEY, JSON.stringify({ ...JSON.parse(localStorage.getItem(LS_KEY) ?? '{}'), ...p })); } catch { /* ignore */ }
 }
 
 /** Immediately flush any pending debounced save (used on pause/unmount). */
@@ -154,6 +148,9 @@ function shuffleArray<T>(arr: T[]): T[] {
   }
   return result;
 }
+
+/** Bấm một bài: bài dài (mixset) nghe tiếp chỗ cũ, bài thường nghe từ đầu. */
+const giayBatDau = (t: Track) => ((t.durationSeconds ?? 0) >= BAI_DAI_GIAY ? docViTri(t.id) : 0);
 
 // ── store interface ─────────────────────────────────────────────────────────────
 interface MusicState {
@@ -223,6 +220,8 @@ interface MusicState {
   restoreAllTracks: () => void;
   /** Add track to recently played history */
   addToHistory: (track: Track) => void;
+  /** Bài sẽ phát sau bài này (để nạp trước). Trộn bài thì chọn sẵn rồi giữ, `next()` phát đúng bài đã chọn. */
+  xemBaiKe: () => Track | null;
   /** Smart Shuffle: pick next track avoiding recent ones */
   smartShuffleNext: () => Track | null;
   /** Clear entire playback history */
@@ -262,7 +261,8 @@ export const useMusicStore = create<MusicState>()((set, get) => {
     currentIndex: -1,
     isPlaying: false,
     isHydrated: true,
-    currentTime: persisted.currentTime,
+    // MUS-01: chưa biết bài nào thì chưa có vị trí. `setTracks` điền khi khôi phục được đúng bài.
+    currentTime: 0,
     isSeeking: false,
     duration: 0,
     volume: persisted.volume,
@@ -398,8 +398,8 @@ export const useMusicStore = create<MusicState>()((set, get) => {
         if (idx >= 0) { restored = workingTracks[idx]; restoredIdx = idx; }
       }
       const newSaved = savedAllTracks.length === 0 ? workingTracks : savedAllTracks;
-      // Restore the persisted listening position for the seeded track.
-      const restoredTime = p.currentTime;
+      // MUS-01: chỉ nối tiếp khi ĐÚNG bài đang nghe dở được khôi phục; bài khác bắt đầu từ 0.
+      const restoredTime = restored ? docViTri(restored.id) || p.currentTime : 0;
       set({
         tracks: workingTracks,
         allTracks: workingTracks,
@@ -464,7 +464,8 @@ export const useMusicStore = create<MusicState>()((set, get) => {
       const idx = tracks.findIndex((t) => t.id === track.id);
       const p = loadPersisted();
       get().addToHistory(track);
-      set({ currentTrack: track, currentIndex: idx >= 0 ? idx : 0, isPlaying: true });
+      const cungBai = get().currentTrack?.id === track.id;
+      set({ currentTrack: track, currentIndex: idx >= 0 ? idx : 0, isPlaying: true, ...(cungBai ? {} : { currentTime: giayBatDau(track), duration: 0 }) });
       savePersisted({ ...p, currentTrackId: track.id });
     },
 
@@ -474,7 +475,7 @@ export const useMusicStore = create<MusicState>()((set, get) => {
       const p = loadPersisted();
       const track = tracks[index];
       get().addToHistory(track);
-      set({ currentTrack: track, currentIndex: index, isPlaying: true, currentTime: 0 });
+      set({ currentTrack: track, currentIndex: index, isPlaying: true, currentTime: giayBatDau(track), duration: 0 });
       savePersisted({ ...p, currentTrackId: track.id });
     },
 
@@ -498,14 +499,11 @@ export const useMusicStore = create<MusicState>()((set, get) => {
     },
 
     next: () => {
-      const { tracks, currentIndex, currentTrack, repeatMode, isShuffled, manualQueue } = get();
+      const { tracks, currentIndex, repeatMode, isShuffled, manualQueue } = get();
       if (tracks.length === 0 && (!Array.isArray(manualQueue) || manualQueue.length === 0)) return;
       const p = loadPersisted();
 
-      // Apple Music parity: when repeat-one is on, it takes
-      // precedence over shuffle — the user explicitly asked to loop
-      // the current track, so restart it instead of advancing.
-      if (repeatMode === 'one' && currentTrack) { set({ currentTime: 0 }); return; }
+      // Bấm "bài sau" luôn sang bài khác, kể cả đang lặp một bài. Tự lặp khi HẾT bài do trình phát lo (`hetBai`).
 
       // Cyber Phase 1: manual queue wins over auto-feed.
       // If the user has queued tracks ("Play next" / "Add to
@@ -544,7 +542,7 @@ export const useMusicStore = create<MusicState>()((set, get) => {
         if (!next) { set({ isPlaying: false }); return; }
         const idx = tracks.findIndex((t) => t.id === next!.id);
         get().addToHistory(next);
-        set({ currentTrack: next, currentIndex: idx, isPlaying: true, currentTime: 0 });
+        set({ currentTrack: next, currentIndex: idx, isPlaying: true, currentTime: 0, duration: 0 });
         savePersisted({ ...p, currentTrackId: next.id });
         return;
       }
@@ -557,7 +555,7 @@ export const useMusicStore = create<MusicState>()((set, get) => {
 
       const next = tracks[nextIdx];
       get().addToHistory(next);
-      set({ currentTrack: next, currentIndex: nextIdx, isPlaying: true, currentTime: 0 });
+      set({ currentTrack: next, currentIndex: nextIdx, isPlaying: true, currentTime: 0, duration: 0 });
       savePersisted({ ...p, currentTrackId: next.id });
     },
 
@@ -595,10 +593,8 @@ export const useMusicStore = create<MusicState>()((set, get) => {
       savePersisted({ ...p, currentTrackId: prev.id });
     },
 
-    setCurrentTime: (time) => {
-      set({ currentTime: time });
-      scheduleSave(loadPersisted);
-    },
+    // Vị trí theo từng bài do NenNgheNhac nhớ; ở đây chỉ đổi số đang hiện.
+    setCurrentTime: (time) => set({ currentTime: time }),
 
     setDuration: (duration) => set({ duration }),
     setIsSeeking: (v) => set({ isSeeking: v }),
@@ -622,10 +618,11 @@ export const useMusicStore = create<MusicState>()((set, get) => {
             if (ci > 0) { [shuffled[0], shuffled[ci]] = [shuffled[ci], shuffled[0]]; }
           }
           savePersisted({ ...p, isShuffled: true });
-          return { isShuffled: true, queue: shuffled, tracks: shuffled, smartShufflePool: shuffled.map((t) => t.id) };
+          return { isShuffled: true, queue: s.tracks, tracks: shuffled, currentIndex: s.currentTrack ? 0 : s.currentIndex, smartShufflePool: shuffled.map((t) => t.id) };
         } else {
           savePersisted({ ...p, isShuffled: false });
-          return { isShuffled: false, tracks: s.queue, queue: s.queue, smartShufflePool: [] };
+          const goc = s.queue.length === s.tracks.length ? s.queue : s.allTracks.length ? s.allTracks : s.tracks;
+          return { isShuffled: false, tracks: goc, queue: goc, currentIndex: goc.findIndex((t) => t.id === s.currentTrack?.id), smartShufflePool: [] };
         }
       }),
 
@@ -731,7 +728,24 @@ export const useMusicStore = create<MusicState>()((set, get) => {
       });
     },
 
+    xemBaiKe: () => {
+      const { tracks, currentIndex, repeatMode, isShuffled, manualQueue, currentTrack } = get();
+      if (repeatMode === 'one') return null;
+      if (manualQueue[0]) return manualQueue[0];
+      if (isShuffled) {
+        const cu = shuffleDaChon && shuffleDaChon.id !== currentTrack?.id && tracks.some((t) => t.id === shuffleDaChon!.id) ? shuffleDaChon : null;
+        shuffleDaChon = null;
+        shuffleDaChon = cu ?? get().smartShuffleNext();
+        return shuffleDaChon;
+      }
+      return tracks[currentIndex + 1] ?? (repeatMode === 'all' ? tracks[0] ?? null : null);
+    },
+
     smartShuffleNext: () => {
+      if (shuffleDaChon) {
+        const t = shuffleDaChon; shuffleDaChon = null;
+        if (t.id !== get().currentTrack?.id && get().tracks.some((x) => x.id === t.id)) return t;
+      }
       const { smartShufflePool, tracks, currentTrack } = get();
       if (smartShufflePool.length === 0) return null;
       if (smartShufflePool.length === 1) return tracks.find((t) => t.id === smartShufflePool[0]) ?? null;

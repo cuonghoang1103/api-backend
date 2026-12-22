@@ -17,7 +17,7 @@ import type { VoBaiProps } from './vo/kieu';
 import { chiaTrang, mocTrang } from './vo/chiaTrang';
 import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
-import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
+import { setDefaultVoice, AI_TIMEOUT, dangPhatTieng, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo, type Plan } from './useTienDo';
 import { TongQuanBuoi, dayDone } from './TongQuan';
 import { NhomHocList, NutHocTiep } from './NhomHocList';
@@ -35,6 +35,7 @@ const ChaoBuoiSang = dynamic(() => import('./ChaoBuoiSang'), { ssr: false });
 import { daChaoHomNay, ghiDaChao } from './chaoNgay';
 import { HuanLuyen } from './HuanLuyen';
 import { CongCu } from './CongCu';
+import NutTiengNen from '@/components/tieng-nen/NutTiengNen';
 // 📖 Bản sách (in được) — chunk riêng, chỉ tải khi mở ?sach=N.
 const BanSach = dynamic(() => import('./BanSach'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang dựng bản sách…</div> });
 import s from './course.module.css';
@@ -623,6 +624,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
             <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
               <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
             </button>
+            <NutTiengNen lang="vi" className={s.iconBtn} coGiong={dangPhatTieng} coIcon={17} />
             <button type="button" className={`${s.iconBtn} ${s.tocBtn} ${rongTrang ? s.tocBtnHien : ''}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
               <List size={17} /><span className={s.btnLabel}>Mục lục</span>
             </button>

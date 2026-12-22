@@ -10,6 +10,9 @@ import { createClient, type RedisClientType } from 'redis';
 import { config } from './env.js';
 import { logger } from '../utils/logger.js';
 
+/** Đang chạy trong `node --test`: kết nối Redis không được giữ tiến trình sống, và không có Redis thì báo lỗi thay vì nối lại mãi. */
+export const TRONG_TEST = !!process.env.NODE_TEST_CONTEXT;
+
 let _redis: RedisClientType | null = null;
 let _connecting: Promise<RedisClientType> | null = null;
 
@@ -28,7 +31,7 @@ export async function getRedis(): Promise<RedisClientType> {
         host: config.redisHost,
         port: config.redisPort,
         // Auto-reconnect with exponential backoff
-        reconnectStrategy: (retries) => Math.min(retries * 50, 2000),
+        reconnectStrategy: (retries) => (TRONG_TEST && retries > 3 ? new Error('Không có Redis để chạy test') : Math.min(retries * 50, 2000)),
       },
       password: config.redisPassword || undefined,
       database: config.redisDb,
@@ -44,7 +47,13 @@ export async function getRedis(): Promise<RedisClientType> {
  logger.info('redis connection ready');
  });
 
-    await client.connect();
+    try {
+      await client.connect();
+    } catch (e) {
+      _connecting = null; // lần gọi sau được thử lại, không ôm mãi một lời hứa đã hỏng
+      throw e;
+    }
+    if (TRONG_TEST) client.unref();
     _redis = client;
     _connecting = null;
     return client;

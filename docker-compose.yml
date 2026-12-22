@@ -173,6 +173,11 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-CuongHoangDev <noreply@cuongthai.com>}
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      # Nhạc giấy phép mở — tuỳ chọn, trống vẫn chạy (Wikimedia Commons + ccMixter).
+      OPENVERSE_CLIENT_ID: ${OPENVERSE_CLIENT_ID:-}
+      OPENVERSE_CLIENT_SECRET: ${OPENVERSE_CLIENT_SECRET:-}
+      NGUON_MO_USER_AGENT: ${NGUON_MO_USER_AGENT:-}
+      NHAC_APP_CU: ${NHAC_APP_CU:-}
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://api.cuongthai.com}
       # Sentry (error tracking). Leave empty to disable.
       SENTRY_DSN: ${SENTRY_DSN:-}

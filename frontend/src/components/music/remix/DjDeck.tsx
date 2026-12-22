@@ -4,7 +4,6 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, SkipBack, SkipForward, Disc3, Volume2, Music2 } from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
-import { getMediaUrl } from '@/lib/utils';
 import type { Track } from '@/types';
 
 /* eslint-disable @next/next/no-img-element */
@@ -51,7 +50,7 @@ function JogWheel({
   accent: string;
   label: string;
 }) {
-  const cover = track?.coverImage ? getMediaUrl(track.coverImage, null) : '';
+  const cover = track?.coverImage ?? '';
   return (
     <div className="relative flex flex-col items-center gap-2 select-none">
       <div
@@ -143,6 +142,16 @@ function Knob({ label, accent, initial = 0.5 }: { label: string; accent: string;
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
+        role="slider"
+        tabIndex={0}
+        aria-label={`Núm ${label}`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(val * 100)}
+        onKeyDown={(e) => {
+          const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 0.05 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -0.05 : 0;
+          if (d) { e.preventDefault(); e.stopPropagation(); setVal((v) => Math.max(0, Math.min(1, v + d))); }
+        }}
         style={{
           width: 34,
           height: 34,
@@ -286,12 +295,12 @@ export default function DjDeck({ tracks }: { tracks: Track[] }) {
         <div className="flex items-start justify-between gap-3 sm:gap-6">
           {/* Deck A */}
           <div className="flex flex-col items-center gap-3">
-            <JogWheel track={currentTrack} spinning={isPlaying} accent={NEON_A} label="DECK A" />
+            <JogWheel track={currentTrack} spinning={isPlaying} accent={NEON_A} label="Đang phát" />
             <div className="flex items-center gap-2">
               <button
                 onClick={previous}
                 className="w-9 h-9 rounded-full flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/70 transition"
-                title="Trước"
+                title="Bài trước" aria-label="Bài trước"
               >
                 <SkipBack className="w-4 h-4" />
               </button>
@@ -301,13 +310,14 @@ export default function DjDeck({ tracks }: { tracks: Track[] }) {
                 className="w-12 h-12 rounded-full flex items-center justify-center text-black transition disabled:opacity-40"
                 style={{ background: NEON_A, boxShadow: `0 0 24px ${NEON_A}aa` }}
                 title={isPlaying ? 'Tạm dừng' : 'Phát'}
+                aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
               >
                 {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
               </button>
               <button
                 onClick={next}
                 className="w-9 h-9 rounded-full flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/70 transition"
-                title="Sau"
+                title="Bài sau" aria-label="Bài sau"
               >
                 <SkipForward className="w-4 h-4" />
               </button>
@@ -320,12 +330,12 @@ export default function DjDeck({ tracks }: { tracks: Track[] }) {
             <div className="flex items-start justify-center gap-4 sm:gap-6">
               <VuMeter active={isPlaying} accent={NEON_A} />
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <Knob label="Hi" accent={NEON_A} />
-                <Knob label="Hi" accent={NEON_B} />
-                <Knob label="Mid" accent={NEON_A} />
-                <Knob label="Mid" accent={NEON_B} />
-                <Knob label="Low" accent={NEON_A} />
-                <Knob label="Low" accent={NEON_B} />
+                <Knob label="Cao" accent={NEON_A} />
+                <Knob label="Cao" accent={NEON_B} />
+                <Knob label="Trung" accent={NEON_A} />
+                <Knob label="Trung" accent={NEON_B} />
+                <Knob label="Trầm" accent={NEON_A} />
+                <Knob label="Trầm" accent={NEON_B} />
               </div>
               <VuMeter active={isPlaying} accent={NEON_B} />
             </div>
@@ -370,15 +380,15 @@ export default function DjDeck({ tracks }: { tracks: Track[] }) {
 
           {/* Deck B (preview / decorative) */}
           <div className="hidden md:flex flex-col items-center gap-3">
-            <JogWheel track={deckBTrack} spinning={isPlaying} accent={NEON_B} label="DECK B" />
+            <JogWheel track={deckBTrack} spinning={isPlaying} accent={NEON_B} label="Bài kế" />
             <button
               onClick={() => deckBTrack && playTrack(deckBTrack)}
               disabled={!deckBTrack}
               className="px-4 py-2 rounded-full text-[11px] font-mono tracking-widest uppercase transition disabled:opacity-40"
               style={{ background: `${NEON_B}22`, color: NEON_B, border: `1px solid ${NEON_B}55` }}
-              title="Nạp track kế tiếp vào deck"
+              title="Phát bài kế tiếp"
             >
-              Load ▸
+              Phát bài này
             </button>
           </div>
         </div>
@@ -423,7 +433,7 @@ export default function DjDeck({ tracks }: { tracks: Track[] }) {
       <div className="mt-6">
         <div className="flex items-center gap-2 mb-3">
           <Music2 className="w-4 h-4" style={{ color: NEON_B }} />
-          <h2 className="text-sm font-mono tracking-[0.25em] uppercase text-white/70">Remix Crate</h2>
+          <h2 className="text-sm font-mono tracking-[0.25em] uppercase text-white/70">Danh sách remix</h2>
           <span className="text-[11px] font-mono text-white/30">({tracks.length})</span>
         </div>
         {tracks.length === 0 ? (
@@ -439,7 +449,7 @@ export default function DjDeck({ tracks }: { tracks: Track[] }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {tracks.map((track) => {
               const isCur = currentTrack?.id === track.id;
-              const cover = track.coverImage ? getMediaUrl(track.coverImage, null) : '';
+              const cover = track.coverImage ?? ''; // MUS-13: getMediaUrl coi link bìa https là khoá tệp nên trả rỗng
               return (
                 <button
                   key={track.id}

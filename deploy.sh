@@ -1139,6 +1139,7 @@ for route in \
     flying-pencil/tts/voices \
     landing/promos \
     giao-dien \
+    khong-gian \
     landing/stats \
     code-lab/groups \
     code-lab/lab-rooms \

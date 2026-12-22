@@ -144,9 +144,14 @@ model User {
   musicPlaylists          MusicPlaylist[]
   // Cyber-music Phase 1: per-user play queue (idempotent upsert).
   musicQueueItems         MusicQueueItem[]
+  khongGian               KhongGian?
+  phienTapTrung           PhienTapTrung[]
+  tapPodcast              TapPodcast[]
+  kenhPodcast             KenhPodcast[]
   // Cyber-music Phase 2a: per-user likes + play counts (additive).
   musicLikes              MusicLike[]
   musicPlayCounts         MusicPlayCount[]
+  musicPositions          MusicPosition[]
   fileAttachments         FileAttachment[]
   passwordResetTokens     PasswordResetToken[]
   emailVerificationTokens EmailVerificationToken[]
@@ -2532,6 +2537,25 @@ model MusicTrack {
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime? @updatedAt @map("updated_at")
 
+  /// Chủ máy xác nhận có quyền phát bài này ⇒ người khác nghe bằng tệp. Tắt ⇒ họ nghe qua trình phát YouTube.
+  coQuyenPhat  Boolean @default(false) @map("co_quyen_phat")
+  nguonQuyen   String? @map("nguon_quyen") @db.VarChar(300)
+  /// Mở cho MỌI người nghe lúc học (kể cả khách). Chỉ có hiệu lực khi `coQuyenPhat` cũng bật.
+  hocBai       Boolean @default(false) @map("hoc_bai")
+  nguoiThemId  Int?    @map("nguoi_them_id")
+  /// Khoá tâm trạng, cách nhau dấu phẩy — danh sách ở services/nhac/nguonMo.ts (TAM_TRANG).
+  tamTrang     String? @map("tam_trang") @db.VarChar(120)
+  giayPhep     String? @map("giay_phep") @db.VarChar(40)
+  linkGiayPhep String? @map("link_giay_phep") @db.VarChar(300)
+  linkNguon    String? @map("link_nguon") @db.VarChar(700)
+  /// "openverse:<uuid>" | "ccmixter:<số>" — mỗi bài nguồn mở chỉ lưu một bản cho mọi người.
+  maNguon      String? @unique(map: "uk_music_tracks_ma_nguon") @map("ma_nguon") @db.VarChar(120)
+  lufs         Float?
+  dinhDb       Float?  @map("dinh_db")
+
+  positions          MusicPosition[]
+  youtubeSuggestions MusicYoutubeSuggestion[]
+
   playlists  MusicPlaylistTrack[]
   histories  MusicHistory[]
   queueItems MusicQueueItem[]
@@ -2539,8 +2563,45 @@ model MusicTrack {
   playCounts MusicPlayCount[]
   lyrics     MusicLyrics?
 
+  @@index([hocBai], map: "idx_music_tracks_hoc_bai")
   @@index([category], name: "idx_music_tracks_category")
   @@map("music_tracks")
+}
+
+/// Vị trí nghe dở theo TỪNG bài, theo tài khoản (MUS-01, 22/12/2026).
+model MusicPosition {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  trackId   Int      @map("track_id")
+  giay      Float    @default(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track MusicTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, trackId], name: "uk_music_position", map: "uk_music_position")
+  @@index([userId, updatedAt(sort: Desc)], map: "idx_music_position_user_time")
+  @@map("music_positions")
+}
+
+/// Video YouTube tìm được cho bài chưa có mã. Chủ máy duyệt từng bài, không tự gán.
+model MusicYoutubeSuggestion {
+  id        Int      @id @default(autoincrement())
+  trackId   Int      @map("track_id")
+  videoId   String   @map("video_id") @db.VarChar(11)
+  tieuDe    String   @map("tieu_de") @db.VarChar(300)
+  kenh      String   @db.VarChar(200)
+  giay      Int?
+  diem      Int      @default(0)
+  /// CHO | DUYET | BO
+  trangThai String   @default("CHO") @map("trang_thai") @db.VarChar(10)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  track MusicTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([trackId, videoId], map: "uk_music_youtube_suggestion")
+  @@index([trangThai], map: "idx_music_youtube_suggestion_state")
+  @@map("music_youtube_suggestions")
 }
 
 model MusicPlaylist {
@@ -18930,4 +18991,69 @@ model FbBotDailyUsage {
   updatedAt   DateTime @updatedAt @map("updated_at")
 
   @@map("fb_bot_daily_usage")
+}
+
+// ============================================================
+// KHÔNG GIAN (22/12/2026): cảnh, tiếng nền, phiên tập trung, podcast tự viết. src/services/khongGian/
+// ============================================================
+
+/// Cài đặt Không gian của một người: cảnh, giờ, thời tiết, mức từng lớp tiếng nền, bộ tự lưu, việc hôm nay (≤ 16 KB, zod kiểm).
+model KhongGian {
+  userId    Int      @id @map("user_id")
+  duLieu    Json     @map("du_lieu")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("khong_gian")
+}
+
+/// Một phiên tập trung đã xong. (userId, batDau) duy nhất ⇒ hai tab cùng báo hết giờ chỉ tính một lần.
+model PhienTapTrung {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  batDau    DateTime @map("bat_dau")
+  phut      Int
+  viec      String?  @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, batDau], map: "uk_phien_tap_trung")
+  @@map("phien_tap_trung")
+}
+
+/// Tập podcast tự viết, chỉ chủ của nó xem được. kieu: CHU (chỉ chữ) · THU (có tiếng) · CT (chờ giọng CT Studio).
+/// moc: giây bắt đầu của từng câu (null ⇒ trang ước lượng theo độ dài câu).
+model TapPodcast {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  ten       String   @db.VarChar(160)
+  loi       String   @db.Text
+  kieu      String   @default("CHU") @db.VarChar(8)
+  tiengKhoa String?  @map("tieng_khoa") @db.VarChar(300)
+  tiengByte Int      @default(0) @map("tieng_byte")
+  giay      Float?
+  moc       Json?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt], map: "idx_tap_podcast_user")
+  @@map("tap_podcast")
+}
+
+/// Kênh podcast theo link RSS. Chỉ lưu link và tên; tiếng phát thẳng từ nguồn.
+model KenhPodcast {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  url       String   @db.VarChar(1000)
+  ten       String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, url], map: "uk_kenh_podcast")
+  @@map("kenh_podcast")
 }

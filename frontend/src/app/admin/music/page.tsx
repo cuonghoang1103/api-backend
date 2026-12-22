@@ -1,5 +1,6 @@
 'use client';
 
+import KhoiDuyetNhac from '@/components/music/KhoiDuyetNhac';
 import { useState, useEffect, useRef } from 'react';
 import {
   Music, Plus, Search, Trash2, Edit, X,
@@ -189,7 +190,7 @@ export default function AdminMusicPage() {
       setCurrentPage(page);
     } catch (err: any) {
       console.error('[AdminMusic] fetchTracks error:', err);
-      toast.error('Khong the tai danh sach nhac: ' + (err?.message || String(err)));
+      toast.error('Không tải được danh sách nhạc: ' + (err?.message || String(err)));
       setTracks([]);
     } finally {
       setLoading(false);
@@ -339,7 +340,7 @@ export default function AdminMusicPage() {
         body: JSON.stringify({ url: youTubeUrl.trim() }),
       });
       if (res.success) {
-        setYouTubeImportSuccess(`Da them "${res.data?.title}" thanh cong!`);
+        setYouTubeImportSuccess(`Đã thêm “${res.data?.title}”`);
         setYouTubeUrl('');
         fetchTracks();
         setTimeout(() => {
@@ -359,12 +360,12 @@ export default function AdminMusicPage() {
   // Save handler — handles both create and edit
   const handleSave = async () => {
     if (!title.trim() || !artist.trim()) {
-      toast.error('Vui long dien day du thong tin');
+      toast.error('Điền đủ thông tin đã');
       return;
     }
 
     if (!editingId && !audioFile) {
-      toast.error('Vui long tai len file nhac');
+      toast.error('Chọn tệp nhạc đã');
       return;
     }
 
@@ -382,7 +383,7 @@ export default function AdminMusicPage() {
           const coverRes = await fileApi.upload(coverFile, 'images');
           coverImageValue = coverRes.data?.data?.url;
           if (!coverImageValue) {
-            toast.warning('Upload anh bia that bai — giu anh hien tai');
+            toast.warning('Chưa tải được ảnh bìa, giữ ảnh hiện tại');
           }
           setUploadProgress(70);
         } else if (coverImage && !coverImage.startsWith('blob:')) {
@@ -404,7 +405,7 @@ export default function AdminMusicPage() {
           body: JSON.stringify(body),
         });
 
-        toast.success('Cap nhat thanh cong');
+        toast.success('Đã cập nhật');
       } else {
         // === CREATE NEW TRACK ===
         // Build FormData and send through the proxy
@@ -435,10 +436,10 @@ export default function AdminMusicPage() {
         setUploadProgress(100);
 
         if (!response?.success) {
-          throw new Error(response?.message || 'Tao track that bai');
+          throw new Error(response?.message || 'Chưa thêm được bài');
         }
 
-        toast.success('Tao track thanh cong!');
+        toast.success('Đã thêm bài');
       }
 
       setShowForm(false);
@@ -457,13 +458,13 @@ export default function AdminMusicPage() {
 
   // Delete handler
   const handleDelete = async (id: number) => {
-    if (!confirm('Ban co chac muon xoa track nay?')) return;
+    if (!confirm('Xoá bài này?')) return;
     try {
       await apiFetch('/tracks/' + id, { method: 'DELETE' });
-      toast.success('Xoa thanh cong');
+      toast.success('Đã xoá');
       fetchTracks();
     } catch (err: any) {
-      toast.error(err?.message || 'Xoa that bai');
+      toast.error(err?.message || 'Chưa xoá được');
     }
   };
 
@@ -472,13 +473,13 @@ export default function AdminMusicPage() {
   const handleRefreshCovers = async () => {
     if (refreshingCovers) return;
     setRefreshingCovers(true);
-    const tid = toast.loading('Dang tai anh bia cu ve R2...');
+    const tid = toast.loading('Đang tải ảnh bìa cũ về R2…');
     try {
       const res = await apiFetch('/admin/tracks/refresh-covers', { method: 'POST' });
-      toast.success(res?.message || 'Da lam moi anh bia', { id: tid });
+      toast.success(res?.message || 'Đã làm mới ảnh bìa', { id: tid });
       fetchTracks();
     } catch (err: any) {
-      toast.error(err?.message || 'Lam moi anh bia that bai', { id: tid });
+      toast.error(err?.message || 'Chưa làm mới được ảnh bìa', { id: tid });
     } finally {
       setRefreshingCovers(false);
     }
@@ -491,7 +492,7 @@ export default function AdminMusicPage() {
         <div>
           <h1 className="text-2xl font-heading font-bold text-text-primary flex items-center gap-3">
             <Headphones className="w-6 h-6 text-neon-violet" />
-            Quan ly Nhac
+            Quản lý nhạc
           </h1>
           <p className="text-text-muted text-sm mt-1">
             {loading ? 'Đang tải...' : `${totalTracks} tracks`}
@@ -507,7 +508,7 @@ export default function AdminMusicPage() {
             className="flex items-center gap-2 px-4 py-2.5 border border-red-500/30 text-red-400 font-medium rounded-xl hover:bg-red-500/10 transition-colors"
           >
             <Youtube className="w-4 h-4" />
-            Tim YouTube
+            Tìm YouTube
           </button>
           <button
             onClick={() => {
@@ -517,23 +518,23 @@ export default function AdminMusicPage() {
             className="flex items-center gap-2 px-4 py-2.5 border border-red-500/30 text-red-400 font-medium rounded-xl hover:bg-red-500/10 transition-colors"
           >
             <Youtube className="w-4 h-4" />
-            Tai YouTube URL
+            Tải từ link YouTube
           </button>
           <button
             onClick={handleRefreshCovers}
             disabled={refreshingCovers}
-            title="Tai anh bia (thumbnail YouTube) cua cac bai cu ve R2"
+            title="Tải ảnh bìa YouTube của các bài cũ về R2"
             className="flex items-center gap-2 px-4 py-2.5 border border-cyan-500/30 text-cyan-300 font-medium rounded-xl hover:bg-cyan-500/10 transition-colors disabled:opacity-60"
           >
             {refreshingCovers ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
-            Lam moi anh bia
+            Làm mới ảnh bìa
           </button>
           <button
             onClick={() => openCreate()}
             className="flex items-center gap-2 px-4 py-2.5 bg-[var(--a-accent)] text-white font-medium rounded-xl hover:opacity-90 transition-opacity"
           >
             <Plus className="w-4 h-4" />
-            Them Track
+            Thêm bài
           </button>
         </div>
       </div>
@@ -611,7 +612,7 @@ export default function AdminMusicPage() {
                 setYouTubeImportSuccess('');
               }}
               onKeyDown={(e) => e.key === 'Enter' && void handleYouTubeUrlImport()}
-              placeholder="Paste a YouTube link: https://www.youtube.com/watch?v=..."
+              placeholder="Dán link YouTube: https://www.youtube.com/watch?v=..."
               className="flex-1 px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-red-500/50"
             />
             <button
@@ -630,7 +631,7 @@ export default function AdminMusicPage() {
             <p className="mt-2 text-sm text-green-400">{youTubeImportSuccess}</p>
           )}
           <p className="mt-2 text-xs text-text-muted">
-            Dán link video YouTube (VD: youtube.com/watch?v=abc123) de tai truc tiep vao he thong. Anh bia se duoc lay tu YouTube.
+            Dán link video YouTube (VD: youtube.com/watch?v=abc123) để tải vào thư viện của bạn. Ảnh bìa lấy từ YouTube.
           </p>
         </div>
       )}
@@ -642,10 +643,12 @@ export default function AdminMusicPage() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Tim kiem theo ten hoac artist..."
+          placeholder="Tìm theo tên bài hoặc ca sĩ…"
           className="w-full pl-9 pr-4 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
         />
       </div>
+
+      <div className="mb-6"><KhoiDuyetNhac /></div>
 
       {/* Table */}
       <div className="bg-darkcard border border-darkborder rounded-2xl overflow-hidden">
@@ -655,10 +658,10 @@ export default function AdminMusicPage() {
               <tr className="border-b border-darkborder">
                 <th className="text-left px-4 py-3 text-text-muted font-medium">Track</th>
                 <th className="text-left px-4 py-3 text-text-muted font-medium hidden md:table-cell">Artist</th>
-                <th className="text-left px-4 py-3 text-text-muted font-medium hidden sm:table-cell">Thoi luong</th>
-                <th className="text-left px-4 py-3 text-text-muted font-medium hidden lg:table-cell">Kich thuoc</th>
-                <th className="text-left px-4 py-3 text-text-muted font-medium hidden xl:table-cell">Trang thai</th>
-                <th className="text-right px-4 py-3 text-text-muted font-medium">Hanh dong</th>
+                <th className="text-left px-4 py-3 text-text-muted font-medium hidden sm:table-cell">Thời lượng</th>
+                <th className="text-left px-4 py-3 text-text-muted font-medium hidden lg:table-cell">Kích thước</th>
+                <th className="text-left px-4 py-3 text-text-muted font-medium hidden xl:table-cell">Trạng thái</th>
+                <th className="text-right px-4 py-3 text-text-muted font-medium">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -671,7 +674,7 @@ export default function AdminMusicPage() {
               ) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="text-center py-12 text-text-muted">
-                    {search ? 'Khong tim thay track nao' : 'Chua co track nao'}
+                    {search ? 'Không thấy bài nào' : 'Chưa có bài nào'}
                   </td>
                 </tr>
               ) : (
@@ -712,7 +715,7 @@ export default function AdminMusicPage() {
                         </span>
                       ) : (
                         <span className="text-xs px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                          Hoat dong
+                          Đang hiện
                         </span>
                       )}
                     </td>
@@ -721,14 +724,14 @@ export default function AdminMusicPage() {
                         <button
                           onClick={() => openEdit(track)}
                           className="p-1.5 rounded-lg text-text-muted hover:text-neon-violet hover:bg-neon-violet/10 transition-colors"
-                          title="Chinh sua"
+                          title="Sửa"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(track.id)}
                           className="p-1.5 rounded-lg text-text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                          title="Xoa"
+                          title="Xoá"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -799,7 +802,7 @@ export default function AdminMusicPage() {
           >
             <div className="sticky top-0 bg-darkcard border-b border-darkborder px-6 py-4 flex items-center justify-between z-10">
               <h2 className="font-heading font-bold text-text-primary">
-                {editingId ? 'Chinh sua Track' : 'Them Track moi'}
+                {editingId ? 'Sửa Track' : 'Thêm bài moi'}
               </h2>
               <button type="button" onClick={() => setShowForm(false)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/5 text-text-muted hover:text-text-primary transition-colors">
                 <X className="w-4 h-4" />
@@ -810,7 +813,7 @@ export default function AdminMusicPage() {
               {/* Audio File */}
               <div>
                 <label className="block text-xs font-medium text-text-muted mb-1.5">
-                  File nhac <span className="text-red-400">*</span>
+                  Tệp nhạc <span className="text-red-400">*</span>
                   {!editingId && <span className="text-text-muted/50 ml-1">(bat buoc)</span>}
                 </label>
                 <audio ref={audioRef} className="hidden" />
@@ -835,7 +838,7 @@ export default function AdminMusicPage() {
                     ) : (
                       <>
                         <Music className="w-6 h-6 text-text-muted mb-1" />
-                        <span className="text-sm text-text-muted">Drop MP3 here hoac click de chon</span>
+                        <span className="text-sm text-text-muted">Thả tệp MP3 vào đây, hoặc bấm để chọn</span>
                       </>
                     )}
                   </div>
@@ -844,7 +847,7 @@ export default function AdminMusicPage() {
                 {audioUrl && audioUrl.includes('youtube.com') && (
                   <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
                     <Youtube className="w-3 h-3" />
-                    Day la link YouTube — khong can upload file
+                    Đây là link YouTube, không cần tải tệp lên
                   </p>
                 )}
               </div>
@@ -867,7 +870,7 @@ export default function AdminMusicPage() {
 
               {/* Category — NORMAL (regular library / "Tất cả") vs REMIX (DJ deck) */}
               <div>
-                <label className="block text-xs font-medium text-text-muted mb-1.5">Danh muc</label>
+                <label className="block text-xs font-medium text-text-muted mb-1.5">Danh mục</label>
                 <div className="grid grid-cols-2 gap-2">
                   {(['NORMAL', 'REMIX'] as const).map((c) => (
                     <button
@@ -887,7 +890,7 @@ export default function AdminMusicPage() {
                   ))}
                 </div>
                 <p className="text-xs text-text-muted/60 mt-1.5">
-                  Remix chi hien o trang /music/remix (ban DJ). Thuong hien o trang nhac + &quot;Tat ca&quot;.
+                  Remix chỉ hiện ở trang /music/remix. Nhạc thường hiện ở trang nhạc.
                 </p>
               </div>
 
@@ -907,19 +910,19 @@ export default function AdminMusicPage() {
                   </label>
                   <div className="flex-1">
                     <input type="text" value={coverImage} onChange={(e) => setCoverImage(e.target.value)}
-                      placeholder="Hoac paste URL..."
+                      placeholder="Hoặc dán link…"
                       className="w-full px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50" />
-                    <p className="text-xs text-text-muted/60 mt-1.5">Upload anh hoac paste URL</p>
+                    <p className="text-xs text-text-muted/60 mt-1.5">Tải ảnh lên hoặc dán link</p>
                   </div>
                 </div>
               </div>
 
               {/* Duration */}
               <div>
-                <label className="block text-xs font-medium text-text-muted mb-1.5">Thoi luong (giay)</label>
+                <label className="block text-xs font-medium text-text-muted mb-1.5">Thời lượng (giây)</label>
                 <input type="number" value={durationSeconds} onChange={(e) => setDurationSeconds(Number(e.target.value))}
                   className="w-full px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-text-primary focus:outline-none focus:border-neon-violet/50" />
-                <p className="text-xs text-text-muted mt-1">Tu dong tinh khi chon file nhac</p>
+                <p className="text-xs text-text-muted mt-1">Tự tính khi chọn tệp nhạc</p>
               </div>
 
               {/* Active toggle — only shown when editing */}
@@ -938,10 +941,10 @@ export default function AdminMusicPage() {
                   </button>
                   <div>
                     <p className="text-sm font-medium text-text-primary">
-                      {isActive ? 'Hoat dong' : 'Da vo hieu hoa'}
+                      {isActive ? 'Đang hiện' : 'Da vo hieu hoa'}
                     </p>
                     <p className="text-xs text-text-muted">
-                      {isActive ? 'Hien thi tren trang nhac' : 'Bi an khoi trang nhac'}
+                      {isActive ? 'Hiện trên trang nhạc' : 'Đang ẩn khỏi trang nhạc'}
                     </p>
                   </div>
                 </div>
@@ -952,7 +955,7 @@ export default function AdminMusicPage() {
                 <button type="button" onClick={() => setShowForm(false)}
                   className="px-4 py-2.5 text-sm text-text-muted hover:text-text-primary transition-colors"
                   disabled={saving}>
-                  Huy
+                  Huỷ
                 </button>
                 <button
                   type="submit"
@@ -962,9 +965,9 @@ export default function AdminMusicPage() {
                   {(saving || uploading) && <Loader2 className="w-4 h-4 animate-spin" />}
                   {saving
                     ? uploading
-                      ? `Dang upload ${uploadProgress > 0 ? uploadProgress + '%' : '...'}`
-                      : 'Dang luu...'
-                    : 'Luu'}
+                      ? `Đang tải lên ${uploadProgress > 0 ? uploadProgress + '%' : '...'}`
+                      : 'Đang lưu…'
+                    : 'Lưu'}
                 </button>
               </div>
             </div>

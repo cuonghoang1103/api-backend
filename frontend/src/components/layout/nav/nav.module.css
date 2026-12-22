@@ -1462,3 +1462,13 @@
   :global(html.ui-v2) .brand { gap: 6px; margin-right: 0; padding-right: 0; }
   :global(html.ui-v2) .brandWord { font-size: 15.5px; }
 }
+
+/* MUS-03 (22/12/2026): điện thoại có đủ Tìm, Thông báo, Tin nhắn, Menu thì nút Menu bị đẩy khỏi mép phải ở 390px. Cụm nút khít
+   lại, huy hiệu Pro nhường chỗ (ảnh đại diện vẫn có viền vàng), phần thương hiệu co được. */
+@media (max-width: 479.98px) {
+  .barInner { gap: 0.25rem; }
+  .controls { gap: 0; }
+  .proChip { display: none; }
+  .brand { flex-shrink: 1; min-width: 0; padding-right: 0; margin-right: 0; }
+  .brandWord { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

@@ -66,7 +66,10 @@ import AuthBoot from '@/components/providers/AuthBoot'
 import GacHoiDanhGia from '@/components/gopY/GacHoiDanhGia'
 import BaoHoatDong from '@/components/providers/BaoHoatDong'
 import MusicAudioController from '@/components/music/MusicAudioController'
+import ChoTiengNen from '@/components/tieng-nen/ChoTiengNen'
 import MusicHistoryRecorder from '@/components/music/MusicHistoryRecorder'
+import NenNgheNhac from '@/components/music/NenNgheNhac'
+import KhungYouTube from '@/components/music/KhungYouTube'
 import LocaleWrapper from '@/components/providers/LocaleWrapper'
 import ClientOnly from '@/components/providers/ClientOnly'
 import { ThemeProvider } from '@/context/ThemeContext'
@@ -442,8 +445,11 @@ export default function RootLayout({
             <ClientOnly>
               <MusicAudioController />
               <MusicHistoryRecorder />
+              <NenNgheNhac />
+              <KhungYouTube />
               <GlobalMusicPlayer />
               <ListenTogetherSync />
+              <ChoTiengNen />
               <LoiMoiDoiKhang />
               <FloatingAIAssistant />
               <ProExpiryReminder />

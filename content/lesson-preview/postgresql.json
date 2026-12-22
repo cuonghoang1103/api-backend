@@ -18225,6 +18225,911 @@
      }
     ]
    }
+  },
+  "postgresql-8-4-frame-ntile": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Doanh thu từng ngày lên xuống như răng cưa. Trung bình của vài dòng gần nhất cho thấy xu hướng thật. Bài này chọn đúng \"vài dòng\" đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khung trượt",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trung bình trượt",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | 2026-01-05 | 100.00 |       "
+          },
+          {
+           "v": "gv",
+           "t": "100.0"
+          },
+          {
+           "v": "",
+           "t": "\n Alice  | 2026-02-10 | 150.00 |       "
+          },
+          {
+           "v": "ok",
+           "t": "125.0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100.0",
+           "nghia": "Dòng đầu chưa có ai trước, nên là chính nó."
+          },
+          {
+           "v": "ok",
+           "t": "125.0",
+           "nghia": "Dòng này và dòng ngay trước: (100+150)/2."
+          }
+         ]
+        },
+        {
+         "ten": "ntile",
+         "mau": [
+          {
+           "v": "",
+           "t": " Bob    | 200.00 |    "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n Dave   | 180.00 |    "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Nửa trên."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Nửa dưới. `ntile(4)` thì chia bốn, `ntile(100)` thì ra phần trăm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`last_value` cho ra chính dòng hiện tại. Vì sao?",
+      "dapAn": [
+       "Lỗi PostgreSQL",
+       "Khung mặc định chỉ kéo tới dòng hiện tại",
+       "Thiếu index"
+      ],
+      "dung": 1,
+      "vi": "Khai khung tới tận cuối nhóm."
+     },
+     {
+      "hoi": "Trung bình 7 ngày mà có ngày không bán gì. `ROWS` có đúng không?",
+      "dapAn": [
+       "Đúng",
+       "Không, nó đếm 7 dòng chứ không phải 7 ngày",
+       "Luôn sai"
+      ],
+      "dung": 1,
+      "vi": "Điền đủ các ngày trống, hoặc dùng khung theo khoảng thời gian."
+     },
+     {
+      "hoi": "Mười dòng, `ntile(4)`. Các nhóm có bằng nhau không?",
+      "dapAn": [
+       "Bằng nhau",
+       "Không, nhóm đầu nhiều hơn một dòng",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Phần lẻ được chia cho các nhóm đầu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Daily sales jump up and down like a saw. The average of the last few rows shows the real trend. This lesson is about choosing exactly which rows.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A sliding frame",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Moving average",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | 2026-01-05 | 100.00 |       "
+          },
+          {
+           "v": "gv",
+           "t": "100.0"
+          },
+          {
+           "v": "",
+           "t": "\n Alice  | 2026-02-10 | 150.00 |       "
+          },
+          {
+           "v": "ok",
+           "t": "125.0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100.0",
+           "nghia": "The first row has nobody before it, so it is itself."
+          },
+          {
+           "v": "ok",
+           "t": "125.0",
+           "nghia": "This row and the one before: (100+150)/2."
+          }
+         ]
+        },
+        {
+         "ten": "ntile",
+         "mau": [
+          {
+           "v": "",
+           "t": " Bob    | 200.00 |    "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n Dave   | 180.00 |    "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "The top half."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "The bottom half. `ntile(4)` splits into four, `ntile(100)` into percentiles."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`last_value` returns the current row. Why?",
+      "dapAn": [
+       "A PostgreSQL bug",
+       "The default frame stops at the current row",
+       "A missing index"
+      ],
+      "dung": 1,
+      "vi": "Declare a frame that runs to the end of the group."
+     },
+     {
+      "hoi": "A 7-day average with days that had no sales. Is `ROWS` right?",
+      "dapAn": [
+       "Yes",
+       "No, it counts 7 rows, not 7 days",
+       "Always wrong"
+      ],
+      "dung": 1,
+      "vi": "Fill in the missing days, or use a frame based on time."
+     },
+     {
+      "hoi": "Ten rows, `ntile(4)`. Are the groups equal?",
+      "dapAn": [
+       "Yes",
+       "No, the first groups get one more",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "The remainder goes to the first groups."
+     }
+    ]
+   }
+  },
+  "postgresql-12-3-view": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng một câu truy vấn dài dán ở sáu chỗ. Sửa công thức thì phải sửa đủ sáu, và sẽ có ngày quên một. View là đặt tên cho câu đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "View luôn mới, và có giới hạn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Luôn mới",
+         "mau": [
+          {
+           "v": "",
+           "t": "           1 | user1@example.com |      "
+          },
+          {
+           "v": "ok",
+           "t": "26"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "3433"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "26",
+           "nghia": "Vừa thêm một ghi chú, đọc lại là thấy ngay. View không lưu gì cả."
+          }
+         ]
+        },
+        {
+         "ten": "Không sửa được",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot update view \"note_summary\"\nDETAIL:  Views containing "
+          },
+          {
+           "v": "ca",
+           "t": "GROUP BY"
+          },
+          {
+           "v": "",
+           "t": " are not automatically updatable."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "GROUP BY",
+           "nghia": "Một dòng ở đây là tổng của nhiều dòng. Sửa tổng thì sửa dòng nào?"
+          }
+         ]
+        },
+        {
+         "ten": "CHECK OPTION",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row violates "
+          },
+          {
+           "v": "ca",
+           "t": "check option"
+          },
+          {
+           "v": "",
+           "t": " for view \"note_user1_check\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "check option",
+           "nghia": "Chặn việc sửa một dòng thành thứ mà chính view này không nhìn thấy nữa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "View có làm truy vấn nhanh hơn không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chạy lại câu gốc mỗi lần",
+       "Chỉ lần đầu"
+      ],
+      "dung": 1,
+      "vi": "Muốn nhanh thì xem bài sau."
+     },
+     {
+      "hoi": "Cho đối tác đọc bảng khách nhưng giấu số điện thoại. Làm sao?",
+      "dapAn": [
+       "Dặn họ đừng xem",
+       "Tạo view không có cột đó và chỉ cấp quyền trên view",
+       "Xoá cột"
+      ],
+      "dung": 1,
+      "vi": "Họ không có quyền trên bảng gốc."
+     },
+     {
+      "hoi": "View chồng lên view chồng lên view thì sao?",
+      "dapAn": [
+       "Gọn gàng",
+       "Khó biết truy vấn thật đang làm gì, và dễ chậm",
+       "Bị cấm"
+      ],
+      "dung": 1,
+      "vi": "Chạy EXPLAIN là thấy cả đống bên dưới."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The same long query pasted in six places. Change the formula and you must change all six, and one day you will miss one. A view gives that query a name.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Always fresh, with limits",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Always fresh",
+         "mau": [
+          {
+           "v": "",
+           "t": "           1 | user1@example.com |      "
+          },
+          {
+           "v": "ok",
+           "t": "26"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "3433"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "26",
+           "nghia": "One note was just added and it shows at once. A view stores nothing."
+          }
+         ]
+        },
+        {
+         "ten": "Not updatable",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot update view \"note_summary\"\nDETAIL:  Views containing "
+          },
+          {
+           "v": "ca",
+           "t": "GROUP BY"
+          },
+          {
+           "v": "",
+           "t": " are not automatically updatable."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "GROUP BY",
+           "nghia": "One row here sums up many. Change the sum and which row changes?"
+          }
+         ]
+        },
+        {
+         "ten": "CHECK OPTION",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row violates "
+          },
+          {
+           "v": "ca",
+           "t": "check option"
+          },
+          {
+           "v": "",
+           "t": " for view \"note_user1_check\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "check option",
+           "nghia": "Stops you turning a row into one this view can no longer see."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does a view make a query faster?",
+      "dapAn": [
+       "Yes",
+       "No, it runs the original query every time",
+       "Only the first time"
+      ],
+      "dung": 1,
+      "vi": "For speed, see the next lesson."
+     },
+     {
+      "hoi": "A partner may read customers but not phone numbers. How?",
+      "dapAn": [
+       "Ask them not to look",
+       "A view without that column, and rights on the view only",
+       "Drop the column"
+      ],
+      "dung": 1,
+      "vi": "They have no rights on the real table."
+     },
+     {
+      "hoi": "Views built on views built on views?",
+      "dapAn": [
+       "Tidy",
+       "Hard to see what really runs, and easily slow",
+       "Not allowed"
+      ],
+      "dung": 1,
+      "vi": "EXPLAIN shows the whole pile underneath."
+     }
+    ]
+   }
+  },
+  "postgresql-17-3-mongodb-vs-jsonb": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "MongoDB hay PostgreSQL với jsonb? Cùng dữ liệu, cùng câu hỏi, cùng ra 119 đơn. Khác nhau ở chỗ khi tên một sản phẩm thay đổi thì phải sửa bao nhiêu nơi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng việc ở hai bên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "MongoDB",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ stage: "
+          },
+          {
+           "v": "xa",
+           "t": "'COLLSCAN'"
+          },
+          {
+           "v": "",
+           "t": ", nReturned: 119, totalDocsExamined: "
+          },
+          {
+           "v": "xa",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": ", totalKeysExamined: 0 }\n{ stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'IXSCAN'"
+          },
+          {
+           "v": "",
+           "t": ", isMultiKey: true, nReturned: 119, totalDocsExamined: "
+          },
+          {
+           "v": "ok",
+           "t": "119"
+          },
+          {
+           "v": "",
+           "t": ", totalKeysExamined: 119 }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2000",
+           "nghia": "Chưa có index: đọc hết."
+          },
+          {
+           "v": "ok",
+           "t": "119",
+           "nghia": "Có index trên mã hàng trong mảng: đọc đúng số cần."
+          }
+         ]
+        },
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on orders_doc (actual rows=119 loops=1)\n      Filter: (doc "
+          },
+          {
+           "v": "ca",
+           "t": "@>"
+          },
+          {
+           "v": "",
+           "t": " '{\"items\": [{\"sku\": \"CT0503\"}]}'::jsonb)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "1881"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@>",
+           "nghia": "\"Có chứa\". Đánh index GIN thì bên này cũng chỉ đọc 119."
+          },
+          {
+           "v": "xa",
+           "t": "1881",
+           "nghia": "Đọc rồi bỏ."
+          }
+         ]
+        },
+        {
+         "ten": "Đổi tên",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "119"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "119"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "119",
+           "nghia": "Tên được chép vào từng đơn nên phải sửa 119 nơi. Với bảng quan hệ thì sửa một dòng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng đơn hàng, hai cách chứa",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "kB trên đĩa",
+       "moTa": "Dạng tài liệu lặp lại tên khoá và tên hàng ở mỗi đơn.",
+       "nhom": [
+        {
+         "ten": "orders_doc_data",
+         "ghiChu": "tài liệu",
+         "so": 1216
+        },
+        {
+         "ten": "orders_plus_items_data",
+         "ghiChu": "hai bảng",
+         "so": 432
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dự án có đơn hàng, thanh toán, kho và vài trường linh hoạt. Bắt đầu với gì?",
+      "dapAn": [
+       "MongoDB",
+       "PostgreSQL, phần linh hoạt để trong jsonb",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Phần cốt lõi có quan hệ chặt thì để quan hệ lo."
+     },
+     {
+      "hoi": "Tên hàng chép trong đơn đã bán có nên sửa theo tên mới không?",
+      "dapAn": [
+       "Nên",
+       "Không, hoá đơn ghi tên lúc mua",
+       "Tuỳ màu"
+      ],
+      "dung": 1,
+      "vi": "Bản chép có chủ ý thì không phải là dữ liệu cũ."
+     },
+     {
+      "hoi": "\"Không có schema nên khỏi thiết kế.\" Đúng không?",
+      "dapAn": [
+       "Đúng",
+       "Sai, schema chỉ chuyển vào trong code",
+       "Đúng với jsonb"
+      ],
+      "dung": 1,
+      "vi": "Và ở đó không ai kiểm giúp bạn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "MongoDB, or PostgreSQL with jsonb? The same data and the same question both give 119 orders. The difference is how many places change when a product is renamed.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The same job on both sides",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "MongoDB",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ stage: "
+          },
+          {
+           "v": "xa",
+           "t": "'COLLSCAN'"
+          },
+          {
+           "v": "",
+           "t": ", nReturned: 119, totalDocsExamined: "
+          },
+          {
+           "v": "xa",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": ", totalKeysExamined: 0 }\n{ stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'IXSCAN'"
+          },
+          {
+           "v": "",
+           "t": ", isMultiKey: true, nReturned: 119, totalDocsExamined: "
+          },
+          {
+           "v": "ok",
+           "t": "119"
+          },
+          {
+           "v": "",
+           "t": ", totalKeysExamined: 119 }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2000",
+           "nghia": "No index: everything is read."
+          },
+          {
+           "v": "ok",
+           "t": "119",
+           "nghia": "With an index on the code inside the array: exactly what is needed."
+          }
+         ]
+        },
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on orders_doc (actual rows=119 loops=1)\n      Filter: (doc "
+          },
+          {
+           "v": "ca",
+           "t": "@>"
+          },
+          {
+           "v": "",
+           "t": " '{\"items\": [{\"sku\": \"CT0503\"}]}'::jsonb)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "1881"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@>",
+           "nghia": "\"Contains\". With a GIN index this side also reads only 119."
+          },
+          {
+           "v": "xa",
+           "t": "1881",
+           "nghia": "Read and thrown away."
+          }
+         ]
+        },
+        {
+         "ten": "Renaming",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "119"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "119"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "119",
+           "nghia": "The name is copied into each order, so 119 places change. In related tables it is one row."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The same orders, stored two ways",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "kB on disk",
+       "moTa": "Documents repeat every key and product name in every order.",
+       "nhom": [
+        {
+         "ten": "orders_doc_data",
+         "ghiChu": "documents",
+         "so": 1216
+        },
+        {
+         "ten": "orders_plus_items_data",
+         "ghiChu": "two tables",
+         "so": 432
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A project with orders, payments, stock and a few flexible fields. Start with what?",
+      "dapAn": [
+       "MongoDB",
+       "PostgreSQL, with the flexible part in jsonb",
+       "Both"
+      ],
+      "dung": 1,
+      "vi": "The core is strongly related, so let tables handle it."
+     },
+     {
+      "hoi": "Should the product name inside old orders follow the new name?",
+      "dapAn": [
+       "Yes",
+       "No, an invoice keeps the name at purchase",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "A deliberate copy is not stale data."
+     },
+     {
+      "hoi": "\"No schema, so no design needed.\" True?",
+      "dapAn": [
+       "True",
+       "False, the schema just moves into your code",
+       "True for jsonb"
+      ],
+      "dung": 1,
+      "vi": "And nobody checks it for you there."
+     }
+    ]
+   }
   }
  }
 }

@@ -9325,6 +9325,3002 @@
      }
     ]
    }
+  },
+  "jvc-5-1-exception-chuyen-sau": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Log đầy NullPointerException mà không có dòng nào chỉ chỗ. JVM đã tự giấu stack trace vì lỗi này xảy ra quá nhiều lần. Câu trả lời nằm ở đầu tệp log.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Lỗi mất dấu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lặp quá nhiều",
+         "mau": [
+          {
+           "v": "",
+           "t": "Co stack trace : "
+          },
+          {
+           "v": "ok",
+           "t": "43604"
+          },
+          {
+           "v": "",
+           "t": "\nMat stack trace: "
+          },
+          {
+           "v": "xa",
+           "t": "56396"
+          },
+          {
+           "v": "",
+           "t": "\nLan dau mat    : lan thu "
+          },
+          {
+           "v": "gv",
+           "t": "6204"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "6204",
+           "nghia": "Từ lần này JVM ném một đối tượng lỗi dựng sẵn, không có dấu vết."
+          },
+          {
+           "v": "ok",
+           "t": "43604",
+           "nghia": "Những lần đầu vẫn có đủ. Kéo log lên tìm chúng."
+          }
+         ]
+        },
+        {
+         "ten": "finally",
+         "mau": [
+          {
+           "v": "",
+           "t": "finallyGhiDe() = "
+          },
+          {
+           "v": "xa",
+           "t": "99"
+          },
+          {
+           "v": "",
+           "t": "\nbat duoc: IllegalArgumentException - "
+          },
+          {
+           "v": "xa",
+           "t": "loi phu trong finally"
+          },
+          {
+           "v": "",
+           "t": "\nsuppressed count = "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99",
+           "nghia": "`return` trong `finally` đè lên giá trị thật."
+          },
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "Lỗi gốc mất hẳn, không được giữ kèm. try-with-resources thì có giữ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ném lỗi tốn ở đâu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho 100.000 lần, 57 tầng gọi",
+       "moTa": "Đắt ở chỗ ghi lại cả chồng lời gọi, không phải ở chữ `throw`.",
+       "nhom": [
+        {
+         "ten": "if",
+         "ghiChu": "kiểm trước",
+         "so": 3
+        },
+        {
+         "ten": "fillInStackTrace",
+         "ghiChu": "ném lỗi thường",
+         "so": 197
+        },
+        {
+         "ten": "getStackTrace",
+         "ghiChu": "ném rồi ghi log",
+         "so": 1024
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Việc gửi bằng `submit()` bị lỗi mà không ai hay. Vì sao?",
+      "dapAn": [
+       "Luồng bị giết",
+       "Lỗi nằm trong Future, chưa ai gọi `get()`",
+       "JVM bỏ qua lỗi"
+      ],
+      "dung": 1,
+      "vi": "Còn việc chạy định kỳ thì một lỗi là ngừng luôn các lần sau."
+     },
+     {
+      "hoi": "Dùng exception để báo \"hết hàng\" trong vòng lặp nóng có ổn không?",
+      "dapAn": [
+       "Ổn",
+       "Nên trả về kết quả bình thường, hoặc tắt stack trace",
+       "Luôn cấm"
+      ],
+      "dung": 1,
+      "vi": "Lỗi dành cho chuyện bất thường."
+     },
+     {
+      "hoi": "`ExceptionInInitializerError` rồi `NoClassDefFoundError`. Sửa cái nào?",
+      "dapAn": [
+       "Cái sau",
+       "Cái đầu, nó có nguyên nhân thật",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Cái sau chỉ nói lớp đã hỏng từ trước."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The log is full of NullPointerException with no line to look at. The JVM hid the stack trace because the error happened too often. The answer is at the top of the log.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The error that lost its trail",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Repeated too often",
+         "mau": [
+          {
+           "v": "",
+           "t": "With a stack trace: "
+          },
+          {
+           "v": "ok",
+           "t": "43604"
+          },
+          {
+           "v": "",
+           "t": "\nWithout one: "
+          },
+          {
+           "v": "xa",
+           "t": "56396"
+          },
+          {
+           "v": "",
+           "t": "\nFirst lost at: number "
+          },
+          {
+           "v": "gv",
+           "t": "6204"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "6204",
+           "nghia": "From here on the JVM throws a ready-made exception with no trail."
+          },
+          {
+           "v": "ok",
+           "t": "43604",
+           "nghia": "The early ones are complete. Scroll up and find them."
+          }
+         ]
+        },
+        {
+         "ten": "finally",
+         "mau": [
+          {
+           "v": "",
+           "t": "finallyGhiDe() = "
+          },
+          {
+           "v": "xa",
+           "t": "99"
+          },
+          {
+           "v": "",
+           "t": "\ncaught: IllegalArgumentException - "
+          },
+          {
+           "v": "xa",
+           "t": "a second error inside finally"
+          },
+          {
+           "v": "",
+           "t": "\nsuppressed count = "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99",
+           "nghia": "A `return` in `finally` replaces the real value."
+          },
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "The original error is gone for good. try-with-resources would have kept it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What makes throwing expensive",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for 100,000 times, 57 frames deep",
+       "moTa": "The cost is recording the whole call stack, not the word `throw`.",
+       "nhom": [
+        {
+         "ten": "if",
+         "ghiChu": "check first",
+         "so": 3
+        },
+        {
+         "ten": "fillInStackTrace",
+         "ghiChu": "a normal throw",
+         "so": 197
+        },
+        {
+         "ten": "getStackTrace",
+         "ghiChu": "throw and log it",
+         "so": 1024
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A job sent with `submit()` fails and nobody knows. Why?",
+      "dapAn": [
+       "The thread was killed",
+       "The error is in the Future and nobody called `get()`",
+       "The JVM ignores it"
+      ],
+      "dung": 1,
+      "vi": "And with a scheduled job one error silently ends all later runs."
+     },
+     {
+      "hoi": "Is an exception a good way to say \"sold out\" in a hot loop?",
+      "dapAn": [
+       "Yes",
+       "Return an ordinary result, or disable the stack trace",
+       "Never allowed"
+      ],
+      "dung": 1,
+      "vi": "Exceptions are for the unusual."
+     },
+     {
+      "hoi": "`ExceptionInInitializerError` and then `NoClassDefFoundError`. Which one do you fix?",
+      "dapAn": [
+       "The second",
+       "The first, it holds the real cause",
+       "Both"
+      ],
+      "dung": 1,
+      "vi": "The second only says the class was already broken."
+     }
+    ],
+    "dichTu": {
+     "With a stack trace: 43604": "Co stack trace : 43604",
+     "Without one: 56396": "Mat stack trace: 56396",
+     "First lost at: number 6204": "Lan dau mat    : lan thu 6204",
+     "caught: IllegalArgumentException - a second error inside finally": "bat duoc: IllegalArgumentException - loi phu trong finally"
+    }
+   }
+  },
+  "jvc-7-1-tung-phien-ban": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tính năng này dùng được ở Java nào? Đừng đoán theo năm. Có ba loại nhãn: chính thức, preview, incubator. Mỗi loại bị chặn ở một chỗ khác nhau.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba cánh cửa",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Preview",
+         "mau": [
+          {
+           "v": "",
+           "t": "class file version "
+          },
+          {
+           "v": "gv",
+           "t": "65"
+          },
+          {
+           "v": "",
+           "t": "."
+          },
+          {
+           "v": "xa",
+           "t": "65535"
+          },
+          {
+           "v": "",
+           "t": "\nTry running with "
+          },
+          {
+           "v": "ok",
+           "t": "'--enable-preview'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "65",
+           "nghia": "Biên dịch cho Java 21."
+          },
+          {
+           "v": "xa",
+           "t": "65535",
+           "nghia": "Con dấu \"bản xem thử\". Chỉ đúng bản JDK này mới chạy, và phải bật cờ."
+          },
+          {
+           "v": "ok",
+           "t": "'--enable-preview'",
+           "nghia": "Tự nói luôn cách mở."
+          }
+         ]
+        },
+        {
+         "ten": "Incubator",
+         "mau": [
+          {
+           "v": "",
+           "t": "error: package "
+          },
+          {
+           "v": "tu",
+           "t": "jdk.incubator.vector"
+          },
+          {
+           "v": "",
+           "t": " is not visible\n"
+          },
+          {
+           "v": "ok",
+           "t": "WARNING"
+          },
+          {
+           "v": "",
+           "t": ": Using incubator modules: jdk.incubator.vector"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "jdk.incubator.vector",
+           "nghia": "Nằm trong một module riêng, phải xin thêm."
+          },
+          {
+           "v": "ok",
+           "t": "WARNING",
+           "nghia": "Dùng được, nhưng API có thể đổi tên ở bản sau."
+          }
+         ]
+        },
+        {
+         "ten": "Mới và tiện",
+         "mau": [
+          {
+           "v": "",
+           "t": "NPE message = Cannot invoke \"String.toLowerCase()\" because \"<local6>.khachHang.email\" is "
+          },
+          {
+           "v": "ok",
+           "t": "null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "null",
+           "nghia": "Từ Java 15, lỗi null chỉ đúng biến nào. Không phải viết thêm dòng nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Biên dịch cho bản cũ hơn",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Phiên bản ghi trong tệp class",
+       "moTa": "JDK 21 vẫn biên dịch được cho máy chủ còn chạy Java cũ.",
+       "nhom": [
+        {
+         "ten": "--release 8",
+         "ghiChu": "Java 8",
+         "so": 52
+        },
+        {
+         "ten": "--release 11",
+         "ghiChu": "Java 11",
+         "so": 55
+        },
+        {
+         "ten": "--release 21",
+         "ghiChu": "Java 21",
+         "so": 65
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dự án mới nên chọn bản nào?",
+      "dapAn": [
+       "Bản mới nhất, bất kể loại",
+       "Bản LTS mới mà thư viện đã hỗ trợ",
+       "Java 8"
+      ],
+      "dung": 1,
+      "vi": "Bản thường chỉ được vá trong sáu tháng."
+     },
+     {
+      "hoi": "Vì sao không đưa code preview lên máy thật?",
+      "dapAn": [
+       "Vì chậm",
+       "Nâng JDK là tệp class cũ không chạy nữa",
+       "Vì phải trả phí"
+      ],
+      "dung": 1,
+      "vi": "Cú pháp cũng có thể đổi."
+     },
+     {
+      "hoi": "Muốn biết một JEP đã chính thức ở bản nào, xem đâu?",
+      "dapAn": [
+       "Blog",
+       "Trang dự án của bản JDK đó trên openjdk.org",
+       "Hỏi AI"
+      ],
+      "dung": 1,
+      "vi": "Danh sách JEP của từng bản có ghi rõ preview hay không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Which Java has this feature? Do not guess by year. There are three labels, final, preview and incubator, and each is blocked at a different door.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three doors",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Preview",
+         "mau": [
+          {
+           "v": "",
+           "t": "class file version "
+          },
+          {
+           "v": "gv",
+           "t": "65"
+          },
+          {
+           "v": "",
+           "t": "."
+          },
+          {
+           "v": "xa",
+           "t": "65535"
+          },
+          {
+           "v": "",
+           "t": "\nTry running with "
+          },
+          {
+           "v": "ok",
+           "t": "'--enable-preview'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "65",
+           "nghia": "Compiled for Java 21."
+          },
+          {
+           "v": "xa",
+           "t": "65535",
+           "nghia": "The \"preview\" stamp. Only this exact JDK runs it, and only with the flag."
+          },
+          {
+           "v": "ok",
+           "t": "'--enable-preview'",
+           "nghia": "It tells you how to open it."
+          }
+         ]
+        },
+        {
+         "ten": "Incubator",
+         "mau": [
+          {
+           "v": "",
+           "t": "error: package "
+          },
+          {
+           "v": "tu",
+           "t": "jdk.incubator.vector"
+          },
+          {
+           "v": "",
+           "t": " is not visible\n"
+          },
+          {
+           "v": "ok",
+           "t": "WARNING"
+          },
+          {
+           "v": "",
+           "t": ": Using incubator modules: jdk.incubator.vector"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "jdk.incubator.vector",
+           "nghia": "It lives in its own module, which you must ask for."
+          },
+          {
+           "v": "ok",
+           "t": "WARNING",
+           "nghia": "It works, but the API may be renamed in the next release."
+          }
+         ]
+        },
+        {
+         "ten": "New and handy",
+         "mau": [
+          {
+           "v": "",
+           "t": "NPE message = Cannot invoke \"String.toLowerCase()\" because \"<local6>.khachHang.email\" is "
+          },
+          {
+           "v": "ok",
+           "t": "null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "null",
+           "nghia": "Since Java 15 the null error names the exact variable. You write nothing extra."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Compile for an older release",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Version written in the class file",
+       "moTa": "JDK 21 can still compile for a server on an older Java.",
+       "nhom": [
+        {
+         "ten": "--release 8",
+         "ghiChu": "Java 8",
+         "so": 52
+        },
+        {
+         "ten": "--release 11",
+         "ghiChu": "Java 11",
+         "so": 55
+        },
+        {
+         "ten": "--release 21",
+         "ghiChu": "Java 21",
+         "so": 65
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which release for a new project?",
+      "dapAn": [
+       "The newest, whatever it is",
+       "A recent LTS your libraries support",
+       "Java 8"
+      ],
+      "dung": 1,
+      "vi": "Non-LTS releases get fixes for only six months."
+     },
+     {
+      "hoi": "Why keep preview code out of production?",
+      "dapAn": [
+       "It is slow",
+       "Upgrade the JDK and the old class files stop running",
+       "It costs money"
+      ],
+      "dung": 1,
+      "vi": "The syntax may change as well."
+     },
+     {
+      "hoi": "Where do you see in which release a JEP became final?",
+      "dapAn": [
+       "A blog",
+       "That release's project page on openjdk.org",
+       "Ask an AI"
+      ],
+      "dung": 1,
+      "vi": "Each release lists its JEPs and says which are previews."
+     }
+    ]
+   }
+  },
+  "jvc-7-2-jpms-module": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lớp để `public` mà nơi khác import vẫn báo không thấy. Từ Java 9, `public` chỉ còn nghĩa là công khai trong nhà. Muốn ra ngoài phải khai ở cổng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai cánh cổng khác nhau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "exports",
+         "mau": [
+          {
+           "v": "",
+           "t": "error: package "
+          },
+          {
+           "v": "xa",
+           "t": "ct.cache.internal"
+          },
+          {
+           "v": "",
+           "t": " is not visible\n(package ct.cache.internal is declared in module "
+          },
+          {
+           "v": "tu",
+           "t": "ct.cache.api"
+          },
+          {
+           "v": "",
+           "t": ", which "
+          },
+          {
+           "v": "ca",
+           "t": "does not export it"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ct.cache.internal",
+           "nghia": "Gói nội bộ."
+          },
+          {
+           "v": "ca",
+           "t": "does not export it",
+           "nghia": "Chủ nhà không khai `exports`, nên không biên dịch được."
+          }
+         ]
+        },
+        {
+         "ten": "opens",
+         "mau": [
+          {
+           "v": "",
+           "t": "Reflect CacheEntry.version ("
+          },
+          {
+           "v": "ok",
+           "t": "opens"
+          },
+          {
+           "v": "",
+           "t": ") = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nReflect InternalSigningKey bi chan -> "
+          },
+          {
+           "v": "xa",
+           "t": "Unable to make field private final java.lang.String"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "opens",
+           "nghia": "Cho phép reflection đọc trường private. Jackson và Hibernate cần cái này."
+          },
+          {
+           "v": "xa",
+           "t": "Unable to make field private final java.lang.String",
+           "nghia": "Không khai thì reflection cũng bị chặn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chỉ mang theo thứ cần dùng",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Dung lượng, MB",
+       "moTa": "`jlink` dựng một bản Java chỉ gồm các module bạn dùng.",
+       "nhom": [
+        {
+         "ten": "Full JDK 21.0.9",
+         "ghiChu": "cả bộ",
+         "so": 331
+        },
+        {
+         "ten": "jlink minimal JRE",
+         "ghiChu": "vừa đủ",
+         "so": 28
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "App Spring Boot thường có cần tự viết `module-info.java` không?",
+      "dapAn": [
+       "Bắt buộc",
+       "Không, nó chạy trên classpath",
+       "Chỉ trên Linux"
+      ],
+      "dung": 1,
+      "vi": "Nhưng bạn vẫn sẽ gặp lỗi module của JDK, nên cần đọc được."
+     },
+     {
+      "hoi": "Thư viện cũ đòi đọc ruột JDK. Chữa tạm bằng gì?",
+      "dapAn": [
+       "`--add-opens`",
+       "`--release 8`",
+       "`-Xmx`"
+      ],
+      "dung": 0,
+      "vi": "Ghi lại lý do, rồi nâng thư viện sớm."
+     },
+     {
+      "hoi": "Một gói nằm ở hai module thì sao?",
+      "dapAn": [
+       "Gộp lại",
+       "Không khởi động được",
+       "Lấy module đầu"
+      ],
+      "dung": 1,
+      "vi": "Lỗi này gọi là split package."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A class is `public` and importing it still fails. Since Java 9 `public` only means public inside the house. To let it out you declare it at the gate.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two different gates",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "exports",
+         "mau": [
+          {
+           "v": "",
+           "t": "error: package "
+          },
+          {
+           "v": "xa",
+           "t": "ct.cache.internal"
+          },
+          {
+           "v": "",
+           "t": " is not visible\n(package ct.cache.internal is declared in module "
+          },
+          {
+           "v": "tu",
+           "t": "ct.cache.api"
+          },
+          {
+           "v": "",
+           "t": ", which "
+          },
+          {
+           "v": "ca",
+           "t": "does not export it"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ct.cache.internal",
+           "nghia": "An internal package."
+          },
+          {
+           "v": "ca",
+           "t": "does not export it",
+           "nghia": "The owner has no `exports` line for it, so it will not compile."
+          }
+         ]
+        },
+        {
+         "ten": "opens",
+         "mau": [
+          {
+           "v": "",
+           "t": "Reflect CacheEntry.version ("
+          },
+          {
+           "v": "ok",
+           "t": "opens"
+          },
+          {
+           "v": "",
+           "t": ") = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nReflect InternalSigningKey blocked -> "
+          },
+          {
+           "v": "xa",
+           "t": "Unable to make field private final java.lang.String"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "opens",
+           "nghia": "Lets reflection read private fields. Jackson and Hibernate need it."
+          },
+          {
+           "v": "xa",
+           "t": "Unable to make field private final java.lang.String",
+           "nghia": "Without it, reflection is blocked too."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Pack only what you need",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Size in MB",
+       "moTa": "`jlink` builds a Java with only the modules you use.",
+       "nhom": [
+        {
+         "ten": "Full JDK 21.0.9",
+         "ghiChu": "everything",
+         "so": 331
+        },
+        {
+         "ten": "jlink minimal JRE",
+         "ghiChu": "just enough",
+         "so": 28
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does an ordinary Spring Boot app need a `module-info.java`?",
+      "dapAn": [
+       "Yes",
+       "No, it runs on the classpath",
+       "Only on Linux"
+      ],
+      "dung": 1,
+      "vi": "You will still meet module errors from the JDK, so learn to read them."
+     },
+     {
+      "hoi": "An old library pokes into the JDK. What is the temporary fix?",
+      "dapAn": [
+       "`--add-opens`",
+       "`--release 8`",
+       "`-Xmx`"
+      ],
+      "dung": 0,
+      "vi": "Write down why, and upgrade the library soon."
+     },
+     {
+      "hoi": "What if one package sits in two modules?",
+      "dapAn": [
+       "They merge",
+       "It will not start",
+       "The first one wins"
+      ],
+      "dung": 1,
+      "vi": "This is called a split package."
+     }
+    ],
+    "dichTu": {
+     "Reflect InternalSigningKey blocked -> Unable to make field private final java.lang.String": "Reflect InternalSigningKey bi chan -> Unable to make field private final java.lang.String"
+    }
+   }
+  },
+  "jvc-9-4-dong-bo-hoa": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ngân hàng chỉ chịu 2 yêu cầu cùng lúc. Người thứ ba nên chờ mãi, hay được báo bận ngay? Một `Semaphore` với hạn chờ 80 mili giây trả lời gọn câu đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Giữ chỗ và nhả chỗ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Semaphore",
+         "mau": [
+          {
+           "v": "",
+           "t": "[order-1] "
+          },
+          {
+           "v": "ok",
+           "t": "PAID"
+          },
+          {
+           "v": "",
+           "t": " (active="
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ")\n[order-5] "
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED fast"
+          },
+          {
+           "v": "",
+           "t": " (bank busy, permits=0)\nSummary: succeeded=4, rejected=2, peakActive="
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " (limit=2), permitsAfter="
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Không bao giờ quá hai người cùng lúc."
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED fast",
+           "nghia": "Báo bận ngay, để khách còn thử lại."
+          },
+          {
+           "v": "ok",
+           "t": "2",
+           "nghia": "Xong việc thì đủ hai chỗ như ban đầu."
+          }
+         ]
+        },
+        {
+         "ten": "Nhả dư",
+         "mau": [
+          {
+           "v": "",
+           "t": "initial permits = "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\npermits after buggy release = "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " (silently inflated from 2 -> 3!)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "Đặt `acquire` trong `try` có `finally release`: chờ hụt cũng nhả, thế là tự nhiên thêm một chỗ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hàng đợi công bằng có giá",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để chuyển 400.000 món",
+       "moTa": "Công bằng là ai tới trước vào trước, và phải đánh thức đúng người.",
+       "nhom": [
+        {
+         "ten": "LinkedBlockingQueue",
+         "ghiChu": "hai khoá",
+         "so": 31
+        },
+        {
+         "ten": "ArrayBlockingQueue",
+         "ghiChu": "một khoá",
+         "so": 46
+        },
+        {
+         "ten": "fair=true",
+         "ghiChu": "công bằng",
+         "so": 2689
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chờ ba phần khởi động xong rồi mới mở cửa. Dùng gì?",
+      "dapAn": [
+       "`CountDownLatch`",
+       "`Semaphore`",
+       "`DelayQueue`"
+      ],
+      "dung": 0,
+      "vi": "Dùng một lần. Cần nhiều vòng thì `CyclicBarrier`."
+     },
+     {
+      "hoi": "LinkedBlockingQueue không ghi cỡ thì chứa được bao nhiêu?",
+      "dapAn": [
+       "1024",
+       "Hơn hai tỷ, tức là tới khi hết bộ nhớ",
+       "Bằng số luồng"
+      ],
+      "dung": 1,
+      "vi": "Luôn ghi cỡ."
+     },
+     {
+      "hoi": "Bốn người tiêu thụ, muốn dừng tất cả bằng \"viên thuốc\". Cần mấy viên?",
+      "dapAn": [
+       "Một",
+       "Bốn",
+       "Không cần"
+      ],
+      "dung": 1,
+      "vi": "Mỗi người nuốt một viên rồi nghỉ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The bank takes only 2 requests at a time. Should the third wait forever or hear \"busy\" at once? A `Semaphore` with an 80-millisecond limit settles it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Taking a place and giving it back",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Semaphore",
+         "mau": [
+          {
+           "v": "",
+           "t": "[order-1] "
+          },
+          {
+           "v": "ok",
+           "t": "PAID"
+          },
+          {
+           "v": "",
+           "t": " (active="
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ")\n[order-5] "
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED fast"
+          },
+          {
+           "v": "",
+           "t": " (bank busy, permits=0)\nSummary: succeeded=4, rejected=2, peakActive="
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " (limit=2), permitsAfter="
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Never more than two at once."
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED fast",
+           "nghia": "Told \"busy\" quickly, so the customer can retry."
+          },
+          {
+           "v": "ok",
+           "t": "2",
+           "nghia": "Two places again at the end, as at the start."
+          }
+         ]
+        },
+        {
+         "ten": "One release too many",
+         "mau": [
+          {
+           "v": "",
+           "t": "initial permits = "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\npermits after buggy release = "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " (silently inflated from 2 -> 3!)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "With `acquire` inside a `try` whose `finally` releases, a failed wait still gives one back, and a place appears from nowhere."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Fair queues have a price",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to hand over 400,000 items",
+       "moTa": "Fair means first come, first served, waking exactly the right thread.",
+       "nhom": [
+        {
+         "ten": "LinkedBlockingQueue",
+         "ghiChu": "two locks",
+         "so": 31
+        },
+        {
+         "ten": "ArrayBlockingQueue",
+         "ghiChu": "one lock",
+         "so": 46
+        },
+        {
+         "ten": "fair=true",
+         "ghiChu": "fair",
+         "so": 2689
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Wait for three parts to start, then open. What do you use?",
+      "dapAn": [
+       "`CountDownLatch`",
+       "`Semaphore`",
+       "`DelayQueue`"
+      ],
+      "dung": 0,
+      "vi": "It works once. For several rounds use `CyclicBarrier`."
+     },
+     {
+      "hoi": "A LinkedBlockingQueue without a size: how much does it hold?",
+      "dapAn": [
+       "1024",
+       "Over two billion, in other words until memory runs out",
+       "One per thread"
+      ],
+      "dung": 1,
+      "vi": "Always give it a size."
+     },
+     {
+      "hoi": "Four consumers, stopped with \"poison pills\". How many pills?",
+      "dapAn": [
+       "One",
+       "Four",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "Each one swallows a pill and stops."
+     }
+    ]
+   }
+  },
+  "jvc-9-5-threadlocal-scopedvalue": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Khách B đăng nhập mà thấy dữ liệu của khách A. Không ai hack cả. Luồng được dùng lại, và lần trước có người quên dọn `ThreadLocal`.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Dữ liệu người trước để lại",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Rò rỉ",
+         "mau": [
+          {
+           "v": "",
+           "t": "[Req-1 on "
+          },
+          {
+           "v": "tu",
+           "t": "http-worker-1"
+          },
+          {
+           "v": "",
+           "t": "] processing for tenant-acme/user-alice (throws before cleanup!)\n[Req-2 on "
+          },
+          {
+           "v": "tu",
+           "t": "http-worker-1"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "xa",
+           "t": "BUG! leaked tenant from previous request"
+          },
+          {
+           "v": "",
+           "t": " -> tenant-acme/user-alice\n[Req-4 on "
+          },
+          {
+           "v": "tu",
+           "t": "http-worker-1"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "ok",
+           "t": "SAFE!"
+          },
+          {
+           "v": "",
+           "t": " tenant is clean -> null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "http-worker-1",
+           "nghia": "Cùng một luồng phục vụ nhiều khách."
+          },
+          {
+           "v": "xa",
+           "t": "BUG! leaked tenant from previous request",
+           "nghia": "Yêu cầu 1 bị lỗi nên không kịp dọn. Yêu cầu 2 nhặt được đồ của người trước."
+          },
+          {
+           "v": "ok",
+           "t": "SAFE!",
+           "nghia": "Dọn trong `finally` thì dù lỗi vẫn sạch."
+          }
+         ]
+        },
+        {
+         "ten": "Luồng con",
+         "mau": [
+          {
+           "v": "",
+           "t": "[brokenPool pool-worker-1] expected=tenant-beta  | actual="
+          },
+          {
+           "v": "xa",
+           "t": "tenant-alpha (copied-at-spawn)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "tenant-alpha (copied-at-spawn)",
+           "nghia": "`InheritableThreadLocal` chỉ chép một lần lúc tạo luồng. Bể luồng tạo từ lâu rồi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đặt `ThreadLocal` thì phải nhớ gì?",
+      "dapAn": [
+       "Khai báo static",
+       "Gọi `remove()` trong `finally`",
+       "Đặt lại thành null"
+      ],
+      "dung": 1,
+      "vi": "Đặt null vẫn để lại một ô trong bảng của luồng."
+     },
+     {
+      "hoi": "Mã truy vết trong log biến mất khi sang luồng khác. Làm gì?",
+      "dapAn": [
+       "Chấp nhận",
+       "Chép MDC sang và dọn khi xong",
+       "Ghi log ít đi"
+      ],
+      "dung": 1,
+      "vi": "Bọc việc cần chạy trong một hàm lo hai bước đó."
+     },
+     {
+      "hoi": "Một triệu virtual thread, mỗi cái một `ThreadLocal` 4 KB. Vấn đề?",
+      "dapAn": [
+       "Không có",
+       "Tốn bộ nhớ theo số luồng, `ScopedValue` thì dùng chung một bản",
+       "Chạy chậm"
+      ],
+      "dung": 1,
+      "vi": "`ScopedValue` cũng tự hết hiệu lực khi ra khỏi khối."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Customer B logs in and sees customer A's data. Nobody hacked anything. Threads are reused, and last time someone forgot to clear a `ThreadLocal`.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What the last person left behind",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The leak",
+         "mau": [
+          {
+           "v": "",
+           "t": "[Req-1 on "
+          },
+          {
+           "v": "tu",
+           "t": "http-worker-1"
+          },
+          {
+           "v": "",
+           "t": "] processing for tenant-acme/user-alice (throws before cleanup!)\n[Req-2 on "
+          },
+          {
+           "v": "tu",
+           "t": "http-worker-1"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "xa",
+           "t": "BUG! leaked tenant from previous request"
+          },
+          {
+           "v": "",
+           "t": " -> tenant-acme/user-alice\n[Req-4 on "
+          },
+          {
+           "v": "tu",
+           "t": "http-worker-1"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "ok",
+           "t": "SAFE!"
+          },
+          {
+           "v": "",
+           "t": " tenant is clean -> null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "http-worker-1",
+           "nghia": "One thread serves many customers."
+          },
+          {
+           "v": "xa",
+           "t": "BUG! leaked tenant from previous request",
+           "nghia": "Request 1 failed before cleaning up, and request 2 picked up its belongings."
+          },
+          {
+           "v": "ok",
+           "t": "SAFE!",
+           "nghia": "Clean up in `finally` and even an error leaves nothing."
+          }
+         ]
+        },
+        {
+         "ten": "Child threads",
+         "mau": [
+          {
+           "v": "",
+           "t": "[brokenPool pool-worker-1] expected=tenant-beta  | actual="
+          },
+          {
+           "v": "xa",
+           "t": "tenant-alpha (copied-at-spawn)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "tenant-alpha (copied-at-spawn)",
+           "nghia": "`InheritableThreadLocal` copies once, when the thread is created. The pool created its threads long ago."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What must you remember when you set a `ThreadLocal`?",
+      "dapAn": [
+       "Make it static",
+       "Call `remove()` in `finally`",
+       "Set it to null"
+      ],
+      "dung": 1,
+      "vi": "Setting null still leaves an entry in the thread's table."
+     },
+     {
+      "hoi": "The trace id disappears when work moves to another thread. What do you do?",
+      "dapAn": [
+       "Accept it",
+       "Copy the MDC across and clear it afterwards",
+       "Log less"
+      ],
+      "dung": 1,
+      "vi": "Wrap the task in a function that does both steps."
+     },
+     {
+      "hoi": "A million virtual threads, each with a 4 KB `ThreadLocal`. The problem?",
+      "dapAn": [
+       "None",
+       "Memory grows with the threads, while `ScopedValue` shares one copy",
+       "It is slow"
+      ],
+      "dung": 1,
+      "vi": "`ScopedValue` also ends by itself when the block does."
+     }
+    ]
+   }
+  },
+  "jvc-10-1-deadlock-livelock": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "CPU 100% mà không việc nào xong. Không phải deadlock: hai luồng lịch sự nhường nhau mãi. Còn khi CPU gần 0 và mọi thứ đứng im thì mới là deadlock.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai đang giữ khoá của ai",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Deadlock",
+         "mau": [
+          {
+           "v": "",
+           "t": "sync-hn-to-hcm           state="
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "  ownedBy="
+          },
+          {
+           "v": "tu",
+           "t": "sync-hcm-to-hn"
+          },
+          {
+           "v": "",
+           "t": "\nsync-hcm-to-hn           state="
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "  ownedBy="
+          },
+          {
+           "v": "tu",
+           "t": "sync-hn-to-hcm"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Cả hai cùng đứng."
+          },
+          {
+           "v": "tu",
+           "t": "sync-hcm-to-hn",
+           "nghia": "Người này chờ khoá người kia giữ, và ngược lại. Một vòng khép kín."
+          }
+         ]
+        },
+        {
+         "ten": "Livelock",
+         "mau": [
+          {
+           "v": "",
+           "t": "Lockstep livelock   | rounds=50000 | completed=     "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " | wastedRetries="
+          },
+          {
+           "v": "xa",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "\nRandom yield        | rounds=50000 | completed= "
+          },
+          {
+           "v": "ok",
+           "t": "14215"
+          },
+          {
+           "v": "",
+           "t": " | wastedRetries= 57164"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "50.000 vòng, không xong việc nào."
+          },
+          {
+           "v": "ok",
+           "t": "14215",
+           "nghia": "Chỉ cần chờ một khoảng ngẫu nhiên là hết đối xứng, và việc chạy được."
+          }
+         ]
+        },
+        {
+         "ten": "Bể luồng tự khoá",
+         "mau": [
+          {
+           "v": "",
+           "t": "activeWorkers="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", queuedChildTasks="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\nfindDeadlockedThreads()="
+          },
+          {
+           "v": "gv",
+           "t": "null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Hai luồng đều chờ việc con, mà việc con đang xếp hàng chờ luồng."
+          },
+          {
+           "v": "gv",
+           "t": "null",
+           "nghia": "Công cụ không thấy gì vì ở đây không có khoá nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cách phòng deadlock đơn giản nhất?",
+      "dapAn": [
+       "Dùng ít luồng",
+       "Luôn khoá theo cùng một thứ tự",
+       "Khởi động lại mỗi đêm"
+      ],
+      "dung": 1,
+      "vi": "Ví dụ khoá tài khoản có id nhỏ trước."
+     },
+     {
+      "hoi": "Việc cha gửi việc con vào cùng một bể rồi ngồi chờ. Rủi ro?",
+      "dapAn": [
+       "Chậm chút",
+       "Bể đầy việc cha thì không ai chạy việc con",
+       "Không có"
+      ],
+      "dung": 1,
+      "vi": "Tách hai bể, hoặc đừng chờ."
+     },
+     {
+      "hoi": "Chụp thread dump mấy lần, cách nhau vài giây để làm gì?",
+      "dapAn": [
+       "Cho chắc có tệp",
+       "Để biết luồng nào đứng yên một chỗ",
+       "Để dọn bộ nhớ"
+      ],
+      "dung": 1,
+      "vi": "Một tấm ảnh không cho biết ai đang chạy."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "CPU at 100% and nothing gets done. That is not a deadlock: two polite threads keep stepping aside for each other. A deadlock is when the CPU is near zero and everything stands still.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who holds whose lock",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Deadlock",
+         "mau": [
+          {
+           "v": "",
+           "t": "sync-hn-to-hcm           state="
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "  ownedBy="
+          },
+          {
+           "v": "tu",
+           "t": "sync-hcm-to-hn"
+          },
+          {
+           "v": "",
+           "t": "\nsync-hcm-to-hn           state="
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "  ownedBy="
+          },
+          {
+           "v": "tu",
+           "t": "sync-hn-to-hcm"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Both are stuck."
+          },
+          {
+           "v": "tu",
+           "t": "sync-hcm-to-hn",
+           "nghia": "Each waits for the lock the other holds. A closed circle."
+          }
+         ]
+        },
+        {
+         "ten": "Livelock",
+         "mau": [
+          {
+           "v": "",
+           "t": "Lockstep livelock   | rounds=50000 | completed=     "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " | wastedRetries="
+          },
+          {
+           "v": "xa",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "\nRandom yield        | rounds=50000 | completed= "
+          },
+          {
+           "v": "ok",
+           "t": "14215"
+          },
+          {
+           "v": "",
+           "t": " | wastedRetries= 57164"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "50,000 rounds and not one job done."
+          },
+          {
+           "v": "ok",
+           "t": "14215",
+           "nghia": "A random pause breaks the symmetry and work gets done."
+          }
+         ]
+        },
+        {
+         "ten": "A pool that locks itself",
+         "mau": [
+          {
+           "v": "",
+           "t": "activeWorkers="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", queuedChildTasks="
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\nfindDeadlockedThreads()="
+          },
+          {
+           "v": "gv",
+           "t": "null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Both threads wait for child jobs, and the child jobs wait for a thread."
+          },
+          {
+           "v": "gv",
+           "t": "null",
+           "nghia": "The tool sees nothing, because no lock is involved."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is the simplest way to avoid deadlock?",
+      "dapAn": [
+       "Fewer threads",
+       "Always take locks in the same order",
+       "Restart nightly"
+      ],
+      "dung": 1,
+      "vi": "For example, lock the account with the smaller id first."
+     },
+     {
+      "hoi": "A parent job submits a child to the same pool and waits. The risk?",
+      "dapAn": [
+       "A little slower",
+       "If parents fill the pool, nobody runs the children",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "Use two pools, or do not wait."
+     },
+     {
+      "hoi": "Why take several thread dumps a few seconds apart?",
+      "dapAn": [
+       "In case one is lost",
+       "To see which threads never move",
+       "To free memory"
+      ],
+      "dung": 1,
+      "vi": "One picture does not show who is moving."
+     }
+    ]
+   }
+  },
+  "jvc-10-2-virtual-thread-ben-trong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bỏ virtual thread vào một bể 4 luồng cố định, và lời gọi 15 mili giây thành nửa giây. Virtual thread rẻ, nên không cần dùng lại. Thứ cần giới hạn là việc, không phải luồng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Nhảy từ luồng này sang luồng khác",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đổi chỗ",
+         "mau": [
+          {
+           "v": "",
+           "t": "vt#0 (tid=32) got=msg-0 carriers=["
+          },
+          {
+           "v": "tu",
+           "t": "ForkJoinPool-1-worker-1"
+          },
+          {
+           "v": "",
+           "t": " -> "
+          },
+          {
+           "v": "ca",
+           "t": "ForkJoinPool-1-worker-5"
+          },
+          {
+           "v": "",
+           "t": " -> ForkJoinPool-1-worker-5 -> "
+          },
+          {
+           "v": "ok",
+           "t": "ForkJoinPool-1-worker-2"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "ForkJoinPool-1-worker-1",
+           "nghia": "Bắt đầu trên luồng thật này."
+          },
+          {
+           "v": "ca",
+           "t": "ForkJoinPool-1-worker-5",
+           "nghia": "Ngủ dậy thì chạy tiếp trên luồng khác. Code của bạn không hay biết."
+          }
+         ]
+        },
+        {
+         "ten": "Bị ghim",
+         "mau": [
+          {
+           "v": "",
+           "t": "runnable@ForkJoinPool-1-worker-1 reason:"
+          },
+          {
+           "v": "xa",
+           "t": "MONITOR"
+          },
+          {
+           "v": "",
+           "t": "\nCase B (6x sleep 60ms inside synchronized, 2 carriers)  = "
+          },
+          {
+           "v": "xa",
+           "t": "211 ms"
+          },
+          {
+           "v": "",
+           "t": "\nCase C (6x sleep 60ms inside ReentrantLock, 2 carriers) = "
+          },
+          {
+           "v": "ok",
+           "t": "70 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "MONITOR",
+           "nghia": "Đang ở trong `synchronized` nên không rời luồng thật được (Java 21)."
+          },
+          {
+           "v": "ok",
+           "t": "70 ms",
+           "nghia": "Với `ReentrantLock` thì nhường chỗ khi chờ."
+          }
+         ]
+        },
+        {
+         "ten": "Giữ kết nối quá lâu",
+         "mau": [
+          {
+           "v": "",
+           "t": "Before fix (HTTP inside DB tx, pool=10, timeout=250ms): ok="
+          },
+          {
+           "v": "xa",
+           "t": "20/80"
+          },
+          {
+           "v": "",
+           "t": "\nAfter fix  (HTTP outside tx + Semaphore(20), pool=10):  ok="
+          },
+          {
+           "v": "ok",
+           "t": "80/80"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "20/80",
+           "nghia": "Gọi HTTP trong lúc đang giữ kết nối cơ sở dữ liệu: 60 người hết giờ chờ."
+          },
+          {
+           "v": "ok",
+           "t": "80/80",
+           "nghia": "Đưa HTTP ra ngoài giao dịch là đủ chỗ cho mọi người."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn chỉ 20 lời gọi cùng lúc tới một dịch vụ yếu?",
+      "dapAn": [
+       "Bể 20 virtual thread",
+       "`Semaphore` 20 suất",
+       "Tăng RAM"
+      ],
+      "dung": 1,
+      "vi": "Mỗi việc một luồng, còn số suất thì giới hạn riêng."
+     },
+     {
+      "hoi": "Vòng lặp tính toán dài trong virtual thread ảnh hưởng gì?",
+      "dapAn": [
+       "Không gì",
+       "Chiếm luôn luồng thật, người khác phải chờ",
+       "Tự nhường"
+      ],
+      "dung": 1,
+      "vi": "Virtual thread chỉ nhường khi ngồi chờ."
+     },
+     {
+      "hoi": "`jstack` không thấy virtual thread. Xem bằng gì?",
+      "dapAn": [
+       "Không xem được",
+       "`jcmd` với lệnh dump ra tệp",
+       "`ps`"
+      ],
+      "dung": 1,
+      "vi": "Bản JSON còn cho thấy việc nào là con của việc nào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Put virtual threads in a fixed pool of 4 and a 15-millisecond call takes half a second. They are cheap, so do not reuse them. Limit the work, not the threads.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Hopping between real threads",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Moving",
+         "mau": [
+          {
+           "v": "",
+           "t": "vt#0 (tid=32) got=msg-0 carriers=["
+          },
+          {
+           "v": "tu",
+           "t": "ForkJoinPool-1-worker-1"
+          },
+          {
+           "v": "",
+           "t": " -> "
+          },
+          {
+           "v": "ca",
+           "t": "ForkJoinPool-1-worker-5"
+          },
+          {
+           "v": "",
+           "t": " -> ForkJoinPool-1-worker-5 -> "
+          },
+          {
+           "v": "ok",
+           "t": "ForkJoinPool-1-worker-2"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "ForkJoinPool-1-worker-1",
+           "nghia": "It starts on this real thread."
+          },
+          {
+           "v": "ca",
+           "t": "ForkJoinPool-1-worker-5",
+           "nghia": "After a sleep it carries on elsewhere. Your code never notices."
+          }
+         ]
+        },
+        {
+         "ten": "Pinned",
+         "mau": [
+          {
+           "v": "",
+           "t": "runnable@ForkJoinPool-1-worker-1 reason:"
+          },
+          {
+           "v": "xa",
+           "t": "MONITOR"
+          },
+          {
+           "v": "",
+           "t": "\nCase B (6x sleep 60ms inside synchronized, 2 carriers)  = "
+          },
+          {
+           "v": "xa",
+           "t": "211 ms"
+          },
+          {
+           "v": "",
+           "t": "\nCase C (6x sleep 60ms inside ReentrantLock, 2 carriers) = "
+          },
+          {
+           "v": "ok",
+           "t": "70 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "MONITOR",
+           "nghia": "Inside `synchronized` it cannot leave the real thread (Java 21)."
+          },
+          {
+           "v": "ok",
+           "t": "70 ms",
+           "nghia": "With `ReentrantLock` it steps aside while waiting."
+          }
+         ]
+        },
+        {
+         "ten": "Holding a connection too long",
+         "mau": [
+          {
+           "v": "",
+           "t": "Before fix (HTTP inside DB tx, pool=10, timeout=250ms): ok="
+          },
+          {
+           "v": "xa",
+           "t": "20/80"
+          },
+          {
+           "v": "",
+           "t": "\nAfter fix  (HTTP outside tx + Semaphore(20), pool=10):  ok="
+          },
+          {
+           "v": "ok",
+           "t": "80/80"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "20/80",
+           "nghia": "Calling HTTP while holding a database connection: 60 requests time out."
+          },
+          {
+           "v": "ok",
+           "t": "80/80",
+           "nghia": "Move the HTTP call out of the transaction and there is room for all."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You want at most 20 calls at once to a weak service?",
+      "dapAn": [
+       "A pool of 20 virtual threads",
+       "A `Semaphore` with 20 permits",
+       "More RAM"
+      ],
+      "dung": 1,
+      "vi": "One thread per task, with the limit kept separately."
+     },
+     {
+      "hoi": "What does a long calculation inside a virtual thread do?",
+      "dapAn": [
+       "Nothing",
+       "It keeps the real thread and others wait",
+       "It yields by itself"
+      ],
+      "dung": 1,
+      "vi": "They only step aside when they wait."
+     },
+     {
+      "hoi": "`jstack` does not list virtual threads. What does?",
+      "dapAn": [
+       "Nothing",
+       "`jcmd` with the dump-to-file command",
+       "`ps`"
+      ],
+      "dung": 1,
+      "vi": "The JSON form also shows which task belongs to which."
+     }
+    ]
+   }
+  },
+  "jvc-10-3-kiem-thu-dong-thoi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "200 lần chạy test, 200 lần xanh, và đoạn code vẫn sai. Các luồng chưa bao giờ thật sự chạy cùng lúc. Sửa cách bấm giờ xuất phát, 170 lần đỏ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Test xanh vì chưa đua",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cách xuất phát",
+         "mau": [
+          {
+           "v": "",
+           "t": "Naive threads, NO start gate (200 rounds):        failed=  "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "/200, maxGranted=1\nReady latch + volatile spin gate (200 rounds):    failed="
+          },
+          {
+           "v": "ok",
+           "t": "170"
+          },
+          {
+           "v": "",
+           "t": "/200, maxGranted="
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Luồng đầu chạy xong trước khi luồng sau kịp sinh ra."
+          },
+          {
+           "v": "ok",
+           "t": "170",
+           "nghia": "Mọi luồng chờ sẵn ở vạch rồi cùng lao đi. Lỗi hiện ra."
+          },
+          {
+           "v": "gv",
+           "t": "8",
+           "nghia": "Chỉ được cấp 1 mà có lúc cả 8 cùng được."
+          }
+         ]
+        },
+        {
+         "ten": "Test nuốt lỗi",
+         "mau": [
+          {
+           "v": "",
+           "t": "Worker threw AssertionError -> main thread "
+          },
+          {
+           "v": "xa",
+           "t": "still GREEN"
+          },
+          {
+           "v": "",
+           "t": " (failure lost!)\nCapturing worker Throwable on main -> "
+          },
+          {
+           "v": "ok",
+           "t": "CAUGHT"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "still GREEN",
+           "nghia": "Lỗi ở luồng con thì JUnit không thấy."
+          },
+          {
+           "v": "ok",
+           "t": "CAUGHT",
+           "nghia": "Phải mang lỗi về luồng chính rồi ném lại."
+          }
+         ]
+        },
+        {
+         "ten": "Chỉ hỏng khi nóng",
+         "mau": [
+          {
+           "v": "",
+           "t": "plainStop      -> "
+          },
+          {
+           "v": "xa",
+           "t": "HUNG"
+          },
+          {
+           "v": "",
+           "t": " (worker still alive after 464 ms; JIT hoisted plain field read)\nvolatileStop   -> "
+          },
+          {
+           "v": "ok",
+           "t": "STOPPED"
+          },
+          {
+           "v": "",
+           "t": " cleanly in 53 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "HUNG",
+           "nghia": "Sau khi JIT tối ưu, vòng lặp không đọc lại cờ nữa."
+          },
+          {
+           "v": "ok",
+           "t": "STOPPED",
+           "nghia": "`volatile` buộc nó đọc lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Test đồng thời xanh thì kết luận được gì?",
+      "dapAn": [
+       "Code đúng",
+       "Chưa bắt được lỗi trong những lần chạy đó",
+       "Máy đủ mạnh"
+      ],
+      "dung": 1,
+      "vi": "Muốn chắc hơn thì dùng jcstress."
+     },
+     {
+      "hoi": "Hai biến của hai luồng nằm cạnh nhau thì sao lại chậm?",
+      "dapAn": [
+       "Vì khoá",
+       "Chung một dòng cache của CPU nên cứ giành nhau",
+       "Vì GC"
+      ],
+      "dung": 1,
+      "vi": "Tách xa ra là nhanh hẳn."
+     },
+     {
+      "hoi": "Dùng `Thread.sleep` để canh thứ tự trong test có ổn không?",
+      "dapAn": [
+       "Ổn",
+       "Không, máy bận là test lúc xanh lúc đỏ",
+       "Chỉ khi ngủ lâu"
+      ],
+      "dung": 1,
+      "vi": "Dùng latch để chờ đúng sự kiện."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "200 test runs, 200 green, and the code is still wrong. The threads never truly ran together. Fix the starting gun and 170 turn red.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Green because there was no race",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The start",
+         "mau": [
+          {
+           "v": "",
+           "t": "Naive threads, NO start gate (200 rounds):        failed=  "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "/200, maxGranted=1\nReady latch + volatile spin gate (200 rounds):    failed="
+          },
+          {
+           "v": "ok",
+           "t": "170"
+          },
+          {
+           "v": "",
+           "t": "/200, maxGranted="
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "The first thread finished before the next was born."
+          },
+          {
+           "v": "ok",
+           "t": "170",
+           "nghia": "All threads wait at the line and go together. The bug appears."
+          },
+          {
+           "v": "gv",
+           "t": "8",
+           "nghia": "Only 1 should be granted, and sometimes all 8 were."
+          }
+         ]
+        },
+        {
+         "ten": "A test that hides errors",
+         "mau": [
+          {
+           "v": "",
+           "t": "Worker threw AssertionError -> main thread "
+          },
+          {
+           "v": "xa",
+           "t": "still GREEN"
+          },
+          {
+           "v": "",
+           "t": " (failure lost!)\nCapturing worker Throwable on main -> "
+          },
+          {
+           "v": "ok",
+           "t": "CAUGHT"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "still GREEN",
+           "nghia": "JUnit does not see an error in another thread."
+          },
+          {
+           "v": "ok",
+           "t": "CAUGHT",
+           "nghia": "Bring it back to the main thread and rethrow."
+          }
+         ]
+        },
+        {
+         "ten": "Only broken when hot",
+         "mau": [
+          {
+           "v": "",
+           "t": "plainStop      -> "
+          },
+          {
+           "v": "xa",
+           "t": "HUNG"
+          },
+          {
+           "v": "",
+           "t": " (worker still alive after 464 ms; JIT hoisted plain field read)\nvolatileStop   -> "
+          },
+          {
+           "v": "ok",
+           "t": "STOPPED"
+          },
+          {
+           "v": "",
+           "t": " cleanly in 53 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "HUNG",
+           "nghia": "Once optimised by the JIT, the loop never reads the flag again."
+          },
+          {
+           "v": "ok",
+           "t": "STOPPED",
+           "nghia": "`volatile` forces it to look again."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A concurrency test is green. What does that prove?",
+      "dapAn": [
+       "The code is right",
+       "No bug was caught in those runs",
+       "The machine is fast"
+      ],
+      "dung": 1,
+      "vi": "For more certainty, use jcstress."
+     },
+     {
+      "hoi": "Two threads use two neighbouring variables. Why is that slow?",
+      "dapAn": [
+       "Locking",
+       "They share one CPU cache line and fight over it",
+       "The GC"
+      ],
+      "dung": 1,
+      "vi": "Move them apart and it speeds up a lot."
+     },
+     {
+      "hoi": "Is `Thread.sleep` a good way to order steps in a test?",
+      "dapAn": [
+       "Yes",
+       "No, on a busy machine it turns flaky",
+       "Only with long sleeps"
+      ],
+      "dung": 1,
+      "vi": "Use a latch and wait for the event itself."
+     }
+    ]
+   }
+  },
+  "jvc-12-1-do-hieu-nang-dung": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "10 triệu vòng lặp trong 0,0004 mili giây. Máy bạn không nhanh vậy. JVM thấy không ai dùng kết quả nên đã xoá cả vòng lặp, và bạn đang đo một khoảng trống.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đo một thứ đã bị xoá",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Vòng 1 và vòng 4",
+         "mau": [
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "tu",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "gv",
+           "t": "38.6233"
+          },
+          {
+           "v": "",
+           "t": " |        62.5395 |       "
+          },
+          {
+           "v": "ok",
+           "t": "44.5792"
+          },
+          {
+           "v": "",
+           "t": " |           4.46\n    "
+          },
+          {
+           "v": "tu",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "xa",
+           "t": "0.0004"
+          },
+          {
+           "v": "",
+           "t": " |         0.0003 |       "
+          },
+          {
+           "v": "ok",
+           "t": "42.9275"
+          },
+          {
+           "v": "",
+           "t": " |           4.29"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "38.6233",
+           "nghia": "Vòng đầu: chưa tối ưu, có chạy thật."
+          },
+          {
+           "v": "xa",
+           "t": "0.0004",
+           "nghia": "Vòng 4: vòng lặp vô ích đã bị xoá."
+          },
+          {
+           "v": "ok",
+           "t": "42.9275",
+           "nghia": "Bản có dùng kết quả thì vẫn tốn như cũ. Đây mới là con số thật."
+          }
+         ]
+        },
+        {
+         "ten": "Trung bình nói dối",
+         "mau": [
+          {
+           "v": "",
+           "t": "mean =  "
+          },
+          {
+           "v": "gv",
+           "t": "4.46 ms"
+          },
+          {
+           "v": "",
+           "t": " | p50 =  "
+          },
+          {
+           "v": "ok",
+           "t": "1.50 ms"
+          },
+          {
+           "v": "",
+           "t": " | p95 =  1.97 ms | p99 = "
+          },
+          {
+           "v": "xa",
+           "t": "157.55 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "4.46 ms",
+           "nghia": "Không ai thật sự phải chờ từng này."
+          },
+          {
+           "v": "ok",
+           "t": "1.50 ms",
+           "nghia": "Một nửa số người nhanh hơn mức này."
+          },
+          {
+           "v": "xa",
+           "t": "157.55 ms",
+           "nghia": "Một trong trăm người chờ lâu gấp trăm lần."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng mã, đo sau khi thứ khác đã chạy",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Nano giây mỗi phép",
+       "moTa": "JIT đã học rằng có nhiều lớp đi qua chỗ này nên không dám tối ưu mạnh nữa.",
+       "nhom": [
+        {
+         "ten": "Fresh JVM",
+         "ghiChu": "JVM mới",
+         "so": 0.86
+        },
+        {
+         "ten": "Polluted JVM",
+         "ghiChu": "JVM đã chạy việc khác",
+         "so": 2.89
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao nên dùng JMH thay cho tự viết vòng lặp?",
+      "dapAn": [
+       "Vì ngắn hơn",
+       "Nó lo làm nóng, chống xoá mã và chạy JVM riêng",
+       "Vì bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "Mỗi thứ đó đều đã làm sai một phép đo trong bài này."
+     },
+     {
+      "hoi": "Đồng nghiệp báo \"nhanh hơn 1%\". Hỏi gì?",
+      "dapAn": [
+       "Máy gì",
+       "Dao động giữa các lần đo là bao nhiêu",
+       "Bao giờ deploy"
+      ],
+      "dung": 1,
+      "vi": "Chênh lệch nhỏ hơn độ dao động thì chưa nói lên gì."
+     },
+     {
+      "hoi": "Trang gọi 100 dịch vụ, mỗi cái 1% bị chậm. Bao nhiêu trang bị chậm?",
+      "dapAn": [
+       "1%",
+       "Hơn một nửa",
+       "Không trang nào"
+      ],
+      "dung": 1,
+      "vi": "Chỉ cần một cái chậm là cả trang chậm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "10 million iterations in 0.0004 milliseconds. Your machine is not that fast. The JVM saw nobody using the result and deleted the loop, so you are timing nothing.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Timing something that is gone",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Rounds 1 and 4",
+         "mau": [
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "tu",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "gv",
+           "t": "38.6233"
+          },
+          {
+           "v": "",
+           "t": " |        62.5395 |       "
+          },
+          {
+           "v": "ok",
+           "t": "44.5792"
+          },
+          {
+           "v": "",
+           "t": " |           4.46\n    "
+          },
+          {
+           "v": "tu",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "xa",
+           "t": "0.0004"
+          },
+          {
+           "v": "",
+           "t": " |         0.0003 |       "
+          },
+          {
+           "v": "ok",
+           "t": "42.9275"
+          },
+          {
+           "v": "",
+           "t": " |           4.29"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "38.6233",
+           "nghia": "Round one: not optimised, really running."
+          },
+          {
+           "v": "xa",
+           "t": "0.0004",
+           "nghia": "Round 4: the useless loop has been removed."
+          },
+          {
+           "v": "ok",
+           "t": "42.9275",
+           "nghia": "The version that uses its result still takes as long. This is the real number."
+          }
+         ]
+        },
+        {
+         "ten": "Averages lie",
+         "mau": [
+          {
+           "v": "",
+           "t": "mean =  "
+          },
+          {
+           "v": "gv",
+           "t": "4.46 ms"
+          },
+          {
+           "v": "",
+           "t": " | p50 =  "
+          },
+          {
+           "v": "ok",
+           "t": "1.50 ms"
+          },
+          {
+           "v": "",
+           "t": " | p95 =  1.97 ms | p99 = "
+          },
+          {
+           "v": "xa",
+           "t": "157.55 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "4.46 ms",
+           "nghia": "Nobody actually waits this long."
+          },
+          {
+           "v": "ok",
+           "t": "1.50 ms",
+           "nghia": "Half the people are faster than this."
+          },
+          {
+           "v": "xa",
+           "t": "157.55 ms",
+           "nghia": "One in a hundred waits a hundred times longer."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Same code, measured after something else ran",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Nanoseconds per operation",
+       "moTa": "The JIT learned that several classes pass through here, so it no longer dares to optimise as hard.",
+       "nhom": [
+        {
+         "ten": "Fresh JVM",
+         "ghiChu": "a new JVM",
+         "so": 0.86
+        },
+        {
+         "ten": "Polluted JVM",
+         "ghiChu": "one that ran other work",
+         "so": 2.89
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why JMH and not your own loop?",
+      "dapAn": [
+       "It is shorter",
+       "It handles warm-up, dead code and separate JVMs",
+       "It is required"
+      ],
+      "dung": 1,
+      "vi": "Each of those spoiled a measurement in this lesson."
+     },
+     {
+      "hoi": "A colleague reports \"1% faster\". What do you ask?",
+      "dapAn": [
+       "Which machine",
+       "How much the runs vary",
+       "When it ships"
+      ],
+      "dung": 1,
+      "vi": "A difference smaller than the noise says nothing."
+     },
+     {
+      "hoi": "A page calls 100 services and each is slow 1% of the time. How many pages are slow?",
+      "dapAn": [
+       "1%",
+       "More than half",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "One slow service is enough to slow the page."
+     }
+    ]
+   }
   }
  }
 }

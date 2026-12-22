@@ -82,6 +82,13 @@ def soat(vi, en, ct_vi, ct_en):
     if re.search(r'^(?:Here is|Sure|Translation)\b|^```', en.strip()): loi.append('có lời dẫn hoặc khung mã thừa')
     return loi
 
+def chu_lot(ds):
+    """Chữ Việt KHÔNG dấu còn sót ("ai", "khi", "xem") trong từng câu EN — dùng chung scripts/chu-viet-khong-dau.mjs với giáo trình."""
+    if not ds: return []
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chu-viet-khong-dau.mjs')
+    js = "import fs from 'node:fs'; const { chuVietLot } = await import(process.argv[1]); const d = JSON.parse(fs.readFileSync(0, 'utf8')); console.log(JSON.stringify(d.map((s) => s.split('\\n').flatMap((x) => chuVietLot(x)))));"
+    return json.loads(subprocess.run(['node', '--input-type=module', '-e', js, 'file://' + f], input=json.dumps(ds), capture_output=True, text=True, check=True).stdout)
+
 def doc(slug): return json.load(open(os.path.join(ND, slug + '.json'), encoding='utf-8'))
 def da_dich(slug):
     f = os.path.join(DICH, slug + '.json'); return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
@@ -92,7 +99,7 @@ def tach(a):
     os.makedirs(a.ra, exist_ok=True)
     tat = sorted(os.path.basename(f)[:-5] for f in glob.glob(ND + '/*.json'))
     ds = a.slug.split(',') if a.slug else [s for s in UU_TIEN if s in tat] + [s for s in tat if s not in UU_TIEN]
-    lo, n, dai, sl = [], 0, 0, len(glob.glob(a.ra + '/*.lo.json'))
+    lo, n, dai, sl = [], 0, 0, max([int(m[0]) for f in glob.glob(a.ra + '/*.json') if (m := re.match(r'\d+', os.path.basename(f)))] or [0])
     dang = {(m['slug'], m['khoa']) for f in glob.glob(a.ra + '/*.lo.json') for m in json.load(open(f))}
     def day():
         nonlocal lo, dai, sl
@@ -125,9 +132,9 @@ def tra_loi(t):
 
 def duyet(a):
     for f in sorted(glob.glob(a.ra + '/*.lo.json')):
-        t = f[:-8]; r = tra_loi(t)
+        t = f[:-8]; r = tra_loi(t); lot = dict(zip(r, chu_lot([re.sub(r'⟦\d+⟧', '`x`', x[0]) + '\n' + '\n'.join(x[1]) for x in r.values()])))
         for i, m in enumerate(json.load(open(f)), 1):
-            if i in r: yield t, i, m, r[i], soat(m['che'], r[i][0], m['ct'], r[i][1])
+            if i in r: yield t, i, m, r[i], soat(m['che'], r[i][0], m['ct'], r[i][1]) + ([f'chữ Việt không dấu: {lot[i][:6]}'] if lot[i] else [])
             else: yield t, i, m, None, ['chưa có']
 
 def chay(a):

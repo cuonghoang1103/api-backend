@@ -1,5 +1,6 @@
 'use client';
 
+import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -353,6 +354,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const t = CHU_KHOA[en ? 'en' : 'vi'];
   const c = CHU[en ? 'en' : 'vi'];
   const [course, setCourse] = useState<Course | null>(initialCourse);
+  useMoTaBaiEn(slug, course, setCourse, locale);
   const [reviews, setReviews] = useState<CourseReview[]>([]);
   const [moSoDo, setMoSoDo] = useState(false);
   const [loading, setLoading] = useState(!initialCourse);
@@ -592,8 +594,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const sapRaMat = Boolean((course as { comingSoon?: boolean }).comingSoon);
   const khungSRM = course as { soChuongDuKien?: number; soBaiDuKien?: number };
   const isCodeCourse = accessType === 'CODE';
-  const whatYouLearnList = tachGachDauDong(course.whatYouLearn);
-  const requirementsList = tachCauDai(tachGachDauDong(course.requirements));
+  const whatYouLearnList = tachGachDauDong(pickLang(course.whatYouLearn ?? '', locale));
+  const requirementsList = tachCauDai(tachGachDauDong(pickLang(course.requirements ?? '', locale)));
   const isAdminViewer = Boolean((course as any).isAdmin);
   const isAcademy = (course as { academyType?: string }).academyType === 'FPT' || course.semesterId != null;
 
@@ -1187,7 +1189,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
             {course.description && (
               <section aria-labelledby="mo-ta" className={`${s.the} rounded-2xl p-5 sm:p-6`}>
                 <h2 id="mo-ta" className="mb-4 font-heading text-xl font-bold text-[var(--k-ink)]">{t.moTa}</h2>
-                <CourseDescription html={course.description} />
+                <CourseDescription html={pickLang(course.description, locale)} />
               </section>
             )}
 

@@ -1,3 +1,4 @@
+import { ghepSongNguKhoa } from '@/lib/songNguKhoa';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
@@ -43,7 +44,7 @@ async function getCourse(slug: string): Promise<{ course: KhoaCongKhai | null; t
     const trangThai = trangThaiTuMa(res.status);
     if (trangThai !== 'co') return { course: null, trangThai };
     const json = await res.json();
-    return { course: json?.data ?? null, trangThai: json?.data ? 'co' : 'khong-ro' };
+    return { course: ghepSongNguKhoa(json?.data ?? null), trangThai: json?.data ? 'co' : 'khong-ro' };
   } catch {
     return { course: null, trangThai: 'khong-ro' };
   }

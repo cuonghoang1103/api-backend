@@ -26,12 +26,14 @@ export function xepKhoa(bai, chi = null) {
     const d = x.vi.dapAn; const neo = d.findIndex((t) => CUOI.test(t));
     x.duoc = neo < 0 ? [0, 1, 2] : neo === x.vi.dung ? [2] : [0, 1]; x.neo = neo;
   }
-  const dem = [0, 0, 0];
+  const dem = [0, 0, 0]; const trongBai = new Map();
   if (chi) for (const x of cau) if (!chi.includes(x.slug)) dem[x.vi.dung] += 1;
   for (const x of cau.filter((x) => !chi || chi.includes(x.slug)).sort((a, b) => a.duoc.length - b.duoc.length || (a.khoa < b.khoa ? -1 : 1))) {
     const lech = parseInt(x.khoa.slice(0, 6), 16);
-    const cho = [...x.duoc].sort((a, b) => dem[a] - dem[b] || ((a + lech) % 3) - ((b + lech) % 3))[0];
-    dem[cho] += 1;
+    // Trong một bài, ba câu nên rơi vào ba chỗ khác nhau: bấm một nút cho cả ba câu không được trúng hết.
+    const daDung = trongBai.get(x.slug) ?? trongBai.set(x.slug, [0, 0, 0]).get(x.slug);
+    const cho = [...x.duoc].sort((a, b) => daDung[a] - daDung[b] || dem[a] - dem[b] || ((a + lech) % 3) - ((b + lech) % 3))[0];
+    dem[cho] += 1; daDung[cho] += 1;
     // Hai phương án sai cũng xếp theo chữ chứ không theo chỗ cũ, để chạy lại không đổi.
     const sai = [0, 1, 2].filter((j) => j !== x.vi.dung).sort((a, b) => (a === x.neo ? 1 : b === x.neo ? -1 : bam(x.vi.dapAn[a]) < bam(x.vi.dapAn[b]) ? -1 : 1));
     const moi = [...sai]; moi.splice(cho, 0, x.vi.dung);

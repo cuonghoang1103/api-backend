@@ -562,11 +562,11 @@
      {
       "hoi": "Trang tổng quan cần người dùng, ghi chú và thẻ, ba thứ không phụ thuộc nhau. Nạp thế nào?",
       "dapAn": [
+       "Một `Promise.all` cho cả ba",
        "Ba lệnh `await` nối nhau cho dễ đọc",
-       "`Promise.race` để lấy cái nhanh nhất",
-       "Một `Promise.all` cho cả ba"
+       "`Promise.race` để lấy cái nhanh nhất"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Nhưng đừng bắn 5.000 truy vấn một lúc: song song nghĩa là vài cái một lần."
      }
     ]
@@ -729,11 +729,11 @@
      {
       "hoi": "A dashboard needs the user, the notes and the tags, none of which depends on another. How do you load them?",
       "dapAn": [
+       "One `Promise.all` for all three",
        "Three `await` lines in a row, easy to read",
-       "`Promise.race`, to take the fastest",
-       "One `Promise.all` for all three"
+       "`Promise.race`, to take the fastest"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "But do not fire 5,000 queries at once. Parallel means a handful at a time."
      }
     ]
@@ -850,10 +850,10 @@
       "hoi": "\"Node đơn luồng\" nghĩa chính xác là gì?",
       "dapAn": [
        "Mỗi yêu cầu được cấp một luồng riêng",
-       "JavaScript của bạn chạy trên một luồng",
-       "Cả tiến trình Node chỉ có đúng một luồng"
+       "Cả tiến trình Node chỉ có đúng một luồng",
+       "JavaScript của bạn chạy trên một luồng"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bên dưới, libuv còn một nhóm luồng, mặc định 4, lo việc tệp và một số phép mã hoá."
      },
      {
@@ -869,11 +869,11 @@
      {
       "hoi": "Việc nào hợp với một tiến trình Node nhất?",
       "dapAn": [
-       "Thay kích thước hàng nghìn ảnh trong một vòng lặp",
        "API chủ yếu chờ cơ sở dữ liệu",
+       "Thay kích thước hàng nghìn ảnh trong một vòng lặp",
        "Mã hoá video người dùng tải lên"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Hai việc kia vẫn làm được, nhưng phải đẩy ra khỏi luồng chính."
      }
     ]
@@ -987,10 +987,10 @@
       "hoi": "What does \"Node is single-threaded\" really mean?",
       "dapAn": [
        "Each request gets a thread of its own",
-       "Your JavaScript runs on one thread",
-       "The Node process has exactly one thread"
+       "The Node process has exactly one thread",
+       "Your JavaScript runs on one thread"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Underneath, libuv keeps a pool of threads, 4 by default, for files and some crypto."
      },
      {
@@ -1006,11 +1006,11 @@
      {
       "hoi": "Which job suits a single Node process best?",
       "dapAn": [
-       "Resizing thousands of images in a loop",
        "An API that mostly waits for a database",
+       "Resizing thousands of images in a loop",
        "Encoding all the videos that users upload"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The other two can be done as well, once they are moved off the main thread."
      }
     ]
@@ -1143,11 +1143,11 @@
      {
       "hoi": "Một `.then()` cứ tự xếp lại chính nó, không có điểm dừng. Chuyện gì xảy ra với các đồng hồ?",
       "dapAn": [
-       "Chúng không bao giờ được chạy",
        "Node báo lỗi tràn ngăn xếp rồi thoát",
-       "Chúng vẫn chạy, chỉ trễ đi vài mili giây"
+       "Chúng vẫn chạy, chỉ trễ đi vài mili giây",
+       "Chúng không bao giờ được chạy"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Mỗi lần là một lượt gọi mới nên ngăn xếp không đầy. CPU chạy hết cỡ, còn máy chủ thì câm lặng."
      },
      {
@@ -1287,11 +1287,11 @@
      {
       "hoi": "A `.then()` keeps scheduling itself, with no end. What happens to timers?",
       "dapAn": [
-       "They never get to run",
        "Node reports a stack overflow and exits",
-       "They still run, a few milliseconds late"
+       "They still run, a few milliseconds late",
+       "They never get to run"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Each round is a fresh call, so the stack never fills up. The CPU runs flat out while the server says nothing."
      },
      {
@@ -1450,11 +1450,11 @@
       "hoi": "Biểu thức `/^(a+)+$/` chạy trên chữ người dùng gõ. Vì sao nguy hiểm?",
       "dapAn": [
        "Nó đọc nhầm những chữ có dấu",
-       "Kẻ xấu có thể chèn lệnh của mình vào rồi chạy trên máy chủ",
-       "Thêm một ký tự có thể tốn thời gian gấp đôi"
+       "Thêm một ký tự có thể tốn thời gian gấp đôi",
+       "Kẻ xấu có thể chèn lệnh của mình vào rồi chạy trên máy chủ"
       ],
-      "dung": 2,
-      "vi": "Chữ dài chừng 30 ký tự mà gần khớp là đủ treo vòng lặp vài giây."
+      "dung": 1,
+      "vi": "Chữ dài chừng 30 ký tự mà gần khớp là đủ treo vòng lặp, từ vài giây tới hơn một phút tuỳ máy."
      }
     ]
    },
@@ -1599,11 +1599,11 @@
       "hoi": "The pattern `/^(a+)+$/` runs on text from users. Why is that dangerous?",
       "dapAn": [
        "It misreads letters with accents",
-       "An attacker can slip in a command of their own and run it on the server",
-       "Each extra character can double the running time"
+       "Each extra character can double the running time",
+       "An attacker can slip in a command of their own and run it on the server"
       ],
-      "dung": 2,
-      "vi": "About 30 characters that almost match are enough to hold the loop for seconds."
+      "dung": 1,
+      "vi": "About 30 characters that almost match are enough to hold the loop, from seconds to over a minute depending on the machine."
      }
     ]
    }
@@ -1759,31 +1759,31 @@
      {
       "hoi": "`req.body` là `undefined`, dù client gửi JSON có đủ `Content-Type`. Nguyên nhân hay gặp nhất?",
       "dapAn": [
+       "Route được khai báo phía trên `express.json()`",
        "Handler không phải hàm `async`",
-       "Client gửi JSON quá lớn, vượt giới hạn 100kb của bộ đọc",
-       "Route được khai báo phía trên `express.json()`"
+       "Client gửi JSON quá lớn, vượt giới hạn 100kb của bộ đọc"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Vượt giới hạn hay sai cú pháp thì bị trả lỗi ngay, handler không được chạy."
      },
      {
       "hoi": "Muốn ghi log cả thời gian xử lý. Đo lúc nào?",
       "dapAn": [
-       "Khi response báo sự kiện `finish`",
        "Ngay sau dòng gọi `next()`",
-       "Ngay trước dòng gọi `next()`"
+       "Ngay trước dòng gọi `next()`",
+       "Khi response báo sự kiện `finish`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "`next()` không đợi handler bất đồng bộ. Đo ngay sau nó thì gần như lúc nào cũng ra 0."
      },
      {
       "hoi": "Người gác trả 403 nhưng quên chữ `return`, rồi chạy xuống `next()`. Hậu quả?",
       "dapAn": [
-       "Handler vẫn chạy cho một yêu cầu đã bị từ chối",
        "Không sao cả, vì câu trả lời đã được gửi đi trước đó rồi",
+       "Handler vẫn chạy cho một yêu cầu đã bị từ chối",
        "Yêu cầu treo cho tới khi hết giờ"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Client thấy 403, nhưng việc bên trong handler, chẳng hạn xoá dữ liệu, thì đã làm."
      }
     ]
@@ -1937,31 +1937,31 @@
      {
       "hoi": "`req.body` is `undefined`, although the client sends JSON with the right `Content-Type`. The usual cause?",
       "dapAn": [
+       "The route is declared above `express.json()`",
        "The handler is not an `async` function",
-       "The client's JSON is over the parser's 100kb limit",
-       "The route is declared above `express.json()`"
+       "The client's JSON is over the parser's 100kb limit"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Too large or badly formed, and the caller gets an error before your handler ever runs."
      },
      {
       "hoi": "You want your log to include how long each request took. When do you stop the clock?",
       "dapAn": [
-       "When the response emits `finish`",
        "On the line right after `next()`",
-       "On the line just before `next()`"
+       "On the line just before `next()`",
+       "When the response emits `finish`"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "`next()` does not wait for an async handler. Stop there and you nearly always read 0."
      },
      {
       "hoi": "The gatekeeper sends a 403 but forgets `return`, and runs on into `next()`. What happens?",
       "dapAn": [
-       "The handler still runs for a request that was refused",
        "Nothing at all, because the answer has already been sent to the client",
+       "The handler still runs for a request that was refused",
        "The request hangs until it times out"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "The client sees a 403, yet whatever the handler does, deleting data for instance, has been done."
      }
     ]

@@ -895,10 +895,10 @@
       "hoi": "Hai commit có cây thư mục giống hệt nhau, chỉ khác cha. Mã băm của chúng thế nào?",
       "dapAn": [
        "Giống nhau, vì nội dung tệp giống nhau",
-       "Khác nhau, nhưng chỉ ở vài ký tự cuối cùng",
-       "Khác nhau, vì cha cũng nằm trong commit"
+       "Khác nhau, vì cha cũng nằm trong commit",
+       "Khác nhau, nhưng chỉ ở vài ký tự cuối cùng"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Mã băm tính trên cả commit. Đổi bất cứ phần nào cũng ra mã khác hẳn."
      },
      {
@@ -914,11 +914,11 @@
      {
       "hoi": "Bạn sửa một tệp trong một dự án lớn rồi commit. Git lưu gì cho những tệp không đổi?",
       "dapAn": [
-       "Không ghi gì, commit chỉ biết tệp vừa sửa",
        "Trỏ lại đúng nội dung đã có",
+       "Không ghi gì, commit chỉ biết tệp vừa sửa",
        "Chép lại tất cả vào commit mới"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Cây thư mục mới vẫn gọi tên đủ mọi tệp, nên mở commit nào ra cũng thấy cả dự án."
      }
     ]
@@ -1031,10 +1031,10 @@
       "hoi": "Two commits have identical folder trees and differ only in their parent. What about their hashes?",
       "dapAn": [
        "The same, because the files are the same",
-       "Different, but only in the last few characters",
-       "Different, because the parent is part of it"
+       "Different, because the parent is part of it",
+       "Different, but only in the last few characters"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "The hash covers the whole commit. Change any part of it and you get a completely different one."
      },
      {
@@ -1050,11 +1050,11 @@
      {
       "hoi": "You change one file in a large project and commit. What does Git store for the files that did not change?",
       "dapAn": [
-       "Nothing, the commit only knows the changed file",
        "It points to the content it already has",
+       "Nothing, the commit only knows the changed file",
        "It copies them all into the new commit"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The new tree still names every file, so any commit gives you the full project."
      }
     ]
@@ -1590,10 +1590,10 @@
       "hoi": "Vì sao kho có nhánh `feature` thì không tạo được `feature/login`?",
       "dapAn": [
        "Hai nhánh không được bắt đầu bằng cùng một chữ",
-       "`feature` không thể vừa là tệp vừa là thư mục",
-       "Tên nhánh không được có dấu gạch chéo"
+       "Tên nhánh không được có dấu gạch chéo",
+       "`feature` không thể vừa là tệp vừa là thư mục"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Tên nhánh được lưu như một đường dẫn trong `refs/heads/`."
      }
     ]
@@ -1779,10 +1779,10 @@
       "hoi": "Why can a repository with a branch called `feature` not have `feature/login`?",
       "dapAn": [
        "Two branches cannot begin with the same word",
-       "`feature` cannot be a file and a folder at once",
-       "Branch names cannot contain a slash"
+       "Branch names cannot contain a slash",
+       "`feature` cannot be a file and a folder at once"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Branch names are stored like paths under `refs/heads/`."
      }
     ]
@@ -1988,11 +1988,11 @@
      {
       "hoi": "Đặt `pull.ff only`, hai bên cùng có commit mới. `git pull` làm gì?",
       "dapAn": [
-       "Dừng lại để bạn tự chọn cách gộp",
        "Bỏ commit của bạn và lấy bản máy chủ",
+       "Dừng lại để bạn tự chọn cách gộp",
        "Tạo một commit hợp nhất"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Khi đó bạn gõ `--rebase` hoặc `--no-rebase`, một cách có chủ ý."
      }
     ]
@@ -2195,11 +2195,11 @@
      {
       "hoi": "You set `pull.ff only`, and both sides have new commits. What does `git pull` do?",
       "dapAn": [
-       "It stops and leaves the choice to you",
        "It drops your commits and takes the server's",
+       "It stops and leaves the choice to you",
        "It creates a merge commit"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "You then type `--rebase` or `--no-rebase`, on purpose."
      }
     ]

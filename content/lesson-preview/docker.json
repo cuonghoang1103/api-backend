@@ -1050,10 +1050,10 @@
       "hoi": "Làm sao đưa một khoá bí mật vào lúc dựng ảnh mà không để nó lại trong ảnh?",
       "dapAn": [
        "COPY vào, dùng xong thì RUN rm ở dòng dưới",
-       "Dùng `RUN --mount=type=secret`",
-       "Truyền qua ARG cho khỏi thành tệp"
+       "Truyền qua ARG cho khỏi thành tệp",
+       "Dùng `RUN --mount=type=secret`"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "ARG còn hiện ra ngay trong `docker history`."
      },
      {
@@ -1273,10 +1273,10 @@
       "hoi": "How do you use a secret while building without leaving it in the image?",
       "dapAn": [
        "COPY it in, use it, then RUN rm on the next line",
-       "Use `RUN --mount=type=secret`",
-       "Pass it as an ARG, so that it is never a file"
+       "Pass it as an ARG, so that it is never a file",
+       "Use `RUN --mount=type=secret`"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "An ARG even shows up in `docker history`."
      },
      {
@@ -1305,7 +1305,7 @@
   "dk-2-1-docker-run": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Lệnh in ra một ID, vậy là chạy rồi chứ? Trình duyệt thì không mở được gì. Hai cái cờ vẫn còn đó, chỉ nằm sai phía của tên ảnh.",
+    "cauHoi": "Lệnh in ra một ID, vậy là chạy rồi chứ? Trình duyệt thì không mở được gì. Cờ `-p` và `-v` vẫn còn đó, chỉ nằm sai phía của tên ảnh.",
     "moXe": {
      "nhan": "Đọc câu lệnh",
      "tieuDe": "Tên ảnh là ranh giới",
@@ -1455,20 +1455,20 @@
       "hoi": "`docker run alpine -it` báo không tìm thấy `-it`. Vì sao?",
       "dapAn": [
        "Phải viết tách ra thành `-i -t`, không được viết liền",
-       "Ảnh alpine không hỗ trợ chế độ tương tác",
-       "`-it` đứng sau tên ảnh nên thành lệnh cần chạy"
+       "`-it` đứng sau tên ảnh nên thành lệnh cần chạy",
+       "Ảnh alpine không hỗ trợ chế độ tương tác"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Mã thoát là 127, nghĩa là không tìm thấy lệnh."
      },
      {
       "hoi": "PostgreSQL chạy trên máy chủ có địa chỉ công khai. Ghi cổng thế nào cho an toàn?",
       "dapAn": [
-       "`-p 5432:5432`, vì đã có ufw chặn bên ngoài",
        "`-p 127.0.0.1:5432:5432`",
+       "`-p 5432:5432`, vì đã có ufw chặn bên ngoài",
        "`-P` để Docker chọn một cổng khó đoán"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Docker tự ghi luật cổng của nó, và luật đó được xét trước luật của ufw."
      },
      {
@@ -1484,7 +1484,7 @@
     ]
    },
    "en": {
-    "cauHoi": "The command printed an ID, so it is running, right? The browser says otherwise. Both flags are there. They are on the wrong side of the image name.",
+    "cauHoi": "The command printed an ID, so it is running, right? The browser says otherwise. `-p` and `-v` are both there. They are on the wrong side of the image name.",
     "moXe": {
      "nhan": "Read the command",
      "tieuDe": "The image name is the border",
@@ -1634,20 +1634,20 @@
       "hoi": "`docker run alpine -it` says it cannot find `-it`. Why?",
       "dapAn": [
        "The two letters have to be written apart, as `-i -t`",
-       "The alpine image has no interactive mode",
-       "`-it` comes after the image, so it is the command"
+       "`-it` comes after the image, so it is the command",
+       "The alpine image has no interactive mode"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "The exit code is 127, which means command not found."
      },
      {
       "hoi": "PostgreSQL runs on a server with a public address. How do you write the port safely?",
       "dapAn": [
-       "`-p 5432:5432`, since ufw keeps strangers out",
        "`-p 127.0.0.1:5432:5432`",
+       "`-p 5432:5432`, since ufw keeps strangers out",
        "`-P`, so that Docker picks a port nobody can guess"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Docker writes its own port rules, and they are checked before ufw's."
      },
      {
@@ -1869,7 +1869,7 @@
         }
        ],
        "trong": "Bấm Chạy để theo các tệp.",
-       "ketLuan": "Thư mục cha nằm ngoài dấu chấm nên không bao giờ lấy được. Thứ nằm trong dấu chấm thì `COPY . .` lấy hết."
+       "ketLuan": "Thư mục cha nằm ngoài dấu chấm nên `COPY` không lấy được. Thứ nằm trong dấu chấm thì `COPY . .` lấy hết."
       }
      ]
     },
@@ -2110,7 +2110,7 @@
         }
        ],
        "trong": "Press Run to follow the files.",
-       "ketLuan": "The parent folder is outside the dot, so it can never be copied. Whatever is inside, `COPY . .` takes it all."
+       "ketLuan": "The parent folder is outside the dot, so `COPY` cannot reach it. Whatever is inside, `COPY . .` takes it all."
       }
      ]
     },
@@ -2240,7 +2240,7 @@
           {
            "v": "xa",
            "t": "BUILD_DATE",
-           "nghia": "Khai báo ở đầu tệp thì mọi RUN phía dưới đều nhìn thấy nó, nên đổi ngày là cài lại thư viện."
+           "nghia": "Khai báo ngay dưới `FROM` thì mọi RUN phía sau đều nhìn thấy nó, nên đổi ngày là cài lại thư viện."
           },
           {
            "v": "ok",
@@ -2304,11 +2304,11 @@
      {
       "hoi": "`RUN git clone` một kho trên GitHub. Kho đó vừa có bản mới, bạn dựng lại. Ảnh có bản mới không?",
       "dapAn": [
-       "Không, nếu bước đó còn trong cache",
        "Không, trong lúc dựng ảnh thì không có mạng",
+       "Không, nếu bước đó còn trong cache",
        "Có, lệnh clone lúc nào cũng lấy bản mới nhất"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Docker chỉ so chữ trong câu lệnh. Ghi hẳn phiên bản vào lệnh thì đổi bản là đổi khoá."
      }
     ]
@@ -2403,7 +2403,7 @@
           {
            "v": "xa",
            "t": "BUILD_DATE",
-           "nghia": "Declared at the top, it is visible to every RUN below, so a new date reinstalls the libraries."
+           "nghia": "Declared right below `FROM`, it is visible to every RUN after it, so a new date reinstalls the libraries."
           },
           {
            "v": "ok",
@@ -2467,11 +2467,11 @@
      {
       "hoi": "`RUN git clone` fetches a repository from GitHub. It just got a new commit and you build again. Is the commit in your image?",
       "dapAn": [
-       "No, not while that step is cached",
        "No, there is no network while an image is being built",
+       "No, not while that step is cached",
        "Yes, a clone always gets the latest"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Docker only compares the text of the command. Put the version in it, and a new version means a new key."
      }
     ]

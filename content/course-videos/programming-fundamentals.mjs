@@ -109,7 +109,7 @@ export default {
     "prf192-8-0a-slides-mang-mot-chieu": { yt: "oe2bZKjiWrg", credit: "Portfolio Courses — Passing an Array to a Function | C Programming Tutorial", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-01-slide-mang-mot-chieu-4da2d3be.mp4' }, defaultVideoTrack: 'VI'},
     "prf192-8-0b-slides-tim-kiem-sap-xep-ma-tran": { yt: "YqzNgaFQEh8", credit: "Portfolio Courses — Bubble Sort | C Programming Example", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-02-slide-tim-kiem-sap-xep-ma-tran-a3bf6048.mp4' }, defaultVideoTrack: 'VI'},
     "prf192-8-0c-slides-struct": { yt: "16P51olKuzk", credit: "Neso Academy — Structures and Functions (Part 1)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-03-slide-struct-1ccb183b.mp4' }, defaultVideoTrack: 'VI'},
-    "prf192-8-workshop3": { yt: "Lk-b45vrT8U", credit: "Bro Code — C array of structs 🏫" },
+    "prf192-8-workshop3": { yt: "Lk-b45vrT8U", credit: "Bro Code — C array of structs 🏫", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-08-workshop3-50d723f3.mp4' }, defaultVideoTrack: 'VI'},
 
     // Chapter 9 — chuỗi
     "prf192-9-0a-slides-chuoi-nhap-xuat": { yt: "90gFFdzuZMw", credit: "Engineer Man — Working with character arrays and \"strings\" in C", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-01-slide-chuoi-nhap-xuat-221d26fc.mp4' }, defaultVideoTrack: 'VI'},

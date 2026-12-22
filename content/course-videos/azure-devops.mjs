@@ -51,6 +51,6 @@ export default {
     'azd-9-3-agent': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-03-agent-acc2ba41.mp4' }, defaultVideoTrack: 'VI'},
     'azd-9-7-bao-mat-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-07-bao-mat-pipeline-4862e0ff.mp4' }, defaultVideoTrack: 'VI'},
     'azd-9-8-github-actions-azure': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-08-github-actions-azure-c0446dc0.mp4' }, defaultVideoTrack: 'VI'},
-    'azd-2-4-su-co-danh-tinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-04-su-co-danh-tinh-e50cb738.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-2-4-su-co-danh-tinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-04-su-co-danh-tinh-e50cb738.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

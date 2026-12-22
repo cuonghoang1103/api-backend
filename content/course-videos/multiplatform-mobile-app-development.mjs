@@ -36,6 +36,8 @@ export default {
     'mma301-d3-3-usestate-usereducer': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-03-usestate-usereducer-634b7668.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-d2-4-textinput-form': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-04-textinput-ban-phim-form-0f1b5143.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-d3-6-flatlist-sectionlist': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-06-flatlist-sectionlist-6f1dfc33.mp4' }, defaultVideoTrack: 'VI'},
-    'mma301-d1-4-moi-truong-expo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-04-moi-truong-expo-11e21039.mp4' }, defaultVideoTrack: 'VI' },
+    'mma301-d1-4-moi-truong-expo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-04-moi-truong-expo-11e21039.mp4' }, defaultVideoTrack: 'VI'},
+    'mma301-6-1-defense': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/06-project-van-dap-on-thi/06-01-project-demo-van-dap-0389105b.mp4' }, defaultVideoTrack: 'VI'},
+    'mma301-6-2-exam-question-bank': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/06-project-van-dap-on-thi/06-02-on-thi-pe-fe-ngan-hang-clo-6c484724.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

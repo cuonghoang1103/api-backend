@@ -7,6 +7,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons terraform).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './infrastructure-as-code/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'Linux dòng lệnh, SSH, Git, Docker Compose cơ bản, có một tài khoản Cloudflare và (tuỳ chọn) một VPS dùng cho lab. Nên học trước: Linux & Bash, Deploy lên VPS, Docker, GitHub Actions; khoá Cloud AWS là điểm cộng.',
     documentsNote: 'Tài liệu chính: developer.hashicorp.com/terraform • opentofu.org/docs • registry.terraform.io/providers/cloudflare/cloudflare • docs.ansible.com • docs.ansible.com/ansible-lint • ansible.readthedocs.io/projects/molecule • developer.hashicorp.com/packer • cloudinit.readthedocs.io • checkov.io • github.com/terraform-linters/tflint • argo-cd.readthedocs.io • fluxcd.io • "Terraform: Up & Running" (Yevgeniy Brikman, O’Reilly) • "Infrastructure as Code" (Kief Morris, O’Reilly). Tài nguyên tra cứu: Từ điển lệnh Deploy & CI/CD (/tu-dien-lenh/nhom/deploy-ci) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: khung('iac', [
+  sections: daSoan(khung('iac', [
     ['Section 0 — Why infrastructure should be code', 'Mục 0 — Vì sao hạ tầng nên là code', 'Từ server "bông tuyết" gõ tay tới hạ tầng dựng lại được.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What Infrastructure as Code is, its history, and the outages caused by hand-built servers', 'Bắt đầu tại đây (1/2) — Infrastructure as Code là gì, lịch sử, và những sự cố do server dựng tay', 'Công thức nấu ăn thay cho trí nhớ · Mốc: CFEngine 1993, Puppet 2005, Chef 2009, Ansible 2012, Terraform 2014, Terraform đổi giấy phép và OpenTofu ra đời 2023 · Knight Capital 2012: một máy chủ lệch cấu hình · S3 us-east-1 02/2017: một lệnh gõ sai · Pets vs cattle'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, roles, and the learning path', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, vị trí công việc, và lộ trình', 'Vị trí: DevOps, Platform Engineer, SRE, Cloud Engineer · Việc làm được sau khoá: dựng lại hạ tầng của mình từ số 0 bằng một lệnh · Chứng chỉ: HashiCorp Terraform Associate, Red Hat (EX294) · Khoá nền nên học trước'],
@@ -115,5 +116,5 @@ export default {
       ['cau-hoi', 'Interview questions: state, drift, Terraform vs Ansible, zero-downtime changes', 'Câu hỏi phỏng vấn: state, drift, Terraform vs Ansible, thay đổi không downtime', 'State lưu ở đâu và vì sao · Hai người apply cùng lúc thì sao · Import tài nguyên có sẵn · Kể một lần plan cứu bạn'],
       ['doi-chieu-associate', 'Terraform Associate objectives mapped to this course', 'Đối chiếu đề cương Terraform Associate với khoá này', 'Đọc đề cương chính thức bản mới nhất · Bảng mục tiêu ↔ bài · Phần đề thi hỏi mà khoá dạy ít · Kế hoạch ôn hai tuần'],
     ]],
-  ]),
+  ])),
 };

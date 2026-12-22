@@ -125,5 +125,6 @@ export default {
     'csd201-tai-lieu-tham-khao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-tron-3c7902e3.mp4' }, defaultVideoTrack: 'VI'},
     'csd201-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-01-practical-exam-9bde6932.mp4' }, defaultVideoTrack: 'VI'},
     'csd201-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-02-final-exam-6b4225e0.mp4' }, defaultVideoTrack: 'VI'},
+    'csd201-lab-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-08-lab-1-quay-thiet-bi-labflow-970b0393.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

@@ -47,25 +47,25 @@ export function linkPhat(trackId: number, ve: string): string {
 const TRUONG_KIN = ['localPath', 'cloudinaryUrl', 'supabasePath'] as const;
 
 /** Che khoá kho + ký link cho một object bài nhạc bất kỳ (MusicTrack, hoặc DTO có `trackId`). */
-export function cheMotBai(bai: Record<string, unknown>, nguoi: NguoiNghe, ve: string): Record<string, unknown> {
+export function cheMotBai(bai: Record<string, unknown>, nguoi: NguoiNghe, ve: string, daCap?: Set<number>): Record<string, unknown> {
   const id = Number(bai.trackId ?? bai.id);
   const n = nguonPhat(bai as { localPath?: string | null; audioUrl?: string | null });
   const ra: Record<string, unknown> = { ...bai };
   if (!nguoi.laChu) for (const k of TRUONG_KIN) if (k in ra) ra[k] = null;
   if ('publicId' in ra && !maYouTube(ra.publicId as string | null)) ra.publicId = null;
   if (n?.loai === 'youtube' || n?.loai === 'ngoai') ra.audioUrl = n.url;
-  else if (n && Number.isInteger(id) && id > 0) ra.audioUrl = linkPhat(id, ve);
+  else if (n && Number.isInteger(id) && id > 0) { ra.audioUrl = linkPhat(id, ve); daCap?.add(id); }
   else ra.audioUrl = null;
   return ra;
 }
 
-/** Đi khắp thân JSON trả về, che mọi object có `audioUrl`/`localPath`. Chạy ở cổng ⇒ tuyến nhạc mới thêm cũng tự được che. */
-export function cheKhapNoi(x: unknown, nguoi: NguoiNghe, ve = taoVe(nguoi.userId)): unknown {
-  if (Array.isArray(x)) return x.map((v) => cheKhapNoi(v, nguoi, ve));
+/** Đi khắp thân JSON trả về, che mọi object có `audioUrl`/`localPath` (`daCap` gom id những bài vừa cấp link). Chạy ở cổng ⇒ tuyến nhạc mới thêm cũng tự được che. */
+export function cheKhapNoi(x: unknown, nguoi: NguoiNghe, daCap?: Set<number>, ve = taoVe(nguoi.userId)): unknown {
+  if (Array.isArray(x)) return x.map((v) => cheKhapNoi(v, nguoi, daCap, ve));
   if (!x || typeof x !== 'object') return x;
   const p = Object.getPrototypeOf(x);
   if (p !== Object.prototype && p !== null) return x; // Date, Decimal, Buffer…
   const o: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(x as Record<string, unknown>)) o[k] = cheKhapNoi(v, nguoi, ve);
-  return 'audioUrl' in o || 'localPath' in o ? cheMotBai(o, nguoi, ve) : o;
+  for (const [k, v] of Object.entries(x as Record<string, unknown>)) o[k] = cheKhapNoi(v, nguoi, daCap, ve);
+  return 'audioUrl' in o || 'localPath' in o ? cheMotBai(o, nguoi, ve, daCap) : o;
 }

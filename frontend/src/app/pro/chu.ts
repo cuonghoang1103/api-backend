@@ -66,7 +66,7 @@ const VI = {
     { ten: 'Đọc · nghe', mo: 'Trợ lý AI trên nội dung dài', items: [
       { title: 'Trợ lý AI đọc bài', desc: 'Ở /tech-trends: tóm tắt TL;DR, hỏi đáp về bài đang đọc, và giải thích khối mã trong bài.', badge: 'Ít người biết' },
       { title: 'Tóm tắt AI ở Voice Hub', desc: 'Nắm nội dung một tập dài trước khi quyết định nghe hết.', badge: 'Ít người biết' },
-      { title: 'Trang nhạc mở vĩnh viễn', desc: 'Vào /music bất cứ lúc nào, không cần admin cấp quyền.' },
+      { title: 'Trang nhạc', desc: 'Vào được /music khi trang đang mở cho gói Pro.' },
     ] },
     { ten: 'Hạn mức & nhận diện', mo: 'Sử dụng tẹt ga không lo về giá', items: [
       // ⚠️ CỐ Ý không ghi con số token cụ thể (chủ web yêu cầu 13/09/2026) — trần thật ở INTERVIEW_DAILY_TOKEN_CAP.
@@ -134,7 +134,7 @@ const EN: typeof VI = {
     { ten: 'Reading & listening', mo: 'An AI assistant for long content', items: [
       { title: 'AI reading assistant', desc: 'On /tech-trends: a TL;DR, questions about the article you are reading, and explanations of its code.', badge: 'Easy to miss' },
       { title: 'AI summaries in Voice Hub', desc: 'Know what a long episode covers before you decide to listen to all of it.', badge: 'Easy to miss' },
-      { title: 'Music, always open', desc: 'Open /music whenever you like, without asking an admin for access.' },
+      { title: 'Music', desc: 'Open /music while it is available to Pro members.' },
     ] },
     { ten: 'Allowance & identity', mo: 'Use it freely without worrying about cost', items: [
       { title: 'A generous AI allowance', desc: 'Use every AI feature on the web and in the apps with a much higher allowance than a regular account.', badge: 'Generous' },

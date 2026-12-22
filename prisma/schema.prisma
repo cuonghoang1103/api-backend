@@ -73,9 +73,8 @@ model User {
   accountNonLocked      Boolean @default(true) @map("account_non_locked")
   credentialsNonExpired Boolean @default(true) @map("credentials_non_expired")
 
-  // Per-user access to the /music page, used when the global music
-  // access mode (AppSetting "music_access_mode") is SPECIFIC. Admins
-  // always have access regardless of this flag.
+  // Chủ máy cấp riêng cho người này vào /music — có hiệu lực ở MỌI mức của
+  // AppSetting "music_access_mode". Quản trị luôn vào được, không cần cờ.
   musicAccess Boolean @default(false) @map("music_access")
 
   // ─── Pro membership (unlocks music page, AI chat Pro/Max, Interview AI
@@ -611,7 +610,7 @@ model UserRole {
 }
 
 // Generic site-wide key/value settings. Currently holds
-// "music_access_mode" (ADMIN_ONLY | SPECIFIC | EVERYONE) governing
+// "music_access_mode" (ADMIN_ONLY | PRO | EVERYONE) governing
 // who can see the /music page. Reusable for future global toggles.
 model AppSetting {
   key       String   @id @db.VarChar(100)

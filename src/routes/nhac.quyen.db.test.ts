@@ -110,11 +110,11 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
   const DOC_DANG_NHAP = ['/music/history', '/music/queue', '/music/likes', '/music/likes/ids', '/music/play-counts'];
   const loKhoa = (s: string) => s.includes(khoa) || s.includes(`${tag}.mp3`) || (config.r2.publicUrl && s.includes(config.r2.publicUrl));
 
-  // Hàng = mức cài đặt; ô = được nghe hay không. Quản trị luôn được; Pro được ở mọi mức; hết hạn Pro = thành viên thường.
+  // Hàng = mức cài đặt; ô = được nghe hay không. Hết hạn Pro = thành viên thường; người được cấp riêng vào ở mọi mức.
   const BANG = {
     EVERYONE: { khach: true, thuong: true, pro: true, proHet: true, duocCap: true, admin: true },
-    SPECIFIC: { khach: false, thuong: false, pro: true, proHet: false, duocCap: true, admin: true },
-    ADMIN_ONLY: { khach: false, thuong: false, pro: true, proHet: false, duocCap: false, admin: true },
+    PRO: { khach: false, thuong: false, pro: true, proHet: false, duocCap: true, admin: true },
+    ADMIN_ONLY: { khach: false, thuong: false, pro: false, proHet: false, duocCap: true, admin: true },
   } as const;
 
   for (const [muc, hang] of Object.entries(BANG) as Array<[keyof typeof BANG, (typeof BANG)[keyof typeof BANG]]>) {
@@ -146,8 +146,14 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
     });
   }
 
+  it('mức SPECIFIC đã lưu từ trước được đọc thành PRO; mức lạ rơi về ADMIN_ONLY', async () => {
+    const dat = (value: string) => prisma.appSetting.upsert({ where: { key: 'music_access_mode' }, update: { value }, create: { key: 'music_access_mode', value } });
+    await dat('SPECIFIC'); assert.equal(await getMusicAccessMode(), 'PRO');
+    await dat('LINH_TINH'); assert.equal(await getMusicAccessMode(), 'ADMIN_ONLY');
+  });
+
   it('danh sách: người nghe nhận link phát có vé, chỉ quản trị thấy khoá tệp', async () => {
-    await setMusicAccessMode('ADMIN_ONLY');
+    await setMusicAccessMode('PRO');
     const lay = async (u: U) => ((await goi(u, `/music/tracks?size=100&keyword=${tag}`)).data as any[]).find((t) => t.id === bai);
     const p = await lay(U.pro);
     assert.equal(p.localPath, null);
@@ -199,15 +205,19 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
     assert.equal((await goi(U.pro, `/music/playlists/${playlist}/tracks`, { method: 'POST', body: JSON.stringify({ trackId: baiYT }) })).status, 201);
   });
 
-  it('app desktop cũ: gọi danh sách có đăng nhập rồi mới phát được bằng link không vé, đúng IP', async () => {
-    await setMusicAccessMode('ADMIN_ONLY');
+  it('app desktop cũ: link không vé chỉ phát đúng bài vừa được cấp, đúng IP, đúng dấu app', async () => {
+    await setMusicAccessMode('PRO');
     xoaSoVeChoTest();
     const app = { origin: 'app://cuongthai', 'x-forwarded-for': '9.9.9.9' };
-    assert.equal((await goi(null, `/music/stream/${bai}`, { headers: app })).status, 401);
-    await goi(U.pro, '/music/tracks', { headers: app });
-    assert.equal((await goi(null, `/music/stream/${bai}`, { headers: app })).status, 200);
-    assert.equal((await goi(null, `/music/stream/${bai}`, { headers: { ...app, 'x-forwarded-for': '8.8.8.8' } })).status, 401);
-    assert.equal((await goi(null, `/music/stream/${bai}`, { headers: { 'x-forwarded-for': '9.9.9.9' } })).status, 401);
+    const phat = async (id: number, h: Record<string, string>) => (await goi(null, `/music/stream/${id}`, { headers: h })).status;
+    assert.equal(await phat(bai, app), 401);
+    await goi(U.thuong, `/music/tracks/${bai}`, { headers: app });
+    assert.equal(await phat(bai, app), 401, 'người không quyền gọi API không mở cửa cho IP đó');
+    await goi(U.pro, `/music/tracks/${bai}`, { headers: app });
+    assert.equal(await phat(bai, app), 200);
+    assert.equal(await phat(baiYT, app), 401, 'bài khác chưa được cấp link');
+    assert.equal(await phat(bai, { ...app, 'x-forwarded-for': '8.8.8.8' }), 401);
+    assert.equal(await phat(bai, { 'x-forwarded-for': '9.9.9.9' }), 401);
   });
 
   it('nhạc riêng của bảng tin: ai cũng nghe được, kể cả khách; vé không mở bài khác', async () => {

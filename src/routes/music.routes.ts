@@ -316,7 +316,7 @@ router.get('/stream/:id', optionalAuth, async (req: any, res: Response, next) =>
       nguoiId = kq.userId;
       roleVersion = undefined;
     } else if (!nguoiId) {
-      nguoiId = nguoiTuAppCu(req);
+      nguoiId = nguoiTuAppCu(req, trackId);
       roleVersion = undefined;
     }
     if (!(await quyenNhac(nguoiId, roleVersion)).duoc) throw loiKhongQuyenNhac(!!nguoiId);

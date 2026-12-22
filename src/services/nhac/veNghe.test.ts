@@ -34,14 +34,18 @@ describe('vé nghe nhạc', () => {
     assert.equal(boVe('/s/1?ve=x&b=2'), '/s/1?b=2');
     assert.equal(boVe('/s/1?a=1'), '/s/1?a=1');
   });
-  it('app desktop cũ: chỉ đúng IP + dấu app, hết 3 giờ thì thôi', () => {
+  it('app desktop cũ: đúng IP + dấu app + đúng bài vừa cấp, 20 phút, phát không gia hạn', () => {
     const app = { headers: { origin: 'app://cuongthai' }, ip: '1.1.1.1' };
-    nhoAppCu(app, 5, T0);
-    assert.equal(nguoiTuAppCu(app, T0 + 1000), 5);
-    assert.equal(nguoiTuAppCu({ ...app, ip: '2.2.2.2' }, T0 + 1000), null);
-    assert.equal(nguoiTuAppCu({ headers: { 'user-agent': 'curl/8' }, ip: '1.1.1.1' }, T0 + 1000), null);
-    assert.equal(nguoiTuAppCu(app, T0 + 4 * 3600_000), null);
-    nhoAppCu({ headers: { 'user-agent': 'Mozilla' }, ip: '3.3.3.3' }, 5, T0);
-    assert.equal(nguoiTuAppCu({ ...app, ip: '3.3.3.3' }, T0), null, 'trình duyệt thường không mở cửa cho app');
+    nhoAppCu(app, 5, [7], T0);
+    assert.equal(nguoiTuAppCu(app, 7, T0 + 1000), 5);
+    assert.equal(nguoiTuAppCu(app, 8, T0 + 1000), null, 'bài chưa được cấp');
+    assert.equal(nguoiTuAppCu({ ...app, ip: '2.2.2.2' }, 7, T0 + 1000), null);
+    assert.equal(nguoiTuAppCu({ headers: { 'user-agent': 'curl/8' }, ip: '1.1.1.1' }, 7, T0 + 1000), null);
+    assert.equal(nguoiTuAppCu(app, 7, T0 + 19 * 60_000), 5);
+    assert.equal(nguoiTuAppCu(app, 7, T0 + 21 * 60_000), null, 'lần phát ở phút 19 không kéo dài hạn');
+    nhoAppCu(app, 6, [9], T0);
+    assert.equal(nguoiTuAppCu(app, 7, T0 + 1000), null, 'tài khoản khác cùng IP thay sổ cũ');
+    nhoAppCu({ headers: { 'user-agent': 'Mozilla' }, ip: '3.3.3.3' }, 5, [7], T0);
+    assert.equal(nguoiTuAppCu({ ...app, ip: '3.3.3.3' }, 7, T0), null, 'trình duyệt thường không mở cửa cho app');
   });
 });

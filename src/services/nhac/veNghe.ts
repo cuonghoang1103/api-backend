@@ -62,27 +62,29 @@ export function boVe(url: string): string {
 }
 
 /* ── App desktop cũ (trước 22/12/2026) ─────────────────────────────────────────────────────────────
- * Bản đã cài gọi thẳng `/stream/<id>` không vé. Muốn chúng còn nghe được mà không mở kho cho người lạ: mỗi khi app đó gọi
- * API nhạc CÓ đăng nhập và ĐƯỢC quyền thì nhớ (IP → tài khoản) 3 giờ; chỉ yêu cầu phát mang dấu app desktop, từ đúng IP đó,
- * mới dùng được, và quyền vẫn hỏi lại. Tắt hẳn khi mọi người đã cập nhật: NHAC_APP_CU=0. */
-const APP_CU_MS = 3 * 3600_000;
-const ipAppCu = new Map<string, { userId: number; den: number }>();
+ * Bản đã cài gọi thẳng `/stream/<id>` không vé. Muốn chúng còn nghe được mà không mở kho cho người lạ: khi app đó gọi API
+ * nhạc CÓ đăng nhập và ĐƯỢC quyền, máy chủ nhớ những bài vừa cấp link trong đúng câu trả lời ấy, 20 phút, theo IP. Chỉ yêu
+ * cầu mang dấu app desktop, đúng IP, đúng bài mới phát được; phát không gia hạn thêm; quyền vẫn hỏi lại. Quá 20 phút thì mở
+ * lại trang Nhạc trong app (hoặc cập nhật app). Tắt hẳn: NHAC_APP_CU=0. */
+const APP_CU_MS = 20 * 60_000;
+const ipAppCu = new Map<string, { userId: number; bai: Map<number, number> }>();
 type CoTieuDe = { headers: Record<string, unknown>; ip?: string };
 
 export function laAppDesktop(req: CoTieuDe): boolean {
   return /^app:\/\//.test(String(req.headers.origin ?? '')) || /\bElectron\//.test(String(req.headers['user-agent'] ?? ''));
 }
-export function nhoAppCu(req: CoTieuDe, userId: number, bayGio = Date.now()): void {
+export function nhoAppCu(req: CoTieuDe, userId: number, bai: Iterable<number>, bayGio = Date.now()): void {
   if (process.env.NHAC_APP_CU === '0' || !req.ip || !laAppDesktop(req)) return;
-  if (ipAppCu.size > 2000) for (const [k, v] of ipAppCu) if (v.den < bayGio) ipAppCu.delete(k);
-  ipAppCu.set(req.ip, { userId, den: bayGio + APP_CU_MS });
+  if (ipAppCu.size > 500) for (const [ip, v] of ipAppCu) if (![...v.bai.values()].some((den) => den > bayGio)) ipAppCu.delete(ip);
+  let v = ipAppCu.get(req.ip);
+  // Hai tài khoản sau cùng một IP: chỉ giữ người gọi gần nhất, không trộn quyền của hai người.
+  if (!v || v.userId !== userId) ipAppCu.set(req.ip, (v = { userId, bai: new Map() }));
+  for (const id of bai) v.bai.set(id, bayGio + APP_CU_MS);
 }
-export function nguoiTuAppCu(req: CoTieuDe, bayGio = Date.now()): number | null {
+export function nguoiTuAppCu(req: CoTieuDe, trackId: number, bayGio = Date.now()): number | null {
   if (process.env.NHAC_APP_CU === '0' || !req.ip || !laAppDesktop(req)) return null;
   const v = ipAppCu.get(req.ip);
-  if (!v || v.den < bayGio) return null;
-  v.den = bayGio + APP_CU_MS;
-  return v.userId;
+  return v && (v.bai.get(trackId) ?? 0) > bayGio ? v.userId : null;
 }
 
 export function xoaSoVeChoTest(): void { dangPhat.clear(); ipAppCu.clear(); }

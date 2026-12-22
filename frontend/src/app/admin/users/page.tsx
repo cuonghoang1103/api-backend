@@ -44,7 +44,7 @@ interface BackendUser {
   enabled: boolean;
   accountNonLocked: boolean;
   emailVerified: boolean;
-  /** Per-user access to the /music page (used in SPECIFIC mode). */
+  /** Per-user access to the /music page (works in every mode). */
   musicAccess?: boolean;
   createdAt: string;
   roleVersion?: number;
@@ -275,10 +275,10 @@ function EditUserModal({
                 {form.emailVerified ? 'Nhấn để hủy xác minh' : 'Nhấn để xác minh thủ công'}
               </span>
             </button>
-            {/* Music page access (SPECIFIC mode) */}
+            {/* Music page access (mọi mức) */}
             <div className="mt-4">
               <label className="block text-xs font-medium text-text-muted mb-1.5">
-                Quyền xem trang Nhạc (khi chế độ = &quot;Chỉ định&quot;)
+                Cấp riêng quyền xem trang Nhạc (có hiệu lực ở mọi mức)
               </label>
               <button
                 type="button"
@@ -291,7 +291,7 @@ function EditUserModal({
               >
                 <Music className="w-4 h-4 shrink-0" />
                 <span className="font-medium">
-                  {form.musicAccess ? 'Được xem trang Nhạc' : 'Không được xem trang Nhạc'}
+                  {form.musicAccess ? 'Đã cấp riêng' : 'Chưa cấp riêng, theo mức chung'}
                 </span>
                 <span className="ml-auto text-xs opacity-60">
                   {form.musicAccess ? 'Nhấn để thu hồi' : 'Nhấn để cấp quyền'}
@@ -379,9 +379,9 @@ function MusicAccessModeCard() {
   };
 
   const OPTIONS: { key: MusicAccessMode; label: string; desc: string }[] = [
-    { key: 'ADMIN_ONLY', label: 'Chỉ admin', desc: 'Chỉ quản trị viên thấy trang Nhạc (mặc định)' },
-    { key: 'SPECIFIC', label: 'Chỉ định', desc: 'Admin + user được cấp quyền (tick trong Sửa user)' },
-    { key: 'EVERYONE', label: 'Tất cả', desc: 'Mọi người, kể cả khách chưa đăng nhập' },
+    { key: 'ADMIN_ONLY', label: 'Chỉ mình tôi', desc: 'Quản trị và người bạn cấp riêng trong “Sửa user”. Tài khoản Pro không vào được.' },
+    { key: 'PRO', label: 'Gói Pro', desc: 'Thêm mọi tài khoản Pro còn hạn. Hết hạn là dừng, playlist vẫn giữ.' },
+    { key: 'EVERYONE', label: 'Mọi người', desc: 'Ai cũng vào được, kể cả khách chưa đăng nhập.' },
   ];
 
   return (

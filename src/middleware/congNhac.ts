@@ -27,12 +27,14 @@ export function congNhac(req: ReqNhac, res: Response, next: NextFunction): void 
     quyenNhac(req.userId, req.user?.roleVersion ?? 0).then((nguoi) => {
       if (!nguoi.duoc) { next(loiKhongQuyenNhac(!!req.userId)); return; }
       req.nguoiNghe = nguoi;
-      if (nguoi.userId) nhoAppCu(req, nguoi.userId);
       const json = res.json.bind(res);
       res.json = ((than: unknown) => {
         // Thân có link riêng theo người ⇒ không bộ đệm chung nào được giữ.
         res.set('Cache-Control', 'private, no-store');
-        return json(cheKhapNoi(than, nguoi));
+        const daCap = new Set<number>();
+        const ra = cheKhapNoi(than, nguoi, daCap);
+        if (nguoi.userId && daCap.size) nhoAppCu(req, nguoi.userId, daCap);
+        return json(ra);
       }) as typeof res.json;
       next();
     }).catch(next);

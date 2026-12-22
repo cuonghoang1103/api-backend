@@ -150,7 +150,8 @@ function dungChiTiet(boGia: boolean): string {
     '- Trợ lý AI: /chat (AI Chat với CuongMini) · /voice-mini (dán văn bản, chọn giọng, nghe) · /ai-templates (skill, agent, cấu hình MCP dựng sẵn) · /ai-code (CuongMini trong VS Code, Cursor, Windsurf…) · /cli (CuongMini CLI trong terminal) · /llm-key (lấy key cho CLI) · /kiem-tra-key (xem hạn mức key).',
     '- Làm việc: /work (CT Work) · /notes (ghi chú theo môn, chia sẻ được) · /finance (MoneyFlow — thu chi, khoản nợ).',
     '- Cộng đồng: /feed (bảng tin) · /tech-trends (blog: sự cố production thật, bài chuyên sâu, mẹo ôn thi) · /forum (thông báo từ trang) · /friends (tìm người) · /messages (tin nhắn + chat hỗ trợ) · /projects (dự án đã làm) · /repos (kho GitHub chọn lọc) · /exp-hub (ghi chép kinh nghiệm) · /hub (lưu liên kết).',
-    `- Giải trí: /music (nhạc${boGia ? '' : '; tài khoản Pro vào được bất cứ lúc nào'}) · /games (trò chơi trình duyệt) · /toc-do-mang (đo tốc độ mạng).`,
+    // /music cố ý KHÔNG kể: trang chỉ mở cho một số người (cổng nhạc), gợi ý cho người không vào được là dẫn vào ngõ cụt.
+    `- Giải trí: /games (trò chơi trình duyệt) · /toc-do-mang (đo tốc độ mạng).`,
     `- Về trang: /about (giới thiệu) · /about/bao-mat (dữ liệu được bảo vệ thế nào) · /about/studio, /about/nhan-du-an (hợp tác làm dự án: chọn gói, gửi yêu cầu) · /about/quy-trinh (quy trình làm dự án).`,
     boGia ? false : '- Mua sắm: /pro (gói Pro) · /shop (công cụ AI và key) · /wallet (ví điểm) · /my-orders (đơn đã mua) · /my-codes (mã và key của tôi).',
     '- Tài khoản: /dashboard · /profile · /settings (tài khoản, giao diện, thông báo, riêng tư).',

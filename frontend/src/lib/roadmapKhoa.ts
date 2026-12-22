@@ -37,6 +37,9 @@ export interface ChuongVao { id: number; title: string; description?: string | n
 export interface MoTaBai {
   hoc: string; canBiet: string; lamDuoc: string; ketHop: string;
   canBietBai?: string[]; ketHopBai?: string[]; ketHopKhoa?: string[];
+  /** Từ 22/12/2026 (bảng lesson_previews). */
+  ngonNgu?: 'vi' | 'en'; dangSoan?: boolean; namDuoc?: string[]; khaiNiem?: { ten: string; nghia: string }[]; thucHanh?: { phut: number | null } | null;
+  nguon?: { ten: string; deLam: string; url: string; trong?: boolean }[]; nenHocTruoc?: number[]; dungLaiO?: number[];
 }
 export interface MetaRoadmap {
   khoa?: string;
@@ -151,20 +154,21 @@ export function dungRoadmap(
       const truoc = bi > 0 ? c.lessons[bi - 1] : (ci > 0 ? chuongDs[ci - 1].lessons[chuongDs[ci - 1].lessons.length - 1] : undefined);
       const cungChuongThucHanh = c.lessons.filter((x) => x.id !== b.id && LOAI_PHAI.has(loaiBai(x))).slice(0, 2);
       const trangThai: TrangThai = xong(b.id) ? 'xong' : b.id === nutHienTai ? 'dang' : 'chua';
-      if (md) soCoMoTa++;
+      const coMoTa = Boolean(md && !md.dangSoan);
+      if (coMoTa) soCoMoTa++;
       const moTa = cat(chonNgu(b.description, lang));
       const nutMoi: NutRoadmap = {
         id: b.id, slug: b.slug ?? String(b.id), ten: tenBai, so, loai, ben: LOAI_PHAI.has(loai) ? 'phai' : 'trai',
         thoiLuong: Math.max(0, Number(b.videoDurationSeconds) || 0), trangThai, hocThu: Boolean(b.isFreePreview), thuTu: thuTu++,
         hoc: md?.hoc || moTa,
-        canBiet: md?.canBiet || (truoc ? `Học xong bài trước: ${tachSo(chonNgu(truoc.title, lang)).ten}.` : 'Không cần nền trước — đây là điểm bắt đầu của khoá.'),
+        canBiet: md && !md.canBiet && md.ngonNgu ? '' : md?.canBiet || (truoc ? `Học xong bài trước: ${tachSo(chonNgu(truoc.title, lang)).ten}.` : 'Không cần nền trước — đây là điểm bắt đầu của khoá.'),
         lamDuoc: md?.lamDuoc || '',
         // Không có mô tả biên soạn ⇒ KHÔNG tự viết câu; ngăn chi tiết chỉ hiện link lab/quiz cùng chương (dữ liệu thật).
         ketHop: md?.ketHop || '',
         canBietBai: (md ? (md.canBietBai ?? []).map(lk) : [truoc?.slug ? lk(truoc.slug) : null]).filter((x): x is LienKetBai => Boolean(x)),
         ketHopBai: (md ? (md.ketHopBai ?? []).map(lk) : cungChuongThucHanh.map((x) => (x.slug ? lk(x.slug) : null))).filter((x): x is LienKetBai => Boolean(x)),
         ketHopKhoa: (md?.ketHopKhoa ?? []).map((s) => ({ slug: s, ten: meta?.khoaTen?.[s] ?? s })),
-        coMoTa: Boolean(md),
+        coMoTa,
       };
       return nutMoi;
     });

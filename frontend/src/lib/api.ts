@@ -2272,7 +2272,9 @@ export const coursesApi = {
   // ── Course-LEVEL documents (the fixed "Tài liệu" area) ──
   getCourseDocuments: (courseId: number) => api.get(`/courses/${courseId}/documents`),
   // Roadmap sơ đồ đầu khoá (28/11/2026): 4 ý mỗi bài — content/roadmap-khoa/<slug>.json. null = khoá chưa có mô tả.
-  getCourseRoadmap: (slug: string) => api.get(`/courses/${encodeURIComponent(slug)}/roadmap`),
+  getCourseRoadmap: (slug: string, lang: 'vi' | 'en' = 'vi') => api.get(`/courses/${encodeURIComponent(slug)}/roadmap`, lang === 'en' ? { params: { lang } } : undefined),
+  /** Trang giáo trình của một bài (`bai` = id hoặc slug). Mở được khi chưa đăng nhập; phần chưa có quyền kê ở `khoaPhan`. */
+  getGiaoTrinh: (slug: string, bai: number | string, lang: 'vi' | 'en' = 'vi') => api.get(`/courses/${encodeURIComponent(slug)}/bai/${encodeURIComponent(String(bai))}/giao-trinh`, { params: { lang } }),
   addCourseDocumentLink: (courseId: number, title: string, url: string) =>
     api.post(`/courses/${courseId}/documents/link`, { title, url }),
   uploadCourseDocumentDirect: async (

@@ -1,0 +1,231 @@
+{
+ "khoa": "operating-systems-for-developers",
+ "bai": {
+  "os-6-1-deadlock": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai lệnh chuyển tiền chạy ngược chiều nhau, mỗi lệnh cần khoá cả hai tài khoản. Chương trình dừng: không sập, không lỗi, không tốn CPU. Mỗi luồng giữ đúng thứ luồng kia cần.",
+    "moXe": {
+     "nhan": "Đọc ps",
+     "tieuDe": "Nhìn một tiến trình bị kẹt",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ps",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "PID     LWP STAT %CPU WCHAN            COMMAND"
+          },
+          {
+           "v": "",
+           "t": "\n     27      29 "
+          },
+          {
+           "v": "xa",
+           "t": "Sl"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "gv",
+           "t": "0.0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "futex_do_wait"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "ai",
+           "t": "dl"
+          },
+          {
+           "v": "",
+           "t": "\n     27      30 "
+          },
+          {
+           "v": "xa",
+           "t": "Sl"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "gv",
+           "t": "0.0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "futex_do_wait"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "ai",
+           "t": "dl"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Sl",
+           "nghia": "Đang ngủ. Bận vòng lặp thì đã là R."
+          },
+          {
+           "v": "gv",
+           "t": "0.0",
+           "nghia": "Không tốn CPU: không phải chạy chậm mà là đứng yên."
+          },
+          {
+           "v": "xa",
+           "t": "futex_do_wait",
+           "nghia": "Đang chờ khoá trong nhân. Mọi luồng cùng nằm ở đây là nghi deadlock."
+          },
+          {
+           "v": "ai",
+           "t": "dl",
+           "nghia": "Tên chương trình."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Bốn bước tới chỗ chết đứng",
+     "gioiThieu": "T1 chuyển A sang B, T2 chuyển B sang A, ở chế độ `naive`.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "t1",
+         "ten": "Luồng T1",
+         "phu": "A→B"
+        },
+        {
+         "id": "t2",
+         "ten": "Luồng T2",
+         "phu": "B→A"
+        },
+        {
+         "id": "b",
+         "ten": "Khoá B",
+         "phu": "tài khoản 2"
+        },
+        {
+         "id": "a",
+         "ten": "Khoá A",
+         "phu": "tài khoản 1"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "t1",
+         "den": "a",
+         "nhan": "khoá được",
+         "ketQua": "duoc",
+         "dong": "pthread_mutex_lock(&from->m);"
+        },
+        {
+         "tu": "t2",
+         "den": "b",
+         "nhan": "khoá được",
+         "ketQua": "duoc",
+         "dong": "pthread_mutex_lock(&from->m);"
+        },
+        {
+         "tu": "t1",
+         "den": "b",
+         "nhan": "chờ",
+         "ketQua": "hong",
+         "dong": "pthread_mutex_lock(&to->m);"
+        },
+        {
+         "tu": "t2",
+         "den": "a",
+         "nhan": "chờ",
+         "ketQua": "hong",
+         "dong": "pthread_mutex_lock(&to->m);",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "T1 giữ A chờ B, T2 giữ B chờ A. Luôn khoá tài khoản có id nhỏ trước thì vòng chờ này không thể hình thành."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Làm cho nó xảy ra",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "timeout 5 ./dl naive; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "pid 22, mode naive: T1 moves A->B, T2 moves B->A, 5000 transfers each",
+         "exit=124"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Khoá theo thứ tự từ → tới",
+       "sac": "xa",
+       "giaiThich": "Mã thoát 124 là `timeout` phải giết nó: năm giây chưa xong nổi một lượt chuyển."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dịch vụ đứng im, CPU 0%, mọi luồng ở `futex_do_wait`. Nghi gì trước?",
+      "dapAn": [
+       "Vòng lặp vô hạn",
+       "Deadlock",
+       "Hết đĩa"
+      ],
+      "dung": 1,
+      "vi": "Vòng lặp vô hạn thì CPU đầy. Đứng yên chờ khoá là dấu hiệu của deadlock."
+     },
+     {
+      "hoi": "Cách phòng gọn nhất khi cần hai khoá?",
+      "dapAn": [
+       "Khoá theo một thứ tự cố định",
+       "Thêm sleep",
+       "Tăng số luồng"
+      ],
+      "dung": 0,
+      "vi": "Mọi bên cùng khoá id nhỏ trước thì không ai giữ thứ người kia đang đòi trước."
+     },
+     {
+      "hoi": "Chờ có hạn rồi lùi thì phải làm gì với khoá đang giữ?",
+      "dapAn": [
+       "Giữ tiếp",
+       "Nhả hết rồi thử lại sau một khoảng ngẫu nhiên",
+       "Khoá thêm lần nữa"
+      ],
+      "dung": 1,
+      "vi": "Không nhả thì bên kia vẫn kẹt. Lùi ngẫu nhiên để hai bên không đụng nhau lần nữa."
+     }
+    ]
+   }
+  }
+ }
+}

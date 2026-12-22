@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
+- **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
+- **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.
+- **Cách sửa:** bỏ khối Toàn cảnh và mọi ảnh chụp ở lộ trình; gỡ 224 hình khỏi `content/lesson-images` (tệp trên kho còn nguyên, kê khai lưu riêng), giữ một hình của bài `auth.log`.
+- **Ảnh hưởng:** 8 khoá, từ lượt tám (01:42 23/12). Không mất chữ hay bài nào.
+- **Bài học:** hình trong bài phải là sơ đồ, mô phỏng, code, tính toán. Đổi kiểu hàng loạt thì gửi vài mẫu, được duyệt mới nhân ra.
+
 ### 23/12/2026 — Script nhập nhạc — chạy `--ghi` trên web thật báo "Không tìm thấy tài khoản quản trị", không nhập bài nào (NHAPNHAC2312)
 - **Triệu chứng:** lượt chạy thử (không ghi) báo 56/56 bài ổn, tới lượt `--ghi` thì dừng ngay, chưa ghi gì.
 - **Nguyên nhân:** `scripts/nhac-nhap-nguon-mo.mjs:23` chỉ tìm vai trò `ROLE_ADMIN`, còn web thật dùng `ADMIN`. Lượt chạy thử bỏ qua bước tìm tài khoản nên không lộ.

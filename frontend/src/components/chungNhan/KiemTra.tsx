@@ -32,8 +32,9 @@ export default function KiemTra({ ketQua, ma = '', nnDau }: { ketQua?: 'khong-co
       <div className="giua">
         <h1>{ketQua === 'khong-co' ? g.hKhong : ketQua === 'loi' ? g.hLoi : g.h}</h1>
         <p className="phu" role={ketQua ? 'alert' : undefined} style={{ overflowWrap: 'anywhere' }}>{ketQua === 'khong-co' ? g.pKhong(ma) : ketQua === 'loi' ? g.pLoi : g.p}</p>
-        <form className="go" onSubmit={gui} noValidate>
-          <label>{g.nhan}<input type="text" value={o} onChange={(e) => { setO(e.target.value); setTrong(false); }} placeholder="CT-2026-7K3F9A2M" autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={trong} aria-describedby={trong ? 'cn-trong' : undefined} /></label>
+        {/* action + name: bấm trước khi trang chạy xong mã (mạng chậm) thì trình duyệt tự gửi, app/kiem-tra/page.tsx chuyển tới đúng tờ. */}
+        <form className="go" action="/kiem-tra" method="get" onSubmit={gui} noValidate>
+          <label>{g.nhan}<input type="text" name="ma" value={o} onChange={(e) => { setO(e.target.value); setTrong(false); }} placeholder="CT-2026-7K3F9A2M" autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={trong} aria-describedby={trong ? 'cn-trong' : undefined} /></label>
           <button className="nut chinh" type="submit">{g.nut}</button>
         </form>
         {trong && <p id="cn-trong" role="alert" className="loi">{g.trong}</p>}

@@ -1727,7 +1727,8 @@ function CourseVideoPlayer({
   }, []);
 
   useEffect(() => {
-    containerRef.current?.focus();
+    // KH-03: không cho trình duyệt tự cuộn tới khung video — cuộn đó đẩy tên bài chui xuống dưới thanh trên.
+    containerRef.current?.focus({ preventScroll: true });
   }, []);
 
   const resetHideTimer = () => {

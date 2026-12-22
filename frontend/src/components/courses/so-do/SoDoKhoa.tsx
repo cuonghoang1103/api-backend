@@ -43,6 +43,12 @@ const VANG = {
   chu: 'var(--sd-chuong-chu, #1c1917)',
   vien: 'var(--sd-chuong-vien, #a16207)',
 };
+/** KH-01: chỉ chương ĐANG HỌC mang màu nhấn; xong ⇒ xanh lá, chưa học ⇒ trung tính (đúng chú giải). */
+function mauChuong(tt: TrangThai) {
+  if (tt === 'dang') return VANG;
+  if (tt === 'xong') return { nen: 'var(--bg-card)', vien: 'var(--sd-xong-vien, #15803d)', chu: 'var(--text-primary)' };
+  return { nen: 'var(--bg-card)', vien: 'var(--sd-chua, #94a3b8)', chu: 'var(--text-primary)' };
+}
 const RONG = 1160; // bề ngang canvas (px, chưa thu phóng)
 
 const T = {
@@ -131,9 +137,10 @@ function ONut({ n, lang, chon, onChon, onRef }: {
 
 function OChuong({ c, lang, onRef }: { c: ChangRoadmap; lang: Lang; onRef?: (el: HTMLDivElement | null) => void }) {
   const pct = c.tong ? Math.round((c.xong / c.tong) * 100) : 0;
+  const mau = mauChuong(c.trangThai);
   return (
     <div ref={onRef} className="relative z-[1] w-full rounded-xl border-2 px-3 py-2.5 text-center shadow-sm"
-      style={{ background: VANG.nen, borderColor: c.trangThai === 'xong' ? 'var(--sd-xong-vien, #15803d)' : VANG.vien, color: VANG.chu }}>
+      style={{ background: mau.nen, borderColor: mau.vien, color: mau.chu }}>
       <div className="flex items-center justify-center gap-1.5 text-[length:var(--sd-fs-nho,10.5px)] font-bold uppercase tracking-wider opacity-75">
         {c.trangThai === 'xong' && <Check className="h-3 w-3" strokeWidth={3.5} />}{c.nhan}
       </div>
@@ -346,21 +353,26 @@ function SoDoMayTinh({ chang, lang, chonId, onChon, yeuCau, hocDuoc, toanMan }: 
   );
 }
 
-function SoDoDienThoai({ chang, lang, chonId, onChon }: { chang: ChangRoadmap[]; lang: Lang; chonId: number | null; onChon: (n: NutRoadmap) => void }) {
+function SoDoDienThoai({ chang, lang, chonId, onChon, toanMan }: { toanMan: boolean; chang: ChangRoadmap[]; lang: Lang; chonId: number | null; onChon: (n: NutRoadmap) => void }) {
   const dangMo = chang.find((c) => c.trangThai === 'dang')?.id ?? chang[0]?.id;
   const [mo, setMo] = useState<Set<number>>(() => new Set(dangMo != null ? [dangMo] : []));
+  const dsRef = useRef<HTMLOListElement>(null);
+  // KH-02: mở ra là đứng ở bài đang học (đặt trước lần vẽ đầu ⇒ không thấy nhảy). Chỉ khi sơ đồ tự cuộn (toàn màn hình).
+  useLayoutEffect(() => {
+    if (toanMan) dsRef.current?.querySelector<HTMLElement>('[data-dang="1"]')?.scrollIntoView({ block: 'center' });
+  }, [toanMan]);
   return (
-    <ol className="relative space-y-3 pl-7">
+    <ol ref={dsRef} className="relative space-y-3 pl-7">
       <span aria-hidden className="absolute bottom-3 left-[11px] top-3 w-[3px] rounded-full" style={{ background: 'var(--sd-truc, linear-gradient(#3b82f6, #6366f1))' }} />
       {chang.map((c) => {
         const m = mo.has(c.id);
         return (
           <li key={c.id} className="relative">
-            <span aria-hidden className="absolute -left-[23px] top-4 h-3.5 w-3.5 rounded-full border-2" style={{ background: c.trangThai === 'xong' ? 'var(--sd-xong, #22c55e)' : VANG.nen, borderColor: c.trangThai === 'xong' ? 'var(--sd-xong-vien, #15803d)' : VANG.vien }} />
+            <span aria-hidden className="absolute -left-[23px] top-4 h-3.5 w-3.5 rounded-full border-2" style={{ background: c.trangThai === 'xong' ? 'var(--sd-xong, #22c55e)' : mauChuong(c.trangThai).nen, borderColor: mauChuong(c.trangThai).vien }} />
             <button type="button" aria-expanded={m} onClick={() => setMo((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })} className="block w-full text-left">
               <div className="relative">
                 <OChuong c={c} lang={lang} />
-                <span className="absolute right-2 top-2 z-[2]" style={{ color: VANG.chu }}>{m ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}</span>
+                <span className="absolute right-2 top-2 z-[2]" style={{ color: mauChuong(c.trangThai).chu }}>{m ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}</span>
               </div>
             </button>
             {m && (
@@ -550,6 +562,14 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
     return () => { window.removeEventListener('keydown', f); document.body.style.overflow = cu; };
   }, [toanMan, chonId, thoatToanMan]);
 
+  // KH-05: sơ đồ toàn màn hình hoặc bảng chi tiết đang mở ⇒ ẩn nút CuongMini (globals.css) để không che "Vào học".
+  const cheNut = toanMan || chonId != null;
+  useEffect(() => {
+    if (!cheNut) return;
+    document.documentElement.classList.add('so-do-mo');
+    return () => document.documentElement.classList.remove('so-do-mo');
+  }, [cheNut]);
+
   if (!rd.chang.length) return null;
   const pct = rd.tongNut ? Math.round((rd.soXong / rd.tongNut) * 100) : 0;
   const loaiCo = [...new Set(tatCa.map((n) => n.loai))];
@@ -609,7 +629,7 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
           </div>
           <div className="mt-3">
             {hep
-              ? <SoDoDienThoai chang={rd.chang} lang={lang} chonId={chonId} onChon={onChon} />
+              ? <SoDoDienThoai toanMan={toanMan} chang={rd.chang} lang={lang} chonId={chonId} onChon={onChon} />
               : <SoDoMayTinh chang={rd.chang} lang={lang} chonId={chonId} onChon={onChon} yeuCau={yeuCau} hocDuoc={hocDuoc} toanMan={toanMan} />}
           </div>
         </>

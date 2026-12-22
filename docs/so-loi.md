@@ -19,6 +19,13 @@
 - **Ảnh hưởng:** tiếng Anh năm tập và mọi trang bài mới; tiếng Nhật chỉ có một mũi tên không chữ.
 - **Bài học:** thay vỏ thì đối chiếu cả lối vào, lối ra, không chỉ nội dung. Test giữ: mọi khung đều có nút này ở vị trí đầu.
 
+### 22/12/2026 — Web (trang học) — mở bài thì tên bài bị thanh trên che, mục lục đứng sai chỗ, sơ đồ tím hết (SODO2212)
+- **Triệu chứng:** mở `/learn?lessonId=51412` trang tự cuộn xuống, dòng đầu tên bài nằm dưới thanh trên; cột mục lục mở chương 7 nhưng bài 7.5 ở dưới mép; sơ đồ khoá học 0% mà cả 19 chương tô màu "Đang học".
+- **Nguyên nhân:** trình phát video gọi `focus()` lúc gắn vào trang (`LearnPageClient.tsx`, `CourseVideoPlayer`) nên trình duyệt cuộn tới nó. `MucLucHocV2.tsx` dùng `offsetTop`, mà `<ol>` của chương có `position: relative` nên số đo tính từ chương chứ không từ khung cuộn. `SoDoKhoa` tô mọi chương cùng một biến màu nhấn.
+- **Cách sửa:** `focus({ preventScroll: true })`; đo bằng `getBoundingClientRect` so với khung cuộn; chương chỉ tím khi chứa bài đang mở (`roadmapKhoa.ts`, có test).
+- **Ảnh hưởng:** mọi khoá và môn Academy có video. Không mất dữ liệu.
+- **Bài học:** `focus()` lúc mở trang luôn kèm `preventScroll`; `offsetTop` chỉ đúng khi biết chắc offsetParent là khung cuộn.
+
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
 - **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.

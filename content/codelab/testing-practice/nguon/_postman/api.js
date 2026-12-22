@@ -116,7 +116,7 @@ export function createApi({ now = () => Date.now(), ttl = 3600 } = {}) {
     let input = {};
     if (body) { try { input = JSON.parse(body); } catch { return fail(400, 'BAD_JSON'); } }
     if (route === 'POST /api/login') {
-      const role = USERS[input.username];
+      const role = Object.hasOwn(USERS, String(input.username)) ? USERS[input.username] : null;   // not "constructor" and the like
       if (!role || input.password !== PASSWORD) return fail(401, 'BAD_LOGIN');
       return reply(200, { token: sign(input.username, role), expiresIn: ttl, user: { id: input.username, role } });
     }

@@ -483,6 +483,29 @@
           },
           {
             "moTa": {
+              "en": "The order of the collection counts, not the order of the flag",
+              "vi": "Tính theo thứ tự trong collection, không theo thứ tự của cờ"
+            },
+            "goi": "newmanRun([{ folder: 'A', name: 'x', tests: [true] }, { folder: 'B', name: 'y', tests: [false] }], { folder: ['B', 'A'], bail: true })",
+            "mongDoi": {
+              "requests": 2,
+              "assertions": 2,
+              "failed": 1,
+              "exitCode": 1
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The arguments are unchanged after the call",
+              "vi": "Gọi xong các đối số vẫn nguyên"
+            },
+            "goi": "(() => { const requests = [{ folder: 'A', name: 'x', tests: [false] }, { folder: 'B', name: 'y', tests: [true] }]; const before = JSON.stringify(requests); newmanRun(requests, { bail: true, folder: ['B'] }); return JSON.stringify(requests) === before; })()",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
               "en": "A request without tests, no flags given",
               "vi": "Request không có test, không truyền cờ"
             },
@@ -497,8 +520,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 6",
-              "vi": "Ca ẩn 6"
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
             },
             "goi": "newmanRun([{ folder: 'A', name: 'x', tests: [true] }, { folder: 'A', name: 'y', tests: [false, false, true] }, { folder: 'A', name: 'z', tests: [false] }], { bail: true, suppressExitCode: true })",
             "mongDoi": {

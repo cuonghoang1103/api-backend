@@ -19,7 +19,7 @@ const SCOPE_EN = `<table>
 <tr><td>2. Collection</td><td>inside the collection JSON</td><td>values that belong to the API: passwords of demo users, ids saved between requests</td><td>(in the file)</td></tr>
 <tr><td>3. Environment</td><td>a separate file per machine</td><td><code>baseUrl</code> for local / staging / CI, secrets injected by CI</td><td><code>-e file</code>, <code>--env-var k=v</code></td></tr>
 <tr><td>4. Data</td><td>one row of a CSV/JSON file</td><td>test cases (lesson 10B.4)</td><td><code>-d file</code></td></tr>
-<tr><td>5. Local</td><td>one script run only</td><td>a value computed just before sending</td><td><code>pm.variables.set</code></td></tr>
+<tr><td>5. Local</td><td>one run: a single Send, or the whole collection run</td><td>a value computed just before sending</td><td><code>pm.variables.set</code></td></tr>
 </tbody></table>`;
 const SCOPE_VI = `<table>
 <thead><tr><th>Tầng (yếu → mạnh)</th><th>Nằm ở đâu</th><th>Dùng cho</th><th>Cờ Newman</th></tr></thead>
@@ -28,7 +28,7 @@ const SCOPE_VI = `<table>
 <tr><td>2. Collection</td><td>ngay trong JSON của collection</td><td>giá trị thuộc về API: mật khẩu tài khoản demo, id lưu giữa các request</td><td>(trong tệp)</td></tr>
 <tr><td>3. Environment</td><td>một tệp riêng cho mỗi máy</td><td><code>baseUrl</code> của local / staging / CI, bí mật do CI bơm vào</td><td><code>-e tệp</code>, <code>--env-var k=v</code></td></tr>
 <tr><td>4. Data</td><td>một dòng của tệp CSV/JSON</td><td>ca kiểm thử (bài 10B.4)</td><td><code>-d tệp</code></td></tr>
-<tr><td>5. Local</td><td>chỉ một lần chạy script</td><td>giá trị tính ngay trước khi gửi</td><td><code>pm.variables.set</code></td></tr>
+<tr><td>5. Local</td><td>một lượt chạy: một lần Send, hoặc cả lượt chạy collection</td><td>giá trị tính ngay trước khi gửi</td><td><code>pm.variables.set</code></td></tr>
 </tbody></table>`;
 
 const TOOLS_EN = `<table>

@@ -411,6 +411,34 @@
           },
           {
             "moTa": {
+              "en": "Prefer comes before the check of the body",
+              "vi": "Prefer được xét trước body"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Bearer x', prefer: 'code=409' }, body: { lab: 'BE-201' } })",
+            "mongDoi": {
+              "code": 409,
+              "body": {
+                "error": "OVERLAP"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Another kind of authorization",
+              "vi": "Kiểu xác thực khác"
+            },
+            "goi": "mock({ paths: { 'POST /api/bookings': { security: true, required: ['lab', 'date', 'start', 'end', 'seats'], examples: { 201: { id: 1, lab: 'BE-201' }, 401: { error: 'UNAUTHENTICATED' }, 409: { error: 'OVERLAP' }, 422: { error: 'OFF_GRID' } }, }, 'GET /api/health': { examples: { 200: { status: 'ok' } } }, }, }, { method: 'POST', path: '/api/bookings', headers: { authorization: 'Basic x' }, body: {} })",
+            "mongDoi": {
+              "code": 401,
+              "body": {
+                "error": "UNAUTHENTICATED"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
               "en": "Unknown Prefer code; empty values are present values",
               "vi": "Mã Prefer lạ; giá trị rỗng vẫn là có mặt"
             },

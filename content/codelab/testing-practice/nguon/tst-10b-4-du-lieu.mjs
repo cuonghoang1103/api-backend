@@ -44,12 +44,12 @@ const de2 = jsBai({
 <ul><li>A byte-order mark (${c('\\uFEFF')}) before the first header is removed.</li>
 <li>Lines end with ${c('\\n')} or ${c('\\r\\n')}; empty lines are skipped.</li>
 <li>A cell in double quotes may contain commas; two double quotes inside it mean one.</li>
-<li>Every value stays a string: ${c('20')} becomes ${c('"20"')}.</li></ul>`,
+<li>Every value stays a string, spaces included: ${c('20')} becomes ${c('"20"')}.</li></ul>`,
   vi: `<p>BA xuất các ca kiểm thử từ Excel. Viết ${c('readRows(csv)')}: dòng đầu là tên cột, mỗi dòng còn lại thành một object. Đó là thứ ${c('pm.iterationData')} giữ ở từng iteration.</p>
 <ul><li>Dấu BOM (${c('\\uFEFF')}) đứng trước tiêu đề đầu tiên bị bỏ đi.</li>
 <li>Dòng kết thúc bằng ${c('\\n')} hoặc ${c('\\r\\n')}; dòng trống bị bỏ qua.</li>
 <li>Ô nằm trong ngoặc kép được chứa dấu phẩy; hai dấu ngoặc kép liền nhau bên trong nghĩa là một.</li>
-<li>Mọi giá trị vẫn là chuỗi: ${c('20')} thành ${c('"20"')}.</li></ul>`,
+<li>Mọi giá trị vẫn là chuỗi, giữ cả khoảng trắng: ${c('20')} thành ${c('"20"')}.</li></ul>`,
   yc: [['A quoted cell never contains a line break in this exercise.', 'Trong bài này ô có ngoặc kép không chứa xuống dòng.'], ['Missing cells at the end of a line become empty strings.', 'Ô thiếu ở cuối dòng thành chuỗi rỗng.']],
   dau: `function readRows(csv) {
   // TODO: fine for simple files, wrong for Excel
@@ -94,11 +94,13 @@ const de2 = jsBai({
     { goi: `readRows("a,b,c\\n1,2\\n\\n4,5,6")`, an: true, moTa: ['A short row and an empty line', 'Dòng thiếu ô và dòng trống'] },
     { goi: `readRows('"x,y",z\\n1,"2"')`, an: true, moTa: ['Quotes in the header line', 'Ngoặc kép ở dòng tiêu đề'] },
     { goi: `readRows('only,header')`, an: true },
+    { goi: `readRows('a,b\\n" x",y ')`, an: true, moTa: ['Spaces belong to the value', 'Khoảng trắng thuộc về giá trị'] },
   ],
   sai: [
     ['quên BOM', ".replace(/^\\uFEFF/, '')", ''],
     ['quên CRLF', 'split(/\\r?\\n/)', "split('\\n')"],
     ['bỏ quên dấu ngoặc kép nhân đôi', `if (quoted && line[i + 1] === '"') { out[out.length - 1] += '"'; i++; }`, 'if (false) {}'],
+    ['cắt khoảng trắng của ô', '    return out;', '    return out.map((x) => x.trim());'],
     ['ô thiếu thành undefined', "values[i] ?? ''", 'values[i]'],
   ],
   goiY: [['split(",") cannot know about quotes. Walk through the line character by character and remember whether you are inside quotes.', 'split(",") không biết gì về ngoặc kép. Đi qua từng ký tự và nhớ mình đang ở trong hay ngoài ngoặc kép.'], ['The BOM is one invisible character at position 0. Remove it before you split the lines.', 'BOM là một ký tự vô hình ở vị trí 0. Bỏ nó trước khi tách dòng.']],
@@ -153,7 +155,7 @@ newman({
     name: 'Book one row', method: 'POST', url: '{{baseUrl}}/api/bookings',
     body: '{ "lab": "{{lab}}", "date": "2026-12-01", "start": "{{start}}", "end": "{{end}}", "seats": {{seats}} }',
     prerequest: () => pm.sendRequest({
-      url: '{{baseUrl}}/api/login', method: 'POST',
+      url: pm.variables.replaceIn('{{baseUrl}}/api/login'), method: 'POST',
       body: { mode: 'raw', raw: JSON.stringify({ username: pm.iterationData.get('user'), password: 'labflow-demo' }) },
     }, (err, res) => pm.variables.set('token', res.json().token)),
     test: () => {
@@ -169,7 +171,7 @@ newman({
 }, { data: rows });
 `;
 const de4 = dePm({
-  ten: { en: 'Write the data file that catches nine boundary bugs', vi: 'Viết tệp dữ liệu bắt được chín lỗi ở giá trị biên' },
+  ten: { en: 'Write the data file that catches fourteen boundary bugs', vi: 'Viết tệp dữ liệu bắt được mười bốn lỗi ở giá trị biên' },
   kho: 'HARD', phut: 40, toiThieu: 12,
   en: `<p>The request, the login and the test script are finished. Your work is the table. The starter has twelve comfortable cases, all in the middle of their range, and none of them notices a rule that is off by one. Replace and add rows until every planted bug makes at least one row red.</p>
 <p>Rules: open 07:00 to 21:00 · at most 4 hours · 30-minute grid · end after start · 1 to 200 seats · a student needs approval above 30 seats, a lecturer (${c('thay')}) never. Two bookings in the same lab may touch (09:00 to 11:00 and 11:00 to 12:00) but not overlap.</p>`,
@@ -209,17 +211,22 @@ overlaps by half an hour  | BE-416 | 11:30 | 12:30 | 20    | an   | 409    | OVE
   loi: [
     { label: '07:00 is refused', from: 'if (start < OPEN ||', to: 'if (start <= OPEN ||', goiY: ['a booking that starts exactly at opening time', 'một lượt bắt đầu đúng giờ mở cửa'] },
     { label: 'the lab closes at 21:30', from: 'const CLOSE = 21 * 60;', to: 'const CLOSE = 21 * 60 + 30;', goiY: ['one grid step after closing time', 'quá giờ đóng cửa một bước lưới'] },
+    { label: 'the lab opens at 06:30', from: 'const OPEN = 7 * 60;', to: 'const OPEN = 6 * 60 + 30;', goiY: ['one grid step before opening time', 'trước giờ mở cửa một bước lưới'] },
+    { label: '4 and a half hours are allowed', from: 'const MAX_MINUTES = 240;', to: 'const MAX_MINUTES = 270;', goiY: ['one grid step longer than 4 hours', 'dài hơn 4 giờ một bước lưới'] },
     { label: 'exactly 4 hours is too long', from: 'if (end - start > MAX_MINUTES)', to: 'if (end - start >= MAX_MINUTES)', goiY: ['08:00 to 12:00', '08:00 tới 12:00'] },
     { label: 'end = start is allowed', from: 'if (end <= start)', to: 'if (end < start)', goiY: ['a booking of zero minutes', 'một lượt dài 0 phút'] },
     { label: 'only the start time must be on the grid', from: 'if (start % 30 !== 0 || end % 30 !== 0)', to: 'if (start % 30 !== 0)', goiY: ['a correct start and an end at a quarter past', 'giờ bắt đầu đúng lưới, giờ kết thúc lẻ 15 phút'] },
     { label: '30 seats needs approval', from: 'input.seats > APPROVAL_SEATS', to: 'input.seats >= APPROVAL_SEATS', goiY: ['30 seats booked by a student', 'sinh viên đặt 30 chỗ'] },
+    { label: '31 seats need no approval', from: 'const APPROVAL_SEATS = 30;', to: 'const APPROVAL_SEATS = 31;', goiY: ['the first group that needs approval', 'nhóm đầu tiên cần duyệt'] },
+    { label: 'a lecturer needs approval as well', from: "user.role === 'STUDENT' && input.seats", to: 'input.seats', goiY: ['the same large group, booked by thay', 'cùng nhóm đông đó, do thay đặt'] },
     { label: '0 seats is accepted', from: 'input.seats < 1', to: 'input.seats < 0', goiY: ['below the smallest group', 'dưới nhóm nhỏ nhất'] },
     { label: '200 seats is refused', from: 'input.seats > 200', to: 'input.seats >= 200', goiY: ['the largest group that is still allowed', 'nhóm lớn nhất còn được phép'], an: true },
+    { label: '201 seats are accepted', from: 'input.seats > 200', to: 'input.seats > 201', goiY: ['one more than the largest group', 'hơn nhóm lớn nhất một người'], an: true },
     { label: 'touching bookings count as overlap', from: 'b.start < input.end && input.start < b.end', to: 'b.start <= input.end && input.start <= b.end', goiY: ['two rows in the same lab, the second starts when the first ends', 'hai dòng cùng phòng, dòng sau bắt đầu khi dòng trước kết thúc'], an: true },
   ],
   goiY: [['For every number in the rules write two rows: the last value that is allowed and the first one that is not.', 'Với mỗi con số trong luật, viết hai dòng: giá trị cuối cùng còn được phép và giá trị đầu tiên không được phép.'], ['The overlap rule needs two rows that share a lab; the first one creates the neighbour.', 'Luật trùng giờ cần hai dòng cùng một phòng; dòng đầu tạo ra người hàng xóm.']],
   hayGap: [['Using one lab for all rows: the cases start to collide and the 409 hides the rule you wanted to test.', 'Dùng một phòng cho mọi dòng: các ca va vào nhau và lỗi 409 che mất luật bạn muốn kiểm.'], ['Trying 06:00 for "too early": it is refused by the correct code and by many wrong ones. The step next to the edge tells them apart.', 'Thử 06:00 cho ca "quá sớm": code đúng từ chối, nhiều bản code sai cũng từ chối. Bước sát mép mới phân biệt được.']],
-  gt: ['<p>The code of the test did not change; only the data did, and the number of caught bugs went from almost none to nine. A boundary bug moves the edge by one step, so only a value on the edge or one step beside it can see the difference.</p>', '<p>Code của test không đổi; chỉ dữ liệu đổi, và số lỗi bắt được từ gần như không có lên chín. Lỗi biên dời mép đi một bước, nên chỉ giá trị nằm trên mép hoặc sát mép một bước mới thấy khác biệt.</p>'],
+  gt: ['<p>The code of the test did not change; only the data did, and the number of caught bugs went from almost none to all fourteen. A boundary bug moves the edge by one step, so only a value on the edge or one step beside it can see the difference.</p>', '<p>Code của test không đổi; chỉ dữ liệu đổi, và số lỗi bắt được từ gần như không có lên đủ mười bốn. Lỗi biên dời mép đi một bước, nên chỉ giá trị nằm trên mép hoặc sát mép một bước mới thấy khác biệt.</p>'],
   kn: ['data-driven test', 'boundary value', 'pm.iterationData'],
 });
 void pre;

@@ -68,4 +68,54 @@ await so('10B.3 pre-request gõ sai: lỗi script + test vẫn xanh', 'b3/d2-typ
     console.log(`${ok ? '✓' : '✗'} bảng bẫy t${i + 1}: ${that}`);
   });
 }
+/* Từ của Chai và của pm.response: câu ĐÚNG phải xanh, câu SAI phải đỏ, từ lạ hoặc gõ nhầm phải đỏ và nêu tên (23/12/2026: bản đầu xanh im lặng). */
+{
+  const { chayDem } = await import(R + 'scripts/codelab-mutation-node.mjs');
+  const XANH = [
+    "pm.expect(5).to.be.at.least(5)", "pm.expect(6).to.be.greaterThan(5)", "pm.expect(5).to.be.within(1, 5)", "pm.expect({ a: 1, b: 2 }).to.have.all.keys('a', 'b')",
+    "pm.expect([3, 1]).to.have.members([1, 3])", "pm.expect([1, 2]).to.have.length(2)", "pm.expect([1, 2]).to.have.lengthOf.at.least(2)", "pm.expect('x').to.be.a('String')",
+    "pm.expect({ a: { b: 1 } }).to.deep.include({ a: { b: 1 } })", "pm.expect({ a: { b: 1 } }).to.have.deep.property('a', { b: 1 })", "pm.expect(0).to.exist", "pm.expect([]).to.be.empty",
+    "pm.response.to.be.success", "pm.response.to.be.ok", "pm.response.to.not.be.error", "pm.response.to.not.have.header('Location')", "pm.response.to.have.body(/ok/)",
+    "pm.response.to.have.jsonBody('status', 'ok')", "pm.response.to.have.jsonBody({ status: 'ok' })", "pm.response.to.be.withBody", "pm.expect(pm.variables.replaceIn('{{noi}}')).to.eql('http://localhost:43180/x')",
+    "pm.expect(pm.variables.get('truoc')).to.eql(1)",
+  ];
+  const DO = [
+    "pm.expect(undefined).to.exist", "pm.expect({ a: { b: 1 } }).to.include({ a: { b: 1 } })", "pm.expect({ a: { b: 1 } }).to.have.property('a', { b: 1 })", "pm.expect(5).to.be.within(6, 9)",
+    "pm.response.to.be.notFound", "pm.response.to.be.unauthorized", "pm.response.to.be.error", "pm.response.to.not.have.status(200)", "pm.response.to.have.jsonBody('status', 'XXX')", "pm.response.to.have.jsonBody('nope')",
+    "pm.expect(false).to.be.tru", "pm.response.to.be.fine", "pm.response.to.have.jsonSchema({})", "pm.sendRequest('{{baseUrl}}/api/health', (e) => { if (e) throw e; })",
+  ];
+  const src = `import { newman, pm } from './postman/newman.js';\nnewman({ variable: { noi: '{{baseUrl}}/x' }, item: [
+    { name: 'a', url: '{{baseUrl}}/api/health', prerequest: () => pm.variables.set('truoc', 1) },
+    { name: 'b', url: '{{baseUrl}}/api/health', test: () => { ${[...XANH, ...DO].map((x, i) => `pm.test('w${i}', () => { ${x}; });`).join('\n')} } }] });`;
+  const kq = (await chayDem({ ...impl, 'c.test.js': src }, ['c.test.js'])).tests;
+  let dung = 0;
+  [...XANH, ...DO].forEach((x, i) => {
+    const t = kq.find((y) => y.ten === `w${i}`);
+    if (t && t.dat === i < XANH.length) dung++;
+    else { hong++; console.log(`✗ ${x}: phải ${i < XANH.length ? 'xanh' : 'đỏ'}`); }
+  });
+  console.log(`✓ từ của pm: ${dung}/${XANH.length + DO.length} câu ra đúng màu`);
+}
+/* Bài làm viết kiểu khác vẫn phải đạt, bài bỏ sót phải trượt: thay một đoạn trong lời giải rồi chấm như trên web. */
+{
+  const thu = async (slug, i, ten, dat, thay) => {
+    const de = (await import(`../${slug}.mjs`)).default.de[i];
+    let ma = de.loiGiai['collection.test.js'];
+    for (const [cu, moi] of thay) { if (!ma.includes(cu)) { hong++; console.log(`✗ ${ten}: không thấy ${cu.slice(0, 50)}`); return; } ma = ma.split(cu).join(moi); }
+    const r = await chamNode(dungKiemMutation(de.tests).tests, { ...de.loiGiai, 'collection.test.js': ma });
+    const daDat = r.xanh && r.diet === r.tong;
+    const ok = daDat === dat;
+    if (!ok) hong++;
+    console.log(`${ok ? '✓' : '✗'} ${slug} đề ${i + 1}, ${ten}: ${daDat ? 'đạt' : 'trượt'} (${r.diet}/${r.tong})${ok ? '' : ` · ${r.loiXanh} · sống: ${r.song.join(' · ')}`}`);
+  };
+  for (const slug of ['tst-10b-2-test-script', 'tst-10b-3-xac-thuc', 'tst-10b-4-du-lieu', 'tst-10b-7-lab-postman']) {
+    const { de } = (await import(`../${slug}.mjs`)).default;
+    for (let i = 0; i < de.length; i++) if (de[i].tests.loai === 'mutation') await thu(slug, i, 'lời giải mẫu', true, []);
+  }
+  await thu('tst-10b-2-test-script', 4, 'dùng notFound + jsonBody({…})', true, [['          pm.response.to.have.status(404);', '          pm.response.to.be.notFound;'], ["pm.expect(pm.response.json()).to.eql({ error: { code: 'NOT_FOUND' } });", "pm.response.to.have.jsonBody({ error: { code: 'NOT_FOUND' } });"]]);
+  await thu('tst-10b-3-xac-thuc', 2, 'dùng unauthorized + jsonBody', true, [['pm.response.to.have.status(401);', 'pm.response.to.be.unauthorized;'], ["pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED');", "pm.response.to.have.jsonBody('error.code', 'UNAUTHENTICATED');"]]);
+  await thu('tst-10b-3-xac-thuc', 2, 'bỏ request token mới', false, [["test: () => pm.test('200', () => pm.response.to.have.status(200)),", "test: () => pm.test('200', () => pm.expect(1).to.eql(1)),"]]);
+  await thu('tst-10b-4-du-lieu', 3, 'bỏ dòng 06:30, 4 giờ 30, 31 và 201 chỗ', false, [['half an hour too early    | BE-402 | 06:30 | 07:30', 'half an hour too early    | BE-402 | 05:30 | 06:30'], ['08:00 | 12:30', '08:00 | 14:30'], ['| 31    |', '| 60    |'], ['| 201   | thay |', '| 300   | thay |']]);
+  await thu('tst-10b-4-du-lieu', 3, 'giờ khác vẫn sát mép', true, [['08:00 | 12:00', '10:00 | 14:00'], ['08:00 | 12:30', '10:00 | 14:30']]);
+}
 process.exit(hong ? 1 : 0);

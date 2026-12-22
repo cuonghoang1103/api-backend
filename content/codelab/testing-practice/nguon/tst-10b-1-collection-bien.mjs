@@ -10,9 +10,9 @@ const de1 = cs({
     q('c1', [`The API runs on ${c('localhost:43180')} for you, on another host for staging and on a third one in CI. Where does ${c('baseUrl')} go?`, `API chạy ở ${c('localhost:43180')} trên máy bạn, ở máy chủ khác cho staging và máy thứ ba trong CI. Đặt ${c('baseUrl')} ở đâu?`],
       ['In one environment file per machine', 'In the collection variables, edited before each run', 'In a global variable shared by the whole workspace', 'In the pre-request script of the first request'],
       ['The requests are the same everywhere, only the place changes. One environment per place means nobody edits the collection. A global leaks into every other collection of the workspace.', 'Request ở đâu cũng như nhau, chỉ nơi chạy thay đổi. Mỗi nơi một environment thì không ai phải sửa collection. Biến global tràn sang mọi collection khác của workspace.']),
-    q('c2', [`A test script saves the id of the new booking so that later requests can use ${c('{{bookingId}}')}. Which call fits?`, `Test script lưu id của lượt đặt mới để các request sau dùng ${c('{{bookingId}}')}. Lời gọi nào hợp?`],
+    q('c2', [`A test script saves the id of the new booking so that later requests can use ${c('{{bookingId}}')}. Which call fits this collection only, also when somebody sends the requests one by one with the Send button?`, `Test script lưu id của lượt đặt mới để các request sau dùng ${c('{{bookingId}}')}. Lời gọi nào chỉ ảnh hưởng tới collection này, và vẫn đúng khi có người bấm Send từng request?`],
       [c("pm.collectionVariables.set('bookingId', b.id)"), c("pm.variables.set('bookingId', b.id)"), c("pm.globals.set('bookingId', b.id)"), c("pm.request.set('bookingId', b.id)")],
-      ['A value produced by the run and used by the next requests is a collection variable. A local variable (pm.variables.set) dies with this request; pm.request.set does not exist.', 'Giá trị sinh ra trong lượt chạy và được request sau dùng là biến collection. Biến local (pm.variables.set) mất ngay khi request này xong; pm.request.set không tồn tại.']),
+      ['A collection variable is stored with the collection, so it is still there when the next request is sent by hand. pm.variables.set lives only until the end of one run: it works in Newman, but after a single Send it is gone. A global would work too, but it leaks into every other collection of the workspace. pm.request.set does not exist.', 'Biến collection được lưu cùng collection nên request sau gửi bằng tay vẫn thấy. pm.variables.set chỉ sống tới hết một lượt chạy: trong Newman thì được, còn bấm Send một lần là mất. Biến global cũng chạy được nhưng tràn sang mọi collection khác của workspace. pm.request.set không tồn tại.']),
     q('c3', ['In which order does Postman run the requests of a collection that has folders?', 'Collection có nhiều folder thì Postman chạy request theo thứ tự nào?'],
       ['From top to bottom, folder after folder', 'All folders at the same time, one thread each', 'In alphabetical order of the request names', 'GET requests first, then the ones that change data'],
       ['That is why the folders are called 0 Setup, 1 Auth, 2 Bookings: login must come before the requests that need the token.', 'Vì thế các folder mang tên 0 Setup, 1 Auth, 2 Bookings: đăng nhập phải đứng trước các request cần token.']),
@@ -62,9 +62,9 @@ const de3 = jsBai({
   ten: { en: 'Write replaceIn: fill {{variables}} the way Postman does', vi: 'Viết replaceIn: điền {{biến}} đúng như Postman' },
   kho: 'MEDIUM', phut: 20,
   en: `<p>Write ${c('replaceIn(text, scopes)')}. ${c('scopes')} is an object that may have the keys ${c('global')}, ${c('collection')}, ${c('environment')}, ${c('data')}, ${c('local')}; each holds plain ${c('{ name: value }')} pairs. Replace every ${c('{{name}}')} by the value of the strongest scope that defines it.</p>
-<p>Two details decide whether your version behaves like the real one: a name that no scope defines stays in the text exactly as written, braces included, and a value such as ${c('0')} or an empty string is still a value.</p>`,
+<p>Two details decide whether your version behaves like the real one: a name that no scope defines stays in the text exactly as written, braces included, and a value such as ${c('0')} or an empty string is still a value. (Postman also fills variables inside a value; here one pass is enough.)</p>`,
   vi: `<p>Viết ${c('replaceIn(text, scopes)')}. ${c('scopes')} là object có thể có các khoá ${c('global')}, ${c('collection')}, ${c('environment')}, ${c('data')}, ${c('local')}; mỗi khoá giữ các cặp ${c('{ tên: giá trị }')}. Thay mọi ${c('{{tên}}')} bằng giá trị của tầng mạnh nhất có định nghĩa tên đó.</p>
-<p>Hai chi tiết quyết định bản của bạn có giống bản thật không: tên không tầng nào định nghĩa thì giữ nguyên trong chuỗi, cả ngoặc nhọn; và giá trị như ${c('0')} hay chuỗi rỗng vẫn là một giá trị.</p>`,
+<p>Hai chi tiết quyết định bản của bạn có giống bản thật không: tên không tầng nào định nghĩa thì giữ nguyên trong chuỗi, cả ngoặc nhọn; và giá trị như ${c('0')} hay chuỗi rỗng vẫn là một giá trị. (Postman còn điền tiếp biến nằm trong giá trị; ở đây thay một lượt là đủ.)</p>`,
   yc: [['Return the new text.', 'Trả về chuỗi mới.'], ['Scopes may be missing; do not throw.', 'Có thể thiếu vài tầng; không được ném lỗi.']],
   dau: `// Strongest first / tầng mạnh nhất đứng trước
 const ORDER = ['local', 'data', 'environment', 'collection', 'global'];
@@ -95,12 +95,16 @@ function replaceIn(text, scopes) {
     { goi: "replaceIn('seats={{seats}}&note={{note}}', { collection: { seats: 20, note: 'x' }, data: { seats: 0, note: '' } })", moTa: ['0 and empty text are values', '0 và chuỗi rỗng là giá trị'] },
     { goi: "replaceIn('{{a}}{{b}}{{a}}', { local: { a: 1 }, global: { a: 9, b: 2 } })", an: true },
     { goi: "replaceIn('no variables here', {})", an: true },
+    { goi: "replaceIn('key={{api-key}}', { environment: { 'api-key': 'k1' } })", an: true, moTa: ['A hyphen in the name', 'Tên có gạch nối'] },
+    { goi: "replaceIn('pay {{price}}', { data: { price: '5$&$1' } })", an: true, moTa: ['A value with $ signs', 'Giá trị có dấu $'] },
     { goi: "replaceIn('{{toString}}', { environment: { x: 1 } })", an: true, moTa: ['A name that every JavaScript object inherits is still undefined here', 'Tên mà mọi object JavaScript đều thừa kế vẫn là chưa định nghĩa'] },
   ],
   sai: [
     ['thứ tự tầng đảo ngược', "['local', 'data', 'environment', 'collection', 'global']", "['global', 'collection', 'environment', 'data', 'local']"],
     ['kiểm truthy: mất số 0', 'if (values && Object.prototype.hasOwnProperty.call(values, name))', 'if (values && values[name])'],
     ['tên lạ thành chuỗi rỗng', 'return all;', "return '';"],
+    ['chỉ nhận chữ và số trong tên', '([^{}]+)', '(\\w+)'],
+    ['thay bằng chuỗi: $& bị hiểu là đoạn khớp', 'return String(values[name]);', "return all.replace(all, String(values[name]));"],
     ['dùng toán tử in', 'Object.prototype.hasOwnProperty.call(values, name)', 'name in values'],
   ],
   goiY: [['Loop over ORDER and return at the first scope that has the name.', 'Lặp qua ORDER và return ngay ở tầng đầu tiên có tên đó.'], ['The callback of String.replace receives the whole match first. Returning it leaves the text unchanged.', 'Hàm truyền cho String.replace nhận cả đoạn khớp ở tham số đầu. Trả lại nó là giữ nguyên chuỗi.']],

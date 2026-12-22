@@ -7,6 +7,20 @@
 
 
 
+### 23/12/2026 — Testing 10B — Newman thu gọn xanh im lặng với từ nó không biết (NEWMANIM2312)
+- **Triệu chứng:** trong Code Lab 10B, `pm.expect(undefined).to.exist`, `pm.response.to.be.notFound` với phản hồi 201 và cả từ gõ nhầm `to.be.tru` đều xanh; ngược lại bài đúng dùng `jsonBody({…})` hay `at.least` bị chấm oan.
+- **Nguyên nhân:** `content/codelab/testing-practice/nguon/_postman/newman.js` chỉ làm các từ dùng trong bài; đọc một thuộc tính không có trên object JavaScript ra `undefined`, không ném lỗi. `pm.sendRequest` còn tự điền `{{biến}}`, bản thật thì không.
+- **Cách sửa:** Proxy ném lỗi nêu tên từ lạ, thêm các từ thông dụng, bỏ điền biến trong `sendRequest`; `_doi-chieu.mjs` có thêm 36 câu đúng/sai và 5 bài làm viết kiểu khác. Bảy đề thêm ca kiểm vì để lọt bài sai.
+- **Ảnh hưởng:** 7 module, 27 đề, chưa lên web.
+- **Bài học:** làm bản thu gọn của một thư viện thì phần KHÔNG làm phải báo lỗi to, và phải thử cả từ gõ sai.
+
+### 23/12/2026 — Bài 10B.1 — dạy sai vòng đời của `pm.variables.set` (BIENLOCAL2312)
+- **Triệu chứng:** bài, video và câu hỏi nói biến local chỉ sống một lần chạy script.
+- **Nguyên nhân:** `content/courses/testing/s10b/collection-bien.mjs` dòng 22 và 31; số đo trong bài chỉ có một request nên không lộ. Thật ra biến sống hết một lượt chạy collection.
+- **Cách sửa:** sửa bảng VI + EN, câu c2 và gợi ý của Code Lab; video 10B.1 phút 6:34 ghi vào danh sách cần sửa.
+- **Ảnh hưởng:** bài và video đang trên web; người học có thể bị biến của request trước lọt sang request sau mà không hiểu vì sao.
+- **Bài học:** câu nói về vòng đời phải đo với ít nhất hai request trong cùng một lượt.
+
 ### 23/12/2026 — Đề thi API Design PT1 câu 25 — lời giải mẫu cho đặt phòng không cần đăng nhập (TOKENTHUAKE2312)
 - **Triệu chứng:** gửi `Authorization: Bearer constructor` vào lời giải mẫu thì nhận 201; câu trả lời 401 lại thiếu `WWW-Authenticate`.
 - **Nguyên nhân:** `content/exams/API-DESIGN-PT1.mjs` tra `TOKENS[token[1]]` trên object thường, nên tên thừa kế như `constructor` cũng có giá trị. Bộ kiểm chỉ thử bài sai mình nghĩ ra, không thử tên thừa kế.

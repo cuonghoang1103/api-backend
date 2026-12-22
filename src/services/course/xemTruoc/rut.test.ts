@@ -112,3 +112,36 @@ test('dấu ngược có sẵn trong bài không nuốt đoạn mã đứng sau'
   const r = rutXemTruoc('<p class="lead">Bấm Alt+` để mở menu, rồi gõ <code>git log</code> trong cửa sổ dòng lệnh bên dưới.</p>');
   assert.equal(r.cauHoi, 'Bấm Alt+\u02cb để mở menu, rồi gõ `git log` trong cửa sổ dòng lệnh bên dưới.');
 });
+
+test('khoảng trắng trước tên mở đầu bằng dấu chấm hay hai chấm là của bài', () => {
+  const r = rutXemTruoc('<h3>Thuật ngữ</h3><ul><li><strong>Bytecode</strong>: lệnh cho JVM, nằm trong tệp .class .</li><li><strong>Root</strong>: biến đặt ở :root , dùng cho cả trang .</li></ul>');
+  assert.deepEqual(r.khaiNiem.map((k) => k.nghia.toLowerCase()), ['lệnh cho jvm, nằm trong tệp .class.', 'biến đặt ở :root, dùng cho cả trang.']);
+});
+
+test('lưới .kv rời: bản Việt và bản Anh của một bài ra cùng một mục', () => {
+  const kv = (ds: string[][]) => ds.map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  const hai = (en: string[][], vi: string[][]) => { const h = `<div class="ml-en">${kv(en)}</div><div class="ml-vi">${kv(vi)}</div>`; return (['vi', 'en'] as const).map((ngonNgu) => rutXemTruoc(h, { ngonNgu })); };
+  const kho = hai([['SQLite', 'A library that reads one file.'], ['Key-value / cache (Redis)', 'Fast lookups by key.']], [['SQLite', 'Một thư viện đọc một file.'], ['Khoá-giá trị / cache (Redis)', 'Tra theo khoá, rất nhanh.']]);
+  assert.deepEqual(kho.map((r) => [r.khaiNiem.length, r.namDuoc.length]), [[2, 0], [2, 0]]);
+  const loi = hai([['“MongoDB, because no schema is faster”', 'Then you write joins by hand.'], ['Copying a famous company', 'Their scale is not yours.'], ['Three databases for two people', 'Each one needs backups.']], [['“MongoDB vì không lược đồ thì nhanh hơn”', 'Rồi tự viết lại phép nối.'], ['Bắt chước công ty nổi tiếng', 'Quy mô của họ không phải của bạn.'], ['Ba cơ sở dữ liệu cho hai người', 'Cái nào cũng cần sao lưu.']]);
+  assert.deepEqual(loi.map((r) => [r.khaiNiem.length, r.namDuoc.length]), [[0, 3], [0, 3]]);
+});
+
+test('không bỏ mục nào vì tên dài; bản Việt và bản Anh đủ như nhau', async () => {
+  const bai = async (tep: string, slug: string) => {
+    const m = await import(new URL(`../../../../content/courses/${tep}.mjs`, import.meta.url).href) as { default: { sections: { lessons: { slug: string; content?: string }[] }[] } };
+    return m.default.sections.flatMap((x) => x.lessons).find((l) => l.slug === slug)!.content!;
+  };
+  for (const [tep, slug, so] of [['background-jobs', 'job-4-6-quiz', 17], ['java-core-chuyen-sau', 'jvc-11-4-quiz', 6]] as const) {
+    const h = await bai(tep, slug);
+    for (const ngonNgu of ['vi', 'en'] as const) assert.equal(rutXemTruoc(h, { ngonNgu }).khaiNiem.length, so, `${slug} ${ngonNgu}`);
+  }
+  const dai = 'Confused Deputy / Indirect Prompt Injection (Phó tướng bị lừa / tiêm chỉ dẫn gián tiếp)';
+  assert.equal(rutXemTruoc(`<h3>Thuật ngữ</h3><div class="kv"><span class="k">${dai}</span><span class="v">Lệnh độc giấu trong dữ liệu.</span></div>`).khaiNiem[0]?.ten, dai);
+});
+
+test('câu nói sai trong ngoặc kép là điều cần nhớ, không phải thuật ngữ', () => {
+  const kv = (k: string, v: string) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const r = rutXemTruoc(kv('MySQL', 'Máy chủ SQL phổ biến.') + kv('MongoDB', 'Kho document.') + kv('“MongoDB không có giao dịch”', 'Có từ bản 4.0.'));
+  assert.deepEqual([r.khaiNiem.length, r.namDuoc], [2, ['“MongoDB không có giao dịch”: Có từ bản 4.0.']]);
+});

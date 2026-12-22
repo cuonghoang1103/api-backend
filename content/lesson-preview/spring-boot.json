@@ -15186,6 +15186,1782 @@
      "lan": "lan"
     }
    }
+  },
+  "sb-8-4-flyway-ci": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một lệnh `ALTER TABLE` chỉ cần một mili giây, và cả trang đứng 13 giây. Nó phải đợi một báo cáo dài chạy xong, còn mọi người thì xếp hàng sau nó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Vì sao cả trang đứng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Xếp hàng",
+         "mau": [
+          {
+           "v": "",
+           "t": "1062 | Timeout | PgSleep | begin; select count(*) from labs; select pg_sleep(15); \n1070 | "
+          },
+          {
+           "v": "xa",
+           "t": "Lock"
+          },
+          {
+           "v": "",
+           "t": " | relation | alter table labs "
+          },
+          {
+           "v": "ca",
+           "t": "add column"
+          },
+          {
+           "v": "",
+           "t": " note text;\n1077 | "
+          },
+          {
+           "v": "xa",
+           "t": "Lock"
+          },
+          {
+           "v": "",
+           "t": " | relation | "
+          },
+          {
+           "v": "gv",
+           "t": "select count(*)"
+          },
+          {
+           "v": "",
+           "t": " from labs;"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "add column",
+           "nghia": "Cần khoá mạnh nhất trên bảng, nên phải đợi báo cáo 15 giây ở dòng trên."
+          },
+          {
+           "v": "gv",
+           "t": "select count(*)",
+           "nghia": "Câu đọc này không hề vướng báo cáo. Nó chỉ đứng sau lệnh ALTER trong hàng."
+          },
+          {
+           "v": "xa",
+           "t": "Lock",
+           "nghia": "Đang chờ khoá."
+          }
+         ]
+        },
+        {
+         "ten": "Có hạn chờ",
+         "mau": [
+          {
+           "v": "",
+           "t": "ERROR:  canceling statement due to "
+          },
+          {
+           "v": "ok",
+           "t": "lock timeout"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "lock timeout",
+           "nghia": "Đặt `lock_timeout` ở đầu migration thì nó bỏ cuộc sau 2 giây và trang chạy tiếp. Mặc định PostgreSQL không có hạn này."
+          }
+         ]
+        },
+        {
+         "ten": "Đổi tên cột",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"timestamp\":\"2026-11-20T01:40:03.860Z\",\"status\":"
+          },
+          {
+           "v": "xa",
+           "t": "500"
+          },
+          {
+           "v": "",
+           "t": ",\"error\":\"Internal Server Error\",\"path\":\"/labs\"}\nERROR: column "
+          },
+          {
+           "v": "ca",
+           "t": "l1_0.capacity"
+          },
+          {
+           "v": "",
+           "t": " does not exist"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "500",
+           "nghia": "Bản cũ của ứng dụng còn chạy, và mọi yêu cầu của nó hỏng từ giây này."
+          },
+          {
+           "v": "ca",
+           "t": "l1_0.capacity",
+           "nghia": "Cột đã mang tên mới, mã cũ thì chưa biết."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thêm cột vào bảng hai triệu dòng",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây, lần đo đầu",
+       "moTa": "Giá trị mặc định tính một lần thì chỉ ghi vào danh mục. Mỗi dòng một giá trị thì phải viết lại cả bảng trong lúc giữ khoá. Đúng từ PostgreSQL 11.",
+       "nhom": [
+        {
+         "ten": "default now()",
+         "ghiChu": "một giá trị chung",
+         "so": 1.667
+        },
+        {
+         "ten": "default clock_timestamp()",
+         "ghiChu": "mỗi dòng một giá trị",
+         "so": 1242.849
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn đổi tên một cột mà không dừng dịch vụ. Bước đầu tiên là gì?",
+      "dapAn": [
+       "Đổi tên cột, rồi deploy bản mới thật nhanh",
+       "Xoá cột cũ trước để mã cũ không đọc nhầm",
+       "Thêm cột mới và giữ hai cột khớp nhau"
+      ],
+      "dung": 2,
+      "vi": "Xoá cột cũ là việc của lần deploy sau, khi không còn bản cũ nào chạy."
+     },
+     {
+      "hoi": "Trên một cơ sở dữ liệu không ai khác dùng, `create index concurrently` đứng một mình trong tệp mà Flyway vẫn treo mãi. Nó đang chờ ai?",
+      "dapAn": [
+       "Ổ đĩa còn chỗ trống",
+       "Một người dùng đang ghi vào bảng",
+       "Giao dịch giữ khoá của chính Flyway"
+      ],
+      "dung": 2,
+      "vi": "Với PostgreSQL, tắt `transactional-lock` của Flyway thì nó giữ khoá theo phiên và hết treo."
+     },
+     {
+      "hoi": "Migration chạy ngoài giao dịch hỏng ở câu thứ hai. Câu thứ nhất thì sao?",
+      "dapAn": [
+       "Vẫn còn đó, phải dọn tay rồi mới chạy lại",
+       "Flyway bỏ qua nó ở lần sau",
+       "Tự quay lại hết, giống như mọi migration khác"
+      ],
+      "dung": 0,
+      "vi": "Chỉ dùng cách này cho câu bắt buộc phải vậy, mỗi tệp một câu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "An `ALTER TABLE` that needs one millisecond, and the whole site stands still for 13 seconds. It was waiting for a long report to finish, and everybody else queued up behind it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Why the site stops",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The queue",
+         "mau": [
+          {
+           "v": "",
+           "t": "1062 | Timeout | PgSleep | begin; select count(*) from labs; select pg_sleep(15); \n1070 | "
+          },
+          {
+           "v": "xa",
+           "t": "Lock"
+          },
+          {
+           "v": "",
+           "t": " | relation | alter table labs "
+          },
+          {
+           "v": "ca",
+           "t": "add column"
+          },
+          {
+           "v": "",
+           "t": " note text;\n1077 | "
+          },
+          {
+           "v": "xa",
+           "t": "Lock"
+          },
+          {
+           "v": "",
+           "t": " | relation | "
+          },
+          {
+           "v": "gv",
+           "t": "select count(*)"
+          },
+          {
+           "v": "",
+           "t": " from labs;"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "add column",
+           "nghia": "It needs the strongest lock on the table, so it waits for the 15-second report above."
+          },
+          {
+           "v": "gv",
+           "t": "select count(*)",
+           "nghia": "This read has no quarrel with the report. It is simply behind the ALTER in the queue."
+          },
+          {
+           "v": "xa",
+           "t": "Lock",
+           "nghia": "Waiting for a lock."
+          }
+         ]
+        },
+        {
+         "ten": "With a limit",
+         "mau": [
+          {
+           "v": "",
+           "t": "ERROR:  canceling statement due to "
+          },
+          {
+           "v": "ok",
+           "t": "lock timeout"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "lock timeout",
+           "nghia": "Set `lock_timeout` at the top of the migration and it gives up after 2 seconds, so the site carries on. By default PostgreSQL has no such limit."
+          }
+         ]
+        },
+        {
+         "ten": "Renaming",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"timestamp\":\"2026-11-20T01:40:03.860Z\",\"status\":"
+          },
+          {
+           "v": "xa",
+           "t": "500"
+          },
+          {
+           "v": "",
+           "t": ",\"error\":\"Internal Server Error\",\"path\":\"/labs\"}\nERROR: column "
+          },
+          {
+           "v": "ca",
+           "t": "l1_0.capacity"
+          },
+          {
+           "v": "",
+           "t": " does not exist"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "500",
+           "nghia": "The old version is still running, and from this second every request to it fails."
+          },
+          {
+           "v": "ca",
+           "t": "l1_0.capacity",
+           "nghia": "The column has a new name and the old code does not know."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Adding a column to two million rows",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds, first run",
+       "moTa": "A default worked out once goes into the catalogue. A different value per row rewrites the table while holding the lock. True from PostgreSQL 11 on.",
+       "nhom": [
+        {
+         "ten": "default now()",
+         "ghiChu": "one shared value",
+         "so": 1.667
+        },
+        {
+         "ten": "default clock_timestamp()",
+         "ghiChu": "a value per row",
+         "so": 1242.849
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You want to rename a column with no downtime. What is the first step?",
+      "dapAn": [
+       "Rename the column, then deploy the new version quickly",
+       "Drop the old column first so that old code cannot read it",
+       "Add the new column and keep both in step"
+      ],
+      "dung": 2,
+      "vi": "Dropping the old one belongs to a later deploy, once no old version is running."
+     },
+     {
+      "hoi": "Nobody else is using the database, `create index concurrently` is alone in its file, and Flyway still hangs. What is it waiting for?",
+      "dapAn": [
+       "Free space on the disk",
+       "A user who is writing to the table",
+       "Flyway's own transaction that holds its lock"
+      ],
+      "dung": 2,
+      "vi": "On PostgreSQL, switch Flyway's `transactional-lock` off. It then holds its lock per session and the hang is gone."
+     },
+     {
+      "hoi": "A migration outside a transaction fails on its second statement. What about the first?",
+      "dapAn": [
+       "It stays, and you clean up by hand before running again",
+       "Flyway skips it next time",
+       "It rolls back by itself, just as every other migration does"
+      ],
+      "dung": 0,
+      "vi": "Keep this for statements that insist on it, one per file."
+     }
+    ]
+   }
+  },
+  "sb-10-1-mass-assignment": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một sinh viên sửa tên hiển thị của mình, và gửi kèm thêm một trường `role`. Lần đăng nhập sau, bạn ấy là ADMIN. Lỗi nằm ở một dòng mã \"chép hết cho tiện\".",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một trường thừa",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lộ khi đọc",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"avatarUrl\":null,\"displayName\":\"Lan Nguyen\",\"id\":2,\""
+          },
+          {
+           "v": "xa",
+           "t": "passwordHash"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "passwordHash",
+           "nghia": "Chưa ai tấn công gì. Chỉ vì trả thẳng entity mà chuỗi băm mật khẩu đi ra ngoài."
+          }
+         ]
+        },
+        {
+         "ten": "Lên quyền",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ curl -X PATCH /v0/me -H \"Authorization: Bearer $LAN\" -d '{\"displayName\":\"Lan Nguyen\",\""
+          },
+          {
+           "v": "xa",
+           "t": "role"
+          },
+          {
+           "v": "",
+           "t": "\":\"ADMIN\"}'\n"
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "role",
+           "nghia": "Entity có hàm set cho trường này, nên máy cứ thế gán vào."
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200",
+           "nghia": "Và lưu xuống. Token cũ vẫn ghi STUDENT, đăng nhập lại mới thành ADMIN."
+          }
+         ]
+        },
+        {
+         "ten": "Đã vá",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"username\":\"SE180124\",\"role\":\""
+          },
+          {
+           "v": "ok",
+           "t": "STUDENT"
+          },
+          {
+           "v": "",
+           "t": "\",\"displayName\":\"An Tran\",\"avatarUrl\":null}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "STUDENT",
+           "nghia": "Nhận dữ liệu bằng một record không có trường đó thì không có chỗ nào để đặt."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao đánh dấu `@JsonIgnore` lên trường `role` của entity chưa phải cách tốt?",
+      "dapAn": [
+       "Jackson bỏ qua annotation này khi đọc JSON vào",
+       "Trường nhạy cảm thêm sau này lại phải có người nhớ",
+       "Nó làm Hibernate không lưu trường đó nữa"
+      ],
+      "dung": 1,
+      "vi": "Đó là danh sách cấm. Record cho phép đúng những gì bạn liệt kê, thứ mới thêm thì mặc định là không."
+     },
+     {
+      "hoi": "Bật chế độ báo lỗi khi gặp trường lạ mà vẫn nhận thẳng vào entity. Có chặn được `role` không?",
+      "dapAn": [
+       "Có, nhưng chỉ khi chạy với cơ sở dữ liệu thật",
+       "Không, với entity thì đó không phải trường lạ",
+       "Có, trường lạ nào cũng bị từ chối"
+      ],
+      "dung": 1,
+      "vi": "Chế độ đó có ích khi đã có DTO: nó báo cho bạn biết có người đang dò."
+     },
+     {
+      "hoi": "Spring từ bản 5.3.18 đã vá Spring4Shell. Form gán vào entity bằng `@ModelAttribute` đã an toàn chưa?",
+      "dapAn": [
+       "Chưa, bản vá chỉ chặn đường `class`, trường `role` vẫn vào được",
+       "Chưa, phải nâng thêm lên bản 6 thì mới đủ",
+       "Rồi, vì form HTML chỉ gửi được những trường hiện trên màn hình"
+      ],
+      "dung": 0,
+      "vi": "Framework chặn một đường nguy hiểm, không sửa thiết kế của bạn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A student edits her display name and slips in one extra field, `role`. At the next login she is an ADMIN. The fault is one line that copies everything because it was easy.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One field too many",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Leaking",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"avatarUrl\":null,\"displayName\":\"Lan Nguyen\",\"id\":2,\""
+          },
+          {
+           "v": "xa",
+           "t": "passwordHash"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "passwordHash",
+           "nghia": "No attack yet. Returning the entity itself sends the password hash out."
+          }
+         ]
+        },
+        {
+         "ten": "Getting promoted",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ curl -X PATCH /v0/me -H \"Authorization: Bearer $LAN\" -d '{\"displayName\":\"Lan Nguyen\",\""
+          },
+          {
+           "v": "xa",
+           "t": "role"
+          },
+          {
+           "v": "",
+           "t": "\":\"ADMIN\"}'\n"
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "role",
+           "nghia": "The entity has a setter for this field, so the server just calls it."
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200",
+           "nghia": "And saves it. The old token still says STUDENT, a fresh login says ADMIN."
+          }
+         ]
+        },
+        {
+         "ten": "Fixed",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"username\":\"SE180124\",\"role\":\""
+          },
+          {
+           "v": "ok",
+           "t": "STUDENT"
+          },
+          {
+           "v": "",
+           "t": "\",\"displayName\":\"An Tran\",\"avatarUrl\":null}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "STUDENT",
+           "nghia": "Take the input in a record without that field and there is nowhere to put it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why is `@JsonIgnore` on the entity's `role` field not a good fix?",
+      "dapAn": [
+       "Jackson ignores the annotation when reading JSON",
+       "The next sensitive field needs somebody to remember",
+       "Hibernate then stops saving that field"
+      ],
+      "dung": 1,
+      "vi": "That is a list of what is forbidden. A record allows only what you list, so anything new is out by default."
+     },
+     {
+      "hoi": "You reject unknown fields but still read straight into the entity. Does that stop `role`?",
+      "dapAn": [
+       "Yes, but only against a real database",
+       "No, to the entity it is not unknown",
+       "Yes, every unexpected field is refused"
+      ],
+      "dung": 1,
+      "vi": "That setting helps once you have a DTO: it tells you that somebody is probing."
+     },
+     {
+      "hoi": "Spring fixed Spring4Shell in 5.3.18. Is binding a form to an entity with `@ModelAttribute` safe now?",
+      "dapAn": [
+       "No, it only blocks paths through `class`, and `role` still gets in",
+       "No, you also have to move up to version 6",
+       "Yes, since an HTML form can only send the fields shown on the screen"
+      ],
+      "dung": 0,
+      "vi": "The framework closes one dangerous path. It does not fix your design."
+     }
+    ]
+   }
+  },
+  "sb-10-2-idor": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lan đăng nhập đàng hoàng, đổi số 25 trên địa chỉ thành 18, và đọc được lượt đặt của An kèm số điện thoại. Một vòng lặp bốn mươi số thì lấy được của hai mươi lăm người.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đếm số trong địa chỉ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Vòng lặp",
+         "mau": [
+          {
+           "v": "",
+           "t": "     "
+          },
+          {
+           "v": "xa",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": " 200\n     "
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": " 404"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "30",
+           "nghia": "Ba mươi lượt đặt, phần lớn của người khác, lấy trong chưa tới nửa giây."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "Cả câu \"không có\" cũng là thông tin: kẻ dò biết bảng có đúng ba mươi dòng."
+          }
+         ]
+        },
+        {
+         "ten": "Hỏi chủ trước",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ curl -X GET /bookings/"
+          },
+          {
+           "v": "ca",
+           "t": "18"
+          },
+          {
+           "v": "",
+           "t": " -H \"Authorization: Bearer $LAN\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "HTTP 403"
+          },
+          {
+           "v": "",
+           "t": "\n$ curl -X GET /bookings/"
+          },
+          {
+           "v": "ca",
+           "t": "999"
+          },
+          {
+           "v": "",
+           "t": " -H \"Authorization: Bearer $LAN\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "HTTP 403"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "18",
+           "nghia": "Có thật, nhưng của An."
+          },
+          {
+           "v": "ca",
+           "t": "999",
+           "nghia": "Không tồn tại."
+          },
+          {
+           "v": "ok",
+           "t": "HTTP 403",
+           "nghia": "Hai trường hợp trả lời y như nhau, nên không dò được gì. Phép kiểm này dùng `@PreAuthorize`, và chỉ chạy khi đã bật bảo mật cấp phương thức."
+          }
+         ]
+        },
+        {
+         "ten": "Test tự tìm",
+         "mau": [
+          {
+           "v": "",
+           "t": "Lan đọc được lượt đặt 18 của An qua "
+          },
+          {
+           "v": "xa",
+           "t": "/v0/bookings/"
+          },
+          {
+           "v": "",
+           "t": " "
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "/v0/bookings/",
+           "nghia": "Test hỏi Spring có những địa chỉ nào chứa id rồi thử từng cái. Ai thêm địa chỉ mới mà quên kiểm thì test đỏ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Để test đi tìm hộ",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "./mvnw test -Dtest=IdorTest",
+       "ketQua": [
+        [
+         "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+         "[INFO] BUILD FAILURE"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Bốn phép thử, một cái đỏ: đúng địa chỉ bị quên kiểm chủ. Nó đỏ ngay trên máy bạn, trước khi mã được gộp."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đổi id từ số đếm sang UUID ngẫu nhiên thì hết lỗi này chưa?",
+      "dapAn": [
+       "Rồi, không ai đoán được một UUID",
+       "Chưa, id lọt ra ngoài là vẫn đọc được",
+       "Chưa, phải giấu cả id trong log nữa mới đủ"
+      ],
+      "dung": 1,
+      "vi": "Id nằm trong đường link, log, lịch sử trình duyệt. UUID là lớp phụ, không phải phép kiểm quyền."
+     },
+     {
+      "hoi": "Danh sách \"lượt đặt của tôi\" nên giới hạn ở đâu?",
+      "dapAn": [
+       "Lấy hết rồi để giao diện lọc theo người dùng",
+       "Ngay trong điều kiện của câu truy vấn",
+       "Kiểm từng id bằng annotation trên hàm"
+      ],
+      "dung": 1,
+      "vi": "Truy vấn có tên người gọi thì không thể trả về dòng của người khác."
+     },
+     {
+      "hoi": "Sinh viên gọi được chức năng duyệt vốn của quản lý. Đây là lỗi gì?",
+      "dapAn": [
+       "Sai đối tượng: đúng việc nhưng của người khác",
+       "Lỗi đăng nhập: token không được kiểm",
+       "Sai chức năng: việc này không dành cho vai trò đó"
+      ],
+      "dung": 2,
+      "vi": "Kiểm chủ và kiểm vai trò là hai phép kiểm khác nhau, cần cả hai."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Lan logs in properly, changes 25 to 18 in the address and reads An's booking, phone number included. A loop over forty numbers collects twenty-five people.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Counting through the address",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The loop",
+         "mau": [
+          {
+           "v": "",
+           "t": "     "
+          },
+          {
+           "v": "xa",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": " 200\n     "
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": " 404"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "30",
+           "nghia": "Thirty bookings, mostly other people's, in under half a second."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "Even \"not there\" tells something: the table has exactly thirty rows."
+          }
+         ]
+        },
+        {
+         "ten": "Ask who owns it",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ curl -X GET /bookings/"
+          },
+          {
+           "v": "ca",
+           "t": "18"
+          },
+          {
+           "v": "",
+           "t": " -H \"Authorization: Bearer $LAN\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "HTTP 403"
+          },
+          {
+           "v": "",
+           "t": "\n$ curl -X GET /bookings/"
+          },
+          {
+           "v": "ca",
+           "t": "999"
+          },
+          {
+           "v": "",
+           "t": " -H \"Authorization: Bearer $LAN\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "HTTP 403"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "18",
+           "nghia": "Real, but it is An's."
+          },
+          {
+           "v": "ca",
+           "t": "999",
+           "nghia": "Does not exist."
+          },
+          {
+           "v": "ok",
+           "t": "HTTP 403",
+           "nghia": "Both get the same answer, so probing learns nothing. The check uses `@PreAuthorize`, which only runs once method security is switched on."
+          }
+         ]
+        },
+        {
+         "ten": "A test that hunts",
+         "mau": [
+          {
+           "v": "",
+           "t": "Lan could read An's booking 18 through "
+          },
+          {
+           "v": "xa",
+           "t": "/v0/bookings/"
+          },
+          {
+           "v": "",
+           "t": " "
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "/v0/bookings/",
+           "nghia": "The test asks Spring for every address with an id and tries each one. Forget the check on a new one and it goes red."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Let a test do the looking",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "./mvnw test -Dtest=IdorTest",
+       "ketQua": [
+        [
+         "[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0",
+         "[INFO] BUILD FAILURE"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Four checks and one is red: the very address where nobody checked the owner. It goes red on your machine, before the code is merged."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You switch ids from counters to random UUIDs. Is the problem gone?",
+      "dapAn": [
+       "Yes, nobody can guess a UUID",
+       "No, an id that leaks still opens the door",
+       "No, not until the ids are hidden in the logs too"
+      ],
+      "dung": 1,
+      "vi": "Ids sit in links, logs and browser history. A UUID is an extra layer and not a permission check."
+     },
+     {
+      "hoi": "Where do you limit the \"my bookings\" list?",
+      "dapAn": [
+       "Fetch all and let the page filter by user",
+       "In the condition of the query itself",
+       "Check each id with an annotation on the method"
+      ],
+      "dung": 1,
+      "vi": "A query that names the caller cannot return anyone else's rows."
+     },
+     {
+      "hoi": "A student can call \"approve\", which belongs to the manager. What kind of fault is it?",
+      "dapAn": [
+       "Wrong object: the right action on somebody else's thing",
+       "Login fault: the token was not checked",
+       "Wrong function: the action is not for that role"
+      ],
+      "dung": 2,
+      "vi": "Checking the owner and checking the role are two different things. You need both."
+     }
+    ],
+    "dichTu": {
+     "Lan could read An's booking 18 through /v0/bookings/": "Lan đọc được lượt đặt 18 của An qua /v0/bookings/",
+     "An": "An",
+     "Lan": "Lan"
+    }
+   }
+  },
+  "sb-10-3-injection-jpql": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Mình dùng JPA nên không lo SQL injection.\" Bài này gõ thêm một dấu nháy và đọc được lượt đặt của hai mươi lăm người. Rồi một yêu cầu trả về lỗi 500, mà dữ liệu thì đã bị sửa.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khi câu truy vấn được ghép bằng dấu cộng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Một dấu nháy",
+         "mau": [
+          {
+           "v": "",
+           "t": "where s.studentCode = 'SE180123' and b.status = 'PENDING' "
+          },
+          {
+           "v": "xa",
+           "t": "or '1'='1'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "or '1'='1'",
+           "nghia": "\"Của tôi và đang chờ, hoặc luôn đúng\", nên ra cả bảng."
+          }
+         ]
+        },
+        {
+         "ten": "Đọc chuỗi băm",
+         "mau": [
+          {
+           "v": "",
+           "t": "độ dài: "
+          },
+          {
+           "v": "gv",
+           "t": "68"
+          },
+          {
+           "v": "",
+           "t": "\nsố request: "
+          },
+          {
+           "v": "xa",
+           "t": "483"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "68",
+           "nghia": "Số ký tự của chuỗi băm mật khẩu admin."
+          },
+          {
+           "v": "xa",
+           "t": "483",
+           "nghia": "Mỗi yêu cầu hỏi một câu có hay không. Đủ câu hỏi là đọc ra trọn chuỗi, dù trang không hiện gì."
+          }
+         ]
+        },
+        {
+         "ten": "500 mà vẫn đổi",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP 500 · 0.019622s\n$ psql: role của SE180123 = "
+          },
+          {
+           "v": "xa",
+           "t": "ADMIN"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ADMIN",
+           "nghia": "Phần sắp xếp được ghép chuỗi nên kèm được một câu UPDATE. Hàm không có giao dịch nên câu đó đã lưu trước khi lỗi hiện ra."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tên cột để sắp xếp thì không truyền được như một tham số. Làm sao cho an toàn?",
+      "dapAn": [
+       "Cho người dùng chọn một khoá, máy chủ đổi sang tên cột của mình",
+       "Chuyển câu truy vấn từ SQL sang JPQL rồi vẫn ghép chuỗi như cũ",
+       "Bỏ mọi dấu nháy trong giá trị người dùng gửi"
+      ],
+      "dung": 0,
+      "vi": "Khoá nào không có trong danh sách thì trả 400."
+     },
+     {
+      "hoi": "Dán vào một dấu nháy ở cuối mà trang vẫn chạy bình thường. Kết luận được gì?",
+      "dapAn": [
+       "Chưa gì cả, có bộ phân tích lặng lẽ bỏ qua dấu thừa",
+       "Trang an toàn, vì nếu có lỗ thì đã báo lỗi cú pháp rồi",
+       "Dữ liệu đầu vào đã được truyền như tham số"
+      ],
+      "dung": 0,
+      "vi": "Trong bài, dấu nháy ở cuối ra 200, còn ở giữa thì ra 500. Phải đọc mã mới chắc."
+     },
+     {
+      "hoi": "Tài khoản cơ sở dữ liệu của app không có quyền xoá bảng. Vậy còn lo injection không?",
+      "dapAn": [
+       "Không, kẻ xấu không còn làm được gì",
+       "Không, vì JPA tự chặn các câu lệnh ghi",
+       "Còn, nó vẫn đọc và sửa được dữ liệu"
+      ],
+      "dung": 2,
+      "vi": "Quyền tối thiểu làm thiệt hại nhỏ đi. Tham số mới bịt được lỗ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"We use JPA, so injection is not our problem.\" This lesson adds one quote and reads the bookings of twenty-five people. Then a request answers with a 500, and the data has been changed all the same.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "When a query is glued with a plus sign",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "One quote",
+         "mau": [
+          {
+           "v": "",
+           "t": "where s.studentCode = 'SE180123' and b.status = 'PENDING' "
+          },
+          {
+           "v": "xa",
+           "t": "or '1'='1'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "or '1'='1'",
+           "nghia": "\"Mine and pending, or always true\", so out comes the whole table."
+          }
+         ]
+        },
+        {
+         "ten": "Reading a hash",
+         "mau": [
+          {
+           "v": "",
+           "t": "length: "
+          },
+          {
+           "v": "gv",
+           "t": "68"
+          },
+          {
+           "v": "",
+           "t": "\nrequests: "
+          },
+          {
+           "v": "xa",
+           "t": "483"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "68",
+           "nghia": "The length of the admin's password hash."
+          },
+          {
+           "v": "xa",
+           "t": "483",
+           "nghia": "Each request asks one yes-or-no question. Enough of them spell out the whole hash, though the page shows nothing."
+          }
+         ]
+        },
+        {
+         "ten": "A 500 that still changed data",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP 500 · 0.019622s\n$ psql: role of SE180123 = "
+          },
+          {
+           "v": "xa",
+           "t": "ADMIN"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ADMIN",
+           "nghia": "The sort part was glued in, so an UPDATE came along. The method had no transaction, so it was saved before the error appeared."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A column name for sorting cannot be passed as a parameter. How do you keep it safe?",
+      "dapAn": [
+       "Let the user pick a key, and the server maps it to its own column name",
+       "Rewrite the query from SQL to JPQL and keep gluing it as before",
+       "Strip every quote from what the user sends"
+      ],
+      "dung": 0,
+      "vi": "A key that is not on the list gets a 400."
+     },
+     {
+      "hoi": "You add a quote at the end and the page still works. What does that prove?",
+      "dapAn": [
+       "Nothing yet, some parsers quietly drop a stray one",
+       "The page is safe, or there would have been a syntax error",
+       "The input was passed as a parameter"
+      ],
+      "dung": 0,
+      "vi": "In the lesson a quote at the end gave 200 and one in the middle gave 500. Only the code can settle it."
+     },
+     {
+      "hoi": "The app's database account cannot drop tables. Is injection still a worry?",
+      "dapAn": [
+       "No, there is nothing left for an attacker to do",
+       "No, JPA blocks every statement that writes",
+       "Yes, it can still read and change data"
+      ],
+      "dung": 2,
+      "vi": "Least privilege limits the damage. Parameters close the hole."
+     }
+    ],
+    "dichTu": {
+     "length: 68": "độ dài: 68",
+     "requests: 483": "số request: 483",
+     "$ psql: role of SE180123 = ADMIN": "$ psql: role của SE180123 = ADMIN"
+    }
+   }
+  },
+  "sb-10-4-cors-csrf": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Console báo \"CORS error\", bạn chép một dòng trên mạng và hết đỏ. Dòng đó vừa bảo trình duyệt rằng trang nào cũng được đọc API này, kể cả khi có cookie của người dùng đi kèm.",
+    "moXe": {
+     "nhan": "Đọc câu trả lời",
+     "tieuDe": "Ba cách cấu hình",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chưa cấu hình",
+         "mau": [
+          {
+           "v": "",
+           "t": "########## c10.cors=none\n"
+          },
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 401"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 401",
+           "nghia": "Trình duyệt hỏi trước một câu và không gửi token. Bảo mật chặn luôn câu hỏi đó. Trên màn hình thì hiện thành \"CORS error\"."
+          }
+         ]
+        },
+        {
+         "ten": "Liệt kê rõ",
+         "mau": [
+          {
+           "v": "",
+           "t": "Access-Control-Allow-Origin: "
+          },
+          {
+           "v": "ok",
+           "t": "https://labflow.vn"
+          },
+          {
+           "v": "",
+           "t": "\nAccess-Control-Allow-Credentials: true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "https://labflow.vn",
+           "nghia": "Đúng trang của bạn thì được. Trang khác nhận 403."
+          }
+         ]
+        },
+        {
+         "ten": "Dòng nguy hiểm",
+         "mau": [
+          {
+           "v": "",
+           "t": "Access-Control-Allow-Origin: "
+          },
+          {
+           "v": "xa",
+           "t": "https://evil.example"
+          },
+          {
+           "v": "",
+           "t": "\nAccess-Control-Allow-Credentials: "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "https://evil.example",
+           "nghia": "`addAllowedOriginPattern(\"*\")` nhắc lại bất kỳ trang nào hỏi tới."
+          },
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Kèm cả cookie. Nếu API nhận đăng nhập bằng cookie và cookie đó đi được sang trang khác, trang lạ đọc được dữ liệu của người dùng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chặn một trang lạ bằng CORS rồi thì API đã an toàn trước kẻ xấu dùng `curl` chưa?",
+      "dapAn": [
+       "Rồi, máy chủ từ chối mọi yêu cầu lạ",
+       "Chưa, chỉ trình duyệt mới nghe theo CORS",
+       "Chưa, phải đổi cổng của API nữa"
+      ],
+      "dung": 1,
+      "vi": "CORS bảo vệ người đang mở trình duyệt. API vẫn phải tự kiểm quyền."
+     },
+     {
+      "hoi": "Khi nào API dùng JWT không cần chống CSRF?",
+      "dapAn": [
+       "Luôn luôn, vì JWT đã có chữ ký",
+       "Khi token nằm trong một cookie có gắn cờ HttpOnly",
+       "Khi token được gửi trong header Authorization"
+      ],
+      "dung": 2,
+      "vi": "CSRF dựa vào thứ trình duyệt tự gắn, còn header thì phải có mã của bạn gắn vào. SameSite=Lax cũng không chặn được một tên miền con bị chiếm."
+     },
+     {
+      "hoi": "Token để trong cookie gửi được sang trang khác (SameSite đặt là None), đã bật chống CSRF của Spring, mà yêu cầu giả từ trang khác vẫn lọt. Vì sao?",
+      "dapAn": [
+       "Chống CSRF chỉ chạy với yêu cầu GET",
+       "Cookie bị coi là bearer token nên phép kiểm bị bỏ qua",
+       "Trang của kẻ xấu đọc được token CSRF trong cookie của bạn"
+      ],
+      "dung": 1,
+      "vi": "Xảy ra khi bạn tự viết phần đọc token từ cookie. Muốn dùng cookie thì dùng session của Spring."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The console says \"CORS error\", you paste a line from the web and the red goes away. That line just told browsers that any site may read this API, even with your users' cookies attached.",
+    "moXe": {
+     "nhan": "Read the response",
+     "tieuDe": "Three ways to set it",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Not set up",
+         "mau": [
+          {
+           "v": "",
+           "t": "########## c10.cors=none\n"
+          },
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 401"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 401",
+           "nghia": "The browser asks first, without a token, and security turns the question away. On screen it shows as a \"CORS error\"."
+          }
+         ]
+        },
+        {
+         "ten": "Named origins",
+         "mau": [
+          {
+           "v": "",
+           "t": "Access-Control-Allow-Origin: "
+          },
+          {
+           "v": "ok",
+           "t": "https://labflow.vn"
+          },
+          {
+           "v": "",
+           "t": "\nAccess-Control-Allow-Credentials: true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "https://labflow.vn",
+           "nghia": "Your own site is allowed. Any other gets a 403."
+          }
+         ]
+        },
+        {
+         "ten": "The dangerous line",
+         "mau": [
+          {
+           "v": "",
+           "t": "Access-Control-Allow-Origin: "
+          },
+          {
+           "v": "xa",
+           "t": "https://evil.example"
+          },
+          {
+           "v": "",
+           "t": "\nAccess-Control-Allow-Credentials: "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "https://evil.example",
+           "nghia": "`addAllowedOriginPattern(\"*\")` repeats back whichever site is asking."
+          },
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Cookies included. If the API logs people in by cookie, and that cookie is sent across sites, a strange site can read their data."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "CORS keeps a strange site out. Is the API now safe from someone using `curl`?",
+      "dapAn": [
+       "Yes, the server refuses every foreign request",
+       "No, only browsers obey CORS",
+       "No, you must also move the API to another port"
+      ],
+      "dung": 1,
+      "vi": "CORS protects the person in the browser. The API still has to check permissions."
+     },
+     {
+      "hoi": "When does an API with JWT not need CSRF protection?",
+      "dapAn": [
+       "Always, because a JWT is signed",
+       "When the token sits in a cookie that is marked HttpOnly",
+       "When the token travels in the Authorization header"
+      ],
+      "dung": 2,
+      "vi": "CSRF relies on what the browser attaches by itself, while a header has to be added by your own code. SameSite=Lax does not stop a hijacked subdomain either."
+     },
+     {
+      "hoi": "The token is in a cookie that is sent across sites (SameSite set to None), Spring's CSRF protection is on, and a forged request from another site still gets through. Why?",
+      "dapAn": [
+       "CSRF protection only looks at GET requests",
+       "The cookie counts as a bearer token, so the check is skipped",
+       "The attacker's page can read the CSRF token out of your cookies"
+      ],
+      "dung": 1,
+      "vi": "It happens when you write your own code to read the token from a cookie. If you want cookies, use Spring's sessions."
+     }
+    ]
+   }
+  },
+  "sb-10-5-rate-limit-secret": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một script thử 87 mật khẩu trong hơn sáu giây và vào được. Một địa chỉ giám sát trao luôn bộ nhớ của ứng dụng, trong đó có khoá ký. Cả hai đều không nằm trong controller nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba cánh cửa bị quên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đoán mật khẩu",
+         "mau": [
+          {
+           "v": "",
+           "t": "         "
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          },
+          {
+           "v": "",
+           "t": " 401\n        "
+          },
+          {
+           "v": "ok",
+           "t": "95"
+          },
+          {
+           "v": "",
+           "t": " 429"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "5",
+           "nghia": "Năm lần sai đầu tiên."
+          },
+          {
+           "v": "ok",
+           "t": "95",
+           "nghia": "Còn lại bị từ chối, và mật khẩu đúng ở dòng 87 không bao giờ được thử tới."
+          }
+         ]
+        },
+        {
+         "ten": "Actuator",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ time curl -s -o heap.hprof /actuator/"
+          },
+          {
+           "v": "xa",
+           "t": "heapdump"
+          },
+          {
+           "v": "",
+           "t": " && ls -lh heap.hprof"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "heapdump",
+           "nghia": "Toàn bộ bộ nhớ, có cả biến môi trường. Boot 4 mặc định khoá địa chỉ này; nó mở vì có người chép thêm cấu hình trên mạng."
+          }
+         ]
+        },
+        {
+         "ten": "Lịch sử Git",
+         "mau": [
+          {
+           "v": "",
+           "t": "2 commits scanned.\nleaks found: "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "Commit sau đã xoá khoá đi, commit trước vẫn giữ nó. Ai có kho mã là có khoá."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Lần thứ 101",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl -i -X POST /auth/login -d \"{\\\"username\\\":\\\"SE180124\\\",\\\"password\\\":\\\"…\\\"}\"",
+       "ketQua": [
+        [
+         "HTTP/1.1 429",
+         "Retry-After: 2"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Bị từ chối, kèm số giây nên đợi. Client tử tế đọc `Retry-After` rồi mới gửi lại."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vừa phát hiện một khoá nằm trong lịch sử Git. Làm gì đầu tiên?",
+      "dapAn": [
+       "Xoá commit đó và đẩy đè lên",
+       "Chuyển kho mã sang chế độ riêng tư",
+       "Tạo khoá mới và bỏ khoá cũ"
+      ],
+      "dung": 2,
+      "vi": "Coi khoá cũ là đã công khai. Dọn lịch sử là việc sau cùng."
+     },
+     {
+      "hoi": "Vì sao nên làm chậm thay vì khoá hẳn tài khoản sau vài lần sai?",
+      "dapAn": [
+       "Ai cũng có thể cố tình khoá tài khoản của người khác",
+       "Khoá tài khoản tốn nhiều bộ nhớ của máy chủ hơn",
+       "Spring Security không có cách nào khoá tài khoản"
+      ],
+      "dung": 0,
+      "vi": "Nhất là vào đêm trước kỳ thi."
+     },
+     {
+      "hoi": "Ba bản ứng dụng chạy song song, mỗi bản giới hạn 5 lần mỗi phút trong bộ nhớ riêng. Kẻ đoán được thử bao nhiêu lần?",
+      "dapAn": [
+       "Có thể gấp ba, mỗi bản đếm riêng",
+       "Không lần nào, các bản khoá lẫn nhau",
+       "Vẫn 5, vì bộ cân tải nhớ hộ số lần"
+      ],
+      "dung": 0,
+      "vi": "Đếm chung ở Redis hoặc chặn ở cổng vào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A script tries 87 passwords in a little over six seconds and gets in. A monitoring address hands over the application's memory, signing key included. Neither fault is in any controller.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three forgotten doors",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Guessing",
+         "mau": [
+          {
+           "v": "",
+           "t": "         "
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          },
+          {
+           "v": "",
+           "t": " 401\n        "
+          },
+          {
+           "v": "ok",
+           "t": "95"
+          },
+          {
+           "v": "",
+           "t": " 429"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "5",
+           "nghia": "The first five wrong guesses."
+          },
+          {
+           "v": "ok",
+           "t": "95",
+           "nghia": "The rest are turned away, and the right password on line 87 is never tried."
+          }
+         ]
+        },
+        {
+         "ten": "Actuator",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ time curl -s -o heap.hprof /actuator/"
+          },
+          {
+           "v": "xa",
+           "t": "heapdump"
+          },
+          {
+           "v": "",
+           "t": " && ls -lh heap.hprof"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "heapdump",
+           "nghia": "All of the memory, environment variables included. Boot 4 keeps this address shut by default. It was open because somebody pasted extra settings from the web."
+          }
+         ]
+        },
+        {
+         "ten": "Git history",
+         "mau": [
+          {
+           "v": "",
+           "t": "2 commits scanned.\nleaks found: "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "The later commit removed the key and the earlier one still has it. Whoever has the repository has the key."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Attempt number 101",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl -i -X POST /auth/login -d \"{\\\"username\\\":\\\"SE180124\\\",\\\"password\\\":\\\"…\\\"}\"",
+       "ketQua": [
+        [
+         "HTTP/1.1 429",
+         "Retry-After: 2"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Refused, with the number of seconds to wait. A polite client reads `Retry-After` before it tries again."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You find a key in the Git history. What comes first?",
+      "dapAn": [
+       "Delete that commit and force-push",
+       "Make the repository private",
+       "Create a new key and retire the old one"
+      ],
+      "dung": 2,
+      "vi": "Treat the old key as public. Cleaning the history comes last."
+     },
+     {
+      "hoi": "Why slow logins down and not lock the account after a few failures?",
+      "dapAn": [
+       "Anyone could lock somebody else's account on purpose",
+       "Locking takes more of the server's memory",
+       "Spring Security has no way to lock an account"
+      ],
+      "dung": 0,
+      "vi": "Above all on the night before an exam."
+     },
+     {
+      "hoi": "Three copies of the app each allow 5 tries a minute from their own memory. How many tries does a guesser get?",
+      "dapAn": [
+       "Up to three times that, each copy counts alone",
+       "None, the copies lock one another",
+       "Still 5, since the load balancer keeps the count"
+      ],
+      "dung": 0,
+      "vi": "Count in one place such as Redis, or limit at the gateway."
+     }
+    ]
+   }
   }
  }
 }

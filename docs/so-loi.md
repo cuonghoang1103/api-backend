@@ -4330,3 +4330,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** gói tải `frontend/public/tai-lieu/<khoá>-tep-bai.zip` + hộp hướng dẫn trong bài; soát trọn 4 khoá, sửa lỗi kiến thức hai ngôn ngữ; cân lại quiz; ghim `js-yaml@4`; đổi `URL.pathname` sang `fileURLToPath`.
 - **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
 - **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.
+
+## 23/12/2026 — Khoá học dạy tên cấu hình lỗi đã bị gỡ ở Spring Boot 4 (TENLOIBOOT42312)
+- **Triệu chứng:** Spring 1.4 và 10.3, Debug 2.5, Dự án fullstack 2.1, Bảo mật web chương 10 bảo giữ `server.error.include-*` ở `never`; ở Boot 4.1.2 đặt tên này thành `always` thì không có gì đổi.
+- **Nguyên nhân:** Boot 4.0 chuyển sang `spring.web.error.*` và gỡ tên cũ; các bài dùng tên của Boot 3, riêng Spring chương 5 đã đúng.
+- **Cách sửa:** đổi sang `spring.web.error.include-stacktrace|include-message`, ghi kèm tên cũ của Boot 3, cả VI và EN. Bảo mật web chương 11 nói rõ Boot 3 nên giữ nguyên.
+- **Ảnh hưởng:** chỉ nội dung; mặc định `never` vẫn an toàn, nhưng người rà cấu hình bằng `git grep` theo bài sẽ tìm nhầm tên.
+- **Bài học:** tên thuộc tính phải đối chiếu `spring-configuration-metadata.json` của đúng phiên bản, rồi chạy thử: Boot bỏ qua tên lạ mà không báo.
+
+## 23/12/2026 — Bảng xem trước của bài: mất dấu cách trước ".class", bản Việt và bản Anh ra hai mục khác nhau (RUTKHAINIEM2312)
+- **Triệu chứng:** thẻ thuật ngữ ghi "nằm trong tệp.class", "Khoá:limiter"; PostgreSQL 17.4 bản Việt có "Nhớ 4 điều" còn bản Anh có "Key terms" với hai mục lạc; nhiều thuật ngữ tên dài không hiện.
+- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` (`gon`) xoá khoảng trắng trước mọi dấu chấm và hai chấm, kể cả khi dấu đó mở đầu một tên; `rut.ts` bỏ hẳn tên quá 4 từ hoặc từ 60 ký tự và tự chọn loại mục theo từng thứ tiếng. Bản sửa đầu (20ba837f0) còn làm hụt mục ở 13 bản vì mình chưa so bài quiz.
+- **Cách sửa:** chỉ xoá khoảng trắng khi sau dấu không phải chữ hay số; chọn loại mục một lần cho cả hai thứ tiếng; tên dài thì giữ; bốn test trong `rut.test.ts`, có hai bài thật.
+- **Ảnh hưởng:** so trước và sau trên 7.332 bài gồm cả quiz: 527 lượt tăng mục, 0 lượt giảm; số bài lệch loại VI/EN từ 120 còn 74. Cần chạy lại bước đổ bảng xem trước khi deploy.
+- **Bài học:** đổi bộ rút thì so cả kho theo số mục từng bài, gồm quiz; điều kiện "không bài nào ít mục hơn" phải là con số in ra, không phải cảm giác từ mẫu.

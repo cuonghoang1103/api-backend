@@ -562,7 +562,7 @@ ${OUT103A}
 ${OUT103B}
 <ul>
   <li>A quote at the <em>end</em> answered 200 with normal data. Hibernate's ANTLR lexer printed <code>token recognition error</code> to the console and simply dropped the dangling quote. A scanner that looks only for 500s would call this endpoint safe.</li>
-  <li>A quote in the <em>middle</em> produced a 500, and the log contains the whole query with the input inside. Spring Boot's default error body does not show the message (keep <code>server.error.include-message</code> at its default <code>never</code>), but many projects turn it on "for debugging" and hand attackers the query structure.</li>
+  <li>A quote in the <em>middle</em> produced a 500, and the log contains the whole query with the input inside. Spring Boot's default error body does not show the message (keep <code>spring.web.error.include-message</code> at its default <code>never</code>; in Boot 3 it was called <code>server.error.include-message</code>), but many projects turn it on "for debugging" and hand attackers the query structure.</li>
 </ul>
 
 <h3>Experiment 3: reading a table the endpoint never mentions</h3>
@@ -689,7 +689,7 @@ ${OUT103A}
 ${OUT103B}
 <ul>
   <li>Dấu nháy ở CUỐI trả 200 với dữ liệu bình thường. Bộ tách từ ANTLR của Hibernate in <code>token recognition error</code> ra console rồi lặng lẽ bỏ dấu nháy thừa. Một công cụ quét chỉ tìm lỗi 500 sẽ kết luận tuyến này an toàn.</li>
-  <li>Dấu nháy ở GIỮA gây 500, và log chứa cả câu truy vấn với đầu vào nằm bên trong. Thân lỗi mặc định của Spring Boot không hiện thông báo (giữ <code>server.error.include-message</code> ở mặc định <code>never</code>), nhưng nhiều dự án bật nó "để gỡ lỗi" và trao luôn cấu trúc câu truy vấn cho kẻ tấn công.</li>
+  <li>Dấu nháy ở GIỮA gây 500, và log chứa cả câu truy vấn với đầu vào nằm bên trong. Thân lỗi mặc định của Spring Boot không hiện thông báo (giữ <code>spring.web.error.include-message</code> ở mặc định <code>never</code>; ở Boot 3 nó tên là <code>server.error.include-message</code>), nhưng nhiều dự án bật nó "để gỡ lỗi" và trao luôn cấu trúc câu truy vấn cho kẻ tấn công.</li>
 </ul>
 
 <h3>Thí nghiệm 3: đọc một bảng mà tuyến này không hề nhắc tới</h3>

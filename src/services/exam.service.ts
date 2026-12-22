@@ -19,6 +19,9 @@ import { baiDaLuu, thongKeDeThat, xemLaiMoPhong, MODE_STANDARD } from './exam/mo
 import { cauHinhMon, MO_PHONG_MON } from './exam/moPhongConfig.js';
 import { thoiGianLamGiay } from './exam/thoiGianLam.js';
 import { chupDe, dungAnhChup, ghepLuotCu, lichSuDe, type KetQuaCau } from './exam/ghepLuotCu.js';
+import { chuanCauAnh, chuanDeAnh, kieuDe, laCauAnh, soPhaiChon, tinhDapAn } from './exam/deAnh.js';
+import { biAn, deHien } from './exam/deAn.js';
+import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, nhanDe } from './exam/loaiDe.js';
 
 // ── Shapes ────────────────────────────────────────────────────────────
 export type ExamKind = 'FE' | 'PE';
@@ -36,13 +39,16 @@ function examHeader(e: {
   attachmentUrl?: string | null; attachmentName?: string | null;
   isPublished: boolean; sortOrder: number;
   _count?: { questions: number };
-}) {
+}, courseCode?: string | null, soCau?: number) {
+  const k = kieuDe(e, courseCode, soCau ?? e._count?.questions ?? 0);
   return {
-    id: e.id, courseId: e.courseId, kind: e.kind as ExamKind,
-    peType: (e.peType || null) as PeType | null,
+    id: e.id, courseId: e.courseId, kind: k.kind as ExamKind,
+    peType: k.peType as PeType | null,
+    // Loại đề và học kỳ suy từ mã đề (EX-01, EX-21); `nhan` là tên ngắn hai ngôn ngữ, không lẫn "Đề" ở bản Anh.
+    loai: loaiDe(e), ky: hocKyDe(e)?.ky ?? null, nhan: nhanDe(e),
     title: e.title, description: e.description, code: e.code,
     durationMinutes: e.durationMinutes,
-    totalPoints: num(e.totalPoints), passMark: num(e.passMark),
+    totalPoints: num(e.totalPoints), passMark: diemDat(num(e.totalPoints)),
     source: e.source, instructions: e.instructions,
     attachmentUrl: e.attachmentUrl ?? null, attachmentName: e.attachmentName ?? null,
     isPublished: e.isPublished, sortOrder: e.sortOrder,
@@ -54,18 +60,22 @@ function examHeader(e: {
 function questionForTaking(q: {
   id: number; kind: string; sortOrder: number; points: unknown; prompt: string;
   imageUrl: string | null; options: unknown; correctIndexes: number[]; language: string | null;
-  starterCode: string | null; expectedOutput: string | null; speakingPrompts: unknown;
-}) {
+  starterCode: string | null; expectedOutput: string | null; speakingPrompts: unknown; cheAnh?: [number, number, number, number] | null;
+}, phaiChon = 0) {
   const options = Array.isArray(q.options)
     ? (q.options as Array<{ text?: string }>).map((o) => ({ text: String(o?.text ?? '') }))
     : null;
   // Expose only HOW MANY options are correct (the prompt already says "choose
   // two…"), never WHICH ones — so the UI can render checkboxes vs radios.
-  const selectCount = Array.isArray(q.correctIndexes) ? q.correctIndexes.length : 1;
+  // Câu ảnh chưa có đáp án: theo dòng "Choose N answers" đọc từ ảnh; không đọc được (0) thì cho chọn nhiều.
+  const dapAn = Array.isArray(q.correctIndexes) ? q.correctIndexes.length : 0;
+  const chiAnh = q.kind === 'MCQ' && laCauAnh(q);
+  const selectCount = dapAn || phaiChon || 1;
   return {
     id: q.id, kind: q.kind as QuestionKind, sortOrder: q.sortOrder,
     points: num(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
-    options, selectCount: Math.max(1, selectCount), multiSelect: selectCount > 1,
+    options, selectCount, multiSelect: selectCount > 1 || (chiAnh && !dapAn && !phaiChon),
+    chiAnh, ...(chiAnh && q.cheAnh ? { cheAnh: q.cheAnh } : {}), coDapAn: q.kind !== 'MCQ' || dapAn > 0,
     language: q.language, starterCode: q.starterCode,
     expectedOutput: q.expectedOutput,
     speakingPrompts: Array.isArray(q.speakingPrompts) ? q.speakingPrompts : null,
@@ -89,8 +99,8 @@ async function resolveCourseId(courseIdOrSlug: string | number): Promise<number>
 export async function listExamsForCourse(courseIdOrSlug: string | number, userId?: number) {
   const courseId = await resolveCourseId(courseIdOrSlug);
   const exams = await prisma.exam.findMany({
-    where: { courseId, isPublished: true },
-    include: { _count: { select: { questions: true } } },
+    where: { courseId, ...(await deHien()) },
+    include: { _count: { select: { questions: true } }, course: { select: { courseCode: true } } },
     orderBy: [{ kind: 'asc' }, { sortOrder: 'asc' }, { id: 'asc' }],
   });
 
@@ -120,19 +130,20 @@ export async function listExamsForCourse(courseIdOrSlug: string | number, userId
     }
   }
 
-  return exams.map((e) => ({ ...examHeader(e), my: attemptsByExam[e.id] ?? null }));
+  return exams.map((e) => ({ ...examHeader(e, e.course?.courseCode), my: attemptsByExam[e.id] ?? null }));
 }
 
 // ── Public: one exam ready to take (questions with keys stripped) ──────
 export async function getExamForTaking(examId: number, userId?: number) {
-  const exam = await prisma.exam.findUnique({
+  const tho = await prisma.exam.findUnique({
     where: { id: examId },
     include: {
       questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] },
-      course: { select: { courseCode: true, academyType: true } },
+      course: { select: { courseCode: true, academyType: true, title: true, slug: true } },
     },
   });
-  if (!exam || !exam.isPublished) throw new AppError('Không tìm thấy đề thi', 404);
+  if (!tho || !tho.isPublished || await biAn(tho)) throw new AppError('Không tìm thấy đề thi', 404);
+  const exam = chuanDeAnh(tho, tho.course?.courseCode);
 
   // 23/11/2026 (user duyệt): đề PE của môn có cấu hình PEA + EOS riêng (FER202) chỉ làm bài tính giờ ở
   // /exam/mo-phong — Phòng thi thường giữ phòng ôn CuongMini, nút "Bắt đầu thi" đổi thành lối sang PEA.
@@ -166,11 +177,50 @@ export async function getExamForTaking(examId: number, userId?: number) {
   }
 
   return {
-    ...examHeader(exam),
+    ...examHeader(tho, exam.course?.courseCode, exam.questions.length),
+    instructions: exam.instructions,
+    course: exam.course ? { courseCode: exam.course.courseCode, title: exam.course.title, slug: exam.course.slug } : null,
     my,
     peTaiPea,
-    questions: exam.questions.map(questionForTaking),
+    ...dapAnDe(exam),
+    questions: traDeChoNguoiLam(exam, exam.course?.courseCode),
   };
+}
+
+/** Câu cho người đang làm bài: không bao giờ kèm đáp án. `exam` đã qua chuanDeAnh. */
+export function traDeChoNguoiLam(exam: { code: string | null; questions: Parameters<typeof questionForTaking>[0][] }, courseCode: string | null | undefined) {
+  return exam.questions.map((q, i) => questionForTaking(q, laCauAnh(q) ? soPhaiChon(courseCode, exam.code, i, exam.questions.length) : 0));
+}
+
+/**
+ * Lượt thi thật quá giờ mà chưa nộp: máy chủ thu bài bằng bản đã tự lưu và chấm, như phòng thi thật. Chưa chọn gì thì chỉ
+ * đánh dấu hết giờ (không ghi 0 điểm cho một lượt chưa làm).
+ */
+export async function chotLuotHetGio(attemptId: number, userId: number): Promise<void> {
+  const a = await loadOwnedAttempt(attemptId, userId);
+  if (a.status !== 'IN_PROGRESS') return;
+  const luu = (a.answers ?? {}) as Record<string, unknown>;
+  const coLam = Object.values(luu).some((v) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' && v.trim().length > 0));
+  // Đề đã đổi từ lần lưu cuối thì bài lưu có thể trỏ sang câu khác: không chấm, và không chụp đề mới gắn vào bài cũ.
+  const nguyen = ghepLuotCu({ cau: a.exam.questions, perQuestion: [], answers: luu, luc: lucLamBai(a), lichSu: lichSuDe(a.exam.course, a.exam.kind, a.exam.code) })
+    .every((x) => x.tinhTrang === 'DUNG');
+  if (a.exam.kind === 'FE' && coLam && nguyen) {
+    const chon: Record<string, number[]> = {}; const code: Record<string, string> = {};
+    for (const [k, v] of Object.entries(luu)) if (Array.isArray(v)) chon[k] = v.map(Number); else if (typeof v === 'string') code[k] = v;
+    await submitFinalExam(attemptId, userId, chon, code, { tuNop: 'may-chu' });
+    return;
+  }
+  await prisma.examAttempt.update({
+    where: { id: attemptId },
+    data: { status: 'EXPIRED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(a), ...(nguyen ? { deChup: chupDe(a.exam.questions) as unknown as object } : {}) },
+  });
+}
+
+/** Đề trắc nghiệm chưa có đáp án nào thì chỉ cho luyện (không đồng hồ, không điểm). */
+function dapAnDe(exam: { kind: string; questions: Array<{ kind: string; correctIndexes: number[] }> }) {
+  const mcq = exam.kind === 'FE' ? exam.questions.filter((q) => q.kind === 'MCQ') : [];
+  const coDapAn = mcq.length ? tinhDapAn(mcq.filter((q) => q.correctIndexes?.length).length, mcq.length) : 'DU';
+  return { coDapAn, chiLuyen: mcq.length > 0 && mcq.length === exam.questions.length && coDapAn === 'KHONG' };
 }
 
 // ── Attempts ──────────────────────────────────────────────────────────
@@ -182,8 +232,14 @@ function lucLamBai(a: { status: string; startedAt: Date; submittedAt: Date | nul
 }
 
 export async function startAttempt(examId: number, userId: number, aiAssisted = false, daoThuTu = false) {
-  const exam = await prisma.exam.findUnique({ where: { id: examId } });
-  if (!exam || !exam.isPublished) throw new AppError('Không tìm thấy đề thi', 404);
+  const tho = await prisma.exam.findUnique({
+    where: { id: examId },
+    include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] }, course: { select: { courseCode: true, slug: true } } },
+  });
+  if (!tho || !tho.isPublished || await biAn(tho)) throw new AppError('Không tìm thấy đề thi', 404);
+  const exam = chuanDeAnh(tho, tho.course?.courseCode);
+  if (!exam.questions.length) throw new AppError('Đề này chưa có câu hỏi.', 400);
+  const { chiLuyen } = dapAnDe(exam);
 
   // "Start Exam with CuongMini" is open to every account (20/09/2026 —
   // người dùng đổi ý: mọi tài khoản vào phòng CuongMini được, chỉ CHAT/hỏi
@@ -204,31 +260,18 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
     // `saved`: bài đã tự lưu (PUT /attempts/:id/progress) — "Tiếp tục bài thi" không còn mất đáp án.
     return { attemptId: existing.id, startedAt: existing.startedAt, expiresAt: existing.expiresAt, serverNow: new Date(now), resumed: true, aiAssisted: existing.aiAssisted, saved: await baiDaLuu(existing.id) };
   }
-  // An expired in-progress attempt is auto-submitted (empty) before a new one.
-  if (existing) {
-    // Chụp đề cho lượt hết giờ, trừ khi đề đã đổi từ lần lưu bài cuối: khi đó ảnh chụp là đề MỚI, gắn vào bài làm cũ là sai.
-    const cau = await prisma.examQuestion.findMany({ where: { examId }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
-    const course = await prisma.course.findUnique({ where: { id: exam.courseId }, select: { courseCode: true, slug: true } });
-    const nguyen = ghepLuotCu({ cau, perQuestion: [], answers: (existing.answers ?? {}) as Record<string, unknown>, luc: lucLamBai(existing), lichSu: lichSuDe(course, exam.kind, exam.code) })
-      .every((x) => x.tinhTrang === 'DUNG');
-    await prisma.examAttempt.update({
-      where: { id: existing.id },
-      data: { status: 'EXPIRED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(existing), ...(nguyen ? { deChup: chupDe(cau) as unknown as object } : {}) },
-    });
-  }
+  // Lượt cũ quá giờ mà chưa nộp: chốt bằng bài đã tự lưu rồi mới mở lượt mới.
+  if (existing) await chotLuotHetGio(existing.id, userId);
 
   // CuongMini là phòng ôn tập, KHÔNG tính giờ — expiresAt=null tắt luôn đồng
   // hồ + tự nộp khi hết giờ ở frontend (cả hai đều gate trên `expiresAt &&`).
-  const expiresAt = aiAssisted ? null : new Date(now + exam.durationMinutes * 60_000);
+  const expiresAt = aiAssisted || chiLuyen ? null : new Date(now + exam.durationMinutes * 60_000);
   // Đảo thứ tự CÂU (12/12/2026, người dùng chọn ở hộp hỏi lúc bắt đầu): chỉ đề FE, chỉ thứ tự câu —
   // đáp án GIỮ NGUYÊN vì nhiều câu có ảnh chụp đề ghi sẵn A/B/C/D. Thứ tự lưu trong `progress.thuTuCau`
   // nên "Tiếp tục bài thi" ra đúng thứ tự cũ; đáp án vẫn lưu theo questionId nên chấm điểm không đổi.
   let thuTuCau: number[] | null = null;
   if (daoThuTu && exam.kind === 'FE') {
-    const qs = await prisma.examQuestion.findMany({
-      where: { examId }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true },
-    });
-    thuTuCau = qs.map((x) => x.id);
+    thuTuCau = exam.questions.map((x) => x.id);
     for (let i = thuTuCau.length - 1; i > 0; i--) { // Fisher–Yates
       const j = randomInt(i + 1);
       [thuTuCau[i], thuTuCau[j]] = [thuTuCau[j], thuTuCau[i]];
@@ -247,8 +290,14 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
   return { attemptId: created.id, startedAt: created.startedAt, expiresAt: created.expiresAt, serverNow: new Date(now), resumed: false, aiAssisted: created.aiAssisted, thuTuCau };
 }
 
-/** Load an attempt owned by the user (throws on mismatch). */
-export async function loadOwnedAttempt(attemptId: number, userId: number) {
+/** Lượt làm theo lối cũ (gõ bài viết cho từng trang ảnh): giữ đề nguyên dạng để xem lại và nộp nốt được. */
+const laLuotVietCu = (a: { answers: unknown; feedback: unknown }) => {
+  const per = (a.feedback as { perQuestion?: Array<{ grade?: unknown }> } | null)?.perQuestion;
+  return !!(a.answers as { essays?: unknown } | null)?.essays || (Array.isArray(per) && per.some((x) => x?.grade));
+};
+
+/** Load an attempt owned by the user (throws on mismatch). `tho` = không chuyển đề ảnh thành trắc nghiệm. */
+export async function loadOwnedAttempt(attemptId: number, userId: number, tho = false) {
   const attempt = await prisma.examAttempt.findUnique({
     where: { id: attemptId },
     include: {
@@ -261,7 +310,8 @@ export async function loadOwnedAttempt(attemptId: number, userId: number) {
     },
   });
   if (!attempt || attempt.userId !== userId) throw new AppError('Không tìm thấy bài thi', 404);
-  return attempt;
+  if (tho || laLuotVietCu(attempt)) return attempt;
+  return { ...attempt, exam: chuanDeAnh(attempt.exam, attempt.exam.course?.courseCode) };
 }
 
 // ── FE auto-grading ───────────────────────────────────────────────────
@@ -345,21 +395,25 @@ export async function submitFinalExam(
 
     const selected = Array.isArray(answers[String(q.id)]) ? answers[String(q.id)].map(Number) : [];
     const key = Array.isArray(q.correctIndexes) ? q.correctIndexes : [];
-    const correct = key.length > 0 && sameSet(selected, key);
+    // Câu chưa có đáp án (đề ảnh): giữ lựa chọn, không tính vào điểm, không ghi là sai.
+    if (!key.length) { perQuestion.push({ questionId: q.id, points, selected, ungraded: true }); continue; }
+    const correct = sameSet(selected, key);
     maxRaw += points;
     if (correct) raw += points;
     perQuestion.push({ questionId: q.id, points, correct, selected });
   }
 
-  const mcqResults = perQuestion.filter((p) => p.kind !== 'CODE');
+  const mcqResults = perQuestion.filter((p) => p.kind !== 'CODE' && !p.ungraded);
+  const chuaCoDapAn = perQuestion.filter((p) => p.kind !== 'CODE' && p.ungraded).length;
   const totalPoints = num(attempt.exam.totalPoints) || 10;
-  const score = Math.round((raw / (maxRaw || 1)) * totalPoints * 100) / 100;
-  const passed = score >= num(attempt.exam.passMark);
+  // Không câu nào chấm được ⇒ không có điểm (null), không phải 0 điểm.
+  const score = maxRaw ? Math.round((raw / maxRaw) * totalPoints * 100) / 100 : null;
+  const passed = score == null ? null : score >= diemDat(totalPoints);
 
   const updated = await prisma.examAttempt.update({
     where: { id: attemptId },
     data: {
-      status: 'GRADED',
+      status: score == null ? 'SUBMITTED' : 'GRADED',
       submittedAt: new Date(),
       timeSpentSeconds: thoiGianLamGiay(attempt, nopLuc),
       score, maxScore: totalPoints, passed,
@@ -368,6 +422,7 @@ export async function submitFinalExam(
         perQuestion,
         correctCount: mcqResults.filter((p) => p.correct).length,
         total: mcqResults.length,
+        ...(chuaCoDapAn ? { chuaCoDapAn } : {}),
       } as object,
       deChup: chupDe(questions) as unknown as object,
       integritySignals: (integritySignals ?? undefined) as object | undefined,
@@ -385,7 +440,7 @@ export async function submitFinalExam(
 export async function buildReview(attemptId: number, userId: number) {
   const attempt = await loadOwnedAttempt(attemptId, userId);
   // Lượt "Phòng thi mô phỏng": đề nằm trong ảnh chụp `paper`, không phải exam.questions.
-  if (attempt.paper) return xemLaiMoPhong(attempt, examHeader(attempt.exam));
+  if (attempt.paper) return xemLaiMoPhong(attempt, examHeader(attempt.exam, attempt.exam.course?.courseCode, 0));
   const answers = (attempt.answers ?? {}) as Record<string, unknown>;
   const feedback = (attempt.feedback ?? {}) as Record<string, unknown>;
 
@@ -427,6 +482,7 @@ export async function buildReview(attemptId: number, userId: number) {
     bookmarked: bmByQ.has(q.id),
     bookmarkNote: bmByQ.get(q.id) ?? null,
     canSave: conCau,
+    chiAnh: q.kind === 'MCQ' && laCauAnh(q),
   }));
   const soKhongKhoiPhuc = questions.filter((q) => q.khongKhoiPhuc).length;
   const perMoi = cu ? cu.flatMap((x) => (x.per ? [x.per] : [])) : per;
@@ -453,7 +509,12 @@ export async function buildReview(attemptId: number, userId: number) {
     soKhongKhoiPhuc,
     chapterStats,
     cloTen: chapterStats ? cauHinhMon(attempt.exam.course?.courseCode)?.cloTen ?? {} : {},
-    exam: examHeader(attempt.exam),
+    course: attempt.exam.course ? { courseCode: attempt.exam.course.courseCode, slug: attempt.exam.course.slug } : null,
+    exam: {
+      ...examHeader(attempt.exam, attempt.exam.course?.courseCode, attempt.exam.questions.length),
+      kind: attempt.exam.kind as ExamKind, peType: (attempt.exam.peType || null) as PeType | null,
+      passMark: diemDatCuaLuot(num(attempt.exam.totalPoints), attempt.score == null ? null : num(attempt.score), attempt.passed),
+    },
     examBookmarked: !!(await prisma.examBookmark.findUnique({ where: { uk_exam_bookmark: { userId, examId: attempt.examId } }, select: { id: true } })),
     questions,
   };
@@ -464,14 +525,14 @@ export async function listMyAttempts(userId: number, examId?: number, dangLam = 
   const rows = await prisma.examAttempt.findMany({
     // Bài đang dở: chỉ lượt STANDARD (app iOS/desktop "làm tiếp" bằng /exams/:id — lượt mô phỏng mở ở web /exam/mo-phong).
     where: { userId, ...(examId ? { examId } : {}), status: dangLam ? 'IN_PROGRESS' : { in: ['SUBMITTED', 'GRADED', 'EXPIRED'] }, ...(dangLam ? { mode: MODE_STANDARD } : {}) },
-    orderBy: { id: 'desc' },
+    orderBy: [{ submittedAt: { sort: 'desc', nulls: 'last' } }, { id: 'desc' }],
     // Chọn đúng cột cần: `de_chup`/`paper`/`feedback` nặng hàng chục KB mỗi lượt.
     select: {
       id: true, examId: true, status: true, submittedAt: true, timeSpentSeconds: true, score: true, maxScore: true, passed: true,
       gradingMode: true, aiAssisted: true, startedAt: true, expiresAt: true, mode: true,
       exam: {
         select: {
-          id: true, title: true, kind: true, peType: true, code: true, courseId: true, passMark: true, totalPoints: true,
+          id: true, title: true, kind: true, peType: true, code: true, courseId: true, totalPoints: true, _count: { select: { questions: true } },
           course: { select: { title: true, slug: true, courseCode: true, semester: { select: { name: true, ordinal: true, code: true } } } },
         },
       },
@@ -496,9 +557,9 @@ export async function listMyAttempts(userId: number, examId?: number, dangLam = 
     mode: r.mode,
     bookmarked: marked.has(r.examId),
     exam: {
-      id: r.exam.id, title: r.exam.title, kind: r.exam.kind, peType: r.exam.peType,
+      id: r.exam.id, title: r.exam.title, ...kieuDe(r.exam, r.exam.course?.courseCode, r.exam._count.questions), nhan: nhanDe(r.exam),
       code: r.exam.code, courseId: r.exam.courseId,
-      passMark: num(r.exam.passMark), totalPoints: num(r.exam.totalPoints),
+      passMark: diemDatCuaLuot(num(r.exam.totalPoints), r.score == null ? null : num(r.score), r.passed), totalPoints: num(r.exam.totalPoints),
       course: r.exam.course ? { title: r.exam.course.title, slug: r.exam.course.slug, courseCode: r.exam.course.courseCode } : null,
       semester: r.exam.course?.semester ? { name: r.exam.course.semester.name, ordinal: r.exam.course.semester.ordinal, code: r.exam.course.semester.code } : null,
     },
@@ -544,8 +605,9 @@ export async function listMyExamBookmarks(userId: number) {
   return rows.map((b) => ({
     id: b.id, createdAt: b.createdAt, examId: b.exam.id,
     exam: {
-      id: b.exam.id, kind: b.exam.kind, peType: b.exam.peType, title: b.exam.title, code: b.exam.code,
-      durationMinutes: b.exam.durationMinutes, totalPoints: num(b.exam.totalPoints), passMark: num(b.exam.passMark),
+      id: b.exam.id, ...kieuDe(b.exam, b.exam.course?.courseCode, b.exam._count.questions), title: b.exam.title, code: b.exam.code,
+      loai: loaiDe(b.exam), ky: hocKyDe(b.exam)?.ky ?? null, nhan: nhanDe(b.exam),
+      durationMinutes: b.exam.durationMinutes, totalPoints: num(b.exam.totalPoints), passMark: diemDat(num(b.exam.totalPoints)),
       questionCount: b.exam._count.questions, courseId: b.exam.courseId,
     },
     course: b.exam.course ? { title: b.exam.course.title, slug: b.exam.course.slug, courseCode: b.exam.course.courseCode } : null,
@@ -566,6 +628,18 @@ export async function toggleQuestionBookmark(questionId: number, userId: number,
   return { bookmarked: true };
 }
 
+/** Đưa mọi câu làm sai (kể cả bỏ trống) của một lượt đã nộp vào sổ tay; câu đã có sẵn thì giữ nguyên ghi chú. */
+export async function luuCauSai(attemptId: number, userId: number) {
+  const a = await prisma.examAttempt.findUnique({ where: { id: attemptId }, select: { userId: true, status: true, feedback: true } });
+  if (!a || a.userId !== userId) throw new AppError('Không tìm thấy bài thi', 404);
+  if (a.status === 'IN_PROGRESS') throw new AppError('Nộp bài trước đã', 409);
+  const per = ((a.feedback as { perQuestion?: KetQuaCau[] } | null)?.perQuestion ?? []).filter((x) => x.correct === false).map((x) => Number(x.questionId));
+  // Câu quiz Academy trong đề trộn có mã âm, không có dòng ExamQuestion.
+  const co = await prisma.examQuestion.findMany({ where: { id: { in: per.filter((x) => x > 0) } }, select: { id: true, examId: true } });
+  const r = await prisma.examQuestionBookmark.createMany({ data: co.map((q) => ({ userId, questionId: q.id, examId: q.examId })), skipDuplicates: true });
+  return { them: r.count, tong: co.length, cauIds: co.map((q) => q.id) };
+}
+
 /** Update just the personal note on an existing question bookmark. */
 export async function updateQuestionBookmarkNote(questionId: number, userId: number, note: string) {
   const existing = await prisma.examQuestionBookmark.findUnique({ where: { uk_exam_question_bookmark: { userId, questionId } } });
@@ -582,7 +656,7 @@ export async function listMyQuestionBookmarks(userId: number) {
     include: {
       question: {
         select: {
-          id: true, kind: true, points: true, prompt: true, imageUrl: true, options: true,
+          id: true, kind: true, sortOrder: true, points: true, prompt: true, imageUrl: true, options: true,
           correctIndexes: true, explanation: true, language: true, sampleSolution: true, expectedOutput: true,
         },
       },
@@ -594,9 +668,10 @@ export async function listMyQuestionBookmarks(userId: number) {
       },
     },
   });
-  return rows.map((b) => ({
+  return rows.map((b0) => ({ ...b0, question: chuanCauAnh(b0.question, b0.exam, b0.exam.course?.courseCode) })).map((b) => ({
     id: b.id, note: b.note, createdAt: b.createdAt, questionId: b.questionId, examId: b.examId,
     question: {
+      chiAnh: b.question.chiAnh, so: b.question.sortOrder + 1,
       id: b.question.id, kind: b.question.kind, points: num(b.question.points),
       prompt: b.question.prompt, imageUrl: b.question.imageUrl,
       options: Array.isArray(b.question.options) ? b.question.options : null,
@@ -604,7 +679,7 @@ export async function listMyQuestionBookmarks(userId: number) {
       explanation: b.question.explanation, language: b.question.language,
       sampleSolution: b.question.sampleSolution, expectedOutput: b.question.expectedOutput,
     },
-    exam: { id: b.exam.id, kind: b.exam.kind, peType: b.exam.peType, title: b.exam.title, code: b.exam.code, courseId: b.exam.courseId },
+    exam: { id: b.exam.id, kind: b.exam.kind, peType: b.exam.peType, title: b.exam.title, code: b.exam.code, courseId: b.exam.courseId, loai: loaiDe(b.exam), ky: hocKyDe(b.exam)?.ky ?? null, nhan: nhanDe(b.exam) },
     course: b.exam.course ? { title: b.exam.course.title, slug: b.exam.course.slug, courseCode: b.exam.course.courseCode } : null,
     semester: b.exam.course?.semester ? { name: b.exam.course.semester.name, ordinal: b.exam.course.semester.ordinal, code: b.exam.course.semester.code } : null,
   }));

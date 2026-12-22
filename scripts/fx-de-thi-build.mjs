@@ -126,7 +126,8 @@ for (const ma of fs.readdirSync(NGUON).sort().sort((x, y) => Number(x in BIEN_TH
     const n = anh.length;
     const diem = Math.round((10 / n) * 100) / 100;
     exams.push({
-      kind: 'PE', peType: 'WRITE', code,
+      // Đề cuối kỳ là FE (chọn A, B, C… dưới ảnh); chỉ đề thực hành và phần Viết mới là PE viết (EX-01).
+      ...(loai === 'FE' && !/(^|-)PE(-|$)/.test(code) && !/(^|-)(W|WRITING)(-|$)/.test(code) ? { kind: 'FE', peType: null } : { kind: 'PE', peType: 'WRITE' }), code,
       title: `${mc} — ${nhanEn}${mc !== ma ? ` (${ma})` : ''} (original paper)|||${mc} — ${nhanVi}${mc !== ma ? ` (${ma})` : ''} (đề gốc)`,
       description: `Real ${LOAI_VI[loai] ? loai : 'exam'} paper ${nhanEn}: ${n} page image(s) of the original paper.|||Đề ${LOAI_VI[loai] || 'thi'} thật ${nhanVi}: ${n} ảnh trang đề gốc.`,
       durationMinutes: loai === 'PE' ? 90 : 60, totalPoints: 10, passMark: 5, source: 'REAL',

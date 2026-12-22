@@ -135,6 +135,7 @@ export default function MoPhongClient() {
     }
   }, [course, router, isVi]);
 
+  const soNganHang = nhomHienThi.reduce((s, n) => s + (nguon === 'real' ? n.nganHang - n.quiz : nguon === 'quiz' ? n.quiz : n.nganHang), 0); // EX-08
   const t = (vi: string, en: string) => (isVi ? vi : en);
   const doiMon = (ma: string) => router.push(ma ? `/exam/mo-phong?course=${encodeURIComponent(ma)}` : '/exam/mo-phong');
   const thanh = (
@@ -317,7 +318,8 @@ export default function MoPhongClient() {
                 <div className="text-3xl font-bold exam-timer mt-1">{soCau} <span className="text-base font-semibold text-text-secondary">{t('câu', 'questions')}</span></div>
                 <div className="text-sm text-text-secondary mt-1">{cheDo === 'thi' ? `${phut} ${t('phút · tự nộp khi hết giờ', 'min · auto-submit at time-up')}` : t('Không tính giờ', 'Untimed')}</div>
                 <div className="text-sm text-text-secondary">{t(`Thang ${ov.fe.thangDiem} · đạt ≥ ${ov.fe.diemDat}`, `Out of ${ov.fe.thangDiem} · pass ≥ ${ov.fe.diemDat}`)}</div>
-                <button disabled={dangTao} onClick={batDauFe} className="mo-nut-chinh mt-4 w-full"><Play className="w-4 h-4" />{dangTao ? t('Đang tạo đề…', 'Generating…') : t('Bắt đầu', 'Start')}</button>
+                {soNganHang < 3 && <p className="mt-3 text-sm text-text-secondary" role="note">{t('Môn này chưa có câu trắc nghiệm dạng chữ để trộn đề. Xem các đề nguyên bộ ở mục bên cạnh.', 'This course has no text questions to mix yet. Open one of the full papers instead.')}</p>}
+                <button disabled={dangTao || soNganHang < 3} onClick={batDauFe} className="mo-nut-chinh mt-4 w-full"><Play className="w-4 h-4" />{dangTao ? t('Đang tạo đề…', 'Generating…') : t('Bắt đầu', 'Start')}</button>
               </div>
             </aside>
           </div>

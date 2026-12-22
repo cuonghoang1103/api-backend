@@ -30,7 +30,8 @@ import { tenHien } from '../danhSachDe';
 import CuongMiniPanel from './CuongMiniPanel';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
-import { TEN_PHONG, duongMoPhong } from '@/lib/examMoPhong';
+import { useAnKhungWeb } from '@/lib/phongThi/anKhungWeb';
+
 import './../exam.css';
 
 type FullExam = ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null };
@@ -79,6 +80,11 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
   const [zipFile, setZipFile] = useState<File | null>(null);
   const [recordings, setRecordings] = useState<Record<string, Blob>>({}); // key `${qid}:${promptIdx}`
   const [genPrompts, setGenPrompts] = useState<Record<number, { text: string; imageUrl?: string }[]>>({});
+
+  const [dangMo, setDangMo] = useState(false);
+  // Đang làm bài: ẩn thanh web; tính giờ thì ẩn luôn nút CuongMini nổi (EX-10).
+  const dangLam = phase === 'taking' || phase === 'submitting';
+  useAnKhungWeb(dangLam, dangLam && !aiAssisted && !!expiresAt);
 
   const submittedRef = useRef(false);
   // Tự nộp khi hết giờ chỉ được phép chạy ĐÚNG MỘT LẦN cho cả phiên thi.
@@ -273,6 +279,14 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
     };
   })() : null);
 
+  // Đề PE của môn có phòng nộp .zip riêng: mở thẳng ĐÚNG đề đang xem (EX-03), không về danh sách môn.
+  const moPhongPe = async () => {
+    if (!exam?.peTaiPea) return;
+    setDangMo(true);
+    try { const r = await examMockApi.startPe(exam.peTaiPea, { examId, cheDo: 'thi' }); router.push(`/exam/mo-phong/pe/${r.data.data.attemptId}`); }
+    catch (e) { setDangMo(false); toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || (isVi ? 'Không mở được đề' : 'Could not open the paper')); }
+  };
+
   // Bấm "Bắt đầu thi" / "Bắt đầu thi với CuongMini": lượt MỚI của đề trắc nghiệm ⇒ hỏi có đảo câu không;
   // tiếp tục lượt dở ⇒ vào thẳng, giữ thứ tự đã chọn lúc đầu.
   const batDau = (withAi: boolean) => {
@@ -326,6 +340,15 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
               <Stat label={isVi ? 'Điểm đạt' : 'Pass'} value={`≥ ${exam.passMark}`} />
             </div>
 
+            {exam.chiLuyen && (
+              <p className="exam-explain text-sm mb-5" role="note">
+                {isVi ? 'Đề này chưa có đáp án. Bạn luyện chọn A, B, C, D trên trang đề gốc, không tính giờ và chưa có điểm.' : 'This paper has no answer key yet. Practise picking A, B, C, D on the original pages: untimed, with no score.'}
+              </p>
+            )}
+            {exam.coDapAn === 'MOT_PHAN' && (
+              <p className="exam-explain text-sm mb-5" role="note">{isVi ? 'Một số câu của đề này chưa có đáp án. Điểm chỉ tính trên những câu đã có.' : 'Some questions in this paper have no answer key yet. Your score only counts the ones that do.'}</p>
+            )}
+
             {exam.instructions && (
               <div className="rich-content text-sm text-text-secondary mb-5" data-ml={L}
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(stripInlineColors(pickLang(exam.instructions, L))) }} />
@@ -351,7 +374,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
                       : 'This paper mixes multiple-choice with coding questions. MCQs are auto-graded; for the coding ones you type your code right here and AI grades it against a rubric. The timer starts immediately and auto-submits when it ends.')
                     : (isVi ? 'Chọn đáp án cho từng câu. Có câu chọn nhiều đáp án. Đồng hồ chạy ngay khi bắt đầu và tự nộp khi hết giờ.' : 'Answer each question. Some allow multiple answers. The timer starts immediately and auto-submits when it ends.')
                 : exam.peTaiPea
-                  ? (isVi ? `Thi tính giờ ở ${TEN_PHONG}. Ở đây: ôn cùng CuongMini.` : `Timed attempt in ${TEN_PHONG}. Here: study with CuongMini.`)
+                  ? (isVi ? 'Làm trên máy của bạn, nộp một file .zip, rồi tự chấm theo tiêu chí. Muốn ôn không tính giờ thì mở cùng CuongMini.' : 'Work on your own machine, hand in one .zip, then mark it against the rubric. For untimed study, open it with CuongMini.')
                 : exam.peType === 'CODE'
                   ? (isVi ? 'Đọc đề, viết code ở IDE/VS Code của bạn, nén tất cả file thành .zip rồi nộp để AI chấm.' : 'Read the problems, code in your own IDE/VS Code, then upload all files as one .zip for AI grading.')
                   : exam.peType === 'WRITE'
@@ -368,16 +391,16 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
             )}
 
             {exam.peTaiPea && !exam.my?.inProgressId ? (
-              <button onClick={() => router.push(`${duongMoPhong(exam.peTaiPea)}&tab=pe`)}
+              <button onClick={() => void moPhongPe()} disabled={dangMo}
                 className="w-full py-3.5 rounded-xl font-semibold text-white transition-transform active:scale-[.99]"
                 style={{ background: 'linear-gradient(135deg, var(--exam-accent), var(--exam-accent-2))' }}>
-                {isVi ? `Thi ở ${TEN_PHONG}` : `Take it in ${TEN_PHONG}`}
+                {dangMo ? (isVi ? 'Đang mở đề…' : 'Opening…') : (isVi ? 'Bắt đầu thi' : 'Start exam')}
               </button>
             ) : (
             <button onClick={() => batDau(false)}
               className="w-full py-3.5 rounded-xl font-semibold text-white transition-transform active:scale-[.99]"
               style={{ background: 'linear-gradient(135deg, var(--exam-accent), var(--exam-accent-2))' }}>
-              {exam.my?.inProgressId ? (isVi ? 'Tiếp tục bài thi' : 'Resume attempt') : (isVi ? 'Bắt đầu thi' : 'Start exam')}
+              {exam.my?.inProgressId ? (isVi ? 'Tiếp tục bài thi' : 'Resume attempt') : exam.chiLuyen ? (isVi ? 'Luyện đề này' : 'Practise this paper') : (isVi ? 'Bắt đầu thi' : 'Start exam')}
             </button>
             )}
 
@@ -657,12 +680,22 @@ function McqQuestion({ q, idx, total, L, isVi, selected, flagged, onSelect, onFl
     <div className="exam-card p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {idx + 1}/{total}
-          {q.multiSelect && <span className="ml-2 exam-badge exam-badge-fe">{isVi ? `Chọn ${q.selectCount} đáp án` : `Choose ${q.selectCount}`}</span>}
+          {q.multiSelect && <span className="ml-2 exam-badge exam-badge-fe">{q.selectCount > 1 ? (isVi ? `Chọn ${q.selectCount} đáp án` : `Choose ${q.selectCount}`) : (isVi ? 'Chọn một hoặc nhiều đáp án' : 'Choose one or more')}</span>}
         </div>
         <button onClick={onFlag} className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg border ${flagged ? 'border-[var(--exam-warn)] text-[var(--exam-warn)]' : 'border-[var(--border-color)] text-text-muted'}`}>
           <FlagIcon className="w-3.5 h-3.5" /> {isVi ? 'Đánh dấu' : 'Flag'}
         </button>
       </div>
+      {q.chiAnh && q.imageUrl ? (
+        <>
+          <AnhDePhongTo url={q.imageUrl} isVi={isVi} className="mb-5" />
+          <div className="exam-chu-cai" role="group" aria-label={isVi ? 'Phương án' : 'Options'}>
+            {(q.options || []).map((o, i) => (
+              <button key={i} data-selected={selected.includes(i)} aria-pressed={selected.includes(i)} onClick={() => onSelect(i)}>{o.text}</button>
+            ))}
+          </div>
+        </>
+      ) : (<>
       <div className="mb-5 text-[15px] leading-relaxed"><Prompt html={q.prompt} L={L} /></div>
       {q.imageUrl && <QuestionImageToggle url={q.imageUrl} isVi={isVi} resetKey={q.id} />}
       <div className="space-y-2.5">
@@ -676,6 +709,7 @@ function McqQuestion({ q, idx, total, L, isVi, selected, flagged, onSelect, onFl
           );
         })}
       </div>
+      </>)}
     </div>
   );
 }

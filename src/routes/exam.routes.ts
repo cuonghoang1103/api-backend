@@ -25,6 +25,12 @@ import { listComments, createComment, updateComment, deleteComment } from '../se
 import { luuTienDo } from '../services/exam/moPhong.service.js';
 import { chupDe } from '../services/exam/ghepLuotCu.js';
 import { thoiGianLamGiay } from '../services/exam/thoiGianLam.js';
+import { deHien, docDeAn, doiAn } from '../services/exam/deAn.js';
+import { kieuDe } from '../services/exam/deAnh.js';
+import { datNgayThi, deCuaMon, dsMon, monCuaToi, quenDsMon } from '../services/exam/dsMon.service.js';
+import { lichSuThi } from '../services/exam/lichSu.js';
+import { kiemPhong, layPhong, nopPhong } from '../services/exam/phong.service.js';
+import { diemDat, hocKyDe, loaiDe, nhanDe } from '../services/exam/loaiDe.js';
 
 const router = Router();
 const zipUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 30 * 1024 * 1024 } });
@@ -46,7 +52,7 @@ const num = (v: unknown): number => (v == null ? 0 : Number(v));
 router.get('/', async (_req, res: Response<ApiResponse>, next) => {
   try {
     const exams = await prisma.exam.findMany({
-      where: { isPublished: true },
+      where: await deHien(),
       select: {
         id: true, courseId: true, kind: true, peType: true, title: true, code: true,
         durationMinutes: true, totalPoints: true, passMark: true, sortOrder: true, source: true,
@@ -69,9 +75,10 @@ router.get('/', async (_req, res: Response<ApiResponse>, next) => {
       // tiếp tục lớn (đang làm Kỳ 7-8-9).
     });
     const data = exams.map((e) => ({
-      id: e.id, courseId: e.courseId, kind: e.kind, peType: e.peType,
+      id: e.id, courseId: e.courseId, ...kieuDe(e, e.course?.courseCode, e._count.questions),
+      loai: loaiDe(e), ky: hocKyDe(e)?.ky ?? null, nhan: nhanDe(e),
       title: e.title, code: e.code, durationMinutes: e.durationMinutes,
-      totalPoints: Number(e.totalPoints), passMark: Number(e.passMark),
+      totalPoints: Number(e.totalPoints), passMark: diemDat(Number(e.totalPoints)),
       source: e.source, // REAL | SAMPLE — app iOS lọc "đề thật / đề mẫu" (22/10/2026)
       questionCount: e._count.questions,
       course: e.course ? { title: e.course.title, slug: e.course.slug, courseCode: e.course.courseCode } : null,
@@ -80,6 +87,25 @@ router.get('/', async (_req, res: Response<ApiResponse>, next) => {
     res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=300');
     res.json({ success: true, data });
   } catch (e) { next(e); }
+});
+
+// Trang chọn môn: một dòng tổng hợp mỗi môn (EX-12). Phần riêng của người học tách ra để danh sách chung cache được.
+router.get('/subjects', async (_req, res: Response<ApiResponse>, next) => {
+  try {
+    const data = await dsMon();
+    res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=300');
+    res.json({ success: true, data });
+  } catch (e) { next(e); }
+});
+router.get('/subjects/mine', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await monCuaToi(req.userId!) }); } catch (e) { next(e); }
+});
+// Ngày thi người học tự đặt cho một môn: { ma, ngay: 'YYYY-MM-DD' | null, loai }.
+router.put('/ngay-thi', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await datNgayThi(req.userId!, req.body ?? {}) }); } catch (e) { next(e); }
+});
+router.get('/subjects/:ma/papers', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await deCuaMon(req.params.ma, req.userId ?? undefined) }); } catch (e) { next(e); }
 });
 
 // ── Luyện theo CHƯƠNG (Academy) ──────────────────────────────────────────
@@ -434,6 +460,11 @@ router.get('/attempts/mine', authenticate, async (req, res: Response<ApiResponse
   } catch (e) { next(e); }
 });
 
+// Một lịch sử cho mọi lượt (đề thật, đề trộn, luyện, đang dở), mới nhất trước, có lý do khi lượt không có điểm (EX-11).
+router.get('/attempts/lich-su', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await lichSuThi(req.userId!) }); } catch (e) { next(e); }
+});
+
 // Tự lưu giữa giờ (22/11/2026): { answers, codeAnswers?, flags, idx } — lượt thường lẫn lượt mô phỏng FE.
 // Trước đây đáp án chỉ nằm trong bộ nhớ tab: tải lại trang / "Tiếp tục bài thi" là mất sạch.
 router.put('/attempts/:attemptId/progress', authenticate, async (req, res: Response<ApiResponse>, next) => {
@@ -441,6 +472,21 @@ router.put('/attempts/:attemptId/progress', authenticate, async (req, res: Respo
     const data = await luuTienDo(Number(req.params.attemptId), req.userId!, req.body ?? {});
     res.json({ success: true, data });
   } catch (e) { next(e); }
+});
+
+// Một phòng thi cho mọi kiểu lượt (docs/phong-thi-khung.md): nạp đề đang làm, xem đúng sai một câu (chỉ khi luyện), nộp.
+router.get('/attempts/:attemptId/phong', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await layPhong(Number(req.params.attemptId), req.userId!) }); } catch (e) { next(e); }
+});
+router.post('/attempts/:attemptId/phong/kiem', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await kiemPhong(Number(req.params.attemptId), req.userId!, Number(req.body?.cauId), req.body?.chon) }); } catch (e) { next(e); }
+});
+router.post('/attempts/:attemptId/phong/nop', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await nopPhong(Number(req.params.attemptId), req.userId!, req.body ?? {}) }); } catch (e) { next(e); }
+});
+// Đưa hết câu sai của một lượt vào sổ tay.
+router.post('/attempts/:attemptId/luu-cau-sai', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await examSvc.luuCauSai(Number(req.params.attemptId), req.userId!) }); } catch (e) { next(e); }
 });
 
 // Review an attempt. Keys/explanations/rubric only once it is submitted (buildReview strips them while IN_PROGRESS).
@@ -471,14 +517,14 @@ async function finalizePe(
   attemptId: number, userId: number,
   perQuestion: Array<{ questionId: number; grade: PeGradeResult }>,
   nopLuc: number, // lúc nhận bài, trước khi AI chấm
-  extra: { answers?: object; integritySignals?: unknown; gradingMode?: string } = {},
+  extra: { answers?: object; tho?: boolean; integritySignals?: unknown; gradingMode?: string } = {},
 ) {
-  const attempt = await examSvc.loadOwnedAttempt(attemptId, userId);
+  const attempt = await examSvc.loadOwnedAttempt(attemptId, userId, extra.tho);
   const totalPoints = num(attempt.exam.totalPoints) || 10;
   const maxRaw = perQuestion.reduce((s, p) => s + p.grade.maxScore, 0) || 1;
   const raw = perQuestion.reduce((s, p) => s + p.grade.score, 0);
   const score = Math.round((raw / maxRaw) * totalPoints * 100) / 100;
-  const passed = score >= num(attempt.exam.passMark);
+  const passed = score >= diemDat(totalPoints);
   await prisma.examAttempt.update({
     where: { id: attemptId },
     data: {
@@ -539,7 +585,8 @@ router.post('/attempts/:attemptId/submit-write', authenticate, diagramUpload.any
   try {
     const nopLuc = Date.now();
     const attemptId = Number(req.params.attemptId);
-    const attempt = await examSvc.loadOwnedAttempt(attemptId, req.userId!);
+    // `tho`: lượt mở từ bản app cũ trên đề ảnh vẫn nộp được bằng bài viết như lúc bắt đầu.
+    const attempt = await examSvc.loadOwnedAttempt(attemptId, req.userId!, true);
     if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
     if (attempt.exam.kind !== 'PE' || attempt.exam.peType !== 'WRITE') throw new AppError('Đề này không phải PE viết', 400);
     let essays: Record<string, string> = {};
@@ -571,7 +618,7 @@ router.post('/attempts/:attemptId/submit-write', authenticate, diagramUpload.any
     }
     const data = await finalizePe(attemptId, req.userId!, perQuestion, nopLuc, {
       answers: { essays, ...(Object.keys(diagramUrls).length ? { diagramUrls } : {}) },
-      gradingMode: 'AI',
+      gradingMode: 'AI', tho: true,
     });
     res.json({ success: true, data });
   } catch (e) { next(e); }
@@ -677,6 +724,14 @@ router.get('/admin/list', ...admin, async (req, res: Response<ApiResponse>, next
     const courseId = req.query.courseId ? Number(req.query.courseId) : undefined;
     res.json({ success: true, data: await examSvc.adminListExams(courseId) });
   } catch (e) { next(e); }
+});
+
+// Ẩn nhanh một đề hoặc mọi đề của một nguồn (không xoá, seed không làm hiện lại): { id | nguon, an: true|false }.
+router.get('/admin/an', ...admin, async (_req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await docDeAn(true) }); } catch (e) { next(e); }
+});
+router.put('/admin/an', ...admin, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await doiAn(req.body ?? {}) }); quenDsMon(); } catch (e) { next(e); }
 });
 
 router.get('/admin/:examId', ...admin, async (req, res: Response<ApiResponse>, next) => {

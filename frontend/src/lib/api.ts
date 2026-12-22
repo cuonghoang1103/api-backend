@@ -1853,6 +1853,14 @@ export interface ExamHeader {
   sortOrder: number;
   questionCount?: number;
   my?: ExamMy | null;
+  loai?: 'FE' | 'PE' | 'PT';
+  ky?: string | null;
+  /** Tên ngắn "EN|||VI" theo loại đề và đợt thi. */
+  nhan?: string;
+  coDapAn?: 'DU' | 'MOT_PHAN' | 'KHONG';
+  /** Đề chưa có đáp án nào: chỉ luyện, không đồng hồ, không điểm. */
+  chiLuyen?: boolean;
+  course?: { courseCode: string | null; title: string; slug: string } | null;
 }
 export interface ExamOption { text: string }
 export interface ExamTakingQuestion {
@@ -1865,6 +1873,10 @@ export interface ExamTakingQuestion {
   options: ExamOption[] | null;
   selectCount: number;
   multiSelect: boolean;
+  /** Câu chỉ có ảnh trang đề gốc: phương án là A, B, C… (EX-02). */
+  chiAnh?: boolean;
+  /** false ⇒ chưa có đáp án, câu này không tính điểm. */
+  coDapAn?: boolean;
   language: string | null;
   starterCode: string | null;
   expectedOutput: string | null;
@@ -2021,7 +2033,7 @@ export interface MockHistory {
 }
 export interface MockFeQuestion {
   id: number; prompt: string; imageUrl: string | null; options: { text: string }[];
-  selectCount: number; multiSelect: boolean; nhomTen: string; chuong: number | null;
+  selectCount: number; multiSelect: boolean; chiAnh?: boolean; coDapAn?: boolean; daKiem?: boolean; nhomTen: string; chuong: number | null;
   correctIndexes?: number[]; explanation?: string | null;
 }
 export interface MockFeAttempt {
@@ -2060,13 +2072,13 @@ export const examMockApi = {
   mon: () => api.get<{ data: MockMon[] }>('/exams/mock/mon'),
   overview: (courseCode: string) => api.get<{ data: MockOverview }>(`/exams/mock/${courseCode}/overview`),
   history: (courseCode: string) => api.get<{ data: MockHistory }>(`/exams/mock/${courseCode}/history`),
-  startFe: (courseCode: string, body: { soCau?: number; phut?: number; cheDo: 'thi' | 'luyen'; nguon?: 'mix' | 'real' | 'quiz'; nhom?: string[]; deId?: number }) =>
+  startFe: (courseCode: string, body: { soCau?: number; phut?: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; nguon?: 'mix' | 'real' | 'quiz'; nhom?: string[]; deId?: number }) =>
     api.post<{ data: { attemptId: number; soCau: number } }>(`/exams/mock/${courseCode}/fe`, body),
   startPe: (courseCode: string, body: { examId?: number; exerciseId?: number; cheDo: 'thi' | 'luyen' }) =>
     api.post<{ data: { attemptId: number } }>(`/exams/mock/${courseCode}/pe`, body),
   getFe: (attemptId: number) => api.get<{ data: MockFeAttempt }>(`/exams/mock/attempts/${attemptId}/fe`),
   checkFe: (attemptId: number, questionId: number, selected: number[]) =>
-    api.post<{ data: { questionId: number; selected: number[]; correct: boolean; correctIndexes: number[]; explanation: string | null } }>(`/exams/mock/attempts/${attemptId}/fe/check`, { questionId, selected }),
+    api.post<{ data: { questionId: number; selected: number[]; correct: boolean | null; coDapAn?: boolean; correctIndexes: number[]; explanation: string | null } }>(`/exams/mock/attempts/${attemptId}/fe/check`, { questionId, selected }),
   submitFe: (attemptId: number, body: { answers: Record<string, number[]>; timeSpentSeconds: number; integritySignals?: unknown }) =>
     api.post<{ data: { attemptId: number } }>(`/exams/mock/attempts/${attemptId}/fe/submit`, body),
   /** Tự lưu — dùng chung với lượt Exam Room thường. */

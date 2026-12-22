@@ -17,10 +17,13 @@ import { putObject } from '../../config/r2.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { chuanHoaKetQuaClient, coMayChamTrinhDuyet, testsDayDu, tinhDiem } from '../codeLab.cham.js';
 import { nhanXetTinhPe, NHAN_XET_TINH_TRAN_MA } from '../exam.grading.service.js';
+import { deHien } from './deAn.js';
+import { chuanDeAnh, kieuDe, laCauAnh, soPhaiChon } from './deAnh.js';
+import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, nhanDe } from './loaiDe.js';
 import { cauHinhMon, MO_PHONG_MON } from './moPhongConfig.js';
 import { thoiGianLamGiay } from './thoiGianLam.js';
 import {
-  bocDe, chamPaperFe, chuongTuTieuDe, diemTuCham, idCauQuiz, khuTrung, kiemTenTepZip, locTraLoi, NHOM_KHAC,
+  bocDe, chamPaperFe, chuongTuTieuDe, diemTuCham, idCauQuiz, khuTrung, kiemTenTepZip, laMucKhongPhaiChuong, locTraLoi, NHOM_KHAC,
   quizSangCau, thongKe, type CauNganHang, type CauPaper, type NguonNganHang, type PaperFe, type PaperPe,
 } from './moPhong.js';
 
@@ -47,22 +50,28 @@ const trungVi = (a: number[]) => {
   return x.length ? x[Math.floor((x.length - 1) / 2)] : 0;
 };
 
-async function layMon(courseCode: string) {
-  const cfg0 = cauHinhMon(String(courseCode || '').replace(/[^a-z0-9]/gi, '').slice(0, 12));
-  if (!cfg0) throw new AppError('Thiếu mã môn', 400);
-  const course = await prisma.course.findFirst({
-    where: { courseCode: cfg0.courseCode, academyType: 'FPT' },
-    select: { id: true, title: true, slug: true, courseCode: true },
-  });
+/** Mã môn FPTU (không phân biệt hoa thường: AET102C = AET102c, EX-17) hoặc slug khoá web. */
+export async function timMon(ma: string) {
+  const m = String(ma || '').trim();
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]{1,79}$/.test(m)) throw new AppError('Mã môn không hợp lệ', 400);
+  const select = { id: true, title: true, slug: true, courseCode: true, academyType: true } as const;
+  const course = await prisma.course.findFirst({ where: { courseCode: { equals: m, mode: 'insensitive' }, academyType: 'FPT' }, select })
+    ?? await prisma.course.findFirst({ where: { slug: m.toLowerCase(), exams: { some: { isPublished: true } } }, select });
   if (!course) throw new AppError('Không tìm thấy môn học', 404);
+  return { ...course, ma: course.academyType === 'FPT' && course.courseCode ? course.courseCode : course.slug };
+}
+
+async function layMon(courseCode: string) {
+  const course = await timMon(courseCode);
+  const cfg0 = { ...cauHinhMon(course.ma)!, courseCode: course.ma };
   if (cfg0.rieng) return { cfg: cfg0, course };
   // Môn dùng cấu hình chung ⇒ số câu / phút lấy theo TRUNG VỊ các đề thật đã đăng của môn.
-  const de = await prisma.exam.findMany({
-    where: { courseId: course.id, isPublished: true, kind: { in: ['FE', 'PE'] } },
-    select: { kind: true, durationMinutes: true, _count: { select: { questions: { where: { kind: 'MCQ' } } } } },
-  });
-  const fe = de.filter((d) => d.kind === 'FE');
-  const pe = de.filter((d) => d.kind === 'PE');
+  const de = (await prisma.exam.findMany({
+    where: { courseId: course.id, ...(await deHien()), kind: { in: ['FE', 'PE'] } },
+    select: { kind: true, peType: true, code: true, durationMinutes: true, _count: { select: { questions: true } } },
+  })).map((d) => ({ ...d, loai: loaiDe(d), ...kieuDe(d, course.ma, d._count.questions) }));
+  const fe = de.filter((d) => d.kind === 'FE' && d.loai === 'FE');
+  const pe = de.filter((d) => d.kind === 'PE' && d.loai === 'PE');
   const soCau = trungVi(fe.map((d) => d._count.questions));
   const phutFe = trungVi(fe.map((d) => d.durationMinutes ?? 0));
   const phutPe = trungVi(pe.map((d) => d.durationMinutes ?? 0));
@@ -98,12 +107,12 @@ export async function layNganHang(courseId: number) {
   const sec = new Map(sections.map((s) => [s.id, s]));
   const nhomCua = (sectionId: number | null) => {
     const s = sectionId != null ? sec.get(sectionId) : undefined;
-    if (!s) return { nhom: NHOM_KHAC, nhomTen: 'Unclassified (real-exam mix)|||Chưa phân chương (câu đề thật)', chuong: null, thuTu: 9999 };
+    if (!s || laMucKhongPhaiChuong(s.title)) return { nhom: NHOM_KHAC, nhomTen: 'Not sorted into a chapter yet|||Chưa phân chương', chuong: null, thuTu: 9999 };
     return { nhom: `s${s.id}`, nhomTen: s.title, chuong: chuongTuTieuDe(s.title), thuTu: s.sortOrder };
   };
 
   const that = await prisma.examQuestion.findMany({
-    where: { kind: 'MCQ', exam: { courseId, kind: 'FE', isPublished: true } },
+    where: { kind: 'MCQ', exam: { courseId, kind: 'FE', ...(await deHien()) } },
     select: { id: true, examId: true, prompt: true, imageUrl: true, options: true, correctIndexes: true, explanation: true, sectionId: true },
     orderBy: [{ examId: 'asc' }, { sortOrder: 'asc' }, { id: 'asc' }],
   });
@@ -174,16 +183,14 @@ export async function tongQuan(courseCode: string, userId?: number) {
     nhom.set(c.nhom, a);
   }
 
-  const deFe = await prisma.exam.findMany({
-    where: { courseId: course.id, kind: 'FE', isPublished: true },
-    select: { id: true, code: true, title: true, durationMinutes: true, _count: { select: { questions: { where: { kind: 'MCQ' } } } } },
+  const deTho = (await prisma.exam.findMany({
+    where: { courseId: course.id, ...(await deHien()) },
+    select: { id: true, kind: true, peType: true, code: true, title: true, durationMinutes: true, attachmentUrl: true, sortOrder: true, _count: { select: { questions: true } } },
     orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-  });
-  const dePe = await prisma.exam.findMany({
-    where: { courseId: course.id, kind: 'PE', isPublished: true },
-    select: { id: true, code: true, title: true, durationMinutes: true, attachmentUrl: true, _count: { select: { questions: true } } },
-    orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-  });
+  })).map((e) => ({ ...e, thuc: kieuDe(e, cfg.courseCode, e._count.questions), so: hocKyDe(e)?.so ?? 0 }))
+    .sort((a, b) => b.so - a.so || String(a.code).localeCompare(String(b.code), 'en', { numeric: true })); // kỳ mới trước, 2 trước 10 (EX-14)
+  const deFe = deTho.filter((e) => e.thuc.kind === 'FE');
+  const dePe = deTho.filter((e) => e.thuc.kind === 'PE');
   const peCodeLab = await prisma.codeExercise.findMany({
     where: { kind: 'pe', status: 'PUBLISHED', track: { slug: `${cfg.courseCode.toLowerCase()}-practice`, status: 'PUBLISHED' } },
     select: { id: true, slug: true, title: true, estimatedMinutes: true, gradeKind: true, testsJson: true },
@@ -220,15 +227,15 @@ export async function tongQuan(courseCode: string, userId?: number) {
       nhom: [...nhom.values()].sort((a, b) => a.thuTu - b.thuTu),
     },
     deFe: deFe.filter((e) => e._count.questions > 0)
-      .map((e) => ({ id: e.id, code: e.code, tieuDe: e.title, soCau: e._count.questions, phut: e.durationMinutes || cfg.fe.phut })),
+      .map((e) => ({ id: e.id, code: e.code, tieuDe: e.title, nhan: nhanDe(e), soCau: e._count.questions, phut: e.durationMinutes || cfg.fe.phut })),
     // Đề PE THẬT (Exam Room, có ảnh giao diện demo như tờ đề) đứng trước; đề luyện tự soạn (Code Lab) sau.
     dePe: [
       ...dePe.map((e) => ({
-        nguon: 'EXAM' as const, id: e.id, slug: null as string | null, tieuDe: e.title, phut: e.durationMinutes,
+        nguon: 'EXAM' as const, id: e.id, slug: null as string | null, tieuDe: e.title, nhan: nhanDe(e), phut: e.durationMinutes,
         coGiven: !!e.attachmentUrl, coMayCham: false, soCau: e._count.questions as number | null, code: e.code,
       })),
       ...peCodeLab.map((e) => ({
-        nguon: 'CODELAB' as const, id: e.id, slug: e.slug, tieuDe: e.title, phut: e.estimatedMinutes || cfg.pe.phut,
+        nguon: 'CODELAB' as const, id: e.id, slug: e.slug, tieuDe: e.title, nhan: e.title, phut: e.estimatedMinutes || cfg.pe.phut,
         coGiven: true, coMayCham: coMayChamTrinhDuyet(e.testsJson, e.gradeKind), soCau: null as number | null, code: null as string | null,
       })),
     ],
@@ -237,13 +244,14 @@ export async function tongQuan(courseCode: string, userId?: number) {
 }
 
 // ── FE: tạo đề trộn ───────────────────────────────────────────────────
-export interface TuyChonFe { soCau?: number; phut?: number; cheDo?: 'thi' | 'luyen'; nguon?: NguonNganHang; nhom?: string[]; deId?: number }
+export interface TuyChonFe { soCau?: number; phut?: number; cheDo?: 'thi' | 'luyen' | 'cuongmini'; nguon?: NguonNganHang; nhom?: string[]; deId?: number }
 
 export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe, rand: () => number = Math.random) {
   const { cfg, course } = await layMon(courseCode);
   const soCau = Math.min(Math.max(Math.floor(Number(o.soCau) || cfg.fe.soCau), 5), 100);
   const phut = Math.min(Math.max(Math.floor(Number(o.phut) || cfg.fe.phut), 5), 180);
-  const cheDo = o.cheDo === 'luyen' ? 'luyen' : 'thi';
+  const cungAi = o.cheDo === 'cuongmini'; // học cùng CuongMini = luyện, thêm quyền hỏi AI về từng câu
+  const cheDo = o.cheDo === 'luyen' || cungAi ? 'luyen' : 'thi';
   const nguon: NguonNganHang = o.nguon === 'real' || o.nguon === 'quiz' ? o.nguon : 'mix';
   const nhomChon = Array.isArray(o.nhom) ? o.nhom.map(String).filter((x) => /^(s\d+|khac)$/.test(x)).slice(0, 40) : undefined;
 
@@ -252,11 +260,23 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
   let phutDe = phut;
   const deId = Number(o.deId);
   if (Number.isInteger(deId) && deId > 0) {
-    // Nguyên MỘT đề FE thật, đúng thứ tự câu (không trộn). Thi có giờ thì vẫn nên vào /exam/:id — sảnh
-    // chỉ mở lối này cho chế độ LUYỆN; API vẫn nhận cả hai để không gãy nếu client gửi 'thi'.
-    const de = await prisma.exam.findFirst({ where: { id: deId, courseId: course.id, kind: 'FE', isPublished: true }, select: { id: true, code: true, title: true, durationMinutes: true } });
-    if (!de) throw new AppError('Không tìm thấy đề FE', 404);
-    const cauDe = nh.cauThat.filter((c) => c.deId === de.id);
+    // Nguyên MỘT đề FE thật, đúng thứ tự câu (không trộn) — kể cả đề chỉ có ảnh trang đề gốc (EX-02).
+    const tho = await prisma.exam.findFirst({
+      where: { id: deId, courseId: course.id, ...(await deHien()) },
+      include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] } },
+    });
+    const de = tho && chuanDeAnh(tho, cfg.courseCode);
+    if (!de || de.kind !== 'FE') throw new AppError('Không tìm thấy đề FE', 404);
+    const theoId = new Map(nh.cauThat.map((c) => [c.id, c]));
+    const cauDe: Array<CauNganHang & Pick<CauPaper, 'chiAnh' | 'phaiChon' | 'cheAnh'>> = de.questions.flatMap((q, i) => {
+      if (q.kind !== 'MCQ') return [];
+      if (!laCauAnh(q)) { const c = theoId.get(q.id); return c ? [c] : []; }
+      return [{
+        id: q.id, nguon: 'DE_THAT' as const, prompt: q.prompt, imageUrl: q.imageUrl, options: q.options as Array<{ text: string }>, correctIndexes: q.correctIndexes,
+        explanation: q.explanation, nhom: NHOM_KHAC, nhomTen: 'Not sorted into a chapter yet|||Chưa phân chương', chuong: null, thuTu: 9999, deId: de.id,
+        chiAnh: true, cheAnh: (q as { cheAnh?: CauPaper['cheAnh'] }).cheAnh ?? null, phaiChon: soPhaiChon(cfg.courseCode, de.code, i, de.questions.length),
+      }];
+    });
     if (!cauDe.length) throw new AppError('Đề này chưa có câu trắc nghiệm', 400);
     const dem = new Map<string, { nhom: string; ten: string; thuTu: number; soCau: number }>();
     for (const c of cauDe) { const x = dem.get(c.nhom) ?? { nhom: c.nhom, ten: c.nhomTen, thuTu: c.thuTu, soCau: 0 }; x.soCau += 1; dem.set(c.nhom, x); }
@@ -264,7 +284,7 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
     paper = {
       loai: 'FE', courseCode: cfg.courseCode, nguonNganHang: 'real', nguonPhanBo: nh.nguonPhanBo,
       phanBo: [...dem.values()].sort((a, b) => a.thuTu - b.thuTu).map(({ nhom, ten, soCau: n }) => ({ nhom, ten, soCau: n })),
-      deThat: { id: de.id, code: de.code, title: de.title },
+      deThat: { id: de.id, code: de.code, title: de.title, nhan: nhanDe(de) },
       thangDiem: cfg.fe.thangDiem, diemDat: cfg.fe.diemDat,
       cau: cauDe.map((c): CauPaper => ({ ...c, clo: c.chuong != null ? (cfg.cloTheoChuong[c.chuong] ?? []) : [], points: 1 })),
     };
@@ -286,7 +306,7 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
       userId, examId, status: 'IN_PROGRESS', startedAt: new Date(now),
       expiresAt: cheDo === 'thi' ? new Date(now + phutDe * 60_000) : null,
       answers: {}, gradingMode: 'AUTO',
-      mode: cheDo === 'thi' ? MODE_THI : MODE_LUYEN,
+      mode: cheDo === 'thi' ? MODE_THI : MODE_LUYEN, aiAssisted: cungAi,
       paper: paper as object,
       progress: { flags: [], idx: 0, daKiem: [] },
     },
@@ -308,9 +328,11 @@ type Progress = { flags?: number[]; idx?: number; daKiem?: number[]; [k: string]
 function cauDeLam(paper: PaperFe, daKiem: Set<number>) {
   return paper.cau.map((c) => ({
     id: c.id, prompt: c.prompt, imageUrl: c.imageUrl, options: c.options,
-    selectCount: Math.max(1, c.correctIndexes.length), multiSelect: c.correctIndexes.length > 1,
+    selectCount: c.correctIndexes.length || c.phaiChon || 1,
+    multiSelect: c.correctIndexes.length > 1 || (!c.correctIndexes.length && c.phaiChon !== 1),
+    chiAnh: !!c.chiAnh, coDapAn: c.correctIndexes.length > 0, ...(c.cheAnh && !daKiem.has(c.id) ? { cheAnh: c.cheAnh } : {}),
     nhomTen: c.nhomTen, chuong: c.chuong,
-    ...(daKiem.has(c.id) ? { correctIndexes: c.correctIndexes, explanation: c.explanation } : {}),
+    ...(daKiem.has(c.id) ? { daKiem: true, correctIndexes: c.correctIndexes, explanation: c.explanation } : {}),
   }));
 }
 
@@ -339,7 +361,7 @@ export async function layDeFe(attemptId: number, userId: number) {
 export async function luuTienDo(attemptId: number, userId: number, body: { answers?: unknown; codeAnswers?: unknown; flags?: unknown; idx?: unknown }) {
   const a = await prisma.examAttempt.findUnique({
     where: { id: attemptId },
-    include: { exam: { select: { kind: true, questions: { select: { id: true, kind: true, options: true } } } } },
+    include: { exam: { include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] }, course: { select: { courseCode: true } } } } },
   });
   if (!a || a.userId !== userId) throw new AppError('Không tìm thấy bài thi', 404);
   if (a.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
@@ -347,7 +369,8 @@ export async function luuTienDo(attemptId: number, userId: number, body: { answe
 
   const paper = a.paper as unknown as PaperFe | PaperPe | null;
   if (paper && paper.loai === 'PE') throw new AppError('Lượt PE không tự lưu đáp án', 400);
-  const cau = paper ? paper.cau.map((c) => ({ id: c.id, options: c.options })) : a.exam.questions.filter((q) => q.kind === 'MCQ').map((q) => ({ id: q.id, options: Array.isArray(q.options) ? q.options as unknown[] : [] }));
+  const cauDe = chuanDeAnh(a.exam, a.exam.course?.courseCode).questions;
+  const cau = paper ? paper.cau.map((c) => ({ id: c.id, options: c.options })) : cauDe.filter((q) => q.kind === 'MCQ').map((q) => ({ id: q.id, options: Array.isArray(q.options) ? q.options as unknown[] : [] }));
   let answers: Record<string, unknown> = locTraLoi(cau, body.answers);
   // Luyện: câu đã "Kiểm tra" thì khoá đáp án — không đổi được sau khi đã xem đúng/sai.
   const progressCu = (a.progress ?? {}) as Progress;
@@ -401,23 +424,23 @@ export async function kiemCauLuyen(attemptId: number, userId: number, questionId
       data: { answers: { ...answers, [String(questionId)]: selected } as object, progress: { ...progress, daKiem: [...daKiem] } as object },
     });
   }
-  const correct = chamPaperFe({ ...paper, cau: [c] }, { [String(c.id)]: selected }).correctCount === 1;
-  return { questionId, selected, correct, correctIndexes: c.correctIndexes, explanation: c.explanation };
+  const correct = c.correctIndexes.length ? chamPaperFe({ ...paper, cau: [c] }, { [String(c.id)]: selected }).correctCount === 1 : null;
+  return { questionId, selected, correct, coDapAn: c.correctIndexes.length > 0, correctIndexes: c.correctIndexes, explanation: c.explanation };
 }
 
 async function chotFe(attemptId: number, paper: PaperFe, answers: Record<string, number[]>, integrity: unknown, timeSpentSeconds: number) {
   const traLoi = locTraLoi(paper.cau.map((c) => ({ id: c.id, options: c.options })), answers);
   const kq = chamPaperFe(paper, traLoi);
-  const dungTheoId = new Map(kq.perQuestion.map((p) => [p.questionId, p.correct]));
-  const tk = thongKe(paper.cau.map((c) => ({ nhom: c.nhom, nhomTen: c.nhomTen, thuTu: c.thuTu, clo: c.clo, dung: !!dungTheoId.get(c.id) })));
+  const dungTheoId = new Map(kq.perQuestion.map((p) => [p.questionId, 'correct' in p ? p.correct : undefined]));
+  const tk = thongKe(paper.cau.filter((c) => dungTheoId.get(c.id) !== undefined).map((c) => ({ nhom: c.nhom, nhomTen: c.nhomTen, thuTu: c.thuTu, clo: c.clo, dung: !!dungTheoId.get(c.id) })));
   await prisma.examAttempt.update({
     where: { id: attemptId },
     data: {
-      status: 'GRADED', submittedAt: new Date(),
+      status: kq.score == null ? 'SUBMITTED' : 'GRADED', submittedAt: new Date(),
       timeSpentSeconds,
       score: kq.score, maxScore: paper.thangDiem, passed: kq.passed,
       answers: traLoi as object,
-      feedback: { perQuestion: kq.perQuestion, correctCount: kq.correctCount, total: kq.total, thongKe: tk } as object,
+      feedback: { perQuestion: kq.perQuestion, correctCount: kq.correctCount, total: kq.total, thongKe: tk, ...(kq.chuaCoDapAn ? { chuaCoDapAn: kq.chuaCoDapAn } : {}) } as object,
       integritySignals: (integrity ?? undefined) as object | undefined,
     },
   });
@@ -465,7 +488,7 @@ export function xemLaiMoPhong(attempt: {
   if (paper.loai === 'FE') {
     return {
       ...base,
-      exam: { ...examHeader, code: paper.deThat?.code ?? null, title: paper.deThat?.title ?? `${paper.courseCode} — FE mix · ${paper.cau.length} questions|||${paper.courseCode} — FE trộn · ${paper.cau.length} câu`, totalPoints: paper.thangDiem, passMark: paper.diemDat, kind: 'FE' },
+      exam: { ...examHeader, code: paper.deThat?.code ?? null, title: paper.deThat?.title ?? `${paper.courseCode}: mixed paper, ${paper.cau.length} questions|||${paper.courseCode}: đề trộn ${paper.cau.length} câu`, nhan: paper.deThat?.nhan ?? null, deThatId: paper.deThat?.id ?? null, totalPoints: paper.thangDiem, passMark: diemDatCuaLuot(paper.thangDiem, base.attempt.score, attempt.passed), kind: 'FE', peType: null },
       chapterStats: (feedback.thongKe as unknown) ?? null,
       questions: paper.cau.map((c, i) => ({
         id: c.id, kind: 'MCQ', sortOrder: i, points: c.points, prompt: c.prompt, imageUrl: c.imageUrl,
@@ -475,14 +498,14 @@ export function xemLaiMoPhong(attempt: {
         language: null, starterCode: null, sampleSolution: null, expectedOutput: null, rubric: null, speakingPrompts: null,
         myAnswer: answers[String(c.id)] ?? null,
         // Câu quiz Academy không có dòng ExamQuestion (id âm) ⇒ không lưu sổ tay / bình luận được.
-        bookmarked: false, bookmarkNote: null, canSave: c.id > 0,
+        bookmarked: false, bookmarkNote: null, canSave: c.id > 0, chiAnh: !!c.chiAnh,
         chapter: { key: c.nhom, title: c.nhomTen, clo: c.clo }, source: c.nguon,
       })),
     };
   }
   return {
     ...base,
-    exam: { ...examHeader, title: paper.title, code: paper.code, totalPoints: paper.thangDiem, passMark: paper.diemDat, kind: 'PE', peType: 'CODE' },
+    exam: { ...examHeader, title: paper.title, code: paper.code, totalPoints: paper.thangDiem, passMark: diemDatCuaLuot(paper.thangDiem, base.attempt.score, attempt.passed), kind: 'PE', peType: 'CODE' },
     chapterStats: null,
     questions: paper.cau.map((c, i) => ({
       id: c.id, kind: 'CODE', sortOrder: i, points: c.points, prompt: c.prompt, imageUrl: c.imageUrl,
@@ -503,12 +526,12 @@ export function thongKeDeThat(
   const cfg = cauHinhMon(courseCode);
   const sec = new Map(sections.map((s) => [s.id, s]));
   const dung = new Map(perQuestion.map((p) => [p.questionId, !!p.correct]));
-  const items = questions.filter((q) => q.kind === 'MCQ').map((q) => {
+  const items = questions.filter((q) => q.kind === 'MCQ' && dung.has(q.id)).map((q) => {
     const s = q.sectionId != null ? sec.get(q.sectionId) : undefined;
     const ch = s ? chuongTuTieuDe(s.title) : null;
     return {
-      nhom: s ? `s${s.id}` : NHOM_KHAC,
-      nhomTen: s?.title ?? 'Unclassified|||Chưa phân chương',
+      nhom: s && !laMucKhongPhaiChuong(s.title) ? `s${s.id}` : NHOM_KHAC,
+      nhomTen: s && !laMucKhongPhaiChuong(s.title) ? s.title : 'Not sorted into a chapter yet|||Chưa phân chương',
       thuTu: s?.sortOrder ?? 9999,
       clo: ch != null && cfg ? cfg.cloTheoChuong[ch] ?? [] : [],
       dung: !!dung.get(q.id),
@@ -523,17 +546,17 @@ export async function lichSu(courseCode: string, userId: number) {
   const { cfg, course } = await layMon(courseCode);
   const rows = await prisma.examAttempt.findMany({
     where: { userId, status: { in: ['GRADED', 'SUBMITTED', 'EXPIRED'] }, aiAssisted: false, exam: { courseId: course.id } },
-    select: { id: true, mode: true, status: true, score: true, maxScore: true, passed: true, submittedAt: true, timeSpentSeconds: true, feedback: true, exam: { select: { kind: true, code: true, title: true } }, paper: true },
+    select: { id: true, mode: true, status: true, score: true, maxScore: true, passed: true, submittedAt: true, timeSpentSeconds: true, feedback: true, exam: { select: { kind: true, peType: true, code: true, title: true } }, paper: true },
     orderBy: { id: 'desc' }, take: 60,
   });
   const luot = rows.map((r) => {
-    const p = r.paper as { loai?: string; title?: string; cau?: unknown[]; deThat?: { title?: string } } | null;
-    const kind = p?.loai ?? r.exam.kind;
+    const p = r.paper as { loai?: string; title?: string; cau?: unknown[]; deThat?: { title?: string; nhan?: string } } | null;
+    const kind = p?.loai ?? (loaiDe(r.exam) === 'PE' ? 'PE' : 'FE');
     return {
       id: r.id, mode: r.mode, kind, status: r.status,
       score: r.score == null ? null : num(r.score), maxScore: r.maxScore == null ? null : num(r.maxScore), passed: r.passed,
       at: r.submittedAt, timeSpentSeconds: r.timeSpentSeconds,
-      tieuDe: p ? (p.loai === 'PE' ? String(p.title ?? '') : p.deThat?.title ? String(p.deThat.title) : `FE mix · ${Array.isArray(p.cau) ? p.cau.length : 0}|||FE trộn · ${Array.isArray(p.cau) ? p.cau.length : 0}`) : r.exam.title,
+      tieuDe: p ? (p.loai === 'PE' ? String(p.title ?? '') : p.deThat?.title ? String(p.deThat.nhan ?? p.deThat.title) : `Mixed paper, ${Array.isArray(p.cau) ? p.cau.length : 0} questions|||Đề trộn ${Array.isArray(p.cau) ? p.cau.length : 0} câu`) : nhanDe(r.exam),
       code: r.exam.code,
     };
   }).reverse();
@@ -595,14 +618,16 @@ export async function batDauPe(userId: number, courseCode: string, o: { examId?:
     examId = await layDeNeo(course.id, 'PE', cfg.courseCode);
   } else {
     const ex = await prisma.exam.findFirst({
-      where: { id: Number(o.examId), courseId: course.id, kind: 'PE', isPublished: true },
+      where: { id: Number(o.examId), courseId: course.id, kind: 'PE', ...(await deHien()) },
       include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] } },
     });
     if (!ex) throw new AppError('Không tìm thấy đề PE', 404);
+    if (kieuDe(ex, cfg.courseCode, ex.questions.length).kind === 'FE') throw new AppError('Đề này là đề trắc nghiệm, mở ở phòng thi FE.', 400);
+    if (!ex.questions.length) throw new AppError('Đề này chưa có câu hỏi.', 400);
     paper = {
       loai: 'PE', courseCode: cfg.courseCode, nguon: 'EXAM', examId: ex.id, exerciseId: null, exerciseSlug: null,
       title: ex.title, code: ex.code, durationMinutes: ex.durationMinutes || cfg.pe.phut,
-      thangDiem: num(ex.totalPoints) || cfg.pe.thangDiem, diemDat: num(ex.passMark) || cfg.pe.diemDat,
+      thangDiem: num(ex.totalPoints) || cfg.pe.thangDiem, diemDat: diemDat(num(ex.totalPoints) || cfg.pe.thangDiem),
       attachmentUrl: ex.attachmentUrl, attachmentName: ex.attachmentName, given: null, coMayCham: false,
       cau: ex.questions.map((q) => ({ id: q.id, prompt: q.prompt, points: num(q.points), imageUrl: q.imageUrl, rubric: rubricChuan(q.rubric, num(q.points)), sampleSolution: q.sampleSolution })),
     };
@@ -800,21 +825,22 @@ export async function aiNhanXetPe(attemptId: number, userId: number) {
  */
 export async function danhSachMon(): Promise<Array<{ courseCode: string; title: string; soDeFe: number; soCauFe: number; soDePe: number }>> {
   const de = await prisma.exam.findMany({
-    where: { isPublished: true, kind: { in: ['FE', 'PE'] }, course: { academyType: 'FPT', courseCode: { not: null } } },
-    select: { kind: true, course: { select: { courseCode: true, title: true } }, _count: { select: { questions: { where: { kind: 'MCQ' } } } } },
+    where: { ...(await deHien()), course: { academyType: 'FPT', courseCode: { not: null } } },
+    select: { kind: true, peType: true, code: true, course: { select: { courseCode: true, title: true } }, _count: { select: { questions: true } } },
   });
   const m = new Map<string, { courseCode: string; title: string; soDeFe: number; soCauFe: number; soDePe: number }>();
   const lay = (code: string, title: string) => {
     const k = code.toUpperCase();
-    const a = m.get(k) ?? { courseCode: k, title, soDeFe: 0, soCauFe: 0, soDePe: 0 };
+    const a = m.get(k) ?? { courseCode: code, title, soDeFe: 0, soCauFe: 0, soDePe: 0 };
     m.set(k, a);
     return a;
   };
   for (const d of de) {
     if (!d.course?.courseCode) continue;
     const a = lay(d.course.courseCode, d.course.title);
-    if (d.kind === 'FE' && d._count.questions > 0) { a.soDeFe += 1; a.soCauFe += d._count.questions; }
-    if (d.kind === 'PE') a.soDePe += 1;
+    const { kind } = kieuDe(d, d.course.courseCode, d._count.questions);
+    if (kind === 'FE' && d._count.questions > 0) { a.soDeFe += 1; a.soCauFe += d._count.questions; }
+    if (kind === 'PE') a.soDePe += 1;
   }
   const peLab = await prisma.codeExercise.findMany({
     where: { kind: 'pe', status: 'PUBLISHED', track: { status: 'PUBLISHED', slug: { endsWith: '-practice' } } },

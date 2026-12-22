@@ -38,6 +38,12 @@ export interface CauNganHang {
 export interface CauPaper extends CauNganHang {
   clo: string[];
   points: number;
+  /** Trang ảnh đề gốc, chưa chép thành chữ: chỉ có hàng nút A, B, C… */
+  chiAnh?: boolean;
+  /** Câu ảnh chưa có đáp án: số đáp án phải chọn đọc từ ảnh (0 = không rõ). */
+  phaiChon?: number;
+  /** Chỗ in sẵn đáp án trên ảnh, che tới khi nộp hoặc kiểm tra câu. */
+  cheAnh?: [number, number, number, number] | null;
 }
 
 export interface PaperFe {
@@ -48,7 +54,7 @@ export interface PaperFe {
   nguonPhanBo: 'DE_THAT' | 'DEU';
   phanBo: Array<{ nhom: string; ten: string; soCau: number }>;
   /** Có ⇒ lượt luyện NGUYÊN một đề FE thật (giữ thứ tự câu), không trộn. */
-  deThat?: { id: number; code: string | null; title: string };
+  deThat?: { id: number; code: string | null; title: string; nhan?: string };
   thangDiem: number;
   diemDat: number;
   cau: CauPaper[];
@@ -88,6 +94,12 @@ export interface PaperPe {
 // ── Chuẩn hoá chuỗi ──────────────────────────────────────────────────
 export const chuanHoaDeBai = (s: string | null | undefined): string =>
   String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 300);
+
+/**
+ * Mục của khoá không phải chương học (Mục 0, bài kiểm tra tiến độ, ôn thi): câu gán vào đó coi như chưa phân chương (EX-19).
+ */
+export const laMucKhongPhaiChuong = (title: string | null | undefined): boolean =>
+  /^\s*(?:section 0|mục 0|chapter 0|progress test|bài kiểm tra|exam prep|ôn thi|final exam|practical exam|midterm|introduction\b)/i.test(String(title || ''));
 
 /** "Chapter 12 — Flux…|||Chương 12 — …" ⇒ 12. Mục 0 / Progress Test / Advanced ⇒ null. */
 export function chuongTuTieuDe(title: string | null | undefined): number | null {
@@ -252,18 +264,22 @@ export function chamPaperFe(paper: PaperFe, traLoi: Record<string, number[]>) {
   let max = 0;
   const perQuestion = paper.cau.map((c) => {
     const selected = traLoi[String(c.id)] ?? [];
-    const correct = c.correctIndexes.length > 0 && cungTapHop(selected, c.correctIndexes);
+    // Câu ảnh chưa có đáp án: giữ lựa chọn, không tính điểm.
+    if (!c.correctIndexes.length) return { questionId: c.id, points: c.points, selected, ungraded: true as const };
+    const correct = cungTapHop(selected, c.correctIndexes);
     max += c.points;
     if (correct) raw += c.points;
     return { questionId: c.id, points: c.points, correct, selected };
   });
-  const score = Math.round((raw / (max || 1)) * paper.thangDiem * 100) / 100;
+  const score = max ? Math.round((raw / max) * paper.thangDiem * 100) / 100 : null;
+  const cham = perQuestion.filter((p) => !('ungraded' in p));
   return {
     perQuestion,
-    correctCount: perQuestion.filter((p) => p.correct).length,
-    total: perQuestion.length,
+    correctCount: cham.filter((p) => 'correct' in p && p.correct).length,
+    total: cham.length,
+    chuaCoDapAn: perQuestion.length - cham.length,
     score,
-    passed: score >= paper.diemDat,
+    passed: score == null ? null : score >= paper.diemDat,
   };
 }
 

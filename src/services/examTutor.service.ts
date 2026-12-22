@@ -22,6 +22,8 @@
  *     câu), nên ai đã hỏi một chip ở Phòng thi thì người luyện chương nhận
  *     ngay câu trả lời đó, và ngược lại.
  */
+import { chuanDeAnh, kemChuTrongAnh } from './exam/deAnh.js';
+import type { PaperFe } from './exam/moPhong.js';
 import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -119,15 +121,31 @@ async function loadAiAssistedContext(attemptId: number, questionId: number, user
     where: { id: attemptId },
     include: {
       exam: {
-        include: { questions: true, course: { select: { courseCode: true } } },
+        include: { questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] }, course: { select: { courseCode: true } } },
       },
     },
   });
   if (!attempt || attempt.userId !== userId) throw new AppError('Không tìm thấy bài thi.', 404);
   if (!attempt.aiAssisted) throw new AppError('Bài thi này chưa bật CuongMini.', 403);
   if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp, không thể hỏi CuongMini nữa.', 400);
-  const question = attempt.exam.questions.find((q) => q.id === questionId);
-  if (!question) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  // Đề trộn học cùng CuongMini: câu nằm trong ảnh chụp đề của lượt, không phải trong đề neo.
+  const giay = attempt.paper as unknown as PaperFe | null;
+  if (giay) {
+    const i = giay.loai === 'FE' ? giay.cau.findIndex((q) => q.id === questionId) : -1;
+    if (i < 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
+    const c = giay.cau[i];
+    const cau = {
+      id: c.id, sortOrder: i, kind: 'MCQ', prompt: c.prompt, imageUrl: c.imageUrl, options: c.options as unknown, correctIndexes: c.correctIndexes, explanation: c.explanation,
+      language: null, starterCode: null, sampleSolution: null, expectedOutput: null, rubric: null as unknown, sectionId: /^s\d+$/.test(c.nhom) ? Number(c.nhom.slice(1)) : null,
+    };
+    const vt = attempt.exam.questions.findIndex((q) => q.id === c.id);
+    return { attempt, question: c.chiAnh ? kemChuTrongAnh(cau, attempt.exam.course?.courseCode, giay.deThat?.code, vt >= 0 ? vt : i) : cau, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
+  }
+  const de = chuanDeAnh(attempt.exam, attempt.exam.course?.courseCode);
+  const viTri = de.questions.findIndex((q) => q.id === questionId);
+  if (viTri < 0) throw new AppError('Không tìm thấy câu hỏi.', 404);
+  // Câu chỉ có ảnh: AI không nhìn ảnh, nên đưa chữ đã đọc sẵn từ trang đề.
+  const question = kemChuTrongAnh(de.questions[viTri], attempt.exam.course?.courseCode, attempt.exam.code, viTri);
   return { attempt, question, courseLabel: attempt.exam.course?.courseCode || attempt.exam.title };
 }
 

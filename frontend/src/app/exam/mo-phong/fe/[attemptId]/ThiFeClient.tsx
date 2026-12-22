@@ -17,6 +17,8 @@ import {
 import { examMockApi, type MockFeAttempt } from '@/lib/api';
 import { dinhDangGiay } from '@/lib/examMoPhong';
 import ExamRichContent from '../../../ExamRichContent';
+import { useNgonNguDe } from '../../../useNgonNguDe';
+import { useAnKhungWeb } from '@/lib/phongThi/anKhungWeb';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import '../../../exam.css';
 import '../../mo-phong.css';
@@ -28,7 +30,7 @@ const loiCua = (e: unknown, d: string) => (e as { response?: { data?: { message?
 
 export default function ThiFeClient({ attemptId }: { attemptId: number }) {
   const router = useRouter();
-  const [L, setL] = useState<L>('en'); // đề FE thật bằng tiếng Anh — mặc định EN như Exam Room
+  const [L, setL] = useNgonNguDe(); // theo ngôn ngữ web, không ép tiếng Anh (EX-09)
   const isVi = L === 'vi';
   const t = useCallback((vi: string, en: string) => (isVi ? vi : en), [isVi]);
 
@@ -36,7 +38,7 @@ export default function ThiFeClient({ attemptId }: { attemptId: number }) {
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number[]>>({});
   const [flags, setFlags] = useState<Set<number>>(new Set());
-  const [kiem, setKiem] = useState<Record<number, { correct: boolean; correctIndexes: number[]; explanation: string | null }>>({});
+  const [kiem, setKiem] = useState<Record<number, { correct: boolean | null; correctIndexes: number[]; explanation: string | null }>>({});
   const [co, setCo] = useState(1);
   const [full, setFull] = useState(false);
   const [moLuoi, setMoLuoi] = useState(false);
@@ -68,11 +70,11 @@ export default function ThiFeClient({ attemptId }: { attemptId: number }) {
         setAnswers(d.answers || {});
         setFlags(new Set(d.progress.flags));
         setIdx(Math.min(d.progress.idx || 0, Math.max(0, d.questions.length - 1)));
-        const k: Record<number, { correct: boolean; correctIndexes: number[]; explanation: string | null }> = {};
+        const k: Record<number, { correct: boolean | null; correctIndexes: number[]; explanation: string | null }> = {};
         for (const q of d.questions) {
           if (q.correctIndexes) {
             const sel = d.answers[String(q.id)] ?? [];
-            k[q.id] = { correct: [...sel].sort().join() === [...q.correctIndexes].sort().join(), correctIndexes: q.correctIndexes, explanation: q.explanation ?? null };
+            k[q.id] = { correct: !q.correctIndexes.length ? null : [...sel].sort().join() === [...q.correctIndexes].sort().join(), correctIndexes: q.correctIndexes, explanation: q.explanation ?? null };
           }
         }
         setKiem(k);
@@ -167,6 +169,10 @@ export default function ThiFeClient({ attemptId }: { attemptId: number }) {
     }
   }, [data, expiresAt, remaining, nop, t]);
 
+  useAnKhungWeb(!!data, !!expiresAt);
+  const tenTab = data ? `${data.paper.courseCode}, ${data.attempt.mode === 'MOCK_PRACTICE' ? t('đang luyện', 'practice') : t('đang thi', 'exam')} | CuongThai` : null;
+  useEffect(() => { if (tenTab) document.title = tenTab; }, [tenTab]);
+
   const q = data?.questions[idx];
   const luyen = data?.attempt.mode === 'MOCK_PRACTICE';
   const daLam = useMemo(() => (data?.questions ?? []).filter((x) => (answers[String(x.id)]?.length ?? 0) > 0).length, [data, answers]);
@@ -255,7 +261,7 @@ export default function ThiFeClient({ attemptId }: { attemptId: number }) {
       <div className="exam-bar">
         <div className="px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <button onClick={() => { if (window.confirm(t('Thoát? Bài đã tự lưu, làm tiếp được ở sảnh PEA + EOS.', 'Leave? Your work is saved — resume from the PEA + EOS lobby.'))) router.push(`/exam/mo-phong?course=${data.paper.courseCode}`); }}
+            <button onClick={() => { if (window.confirm(t('Thoát? Bài đã tự lưu, làm tiếp được ở trang môn.', 'Leave? Your work is saved. You can resume from the course page.'))) router.push(`/exam/mo-phong?course=${data.paper.courseCode}`); }}
               className="shrink-0 p-2 rounded-lg border border-[var(--border-color)] hover:border-[var(--exam-accent)]" aria-label={t('Thoát', 'Leave')}><ArrowLeft className="w-4 h-4" /></button>
             <div className="min-w-0">
               <div className="text-sm font-semibold truncate">{data.paper.courseCode} · FE {luyen ? t('luyện', 'practice') : t('thi', 'exam')}</div>
@@ -286,16 +292,25 @@ export default function ThiFeClient({ attemptId }: { attemptId: number }) {
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="text-sm font-semibold text-text-secondary flex flex-wrap items-center gap-2">
                 <span>{t('Câu', 'Question')} {idx + 1}/{tong}</span>
-                {q.multiSelect && <span className="exam-badge exam-badge-fe">{t(`Chọn ${q.selectCount} đáp án`, `Choose ${q.selectCount}`)}</span>}
+                {q.multiSelect && <span className="exam-badge exam-badge-fe">{q.selectCount > 1 ? t(`Chọn ${q.selectCount} đáp án`, `Choose ${q.selectCount}`) : t('Chọn một hoặc nhiều đáp án', 'Choose one or more')}</span>}
                 {luyen && <span className="text-[11px] font-normal text-text-muted">{q.nhomTen.split('|||')[isVi ? 1 : 0]?.split('—')[0]?.trim()}</span>}
               </div>
               <button onClick={doiCo2} className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg border ${flags.has(q.id) ? 'border-[var(--exam-warn)] text-[var(--exam-warn)]' : 'border-[var(--border-color)] text-text-muted'}`}>
                 <Flag className="w-3.5 h-3.5" />{t('Xem lại sau', 'Review later')}
               </button>
             </div>
-            <div className="mb-5"><ExamRichContent html={q.prompt} L={L} /></div>
-            {q.imageUrl && <AnhGocAn key={q.id} url={q.imageUrl} isVi={isVi} />}
-            <div className="space-y-2.5">
+            {q.chiAnh && q.imageUrl
+              ? <AnhDePhongTo url={q.imageUrl} isVi={isVi} className="mb-5" />
+              : <><div className="mb-5"><ExamRichContent html={q.prompt} L={L} /></div>{q.imageUrl && <AnhGocAn key={q.id} url={q.imageUrl} isVi={isVi} />}</>}
+            {q.chiAnh && (
+              <div className="exam-chu-cai" role="group" aria-label={t('Phương án', 'Options')}>
+                {q.options.map((o, i) => (
+                  <button key={i} disabled={!!kq} aria-pressed={sel.includes(i)} data-selected={!kq && sel.includes(i)} onClick={() => chon(i)}
+                    data-state={kq ? (kq.correctIndexes.includes(i) ? 'dung' : sel.includes(i) && kq.correct !== null ? 'sai' : undefined) : undefined}>{o.text}</button>
+                ))}
+              </div>
+            )}
+            <div className="space-y-2.5" hidden={!!q.chiAnh}>
               {q.options.map((o, i) => {
                 const daChon = sel.includes(i);
                 const state = kq ? (kq.correctIndexes.includes(i) ? (daChon ? 'correct' : 'missed') : daChon ? 'wrong' : undefined) : undefined;
@@ -312,6 +327,7 @@ export default function ThiFeClient({ attemptId }: { attemptId: number }) {
               <button onClick={kiemTra} disabled={dangKiem || !sel.length} className="mo-nut-chinh mt-4">{dangKiem ? t('Đang kiểm…', 'Checking…') : t('Kiểm tra', 'Check')}</button>
             )}
             {kq && (
+              kq.correct === null ? <p className="mt-4 text-sm text-text-secondary">{t('Câu này chưa có đáp án để so.', 'This question has no answer key to check against yet.')}</p> :
               <div className="mo-ket-qua-luyen" data-ok={kq.correct}>
                 <div className="font-semibold flex items-center gap-1.5 mb-1" style={{ color: kq.correct ? 'var(--exam-ok)' : 'var(--exam-danger)' }}>
                   {kq.correct ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}

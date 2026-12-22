@@ -28,6 +28,7 @@ interface ReviewQuestion {
   myAnswer: unknown; bookmarked?: boolean; bookmarkNote?: string | null;
   // false ⇒ câu quiz Academy trong đề mô phỏng (không có dòng ExamQuestion) — không lưu sổ tay/bình luận.
   canSave?: boolean;
+  chiAnh?: boolean;
   // Đề đã đổi sau lượt thi (WEB-47): không xác định được đã chọn gì / đang hiện bản đề lúc thi / đáp án được sửa sau đó.
   khongKhoiPhuc?: boolean; banCu?: boolean; suaDapAn?: boolean;
   chapter?: { key: string; title: string; clo: string[] };
@@ -102,13 +103,14 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
 
   const { attempt, exam, questions, mock, chapterStats } = data;
   const thiLai = mock ? `/exam/mo-phong?course=${mock.courseCode}${mock.loai === 'PE' ? '&tab=pe' : ''}` : `/exam/${exam.id}`;
+  const khongDiem = attempt.score == null;
   const score = attempt.score ?? 0;
   const max = attempt.maxScore ?? exam.totalPoints;
   const pct = max ? Math.round((score / max) * 100) : 0;
   const passed = attempt.passed === true;
-  const ringCol = passed ? 'var(--exam-ok)' : 'var(--exam-danger)';
+  const ringCol = khongDiem ? 'var(--border-color)' : passed ? 'var(--exam-ok)' : 'var(--exam-danger)';
   const pePerQ = ((attempt.feedback?.perQuestion as { questionId: number; grade?: PeGrade; ungraded?: boolean }[]) || []);
-  const feGrade = attempt.feedback as { correctCount?: number; total?: number };
+  const feGrade = attempt.feedback as { correctCount?: number; total?: number; chuaCoDapAn?: number };
 
   const mins = Math.floor(attempt.timeSpentSeconds / 60);
   const secs = attempt.timeSpentSeconds % 60;
@@ -132,18 +134,18 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
         <div className="exam-card p-6 sm:p-8 mb-6 flex flex-col sm:flex-row items-center gap-6">
           <div className="exam-ring" style={{ ['--p' as string]: pct, ['--ring-col' as string]: ringCol }}>
             <div className="exam-ring-hole">
-              <div className="text-3xl font-bold exam-timer" style={{ color: ringCol }}>{score}</div>
-              <div className="text-xs text-text-muted">/ {max}</div>
+              <div className="text-3xl font-bold exam-timer" style={{ color: khongDiem ? 'var(--text-secondary)' : ringCol }}>{khongDiem ? '…' : score}</div>
+              <div className="text-xs text-text-muted">{khongDiem ? (isVi ? 'chưa có điểm' : 'no score') : `/ ${max}`}</div>
             </div>
           </div>
           <div className="flex-1 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
-              <span className={`exam-badge ${passed ? 'exam-badge-pass' : 'exam-badge-fail'}`}>
+              {!khongDiem && <span className={`exam-badge ${passed ? 'exam-badge-pass' : 'exam-badge-fail'}`}>
                 {passed ? <CheckCircleIcon className="w-4 h-4" /> : <XCircleIcon className="w-4 h-4" />}
                 {passed ? (isVi ? 'ĐẠT' : 'PASSED') : (isVi ? 'CHƯA ĐẠT' : 'NOT PASSED')}
-              </span>
+              </span>}
               {exam.code && <span className="exam-badge" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{exam.code}</span>}
-              {mock && <span className="exam-badge exam-badge-fe">{mock.mode === 'MOCK_PRACTICE' ? (isVi ? 'PEA + EOS · luyện' : 'PEA + EOS · practice') : (isVi ? 'PEA + EOS · thi' : 'PEA + EOS · exam')}</span>}
+              {mock && <span className="exam-badge exam-badge-fe">{mock.mode === 'MOCK_PRACTICE' ? (isVi ? 'Luyện' : 'Practice') : (isVi ? 'Thi' : 'Exam')}</span>}
             </div>
             <h1 className="text-xl font-bold mb-1">{tenHien(exam.title, L)}</h1>
             <div className="text-sm text-text-secondary flex items-center justify-center sm:justify-start gap-3 flex-wrap">
@@ -157,6 +159,14 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
 
         {chapterStats && chapterStats.theoChuong.length > 0 && (
           <ThongKeChuong stats={chapterStats} cloTen={mock?.cloTen ?? data.cloTen ?? {}} L={L} />
+        )}
+
+        {!!feGrade.chuaCoDapAn && (
+          <div className="exam-card p-4 mb-6 text-sm text-text-secondary" role="note">
+            {khongDiem
+              ? (isVi ? 'Đề này chưa có đáp án nên chưa có điểm. Lựa chọn của bạn vẫn được lưu bên dưới.' : 'This paper has no answer key yet, so there is no score. Your choices are saved below.')
+              : (isVi ? `${feGrade.chuaCoDapAn} câu chưa có đáp án. Điểm chỉ tính trên ${feGrade.total} câu còn lại.` : `${feGrade.chuaCoDapAn} ${feGrade.chuaCoDapAn === 1 ? 'question has' : 'questions have'} no answer key yet. Your score counts the other ${feGrade.total}.`)}
+          </div>
         )}
 
         {!!data.soKhongKhoiPhuc && (
@@ -186,8 +196,9 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                   )}
                 </div>
                 {q.chapter && <div className="text-[11px] text-text-muted -mt-2 mb-2">{pickLang(q.chapter.title, L)}{q.chapter.clo.length ? ` · ${q.chapter.clo.join(', ')}` : ''}</div>}
-                <div className="text-[15px] leading-relaxed mb-3"><ExamRichContent html={q.prompt} L={L} /></div>
-                {q.imageUrl && <QuestionImageToggle url={q.imageUrl} isVi={isVi} />}
+                {q.chiAnh && q.imageUrl
+                  ? <AnhDePhongTo url={q.imageUrl} isVi={isVi} className="mb-3" />
+                  : <><div className="text-[15px] leading-relaxed mb-3"><ExamRichContent html={q.prompt} L={L} /></div>{q.imageUrl && <QuestionImageToggle url={q.imageUrl} isVi={isVi} />}</>}
 
                 {/* FE options */}
                 {q.kind === 'MCQ' && (
@@ -215,7 +226,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                     {q.explanation && (
                       <div className="exam-explain mt-3 text-sm">
                         <div className="font-semibold mb-1 text-[var(--exam-accent)]">{isVi ? 'Giải thích' : 'Explanation'}</div>
-                        <ExamRichContent html={q.explanation} L={L} />
+                        <ExamRichContent html={q.explanation} L={L} loiGiai />
                       </div>
                     )}
                   </div>
@@ -307,6 +318,7 @@ function TrangThaiChon({ q, isVi }: { q: ReviewQuestion; isVi: boolean }) {
       ? (isVi ? 'Câu này đã được sửa sau lượt thi. Đây là bản bạn đã làm.' : 'This question has been edited since. This is the version you answered.')
       : q.suaDapAn && chon
         ? (isVi ? 'Đáp án của câu này đã được sửa sau lượt thi; điểm của lượt này tính theo đáp án cũ.' : 'The answer key was corrected after your attempt; this attempt was scored with the old key.')
+        : !q.correctIndexes.length ? (isVi ? 'Câu này chưa có đáp án.' : 'This question has no answer key yet.')
         : !chon ? (isVi ? 'Bạn bỏ trống câu này.' : 'You left this question blank.') : null;
   return cau ? <p className="text-[13px] text-text-secondary mb-1">{cau}</p> : null;
 }

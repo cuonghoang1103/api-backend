@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Web (phòng thi) — 531 đề cuối kỳ hiện thành đề thực hành, bấm vào đòi nộp file .zip (EX-01, EX-02)
+- **Triệu chứng:** ở /exam/mo-phong, 161 trên 199 môn chỉ hiện "PE"; đề trắc nghiệm FER202 SU26 đòi file .zip có package.json, không có chỗ chọn A, B, C, D.
+- **Nguyên nhân:** `scripts/fx-de-thi-build.mjs` nhập mọi đề dạng ảnh với `kind: 'PE', peType: 'WRITE'` để mượn đường chấm bài viết; `moPhong.service.ts` lọc theo `kind` nên tin là đề thực hành.
+- **Cách sửa:** loại đề suy từ mã (`services/exam/loaiDe.ts`), đề ảnh đổi thành trắc nghiệm ngay lúc đọc (`deAnh.ts`), đáp án của 10.600 trang lấy từ chữ in sẵn trên ảnh hoặc câu cùng môn (`scripts/exam-de-anh`). Bộ nhập và seed ghi đúng loại từ đầu.
+- **Ảnh hưởng:** web, app iOS và app máy tính (cùng API). Dữ liệu trong CSDL chưa sửa, có script `exam-sua-loai-diem-dat.mjs` chờ chủ web duyệt.
+- **Bài học:** đừng mượn một loại dữ liệu khác chỉ để dùng đường xử lý của nó; thiếu cách chấm thì thêm cờ, không đổi loại.
+
+### 23/12/2026 — Web (phòng thi) — ảnh trang đề in sẵn đáp án, vào thi là thấy (EX-ANH2312)
+- **Triệu chứng:** khoảng 200 đề ảnh có dòng "Đáp án: C" ngay trên trang đề, người thi tính giờ nhìn thấy hết.
+- **Nguyên nhân:** ảnh tải về từ nguồn đã chèn đáp án tham khảo; bộ nhập không đọc nội dung ảnh nên không ai biết.
+- **Cách sửa:** đọc chữ mọi trang bằng Vision trên máy, lưu toạ độ dòng đáp án; phòng thi che đúng chỗ đó tới khi nộp hoặc bấm Kiểm tra.
+- **Ảnh hưởng:** các đề ảnh từ tháng 11. Đường dẫn ảnh vẫn công khai nên người cố ý mở ảnh riêng vẫn xem được.
+- **Bài học:** nhập nội dung dạng ảnh thì phải đọc nó một lần rồi mới cho lên web.
+
+### 23/12/2026 — Web (phòng thi) — môn có đuôi "c" mở phòng luyện báo không tìm thấy (EX-17)
+- **Triệu chứng:** AET102c, WED201c… bấm từ danh sách mo-phong ra lỗi 404.
+- **Nguyên nhân:** `moPhong.routes.ts` và `danhSachMon` viết hoa mã môn, còn CSDL lưu "AET102c" và truy vấn so đúng từng chữ.
+- **Cách sửa:** `timMon()` so không phân biệt hoa thường và luôn trả mã đúng như CSDL.
+- **Ảnh hưởng:** mọi môn có đuôi chữ thường, từ 23/11.
+- **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
+
 ### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
 - **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
 - **Nguyên nhân:** test nạp `ielts/data.ts` ở tiến trình con; Node 22 (CI) qua tsx coi `.ts` là CommonJS nên `DAYS` nằm trong `default`, Node 26 trên Mac cho thẳng.

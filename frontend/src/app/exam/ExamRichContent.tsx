@@ -21,6 +21,7 @@
  */
 import { memo, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
+import { maTrongLoiGiai } from '@/lib/phongThi/maTrongLoiGiai';
 import { toMauTrong } from '@/lib/toMauCode';
 // Static top-level import (not a dynamic import() inside the effect below) —
 // Next's webpack CSS handling only reliably extracts/injects node_modules
@@ -80,12 +81,15 @@ function breakRomanList(html: string): string {
   return parts.join('').replace(/^(?:\s*<br\s*\/?>)+/, '');
 }
 
-function ExamRichContent({ html, L, className = '', inline = false }: {
+function ExamRichContent({ html, L, className = '', inline = false, loiGiai = false }: {
   html: string; L: 'en' | 'vi'; className?: string; inline?: boolean;
+  /** Lời giải: đổi thẻ <code> bị thoát và dấu huyền ngược thành mã thật (EX-13). Không dùng cho đề bài: ở đó `<b>` có thể là nội dung hỏi. */
+  loiGiai?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const idBase = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const clean = sanitizeHtml(stripInlineColors(pickLang(html, L)));
+  const goc = pickLang(html, L);
+  const clean = sanitizeHtml(stripInlineColors(loiGiai ? maTrongLoiGiai(goc) : goc));
   const content = inline ? clean : breakRomanList(clean);
 
   // ── Math (KaTeX) — trước lần vẽ đầu của trình duyệt, để không nháy `$A\\oplus B$` thô (WEB-49). Thư viện chưa tải

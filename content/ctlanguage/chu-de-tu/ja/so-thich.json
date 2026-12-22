@@ -94,7 +94,7 @@
     {"chu":"始める","doc":"はじめる","nghia":"bắt đầu","loai":"v","cap":"N5","nhom":"Nói về sở thích","viDu":"最近、ピアノを始めました。","viDuDoc":"さいきん、ピアノをはじめました。","viDuNghia":"gần đây tôi bắt đầu học piano","anh":"ai-tu-bat-dau-f2ef"},
     {"chu":"続ける","doc":"つづける","nghia":"tiếp tục","loai":"v","cap":"N4","nhom":"Nói về sở thích","viDu":"毎日、運動を続けることが必要です。","viDuDoc":"まいにち、うんどうをつづけることがひつようです。","viDuNghia":"Việc tiếp tục tập thể dục mỗi ngày là cần thiết.","anh":"ai-tu-tiep-tuc-58ad"},
     {"chu":"はまる","doc":"はまる","nghia":"mê mẩn; say mê","loai":"v","cap":"N1","nhom":"Nói về sở thích","viDu":"最近、編み物にはまっています。","viDuDoc":"さいきん、あみものにはまっています。","viDuNghia":"gần đây tôi mê đan len"},
-    {"chu":"楽しみ","doc":"たのしみ","nghia":"niềm vui; điều mong chờ","loai":"n","cap":"N5","nhom":"Nói về sở thích","viDu":"週末の旅行が楽しみです。","viDuDoc":"しゅうまつのりょこうがたのしみです。","viDuNghia":"Tôi rất mong chờ chuyến du lịch cuối tuần."},
+    {"chu":"楽しみ","doc":"たのしみ","nghia":"niềm vui; điều mong chờ","loai":"n","cap":"N5","nhom":"Nói về sở thích","viDu":"週末の旅行が楽しみです。","viDuDoc":"しゅうまつのりょこうがたのしみです。","viDuNghia":"Tôi rất mong chờ chuyến du lịch cuối tuần.","anh":"ai-tu-niem-vui-48e7"},
     {"chu":"余暇","doc":"よか","nghia":"thời gian rảnh","loai":"n","cap":"N1","nhom":"Nói về sở thích","viDu":"余暇を利用して日本語を勉強しています。","viDuDoc":"よかをりようしてにほんごをべんきょうしています。","viDuNghia":"Tôi tận dụng thời gian rảnh để học tiếng Nhật.","anh":"ai-tu-thoi-gian-ranh-e269"},
     {"chu":"夢中","doc":"むちゅう","nghia":"say mê","loai":"adj","cap":"N3","nhom":"Nói về sở thích","viDu":"ゲームに夢中になって食事を忘れた。","viDuDoc":"ゲームにむちゅうになってしょくじをわすれた。","viDuNghia":"Tôi say mê chơi game đến mức quên ăn."},
     {"chu":"気分転換","doc":"きぶんてんかん","nghia":"đổi không khí; thư giãn","loai":"n","cap":"N3","capUoc":true,"nhom":"Nói về sở thích"}

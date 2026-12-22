@@ -1,6 +1,6 @@
 {"ma":"khach-san","nn":"zh","tu":[
     {"chu":"酒店","doc":"jiǔdiàn","nghia":"khách sạn","loai":"n","cap":"HSK2","nhom":"Đặt phòng","viDu":"我在一家五星级酒店工作。","viDuNghia":"Tôi làm ở một khách sạn 5 sao.","anh":"hotel"},
-    {"chu":"预订","doc":"yùdìng","nghia":"đặt trước","loai":"v","cap":"HSK4","nhom":"Đặt phòng","viDu":"您有预订吗？","viDuNghia":"Anh/chị có đặt trước không ạ?"},
+    {"chu":"预订","doc":"yùdìng","nghia":"đặt trước","loai":"v","cap":"HSK4","nhom":"Đặt phòng","viDu":"您有预订吗？","viDuNghia":"Anh/chị có đặt trước không ạ?","anh":"ai-tu-dat-truoc-e65b"},
     {"chu":"订房","doc":"dìng fáng","nghia":"đặt phòng","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Đặt phòng","viDu":"她已经网上订房了。","viDuNghia":"Cô ấy đã đặt phòng trên mạng rồi."},
     {"chu":"房间","doc":"fángjiān","nghia":"phòng","loai":"n","cap":"HSK1","nhom":"Đặt phòng","viDu":"还有房间吗？","viDuNghia":"Còn phòng không?","anh":"ai-tu-phong-86f6"},
     {"chu":"房型","doc":"fángxíng","nghia":"loại phòng","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Đặt phòng","viDu":"您想要什么房型？","viDuNghia":"Anh/chị muốn loại phòng nào?"},

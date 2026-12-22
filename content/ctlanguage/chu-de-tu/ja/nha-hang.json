@@ -72,7 +72,7 @@
     {"chu":"消費税","doc":"しょうひぜい","nghia":"thuế tiêu dùng","loai":"n","cap":"N3","capUoc":true,"nhom":"Thanh toán"},
     {"chu":"キャッシュレス","doc":"キャッシュレス","nghia":"thanh toán không tiền mặt","loai":"n","cap":"N3","capUoc":true,"nhom":"Thanh toán"},
     {"chu":"おいしい","doc":"おいしい","nghia":"ngon","loai":"adj","cap":"N5","capUoc":true,"nhom":"Nhận xét món ăn","viDu":"この にくは おいしいです。","viDuDoc":"この にくは おいしいです。","viDuNghia":"Thịt này ngon。","anh":"face-savoring-food"},
-    {"chu":"味","doc":"あじ","nghia":"hương vị","loai":"n","cap":"N5","nhom":"Nhận xét món ăn","viDu":"味がいいですね。","viDuDoc":"あじがいいですね。","viDuNghia":"Vị ngon đấy nhỉ."},
+    {"chu":"味","doc":"あじ","nghia":"hương vị","loai":"n","cap":"N5","nhom":"Nhận xét món ăn","viDu":"味がいいですね。","viDuDoc":"あじがいいですね。","viDuNghia":"Vị ngon đấy nhỉ.","anh":"ai-tu-huong-vi-b409"},
     {"chu":"甘い","doc":"あまい","nghia":"ngọt","loai":"adj","cap":"N5","nhom":"Nhận xét món ăn","viDu":"このケーキは甘すぎます。","viDuDoc":"このケーキはあますぎます。","viDuNghia":"Cái bánh này ngọt quá.","anh":"ai-tu-ngot-848c"},
     {"chu":"辛い","doc":"からい","nghia":"cay","loai":"adj","cap":"N5","nhom":"Nhận xét món ăn","viDu":"辛い料理が好きですか。","viDuDoc":"からいりょうりがすきですか。","viDuNghia":"Bạn có thích món cay không?","anh":"hot-pepper"},
     {"chu":"しょっぱい","doc":"しょっぱい","nghia":"mặn","loai":"adj","cap":"N3","capUoc":true,"nhom":"Nhận xét món ăn","viDu":"少ししょっぱいです。","viDuDoc":"すこししょっぱいです。","viDuNghia":"Hơi mặn.","anh":"salt"},

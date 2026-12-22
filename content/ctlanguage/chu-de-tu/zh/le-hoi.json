@@ -26,7 +26,7 @@
     {"chu":"国庆节","doc":"guóqìng jié","nghia":"ngày Quốc khánh","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Các ngày lễ trong năm","viDu":"国庆节是十月一号。","viDuNghia":"Quốc khánh là ngày 1 tháng 10."},
     {"chu":"劳动节","doc":"láodòng jié","nghia":"ngày Quốc tế Lao động","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Các ngày lễ trong năm","viDu":"五月一号是劳动节。","viDuNghia":"Ngày 1 tháng 5 là Ngày Quốc tế Lao động."},
     {"chu":"儿童节","doc":"ér tóng jié","nghia":"ngày Quốc tế Thiếu nhi","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Các ngày lễ trong năm","viDu":"儿童节孩子们很高兴。","viDuNghia":"Vào Ngày Quốc tế Thiếu nhi, các em nhỏ rất vui."},
-    {"chu":"农历","doc":"nónglì","nghia":"âm lịch","loai":"n","cap":"HSK6","nhom":"Các ngày lễ trong năm","viDu":"春节按农历来。","viDuNghia":"Tết Nguyên đán được tính theo âm lịch."},
+    {"chu":"农历","doc":"nónglì","nghia":"âm lịch","loai":"n","cap":"HSK6","nhom":"Các ngày lễ trong năm","viDu":"春节按农历来。","viDuNghia":"Tết Nguyên đán được tính theo âm lịch.","anh":"ai-tu-am-lich-7407"},
     {"chu":"公历","doc":"gōnglì","nghia":"dương lịch","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Các ngày lễ trong năm","viDu":"今天是公历三月五号。","viDuNghia":"Hôm nay là ngày 5 tháng 3 dương lịch."},
     {"chu":"假期","doc":"jiàqī","nghia":"kỳ nghỉ","loai":"n","cap":"HSK2","nhom":"Các ngày lễ trong năm","viDu":"我的假期很开心。","viDuNghia":"Kỳ nghỉ của tôi rất vui.","anh":"beach-with-umbrella"},
     {"chu":"七夕节","doc":"Qīxī Jié","nghia":"lễ Thất tịch","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Các ngày lễ trong năm","viDu":"七夕节快到了。","viDuNghia":"Lễ Thất tịch sắp đến rồi.","anh":"tanabata-tree"},

@@ -64,7 +64,7 @@
     {"chu":"浏览","doc":"liúlǎn","nghia":"lướt xem","loai":"v","cap":"HSK6","nhom":"Nội dung & xu hướng","viDu":"我每天都会浏览新闻网页。","viDuNghia":"Mỗi ngày tôi đều xem lướt các trang tin tức."},
     {"chu":"搜索","doc":"sōu suǒ","nghia":"tìm kiếm","loai":"v","cap":"HSK5","nhom":"Nội dung & xu hướng","viDu":"你可以在网上搜索这个问题。","viDuNghia":"Bạn có thể tìm kiếm vấn đề này trên mạng.","anh":"magnifying-glass-tilted-left"},
     {"chu":"订阅","doc":"dìngyuè","nghia":"đăng ký theo dõi","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Nội dung & xu hướng","viDu":"请订阅我们的频道。","viDuNghia":"Xin hãy đăng ký theo dõi kênh của chúng tôi."},
-    {"chu":"推荐","doc":"tuījiàn","nghia":"đề xuất","loai":"v","cap":"HSK6","nhom":"Nội dung & xu hướng","viDu":"系统推荐了这个视频。","viDuNghia":"Hệ thống đề xuất video này."},
+    {"chu":"推荐","doc":"tuījiàn","nghia":"đề xuất","loai":"v","cap":"HSK6","nhom":"Nội dung & xu hướng","viDu":"系统推荐了这个视频。","viDuNghia":"Hệ thống đề xuất video này.","anh":"ai-tu-de-xuat-02ae"},
     {"chu":"博主","doc":"bózhǔ","nghia":"người sáng tạo nội dung","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Nội dung & xu hướng","viDu":"这个博主拍得很好。","viDuNghia":"Người sáng tạo này quay rất hay."},
     {"chu":"网红","doc":"wǎnghóng","nghia":"người nổi tiếng trên mạng","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Nội dung & xu hướng"},
     {"chu":"话题","doc":"huàtí","nghia":"chủ đề","loai":"n","cap":"HSK3","nhom":"Nội dung & xu hướng","viDu":"这个话题很受欢迎。","viDuNghia":"Chủ đề này rất được quan tâm."},
@@ -73,5 +73,5 @@
     {"chu":"头条","doc":"tóu tiáo","nghia":"tin nổi bật","loai":"n","cap":"HSK6","nhom":"Nội dung & xu hướng","viDu":"这条新闻上了各大网站的头条。","viDuNghia":"Tin tức này đã lên đầu trang của các trang web lớn."},
     {"chu":"趋势","doc":"qūshì","nghia":"xu hướng","loai":"n","cap":"HSK4","nhom":"Nội dung & xu hướng","viDu":"人口老龄化是不可避免的趋势。","viDuNghia":"Sự già hóa dân số là xu hướng không thể tránh khỏi.","anh":"chart-increasing"},
     {"chu":"更新","doc":"gēngxīn","nghia":"cập nhật","loai":"v","cap":"HSK5","nhom":"Nội dung & xu hướng","viDu":"请把应用更新到最新版本。","viDuNghia":"Hãy cập nhật ứng dụng lên phiên bản mới nhất."},
-    {"chu":"算法","doc":"suànfǎ","nghia":"thuật toán","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Nội dung & xu hướng","viDu":"这个算法可以提高搜索效率。","viDuNghia":"Thuật toán này có thể nâng cao hiệu quả tìm kiếm."}
+    {"chu":"算法","doc":"suànfǎ","nghia":"thuật toán","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Nội dung & xu hướng","viDu":"这个算法可以提高搜索效率。","viDuNghia":"Thuật toán này có thể nâng cao hiệu quả tìm kiếm.","anh":"ai-tu-thuat-toan-e27b"}
   ]}

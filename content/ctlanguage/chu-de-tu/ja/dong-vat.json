@@ -24,7 +24,7 @@
     {"chu":"ロバ","doc":"ロバ","nghia":"lừa","loai":"n","cap":"N3","capUoc":true,"nhom":"Gia súc & gia cầm","anh":"donkey"},
     {"chu":"七面鳥","doc":"しちめんちょう","nghia":"gà tây","loai":"n","cap":"N3","capUoc":true,"nhom":"Gia súc & gia cầm","anh":"turkey"},
     {"chu":"乳牛","doc":"にゅうぎゅう","nghia":"bò sữa","loai":"n","cap":"N3","capUoc":true,"nhom":"Gia súc & gia cầm","viDu":"乳牛を育てています。","viDuDoc":"にゅうぎゅうをそだてています。","viDuNghia":"họ đang nuôi bò sữa","anh":"cow"},
-    {"chu":"家畜","doc":"かちく","nghia":"gia súc","loai":"n","cap":"N1","nhom":"Gia súc & gia cầm","viDu":"この農場では多くの家畜を飼っています。","viDuDoc":"こののうじょうではおおくのかちくをかっています。","viDuNghia":"Trang trại này nuôi nhiều gia súc."},
+    {"chu":"家畜","doc":"かちく","nghia":"gia súc","loai":"n","cap":"N1","nhom":"Gia súc & gia cầm","viDu":"この農場では多くの家畜を飼っています。","viDuDoc":"こののうじょうではおおくのかちくをかっています。","viDuNghia":"Trang trại này nuôi nhiều gia súc.","anh":"ai-tu-gia-suc-6af5"},
     {"chu":"獅子","doc":"しし","nghia":"sư tử","loai":"n","cap":"N1","capUoc":true,"nhom":"Thú hoang dã","viDu":"獅子は百獣の王です。","viDuDoc":"ししはひゃくじゅうのおうです。","viDuNghia":"Sư tử là vua của muông thú.","anh":"lion"},
     {"chu":"象","doc":"ぞう","nghia":"voi","loai":"n","cap":"N3","nhom":"Thú hoang dã","viDu":"象は鼻が長いです。","viDuDoc":"ぞうははながながいです。","viDuNghia":"Con voi có cái vòi dài.","anh":"elephant"},
     {"chu":"熊","doc":"くま","nghia":"gấu","loai":"n","cap":"N1","capUoc":true,"nhom":"Thú hoang dã","viDu":"山に熊がいます。","viDuDoc":"やまにくまがいます。","viDuNghia":"Có một con gấu ở trên núi.","anh":"bear"},

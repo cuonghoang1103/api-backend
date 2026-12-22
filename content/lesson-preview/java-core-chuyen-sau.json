@@ -1,0 +1,311 @@
+{
+ "khoa": "java-core-chuyen-sau",
+ "bai": {
+  "jvc-3-2-hashmap-ben-trong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`HashMap` là một dãy tủ đồ tự nhân đôi. Nắm được phép tính ra số tủ và lúc nào thì dãy tủ được thay bằng dãy gấp đôi là đọc được gần hết mã nguồn của nó.",
+    "moXe": {
+     "nhan": "Đọc bảng",
+     "tieuDe": "Đọc bảng lúc nó lớn lên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Mặc định",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "vừa new"
+          },
+          {
+           "v": "",
+           "t": "          : "
+          },
+          {
+           "v": "ca",
+           "t": "table"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "threshold"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "nh",
+           "t": "sau put đầu tiên"
+          },
+          {
+           "v": "",
+           "t": " : "
+          },
+          {
+           "v": "ca",
+           "t": "table"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "threshold"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ai",
+           "t": "size=13"
+          },
+          {
+           "v": "",
+           "t": " vừa gấp đôi -> "
+          },
+          {
+           "v": "ca",
+           "t": "table"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "32"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "threshold"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "24"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ai",
+           "t": "size=25"
+          },
+          {
+           "v": "",
+           "t": " vừa gấp đôi -> "
+          },
+          {
+           "v": "ca",
+           "t": "table"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "threshold"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "48"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "table",
+           "nghia": "Số ngăn. Vừa `new` thì chưa cấp mảng nào."
+          },
+          {
+           "v": "ca",
+           "t": "threshold",
+           "nghia": "Ngưỡng gấp đôi, bằng số ngăn nhân 0,75."
+          },
+          {
+           "v": "ai",
+           "t": "size=13",
+           "nghia": "Phần tử thứ 13 vượt ngưỡng 12, bảng gấp đôi."
+          }
+         ]
+        },
+        {
+         "ten": "Xin sẵn 1000",
+         "mau": [
+          {
+           "v": "ai",
+           "t": "new HashMap<>(1000)"
+          },
+          {
+           "v": "",
+           "t": "     : "
+          },
+          {
+           "v": "gv",
+           "t": "1024"
+          },
+          {
+           "v": "",
+           "t": " (ở size=1) -> "
+          },
+          {
+           "v": "xa",
+           "t": "2048"
+          },
+          {
+           "v": "",
+           "t": " (ở size=769)\n"
+          },
+          {
+           "v": "ok",
+           "t": "HashMap.newHashMap(1000)"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "2048"
+          },
+          {
+           "v": "",
+           "t": " (ở size=1)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "new HashMap<>(1000)",
+           "nghia": "Con số là sức chứa của bảng, không phải số phần tử. Tới phần tử 769 vẫn phải gấp đôi."
+          },
+          {
+           "v": "ok",
+           "t": "HashMap.newHashMap(1000)",
+           "nghia": "Nói đúng ý hơn: đủ chỗ cho 1000 phần tử, không gấp đôi giữa chừng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Vì sao số ngăn luôn là luỹ thừa của 2",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số ngăn thật sự được chọn khi dùng `(n − 1) & hash`",
+       "moTa": "Bảng 12 ngăn có mặt nạ 1011, bốn ngăn 4 tới 7 mãi mãi trống.",
+       "nhom": [
+        {
+         "ten": "n=12",
+         "ghiChu": "mặt nạ 1011",
+         "so": 8
+        },
+        {
+         "ten": "n=16",
+         "ghiChu": "mặt nạ 1111",
+         "so": 16
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hàm `hashCode` viết ẩu, trả về hằng số. `hash()` cứu được không?",
+      "dapAn": [
+       "Được, nó trộn bit",
+       "Không, cùng hashCode thì vẫn cùng ngăn",
+       "Chỉ ở Java 21"
+      ],
+      "dung": 1,
+      "vi": "`hash()` chỉ pha bit cao xuống bit thấp, không tạo thêm thông tin."
+     },
+     {
+      "hoi": "Bảng 16 ngăn, một ngăn đã có tám nút, thêm nữa. Chuyện gì xảy ra?",
+      "dapAn": [
+       "Thành cây ngay",
+       "Bảng gấp đôi, vì còn nhỏ hơn 64 ngăn",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Dưới 64 ngăn thì gấp đôi trước, chưa cây hoá."
+     },
+     {
+      "hoi": "Trong một ngăn, Java so gì trước khi gọi `equals`?",
+      "dapAn": [
+       "Địa chỉ",
+       "`hash` đã lưu trong nút",
+       "Độ dài khoá"
+      ],
+      "dung": 1,
+      "vi": "So hai số nguyên thì rẻ, nên làm trước."
+     }
+    ]
+   }
+  }
+ }
+}

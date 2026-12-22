@@ -1,0 +1,215 @@
+{
+ "khoa": "testing",
+ "bai": {
+  "tst-3-3-qua-da": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một test đáng giá đúng bằng số bug nó bắt được. Cài một bug thật vào mã: bộ test dùng mock tràn lan vẫn xanh, bộ dùng fake thì đỏ đúng chỗ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một bug, hai bộ test",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "ok",
+           "t": " ✓"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "demo3/qua-da-mock.test.js"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "gv",
+           "t": "2 tests"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "nh",
+           "t": "3ms"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": " ❯"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "demo3/qua-da-fake.test.js"
+          },
+          {
+           "v": "",
+           "t": " (2 tests | "
+          },
+          {
+           "v": "xa",
+           "t": "1 failed"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "nh",
+           "t": "33ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": " ✓",
+           "nghia": "Mock: xanh hết. Bug sẽ lên production."
+          },
+          {
+           "v": "xa",
+           "t": "1 failed",
+           "nghia": "Fake: luật nghiệp vụ có chạy thật, nên bug lộ ra."
+          }
+         ]
+        },
+        {
+         "ten": "Thông báo",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "-   \"status\": \"PENDING\","
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "+   \"status\": \"CONFIRMED\","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "-   \"status\": \"PENDING\",",
+           "nghia": "Mong đợi: 31 chỗ thì phải chờ duyệt."
+          },
+          {
+           "v": "xa",
+           "t": "+   \"status\": \"CONFIRMED\",",
+           "nghia": "Nhận được: luật duyệt đã bị xoá mất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Cài một bug rồi xem ai bắt được",
+     "gioiThieu": "Công cụ thay đúng một đoạn mã, chạy test, rồi trả tệp về như cũ.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "cc",
+         "ten": "thu-loi.mjs",
+         "phu": "cài bug"
+        },
+        {
+         "id": "sv",
+         "ten": "service.js",
+         "phu": "luật duyệt"
+        },
+        {
+         "id": "mock",
+         "ten": "Test mock",
+         "phu": "bookLab giả"
+        },
+        {
+         "id": "fake",
+         "ten": "Test fake",
+         "phu": "bookLab thật"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "cc",
+         "den": "sv",
+         "nhan": "cài bug",
+         "ketQua": "hong",
+         "dong": "needsApproval(input) ? 'PENDING' : 'CONFIRMED'  →  'CONFIRMED'"
+        },
+        {
+         "tu": "sv",
+         "den": "mock",
+         "nhan": "xanh",
+         "ketQua": "hong",
+         "dong": "✓ demo3/qua-da-mock.test.js (2 tests) 3ms"
+        },
+        {
+         "tu": "sv",
+         "den": "fake",
+         "nhan": "đỏ",
+         "ketQua": "duoc",
+         "dong": "❯ demo3/qua-da-fake.test.js (2 tests | 1 failed) 33ms"
+        }
+       ],
+       "ketLuan": "Test đỏ ở đây mới là tin tốt. Test dùng mock không chạy lấy một luật nghiệp vụ nào."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lưu thêm một cột, người dùng không thấy gì khác mà test đỏ. Test đó sai ở đâu?",
+      "dapAn": [
+       "Thiếu mock",
+       "Nó kiểm cách gọi từng tham số, không kiểm kết quả",
+       "Chạy chậm"
+      ],
+      "dung": 1,
+      "vi": "Test bám chi tiết bên trong thì vỡ mỗi lần dọn mã."
+     },
+     {
+      "hoi": "Nên thay cái gì bằng fake?",
+      "dapAn": [
+       "Mọi hàm",
+       "Thứ nằm ngoài hệ thống, như máy gửi thư",
+       "Luật nghiệp vụ"
+      ],
+      "dung": 1,
+      "vi": "Giữ luật nghiệp vụ chạy thật, đó là thứ cần kiểm."
+     },
+     {
+      "hoi": "Làm sao biết một bộ test có giá trị?",
+      "dapAn": [
+       "Đếm số test",
+       "Cài thử một bug xem nó có đỏ không",
+       "Xem độ phủ"
+      ],
+      "dung": 1,
+      "vi": "Bộ test không đỏ khi mã sai thì không bảo vệ gì cả."
+     }
+    ]
+   }
+  }
+ }
+}

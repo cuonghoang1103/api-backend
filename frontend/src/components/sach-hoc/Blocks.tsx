@@ -6,6 +6,7 @@ import type { Block } from './types';
 import { useTutor, useCourse } from './tutorContext';
 import { play } from './audio';
 import { useBanNho } from './nhoBaiLam';
+import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
 import s from './course.module.css';
@@ -392,22 +393,14 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
 }
 
 /* ── Trắc nghiệm ── */
-function Mcq({ b }: { b: Extract<Block, { t: 'mcq' }> }) {
-  const tutor = useTutor();
-  const { cu, nho } = useBanNho<{ pick: Record<number, number> }>(b.id, b.items);
-  const [pick, setPick] = useState<Record<number, number>>(cu.pick ?? {});
-  nho({ pick }, !Object.keys(pick).length);
-  const choose = (i: number, j: number) => {
-    const next = { ...pick, [i]: j };
-    setPick(next);
-    // Báo điểm khi làm xong câu cuối — điểm dở dang không nói lên gì.
-    if (Object.keys(next).length === b.items.length) {
-      const right = b.items.filter((it, k) => next[k] === it.correct).length;
-      tutor.report(b.id, Math.round((right / b.items.length) * 100));
-    }
-  };
-  const done = Object.keys(pick).length;
-  const score = b.items.filter((it, i) => pick[i] === it.correct).length;
+/** Khoá khai kiểu vẽ riêng (cổng soát vé của khoá tiếng Nhật) thì vẽ theo kiểu đó; chấm và nhớ bài làm như nhau. */
+function Mcq({ b }: { b: KhoiMcq }) {
+  const Rieng = useKieuTracNghiem();
+  return Rieng ? <Rieng b={b} /> : <McqDanhSach b={b} />;
+}
+
+function McqDanhSach({ b }: { b: KhoiMcq }) {
+  const { pick, choose, done, score, lamLai } = useTracNghiem(b);
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>{b.title}</div>
@@ -437,7 +430,7 @@ function Mcq({ b }: { b: Extract<Block, { t: 'mcq' }> }) {
       <div className={s.quizFoot}>
         <span className={s.score}>{done ? `Đã làm ${done}/${b.items.length} câu · đúng ${score}` : ''}</span>
         {done > 0 && (
-          <button type="button" className={s.btnGhost} onClick={() => setPick({})}><RotateCcw size={14} /> Làm lại</button>
+          <button type="button" className={s.btnGhost} onClick={lamLai}><RotateCcw size={14} /> Làm lại</button>
         )}
       </div>
     </div>

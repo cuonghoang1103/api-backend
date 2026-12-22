@@ -26,6 +26,13 @@
 - **Ảnh hưởng:** chỉ một bài đổi câu; các bài khác chỉ thêm dấu. Mục sai dấu thì không nạp, hàng cũ trong CSDL giữ nguyên.
 - **Bài học:** hai bản của cùng một lời nói có thể trùng độ dài. Muốn biết có đúng phiên bản không thì so từng mốc, hoặc so danh tính (mã băm), đừng so một con số tổng.
 
+### 22/12/2026 — Web (khoá tiếng Nhật) — điện thoại không bấm được nút gia sư; học 1 ngày mỗi tuần thì trang lịch vỡ
+- **Triệu chứng:** ở 360 và 390px, nút mở CuongMini trên thanh khoá học nằm ngoài mép phải (383 đến 421px). Lưu lịch 1 ngày mỗi tuần thì buổi thứ 58 không có ngày, bảng lịch và tệp .ics ném lỗi.
+- **Nguyên nhân:** thanh trên một hàng cần 433px; `schedule()` dừng cứng ở 400 ngày trong khi 58 buổi mỗi tuần một buổi cần 406 ngày.
+- **Cách sửa:** khoá tiếng Nhật xếp thanh trên thành hai hàng ở màn hẹp (`course.module.css`, khối `data-khung`); trần của `schedule()` tính theo số buổi (`lichHoc.ts`), có test.
+- **Ảnh hưởng:** khoá tiếng Trung bị y như vậy (hai nút pinyin), đã sửa cùng cách ở `.ja .barInner`. IELTS không có hai nút đó nên vừa màn hình, giữ nguyên.
+- **Bài học:** trang không cuộn ngang chưa chắc là vừa màn hình; đo mép phải của từng nút. Trần chống lặp phải suy từ đầu vào.
+
 ### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
 - **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
 - **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.

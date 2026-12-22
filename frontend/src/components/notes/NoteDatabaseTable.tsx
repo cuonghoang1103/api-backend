@@ -18,7 +18,7 @@ import { BoardView, CalendarView, GalleryView, ListView } from '@/components/not
 import TimelineView from '@/components/notes/NoteDatabaseTimeline';
 import NoteDatabaseToolbar from '@/components/notes/NoteDatabaseToolbar';
 import {
-  applyViewConfig, parseViewConfig, EMPTY_VIEW_CONFIG, type ViewConfig,
+  applyViewConfig, parseViewConfig, EMPTY_VIEW_CONFIG, UNGROUPED_KEY, type ViewConfig,
 } from '@/lib/noteDatabaseQuery';
 import NoteDatabaseRowModal from '@/components/notes/NoteDatabaseRowModal';
 import {
@@ -488,7 +488,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
         <h3 className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
           <Table2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="truncate">{database.icon ? `${database.icon} ` : ''}{database.title}</span>
-          <span className="shrink-0 text-[11px] font-normal text-slate-500">{database.rows.length} {dn('dòng')}</span>
+          <span className="shrink-0 text-[11px] font-normal text-slate-500">{database.rows.length} {dn('dòng', database.rows.length)}</span>
           {/* Máy chủ chạm trần quét: số ở trên là số đếm trên phần ĐÃ ĐỌC.
               Im lặng ở đây nghĩa là bảng hiện đúng 5.000 dòng và người dùng
               tin đó là tất cả — lọc trên tập đã cắt cho kết quả sai mà trông
@@ -512,7 +512,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
             {([
               ['TABLE', dn('Bảng'), Table2],
               ['BOARD', 'Kanban', Columns3],
-              ['GALLERY', dn('Thẻ'), LayoutGrid],
+              ['GALLERY', dn('nhieu|Thẻ'), LayoutGrid],
               ['CALENDAR', dn('Lịch'), CalendarDays],
               ['TIMELINE', dn('Dòng thời gian'), GanttChartSquare],
               ['LIST', dn('Danh sách'), Rows3],
@@ -709,7 +709,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                 các cụm không thẳng hàng với nhau. */}
             {(view.groups
               ? view.groups.flatMap((group) => [
-                  { kind: 'group' as const, key: `g-${group.key}`, label: group.label, count: group.rows.length },
+                  { kind: 'group' as const, key: `g-${group.key}`, label: group.key === UNGROUPED_KEY ? dn(group.label) : group.label, count: group.rows.length },
                   ...group.rows.map((row) => ({ kind: 'row' as const, key: `r-${row.id}`, row })),
                 ])
               : view.rows.map((row) => ({ kind: 'row' as const, key: `r-${row.id}`, row }))
@@ -1002,7 +1002,7 @@ export default function NoteDatabaseTable({ databaseId, canEdit, onDeleted }: Pr
                     onChange={(e) => setRollupFn(e.target.value)}
                     className="min-h-9 rounded border border-slate-300 px-1 text-xs dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
                   >
-                    {Object.entries(ROLLUP_FUNCTION_LABEL).map(([fn, label]) => <option key={fn} value={fn}>{label}</option>)}
+                    {Object.entries(ROLLUP_FUNCTION_LABEL).map(([fn, label]) => <option key={fn} value={fn}>{dn(label)}</option>)}
                   </select>
                   {/* Cột bên bảng đích. `count` không cần, nên ô này chỉ hiện
                       khi phép tổng hợp thật sự đọc dữ liệu. */}

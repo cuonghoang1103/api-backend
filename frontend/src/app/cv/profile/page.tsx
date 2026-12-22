@@ -25,7 +25,7 @@ import { cvApi } from '@/lib/cv-api';
 import type {
   CvProfile, CvItem, CvItemKind, CvSkillCategory, CvExperienceLevel,
 } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 // ─── Small shared UI ──────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ const monthValue = (iso: string | null): string => (iso ? iso.slice(0, 7) : '');
 
 // ─── Page ─────────────────────────────────────────────────────────────────
 export default function CvProfileEditorPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [profile, setProfile] = useState<CvProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -419,8 +419,7 @@ function ItemForm({ initial, onSubmit, onCancel }: {
 
 function ItemRow({ item, onChanged }: { item: CvItem; onChanged: () => Promise<void> }) {
   const [editing, setEditing] = useState(false);
-  const dateRange = [item.startDate, item.isCurrent ? 'nay' : item.endDate]
-    .map((d) => (d && d !== 'nay' ? d.slice(0, 7) : d))
+  const dateRange = [item.startDate?.slice(0, 7), item.isCurrent ? dn('nay') : item.endDate?.slice(0, 7)]
     .filter(Boolean)
     .join(' — ');
 

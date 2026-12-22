@@ -75,7 +75,7 @@ export default function MyTasksPanel({ onOpenDatabase }: { onOpenDatabase?: (dat
     <section className="rounded-xl border border-slate-200 bg-white dark:border-white/[0.07] dark:bg-white/[0.02]">
       <header className="flex items-center gap-2 border-b border-slate-100 px-3 py-2 dark:border-white/[0.05]">
         <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{dn('Việc của tôi')}</h3>
-        <span className="text-[11.5px] text-slate-500">{visible.length} {dn('việc')}</span>
+        <span className="text-[11.5px] text-slate-500">{visible.length} {dn('việc', visible.length)}</span>
         <span className="ml-auto flex items-center gap-1">
           {doneCount > 0 && (
             <button
@@ -179,7 +179,7 @@ function CtworkAssigned() {
       <header className="flex items-center gap-2 border-b border-slate-100 px-3 py-2 dark:border-white/[0.05]">
         <SquareKanban size={15} className="text-slate-500" aria-hidden />
         <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{dn('CT Work giao cho tôi')}</h3>
-        <span className="text-[11.5px] text-slate-500">{items.length} {dn('thẻ')}</span>
+        <span className="text-[11.5px] text-slate-500">{items.length} {dn('issue|thẻ', items.length)}</span>
       </header>
       <ul className="divide-y divide-slate-100 dark:divide-white/[0.05]">
         {items.map((it) => {

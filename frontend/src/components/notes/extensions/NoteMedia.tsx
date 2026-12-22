@@ -17,6 +17,7 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { FileText, Download, Trash2, AlertCircle } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export type MediaKind = 'video' | 'file';
@@ -71,6 +72,7 @@ export const NoteMedia = Node.create({
 });
 
 function MediaView({ node, deleteNode, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const { kind, src, name, size, mime, poster } = node.attrs as {
     kind: MediaKind; src: string; name: string; size: number | null; mime: string; poster: string;
   };

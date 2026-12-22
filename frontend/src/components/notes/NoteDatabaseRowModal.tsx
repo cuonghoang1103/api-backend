@@ -139,7 +139,7 @@ export default function NoteDatabaseRowModal({
       >
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-white/[0.07]">
           <h2 id="db-row-title" className="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-            {rowTitle(ordered, row.values)}
+            {rowTitle(ordered, row.values, dn('Không có tiêu đề'))}
           </h2>
           <button
             onClick={openPage}

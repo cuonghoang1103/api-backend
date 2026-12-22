@@ -39,7 +39,7 @@ export default function SubjectView({ subject, treeSubject, onChanged, onSelectN
       {/* Notes list */}
       <section className="mb-7">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">{dn('Ghi chú')}</h3>
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">{dn('nhieu|Ghi chú')}</h3>
           <button onClick={() => onAddNote(subject.id, null)} className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-teal-600 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-500/10 min-h-[32px]">
             <Plus className="h-3.5 w-3.5" /> {dn('Ghi chú mới')}
           </button>

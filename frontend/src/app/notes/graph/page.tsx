@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Loader2, Network, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { notesApi, type NoteReferenceGraph } from '@/lib/api';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 /** Trần số đốm vẽ ra. Mô phỏng là O(n²) mỗi vòng lặp. */
@@ -122,7 +122,7 @@ function layout(graph: NoteReferenceGraph): { nodes: Placed[]; edges: Array<[num
 }
 
 export default function NotesGraphPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [graph, setGraph] = useState<NoteReferenceGraph | null>(null);
   const [loading, setLoading] = useState(true);
@@ -201,9 +201,9 @@ export default function NotesGraphPage() {
       ) : (
         <>
           <p className="mb-2 text-xs text-slate-500">
-            {placed.nodes.length} trang · {placed.edges.length} {dn('liên kết')}
-            {isolated > 0 && <> · {isolated} {dn('trang chưa nối với gì')}</>}
-            {truncated > 0 && <> {dn('· đã ẩn')} {truncated} {dn('trang ít liên kết nhất')}</>}
+            {placed.nodes.length} {dn('dem|trang', placed.nodes.length)} · {placed.edges.length} {dn('liên kết', placed.edges.length)}
+            {isolated > 0 && <> · {isolated} {dn('trang chưa nối với gì', isolated)}</>}
+            {truncated > 0 && <> {dn('· đã ẩn')} {truncated} {dn('trang ít liên kết nhất', truncated)}</>}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0c0f14]">
             <svg
@@ -241,7 +241,7 @@ export default function NotesGraphPage() {
                     className="cursor-pointer"
                   >
                     <circle r={r} fill={colorOf(node.subjectId)} />
-                    <title>{node.title || dn('Không có tiêu đề')} · {node.degree} {dn('liên kết')}</title>
+                    <title>{node.title || dn('Không có tiêu đề')} · {node.degree} {dn('liên kết', node.degree)}</title>
                     {(node.degree > 1 || hovered === node.id || (matches?.has(node.id) ?? false)) && (
                       <text
                         y={-r - 5}

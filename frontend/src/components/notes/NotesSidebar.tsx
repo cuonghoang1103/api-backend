@@ -47,6 +47,7 @@ import { NotesMenu, type MenuEntry } from './NotesMenu';
 import NotesNameInput from './NotesNameInput';
 import NoteMovePicker from './NoteMovePicker';
 import { foldIncludes, Highlight, isInboxSubject, subjectName } from './notesText';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export type NoteSidebarFilter = 'tree' | 'favorites' | 'archive' | 'needs-review' | 'trash';
@@ -164,6 +165,7 @@ export default function NotesSidebar({
   });
 
   // ─── Phân loại ───────────────────────────────────────────────
+  const nn = useNgonNguDn();
   const inbox = useMemo(() => tree.find((s) => isInboxSubject(s)) ?? null, [tree]);
   const subjects = useMemo(() => tree.filter((s) => !isInboxSubject(s)), [tree]);
 
@@ -308,7 +310,7 @@ export default function NotesSidebar({
     { key: 'new-note', label: dn('Tạo trang trong chương'), icon: <FilePlus2 className="h-4 w-4" />, onSelect: () => startCreate({ kind: 'note', subjectId: s.id, chapterId: c.id }) },
     'divider',
     { key: 'rename', label: dn('Đổi tên'), icon: <Pencil className="h-4 w-4" />, onSelect: () => setRenaming(cKey(c.id)) },
-    { key: 'pin', label: c.isPinned ? dn('Bỏ ghim') : 'Ghim', icon: c.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinChapter(c.id, !c.isPinned) },
+    { key: 'pin', label: c.isPinned ? dn('Bỏ ghim') : dn('Ghim'), icon: c.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinChapter(c.id, !c.isPinned) },
     'divider',
     { key: 'del', label: dn('Xoá chương'), danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteChapter(c.id) },
   ];
@@ -316,7 +318,7 @@ export default function NotesSidebar({
   const noteMenu = (n: NoteSummary, subjectId: number, chapterId: number | null): MenuEntry[] => [
     { key: 'open', label: dn('Mở'), icon: <ExternalLink className="h-4 w-4" />, onSelect: () => cb.onSelectNote(n.id) },
     { key: 'rename', label: dn('Đổi tên'), icon: <Pencil className="h-4 w-4" />, onSelect: () => { openMany(chapterId ? [sKey(subjectId), cKey(chapterId)] : [sKey(subjectId)]); setRenaming(`n:${n.id}`); } },
-    { key: 'pin', label: n.isPinned ? dn('Bỏ ghim') : 'Ghim', icon: n.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinNote(n.id, !n.isPinned) },
+    { key: 'pin', label: n.isPinned ? dn('Bỏ ghim') : dn('Ghim'), icon: n.isPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />, onSelect: () => cb.onPinNote(n.id, !n.isPinned) },
     { key: 'move', label: dn('Di chuyển tới…'), icon: <FolderInput className="h-4 w-4" />, onSelect: () => setMoving({ id: n.id, title: n.title, subjectId, chapterId }) },
     'divider',
     { key: 'del', label: dn('Chuyển vào Thùng rác'), danger: true, icon: <Trash2 className="h-4 w-4" />, onSelect: () => cb.onDeleteNote(n.id) },
@@ -559,22 +561,23 @@ export default function NotesSidebar({
 
   // ─── Mục đã ghim (lối tắt) ───────────────────────────────────
   const pinnedItems = useMemo(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const out: { key: string; kind: 'subject' | 'chapter' | 'note'; label: string; sub: string; icon: ReactNode; subjectId: number; chapterId: number | null; note?: NoteSummary; chapter?: NoteChapterTree; subject: NoteSubjectTree }[] = [];
     tree.forEach((s) => {
       if (s.isPinned && !isInboxSubject(s)) out.push({ key: sKey(s.id), kind: 'subject', label: s.name, sub: dn('Môn'), icon: s.emoji || '📚', subjectId: s.id, chapterId: null, subject: s });
       s.chapters.forEach((c) => {
-        if (c.isPinned) out.push({ key: cKey(c.id), kind: 'chapter', label: c.title, sub: s.name, icon: '📂', subjectId: s.id, chapterId: c.id, chapter: c, subject: s });
+        if (c.isPinned) out.push({ key: cKey(c.id), kind: 'chapter', label: c.title, sub: subjectName(s), icon: '📂', subjectId: s.id, chapterId: c.id, chapter: c, subject: s });
       });
     });
     tree.forEach((s) => {
       const push = (n: NoteSummary, c: NoteChapterTree | null) => {
-        if (n.isPinned) out.push({ key: `n:${n.id}`, kind: 'note', label: n.title || dn('Không có tiêu đề'), sub: c ? `${s.name} › ${c.title}` : s.name, icon: '📄', subjectId: s.id, chapterId: c?.id ?? null, note: n, subject: s });
+        if (n.isPinned) out.push({ key: `n:${n.id}`, kind: 'note', label: n.title || dn('Không có tiêu đề'), sub: c ? `${subjectName(s)} › ${c.title}` : subjectName(s), icon: '📄', subjectId: s.id, chapterId: c?.id ?? null, note: n, subject: s });
       };
       s.notes.forEach((n) => push(n, null));
       s.chapters.forEach((c) => c.notes.forEach((n) => push(n, c)));
     });
     return out;
-  }, [tree]);
+  }, [tree, nn]);
 
   const revealLocal = (subjectId: number, chapterId: number | null) => {
     openMany(chapterId ? [sKey(subjectId), cKey(chapterId)] : [sKey(subjectId)]);
@@ -796,7 +799,7 @@ export default function NotesSidebar({
                 >
                   {filter === 'trash' ? <Trash2 className="h-3.5 w-3.5 shrink-0 text-rose-400" /> : (n.inkVersion ?? 0) > 0 ? <span className="w-3.5 shrink-0 text-center text-[12px] leading-none" title={dn('Trang viết tay (iPad)')}>✍️</span> : <FileText className="h-3.5 w-3.5 shrink-0 opacity-60" />}
                   <span className="min-w-0 flex-1 truncate">{n.title || dn('Không có tiêu đề')}</span>
-                  {filter === 'trash' && n.deletedAt && <span className="shrink-0 text-[10.5px] text-slate-400">{trashDaysRemaining(n.deletedAt)} {dn('ngày')}</span>}
+                  {filter === 'trash' && n.deletedAt && <span className="shrink-0 text-[10.5px] text-slate-400">{trashDaysRemaining(n.deletedAt)} {dn('ngày', trashDaysRemaining(n.deletedAt))}</span>}
                   {n.isFavorite && filter !== 'favorites' && <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400" />}
                   {n.needsReview && filter !== 'needs-review' && <AlertCircle className="h-3 w-3 shrink-0 text-rose-400" />}
                 </button>

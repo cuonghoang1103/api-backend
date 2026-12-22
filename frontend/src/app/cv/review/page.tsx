@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { CvLintResult, CvSeverity, CvCritiqueResult } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 const MARKETS = [
@@ -37,7 +37,7 @@ const BAND_META: Record<string, { label: string; cls: string }> = {
 };
 
 export default function CvReviewPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [market, setMarket] = useState('VN');
   const [level, setLevel] = useState<string>('');
@@ -149,7 +149,7 @@ export default function CvReviewPage() {
                 <div>
                   <div className={`text-sm font-semibold ${BAND_META[res.band]?.cls}`}>{BAND_META[res.band]?.label}</div>
                   <div className="mt-1 text-xs text-[var(--text-secondary)]">
-                    {res.counts.items} {dn('mục ·')} {res.counts.bullets} {dn('dòng ·')} {res.counts.strongBullets} {dn('mạnh ·')} {res.counts.weakBullets} {dn('yếu ·')} {res.counts.bulletsWithMetric} {dn('có số')}
+                    {res.counts.items} {dn('mục ·', res.counts.items)} {res.counts.bullets} {dn('dòng ·', res.counts.bullets)} {res.counts.strongBullets} {dn('mạnh ·')} {res.counts.weakBullets} {dn('yếu ·')} {res.counts.bulletsWithMetric} {dn('có số')}
                   </div>
                 </div>
               </div>

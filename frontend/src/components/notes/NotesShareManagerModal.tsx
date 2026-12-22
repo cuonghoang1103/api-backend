@@ -180,7 +180,7 @@ export default function NotesShareManagerModal({
               {/* Current shares */}
               <div className="mb-4">
                 <h3 className="text-sm font-medium text-text-muted mb-3">
-                  {dn('Đã chia sẻ với (')}{shares.length} {dn('người)')}
+                  {dn('Đã chia sẻ với (')}{shares.length} {dn('người)', shares.length)}
                 </h3>
 
                 {loading ? (

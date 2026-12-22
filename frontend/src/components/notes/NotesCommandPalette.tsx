@@ -20,6 +20,7 @@ import { CornerDownLeft, Loader2, Search, SlidersHorizontal, Zap, Network, FileP
 import { notesApi, type NotePaletteResult } from '@/lib/api';
 import type { NoteRecent, NoteSubjectTree } from '@/types';
 import { foldIncludes, foldVi, Highlight, isInboxSubject, relTime, subjectCrumb, subjectName } from './notesText';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 const DEBOUNCE_MS = 150;
@@ -98,8 +99,10 @@ export default function NotesCommandPalette({
     return () => { clearTimeout(timer); ctrl.abort(); };
   }, [q, open]);
 
+  const nn = useNgonNguDn();
   // Bản đồ vị trí để dựng đường dẫn.
   const where = useMemo(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const m = new Map<number, { crumb: string; title: string }>();
     tree.forEach((s) => {
       const sn = subjectCrumb(s);
@@ -107,18 +110,20 @@ export default function NotesCommandPalette({
       s.chapters.forEach((c) => c.notes.forEach((n) => m.set(n.id, { crumb: `${sn} › ${c.title}`, title: n.title })));
     });
     return m;
-  }, [tree]);
+  }, [tree, nn]);
 
   const commands = useMemo<Item[]>(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const out: Item[] = [];
     if (onQuickCapture) out.push({ type: 'command', key: 'cmd:capture', label: dn('Ghi nhanh'), icon: <Zap className="h-4 w-4 text-amber-500" />, hint: dn('vào Hộp thư'), run: onQuickCapture });
     if (onNewPage) out.push({ type: 'command', key: 'cmd:new', label: dn('Trang mới…'), icon: <FilePlus2 className="h-4 w-4 text-teal-600" />, run: onNewPage });
     if (onAdvancedSearch) out.push({ type: 'command', key: 'cmd:adv', label: dn('Tìm nâng cao'), icon: <SlidersHorizontal className="h-4 w-4" />, hint: dn('lọc theo môn, thẻ'), run: onAdvancedSearch });
     out.push({ type: 'command', key: 'cmd:graph', label: dn('Đồ thị liên kết'), icon: <Network className="h-4 w-4" />, hint: '/notes/graph', run: () => { window.location.href = '/notes/graph'; } });
     return out;
-  }, [onQuickCapture, onNewPage, onAdvancedSearch]);
+  }, [onQuickCapture, onNewPage, onAdvancedSearch, nn]);
 
   const groups = useMemo<Group[]>(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const text = q.trim();
     if (!text) {
       const seen = new Set<number>();
@@ -146,7 +151,7 @@ export default function NotesCommandPalette({
     if (fresh) {
       notes = fresh.notes.map((n) => ({
         type: 'note' as const, key: `n:${n.id}`, id: n.id, title: n.title,
-        crumb: `${n.subjectEmoji || '📚'} ${n.subjectName.replace(/^📥\s*/u, '')}${n.chapterTitle ? ` › ${n.chapterTitle}` : ''}`,
+        crumb: `${n.subjectEmoji || '📚'} ${subjectName({ name: n.subjectName })}${n.chapterTitle ? ` › ${n.chapterTitle}` : ''}`,
         snippet: n.snippet, matchIn: n.matchIn,
       }));
       subjects = fresh.subjects.map((s) => {
@@ -171,11 +176,11 @@ export default function NotesCommandPalette({
     }
     return [
       ...(notes.length ? [{ label: dn('Trang'), items: notes }] : []),
-      ...(subjects.length ? [{ label: dn('Môn'), items: subjects }] : []),
-      ...(chapters.length ? [{ label: dn('Chương'), items: chapters }] : []),
+      ...(subjects.length ? [{ label: dn('nhieu|Môn'), items: subjects }] : []),
+      ...(chapters.length ? [{ label: dn('nhieu|Chương'), items: chapters }] : []),
       ...(cmdHits.length ? [{ label: dn('Lệnh'), items: cmdHits }] : []),
     ];
-  }, [q, server, tree, recent, opened, where, commands]);
+  }, [q, server, tree, recent, opened, where, commands, nn]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   useEffect(() => { setActive(0); }, [q, server]);
@@ -284,7 +289,7 @@ export default function NotesCommandPalette({
                       {it.type === 'subject' && (
                         <span className="flex items-baseline gap-2">
                           <span className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-slate-100"><Highlight text={it.name} q={text} /></span>
-                          <span className="shrink-0 text-[11px] text-slate-400">{it.count} trang</span>
+                          <span className="shrink-0 text-[11px] text-slate-400">{it.count} {dn('dem|trang', it.count)}</span>
                         </span>
                       )}
                       {it.type === 'chapter' && (

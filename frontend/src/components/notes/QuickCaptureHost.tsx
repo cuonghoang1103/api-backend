@@ -27,7 +27,7 @@ import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/store/authStore';
 import { ghiNhanhApi } from '@/lib/api';
-import { taoDn } from '@/lib/dichKhu';
+import { dongBoNgonNgu, taoDn } from '@/lib/dichKhu';
 
 /* Từ điển riêng, nhỏ: tệp này nằm trong gói chung của mọi trang nên không kéo theo từ điển Sổ tay. */
 const dn = taoDn({
@@ -83,6 +83,7 @@ export default function QuickCaptureHost() {
       mo(null);
     };
     const onEvent = (e: Event) => {
+      dongBoNgonNgu(); // trang ngoài khu Sổ tay chưa ai đọc ngôn ngữ
       if (!isAuthenticated) {
         toast(dn('Đăng nhập để ghi nhanh vào sổ tay'), {
           action: { label: dn('Đăng nhập'), onClick: () => { window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`; } },
@@ -94,6 +95,7 @@ export default function QuickCaptureHost() {
     // Pha CAPTURE: trình soạn (ProseMirror) và các ô nhập xử lý keydown ngay
     // trên phần tử của chúng — nghe ở pha bubble thì có nơi đã nuốt mất.
     const onOnTheEvent = (e: Event) => {
+      dongBoNgonNgu();
       const noteId = Number((e as CustomEvent<{ noteId?: number }>).detail?.noteId);
       if (!isAuthenticated || !Number.isInteger(noteId) || noteId <= 0) return;
       onOnThe(noteId).catch((err: unknown) => {

@@ -346,7 +346,7 @@ function KhungTheOn({ noteId }: { noteId: number }) {
         <BookOpenCheck className="h-4 w-4 text-violet-600 dark:text-violet-300" />
         <h3 className="text-[14px] font-semibold text-slate-800 dark:text-slate-100">{dn('Ý chính & thẻ ôn')}</h3>
         <span className="text-[12px] text-slate-500 dark:text-slate-400">
-          {duLieu.the.length} {dn('thẻ')}{soDenHan > 0 ? dn(' · {0} đến hạn', soDenHan) : ''} {dn('· rút bằng AI trên iPad')}
+          {duLieu.the.length} {dn('thẻ', duLieu.the.length)}{soDenHan > 0 ? dn(' · {0} đến hạn', soDenHan) : ''} {dn('· rút bằng AI trên iPad')}
         </span>
       </header>
 

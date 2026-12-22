@@ -71,7 +71,7 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
     // voice; surfaces a hint if the device lacks the needed voice.
     const res = await speakVocabEntry(entry, { rate: 0.95 });
     if (!res.ok && res.missingVoice) {
-      setSpeakHint(dn('Thiết bị chưa cài giọng đọc {0}.', langLabel(res.lang)));
+      setSpeakHint(dn('Thiết bị chưa cài giọng đọc {0}.', dn(langLabel(res.lang))));
     }
   }, []);
 

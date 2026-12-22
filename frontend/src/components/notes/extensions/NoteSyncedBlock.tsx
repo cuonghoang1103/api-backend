@@ -31,6 +31,7 @@ import TaskList from '@tiptap/extension-task-list';
 import TaskItem from '@tiptap/extension-task-item';
 import { Loader2, RefreshCw, Trash2, Unlink } from 'lucide-react';
 import { noteSyncedBlockApi } from '@/lib/api';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 /** Chờ bấy nhiêu mili giây sau nhịp gõ cuối rồi mới ghi lên máy chủ. */
@@ -96,6 +97,7 @@ export const NoteSyncedBlock = Node.create({
 });
 
 function SyncedBlockView({ node, updateAttributes, deleteNode, editor: outerEditor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const blockId = node.attrs.blockId as number | null;
   const canEdit = outerEditor.isEditable;
 

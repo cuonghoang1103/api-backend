@@ -24,6 +24,7 @@ import { toast } from 'sonner';
 import { Loader2, X, FileUp, GraduationCap, Keyboard, StickyNote } from 'lucide-react';
 import { ghiNhanhApi, type MauTrangKey } from '@/lib/api';
 import type { GhiNhanhMoDetail, GhiNhanhMode } from './QuickCaptureHost';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 const NHAP_KEY = 'ghi-nhanh:nhap-v1';
@@ -122,6 +123,7 @@ interface Props {
 }
 
 export default function QuickCapturePanel({ open, prefill, onClose, onOnThe }: Props) {
+  useNgonNguDn();
   const [b, setB] = useState<BanNhap>(TRONG);
   const [dangLuu, setDangLuu] = useState(false);
   const [dangTaoThe, setDangTaoThe] = useState(false);

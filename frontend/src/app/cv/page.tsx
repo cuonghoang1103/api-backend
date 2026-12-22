@@ -19,7 +19,7 @@ import {
 import { CV_BUILDER_ENABLED } from '@/lib/featureFlags';
 import { cvApi } from '@/lib/cv-api';
 import type { CvCompleteness, CvDocumentSummary } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 const EXPORT_FORMATS: { fmt: 'pdf' | 'docx' | 'txt' | 'md' | 'json'; label: string; hint?: string }[] = [
@@ -31,7 +31,7 @@ const EXPORT_FORMATS: { fmt: 'pdf' | 'docx' | 'txt' | 'md' | 'json'; label: stri
 ];
 
 export default function CvDashboardPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [comp, setComp] = useState<CvCompleteness | null>(null);
   const [loading, setLoading] = useState(true);

@@ -25,6 +25,7 @@ import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { Link2, Loader2, Trash2 } from 'lucide-react';
 import { hubApi } from '@/lib/api';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export const NoteBookmark = Node.create({
@@ -63,6 +64,7 @@ function hostOf(url: string): string {
 }
 
 function BookmarkView({ node, updateAttributes, deleteNode, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const { url, title, description, image, icon, site } = node.attrs as Record<string, string>;
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);

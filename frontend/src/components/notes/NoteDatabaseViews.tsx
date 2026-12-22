@@ -80,7 +80,7 @@ export function BoardView({ properties, rows, onOpenRow, groupPropertyId }: View
                   onClick={() => onOpenRow?.(row.id)}
                   className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-left shadow-sm hover:border-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-white/[0.07] dark:bg-white/[0.04]"
                 >
-                  <p className="truncate text-[13px] font-medium text-slate-800 dark:text-slate-200">{rowTitle(properties, row.values)}</p>
+                  <p className="truncate text-[13px] font-medium text-slate-800 dark:text-slate-200">{rowTitle(properties, row.values, dn('Không có tiêu đề'))}</p>
                   {summaryFields(properties, row)
                     .filter((entry) => entry.property.id !== groupProperty.id)
                     .map((entry) => (
@@ -116,7 +116,7 @@ export function GalleryView({ properties, rows, onOpenRow }: ViewProps) {
           onClick={() => onOpenRow?.(row.id)}
           className="rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm hover:border-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-white/[0.07] dark:bg-white/[0.03]"
         >
-          <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{rowTitle(properties, row.values)}</p>
+          <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{rowTitle(properties, row.values, dn('Không có tiêu đề'))}</p>
           <dl className="mt-2 space-y-0.5">
             {summaryFields(properties, row).map((entry) => (
               <div key={entry.property.id} className="flex gap-1 text-[11px]">
@@ -156,7 +156,7 @@ export function ListView({ properties, rows, onOpenRow }: ViewProps) {
             className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/[0.03]"
           >
             <span className="min-w-0 flex-1 truncate text-sm text-slate-800 dark:text-slate-100">
-              {rowTitle(properties, row.values)}
+              {rowTitle(properties, row.values, dn('Không có tiêu đề'))}
             </span>
             {/* Trường tóm tắt ẩn dần trên màn hẹp thay vì xuống dòng: một danh
                 sách mà mỗi mục cao hai ba dòng thì mất hẳn lý do tồn tại. */}
@@ -249,10 +249,10 @@ export function CalendarView({ properties, rows, onOpenRow, month }: ViewProps &
                         key={row.id}
                         type="button"
                         onClick={() => onOpenRow?.(row.id)}
-                        title={rowTitle(properties, row.values)}
+                        title={rowTitle(properties, row.values, dn('Không có tiêu đề'))}
                         className="block w-full truncate rounded bg-teal-500/10 px-1 py-0.5 text-left text-[10px] text-teal-700 hover:bg-teal-500/20 dark:text-teal-300"
                       >
-                        {rowTitle(properties, row.values)}
+                        {rowTitle(properties, row.values, dn('Không có tiêu đề'))}
                       </button>
                     ))}
                     {cell.items.length > 3 && (

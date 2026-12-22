@@ -128,7 +128,7 @@ export default function NotePropertiesPanel({ note, tree, onSave, onDuplicate }:
       <div className="grid gap-x-5 gap-y-3 text-[13px] sm:grid-cols-[112px_minmax(0,1fr)]">
         <div className="flex min-h-10 items-center gap-2 text-slate-500 dark:text-slate-400">
           <Hash className="h-4 w-4" />
-          <span>{dn('Thẻ')}</span>
+          <span>{dn('nhan|Thẻ')}</span>
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {note.tags.map((tag) => (
@@ -171,7 +171,7 @@ export default function NotePropertiesPanel({ note, tree, onSave, onDuplicate }:
           <span>{dn('Vị trí')}</span>
         </div>
         <div className="grid min-w-0 gap-2 sm:grid-cols-2">
-          <label className="sr-only" htmlFor={`note-subject-${note.id}`}>{dn('Môn học')}</label>
+          <label className="sr-only" htmlFor={`note-subject-${note.id}`}>{dn('mot|Môn học')}</label>
           <select
             id={`note-subject-${note.id}`}
             value={note.subjectId}
@@ -232,7 +232,7 @@ export default function NotePropertiesPanel({ note, tree, onSave, onDuplicate }:
           <span>{dn('Thông tin')}</span>
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-slate-500 dark:text-slate-400">
-          <span>{dn('Tạo')} {dateTimeLabel(note.createdAt)}</span>
+          <span>{dn('luc|Tạo')} {dateTimeLabel(note.createdAt)}</span>
           <span>{dn('Cập nhật')} {dateTimeLabel(note.updatedAt)}</span>
           {savingLocation && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-label={dn('Đang chuyển vị trí')} />}
           {savedHint && (

@@ -227,12 +227,12 @@ export default function TimelineView({
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenRow?.(row.id); } }}
                       onPointerDown={(e) => beginDrag(e, row.id, 'move')}
                       style={{ left, width }}
-                      title={`${rowTitle(properties, row.values)} · ${shortLabel(start + shift)} → ${shortLabel(end + shift + stretch)}`}
+                      title={`${rowTitle(properties, row.values, dn('Không có tiêu đề'))} · ${shortLabel(start + shift)} → ${shortLabel(end + shift + stretch)}`}
                       className={`absolute top-0 flex h-7 items-center rounded-md border border-teal-500/40 bg-teal-100 px-2 text-[11.5px] text-teal-900 dark:bg-teal-500/25 dark:text-teal-100 ${
                         onMoveRow ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
                       } ${moving ? 'opacity-80 ring-2 ring-teal-500' : ''}`}
                     >
-                      <span className="truncate">{rowTitle(properties, row.values)}</span>
+                      <span className="truncate">{rowTitle(properties, row.values, dn('Không có tiêu đề'))}</span>
                       {onMoveRow && endPropertyId !== null && (
                         <span
                           onPointerDown={(e) => beginDrag(e, row.id, 'resize')}

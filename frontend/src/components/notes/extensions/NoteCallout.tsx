@@ -10,6 +10,7 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, NodeViewContent, type NodeViewProps } from '@tiptap/react';
 import { Lightbulb, Info, AlertTriangle, Trash2 } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export type CalloutKind = 'tip' | 'note' | 'warning';
@@ -81,6 +82,7 @@ export default NoteCallout;
 // Module augmentation omitted — Tiptap auto-infers from addCommands().
 
 function CalloutView({ node, updateAttributes, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const kind = ((node.attrs as { kind?: CalloutKind }).kind ?? 'note') as CalloutKind;
   const meta = KIND_META[kind] ?? KIND_META.note;
   const isEditable = editor.isEditable;

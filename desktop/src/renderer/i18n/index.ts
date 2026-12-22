@@ -42,6 +42,16 @@ export type NgonNgu = 'vi' | 'en';
 let hienTai: NgonNgu = 'vi';
 const nguoiNghe = new Set<() => void>();
 
+/**
+ * Báo ngôn ngữ của app cho mã web dùng chung (frontend/src/lib/dichKhu.ts: CV, Sổ tay, Ghi nhanh). App chạy ở `app://`
+ * không giữ cookie `locale` và không có LocaleProvider ⇒ thiếu biến này thì các trang đó luôn hiện tiếng Anh.
+ */
+function baoChoWeb(): void {
+  (globalThis as { __CT_NGON_NGU_APP__?: NgonNgu }).__CT_NGON_NGU_APP__ = hienTai;
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('ct-ngon-ngu'));
+}
+baoChoWeb();
+
 /** Ngôn ngữ đang dùng. Cho mã không phải component. */
 export function ngonNguHienTai(): NgonNgu {
   return hienTai;
@@ -56,6 +66,7 @@ export function ngonNguHienTai(): NgonNgu {
 export function datNgonNgu(n: NgonNgu): void {
   if (n === hienTai) return;
   hienTai = n;
+  baoChoWeb();
   for (const f of nguoiNghe) f();
 }
 

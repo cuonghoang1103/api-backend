@@ -108,7 +108,7 @@ export default function VocabTable({ noteId, lang }: Props) {
     // (or uses the optional `lang` override) and picks a matching voice.
     const res = await speakVocabEntry(entry, { rate: 0.95, forceLang: lang });
     if (!res.ok && res.missingVoice) {
-      setHint(dn('Thiết bị chưa cài giọng đọc {0}.', langLabel(res.lang)));
+      setHint(dn('Thiết bị chưa cài giọng đọc {0}.', dn(langLabel(res.lang))));
     }
   };
 

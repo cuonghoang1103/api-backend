@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import KhuDaNgu from '@/components/common/KhuDaNgu';
 
 // Client pages can't export metadata, so SEO lives here in the server layout
 // (same pattern as /interview, /language).
@@ -17,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function CvLayout({ children }: { children: React.ReactNode }) {
-  return <KhuDaNgu>{children}</KhuDaNgu>;
+  return children; // không bọc KhuDaNgu: trang công khai, HTML máy chủ phải có nội dung
 }

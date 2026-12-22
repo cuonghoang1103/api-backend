@@ -14,8 +14,7 @@ import { ArrowLeft, Loader2, Save, Download, ScanSearch, CheckCircle2, History }
 import { cvApi } from '@/lib/cv-api';
 import CvPreview from '@/components/cv/CvPreview';
 import type { CvDocumentDetail, CvProfile, CvLintResult } from '@/types/cv';
-import { vungNgay } from '@/lib/dichKhu';
-import { useTranslation } from '@/context/LocaleContext';
+import { vungNgay, useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 const inputCls = 'rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2 py-1.5 text-sm text-[var(--text-primary)]';
@@ -23,7 +22,7 @@ const TEMPLATES = [{ v: 'ats', l: 'ATS-Optimized' }, { v: 'technical', l: 'Techn
 const LEVELS = ['STUDENT', 'FRESHER', 'JUNIOR', 'MID', 'SENIOR', 'LEAD'];
 
 export default function CvBuilderPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const { id } = useParams<{ id: string }>();
   const docId = Number(id);
@@ -125,7 +124,7 @@ export default function CvBuilderPage() {
                   <input type="checkbox" checked={on} onChange={() => { if (selected.size === 0) { setSelected(new Set(items.map((x) => x.id).filter((x) => x !== it.id))); } else { toggle(it.id); } }} />
                   <span className="text-[10px] rounded bg-[var(--bg-primary)] px-1.5 py-0.5 text-[var(--text-secondary)]">{it.kind}</span>
                   <span>{it.title}{it.organization ? ` · ${it.organization}` : ''}</span>
-                  <span className="text-xs text-[var(--text-secondary)]">({it.bullets.length} {dn('dòng)')}</span>
+                  <span className="text-xs text-[var(--text-secondary)]">({it.bullets.length} {dn('dòng)', it.bullets.length)}</span>
                 </label>
               );
             })}
@@ -144,7 +143,7 @@ export default function CvBuilderPage() {
         {lint && (
           <section className="mt-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
             <div className="flex items-center gap-3"><span className="text-2xl font-semibold tabular-nums">{lint.score}</span><span className="text-sm text-[var(--text-secondary)]">/100 · {lint.band}</span></div>
-            <div className="mt-1 text-xs text-[var(--text-secondary)]">{lint.counts.items} {dn('mục ·')} {lint.counts.strongBullets} {dn('bullet mạnh ·')} {lint.counts.weakBullets} {dn('yếu')}</div>
+            <div className="mt-1 text-xs text-[var(--text-secondary)]">{lint.counts.items} {dn('mục ·', lint.counts.items)} {lint.counts.strongBullets} {dn('bullet mạnh ·', lint.counts.strongBullets)} {lint.counts.weakBullets} {dn('yếu')}</div>
             {lint.issues.length > 0 && <ul className="mt-2 space-y-1 text-sm">{lint.issues.slice(0, 6).map((i, k) => <li key={k} className="text-[var(--text-secondary)]">• {i.problem}</li>)}</ul>}
           </section>
         )}

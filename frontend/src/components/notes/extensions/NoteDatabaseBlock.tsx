@@ -26,6 +26,7 @@ import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tip
 import { Database, Loader2, Plus, Trash2 } from 'lucide-react';
 import { noteDatabaseApi, type NoteDatabaseSummary } from '@/lib/api';
 import NoteDatabaseTable from '@/components/notes/NoteDatabaseTable';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export interface DatabaseBlockOptions {
@@ -77,6 +78,7 @@ export const NoteDatabaseBlock = Node.create<DatabaseBlockOptions>({
 });
 
 function DatabaseBlockView({ node, updateAttributes, deleteNode, editor, extension }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const databaseId = node.attrs.databaseId as number | null;
   const canEdit = editor.isEditable;
   const subjectId = (extension.options as DatabaseBlockOptions).getSubjectId();
@@ -168,7 +170,7 @@ function DatabasePicker({
                 <button key={d.id} type="button" onClick={() => onPick(d.id)} className="note-dbblock__item">
                   <span>{d.icon ?? '🗂️'}</span>
                   <span className="note-dbblock__item-title">{d.title}</span>
-                  <span className="note-dbblock__item-meta">{d._count?.rows ?? 0} {dn('dòng')}</span>
+                  <span className="note-dbblock__item-meta">{d._count?.rows ?? 0} {dn('dòng', d._count?.rows ?? 0)}</span>
                 </button>
               ))}
             </div>

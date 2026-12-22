@@ -82,7 +82,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
             quên trông y hệt như dữ liệu bị mất, và đó là lúc người dùng hoảng. */}
         {shown !== total && (
           <span className="ml-auto text-[11.5px] text-amber-700 dark:text-amber-300">
-            {dn('Hiện')} {shown}/{total} {dn('dòng')}
+            {dn('Hiện')} {shown}/{total} {dn('dòng', total)}
             <button
               type="button"
               onClick={() => patch({ filters: [], search: '' })}
@@ -146,7 +146,7 @@ export default function NoteDatabaseToolbar({ properties, config, onChange, show
                   className="rounded border border-slate-300 bg-white px-1.5 py-1 text-[12px] dark:border-white/[0.12] dark:bg-black/20 dark:text-slate-100"
                 >
                   {(property ? operatorsFor(property.type) : []).map((op) => (
-                    <option key={op} value={op}>{OPERATOR_LABEL[op]}</option>
+                    <option key={op} value={op}>{dn(OPERATOR_LABEL[op])}</option>
                   ))}
                 </select>
 

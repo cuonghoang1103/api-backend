@@ -22,6 +22,7 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { Trash2 } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 interface Provider {
@@ -159,6 +160,7 @@ export const NoteEmbed = Node.create({
 });
 
 function EmbedView({ node, deleteNode, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const { src, ratio, provider } = node.attrs as Record<string, string>;
   return (
     <NodeViewWrapper className="note-embed" data-type="embed">

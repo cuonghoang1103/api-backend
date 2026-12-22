@@ -122,7 +122,7 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
         </header>
 
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2 dark:border-white/[0.07]">
-          <span className="text-[11px] text-slate-500">{threads.length} {dn('luồng · quyền')} {permission}</span>
+          <span className="text-[11px] text-slate-500">{threads.length} {dn('luồng · quyền', threads.length)} {permission}</span>
           <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
             <input type="checkbox" checked={includeResolved} onChange={(event) => setIncludeResolved(event.target.checked)} className="h-4 w-4 accent-teal-600" />
             {dn('Hiện đã giải quyết')}
@@ -191,7 +191,7 @@ export default function NoteCommentsPanel({ noteId, noteTitle, focusCommentId, o
               <button onClick={submit} disabled={!draft.trim() || busy} aria-label={dn('Gửi bình luận')} className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-teal-600 text-white hover:bg-teal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-40">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </button>
-              {mentions.size > 0 && <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><AtSign className="h-3 w-3" /> {mentions.size} {dn('người sẽ được thông báo')}</p>}
+              {mentions.size > 0 && <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><AtSign className="h-3 w-3" /> {mentions.size} {dn('người sẽ được thông báo', mentions.size)}</p>}
             </div>
           ) : (
             <p className="rounded-lg bg-slate-100 px-3 py-3 text-center text-xs text-slate-600 dark:bg-white/[0.04] dark:text-slate-400">{dn('Bạn có quyền xem. Chủ sở hữu cần cấp quyền Bình luận hoặc Chỉnh sửa để bạn tham gia.')}</p>

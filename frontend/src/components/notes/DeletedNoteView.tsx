@@ -32,7 +32,7 @@ export default function DeletedNoteView({ note, restoring, deleting, onRestore, 
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{dn('Ghi chú đang ở trong Thùng rác')}</h2>
               <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-slate-600 dark:text-slate-400">
                 <Clock3 className="h-3.5 w-3.5" />
-                {dn('Còn khoảng')} {days} {dn('ngày trước khi tự động xóa vĩnh viễn')}
+                {dn('Còn khoảng')} {days} {dn('ngày trước khi tự động xóa vĩnh viễn', days)}
                 {expiresAt && <> · {expiresAt.toLocaleDateString(vungNgay())}</>}.
               </p>
             </div>

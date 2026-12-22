@@ -5,6 +5,34 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — App desktop (CV, Sổ tay, Ghi nhanh) — sắp thành tiếng Anh hết ở bản kế tiếp vì app không có cookie ngôn ngữ (DNAPP2212)
+- **Triệu chứng:** bắt được lúc soát, chưa tới tay người dùng: sau đợt hai ngôn ngữ, app desktop đặt tiếng Việt vẫn sẽ hiện "Notebook", "Save", "New page".
+- **Nguyên nhân:** `frontend/src/lib/dichKhu.ts` đọc cookie `locale` và dựa vào `LocaleProvider` để vẽ lại. App chạy ở `app://` không giữ cookie, cũng không có provider ⇒ luôn rơi về tiếng Anh.
+- **Cách sửa:** `desktop/src/renderer/i18n/index.ts` đặt `__CT_NGON_NGU_APP__` + bắn `ct-ngon-ngu`; `dichKhu.ts` ưu tiên biến đó, có hook riêng `useNgonNguDn()` không cần provider.
+- **Ảnh hưởng:** web không đổi. Bản app đang phát hành không dính (gói mã cũ); cần có bản sửa này trước lần phát hành sau.
+- **Bài học:** mã trong `frontend/` chạy ở HAI vỏ. Thêm thứ gì đọc cookie/provider thì hỏi ngay "app desktop lấy ở đâu".
+
+### 22/12/2026 — Web (/cv) — HTML máy chủ trống nội dung sau đợt hai ngôn ngữ (CVTRONG2212)
+- **Triệu chứng:** `/cv` (có trong sitemap) và 8 trang con chỉ còn một khung rỗng trong HTML; máy tìm kiếm không đọc được tiêu đề, mô tả.
+- **Nguyên nhân:** `app/cv/layout.tsx` bọc `KhuDaNgu`, thứ chỉ vẽ con sau khi trình duyệt đọc xong cookie. Tránh được lệch hydrate nhưng đánh đổi cả nội dung.
+- **Cách sửa:** bỏ khung ở /cv; `useNgonNguDn()` dùng `useSyncExternalStore`: máy chủ và lượt hydrate đầu đều tiếng Anh, xong mới đổi theo cookie (cách /courses, /about đang làm). /notes (noindex, cần đăng nhập) giữ khung.
+- **Ảnh hưởng:** người đọc tiếng Việt thấy chữ Anh một nhịp khi tải thẳng /cv, như các trang khác. Đã kiểm bằng react-dom/server + jsdom: 8 trang có chữ thật, 0 lỗi hydrate.
+- **Bài học:** "chờ biết rồi mới vẽ" chỉ hợp trang riêng tư; trang công khai phải kiểm HTML máy chủ.
+
+### 22/12/2026 — Web (Sổ tay) — đổi ngôn ngữ mà một nửa màn hình giữ chữ cũ (DNKET2212)
+- **Triệu chứng:** đổi VI ⇄ EN khi đang mở Sổ tay: khối trong bài (callout, code, bảng nhúng, tệp…), menu "/", bảng lệnh ⌘K, mục đã ghim, tên giao diện vẫn ở ngôn ngữ trước.
+- **Nguyên nhân:** chỉ trang gốc gọi hook vẽ lại. NodeView của TipTap vẽ qua portal nên không vẽ lại theo cha; các `useMemo` chứa `dn()` không có ngôn ngữ trong deps, mà ESLint không báo vì `dn` là hàm ở tầm module.
+- **Cách sửa:** 9 NodeView gọi `useNgonNguDn()`; các `useMemo` thêm `nn`; tay cầm khối (`BlockHandle.ts`) đặt nhãn mỗi lần hiện; mục lục giữ chuỗi rỗng rồi mới dịch lúc vẽ.
+- **Ảnh hưởng:** chỉ chữ. Đã kiểm trong jsdom: đổi ngôn ngữ giữ nguyên editor, chữ chưa lưu còn đủ, không phát sinh lượt lưu nào.
+- **Bài học:** hàm đọc biến module thì React và ESLint đều mù; `dichKhu.test.ts` nay chặn NodeView/useMemo thiếu ngôn ngữ.
+
+### 22/12/2026 — Web (/cv, Sổ tay) — bản tiếng Anh sai nghĩa vì một câu Việt có hai nghĩa, và "1 pages" (DNNGHIA2212)
+- **Triệu chứng:** bảng thuộc tính ghi "Cards" cho thẻ nhãn, "Create 12 Dec" cho ngày tạo; "1 pages", "1 days ago"; "This device has no tiếng Nhật voice installed."; điều kiện lọc, phép tổng hợp, "nay" vẫn tiếng Việt; menu "/" mất từ khoá "thẻ" khi web ở tiếng Anh.
+- **Nguyên nhân:** từ điển lấy câu Việt làm khoá nên "Thẻ" (nhãn/flashcard), "Tạo" (nút/thời điểm) dùng chung một bản dịch; công cụ tự động chỉ thấy chữ có dấu nằm trong tệp giao diện, sót hằng số ở `lib/` và chữ không dấu; và bọc nhầm từ khoá tìm kiếm.
+- **Cách sửa:** `dn('nhan|Thẻ')` cho ngữ cảnh, `{0|page|pages}` cho số nhiều, bổ sung bản dịch các hằng số, trả từ khoá về chuỗi gốc.
+- **Ảnh hưởng:** chỉ chữ hiển thị; giá trị gửi API, khoá lưu máy, nội dung người dùng không đổi.
+- **Bài học:** dịch hàng loạt thì phải đọc lại ở màn hình tiếng Anh với số 1, và quét cả chữ không dấu ("trang", "Ghim", "nay").
+
 ### 22/12/2026 — Web (video bài giảng) — video vẫn phát được nhưng mất 6 phút cuối; kiểm "mở được" không bắt được (CUTDUOI2212)
 - **Triệu chứng:** `deploy-vps` bài 10.0 trên web dài 1.225 giây, bản gốc 1.587 giây. Trình phát chạy bình thường rồi dừng giữa câu; phụ đề của bài bị bỏ vì "không phải của video này".
 - **Nguyên nhân:** cùng gốc với MP4CUT2212 (nén bản web bị ngắt ngày 24/11, lượt sau thấy `video-web.mp4` nên đẩy luôn), nhưng lần này ffmpeg được dừng êm nên kịp ghi `moov` ⇒ tệp hợp lệ, chỉ thiếu đuôi. So âm thanh ở 4 mốc: trùng khít bản gốc, tức không phải giọng khác.

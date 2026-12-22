@@ -42,7 +42,7 @@ import { Sparkles } from 'lucide-react';
 import { DndContext, PointerSensor, useSensor, useSensors, closestCenter, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, useSortable, horizontalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 // Yjs + Hocuspocus are only needed after a user opens an editable page. Keep
@@ -60,7 +60,7 @@ const NoteRealtimeEditor = dynamic(
 );
 
 export default function NotesPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   // Wrap với theme provider để tất cả component con (sidebar,
   // editor, search, modal, ...) có thể đọc theme qua hook
   // useNotesTheme() và Tailwind utility `dark:` hoạt động
@@ -1240,7 +1240,7 @@ function NotesPageInner() {
                   {sharedSubject.notes && sharedSubject.notes.length > 0 && (
                     <div className="mb-7">
                       <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">
-                        {dn('Ghi chú')}
+                        {dn('nhieu|Ghi chú')}
                       </h3>
                       <ul className="space-y-1">
                         {sharedSubject.notes.map((note) => (

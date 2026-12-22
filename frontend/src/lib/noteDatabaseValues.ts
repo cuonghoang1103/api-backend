@@ -232,11 +232,11 @@ export function outboundValue(property: NoteDatabaseProperty, raw: string, ctx: 
 }
 
 /** The row's title text, used as the card label in every non-table view. */
-export function rowTitle(properties: NoteDatabaseProperty[], values: Record<number, unknown>): string {
+export function rowTitle(properties: NoteDatabaseProperty[], values: Record<number, unknown>, khiTrong = 'Không có tiêu đề'): string {
   const titleProperty = properties.find((property) => property.isTitle);
   const raw = titleProperty ? values[titleProperty.id] : null;
   const text = raw === null || raw === undefined ? '' : String(raw);
-  return text || 'Không có tiêu đề';
+  return text || khiTrong;
 }
 
 /**

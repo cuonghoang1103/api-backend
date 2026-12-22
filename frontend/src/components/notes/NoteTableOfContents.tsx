@@ -30,7 +30,7 @@ export default function NoteTableOfContents({ editor }: Props) {
         if (node.type.name === 'heading') {
           const level = (node.attrs as { level?: number }).level ?? 1;
           if (level >= 1 && level <= 3) {
-            found.push({ level, text: node.textContent || dn('(Không tiêu đề)'), pos });
+            found.push({ level, text: node.textContent, pos });
           }
         }
       });
@@ -63,7 +63,7 @@ export default function NoteTableOfContents({ editor }: Props) {
               }}
               className="block w-full truncate text-left text-[12.5px] text-slate-700 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-300"
             >
-              {h.text}
+              {h.text || dn('(Không tiêu đề)')}
             </button>
           </li>
         ))}

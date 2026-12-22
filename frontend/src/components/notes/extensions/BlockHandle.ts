@@ -109,17 +109,21 @@ export const BlockHandle = Extension.create({
           const add = document.createElement('button');
           add.type = 'button';
           add.className = 'note-block-handle__btn';
-          add.title = dn('Chèn khối bên dưới');
-          add.setAttribute('aria-label', dn('Chèn khối bên dưới'));
           add.textContent = '+';
 
           const grip = document.createElement('button');
           grip.type = 'button';
           grip.className = 'note-block-handle__btn note-block-handle__grip';
-          grip.title = dn('Kéo để di chuyển');
-          grip.setAttribute('aria-label', dn('Kéo để di chuyển khối'));
           grip.draggable = true;
           grip.textContent = '⠿';
+
+          /** Đặt lại mỗi lần hiện: phần tử này do ProseMirror dựng một lần, React không vẽ lại khi đổi ngôn ngữ. */
+          const datNhan = () => {
+            add.title = dn('Chèn khối bên dưới');
+            add.setAttribute('aria-label', dn('Chèn khối bên dưới'));
+            grip.title = dn('Kéo để di chuyển');
+            grip.setAttribute('aria-label', dn('Kéo để di chuyển khối'));
+          };
 
           wrap.append(add, grip);
 
@@ -201,6 +205,7 @@ export const BlockHandle = Extension.create({
             const base = (wrap.offsetParent as HTMLElement | null) ?? host;
             const baseRect = base.getBoundingClientRect();
 
+            datNhan();
             wrap.style.visibility = 'visible';
             wrap.style.top = `${blockRect.top - baseRect.top}px`;
             wrap.style.left = `${blockRect.left - baseRect.left - GUTTER}px`;

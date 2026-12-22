@@ -20,6 +20,7 @@ import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from '@tip
 import { useEffect, useState } from 'react';
 import { CircleDashed } from 'lucide-react';
 import { notesApi, type CtworkIssueChip } from '@/lib/api';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export interface CtworkIssueAttrs {
@@ -79,6 +80,7 @@ export default NoteCtworkIssue;
 const chipCache = new Map<number, CtworkIssueChip | null>();
 
 function ChipView({ node }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const attrs = node.attrs as CtworkIssueAttrs;
   const issueId = attrs.issueId;
   const [live, setLive] = useState<CtworkIssueChip | null>(issueId != null ? chipCache.get(issueId) ?? null : null);

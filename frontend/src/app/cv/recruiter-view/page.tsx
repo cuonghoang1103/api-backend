@@ -14,13 +14,13 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Loader2, ScanEye, AlignLeft, Eye } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { CvProfile } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 type Tab = 'six' | 'fpattern' | 'ats';
 
 export default function RecruiterViewPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [profile, setProfile] = useState<CvProfile | null>(null);
   const [atsText, setAtsText] = useState<string>('');

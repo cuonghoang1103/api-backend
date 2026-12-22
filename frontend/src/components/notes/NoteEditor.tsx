@@ -641,7 +641,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
 
       {/* Location breadcrumb — establishes page context before the title. */}
       <nav aria-label={dn('Vị trí ghi chú')} className="mb-3 flex min-w-0 items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400">
-        <span className="truncate">{contextLabel ?? currentSubject?.name ?? dn('Môn học')}</span>
+        <span className="truncate">{contextLabel ?? currentSubject?.name ?? dn('mot|Môn học')}</span>
         {currentChapter && (
           <>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />

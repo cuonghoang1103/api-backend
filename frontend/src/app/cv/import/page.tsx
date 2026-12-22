@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { ParsedDraft, ConfidenceFlag, DraftItem, GhCandidate } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 const inputCls =
@@ -37,7 +37,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 export default function CvImportPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [mode, setMode] = useState<'input' | 'review' | 'github'>('input');
   const [text, setText] = useState('');
@@ -318,7 +318,7 @@ export default function CvImportPage() {
                           <span className="rounded bg-[var(--bg-card)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">{KIND_LABEL[it.kind] ?? it.kind}</span>
                           <div className="mt-1 text-sm font-medium">{it.title}</div>
                           <div className="text-xs text-[var(--text-secondary)]">
-                            {[it.organization, [it.startDate, it.isCurrent ? 'nay' : it.endDate].filter(Boolean).join('–')].filter(Boolean).join(' · ')}
+                            {[it.organization, [it.startDate, it.isCurrent ? dn('nay') : it.endDate].filter(Boolean).join('–')].filter(Boolean).join(' · ')}
                             {it.gpa ? ` · GPA ${it.gpa}` : ''}
                           </div>
                         </div>

@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { CvJobSummary, CvCoverage, CvTailor, CvCoverageLevel } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 const TONES = [{ v: 'DIRECT', get l() { return dn('Thẳng thắn'); } }, { v: 'FORMAL', get l() { return dn('Trang trọng'); } }, { v: 'WARM', get l() { return dn('Ấm áp'); } }];
@@ -33,7 +33,7 @@ const VERDICT_META: Record<string, { label: string; cls: string }> = {
 };
 
 export default function CvTargetPage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [jobs, setJobs] = useState<CvJobSummary[]>([]);
   const [needLogin, setNeedLogin] = useState(false);

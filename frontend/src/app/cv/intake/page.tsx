@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { ArrowLeft, Loader2, Send, Sparkles, Plus, Check, MessageSquare } from 'lucide-react';
 import { cvApi } from '@/lib/cv-api';
 import type { CvProfile, CvItemKind } from '@/types/cv';
-import { useTranslation } from '@/context/LocaleContext';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 
 interface Msg { role: 'user' | 'assistant'; content: string; drafts?: { text: string; userStatedFacts: string; added?: boolean }[] }
@@ -22,7 +22,7 @@ const KINDS: { v: CvItemKind; l: string }[] = [
 ];
 
 export default function CvIntakePage() {
-  useTranslation(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const [profile, setProfile] = useState<CvProfile | null>(null);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [needPro, setNeedPro] = useState(false);

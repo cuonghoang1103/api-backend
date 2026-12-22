@@ -44,6 +44,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { ghiNhanhApi, type MauTrang, type MauTrangKey } from '@/lib/api';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 /** Vùng văn bản của trigger: từ ký tự "/" tới con trỏ. */
@@ -216,7 +217,7 @@ function buildItems(
     }] : []),
     ...(onPickCtworkIssue ? [{
       label: 'CT Work issue', hint: dn('Chèn chip tham chiếu một thẻ CT Work'), icon: SquareKanban, group: 'Nâng cao' as Group,
-      keywords: ['ct work', 'ctwork', dn('thẻ'), 'the', 'issue', 'task', 'jira', 'viec', dn('công việc'), 'cong viec', 'ticket'],
+      keywords: ['ct work', 'ctwork', 'thẻ', 'the', 'issue', 'task', 'jira', 'viec', 'công việc', 'cong viec', 'ticket'],
       // Xoá "/" trước rồi mới mở modal — con trỏ ở đúng chỗ khi chèn chip sau khi chọn.
       run: (ed: Editor, r: SlashRange) => { at(ed, r).run(); onPickCtworkIssue(); },
     }] : []),
@@ -372,9 +373,10 @@ const SlashMenu = forwardRef<SlashMenuRef, Props>(({ editor, onPickImage, onPick
     isOpen: () => openRef.current,
   }), []);
 
+  const nn = useNgonNguDn();
   const allItems = useMemo(
-    () => buildItems(onPickImage, onPickVideo, onPickFile, onPickCtworkIssue),
-    [onPickImage, onPickVideo, onPickFile, onPickCtworkIssue],
+    () => { void nn; return buildItems(onPickImage, onPickVideo, onPickFile, onPickCtworkIssue); }, // `dn` đọc ngôn ngữ ở biến module
+    [onPickImage, onPickVideo, onPickFile, onPickCtworkIssue, nn],
   );
 
   const matches = useMemo(() => {

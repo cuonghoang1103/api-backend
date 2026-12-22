@@ -18,6 +18,7 @@
 import { Node, mergeAttributes } from '@tiptap/core';
 import { ReactNodeViewRenderer, NodeViewWrapper, NodeViewContent, type NodeViewProps } from '@tiptap/react';
 import { ChevronRight } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 export const NoteToggle = Node.create({
@@ -59,6 +60,7 @@ export const NoteToggle = Node.create({
 });
 
 function ToggleView({ node, updateAttributes, editor }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const open = node.attrs.open !== false;
   return (
     <NodeViewWrapper
@@ -95,7 +97,7 @@ function ToggleView({ node, updateAttributes, editor }: NodeViewProps) {
         >
           {/* Số khối bị giấu — thu gọn mà không nói giấu bao nhiêu thì người
               dùng không biết bên trong còn gì, và dễ tưởng mình đã xoá mất. */}
-          {node.childCount - 1} {dn('khối bên trong')}
+          {node.childCount - 1} {dn('khối bên trong', node.childCount - 1)}
         </button>
       )}
     </NodeViewWrapper>

@@ -18,6 +18,7 @@ import type { NoteRecent, NoteSubjectTree, NoteSummary, NoteChapterTree } from '
 import NoteMovePicker from './NoteMovePicker';
 import { isInboxSubject, relTime, subjectCrumb } from './notesText';
 import type { NoteSidebarFilter } from './NotesSidebar';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 
@@ -44,6 +45,7 @@ export default function NotesHome({
   const [moving, setMoving] = useState<{ id: number; title: string; subjectId: number; chapterId: number | null } | null>(null);
   const [showAllInbox, setShowAllInbox] = useState(false);
 
+  const nn = useNgonNguDn();
   const inbox = useMemo(() => tree.find((s) => isInboxSubject(s)) ?? null, [tree]);
   const inboxNotes = useMemo(() => {
     if (!inbox) return [] as { n: NoteSummary; chapterId: number | null }[];
@@ -54,6 +56,7 @@ export default function NotesHome({
   }, [inbox]);
 
   const crumbOf = useMemo(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const m = new Map<number, string>();
     tree.forEach((s) => {
       const sn = subjectCrumb(s);
@@ -61,9 +64,10 @@ export default function NotesHome({
       s.chapters.forEach((c) => c.notes.forEach((n) => m.set(n.id, `${sn} › ${c.title}`)));
     });
     return m;
-  }, [tree]);
+  }, [tree, nn]);
 
   const pinned = useMemo(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const out: { key: string; label: string; sub: string; icon: string; open: () => void; unpin: () => void }[] = [];
     tree.forEach((s) => {
       if (s.isPinned && !isInboxSubject(s)) out.push({ key: `s${s.id}`, label: s.name, sub: dn('Môn'), icon: s.emoji || '📚', open: () => onReveal(s.id, null), unpin: () => onPinSubject(s.id, false) });
@@ -78,7 +82,7 @@ export default function NotesHome({
       });
     });
     return out;
-  }, [tree, crumbOf, onReveal, onPinSubject, onPinChapter, onPinNote, onSelectNote]);
+  }, [tree, crumbOf, onReveal, onPinSubject, onPinChapter, onPinNote, onSelectNote, nn]);
 
   const subjectCount = tree.filter((s) => !isInboxSubject(s)).length;
   const pageCount = tree.reduce((a, s) => a + s.notes.length + s.chapters.reduce((b, c) => b + c.notes.length, 0), 0);
@@ -89,7 +93,7 @@ export default function NotesHome({
       <header className="mb-6">
         <h1 className="text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-[30px]">{dn('Sổ tay')}</h1>
         <p className="mt-1 text-[13.5px] text-slate-500 dark:text-slate-400">
-          {dangTai ? <span className="ct-skel inline-block h-4 w-28 rounded align-middle" aria-label={dn('Đang tải sổ tay')} /> : <>{subjectCount} {dn('môn ·')} {pageCount} trang</>}{inboxNotes.length > 0 ? dn(' · {0} ghi chú chờ sắp xếp', inboxNotes.length) : ''}
+          {dangTai ? <span className="ct-skel inline-block h-4 w-28 rounded align-middle" aria-label={dn('Đang tải sổ tay')} /> : <>{subjectCount} {dn('môn ·', subjectCount)} {pageCount} {dn('dem|trang', pageCount)}</>}{inboxNotes.length > 0 ? dn(' · {0} ghi chú chờ sắp xếp', inboxNotes.length) : ''}
         </p>
       </header>
 

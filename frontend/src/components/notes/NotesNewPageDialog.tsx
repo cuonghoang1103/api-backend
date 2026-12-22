@@ -77,7 +77,7 @@ export default function NotesNewPageDialog({
             </select>
             <NotesNameInput
               placeholder={dn('Tên trang…')}
-              kindLabel="trang"
+              kindLabel={dn('trang')}
               icon="📄"
               siblings={siblings.map((n) => ({ id: n.id, name: n.title || dn('Không có tiêu đề') }))}
               onSubmit={async (name) => { await onCreate(subjectId!, chapterId, name); onClose(); }}

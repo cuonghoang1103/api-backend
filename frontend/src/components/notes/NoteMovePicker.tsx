@@ -12,6 +12,7 @@ import { createPortal } from 'react-dom';
 import { Check, Search, X } from 'lucide-react';
 import type { NoteSubjectTree } from '@/types';
 import { foldIncludes, Highlight, isInboxSubject, subjectName } from './notesText';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 interface Target { subjectId: number; chapterId: number | null; label: string; sub?: string; emoji: string; depth: 0 | 1 }
@@ -38,7 +39,9 @@ export default function NoteMovePicker({
     return () => clearTimeout(t);
   }, []);
 
+  const nn = useNgonNguDn();
   const targets = useMemo(() => {
+    void nn; // `dn` đọc ngôn ngữ ở biến module
     const all: Target[] = [];
     // Hộp thư xếp CUỐI: di chuyển là để đưa ra khỏi hộp thư.
     const ordered = [...tree].sort((a, b) => Number(isInboxSubject(a)) - Number(isInboxSubject(b)));
@@ -49,7 +52,7 @@ export default function NoteMovePicker({
     }
     if (!q.trim()) return all;
     return all.filter((t) => foldIncludes(t.label, q) || (t.depth === 1 && foldIncludes(t.sub ?? '', q)));
-  }, [tree, q]);
+  }, [tree, q, nn]);
 
   useEffect(() => { setActive(0); }, [q]);
 

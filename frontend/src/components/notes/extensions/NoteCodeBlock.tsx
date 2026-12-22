@@ -31,6 +31,7 @@ import {
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Code, Trash2, Save, GripVertical } from 'lucide-react';
+import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/components/notes/dn';
 
 // Lazy-load the shared CodeBlock so the initial /notes bundle stays
@@ -145,6 +146,7 @@ export default NoteCodeBlock;
 // conflicts with its stricter typing on the `language` attr.
 
 function CodeBlockView({ node, updateAttributes, editor, getPos }: NodeViewProps) {
+  useNgonNguDn(); // NodeView vẽ qua portal, không vẽ lại theo cha
   const code: string = node.textContent;
   const language: string = (node.attrs as { language?: string }).language ?? '';
   const isEditable = editor.isEditable;

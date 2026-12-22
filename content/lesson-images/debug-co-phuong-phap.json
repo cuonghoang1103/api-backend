@@ -734,5 +734,21 @@
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy tiệm bánh sáng: hai ổ bánh mì cùng khuôn nhưng một ổ nở đẹp một ổ xẹp lép, sau mỗi ổ là một bao bột trơn khác màu.\nVật chính: ổ bánh nở và ổ bánh xẹp. Chỉ một điểm nhấn màu đỏ ở dây buộc miệng một bao bột.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "13521f4817"
+ },
+ "dbg-8-2-thoi-gian": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-8-2-thoi-gian-fa8b5914e4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-8-2-thoi-gian-fa8b5914e4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai chiếc đồng hồ treo tường giống hệt nhau, mặt trơn chỉ có vạch chia; chiếc bên trái đúng tám giờ, chiếc bên phải đúng mười giờ, kim dài của cả hai chỉ thẳng lên đỉnh.",
+   "en": "Two identical wall clocks with plain faces and tick marks only, the left at eight o'clock and the right at ten o'clock."
+  },
+  "chuThich": {
+   "vi": "Mai 8 giờ gặp nhé, nhưng là 8 giờ Hà Nội hay Tokyo? Lưu thời điểm theo UTC, chỉ đổi sang giờ người xem lúc hiển thị.",
+   "en": "See you tomorrow at 8, but 8 in Hanoi or in Tokyo? Store moments in UTC and convert to the viewer's time only on display."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai chiếc đồng hồ treo tường giống hệt nhau, mặt trơn chỉ có vạch chia; chiếc bên trái đúng tám giờ, chiếc bên phải đúng mười giờ, kim dài của cả hai chỉ thẳng lên đỉnh.\nVật chính: hai chiếc đồng hồ lệch nhau hai giờ. Chỉ một điểm nhấn màu đỏ ở chiếc lá trên cành cây nhỏ dưới hai đồng hồ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "052b1d5aa3"
  }
 }

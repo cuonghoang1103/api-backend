@@ -8,7 +8,7 @@
  * Ảnh tiệm dựng bằng Blender (kịch bản ở scripts/hinh/pho-ngoai-ngu/): nền ban ngày, nền ban đêm, và một lớp CHỈ có ánh đèn,
  * chồng lên bằng `mix-blend-mode: screen` khi tiệm sáng đèn. Ảnh nằm trong CSS nên mỗi người chỉ tải một nền.
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LocaleContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -105,7 +105,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
               {tiem.map((t) => <button key={t.code} type="button" aria-pressed={quay === t.code} onClick={() => setChon(t.code)}>{t.ten[nn]}</button>)}
             </div>
           </div>
-          <ul className={s.ke}>
+          <ul className={s.ke} style={{ '--nua': Math.ceil(doTrenQuay(quay).length / 2) } as CSSProperties}>
             {doTrenQuay(quay).map((d) => (
               <li key={d.href}>
                 <Link href={d.href}>

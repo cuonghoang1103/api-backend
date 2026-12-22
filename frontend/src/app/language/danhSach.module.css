@@ -10,3 +10,14 @@
 .cot a:focus-visible { outline: 3px solid var(--ds-muc); outline-offset: 2px; }
 .cot li b, .cot li span { display: inline; }
 .cot li b { margin-right: 9px; }
+.cot h3 .rong { font: inherit; color: inherit; }
+.hep { display: none; }
+@media (max-width: 760px) {
+  .cot { gap: 10px; }
+  .cot h3 { padding: 0; }
+  .rong { display: none !important; }
+  .hep { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; color: var(--ds-muc); text-align: left; }
+  .hep::after { content: ''; width: 11px; height: 11px; margin-right: 6px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.2s; }
+  .hep[aria-expanded='true']::after { transform: rotate(225deg) translate(-3px, -3px); }
+  .cot section[data-gap] ul { display: none; }
+}

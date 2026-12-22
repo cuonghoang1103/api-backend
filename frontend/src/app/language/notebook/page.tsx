@@ -212,7 +212,7 @@ function NotebookInner() {
       </h1>
 
       {/* Language chips */}
-      <div className="mb-5 flex flex-wrap gap-2">
+      <div className={s.tieng}>
         {languages.map((l) => (
           <button
             key={l.code}
@@ -278,7 +278,7 @@ function NotebookInner() {
               <div className="flex flex-col items-center gap-2 py-16 text-center">
                 <NotebookPen className="text-text-muted" size={32} />
                 <p className="text-sm text-text-secondary">Chưa có mục nào.</p>
-                <p className="max-w-sm text-xs text-text-muted">Lưu giải thích từ AI (nút "Lưu vào sổ tay") hoặc tạo mục thủ công.</p>
+                <p className="max-w-sm text-xs text-text-muted">Lưu giải thích từ AI (nút “Lưu vào sổ tay”) hoặc tạo mục thủ công.</p>
               </div>
             ) : (
               <SortableContext items={entries.map((e) => `entry-${e.id}`)} strategy={verticalListSortingStrategy}>

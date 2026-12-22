@@ -125,13 +125,15 @@
 .chonTieng button:first-child { border-radius: 5px 0 0 5px; }
 .chonTieng button:last-child { border-radius: 0 5px 5px 0; }
 .chonTieng button[aria-pressed='true'] { background: #ffd23e; }
-.ke { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 17vw, 205px), 1fr)); gap: 26px 0; margin: 18px 0 0; padding: 0; list-style: none; }
+.ke { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 0; margin: 18px 0 0; padding: 0; list-style: none; overflow-x: clip; }
+.ke li { flex: 0 0 calc(100% / var(--nua)); }
+@media (max-width: 1020px) { .ke li { flex-basis: 25%; } }
 .ke a { position: relative; display: block; height: 100%; text-align: center; }
 .ke img { display: block; width: 78%; max-width: 172px; height: auto; margin: 0 auto -3px; transition: transform 0.25s; }
 .ke a:hover img { transform: translateY(-7px); }
-/* tấm ván: chạy liền qua mọi ô trong một hàng */
-.ke a::before { content: ''; position: absolute; z-index: 0; left: 0; right: 0; top: var(--van, 0); }
-.ke a > span { position: relative; display: block; min-height: 122px; padding: 24px 10px 0; background: linear-gradient(#c8935a, #a87040 4px, #8d5a30 13px, #5d3a1d 14px, rgba(0, 0, 0, 0.32) 15px, transparent 26px) 0 0/100% 30px no-repeat; }
+/* tấm ván: món nào cũng kéo ván ra hai bên, nên hàng thiếu món vẫn có ván dài hết kệ */
+.ke a > span::before { content: ''; position: absolute; z-index: -1; top: 0; left: -100vw; right: -100vw; height: 30px; background: linear-gradient(#c8935a, #a87040 4px, #8d5a30 13px, #5d3a1d 14px, rgba(0, 0, 0, 0.32) 15px, transparent 26px); }
+.ke a > span { position: relative; z-index: 0; display: block; min-height: 116px; padding: 24px 10px 0; }
 .ke b, .ke small, .ke em { display: block; width: fit-content; max-width: 100%; margin: 0 auto; background: #f6ead2; color: #221812; }
 .ke b { padding: 7px 12px 1px; font-size: 17px; font-weight: 750; line-height: 1.2; }
 .ke small { padding: 1px 12px 8px; font-size: 14.5px; line-height: 1.35; color: #4d4036; }
@@ -175,7 +177,8 @@
   .quayDau { padding: 0 16px; }
   .chonTieng { width: 100%; }
   .chonTieng button { flex: 1; padding: 0 6px; font-size: 15px; }
-  .ke { grid-template-columns: repeat(auto-fill, minmax(max(33.33%, 128px), 1fr)); gap: 18px 0; }
+  .ke { gap: 18px 0; }
+  .ke li { flex-basis: 33.333%; }
   .ke a > span { padding: 22px 5px 0; }
   .ke b { padding: 6px 8px 1px; font-size: 15.5px; }
   .ke small { padding: 1px 8px 7px; font-size: 13.5px; }

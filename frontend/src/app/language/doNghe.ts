@@ -42,7 +42,7 @@ const RIENG: Record<MaTieng, DoNghe[]> = {
     NGANH('ja'),
   ],
   zh: [
-    { href: '/language/zh/viet-chu', hinh: 'but', ten: h('Viết chữ', 'Write characters'), mo: h('1.200 chữ HSK 1 đến 4 theo nét', '1,200 HSK 1 to 4 characters') },
+    { href: '/language/zh/viet-chu', hinh: 'but', ten: h('Viết chữ', 'Write characters'), mo: h('Từng nét, HSK 1 đến 4', 'Stroke by stroke, HSK 1 to 4') },
     { href: '/language/zh/han-viet', hinh: 'sach', ten: h('Cầu Hán Việt', 'Sino-Vietnamese'), mo: h('Đoán nghĩa từ âm Hán Việt', 'Guess meaning from Vietnamese') },
     { href: '/language/zh/alphabet', hinh: 'abc', dem: 'alphabet', ten: h('Pinyin', 'Pinyin'), mo: h('Âm và thanh điệu', 'Sounds and tones') },
     NGANH('zh'),

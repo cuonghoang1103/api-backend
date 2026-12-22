@@ -20,6 +20,7 @@ import {
   LayoutGrid, Loader2, Play, RefreshCw, Repeat, Search, Settings2, TrendingUp,
 } from 'lucide-react';
 import { KhungCTL, TEN_NN, Vong, capCss, css as s, useBao } from '@/components/language/ctl/chung';
+import { TuBaiKe } from '@/components/language/ctl/TuBaiKe';
 import { PhienHoc, type CheDoPhien } from '@/components/language/ctl/PhienHoc';
 import { OnThe } from '@/components/language/ctl/OnThe';
 import { TuCuaToi, type MucTuCuaToi } from '@/components/language/ctl/TuCuaToi';
@@ -307,6 +308,8 @@ export default function HocTuVungPage() {
           </div>
         </div>
       </div>
+
+      {baiKe && <TuBaiKe nn={nn} baiId={baiKe.id} daGap={gapK} />}
 
       {/* ── Thống kê ── */}
       <div className={s.section}>

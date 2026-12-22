@@ -168,19 +168,14 @@ export function dungRoadmap(
       };
       return nutMoi;
     });
-    // Chương toàn lý thuyết (vd Mục 0) mà dài ⇒ chia đôi sang phải cho cân; chương toàn thực hành (Thi cuối khoá) cũng vậy.
-    const trai = nut.filter((n) => n.ben === 'trai');
-    const phai = nut.filter((n) => n.ben === 'phai');
-    if ((phai.length === 0 || trai.length === 0) && nut.length >= 3) {
-      const nua = Math.ceil(nut.length / 2);
-      nut.forEach((n, i) => { n.ben = i < nua ? 'trai' : 'phai'; });
-    }
+    // KH-14: chương không có lab/quiz thì cột phải để trống — bài giảng luôn ở bên trái, không chia đôi cho cân.
     const soXong = nut.filter((n) => n.trangThai === 'xong').length;
     return {
       id: c.id, so: ci, ten, nhan, moTa: cat(chonNgu(c.description, lang), 320),
       hoc: mc.hoc || cat(chonNgu(c.description, lang), 320), lamDuoc: mc.lamDuoc || '',
       nut, tong: nut.length, xong: soXong, thoiLuong: nut.reduce((t, n) => t + n.thoiLuong, 0),
-      trangThai: soXong === nut.length ? 'xong' : nut.some((n) => n.trangThai !== 'chua') ? 'dang' : 'chua',
+      // KH-01: "đang học" = chương chứa bài đang mở, KHÔNG phải "có ít nhất một bài đã học".
+      trangThai: soXong === nut.length ? 'xong' : nut.some((n) => n.id === nutHienTai) ? 'dang' : 'chua',
     };
   });
   const tongNut = thuTu;

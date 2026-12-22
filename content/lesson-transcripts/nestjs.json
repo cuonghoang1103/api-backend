@@ -2,7 +2,7 @@
   "courseSlug": "nestjs",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "nst-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-01-moi-truong-lab-927e55a2.mp4","durationSec":1063.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-01-moi-truong-lab-927e55a2.mp4","durationSec":1063.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8f50438db0bb453e","etag":"485da9fdf02cd9b404c2944e6c4b0593","kichThuoc":104501424,"giay":1069,"goc":1795945495506,"noiDung":"db7bbb7e081a37b5"},
       "parts": [
         {"t":0,"den":79.72,"ten":"Ôn nhanh · hôm nay · Mở đầu: dựng một lần cho đúng"},
         {"t":79.72,"den":175.75,"ten":"Bước 1: Kiểm Node và npm"},
@@ -135,7 +135,7 @@
         {"t":1052.63,"vi":"Bài sau, 0.2: Dự án xuyên suốt — chọn đề tài, và đề cuối khoá đặt lịch phòng lab. Hẹn gặp bạn."}
       ]
     },
-    "nst-0-2-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-02-du-an-e0652776.mp4","durationSec":986.5,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-0-2-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-02-du-an-e0652776.mp4","durationSec":986.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d80c8125f61ca275","etag":"c484bed554ae4a8949ec7a107d66c7d5","kichThuoc":118225765,"giay":992,"goc":1796041035041,"noiDung":"94eec77fb189fd18"},
       "parts": [
         {"t":0,"den":89.43,"ten":"Ôn nhanh · hôm nay · Mở đầu: đọc về guard khác tự viết guard"},
         {"t":89.43,"den":223.46,"ten":"Chọn đề tài: năm gợi ý hai sao và ba sao"},
@@ -263,7 +263,7 @@
         {"t":983.57,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-08-bat-dau-tai-day-463800d4.mp4","durationSec":1135.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-08-bat-dau-tai-day-463800d4.mp4","durationSec":1135.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"48fc7950809f36a6","etag":"d993dc91cd8a88a5efb219a64ace29eb","kichThuoc":118205623,"giay":1141,"goc":1795971667227,"noiDung":"f8c489966989f2ea"},
       "parts": [
         {"t":0,"den":99.13,"ten":"Chào mừng đến khoá NestJS · Một hình dáng chung cho cả đội"},
         {"t":99.13,"den":219.07,"ten":"Đời thường: bếp nhà và bếp nhà hàng"},
@@ -402,7 +402,7 @@
         {"t":1123.63,"vi":"Bài sau, phần hai của Bắt đầu tại đây: Express không khuôn khổ lớn lên thành gì, và cách học khoá này hiệu quả nhất. Hẹn gặp bạn."}
       ]
     },
-    "nst-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-09-bat-dau-khi-khong-co-8cf5555e.mp4","durationSec":1032.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/00-vi-sao-nestjs/00-09-bat-dau-khi-khong-co-8cf5555e.mp4","durationSec":1032.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4a3a01a7906aca07","etag":"8ffaeb6c2f340f52fd1bcf094c89f022","kichThuoc":110543338,"giay":1038,"goc":1795979461068,"noiDung":"d7888563d68d5196"},
       "parts": [
         {"t":0,"den":82.55,"ten":"Ôn nhanh · hôm nay · Mở đầu: vì sao các đội chọn khuôn khổ?"},
         {"t":82.55,"den":191.41,"ten":"Đời thường & tệp server.js 2.000 dòng"},
@@ -529,7 +529,7 @@
         {"t":1018.95,"vi":"Bài sau, bài không chấm một: dựng môi trường Node 22, Nest CLI 12, chọn ESM hay CommonJS, rồi chạy và test lần đầu. Hẹn gặp bạn."}
       ]
     },
-    "nst-1-1-decorator-metadata": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-01-decorator-metadata-be67e985.mp4","durationSec":919.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-1-1-decorator-metadata": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-01-decorator-metadata-be67e985.mp4","durationSec":919.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"495c82a10fd23d94","etag":"38efa2933b4a6b78eb86ce194fbc425d","kichThuoc":99672867,"giay":925,"goc":1795971360121,"noiDung":"14b2e01785f9f402"},
       "parts": [
         {"t":0,"den":121.59,"ten":"Ôn nhanh · hôm nay · Mở đầu: bóc hộp đen của dấu a-còng"},
         {"t":121.59,"den":203.17,"ten":"Thí nghiệm 1: kiểm tra thời điểm chạy"},
@@ -651,7 +651,7 @@
         {"t":907.48,"vi":"Bài sau, 1.2: giải phẫu ứng dụng Nest thật, từ điểm vào, NestFactory tới module gốc và chế độ tự biên dịch lại. Hẹn gặp bạn."}
       ]
     },
-    "nst-1-2-nest-new": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-02-giai-phau-ung-dung-nest-e4171c77.mp4","durationSec":1107.33,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-1-2-nest-new": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-02-giai-phau-ung-dung-nest-e4171c77.mp4","durationSec":1107.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"694be090699440ec","etag":"dfe3ecfffe4215d22d2c44fb2b63c6eb","kichThuoc":116512924,"giay":1113,"goc":1796043748822,"noiDung":"c08acf024301e6bd"},
       "parts": [
         {"t":0,"den":132.21,"ten":"Ôn nhanh · hôm nay"},
         {"t":132.21,"den":235.23,"ten":"Bước 1: sinh resource và chữ UPDATE"},
@@ -808,7 +808,7 @@
         {"t":1104.11,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-1-3-controller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-03-controller-7f23c990.mp4","durationSec":971.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-1-3-controller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-03-controller-7f23c990.mp4","durationSec":971.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0a3c12bf99dfd78a","etag":"bc6b18dc2e8491168e30246a9f2a6d46","kichThuoc":100748826,"giay":977,"goc":1795954072542,"noiDung":"714c0ff0585431ba"},
       "parts": [
         {"t":0,"den":132.02,"ten":"Ôn nhanh · hôm nay · Mở đầu: ba bất ngờ khi viết controller"},
         {"t":132.02,"den":223.67,"ten":"Mô phỏng 3D: từ HTTP tới hàm TypeScript và ngược lại"},
@@ -930,7 +930,7 @@
         {"t":957.62,"vi":"Bài sau, 1.4: Vòng đời request đi qua middleware, guard, interceptor, pipe, handler rồi tới filter. Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "nst-1-4-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-04-vong-doi-request-9b0ec765.mp4","durationSec":1113.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-1-4-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-04-vong-doi-request-9b0ec765.mp4","durationSec":1113.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"198873ff322522a6","etag":"b7b24b4fb9e841d4bc1dc5aecb9e8f6a","kichThuoc":115268552,"giay":1119,"goc":1795986508964,"noiDung":"c68b9f2990cdc488"},
       "parts": [
         {"t":0,"den":81.96,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.95,"den":205.99,"ten":"Đời thường: hành khách đi qua bảy trạm sân bay"},
@@ -1067,7 +1067,7 @@
         {"t":1101.86,"vi":"Bài sau, 1.5: Lab dựng Notes API bằng NestJS và đặt cạnh bản Express để cảm nhận rõ sự khác biệt. Hẹn gặp bạn."}
       ]
     },
-    "nst-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-05-lab-notes-api-b969eba9.mp4","durationSec":1104.93,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-05-lab-notes-api-b969eba9.mp4","durationSec":1104.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"909fa4037cec59d2","etag":"1b909157d0188037cd637e54313951af","kichThuoc":120219843,"giay":1110,"goc":1796147455421,"noiDung":"5cf95403227c090a"},
       "parts": [
         {"t":0,"den":86.01,"ten":"Ôn nhanh · hôm nay · Mở đầu: cùng hợp đồng, hai framework"},
         {"t":86.01,"den":192.03,"ten":"Đời thường: đổi xưởng bếp, giữ nguyên thực đơn"},
@@ -1210,7 +1210,7 @@
         {"t":1101.92,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-1-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-06-moc-du-an-6a00d539.mp4","durationSec":973.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-1-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-06-moc-du-an-6a00d539.mp4","durationSec":973.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3d1da8a596a47d0e","etag":"476a2e937faefd2cf082b68c752ad466","kichThuoc":114982351,"giay":979,"goc":1795990402478,"noiDung":"7286bc4826cbb0a8"},
       "parts": [
         {"t":0,"den":80.14,"ten":"Ôn nhanh · hôm nay"},
         {"t":80.14,"den":190.95,"ten":"Đời thường: móng nhà và thực thể trung tâm"},
@@ -1329,7 +1329,7 @@
         {"t":960.33,"vi":"Bài sau, 1.7: Kiểm tra Chương 1 để củng cố toàn bộ decorator, metadata, controller và vòng đời request trước khi sang Chương 2. Hẹn gặp bạn."}
       ]
     },
-    "nst-10-1-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-01-gateway-4d0be1cc.mp4","durationSec":1083.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-10-1-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-01-gateway-4d0be1cc.mp4","durationSec":1083.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"291cfdb0d70e1354","etag":"d6f17b5aab1c853be1f237f33e4c9950","kichThuoc":119156207,"giay":1089,"goc":1795989142185,"noiDung":"af031941aebbc697"},
       "parts": [
         {"t":0,"den":81.05,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.05,"den":197.72,"ten":"Đời thường: bảng giờ tàu ở nhà ga"},
@@ -1465,7 +1465,7 @@
         {"t":1072.59,"vi":"Bài sau, 10.2: xác thực socket, phòng theo tài nguyên và mở rộng ngang bằng Redis adapter. Hẹn gặp lại bạn."}
       ]
     },
-    "nst-10-2-ws-auth-scale": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-02-ws-auth-scale-265a8dd5.mp4","durationSec":1026.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-10-2-ws-auth-scale": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-02-ws-auth-scale-265a8dd5.mp4","durationSec":1026.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1c31da07258186f0","etag":"edb18a83677b8f920fa54c528a0703ae","kichThuoc":107789819,"giay":1032,"goc":1795972808279,"noiDung":"6fc7a55b9e7d37ed"},
       "parts": [
         {"t":0,"den":119.43,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn chỗ socket nói dối bạn"},
         {"t":119.43,"den":200.4,"ten":"Bẫy 1: @UseGuards không gác cửa kết nối"},
@@ -1601,7 +1601,7 @@
         {"t":1014.68,"vi":"Bài sau, 10.3: Microservice trong Nest với transport, MessagePattern, EventPattern và ứng dụng lai. Hẹn gặp bạn."}
       ]
     },
-    "nst-10-3-microservice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-03-microservice-26dbbdf7.mp4","durationSec":1258.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-10-3-microservice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-03-microservice-26dbbdf7.mp4","durationSec":1258.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d7a2913c3101fb5d","etag":"1646cc5494cf924a48fc26753b96084f","kichThuoc":126070096,"giay":1264,"goc":1795989402012,"noiDung":"dcefce4c3ecb0957"},
       "parts": [
         {"t":0,"den":81.52,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.51,"den":177.67,"ten":"Đời thường: cuộc gọi điện và bảng thông báo"},
@@ -1756,7 +1756,7 @@
         {"t":1246.88,"vi":"Bài sau, 10.4: Khi nào chưa nên tách microservice, và vì sao khối nguyên theo module thường thắng ở giai đoạn đầu. Hẹn gặp bạn."}
       ]
     },
-    "nst-10-4-khi-nao-tach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-04-khi-nao-tach-23e9e953.mp4","durationSec":861.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-10-4-khi-nao-tach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-04-khi-nao-tach-23e9e953.mp4","durationSec":861.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a8dcd77613df582d","etag":"ad63b2f1b64a41046bb49bcaf3234600","kichThuoc":88662877,"giay":867,"goc":1795973185402,"noiDung":"41ad147aca3a95a7"},
       "parts": [
         {"t":0,"den":124.6,"ten":"Ôn nhanh · hôm nay · Mở đầu: bước nhảy mạng là chi phí"},
         {"t":124.6,"den":227.91,"ten":"Phép đo (1/2): cùng tiến trình so với TCP"},
@@ -1872,7 +1872,7 @@
         {"t":852.7,"vi":"Bài sau, 10.5 là bài Lab dựng bảng tình trạng phòng cập nhật trực tiếp theo thời gian thực. Hẹn gặp bạn."}
       ]
     },
-    "nst-10-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-05-lab-bang-truc-tiep-d3d35265.mp4","durationSec":1048.89,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-10-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-05-lab-bang-truc-tiep-d3d35265.mp4","durationSec":1048.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ce39ebfa4bbfb118","etag":"fe9ca65f17a7b6b32853cbb18211b150","kichThuoc":130096736,"giay":1054,"goc":1796578122900,"noiDung":"dddd5e121d0994e4"},
       "parts": [
         {"t":0,"den":97.8,"ten":"Ôn nhanh · hôm nay · Mở đầu: đề bài lab và sáu tiêu chí đạt"},
         {"t":97.8,"den":210.14,"ten":"Đời thường: hai quầy lễ tân, một bảng điện tử"},
@@ -2016,7 +2016,7 @@
         {"t":1045.9,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-10-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-06-moc-du-an-206f049d.mp4","durationSec":1148.6,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-10-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-06-moc-du-an-206f049d.mp4","durationSec":1148.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9bf3562be0c215db","etag":"114d64d75cc0df21acdde20916d42701","kichThuoc":140940863,"giay":1154,"goc":1796044522881,"noiDung":"53e4aff33b1f7c02"},
       "parts": [
         {"t":0,"den":97.32,"ten":"Ôn nhanh · hôm nay"},
         {"t":97.32,"den":195.94,"ten":"Đời thường: bảng điện tử sân bay và kiến trúc tổng thể"},
@@ -2165,7 +2165,7 @@
         {"t":1138.76,"vi":"Bài sau, 10.7: Kiểm tra Chương 10 để chốt toàn bộ kiến thức WebSocket và microservice. Hẹn gặp bạn."}
       ]
     },
-    "nst-11-1-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-01-docker-87f4c7b9.mp4","durationSec":1164.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-11-1-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-01-docker-87f4c7b9.mp4","durationSec":1164.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4e05f5f97a8c7f8a","etag":"1f0b495e0902698cf94e30d06178b717","kichThuoc":125402919,"giay":1170,"goc":1795990497297,"noiDung":"2473ec6c278f422d"},
       "parts": [
         {"t":0,"den":83.66,"ten":"Ôn nhanh · hôm nay · Mở đầu: từ 2,75 GB xuống 106 MB"},
         {"t":83.66,"den":177.37,"ten":"Đời thường: giao cái bàn, không giao xưởng"},
@@ -2312,7 +2312,7 @@
         {"t":1153.61,"vi":"Bài sau, 11.2: Health check với nestjs terminus, tắt êm và sẵn sàng nhận request. Hẹn gặp bạn."}
       ]
     },
-    "nst-11-2-health": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-02-health-check-tat-em-8e1a34f7.mp4","durationSec":1127.28,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-11-2-health": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-02-health-check-tat-em-8e1a34f7.mp4","durationSec":1127.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3cea0bd152b9a68a","etag":"c6a7188341729b0171099b252b7693ad","kichThuoc":118286995,"giay":1133,"goc":1797194171411,"noiDung":"bed2017d736d40ba"},
       "parts": [
         {"t":0,"den":85.46,"ten":"Ôn nhanh · hôm nay · Mở đầu: hai câu hỏi từ hạ tầng"},
         {"t":85.46,"den":189.05,"ten":"Đời thường: tấm biển ở cửa tiệm"},
@@ -2476,7 +2476,7 @@
         {"t":1124.36,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-11-3-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-03-ci-b418f8d3.mp4","durationSec":998.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-11-3-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-03-ci-b418f8d3.mp4","durationSec":998.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"333a63333ab5f7d0","etag":"efe825ae3c2c97be1cc3a1733577539d","kichThuoc":106331051,"giay":1004,"goc":1795991831711,"noiDung":"6fc8162046461d49"},
       "parts": [
         {"t":0,"den":80.27,"ten":"Ôn nhanh · hôm nay · Mở đầu: pipeline CI riêng cho Nest"},
         {"t":80.27,"den":197.01,"ten":"Đời thường: cổng kiểm hàng và cách chạy thật"},
@@ -2606,7 +2606,7 @@
         {"t":986.07,"vi":"Bài sau, 11.4: hiệu năng và bảo trì với Fastify adapter, cache, kiểm tra lỗ hổng npm và nâng cấp Nest. Hẹn gặp bạn."}
       ]
     },
-    "nst-11-4-hieu-nang-bao-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-04-hieu-nang-bao-mat-7bda937c.mp4","durationSec":1193.84,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-11-4-hieu-nang-bao-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-04-hieu-nang-bao-mat-7bda937c.mp4","durationSec":1193.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cf3959de84bf7308","etag":"2f7524731445d686a1ae680c81ea27c9","kichThuoc":118979222,"giay":1199,"goc":1796581437397,"noiDung":"29a2fe8a606c38ee"},
       "parts": [
         {"t":0,"den":111.29,"ten":"Ôn nhanh · hôm nay"},
         {"t":111.29,"den":225.38,"ten":"Thí nghiệm 1: Express so với Fastify trên tuyến tĩnh"},
@@ -2764,7 +2764,7 @@
         {"t":1190.93,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-11-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-05-lab-dua-len-b87ba039.mp4","durationSec":1268.34,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-11-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-05-lab-dua-len-b87ba039.mp4","durationSec":1268.34,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fe163564110e74e6","etag":"9432269c315614e2bf1b49ba563adf3a","kichThuoc":134932641,"giay":1274,"goc":1796000016537,"noiDung":"cef172823e71a460"},
       "parts": [
         {"t":0,"den":89.41,"ten":"Ôn nhanh · hôm nay"},
         {"t":89.41,"den":198.2,"ten":"Mô phỏng 3D: kiến trúc 3 tầng và thứ tự khởi động"},
@@ -2924,7 +2924,7 @@
         {"t":1254.76,"vi":"Bài sau, 11.6: Mốc dự án 11, đóng gói chính dự án của bạn vào Docker, thêm kho Redis throttler và chạy CI xanh hoàn chỉnh. Hẹn gặp bạn."}
       ]
     },
-    "nst-11-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-06-moc-du-an-59565fda.mp4","durationSec":1161.14,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-11-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-06-moc-du-an-59565fda.mp4","durationSec":1161.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b88601354978bb4e","etag":"85568d3609296a6f06d19bee3a0fffb5","kichThuoc":137863898,"giay":1166,"goc":1796581575812,"noiDung":"51d72ec349109bf3"},
       "parts": [
         {"t":0,"den":86.8,"ten":"Ôn nhanh · hôm nay · Mở đầu: từ 10.6 tới một lệnh chạy thật"},
         {"t":86.8,"den":207.72,"ten":"Sáu tiêu chí đạt của Mốc 11"},
@@ -3078,7 +3078,7 @@
         {"t":1149.73,"vi":"Bài sau, 11.7 là bài Kiểm tra Chương 11, trước khi mình bước vào Chương 12 xây dựng trọn vẹn dự án cuối khoá. Hẹn gặp bạn."}
       ]
     },
-    "nst-12-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-01-de-bai-75a3de51.mp4","durationSec":965.58,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-12-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-01-de-bai-75a3de51.mp4","durationSec":965.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bdf20d035d34b443","etag":"9dc4df0c7d1f2ad813379491146546db","kichThuoc":98668058,"giay":971,"goc":1796041221368,"noiDung":"a91b4c9094661842"},
       "parts": [
         {"t":0,"den":110.63,"ten":"Ôn nhanh · hôm nay · Mở đầu: đề bài chấm được bằng script"},
         {"t":110.63,"den":240.99,"ten":"User story 1–5: xác thực, phòng, đặt và giờ mở"},
@@ -3210,7 +3210,7 @@
         {"t":953.55,"vi":"Bài sau, 12.2: thiết kế kiến trúc, chia module, mô hình dữ liệu và chốt hợp đồng API trước khi viết mã. Hẹn gặp bạn."}
       ]
     },
-    "nst-12-2-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-02-kien-truc-ddea322e.mp4","durationSec":1131.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-12-2-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-02-kien-truc-ddea322e.mp4","durationSec":1131.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4cc4541a856e4f3f","etag":"9f8d9b96fc49eaad8424d2a975b3e3b2","kichThuoc":123481371,"giay":1137,"goc":1795997183486,"noiDung":"7b931f58709918df"},
       "parts": [
         {"t":0,"den":109.74,"ten":"Ôn nhanh · hôm nay · Mở đầu: kiến trúc sinh lại được"},
         {"t":109.74,"den":204.87,"ten":"Mục 1: đọc sơ đồ module từ DI container"},
@@ -3363,7 +3363,7 @@
         {"t":1121.87,"vi":"Bài sau, 12.3: đi vào lõi đặt lịch không trùng, luồng duyệt và quyền sở hữu. Hẹn gặp bạn."}
       ]
     },
-    "nst-12-3-dat-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-03-dat-lich-f58ec54d.mp4","durationSec":1162.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-12-3-dat-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-03-dat-lich-f58ec54d.mp4","durationSec":1162.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ef622f5c25107bd1","etag":"358092e19938c14eef692d068e4d990d","kichThuoc":135088280,"giay":1167,"goc":1796000817290,"noiDung":"7dc9a72ac41d54d8"},
       "parts": [
         {"t":0,"den":124.35,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn mục trượt của bộ chấm"},
         {"t":124.35,"den":248.21,"ten":"1. Luồng duyệt, EXCLUDE và quyền sở hữu"},
@@ -3518,7 +3518,7 @@
         {"t":1150.48,"vi":"Bài sau, 12.4: Hàng đợi và thời gian thực — thông báo duyệt qua hàng đợi và bảng phòng cập nhật trực tiếp. Hẹn gặp bạn."}
       ]
     },
-    "nst-12-4-hang-doi-realtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-04-hang-doi-realtime-27a18be9.mp4","durationSec":974.57,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-12-4-hang-doi-realtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-04-hang-doi-realtime-27a18be9.mp4","durationSec":974.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"333682601291fc3d","etag":"55eac41338f250cfdfdb119183c5bb59","kichThuoc":110464228,"giay":980,"goc":1796590895859,"noiDung":"54472f98d6eefc91"},
       "parts": [
         {"t":0,"den":116.45,"ten":"Ôn nhanh · hôm nay"},
         {"t":116.45,"den":214.34,"ten":"1. Trước một ngày: một con số bị hai test ghim"},
@@ -3656,7 +3656,7 @@
         {"t":971.59,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-12-5-kiem-thu-trien-khai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-05-kiem-thu-trien-khai-e0b7c5ec.mp4","durationSec":1086.37,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-12-5-kiem-thu-trien-khai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-05-kiem-thu-trien-khai-e0b7c5ec.mp4","durationSec":1086.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c2bff78d62e94332","etag":"74d8884725ea2f7f443afa27ae532309","kichThuoc":120743119,"giay":1092,"goc":1796046537551,"noiDung":"ccb16789dd5925fe"},
       "parts": [
         {"t":0,"den":81.25,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.25,"den":200.13,"ten":"Đời thường: nhận bàn giao căn hộ mới"},
@@ -3808,7 +3808,7 @@
         {"t":1083.38,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-12-6-bao-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-06-bao-ve-80a5d788.mp4","durationSec":1137.3,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-12-6-bao-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-06-bao-ve-80a5d788.mp4","durationSec":1137.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aaee5d6305d7db81","etag":"6892e9b3a1a3a0e2a068aa6bbd51db47","kichThuoc":119826997,"giay":1143,"goc":1796143769223,"noiDung":"3df7a3fcc71bf2e5"},
       "parts": [
         {"t":0,"den":135.27,"ten":"Ôn nhanh · hôm nay · Mở đầu: 7 phút, 15 câu, 1 bất ngờ"},
         {"t":135.27,"den":247.82,"ten":"Buổi demo là một script gọn gàng"},
@@ -3980,7 +3980,7 @@
         {"t":1134.33,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-12-7-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-07-phong-van-3651ab9a.mp4","durationSec":1264.05,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-12-7-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-07-phong-van-3651ab9a.mp4","durationSec":1264.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9494563b2a0b260d","etag":"908d5e68dfc3470df6fa5b4268e41e40","kichThuoc":132345037,"giay":1269,"goc":1796003202928,"noiDung":"ba448fe88f9c111a"},
       "parts": [
         {"t":0,"den":128.66,"ten":"Ôn nhanh · hôm nay · Mở đầu: học thuộc hay nói bằng con số?"},
         {"t":128.66,"den":208.27,"ten":"Nhóm A (1/2): Express, Nest và DI container"},
@@ -4165,7 +4165,7 @@
         {"t":1260.07,"vi":"Hẹn gặp bạn ở tập cuối."}
       ]
     },
-    "nst-2-1-di-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-01-di-la-gi-45bca1f9.mp4","durationSec":999.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-1-di-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-01-di-la-gi-45bca1f9.mp4","durationSec":999.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c55b37af4b1a4083","etag":"8d43114154dbb2ce147c152aca252b2c","kichThuoc":120882449,"giay":1005,"goc":1795955231641,"noiDung":"78af11b4f87b6876"},
       "parts": [
         {"t":0,"den":123.93,"ten":"Ôn nhanh · hôm nay · Mở đầu: từ 1 dòng tới DI container"},
         {"t":123.93,"den":208.93,"ten":"Thí nghiệm 1: tự new hay nhận qua constructor"},
@@ -4293,7 +4293,7 @@
         {"t":985.88,"vi":"Bài sau, 2.2: Provider chuyên sâu với useClass, useValue, useFactory, useExisting, token và Inject trong Nest thật. Hẹn gặp bạn."}
       ]
     },
-    "nst-2-2-provider": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-02-provider-chuyen-sau-bad53f3e.mp4","durationSec":1011.66,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-2-provider": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-02-provider-chuyen-sau-bad53f3e.mp4","durationSec":1011.66,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"78ef8b1f1f8a0c03","etag":"57dbbc2ba2d1b98ea91de625ebb04551","kichThuoc":137205032,"giay":1017,"goc":1795990548189,"noiDung":"f037db1aab9f6400"},
       "parts": [
         {"t":0,"den":81.96,"ten":"Ôn nhanh · hôm nay · Mở đầu: sáu cách nói tạo nó thế này"},
         {"t":81.95,"den":192.45,"ten":"Đời thường: thực đơn nhà hàng và nhà bếp DI"},
@@ -4419,7 +4419,7 @@
         {"t":999.43,"vi":"Bài sau, 2.3: Module trong NestJS với imports, exports, tính đóng gói, module toàn cục và phụ thuộc vòng. Hẹn gặp bạn."}
       ]
     },
-    "nst-2-3-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-03-module-e42211e7.mp4","durationSec":968.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-3-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-03-module-e42211e7.mp4","durationSec":968.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ac7c53f9d8016064","etag":"7711e04914e5877d14fa1faaf3971cf1","kichThuoc":105394356,"giay":973,"goc":1795974009020,"noiDung":"c0e987d3b26697fb"},
       "parts": [
         {"t":0,"den":80.99,"ten":"Ôn nhanh · hôm nay · Mở đầu: vì sao cần bức tường module?"},
         {"t":80.99,"den":178.53,"ten":"Đời thường: toà nhà phòng ban và luật thấy được"},
@@ -4544,7 +4544,7 @@
         {"t":955.08,"vi":"Bài sau, 2.4: Scope và lifecycle hook, hiểu rõ singleton, request, transient cùng quy trình khởi động và tắt ứng dụng. Hẹn gặp bạn."}
       ]
     },
-    "nst-2-4-scope-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-04-scope-lifecycle-a334b029.mp4","durationSec":1180.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-4-scope-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-04-scope-lifecycle-a334b029.mp4","durationSec":1180.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f379aa8efa1e51d","etag":"4b5a550d093de7e1aae50f8c94112fce","kichThuoc":124034728,"giay":1186,"goc":1795992016607,"noiDung":"82912690da7c49a1"},
       "parts": [
         {"t":0,"den":82.69,"ten":"Ôn nhanh · hôm nay · Mở đầu: có bao nhiêu bản của bạn?"},
         {"t":82.69,"den":191.06,"ten":"Đời thường: quán cà phê và ba loại scope"},
@@ -4688,7 +4688,7 @@
         {"t":1167.96,"vi":"Bài sau, 2.5: Dynamic module với forRoot, forFeature, register và ConfigurableModuleBuilder. Hẹn gặp lại bạn."}
       ]
     },
-    "nst-2-5-dynamic-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-05-dynamic-module-2806d8eb.mp4","durationSec":1037.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-5-dynamic-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-05-dynamic-module-2806d8eb.mp4","durationSec":1037.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"35870139293f2ef5","etag":"8873c1e21967bdb57c4b7170dce16154","kichThuoc":108027469,"giay":1043,"goc":1795974023301,"noiDung":"f32e7d4b6b4f3e19"},
       "parts": [
         {"t":0,"den":85.62,"ten":"Ôn nhanh · hôm nay"},
         {"t":85.62,"den":178.44,"ten":"Đời thường: máy pha cà phê tĩnh và máy pha có núm chỉnh"},
@@ -4813,7 +4813,7 @@
         {"t":1027.8,"vi":"Bài sau, 2.6: Nest và Spring IoC, bảng dịch đầy đủ cho người đã biết Java. Hẹn gặp lại bạn."}
       ]
     },
-    "nst-2-6-so-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-06-so-spring-ee0f53b3.mp4","durationSec":980.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-6-so-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-06-so-spring-ee0f53b3.mp4","durationSec":980.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bae6397498829f1d","etag":"75544d07f1ad3af57b3699e9fe1d0977","kichThuoc":105077073,"giay":986,"goc":1795990545492,"noiDung":"05ff7ca9c8015be7"},
       "parts": [
         {"t":0,"den":121.89,"ten":"Ôn nhanh · hôm nay · Mở đầu: cùng ý tưởng, hai phương ngữ"},
         {"t":121.89,"den":243.04,"ten":"Bản Spring thuần của thí nghiệm bài 2.2"},
@@ -4934,7 +4934,7 @@
         {"t":970.38,"vi":"Bài sau, 2.7: Lab thực hành đổi nhà cung cấp thanh toán mà không sửa một dòng nào trong service. Hẹn gặp bạn."}
       ]
     },
-    "nst-2-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-07-lab-cong-thanh-toan-8dad9859.mp4","durationSec":855.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-07-lab-cong-thanh-toan-8dad9859.mp4","durationSec":855.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9839176e5b9cef5d","etag":"b8057943f841349ec5349ed991ef0e84","kichThuoc":94262440,"giay":861,"goc":1795955247868,"noiDung":"3f6b1c4f79f1a6f1"},
       "parts": [
         {"t":0,"den":110.86,"ten":"Ôn nhanh · hôm nay"},
         {"t":110.86,"den":210.5,"ten":"Đề bài lab chín mươi phút"},
@@ -5047,7 +5047,7 @@
         {"t":845.3,"vi":"Bài sau, 2.8: Mốc dự án 2, tách đề tài của bạn thành các module tính năng gọn gàng. Hẹn gặp bạn."}
       ]
     },
-    "nst-2-8-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-08-moc-du-an-feacb99c.mp4","durationSec":983.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-2-8-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/02-module-di/02-08-moc-du-an-feacb99c.mp4","durationSec":983.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"78cc88c4f67b8e5a","etag":"e3ece2691f4b36415ba9f8b485bb0211","kichThuoc":118199594,"giay":989,"goc":1795991970623,"noiDung":"259088ee78221934"},
       "parts": [
         {"t":0,"den":81.85,"ten":"Ôn nhanh · hôm nay · Mở đầu: dựng tường bên trong dự án"},
         {"t":81.85,"den":196.59,"ten":"Đời thường: kho trống hay căn hộ có tường?"},
@@ -5168,7 +5168,7 @@
         {"t":971.9,"vi":"Bài sau, 2.9: Kiểm tra Chương 2 để tổng ôn toàn bộ module và DI container trước khi bước vào Chương 3. Hẹn gặp bạn."}
       ]
     },
-    "nst-3-1-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-01-middleware-0b80aae8.mp4","durationSec":996.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-3-1-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-01-middleware-0b80aae8.mp4","durationSec":996.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6911135cb38e9683","etag":"0a04d3d5191f55f80b5faf53b731b72f","kichThuoc":107822304,"giay":1002,"goc":1795974343052,"noiDung":"a17041f6549ede99"},
       "parts": [
         {"t":0,"den":87.32,"ten":"Ôn nhanh · hôm nay · Mở đầu: cổng gác trước khi Nest biết gì"},
         {"t":87.32,"den":200.41,"ten":"Đời thường: bác bảo vệ ở cổng toà nhà"},
@@ -5290,7 +5290,7 @@
         {"t":983.35,"vi":"Bài sau, 3.2: Ngoại lệ và filter — HttpException, các lỗi dựng sẵn và filter trả chuẩn problem cộng json. Hẹn gặp bạn."}
       ]
     },
-    "nst-3-2-exception-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-02-exception-filter-b5102430.mp4","durationSec":1106.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-3-2-exception-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-02-exception-filter-b5102430.mp4","durationSec":1106.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8211b9617d4944a9","etag":"d6b9ba236d49a6ba5495b2f1854bdc8c","kichThuoc":136859219,"giay":1112,"goc":1795981724494,"noiDung":"a02e131bd1b56321"},
       "parts": [
         {"t":0,"den":85.7,"ten":"Ôn nhanh · hôm nay · Mở đầu: client thấy gì, log giữ gì"},
         {"t":85.7,"den":192.57,"ten":"Đời thường: quầy giao dịch ngân hàng"},
@@ -5430,7 +5430,7 @@
         {"t":1094.63,"vi":"Bài sau, 3.3: Pipe, với ParseIntPipe, ParseUUIDPipe, giá trị mặc định và tự viết pipe kiểm khung giờ. Hẹn gặp bạn."}
       ]
     },
-    "nst-3-3-pipe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-03-pipe-7d93271c.mp4","durationSec":1002.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-3-3-pipe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-03-pipe-7d93271c.mp4","durationSec":1002.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c7aeb39bde6fab6d","etag":"99c12cc9051f32facd92c68d7779d93f","kichThuoc":102391464,"giay":1008,"goc":1796456930254,"noiDung":"f063ea38d71e0112"},
       "parts": [
         {"t":0,"den":79.82,"ten":"Ôn nhanh · hôm nay"},
         {"t":79.82,"den":159.81,"ten":"Đời thường: quầy đổi tiền trước cửa hàng"},
@@ -5562,7 +5562,7 @@
         {"t":990.33,"vi":"Bài sau, 3.4: Guard với CanActivate, ExecutionContext, Reflector và decorator metadata tự viết. Hẹn gặp bạn."}
       ]
     },
-    "nst-3-4-guard": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-04-guard-eed150d8.mp4","durationSec":995.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-3-4-guard": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-04-guard-eed150d8.mp4","durationSec":995.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ba31b78365b63ca","etag":"3a514a7127b3327ebeecf0ad7b63ca8d","kichThuoc":109056322,"giay":1001,"goc":1795991963623,"noiDung":"fcbb5c1cef4681da"},
       "parts": [
         {"t":0,"den":89.06,"ten":"Ôn nhanh · hôm nay · Mở đầu: ai được vào đúng căn phòng này?"},
         {"t":89.06,"den":186.66,"ten":"Đời thường: bảo vệ cổng và lễ tân từng tầng"},
@@ -5690,7 +5690,7 @@
         {"t":983.26,"vi":"Bài sau, 3.5: Interceptor với RxJS vừa đủ để đo thời gian, đổi dạng phản hồi, timeout và cache. Hẹn gặp bạn."}
       ]
     },
-    "nst-3-5-interceptor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-05-interceptor-49aa9a3e.mp4","durationSec":972.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-3-5-interceptor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-05-interceptor-49aa9a3e.mp4","durationSec":972.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0cdee5fd93d85b56","etag":"8bb4e5aeb68cd9061a0fc8cc55809700","kichThuoc":115317509,"giay":978,"goc":1795974999681,"noiDung":"f79f09691b9d22d2"},
       "parts": [
         {"t":0,"den":82.14,"ten":"Ôn nhanh · hôm nay · Mở đầu: bọc quanh handler, trước và sau"},
         {"t":82.14,"den":180.62,"ten":"Đời thường: ứng dụng giao đồ ăn"},
@@ -5814,7 +5814,7 @@
         {"t":961.37,"vi":"Bài sau, 3.6: phạm vi gắn và thứ tự chạy giữa toàn cục, controller và route qua thí nghiệm đầy đủ. Hẹn gặp bạn."}
       ]
     },
-    "nst-3-6-thu-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-06-thu-tu-9130f3c1.mp4","durationSec":1115.53,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-3-6-thu-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-06-thu-tu-9130f3c1.mp4","durationSec":1115.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cc9a90c5fec97253","etag":"7eb1be25554fd48fd972efdb35b3b5e5","kichThuoc":135744955,"giay":1121,"goc":1796002879505,"noiDung":"332b83b27248ab21"},
       "parts": [
         {"t":0,"den":90.88,"ten":"Ôn nhanh · hôm nay"},
         {"t":90.88,"den":187.18,"ten":"Đời thường: chuyến bay ở sân bay ba cửa kiểm soát"},
@@ -5957,7 +5957,7 @@
         {"t":1112.59,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-3-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-07-lab-nhat-ky-kiem-toan-195fc349.mp4","durationSec":1052.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-3-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-07-lab-nhat-ky-kiem-toan-195fc349.mp4","durationSec":1052.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f09457e4b1e90944","etag":"23cd9c8232a3c22e16b819b55a5b1b72","kichThuoc":115807934,"giay":1058,"goc":1795956514723,"noiDung":"b9185b4bd1c37e28"},
       "parts": [
         {"t":0,"den":128.72,"ten":"Ôn nhanh · hôm nay"},
         {"t":128.72,"den":257.31,"ten":"Đề bài lab (90 phút): bốn yêu cầu và tiêu chí đạt"},
@@ -6084,7 +6084,7 @@
         {"t":1040.07,"vi":"Bài sau, 3.8 — Mốc dự án 3: đưa xử lý lỗi thống nhất, log và guard đầu tiên vào chính dự án của bạn. Hẹn gặp lại."}
       ]
     },
-    "nst-3-8-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-08-moc-du-an-eb033f5a.mp4","durationSec":1129.85,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-3-8-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-08-moc-du-an-eb033f5a.mp4","durationSec":1129.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"033444f618c82cac","etag":"cedad1ea0c964d94e61db78fda6abca7","kichThuoc":127320628,"giay":1135,"goc":1796025779291,"noiDung":"1fc89dcdbf20c65d"},
       "parts": [
         {"t":0,"den":82.66,"ten":"Ôn nhanh · hôm nay"},
         {"t":82.66,"den":188.34,"ten":"Đời thường: năm trạm kiểm soát khu phòng lab"},
@@ -6239,7 +6239,7 @@
         {"t":1120.12,"vi":"Bài sau, 3.9: Kiểm tra Chương 3 để chốt vững toàn bộ kiến thức về dây chuyền request. Hẹn gặp bạn."}
       ]
     },
-    "nst-4-1-dto-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-01-dto-validation-64ade407.mp4","durationSec":1055.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-4-1-dto-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-01-dto-validation-64ade407.mp4","durationSec":1055.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6dea6a16fd4265a8","etag":"1afba091a0dab4a5f0bf3de88b8eca63","kichThuoc":126097422,"giay":1061,"goc":1795975327943,"noiDung":"77238d84f8d18300"},
       "parts": [
         {"t":0,"den":89.61,"ten":"Ôn nhanh · hôm nay · Mở đầu: thân request từ người lạ"},
         {"t":89.61,"den":198.97,"ten":"Đời thường: tờ đơn in sẵn"},
@@ -6365,7 +6365,7 @@
         {"t":1043.1,"vi":"Bài sau, 4.2: whitelist, forbidNonWhitelisted, transform sang thực thể class, cùng object lồng nhau và mảng. Hẹn gặp bạn."}
       ]
     },
-    "nst-4-2-whitelist-transform": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-02-whitelist-transform-37a7ab63.mp4","durationSec":1170.5,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-4-2-whitelist-transform": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-02-whitelist-transform-37a7ab63.mp4","durationSec":1170.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6ab9743ba1e6941","etag":"db7765c27aa756e38cbdc60011f4d4fe","kichThuoc":124226160,"giay":1176,"goc":1796004554693,"noiDung":"0907cf9b848eb5b4"},
       "parts": [
         {"t":0,"den":84.17,"ten":"Ôn nhanh · hôm nay · Mở đầu: thứ gì thực sự tới được handler"},
         {"t":84.17,"den":190.55,"ten":"Đời thường: giao dịch viên và dòng ghi thêm"},
@@ -6523,7 +6523,7 @@
         {"t":1158.61,"vi":"Bài sau, 4.3: Mapped types và tuần tự hoá phản hồi với PartialType, Exclude và DTO trả về. Hẹn gặp bạn."}
       ]
     },
-    "nst-4-3-mapped-types-serialization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-03-mapped-types-serialization-9768ec0f.mp4","durationSec":836.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-4-3-mapped-types-serialization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-03-mapped-types-serialization-9768ec0f.mp4","durationSec":836.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b6f0dd00091982c4","etag":"ea015f581ed38014ca675bf33d9ccecd","kichThuoc":89209922,"giay":841,"goc":1795975272631,"noiDung":"540fd23f7727c065"},
       "parts": [
         {"t":0,"den":117.98,"ten":"Ôn nhanh · hôm nay"},
         {"t":117.98,"den":209.7,"ten":"Mapped types: một nguồn sự thật cho chiều vào"},
@@ -6632,7 +6632,7 @@
         {"t":823.49,"vi":"Bài sau, 4.4: OpenAPI với nestjs swagger, tự sinh tài liệu API từ chính các DTO hôm nay. Hẹn gặp bạn."}
       ]
     },
-    "nst-4-4-openapi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-04-openapi-9d803c9f.mp4","durationSec":1040.68,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-4-4-openapi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-04-openapi-9d803c9f.mp4","durationSec":1040.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"973c417eda127c15","etag":"6999cc0b552930416c554e5be3a20186","kichThuoc":127770806,"giay":1046,"goc":1796006678096,"noiDung":"30ced9eaf731ae02"},
       "parts": [
         {"t":0,"den":115.59,"ten":"Ôn nhanh · hôm nay · Mở đầu: tài liệu không thể lệch khỏi mã"},
         {"t":115.59,"den":231.73,"ten":"Dựng DTO: class-validator, JSDoc và PartialType"},
@@ -6775,7 +6775,7 @@
         {"t":1037.41,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-05-lab-dat-lich-bd6cb5fa.mp4","durationSec":1028.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-05-lab-dat-lich-bd6cb5fa.mp4","durationSec":1028.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"03203318e795279d","etag":"fb7cf0d41a5744325ef6bbf9ae6b2d14","kichThuoc":114085293,"giay":1034,"goc":1795959054678,"noiDung":"09194421137e7913"},
       "parts": [
         {"t":0,"den":127.04,"ten":"Ôn nhanh · hôm nay"},
         {"t":127.04,"den":250.77,"ten":"Đề bài lab 90 phút: năm yêu cầu và tiêu chí đạt"},
@@ -6901,7 +6901,7 @@
         {"t":1015.93,"vi":"Bài sau, 4.6: Mốc dự án 4, áp toàn bộ DTO, kiểm dữ liệu và tài liệu OpenAPI vào chính đề tài của bạn. Hẹn gặp bạn."}
       ]
     },
-    "nst-4-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-06-moc-du-an-e3abc7e8.mp4","durationSec":1092.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-4-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/04-dto-openapi/04-06-moc-du-an-e3abc7e8.mp4","durationSec":1092.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"906a47c5319f47e9","etag":"eb5f8c8173c6f0cf18f7fbbcf7c6499e","kichThuoc":121752814,"giay":1098,"goc":1795959797031,"noiDung":"e28d07222cd7c9db"},
       "parts": [
         {"t":0,"den":83.78,"ten":"Ôn nhanh · hôm nay · Mở đầu: hợp đồng tự bảo vệ mình"},
         {"t":83.78,"den":190.55,"ten":"Đời thường và toàn cảnh 8 bước mốc 4"},
@@ -7036,7 +7036,7 @@
         {"t":1080.45,"vi":"Bài sau, 4.7: kiểm tra Chương 4 để tổng ôn trọn bộ DTO, kiểm dữ liệu, tuần tự hoá và OpenAPI. Hẹn gặp bạn."}
       ]
     },
-    "nst-5-1-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-01-config-ba9b2cb1.mp4","durationSec":1091.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-5-1-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-01-config-ba9b2cb1.mp4","durationSec":1091.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b270aead426bc344","etag":"bea8e2de5ee2122fc84b10d4d449781f","kichThuoc":115993165,"giay":1097,"goc":1795957783234,"noiDung":"3a6c6cdccd38a3e3"},
       "parts": [
         {"t":0,"den":82.91,"ten":"Ôn nhanh · hôm nay · Mở đầu: cấu hình nằm ngoài mã nguồn"},
         {"t":82.91,"den":207.92,"ten":"Đời thường: sách công thức và tờ ghi chú bếp trưởng"},
@@ -7170,7 +7170,7 @@
         {"t":1080.7,"vi":"Bài sau, 5.2: Bí mật và môi trường — những thứ không bao giờ được vào git và các vụ lộ thật. Hẹn gặp bạn."}
       ]
     },
-    "nst-5-2-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-02-bi-mat-6dc28ab9.mp4","durationSec":1002.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-5-2-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-02-bi-mat-6dc28ab9.mp4","durationSec":1002.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4154b26127c4329e","etag":"e147d2f4a85676a6cc34d0683edae772","kichThuoc":105500671,"giay":1008,"goc":1795978772484,"noiDung":"1b3646b5129c2f31"},
       "parts": [
         {"t":0,"den":115.5,"ten":"Ôn nhanh · hôm nay · Mở đầu: bí mật là gì và ba đường thoát"},
         {"t":115.5,"den":232.21,"ten":"Thí nghiệm 1 (1/2): git nhớ mọi thứ"},
@@ -7302,7 +7302,7 @@
         {"t":988.49,"vi":"Bài sau, 5.3: ghi log trong Nest bằng Logger, log JSON có cấu trúc và pino — và nhớ đừng để bí mật lọt vào log. Hẹn gặp bạn."}
       ]
     },
-    "nst-5-3-logger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-03-logger-008f8147.mp4","durationSec":1253.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-5-3-logger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-03-logger-008f8147.mp4","durationSec":1253.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a5b4f64b55ad9ad5","etag":"eb37daf81c9233306643ca8f1311ece7","kichThuoc":132647897,"giay":1258,"goc":1795976769763,"noiDung":"d336ecaafaf934f6"},
       "parts": [
         {"t":0,"den":80.59,"ten":"Ôn nhanh · hôm nay · Mở đầu: log tra được lúc 2 giờ sáng"},
         {"t":80.59,"den":192.39,"ten":"Đời thường: nhật ký hàng hải"},
@@ -7458,7 +7458,7 @@
         {"t":1241.32,"vi":"Bài sau, 5.4: cấu trúc dự án lớn lên được, chia thư mục theo tính năng, module dùng chung và thư viện monorepo. Hẹn gặp bạn."}
       ]
     },
-    "nst-5-4-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-04-cau-truc-b3f105d5.mp4","durationSec":1030.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-5-4-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-04-cau-truc-b3f105d5.mp4","durationSec":1030.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"538a2b3bb232e160","etag":"3104602a573c8654b1af2fcecb730528","kichThuoc":106030415,"giay":1035,"goc":1795981713910,"noiDung":"1f5590803f30d434"},
       "parts": [
         {"t":0,"den":125.96,"ten":"Ôn nhanh · hôm nay"},
         {"t":125.96,"den":229.82,"ten":"Bố cục dự án khoá sau Mốc 5"},
@@ -7590,7 +7590,7 @@
         {"t":1015.91,"vi":"Bài sau, 5.5 — Lab: Một bản build, ba môi trường, nơi ta ghép toàn bộ cấu hình, bí mật và log của Chương 5. Hẹn gặp bạn."}
       ]
     },
-    "nst-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-05-lab-mot-ban-build-f2c5a9d1.mp4","durationSec":967.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-05-lab-mot-ban-build-f2c5a9d1.mp4","durationSec":967.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9e46a5b3c72d3bbb","etag":"3bb80c1cd7cd0c0d063b3b5ce930e80e","kichThuoc":99823424,"giay":973,"goc":1795976490464,"noiDung":"3816235c6d228501"},
       "parts": [
         {"t":0,"den":81.61,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.61,"den":200.88,"ten":"Đời thường: một mẫu máy bay, ba chế độ vận hành"},
@@ -7710,7 +7710,7 @@
         {"t":955.95,"vi":"Bài sau, 5.6: Mốc dự án 5, đưa toàn bộ cấu hình, log chuẩn và cấu trúc thư mục vào chính dự án của bạn. Hẹn gặp bạn."}
       ]
     },
-    "nst-5-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-06-moc-du-an-b64819e0.mp4","durationSec":972.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-5-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/05-cau-hinh-log/05-06-moc-du-an-b64819e0.mp4","durationSec":972.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f22cf77d3934ff8a","etag":"5cd55b42254915bd18c583c0b0495d00","kichThuoc":107466264,"giay":978,"goc":1795979881970,"noiDung":"cbc4d967ee495442"},
       "parts": [
         {"t":0,"den":126.49,"ten":"Ôn nhanh · hôm nay"},
         {"t":126.49,"den":230.25,"ten":"Kiến trúc: cây provider và dây chuyền request mới"},
@@ -7836,7 +7836,7 @@
         {"t":962.57,"vi":"Bài sau, 5.7 là Kiểm tra Chương 5, trước khi ta sang Chương 6 gắn cơ sở dữ liệu thật với Prisma. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-1-prisma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-01-prisma-008c1db2.mp4","durationSec":1165.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-6-1-prisma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-01-prisma-008c1db2.mp4","durationSec":1165.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"70781134af6d018d","etag":"c4cd41b90efcc12e3f026d6cb6a9f7ed","kichThuoc":119238124,"giay":1171,"goc":1795976327706,"noiDung":"fd50cbaad77897d2"},
       "parts": [
         {"t":0,"den":122.51,"ten":"Ôn nhanh · hôm nay"},
         {"t":122.51,"den":234.5,"ten":"Bước 0: bẫy cài phiên bản có thật ngày 24 tháng 11"},
@@ -7987,7 +7987,7 @@
         {"t":1152.69,"vi":"Bài sau, 6.2: Transaction xuyên service với interactive transaction và CLS để nhiều thao tác cùng thành công hoặc cùng lùi sạch. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-2-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-02-transaction-8899effb.mp4","durationSec":977.92,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-6-2-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-02-transaction-8899effb.mp4","durationSec":977.92,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d0cb400deea89e0c","etag":"7e2ab33f84009f927402704bd91f7d80","kichThuoc":115058852,"giay":983,"goc":1795977595447,"noiDung":"f2d64b1e03fdb080"},
       "parts": [
         {"t":0,"den":85.21,"ten":"Ôn nhanh · hôm nay"},
         {"t":85.2,"den":186.53,"ten":"Đời thường: tờ phiếu chuyển khoản & bối cảnh lỗi P2000"},
@@ -8110,7 +8110,7 @@
         {"t":965.24,"vi":"Bài sau, 6.3: TypeORM trong Nest với entity, repository, quan hệ và migration dành cho ai quen phong cách JPA. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-3-typeorm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-03-typeorm-0c9bf574.mp4","durationSec":1074.78,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-6-3-typeorm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-03-typeorm-0c9bf574.mp4","durationSec":1074.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"40019094f7f2bae0","etag":"4822d93b3338f3818cec570ae5cfbf33","kichThuoc":116640356,"giay":1080,"goc":1796025756057,"noiDung":"b88169efec182081"},
       "parts": [
         {"t":0,"den":84.12,"ten":"Ôn nhanh · hôm nay"},
         {"t":84.12,"den":192.74,"ten":"Đời thường: ông thợ sáng nào cũng đọc bản vẽ"},
@@ -8249,7 +8249,7 @@
         {"t":1062.68,"vi":"Bài sau, 6.4: xử lý lỗi cơ sở dữ liệu — trùng thành bốn trăm lẻ chín, không thấy bốn trăm lẻ bốn, và phân trang. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-4-loi-db-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-04-loi-db-phan-trang-6eb5fdef.mp4","durationSec":1052.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-6-4-loi-db-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-04-loi-db-phan-trang-6eb5fdef.mp4","durationSec":1052.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3c4f28255d78e05d","etag":"a9f56efcd6ff18e65f42d59de980ddce","kichThuoc":122589261,"giay":1058,"goc":1795980435696,"noiDung":"cb2cd8251a0dbf31"},
       "parts": [
         {"t":0,"den":84.18,"ten":"Ôn nhanh · hôm nay · Mở đầu: khi cơ sở dữ liệu nói không"},
         {"t":84.18,"den":181.4,"ten":"Đời thường: quầy bưu điện"},
@@ -8378,7 +8378,7 @@
         {"t":1041.94,"vi":"Bài sau, 6.5: không đặt trùng với ràng buộc, exclusion constraint và optimistic locking. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-5-chong-dat-trung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-05-chong-dat-trung-7de6ac5b.mp4","durationSec":1053.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-6-5-chong-dat-trung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-05-chong-dat-trung-7de6ac5b.mp4","durationSec":1053.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"70c18c7389206475","etag":"b619a131d0c03c7dfa4bc69f6bdc76b3","kichThuoc":114570028,"giay":1059,"goc":1795959464164,"noiDung":"45e361934888adeb"},
       "parts": [
         {"t":0,"den":87.71,"ten":"Ôn nhanh · hôm nay · Năm mươi sinh viên, một khung giờ"},
         {"t":87.71,"den":199.73,"ten":"Đời thường: hai người, một ghế cuối trên xe"},
@@ -8513,7 +8513,7 @@
         {"t":1038.79,"vi":"Bài sau, 6.6 — Lab: Lưu đặt phòng chịu được request đồng thời, ta sẽ lắp trọn filter ánh xạ lỗi 23P01 thành 409 BOOKING_CONFLICT. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-06-lab-dat-phong-0a3a80ee.mp4","durationSec":1106.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-6-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-06-lab-dat-phong-0a3a80ee.mp4","durationSec":1106.62,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fa56c17df462a3b6","etag":"89bfcde6289b2564de9c30a8c1fd139c","kichThuoc":118817212,"giay":1112,"goc":1795981319554,"noiDung":"15b3c5a1477514cf"},
       "parts": [
         {"t":0,"den":81.53,"ten":"Ôn nhanh · hôm nay · Mở đầu: 50 sinh viên cùng đặt một phòng"},
         {"t":81.53,"den":185.2,"ten":"Đời thường: sổ cái phòng lab và khoảng nửa mở"},
@@ -8651,7 +8651,7 @@
         {"t":1096.23,"vi":"Bài sau, 6.7: Mốc dự án sáu, đưa cơ sở dữ liệu thật vào dự án xuyên suốt của riêng bạn. Hẹn gặp bạn."}
       ]
     },
-    "nst-6-7-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-07-moc-du-an-c49d90f0.mp4","durationSec":1088.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-6-7-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/06-co-so-du-lieu/06-07-moc-du-an-c49d90f0.mp4","durationSec":1088.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a93b4ee562879a15","etag":"bd81981d32ac737dcfbf30532ba57c1a","kichThuoc":126682589,"giay":1094,"goc":1795978016851,"noiDung":"04b315814cee5006"},
       "parts": [
         {"t":0,"den":122.45,"ten":"Ôn nhanh · hôm nay · Mở đầu: dự án của bạn biết nhớ"},
         {"t":122.45,"den":219.1,"ten":"Lược đồ schema.prisma: Room và Booking"},
@@ -8790,7 +8790,7 @@
         {"t":1077.07,"vi":"Bài sau, 6.8: Kiểm tra Chương 6 để chốt toàn bộ kiến thức cơ sở dữ liệu trước khi sang xác thực JWT. Hẹn gặp bạn."}
       ]
     },
-    "nst-7-1-jwt-guard": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-01-jwt-guard-c14a965b.mp4","durationSec":1041.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-7-1-jwt-guard": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-01-jwt-guard-c14a965b.mp4","durationSec":1041.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f2eecbcf544f2d38","etag":"c5dadc9c8d71cb61aa1f224268024efd","kichThuoc":114036742,"giay":1047,"goc":1795981054711,"noiDung":"edf14140e52ccf43"},
       "parts": [
         {"t":0,"den":86.84,"ten":"Ôn nhanh · hôm nay"},
         {"t":86.84,"den":211.96,"ten":"Đời thường: vòng tay ở lễ hội âm nhạc"},
@@ -8919,7 +8919,7 @@
         {"t":1028.84,"vi":"Bài sau, 7.2: đăng ký và đăng nhập hoàn chỉnh với băm mật khẩu, cặp access token, refresh token và cơ chế đăng xuất. Hẹn gặp bạn."}
       ]
     },
-    "nst-7-2-dang-nhap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-02-dang-nhap-1ec7141f.mp4","durationSec":1115.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-7-2-dang-nhap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-02-dang-nhap-1ec7141f.mp4","durationSec":1115.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cb48100952dc5904","etag":"832269c564c2092a5ef6ad24f89f28b6","kichThuoc":116677815,"giay":1120,"goc":1795978409446,"noiDung":"f8ea11cedd1ba6ba"},
       "parts": [
         {"t":0,"den":89.08,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn route và sáu phép đo"},
         {"t":89.08,"den":208.68,"ten":"Đời thường: thẻ phòng khách sạn và quầy lễ tân"},
@@ -9054,7 +9054,7 @@
         {"t":1102.92,"vi":"Bài sau, 7.3: xác thực toàn cục với Public, phân quyền vai trò với RolesGuard và thêm tokenVersion để cắt phiên tức thì. Hẹn gặp bạn."}
       ]
     },
-    "nst-7-3-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-03-rbac-8371b946.mp4","durationSec":1042.43,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-7-3-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-03-rbac-8371b946.mp4","durationSec":1042.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98363b5de946b489","etag":"e80cff8874cf465c0195958ac3ec843c","kichThuoc":109604298,"giay":1048,"goc":1796141451425,"noiDung":"ee948545383b8e14"},
       "parts": [
         {"t":0,"den":82.63,"ten":"Ôn nhanh · hôm nay · Mở đầu: bạn là ai, rồi bạn được làm gì"},
         {"t":82.63,"den":192.93,"ten":"Đời thường: thẻ nhân viên và danh sách ra vào"},
@@ -9200,7 +9200,7 @@
         {"t":1039.45,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-7-4-so-huu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-04-so-huu-ff92ea12.mp4","durationSec":1049.66,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-7-4-so-huu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-04-so-huu-ff92ea12.mp4","durationSec":1049.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9918bb46131ece5e","etag":"497433520df00104e72041856f900a24","kichThuoc":110438060,"giay":1055,"goc":1796024010131,"noiDung":"83a28a82f47b4dbb"},
       "parts": [
         {"t":0,"den":87.14,"ten":"Ôn nhanh · hôm nay"},
         {"t":87.14,"den":187.1,"ten":"Đời thường: quầy gửi áo"},
@@ -9341,7 +9341,7 @@
         {"t":1046.51,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "nst-7-5-throttler-helmet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-05-throttler-helmet-fd104193.mp4","durationSec":1058.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-7-5-throttler-helmet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-05-throttler-helmet-fd104193.mp4","durationSec":1058.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"33a9a794f055fb68","etag":"af52882f6b5d4cbf5e43fe3a28af68b1","kichThuoc":107951978,"giay":1064,"goc":1795981285044,"noiDung":"3f99a19fd51de715"},
       "parts": [
         {"t":0,"den":114.67,"ten":"Ôn nhanh · hôm nay · Mở đầu: đếm đúng khó hơn chặn"},
         {"t":114.67,"den":223.43,"ten":"Mô phỏng 3D: lớp gia cố trong dây chuyền request"},
@@ -9487,7 +9487,7 @@
         {"t":1048.71,"vi":"Bài sau, 7.6: Lab phân quyền sinh viên, giảng viên và quản trị viên. Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "nst-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-06-lab-phan-quyen-edaba1e1.mp4","durationSec":1005.7,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-06-lab-phan-quyen-edaba1e1.mp4","durationSec":1005.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca0f91a974e0d22a","etag":"78ec62c5642bdc3f7daeb3466267e36d","kichThuoc":111817591,"giay":1011,"goc":1796044303348,"noiDung":"a425a85469af0424"},
       "parts": [
         {"t":0,"den":80.22,"ten":"Ôn nhanh · hôm nay · Mở đầu: lỗi trốn trong ô chưa ai test"},
         {"t":80.22,"den":188.51,"ten":"Đời thường: bảo vệ toà nhà phòng lab"},
@@ -9631,7 +9631,7 @@
         {"t":1002.73,"vi":"Hẹn gặp lại."}
       ]
     },
-    "nst-7-7-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-07-moc-du-an-ed6d15c1.mp4","durationSec":1016.4,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-7-7-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/07-xac-thuc-phan-quyen/07-07-moc-du-an-ed6d15c1.mp4","durationSec":1016.4,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4b2385303e3ebc13","etag":"5f88226decc70b010337d0ca080d5a0e","kichThuoc":121287652,"giay":1022,"goc":1795981576600,"noiDung":"6411715db8c3c3ca"},
       "parts": [
         {"t":0,"den":83.35,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.35,"den":179.8,"ten":"Tổng quan: những gì thay đổi từ Mốc 6 sang Mốc 7"},
@@ -9759,7 +9759,7 @@
         {"t":1005.48,"vi":"Bài sau, 7.8: Kiểm tra Chương 7 để chốt trọn kiến thức xác thực và phân quyền trước khi sang Chương 8 về kiểm thử. Hẹn gặp bạn."}
       ]
     },
-    "nst-8-1-unit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-01-test-don-vi-98eafe50.mp4","durationSec":997.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-8-1-unit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-01-test-don-vi-98eafe50.mp4","durationSec":997.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6927080f302bfc37","etag":"9bfc6a7448e7541229a589a7a86d5f16","kichThuoc":108242689,"giay":1003,"goc":1795978755287,"noiDung":"e139a77e7a889c75"},
       "parts": [
         {"t":0,"den":118.68,"ten":"Ôn nhanh · hôm nay"},
         {"t":118.67,"den":229.43,"ten":"Mô phỏng 3D: tráo phụ thuộc trong đồ thị DI"},
@@ -9883,7 +9883,7 @@
         {"t":986.26,"vi":"Bài sau, 8.2: test riêng guard, pipe, interceptor và filter trong dây chuyền request của Nest. Hẹn gặp bạn."}
       ]
     },
-    "nst-8-2-thanh-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-02-thanh-phan-59e4a4b4.mp4","durationSec":1065.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-8-2-thanh-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-02-thanh-phan-59e4a4b4.mp4","durationSec":1065.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"540d4ef32cd99d36","etag":"6c918d03d96b0f7b2fa322bcf1b19c4d","kichThuoc":142578251,"giay":1071,"goc":1795982223603,"noiDung":"ebcb499de8d6008e"},
       "parts": [
         {"t":0,"den":81.89,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.89,"den":187.9,"ten":"Đời thường & 3D: thử từng trạm trên dây chuyền"},
@@ -10014,7 +10014,7 @@
         {"t":1053.52,"vi":"Bài sau, 8.3: test e2e với supertest, dùng đúng cấu hình toàn cục như main.ts và kết nối PostgreSQL thật. Hẹn gặp bạn."}
       ]
     },
-    "nst-8-3-e2e": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-03-test-e2e-e60045ce.mp4","durationSec":1083.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-8-3-e2e": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-03-test-e2e-e60045ce.mp4","durationSec":1083.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"701bec2c9e21a504","etag":"b5a5340b2be1d1437ecb614365f1d82a","kichThuoc":119472959,"giay":1089,"goc":1795978818203,"noiDung":"6aeb761861566fcd"},
       "parts": [
         {"t":0,"den":111.61,"ten":"Ôn nhanh · hôm nay · Mở đầu: test đúng ứng dụng bạn giao"},
         {"t":111.61,"den":196.02,"ten":"Mô phỏng 3D: khoảng hở giữa main.ts và test"},
@@ -10153,7 +10153,7 @@
         {"t":1071.47,"vi":"Bài sau, 8.4: làm việc với Jest trên các dự án Nest 10 và 11 đang chạy, cùng cách chuyển qua lại giữa Jest và Vitest. Hẹn gặp bạn."}
       ]
     },
-    "nst-8-4-jest-du-an-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-04-jest-du-an-cu-13ee903c.mp4","durationSec":1155.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-8-4-jest-du-an-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-04-jest-du-an-cu-13ee903c.mp4","durationSec":1155.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a0cb33edcf038600","etag":"cfd83ba990af7556ae92c25817bbaa5f","kichThuoc":124989317,"giay":1161,"goc":1795982618986,"noiDung":"5a06222097624c67"},
       "parts": [
         {"t":0,"den":82.81,"ten":"Ôn nhanh · hôm nay · Mở đầu: hai thế giới, chung một lõi"},
         {"t":82.81,"den":183.48,"ten":"Đời thường: lái xe số sàn"},
@@ -10295,7 +10295,7 @@
         {"t":1144.04,"vi":"Bài sau, 8.5: bài thực hành tổng hợp phủ test cho module đặt lịch từ đơn vị, guard cho tới e2e. Hẹn gặp bạn."}
       ]
     },
-    "nst-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-05-lab-phu-test-dat-lich-12f5bdba.mp4","durationSec":951.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-05-lab-phu-test-dat-lich-12f5bdba.mp4","durationSec":951.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"19ef045905f6f874","etag":"61470c2ffd60d7d0ff6100a34bcbfe0b","kichThuoc":94799635,"giay":956,"goc":1795977259521,"noiDung":"ebddc9fb5f82d044"},
       "parts": [
         {"t":0,"den":121.95,"ten":"Ôn nhanh · hôm nay"},
         {"t":121.95,"den":229.35,"ten":"Tám đột biến cài vào module đặt lịch"},
@@ -10424,7 +10424,7 @@
         {"t":940.31,"vi":"Bài sau, 8.6: Mốc dự án 8, đưa kỹ thuật này vào viết test bắt lỗi thật cho chính dự án của bạn. Hẹn gặp bạn."}
       ]
     },
-    "nst-8-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-06-moc-du-an-dfcf1c20.mp4","durationSec":1070.3,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-8-6-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/08-kiem-thu/08-06-moc-du-an-dfcf1c20.mp4","durationSec":1070.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79ef6637c253b50b","etag":"86b612c643d71289b89f825badd557ff","kichThuoc":114332793,"giay":1076,"goc":1796046668985,"noiDung":"639171eaf28f94d9"},
       "parts": [
         {"t":0,"den":87.68,"ten":"Ôn nhanh · hôm nay · Mở đầu: để đề bài viết test"},
         {"t":87.68,"den":194.45,"ten":"Toàn cảnh thay đổi từ mốc 7 lên mốc 8"},
@@ -10579,7 +10579,7 @@
         {"t":1067.36,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-9-1-bullmq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-01-bullmq-ae610ffa.mp4","durationSec":1117.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-9-1-bullmq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-01-bullmq-ae610ffa.mp4","durationSec":1117.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"52aef24c312ef921","etag":"0cc95ede05d3d549864e3ac633133046","kichThuoc":109457045,"giay":1123,"goc":1795979284351,"noiDung":"73e6b9411c2fcd81"},
       "parts": [
         {"t":0,"den":82.93,"ten":"Ôn nhanh · hôm nay"},
         {"t":82.93,"den":195.78,"ten":"Đời thường: quầy nhận giặt ủi"},
@@ -10719,7 +10719,7 @@
         {"t":1104.85,"vi":"Bài sau, 9.2: hẹn giờ với @nestjs/schedule — cron, interval và cách chỉ chạy đúng một lần khi có nhiều bản ứng dụng. Hẹn gặp bạn."}
       ]
     },
-    "nst-9-2-schedule": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-02-schedule-77666990.mp4","durationSec":1094.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-9-2-schedule": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-02-schedule-77666990.mp4","durationSec":1094.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e86d8940408819f6","etag":"c995017314cefd365bad337d6ee09881","kichThuoc":120117216,"giay":1100,"goc":1795982589940,"noiDung":"fbd411a029a15bee"},
       "parts": [
         {"t":0,"den":125.26,"ten":"Ôn nhanh · hôm nay"},
         {"t":125.26,"den":243.66,"ten":"Ba decorator: Cron, Interval và Timeout"},
@@ -10854,7 +10854,7 @@
         {"t":1084.45,"vi":"Bài sau, 9.3: sự kiện với gói event-emitter để tách module gọn gàng trong cùng một ứng dụng. Hẹn gặp bạn."}
       ]
     },
-    "nst-9-3-events": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-03-events-5b10991c.mp4","durationSec":1110.92,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-9-3-events": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-03-events-5b10991c.mp4","durationSec":1110.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"73ecaea43dacb2ad","etag":"f236671d16b04391e9627b7f66f4d88c","kichThuoc":116875378,"giay":1116,"goc":1796044536337,"noiDung":"aa2baf453b1b6ee2"},
       "parts": [
         {"t":0,"den":80.6,"ten":"Ôn nhanh · hôm nay · Mở đầu: một nút duyệt, ba nơi cùng chờ"},
         {"t":80.6,"den":190.81,"ten":"Đời thường: loa phát thanh và bảng tin"},
@@ -11008,7 +11008,7 @@
         {"t":1107.93,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-9-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-04-lab-email-hang-doi-b6222ba7.mp4","durationSec":1125.94,"nguonCau":"srt","nguonPhan":"canh",
+    "nst-9-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-04-lab-email-hang-doi-b6222ba7.mp4","durationSec":1125.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"546a7b7270c2d529","etag":"d480db0a32ef625c6677a6b6b87063a6","kichThuoc":122942254,"giay":1131,"goc":1796614046164,"noiDung":"f9013f6ffb2fbff6"},
       "parts": [
         {"t":0,"den":94.63,"ten":"Ôn nhanh · hôm nay · Đề bài và sáu tiêu chí đạt"},
         {"t":94.63,"den":205.77,"ten":"Đời thường: quản lý phòng và bưu tá"},
@@ -11175,7 +11175,7 @@
         {"t":1122.62,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nst-9-5-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-05-moc-du-an-ef0a17a6.mp4","durationSec":1146.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nst-9-5-moc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-05-moc-du-an-ef0a17a6.mp4","durationSec":1146.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0bea87cd93f81679","etag":"f55c4cb9284e5b571e0979ab6e2f9391","kichThuoc":132197950,"giay":1152,"goc":1795959120410,"noiDung":"f0c24a9ad31ddc9c"},
       "parts": [
         {"t":0,"den":79.95,"ten":"Ôn nhanh · hôm nay"},
         {"t":79.95,"den":179.16,"ten":"Đời thường: quầy thu ngân, rổ đơn và cuốn sổ cái"},

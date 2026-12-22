@@ -13,11 +13,16 @@
  * ⚠️ Chỉ ghi khi URL video trong tệp KHỚP URL track đó đang gắn ở bài (`lesson_details.video_url_vi`). Lệch ⇒
  * video đã thay mà phụ đề chưa sinh lại (hoặc ngược lại: tệp sinh trước khi bản đồ track được seed) — ghi vào là
  * đem mốc của video này đi tua video kia. Báo ⚠ rồi bỏ qua; máy chủ còn kiểm lại lúc đọc.
+ *
+ * ⚠️ 22/12/2026: kiểm thêm DẤU VÂN TAY (`dauVan`, phu-de-van-tay.lib.mjs) với content/course-videos/_thoi-luong.json: tệp video ở
+ * cùng URL đã đổi, hoặc câu/mục lục bị sửa sau khi đóng dấu ⇒ không ghi. Mục chưa có dấu hoặc video chưa đo thì vẫn ghi như cũ.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { soatDauVan } from './phu-de-van-tay.lib.mjs';
+import { docBoDem } from './thoi-luong-video.lib.mjs';
 
 const isYouTube = (u) => /(?:youtube\.com|youtu\.be)/i.test(String(u ?? ''));
 
@@ -30,10 +35,11 @@ const demTu = (cues) => cues.reduce((n, c) => n + String(c?.vi ?? c?.en ?? '').s
 
 /**
  * @param {import('@prisma/client').PrismaClient} prisma
- * @param {{ dir?: string, apply?: boolean, log?: (s: string) => void }} [o]
+ * @param {{ dir?: string, thoiLuong?: string, apply?: boolean, log?: (s: string) => void }} [o]
  */
-export async function napPhuDeRieng(prisma, { dir = 'content/lesson-transcripts', apply = false, log = console.log } = {}) {
-  const tk = { tep: 0, muc: 0, ghi: 0, khongDoi: 0, khongCoBai: 0, lechUrl: 0, hong: 0 };
+export async function napPhuDeRieng(prisma, { dir = 'content/lesson-transcripts', thoiLuong = 'content/course-videos/_thoi-luong.json', apply = false, log = console.log } = {}) {
+  const tk = { tep: 0, muc: 0, ghi: 0, khongDoi: 0, khongCoBai: 0, lechUrl: 0, saiDau: 0, chuaDau: 0, hong: 0 };
+  const demVideo = docBoDem(thoiLuong);
   if (!existsSync(dir)) { log(` phụ đề video riêng: không có ${dir} — bỏ qua`); return tk; }
 
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
@@ -72,6 +78,9 @@ export async function napPhuDeRieng(prisma, { dir = 'content/lesson-transcripts'
         log(`  ⚠ ${tep.courseSlug}/${slug}: URL video ${track} của bài khác URL trong tệp — bỏ qua (sinh lại phụ đề / seed lại track video)`);
         continue;
       }
+      const dau = soatDauVan(m, demVideo);
+      if (dau.chan) { tk.saiDau++; log(`  ⚠ ${tep.courseSlug}/${slug}: phụ đề không đúng phiên bản video — ${dau.lyDo} — không nạp`); continue; }
+      if (dau.loai !== 'dung') tk.chuaDau++;
       const parts = Array.isArray(m.parts) ? m.parts : [];
       const vanTay = vanTayMuc({ ...m, parts });
       if (vanTayCu.get(`${b.id}/${track}`) === vanTay) { tk.khongDoi++; continue; }
@@ -92,7 +101,7 @@ export async function napPhuDeRieng(prisma, { dir = 'content/lesson-transcripts'
     log(`  · ${tep.courseSlug}: ${lessons.length} bài trong tệp · ${apply ? 'ghi' : 'sẽ ghi'} ${ghiTep}`);
   }
   log(` phụ đề video riêng: ${tk.tep} tệp · ${tk.muc} bài · ${apply ? 'ghi' : 'sẽ ghi'} ${tk.ghi} · không đổi ${tk.khongDoi}`
-    + ` · lệch URL ${tk.lechUrl} · không có bài ${tk.khongCoBai} · hỏng ${tk.hong}`);
+    + ` · lệch URL ${tk.lechUrl} · sai phiên bản ${tk.saiDau} · chưa đủ dấu ${tk.chuaDau} · không có bài ${tk.khongCoBai} · hỏng ${tk.hong}`);
   return tk;
 }
 

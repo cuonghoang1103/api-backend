@@ -2,7 +2,7 @@
   "courseSlug": "api-design",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "api-0-1-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-03-http-ban-that-su-can-184ef9d3.mp4","durationSec":770.16,"nguonCau":"srt","nguonPhan":"canh",
+    "api-0-1-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-03-http-ban-that-su-can-184ef9d3.mp4","durationSec":770.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d3640178c5693af","etag":"98984adc3e49768ced8be2b02fd316f6","kichThuoc":112970647,"giay":775,"goc":1796191860703,"noiDung":"c1e64679195a84f1"},
       "parts": [
         {"t":0,"den":106.82,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":106.82,"den":191.4,"ten":"Slide: lá thư và thư trả lời"},
@@ -144,7 +144,7 @@
         {"t":761.05,"vi":"Bài sau: công cụ, gồm curl chuyên sâu, HTTPie, Postman và Bruno."}
       ]
     },
-    "api-0-2-bo-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-04-cong-cu-curl-httpie-postman-bruno-3d4e1052.mp4","durationSec":623.49,"nguonCau":"srt","nguonPhan":"canh",
+    "api-0-2-bo-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-04-cong-cu-curl-httpie-postman-bruno-3d4e1052.mp4","durationSec":623.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e29acb853f4d9c7a","etag":"b8ba45459a06b65f2aa936f4a18c24dd","kichThuoc":91419948,"giay":629,"goc":1796191977717,"noiDung":"7d2dddd77e3050cd"},
       "parts": [
         {"t":0,"den":93.87,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":93.87,"den":186.17,"ten":"Mười cờ curl · curl --json"},
@@ -257,7 +257,7 @@
         {"t":614.89,"vi":"Bài sau, bài 0.3, ta dựng khung LabFlow API để chĩa mọi công cụ này vào."}
       ]
     },
-    "api-0-3-du-an-labflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-05-dung-khung-labflow-api-c10aa5af.mp4","durationSec":735.83,"nguonCau":"srt","nguonPhan":"canh",
+    "api-0-3-du-an-labflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-05-dung-khung-labflow-api-c10aa5af.mp4","durationSec":735.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"faff9180e1aa5831","etag":"3ea53182de1538eef59af5ef2cef6e72","kichThuoc":107614326,"giay":741,"goc":1796192062773,"noiDung":"1e2fd592b59d116f"},
       "parts": [
         {"t":0,"den":96.4,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":96.4,"den":185.18,"ten":"Bước 2: tạo dự án, cài Express 5"},
@@ -392,7 +392,7 @@
         {"t":727.1,"vi":"Tiếp theo là quiz Mục 0, rồi Chương 1 biến các endpoint này thành một thiết kế tài nguyên thật sự."}
       ]
     },
-    "api-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-01-bat-dau-api-la-gi-5a434035.mp4","durationSec":953.09,"nguonCau":"srt","nguonPhan":"canh",
+    "api-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-01-bat-dau-api-la-gi-5a434035.mp4","durationSec":953.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a648a904d82ff9c","etag":"86369159d15b9c2bd46fd7713eb7fc3b","kichThuoc":133681334,"giay":958,"goc":1796192274397,"noiDung":"18fa0f95e0b40fab"},
       "parts": [
         {"t":0,"den":96.74,"ten":"Chào bạn · khoá API Design · Bìa · bốn câu hỏi"},
         {"t":96.74,"den":219.21,"ten":"Mô phỏng: đi ăn nhà hàng · Slide: ví dụ nhà hàng"},
@@ -565,7 +565,7 @@
         {"t":944.88,"vi":"Bài sau: những sự cố API có thật, và một kế hoạch học giúp bạn không bỏ cuộc."}
       ]
     },
-    "api-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-02-bat-dau-khi-api-hong-f5abb806.mp4","durationSec":804.54,"nguonCau":"srt","nguonPhan":"canh",
+    "api-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/00-vi-sao-thiet-ke-api/00-02-bat-dau-khi-api-hong-f5abb806.mp4","durationSec":804.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1b3f0a4cc61d9337","etag":"36e26e71333da4124a237f6fb71435dc","kichThuoc":117379429,"giay":810,"goc":1796192109593,"noiDung":"310cbfad30554f57"},
       "parts": [
         {"t":0,"den":88.5,"ten":"Ôn nhanh · hôm nay · Bìa · ba phần của bài"},
         {"t":88.5,"den":165.91,"ten":"USPS 2018: đăng nhập là xem được tất cả"},
@@ -715,7 +715,7 @@
         {"t":795.23,"vi":"Bài sau, bài 0.1, ta mở một request và response HTTP trần ra và đọc từng dòng."}
       ]
     },
-    "api-1-1-tai-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-01-mo-hinh-hoa-tai-nguyen-c3dbfc2a.mp4","durationSec":696.45,"nguonCau":"srt","nguonPhan":"canh",
+    "api-1-1-tai-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-01-mo-hinh-hoa-tai-nguyen-c3dbfc2a.mp4","durationSec":696.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2232dae4028ea72d","etag":"f8e8aec0c0a4de0d863a62025f35fbcc","kichThuoc":104124305,"giay":702,"goc":1796192094356,"noiDung":"f8e38ea2a0eb37ac"},
       "parts": [
         {"t":0,"den":101.01,"ten":"Ôn Mục 0 · vào Chương 1 · Bài này bạn mang về gì"},
         {"t":101.01,"den":200.14,"ten":"Slide: hành động thành vật · Bộ sưu tập và phần tử"},
@@ -835,7 +835,7 @@
         {"t":687.54,"vi":"Bài sau: phương thức nào cho việc nào, và những lời hứa tên là safe và idempotent."}
       ]
     },
-    "api-1-2-phuong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-02-phuong-thuc-va-cam-ket-c48dc819.mp4","durationSec":765.52,"nguonCau":"srt","nguonPhan":"canh",
+    "api-1-2-phuong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-02-phuong-thuc-va-cam-ket-c48dc819.mp4","durationSec":765.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6aa9c4e2c0d05983","etag":"9470d5d11120c271ba755baf5fa23d02","kichThuoc":117316422,"giay":771,"goc":1796192135454,"noiDung":"2af698aec9ebd560"},
       "parts": [
         {"t":0,"den":101.46,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":101.46,"den":178.22,"ten":"Slide: bấm hai lần · Hai lời hứa trong chuẩn HTTP"},
@@ -974,7 +974,7 @@
         {"t":759.54,"vi":"Bài sau: những mã trạng thái thật sự có ý nghĩa."}
       ]
     },
-    "api-1-3-status": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-03-ma-trang-thai-co-y-nghia-9bf6ec0f.mp4","durationSec":766.13,"nguonCau":"srt","nguonPhan":"canh",
+    "api-1-3-status": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-03-ma-trang-thai-co-y-nghia-9bf6ec0f.mp4","durationSec":766.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"151564fc897b843d","etag":"9ae269a239c3a316c3290a377599cc84","kichThuoc":110136264,"giay":771,"goc":1796192041676,"noiDung":"9a24f89a884a729e"},
       "parts": [
         {"t":0,"den":115.16,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":115.16,"den":216.14,"ten":"Slide: văn phòng lab · Mô phỏng: chọn mã 4xx trong mười giây"},
@@ -1108,7 +1108,7 @@
         {"t":758.03,"vi":"Bài sau: đặt tên, kiểu chữ, ngày giờ, tiền và id."}
       ]
     },
-    "api-1-4-dat-ten": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-04-dat-ten-kieu-chu-nhat-quan-c2ef4d3e.mp4","durationSec":697.32,"nguonCau":"srt","nguonPhan":"canh",
+    "api-1-4-dat-ten": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-04-dat-ten-kieu-chu-nhat-quan-c2ef4d3e.mp4","durationSec":697.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d15f9c8f88d6501","etag":"b0226f5c5d728b924c733f5f889503c8","kichThuoc":104985085,"giay":703,"goc":1796192083827,"noiDung":"7eaa7bf0ae3bcc0a"},
       "parts": [
         {"t":0,"den":109.82,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":109.82,"den":224.52,"ten":"Slide: ba cách viết · Mỗi chỗ một kiểu chữ"},
@@ -1237,7 +1237,7 @@
         {"t":690.12,"vi":"Tiếp theo là lab của chương: thiết kế và dựng tài nguyên báo hỏng thiết bị."}
       ]
     },
-    "api-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-05-lab-1-bao-hong-thiet-bi-72e65a7a.mp4","durationSec":472.59,"nguonCau":"srt","nguonPhan":"canh",
+    "api-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/01-tai-nguyen-phuong-thuc/01-05-lab-1-bao-hong-thiet-bi-72e65a7a.mp4","durationSec":472.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2c9d42d750f7dc81","etag":"3b42871093e1aee19e915d9ec35bf787","kichThuoc":62349399,"giay":478,"goc":1796191824422,"noiDung":"bd609c97db62c0b5"},
       "parts": [
         {"t":0,"den":81.52,"ten":"Ôn Chương 1 · vào lab · Yêu cầu từ quản lý lab"},
         {"t":81.52,"den":185.94,"ten":"Mô phỏng: điền bảng thiết kế"},
@@ -1323,7 +1323,7 @@
         {"t":463.64,"vi":"Tiếp theo là bài kiểm tra Chương 1, rồi Chương 2: lỗi, kiểm dữ liệu và phản hồi."}
       ]
     },
-    "api-10-1-hang-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-01-api-bat-dong-bo-202-c641ec99.mp4","durationSec":455.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-10-1-hang-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-01-api-bat-dong-bo-202-c641ec99.mp4","durationSec":455.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f38f160ca1b8eac2","etag":"2a5737b3f7807c26b45e04a4c41e9ecb","kichThuoc":62270743,"giay":461,"goc":1795614627510,"noiDung":"fc66a6c8a6a06a77"},
       "parts": [
         {"t":0,"den":82.15,"ten":"Ôn nhanh · hôm nay · Chờ bên trong một request"},
         {"t":82.15,"den":179.93,"ten":"Mô phỏng: ba bên cùng giữ một kết nối"},
@@ -1383,7 +1383,7 @@
         {"t":445.5,"vi":"Tiếp theo, bài 10.2: khởi động lại API, giết worker, việc thật sự chạy ở đâu."}
       ]
     },
-    "api-10-1-worker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-02-hang-doi-va-worker-40d64605.mp4","durationSec":448.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-10-1-worker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-02-hang-doi-va-worker-40d64605.mp4","durationSec":448.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7330e67378457f93","etag":"9f1cedb41a884fce75e729f4a6d09fff","kichThuoc":59399675,"giay":454,"goc":1795614693029,"noiDung":"500d519100b0aeee"},
       "parts": [
         {"t":0,"den":92.43,"ten":"Ôn nhanh · hôm nay · Lời hứa chết cùng tiến trình"},
         {"t":92.43,"den":182.81,"ten":"Chạy thật: khởi động lại là mất"},
@@ -1444,7 +1444,7 @@
         {"t":442.03,"vi":"Tiếp theo, bài 10.3: hợp đồng sự kiện mà các đội khác đọc."}
       ]
     },
-    "api-10-2-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-03-hop-dong-su-kien-2f9a0d70.mp4","durationSec":427.68,"nguonCau":"srt","nguonPhan":"canh",
+    "api-10-2-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-03-hop-dong-su-kien-2f9a0d70.mp4","durationSec":427.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"76ed991e088c117d","etag":"8c1c3defe413f5ea17e59b5abbe6104f","kichThuoc":63086217,"giay":433,"goc":1796191795006,"noiDung":"6a0aa803a281bac3"},
       "parts": [
         {"t":0,"den":137.65,"ten":"Ôn nhanh · hôm nay · Một sự kiện, và hợp đồng của nó"},
         {"t":137.65,"den":222.43,"ten":"Mỏng hay dày, và đổi một sự kiện · Mô phỏng: ít nhất một lần"},
@@ -1510,7 +1510,7 @@
         {"t":418.64,"vi":"Tiếp theo, bài 10.4: đẩy sự kiện lên màn hình bằng polling, SSE hay WebSocket."}
       ]
     },
-    "api-10-3-realtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-04-polling-sse-websocket-18e04ab2.mp4","durationSec":439.07,"nguonCau":"srt","nguonPhan":"canh",
+    "api-10-3-realtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-04-polling-sse-websocket-18e04ab2.mp4","durationSec":439.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"29caa2769103ef67","etag":"c813bef8a84d79140514977ae041bde5","kichThuoc":59304668,"giay":444,"goc":1796193756720,"noiDung":"95a25951402fc06d"},
       "parts": [
         {"t":0,"den":101.42,"ten":"Ôn nhanh · hôm nay · Bốn client, cùng ba mươi sự kiện"},
         {"t":101.42,"den":209.14,"ten":"Chạy thật: bốn client, và một giờ yên lặng"},
@@ -1580,7 +1580,7 @@
         {"t":431.47,"vi":"Tiếp theo, bài 10.5: webhook, đẩy sự kiện tới server của người khác."}
       ]
     },
-    "api-10-4-nhan-webhook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-06-webhook-ben-nhan-6ba9bc5a.mp4","durationSec":506.43,"nguonCau":"srt","nguonPhan":"canh",
+    "api-10-4-nhan-webhook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-06-webhook-ben-nhan-6ba9bc5a.mp4","durationSec":506.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"090081f48cffbd8a","etag":"e178569294eae171bfc412d352efaa0a","kichThuoc":71531390,"giay":512,"goc":1796192317569,"noiDung":"2c6c43f84201c535"},
       "parts": [
         {"t":0,"den":81.95,"ten":"Ôn nhanh · hôm nay · Năm bước của bên nhận"},
         {"t":81.95,"den":169.67,"ten":"Chạy thật: parse rồi stringify lại"},
@@ -1670,7 +1670,7 @@
         {"t":498.02,"vi":"Tiếp theo, Lab 10: báo cáo sử dụng chạy nền, có webhook báo xong."}
       ]
     },
-    "api-10-4-webhook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-05-webhook-ben-gui-f92b4766.mp4","durationSec":420.32,"nguonCau":"srt","nguonPhan":"canh",
+    "api-10-4-webhook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-05-webhook-ben-gui-f92b4766.mp4","durationSec":420.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bb9b0af56ce2fa87","etag":"35e26b8a1ab93d575f3043979cc6f082","kichThuoc":61436614,"giay":426,"goc":1796194175980,"noiDung":"0a9acb05b87f0ec5"},
       "parts": [
         {"t":0,"den":141.51,"ten":"Ôn nhanh · hôm nay · Đăng ký: một URL là một bề mặt tấn công"},
         {"t":141.51,"den":222.85,"ten":"Từ một sự kiện tới một POST có chữ ký"},
@@ -1738,7 +1738,7 @@
         {"t":412.94,"vi":"Tiếp theo, bài 10.6: phía bên kia, nhận webhook an toàn."}
       ]
     },
-    "api-10-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-07-lab-10-bao-cao-viec-nen-f5ea8796.mp4","durationSec":415.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-10-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/10-bat-dong-bo-thoi-gian-thuc/10-07-lab-10-bao-cao-viec-nen-f5ea8796.mp4","durationSec":415.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1ac483644f137285","etag":"9a6ed78fc4eb5479fbd6fe5ba84f712b","kichThuoc":51230775,"giay":421,"goc":1795614462639,"noiDung":"eb04af78fc693eba"},
       "parts": [
         {"t":0,"den":81.9,"ten":"Ôn Chương 10 · vào lab · Điểm xuất phát và bảy nhiệm vụ"},
         {"t":81.9,"den":157.46,"ten":"Chạy thật: điểm xuất phát · Mô phỏng: làm mẫu một dòng"},
@@ -1795,7 +1795,7 @@
         {"t":406.81,"vi":"Mở Code Lab ngay dưới video để luyện thêm. Tiếp theo: bài kiểm tra Chương 10."}
       ]
     },
-    "api-11-1-khung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-01-khung-phong-van-2f3f0bbd.mp4","durationSec":420.34,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-1-khung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-01-khung-phong-van-2f3f0bbd.mp4","durationSec":420.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"864136d657f31ccd","etag":"3494e3a43eb2d0377b296f3ed1416074","kichThuoc":51767272,"giay":426,"goc":1796192349977,"noiDung":"77fa262c95e3d5df"},
       "parts": [
         {"t":0,"den":82.89,"ten":"Ôn nhanh · hôm nay · Người phỏng vấn thật ra chấm gì"},
         {"t":82.89,"den":189.07,"ten":"Kế hoạch 45 phút · Mô phỏng: bảng trắng có gì"},
@@ -1869,7 +1869,7 @@
         {"t":413.77,"vi":"Tiếp theo, bài 11.2: phỏng vấn rút gọn đường dẫn."}
       ]
     },
-    "api-11-2-chuyen-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-03-rut-gon-link-2-ae2dca18.mp4","durationSec":382.41,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-2-chuyen-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-03-rut-gon-link-2-ae2dca18.mp4","durationSec":382.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e1c8723de35557b7","etag":"bc30ca4f3b186b4ed26119cb449ede67","kichThuoc":49872804,"giay":388,"goc":1796192300591,"noiDung":"262ab011f53ab369"},
       "parts": [
         {"t":0,"den":112.04,"ten":"Ôn nhanh · hôm nay · Mô phỏng: trình duyệt được phép nhớ gì"},
         {"t":112.04,"den":191.1,"ten":"301 hay 302? Năm lượt bấm, hai trình duyệt"},
@@ -1936,7 +1936,7 @@
         {"t":377.99,"vi":"Tiếp theo, bài 11.4."}
       ]
     },
-    "api-11-2-rut-gon-link": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-02-rut-gon-link-1-1f1ec654.mp4","durationSec":416.61,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-2-rut-gon-link": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-02-rut-gon-link-1-1f1ec654.mp4","durationSec":416.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a08264ea9073e8fd","etag":"7358112df1e7fec458a079c219328dec","kichThuoc":58382255,"giay":422,"goc":1796192323238,"noiDung":"f244ee0c71ce53b5"},
       "parts": [
         {"t":0,"den":110.49,"ten":"Ôn nhanh · hôm nay · Năm phút đầu"},
         {"t":110.49,"den":203.81,"ten":"Chạy thật: mỗi dòng là một quyết định"},
@@ -2009,7 +2009,7 @@
         {"t":412.15,"vi":"Tiếp theo, bài 11.3."}
       ]
     },
-    "api-11-3-chat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-05-chat-adb59b30.mp4","durationSec":300.91,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-3-chat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-05-chat-adb59b30.mp4","durationSec":300.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1d6920f7dc1eb5c7","etag":"8892e900b588c4463a0945141ee98e52","kichThuoc":38997656,"giay":306,"goc":1796192399207,"noiDung":"4c1191ee12796d57"},
       "parts": [
         {"t":0,"den":84.74,"ten":"Ôn nhanh · hôm nay · Gửi qua HTTP, nhận qua socket"},
         {"t":84.74,"den":158.21,"ten":"Chạy thật: điện thoại gửi hai lần"},
@@ -2067,7 +2067,7 @@
         {"t":295.79,"vi":"Tiếp theo, bài 11.6."}
       ]
     },
-    "api-11-3-feed-chat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-04-news-feed-d306a084.mp4","durationSec":321.67,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-3-feed-chat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-04-news-feed-d306a084.mp4","durationSec":321.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"418054dbad740378","etag":"05bae8520d4ba0dc53620ded27b1dc07","kichThuoc":41719412,"giay":327,"goc":1796192377405,"noiDung":"9c0c350c6a1a2756"},
       "parts": [
         {"t":0,"den":92.52,"ten":"Ôn nhanh · hôm nay · Làm rõ, rồi hợp đồng"},
         {"t":92.52,"den":164.6,"ten":"Chạy thật: đẩy, kéo, lai · Đẩy và kéo, đo được"},
@@ -2129,7 +2129,7 @@
         {"t":316.64,"vi":"Tiếp theo, bài 11.5."}
       ]
     },
-    "api-11-4-dat-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-06-dat-lich-ef783534.mp4","durationSec":324.73,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-4-dat-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-06-dat-lich-ef783534.mp4","durationSec":324.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"64e78a19a1ef3761","etag":"5839baca4316a761714f748d5d96d9f2","kichThuoc":45538047,"giay":330,"goc":1796192411503,"noiDung":"51c8ddaa8b5c2a1c"},
       "parts": [
         {"t":0,"den":92.87,"ten":"Ôn nhanh · hôm nay · Mang bằng chứng, không mang tính năng"},
         {"t":92.87,"den":159.52,"ten":"Chạy thật: bốn cách xử lý"},
@@ -2191,7 +2191,7 @@
         {"t":320.81,"vi":"Tiếp theo, Lab 11."}
       ]
     },
-    "api-11-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-07-lab-11-phong-van-thu-35967d5f.mp4","durationSec":374.57,"nguonCau":"srt","nguonPhan":"canh",
+    "api-11-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/11-phong-van-system-design/11-07-lab-11-phong-van-thu-35967d5f.mp4","durationSec":374.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a25db7d22528370","etag":"8b9b5b43372706fe0e27e3b5f7e9f75e","kichThuoc":43510802,"giay":380,"goc":1796192474584,"noiDung":"43062687a27e0878"},
       "parts": [
         {"t":0,"den":91.87,"ten":"Ôn Chương 11 · vào lab"},
         {"t":91.87,"den":170.82,"ten":"Kịch bản của người phỏng vấn"},
@@ -2261,7 +2261,7 @@
         {"t":366.11,"vi":"Tiếp theo: bài kiểm tra Chương 11, rồi Chương 12, dự án cuối khoá."}
       ]
     },
-    "api-12-1-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-01-ke-hoach-du-an-a45d492e.mp4","durationSec":387.32,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-1-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-01-ke-hoach-du-an-a45d492e.mp4","durationSec":387.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b50a922cc6a5a12c","etag":"31d555a7bb2383abdf1f97db2aa91ffe","kichThuoc":53599512,"giay":393,"goc":1796192527157,"noiDung":"9158743d8d9196f9"},
       "parts": [
         {"t":0,"den":116.29,"ten":"Ôn nhanh · hôm nay · Học xong Chương 12 bạn làm được"},
         {"t":116.29,"den":219.77,"ten":"Kiểm kê: mọi thứ còn trong RAM"},
@@ -2325,7 +2325,7 @@
         {"t":382.88,"vi":"Tiếp theo, bài 12.2."}
       ]
     },
-    "api-12-11-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-02-migration-f8f739c4.mp4","durationSec":374.33,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-11-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-02-migration-f8f739c4.mp4","durationSec":374.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"876b40509d6f69c7","etag":"2cf492be4644e1161fd734af4361464d","kichThuoc":49501401,"giay":380,"goc":1796192506451,"noiDung":"542980bdb61f7ae5"},
       "parts": [
         {"t":0,"den":118.38,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bộ chạy migration"},
         {"t":118.38,"den":217.92,"ten":"Chạy, rồi chạy lại"},
@@ -2396,7 +2396,7 @@
         {"t":369.89,"vi":"Tiếp theo, bài 12.3."}
       ]
     },
-    "api-12-2-xay-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-03-dung-tren-postgresql-2715da6d.mp4","durationSec":394.21,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-2-xay-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-03-dung-tren-postgresql-2715da6d.mp4","durationSec":394.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"059d803a97ac950d","etag":"caa4c406da34ec47636c0804661a1953","kichThuoc":56918555,"giay":399,"goc":1796192559223,"noiDung":"0c429499bd5548e0"},
       "parts": [
         {"t":0,"den":109.07,"ten":"Ôn nhanh · hôm nay · Một giao diện, hai kho, cùng bộ test"},
         {"t":109.07,"den":196.87,"ten":"Bảy pool thành một, có kích thước"},
@@ -2469,7 +2469,7 @@
         {"t":389.77,"vi":"Tiếp theo, bài 12.4."}
       ]
     },
-    "api-12-3-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-05-cache-outbox-hang-doi-7349bab2.mp4","durationSec":371.79,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-3-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-05-cache-outbox-hang-doi-7349bab2.mp4","durationSec":371.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72bdeaa1e82dcedc","etag":"9329e1dfc6f1dd5adf63882968a1c66c","kichThuoc":47616590,"giay":377,"goc":1796192718746,"noiDung":"9a8c79bb409ffdd0"},
       "parts": [
         {"t":0,"den":87.22,"ten":"Ôn nhanh · hôm nay · Chạy thật: cache cho danh sách phòng"},
         {"t":87.22,"den":193.98,"ten":"Mô phỏng: có sự kiện khi và chỉ khi có lượt đặt"},
@@ -2532,7 +2532,7 @@
         {"t":367.2,"vi":"Tiếp theo, bài 12.6."}
       ]
     },
-    "api-12-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-09-cau-chuyen-phong-van-3317246e.mp4","durationSec":311.13,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-09-cau-chuyen-phong-van-3317246e.mp4","durationSec":311.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c039f466ed871ec1","etag":"b732cfd0354baf0855df8121fad128a3","kichThuoc":40353322,"giay":316,"goc":1796192728679,"noiDung":"2ffc90dcd78e11cf"},
       "parts": [
         {"t":0,"den":68.02,"ten":"Ôn nhanh · hôm nay"},
         {"t":68.02,"den":151.89,"ten":"Chạy thật: kích thước sản phẩm, đếm chứ không ước"},
@@ -2595,7 +2595,7 @@
         {"t":305.85,"vi":"Tiếp theo, bài cuối: học tiếp gì."}
       ]
     },
-    "api-12-5-chia-se": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-04-hai-instance-mot-su-that-3d1ed27c.mp4","durationSec":387.83,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-5-chia-se": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-04-hai-instance-mot-su-that-3d1ed27c.mp4","durationSec":387.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"02a7e63b191b8d3a","etag":"abd36f6b5f2c6e8cd69e83831b926d5e","kichThuoc":54064632,"giay":393,"goc":1796192715013,"noiDung":"e935a5a747bb5fa1"},
       "parts": [
         {"t":0,"den":80.45,"ten":"Ôn nhanh · hôm nay"},
         {"t":80.45,"den":156.51,"ten":"Các phép thử của 12.1, trên PostgreSQL + Redis"},
@@ -2662,7 +2662,7 @@
         {"t":383.42,"vi":"Tiếp theo, bài 12.5."}
       ]
     },
-    "api-12-6-do-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-06-do-tai-lai-7f699845.mp4","durationSec":347.27,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-6-do-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-06-do-tai-lai-7f699845.mp4","durationSec":347.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e9695ef47da0971b","etag":"a7115f1946e1e0c6350718c094418847","kichThuoc":42995357,"giay":353,"goc":1796192721320,"noiDung":"c4ae5f535c785f5d"},
       "parts": [
         {"t":0,"den":77.14,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một phép so công bằng"},
         {"t":77.14,"den":162.51,"ten":"Chạy thật: một kết quả thô, trước và sau"},
@@ -2723,7 +2723,7 @@
         {"t":342.88,"vi":"Tiếp theo, bài 12.7."}
       ]
     },
-    "api-12-7-trien-khai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-07-checklist-trien-khai-19fb4385.mp4","durationSec":405.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-12-7-trien-khai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-07-checklist-trien-khai-19fb4385.mp4","durationSec":405.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f899c5dc06d220b5","etag":"8d0fcac3cdcd726530c84ab809d8b5fc","kichThuoc":53487323,"giay":411,"goc":1795614413248,"noiDung":"94b5bb7865d4e9de"},
       "parts": [
         {"t":0,"den":96.3,"ten":"Ôn nhanh · hôm nay · Bảy mục, và mục đầu tiên đo được"},
         {"t":96.3,"den":173.04,"ten":"Health không phải readiness · Mô phỏng: tắt êm theo thứ tự"},
@@ -2778,7 +2778,7 @@
         {"t":397.74,"vi":"Mở Code Lab ngay dưới video để luyện thêm. Tiếp theo, Lab 12."}
       ]
     },
-    "api-12-8-hoc-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-10-hoc-tiep-gi-7b1c1df7.mp4","durationSec":236.78,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-8-hoc-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-10-hoc-tiep-gi-7b1c1df7.mp4","durationSec":236.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b9ea58be7c18cad1","etag":"f018d85c8b139f3333e3984cae0c41bf","kichThuoc":30718543,"giay":242,"goc":1796192705597,"noiDung":"67ea60fd5be8ead1"},
       "parts": [
         {"t":0,"den":79.04,"ten":"Ôn nhanh · hôm nay · Bạn làm được gì"},
         {"t":79.04,"den":140.77,"ten":"Mô phỏng: ba con đường · Ba con đường cho ba tháng tới"},
@@ -2819,7 +2819,7 @@
         {"t":229.72,"vi":"Mở Code Lab ngay dưới video để luyện thêm, rồi làm bài thi cuối khoá."}
       ]
     },
-    "api-12-9-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-08-lab-12-bao-hong-postgresql-b22c2c0a.mp4","durationSec":362.5,"nguonCau":"srt","nguonPhan":"canh",
+    "api-12-9-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/12-du-an-cuoi-khoa/12-08-lab-12-bao-hong-postgresql-b22c2c0a.mp4","durationSec":362.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"037560d117695472","etag":"05bfbcefd59f860cfa0d656ae573ac11","kichThuoc":41904495,"giay":368,"goc":1796192804286,"noiDung":"e277731c28ae59f1"},
       "parts": [
         {"t":0,"den":93.68,"ten":"Ôn Chương 12 · vào lab"},
         {"t":93.68,"den":167.43,"ten":"Bản khởi đầu được không điểm · Ba việc"},
@@ -2885,7 +2885,7 @@
         {"t":355.43,"vi":"Tiếp theo: rà soát, tài liệu, và câu chuyện phỏng vấn."}
       ]
     },
-    "api-2-1-problem-details": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-01-problem-details-mot-dinh-dang-loi-5d0e5b04.mp4","durationSec":944.31,"nguonCau":"srt","nguonPhan":"canh",
+    "api-2-1-problem-details": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-01-problem-details-mot-dinh-dang-loi-5d0e5b04.mp4","durationSec":944.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa99e8a083a97e68","etag":"37213388d860a6a8bda620e22bb70281","kichThuoc":149096886,"giay":950,"goc":1796193633563,"noiDung":"ee024c4380837fd4"},
       "parts": [
         {"t":0,"den":123.04,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":123.04,"den":199.62,"ten":"Slide: bộ mã chung · Chạy thật: lỗi 413 hoá 500"},
@@ -3039,7 +3039,7 @@
         {"t":937.17,"vi":"Bài sau, 2.2: sáu request lẽ ra không bao giờ được chạy."}
       ]
     },
-    "api-2-2-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-02-kiem-du-lieu-vao-ngay-cua-7ec047ae.mp4","durationSec":1009.5,"nguonCau":"srt","nguonPhan":"canh",
+    "api-2-2-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-02-kiem-du-lieu-vao-ngay-cua-7ec047ae.mp4","durationSec":1009.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8dc0f5db2b9c0b28","etag":"c48e4a0aa6a51c25d395e9d1d4899162","kichThuoc":153593701,"giay":1015,"goc":1796193703791,"noiDung":"6df984a874fde6bd"},
       "parts": [
         {"t":0,"den":129.43,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":129.43,"den":221.46,"ten":"Slide: cửa toà nhà lab · Chạy thật: tấn công thiết bị"},
@@ -3211,7 +3211,7 @@
         {"t":1002.29,"vi":"Bài sau, 2.3: cái gì đi ra trong các response thành công."}
       ]
     },
-    "api-2-3-envelope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-03-hinh-dang-phan-hoi-420fb93f.mp4","durationSec":756.63,"nguonCau":"srt","nguonPhan":"canh",
+    "api-2-3-envelope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-03-hinh-dang-phan-hoi-420fb93f.mp4","durationSec":756.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"93badebb962ac2c2","etag":"9e9f74b6d36670dcf9e4d28e81fbe205","kichThuoc":117813245,"giay":762,"goc":1796193433234,"noiDung":"c453ee253966e39d"},
       "parts": [
         {"t":0,"den":124.9,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":124.9,"den":224.64,"ten":"Slide: hoá đơn và sổ cái · Chạy thật: GET /me rò rỉ"},
@@ -3333,7 +3333,7 @@
         {"t":749.2,"vi":"Bài sau, 2.4: lỗi cho ứng dụng song ngữ, và chữ tiếng Việt."}
       ]
     },
-    "api-2-4-i18n": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-04-loi-cho-ung-dung-song-ngu-c0b434f8.mp4","durationSec":812.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-2-4-i18n": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-04-loi-cho-ung-dung-song-ngu-c0b434f8.mp4","durationSec":812.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"19125e6150ae837f","etag":"0f76bf3ab5e2d1d146cb813e2db3a6bf","kichThuoc":127471531,"giay":817,"goc":1795616419992,"noiDung":"611b5aea6172d92b"},
       "parts": [
         {"t":0,"den":104.84,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":104.84,"den":202.25,"ten":"Cái gì được dịch · Hai nơi để dịch"},
@@ -3436,7 +3436,7 @@
         {"t":804.34,"vi":"Bài sau là Lab 2: dùng mọi thứ của chương này trên tính năng báo hỏng thiết bị."}
       ]
     },
-    "api-2-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-05-lab-2-bao-hong-phien-ban-2-591a6fc0.mp4","durationSec":528.52,"nguonCau":"srt","nguonPhan":"canh",
+    "api-2-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/02-loi-kiem-du-lieu-phan-hoi/02-05-lab-2-bao-hong-phien-ban-2-591a6fc0.mp4","durationSec":528.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be215b24f77c5869","etag":"86cae36b4ec9c6aa104617ed02e14a2c","kichThuoc":74834833,"giay":534,"goc":1796193137989,"noiDung":"2e13e173d04da638"},
       "parts": [
         {"t":0,"den":86.08,"ten":"Ôn Chương 2 · vào lab · Yêu cầu"},
         {"t":86.08,"den":199.34,"ten":"Mô phỏng: điền bảng thiết kế"},
@@ -3531,7 +3531,7 @@
         {"t":520.31,"vi":"Tiếp theo là bài kiểm tra Chương 2, rồi Chương 3: danh sách lớn và phân trang."}
       ]
     },
-    "api-3-1-offset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-01-phan-trang-offset-c088e8a7.mp4","durationSec":606.68,"nguonCau":"srt","nguonPhan":"canh",
+    "api-3-1-offset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-01-phan-trang-offset-c088e8a7.mp4","durationSec":606.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b33f0e16550f4eb3","etag":"bfe526f21537fc173bf7fff6c84a7a31","kichThuoc":90677889,"giay":612,"goc":1796193286245,"noiDung":"f2db8a66fa3eaa96"},
       "parts": [
         {"t":0,"den":111.9,"ten":"Ôn Chương 2 · vào Chương 3 · Bài này bạn mang về gì"},
         {"t":111.9,"den":213.26,"ten":"Slide: vé gọi số · Dữ liệu mẫu cố định"},
@@ -3643,7 +3643,7 @@
         {"t":598.1,"vi":"Bài sau, 3.2: phục vụ đúng trang sâu đó trong chưa tới một phần mười mili giây."}
       ]
     },
-    "api-3-2-cursor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-02-phan-trang-con-tro-ef402b28.mp4","durationSec":564.72,"nguonCau":"srt","nguonPhan":"canh",
+    "api-3-2-cursor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-02-phan-trang-con-tro-ef402b28.mp4","durationSec":564.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7cdcb621277e44ab","etag":"35dd533a4bd394c9dc218e3cf21e7ec9","kichThuoc":77948285,"giay":570,"goc":1796193267557,"noiDung":"96cd69d3cda2f3cd"},
       "parts": [
         {"t":0,"den":96.13,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":96.13,"den":182.01,"ten":"Slide: dấu trang · paging.js: mã hoá, giải mã, so sánh"},
@@ -3743,7 +3743,7 @@
         {"t":556.63,"vi":"Bài sau, 3.3: thêm bộ lọc, và con trỏ thuộc về đúng truy vấn của nó."}
       ]
     },
-    "api-3-3-loc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-03-tham-so-loc-va-tim-kiem-7ee3cc9b.mp4","durationSec":603.06,"nguonCau":"srt","nguonPhan":"canh",
+    "api-3-3-loc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-03-tham-so-loc-va-tim-kiem-7ee3cc9b.mp4","durationSec":603.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a8e7a3f7a751c555","etag":"a0015cc34bdee792ac827e9fb83624a5","kichThuoc":84886005,"giay":608,"goc":1796193471045,"noiDung":"449870839253f27a"},
       "parts": [
         {"t":0,"den":108.1,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":108.1,"den":202.47,"ten":"Mô phỏng: khoảng chồng lên · Schema"},
@@ -3843,7 +3843,7 @@
         {"t":594.26,"vi":"Bài sau, 3.4: sắp xếp, trường rút gọn, include, và vấn đề N cộng một."}
       ]
     },
-    "api-3-4-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-04-sap-xep-chon-truong-nhung-quan-he-270faedf.mp4","durationSec":524.46,"nguonCau":"srt","nguonPhan":"canh",
+    "api-3-4-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-04-sap-xep-chon-truong-nhung-quan-he-270faedf.mp4","durationSec":524.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5e292c5ba29086d8","etag":"23acb51e71c3f7403de18a79b72011d3","kichThuoc":74852421,"giay":530,"goc":1796193363481,"noiDung":"dedab9c51aceb083"},
       "parts": [
         {"t":0,"den":102.58,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":102.58,"den":196.75,"ten":"Chạy thật: sort và con trỏ của nó · Slide: sort và con trỏ"},
@@ -3934,7 +3934,7 @@
         {"t":518.7,"vi":"Tiếp theo là Lab 3: danh sách bảo trì."}
       ]
     },
-    "api-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-05-lab-3-danh-sach-bao-tri-f427dcdd.mp4","durationSec":480.98,"nguonCau":"srt","nguonPhan":"canh",
+    "api-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/03-danh-sach-phan-trang-loc-sap-xep/03-05-lab-3-danh-sach-bao-tri-f427dcdd.mp4","durationSec":480.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d1b71b3fc824d70a","etag":"6c56e305a5b72e9d0998e13542f40b71","kichThuoc":70865569,"giay":486,"goc":1796193304708,"noiDung":"8b41029bac222b9c"},
       "parts": [
         {"t":0,"den":84.71,"ten":"Ôn Chương 3 · vào lab · Yêu cầu"},
         {"t":84.71,"den":182.57,"ten":"Mô phỏng: điền bảng thiết kế · Phần A: thiết kế trước"},
@@ -4017,7 +4017,7 @@
         {"t":473.02,"vi":"Tiếp theo là bài kiểm tra Chương 3, rồi Chương 4: phiên bản và tiến hoá."}
       ]
     },
-    "api-4-1-thay-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-01-thay-doi-pha-vo-va-khong-pha-vo-757481d5.mp4","durationSec":623.83,"nguonCau":"srt","nguonPhan":"canh",
+    "api-4-1-thay-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-01-thay-doi-pha-vo-va-khong-pha-vo-757481d5.mp4","durationSec":623.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ef7e0eeaf6f85b1","etag":"6e6efeadcc6ff8abdeacbd6f77f77ac2","kichThuoc":88873205,"giay":629,"goc":1796193525029,"noiDung":"674e2f0605060d78"},
       "parts": [
         {"t":0,"den":81.76,"ten":"Ôn Chương 3 · vào Chương 4 · Bài này bạn mang về gì"},
         {"t":81.76,"den":177.2,"ten":"Thời khoá biểu trên cửa · Client không bao giờ cập nhật"},
@@ -4123,7 +4123,7 @@
         {"t":615.6,"vi":"Tiếp theo, bài 4.2: phục vụ v1 và v2 từ một bộ route."}
       ]
     },
-    "api-4-2-chien-luoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-02-chien-luoc-danh-phien-ban-107e83a7.mp4","durationSec":618.47,"nguonCau":"srt","nguonPhan":"canh",
+    "api-4-2-chien-luoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-02-chien-luoc-danh-phien-ban-107e83a7.mp4","durationSec":618.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8aca9e1975c8da1","etag":"985000833ab110b5df227944ffcee031","kichThuoc":91598390,"giay":624,"goc":1796193570173,"noiDung":"cd09968446a595fb"},
       "parts": [
         {"t":0,"den":111.66,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":111.66,"den":208.54,"ten":"Bốn chỗ đặt phiên bản · Stripe và lựa chọn của LabFlow"},
@@ -4229,7 +4229,7 @@
         {"t":612.38,"vi":"Tiếp theo, bài 4.3: khai tử các đường cũ."}
       ]
     },
-    "api-4-3-deprecation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-03-khai-tu-co-bao-truoc-9ea83a22.mp4","durationSec":643.91,"nguonCau":"srt","nguonPhan":"canh",
+    "api-4-3-deprecation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-03-khai-tu-co-bao-truoc-9ea83a22.mp4","durationSec":643.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"332bdd20f3b7e57a","etag":"f4db2f2673273873a0fceced24c5f7a9","kichThuoc":86705183,"giay":649,"goc":1796193612520,"noiDung":"71a269984980b09e"},
       "parts": [
         {"t":0,"den":98.66,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":98.66,"den":198.6,"ten":"Mô phỏng: đồng hồ khai tử · Hai header"},
@@ -4338,7 +4338,7 @@
         {"t":636.22,"vi":"Tiếp theo, bài 4.4: client di động và desktop không chịu cập nhật."}
       ]
     },
-    "api-4-4-app-di-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-04-client-khong-chiu-cap-nhat-5fe990b5.mp4","durationSec":627.32,"nguonCau":"srt","nguonPhan":"canh",
+    "api-4-4-app-di-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-04-client-khong-chiu-cap-nhat-5fe990b5.mp4","durationSec":627.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f13b0ab8c1f36705","etag":"238e85b53fffd34804a4b294554cf996","kichThuoc":89126540,"giay":633,"goc":1796193831357,"noiDung":"a313791a285ac02b"},
       "parts": [
         {"t":0,"den":105.16,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":105.16,"den":201.81,"ten":"Thế giới API của bạn sống · Công cụ 2: cấu hình từ xa"},
@@ -4452,7 +4452,7 @@
         {"t":621.36,"vi":"Tiếp theo là Lab 4: thiết bị, phiên bản hai."}
       ]
     },
-    "api-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-05-lab-4-thiet-bi-phien-ban-2-42b2a3c7.mp4","durationSec":513.66,"nguonCau":"srt","nguonPhan":"canh",
+    "api-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/04-versioning-tien-hoa-api/04-05-lab-4-thiet-bi-phien-ban-2-42b2a3c7.mp4","durationSec":513.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1494453125fd90f3","etag":"45d6d0248df7b63240ef1b664f69f2ed","kichThuoc":75816291,"giay":519,"goc":1796193889719,"noiDung":"1a14f9fb5b25f46a"},
       "parts": [
         {"t":0,"den":101.37,"ten":"Ôn Chương 4 · vào lab · Yêu cầu"},
         {"t":101.37,"den":203.87,"ten":"Mô phỏng: điền bảng thiết kế · Phần A: thiết kế trước"},
@@ -4535,7 +4535,7 @@
         {"t":505.42,"vi":"Tiếp theo là bài kiểm tra Chương 4, rồi Chương 5: tin cậy, idempotency và thử lại."}
       ]
     },
-    "api-5-1-idempotency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-01-idempotency-key-cho-post-a660304b.mp4","durationSec":534.65,"nguonCau":"srt","nguonPhan":"canh",
+    "api-5-1-idempotency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-01-idempotency-key-cho-post-a660304b.mp4","durationSec":534.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e2603c29c4647a43","etag":"c0b547247c131bdc188aee0c310e6cda","kichThuoc":73570590,"giay":540,"goc":1796193951243,"noiDung":"5ff71e8f3c088e1d"},
       "parts": [
         {"t":0,"den":105.06,"ten":"Ôn Chương 4 · vào Chương 5 · Bài này bạn mang về gì"},
         {"t":105.06,"den":209.12,"ten":"Vì sao chỉ POST cần thứ này · Công tắc làm mất câu trả lời"},
@@ -4634,7 +4634,7 @@
         {"t":527.33,"vi":"Tiếp theo, bài 5.2: khi nào và bao lâu một lần thì thử lại."}
       ]
     },
-    "api-5-2-retry": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-02-thu-lai-lui-dan-timeout-de6628f2.mp4","durationSec":527.11,"nguonCau":"srt","nguonPhan":"canh",
+    "api-5-2-retry": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-02-thu-lai-lui-dan-timeout-de6628f2.mp4","durationSec":527.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6c85e82c167b9323","etag":"f8b0847867e9b7bafd764935df2d75e8","kichThuoc":70302115,"giay":532,"goc":1796193916793,"noiDung":"1294b568d83b3dea"},
       "parts": [
         {"t":0,"den":89.14,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba đám đông sau một sự cố"},
         {"t":89.14,"den":187.47,"ten":"Ba luật trước khi viết mã · Hàm client"},
@@ -4731,7 +4731,7 @@
         {"t":519.49,"vi":"Tiếp theo, bài 5.3: khi client không lịch sự, giới hạn tần suất."}
       ]
     },
-    "api-5-3-rate-limit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-03-gioi-han-tan-suat-va-han-muc-a421013b.mp4","durationSec":486.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-5-3-rate-limit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-03-gioi-han-tan-suat-va-han-muc-a421013b.mp4","durationSec":486.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"53047ab0da3588cb","etag":"dc6664479e88f41b8374e51786709ef1","kichThuoc":68101950,"giay":492,"goc":1795614703927,"noiDung":"845befb0e1b68822"},
       "parts": [
         {"t":0,"den":103.19,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":103.19,"den":186.27,"ten":"Xô token · Chạy thật: theo người dùng"},
@@ -4797,7 +4797,7 @@
         {"t":479.85,"vi":"Tiếp theo, bài 5.4: hai người cùng sửa một thiết bị."}
       ]
     },
-    "api-5-4-dong-thoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-04-dong-thoi-khoa-lac-quan-etag-d8b9dd05.mp4","durationSec":474.39,"nguonCau":"srt","nguonPhan":"canh",
+    "api-5-4-dong-thoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-04-dong-thoi-khoa-lac-quan-etag-d8b9dd05.mp4","durationSec":474.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b3c6183715d4a33d","etag":"5f13446935a216e57c6c3cf6d4dfb922","kichThuoc":65872796,"giay":480,"goc":1796193972713,"noiDung":"568b7d14a78d092d"},
       "parts": [
         {"t":0,"den":112.16,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":112.16,"den":197.9,"ten":"Chạy thật: hai cửa sổ, không bảo vệ · Slide: mất cập nhật"},
@@ -4887,7 +4887,7 @@
         {"t":468.35,"vi":"Tiếp theo là Lab 5: báo hỏng sống sót dưới tầng hầm."}
       ]
     },
-    "api-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-05-lab-5-bao-hong-tang-ham-ec3bd8d2.mp4","durationSec":407.82,"nguonCau":"srt","nguonPhan":"canh",
+    "api-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/05-tin-cay-idempotency-thu-lai/05-05-lab-5-bao-hong-tang-ham-ec3bd8d2.mp4","durationSec":407.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef7d63709fa1a559","etag":"072692bd04fbd67ee2a4aa5b1cf65420","kichThuoc":48979997,"giay":413,"goc":1796193867201,"noiDung":"33011d37e15ec395"},
       "parts": [
         {"t":0,"den":81.97,"ten":"Ôn Chương 5 · vào lab · Yêu cầu"},
         {"t":81.97,"den":191.92,"ten":"Mô phỏng: điền bảng thiết kế · Phần A và Phần B"},
@@ -4958,7 +4958,7 @@
         {"t":399.91,"vi":"Tiếp theo là bài kiểm tra Chương 5, rồi Chương 6: bảo mật cho API."}
       ]
     },
-    "api-6-1-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-01-xac-thuc-session-jwt-api-key-2aca47d1.mp4","durationSec":649.7,"nguonCau":"srt","nguonPhan":"canh",
+    "api-6-1-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-01-xac-thuc-session-jwt-api-key-2aca47d1.mp4","durationSec":649.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f183f7cae363b3a2","etag":"62632e693a5c668d743426cfcf84edc1","kichThuoc":92516187,"giay":655,"goc":1796194286536,"noiDung":"709c125e7fa20291"},
       "parts": [
         {"t":0,"den":80.91,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":80.91,"den":185.08,"ten":"Mô phỏng: mổ JWT ba phần · Bốn cách nói tôi là ai"},
@@ -5065,7 +5065,7 @@
         {"t":643.13,"vi":"Tiếp theo, bài 6.2: ai được đụng vào bản ghi nào."}
       ]
     },
-    "api-6-2-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-02-phan-quyen-bola-4dbc4c69.mp4","durationSec":532.68,"nguonCau":"srt","nguonPhan":"canh",
+    "api-6-2-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-02-phan-quyen-bola-4dbc4c69.mp4","durationSec":532.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"62bc009c9f1db94b","etag":"f46cec30cf6cd147ff437d688626492a","kichThuoc":71721466,"giay":538,"goc":1796194180073,"noiDung":"d95accd252ad85f8"},
       "parts": [
         {"t":0,"den":118.04,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":118.04,"den":219.15,"ten":"Ba tầng \"tôi có được không?\" · Biên nhận viết nhanh"},
@@ -5168,7 +5168,7 @@
         {"t":524.28,"vi":"Tiếp theo, bài 6.3: cả mười rủi ro OWASP API thành một bộ kiểm tự động."}
       ]
     },
-    "api-6-3-owasp-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-03-owasp-api-top-10-7415c935.mp4","durationSec":606.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-6-3-owasp-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-03-owasp-api-top-10-7415c935.mp4","durationSec":606.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e86f05fc8a9c77f7","etag":"fc395ae1010b17f3066e11558d250f4d","kichThuoc":87687457,"giay":611,"goc":1795615238052,"noiDung":"4784b0ac1c0024ba"},
       "parts": [
         {"t":0,"den":81.01,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":81.01,"den":210.34,"ten":"Mô phỏng: mười rủi ro trên đường đi của request"},
@@ -5245,7 +5245,7 @@
         {"t":597.48,"vi":"Tiếp theo, bài 6.4: CORS và CSRF, đo trong một trình duyệt thật."}
       ]
     },
-    "api-6-4-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-04-cors-csrf-trinh-duyet-8978ad5b.mp4","durationSec":605.98,"nguonCau":"srt","nguonPhan":"canh",
+    "api-6-4-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-04-cors-csrf-trinh-duyet-8978ad5b.mp4","durationSec":605.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a5e4389fe9ccfb6","etag":"b2b645a4e78008dbd54dce1ed5514c76","kichThuoc":82610529,"giay":611,"goc":1796194264027,"noiDung":"7b1909ee14b29b89"},
       "parts": [
         {"t":0,"den":137.36,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":137.36,"den":226.28,"ten":"Origin và chính sách cùng nguồn"},
@@ -5346,7 +5346,7 @@
         {"t":597.61,"vi":"Tiếp theo là Lab 6: soát bảo mật LabFlow, tìm ra, chứng minh, và vá lại."}
       ]
     },
-    "api-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-05-lab-6-soat-bao-mat-eb26a83f.mp4","durationSec":473.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/06-bao-mat-api/06-05-lab-6-soat-bao-mat-eb26a83f.mp4","durationSec":473.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"728e59b1cb8ae6be","etag":"0ac9c4958344bed1e0d60c0407ee7ad2","kichThuoc":54036093,"giay":478,"goc":1795614745892,"noiDung":"2f92129b6c64b152"},
       "parts": [
         {"t":0,"den":101.15,"ten":"Ôn Chương 6 · vào lab · Những gì đang bị bật"},
         {"t":101.14,"den":222.87,"ten":"Chạy thật: điểm xuất phát · Mô phỏng: điền FINDINGS"},
@@ -5410,7 +5410,7 @@
         {"t":465.07,"vi":"Tiếp theo là bài kiểm tra Chương 6, rồi Chương 7: tài liệu và hợp đồng."}
       ]
     },
-    "api-7-1-kiem-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-02-kiem-hop-dong-e5d17483.mp4","durationSec":539.09,"nguonCau":"srt","nguonPhan":"canh",
+    "api-7-1-kiem-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-02-kiem-hop-dong-e5d17483.mp4","durationSec":539.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c562b6502a07d3d9","etag":"432ed961d408c2482b9a7f8675ab8c75","kichThuoc":72619413,"giay":544,"goc":1796194262437,"noiDung":"d97d2dcde1bed4c6"},
       "parts": [
         {"t":0,"den":123.11,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":123.11,"den":202.02,"ten":"Vì sao tài liệu bị lệch · Bộ kiểm"},
@@ -5508,7 +5508,7 @@
         {"t":530.09,"vi":"Tiếp theo, bài 7.3: sinh tài liệu, client có kiểu và bộ validate từ cùng một tệp."}
       ]
     },
-    "api-7-1-openapi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-01-viet-openapi-3-1-a99e89e5.mp4","durationSec":604.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-7-1-openapi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-01-viet-openapi-3-1-a99e89e5.mp4","durationSec":604.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"043f6ec29e7d9d70","etag":"9f3117fe37c294fa50e17221aa595f35","kichThuoc":82301204,"giay":609,"goc":1795615464382,"noiDung":"cc4d166469062da1"},
       "parts": [
         {"t":0,"den":90.71,"ten":"Ôn nhanh · hôm nay · Học xong Chương 7"},
         {"t":90.71,"den":206.1,"ten":"Mô phỏng: hợp đồng như bản vẽ nhà · OpenAPI trong một hình"},
@@ -5583,7 +5583,7 @@
         {"t":596.12,"vi":"Tiếp theo, bài 7.2: một tài liệu hợp lệ vẫn có thể nói sai về server."}
       ]
     },
-    "api-7-2-sinh-code": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-03-sinh-docs-client-validator-9ada3991.mp4","durationSec":593.96,"nguonCau":"srt","nguonPhan":"canh",
+    "api-7-2-sinh-code": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-03-sinh-docs-client-validator-9ada3991.mp4","durationSec":593.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"29e0a767d51d41ce","etag":"82cb19e2e4e36b7333c898940d38226b","kichThuoc":73390568,"giay":599,"goc":1796194322067,"noiDung":"1d12bb43475d4b3b"},
       "parts": [
         {"t":0,"den":86.27,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một tệp, ba sản phẩm"},
         {"t":86.27,"den":171.32,"ten":"Một tệp, ba sản phẩm · Tài liệu do server công bố"},
@@ -5683,7 +5683,7 @@
         {"t":584.79,"vi":"Tiếp theo, bài 7.4: thiết kế trước, mock, luật phong cách và cổng chặn thay đổi phá vỡ."}
       ]
     },
-    "api-7-3-design-first": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-04-design-first-mock-cong-chan-5dc4f1e7.mp4","durationSec":603.09,"nguonCau":"srt","nguonPhan":"canh",
+    "api-7-3-design-first": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-04-design-first-mock-cong-chan-5dc4f1e7.mp4","durationSec":603.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3aba2c3bd2b6e273","etag":"3139be129b5e7dfbb62804b2f5c306dc","kichThuoc":81127266,"giay":608,"goc":1796194382735,"noiDung":"af116c5cc673616b"},
       "parts": [
         {"t":0,"den":93.51,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai con đường"},
         {"t":93.51,"den":172.86,"ten":"Hai cách có hợp đồng · Code-first: Zod xuất ra gì"},
@@ -5789,7 +5789,7 @@
         {"t":594.43,"vi":"Tiếp theo, bài 7.5: GraphQL và gRPC, đo trên cùng dữ liệu."}
       ]
     },
-    "api-7-4-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-05-graphql-va-grpc-4263eabc.mp4","durationSec":590.17,"nguonCau":"srt","nguonPhan":"canh",
+    "api-7-4-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-05-graphql-va-grpc-4263eabc.mp4","durationSec":590.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9681f8719914bd51","etag":"94f22157f4bea69a3a990c08076b7533","kichThuoc":78171160,"giay":595,"goc":1796196260318,"noiDung":"10305beff5743c05"},
       "parts": [
         {"t":0,"den":94.38,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đếm lượt đi-về và byte"},
         {"t":94.38,"den":183.88,"ten":"Ba cách phục vụ cùng dữ liệu"},
@@ -5886,7 +5886,7 @@
         {"t":582.73,"vi":"Tiếp theo là Lab 7: hàng chờ thiết kế trước, từ hợp đồng tới mã chạy thật."}
       ]
     },
-    "api-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-06-lab-7-hang-cho-thiet-ke-truoc-6df63600.mp4","durationSec":505.93,"nguonCau":"srt","nguonPhan":"canh",
+    "api-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/07-tai-lieu-hop-dong/07-06-lab-7-hang-cho-thiet-ke-truoc-6df63600.mp4","durationSec":505.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"44343ec43796f42e","etag":"5ad3ba69cbe73a26ac8c8adc27a9331d","kichThuoc":60159672,"giay":511,"goc":1796194372820,"noiDung":"08afb6d5abb977cc"},
       "parts": [
         {"t":0,"den":86.86,"ten":"Ôn Chương 7 · vào lab · Yêu cầu của khoa"},
         {"t":86.86,"den":169.6,"ten":"Mô phỏng: bốn chặng, bốn cổng"},
@@ -5971,7 +5971,7 @@
         {"t":498.34,"vi":"Tiếp theo là bài kiểm tra Chương 7, rồi Chương 8: tư duy hệ thống."}
       ]
     },
-    "api-8-1-so-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-01-ngan-sach-do-tre-75547de1.mp4","durationSec":586.44,"nguonCau":"srt","nguonPhan":"canh",
+    "api-8-1-so-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-01-ngan-sach-do-tre-75547de1.mp4","durationSec":586.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"67176bf675209d56","etag":"d053c28ee272bac01428ab4c64f20dc5","kichThuoc":78747602,"giay":592,"goc":1796194533558,"noiDung":"38c4b525f6ef9308"},
       "parts": [
         {"t":0,"den":92.5,"ten":"Ôn nhanh · hôm nay · Học xong Chương 8"},
         {"t":92.5,"den":177.53,"ten":"Một request, nhiều chặng"},
@@ -6069,7 +6069,7 @@
         {"t":578.13,"vi":"Tiếp theo, bài 8.2: bài test tải lúc bảy giờ sáng, và nút thắt nó tìm ra."}
       ]
     },
-    "api-8-2-mot-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-02-test-tai-nut-that-c04c5031.mp4","durationSec":478.55,"nguonCau":"srt","nguonPhan":"canh",
+    "api-8-2-mot-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-02-test-tai-nut-that-c04c5031.mp4","durationSec":478.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"acf843b1dd1303a2","etag":"b6019370146d5afb0d84c12c1ed727a5","kichThuoc":67498271,"giay":484,"goc":1796194443569,"noiDung":"41861e07993b5b1e"},
       "parts": [
         {"t":0,"den":104.99,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":104.99,"den":196.71,"ten":"Chạy thật: autocannon · Bài test bảy giờ"},
@@ -6155,7 +6155,7 @@
         {"t":469.9,"vi":"Tiếp theo, bài 8.3: chậm do thiết kế, kích thước payload, chọn trường và nén."}
       ]
     },
-    "api-8-2-payload": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-03-payload-truong-nen-f784d176.mp4","durationSec":468.07,"nguonCau":"srt","nguonPhan":"canh",
+    "api-8-2-payload": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-03-payload-truong-nen-f784d176.mp4","durationSec":468.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bb27acb3151c05bf","etag":"9a5af9d0721a13689ae9bcb5f9870030","kichThuoc":64630123,"giay":473,"goc":1796194486829,"noiDung":"c45a621497942610"},
       "parts": [
         {"t":0,"den":105.74,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":105.74,"den":189.96,"ten":"Câu trả lời của LabFlow to cỡ nào?"},
@@ -6238,7 +6238,7 @@
         {"t":459.33,"vi":"Tiếp theo, bài 8.4: hai bản LabFlow sau một bộ cân bằng tải, và bốn thứ hỏng."}
       ]
     },
-    "api-8-3-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-04-mo-rong-ngang-6f2c1e87.mp4","durationSec":514.58,"nguonCau":"srt","nguonPhan":"canh",
+    "api-8-3-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-04-mo-rong-ngang-6f2c1e87.mp4","durationSec":514.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1f815da8104a741","etag":"b611bb31227d00c92e85598dbf137b87","kichThuoc":73860362,"giay":520,"goc":1796194540056,"noiDung":"56cd22e2ed6b8b79"},
       "parts": [
         {"t":0,"den":108.58,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":108.58,"den":194.11,"ten":"Hai bản sau một bộ cân bằng tải · Chạy thật: bốn thứ hỏng"},
@@ -6326,7 +6326,7 @@
         {"t":505.57,"vi":"Tiếp theo, bài 8.5: SLO, ngân sách lỗi, và quá tải thì từ chối thế nào."}
       ]
     },
-    "api-8-4-kha-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-05-slo-ngan-sach-loi-bo-bot-tai-1263fd05.mp4","durationSec":535.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-8-4-kha-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-05-slo-ngan-sach-loi-bo-bot-tai-1263fd05.mp4","durationSec":535.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7036ed2264069146","etag":"02cb9a786466bc2dd85ece7525f596bc","kichThuoc":70380274,"giay":540,"goc":1795614812196,"noiDung":"a0d28ebefe293f80"},
       "parts": [
         {"t":0,"den":99.61,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":99.61,"den":187.2,"ten":"SLI, SLO, SLA · Chạy thật: ngân sách và một phép dò"},
@@ -6395,7 +6395,7 @@
         {"t":527.74,"vi":"Tiếp theo, bài 8.6: cơ sở dữ liệu sập, suy giảm có chủ đích."}
       ]
     },
-    "api-8-4-suy-giam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-06-suy-giam-co-chu-dich-readiness-e43a72fe.mp4","durationSec":565.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "api-8-4-suy-giam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-06-suy-giam-co-chu-dich-readiness-e43a72fe.mp4","durationSec":565.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ddcfe272f49cca0e","etag":"ce666aa5bf63b98109b9dea8b99d8561","kichThuoc":79094420,"giay":571,"goc":1795615732345,"noiDung":"ca8ded3aafc85c61"},
       "parts": [
         {"t":0,"den":110.18,"ten":"Ôn nhanh · hôm nay · Bài này bạn mang về gì"},
         {"t":110.18,"den":206.67,"ten":"Quyết định theo từng endpoint"},
@@ -6473,7 +6473,7 @@
         {"t":556.03,"vi":"Tiếp theo, Lab 8: một báo cáo làm LabFlow đứng hình. Đo, sửa, và viết vào hợp đồng."}
       ]
     },
-    "api-8-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-07-lab-8-bao-cao-dung-phong-e7d00343.mp4","durationSec":464.55,"nguonCau":"srt","nguonPhan":"canh",
+    "api-8-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/08-tu-duy-he-thong/08-07-lab-8-bao-cao-dung-phong-e7d00343.mp4","durationSec":464.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb537ec121b2e722","etag":"5fcbaeb6193661187ff132651b2f63aa","kichThuoc":61877684,"giay":470,"goc":1796194460806,"noiDung":"6dbeffae26df810b"},
       "parts": [
         {"t":0,"den":82.65,"ten":"Ôn Chương 8 · vào lab · Câu chuyện và sáu nhiệm vụ"},
         {"t":82.65,"den":173.96,"ten":"Bản khởi đầu: đúng, và chậm · Chạy thật: điểm xuất phát"},
@@ -6559,7 +6559,7 @@
         {"t":456.33,"vi":"Tiếp theo, bài kiểm tra Chương 8, rồi Chương 9: dữ liệu khi lớn lên."}
       ]
     },
-    "api-9-1-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-01-cache-http-etag-304-7d1dc2b5.mp4","durationSec":521.84,"nguonCau":"srt","nguonPhan":"canh",
+    "api-9-1-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-01-cache-http-etag-304-7d1dc2b5.mp4","durationSec":521.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dd55e7e67263aa43","etag":"b5807707caa6b54122dfedd6b3a4bad0","kichThuoc":69358228,"giay":527,"goc":1796196648863,"noiDung":"d666387522058ee5"},
       "parts": [
         {"t":0,"den":89.12,"ten":"Ôn nhanh · hôm nay · Học xong Chương 9"},
         {"t":89.12,"den":176.09,"ten":"Mô phỏng: ai được giữ câu trả lời · Ai được giữ, và bao lâu"},
@@ -6653,7 +6653,7 @@
         {"t":513.66,"vi":"Tiếp theo, bài 9.2: cache Redis trước một truy vấn chậm, và cú giẫm đạp."}
       ]
     },
-    "api-9-1-server-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-02-cache-redis-giam-dap-9ab53a90.mp4","durationSec":433.04,"nguonCau":"srt","nguonPhan":"canh",
+    "api-9-1-server-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-02-cache-redis-giam-dap-9ab53a90.mp4","durationSec":433.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"494d8d2a5fde638a","etag":"e23320c431b28ee7d6b873cea3f2e342","kichThuoc":49510913,"giay":438,"goc":1796194632065,"noiDung":"3edd3c5c332e8bf4"},
       "parts": [
         {"t":0,"den":109.03,"ten":"Ôn nhanh · hôm nay · Một câu hỏi đắt"},
         {"t":109.03,"den":210.04,"ten":"Chạy thật: trúng, trượt và tải đều · Trúng, trượt, tải đều"},
@@ -6735,7 +6735,7 @@
         {"t":425.57,"vi":"Tiếp theo, bài 9.3: một bản sao đọc, và ghi chú biến mất."}
       ]
     },
-    "api-9-2-db-doc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-03-doc-sau-ghi-ban-sao-fe3accbe.mp4","durationSec":412.54,"nguonCau":"srt","nguonPhan":"canh",
+    "api-9-2-db-doc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-03-doc-sau-ghi-ban-sao-fe3accbe.mp4","durationSec":412.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef3f0d6c9d032598","etag":"01344cbeb7dab47cfb95bb87a3755a6e","kichThuoc":48645559,"giay":418,"goc":1796194752864,"noiDung":"e250f1646e4d6519"},
       "parts": [
         {"t":0,"den":107.36,"ten":"Ôn nhanh · hôm nay · Một primary thật, một replica thật"},
         {"t":107.36,"den":182.51,"ten":"Ghi vào primary, đọc từ replica"},
@@ -6806,7 +6806,7 @@
         {"t":405.25,"vi":"Tiếp theo, bài 9.4: định danh và phân trang sống sót qua sharding."}
       ]
     },
-    "api-9-3-sharding": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-04-dinh-danh-phan-trang-sharding-ce1ac0bb.mp4","durationSec":427.44,"nguonCau":"srt","nguonPhan":"canh",
+    "api-9-3-sharding": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-04-dinh-danh-phan-trang-sharding-ce1ac0bb.mp4","durationSec":427.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd295506d8f082e7","etag":"94d38f9ae4769db9684d98cf0343887d","kichThuoc":48217645,"giay":433,"goc":1796194747610,"noiDung":"56b1a3b19ef3ed90"},
       "parts": [
         {"t":0,"den":82.85,"ten":"Ôn nhanh · hôm nay · bigint, UUIDv4 hay UUIDv7?"},
         {"t":82.85,"den":186.85,"ten":"Chạy thật: một triệu lần chèn, ba kiểu định danh"},
@@ -6881,7 +6881,7 @@
         {"t":418.86,"vi":"Tiếp theo, bài 9.5: tài liệu hay bảng, quyết định bằng mẫu truy cập của API."}
       ]
     },
-    "api-9-4-nosql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-05-sql-vs-nosql-tu-api-7697abd7.mp4","durationSec":356.89,"nguonCau":"srt","nguonPhan":"canh",
+    "api-9-4-nosql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-05-sql-vs-nosql-tu-api-7697abd7.mp4","durationSec":356.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a603c80a93fad6ed","etag":"426d151c79800e13411a504624f515cd","kichThuoc":42024214,"giay":362,"goc":1796194722139,"noiDung":"50ed2d00722dbeba"},
       "parts": [
         {"t":0,"den":111.86,"ten":"Ôn nhanh · hôm nay · Cùng dữ liệu, hai hình dạng"},
         {"t":111.86,"den":188.61,"ten":"Chạy thật: bốn request, hai cách · Bốn request, hai cách"},
@@ -6950,7 +6950,7 @@
         {"t":347.99,"vi":"Tiếp theo, Lab 9: một luồng ghi chú cache được, nhất quán và sẵn sàng phân mảnh."}
       ]
     },
-    "api-9-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-06-lab-9-luong-ghi-chu-8903cb2f.mp4","durationSec":370.25,"nguonCau":"srt","nguonPhan":"canh",
+    "api-9-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/api-design/09-du-lieu-khi-lon-len/09-06-lab-9-luong-ghi-chu-8903cb2f.mp4","durationSec":370.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb2dd245847ed063","etag":"ec38c960f9c29ac24b4cba816333edfe","kichThuoc":37188799,"giay":376,"goc":1796194764081,"noiDung":"9aa8f085f5f47bc1"},
       "parts": [
         {"t":0,"den":85.46,"ten":"Ôn Chương 9 · vào lab · Điểm xuất phát và sáu nhiệm vụ"},
         {"t":85.46,"den":167.11,"ten":"Chạy thật: điểm xuất phát · Mô phỏng: làm mẫu một dòng"},

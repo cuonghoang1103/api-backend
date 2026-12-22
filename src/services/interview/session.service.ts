@@ -19,7 +19,7 @@ import { planQuestionsMulti, LEVEL_LADDER } from './questionBank.service.js';
 import { requireTrack } from './taxonomy.service.js';
 import { deterministicScore, selfAssessmentScore, withLanguagePairs, type RubricCriterion } from './scoring.js';
 import { generateStaticReport } from './report.service.js';
-import { daTuCham, kieuDiem } from './kieuDiem.js';
+import { boSoCuaMay, chiDoTu, daTuCham, diemTuCham, kieuDiem, loiKhuyenDoTu } from './kieuDiem.js';
 import { createReviewCardsForSession } from './drill.service.js';
 import { isAiAvailable, checkTokenQuota } from './llm/index.js';
 import { evaluateAnswerWithAI, type AiEvaluationResult } from './aiEvaluator.js';
@@ -480,11 +480,13 @@ export async function selfAssess(
   const self = selfAssessmentScore(ratings, rubric);
   const det = (turn.deterministicScore as { score?: number } | null)?.score ?? null;
 
+  // Tự chấm thêm từ báo cáo không được đè điểm AI đã chấm của câu.
+  const daCo = turn.turnScore as { final?: number | null } | null;
   await prisma.interviewTurn.update({
     where: { id: turn.id },
     data: {
       ...(self ? { selfScore: { ratings, score: self.score, grade: self.grade } as never } : {}),
-      turnScore: {
+      turnScore: daCo?.final != null ? ({ ...daCo, self: self?.score ?? null } as never) : {
         deterministic: det,
         self: self?.score ?? null,
         divergence: self && det != null ? self.score - det : null,
@@ -519,7 +521,7 @@ export async function finishSession(userId: number, sessionId: number) {
       return {
         topic: t.question?.topic?.name ?? 'General',
         question: t.questionText,
-        score: ts?.final ?? (t.deterministicScore as { score?: number } | null)?.score ?? null,
+        score: ts?.final ?? (chiDoTu(t) ? null : (t.deterministicScore as { score?: number } | null)?.score) ?? null,
         redFlags: det?.redFlagsHit ?? [],
         missing: det?.mustMiss ?? [],
       };
@@ -531,7 +533,7 @@ export async function finishSession(userId: number, sessionId: number) {
       trackName: track?.name ?? '',
       level: session.level,
       language: session.language as 'VI' | 'EN',
-      overallScore: report.overallScore ?? 0,
+      overallScore: kieuDiem(turns) === 'PHU_Y' ? null : report.overallScore ?? 0,
       turns: summaries,
     }).catch(() => null);
     if (ai) {
@@ -569,11 +571,23 @@ export async function getReport(userId: number, sessionId: number) {
   });
   // Báo cáo cũ ghi "tự chấm 0/100" cho người chưa chấm gì (gửi ratings rỗng). Tính lại từ các câu, không sửa CSDL.
   const bd = report.scoreBreakdown as { self?: number | null; divergence?: number | null } | null;
-  const coTuCham = turns.some((t) => daTuCham(t.selfScore, t.question?.type === 'MCQ'));
-  const goc = coTuCham || !bd ? report : { ...report, scoreBreakdown: { ...bd, self: null, divergence: null } };
+  const kieu = kieuDiem(turns);
+  const tuCham = diemTuCham(turns);
+  const phuY = kieu === 'PHU_Y';
+  const nguoc = turns.reduce((n, t) => n + ((t.deterministicScore as { redFlagsHit?: string[] } | null)?.redFlagsHit?.length ?? 0), 0);
+  const goc = {
+    ...report,
+    // overallScore giữ cho app cũ (thiếu thì nó hiện 0/100); chữ xếp loại thì app cũ chịu được null.
+    ...(phuY ? {
+      letterGrade: null, hireRecommendation: null,
+      actionableAdvice: loiKhuyenDoTu(isEn, nguoc, turns.filter((t) => chiDoTu(t) && !daTuCham(t.selfScore, false)).length),
+    } : {}),
+    scoreBreakdown: bd ? { ...bd, self: tuCham, divergence: phuY || tuCham == null ? null : bd.divergence ?? null } : report.scoreBreakdown,
+  };
   return {
     report: goc,
-    kieuDiem: kieuDiem(turns),
+    kieuDiem: kieu,
+    diemTuCham: tuCham,
     language: session.language, // so the report page can read it aloud in the right voice
     turns: turns.map((t) => {
       // The keyword pass is trustworthy only when its keys match the answer's
@@ -588,6 +602,7 @@ export async function getReport(userId: number, sessionId: number) {
       const opts = t.question?.type === 'MCQ' && Array.isArray(t.question.mcqOptions)
         ? (t.question.mcqOptions as Array<{ id: string; text: string; correct?: boolean }>) : null;
       const chon = opts?.find((o) => o.id === t.userAnswer);
+      const so = boSoCuaMay(t, detObj ? { ...detObj, reliable } : detObj, t.turnScore as Record<string, unknown> | null);
       return {
       order: t.order,
       topic: t.question?.topic?.name ?? null,
@@ -596,9 +611,9 @@ export async function getReport(userId: number, sessionId: number) {
       mcq: opts && t.userAnswer ? { correct: !!chon?.correct, correctText: opts.find((o) => o.correct)?.text ?? null } : null,
       referenceAnswer: (isEn ? t.question?.referenceAnswerEn || t.question?.referenceAnswer : t.question?.referenceAnswer) ?? null,
       rubric: (isEn && t.question?.rubricEn != null ? t.question.rubricEn : t.question?.rubric) ?? (t.question ? [] : personalizedSpecs(session.config)[t.order]?.rubric ?? []),
-      deterministicScore: detObj ? { ...detObj, reliable } : detObj,
+      deterministicScore: so.det,
       selfScore: t.selfScore,
-      turnScore: t.turnScore,
+      turnScore: so.ts,
       needsReview: t.needsReview,
       injectionAttempted: t.injectionAttempted,
       };
@@ -618,19 +633,24 @@ export async function listHistory(userId: number) {
     where: { userId },
     orderBy: { createdAt: 'desc' },
     take: 50,
-    include: { track: { select: { name: true } }, report: { select: { overallScore: true, letterGrade: true } }, turns: { select: { userAnswer: true, turnScore: true, question: { select: { type: true } } } } },
+    include: { track: { select: { name: true } }, report: { select: { overallScore: true, letterGrade: true } }, turns: { select: { userAnswer: true, turnScore: true, selfScore: true, question: { select: { type: true } } } } },
   });
-  return sessions.map((s) => ({
+  return sessions.map((s) => {
+    const kieu = kieuDiem(s.turns);
+    return {
     id: s.id,
     track: s.track.name,
     level: s.level,
     status: s.status,
     engineMode: s.engineMode,
     createdAt: s.createdAt,
-    overallScore: s.report?.overallScore ?? null,
-    letterGrade: s.report?.letterGrade ?? null,
-    kieuDiem: kieuDiem(s.turns),
-  }));
+    // Chỉ dò từ ⇒ không có điểm; app cũ gặp null thì hiện "—".
+    overallScore: kieu === 'PHU_Y' ? null : s.report?.overallScore ?? null,
+    letterGrade: kieu === 'PHU_Y' ? null : s.report?.letterGrade ?? null,
+    kieuDiem: kieu,
+    diemTuCham: diemTuCham(s.turns),
+    };
+  });
 }
 
 // ─── In-product feedback loop (Phase 5) ──────────────────────────
@@ -661,7 +681,9 @@ export async function listFlaggedTurns() {
       question: { include: { topic: { select: { name: true } } } },
     },
   });
-  return turns.map((t) => ({
+  return turns.map((t) => {
+    const so = boSoCuaMay(t, t.deterministicScore as Record<string, unknown> | null, t.turnScore as Record<string, unknown> | null);
+    return {
     id: t.id,
     sessionId: t.sessionId,
     order: t.order,
@@ -669,15 +691,16 @@ export async function listFlaggedTurns() {
     questionText: t.questionText,
     userAnswer: t.userAnswer,
     referenceAnswer: t.question?.referenceAnswer ?? null,
-    deterministicScore: t.deterministicScore,
-    turnScore: t.turnScore,
+    deterministicScore: so.det,
+    turnScore: so.ts,
     injectionAttempted: t.injectionAttempted,
     userFlag: (t.integritySignals as { userFlag?: { reason: string; at: string } } | null)?.userFlag ?? null,
     level: t.session?.level ?? null,
     engineMode: t.session?.engineMode ?? null,
     userId: t.session?.userId ?? null,
     createdAt: t.createdAt,
-  }));
+    };
+  });
 }
 
 /** Admin resolves a flagged turn (clears the review flag). */

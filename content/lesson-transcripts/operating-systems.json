@@ -2,7 +2,7 @@
   "courseSlug": "operating-systems",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "osg202-1-1-kernel-syscall": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-1-1-kernel-syscall": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96e49a6923a6e4f0","etag":"719078040743ff22643df576d3e6189c","kichThuoc":251835663,"giay":2411,"goc":1796141922143,"tron":true,"noiDung":"a756441f6d4e39c0"},
       "parts": [
         {"t":5.1,"den":121.89,"ten":"Phần 1 · Chào bạn · OSG202 Chương 1"},
         {"t":121.89,"den":210.57,"ten":"Phần 1 · Chạy thật: hỏi Linux về các bộ phận của máy"},
@@ -332,7 +332,7 @@
         {"t":2393.98,"vi":"Giờ bạn mở Linux, chạy pstree, tree, và ps aux gạch đứng grep gạch đứng wc cờ l, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-1-2-lich-su-zoo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-1-2-lich-su-zoo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96e49a6923a6e4f0","etag":"719078040743ff22643df576d3e6189c","kichThuoc":251835663,"giay":2411,"goc":1796141922143,"tron":true,"noiDung":"a756441f6d4e39c0"},
       "parts": [
         {"t":5.1,"den":121.89,"ten":"Phần 1 · Chào bạn · OSG202 Chương 1"},
         {"t":121.89,"den":210.57,"ten":"Phần 1 · Chạy thật: hỏi Linux về các bộ phận của máy"},
@@ -662,7 +662,7 @@
         {"t":2393.98,"vi":"Giờ bạn mở Linux, chạy pstree, tree, và ps aux gạch đứng grep gạch đứng wc cờ l, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-1-3-phan-cung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-1-3-phan-cung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96e49a6923a6e4f0","etag":"719078040743ff22643df576d3e6189c","kichThuoc":251835663,"giay":2411,"goc":1796141922143,"tron":true,"noiDung":"a756441f6d4e39c0"},
       "parts": [
         {"t":5.1,"den":121.89,"ten":"Phần 1 · Chào bạn · OSG202 Chương 1"},
         {"t":121.89,"den":210.57,"ten":"Phần 1 · Chạy thật: hỏi Linux về các bộ phận của máy"},
@@ -992,7 +992,7 @@
         {"t":2393.98,"vi":"Giờ bạn mở Linux, chạy pstree, tree, và ps aux gạch đứng grep gạch đứng wc cờ l, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-1-4-syscall-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-02-slide-loi-goi-he-thong-tron-b847ffda.mp4","durationSec":2212.76,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-1-4-syscall-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-02-slide-loi-goi-he-thong-tron-b847ffda.mp4","durationSec":2212.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a4c31b0b0ebc789","etag":"49d7ac36cf20fc9a51b509d27141164d","kichThuoc":239998332,"giay":2213,"goc":1797101258750,"tron":true,"noiDung":"0561ef92c9c2c66b"},
       "parts": [
         {"t":5.1,"den":133.12,"ten":"Phần 1 · Chào bạn · 1.B phần 1"},
         {"t":133.12,"den":211.36,"ten":"Phần 1 · Chạy thật: một lời gọi nhân, ba đường đi"},
@@ -1286,7 +1286,7 @@
         {"t":2193.74,"vi":"Giờ bạn mở Linux, tạo hai tệp C và một header, tự gõ make, chạm vào một tệp và xem make chỉ dịch lại phần cần thiết, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "osg202-2-1-tien-trinh-lap-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-01-slide-tien-trinh-va-luong-tron-6feac092.mp4","durationSec":3131.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-2-1-tien-trinh-lap-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-01-slide-tien-trinh-va-luong-tron-6feac092.mp4","durationSec":3131.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be3f1cbba07ff0c6","etag":"3fcd105ae65a14dec0092d095f9dc3dc","kichThuoc":334581372,"giay":3132,"goc":1796257422589,"tron":true,"noiDung":"354c13957c8685cc"},
       "parts": [
         {"t":5.1,"den":122.97,"ten":"Phần 1 · Chào bạn · OSG202 Chương 2"},
         {"t":122.97,"den":236.3,"ten":"Phần 1 · Chạy thật: bốn tiến trình, một lõi CPU"},
@@ -1732,7 +1732,7 @@
         {"t":3114.99,"vi":"Giờ bạn gõ lại chương trình _Thread_local, thử bỏ từ khoá đó đi rồi chạy lại xem my_calls đổi thế nào, rồi hẵng sang bài 2.B nhé."}
       ]
     },
-    "osg202-2-2-luong-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-02-slide-giao-tiep-lien-tien-trinh-tron-c559088a.mp4","durationSec":3130.69,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-2-2-luong-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-02-slide-giao-tiep-lien-tien-trinh-tron-c559088a.mp4","durationSec":3130.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"272559f308fe29b5","etag":"cc8d5b4c87583ea0f2424dee959de32e","kichThuoc":341398423,"giay":3131,"goc":1797101267443,"tron":true,"noiDung":"d63ec0888ba0c1dc"},
       "parts": [
         {"t":5.1,"den":82.78,"ten":"Phần 1 · Chào bạn · mở bài 2.B"},
         {"t":82.78,"den":164.43,"ten":"Phần 1 · Mô phỏng: Hình 2-21 từng bước"},
@@ -2137,7 +2137,7 @@
         {"t":3113.8,"vi":"Giờ bạn gõ lại chương trình hai tiến trình truyền thông điệp, đổi N thành một rồi chạy lại, xem kết quả có đổi không, rồi hẵng sang bài 2.C nhé."}
       ]
     },
-    "osg202-2-3-fork-exec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-01-slide-tien-trinh-va-luong-tron-6feac092.mp4","durationSec":3131.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-2-3-fork-exec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-01-slide-tien-trinh-va-luong-tron-6feac092.mp4","durationSec":3131.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be3f1cbba07ff0c6","etag":"3fcd105ae65a14dec0092d095f9dc3dc","kichThuoc":334581372,"giay":3132,"goc":1796257422589,"tron":true,"noiDung":"354c13957c8685cc"},
       "parts": [
         {"t":5.1,"den":122.97,"ten":"Phần 1 · Chào bạn · OSG202 Chương 2"},
         {"t":122.97,"den":236.3,"ten":"Phần 1 · Chạy thật: bốn tiến trình, một lõi CPU"},
@@ -2583,7 +2583,7 @@
         {"t":3114.99,"vi":"Giờ bạn gõ lại chương trình _Thread_local, thử bỏ từ khoá đó đi rồi chạy lại xem my_calls đổi thế nào, rồi hẵng sang bài 2.B nhé."}
       ]
     },
-    "osg202-2-4-lap-lich-tinh-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-03-slide-lap-lich-tron-2bcf47ca.mp4","durationSec":2002.37,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-2-4-lap-lich-tinh-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-03-slide-lap-lich-tron-2bcf47ca.mp4","durationSec":2002.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0599601826616ee8","etag":"bc7b793a39951b0d5cf0815314bc3f3b","kichThuoc":210207457,"giay":2002,"goc":1796142584194,"tron":true,"noiDung":"ce3be44b01352fcd"},
       "parts": [
         {"t":5.1,"den":91.8,"ten":"Phần 1 · Chào bạn · mở bài 2.C · Slide 56: nặng CPU và nặng I/O"},
         {"t":91.8,"den":182.71,"ten":"Phần 1 · Chạy thật: đo hai loại tiến trình"},
@@ -2836,7 +2836,7 @@
         {"t":1986.24,"vi":"Giờ bạn sang bài 2.D, thực hành Chương 2: tự tính lịch bằng tay, và thử phá vòng triết gia bằng một dòng ở bài tập sáu nhé."}
       ]
     },
-    "osg202-2-5-ipc-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-02-slide-giao-tiep-lien-tien-trinh-tron-c559088a.mp4","durationSec":3130.69,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-2-5-ipc-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-02-slide-giao-tiep-lien-tien-trinh-tron-c559088a.mp4","durationSec":3130.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"272559f308fe29b5","etag":"cc8d5b4c87583ea0f2424dee959de32e","kichThuoc":341398423,"giay":3131,"goc":1797101267443,"tron":true,"noiDung":"d63ec0888ba0c1dc"},
       "parts": [
         {"t":5.1,"den":82.78,"ten":"Phần 1 · Chào bạn · mở bài 2.B"},
         {"t":82.78,"den":164.43,"ten":"Phần 1 · Mô phỏng: Hình 2-21 từng bước"},
@@ -3241,7 +3241,7 @@
         {"t":3113.8,"vi":"Giờ bạn gõ lại chương trình hai tiến trình truyền thông điệp, đổi N thành một rồi chạy lại, xem kết quả có đổi không, rồi hẵng sang bài 2.C nhé."}
       ]
     },
-    "osg202-2-6-bai-toan-ipc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-03-slide-lap-lich-tron-2bcf47ca.mp4","durationSec":2002.37,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-2-6-bai-toan-ipc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-03-slide-lap-lich-tron-2bcf47ca.mp4","durationSec":2002.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0599601826616ee8","etag":"bc7b793a39951b0d5cf0815314bc3f3b","kichThuoc":210207457,"giay":2002,"goc":1796142584194,"tron":true,"noiDung":"ce3be44b01352fcd"},
       "parts": [
         {"t":5.1,"den":91.8,"ten":"Phần 1 · Chào bạn · mở bài 2.C · Slide 56: nặng CPU và nặng I/O"},
         {"t":91.8,"den":182.71,"ten":"Phần 1 · Chạy thật: đo hai loại tiến trình"},
@@ -3494,7 +3494,7 @@
         {"t":1986.24,"vi":"Giờ bạn sang bài 2.D, thực hành Chương 2: tự tính lịch bằng tay, và thử phá vòng triết gia bằng một dòng ở bài tập sáu nhé."}
       ]
     },
-    "osg202-3-1-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-3-1-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f98f996f6cedbe74","etag":"4225d30469ddc928b4df457c0861aa4d","kichThuoc":404367418,"giay":3712,"goc":1796494445832,"tron":true,"noiDung":"d3120ba82f185b18"},
       "parts": [
         {"t":5.1,"den":91.58,"ten":"Phần 1 · Chào bạn · OSG202 Chương 3"},
         {"t":91.58,"den":181.64,"ten":"Phần 1 · Slide 2: định luật Parkinson"},
@@ -4016,7 +4016,7 @@
         {"t":3693.56,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 3.C, làm bài bảy: đọc số liệu bộ nhớ của chương trình thật trên Linux, rồi hẵng sang phần 3.B nhé."}
       ]
     },
-    "osg202-3-2-thay-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-3-2-thay-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f98f996f6cedbe74","etag":"4225d30469ddc928b4df457c0861aa4d","kichThuoc":404367418,"giay":3712,"goc":1796494445832,"tron":true,"noiDung":"d3120ba82f185b18"},
       "parts": [
         {"t":5.1,"den":91.58,"ten":"Phần 1 · Chào bạn · OSG202 Chương 3"},
         {"t":91.58,"den":181.64,"ten":"Phần 1 · Slide 2: định luật Parkinson"},
@@ -4538,7 +4538,7 @@
         {"t":3693.56,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 3.C, làm bài bảy: đọc số liệu bộ nhớ của chương trình thật trên Linux, rồi hẵng sang phần 3.B nhé."}
       ]
     },
-    "osg202-3-3-tlb-dia-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-3-3-tlb-dia-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f98f996f6cedbe74","etag":"4225d30469ddc928b4df457c0861aa4d","kichThuoc":404367418,"giay":3712,"goc":1796494445832,"tron":true,"noiDung":"d3120ba82f185b18"},
       "parts": [
         {"t":5.1,"den":91.58,"ten":"Phần 1 · Chào bạn · OSG202 Chương 3"},
         {"t":91.58,"den":181.64,"ten":"Phần 1 · Slide 2: định luật Parkinson"},
@@ -5060,7 +5060,7 @@
         {"t":3693.56,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 3.C, làm bài bảy: đọc số liệu bộ nhớ của chương trình thật trên Linux, rồi hẵng sang phần 3.B nhé."}
       ]
     },
-    "osg202-3-4-thrashing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-02-slide-thiet-ke-phan-trang-tron-4aaf20d9.mp4","durationSec":2503.64,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-3-4-thrashing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-02-slide-thiet-ke-phan-trang-tron-4aaf20d9.mp4","durationSec":2503.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12f4329bb32d99ca","etag":"6d563975498c636b27f72afffd1fd6ec","kichThuoc":285585581,"giay":2504,"goc":1797101373629,"tron":true,"noiDung":"3f3faccb662c520a"},
       "parts": [
         {"t":5.1,"den":90.67,"ten":"Phần 1 · Chào bạn · Bài 3.B · Slide 30: thay trang cục bộ và toàn cục"},
         {"t":90.67,"den":177.26,"ten":"Phần 1 · Chạy thật: container là chính sách cục bộ"},
@@ -5402,7 +5402,7 @@
         {"t":2486.79,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 3.C và làm thử trước bài một, dịch địa chỉ bằng bảng trang, rồi hẵng xem video chữa nhé."}
       ]
     },
-    "osg202-4-1-he-thong-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-01-slide-he-thong-tep-tron-c6a26b22.mp4","durationSec":3711.25,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-4-1-he-thong-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-01-slide-he-thong-tep-tron-c6a26b22.mp4","durationSec":3711.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6e33ec5aadba1bd","etag":"c9778f15ce55100eafbc712524ec9d22","kichThuoc":391437042,"giay":3711,"goc":1797102218662,"tron":true,"noiDung":"74e2aa77485f84fd"},
       "parts": [
         {"t":5.1,"den":89.51,"ten":"Phần 1 · Chào bạn · OSG202 Chương 4"},
         {"t":89.51,"den":182.17,"ten":"Phần 1 · Slide 2: ba yêu cầu của lưu trữ lâu dài"},
@@ -5909,7 +5909,7 @@
         {"t":3694.06,"vi":"Giờ bạn kéo xuống dưới video, thử stat trừ f trên vài thư mục của máy bạn, và chạy strace một lệnh cat, rồi hẵng sang bài 4.B nhé."}
       ]
     },
-    "osg202-4-2-inode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-01-slide-he-thong-tep-tron-c6a26b22.mp4","durationSec":3711.25,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-4-2-inode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-01-slide-he-thong-tep-tron-c6a26b22.mp4","durationSec":3711.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6e33ec5aadba1bd","etag":"c9778f15ce55100eafbc712524ec9d22","kichThuoc":391437042,"giay":3711,"goc":1797102218662,"tron":true,"noiDung":"74e2aa77485f84fd"},
       "parts": [
         {"t":5.1,"den":89.51,"ten":"Phần 1 · Chào bạn · OSG202 Chương 4"},
         {"t":89.51,"den":182.17,"ten":"Phần 1 · Slide 2: ba yêu cầu của lưu trữ lâu dài"},
@@ -6416,7 +6416,7 @@
         {"t":3694.06,"vi":"Giờ bạn kéo xuống dưới video, thử stat trừ f trên vài thư mục của máy bạn, và chạy strace một lệnh cat, rồi hẵng sang bài 4.B nhé."}
       ]
     },
-    "osg202-5-1-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-01-slide-vao-ra-tron-ea929a47.mp4","durationSec":2625.24,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-5-1-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-01-slide-vao-ra-tron-ea929a47.mp4","durationSec":2625.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d98eb5c13883cf6","etag":"c689c29af6f6ab28572c3244b5b28873","kichThuoc":287590247,"giay":2625,"goc":1797102541736,"tron":true,"noiDung":"7957ad093fa8c016"},
       "parts": [
         {"t":5.1,"den":83.8,"ten":"Phần 1 · Chào bạn · OSG202 Chương 5 · Slide 1: Chương 5 hỏi gì"},
         {"t":83.8,"den":196.32,"ten":"Phần 1 · Slide 2: thiết bị khối và thiết bị ký tự"},
@@ -6748,7 +6748,7 @@
         {"t":2605.18,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 5.C, làm bài năm: bộ đệm nên to bao nhiêu, đo số lời gọi hệ thống và thời gian theo cỡ bộ đệm, rồi hẵng sang bài 5.B nhé."}
       ]
     },
-    "osg202-5-2-lap-lich-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-02-slide-dia-dong-ho-man-hinh-tron-f6efa5b3.mp4","durationSec":3205.16,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-5-2-lap-lich-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-02-slide-dia-dong-ho-man-hinh-tron-f6efa5b3.mp4","durationSec":3205.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa6347fdba80fd34","etag":"dc16215e2fe3ecebec3d862190bb5286","kichThuoc":351581053,"giay":3205,"goc":1797102693370,"tron":true,"noiDung":"7bbda95b8ec0d32b"},
       "parts": [
         {"t":5.1,"den":98.73,"ten":"Phần 1 · Chào bạn · Bài 5.B phần 1 · Slide 24: thông số đĩa từ"},
         {"t":98.73,"den":198.43,"ten":"Phần 1 · Chạy thật: kiểm bảng bằng phép tính, rồi hỏi đĩa thật"},
@@ -7159,7 +7159,7 @@
         {"t":3186.73,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 5.C và làm trọn bảy bài, rồi làm quiz Chương 5. Tập sau mình giải cùng nhau các bài khó nhất của 5.C nhé."}
       ]
     },
-    "osg202-6-1-deadlock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-01-slide-be-tac-tron-0bce853f.mp4","durationSec":4175.57,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-6-1-deadlock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-01-slide-be-tac-tron-0bce853f.mp4","durationSec":4175.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6974ed68e1058f73","etag":"1b2b0aa70f1a2dd05c0886dae60e27ba","kichThuoc":439757137,"giay":4176,"goc":1797104013249,"tron":true,"noiDung":"e17a7e9aa046e141"},
       "parts": [
         {"t":5.1,"den":94.77,"ten":"Phần 1 · Chào bạn · Chương 6 · Slide 1: bế tắc — cây cầu một làn"},
         {"t":94.77,"den":212.94,"ten":"Phần 1 · Slide 2: trưng dụng được và không · Bẫy FE: with hay without"},
@@ -7675,7 +7675,7 @@
         {"t":4157.58,"vi":"Giờ bạn sang bài 6.B, thực hành Chương 6: tự tính nhà băng, phát hiện, an toàn trên dữ liệu mới, rồi sửa một bế tắc ba bên bằng thứ tự khoá nhé."}
       ]
     },
-    "osg202-6-2-banker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-01-slide-be-tac-tron-0bce853f.mp4","durationSec":4175.57,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-6-2-banker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-01-slide-be-tac-tron-0bce853f.mp4","durationSec":4175.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6974ed68e1058f73","etag":"1b2b0aa70f1a2dd05c0886dae60e27ba","kichThuoc":439757137,"giay":4176,"goc":1797104013249,"tron":true,"noiDung":"e17a7e9aa046e141"},
       "parts": [
         {"t":5.1,"den":94.77,"ten":"Phần 1 · Chào bạn · Chương 6 · Slide 1: bế tắc — cây cầu một làn"},
         {"t":94.77,"den":212.94,"ten":"Phần 1 · Slide 2: trưng dụng được và không · Bẫy FE: with hay without"},
@@ -8191,7 +8191,7 @@
         {"t":4157.58,"vi":"Giờ bạn sang bài 6.B, thực hành Chương 6: tự tính nhà băng, phát hiện, an toàn trên dữ liệu mới, rồi sửa một bế tắc ba bên bằng thứ tự khoá nhé."}
       ]
     },
-    "osg202-7-1-lenh-linux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-03-lab-1-lenh-linux-tron-af3af52e.mp4","durationSec":1906.48,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-7-1-lenh-linux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-03-lab-1-lenh-linux-tron-af3af52e.mp4","durationSec":1906.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"afdad56bf7eca5fc","etag":"fdbce3de57527af7854d1db6076656fc","kichThuoc":158724189,"giay":1906,"goc":1796261361056,"tron":true,"noiDung":"2c3b9cda3daefa22"},
       "parts": [
         {"t":5.1,"den":99.71,"ten":"Phần 1 · Chào bạn · Chương 7 là bốn bài lab"},
         {"t":99.71,"den":210.86,"ten":"Phần 1 · Bài 1: dựng cây thư mục cho backend — đề"},
@@ -8437,7 +8437,7 @@
         {"t":1888.75,"vi":"Giờ bạn kéo xuống dưới video, chạy script lab1.log, làm lại đủ chín bài trên máy mình, rồi tự chấm theo bảng năm tiêu chí trước khi nộp nhé."}
       ]
     },
-    "osg202-7-2-shell-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-04-lab-2-shell-script-tron-bc8ce82b.mp4","durationSec":2123.82,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-7-2-shell-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-04-lab-2-shell-script-tron-bc8ce82b.mp4","durationSec":2123.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f80fd4a5a74dff16","etag":"5ed8127fc1a2f9055adea6fc6053bfad","kichThuoc":173941892,"giay":2124,"goc":1796261954198,"tron":true,"noiDung":"cd6010ce81b07a37"},
       "parts": [
         {"t":5.1,"den":101.1,"ten":"Phần 1 · Chào bạn · Lab 2: shell script"},
         {"t":101.1,"den":176.38,"ten":"Phần 1 · Bài 1: biến và dấu nháy — đề"},
@@ -8696,7 +8696,7 @@
         {"t":2103.3,"vi":"Giờ bạn kéo xuống dưới video, tự viết logstats.sh cho access log bảy dòng, in số request theo mã, ba IP đứng đầu và đường dẫn chậm nhất, rồi đóng gói cả ba script để nộp nhé."}
       ]
     },
-    "osg202-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-a68ad89f.mp4","durationSec":791.1,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-a68ad89f.mp4","durationSec":791.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a89b7d031b1801f9","etag":"0ccac427192f1d18784b6a3e96ccb283","kichThuoc":63225146,"giay":796,"goc":1796082823424,"noiDung":"d596d904fccc07ad"},
       "parts": [
         {"t":0,"den":93.2,"ten":"Chào bạn · khoá OSG202 · Hình ảnh đời thường: nhà hàng"},
         {"t":93.2,"den":189.53,"ten":"Sơ đồ các tầng · Chạy thật: strace chương trình nhỏ nhất"},
@@ -8813,7 +8813,7 @@
         {"t":779.59,"vi":"Giờ bạn mở terminal Linux, chạy strace với một chương trình in một dòng, đếm các lời gọi hệ thống, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-04-buoi-dau-tien-c58ad3cd.mp4","durationSec":552.88,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-04-buoi-dau-tien-c58ad3cd.mp4","durationSec":552.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b88d7712c2d8f1f2","etag":"561762338b799d27e6014accae4fb71a","kichThuoc":42528162,"giay":558,"goc":1796085507424,"noiDung":"ff74432295171883"},
       "parts": [
         {"t":0,"den":89.57,"ten":"Chào bạn · Mục 0 bài 4"},
         {"t":89.57,"den":189.5,"ten":"Bước 1b: tạo thư mục và tệp"},
@@ -8904,7 +8904,7 @@
         {"t":541.72,"vi":"Giờ bạn mở terminal, gõ lại fork-dau-tien chấm c, rồi đổi số lần fork và đoán trước số dòng in ra, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-cai-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-f569c0b1.mp4","durationSec":526.9,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cai-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-f569c0b1.mp4","durationSec":526.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e48e6a7589f0136a","etag":"7c448567c35e8ce93a2029c6aac09701","kichThuoc":42452046,"giay":532,"goc":1796079105950,"noiDung":"fccc8d05cfe94377"},
       "parts": [
         {"t":0,"den":140.79,"ten":"Chào bạn · Mục 0 bài 3 · Chọn cách cài theo máy"},
         {"t":140.79,"den":222.01,"ten":"Mac: vì sao terminal chưa đủ"},
@@ -8977,7 +8977,7 @@
         {"t":517.44,"vi":"Giờ bạn cài Linux theo đúng dòng của máy mình, gõ lại phiên kiểm tra mười lệnh, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a837b5eade448e39","etag":"97f0229b3fad5198f9472c9a4431f8ef","kichThuoc":48074791,"giay":600,"goc":1796079110644,"noiDung":"d19c8bc2d1ee106e"},
       "parts": [
         {"t":0,"den":81.35,"ten":"Chào bạn · Mục 0 bài 2 · Điểm nằm ở đâu"},
         {"t":81.35,"den":199.11,"ten":"Ba cửa chứ không phải một · Sáu mươi buổi đối chiếu với web"},
@@ -9069,7 +9069,7 @@
         {"t":581,"vi":"Giờ bạn mở Phòng thi, đề OSG202, đọc lướt một đề FE, rồi lấy giấy bút vẽ lại biểu đồ Gantt SRTF vừa xem, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-03-thuc-hanh-cs1-tron-7e979e91.mp4","durationSec":1216.38,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-03-thuc-hanh-cs1-tron-7e979e91.mp4","durationSec":1216.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"08798542f978433e","etag":"39de29bb13ca3d3ec122bdfd94f3b23a","kichThuoc":96134895,"giay":1216,"goc":1796511692445,"tron":true,"noiDung":"a19ed7cb2a40cbff"},
       "parts": [
         {"t":5.1,"den":112.14,"ten":"Phần 1 · Chào bạn · Thực hành CS.1"},
         {"t":112.14,"den":240.84,"ten":"Phần 1 · Bài 1: lời giải — tạo thật từng mã, rồi kill -l"},
@@ -9269,7 +9269,7 @@
         {"t":1199.92,"vi":"Trước khi sang CS.2, bạn làm quiz mười câu của CS.1 trên web, và tự chạy lại bài năm với một Dockerfile của chính mình nhé."}
       ]
     },
-    "osg202-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-07-thuc-hanh-cs2-tron-f46cc05f.mp4","durationSec":1080.34,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-07-thuc-hanh-cs2-tron-f46cc05f.mp4","durationSec":1080.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e1ad223c92cfe836","etag":"5b2da5902a94f38dd4217d426bc40c8f","kichThuoc":93012430,"giay":1080,"goc":1796512677883,"tron":true,"noiDung":"69f760d0977e1c28"},
       "parts": [
         {"t":5.1,"den":109.91,"ten":"Phần 1 · Chào bạn · Thực hành CS.2"},
         {"t":109.91,"den":216.9,"ten":"Phần 1 · Bài 1: lời giải — chạy thật"},
@@ -9425,7 +9425,7 @@
         {"t":1072,"vi":"Hẹn gặp lại!"}
       ]
     },
-    "osg202-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-11-thuc-hanh-cs3-tron-6da72c7f.mp4","durationSec":1030.72,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-11-thuc-hanh-cs3-tron-6da72c7f.mp4","durationSec":1030.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d022096ad09de325","etag":"5c44f4d3c2807aec10d2efbd4bed54cc","kichThuoc":88259510,"giay":1031,"goc":1796514406540,"tron":true,"noiDung":"150eb5e0c0421400"},
       "parts": [
         {"t":5.1,"den":129.25,"ten":"Phần 1 · Chào bạn · Thực hành CS.3"},
         {"t":129.25,"den":211.8,"ten":"Phần 1 · Bài 1: lời giải — chương trình kiểm"},
@@ -9587,7 +9587,7 @@
         {"t":1014.56,"vi":"Bài sau: CS.4, epoll. Giờ bạn thử: chạy lại Bài sáu với ReentrantLock thay synchronized trong code của chính bạn nhé."}
       ]
     },
-    "osg202-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-15-thuc-hanh-cs4-tron-44bb5512.mp4","durationSec":1241.28,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-15-thuc-hanh-cs4-tron-44bb5512.mp4","durationSec":1241.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"615e6809ff7f2f54","etag":"ae0d562449f3ebce6e66b9751008ff22","kichThuoc":106758340,"giay":1241,"goc":1796515802629,"tron":true,"noiDung":"ee4f9fea211706ea"},
       "parts": [
         {"t":5.1,"den":138.02,"ten":"Phần 1 · Chào bạn · Thực hành CS.4"},
         {"t":138.02,"den":234.45,"ten":"Phần 1 · Bài 1: lời giải — chương trình tính"},
@@ -9782,7 +9782,7 @@
         {"t":1225.92,"vi":"Đoán trước: mười nghìn luồng giữ chỗ bảy mươi chín GiB ảo trên máy bảy phẩy bảy GB. Vì sao không ai bị giết?"}
       ]
     },
-    "osg202-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-19-thuc-hanh-cs5-tron-2d2ff3f7.mp4","durationSec":1199.81,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-19-thuc-hanh-cs5-tron-2d2ff3f7.mp4","durationSec":1199.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4a0301a29774eac1","etag":"3fc2d505848fce67590f516e702ebfd5","kichThuoc":97988844,"giay":1200,"goc":1796516903887,"tron":true,"noiDung":"63cc44b77ab42321"},
       "parts": [
         {"t":5.1,"den":107.31,"ten":"Phần 1 · Chào bạn · Thực hành CS.5"},
         {"t":107.31,"den":208.08,"ten":"Phần 1 · Bài 1: lời giải — 🎲 chạy thật · 🧮 Tính từng bước"},
@@ -9969,7 +9969,7 @@
         {"t":1186.73,"vi":"Đoán trước: trong container, lệnh ps thấy tiến trình đầu tiên mang PID mấy?"}
       ]
     },
-    "osg202-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-23-thuc-hanh-cs6-tron-e76a96b7.mp4","durationSec":1078.89,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-23-thuc-hanh-cs6-tron-e76a96b7.mp4","durationSec":1078.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9449e24fda50810d","etag":"fc59ba83fb15c9a8e5d33ef1dffbe381","kichThuoc":92305042,"giay":1079,"goc":1796518273517,"tron":true,"noiDung":"89fe02684c54b135"},
       "parts": [
         {"t":5.1,"den":108.17,"ten":"Phần 1 · Chào bạn · 🧪 thực hành CS.6"},
         {"t":108.17,"den":219.34,"ten":"Phần 1 · 🧮 Hộp của ta so với container Docker mặc định"},
@@ -10113,7 +10113,7 @@
         {"t":1060.4,"vi":"Hết CS.6. Tiếp theo là CS.7: bộ công cụ đo hiệu năng và gỡ lỗi, từ load average tới perf, và cái nào cần thêm đặc quyền trong container."}
       ]
     },
-    "osg202-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-27-thuc-hanh-cs7-tron-9079fb6f.mp4","durationSec":1189.36,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-27-thuc-hanh-cs7-tron-9079fb6f.mp4","durationSec":1189.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a686350427c94bca","etag":"4b4efbbf35d095c128def97b6a40a864","kichThuoc":100141265,"giay":1189,"goc":1796520160320,"tron":true,"noiDung":"c51d4f31e116ffb0"},
       "parts": [
         {"t":5.1,"den":131.12,"ten":"Phần 1 · Chào bạn · 🧪 thực hành CS.7"},
         {"t":131.12,"den":219.49,"ten":"Phần 1 · 🧮 Đuôi của load: từ 12 về dưới 1"},
@@ -10288,7 +10288,7 @@
         {"t":1169.87,"vi":"Tiếp theo là CS.8: ôn phỏng vấn hệ điều hành với bốn mươi câu hỏi, rồi lab tổng hợp. Đoán trước: câu hỏi đầu tiên về tiến trình và luồng sẽ là gì?"}
       ]
     },
-    "osg202-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-32-thuc-hanh-cs8-tron-68304345.mp4","durationSec":1353.73,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-32-thuc-hanh-cs8-tron-68304345.mp4","durationSec":1353.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1b6779bd2ea3c65b","etag":"d04f9e66dedb7609275cd48199f6b71e","kichThuoc":112706901,"giay":1354,"goc":1796521964433,"tron":true,"noiDung":"2d3a2d37cb22a5cb"},
       "parts": [
         {"t":5.1,"den":89.93,"ten":"Phần 1 · Chào bạn · 🧪 thực hành CS.8 · Chuẩn bị (10 phút)"},
         {"t":89.93,"den":216.82,"ten":"Phần 1 · 🧪 Bài 1 — phiếu 1: cái gì đang rò? (20 phút) · Gợi ý Bài 1"},
@@ -10490,7 +10490,7 @@
         {"t":1342.15,"vi":"Đoán trước: một câu Gantt nên dành bao nhiêu phút?"}
       ]
     },
-    "osg202-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a837b5eade448e39","etag":"97f0229b3fad5198f9472c9a4431f8ef","kichThuoc":48074791,"giay":600,"goc":1796079110644,"noiDung":"d19c8bc2d1ee106e"},
       "parts": [
         {"t":0,"den":81.35,"ten":"Chào bạn · Mục 0 bài 2 · Điểm nằm ở đâu"},
         {"t":81.35,"den":199.11,"ten":"Ba cửa chứ không phải một · Sáu mươi buổi đối chiếu với web"},
@@ -10582,7 +10582,7 @@
         {"t":581,"vi":"Giờ bạn mở Phòng thi, đề OSG202, đọc lướt một đề FE, rồi lấy giấy bút vẽ lại biểu đồ Gantt SRTF vừa xem, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-00-final-exam-ba7cc1fc.mp4","durationSec":360.64,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-00-final-exam-ba7cc1fc.mp4","durationSec":360.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"38a43ce41cee9caf","etag":"2707626289493d0ed659029194b1341d","kichThuoc":25543817,"giay":366,"goc":1797165347208,"noiDung":"7961c8efbb2fd1f5"},
       "parts": [
         {"t":0,"den":88.31,"ten":"Chào bạn · OSG202 · Thi cuối kỳ · Ôn nhầm chỗ"},
         {"t":88.31,"den":166.18,"ten":"Cái không thi ở FE · LO1–LO6 gồm ba dạng câu"},
@@ -10648,7 +10648,7 @@
         {"t":357.62,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "osg202-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a837b5eade448e39","etag":"97f0229b3fad5198f9472c9a4431f8ef","kichThuoc":48074791,"giay":600,"goc":1796079110644,"noiDung":"d19c8bc2d1ee106e"},
       "parts": [
         {"t":0,"den":81.35,"ten":"Chào bạn · Mục 0 bài 2 · Điểm nằm ở đâu"},
         {"t":81.35,"den":199.11,"ten":"Ba cửa chứ không phải một · Sáu mươi buổi đối chiếu với web"},
@@ -10740,7 +10740,7 @@
         {"t":581,"vi":"Giờ bạn mở Phòng thi, đề OSG202, đọc lướt một đề FE, rồi lấy giấy bút vẽ lại biểu đồ Gantt SRTF vừa xem, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a837b5eade448e39","etag":"97f0229b3fad5198f9472c9a4431f8ef","kichThuoc":48074791,"giay":600,"goc":1796079110644,"noiDung":"d19c8bc2d1ee106e"},
       "parts": [
         {"t":0,"den":81.35,"ten":"Chào bạn · Mục 0 bài 2 · Điểm nằm ở đâu"},
         {"t":81.35,"den":199.11,"ten":"Ba cửa chứ không phải một · Sáu mươi buổi đối chiếu với web"},
@@ -10832,7 +10832,7 @@
         {"t":581,"vi":"Giờ bạn mở Phòng thi, đề OSG202, đọc lướt một đề FE, rồi lấy giấy bút vẽ lại biểu đồ Gantt SRTF vừa xem, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-lab-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-03-lab-1-lenh-linux-tron-af3af52e.mp4","durationSec":1906.48,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-lab-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-03-lab-1-lenh-linux-tron-af3af52e.mp4","durationSec":1906.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"afdad56bf7eca5fc","etag":"fdbce3de57527af7854d1db6076656fc","kichThuoc":158724189,"giay":1906,"goc":1796261361056,"tron":true,"noiDung":"2c3b9cda3daefa22"},
       "parts": [
         {"t":5.1,"den":99.71,"ten":"Phần 1 · Chào bạn · Chương 7 là bốn bài lab"},
         {"t":99.71,"den":210.86,"ten":"Phần 1 · Bài 1: dựng cây thư mục cho backend — đề"},
@@ -11078,7 +11078,7 @@
         {"t":1888.75,"vi":"Giờ bạn kéo xuống dưới video, chạy script lab1.log, làm lại đủ chín bài trên máy mình, rồi tự chấm theo bảng năm tiêu chí trước khi nộp nhé."}
       ]
     },
-    "osg202-lab-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-04-lab-2-shell-script-tron-bc8ce82b.mp4","durationSec":2123.82,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-lab-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-04-lab-2-shell-script-tron-bc8ce82b.mp4","durationSec":2123.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f80fd4a5a74dff16","etag":"5ed8127fc1a2f9055adea6fc6053bfad","kichThuoc":173941892,"giay":2124,"goc":1796261954198,"tron":true,"noiDung":"cd6010ce81b07a37"},
       "parts": [
         {"t":5.1,"den":101.1,"ten":"Phần 1 · Chào bạn · Lab 2: shell script"},
         {"t":101.1,"den":176.38,"ten":"Phần 1 · Bài 1: biến và dấu nháy — đề"},
@@ -11337,7 +11337,7 @@
         {"t":2103.3,"vi":"Giờ bạn kéo xuống dưới video, tự viết logstats.sh cho access log bảy dòng, in số request theo mã, ba IP đứng đầu và đường dẫn chậm nhất, rồi đóng gói cả ba script để nộp nhé."}
       ]
     },
-    "osg202-lab-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-05-lab-3-lap-trinh-c-tron-f9ad66d3.mp4","durationSec":2747.37,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-lab-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-05-lab-3-lap-trinh-c-tron-f9ad66d3.mp4","durationSec":2747.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6598d2f93a4a297a","etag":"80891f44b0311ae18a683703d039a5c9","kichThuoc":228302770,"giay":2747,"goc":1796262591320,"tron":true,"noiDung":"114a5734f5955828"},
       "parts": [
         {"t":5.1,"den":121.97,"ten":"Phần 1 · Chào bạn · Lab 3: lập trình C trên Linux"},
         {"t":121.97,"den":208.22,"ten":"Phần 1 · Bài 1: cảnh báo, biên dịch và liên kết — đề"},
@@ -11686,7 +11686,7 @@
         {"t":2730.37,"vi":"Giờ bạn kéo xuống dưới video, chép khung mini.c, làm bước một và bước hai trước, rồi chạy bộ kiểm thử sau mỗi bước cho tới khi khớp hết nhé."}
       ]
     },
-    "osg202-lab-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-06-lab-4-quan-sat-he-thong-tron-218baa17.mp4","durationSec":3157.33,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-lab-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/07-linux-va-shell-lab/07-06-lab-4-quan-sat-he-thong-tron-218baa17.mp4","durationSec":3157.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b8f9e9c26978ec31","etag":"51c87dc05398f05d3065fd2a1b5fb95f","kichThuoc":249162827,"giay":3157,"goc":1796263318355,"tron":true,"noiDung":"ab4365f0e938adf4"},
       "parts": [
         {"t":5.1,"den":126.26,"ten":"Phần 1 · Chào bạn · Lab 4: quan sát hệ thống"},
         {"t":126.26,"den":227.88,"ten":"Phần 1 · Bài 1: ai đang chạy, ai khởi động ai — đề"},
@@ -12075,7 +12075,7 @@
         {"t":3140.68,"vi":"Giờ bạn kéo xuống dưới video, chép khung doctor.sh, dựng ba đối tượng thử, rồi làm từng tầng cho tới khi output khớp đặc tả nhé."}
       ]
     },
-    "osg202-n1-1-cloud-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/08-nang-cao-ao-hoa-dam-may/08-01-slide-ao-hoa-dam-may-tron-8b1d756c.mp4","durationSec":4014.53,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-n1-1-cloud-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/08-nang-cao-ao-hoa-dam-may/08-01-slide-ao-hoa-dam-may-tron-8b1d756c.mp4","durationSec":4014.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1f69f1a110c43427","etag":"b75f35ec3bf9d67c8de7b26c72d84bdc","kichThuoc":391510723,"giay":4015,"goc":1796264090847,"tron":true,"noiDung":"c84e7b44efe45542"},
       "parts": [
         {"t":5.1,"den":123.1,"ten":"Phần 1 · Chào bạn · Nâng cao 1: ảo hoá và đám mây"},
         {"t":123.1,"den":267.64,"ten":"Phần 1 · Slide 1: bạn đang ở trong container — nhân của ai?"},
@@ -12537,7 +12537,7 @@
         {"t":3996.78,"vi":"Giờ bạn kéo xuống dưới video, chạy mô hình pre-copy với tốc độ ghi năm trăm MiB mỗi giây, đoán trước số vòng và thời gian dừng, rồi đối chiếu nhé."}
       ]
     },
-    "osg202-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-07-thuc-hanh-chuong-1-tron-01a14eaa.mp4","durationSec":1279.7,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-07-thuc-hanh-chuong-1-tron-01a14eaa.mp4","durationSec":1279.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c42957346bd369a","etag":"2bb6e386728cc252688cef3e26b37ffc","kichThuoc":105299218,"giay":1280,"goc":1796257030274,"tron":true,"noiDung":"9ef1ddca2eebfe86"},
       "parts": [
         {"t":5.1,"den":80.29,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 1"},
         {"t":80.29,"den":201.19,"ten":"Phần 1 · Bài 1: lời giải — tám thao tác"},
@@ -12701,7 +12701,7 @@
         {"t":1260.14,"vi":"Giờ bạn kéo xuống dưới video, mở terminal gõ lại sao-chep.c, đổi bộ đệm thành một trăm byte rồi đếm lại số lần read; xong thì mở thư mục proc của shell mình ra đọc thử nhé."}
       ]
     },
-    "osg202-on-ch10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-04-thuc-hanh-chuong-10-tron-94a9e1f7.mp4","durationSec":1240.41,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-04-thuc-hanh-chuong-10-tron-94a9e1f7.mp4","durationSec":1240.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e3aa72439a78a4fb","etag":"ad451f83aaa7ce3a7a89c6669e1a94b5","kichThuoc":94924779,"giay":1240,"goc":1796505551268,"tron":true,"noiDung":"5338058331e81c2f"},
       "parts": [
         {"t":5.1,"den":109.86,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 10"},
         {"t":109.86,"den":239.46,"ten":"Phần 1 · Bài 1: lời giải — trọng số chia tổng"},
@@ -12883,7 +12883,7 @@
         {"t":1220.3,"vi":"Chương mười một là Windows: ta sẽ so mọi hàng của bảng tổng kết với một hệ thống thứ hai. Giờ bạn kéo xuống dưới video, chạy quyen-bai.sh và thử thêm chế độ bảy bảy không nhé."}
       ]
     },
-    "osg202-on-ch11": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/12-windows/12-03-thuc-hanh-chuong-11-tron-05478466.mp4","durationSec":1324.61,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch11": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/12-windows/12-03-thuc-hanh-chuong-11-tron-05478466.mp4","durationSec":1324.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"50756634d20dbf0f","etag":"06ed1b6a44774032452cefdc55ceb7f2","kichThuoc":104927986,"giay":1325,"goc":1796508872394,"tron":true,"noiDung":"d016ff0722937048"},
       "parts": [
         {"t":5.1,"den":113.67,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 11"},
         {"t":113.67,"den":196.96,"ten":"Phần 1 · Bài 1: lời giải — chương trình tính"},
@@ -13081,7 +13081,7 @@
         {"t":1311.58,"vi":"Giờ bạn kéo xuống dưới video, chạy lại bốn chương trình trong container của lab nhé."}
       ]
     },
-    "osg202-on-ch12": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/13-thiet-ke-he-dieu-hanh/13-02-thuc-hanh-chuong-12-tron-b516885b.mp4","durationSec":1145.64,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch12": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/13-thiet-ke-he-dieu-hanh/13-02-thuc-hanh-chuong-12-tron-b516885b.mp4","durationSec":1145.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"645ed3352b7a521c","etag":"3c3471966421b0df322bc189280c73bb","kichThuoc":85566378,"giay":1146,"goc":1796509946257,"tron":true,"noiDung":"9049290f62d16b55"},
       "parts": [
         {"t":5.1,"den":139.4,"ten":"Phần 1 · Chào bạn · tám bài của Chương 12"},
         {"t":139.4,"den":238.29,"ten":"Phần 1 · Bài 2: bảng màu và thời gian trung bình — đề"},
@@ -13256,7 +13256,7 @@
         {"t":1130.42,"vi":"Giờ bạn kéo xuống dưới video, chạy dd với bs bằng bốn nghìn không trăm chín mươi sáu, đếm lời gọi của chính bạn nhé."}
       ]
     },
-    "osg202-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-10-thuc-hanh-chuong-2-tron-0c9aac88.mp4","durationSec":1061.53,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-10-thuc-hanh-chuong-2-tron-0c9aac88.mp4","durationSec":1061.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fbc68fcf4bdfe366","etag":"76ac69594cebe64378a580b6a3e63aa1","kichThuoc":89473223,"giay":1062,"goc":1796259065779,"tron":true,"noiDung":"a844ad5f900ac766"},
       "parts": [
         {"t":5.1,"den":122.76,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 2 · Bài 2: đoán output — đề"},
         {"t":122.76,"den":200.01,"ten":"Phần 1 · Bài 3: sửa tranh chấp — đề · Bài 3: lời giải chạy thật"},
@@ -13399,7 +13399,7 @@
         {"t":1046.83,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương 2, rồi sang Chương 3: quản lý bộ nhớ nhé."}
       ]
     },
-    "osg202-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-07-thuc-hanh-chuong-3-tron-ded6329a.mp4","durationSec":1307.54,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-07-thuc-hanh-chuong-3-tron-ded6329a.mp4","durationSec":1307.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"df547f65a16e933d","etag":"e68cce99c7875ef5aee81b5104b7162f","kichThuoc":120156712,"giay":1308,"goc":1796495732756,"tron":true,"noiDung":"464e20263a8acb55"},
       "parts": [
         {"t":5.1,"den":94.46,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 3 · Bài 1: dịch địa chỉ — đề"},
         {"t":94.46,"den":206.22,"ten":"Phần 1 · Bài 1: lời giải chạy thật · Bài 2: tách, cỡ, đếm — đề"},
@@ -13562,7 +13562,7 @@
         {"t":1293.57,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương 3 trên bài web, rồi hẵng sang Chương 4 nhé."}
       ]
     },
-    "osg202-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-05-thuc-hanh-chuong-4-tron-b18d7375.mp4","durationSec":1022.34,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-05-thuc-hanh-chuong-4-tron-b18d7375.mp4","durationSec":1022.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ff7c8c2517813927","etag":"897be3742f0a9be53b9c7bd766bde905","kichThuoc":80460545,"giay":1022,"goc":1796144228144,"tron":true,"noiDung":"bb5d55b88621df71"},
       "parts": [
         {"t":5.1,"den":129.76,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 4"},
         {"t":129.76,"den":228.36,"ten":"Phần 1 · Bài 2: byte thứ N ở đâu — đề"},
@@ -13696,7 +13696,7 @@
         {"t":1004.53,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương 4, rồi gõ lại ba phiên terminal của bài năm, sáu, bảy, rồi hẵng sang Chương 5 nhé."}
       ]
     },
-    "osg202-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-05-thuc-hanh-chuong-5-tron-e7583f63.mp4","durationSec":1008.24,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-05-thuc-hanh-chuong-5-tron-e7583f63.mp4","durationSec":1008.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"34552fbe5163f916","etag":"2a6480f7f7b0e2d5863341038650a0df","kichThuoc":79597464,"giay":1008,"goc":1796496809037,"tron":true,"noiDung":"fb21c4cf0bfc14cc"},
       "parts": [
         {"t":5.1,"den":98.88,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 5"},
         {"t":98.88,"den":179.25,"ten":"Phần 1 · Bài 1: FCFS và SSF, chỗ hoà ở bước đầu"},
@@ -13824,7 +13824,7 @@
         {"t":992.25,"vi":"Giờ bạn kéo xuống dưới video, mở terminal, gõ lại bốn bài này, rồi làm quiz Chương 5 trước khi sang Chương 6 nhé."}
       ]
     },
-    "osg202-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-04-thuc-hanh-chuong-6-tron-bd690b59.mp4","durationSec":1045.36,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-04-thuc-hanh-chuong-6-tron-bd690b59.mp4","durationSec":1045.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09104b4b4123ed48","etag":"776858675389cb5e6675fd32be87637e","kichThuoc":85266487,"giay":1045,"goc":1796261047009,"tron":true,"noiDung":"61372bad0fcd38f1"},
       "parts": [
         {"t":5.1,"den":117.42,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 6"},
         {"t":117.42,"den":209.32,"ten":"Phần 1 · Bài 1: bốn yêu cầu — và chương trình C kiểm lại"},
@@ -13957,7 +13957,7 @@
         {"t":1025.95,"vi":"Giờ bạn kéo xuống dưới video, mở terminal gõ lại vong-ba.c, tự sửa thứ tự khoá rồi chạy cho tới khi tổng ra ba nghìn; xong thì sang Lab 1, Linux và Shell nhé."}
       ]
     },
-    "osg202-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/09-he-thong-nhieu-bo-xu-ly/09-03-thuc-hanh-chuong-8-tron-7a460a6e.mp4","durationSec":1273.17,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/09-he-thong-nhieu-bo-xu-ly/09-03-thuc-hanh-chuong-8-tron-7a460a6e.mp4","durationSec":1273.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98ceb0ab0710af8d","etag":"d8c15d0f201fd3778ad4608f625bb6b3","kichThuoc":104598670,"giay":1273,"goc":1796267912415,"tron":true,"noiDung":"2d186a18bf79d9c9"},
       "parts": [
         {"t":5.1,"den":99.6,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 8"},
         {"t":99.6,"den":201.93,"ten":"Phần 1 · Bài 1: lời giải — chương trình tính"},
@@ -14140,7 +14140,7 @@
         {"t":1257.39,"vi":"Giờ bạn kéo xuống dưới video, chạy cach-dong trên máy của bạn, và xem chỗ giảm nằm ở sáu mươi tư hay một trăm hai mươi tám byte nhé."}
       ]
     },
-    "osg202-on-ch9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/10-bao-mat/10-03-thuc-hanh-chuong-9-tron-93b33638.mp4","durationSec":1253.4,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-ch9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/10-bao-mat/10-03-thuc-hanh-chuong-9-tron-93b33638.mp4","durationSec":1253.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f319906e58ce65a","etag":"b354c9646df8273da6c9c039f28c620c","kichThuoc":106571438,"giay":1253,"goc":1796499540090,"tron":true,"noiDung":"913e644afadb3532"},
       "parts": [
         {"t":5.1,"den":110.71,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 9"},
         {"t":110.71,"den":214.27,"ten":"Phần 1 · Bài 1: lời giải — cắt cột, cắt hàng"},
@@ -14315,7 +14315,7 @@
         {"t":1239.53,"vi":"Giờ bạn kéo xuống dưới video, chạy bien-dich.sh và đổi thử độ dài đối số xem bản nào sập trước nhé."}
       ]
     },
-    "osg202-on-fe-chien-thuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-02-on-fe-chien-thuat-tron-fcc9f9c8.mp4","durationSec":2225.69,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-fe-chien-thuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-02-on-fe-chien-thuat-tron-fcc9f9c8.mp4","durationSec":2225.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"59b9445a161a739a","etag":"8cbc508393c47f0b94eb76a8a942fc9b","kichThuoc":170959797,"giay":2226,"goc":1797104386375,"tron":true,"noiDung":"521cd67005eeae54"},
       "parts": [
         {"t":5.1,"den":123.09,"ten":"Phần 1 · Chào bạn · 🎯 ôn FE chiến thuật · FE trong một đoạn"},
         {"t":123.09,"den":198.58,"ten":"Phần 1 · Chạy thật: bộ đếm của bài web · Ngân hàng tự lặp lại"},
@@ -14663,7 +14663,7 @@
         {"t":2217.08,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "osg202-on-n1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/08-nang-cao-ao-hoa-dam-may/08-02-thuc-hanh-n1-tron-edb1ea12.mp4","durationSec":1129.6,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-on-n1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/08-nang-cao-ao-hoa-dam-may/08-02-thuc-hanh-n1-tron-edb1ea12.mp4","durationSec":1129.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"adfbd5bedbaf2b1d","etag":"e15b04751c46db53b1d523b37de3c8a8","kichThuoc":93869819,"giay":1130,"goc":1796265223207,"tron":true,"noiDung":"c5b9876ba4aaa669"},
       "parts": [
         {"t":5.1,"den":90.76,"ten":"Phần 1 · Chào bạn · bảy bài của Chương 7"},
         {"t":90.76,"den":198.66,"ten":"Phần 1 · Bài 1: lời giải — lưới 5 × 5 và chương trình"},
@@ -14800,7 +14800,7 @@
         {"t":1114.52,"vi":"Giờ bạn kéo xuống dưới video, chạy uname trong WSL hay máy ảo của bạn, rồi xếp nó vào đúng loại nhé."}
       ]
     },
-    "osg202-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-01-slide-cs1-tien-trinh-linux-tron-f7161b37.mp4","durationSec":2518.44,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-01-slide-cs1-tien-trinh-linux-tron-f7161b37.mp4","durationSec":2518.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"053cd8d4d201e223","etag":"6ae82f95848020097df0a79cc7f0b30d","kichThuoc":255154313,"giay":2518,"goc":1796510412827,"tron":true,"noiDung":"1ba4dc6fdb02f780"},
       "parts": [
         {"t":5.1,"den":102.93,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.1"},
         {"t":102.93,"den":237.01,"ten":"Phần 1 · Slide 2: sáu thứ bạn mang về"},
@@ -15160,7 +15160,7 @@
         {"t":2506.78,"vi":"Sau đó thêm cờ init, so sánh, rồi sang bài sau nhé."}
       ]
     },
-    "osg202-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-02-slide-cs1-tin-hieu-tat-em-tron-d567bd42.mp4","durationSec":2993.81,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-02-slide-cs1-tin-hieu-tat-em-tron-d567bd42.mp4","durationSec":2993.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6399a01ec6d3c984","etag":"b9a33049ea81f46ba794b60a4951f097","kichThuoc":285365907,"giay":2994,"goc":1796511124128,"tron":true,"noiDung":"bc6ea7f3b640ea0b"},
       "parts": [
         {"t":5.1,"den":90.34,"ten":"Phần 1 · Chào bạn · CS.1 — tín hiệu và tắt êm"},
         {"t":90.34,"den":265.75,"ten":"Phần 1 · Chạy thật: kill -l, giải mã 143, và SIGQUIT xin JVM một thread dump"},
@@ -15593,7 +15593,7 @@
         {"t":2978.13,"vi":"Giờ bạn mở Dockerfile và tệp compose của dự án mình, so hạn chót dừng với hẹn giờ trong mã, rồi sang bài thực hành nhé."}
       ]
     },
-    "osg202-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-05-slide-cs2-file-descriptor-tron-42cc8ab6.mp4","durationSec":2789.29,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-05-slide-cs2-file-descriptor-tron-42cc8ab6.mp4","durationSec":2789.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a389948b6ef13347","etag":"7fd1c65834ce1eaaa637681cf1ad934b","kichThuoc":279309062,"giay":2789,"goc":1797104199067,"tron":true,"noiDung":"f9514be5bbf3f81c"},
       "parts": [
         {"t":5.1,"den":170.12,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.2 · Slide 1: ống nước của I/O"},
         {"t":170.12,"den":274.87,"ten":"Phần 1 · Slide 2: sáu thứ bạn mang về"},
@@ -15992,7 +15992,7 @@
         {"t":2772.45,"vi":"Giờ bạn chạy một server bất kỳ, rồi gõ ss gạch ltnp. Đọc được PID và số fd đang giữ cổng thì sang bài sau nhé."}
       ]
     },
-    "osg202-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-06-slide-cs2-gioi-han-ro-ri-tron-92cb5d40.mp4","durationSec":2640.47,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-06-slide-cs2-gioi-han-ro-ri-tron-92cb5d40.mp4","durationSec":2640.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f0fed91bf9ec9e82","etag":"0f5938cfe31e159da7875a23ae8c9c8f","kichThuoc":270296706,"giay":2640,"goc":1796511907725,"tron":true,"noiDung":"47891b3767320f9e"},
       "parts": [
         {"t":5.1,"den":127.45,"ten":"Phần 1 · Chào bạn · CS.2 bài 2"},
         {"t":127.45,"den":209.41,"ten":"Phần 1 · Chạy thật: gioi-han.sh — Node tự nâng giới hạn mềm"},
@@ -16379,7 +16379,7 @@
         {"t":2629.68,"vi":"Nhưng trước đó, hãy làm bài thực hành CS.2."}
       ]
     },
-    "osg202-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-09-slide-cs3-thread-pool-event-loop-tron-611ed3c9.mp4","durationSec":2095.74,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-09-slide-cs3-thread-pool-event-loop-tron-611ed3c9.mp4","durationSec":2095.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"53047b2cca4d4ede","etag":"4aa461ff9d58334fd5a51b57a0f37c13","kichThuoc":232562989,"giay":2096,"goc":1796513018145,"tron":true,"noiDung":"eb370a2e44e239ac"},
       "parts": [
         {"t":5.1,"den":109.92,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.3"},
         {"t":109.92,"den":277.71,"ten":"Phần 1 · Slide 2: năm kết quả · Slide 3: hai nhà hàng"},
@@ -16690,7 +16690,7 @@
         {"t":2085.94,"vi":"Ra ba mươi hai thì sang bài sau nhé."}
       ]
     },
-    "osg202-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-10-slide-cs3-event-loop-node-tron-0d2d9802.mp4","durationSec":2799.42,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-10-slide-cs3-event-loop-node-tron-0d2d9802.mp4","durationSec":2799.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6e16f951cd95f46c","etag":"49e2e080edc58e067cd46388762e37a9","kichThuoc":296360229,"giay":2799,"goc":1796513723376,"tron":true,"noiDung":"e9e9ead0a58e549c"},
       "parts": [
         {"t":5.1,"den":106.68,"ten":"Phần 1 · Chào bạn · ⭐ CS.3 — mô hình 2: Node.js"},
         {"t":106.68,"den":292.45,"ten":"Phần 1 · Chạy thật: đếm luồng của một tiến trình node"},
@@ -17117,7 +17117,7 @@
         {"t":2789.21,"vi":"Thấy backlog rồi thì sang bài thực hành nhé."}
       ]
     },
-    "osg202-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-13-slide-cs4-async-io-epoll-tron-9680906d.mp4","durationSec":2126.66,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-13-slide-cs4-async-io-epoll-tron-9680906d.mp4","durationSec":2126.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"45cef5fc6e9207ee","etag":"83e64057566942f9cca7d862009a2847","kichThuoc":233108110,"giay":2127,"goc":1796514715050,"tron":true,"noiDung":"665b32c8c9071d31"},
       "parts": [
         {"t":5.1,"den":117.86,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.4"},
         {"t":117.86,"den":278.74,"ten":"Phần 1 · Slide 2: năm kết quả · Slide 3: kiện hàng — năm cách chờ"},
@@ -17449,7 +17449,7 @@
         {"t":2107.58,"vi":"Phần sau: cái bẫy làm treo server epoll, kích theo sườn. Đoán trước: nếu chỉ được báo một lần khi dữ liệu tới, mà bạn đọc chưa hết, thì phần còn lại ra sao?"}
       ]
     },
-    "osg202-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-14-slide-cs4-epoll-thuc-chien-tron-02af14ce.mp4","durationSec":2906.45,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-14-slide-cs4-epoll-thuc-chien-tron-02af14ce.mp4","durationSec":2906.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b10626377a785496","etag":"bfef9479168cca56277aa4bede325529","kichThuoc":321590955,"giay":2906,"goc":1796515113246,"tron":true,"noiDung":"d78ad01a43e11b0c"},
       "parts": [
         {"t":5.1,"den":157.22,"ten":"Phần 1 · Chào bạn · ⭐ CS.4 bài 2"},
         {"t":157.22,"den":242.65,"ten":"Phần 1 · 🧮 Mức và sườn, dựng từ output thật"},
@@ -17890,7 +17890,7 @@
         {"t":2897.04,"vi":"Tổng bộ nhớ ảo là bao nhiêu?"}
       ]
     },
-    "osg202-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-17-slide-cs5-bo-nho-server-tron-080a22c5.mp4","durationSec":2832.19,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-17-slide-cs5-bo-nho-server-tron-080a22c5.mp4","durationSec":2832.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e07f1f67cecd54e","etag":"6a150106abec6acb086e7c1235599872","kichThuoc":306339708,"giay":2832,"goc":1796516078206,"tron":true,"noiDung":"7986deec3e30c55f"},
       "parts": [
         {"t":5.1,"den":163.94,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.5"},
         {"t":163.94,"den":267.49,"ten":"Phần 1 · Slide 2: sáu kết quả"},
@@ -18329,7 +18329,7 @@
         {"t":2817.96,"vi":"Đoán trước: không đặt Xmx, container một GiB, JVM lấy heap tối đa bao nhiêu?"}
       ]
     },
-    "osg202-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-18-slide-cs5-heap-jvm-node-tron-86c523dc.mp4","durationSec":3217.22,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-18-slide-cs5-heap-jvm-node-tron-86c523dc.mp4","durationSec":3217.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bcdf2eb7fec747ba","etag":"eb9cedb6bf627d45611c375034772e82","kichThuoc":344574194,"giay":3217,"goc":1797599008393,"tron":true,"noiDung":"adfb05461663cbb7"},
       "parts": [
         {"t":5.1,"den":104.73,"ten":"Phần 1 · Chào bạn · ⭐ CS.5 — JVM trong container"},
         {"t":104.73,"den":197.47,"ten":"Phần 1 · Chạy thật: jvm-container.sh — 512 MiB"},
@@ -18823,7 +18823,7 @@
         {"t":3205.73,"vi":"Rồi CS.6: container là namespace cộng cgroup."}
       ]
     },
-    "osg202-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-21-slide-cs6-container-tron-3a8add4c.mp4","durationSec":2179.69,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-21-slide-cs6-container-tron-3a8add4c.mp4","durationSec":2179.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0634af121bc3d2d9","etag":"8c727c0ca1d9ba11bda1a935d19df59b","kichThuoc":223622151,"giay":2180,"goc":1796517208875,"tron":true,"noiDung":"4e85b875b33629b1"},
       "parts": [
         {"t":5.1,"den":139.94,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.6"},
         {"t":139.94,"den":291.08,"ten":"Phần 1 · Slide 2: sáu mục tiêu"},
@@ -19149,7 +19149,7 @@
         {"t":2164.29,"vi":"Đoán trước: một fork bomb trong cgroup có pids.max bằng hai mươi thì máy còn tạo được tiến trình mới bên ngoài không?"}
       ]
     },
-    "osg202-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-22-slide-cs6-cgroup-overlay-tron-d1945706.mp4","durationSec":3577.26,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-22-slide-cs6-cgroup-overlay-tron-d1945706.mp4","durationSec":3577.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d321a9097e136337","etag":"b747d1a8e15f43d3576a5173e7d24118","kichThuoc":369514097,"giay":3577,"goc":1796517585930,"tron":true,"noiDung":"51f4457f58249dfa"},
       "parts": [
         {"t":5.1,"den":83.33,"ten":"Phần 1 · Chào bạn · ⭐ CS.6 cgroup v2"},
         {"t":83.33,"den":170.15,"ten":"Phần 1 · Chạy thật: cg-gioi-thieu.sh — cây cgroup là hệ thống tệp"},
@@ -19637,7 +19637,7 @@
         {"t":3558.61,"vi":"Tiếp theo là bài thực hành CS.6: so sánh namespace, Java trong pids-limit năm mươi, đo độ trễ dưới cpu.max, và lớp image không nhỏ đi."}
       ]
     },
-    "osg202-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-25-slide-cs7-hieu-nang-tron-17efb632.mp4","durationSec":3066.26,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-25-slide-cs7-hieu-nang-tron-17efb632.mp4","durationSec":3066.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bef790e5fb7c66d7","etag":"240ee3a7b57a22463d94b345dd0ec78f","kichThuoc":315149420,"giay":3066,"goc":1796518626287,"tron":true,"noiDung":"7aea5a6a7c7707c3"},
       "parts": [
         {"t":5.1,"den":138.9,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.7"},
         {"t":138.9,"den":236.52,"ten":"Phần 1 · Slide 2: năm kết quả"},
@@ -20079,7 +20079,7 @@
         {"t":3054.38,"vi":"Đoán trước: trong flame graph, chiều rộng của một ô nghĩa là gì?"}
       ]
     },
-    "osg202-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-26-slide-cs7-chan-doan-tron-55a65785.mp4","durationSec":2401.73,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-26-slide-cs7-chan-doan-tron-55a65785.mp4","durationSec":2401.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"03194395857194fe","etag":"24e3683b126c3157578f2d7a32efcaff","kichThuoc":259996994,"giay":2402,"goc":1796519678218,"tron":true,"noiDung":"055630f6bb579664"},
       "parts": [
         {"t":5.1,"den":145.33,"ten":"Phần 1 · Chào bạn · ⭐ CS.7 nửa sau"},
         {"t":145.33,"den":221.51,"ten":"Phần 1 · Ba luật đọc flame graph, và cách vẽ một cái thật"},
@@ -20424,7 +20424,7 @@
         {"t":2385.01,"vi":"Tự tính load, đếm syscall của một kiểu ghi log, tràn hàng đợi accept, lỗi trang, xem GC bằng jstat, và một tiến trình bí ẩn."}
       ]
     },
-    "osg202-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-29-slide-cs8-phong-van-tron-2836a5b3.mp4","durationSec":2579.8,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-29-slide-cs8-phong-van-tron-2836a5b3.mp4","durationSec":2579.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b71c7192630c64af","etag":"3a3b510333f3e5bf0257f66b12859084","kichThuoc":257835971,"giay":2580,"goc":1796520349350,"tron":true,"noiDung":"c5e2e5ae132a4f8c"},
       "parts": [
         {"t":5.1,"den":104.15,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.8"},
         {"t":104.15,"den":237.85,"ten":"Phần 1 · Slide 2: năm kết quả"},
@@ -20790,7 +20790,7 @@
         {"t":2567.77,"vi":"Đoán trước: một tiến trình có xin được nhiều bộ nhớ ảo hơn RAM thật không?"}
       ]
     },
-    "osg202-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-30-slide-cs8-phong-van-bo-nho-tep-tron-8f1dc3df.mp4","durationSec":2397.95,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-30-slide-cs8-phong-van-bo-nho-tep-tron-8f1dc3df.mp4","durationSec":2397.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6381a3514401913","etag":"c8c202f71fc0832c1ca0e3b58472496b","kichThuoc":221880104,"giay":2398,"goc":1796520781570,"tron":true,"noiDung":"6f87e43a0faf62a1"},
       "parts": [
         {"t":5.1,"den":137.61,"ten":"Phần 1 · Chào bạn · ⭐ CS.8 câu 21–28"},
         {"t":137.61,"den":241.26,"ten":"Phần 1 · Q22 · phân trang dịch địa chỉ"},
@@ -21128,7 +21128,7 @@
         {"t":2388.74,"vi":"Bạn sẽ đo gì đầu tiên?"}
       ]
     },
-    "osg202-slide-cs8-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-31-slide-cs8-capstone-tron-9fe3e1cf.mp4","durationSec":1859.37,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-cs8-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-31-slide-cs8-capstone-tron-9fe3e1cf.mp4","durationSec":1859.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d9eba0df7513e1b","etag":"a4f82d8e187a3b50b1dcf7125e805f3d","kichThuoc":216722112,"giay":1859,"goc":1796521415917,"tron":true,"noiDung":"0d51378ac90a678f"},
       "parts": [
         {"t":5.1,"den":109.34,"ten":"Phần 1 · Chào bạn · ⭐ CS.8 capstone"},
         {"t":109.34,"den":239.29,"ten":"Phần 1 · Luật chơi: đo từ bên ngoài, mở mã sau"},
@@ -21389,7 +21389,7 @@
         {"t":1841.47,"vi":"Bài sau là bài thực hành CS.8: bạn tự chạy orders-api, tự đo, tự sửa. Đoán trước: lệnh đầu tiên bạn gõ cho phiếu một là gì?"}
       ]
     },
-    "osg202-slide-osg1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-01-slide-gioi-thieu-tron-a8482581.mp4","durationSec":2410.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96e49a6923a6e4f0","etag":"719078040743ff22643df576d3e6189c","kichThuoc":251835663,"giay":2411,"goc":1796141922143,"tron":true,"noiDung":"a756441f6d4e39c0"},
       "parts": [
         {"t":5.1,"den":121.89,"ten":"Phần 1 · Chào bạn · OSG202 Chương 1"},
         {"t":121.89,"den":210.57,"ten":"Phần 1 · Chạy thật: hỏi Linux về các bộ phận của máy"},
@@ -21719,7 +21719,7 @@
         {"t":2393.98,"vi":"Giờ bạn mở Linux, chạy pstree, tree, và ps aux gạch đứng grep gạch đứng wc cờ l, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "osg202-slide-osg1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-02-slide-loi-goi-he-thong-tron-b847ffda.mp4","durationSec":2212.76,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/01-gioi-thieu-he-dieu-hanh/01-02-slide-loi-goi-he-thong-tron-b847ffda.mp4","durationSec":2212.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a4c31b0b0ebc789","etag":"49d7ac36cf20fc9a51b509d27141164d","kichThuoc":239998332,"giay":2213,"goc":1797101258750,"tron":true,"noiDung":"0561ef92c9c2c66b"},
       "parts": [
         {"t":5.1,"den":133.12,"ten":"Phần 1 · Chào bạn · 1.B phần 1"},
         {"t":133.12,"den":211.36,"ten":"Phần 1 · Chạy thật: một lời gọi nhân, ba đường đi"},
@@ -22013,7 +22013,7 @@
         {"t":2193.74,"vi":"Giờ bạn mở Linux, tạo hai tệp C và một header, tự gõ make, chạm vào một tệp và xem make chỉ dịch lại phần cần thiết, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "osg202-slide-osg10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-01-slide-unix-linux-tien-trinh-tron-63b034ad.mp4","durationSec":6006.36,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-01-slide-unix-linux-tien-trinh-tron-63b034ad.mp4","durationSec":6006.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57c14d21933b7775","etag":"ae15e663d94b219013dde114e30cef30","kichThuoc":548699797,"giay":6006,"goc":1796499886811,"tron":true,"noiDung":"96daf485b5ced977"},
       "parts": [
         {"t":5.1,"den":99.14,"ten":"Phần 1 · Chào bạn · mở đầu Chương 10 · Bản đồ bài 10.A: slide 1–19"},
         {"t":99.14,"den":217.77,"ten":"Phần 1 · Slide 1: ca nghiên cứu — UNIX, Linux, bản phân phối"},
@@ -22872,7 +22872,7 @@
         {"t":5984.01,"vi":"Hết mười A. Bài sau, mười B: quản lý bộ nhớ trong Linux. Giờ bạn kéo xuống dưới video, chạy hai vòng lặp ngốn CPU với nice không và nice năm, ghim cùng một CPU bằng taskset, rồi xem top nhé."}
       ]
     },
-    "osg202-slide-osg10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-02-slide-linux-bo-nho-io-tep-tron-7ef1c2d1.mp4","durationSec":9021.04,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-02-slide-linux-bo-nho-io-tep-tron-7ef1c2d1.mp4","durationSec":9021.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c0db0272d61e378","etag":"828bdb975c2b82192fd86a1d877f4e78","kichThuoc":818999933,"giay":9021,"goc":1796501204681,"tron":true,"noiDung":"94f8c8e5c850001d"},
       "parts": [
         {"t":5.1,"den":96.57,"ten":"Phần 1 · Chào bạn · ôn 10.A · mở đầu 10.B"},
         {"t":96.57,"den":234.04,"ten":"Phần 1 · Slide 20: Hình 10-12 — không gian địa chỉ ảo"},
@@ -24147,7 +24147,7 @@
         {"t":9006.06,"vi":"Giờ bạn kéo xuống dưới video, tạo ba người dùng như alice, bob, carol và tự lặp lại bảng bảy hàng nhé."}
       ]
     },
-    "osg202-slide-osg10-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-03-slide-android-tron-2b71b8ea.mp4","durationSec":8683.61,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg10-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/11-unix-linux-android/11-03-slide-android-tron-2b71b8ea.mp4","durationSec":8683.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d328a8468adc7a9","etag":"912d5b58c4f893f463df347f5d67bcf9","kichThuoc":790476649,"giay":8684,"goc":1796503647087,"tron":true,"noiDung":"e2337781ed499de5"},
       "parts": [
         {"t":5.1,"den":122.52,"ten":"Phần 1 · Chào bạn · hết 10.B · mở đầu 10.C"},
         {"t":122.52,"den":218.74,"ten":"Phần 1 · Slide 49: tám mục tiêu thiết kế"},
@@ -25437,7 +25437,7 @@
         {"t":8666.6,"vi":"Tiếp theo là ôn Chương mười, với bài tập có chạy thật. Giờ bạn kéo xuống dưới video, mở mục dàn ý thuyết trình của bài web và chia vai cho nhóm nhé."}
       ]
     },
-    "osg202-slide-osg11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/12-windows/12-01-slide-windows-cau-truc-tron-13401d64.mp4","durationSec":5138.35,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/12-windows/12-01-slide-windows-cau-truc-tron-13401d64.mp4","durationSec":5138.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"256a009ec829a75a","etag":"ce732493f883433712d439e315581981","kichThuoc":483765533,"giay":5138,"goc":1796505897868,"tron":true,"noiDung":"caa3513b8ee0873c"},
       "parts": [
         {"t":5.1,"den":98.12,"ten":"Phần 1 · Chào bạn · mở đầu Chương 11"},
         {"t":98.12,"den":175.72,"ten":"Phần 1 · Slide 1: Case Study 2 — hai căn bếp"},
@@ -26151,7 +26151,7 @@
         {"t":5125.58,"vi":"Giờ bạn kéo xuống dưới video, tập vẽ Hình mười một gạch hai mươi theo năm bước nhé."}
       ]
     },
-    "osg202-slide-osg11-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/12-windows/12-02-slide-windows-ben-trong-tron-5a28ed9c.mp4","durationSec":9069.42,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg11-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/12-windows/12-02-slide-windows-ben-trong-tron-5a28ed9c.mp4","durationSec":9069.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2254bdaa81f9a087","etag":"29241e3c148e5c222e3390bff9afa1a3","kichThuoc":807260613,"giay":9069,"goc":1796506822735,"tron":true,"noiDung":"4c70a389481e73ae"},
       "parts": [
         {"t":5.1,"den":87.58,"ten":"Phần 1 · Chào bạn · từ 11.A sang 11.B · Bản đồ bài 11.B: slide 28–64"},
         {"t":87.58,"den":220.91,"ten":"Phần 1 · Slide 28: Hình 11-22 — bốn mức đơn vị thực thi"},
@@ -27438,7 +27438,7 @@
         {"t":9057.5,"vi":"Giờ bạn kéo xuống dưới video, lập nhóm và chia năm phần thuyết trình nhé."}
       ]
     },
-    "osg202-slide-osg12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/13-thiet-ke-he-dieu-hanh/13-01-slide-thiet-ke-hdh-tron-32543eb0.mp4","durationSec":4913.43,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/13-thiet-ke-he-dieu-hanh/13-01-slide-thiet-ke-hdh-tron-32543eb0.mp4","durationSec":4913.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b721010ee1493e1c","etag":"9a58cc02bcb376c2efcea8a2fcf4710b","kichThuoc":410406498,"giay":4913,"goc":1796509080267,"tron":true,"noiDung":"98aa9fbbf1638fc3"},
       "parts": [
         {"t":5.1,"den":106,"ten":"Phần 1 · Chào bạn · Chương 12"},
         {"t":106,"den":255.6,"ten":"Phần 1 · Slide 1 ➕: thứ tự của chương · giao diện trước cài đặt · dân backend"},
@@ -28176,7 +28176,7 @@
         {"t":4900.42,"vi":"Giờ bạn kéo xuống dưới video, mang danh sách kiểm mười một câu vào lần review mã tới nhé."}
       ]
     },
-    "osg202-slide-osg2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-01-slide-tien-trinh-va-luong-tron-6feac092.mp4","durationSec":3131.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-01-slide-tien-trinh-va-luong-tron-6feac092.mp4","durationSec":3131.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be3f1cbba07ff0c6","etag":"3fcd105ae65a14dec0092d095f9dc3dc","kichThuoc":334581372,"giay":3132,"goc":1796257422589,"tron":true,"noiDung":"354c13957c8685cc"},
       "parts": [
         {"t":5.1,"den":122.97,"ten":"Phần 1 · Chào bạn · OSG202 Chương 2"},
         {"t":122.97,"den":236.3,"ten":"Phần 1 · Chạy thật: bốn tiến trình, một lõi CPU"},
@@ -28622,7 +28622,7 @@
         {"t":3114.99,"vi":"Giờ bạn gõ lại chương trình _Thread_local, thử bỏ từ khoá đó đi rồi chạy lại xem my_calls đổi thế nào, rồi hẵng sang bài 2.B nhé."}
       ]
     },
-    "osg202-slide-osg2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-02-slide-giao-tiep-lien-tien-trinh-tron-c559088a.mp4","durationSec":3130.69,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-02-slide-giao-tiep-lien-tien-trinh-tron-c559088a.mp4","durationSec":3130.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"272559f308fe29b5","etag":"cc8d5b4c87583ea0f2424dee959de32e","kichThuoc":341398423,"giay":3131,"goc":1797101267443,"tron":true,"noiDung":"d63ec0888ba0c1dc"},
       "parts": [
         {"t":5.1,"den":82.78,"ten":"Phần 1 · Chào bạn · mở bài 2.B"},
         {"t":82.78,"den":164.43,"ten":"Phần 1 · Mô phỏng: Hình 2-21 từng bước"},
@@ -29027,7 +29027,7 @@
         {"t":3113.8,"vi":"Giờ bạn gõ lại chương trình hai tiến trình truyền thông điệp, đổi N thành một rồi chạy lại, xem kết quả có đổi không, rồi hẵng sang bài 2.C nhé."}
       ]
     },
-    "osg202-slide-osg2-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-03-slide-lap-lich-tron-2bcf47ca.mp4","durationSec":2002.37,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg2-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/02-tien-trinh-va-luong/02-03-slide-lap-lich-tron-2bcf47ca.mp4","durationSec":2002.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0599601826616ee8","etag":"bc7b793a39951b0d5cf0815314bc3f3b","kichThuoc":210207457,"giay":2002,"goc":1796142584194,"tron":true,"noiDung":"ce3be44b01352fcd"},
       "parts": [
         {"t":5.1,"den":91.8,"ten":"Phần 1 · Chào bạn · mở bài 2.C · Slide 56: nặng CPU và nặng I/O"},
         {"t":91.8,"den":182.71,"ten":"Phần 1 · Chạy thật: đo hai loại tiến trình"},
@@ -29280,7 +29280,7 @@
         {"t":1986.24,"vi":"Giờ bạn sang bài 2.D, thực hành Chương 2: tự tính lịch bằng tay, và thử phá vòng triết gia bằng một dòng ở bài tập sáu nhé."}
       ]
     },
-    "osg202-slide-osg3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-01-slide-quan-ly-bo-nho-tron-b0cbcb18.mp4","durationSec":3711.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f98f996f6cedbe74","etag":"4225d30469ddc928b4df457c0861aa4d","kichThuoc":404367418,"giay":3712,"goc":1796494445832,"tron":true,"noiDung":"d3120ba82f185b18"},
       "parts": [
         {"t":5.1,"den":91.58,"ten":"Phần 1 · Chào bạn · OSG202 Chương 3"},
         {"t":91.58,"den":181.64,"ten":"Phần 1 · Slide 2: định luật Parkinson"},
@@ -29802,7 +29802,7 @@
         {"t":3693.56,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 3.C, làm bài bảy: đọc số liệu bộ nhớ của chương trình thật trên Linux, rồi hẵng sang phần 3.B nhé."}
       ]
     },
-    "osg202-slide-osg3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-02-slide-thiet-ke-phan-trang-tron-4aaf20d9.mp4","durationSec":2503.64,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/03-quan-ly-bo-nho/03-02-slide-thiet-ke-phan-trang-tron-4aaf20d9.mp4","durationSec":2503.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12f4329bb32d99ca","etag":"6d563975498c636b27f72afffd1fd6ec","kichThuoc":285585581,"giay":2504,"goc":1797101373629,"tron":true,"noiDung":"3f3faccb662c520a"},
       "parts": [
         {"t":5.1,"den":90.67,"ten":"Phần 1 · Chào bạn · Bài 3.B · Slide 30: thay trang cục bộ và toàn cục"},
         {"t":90.67,"den":177.26,"ten":"Phần 1 · Chạy thật: container là chính sách cục bộ"},
@@ -30144,7 +30144,7 @@
         {"t":2486.79,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 3.C và làm thử trước bài một, dịch địa chỉ bằng bảng trang, rồi hẵng xem video chữa nhé."}
       ]
     },
-    "osg202-slide-osg4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-01-slide-he-thong-tep-tron-c6a26b22.mp4","durationSec":3711.25,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-01-slide-he-thong-tep-tron-c6a26b22.mp4","durationSec":3711.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6e33ec5aadba1bd","etag":"c9778f15ce55100eafbc712524ec9d22","kichThuoc":391437042,"giay":3711,"goc":1797102218662,"tron":true,"noiDung":"74e2aa77485f84fd"},
       "parts": [
         {"t":5.1,"den":89.51,"ten":"Phần 1 · Chào bạn · OSG202 Chương 4"},
         {"t":89.51,"den":182.17,"ten":"Phần 1 · Slide 2: ba yêu cầu của lưu trữ lâu dài"},
@@ -30651,7 +30651,7 @@
         {"t":3694.06,"vi":"Giờ bạn kéo xuống dưới video, thử stat trừ f trên vài thư mục của máy bạn, và chạy strace một lệnh cat, rồi hẵng sang bài 4.B nhé."}
       ]
     },
-    "osg202-slide-osg4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-02-slide-quan-ly-he-thong-tep-tron-48010618.mp4","durationSec":2572.91,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/04-he-thong-tep/04-02-slide-quan-ly-he-thong-tep-tron-48010618.mp4","durationSec":2572.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6c26b97bbb1ba86e","etag":"5ffc3a409eb1716fc4a70bed3d501688","kichThuoc":273111028,"giay":2573,"goc":1796143202845,"tron":true,"noiDung":"d960cc0be3db4542"},
       "parts": [
         {"t":5.1,"den":128.42,"ten":"Phần 1 · Chào bạn · Bài 4.B phần 1 · Slide 29: cỡ tệp thật, Hình 4-20"},
         {"t":128.42,"den":241.41,"ten":"Phần 1 · Slide 30: đánh đổi cỡ khối, Hình 4-21"},
@@ -30970,7 +30970,7 @@
         {"t":2554.91,"vi":"Giờ bạn kéo xuống dưới video, tự tính lại cỡ tệp tối đa với khối bốn KB, và tra tay một đường dẫn bằng debugfs, rồi hẵng sang bài thực hành 4.C nhé."}
       ]
     },
-    "osg202-slide-osg5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-01-slide-vao-ra-tron-ea929a47.mp4","durationSec":2625.24,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-01-slide-vao-ra-tron-ea929a47.mp4","durationSec":2625.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d98eb5c13883cf6","etag":"c689c29af6f6ab28572c3244b5b28873","kichThuoc":287590247,"giay":2625,"goc":1797102541736,"tron":true,"noiDung":"7957ad093fa8c016"},
       "parts": [
         {"t":5.1,"den":83.8,"ten":"Phần 1 · Chào bạn · OSG202 Chương 5 · Slide 1: Chương 5 hỏi gì"},
         {"t":83.8,"den":196.32,"ten":"Phần 1 · Slide 2: thiết bị khối và thiết bị ký tự"},
@@ -31302,7 +31302,7 @@
         {"t":2605.18,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 5.C, làm bài năm: bộ đệm nên to bao nhiêu, đo số lời gọi hệ thống và thời gian theo cỡ bộ đệm, rồi hẵng sang bài 5.B nhé."}
       ]
     },
-    "osg202-slide-osg5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-02-slide-dia-dong-ho-man-hinh-tron-f6efa5b3.mp4","durationSec":3205.16,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/05-vao-ra/05-02-slide-dia-dong-ho-man-hinh-tron-f6efa5b3.mp4","durationSec":3205.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa6347fdba80fd34","etag":"dc16215e2fe3ecebec3d862190bb5286","kichThuoc":351581053,"giay":3205,"goc":1797102693370,"tron":true,"noiDung":"7bbda95b8ec0d32b"},
       "parts": [
         {"t":5.1,"den":98.73,"ten":"Phần 1 · Chào bạn · Bài 5.B phần 1 · Slide 24: thông số đĩa từ"},
         {"t":98.73,"den":198.43,"ten":"Phần 1 · Chạy thật: kiểm bảng bằng phép tính, rồi hỏi đĩa thật"},
@@ -31713,7 +31713,7 @@
         {"t":3186.73,"vi":"Giờ bạn kéo xuống dưới video, mở bài thực hành 5.C và làm trọn bảy bài, rồi làm quiz Chương 5. Tập sau mình giải cùng nhau các bài khó nhất của 5.C nhé."}
       ]
     },
-    "osg202-slide-osg6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-01-slide-be-tac-tron-0bce853f.mp4","durationSec":4175.57,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/06-be-tac/06-01-slide-be-tac-tron-0bce853f.mp4","durationSec":4175.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6974ed68e1058f73","etag":"1b2b0aa70f1a2dd05c0886dae60e27ba","kichThuoc":439757137,"giay":4176,"goc":1797104013249,"tron":true,"noiDung":"e17a7e9aa046e141"},
       "parts": [
         {"t":5.1,"den":94.77,"ten":"Phần 1 · Chào bạn · Chương 6 · Slide 1: bế tắc — cây cầu một làn"},
         {"t":94.77,"den":212.94,"ten":"Phần 1 · Slide 2: trưng dụng được và không · Bẫy FE: with hay without"},
@@ -32229,7 +32229,7 @@
         {"t":4157.58,"vi":"Giờ bạn sang bài 6.B, thực hành Chương 6: tự tính nhà băng, phát hiện, an toàn trên dữ liệu mới, rồi sửa một bế tắc ba bên bằng thứ tự khoá nhé."}
       ]
     },
-    "osg202-slide-osg7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/08-nang-cao-ao-hoa-dam-may/08-01-slide-ao-hoa-dam-may-tron-8b1d756c.mp4","durationSec":4014.53,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/08-nang-cao-ao-hoa-dam-may/08-01-slide-ao-hoa-dam-may-tron-8b1d756c.mp4","durationSec":4014.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1f69f1a110c43427","etag":"b75f35ec3bf9d67c8de7b26c72d84bdc","kichThuoc":391510723,"giay":4015,"goc":1796264090847,"tron":true,"noiDung":"c84e7b44efe45542"},
       "parts": [
         {"t":5.1,"den":123.1,"ten":"Phần 1 · Chào bạn · Nâng cao 1: ảo hoá và đám mây"},
         {"t":123.1,"den":267.64,"ten":"Phần 1 · Slide 1: bạn đang ở trong container — nhân của ai?"},
@@ -32691,7 +32691,7 @@
         {"t":3996.78,"vi":"Giờ bạn kéo xuống dưới video, chạy mô hình pre-copy với tốc độ ghi năm trăm MiB mỗi giây, đoán trước số vòng và thời gian dừng, rồi đối chiếu nhé."}
       ]
     },
-    "osg202-slide-osg8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/09-he-thong-nhieu-bo-xu-ly/09-01-slide-nhieu-bo-xu-ly-tron-f8ae75e6.mp4","durationSec":3217.26,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/09-he-thong-nhieu-bo-xu-ly/09-01-slide-nhieu-bo-xu-ly-tron-f8ae75e6.mp4","durationSec":3217.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba85bebcdfe777e7","etag":"f3ffc4245dc5d52c2e0cac85f6bcc2e7","kichThuoc":315419367,"giay":3217,"goc":1796265586046,"tron":true,"noiDung":"f36b1a1683208b74"},
       "parts": [
         {"t":5.1,"den":103.75,"ten":"Phần 1 · Chào bạn · Chương 8 phần 1"},
         {"t":103.75,"den":241.95,"ten":"Phần 1 · Slide 2: Hình 8-1 — ba cách dùng nhiều CPU"},
@@ -33112,7 +33112,7 @@
         {"t":3200.78,"vi":"Giờ bạn kéo xuống dưới video, tự dựng lại bảng gang của Hình tám mười lăm trên giấy, và thử taskset ghim một chương trình vào hai CPU nhé."}
       ]
     },
-    "osg202-slide-osg8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/09-he-thong-nhieu-bo-xu-ly/09-02-slide-da-may-tinh-phan-tan-tron-25a8cb42.mp4","durationSec":4554.43,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/09-he-thong-nhieu-bo-xu-ly/09-02-slide-da-may-tinh-phan-tan-tron-25a8cb42.mp4","durationSec":4554.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"86b88e65fc09ef72","etag":"c50bd39b6aa7e0020ded571493d6af9d","kichThuoc":459044451,"giay":4554,"goc":1796266643795,"tron":true,"noiDung":"437133d03acdf5bb"},
       "parts": [
         {"t":5.1,"den":113.84,"ten":"Phần 1 · Chào bạn · 8.B phần 1"},
         {"t":113.84,"den":227.49,"ten":"Phần 1 · Slide 20 🧮: đo 16 nút — máy tính thật"},
@@ -33693,7 +33693,7 @@
         {"t":4536.9,"vi":"Giờ bạn kéo xuống dưới video, chạy pub-sub.js, thêm một subscriber kiểm tra gian lận cho order chấm sao mà không sửa dòng nào của producer nhé."}
       ]
     },
-    "osg202-slide-osg9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/10-bao-mat/10-01-slide-bao-mat-thiet-ke-tron-847b547d.mp4","durationSec":3429.04,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/10-bao-mat/10-01-slide-bao-mat-thiet-ke-tron-847b547d.mp4","durationSec":3429.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cae392712fa8fa9b","etag":"15ceec08941803dc176cfb925d21f1aa","kichThuoc":355315040,"giay":3429,"goc":1796497035031,"tron":true,"noiDung":"a642b922f91a2bd3"},
       "parts": [
         {"t":5.1,"den":109.43,"ten":"Phần 1 · Chào bạn · Chương 9 phần 1"},
         {"t":109.43,"den":232.97,"ten":"Phần 1 · Slide 2: Hình 9-1 — ba mục tiêu, ba mối đe doạ"},
@@ -34142,7 +34142,7 @@
         {"t":3414.52,"vi":"Giờ bạn kéo xuống dưới video, đổi N của scrypt trong bam-mat-khau.js và đo lại thời gian nhé."}
       ]
     },
-    "osg202-slide-osg9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/10-bao-mat/10-02-slide-tan-cong-phong-thu-tron-15e0f949.mp4","durationSec":5034.58,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-slide-osg9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/10-bao-mat/10-02-slide-tan-cong-phong-thu-tron-15e0f949.mp4","durationSec":5034.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f193e0f45f484def","etag":"da39fd3e06f0883ba12397cf58d98220","kichThuoc":485370277,"giay":5035,"goc":1796497861233,"tron":true,"noiDung":"bddb94f42ab8a520"},
       "parts": [
         {"t":5.1,"den":105.21,"ten":"Phần 1 · Chào bạn · 9.B phần 1 · Slide 29: Hình 9-21 — tràn bộ đệm"},
         {"t":105.21,"den":197.64,"ten":"Phần 1 · Slide 29 ➕: tràn sang biến kế bên — chạy thật"},
@@ -34827,7 +34827,7 @@
         {"t":5014.21,"vi":"Tiếp theo là bài thực hành chín C, rồi quiz Chương chín. Giờ bạn kéo xuống dưới video, chạy grep Seccomp trong proc self status của chính shell bạn xem nó có đang bị lọc không nhé."}
       ]
     },
-    "osg202-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh",
+    "osg202-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-a7b0a652.mp4","durationSec":594.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a837b5eade448e39","etag":"97f0229b3fad5198f9472c9a4431f8ef","kichThuoc":48074791,"giay":600,"goc":1796079110644,"noiDung":"d19c8bc2d1ee106e"},
       "parts": [
         {"t":0,"den":81.35,"ten":"Chào bạn · Mục 0 bài 2 · Điểm nằm ở đâu"},
         {"t":81.35,"den":199.11,"ten":"Ba cửa chứ không phải một · Sáu mươi buổi đối chiếu với web"},

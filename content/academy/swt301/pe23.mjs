@@ -2,7 +2,7 @@
  * SWT301 · Practical Exam — PE23 (SU26 Paper 1), solved in ONE long video (luật chủ kênh 25/10/2026, LUAT-VIDEO-CHUA-DE B.0:
  * mỗi đề PE = một video dài; 4 phần swt-pe23-0..3 ghép bằng xuat/ghep-phan.mts ⇒ thư mục `-tron`, có mốc từng phần).
  * Exam room: content/exams/SWT301-PE23.mjs ("SWT301 — Practical Exam Đề 23 (SU26 - Paper 1)"), 85 minutes on paper (the room gives 90).
- * Video: ~/Videos/CuongThai-KhoaHoc/software-testing/15-thi-thuc-hanh-pe/15-06-de-su26-pe23-0-tron (38:19, mốc = mo-ta-chuong.txt).
+ * Video: ~/Videos/CuongThai-KhoaHoc/software-testing/15-thi-thuc-hanh-pe/15-06-de-su26-pe23-0-tron (38:21, mốc = mo-ta-chuong.txt).
  * Slug = slugWeb of all four parts in ~/Documents/video-bai-giang/src/bai/swt-pe23-{0..3}/kichban.ts; video attached via
  * content/course-videos/software-testing.mjs (track VI/R2) after render + ghep-phan + len-r2.
  * ⚠️ The only copy of this paper (FUOverflow "Đề 1-SP26") has NO legible code for Q1/Q2 — the listings are PRACTICE code written
@@ -25,9 +25,9 @@ const LINK = (slug, t) => `<a href="/courses/software-testing/learn?lessonSlug=$
 /* Mốc từng phần trong video ghép (mo-ta-chuong.txt của bản -tron). */
 const MOC = [
   ['0:00', 'Part 1 — reading the paper, template, rubric, timing', 'Phần 1 — đọc đề, template, rubric, chia giờ'],
-  ['10:33', 'Part 2 — Q1 review calcFee: 11 issues, compiled and run', 'Phần 2 — câu 1 review calcFee: 11 lỗi, biên dịch và chạy thật'],
+  ['10:40', 'Part 2 — Q1 review calcFee: 11 issues, compiled and run', 'Phần 2 — câu 1 review calcFee: 11 lỗi, biên dịch và chạy thật'],
   ['19:56', 'Part 3 — Q2 checkWithdrawal: 7 minimum tests + MC/DC, real JaCoCo', 'Phần 3 — câu 2 checkWithdrawal: 7 test tối thiểu + MC/DC, JaCoCo thật'],
-  ['28:47', 'Part 4 — Q3 Interbank Transfer: validation, decision table, BVA', 'Phần 4 — câu 3 Interbank Transfer: hợp lệ, bảng quyết định, giá trị biên'],
+  ['28:48', 'Part 4 — Q3 Interbank Transfer: validation, decision table, BVA', 'Phần 4 — câu 3 Interbank Transfer: hợp lệ, bảng quyết định, giá trị biên'],
 ];
 
 const Q1_GOC = [

@@ -940,7 +940,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which of the following is FALSE about HMR (Hot Module Replacement)?</p></div><div class=\"ml-vi\"><p>Phát biểu nào sau đây SAI về HMR (Hot Module Replacement)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q39.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q40.png",
           "options": [
             {
               "text": "Updates the browser as soon as changes are made to the JS code|||Updates the browser as soon as changes are made to the JS code"
@@ -964,7 +964,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which method is used again whenever there is any change in the state or props?</p></div><div class=\"ml-vi\"><p>Phương thức nào được gọi lại mỗi khi có bất kỳ thay đổi nào trong state hoặc props?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q40.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q41.png",
           "options": [
             {
               "text": "render()|||render()"
@@ -988,7 +988,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>In which type of component can you not use lifecycle methods?</p></div><div class=\"ml-vi\"><p>Ở loại component nào thì KHÔNG thể dùng lifecycle method?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q41.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q42.png",
           "options": [
             {
               "text": "Class Component|||Class Component"
@@ -1012,7 +1012,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which styling property is used to set the background color of a React Native component?</p></div><div class=\"ml-vi\"><p>Thuộc tính style nào dùng để đặt màu nền cho một component React Native?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q42.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q43.png",
           "options": [
             {
               "text": "background-color|||background-color"
@@ -1036,7 +1036,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Study the code below and choose the correct output that you will expect to see on the emulator.</p><pre><code class=\"language-javascript\"><span class=\"hljs-keyword\">import</span> <span class=\"hljs-title class_\">React</span> <span class=\"hljs-keyword\">from</span> <span class=\"hljs-string\">&#x27;react&#x27;</span>;\n<span class=\"hljs-keyword\">import</span> { <span class=\"hljs-title class_\">View</span>, <span class=\"hljs-title class_\">Text</span>, <span class=\"hljs-title class_\">StyleSheet</span> } <span class=\"hljs-keyword\">from</span> <span class=\"hljs-string\">&#x27;react-native&#x27;</span>;\n\n<span class=\"hljs-keyword\">const</span> <span class=\"hljs-title function_\">CoreComponentExample</span> = (<span class=\"hljs-params\"></span>) =&gt; {\n  <span class=\"hljs-keyword\">return</span> (\n    <span class=\"language-xml\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">View</span> <span class=\"hljs-attr\">style</span>=<span class=\"hljs-string\">{styles.container}</span>&gt;</span>\n      <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">Text</span> <span class=\"hljs-attr\">style</span>=<span class=\"hljs-string\">{styles.text}</span>&gt;</span>React Native!<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">Text</span>&gt;</span>\n    <span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">View</span>&gt;</span></span>\n  );\n};\n\n<span class=\"hljs-keyword\">const</span> styles = <span class=\"hljs-title class_\">StyleSheet</span>.<span class=\"hljs-title function_\">create</span>({\n  <span class=\"hljs-attr\">container</span>: {\n    <span class=\"hljs-attr\">flex</span>: <span class=\"hljs-number\">1</span>,\n    <span class=\"hljs-attr\">justifyContent</span>: <span class=\"hljs-string\">&#x27;center&#x27;</span>,\n    <span class=\"hljs-attr\">alignItems</span>: <span class=\"hljs-string\">&#x27;center&#x27;</span>,\n    <span class=\"hljs-attr\">backgroundColor</span>: <span class=\"hljs-string\">&#x27;#f0f0f0&#x27;</span>, <span class=\"hljs-comment\">//Light gray</span>\n  },\n  <span class=\"hljs-attr\">text</span>: {\n    <span class=\"hljs-attr\">fontSize</span>: <span class=\"hljs-number\">24</span>,\n    <span class=\"hljs-attr\">fontWeight</span>: <span class=\"hljs-string\">&#x27;bold&#x27;</span>,\n    <span class=\"hljs-attr\">color</span>: <span class=\"hljs-string\">&#x27;blue&#x27;</span>,\n  },\n  <span class=\"hljs-title class_\">Text1</span>: {\n    <span class=\"hljs-attr\">fontSize</span>: <span class=\"hljs-number\">24</span>,\n    <span class=\"hljs-attr\">fontWeight</span>: <span class=\"hljs-string\">&#x27;bold&#x27;</span>,\n    <span class=\"hljs-attr\">color</span>: <span class=\"hljs-string\">&#x27;black&#x27;</span>,\n  },\n});\n\n<span class=\"hljs-keyword\">export</span> <span class=\"hljs-keyword\">default</span> <span class=\"hljs-title class_\">CoreComponentExample</span>;</code></pre></div><div class=\"ml-vi\"><p>Nghiên cứu đoạn mã dưới đây và chọn kết quả đúng bạn sẽ thấy trên emulator.</p><pre><code class=\"language-javascript\"><span class=\"hljs-keyword\">import</span> <span class=\"hljs-title class_\">React</span> <span class=\"hljs-keyword\">from</span> <span class=\"hljs-string\">&#x27;react&#x27;</span>;\n<span class=\"hljs-keyword\">import</span> { <span class=\"hljs-title class_\">View</span>, <span class=\"hljs-title class_\">Text</span>, <span class=\"hljs-title class_\">StyleSheet</span> } <span class=\"hljs-keyword\">from</span> <span class=\"hljs-string\">&#x27;react-native&#x27;</span>;\n\n<span class=\"hljs-keyword\">const</span> <span class=\"hljs-title function_\">CoreComponentExample</span> = (<span class=\"hljs-params\"></span>) =&gt; {\n  <span class=\"hljs-keyword\">return</span> (\n    <span class=\"language-xml\"><span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">View</span> <span class=\"hljs-attr\">style</span>=<span class=\"hljs-string\">{styles.container}</span>&gt;</span>\n      <span class=\"hljs-tag\">&lt;<span class=\"hljs-name\">Text</span> <span class=\"hljs-attr\">style</span>=<span class=\"hljs-string\">{styles.text}</span>&gt;</span>React Native!<span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">Text</span>&gt;</span>\n    <span class=\"hljs-tag\">&lt;/<span class=\"hljs-name\">View</span>&gt;</span></span>\n  );\n};\n\n<span class=\"hljs-keyword\">const</span> styles = <span class=\"hljs-title class_\">StyleSheet</span>.<span class=\"hljs-title function_\">create</span>({\n  <span class=\"hljs-attr\">container</span>: {\n    <span class=\"hljs-attr\">flex</span>: <span class=\"hljs-number\">1</span>,\n    <span class=\"hljs-attr\">justifyContent</span>: <span class=\"hljs-string\">&#x27;center&#x27;</span>,\n    <span class=\"hljs-attr\">alignItems</span>: <span class=\"hljs-string\">&#x27;center&#x27;</span>,\n    <span class=\"hljs-attr\">backgroundColor</span>: <span class=\"hljs-string\">&#x27;#f0f0f0&#x27;</span>, <span class=\"hljs-comment\">//Light gray</span>\n  },\n  <span class=\"hljs-attr\">text</span>: {\n    <span class=\"hljs-attr\">fontSize</span>: <span class=\"hljs-number\">24</span>,\n    <span class=\"hljs-attr\">fontWeight</span>: <span class=\"hljs-string\">&#x27;bold&#x27;</span>,\n    <span class=\"hljs-attr\">color</span>: <span class=\"hljs-string\">&#x27;blue&#x27;</span>,\n  },\n  <span class=\"hljs-title class_\">Text1</span>: {\n    <span class=\"hljs-attr\">fontSize</span>: <span class=\"hljs-number\">24</span>,\n    <span class=\"hljs-attr\">fontWeight</span>: <span class=\"hljs-string\">&#x27;bold&#x27;</span>,\n    <span class=\"hljs-attr\">color</span>: <span class=\"hljs-string\">&#x27;black&#x27;</span>,\n  },\n});\n\n<span class=\"hljs-keyword\">export</span> <span class=\"hljs-keyword\">default</span> <span class=\"hljs-title class_\">CoreComponentExample</span>;</code></pre></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q43.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q44.png",
           "options": [
             {
               "text": "The text &quot;React Native!&quot; in blue color on a light gray background|||The text &quot;React Native!&quot; in blue color on a light gray background"
@@ -1060,7 +1060,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which value is used to arrange flex items in a row from left to right?</p></div><div class=\"ml-vi\"><p>Giá trị nào dùng để sắp xếp các flex item thành một hàng từ trái sang phải?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q44.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q46.png",
           "options": [
             {
               "text": "row|||row"
@@ -1084,7 +1084,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which of the following statements is TRUE about Layout direction?</p></div><div class=\"ml-vi\"><p>Phát biểu nào sau đây ĐÚNG về Layout direction (hướng bố cục)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q45.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q47.png",
           "options": [
             {
               "text": "Layout direction specifies the direction in which children and text in a hierarchy should be laid out|||Layout direction specifies the direction in which children and text in a hierarchy should be laid out"
@@ -1109,7 +1109,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which flexbox property allows you to control the alignment of items along the main axis?</p></div><div class=\"ml-vi\"><p>Thuộc tính flexbox nào cho phép điều khiển canh chỉnh các item dọc theo trục chính (main axis)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q46.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q48.png",
           "options": [
             {
               "text": "alignContent|||alignContent"
@@ -1133,7 +1133,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Why do you use flex dimensions in a component&#39;s style?</p></div><div class=\"ml-vi\"><p>Tại sao lại dùng flex dimensions trong style của một component?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q47.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q49.png",
           "options": [
             {
               "text": "Use flex in a component&#39;s style to have the component expand and shrink dynamically based on available space|||Use flex in a component&#39;s style to have the component expand and shrink dynamically based on available space"
@@ -1157,7 +1157,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>If you want to fill a certain portion of the screen, but you don&#39;t want to use the flex layout, you can use ......... values in the component&#39;s style.</p></div><div class=\"ml-vi\"><p>Nếu muốn lấp đầy một phần nhất định của màn hình mà không muốn dùng flex layout, bạn có thể dùng giá trị ......... trong style của component.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q48.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q50.png",
           "options": [
             {
               "text": "percentage|||percentage"
@@ -1181,7 +1181,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which of the following is not option of alignItems property?</p></div><div class=\"ml-vi\"><p>Giá trị nào sau đây KHÔNG PHẢI là tuỳ chọn của thuộc tính alignItems?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q49.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q51.png",
           "options": [
             {
               "text": "flex-start|||flex-start"
@@ -1208,7 +1208,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which method is used before the dedication when new buildings or circuits are adopted?</p></div><div class=\"ml-vi\"><p>Phương thức nào được dùng trước khi &quot;dedication&quot; khi &quot;new buildings or circuits&quot; được tiếp nhận? (nguyên văn đề bài dùng từ ngữ lạ, xem giải thích)</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q50.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE1/q52.png",
           "options": [
             {
               "text": "componentShouldMount()|||componentShouldMount()"

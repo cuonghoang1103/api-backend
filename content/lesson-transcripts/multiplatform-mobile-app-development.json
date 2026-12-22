@@ -2,7 +2,7 @@
   "courseSlug": "multiplatform-mobile-app-development",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "mma301-1-1-core-components": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-01-core-components-4b4d8625.mp4","durationSec":1849.4,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-1-1-core-components": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-01-core-components-4b4d8625.mp4","durationSec":1849.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"70c118945f56a130","etag":"5ef5118f28b945442d8afe73201a5e12","kichThuoc":243476373,"giay":1855,"goc":1795023646109,"noiDung":"5543f8d467dee9a6"},
       "parts": [
         {"t":0,"den":119.06,"ten":"Mở đầu · bài này học gì"},
         {"t":119.06,"den":214.85,"ten":"Trước khi xem sơ đồ của slide"},
@@ -327,7 +327,7 @@
         {"t":1843.65,"vi":"Bài sau, 1.2: style và Flexbox."}
       ]
     },
-    "mma301-1-2-styling-flexbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-02-styling-flexbox-957e8b2d.mp4","durationSec":2193.11,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-1-2-styling-flexbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-02-styling-flexbox-957e8b2d.mp4","durationSec":2193.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"880490539164da53","etag":"c7b12227a52c4fa95553235d4a44a260","kichThuoc":267099458,"giay":2198,"goc":1795009347611,"noiDung":"1d901f9ab55e378e"},
       "parts": [
         {"t":0,"den":183.11,"ten":"Mở đầu · bài này học gì"},
         {"t":183.11,"den":357.52,"ten":"Nhược điểm: không dùng lại được"},
@@ -730,7 +730,7 @@
         {"t":2185.41,"vi":"Bài sau, 2.1: điều hướng màn hình với React Navigation."}
       ]
     },
-    "mma301-2-1-navigation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-01-react-navigation-865d6327.mp4","durationSec":1529.26,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-2-1-navigation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-01-react-navigation-865d6327.mp4","durationSec":1529.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ad0aa19dcc218d44","etag":"7cd9aebf9c28b3012c3ed8857db549d1","kichThuoc":169762313,"giay":1535,"goc":1794991915688,"noiDung":"a8df0af2b47b3ad2"},
       "parts": [
         {"t":0,"den":155.45,"ten":"Mở đầu · bài này học gì"},
         {"t":155.45,"den":245.04,"ten":"Ý thứ hai rất quan trọng"},
@@ -1005,7 +1005,7 @@
         {"t":1521.87,"vi":"Bài sau, 2.2: chạm, nhập liệu và biểu mẫu."}
       ]
     },
-    "mma301-2-2-input-touch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-02-nhap-lieu-touch-form-79a411d1.mp4","durationSec":2199.66,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-2-2-input-touch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-02-nhap-lieu-touch-form-79a411d1.mp4","durationSec":2199.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ec99b51952603206","etag":"bea5f5a8ff30d929579faf1859f3b144","kichThuoc":261421251,"giay":2205,"goc":1794987582471,"noiDung":"ad5dd090d2c7d887"},
       "parts": [
         {"t":0,"den":126.75,"ten":"Mở đầu · bài này học gì"},
         {"t":126.75,"den":255.72,"ten":"Trước khi đọc từng component"},
@@ -1411,7 +1411,7 @@
         {"t":2192.88,"vi":"Bài sau, 3.1: state, hooks và Redux Toolkit."}
       ]
     },
-    "mma301-3-1-state-redux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-01-state-hooks-redux-fd95d084.mp4","durationSec":2657.13,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-3-1-state-redux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-01-state-hooks-redux-fd95d084.mp4","durationSec":2657.13,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"af31dc50a9725bf1","etag":"c3a1f03e16444d5f448d556dfec5fdc5","kichThuoc":305984989,"giay":2662,"goc":1794992964191,"noiDung":"9227f3a2bb706eff"},
       "parts": [
         {"t":0,"den":180.17,"ten":"Mở đầu · bài này học gì"},
         {"t":180.17,"den":310.79,"ten":"Ba, React hiện đại"},
@@ -1882,7 +1882,7 @@
         {"t":2649.92,"vi":"Bài sau, 3.2: FlatList và SectionList cho danh sách dài."}
       ]
     },
-    "mma301-3-2-flatlist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-02-flatlist-sectionlist-d89b2c86.mp4","durationSec":1647.45,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-3-2-flatlist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-02-flatlist-sectionlist-d89b2c86.mp4","durationSec":1647.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"88a8b7df0a7b6a92","etag":"bf0f0b603be1233fcdd97f376622bac5","kichThuoc":188749899,"giay":1653,"goc":1794993671593,"noiDung":"b2dc95f1b910862b"},
       "parts": [
         {"t":0,"den":105.99,"ten":"Mở đầu · bài này học gì"},
         {"t":105.99,"den":285.07,"ten":"Chạy thật để đo"},
@@ -2177,7 +2177,7 @@
         {"t":1640.67,"vi":"Chương sau, bài 4.1, ta lưu dữ liệu trên máy."}
       ]
     },
-    "mma301-4-1-storage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/04-luu-tru-thong-bao/04-01-luu-tru-du-lieu-f92092f5.mp4","durationSec":3805.2,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-4-1-storage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/04-luu-tru-thong-bao/04-01-luu-tru-du-lieu-f92092f5.mp4","durationSec":3805.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"467c46884d7b4100","etag":"d581684dc048d87a149451b583e579bc","kichThuoc":469543543,"giay":3810,"goc":1795039250488,"noiDung":"2b509be88d7b1451"},
       "parts": [
         {"t":0,"den":181.73,"ten":"Mở đầu · bài này học gì"},
         {"t":181.73,"den":361.15,"ten":"Bảng bốn cột"},
@@ -2861,7 +2861,7 @@
         {"t":3799.59,"vi":"Bài sau, 4.2, ta gửi thông báo đẩy."}
       ]
     },
-    "mma301-4-2-notifications": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/04-luu-tru-thong-bao/04-02-push-notification-aa81fb20.mp4","durationSec":2374.21,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-4-2-notifications": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/04-luu-tru-thong-bao/04-02-push-notification-aa81fb20.mp4","durationSec":2374.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"09f1d95e29074017","etag":"2322bac403a364bc60b3a2ab19fec54a","kichThuoc":298721269,"giay":2379,"goc":1794998571401,"noiDung":"3a6d067f62637a3b"},
       "parts": [
         {"t":0,"den":184.79,"ten":"Mở đầu · bài này học gì"},
         {"t":184.79,"den":363.45,"ten":"Câu hỏi để phân biệt"},
@@ -3313,7 +3313,7 @@
         {"t":2372.14,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mma301-5-1-gemini-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/05-gemini-debug-phat-hanh/05-01-gemini-ai-dcdbb7a0.mp4","durationSec":1880.99,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-5-1-gemini-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/05-gemini-debug-phat-hanh/05-01-gemini-ai-dcdbb7a0.mp4","durationSec":1880.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25d3394e29fb60fa","etag":"9bdb9a0b27b2c7499d47348f74a49cdf","kichThuoc":208664115,"giay":1886,"goc":1794994624796,"noiDung":"cabf8bd3bbb8a1da"},
       "parts": [
         {"t":0,"den":179.17,"ten":"Mở đầu · bài này học gì"},
         {"t":179.17,"den":352.75,"ten":"Mở tệp README trong gói"},
@@ -3642,7 +3642,7 @@
         {"t":1879.04,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mma301-5-2-debug-publish": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/05-gemini-debug-phat-hanh/05-02-debug-phat-hanh-24b7f3f7.mp4","durationSec":3057.56,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-5-2-debug-publish": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/05-gemini-debug-phat-hanh/05-02-debug-phat-hanh-24b7f3f7.mp4","durationSec":3057.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"62f2497b7768308d","etag":"e17a465e56b6eadd5459ad3ce5b375d0","kichThuoc":362011850,"giay":3063,"goc":1795002475465,"noiDung":"28ba1b79d2fa9d97"},
       "parts": [
         {"t":0,"den":181.91,"ten":"Mở đầu · bài này học gì"},
         {"t":181.91,"den":360.45,"ten":"Bộ lọc này chính là ý Component Filtering…"},
@@ -4197,7 +4197,7 @@
         {"t":3055.5,"vi":"Hẹn gặp lại."}
       ]
     },
-    "mma301-7-1-performance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/07-nang-cao/07-01-hieu-nang-kien-truc-200987a4.mp4","durationSec":910.06,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-7-1-performance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/07-nang-cao/07-01-hieu-nang-kien-truc-200987a4.mp4","durationSec":910.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8e5ae6f149cea4d5","etag":"5f7c381f28be46b33c319dfba759e4bf","kichThuoc":89643493,"giay":915,"goc":1796770975397,"noiDung":"51b6db195c8988d9"},
       "parts": [
         {"t":0,"den":91.82,"ten":"Ôn chương trước · hôm nay · Mượt 60fps khác gì chạy được?"},
         {"t":91.82,"den":215.23,"ten":"Buổi 27: Đo trước khi tối ưu"},
@@ -4326,7 +4326,7 @@
         {"t":900.17,"vi":"Bài sau, 7.2: xây dựng chế độ offline-first và bảo mật cho ứng dụng di động. Hẹn gặp bạn."}
       ]
     },
-    "mma301-7-2-offline-security": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/07-nang-cao/07-02-offline-bao-mat-dca2d528.mp4","durationSec":856.54,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-7-2-offline-security": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/07-nang-cao/07-02-offline-bao-mat-dca2d528.mp4","durationSec":856.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"75249a17eb422c87","etag":"2dbe3feefd440a06b3771a4fe0360bb1","kichThuoc":98528267,"giay":862,"goc":1797188016385,"noiDung":"d5ecb0e597d213a4"},
       "parts": [
         {"t":0,"den":85.79,"ten":"Ôn bài 7.1 · mở đầu bài 7.2"},
         {"t":85.79,"den":201.76,"ten":"Liên tưởng sổ tay · khuôn Offline-first"},
@@ -4452,7 +4452,7 @@
         {"t":849.26,"vi":"Sau bài này, bạn mở phòng luyện tập ngay dưới video để thực hành phần ngoại tuyến và bảo mật nhé."}
       ]
     },
-    "mma301-chong-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-06-chong-mat-diem-a215cd21.mp4","durationSec":870.2,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-chong-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-06-chong-mat-diem-a215cd21.mp4","durationSec":870.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9bfc6eceff19c8dc","etag":"ef55744e2602be15210c7a56a5ae359c","kichThuoc":84847870,"giay":875,"goc":1797190083544,"noiDung":"fa84d9e414469899"},
       "parts": [
         {"t":0,"den":121.34,"ten":"Ôn Mục 0 · hôm nay · Bản đồ 7 bẫy di động"},
         {"t":121.34,"den":214.76,"ten":"Bẫy 2: Thói quen CSS và Flexbox · Bẫy 3: Danh sách thiếu key"},
@@ -4585,7 +4585,7 @@
         {"t":864,"vi":"Hẹn gặp bạn ở bài 1.1: Kiến trúc và component lõi."}
       ]
     },
-    "mma301-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-4313c2a3.mp4","durationSec":893.91,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-4313c2a3.mp4","durationSec":893.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6fb476434b54b104","etag":"cb2f589087fc98ced198cc93ccb77338","kichThuoc":90585361,"giay":899,"goc":1796766739313,"noiDung":"0a7bd5512ce70aec"},
       "parts": [
         {"t":0,"den":147.68,"ten":"Ôn bài 0.2 · hôm nay · CLO là gì · bài thi sa hình"},
         {"t":147.68,"den":260.59,"ten":"Chương 1 · CLO1 đến CLO5"},
@@ -4720,7 +4720,7 @@
         {"t":885.45,"vi":"Bài sau, 0.4: cài đặt bộ công cụ lập trình di động và đọc cấu trúc dự án Expo."}
       ]
     },
-    "mma301-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-04-cong-cu-cai-dat-85c5ca58.mp4","durationSec":1813.87,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-04-cong-cu-cai-dat-85c5ca58.mp4","durationSec":1813.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7f4b96cca7caabfa","etag":"bc75d70be44f36792a2f6a9c58b18d19","kichThuoc":245710471,"giay":1819,"goc":1794979117206,"noiDung":"0ed4499fcd067751"},
       "parts": [
         {"t":0,"den":184.41,"ten":"Mở đầu · bài này học gì"},
         {"t":184.41,"den":286.39,"ten":"Ba, mở terminal, gõ node gạch v và…"},
@@ -5044,7 +5044,7 @@
         {"t":1805.76,"vi":"Bài sau, 1.1: bên trong React Native chạy thế nào, và các component lõi."}
       ]
     },
-    "mma301-d0-7-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-07-bat-dau-tai-day-0a7c4a7a.mp4","durationSec":1788.04,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d0-7-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-07-bat-dau-tai-day-0a7c4a7a.mp4","durationSec":1788.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5905cef20eaf3d76","etag":"6548b80c8011511576a9d440662d7390","kichThuoc":198899446,"giay":1793,"goc":1797380571580,"noiDung":"c78c4414af468d62"},
       "parts": [
         {"t":0,"den":129.04,"ten":"Mở đầu · bản đồ buổi 1 · Tình huống: thực đơn hai thứ tiếng"},
         {"t":129.04,"den":260.94,"ten":"Dòng thời gian và Kiến trúc mới"},
@@ -5264,7 +5264,7 @@
         {"t":1779.19,"vi":"Hẹn gặp bạn ở bài 1.1 để khám phá kiến trúc bên trong và các component lõi của React Native."}
       ]
     },
-    "mma301-d1-3-react-native-chay-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-03-react-native-chay-the-nao-ae4c8fdf.mp4","durationSec":1764.15,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d1-3-react-native-chay-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-03-react-native-chay-the-nao-ae4c8fdf.mp4","durationSec":1764.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"163de1fe4103861b","etag":"6acb7f00553c8f8569f91ff6c66d16d2","kichThuoc":196089854,"giay":1769,"goc":1797382507598,"noiDung":"19276a70a786b61c"},
       "parts": [
         {"t":0,"den":164.75,"ten":"Ôn bài trước · mục tiêu 1.3"},
         {"t":164.75,"den":249.42,"ten":"Triết lý Learn once, write anywhere"},
@@ -5501,7 +5501,7 @@
         {"t":1754.01,"vi":"Bài sau, bài 1.4: cài đặt môi trường phát triển đầy đủ với Expo và chạy dự án đầu tiên trên điện thoại thật."}
       ]
     },
-    "mma301-d1-4-moi-truong-expo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-04-moi-truong-expo-11e21039.mp4","durationSec":1669.85,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d1-4-moi-truong-expo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-04-moi-truong-expo-11e21039.mp4","durationSec":1669.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ea0c89f392911535","etag":"721bd46815dd5e6919ff9b5ddbe1b83c","kichThuoc":181775225,"giay":1675,"goc":1797439174475,"noiDung":"572830186120e936"},
       "parts": [
         {"t":0,"den":86.4,"ten":"Ôn bài 1.3 · mục tiêu 1.4"},
         {"t":86.4,"den":221.85,"ten":"Toàn cảnh 4 tầng & xưởng cà phê"},
@@ -5711,7 +5711,7 @@
         {"t":1659.67,"vi":"Hãy bấm vào khu thực hành lập trình ngay dưới video để luyện dựng môi trường, rồi hẹn gặp ở bài 1.5 về Virtual DOM nhé."}
       ]
     },
-    "mma301-d1-5-virtual-dom-render": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-05-virtual-dom-render-83bf2453.mp4","durationSec":1380.85,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d1-5-virtual-dom-render": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-05-virtual-dom-render-83bf2453.mp4","durationSec":1380.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"40b423d22d56e3e3","etag":"13230c80fb37521324043e5e0b896ab8","kichThuoc":146164628,"giay":1386,"goc":1797389906400,"noiDung":"549e9ad733c409aa"},
       "parts": [
         {"t":0,"den":104.82,"ten":"Ôn bài 1.4 · hôm nay · Mô phỏng: bản vẽ sửa nhà và 5 tầng"},
         {"t":104.82,"den":249.44,"ten":"Đụng thẳng native hay qua Virtual DOM?"},
@@ -5902,7 +5902,7 @@
         {"t":1373.4,"vi":"Làm chắc tay rồi mình cùng sang bài 1 chấm 6 về các component cốt lõi chuyên sâu."}
       ]
     },
-    "mma301-d1-8-styled-components-theme": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-08-styled-components-theme-10400c75.mp4","durationSec":1385.03,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d1-8-styled-components-theme": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-08-styled-components-theme-10400c75.mp4","durationSec":1385.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c441bfd7aec30139","etag":"52ed25bf82ac362e61577cff462f77bb","kichThuoc":165289065,"giay":1390,"goc":1797257484772,"noiDung":"3196357c6bf4fe2d"},
       "parts": [
         {"t":0,"den":105.66,"ten":"Ôn bài 1.7 · mục tiêu 1.8 · Xưởng mộc: hộp gỗ và khuôn đúc"},
         {"t":105.66,"den":235.25,"ten":"Đi từ gốc: tagged template literal"},
@@ -6087,7 +6087,7 @@
         {"t":1375.63,"vi":"Làm chắc tay xong, hẹn gặp bạn ở bài 1.9 để làm bài thực hành tổng hợp chương một và mốc dự án đầu tiên."}
       ]
     },
-    "mma301-d2-3-stack-tab-drawer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-03-react-navigation-di-sau-e4e1f5f4.mp4","durationSec":1417.83,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d2-3-stack-tab-drawer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-03-react-navigation-di-sau-e4e1f5f4.mp4","durationSec":1417.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1974d962204f9fb8","etag":"5bc1f35bf205ab76d0f246094405471c","kichThuoc":156897100,"giay":1423,"goc":1797264534258,"noiDung":"91e2a6d1fc7e4477"},
       "parts": [
         {"t":0,"den":124.1,"ten":"Ôn bài 2.1 · hôm nay · Mô phỏng: web vs bàn làm việc di động"},
         {"t":124.1,"den":210.25,"ten":"Drawer Navigator & hai bẫy thi lý thuyết"},
@@ -6287,7 +6287,7 @@
         {"t":1410.67,"vi":"Hẹn gặp bạn ở bài 2.4 về nhập liệu, TextInput và biểu mẫu."}
       ]
     },
-    "mma301-d2-4-textinput-form": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-04-textinput-ban-phim-form-0f1b5143.mp4","durationSec":1761.25,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d2-4-textinput-form": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-04-textinput-ban-phim-form-0f1b5143.mp4","durationSec":1761.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"080ea6e5804b5370","etag":"85fab567319390195f7730255afdbc84","kichThuoc":193938075,"giay":1767,"goc":1797414319837,"noiDung":"eea1a5bd43dce46c"},
       "parts": [
         {"t":0,"den":152.13,"ten":"Ôn bài 2.3 · bài hôm nay"},
         {"t":152.13,"den":258.46,"ten":"Chín nhóm prop bàn phím cốt lõi"},
@@ -6553,7 +6553,7 @@
         {"t":1749.65,"vi":"Bài sau, 2.5: nâng cấp biểu mẫu nhiều ô thật gọn với Formik và Yup, sẵn sàng cho Lab 2. Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "mma301-d2-5-formik-yup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-05-kiem-tra-form-formik-yup-fe8a1c65.mp4","durationSec":1363.56,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d2-5-formik-yup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-05-kiem-tra-form-formik-yup-fe8a1c65.mp4","durationSec":1363.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cdbda2af44cd04f7","etag":"43c9c5b43e5103d77af2d31e79224c45","kichThuoc":177488148,"giay":1369,"goc":1797262249691,"noiDung":"ebb9023b37e3d464"},
       "parts": [
         {"t":0,"den":106.31,"ten":"Ôn bài 2.4 · hôm nay"},
         {"t":106.31,"den":229.52,"ten":"Mô phỏng 3D: kiến trúc 4 tầng của form"},
@@ -6746,7 +6746,7 @@
         {"t":1354.64,"vi":"Chắc tay rồi ta sang bài 2.6 Lab 2, ghép trọn bộ điều hướng với màn hình form hoàn chỉnh."}
       ]
     },
-    "mma301-d3-3-usestate-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-03-usestate-usereducer-634b7668.mp4","durationSec":1403.49,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d3-3-usestate-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-03-usestate-usereducer-634b7668.mp4","durationSec":1403.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f07e15cbeaeb0500","etag":"2493e0084afb28a1e542fac2c90efe0d","kichThuoc":148661701,"giay":1409,"goc":1797391961508,"noiDung":"3e2b7fa0fd1beacf"},
       "parts": [
         {"t":0,"den":123.39,"ten":"Ôn bài 3.1 · mục tiêu bài 3.3"},
         {"t":123.39,"den":277.99,"ten":"Stack di động và quy tắc ảnh chụp"},
@@ -6934,7 +6934,7 @@
         {"t":1390.96,"vi":"Xong bài useState, useReducer và useEffect rồi, bạn vào phòng thực hành ngay dưới video luyện thêm, rồi sang bài 3.4 về Context API nhé."}
       ]
     },
-    "mma301-d3-4-context-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-04-context-api-f7ffb11b.mp4","durationSec":1555.47,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d3-4-context-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-04-context-api-f7ffb11b.mp4","durationSec":1555.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57f106ae30779faa","etag":"933497fc9002575e0cdb43b56b9d3ea7","kichThuoc":202002361,"giay":1561,"goc":1797272264000,"noiDung":"87320c2498c14fb2"},
       "parts": [
         {"t":0,"den":136.9,"ten":"Ôn bài 3.3 · mục tiêu bài 3.4"},
         {"t":136.9,"den":280.8,"ten":"Composition qua children và bẫy đề PE"},
@@ -7138,7 +7138,7 @@
         {"t":1543.83,"vi":"Xong bài Context API rồi, bạn vào phòng thực hành ngay dưới video làm bài tập cho chắc tay, rồi sang bài 3.5 học Redux Toolkit nhé."}
       ]
     },
-    "mma301-d3-6-flatlist-sectionlist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-06-flatlist-sectionlist-6f1dfc33.mp4","durationSec":1487.16,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d3-6-flatlist-sectionlist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-06-flatlist-sectionlist-6f1dfc33.mp4","durationSec":1487.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1de0fb3cf995a905","etag":"8f0b0eacd27cb86936209956ba51d88b","kichThuoc":164388108,"giay":1492,"goc":1797412651373,"noiDung":"5e8a787348cd14ff"},
       "parts": [
         {"t":0,"den":107.49,"ten":"Ôn bài cũ · mục tiêu bài 3.6"},
         {"t":107.49,"den":186.42,"ten":"FlatList đi sâu: bộ prop dữ liệu và khung"},
@@ -7347,7 +7347,7 @@
         {"t":1478.57,"vi":"Làm chắc tay rồi hẵng sang bài 3.7 để học kéo làm mới và cuộn vô hạn trên chính nền tảng này nhé."}
       ]
     },
-    "mma301-d3-7-pull-refresh-infinite": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-07-pull-refresh-infinite-af03ede4.mp4","durationSec":1153.07,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-d3-7-pull-refresh-infinite": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-07-pull-refresh-infinite-af03ede4.mp4","durationSec":1153.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f67e75fb935ad77","etag":"b02980a158a3f4e56adc4faf497257b6","kichThuoc":143499611,"giay":1158,"goc":1797268571653,"noiDung":"2cf3ae65866183b4"},
       "parts": [
         {"t":0,"den":87.01,"ten":"Ôn bài 3.6 · lộ trình bài 3.7 · Vì sao cần kéo để làm mới?"},
         {"t":87.01,"den":200.69,"ten":"RefreshControl: 2 cách viết & prop iOS, Android"},
@@ -7495,7 +7495,7 @@
         {"t":1141,"vi":"Học xong bài 3.7, bạn mở phần thực hành dưới video luyện phân trang, rồi sang bài 3.8 lab chương 3 và bài 4.5 REST API nhé."}
       ]
     },
-    "mma301-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-d822d15d.mp4","durationSec":802.1,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-d822d15d.mp4","durationSec":802.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"069af8d9e9be44e5","etag":"6588a793977fa8c801717dec8c550f04","kichThuoc":83928036,"giay":807,"goc":1797271690360,"noiDung":"276a04af2df4429a"},
       "parts": [
         {"t":0,"den":81.27,"ten":"Ôn bài 0.1 · hôm nay · Ẩn dụ: bằng lái xe và hai ổ khoá"},
         {"t":81.27,"den":187.05,"ten":"Bốn chỉ số cốt lõi của môn · Biểu đồ năm thành phần điểm"},
@@ -7611,7 +7611,7 @@
         {"t":789.91,"vi":"Xong bài rồi, bạn xuống khu thực hành ngay dưới video làm bài khởi động nhé. Video sau, bài 0.4: cài công cụ và cấu trúc dự án Expo."}
       ]
     },
-    "mma301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-mma301-f2559713.mp4","durationSec":1378.36,"nguonCau":"srt","nguonPhan":"cau",
+    "mma301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-mma301-f2559713.mp4","durationSec":1378.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3b02a12ea062a1a2","etag":"773370896fc79f4d5c263908234abf19","kichThuoc":201836372,"giay":1384,"goc":1794976754143,"noiDung":"ff737faa892ca1c0"},
       "parts": [
         {"t":0,"den":183.55,"ten":"Mở đầu · bài này học gì"},
         {"t":183.55,"den":360.05,"ten":"Familiar React Concepts"},
@@ -7816,7 +7816,7 @@
         {"t":1367.61,"vi":"Bài sau, 0.4: cài Node, Expo, Expo Go và trình giả lập, rồi tự tạo ứng dụng đầu tiên trên máy bạn."}
       ]
     },
-    "mma301-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-05-ngan-hang-de-tai-aa4a9470.mp4","durationSec":891.59,"nguonCau":"srt","nguonPhan":"canh",
+    "mma301-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-05-ngan-hang-de-tai-aa4a9470.mp4","durationSec":891.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e363099a0ce4be7","etag":"b9d4294dc8127680088f288cea60fed5","kichThuoc":96584702,"giay":897,"goc":1796737553509,"noiDung":"f65d84655e6b1dd9"},
       "parts": [
         {"t":0,"den":84.71,"ten":"Ôn bài 0.4 · mục tiêu hôm nay"},
         {"t":84.71,"den":210.35,"ten":"Rubric 6 phép thử: cỡ, điều hướng, danh sách"},

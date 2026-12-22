@@ -2,7 +2,7 @@
   "courseSlug": "statistics-and-probability",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "mas291-bai-toan-loi-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/25-on-tap-tong-hop/25-03-bai-toan-loi-van-6fd09c7c.mp4","durationSec":969.23,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-bai-toan-loi-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/25-on-tap-tong-hop/25-03-bai-toan-loi-van-6fd09c7c.mp4","durationSec":969.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bc8c62ab24c85681","etag":"79eabda75dc35e1527838c01a7ff2044","kichThuoc":89494499,"giay":974,"goc":1796752724836,"noiDung":"fd754acf4f7af5bc"},
       "parts": [
         {"t":0,"den":83.25,"ten":"Ôn bài R.2 · hôm nay"},
         {"t":83.25,"den":198.9,"ten":"Tình huống 1: kiểm soát chất lượng (dịch đề)"},
@@ -161,7 +161,7 @@
         {"t":960.53,"vi":"Bài sau, R.3: giải trọn bộ đề thi cuối kỳ mẫu hai mươi câu có lời giải chi tiết."}
       ]
     },
-    "mas291-bayes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-02-bayes-dcc792c8.mp4","durationSec":601.48,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-bayes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-02-bayes-dcc792c8.mp4","durationSec":601.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ca6ec1cf2ad7e524","etag":"d42f71a6253294ef9c456ae9f140a951","kichThuoc":52611355,"giay":607,"goc":1794900554940,"noiDung":"d9e28904b34a51c2"},
       "parts": [
         {"t":0,"den":100.71,"ten":"Mở đầu · bài này học gì"},
         {"t":100.71,"den":195.72,"ten":"Câu hỏi đầu tiên"},
@@ -286,7 +286,7 @@
         {"t":591.85,"vi":"Bài sau, 3.1: biến ngẫu nhiên rời rạc, kỳ vọng, phương sai, cùng hai phân phối nhị thức và Poisson."}
       ]
     },
-    "mas291-bieu-do-bang-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-02-bieu-do-bang-tra-b29861e2.mp4","durationSec":1081.8,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-bieu-do-bang-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-02-bieu-do-bang-tra-b29861e2.mp4","durationSec":1081.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8e55584134dc2dc3","etag":"8d50b8822d9a5f74e45e3a9b0cd17e40","kichThuoc":90010267,"giay":1087,"goc":1795028638552,"noiDung":"85f16dd372bf6106"},
       "parts": [
         {"t":0,"den":153.26,"ten":"Mở đầu · bài này học gì"},
         {"t":153.26,"den":332.28,"ten":"Bước một là chọn số lớp"},
@@ -472,7 +472,7 @@
         {"t":1073.08,"vi":"Bài sau, 6.1: định lý giới hạn trung tâm, nơi bảng z bắt đầu làm việc thật sự."}
       ]
     },
-    "mas291-bo-cong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/25-on-tap-tong-hop/25-01-bo-cong-thuc-2af22aff.mp4","durationSec":1105.65,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-bo-cong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/25-on-tap-tong-hop/25-01-bo-cong-thuc-2af22aff.mp4","durationSec":1105.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"595013d240ec37c1","etag":"7eb94ae2d7e7c02a20f00770e408242c","kichThuoc":96255556,"giay":1111,"goc":1796755948255,"noiDung":"ccc0a787d86e178f"},
       "parts": [
         {"t":0,"den":121.96,"ten":"Ôn cả môn · hôm nay · Vì sao biết tính vẫn mất điểm?"},
         {"t":121.96,"den":238.54,"ten":"Nhóm 3 · Biến ngẫu nhiên & bẫy đề thi"},
@@ -667,7 +667,7 @@
         {"t":1096.13,"vi":"Bài sau, R.2: phép đếm và các phân phối chuyên sâu, luyện kỹ các dạng câu khó hay xuất hiện trong đề thi."}
       ]
     },
-    "mas291-clt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-01-clt-2a035649.mp4","durationSec":845.16,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-clt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-01-clt-2a035649.mp4","durationSec":845.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5b7fedcb353b20f6","etag":"b41c6c0787400938069e22f806ac0344","kichThuoc":68854081,"giay":850,"goc":1795969230161,"noiDung":"e2fa5f43063215ba"},
       "parts": [
         {"t":0,"den":92.87,"ten":"Mở đầu · bài này học gì"},
         {"t":92.87,"den":193.87,"ten":"Câu hỏi của cả bài là"},
@@ -832,7 +832,7 @@
         {"t":836.54,"vi":"Bài sau, 6.2: cùng ý tưởng này cho tỷ lệ mẫu, và cho hiệu của hai trung bình."}
       ]
     },
-    "mas291-d0-3-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/01-gioi-thieu-mon-hoc/01-03-bat-dau-tai-day-b1f40b50.mp4","durationSec":1324.81,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d0-3-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/01-gioi-thieu-mon-hoc/01-03-bat-dau-tai-day-b1f40b50.mp4","durationSec":1324.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2be9455cc464f228","etag":"4b9a6889341391a1d4f5e9583485f5df","kichThuoc":153424184,"giay":1330,"goc":1796830375888,"noiDung":"f10e77f62250c1a4"},
       "parts": [
         {"t":0,"den":132.75,"ten":"Chào mừng tới MAS291 · bài 0.3"},
         {"t":132.75,"den":224.19,"ten":"Gần 370 năm lịch sử (1654 → 1977)"},
@@ -1008,7 +1008,7 @@
         {"t":1314.78,"vi":"Hẹn gặp bạn ở bài tiếp theo, 1.2: Tư duy thống kê và thu thập dữ liệu, mở màn chính thức Chương 1."}
       ]
     },
-    "mas291-d1-2-tu-duy-thong-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/14-vai-tro-thong-ke/14-02-tu-duy-thong-ke-e56b0d69.mp4","durationSec":1241.65,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d1-2-tu-duy-thong-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/14-vai-tro-thong-ke/14-02-tu-duy-thong-ke-e56b0d69.mp4","durationSec":1241.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"89de788e0b9cffc1","etag":"0e515b64e6e5e2dd65ae88946ecd4ef6","kichThuoc":123275823,"giay":1247,"goc":1796760444339,"noiDung":"087d3ffd10d6eec1"},
       "parts": [
         {"t":0,"den":99.15,"ten":"Ôn bài 1.1 · hôm nay · Đo hai lần, ra hai số khác nhau"},
         {"t":99.15,"den":192.13,"ten":"Phương pháp kỹ thuật & chỗ thống kê đứng"},
@@ -1173,7 +1173,7 @@
         {"t":1231.97,"vi":"Bài tiếp theo, 2.3: ta bước sang Chương 2 về không gian mẫu, biến cố và các quy tắc đếm kết cục."}
       ]
     },
-    "mas291-d10-3-binh-phuong-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-03-binh-phuong-toi-thieu-561f8d7a.mp4","durationSec":1434.53,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d10-3-binh-phuong-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-03-binh-phuong-toi-thieu-561f8d7a.mp4","durationSec":1434.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4f837c783c57e14d","etag":"2058bd3cf3c21575a8b6ab7735e5e677","kichThuoc":141157853,"giay":1440,"goc":1797185824696,"noiDung":"1600c0304f4256cc"},
       "parts": [
         {"t":0,"den":144.64,"ten":"Ôn nhanh · lộ trình bài 10.3"},
         {"t":144.64,"den":243.12,"ten":"Mô hình thực nghiệm, lịch sử & Y = β₀ + β₁x + ε"},
@@ -1367,7 +1367,7 @@
         {"t":1423.84,"vi":"Bài sau, 10.4: dùng S S E chia n trừ 2 ước lượng phương sai, tính sai số chuẩn và hệ số xác định R bình phương."}
       ]
     },
-    "mas291-d10-4-tinh-chat-uoc-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-04-tinh-chat-uoc-luong-99878be8.mp4","durationSec":1295.81,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d10-4-tinh-chat-uoc-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-04-tinh-chat-uoc-luong-99878be8.mp4","durationSec":1295.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2d0db9a1b8367cf","etag":"e9311538f4d4b4530f9c8c05a00e93fe","kichThuoc":120937530,"giay":1301,"goc":1797359981549,"noiDung":"dd4ac0f04ee3f2f7"},
       "parts": [
         {"t":0,"den":113.92,"ten":"Ôn bài 10.3 · hôm nay"},
         {"t":113.92,"den":214.63,"ten":"Công thức tính nhanh SSE · Mô phỏng: vì sao chia cho n − 2?"},
@@ -1558,7 +1558,7 @@
         {"t":1284.61,"vi":"Bài sau, 10.5: ta dùng đúng các sai số chuẩn hôm nay để làm kiểm định t, bảng ANOVA F và dựng khoảng tin cậy cho hồi quy."}
       ]
     },
-    "mas291-d10-5-kiem-dinh-hoi-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-05-kiem-dinh-hoi-quy-a658d0b1.mp4","durationSec":1319.77,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d10-5-kiem-dinh-hoi-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-05-kiem-dinh-hoi-quy-a658d0b1.mp4","durationSec":1319.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7ae60480e1342c0a","etag":"f2ac1d79b0e7f543c678532364dbd434","kichThuoc":123112910,"giay":1325,"goc":1797366578830,"noiDung":"efa518b426f581e1"},
       "parts": [
         {"t":0,"den":83.13,"ten":"Ôn bài 10.3–10.4 · hôm nay"},
         {"t":83.13,"den":185.55,"ten":"Ký hiệu & từ khoá đề thi PT / FE"},
@@ -1735,7 +1735,7 @@
         {"t":1309.6,"vi":"Bài sau, 10.6: nối chính kiểm định hệ số góc này với hệ số tương quan mẫu r và kiểm định rô bằng không."}
       ]
     },
-    "mas291-d10-6-tuong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-06-tuong-quan-505c57e0.mp4","durationSec":1344.61,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d10-6-tuong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-06-tuong-quan-505c57e0.mp4","durationSec":1344.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a307fb1ad683ad59","etag":"eeb05a5454ea300e0256189d4cd3834f","kichThuoc":135180512,"giay":1350,"goc":1796803802523,"noiDung":"9de09dec7a5ae39c"},
       "parts": [
         {"t":0,"den":82.23,"ten":"Ôn bài 10.3–10.5 · hôm nay"},
         {"t":82.23,"den":186.75,"ten":"Ký hiệu & từ khoá đề thi PT / FE"},
@@ -1919,7 +1919,7 @@
         {"t":1332.68,"vi":"Bài sau, 10.7: bài tập tổng hợp Chương 10 và mốc dự án 9, ghép trọn bình phương tối thiểu, ANOVA, kiểm định t và tương quan."}
       ]
     },
-    "mas291-d11-2-computer-project-a-z": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-02-computer-project-a-z-299d3fba.mp4","durationSec":1718.57,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d11-2-computer-project-a-z": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-02-computer-project-a-z-299d3fba.mp4","durationSec":1718.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a1cdc0d7054ecb69","etag":"05957e01a8fca84f3ef18085fe6da54c","kichThuoc":163514765,"giay":1724,"goc":1797387559280,"noiDung":"c8501e9264793ecb"},
       "parts": [
         {"t":0,"den":147.51,"ten":"Ôn bài A.1 · mở đầu A.2"},
         {"t":147.51,"den":280.06,"ten":"Chọn dữ liệu thứ cấp và bộ kiểm 4 tiêu chí"},
@@ -2144,7 +2144,7 @@
         {"t":1709.85,"vi":"Bài sau, R.1: bộ công thức đầy đủ và cây quyết định chọn công thức cho toàn bộ môn học."}
       ]
     },
-    "mas291-d2-3-khong-gian-mau-bien-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-03-khong-gian-mau-bien-co-0983139b.mp4","durationSec":1231.19,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d2-3-khong-gian-mau-bien-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-03-khong-gian-mau-bien-co-0983139b.mp4","durationSec":1231.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b2933737e737c374","etag":"22dedb378fa319c140279a4f165786e0","kichThuoc":120940029,"giay":1236,"goc":1797560500861,"noiDung":"f91913f566406282"},
       "parts": [
         {"t":0,"den":116.6,"ten":"Ôn bài 1.2 · lộ trình 2.3"},
         {"t":116.6,"den":217.79,"ten":"Thí nghiệm ngẫu nhiên là gì?"},
@@ -2326,7 +2326,7 @@
         {"t":1220.53,"vi":"Bài sau, 2.4: ta bước sang tiên đề xác suất, quy tắc cộng và biến cố bù để tính xác suất chính thức từ nền hôm nay."}
       ]
     },
-    "mas291-d2-4-quy-tac-cong-bu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-04-quy-tac-cong-bu-d91f62ca.mp4","durationSec":1224.99,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d2-4-quy-tac-cong-bu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-04-quy-tac-cong-bu-d91f62ca.mp4","durationSec":1224.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72a40e51273b0485","etag":"20525cbcaf457509858b0f5ad4bbd486","kichThuoc":111300257,"giay":1230,"goc":1797370908775,"noiDung":"6a5e2c47d1bafa9e"},
       "parts": [
         {"t":0,"den":87.2,"ten":"Ôn bài 2.3 · lộ trình 2.4 · Báo cáo 105% & đọc 9 ký hiệu"},
         {"t":87.2,"den":184.16,"ten":"Ba cách hiểu xác suất · Xác suất cổ điển & tổng quát"},
@@ -2510,7 +2510,7 @@
         {"t":1213.66,"vi":"Bài sau, 2.5: xác suất có điều kiện và xác suất toàn phần, quay lại chính bảng hai chiều hôm nay để nhìn sâu vào từng nhóm con."}
       ]
     },
-    "mas291-d2-5-dieu-kien-toan-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-05-dieu-kien-toan-phan-efe7811c.mp4","durationSec":1317.81,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d2-5-dieu-kien-toan-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-05-dieu-kien-toan-phan-efe7811c.mp4","durationSec":1317.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"08d1301d314380d4","etag":"34cdc14a2be87856300719623ae6c54d","kichThuoc":128922817,"giay":1323,"goc":1797217759126,"noiDung":"96e796a5453558df"},
       "parts": [
         {"t":0,"den":123.64,"ten":"Ôn bài 2.4 · lộ trình bài 2.5"},
         {"t":123.64,"den":241.95,"ten":"Thu hẹp không gian mẫu: mô phỏng hai xúc xắc"},
@@ -2691,7 +2691,7 @@
         {"t":1307.12,"vi":"Đọc thêm bài 8.2 khoá Toán cho học máy, rồi hẹn gặp ở bài 2.6 về độc lập và bài 2.7 về định lý Bayes nhé."}
       ]
     },
-    "mas291-d2-6-doc-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-06-doc-lap-do-tin-cay-05622ed8.mp4","durationSec":1154.05,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d2-6-doc-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-06-doc-lap-do-tin-cay-05622ed8.mp4","durationSec":1154.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79abff202fe50531","etag":"a18fac6ddb6da8b023c81350e4c1d247","kichThuoc":113819013,"giay":1159,"goc":1797369337326,"noiDung":"22a4eaf885228d64"},
       "parts": [
         {"t":0,"den":107.08,"ten":"Ôn bài 2.5 · hôm nay · Câu đố: hai máy chủ dự phòng"},
         {"t":107.08,"den":243.68,"ten":"Độc lập: biết A không làm đổi B"},
@@ -2853,7 +2853,7 @@
         {"t":1143.77,"vi":"Bài sau, 2.7: đi sâu định lý Bayes để đảo chiều điều kiện, và xem thêm khoá Toán cho học máy bài 8.2."}
       ]
     },
-    "mas291-d2-8-bien-ngau-nhien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-08-bien-ngau-nhien-c3ab9b37.mp4","durationSec":1415.65,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d2-8-bien-ngau-nhien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-08-bien-ngau-nhien-c3ab9b37.mp4","durationSec":1415.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5ad876db08dc9a68","etag":"fe0b26382759c23ea3d727fc0ec04520","kichThuoc":128903245,"giay":1421,"goc":1797367360277,"noiDung":"fa9e81c972d1bcb3"},
       "parts": [
         {"t":0,"den":115.67,"ten":"Ôn bài trước · hôm nay · Vì sao phải đổi chữ thành số?"},
         {"t":115.67,"den":222.96,"ten":"Mô phỏng: gom kết cục vào thùng số"},
@@ -3055,7 +3055,7 @@
         {"t":1407.72,"vi":"Hẹn gặp bạn ở bài sau, 3.3: PMF và CDF."}
       ]
     },
-    "mas291-d3-3-pmf-cdf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-03-pmf-cdf-53e14465.mp4","durationSec":1277.61,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d3-3-pmf-cdf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-03-pmf-cdf-53e14465.mp4","durationSec":1277.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc24611828f26b9d","etag":"c042cf721d081bdd8b05135b3661f136","kichThuoc":127373345,"giay":1283,"goc":1796747587055,"noiDung":"44d64d868ee0502b"},
       "parts": [
         {"t":0,"den":132.37,"ten":"Ôn bài 2.8 · bản đồ hôm nay"},
         {"t":132.37,"den":266.22,"ten":"PMF: chia đúng một đơn vị xác suất"},
@@ -3224,7 +3224,7 @@
         {"t":1268.13,"vi":"Bài sau, 3.4: dùng chính bảng PMF hôm nay để tính kỳ vọng và phương sai của biến ngẫu nhiên rời rạc."}
       ]
     },
-    "mas291-d3-4-ky-vong-phuong-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-04-ky-vong-phuong-sai-94f5a80a.mp4","durationSec":1263.81,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d3-4-ky-vong-phuong-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-04-ky-vong-phuong-sai-94f5a80a.mp4","durationSec":1263.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1e54cdd159864220","etag":"07b12835d3c583c1f1d888a56a09fad8","kichThuoc":119169987,"giay":1269,"goc":1796825525384,"noiDung":"4b3f22eae688c4ae"},
       "parts": [
         {"t":0,"den":131.91,"ten":"Ôn bài 3.3 · hôm nay · Hai quán cà phê cùng chờ năm phút"},
         {"t":131.91,"den":259.33,"ten":"Kỳ vọng E(X): trọng tâm & GPA tín chỉ"},
@@ -3406,7 +3406,7 @@
         {"t":1254.09,"vi":"Bài sau, 3.5: phân phối đều rời rạc và phân phối nhị thức, nơi các công thức hôm nay rút gọn cực nhanh."}
       ]
     },
-    "mas291-d3-5-deu-nhi-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-05-deu-roi-rac-nhi-thuc-85658995.mp4","durationSec":1280.12,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d3-5-deu-nhi-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-05-deu-roi-rac-nhi-thuc-85658995.mp4","durationSec":1280.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9214896f536d5d40","etag":"241d36c06fc9a9ca93d7bbe35e252eb4","kichThuoc":121578752,"giay":1285,"goc":1797217793854,"noiDung":"c79fcb01bd45e74c"},
       "parts": [
         {"t":0,"den":130.96,"ten":"Ôn nền · phạm vi bài 3.5"},
         {"t":130.96,"den":215.42,"ten":"Phân phối đều rời rạc: mọi giá trị ngang nhau"},
@@ -3571,7 +3571,7 @@
         {"t":1270.22,"vi":"Bài số 3.6 của khoá sẽ học hình học và nhị thức âm: số lần thử không cố định, ta chờ lần thành công đầu tiên."}
       ]
     },
-    "mas291-d3-6-hinh-hoc-nhi-thuc-am": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-06-hinh-hoc-nhi-thuc-am-73c9b4cc.mp4","durationSec":1368.08,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d3-6-hinh-hoc-nhi-thuc-am": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-06-hinh-hoc-nhi-thuc-am-73c9b4cc.mp4","durationSec":1368.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c0c8a7da00d9f80","etag":"fd8a5204bd9a3f8e806316e6e4d50421","kichThuoc":130187807,"giay":1373,"goc":1796761594000,"noiDung":"f9f3346aef6fa074"},
       "parts": [
         {"t":0,"den":137.79,"ten":"Ôn bài 3.5 · lộ trình 3.6"},
         {"t":137.79,"den":260.55,"ten":"Phân phối hình học: cây xác suất & công thức"},
@@ -3774,7 +3774,7 @@
         {"t":1358.17,"vi":"Bài sau, 3.7: phân phối siêu bội, khi ta bốc không hoàn lại từ lô hữu hạn và p thay đổi sau từng lần rút."}
       ]
     },
-    "mas291-d3-7-sieu-boi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-07-phan-phoi-sieu-boi-518cecee.mp4","durationSec":1350.84,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d3-7-sieu-boi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-07-phan-phoi-sieu-boi-518cecee.mp4","durationSec":1350.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d05a54ae1bd388d5","etag":"b91e39b89329f5d801af84343085dbc0","kichThuoc":124744154,"giay":1356,"goc":1796798178367,"noiDung":"540026f9bd2f2b3d"},
       "parts": [
         {"t":0,"den":141.45,"ten":"Vị trí bài 3.7 · nền cần nhớ"},
         {"t":141.45,"den":251.72,"ten":"Vì sao nhị thức không còn đúng?"},
@@ -3975,7 +3975,7 @@
         {"t":1342.61,"vi":"Muốn xem mô phỏng sâu hơn, mở bài 4.1 khoá Statistics and Data Science."}
       ]
     },
-    "mas291-d3-8-poisson": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-08-poisson-b1acaef4.mp4","durationSec":1316.04,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d3-8-poisson": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-08-poisson-b1acaef4.mp4","durationSec":1316.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4bcfbe10603803d6","etag":"dd4744ee5fe69f5bc3d2bce5b669f65d","kichThuoc":126018870,"giay":1321,"goc":1797369672000,"noiDung":"74618367ff8e2cca"},
       "parts": [
         {"t":0,"den":86.74,"ten":"Ôn nhanh · bản đồ bài 3.8 · Không có n, đếm thế nào?"},
         {"t":86.74,"den":201.8,"ten":"Ký hiệu & từ khoá tiếng Anh · Cắt 1 giờ thành lát thật mỏng"},
@@ -4155,7 +4155,7 @@
         {"t":1305.35,"vi":"Hẹn gặp bạn ở Chương bốn về biến liên tục, và đặc biệt là bài 4.9 phân phối mũ để đo thời gian chờ giữa hai sự kiện Poisson."}
       ]
     },
-    "mas291-d4-4-pdf-cdf-lien-tuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-04-pdf-cdf-lien-tuc-6089bfa7.mp4","durationSec":1478.91,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d4-4-pdf-cdf-lien-tuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-04-pdf-cdf-lien-tuc-6089bfa7.mp4","durationSec":1478.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09e8d65b54f366b0","etag":"c4e69c2fb246f1e18367798abed6b653","kichThuoc":138209181,"giay":1484,"goc":1797372395362,"noiDung":"a14946ab500b3b88"},
       "parts": [
         {"t":0,"den":106.4,"ten":"Ôn bài trước · bản đồ 4.4"},
         {"t":106.4,"den":240.48,"ten":"Chạy thật: thu hẹp khoảng quanh 0,8"},
@@ -4366,7 +4366,7 @@
         {"t":1468.9,"vi":"Bài sau, 4.5: kỳ vọng và phương sai của biến ngẫu nhiên liên tục, từ trung tâm tới độ phân tán bằng tích phân."}
       ]
     },
-    "mas291-d4-5-ky-vong-lien-tuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-05-ky-vong-lien-tuc-663743b3.mp4","durationSec":1376.33,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d4-5-ky-vong-lien-tuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-05-ky-vong-lien-tuc-663743b3.mp4","durationSec":1376.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cfcaced161542d61","etag":"d6fe9a6a4b982d3056302b0b92515ff8","kichThuoc":126127017,"giay":1382,"goc":1797374976773,"noiDung":"1c84728b663c89db"},
       "parts": [
         {"t":0,"den":86.17,"ten":"Ôn bài 4.4 · lộ trình 4.5"},
         {"t":86.17,"den":187.98,"ten":"Đọc bảy ký hiệu trước khi vào bài"},
@@ -4580,7 +4580,7 @@
         {"t":1366.4,"vi":"Bài sau, 4.6: phân phối đều liên tục, phân phối có tên đầu tiên xuất phát từ chính các tích phân hôm nay."}
       ]
     },
-    "mas291-d4-6-deu-lien-tuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-06-deu-lien-tuc-53bcce7b.mp4","durationSec":1254.48,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d4-6-deu-lien-tuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-06-deu-lien-tuc-53bcce7b.mp4","durationSec":1254.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"40de76aeb11b5d77","etag":"0d7b30a66a88d266293180876159baa8","kichThuoc":116569430,"giay":1260,"goc":1797372116000,"noiDung":"102efe99185e88cb"},
       "parts": [
         {"t":0,"den":121.34,"ten":"Ôn bài 4.4–4.5 · hôm nay · Câu đố trạm xe buýt 15 phút"},
         {"t":121.34,"den":234.01,"ten":"Mật độ phẳng: f(x) = 1/(b − a)"},
@@ -4774,7 +4774,7 @@
         {"t":1245.05,"vi":"Bài sau, 4.7: ta đi sâu vào phân phối chuẩn, đường cong hình chuông quan trọng nhất của thống kê."}
       ]
     },
-    "mas291-d4-7-chuan-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-07-chuan-di-sau-99fcdc97.mp4","durationSec":1730.78,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d4-7-chuan-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-07-chuan-di-sau-99fcdc97.mp4","durationSec":1730.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9dadbd63003336d","etag":"a9aa7425958d4a4a315ce9f71e8b16b7","kichThuoc":166424421,"giay":1736,"goc":1797374469425,"noiDung":"9f1f73ee9a12ce1a"},
       "parts": [
         {"t":0,"den":96.53,"ten":"Ôn bài trước · bản đồ 4.7 · Câu đố: 78 môn A hay 85 môn B?"},
         {"t":96.53,"den":188.35,"ten":"Ký hiệu & 9 từ khoá đề tiếng Anh"},
@@ -5000,7 +5000,7 @@
         {"t":1720.2,"vi":"Bài sau, 4.8: xấp xỉ chuẩn đi sâu, dùng đúng kỹ thuật tra bảng hôm nay để xấp xỉ phân phối nhị thức và Poisson."}
       ]
     },
-    "mas291-d4-8-xap-xi-chuan-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-08-xap-xi-chuan-di-sau-8cf5df10.mp4","durationSec":1406.14,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d4-8-xap-xi-chuan-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-08-xap-xi-chuan-di-sau-8cf5df10.mp4","durationSec":1406.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"743b000cbe47c513","etag":"96b76c79df982d0028fcd7e26ad5d671","kichThuoc":137707081,"giay":1411,"goc":1796742606038,"noiDung":"8d672689559f2a41"},
       "parts": [
         {"t":0,"den":93.65,"ten":"Ôn nền & lộ trình bài 4.8"},
         {"t":93.65,"den":208.29,"ten":"Ký hiệu nền & từ khoá đề tiếng Anh"},
@@ -5199,7 +5199,7 @@
         {"t":1396.99,"vi":"Hẹn gặp bạn ở bài sau, 4.9: Phân phối mũ, để đo thời gian chờ giữa các sự kiện Poisson."}
       ]
     },
-    "mas291-d4-9-phan-phoi-mu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-09-phan-phoi-mu-370b5948.mp4","durationSec":1681.34,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d4-9-phan-phoi-mu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-09-phan-phoi-mu-370b5948.mp4","durationSec":1681.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c8fba7743f43da5e","etag":"21298c25c29b92d7ea7056b9b0207eae","kichThuoc":153272553,"giay":1687,"goc":1796770801500,"noiDung":"78b820c6e5ffcc96"},
       "parts": [
         {"t":0,"den":81.94,"ten":"Ôn bài trước · hôm nay"},
         {"t":81.94,"den":167.29,"ten":"Ký hiệu và từ khoá đề thi"},
@@ -5458,7 +5458,7 @@
         {"t":1671.14,"vi":"Bài sau, 4.10 là bài Lab tổng hợp Chương 4, rồi sang 4.11 kiểm tra toàn bộ chương phân phối liên tục."}
       ]
     },
-    "mas291-d5-3-tom-tat-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-03-tom-tat-so-aeabd9ad.mp4","durationSec":1436.61,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d5-3-tom-tat-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-03-tom-tat-so-aeabd9ad.mp4","durationSec":1436.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eedc694b793d6fb4","etag":"9d5413246c79e657462703c6597b5863","kichThuoc":132181847,"giay":1442,"goc":1796749464000,"noiDung":"cc95d86e65c3723c"},
       "parts": [
         {"t":0,"den":88.33,"ten":"Ôn bài 5.1 · vị trí bài 5.3"},
         {"t":88.33,"den":217.19,"ten":"Đọc ký hiệu & từ khoá đề thi"},
@@ -5674,7 +5674,7 @@
         {"t":1426.62,"vi":"Bài sau, 5.4: biểu đồ thân-lá, bảng tần số và histogram để nhìn rõ hình dạng dữ liệu bằng mắt."}
       ]
     },
-    "mas291-d5-4-than-la-histogram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-04-than-la-histogram-3a930b61.mp4","durationSec":1374.51,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d5-4-than-la-histogram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-04-than-la-histogram-3a930b61.mp4","durationSec":1374.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"225fbbdb4250e919","etag":"8d19b526629638421dee7350d2ed0c24","kichThuoc":123488147,"giay":1380,"goc":1796776562203,"noiDung":"a4a9fd938ea77133"},
       "parts": [
         {"t":0,"den":89.32,"ten":"Ôn bài 5.3 · lộ trình hôm nay"},
         {"t":89.32,"den":195.91,"ten":"Thuật ngữ và ký hiệu cần nhớ"},
@@ -5850,7 +5850,7 @@
         {"t":1363.05,"vi":"Bài sau, 5.5: ta học công cụ thứ năm là tứ phân vị, biểu đồ hộp box plot và quy tắc phát hiện giá trị ngoại lai."}
       ]
     },
-    "mas291-d5-5-tu-phan-vi-box-plot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-05-tu-phan-vi-box-plot-746fde7f.mp4","durationSec":1405.24,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d5-5-tu-phan-vi-box-plot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-05-tu-phan-vi-box-plot-746fde7f.mp4","durationSec":1405.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6d4f1800239ce3d5","etag":"3a1f655134802a2dbdbee974ab619863","kichThuoc":129275203,"giay":1411,"goc":1796766262568,"noiDung":"1630f5bf40172b38"},
       "parts": [
         {"t":0,"den":93.9,"ten":"Ôn bài 5.3–5.4 · hôm nay"},
         {"t":93.9,"den":219.35,"ten":"Bản đồ thuật ngữ và ký hiệu"},
@@ -6035,7 +6035,7 @@
         {"t":1394.36,"vi":"Bài sau, 5.6: thực hành tổng hợp chương năm và mốc dự án trên bộ dữ liệu của bạn, trước khi vào bài kiểm tra chương năm."}
       ]
     },
-    "mas291-d6-3-uoc-luong-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-03-uoc-luong-diem-9e8d0767.mp4","durationSec":1461.37,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d6-3-uoc-luong-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-03-uoc-luong-diem-9e8d0767.mp4","durationSec":1461.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4c9c5a4c3ce734f3","etag":"d8b4de1a3c6add3dd867e5329c73300a","kichThuoc":139209902,"giay":1467,"goc":1796775204000,"noiDung":"472384e7725464cb"},
       "parts": [
         {"t":0,"den":155.99,"ten":"Ôn bài 6.2 · bản đồ bài 6.3"},
         {"t":155.99,"den":272.94,"ten":"Mô phỏng: bốn bia bắn của độ chệch và rung"},
@@ -6244,7 +6244,7 @@
         {"t":1449.53,"vi":"Bài sau, 6.4: đi sâu định lý giới hạn trung tâm xem vì sao x ngang hoá hình chuông, rồi luyện ở phòng thi MAS291."}
       ]
     },
-    "mas291-d6-4-clt-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-04-clt-di-sau-250c1d88.mp4","durationSec":1294.94,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d6-4-clt-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-04-clt-di-sau-250c1d88.mp4","durationSec":1294.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1843a6f788ba8e4e","etag":"873ac3a43d6e551a36e19e25724e6796","kichThuoc":118852112,"giay":1300,"goc":1797379147826,"noiDung":"c8adbfaa70a52b0b"},
       "parts": [
         {"t":0,"den":123.18,"ten":"Ôn bài trước · bản đồ 6.4 · Câu đố: trung bình mẫu nhảy loạn"},
         {"t":123.18,"den":241.12,"ten":"Phân phối mẫu: kỳ vọng, phương sai & luật √n"},
@@ -6429,7 +6429,7 @@
         {"t":1284,"vi":"Bài sau là bài 6.5, bài tập Chương 6, rồi kiểm tra chương 6.6 và luyện đề ở Phòng thi MAS291."}
       ]
     },
-    "mas291-d7-4-ci-t": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-04-khoang-tin-cay-t-7867c385.mp4","durationSec":1366.77,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d7-4-ci-t": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-04-khoang-tin-cay-t-7867c385.mp4","durationSec":1366.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d93a03ba3fd9c69d","etag":"592abcd333c372cf4219f72ed10300c8","kichThuoc":127318166,"giay":1372,"goc":1796744005450,"noiDung":"5cad4d86449f8846"},
       "parts": [
         {"t":0,"den":85.96,"ten":"Ôn bài 7.3 · hôm nay · Thước dây rung & câu chuyện Guinness"},
         {"t":85.96,"den":212.53,"ten":"Ký hiệu và từ khoá đề thi"},
@@ -6617,7 +6617,7 @@
         {"t":1356.83,"vi":"Bài sau, 7.5: khoảng tin cậy cho tỷ lệ, khi dữ liệu là phần trăm đồng ý hay tỉ lệ sản phẩm lỗi."}
       ]
     },
-    "mas291-d7-5-ci-ty-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-05-ci-ty-le-8986f1d5.mp4","durationSec":1422.51,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d7-5-ci-ty-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-05-ci-ty-le-8986f1d5.mp4","durationSec":1422.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"af6abc34a2646bde","etag":"ec2655e07ab86142ffa47e6ec1cccfe3","kichThuoc":139967067,"giay":1428,"goc":1797379443000,"noiDung":"889f174b2cbbcb95"},
       "parts": [
         {"t":0,"den":140.63,"ten":"Ôn bài 7.3–7.4 · lộ trình hôm nay"},
         {"t":140.63,"den":274.67,"ten":"Tỷ lệ là trung bình 0/1: vì sao có dạng chuông?"},
@@ -6809,7 +6809,7 @@
         {"t":1411.65,"vi":"Bài sau, 7.6 là bài tập tổng hợp Chương 7, rồi sang 8.5 kiểm định tỷ lệ và 9.6 so sánh hai tỷ lệ."}
       ]
     },
-    "mas291-d8-2-nen-kiem-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-02-nen-kiem-dinh-76ae1a75.mp4","durationSec":1671.78,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d8-2-nen-kiem-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-02-nen-kiem-dinh-76ae1a75.mp4","durationSec":1671.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a793b6868fd04fc","etag":"fbbdeeee5ba56c7695d04e066d0021cf","kichThuoc":157908293,"giay":1677,"goc":1797222113711,"noiDung":"cd46e42691fc6652"},
       "parts": [
         {"t":0,"den":99.44,"ten":"Ôn nền tảng · hôm nay · API 212 ms: chậm thật hay may rủi?"},
         {"t":99.44,"den":249.76,"ten":"Phiên toà: vô tội cho tới khi có chứng cứ"},
@@ -7068,7 +7068,7 @@
         {"t":1660.19,"vi":"Bài sau, 8.3: thống kê kiểm định z, giá trị tới hạn và P-value, hoàn chỉnh kiểm định z khi đã biết xích-ma."}
       ]
     },
-    "mas291-d8-3-kiem-dinh-z": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-03-kiem-dinh-z-efdfa1a3.mp4","durationSec":1336.76,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d8-3-kiem-dinh-z": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-03-kiem-dinh-z-efdfa1a3.mp4","durationSec":1336.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e26b945211cd0e10","etag":"511ee95c04b6ac9f1184bdff5f6365e6","kichThuoc":120131390,"giay":1342,"goc":1796758315174,"noiDung":"684a71da3103f71b"},
       "parts": [
         {"t":0,"den":83.08,"ten":"Ôn bài 8.2 · hôm nay · Tình huống: máy chủ chậm hơn 200 ms?"},
         {"t":83.08,"den":204.17,"ten":"Ký hiệu & từ khoá đề tiếng Anh"},
@@ -7268,7 +7268,7 @@
         {"t":1327.25,"vi":"Bài sau, 8.4: kiểm định t khi chưa biết xích-ma, rồi bài 8.5 là kiểm định tỷ lệ."}
       ]
     },
-    "mas291-d8-4-kiem-dinh-t": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-04-kiem-dinh-t-c58f88d3.mp4","durationSec":1241.45,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d8-4-kiem-dinh-t": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-04-kiem-dinh-t-c58f88d3.mp4","durationSec":1241.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55bc18f2c2c52565","etag":"4d672a2291f7b977d0f90dfa71317821","kichThuoc":118109131,"giay":1247,"goc":1797221578819,"noiDung":"b6c8ef2aef6ee915"},
       "parts": [
         {"t":0,"den":128.28,"ten":"Ôn bài 8.3 · hôm nay · Tình huống: API có chậm hơn cam kết?"},
         {"t":128.28,"den":223.72,"ten":"Trực giác: thước thép và thước dây chun"},
@@ -7463,7 +7463,7 @@
         {"t":1230.82,"vi":"Bài sau, 8.5: kiểm định tỷ lệ, rồi sang chương chín bài 9.5 so sánh hai trung bình bằng kiểm định t."}
       ]
     },
-    "mas291-d8-5-kiem-dinh-ty-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-05-kiem-dinh-ty-le-25c46deb.mp4","durationSec":1195.08,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d8-5-kiem-dinh-ty-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-05-kiem-dinh-ty-le-25c46deb.mp4","durationSec":1195.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6e65a2b7531f41e","etag":"715a45550bfd3fb4af0f54c8c33f38f4","kichThuoc":111089492,"giay":1200,"goc":1796752682000,"noiDung":"d3aef0894e3e2a27"},
       "parts": [
         {"t":0,"den":102.38,"ten":"Ôn bài 8.4 · hôm nay"},
         {"t":102.38,"den":201.75,"ten":"Trực giác: số đếm nhị thức chia cho n"},
@@ -7623,7 +7623,7 @@
         {"t":1184.55,"vi":"Hẹn gặp bạn ở Chương chín, đặc biệt là bài 9.6: so sánh hai tỷ lệ tổng thể cho những thí nghiệm A/B thực chiến."}
       ]
     },
-    "mas291-d9-4-hai-trung-binh-biet-phuong-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-04-hai-trung-binh-biet-phuong-sai-37dc803c.mp4","durationSec":1234.38,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d9-4-hai-trung-binh-biet-phuong-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-04-hai-trung-binh-biet-phuong-sai-37dc803c.mp4","durationSec":1234.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ffdfb0ea236c6200","etag":"649eebae7adbea8c0cbcc7e28d9d2285","kichThuoc":120290924,"giay":1240,"goc":1797376948517,"noiDung":"6e2e298dd8de35b3"},
       "parts": [
         {"t":0,"den":125.64,"ten":"Ôn bài trước · hôm nay · Câu chuyện hai căn-tin FPTU"},
         {"t":125.64,"den":247.74,"ten":"Phân phối của hiệu hai trung bình"},
@@ -7798,7 +7798,7 @@
         {"t":1224.87,"vi":"Bài sau, 9.5: hai trung bình khi chưa biết phương sai, nơi ta chuyển sang kiểm định t gộp và t Welch."}
       ]
     },
-    "mas291-d9-5-hai-trung-binh-t": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-05-hai-trung-binh-t-6a809282.mp4","durationSec":1276.12,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d9-5-hai-trung-binh-t": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-05-hai-trung-binh-t-6a809282.mp4","durationSec":1276.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a5b9683c08b379b","etag":"5bde9a00efc71d469816355a1f99e083","kichThuoc":119202577,"giay":1281,"goc":1796749798374,"noiDung":"9a47caa225fb1ee4"},
       "parts": [
         {"t":0,"den":86.35,"ten":"Ôn bài 9.4 · lộ trình hôm nay"},
         {"t":86.35,"den":194.93,"ten":"Ký hiệu và từ khoá đề thi PT3, FE"},
@@ -7983,7 +7983,7 @@
         {"t":1266.13,"vi":"Bài sau, 9.6: so sánh hai tỷ lệ đi sâu, từ bài toán kiểm định thử nghiệm đến tính cỡ mẫu thực tế."}
       ]
     },
-    "mas291-d9-6-hai-ty-le-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-06-hai-ty-le-di-sau-509c100d.mp4","durationSec":1380.75,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-d9-6-hai-ty-le-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-06-hai-ty-le-di-sau-509c100d.mp4","durationSec":1380.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5de3814064acf10f","etag":"c7f88acf7d69e58fc6981aed7e2234ae","kichThuoc":131669275,"giay":1386,"goc":1797377209000,"noiDung":"6a4af7e29916c371"},
       "parts": [
         {"t":0,"den":85.93,"ten":"Ôn 9.4–9.5 · lộ trình 9.6"},
         {"t":85.93,"den":221.68,"ten":"Ký hiệu & từ khoá đề thi PT3/FE"},
@@ -8172,7 +8172,7 @@
         {"t":1371.88,"vi":"Bài sau, 9.7: bài tập tổng hợp Chương 9 và mốc dự án thực hành dữ liệu hai mẫu."}
       ]
     },
-    "mas291-dem-phan-phoi-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/25-on-tap-tong-hop/25-02-dem-phan-phoi-mo-rong-da47c016.mp4","durationSec":1069.19,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-dem-phan-phoi-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/25-on-tap-tong-hop/25-02-dem-phan-phoi-mo-rong-da47c016.mp4","durationSec":1069.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2102f5a6c6bd0467","etag":"41d1548d954363a4b40e585d7132b3fc","kichThuoc":100268435,"giay":1074,"goc":1796815930732,"noiDung":"7de2d925f6a93ca3"},
       "parts": [
         {"t":0,"den":119.67,"ten":"Ôn bài R.1 · hôm nay · Vì sao đề FE hay mất điểm ở đây?"},
         {"t":119.67,"den":233.62,"ten":"Ba ví dụ phép đếm của bài web"},
@@ -8340,7 +8340,7 @@
         {"t":1058.51,"vi":"Bài sau, R.4: bài toán lời văn, cách dịch từng câu chữ tiếng Anh thành công thức và ra thẳng đáp án đề FE."}
       ]
     },
-    "mas291-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/01-gioi-thieu-mon-hoc/01-01-gioi-thieu-ban-do-mon-c649cdd0.mp4","durationSec":666.93,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/01-gioi-thieu-mon-hoc/01-01-gioi-thieu-ban-do-mon-c649cdd0.mp4","durationSec":666.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8fca7d9ed446e18e","etag":"cee45c390ce270864aee9ab277c2d8eb","kichThuoc":58728065,"giay":672,"goc":1794895360755,"noiDung":"9be9c38c3bbda3ee"},
       "parts": [
         {"t":0,"den":167.79,"ten":"Mở đầu · bài này học gì"},
         {"t":167.79,"den":268.33,"ten":"Câu hỏi của de Méré là bài tập…"},
@@ -8470,7 +8470,7 @@
         {"t":657.93,"vi":"Bài sau, 1.1: tổng thể, mẫu, các loại biến, và ký hiệu tổng Σ mà cả môn dùng."}
       ]
     },
-    "mas291-hai-trung-binh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-01-hai-trung-binh-b69308e9.mp4","durationSec":917.15,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-hai-trung-binh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-01-hai-trung-binh-b69308e9.mp4","durationSec":917.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e35d7f222a9e1142","etag":"370bbd7f7d574fbe26a5c0fea9bb3b92","kichThuoc":82020441,"giay":922,"goc":1797089113408,"noiDung":"5da58ce68b1494b6"},
       "parts": [
         {"t":0,"den":182.94,"ten":"Mở đầu · bài này học gì"},
         {"t":182.94,"den":276.23,"ten":"Máy hai: ba mươi sáu túi"},
@@ -8639,7 +8639,7 @@
         {"t":908.32,"vi":"Bài sau, 9.2: so sánh hai tỷ lệ, ví dụ tỷ lệ khách mua hàng của hai giao diện."}
       ]
     },
-    "mas291-hoi-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-01-hoi-quy-282b7409.mp4","durationSec":846.57,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-hoi-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-01-hoi-quy-282b7409.mp4","durationSec":846.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"093e82753cbc3113","etag":"b4532e9bd37961ef7dcfa95ea3f60371","kichThuoc":77701539,"giay":852,"goc":1796761339771,"noiDung":"e003778558fca401"},
       "parts": [
         {"t":0,"den":110.55,"ten":"Ôn Chương 9 · hôm nay"},
         {"t":110.55,"den":200.55,"ten":"Công thức hệ số tương quan r"},
@@ -8775,7 +8775,7 @@
         {"t":836.56,"vi":"Bài sau, 10.2: suy luận trên mô hình hồi quy với bảng phân tích phương sai và kiểm định hệ số góc beta một."}
       ]
     },
-    "mas291-khoang-tin-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-01-khoang-tin-cay-14a66c3e.mp4","durationSec":943.34,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-khoang-tin-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-01-khoang-tin-cay-14a66c3e.mp4","durationSec":943.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7e7f1f1a951b9798","etag":"6aa59a47e596ceb988259034b265fa03","kichThuoc":75377702,"giay":949,"goc":1795015134591,"noiDung":"577f34c5f29f044e"},
       "parts": [
         {"t":0,"den":182.93,"ten":"Mở đầu · bài này học gì"},
         {"t":182.93,"den":352.07,"ten":"Câu đúng: nếu lặp lại việc lấy mẫu…"},
@@ -8953,7 +8953,7 @@
         {"t":934.9,"vi":"Bài sau, 7.2: khoảng tin cậy một phía, khi đề chỉ hỏi cận dưới hoặc cận trên."}
       ]
     },
-    "mas291-khoang-tin-cay-mot-phia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-02-khoang-tin-cay-mot-phia-36842b09.mp4","durationSec":698.52,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-khoang-tin-cay-mot-phia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-02-khoang-tin-cay-mot-phia-36842b09.mp4","durationSec":698.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"10b4e16efab823ee","etag":"d22654bbd0a8860c12a1cacf6296266f","kichThuoc":55524274,"giay":704,"goc":1795030974611,"noiDung":"02ee5979d302fbf1"},
       "parts": [
         {"t":0,"den":182.45,"ten":"Mở đầu · bài này học gì"},
         {"t":182.45,"den":357.64,"ten":"Lần này có chín mươi lăm tia chứa…"},
@@ -9077,7 +9077,7 @@
         {"t":689.5,"vi":"Chương sau, bài 8.1: quy trình kiểm định giả thuyết đầy đủ, nối tiếp đúng ý đối ngẫu hôm nay."}
       ]
     },
-    "mas291-kiem-dinh-gia-thuyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-01-kiem-dinh-gia-thuyet-343a4b53.mp4","durationSec":1120.64,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-kiem-dinh-gia-thuyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/21-kiem-dinh-gia-thuyet/21-01-kiem-dinh-gia-thuyet-343a4b53.mp4","durationSec":1120.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8e5fb8e30178c67c","etag":"a372d7ecfe059205018a8c8dbcc3442b","kichThuoc":92582283,"giay":1126,"goc":1795016396954,"noiDung":"dbb542e0e37d5521"},
       "parts": [
         {"t":0,"den":148.24,"ten":"Mở đầu · bài này học gì"},
         {"t":148.24,"den":230.75,"ten":"Bước một: nêu hát không và hát một"},
@@ -9270,7 +9270,7 @@
         {"t":1112.19,"vi":"Chương sau, bài 9.1: so sánh hai trung bình, và cách chọn đúng một trong ba trường hợp."}
       ]
     },
-    "mas291-mau-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-03-mau-cap-5cd37787.mp4","durationSec":1022.06,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-mau-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-03-mau-cap-5cd37787.mp4","durationSec":1022.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a49c9ebafda50c2","etag":"adbb7111396988343b37cc95a7d2145f","kichThuoc":97220040,"giay":1027,"goc":1797223804656,"noiDung":"4a3a0ee3e6149e6a"},
       "parts": [
         {"t":0,"den":127.81,"ten":"Ôn bài 9.1–9.2 · hôm nay · Khi hai mẫu không độc lập"},
         {"t":127.81,"den":230.45,"ten":"Liên tưởng: trạm cân bì xe tải"},
@@ -9417,7 +9417,7 @@
         {"t":1010.68,"vi":"Bài sau, ta mở sang chương mười, bài 10.1: hệ số tương quan r, đường hồi quy tuyến tính và hệ số xác định r bình phương."}
       ]
     },
-    "mas291-pdf-cdf-deu-mu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-02-pdf-cdf-deu-mu-5459271e.mp4","durationSec":746.38,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-pdf-cdf-deu-mu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-02-pdf-cdf-deu-mu-5459271e.mp4","durationSec":746.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ad5a2c50fa041753","etag":"927babf3df52537e2d3988f0a3bc9e42","kichThuoc":60123658,"giay":752,"goc":1795001924627,"noiDung":"dfcc7215e22533ff"},
       "parts": [
         {"t":0,"den":181.9,"ten":"Mở đầu · bài này học gì"},
         {"t":181.9,"den":356.31,"ten":"Ngược lại, đạo hàm của F chính là…"},
@@ -9560,7 +9560,7 @@
         {"t":737.22,"vi":"Bài sau, 4.3: dùng phân phối chuẩn để xấp xỉ nhị thức và Poisson, kèm hiệu chỉnh liên tục."}
       ]
     },
-    "mas291-phan-mem-thong-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-01-phan-mem-thong-ke-2975f72a.mp4","durationSec":923.74,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-phan-mem-thong-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-01-phan-mem-thong-ke-2975f72a.mp4","durationSec":923.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6df49f60c7870ab6","etag":"140c6a71633c66c75a94c25059afd088","kichThuoc":82033652,"giay":929,"goc":1796763293253,"noiDung":"edb9494f0faf7ef8"},
       "parts": [
         {"t":0,"den":82.48,"ten":"Ôn bài 10.2 · hôm nay"},
         {"t":82.48,"den":206.7,"ten":"Computer Project: 15% điểm bắt buộc"},
@@ -9708,7 +9708,7 @@
         {"t":913.84,"vi":"Bài sau, R.1: bước vào phần ôn tập tổng hợp với bộ công thức đầy đủ và cây quyết định chọn công thức cho phòng thi."}
       ]
     },
-    "mas291-phan-phoi-chuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-01-phan-phoi-chuan-39f6f0ec.mp4","durationSec":894.78,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-phan-phoi-chuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-01-phan-phoi-chuan-39f6f0ec.mp4","durationSec":894.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8e1eafcb064b4d19","etag":"c97653d1e0b30f6e5ea24280be6ab5db","kichThuoc":76268059,"giay":900,"goc":1795001787127,"noiDung":"1f878e0d633f5da4"},
       "parts": [
         {"t":0,"den":180.15,"ten":"Mở đầu · bài này học gì"},
         {"t":180.15,"den":291.4,"ten":"Xác suất cao đúng bằng 168 xăng-ti-mét thì…"},
@@ -9874,7 +9874,7 @@
         {"t":883.64,"vi":"Bài sau, 4.2: PDF, CDF, phân phối đều liên tục và phân phối mũ, bộ máy chung cho mọi biến liên tục."}
       ]
     },
-    "mas291-phan-phoi-mau-ty-le-hieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-02-phan-phoi-mau-ty-le-hieu-8990e98a.mp4","durationSec":910.36,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-phan-phoi-mau-ty-le-hieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-02-phan-phoi-mau-ty-le-hieu-8990e98a.mp4","durationSec":910.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"125a70d76b44fcaf","etag":"dca0668b3e276a1cd089d747f06bc36b","kichThuoc":75891521,"giay":916,"goc":1796611065144,"noiDung":"c18852f933969aa0"},
       "parts": [
         {"t":0,"den":121.65,"ten":"Mở đầu · bài này học gì"},
         {"t":121.65,"den":225.53,"ten":"Vì sao lại là chuông?"},
@@ -10049,7 +10049,7 @@
         {"t":902.33,"vi":"Chương sau, bài 7.1: dùng đúng khuôn ước lượng cộng trừ sai số để dựng khoảng tin cậy."}
       ]
     },
-    "mas291-phan-phoi-roi-rac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-01-phan-phoi-roi-rac-c35a4776.mp4","durationSec":892.28,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-phan-phoi-roi-rac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-01-phan-phoi-roi-rac-c35a4776.mp4","durationSec":892.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"80a1d6861eff0f4f","etag":"1eaa4b36b586cb175a9090c5ee6591a9","kichThuoc":73678730,"giay":898,"goc":1795000228664,"noiDung":"0041b59fb6fe7c87"},
       "parts": [
         {"t":0,"den":184.1,"ten":"Mở đầu · bài này học gì"},
         {"t":184.1,"den":351.16,"ten":"Vé giá tám nghìn"},
@@ -10220,7 +10220,7 @@
         {"t":883.02,"vi":"Bài sau, 3.2: các phân phối rời rạc còn lại, gồm siêu bội, hình học và nhị thức âm."}
       ]
     },
-    "mas291-phan-phoi-roi-rac-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-02-phan-phoi-roi-rac-khac-5a9242d7.mp4","durationSec":808.88,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-phan-phoi-roi-rac-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/16-phan-phoi-roi-rac/16-02-phan-phoi-roi-rac-khac-5a9242d7.mp4","durationSec":808.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a65d1809fa96befd","etag":"2adfa7b397c51f4d3d7cedf6b3e08073","kichThuoc":68364132,"giay":814,"goc":1794997516720,"noiDung":"c4d5dd64a50d5e7c"},
       "parts": [
         {"t":0,"den":120.69,"ten":"Mở đầu · bài này học gì"},
         {"t":120.69,"den":298.36,"ten":"Quay lại hộp hai mươi chi tiết"},
@@ -10377,7 +10377,7 @@
         {"t":798.68,"vi":"Bài sau, 4.1: sang biến liên tục với phân phối chuẩn, hình chuông nổi tiếng nhất của thống kê, và điểm z."}
       ]
     },
-    "mas291-suy-luan-hoi-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-02-suy-luan-hoi-quy-d5f9aa49.mp4","durationSec":935.36,"nguonCau":"srt","nguonPhan":"canh",
+    "mas291-suy-luan-hoi-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/23-hoi-quy-tuong-quan/23-02-suy-luan-hoi-quy-d5f9aa49.mp4","durationSec":935.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"468a5c5aa149f6f2","etag":"8dcc99bc4a6468d9cc2f66e829556507","kichThuoc":86615354,"giay":941,"goc":1797214276680,"noiDung":"c4fc599a20b52f35"},
       "parts": [
         {"t":0,"den":132.61,"ten":"Ôn bài 10.1 · hôm nay"},
         {"t":132.61,"den":229.2,"ten":"R bình phương nhìn từ phép phân rã"},
@@ -10510,7 +10510,7 @@
         {"t":926.79,"vi":"Bài sau, A.1: thống kê thực hành trong Excel và Python cho dự án môn học trên máy tính."}
       ]
     },
-    "mas291-thong-ke-mo-ta": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-01-thong-ke-mo-ta-0d3c31dd.mp4","durationSec":874.16,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-thong-ke-mo-ta": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/18-thong-ke-mo-ta/18-01-thong-ke-mo-ta-0d3c31dd.mp4","durationSec":874.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4660be575da3094a","etag":"69aed6056034ae5cfef029580cddad3e","kichThuoc":68963368,"giay":879,"goc":1795005425562,"noiDung":"f1fcfa51c7b6dda0"},
       "parts": [
         {"t":0,"den":176.31,"ten":"Mở đầu · bài này học gì"},
         {"t":176.31,"den":268.33,"ten":"Nhóm A được sáu, bảy, bảy, bảy, tám"},
@@ -10686,7 +10686,7 @@
         {"t":861.34,"vi":"Bài sau, 5.2: vẽ dữ liệu thành biểu đồ thân lá, histogram, box plot, và học cách tra bảng z, bảng t."}
       ]
     },
-    "mas291-tong-the-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/14-vai-tro-thong-ke/14-01-tong-the-mau-bien-sigma-141f4c68.mp4","durationSec":550.84,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-tong-the-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/14-vai-tro-thong-ke/14-01-tong-the-mau-bien-sigma-141f4c68.mp4","durationSec":550.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a7816323d9c142da","etag":"259bb8edf572deb51a64ae92a7a8f91f","kichThuoc":47269601,"giay":556,"goc":1794895532850,"noiDung":"60bc382dc3a6a6ae"},
       "parts": [
         {"t":0,"den":184.53,"ten":"Mở đầu · bài này học gì"},
         {"t":184.53,"den":277.45,"ten":"Phần này mình bổ sung ngoài bài web"},
@@ -10788,7 +10788,7 @@
         {"t":542.02,"vi":"Bài sau, 2.1: toàn bộ quy tắc xác suất, bắt đầu từ không gian mẫu khi tung hai con xúc xắc."}
       ]
     },
-    "mas291-xac-suat-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-01-quy-tac-xac-suat-9ff9f2de.mp4","durationSec":613.14,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-xac-suat-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-01-quy-tac-xac-suat-9ff9f2de.mp4","durationSec":613.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"598add03d8db0bf2","etag":"f4ac685c57c69c172b8d8f69bdb8e8e1","kichThuoc":48379821,"giay":618,"goc":1794896097448,"noiDung":"e67694e540629f98"},
       "parts": [
         {"t":0,"den":141.1,"ten":"Mở đầu · bài này học gì"},
         {"t":141.1,"den":247.96,"ten":"Ví dụ 3 của bài web"},
@@ -10903,7 +10903,7 @@
         {"t":603.92,"vi":"Bài sau, 2.2: đi sâu xác suất có điều kiện, công thức xác suất toàn phần, và định lý Bayes."}
       ]
     },
-    "mas291-xap-xi-chuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-03-xap-xi-chuan-fcdea651.mp4","durationSec":780.94,"nguonCau":"srt","nguonPhan":"cau",
+    "mas291-xap-xi-chuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/17-phan-phoi-lien-tuc/17-03-xap-xi-chuan-fcdea651.mp4","durationSec":780.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9ab4f77ae92f6a21","etag":"67d418f86b1c06320b1b6ab23b9e4d7c","kichThuoc":64470851,"giay":786,"goc":1795005931994,"noiDung":"c89941e811eb18aa"},
       "parts": [
         {"t":0,"den":179.72,"ten":"Mở đầu · bài này học gì"},
         {"t":179.72,"den":272.38,"ten":"Mẹo thứ hai của bài là hiệu chỉnh…"},

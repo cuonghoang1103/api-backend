@@ -30,7 +30,7 @@
     {"chu":"内存","doc":"nèi cún","nghia":"bộ nhớ","loai":"n","cap":"HSK6","nhom":"Máy tính & thiết bị","viDu":"这个手机的内存很大。","viDuNghia":"Bộ nhớ của chiếc điện thoại này rất lớn."},
     {"chu":"硬盘","doc":"yìng pán","nghia":"ổ cứng","loai":"n","cap":"HSK6","nhom":"Máy tính & thiết bị","viDu":"电脑的硬盘容量很大。","viDuNghia":"Ổ cứng của máy tính có dung lượng rất lớn.","anh":"computer-disk"},
     {"chu":"系统","doc":"xì tǒng","nghia":"hệ thống","loai":"n","cap":"HSK4","nhom":"Máy tính & thiết bị","viDu":"这个电脑系统运行得很稳定。","viDuNghia":"Hệ thống máy tính này chạy rất ổn định.","anh":"ai-tu-he-thong-61f1"},
-    {"chu":"操作系统","doc":"cāozuò xìtǒng","nghia":"hệ điều hành","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"安卓是一种常见的手机操作系统。","viDuNghia":"Android là một hệ điều hành điện thoại phổ biến."},
+    {"chu":"操作系统","doc":"cāozuò xìtǒng","nghia":"hệ điều hành","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"安卓是一种常见的手机操作系统。","viDuNghia":"Android là một hệ điều hành điện thoại phổ biến.","anh":"ai-tu-he-dieu-hanh-5275"},
     {"chu":"文件","doc":"wénjiàn","nghia":"tệp","loai":"n","cap":"HSK3","nhom":"Máy tính & thiết bị","viDu":"这个文件在哪儿？","viDuNghia":"Tệp này ở đâu?","anh":"page-facing-up"},
     {"chu":"文件夹","doc":"wénjiànjiā","nghia":"thư mục","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"照片在这个文件夹里。","viDuNghia":"Ảnh ở trong thư mục này.","anh":"file-folder"},
     {"chu":"打字","doc":"dǎ zì","nghia":"gõ chữ","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"她在电脑上打字。","viDuNghia":"Cô ấy đang gõ chữ trên máy tính."},
@@ -85,5 +85,5 @@
     {"chu":"修","doc":"xiū","nghia":"sửa","loai":"v","cap":"HSK3","nhom":"Lỗi & sửa máy","viDu":"这台电脑能修吗？","viDuNghia":"Máy tính này sửa được không?","anh":"hammer-and-wrench"},
     {"chu":"维修","doc":"wéixiū","nghia":"sửa chữa","loai":"v","cap":"HSK4","nhom":"Lỗi & sửa máy","viDu":"这个机器需要定期维修。","viDuNghia":"Cái máy này cần được bảo trì định kỳ.","anh":"hammer-and-wrench"},
     {"chu":"故障","doc":"gùzhàng","nghia":"lỗi; sự cố","loai":"n","cap":"HSK6","nhom":"Lỗi & sửa máy","viDu":"电梯出现故障了，不能用。","viDuNghia":"Thang máy bị trục trặc rồi, không thể dùng được.","anh":"cross-mark"},
-    {"chu":"备份","doc":"bèifèn","nghia":"sao lưu","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"先备份重要文件。","viDuNghia":"Hãy sao lưu các tệp quan trọng trước."}
+    {"chu":"备份","doc":"bèifèn","nghia":"sao lưu","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"先备份重要文件。","viDuNghia":"Hãy sao lưu các tệp quan trọng trước.","anh":"ai-tu-sao-luu-8e41"}
   ]}

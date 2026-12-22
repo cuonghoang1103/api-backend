@@ -2,7 +2,7 @@
   "courseSlug": "software-development-project",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "swp391-0-3-tracking-monitoring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-03-theo-doi-du-an-tren-gitlab-2e50e81d.mp4","durationSec":870.98,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-0-3-tracking-monitoring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-03-theo-doi-du-an-tren-gitlab-2e50e81d.mp4","durationSec":870.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"91f55fef5cdaa2f7","etag":"b7d7c50a77ba7b3c68b35793cdbab9ff","kichThuoc":85366859,"giay":876,"goc":1794974951464,"noiDung":"4e2246769c5468a8"},
       "parts": [
         {"t":0,"den":184.45,"ten":"Mở đầu · bài này học gì"},
         {"t":184.45,"den":363.02,"ten":"Defect là lỗi tài liệu hay lỗi mã…"},
@@ -159,7 +159,7 @@
         {"t":862.26,"vi":"Trước đó, bạn mở GitLab của nhóm, tạo đủ tám label và bốn milestone ngay nhé."}
       ]
     },
-    "swp391-0-4-student-guides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-04-bo-student-guides-423dce2a.mp4","durationSec":992.84,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-0-4-student-guides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-04-bo-student-guides-423dce2a.mp4","durationSec":992.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7dca870cbbfdf455","etag":"05660bbebc19ec3dbf0bd34c9335784c","kichThuoc":122656224,"giay":998,"goc":1794974280708,"noiDung":"b44a36452e322930"},
       "parts": [
         {"t":0,"den":177.4,"ten":"Mở đầu · bài này học gì"},
         {"t":177.4,"den":349.08,"ten":"Quy tắc cỡ chặt hơn"},
@@ -335,7 +335,7 @@
         {"t":983.57,"vi":"Trước đó, bạn thêm tệp .gitignore vào kho của nhóm, và thử tự tạo rồi gỡ một xung đột nhé."}
       ]
     },
-    "swp391-0-5-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-07-chon-de-tai-du-lon-bda6b71d.mp4","durationSec":648.36,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-0-5-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-07-chon-de-tai-du-lon-bda6b71d.mp4","durationSec":648.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5f6303abd21f8134","etag":"f44c157264c604bf5e349ba00022feae","kichThuoc":51227392,"giay":654,"goc":1794972684844,"noiDung":"ac6e308220281cf6"},
       "parts": [
         {"t":0,"den":100.26,"ten":"Mở đầu · bài này học gì"},
         {"t":100.26,"den":272.29,"ten":"Bước hai: đếm màn hình đúng cách thầy…"},
@@ -446,7 +446,7 @@
         {"t":640.07,"vi":"Trước đó, bạn lập bảng màn hình cho đề tài nhóm mình, đếm và kiểm đủ năm điểm nhé."}
       ]
     },
-    "swp391-0-6-chong-truot-diem-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-08-vi-sao-mat-diem-cach-diem-cao-3f668e13.mp4","durationSec":680.54,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-0-6-chong-truot-diem-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-08-vi-sao-mat-diem-cach-diem-cao-3f668e13.mp4","durationSec":680.54,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"19b2509954f94621","etag":"5d6b71258d853649feac9c119425cb07","kichThuoc":56004790,"giay":686,"goc":1794973743668,"noiDung":"95e2d81f6b662cfc"},
       "parts": [
         {"t":0,"den":184.75,"ten":"Mở đầu · bài này học gì"},
         {"t":184.75,"den":357.91,"ten":"Mảng tám, giao diện"},
@@ -570,7 +570,7 @@
         {"t":669.91,"vi":"Trước đó, bạn mở tệp Project Tracking của lớp, đọc kỹ sheet Policies và đánh dấu điều nhóm mình dễ phạm nhất nhé."}
       ]
     },
-    "swp391-1-1-de-tai-nhom-vai-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-01-de-tai-nhom-vai-tro-cong-cu-77619e6a.mp4","durationSec":754.97,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-1-1-de-tai-nhom-vai-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-01-de-tai-nhom-vai-tro-cong-cu-77619e6a.mp4","durationSec":754.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"269f7ec27291a399","etag":"2816ff074ae83ba95723cd708a602b68","kichThuoc":66740335,"giay":760,"goc":1794972866082,"noiDung":"45951308c1eba8b4"},
       "parts": [
         {"t":0,"den":178.12,"ten":"Mở đầu · bài này học gì"},
         {"t":178.12,"den":350.83,"ten":"Mẹo nhớ: một màn hình là một issue…"},
@@ -706,7 +706,7 @@
         {"t":745.25,"vi":"Muốn hiểu sâu hơn về quản lý dự án, xem khoá PMG201c. Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-1-2-ai-sdlc-git-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-02-quy-trinh-ai-va-git-c8213a95.mp4","durationSec":728.64,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-1-2-ai-sdlc-git-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-02-quy-trinh-ai-va-git-c8213a95.mp4","durationSec":728.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"656c97d4993a1c05","etag":"431bf6236efe36cfad61431019e0d964","kichThuoc":66613701,"giay":734,"goc":1794973702104,"noiDung":"dff6e6e15665ca5e"},
       "parts": [
         {"t":0,"den":98.45,"ten":"Mở đầu · bài này học gì"},
         {"t":98.45,"den":270.65,"ten":"Vì sao liên quan tới điểm?"},
@@ -840,7 +840,7 @@
         {"t":724.7,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-1-3-gitlab-setup-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-03-dung-project-gitlab-766cc242.mp4","durationSec":867.18,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-1-3-gitlab-setup-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-03-dung-project-gitlab-766cc242.mp4","durationSec":867.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1a1ea798daa00457","etag":"204c2de20885a2471fc230c0d7292fdd","kichThuoc":88132905,"giay":872,"goc":1794973861222,"noiDung":"52dca01b722499c5"},
       "parts": [
         {"t":0,"den":94.98,"ten":"Mở đầu · bài này học gì"},
         {"t":94.98,"den":271.79,"ten":"Vì sao phải tick README?"},
@@ -994,7 +994,7 @@
         {"t":863.5,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-1-4-git-client-commit-push": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-04-git-client-vong-hang-ngay-ed44c8d5.mp4","durationSec":1308.52,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-1-4-git-client-commit-push": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-04-git-client-vong-hang-ngay-ed44c8d5.mp4","durationSec":1308.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7ddb5ff43d53681e","etag":"737f37b3bca464d85eb3f6f8eb64a1d4","kichThuoc":157802252,"giay":1314,"goc":1794980045445,"noiDung":"b881cd66bb0e6d19"},
       "parts": [
         {"t":0,"den":183.13,"ten":"Mở đầu · bài này học gì"},
         {"t":183.13,"den":361.45,"ten":"Git chưa biết gì về các tệp mới"},
@@ -1257,7 +1257,7 @@
         {"t":1304.73,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-1-5-nhanh-xung-dot-tag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-05-nhanh-xung-dot-tag-280f7dec.mp4","durationSec":1204.74,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-1-5-nhanh-xung-dot-tag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-05-nhanh-xung-dot-tag-280f7dec.mp4","durationSec":1204.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"67f5831705bc466a","etag":"3a3e6375c1b916516c8f1745a88273ff","kichThuoc":131780884,"giay":1210,"goc":1795019085041,"noiDung":"86a063bc9efac2e1"},
       "parts": [
         {"t":0,"den":181.5,"ten":"Mở đầu · bài này học gì"},
         {"t":181.5,"den":358.89,"ten":"Mở tệp ra"},
@@ -1488,7 +1488,7 @@
         {"t":1200.88,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-2-1-elicitation-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-01-yeu-cau-actor-use-case-88768ff0.mp4","durationSec":1265.8,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-2-1-elicitation-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-01-yeu-cau-actor-use-case-88768ff0.mp4","durationSec":1265.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ecb785b0793f91c6","etag":"9e6e5baebb5575b4e73eee25c7edbe75","kichThuoc":149206966,"giay":1271,"goc":1794983658793,"noiDung":"2a66dec0d0a3fa0a"},
       "parts": [
         {"t":0,"den":179.06,"ten":"Mở đầu · bài này học gì"},
         {"t":179.06,"den":300,"ten":"Trang hai là mục lục"},
@@ -1721,7 +1721,7 @@
         {"t":1254.49,"vi":"Muốn sâu hơn về use case, xem bài giải phẫu use case trong khoá SWR302 trên cuongthai. Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-2-2-use-case-backlog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-02-tim-dac-ta-use-case-c953a92b.mp4","durationSec":1278.78,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-2-2-use-case-backlog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-02-tim-dac-ta-use-case-c953a92b.mp4","durationSec":1278.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1d7c5269f1d0e32d","etag":"749eb98321fa6f94c5d0849761a0f2b4","kichThuoc":152008540,"giay":1284,"goc":1794978232696,"noiDung":"a09c94d0d4c51ea8"},
       "parts": [
         {"t":0,"den":173.44,"ten":"Mở đầu · bài này học gì"},
         {"t":173.44,"den":352.36,"ten":"Ví dụ freelancer báo một tin tuyển dụng…"},
@@ -1952,7 +1952,7 @@
         {"t":1275.08,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-2-3-business-rules-prototyping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-03-business-rule-prototype-9d1956ca.mp4","durationSec":1435.07,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-2-3-business-rules-prototyping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-03-business-rule-prototype-9d1956ca.mp4","durationSec":1435.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4c707f1fa7e50e82","etag":"9000a4f78739daf43a03628fa15c14c6","kichThuoc":179540498,"giay":1440,"goc":1794987758549,"noiDung":"63ce90be9def3fb8"},
       "parts": [
         {"t":0,"den":138.6,"ten":"Mở đầu · bài này học gì"},
         {"t":138.6,"den":271.54,"ten":"Vì sao để riêng một bảng?"},
@@ -2229,7 +2229,7 @@
         {"t":1431.04,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-2-4-srs-template": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-04-mau-srs-template1-9221544f.mp4","durationSec":1282.86,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-2-4-srs-template": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-04-mau-srs-template1-9221544f.mp4","durationSec":1282.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b6773ea86cc09e4e","etag":"a0e18034ee8f7db7d1402b1ccfdf2f1a","kichThuoc":151179624,"giay":1288,"goc":1794991943104,"noiDung":"f6e81246e1df9932"},
       "parts": [
         {"t":0,"den":100.92,"ten":"Mở đầu · bài này học gì"},
         {"t":100.92,"den":210.36,"ten":"Ví dụ dự án mẫu G5"},
@@ -2480,7 +2480,7 @@
         {"t":1278.82,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-2-ai-ba-prompts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-05-ai-lam-ba-prompt-1-6-9f661426.mp4","durationSec":1197.16,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-2-ai-ba-prompts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-05-ai-lam-ba-prompt-1-6-9f661426.mp4","durationSec":1197.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a853f5ab8753f2f5","etag":"77f6c06e6802c9baff592fa34ad22c94","kichThuoc":120277146,"giay":1202,"goc":1794980492166,"noiDung":"f3895cd677594b4e"},
       "parts": [
         {"t":0,"den":169.69,"ten":"Mở đầu · bài này học gì"},
         {"t":169.69,"den":347.07,"ten":"Cuối cùng: sau khi có câu trả lời"},
@@ -2690,7 +2690,7 @@
         {"t":1193.05,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-1-erd-schema": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-06-erd-luoc-do-cb112e61.mp4","durationSec":1177.38,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-1-erd-schema": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-06-erd-luoc-do-cb112e61.mp4","durationSec":1177.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2c1d9852bc013703","etag":"e9dfc46906f81b7d852efccc54f5a763","kichThuoc":123915481,"giay":1183,"goc":1796070208677,"noiDung":"4fa709ee418521c8"},
       "parts": [
         {"t":0,"den":98.13,"ten":"Mở đầu · bài này học gì"},
         {"t":98.13,"den":238.51,"ten":"Thứ hai, GitLab tag có script tạo đúng…"},
@@ -2920,7 +2920,7 @@
         {"t":1173.16,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-1b-association-mapping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-07-anh-xa-quan-he-2db691f3.mp4","durationSec":1048.96,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-1b-association-mapping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-07-anh-xa-quan-he-2db691f3.mp4","durationSec":1048.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f81f1da43c8aadbb","etag":"f68c70703c7ee104b0b23584569e3410","kichThuoc":135827150,"giay":1054,"goc":1794994057240,"noiDung":"d5c12a0b82e8bc77"},
       "parts": [
         {"t":0,"den":91.68,"ten":"Mở đầu · bài này học gì"},
         {"t":91.68,"den":169.26,"ten":"Ví dụ: khách hàng sở hữu thẻ ghi…"},
@@ -3126,7 +3126,7 @@
         {"t":1037.98,"vi":"Muốn học sâu, xem bài ERD sang lược đồ quan hệ của khoá DBI202 trên cường thái. Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-1c-generalization-mapping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-08-anh-xa-ke-thua-692e1b55.mp4","durationSec":1075.75,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-1c-generalization-mapping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-08-anh-xa-ke-thua-692e1b55.mp4","durationSec":1075.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1274821fc2e3759b","etag":"95b1ae4273e0e6775e446c79ceef24d6","kichThuoc":126233519,"giay":1081,"goc":1794987290284,"noiDung":"77fa098dce8360df"},
       "parts": [
         {"t":0,"den":140.41,"ten":"Mở đầu · bài này học gì"},
         {"t":140.41,"den":220.22,"ten":"Ví dụ loại tài khoản là thanh toán…"},
@@ -3347,7 +3347,7 @@
         {"t":1071.58,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-1d-g5-database-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-09-soat-csdl-g5-3b4fcf60.mp4","durationSec":1104.36,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-1d-g5-database-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-09-soat-csdl-g5-3b4fcf60.mp4","durationSec":1104.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c8a0934f57b39d4d","etag":"086306cfd197598ba5913e088af39841","kichThuoc":112617707,"giay":1110,"goc":1794991881017,"noiDung":"74370d76ca3258e4"},
       "parts": [
         {"t":0,"den":149.24,"ten":"Mở đầu · bài này học gì"},
         {"t":149.24,"den":249.07,"ten":"Ví dụ tài khoản riêng, bài đăng riêng"},
@@ -3552,7 +3552,7 @@
         {"t":1094.32,"vi":"Muốn ôn chuẩn hoá và khoá, xem khoá nhập môn cơ sở dữ liệu trên cường thái. Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-1e-ai-mysql-schema": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-10-ai-viet-luoc-do-c1476102.mp4","durationSec":1118.46,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-1e-ai-mysql-schema": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-10-ai-viet-luoc-do-c1476102.mp4","durationSec":1118.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b8e4c7d459ee9f89","etag":"74c6e5c11665995cf617f88af1f15904","kichThuoc":115050020,"giay":1124,"goc":1794992535118,"noiDung":"ed87326df1f9a5cd"},
       "parts": [
         {"t":0,"den":182.97,"ten":"Mở đầu · bài này học gì"},
         {"t":182.97,"den":298.94,"ten":"Ba, nếu câu trả lời bị cắt giữa…"},
@@ -3761,7 +3761,7 @@
         {"t":1110.86,"vi":"Muốn dùng AI khi lập trình, xem khoá Coding with AI trên cường thái."}
       ]
     },
-    "swp391-3-2-mvc-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-03-kien-truc-phan-mem-397627e8.mp4","durationSec":1373.78,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-2-mvc-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-03-kien-truc-phan-mem-397627e8.mp4","durationSec":1373.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2125f78c93f19cff","etag":"9313c313a82515f251f3770f58bf3d30","kichThuoc":161139280,"giay":1379,"goc":1794982979820,"noiDung":"260caf42616be537"},
       "parts": [
         {"t":0,"den":181.38,"ten":"Mở đầu · bài này học gì"},
         {"t":181.38,"den":266.63,"ten":"Mỗi tầng một package"},
@@ -4022,7 +4022,7 @@
         {"t":1369.74,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-analysis-modeling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-02-mo-hinh-phan-tich-73c84527.mp4","durationSec":1399.93,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-analysis-modeling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-02-mo-hinh-phan-tich-73c84527.mp4","durationSec":1399.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0579c51816d4bd33","etag":"610adc134b1baaebfdf51e7df6ba81cc","kichThuoc":179901114,"giay":1405,"goc":1794986697419,"noiDung":"84297794f62aeaa4"},
       "parts": [
         {"t":0,"den":101,"ten":"Mở đầu · bài này học gì"},
         {"t":101,"den":280.04,"ten":"Ví dụ lấy từ sách của Wiegers"},
@@ -4286,7 +4286,7 @@
         {"t":1395.78,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-design-foundations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-01-nen-tang-thiet-ke-a6993fc0.mp4","durationSec":1324.65,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-design-foundations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-01-nen-tang-thiet-ke-a6993fc0.mp4","durationSec":1324.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fbfa7397dfa5d7d5","etag":"d0673caf6e8c04cff3fed9041e866bdb","kichThuoc":151090679,"giay":1330,"goc":1794981349803,"noiDung":"e423d7707c1e4d50"},
       "parts": [
         {"t":0,"den":145.04,"ten":"Mở đầu · bài này học gì"},
         {"t":145.04,"den":262.93,"ten":"Phần hai, mô hình phân tích"},
@@ -4529,7 +4529,7 @@
         {"t":1313.59,"vi":"Muốn học sâu phần này, xem bài khái niệm thiết kế trong khoá SWD392 trên cuongthai. Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-oo-design": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-04-thiet-ke-huong-doi-tuong-116b5f12.mp4","durationSec":1647.48,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-oo-design": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-04-thiet-ke-huong-doi-tuong-116b5f12.mp4","durationSec":1647.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"67218c922d136d21","etag":"ef8255eed3ce0d01e71c4bef1b011656","kichThuoc":212539212,"giay":1653,"goc":1794983718567,"noiDung":"362a1414d78e20e9"},
       "parts": [
         {"t":0,"den":179.19,"ten":"Mở đầu · bài này học gì"},
         {"t":179.19,"den":356.96,"ten":"Ánh xạ sang đồ án"},
@@ -4838,7 +4838,7 @@
         {"t":1643.45,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-3-sds-document": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-05-viet-tai-lieu-sds-4d4b8b20.mp4","durationSec":1355.99,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-3-sds-document": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/03-thiet-ke-he-thong-csdl/03-05-viet-tai-lieu-sds-4d4b8b20.mp4","durationSec":1355.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e7564008ead1c953","etag":"3cef6e2e534c72420ee2ebccb75df4a5","kichThuoc":130549401,"giay":1361,"goc":1794984228332,"noiDung":"2215228e50d34b80"},
       "parts": [
         {"t":0,"den":147.13,"ten":"Mở đầu · bài này học gì"},
         {"t":147.13,"den":325.66,"ten":"Phần hai là sơ đồ chuyển trạng thái"},
@@ -5095,7 +5095,7 @@
         {"t":1351.92,"vi":"Liên kết ở phần mô tả."}
       ]
     },
-    "swp391-4-1-repository-service-sqli": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-01-mot-iteration-chay-the-nao-1a2c12f5.mp4","durationSec":1285.4,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-1-repository-service-sqli": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-01-mot-iteration-chay-the-nao-1a2c12f5.mp4","durationSec":1285.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"78cb44564c8e6571","etag":"d5748a87d256d269d62680525a2342d8","kichThuoc":131821469,"giay":1291,"goc":1794994348720,"noiDung":"a07a50cf226de5d4"},
       "parts": [
         {"t":0,"den":182.12,"ten":"Mở đầu · bài này học gì"},
         {"t":182.12,"den":258.23,"ten":"Lịch thật của nhóm G5"},
@@ -5322,7 +5322,7 @@
         {"t":1276.93,"vi":"Trước đó, hãy lập sheet Product cho iteration một của nhóm bạn, rồi vẽ đường lý tưởng."}
       ]
     },
-    "swp391-4-2-code-review-integration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-06-tich-hop-hang-ngay-c2a7ebc7.mp4","durationSec":1224.34,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-2-code-review-integration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-06-tich-hop-hang-ngay-c2a7ebc7.mp4","durationSec":1224.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3b83dca3ef07eb78","etag":"eff208092445fb8b5b264faf9c1e7acb","kichThuoc":138550922,"giay":1230,"goc":1795026538224,"noiDung":"ab3ed2a3e6a10fc0"},
       "parts": [
         {"t":0,"den":149.23,"ten":"Mở đầu · bài này học gì"},
         {"t":149.23,"den":326.14,"ten":"Vì sao định dạng lại quan trọng tới…"},
@@ -5548,7 +5548,7 @@
         {"t":1215.47,"vi":"Bài sau là 4.7: Weekly Report và AI Usage Report, hai tệp nộp mỗi tuần."}
       ]
     },
-    "swp391-4-code-one-screen-mvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-04-viet-mot-man-hinh-mvc-315e66ce.mp4","durationSec":1189.42,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-code-one-screen-mvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-04-viet-mot-man-hinh-mvc-315e66ce.mp4","durationSec":1189.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"68887c4de9dcd229","etag":"c5f1431b159c12586597a0ec12ffd514","kichThuoc":135917199,"giay":1195,"goc":1794995680446,"noiDung":"09eb59f918a5af67"},
       "parts": [
         {"t":0,"den":181.19,"ten":"Mở đầu · bài này học gì"},
         {"t":181.19,"den":303.45,"ten":"Giờ đến trái tim của màn hình"},
@@ -5795,7 +5795,7 @@
         {"t":1180.86,"vi":"Trước đó, hãy mở màn hình của bạn mà không có tham số nào, và gõ thử chuỗi tấn công."}
       ]
     },
-    "swp391-4-complexity-loc-grade": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-03-dinh-co-man-hinh-loc-4a23c29d.mp4","durationSec":1147.4,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-complexity-loc-grade": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-03-dinh-co-man-hinh-loc-4a23c29d.mp4","durationSec":1147.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"553db6f354381a5c","etag":"6c47f4c0df70fd5ad344795eb322e51d","kichThuoc":109713075,"giay":1153,"goc":1794991288768,"noiDung":"7cbe9274b27c2f10"},
       "parts": [
         {"t":0,"den":131.96,"ten":"Mở đầu · bài này học gì"},
         {"t":131.96,"den":309.65,"ten":"Thứ nhất, LOC được chấm qua buổi demo…"},
@@ -6010,7 +6010,7 @@
         {"t":1140.31,"vi":"Trước đó, hãy đếm một màn hình của bạn và điền vào sheet Product."}
       ]
     },
-    "swp391-4-project-tracking-workbook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-02-tep-project-tracking-ea89eb7d.mp4","durationSec":1379.35,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-project-tracking-workbook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-02-tep-project-tracking-ea89eb7d.mp4","durationSec":1379.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"02b98b253410a02b","etag":"b126bcccddd51ad875684739365f9386","kichThuoc":130351672,"giay":1385,"goc":1794990925025,"noiDung":"fea6f423458bb598"},
       "parts": [
         {"t":0,"den":93.58,"ten":"Mở đầu · bài này học gì"},
         {"t":93.58,"den":271.38,"ten":"Ví dụ của nhóm G5"},
@@ -6269,7 +6269,7 @@
         {"t":1371.97,"vi":"Trước đó, hãy mở tệp mẫu và điền các dòng của bạn cho iteration một."}
       ]
     },
-    "swp391-4-ui-themes-tds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-05-giao-dien-mau-va-tds-6bb44f14.mp4","durationSec":1131.78,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-ui-themes-tds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-05-giao-dien-mau-va-tds-6bb44f14.mp4","durationSec":1131.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ba18ff94b761ab00","etag":"c6635175a1a0fb43b85c529e91e345dc","kichThuoc":109924713,"giay":1137,"goc":1794995397508,"noiDung":"655c0ebc4a41a7e4"},
       "parts": [
         {"t":0,"den":170.79,"ten":"Mở đầu · bài này học gì"},
         {"t":170.79,"den":283.71,"ten":"Vì sao không trộn Bootstrap ba với Bootstrap…"},
@@ -6481,7 +6481,7 @@
         {"t":1124.66,"vi":"Trước đó, hãy để một người dựng khung chung và merge nó ngay tuần này."}
       ]
     },
-    "swp391-4-weekly-ai-usage-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-07-bao-cao-tuan-ai-usage-205f4f37.mp4","durationSec":1082.69,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-4-weekly-ai-usage-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-07-bao-cao-tuan-ai-usage-205f4f37.mp4","durationSec":1082.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c2e0cb8087402242","etag":"a84a3c6361430ab96cafb33f9b4fbb02","kichThuoc":104986665,"giay":1088,"goc":1795025748378,"noiDung":"1bba5d7b621c2e5f"},
       "parts": [
         {"t":0,"den":120.11,"ten":"Mở đầu · bài này học gì"},
         {"t":120.11,"den":231.04,"ten":"Ví dụ tuần từ hai mươi tới hai…"},
@@ -6670,7 +6670,7 @@
         {"t":1073.27,"vi":"Bài sau là 5.1: kiểm thử trong SWP391, các mức test và mức chất lượng Q."}
       ]
     },
-    "swp391-5-1-testing-bug-tracking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-01-kiem-thu-trong-swp391-89342609.mp4","durationSec":1195.05,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-5-1-testing-bug-tracking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-01-kiem-thu-trong-swp391-89342609.mp4","durationSec":1195.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"aeb395fff84f1658","etag":"f43fc9f2e8c59d413293d65a3cff644a","kichThuoc":117883412,"giay":1200,"goc":1794999639723,"noiDung":"597e96bde4237b60"},
       "parts": [
         {"t":0,"den":183.14,"ten":"Mở đầu · bài này học gì"},
         {"t":183.14,"den":357.54,"ten":"Bộ template năm 2026 có thêm Template3 System…"},
@@ -6886,7 +6886,7 @@
         {"t":1185.59,"vi":"Bài sau là 5.2: điền Template3 System Test từng cột, với bảng test Apply Job hôm nay."}
       ]
     },
-    "swp391-5-2-system-test-template3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-02-template3-system-test-b5f92fd5.mp4","durationSec":1238.48,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-5-2-system-test-template3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-02-template3-system-test-b5f92fd5.mp4","durationSec":1238.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"724ef545fe780024","etag":"b8556543504f7bbe988033a60a6b625f","kichThuoc":129096022,"giay":1244,"goc":1794997878220,"noiDung":"1163d4a463358b2f"},
       "parts": [
         {"t":0,"den":118.3,"ten":"Mở đầu · bài này học gì"},
         {"t":118.3,"den":240.84,"ten":"Cuối cùng là các sheet Workflow"},
@@ -7099,7 +7099,7 @@
         {"t":1230.05,"vi":"Bài sau là 5.3: viết unit test bằng JUnit 5 cho một DAO và một service."}
       ]
     },
-    "swp391-5-3-unit-tests-junit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-03-unit-test-junit-3b36e6df.mp4","durationSec":1244.44,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-5-3-unit-tests-junit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-03-unit-test-junit-3b36e6df.mp4","durationSec":1244.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7d5251bf5ee5a817","etag":"a03605f6e2c8067b1d50bf0e18fd06c5","kichThuoc":124964713,"giay":1250,"goc":1794999496240,"noiDung":"47a79189c311cee4"},
       "parts": [
         {"t":0,"den":168.45,"ten":"Mở đầu · bài này học gì"},
         {"t":168.45,"den":344.58,"ten":"Giờ ta chạy thật trên dự án JobIT…"},
@@ -7337,7 +7337,7 @@
         {"t":1234.86,"vi":"Bài sau là 5.4: dùng prompt số chín của giảng viên để AI sinh test case, và soát lại kết quả."}
       ]
     },
-    "swp391-5-4-ai-test-cases-prompt9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-04-ai-sinh-test-case-59fe97b7.mp4","durationSec":1162.77,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-5-4-ai-test-cases-prompt9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/05-kiem-thu-chat-luong/05-04-ai-sinh-test-case-59fe97b7.mp4","durationSec":1162.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"41bf81516b7c1673","etag":"af6b3220fcbd775961cca04a632ccc2c","kichThuoc":119661000,"giay":1168,"goc":1794999627952,"noiDung":"4e7b6f6ed2bbfc4a"},
       "parts": [
         {"t":0,"den":180.43,"ten":"Mở đầu · bài này học gì"},
         {"t":180.43,"den":259.06,"ten":"Đầu ra là một lớp JUnit 5 với…"},
@@ -7543,7 +7543,7 @@
         {"t":1153.46,"vi":"Chương năm đến đây là hết. Bài sau là 6.1: build, môi trường staging và CI/CD."}
       ]
     },
-    "swp391-6-1-build-staging-cicd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-01-goi-nop-va-tag-7b9693c3.mp4","durationSec":1048.93,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-6-1-build-staging-cicd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-01-goi-nop-va-tag-7b9693c3.mp4","durationSec":1048.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9cee4cb708c00d7d","etag":"a8ae8f786f8a350b5ccf40a3a65e1e50","kichThuoc":121285505,"giay":1054,"goc":1795123291324,"noiDung":"e40f2b2fc494b6be"},
       "parts": [
         {"t":0,"den":88.75,"ten":"Mở đầu · bài này học gì"},
         {"t":88.75,"den":204.58,"ten":"Trước khi vào slide"},
@@ -7734,7 +7734,7 @@
         {"t":1039.31,"vi":"Bài sau là 6.2: script cơ sở dữ liệu trong tag, và video demo ba tới năm phút cho mỗi người."}
       ]
     },
-    "swp391-6-2-db-script-demo-video": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-02-script-csdl-va-video-demo-34e35a27.mp4","durationSec":1131.6,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-6-2-db-script-demo-video": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-02-script-csdl-va-video-demo-34e35a27.mp4","durationSec":1131.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"13f111f5c231e2ae","etag":"c72b18a74f6119b58576e32900ca86e1","kichThuoc":103623204,"giay":1137,"goc":1795002111822,"noiDung":"0836338becd1190a"},
       "parts": [
         {"t":0,"den":144.85,"ten":"Mở đầu · bài này học gì"},
         {"t":144.85,"den":282.23,"ten":"Là ba bảng tra cứu"},
@@ -7954,7 +7954,7 @@
         {"t":1122.57,"vi":"Bài sau là 6.3: đưa ứng dụng ra khỏi laptop, gói WAR chạy trên Tomcat cùng MySQL."}
       ]
     },
-    "swp391-6-3-deploy-java-web-mailtrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-03-chay-ngoai-laptop-war-tomcat-mailtrap-b8505d0b.mp4","durationSec":1304.55,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-6-3-deploy-java-web-mailtrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-03-chay-ngoai-laptop-war-tomcat-mailtrap-b8505d0b.mp4","durationSec":1304.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"64bead67234de071","etag":"c7d597ea87c1b507988274204d5c2f2d","kichThuoc":134658145,"giay":1310,"goc":1795006297636,"noiDung":"f08ce69d6deb96a8"},
       "parts": [
         {"t":0,"den":155.25,"ten":"Mở đầu · bài này học gì"},
         {"t":155.25,"den":315.59,"ten":"Chạy thật với dự án mẫu JobIT"},
@@ -8202,7 +8202,7 @@
         {"t":1295.2,"vi":"Bài sau là 7.1: làm việc nhóm, coach và khách hàng, báo cáo tuần, và đóng góp của từng người."}
       ]
     },
-    "swp391-7-1-teamwork-ethics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-01-lam-viec-nhom-98162530.mp4","durationSec":1306.79,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-7-1-teamwork-ethics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-01-lam-viec-nhom-98162530.mp4","durationSec":1306.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8b3bebb27b7545c0","etag":"a0f4a5ed0ff2047d6a3e2e45f8da3406","kichThuoc":129421137,"giay":1312,"goc":1795006127790,"noiDung":"8f3cc10bd66da667"},
       "parts": [
         {"t":0,"den":184.81,"ten":"Mở đầu · bài này học gì"},
         {"t":184.81,"den":318.65,"ten":"Tự viết mã full-stack"},
@@ -8438,7 +8438,7 @@
         {"t":1298.03,"vi":"Bài sau là 7.2: buổi thuyết trình cuối, chiếm bốn mươi phần trăm, và cách hai giám khảo chấm."}
       ]
     },
-    "swp391-7-2-report-presentation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-02-thuyet-trinh-cuoi-ky-3fcdbb3e.mp4","durationSec":1373.95,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-7-2-report-presentation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-02-thuyet-trinh-cuoi-ky-3fcdbb3e.mp4","durationSec":1373.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d22f8484f66293b7","etag":"c4539ab3ae6eacc6ecfe47f719da6bf5","kichThuoc":147173687,"giay":1379,"goc":1795009869018,"noiDung":"e6b5d2e948366edf"},
       "parts": [
         {"t":0,"den":180.32,"ten":"Mở đầu · bài này học gì"},
         {"t":180.32,"den":309.24,"ten":"Phân tích yêu cầu"},
@@ -8684,7 +8684,7 @@
         {"t":1362.51,"vi":"Bài sau là 7.3: điền Template7 cho một dự án thật, kịch bản mười lăm phút, kịch bản demo và danh sách câu hỏi Q&A."}
       ]
     },
-    "swp391-7-3-presentation-template-demo-qa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-03-dien-template7-kich-ban-demo-e85ff886.mp4","durationSec":1452.33,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-7-3-presentation-template-demo-qa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-03-dien-template7-kich-ban-demo-e85ff886.mp4","durationSec":1452.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7ad8370a96be7576","etag":"dec0d3fb0ff32cecfac045fe0b0bf5a1","kichThuoc":168950219,"giay":1458,"goc":1795009773586,"noiDung":"09bcbb51dca23149"},
       "parts": [
         {"t":0,"den":124.2,"ten":"Mở đầu · bài này học gì"},
         {"t":124.2,"den":298.72,"ten":"Ví dụ: nhóm em làm trang việc làm…"},
@@ -8951,7 +8951,7 @@
         {"t":1443.36,"vi":"Bài sau là 7.4: tài liệu RDS, cấu trúc của một bản đặc tả yêu cầu và thiết kế thật."}
       ]
     },
-    "swp391-7-4-rds-document": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-04-tai-lieu-rds-5f061b23.mp4","durationSec":1478.11,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-7-4-rds-document": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-04-tai-lieu-rds-5f061b23.mp4","durationSec":1478.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5f54a8c4484a7c69","etag":"b1d31d02f1c4f61a8fb7e5bc1b4f31af","kichThuoc":155024500,"giay":1483,"goc":1795012574953,"noiDung":"f510d452cc6d2efc"},
       "parts": [
         {"t":0,"den":134.92,"ten":"Mở đầu · bài này học gì"},
         {"t":134.92,"den":312.68,"ten":"Phần hai, Requirement Specifications"},
@@ -9219,7 +9219,7 @@
         {"t":1467.83,"vi":"Bài sau là 7.5: đọc một báo cáo capstone thật, và những gì nhóm SWP391 mượn được từ nó."}
       ]
     },
-    "swp391-7-5-capstone-final-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-05-bao-cao-capstone-c9400fa7.mp4","durationSec":1850.04,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-7-5-capstone-final-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/07-lam-viec-nhom-rds-thuyet-trinh/07-05-bao-cao-capstone-c9400fa7.mp4","durationSec":1850.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"208ccee32d45ecf6","etag":"4eb3eef17f39785fea0cfbeccc056023","kichThuoc":197590031,"giay":1855,"goc":1795016852870,"noiDung":"8ab7ee1e837377c7"},
       "parts": [
         {"t":0,"den":109.12,"ten":"Mở đầu · bài này học gì"},
         {"t":109.12,"den":193.91,"ten":"Phần hai, Project Management Plan"},
@@ -9542,7 +9542,7 @@
         {"t":1842.27,"vi":"Bài sau là S.1: bài thuyết trình cuối kỳ của nhóm G5, từng slide một."}
       ]
     },
-    "swp391-8-1-responsible-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/09-ai-co-trach-nhiem/08-01-chuoi-9-prompt-ai-7f16e1d6.mp4","durationSec":1597.3,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-8-1-responsible-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/09-ai-co-trach-nhiem/08-01-chuoi-9-prompt-ai-7f16e1d6.mp4","durationSec":1597.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6046f2a01e985ad5","etag":"f5359126c59c3c147c8ba4a6c99feb55","kichThuoc":160726081,"giay":1603,"goc":1795045586786,"noiDung":"8364c2ef2c2b3346"},
       "parts": [
         {"t":0,"den":101.52,"ten":"Mở đầu · bài này học gì"},
         {"t":101.52,"den":241.42,"ten":"Thứ nhất, có mặt từ tám mươi phần…"},
@@ -9826,7 +9826,7 @@
         {"t":1589.61,"vi":"Bài sau là 8.2: điền AI Usage Report cho trọn một iteration."}
       ]
     },
-    "swp391-8-2-ai-usage-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/09-ai-co-trach-nhiem/08-02-ai-usage-report-b305ebfb.mp4","durationSec":1379.88,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-8-2-ai-usage-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/09-ai-co-trach-nhiem/08-02-ai-usage-report-b305ebfb.mp4","durationSec":1379.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d58599c20621e465","etag":"fcc26fd01c929f1707597718f6e58e5e","kichThuoc":137955841,"giay":1385,"goc":1795044241528,"noiDung":"b8888b4ad4b38bc3"},
       "parts": [
         {"t":0,"den":148.09,"ten":"Mở đầu · bài này học gì"},
         {"t":148.09,"den":244.45,"ten":"Thứ nhất là tệp Project Tracking"},
@@ -10070,7 +10070,7 @@
         {"t":1371.35,"vi":"Bài sau là 9.1: Docker và GitLab CI cho dự án Java web với MySQL."}
       ]
     },
-    "swp391-9-1-docker-devops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/10-devops-docker/09-01-docker-gitlab-ci-38f472c5.mp4","durationSec":1791.93,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-9-1-docker-devops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/10-devops-docker/09-01-docker-gitlab-ci-38f472c5.mp4","durationSec":1791.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"64aff791b8becc67","etag":"1693ba376e7826f436541d1dbc7b46ee","kichThuoc":189873911,"giay":1797,"goc":1795050857776,"noiDung":"9d7e67cfeb4f76f2"},
       "parts": [
         {"t":0,"den":107.62,"ten":"Mở đầu · bài này học gì"},
         {"t":107.62,"den":286.73,"ten":"Ví dụ image jbs-app gồm Tomcat"},
@@ -10384,7 +10384,7 @@
         {"t":1786.72,"vi":"Chúc nhóm bạn qua môn, và mang cách làm này vào đồ án tốt nghiệp."}
       ]
     },
-    "swp391-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-05-chuan-dau-ra-va-bo-nop-b0f9063b.mp4","durationSec":986.07,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-05-chuan-dau-ra-va-bo-nop-b0f9063b.mp4","durationSec":986.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f0b91e952145e60f","etag":"e3972f6c0ef5d36c5a9d26250ac24239","kichThuoc":95068788,"giay":991,"goc":1796715839697,"noiDung":"09a1ef7cdfcdb472"},
       "parts": [
         {"t":0,"den":91.64,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":91.64,"den":212.61,"ten":"CLO 1, 2, 3: Yêu cầu, Thiết kế và Dữ liệu"},
@@ -10526,7 +10526,7 @@
         {"t":975.12,"vi":"Học xong bài 0.5 rồi, bạn mở bài đọc ngay dưới video, tải mẫu Project Tracking lập bản nháp đầu tiên và làm tự kiểm nhé."}
       ]
     },
-    "swp391-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swp391-d4a56239.mp4","durationSec":835.32,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swp391-d4a56239.mp4","durationSec":835.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9c3a787419f2eb7a","etag":"61de228097d317528e6cb4d29d930959","kichThuoc":88057604,"giay":841,"goc":1794972322799,"noiDung":"c5360cb009bad96f"},
       "parts": [
         {"t":0,"den":119.17,"ten":"Mở đầu · bài này học gì"},
         {"t":119.17,"den":292.7,"ten":"Một bộ thứ hai gần giống hệt"},
@@ -10670,7 +10670,7 @@
         {"t":826.5,"vi":"Trước khi sang bài mới, bạn lấy đề tài nhóm mình ra, đếm số màn hình theo quy tắc vừa học nhé."}
       ]
     },
-    "swp391-milestone-1-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-06-checklist-nop-iteration-1-d3f94ae6.mp4","durationSec":1133.3,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-milestone-1-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/02-phan-tich-yeu-cau-srs/02-06-checklist-nop-iteration-1-d3f94ae6.mp4","durationSec":1133.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99afc95dc8b4c3cc","etag":"8d65158cf40f7da8d1f665760646704b","kichThuoc":108248479,"giay":1139,"goc":1796701054336,"noiDung":"527be4137dcc5f01"},
       "parts": [
         {"t":0,"den":95.54,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":95.54,"den":187.14,"ten":"Iteration 1 được chấm thế nào"},
@@ -10840,7 +10840,7 @@
         {"t":1121.78,"vi":"Bây giờ, bạn hãy mở checklist và bài luyện ngay dưới video trên cuongthai, rà đủ từng ô cho nhóm mình trước khi gắn tag iter1 nhé."}
       ]
     },
-    "swp391-milestone-2-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-08-checklist-iteration-2-a869e78d.mp4","durationSec":1015.56,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-milestone-2-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/04-iteration-ke-hoach-xay-theo-doi/04-08-checklist-iteration-2-a869e78d.mp4","durationSec":1015.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d62653d234ea7955","etag":"46d0bfd8c8abbd414f38ef0a08596db3","kichThuoc":99238500,"giay":1021,"goc":1796684304785,"noiDung":"dd4fe5cedf69ea79"},
       "parts": [
         {"t":0,"den":82.64,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":82.64,"den":178.27,"ten":"Con số cần nhớ: điểm LOC và điểm Iteration"},
@@ -10989,7 +10989,7 @@
         {"t":1005.97,"vi":"Hãy mở lại bài học trên cuongthai, đánh dấu đủ mười tám ô kiểm cho dự án nhóm rồi làm bài trắc nghiệm chương bốn nhé."}
       ]
     },
-    "swp391-milestone-3-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-04-checklist-iteration-3-b02a29fb.mp4","durationSec":1037.27,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-milestone-3-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/06-phat-hanh-tag-goi-nop/06-04-checklist-iteration-3-b02a29fb.mp4","durationSec":1037.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d768661e242d7f6b","etag":"798ff7c46967575c28993357a86e9fd2","kichThuoc":97524041,"giay":1043,"goc":1796685638598,"noiDung":"8009c36ce230afe1"},
       "parts": [
         {"t":0,"den":91.23,"ten":"Chào bạn · ôn nhanh · hôm nay · Hai nhóm trước đêm nộp cuối"},
         {"t":91.23,"den":200.9,"ten":"Iteration 3 khác gì và vì sao nặng 65%"},
@@ -11147,7 +11147,7 @@
         {"t":1026.66,"vi":"Ngay bây giờ, bạn mở bài checklist ngay dưới video này trên cuongthai, sao chép ra bảng nhóm và đánh dấu từng ô cho chắc nhé."}
       ]
     },
-    "swp391-p-1-ban-do-ca-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-01-ban-do-ca-ky-5c6d8feb.mp4","durationSec":1274.44,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-1-ban-do-ca-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-01-ban-do-ca-ky-5c6d8feb.mp4","durationSec":1274.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a3d02a02357e44e0","etag":"2d778fc12407f16e7a95b293f420ed1f","kichThuoc":121891887,"giay":1280,"goc":1796680308730,"noiDung":"3231044899285ec2"},
       "parts": [
         {"t":0,"den":93.7,"ten":"Chào bạn · mở đầu mục Dự án nhóm thật"},
         {"t":93.7,"den":252.31,"ten":"Lịch học tính theo slot: mười tuần, ba iteration"},
@@ -11342,7 +11342,7 @@
         {"t":1264.45,"vi":"Xong bài này, bạn bấm liên kết bên dưới để tải bảng RACI, họp đầu tuần cùng nhóm và dựng bảng việc trên CT Work nhé."}
       ]
     },
-    "swp391-p-2-hop-dong-nhom-git-flow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-02-hop-dong-nhom-git-flow-b547f4f2.mp4","durationSec":1211.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-2-hop-dong-nhom-git-flow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-02-hop-dong-nhom-git-flow-b547f4f2.mp4","durationSec":1211.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"67a180affef5eecf","etag":"b19779f5b67f9cdade71cd3a81ae5de2","kichThuoc":125766053,"giay":1217,"goc":1796712215502,"noiDung":"53e6a5bea95a260a"},
       "parts": [
         {"t":0,"den":90.25,"ten":"Chào bạn · ôn P.1 · hôm nay"},
         {"t":90.25,"den":236.18,"ten":"Hợp đồng nhóm team-charter (phần một)"},
@@ -11536,7 +11536,7 @@
         {"t":1201.17,"vi":"Xong bài này, bạn mở bài web bên dưới để chép mẫu hợp đồng nhóm, dựng chấm gitignore và luyện thêm ba bài khoá Git nhé."}
       ]
     },
-    "swp391-p-3-vong-iteration-buoi-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-03-vong-iteration-buoi-review-e7c25db3.mp4","durationSec":1014.02,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-3-vong-iteration-buoi-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-03-vong-iteration-buoi-review-e7c25db3.mp4","durationSec":1014.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"163dc95ed3c8ae56","etag":"b3fd2a67942af31bfeac32a5338da095","kichThuoc":99281840,"giay":1019,"goc":1796679843004,"noiDung":"715f4225493ca52d"},
       "parts": [
         {"t":0,"den":87.93,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":87.93,"den":198.52,"ten":"Sáu slot, một kế hoạch"},
@@ -11688,7 +11688,7 @@
         {"t":1006.04,"vi":"Bạn cũng có thể luyện quản lý bảng sprint cùng nhóm trên CT Work ngay hôm nay nhé."}
       ]
     },
-    "swp391-p-4-bo-mau-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-04-bo-mau-khoi-dau-d98d5621.mp4","durationSec":1356.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-4-bo-mau-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-04-bo-mau-khoi-dau-d98d5621.mp4","durationSec":1356.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fac9e635fef592b6","etag":"538deb8118709a9bad02f6637c511adf","kichThuoc":148129669,"giay":1362,"goc":1796681390918,"noiDung":"9b0a757dec16b19c"},
       "parts": [
         {"t":0,"den":95.72,"ten":"Chào bạn · ôn nhanh · hôm nay · Vì sao cần bộ mẫu khởi đầu"},
         {"t":95.72,"den":251.13,"ten":"Bức tranh lớn: sợi dây truy vết"},
@@ -11884,7 +11884,7 @@
         {"t":1346.78,"vi":"Mở ngay bài hai chấm bốn xem từng khung đặt vào mục nào của SRS, rồi chép trọn bộ mẫu ở bài web vào kho nhóm mình nhé."}
       ]
     },
-    "swp391-p-5-loi-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-05-nhom-mat-diem-o-dau-8e4ffc42.mp4","durationSec":1158.73,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-5-loi-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-05-nhom-mat-diem-o-dau-8e4ffc42.mp4","durationSec":1158.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f27cc9f70c507b65","etag":"b872df15d8f43e06de095fedec46cb32","kichThuoc":111208470,"giay":1164,"goc":1797198610125,"noiDung":"e5a3880be592e134"},
       "parts": [
         {"t":0,"den":92.28,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":92.28,"den":220.98,"ten":"Bản đồ bảy deliverable và hai mươi bốn chốt"},
@@ -12084,7 +12084,7 @@
         {"t":1148.74,"vi":"Học xong bài này, bạn bấm vào bài luyện và bảng kiểm ngay dưới video, chạy thử với cả nhóm trước kỳ nộp nhé."}
       ]
     },
-    "swp391-p-6-cau-hoi-hoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-06-cau-hoi-hoi-dong-f7525b8b.mp4","durationSec":993.32,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-6-cau-hoi-hoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-06-cau-hoi-hoi-dong-f7525b8b.mp4","durationSec":993.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eee03410a6e0df42","etag":"3b612a98cca3dab1c3daf8aa096883c0","kichThuoc":94023474,"giay":999,"goc":1796759594050,"noiDung":"1d8be5a3396a9446"},
       "parts": [
         {"t":0,"den":136.68,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":136.68,"den":236.64,"ten":"Câu 1 · Yêu cầu: luật này từ đâu ra"},
@@ -12251,7 +12251,7 @@
         {"t":985.06,"vi":"Sau đó vào phòng bảo vệ AI ở bài cuối để thử sức trên chính đề tài của nhóm mình nhé."}
       ]
     },
-    "swp391-p-7-tu-swp391-toi-ojt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-07-tu-swp391-toi-ojt-2929d1fd.mp4","durationSec":830.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-p-7-tu-swp391-toi-ojt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/12-du-an-nhom-that/12-07-tu-swp391-toi-ojt-2929d1fd.mp4","durationSec":830.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a59c205aada622a4","etag":"78d5e3fcb13b33afca021604fb2af0ec","kichThuoc":82448829,"giay":836,"goc":1796751624041,"noiDung":"e2cb7fe2916b78ea"},
       "parts": [
         {"t":0,"den":94.2,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":94.2,"den":222.38,"ten":"Bốn câu hỏi cốt lõi về đồ án"},
@@ -12376,7 +12376,7 @@
         {"t":818.56,"vi":"Ngay bây giờ, hãy mở bản nháp CV của bạn, nâng cấp ba dòng mô tả SWP391 và tập kể thành tiếng câu chuyện STAR đầu tiên."}
       ]
     },
-    "swp391-sample-g5-presentation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-01-g5-thuyet-trinh-3bb1febb.mp4","durationSec":1468.21,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-presentation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-01-g5-thuyet-trinh-3bb1febb.mp4","durationSec":1468.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0cccb74801e5a744","etag":"9af4095cca816a39784fb05f19e93e2e","kichThuoc":147469869,"giay":1473,"goc":1795024409894,"noiDung":"2fff701171a9e595"},
       "parts": [
         {"t":0,"den":184.64,"ten":"Mở đầu · bài này học gì"},
         {"t":184.64,"den":357.29,"ten":"Slide ba là mục lục"},
@@ -12636,7 +12636,7 @@
         {"t":1455.93,"vi":"Bài sau là S.2: phần một của RDS nhóm G5, gồm vision, actor, use case, screen flow, phân quyền và dữ liệu."}
       ]
     },
-    "swp391-sample-g5-rds-code-appendix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-06-g5-rds-code-appendix-e5f09cf9.mp4","durationSec":1351.37,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-rds-code-appendix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-06-g5-rds-code-appendix-e5f09cf9.mp4","durationSec":1351.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c78ce937b39a1db8","etag":"c9d49e0e26f40a6fd98449eee101eab2","kichThuoc":137986107,"giay":1357,"goc":1795400933232,"noiDung":"4a15b7379c8f2914"},
       "parts": [
         {"t":0,"den":106.55,"ten":"Mở đầu · bài này học gì"},
         {"t":106.55,"den":269.75,"ten":"Trước khi đọc trang"},
@@ -12898,7 +12898,7 @@
         {"t":1341.62,"vi":"Bài sau là S.7: sổ Project Tracking và script cơ sở dữ liệu của G5, từng ô một."}
       ]
     },
-    "swp391-sample-g5-rds-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-02-g5-rds-tong-quan-c744e7be.mp4","durationSec":1648.36,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-rds-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-02-g5-rds-tong-quan-c744e7be.mp4","durationSec":1648.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"98fb8ff4e4176e36","etag":"378df8516fb80c8c70aa7b968a1e5ef9","kichThuoc":160431814,"giay":1654,"goc":1795034968922,"noiDung":"fe02b48ceb5b80e6"},
       "parts": [
         {"t":0,"den":99.58,"ten":"Mở đầu · bài này học gì"},
         {"t":99.58,"den":210.8,"ten":"Trước khi lật trang"},
@@ -13193,7 +13193,7 @@
         {"t":1638.75,"vi":"Bài sau là S.3: phần hai của RDS nhóm G5, gồm đặc tả use case và business rule."}
       ]
     },
-    "swp391-sample-g5-rds-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-03-g5-rds-dac-ta-0b5de991.mp4","durationSec":1503.08,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-rds-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-03-g5-rds-dac-ta-0b5de991.mp4","durationSec":1503.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0f356a182fa506b6","etag":"ea98bc50857e74507020f7dfb49326a3","kichThuoc":143626590,"giay":1508,"goc":1795032048481,"noiDung":"d282be8f388f0585"},
       "parts": [
         {"t":0,"den":110.05,"ten":"Mở đầu · bài này học gì"},
         {"t":110.05,"den":186.1,"ten":"Trước khi đọc"},
@@ -13475,7 +13475,7 @@
         {"t":1493.94,"vi":"Bài sau là S.4: thiết kế màn hình chung và màn hình freelancer trong RDS của G5."}
       ]
     },
-    "swp391-sample-g5-rds-screens-common": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-04-g5-rds-man-hinh-197bc754.mp4","durationSec":1671.9,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-rds-screens-common": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-04-g5-rds-man-hinh-197bc754.mp4","durationSec":1671.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"87a2d6c4d207f277","etag":"1ecf079bc6075f6f3e18b512b0243eab","kichThuoc":165717768,"giay":1677,"goc":1795036430538,"noiDung":"4d0bfb8488856c83"},
       "parts": [
         {"t":0,"den":182.39,"ten":"Mở đầu · bài này học gì"},
         {"t":182.39,"den":359.38,"ten":"Câu SQL ở trang năm mốt lọc theo…"},
@@ -13789,7 +13789,7 @@
         {"t":1663.22,"vi":"Bài sau là S.5: thiết kế màn hình của recruiter và admin trong RDS của G5."}
       ]
     },
-    "swp391-sample-g5-rds-screens-recruiter-admin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-05-g5-rds-recruiter-admin-8498aaa6.mp4","durationSec":1589.91,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-rds-screens-recruiter-admin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-05-g5-rds-recruiter-admin-8498aaa6.mp4","durationSec":1589.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b8bb1044f39d4144","etag":"c009933ccd53982af3ed426f393faf0b","kichThuoc":153592035,"giay":1595,"goc":1795035626915,"noiDung":"81cb1b33e9d87cd2"},
       "parts": [
         {"t":0,"den":104.28,"ten":"Mở đầu · bài này học gì"},
         {"t":104.28,"den":213.36,"ten":"Trước khi đọc"},
@@ -14090,7 +14090,7 @@
         {"t":1579.57,"vi":"Bài sau là S.6: thiết kế mã với class diagram và sequence diagram, cùng phụ lục của RDS G5."}
       ]
     },
-    "swp391-sample-g5-tracking-sql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-07-g5-tracking-sql-8f7d391f.mp4","durationSec":1603.87,"nguonCau":"srt","nguonPhan":"cau",
+    "swp391-sample-g5-tracking-sql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-07-g5-tracking-sql-8f7d391f.mp4","durationSec":1603.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6490826ddc3e2340","etag":"0eda4ef16fed6a467bc637a44198bbbc","kichThuoc":171373076,"giay":1609,"goc":1795047766657,"noiDung":"165caa6fd9406d34"},
       "parts": [
         {"t":0,"den":180.42,"ten":"Mở đầu · bài này học gì"},
         {"t":180.42,"den":315.08,"ten":"UC3, Forgot password"},
@@ -14395,7 +14395,7 @@
         {"t":1594.81,"vi":"Bài sau là bài tám chấm một: quy trình chín prompt AI, sản phẩm, review và các cái bẫy."}
       ]
     },
-    "swp391-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-06-tai-lieu-template-cong-cu-4672a65e.mp4","durationSec":1095.16,"nguonCau":"srt","nguonPhan":"canh",
+    "swp391-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-06-tai-lieu-template-cong-cu-4672a65e.mp4","durationSec":1095.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"88fee9b96ce3b671","etag":"54110b31cdd2a17168b70e03c83425fc","kichThuoc":96750647,"giay":1100,"goc":1796677554751,"noiDung":"52a88cd2e84782bb"},
       "parts": [
         {"t":0,"den":83.68,"ten":"Chào bạn · ôn nhanh · hôm nay"},
         {"t":83.68,"den":204.45,"ten":"Bốn ngăn thư mục & thực tế OJT"},

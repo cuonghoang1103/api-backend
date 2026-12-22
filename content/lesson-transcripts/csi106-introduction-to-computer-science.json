@@ -2,7 +2,7 @@
   "courseSlug": "csi106-introduction-to-computer-science",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "csi106-0-1-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-csi106-49e42648.mp4","durationSec":625.69,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-0-1-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-csi106-49e42648.mp4","durationSec":625.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e445d43692710c81","etag":"43affce1497f83dad693dfbdad002dbc","kichThuoc":55027976,"giay":631,"goc":1794885624768,"noiDung":"e70651eae21f5543"},
       "parts": [
         {"t":0,"den":185,"ten":"Mở đầu · bài này học gì"},
         {"t":185,"den":358.33,"ten":"Môn này đi hết cả chồng"},
@@ -131,7 +131,7 @@
         {"t":615.8,"vi":"Bài sau, mình đi từng slide đầu tiên của Chương 1: mô hình von Neumann, các thế hệ máy, và CPU."}
       ]
     },
-    "csi106-1-0a-slides-von-neumann-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-01-slide-von-neumann-the-he-cpu-8565325b.mp4","durationSec":1422.75,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-1-0a-slides-von-neumann-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-01-slide-von-neumann-the-he-cpu-8565325b.mp4","durationSec":1422.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"541ed2d097836744","etag":"33e60b97e8ec19e45e45f562b92fc139","kichThuoc":152369677,"giay":1428,"goc":1794891833974,"noiDung":"0bc2b861021ec3b9"},
       "parts": [
         {"t":0,"den":85.66,"ten":"Mở đầu · bài này học gì"},
         {"t":85.66,"den":166.43,"ten":"Slide 2 là mục lục, tám mục"},
@@ -402,7 +402,7 @@
         {"t":1412.56,"vi":"Bài sau, slide 29 tới 59: bộ nhớ chính, phân cấp bộ nhớ, vào ra, và các kiến trúc khác."}
       ]
     },
-    "csi106-1-0b-slides-bo-nho-vao-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-02-slide-bo-nho-vao-ra-kien-truc-011030f7.mp4","durationSec":1692.01,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-1-0b-slides-bo-nho-vao-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-02-slide-bo-nho-vao-ra-kien-truc-011030f7.mp4","durationSec":1692.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d80fe185bf2cf475","etag":"0fdd5954027d84247cf7b94e9988e31f","kichThuoc":171442407,"giay":1697,"goc":1794892009631,"noiDung":"b8e6efbb8c5bf09f"},
       "parts": [
         {"t":0,"den":84.37,"ten":"Mở đầu · bài này học gì"},
         {"t":84.37,"den":201.21,"ten":"Bẫy: cả hai cột đều là dãy bit"},
@@ -741,7 +741,7 @@
         {"t":1683.91,"vi":"Bài sau, 1.1: ôn lại toàn bộ tổ chức máy tính bằng mô phỏng và bài tập kiểu đề."}
       ]
     },
-    "csi106-1-1-computer-organization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-03-to-chuc-may-tinh-von-neumann-5bf8b936.mp4","durationSec":572.55,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-1-1-computer-organization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-03-to-chuc-may-tinh-von-neumann-5bf8b936.mp4","durationSec":572.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d4077609445f897f","etag":"9aeec9976f94673e1c378f41a0b70321","kichThuoc":49199912,"giay":578,"goc":1794889230314,"noiDung":"ec8d15f5157811b3"},
       "parts": [
         {"t":0,"den":147.29,"ten":"Mở đầu · bài này học gì"},
         {"t":147.29,"den":320.25,"ten":"Bẫy đếm số"},
@@ -857,7 +857,7 @@
         {"t":563.59,"vi":"Bài sau, 1.2: đi sâu CPU, bộ nhớ, vào ra, và các kiến trúc khác nhau."}
       ]
     },
-    "csi106-1-2-cpu-memory-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-04-cpu-bo-nho-vao-ra-kien-truc-d7abed64.mp4","durationSec":531.75,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-1-2-cpu-memory-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/01-to-chuc-may-tinh/01-04-cpu-bo-nho-vao-ra-kien-truc-d7abed64.mp4","durationSec":531.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f6c80227ba2f1073","etag":"b401cb3659e79edd36e12f07e785ef7b","kichThuoc":44604313,"giay":537,"goc":1794890990149,"noiDung":"aba9cbd0485f4314"},
       "parts": [
         {"t":0,"den":97.62,"ten":"Mở đầu · bài này học gì"},
         {"t":97.62,"den":277.17,"ten":"Bước một, fetch"},
@@ -968,7 +968,7 @@
         {"t":523.11,"vi":"Chương 2 sang hệ đếm: vì sao 2a lại bằng 42, và cách đổi qua lại giữa các cơ số."}
       ]
     },
-    "csi106-10-0-slides-cau-truc-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/10-cau-truc-tep/10-01-slide-cau-truc-tep-56868f74.mp4","durationSec":1576.5,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-10-0-slides-cau-truc-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/10-cau-truc-tep/10-01-slide-cau-truc-tep-56868f74.mp4","durationSec":1576.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"90b80da3a535858e","etag":"10854be492f14cf1390276c6e876ac5b","kichThuoc":153411201,"giay":1582,"goc":1794954208876,"noiDung":"7a4fdedcfc1a3083"},
       "parts": [
         {"t":0,"den":183.6,"ten":"Mở đầu · bài này học gì"},
         {"t":183.6,"den":359.7,"ten":"Slide năm: tệp nằm trên bộ nhớ ngoài"},
@@ -1252,7 +1252,7 @@
         {"t":1565.02,"vi":"Bài sau, 10.1: tóm cả chương bằng bảng so sánh và làm bài kiểu đề. Làm quiz chương 10 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-10-1-file-structure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/10-cau-truc-tep/10-02-cau-truc-tep-phuong-phap-truy-cap-5352265b.mp4","durationSec":585.29,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-10-1-file-structure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/10-cau-truc-tep/10-02-cau-truc-tep-phuong-phap-truy-cap-5352265b.mp4","durationSec":585.29,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"432efc1c545deac3","etag":"87faebb3a71d9c902482c483aaa63e90","kichThuoc":47275542,"giay":591,"goc":1794950423398,"noiDung":"378713294968de65"},
       "parts": [
         {"t":0,"den":181.77,"ten":"Mở đầu · bài này học gì"},
         {"t":181.77,"den":338.42,"ten":"Tra khoá 240"},
@@ -1364,7 +1364,7 @@
         {"t":579.98,"vi":"Làm quiz chương 10 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-11-0a-slides-csdl-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/11-co-so-du-lieu/11-01-slide-csdl-mo-hinh-quan-he-900802ab.mp4","durationSec":1680.61,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-11-0a-slides-csdl-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/11-co-so-du-lieu/11-01-slide-csdl-mo-hinh-quan-he-900802ab.mp4","durationSec":1680.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"58156bbbf92b10cb","etag":"d0f44d9a5fa672d5adbe9c95e2611b1d","kichThuoc":179492983,"giay":1686,"goc":1794954210060,"noiDung":"ab7c18c357272c70"},
       "parts": [
         {"t":0,"den":170.83,"ten":"Mở đầu · bài này học gì"},
         {"t":170.83,"den":315.3,"ten":"Ví dụ trường đại học"},
@@ -1692,7 +1692,7 @@
         {"t":1668.7,"vi":"Bài sau, 11.0b: các phép toán còn lại, sơ đồ E R và chuẩn hoá. Làm quiz chương 11 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-11-0b-slides-phep-toan-quan-he-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/11-co-so-du-lieu/11-02-slide-phep-toan-thiet-ke-886c767d.mp4","durationSec":1318.76,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-11-0b-slides-phep-toan-quan-he-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/11-co-so-du-lieu/11-02-slide-phep-toan-thiet-ke-886c767d.mp4","durationSec":1318.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ebbcac716ef01bef","etag":"d27bed28c4568dbf24118ce0a1fe111e","kichThuoc":138261187,"giay":1324,"goc":1794973004930,"noiDung":"09fab957956e2af1"},
       "parts": [
         {"t":0,"den":178.29,"ten":"Mở đầu · bài này học gì"},
         {"t":178.29,"den":354.02,"ten":"Khuôn dạng: select sao"},
@@ -1935,7 +1935,7 @@
         {"t":1313.18,"vi":"Làm quiz chương 11 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-11-1-database": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/11-co-so-du-lieu/11-03-co-so-du-lieu-mo-hinh-quan-he-7360a915.mp4","durationSec":655.68,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-11-1-database": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/11-co-so-du-lieu/11-03-co-so-du-lieu-mo-hinh-quan-he-7360a915.mp4","durationSec":655.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7dc83c97706112a7","etag":"9e0feeca28d18470069da2f38d1927a6","kichThuoc":54714730,"giay":661,"goc":1794972102428,"noiDung":"8b3251eeb2a590d8"},
       "parts": [
         {"t":0,"den":179.86,"ten":"Mở đầu · bài này học gì"},
         {"t":179.86,"den":355.17,"ten":"Cũng bị từ chối"},
@@ -2067,7 +2067,7 @@
         {"t":650.24,"vi":"Làm quiz chương 11 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-12-0-slides-an-toan-dao-duc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/12-an-toan-dao-duc/12-01-slide-an-toan-dao-duc-d6ae41d1.mp4","durationSec":2035.02,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-12-0-slides-an-toan-dao-duc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/12-an-toan-dao-duc/12-01-slide-an-toan-dao-duc-d6ae41d1.mp4","durationSec":2035.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4a8dabf76de09a10","etag":"43d498a79569f40a4c7028d9d9c4319d","kichThuoc":221602963,"giay":2040,"goc":1795375331894,"noiDung":"a5e466067ccd5f96"},
       "parts": [
         {"t":0,"den":182.42,"ten":"Mở đầu · bài này học gì"},
         {"t":182.42,"den":361.88,"ten":"Lấy máy tính của bạn thì bạn mất…"},
@@ -2464,7 +2464,7 @@
         {"t":2029.79,"vi":"Làm quiz chương 12 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-12-1-security-ethics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/12-an-toan-dao-duc/12-02-an-toan-mat-ma-dao-duc-nghe-1a5f3ff2.mp4","durationSec":857.52,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-12-1-security-ethics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/12-an-toan-dao-duc/12-02-an-toan-mat-ma-dao-duc-nghe-1a5f3ff2.mp4","durationSec":857.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a4176f5033e4744f","etag":"a2e27ba15fc1f912a6b6c9ec6aa48d8b","kichThuoc":78019770,"giay":863,"goc":1796544097850,"noiDung":"93d2820b8e86d230"},
       "parts": [
         {"t":0,"den":106.58,"ten":"Mở đầu · bài này học gì"},
         {"t":106.58,"den":188.4,"ten":"Bước một: ghép theo thứ hạng tần suất"},
@@ -2652,7 +2652,7 @@
         {"t":852.33,"vi":"Làm quiz chương 12 trên cường thái chấm com nhé."}
       ]
     },
-    "csi106-13-1-intro-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/13-nhap-mon-ai/13-01-cai-nhin-dau-tien-ve-ai-817443a2.mp4","durationSec":665.49,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-13-1-intro-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/13-nhap-mon-ai/13-01-cai-nhin-dau-tien-ve-ai-817443a2.mp4","durationSec":665.49,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a951aab26c28e5b2","etag":"d61e98aae7776e749232fb38f4dc4cb2","kichThuoc":55578001,"giay":671,"goc":1794971626964,"noiDung":"ad0a4337fa6e308f"},
       "parts": [
         {"t":0,"den":183.41,"ten":"Mở đầu · bài này học gì"},
         {"t":183.41,"den":356.17,"ten":"Ví dụ chơi game, điều khiển robot"},
@@ -2784,7 +2784,7 @@
         {"t":657.28,"vi":"Làm quiz chương 13 và đề ôn trong phòng thi trên cường thái chấm com nhé. Chúc bạn thi tốt!"}
       ]
     },
-    "csi106-2-0-slides-he-dem-chuyen-co-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/02-he-dem/02-01-slide-he-dem-chuyen-co-so-fc14734f.mp4","durationSec":1394.96,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-2-0-slides-he-dem-chuyen-co-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/02-he-dem/02-01-slide-he-dem-chuyen-co-so-fc14734f.mp4","durationSec":1394.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e6ffa4ec9a929039","etag":"82aecb90337ab56f1e52235c16b02a95","kichThuoc":135917915,"giay":1400,"goc":1794897890877,"noiDung":"7a6bea9151d8c416"},
       "parts": [
         {"t":0,"den":80.4,"ten":"Mở đầu · bài này học gì"},
         {"t":80.4,"den":160.58,"ten":"Slide 2 là mục lục, gồm ba phần"},
@@ -3058,7 +3058,7 @@
         {"t":1388.09,"vi":"Bài sau, 2.1: luyện chuyển đổi bằng mô phỏng và bài tập kiểu đề."}
       ]
     },
-    "csi106-2-1-number-systems": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/02-he-dem/02-02-he-dem-chuyen-co-so-353a8c39.mp4","durationSec":513.8,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-2-1-number-systems": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/02-he-dem/02-02-he-dem-chuyen-co-so-353a8c39.mp4","durationSec":513.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e51e5fbe6cfc741c","etag":"cd064b07c66f8235d203a36ab3882879","kichThuoc":41275330,"giay":519,"goc":1794894584621,"noiDung":"de611e9a3ffcfd36"},
       "parts": [
         {"t":0,"den":154.42,"ten":"Mở đầu · bài này học gì"},
         {"t":154.42,"den":329.84,"ten":"Ví dụ một là"},
@@ -3172,7 +3172,7 @@
         {"t":505.44,"vi":"Bài sau, Chương 3: máy lưu số nguyên, số thực, chữ và âm thanh bằng chính những bit này."}
       ]
     },
-    "csi106-3-0a-slides-luu-tru-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-01-slide-luu-tru-du-lieu-a7b7bf0e.mp4","durationSec":1691.32,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-3-0a-slides-luu-tru-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-01-slide-luu-tru-du-lieu-a7b7bf0e.mp4","durationSec":1691.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7e75cd886e6295e6","etag":"2ac46776910aafe716bbf2d1e0570373","kichThuoc":176034110,"giay":1697,"goc":1794898674762,"noiDung":"4b13669c8f67f709"},
       "parts": [
         {"t":0,"den":105.65,"ten":"Mở đầu · bài này học gì"},
         {"t":105.65,"den":192.19,"ten":"Slide 3 có bảy mục tiêu"},
@@ -3511,7 +3511,7 @@
         {"t":1682.71,"vi":"Bài sau, 3.0b: màu, video, các phép logic, mặt nạ và dịch bit."}
       ]
     },
-    "csi106-3-0b-slides-phep-logic-dich-bit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-02-slide-phep-logic-dich-bit-37078d21.mp4","durationSec":1718.77,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-3-0b-slides-phep-logic-dich-bit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-02-slide-phep-logic-dich-bit-37078d21.mp4","durationSec":1718.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fa7dea59625aac99","etag":"22ae51b488fc1173c10fedf67747610d","kichThuoc":172893714,"giay":1724,"goc":1794906182321,"noiDung":"97cf8efce4117575"},
       "parts": [
         {"t":0,"den":105.75,"ten":"Mở đầu · bài này học gì"},
         {"t":105.75,"den":282.59,"ten":"Chạy thật: Python tạo một ảnh 64 nhân…"},
@@ -3846,7 +3846,7 @@
         {"t":1711.79,"vi":"Bài sau, 3.1: luyện lưu số nguyên và số thực bằng bài kiểu đề."}
       ]
     },
-    "csi106-3-1-storing-numbers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-03-luu-so-nguyen-so-thuc-e7990c66.mp4","durationSec":508.47,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-3-1-storing-numbers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-03-luu-so-nguyen-so-thuc-e7990c66.mp4","durationSec":508.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4b701cc39410354f","etag":"94c25ebe62c2f212681245f8ad84ee28","kichThuoc":41735613,"giay":514,"goc":1794926755859,"noiDung":"0afb74092347cb42"},
       "parts": [
         {"t":0,"den":184.95,"ten":"Mở đầu · bài này học gì"},
         {"t":184.95,"den":360.68,"ten":"Nhớ một cặp số"},
@@ -3950,7 +3950,7 @@
         {"t":500.46,"vi":"Bài sau, 3.2: lưu chữ, ảnh, âm thanh, và các phép trên dữ liệu."}
       ]
     },
-    "csi106-3-2-text-media-operations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-04-luu-chu-media-phep-tren-du-lieu-6016e2bb.mp4","durationSec":490.96,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-3-2-text-media-operations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-04-luu-chu-media-phep-tren-du-lieu-6016e2bb.mp4","durationSec":490.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"723caa74fc75cec6","etag":"67bf9bf281215a90c05c818130669221","kichThuoc":40957757,"giay":496,"goc":1794926679452,"noiDung":"750df147a56ba373"},
       "parts": [
         {"t":0,"den":116.57,"ten":"Mở đầu · bài này học gì"},
         {"t":116.57,"den":270.56,"ten":"Bẫy đề: số ký tự khác số byte"},
@@ -4048,7 +4048,7 @@
         {"t":481.8,"vi":"Bài sau, 4.0: mạng máy tính, LAN, WAN, và bộ giao thức TCP/IP."}
       ]
     },
-    "csi106-4-0-slides-mang-tcp-ip": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/04-mang-internet/04-01-slide-mang-tcp-ip-b4860f3a.mp4","durationSec":2021.46,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-4-0-slides-mang-tcp-ip": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/04-mang-internet/04-01-slide-mang-tcp-ip-b4860f3a.mp4","durationSec":2021.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fa5dce4130a83ab8","etag":"cdd4dfc1fedcc79089295b8be7a11002","kichThuoc":222757018,"giay":2027,"goc":1795019317007,"noiDung":"31d894350c97a51d"},
       "parts": [
         {"t":0,"den":90.98,"ten":"Mở đầu · bài này học gì"},
         {"t":90.98,"den":182.7,"ten":"Slide 2 là mục lục với hai mục"},
@@ -4443,7 +4443,7 @@
         {"t":2012.23,"vi":"Bài sau, 4.1: mạng máy tính và Internet, với ping, traceroute và DNS chạy thật."}
       ]
     },
-    "csi106-4-1-networks-internet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/04-mang-internet/04-02-mang-may-tinh-internet-e8c57314.mp4","durationSec":509.2,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-4-1-networks-internet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/04-mang-internet/04-02-mang-may-tinh-internet-e8c57314.mp4","durationSec":509.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8866838c6966ed5f","etag":"bfba2edfcf1c5b7e1399d64e4b7fba16","kichThuoc":43636928,"giay":514,"goc":1794936188382,"noiDung":"6678ff0fc2c44d9a"},
       "parts": [
         {"t":0,"den":123.94,"ten":"Mở đầu · bài này học gì"},
         {"t":123.94,"den":300.35,"ten":"Ví dụ HTTP, DNS, SMTP"},
@@ -4558,7 +4558,7 @@
         {"t":502.19,"vi":"Chương sau, 5.0: hệ điều hành, phần mềm quản lý cả cỗ máy."}
       ]
     },
-    "csi106-5-0-slides-he-dieu-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/05-he-dieu-hanh/05-01-slide-he-dieu-hanh-6b486724.mp4","durationSec":2024,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-5-0-slides-he-dieu-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/05-he-dieu-hanh/05-01-slide-he-dieu-hanh-6b486724.mp4","durationSec":2024,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"650d73cf4dd0e110","etag":"467b5b1f1f51d1749c583b3e930d0fc0","kichThuoc":206780650,"giay":2029,"goc":1794940242862,"noiDung":"755eaea1e63c3393"},
       "parts": [
         {"t":0,"den":108.63,"ten":"Mở đầu · bài này học gì"},
         {"t":108.63,"den":208.22,"ten":"Slide 3 có tám mục tiêu"},
@@ -4982,7 +4982,7 @@
         {"t":2015.2,"vi":"Bài sau, 5.1: hệ điều hành và các thành phần, nhìn tận mắt chương trình xin hệ điều hành làm việc."}
       ]
     },
-    "csi106-5-1-operating-system": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/05-he-dieu-hanh/05-02-he-dieu-hanh-thanh-phan-fe1acca1.mp4","durationSec":410.83,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-5-1-operating-system": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/05-he-dieu-hanh/05-02-he-dieu-hanh-thanh-phan-fe1acca1.mp4","durationSec":410.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cc17124f50e26add","etag":"2f6598baf81135d701665ee2f8565003","kichThuoc":34061747,"giay":416,"goc":1794935824525,"noiDung":"ec3c649e4b7bf35b"},
       "parts": [
         {"t":0,"den":81.39,"ten":"Mở đầu · bài này học gì"},
         {"t":81.39,"den":241.87,"ten":"Slide 5.0 chia kỹ hơn, sáu thế hệ"},
@@ -5070,7 +5070,7 @@
         {"t":403.54,"vi":"Bài sau, Chương 6: thuật toán, cách viết các bước giải bài toán cho máy hiểu."}
       ]
     },
-    "csi106-6-0-slides-thuat-toan-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/06-thuat-toan/06-01-slide-thuat-toan-tim-kiem-57c5af71.mp4","durationSec":1903.81,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-6-0-slides-thuat-toan-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/06-thuat-toan/06-01-slide-thuat-toan-tim-kiem-57c5af71.mp4","durationSec":1903.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"835ea5919143143c","etag":"b7762155c4fc563e382ccaaba0cee04c","kichThuoc":184502590,"giay":1909,"goc":1794941949965,"noiDung":"4aa0ff04c98bb476"},
       "parts": [
         {"t":0,"den":90.38,"ten":"Mở đầu · bài này học gì"},
         {"t":90.38,"den":167.55,"ten":"Slide 2 là mục lục, bốn mục"},
@@ -5455,7 +5455,7 @@
         {"t":1893.51,"vi":"Bài sau, 6.1: thuật toán, khái niệm, cấu trúc và tìm kiếm. Ta làm thêm bài mã giả kiểu đề và đếm bước."}
       ]
     },
-    "csi106-6-1-algorithms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/06-thuat-toan/06-02-thuat-toan-cau-truc-tim-kiem-cb74bdf1.mp4","durationSec":476.72,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-6-1-algorithms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/06-thuat-toan/06-02-thuat-toan-cau-truc-tim-kiem-cb74bdf1.mp4","durationSec":476.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"70fe985a27f9ad40","etag":"e2f5b8b32d7fb168d00899cc1496cb57","kichThuoc":39351940,"giay":482,"goc":1794938192774,"noiDung":"2e708b008905e627"},
       "parts": [
         {"t":0,"den":181.98,"ten":"Mở đầu · bài này học gì"},
         {"t":181.98,"den":359.7,"ten":"Mẹo nhớ: nhị phân nhanh nhưng đòi điều…"},
@@ -5562,7 +5562,7 @@
         {"t":468.25,"vi":"Bài sau, 7.0: chương trình được dịch sang ngôn ngữ máy thế nào, và các mô hình lập trình."}
       ]
     },
-    "csi106-7-0-slides-dich-chuong-trinh-paradigm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/07-lap-trinh/07-01-slide-dich-chuong-trinh-paradigm-abc92cd3.mp4","durationSec":2040.61,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-7-0-slides-dich-chuong-trinh-paradigm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/07-lap-trinh/07-01-slide-dich-chuong-trinh-paradigm-abc92cd3.mp4","durationSec":2040.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5ae1bec55c00d9b6","etag":"d5624c7b559c376869c9deeb1dd2f50f","kichThuoc":196903386,"giay":2046,"goc":1794948360388,"noiDung":"3acbf76663fd9e9c"},
       "parts": [
         {"t":0,"den":99.65,"ten":"Mở đầu · bài này học gì"},
         {"t":99.65,"den":199.61,"ten":"Slide 2 là mục lục"},
@@ -5940,7 +5940,7 @@
         {"t":2034.94,"vi":"Ta làm thêm bài kiểu đề và xem gcc chạy từng bước."}
       ]
     },
-    "csi106-7-1-programming": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/07-lap-trinh/07-02-lap-trinh-dich-mo-thuc-a933bd44.mp4","durationSec":619.66,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-7-1-programming": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/07-lap-trinh/07-02-lap-trinh-dich-mo-thuc-a933bd44.mp4","durationSec":619.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a0df28c870e43270","etag":"e020180b210deb8c25f178a4b0d0400c","kichThuoc":50412041,"giay":625,"goc":1794948873230,"noiDung":"1710742922ee49cd"},
       "parts": [
         {"t":0,"den":128.07,"ten":"Mở đầu · bài này học gì"},
         {"t":128.07,"den":206.39,"ten":"Ví dụ: C và C++ là biên dịch"},
@@ -6060,7 +6060,7 @@
         {"t":610.32,"vi":"Bài sau, 8.0: vòng đời phần mềm, từ phân tích, thiết kế, tới cài đặt và kiểm thử."}
       ]
     },
-    "csi106-8-0-slides-vong-doi-phan-mem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/08-cong-nghe-phan-mem/08-01-slide-vong-doi-phan-mem-ebc0ddc6.mp4","durationSec":1746.78,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-8-0-slides-vong-doi-phan-mem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/08-cong-nghe-phan-mem/08-01-slide-vong-doi-phan-mem-ebc0ddc6.mp4","durationSec":1746.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0978aa717ebf19ab","etag":"ed1405b714a5c951162fec08e9b65a3f","kichThuoc":174467501,"giay":1752,"goc":1794947866096,"noiDung":"08e2622f7d99c96c"},
       "parts": [
         {"t":0,"den":184.55,"ten":"Mở đầu · bài này học gì"},
         {"t":184.55,"den":358.82,"ten":"Một chương trình xong khi nó chạy được"},
@@ -6389,7 +6389,7 @@
         {"t":1741.3,"vi":"Ta làm thêm bài kiểu đề về vòng đời và kiểm thử."}
       ]
     },
-    "csi106-8-1-software-engineering": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/08-cong-nghe-phan-mem/08-02-cong-nghe-phan-mem-0b88ca5f.mp4","durationSec":564.85,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-8-1-software-engineering": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/08-cong-nghe-phan-mem/08-02-cong-nghe-phan-mem-0b88ca5f.mp4","durationSec":564.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a6bd89d13c0566f8","etag":"fdbd68504e5a0c701ead8f3b45aec589","kichThuoc":43829516,"giay":570,"goc":1794940243803,"noiDung":"2ffc669449956155"},
       "parts": [
         {"t":0,"den":174.54,"ten":"Mở đầu · bài này học gì"},
         {"t":174.54,"den":265.2,"ten":"Chạy thật với thiết kế tốt"},
@@ -6501,7 +6501,7 @@
         {"t":556.49,"vi":"Bài sau, 9.0a: sang khu tổ chức dữ liệu, bắt đầu với mảng và bản ghi."}
       ]
     },
-    "csi106-9-0a-slides-mang-record": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/09-cau-truc-du-lieu/09-01-slide-mang-record-68019d2d.mp4","durationSec":1372.86,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-9-0a-slides-mang-record": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/09-cau-truc-du-lieu/09-01-slide-mang-record-68019d2d.mp4","durationSec":1372.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c560ef2667d9ffcb","etag":"9e0b21c743ab2a884ffaee53dfdeb463","kichThuoc":131889414,"giay":1378,"goc":1794949860394,"noiDung":"bcb9b4f7c3bbb8dc"},
       "parts": [
         {"t":0,"den":181.7,"ten":"Mở đầu · bài này học gì"},
         {"t":181.7,"den":296.17,"ten":"Cả mảng có một tên, scores"},
@@ -6763,7 +6763,7 @@
         {"t":1362.7,"vi":"Bài sau, 9.0b: chèn, xoá trên danh sách liên kết, rồi stack, queue, cây và đồ thị."}
       ]
     },
-    "csi106-9-0b-slides-danh-sach-lien-ket-stack-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/09-cau-truc-du-lieu/09-02-slide-stack-queue-cay-do-thi-70dfe90f.mp4","durationSec":1564.75,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-9-0b-slides-danh-sach-lien-ket-stack-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/09-cau-truc-du-lieu/09-02-slide-stack-queue-cay-do-thi-70dfe90f.mp4","durationSec":1564.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7ce5c7d09c0ac85a","etag":"1479ef8c74fff94ccff5c62d2715bc67","kichThuoc":144095721,"giay":1570,"goc":1794951173961,"noiDung":"7738b79bbdfb9338"},
       "parts": [
         {"t":0,"den":181.31,"ten":"Mở đầu · bài này học gì"},
         {"t":181.31,"den":272.72,"ten":"Xoá nút là ảnh soi gương"},
@@ -7053,7 +7053,7 @@
         {"t":1557.86,"vi":"Muốn đi sâu, xem môn CSD201 trên cuongthai.com nhé."}
       ]
     },
-    "csi106-9-1-data-structures": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/09-cau-truc-du-lieu/09-03-cau-truc-du-lieu-adt-ada362f1.mp4","durationSec":538.66,"nguonCau":"srt","nguonPhan":"cau",
+    "csi106-9-1-data-structures": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/09-cau-truc-du-lieu/09-03-cau-truc-du-lieu-adt-ada362f1.mp4","durationSec":538.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e2eab5561f601821","etag":"c5fe3c13abf5b2f6f9d45431bb2777c1","kichThuoc":43826370,"giay":544,"goc":1794946231789,"noiDung":"b3fe3f02d66481d8"},
       "parts": [
         {"t":0,"den":142.71,"ten":"Mở đầu · bài này học gì"},
         {"t":142.71,"den":248.49,"ten":"Chạy thật: một trình soạn chữ tí hon…"},

@@ -5399,7 +5399,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$\\ln$ requires a strictly positive argument: $3x+6\\gt0\\Rightarrow x\\gt-2$, i.e. $(-2,\\infty)$ — (iii). (The endpoint $-2$ is excluded because $\\ln0$ is undefined.)</div><div class=\"ml-vi\">Hàm $\\ln$ đòi hỏi biểu thức bên trong dương thực sự: $3x+6\\gt0\\Rightarrow x\\gt-2$, tức $(-2,\\infty)$ — (iii). (Loại điểm $-2$ vì $\\ln0$ không xác định.)</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q1.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q48.png"
         },
         {
           "kind": "MCQ",
@@ -5426,7 +5426,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Both points have the same $y$-coordinate, so the line is horizontal: $y=4$ (slope $0$).</div><div class=\"ml-vi\">Hai điểm có cùng tung độ nên đường thẳng nằm ngang: $y=4$ (hệ số góc bằng $0$).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q2.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q47.png"
         },
         {
           "kind": "MCQ",
@@ -5456,7 +5456,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Both functions are continuous at $x=\\pi$: $5\\cos2\\pi+16\\tan\\pi=5(1)+16(0)=5$.</div><div class=\"ml-vi\">Cả hai hàm đều liên tục tại $x=\\pi$: $5\\cos2\\pi+16\\tan\\pi=5(1)+16(0)=5$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q3.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q49.png"
         },
         {
           "kind": "MCQ",
@@ -5486,7 +5486,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">At $x=0$: the left limit is $\\sqrt{0}=0$ but $f(0)=3$ — a jump. At $x=3$: both one-sided limits are $0$, yet $f(3)$ is not defined by any branch — a removable discontinuity. So $f$ is discontinuous at $0$ and $3$.</div><div class=\"ml-vi\">Tại $x=0$: giới hạn trái là $\\sqrt{0}=0$ nhưng $f(0)=3$ — bước nhảy. Tại $x=3$: cả hai giới hạn một phía đều bằng $0$, nhưng $f(3)$ không được định nghĩa ở nhánh nào — gián đoạn khử được. Vậy $f$ gián đoạn tại $0$ và $3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q4.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q50.png"
         },
         {
           "kind": "MCQ",
@@ -5513,7 +5513,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$f(x+h)-f(x)=-(2xh+h^2)+3h$, so dividing by $h$ gives $-2x-h+3$.</div><div class=\"ml-vi\">$f(x+h)-f(x)=-(2xh+h^2)+3h$, chia cho $h$ được $-2x-h+3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q5.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q1.png"
         },
         {
           "kind": "MCQ",
@@ -5540,7 +5540,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">Quotient rule: $y'=\\dfrac{5(9x-2)-9(5x+7)}{(9x-2)^2}=\\dfrac{-73}{(9x-2)^2}$. At $x=1$ the denominator is $49$, so $y'(1)=-\\dfrac{73}{49}$.</div><div class=\"ml-vi\">Quy tắc thương: $y'=\\dfrac{5(9x-2)-9(5x+7)}{(9x-2)^2}=\\dfrac{-73}{(9x-2)^2}$. Tại $x=1$ mẫu bằng $49$, nên $y'(1)=-\\dfrac{73}{49}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q6.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q3.png"
         },
         {
           "kind": "MCQ",
@@ -5567,7 +5567,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Ground: $576-16t^2=0\\Rightarrow t^2=36\\Rightarrow t=6$ s. Velocity $v(t)=s'(t)=-32t$, so $v(6)=-192$ m/s (negative because the ball moves downward).</div><div class=\"ml-vi\">Chạm đất: $576-16t^2=0\\Rightarrow t^2=36\\Rightarrow t=6$ giây. Vận tốc $v(t)=s'(t)=-32t$, nên $v(6)=-192$ m/s (âm vì bóng đi xuống).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q7.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q2.png"
         },
         {
           "kind": "MCQ",
@@ -5594,7 +5594,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$y'=-2x(x^2-1)^{-2}$ and $y''=-2(x^2-1)^{-2}+8x^2(x^2-1)^{-3}$. At $x=2$ ($x^2-1=3$): $-\\dfrac{2}{9}+\\dfrac{32}{27}=\\dfrac{-6+32}{27}=\\dfrac{26}{27}$.</div><div class=\"ml-vi\">$y'=-2x(x^2-1)^{-2}$ và $y''=-2(x^2-1)^{-2}+8x^2(x^2-1)^{-3}$. Tại $x=2$ ($x^2-1=3$): $-\\dfrac{2}{9}+\\dfrac{32}{27}=\\dfrac{-6+32}{27}=\\dfrac{26}{27}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q8.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q5.png"
         },
         {
           "kind": "MCQ",
@@ -5621,7 +5621,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$4x^3y^4+4x^4y^3y'=0\\Rightarrow y'=-\\dfrac{y}{x}$. At $(2,1)$: $y'=-\\dfrac12$.</div><div class=\"ml-vi\">$4x^3y^4+4x^4y^3y'=0\\Rightarrow y'=-\\dfrac{y}{x}$. Tại $(2,1)$: $y'=-\\dfrac12$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q9.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q4.png"
         },
         {
           "kind": "MCQ",
@@ -5648,7 +5648,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">At $z=\\sqrt2$: $4y^2=36-18=18\\Rightarrow y=\\pm\\dfrac{3}{\\sqrt2}$. Differentiating, $8y\\dfrac{dy}{dt}+18z\\dfrac{dz}{dt}=0\\Rightarrow\\dfrac{dy}{dt}=-\\dfrac{18\\sqrt2\\cdot4}{8y}=\\mp6$ — magnitude $\\pm6$, i.e. (iv).</div><div class=\"ml-vi\">Tại $z=\\sqrt2$: $4y^2=36-18=18\\Rightarrow y=\\pm\\dfrac{3}{\\sqrt2}$. Đạo hàm: $8y\\dfrac{dy}{dt}+18z\\dfrac{dz}{dt}=0\\Rightarrow\\dfrac{dy}{dt}=-\\dfrac{18\\sqrt2\\cdot4}{8y}=\\mp6$ — độ lớn $\\pm6$, tức (iv).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q10.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q6.png"
         },
         {
           "kind": "MCQ",
@@ -5672,7 +5672,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Split at $x=\\pi$ where $\\sin x$ changes sign. $\\displaystyle\\int_{\\pi/2}^{\\pi}\\sin x\\,dx=1$ and $\\left|\\displaystyle\\int_{\\pi}^{4\\pi/3}\\sin x\\,dx\\right|=\\left|-\\cos\\dfrac{4\\pi}{3}+\\cos\\pi\\right|=0.5$. Total area $=1+0.5=1.5$.</div><div class=\"ml-vi\">Chia tại $x=\\pi$ nơi $\\sin x$ đổi dấu. $\\displaystyle\\int_{\\pi/2}^{\\pi}\\sin x\\,dx=1$ và $\\left|\\displaystyle\\int_{\\pi}^{4\\pi/3}\\sin x\\,dx\\right|=\\left|-\\cos\\dfrac{4\\pi}{3}+\\cos\\pi\\right|=0.5$. Tổng diện tích $=1+0.5=1.5$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q11.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q7.png"
         },
         {
           "kind": "MCQ",
@@ -5699,7 +5699,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=3x^2-6x=3x(x-2)$, critical points $x=0,2$. Values: $f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(3)=1$. So the maximum is $1$ and the minimum is $-3$.</div><div class=\"ml-vi\">$f'(x)=3x^2-6x=3x(x-2)$, điểm tới hạn $x=0,2$. Giá trị: $f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(3)=1$. Vậy GTLN là $1$ và GTNN là $-3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q12.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q8.png"
         },
         {
           "kind": "MCQ",
@@ -5726,7 +5726,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$f'(x)=6x^2-6x-12=6(x-2)(x+1)\\gt0$ exactly when $x\\lt-1$ or $x\\gt2$.</div><div class=\"ml-vi\">$f'(x)=6x^2-6x-12=6(x-2)(x+1)\\gt0$ đúng khi $x\\lt-1$ hoặc $x\\gt2$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q13.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q9.png"
         },
         {
           "kind": "MCQ",
@@ -5753,7 +5753,7 @@ export default {
             4
           ],
           "explanation": "<div class=\"ml-en\">Divide numerator and denominator by $x\\gt0$: $\\dfrac{\\sqrt{4+1/x^2}}{3-5/x}\\to\\dfrac{2}{3}$.</div><div class=\"ml-vi\">Chia tử và mẫu cho $x\\gt0$: $\\dfrac{\\sqrt{4+1/x^2}}{3-5/x}\\to\\dfrac{2}{3}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q14.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q10.png"
         },
         {
           "kind": "MCQ",
@@ -5780,7 +5780,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">With base $x$ and height $h=\\dfrac{8}{x^2}$, the surface area is $S=x^2+4xh=x^2+\\dfrac{32}{x}$. Then $S'=2x-\\dfrac{32}{x^2}=0\\Rightarrow x^3=16\\Rightarrow x=\\sqrt[3]{16}=2\\sqrt[3]{2}$ — (iii).</div><div class=\"ml-vi\">Với cạnh đáy $x$ và chiều cao $h=\\dfrac{8}{x^2}$, diện tích bề mặt là $S=x^2+4xh=x^2+\\dfrac{32}{x}$. Khi đó $S'=2x-\\dfrac{32}{x^2}=0\\Rightarrow x^3=16\\Rightarrow x=\\sqrt[3]{16}=2\\sqrt[3]{2}$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q15.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q11.png"
         },
         {
           "kind": "MCQ",
@@ -5807,7 +5807,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$f(x)=\\ln(x^2+4)-2x$, $f'(x)=\\dfrac{2x}{x^2+4}-2$. $f(2)=\\ln8-4=-1.92056$, $f'(2)=-1.5\\Rightarrow x_2=0.71963$. Then $f(x_2)=0.06878$, $f'(x_2)=-1.68143\\Rightarrow x_3\\approx0.76054$.</div><div class=\"ml-vi\">$f(x)=\\ln(x^2+4)-2x$, $f'(x)=\\dfrac{2x}{x^2+4}-2$. $f(2)=\\ln8-4=-1.92056$, $f'(2)=-1.5\\Rightarrow x_2=0.71963$. Tiếp: $f(x_2)=0.06878$, $f'(x_2)=-1.68143\\Rightarrow x_3\\approx0.76054$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q16.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q12.png"
         },
         {
           "kind": "MCQ",
@@ -5837,7 +5837,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">$\\Delta x=0.5$ and the left endpoints are $0,\\,0.5,\\,1,\\,1.5$: $0.5\\left(1+\\sqrt2+2+2\\sqrt2\\right)=0.5(7.2426)\\approx3.62$.</div><div class=\"ml-vi\">$\\Delta x=0.5$ và các điểm mút trái là $0,\\,0.5,\\,1,\\,1.5$: $0.5\\left(1+\\sqrt2+2+2\\sqrt2\\right)=0.5(7.2426)\\approx3.62$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q17.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q13.png"
         },
         {
           "kind": "MCQ",
@@ -5864,7 +5864,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Swapping the limits changes the sign: $\\displaystyle\\int_6^4 f=-\\displaystyle\\int_4^6 f=-\\dfrac{6}{57}$.</div><div class=\"ml-vi\">Đổi cận thì đổi dấu: $\\displaystyle\\int_6^4 f=-\\displaystyle\\int_4^6 f=-\\dfrac{6}{57}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q18.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q14.png"
         },
         {
           "kind": "MCQ",
@@ -5891,7 +5891,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">By the Fundamental Theorem plus the chain rule: $g'(x)=f(\\sin x)\\cdot(\\sin x)'=\\dfrac{\\sin^5x+4\\sin x}{e^{5\\sin x}}\\cos x$ — (iii).</div><div class=\"ml-vi\">Theo định lý cơ bản kết hợp quy tắc dây chuyền: $g'(x)=f(\\sin x)\\cdot(\\sin x)'=\\dfrac{\\sin^5x+4\\sin x}{e^{5\\sin x}}\\cos x$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q19.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q15.png"
         },
         {
           "kind": "MCQ",
@@ -5921,7 +5921,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$f_{avg}=\\dfrac{1}{3}\\displaystyle\\int_0^3(x^2-1)dx=\\dfrac13\\left[\\dfrac{x^3}{3}-x\\right]_0^3=\\dfrac13(9-3)=2$.</div><div class=\"ml-vi\">$f_{tb}=\\dfrac{1}{3}\\displaystyle\\int_0^3(x^2-1)dx=\\dfrac13\\left[\\dfrac{x^3}{3}-x\\right]_0^3=\\dfrac13(9-3)=2$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q20.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q16.png"
         },
         {
           "kind": "MCQ",
@@ -5948,7 +5948,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">$\\displaystyle\\int8(y-9)^{-3}dy=8\\cdot\\dfrac{(y-9)^{-2}}{-2}+C=-\\dfrac{4}{(y-9)^2}+C$ — (i).</div><div class=\"ml-vi\">$\\displaystyle\\int8(y-9)^{-3}dy=8\\cdot\\dfrac{(y-9)^{-2}}{-2}+C=-\\dfrac{4}{(y-9)^2}+C$ — (i).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q21.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q17.png"
         },
         {
           "kind": "MCQ",
@@ -5975,7 +5975,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">Two integrations by parts give $\\displaystyle\\int x^2e^{-2x}dx=e^{-2x}\\!\\left(-\\dfrac{x^2}{2}-\\dfrac{x}{2}-\\dfrac14\\right)+C$; multiplying by 4: $-e^{-2x}(2x^2+2x+1)+C$ — (iv). (Check by differentiating.)</div><div class=\"ml-vi\">Tích phân từng phần hai lần cho $\\displaystyle\\int x^2e^{-2x}dx=e^{-2x}\\!\\left(-\\dfrac{x^2}{2}-\\dfrac{x}{2}-\\dfrac14\\right)+C$; nhân 4: $-e^{-2x}(2x^2+2x+1)+C$ — (iv). (Kiểm tra bằng cách đạo hàm.)</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q22.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q19.png"
         },
         {
           "kind": "MCQ",
@@ -5999,7 +5999,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">Simpson's rule pairs consecutive subintervals into parabolic arcs, so $n$ must be even.</div><div class=\"ml-vi\">Quy tắc Simpson ghép từng cặp khoảng liên tiếp thành cung parabol, nên $n$ phải chẵn.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q23.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q18.png"
         },
         {
           "kind": "MCQ",
@@ -6023,7 +6023,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">(i) and (ii) are $p$-integrals with $p=2$ and $p=\\dfrac32$, both $\\gt1$, hence convergent. (iii) splits as $\\displaystyle\\int_1^\\infty\\dfrac{dx}{x}+\\displaystyle\\int_1^\\infty e^{-2x}dx$; the first piece is the harmonic ($p=1$) integral, which diverges.</div><div class=\"ml-vi\">(i) và (ii) là tích phân dạng $p$ với $p=2$ và $p=\\dfrac32$, đều $\\gt1$ nên hội tụ. (iii) tách thành $\\displaystyle\\int_1^\\infty\\dfrac{dx}{x}+\\displaystyle\\int_1^\\infty e^{-2x}dx$; phần đầu là tích phân điều hoà ($p=1$) nên phân kỳ.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q24.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q21.png"
         },
         {
           "kind": "MCQ",
@@ -6050,7 +6050,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">In reduced form every pivot must be the only nonzero entry in its column. Only (ii) satisfies this; (i), (iii) and (iv) still have nonzero entries above a pivot.</div><div class=\"ml-vi\">Ở dạng rút gọn, mỗi phần tử trụ phải là phần tử khác 0 duy nhất trong cột của nó. Chỉ (ii) thoả; (i), (iii) và (iv) vẫn còn số khác 0 phía trên một trụ.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q25.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q20.png"
         },
         {
           "kind": "MCQ",
@@ -6080,7 +6080,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Subtracting the first equation from the second gives $y=\\dfrac12$, hence $x-z=\\dfrac32$. The third equation reads $-(x-z)+3y=m$, i.e. $-\\dfrac32+\\dfrac32=m\\Rightarrow m=0$. So the system is consistent only for $m=0$ and has no solution for every other $m$.</div><div class=\"ml-vi\">Lấy phương trình thứ hai trừ phương trình đầu được $y=\\dfrac12$, suy ra $x-z=\\dfrac32$. Phương trình thứ ba là $-(x-z)+3y=m$, tức $-\\dfrac32+\\dfrac32=m\\Rightarrow m=0$. Vậy hệ chỉ tương thích khi $m=0$, và vô nghiệm với mọi $m$ khác.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q26.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q23.png"
         },
         {
           "kind": "MCQ",
@@ -6110,7 +6110,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Equation 2 minus equation 1 gives $y-z=1$. Equation 3 minus twice equation 1 gives $-y+4z=-1$. Adding: $3z=0\\Rightarrow z=0$.</div><div class=\"ml-vi\">Phương trình 2 trừ phương trình 1 được $y-z=1$. Phương trình 3 trừ 2 lần phương trình 1 được $-y+4z=-1$. Cộng lại: $3z=0\\Rightarrow z=0$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q27.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q24.png"
         },
         {
           "kind": "MCQ",
@@ -6137,7 +6137,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Note $z=2x$, so $\\operatorname{span}\\{x,y,z\\}=\\operatorname{span}\\{x,y\\}$. Solving $ax+by=v$: the third coordinate gives $2a=6\\Rightarrow a=3$, the first gives $b=-2$, but then the second is $3+6(-2)=-9\\neq9$. No combination exists.</div><div class=\"ml-vi\">Chú ý $z=2x$ nên $\\operatorname{span}\\{x,y,z\\}=\\operatorname{span}\\{x,y\\}$. Giải $ax+by=v$: toạ độ thứ ba cho $2a=6\\Rightarrow a=3$, toạ độ đầu cho $b=-2$, nhưng khi đó toạ độ thứ hai là $3+6(-2)=-9\\neq9$. Vậy không tồn tại tổ hợp.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q28.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q22.png"
         },
         {
           "kind": "MCQ",
@@ -6161,7 +6161,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">Write $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$; then $3A-2A^{T}=\\begin{bmatrix}a&3b-2c\\\\3c-2b&d\\end{bmatrix}$. Matching: $a=2$, $d=0$, $3b-2c=4$, $3c-2b=-1\\Rightarrow b=2,\\ c=1$ — (ii).</div><div class=\"ml-vi\">Viết $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$; khi đó $3A-2A^{T}=\\begin{bmatrix}a&3b-2c\\\\3c-2b&d\\end{bmatrix}$. Đồng nhất: $a=2$, $d=0$, $3b-2c=4$, $3c-2b=-1\\Rightarrow b=2,\\ c=1$ — (ii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q29.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q25.png"
         },
         {
           "kind": "MCQ",
@@ -6185,7 +6185,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">(i) is false — a singular $A\\neq0$ has nonzero null vectors, e.g. $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$, $x=(0,1)$. (ii) is true by linearity: $Ax_1-Ax_2=b-b=0$.</div><div class=\"ml-vi\">(i) sai — ma trận suy biến $A\\neq0$ vẫn có vectơ khác 0 trong hạt nhân, ví dụ $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$, $x=(0,1)$. (ii) đúng theo tính tuyến tính: $Ax_1-Ax_2=b-b=0$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q30.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q26.png"
         },
         {
           "kind": "MCQ",
@@ -6209,7 +6209,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">By induction $A^{n}=\\begin{bmatrix}1&n\\\\0&1\\end{bmatrix}$ (a shear composes additively), so $A^{10}=\\begin{bmatrix}1&10\\\\0&1\\end{bmatrix}$ — (i).</div><div class=\"ml-vi\">Bằng quy nạp, $A^{n}=\\begin{bmatrix}1&n\\\\0&1\\end{bmatrix}$ (phép trượt cộng dồn), nên $A^{10}=\\begin{bmatrix}1&10\\\\0&1\\end{bmatrix}$ — (i).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q31.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q27.png"
         },
         {
           "kind": "MCQ",
@@ -6236,7 +6236,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">The coefficient matrix has $\\det=15-16=-1$, so its inverse is $-\\begin{bmatrix}5&-4\\\\-4&3\\end{bmatrix}=\\begin{bmatrix}-5&4\\\\4&-3\\end{bmatrix}$, giving $x=-5a+4b$, $y=4a-3b$ — (ii).</div><div class=\"ml-vi\">Ma trận hệ số có $\\det=15-16=-1$ nên nghịch đảo là $-\\begin{bmatrix}5&-4\\\\-4&3\\end{bmatrix}=\\begin{bmatrix}-5&4\\\\4&-3\\end{bmatrix}$, cho $x=-5a+4b$, $y=4a-3b$ — (ii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q32.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q28.png"
         },
         {
           "kind": "MCQ",
@@ -6263,7 +6263,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$(1,0)=(2,1)-(1,1)$, so by linearity $T(1,0)=(4,3)-(2,3)=(2,0)$.</div><div class=\"ml-vi\">$(1,0)=(2,1)-(1,1)$ nên theo tính tuyến tính $T(1,0)=(4,3)-(2,3)=(2,0)$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q33.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q29.png"
         },
         {
           "kind": "MCQ",
@@ -6290,7 +6290,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Rotation by $\\pi/2$ sends $(x,y)\\mapsto(-y,x)$; reflecting in $y=x$ swaps coordinates: $(-y,x)\\mapsto(x,-y)$. That is exactly reflection in the $x$-axis.</div><div class=\"ml-vi\">Phép quay $\\pi/2$ biến $(x,y)\\mapsto(-y,x)$; đối xứng qua $y=x$ hoán vị hai toạ độ: $(-y,x)\\mapsto(x,-y)$. Đó chính là phép đối xứng qua trục $Ox$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q34.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q30.png"
         },
         {
           "kind": "MCQ",
@@ -6317,7 +6317,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">(i) $\\det(-A)=(-1)^3\\det A=-\\det A$ for $n=3$ — true. (ii) Two equal rows always force $\\det=0$ — true. (iii) is false: e.g. $\\begin{bmatrix}1&2&3\\\\2&4&6\\\\0&0&1\\end{bmatrix}$ has $\\det=0$ with no two equal rows.</div><div class=\"ml-vi\">(i) $\\det(-A)=(-1)^3\\det A=-\\det A$ với $n=3$ — đúng. (ii) Hai hàng bằng nhau luôn khiến $\\det=0$ — đúng. (iii) sai: ví dụ $\\begin{bmatrix}1&2&3\\\\2&4&6\\\\0&0&1\\end{bmatrix}$ có $\\det=0$ nhưng không có hai hàng bằng nhau.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q35.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q31.png"
         },
         {
           "kind": "MCQ",
@@ -6344,7 +6344,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">The second factor has identical first and third columns, so its determinant is $0$. Then $\\det A=\\det(\\text{first})\\cdot0=0$ for every $m$, and $A$ is never invertible.</div><div class=\"ml-vi\">Thừa số thứ hai có cột 1 và cột 3 giống hệt nhau nên định thức bằng $0$. Do đó $\\det A=\\det(\\text{thừa số đầu})\\cdot0=0$ với mọi $m$, và $A$ không bao giờ khả nghịch.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q36.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q32.png"
         },
         {
           "kind": "MCQ",
@@ -6368,7 +6368,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$\\det(AA^{T})=(\\det A)^2$ and $\\det(3I)=3^3=27$, so $(\\det A)^2=27\\Rightarrow\\det A=\\pm3\\sqrt3$ — (iii).</div><div class=\"ml-vi\">$\\det(AA^{T})=(\\det A)^2$ và $\\det(3I)=3^3=27$, nên $(\\det A)^2=27\\Rightarrow\\det A=\\pm3\\sqrt3$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q37.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q33.png"
         },
         {
           "kind": "MCQ",
@@ -6392,7 +6392,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$\\det(A-4I)=13\\neq0$ and $\\det(A-5I)=26\\neq0$, so neither 4 nor 5 is an eigenvalue. (The characteristic polynomial is $-\\lambda^3+12\\lambda^2-34\\lambda+21$, whose roots are $3$ and $\\dfrac{9\\pm\\sqrt{53}}{2}$.)</div><div class=\"ml-vi\">$\\det(A-4I)=13\\neq0$ và $\\det(A-5I)=26\\neq0$ nên cả 4 lẫn 5 đều không phải trị riêng. (Đa thức đặc trưng là $-\\lambda^3+12\\lambda^2-34\\lambda+21$, nghiệm là $3$ và $\\dfrac{9\\pm\\sqrt{53}}{2}$.)</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q38.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q34.png"
         },
         {
           "kind": "MCQ",
@@ -6416,7 +6416,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Expanding along the first column, $c(x)=(x-1)\\left[(x-2)(x-1)+1\\right]=(x-1)(x^2-3x+3)$ — (iii).</div><div class=\"ml-vi\">Khai triển theo cột đầu: $c(x)=(x-1)\\left[(x-2)(x-1)+1\\right]=(x-1)(x^2-3x+3)$ — (iii).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q39.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q35.png"
         },
         {
           "kind": "MCQ",
@@ -6440,7 +6440,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">For $Q$: $x=3\\Rightarrow t=1$, and then $y=-1+2=1$ ✓, $z=1+3=4$ ✓. For $P$: $t=-1$ gives $y=-3\\neq2$. For $R$: $t=0$ gives $y=-1\\neq1$. Only $Q$ lies on the line.</div><div class=\"ml-vi\">Với $Q$: $x=3\\Rightarrow t=1$, khi đó $y=-1+2=1$ ✓, $z=1+3=4$ ✓. Với $P$: $t=-1$ cho $y=-3\\neq2$. Với $R$: $t=0$ cho $y=-1\\neq1$. Chỉ $Q$ nằm trên đường thẳng.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q40.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q36.png"
         },
         {
           "kind": "MCQ",
@@ -6464,7 +6464,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$\\operatorname{proj}_{\\vec v}\\vec u=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec v\\|^2}\\vec v=\\dfrac{3}{5}(0,2,1)=\\left(0,\\dfrac65,\\dfrac35\\right)$; the second coordinate is $\\dfrac65$.</div><div class=\"ml-vi\">$\\operatorname{proj}_{\\vec v}\\vec u=\\dfrac{\\vec u\\cdot\\vec v}{\\|\\vec v\\|^2}\\vec v=\\dfrac{3}{5}(0,2,1)=\\left(0,\\dfrac65,\\dfrac35\\right)$; toạ độ thứ hai là $\\dfrac65$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q41.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q38.png"
         },
         {
           "kind": "MCQ",
@@ -6488,7 +6488,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">A point of the given line is $P=(1+2t,2-3t,t)$ with direction $d=(2,-3,1)$. Perpendicularity means $\\overrightarrow{OP}\\cdot d=0$: $2(1+2t)-3(2-3t)+t=14t-4=0\\Rightarrow t=\\dfrac27$, giving $\\overrightarrow{OP}=\\left(\\dfrac{11}{7},\\dfrac87,\\dfrac27\\right)\\parallel(11,8,2)$.</div><div class=\"ml-vi\">Một điểm trên đường thẳng đã cho là $P=(1+2t,2-3t,t)$ với vectơ chỉ phương $d=(2,-3,1)$. Điều kiện vuông góc: $\\overrightarrow{OP}\\cdot d=0$: $2(1+2t)-3(2-3t)+t=14t-4=0\\Rightarrow t=\\dfrac27$, cho $\\overrightarrow{OP}=\\left(\\dfrac{11}{7},\\dfrac87,\\dfrac27\\right)\\parallel(11,8,2)$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q42.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q37.png"
         },
         {
           "kind": "MCQ",
@@ -6515,7 +6515,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">The matrix of $T$ is $M=\\begin{bmatrix}2&1&0\\\\2&-1&0\\\\1&0&1\\end{bmatrix}$ with $\\det M=-4$. The original parallelepiped has volume $\\left|\\det[u\\ v\\ w]\\right|=2$, and a linear map scales volume by $|\\det M|$: $4\\times2=8$.</div><div class=\"ml-vi\">Ma trận của $T$ là $M=\\begin{bmatrix}2&1&0\\\\2&-1&0\\\\1&0&1\\end{bmatrix}$ với $\\det M=-4$. Khối hộp ban đầu có thể tích $\\left|\\det[u\\ v\\ w]\\right|=2$, và ánh xạ tuyến tính nhân thể tích với $|\\det M|$: $4\\times2=8$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q43.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q39.png"
         },
         {
           "kind": "MCQ",
@@ -6542,7 +6542,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">The matrix is $\\dfrac{1}{34}\\begin{bmatrix}25&15\\\\15&9\\end{bmatrix}$ with trace $1$ and determinant $0$ — the signature of a projection (a reflection would have trace $0$, determinant $-1$). Its image is spanned by $(5,3)$, the line $y=\\dfrac{3}{5}x$, i.e. $3x-5y=0$.</div><div class=\"ml-vi\">Ma trận là $\\dfrac{1}{34}\\begin{bmatrix}25&15\\\\15&9\\end{bmatrix}$ với vết bằng $1$ và định thức bằng $0$ — đặc trưng của phép chiếu (phép đối xứng sẽ có vết $0$, định thức $-1$). Ảnh của nó sinh bởi $(5,3)$, tức đường thẳng $y=\\dfrac{3}{5}x$, hay $3x-5y=0$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q44.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q40.png"
         },
         {
           "kind": "MCQ",
@@ -6569,7 +6569,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Write $(1,2,t)=a(1,3,4)+b(0,2,2)$. The first coordinate gives $a=1$; the second gives $3+2b=2\\Rightarrow b=-\\dfrac12$; then $t=4+2\\!\\left(-\\dfrac12\\right)=3$.</div><div class=\"ml-vi\">Viết $(1,2,t)=a(1,3,4)+b(0,2,2)$. Toạ độ đầu cho $a=1$; toạ độ thứ hai cho $3+2b=2\\Rightarrow b=-\\dfrac12$; suy ra $t=4+2\\!\\left(-\\dfrac12\\right)=3$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q45.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q41.png"
         },
         {
           "kind": "MCQ",
@@ -6596,7 +6596,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">From the first coordinate $a=1$; the third gives $2+b=3\\Rightarrow b=1$. But then the fourth coordinate is $1-2=-1\\neq4$, so no combination works for any $t$.</div><div class=\"ml-vi\">Từ toạ độ đầu, $a=1$; toạ độ thứ ba cho $2+b=3\\Rightarrow b=1$. Nhưng khi đó toạ độ thứ tư là $1-2=-1\\neq4$, nên không có $t$ nào thoả.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q46.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q42.png"
         },
         {
           "kind": "MCQ",
@@ -6620,7 +6620,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$[a,b,a-b]=a[1,0,1]+b[0,1,-1]$, and those two vectors are independent, so (i) is a basis ($\\dim U=2$). (ii) is too small; (iii) is dependent (its second vector is $-1$ times the first).</div><div class=\"ml-vi\">$[a,b,a-b]=a[1,0,1]+b[0,1,-1]$, và hai vectơ này độc lập nên (i) là cơ sở ($\\dim U=2$). (ii) quá ít; (iii) phụ thuộc (vectơ thứ hai bằng $-1$ lần vectơ đầu).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q47.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q43.png"
         },
         {
           "kind": "MCQ",
@@ -6644,7 +6644,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">(i) is obtained from $\\{u,v,w\\}$ by an elementary operation ($v\\mapsto v-w$), which preserves independence. (ii) is dependent: $(u-v)+(u+v)=2u$, so the four vectors satisfy a nontrivial relation.</div><div class=\"ml-vi\">(i) nhận được từ $\\{u,v,w\\}$ bằng một phép biến đổi sơ cấp ($v\\mapsto v-w$), bảo toàn tính độc lập. (ii) phụ thuộc: $(u-v)+(u+v)=2u$, nên bốn vectơ có một hệ thức không tầm thường.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q48.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q44.png"
         },
         {
           "kind": "MCQ",
@@ -6668,7 +6668,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Orthogonality with $[-2,1,0]$ gives $-2+a=0\\Rightarrow a=2$; with $[1,2,3]$: $1+2a+3b=0\\Rightarrow b=-\\dfrac53$. Hence $a-b=2+\\dfrac53=\\dfrac{11}{3}$.</div><div class=\"ml-vi\">Trực giao với $[-2,1,0]$ cho $-2+a=0\\Rightarrow a=2$; với $[1,2,3]$: $1+2a+3b=0\\Rightarrow b=-\\dfrac53$. Vậy $a-b=2+\\dfrac53=\\dfrac{11}{3}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q49.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q45.png"
         },
         {
           "kind": "MCQ",
@@ -6695,7 +6695,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">Rank–nullity for a matrix with 5 columns: $\\operatorname{rank}+\\dim\\operatorname{Null}=5\\Rightarrow\\operatorname{rank}=5-4=1$.</div><div class=\"ml-vi\">Định lý hạng–số khuyết với ma trận 5 cột: $\\operatorname{rank}+\\dim\\operatorname{Null}=5\\Rightarrow\\operatorname{rank}=5-4=1$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q50.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D5/q46.png"
         }
       ]
     },

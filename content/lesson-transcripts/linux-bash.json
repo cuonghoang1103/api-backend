@@ -2,7 +2,7 @@
   "courseSlug": "linux-bash",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "lnx-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-03-slide-muc-0-abee80a9.mp4","durationSec":1999.47,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-03-slide-muc-0-abee80a9.mp4","durationSec":1999.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fe4232fe061ffd61","etag":"a8cab3cc320fa8a37ec7f000511d4bb0","kichThuoc":325372380,"giay":2005,"goc":1795526502507,"noiDung":"1a6e6a30d49bc483"},
       "parts": [
         {"t":0,"den":184.16,"ten":"Mở đầu · bài này học gì"},
         {"t":184.16,"den":363.75,"ten":"Năm 1983, Stallman khởi động dự án GNU"},
@@ -347,7 +347,7 @@
         {"t":1990.83,"vi":"Bài kế là 0.1: khoá này cho ai, và lộ trình toàn khoá. Hẹn gặp bạn."}
       ]
     },
-    "lnx-0-1-gioi-thieu-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-04-gioi-thieu-lo-trinh-4b02e97f.mp4","durationSec":737.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-0-1-gioi-thieu-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-04-gioi-thieu-lo-trinh-4b02e97f.mp4","durationSec":737.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8120d2a89b7b8fd5","etag":"55a195402481b7348c4d374d5ba06967","kichThuoc":80162871,"giay":743,"goc":1795531181844,"noiDung":"ee57d10a04f44359"},
       "parts": [
         {"t":0,"den":115.89,"ten":"Ôn nhanh · hôm nay · Vì sao giao diện chữ vẫn thắng"},
         {"t":115.89,"den":224.59,"ten":"Mô phỏng: một vòng lặp đổi đuôi · Chạy thật: từng mảnh một"},
@@ -436,7 +436,7 @@
         {"t":728.69,"vi":"Bài sau, bài 0.2: kernel, shell, terminal, ba thứ người ta hay lẫn."}
       ]
     },
-    "lnx-0-2-kernel-shell-terminal": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-05-kernel-shell-terminal-90e42b2b.mp4","durationSec":776.34,"nguonCau":"srt","nguonPhan":"canh",
+    "lnx-0-2-kernel-shell-terminal": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-05-kernel-shell-terminal-90e42b2b.mp4","durationSec":776.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"97180cf1a045c24f","etag":"f9c8af6495546d9ae56c148a019c934d","kichThuoc":90406901,"giay":782,"goc":1795524040735,"noiDung":"9a02a9f48a958b11"},
       "parts": [
         {"t":0,"den":93.23,"ten":"Ôn nhanh · hôm nay · Bốn lớp sau cửa sổ đen"},
         {"t":93.23,"den":218.57,"ten":"Chạy thật: lớp nào đang nói"},
@@ -557,7 +557,7 @@
         {"t":766.64,"vi":"Bài sau, bài 0.3: có một shell Linux thật trên mọi loại máy, Mac, Windows hay Docker."}
       ]
     },
-    "lnx-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-06-cai-dat-b78dd1ee.mp4","durationSec":945.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-06-cai-dat-b78dd1ee.mp4","durationSec":945.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e614db0d56021ae3","etag":"43445d79d3e490348ea9bdd39fea6406","kichThuoc":114754119,"giay":951,"goc":1795531826213,"noiDung":"4557b859aa0f2381"},
       "parts": [
         {"t":0,"den":86.74,"ten":"Ôn nhanh · hôm nay · Bốn đường có một shell Linux"},
         {"t":86.74,"den":212.24,"ten":"Windows: WSL2 · Mô phỏng: ranh giới /mnt/c"},
@@ -656,7 +656,7 @@
         {"t":938.99,"vi":"Bài sau, bài 0.4: bộ lệnh sinh tồn và cách học khoá này."}
       ]
     },
-    "lnx-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-07-cach-hoc-0d7e966f.mp4","durationSec":763.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-07-cach-hoc-0d7e966f.mp4","durationSec":763.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7b50968e78873e4a","etag":"7e2c432ac22a5053baefec97e05a468d","kichThuoc":88986936,"giay":769,"goc":1795531566291,"noiDung":"2db39a7b5006947f"},
       "parts": [
         {"t":0,"den":97.99,"ten":"Ôn nhanh · hôm nay · Sáu cách tra cứu"},
         {"t":97.99,"den":200.13,"ten":"Chạy thật: tìm một cờ · Tìm một cờ trong 10 giây"},
@@ -742,7 +742,7 @@
         {"t":755.49,"vi":"Bài sau mở Chương 1, bài 1.1: dấu nhắc, và ba lệnh đầu tiên của bạn."}
       ]
     },
-    "lnx-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-01-bat-dau-tai-day-262849a3.mp4","durationSec":1238.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-01-bat-dau-tai-day-262849a3.mp4","durationSec":1238.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ae3a2a06d8d0da2","etag":"9cf6e76e7d0b14349b1bc4729b2d6755","kichThuoc":132668360,"giay":1243,"goc":1795533596021,"noiDung":"02133cacb91ba396"},
       "parts": [
         {"t":0,"den":151.79,"ten":"Chào khoá học · Cái cửa sổ đen"},
         {"t":151.79,"den":283.26,"ten":"Shell là người phục vụ · Năm thứ hay bị gọi chung là Linux"},
@@ -876,7 +876,7 @@
         {"t":1227.62,"vi":"Bài sau, Bắt đầu tại đây phần hai: những sự cố thật vì không hiểu một dòng shell, và cách học không bỏ cuộc."}
       ]
     },
-    "lnx-0-6-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-02-bat-dau-khi-khong-co-b236d9bd.mp4","durationSec":1138.74,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-0-6-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/00-gioi-thieu-shell-cai-dat/00-02-bat-dau-khi-khong-co-b236d9bd.mp4","durationSec":1138.74,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"31ec842abb154abe","etag":"54dfb6d92e5f9bd2a2f7a5d0879095ae","kichThuoc":135827328,"giay":1144,"goc":1795532548257,"noiDung":"bd09d3bde8bfdeae"},
       "parts": [
         {"t":0,"den":92.83,"ten":"Ôn nhanh · hôm nay · Steam 2015: một biến rỗng"},
         {"t":92.83,"den":192.61,"ten":"Mô phỏng: shell viết lại dòng lệnh"},
@@ -1004,7 +1004,7 @@
         {"t":1128.21,"vi":"Bài sau, bài 0.1: khoá này dành cho ai, terminal giỏi hơn ở đâu, và bản đồ đầy đủ của 17 phần."}
       ]
     },
-    "lnx-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-01-slide-chuong-1-8061ab5c.mp4","durationSec":1895.41,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-01-slide-chuong-1-8061ab5c.mp4","durationSec":1895.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8b775dd28a5a3ee2","etag":"9fc9f6ed41b42e3a7674d648aacde397","kichThuoc":290486578,"giay":1901,"goc":1795550204810,"noiDung":"e79902fb356f80fc"},
       "parts": [
         {"t":0,"den":157.82,"ten":"Mở đầu · bài này học gì"},
         {"t":157.82,"den":335.21,"ten":"Chạy thật. bash cờ i c mở một…"},
@@ -1351,7 +1351,7 @@
         {"t":1891.92,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-1-1-dau-nhac-ba-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-02-dau-nhac-ba-lenh-3e7c56f7.mp4","durationSec":857.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-1-1-dau-nhac-ba-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-02-dau-nhac-ba-lenh-3e7c56f7.mp4","durationSec":857.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1184d1acb942e6c9","etag":"0c2df41f450009c19e8a0622165fbfca","kichThuoc":115827873,"giay":863,"goc":1795531991506,"noiDung":"a3ed7ca160458690"},
       "parts": [
         {"t":0,"den":106.44,"ten":"Ôn nhanh · hôm nay · Dấu nhắc là thanh trạng thái"},
         {"t":106.44,"den":210.05,"ten":"ls giấu tệp dấu chấm · cd di chuyển, cd - quay lại"},
@@ -1449,7 +1449,7 @@
         {"t":849.73,"vi":"Bài sau, bài 1.2: đường dẫn tuyệt đối, tương đối, và các lối tắt."}
       ]
     },
-    "lnx-1-2-duong-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-03-duong-dan-b8422be0.mp4","durationSec":691.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-1-2-duong-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-03-duong-dan-b8422be0.mp4","durationSec":691.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"15aee3d713e3e773","etag":"f164277c23d5ba16857236a18a39a4cf","kichThuoc":81845044,"giay":696,"goc":1795545402603,"noiDung":"0be6c73e5c866cfa"},
       "parts": [
         {"t":0,"den":79.95,"ten":"Ôn nhanh · hôm nay · Một cây, một gốc"},
         {"t":79.95,"den":170.74,"ten":"Mô phỏng: đi từ gốc hay từ chỗ đứng · Tuyệt đối và tương đối"},
@@ -1533,7 +1533,7 @@
         {"t":683.44,"vi":"Bài sau, bài 1.3: cây thư mục, mỗi thư mục gốc để làm gì."}
       ]
     },
-    "lnx-1-3-cay-thu-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-04-cay-thu-muc-bb99218e.mp4","durationSec":736.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-1-3-cay-thu-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-04-cay-thu-muc-bb99218e.mp4","durationSec":736.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0b7a0cc808ced2e7","etag":"f788257d4c2a4f589f227a8fd28a3f4d","kichThuoc":94137893,"giay":742,"goc":1795531503027,"noiDung":"9ac5bc214e2be28f"},
       "parts": [
         {"t":0,"den":79.96,"ten":"Ôn nhanh · hôm nay · Mô phỏng: toà nhà thư mục gốc"},
         {"t":79.96,"den":174.46,"ten":"Cây FHS: ba chỗ dùng hằng ngày · Đặt tệp đúng chỗ"},
@@ -1621,7 +1621,7 @@
         {"t":727.25,"vi":"Bài sau, bài 1.4: nhìn cho kỹ một tệp với ls -l, lệnh file và stat."}
       ]
     },
-    "lnx-1-4-nhin-ky-mot-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-05-nhin-ky-mot-file-8c752b2c.mp4","durationSec":827.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-1-4-nhin-ky-mot-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/01-shell-he-thong-file/01-05-nhin-ky-mot-file-8c752b2c.mp4","durationSec":827.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9dd33d5cb074f6eb","etag":"49f5c7fa34de9cf5ff36809a2e856a95","kichThuoc":103021658,"giay":833,"goc":1796204605114,"noiDung":"1f5db235f15aab70"},
       "parts": [
         {"t":0,"den":117.72,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tách một dòng ls -l"},
         {"t":117.72,"den":211.39,"ten":"Ký tự đầu là loại tệp · Chạy thật: một thư mục, đủ mọi loại"},
@@ -1717,7 +1717,7 @@
         {"t":818.96,"vi":"Bài sau mở Chương 2, bài 2.1: tạo, chép, chuyển, xoá, một cách an toàn."}
       ]
     },
-    "lnx-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-01-slide-chuong-10-f04843fd.mp4","durationSec":2107.36,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-01-slide-chuong-10-f04843fd.mp4","durationSec":2107.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e650acb1b4ec8684","etag":"43eb21628246a41303302c050ef22022","kichThuoc":330326079,"giay":2113,"goc":1795554286970,"noiDung":"3aefadcc1bb0bc83"},
       "parts": [
         {"t":0,"den":109.72,"ten":"Mở đầu · bài này học gì"},
         {"t":109.72,"den":252.47,"ten":"Ví dụ đã dùng bảy mươi lăm gi"},
@@ -2091,7 +2091,7 @@
         {"t":2100.89,"vi":"Bài kế là 10.1: đĩa đầy. Hẹn gặp bạn."}
       ]
     },
-    "lnx-10-1-dia-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-02-dia-day-1d5b71f6.mp4","durationSec":998.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-10-1-dia-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-02-dia-day-1d5b71f6.mp4","durationSec":998.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"57c9ae6412ee310b","etag":"926bd934b753b9e56717cebc5a2350ce","kichThuoc":129330434,"giay":1003,"goc":1796453901192,"noiDung":"22c5a196c4d0d5b9"},
       "parts": [
         {"t":0,"den":113.92,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái thùng đĩa"},
         {"t":113.92,"den":211.93,"ten":"Đọc df từng cột, và df -i · Chạy thật: df, df -i, tệp thưa"},
@@ -2208,7 +2208,7 @@
         {"t":988.63,"vi":"Bài sau, 10.2: gói phần mềm, apt, dnf, và thứ không nên cài toàn cục."}
       ]
     },
-    "lnx-10-2-goi-phan-mem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-03-goi-phan-mem-a9608861.mp4","durationSec":1098.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-10-2-goi-phan-mem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-03-goi-phan-mem-a9608861.mp4","durationSec":1098.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"806a69f58592d644","etag":"90eff585eaa9418c7f9869f5f74024d5","kichThuoc":147429409,"giay":1104,"goc":1795541107228,"noiDung":"235fef5ecfb43938"},
       "parts": [
         {"t":0,"den":115.83,"ten":"Ôn nhanh · hôm nay · Mô phỏng: thủ kho và cuốn sổ"},
         {"t":115.82,"den":220.55,"ten":"Chạy thật: bốn chặng trên Ubuntu 24.04"},
@@ -2333,7 +2333,7 @@
         {"t":1089.72,"vi":"Bài sau, 10.3: log, journalctl, var log, và việc xoay vòng."}
       ]
     },
-    "lnx-10-3-log-journalctl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-04-log-journalctl-32423a7f.mp4","durationSec":1027.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-10-3-log-journalctl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/10-dia-goi-phan-mem-log/10-04-log-journalctl-32423a7f.mp4","durationSec":1027.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"520aa142dfab4631","etag":"51ac0ba261b58b732fbe85e1ce2570c9","kichThuoc":129279100,"giay":1032,"goc":1795540883514,"noiDung":"0de9abe172810a08"},
       "parts": [
         {"t":0,"den":117.65,"ten":"Ôn nhanh · hôm nay · Mô phỏng: phễu bốn trục lọc"},
         {"t":117.65,"den":245.49,"ten":"Chạy thật: hai hệ thống trên một máy"},
@@ -2452,7 +2452,7 @@
         {"t":1018.25,"vi":"Chương sau, bài 11.1: unit của systemd, chạy ứng dụng của bạn như một dịch vụ."}
       ]
     },
-    "lnx-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-01-slide-chuong-11-00b7bc05.mp4","durationSec":2030.52,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-01-slide-chuong-11-00b7bc05.mp4","durationSec":2030.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"69740c47f18eb019","etag":"9488560baf527aaab12ba4617e60627c","kichThuoc":282948767,"giay":2036,"goc":1795550686636,"noiDung":"c8f0ff2681fc497a"},
       "parts": [
         {"t":0,"den":181.56,"ten":"Mở đầu · bài này học gì"},
         {"t":181.56,"den":324.81,"ten":"Ba quy tắc bên phải"},
@@ -2814,7 +2814,7 @@
         {"t":2026.98,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-11-1-systemd-unit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-02-systemd-unit-115e9b57.mp4","durationSec":1037.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-11-1-systemd-unit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-02-systemd-unit-115e9b57.mp4","durationSec":1037.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c67315dd7b86cfd6","etag":"6c23c8f6ad4391516686abceda7faaa4","kichThuoc":125704832,"giay":1042,"goc":1795534042546,"noiDung":"bb53ff6750d0569b"},
       "parts": [
         {"t":0,"den":123.64,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một đêm của hai ứng dụng"},
         {"t":123.63,"den":212.34,"ten":"Chạy thật: một unit trông thế nào"},
@@ -2928,7 +2928,7 @@
         {"t":1029.37,"vi":"Bài sau, 11.2: hẹn giờ, cron và timer của systemd."}
       ]
     },
-    "lnx-11-2-cron-timer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-03-cron-timer-3580c21e.mp4","durationSec":976.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-11-2-cron-timer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-03-cron-timer-3580c21e.mp4","durationSec":976.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"663ed590f2ab880b","etag":"430c357e936c0067392f5375527e6a39","kichThuoc":112605223,"giay":982,"goc":1795540354529,"noiDung":"add734b07987ad59"},
       "parts": [
         {"t":0,"den":122.13,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai chiếc ba lô môi trường"},
         {"t":122.13,"den":232.12,"ten":"Chạy thật: crontab chỉ bắt lỗi thô"},
@@ -3042,7 +3042,7 @@
         {"t":967.95,"vi":"Bài sau, 11.3: gia cố một máy chủ, giờ đầu tiên và nếp thường ngày sau đó."}
       ]
     },
-    "lnx-11-3-gia-co-may-chu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-04-gia-co-may-chu-7fc7984e.mp4","durationSec":1308.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-11-3-gia-co-may-chu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/11-systemd-cron-quan-tri/11-04-gia-co-may-chu-7fc7984e.mp4","durationSec":1308.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"49b5cc27053b7291","etag":"18bf25e77148476c03c27bb1f3a8ebf7","kichThuoc":152464662,"giay":1314,"goc":1795542610207,"noiDung":"38b840c1300b1eed"},
       "parts": [
         {"t":0,"den":124.84,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bức xạ nền của internet"},
         {"t":124.84,"den":234.36,"ten":"Chạy thật: một cơn dò thu nhỏ"},
@@ -3190,7 +3190,7 @@
         {"t":1299.54,"vi":"Bài sau, 12.1, mở đầu Chương 12: một phương pháp chẩn đoán cho cái máy bạn chưa từng thấy."}
       ]
     },
-    "lnx-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-01-slide-chuong-12-83b3feda.mp4","durationSec":2718.76,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-01-slide-chuong-12-83b3feda.mp4","durationSec":2718.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e17bfc29e29b2839","etag":"3416d431e1bc9bc1b45ce5651be22a14","kichThuoc":396949746,"giay":2724,"goc":1795552337032,"noiDung":"472b1f12c2b4ed3d"},
       "parts": [
         {"t":0,"den":184.73,"ten":"Mở đầu · bài này học gì"},
         {"t":184.73,"den":262.8,"ten":"Sáu, sửa tận gốc, và hỏi vì sao…"},
@@ -3690,7 +3690,7 @@
         {"t":2715.34,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-12-1-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-02-phuong-phap-5c24fc58.mp4","durationSec":1101.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-12-1-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-02-phuong-phap-5c24fc58.mp4","durationSec":1101.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2e6759dcedc3b3d6","etag":"ee0f4b98e98aaee927f0b21eef7b4fd6","kichThuoc":137130157,"giay":1107,"goc":1795540792983,"noiDung":"cd9a9a960f39086b"},
       "parts": [
         {"t":0,"den":141.23,"ten":"Ôn nhanh · hôm nay"},
         {"t":141.23,"den":257.62,"ten":"Cuộc quét sáu mươi giây · Chạy thật: cuộc quét trên vps-1"},
@@ -3817,7 +3817,7 @@
         {"t":1095.26,"vi":"Bài sau, 12.2: sách công thức cho khi nó chết."}
       ]
     },
-    "lnx-12-2-no-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-03-no-chet-6d846501.mp4","durationSec":1030.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-12-2-no-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-03-no-chet-6d846501.mp4","durationSec":1030.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3d74e91aa561b86f","etag":"4c91deb066d910c0755a78ea759c6c10","kichThuoc":131214213,"giay":1036,"goc":1795546254710,"noiDung":"7d0d944a06a1dc95"},
       "parts": [
         {"t":0,"den":135.04,"ten":"Ôn nhanh · hôm nay"},
         {"t":135.04,"den":213.2,"ten":"Chạy thật: bốn unit hỏng, mỗi cái một mã"},
@@ -3934,7 +3934,7 @@
         {"t":1024.24,"vi":"Bài sau, 12.3: sách công thức cho khi nó chậm."}
       ]
     },
-    "lnx-12-3-no-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-04-no-cham-1fc44d7f.mp4","durationSec":1500.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-12-3-no-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-04-no-cham-1fc44d7f.mp4","durationSec":1500.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"656ec131b9fb4394","etag":"e56ef49a02402f929d95c1fd0d7d1ddc","kichThuoc":173486750,"giay":1505,"goc":1795525346313,"noiDung":"d4d403c7ca466b91"},
       "parts": [
         {"t":0,"den":140.09,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai máy cùng load tám"},
         {"t":140.09,"den":264.26,"ten":"Chạy thật: bốn dd, trạng thái D và PSI"},
@@ -4103,7 +4103,7 @@
         {"t":1493.63,"vi":"Bài sau, 12.4: sách công thức cho khi nó lạ."}
       ]
     },
-    "lnx-12-4-no-la": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-05-no-la-9fb81fbd.mp4","durationSec":1298.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-12-4-no-la": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-05-no-la-9fb81fbd.mp4","durationSec":1298.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8cf38e6de660cd1f","etag":"d5faab2091c24def20b217a8eb8ae437","kichThuoc":157929035,"giay":1304,"goc":1795542655914,"noiDung":"db98d00de81d12f9"},
       "parts": [
         {"t":0,"den":123.07,"ten":"Ôn nhanh · hôm nay"},
         {"t":123.07,"den":200.73,"ten":"Chạy thật: namei, noexec và chỉ đọc"},
@@ -4247,7 +4247,7 @@
         {"t":1291.13,"vi":"Bài sau, 12.5: giờ bạn làm được gì, và học tiếp cái gì."}
       ]
     },
-    "lnx-12-5-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-06-tong-ket-a96ac328.mp4","durationSec":834.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-12-5-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/12-chan-doan-may-chu/12-06-tong-ket-a96ac328.mp4","durationSec":834.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a033a1d337dd1f4d","etag":"3aeee9f99e54f43c85fcda4a44c26727","kichThuoc":96863886,"giay":840,"goc":1795539340575,"noiDung":"0c047610fc8751ba"},
       "parts": [
         {"t":0,"den":138.74,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn trạm của chặng leo"},
         {"t":138.74,"den":263.32,"ten":"Những câu lệnh gánh phần lớn công việc"},
@@ -4341,7 +4341,7 @@
         {"t":823.74,"vi":"Bài sau, 13.1: mở màn chương Bash nâng cao, với mảng chỉ số, mảng kết hợp, mapfile và nameref."}
       ]
     },
-    "lnx-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-01-slide-chuong-13-0dfaa839.mp4","durationSec":2494.66,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-01-slide-chuong-13-0dfaa839.mp4","durationSec":2494.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b9251d252a30b02c","etag":"98411f5759abbc47873196275dd713bd","kichThuoc":333786079,"giay":2500,"goc":1795874321024,"noiDung":"3ae3b48d932fd081"},
       "parts": [
         {"t":0,"den":151.47,"ten":"Mở đầu · bài này học gì"},
         {"t":151.47,"den":328.92,"ten":"Chạy thật trong container Ubuntu"},
@@ -4781,7 +4781,7 @@
         {"t":2491.16,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-13-1-mang-mang-ket-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-02-mang-mang-ket-hop-5f2fbdd5.mp4","durationSec":1110.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-13-1-mang-mang-ket-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-02-mang-mang-ket-hop-5f2fbdd5.mp4","durationSec":1110.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"edc91e758a5aede0","etag":"e607082d7eee1625c401312cf88d086b","kichThuoc":127527718,"giay":1116,"goc":1795541516157,"noiDung":"82f0038a32911087"},
       "parts": [
         {"t":0,"den":130.99,"ten":"Ôn nhanh · hôm nay"},
         {"t":130.99,"den":246.76,"ten":"Chạy thật: lỗ, lát cắt, và cái nháy của unset"},
@@ -4905,7 +4905,7 @@
         {"t":1098.95,"vi":"Bài sau, 13.2: luồng nâng cao, với file descriptor, process substitution, heredoc, fifo và coproc."}
       ]
     },
-    "lnx-13-2-luong-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-03-luong-nang-cao-f2e6d787.mp4","durationSec":1121.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-13-2-luong-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-03-luong-nang-cao-f2e6d787.mp4","durationSec":1121.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"36f985494597aa25","etag":"1962c8c873ef0db94a37f981c9e0054a","kichThuoc":127174240,"giay":1127,"goc":1795541427953,"noiDung":"d06de5457a5918de"},
       "parts": [
         {"t":0,"den":128.96,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bảng fd như một bảng ổ cắm"},
         {"t":128.96,"den":241.89,"ten":"Chạy thật: /proc/$$/fd, tee cả script, /dev/tcp"},
@@ -5030,7 +5030,7 @@
         {"t":1109.14,"vi":"Bài sau, 13.3: chạy song song và nhanh, với fork, xargs trừ P, wait trừ n, GNU parallel, và cách đo."}
       ]
     },
-    "lnx-13-3-song-song-toc-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-04-song-song-toc-do-82c6f8cf.mp4","durationSec":1174.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-13-3-song-song-toc-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-04-song-song-toc-do-82c6f8cf.mp4","durationSec":1174.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"15a39ab1485c36cd","etag":"8b2274831f3ac237f25a420cc22707e6","kichThuoc":131642072,"giay":1180,"goc":1795538797856,"noiDung":"0cb71599ab7e3dd7"},
       "parts": [
         {"t":0,"den":81.08,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đi chợ mười nghìn lần"},
         {"t":81.08,"den":218.92,"ten":"Mỗi $(…) là một fork · Chạy thật: tám cặp, mười nghìn vòng"},
@@ -5159,7 +5159,7 @@
         {"t":1163.41,"vi":"Bài sau, 13.4: script mức chuyên gia, với cờ dài, stack trace, log có mức, kiểm thử và lint."}
       ]
     },
-    "lnx-13-4-script-chuyen-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-05-script-chuyen-nghiep-e46ff151.mp4","durationSec":1115.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-13-4-script-chuyen-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/13-bash-nang-cao/13-05-script-chuyen-nghiep-e46ff151.mp4","durationSec":1115.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fc6c6cbf63fe5243","etag":"44b11033b95cf75b991743f6995d5163","kichThuoc":134526070,"giay":1121,"goc":1795545978382,"noiDung":"648a130f21166230"},
       "parts": [
         {"t":0,"den":81.4,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba giờ sáng, script hỏng"},
         {"t":81.4,"den":168.4,"ten":"Khung Chương 7 + năm lớp · Chạy thật: inherit_errexit"},
@@ -5301,7 +5301,7 @@
         {"t":1102.47,"vi":"Sau bài kiểm tra Chương 13 là Chương 14, Linux chuyên sâu. Bài 14.1: bên trong nhân, với system call, namespaces và cgroups."}
       ]
     },
-    "lnx-14-1-ben-trong-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-02-ben-trong-nhan-e5856fd0.mp4","durationSec":1833.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-14-1-ben-trong-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-02-ben-trong-nhan-e5856fd0.mp4","durationSec":1833.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4d20843e20463ce2","etag":"ca55d7f49c97ca55deada5b8b2108110","kichThuoc":205263643,"giay":1839,"goc":1795557370151,"noiDung":"74f4f59c857be558"},
       "parts": [
         {"t":0,"den":96.57,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một tiến trình, ba lớp bọc"},
         {"t":96.57,"den":172.2,"ten":"Mô phỏng: hai mươi năm, năm mảnh"},
@@ -5510,7 +5510,7 @@
         {"t":1822.52,"vi":"Bài sau, 14.2: hiệu năng theo phương pháp USE, CPU, bộ nhớ, đĩa và mạng, xuống tới từng hàm."}
       ]
     },
-    "lnx-14-2-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-03-hieu-nang-cc3d04e4.mp4","durationSec":1402.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-14-2-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-03-hieu-nang-cc3d04e4.mp4","durationSec":1402.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7124706d29b4fb4c","etag":"8534d4c61b434f8e59239488edf3c13d","kichThuoc":163808969,"giay":1408,"goc":1795568494611,"noiDung":"a2cc211cf076d5c8"},
       "parts": [
         {"t":0,"den":101.72,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bảng đèn USE"},
         {"t":101.72,"den":204.82,"ten":"USE: mỗi tài nguyên, hỏi đúng ba câu"},
@@ -5673,7 +5673,7 @@
         {"t":1391.65,"vi":"Bài sau, 14.3: đĩa và hệ thống tệp, phân vùng, fstab, LVM, swap và checksum."}
       ]
     },
-    "lnx-14-3-luu-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-04-luu-tru-bb0412c6.mp4","durationSec":1335.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-14-3-luu-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-04-luu-tru-bb0412c6.mp4","durationSec":1335.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e1f9673f7cec23be","etag":"7376b1618479c031bab65df042157f84","kichThuoc":153370375,"giay":1341,"goc":1795547386255,"noiDung":"f04bfede38242913"},
       "parts": [
         {"t":0,"den":105.46,"ten":"Ôn nhanh · hôm nay · Mô phỏng: năm tầng từ đĩa tới thư mục"},
         {"t":105.46,"den":192.47,"ten":"Từ đĩa tới thư mục: năm tầng"},
@@ -5819,7 +5819,7 @@
         {"t":1323.74,"vi":"Bài sau, 14.4: bảo mật sâu, khoá SSH, nftables, fail2ban, SELinux, sudo hẹp và lynis."}
       ]
     },
-    "lnx-14-4-bao-mat-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-05-bao-mat-sau-240a7f3b.mp4","durationSec":1407.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-14-4-bao-mat-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-05-bao-mat-sau-240a7f3b.mp4","durationSec":1407.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1fa0b5c03f294616","etag":"f57b19dbc19a4e6fbef29069d5a182ce","kichThuoc":170991733,"giay":1413,"goc":1795545619459,"noiDung":"2ea915aac8c5e81f"},
       "parts": [
         {"t":0,"den":96.55,"ten":"Ôn nhanh · hôm nay"},
         {"t":96.55,"den":203.03,"ten":"Bảo mật là nhiều lớp, mỗi lớp phải KIỂM được"},
@@ -5970,7 +5970,7 @@
         {"t":1394.3,"vi":"Sau bài kiểm tra Chương 14 là Chương 15. Bài 15.1: macOS, một Unix thật với zsh, bash 3.2 và công cụ BSD."}
       ]
     },
-    "lnx-15-1-macos-zsh-bsd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-02-macos-zsh-bsd-eaf49e3b.mp4","durationSec":1372.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-15-1-macos-zsh-bsd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-02-macos-zsh-bsd-eaf49e3b.mp4","durationSec":1372.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0f26ea927897a6c2","etag":"1babf81236ec632aa7af1e91c5e65ddc","kichThuoc":154709319,"giay":1378,"goc":1795546584135,"noiDung":"a63df6d4371c1854"},
       "parts": [
         {"t":0,"den":94.79,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cùng họ, khác nhà"},
         {"t":94.79,"den":185.8,"ten":"Cùng họ, khác nhà · Chạy thật: Darwin, không có /proc"},
@@ -6115,7 +6115,7 @@
         {"t":1362.89,"vi":"Bài sau, 15.2: công cụ của macOS, Homebrew, launchd, và những lệnh chỉ Mac có."}
       ]
     },
-    "lnx-15-2-macos-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-03-macos-cong-cu-00bd2dce.mp4","durationSec":1259.21,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-15-2-macos-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-03-macos-cong-cu-00bd2dce.mp4","durationSec":1259.21,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6274a57bff031ffc","etag":"3f6c8c610cd859c7a4b07ea2ad873153","kichThuoc":153686915,"giay":1264,"goc":1795545829399,"noiDung":"f8cdffbd37207f93"},
       "parts": [
         {"t":0,"den":81.87,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba chỗ Mac làm thay"},
         {"t":81.87,"den":184.58,"ten":"Homebrew: trình quản lý gói mà macOS không có sẵn"},
@@ -6252,7 +6252,7 @@
         {"t":1248.4,"vi":"Bài sau, 15.3: Windows, WSL2, Git Bash, và lỗi CRLF từ đầu tới cuối."}
       ]
     },
-    "lnx-15-3-windows-wsl2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-04-windows-wsl2-38094e56.mp4","durationSec":1091.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-15-3-windows-wsl2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-04-windows-wsl2-38094e56.mp4","durationSec":1091.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0ff610ce6aa8ca5f","etag":"2662a4f1abcc569ae4fee56688e26b11","kichThuoc":145893550,"giay":1096,"goc":1795545342277,"noiDung":"40e6b518e2666662"},
       "parts": [
         {"t":0,"den":84.27,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một ký tự vô hình"},
         {"t":84.27,"den":219.85,"ten":"Ba cách có bash trên Windows — chỉ một cách là Linux"},
@@ -6363,7 +6363,7 @@
         {"t":1084.23,"vi":"Bài sau, 15.4: PowerShell cho người đã biết bash."}
       ]
     },
-    "lnx-15-4-powershell-cho-nguoi-biet-bash": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-05-powershell-d5f066ea.mp4","durationSec":1134.53,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-15-4-powershell-cho-nguoi-biet-bash": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-05-powershell-d5f066ea.mp4","durationSec":1134.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d1646fddf3a48d20","etag":"dc8193e5b7ddca1ad342e27ba568b753","kichThuoc":133994442,"giay":1140,"goc":1795557618171,"noiDung":"1cca54c9af53c1fb"},
       "parts": [
         {"t":0,"den":81.97,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cột chữ và thuộc tính"},
         {"t":81.97,"den":180.83,"ten":"PowerShell chuyền ĐỐI TƯỢNG qua ống, không phải chữ"},
@@ -6494,7 +6494,7 @@
         {"t":1125.23,"vi":"Chương sau, Chương 16, ghép mọi thứ thành một dự án: dựng một máy chủ từ con số không."}
       ]
     },
-    "lnx-16-1-dung-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-02-dung-may-fc471c80.mp4","durationSec":1557.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-16-1-dung-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-02-dung-may-fc471c80.mp4","durationSec":1557.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f0f8a067fffaa724","etag":"22d37b870bf46d3ed018ef28735ec2a0","kichThuoc":198443739,"giay":1563,"goc":1795550373307,"noiDung":"a708ca3f3acd4811"},
       "parts": [
         {"t":0,"den":141.41,"ten":"Ôn nhanh · hôm nay"},
         {"t":141.4,"den":252.87,"ten":"Chạy thật: kho datlich"},
@@ -6664,7 +6664,7 @@
         {"t":1547.92,"vi":"Bài sau, 16.2: script deploy mức production, và unit systemd chạy ứng dụng."}
       ]
     },
-    "lnx-16-2-deploy-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-03-deploy-script-7018caf6.mp4","durationSec":1424.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-16-2-deploy-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-03-deploy-script-7018caf6.mp4","durationSec":1424.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fbf4b9565e838fd4","etag":"766560ffcbff19dfbdb399ed429d92fc","kichThuoc":182538957,"giay":1429,"goc":1795549733581,"noiDung":"8944d5515ee222fb"},
       "parts": [
         {"t":0,"den":80.89,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một lần deploy ngây thơ"},
         {"t":80.88,"den":157.42,"ten":"deploy.sh: bộ giáp set -Eeuo, trap, flock"},
@@ -6816,7 +6816,7 @@
         {"t":1413.74,"vi":"Bài sau, 16.3: tự động hoá và giám sát, sao lưu, xoay vòng log, cảnh báo và báo cáo buổi sáng."}
       ]
     },
-    "lnx-16-3-tu-dong-hoa-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-04-tu-dong-hoa-giam-sat-ac45438a.mp4","durationSec":1328.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-16-3-tu-dong-hoa-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-04-tu-dong-hoa-giam-sat-ac45438a.mp4","durationSec":1328.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"14e9219e41c03fad","etag":"1d7ec635e1c7c8ef322887be88e62e6c","kichThuoc":172543111,"giay":1334,"goc":1795547118970,"noiDung":"411f24637b3c811f"},
       "parts": [
         {"t":0,"den":145.98,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một tuần không ai trông"},
         {"t":145.98,"den":236.9,"ten":"Chạy thật: sao lưu, rồi khôi phục thử"},
@@ -6962,7 +6962,7 @@
         {"t":1318.46,"vi":"Bài sau, 16.4, bài cuối của khoá: tuần đầu trên production, tám sự cố kinh điển dựng lại thật."}
       ]
     },
-    "lnx-16-4-su-co-tuan-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-05-su-co-tuan-dau-b865245d.mp4","durationSec":1450.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-16-4-su-co-tuan-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-05-su-co-tuan-dau-b865245d.mp4","durationSec":1450.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f0042ff05e2ec470","etag":"5ec84efd54a1ccce036612f5e7a00a9b","kichThuoc":164209277,"giay":1456,"goc":1796298970288,"noiDung":"3ecccb870653e74a"},
       "parts": [
         {"t":0,"den":132.5,"ten":"Ôn nhanh · hôm nay"},
         {"t":132.5,"den":252.47,"ten":"Đĩa đầy mà rm không trả chỗ: lsof -a +L1"},
@@ -7111,7 +7111,7 @@
         {"t":1440.67,"vi":"Bài sau, 16.5 trên web: bài thi cuối khoá, hai mươi câu, ba mươi phút. Chúc bạn làm bài tốt."}
       ]
     },
-    "lnx-17-2-bang-tra-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc-tra-cuu/17-02-bang-tra-nhanh-eaf74c9a.mp4","durationSec":1399.2,"nguonCau":"srt","nguonPhan":"canh",
+    "lnx-17-2-bang-tra-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc-tra-cuu/17-02-bang-tra-nhanh-eaf74c9a.mp4","durationSec":1399.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aa210ef387828211","etag":"9b49083caeb4491b39f44bfa3bda002b","kichThuoc":137567698,"giay":1404,"goc":1796800178616,"noiDung":"879141ea567916b6"},
       "parts": [
         {"t":0,"den":91.7,"ten":"Ôn nhanh · hôm nay"},
         {"t":91.7,"den":209.3,"ten":"Bản đồ 3D: tủ đồ nghề mười một ngăn"},
@@ -7290,7 +7290,7 @@
         {"t":1390.48,"vi":"Chúc bạn tự tin làm chủ terminal Linux từ bài tập ở trường tới những ca trực máy chủ thật ngoài công ty."}
       ]
     },
-    "lnx-17-3-hoc-lenh-moi-5-phut": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-03-hoc-lenh-moi-5-phut-2096a804.mp4","durationSec":936.72,"nguonCau":"srt","nguonPhan":"canh",
+    "lnx-17-3-hoc-lenh-moi-5-phut": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-03-hoc-lenh-moi-5-phut-2096a804.mp4","durationSec":936.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b8d4801cb6f9eb4a","etag":"10f966424c0df68fb463462d0c068b30","kichThuoc":95119425,"giay":942,"goc":1797097343620,"noiDung":"1dd47d000d52a9de"},
       "parts": [
         {"t":0,"den":125.98,"ten":"Ôn nhanh · hôm nay"},
         {"t":125.98,"den":213.79,"ten":"Bước 1 (30 giây): nhận diện lệnh bằng type"},
@@ -7425,7 +7425,7 @@
         {"t":927.49,"vi":"Hãy bấm vào bài luyện thực hành Linux và Bash ngay dưới video để áp dụng quy trình năm phút vào các thử thách thật nhé."}
       ]
     },
-    "lnx-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-01-slide-chuong-2-4c384bff.mp4","durationSec":2002.56,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-01-slide-chuong-2-4c384bff.mp4","durationSec":2002.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"79260c8c15c4c9ee","etag":"f0ad9c2d30b484cbff79fcf9a46aabb6","kichThuoc":282715159,"giay":2008,"goc":1795589570588,"noiDung":"9642740d606d786f"},
       "parts": [
         {"t":0,"den":157.04,"ten":"Mở đầu · bài này học gì"},
         {"t":157.04,"den":334.53,"ten":"Chạy thật. mkdir cờ p với ngoặc nhọn:…"},
@@ -7774,7 +7774,7 @@
         {"t":1993.39,"vi":"Bài kế là 2.1: tạo, chép, chuyển, xoá một cách an toàn. Hẹn gặp bạn."}
       ]
     },
-    "lnx-2-1-tao-chep-chuyen-xoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-02-tao-chep-chuyen-xoa-6f880a7c.mp4","durationSec":909.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-2-1-tao-chep-chuyen-xoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-02-tao-chep-chuyen-xoa-6f880a7c.mp4","durationSec":909.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5ea1592b69495f89","etag":"718cce40a4a4ed94b443280f686d2eda","kichThuoc":109696070,"giay":915,"goc":1795532101606,"noiDung":"64ebc8a774bf4c81"},
       "parts": [
         {"t":0,"den":83.26,"ten":"Ôn nhanh · hôm nay · Năm lệnh, mỗi lệnh một cờ"},
         {"t":83.26,"den":163.97,"ten":"Chạy thật: mkdir -p chạy lại vẫn vậy"},
@@ -7879,7 +7879,7 @@
         {"t":900.83,"vi":"Bài sau, bài 2.2: glob. Shell khai triển dấu sao, và lệnh không bao giờ thấy nó."}
       ]
     },
-    "lnx-2-2-glob-ky-tu-dai-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-03-glob-26cbf2f7.mp4","durationSec":903.66,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-2-2-glob-ky-tu-dai-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-03-glob-26cbf2f7.mp4","durationSec":903.66,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0458ed89c3a893fa","etag":"b8c8b3d66c5302bf995c81e10661fd48","kichThuoc":98717771,"giay":909,"goc":1795532024687,"noiDung":"011c8e2ee18d16a2"},
       "parts": [
         {"t":0,"den":111.8,"ten":"Ôn nhanh · hôm nay · Mô phỏng: dấu sao biến mất ở đâu"},
         {"t":111.8,"den":210.36,"ten":"Chạy thật: echo và set -x · Bốn ký tự đại diện"},
@@ -7989,7 +7989,7 @@
         {"t":895.46,"vi":"Bài sau, bài 2.3: find, một cỗ máy tìm kiếm thật sự cho hệ thống tệp."}
       ]
     },
-    "lnx-2-3-find": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-04-find-a1d8d793.mp4","durationSec":780.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-2-3-find": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-04-find-a1d8d793.mp4","durationSec":780.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0680c5f2a6d5c425","etag":"84d107e418e47a4b1aa8548d37a213fa","kichThuoc":89527681,"giay":786,"goc":1795554536448,"noiDung":"976b66ae5d24449b"},
       "parts": [
         {"t":0,"den":99.32,"ten":"Ôn nhanh · hôm nay · Giải phẫu một lệnh find"},
         {"t":99.32,"den":207.22,"ten":"Những phép thử bạn thật sự dùng · +n, -n và n"},
@@ -8085,7 +8085,7 @@
         {"t":770.85,"vi":"Bài sau, bài 2.4: liên kết và kho nén, inode, symlink, và tar mà không phải tra lại."}
       ]
     },
-    "lnx-2-4-lien-ket-va-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-05-lien-ket-va-nen-4ec26860.mp4","durationSec":953.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-2-4-lien-ket-va-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/02-file-thu-muc/02-05-lien-ket-va-nen-4ec26860.mp4","durationSec":953.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"121f4489ec9f04c6","etag":"0a673d2db3c455297a8e761fcfef6d21","kichThuoc":109770558,"giay":959,"goc":1795540219773,"noiDung":"57a0ed3d12a6d847"},
       "parts": [
         {"t":0,"den":110.24,"ten":"Ôn nhanh · hôm nay · Tên tệp không phải là tệp"},
         {"t":110.24,"den":219.16,"ten":"Các hệ quả, từng cái một · Chạy thật: nhân nói ra luật"},
@@ -8194,7 +8194,7 @@
         {"t":942.06,"vi":"Bài sau mở Chương 3, bài 3.1: ba dòng chuẩn stdin, stdout, stderr, và mọi cách chuyển hướng chúng."}
       ]
     },
-    "lnx-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-01-slide-chuong-3-2ec768ed.mp4","durationSec":2192.69,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-01-slide-chuong-3-2ec768ed.mp4","durationSec":2192.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"448a88bc2be00a56","etag":"02ae88b81383c1523c6ac89272ba4237","kichThuoc":329332025,"giay":2198,"goc":1795867142824,"noiDung":"b080d88fe5d5fcd1"},
       "parts": [
         {"t":0,"den":137.86,"ten":"Mở đầu · bài này học gì"},
         {"t":137.86,"den":311.9,"ten":"Bước một, shell mở names.txt để ghi và…"},
@@ -8593,7 +8593,7 @@
         {"t":2189.21,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-3-1-dong-chuan-chuyen-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-02-dong-chuan-chuyen-huong-d2f7cabf.mp4","durationSec":684.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-3-1-dong-chuan-chuyen-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-02-dong-chuan-chuyen-huong-d2f7cabf.mp4","durationSec":684.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bb7ea9c5c4578e48","etag":"8aa9d802924fec257fc7102eb4bb6155","kichThuoc":78227256,"giay":690,"goc":1795530936382,"noiDung":"54da0b5bd3d5a0ca"},
       "parts": [
         {"t":0,"den":108.82,"ten":"Ôn nhanh · hôm nay · Ba dòng chuẩn"},
         {"t":108.82,"den":197.08,"ten":"Tai nạn kinh điển: sort f > f"},
@@ -8673,7 +8673,7 @@
         {"t":677.37,"vi":"Bài sau, bài 3.2: ống dẫn, hai chương trình chạy cùng một lúc."}
       ]
     },
-    "lnx-3-2-ong-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-03-ong-dan-380fc625.mp4","durationSec":687.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-3-2-ong-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-03-ong-dan-380fc625.mp4","durationSec":687.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4025a04d1a418ffa","etag":"fa19a789502e17c4150663182f274b53","kichThuoc":78055728,"giay":693,"goc":1795531236378,"noiDung":"e42bac039ad404b7"},
       "parts": [
         {"t":0,"den":99.46,"ten":"Ôn nhanh · hôm nay · Hai chương trình, cùng một lúc"},
         {"t":99.46,"den":198.29,"ten":"Chạy thật: 141 và một phần nghìn giây"},
@@ -8757,7 +8757,7 @@
         {"t":680.26,"vi":"Bài sau, bài 3.3: grep, và vừa đủ biểu thức chính quy."}
       ]
     },
-    "lnx-3-3-grep-regex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-04-grep-regex-7390003b.mp4","durationSec":627.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-3-3-grep-regex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-04-grep-regex-7390003b.mp4","durationSec":627.62,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0f7c20c84dc254ff","etag":"79ba2685a8e041429f18260c13bb168c","kichThuoc":74361251,"giay":633,"goc":1795530821297,"noiDung":"aa2bb32dc49340ac"},
       "parts": [
         {"t":0,"den":110.34,"ten":"Ôn nhanh · hôm nay · Ba phương ngữ, một lệnh"},
         {"t":110.34,"den":193.83,"ten":"Những mảnh regex bạn thật sự cần"},
@@ -8833,7 +8833,7 @@
         {"t":616.85,"vi":"Bài sau, bài 3.4: bộ công cụ nhỏ, cut, sort, uniq, tr, wc và họ hàng."}
       ]
     },
-    "lnx-3-4-bo-cong-cu-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-05-bo-cong-cu-nho-e97d4640.mp4","durationSec":703.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-3-4-bo-cong-cu-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-05-bo-cong-cu-nho-e97d4640.mp4","durationSec":703.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6996bd42bf68ca3c","etag":"1772bf201b5accb8e33b06c5a4910d56","kichThuoc":82215567,"giay":709,"goc":1795531630584,"noiDung":"3c5124115cd24378"},
       "parts": [
         {"t":0,"den":99.92,"ten":"Ôn nhanh · hôm nay · Mô phỏng: từ vựng và câu"},
         {"t":99.91,"den":204.65,"ten":"Chạy thật: cut và dấu cách · sort so sánh CHỮ"},
@@ -8917,7 +8917,7 @@
         {"t":695.33,"vi":"Bài sau, bài 3.5: sed, sửa một dòng dữ liệu mà bạn không hề mở tệp ra."}
       ]
     },
-    "lnx-3-5-sed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-06-sed-20d7606a.mp4","durationSec":597.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-3-5-sed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-06-sed-20d7606a.mp4","durationSec":597.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5ac2212d7c0f7ddf","etag":"ecf27738d8fbcca8a645b8c865047fb4","kichThuoc":68562110,"giay":603,"goc":1795530765215,"noiDung":"07d71cbb7e884823"},
       "parts": [
         {"t":0,"den":91.92,"ten":"Ôn nhanh · hôm nay"},
         {"t":91.92,"den":177.8,"ten":"Chạy thật: lệnh thay thế"},
@@ -8992,7 +8992,7 @@
         {"t":590,"vi":"Bài sau, bài 3.6: awk, cả một ngôn ngữ gói trong một dòng."}
       ]
     },
-    "lnx-3-6-awk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-07-awk-992fdbf9.mp4","durationSec":690.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-3-6-awk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/03-van-ban-ong-dan-chuyen-huong/03-07-awk-992fdbf9.mp4","durationSec":690.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23cb519720e8b33a","etag":"1adb20b3afcd0068f0cfe30bd720fbb1","kichThuoc":83382718,"giay":695,"goc":1795531495047,"noiDung":"ca0a3e38fea8c1e7"},
       "parts": [
         {"t":0,"den":100.33,"ten":"Ôn nhanh · hôm nay · awk cắt sẵn mỗi dòng thành trường"},
         {"t":100.33,"den":201.89,"ten":"Chạy thật: mẫu và hành động · BEGIN trước, END sau"},
@@ -9078,7 +9078,7 @@
         {"t":680.91,"vi":"Bài sau mở Chương 4, bài 4.1: mô hình quyền, và rwx nghĩa là gì trên một thư mục."}
       ]
     },
-    "lnx-4-1-mo-hinh-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-02-mo-hinh-quyen-40fe7118.mp4","durationSec":703.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-4-1-mo-hinh-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-02-mo-hinh-quyen-40fe7118.mp4","durationSec":703.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"96af2391729f751e","etag":"ea4f096bb72b82d6454bf14c4d971204","kichThuoc":80508089,"giay":709,"goc":1795531362531,"noiDung":"37854f3f16af4288"},
       "parts": [
         {"t":0,"den":93.54,"ten":"Ôn nhanh · hôm nay · Mười ký tự"},
         {"t":93.53,"den":210.63,"ten":"Nhân chỉ chọn một lớp · Mô phỏng: nhân quyết định"},
@@ -9161,7 +9161,7 @@
         {"t":694.55,"vi":"Bài sau, bài 4.2: chmod, chown và umask, đổi thứ bạn vừa đọc ra."}
       ]
     },
-    "lnx-4-2-chmod-chown-umask": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-03-chmod-chown-umask-f8775f03.mp4","durationSec":697.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-4-2-chmod-chown-umask": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-03-chmod-chown-umask-f8775f03.mp4","durationSec":697.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5f60697b4c4e781c","etag":"ef15d91ac933bf45a5988d7bd53c54ab","kichThuoc":83852731,"giay":702,"goc":1795531423911,"noiDung":"ab90362b9b007938"},
       "parts": [
         {"t":0,"den":96.33,"ten":"Ôn nhanh · hôm nay · chmod: hai cú pháp"},
         {"t":96.33,"den":186.71,"ten":"Cái bẫy của -R · Chạy thật: X hoa trước và sau khi lỡ"},
@@ -9247,7 +9247,7 @@
         {"t":689.25,"vi":"Bài sau, bài 4.3: setuid, setgid và bit dính."}
       ]
     },
-    "lnx-4-3-bit-dac-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-04-bit-dac-biet-eff9e9c6.mp4","durationSec":668,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-4-3-bit-dac-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-04-bit-dac-biet-eff9e9c6.mp4","durationSec":668,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5a6a79c93aadee18","etag":"872eac17cb76a468fb8b5d63c3154be7","kichThuoc":83648670,"giay":673,"goc":1795531304755,"noiDung":"23c74b64de70e647"},
       "parts": [
         {"t":0,"den":96.42,"ten":"Ôn nhanh · hôm nay · setuid: passwd chạy như root"},
         {"t":96.42,"den":189.32,"ten":"Mô phỏng: thư mục dùng chung · setgid trên thư mục"},
@@ -9332,7 +9332,7 @@
         {"t":661.46,"vi":"Bài sau, bài 4.4: người dùng, nhóm và sudo."}
       ]
     },
-    "lnx-4-4-nguoi-dung-nhom-sudo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-05-nguoi-dung-nhom-sudo-8000045b.mp4","durationSec":658.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-4-4-nguoi-dung-nhom-sudo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-05-nguoi-dung-nhom-sudo-8000045b.mp4","durationSec":658.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"80a807a2f4345a68","etag":"b6875247a17ee2f62b496648ec24c6e0","kichThuoc":84526574,"giay":664,"goc":1795531119491,"noiDung":"f4f78dadfefa3f1e"},
       "parts": [
         {"t":0,"den":96.76,"ten":"Ôn nhanh · hôm nay · /etc/passwd: bảy trường"},
         {"t":96.76,"den":177,"ten":"Nhóm chính, nhóm phụ · Chạy thật: shadow, group, id"},
@@ -9417,7 +9417,7 @@
         {"t":650.01,"vi":"Bài sau, bài 4.5: chẩn đoán Permission denied, thay vì vớ lấy sudo."}
       ]
     },
-    "lnx-4-5-chan-doan-permission-denied": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-06-chan-doan-permission-denied-a4d0a9bf.mp4","durationSec":625,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-4-5-chan-doan-permission-denied": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/04-quyen-nguoi-dung-sudo/04-06-chan-doan-permission-denied-a4d0a9bf.mp4","durationSec":625,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"913de47d0497869a","etag":"6b791429f8feda360dec4988b4f1c4c6","kichThuoc":76077713,"giay":630,"goc":1795532847268,"noiDung":"78f1dc4d48add249"},
       "parts": [
         {"t":0,"den":116.22,"ten":"Ôn nhanh · hôm nay · Sáu bước"},
         {"t":116.22,"den":217.56,"ten":"Chạy thật: bước một, ai đang chạy"},
@@ -9490,7 +9490,7 @@
         {"t":616.5,"vi":"Bài sau mở Chương 5, bài 5.1: tiến trình là gì, và nhìn vào nó bằng cách nào."}
       ]
     },
-    "lnx-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-01-slide-chuong-5-4bf2bea0.mp4","durationSec":2175.7,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-01-slide-chuong-5-4bf2bea0.mp4","durationSec":2175.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bbe9f0ce8a923074","etag":"106b191da45949583e1e3decb0463d9f","kichThuoc":322506590,"giay":2181,"goc":1795868606139,"noiDung":"1e23d2dffa7d374f"},
       "parts": [
         {"t":0,"den":120.71,"ten":"Mở đầu · bài này học gì"},
         {"t":120.71,"den":299.77,"ten":"Chạy thật trong container Ubuntu"},
@@ -9855,7 +9855,7 @@
         {"t":2172.22,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-5-1-tien-trinh-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-02-tien-trinh-la-gi-de8fe372.mp4","durationSec":634.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-5-1-tien-trinh-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-02-tien-trinh-la-gi-de8fe372.mp4","durationSec":634.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"83f2bbb6f2ac0c6b","etag":"53725138717dcaa133c18774c63d35b1","kichThuoc":77549245,"giay":640,"goc":1795532491621,"noiDung":"0fd00f670aafc038"},
       "parts": [
         {"t":0,"den":107.13,"ten":"Ôn nhanh · hôm nay · Cả máy là một cây"},
         {"t":107.12,"den":203.66,"ten":"Mô phỏng: một lệnh ra đời"},
@@ -9936,7 +9936,7 @@
         {"t":626.35,"vi":"Bài sau, bài 5.2: nhìn một hệ thống đang chạy, top, tải trung bình và bộ nhớ."}
       ]
     },
-    "lnx-5-2-top-tai-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-03-top-tai-bo-nho-bde273c2.mp4","durationSec":586.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-5-2-top-tai-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-03-top-tai-bo-nho-bde273c2.mp4","durationSec":586.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5df5f0b719940505","etag":"6037bf64adcf4e47cf1ff6cd9de19d1b","kichThuoc":77068555,"giay":591,"goc":1795532914277,"noiDung":"10f7b0440c0e202a"},
       "parts": [
         {"t":0,"den":86.15,"ten":"Ôn nhanh · hôm nay · top: năm dòng đầu"},
         {"t":86.15,"den":171.52,"ten":"Tải là hàng đợi · Mô phỏng: tải là hàng đợi"},
@@ -10011,7 +10011,7 @@
         {"t":577.79,"vi":"Bài sau, bài 5.3: tín hiệu, Ctrl-C thật ra gửi cái gì."}
       ]
     },
-    "lnx-5-3-tin-hieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-04-tin-hieu-1cf4ec5d.mp4","durationSec":635.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-5-3-tin-hieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-04-tin-hieu-1cf4ec5d.mp4","durationSec":635.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aab8af588385b015","etag":"5584a73204ab25e1fc3f66ecbeffb192","kichThuoc":82397034,"giay":641,"goc":1795541228045,"noiDung":"ea91746147b52222"},
       "parts": [
         {"t":0,"den":93.24,"ten":"Ôn nhanh · hôm nay · Những tín hiệu bạn sẽ gặp"},
         {"t":93.24,"den":189.26,"ten":"Mã thoát 128 + N"},
@@ -10089,7 +10089,7 @@
         {"t":626.92,"vi":"Bài sau, bài 5.4: job, chạy nền, và sống sót khi terminal đóng lại."}
       ]
     },
-    "lnx-5-4-job-chay-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-05-job-chay-nen-c41ed32b.mp4","durationSec":804.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-5-4-job-chay-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/05-tien-trinh-job-tin-hieu/05-05-job-chay-nen-c41ed32b.mp4","durationSec":804.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"de2d6540b9b1e772","etag":"fef504c84ffed8d604ad34511b99b022","kichThuoc":93688036,"giay":810,"goc":1795542387352,"noiDung":"e608ce081f6e1733"},
       "parts": [
         {"t":0,"den":115.57,"ten":"Ôn nhanh · hôm nay · Tiền cảnh, hậu cảnh, treo lại"},
         {"t":115.57,"den":230.54,"ten":"Chạy nền với dấu và, $! và wait · Chạy thật: $! và wait"},
@@ -10184,7 +10184,7 @@
         {"t":796.96,"vi":"Bài sau, bài 6.1, mở chương 6: biến, thay thế lệnh và số học."}
       ]
     },
-    "lnx-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-01-slide-chuong-6-6733aca0.mp4","durationSec":2284.96,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-01-slide-chuong-6-6733aca0.mp4","durationSec":2284.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0c54e479a058c901","etag":"fe98f2e0a45072e55d685c634dc82267","kichThuoc":307731157,"giay":2290,"goc":1796495667289,"noiDung":"53aa827f6d122f10"},
       "parts": [
         {"t":0,"den":157.56,"ten":"Mở đầu · bài này học gì"},
         {"t":157.56,"den":259.79,"ten":"Chạy thật trong container"},
@@ -10607,7 +10607,7 @@
         {"t":2281.5,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-6-1-bien-thay-the-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-02-bien-thay-the-lenh-a1e0c241.mp4","durationSec":714.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-6-1-bien-thay-the-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-02-bien-thay-the-lenh-a1e0c241.mp4","durationSec":714.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d5f8d186ba23e213","etag":"c42536f8a2fae2a12d159933cf9e7335","kichThuoc":80695758,"giay":720,"goc":1795533444182,"noiDung":"254b5fbaec2284a9"},
       "parts": [
         {"t":0,"den":95.59,"ten":"Ôn nhanh · hôm nay · Mô phỏng: shell viết lại dòng lệnh"},
         {"t":95.59,"den":182.72,"ten":"Chạy thật: dấu cách và ranh giới tên"},
@@ -10701,7 +10701,7 @@
         {"t":706.7,"vi":"Bài sau, bài 6.2: dấu nháy, luật duy nhất làm script thôi vỡ."}
       ]
     },
-    "lnx-6-2-dau-nhay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-03-dau-nhay-89b5ebe7.mp4","durationSec":683.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-6-2-dau-nhay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-03-dau-nhay-89b5ebe7.mp4","durationSec":683.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02a872ed91e49407","etag":"a0b5cf61efb8eebaa7bd4c335f42377b","kichThuoc":84369812,"giay":689,"goc":1795533239623,"noiDung":"644c040c4cfa81c6"},
       "parts": [
         {"t":0,"den":101.26,"ten":"Ôn nhanh · hôm nay · Mô phỏng: dấu nháy là một lớp màng"},
         {"t":101.26,"den":204.79,"ten":"Chạy thật: cắt từ và glob · Toàn bộ thứ tự khai triển"},
@@ -10790,7 +10790,7 @@
         {"t":675.17,"vi":"Bài sau, bài 6.3: khai triển tham số, xử lý chuỗi mà không rời khỏi bash."}
       ]
     },
-    "lnx-6-3-khai-trien-tham-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-04-khai-trien-tham-so-dbc919ff.mp4","durationSec":670.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-6-3-khai-trien-tham-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-04-khai-trien-tham-so-dbc919ff.mp4","durationSec":670.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"88ec8d9038bae91b","etag":"fac8a12707e478e67f912636b3d62f8b","kichThuoc":82753252,"giay":675,"goc":1795554547867,"noiDung":"757520366b131006"},
       "parts": [
         {"t":0,"den":93.92,"ten":"Ôn nhanh · hôm nay · Bốn toán tử mặc định"},
         {"t":93.92,"den":176.69,"ten":"Chạy thật: cấu hình bắt buộc"},
@@ -10876,7 +10876,7 @@
         {"t":663.25,"vi":"Bài sau, bài 6.4: mã thoát, điều kiện và case."}
       ]
     },
-    "lnx-6-4-ma-thoat-dieu-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-05-ma-thoat-dieu-kien-12d6440b.mp4","durationSec":653.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-6-4-ma-thoat-dieu-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-05-ma-thoat-dieu-kien-12d6440b.mp4","durationSec":653.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8406f045fc74cb92","etag":"a928a653454565553ab1a446d0e1e493","kichThuoc":76031077,"giay":658,"goc":1795538848900,"noiDung":"972023773208c31e"},
       "parts": [
         {"t":0,"den":106.23,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mã thoát là một cái đèn"},
         {"t":106.23,"den":215.65,"ten":"Chạy thật: những mã bạn sẽ gặp · && và || không phải if"},
@@ -10958,7 +10958,7 @@
         {"t":645.78,"vi":"Bài sau, bài 6.5: vòng lặp và hàm, khép lại chương 6."}
       ]
     },
-    "lnx-6-5-vong-lap-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-06-vong-lap-ham-5af42e23.mp4","durationSec":605.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-6-5-vong-lap-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/06-bien-dau-nhay-khai-trien/06-06-vong-lap-ham-5af42e23.mp4","durationSec":605.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b87d99a63bbc6947","etag":"8ddd3698a31a9fbdd06b2317d9d8373d","kichThuoc":74741051,"giay":611,"goc":1796204487289,"noiDung":"55b4176c36cc0a86"},
       "parts": [
         {"t":0,"den":85.5,"ten":"Ôn nhanh · hôm nay · for qua glob, mảng, khoảng"},
         {"t":85.5,"den":162,"ten":"Đừng lặp trên $(ls)"},
@@ -11038,7 +11038,7 @@
         {"t":597.76,"vi":"Bài sau, bài 7.1, mở chương 7: bộ khung của một script production."}
       ]
     },
-    "lnx-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-01-slide-chuong-7-b1ffc7a6.mp4","durationSec":2191.08,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-01-slide-chuong-7-b1ffc7a6.mp4","durationSec":2191.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d7bf341f5d7817f3","etag":"6574829baf518da091e065d2d337dc27","kichThuoc":318267059,"giay":2196,"goc":1795562159199,"noiDung":"844040a239aebe1a"},
       "parts": [
         {"t":0,"den":184.45,"ten":"Mở đầu · bài này học gì"},
         {"t":184.45,"den":350.73,"ten":"Chạy thật: ls cờ l bin sh cho…"},
@@ -11441,7 +11441,7 @@
         {"t":2187.59,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-7-1-khung-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-02-khung-script-7eff582c.mp4","durationSec":754.46,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-7-1-khung-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-02-khung-script-7eff582c.mp4","durationSec":754.46,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7978ededc09bc848","etag":"9c1e1f621e76004b57342c15900b7fa1","kichThuoc":96165373,"giay":760,"goc":1795539417487,"noiDung":"8e82971208f0f437"},
       "parts": [
         {"t":0,"den":91.92,"ten":"Ôn nhanh · hôm nay · Dòng shebang"},
         {"t":91.91,"den":197.69,"ten":"set -euo pipefail, từng cờ một · Chạy thật: một chữ gõ sai"},
@@ -11536,7 +11536,7 @@
         {"t":747.08,"vi":"Bài sau, bài 7.2: tham số, tuỳ chọn và kiểm tính hợp lệ."}
       ]
     },
-    "lnx-7-2-tham-so-kiem-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-03-tham-so-kiem-tra-757e2db1.mp4","durationSec":559.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-7-2-tham-so-kiem-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-03-tham-so-kiem-tra-757e2db1.mp4","durationSec":559.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f20a231c256c1fc1","etag":"0c7fbe50375674dfa76ccc49cadd0062","kichThuoc":71239498,"giay":564,"goc":1795537782878,"noiDung":"e8ba97cec42c4c01"},
       "parts": [
         {"t":0,"den":99.52,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn cánh cửa"},
         {"t":99.51,"den":182.83,"ten":"Chạy thật: ba cách viết, ba kết quả · getopts: cờ ngắn"},
@@ -11614,7 +11614,7 @@
         {"t":552.15,"vi":"Bài sau, bài 7.3: trap, tệp tạm và khoá."}
       ]
     },
-    "lnx-7-3-trap-don-dep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-04-trap-don-dep-0c7434b4.mp4","durationSec":705.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-7-3-trap-don-dep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-04-trap-don-dep-0c7434b4.mp4","durationSec":705.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f21a1016461f5f87","etag":"1857eaecaeb3e2d967c29768935803f0","kichThuoc":94742749,"giay":710,"goc":1795542322728,"noiDung":"23191ce4cb56857a"},
       "parts": [
         {"t":0,"den":95.67,"ten":"Ôn nhanh · hôm nay · Mô phỏng: sáu lối ra, một cánh cửa"},
         {"t":95.67,"den":179.07,"ten":"Chạy thật: sáu cách chết"},
@@ -11700,7 +11700,7 @@
         {"t":697.47,"vi":"Bài sau, bài 7.4: gỡ lỗi một script mà không rắc echo khắp nơi."}
       ]
     },
-    "lnx-7-4-go-loi-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-05-go-loi-script-fbc9cba3.mp4","durationSec":589.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-7-4-go-loi-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-05-go-loi-script-fbc9cba3.mp4","durationSec":589.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"895f23d518a20de7","etag":"528927753267fd650f35f21ff6ae0648","kichThuoc":68067802,"giay":595,"goc":1795538534181,"noiDung":"6feebee468c40f74"},
       "parts": [
         {"t":0,"den":104.29,"ten":"Ôn nhanh · hôm nay · Mô phỏng: năm tia X cho một script"},
         {"t":104.29,"den":190.43,"ten":"Chạy thật: đọc một vệt trace · Năm bậc gỡ lỗi"},
@@ -11775,7 +11775,7 @@
         {"t":580.97,"vi":"Bài sau, bài 7.5: một script hoàn chỉnh, và khi nào bash là công cụ sai."}
       ]
     },
-    "lnx-7-5-script-hoan-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-06-script-hoan-chinh-2f910186.mp4","durationSec":557.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-7-5-script-hoan-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/07-viet-script-production/07-06-script-hoan-chinh-2f910186.mp4","durationSec":557.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b9958183461a8ddf","etag":"ab389dc1f1160028593612f8619a276d","kichThuoc":79298515,"giay":562,"goc":1795538243499,"noiDung":"def7fc9a9c238979"},
       "parts": [
         {"t":0,"den":90.37,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chín khối, chín bài"},
         {"t":90.37,"den":170.8,"ten":"Chạy thật: chạy thử trọn vẹn"},
@@ -11849,7 +11849,7 @@
         {"t":547.84,"vi":"Bài sau, bài 8.1, mở chương 8: PATH, và vì sao có command not found."}
       ]
     },
-    "lnx-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-01-slide-chuong-8-252bbc46.mp4","durationSec":1955.58,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-01-slide-chuong-8-252bbc46.mp4","durationSec":1955.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"347c01c3186a9f9e","etag":"bd06b5ef206f190110b0688c3a3fd1a6","kichThuoc":294046384,"giay":1961,"goc":1795874497036,"noiDung":"dae68ba5cc0b7fc4"},
       "parts": [
         {"t":0,"den":110.56,"ten":"Mở đầu · bài này học gì"},
         {"t":110.56,"den":218.45,"ten":"Bước một là bảng băm"},
@@ -12194,7 +12194,7 @@
         {"t":1948.67,"vi":"Bài kế là 8.1: PATH. Hẹn gặp bạn."}
       ]
     },
-    "lnx-8-1-path": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-02-path-bae17eb4.mp4","durationSec":683.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-8-1-path": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-02-path-bae17eb4.mp4","durationSec":683.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e919536b9183feaf","etag":"3ed8342ba01b62267ed0b210178d06d9","kichThuoc":86695737,"giay":689,"goc":1795538784299,"noiDung":"ea839a5b85aff2b5"},
       "parts": [
         {"t":0,"den":95.51,"ten":"Ôn nhanh · hôm nay · PATH thật ra là gì"},
         {"t":95.51,"den":171.86,"ten":"Thứ tự tra cứu đầy đủ · Chạy thật: type, command -v, which"},
@@ -12277,7 +12277,7 @@
         {"t":676.23,"vi":"Bài sau, bài 8.2: tệp khởi động, rốt cuộc tệp nào được đọc."}
       ]
     },
-    "lnx-8-2-file-khoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-03-file-khoi-dong-67dd237b.mp4","durationSec":542.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-8-2-file-khoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-03-file-khoi-dong-67dd237b.mp4","durationSec":542.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"12819630f883c916","etag":"5db20b040acf46cdbd500cd07b61c256","kichThuoc":72568805,"giay":548,"goc":1795554655411,"noiDung":"6cdb7477536ecffb"},
       "parts": [
         {"t":0,"den":84.93,"ten":"Ôn nhanh · hôm nay · Ba loại shell"},
         {"t":84.93,"den":170.99,"ten":"Mô phỏng: ba cánh cửa, ba bộ tệp · Bảng quyết định"},
@@ -12349,7 +12349,7 @@
         {"t":534.36,"vi":"Bài sau, bài 8.3: biến môi trường trong thực tế, và bí mật thì đặt ở đâu."}
       ]
     },
-    "lnx-8-3-bien-moi-truong-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-04-bien-moi-truong-bi-mat-d9e47eb4.mp4","durationSec":533.46,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-8-3-bien-moi-truong-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-04-bien-moi-truong-bi-mat-d9e47eb4.mp4","durationSec":533.46,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"69917cfd6ed1859d","etag":"5f1886b8b143e83965cc26a9a1937496","kichThuoc":67855697,"giay":539,"goc":1795532967657,"noiDung":"ed2ab7a7e596f974"},
       "parts": [
         {"t":0,"den":83.6,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bản sao đóng băng"},
         {"t":83.6,"den":179.47,"ten":"Chạy thật: export, và đóng băng · Con không sửa được cha"},
@@ -12421,7 +12421,7 @@
         {"t":524.62,"vi":"Bài sau, bài 8.4: tuỳ biến shell, bí danh, hàm, dấu nhắc và lịch sử."}
       ]
     },
-    "lnx-8-4-tuy-bien-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-05-tuy-bien-shell-b5af1fcc.mp4","durationSec":604.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-8-4-tuy-bien-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/08-moi-truong-path-khoi-dong/08-05-tuy-bien-shell-b5af1fcc.mp4","durationSec":604.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"af0782255c4e027c","etag":"5be6021eb18b84ad3baca44876bb1ae7","kichThuoc":71648744,"giay":610,"goc":1795538484827,"noiDung":"8ded249ad75a62ff"},
       "parts": [
         {"t":0,"den":89.56,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bí danh chỉ thay chữ"},
         {"t":89.56,"den":188.4,"ten":"Chạy thật: bí danh và hàm · Dấu nhắc PS1"},
@@ -12508,7 +12508,7 @@
         {"t":596.01,"vi":"Chương sau, bài 9.1: mạng nhìn từ shell, giao diện, cổng và DNS."}
       ]
     },
-    "lnx-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-01-slide-chuong-9-4f935c3b.mp4","durationSec":2641.39,"nguonCau":"srt","nguonPhan":"cau",
+    "lnx-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-01-slide-chuong-9-4f935c3b.mp4","durationSec":2641.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0ce5ff9bc34c8793","etag":"3edc649796e0e2847f98338bd6486f27","kichThuoc":390995040,"giay":2647,"goc":1795568648197,"noiDung":"3a042401edd65230"},
       "parts": [
         {"t":0,"den":144.24,"ten":"Mở đầu · bài này học gì"},
         {"t":144.24,"den":261.06,"ten":"Chạy thật từ laptop"},
@@ -12947,7 +12947,7 @@
         {"t":2637.95,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "lnx-9-1-giao-dien-cong-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-02-giao-dien-cong-dns-00558349.mp4","durationSec":969.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-9-1-giao-dien-cong-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-02-giao-dien-cong-dns-00558349.mp4","durationSec":969.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e584b097924d8ddb","etag":"ba26b0992c4c58ebdb78b580199d7c5c","kichThuoc":120127071,"giay":975,"goc":1795540649614,"noiDung":"38e0a67344469f75"},
       "parts": [
         {"t":0,"den":103.36,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn bệnh, một câu than"},
         {"t":103.36,"den":195.69,"ten":"Chạy thật: ip trên máy khách · ss: ai đang lắng nghe"},
@@ -13059,7 +13059,7 @@
         {"t":963.21,"vi":"Bài sau, 9.2: curl, những cờ thật sự quan trọng."}
       ]
     },
-    "lnx-9-2-curl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-03-curl-56d75d35.mp4","durationSec":842.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-9-2-curl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-03-curl-56d75d35.mp4","durationSec":842.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c9a1ca3254f18c26","etag":"90e2461626173b7ba66628b0ac8a7c28","kichThuoc":102489159,"giay":848,"goc":1795542250797,"noiDung":"878ee23fdc4d3092"},
       "parts": [
         {"t":0,"den":113.8,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mặc định nói dối"},
         {"t":113.8,"den":192.66,"ten":"Lưu output: -o hay -O · Một request HTTPS, bốn chặng"},
@@ -13164,7 +13164,7 @@
         {"t":834.63,"vi":"Bài sau, 9.3: SSH, khoá, tệp cấu hình và đường hầm."}
       ]
     },
-    "lnx-9-3-ssh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-04-ssh-32e4c920.mp4","durationSec":1057.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-9-3-ssh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-04-ssh-32e4c920.mp4","durationSec":1057.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b8e454d16a7f7f07","etag":"e2957cd16b183e413b6ce108453b303f","kichThuoc":142215710,"giay":1062,"goc":1795542742341,"noiDung":"8a9a9193afc2a79a"},
       "parts": [
         {"t":0,"den":100.25,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ổ khoá và chìa"},
         {"t":100.25,"den":203.3,"ten":"Sinh khoá, cài khoá, quyền · Chạy thật: sinh và cài khoá"},
@@ -13283,7 +13283,7 @@
         {"t":1048.45,"vi":"Bài sau, 9.4: chuyển tệp bằng scp, rsync, và dấu gạch chéo cuối."}
       ]
     },
-    "lnx-9-4-scp-rsync": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-05-scp-rsync-ed94fcd7.mp4","durationSec":720.65,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-9-4-scp-rsync": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-05-scp-rsync-ed94fcd7.mp4","durationSec":720.65,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3bba4d86da07d2bf","etag":"47444b4e97c2284222cf70f3dd4982b5","kichThuoc":81661019,"giay":726,"goc":1795533349751,"noiDung":"00e589cd6cb96f6a"},
       "parts": [
         {"t":0,"den":121.39,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một dấu gạch chéo"},
         {"t":121.39,"den":230.76,"ten":"Dấu / cuối NGUỒN · Chạy thật: có và không có gạch chéo"},
@@ -13377,7 +13377,7 @@
         {"t":713.22,"vi":"Bài sau, 9.5: tường lửa, và gói tin thật ra dừng ở đâu."}
       ]
     },
-    "lnx-9-5-tuong-lua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-06-tuong-lua-28c2e2b0.mp4","durationSec":793.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "lnx-9-5-tuong-lua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/linux-bash/09-mang-may-tu-xa/09-06-tuong-lua-28c2e2b0.mp4","durationSec":793.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fbbfd515efcf8530","etag":"3984bf1d69bff84012ff2938a3286314","kichThuoc":93024773,"giay":799,"goc":1796453463707,"noiDung":"2819276346950863"},
       "parts": [
         {"t":0,"den":103.9,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba chỗ vứt gói tin"},
         {"t":103.9,"den":205.44,"ten":"Chạy thật: dựng ufw · Chạy thật: ai qua, ai bị vứt"},

@@ -2,7 +2,7 @@
   "courseSlug": "oop-with-java-lab",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "lab211-bai-lon-nhieu-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/05-oop-trong-model-tep-nhom-hard/05-03-bai-lon-nhieu-tang-f135ed33.mp4","durationSec":601.69,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-bai-lon-nhieu-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/05-oop-trong-model-tep-nhom-hard/05-03-bai-lon-nhieu-tang-f135ed33.mp4","durationSec":601.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6282b8b12c439ab","etag":"48b8d1327a7d646d2418d8e9c2699d9a","kichThuoc":57541205,"giay":607,"goc":1796709728894,"noiDung":"3de6af3809e7a669"},
       "parts": [
         {"t":0,"den":105.02,"ten":"Chào bạn · Bài 5.3 — Bài lớn nhiều tầng"},
         {"t":105.02,"den":200.09,"ten":"Bốn tầng kiến trúc chuẩn theo hướng dẫn của thầy"},
@@ -92,7 +92,7 @@
         {"t":588.52,"vi":"Giờ bạn kéo xuống dưới video, mở phòng thực hành trực tuyến để luyện sáu đề cuối từ P0085 tới L.P0025, rồi hẵng sang bài sáu chấm một nhé."}
       ]
     },
-    "lab211-bay-nguoi-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-03-bay-nguoi-cham-597b07ab.mp4","durationSec":813.17,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-bay-nguoi-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-03-bay-nguoi-cham-597b07ab.mp4","durationSec":813.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b854ad3512353ec","etag":"49e81e59984d77aa4be508d430d85ecc","kichThuoc":74946480,"giay":818,"goc":1796730442138,"noiDung":"65e1e2734b0b782b"},
       "parts": [
         {"t":0,"den":116.33,"ten":"Chào bạn · Bài 6.3 LAB211"},
         {"t":116.33,"den":241.04,"ten":"Cửa 1 (2/2): ngày, lệch một đơn vị & đầu vào"},
@@ -212,7 +212,7 @@
         {"t":802.25,"vi":"Giờ bạn kéo xuống ngay dưới video, mở mục thuật toán tham khảo trong phòng thực hành, tự chấm lại bài gần nhất rồi hẵng sang bài 6.4 nhé."}
       ]
     },
-    "lab211-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-05-cach-hoc-ba86a6c3.mp4","durationSec":610.44,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-05-cach-hoc-ba86a6c3.mp4","durationSec":610.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9381f79a60d1306c","etag":"635429115b7a74e326edd0e8ebadf81d","kichThuoc":55042829,"giay":616,"goc":1796486413152,"noiDung":"2656755a7262f127"},
       "parts": [
         {"t":0,"den":97.11,"ten":"Chào bạn · Mục 0 · Bài 0.5 · Vì sao bài giảng cố tình ngắn?"},
         {"t":97.11,"den":200.26,"ten":"Công cụ 1: 54 đề thật xếp theo LOC"},
@@ -309,7 +309,7 @@
         {"t":602.75,"vi":"Làm xong bài trắc nghiệm Mục không, rồi hẵng sang bài một chấm một về kiến trúc MVC nhé."}
       ]
     },
-    "lab211-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-04-cai-dat-7339fe1f.mp4","durationSec":510.22,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-04-cai-dat-7339fe1f.mp4","durationSec":510.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4045cbbed132184e","etag":"b0e0feaf1375b6572b6ca6ea8f23aa76","kichThuoc":46468077,"giay":515,"goc":1796472658889,"noiDung":"c9c17df47a4cb8be"},
       "parts": [
         {"t":0,"den":99.16,"ten":"Chào bạn · Ôn bài không chấm ba"},
         {"t":99.16,"den":207.9,"ten":"Bốn mảnh ghép công cụ của đề cương"},
@@ -382,7 +382,7 @@
         {"t":500.46,"vi":"Luôn tải từ liên kết chính chủ trên Exp Hub để tránh trang giả, rồi sang bài không chấm năm tìm hiểu trọn bộ máy luyện tập nhé."}
       ]
     },
-    "lab211-capstone-tu-ra-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-03-capstone-tu-ra-de-a6f89b50.mp4","durationSec":546.77,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-capstone-tu-ra-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-03-capstone-tu-ra-de-a6f89b50.mp4","durationSec":546.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1f8dbf83299ce3b6","etag":"2f80be0a4c2ac97ed134bfcc2cab83ec","kichThuoc":53047662,"giay":552,"goc":1796740921838,"noiDung":"432f48e8b0ae89cb"},
       "parts": [
         {"t":0,"den":102.56,"ten":"Chào bạn · Bài 7.3 Capstone"},
         {"t":102.56,"den":178.68,"ten":"Bước 1: tự ra đề quản lý nhỏ"},
@@ -474,7 +474,7 @@
         {"t":533.51,"vi":"Giờ bạn kéo xuống dưới video, bấm liên kết khu thực hành LAB211 để làm năm mươi bốn đề và tự ra đề. Xong bài kiểm tra Phần bảy thì sang bài tám chấm một nhé."}
       ]
     },
-    "lab211-checkstyle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-01-checkstyle-7bdcd6b1.mp4","durationSec":833.44,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-checkstyle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-01-checkstyle-7bdcd6b1.mp4","durationSec":833.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3570cbec4cad9518","etag":"b61b5e334cca114e27d8180dc71ecc4c","kichThuoc":76538668,"giay":839,"goc":1796746007180,"noiDung":"966fc26b12c18d39"},
       "parts": [
         {"t":0,"den":85.83,"ten":"Chào bạn · Phần 7 · Bài 7.1"},
         {"t":85.83,"den":207.76,"ten":"Đặt tên 1.2 – 1.4: gói, lớp, giao diện, hàm"},
@@ -596,7 +596,7 @@
         {"t":822.64,"vi":"Giờ bạn mở liên kết Exp Hub dưới video để cài CheckStyle, tự soát ba lượt và làm Quiz bảy trước khi sang bài bảy chấm hai nhé."}
       ]
     },
-    "lab211-chi-phi-thuat-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-02-chi-phi-thuat-toan-262e2058.mp4","durationSec":510.43,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-chi-phi-thuat-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/07-quy-uoc-code-cua-review-nang-cao/07-02-chi-phi-thuat-toan-262e2058.mp4","durationSec":510.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"86334a9e450284fd","etag":"ff1afc725c1132b76a03eeffcad80846","kichThuoc":46537549,"giay":516,"goc":1796739897169,"noiDung":"95c6be5630a52077"},
       "parts": [
         {"t":0,"den":106.29,"ten":"Chào bạn · LAB211 Bài 7.2 · Vấn đáp: đo, không phải tuyên bố"},
         {"t":106.29,"den":195.37,"ten":"Bậc hai O(n²): gấp đôi n, việc tăng gấp bốn"},
@@ -666,7 +666,7 @@
         {"t":500.01,"vi":"Giờ bạn kéo xuống dưới video, mở bảng tham chiếu thuật toán đo thật để ôn số liệu cho buổi vấn đáp, rồi sang bài 7.3 nhé."}
       ]
     },
-    "lab211-clo-ky-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-03-clo-ky-nang-52be7887.mp4","durationSec":684.1,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-clo-ky-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-03-clo-ky-nang-52be7887.mp4","durationSec":684.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f4ec7cac2f57cfcc","etag":"0712cd5297c333b3a269efca3d9ed74d","kichThuoc":70224878,"giay":689,"goc":1796472101468,"noiDung":"9fdcdc78963f371d"},
       "parts": [
         {"t":0,"den":134.59,"ten":"Chào bạn · Bài 0.3 Chuẩn đầu ra & kỹ năng"},
         {"t":134.59,"den":226.71,"ten":"Kỹ năng 1: Nhập liệu & bẫy nextInt — nextLine"},
@@ -766,7 +766,7 @@
         {"t":679.66,"vi":"Xong rồi hẵng sang bài không chấm bốn nhé."}
       ]
     },
-    "lab211-comparator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/04-crud-collections-comparator/04-02-comparator-1bde2b4c.mp4","durationSec":745.95,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-comparator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/04-crud-collections-comparator/04-02-comparator-1bde2b4c.mp4","durationSec":745.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5796b3c4a7e253db","etag":"75a9d49dfee29c3d5dd577ce5b3b7323","kichThuoc":72923950,"giay":751,"goc":1797086906203,"noiDung":"ff3bac68ac18674a"},
       "parts": [
         {"t":0,"den":109.51,"ten":"Chào bạn · Bài 4.2 LAB211 · Vì sao cần Comparator?"},
         {"t":109.51,"den":203.05,"ten":"Dạng nối tiêu chí trên JDK 8"},
@@ -881,7 +881,7 @@
         {"t":736.19,"vi":"Hãy tự gõ trọn vẹn bài nhập, sắp và hiển thị sinh viên, rồi hẵng sang bài bốn chấm ba chương trình quản lý hoàn chỉnh nhé."}
       ]
     },
-    "lab211-crud-menu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/04-crud-collections-comparator/04-01-crud-menu-7a70585b.mp4","durationSec":613.42,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-crud-menu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/04-crud-collections-comparator/04-01-crud-menu-7a70585b.mp4","durationSec":613.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8412b80c9a0f4a5b","etag":"690d210d6942e1c6eeba4c6430869ad8","kichThuoc":59545287,"giay":619,"goc":1796720726693,"noiDung":"46d63baea99ea2a7"},
       "parts": [
         {"t":0,"den":108.7,"ten":"Chào bạn · Phần 4 · Bài 4.1"},
         {"t":108.7,"den":195.66,"ten":"Khung Main (1/2): Biến đầu khối & vòng lặp"},
@@ -969,7 +969,7 @@
         {"t":601.32,"vi":"Giờ bạn kéo xuống dưới video, mở liên kết phòng luyện tập làm bài Từ điển với LinkedHashMap cho vững khung này, rồi sang bài 4.2 về Comparator nhé."}
       ]
     },
-    "lab211-doc-ghi-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/05-oop-trong-model-tep-nhom-hard/05-02-doc-ghi-tep-54596839.mp4","durationSec":745.02,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-doc-ghi-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/05-oop-trong-model-tep-nhom-hard/05-02-doc-ghi-tep-54596839.mp4","durationSec":745.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a0cf51f50b6ed98b","etag":"c30880b4a789623c663b970cef94698d","kichThuoc":70770436,"giay":750,"goc":1796728376876,"noiDung":"4fb0fe4f91ec5c37"},
       "parts": [
         {"t":0,"den":81.83,"ten":"Chào bạn · LAB211 Bài 5.2 · Vì sao dữ liệu hỏng âm thầm?"},
         {"t":81.83,"den":168.13,"ten":"Check sheet 1.1: ai được đụng vào tệp?"},
@@ -1066,7 +1066,7 @@
         {"t":729.74,"vi":"Giờ bạn kéo xuống ngay dưới video, mở bộ bài luyện P0078, P0079, P0076 và P0059 để thực hành, rồi hẵng sang bài 5.3 nhé."}
       ]
     },
-    "lab211-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-22bce287.mp4","durationSec":544.36,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-22bce287.mp4","durationSec":544.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf59a496ae1ec4d1","etag":"3b51389cee6ed8e6a75468aa0fd1514a","kichThuoc":52184218,"giay":550,"goc":1796549162515,"noiDung":"498b4979f81e6c0c"},
       "parts": [
         {"t":0,"den":85.06,"ten":"Chào bạn · Giới thiệu LAB211"},
         {"t":85.06,"den":168.33,"ten":"Đề cương 60 buổi: chỉ thực hành và review"},
@@ -1148,7 +1148,7 @@
         {"t":536.66,"vi":"Bạn mở xem thử kho đề, rồi sang ngay bài không chấm hai để hiểu rõ cách đánh giá nhé."}
       ]
     },
-    "lab211-ke-hoach-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-01-ke-hoach-thi-f5c98de7.mp4","durationSec":646.04,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-ke-hoach-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-01-ke-hoach-thi-f5c98de7.mp4","durationSec":646.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"764b02221dced32c","etag":"9621d9204b3b4f28c762a6da7e47c4dc","kichThuoc":63480700,"giay":651,"goc":1796729490477,"noiDung":"ffd8530a4d82286e"},
       "parts": [
         {"t":0,"den":120.2,"ten":"Chào bạn · Phần 6 · Bài 6.1"},
         {"t":120.2,"den":226.11,"ten":"Phút 0 đến 15: đọc đề hai lần và dựng khung Guide"},
@@ -1247,7 +1247,7 @@
         {"t":636.03,"vi":"Giờ bạn kéo xuống dưới video, bấm giờ làm một bài ở Phần tám, tự soát tờ kiểm tra rồi hẵng sang bài sáu chấm hai nhé."}
       ]
     },
-    "lab211-kien-truc-phan-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/01-kien-truc-chuan-ky-nang-nen-bat-buoc/01-01-kien-truc-phan-tang-aed00963.mp4","durationSec":808.04,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-kien-truc-phan-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/01-kien-truc-chuan-ky-nang-nen-bat-buoc/01-01-kien-truc-phan-tang-aed00963.mp4","durationSec":808.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f1fa8883135fb5b4","etag":"d20292005261f09904e8dae0c3c43f97","kichThuoc":80072918,"giay":813,"goc":1796553115370,"noiDung":"2775b2359929f730"},
       "parts": [
         {"t":0,"den":111.46,"ten":"Chào bạn · Phần 1 · Bài 1.1"},
         {"t":111.46,"den":194.74,"ten":"Chín gói theo Guide (1/2): hằng, thực thể, phiếu & kho"},
@@ -1365,7 +1365,7 @@
         {"t":800.55,"vi":"Luyện chắc hai dự án mẫu đó xong rồi hẵng sang bài một chấm hai về nhập liệu an toàn nhé."}
       ]
     },
-    "lab211-ngay-thang-lenient": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-02-ngay-thang-lenient-d8db1a10.mp4","durationSec":461.34,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-ngay-thang-lenient": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-02-ngay-thang-lenient-d8db1a10.mp4","durationSec":461.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9b01a11b160cf39","etag":"b1402a9eaf74184d931bee8b02df270b","kichThuoc":43116475,"giay":467,"goc":1796729609597,"noiDung":"ed652a1951c1afe1"},
       "parts": [
         {"t":0,"den":90.92,"ten":"Chào bạn · Bài 3.2 Ngày tháng: bẫy lenient"},
         {"t":90.92,"den":176.05,"ten":"Mô phỏng 3D: cửa an ninh hai vòng"},
@@ -1431,7 +1431,7 @@
         {"t":450.61,"vi":"Giờ bạn kéo xuống dưới video, mở tài liệu tham khảo ngày tháng, tự gõ lại checkDate với các ca biên rồi sang bài ba chấm ba nhé."}
       ]
     },
-    "lab211-nhap-lieu-validator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/01-kien-truc-chuan-ky-nang-nen-bat-buoc/01-02-nhap-lieu-validator-a99c9dbb.mp4","durationSec":669.94,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-nhap-lieu-validator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/01-kien-truc-chuan-ky-nang-nen-bat-buoc/01-02-nhap-lieu-validator-a99c9dbb.mp4","durationSec":669.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"930449ff4b51cfa9","etag":"f2ec78bf4d1956651f1dff12b327951a","kichThuoc":63165400,"giay":675,"goc":1796553478130,"noiDung":"207c8dc38bc941db"},
       "parts": [
         {"t":0,"den":111.62,"ten":"Chào bạn · Bài 1.2: Nhập liệu an toàn"},
         {"t":111.62,"den":220.55,"ten":"Sơ đồ hai nửa: Main đọc, Validation kiểm"},
@@ -1529,7 +1529,7 @@
         {"t":658.6,"vi":"Giờ bạn kéo xuống dưới video, luyện bài Input and display Person Info cho gọn, rồi hẵng sang bài một chấm ba về xuất đúng định dạng nhé."}
       ]
     },
-    "lab211-oop-trong-entity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/05-oop-trong-model-tep-nhom-hard/05-01-oop-trong-entity-9cb769e8.mp4","durationSec":681.59,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-oop-trong-entity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/05-oop-trong-model-tep-nhom-hard/05-01-oop-trong-entity-9cb769e8.mp4","durationSec":681.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"89c4c64d7286a4eb","etag":"1d4b8e660746cb929b96d5097500027a","kichThuoc":63952314,"giay":687,"goc":1796718513940,"noiDung":"9cd313f0767a6b2f"},
       "parts": [
         {"t":0,"den":113.36,"ten":"Chào bạn · Phần 5 · Bài 5.1"},
         {"t":113.36,"den":202.28,"ten":"Sơ đồ lớp UML: Shape trừu tượng và các lớp con"},
@@ -1637,7 +1637,7 @@
         {"t":667.97,"vi":"Giờ bạn kéo xuống dưới video, mở phòng luyện lập trình làm ngay ba bài Shapes P0080, Cards P0082 và Bees P0081 cho thật chắc tay nhé."}
       ]
     },
-    "lab211-quan-ly-hoan-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/04-crud-collections-comparator/04-03-quan-ly-hoan-chinh-dac051bf.mp4","durationSec":701.34,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-quan-ly-hoan-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/04-crud-collections-comparator/04-03-quan-ly-hoan-chinh-dac051bf.mp4","durationSec":701.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cee642e9679db782","etag":"673298a68feedaa6b24864ec104a35ca","kichThuoc":67974058,"giay":707,"goc":1796735475674,"noiDung":"fa9c2bc3a90850bc"},
       "parts": [
         {"t":0,"den":87.33,"ten":"Chào bạn · Bài 4.3 — Chương trình quản lý hoàn chỉnh"},
         {"t":87.33,"den":201.01,"ten":"Bức tranh sáu tầng theo Guide của thầy"},
@@ -1730,7 +1730,7 @@
         {"t":689.59,"vi":"Kéo xuống dưới video, mở phòng luyện lập trình để làm trọn bốn bài quản lý nhé. Xong Quiz bốn thì sang bài năm chấm một — OOP trong model."}
       ]
     },
-    "lab211-quy-trinh-5-buoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/02-khoi-dong-nhom-bai-nho/02-01-quy-trinh-5-buoc-ae88bcea.mp4","durationSec":568.94,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-quy-trinh-5-buoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/02-khoi-dong-nhom-bai-nho/02-01-quy-trinh-5-buoc-ae88bcea.mp4","durationSec":568.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8fc99d08a38ff097","etag":"fe1ac0be92e99c7987f9c4bd696318ba","kichThuoc":52453653,"giay":574,"goc":1796549873053,"noiDung":"88ac13db03760976"},
       "parts": [
         {"t":0,"den":97.04,"ten":"Chào bạn · Phần 2 · Bài 2.1"},
         {"t":97.04,"den":172.25,"ten":"Bước 2 — Dựng khung gói theo Guide"},
@@ -1814,7 +1814,7 @@
         {"t":563.22,"vi":"Hãy chạy trọn năm bước lên nó rồi hẵng sang bài hai chấm hai nhé."}
       ]
     },
-    "lab211-sap-xep-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/02-khoi-dong-nhom-bai-nho/02-02-sap-xep-tim-kiem-73f4fdda.mp4","durationSec":623.71,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-sap-xep-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/02-khoi-dong-nhom-bai-nho/02-02-sap-xep-tim-kiem-73f4fdda.mp4","durationSec":623.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14199890b44a333b","etag":"b73145f029fe9b9553e056e66d3d3c41","kichThuoc":56729659,"giay":629,"goc":1796550893398,"noiDung":"74b275db7c83e6d0"},
       "parts": [
         {"t":0,"den":117.86,"ten":"Chào bạn · Bài 2.2: Sắp xếp & tìm kiếm"},
         {"t":117.86,"den":217.11,"ten":"Mô phỏng Bubble Sort trên [5, 2, 4, 1]"},
@@ -1901,7 +1901,7 @@
         {"t":610.24,"vi":"Giờ bạn kéo xuống dưới video, luyện đề P0001 đến P0005 rồi P0010, P0006 và xem bảng so sánh trước khi sang bài hai chấm ba nhé."}
       ]
     },
-    "lab211-so-he-co-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-03-so-he-co-so-255921a3.mp4","durationSec":666.11,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-so-he-co-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-03-so-he-co-so-255921a3.mp4","durationSec":666.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"35b2b8b8caf31820","etag":"4acdf1ad412ce6a55d7dd3cfe246a627","kichThuoc":59639808,"giay":671,"goc":1796552104673,"noiDung":"cf6239a59f7d4fd0"},
       "parts": [
         {"t":0,"den":109.68,"ten":"Chào bạn · Phần 3 · Bài 3.3 · Đúng 90% vẫn mất 10% cuối"},
         {"t":109.68,"den":192.72,"ten":"Hàm convertBinary chuẩn JDK 8"},
@@ -1996,7 +1996,7 @@
         {"t":653.08,"vi":"Giờ bạn kéo xuống dưới video, bấm liên kết luyện P0011 kèm P0061 và P0050, làm trắc nghiệm Phần ba rồi sang bài 4.1 nhé."}
       ]
     },
-    "lab211-so-tay-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-02-so-tay-loi-f9bd7e4f.mp4","durationSec":647.23,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-so-tay-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-02-so-tay-loi-f9bd7e4f.mp4","durationSec":647.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b1c2737b38ac7966","etag":"99f56eeccf6db4bfc883b7b6166b0e15","kichThuoc":62013640,"giay":652,"goc":1796738906577,"noiDung":"d29568429830eac8"},
       "parts": [
         {"t":0,"den":107.56,"ten":"Chào bạn · Bài 6.2 Sổ tay lỗi 60 giây"},
         {"t":107.56,"den":192.94,"ten":"Lỗi biên dịch: cannot find symbol và thiếu chấm phẩy"},
@@ -2092,7 +2092,7 @@
         {"t":637.9,"vi":"Giờ bạn kéo xuống khu thực hành Sổ tay lỗi ngay dưới video để ôn trọn bảng chữa lỗi, rồi sang bài sáu chấm ba nhé."}
       ]
     },
-    "lab211-thuc-hanh-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/08-thuc-hanh-day-du-54-bai-lab211/08-01-thuc-hanh-de-068101c7.mp4","durationSec":741.6,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-thuc-hanh-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/08-thuc-hanh-day-du-54-bai-lab211/08-01-thuc-hanh-de-068101c7.mp4","durationSec":741.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6f38d86112f0ba2c","etag":"14d0a6eb1887e3ddbff91c742357d336","kichThuoc":68092375,"giay":747,"goc":1796734831046,"noiDung":"b27759cb0b86103a"},
       "parts": [
         {"t":0,"den":126.8,"ten":"Chào bạn · Phần 8 · Bài 8.1"},
         {"t":126.8,"den":230.65,"ten":"Bài 01 & 02: Ví tiền và sắp xếp lương nhân sự"},
@@ -2198,7 +2198,7 @@
         {"t":726.86,"vi":"Giờ bạn kéo xuống dưới video, mở từng thẻ bài dễ trên phòng luyện thực hành LAB211 và tự gõ lại bằng NetBeans cùng JDK 8. Xong vững rồi hẵng sang bài tám chấm hai mức trung bình nhé."}
       ]
     },
-    "lab211-thuc-hanh-kho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/08-thuc-hanh-day-du-54-bai-lab211/08-03-thuc-hanh-kho-2e922557.mp4","durationSec":807.68,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-thuc-hanh-kho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/08-thuc-hanh-day-du-54-bai-lab211/08-03-thuc-hanh-kho-2e922557.mp4","durationSec":807.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"47d7e11c531f8fd5","etag":"5a49dc9356c8037e5f102c2188eb0ad9","kichThuoc":78084610,"giay":813,"goc":1796712591351,"noiDung":"698a42a3bd160163"},
       "parts": [
         {"t":0,"den":112.26,"ten":"Chào bạn · Thực hành Khó (19 bài)"},
         {"t":112.26,"den":209.41,"ten":"Nhóm 1 (1/2): Hệ cơ số, Ma trận và Handy Expense"},
@@ -2309,7 +2309,7 @@
         {"t":795.58,"vi":"Giờ bạn kéo xuống ngay dưới video, mở bài một đổi hệ cơ số trên hệ thống luyện tập để khởi động, luyện chắc từng nhóm rồi sang CSD201 nhé."}
       ]
     },
-    "lab211-thuc-hanh-trung-binh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/08-thuc-hanh-day-du-54-bai-lab211/08-02-thuc-hanh-trung-binh-6ae33a7f.mp4","durationSec":950.06,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-thuc-hanh-trung-binh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/08-thuc-hanh-day-du-54-bai-lab211/08-02-thuc-hanh-trung-binh-6ae33a7f.mp4","durationSec":950.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"05a98b91209cd285","etag":"18c3ba69a534355adc4c08462b114322","kichThuoc":90764166,"giay":955,"goc":1796736183640,"noiDung":"22b949dd07dbb637"},
       "parts": [
         {"t":0,"den":81.93,"ten":"Chào bạn · Bài 8.2: Thực hành Trung bình"},
         {"t":81.93,"den":245.25,"ten":"Trước khi làm: đề cũ vs tờ check sheet"},
@@ -2470,7 +2470,7 @@
         {"t":936.6,"vi":"Giờ bạn kéo xuống ngay dưới video, luyện lần lượt hai mươi hai thẻ bài từ sáu mươi hai phút tới một trăm mười bảy phút. Làm thật chắc tay rồi hẵng sang bài tám chấm ba mười chín bài khó nhé."}
       ]
     },
-    "lab211-validation-ngoai-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-01-validation-ngoai-le-327ed4fd.mp4","durationSec":539.54,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-validation-ngoai-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/03-validation-ngay-thang-so-hoc/03-01-validation-ngoai-le-327ed4fd.mp4","durationSec":539.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be093f04b71c7728","etag":"9ea856658a8271fb80b6aae3050d3ab0","kichThuoc":49166498,"giay":545,"goc":1796726745487,"noiDung":"61f31ee1fa540b32"},
       "parts": [
         {"t":0,"den":108.72,"ten":"Chào bạn · Bài 3.1 Validation & ngoại lệ"},
         {"t":108.72,"den":215.26,"ten":"Kiểm trùng ở Controller: Message và String.format"},
@@ -2546,7 +2546,7 @@
         {"t":528.07,"vi":"Giờ bạn kéo xuống dưới video, mở bài luyện Check data format để kiểm điện thoại, thư điện tử và ngày tháng, rồi sang bài 3.2 nhé."}
       ]
     },
-    "lab211-van-dap-doi-yeu-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-04-van-dap-doi-yeu-cau-977baa2d.mp4","durationSec":588.04,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-van-dap-doi-yeu-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/06-song-sot-mot-buoi-lab-bam-gio/06-04-van-dap-doi-yeu-cau-977baa2d.mp4","durationSec":588.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4d1e32770d9d69c5","etag":"3a1ca78577473bbc1ccc734d4c37f635","kichThuoc":51809547,"giay":593,"goc":1796709775866,"noiDung":"f1acc3fd866f96e7"},
       "parts": [
         {"t":0,"den":104.92,"ten":"Chào bạn · Phần 6 · Bài 6.4"},
         {"t":104.92,"den":192.53,"ten":"Thêm chức năng mới: đi đúng 5 điểm chạm"},
@@ -2636,7 +2636,7 @@
         {"t":575.27,"vi":"Giờ kéo xuống dưới video, mở phòng luyện LAB211, diễn tập đổi yêu cầu với AI coach, rồi làm kiểm tra Phần 6 trước bài 7.1 nhé."}
       ]
     },
-    "lab211-vi-sao-truot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-02-vi-sao-truot-bc3c4062.mp4","durationSec":571.06,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-vi-sao-truot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/00-gioi-thieu-huong-dan-hoc/00-02-vi-sao-truot-bc3c4062.mp4","durationSec":571.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83efb805e3240d7e","etag":"31896aed65c2427b616b4741f8481bd9","kichThuoc":52455118,"giay":576,"goc":1796470945536,"noiDung":"7ccfd49047f6c488"},
       "parts": [
         {"t":0,"den":118.53,"ten":"Chào bạn · Mục 0 · Bài 0.2 · Hai cửa ải thật của LAB211"},
         {"t":118.53,"den":222.15,"ten":"Tờ Coding check sheet 25 mục của thầy"},
@@ -2721,7 +2721,7 @@
         {"t":561.57,"vi":"Giờ bạn kéo xuống dưới video, mở mục luyện tập tự viết bài trước khi xem lời giải, rồi sang bài không chấm ba nhé."}
       ]
     },
-    "lab211-xu-ly-chuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/02-khoi-dong-nhom-bai-nho/02-03-xu-ly-chuoi-6d750e59.mp4","durationSec":621.17,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-xu-ly-chuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/02-khoi-dong-nhom-bai-nho/02-03-xu-ly-chuoi-6d750e59.mp4","durationSec":621.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6ee9237d18b4a6e","etag":"619d0d97b6671249008fe6bed03c61c1","kichThuoc":58959207,"giay":626,"goc":1797085869544,"noiDung":"b497ab3ee316e703"},
       "parts": [
         {"t":0,"den":135.21,"ten":"Chào bạn · Ôn nhanh Bài 2.2"},
         {"t":135.21,"den":239.15,"ten":"Bẫy 1 & 2 của split: rỗng và nhiều dấu cách"},
@@ -2809,7 +2809,7 @@
         {"t":607.85,"vi":"Giờ bạn kéo xuống dưới video, mở bài luyện P0067 phân tích chuỗi nhập, làm thêm P0062 và P0008, rồi sang bài ba chấm một nhé."}
       ]
     },
-    "lab211-xuat-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/01-kien-truc-chuan-ky-nang-nen-bat-buoc/01-03-xuat-dinh-dang-2705a70b.mp4","durationSec":590.07,"nguonCau":"srt","nguonPhan":"canh",
+    "lab211-xuat-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/oop-with-java-lab/01-kien-truc-chuan-ky-nang-nen-bat-buoc/01-03-xuat-dinh-dang-2705a70b.mp4","durationSec":590.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e88fa3bfe6476e66","etag":"9fd532fee18fec82291ab927dd78ba10","kichThuoc":51769391,"giay":595,"goc":1796489065286,"noiDung":"d74a8d6347256eaa"},
       "parts": [
         {"t":0,"den":112.02,"ten":"Chào bạn · Bài 1.3 Xuất đúng định dạng"},
         {"t":112.02,"den":197.3,"ten":"Năm định dạng dùng liên tục"},

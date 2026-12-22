@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } fr
 import { CheckCircle, XCircle, Clock, Play, RotateCcw, Trophy, Lightbulb } from 'lucide-react';
 import { CodeBlock } from '@/components/social/CodeBlock';
 import { pickLang } from '@/lib/utils';
+import { coursesApi } from '@/lib/api';
 import { CHU_QUIZ } from './chuQuiz';
 import { correctSet, hatGiongMoi, laDung, thuTuHienThi, type QuizQuestion, type QuizQuestionType } from './quizLogic';
 
@@ -48,16 +49,20 @@ function TimeBox({ label, value }: { label: string; value: number }) {
  * graded on submit / when time runs out; essays are self-assessed against the
  * model answer. Options are shuffled per attempt (quizLogic.ts) but every answer
  * is stored by its ORIGINAL index, so grading, review and data stay in step.
- * Nothing is saved server-side; the student can retake freely.
+ * The student can retake freely. With `luuLuotCho` (signed-in, real lesson) start and submit are also recorded on the
+ * server: the lesson tutor only gets the answer key once the latest attempt is submitted. A failed call never blocks the quiz.
  */
 export default function LessonQuizPlayer({
   quiz,
   onSubmitted,
   locale = 'en',
+  luuLuotCho,
 }: {
   quiz: QuizData;
   onSubmitted?: () => void;
   locale?: 'en' | 'vi';
+  /** Mã bài để máy chủ ghi lượt làm; bỏ trống ⇒ không ghi (khách, bản xem thử). */
+  luuLuotCho?: number;
 }) {
   const t = CHU_QUIZ[locale];
   const goc = useId();
@@ -81,16 +86,25 @@ export default function LessonQuizPlayer({
     [questions, hatGiong],
   );
 
+  /** Nộp phải tới máy chủ SAU bắt đầu — nối đuôi, không thì "bắt đầu" tới trễ sẽ mở lại lượt vừa nộp. */
+  const ghiRef = useRef<Promise<unknown>>(Promise.resolve());
+  const ghi = useCallback((viec: () => Promise<unknown>) => {
+    if (!luuLuotCho) return;
+    ghiRef.current = ghiRef.current.then(viec).catch(() => viec()).catch(() => undefined); // mạng chập chờn: thử lại một lần
+  }, [luuLuotCho]);
+
   const submit = useCallback(() => {
     if (submittedRef.current) return;
     submittedRef.current = true;
     setSubmitted(true);
+    if (luuLuotCho) ghi(() => coursesApi.submitLessonQuiz(luuLuotCho, mcAnswers));
     onSubmitted?.();
-  }, [onSubmitted]);
+  }, [onSubmitted, ghi, luuLuotCho, mcAnswers]);
   const submitRef = useRef(submit);
   submitRef.current = submit;
 
   const batDau = () => {
+    if (luuLuotCho) ghi(() => coursesApi.startLessonQuiz(luuLuotCho));
     submittedRef.current = false;
     setMcAnswers({});
     setEssayAnswers({});

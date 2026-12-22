@@ -24,7 +24,7 @@
     {"chu":"科学者","doc":"かがくしゃ","nghia":"nhà khoa học","loai":"n","cap":"N5","capUoc":true,"nhom":"Y tế & giáo dục","viDu":"友達のお父さんは科学者です。","viDuDoc":"ともだちのおとうさんはかがくしゃです。","viDuNghia":"Bố của bạn tôi là nhà khoa học.","anh":"scientist"},
     {"chu":"司書","doc":"ししょ","nghia":"thủ thư","loai":"n","cap":"N1","capUoc":true,"nhom":"Y tế & giáo dục","viDu":"図書館に司書さんがいます。","viDuDoc":"としょかんにししょさんがいます。","viDuNghia":"Thư viện có thủ thư.","anh":"books"},
     {"chu":"塾講師","doc":"じゅくこうし","nghia":"giáo viên dạy thêm","loai":"n","cap":"N2","capUoc":true,"nhom":"Y tế & giáo dục","viDu":"塾講師として働いています。","viDuDoc":"じゅくこうしとしてはたらいています。","viDuNghia":"Tôi làm giáo viên dạy thêm."},
-    {"chu":"理学療法士","doc":"りがくりょうほうし","nghia":"chuyên viên vật lý trị liệu","loai":"n","cap":"N1","capUoc":true,"nhom":"Y tế & giáo dục"},
+    {"chu":"理学療法士","doc":"りがくりょうほうし","nghia":"chuyên viên vật lý trị liệu","loai":"n","cap":"N1","capUoc":true,"nhom":"Y tế & giáo dục","anh":"ai-tu-chuyen-vien-vat-ly-tri-lieu-22e1"},
     {"chu":"助産師","doc":"じょさんし","nghia":"hộ sinh","loai":"n","cap":"N1","capUoc":true,"nhom":"Y tế & giáo dục","viDu":"助産師が赤ちゃんを抱きます。","viDuDoc":"じょさんしがあかちゃんをだきます。","viDuNghia":"Hộ sinh bế em bé."},
     {"chu":"栄養士","doc":"えいようし","nghia":"chuyên viên dinh dưỡng","loai":"n","cap":"N2","capUoc":true,"nhom":"Y tế & giáo dục"},
     {"chu":"店員","doc":"てんいん","nghia":"nhân viên cửa hàng","loai":"n","cap":"N5","nhom":"Dịch vụ","viDu":"店員にサイズを聞きました。","viDuDoc":"てんいんにサイズをききました。","viDuNghia":"Tôi đã hỏi nhân viên cửa hàng về cỡ áo."},

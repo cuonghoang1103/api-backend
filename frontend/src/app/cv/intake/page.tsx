@@ -14,6 +14,7 @@ import { cvApi } from '@/lib/cv-api';
 import type { CvProfile, CvItemKind } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 interface Msg { role: 'user' | 'assistant'; content: string; drafts?: { text: string; userStatedFacts: string; added?: boolean }[] }
 
@@ -22,6 +23,7 @@ const KINDS: { v: CvItemKind; l: string }[] = [
 ];
 
 export default function CvIntakePage() {
+  useTieuDeTab('Kể kinh nghiệm để viết CV', 'CV interview');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const [profile, setProfile] = useState<CvProfile | null>(null);
   const [available, setAvailable] = useState<boolean | null>(null);

@@ -2,7 +2,7 @@
   "courseSlug": "elementary-japanese-1-a11",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "jpd113-bai-1-ngu-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-01-chao-lan-dau-noi-ten-hoi-ten-4df83421.mp4","durationSec":573.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-bai-1-ngu-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-01-chao-lan-dau-noi-ten-hoi-ten-4df83421.mp4","durationSec":573.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a23346cfd655e690","etag":"6789de4c2f3739efeba1dd097e92cfaf","kichThuoc":53948483,"giay":579,"goc":1796655992359,"noiDung":"75fd10132239139f"},
       "parts": [
         {"t":0,"den":112.56,"ten":"Chào bạn · ôn nhanh chữ cái · Ngày đầu vào lớp"},
         {"t":112.56,"den":232.03,"ten":"Lượt hai: nói tên · Hỏi tên và chữ さん"},
@@ -66,7 +66,7 @@
         {"t":564.5,"vi":"Giờ bạn làm ngay phần dịch Việt sang Nhật và trắc nghiệm của buổi một, ngay dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-bai-2-3-ngu-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-24fae58e.mp4","durationSec":533.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-bai-2-3-ngu-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-24fae58e.mp4","durationSec":533.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"14486584ac2bcb10","etag":"30b5ec732b69ef2274c8f81ea3fe9e3a","kichThuoc":43307244,"giay":539,"goc":1796657739515,"noiDung":"de24689363451716"},
       "parts": [
         {"t":0,"den":140.79,"ten":"Chào bạn · ôn nhanh Bài 1 · Lạc trong toà nhà"},
         {"t":140.79,"den":270.08,"ten":"Hỏi chỗ: N は どこですか · Hỏi tầng: 何階"},
@@ -120,7 +120,7 @@
         {"t":526.18,"vi":"Giờ bạn làm ngay phần hỏi chỗ và đọc tầng dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-dem-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-24fae58e.mp4","durationSec":533.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-dem-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-24fae58e.mp4","durationSec":533.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"14486584ac2bcb10","etag":"30b5ec732b69ef2274c8f81ea3fe9e3a","kichThuoc":43307244,"giay":539,"goc":1796657739515,"noiDung":"de24689363451716"},
       "parts": [
         {"t":0,"den":140.79,"ten":"Chào bạn · ôn nhanh Bài 1 · Lạc trong toà nhà"},
         {"t":140.79,"den":270.08,"ten":"Hỏi chỗ: N は どこですか · Hỏi tầng: 何階"},
@@ -174,7 +174,7 @@
         {"t":526.18,"vi":"Giờ bạn làm ngay phần hỏi chỗ và đọc tầng dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-dong-tu-thuong-gap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-750dcbf1.mp4","durationSec":663.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-dong-tu-thuong-gap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-750dcbf1.mp4","durationSec":663.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7071024eb052c50b","etag":"ebe173f45e4201f3f8fc5997e580da76","kichThuoc":53795029,"giay":669,"goc":1796661785642,"noiDung":"ce3067d9563f1a48"},
       "parts": [
         {"t":0,"den":136.96,"ten":"Chào bạn · ôn nhanh · Kể cuối tuần cho bạn Nhật"},
         {"t":136.95,"den":301.1,"ten":"Phủ định ません và hỏi ますか · Mười bốn động từ cần thuộc"},
@@ -239,7 +239,7 @@
         {"t":656.34,"vi":"Giờ bạn làm ngay phần ghép câu và chia động từ dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-idou-full": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-7f3deb1d.mp4","durationSec":663.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-idou-full": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-7f3deb1d.mp4","durationSec":663.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c7a5e038854003e9","etag":"fb747f990baf2cf4a5a654aa45f77c81","kichThuoc":53775578,"giay":669,"goc":1796663464489,"noiDung":"d9f9ad37cac2a601"},
       "parts": [
         {"t":0,"den":170.47,"ten":"Chào bạn · ôn nhanh · Cuối tuần của bạn thế nào"},
         {"t":170.47,"den":274.72,"ten":"や〜など: vài ví dụ · や khác と"},
@@ -308,7 +308,7 @@
         {"t":655.36,"vi":"Giờ bạn làm ngay phần chọn ya, to và ghép câu phủ định dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-kanji-so-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-06-chu-han-gio-thu-buoi-b3d1fa87.mp4","durationSec":827,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-kanji-so-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-06-chu-han-gio-thu-buoi-b3d1fa87.mp4","durationSec":827,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3c1b91625e8868f2","etag":"cf225d4d58dd47a9b72b25ce32e1dae4","kichThuoc":61981949,"giay":832,"goc":1796663729512,"noiDung":"f8624f5e0a7b23e4"},
       "parts": [
         {"t":0,"den":80.74,"ten":"Chào bạn · ôn nhanh · Chữ Hán trong đề thi"},
         {"t":80.74,"den":174.98,"ten":"Chữ 1/11 · thời (時) · Chữ 2/11 · phân (分)"},
@@ -395,7 +395,7 @@
         {"t":818.89,"vi":"Giờ bạn làm ngay phần viết chữ và đọc câu không furigana dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-kochira-dokono-nanno": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-1d6324c1.mp4","durationSec":526.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-kochira-dokono-nanno": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-1d6324c1.mp4","durationSec":526.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dc2d680cad8602d3","etag":"a89522ce6ca0b8c2563606a2b67da3db","kichThuoc":41387340,"giay":532,"goc":1796659685992,"noiDung":"088bfe45a8bdc47d"},
       "parts": [
         {"t":0,"den":114.97,"ten":"Chào bạn · ôn nhanh · Thực đơn trước mặt"},
         {"t":114.97,"den":230.76,"ten":"Đồ uống · Cách gọi món"},
@@ -451,7 +451,7 @@
         {"t":518.9,"vi":"Giờ bạn làm ngay phần gọi món và hỏi nguồn gốc dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-kono-sono-ano": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-02-do-vat-gan-xa-kore-sore-are-5f6e3f05.mp4","durationSec":499.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-kono-sono-ano": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-02-do-vat-gan-xa-kore-sore-are-5f6e3f05.mp4","durationSec":499.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e61d276056771b30","etag":"21fa2ff2fe7dd6ed90a80cb03f2606b2","kichThuoc":37513391,"giay":505,"goc":1796657869548,"noiDung":"8ef8c5385b5c664d"},
       "parts": [
         {"t":0,"den":137.59,"ten":"Chào bạn · ôn nhanh · Bàn đầy đồ lạ"},
         {"t":137.59,"den":260.14,"ten":"Đi kèm danh từ: この その あの · Đồ điện tử và đồ dùng"},
@@ -506,7 +506,7 @@
         {"t":492.28,"vi":"Giờ bạn làm ngay phần chọn câu và gọi tên đồ vật dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-masu-form": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-750dcbf1.mp4","durationSec":663.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-masu-form": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-750dcbf1.mp4","durationSec":663.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7071024eb052c50b","etag":"ebe173f45e4201f3f8fc5997e580da76","kichThuoc":53795029,"giay":669,"goc":1796661785642,"noiDung":"ce3067d9563f1a48"},
       "parts": [
         {"t":0,"den":136.96,"ten":"Chào bạn · ôn nhanh · Kể cuối tuần cho bạn Nhật"},
         {"t":136.95,"den":301.1,"ten":"Phủ định ません và hỏi ますか · Mười bốn động từ cần thuộc"},
@@ -571,7 +571,7 @@
         {"t":656.34,"vi":"Giờ bạn làm ngay phần ghép câu và chia động từ dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-mo-ka": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-05-so-thich-to-mo-giong-nhau-73bbf9c0.mp4","durationSec":488.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-mo-ka": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-05-so-thich-to-mo-giong-nhau-73bbf9c0.mp4","durationSec":488.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8bd01e7bf7640444","etag":"ae5629ead981357dd17c8b07538992ba","kichThuoc":38601387,"giay":494,"goc":1796656902593,"noiDung":"bd636858fa8fcf5c"},
       "parts": [
         {"t":0,"den":139.92,"ten":"Chào bạn · ôn nhanh · Cùng sở thích"},
         {"t":139.92,"den":232.81,"ten":"Hỏi sở thích: 趣味は何ですか · Trợ từ と: nối hai danh từ"},
@@ -624,7 +624,7 @@
         {"t":480.42,"vi":"Giờ bạn làm ngay phần ghép câu và trắc nghiệm của buổi năm dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-ngay-gio-tuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-01-doc-gio-phut-hoi-gio-mo-cua-952fbcf6.mp4","durationSec":609.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-ngay-gio-tuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-01-doc-gio-phut-hoi-gio-mo-cua-952fbcf6.mp4","durationSec":609.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"83b4d6d9de54f75b","etag":"1febb4f12d9655b3a59be52bddef3d8d","kichThuoc":52460310,"giay":615,"goc":1796660728148,"noiDung":"4034d65d1c34b327"},
       "parts": [
         {"t":0,"den":149.29,"ten":"Chào bạn · ôn nhanh · Gọi điện hỏi thư viện"},
         {"t":149.29,"den":236.95,"ten":"Đọc phút: ぷん và ふん"},
@@ -685,7 +685,7 @@
         {"t":602.65,"vi":"Giờ bạn làm ngay phần luyện đọc giờ dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-quoc-tich-nghe-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-02-ten-nuoc-nguoi-nuoc-nao-khong-phai-00f1e709.mp4","durationSec":549.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-quoc-tich-nghe-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-02-ten-nuoc-nguoi-nuoc-nao-khong-phai-00f1e709.mp4","durationSec":549.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5bb2d05ea3a1c301","etag":"bac7e1d03463d1d7a3d6c777aa810874","kichThuoc":45550333,"giay":555,"goc":1796656166249,"noiDung":"8f54455ba380c91a"},
       "parts": [
         {"t":0,"den":142.78,"ten":"Chào bạn · ôn nhanh · Bạn mới đến từ đâu"},
         {"t":142.78,"den":253.97,"ten":"Thêm 人: người nước nào · Hỏi quê: お国はどちら"},
@@ -741,7 +741,7 @@
         {"t":541.73,"vi":"Giờ bạn làm ngay phần điền chữ và trắc nghiệm của buổi hai dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-so-dem-day-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-2737422c.mp4","durationSec":609.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-so-dem-day-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-2737422c.mp4","durationSec":609.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a3f793632ff2ff14","etag":"78d7c0d95b657ef35ce9d4e08677d7b3","kichThuoc":52706858,"giay":615,"goc":1796658789580,"noiDung":"e851f3d5abfbe372"},
       "parts": [
         {"t":0,"den":96.13,"ten":"Chào bạn · ôn nhanh · Bảng giá ở tiệm bánh"},
         {"t":96.12,"den":179.13,"ten":"Chỗ 2: hàng trăm"},
@@ -806,7 +806,7 @@
         {"t":602.15,"vi":"Giờ bạn làm ngay phần đọc giá và viết cách đọc ngay dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-speaking-cau-hoi-khong-tranh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-68af7282.mp4","durationSec":530.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-speaking-cau-hoi-khong-tranh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-68af7282.mp4","durationSec":530.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"54c4ec4d4b2ffda0","etag":"a07b57632f41459e511afdcdfe85fa37","kichThuoc":39925609,"giay":536,"goc":1797644816560,"noiDung":"4e7c9122be137729"},
       "parts": [
         {"t":0,"den":126.3,"ten":"Chào bạn · ôn nhanh · Điểm bị mất oan"},
         {"t":126.3,"den":208.44,"ten":"Reading: cách chấm · Talking: cách chấm"},
@@ -862,7 +862,7 @@
         {"t":521.95,"vi":"Giờ bạn làm ngay phần thu âm trả lời mười dạng câu hỏi và đề luyện tổng hợp ngay dưới video, rồi hẵng đi thi cho chắc nhé."}
       ]
     },
-    "jpd113-speaking-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-68af7282.mp4","durationSec":530.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-speaking-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-68af7282.mp4","durationSec":530.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"54c4ec4d4b2ffda0","etag":"a07b57632f41459e511afdcdfe85fa37","kichThuoc":39925609,"giay":536,"goc":1797644816560,"noiDung":"4e7c9122be137729"},
       "parts": [
         {"t":0,"den":126.3,"ten":"Chào bạn · ôn nhanh · Điểm bị mất oan"},
         {"t":126.3,"den":208.44,"ten":"Reading: cách chấm · Talking: cách chấm"},
@@ -918,7 +918,7 @@
         {"t":521.95,"vi":"Giờ bạn làm ngay phần thu âm trả lời mười dạng câu hỏi và đề luyện tổng hợp ngay dưới video, rồi hẵng đi thi cho chắc nhé."}
       ]
     },
-    "jpd113-tien-gia-ca": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-2737422c.mp4","durationSec":609.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-tien-gia-ca": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-2737422c.mp4","durationSec":609.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a3f793632ff2ff14","etag":"78d7c0d95b657ef35ce9d4e08677d7b3","kichThuoc":52706858,"giay":615,"goc":1796658789580,"noiDung":"e851f3d5abfbe372"},
       "parts": [
         {"t":0,"den":96.13,"ten":"Chào bạn · ôn nhanh · Bảng giá ở tiệm bánh"},
         {"t":96.12,"den":179.13,"ten":"Chỗ 2: hàng trăm"},
@@ -983,7 +983,7 @@
         {"t":602.15,"vi":"Giờ bạn làm ngay phần đọc giá và viết cách đọc ngay dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-to-ya-nado": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-7f3deb1d.mp4","durationSec":663.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-to-ya-nado": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-7f3deb1d.mp4","durationSec":663.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c7a5e038854003e9","etag":"fb747f990baf2cf4a5a654aa45f77c81","kichThuoc":53775578,"giay":669,"goc":1796663464489,"noiDung":"d9f9ad37cac2a601"},
       "parts": [
         {"t":0,"den":170.47,"ten":"Chào bạn · ôn nhanh · Cuối tuần của bạn thế nào"},
         {"t":170.47,"den":274.72,"ten":"や〜など: vài ví dụ · や khác と"},
@@ -1052,7 +1052,7 @@
         {"t":655.36,"vi":"Giờ bạn làm ngay phần chọn ya, to và ghép câu phủ định dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-tro-tu-wo-ni-de-e": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-04-tro-tu-ni-de-ke-mot-ngay-2ee9007a.mp4","durationSec":564.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-tro-tu-wo-ni-de-e": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-04-tro-tu-ni-de-ke-mot-ngay-2ee9007a.mp4","durationSec":564.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fbac2a8a09efb898","etag":"e2c2e840725aaaff09f00b493a46fedb","kichThuoc":49241358,"giay":570,"goc":1796662495183,"noiDung":"3f8bd61a6e8c5ec5"},
       "parts": [
         {"t":0,"den":130.23,"ten":"Chào bạn · ôn nhanh · Giám thị hỏi về một ngày"},
         {"t":130.23,"den":245.84,"ten":"Khi nào KHÔNG dùng に · Trợ từ で: nơi diễn ra hành động"},
@@ -1114,7 +1114,7 @@
         {"t":556.66,"vi":"Giờ bạn làm ngay phần chọn trợ từ và ghép câu ngay dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-tu-de-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-1d6324c1.mp4","durationSec":526.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-tu-de-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-1d6324c1.mp4","durationSec":526.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dc2d680cad8602d3","etag":"a89522ce6ca0b8c2563606a2b67da3db","kichThuoc":41387340,"giay":532,"goc":1796659685992,"noiDung":"088bfe45a8bdc47d"},
       "parts": [
         {"t":0,"den":114.97,"ten":"Chào bạn · ôn nhanh · Thực đơn trước mặt"},
         {"t":114.97,"den":230.76,"ten":"Đồ uống · Cách gọi món"},
@@ -1170,7 +1170,7 @@
         {"t":518.9,"vi":"Giờ bạn làm ngay phần gọi món và hỏi nguồn gốc dưới video, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "jpd113-tu-trong-ngon-ngu-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-06-cua-ai-tieng-gi-tong-hop-bai-2-984a8eec.mp4","durationSec":569.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-tu-trong-ngon-ngu-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-06-cua-ai-tieng-gi-tong-hop-bai-2-984a8eec.mp4","durationSec":569.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6f3d6ce9a7ca4984","etag":"1339299fadb566751f9b066a864c16c0","kichThuoc":41303320,"giay":575,"goc":1796659835754,"noiDung":"4b2de362780f048e"},
       "parts": [
         {"t":0,"den":113.94,"ten":"Chào bạn · ôn nhanh · Chiếc ví bị bỏ quên"},
         {"t":113.94,"den":213.38,"ten":"〜語で: hỏi từ trong tiếng khác · Tổng hợp: một cuộc mua sắm"},
@@ -1229,7 +1229,7 @@
         {"t":560.76,"vi":"Giờ bạn làm ngay phần hỏi của ai, hỏi tiếng gì và tự nói Bài 2 dưới video, rồi hẵng sang Bài 3 cho chắc nhé."}
       ]
     },
-    "jpd113-youbi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-02-thu-thang-ngay-lich-nam-61f20ffb.mp4","durationSec":674.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd113-youbi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-02-thu-thang-ngay-lich-nam-61f20ffb.mp4","durationSec":674.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b34dd5f310798ccd","etag":"287258f9f929264a398480fb0aa9cc10","kichThuoc":56414291,"giay":680,"goc":1796661654178,"noiDung":"a7eb4de06944856a"},
       "parts": [
         {"t":0,"den":155.4,"ten":"Chào bạn · ôn nhanh · Lịch của trường"},
         {"t":155.4,"den":233.74,"ten":"Bảng 2: mười hai tháng"},

@@ -2,7 +2,7 @@
   "courseSlug": "ide-va-do-nghe-dev",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "ide-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/00-do-nghe-quyet-dinh-toc-do/00-03-cai-dat-f0349bcb.mp4","durationSec":831.23,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/00-do-nghe-quyet-dinh-toc-do/00-03-cai-dat-f0349bcb.mp4","durationSec":831.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cc2d3133054d8ac2","etag":"e10273dd070bf373837ddcd8440e503a","kichThuoc":107069721,"giay":836,"goc":1795519567369,"noiDung":"60a3607da2413f46"},
       "parts": [
         {"t":0,"den":82.64,"ten":"Mở đầu · bài này học gì"},
         {"t":82.64,"den":257.18,"ten":"Vì sao không tải Node từ trang chủ?"},
@@ -152,7 +152,7 @@
         {"t":821.59,"vi":"Bài sau: điều hướng trong VS Code, với Quick Open, Command Palette và Go to Definition."}
       ]
     },
-    "ide-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/00-do-nghe-quyet-dinh-toc-do/00-01-bat-dau-tai-day-1a731a4a.mp4","durationSec":742.41,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/00-do-nghe-quyet-dinh-toc-do/00-01-bat-dau-tai-day-1a731a4a.mp4","durationSec":742.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9a47c5c053146f31","etag":"9fee316bfe5faa3ee4a8f202aa00b20c","kichThuoc":97199865,"giay":748,"goc":1795519090617,"noiDung":"b676bbc3ca8a1523"},
       "parts": [
         {"t":0,"den":184.32,"ten":"Mở đầu · bài này học gì"},
         {"t":184.32,"den":360.94,"ten":"Người mới hay nghĩ mình chậm vì gõ…"},
@@ -289,7 +289,7 @@
         {"t":733.73,"vi":"Bài sau: khi không có đồ nghề thì làm việc thế nào, và vì sao vẫn phải biết cách đó."}
       ]
     },
-    "ide-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/00-do-nghe-quyet-dinh-toc-do/00-02-bat-dau-khi-khong-co-51e5d466.mp4","durationSec":715.85,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/00-do-nghe-quyet-dinh-toc-do/00-02-bat-dau-khi-khong-co-51e5d466.mp4","durationSec":715.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd1347eb7863074f","etag":"421a5d3239f2d38d6219c32dafd6412c","kichThuoc":96272891,"giay":721,"goc":1795519015440,"noiDung":"0c9db36b46e57c87"},
       "parts": [
         {"t":0,"den":179.07,"ten":"Mở đầu · bài này học gì"},
         {"t":179.07,"den":280.69,"ten":"Giá trị chỉ đơn giản là undefined"},
@@ -423,7 +423,7 @@
         {"t":705.32,"vi":"Bài sau: cài VS Code và IntelliJ IDEA, kèm giấy phép sinh viên miễn phí, và hai dự án mẫu."}
       ]
     },
-    "ide-1-1-dieu-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-01-dieu-huong-d3f78950.mp4","durationSec":846.05,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-1-1-dieu-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-01-dieu-huong-d3f78950.mp4","durationSec":846.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2fbedf0550416f91","etag":"8b29818a3565e8f2307d9af74b7f9d18","kichThuoc":103725561,"giay":851,"goc":1795519566346,"noiDung":"1a69bbd195a79586"},
       "parts": [
         {"t":0,"den":179.51,"ten":"Mở đầu · bài này học gì"},
         {"t":179.51,"den":354.08,"ten":"Ctrl F12 tới phần cài đặt"},
@@ -578,7 +578,7 @@
         {"t":837.37,"vi":"Bài sau: chỉnh sửa nhanh, với đa con trỏ, di chuyển dòng, snippet và quick fix."}
       ]
     },
-    "ide-1-2-chinh-sua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-02-chinh-sua-d10f1c25.mp4","durationSec":734.25,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-1-2-chinh-sua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-02-chinh-sua-d10f1c25.mp4","durationSec":734.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2952673e8c5760c1","etag":"e36bc5bfad5880e40f5af07697e4513e","kichThuoc":85450148,"giay":740,"goc":1795519269795,"noiDung":"bf76721ec65bfe34"},
       "parts": [
         {"t":0,"den":184.76,"ten":"Mở đầu · bài này học gì"},
         {"t":184.76,"den":363.98,"ten":"Ctrl L chọn cả dòng"},
@@ -705,7 +705,7 @@
         {"t":725.5,"vi":"Bài sau: cài đặt, cài đặt cho cả nhóm trong thư mục chấm vscode, và tasks chấm json."}
       ]
     },
-    "ide-1-3-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-03-cau-hinh-1a386eae.mp4","durationSec":896.54,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-1-3-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-03-cau-hinh-1a386eae.mp4","durationSec":896.54,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a372bea157cf70e4","etag":"5f2cef5d6cd4a486ad220af3fa49d2d0","kichThuoc":108434574,"giay":902,"goc":1795519960453,"noiDung":"dc833753acdef7d6"},
       "parts": [
         {"t":0,"den":181.08,"ten":"Mở đầu · bài này học gì"},
         {"t":181.08,"den":359.52,"ten":"Muốn sửa thẳng JSON"},
@@ -852,7 +852,7 @@
         {"t":887.22,"vi":"Bài sau: extension nào đáng cài, và vì sao một extension lạ có thể đọc hết mã của bạn."}
       ]
     },
-    "ide-1-4-extension": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-04-extension-b4ab93d4.mp4","durationSec":646.24,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-1-4-extension": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-04-extension-b4ab93d4.mp4","durationSec":646.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3ca8de816a790481","etag":"28d8474dbfc9d8ef719e9ab761edba6f","kichThuoc":80975390,"giay":652,"goc":1795519026437,"noiDung":"fcd639bdf9665ee2"},
       "parts": [
         {"t":0,"den":175.46,"ten":"Mở đầu · bài này học gì"},
         {"t":175.46,"den":338.1,"ten":"Góc hacker một"},
@@ -974,7 +974,7 @@
         {"t":638.12,"vi":"Bài sau là lab chương một: một danh sách việc làm bằng bàn phím, có bấm giờ."}
       ]
     },
-    "ide-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-05-lab-02c6e6b5.mp4","durationSec":656.19,"nguonCau":"srt","nguonPhan":"cau",
+    "ide-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-05-lab-02c6e6b5.mp4","durationSec":656.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d4163f3b71d9e932","etag":"a6960bcffa58361985da9b5fbf518b01","kichThuoc":75717755,"giay":661,"goc":1795518983431,"noiDung":"718497c47e0372dc"},
       "parts": [
         {"t":0,"den":179.76,"ten":"Mở đầu · bài này học gì"},
         {"t":179.76,"den":349.67,"ten":"Đạt khi đủ năm điều"},
@@ -1088,7 +1088,7 @@
         {"t":647.68,"vi":"Chương sau: IntelliJ IDEA, bắt đầu bằng mở một dự án Java cho đúng."}
       ]
     },
-    "ide-7-3-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/07-du-an-cuoi-khoa/07-03-phong-van-cc21d931.mp4","durationSec":1039.52,"nguonCau":"srt","nguonPhan":"canh",
+    "ide-7-3-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/07-du-an-cuoi-khoa/07-03-phong-van-cc21d931.mp4","durationSec":1039.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"399b520ec97f024e","etag":"df51146fd524e5736d15f71633ccabdc","kichThuoc":93371481,"giay":1045,"goc":1796164286284,"noiDung":"4693376bee31950a"},
       "parts": [
         {"t":0,"den":107.44,"ten":"Ôn bài trước · hôm nay · Bằng chứng hay may mắn?"},
         {"t":107.44,"den":233.7,"ten":"Demo thật: rg, F2 và test đỏ"},

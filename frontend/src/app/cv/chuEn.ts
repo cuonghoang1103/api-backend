@@ -292,6 +292,7 @@ export const CV_EN: Record<string, string> = {
   "Kỹ năng (": "Skills (",
   "Bỏ kỹ năng": "Remove skill",
   "Bỏ ngoại ngữ": "Remove language",
+  "Thêm ngoại ngữ": "Add language",
   "Bỏ chứng chỉ": "Remove certificate",
   "Lưu vào hồ sơ gốc": "Save to master record",
   "Quay lại": "Back",

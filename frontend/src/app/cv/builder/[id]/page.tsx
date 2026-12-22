@@ -17,12 +17,14 @@ import type { CvDocumentDetail, CvProfile, CvLintResult } from '@/types/cv';
 import { vungNgay, useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 import { dichSoat } from '@/app/cv/dichSoat';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const inputCls = 'rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2 py-1.5 text-sm text-[var(--text-primary)]';
 const TEMPLATES = [{ v: 'ats', l: 'ATS-Optimized' }, { v: 'technical', l: 'Technical' }, { v: 'vietnam', l: 'Vietnamese' }, { v: 'senior', l: 'Senior' }];
 const LEVELS = ['STUDENT', 'FRESHER', 'JUNIOR', 'MID', 'SENIOR', 'LEAD'];
 
 export default function CvBuilderPage() {
+  useTieuDeTab('Soạn CV', 'Edit CV');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const { id } = useParams<{ id: string }>();

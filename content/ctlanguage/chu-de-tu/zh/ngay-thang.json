@@ -15,7 +15,7 @@
     {"chu":"下个星期","doc":"xiàgèxīngqī","nghia":"tuần sau","loai":"phr","cap":"HSK1","capUoc":true,"nhom":"Thứ trong tuần","viDu":"下个星期你忙吗？","viDuNghia":"Tuần sau bạn bận không?","anh":"ai-tu-tuan-sau-0d8e"},
     {"chu":"每周","doc":"měi zhōu","nghia":"hằng tuần","loai":"adv","cap":"HSK3","capUoc":true,"nhom":"Thứ trong tuần","viDu":"我们每周见一次。","viDuNghia":"Chúng tôi gặp nhau mỗi tuần một lần.","anh":"ai-tu-hang-tuan-3ae8"},
     {"chu":"工作日","doc":"gōngzuòrì","nghia":"ngày làm việc","loai":"n","cap":"HSK5","nhom":"Thứ trong tuần","viDu":"工作日我早上去学校。","viDuNghia":"Ngày làm việc tôi đến trường vào buổi sáng."},
-    {"chu":"休息日","doc":"xiūxirì","nghia":"ngày nghỉ","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Thứ trong tuần","viDu":"休息日他不工作。","viDuNghia":"Ngày nghỉ anh ấy không làm việc."},
+    {"chu":"休息日","doc":"xiūxirì","nghia":"ngày nghỉ","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Thứ trong tuần","viDu":"休息日他不工作。","viDuNghia":"Ngày nghỉ anh ấy không làm việc.","anh":"ai-tu-ngay-nghi-2bf4"},
     {"chu":"今天","doc":"jīntiān","nghia":"hôm nay","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"今天是星期一。","viDuNghia":"Hôm nay là thứ Hai.","anh":"ai-tu-hom-nay-95ce"},
     {"chu":"明天","doc":"míngtiān","nghia":"ngày mai","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"明天你去学校吗？","viDuNghia":"Ngày mai bạn đi học không?","anh":"ai-tu-ngay-mai-5fdc"},
     {"chu":"昨天","doc":"zuótiān","nghia":"hôm qua","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"昨天是我的生日。","viDuNghia":"Hôm qua là sinh nhật của tôi.","anh":"ai-tu-hom-qua-a425"},

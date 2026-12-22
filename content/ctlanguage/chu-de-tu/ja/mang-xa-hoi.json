@@ -26,7 +26,7 @@
     {"chu":"通話","doc":"つうわ","nghia":"cuộc gọi","loai":"n","cap":"N5","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"通話時間が長いです。","viDuDoc":"つうわじかんがながいです。","viDuNghia":"Thời gian gọi dài.","anh":"telephone-receiver"},
     {"chu":"電話をかける","doc":"でんわをかける","nghia":"gọi điện","loai":"phr","cap":"N5","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"友達に電話をかけました。","viDuDoc":"ともだちにでんわをかけました。","viDuNghia":"Tôi đã gọi điện cho bạn.","anh":"telephone-receiver"},
     {"chu":"ビデオ通話","doc":"びでおつうわ","nghia":"cuộc gọi video","loai":"n","cap":"N5","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"ビデオ通話で話しました。","viDuDoc":"ビデオつうわではなしました。","viDuNghia":"Tôi đã nói chuyện qua cuộc gọi video.","anh":"video-camera"},
-    {"chu":"ボイスメッセージ","doc":"ボイスメッセージ","nghia":"tin nhắn thoại","loai":"n","cap":"N3","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"ボイスメッセージを送る。","viDuDoc":"ボイスメッセージをおくる。","viDuNghia":"gửi tin nhắn thoại"},
+    {"chu":"ボイスメッセージ","doc":"ボイスメッセージ","nghia":"tin nhắn thoại","loai":"n","cap":"N3","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"ボイスメッセージを送る。","viDuDoc":"ボイスメッセージをおくる。","viDuNghia":"gửi tin nhắn thoại","anh":"ai-tu-tin-nhan-thoai-cb4f"},
     {"chu":"グループチャット","doc":"グループチャット","nghia":"nhóm trò chuyện","loai":"n","cap":"N3","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"グループチャットを作る。","viDuDoc":"グループチャットをつくる。","viDuNghia":"tạo nhóm trò chuyện"},
     {"chu":"着信","doc":"ちゃくしん","nghia":"cuộc gọi đến","loai":"n","cap":"N5","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"着信があった。","viDuDoc":"ちゃくしんがあった。","viDuNghia":"Có cuộc gọi đến."},
     {"chu":"電話に出る","doc":"でんわにでる","nghia":"nghe máy","loai":"phr","cap":"N5","capUoc":true,"nhom":"Nhắn tin & gọi","viDu":"電話に出てください。","viDuDoc":"でんわにでてください。","viDuNghia":"Hãy nghe máy điện thoại.","anh":"telephone-receiver"},

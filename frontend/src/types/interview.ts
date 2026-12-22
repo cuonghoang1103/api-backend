@@ -121,8 +121,9 @@ export interface DeterministicResult {
   shouldHit: string[];
   shouldMiss: string[];
   redFlagsHit: string[];
-  score: number;
-  grade: string;
+  /** null khi câu chỉ được dò từ (không phải điểm). */
+  score: number | null;
+  grade: string | null;
   injectionAttempted: boolean;
   // False when the keyword pass can't be trusted for this answer's language
   // (e.g. an English answer against a question that only has Vietnamese keys).
@@ -231,6 +232,8 @@ export interface ReportTurn {
 }
 export interface ReportResponse {
   kieuDiem?: 'CHAM' | 'PHU_Y';
+  /** Trung bình câu người học tự chấm; null = chưa tự chấm câu nào. */
+  diemTuCham?: number | null;
   report: InterviewReport;
   turns: ReportTurn[];
   language?: InterviewLanguage;
@@ -245,8 +248,9 @@ export interface HistoryItem {
   createdAt: string;
   overallScore: number | null;
   letterGrade: string | null;
-  /** PHU_Y: máy chỉ đếm ý có nhắc tới, không phải điểm kiến thức. */
+  /** PHU_Y: AI không chấm, máy chỉ dò từ ⇒ không có điểm của máy. */
   kieuDiem?: 'CHAM' | 'PHU_Y';
+  diemTuCham?: number | null;
 }
 
 // ── Phase 3: spaced-repetition drill ──

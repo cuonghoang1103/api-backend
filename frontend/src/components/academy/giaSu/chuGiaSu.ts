@@ -10,7 +10,7 @@
  * component này) thì mặc định TIẾNG VIỆT, chỉ đổi khi người dùng đã chọn English (cookie / localStorage `locale=en`) —
  * cùng luật với `sach-hoc/goi/chu.ts`, để app desktop không tự nhiên chuyển sang tiếng Anh.
  *
- * Câu trả lời của AI KHÔNG đi qua đây (gia sư mặc định trả lời tiếng Việt, có nút "Bản tiếng Anh").
+ * Câu trả lời của AI KHÔNG đi qua đây (gia sư đáp theo tiếng của câu hỏi; có nút "Bản tiếng Anh").
  */
 import { useContext, useEffect, useState } from 'react';
 import { LocaleContext } from '@/context/LocaleContext';
@@ -20,7 +20,7 @@ const vi = {
   // CourseTutor (mục cuối bài)
   tieuDe: 'Hỏi CuongMini',
   tieuDeQuiz: 'Hỏi CuongMini về câu trong đề',
-  phuQuiz: 'Gia sư đã biết đề & đáp án — chọn câu bạn thấy khó',
+  phuQuiz: 'Gia sư đã biết đề — chọn câu bạn thấy khó',
   phu: (ten: string) => `Gia sư riêng cho “${ten}”`,
   khoaHoc: 'khoá học',
   daNgheVideo: '🎬 Đã nghe video',
@@ -126,7 +126,7 @@ export type ChuGiaSu = typeof vi;
 const en: ChuGiaSu = {
   tieuDe: 'Ask CuongMini',
   tieuDeQuiz: 'Ask CuongMini about a question',
-  phuQuiz: 'The tutor knows the questions and answers — pick the one you find hard',
+  phuQuiz: 'The tutor knows the questions — pick the one you find hard',
   phu: (ten) => `Your personal tutor for “${ten}”`,
   khoaHoc: 'this course',
   daNgheVideo: '🎬 Watched the video',
@@ -234,10 +234,15 @@ function nguoiDungChonEn(): boolean {
   try { return localStorage.getItem('locale') === 'en'; } catch { return false; }
 }
 
-export function useChuGiaSu(): ChuGiaSu {
+/** Ngôn ngữ giao diện quanh gia sư — cũng gửi lên máy chủ để biết đáp bằng tiếng gì khi câu hỏi quá ngắn. */
+export function useNgonNguGiaSu(): 'vi' | 'en' {
   const ctx = useContext(LocaleContext);
   const [ngoaiEn, datNgoaiEn] = useState(false);
   useEffect(() => { if (!ctx) datNgoaiEn(nguoiDungChonEn()); }, [ctx]);
   const en_ = ctx ? ctx.locale === 'en' : ngoaiEn;
-  return en_ ? CHU_GIA_SU.en : CHU_GIA_SU.vi;
+  return en_ ? 'en' : 'vi';
+}
+
+export function useChuGiaSu(): ChuGiaSu {
+  return CHU_GIA_SU[useNgonNguGiaSu()];
 }

@@ -38,7 +38,7 @@
     {"chu":"储蓄","doc":"chǔxù","nghia":"tiết kiệm tiền","loai":"v","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"年轻人应该养成储蓄的好习惯。","viDuNghia":"Người trẻ nên tạo thói quen tiết kiệm tốt."},
     {"chu":"存款","doc":"cún kuǎn","nghia":"tiền gửi ngân hàng","loai":"n","cap":"HSK5","nhom":"Vay & tiết kiệm","viDu":"我想把一部分工资存到银行里存款。","viDuNghia":"Tôi muốn gửi tiết kiệm một phần tiền lương."},
     {"chu":"存折","doc":"cúnzhé","nghia":"sổ tiết kiệm","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"我带存折来取钱。","viDuNghia":"Tôi mang sổ tiết kiệm đến để rút tiền."},
-    {"chu":"定期","doc":"dìngqī","nghia":"tiền gửi có kỳ hạn","loai":"n","cap":"HSK3","nhom":"Vay & tiết kiệm","viDu":"我想存一年定期。","viDuNghia":"Tôi muốn gửi tiết kiệm kỳ hạn một năm."},
+    {"chu":"定期","doc":"dìngqī","nghia":"tiền gửi có kỳ hạn","loai":"n","cap":"HSK3","nhom":"Vay & tiết kiệm","viDu":"我想存一年定期。","viDuNghia":"Tôi muốn gửi tiết kiệm kỳ hạn một năm.","anh":"ai-tu-tien-gui-co-ky-han-503d"},
     {"chu":"活期","doc":"huóqī","nghia":"tiền gửi không kỳ hạn","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"活期存款可以随时取出。","viDuNghia":"Tiền gửi không kỳ hạn có thể rút ra bất cứ lúc nào."},
     {"chu":"利息","doc":"lì xī","nghia":"tiền lãi","loai":"n","cap":"HSK4","nhom":"Vay & tiết kiệm","viDu":"把钱存进银行可以得到一点利息。","viDuNghia":"Gửi tiền vào ngân hàng có thể nhận được một ít tiền lãi."},
     {"chu":"利率","doc":"lìlǜ","nghia":"lãi suất","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"现在的存款利率是多少？","viDuNghia":"Lãi suất gửi tiền hiện tại là bao nhiêu?","anh":"ai-tu-lai-suat-face"},

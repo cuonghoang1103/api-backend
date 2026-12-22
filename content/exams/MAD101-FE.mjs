@@ -1878,7 +1878,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$(204)_5=2\\cdot25+0\\cdot5+4=54$ in decimal. $54=32+16+4+2\\Rightarrow(110110)_2$.</div><div class=\"ml-vi\">$(204)_5=2\\cdot25+0\\cdot5+4=54$ ở hệ thập phân. $54=32+16+4+2\\Rightarrow(110110)_2$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q22.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q23.png"
         },
         {
           "kind": "MCQ",
@@ -1902,7 +1902,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">$i=1,j=8$. Div.1: $m=4,a_4=7,x=6<7\\Rightarrow j=4$, sublist $[1,4]=\\{2,4,5,7\\}$. Div.2: $m=2,a_2=4,x=6>4\\Rightarrow i=3$, sublist $[3,4]=\\{5,7\\}$. Div.3: $m=3,a_3=5,x=6>5\\Rightarrow i=4$, sublist $[4,4]=\\{7\\}$.</div><div class=\"ml-vi\">$i=1,j=8$. Lần 1: $m=4,a_4=7,x=6<7\\Rightarrow j=4$, danh sách $[1,4]=\\{2,4,5,7\\}$. Lần 2: $m=2,a_2=4,x=6>4\\Rightarrow i=3$, danh sách $[3,4]=\\{5,7\\}$. Lần 3: $m=3,a_3=5,x=6>5\\Rightarrow i=4$, danh sách $[4,4]=\\{7\\}$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q23.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q22.png"
         },
         {
           "kind": "MCQ",
@@ -1929,7 +1929,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Maximum possible edges among 10 vertices is $\\binom{10}{2}=45$. $G'$ has the edges $G$ doesn't: $45-20=25$.</div><div class=\"ml-vi\">Số cạnh tối đa có thể có giữa 10 đỉnh là $\\binom{10}{2}=45$. $G'$ có các cạnh mà $G$ không có: $45-20=25$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q24.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q25.png"
         },
         {
           "kind": "MCQ",
@@ -1956,7 +1956,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">$f(1)=0$, and every subsequent term multiplies by $n$: $f(2)=0\\cdot2=0$, $f(3)=0$, $f(4)=0$, $f(5)=0$. The zero propagates through every multiplication.</div><div class=\"ml-vi\">$f(1)=0$, và mọi số hạng sau đều nhân thêm $n$: $f(2)=0\\cdot2=0$, $f(3)=0$, $f(4)=0$, $f(5)=0$. Số 0 lan truyền qua mọi phép nhân.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q25.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q24.png"
         },
         {
           "kind": "MCQ",
@@ -2079,7 +2079,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">The graph is a tree (a simple path, no cycles): every one of its 6 edges is a bridge (cut edge). Of the 7 vertices, the 2 endpoints of the path ($v_1$ and $v_7$, the degree-1 vertices) are not cut vertices, so the other $7-2=5$ vertices are cut vertices.</div><div class=\"ml-vi\">Đồ thị này là một cây (đường đi đơn, không có chu trình): cả 6 cạnh đều là cầu (cạnh cắt). Trong 7 đỉnh, 2 đỉnh đầu mút của đường đi ($v_1$ và $v_7$, các đỉnh bậc 1) không phải đỉnh cắt, nên $7-2=5$ đỉnh còn lại là đỉnh cắt.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q30.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q31.png"
         },
         {
           "kind": "MCQ",
@@ -2106,7 +2106,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$P(a,1)=1$. $P(a,2)=a+1$. $P(a,3)=a+(a+1)=2a+1$. $P(a,4)=a+(2a+1)=3a+1$. $P(a,5)=a+(3a+1)=4a+1$. With $a=3$: $4\\cdot3+1=13$.</div><div class=\"ml-vi\">$P(a,1)=1$. $P(a,2)=a+1$. $P(a,3)=a+(a+1)=2a+1$. $P(a,4)=a+(2a+1)=3a+1$. $P(a,5)=a+(3a+1)=4a+1$. Với $a=3$: $4\\cdot3+1=13$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q31.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q30.png"
         },
         {
           "kind": "MCQ",
@@ -2133,7 +2133,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">To minimize leaves while reaching height 3, only one branch keeps expanding at each level (the other 2 children become leaves immediately), and the final level's 3 children must all be leaves: $2+2+3=7$.</div><div class=\"ml-vi\">Để tối thiểu số lá mà vẫn đạt chiều cao 3, ở mỗi mức chỉ một nhánh tiếp tục mở rộng (2 con còn lại thành lá ngay), và mức cuối cả 3 con đều phải là lá: $2+2+3=7$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q32.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q33.png"
         },
         {
           "kind": "MCQ",
@@ -2157,7 +2157,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\">Dijkstra from c: dist(d)=3 (direct edge), dist(e)=3+1=4 (via d), dist(g)=4+5=9 (via e), dist(z)=9+4=13 (via g). Path c-d-e-g-z totals $3+1+5+4=13$, cheaper than c-d-f-g-z ($3+5+2+4=14$) or c-e-g-z ($6+5+4=15$).</div><div class=\"ml-vi\">Dijkstra từ c: dist(d)=3 (cạnh trực tiếp), dist(e)=3+1=4 (qua d), dist(g)=4+5=9 (qua e), dist(z)=9+4=13 (qua g). Đường c-d-e-g-z tổng $3+1+5+4=13$, rẻ hơn c-d-f-g-z ($3+5+2+4=14$) hay c-e-g-z ($6+5+4=15$).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q33.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q32.png"
         },
         {
           "kind": "MCQ",
@@ -2283,7 +2283,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">Let $S\\to\\neg G$ (\"snowing\"$\\to$\"not go out\"), and $G$ is given (go out today). Modus tollens on $S\\to\\neg G$ with $G$ true gives $\\neg S$. Then disjunctive syllogism on $C\\lor S$ with $\\neg S$ gives $C$. Combined: $C\\land\\neg S$.</div><div class=\"ml-vi\">Đặt $S\\to\\neg G$ (\"có tuyết\"$\\to$\"không ra ngoài\"), và $G$ cho trước (ra ngoài hôm nay). Modus tollens trên $S\\to\\neg G$ với $G$ đúng cho $\\neg S$. Rồi tam đoạn luận rời trên $C\\lor S$ với $\\neg S$ cho $C$. Kết hợp: $C\\land\\neg S$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q38.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q39.png"
         },
         {
           "kind": "MCQ",
@@ -2307,7 +2307,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$f_1=2$: choose Banh My or Banh Bao (the only \\$1 items). $f_2=5$: either 1 direct \\$2 item (Com Rang or Pho -- 2 ways) or 2 combined \\$1 items (multiset of size 2 from {Banh My, Banh Bao} -- 3 ways): $2+3=5$.</div><div class=\"ml-vi\">$f_1=2$: chọn Bánh Mỳ hoặc Bánh Bao (2 món giá 1 đô duy nhất). $f_2=5$: hoặc 1 món giá 2 đô trực tiếp (Cơm Rang hoặc Phở -- 2 cách) hoặc 2 món giá 1 đô kết hợp (đa tập cỡ 2 từ {Bánh Mỳ, Bánh Bao} -- 3 cách): $2+3=5$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q39.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q38.png"
         },
         {
           "kind": "MCQ",
@@ -2511,7 +2511,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\">Prim from A: add A-B(1), then B-E(2), then a weight-4 edge connecting D (e.g. A-D or D-E), then C-E(4), then finally C-F(5) to include F -- the last edge added is CF.</div><div class=\"ml-vi\">Prim từ A: thêm A-B(1), rồi B-E(2), rồi một cạnh trọng số 4 nối D (vd A-D hoặc D-E), rồi C-E(4), cuối cùng C-F(5) để đưa F vào -- cạnh cuối cùng thêm vào là CF.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q47.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q48.png"
         },
         {
           "kind": "MCQ",
@@ -2535,7 +2535,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\">$f(2)=3(1)+1=4$; $f(4)=3(4)+1=13$; $f(8)=3(13)+1=40$; $f(16)=3(40)+1=121$; $f(32)=3(121)+1=364$.</div><div class=\"ml-vi\">$f(2)=3(1)+1=4$; $f(4)=3(4)+1=13$; $f(8)=3(13)+1=40$; $f(16)=3(40)+1=121$; $f(32)=3(121)+1=364$.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q48.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D2/q47.png"
         },
         {
           "kind": "MCQ",

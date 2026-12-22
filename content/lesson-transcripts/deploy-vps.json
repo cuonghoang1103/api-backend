@@ -2,7 +2,7 @@
   "courseSlug": "deploy-vps",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "deploy-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-03-slide-muc-0-f7b06c1d.mp4","durationSec":1524.64,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-03-slide-muc-0-f7b06c1d.mp4","durationSec":1524.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"16ba1b33e6099dd2","etag":"8f34473e41205921f49f225fb16ea19a","kichThuoc":242861916,"giay":1530,"goc":1795390950858,"noiDung":"76c77dca34ee53ea"},
       "parts": [
         {"t":0,"den":181.26,"ten":"Mở đầu · bài này học gì"},
         {"t":181.26,"den":299.1,"ten":"Khoá này chọn VPS để bạn thấy hết…"},
@@ -298,7 +298,7 @@
         {"t":1521.19,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-0-1-bon-buoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-04-bon-buoc-016eff2e.mp4","durationSec":750.6,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-0-1-bon-buoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-04-bon-buoc-016eff2e.mp4","durationSec":750.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54e9921ae34c7887","etag":"1025fa35938bf715c53be0ce13032cc3","kichThuoc":82040429,"giay":756,"goc":1796199632442,"noiDung":"e06a79ce3137d515"},
       "parts": [
         {"t":0,"den":112.63,"ten":"Ôn nhanh · hôm nay · Bốn cái núm nhỏ, không phải một khối"},
         {"t":112.63,"den":247.48,"ten":"Mô phỏng: bốc cả sàn nhà hay chỉ thùng đã niêm phong"},
@@ -434,7 +434,7 @@
         {"t":741.01,"vi":"Bài sau, 0.2: cái máy nhận lần deploy, gia cố SSH và đo nó từ phía kẻ tấn công."}
       ]
     },
-    "deploy-0-2-may-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-05-may-nhan-8ea80001.mp4","durationSec":761.71,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-0-2-may-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-05-may-nhan-8ea80001.mp4","durationSec":761.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"781002731194c215","etag":"3f3fda016c01dd5f82f4d2f7a2e30903","kichThuoc":84260648,"giay":767,"goc":1796199594177,"noiDung":"d6154af2b986c428"},
       "parts": [
         {"t":0,"den":116.19,"ten":"Ôn nhanh · hôm nay"},
         {"t":116.19,"den":201.79,"ten":"Chạy thật: sshd -T và cuộc đua thứ tự tệp"},
@@ -557,7 +557,7 @@
         {"t":753.11,"vi":"Bài sau, 0.3: lần deploy đầu tiên, làm bằng tay, và những phép kiểm nói dối."}
       ]
     },
-    "deploy-0-3-lan-dau-lam-tay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-06-lan-dau-lam-tay-0b4c58df.mp4","durationSec":674.68,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-0-3-lan-dau-lam-tay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-06-lan-dau-lam-tay-0b4c58df.mp4","durationSec":674.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bd0de608eae9ba17","etag":"387b5312dfdc8472c3e4d4aebe70b0f7","kichThuoc":71312396,"giay":680,"goc":1796199615171,"noiDung":"5ffca481306169ea"},
       "parts": [
         {"t":0,"den":109.6,"ten":"Ôn nhanh · hôm nay · Bốn bước, viết thành bốn lệnh"},
         {"t":109.6,"den":223.06,"ten":"Chạy thật: bốn lệnh ra mã 200"},
@@ -681,7 +681,7 @@
         {"t":666.06,"vi":"Bài sau, 0.4: những gì bạn chưa giải quyết, bắt đầu từ đường lùi bằng một symlink."}
       ]
     },
-    "deploy-0-4-chua-giai-quyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-07-chua-giai-quyet-9550af92.mp4","durationSec":572.49,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-0-4-chua-giai-quyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-07-chua-giai-quyet-9550af92.mp4","durationSec":572.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a09c0650ef5ed1de","etag":"260c1f9d4f8b0c0e6472806ef765429d","kichThuoc":62400709,"giay":578,"goc":1796199578251,"noiDung":"623affee70c23b87"},
       "parts": [
         {"t":0,"den":123.14,"ten":"Ôn nhanh · hôm nay"},
         {"t":123.14,"den":235.17,"ten":"Chạy thật: hai bản, một symlink, một cú lùi"},
@@ -775,7 +775,7 @@
         {"t":564.51,"vi":"Bài sau, chương một, bài 1.1: trong cây làm việc của bạn thật ra có gì."}
       ]
     },
-    "deploy-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-01-bat-dau-tai-day-f1c73330.mp4","durationSec":941.91,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-01-bat-dau-tai-day-f1c73330.mp4","durationSec":941.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4149b5ed0ed76fa","etag":"162732a10e982261ae924554735daa74","kichThuoc":108792438,"giay":947,"goc":1796201583551,"noiDung":"bd0a536c5f654077"},
       "parts": [
         {"t":0,"den":120.75,"ten":"Chào khoá · hôm nay · Chạy trên máy em mà"},
         {"t":120.75,"den":228.84,"ten":"Deploy giống dọn nhà sang căn hộ thuê"},
@@ -941,7 +941,7 @@
         {"t":931.43,"vi":"Bài sau, bắt đầu tại đây phần hai: những lần deploy hỏng có thật, và một sân tập mà làm hỏng chẳng tốn gì."}
       ]
     },
-    "deploy-0-6-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-02-bat-dau-khi-khong-co-350456a8.mp4","durationSec":864.92,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-0-6-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/00-mot-lan-deploy-la-gi/00-02-bat-dau-khi-khong-co-350456a8.mp4","durationSec":864.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ccfa2ecb72149b83","etag":"4d264b3fbc8617207f3046e96d11ebad","kichThuoc":101292585,"giay":870,"goc":1796200146527,"noiDung":"49f4f32e1b39acef"},
       "parts": [
         {"t":0,"den":97.04,"ten":"Ôn nhanh · hôm nay · Những lần deploy báo thành công"},
         {"t":97.04,"den":189.15,"ten":"Knight Capital 2012: bảy máy đúng, một máy sai"},
@@ -1091,7 +1091,7 @@
         {"t":854.65,"vi":"Bài sau, 0.1: bốn bước của một lần deploy, đo bằng byte và mi-li giây trên một máy chủ SSH thật."}
       ]
     },
-    "deploy-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-01-slide-chuong-1-b335e962.mp4","durationSec":1025.92,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-01-slide-chuong-1-b335e962.mp4","durationSec":1025.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9247e372225192ab","etag":"f8db769dde71c9b02a45a9bcb2ab4d84","kichThuoc":206855896,"giay":1031,"goc":1795383878275,"noiDung":"34c40c97a72d58f9"},
       "parts": [
         {"t":0,"den":181.49,"ten":"Mở đầu · bài này học gì"},
         {"t":181.49,"den":361.06,"ten":"Tar có luật riêng"},
@@ -1282,7 +1282,7 @@
         {"t":1022.46,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-1-1-cay-lam-viec-co-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-02-cay-lam-viec-co-gi-f3c123cb.mp4","durationSec":662.17,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-1-1-cay-lam-viec-co-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-02-cay-lam-viec-co-gi-f3c123cb.mp4","durationSec":662.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f6bf039c72f0687","etag":"dc15e7b7feb95492ec101baf7a18df64","kichThuoc":75849067,"giay":667,"goc":1796199966899,"noiDung":"1c83926069edfcf8"},
       "parts": [
         {"t":0,"den":122.98,"ten":"Ôn nhanh · hôm nay"},
         {"t":122.98,"den":228.89,"ten":"Gói ngây thơ chở theo mật khẩu và rác"},
@@ -1404,7 +1404,7 @@
         {"t":653.82,"vi":"Bài sau, 1.2: dựng một tạo tác tái lập được, cùng commit cho cùng mã băm."}
       ]
     },
-    "deploy-1-2-tao-tac-tai-lap-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-03-tao-tac-tai-lap-duoc-fb9d7618.mp4","durationSec":637.87,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-1-2-tao-tac-tai-lap-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-03-tao-tac-tai-lap-duoc-fb9d7618.mp4","durationSec":637.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"679703c1cfa4b925","etag":"ac9a4d53f8c13e7e160f4c5015a0b3e9","kichThuoc":82611658,"giay":643,"goc":1796199968591,"noiDung":"5a76cafc27c93b37"},
       "parts": [
         {"t":0,"den":93.78,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tạo tác là một hàm của commit"},
         {"t":93.78,"den":207.22,"ten":"Chạy thật: hai lần, cùng mã băm?"},
@@ -1511,7 +1511,7 @@
         {"t":628.17,"vi":"Bài sau, 1.3: khi tạo tác phải được dựng, npm ci, và nơi bước dựng nên xảy ra."}
       ]
     },
-    "deploy-1-3-tao-tac-phai-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-04-tao-tac-phai-dung-4e9dd617.mp4","durationSec":607.32,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-1-3-tao-tac-phai-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-04-tao-tac-phai-dung-4e9dd617.mp4","durationSec":607.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"37a0b27cc3183a34","etag":"59afb9a8eb62a0eb92e4fac8da779e8b","kichThuoc":69724575,"giay":613,"goc":1796199963364,"noiDung":"1ac2068942563f17"},
       "parts": [
         {"t":0,"den":106.02,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai thủ kho"},
         {"t":106.02,"den":211.99,"ten":"Chạy thật: npm ci vs npm install"},
@@ -1609,7 +1609,7 @@
         {"t":598.98,"vi":"Bài sau, 1.4: đặt tên bản phát hành, và bắt máy chủ khai nó là bản nào."}
       ]
     },
-    "deploy-1-4-dat-ten-ban-phat-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-05-dat-ten-ban-phat-hanh-4c78fe37.mp4","durationSec":520.99,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-1-4-dat-ten-ban-phat-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-05-dat-ten-ban-phat-hanh-4c78fe37.mp4","durationSec":520.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9eda7f7a4f05553d","etag":"8ca7384bf8ac279d826c48836392e49d","kichThuoc":58146794,"giay":526,"goc":1796199893133,"noiDung":"63af080463c4df0c"},
       "parts": [
         {"t":0,"den":93.06,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tem dán lên thùng"},
         {"t":93.06,"den":189.61,"ten":"Chạy thật: ba cách đặt tên, đem sắp xếp"},
@@ -1708,7 +1708,7 @@
         {"t":514.15,"vi":"Bài sau, 1.5: giữ bản phát hành cũ mà không đầy đĩa."}
       ]
     },
-    "deploy-1-5-giu-ban-cu-khong-day-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-06-giu-ban-cu-khong-day-dia-d520f729.mp4","durationSec":579.8,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-1-5-giu-ban-cu-khong-day-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/01-tao-tac/01-06-giu-ban-cu-khong-day-dia-d520f729.mp4","durationSec":579.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0484da0d7fde7716","etag":"8705f0a7faa33e8a933dec873e96d492","kichThuoc":74097406,"giay":585,"goc":1796200056323,"noiDung":"4d52c85b694bc267"},
       "parts": [
         {"t":0,"den":89.54,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai cái tên, một ngôi nhà"},
         {"t":89.54,"den":199.64,"ten":"Chạy thật: năm bản sao và năm bản liên kết cứng"},
@@ -1814,7 +1814,7 @@
         {"t":570.41,"vi":"Bài sau, Chương hai, bài 2.1: rsync, thuật toán chênh lệch, và hai mối nguy của nó."}
       ]
     },
-    "deploy-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-01-slide-chuong-10-70d517c6.mp4","durationSec":1581.34,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-01-slide-chuong-10-70d517c6.mp4","durationSec":1581.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b2d7ac9a8d3c0a16","etag":"4524b37a6b1ebad4a12dc9e6a9ab172e","kichThuoc":280177699,"giay":1587,"goc":1795393440451,"noiDung":"2eb4730fc8a60ece"},
       "parts": [
         {"t":0,"den":167.12,"ten":"Mở đầu · bài này học gì"},
         {"t":167.12,"den":342.78,"ten":"Thử ngay bằng pg_restore list"},
@@ -2116,7 +2116,7 @@
         {"t":1577.86,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-10-1-tao-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-02-tao-sao-luu-8d60cc7a.mp4","durationSec":868.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-10-1-tao-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-02-tao-sao-luu-8d60cc7a.mp4","durationSec":868.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3cca05b6a03fb529","etag":"455d5e0383c2934a8be971fc049a001d","kichThuoc":91563741,"giay":874,"goc":1794861594667,"noiDung":"d0ba9608281e9e8c"},
       "parts": [
         {"t":0,"den":91.5,"ten":"Ôn nhanh · hôm nay"},
         {"t":91.5,"den":178.53,"ten":"Chạy thật: ba định dạng, mỗi cái ba lần"},
@@ -2235,7 +2235,7 @@
         {"t":859.65,"vi":"Bài sau: chẳng ai phải đợi một bản sao lưu, ai cũng phải đợi một cú phục hồi. Mình bấm giờ nó."}
       ]
     },
-    "deploy-10-2-phuc-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-03-phuc-hoi-15db2754.mp4","durationSec":840.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-10-2-phuc-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-03-phuc-hoi-15db2754.mp4","durationSec":840.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4a809a6ce78369ab","etag":"6f31f293575f2d67f940ccc736ea468f","kichThuoc":84177953,"giay":846,"goc":1794862510959,"noiDung":"538be96f88a7bb70"},
       "parts": [
         {"t":0,"den":99.97,"ten":"Ôn nhanh · hôm nay · Mô phỏng: không ai đợi sao lưu"},
         {"t":99.97,"den":205.43,"ten":"Mô phỏng: một làn theo thứ tự, bốn làn song song"},
@@ -2339,7 +2339,7 @@
         {"t":832.96,"vi":"Bài sau: mình cố ý làm hỏng bản sao lưu, và xem mọi công cụ nói dối thế nào."}
       ]
     },
-    "deploy-10-3-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-04-noi-doi-4c0107f2.mp4","durationSec":715.65,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-10-3-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-04-noi-doi-4c0107f2.mp4","durationSec":715.65,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cb2dd9eed0e8c326","etag":"03a2a9a850284f3dc57860e75b3ceb16","kichThuoc":71541152,"giay":721,"goc":1794862090907,"noiDung":"f079e6c0b97d0d19"},
       "parts": [
         {"t":0,"den":118.53,"ten":"Ôn nhanh · hôm nay"},
         {"t":118.53,"den":219.06,"ten":"Mô phỏng: băng chuyền COPY gặp hết tệp"},
@@ -2432,7 +2432,7 @@
         {"t":707.41,"vi":"Bài sau: tự động hoá đúng cái phép kiểm duy nhất có giá trị, và hoá ra nó rẻ bất ngờ."}
       ]
     },
-    "deploy-10-4-kiem-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-05-kiem-chung-71e4a7e5.mp4","durationSec":823.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-10-4-kiem-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-05-kiem-chung-71e4a7e5.mp4","durationSec":823.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"507f67f558c7728d","etag":"606ecf66db4820898c6467490584d80b","kichThuoc":92801751,"giay":829,"goc":1794863704499,"noiDung":"21dc9d11f7af0ec5"},
       "parts": [
         {"t":0,"den":95.35,"ten":"Ôn nhanh · hôm nay · Chạy thật: kiem-sao-luu.sh"},
         {"t":95.35,"den":179.77,"ten":"Năm việc, và giới hạn của đếm dòng"},
@@ -2539,7 +2539,7 @@
         {"t":815.3,"vi":"Bài sau: mọi dòng đã về, nhưng ứng dụng vẫn không đăng nhập được. Thứ một bản dump không chứa."}
       ]
     },
-    "deploy-10-5-thieu-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-06-thieu-gi-cc7fdf4a.mp4","durationSec":751.9,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-10-5-thieu-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-06-thieu-gi-cc7fdf4a.mp4","durationSec":751.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4d46e61414010133","etag":"92c22aa9bf96ef1d9616e87a02bee38c","kichThuoc":73068935,"giay":757,"goc":1794863403224,"noiDung":"d5fc80f4a4d34a24"},
       "parts": [
         {"t":0,"den":91.79,"ten":"Ôn nhanh · hôm nay"},
         {"t":91.79,"den":195.51,"ten":"Chạy thật: phục hồi lên máy chưa có vai trò"},
@@ -2684,7 +2684,7 @@
         {"t":745.69,"vi":"Ba hai một, kéo chứ đừng đẩy, age, và xoay vòng."}
       ]
     },
-    "deploy-10-7-ra-khoi-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-07-ra-khoi-may-4bd577c6.mp4","durationSec":779.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-10-7-ra-khoi-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/10-sao-luu-phuc-hoi/10-07-ra-khoi-may-4bd577c6.mp4","durationSec":779.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cd4af760879b06ca","etag":"7de748671b3851996471b723abe25bd4","kichThuoc":89627191,"giay":785,"goc":1795028758647,"noiDung":"7a5540f4328fe30e"},
       "parts": [
         {"t":0,"den":105.62,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai bản, một chỗ để mất"},
         {"t":105.62,"den":182.18,"ten":"Mô phỏng: đẩy hay kéo, ai giữ chìa khoá"},
@@ -2788,7 +2788,7 @@
         {"t":773.49,"vi":"Chương sau: khi có gì đó hỏng thật. Năm phút đầu tiên."}
       ]
     },
-    "deploy-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-01-slide-chuong-11-31387420.mp4","durationSec":1574.42,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-01-slide-chuong-11-31387420.mp4","durationSec":1574.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"df6f9e3957608803","etag":"81ee36c8e0fa4b11f9abe1cf8f9ebeaa","kichThuoc":266199824,"giay":1580,"goc":1795394370123,"noiDung":"89868f7222c377a9"},
       "parts": [
         {"t":0,"den":82.33,"ten":"Mở đầu · bài này học gì"},
         {"t":82.33,"den":173.35,"ten":"Bước một, dựng"},
@@ -3084,7 +3084,7 @@
         {"t":1571,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-11-1-nam-phut-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-02-nam-phut-dau-7ea32c59.mp4","durationSec":942.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-11-1-nam-phut-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-02-nam-phut-dau-7ea32c59.mp4","durationSec":942.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d325ffe7990434f6","etag":"3148d078390ae17c5044cac6eb581b24","kichThuoc":98103865,"giay":947,"goc":1794864949323,"noiDung":"da8291e23dffcceb"},
       "parts": [
         {"t":0,"den":105.31,"ten":"Ôn nhanh · hôm nay"},
         {"t":105.31,"den":207.27,"ten":"Câu hỏi 1: có phải mình vừa gây ra?"},
@@ -3202,7 +3202,7 @@
         {"t":934.53,"vi":"Bài sau: đọc chữ ký của cú hỏng. Bốn kiểu hỏng, bốn dấu vết khác nhau."}
       ]
     },
-    "deploy-11-2-chu-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-03-chu-ky-c42dff66.mp4","durationSec":649.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-11-2-chu-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-03-chu-ky-c42dff66.mp4","durationSec":649.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bc2e947ec0cb1924","etag":"ff62fde049c7a20bb7e4b16d57e7fccf","kichThuoc":65933491,"giay":655,"goc":1794864933050,"noiDung":"9c64d674457191c2"},
       "parts": [
         {"t":0,"den":109.89,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba cuộc gọi"},
         {"t":109.89,"den":189.11,"ten":"Bốn cú hỏng, bốn thời gian · Mã × thời gian → tầng nào hỏng"},
@@ -3288,7 +3288,7 @@
         {"t":643.77,"vi":"Bài sau: sách công thức, khi lần deploy làm chuyện lạ."}
       ]
     },
-    "deploy-11-3-cong-thuc-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-04-cong-thuc-deploy-a07a9b35.mp4","durationSec":593.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-11-3-cong-thuc-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-04-cong-thuc-deploy-a07a9b35.mp4","durationSec":593.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bcc4da8a70c9f743","etag":"9212ac2439c019b441668e7b9b1815fe","kichThuoc":63733975,"giay":599,"goc":1794865408361,"noiDung":"377d4a14bcb8bb3d"},
       "parts": [
         {"t":0,"den":88.69,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một cuốn sách tra triệu chứng"},
         {"t":88.69,"den":169.91,"ten":"Deploy báo XONG mà chẳng có gì đổi"},
@@ -3364,7 +3364,7 @@
         {"t":586.67,"vi":"Bài sau: sách công thức phần hai, khi máy chậm, đầy, hoặc đang chết."}
       ]
     },
-    "deploy-11-4-cong-thuc-tai-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-05-cong-thuc-tai-nguyen-55273738.mp4","durationSec":629.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-11-4-cong-thuc-tai-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-05-cong-thuc-tai-nguyen-55273738.mp4","durationSec":629.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bbe1d551f92b3482","etag":"78a57723d37d232241bedd44fefcc13e","kichThuoc":74062399,"giay":635,"goc":1794866764680,"noiDung":"46f9b5c1a71c237d"},
       "parts": [
         {"t":0,"den":101.78,"ten":"Ôn nhanh · hôm nay · Mô phỏng: quầy thu ngân"},
         {"t":101.78,"den":187.38,"ten":"vmstat: dòng đầu là QUÁ KHỨ · Chạy thật: cơ sở dữ liệu chậm"},
@@ -3445,7 +3445,7 @@
         {"t":623.72,"vi":"Bài sau: một bộ nghiệm thu, và hai lỗi mà nó tìm ra."}
       ]
     },
-    "deploy-11-5-nghiem-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-06-nghiem-thu-a3d59c3b.mp4","durationSec":749.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-11-5-nghiem-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/11-chan-doan-nghiem-thu/11-06-nghiem-thu-a3d59c3b.mp4","durationSec":749.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7963a7391043c396","etag":"9628536677023a8a5c6886eb302ddea3","kichThuoc":89946467,"giay":755,"goc":1794866501574,"noiDung":"7d15319a7f7dc447"},
       "parts": [
         {"t":0,"den":115.96,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chuông báo cháy chưa từng kêu"},
         {"t":115.96,"den":213.63,"ten":"Chạy thật: một phép kiểm đạt MIỄN PHÍ"},
@@ -3543,7 +3543,7 @@
         {"t":740.63,"vi":"Chương sau: tên miền và DNS, ai giữ cái gì, và vì sao đổi IP rồi mà vẫn chưa ăn."}
       ]
     },
-    "deploy-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-01-slide-chuong-12-c33308f9.mp4","durationSec":1571.9,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-01-slide-chuong-12-c33308f9.mp4","durationSec":1571.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"24d8f6d984e80600","etag":"03520ccf7e3f6ae119baa68204f42ae7","kichThuoc":280345497,"giay":1577,"goc":1795396941570,"noiDung":"00e7cdbd673b2cca"},
       "parts": [
         {"t":0,"den":182.22,"ten":"Mở đầu · bài này học gì"},
         {"t":182.22,"den":354.84,"ten":"Dig tên thường hỏi bản ghi A qua…"},
@@ -3846,7 +3846,7 @@
         {"t":1568.45,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-12-1-ten-mien-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-02-ten-mien-dns-f291fca7.mp4","durationSec":1234.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-12-1-ten-mien-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-02-ten-mien-dns-f291fca7.mp4","durationSec":1234.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f6b18f2546cea7d3","etag":"6a2f4cb60311066aa7b3466915af9f91","kichThuoc":135608827,"giay":1240,"goc":1794874434759,"noiDung":"97e7e7f22ea64dd4"},
       "parts": [
         {"t":0,"den":120.33,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tối trước hôm bảo vệ"},
         {"t":120.33,"den":222.58,"ten":"Mô phỏng: ba bên của một cái tên"},
@@ -3995,7 +3995,7 @@
         {"t":1224.74,"vi":"Bài sau: đặt nginx trước ứng dụng, xin chứng chỉ HTTPS bằng ACME, và gia hạn nó mãi mãi."}
       ]
     },
-    "deploy-12-2-reverse-proxy-tls": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-03-reverse-proxy-tls-eac65373.mp4","durationSec":1343.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-12-2-reverse-proxy-tls": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-03-reverse-proxy-tls-eac65373.mp4","durationSec":1343.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ab403d3114b0de62","etag":"0251eabf469391270fa435de4bf1429f","kichThuoc":165661364,"giay":1349,"goc":1794873265302,"noiDung":"b5f1b7874254784c"},
       "parts": [
         {"t":0,"den":118.56,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cú hỏng tới sau 60 ngày"},
         {"t":118.56,"den":216.83,"ten":"Mô phỏng: lễ tân giữ chìa khoá"},
@@ -4151,7 +4151,7 @@
         {"t":1334.37,"vi":"Bài sau: chỉ mở đúng cổng. Ss, ufw, và cách Docker đi vòng qua tường lửa của bạn."}
       ]
     },
-    "deploy-12-3-cong-mo-ra-internet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-04-cong-mo-ra-internet-9e08a530.mp4","durationSec":1013.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-12-3-cong-mo-ra-internet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-04-cong-mo-ra-internet-9e08a530.mp4","durationSec":1013.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d9d38439931baafd","etag":"35cbe4debed9b3e2f5423c05b403eb7e","kichThuoc":105689510,"giay":1018,"goc":1794872322750,"noiDung":"332f98ed0a306e1e"},
       "parts": [
         {"t":0,"den":131.69,"ten":"Ôn nhanh · hôm nay · Mô phỏng: \"ufw bật rồi, DB riêng tư mà\""},
         {"t":131.69,"den":237.75,"ten":"Chạy thật: ss -tlnp — ai nghe, nghe ở đâu"},
@@ -4267,7 +4267,7 @@
         {"t":1003.86,"vi":"Bài sau: CDN và tệp tĩnh. Header cache, đổi tên khi đổi nội dung, và kho object."}
       ]
     },
-    "deploy-12-4-cdn-tep-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-05-cdn-tep-tinh-2b449ef0.mp4","durationSec":870.78,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-12-4-cdn-tep-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/12-ten-mien-https/12-05-cdn-tep-tinh-2b449ef0.mp4","durationSec":870.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a57384a677d8c893","etag":"954a35c17fcee84b00ace145609f0c0a","kichThuoc":92044300,"giay":876,"goc":1794874677831,"noiDung":"a522215d0c6afd67"},
       "parts": [
         {"t":0,"den":117.6,"ten":"Ôn nhanh · hôm nay"},
         {"t":117.6,"den":214.07,"ten":"Mô phỏng: tủ lạnh và ba tờ nhãn"},
@@ -4412,7 +4412,7 @@
         {"t":864.37,"vi":"Bắt đầu bằng Compose trên VPS, một tệp mô tả cả cái máy."}
       ]
     },
-    "deploy-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-01-slide-chuong-13-1db67a9d.mp4","durationSec":2081.28,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-01-slide-chuong-13-1db67a9d.mp4","durationSec":2081.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"efc1b2fb125dda6f","etag":"234f950ca3d9f3415d79982648a533cf","kichThuoc":364153629,"giay":2087,"goc":1796667730189,"noiDung":"cf8ad25d8de1c62b"},
       "parts": [
         {"t":0,"den":100.94,"ten":"Mở đầu · bài này học gì"},
         {"t":100.94,"den":272.1,"ten":"Vì sao? VPS 6 GB build tuần tự…"},
@@ -4765,7 +4765,7 @@
         {"t":2077.89,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-13-1-compose-tren-vps": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-02-compose-tren-vps-7a839236.mp4","durationSec":1375.83,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-13-1-compose-tren-vps": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-02-compose-tren-vps-7a839236.mp4","durationSec":1375.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"168941349a8687d2","etag":"3d6326ad22ba3614fe721edfff8d02aa","kichThuoc":162813810,"giay":1381,"goc":1794879505171,"noiDung":"d6e8d0eaffad1722"},
       "parts": [
         {"t":0,"den":103.81,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn ô vẫn thế, chỉ đổi tên"},
         {"t":103.81,"den":204.71,"ten":"Một đường ống: build một lần, VPS chỉ tráo"},
@@ -5027,7 +5027,7 @@
         {"t":1371.96,"vi":"Chứng minh ảnh chạy được trước khi đẩy."}
       ]
     },
-    "deploy-13-2-registry-build-o-may-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-03-registry-build-o-may-khac-1c36b5b1.mp4","durationSec":1124.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-13-2-registry-build-o-may-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-03-registry-build-o-may-khac-1c36b5b1.mp4","durationSec":1124.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"57190d1b525969aa","etag":"6343861c80109fd494dac8dcdca5ee7a","kichThuoc":134861819,"giay":1129,"goc":1796286871411,"noiDung":"3fdf352529d91f3d"},
       "parts": [
         {"t":0,"den":83.46,"ten":"Ôn nhanh · hôm nay · Mô phỏng: nấu ở bếp nhà, bán ở quán"},
         {"t":83.46,"den":171.82,"ten":"Build ở máy mạnh, VPS chỉ kéo về"},
@@ -5164,7 +5164,7 @@
         {"t":1114.69,"vi":"Bài sau: deploy từ GitHub Actions qua SSH. Một khoá, một lệnh, mỗi lần một deploy."}
       ]
     },
-    "deploy-13-3-github-actions-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-04-github-actions-deploy-403773ef.mp4","durationSec":1087.48,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-13-3-github-actions-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-04-github-actions-deploy-403773ef.mp4","durationSec":1087.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8484980a669da931","etag":"ee1db62966cb11daf18861e1ea9fb4f5","kichThuoc":120880407,"giay":1093,"goc":1794879992589,"noiDung":"eb22f96ce6286fbb"},
       "parts": [
         {"t":0,"den":128.59,"ten":"Ôn nhanh · hôm nay"},
         {"t":128.59,"den":233.91,"ten":"Workflow, khối đầu: build, chốt kiểm, push"},
@@ -5348,7 +5348,7 @@
         {"t":1080.71,"vi":"Đo cú 502 của bài 13.1, rồi lấp nó bằng xanh lam."}
       ]
     },
-    "deploy-13-4-khong-rot-request-voi-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-05-khong-rot-request-voi-container-53168dc9.mp4","durationSec":1020.32,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-13-4-khong-rot-request-voi-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/13-container-registry-ci/13-05-khong-rot-request-voi-container-53168dc9.mp4","durationSec":1020.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a0b5b4e742c3804","etag":"bb7828d3c32e9e528a8d413983bfe649","kichThuoc":113720365,"giay":1026,"goc":1794881812469,"noiDung":"64a48dfed09c8550"},
       "parts": [
         {"t":0,"den":109.44,"ten":"Ôn nhanh · hôm nay · Mô phỏng: khoảng trống giữa cũ và mới"},
         {"t":109.44,"den":200.59,"ten":"Chạy thật: up -d, bốn lần"},
@@ -5521,7 +5521,7 @@
         {"t":1012.39,"vi":"Chương sau: nhiều môi trường, hai máy sau bộ cân bằng tải, và chọn nền tảng với giá thật."}
       ]
     },
-    "deploy-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-01-slide-chuong-14-52c4ce3c.mp4","durationSec":2003.51,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-01-slide-chuong-14-52c4ce3c.mp4","durationSec":2003.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e8ece9a0914f14ee","etag":"bedd49785cdeada4e12aeb85fb3e645d","kichThuoc":309853935,"giay":2009,"goc":1795006777732,"noiDung":"d8b308ab3d5da6ea"},
       "parts": [
         {"t":0,"den":177.46,"ten":"Mở đầu · bài này học gì"},
         {"t":177.46,"den":350.27,"ten":"Bản sửa: một script trong thư mục docker-entrypoint…"},
@@ -5859,7 +5859,7 @@
         {"t":2000.09,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-14-1-staging-preview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-02-staging-preview-5774b229.mp4","durationSec":1321.59,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-14-1-staging-preview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-02-staging-preview-5774b229.mp4","durationSec":1321.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"28bdc98fa363feff","etag":"2330ccb6311797b813dca44ffa9dcaea","kichThuoc":144944142,"giay":1327,"goc":1794887290329,"noiDung":"7c2e4b820a3d36e9"},
       "parts": [
         {"t":0,"den":81.09,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một thùng, hai căn nhà"},
         {"t":81.09,"den":177.35,"ten":"Ba môi trường: dev, staging, production"},
@@ -6103,7 +6103,7 @@
         {"t":1313.1,"vi":"Bài sau: hai máy sau bộ cân bằng tải, kiểm sức khoẻ, trạng thái, và deploy lần lượt."}
       ]
     },
-    "deploy-14-2-hai-may-can-bang-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-03-hai-may-can-bang-tai-42cf339f.mp4","durationSec":1395.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-14-2-hai-may-can-bang-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-03-hai-may-can-bang-tai-42cf339f.mp4","durationSec":1395.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f13e17891325c1c6","etag":"5d62500279f6deade9b7208bf3e22407","kichThuoc":154483333,"giay":1401,"goc":1794887277178,"noiDung":"a8cdc0beaa66bfb8"},
       "parts": [
         {"t":0,"den":80.35,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một máy là một điểm chết"},
         {"t":80.35,"den":168.75,"ten":"Phòng thí nghiệm: ba VPS và một Redis"},
@@ -6253,7 +6253,7 @@
         {"t":1386.3,"vi":"Bài sau: chọn nền tảng, VPS, PaaS, serverless hay Kubernetes, với giá thật."}
       ]
     },
-    "deploy-14-3-paas-vps-kubernetes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-04-paas-vps-kubernetes-35c641db.mp4","durationSec":952.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-14-3-paas-vps-kubernetes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-04-paas-vps-kubernetes-35c641db.mp4","durationSec":952.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2644c86b5c85fb20","etag":"35dc74525b3a73bf8ce93081851bc7ca","kichThuoc":108582264,"giay":958,"goc":1794885145981,"noiDung":"fba54c44546dfc6b"},
       "parts": [
         {"t":0,"den":85.44,"ten":"Ôn nhanh · hôm nay"},
         {"t":85.44,"den":188.38,"ten":"PaaS, serverless, Kubernetes: mỗi thứ đổi gì lấy gì"},
@@ -6360,7 +6360,7 @@
         {"t":943.9,"vi":"Bài sau: chọn VPS bằng cách đo, và chuyển sang máy chủ mới mà không mất một lịch hẹn nào."}
       ]
     },
-    "deploy-14-4-chi-phi-doi-nha-cung-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-05-chi-phi-doi-nha-cung-cap-c828b341.mp4","durationSec":1125.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-14-4-chi-phi-doi-nha-cung-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/14-moi-truong-nhieu-may/14-05-chi-phi-doi-nha-cung-cap-c828b341.mp4","durationSec":1125.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da4b0583d7c0860e","etag":"509c174fbe7123a58791d0bba145ebe7","kichThuoc":124330286,"giay":1131,"goc":1794884499028,"noiDung":"ec9ee42eab13ab46"},
       "parts": [
         {"t":0,"den":112.9,"ten":"Ôn nhanh · hôm nay"},
         {"t":112.9,"den":219.01,"ten":"Chạy thật: đo khoảng cách tới từng vị trí"},
@@ -6487,7 +6487,7 @@
         {"t":1114.56,"vi":"Chương sau là dự án cuối khoá: từ một máy trần tới HTTPS, đường ống phát hành, lùi bản, sao lưu, và tuần đầu sau ra mắt."}
       ]
     },
-    "deploy-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-01-slide-chuong-15-96990849.mp4","durationSec":1765.47,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-01-slide-chuong-15-96990849.mp4","durationSec":1765.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c5d222b5849ab360","etag":"713b6b68a204a948af0589445d2e3f18","kichThuoc":298381918,"giay":1771,"goc":1795398065273,"noiDung":"678a24ef011cb6b7"},
       "parts": [
         {"t":0,"den":161.89,"ten":"Mở đầu · bài này học gì"},
         {"t":161.89,"den":341.25,"ten":"Bước một cài gói"},
@@ -6792,7 +6792,7 @@
         {"t":1762,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-15-1-may-ten-mien-https": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-02-may-ten-mien-https-87e317ab.mp4","durationSec":1499.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-15-1-may-ten-mien-https": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-02-may-ten-mien-https-87e317ab.mp4","durationSec":1499.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23492bbdd3ed7855","etag":"020d4329d12e168b9b5665370b737477","kichThuoc":162111690,"giay":1504,"goc":1794889842066,"noiDung":"1ce1cd53a99b5567"},
       "parts": [
         {"t":0,"den":94.03,"ten":"Ôn nhanh · hôm nay"},
         {"t":94.03,"den":177.04,"ten":"Toàn cảnh dự án: năm máy, một ứng dụng"},
@@ -6952,7 +6952,7 @@
         {"t":1491.72,"vi":"Bài sau: Ngày 2, đường ống phát hành chạy thật, kể cả những lần phát hành hỏng."}
       ]
     },
-    "deploy-15-2-duong-ong-phat-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-03-duong-ong-phat-hanh-71de9034.mp4","durationSec":1438.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-15-2-duong-ong-phat-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-03-duong-ong-phat-hanh-71de9034.mp4","durationSec":1438.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e97ff1dd98ddc178","etag":"5c0fa6b35d9a9eb76810c7bf2c6e42c2","kichThuoc":161326660,"giay":1444,"goc":1795203856205,"noiDung":"a8c88ef1398e8fa4"},
       "parts": [
         {"t":0,"den":83.3,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.3,"den":199.19,"ten":"Một lần phát hành: bốn chặng"},
@@ -7108,7 +7108,7 @@
         {"t":1429.24,"vi":"Bài sau: Ngày 3, lùi bản trong vài giây, bản sao lưu đã từng phục hồi, và một người canh ở ngoài máy."}
       ]
     },
-    "deploy-15-3-lui-ban-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-04-lui-ban-sao-luu-d3df9bd8.mp4","durationSec":1218.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-15-3-lui-ban-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-04-lui-ban-sao-luu-d3df9bd8.mp4","durationSec":1218.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f9dd7350dc077fad","etag":"1452e215bf60072234efadcee8b8a645","kichThuoc":129022938,"giay":1224,"goc":1794889850255,"noiDung":"ec6e44734efda014"},
       "parts": [
         {"t":0,"den":118.52,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chốt neo khi leo núi"},
         {"t":118.52,"den":221.74,"ten":"Mô phỏng: lùi hai lần thì… đi tới"},
@@ -7243,7 +7243,7 @@
         {"t":1209.26,"vi":"Bài sau, bài cuối khoá: ra mắt và tuần đầu, runbook một trang và tám sự cố kinh điển dựng lại thật."}
       ]
     },
-    "deploy-15-4-ra-mat-tuan-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-05-ra-mat-tuan-dau-6895e094.mp4","durationSec":1531.41,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-15-4-ra-mat-tuan-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/15-du-an-cuoi-khoa/15-05-ra-mat-tuan-dau-6895e094.mp4","durationSec":1531.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54411c3aaacb9bdf","etag":"1426db4e5217f5b9a099788672571ca7","kichThuoc":162852053,"giay":1537,"goc":1794890854701,"noiDung":"f445473a7900093c"},
       "parts": [
         {"t":0,"den":139.93,"ten":"Ôn nhanh · hôm nay · Mô phỏng: danh sách kiểm của phi công"},
         {"t":139.93,"den":229.94,"ten":"Mô phỏng: đọc một sự cố trong năm bước"},
@@ -7494,7 +7494,7 @@
         {"t":1527.74,"vi":"Chúc nhóm bạn bảo vệ thật tốt."}
       ]
     },
-    "deploy-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-01-slide-chuong-2-5ae202ea.mp4","durationSec":1006.92,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-01-slide-chuong-2-5ae202ea.mp4","durationSec":1006.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"066f233215e58dc9","etag":"865337df6e77e70b30b371931724ff04","kichThuoc":212228054,"giay":1012,"goc":1795382692681,"noiDung":"b3d4a7cff042ba40"},
       "parts": [
         {"t":0,"den":176.2,"ten":"Mở đầu · bài này học gì"},
         {"t":176.2,"den":355.97,"ten":"Đo thật: z giảm 3,6 lần với chữ"},
@@ -7689,7 +7689,7 @@
         {"t":1003.44,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-2-1-rsync-va-hai-moi-nguy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-02-rsync-va-hai-moi-nguy-948efbaf.mp4","durationSec":821.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-2-1-rsync-va-hai-moi-nguy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-02-rsync-va-hai-moi-nguy-948efbaf.mp4","durationSec":821.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6d70a06c0d8f3c06","etag":"304dbedcc32bad46cbe54bc723c369b1","kichThuoc":98145236,"giay":827,"goc":1795622267352,"noiDung":"9cfb8ec89e35c959"},
       "parts": [
         {"t":0,"den":108.92,"ten":"Ôn nhanh · hôm nay · rsync chỉ gửi những khối đã đổi"},
         {"t":108.92,"den":198.67,"ten":"Mô phỏng: mã kiểm tra cuộn"},
@@ -7786,7 +7786,7 @@
         {"t":812.8,"vi":"Bài sau, 2.2: deploy bằng một lệnh git push, nơi chỉ thứ đã commit mới đi qua."}
       ]
     },
-    "deploy-2-2-git-push-de-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-03-git-push-de-deploy-f38d6196.mp4","durationSec":686.94,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-2-2-git-push-de-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-03-git-push-de-deploy-f38d6196.mp4","durationSec":686.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"95d1bdce69ac4c67","etag":"0b0cb720fdf13d40886ef9da38552273","kichThuoc":85674556,"giay":692,"goc":1796200148298,"noiDung":"ced74d0f9e0a9f89"},
       "parts": [
         {"t":0,"den":115.44,"ten":"Ôn nhanh · hôm nay · git push vào kho trần"},
         {"t":115.44,"den":221.93,"ten":"Hook post-receive, từng dòng"},
@@ -7906,7 +7906,7 @@
         {"t":680.42,"vi":"Bài sau, 2.3: tạo tác là một ảnh container."}
       ]
     },
-    "deploy-2-3-tao-tac-la-anh-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-04-tao-tac-la-anh-container-abea83b4.mp4","durationSec":655.75,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-2-3-tao-tac-la-anh-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-04-tao-tac-la-anh-container-abea83b4.mp4","durationSec":655.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d264f7e55793e47c","etag":"989f1ab7afb2173a0d0a00d37a81b3e4","kichThuoc":81941434,"giay":661,"goc":1796200314052,"noiDung":"754d21252b9e6957"},
       "parts": [
         {"t":0,"den":95.67,"ten":"Ôn nhanh · hôm nay · Ảnh là danh sách lớp"},
         {"t":95.67,"den":179.81,"ten":"Chạy thật: đổi một dòng, push v2"},
@@ -8014,7 +8014,7 @@
         {"t":648.84,"vi":"Bài sau, 2.4: chọn đường vận chuyển, và dựng ở đâu."}
       ]
     },
-    "deploy-2-4-chon-duong-va-dung-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-05-chon-duong-va-dung-o-dau-17ccedda.mp4","durationSec":624.91,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-2-4-chon-duong-va-dung-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-05-chon-duong-va-dung-o-dau-17ccedda.mp4","durationSec":624.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7819cdd0aa74fe66","etag":"82f7318dbd4b28f6fd15ae474e980e7a","kichThuoc":69991697,"giay":630,"goc":1796200247744,"noiDung":"a235a0f8c91d8cac"},
       "parts": [
         {"t":0,"den":87.16,"ten":"Ôn nhanh · hôm nay · Đừng so lần đầu với lần chênh lệch"},
         {"t":87.16,"den":204.83,"ten":"Chạy thật: phép so SAI · Chạy thật: phép so công bằng"},
@@ -8127,7 +8127,7 @@
         {"t":618.57,"vi":"Bài sau, 2.5: khi đường vận chuyển hỏng nửa chừng."}
       ]
     },
-    "deploy-2-5-hong-nua-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-06-hong-nua-chung-338180de.mp4","durationSec":598.51,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-2-5-hong-nua-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/02-van-chuyen/02-06-hong-nua-chung-338180de.mp4","durationSec":598.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f06a012b28844ba5","etag":"3c9b7a3e362df389882e1b0469c9fac7","kichThuoc":71118691,"giay":604,"goc":1796200336550,"noiDung":"d5b76972458c770b"},
       "parts": [
         {"t":0,"den":94.74,"ten":"Ôn nhanh · hôm nay · Đứt giữa chừng: trộn tệp"},
         {"t":94.74,"den":188.65,"ten":"Chạy thật: cắt vào thư mục bản phát hành mới"},
@@ -8231,7 +8231,7 @@
         {"t":590.48,"vi":"Chương sau, Chương ba, bài 3.1: tráo bản mà không rơi một request nào."}
       ]
     },
-    "deploy-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-01-slide-chuong-3-34254194.mp4","durationSec":999.98,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-01-slide-chuong-3-34254194.mp4","durationSec":999.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0370c2df44146064","etag":"9c261b26cb8af31e8d574c07c56bb747","kichThuoc":191592939,"giay":1005,"goc":1795385139231,"noiDung":"e976221f89d2d076"},
       "parts": [
         {"t":0,"den":184.21,"ten":"Mở đầu · bài này học gì"},
         {"t":184.21,"den":364.15,"ten":"Vòng curl mười ba mili giây một lần"},
@@ -8428,7 +8428,7 @@
         {"t":996.43,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-3-1-trao-ngay-tho-ton-bao-nhieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-02-trao-ngay-tho-ton-bao-nhieu-cb4f5a22.mp4","durationSec":568.85,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-3-1-trao-ngay-tho-ton-bao-nhieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-02-trao-ngay-tho-ton-bao-nhieu-cb4f5a22.mp4","durationSec":568.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60117f3ac872c2bb","etag":"29e0480423b05cb6f349a5397c7d1501","kichThuoc":65340054,"giay":574,"goc":1796200287696,"noiDung":"a99ea4ba742685c3"},
       "parts": [
         {"t":0,"den":106.73,"ten":"Ôn nhanh · hôm nay · Dừng rồi chạy: không ai trả lời"},
         {"t":106.73,"den":208.69,"ten":"Chạy thật: cùng lần tráo, đi qua nginx"},
@@ -8526,7 +8526,7 @@
         {"t":561.69,"vi":"Bài sau, 3.2: tắt tử tế, và cái bước xả viết sai."}
       ]
     },
-    "deploy-3-2-tat-tu-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-03-tat-tu-te-624ec164.mp4","durationSec":448.27,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-3-2-tat-tu-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-03-tat-tu-te-624ec164.mp4","durationSec":448.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2bb2d607c41dc215","etag":"004484dbfc0c7ef02457d1609d169ced","kichThuoc":53065701,"giay":454,"goc":1796311606675,"noiDung":"8e9186d1c60a66b9"},
       "parts": [
         {"t":0,"den":101.8,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mười request đang bay"},
         {"t":101.8,"den":193.39,"ten":"Chạy thật: bốn cách dừng · Bộ xử lý SIGTERM đúng: bốn phần"},
@@ -8609,7 +8609,7 @@
         {"t":440.25,"vi":"Bài sau, 3.3: xanh lam, cùng lần deploy đó, không cái nào hỏng."}
       ]
     },
-    "deploy-3-3-xanh-lam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-04-xanh-lam-63c79901.mp4","durationSec":507.82,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-3-3-xanh-lam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-04-xanh-lam-63c79901.mp4","durationSec":507.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ab0a6d55662cdcf9","etag":"5c33baf39d063ea784fd75b66b6fec7e","kichThuoc":57409106,"giay":513,"goc":1796312751535,"noiDung":"cf5ae2a09e8a3754"},
       "parts": [
         {"t":0,"den":103.17,"ten":"Ôn nhanh · hôm nay · Cùng lần deploy, đổi thứ tự: 0 lỗi"},
         {"t":103.17,"den":193.82,"ten":"Chạy thật: xanh/lam sau nginx · Mô phỏng: bốn bước xanh/lam"},
@@ -8697,7 +8697,7 @@
         {"t":499.55,"vi":"Bài sau, 3.4: giữ cho nó chạy, một trình quản lý dịch vụ thay cho nohup."}
       ]
     },
-    "deploy-3-4-trinh-quan-ly-dich-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-05-trinh-quan-ly-dich-vu-b9878b6b.mp4","durationSec":558.76,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-3-4-trinh-quan-ly-dich-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-05-trinh-quan-ly-dich-vu-b9878b6b.mp4","durationSec":558.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"32e3aa8b70938e6a","etag":"00e8de41c878eed7fdde90784b8231ff","kichThuoc":67859745,"giay":564,"goc":1796201020841,"noiDung":"1cab2df420de6a72"},
       "parts": [
         {"t":0,"den":81.65,"ten":"Ôn nhanh · hôm nay · nohup không hồi sinh; Restart= thì có"},
         {"t":81.65,"den":187.44,"ten":"Chạy thật: Restart=no và on-failure"},
@@ -8793,7 +8793,7 @@
         {"t":552.89,"vi":"Bài sau, 3.5: script tráo hoàn chỉnh."}
       ]
     },
-    "deploy-3-5-script-trao-hoan-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-06-script-trao-hoan-chinh-68f2b5cd.mp4","durationSec":560.45,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-3-5-script-trao-hoan-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/03-buoc-trao/03-06-script-trao-hoan-chinh-68f2b5cd.mp4","durationSec":560.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"28768a76dbde518e","etag":"793dfc7865cdb721547c62ea77b0492b","kichThuoc":62337322,"giay":566,"goc":1796200580627,"noiDung":"816bc0e192c20c72"},
       "parts": [
         {"t":0,"den":108.48,"ten":"Ôn nhanh · hôm nay · Script tráo: khoá · chờ · chuyển · dừng"},
         {"t":108.48,"den":190.77,"ten":"Ba lần tráo + một lần lùi: 0 lỗi"},
@@ -8895,7 +8895,7 @@
         {"t":552.69,"vi":"Chương sau, Chương bốn: cấu hình và bí mật, sống ngoài bản phát hành."}
       ]
     },
-    "deploy-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-01-slide-chuong-4-a95e3f6e.mp4","durationSec":1005.38,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-01-slide-chuong-4-a95e3f6e.mp4","durationSec":1005.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1b4db158df379d62","etag":"c898358b0794cb5f859184cb7bcefdf2","kichThuoc":217115978,"giay":1011,"goc":1795387764635,"noiDung":"caacb1e61b666893"},
       "parts": [
         {"t":0,"den":185.03,"ten":"Mở đầu · bài này học gì"},
         {"t":185.03,"den":361.62,"ten":"So env example với máy chủ bằng comm"},
@@ -9086,7 +9086,7 @@
         {"t":1001.86,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-4-1-cau-hinh-song-ngoai-tao-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-02-cau-hinh-song-ngoai-tao-tac-61831ca3.mp4","durationSec":688.38,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-4-1-cau-hinh-song-ngoai-tao-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-02-cau-hinh-song-ngoai-tao-tac-61831ca3.mp4","durationSec":688.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"392e5b23de379d85","etag":"fdd4327452d5e450a36cc033ae72b436","kichThuoc":85234974,"giay":694,"goc":1796200695130,"noiDung":"70b1b5931bf9674b"},
       "parts": [
         {"t":0,"den":101.63,"ten":"Ôn nhanh · hôm nay · Một tạo tác, nhiều môi trường"},
         {"t":101.63,"den":190.56,"ten":"Mô phỏng: .env là mũi tên về một chỗ"},
@@ -9204,7 +9204,7 @@
         {"t":681.01,"vi":"Bài sau, 4.2: lúc dựng và lúc chạy là hai thời điểm khác nhau."}
       ]
     },
-    "deploy-4-2-luc-dung-va-luc-chay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-03-luc-dung-va-luc-chay-18440143.mp4","durationSec":549.74,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-4-2-luc-dung-va-luc-chay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-03-luc-dung-va-luc-chay-18440143.mp4","durationSec":549.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68d29f55378797fd","etag":"ddc00b24eb1b2dbd042b038ceec6f2ce","kichThuoc":69928292,"giay":555,"goc":1796200600959,"noiDung":"bcfbd117e7a85a3d"},
       "parts": [
         {"t":0,"den":100.07,"ten":"Ôn nhanh · hôm nay · Hai thời điểm: lúc dựng và lúc chạy"},
         {"t":100.07,"den":207.76,"ten":"Khoá bên thứ ba đi qua backend"},
@@ -9306,7 +9306,7 @@
         {"t":543.19,"vi":"Bài sau, 4.3: tệp env không phải một định dạng."}
       ]
     },
-    "deploy-4-3-env-khong-phai-mot-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-04-env-khong-phai-mot-dinh-dang-e8548c78.mp4","durationSec":749.52,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-4-3-env-khong-phai-mot-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-04-env-khong-phai-mot-dinh-dang-e8548c78.mp4","durationSec":749.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5dfa92ae7d24f9ac","etag":"b966287635a6d1cda90e0076b01407c3","kichThuoc":94712912,"giay":755,"goc":1796200892491,"noiDung":"125c4a07e61f07cf"},
       "parts": [
         {"t":0,"den":110.93,"ten":"Ôn nhanh · hôm nay · Chạy thật: cái tệp chín dòng"},
         {"t":110.93,"den":206.73,"ten":"Chạy thật: bộ nạp 1 — bash source"},
@@ -9443,7 +9443,7 @@
         {"t":742.2,"vi":"Bài sau, 4.4: bí mật lỡ vào lịch sử Git là bí mật đã lộ."}
       ]
     },
-    "deploy-4-4-bi-mat-trong-lich-su-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-05-bi-mat-trong-lich-su-git-7357ff8f.mp4","durationSec":616.7,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-4-4-bi-mat-trong-lich-su-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-05-bi-mat-trong-lich-su-git-7357ff8f.mp4","durationSec":616.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c88fc92c86e94803","etag":"8fcd06ea8519d9921bd32cd68fdb3918","kichThuoc":78074821,"giay":622,"goc":1796200810986,"noiDung":"38eded59904405d9"},
       "parts": [
         {"t":0,"den":98.64,"ten":"Ôn nhanh · hôm nay · Xoá tệp không xoá lịch sử"},
         {"t":98.64,"den":212.59,"ten":"Chạy thật: log -S và gitleaks"},
@@ -9557,7 +9557,7 @@
         {"t":609.59,"vi":"Bài sau, 4.5: xoay một bí mật mà không đá văng người dùng."}
       ]
     },
-    "deploy-4-5-xoay-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-06-xoay-bi-mat-374b58ea.mp4","durationSec":556.44,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-4-5-xoay-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/04-cau-hinh-bi-mat/04-06-xoay-bi-mat-374b58ea.mp4","durationSec":556.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fbf933cad0fd7ff6","etag":"29fe601738969c8761f40f378e3a2dee","kichThuoc":73016793,"giay":562,"goc":1796201204112,"noiDung":"14bbf2f7c5d0681e"},
       "parts": [
         {"t":0,"den":104.97,"ten":"Ôn nhanh · hôm nay · Xoay khoá ký bốn giai đoạn"},
         {"t":104.97,"den":214.78,"ten":"Chạy thật: bốn giai đoạn, và một token giả"},
@@ -9658,7 +9658,7 @@
         {"t":550.8,"vi":"Bài sau, 4.6: kiểm tra Chương bốn."}
       ]
     },
-    "deploy-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-01-slide-chuong-5-c2d73b8e.mp4","durationSec":1038.47,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-01-slide-chuong-5-c2d73b8e.mp4","durationSec":1038.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cf054aa89d10475d","etag":"71a807eb27f7805fca03ddcaf6aa37b5","kichThuoc":225398155,"giay":1044,"goc":1795389995064,"noiDung":"0987b853fde49724"},
       "parts": [
         {"t":0,"den":182.27,"ten":"Mở đầu · bài này học gì"},
         {"t":182.27,"den":357.96,"ten":"Cửa sổ bảo trì thì chạy được"},
@@ -9855,7 +9855,7 @@
         {"t":1035.05,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-5-1-hai-thoi-diem-khac-nhau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-02-hai-thoi-diem-khac-nhau-7fe960e5.mp4","durationSec":558.36,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-5-1-hai-thoi-diem-khac-nhau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-02-hai-thoi-diem-khac-nhau-7fe960e5.mp4","durationSec":558.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f80edc645e72491","etag":"812733c30a6ead57f268cbfa3d1dcb92","kichThuoc":67581466,"giay":564,"goc":1796200923348,"noiDung":"d0330c6bd64e7c93"},
       "parts": [
         {"t":0,"den":98.34,"ten":"Ôn nhanh · hôm nay · Đổi tên cột: 3 ms, mã cũ lỗi 2 giây"},
         {"t":98.34,"den":180.15,"ten":"Cửa sổ nằm giữa migration và mã mới"},
@@ -9958,7 +9958,7 @@
         {"t":550.17,"vi":"Bài sau, 5.2: mở rộng và thu hẹp, cú đổi tên không bao giờ làm vỡ."}
       ]
     },
-    "deploy-5-2-mo-rong-thu-hep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-03-mo-rong-thu-hep-e93ee0ad.mp4","durationSec":522.01,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-5-2-mo-rong-thu-hep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-03-mo-rong-thu-hep-e93ee0ad.mp4","durationSec":522.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"afb87e14f99b098f","etag":"031e9a0363b309b6c47a7e64bb6492a2","kichThuoc":72217867,"giay":527,"goc":1796200878065,"noiDung":"b548de7cc3ab18f4"},
       "parts": [
         {"t":0,"den":103.57,"ten":"Ôn nhanh · hôm nay · Mở rộng → chuyển → thu hẹp"},
         {"t":103.57,"den":188.93,"ten":"Giai đoạn 2: thêm cột, lấp, trigger"},
@@ -10053,7 +10053,7 @@
         {"t":514.32,"vi":"Bài sau, 5.3: khoá, cái migration kéo cả cái bảng đi theo."}
       ]
     },
-    "deploy-5-3-khoa-va-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-04-khoa-va-thoi-gian-39222683.mp4","durationSec":667.46,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-5-3-khoa-va-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-04-khoa-va-thoi-gian-39222683.mp4","durationSec":667.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca8dcfea0a1608b9","etag":"99c49d053ce676ec637d137759d1e690","kichThuoc":89122928,"giay":673,"goc":1796201100396,"noiDung":"4feb17df36e47dbd"},
       "parts": [
         {"t":0,"den":106.79,"ten":"Ôn nhanh · hôm nay"},
         {"t":106.79,"den":213.99,"ten":"Trong lúc ALTER chạy, đọc lẫn ghi đều đứng"},
@@ -10169,7 +10169,7 @@
         {"t":660.84,"vi":"Bài sau, 5.4: cái migration áp dụng nửa chừng."}
       ]
     },
-    "deploy-5-4-migration-nua-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-05-migration-nua-chung-91a9d4e6.mp4","durationSec":659.1,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-5-4-migration-nua-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-05-migration-nua-chung-91a9d4e6.mp4","durationSec":659.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"32a09be668465834","etag":"da190146b3067ab5e2e1b92f6d81d6c1","kichThuoc":89339309,"giay":664,"goc":1796201061124,"noiDung":"c0c4c361a827891c"},
       "parts": [
         {"t":0,"den":105.71,"ten":"Ôn nhanh · hôm nay · Chạy thật: ba câu lệnh, câu ba hỏng"},
         {"t":105.71,"den":207.32,"ten":"Mô phỏng: CSDL thật và cuốn sổ · P3018 rồi P3009"},
@@ -10274,7 +10274,7 @@
         {"t":650.88,"vi":"Bài sau, 5.5: lấp dữ liệu, và migration nằm ở đâu trong script."}
       ]
     },
-    "deploy-5-5-lap-du-lieu-va-vi-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-06-lap-du-lieu-va-vi-tri-eb49f9a6.mp4","durationSec":529.19,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-5-5-lap-du-lieu-va-vi-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/05-co-so-du-lieu-migration/05-06-lap-du-lieu-va-vi-tri-eb49f9a6.mp4","durationSec":529.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"40ba8efb1fbc47cc","etag":"38f7149983171de89451fa5ab51e3af2","kichThuoc":65285769,"giay":534,"goc":1796201128445,"noiDung":"0c1ddc2675b5a837"},
       "parts": [
         {"t":0,"den":109.21,"ten":"Ôn nhanh · hôm nay · Lấp một phát vs theo lô"},
         {"t":109.21,"den":204.59,"ten":"Mô phỏng: khoá dòng và chỗ dừng"},
@@ -10362,7 +10362,7 @@
         {"t":520.34,"vi":"Tiếp theo là bài kiểm tra Chương 5, rồi Chương 6: lùi bản, và thứ không lùi được."}
       ]
     },
-    "deploy-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-01-slide-chuong-6-68e0f670.mp4","durationSec":1332.3,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-01-slide-chuong-6-68e0f670.mp4","durationSec":1332.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1ebfca165a4be6f2","etag":"7d4a2a82f689952991433acfd95b7e36","kichThuoc":228489451,"giay":1338,"goc":1795008196466,"noiDung":"05dcf15a8e5a300d"},
       "parts": [
         {"t":0,"den":183.2,"ten":"Mở đầu · bài này học gì"},
         {"t":183.2,"den":359.29,"ten":"Tag lại ảnh mồ côi"},
@@ -10613,7 +10613,7 @@
         {"t":1328.83,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-6-1-lui-chay-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-02-lui-chay-duoc-90e96cef.mp4","durationSec":616.24,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-6-1-lui-chay-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-02-lui-chay-duoc-90e96cef.mp4","durationSec":616.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d056083400c23073","etag":"55d836756286bd7fee651940fe5dba70","kichThuoc":82196736,"giay":622,"goc":1796201229007,"noiDung":"72033f78806899c7"},
       "parts": [
         {"t":0,"den":81.93,"ten":"Ôn nhanh · hôm nay · Lùi bản là trỏ lại thứ đã chạy được"},
         {"t":81.93,"den":177.53,"ten":"Lùi trọn vẹn dưới 250 ms · Chạy thật: lui.sh"},
@@ -10719,7 +10719,7 @@
         {"t":610.69,"vi":"Bài sau, 6.2: cú lùi nói dối."}
       ]
     },
-    "deploy-6-2-lui-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-03-lui-noi-doi-55ddbe9c.mp4","durationSec":531.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-6-2-lui-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-03-lui-noi-doi-55ddbe9c.mp4","durationSec":531.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"038486a8663bd7a4","etag":"1c5ed9419a1461691bc7daa201be0429","kichThuoc":66584194,"giay":537,"goc":1795633646685,"noiDung":"c7b886b01ef02adc"},
       "parts": [
         {"t":0,"den":102.35,"ten":"Ôn nhanh · hôm nay · /health 200, còn mọi request thật 500"},
         {"t":102.35,"den":178.26,"ten":"Chốt kiểm sức khoẻ nông là có chủ đích"},
@@ -10787,7 +10787,7 @@
         {"t":525.46,"vi":"Bài sau, 6.3: thứ bản hỏng đã ghi."}
       ]
     },
-    "deploy-6-3-du-lieu-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-04-du-lieu-hong-4fbfa5c4.mp4","durationSec":493.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-6-3-du-lieu-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-04-du-lieu-hong-4fbfa5c4.mp4","durationSec":493.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"237f4dc86a387426","etag":"ef21212f91b1efaee788c60031491a5d","kichThuoc":56297280,"giay":499,"goc":1795633431874,"noiDung":"f27bd33776b76560"},
       "parts": [
         {"t":0,"den":91.1,"ten":"Ôn nhanh · hôm nay"},
         {"t":91.09,"den":187.65,"ten":"Mô phỏng: thiệt hại và ba cái lưới"},
@@ -10854,7 +10854,7 @@
         {"t":487.63,"vi":"Bài sau, 6.4: những cánh cửa một chiều."}
       ]
     },
-    "deploy-6-4-cua-mot-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-05-cua-mot-chieu-5e6562fa.mp4","durationSec":489.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-6-4-cua-mot-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-05-cua-mot-chieu-5e6562fa.mp4","durationSec":489.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"48c63e4fcb3d131e","etag":"d1ea42dd6657e86d5cc0203badf3e570","kichThuoc":58624703,"giay":495,"goc":1795633494858,"noiDung":"954b02537bfcf4e6"},
       "parts": [
         {"t":0,"den":102.94,"ten":"Ôn nhanh · hôm nay · Chạy thật: thư đã gửi không quay lại"},
         {"t":102.94,"den":179.5,"ten":"Mô phỏng: cánh cửa và hộp gửi · Hộp gửi: thu hẹp cửa sổ"},
@@ -10917,7 +10917,7 @@
         {"t":483.41,"vi":"Bài sau, 6.5: chứng minh cú lùi đã tới người dùng."}
       ]
     },
-    "deploy-6-5-chung-minh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-06-chung-minh-8c6db0fd.mp4","durationSec":475.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-6-5-chung-minh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/06-lui-ban/06-06-chung-minh-8c6db0fd.mp4","durationSec":475.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6516ba28c675281d","etag":"31f0fafed06abf4ca2e062548df7ab6a","kichThuoc":59746048,"giay":481,"goc":1795633751094,"noiDung":"2f9012f19c27427c"},
       "parts": [
         {"t":0,"den":94.54,"ten":"Ôn nhanh · hôm nay"},
         {"t":94.54,"den":191.25,"ten":"Chạy thật: dọn bộ đệm · Chuỗi bộ đệm: ai xoá được"},
@@ -10980,7 +10980,7 @@
         {"t":469.71,"vi":"Tiếp theo là bài kiểm tra Chương 6, rồi Chương 7."}
       ]
     },
-    "deploy-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-01-slide-chuong-7-f0a739ac.mp4","durationSec":1415.48,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-01-slide-chuong-7-f0a739ac.mp4","durationSec":1415.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9111bf397b67710e","etag":"aec6dd266a6f0654212d0f00b7a6d757","kichThuoc":240158184,"giay":1421,"goc":1795028539449,"noiDung":"0565f55ef2cbc2a1"},
       "parts": [
         {"t":0,"den":180.43,"ten":"Mở đầu · bài này học gì"},
         {"t":180.43,"den":357.29,"ten":"Bảng: set -u chỉ dừng khi chưa đặt"},
@@ -11239,7 +11239,7 @@
         {"t":1412.02,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-7-1-co-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-02-co-shell-6e33c7d8.mp4","durationSec":607.18,"nguonCau":"srt","nguonPhan":"canh",
+    "deploy-7-1-co-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-02-co-shell-6e33c7d8.mp4","durationSec":607.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a156a9615fc5fc5","etag":"77a3172437f3ade7915e0a17a39d9e36","kichThuoc":64209425,"giay":612,"goc":1796201355427,"noiDung":"3918e2c5431cdc86"},
       "parts": [
         {"t":0,"den":103.68,"ten":"Ôn nhanh · hôm nay · Chạy thật: ba cú hỏng, năm tổ hợp cờ"},
         {"t":103.68,"den":197.79,"ten":"Mô phỏng: cờ nào thấy cú hỏng nào"},
@@ -11347,7 +11347,7 @@
         {"t":601.86,"vi":"Bài sau: chạy hai lần vẫn an toàn."}
       ]
     },
-    "deploy-7-2-chay-lai-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-03-chay-lai-duoc-9a764994.mp4","durationSec":559.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-7-2-chay-lai-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-03-chay-lai-duoc-9a764994.mp4","durationSec":559.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"85b12375ec0dc722","etag":"3f0e025fd3a83b110470125bce1f5ce1","kichThuoc":65086523,"giay":564,"goc":1795634218717,"noiDung":"187d1102fe8d68fc"},
       "parts": [
         {"t":0,"den":85.93,"ten":"Ôn nhanh · hôm nay · Chạy thật: kiểu hỏng ỒN ÀO"},
         {"t":85.93,"den":169.39,"ten":"Năm lần chạy sạch, năm dòng PATH"},
@@ -11424,7 +11424,7 @@
         {"t":553.74,"vi":"Bài sau: script biết từ chối chạy."}
       ]
     },
-    "deploy-7-3-tu-choi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-04-tu-choi-f1d62452.mp4","durationSec":741.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-7-3-tu-choi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-04-tu-choi-f1d62452.mp4","durationSec":741.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"73da58f36eba5231","etag":"e54ad6b9f654c0614299dd3798fa43aa","kichThuoc":93733354,"giay":747,"goc":1795633990000,"noiDung":"eed5d395f96ca36b"},
       "parts": [
         {"t":0,"den":93.51,"ten":"Ôn nhanh · hôm nay · Chạy thật: lời hỏi báo cáo THÀNH CÔNG"},
         {"t":93.51,"den":170.61,"ten":"Chạy thật: echo y | thật ra làm gì"},
@@ -11518,7 +11518,7 @@
         {"t":734.93,"vi":"Bài sau: chứng minh nó chạy, và kiểm lại chính bộ kiểm."}
       ]
     },
-    "deploy-7-4-kiem-khoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-05-kiem-khoi-eecd6886.mp4","durationSec":606.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-7-4-kiem-khoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-05-kiem-khoi-eecd6886.mp4","durationSec":606.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d85008cc49128b0e","etag":"892b794f33e8784113461aab664b519f","kichThuoc":70685156,"giay":612,"goc":1795634966213,"noiDung":"334b6b846a7dd4c2"},
       "parts": [
         {"t":0,"den":97.5,"ten":"Ôn nhanh · hôm nay"},
         {"t":97.5,"den":193.33,"ten":"Mô phỏng: ba kết cục của một phép kiểm"},
@@ -11597,7 +11597,7 @@
         {"t":599.92,"vi":"Bài sau: cả cái script, và hai con bọ."}
       ]
     },
-    "deploy-7-5-ca-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-06-ca-script-81a07c89.mp4","durationSec":644.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-7-5-ca-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/07-script-deploy/07-06-ca-script-81a07c89.mp4","durationSec":644.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4b901e9d5db461a5","etag":"6eb64a138a6bdb0bd53e74e757144346","kichThuoc":83606706,"giay":649,"goc":1795635240921,"noiDung":"cc497a64871fe075"},
       "parts": [
         {"t":0,"den":103.88,"ten":"Ôn nhanh · hôm nay · Năm bước, và mã thoát nói bước nào hỏng"},
         {"t":103.88,"den":184.44,"ten":"Chạy thật: đường thuận · Chạy thật: chạy TỪNG nhánh hỏng"},
@@ -11678,7 +11678,7 @@
         {"t":635.62,"vi":"Tiếp theo là bài kiểm tra Chương 7, rồi Chương 8: khi cái máy hết RAM và hết đĩa."}
       ]
     },
-    "deploy-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-01-slide-chuong-8-85f1e117.mp4","durationSec":909.11,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-01-slide-chuong-8-85f1e117.mp4","durationSec":909.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"764b443b98d26973","etag":"7860d783cdc09134448b4a79aa16a6fc","kichThuoc":178952160,"giay":914,"goc":1795026290818,"noiDung":"d0f3cc7a3416f55c"},
       "parts": [
         {"t":0,"den":182.88,"ten":"Mở đầu · bài này học gì"},
         {"t":182.88,"den":316.45,"ten":"Script bash in Killed, mã 137"},
@@ -11842,7 +11842,7 @@
         {"t":905.69,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-8-1-ma-137": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-02-ma-137-35fffec5.mp4","durationSec":540.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-8-1-ma-137": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-02-ma-137-35fffec5.mp4","durationSec":540.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c2c40cd66cc7ece7","etag":"f550bd912e15576cbb5c1b06205434aa","kichThuoc":63981858,"giay":546,"goc":1794854304057,"noiDung":"bae2e14d05537710"},
       "parts": [
         {"t":0,"den":94.59,"ten":"Ôn nhanh · hôm nay · Chạy thật: tín hiệu thành mã thoát"},
         {"t":94.59,"den":195.31,"ten":"Chạy thật: container 256 MB xin 500 MB"},
@@ -11915,7 +11915,7 @@
         {"t":535.7,"vi":"Bài sau: OOM killer chọn giết ai."}
       ]
     },
-    "deploy-8-2-giet-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-03-giet-ai-8caca028.mp4","durationSec":494.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-8-2-giet-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-03-giet-ai-8caca028.mp4","durationSec":494.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c2ee28d39f29d59a","etag":"ee8ffca06bc2c51a53d65e9d135778dc","kichThuoc":55971367,"giay":500,"goc":1795634477266,"noiDung":"c9e3f0da52bb16b0"},
       "parts": [
         {"t":0,"den":86.09,"ten":"Ôn nhanh · hôm nay · Chạy thật: theo chiều vô hại trước"},
         {"t":86.09,"den":173.54,"ten":"OOM killer chọn cái TO NHẤT · Mô phỏng: cái cân của nhân"},
@@ -11982,7 +11982,7 @@
         {"t":487.86,"vi":"Bài sau: swap, mua được gì và trả giá gì."}
       ]
     },
-    "deploy-8-3-swap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-04-swap-7351a713.mp4","durationSec":1122.35,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-8-3-swap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-04-swap-7351a713.mp4","durationSec":1122.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"002a1891582e259b","etag":"360a6ff97f7cee31ea81cf96946d12b2","kichThuoc":111657260,"giay":1128,"goc":1794995326874,"noiDung":"8f5e3df29b28095f"},
       "parts": [
         {"t":0,"den":92.67,"ten":"Mở đầu · bài này học gì"},
         {"t":92.67,"den":180.22,"ten":"Bẫy: tác giả đọc memory stat sau khi…"},
@@ -12185,7 +12185,7 @@
         {"t":1115.7,"vi":"Bài sau: khi đĩa đầy, cạn khối và cạn inode."}
       ]
     },
-    "deploy-8-4-day-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-05-day-dia-ab8d7361.mp4","durationSec":446.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-8-4-day-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-05-day-dia-ab8d7361.mp4","durationSec":446.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"68519db5c8aa0f75","etag":"5ea9bd63334575e4ca74faae3ef87a58","kichThuoc":50738102,"giay":452,"goc":1794856815564,"noiDung":"db6f66d601c07afb"},
       "parts": [
         {"t":0,"den":85.25,"ten":"Ôn nhanh · hôm nay · Chạy thật: ca đơn giản"},
         {"t":85.25,"den":193.26,"ten":"Chạy thật: 5% mà bạn không biết là mình có"},
@@ -12248,7 +12248,7 @@
         {"t":440.83,"vi":"Bài sau: dựng bản trên chính cái máy đang phục vụ khách."}
       ]
     },
-    "deploy-8-5-dung-tren-may-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-06-dung-tren-may-nho-f9e4f479.mp4","durationSec":947.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-8-5-dung-tren-may-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/08-may-nho-oom-dia/08-06-dung-tren-may-nho-f9e4f479.mp4","durationSec":947.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dcf94521c487f9da","etag":"cadd7296c1d8d4b4e0d2e34f906fc024","kichThuoc":103066317,"giay":952,"goc":1794857553566,"noiDung":"ce3ca38dc23a0eb9"},
       "parts": [
         {"t":0,"den":95.12,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai cái đỉnh chồng lên nhau"},
         {"t":95.12,"den":175.98,"ten":"Chạy thật: hạ trần 200 MB, không swap"},
@@ -12368,7 +12368,7 @@
         {"t":939.16,"vi":"Hết Chương 8. Chương 9 là giám sát: đo cái gì, và vì sao con số nói dối."}
       ]
     },
-    "deploy-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-01-slide-chuong-9-7664f003.mp4","durationSec":1633.02,"nguonCau":"srt","nguonPhan":"cau",
+    "deploy-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-01-slide-chuong-9-7664f003.mp4","durationSec":1633.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e8ae77adb0c152e1","etag":"2e8ecdb626656e1233e1d2bc1aee1417","kichThuoc":250987482,"giay":1638,"goc":1795028983213,"noiDung":"9bc9680be72b6409"},
       "parts": [
         {"t":0,"den":184.05,"ten":"Mở đầu · bài này học gì"},
         {"t":184.05,"den":358.46,"ten":"Như nhiệt kế thuỷ ngân"},
@@ -12660,7 +12660,7 @@
         {"t":1629.55,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "deploy-9-1-do-cai-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-02-do-cai-gi-a50e848a.mp4","durationSec":681.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-9-1-do-cai-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-02-do-cai-gi-a50e848a.mp4","durationSec":681.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f861d370e7e3b835","etag":"68963f5af70389baf9b68ac21fe5f822","kichThuoc":69765416,"giay":687,"goc":1796286741140,"noiDung":"81e8a25362738959"},
       "parts": [
         {"t":0,"den":90.42,"ten":"Ôn nhanh · hôm nay"},
         {"t":90.42,"den":201.33,"ten":"Mô phỏng: cái nhiệt kế chậm"},
@@ -12749,7 +12749,7 @@
         {"t":673.47,"vi":"Bài sau: một con số đúng giờ, chính xác, mà vẫn nói dối. Cái trung bình."}
       ]
     },
-    "deploy-9-2-trung-binh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-03-trung-binh-828f8210.mp4","durationSec":624.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-9-2-trung-binh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-03-trung-binh-828f8210.mp4","durationSec":624.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c4a6357a275340fc","etag":"c7cf276269cc11e6953ec1b83efc29b5","kichThuoc":62450667,"giay":630,"goc":1794857409331,"noiDung":"e383d4fa26f3e632"},
       "parts": [
         {"t":0,"den":106.82,"ten":"Ôn nhanh · hôm nay · Mô phỏng: trung bình rơi vào khe trống"},
         {"t":106.82,"den":185.16,"ten":"Chạy thật: chia vào thùng mili giây"},
@@ -12834,7 +12834,7 @@
         {"t":617.25,"vi":"Bài sau: log, và vì sao câu trả lời nhanh nhất lại là câu trả lời sai."}
       ]
     },
-    "deploy-9-3-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-04-log-ba84e642.mp4","durationSec":715.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-9-3-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-04-log-ba84e642.mp4","durationSec":715.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"71175e45cf4dccc9","etag":"ceb6976c9da3a74974276b1f613f2d77","kichThuoc":75435250,"giay":720,"goc":1794859674637,"noiDung":"2b3f59c202180b4b"},
       "parts": [
         {"t":0,"den":111.89,"ten":"Ôn nhanh · hôm nay · Mô phỏng: câu hỏi cần một cột"},
         {"t":111.89,"den":223.34,"ten":"Log thiếu trường: trả lời nhanh mà SAI"},
@@ -12923,7 +12923,7 @@
         {"t":709.56,"vi":"Bài sau: báo động theo xu hướng, không theo ngưỡng."}
       ]
     },
-    "deploy-9-4-bao-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-05-bao-dong-77d7fa18.mp4","durationSec":645.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-9-4-bao-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-05-bao-dong-77d7fa18.mp4","durationSec":645.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bc110f51416a02ca","etag":"e5811e54e4e90f3ab8339425cb446700","kichThuoc":69828592,"giay":651,"goc":1794860342972,"noiDung":"337304a2fb304a68"},
       "parts": [
         {"t":0,"den":89.37,"ten":"Ôn nhanh · hôm nay"},
         {"t":89.36,"den":185.17,"ten":"Ngưỡng 90% cho 5 giờ, xu hướng cho 24 giờ"},
@@ -13008,7 +13008,7 @@
         {"t":637.63,"vi":"Bài sau: mọi thứ hôm nay chạy trên chính cái máy nó canh. Kiểm từ chỗ người dùng đứng."}
       ]
     },
-    "deploy-9-5-cua-truoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-06-cua-truoc-9f932549.mp4","durationSec":642.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "deploy-9-5-cua-truoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/deploy-vps/09-giam-sat/09-06-cua-truoc-9f932549.mp4","durationSec":642.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e1988164c08f1750","etag":"f075c2c602e62c58f7ec4c6179d35058","kichThuoc":78227432,"giay":648,"goc":1794859972887,"noiDung":"70ab0cf6678daaa5"},
       "parts": [
         {"t":0,"den":103.92,"ten":"Ôn nhanh · hôm nay · Mô phỏng: con đường người dùng đi"},
         {"t":103.92,"den":189.09,"ten":"Chạy thật: nhìn từ một cái máy thứ hai"},

@@ -2,7 +2,7 @@
   "courseSlug": "debug-co-phuong-phap",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "dbg-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/00-go-loi-la-cong-viec/00-03-moi-truong-lab-54749c5f.mp4","durationSec":803.41,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/00-go-loi-la-cong-viec/00-03-moi-truong-lab-54749c5f.mp4","durationSec":803.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b32d938d70ef76e7","etag":"5209e071162ab2cf1c4b883acb051660","kichThuoc":104918267,"giay":809,"goc":1795522511289,"noiDung":"a40ed2ba0bb6b676"},
       "parts": [
         {"t":0,"den":98.33,"ten":"Mở đầu · bài này học gì"},
         {"t":98.33,"den":176.53,"ten":"Bước một là thư mục dbg-lab trong thư…"},
@@ -155,7 +155,7 @@
         {"t":794.85,"vi":"Bài sau, chương một: vòng lặp gỡ lỗi sáu bước, từ tái hiện tới chặn tái phát."}
       ]
     },
-    "dbg-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/00-go-loi-la-cong-viec/00-01-bat-dau-tai-day-d3b7cd69.mp4","durationSec":825.84,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/00-go-loi-la-cong-viec/00-01-bat-dau-tai-day-d3b7cd69.mp4","durationSec":825.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"255827aca7478fb5","etag":"d963a255c33bba64f0f7f3b0472d0976","kichThuoc":109039371,"giay":831,"goc":1795519440270,"noiDung":"3587acec311e5f24"},
       "parts": [
         {"t":0,"den":182.65,"ten":"Mở đầu · bài này học gì"},
         {"t":182.65,"den":357.71,"ten":"Tái khám: một test"},
@@ -308,7 +308,7 @@
         {"t":817.58,"vi":"Bài sau: gỡ lỗi không phương pháp trông thế nào, và vì sao nó tốn cả buổi chiều."}
       ]
     },
-    "dbg-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/00-go-loi-la-cong-viec/00-02-bat-dau-khi-khong-co-cc4e3b05.mp4","durationSec":786.88,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/00-go-loi-la-cong-viec/00-02-bat-dau-khi-khong-co-cc4e3b05.mp4","durationSec":786.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a27eb552d426d8d3","etag":"ec37236963f3a93b186825eaf2ab831a","kichThuoc":106193160,"giay":792,"goc":1795522286165,"noiDung":"03fc78ef2432493c"},
       "parts": [
         {"t":0,"den":122.35,"ten":"Mở đầu · bài này học gì"},
         {"t":122.35,"den":201.4,"ten":"Mình chạy thật"},
@@ -447,7 +447,7 @@
         {"t":778.46,"vi":"Bài sau: dựng môi trường lab, kiểm công cụ, và gặp ba lỗi mẫu đầu tiên."}
       ]
     },
-    "dbg-1-1-quy-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-01-quy-trinh-66b42b35.mp4","durationSec":605.84,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-1-1-quy-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-01-quy-trinh-66b42b35.mp4","durationSec":605.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d07ed0729f70ab78","etag":"9a58f0d993cb39c0c988bf287083449b","kichThuoc":79925047,"giay":611,"goc":1795522114428,"noiDung":"5b339a8f59be7620"},
       "parts": [
         {"t":0,"den":179.67,"ten":"Mở đầu · bài này học gì"},
         {"t":179.67,"den":306.35,"ten":"Bước một là tái hiện"},
@@ -562,7 +562,7 @@
         {"t":598.08,"vi":"Bài sau: tái hiện chắc chắn, và cách thu lỗi về bản tái hiện tối giản."}
       ]
     },
-    "dbg-1-2-tai-hien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-02-tai-hien-570418ba.mp4","durationSec":593.41,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-1-2-tai-hien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-02-tai-hien-570418ba.mp4","durationSec":593.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"17020fbf6e8cb713","etag":"af6cee8fe549c1115d4a9f7223c4ea83","kichThuoc":81143716,"giay":599,"goc":1795522402823,"noiDung":"58223232ceb345c4"},
       "parts": [
         {"t":0,"den":181.5,"ten":"Mở đầu · bài này học gì"},
         {"t":181.5,"den":264.42,"ten":"Ba email: đúng chuẩn"},
@@ -679,7 +679,7 @@
         {"t":584.95,"vi":"Bài sau: khoanh vùng, chia đôi theo tầng, theo mã, và theo dữ liệu."}
       ]
     },
-    "dbg-1-3-khoanh-vung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-03-khoanh-vung-f59b5a99.mp4","durationSec":623.89,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-1-3-khoanh-vung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-03-khoanh-vung-f59b5a99.mp4","durationSec":623.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"487316449499abbe","etag":"ee4ad29fc220ff6b141e43cd119b71e9","kichThuoc":74873129,"giay":629,"goc":1795575170704,"noiDung":"164643a566e3423a"},
       "parts": [
         {"t":0,"den":181.48,"ten":"Mở đầu · bài này học gì"},
         {"t":181.48,"den":257.78,"ten":"Tầng service lấy bản ghi theo id"},
@@ -800,7 +800,7 @@
         {"t":615.38,"vi":"Bài sau: giả thuyết, đọc kỹ thông báo lỗi trước, và biết lúc nào nên hỏi."}
       ]
     },
-    "dbg-1-4-gia-thuyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-04-gia-thuyet-1f7123c4.mp4","durationSec":696.71,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-1-4-gia-thuyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-04-gia-thuyet-1f7123c4.mp4","durationSec":696.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25e7309ded06aee9","etag":"f5b9688b21bb22bcb29055703aa5515f","kichThuoc":104525071,"giay":702,"goc":1795575488568,"noiDung":"f2d0404061c38f17"},
       "parts": [
         {"t":0,"den":81.84,"ten":"Mở đầu · bài này học gì"},
         {"t":81.84,"den":160.71,"ten":"Ví dụ một"},
@@ -933,7 +933,7 @@
         {"t":688.62,"vi":"Bài sau là lab của chương một: năm lỗi nhỏ, mỗi lỗi một nhật ký gỡ lỗi."}
       ]
     },
-    "dbg-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-05-lab-69bc9aa8.mp4","durationSec":528.62,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/01-tu-duy-go-loi/01-05-lab-69bc9aa8.mp4","durationSec":528.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e85145280fb8170a","etag":"838b5c62672f6c905873ac71e29d6a00","kichThuoc":65699937,"giay":534,"goc":1795579778643,"noiDung":"15380e6a9f298642"},
       "parts": [
         {"t":0,"den":184.1,"ten":"Mở đầu · bài này học gì"},
         {"t":184.1,"den":261.14,"ten":"Dòng hai, tái hiện"},
@@ -1035,7 +1035,7 @@
         {"t":521.62,"vi":"Chương sau: đọc stack trace, bắt đầu bằng giải phẫu một trace."}
       ]
     },
-    "dbg-10-1-nguyen-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-01-nguyen-tac-6a2d163d.mp4","durationSec":1244.76,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-10-1-nguyen-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-01-nguyen-tac-6a2d163d.mp4","durationSec":1244.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"30ff0a0dfa2db307","etag":"647a5748f487bff5c7c44c8ed7a5d3b5","kichThuoc":126910988,"giay":1250,"goc":1796029647804,"noiDung":"c21a825b4c8ae901"},
       "parts": [
         {"t":0,"den":92.82,"ten":"Ôn nhanh · hôm nay · Production không phải laptop"},
         {"t":92.82,"den":193.41,"ten":"Một breakpoint trên máy chủ Node"},
@@ -1226,7 +1226,7 @@
         {"t":1234.96,"vi":"Bài sau mười chấm hai: dùng log có cấu trúc tạm thời làm debugger an toàn, mà không làm lộ dữ liệu cá nhân."}
       ]
     },
-    "dbg-10-2-log-de-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-02-log-de-debug-781a1fc2.mp4","durationSec":1123.83,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-10-2-log-de-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-02-log-de-debug-781a1fc2.mp4","durationSec":1123.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"efe438d99b99186d","etag":"8361cf0fa2e55edd8703792ec54e25a1","kichThuoc":107868157,"giay":1129,"goc":1796450956168,"noiDung":"0c7f9e53c7e93be2"},
       "parts": [
         {"t":0,"den":84.54,"ten":"Ôn nhanh · hôm nay · Liên tưởng: hộp đen máy bay"},
         {"t":84.54,"den":180.95,"ten":"Mã nguồn Node: bản lộ và bản an toàn"},
@@ -1385,7 +1385,7 @@
         {"t":1112.75,"vi":"Bài sau, bài mười chấm ba: dùng feature flag, công tắc ngắt, triển khai canary và rollback để khống chế sự cố trong tích tắc."}
       ]
     },
-    "dbg-10-3-feature-flag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-03-feature-flag-87a0490f.mp4","durationSec":1079.94,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-10-3-feature-flag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-03-feature-flag-87a0490f.mp4","durationSec":1079.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"85b8dbd4241ed804","etag":"98e3eb5e7e327ebd03526fe40be2a3c2","kichThuoc":106329893,"giay":1085,"goc":1796166649934,"noiDung":"95e47e47a8696e31"},
       "parts": [
         {"t":0,"den":92.98,"ten":"Ôn nhanh · hôm nay · Hộp cầu dao cho mã nguồn"},
         {"t":92.98,"den":211.01,"ten":"Module cờ đọc hết trong một phút"},
@@ -1549,7 +1549,7 @@
         {"t":1071.22,"vi":"Bài sau, mười chấm bốn: ghép tất cả lại để đi từ cảnh báo tới nguyên nhân gốc trên một hệ thống thật."}
       ]
     },
-    "dbg-10-4-tu-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-04-tu-canh-bao-f0d42963.mp4","durationSec":986.48,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-10-4-tu-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-04-tu-canh-bao-f0d42963.mp4","durationSec":986.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ac113461bf958284","etag":"af5ca253f1c84572cb18995398e56a65","kichThuoc":93451852,"giay":992,"goc":1796036481865,"noiDung":"8768d392645f598f"},
       "parts": [
         {"t":0,"den":82,"ten":"Ôn nhanh · hôm nay"},
         {"t":82,"den":186.3,"ten":"Hệ thống thật và cú sập p95"},
@@ -1693,7 +1693,7 @@
         {"t":977.49,"vi":"Bài sau là mười chấm năm: phòng lab chẩn đoán một sự cố production thật chỉ bằng log và số đo."}
       ]
     },
-    "dbg-10-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-05-lab-chan-doan-production-9382f631.mp4","durationSec":1108.08,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-10-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-05-lab-chan-doan-production-9382f631.mp4","durationSec":1108.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"078a3a6d6f92f411","etag":"3e17957695b4c6ec75e78e01d58949f9","kichThuoc":95653646,"giay":1113,"goc":1796020718047,"noiDung":"5261db7333d0984a"},
       "parts": [
         {"t":0,"den":97.18,"ten":"Ôn nhanh · hôm nay · Bối cảnh & lời gọi cảnh báo"},
         {"t":97.18,"den":231.05,"ten":"Luật chơi của production · Kiến trúc 6 container & chuẩn bị"},
@@ -1855,7 +1855,7 @@
         {"t":1097.83,"vi":"Bài sau là bài mười chấm sáu, kiểm tra tổng kết Chương mười, trước khi sang Chương mười một viết bug report và postmortem."}
       ]
     },
-    "dbg-11-1-bug-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-01-bug-report-691c2b1b.mp4","durationSec":888.04,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-11-1-bug-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-01-bug-report-691c2b1b.mp4","durationSec":888.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"58b6bc8abe2d8686","etag":"78906097794efc62df31fc2abd1f6c59","kichThuoc":82077033,"giay":893,"goc":1796021216185,"noiDung":"967a039283e2701c"},
       "parts": [
         {"t":0,"den":80.99,"ten":"Ôn nhanh · hôm nay · Bug report là bản bàn giao"},
         {"t":80.99,"den":172.78,"ten":"Lỗi người dùng gặp & báo cáo xấu"},
@@ -1995,7 +1995,7 @@
         {"t":878.98,"vi":"Bài sau, mười một chấm hai: ghi lại bản sửa gồm nguyên nhân gốc, thay đổi và bài test chặn tái phát."}
       ]
     },
-    "dbg-11-2-ghi-lai-ban-sua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-02-ghi-lai-ban-sua-1ab43b61.mp4","durationSec":944.22,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-11-2-ghi-lai-ban-sua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-02-ghi-lai-ban-sua-1ab43b61.mp4","durationSec":944.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"189b821eac3f08da","etag":"e11a7c801c267367c7a57fa9cec81c45","kichThuoc":95262118,"giay":949,"goc":1796036165666,"noiDung":"2c4c114595bebe00"},
       "parts": [
         {"t":0,"den":90.32,"ten":"Ôn nhanh · hôm nay · Ba điều kiện và bệnh án của mã"},
         {"t":90.32,"den":216.85,"ten":"Demo thật: commit \"fix bug\" chẳng sửa gì"},
@@ -2129,7 +2129,7 @@
         {"t":933.3,"vi":"Bài sau, mười một chấm ba: viết postmortem nhỏ với dòng thời gian, năm lần hỏi vì sao, hành động cụ thể và không đổ lỗi."}
       ]
     },
-    "dbg-11-3-postmortem-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-03-postmortem-nho-3af93ed8.mp4","durationSec":907.14,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-11-3-postmortem-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-03-postmortem-nho-3af93ed8.mp4","durationSec":907.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cdaee1df1bcfded8","etag":"dfd26f3bcaebec03a007115c0cd3b8f8","kichThuoc":95670703,"giay":912,"goc":1796029717431,"noiDung":"c283674cd529e866"},
       "parts": [
         {"t":0,"den":82.74,"ten":"Ôn nhanh bài trước"},
         {"t":82.74,"den":183.36,"ten":"Liên tưởng đời thường: vì sao đi máy bay an toàn"},
@@ -2264,7 +2264,7 @@
         {"t":896.64,"vi":"Bài sau, mười một chấm bốn: bài thực hành tổng hợp viết báo cáo lỗi, ghi bản sửa và postmortem cho một lỗi ở chương tám."}
       ]
     },
-    "dbg-11-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-04-lab-bao-cao-ban-sua-postmortem-25162e6d.mp4","durationSec":1106.22,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-11-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-04-lab-bao-cao-ban-sua-postmortem-25162e6d.mp4","durationSec":1106.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0823df79596e0b09","etag":"1a38d6c97eec0a2be1c293d777df90cb","kichThuoc":110627992,"giay":1111,"goc":1796025953540,"noiDung":"23a190f478b4bf06"},
       "parts": [
         {"t":0,"den":112.19,"ten":"Ôn nhanh · hôm nay · Hồ sơ xuất viện của một lỗi"},
         {"t":112.19,"den":254.76,"ten":"Bốn luật chơi và môi trường lab"},
@@ -2436,7 +2436,7 @@
         {"t":1096.94,"vi":"Bài sau là mười một chấm năm: kiểm tra Chương mười một để ôn trọn bộ báo cáo lỗi, bản sửa và postmortem."}
       ]
     },
-    "dbg-12-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-01-de-bai-2d19b0d2.mp4","durationSec":1164.23,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-12-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-01-de-bai-2d19b0d2.mp4","durationSec":1164.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c462b9fcd1ef325b","etag":"c0f1cc3c158c72c64e9373f8f6fdec96","kichThuoc":110065844,"giay":1169,"goc":1796453914683,"noiDung":"6cdc41cd79170373"},
       "parts": [
         {"t":0,"den":159.15,"ten":"Ôn nhanh · bước vào dự án cuối khoá"},
         {"t":159.15,"den":269.01,"ten":"Lược đồ bảng và dữ liệu mẫu tất định"},
@@ -2615,7 +2615,7 @@
         {"t":1154.6,"vi":"Bài sau, mười hai chấm hai: mình cùng săn năm lỗi đầu tiên từ NPE trong Spring tới truy vấn N cộng một."}
       ]
     },
-    "dbg-12-2-loi-1-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-02-loi-1-5-a67f900b.mp4","durationSec":1019.75,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-12-2-loi-1-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-02-loi-1-5-a67f900b.mp4","durationSec":1019.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"04f41bc4326b8ca0","etag":"df7c98e0e1a11a05146710eec6a42cd8","kichThuoc":95911260,"giay":1025,"goc":1796025696193,"noiDung":"b68fddda2328abb2"},
       "parts": [
         {"t":0,"den":87.82,"ten":"Ôn nhanh · hôm nay · Năm lỗi, năm công cụ"},
         {"t":87.82,"den":202.52,"ten":"Lỗi 1 · LAB-1201: NPE trong Spring"},
@@ -2770,7 +2770,7 @@
         {"t":1008.74,"vi":"Bài sau mười hai chấm ba: săn năm lỗi khó hơn gồm race đặt trùng, deadlock, rò rỉ bộ nhớ, cache cũ và lỗi hồi quy."}
       ]
     },
-    "dbg-12-3-loi-6-10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-03-loi-6-10-97661842.mp4","durationSec":1085.65,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-12-3-loi-6-10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-03-loi-6-10-97661842.mp4","durationSec":1085.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99f3565da67d2a6c","etag":"fe8a8f81815bb66db5fd767dad95eea3","kichThuoc":103773375,"giay":1091,"goc":1796034543239,"noiDung":"ae2bd1bf39d3b350"},
       "parts": [
         {"t":0,"den":142.67,"ten":"Ôn nhanh bài trước · Năm lỗi không lộ khi bấm một lần"},
         {"t":142.67,"den":267.1,"ten":"Lỗi 6 · Bẫy năm trăm và khoá tư vấn"},
@@ -2926,7 +2926,7 @@
         {"t":1077.8,"vi":"Bài sau: bài mười hai chấm bốn, viết báo cáo cuối và postmortem cho lỗi khó nhất."}
       ]
     },
-    "dbg-12-4-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-04-bao-cao-va-postmortem-9d913840.mp4","durationSec":1085.98,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-12-4-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-04-bao-cao-va-postmortem-9d913840.mp4","durationSec":1085.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"230a4f2391e6c202","etag":"9e1fec5ae2288ae341714bff0e769591","kichThuoc":110265166,"giay":1091,"goc":1796033224526,"noiDung":"e593602e041fd1f1"},
       "parts": [
         {"t":0,"den":83.03,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.03,"den":201.1,"ten":"Demo thật: ma trận chứng minh mỗi PR sửa một lỗi"},
@@ -3093,7 +3093,7 @@
         {"t":1076.54,"vi":"Bài sau, mười hai chấm năm: tổng hợp các câu hỏi phỏng vấn về gỡ lỗi kèm câu trả lời mẫu theo khung STAR."}
       ]
     },
-    "dbg-12-5-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-05-phong-van-6a2c1fc9.mp4","durationSec":814.44,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-12-5-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-05-phong-van-6a2c1fc9.mp4","durationSec":814.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4027e8fb5eef4ed1","etag":"621bd7aa420aa07dbe178a7ae79bff45","kichThuoc":78420942,"giay":820,"goc":1796034092152,"noiDung":"43ba9fbb55227c43"},
       "parts": [
         {"t":0,"den":151.52,"ten":"Ôn nhanh bài trước · Chỗ người mới có thể nổi bật"},
         {"t":151.52,"den":250.9,"ten":"Câu 2: Lỗi chỉ xảy ra trên production"},
@@ -3226,7 +3226,7 @@
         {"t":804.84,"vi":"Bài sau là bài cuối cùng của khoá: mười hai chấm sáu, kiểm tra tổng kết và bảng checklist mang theo khi đi làm."}
       ]
     },
-    "dbg-2-1-giai-phau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-01-giai-phau-a70f6f4f.mp4","durationSec":613.58,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-2-1-giai-phau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-01-giai-phau-a70f6f4f.mp4","durationSec":613.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7f7f9627d8563829","etag":"23468fdce1eb2602edea1d6a2ffa6f71","kichThuoc":74618413,"giay":619,"goc":1795577603164,"noiDung":"e14376997a4ae2b4"},
       "parts": [
         {"t":0,"den":109.67,"ten":"Mở đầu · bài này học gì"},
         {"t":109.67,"den":267.81,"ten":"Ví dụ có ba tệp"},
@@ -3340,7 +3340,7 @@
         {"t":604.46,"vi":"Bài sau: Java, NullPointerException, chuỗi Caused by, và bức tường chữ của Spring."}
       ]
     },
-    "dbg-2-2-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-02-java-7c0b78b7.mp4","durationSec":641.05,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-2-2-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-02-java-7c0b78b7.mp4","durationSec":641.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"45bcfd8959c0c3a4","etag":"ae81b045d2efff48407a875beb439911","kichThuoc":88486885,"giay":646,"goc":1795579863960,"noiDung":"2335a392007d9d31"},
       "parts": [
         {"t":0,"den":115.1,"ten":"Mở đầu · bài này học gì"},
         {"t":115.1,"den":237.8,"ten":"Câu hỏi không còn là vì sao email…"},
@@ -3473,7 +3473,7 @@
         {"t":631.95,"vi":"Bài sau: JavaScript và Node, trace bất đồng bộ, promise bị từ chối và source map."}
       ]
     },
-    "dbg-2-3-javascript": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-03-javascript-5d717e90.mp4","durationSec":695.99,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-2-3-javascript": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-03-javascript-5d717e90.mp4","durationSec":695.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f827ca4407888365","etag":"0083b4c7bb5ef0e7bf76e4dbace74da4","kichThuoc":86391935,"giay":701,"goc":1795579238014,"noiDung":"7cdf92274938388d"},
       "parts": [
         {"t":0,"den":181.57,"ten":"Mở đầu · bài này học gì"},
         {"t":181.57,"den":354.74,"ten":"Với callback, thiếu chính hàm đã đặt hẹn…"},
@@ -3611,7 +3611,7 @@
         {"t":688.18,"vi":"Bài sau: Python, traceback đọc từ dưới lên và ngoại lệ lồng nhau."}
       ]
     },
-    "dbg-2-4-python": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-04-python-527e0ce1.mp4","durationSec":655.73,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-2-4-python": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-04-python-527e0ce1.mp4","durationSec":655.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c123361f0fc80aed","etag":"df6e7b6a43595245a6327174e3f1085e","kichThuoc":77718904,"giay":661,"goc":1795579164487,"noiDung":"a04565763d8e6a5e"},
       "parts": [
         {"t":0,"den":180.94,"ten":"Mở đầu · bài này học gì"},
         {"t":180.94,"den":307.53,"ten":"Gom lại bốn bước"},
@@ -3731,7 +3731,7 @@
         {"t":645.96,"vi":"Bài sau: tra cứu lỗi cho đúng, từ tài liệu, issue, Stack Overflow tới AI."}
       ]
     },
-    "dbg-2-5-tra-cuu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-05-tra-cuu-5bf004b8.mp4","durationSec":619.09,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-2-5-tra-cuu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-05-tra-cuu-5bf004b8.mp4","durationSec":619.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"95b9907f44b42d20","etag":"1ff9f3144e38e3f54ca30821193a5905","kichThuoc":80000094,"giay":624,"goc":1795580124021,"noiDung":"061cf08a71fd30b3"},
       "parts": [
         {"t":0,"den":176.92,"ten":"Mở đầu · bài này học gì"},
         {"t":176.92,"den":348.67,"ten":"Giữ mẩu cụ thể nhất trong ngoặc kép"},
@@ -3849,7 +3849,7 @@
         {"t":611.58,"vi":"Bài sau là lab của chương: mười stack trace thật, mười dòng gốc."}
       ]
     },
-    "dbg-2-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-06-lab-d7647911.mp4","durationSec":583.5,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-2-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/02-stack-trace/02-06-lab-d7647911.mp4","durationSec":583.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a3e7f59aa14f9c98","etag":"94e5f2b5d89b7bddd42528fc169c2abc","kichThuoc":59332505,"giay":589,"goc":1795584795961,"noiDung":"07426a0e0f898617"},
       "parts": [
         {"t":0,"den":114.56,"ten":"Mở đầu · bài này học gì"},
         {"t":114.56,"den":294.52,"ten":"Vì sao phải viết trước?"},
@@ -3967,7 +3967,7 @@
         {"t":578.15,"vi":"Thôi đọc ảnh chụp, bắt đầu dừng chương trình đang chạy."}
       ]
     },
-    "dbg-3-1-launch-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-01-launch-json-8e987ab5.mp4","durationSec":948.83,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-3-1-launch-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-01-launch-json-8e987ab5.mp4","durationSec":948.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0fc6af3601e569d5","etag":"094e244c8d00d22f226615ce872c9c05","kichThuoc":122175331,"giay":954,"goc":1795581368031,"noiDung":"da479827920d6426"},
       "parts": [
         {"t":0,"den":181.33,"ten":"Mở đầu · bài này học gì"},
         {"t":181.33,"den":356.17,"ten":"Đây là danh sách những gì có thể…"},
@@ -4144,7 +4144,7 @@
         {"t":939.49,"vi":"Bài sau: breakpoint chuyên sâu, với điều kiện, đếm lượt, logpoint và ngoại lệ."}
       ]
     },
-    "dbg-3-2-breakpoint": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-02-breakpoint-40ae99a6.mp4","durationSec":860.12,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-3-2-breakpoint": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-02-breakpoint-40ae99a6.mp4","durationSec":860.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3943d4112228531c","etag":"f16b45f6c92db2d50a64737fca42b623","kichThuoc":107281150,"giay":865,"goc":1795586646683,"noiDung":"d8f0add2c413137f"},
       "parts": [
         {"t":0,"den":123.42,"ten":"Mở đầu · bài này học gì"},
         {"t":123.42,"den":300.95,"ten":"Quay lại lỗi năm trăm của LabFlow"},
@@ -4307,7 +4307,7 @@
         {"t":848.08,"vi":"Bài sau: đi từng bước và quan sát, với step into, step over, step out, watch và Debug Console."}
       ]
     },
-    "dbg-3-3-buoc-va-quan-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-03-buoc-va-quan-sat-8ddfb989.mp4","durationSec":822.82,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-3-3-buoc-va-quan-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-03-buoc-va-quan-sat-8ddfb989.mp4","durationSec":822.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ca2ac819b46f9822","etag":"61d44c6b29adb21982db790c3e199ce4","kichThuoc":114458456,"giay":828,"goc":1795582156376,"noiDung":"fe9eabbb866a8be1"},
       "parts": [
         {"t":0,"den":178.89,"ten":"Mở đầu · bài này học gì"},
         {"t":178.89,"den":339.62,"ten":"Rơi vào library.js dòng hai chín"},
@@ -4469,7 +4469,7 @@
         {"t":813.36,"vi":"Bài sau: gắn vào tiến trình đang chạy, với inspect, inspect-brk và Docker."}
       ]
     },
-    "dbg-3-4-attach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-04-attach-950b27fb.mp4","durationSec":1007.01,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-3-4-attach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-04-attach-950b27fb.mp4","durationSec":1007.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"118d08138c133a25","etag":"e038907c8c989d29cfaf2766f4d86f16","kichThuoc":128780527,"giay":1012,"goc":1795583786524,"noiDung":"fdd2d77e1fbd9d56"},
       "parts": [
         {"t":0,"den":182.82,"ten":"Mở đầu · bài này học gì"},
         {"t":182.82,"den":270.37,"ten":"Tiến trình sống tiếp như chưa có gì…"},
@@ -4652,7 +4652,7 @@
         {"t":998.79,"vi":"Bài sau: gỡ lỗi front-end từ VS Code, cả React lẫn Next.js."}
       ]
     },
-    "dbg-3-5-trinh-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-05-trinh-duyet-d9788e74.mp4","durationSec":935.5,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-3-5-trinh-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-05-trinh-duyet-d9788e74.mp4","durationSec":935.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"af09db2268783cbe","etag":"159f875bb51f94403271606e0c849c20","kichThuoc":117919294,"giay":941,"goc":1795584033297,"noiDung":"4647994d01ffad0f"},
       "parts": [
         {"t":0,"den":184.47,"ten":"Mở đầu · bài này học gì"},
         {"t":184.47,"den":360.4,"ten":"Dừng ở dòng tám, trong hàm themLuot"},
@@ -4824,7 +4824,7 @@
         {"t":927.99,"vi":"Bài sau: lab của chương ba, bốn lỗi, một debugger."}
       ]
     },
-    "dbg-3-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-06-lab-5f92f44d.mp4","durationSec":906.46,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-3-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/03-debugger-vscode/03-06-lab-5f92f44d.mp4","durationSec":906.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2f023e7529546a30","etag":"735f5cb5809d582ed4ad73a6abbb62dd","kichThuoc":105980197,"giay":912,"goc":1795584400025,"noiDung":"f533450a51e4cafc"},
       "parts": [
         {"t":0,"den":177.48,"ten":"Mở đầu · bài này học gì"},
         {"t":177.48,"den":354.34,"ten":"Yêu cầu: một breakpoint điều kiện dừng đúng…"},
@@ -4995,7 +4995,7 @@
         {"t":899.2,"vi":"Chương sau: debugger của IntelliJ cho Java và Spring Boot."}
       ]
     },
-    "dbg-4-1-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-01-co-ban-d0914006.mp4","durationSec":879.03,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-4-1-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-01-co-ban-d0914006.mp4","durationSec":879.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6e3aea685341e814","etag":"c5c7e5706f19f91b86e98156ace3e6a6","kichThuoc":115357734,"giay":884,"goc":1795584479700,"noiDung":"30140450e1716364"},
       "parts": [
         {"t":0,"den":93.07,"ten":"Mở đầu · bài này học gì"},
         {"t":93.07,"den":176.23,"ten":"Vì sao jdb thấy y hệt IntelliJ?"},
@@ -5150,7 +5150,7 @@
         {"t":868.27,"vi":"Bài sau: breakpoint nâng cao trong IntelliJ, với điều kiện, chỉ ghi log, ngoại lệ và watchpoint."}
       ]
     },
-    "dbg-4-2-breakpoint-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-02-breakpoint-nang-cao-6140147a.mp4","durationSec":771.93,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-4-2-breakpoint-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-02-breakpoint-nang-cao-6140147a.mp4","durationSec":771.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dbd5d9989d69512b","etag":"a4fcdffbccbb948651ceaa56e02a45e8","kichThuoc":105200106,"giay":777,"goc":1795584171823,"noiDung":"e53685059f4ba247"},
       "parts": [
         {"t":0,"den":177.51,"ten":"Mở đầu · bài này học gì"},
         {"t":177.51,"den":354.92,"ten":"JVM dừng luồng ở mọi lượt chạy qua"},
@@ -5292,7 +5292,7 @@
         {"t":763.55,"vi":"Bài sau: stream, lambda, Drop Frame, Force Return và HotSwap."}
       ]
     },
-    "dbg-4-3-stream-hotswap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-03-stream-hotswap-cdff5436.mp4","durationSec":755.71,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-4-3-stream-hotswap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-03-stream-hotswap-cdff5436.mp4","durationSec":755.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b6ce5342f41a92bd","etag":"c6880119843d79fc1680fd520accd650","kichThuoc":106703681,"giay":761,"goc":1795584558560,"noiDung":"0ea0655fae11cd25"},
       "parts": [
         {"t":0,"den":138.55,"ten":"Mở đầu · bài này học gì"},
         {"t":138.55,"den":265.33,"ten":"Vì sao? Trình biên dịch biến mỗi lambda…"},
@@ -5428,7 +5428,7 @@
         {"t":746.69,"vi":"Bài sau: gỡ lỗi chính Spring, bean nào, controller nào, truy vấn nào."}
       ]
     },
-    "dbg-4-4-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-04-spring-32af87b8.mp4","durationSec":905.01,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-4-4-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-04-spring-32af87b8.mp4","durationSec":905.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7061644ceac4b30c","etag":"0ef42fbc8c4d0caba5866eebf6c51bf2","kichThuoc":121321285,"giay":910,"goc":1795594213903,"noiDung":"0f08a722097d7cdb"},
       "parts": [
         {"t":0,"den":178.01,"ten":"Mở đầu · bài này học gì"},
         {"t":178.01,"den":326.68,"ten":"Jar của Spring giữ tên tham số"},
@@ -5590,7 +5590,7 @@
         {"t":894.52,"vi":"Bài sau: gỡ lỗi JVM từ xa, cổng JDWP trong container, và vì sao để lộ nó là thảm hoạ."}
       ]
     },
-    "dbg-4-5-remote-jvm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-05-remote-jvm-9f1afd03.mp4","durationSec":781.85,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-4-5-remote-jvm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-05-remote-jvm-9f1afd03.mp4","durationSec":781.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dadc9b2fb9199aaf","etag":"608499ca522d2e2328d6543c95d7ada2","kichThuoc":106460293,"giay":787,"goc":1796451373467,"noiDung":"47f57ff207b26168"},
       "parts": [
         {"t":0,"den":182.91,"ten":"Mở đầu · bài này học gì"},
         {"t":182.91,"den":276.34,"ten":"Docker port xác nhận"},
@@ -5738,7 +5738,7 @@
         {"t":773.8,"vi":"Bài sau: lab săn lỗi trong ứng dụng Spring Boot, dùng mọi thứ của chương bốn."}
       ]
     },
-    "dbg-4-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-06-lab-0500dce9.mp4","durationSec":1030.22,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-4-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/04-debugger-intellij/04-06-lab-0500dce9.mp4","durationSec":1030.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d85381f2eaf9b249","etag":"ce30e4044567d5cb28ab52b98e82640c","kichThuoc":124646096,"giay":1035,"goc":1795593996590,"noiDung":"6e8ecd7d3a96882f"},
       "parts": [
         {"t":0,"den":183.84,"ten":"Mở đầu · bài này học gì"},
         {"t":183.84,"den":360.85,"ten":"Test người đặt thì lỗi hẳn"},
@@ -5929,7 +5929,7 @@
         {"t":1023.64,"vi":"Chương sau: gỡ lỗi giao diện bằng DevTools của trình duyệt."}
       ]
     },
-    "dbg-5-1-console": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-01-console-ce0df4c0.mp4","durationSec":1090.87,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-5-1-console": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-01-console-ce0df4c0.mp4","durationSec":1090.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"62db2891cc67c2ff","etag":"0c1c16ab846e3eabaef5b7a3f91142f3","kichThuoc":132809171,"giay":1096,"goc":1795590952973,"noiDung":"dc608506e5e0135f"},
       "parts": [
         {"t":0,"den":153.28,"ten":"Mở đầu · bài này học gì"},
         {"t":153.28,"den":294.89,"ten":"Cuối cùng: root có không phần tử con"},
@@ -6139,7 +6139,7 @@
         {"t":1081.47,"vi":"Bài sau: tab Network, mã trạng thái, CORS, cache và HAR."}
       ]
     },
-    "dbg-5-2-network": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-02-network-069de7ed.mp4","durationSec":1022.51,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-5-2-network": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-02-network-069de7ed.mp4","durationSec":1022.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fc78945cca87c260","etag":"bf8548f36d4212840d34ed31ad291482","kichThuoc":128843048,"giay":1028,"goc":1795588562601,"noiDung":"6f17f097617fde27"},
       "parts": [
         {"t":0,"den":178.13,"ten":"Mở đầu · bài này học gì"},
         {"t":178.13,"den":315.26,"ten":"Dòng POST: failed"},
@@ -6326,7 +6326,7 @@
         {"t":1013.16,"vi":"Bài sau: tab Sources, breakpoint DOM, breakpoint fetch và local overrides."}
       ]
     },
-    "dbg-5-3-sources": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-03-sources-8b09d639.mp4","durationSec":982.95,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-5-3-sources": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-03-sources-8b09d639.mp4","durationSec":982.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"76be8238324d7bd3","etag":"22fc621c2a9c15e7f18c2b59d8446927","kichThuoc":118667447,"giay":988,"goc":1795587307169,"noiDung":"f4ba873c99a4c617"},
       "parts": [
         {"t":0,"den":182.58,"ten":"Mở đầu · bài này học gì"},
         {"t":182.58,"den":357.77,"ten":"Lần dừng thứ hai"},
@@ -6503,7 +6503,7 @@
         {"t":973.65,"vi":"Bài sau: tab Application và React DevTools, cookie, storage và service worker."}
       ]
     },
-    "dbg-5-4-storage-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-04-storage-react-e18f7a09.mp4","durationSec":1015.93,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-5-4-storage-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-04-storage-react-e18f7a09.mp4","durationSec":1015.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3914be48db686bbd","etag":"e0e9ff04878505c39df601010a9f34a3","kichThuoc":131807754,"giay":1021,"goc":1795590577718,"noiDung":"2cb0dc49b14e17c9"},
       "parts": [
         {"t":0,"den":178.09,"ten":"Mở đầu · bài này học gì"},
         {"t":178.09,"den":354.24,"ten":"Cookie mang domain một hai bảy chấm không…"},
@@ -6677,7 +6677,7 @@
         {"t":1009.28,"vi":"Bài sau: lab năm lỗi giao diện trong ứng dụng React mẫu."}
       ]
     },
-    "dbg-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-05-lab-c15510d6.mp4","durationSec":645.95,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/05-devtools/05-05-lab-c15510d6.mp4","durationSec":645.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6c60c4f68c976e1d","etag":"22a99b42f05c3844a0ad1257bef000a4","kichThuoc":88115122,"giay":651,"goc":1795586798074,"noiDung":"4d4cca608c16a3df"},
       "parts": [
         {"t":0,"den":124.3,"ten":"Mở đầu · bài này học gì"},
         {"t":124.3,"den":302.04,"ten":"Chạy thật. Tệp chay báo web ở cổng…"},
@@ -6799,7 +6799,7 @@
         {"t":637.77,"vi":"Chương sau: gỡ lỗi API và mạng, bắt đầu bằng câu hỏi tầng nào sai."}
       ]
     },
-    "dbg-6-1-phan-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-01-phan-tang-3db8a0c6.mp4","durationSec":1089.4,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-6-1-phan-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-01-phan-tang-3db8a0c6.mp4","durationSec":1089.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d57a80d63a7bbc03","etag":"13b0415ca2e3655ba63ce98310748e56","kichThuoc":133014964,"giay":1095,"goc":1796452830303,"noiDung":"65cb26e9bc752474"},
       "parts": [
         {"t":0,"den":184.79,"ten":"Mở đầu · bài này học gì"},
         {"t":184.79,"den":355.55,"ten":"Mỗi dòng có cột xem tiếp ở đâu"},
@@ -6988,7 +6988,7 @@
         {"t":1080.26,"vi":"Bài sau: tái hiện request bằng curl trừ v, Postman, Bruno và Copy as cURL."}
       ]
     },
-    "dbg-6-2-curl-postman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-02-curl-postman-e408591d.mp4","durationSec":984.52,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-6-2-curl-postman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-02-curl-postman-e408591d.mp4","durationSec":984.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"670b4ff8c6e34b49","etag":"9e2f996a09f62d85ca222a3bf8f9b654","kichThuoc":124784157,"giay":990,"goc":1796452920059,"noiDung":"1d4ed0dd14132a5e"},
       "parts": [
         {"t":0,"den":117.74,"ten":"Mở đầu · bài này học gì"},
         {"t":117.74,"den":253.39,"ten":"Chạy thật vào cổng HTTPS"},
@@ -7161,7 +7161,7 @@
         {"t":976.48,"vi":"JSON, mã hoá ký tự, ngày giờ, múi giờ, và số lớn."}
       ]
     },
-    "dbg-6-3-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-03-du-lieu-72811cfa.mp4","durationSec":1119.43,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-6-3-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-03-du-lieu-72811cfa.mp4","durationSec":1119.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0eb393d1328f91a9","etag":"cf70bbcc476ab6ecf5180c48bbaa2373","kichThuoc":143124932,"giay":1125,"goc":1795594577377,"noiDung":"90cf4b7870fa8910"},
       "parts": [
         {"t":0,"den":140.47,"ten":"Mở đầu · bài này học gì"},
         {"t":140.47,"den":312.24,"ten":"Phần hai, số lớn"},
@@ -7361,7 +7361,7 @@
         {"t":1111.66,"vi":"Bài sau: lần theo một request qua nhiều dịch vụ, bằng correlation ID."}
       ]
     },
-    "dbg-6-4-tuong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-04-tuong-quan-12413054.mp4","durationSec":896.01,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-6-4-tuong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-04-tuong-quan-12413054.mp4","durationSec":896.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bbceb0f3682acbf0","etag":"88f3890812900653152e64357caff049","kichThuoc":120569758,"giay":901,"goc":1795593439169,"noiDung":"8bf179cf80cbeede"},
       "parts": [
         {"t":0,"den":117.7,"ten":"Mở đầu · bài này học gì"},
         {"t":117.7,"den":259.92,"ten":"Chạy thật. Người dùng bấm In hoá đơn:…"},
@@ -7513,7 +7513,7 @@
         {"t":891.41,"vi":"Bạn tự bắt lỗi trước khi xem lời giải."}
       ]
     },
-    "dbg-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-05-lab-81b92d03.mp4","durationSec":562.56,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/06-api-http/06-05-lab-81b92d03.mp4","durationSec":562.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"308d7fd8c6f3cf85","etag":"cc3d14faaf687a9f1135256993d1fc8e","kichThuoc":76026574,"giay":568,"goc":1795592639950,"noiDung":"b13ccb4e6138c681"},
       "parts": [
         {"t":0,"den":120.65,"ten":"Mở đầu · bài này học gì"},
         {"t":120.65,"den":230.51,"ten":"Chạy thật. Lab chay dựng nginx trong container…"},
@@ -7614,7 +7614,7 @@
         {"t":555.9,"vi":"Bài đầu tiên: nhìn thấy câu SQL thật mà ORM gửi đi."}
       ]
     },
-    "dbg-7-1-sql-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-01-sql-that-2902178d.mp4","durationSec":1062.53,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-7-1-sql-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-01-sql-that-2902178d.mp4","durationSec":1062.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25dd5e2d47617e32","etag":"72b7944b9236e6b937aa026ab09822db","kichThuoc":146880108,"giay":1068,"goc":1795600190673,"noiDung":"a894833f565388f2"},
       "parts": [
         {"t":0,"den":125.93,"ten":"Mở đầu · bài này học gì"},
         {"t":125.93,"den":254.23,"ten":"Chạy thật. Phiên bản PostgreSQL"},
@@ -7806,7 +7806,7 @@
         {"t":1051.35,"vi":"Bài sau: kết quả sai. Logic NULL, JOIN nhân dòng, GROUP BY, collation và timestamptz."}
       ]
     },
-    "dbg-7-2-ket-qua-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-02-ket-qua-sai-91cb10a7.mp4","durationSec":1064.22,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-7-2-ket-qua-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-02-ket-qua-sai-91cb10a7.mp4","durationSec":1064.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"93b29321c8b8f8d6","etag":"9b0f6f4dada2548ff871f0d4de8417f6","kichThuoc":155659131,"giay":1069,"goc":1795600789945,"noiDung":"05174c1d11a8cbd1"},
       "parts": [
         {"t":0,"den":111.82,"ten":"Mở đầu · bài này học gì"},
         {"t":111.82,"den":212.74,"ten":"Chạy thật. PostgreSQL mười sáu"},
@@ -8011,7 +8011,7 @@
         {"t":1055.63,"vi":"Bài sau: truy vấn chậm. Đọc EXPLAIN ANALYZE vừa đủ để tìm nguyên nhân."}
       ]
     },
-    "dbg-7-3-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-03-cham-a29b37e0.mp4","durationSec":1093.44,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-7-3-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-03-cham-a29b37e0.mp4","durationSec":1093.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f0c523cb84a12ac4","etag":"2684c17cb73c590e6e41057745e1ca60","kichThuoc":159352224,"giay":1099,"goc":1796453740109,"noiDung":"d4315cf56da2dbdf"},
       "parts": [
         {"t":0,"den":123.41,"ten":"Mở đầu · bài này học gì"},
         {"t":123.41,"den":278.9,"ten":"Chạy thật. PostgreSQL mười sáu"},
@@ -8215,7 +8215,7 @@
         {"t":1084.87,"vi":"Bài sau: khoá và deadlock. Câu lệnh treo, tìm ai đang chặn ai."}
       ]
     },
-    "dbg-7-4-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-04-khoa-0cbcc9ea.mp4","durationSec":1183.17,"nguonCau":"srt","nguonPhan":"cau",
+    "dbg-7-4-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-04-khoa-0cbcc9ea.mp4","durationSec":1183.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"051937446a19c7bd","etag":"fb94640a2428445d65b5490853aefd10","kichThuoc":154874434,"giay":1188,"goc":1795599546889,"noiDung":"59cc40b18a936c8b"},
       "parts": [
         {"t":0,"den":81.04,"ten":"Mở đầu · bài này học gì"},
         {"t":81.04,"den":208.62,"ten":"Chạy thật. PostgreSQL mười sáu"},
@@ -8435,7 +8435,7 @@
         {"t":1174.91,"vi":"Bài sau là lab: ba lỗi cơ sở dữ liệu trong ứng dụng đặt lịch, bạn tự bắt."}
       ]
     },
-    "dbg-7-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-05-lab-d8bcadec.mp4","durationSec":660.71,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-7-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-05-lab-d8bcadec.mp4","durationSec":660.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19e0fad7cb2229a1","etag":"8854dd6abb07b928ca6704423e8cd7b2","kichThuoc":86036046,"giay":666,"goc":1797195847162,"noiDung":"c9de86718dcdccf3"},
       "parts": [
         {"t":0,"den":98.74,"ten":"Ôn nhanh · hôm nay · Luật chơi"},
         {"t":98.74,"den":207.48,"ten":"Chuẩn bị mười phút · Demo thật: dựng cơ sở dữ liệu"},
@@ -8567,7 +8567,7 @@
         {"t":653.9,"vi":"Bài đầu tiên: race condition, đặt trùng và mất cập nhật."}
       ]
     },
-    "dbg-8-1-race": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-01-race-c2b8a076.mp4","durationSec":1171.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbg-8-1-race": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-01-race-c2b8a076.mp4","durationSec":1171.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9a095b3fc56a537c","etag":"04f96c162edf6808795c6d0e7a4cf76a","kichThuoc":109303902,"giay":1177,"goc":1795995915103,"noiDung":"a910cdbdf9e560ff"},
       "parts": [
         {"t":0,"den":85.74,"ten":"Ôn nhanh · hôm nay · Hai thẻ, một tài khoản"},
         {"t":85.74,"den":187.86,"ten":"Kiểm-rồi-làm và script cuộc đua"},
@@ -8723,7 +8723,7 @@
         {"t":1162.46,"vi":"Bài sau tám chấm hai: lỗi thời gian, múi giờ, giờ mùa hè, tháng bắt đầu từ không và lệch đồng hồ."}
       ]
     },
-    "dbg-8-2-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-02-thoi-gian-7462230d.mp4","durationSec":1156.9,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-8-2-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-02-thoi-gian-7462230d.mp4","durationSec":1156.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"356b8a70fa4db0e9","etag":"7a885e26432ed7e63f23529427434c4f","kichThuoc":110644779,"giay":1162,"goc":1796191267834,"noiDung":"f0f4d752b1895d5c"},
       "parts": [
         {"t":0,"den":82.96,"ten":"Ôn nhanh · hôm nay · Lệch một ngày và cuộc gọi từ Tokyo"},
         {"t":82.96,"den":176.23,"ten":"Phân tích chuỗi: một chuỗi, hai nghĩa"},
@@ -8893,7 +8893,7 @@
         {"t":1146.5,"vi":"Bài sau tám chấm ba: trạng thái cũ, vì sao sửa rồi mà vẫn lỗi ở trình duyệt, CDN, Redis và bản dựng cũ."}
       ]
     },
-    "dbg-8-3-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-03-trang-thai-cu-5769d38b.mp4","durationSec":1037.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbg-8-3-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-03-trang-thai-cu-5769d38b.mp4","durationSec":1037.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7c9eeac095264a7d","etag":"705f28a40f1af66471830311dd647b7c","kichThuoc":107060911,"giay":1043,"goc":1795996935469,"noiDung":"de6154f6f423d00b"},
       "parts": [
         {"t":0,"den":88.01,"ten":"Ôn nhanh · hôm nay · Thực đơn cũ dán ngoài cửa kính"},
         {"t":88.01,"den":182.66,"ten":"Ứng dụng mẫu cho năm lần tái hiện"},
@@ -9030,7 +9030,7 @@
         {"t":1028.1,"vi":"Đúng bản mới mà vẫn lỗi thì xem bài chín chấm một về git bisect. Bài sau là tám chấm bốn: rò rỉ bộ nhớ."}
       ]
     },
-    "dbg-8-4-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-04-ro-ri-bo-nho-4627fd40.mp4","durationSec":1180.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbg-8-4-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-04-ro-ri-bo-nho-4627fd40.mp4","durationSec":1180.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cf3cffb0d109dda1","etag":"264e70eacd4125090c2a39b06a264b19","kichThuoc":112768014,"giay":1186,"goc":1795997944789,"noiDung":"056741b78cadb424"},
       "parts": [
         {"t":0,"den":94.2,"ten":"Ôn nhanh · hôm nay"},
         {"t":94.2,"den":189.33,"ten":"Một dịch vụ có hai rò rỉ kinh điển"},
@@ -9194,7 +9194,7 @@
         {"t":1171.45,"vi":"Bài sau là bài tám chấm năm: phòng lab thực chiến xử lý một lỗi race, một lỗi thời gian và một rò rỉ."}
       ]
     },
-    "dbg-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-05-lab-f616f155.mp4","durationSec":991.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbg-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-05-lab-f616f155.mp4","durationSec":991.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"41048220219f0cff","etag":"df0321d6b9bf0dbb742bd0faf8ea9349","kichThuoc":91089179,"giay":997,"goc":1795997110313,"noiDung":"f569906ac1995236"},
       "parts": [
         {"t":0,"den":115.54,"ten":"Ôn nhanh Chương 8 · Ba ticket \"thỉnh thoảng\" và luật chơi"},
         {"t":115.54,"den":221.96,"ten":"Dựng lab và bộ kiểm không tin ứng dụng"},
@@ -9323,7 +9323,7 @@
         {"t":982.1,"vi":"Bài sau là bài tám chấm sáu kiểm tra Chương tám, rồi mình sang Chương chín học git bisect run tìm commit gây lỗi tự động."}
       ]
     },
-    "dbg-9-1-bisect-run": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-01-bisect-run-9b8d8c3b.mp4","durationSec":925.36,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-9-1-bisect-run": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-01-bisect-run-9b8d8c3b.mp4","durationSec":925.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bab43aac0dbb87c7","etag":"eba85c0a0671088afefe340fb99aa074","kichThuoc":89747641,"giay":931,"goc":1796190600772,"noiDung":"ec86778f33867634"},
       "parts": [
         {"t":0,"den":85.5,"ten":"Ôn nhanh · hôm nay · Tình huống & dây đèn năm trăm bóng"},
         {"t":85.5,"den":178.6,"ten":"Kho mẫu và hai cái bẫy cài sẵn"},
@@ -9473,7 +9473,7 @@
         {"t":914.44,"vi":"Bài sau, chín chấm hai: máy em chạy mà — so phiên bản, biến môi trường, tệp khoá thư viện, hệ điều hành và dữ liệu."}
       ]
     },
-    "dbg-9-2-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-02-moi-truong-be501edb.mp4","durationSec":1324.66,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-9-2-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-02-moi-truong-be501edb.mp4","durationSec":1324.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc7a25eb7060ceb7","etag":"d5b7a1b78ae827813db659829f06e4ff","kichThuoc":124092657,"giay":1330,"goc":1796585601050,"noiDung":"317be428f9ee78c3"},
       "parts": [
         {"t":0,"den":81.44,"ten":"Ôn nhanh · mở bài chín chấm hai"},
         {"t":81.44,"den":199.87,"ten":"Mô phỏng 3D: bảy tầng dễ lệch giữa hai máy"},
@@ -9656,7 +9656,7 @@
         {"t":1314.47,"vi":"Bài sau là chín chấm ba: gỡ lỗi hồi quy do thư viện bằng cách so tệp khoá, npm ls và cây phụ thuộc Maven."}
       ]
     },
-    "dbg-9-3-phu-thuoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-03-phu-thuoc-70a9dba6.mp4","durationSec":1132.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbg-9-3-phu-thuoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-03-phu-thuoc-70a9dba6.mp4","durationSec":1132.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f11c1732423470cb","etag":"e0651dcd0c234f97147b7b67ff286fb6","kichThuoc":98950674,"giay":1137,"goc":1795998512562,"noiDung":"573b2431c8bdc2e6"},
       "parts": [
         {"t":0,"den":92.85,"ten":"Ôn nhanh · hôm nay · Không ai sửa mã — nhà cung cấp đổi bột"},
         {"t":92.85,"den":174.41,"ten":"Khoảng phiên bản và tệp khoá"},
@@ -9798,7 +9798,7 @@
         {"t":1123.24,"vi":"Bài sau là bài lab chín chấm bốn: tự tay tìm commit gây lỗi và thư viện gây lỗi trên tình huống thật."}
       ]
     },
-    "dbg-9-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-04-lab-commit-va-thu-vien-230d8ae9.mp4","durationSec":1409.19,"nguonCau":"srt","nguonPhan":"canh",
+    "dbg-9-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-04-lab-commit-va-thu-vien-230d8ae9.mp4","durationSec":1409.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"51864d3e8b9e1093","etag":"840aa56df7926170a4d8fa245256448a","kichThuoc":129450293,"giay":1414,"goc":1796033813292,"noiDung":"359210da346ca48e"},
       "parts": [
         {"t":0,"den":111.77,"ten":"Ôn nhanh · hôm nay · Hai ticket trước còn chạy"},
         {"t":111.77,"den":193.65,"ten":"Luật chơi và chuẩn bị môi trường"},

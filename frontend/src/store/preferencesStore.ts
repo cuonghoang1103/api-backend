@@ -19,6 +19,7 @@
 
 'use client';
 
+import { phaiDayCaiDat } from '@/lib/nhipMoTrang';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { SoundKind } from '@/lib/soundStorage';
@@ -340,7 +341,7 @@ export const usePreferencesStore = create<PreferencesState>()(
 
             if (!remoteIsNewer) {
               set({ syncStatus: 'idle', serverUpdatedAt: remoteAt });
-              if (local) get().schedulePush();
+              if (phaiDayCaiDat(local, remoteAt)) get().schedulePush();
               return;
             }
 

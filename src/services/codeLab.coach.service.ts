@@ -20,6 +20,7 @@
  * Nothing here is cached: a question you have already seen is worthless, and a
  * code review is about code that changes every time.
  */
+import { motThucThe, RE_THUC_THE } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable } from './interview/llm/index.js';
@@ -64,7 +65,7 @@ function plain(html: string | null | undefined, cap = 7000): string {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n')
     .trim().slice(0, cap);
 }

@@ -2,7 +2,7 @@
   "courseSlug": "prn212-basis-cross-platform-application-programming-with-net",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "prn212-0-1-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/00-gioi-thieu-mon-hoc/02-01-tong-quan-prn212-82d34f3b.mp4","durationSec":738.18,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-0-1-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/00-gioi-thieu-mon-hoc/02-01-tong-quan-prn212-82d34f3b.mp4","durationSec":738.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"19e40b28776c8bf3","etag":"51f4769a86b9d6c96003e0860905b254","kichThuoc":58636203,"giay":743,"goc":1795044427492,"noiDung":"3882304a50c98aeb"},
       "parts": [
         {"t":0,"den":185.03,"ten":"Mở đầu · bài này học gì"},
         {"t":185.03,"den":360.9,"ten":"C# có WPF"},
@@ -135,7 +135,7 @@
         {"t":727.2,"vi":"Trước khi sang bài mới, bạn cài Visual Studio hoặc bộ công cụ dotnet, rồi gõ lệnh dotnet gạch ngang gạch ngang version nhé."}
       ]
     },
-    "prn212-1-1-dotnet-platform": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/01-nen-tang-dotnet/03-02-nen-tang-net-clr-8fc2a336.mp4","durationSec":849.73,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-1-1-dotnet-platform": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/01-nen-tang-dotnet/03-02-nen-tang-net-clr-8fc2a336.mp4","durationSec":849.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b3952b06dab23b66","etag":"e9221b47bd71feae944bc02289af6aaf","kichThuoc":75293612,"giay":855,"goc":1795043873146,"noiDung":"f32e4b7d75167f13"},
       "parts": [
         {"t":0,"den":158.59,"ten":"Mở đầu · bài này học gì"},
         {"t":158.59,"den":275.27,"ten":"Phần hai là thư viện lớp nền"},
@@ -285,7 +285,7 @@
         {"t":838.16,"vi":"Chương hai, ta vào ngôn ngữ C#: kiểu dữ liệu, và vì sao phép gán có khi chép giá trị, có khi chỉ chép mũi tên."}
       ]
     },
-    "prn212-10-1-xml-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/10-xml-json/10-01-lam-viec-voi-xml-json-16491b1e.mp4","durationSec":849.17,"nguonCau":"srt","nguonPhan":"canh",
+    "prn212-10-1-xml-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/10-xml-json/10-01-lam-viec-voi-xml-json-16491b1e.mp4","durationSec":849.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1cade7f06cf1d77e","etag":"bd617bcc17fc493d76c4c4e54428e1ea","kichThuoc":79484238,"giay":854,"goc":1796444165440,"noiDung":"90e254d5b7cd0f01"},
       "parts": [
         {"t":0,"den":92.28,"ten":"Chương 10 · bài 10.1 hôm nay"},
         {"t":92.28,"den":203.14,"ten":"⭐ Mô phỏng 3D: Bạn đang ở đâu trong máy tính"},
@@ -405,7 +405,7 @@
         {"t":840.98,"vi":"Hẹn gặp bạn ở Chương mười một về lập trình đồng thời với async, await và Task."}
       ]
     },
-    "prn212-11-1-concurrency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/11-dong-thoi/11-01-dong-thoi-async-await-task-94891cc8.mp4","durationSec":927.95,"nguonCau":"srt","nguonPhan":"canh",
+    "prn212-11-1-concurrency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/11-dong-thoi/11-01-dong-thoi-async-await-task-94891cc8.mp4","durationSec":927.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef227f66bbca3cc4","etag":"41ffba48f9df3dd9a539de59b6a399aa","kichThuoc":89498509,"giay":933,"goc":1796446125860,"noiDung":"256baf7afa95a4b1"},
       "parts": [
         {"t":0,"den":103.68,"ten":"Chương 11 · bài 11.1 hôm nay"},
         {"t":103.68,"den":226.8,"ten":"Quán cà phê một thu ngân và phiếu hẹn"},
@@ -542,7 +542,7 @@
         {"t":916.76,"vi":"Hẹn gặp bạn ở PRN222, PRN232 và khoá Hệ điều hành cho lập trình viên để đào sâu hơn về luồng và máy chủ."}
       ]
     },
-    "prn212-2-1-csharp-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/02-lap-trinh-csharp/02-01-csharp-kieu-luong-ngoai-le-6095e347.mp4","durationSec":1026.78,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-2-1-csharp-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/02-lap-trinh-csharp/02-01-csharp-kieu-luong-ngoai-le-6095e347.mp4","durationSec":1026.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"479059b73bdae079","etag":"44ca179b981f48ebfd87cd8f4d74d068","kichThuoc":91796815,"giay":1032,"goc":1795049580528,"noiDung":"837cedabbdb37a95"},
       "parts": [
         {"t":0,"den":179.74,"ten":"Mở đầu · bài này học gì"},
         {"t":179.74,"den":257.76,"ten":"Ví dụ tuổi khách hàng chưa nhập thì…"},
@@ -732,7 +732,7 @@
         {"t":1015.37,"vi":"Chương ba, ta vào lập trình hướng đối tượng với C#: lớp, kế thừa, interface, và so sánh với Java."}
       ]
     },
-    "prn212-3-1-oop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/03-oop-csharp/03-01-oop-csharp-lop-ke-thua-interface-e6a5cb1d.mp4","durationSec":919.6,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-3-1-oop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/03-oop-csharp/03-01-oop-csharp-lop-ke-thua-interface-e6a5cb1d.mp4","durationSec":919.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"390f535caad1cc43","etag":"4a255c6122e483805eaa98cee90b602b","kichThuoc":91742697,"giay":925,"goc":1795050154248,"noiDung":"90af1d585bda4bd4"},
       "parts": [
         {"t":0,"den":116.59,"ten":"Mở đầu · bài này học gì"},
         {"t":116.59,"den":194.8,"ten":"Chạy thật: mở tài khoản một trăm nghìn"},
@@ -911,7 +911,7 @@
         {"t":908.59,"vi":"Chương 4, ta vào collections và generics: List, Dictionary, và vì sao tủ ngăn băm chạy nhanh."}
       ]
     },
-    "prn212-4-1-collections-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/04-collections-generics/04-01-collections-generics-chuyen-sau-17c24cec.mp4","durationSec":917.34,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-4-1-collections-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/04-collections-generics/04-01-collections-generics-chuyen-sau-17c24cec.mp4","durationSec":917.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"40649dc78144a23e","etag":"a2f666278819e36c5fa6d0667cd25818","kichThuoc":91221625,"giay":923,"goc":1795054733965,"noiDung":"40b570f099b9fe68"},
       "parts": [
         {"t":0,"den":142.53,"ten":"Mở đầu · bài này học gì"},
         {"t":142.53,"den":284.45,"ten":"Mảng giống hộp thuốc bảy ngăn cho bảy…"},
@@ -1089,7 +1089,7 @@
         {"t":908.41,"vi":"Chương 5, ta học các mẫu thiết kế, trong đó có Repository, chính là kho chung bạn vừa làm."}
       ]
     },
-    "prn212-5-1-design-patterns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/05-design-pattern/05-01-solid-design-pattern-04d14a6d.mp4","durationSec":983.67,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-5-1-design-patterns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/05-design-pattern/05-01-solid-design-pattern-04d14a6d.mp4","durationSec":983.67,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"043c07b2b9f9a274","etag":"9ef6781eba65364a23161892111dfc61","kichThuoc":99614066,"giay":989,"goc":1795054939013,"noiDung":"c4861c299b1ecf1d"},
       "parts": [
         {"t":0,"den":124.11,"ten":"Mở đầu · bài này học gì"},
         {"t":124.11,"den":255.65,"ten":"Chạy thật: hai ly bạc xỉu"},
@@ -1290,7 +1290,7 @@
         {"t":973.99,"vi":"Chương 6, ta học delegate, event và LINQ, nền móng cho mọi thứ còn lại của .NET."}
       ]
     },
-    "prn212-6-1-delegates-linq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/06-delegate-event-linq/06-01-delegate-event-linq-f1c77e98.mp4","durationSec":971.01,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-6-1-delegates-linq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/06-delegate-event-linq/06-01-delegate-event-linq-f1c77e98.mp4","durationSec":971.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bb21e453187212b1","etag":"e93bb35bc9c8824a5e8b366a8cc04a41","kichThuoc":94265016,"giay":976,"goc":1795055634713,"noiDung":"c53539e2c7d52ec5"},
       "parts": [
         {"t":0,"den":90.5,"ten":"Mở đầu · bài này học gì"},
         {"t":90.5,"den":185.87,"ten":"Chạy thật cả hai cách"},
@@ -1481,7 +1481,7 @@
         {"t":962.93,"vi":"Tập sau là slide trường về AI tạo sinh và quy trình CI/CD cho dự án .NET."}
       ]
     },
-    "prn212-7-1-wpf-mvvm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/07-wpf/07-01-wpf-xaml-binding-mvvm-c5e78b08.mp4","durationSec":1174.58,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-7-1-wpf-mvvm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/07-wpf/07-01-wpf-xaml-binding-mvvm-c5e78b08.mp4","durationSec":1174.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f99463cc65d75e3d","etag":"c0fe09e1547dc477192a8b407e08c894","kichThuoc":112608436,"giay":1180,"goc":1795060904199,"noiDung":"6ecf42debd78b4d6"},
       "parts": [
         {"t":0,"den":152.45,"ten":"Mở đầu · bài này học gì"},
         {"t":152.45,"den":298.5,"ten":"Chạy thật trên Linux"},
@@ -1707,7 +1707,7 @@
         {"t":1165.67,"vi":"Tập sau là slide trường Chương 8: làm việc với cơ sở dữ liệu bằng Entity Framework Core."}
       ]
     },
-    "prn212-9-1-files-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/09-file-system-io/09-01-tep-luong-system-io-0ad5f62d.mp4","durationSec":873.88,"nguonCau":"srt","nguonPhan":"canh",
+    "prn212-9-1-files-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/09-file-system-io/09-01-tep-luong-system-io-0ad5f62d.mp4","durationSec":873.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"63d86779e6ddb0e9","etag":"285460f13ec8c48575d1c329595488f4","kichThuoc":82056801,"giay":879,"goc":1796446100389,"noiDung":"b4203b33e4c2ab93"},
       "parts": [
         {"t":0,"den":93.56,"ten":"Chương 9 · bài 9.1 hôm nay"},
         {"t":93.56,"den":203.17,"ten":"⭐ Mô phỏng: bê bể nước hay mở vòi"},
@@ -1830,7 +1830,7 @@
         {"t":867.62,"vi":"Luyện chắc tay rồi ta sang Chương mười về XML và JSON."}
       ]
     },
-    "prn212-flm-b002": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/01-nen-tang-dotnet/01-00-session-2-slide-chuong-1-nen-tang-dotnet-a6b983a2.mp4","durationSec":2118.53,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b002": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/01-nen-tang-dotnet/01-00-session-2-slide-chuong-1-nen-tang-dotnet-a6b983a2.mp4","durationSec":2118.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fdb50ad12f3f7462","etag":"409ff8972656fca3c4663caeed7b89d0","kichThuoc":259874644,"giay":2124,"goc":1795055265996,"noiDung":"2ccaabc7ea2a5a3a"},
       "parts": [
         {"t":0,"den":107.64,"ten":"Mở đầu · bài này học gì"},
         {"t":107.64,"den":280.74,"ten":"Cuối cùng là demo tạo và chạy ứng…"},
@@ -2181,7 +2181,7 @@
         {"t":2108.94,"vi":"Trước bài sau, hãy cài .NET SDK trên máy bạn, và gõ lại ba lệnh tạo, build, chạy nhé."}
       ]
     },
-    "prn212-flm-b007": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/02-lap-trinh-csharp/02-00-session-7-slide-chuong-2-lap-trinh-csharp-ba9d64a3.mp4","durationSec":1961.77,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b007": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/02-lap-trinh-csharp/02-00-session-7-slide-chuong-2-lap-trinh-csharp-ba9d64a3.mp4","durationSec":1961.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"41c757da743779a1","etag":"0f734809cbf20935bf2390dfeaea4dc9","kichThuoc":239755892,"giay":1967,"goc":1795054485952,"noiDung":"b9880f058b6752f8"},
       "parts": [
         {"t":0,"den":88.99,"ten":"Mở đầu · bài này học gì"},
         {"t":88.99,"den":166.66,"ten":"Là hàm cục bộ"},
@@ -2549,7 +2549,7 @@
         {"t":1953.14,"vi":"Trước bài sau, hãy gõ lại ví dụ stack và heap, và thử chạy với máy cài tiếng Việt nhé."}
       ]
     },
-    "prn212-flm-b010": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/03-oop-csharp/03-00-session-10-slide-chuong-3-oop-csharp-b8ca6180.mp4","durationSec":1699.21,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b010": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/03-oop-csharp/03-00-session-10-slide-chuong-3-oop-csharp-b8ca6180.mp4","durationSec":1699.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"69fbf90b702c0016","etag":"bb004ef31b213b42a069e3414d6e8de1","kichThuoc":225268608,"giay":1704,"goc":1795407086469,"noiDung":"8b562c529b43a534"},
       "parts": [
         {"t":0,"den":82.36,"ten":"Chương hai cho bạn kiểu dữ liệu"},
         {"t":82.36,"den":232.15,"ten":"Là phương thức"},
@@ -2893,7 +2893,7 @@
         {"t":1689.27,"vi":"Trước bài sau, hãy gõ lại ví dụ Shape, đổi Print thành virtual, rồi xem dòng cuối đổi thế nào nhé."}
       ]
     },
-    "prn212-flm-b013": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/04-collections-generics/04-00-session-13-slide-chuong-4-collections-generics-cabcbe13.mp4","durationSec":1649.42,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b013": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/04-collections-generics/04-00-session-13-slide-chuong-4-collections-generics-cabcbe13.mp4","durationSec":1649.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1aae06d69a09e482","etag":"ee96d8ae9911540dd0549886ed790ab4","kichThuoc":199155125,"giay":1655,"goc":1795055301869,"noiDung":"02914caea4b6b38c"},
       "parts": [
         {"t":0,"den":123.43,"ten":"Chương ba cho bạn lớp"},
         {"t":123.43,"den":297.27,"ten":"Thứ nhất là không kiểm tra kiểu"},
@@ -3202,7 +3202,7 @@
         {"t":1639.87,"vi":"Trước bài sau, hãy gõ lại ví dụ Dictionary bảng giá, thử Add trùng khoá rồi đọc kỹ thông báo lỗi nhé."}
       ]
     },
-    "prn212-flm-b016": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/05-design-pattern/05-00-session-16-slide-chuong-5-design-pattern-fca76581.mp4","durationSec":1750.95,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b016": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/05-design-pattern/05-00-session-16-slide-chuong-5-design-pattern-fca76581.mp4","durationSec":1750.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a8459254a1628052","etag":"6413a5c05c59aa59a647eb6e37e2cd6c","kichThuoc":215563277,"giay":1756,"goc":1795062099089,"noiDung":"c308ff4d802e249b"},
       "parts": [
         {"t":0,"den":165.9,"ten":"Chương bốn cho bạn generics và các tập…"},
         {"t":165.9,"den":342.62,"ten":"Ý thứ ba"},
@@ -3527,7 +3527,7 @@
         {"t":1741.87,"vi":"Trước bài sau, hãy gõ lại ví dụ Factory, rồi tự thêm một loài mới mà không sửa lớp cũ nhé."}
       ]
     },
-    "prn212-flm-b019": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/06-delegate-event-linq/06-00-session-19-slide-chuong-6-delegate-event-linq-a24b92e5.mp4","durationSec":1588.58,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b019": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/06-delegate-event-linq/06-00-session-19-slide-chuong-6-delegate-event-linq-a24b92e5.mp4","durationSec":1588.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5e6e2ef9be6c8c98","etag":"73951d4d45f35af02a9aa4ed3be4a94c","kichThuoc":194788990,"giay":1594,"goc":1795056774754,"noiDung":"1e8946cf1e298529"},
       "parts": [
         {"t":0,"den":89.61,"ten":"Chương năm bạn đã gặp Observer"},
         {"t":89.61,"den":252.62,"ten":"Là LINQ to Objects"},
@@ -3816,7 +3816,7 @@
         {"t":1579.38,"vi":"Trước bài sau, hãy gõ lại ví dụ LINQ lười có dòng in, và tự đoán thứ tự trước khi chạy."}
       ]
     },
-    "prn212-flm-b024": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/06-delegate-event-linq/06-02-session-24-slide-genai-ci-cd-1cebba4b.mp4","durationSec":1575.3,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b024": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/06-delegate-event-linq/06-02-session-24-slide-genai-ci-cd-1cebba4b.mp4","durationSec":1575.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"753885f9931f5e1d","etag":"2fd88e9e41459f9b872723748dc0c2ad","kichThuoc":181546499,"giay":1581,"goc":1795060916187,"noiDung":"fc49d4b041b93fea"},
       "parts": [
         {"t":0,"den":180.2,"ten":"Hai tập trước bạn đã học delegate"},
         {"t":180.2,"den":356.57,"ten":"Transformer là nền của các mô hình ngôn…"},
@@ -4105,7 +4105,7 @@
         {"t":1565.02,"vi":"Trước bài sau, hãy tạo một kho GitHub thật cho bài tập của bạn, gắn workflow, và xem tab Actions chạy."}
       ]
     },
-    "prn212-flm-b029": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/07-wpf/07-00-session-29-slide-wpf-0e457067.mp4","durationSec":2940.74,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b029": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/07-wpf/07-00-session-29-slide-wpf-0e457067.mp4","durationSec":2940.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"95fcba6dc10da660","etag":"57240216540cfcc88e5deb973408fb0b","kichThuoc":425766171,"giay":2946,"goc":1795067127701,"noiDung":"c5d1076dea0e1786"},
       "parts": [
         {"t":0,"den":176.15,"ten":"Từ Chương một tới Chương sáu"},
         {"t":176.15,"den":352.06,"ten":"Slide nói nền tảng hướng tới Windows"},
@@ -4630,7 +4630,7 @@
         {"t":2935.34,"vi":"Nhớ sửa dòng xmlns hai chấm local."}
       ]
     },
-    "prn212-flm-b041": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/08-ef-core/08-00-session-41-slide-ef-core-5ce1c3c8.mp4","durationSec":2649.41,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b041": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/08-ef-core/08-00-session-41-slide-ef-core-5ce1c3c8.mp4","durationSec":2649.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fe72b58811f0b26a","etag":"d10ed25aca3e15b967b6919b3a4392e6","kichThuoc":348272638,"giay":2655,"goc":1795067683817,"noiDung":"7a6a9549d1e3d672"},
       "parts": [
         {"t":0,"den":182.93,"ten":"Tới giờ, mọi danh sách trong chương trình…"},
         {"t":182.93,"den":355.94,"ten":"Đường nối giữa hai bảng là khoá ngoại…"},
@@ -5098,7 +5098,7 @@
         {"t":2639.06,"vi":"Tập sau là bài 8.1: CRUD bằng LINQ to Entities, kèm các bẫy hiệu năng như N cộng một."}
       ]
     },
-    "prn212-flm-b063": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/00-gioi-thieu-mon-hoc/14-06-du-an-nhom-genai-pbl-78022d98.mp4","durationSec":923.45,"nguonCau":"srt","nguonPhan":"cau",
+    "prn212-flm-b063": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/00-gioi-thieu-mon-hoc/14-06-du-an-nhom-genai-pbl-78022d98.mp4","durationSec":923.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ce492575f943280b","etag":"160d54a30006f9788c4b6441155502f8","kichThuoc":90695896,"giay":929,"goc":1795044960982,"noiDung":"971775c538aafae9"},
       "parts": [
         {"t":0,"den":180.86,"ten":"Mở đầu · bài này học gì"},
         {"t":180.86,"den":356.17,"ten":"Slide bốn: vì sao dùng GenAI trong học…"},

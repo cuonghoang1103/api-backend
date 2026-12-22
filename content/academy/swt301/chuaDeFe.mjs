@@ -68,8 +68,8 @@ const L = {
 
 const lessons = [
   fe({
-    so: 1, ky: 'SP26 RE', dai: '1 giờ 3 phút',
-    moc: [['0:00', 1, 15], ['15:20', 16, 30], ['30:14', 31, 45], ['46:42', 46, 60]],
+    so: 1, ky: 'SP26 RE', dai: '1 giờ 12 phút',
+    moc: [['0:00', 1, 15], ['17:29', 16, 30], ['35:12', 31, 45], ['53:32', 46, 60]],
     chuong: [
       'Ch1 Nền tảng kiểm thử 14 · Ch2 Kiểm thử xuyên suốt SDLC 9 · Ch3 Kiểm thử tĩnh 11 · Ch4 Black-box 6 · Ch5 White-box 3 · Ch6 Dựa kinh nghiệm 1 · Ch7 Quản lý test 8 · Ch8 Công cụ & tự động hoá 8 · Ch9 Agile 0',
       'Chương 1 và Chương 3 chiếm 25/60 câu (hơn 4 phần 10 đề) ⇒ ôn hai chương này trước.',
@@ -93,8 +93,8 @@ const lessons = [
     meoEn: 'The calculation questions (EP, BVA, coverage) are sure marks once you get them right — practise until you no longer need the explanation.',
   }),
   fe({
-    so: 2, ky: 'SP26 FE', dai: '1 giờ 6 phút',
-    moc: [['0:00', 1, 15], ['18:13', 16, 30], ['33:36', 31, 45], ['49:38', 46, 60]],
+    so: 2, ky: 'SP26 FE', dai: '1 giờ 15 phút',
+    moc: [['0:00', 1, 15], ['20:21', 16, 30], ['38:12', 31, 45], ['56:18', 46, 60]],
     chuong: [
       'Ch1 Nền tảng kiểm thử 13 · Ch3 Kiểm thử tĩnh 13 · Ch7 Quản lý test 8 · Ch8 Công cụ & tự động hoá 8 · Ch2 Kiểm thử xuyên suốt SDLC 7 · Ch4 Black-box 7 · Ch5 White-box 2 · Ch6 Dựa kinh nghiệm 2 · Ch9 Agile 0',
       'Đề toàn lý thuyết: chỉ một câu đọc sơ đồ, không có câu tính toán.',
@@ -120,8 +120,8 @@ const lessons = [
     meoEn: 'For questions with several statements (i, ii, iii…), judge each statement first, then match the options.',
   }),
   fe({
-    so: 25, ky: 'SP26', dai: '1 giờ 8 phút',
-    moc: [['0:00', 1, 15], ['16:58', 16, 30], ['33:42', 31, 45], ['51:07', 46, 60]],
+    so: 25, ky: 'SP26', dai: '1 giờ 16 phút',
+    moc: [['0:00', 1, 15], ['19:03', 16, 30], ['37:52', 31, 45], ['57:07', 46, 60]],
     chuong: [
       'Ch3 Kiểm thử tĩnh 13 · Ch7 Quản lý test 12 · Ch1 Nền tảng kiểm thử 10 · Ch8 Công cụ & tự động hoá 10 · Ch2 Kiểm thử xuyên suốt SDLC 9 · Ch4 Black-box 4 · Ch5 White-box 1 · Ch6 Dựa kinh nghiệm 1 · Ch9 Agile 0',
       'Chương 3 và Chương 7 chiếm 25/60 câu. Chỉ một câu tính (câu 32 — phân vùng tương đương).',

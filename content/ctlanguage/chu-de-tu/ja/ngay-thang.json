@@ -62,7 +62,7 @@
     {"chu":"年末","doc":"ねんまつ","nghia":"cuối năm","loai":"n","cap":"N5","capUoc":true,"nhom":"Ngày, tháng & năm","viDu":"年末は忙しいです。","viDuDoc":"ねんまつはいそがしいです。","viDuNghia":"Cuối năm rất bận rộn."},
     {"chu":"閏年","doc":"うるうどし","nghia":"năm nhuận","loai":"n","cap":"N1","capUoc":true,"nhom":"Ngày, tháng & năm","viDu":"2024年は閏年です。","viDuDoc":"にせんにじゅうよねんはうるうどしです。","viDuNghia":"Năm 2024 là năm nhuận.","anh":"ai-tu-nam-nhuan-4beb"},
     {"chu":"誕生日","doc":"たんじょうび","nghia":"sinh nhật","loai":"n","cap":"N5","nhom":"Dịp đặc biệt","viDu":"友達の誕生日パーティーに来ました。","viDuDoc":"ともだちのたんじょうびパーティーにきました。","viDuNghia":"Tôi đến dự tiệc sinh nhật của bạn.","anh":"birthday-cake"},
-    {"chu":"休み","doc":"やすみ","nghia":"ngày nghỉ","loai":"n","cap":"N5","nhom":"Dịp đặc biệt","viDu":"来週は休みです。","viDuDoc":"らいしゅうはやすみです。","viDuNghia":"Tuần sau được nghỉ."},
+    {"chu":"休み","doc":"やすみ","nghia":"ngày nghỉ","loai":"n","cap":"N5","nhom":"Dịp đặc biệt","viDu":"来週は休みです。","viDuDoc":"らいしゅうはやすみです。","viDuNghia":"Tuần sau được nghỉ.","anh":"ai-tu-ngay-nghi-2bf4"},
     {"chu":"祝日","doc":"しゅくじつ","nghia":"ngày lễ","loai":"n","cap":"N3","nhom":"Dịp đặc biệt","viDu":"明日は祝日です。","viDuDoc":"あしたはしゅくじつです。","viDuNghia":"ngày mai là ngày lễ","anh":"ai-tu-ngay-le-53e8"},
     {"chu":"祭り","doc":"まつり","nghia":"lễ hội","loai":"n","cap":"N2","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"八月の祭りに行くつもりです。","viDuDoc":"はちがつのまつりにいくつもりです。","viDuNghia":"Tôi định đi lễ hội vào tháng Tám.","anh":"fireworks"},
     {"chu":"記念日","doc":"きねんび","nghia":"ngày kỷ niệm","loai":"n","cap":"N5","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"先生の記念日です。","viDuDoc":"せんせいのきねんびです。","viDuNghia":"Hôm nay là ngày kỷ niệm của thầy.","anh":"ai-tu-ngay-ky-niem-d5a4"},

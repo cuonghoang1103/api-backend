@@ -2,7 +2,7 @@
   "courseSlug": "academic-skills-for-university-success",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "ssl101c-1-0a-slides-van-hoa-hoc-thuat-liem-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-01-van-hoa-hoc-thuat-tron-627d869e.mp4","durationSec":2116.29,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-1-0a-slides-van-hoa-hoc-thuat-liem-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-01-van-hoa-hoc-thuat-tron-627d869e.mp4","durationSec":2116.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"574c4f6861f6e638","etag":"d7e4d70caddd9a4dd50536f2a5885877","kichThuoc":202458203,"giay":2116,"goc":1796478842131,"tron":true,"noiDung":"84be80e6b010a8a4"},
       "parts": [
         {"t":5.1,"den":80.83,"ten":"Phần 1 · Chào bạn · MOOC 1 · Slide 1: gọi lại một từ khoá"},
         {"t":80.83,"den":228.28,"ten":"Phần 1 · Slide 2: ba câu hỏi phản tư"},
@@ -344,7 +344,7 @@
         {"t":2102.4,"vi":"Giờ bạn thử đọc một bài báo theo thứ tự bốn bước, rồi làm quiz chương một ngay dưới video nhé."}
       ]
     },
-    "ssl101c-1-0b-slides-loai-thong-tin-tim-danh-gia-nguon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-02-loai-thong-tin-tron-bd17d510.mp4","durationSec":1901.1,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-1-0b-slides-loai-thong-tin-tim-danh-gia-nguon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-02-loai-thong-tin-tron-bd17d510.mp4","durationSec":1901.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"636bbeb7c743989c","etag":"fd80584fc0e4bccdf2a52842073ea158","kichThuoc":179851145,"giay":1901,"goc":1796479300076,"tron":true,"noiDung":"05c1763d8535266f"},
       "parts": [
         {"t":5.1,"den":100.78,"ten":"Phần 1 · Chào bạn · bài 1.0b"},
         {"t":100.78,"den":229.91,"ten":"Phần 1 · Slide 29: giáo trình · Slide 30: tài liệu môn học"},
@@ -661,7 +661,7 @@
         {"t":1887.45,"vi":"Giờ bạn đổi tên năm tệp gần nhất theo đúng khuôn, rồi làm quiz chương một ngay dưới video nhé."}
       ]
     },
-    "ssl101c-1-0c-slides-quan-ly-thong-tin-trich-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/05-liem-chinh-tranh-dao-van/05-01-thu-muc-tron-44ce0470.mp4","durationSec":1749.82,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-1-0c-slides-quan-ly-thong-tin-trich-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/05-liem-chinh-tranh-dao-van/05-01-thu-muc-tron-44ce0470.mp4","durationSec":1749.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"271bce249715e584","etag":"f8ec9d30caa6d57d1c604d2a730db142","kichThuoc":158839540,"giay":1750,"goc":1796568880172,"tron":true,"noiDung":"71efe545227276cc"},
       "parts": [
         {"t":5.1,"den":86.35,"ten":"Phần 1 · Chào bạn · mở Chương 5 · Slide 56: mục tiêu 3.3b"},
         {"t":86.35,"den":187.64,"ten":"Phần 1 · Slide 57: bốn chữ C · Bổ sung: dựng cây thư mục"},
@@ -960,7 +960,7 @@
         {"t":1737.36,"vi":"Giờ mở một bài cũ của bạn và soát theo sáu mục của slide bảy mươi sáu nhé."}
       ]
     },
-    "ssl101c-1-0d-slides-trich-dan-ban-quyen-danh-tinh-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/05-liem-chinh-tranh-dao-van/05-02-trich-dan-tron-6f88fa9d.mp4","durationSec":1604.22,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-1-0d-slides-trich-dan-ban-quyen-danh-tinh-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/05-liem-chinh-tranh-dao-van/05-02-trich-dan-tron-6f88fa9d.mp4","durationSec":1604.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d41961736bf43e92","etag":"2a537964e324d4c614ecf2c1d899f85f","kichThuoc":151211018,"giay":1604,"goc":1796482930272,"tron":true,"noiDung":"c734d7286a65613e"},
       "parts": [
         {"t":5.1,"den":117.43,"ten":"Phần 1 · Chào bạn · bài 1.0d · Slide 83: mục tiêu 4.3a"},
         {"t":117.43,"den":198.53,"ten":"Phần 1 · Slide 85: trích ngắn · Slide 86: trích dài"},
@@ -1245,7 +1245,7 @@
         {"t":1592.09,"vi":"Giờ tra tên mình trong cửa sổ ẩn danh, rồi làm quiz chương năm nhé."}
       ]
     },
-    "ssl101c-1-1-tim-danh-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-02-loai-thong-tin-tron-bd17d510.mp4","durationSec":1901.1,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-1-1-tim-danh-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-02-loai-thong-tin-tron-bd17d510.mp4","durationSec":1901.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"636bbeb7c743989c","etag":"fd80584fc0e4bccdf2a52842073ea158","kichThuoc":179851145,"giay":1901,"goc":1796479300076,"tron":true,"noiDung":"05c1763d8535266f"},
       "parts": [
         {"t":5.1,"den":100.78,"ten":"Phần 1 · Chào bạn · bài 1.0b"},
         {"t":100.78,"den":229.91,"ten":"Phần 1 · Slide 29: giáo trình · Slide 30: tài liệu môn học"},
@@ -1562,7 +1562,7 @@
         {"t":1887.45,"vi":"Giờ bạn đổi tên năm tệp gần nhất theo đúng khuôn, rồi làm quiz chương một ngay dưới video nhé."}
       ]
     },
-    "ssl101c-1-2-quan-ly-trich-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-02-loai-thong-tin-tron-bd17d510.mp4","durationSec":1901.1,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-1-2-quan-ly-trich-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/01-thong-tin-ky-nang-so/01-02-loai-thong-tin-tron-bd17d510.mp4","durationSec":1901.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"636bbeb7c743989c","etag":"fd80584fc0e4bccdf2a52842073ea158","kichThuoc":179851145,"giay":1901,"goc":1796479300076,"tron":true,"noiDung":"05c1763d8535266f"},
       "parts": [
         {"t":5.1,"den":100.78,"ten":"Phần 1 · Chào bạn · bài 1.0b"},
         {"t":100.78,"den":229.91,"ten":"Phần 1 · Slide 29: giáo trình · Slide 30: tài liệu môn học"},
@@ -1879,7 +1879,7 @@
         {"t":1887.45,"vi":"Giờ bạn đổi tên năm tệp gần nhất theo đúng khuôn, rồi làm quiz chương một ngay dưới video nhé."}
       ]
     },
-    "ssl101c-2-0a-slides-loai-van-de-nhiem-vu-mo-ta-phan-tich-polya": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-01-loai-van-de-tron-b292d18d.mp4","durationSec":1816.13,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-2-0a-slides-loai-van-de-nhiem-vu-mo-ta-phan-tich-polya": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-01-loai-van-de-tron-b292d18d.mp4","durationSec":1816.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d948b0bc1302a95e","etag":"b6ebc0a56d31cd14d706dd9ab0547a54","kichThuoc":167420532,"giay":1816,"goc":1796479634087,"tron":true,"noiDung":"d904da70144650f6"},
       "parts": [
         {"t":5.1,"den":115.03,"ten":"Phần 1 · Chào bạn · Chương 2 · Slide 1: bìa MOOC 2"},
         {"t":115.03,"den":236.57,"ten":"Phần 1 · Slide 3: vấn đề là gì · Slide 4: vấn đề nhẹ kiến thức"},
@@ -2182,7 +2182,7 @@
         {"t":1800.91,"vi":"Giờ bạn chọn một bài tập đang bí, chạy đủ bốn bước Pólya, nhớ bước nhìn lại, rồi làm quiz chương hai nhé."}
       ]
     },
-    "ssl101c-2-0b-slides-mo-hinh-hieu-van-de-bat-dau-tu-cai-da-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-02-mo-hinh-tron-251bb329.mp4","durationSec":1762.43,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-2-0b-slides-mo-hinh-hieu-van-de-bat-dau-tu-cai-da-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-02-mo-hinh-tron-251bb329.mp4","durationSec":1762.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"11db8244189e222f","etag":"208ac6fc45beca80ab9a742fb6340c17","kichThuoc":173500982,"giay":1762,"goc":1796479941289,"tron":true,"noiDung":"e4e229bc4a37da0a"},
       "parts": [
         {"t":5.1,"den":106.98,"ten":"Phần 1 · Chào bạn · slide 26–31 · Slide 26: Dewey — năm bước"},
         {"t":106.98,"den":209.16,"ten":"Phần 1 · Slide 27: design thinking — bốn cái tên"},
@@ -2472,7 +2472,7 @@
         {"t":1746.78,"vi":"Giờ bạn chọn một bài đang bí, liệt kê mọi công cụ môn đó đã dạy, thử từng cái, rồi làm quiz chương hai nhé."}
       ]
     },
-    "ssl101c-2-0c-slides-ca-dac-biet-suy-luan-sang-tao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-03-ca-dac-biet-tron-8d823316.mp4","durationSec":1667.86,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-2-0c-slides-ca-dac-biet-suy-luan-sang-tao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-03-ca-dac-biet-tron-8d823316.mp4","durationSec":1667.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8262195438c2379f","etag":"61dd1e7a0846cf8e81a774fb0ad7ac6e","kichThuoc":158039559,"giay":1668,"goc":1796480479045,"tron":true,"noiDung":"83aac3eb28a4d966"},
       "parts": [
         {"t":5.1,"den":87.05,"ten":"Phần 1 · Chào bạn · slide 52–59"},
         {"t":87.05,"den":202.89,"ten":"Phần 1 · Slide 53: khối Toán, Khoa học & Kỹ thuật"},
@@ -2758,7 +2758,7 @@
         {"t":1652.95,"vi":"Giờ bạn mở từ điển lấy một từ ngẫu nhiên, ép nó vào bài đang bí trong năm phút, rồi làm quiz chương hai nhé."}
       ]
     },
-    "ssl101c-2-0d-slides-danh-gia-truyen-dat-giai-phap-va-lam-viec-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-04-danh-gia-tron-7982e9d4.mp4","durationSec":1428.46,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-2-0d-slides-danh-gia-truyen-dat-giai-phap-va-lam-viec-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-04-danh-gia-tron-7982e9d4.mp4","durationSec":1428.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"baa1ab5451540a28","etag":"9e648268104d414c375baa29f49b7a2e","kichThuoc":135312387,"giay":1428,"goc":1796481102133,"tron":true,"noiDung":"be4c5f2eea972740"},
       "parts": [
         {"t":5.1,"den":90.48,"ten":"Phần 1 · Chào bạn · slide 77–85 · Slide 77: làm ngược lại"},
         {"t":90.48,"den":175.02,"ten":"Phần 1 · Slide 78: tóm tắt chiến lược sáng tạo"},
@@ -2985,7 +2985,7 @@
         {"t":1415.05,"vi":"Giờ bạn làm quiz chương hai ngay dưới video, rồi học tiếp MOOC 2 trên Coursera nhé."}
       ]
     },
-    "ssl101c-2-1-dinh-nghia-van-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-01-loai-van-de-tron-b292d18d.mp4","durationSec":1816.13,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-2-1-dinh-nghia-van-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-01-loai-van-de-tron-b292d18d.mp4","durationSec":1816.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d948b0bc1302a95e","etag":"b6ebc0a56d31cd14d706dd9ab0547a54","kichThuoc":167420532,"giay":1816,"goc":1796479634087,"tron":true,"noiDung":"d904da70144650f6"},
       "parts": [
         {"t":5.1,"den":115.03,"ten":"Phần 1 · Chào bạn · Chương 2 · Slide 1: bìa MOOC 2"},
         {"t":115.03,"den":236.57,"ten":"Phần 1 · Slide 3: vấn đề là gì · Slide 4: vấn đề nhẹ kiến thức"},
@@ -3288,7 +3288,7 @@
         {"t":1800.91,"vi":"Giờ bạn chọn một bài tập đang bí, chạy đủ bốn bước Pólya, nhớ bước nhìn lại, rồi làm quiz chương hai nhé."}
       ]
     },
-    "ssl101c-2-2-sang-tao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-03-ca-dac-biet-tron-8d823316.mp4","durationSec":1667.86,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-2-2-sang-tao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/02-giai-quyet-van-de-sang-tao/02-03-ca-dac-biet-tron-8d823316.mp4","durationSec":1667.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8262195438c2379f","etag":"61dd1e7a0846cf8e81a774fb0ad7ac6e","kichThuoc":158039559,"giay":1668,"goc":1796480479045,"tron":true,"noiDung":"83aac3eb28a4d966"},
       "parts": [
         {"t":5.1,"den":87.05,"ten":"Phần 1 · Chào bạn · slide 52–59"},
         {"t":87.05,"den":202.89,"ten":"Phần 1 · Slide 53: khối Toán, Khoa học & Kỹ thuật"},
@@ -3574,7 +3574,7 @@
         {"t":1652.95,"vi":"Giờ bạn mở từ điển lấy một từ ngẫu nhiên, ép nó vào bài đang bí trong năm phút, rồi làm quiz chương hai nhé."}
       ]
     },
-    "ssl101c-3-0-slides-tu-duy-phan-bien-5w1h-nguy-bien-thien-kien-toulmin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/03-tu-duy-phan-bien/03-01-tu-duy-phan-bien-tron-8cda3632.mp4","durationSec":1926.27,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-3-0-slides-tu-duy-phan-bien-5w1h-nguy-bien-thien-kien-toulmin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/03-tu-duy-phan-bien/03-01-tu-duy-phan-bien-tron-8cda3632.mp4","durationSec":1926.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99d097c586b54cb1","etag":"6b8588d38f410e1287340ca7bdf7521b","kichThuoc":195414946,"giay":1926,"goc":1796481669092,"tron":true,"noiDung":"2bd2d8d07046a1f0"},
       "parts": [
         {"t":5.1,"den":119.3,"ten":"Phần 1 · Chào bạn · Chương 3 · Slide 1: bìa MOOC 3"},
         {"t":119.3,"den":236.05,"ten":"Phần 1 · Slide 3: bảy chuẩn đầu ra"},
@@ -3902,7 +3902,7 @@
         {"t":1913.51,"vi":"Giờ bạn viết một đoạn Toulmin cho ca Mohammed, rồi làm quiz chương ba nhé."}
       ]
     },
-    "ssl101c-3-1-lap-luan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/03-tu-duy-phan-bien/03-01-tu-duy-phan-bien-tron-8cda3632.mp4","durationSec":1926.27,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-3-1-lap-luan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/03-tu-duy-phan-bien/03-01-tu-duy-phan-bien-tron-8cda3632.mp4","durationSec":1926.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99d097c586b54cb1","etag":"6b8588d38f410e1287340ca7bdf7521b","kichThuoc":195414946,"giay":1926,"goc":1796481669092,"tron":true,"noiDung":"2bd2d8d07046a1f0"},
       "parts": [
         {"t":5.1,"den":119.3,"ten":"Phần 1 · Chào bạn · Chương 3 · Slide 1: bìa MOOC 3"},
         {"t":119.3,"den":236.05,"ten":"Phần 1 · Slide 3: bảy chuẩn đầu ra"},
@@ -4230,7 +4230,7 @@
         {"t":1913.51,"vi":"Giờ bạn viết một đoạn Toulmin cho ca Mohammed, rồi làm quiz chương ba nhé."}
       ]
     },
-    "ssl101c-3-2-thien-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/03-tu-duy-phan-bien/03-01-tu-duy-phan-bien-tron-8cda3632.mp4","durationSec":1926.27,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-3-2-thien-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/03-tu-duy-phan-bien/03-01-tu-duy-phan-bien-tron-8cda3632.mp4","durationSec":1926.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99d097c586b54cb1","etag":"6b8588d38f410e1287340ca7bdf7521b","kichThuoc":195414946,"giay":1926,"goc":1796481669092,"tron":true,"noiDung":"2bd2d8d07046a1f0"},
       "parts": [
         {"t":5.1,"den":119.3,"ten":"Phần 1 · Chào bạn · Chương 3 · Slide 1: bìa MOOC 3"},
         {"t":119.3,"den":236.05,"ten":"Phần 1 · Slide 3: bảy chuẩn đầu ra"},
@@ -4558,7 +4558,7 @@
         {"t":1913.51,"vi":"Giờ bạn viết một đoạn Toulmin cho ca Mohammed, rồi làm quiz chương ba nhé."}
       ]
     },
-    "ssl101c-4-0a-slides-tinh-huong-tu-tu-de-cuong-mon-hoc-ghi-chep-dien-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-01-tinh-huong-tu-tu-tron-546a5642.mp4","durationSec":1728.21,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-4-0a-slides-tinh-huong-tu-tu-de-cuong-mon-hoc-ghi-chep-dien-dan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-01-tinh-huong-tu-tu-tron-546a5642.mp4","durationSec":1728.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8ec7d003251873e6","etag":"df8ecabfd87015ec0e8c39f0598375d3","kichThuoc":164463556,"giay":1728,"goc":1796482045858,"tron":true,"noiDung":"d2f2b2a4795f0fad"},
       "parts": [
         {"t":5.1,"den":87.57,"ten":"Phần 1 · Chào bạn · Chương 4 · Slide 1: bìa MOOC 4"},
         {"t":87.57,"den":204.53,"ten":"Phần 1 · Slide 2: bốn phần của MOOC 4 · Slide 3: ba điều rút ra"},
@@ -4843,7 +4843,7 @@
         {"t":1719.04,"vi":"Rồi làm quiz chương bốn nhé."}
       ]
     },
-    "ssl101c-4-0b-slides-de-bai-nghien-cuu-dan-y-mach-lac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-02-de-bai-tron-984f155f.mp4","durationSec":1829.33,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-4-0b-slides-de-bai-nghien-cuu-dan-y-mach-lac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-02-de-bai-tron-984f155f.mp4","durationSec":1829.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"edfbbabc8bb93857","etag":"1e9b07b24eee2f6f6829056562713440","kichThuoc":181039874,"giay":1829,"goc":1796482345427,"tron":true,"noiDung":"6fef88738da82033"},
       "parts": [
         {"t":5.1,"den":82.46,"ten":"Phần 1 · Chào bạn · bài 4.0b · Slide 22: mục tiêu 2.4a"},
         {"t":82.46,"den":179.22,"ten":"Phần 1 · Slide 23: đề xuất và khẳng định"},
@@ -5180,7 +5180,7 @@
         {"t":1812.82,"vi":"Giờ lấy một bài viết của bạn, soát hai lượt: một lượt mạch lạc, một lượt liên kết. Rồi làm quiz chương bốn nhé."}
       ]
     },
-    "ssl101c-4-0c-slides-hoan-thien-bai-viet-va-thuyet-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-03-hoan-thien-tron-edd62e16.mp4","durationSec":1762.18,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-4-0c-slides-hoan-thien-bai-viet-va-thuyet-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-03-hoan-thien-tron-edd62e16.mp4","durationSec":1762.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2872f07b1d174016","etag":"c0014c666a71b548609f09357a72934c","kichThuoc":162578804,"giay":1762,"goc":1797105014998,"tron":true,"noiDung":"c7f0e17b17e436ce"},
       "parts": [
         {"t":5.1,"den":83.96,"ten":"Phần 1 · Chào bạn · bài 4.0c · Slide 44: mục tiêu 4.3a"},
         {"t":83.96,"den":178.33,"ten":"Phần 1 · Slide 45: tóm tắt trau chuốt · Bổ sung: thử ba tiêu đề"},
@@ -5497,7 +5497,7 @@
         {"t":1749.75,"vi":"Giờ ghi sáu con số của dải này vào sổ, rồi làm quiz chương bốn nhé."}
       ]
     },
-    "ssl101c-4-1-giao-tiep-hoc-thuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-01-tinh-huong-tu-tu-tron-546a5642.mp4","durationSec":1728.21,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-4-1-giao-tiep-hoc-thuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-01-tinh-huong-tu-tu-tron-546a5642.mp4","durationSec":1728.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8ec7d003251873e6","etag":"df8ecabfd87015ec0e8c39f0598375d3","kichThuoc":164463556,"giay":1728,"goc":1796482045858,"tron":true,"noiDung":"d2f2b2a4795f0fad"},
       "parts": [
         {"t":5.1,"den":87.57,"ten":"Phần 1 · Chào bạn · Chương 4 · Slide 1: bìa MOOC 4"},
         {"t":87.57,"den":204.53,"ten":"Phần 1 · Slide 2: bốn phần của MOOC 4 · Slide 3: ba điều rút ra"},
@@ -5782,7 +5782,7 @@
         {"t":1719.04,"vi":"Rồi làm quiz chương bốn nhé."}
       ]
     },
-    "ssl101c-4-2-cau-truc-lap-luan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-02-de-bai-tron-984f155f.mp4","durationSec":1829.33,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-4-2-cau-truc-lap-luan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/04-giao-tiep/04-02-de-bai-tron-984f155f.mp4","durationSec":1829.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"edfbbabc8bb93857","etag":"1e9b07b24eee2f6f6829056562713440","kichThuoc":181039874,"giay":1829,"goc":1796482345427,"tron":true,"noiDung":"6fef88738da82033"},
       "parts": [
         {"t":5.1,"den":82.46,"ten":"Phần 1 · Chào bạn · bài 4.0b · Slide 22: mục tiêu 2.4a"},
         {"t":82.46,"den":179.22,"ten":"Phần 1 · Slide 23: đề xuất và khẳng định"},
@@ -6119,7 +6119,7 @@
         {"t":1812.82,"vi":"Giờ lấy một bài viết của bạn, soát hai lượt: một lượt mạch lạc, một lượt liên kết. Rồi làm quiz chương bốn nhé."}
       ]
     },
-    "ssl101c-5-0a-slides-capstone-phat-bieu-van-de-nguyen-nhan-he-qua-doan-boi-canh-smart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/06-capstone/06-01-capstone-tron-f000138f.mp4","durationSec":1834.67,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-5-0a-slides-capstone-phat-bieu-van-de-nguyen-nhan-he-qua-doan-boi-canh-smart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/06-capstone/06-01-capstone-tron-f000138f.mp4","durationSec":1834.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1eb015e145ecd5b0","etag":"f7ac5f755c7895a9039902c62b4c1dc6","kichThuoc":171478524,"giay":1835,"goc":1796483265348,"tron":true,"noiDung":"d301bc01cde9c0d0"},
       "parts": [
         {"t":5.1,"den":109.88,"ten":"Phần 1 · Chào bạn · mở Chương 6 · Slide 1: bìa MOOC 5"},
         {"t":109.88,"den":206.47,"ten":"Phần 1 · Slide 3: bốn luật của khoá · Slide 4: mục tiêu 1.2a"},
@@ -6426,7 +6426,7 @@
         {"t":1821.49,"vi":"Giờ viết thử một mục tiêu SMART cho dự án của bạn, nhớ chữ A là Agreed nhé."}
       ]
     },
-    "ssl101c-5-0b-slides-capstone-ke-hoach-hanh-dong-nguon-luc-de-xuat-storyboard-kich-ban-ghi-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/06-capstone/06-02-ke-hoach-tron-91a84635.mp4","durationSec":1663.23,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-5-0b-slides-capstone-ke-hoach-hanh-dong-nguon-luc-de-xuat-storyboard-kich-ban-ghi-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/06-capstone/06-02-ke-hoach-tron-91a84635.mp4","durationSec":1663.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8e4c533c25b0900e","etag":"85e4894711d2e6414a79c7efd31cca36","kichThuoc":145384806,"giay":1663,"goc":1797105106408,"tron":true,"noiDung":"0b37fa3912f56971"},
       "parts": [
         {"t":5.1,"den":87.41,"ten":"Phần 1 · Chào bạn · mở bài 5.0b"},
         {"t":87.41,"den":193.94,"ten":"Phần 1 · Slide 25: mục tiêu 4.3a"},
@@ -6719,7 +6719,7 @@
         {"t":1651.84,"vi":"Giờ chunk thử một đoạn kịch bản của bạn rồi đọc to lên nhé."}
       ]
     },
-    "ssl101c-5-1-tranh-dao-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/05-liem-chinh-tranh-dao-van/05-01-thu-muc-tron-44ce0470.mp4","durationSec":1749.82,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-5-1-tranh-dao-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/05-liem-chinh-tranh-dao-van/05-01-thu-muc-tron-44ce0470.mp4","durationSec":1749.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"271bce249715e584","etag":"f8ec9d30caa6d57d1c604d2a730db142","kichThuoc":158839540,"giay":1750,"goc":1796568880172,"tron":true,"noiDung":"71efe545227276cc"},
       "parts": [
         {"t":5.1,"den":86.35,"ten":"Phần 1 · Chào bạn · mở Chương 5 · Slide 56: mục tiêu 3.3b"},
         {"t":86.35,"den":187.64,"ten":"Phần 1 · Slide 57: bốn chữ C · Bổ sung: dựng cây thư mục"},
@@ -7018,7 +7018,7 @@
         {"t":1737.36,"vi":"Giờ mở một bài cũ của bạn và soát theo sáu mục của slide bảy mươi sáu nhé."}
       ]
     },
-    "ssl101c-6-1-capstone": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/06-capstone/06-01-capstone-tron-f000138f.mp4","durationSec":1834.67,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-6-1-capstone": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/06-capstone/06-01-capstone-tron-f000138f.mp4","durationSec":1834.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1eb015e145ecd5b0","etag":"f7ac5f755c7895a9039902c62b4c1dc6","kichThuoc":171478524,"giay":1835,"goc":1796483265348,"tron":true,"noiDung":"d301bc01cde9c0d0"},
       "parts": [
         {"t":5.1,"den":109.88,"ten":"Phần 1 · Chào bạn · mở Chương 6 · Slide 1: bìa MOOC 5"},
         {"t":109.88,"den":206.47,"ten":"Phần 1 · Slide 3: bốn luật của khoá · Slide 4: mục tiêu 1.2a"},
@@ -7325,7 +7325,7 @@
         {"t":1821.49,"vi":"Giờ viết thử một mục tiêu SMART cho dự án của bạn, nhớ chữ A là Agreed nhé."}
       ]
     },
-    "ssl101c-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10c56076566d17f3","etag":"8812feb5fe015bc499c9f21a1cd9c0a9","kichThuoc":37439785,"giay":546,"goc":1796415055168,"noiDung":"fa6ca9f27fe126f9"},
       "parts": [
         {"t":0,"den":87.11,"ten":"Chào bạn · SSL101c · Đại học không chỉ là trung học khó hơn"},
         {"t":87.11,"den":193.68,"ten":"Bản đồ môn: bốn kỹ năng, liêm chính, capstone"},
@@ -7417,7 +7417,7 @@
         {"t":530.19,"vi":"Giờ bạn vào Coursera, nhận lời mời của lớp và đăng ký đủ năm MOOC, rồi hẵng sang bài đầu tiên của chương một nhé."}
       ]
     },
-    "ssl101c-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10c56076566d17f3","etag":"8812feb5fe015bc499c9f21a1cd9c0a9","kichThuoc":37439785,"giay":546,"goc":1796415055168,"noiDung":"fa6ca9f27fe126f9"},
       "parts": [
         {"t":0,"den":87.11,"ten":"Chào bạn · SSL101c · Đại học không chỉ là trung học khó hơn"},
         {"t":87.11,"den":193.68,"ten":"Bản đồ môn: bốn kỹ năng, liêm chính, capstone"},
@@ -7509,7 +7509,7 @@
         {"t":530.19,"vi":"Giờ bạn vào Coursera, nhận lời mời của lớp và đăng ký đủ năm MOOC, rồi hẵng sang bài đầu tiên của chương một nhé."}
       ]
     },
-    "ssl101c-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10c56076566d17f3","etag":"8812feb5fe015bc499c9f21a1cd9c0a9","kichThuoc":37439785,"giay":546,"goc":1796415055168,"noiDung":"fa6ca9f27fe126f9"},
       "parts": [
         {"t":0,"den":87.11,"ten":"Chào bạn · SSL101c · Đại học không chỉ là trung học khó hơn"},
         {"t":87.11,"den":193.68,"ten":"Bản đồ môn: bốn kỹ năng, liêm chính, capstone"},
@@ -7601,7 +7601,7 @@
         {"t":530.19,"vi":"Giờ bạn vào Coursera, nhận lời mời của lớp và đăng ký đủ năm MOOC, rồi hẵng sang bài đầu tiên của chương một nhé."}
       ]
     },
-    "ssl101c-n1-1-ghi-chep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/07-nang-cao-ghi-chep/07-01-ghi-chep-f1079d8a.mp4","durationSec":270.99,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-n1-1-ghi-chep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/07-nang-cao-ghi-chep/07-01-ghi-chep-f1079d8a.mp4","durationSec":270.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9caddbb72927ffe1","etag":"a28f7cf9ac0789045fd732b23d41b103","kichThuoc":18117852,"giay":276,"goc":1796420053623,"noiDung":"bb42a878c1d74457"},
       "parts": [
         {"t":0,"den":91.46,"ten":"Chào bạn · mở Nâng cao · Vì sao chép slide không đủ"},
         {"t":91.46,"den":176.67,"ten":"Minh hoạ: một trang Cornell · SQ3R: đọc chủ động"},
@@ -7650,7 +7650,7 @@
         {"t":265.26,"vi":"Buổi học tới, thử ghi một trang Cornell nhé."}
       ]
     },
-    "ssl101c-n2-1-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/08-to-chuc-thoi-gian/08-01-thoi-gian-c0a111e6.mp4","durationSec":279.71,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-n2-1-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/08-to-chuc-thoi-gian/08-01-thoi-gian-c0a111e6.mp4","durationSec":279.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79f07ea5504a3f7a","etag":"e8e6d7513a51119defacf3086d0f137b","kichThuoc":19362943,"giay":285,"goc":1796419402120,"noiDung":"31510237c20db299"},
       "parts": [
         {"t":0,"den":104.08,"ten":"Chào bạn · mở Nâng cao 2 · Kỹ năng ẩn: ~100 giờ tự học"},
         {"t":104.08,"den":179.66,"ten":"Minh hoạ: phân loại việc SV · Pomodoro: tập trung sâu"},
@@ -7703,7 +7703,7 @@
         {"t":273.21,"vi":"Tối nay, xếp một lượt Pomodoro cho một việc ở ô hai nhé."}
       ]
     },
-    "ssl101c-n3-1-ai-dao-duc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/09-nang-cao-ai-dao-duc/09-01-ai-dao-duc-0f82b004.mp4","durationSec":288.34,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-n3-1-ai-dao-duc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/09-nang-cao-ai-dao-duc/09-01-ai-dao-duc-0f82b004.mp4","durationSec":288.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9b98b7ad862b5129","etag":"1b3649786dc7811fc7fa76bc67ef4d82","kichThuoc":20394917,"giay":294,"goc":1796419645273,"noiDung":"465f222ed8e99ce8"},
       "parts": [
         {"t":0,"den":103.96,"ten":"Chào bạn · mở Nâng cao 3 (bài cuối) · Thế lưỡng nan hiện đại"},
         {"t":103.96,"den":182.76,"ten":"Hai mối nguy ngoài việc bị bắt · Bài kiểm trung thực"},
@@ -7755,7 +7755,7 @@
         {"t":283.63,"vi":"Chúc bạn vững vàng ở mọi môn phía trước."}
       ]
     },
-    "ssl101c-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh",
+    "ssl101c-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/academic-skills-for-university-success/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-d96ea2df.mp4","durationSec":540.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10c56076566d17f3","etag":"8812feb5fe015bc499c9f21a1cd9c0a9","kichThuoc":37439785,"giay":546,"goc":1796415055168,"noiDung":"fa6ca9f27fe126f9"},
       "parts": [
         {"t":0,"den":87.11,"ten":"Chào bạn · SSL101c · Đại học không chỉ là trung học khó hơn"},
         {"t":87.11,"den":193.68,"ten":"Bản đồ môn: bốn kỹ năng, liêm chính, capstone"},

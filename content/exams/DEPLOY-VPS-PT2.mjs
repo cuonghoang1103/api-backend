@@ -376,13 +376,13 @@ export default {
             code('A)  # trong script deploy, sau khi giai nen\n' +
                  '    ln -sfn /srv/app/chung/.env "$BAN/.env"\n\n' +
                  'B)  # /etc/systemd/system/app.service\n' +
-                 '    EnvironmentFile=/srv/app/chung/.env'),
+                 '    EnvironmentFile=/srv/app/chung/.env') +
             'Both keep configuration outside the artifact. What does B give you that A does not, and when does A win anyway?',
             'Hai cách đưa cấu hình tới một dịch vụ:' +
             code('A)  # trong script deploy, sau khi giai nen\n' +
                  '    ln -sfn /srv/app/chung/.env "$BAN/.env"\n\n' +
                  'B)  # /etc/systemd/system/app.service\n' +
-                 '    EnvironmentFile=/srv/app/chung/.env'),
+                 '    EnvironmentFile=/srv/app/chung/.env') +
             'Cả hai đều giữ cấu hình ra ngoài tạo tác. B cho bạn thứ gì mà A không có, và khi nào A vẫn thắng?',
           ),
           options: [
@@ -471,12 +471,12 @@ export default {
             'Three places a value can be supplied to a containerised application:' +
             code('Dockerfile ARG        --build-arg, chi ton tai luc DUNG anh\n' +
                  'Dockerfile ENV        nuong vao anh, thay duoc luc chay\n' +
-                 'compose environment   cap luc container khoi dong'),
+                 'compose environment   cap luc container khoi dong') +
             'A front-end bundle needs an API URL inlined into its JavaScript, and the backend needs a JWT signing key. Where does each belong, and what is the trap in the answer?',
             'Ba chỗ có thể cấp một giá trị cho một ứng dụng chạy trong container:' +
             code('Dockerfile ARG        --build-arg, chi ton tai luc DUNG anh\n' +
                  'Dockerfile ENV        nuong vao anh, thay duoc luc chay\n' +
-                 'compose environment   cap luc container khoi dong'),
+                 'compose environment   cap luc container khoi dong') +
             'Một gói front-end cần một URL API được nhúng thẳng vào JavaScript của nó, còn backend cần một khoá ký JWT. Mỗi thứ thuộc về đâu, và cái bẫy trong câu trả lời là gì?',
           ),
           options: [
@@ -716,11 +716,11 @@ export default {
           prompt: B(
             'A migration file starts with these two lines:' +
             code("SET lock_timeout = '3s';\n" +
-                 'ALTER TABLE lon ADD COLUMN moi text;'),
+                 'ALTER TABLE lon ADD COLUMN moi text;') +
             'A colleague argues the first line is pointless because the <code>ALTER</code> itself is metadata-only and finishes in milliseconds. What is the counter-argument?',
             'Một tệp migration mở đầu bằng hai dòng này:' +
             code("SET lock_timeout = '3s';\n" +
-                 'ALTER TABLE lon ADD COLUMN moi text;'),
+                 'ALTER TABLE lon ADD COLUMN moi text;') +
             'Một đồng nghiệp lập luận rằng dòng đầu là vô ích vì bản thân lệnh <code>ALTER</code> chỉ đụng siêu dữ liệu và xong trong vài mili giây. Lập luận phản bác là gì?',
           ),
           options: [
@@ -755,13 +755,13 @@ export default {
             code('A)  ALTER TABLE t ALTER COLUMN c SET NOT NULL;\n\n' +
                  'B)  ALTER TABLE t ADD CONSTRAINT c_khong_null\n' +
                  '      CHECK (c IS NOT NULL) NOT VALID;\n' +
-                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;'),
+                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;') +
             'Why is B the shape to reach for, and what has to be true before either one is run at all?',
             'Một migration phải làm cho một cột đang có trở thành <code>NOT NULL</code> trên một bảng lớn và đang bận. Hai dạng:' +
             code('A)  ALTER TABLE t ALTER COLUMN c SET NOT NULL;\n\n' +
                  'B)  ALTER TABLE t ADD CONSTRAINT c_khong_null\n' +
                  '      CHECK (c IS NOT NULL) NOT VALID;\n' +
-                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;'),
+                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;') +
             'Vì sao B mới là dạng nên với tới, và điều gì phải đúng TRƯỚC khi chạy bất kỳ dạng nào?',
           ),
           options: [
@@ -924,7 +924,7 @@ export default {
                  '  echo "migration HONG — khong trao, ma cu van dang chay" >&2\n' +
                  '  exit 1\n' +
                  'fi\n\n' +
-                 '<khoi dong ban moi> && <cho san sang> && <chuyen luu luong> && <kiem> && <dung ban cu>'),
+                 '<khoi dong ban moi> && <cho san sang> && <chuyen luu luong> && <kiem> && <dung ban cu>') +
             'What is the <code>timeout 300</code> protecting, given that the migration would eventually finish or fail on its own?',
             'Vị trí của bước migration trong một script deploy:' +
             code('exec 9>/var/lock/trao.lock; flock -w 30 9\n\n' +
@@ -933,7 +933,7 @@ export default {
                  '  echo "migration HONG — khong trao, ma cu van dang chay" >&2\n' +
                  '  exit 1\n' +
                  'fi\n\n' +
-                 '<khoi dong ban moi> && <cho san sang> && <chuyen luu luong> && <kiem> && <dung ban cu>'),
+                 '<khoi dong ban moi> && <cho san sang> && <chuyen luu luong> && <kiem> && <dung ban cu>') +
             '<code>timeout 300</code> đang bảo vệ cái gì, biết rằng đằng nào migration cũng sẽ tự xong hoặc tự hỏng?',
           ),
           options: [

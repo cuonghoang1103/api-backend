@@ -2,7 +2,7 @@
   "courseSlug": "web-foundations",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "wf-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-00-slide-tong-quan-muc-0-d3052041.mp4","durationSec":353.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-00-slide-tong-quan-muc-0-d3052041.mp4","durationSec":353.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d9d2224a24dada28","etag":"5d1dc0a73c1750a88837097527517315","kichThuoc":52269587,"giay":359,"goc":1795264950022,"noiDung":"8a401cdd04cb9aa3"},
       "parts": [
         {"t":0,"den":107.24,"ten":"Bắt đầu từ đâu · Nội dung"},
         {"t":107.24,"den":178.78,"ten":"Client và Server · Frontend · Backend · Full-stack"},
@@ -55,7 +55,7 @@
         {"t":345.36,"vi":"Giờ thì vào bài đầu tiên thôi. Hẹn gặp bạn ở bài 0.1."}
       ]
     },
-    "wf-0-1-gioi-thieu-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-01-khoa-nay-cho-ai-va-lo-trinh-d9d87728.mp4","durationSec":383.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-0-1-gioi-thieu-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-01-khoa-nay-cho-ai-va-lo-trinh-d9d87728.mp4","durationSec":383.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"af0acf4712f5ee69","etag":"c6f8112a857345b3024583c8afde10ff","kichThuoc":25396918,"giay":389,"goc":1795212491675,"noiDung":"86755c3d5f5a6ee0"},
       "parts": [
         {"t":0,"den":93.44,"ten":"Vì sao có khoá này · Lập trình web là gì"},
         {"t":93.44,"den":200.93,"ten":"Vì sao học nền tảng trước · Lộ trình toàn khoá"},
@@ -115,7 +115,7 @@
         {"t":372.51,"vi":"Bài tiếp theo, chúng ta sẽ xem web hoạt động thế nào trong một bức tranh. Hẹn gặp bạn ở bài 0.2."}
       ]
     },
-    "wf-0-2-web-hoat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-02-web-hoat-dong-the-nao-b7fc3fa6.mp4","durationSec":514.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-0-2-web-hoat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-02-web-hoat-dong-the-nao-b7fc3fa6.mp4","durationSec":514.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"25746f52dda0a005","etag":"17d39af743d4c6f047e593da8a584959","kichThuoc":38293280,"giay":520,"goc":1795213100883,"noiDung":"a0cd94c9688fb1cc"},
       "parts": [
         {"t":0,"den":116.05,"ten":"Chuyện gì xảy ra khi bấm Enter · Chặng 1 — Tra DNS"},
         {"t":116.05,"den":214.53,"ten":"Chặng 3 & 4 — Request và response · Request chỉ là văn bản"},
@@ -191,7 +191,7 @@
         {"t":503.99,"vi":"Bài tiếp theo, mình sẽ cài đặt máy của bạn bằng các công cụ miễn phí. Hẹn gặp bạn ở bài 0.3."}
       ]
     },
-    "wf-0-3-cai-dat-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-03-cai-dat-may-e338b41f.mp4","durationSec":538.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-0-3-cai-dat-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-03-cai-dat-may-e338b41f.mp4","durationSec":538.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"00b4f3dd955e8e2f","etag":"a9e0115dd66dff6d380dcb669513f36d","kichThuoc":36599315,"giay":543,"goc":1795213288133,"noiDung":"2e21b985129e8fef"},
       "parts": [
         {"t":0,"den":89.52,"ten":"Bộ đồ nghề của bạn · ① Trình duyệt + DevTools"},
         {"t":89.52,"den":193.36,"ten":"② VS Code + 2 tiện ích · ③ Node.js & npm"},
@@ -277,7 +277,7 @@
         {"t":527.51,"vi":"Bài tiếp theo, mình sẽ nói về cách học khoá này mà không bỏ cuộc. Hẹn gặp bạn ở bài 0.4."}
       ]
     },
-    "wf-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-04-cach-hoc-khong-bo-cuoc-dccd413d.mp4","durationSec":521.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/00-gioi-thieu-nen-tang-cai-dat/00-04-cach-hoc-khong-bo-cuoc-dccd413d.mp4","durationSec":521.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e6da794cf1e02531","etag":"f0d4ab21f1a1c03ec4fa8a2b66380273","kichThuoc":36938251,"giay":527,"goc":1795212163220,"noiDung":"eb9f43809ed6f08d"},
       "parts": [
         {"t":0,"den":86.87,"ten":"Người học xong và người bỏ cuộc"},
         {"t":86.87,"den":185.49,"ten":"Thói quen 2 — Lỗi là chỉ dẫn"},
@@ -360,7 +360,7 @@
         {"t":511.42,"vi":"Chương sau, ta mở bộ đồ nghề, bắt đầu với terminal. Hẹn gặp bạn ở bài 1.1."}
       ]
     },
-    "wf-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-00-slide-tong-quan-chuong-1-02738d08.mp4","durationSec":517.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-00-slide-tong-quan-chuong-1-02738d08.mp4","durationSec":517.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"105d8b8929412f5c","etag":"5b15134a3a2aac38c703c1c4fef4131a","kichThuoc":70382585,"giay":523,"goc":1795265176492,"noiDung":"fb56db1d44ee6d00"},
       "parts": [
         {"t":0,"den":111.26,"ten":"Chương 1 — Bộ công cụ · Nội dung chương"},
         {"t":111.26,"den":186.37,"ten":"Hai mẹo tiết kiệm nửa thời gian gõ"},
@@ -435,7 +435,7 @@
         {"t":507.27,"vi":"Làm xong bốn bài này là bạn nắm chắc bộ công cụ. Hẹn gặp bạn ở bài 1.1, terminal."}
       ]
     },
-    "wf-1-1-terminal": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-01-terminal-7416581b.mp4","durationSec":533.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-1-1-terminal": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-01-terminal-7416581b.mp4","durationSec":533.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"061ff2bde532ec3e","etag":"f009f6679c6ba4c35210c7cd9cbbdf27","kichThuoc":38436432,"giay":539,"goc":1795215792846,"noiDung":"7dc6a9dfa2ede723"},
       "parts": [
         {"t":0,"den":100.13,"ten":"Hai cách làm cùng một việc · Tôi đang ở đâu? pwd và ls"},
         {"t":100.13,"den":224.35,"ten":"Di chuyển: cd, cat, clear · Tạo, chuyển, chép, xoá"},
@@ -513,7 +513,7 @@
         {"t":522.45,"vi":"Bài sau, mình mở VS Code, xưởng làm việc mỗi ngày của bạn. Hẹn gặp bạn ở bài 1.2."}
       ]
     },
-    "wf-1-2-vscode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-02-vs-code-7c2aba6d.mp4","durationSec":572.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-1-2-vscode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-02-vs-code-7c2aba6d.mp4","durationSec":572.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"728263119a102fe7","etag":"d90b3a5d14212c4ae8b58330ec4046d3","kichThuoc":42195432,"giay":577,"goc":1795213816647,"noiDung":"ca2d2d025ba26eb6"},
       "parts": [
         {"t":0,"den":91.26,"ten":"Một xưởng đầy đồ nghề · Mở thư mục, đừng mở file"},
         {"t":91.26,"den":169.11,"ten":"Bốn vùng làm việc"},
@@ -595,7 +595,7 @@
         {"t":561.68,"vi":"Bài sau, mình học Git, cỗ máy thời gian cho code của bạn. Hẹn gặp bạn ở bài 1.3."}
       ]
     },
-    "wf-1-3-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-03-git-co-may-thoi-gian-3ef720fe.mp4","durationSec":583.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-1-3-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-03-git-co-may-thoi-gian-3ef720fe.mp4","durationSec":583.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3f98e3794b780188","etag":"7872c352868ec3804d3c7b5f5cf60125","kichThuoc":46015875,"giay":589,"goc":1795212543491,"noiDung":"b0bef4ac7ea1c683"},
       "parts": [
         {"t":0,"den":120.2,"ten":"Lưu là ghi đè · Ba vùng — mô hình tư duy"},
         {"t":120.2,"den":229.7,"ten":"Commit đầu tiên · Vòng lặp hằng ngày"},
@@ -681,7 +681,7 @@
         {"t":572.75,"vi":"Bài sau, mình đưa repo này lên GitHub, mã của bạn trên đám mây. Hẹn gặp bạn ở bài 1.4."}
       ]
     },
-    "wf-1-4-github": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-04-github-53cb788e.mp4","durationSec":547.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-1-4-github": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-04-github-53cb788e.mp4","durationSec":547.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"51889afe2b3b9690","etag":"1e2a969d503e4b929fbb6db3ebb7f4a7","kichThuoc":43266492,"giay":552,"goc":1795212744480,"noiDung":"1a9296a88d008c82"},
       "parts": [
         {"t":0,"den":117.7,"ten":"Laptop chết, Git mất theo · Từ cần học: remote"},
         {"t":117.7,"den":230.98,"ten":"Lần đầu: nối remote và push"},
@@ -762,7 +762,7 @@
         {"t":534.94,"vi":"Bài sau, mình làm quen với Node và npm để chạy JavaScript và cài thư viện. Hẹn gặp bạn ở bài 1.5."}
       ]
     },
-    "wf-1-5-node-npm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-05-node-va-npm-308e97e6.mp4","durationSec":605.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-1-5-node-npm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/01-bo-cong-cu/01-05-node-va-npm-308e97e6.mp4","durationSec":605.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ba2f3aa5d6e31f50","etag":"8d1694e90e8c3000d0ac94dc4cdf879f","kichThuoc":45040934,"giay":610,"goc":1795214168645,"noiDung":"214a2c71c041d01d"},
       "parts": [
         {"t":0,"den":101.42,"ten":"JavaScript rời trình duyệt · Node chạy file JavaScript"},
         {"t":101.42,"den":235.61,"ten":"package.json: chứng minh thư của dự án"},
@@ -848,7 +848,7 @@
         {"t":594.66,"vi":"Bài sau là bài kiểm tra chương 1, gom lại cả bộ công cụ. Hẹn gặp bạn ở bài 1.6."}
       ]
     },
-    "wf-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-00-slide-tong-quan-chuong-10-5d382101.mp4","durationSec":463.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-00-slide-tong-quan-chuong-10-5d382101.mp4","durationSec":463.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"43eeb1c6bd1dacd2","etag":"fc5a7d49d96fd1275bc5b3f048a978fa","kichThuoc":64657119,"giay":468,"goc":1795222123944,"noiDung":"45237492ce35ecfa"},
       "parts": [
         {"t":0,"den":80.44,"ten":"Chương 10 — Tư duy, gỡ lỗi & Git · Nội dung chương"},
         {"t":80.45,"den":158.52,"ten":"Chia nhỏ — kỹ năng quan trọng nhất"},
@@ -907,7 +907,7 @@
         {"t":454.21,"vi":"Hẹn gặp bạn ở bài 10.1: tư duy như một lập trình viên, chạy thói quen bốn bước trên hai bài toán thật."}
       ]
     },
-    "wf-10-1-think-like-a-programmer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-01-tu-duy-nhu-lap-trinh-vien-54777b27.mp4","durationSec":552.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-10-1-think-like-a-programmer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-01-tu-duy-nhu-lap-trinh-vien-54777b27.mp4","durationSec":552.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1322c0257fee685b","etag":"9cd0853d9987fc1818a276daf62b395f","kichThuoc":38138211,"giay":558,"goc":1795201901542,"noiDung":"d7cae91c0a2bde64"},
       "parts": [
         {"t":0,"den":130.82,"ten":"Mở bài · Lập trình là nghĩ trước, gõ sau"},
         {"t":130.82,"den":255.91,"ten":"Kế hoạch đúng… cho một ca · Dò tay trước khi tin"},
@@ -976,7 +976,7 @@
         {"t":544.12,"vi":"Bài sau, 10.2, mình học cách đọc một thông báo lỗi và vòng lặp gỡ lỗi, thay vì sợ nó."}
       ]
     },
-    "wf-10-2-reading-errors-debugging": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-02-doc-loi-va-go-loi-6a52ff68.mp4","durationSec":575.4,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-10-2-reading-errors-debugging": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-02-doc-loi-va-go-loi-6a52ff68.mp4","durationSec":575.4,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d5d3a10d112ebe11","etag":"d422e3018ebf6a40376a6e2d3e21e57b","kichThuoc":39550554,"giay":581,"goc":1795201976616,"noiDung":"cc048685194c7f5d"},
       "parts": [
         {"t":0,"den":162.65,"ten":"Mở bài · Thông điệp lỗi là manh mối"},
         {"t":162.65,"den":249.86,"ten":"Sáu tên lỗi hay gặp · Lỗi từ mã bất đồng bộ"},
@@ -1042,7 +1042,7 @@
         {"t":565.65,"vi":"Bài sau, 10.3, mình học quy trình Git khi làm nhóm: nhánh, pull request, merge và gỡ xung đột."}
       ]
     },
-    "wf-10-3-git-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-03-quy-trinh-git-7621378d.mp4","durationSec":554.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-10-3-git-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-03-quy-trinh-git-7621378d.mp4","durationSec":554.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"99e59a56b00b37fc","etag":"31ee4ead2ac763c2241059d5f37580a4","kichThuoc":38713345,"giay":560,"goc":1795206849118,"noiDung":"5193b88eb6af5893"},
       "parts": [
         {"t":0,"den":82.55,"ten":"Mở bài · Cách bố trí: origin + hai bản sao"},
         {"t":82.55,"den":208.94,"ten":"Một nhánh cho mỗi thay đổi · Push thẳng bị từ chối"},
@@ -1107,7 +1107,7 @@
         {"t":544.49,"vi":"Bài sau, 10.4, mình học cách tự học sau khi khoá kết thúc: đọc tài liệu, thu nhỏ một lỗi, đặt câu hỏi tốt."}
       ]
     },
-    "wf-10-4-keep-learning": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-04-cach-tiep-tuc-hoc-cb9197c9.mp4","durationSec":567.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-10-4-keep-learning": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-04-cach-tiep-tuc-hoc-cb9197c9.mp4","durationSec":567.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"865ae57f0a31a9ad","etag":"b451ca5b8e3b2598f4bf5b9bd0a1eb56","kichThuoc":43213460,"giay":573,"goc":1795202001365,"noiDung":"7437bbd4226cd062"},
       "parts": [
         {"t":0,"den":133.09,"ten":"Mở bài · Khoá hết; việc học thì không"},
         {"t":133.09,"den":234.3,"ten":"Một lỗi trốn trong chương trình lớn"},
@@ -1171,7 +1171,7 @@
         {"t":556.29,"vi":"Bài sau, 10.5, là bài cuối chương: bức tranh full-stack, gom cả khoá vào một app và đi theo một cú bấm từ đầu tới cuối."}
       ]
     },
-    "wf-10-5-full-stack-picture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-05-buc-tranh-full-stack-1a38dc82.mp4","durationSec":592.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-10-5-full-stack-picture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/10-thinking-debugging/10-05-buc-tranh-full-stack-1a38dc82.mp4","durationSec":592.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ad7228374852e6c1","etag":"d1e34f359df5e3f7a37e0da5c7a6371b","kichThuoc":41655931,"giay":598,"goc":1795207162545,"noiDung":"1e34261210625178"},
       "parts": [
         {"t":0,"den":131.25,"ten":"Mở bài · Một cú bấm, mọi chương"},
         {"t":131.25,"den":265.64,"ten":"Đăng nhập: hai log, một câu chuyện"},
@@ -1236,7 +1236,7 @@
         {"t":579.37,"vi":"Chúc bạn giữ được thói quen bốn bước, đọc lỗi bình tĩnh, và tiếp tục học mỗi ngày. Hẹn gặp bạn ở khoá Node.js. Cảm ơn bạn đã đi cùng cả khoá."}
       ]
     },
-    "wf-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-00-slide-tong-quan-d8071c95.mp4","durationSec":433.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-00-slide-tong-quan-d8071c95.mp4","durationSec":433.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9779cf921ccbd36f","etag":"d2150f50bb5825579e8230147daa8754","kichThuoc":58290836,"giay":438,"goc":1795201686743,"noiDung":"c0a78e6f63b3b7c7"},
       "parts": [
         {"t":0,"den":106.98,"ten":"Chương 11 — JavaScript nâng cao · Nội dung chương"},
         {"t":106.98,"den":206.43,"ten":"Bẫy closure kinh điển — var vs let ⭐"},
@@ -1298,7 +1298,7 @@
         {"t":423.94,"vi":"Giờ thì bắt đầu với bài 11.1: closure, hàm nhớ được nơi nó sinh ra. Hẹn gặp bạn ở đó."}
       ]
     },
-    "wf-11-1-closure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-01-closure-aa56587a.mp4","durationSec":598.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-11-1-closure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-01-closure-aa56587a.mp4","durationSec":598.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f182fc24bae604f0","etag":"1d1583f92ee759e9ac2d5a245ea20a97","kichThuoc":41014924,"giay":604,"goc":1795196942633,"noiDung":"aafd2dfce502366a"},
       "parts": [
         {"t":0,"den":136.8,"ten":"Mở bài · Một hàm nhớ được quá khứ"},
         {"t":136.8,"den":260.17,"ten":"Closure: hàm sống lâu hơn cha nó"},
@@ -1375,7 +1375,7 @@
         {"t":590.28,"vi":"Bài sau, 11.2, mình học về this, một từ khoá làm rối không biết bao nhiêu người."}
       ]
     },
-    "wf-11-2-this": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-02-this-0b2732cb.mp4","durationSec":483.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-11-2-this": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-02-this-0b2732cb.mp4","durationSec":483.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6697381be1b39140","etag":"52459a69019f67c1b44e1cf5d803f45e","kichThuoc":34155246,"giay":489,"goc":1795199062966,"noiDung":"6a9ce53dcc5ef405"},
       "parts": [
         {"t":0,"den":121.19,"ten":"Mở bài · Cùng một hàm, kết quả khác nhau"},
         {"t":121.19,"den":233.94,"ten":"Mất this khi tách method khỏi object"},
@@ -1441,7 +1441,7 @@
         {"t":474.19,"vi":"Bài sau, 11.3, mình học prototype và class, thứ thật sự đứng sau object trong JavaScript."}
       ]
     },
-    "wf-11-3-prototype-class": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-03-prototype-class-5cb67c03.mp4","durationSec":479.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-11-3-prototype-class": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-03-prototype-class-5cb67c03.mp4","durationSec":479.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3855499cd4ba8c22","etag":"3127a91bdca98def12c11722f2b09dda","kichThuoc":33964118,"giay":485,"goc":1795197726961,"noiDung":"723c7d9f7dfc78e2"},
       "parts": [
         {"t":0,"den":138.37,"ten":"Mở bài · Method map nằm ở đâu?"},
         {"t":138.37,"den":250.04,"ten":"Trước class: hàm khởi tạo + prototype"},
@@ -1504,7 +1504,7 @@
         {"t":469.52,"vi":"Bài sau, 11.4, mình học Map, Set và tư duy bất biến, thứ quyết định cách bạn cập nhật state trong React."}
       ]
     },
-    "wf-11-4-map-set-immutable": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-04-map-set-immutable-a0cae849.mp4","durationSec":455.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-11-4-map-set-immutable": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-04-map-set-immutable-a0cae849.mp4","durationSec":455.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6928c542602d8b91","etag":"1b2466e870f402115ce7b0363c5259e5","kichThuoc":32172223,"giay":460,"goc":1795199039329,"noiDung":"c760e703c94580a6"},
       "parts": [
         {"t":0,"den":126.67,"ten":"Mở bài · Sửa một cái mà cả loạt cùng đổi"},
         {"t":126.67,"den":235.8,"ten":"Bất biến với object: thay, đừng sửa · Bất biến với mảng"},
@@ -1563,7 +1563,7 @@
         {"t":445.15,"vi":"Bài cuối chương, 11.5, mình học biểu thức chính quy, hay gọi là regex, chỉ cần bảy ký hiệu là đủ dùng."}
       ]
     },
-    "wf-11-5-regex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-05-regex-3697b88d.mp4","durationSec":529.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-11-5-regex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/11-javascript-nang-cao/11-05-regex-3697b88d.mp4","durationSec":529.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"15fe90708ece3be2","etag":"946ebb90e5571f137c60bd653b7488cf","kichThuoc":35989597,"giay":534,"goc":1795199153835,"noiDung":"b741091c8917c1ad"},
       "parts": [
         {"t":0,"den":135.01,"ten":"Mở bài · Regex là gì?"},
         {"t":135.01,"den":223.92,"ten":"Neo ^ $ — khớp CẢ chuỗi · Nhóm bắt, replace và matchAll"},
@@ -1628,7 +1628,7 @@
         {"t":510.2,"vi":"Vậy là xong Chương 11, JavaScript nâng cao. Giờ bạn đã ĐỌC được JavaScript của người khác: closure, this, prototype, Map, Set và regex. Hẹn gặp bạn ở Chương 12, CSS nâng cao."}
       ]
     },
-    "wf-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-00-slide-tong-quan-chuong-12-41398dea.mp4","durationSec":410.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-00-slide-tong-quan-chuong-12-41398dea.mp4","durationSec":410.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7f9c3422c5cacf85","etag":"03fad63cd932eaad7d75144e558fe9f4","kichThuoc":59238059,"giay":416,"goc":1795207995609,"noiDung":"12f64b589f47f024"},
       "parts": [
         {"t":0,"den":80.51,"ten":"Chương 12 — CSS nâng cao · Nội dung chương"},
         {"t":80.51,"den":163.19,"ten":"Năm giá trị của position · Vì sao z-index 9999 vẫn thua"},
@@ -1695,7 +1695,7 @@
         {"t":402.29,"vi":"Hẹn gặp bạn ở bài 12.1: đặt phần tử chính xác, và quyết định cái nào nằm trên."}
       ]
     },
-    "wf-12-1-position-stacking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-01-position-stacking-1e4b35e8.mp4","durationSec":535.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-12-1-position-stacking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-01-position-stacking-1e4b35e8.mp4","durationSec":535.62,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7f4782e663603ab3","etag":"6c1eae398078ac6cb528c7658a58f607","kichThuoc":39469486,"giay":541,"goc":1795208503503,"noiDung":"f432541190ad2634"},
       "parts": [
         {"t":0,"den":113.04,"ten":"Mở bài · Nó bị header che"},
         {"t":113.04,"den":208.68,"ten":"absolute cần cha có định vị · sticky và bẫy overflow"},
@@ -1762,7 +1762,7 @@
         {"t":526.99,"vi":"Bài sau, 12.2, mình học transition và animation: làm chuyển động mượt mà không giật."}
       ]
     },
-    "wf-12-2-transition-animation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-02-transition-animation-39c8a5ca.mp4","durationSec":480.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-12-2-transition-animation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-02-transition-animation-39c8a5ca.mp4","durationSec":480.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"165f51ec53c371ed","etag":"49eac754e771cbb464502dd85d5f6b0b","kichThuoc":34589440,"giay":486,"goc":1795207530800,"noiDung":"6434467dd37fe0c1"},
       "parts": [
         {"t":0,"den":115.98,"ten":"Mở bài · Chuyển động biết giải thích"},
         {"t":115.98,"den":210.03,"ten":"Vì sao height: auto không animate"},
@@ -1826,7 +1826,7 @@
         {"t":471.32,"vi":"Bài sau, 12.3, mình học cách đặt tên và tổ chức CSS để cả nhóm còn sửa được sau một năm."}
       ]
     },
-    "wf-12-3-css-architecture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-03-css-architecture-97ca1e2e.mp4","durationSec":489.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-12-3-css-architecture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-03-css-architecture-97ca1e2e.mp4","durationSec":489.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f46bb7eb3eea8b3","etag":"58fed8689e0d1f2de2910d893af169e6","kichThuoc":35967031,"giay":495,"goc":1795208430713,"noiDung":"0dab4ad316f3d7bb"},
       "parts": [
         {"t":0,"den":119.4,"ten":"Mở bài · CSS vỡ ở chỗ không ai sửa"},
         {"t":119.4,"den":221.95,"ten":"Công cụ 1 — đặt tên BEM · Công cụ 2 — cascade layer"},
@@ -1889,7 +1889,7 @@
         {"t":479.9,"vi":"Bài sau, 12.4, mình học design token và chế độ sáng tối: đổi cả giao diện chỉ bằng vài biến."}
       ]
     },
-    "wf-12-4-tokens-theming": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-04-tokens-theming-d4de75dc.mp4","durationSec":488.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-12-4-tokens-theming": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/12-css-advanced/12-04-tokens-theming-d4de75dc.mp4","durationSec":488.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6ab8c9767720e927","etag":"0a9d3c52683c83e2e1c559300f082e1e","kichThuoc":37153736,"giay":494,"goc":1795209830609,"noiDung":"1d38eec5cdb56b43"},
       "parts": [
         {"t":0,"den":96.3,"ten":"Mở bài · Một chỗ cho mọi quyết định"},
         {"t":96.3,"den":192.94,"ten":"Ba tầng: nguyên thuỷ, ngữ nghĩa, component"},
@@ -1950,7 +1950,7 @@
         {"t":478.18,"vi":"Chương sau bạn sẽ học kiểm thử: viết code để kiểm code, cho yên tâm sửa mà không sợ vỡ. Hẹn gặp lại."}
       ]
     },
-    "wf-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-00-slide-tong-quan-3de3c2ce.mp4","durationSec":411.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-00-slide-tong-quan-3de3c2ce.mp4","durationSec":411.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8cee05142af2169f","etag":"b80642f65098165c52353726f79adf55","kichThuoc":55243695,"giay":417,"goc":1795206717261,"noiDung":"79eae948779a45aa"},
       "parts": [
         {"t":0,"den":109.75,"ten":"Chương 13 — Kiểm thử · Nội dung chương"},
         {"t":109.75,"den":208.52,"ten":"Tháp ba tầng · Arrange · Act · Assert"},
@@ -2011,7 +2011,7 @@
         {"t":403.99,"vi":"Giờ thì bắt đầu với bài 13.1: kiểm thử để làm gì. Hẹn gặp bạn ở đó."}
       ]
     },
-    "wf-13-1-why-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-01-vi-sao-test-48542b00.mp4","durationSec":576.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-13-1-why-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-01-vi-sao-test-48542b00.mp4","durationSec":576.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2731a9ef89a81cec","etag":"a17927856c4fe180991c420f7d1cc46e","kichThuoc":41129596,"giay":582,"goc":1795207183011,"noiDung":"a5e8f3822e2a6589"},
       "parts": [
         {"t":0,"den":87.81,"ten":"Mở bài · Bạn chỉ kiểm lại được những gì mình nhớ"},
         {"t":87.81,"den":180.14,"ten":"Ví dụ: giỏ hàng có bốn luật"},
@@ -2085,7 +2085,7 @@
         {"t":567.64,"vi":"Bài sau, 13.2, ta biến những trường hợp đó thành code Vitest thật đầu tiên. Hẹn gặp bạn ở đó."}
       ]
     },
-    "wf-13-2-unit-tests": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-02-unit-test-62d3c7ac.mp4","durationSec":511.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-13-2-unit-tests": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-02-unit-test-62d3c7ac.mp4","durationSec":511.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"87b5a9e8683bc698","etag":"0a5ce2c60f4f09fa1fd35ffe154df9f1","kichThuoc":36488532,"giay":517,"goc":1795206077386,"noiDung":"98c9a0af92d43f46"},
       "parts": [
         {"t":0,"den":84.36,"ten":"Mở bài · Cài và chạy Vitest"},
         {"t":84.36,"den":174.73,"ten":"Giải phẫu một test — Arrange · Act · Assert"},
@@ -2152,7 +2152,7 @@
         {"t":501.89,"vi":"Bài sau, 13.3, ta rời các hàm thuần để kiểm giao diện như cách người dùng nhìn thấy. Hẹn gặp bạn ở đó."}
       ]
     },
-    "wf-13-3-testing-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-03-testing-library-03a35ec8.mp4","durationSec":537.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-13-3-testing-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-03-testing-library-03a35ec8.mp4","durationSec":537.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e71b0a16410fed7f","etag":"2952c93c1f8cd0a6632bcd6c7448cc74","kichThuoc":38668953,"giay":543,"goc":1795207807440,"noiDung":"bc8ed02d9f4e4989"},
       "parts": [
         {"t":0,"den":86.06,"ten":"Mở bài · jsdom là gì"},
         {"t":86.06,"den":183.47,"ten":"Component được kiểm — form đăng ký"},
@@ -2219,7 +2219,7 @@
         {"t":526.45,"vi":"Bài sau, bài cuối chương, 13.4, ta giả lập mạng và thời gian, rồi chạy tất cả trong CI. Hẹn gặp bạn ở đó."}
       ]
     },
-    "wf-13-4-mocking-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-04-mocking-ci-cdac17e9.mp4","durationSec":553.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-13-4-mocking-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/13-testing/13-04-mocking-ci-cdac17e9.mp4","durationSec":553.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3a1c5b05e8e802c3","etag":"e8ea846b28dafda6138b3802f04e23b9","kichThuoc":41504196,"giay":559,"goc":1795208829665,"noiDung":"00aa757b76def1e9"},
       "parts": [
         {"t":0,"den":83.94,"ten":"Mở bài · Vì sao không gọi API thật?"},
         {"t":83.94,"den":183.13,"ten":"Viết code test được — tiêm phụ thuộc"},
@@ -2287,7 +2287,7 @@
         {"t":544.23,"vi":"Chúc mừng bạn đã đi hết một chương mà rất nhiều lập trình viên đi làm vẫn còn thiếu. Hẹn gặp bạn ở khoá tiếp theo."}
       ]
     },
-    "wf-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-00-slide-tong-quan-chuong-14-fed3b777.mp4","durationSec":536.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-00-slide-tong-quan-chuong-14-fed3b777.mp4","durationSec":536.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"389efbad69bc39d7","etag":"3edc82d9096217d7664f3fefa912eec8","kichThuoc":73118724,"giay":541,"goc":1795206919544,"noiDung":"f1603a2dddc5ca47"},
       "parts": [
         {"t":0,"den":82.28,"ten":"Chương 14 — Đưa sản phẩm lên mạng · Nội dung chương"},
         {"t":82.28,"den":166.79,"ten":"Dev server và bản build là HAI chương trình"},
@@ -2348,7 +2348,7 @@
         {"t":525.26,"vi":"Hẹn gặp bạn ở bài 14.1: bản dựng production thật ra làm gì, và vì sao file bạn gõ không phải file người dùng tải về."}
       ]
     },
-    "wf-14-1-build": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-01-ban-dung-production-92cc5bec.mp4","durationSec":647.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-14-1-build": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-01-ban-dung-production-92cc5bec.mp4","durationSec":647.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dfd3adee24c27023","etag":"e070647c37be5b3a17a5fa515ea466dd","kichThuoc":42904440,"giay":653,"goc":1795207195696,"noiDung":"a39e5ef12171906d"},
       "parts": [
         {"t":0,"den":95.93,"ten":"Mở bài · File bạn viết ≠ file người dùng tải"},
         {"t":95.93,"den":195.93,"ten":"Dev và production — hai nhóm người khác nhau"},
@@ -2425,7 +2425,7 @@
         {"t":637.65,"vi":"Bài sau, 14.2, mình học về biến môi trường và khoá bí mật: vì sao một khoá để nhầm chỗ lại tốn tiền thật."}
       ]
     },
-    "wf-14-2-env-secrets": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-02-bien-moi-truong-bi-mat-53e115ad.mp4","durationSec":612.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-14-2-env-secrets": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-02-bien-moi-truong-bi-mat-53e115ad.mp4","durationSec":612.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ac00b4ddb8e5d458","etag":"ec4839acb1decbe5b3f9b9db94ac0984","kichThuoc":43124675,"giay":618,"goc":1795207164641,"noiDung":"a944331a48078de9"},
       "parts": [
         {"t":0,"den":92.19,"ten":"Mở bài · Cùng một code, ba nơi khác nhau"},
         {"t":92.19,"den":179.14,"ten":"Vì sao cấu hình nằm trong môi trường"},
@@ -2498,7 +2498,7 @@
         {"t":600.46,"vi":"Bài sau, 14.3, mình đưa thư mục dist lên hosting thật, với tên miền và HTTPS, và gỡ bẫy 404 kinh điển."}
       ]
     },
-    "wf-14-3-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-03-dua-len-hosting-d780c809.mp4","durationSec":606.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-14-3-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-03-dua-len-hosting-d780c809.mp4","durationSec":606.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"db1eaea489c98dd6","etag":"8813ffde6baca4f96592808fef8279a4","kichThuoc":42946229,"giay":612,"goc":1795207452719,"noiDung":"ff5954b5d14276ac"},
       "parts": [
         {"t":0,"den":86.31,"ten":"Mở bài · Deploy nghĩa là gì"},
         {"t":86.31,"den":199.14,"ten":"Deploy gồm bốn bước · Hosting ở đâu"},
@@ -2569,7 +2569,7 @@
         {"t":596.98,"vi":"Bài cuối của khoá, 14.4, mình đo xem trang có thật sự nhanh không, bằng Core Web Vitals và Lighthouse."}
       ]
     },
-    "wf-14-4-performance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-04-do-hieu-nang-af4b4acf.mp4","durationSec":650.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-14-4-performance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/14-ship/14-04-do-hieu-nang-af4b4acf.mp4","durationSec":650.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fff2f470112a46b9","etag":"2d333fe136744d0b0121b7c77957f5f3","kichThuoc":42875722,"giay":655,"goc":1795208204131,"noiDung":"a13e056bf58e1b7b"},
       "parts": [
         {"t":0,"den":86.39,"ten":"Mở bài · Đo thứ người dùng cảm nhận"},
         {"t":86.39,"den":185.3,"ten":"Core Web Vitals — bằng lời đơn giản"},
@@ -2647,7 +2647,7 @@
         {"t":632.83,"vi":"Bước tiếp theo: bấm vào link Code Lab ngay dưới video để luyện đo và sửa hiệu năng, rồi xem các khoá React, Node.js và Next.js ngay trên website này để đi sâu hơn. Hẹn gặp lại bạn ở những khoá sau nhé."}
       ]
     },
-    "wf-15-1-rendering-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-01-tu-html-toi-diem-anh-75b990c3.mp4","durationSec":1026.63,"nguonCau":"srt","nguonPhan":"cau",
+    "wf-15-1-rendering-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-01-tu-html-toi-diem-anh-75b990c3.mp4","durationSec":1026.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b9da9dbbbb20d6d2","etag":"075331311d99d582b208c1bdc73a7d39","kichThuoc":83896344,"giay":1032,"goc":1795580734354,"noiDung":"946bd2b4a35b3b99"},
       "parts": [
         {"t":0,"den":151.58,"ten":"Mở đầu · bài này học gì"},
         {"t":151.58,"den":234.25,"ten":"Bước một, đọc HTML thành cây DOM, cây…"},
@@ -2802,7 +2802,7 @@
         {"t":1017.78,"vi":"Giờ bấm Code Lab dưới video, luyện gom đọc ghi và requestAnimationFrame, rồi sang bài mới nhé."}
       ]
     },
-    "wf-15-2-error-handling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-02-loi-la-mot-phan-cua-thiet-ke-ce91d43d.mp4","durationSec":860.23,"nguonCau":"srt","nguonPhan":"cau",
+    "wf-15-2-error-handling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-02-loi-la-mot-phan-cua-thiet-ke-ce91d43d.mp4","durationSec":860.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"751253e7ebfea401","etag":"95aa8b98d4b74a9c47eaffc74a8c0238","kichThuoc":74141068,"giay":865,"goc":1795580935929,"noiDung":"b5aea5f3f93628a0"},
       "parts": [
         {"t":0,"den":120.45,"ten":"Mở đầu · bài này học gì"},
         {"t":120.45,"den":237.72,"ten":"Bước một: một đối tượng Error mang theo…"},
@@ -2963,7 +2963,7 @@
         {"t":844.19,"vi":"Bài sau, 15.3, mình mở hộp đen của for of và spread: iterable và generator. Giờ bấm Code Lab dưới video, luyện ném, bọc và dọn dẹp lỗi nhé."}
       ]
     },
-    "wf-15-3-iterables-generators": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-03-iterable-va-generator-f3ce5443.mp4","durationSec":849.94,"nguonCau":"srt","nguonPhan":"cau",
+    "wf-15-3-iterables-generators": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-03-iterable-va-generator-f3ce5443.mp4","durationSec":849.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ed7ac58063c31251","etag":"3a585c7e3fae81c4287b0136163cc9d8","kichThuoc":67941056,"giay":855,"goc":1795580966550,"noiDung":"902f9d62eb5b046e"},
       "parts": [
         {"t":0,"den":115.63,"ten":"Mở đầu · bài này học gì"},
         {"t":115.63,"den":203.78,"ten":"Bước một: ai lặp được? Mình cho for…"},
@@ -3102,7 +3102,7 @@
         {"t":842.97,"vi":"Giờ bấm Code Lab dưới video, luyện iterable và generator nhé."}
       ]
     },
-    "wf-15-4-memory-leaks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-04-bo-nho-va-ro-ri-90a8fb8f.mp4","durationSec":751.61,"nguonCau":"srt","nguonPhan":"cau",
+    "wf-15-4-memory-leaks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-04-bo-nho-va-ro-ri-90a8fb8f.mp4","durationSec":751.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f4f22ceaad187fad","etag":"f5bf384bbce0dd354fd8e154a82dbade","kichThuoc":66588861,"giay":757,"goc":1795581421940,"noiDung":"738ee0f5fa158cbc"},
       "parts": [
         {"t":0,"den":118.47,"ten":"Mở đầu · bài này học gì"},
         {"t":118.47,"den":209.79,"ten":"Bước một: khả năng với tới"},
@@ -3225,7 +3225,7 @@
         {"t":739.29,"vi":"Bài sau, 15.5, là bài cuối chương: ngày, giờ và múi giờ. Giờ bấm Code Lab dưới video, luyện tìm và sửa rò rỉ nhé."}
       ]
     },
-    "wf-15-5-dates-timezones": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-05-ngay-gio-va-mui-gio-383e245e.mp4","durationSec":765.35,"nguonCau":"srt","nguonPhan":"cau",
+    "wf-15-5-dates-timezones": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/15-browser-internals/15-05-ngay-gio-va-mui-gio-383e245e.mp4","durationSec":765.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4acaf68f249158db","etag":"e52b249eaf9d2e33553b191727e0629f","kichThuoc":65613082,"giay":771,"goc":1795581680491,"noiDung":"abfcd4fc0b6fe57a"},
       "parts": [
         {"t":0,"den":110.55,"ten":"Mở đầu · bài này học gì"},
         {"t":110.55,"den":217.45,"ten":"Bước một: Date là một con số"},
@@ -3356,7 +3356,7 @@
         {"t":754.91,"vi":"Giờ bấm Code Lab dưới video, luyện parseVN, formatVN và addDays, rồi áp vào dự án của bạn nhé."}
       ]
     },
-    "wf-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-00-slide-tong-quan-chuong-2-38513519.mp4","durationSec":620.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-00-slide-tong-quan-chuong-2-38513519.mp4","durationSec":620.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"51e5b9f6addec93a","etag":"bf9d8d77d18ccf97cda4aa541cbc56be","kichThuoc":82572855,"giay":626,"goc":1795215266152,"noiDung":"a4cd231212706a22"},
       "parts": [
         {"t":0,"den":140.14,"ten":"Chương 2 — HTML · Nội dung chương"},
         {"t":140.14,"den":262.8,"ten":"Bộ khung một trang · Chữ, liên kết, ảnh"},
@@ -3438,7 +3438,7 @@
         {"t":609.44,"vi":"Làm xong bốn bài là bạn nắm chắc HTML. Hẹn gặp bạn ở bài 2.1: HTML là gì."}
       ]
     },
-    "wf-2-1-html-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-01-html-co-ban-d0ac5092.mp4","durationSec":513.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-2-1-html-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-01-html-co-ban-d0ac5092.mp4","durationSec":513.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"703aab5ee0eb98aa","etag":"8cc4aa6fdeae6fcf31463ce058c3ce24","kichThuoc":37544588,"giay":519,"goc":1795214220480,"noiDung":"f393a01340fc856c"},
       "parts": [
         {"t":0,"den":118.19,"ten":"Trình duyệt biết cái nào là cái nào? · Giải phẫu một phần tử"},
         {"t":118.19,"den":257.24,"ten":"Thuộc tính và lồng nhau · Bộ khung của mọi trang"},
@@ -3511,7 +3511,7 @@
         {"t":502.12,"vi":"Bài sau, mình học chữ, liên kết và ảnh, những nội dung bạn viết nhiều nhất. Hẹn gặp bạn ở bài 2.2."}
       ]
     },
-    "wf-2-2-text-links-images": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-02-chu-lien-ket-anh-6018c4b1.mp4","durationSec":576.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-2-2-text-links-images": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-02-chu-lien-ket-anh-6018c4b1.mp4","durationSec":576.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ad5bbc3139905b15","etag":"f97d2afa3d98a85d35c5f1c16e95876b","kichThuoc":44520274,"giay":582,"goc":1795213166281,"noiDung":"37a6910b7859cd4c"},
       "parts": [
         {"t":0,"den":125.47,"ten":"Bóc lớp áo của một trang web · Tiêu đề và đoạn văn"},
         {"t":125.47,"den":239.21,"ten":"Danh sách: có thứ tự và không"},
@@ -3590,7 +3590,7 @@
         {"t":565.23,"vi":"Bài sau, mình học cấu trúc ngữ nghĩa, để cả trang có một ý nghĩa thật. Hẹn gặp bạn ở bài 2.3."}
       ]
     },
-    "wf-2-3-semantic-html": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-03-html-ngu-nghia-b8a5b0d5.mp4","durationSec":549.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-2-3-semantic-html": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-03-html-ngu-nghia-b8a5b0d5.mp4","durationSec":549.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"61c79631243b9e93","etag":"a9c92556b0d03aaf2db2c9ec65c1c665","kichThuoc":43151371,"giay":555,"goc":1795214421869,"noiDung":"e5786fbf4f840ded"},
       "parts": [
         {"t":0,"den":103.18,"ten":"Hai trang giống hệt nhau? · div: cái hộp không nhãn"},
         {"t":103.18,"den":178.45,"ten":"Bảy phần tử địa danh"},
@@ -3668,7 +3668,7 @@
         {"t":539.09,"vi":"Bài sau, mình học biểu mẫu, cách web thu thập dữ liệu. Hẹn gặp bạn ở bài 2.4."}
       ]
     },
-    "wf-2-4-forms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-04-bieu-mau-forms-d2624a96.mp4","durationSec":529.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-2-4-forms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-04-bieu-mau-forms-d2624a96.mp4","durationSec":529.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5de915e8f70333ea","etag":"a42ef6aa0b11a529d294450d4417bffb","kichThuoc":39759985,"giay":535,"goc":1795212801722,"noiDung":"ed23de9b2de1959a"},
       "parts": [
         {"t":0,"den":101.48,"ten":"Ở đâu cũng có biểu mẫu"},
         {"t":101.48,"den":217.73,"ten":"label và input luôn đi cặp · Các type input hay dùng"},
@@ -3748,7 +3748,7 @@
         {"t":518.82,"vi":"Bài sau, mình học bảng, đa phương tiện và khả năng tiếp cận. Hẹn gặp bạn ở bài 2.5."}
       ]
     },
-    "wf-2-5-tables-media-a11y": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-05-bang-media-tiep-can-d423dcdd.mp4","durationSec":576.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-2-5-tables-media-a11y": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/02-html/02-05-bang-media-tiep-can-d423dcdd.mp4","durationSec":576.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"13a4fd710f7f3aa7","etag":"4589c9192293f8605cf1686fed5fcfa3","kichThuoc":44421611,"giay":582,"goc":1795213172085,"noiDung":"9add82069a976f38"},
       "parts": [
         {"t":0,"den":123.26,"ten":"Trang đẹp mà khoá cửa · Bảng: hàng, cột, ô"},
         {"t":123.26,"den":244.45,"ten":"Máy đọc bảng · đừng dàn trang bằng bảng · Video và âm thanh"},
@@ -3828,7 +3828,7 @@
         {"t":564.07,"vi":"Vậy là xong phần HTML. Bài sau là bài kiểm tra Chương 2, rồi mình sang Chương 3: CSS."}
       ]
     },
-    "wf-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-00-slide-tong-quan-chuong-3-e9c99d75.mp4","durationSec":709.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-00-slide-tong-quan-chuong-3-e9c99d75.mp4","durationSec":709.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"31fca63afc8d4720","etag":"e9c47dafc21ce0ed75b54f026bd26be3","kichThuoc":96486970,"giay":714,"goc":1795215355690,"noiDung":"0e008671e9cc437c"},
       "parts": [
         {"t":0,"den":87.94,"ten":"Chương 3 — CSS & responsive · Nội dung chương"},
         {"t":87.94,"den":181.27,"ten":"Ba cách gắn CSS · Bộ chọn — bốn loại dùng nhiều nhất"},
@@ -3930,7 +3930,7 @@
         {"t":698.33,"vi":"Làm xong năm bài là bạn dàn được một trang thật. Hẹn gặp bạn ở bài 3.1: CSS căn bản."}
       ]
     },
-    "wf-3-1-css-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-01-css-can-ban-7c0723c4.mp4","durationSec":567.05,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-1-css-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-01-css-can-ban-7c0723c4.mp4","durationSec":567.05,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"42152b2f418e4254","etag":"667ebbe973220b6ea327b6384a7148be","kichThuoc":46040287,"giay":572,"goc":1795214471592,"noiDung":"df207d2015a0dbf0"},
       "parts": [
         {"t":0,"den":133.98,"ten":"Một HTML, ba bộ áo · Ba cách gắn CSS"},
         {"t":133.98,"den":277.57,"ten":"Hình dạng một quy tắc · Ba bộ chọn dùng hằng ngày"},
@@ -4012,7 +4012,7 @@
         {"t":556.11,"vi":"Bài sau, mình học box model: mọi phần tử là một cái hộp. Hẹn gặp bạn ở bài 3.2."}
       ]
     },
-    "wf-3-2-box-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-02-box-model-bbb5191c.mp4","durationSec":499.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-2-box-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-02-box-model-bbb5191c.mp4","durationSec":499.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5ba35e7b17ca5251","etag":"0d9c61d5e083b363a2de7a7914238492","kichThuoc":34567714,"giay":505,"goc":1795222283614,"noiDung":"742a57f2908d1ed9"},
       "parts": [
         {"t":0,"den":94.69,"ten":"300px mà lại rộng 342px? · Bốn lớp của một cái hộp"},
         {"t":94.69,"den":202.96,"ten":"Bốn lớp viết bằng CSS · Cái bẫy: width đo cái gì?"},
@@ -4088,7 +4088,7 @@
         {"t":488.38,"vi":"Bài sau, mình học Flexbox, cách xếp mọi thứ theo hàng hoặc cột. Hẹn gặp bạn ở bài 3.3."}
       ]
     },
-    "wf-3-3-flexbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-03-flexbox-9fb8080e.mp4","durationSec":504.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-3-flexbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-03-flexbox-9fb8080e.mp4","durationSec":504.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4c9c26214d34f538","etag":"b2ce24cef899186aa48be001dbfc85ff","kichThuoc":37193933,"giay":510,"goc":1795213258403,"noiDung":"f2b109a02d0f0827"},
       "parts": [
         {"t":0,"den":85.99,"ten":"Căn giữa một cái hộp — khó thế sao?"},
         {"t":85.99,"den":165.04,"ten":"Hai trục — ý tưởng cốt lõi"},
@@ -4167,7 +4167,7 @@
         {"t":492.79,"vi":"Bài sau, mình học CSS Grid, dàn trang hai chiều với cả hàng và cột. Hẹn gặp bạn ở bài 3.4."}
       ]
     },
-    "wf-3-4-css-grid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-04-css-grid-e41cda85.mp4","durationSec":510.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-4-css-grid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-04-css-grid-e41cda85.mp4","durationSec":510.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"82700afec05b9de6","etag":"47f1771fb3aee4af659a4b920c3be64e","kichThuoc":40095482,"giay":515,"goc":1795214589109,"noiDung":"0541d86cc235d6fb"},
       "parts": [
         {"t":0,"den":100.11,"ten":"Vì sao cần Grid? · Bật lưới: display grid"},
         {"t":100.11,"den":195.47,"ten":"Đơn vị fr: chia phần · repeat() và thanh bên cố định"},
@@ -4242,7 +4242,7 @@
         {"t":498.53,"vi":"Bài sau, mình học thiết kế responsive: một trang, vừa mọi màn hình. Hẹn gặp bạn ở bài 3.5."}
       ]
     },
-    "wf-3-5-responsive": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-05-responsive-33a611fd.mp4","durationSec":558.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-5-responsive": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-05-responsive-33a611fd.mp4","durationSec":558.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9643da5524eaa229","etag":"4c8ddc24122abdbd46b1bb8db8f62cec","kichThuoc":41673367,"giay":564,"goc":1795216035770,"noiDung":"de7df9e55a292cf5"},
       "parts": [
         {"t":0,"den":101.61,"ten":"Một trang, mọi màn hình · Bước 0: thẻ meta viewport"},
         {"t":101.61,"den":202.82,"ten":"Đơn vị tương đối thay cho px · Ảnh không bao giờ tràn"},
@@ -4321,7 +4321,7 @@
         {"t":547.28,"vi":"Bài sau, 3.6, là bài kiểm tra chương ba. Xem lại bài cũ một chút rồi vào làm nhé, hẹn gặp bạn."}
       ]
     },
-    "wf-3-5b-wireframes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-05b-wireframes-2e1900cc.mp4","durationSec":651.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-3-5b-wireframes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/03-css/03-05b-wireframes-2e1900cc.mp4","durationSec":651.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b492c013fb82a863","etag":"d2700a8bd6c805c4c5031af53e5dd4ee","kichThuoc":48847443,"giay":657,"goc":1795306977883,"noiDung":"772a683adff22012"},
       "parts": [
         {"t":0,"den":132.99,"ten":"Mở bài · Cách nhanh nhất để dựng SAI trang"},
         {"t":132.99,"den":243.91,"ten":"Năm từ hay bị lẫn · Vì sao lập trình viên nên vẽ"},
@@ -4394,7 +4394,7 @@
         {"t":641.88,"vi":"Chương sau bạn sẽ bước sang JavaScript, để những cái nút và form bạn vừa vẽ thật sự làm được việc. Hẹn gặp lại."}
       ]
     },
-    "wf-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-00-slide-tong-quan-chuong-4-c9adc5ab.mp4","durationSec":817.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-00-slide-tong-quan-chuong-4-c9adc5ab.mp4","durationSec":817.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ad0e74c1694f0fcd","etag":"0a7da729bd7bec72b90a8a1fae8cc4be","kichThuoc":119647120,"giay":823,"goc":1795217090242,"noiDung":"53a9fa1bb5be253a"},
       "parts": [
         {"t":0,"den":84.34,"ten":"Chương 4 — JavaScript nền tảng · Nội dung chương"},
         {"t":84.33,"den":162.31,"ten":"JavaScript chạy ở đâu? · Biến — cái hộp có dán nhãn"},
@@ -4500,7 +4500,7 @@
         {"t":802.14,"vi":"Trước khi sang bài 4.1: mỗi bài trong chương này đều có bài luyện trên Code Lab, bấm link ngay dưới bài giảng, học xong bài nào luyện bài đó từ dễ đến khó nhé."}
       ]
     },
-    "wf-4-1-variables-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-01-bien-va-kieu-du-lieu-f9b7a09d.mp4","durationSec":609.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-4-1-variables-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-01-bien-va-kieu-du-lieu-f9b7a09d.mp4","durationSec":609.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8ec880e360abbe26","etag":"441946b7f123c5804bcdea1cd3615cf7","kichThuoc":42447219,"giay":615,"goc":1795214903527,"noiDung":"4fe7fe5874f0893c"},
       "parts": [
         {"t":0,"den":113.88,"ten":"Trang web nhớ dữ liệu ở đâu? · Hộp có nhãn: const và let"},
         {"t":113.88,"den":241.24,"ten":"const khoá cái tên, không khoá giá trị"},
@@ -4585,7 +4585,7 @@
         {"t":596.22,"vi":"Trước khi qua bài mới, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các bài về biến và kiểu dữ liệu từ dễ đến khó cho chắc nhé."}
       ]
     },
-    "wf-4-2-conditions-loops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-02-dieu-kien-va-vong-lap-f178b9fa.mp4","durationSec":628.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-4-2-conditions-loops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-02-dieu-kien-va-vong-lap-f178b9fa.mp4","durationSec":628.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"182e64b400c6b9ee","etag":"6816c3f65b8fe91ef7da5c949b0d6170","kichThuoc":44648529,"giay":634,"goc":1795216194963,"noiDung":"ea0feb957a2d333a"},
       "parts": [
         {"t":0,"den":95.54,"ten":"Code biết rẽ nhánh và lặp lại · So sánh và luật ba dấu bằng"},
         {"t":95.54,"den":221.51,"ten":"Toán tử logic: VÀ, HOẶC, KHÔNG · if / else if / else"},
@@ -4674,7 +4674,7 @@
         {"t":615.54,"vi":"Trước khi qua bài mới, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các bài về điều kiện và vòng lặp từ dễ đến khó cho chắc nhé."}
       ]
     },
-    "wf-4-3-functions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-03-ham-functions-7e29a3da.mp4","durationSec":614.66,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-4-3-functions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-03-ham-functions-7e29a3da.mp4","durationSec":614.66,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"796f01e8a16da204","etag":"f6b6b40a5ab6aaa34c321bbb180cebfc","kichThuoc":43001016,"giay":620,"goc":1795214937241,"noiDung":"e55cfc48cf1396ff"},
       "parts": [
         {"t":0,"den":82.41,"ten":"Chép dán ba lần, sửa sót một chỗ · Hàm là một cỗ máy"},
         {"t":82.41,"den":186.15,"ten":"Khai báo và gọi hàm · Gọi hàm: nhảy vào rồi quay về"},
@@ -4763,7 +4763,7 @@
         {"t":602.6,"vi":"Trước khi qua bài mới, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các bài viết hàm từ dễ đến khó cho chắc nhé."}
       ]
     },
-    "wf-4-4-arrays-objects": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-04-mang-va-doi-tuong-6b013bf6.mp4","durationSec":580.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-4-4-arrays-objects": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-04-mang-va-doi-tuong-6b013bf6.mp4","durationSec":580.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"81ecba6891b2274d","etag":"1b8f1195f66c3662f71ce7acbcc362a4","kichThuoc":43690426,"giay":585,"goc":1795214881688,"noiDung":"b59d58367a06cafb"},
       "parts": [
         {"t":0,"den":112.8,"ten":"Dữ liệu thật trông ra sao? · Mảng: dãy ô có chỉ số"},
         {"t":112.8,"den":243.63,"ten":"Băng chuyền: forEach và map · filter lọc, reduce gộp"},
@@ -4842,7 +4842,7 @@
         {"t":570.83,"vi":"Bài sau, 4.5, mình dùng DOM để JavaScript đọc và thay đổi trang web đang hiển thị. Hẹn gặp bạn nhé."}
       ]
     },
-    "wf-4-5-dom-events": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-05-dom-va-su-kien-2cc7791b.mp4","durationSec":641.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-4-5-dom-events": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/04-javascript/04-05-dom-va-su-kien-2cc7791b.mp4","durationSec":641.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0297d1ef940da05a","etag":"900de9086b0bddffa7fc84011bfed907","kichThuoc":53612404,"giay":647,"goc":1795215363148,"noiDung":"ec15387c039fa8b6"},
       "parts": [
         {"t":0,"den":106.97,"ten":"Vì sao bấm nút mà trang đứng im?"},
         {"t":106.97,"den":232.59,"ten":"Tìm phần tử: querySelector"},
@@ -4931,7 +4931,7 @@
         {"t":632.57,"vi":"Luyện tìm phần tử, đổi nội dung và bắt sự kiện từ dễ đến khó, rồi hẵng sang bài mới cho chắc."}
       ]
     },
-    "wf-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-00-slide-tong-quan-chuong-5-46d8c196.mp4","durationSec":695.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-00-slide-tong-quan-chuong-5-46d8c196.mp4","durationSec":695.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ab35d7d0f7acc80d","etag":"d2dbf91c36cc504455f643f33ab7bcaf","kichThuoc":103301558,"giay":701,"goc":1795215177710,"noiDung":"bb1daf57d7e2b6d5"},
       "parts": [
         {"t":0,"den":90.35,"ten":"Chương 5 — JavaScript bất đồng bộ · Nội dung chương"},
         {"t":90.35,"den":198.67,"ten":"JavaScript chỉ có MỘT luồng"},
@@ -5029,7 +5029,7 @@
         {"t":688.96,"vi":"Hẹn gặp bạn ở bài 5.1: Đồng bộ và bất đồng bộ, event loop."}
       ]
     },
-    "wf-5-1-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-01-event-loop-ed90b066.mp4","durationSec":503.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-5-1-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-01-event-loop-ed90b066.mp4","durationSec":503.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9684e59cfde36096","etag":"fef07e9c03bdf8655e1955b41c5ac6c7","kichThuoc":42868442,"giay":509,"goc":1795214718729,"noiDung":"c3606d28b2da69dd"},
       "parts": [
         {"t":0,"den":89.42,"ten":"Chờ máy chủ mà trang không đơ · Đơn luồng: đồng bộ thì chặn"},
         {"t":89.42,"den":187.84,"ten":"Đời thường: quán cà phê một thu ngân · Mô hình: bốn vùng"},
@@ -5101,7 +5101,7 @@
         {"t":491.18,"vi":"Học xong event loop rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện đoán thứ tự in ra từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-5-2-promises": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-02-promise-d39c12d1.mp4","durationSec":548.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-5-2-promises": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-02-promise-d39c12d1.mp4","durationSec":548.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"99541c4dedf8c0a6","etag":"0047cf4626b54b91592aaeb1baba3ebb","kichThuoc":44777294,"giay":554,"goc":1795216944205,"noiDung":"d7c5fa1701bd59e6"},
       "parts": [
         {"t":0,"den":95.06,"ten":"Phiếu hẹn ở quán trà sữa · Ba trạng thái của một Promise"},
         {"t":95.06,"den":181.04,"ten":"then, catch và finally · Nối chuỗi: băng chuyền nhiều trạm"},
@@ -5180,7 +5180,7 @@
         {"t":536.37,"vi":"Học xong Promise rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện then, catch và nối chuỗi từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-5-3-async-await": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-03-async-await-0a9cc2ea.mp4","durationSec":592.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-5-3-async-await": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-03-async-await-0a9cc2ea.mp4","durationSec":592.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"826584c7f7e7dc22","etag":"6490ab61761e6a43d907b24bf2e74acb","kichThuoc":50479878,"giay":597,"goc":1795216103415,"noiDung":"22232ee6c509afa7"},
       "parts": [
         {"t":0,"den":108.63,"ten":"Viết bất đồng bộ như code thường"},
         {"t":108.63,"den":229.15,"ten":"Dịch chuỗi then sang await từng dòng"},
@@ -5257,7 +5257,7 @@
         {"t":577.79,"vi":"Học xong async await rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện viết lại chuỗi then, try catch và Promise.all từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-5-4-fetch-apis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-04-fetch-api-bd719df2.mp4","durationSec":639.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-5-4-fetch-apis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-04-fetch-api-bd719df2.mp4","durationSec":639.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a77080a907861f81","etag":"68f44b5c693dec00907711d0cf387ca4","kichThuoc":53284505,"giay":645,"goc":1795216480031,"noiDung":"da9dc69a6bc17d43"},
       "parts": [
         {"t":0,"den":116.33,"ten":"Dữ liệu nằm trên máy chủ · Bức tranh lớn: một chuyến đi về"},
         {"t":116.33,"den":214.09,"ten":"GET với await: hai lần chờ"},
@@ -5337,7 +5337,7 @@
         {"t":624.82,"vi":"Học xong fetch rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gọi API, kiểm res.ok và dựng danh sách từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-5-5-es-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-05-es-modules-30fa854d.mp4","durationSec":615.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-5-5-es-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/05-js-bat-dong-bo/05-05-es-modules-30fa854d.mp4","durationSec":615.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a74aa620d2e25dfc","etag":"67bfc1aa5a54a5d88bc42724113001c4","kichThuoc":55911767,"giay":620,"goc":1795217394253,"noiDung":"2435c8f42ba5b57f"},
       "parts": [
         {"t":0,"den":104.65,"ten":"Một file ba trăm dòng"},
         {"t":104.65,"den":219.67,"ten":"Xuất có tên: named export · Xuất mặc định: export default"},
@@ -5423,7 +5423,7 @@
         {"t":604.53,"vi":"Luyện tách code thành module, dùng cả kiểu có tên lẫn kiểu mặc định, từ dễ đến khó, rồi hẵng sang bài mới cho chắc."}
       ]
     },
-    "wf-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-00-slide-tong-quan-chuong-6-a93be357.mp4","durationSec":560.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-00-slide-tong-quan-chuong-6-a93be357.mp4","durationSec":560.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f62e881dbdaa8060","etag":"f2dc9788c571d640e13772fa86d08178","kichThuoc":72035446,"giay":566,"goc":1795207251428,"noiDung":"1c253e7cebae61bf"},
       "parts": [
         {"t":0,"den":81.69,"ten":"Chương 6 — HTTP & API · Nội dung chương"},
         {"t":81.69,"den":167.62,"ten":"Một lượt trao đổi HTTP · HTTP method — các động từ"},
@@ -5498,7 +5498,7 @@
         {"t":552.66,"vi":"Hẹn gặp bạn ở bài 6.1: Request và response, hình dạng của HTTP."}
       ]
     },
-    "wf-6-1-request-response": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-01-request-response-504766ba.mp4","durationSec":729.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-6-1-request-response": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-01-request-response-504766ba.mp4","durationSec":729.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8070dc68f456142b","etag":"ca6b1eae2f04351949ab04a9c27274d4","kichThuoc":57955665,"giay":735,"goc":1795201765323,"noiDung":"d77aafc48184a89e"},
       "parts": [
         {"t":0,"den":92.1,"ten":"Một lần bấm Enter · Đời thường: phiếu gọi món"},
         {"t":92.1,"den":177.59,"ten":"Bước 0: giải phẫu một URL"},
@@ -5588,7 +5588,7 @@
         {"t":716.03,"vi":"Học xong request và response rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện đọc và viết HTTP thô từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-6-2-http-methods": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-02-http-methods-7d01b202.mp4","durationSec":654.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-6-2-http-methods": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-02-http-methods-7d01b202.mp4","durationSec":654.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2d56719be540d405","etag":"55bfe30fcedd29d16ce58bd1d0fc6076","kichThuoc":51335652,"giay":660,"goc":1795206187348,"noiDung":"5482d974b017aaf4"},
       "parts": [
         {"t":0,"den":109.6,"ten":"Từ đầu tiên của mọi request · Một địa chỉ, nhiều hành động"},
         {"t":109.6,"den":263.56,"ten":"POST: lần nào cũng tạo · PUT thay thế, PATCH sửa một phần"},
@@ -5670,7 +5670,7 @@
         {"t":642.97,"vi":"Học xong method rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện chọn đúng method từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-6-3-status-codes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-03-status-codes-176dd18f.mp4","durationSec":760.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-6-3-status-codes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-03-status-codes-176dd18f.mp4","durationSec":760.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3cdb2ede47a3b68d","etag":"7b09144829e8969114bbf1e613610215","kichThuoc":63082211,"giay":766,"goc":1795200920251,"noiDung":"7b9a9e3bb2f79e7f"},
       "parts": [
         {"t":0,"den":104.26,"ten":"Ba chữ số quyết định tất cả · Bước 1: chữ số đầu là họ"},
         {"t":104.26,"den":227.53,"ten":"Bước 2: mười bốn mã thật · Bản đồ các mã hay gặp"},
@@ -5756,7 +5756,7 @@
         {"t":748.55,"vi":"Học xong mã trạng thái rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện chọn đúng mã từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-6-4-headers-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-04-headers-json-4b730894.mp4","durationSec":718.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-6-4-headers-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-04-headers-json-4b730894.mp4","durationSec":718.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"eeb2cd156a5c56f6","etag":"9941d6a7017af82a869ce925900937d6","kichThuoc":57681841,"giay":723,"goc":1795202182205,"noiDung":"e6a9013e64c59e88"},
       "parts": [
         {"t":0,"den":109.97,"ten":"Một dòng header bị quên · Bước 1: những header bạn sẽ gặp"},
         {"t":109.97,"den":187.88,"ten":"Bước 2: Content-Type — cách đọc phần thân"},
@@ -5844,7 +5844,7 @@
         {"t":705.92,"vi":"Học xong header và JSON rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-6-5-rest-params-query": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-05-rest-params-query-4408db57.mp4","durationSec":716.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-6-5-rest-params-query": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/06-http-api/06-05-rest-params-query-4408db57.mp4","durationSec":716.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ab841d26371e6a07","etag":"57ef99f541e19ecd9f572252825fa1fd","kichThuoc":62015162,"giay":721,"goc":1795202169284,"noiDung":"0d81b3c739004a57"},
       "parts": [
         {"t":0,"den":129.54,"ten":"Địa chỉ đoán được · Bước 1: tài nguyên là danh từ"},
         {"t":129.54,"den":245.14,"ten":"Bước 2: đường dẫn hay query string?"},
@@ -5925,7 +5925,7 @@
         {"t":703.26,"vi":"Học xong REST rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện thiết kế địa chỉ và đọc query từ dễ đến khó, rồi hẵng sang chương mới cho chắc nhé."}
       ]
     },
-    "wf-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-00-slide-tong-quan-chuong-7-dfc1c0cd.mp4","durationSec":613.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-00-slide-tong-quan-chuong-7-dfc1c0cd.mp4","durationSec":613.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bd2d11c63c0f800f","etag":"7cdb8dfdbb0071b499b87dda664988a6","kichThuoc":76192342,"giay":619,"goc":1795206145406,"noiDung":"8d159e8cfc074efa"},
       "parts": [
         {"t":0,"den":98.18,"ten":"Chương 7 — Xác thực & bảo mật · Nội dung chương"},
         {"t":98.18,"den":196.78,"ten":"Xác thực vs phân quyền · HTTP không nhớ — nên cần cookie"},
@@ -6003,7 +6003,7 @@
         {"t":606.44,"vi":"Hẹn gặp bạn ở bài 7.1: xác thực và phân quyền, trên một app Node thật."}
       ]
     },
-    "wf-7-1-auth-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-01-xac-thuc-phan-quyen-91fdb78b.mp4","durationSec":607.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-7-1-auth-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-01-xac-thuc-phan-quyen-91fdb78b.mp4","durationSec":607.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8839be3597fe6f04","etag":"24df519f475bdbb32a10ba2cfb3bf45b","kichThuoc":40969195,"giay":613,"goc":1795200688121,"noiDung":"e2d5c62583e10e7a"},
       "parts": [
         {"t":0,"den":142.64,"ten":"Mở bài · HTTP quên bạn"},
         {"t":142.64,"den":259.01,"ten":"Bốn cách danh tính đi kèm request · Base64 không phải mã hoá"},
@@ -6077,7 +6077,7 @@
         {"t":595.41,"vi":"Học xong xác thực và phân quyền rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện module 7.1 từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-7-2-cookies-sessions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-02-cookie-va-phien-0a9b1975.mp4","durationSec":605.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-7-2-cookies-sessions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-02-cookie-va-phien-0a9b1975.mp4","durationSec":605.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"80f02eac4db01f8d","etag":"8e6087bb3522e56d9a03746501e4ea51","kichThuoc":43601521,"giay":610,"goc":1795200771887,"noiDung":"cf179b1b49893852"},
       "parts": [
         {"t":0,"den":92.53,"ten":"Mở bài · Luồng của một phiên"},
         {"t":92.53,"den":175.52,"ten":"Đọc Set-Cookie"},
@@ -6149,7 +6149,7 @@
         {"t":592.38,"vi":"Học xong cookie và phiên rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện module 7.2 từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-7-3-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-03-jwt-0fb4d7f7.mp4","durationSec":560.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-7-3-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-03-jwt-0fb4d7f7.mp4","durationSec":560.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1a44d40732c9c849","etag":"d6eb46970d9a6afe461e10d2e744e0a5","kichThuoc":39148988,"giay":565,"goc":1795201775513,"noiDung":"d0c1e16048e76aa3"},
       "parts": [
         {"t":0,"den":107.41,"ten":"Mở bài · Ba phần, hai dấu chấm"},
         {"t":107.41,"den":244.76,"ten":"Ai cũng đọc được · Token được tạo và kiểm thế nào"},
@@ -6212,7 +6212,7 @@
         {"t":548.07,"vi":"Hiểu JWT rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện module 7.3 từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-7-4-passwords": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-04-mat-khau-c4d1d0a4.mp4","durationSec":556.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-7-4-passwords": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-04-mat-khau-c4d1d0a4.mp4","durationSec":556.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a69e3c74456e9f10","etag":"552a64cf4838201dacfa2ff2785108da","kichThuoc":40333357,"giay":561,"goc":1795201743125,"noiDung":"faab47da0d7a4ae8"},
       "parts": [
         {"t":0,"den":94.84,"ten":"Mở bài · Vì sao cột mật khẩu quan trọng"},
         {"t":94.84,"den":184.83,"ten":"Hash không phải mã hoá · Hash thường gục trước bảng tra"},
@@ -6280,7 +6280,7 @@
         {"t":543.64,"vi":"Biết lưu mật khẩu đúng rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện module 7.4 từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-7-5-https-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-05-https-va-cors-fbf82bf0.mp4","durationSec":634.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-7-5-https-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/07-xac-thuc-bao-mat/07-05-https-va-cors-fbf82bf0.mp4","durationSec":634.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b05c0c3cb871a217","etag":"328ffacdc104c66fd64e53fff9e55fcc","kichThuoc":48244716,"giay":640,"goc":1795200879148,"noiDung":"c809fb018c4b242d"},
       "parts": [
         {"t":0,"den":144.25,"ten":"Mở bài · HTTPS thêm gì cho HTTP"},
         {"t":144.25,"den":223.75,"ten":"Chứng chỉ sai thì dừng mọi thứ"},
@@ -6347,7 +6347,7 @@
         {"t":621.79,"vi":"Học xong HTTPS và CORS rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện module 7.5 và cả bộ đề Chương 7 từ dễ đến khó nhé."}
       ]
     },
-    "wf-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-00-slide-tong-quan-chuong-8-72fe07ff.mp4","durationSec":700.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-00-slide-tong-quan-chuong-8-72fe07ff.mp4","durationSec":700.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6dfbe7519bedd409","etag":"3f6bfb769901b961712d3d0a30375181","kichThuoc":81269171,"giay":706,"goc":1795208192253,"noiDung":"f2677e23c5e78237"},
       "parts": [
         {"t":0,"den":100.27,"ten":"Chương 8 — Dữ liệu & SQL · Nội dung chương"},
         {"t":100.27,"den":215.67,"ten":"Vì sao không lưu vào file cho xong"},
@@ -6437,7 +6437,7 @@
         {"t":692.81,"vi":"Hẹn gặp bạn ở bài 8.1: vì sao cần cơ sở dữ liệu, và bên trong nó có gì."}
       ]
     },
-    "wf-8-1-databases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-01-vi-sao-can-co-so-du-lieu-696439c8.mp4","durationSec":718.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-8-1-databases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-01-vi-sao-can-co-so-du-lieu-696439c8.mp4","durationSec":718.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6c2cf75dd21ac8f2","etag":"68073d510e6f76e7570ade9feb7ede7e","kichThuoc":55967858,"giay":724,"goc":1795199533913,"noiDung":"4809a261c4d45a26"},
       "parts": [
         {"t":0,"den":129.09,"ten":"Ôn nhanh và nối sang bài mới · Mảng trong bộ nhớ quên sạch"},
         {"t":129.09,"den":227.17,"ten":"Thí nghiệm: file JSON dưới tải"},
@@ -6523,7 +6523,7 @@
         {"t":701.43,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới bài giảng, làm module 8.1: tự dựng lại ràng buộc, kiểm dữ liệu sai và so sánh file với bảng. Làm xong rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-8-2-select": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-02-select-dat-cau-hoi-326ba839.mp4","durationSec":731.85,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-8-2-select": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-02-select-dat-cau-hoi-326ba839.mp4","durationSec":731.85,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d23f21402ae7de87","etag":"36172328051b68c2137ec7f37bb1e501","kichThuoc":56042458,"giay":737,"goc":1795199562535,"noiDung":"a1e09cdca753d54c"},
       "parts": [
         {"t":0,"den":107.16,"ten":"Ôn nhanh và nối sang bài mới"},
         {"t":107.16,"den":247.44,"ten":"WHERE — lọc dòng · LIKE · IN · BETWEEN"},
@@ -6611,7 +6611,7 @@
         {"t":715.38,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới bài giảng, làm module 8.2: lọc, sắp xếp, gom nhóm và đọc kế hoạch truy vấn. Làm xong rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-8-3-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-03-insert-update-delete-giao-dich-2a6d4368.mp4","durationSec":689.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-8-3-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-03-insert-update-delete-giao-dich-2a6d4368.mp4","durationSec":689.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"abb44266a6f94140","etag":"fd66a2ec345f9166b4e85aaa77087158","kichThuoc":53190554,"giay":695,"goc":1795200935913,"noiDung":"5f1496626cb90567"},
       "parts": [
         {"t":0,"den":83.4,"ten":"Ôn nhanh và nối sang bài mới · Ghi là lúc dữ liệu bị hỏng"},
         {"t":83.4,"den":163.15,"ten":"INSERT · UPDATE · DELETE · RETURNING"},
@@ -6698,7 +6698,7 @@
         {"t":675.38,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới bài giảng, làm module 8.3: ghi an toàn, giao dịch và chặn injection. Làm xong rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-8-4-relationships-joins": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-04-quan-he-va-join-7dafb85d.mp4","durationSec":676.21,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-8-4-relationships-joins": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-04-quan-he-va-join-7dafb85d.mp4","durationSec":676.21,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"93b4c7499374f206","etag":"c67b4a3fa6a73bf88ead6c99c540047c","kichThuoc":53246124,"giay":681,"goc":1795202152737,"noiDung":"37224bc7225aa838"},
       "parts": [
         {"t":0,"den":137.42,"ten":"Ôn nhanh và nối sang bài mới · Mỗi thông tin chỉ lưu một nơi"},
         {"t":137.42,"den":226.72,"ten":"INNER JOIN và LEFT JOIN"},
@@ -6780,7 +6780,7 @@
         {"t":658.86,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới bài giảng, làm module 8.4: tự dựng phép nối, khoá ngoại, bảng nối và phát hiện N cộng một. Làm xong rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-8-5-orm-prisma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-05-orm-voi-prisma-286f6e9f.mp4","durationSec":793.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-8-5-orm-prisma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/08-du-lieu-sql/08-05-orm-voi-prisma-286f6e9f.mp4","durationSec":793.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a09fbb5fd457e793","etag":"62ddf0471495fa9abac707b2fa825dff","kichThuoc":60340459,"giay":798,"goc":1795199891761,"noiDung":"c1cdcef7a8a6185e"},
       "parts": [
         {"t":0,"den":86.79,"ten":"Ôn nhanh và nối sang bài mới"},
         {"t":86.79,"den":241.46,"ten":"ORM làm gì — năm bước · Lược đồ và db push"},
@@ -6872,7 +6872,7 @@
         {"t":775.64,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới bài giảng, làm module 8.5: bộ lọc kiểu Prisma, bộ dựng truy vấn an toàn và phát hiện N cộng một. Làm xong rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "wf-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-00-slide-tong-quan-chuong-9-f2bf2047.mp4","durationSec":328.51,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-00-slide-tong-quan-chuong-9-f2bf2047.mp4","durationSec":328.51,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"df6d6a3d2193fcc8","etag":"35243aa4516676c0ff40c4cb941843b5","kichThuoc":48779087,"giay":334,"goc":1795208377497,"noiDung":"09f06eb07e740692"},
       "parts": [
         {"t":0,"den":71.15,"ten":"Chương 9 — TypeScript cơ bản · Nội dung chương"},
         {"t":71.15,"den":148.72,"ten":"Vì sao thêm một bước biên dịch · Kiểu cơ bản"},
@@ -6915,7 +6915,7 @@
         {"t":320.46,"vi":"Hẹn gặp bạn ở bài 9.1: vì sao dùng TypeScript, và cái lỗi đầu tiên nó chặn được."}
       ]
     },
-    "wf-9-1-why-typescript": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-01-why-typescript-dd0f1039.mp4","durationSec":538.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-9-1-why-typescript": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-01-why-typescript-dd0f1039.mp4","durationSec":538.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fb689c9c0d4d6114","etag":"a4e29cd33919956f4b223adc3aba166a","kichThuoc":41819657,"giay":544,"goc":1795207725750,"noiDung":"1608c21b61c1f20a"},
       "parts": [
         {"t":0,"den":117.77,"ten":"Mở bài · Một con số sai lặng lẽ"},
         {"t":117.77,"den":195.25,"ten":"Bước 2 — cùng đoạn mã, có kiểu"},
@@ -6979,7 +6979,7 @@
         {"t":530.31,"vi":"Bài sau, 9.2, mình học các kiểu cơ bản và cách TypeScript tự suy luận kiểu cho bạn."}
       ]
     },
-    "wf-9-2-basic-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-02-basic-types-2ab1d736.mp4","durationSec":495.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-9-2-basic-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-02-basic-types-2ab1d736.mp4","durationSec":495.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5add7ac7fec7f7d1","etag":"5dfdbba079338332fb20de236fb1a577","kichThuoc":36347293,"giay":501,"goc":1795207045196,"noiDung":"5e0a6e68e93835c1"},
       "parts": [
         {"t":0,"den":105.51,"ten":"Mở bài · TypeScript tự biết kiểu?"},
         {"t":105.5,"den":207.71,"ten":"Bước 2 — suy luận kiểu · Bước 3 — năm lỗi kiểu cơ bản bắt"},
@@ -7039,7 +7039,7 @@
         {"t":487.34,"vi":"Bài sau, 9.3, mình học interface, cách mô tả hình dáng của cả một object."}
       ]
     },
-    "wf-9-3-interfaces": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-03-interfaces-a2953e58.mp4","durationSec":496.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-9-3-interfaces": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-03-interfaces-a2953e58.mp4","durationSec":496.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2ce73648b104e4d4","etag":"e049ad261be22f4c0869b9bb003be397","kichThuoc":36602300,"giay":501,"goc":1795206438882,"noiDung":"624717abd84b5541"},
       "parts": [
         {"t":0,"den":107.31,"ten":"Mở bài · Làm sao mô tả một object?"},
         {"t":107.31,"den":244.7,"ten":"Bước 2 — năm lỗi hình dáng bắt"},
@@ -7095,7 +7095,7 @@
         {"t":489.26,"vi":"Bài sau, 9.4, mình học gắn kiểu cho hàm và nếm thử generic."}
       ]
     },
-    "wf-9-4-functions-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-04-functions-generics-42ea98ed.mp4","durationSec":407.92,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-9-4-functions-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-04-functions-generics-42ea98ed.mp4","durationSec":407.92,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ae9a00a81a0cff28","etag":"6bd4b13c9ab7f990a765fd398f685d85","kichThuoc":31024768,"giay":413,"goc":1795207445126,"noiDung":"525b0c6e17f7af3f"},
       "parts": [
         {"t":0,"den":101.7,"ten":"Mở bài · Generic là gì?"},
         {"t":101.7,"den":229.88,"ten":"Bước 2 — tham số tuỳ chọn & void"},
@@ -7146,7 +7146,7 @@
         {"t":396.82,"vi":"Bài sau, 9.5, bài cuối chương: TypeScript trong một dự án thật, với tsconfig, strict, và kiểm dữ liệu ở ranh giới."}
       ]
     },
-    "wf-9-5-ts-in-practice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-05-ts-in-practice-dbc8c939.mp4","durationSec":457.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "wf-9-5-ts-in-practice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-foundations/09-typescript/09-05-ts-in-practice-dbc8c939.mp4","durationSec":457.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e3430e551202c717","etag":"aadf0d6c6fcf671627b85e1be7d3717f","kichThuoc":32942032,"giay":463,"goc":1795206703807,"noiDung":"f0803ef94202858f"},
       "parts": [
         {"t":0,"den":111.86,"ten":"Mở bài · strict TẮT vs BẬT"},
         {"t":111.86,"den":209.99,"ten":"Bước 2 — dự án: tsconfig, build, chạy"},

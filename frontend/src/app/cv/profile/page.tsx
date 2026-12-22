@@ -27,6 +27,7 @@ import type {
 } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 // ─── Small shared UI ──────────────────────────────────────────────────────
 const inputCls =
@@ -84,6 +85,7 @@ const monthValue = (iso: string | null): string => (iso ? iso.slice(0, 7) : '');
 
 // ─── Page ─────────────────────────────────────────────────────────────────
 export default function CvProfileEditorPage() {
+  useTieuDeTab('Hồ sơ gốc của CV', 'CV master profile');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [profile, setProfile] = useState<CvProfile | null>(null);
@@ -753,7 +755,7 @@ function LangsSection({ profile, onChanged }: { profile: CvProfile; onChanged: (
         <input className={inputCls} value={certName} onChange={(e) => setCertName(e.target.value)} placeholder={dn('Chứng chỉ (IELTS)')} />
         <div className="flex gap-2">
           <input className={inputCls} value={certScore} onChange={(e) => setCertScore(e.target.value)} placeholder={dn('Điểm (7.5)')} />
-          <button className={btnPrimary} onClick={add} disabled={busy}><Plus className="h-4 w-4" /></button>
+          <button className={btnPrimary} onClick={add} disabled={busy} aria-label={dn('Thêm ngoại ngữ')} title={dn('Thêm ngoại ngữ')}><Plus className="h-4 w-4" /></button>
         </div>
       </div>
     </Card>

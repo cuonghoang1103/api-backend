@@ -2,7 +2,7 @@
   "courseSlug": "data-structures-and-algorithms",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "csd201-avl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-08-avl-51720509.mp4","durationSec":488.94,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-avl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-08-avl-51720509.mp4","durationSec":488.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a2fcbac67db6bdb8","etag":"9a882be4bd37b1630f656148d0f63f72","kichThuoc":37053001,"giay":494,"goc":1796120057283,"noiDung":"0c61ad78485569d8"},
       "parts": [
         {"t":0,"den":91.94,"ten":"Chào bạn · CSD201 Bài 4.6 · Bất biến AVL"},
         {"t":91.94,"den":234.75,"ten":"Nhận diện bốn trường hợp · Bản thân phép xoay"},
@@ -70,7 +70,7 @@
         {"t":473.06,"vi":"Giờ bạn kéo xuống dưới video, chèn năm mươi, bốn mươi, ba mươi, bốn mươi lăm, bốn mươi hai vào AVL rỗng, ghi trường hợp và phép xoay mỗi lần, rồi hẵng sang bài bốn chấm bảy: heap dựng bằng tay."}
       ]
     },
-    "csd201-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-01-bang-bam-ham-bam-tron-4dd88afc.mp4","durationSec":1452.25,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-01-bang-bam-ham-bam-tron-4dd88afc.mp4","durationSec":1452.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e2f5a89becfdc916","etag":"39505a9834fefc075a11e5dc985c410f","kichThuoc":178913650,"giay":1452,"goc":1796243497250,"tron":true,"noiDung":"7349d5525d114865"},
       "parts": [
         {"t":5.1,"den":86.4,"ten":"Phần 1 · Chào bạn · CSD201 Bài 7.A (1/4)"},
         {"t":86.4,"den":203,"ten":"Phần 1 · Slide 3: vì sao cần băm"},
@@ -294,7 +294,7 @@
         {"t":1430.78,"vi":"Giờ bạn kéo xuống dưới video, gõ lại việc chèn tám mươi chín, mười tám, bốn mươi chín, năm mươi tám, sáu mươi chín bằng cả hai kiểu dò, rồi hẵng sang bài sau: dây chuyền, băm gộp, bucket và xóa."}
       ]
     },
-    "csd201-bang-tra-do-phuc-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-03-bang-tra-do-phuc-tap-7f08097e.mp4","durationSec":521.65,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-bang-tra-do-phuc-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-03-bang-tra-do-phuc-tap-7f08097e.mp4","durationSec":521.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83c031a85f034685","etag":"5ad05dc473b169a19c7759b17502e1bd","kichThuoc":42094612,"giay":527,"goc":1796142337217,"noiDung":"7ce0996ea5351a72"},
       "parts": [
         {"t":0,"den":98.59,"ten":"Chào bạn · CSD201 Ôn thi 9.3 · Bảng tra cấu trúc dữ liệu"},
         {"t":98.59,"den":184.49,"ten":"Bảng tra thuật toán đồ thị · Mười hai bẫy — bẫy 1 đến 4"},
@@ -384,7 +384,7 @@
         {"t":512.05,"vi":"Giờ bạn kéo xuống dưới video, in bảng tra ra và tự chép lại mười hai cái bẫy, rồi hẵng làm đề thi thực hành."}
       ]
     },
-    "csd201-bfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-08-bfs-4e484663.mp4","durationSec":527.5,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-bfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-08-bfs-4e484663.mp4","durationSec":527.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c276646568b23349","etag":"15f812d5a20744e93e38400b79d50a30","kichThuoc":47490154,"giay":533,"goc":1796139419809,"noiDung":"be6606c92324931a"},
       "parts": [
         {"t":0,"den":140.39,"ten":"Chào bạn · CSD201 Bài 5.4 · Ý tưởng: sóng lan từng tầng"},
         {"t":140.39,"den":231.1,"ten":"Chạy tay BFS từ A · Chạy thật: khoảng cách và đường đi"},
@@ -456,7 +456,7 @@
         {"t":511.36,"vi":"Giờ bạn kéo xuống dưới video, chạy tay BFS từ đỉnh C trên đồ thị sáu đỉnh, ghi hàng đợi và khoảng cách từng bước, rồi hẵng sang bài sau: Dijkstra, đường đi ngắn nhất khi cạnh có trọng số."}
       ]
     },
-    "csd201-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-03-do-phuc-tap-thoi-gian-chay-tron-29c5140d.mp4","durationSec":1710.81,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-03-do-phuc-tap-thoi-gian-chay-tron-29c5140d.mp4","durationSec":1710.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f3030f9a190630c9","etag":"437859baaf0ebdbc3cddf72d02b62096","kichThuoc":218003611,"giay":1711,"goc":1796126982029,"tron":true,"noiDung":"0640a50b64db1903"},
       "parts": [
         {"t":5.1,"den":134.39,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.C"},
         {"t":134.39,"den":228.58,"ten":"Phần 1 · Slide 4: thế nào là thuật toán tốt"},
@@ -721,7 +721,7 @@
         {"t":1690.25,"vi":"Giờ bạn kéo xuống dưới video, tự chứng minh ba n cộng bảy là O n bằng cách chọn c và n không, rồi hẵng sang bài 0.D: các quy tắc của Big-O, cùng Omega và Theta."}
       ]
     },
-    "csd201-bst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-02-cai-dat-cay-va-bst-tron-8c7b882c.mp4","durationSec":2492.35,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-bst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-02-cai-dat-cay-va-bst-tron-8c7b882c.mp4","durationSec":2492.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d0e9d6ad73579464","etag":"e6a9ca3e6b6036277b71bcc492cb8fbb","kichThuoc":255470639,"giay":2492,"goc":1796237037334,"tron":true,"noiDung":"96c96d935b4244d3"},
       "parts": [
         {"t":5.1,"den":147.54,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.B (1/4)"},
         {"t":147.54,"den":252.7,"ten":"Phần 1 · Slide 19: cài đặt bằng nút liên kết"},
@@ -1018,7 +1018,7 @@
         {"t":2471.49,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Node và BSTree với insert, search, ba phép duyệt và hai cách xoá mà không nhìn lời giải, rồi hẵng sang bài tiếp: cây cân bằng và AVL."}
       ]
     },
-    "csd201-bst-chen-xoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-07-bst-chen-xoa-9abc3bd3.mp4","durationSec":424.55,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-bst-chen-xoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-07-bst-chen-xoa-9abc3bd3.mp4","durationSec":424.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"77ec410350c0a38b","etag":"2ef98467f329c59eecffcb96f384896f","kichThuoc":33346203,"giay":430,"goc":1796116893081,"noiDung":"4532f6fb55e24c11"},
       "parts": [
         {"t":0,"den":101.6,"ten":"Chào bạn · CSD201 Bài 4.5 · Chèn — luôn hạ cánh ở một lá"},
         {"t":101.6,"den":237.66,"ten":"Xoá — ba trường hợp · Ví dụ có lời giải: xoá 30"},
@@ -1079,7 +1079,7 @@
         {"t":406.33,"vi":"Giờ bạn kéo xuống dưới video, chèn năm mươi, ba mươi, bảy mươi, hai mươi, bốn mươi, sáu mươi, tám mươi, rồi xoá năm mươi, hai mươi và bảy mươi, vẽ cây sau mỗi lần xoá, rồi hẵng sang bài bốn chấm sáu: AVL."}
       ]
     },
-    "csd201-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-09-cai-java-tron-908afcf1.mp4","durationSec":879.87,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-09-cai-java-tron-908afcf1.mp4","durationSec":879.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8ba404374b6edb30","etag":"c5abe604857014c0f64a0cda9da889ff","kichThuoc":73013063,"giay":880,"goc":1796127545332,"tron":true,"noiDung":"04491075f574b57b"},
       "parts": [
         {"t":5.1,"den":88.77,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.4 (1/2) · Cần gì để chạy Java"},
         {"t":88.77,"den":186.98,"ten":"Phần 1 · Cài JDK và IDE, kiểm tra · Chương trình đầu tiên: HelloCsd"},
@@ -1223,7 +1223,7 @@
         {"t":858.09,"vi":"Giờ bạn kéo xuống dưới video, tự vẽ hộp và mũi tên cho ba dòng code mà bạn đoán, rồi chạy thật để kiểm. Xong là sang Chương một: danh sách và danh sách liên kết, nơi mũi tên là nhân vật chính."}
       ]
     },
-    "csd201-cay-can-bang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/09-nang-cao-ngoai-giao-trinh/09-01-cay-can-bang-6bccc442.mp4","durationSec":725.78,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cay-can-bang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/09-nang-cao-ngoai-giao-trinh/09-01-cay-can-bang-6bccc442.mp4","durationSec":725.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"671cb4574468871a","etag":"2b042a59c4da33553dc53ab2df799aeb","kichThuoc":59057579,"giay":731,"goc":1796149981721,"noiDung":"5d7a96f0253394c2"},
       "parts": [
         {"t":0,"den":112.12,"ten":"Chào bạn · CSD201 Nâng cao A.1"},
         {"t":112.12,"den":207.82,"ten":"Ba luật mua được gì: chiều cao tối đa gấp đôi"},
@@ -1331,7 +1331,7 @@
         {"t":709.49,"vi":"Giờ bạn kéo xuống dưới video, tự chèn bốn mươi mốt, ba mươi tám, ba mươi mốt, mười hai, mười chín, tám vào cây đỏ-đen và tô màu từng bước, rồi hẵng sang bài sau: Union-Find và phân tích khấu hao."}
       ]
     },
-    "csd201-cay-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-01-cay-tron-a9ef5d65.mp4","durationSec":1618.73,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cay-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-01-cay-tron-a9ef5d65.mp4","durationSec":1618.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"240f558ee4d3f6df","etag":"38f85f490fca34279cf32900abbdb273","kichThuoc":184437003,"giay":1619,"goc":1796129593906,"tron":true,"noiDung":"14739a209edcc8a3"},
       "parts": [
         {"t":5.1,"den":139.73,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.A (1/2) · Slide 3: cây là gì"},
         {"t":139.73,"den":248.73,"ten":"Phần 1 · Slide 4: thuật ngữ — gốc, lá, mức, chiều cao"},
@@ -1533,7 +1533,7 @@
         {"t":1590.58,"vi":"Giờ bạn kéo xuống dưới video, dựng cây từ inorder bốn, hai, năm, một, ba và preorder một, hai, bốn, năm, ba, rồi viết postorder, rồi hẵng sang bài bốn B: cài đặt cây nhị phân bằng mảng và nút liên kết, và cây nhị phân tìm kiếm."}
       ]
     },
-    "csd201-cay-nhi-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-05-cay-nhi-phan-ba3eb76c.mp4","durationSec":402.22,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cay-nhi-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-05-cay-nhi-phan-ba3eb76c.mp4","durationSec":402.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2eac41c1c0981a6a","etag":"869da2b3b85b47fabb17ace7d9e36271","kichThuoc":30221679,"giay":407,"goc":1796113540056,"noiDung":"3a9d6de26087072c"},
       "parts": [
         {"t":0,"den":113.11,"ten":"Chào bạn · CSD201 Bài 4.2 · Từ vựng phải dùng cho chuẩn"},
         {"t":113.11,"den":271.82,"ten":"Các quy tắc đếm · Hai cách lưu trữ"},
@@ -1592,7 +1592,7 @@
         {"t":392.63,"vi":"Nút ở chỉ số bốn mươi chín có con trái, con phải và cha ở đâu? Rồi hẵng sang bài bốn chấm ba: bốn phép duyệt."}
       ]
     },
-    "csd201-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-03-cs1-on-tron-31e9de4d.mp4","durationSec":932.8,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-03-cs1-on-tron-31e9de4d.mp4","durationSec":932.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"930c0b95700e52a3","etag":"970d90177db45a37a572bb5b00020da1","kichThuoc":77891950,"giay":933,"goc":1796245985111,"tron":true,"noiDung":"be8965dec96c713a"},
       "parts": [
         {"t":5.1,"den":132.91,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.1 bài tập (1/2)"},
         {"t":132.91,"den":220.79,"ten":"Phần 1 · Bài 2 — Phần tử đơn trong mảng đã sắp"},
@@ -1723,7 +1723,7 @@
         {"t":914.35,"vi":"Giờ bạn kéo xuống dưới video, tự giải ba bài này mà chưa nhìn lời giải cho tới khi PASS, rồi làm quiz xê ét một, trước khi sang phần Chuyên sâu kế tiếp: kỹ thuật mảng."}
       ]
     },
-    "csd201-cs10-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-39-cs10-on-tron-fdcaa030.mp4","durationSec":1358.17,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs10-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-39-cs10-on-tron-fdcaa030.mp4","durationSec":1358.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca45696ed6fa6c12","etag":"002f1533b05b7b485313d57dafb1fe89","kichThuoc":113852162,"giay":1358,"goc":1796251650223,"tron":true,"noiDung":"846090f5b46adbbf"},
       "parts": [
         {"t":5.1,"den":97.71,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.10 bài tập (1/3)"},
         {"t":97.71,"den":177.29,"ten":"Phần 1 · Trong JavaScript / TypeScript · Bài 2 — Ngoặc hợp lệ (khung)"},
@@ -1954,7 +1954,7 @@
         {"t":1343.08,"vi":"Giờ bạn kéo xuống dưới video, tự làm chín bài này, làm quiz xê ét mười, rồi hẵng sang phần ôn thi cuối kỳ."}
       ]
     },
-    "csd201-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-07-cs2-on-tron-bc63cd75.mp4","durationSec":829.5,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-07-cs2-on-tron-bc63cd75.mp4","durationSec":829.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ae24a37a745e56bc","etag":"8fd58d96295fa56c919de68bb4fa7498","kichThuoc":64683818,"giay":830,"goc":1796246540418,"tron":true,"noiDung":"2b0358976a90a856"},
       "parts": [
         {"t":5.1,"den":117.95,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.2 bài tập (1/2)"},
         {"t":117.95,"den":200.52,"ten":"Phần 1 · Bài 2 — Phân loại ba màu (cờ Hà Lan)"},
@@ -2065,7 +2065,7 @@
         {"t":811.97,"vi":"Giờ bạn kéo xuống dưới video, tự viết ba bài này và chạy tới khi mọi dòng PASS, rồi hẵng sang quy hoạch động, nơi Kadane chỉ là bài đầu tiên."}
       ]
     },
-    "csd201-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-11-cs3-on-tron-a4bf1971.mp4","durationSec":800.58,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-11-cs3-on-tron-a4bf1971.mp4","durationSec":800.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e12396dd7c883b4","etag":"0e3462a657cf0af1764f7eb9e61304ee","kichThuoc":64640757,"giay":801,"goc":1796247357356,"tron":true,"noiDung":"de7eddc3a8d37c43"},
       "parts": [
         {"t":5.1,"den":118.51,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.3 bài tập (1/2)"},
         {"t":118.51,"den":194.49,"ten":"Phần 1 · Bài 2 — Vé du lịch rẻ nhất"},
@@ -2180,7 +2180,7 @@
         {"t":781.4,"vi":"Giờ bạn kéo xuống dưới video, tự viết ba bài này và chạy tới khi mọi dòng PASS, rồi hẵng sang quy hoạch động bảng hai chiều: cái túi, LCS và khoảng cách sửa."}
       ]
     },
-    "csd201-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-15-cs4-on-tron-ac76c721.mp4","durationSec":812.2,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-15-cs4-on-tron-ac76c721.mp4","durationSec":812.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"28fa78d563a42e2f","etag":"cdf1a1fb0a6110e17cf6adc245b5aacb","kichThuoc":66170509,"giay":812,"goc":1796247924145,"tron":true,"noiDung":"d891fe471229ba1f"},
       "parts": [
         {"t":5.1,"den":125.32,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.4 bài tập (1/2)"},
         {"t":125.32,"den":261.65,"ten":"Phần 1 · Bài 2 — Chuỗi 0 và 1 · Bài 3 — Mảng con chung dài nhất"},
@@ -2309,7 +2309,7 @@
         {"t":792.57,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hầm ngục và cắt xâu, làm quiz xê ét bốn, rồi hẵng sang xê ét năm: tham lam, nơi không có bảng nào, và câu hỏi là vì sao nó đúng."}
       ]
     },
-    "csd201-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-19-cs5-on-tron-02f17c19.mp4","durationSec":753.45,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-19-cs5-on-tron-02f17c19.mp4","durationSec":753.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e7ffa144e2653037","etag":"fe2f40e5d1e817b89503f8f370c0d4d7","kichThuoc":59355990,"giay":753,"goc":1796248455196,"tron":true,"noiDung":"2f5edf3dd68286da"},
       "parts": [
         {"t":5.1,"den":104.3,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.5 bài tập (1/2)"},
         {"t":104.3,"den":253.51,"ten":"Phần 1 · Bài 2 — Ít mũi tên nhất · Bài 3 — Thuyền cứu hộ"},
@@ -2425,7 +2425,7 @@
         {"t":735.94,"vi":"Giờ bạn kéo xuống dưới video, gõ lại chia kẹo và cặp ngược, làm quiz xê ét năm, rồi hẵng sang xê ét sáu: quay lui, khi phải thử rồi huỷ."}
       ]
     },
-    "csd201-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-23-cs6-on-tron-749903cc.mp4","durationSec":654.04,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-23-cs6-on-tron-749903cc.mp4","durationSec":654.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09e24dd58bf829db","etag":"52b60b7a77c14a12b044b8b8a002c6d1","kichThuoc":51579148,"giay":654,"goc":1796249181154,"tron":true,"noiDung":"7490f11816464732"},
       "parts": [
         {"t":5.1,"den":86.55,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.6 bài tập (1/2)"},
         {"t":86.55,"den":201.43,"ten":"Phần 1 · Bài 2 — Khôi phục địa chỉ IP · Bài 3 — Tập con khác nhau II"},
@@ -2532,7 +2532,7 @@
         {"t":636.84,"vi":"Giờ bạn kéo xuống dưới video, tự làm beautiful arrangement, chạy tới n bằng tám xem có ra một trăm ba mươi hai không, rồi làm quiz cuối phần."}
       ]
     },
-    "csd201-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-27-cs7-on-tron-4c1206c6.mp4","durationSec":627.41,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-27-cs7-on-tron-4c1206c6.mp4","durationSec":627.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"034231fa79ab25a1","etag":"89177648aa78668949c6cd994221be10","kichThuoc":49270899,"giay":627,"goc":1796249735421,"tron":true,"noiDung":"4b33c6c99dee5824"},
       "parts": [
         {"t":5.1,"den":86.82,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.7 bài tập (1/2)"},
         {"t":86.82,"den":196.11,"ten":"Phần 1 · Bài 2 — Đếm đường có tổng cho trước"},
@@ -2639,7 +2639,7 @@
         {"t":610.77,"vi":"Giờ bạn kéo xuống dưới video, tự làm đếm số nhỏ hơn đứng sau với cây Fenwick, kiểm bằng hai vòng lặp, rồi làm quiz cuối phần."}
       ]
     },
-    "csd201-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-31-cs8-on-tron-784e3cb4.mp4","durationSec":745.9,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-31-cs8-on-tron-784e3cb4.mp4","durationSec":745.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d5c650be2179b7e","etag":"f59765d7cf98481ddd391134f04b1be8","kichThuoc":59920782,"giay":746,"goc":1796250372048,"tron":true,"noiDung":"8d1e28e599aa3013"},
       "parts": [
         {"t":5.1,"den":130.28,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.8 bài tập (1/2)"},
         {"t":130.28,"den":207.14,"ten":"Phần 1 · Bài 2 — Tối đa k điểm dừng"},
@@ -2769,7 +2769,7 @@
         {"t":728.56,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bài năm và bài bảy, làm quiz xê ét tám, rồi hẵng sang xê ét chín: băm, chuỗi và thao tác bit."}
       ]
     },
-    "csd201-cs9-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-35-cs9-on-tron-c4f56337.mp4","durationSec":664.41,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-cs9-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-35-cs9-on-tron-c4f56337.mp4","durationSec":664.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"20e8b4f03159e6d0","etag":"630a943617da80ad6c3f8efc8a2a8528","kichThuoc":50824214,"giay":664,"goc":1796250715490,"tron":true,"noiDung":"377124f27a968879"},
       "parts": [
         {"t":5.1,"den":95.32,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.9 bài tập (1/2)"},
         {"t":95.32,"den":217.01,"ten":"Phần 1 · Bài 2 — Tổng đoạn con bằng k · Bài 3 — Ký tự đầu duy nhất"},
@@ -2884,7 +2884,7 @@
         {"t":645.45,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bài năm và bài bảy, làm quiz xê ét chín, rồi hẵng sang xê ét mười: thiết kế cấu trúc dữ liệu, LRU cache cho web."}
       ]
     },
-    "csd201-de-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-01-de-quy-tron-c41979e2.mp4","durationSec":2065.09,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-de-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-01-de-quy-tron-c41979e2.mp4","durationSec":2065.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"76ede663c26bad21","etag":"d1a3c993899318a6f8db4dda69996701","kichThuoc":237115103,"giay":2065,"goc":1796235888613,"tron":true,"noiDung":"a8e2a748f0878a0c"},
       "parts": [
         {"t":5.1,"den":83.17,"ten":"Phần 1 · Chào bạn · CSD201 Bài 3.A (1/3) · Slide 1–2: mục tiêu chương"},
         {"t":83.17,"den":212.11,"ten":"Phần 1 · Slide 3: định nghĩa đệ quy · Slide 4: giai thừa và Fibonacci"},
@@ -3185,7 +3185,7 @@
         {"t":2044.42,"vi":"Giờ bạn kéo xuống dưới video, lần tay Tháp Hà Nội ba đĩa và ghi lại bảy nước, rồi hẵng sang bài ba chấm hai: các ví dụ minh hoạ như giai thừa, vẽ thước, tìm kiếm nhị phân đệ quy và duyệt cây thư mục."}
       ]
     },
-    "csd201-de-quy-phan-tich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-04-de-quy-phan-tich-ed317ea3.mp4","durationSec":568.12,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-de-quy-phan-tich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-04-de-quy-phan-tich-ed317ea3.mp4","durationSec":568.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1ddbe16ec502c218","etag":"135477a717a195e49ee491732e528e45","kichThuoc":47089243,"giay":573,"goc":1796100308597,"noiDung":"c88552fdfb139910"},
       "parts": [
         {"t":0,"den":126.25,"ten":"Chào bạn · CSD201 Bài 3.3"},
         {"t":126.25,"den":266.79,"ten":"Cây đệ quy: cộng công việc theo từng tầng"},
@@ -3263,7 +3263,7 @@
         {"t":552.93,"vi":"Giờ bạn kéo xuống dưới video, tự giải T của n bằng bốn T của n chia hai cộng n bằng định lý Thợ, rồi hẵng sang bài ba chấm bốn: công thức bốn bước thiết kế đệ quy và cách khử đệ quy đuôi."}
       ]
     },
-    "csd201-de-quy-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-05-de-quy-thiet-ke-8cb1477b.mp4","durationSec":426.78,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-de-quy-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-05-de-quy-thiet-ke-8cb1477b.mp4","durationSec":426.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eab1c35eb1c40c59","etag":"882a44606c89e6d09a301549b6876bed","kichThuoc":37141545,"giay":432,"goc":1796100203902,"noiDung":"6f9c222d28c466c0"},
       "parts": [
         {"t":0,"den":104.36,"ten":"Chào bạn · CSD201 Bài 3.4 · Công thức bốn bước + tổng mảng"},
         {"t":104.36,"den":180.99,"ten":"Thu nhỏ bằng cách chia đôi · Ba hình dạng, gọi đúng tên"},
@@ -3328,7 +3328,7 @@
         {"t":414.52,"vi":"Giờ bạn kéo xuống dưới video, viết lại hàm sum của a, lo, hi bằng vòng lặp, rồi hẵng sang bài ba chấm năm: thực hành đệ quy như đề PE."}
       ]
     },
-    "csd201-de-quy-vi-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-03-de-quy-vi-du-e682b02e.mp4","durationSec":454.77,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-de-quy-vi-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-03-de-quy-vi-du-e682b02e.mp4","durationSec":454.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5472839b89ba380c","etag":"390d8bb8a4429b8496c53114e7751416","kichThuoc":36493956,"giay":460,"goc":1796100170369,"noiDung":"36c81fe62221465f"},
       "parts": [
         {"t":0,"den":105.26,"ten":"Chào bạn · CSD201 Bài 3.2"},
         {"t":105.26,"den":261.54,"ten":"Ví dụ 2: thước Anh — đệ quy bội · Ví dụ 3: tìm kiếm nhị phân"},
@@ -3396,7 +3396,7 @@
         {"t":440.62,"vi":"Giờ bạn kéo xuống dưới video, chạy tay drawInterval của hai và tìm số mười bốn trong mảng mười sáu số, rồi hẵng sang bài ba chấm ba: phân tích đệ quy bằng hệ thức truy hồi và định lý Thợ."}
       ]
     },
-    "csd201-deque": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-06-deque-cua-so-truot-374d5134.mp4","durationSec":412.26,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-deque": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-06-deque-cua-so-truot-374d5134.mp4","durationSec":412.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b52c9325e6ca6e4","etag":"a0d63070e77dab20943f86b7ac13795f","kichThuoc":29184121,"giay":418,"goc":1796100022077,"noiDung":"e41be252f8fa32d0"},
       "parts": [
         {"t":0,"den":85.38,"ten":"Chào bạn · CSD201 Bài 2.4 · Bộ thao tác của deque"},
         {"t":85.38,"den":167.09,"ten":"Bài toán: cực đại của từng cửa sổ · Code: deque đơn điệu"},
@@ -3461,7 +3461,7 @@
         {"t":406.7,"vi":"Rồi sang bài hai chấm năm: hàng đợi ưu tiên và heap."}
       ]
     },
-    "csd201-dfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-07-dfs-60d9ebe2.mp4","durationSec":720.75,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-dfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-07-dfs-60d9ebe2.mp4","durationSec":720.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba5b56ecacb1eced","etag":"fed04ffd0490801cb9a33887a3b38193","kichThuoc":62369836,"giay":726,"goc":1796139243748,"noiDung":"98b916c721dd8f42"},
       "parts": [
         {"t":0,"den":95.05,"ten":"Chào bạn · CSD201 Bài 5.3 · DFS đệ quy sáu dòng"},
         {"t":95.05,"den":186.42,"ten":"Chạy tay DFS từ A · Thứ tự kết thúc đảo ngược = thứ tự tô-pô"},
@@ -3552,7 +3552,7 @@
         {"t":702.77,"vi":"Giờ bạn kéo xuống dưới video, chạy tay DFS từ đỉnh B trên đồ thị bốn đỉnh, ghi tiền thứ tự, hậu thứ tự và thứ tự tô-pô, rồi hẵng sang bài sau: BFS, tìm kiếm theo chiều rộng, từng tầng một."}
       ]
     },
-    "csd201-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-07-bat-dau-tai-day-2-594f1aba.mp4","durationSec":383.64,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-07-bat-dau-tai-day-2-594f1aba.mp4","durationSec":383.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a77320943a4b0fb","etag":"96f30b1e486b8c0b4555a2a84756cb00","kichThuoc":30997864,"giay":389,"goc":1796077073733,"noiDung":"00dd81c2347ee4fa"},
       "parts": [
         {"t":0,"den":85.01,"ten":"Chào bạn · CSD201 Bắt đầu tại đây 2/2"},
         {"t":85.01,"den":175.08,"ten":"Ba cửa phải qua · Chạy thật: phép tính điểm"},
@@ -3609,7 +3609,7 @@
         {"t":374.78,"vi":"Giờ bạn sang bài 0.A, bộ slide đầu tiên của trường, nơi ta bắt đầu đi qua từng slide."}
       ]
     },
-    "csd201-dijkstra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-09-dijkstra-9a6dc174.mp4","durationSec":537.69,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-dijkstra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-09-dijkstra-9a6dc174.mp4","durationSec":537.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9350775916eb5cef","etag":"94bb87e0fcd75886c8a1ecece0d3f8a7","kichThuoc":44456710,"giay":543,"goc":1796139583567,"noiDung":"6478810fe5f26dbb"},
       "parts": [
         {"t":0,"den":92.13,"ten":"Chào bạn · CSD201 Bài 5.5"},
         {"t":92.13,"den":233.94,"ten":"Bốn quy tắc của Dijkstra · Chạy tay: bảng từng vòng, nguồn A"},
@@ -3683,7 +3683,7 @@
         {"t":523.34,"vi":"Giờ bạn kéo xuống dưới video, chạy tay Dijkstra từ đỉnh F trên cùng đồ thị, lập bảng từng vòng, rồi hẵng sang bài sau: cây khung nhỏ nhất, Prim và Kruskal."}
       ]
     },
-    "csd201-dijkstra-mst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/09-nang-cao-ngoai-giao-trinh/09-02-dijkstra-mst-2dcf5088.mp4","durationSec":511.75,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-dijkstra-mst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/09-nang-cao-ngoai-giao-trinh/09-02-dijkstra-mst-2dcf5088.mp4","durationSec":511.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60b9ad7e83cd6011","etag":"1d1ca4574c90f4cfa56dd5a2a033d08f","kichThuoc":41104797,"giay":517,"goc":1796142235533,"noiDung":"4debfa67071bcb97"},
       "parts": [
         {"t":0,"den":99.27,"ten":"Chào bạn · CSD201 Nâng cao A.2 · Bài toán: các tập rời nhau"},
         {"t":99.27,"den":183.11,"ten":"Phiên bản hai: gộp theo hạng"},
@@ -3775,7 +3775,7 @@
         {"t":499.61,"vi":"Giờ bạn kéo xuống dưới video, tự viết Union-Find với hai phép tối ưu và đo số bước trên một dây xích, rồi hẵng sang phần Chuyên sâu: tìm kiếm nhị phân."}
       ]
     },
-    "csd201-do-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-02-do-thi-luu-duyet-duong-ngan-tron-1439c39e.mp4","durationSec":2732.29,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-do-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-02-do-thi-luu-duyet-duong-ngan-tron-1439c39e.mp4","durationSec":2732.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"828067848c5b7ea0","etag":"371789ac61a2347aee891bdbdc3f7f33","kichThuoc":271508533,"giay":2732,"goc":1796240555403,"tron":true,"noiDung":"e128e2400920c5f1"},
       "parts": [
         {"t":5.1,"den":124.64,"ten":"Phần 1 · Chào bạn · CSD201 Bài 5.B (1/5) · Slide 18: danh sách kề"},
         {"t":124.64,"den":210.81,"ten":"Phần 1 · Slide 19: ma trận kề"},
@@ -4114,7 +4114,7 @@
         {"t":2709.74,"vi":"Giờ bạn kéo xuống dưới video, tự chọn một đồ thị ba đỉnh có cạnh âm và chạy tay Floyd, ghi D sau từng k, rồi hẵng sang bài sau, phần hai của chương đồ thị: cây khung nhỏ nhất, Prim và Kruskal."}
       ]
     },
-    "csd201-do-thi-bieu-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-06-do-thi-bieu-dien-9ffdcc27.mp4","durationSec":616.49,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-do-thi-bieu-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-06-do-thi-bieu-dien-9ffdcc27.mp4","durationSec":616.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c7c98badc6aaa59d","etag":"0f6b9ffc92a2ade7a26c66f1b739d6c8","kichThuoc":52450821,"giay":622,"goc":1796139052259,"noiDung":"63d2acd18b43c44a"},
       "parts": [
         {"t":0,"den":80.32,"ten":"Chào bạn · CSD201 Bài 5.2 · Một đồ thị, ba cách lưu"},
         {"t":80.32,"den":156.04,"ten":"Danh sách cạnh · Danh sách kề"},
@@ -4191,7 +4191,7 @@
         {"t":601.1,"vi":"Giờ bạn kéo xuống dưới video, viết lại ba cách lưu của đồ thị bốn đỉnh khi cạnh B D bị xoá, rồi hẵng sang bài sau: tìm kiếm theo chiều sâu, DFS, đi sâu rồi lùi lại."}
       ]
     },
-    "csd201-doubly-sentinel": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-04-danh-sach-doi-nut-linh-canh-4744edb5.mp4","durationSec":529.15,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-doubly-sentinel": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-04-danh-sach-doi-nut-linh-canh-4744edb5.mp4","durationSec":529.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0f4740aeb61e25bb","etag":"3d5de994696befd219151dfa39ffe6ec","kichThuoc":42833994,"giay":534,"goc":1796078513421,"noiDung":"a687a3b2c455f5f6"},
       "parts": [
         {"t":0,"den":86.24,"ten":"Chào bạn · CSD201 bài 1.3 · Vì sao xoá một nút lại rối"},
         {"t":86.24,"den":184.04,"ten":"Hình dạng: header và trailer · Mẫu cốt lõi: sáu dòng"},
@@ -4284,7 +4284,7 @@
         {"t":518.61,"vi":"Giờ bạn kéo xuống dưới video, gõ lại addBetween và remove, chạy với danh sách rỗng, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "csd201-duyet-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-06-duyet-cay-0c6fd83c.mp4","durationSec":427.16,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-duyet-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-06-duyet-cay-0c6fd83c.mp4","durationSec":427.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"125a112b8d8a2e2a","etag":"20228ad6ed658624588550a4ea8302d0","kichThuoc":32333933,"giay":432,"goc":1796116791368,"noiDung":"66781f3f88a59c31"},
       "parts": [
         {"t":0,"den":118.24,"ten":"Chào bạn · CSD201 Bài 4.3 · Ba thứ tự theo chiều sâu"},
         {"t":118.24,"den":233.27,"ten":"Duyệt theo tầng cần hàng đợi"},
@@ -4340,7 +4340,7 @@
         {"t":419.36,"vi":"Rồi hẵng sang bài bốn chấm năm: sửa một BST, chèn và ba trường hợp xoá."}
       ]
     },
-    "csd201-euler": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-11-euler-55e238e6.mp4","durationSec":507.62,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-euler": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-11-euler-55e238e6.mp4","durationSec":507.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c37af6b371bc7d56","etag":"8eeb00bf46ee99acb4bf09c4cfb6a360","kichThuoc":41133327,"giay":513,"goc":1796139670399,"noiDung":"ae92095bfb4413c4"},
       "parts": [
         {"t":0,"den":121.65,"ten":"Chào bạn · CSD201 Bài 5.7 · Königsberg và quy tắc đếm bậc"},
         {"t":121.65,"den":231.78,"ten":"Chạy thật: bộ kiểm bậc"},
@@ -4418,7 +4418,7 @@
         {"t":489.39,"vi":"Giờ bạn kéo xuống dưới video, tự vẽ một đồ thị năm đỉnh, đếm bậc, kết luận có chu trình hay đường đi Euler không, rồi tìm hành trình nếu có. Sau đó hẵng sang bài sau: ôn tập Chương năm, bốn bài thực hành đầu."}
       ]
     },
-    "csd201-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-02-final-exam-6b4225e0.mp4","durationSec":561,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-02-final-exam-6b4225e0.mp4","durationSec":561,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be12b8b4f1bb4d3b","etag":"20fbb3e8dd3ed7cb9966b0061a6e5ac3","kichThuoc":44943892,"giay":566,"goc":1797152794254,"noiDung":"e54cbd77461888dc"},
       "parts": [
         {"t":0,"den":106.18,"ten":"Chào bạn · CSD201 · Thi cuối kỳ · Học đúng mà vẫn sai đáp án"},
         {"t":106.18,"den":200.1,"ten":"8 CLO (1): danh sách, stack, đệ quy, cây"},
@@ -4509,7 +4509,7 @@
         {"t":551.71,"vi":"Bài sau, mình chữa trọn một đề thi thực hành thật, từ đọc đề tới chạy kiểm. Hẹn gặp bạn!"}
       ]
     },
-    "csd201-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-01-practical-exam-9bde6932.mp4","durationSec":348.82,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-01-practical-exam-9bde6932.mp4","durationSec":348.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9eeaa0e28c36f4a7","etag":"c6687eb513114ed578fe9e533b454673","kichThuoc":30311815,"giay":354,"goc":1797159200638,"noiDung":"0cf9b34dafd6e54b"},
       "parts": [
         {"t":0,"den":81.97,"ten":"Chào bạn · CSD201 · Thi thực hành"},
         {"t":81.97,"den":186.37,"ten":"Bốn mươi bảy đề thật trông thế nào"},
@@ -4575,7 +4575,7 @@
         {"t":345.84,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "csd201-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-06-bat-dau-tai-day-1-75176d31.mp4","durationSec":537.91,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-06-bat-dau-tai-day-1-75176d31.mp4","durationSec":537.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb0b6d6514fcecdc","etag":"b10b5e2a179ed8d2cb10201a3a83f29b","kichThuoc":48209185,"giay":543,"goc":1796077170746,"noiDung":"e4661dc5ea985cae"},
       "parts": [
         {"t":0,"den":97.58,"ten":"Chào mừng tới khoá"},
         {"t":97.58,"den":230.81,"ten":"Chạy thật: cuộc đua O(n²) và O(n)"},
@@ -4668,7 +4668,7 @@
         {"t":527.32,"vi":"Giờ bạn sang bài Bắt đầu tại đây, phần hai: điều kiện qua môn, cách dùng web, và đường học sau môn này."}
       ]
     },
-    "csd201-ham-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-04-ham-bam-hashcode-equals-df69c7e4.mp4","durationSec":480.69,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-ham-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-04-ham-bam-hashcode-equals-df69c7e4.mp4","durationSec":480.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e498e8eed6da2fba","etag":"11f39be884ac38d65142916c8ea65ea8","kichThuoc":45451424,"giay":486,"goc":1796144765114,"noiDung":"cbc9d3ec20cf46f4"},
       "parts": [
         {"t":0,"den":149.39,"ten":"Chào bạn · CSD201 Bài 7.2 · Hai chặng của băm và ba hàm nén"},
         {"t":149.39,"den":304.02,"ten":"Mã băm đa thức hệ số 31 · Giao ước hashCode / equals"},
@@ -4736,7 +4736,7 @@
         {"t":468.54,"vi":"Giờ bạn kéo xuống dưới video, gõ lại PointA và PointB, kiểm tra size hai và size một, rồi hẵng sang bài sau: xử lý va chạm chuyên sâu."}
       ]
     },
-    "csd201-heap-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-09-heap-cai-dat-47fe944d.mp4","durationSec":524.25,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-heap-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-09-heap-cai-dat-47fe944d.mp4","durationSec":524.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"46f69eb24b7bc8e2","etag":"6012dae2c445387c76eec9b54e31f60f","kichThuoc":36882161,"giay":530,"goc":1796120181115,"noiDung":"dd6dab3d4486d7fb"},
       "parts": [
         {"t":0,"den":91.81,"ten":"Chào bạn · CSD201 Bài 4.7 · Ánh xạ mảng và thứ tự heap"},
         {"t":91.81,"den":193.08,"ten":"Hai phép sửa — toàn bộ cấu trúc dữ liệu"},
@@ -4802,7 +4802,7 @@
         {"t":506.32,"vi":"Giờ bạn kéo xuống dưới video, dựng heap min từ tám, ba, năm, một, chín, hai bằng build-heap của Floyd, ghi mảng sau mỗi i, rồi hẵng sang bài bốn chấm tám: thực hành và ôn tập chương bốn."}
       ]
     },
-    "csd201-heapsort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-07-heap-sort-nlogn-dam-bao-khong-bo-nho-phu-36977eb9.mp4","durationSec":419.91,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-heapsort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-07-heap-sort-nlogn-dam-bao-khong-bo-nho-phu-36977eb9.mp4","durationSec":419.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e0ea0c542f499de","etag":"f1b8044d28efb1f082644b98e754196c","kichThuoc":35034151,"giay":425,"goc":1796140056280,"noiDung":"d2e2306851298992"},
       "parts": [
         {"t":0,"den":157.88,"ten":"Chào bạn · CSD201 Bài 6.5 · Thuật toán và ví dụ có lời giải"},
         {"t":157.88,"den":258.25,"ten":"Chi phí: vì sao dựng từ dưới lên chỉ O(n)"},
@@ -4858,7 +4858,7 @@
         {"t":404.02,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hàm chìm xuống và heap sort từ dưới lên, chạy trên bốn, mười, ba, năm, một, rồi hẵng sang bài sau: sắp nhanh hơn n lốc en bằng cách không so sánh gì cả."}
       ]
     },
-    "csd201-huffman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-05-huffman-448c0653.mp4","durationSec":474.8,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-huffman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-05-huffman-448c0653.mp4","durationSec":474.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0ad7bbe8f98f4e39","etag":"4cc3d381f438a8f5b66926f66578b1f5","kichThuoc":35817430,"giay":480,"goc":1796196477800,"noiDung":"62032677b72f32ac"},
       "parts": [
         {"t":0,"den":106.34,"ten":"Chào bạn · CSD201 Bài 8.3 · Vì sao cần mã độ dài thay đổi"},
         {"t":106.34,"den":216.06,"ten":"Ví dụ có lời giải: ABRACADABRA · Kích thước sau nén: 23 bit"},
@@ -4934,7 +4934,7 @@
         {"t":459.73,"vi":"Giờ bạn kéo xuống dưới video, tự dựng cây Huffman cho ABRACADABRA, đếm hai mươi ba bit và giải mã không một một không một một một không, rồi hẵng sang bài sau: LZW và RLE chuyên sâu."}
       ]
     },
-    "csd201-java-list-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-05-arraylist-hay-linkedlist-1d926d99.mp4","durationSec":561.34,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-java-list-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-05-arraylist-hay-linkedlist-1d926d99.mp4","durationSec":561.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d0225878ac063b55","etag":"5ec44b27d62698002d927a34d253d784","kichThuoc":47988320,"giay":567,"goc":1796078639691,"noiDung":"134b71564b3f0b74"},
       "parts": [
         {"t":0,"den":95.16,"ten":"Chào bạn · CSD201 bài 1.4 · Hai loại List và mô hình chi phí"},
         {"t":95.16,"den":205.2,"ten":"Đua thật bốn việc · Vì sao for + get(i) là O(n²)"},
@@ -5025,7 +5025,7 @@
         {"t":550.42,"vi":"Giờ bạn kéo xuống dưới video, chạy lại bài đua trên máy bạn, đổi n để xem số đo thay đổi ra sao, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "csd201-kmp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-04-kmp-3be45ae6.mp4","durationSec":562.81,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-kmp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-04-kmp-3be45ae6.mp4","durationSec":562.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d5492a76f5f47459","etag":"4fde1770702e9f525c33572d60142a00","kichThuoc":43459722,"giay":568,"goc":1796142034705,"noiDung":"ca474e27503a2af3"},
       "parts": [
         {"t":0,"den":110.08,"ten":"Chào bạn · CSD201 Bài 8.2 · Vét cạn và trường hợp xấu nhất"},
         {"t":110.08,"den":246.36,"ten":"Tia sáng của KMP: nhớ phần tiền tố đã khớp"},
@@ -5105,7 +5105,7 @@
         {"t":549.09,"vi":"Giờ bạn kéo xuống dưới video, dựng fail cho A B A B A C và A A A A bằng tay, chạy KmpSearch và đếm chín phép, rồi hẵng sang bài sau: Huffman chuyên sâu."}
       ]
     },
-    "csd201-linked-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-01-slide-danh-sach-lien-ket-tron-52d6429b.mp4","durationSec":2058.73,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-linked-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-01-slide-danh-sach-lien-ket-tron-52d6429b.mp4","durationSec":2058.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"101ece5f35deae8e","etag":"c9a90af1472c9f3e4c8d30c4c9684e99","kichThuoc":246179851,"giay":2059,"goc":1796128114080,"tron":true,"noiDung":"676c4e411791cbb6"},
       "parts": [
         {"t":5.1,"den":136.44,"ten":"Phần 1 · Chào bạn · CSD201 Chương 1"},
         {"t":136.44,"den":239.29,"ten":"Phần 1 · Chạy thật: một hàm, hai cài đặt · Slide 4: mảng vướng ở đâu"},
@@ -5423,7 +5423,7 @@
         {"t":2040.7,"vi":"Giờ bạn kéo xuống dưới video, gõ lại lớp Node và hàm add, removeLast của danh sách đôi, thử cả danh sách một nút, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "csd201-load-factor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-06-he-so-tai-rehash-hashmap-59d4801e.mp4","durationSec":452.99,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-load-factor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-06-he-so-tai-rehash-hashmap-59d4801e.mp4","durationSec":452.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9054a0be6b8648fa","etag":"fe61bdf782d9891d1bbf80d21a218e86","kichThuoc":37927037,"giay":458,"goc":1796141837213,"noiDung":"684b98cee073df2f"},
       "parts": [
         {"t":0,"den":103.83,"ten":"Chào bạn · CSD201 Bài 7.4 · Hệ số tải và số lần dò kỳ vọng"},
         {"t":103.83,"den":209.66,"ten":"Chi phí phẳng rồi bùng nổ: ngưỡng 0,75"},
@@ -5488,7 +5488,7 @@
         {"t":437.89,"vi":"Giờ bạn kéo xuống dưới video, gõ lại mô phỏng nở bảng, kiểm tra một nghìn năm trăm hai mươi bốn so với gần năm trăm nghìn lần chèn lại, rồi hẵng sang bài sau: ôn tập Chương bảy, bốn bài PE đầu."}
       ]
     },
-    "csd201-luyen-tap-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-06-luyen-tap-danh-sach-1c37e011.mp4","durationSec":461.71,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-luyen-tap-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-06-luyen-tap-danh-sach-1c37e011.mp4","durationSec":461.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"47bfd4a8547d3970","etag":"fa6282cf6478ccc1b60465920996d873","kichThuoc":35105032,"giay":467,"goc":1796099618356,"noiDung":"2c612f3595688ea6"},
       "parts": [
         {"t":0,"den":135.99,"ten":"Chào bạn · CSD201 bài 1.5"},
         {"t":135.99,"den":248.93,"ten":"Bài 2 — phát hiện chu trình: rùa và thỏ của Floyd"},
@@ -5554,7 +5554,7 @@
         {"t":455.84,"vi":"Rồi hẵng sang bài một chấm sáu: bảy bài thực hành kiểu đề thi."}
       ]
     },
-    "csd201-lzw-rle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-06-lzw-rle-36679ec8.mp4","durationSec":523.62,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-lzw-rle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-06-lzw-rle-36679ec8.mp4","durationSec":523.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a033f2348d4da0cd","etag":"aa766cde5f48fb7b0089dd7230f2de6f","kichThuoc":36258015,"giay":529,"goc":1796149733908,"noiDung":"7b3eea0d6eb8f9ac"},
       "parts": [
         {"t":0,"den":84.33,"ten":"Chào bạn · CSD201 Bài 8.4 · RLE: mã hoá theo độ dài loạt"},
         {"t":84.33,"den":178,"ten":"RLE: ca thất bại và chỗ nó hiệu quả · Chạy thật: RLE và LZW"},
@@ -5644,7 +5644,7 @@
         {"t":506.75,"vi":"Giờ bạn kéo xuống dưới video, chạy tay LZW cho A A A A với bảng chữ chỉ có A, ra một, hai, một, rồi giải mã và tìm ca biên, rồi hẵng sang bài sau: ôn tập Chương tám, bảy bài PE."}
       ]
     },
-    "csd201-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-01-slide-danh-sach-lien-ket-tron-52d6429b.mp4","durationSec":2058.73,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-01-slide-danh-sach-lien-ket-tron-52d6429b.mp4","durationSec":2058.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"101ece5f35deae8e","etag":"c9a90af1472c9f3e4c8d30c4c9684e99","kichThuoc":246179851,"giay":2059,"goc":1796128114080,"tron":true,"noiDung":"676c4e411791cbb6"},
       "parts": [
         {"t":5.1,"den":136.44,"ten":"Phần 1 · Chào bạn · CSD201 Chương 1"},
         {"t":136.44,"den":239.29,"ten":"Phần 1 · Chạy thật: một hàm, hai cài đặt · Slide 4: mảng vướng ở đâu"},
@@ -5962,7 +5962,7 @@
         {"t":2040.7,"vi":"Giờ bạn kéo xuống dưới video, gõ lại lớp Node và hàm add, removeLast của danh sách đôi, thử cả danh sách một nút, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "csd201-mergesort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-06-merge-sort-chia-mu-quang-gop-can-than-b0add0d2.mp4","durationSec":429.85,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-mergesort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-06-merge-sort-chia-mu-quang-gop-can-than-b0add0d2.mp4","durationSec":429.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a986d030687ee7a","etag":"49cc4e7ad803cd3f48419f7f1bd954e3","kichThuoc":39020645,"giay":435,"goc":1796139941998,"noiDung":"bd9e1110804245c7"},
       "parts": [
         {"t":0,"den":129.06,"ten":"Chào bạn · CSD201 Bài 6.4 · Ví dụ có lời giải: chia rồi trộn"},
         {"t":129.06,"den":261.88,"ten":"Tính ổn định và vì sao quan trọng"},
@@ -6020,7 +6020,7 @@
         {"t":414.38,"vi":"Giờ bạn kéo xuống dưới video, gõ lại merge sort với một vùng đệm, sắp sáu nhân viên theo tên rồi theo phòng ban, rồi hẵng sang bài sau: heap sort, O của n lốc en bảo đảm mà không cần bộ nhớ phụ."}
       ]
     },
-    "csd201-mst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-10-mst-511f8495.mp4","durationSec":565.89,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-mst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-10-mst-511f8495.mp4","durationSec":565.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"15a5d2f9bb1ddb53","etag":"76f8068bb3753f838970ccba32b1a49b","kichThuoc":46715986,"giay":571,"goc":1796139664139,"noiDung":"80d9f7213b82f0a4"},
       "parts": [
         {"t":0,"den":94.47,"ten":"Chào bạn · CSD201 Bài 5.6"},
         {"t":94.47,"den":183.02,"ten":"Prim: nuôi một cây lớn dần · Chạy thật Prim"},
@@ -6109,7 +6109,7 @@
         {"t":548.21,"vi":"Giờ bạn kéo xuống dưới video, chạy tay Prim từ đỉnh F và Kruskal trên cùng đồ thị, so hai tổng trọng số, rồi hẵng sang bài sau: Euler và Hamilton, đi qua mọi cạnh, hay mọi đỉnh, đúng một lần."}
       ]
     },
-    "csd201-nen-van-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-02-nen-du-lieu-huffman-tron-e296745a.mp4","durationSec":1934.08,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-nen-van-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-02-nen-du-lieu-huffman-tron-e296745a.mp4","durationSec":1934.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8b0b754271932c41","etag":"443545f0c2d3055a24cb7b4e307b55a9","kichThuoc":224879275,"giay":1934,"goc":1796244791201,"tron":true,"noiDung":"0346a2625e92aaca"},
       "parts": [
         {"t":5.1,"den":95.44,"ten":"Phần 1 · Chào bạn · CSD201 Bài 8.B (3/5)"},
         {"t":95.44,"den":218.46,"ten":"Phần 1 · Slide 17: mất mát và không mất mát"},
@@ -6410,7 +6410,7 @@
         {"t":1923.71,"vi":"Bài sau trở lại KMP, chuyên sâu hơn."}
       ]
     },
-    "csd201-ngan-hang-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-02-ngan-hang-cau-hoi-tron-bc56540f.mp4","durationSec":1101.61,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-ngan-hang-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-02-ngan-hang-cau-hoi-tron-bc56540f.mp4","durationSec":1101.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eeaa3bde78264209","etag":"53df42dda9c8acb5b419bb817ffcadf0","kichThuoc":76931283,"giay":1102,"goc":1796252000687,"tron":true,"noiDung":"2ed559aca0af29e4"},
       "parts": [
         {"t":5.1,"den":151.89,"ten":"Phần 1 · Chào bạn · CSD201 Ôn thi 9.2 (1/2)"},
         {"t":151.89,"den":239.22,"ten":"Phần 1 · CLO hai — Ngăn xếp & hàng đợi"},
@@ -6579,7 +6579,7 @@
         {"t":1085.03,"vi":"Giờ bạn kéo xuống dưới video, tự trả lời thành tiếng mười hai câu, rồi hẵng sang bài chín chấm ba: bảng tra độ phức tạp và mười hai cái bẫy."}
       ]
     },
-    "csd201-on-ch0": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-10-thuc-hanh-dem-phep-toan-tron-be3d17c3.mp4","durationSec":1174.46,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch0": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-10-thuc-hanh-dem-phep-toan-tron-be3d17c3.mp4","durationSec":1174.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f53263b76e2f19a5","etag":"8c551a445935ceb15b4baae6df9149ff","kichThuoc":99365355,"giay":1174,"goc":1796127784608,"tron":true,"noiDung":"5c393fa756e099d9"},
       "parts": [
         {"t":5.1,"den":84.28,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.5 (1/2) · Bài 1 — đề: arrayMax"},
         {"t":84.28,"den":170.02,"ten":"Phần 1 · Bài 1 — lời giải"},
@@ -6743,7 +6743,7 @@
         {"t":1157.17,"vi":"Giờ bạn kéo xuống dưới video, tự làm lại các bài bốn tới sáu mà không nhìn lời giải, rồi hẵng sang Chương một: danh sách và danh sách liên kết."}
       ]
     },
-    "csd201-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-07-thuc-hanh-chuong-1-tron-c78523df.mp4","durationSec":1166.68,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-07-thuc-hanh-chuong-1-tron-c78523df.mp4","durationSec":1166.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"51aaff937f1249e7","etag":"b8f6c6e14196923d4998fbf88846b645","kichThuoc":93594520,"giay":1167,"goc":1796128721942,"tron":true,"noiDung":"3ae7d00b070b5798"},
       "parts": [
         {"t":5.1,"den":86.79,"ten":"Phần 1 · Chào bạn · CSD201 bài 1.6 (1/2)"},
         {"t":86.79,"den":184.68,"ten":"Phần 1 · Bài 1 — lời giải · Bài 2 — đề: chèn vào vị trí k"},
@@ -6905,7 +6905,7 @@
         {"t":1148.55,"vi":"Giờ bạn kéo xuống dưới video, tự làm lại các bài bốn tới bảy không nhìn lời giải, rồi hẵng sang Chương hai: ngăn xếp, hàng đợi và hàng đợi ưu tiên."}
       ]
     },
-    "csd201-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-08-thuc-hanh-pe-1-tron-0570aef8.mp4","durationSec":1407.47,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-08-thuc-hanh-pe-1-tron-0570aef8.mp4","durationSec":1407.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"065ab1ec6e472bd1","etag":"f31a4c0507cc591c7b6c13d929592881","kichThuoc":112460876,"giay":1407,"goc":1797099919683,"tron":true,"noiDung":"12dfa149d3bd0e67"},
       "parts": [
         {"t":5.1,"den":84.86,"ten":"Phần 1 · Chào bạn · CSD201 Bài 2.6 (1/2)"},
         {"t":84.86,"den":185.6,"ten":"Phần 1 · Bài 1: ngăn xếp mảng tự nới"},
@@ -7083,7 +7083,7 @@
         {"t":1388.08,"vi":"Ôn tám điều và bảng độ phức tạp, rồi làm quiz Chương hai. Kéo xuống dưới, tự viết lại f1 tới f4 của bài bảy, không nhìn lời giải. Chương tiếp theo là đệ quy."}
       ]
     },
-    "csd201-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-06-thuc-hanh-de-quy-tron-ce298e0c.mp4","durationSec":1212.74,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-06-thuc-hanh-de-quy-tron-ce298e0c.mp4","durationSec":1212.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"060111a71b34ae21","etag":"1abf58286540fb448ebafe5e27d69f04","kichThuoc":103063542,"giay":1213,"goc":1796236582151,"tron":true,"noiDung":"ac996865ba7dc4c0"},
       "parts": [
         {"t":5.1,"den":142.01,"ten":"Phần 1 · Chào bạn · CSD201 Bài 3.5 (1/2)"},
         {"t":142.01,"den":241.26,"ten":"Phần 1 · Bài 2 — in ngược và đảo danh sách bằng đệ quy (PE + phỏng vấn ~15 phút)"},
@@ -7245,7 +7245,7 @@
         {"t":1188.5,"vi":"Giờ bạn kéo xuống dưới video, làm lại bảy bài không nhìn lời giải, chạy test cho tới khi mọi dòng là PASS, rồi làm quiz Chương ba. Sau đó ta sang Chương bốn: cây và cây nhị phân tìm kiếm, nơi đệ quy trở thành cách duyệt tự nhiên nhất."}
       ]
     },
-    "csd201-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-10-on-ch4-tron-4982beca.mp4","durationSec":1674.18,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-10-on-ch4-tron-4982beca.mp4","durationSec":1674.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3556296f44e05443","etag":"a870f585a9c3572a487c8a981289766d","kichThuoc":137035848,"giay":1674,"goc":1796239529301,"tron":true,"noiDung":"6ad176f4f43bbf37"},
       "parts": [
         {"t":5.1,"den":160.26,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.8 (1/3)"},
         {"t":160.26,"den":256.53,"ten":"Phần 1 · Bài 2 — f2: lá, nút một con, chiều cao, khoảng giá, giá lớn nhất (kiểu PE ~15 phút)"},
@@ -7436,7 +7436,7 @@
         {"t":1665.98,"vi":"và ngăn xếp."}
       ]
     },
-    "csd201-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-12-on-ch5-tron-f2156a11.mp4","durationSec":1158.06,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-12-on-ch5-tron-f2156a11.mp4","durationSec":1158.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"94e66cab956d59da","etag":"cf21eb61397e7600eca3d297d97f8f78","kichThuoc":100458488,"giay":1158,"goc":1796241820637,"tron":true,"noiDung":"6ea6795e6873a84b"},
       "parts": [
         {"t":5.1,"den":136.71,"ten":"Phần 1 · Chào bạn · CSD201 Bài 5.8 (1/2)"},
         {"t":136.71,"den":228.2,"ten":"Phần 1 · Bài 2 — f2: BFS và DFS qua mọi đỉnh (kiểu PE ~15 phút)"},
@@ -7579,7 +7579,7 @@
         {"t":1140.98,"vi":"Giờ bạn kéo xuống dưới video, làm lại cả tám bài trong lớp Graph cho tới khi mọi dòng là PASS, rồi hẵng sang chương sáu: sắp xếp."}
       ]
     },
-    "csd201-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-10-on-ch6-tron-e17f89b9.mp4","durationSec":1122.2,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-10-on-ch6-tron-e17f89b9.mp4","durationSec":1122.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a5d870f0a83dbb3e","etag":"bd6f3e7b831fa04ef0d0c22738c56937","kichThuoc":96838342,"giay":1122,"goc":1796243157997,"tron":true,"noiDung":"63bad16288e362ca"},
       "parts": [
         {"t":5.1,"den":146.54,"ten":"Phần 1 · Chào bạn · CSD201 Bài 6.8 (1/2)"},
         {"t":146.54,"den":297.09,"ten":"Phần 1 · Bài 2 — mảng sau từng lượt: insertion và selection (kiểu FE ~15 phút)"},
@@ -7705,7 +7705,7 @@
         {"t":1102.74,"vi":"Giờ bạn kéo xuống dưới video, tự viết lại bốn hàm này cho tới khi mọi dòng là PASS, rồi làm quiz chương sáu. Chương tiếp theo là băm: bảng băm từ con số không."}
       ]
     },
-    "csd201-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-07-on-ch7-tron-9c99625c.mp4","durationSec":1142.14,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-07-on-ch7-tron-9c99625c.mp4","durationSec":1142.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"699eaafe126b76d3","etag":"5ec82b0022ccdcbfcb87c9795b93e1f7","kichThuoc":97615603,"giay":1142,"goc":1796243928289,"tron":true,"noiDung":"a7efacc8aeb7071e"},
       "parts": [
         {"t":5.1,"den":138.77,"ten":"Phần 1 · Chào bạn · CSD201 Bài 7.5 (1/2)"},
         {"t":138.77,"den":223.2,"ten":"Phần 1 · Bài 2 — đếm tần suất từ và topK với HashMap (kiểu PE ~15 phút)"},
@@ -7847,7 +7847,7 @@
         {"t":1120.79,"vi":"Giờ bạn kéo xuống dưới video, gõ lại ba bài và chạy test, mọi dòng PASS, rồi làm quiz Chương bảy, trước khi sang Chương tám: xử lý văn bản, so khớp chuỗi, nén Huffman."}
       ]
     },
-    "csd201-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-07-on-ch8-tron-0432e9cf.mp4","durationSec":1228.08,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-07-on-ch8-tron-0432e9cf.mp4","durationSec":1228.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"88f37b891fe1b52d","etag":"4e040ce5b603aeba76d161e4b8220b54","kichThuoc":103582245,"giay":1228,"goc":1796245637666,"tron":true,"noiDung":"1ea874aebe53ad11"},
       "parts": [
         {"t":5.1,"den":133.02,"ten":"Phần 1 · Chào bạn · CSD201 Bài 8.5 (1/2)"},
         {"t":133.02,"den":251.36,"ten":"Phần 1 · Bài 2 — bảng T[] và KMP, tìm mọi lần xuất hiện (kiểu PE ~20 phút)"},
@@ -7991,7 +7991,7 @@
         {"t":1208.73,"vi":"Giờ bạn kéo xuống dưới video, gõ lại ba bài và chạy test cho mọi dòng PASS, rồi làm quiz Chương tám, trước khi sang phần Nâng cao: Red Black, B tree và danh sách nhảy."}
       ]
     },
-    "csd201-on-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-01-on-pe-85-phut-bdbe72f3.mp4","durationSec":549.78,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-on-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-01-on-pe-85-phut-bdbe72f3.mp4","durationSec":549.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"61fd6954d6aaeaf9","etag":"835ffc2340ac163b9ff7db246209c5b7","kichThuoc":49479019,"giay":555,"goc":1796150061719,"noiDung":"3716f62721c13491"},
       "parts": [
         {"t":0,"den":128.53,"ten":"Chào bạn · CSD201 Ôn thi 9.1"},
         {"t":128.53,"den":256.43,"ten":"Bộ khung gõ thuộc lòng · Viết Java tám"},
@@ -8084,7 +8084,7 @@
         {"t":538.94,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bộ khung trong năm phút mà không nhìn, rồi hẵng sang bài chín chấm hai: ngân hàng câu hỏi vấn đáp."}
       ]
     },
-    "csd201-priority-queue-heap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-02-hang-doi-tron-de82a20c.mp4","durationSec":1649.26,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-priority-queue-heap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-02-hang-doi-tron-de82a20c.mp4","durationSec":1649.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b6d3c1943e62e64","etag":"22df91da05f30a50762dc4760caabcd0","kichThuoc":204711942,"giay":1649,"goc":1796235306488,"tron":true,"noiDung":"8d3e073301bd8d62"},
       "parts": [
         {"t":5.1,"den":105.84,"ten":"Phần 1 · Chào bạn · CSD201 Bài 2.B (1/3) · Slide 3: hàng đợi là gì"},
         {"t":105.84,"den":243.71,"ten":"Phần 1 · Slide 4: năm thao tác trên hàng đợi"},
@@ -8297,7 +8297,7 @@
         {"t":1629.17,"vi":"Kéo xuống dưới video, chạy tay: enqueue bốn, một, ba vào mảng có thứ tự rồi dequeue hai lần, ghi mảng sau mỗi bước. Rồi sang bài hai chấm hai: cài đặt stack và queue."}
       ]
     },
-    "csd201-quicksort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-05-quicksort-lomuto-hoare-chon-chot-509f7a4d.mp4","durationSec":483.52,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-quicksort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-05-quicksort-lomuto-hoare-chon-chot-509f7a4d.mp4","durationSec":483.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21995d495dadc80e","etag":"9e6ded285eed590eda5f1ea9de7d1f65","kichThuoc":41909596,"giay":489,"goc":1796140398222,"noiDung":"2122f08333473d3d"},
       "parts": [
         {"t":0,"den":124.95,"ten":"Chào bạn · CSD201 Bài 6.3 · Phân hoạch Lomuto — có lời giải"},
         {"t":124.95,"den":246.15,"ten":"Độ phức tạp và thảm hoạ mảng đã sắp · Ba cách chữa"},
@@ -8366,7 +8366,7 @@
         {"t":463.77,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Lomuto, chạy trên bảy, hai, chín, bốn, ba, tám, năm, rồi thử một mảng đã sắp, rồi hẵng sang bài sau: merge sort, chia mù quáng, gộp cẩn thận."}
       ]
     },
-    "csd201-sap-xep-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-01-sap-xep-co-ban-chon-chen-noi-bot-tron-494dff1f.mp4","durationSec":1438.91,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-sap-xep-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-01-sap-xep-co-ban-chon-chen-noi-bot-tron-494dff1f.mp4","durationSec":1438.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bfca264370de05ce","etag":"b5ef74e21f7742b5ab11d2a62e919410","kichThuoc":149002503,"giay":1439,"goc":1796242192038,"tron":true,"noiDung":"e7e2705b0c005114"},
       "parts": [
         {"t":5.1,"den":94.21,"ten":"Phần 1 · Chào bạn · CSD201 Bài 6.A (1/4)"},
         {"t":94.21,"den":202.18,"ten":"Phần 1 · Slide 4: sắp xếp chọn · Slide 5: chạy tay selection sort"},
@@ -8561,7 +8561,7 @@
         {"t":1420.03,"vi":"Giờ bạn kéo xuống dưới video, gõ lại partition và quickSort, chạy trên chín số của ví dụ, rồi hẵng sang bài sau: chạy tay từng bước ví dụ này từ slide hai mươi mốt."}
       ]
     },
-    "csd201-sap-xep-hieu-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-02-sap-xep-hieu-qua-quicksort-merge-tron-8d7cbb9c.mp4","durationSec":1482.88,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-sap-xep-hieu-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-02-sap-xep-hieu-qua-quicksort-merge-tron-8d7cbb9c.mp4","durationSec":1482.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1d5c0ab8c810f63c","etag":"0b2a24e60ca65f79f6932cc13eed2cbd","kichThuoc":165224981,"giay":1483,"goc":1796242671363,"tron":true,"noiDung":"eedd2826ce5c5645"},
       "parts": [
         {"t":5.1,"den":82.98,"ten":"Phần 1 · Chào bạn · CSD201 Bài 6.B (1/2)"},
         {"t":82.98,"den":203.78,"ten":"Phần 1 · Slide 24–26: vòng quét thứ hai và thứ ba"},
@@ -8753,7 +8753,7 @@
         {"t":1459.93,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hai vòng của heap sort, chạy trên ba, tám, mười bảy, năm, mười ba, hai mươi lăm, rồi hẵng sang bài sau: quicksort chi tiết, so sánh hai cách phân hoạch Lomuto và Hoare."}
       ]
     },
-    "csd201-sap-xep-tuyen-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-08-sap-xep-tuyen-tinh-counting-radix-bucket-99064050.mp4","durationSec":514.04,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-sap-xep-tuyen-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-08-sap-xep-tuyen-tinh-counting-radix-bucket-99064050.mp4","durationSec":514.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9efd3c413b593833","etag":"0f787a61002068bdaa9daad272a51617","kichThuoc":43778631,"giay":519,"goc":1796142392000,"noiDung":"7981c9a43a82241b"},
       "parts": [
         {"t":0,"den":146.08,"ten":"Chào bạn · CSD201 Bài 6.6 · Counting sort — có lời giải"},
         {"t":146.08,"den":231.56,"ten":"Radix sort = counting sort từng chữ số"},
@@ -8821,7 +8821,7 @@
         {"t":507.42,"vi":"bảng so sánh các thuật toán sắp xếp, cận dưới và cây quyết định."}
       ]
     },
-    "csd201-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-01-slide-cs1-1-3b30c1ca.mp4","durationSec":708.54,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-01-slide-cs1-1-3b30c1ca.mp4","durationSec":708.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0ec0a99b44f4e8ca","etag":"99c6deef4b0d0113b713809397e0b78b","kichThuoc":89982748,"giay":714,"goc":1796142663747,"noiDung":"307948452c45abd0"},
       "parts": [
         {"t":0,"den":87.97,"ten":"Chào bạn · CSD201 ⭐ CS.1 (1/2)"},
         {"t":87.97,"den":192.98,"ten":"Slide 3 — Cài đặt chuẩn trên đoạn đóng"},
@@ -8924,7 +8924,7 @@
         {"t":690.89,"vi":"Giờ bạn kéo xuống dưới video, tự viết firstTrue và lower bound, thử trên mảng rỗng, một phần tử và có trùng, rồi hẵng sang phần hai: đỉnh, ma trận, tìm trên đáp án, số thực và TreeMap."}
       ]
     },
-    "csd201-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-02-slide-cs1-2-cebc3444.mp4","durationSec":683.42,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-02-slide-cs1-2-cebc3444.mp4","durationSec":683.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c590bf6e674a333","etag":"a6706c974499174525188447cf64782b","kichThuoc":90908056,"giay":689,"goc":1796150175032,"noiDung":"9972680a9a70ee3b"},
       "parts": [
         {"t":0,"den":102.57,"ten":"Chào bạn · CSD201 ⭐ CS.1 (2/2) · Slide 13 — Tìm đỉnh"},
         {"t":102.57,"den":226.29,"ten":"Slide 14 — Tìm trong ma trận đã sắp"},
@@ -9020,7 +9020,7 @@
         {"t":670.13,"vi":"Giờ bạn kéo xuống dưới video, tự giải chở hàng và Koko bằng cùng một firstTrue, chỉ đổi hàm check, rồi hẵng sang phần ôn tập: bảy bài phỏng vấn."}
       ]
     },
-    "csd201-slide-cs10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-37-slide-cs10-1-tron-4589dbc0.mp4","durationSec":1315.58,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-37-slide-cs10-1-tron-4589dbc0.mp4","durationSec":1315.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68f1221e0a81b660","etag":"58f94f842c72b30a91d91c0d8884d97a","kichThuoc":164455581,"giay":1316,"goc":1796250883594,"tron":true,"noiDung":"5ae3ff4f77e785ca"},
       "parts": [
         {"t":5.1,"den":146.4,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.10 phần 1a"},
         {"t":146.4,"den":259.57,"ten":"Phần 1 · Slide 4 — Mô phỏng vết chạy, sức chứa ba"},
@@ -9227,7 +9227,7 @@
         {"t":1298.57,"vi":"Giờ bạn kéo xuống dưới video, gõ lại MedianFinder ba dòng, thử với max và max trừ hai, rồi hẵng sang phần HashMap bên trong."}
       ]
     },
-    "csd201-slide-cs10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-38-slide-cs10-2-tron-49bf0e77.mp4","durationSec":1315.97,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-38-slide-cs10-2-tron-49bf0e77.mp4","durationSec":1315.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f4e6eabd6e1852dd","etag":"1e7078c9e5677554b6d59d1ec0567da3","kichThuoc":171950201,"giay":1316,"goc":1796251258387,"tron":true,"noiDung":"e8f57c8bb4bc7cc6"},
       "parts": [
         {"t":5.1,"den":131.62,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.10 phần 2a"},
         {"t":131.62,"den":261.65,"ten":"Phần 1 · Slide 13 — Treeify: 8, 64, 6"},
@@ -9430,7 +9430,7 @@
         {"t":1300.15,"vi":"Giờ bạn kéo xuống dưới video, đặt đồng hồ hai mươi lăm phút, nói to đủ bảy bước với bài bốn tổng, rồi hẵng sang phần bài tập."}
       ]
     },
-    "csd201-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-05-slide-cs2-1-tron-edfcafa6.mp4","durationSec":1215.62,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-05-slide-cs2-1-tron-edfcafa6.mp4","durationSec":1215.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b379d4488485a49e","etag":"901e1c2055bda4d33c25c70b07c02dd7","kichThuoc":141987102,"giay":1216,"goc":1796397820854,"tron":true,"noiDung":"31f3d6cf7c1e6671"},
       "parts": [
         {"t":5.1,"den":98.06,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.2 (1/2)"},
         {"t":98.06,"den":183.92,"ten":"Phần 1 · Slide 3 — Two-sum trên mảng đã sắp"},
@@ -9586,7 +9586,7 @@
         {"t":1194.21,"vi":"Giờ bạn kéo xuống dưới video, tự viết năm bài này và chạy tới khi mọi dòng PASS, rồi hẵng sang phần tiếp: cửa sổ phải chứa đủ, tổng tiền tố, mảng hiệu, ngăn xếp đơn điệu và Kadane."}
       ]
     },
-    "csd201-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-06-slide-cs2-2-tron-576a5fe1.mp4","durationSec":1191.21,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-06-slide-cs2-2-tron-576a5fe1.mp4","durationSec":1191.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"76cbe01aeb485250","etag":"197397d69679ab4a84a83f0ece4fe584","kichThuoc":140639699,"giay":1191,"goc":1796246213285,"tron":true,"noiDung":"f8eab5c8d29911d2"},
       "parts": [
         {"t":5.1,"den":126.56,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.2 phần 2"},
         {"t":126.56,"den":206.51,"ten":"Phần 1 · Slide 15 — Tổng tiền tố 1D"},
@@ -9748,7 +9748,7 @@
         {"t":1174.96,"vi":"Giờ bạn kéo xuống dưới video, tự viết năm bài này và chạy tới khi mọi dòng PASS, rồi hẵng sang bảy bài phỏng vấn của kỹ thuật mảng."}
       ]
     },
-    "csd201-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-09-slide-cs3-1-tron-a6886b59.mp4","durationSec":948.86,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-09-slide-cs3-1-tron-a6886b59.mp4","durationSec":948.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"24ae2591c57f4267","etag":"19994e1289a4e70941996f4f65c6da82","kichThuoc":107137077,"giay":949,"goc":1796246787146,"tron":true,"noiDung":"ab4893c927776004"},
       "parts": [
         {"t":5.1,"den":112.56,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.3 phần 1"},
         {"t":112.56,"den":235.55,"ten":"Phần 1 · Slide 3 — Đệ quy thuần: đếm lời gọi thật"},
@@ -9897,7 +9897,7 @@
         {"t":930.29,"vi":"Giờ bạn kéo xuống dưới video, tự viết năm bài này và chạy tới khi mọi dòng PASS, rồi hẵng sang phần hai: những chỗ tham lam sai, bắt đầu từ đổi tiền."}
       ]
     },
-    "csd201-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-10-slide-cs3-2-tron-daff667d.mp4","durationSec":885.76,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-10-slide-cs3-2-tron-daff667d.mp4","durationSec":885.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8ca9d92d0b5603d","etag":"207a7d8e164bb0149b340b00618e57db","kichThuoc":110517277,"giay":886,"goc":1796247095145,"tron":true,"noiDung":"d44f1a8442e89b83"},
       "parts": [
         {"t":5.1,"den":90.67,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.3 phần 2"},
         {"t":90.67,"den":213.3,"ten":"Phần 1 · Slide 14 — Đổi tiền: số đồng ít nhất"},
@@ -10015,7 +10015,7 @@
         {"t":869.84,"vi":"Giờ bạn kéo xuống dưới video, tự viết hai bản LIS và chạy tới khi PASS, rồi hẵng sang bảy bài phỏng vấn quy hoạch động."}
       ]
     },
-    "csd201-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-13-slide-cs4-1-ab701a0a.mp4","durationSec":784.78,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-13-slide-cs4-1-ab701a0a.mp4","durationSec":784.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4c95b673af0b9751","etag":"ca035fc814cd6210c1e3a1943fbc58c9","kichThuoc":100553857,"giay":790,"goc":1796145662066,"noiDung":"73fe1d60ba08254d"},
       "parts": [
         {"t":0,"den":94.55,"ten":"Chào bạn · CSD201 ⭐ CS.4 (1/3)"},
         {"t":94.55,"den":219.78,"ten":"Slide 3 — Cái túi 0/1: đề và bốn bước"},
@@ -10154,7 +10154,7 @@
         {"t":772.11,"vi":"Giờ bạn kéo xuống dưới video, gõ lại cái túi và LCS có truy vết, rồi hẵng sang phần sau: lưới, xâu đối xứng và quy hoạch động khoảng."}
       ]
     },
-    "csd201-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-14-slide-cs4-2-tron-c3fcc2bf.mp4","durationSec":1235.48,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-14-slide-cs4-2-tron-c3fcc2bf.mp4","durationSec":1235.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"489ae0ac37f77905","etag":"0eaa73106df6b819a56be12e5e942822","kichThuoc":168611714,"giay":1235,"goc":1796247559361,"tron":true,"noiDung":"2db142b6e5071f82"},
       "parts": [
         {"t":5.1,"den":97.02,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.4 (2/3)"},
         {"t":97.02,"den":212.03,"ten":"Phần 1 · Slide 13 — Đường đi có tổng nhỏ nhất"},
@@ -10349,7 +10349,7 @@
         {"t":1218.04,"vi":"Giờ bạn kéo xuống dưới video, viết lại TSP bốn thành phố và bản LCS một hàng, tự kiểm với bảng đầy đủ, rồi hẵng sang bảy bài tập."}
       ]
     },
-    "csd201-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-17-slide-cs5-1-tron-3ae4917b.mp4","durationSec":1062.98,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-17-slide-cs5-1-tron-3ae4917b.mp4","durationSec":1062.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19f3dcf3135a7b98","etag":"f2e1c0fb9dfba722f7989f86e2ebc166","kichThuoc":145010813,"giay":1063,"goc":1796248122107,"tron":true,"noiDung":"86ff6bba10c41bc6"},
       "parts": [
         {"t":5.1,"den":105.27,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.5 (1/3) · Slide 2 — Ba chiến lược"},
         {"t":105.27,"den":243.39,"ten":"Phần 1 · Slide 3 — Tham lam và phản ví dụ đổi tiền"},
@@ -10520,7 +10520,7 @@
         {"t":1046.41,"vi":"Giờ bạn kéo xuống dưới video, gõ lại phòng họp và trạm xăng, rồi hẵng sang phần ba: chia để trị, quickselect và cặp điểm gần nhất."}
       ]
     },
-    "csd201-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-18-slide-cs5-2-0a10d8b4.mp4","durationSec":625.59,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-18-slide-cs5-2-0a10d8b4.mp4","durationSec":625.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e494c76e97ca0d6","etag":"6ed392452b92e7a9eca8b882db022a2f","kichThuoc":88031192,"giay":631,"goc":1796147032582,"noiDung":"792d77fd0db551bf"},
       "parts": [
         {"t":0,"den":82.75,"ten":"Chào bạn · CSD201 ⭐ CS.5 (3/3)"},
         {"t":82.75,"den":219.74,"ten":"Slide 15 — Đếm nghịch thế · Slide 16 — Quickselect"},
@@ -10624,7 +10624,7 @@
         {"t":615.92,"vi":"Giờ bạn kéo xuống dưới video, gõ lại quickselect và đếm nghịch thế, rồi hẵng sang bảy bài tập của xê ét năm."}
       ]
     },
-    "csd201-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-21-slide-cs6-1-tron-f56c0688.mp4","durationSec":946.71,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-21-slide-cs6-1-tron-f56c0688.mp4","durationSec":946.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bceb23bcc4a3cb9d","etag":"a52d3275d05c60392148ff4f0caf2b22","kichThuoc":116718267,"giay":947,"goc":1796248680688,"tron":true,"noiDung":"a7e145e3961765e1"},
       "parts": [
         {"t":5.1,"den":118.39,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.6 phần 1"},
         {"t":118.39,"den":232.97,"ten":"Phần 1 · Slide 3 — Khuôn chọn, đệ quy, bỏ chọn"},
@@ -10775,7 +10775,7 @@
         {"t":930.39,"vi":"Giờ bạn kéo xuống dưới video, gõ lại combination sum hai và tự giải thích vì sao là i lớn hơn start, rồi hẵng sang N-Queens."}
       ]
     },
-    "csd201-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-22-slide-cs6-2-tron-c434eeb0.mp4","durationSec":774.61,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-22-slide-cs6-2-tron-c434eeb0.mp4","durationSec":774.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"490a83e55ec7bb1c","etag":"db6c53b0dca7ef11bc876bbc06729bd7","kichThuoc":111261449,"giay":775,"goc":1796248982375,"tron":true,"noiDung":"081c14936d889e6b"},
       "parts": [
         {"t":5.1,"den":116.96,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.6 phần 2 · Slide 13 — N-Queens"},
         {"t":116.96,"den":223.68,"ten":"Phần 1 · Slide 14 — Cắt nhánh, đo thật số nút · Slide 15 — Sudoku"},
@@ -10900,7 +10900,7 @@
         {"t":758.19,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hàm sinh ngoặc, chạy tới n bằng năm xem có ra bốn mươi hai không, rồi hẵng sang bảy bài phỏng vấn."}
       ]
     },
-    "csd201-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-25-slide-cs7-1-tron-ced4ad82.mp4","durationSec":961.6,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-25-slide-cs7-1-tron-ced4ad82.mp4","durationSec":961.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd72fda2184afa3d","etag":"3cea3ac5fc531d6a8c47d96443514c4d","kichThuoc":118813936,"giay":962,"goc":1796249310832,"tron":true,"noiDung":"963cc72952b213ff"},
       "parts": [
         {"t":5.1,"den":142.88,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.7 phần 1 · Slide 1–2 — Bản đồ cây"},
         {"t":142.88,"den":260.56,"ten":"Phần 1 · Slide 4 — Biến thể: zigzag, nhìn từ phải, độ rộng"},
@@ -11052,7 +11052,7 @@
         {"t":943.5,"vi":"Giờ bạn kéo xuống dưới video, gõ lại lớp TrieDemo với insert, walk và suggest, chạy với sáu từ của slide, rồi hẵng sang cây phân đoạn."}
       ]
     },
-    "csd201-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-26-slide-cs7-2-tron-91461c52.mp4","durationSec":897.09,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-26-slide-cs7-2-tron-91461c52.mp4","durationSec":897.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f21795dea05eaae9","etag":"206fbbcb79a96640f557a3a2ff7a216a","kichThuoc":120715095,"giay":897,"goc":1796249526683,"tron":true,"noiDung":"279438e8e2aefcfb"},
       "parts": [
         {"t":5.1,"den":84.32,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.7 phần 2 · Slide 13 — Cây phân đoạn"},
         {"t":84.32,"den":202.59,"ten":"Phần 1 · Slide 14 — Truy vấn đoạn, cập nhật điểm"},
@@ -11197,7 +11197,7 @@
         {"t":880.58,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hàm lca và hàm book, chạy với dữ liệu của slide, rồi hẵng sang bảy bài phỏng vấn."}
       ]
     },
-    "csd201-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-29-slide-cs8-1-tron-493c8771.mp4","durationSec":1181.21,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-29-slide-cs8-1-tron-493c8771.mp4","durationSec":1181.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d9b2decad64b3d33","etag":"1896b023af05787e52c3323e0f243a43","kichThuoc":141161794,"giay":1181,"goc":1796249866082,"tron":true,"noiDung":"c08905fb0d5e9a77"},
       "parts": [
         {"t":5.1,"den":82.39,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.8 (1/4)"},
         {"t":82.39,"den":169.24,"ten":"Phần 1 · Slide 3 — Đề không nói chữ đồ thị"},
@@ -11404,7 +11404,7 @@
         {"t":1163.81,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Bellman-Ford và 0-1 BFS, rồi hẵng sang phần tiếp: hai phía, SCC, cầu và khớp."}
       ]
     },
-    "csd201-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-30-slide-cs8-2-tron-04d063c8.mp4","durationSec":1012.48,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-30-slide-cs8-2-tron-04d063c8.mp4","durationSec":1012.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1c33f661d8c192ba","etag":"0d070fab8ca4ea6fd8627a7ff00f4f64","kichThuoc":134866138,"giay":1012,"goc":1796250137668,"tron":true,"noiDung":"571fe6131b82c0ec"},
       "parts": [
         {"t":5.1,"den":103.5,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.8 (3/4) · Slide 13 — Đồ thị hai phía"},
         {"t":103.5,"den":260.07,"ten":"Phần 1 · Slide 14 — SCC bằng Kosaraju · Slide 15 — SCC bằng Tarjan"},
@@ -11566,7 +11566,7 @@
         {"t":997.37,"vi":"Giờ bạn kéo xuống dưới video, gõ lại A sao và BFS ổ khoá, rồi hẵng sang bảy bài tập của xê ét tám."}
       ]
     },
-    "csd201-slide-cs9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-33-slide-cs9-1-tron-24a4deef.mp4","durationSec":1021.61,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-33-slide-cs9-1-tron-24a4deef.mp4","durationSec":1021.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d5fa2d734bce310f","etag":"48cdaf97102186d94c409ea75f489ae3","kichThuoc":119891651,"giay":1022,"goc":1796250518642,"tron":true,"noiDung":"fea5ad6ad9c5305b"},
       "parts": [
         {"t":5.1,"den":145.02,"ten":"Phần 1 · Chào bạn · CSD201 ⭐ CS.9 (1/3) · Slide 1 và 2 — Bốn mẫu băm"},
         {"t":145.02,"den":236.39,"ten":"Phần 1 · Slide 4 — Nhóm anagram · Slide 5 — Đếm tần suất"},
@@ -11744,7 +11744,7 @@
         {"t":1006.46,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Rabin-Karp và mở rộng từ tâm, rồi hẵng sang phần cuối: thao tác bit."}
       ]
     },
-    "csd201-slide-cs9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-34-slide-cs9-2-a7d19cdc.mp4","durationSec":522.4,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-cs9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/10-chuyen-sau-thuat-toan-phong-van/10-34-slide-cs9-2-a7d19cdc.mp4","durationSec":522.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c869e52fd40c1702","etag":"5654ced0683594081bcb6abb1311aefd","kichThuoc":59065064,"giay":528,"goc":1796196531719,"noiDung":"231ece3a343abe7a"},
       "parts": [
         {"t":0,"den":120.57,"ten":"Chào bạn · CSD201 ⭐ CS.9 (3/3) · Slide 16 — Bù hai"},
         {"t":120.57,"den":207.91,"ten":"Slide 18 — Kiểm, bật, tắt, đảo bit k · Slide 19 — n & (n−1)"},
@@ -11849,7 +11849,7 @@
         {"t":512.78,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bốn khối xây và Kernighan, rồi hẵng sang bảy bài tập của xê ét chín."}
       ]
     },
-    "csd201-slide-csd1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-tron-3c7902e3.mp4","durationSec":1041.45,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-tron-3c7902e3.mp4","durationSec":1041.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b3775ef2b5c4f2f","etag":"7463a92ae3706c2c0515ab3d8c2b18b1","kichThuoc":121721015,"giay":1041,"goc":1796126397703,"tron":true,"noiDung":"62848030d62b795e"},
       "parts": [
         {"t":5.1,"den":88.56,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.A"},
         {"t":88.56,"den":195.86,"ten":"Phần 1 · Slide 3: giảng viên và cách hỏi bài"},
@@ -11995,7 +11995,7 @@
         {"t":1023.54,"vi":"Giờ bạn kéo xuống dưới video, thử tính với điểm của chính mình xem FE cần bao nhiêu, rồi hẵng sang bài 0.B, nơi ta định nghĩa cấu trúc dữ liệu và giải thuật."}
       ]
     },
-    "csd201-slide-csd10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-01-do-thi-tron-590b59cb.mp4","durationSec":1446,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-01-do-thi-tron-590b59cb.mp4","durationSec":1446,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98ca31186e441077","etag":"f58d2911bde4c723c5983973548813ec","kichThuoc":192925844,"giay":1446,"goc":1796240034971,"tron":true,"noiDung":"eda97f7e4b53c851"},
       "parts": [
         {"t":5.1,"den":97.06,"ten":"Phần 1 · Chào bạn · CSD201 Bài 5.A (1/2) · Slide 1–2: bìa và mục tiêu"},
         {"t":97.06,"den":228.89,"ten":"Phần 1 · Slide 3: đồ thị là gì · Slide 4: định nghĩa G = (V, E)"},
@@ -12180,7 +12180,7 @@
         {"t":1421.26,"vi":"Giờ bạn kéo xuống dưới video, vẽ một đồ thị sáu đỉnh tuỳ ý rồi tìm một đường đi đơn dài ba, một chu trình, các thành phần, đỉnh khớp và cầu, rồi hẵng sang bài sau: cách lưu đồ thị trong máy, và duyệt nó theo chiều rộng, chiều sâu."}
       ]
     },
-    "csd201-slide-csd10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-02-do-thi-luu-duyet-duong-ngan-tron-1439c39e.mp4","durationSec":2732.29,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-02-do-thi-luu-duyet-duong-ngan-tron-1439c39e.mp4","durationSec":2732.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"828067848c5b7ea0","etag":"371789ac61a2347aee891bdbdc3f7f33","kichThuoc":271508533,"giay":2732,"goc":1796240555403,"tron":true,"noiDung":"e128e2400920c5f1"},
       "parts": [
         {"t":5.1,"den":124.64,"ten":"Phần 1 · Chào bạn · CSD201 Bài 5.B (1/5) · Slide 18: danh sách kề"},
         {"t":124.64,"den":210.81,"ten":"Phần 1 · Slide 19: ma trận kề"},
@@ -12519,7 +12519,7 @@
         {"t":2709.74,"vi":"Giờ bạn kéo xuống dưới video, tự chọn một đồ thị ba đỉnh có cạnh âm và chạy tay Floyd, ghi D sau từng k, rồi hẵng sang bài sau, phần hai của chương đồ thị: cây khung nhỏ nhất, Prim và Kruskal."}
       ]
     },
-    "csd201-slide-csd11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-03-cay-khung-euler-tron-2436d571.mp4","durationSec":1847.85,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-03-cay-khung-euler-tron-2436d571.mp4","durationSec":1847.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"35a6e14261a476cf","etag":"e718648d189623385470c0484245fd5c","kichThuoc":192227165,"giay":1848,"goc":1796241289283,"tron":true,"noiDung":"70512e06c7ca179d"},
       "parts": [
         {"t":5.1,"den":101.65,"ten":"Phần 1 · Chào bạn · CSD201 Bài 5.C (1/3) · Slide 1–2: bìa và mục tiêu"},
         {"t":101.65,"den":183.19,"ten":"Phần 1 · Slide 3: MST — nối văn phòng bằng ít cáp nhất"},
@@ -12755,7 +12755,7 @@
         {"t":1825.05,"vi":"Giờ bạn kéo xuống dưới video, vẽ ba đồ thị tuỳ ý, đếm bậc rồi kết luận có chu trình Euler, đường đi Euler, hay không có gì, rồi hẵng sang bài sau: điều kiện đủ, và thuật toán dựng chu trình Euler."}
       ]
     },
-    "csd201-slide-csd11-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-04-do-thi-euler-tron-20ba047f.mp4","durationSec":2267.73,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd11-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/05-do-thi/05-04-do-thi-euler-tron-20ba047f.mp4","durationSec":2267.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"67a5ebb916951883","etag":"3ed2a3ce16c6f5533062576aa44705c8","kichThuoc":224627568,"giay":2268,"goc":1797100000473,"tron":true,"noiDung":"af0c10d0e2edd811"},
       "parts": [
         {"t":5.1,"den":144.15,"ten":"Phần 1 · Chào bạn · CSD201 Bài 5.D (1/4)"},
         {"t":144.15,"den":225.95,"ten":"Phần 1 · Slide 17: vì sao chỉ có thể kẹt tại v0"},
@@ -13038,7 +13038,7 @@
         {"t":2244.83,"vi":"Giờ bạn kéo xuống dưới video, tô tuần tự chu trình C năm theo thứ tự chỉ số rồi tô lại, rồi hẵng sang bài sau: quay lại nền móng của đồ thị, ba cách biểu diễn một đồ thị trong bộ nhớ, ma trận kề, danh sách kề và ma trận liên thuộc."}
       ]
     },
-    "csd201-slide-csd12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-01-sap-xep-co-ban-chon-chen-noi-bot-tron-494dff1f.mp4","durationSec":1438.91,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-01-sap-xep-co-ban-chon-chen-noi-bot-tron-494dff1f.mp4","durationSec":1438.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bfca264370de05ce","etag":"b5ef74e21f7742b5ab11d2a62e919410","kichThuoc":149002503,"giay":1439,"goc":1796242192038,"tron":true,"noiDung":"e7e2705b0c005114"},
       "parts": [
         {"t":5.1,"den":94.21,"ten":"Phần 1 · Chào bạn · CSD201 Bài 6.A (1/4)"},
         {"t":94.21,"den":202.18,"ten":"Phần 1 · Slide 4: sắp xếp chọn · Slide 5: chạy tay selection sort"},
@@ -13233,7 +13233,7 @@
         {"t":1420.03,"vi":"Giờ bạn kéo xuống dưới video, gõ lại partition và quickSort, chạy trên chín số của ví dụ, rồi hẵng sang bài sau: chạy tay từng bước ví dụ này từ slide hai mươi mốt."}
       ]
     },
-    "csd201-slide-csd12-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-02-sap-xep-hieu-qua-quicksort-merge-tron-8d7cbb9c.mp4","durationSec":1482.88,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd12-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-02-sap-xep-hieu-qua-quicksort-merge-tron-8d7cbb9c.mp4","durationSec":1482.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1d5c0ab8c810f63c","etag":"0b2a24e60ca65f79f6932cc13eed2cbd","kichThuoc":165224981,"giay":1483,"goc":1796242671363,"tron":true,"noiDung":"eedd2826ce5c5645"},
       "parts": [
         {"t":5.1,"den":82.98,"ten":"Phần 1 · Chào bạn · CSD201 Bài 6.B (1/2)"},
         {"t":82.98,"den":203.78,"ten":"Phần 1 · Slide 24–26: vòng quét thứ hai và thứ ba"},
@@ -13425,7 +13425,7 @@
         {"t":1459.93,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hai vòng của heap sort, chạy trên ba, tám, mười bảy, năm, mười ba, hai mươi lăm, rồi hẵng sang bài sau: quicksort chi tiết, so sánh hai cách phân hoạch Lomuto và Hoare."}
       ]
     },
-    "csd201-slide-csd13-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-01-bang-bam-ham-bam-tron-4dd88afc.mp4","durationSec":1452.25,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd13-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-01-bang-bam-ham-bam-tron-4dd88afc.mp4","durationSec":1452.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e2f5a89becfdc916","etag":"39505a9834fefc075a11e5dc985c410f","kichThuoc":178913650,"giay":1452,"goc":1796243497250,"tron":true,"noiDung":"7349d5525d114865"},
       "parts": [
         {"t":5.1,"den":86.4,"ten":"Phần 1 · Chào bạn · CSD201 Bài 7.A (1/4)"},
         {"t":86.4,"den":203,"ten":"Phần 1 · Slide 3: vì sao cần băm"},
@@ -13649,7 +13649,7 @@
         {"t":1430.78,"vi":"Giờ bạn kéo xuống dưới video, gõ lại việc chèn tám mươi chín, mười tám, bốn mươi chín, năm mươi tám, sáu mươi chín bằng cả hai kiểu dò, rồi hẵng sang bài sau: dây chuyền, băm gộp, bucket và xóa."}
       ]
     },
-    "csd201-slide-csd13-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-02-bang-bam-day-chuyen-xoa-tron-239f307a.mp4","durationSec":1492.5,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd13-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-02-bang-bam-day-chuyen-xoa-tron-239f307a.mp4","durationSec":1492.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6d7b1291eda72052","etag":"0c0a2777e2a9adae508b46780142329d","kichThuoc":201680437,"giay":1493,"goc":1797100360441,"tron":true,"noiDung":"1260d018f52f1996"},
       "parts": [
         {"t":5.1,"den":111.41,"ten":"Phần 1 · Chào bạn · CSD201 Bài 7.B (1/2)"},
         {"t":111.41,"den":186.78,"ten":"Phần 1 · Slide 22–23: băm gộp dây (coalesced) và vùng hầm"},
@@ -13845,7 +13845,7 @@
         {"t":1472.28,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bộ đếm từ bằng HashMap, kiểm tra the bốn lần và sáu từ phân biệt, rồi hẵng sang bài sau: hàm băm, giao ước hashCode và equals."}
       ]
     },
-    "csd201-slide-csd14-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-01-xu-ly-van-ban-tron-1ad449ab.mp4","durationSec":1384.24,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd14-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-01-xu-ly-van-ban-tron-1ad449ab.mp4","durationSec":1384.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4303e665c784e109","etag":"98020c0326f6c5786ad3ac88e2aa367d","kichThuoc":167526205,"giay":1384,"goc":1796244280563,"tron":true,"noiDung":"8db867b01d23bf42"},
       "parts": [
         {"t":5.1,"den":94.79,"ten":"Phần 1 · Chào bạn · CSD201 Bài 8.A (1/5)"},
         {"t":94.79,"den":218.77,"ten":"Phần 1 · Slide 3: văn bản số ở khắp nơi"},
@@ -14036,7 +14036,7 @@
         {"t":1364.73,"vi":"Giờ bạn kéo xuống dưới video, dựng T của một không một không một một bằng tay, rồi chạy lại KmpTrace và đối chiếu mười bốn phép so, rồi hẵng sang bài sau: nén dữ liệu và mã Huffman."}
       ]
     },
-    "csd201-slide-csd14-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-02-nen-du-lieu-huffman-tron-e296745a.mp4","durationSec":1934.08,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd14-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/08-xu-ly-van-ban/08-02-nen-du-lieu-huffman-tron-e296745a.mp4","durationSec":1934.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8b0b754271932c41","etag":"443545f0c2d3055a24cb7b4e307b55a9","kichThuoc":224879275,"giay":1934,"goc":1796244791201,"tron":true,"noiDung":"0346a2625e92aaca"},
       "parts": [
         {"t":5.1,"den":95.44,"ten":"Phần 1 · Chào bạn · CSD201 Bài 8.B (3/5)"},
         {"t":95.44,"den":218.46,"ten":"Phần 1 · Slide 17: mất mát và không mất mát"},
@@ -14337,7 +14337,7 @@
         {"t":1923.71,"vi":"Bài sau trở lại KMP, chuyên sâu hơn."}
       ]
     },
-    "csd201-slide-csd2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-02-nhap-mon-ctdl-giai-thuat-tron-73934b8f.mp4","durationSec":985.32,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-02-nhap-mon-ctdl-giai-thuat-tron-73934b8f.mp4","durationSec":985.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0bee5344f23fbdf2","etag":"6abe3d1e8e3d34d3aa34602d940462a7","kichThuoc":135117009,"giay":985,"goc":1796126706705,"tron":true,"noiDung":"f886d0da01cfa0aa"},
       "parts": [
         {"t":5.1,"den":95.86,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.B"},
         {"t":95.86,"den":201.8,"ten":"Phần 1 · Chạy thật: chọn cấu trúc theo việc cần làm"},
@@ -14474,7 +14474,7 @@
         {"t":965.74,"vi":"Giờ bạn kéo xuống dưới video, tự viết mã giả tìm số lớn nhất trong bốn số rồi dịch sang Java, tìm lỗ hổng trước khi chạy, rồi hẵng sang bài 0.C: đo xem một giải thuật tốn bao nhiêu."}
       ]
     },
-    "csd201-slide-csd3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-03-do-phuc-tap-thoi-gian-chay-tron-29c5140d.mp4","durationSec":1710.81,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-03-do-phuc-tap-thoi-gian-chay-tron-29c5140d.mp4","durationSec":1710.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f3030f9a190630c9","etag":"437859baaf0ebdbc3cddf72d02b62096","kichThuoc":218003611,"giay":1711,"goc":1796126982029,"tron":true,"noiDung":"0640a50b64db1903"},
       "parts": [
         {"t":5.1,"den":134.39,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.C"},
         {"t":134.39,"den":228.58,"ten":"Phần 1 · Slide 4: thế nào là thuật toán tốt"},
@@ -14739,7 +14739,7 @@
         {"t":1690.25,"vi":"Giờ bạn kéo xuống dưới video, tự chứng minh ba n cộng bảy là O n bằng cách chọn c và n không, rồi hẵng sang bài 0.D: các quy tắc của Big-O, cùng Omega và Theta."}
       ]
     },
-    "csd201-slide-csd3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-04-quy-tac-big-o-omega-theta-tron-a59668de.mp4","durationSec":3356.35,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-04-quy-tac-big-o-omega-theta-tron-a59668de.mp4","durationSec":3356.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"50f45539dd2fb729","etag":"6fc4d70b76ec2cb0d69769b1631df903","kichThuoc":382705542,"giay":3356,"goc":1796234182113,"tron":true,"noiDung":"d92a0fcf104c9b52"},
       "parts": [
         {"t":5.1,"den":148.55,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.D (1/6)"},
         {"t":148.55,"den":244.51,"ten":"Phần 1 · Slide 25: luật Big-Oh — bỏ bậc thấp, bỏ hằng số"},
@@ -15229,7 +15229,7 @@
         {"t":3334.74,"vi":"Giờ bạn kéo xuống dưới video, chọn bài tổng tập con, tự mô tả chứng cứ là gì và phép kiểm tra ra sao, rồi hẵng sang bài không chấm ba, Big-O ngôn ngữ của hiệu năng, và bài không chấm năm, thực hành đếm phép toán."}
       ]
     },
-    "csd201-slide-csd4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-01-slide-danh-sach-lien-ket-tron-52d6429b.mp4","durationSec":2058.73,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/01-danh-sach-lien-ket/01-01-slide-danh-sach-lien-ket-tron-52d6429b.mp4","durationSec":2058.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"101ece5f35deae8e","etag":"c9a90af1472c9f3e4c8d30c4c9684e99","kichThuoc":246179851,"giay":2059,"goc":1796128114080,"tron":true,"noiDung":"676c4e411791cbb6"},
       "parts": [
         {"t":5.1,"den":136.44,"ten":"Phần 1 · Chào bạn · CSD201 Chương 1"},
         {"t":136.44,"den":239.29,"ten":"Phần 1 · Chạy thật: một hàm, hai cài đặt · Slide 4: mảng vướng ở đâu"},
@@ -15547,7 +15547,7 @@
         {"t":2040.7,"vi":"Giờ bạn kéo xuống dưới video, gõ lại lớp Node và hàm add, removeLast của danh sách đôi, thử cả danh sách một nút, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "csd201-slide-csd5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-01-ngan-xep-tron-1196e976.mp4","durationSec":1819.29,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-01-ngan-xep-tron-1196e976.mp4","durationSec":1819.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99ad36f09190466a","etag":"7c8b37d33b12723534f48db2ad4172ef","kichThuoc":207397901,"giay":1819,"goc":1796129009100,"tron":true,"noiDung":"6a048163a04142da"},
       "parts": [
         {"t":5.1,"den":101.96,"ten":"Phần 1 · Chào bạn · CSD201 Bài 2.A (1/4) · Slide 3: ngăn xếp là gì"},
         {"t":101.96,"den":230.49,"ten":"Phần 1 · Slide 4: năm thao tác trên ngăn xếp"},
@@ -15799,7 +15799,7 @@
         {"t":1798.75,"vi":"Giờ bạn kéo xuống dưới video, tự chạy tay trình kiểm tra thẻ trên div, p, đóng div, đóng p, rồi hẵng sang bài hai chấm B: hàng đợi, vào trước ra trước, và hàng đợi bằng mảng vòng."}
       ]
     },
-    "csd201-slide-csd6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-02-hang-doi-tron-de82a20c.mp4","durationSec":1649.26,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-02-hang-doi-tron-de82a20c.mp4","durationSec":1649.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b6d3c1943e62e64","etag":"22df91da05f30a50762dc4760caabcd0","kichThuoc":204711942,"giay":1649,"goc":1796235306488,"tron":true,"noiDung":"8d3e073301bd8d62"},
       "parts": [
         {"t":5.1,"den":105.84,"ten":"Phần 1 · Chào bạn · CSD201 Bài 2.B (1/3) · Slide 3: hàng đợi là gì"},
         {"t":105.84,"den":243.71,"ten":"Phần 1 · Slide 4: năm thao tác trên hàng đợi"},
@@ -16012,7 +16012,7 @@
         {"t":1629.17,"vi":"Kéo xuống dưới video, chạy tay: enqueue bốn, một, ba vào mảng có thứ tự rồi dequeue hai lần, ghi mảng sau mỗi bước. Rồi sang bài hai chấm hai: cài đặt stack và queue."}
       ]
     },
-    "csd201-slide-csd7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-01-de-quy-tron-c41979e2.mp4","durationSec":2065.09,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/03-de-quy/03-01-de-quy-tron-c41979e2.mp4","durationSec":2065.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"76ede663c26bad21","etag":"d1a3c993899318a6f8db4dda69996701","kichThuoc":237115103,"giay":2065,"goc":1796235888613,"tron":true,"noiDung":"a8e2a748f0878a0c"},
       "parts": [
         {"t":5.1,"den":83.17,"ten":"Phần 1 · Chào bạn · CSD201 Bài 3.A (1/3) · Slide 1–2: mục tiêu chương"},
         {"t":83.17,"den":212.11,"ten":"Phần 1 · Slide 3: định nghĩa đệ quy · Slide 4: giai thừa và Fibonacci"},
@@ -16313,7 +16313,7 @@
         {"t":2044.42,"vi":"Giờ bạn kéo xuống dưới video, lần tay Tháp Hà Nội ba đĩa và ghi lại bảy nước, rồi hẵng sang bài ba chấm hai: các ví dụ minh hoạ như giai thừa, vẽ thước, tìm kiếm nhị phân đệ quy và duyệt cây thư mục."}
       ]
     },
-    "csd201-slide-csd8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-01-cay-tron-a9ef5d65.mp4","durationSec":1618.73,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-01-cay-tron-a9ef5d65.mp4","durationSec":1618.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"240f558ee4d3f6df","etag":"38f85f490fca34279cf32900abbdb273","kichThuoc":184437003,"giay":1619,"goc":1796129593906,"tron":true,"noiDung":"14739a209edcc8a3"},
       "parts": [
         {"t":5.1,"den":139.73,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.A (1/2) · Slide 3: cây là gì"},
         {"t":139.73,"den":248.73,"ten":"Phần 1 · Slide 4: thuật ngữ — gốc, lá, mức, chiều cao"},
@@ -16515,7 +16515,7 @@
         {"t":1590.58,"vi":"Giờ bạn kéo xuống dưới video, dựng cây từ inorder bốn, hai, năm, một, ba và preorder một, hai, bốn, năm, ba, rồi viết postorder, rồi hẵng sang bài bốn B: cài đặt cây nhị phân bằng mảng và nút liên kết, và cây nhị phân tìm kiếm."}
       ]
     },
-    "csd201-slide-csd8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-02-cai-dat-cay-va-bst-tron-8c7b882c.mp4","durationSec":2492.35,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-02-cai-dat-cay-va-bst-tron-8c7b882c.mp4","durationSec":2492.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d0e9d6ad73579464","etag":"e6a9ca3e6b6036277b71bcc492cb8fbb","kichThuoc":255470639,"giay":2492,"goc":1796237037334,"tron":true,"noiDung":"96c96d935b4244d3"},
       "parts": [
         {"t":5.1,"den":147.54,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.B (1/4)"},
         {"t":147.54,"den":252.7,"ten":"Phần 1 · Slide 19: cài đặt bằng nút liên kết"},
@@ -16812,7 +16812,7 @@
         {"t":2471.49,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Node và BSTree với insert, search, ba phép duyệt và hai cách xoá mà không nhìn lời giải, rồi hẵng sang bài tiếp: cây cân bằng và AVL."}
       ]
     },
-    "csd201-slide-csd9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-03-cay-can-bang-tron-d12fb1c5.mp4","durationSec":1718.44,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-03-cay-can-bang-tron-d12fb1c5.mp4","durationSec":1718.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2ac43eb3012c5821","etag":"8db82ef025c0d0fbd0d8fc5df5d99ec2","kichThuoc":179522003,"giay":1718,"goc":1796238178880,"tron":true,"noiDung":"1003725317c4a8d0"},
       "parts": [
         {"t":5.1,"den":158.46,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.C (1/3)"},
         {"t":158.46,"den":243.47,"ten":"Phần 1 · Slide 4: vì sao phải cân bằng BST"},
@@ -17024,7 +17024,7 @@
         {"t":1693.1,"vi":"Giờ bạn kéo xuống dưới video, chèn một, hai, ba, bốn, năm, sáu, bảy vào AVL rỗng và ghi từng lần xoay, rồi hẵng sang bài bốn D: heap làm hàng đợi ưu tiên, enqueue, dequeue, và dựng heap."}
       ]
     },
-    "csd201-slide-csd9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-04-heap-tron-4d4390f2.mp4","durationSec":2215.74,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-slide-csd9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/04-cay-cay-nhi-phan-tim-kiem/04-04-heap-tron-4d4390f2.mp4","durationSec":2215.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a3fee66de968ec1e","etag":"0438743b45ab87cb9aec068f441d26fd","kichThuoc":198345898,"giay":2216,"goc":1796238829750,"tron":true,"noiDung":"0b848715a0798dbb"},
       "parts": [
         {"t":5.1,"den":140.09,"ten":"Phần 1 · Chào bạn · CSD201 Bài 4.D (1/4)"},
         {"t":140.09,"den":223.68,"ten":"Phần 1 · Slide 18: nhiều heap cho cùng tập khoá"},
@@ -17279,7 +17279,7 @@
         {"t":2207.79,"vi":"trữ."}
       ]
     },
-    "csd201-so-sanh-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-09-so-sanh-cac-thuat-toan-sap-xep-52be5a04.mp4","durationSec":532.58,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-so-sanh-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/06-sap-xep/06-09-so-sanh-cac-thuat-toan-sap-xep-52be5a04.mp4","durationSec":532.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e4bb102707234392","etag":"af7f3666f726ef90720d0a7038d5ba0b","kichThuoc":44008165,"giay":538,"goc":1796141434420,"noiDung":"6b5fd93f147cfbcc"},
       "parts": [
         {"t":0,"den":101.79,"ten":"Chào bạn · CSD201 Bài 6.7 · Bảng cần thuộc"},
         {"t":101.79,"den":234.77,"ten":"Cuộc đua sáu thuật toán — số đo thật"},
@@ -17355,7 +17355,7 @@
         {"t":518.2,"vi":"Giờ bạn kéo xuống dưới video, thuộc lòng bảng tám dòng, tự làm lại ba tình huống, rồi hẵng sang bài sau: thực hành và ôn tập chương sáu, với tám bài kiểu đề PE."}
       ]
     },
-    "csd201-stack-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-01-ngan-xep-tron-1196e976.mp4","durationSec":1819.29,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-stack-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-01-ngan-xep-tron-1196e976.mp4","durationSec":1819.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99ad36f09190466a","etag":"7c8b37d33b12723534f48db2ad4172ef","kichThuoc":207397901,"giay":1819,"goc":1796129009100,"tron":true,"noiDung":"6a048163a04142da"},
       "parts": [
         {"t":5.1,"den":101.96,"ten":"Phần 1 · Chào bạn · CSD201 Bài 2.A (1/4) · Slide 3: ngăn xếp là gì"},
         {"t":101.96,"den":230.49,"ten":"Phần 1 · Slide 4: năm thao tác trên ngăn xếp"},
@@ -17607,7 +17607,7 @@
         {"t":1798.75,"vi":"Giờ bạn kéo xuống dưới video, tự chạy tay trình kiểm tra thẻ trên div, p, đóng div, đóng p, rồi hẵng sang bài hai chấm B: hàng đợi, vào trước ra trước, và hàng đợi bằng mảng vòng."}
       ]
     },
-    "csd201-stack-queue-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-04-cai-dat-stack-queue-365429d0.mp4","durationSec":386.22,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-stack-queue-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-04-cai-dat-stack-queue-365429d0.mp4","durationSec":386.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db8158f790c76eaa","etag":"bfe38ca70b09022605c353ce609bd7e0","kichThuoc":27881580,"giay":391,"goc":1796100005491,"noiDung":"e2b86bb1ef65cc35"},
       "parts": [
         {"t":0,"den":114.79,"ten":"Chào bạn · CSD201 Bài 2.2 · Stack dễ, queue mới khó"},
         {"t":114.79,"den":220.05,"ten":"Chạy tay: nhìn chỉ số quay vòng · Vì sao lưu sz"},
@@ -17666,7 +17666,7 @@
         {"t":380.79,"vi":"Rồi sang bài hai chấm ba: ngăn xếp dùng vào việc gì."}
       ]
     },
-    "csd201-stack-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-05-ung-dung-ngan-xep-8d526be8.mp4","durationSec":584.11,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-stack-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/02-ngan-xep-hang-doi/02-05-ung-dung-ngan-xep-8d526be8.mp4","durationSec":584.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc4d338390e79dc7","etag":"f7e439d02165067da7bb06f1c3801450","kichThuoc":41804534,"giay":589,"goc":1796076979392,"noiDung":"ec97f7564ad21864"},
       "parts": [
         {"t":0,"den":100.82,"ten":"Chào bạn · CSD201 Bài 2.3 · Một quy tắc cho mọi ứng dụng"},
         {"t":100.82,"den":178.14,"ten":"Mô phỏng: chuỗi cân bằng · Mô phỏng: chuỗi sai thứ tự"},
@@ -17752,7 +17752,7 @@
         {"t":572.57,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hàm tính hậu tố, thử với biểu thức sáu hai ba cộng trừ, rồi làm bài hai và ba của phần thực hành nhé."}
       ]
     },
-    "csd201-tai-lieu-tham-khao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-tron-3c7902e3.mp4","durationSec":1041.45,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-tai-lieu-tham-khao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-tron-3c7902e3.mp4","durationSec":1041.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b3775ef2b5c4f2f","etag":"7463a92ae3706c2c0515ab3d8c2b18b1","kichThuoc":121721015,"giay":1041,"goc":1796126397703,"tron":true,"noiDung":"62848030d62b795e"},
       "parts": [
         {"t":5.1,"den":88.56,"ten":"Phần 1 · Chào bạn · CSD201 Bài 0.A"},
         {"t":88.56,"den":195.86,"ten":"Phần 1 · Slide 3: giảng viên và cách hỏi bài"},
@@ -17898,7 +17898,7 @@
         {"t":1023.54,"vi":"Giờ bạn kéo xuống dưới video, thử tính với điểm của chính mình xem FE cần bao nhiêu, rồi hẵng sang bài 0.B, nơi ta định nghĩa cấu trúc dữ liệu và giải thuật."}
       ]
     },
-    "csd201-va-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-05-xu-ly-va-cham-chuyen-sau-54ed9910.mp4","durationSec":462.84,"nguonCau":"srt","nguonPhan":"canh",
+    "csd201-va-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/07-bam/07-05-xu-ly-va-cham-chuyen-sau-54ed9910.mp4","durationSec":462.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ab5c1cab285cf3a4","etag":"c0fc092f483f6570fe2d507ca89f8c01","kichThuoc":38141741,"giay":468,"goc":1796141915768,"noiDung":"6895dd88b78256cf"},
       "parts": [
         {"t":0,"den":92.87,"ten":"Chào bạn · CSD201 Bài 7.3"},
         {"t":92.87,"den":195.44,"ten":"Ví dụ có lời giải: chèn và tìm với dò tuyến tính"},

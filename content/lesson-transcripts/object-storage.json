@@ -2,7 +2,7 @@
   "courseSlug": "object-storage",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "os-0-0-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-01-object-storage-la-gi-e458968e.mp4","durationSec":568.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-0-0-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-01-object-storage-la-gi-e458968e.mp4","durationSec":568.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2b94a05a1d441145","etag":"d6954936db1b46c70ce2952355a4b07d","kichThuoc":93490249,"giay":574,"goc":1794892984422,"noiDung":"aed419847ff8f5a5"},
       "parts": [
         {"t":0,"den":97.01,"ten":"Chào bạn · khoá Object Storage · Bài này mang về gì"},
         {"t":97.01,"den":186.75,"ten":"Object, key, bucket · Chạy thật: một ảnh, một key"},
@@ -82,7 +82,7 @@
         {"t":558.7,"vi":"Bạn mở Code Lab Object Storage, mô đun nền tảng. Bài sau: tiền, an toàn, và cách học khoá này."}
       ]
     },
-    "os-0-0b-vi-sao-quan-trong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-02-vi-sao-quan-trong-7cc493db.mp4","durationSec":509.49,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-0b-vi-sao-quan-trong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-02-vi-sao-quan-trong-7cc493db.mp4","durationSec":509.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9ad235d088b8d345","etag":"e06c5b9d9b1914eb1bc0ecf458deeebd","kichThuoc":92957668,"giay":515,"goc":1794891821462,"noiDung":"b94bde10a4f4953f"},
       "parts": [
         {"t":0,"den":84.83,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":84.83,"den":197.18,"ten":"Mô phỏng: hoá đơn lớn dần theo lưu lượng · Bảng 1, 5, 20 TB"},
@@ -181,7 +181,7 @@
         {"t":503.45,"vi":"Bài sau: 0.1, object storage so với hệ thống tệp."}
       ]
     },
-    "os-0-1-vs-fs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-03-vs-file-system-8551dd59.mp4","durationSec":451.29,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-1-vs-fs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-03-vs-file-system-8551dd59.mp4","durationSec":451.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f8bb953228f8269c","etag":"ba6af65d071f297b35d31992e69ae49a","kichThuoc":81812510,"giay":457,"goc":1794892977835,"noiDung":"6c9050ab9fb7614b"},
       "parts": [
         {"t":0,"den":88.06,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":88.06,"den":165.63,"ten":"Chạy thật: hỏi thư mục photos · Slide: không có thư mục"},
@@ -273,7 +273,7 @@
         {"t":444.39,"vi":"Bài sau: 0.2, mô hình ba tầng bucket, key, object."}
       ]
     },
-    "os-0-2-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-04-mo-hinh-ba-tang-d440c74d.mp4","durationSec":455.7,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-2-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/00-object-storage-la-gi/00-04-mo-hinh-ba-tang-d440c74d.mp4","durationSec":455.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bedc8891838bb873","etag":"ddd5cbbe6a0d3dd4763de0bc026ced37","kichThuoc":87553098,"giay":461,"goc":1796288383790,"noiDung":"f4578282963dc003"},
       "parts": [
         {"t":0,"den":116.91,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":116.91,"den":208.81,"ten":"Đo giới hạn · Chạy thật: kho đặt tên key thế nào"},
@@ -360,7 +360,7 @@
         {"t":450.19,"vi":"Hết Mục 0, chương sau bắt đầu với SDK v3."}
       ]
     },
-    "os-1-1-client": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/01-s3-api/01-01-khoi-tao-client-c17297f9.mp4","durationSec":475.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-1-1-client": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/01-s3-api/01-01-khoi-tao-client-c17297f9.mp4","durationSec":475.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2e15e57160d6b752","etag":"d0483865d2007c322d0036c7e67f1e49","kichThuoc":87664742,"giay":481,"goc":1794893645487,"noiDung":"32e37e7209b7c2a5"},
       "parts": [
         {"t":0,"den":83.45,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":83.45,"den":171.36,"ten":"Thứ thật sự được gói · Mô phỏng: dựng client lười"},
@@ -428,7 +428,7 @@
         {"t":463.57,"vi":"Bạn mở Code Lab Object Storage, mô đun AWS SDK cho JavaScript, luyện dựng client cho chắc. Bài sau là bốn lệnh cơ bản."}
       ]
     },
-    "os-1-2-ops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/01-s3-api/01-02-bon-operation-fc4a38a9.mp4","durationSec":412.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-1-2-ops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/01-s3-api/01-02-bon-operation-fc4a38a9.mp4","durationSec":412.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1c5f9995f067dcfe","etag":"adacadf266a5135c1a85f2a84561c825","kichThuoc":76635211,"giay":418,"goc":1794893809313,"noiDung":"32be20796c38b8b1"},
       "parts": [
         {"t":0,"den":80.24,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":80.24,"den":163.7,"ten":"PutObject · Mô phỏng: PUT đè thay cả khối"},
@@ -491,7 +491,7 @@
         {"t":400.92,"vi":"Bạn mở Code Lab Object Storage, mô đun upload và download object, luyện bốn lệnh này. Bài sau là multipart cho tệp lớn."}
       ]
     },
-    "os-1-3-multipart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/01-s3-api/01-03-multipart-upload-2d3794a6.mp4","durationSec":412.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-1-3-multipart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/01-s3-api/01-03-multipart-upload-2d3794a6.mp4","durationSec":412.62,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9270cc9c0d246eee","etag":"de5beae845621543e74eebae75e6506a","kichThuoc":73761797,"giay":418,"goc":1794893983323,"noiDung":"da0c641e342863df"},
       "parts": [
         {"t":0,"den":83.77,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":83.77,"den":168.8,"ten":"Mô phỏng: chuyển nhà bằng thùng đánh số · Ba lệnh, đo thật"},
@@ -555,7 +555,7 @@
         {"t":400.23,"vi":"Bạn mở Code Lab Object Storage, mô đun upload và download, luyện multipart cho chắc. Hết Chương 1, chương sau là những điều riêng của R2."}
       ]
     },
-    "os-10-1-song-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/10-song-qua-do-luong/10-01-song-qua-a4c88e71.mp4","durationSec":1408.71,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-1-song-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/10-song-qua-do-luong/10-01-song-qua-a4c88e71.mp4","durationSec":1408.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"94032c723c47b6b6","etag":"5f58f099c5ccbc41862c0bd1be42464c","kichThuoc":114185149,"giay":1414,"goc":1795047022136,"noiDung":"f5a4e9c123833584"},
       "parts": [
         {"t":0,"den":178.28,"ten":"Mở đầu · bài này học gì"},
         {"t":178.28,"den":355.88,"ten":"Hai dịch vụ tương thích S3"},
@@ -816,7 +816,7 @@
         {"t":1402.79,"vi":"Hẹn gặp lại ở khoá tiếp theo trong lộ trình Backend."}
       ]
     },
-    "os-2-1-egress": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/02-r2-specifics/02-01-zero-egress-98eb5bfc.mp4","durationSec":416.92,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-2-1-egress": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/02-r2-specifics/02-01-zero-egress-98eb5bfc.mp4","durationSec":416.92,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0de0e1c479fe064c","etag":"6c2d3b480b7aae2d5cfebd4e47ffd8d3","kichThuoc":67519089,"giay":422,"goc":1794896354717,"noiDung":"202bffdf727e2e6e"},
       "parts": [
         {"t":0,"den":90.61,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":90.61,"den":179.18,"ten":"Tính lại kịch bản của bài"},
@@ -878,7 +878,7 @@
         {"t":404.8,"vi":"Bạn mở Code Lab Object Storage, mô đun về những điều riêng của Cloudflare R2, luyện tính hoá đơn. Bài sau là những điểm lạ của R2."}
       ]
     },
-    "os-2-2-quirks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/02-r2-specifics/02-02-r2-quirks-91a6b51f.mp4","durationSec":379.92,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-2-2-quirks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/02-r2-specifics/02-02-r2-quirks-91a6b51f.mp4","durationSec":379.92,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"913de027ddee5b42","etag":"d9e864c64ebd0ef574948863c736a302","kichThuoc":66570977,"giay":385,"goc":1794894065624,"noiDung":"2bf184533ab29517"},
       "parts": [
         {"t":0,"den":89.17,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":89.17,"den":164.3,"ten":"Mô phỏng: một key, ba con đường · Hai dạng URL, ký offline"},
@@ -935,7 +935,7 @@
         {"t":368.97,"vi":"Bạn mở Code Lab Object Storage, mô đun về những điều riêng của Cloudflare R2. Bài sau là access key và cách xoay khoá."}
       ]
     },
-    "os-2-3-keys": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/02-r2-specifics/02-03-access-key-rotation-3ca0c539.mp4","durationSec":384.32,"nguonCau":"srt","nguonPhan":"canh",
+    "os-2-3-keys": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/02-r2-specifics/02-03-access-key-rotation-3ca0c539.mp4","durationSec":384.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"075183fb5c850850","etag":"bf8d75c105dc98b530806bc313ea0bbc","kichThuoc":67272599,"giay":390,"goc":1794894486021,"noiDung":"d4d2e7e018143367"},
       "parts": [
         {"t":0,"den":86.73,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":86.73,"den":177,"ten":"Mỗi việc một token · Mô phỏng: một khoá lộ mở được cửa nào"},
@@ -1009,7 +1009,7 @@
         {"t":373.03,"vi":"Bạn mở Code Lab Object Storage, mô đun bảo mật và phân quyền, luyện cho chắc. Hết Chương 2, chương sau là ba loại URL."}
       ]
     },
-    "os-3-1-three-urls": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/03-url-access/03-01-ba-loai-url-76cd1624.mp4","durationSec":550.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-3-1-three-urls": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/03-url-access/03-01-ba-loai-url-76cd1624.mp4","durationSec":550.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6c99efe5fc46b3d1","etag":"c3773088ec25101f6ae20adf82e9396a","kichThuoc":101185683,"giay":556,"goc":1794897294085,"noiDung":"6246f53f1e149ba5"},
       "parts": [
         {"t":0,"den":89.22,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":89.22,"den":166.45,"ten":"Mô phỏng: ba con đường tới một kệ · Đo: trình duyệt nhận gì"},
@@ -1085,7 +1085,7 @@
         {"t":538.42,"vi":"Bạn mở Code Lab Object Storage, mô đun phục vụ tệp qua CDN, luyện cho chắc. Bài sau: Cache-Control theo từng loại nội dung."}
       ]
     },
-    "os-3-2-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/03-url-access/03-02-cache-control-409c6f9e.mp4","durationSec":530.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-3-2-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/03-url-access/03-02-cache-control-409c6f9e.mp4","durationSec":530.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c60128441846fb24","etag":"9f499e6058bba5533dec7b408eaed5f6","kichThuoc":96358961,"giay":536,"goc":1794897835517,"noiDung":"5c9da6b1709f0111"},
       "parts": [
         {"t":0,"den":93.78,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":93.78,"den":187.2,"ten":"Mô phỏng: hạn sử dụng trên hộp sữa"},
@@ -1158,7 +1158,7 @@
         {"t":518.23,"vi":"Bạn mở Code Lab Object Storage, mô đun phục vụ tệp qua CDN, luyện cho chắc. Bài sau: signed URL cho object riêng tư."}
       ]
     },
-    "os-3-3-signed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/03-url-access/03-03-signed-url-c8b95217.mp4","durationSec":507.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-3-3-signed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/03-url-access/03-03-signed-url-c8b95217.mp4","durationSec":507.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6afc586c8bdd9f90","etag":"2758c478583e62d41770440bc0be78b3","kichThuoc":89746461,"giay":513,"goc":1794899331918,"noiDung":"818c151980a58edd"},
       "parts": [
         {"t":0,"den":90.03,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":90.03,"den":167.97,"ten":"Hàm ký của kho · Đo: hợp lệ, không ký, hết hạn, bị sửa"},
@@ -1230,7 +1230,7 @@
         {"t":495.63,"vi":"Bạn mở Code Lab Object Storage, mô đun presigned URL, luyện cho chắc. Hết Chương 3, chương sau là upload thẳng từ trình duyệt."}
       ]
     },
-    "os-4-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/04-presigned-upload/04-01-vi-sao-tai-thang-12c7a778.mp4","durationSec":537.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/04-presigned-upload/04-01-vi-sao-tai-thang-12c7a778.mp4","durationSec":537.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"12f1a122c4e04ee3","etag":"aa75b98324ea141653ced0078a410f86","kichThuoc":91558608,"giay":543,"goc":1794900659977,"noiDung":"7f72bd3e56218a64"},
       "parts": [
         {"t":0,"den":103.4,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":103.4,"den":180.78,"ten":"Ba cách đưa tệp vào bucket · Đo: RAM và byte qua máy chủ"},
@@ -1306,7 +1306,7 @@
         {"t":524.59,"vi":"Bạn mở Code Lab Object Storage, mô đun tải lên thẳng từ trình duyệt, luyện cho chắc. Bài sau: lỗi signableHeaders và trang HTML nằm trong key video."}
       ]
     },
-    "os-4-2-sigv4-bug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/04-presigned-upload/04-02-loi-signableheaders-b5b01e7c.mp4","durationSec":483.05,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-2-sigv4-bug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/04-presigned-upload/04-02-loi-signableheaders-b5b01e7c.mp4","durationSec":483.05,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"860d1e02b6640b3d","etag":"0fede10977fad955cc91d0ace4a3dfe4","kichThuoc":90739693,"giay":488,"goc":1794900742551,"noiDung":"2a641e97006394c0"},
       "parts": [
         {"t":0,"den":90.11,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":90.11,"den":165.28,"ten":"Mã có lỗi: chữ ký phủ những gì"},
@@ -1375,7 +1375,7 @@
         {"t":471.58,"vi":"Bạn mở Code Lab Object Storage, mô đun bảo mật và phân quyền, luyện cho chắc. Hết Chương 4, chương sau là CORS cho trình duyệt."}
       ]
     },
-    "os-5-1-vi-sao-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/05-cors/05-01-vi-sao-cors-0c3c533a.mp4","durationSec":522.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-1-vi-sao-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/05-cors/05-01-vi-sao-cors-0c3c533a.mp4","durationSec":522.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b29376745b4988c2","etag":"5becc2e501688525cde5dbd8347c370f","kichThuoc":94256396,"giay":528,"goc":1794902722068,"noiDung":"a077b0672f09cfab"},
       "parts": [
         {"t":0,"den":100.56,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":100.56,"den":177.86,"ten":"Chính sách cùng origin · Preflight: hỏi trước, gửi sau"},
@@ -1448,7 +1448,7 @@
         {"t":511.43,"vi":"Bạn mở Code Lab Object Storage, mô đun tải thẳng từ trình duyệt, luyện cho chắc. Bài sau: cache preflight và đọc ETag."}
       ]
     },
-    "os-5-2-preflight": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/05-cors/05-02-cache-preflight-569794e0.mp4","durationSec":483.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-2-preflight": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/05-cors/05-02-cache-preflight-569794e0.mp4","durationSec":483.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0949c7ec51f68344","etag":"388c5879b94bf406865e79960111a65d","kichThuoc":102903321,"giay":489,"goc":1794901925985,"noiDung":"73372398a7a51068"},
       "parts": [
         {"t":0,"den":93.19,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":93.19,"den":175.03,"ten":"Đo: request nào có preflight · Không Max-Age: nhớ năm giây"},
@@ -1517,7 +1517,7 @@
         {"t":472.33,"vi":"Bạn mở Code Lab Object Storage, mô đun tải thẳng từ trình duyệt, luyện cho chắc. Bài sau: bốn kiểu lỗi CORS gặp mãi."}
       ]
     },
-    "os-5-3-common-bugs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/05-cors/05-03-bug-cors-pho-bien-d4b473f8.mp4","durationSec":552.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-3-common-bugs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/05-cors/05-03-bug-cors-pho-bien-d4b473f8.mp4","durationSec":552.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6461610d0733f2d8","etag":"5e88169f9a711974230b7794f42d792e","kichThuoc":106568454,"giay":558,"goc":1794902955141,"noiDung":"367a63ac59388b05"},
       "parts": [
         {"t":0,"den":103.11,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":103.11,"den":186.66,"ten":"Bốn kiểu, nhìn một lượt · Kiểu một: origin lệch"},
@@ -1592,7 +1592,7 @@
         {"t":540.89,"vi":"Bạn mở Code Lab Object Storage, mô đun tải thẳng từ trình duyệt, luyện cho chắc. Hết Chương 5, chương sau là lifecycle và dọn rác."}
       ]
     },
-    "os-6-1-abort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/06-lifecycle/06-01-abort-multipart-do-1d0207df.mp4","durationSec":436.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-1-abort": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/06-lifecycle/06-01-abort-multipart-do-1d0207df.mp4","durationSec":436.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"510cd1ee168deb68","etag":"abf4fb8871e2279039bf1295aebcd763","kichThuoc":79935911,"giay":442,"goc":1794902961077,"noiDung":"9d10b3c277f40647"},
       "parts": [
         {"t":0,"den":98.08,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":98.08,"den":187.92,"ten":"Rò rỉ xảy ra thế nào · Đo: lần tải không ai thấy"},
@@ -1657,7 +1657,7 @@
         {"t":425.3,"vi":"Bạn mở Code Lab Object Storage, mô đun lifecycle, chi phí và hiệu năng, luyện cho chắc. Bài sau: hết hạn object theo tuổi."}
       ]
     },
-    "os-6-2-expiration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/06-lifecycle/06-02-het-han-theo-tuoi-c742a033.mp4","durationSec":404.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-2-expiration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/06-lifecycle/06-02-het-han-theo-tuoi-c742a033.mp4","durationSec":404.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1e84e883bcc9b6b2","etag":"ca2e528fde9540b07e88f76fa5f45e44","kichThuoc":72797824,"giay":410,"goc":1794902412911,"noiDung":"2276795f7dc55961"},
       "parts": [
         {"t":0,"den":106.16,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":106.16,"den":182.2,"ten":"Luật theo prefix và ngày mỗi object mang"},
@@ -1715,7 +1715,7 @@
         {"t":391.69,"vi":"Bạn mở Code Lab Object Storage, mô đun lifecycle, chi phí và hiệu năng, luyện cho chắc. Bài sau: object mồ côi giữa database và bucket."}
       ]
     },
-    "os-6-3-orphans": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/06-lifecycle/06-03-object-mo-coi-ec58d876.mp4","durationSec":395.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-3-orphans": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/06-lifecycle/06-03-object-mo-coi-ec58d876.mp4","durationSec":395.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cd3b5827b49f43d7","etag":"bad1c200e839226a54edae867efb2018","kichThuoc":71720004,"giay":400,"goc":1794903014377,"noiDung":"492308e9a08f3575"},
       "parts": [
         {"t":0,"den":92.51,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":92.51,"den":178.93,"ten":"Hai chiều lệch · Vì sao luật lifecycle không làm được"},
@@ -1774,7 +1774,7 @@
         {"t":383.64,"vi":"Bạn mở Code Lab Object Storage, mô đun mẫu lưu trữ cho production, luyện cho chắc. Hết Chương 6, chương sau là quản lý chi phí."}
       ]
     },
-    "os-7-1-drivers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/07-cost/07-01-cai-gi-len-hoa-don-a082d3dd.mp4","durationSec":450.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-1-drivers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/07-cost/07-01-cai-gi-len-hoa-don-a082d3dd.mp4","durationSec":450.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"44f52b558aabd64f","etag":"f641f30f1f0a30cf301e8c1f7b83e157","kichThuoc":86411993,"giay":456,"goc":1794937112265,"noiDung":"dbde0b5ed3423e7e"},
       "parts": [
         {"t":0,"den":92.26,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":92.26,"den":172.03,"ten":"Năm thứ đám mây tính tiền · Giá đọc hôm nay"},
@@ -1840,7 +1840,7 @@
         {"t":439.24,"vi":"Bạn mở Code Lab Object Storage, mô đun lifecycle, chi phí và hiệu năng, luyện cho chắc. Bài sau: vụ nổ thumbnail."}
       ]
     },
-    "os-7-2-thumbnail-explosion": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/07-cost/07-02-vu-no-thumbnail-6010e0bb.mp4","durationSec":410.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-2-thumbnail-explosion": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/07-cost/07-02-vu-no-thumbnail-6010e0bb.mp4","durationSec":410.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1a982ce5d16b3381","etag":"f51956a0a6f61073a3d7449f9c4da571","kichThuoc":75434245,"giay":416,"goc":1794937475146,"noiDung":"064aed3600ce5ed6"},
       "parts": [
         {"t":0,"den":91.88,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":91.88,"den":184.78,"ten":"Đo: một ảnh, mười bốn object · Byte không phải chuyện chính"},
@@ -1902,7 +1902,7 @@
         {"t":398.54,"vi":"Bạn mở Code Lab Object Storage, mô đun ảnh và media, luyện cho chắc. Bài sau: ngân sách, cảnh báo, và điều tra sau sự cố."}
       ]
     },
-    "os-7-3-budgets": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/07-cost/07-03-budget-alert-forensic-0150d535.mp4","durationSec":461.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-3-budgets": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/07-cost/07-03-budget-alert-forensic-0150d535.mp4","durationSec":461.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fed1aec9f563b053","etag":"28dcccd630a0cdd7e6e67fca4b0a812a","kichThuoc":83312319,"giay":467,"goc":1794938251905,"noiDung":"6d7ad0ba400cbbb2"},
       "parts": [
         {"t":0,"den":94.41,"ten":"Ôn nhanh bài trước · Bài này mang về gì"},
         {"t":94.41,"den":174.77,"ten":"Ba lớp, ba câu hỏi · Lớp một: cảnh báo ngân sách hôm nay"},
@@ -1969,7 +1969,7 @@
         {"t":448.61,"vi":"Bạn mở Code Lab Object Storage, mô đun lifecycle, chi phí và hiệu năng, luyện cho chắc. Hết Chương 7, chương sau là chuyển dữ liệu từ S3 sang R2."}
       ]
     },
-    "os-8-1-migrator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/08-migration/08-01-super-slurper-1371183b.mp4","durationSec":1120.39,"nguonCau":"srt","nguonPhan":"cau",
+    "os-8-1-migrator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/08-migration/08-01-super-slurper-1371183b.mp4","durationSec":1120.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"11ae4a495a991ef9","etag":"c6f86a234c2a4a9ebca65699051412fb","kichThuoc":87410942,"giay":1126,"goc":1795012332858,"noiDung":"f1374924db26d1d4"},
       "parts": [
         {"t":0,"den":176.41,"ten":"Mở đầu · bài này học gì"},
         {"t":176.41,"den":352.98,"ten":"Trên dashboard bạn thấy bốn con số"},
@@ -2163,7 +2163,7 @@
         {"t":1112.03,"vi":"Bài sau, 8.2: khi nguồn vẫn nhận ghi mới, ta chuyển dữ liệu bằng ghi song song."}
       ]
     },
-    "os-8-2-sipper": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/08-migration/08-02-sipper-7490d3ad.mp4","durationSec":1172.52,"nguonCau":"srt","nguonPhan":"cau",
+    "os-8-2-sipper": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/08-migration/08-02-sipper-7490d3ad.mp4","durationSec":1172.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bc4c7fc75f60f562","etag":"31eec8271a56d8c004575dc8843a04b6","kichThuoc":95780759,"giay":1178,"goc":1795014337286,"noiDung":"e6a786bc84ddb4c7"},
       "parts": [
         {"t":0,"den":118.8,"ten":"Mở đầu · bài này học gì"},
         {"t":118.8,"den":296.81,"ten":"Vì sao cần nhiều vậy?"},
@@ -2378,7 +2378,7 @@
         {"t":1164.41,"vi":"Bài sau, 8.3: kiểm dữ liệu sau khi chuyển, khi ETag không còn đáng tin."}
       ]
     },
-    "os-8-3-verify": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/08-migration/08-03-verify-552a3fc8.mp4","durationSec":1327.23,"nguonCau":"srt","nguonPhan":"cau",
+    "os-8-3-verify": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/08-migration/08-03-verify-552a3fc8.mp4","durationSec":1327.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1564fa44f8fcfe9c","etag":"a80e9349eb29e20caad7bf4fcb26da92","kichThuoc":104106130,"giay":1332,"goc":1795031390737,"noiDung":"db35af064b0d9909"},
       "parts": [
         {"t":0,"den":180.71,"ten":"Mở đầu · bài này học gì"},
         {"t":180.71,"den":357.61,"ten":"Dựng lab. Vẫn hai MinIO"},
@@ -2620,7 +2620,7 @@
         {"t":1318.31,"vi":"Hết chương di trú. Bài sau, 9.1: cây chẩn đoán lỗi bốn trăm lẻ ba, khi bucket từ chối bạn."}
       ]
     },
-    "os-9-1-common": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/09-chan-doan/09-01-common-15ba262b.mp4","durationSec":1386.43,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-1-common": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/09-chan-doan/09-01-common-15ba262b.mp4","durationSec":1386.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9041cf483347b5c4","etag":"bd99cf912d3abec39fac9eb134b8556f","kichThuoc":109846941,"giay":1392,"goc":1795034055941,"noiDung":"1ee71b368f9470c7"},
       "parts": [
         {"t":0,"den":183.84,"ten":"Mở đầu · bài này học gì"},
         {"t":183.84,"den":363.22,"ten":"Hai trường quan trọng nhất là mã lỗi…"},
@@ -2876,7 +2876,7 @@
         {"t":1382.68,"vi":"Ta chẩn đoán độ trễ."}
       ]
     },
-    "os-9-2-latency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/09-chan-doan/09-02-latency-24404764.mp4","durationSec":1445.85,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-2-latency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-storage/09-chan-doan/09-02-latency-24404764.mp4","durationSec":1445.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0afe2734444902c4","etag":"4b2f11c3c3222644ee1faed4c88a2592","kichThuoc":115698452,"giay":1451,"goc":1795036786949,"noiDung":"d1ca64f92cd97881"},
       "parts": [
         {"t":0,"den":121.78,"ten":"Mở đầu · bài này học gì"},
         {"t":121.78,"den":298.81,"ten":"Câu hỏi giá mới là request thật"},

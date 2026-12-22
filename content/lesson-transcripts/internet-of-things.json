@@ -2,7 +2,7 @@
   "courseSlug": "internet-of-things",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "iot102-analog-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-01-analogread-adc-pwm-a3fd8e5d.mp4","durationSec":1150.86,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-analog-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-01-analogread-adc-pwm-a3fd8e5d.mp4","durationSec":1150.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ad8346d121610526","etag":"3216272b8a4e11342e30a1626c71705b","kichThuoc":118649430,"giay":1156,"goc":1795045534254,"noiDung":"465fa18af3654e88"},
       "parts": [
         {"t":0,"den":160.59,"ten":"Mở đầu · bài này học gì"},
         {"t":160.59,"den":247.06,"ten":"Ví dụ: núm ở chính giữa"},
@@ -220,7 +220,7 @@
         {"t":1142.36,"vi":"Bài sau: cảm biến thật đầu tiên, quang trở. Ánh sáng thành một con số."}
       ]
     },
-    "iot102-arduino-uno": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-01-arduino-uno-chan-sketch-c107596e.mp4","durationSec":1153.91,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-arduino-uno": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-01-arduino-uno-chan-sketch-c107596e.mp4","durationSec":1153.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"617c4d69156e43dc","etag":"9880c1e5c70ac8ea01c8f76e70ec8b58","kichThuoc":137055850,"giay":1159,"goc":1795970528782,"noiDung":"e5d7a72f58540ce5"},
       "parts": [
         {"t":0,"den":122.37,"ten":"Mở đầu · bài này học gì"},
         {"t":122.37,"den":299.05,"ten":"Trước khi đọc định nghĩa"},
@@ -424,7 +424,7 @@
         {"t":1142.53,"vi":"Bài sau, 2.2, ta mở con chip ATmega328: bộ nhớ, xung nhịp, và đường đi khi bạn bấm nạp chương trình."}
       ]
     },
-    "iot102-atmega328": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-02-ben-trong-atmega328-506e7356.mp4","durationSec":842.16,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-atmega328": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-02-ben-trong-atmega328-506e7356.mp4","durationSec":842.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e28ac4901e1dee69","etag":"df46f4385fc4c12e17368e3c80b443c7","kichThuoc":96861387,"giay":847,"goc":1796069967371,"noiDung":"c131314da950755c"},
       "parts": [
         {"t":0,"den":182.14,"ten":"Mở đầu · bài này học gì"},
         {"t":182.14,"den":359.77,"ten":"Khối bên phải là ATmega328, chạy chương trình"},
@@ -590,7 +590,7 @@
         {"t":830.28,"vi":"Bài sau, 2.3, ta học ba công cụ: Arduino IDE, Tinkercad và Fritzing, và xem từng bước khi bấm nút Upload."}
       ]
     },
-    "iot102-bao-mat-de-doa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/10-bao-mat-iot/10-01-bao-mat-de-doa-44196704.mp4","durationSec":1037.74,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-bao-mat-de-doa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/10-bao-mat-iot/10-01-bao-mat-de-doa-44196704.mp4","durationSec":1037.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"26af400a51d0bc0d","etag":"70f1bc5ec6362b172ad6f703a90f0beb","kichThuoc":97985602,"giay":1043,"goc":1795594827500,"noiDung":"b8360490d15909c8"},
       "parts": [
         {"t":0,"den":158.07,"ten":"Mở đầu · bài này học gì"},
         {"t":158.07,"den":336.79,"ten":"Vì sao thiết bị IoT là những máy…"},
@@ -791,7 +791,7 @@
         {"t":1028.28,"vi":"Bài sau, 10.2: biện pháp phòng vệ bạn làm được thật, bắt đầu bằng TLS cho chính broker này."}
       ]
     },
-    "iot102-bao-mat-phong-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/10-bao-mat-iot/10-02-bao-mat-phong-ve-609d0402.mp4","durationSec":1276.48,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-bao-mat-phong-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/10-bao-mat-iot/10-02-bao-mat-phong-ve-609d0402.mp4","durationSec":1276.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"50fb5eaab8e0db89","etag":"90a398bd7148164f097d46a8083c140b","kichThuoc":116796000,"giay":1282,"goc":1795599328545,"noiDung":"2a05f7e22dc1a6e9"},
       "parts": [
         {"t":0,"den":102.1,"ten":"Mở đầu · bài này học gì"},
         {"t":102.1,"den":243.1,"ten":"Là Network Enforced Policy"},
@@ -1046,7 +1046,7 @@
         {"t":1271.83,"vi":"Đoạn bảo mật hôm nay sẽ nằm trong đó."}
       ]
     },
-    "iot102-cam-bien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-01-cam-nhan-tac-dong-710011e3.mp4","durationSec":1054.14,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-cam-bien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-01-cam-nhan-tac-dong-710011e3.mp4","durationSec":1054.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"410223d173720f6f","etag":"3dff28100a6cf0d58fa7db82f719f46f","kichThuoc":85893991,"giay":1059,"goc":1795048864057,"noiDung":"46f57dbc66302c95"},
       "parts": [
         {"t":0,"den":181.94,"ten":"Mở đầu · bài này học gì"},
         {"t":181.94,"den":358.39,"ten":"Slide 14 ghi chú sáu cái tên"},
@@ -1266,7 +1266,7 @@
         {"t":1045.72,"vi":"Bài sau, 6.2, ta mổ xẻ cảm biến siêu âm: vì sao chia cho 58."}
       ]
     },
-    "iot102-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-03-bo-cong-cu-ide-tinkercad-fritzing-c0508dd6.mp4","durationSec":1026.92,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-03-bo-cong-cu-ide-tinkercad-fritzing-c0508dd6.mp4","durationSec":1026.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9eaf7881502da861","etag":"bf129c1aae4a1077951a9a3e5c158921","kichThuoc":124012289,"giay":1032,"goc":1795970406004,"noiDung":"0dd6890de8614504"},
       "parts": [
         {"t":0,"den":179.68,"ten":"Mở đầu · bài này học gì"},
         {"t":179.68,"den":281.1,"ten":"Từ menu Tệp"},
@@ -1454,7 +1454,7 @@
         {"t":1017.31,"vi":"Bài sau, chương ba: định luật Ohm, breadboard, và mạch đầu tiên không làm cháy đèn LED."}
       ]
     },
-    "iot102-debounce": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-04-chong-doi-nut-bam-697a39c7.mp4","durationSec":787.68,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-debounce": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-04-chong-doi-nut-bam-697a39c7.mp4","durationSec":787.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f05f0f33d81ad7a0","etag":"95adf1e50f1fd70aee0a2c74000b312b","kichThuoc":65429813,"giay":793,"goc":1795043563253,"noiDung":"38c383e44837cf2f"},
       "parts": [
         {"t":0,"den":101.83,"ten":"Mở đầu · bài này học gì"},
         {"t":101.83,"den":230.24,"ten":"Vì sao chip thấy cả những cú nảy…"},
@@ -1620,7 +1620,7 @@
         {"t":780.32,"vi":"Bài sau sang chương 5: đọc tín hiệu analog và xuất xung PWM."}
       ]
     },
-    "iot102-digital-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-01-dieu-khien-doc-chan-so-f3cd0acd.mp4","durationSec":1234.94,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-digital-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-01-dieu-khien-doc-chan-so-f3cd0acd.mp4","durationSec":1234.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3253b3340f95a2c5","etag":"b4670f1f6066d5f1ef4eb411a45e52cd","kichThuoc":131917479,"giay":1240,"goc":1795052590415,"noiDung":"956f6768e6cf4035"},
       "parts": [
         {"t":0,"den":91.02,"ten":"Mở đầu · bài này học gì"},
         {"t":91.02,"den":262.43,"ten":"Slide tiếp theo ghi"},
@@ -1845,7 +1845,7 @@
         {"t":1226.84,"vi":"Bài sau: điều khiển nhiều đèn LED bằng mảng và vòng lặp, làm hiệu ứng đèn chạy."}
       ]
     },
-    "iot102-do-an-bao-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-03-do-an-bao-ve-375c5ce3.mp4","durationSec":1093.64,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-do-an-bao-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-03-do-an-bao-ve-375c5ce3.mp4","durationSec":1093.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f90b9549acd89190","etag":"530e9f1ceff9b98c028fee9ea5c70e28","kichThuoc":111075264,"giay":1099,"goc":1797225084888,"noiDung":"2fb36e6b9b45479f"},
       "parts": [
         {"t":0,"den":81.72,"ten":"Mở đầu · bài này học gì"},
         {"t":81.72,"den":164.19,"ten":"Trước khi cắm dây"},
@@ -2013,7 +2013,7 @@
         {"t":1089.68,"vi":"Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "iot102-do-an-lap-ke-hoach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-01-do-an-lap-ke-hoach-b2c48413.mp4","durationSec":1067.94,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-do-an-lap-ke-hoach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-01-do-an-lap-ke-hoach-b2c48413.mp4","durationSec":1067.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b35f8852409ddd79","etag":"9e795a2ab710ec327b020102e32076d4","kichThuoc":99619340,"giay":1073,"goc":1795594763941,"noiDung":"cc718d16acbdb3c8"},
       "parts": [
         {"t":0,"den":183.4,"ten":"Mở đầu · bài này học gì"},
         {"t":183.4,"den":278.4,"ten":"Hai: IoT business plans"},
@@ -2213,7 +2213,7 @@
         {"t":1058.11,"vi":"Bài sau, 11.2: vẽ sơ đồ khối và lưu đồ, ba mươi điểm trên thang chấm của hội đồng."}
       ]
     },
-    "iot102-eeprom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/09-eeprom/09-01-eeprom-1c85e1bb.mp4","durationSec":1330.96,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-eeprom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/09-eeprom/09-01-eeprom-1c85e1bb.mp4","durationSec":1330.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7239a6c0e10fe1e3","etag":"53b2c3477f4dadd1259b0f13f0f07223","kichThuoc":110766616,"giay":1336,"goc":1795061687354,"noiDung":"fdb46e03d4068f24"},
       "parts": [
         {"t":0,"den":178.05,"ten":"Mở đầu · bài này học gì"},
         {"t":178.05,"den":288.26,"ten":"SRAM như tấm bảng trắng"},
@@ -2450,7 +2450,7 @@
         {"t":1325.42,"vi":"Vì sao thiết bị IoT bị tấn công nhiều đến vậy."}
       ]
     },
-    "iot102-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-iot102-bd244395.mp4","durationSec":813.17,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-iot102-bd244395.mp4","durationSec":813.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d97ca362bb64981a","etag":"d8796f180e6d72c03472a6060615b2a4","kichThuoc":94996604,"giay":818,"goc":1794895764413,"noiDung":"3ca833877042a039"},
       "parts": [
         {"t":0,"den":181.45,"ten":"Mở đầu · bài này học gì"},
         {"t":181.45,"den":360.14,"ten":"Tầng ba là dữ liệu và cloud"},
@@ -2610,7 +2610,7 @@
         {"t":804.44,"vi":"Bài sau, 1.1, mở cái máy bốn tầng ra xem kỹ: khái niệm và kiến trúc của IoT."}
       ]
     },
-    "iot102-hien-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-06-hien-thi-ff0baa01.mp4","durationSec":1264.74,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-hien-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-06-hien-thi-ff0baa01.mp4","durationSec":1264.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"22b12f5f59d17734","etag":"ee1f4d26e463b90e01c23c4a37040062","kichThuoc":125552911,"giay":1270,"goc":1795057984852,"noiDung":"97f56add65929b79"},
       "parts": [
         {"t":0,"den":180.8,"ten":"Mở đầu · bài này học gì"},
         {"t":180.8,"den":284.19,"ten":"Dễ nhầm nhất ở đây"},
@@ -2852,7 +2852,7 @@
         {"t":1254.66,"vi":"Bài sau, 7.1, ta đi vào ba đường truyền: Serial, I2C và SPI, và WiFi."}
       ]
     },
-    "iot102-ir-keypad": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-05-ir-keypad-3b22289f.mp4","durationSec":1079.77,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-ir-keypad": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-05-ir-keypad-3b22289f.mp4","durationSec":1079.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"52801b2ee2aa901a","etag":"32c25cd64a1dbcb6482e73197d9291b9","kichThuoc":114538979,"giay":1085,"goc":1795408371920,"noiDung":"88bd1e08800798cf"},
       "parts": [
         {"t":0,"den":126.92,"ten":"Mở đầu · bài này học gì"},
         {"t":126.92,"den":300.81,"ten":"Vì sao phải chớp?"},
@@ -3062,7 +3062,7 @@
         {"t":1069.92,"vi":"Bài sau, 6.6, ta hiển thị kết quả: LED 7 đoạn, màn hình LCD, và ma trận LED."}
       ]
     },
-    "iot102-khai-niem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-01-khai-niem-kien-truc-iot-1bed4a5a.mp4","durationSec":722.15,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-khai-niem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-01-khai-niem-kien-truc-iot-1bed4a5a.mp4","durationSec":722.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"492b7210bfe72808","etag":"d49db69951e7ca1ffb4fa9d2a3d04902","kichThuoc":71804096,"giay":727,"goc":1794887793467,"noiDung":"acdcd0ab6cc9abd1"},
       "parts": [
         {"t":0,"den":179.7,"ten":"Mở đầu · bài này học gì"},
         {"t":179.7,"den":291.51,"ten":"Ý một: Internet of Things là khi ta…"},
@@ -3206,7 +3206,7 @@
         {"t":714.41,"vi":"Bài sau, 1.2, ta soi kỹ tầng một: điều gì biến một vật thành một thing."}
       ]
     },
-    "iot102-led-array": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-02-dieu-khien-nhieu-led-41aa713b.mp4","durationSec":849.77,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-led-array": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-02-dieu-khien-nhieu-led-41aa713b.mp4","durationSec":849.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1a0c5ece552c752a","etag":"c124b4f05a2d11d5c5c49495283f7094","kichThuoc":82529099,"giay":855,"goc":1795043744386,"noiDung":"ed421196a778f647"},
       "parts": [
         {"t":0,"den":149.12,"ten":"Mở đầu · bài này học gì"},
         {"t":149.12,"den":228.84,"ten":"Trước khi đọc mã"},
@@ -3363,7 +3363,7 @@
         {"t":842.93,"vi":"Bài sau: phát hiện đổi trạng thái, đếm số lần nhấn nút."}
       ]
     },
-    "iot102-linh-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/03-dien-tu-mach/03-02-doc-hieu-linh-kien-bo-kit-93105b45.mp4","durationSec":982.62,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-linh-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/03-dien-tu-mach/03-02-doc-hieu-linh-kien-bo-kit-93105b45.mp4","durationSec":982.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"054d28446a5b1c6e","etag":"f21ac9bbbc18b50978b96e48ed7a3074","kichThuoc":83406607,"giay":988,"goc":1795043344891,"noiDung":"8731c07707f5a747"},
       "parts": [
         {"t":0,"den":179.46,"ten":"Mở đầu · bài này học gì"},
         {"t":179.46,"den":269.43,"ten":"Linh kiện thụ động chỉ cản dòng"},
@@ -3549,7 +3549,7 @@
         {"t":972.03,"vi":"Bài sau, 3.3, ta tính mạch: nối tiếp, song song, và bộ chia áp, nền tảng của mọi cảm biến điện trở."}
       ]
     },
-    "iot102-lm35": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-04-lm35-ec9173b0.mp4","durationSec":884.22,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-lm35": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-04-lm35-ec9173b0.mp4","durationSec":884.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5645490cdd52c587","etag":"9948d527298c3c4b68315cf4ae657087","kichThuoc":74680432,"giay":889,"goc":1795052828956,"noiDung":"185663e121e339c8"},
       "parts": [
         {"t":0,"den":180.99,"ten":"Mở đầu · bài này học gì"},
         {"t":180.99,"den":264.78,"ten":"Trong loop, dòng analogRead đọc chân đó, ra…"},
@@ -3709,7 +3709,7 @@
         {"t":875.57,"vi":"Bài sau, 6.5, ta nhận lệnh từ người: điều khiển hồng ngoại và bàn phím 4 nhân 4."}
       ]
     },
-    "iot102-mach-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/03-dien-tu-mach/03-01-dinh-luat-ohm-breadboard-mach-dau-tien-2c26125e.mp4","durationSec":1014.15,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-mach-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/03-dien-tu-mach/03-01-dinh-luat-ohm-breadboard-mach-dau-tien-2c26125e.mp4","durationSec":1014.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"13af2b74452dfbbe","etag":"16ed39dccd94f0e0f1d85fcaf58dd7d9","kichThuoc":104705792,"giay":1019,"goc":1796070196556,"noiDung":"135d0cba4131c5d6"},
       "parts": [
         {"t":0,"den":184.16,"ten":"Mở đầu · bài này học gì"},
         {"t":184.16,"den":358.51,"ten":"Nhìn gần một sợi dây đồng"},
@@ -3894,7 +3894,7 @@
         {"t":1004.68,"vi":"Bài sau, 3.2, ta mở bộ KIT: đọc vòng màu điện trở, và biết từng linh kiện dùng làm gì."}
       ]
     },
-    "iot102-mang-iot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/07-truyen-thong-mang/07-02-mang-iot-5df5460f.mp4","durationSec":1326.53,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-mang-iot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/07-truyen-thong-mang/07-02-mang-iot-5df5460f.mp4","durationSec":1326.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"468385ed13c491be","etag":"5a0ab6cd44bc745942dd1fcb4365799b","kichThuoc":126791248,"giay":1332,"goc":1795059753231,"noiDung":"12dd47ba1e7f01fb"},
       "parts": [
         {"t":0,"den":145.92,"ten":"Mở đầu · bài này học gì"},
         {"t":145.92,"den":311.73,"ten":"Slide tiếp theo nói về medium"},
@@ -4148,7 +4148,7 @@
         {"t":1317.52,"vi":"Bài sau, 7.3, ta quay về board: gửi lệnh từ máy tính xuống Arduino qua Serial."}
       ]
     },
-    "iot102-millis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-01-millis-3b032f57.mp4","durationSec":913.09,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-millis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-01-millis-3b032f57.mp4","durationSec":913.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2727ca8f78b01752","etag":"386dc3c95339fcfb485d03e6c9efcc2a","kichThuoc":83505389,"giay":918,"goc":1795057644500,"noiDung":"4a52266d3723324d"},
       "parts": [
         {"t":0,"den":109.78,"ten":"Mở đầu · bài này học gì"},
         {"t":109.78,"den":247.85,"ten":"Chạy thật: chân 13 đổi mức đúng mỗi…"},
@@ -4341,7 +4341,7 @@
         {"t":905.58,"vi":"Bài sau, 8.2: ngắt ngoài, khi ngay cả loop nhanh vẫn chưa đủ nhanh."}
       ]
     },
-    "iot102-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/12-nang-cao/12-01-di-tiep-ve-dau-0d999f08.mp4","durationSec":1022.76,"nguonCau":"srt","nguonPhan":"canh",
+    "iot102-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/12-nang-cao/12-01-di-tiep-ve-dau-0d999f08.mp4","durationSec":1022.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"24e08b1db68937ce","etag":"c4056058e7f38857b83505dce8457e65","kichThuoc":96364242,"giay":1028,"goc":1797223648982,"noiDung":"adaa72b7158312eb"},
       "parts": [
         {"t":0,"den":83.37,"ten":"Ôn 11.3 · chào bài A.1 · Bốn bức tường ngoài đời thật"},
         {"t":83.37,"den":180.14,"ten":"Bản đồ bốn cánh cửa (3D) · Cánh cửa 1: Nâng lên ESP32"},
@@ -4494,7 +4494,7 @@
         {"t":1012.92,"vi":"Chúc mừng bạn đã hoàn thành trọn vẹn IOT102, chúc bảo vệ đồ án thật tốt và hẹn gặp ở khoá chuyên sâu nhé."}
       ]
     },
-    "iot102-ngat-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-02-ngat-ngoai-dc013925.mp4","durationSec":1056.56,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-ngat-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-02-ngat-ngoai-dc013925.mp4","durationSec":1056.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f8e1be72bbcf110a","etag":"97cb145e0529d87b22674f88dd96b27d","kichThuoc":91198737,"giay":1062,"goc":1795060361746,"noiDung":"35643e9f804f35c5"},
       "parts": [
         {"t":0,"den":181.26,"ten":"Mở đầu · bài này học gì"},
         {"t":181.26,"den":272.89,"ten":"Hai: chân 2 đổi mức về điện"},
@@ -4694,7 +4694,7 @@
         {"t":1048.01,"vi":"Bài sau, 8.3: ngắt định thời, làm một việc đúng nhịp tuyệt đối dù loop bận đến đâu."}
       ]
     },
-    "iot102-quang-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-02-quang-tro-9285aef2.mp4","durationSec":1173.97,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-quang-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-02-quang-tro-9285aef2.mp4","durationSec":1173.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a9885b0c84c58857","etag":"1f28d282f29f7321b608a3b1be6dfc59","kichThuoc":125965968,"giay":1179,"goc":1795047691660,"noiDung":"8eef044e8faa5e22"},
       "parts": [
         {"t":0,"den":182.66,"ten":"Mở đầu · bài này học gì"},
         {"t":182.66,"den":316.5,"ten":"Vê ra bằng vê vào nhân e-rờ hai"},
@@ -4923,7 +4923,7 @@
         {"t":1167.51,"vi":"Bài sau: làm mờ dần và pha màu đèn RGB."}
       ]
     },
-    "iot102-rgb-fading": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-03-rgb-fading-489bc263.mp4","durationSec":1059.75,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-rgb-fading": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-03-rgb-fading-489bc263.mp4","durationSec":1059.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e9a9b280baee14b2","etag":"96d29796d3f19af8484a987085038eaf","kichThuoc":99922748,"giay":1065,"goc":1795045976649,"noiDung":"b03e42176af25250"},
       "parts": [
         {"t":0,"den":126.24,"ten":"Mở đầu · bài này học gì"},
         {"t":126.24,"den":205.01,"ten":"Chạy thật trên chip ảo"},
@@ -5131,7 +5131,7 @@
         {"t":1053.66,"vi":"Bài sau: làm mượt số đọc của một cảm biến nhiễu."}
       ]
     },
-    "iot102-serial-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/07-truyen-thong-mang/07-03-serial-sau-1f5b9352.mp4","durationSec":1066.72,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-serial-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/07-truyen-thong-mang/07-03-serial-sau-1f5b9352.mp4","durationSec":1066.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"63773fbcacf7e791","etag":"e444a492ddda33b0627cb8ca799f5818","kichThuoc":105755292,"giay":1072,"goc":1795057936086,"noiDung":"1d69444fe67f8c25"},
       "parts": [
         {"t":0,"den":146.55,"ten":"Mở đầu · bài này học gì"},
         {"t":146.55,"den":323,"ten":"Chạy thật. Gõ r rồi Enter: board nhận…"},
@@ -5323,7 +5323,7 @@
         {"t":1058.51,"vi":"Chương 8 mở đầu bằng bài 8.1: nhấp nháy không dùng delay, với mẫu millis."}
       ]
     },
-    "iot102-servo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-03-servo-67f0dde0.mp4","durationSec":1053.7,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-servo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-03-servo-67f0dde0.mp4","durationSec":1053.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"344fa872c2389f65","etag":"a81a62d0ce426b409a01fedb344d5318","kichThuoc":95803248,"giay":1059,"goc":1795055498835,"noiDung":"859427c3b8b93417"},
       "parts": [
         {"t":0,"den":183.3,"ten":"Mở đầu · bài này học gì"},
         {"t":183.3,"den":312.73,"ten":"Servo SG90 trong KIT có dây nâu"},
@@ -5502,7 +5502,7 @@
         {"t":1044.53,"vi":"Bài sau, 6.4, ta đo nhiệt độ bằng cảm biến LM35, đổi điện áp ra độ C."}
       ]
     },
-    "iot102-sieu-am": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-02-sieu-am-c355a33b.mp4","durationSec":996.51,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-sieu-am": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-02-sieu-am-c355a33b.mp4","durationSec":996.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a1fc7e5ddc7eac0b","etag":"9355aa8518ce82f438d62af850060ac9","kichThuoc":85438708,"giay":1002,"goc":1795055384544,"noiDung":"00bd9ef875b69b77"},
       "parts": [
         {"t":0,"den":181.21,"ten":"Mở đầu · bài này học gì"},
         {"t":181.21,"den":257.36,"ten":"Cứ làm theo mã"},
@@ -5696,7 +5696,7 @@
         {"t":986.99,"vi":"Bài sau, 6.3, ta cho động cơ servo quay theo núm vặn, với lab 13a và 13b."}
       ]
     },
-    "iot102-smoothing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-04-lam-muot-650cfc18.mp4","durationSec":1082.55,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-smoothing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-04-lam-muot-650cfc18.mp4","durationSec":1082.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7ac88d9fd1022637","etag":"f3470b10136d29451a5e588befa57d89","kichThuoc":102602884,"giay":1088,"goc":1795052775432,"noiDung":"475b5dd3928569a1"},
       "parts": [
         {"t":0,"den":83.51,"ten":"Mở đầu · bài này học gì"},
         {"t":83.51,"den":236.04,"ten":"Thứ hai là bậc thang của ADC"},
@@ -5907,7 +5907,7 @@
         {"t":1076.25,"vi":"Bài sau mở Chương 6: cảm biến và cơ cấu chấp hành."}
       ]
     },
-    "iot102-so-do-luu-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-02-so-do-luu-do-d42406e6.mp4","durationSec":981.08,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-so-do-luu-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-02-so-do-luu-do-d42406e6.mp4","durationSec":981.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"298aa3c57849cecc","etag":"c08e5de9b38ec2a21c32fd6d0f83537f","kichThuoc":81990482,"giay":986,"goc":1795598063857,"noiDung":"85ad5333eac334bd"},
       "parts": [
         {"t":0,"den":173.03,"ten":"Mở đầu · bài này học gì"},
         {"t":173.03,"den":348.65,"ten":"Bẫy: đáp án hiển thị bố trí vật…"},
@@ -6108,7 +6108,7 @@
         {"t":973.23,"vi":"Bài sau, 11.3: dựng, kiểm thử và bảo vệ đồ án trước hội đồng."}
       ]
     },
-    "iot102-state-change": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-03-phat-hien-doi-trang-thai-c8934c8a.mp4","durationSec":967.25,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-state-change": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-03-phat-hien-doi-trang-thai-c8934c8a.mp4","durationSec":967.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5bd91589180f5c7a","etag":"d9bd76243eefc6d2301b33b4dad12ad3","kichThuoc":98884523,"giay":973,"goc":1795043919768,"noiDung":"c0faa41f45d3de05"},
       "parts": [
         {"t":0,"den":182.38,"ten":"Mở đầu · bài này học gì"},
         {"t":182.38,"den":287.06,"ten":"Đây là mạch kéo xuống"},
@@ -6300,7 +6300,7 @@
         {"t":960.39,"vi":"Bài sau: chống dội nút bấm cho đúng, không dùng delay."}
       ]
     },
-    "iot102-things": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-02-van-vat-thing-419a194f.mp4","durationSec":860.91,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-things": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-02-van-vat-thing-419a194f.mp4","durationSec":860.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"86254b6e8b46acd5","etag":"86e8998a1e4851a2d696d6dc1293ed7c","kichThuoc":86943040,"giay":866,"goc":1795031401445,"noiDung":"54f71d76ecb9d92d"},
       "parts": [
         {"t":0,"den":107.53,"ten":"Mở đầu · bài này học gì"},
         {"t":107.53,"den":282.62,"ten":"Trước khi xem ví dụ"},
@@ -6461,7 +6461,7 @@
         {"t":851.43,"vi":"Bài sau, 1.3, ta xem IoT được dùng ở những ngành nào, nguồn ý tưởng cho đồ án cuối kỳ."}
       ]
     },
-    "iot102-timer-interrupt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-03-ngat-dinh-thoi-03a9346e.mp4","durationSec":1307.95,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-timer-interrupt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-03-ngat-dinh-thoi-03a9346e.mp4","durationSec":1307.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e4235c08e0456937","etag":"06cae6dd9dee370ba7a372bea4ddea40","kichThuoc":111218546,"giay":1313,"goc":1795061825138,"noiDung":"a75c03ef19a28b9b"},
       "parts": [
         {"t":0,"den":184.82,"ten":"Mở đầu · bài này học gì"},
         {"t":184.82,"den":262.53,"ten":"Slide bị cắt mất chữ z"},
@@ -6703,7 +6703,7 @@
         {"t":1299.27,"vi":"Bài sau, 9.1: lưu thiết lập vào EEPROM, để mất điện rồi bật lại vẫn còn nguyên."}
       ]
     },
-    "iot102-tinh-toan-mach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/03-dien-tu-mach/03-03-tinh-toan-mach-noi-tiep-song-song-chia-ap-a0f6324d.mp4","durationSec":867.96,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-tinh-toan-mach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/03-dien-tu-mach/03-03-tinh-toan-mach-noi-tiep-song-song-chia-ap-a0f6324d.mp4","durationSec":867.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2f042d475801806e","etag":"acbabf31ee1a97e189e1ec522149ebd4","kichThuoc":69676697,"giay":873,"goc":1795044577319,"noiDung":"351e94e2d4a747c2"},
       "parts": [
         {"t":0,"den":110.44,"ten":"Mở đầu · bài này học gì"},
         {"t":110.44,"den":194.16,"ten":"Ví dụ với KIT"},
@@ -6887,7 +6887,7 @@
         {"t":860.44,"vi":"Bài sau, 4.1, ta mở chương bốn: điều khiển và đọc chân số."}
       ]
     },
-    "iot102-truyen-thong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/07-truyen-thong-mang/07-01-truyen-thong-826db45a.mp4","durationSec":1137.01,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-truyen-thong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/07-truyen-thong-mang/07-01-truyen-thong-826db45a.mp4","durationSec":1137.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8e8827e6e9054e83","etag":"546e93beab02a78ae1d02fd722c679ae","kichThuoc":101963133,"giay":1142,"goc":1795057431790,"noiDung":"c8074a621051fba0"},
       "parts": [
         {"t":0,"den":178.32,"ten":"Mở đầu · bài này học gì"},
         {"t":178.32,"den":277.93,"ten":"Câu hỏi khó là"},
@@ -7103,7 +7103,7 @@
         {"t":1129.58,"vi":"Bài sau, 7.2, ta theo một gói tin đi từ cảm biến lên cloud."}
       ]
     },
-    "iot102-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-03-ung-dung-iot-3f5b0df2.mp4","durationSec":578.67,"nguonCau":"srt","nguonPhan":"cau",
+    "iot102-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-03-ung-dung-iot-3f5b0df2.mp4","durationSec":578.67,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"330805fabd1f656a","etag":"c905c640844960fffe184eb59b722510","kichThuoc":59523312,"giay":584,"goc":1795030547457,"noiDung":"db2275c0075330e4"},
       "parts": [
         {"t":0,"den":113.79,"ten":"Mở đầu · bài này học gì"},
         {"t":113.79,"den":265.34,"ten":"Ví dụ thường gặp ở đô thị"},

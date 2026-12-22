@@ -12,6 +12,7 @@ import { useNgonNguKhu } from '@/lib/ngonNguChung';
 import { interviewApi } from '@/lib/interview-api';
 import { makeT, type ILang, type IKey } from '@/lib/interview-i18n';
 import type { HistoryItem, MasteryResponse, MasteryLevel } from '@/types/interview';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const MASTERY_META: Record<MasteryLevel, { key: IKey; color: string }> = {
   UNSEEN: { key: 'mUnseen', color: '#475569' },
@@ -26,6 +27,7 @@ const gradeColor = (g?: string | null) =>
   g ? `var(--tone-${g === 'A' ? 'emerald' : g === 'B' ? 'lime' : g === 'C' ? 'amber' : g === 'D' ? 'orange' : 'red'})` : 'var(--text-secondary)';
 
 export default function InterviewHistoryPage() {
+  useTieuDeTab('Lịch sử phỏng vấn', 'Interview history');
   const [items, setItems] = useState<HistoryItem[]>([]);
   const [mastery, setMastery] = useState<MasteryResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -117,8 +119,8 @@ export default function InterviewHistoryPage() {
                   <div className="text-sm font-semibold text-text-primary truncate">{s.track}</div>
                   <div className="text-xs text-text-secondary">{s.level} · {s.status === 'COMPLETED' ? t('statusDone') : t('statusInProgress')} · {new Date(s.createdAt).toLocaleDateString(uiLang === 'VI' ? 'vi-VN' : 'en-US')}</div>
                 </div>
-                {s.kieuDiem === 'PHU_Y' && s.overallScore != null ? (
-                  <span className="shrink-0 text-xs text-text-secondary">{t('phuY')} <b className="font-mono text-sm text-text-primary">{s.overallScore}%</b></span>
+                {s.kieuDiem === 'PHU_Y' ? (
+                  <span className="shrink-0 text-xs text-text-secondary">{s.status !== 'COMPLETED' ? '—' : s.diemTuCham == null ? t('chuaTuCham') : t('tuChamSo', { n: s.diemTuCham })}</span>
                 ) : s.letterGrade ? (
                   <span className="text-lg font-bold font-mono" style={{ color: gradeColor(s.letterGrade) }}>{s.letterGrade}</span>
                 ) : (

@@ -3,6 +3,7 @@
  * Backend: src/routes/ielts.hoc.routes.ts (gắn dưới /api/v1/ielts).
  */
 import api from '@/lib/api';
+import { CHU, type Lg } from './chu';
 
 const d = <T,>(p: Promise<{ data: { data?: unknown } }>) => p.then((r) => r.data?.data as T);
 
@@ -46,19 +47,19 @@ export const loiXoa = (id: number) => d<{ daXoa: boolean }>(api.delete(`/ielts/s
 export const loiLamLai = (id: number, dung: boolean, traLoi?: string) => d<MucLoi>(api.post(`/ielts/so-loi/${id}/lam-lai`, { dung, traLoi }));
 export const loiGoiY = (id: number) => d<{ goiY: { lyDo: string | null; congThuc: string } | null; lyDo?: string }>(api.post(`/ielts/so-loi/${id}/goi-y`, {}, { timeout: 120_000 }));
 
-export const LY_DO_NHAN: Record<string, string> = {
-  paraphrase: 'Bẫy paraphrase / đồng nghĩa',
-  'so-tu': 'Không đọc kỹ yêu cầu số từ',
-  'chinh-ta': 'Sai chính tả',
-  'ngu-phap': 'Sai ngữ pháp (số ít/nhiều, dạng từ)',
-  'ng-false': 'Nhầm NOT GIVEN với FALSE/NO',
-  'doc-sot': 'Đọc lướt sót ý / sai vị trí',
-  'nghe-sot': 'Nghe sót / không theo kịp',
-  'tu-vung': 'Không biết từ',
-  'het-gio': 'Hết giờ / bỏ trống',
-  khac: 'Lý do khác',
-};
-export const TEN_KY_NANG_LOI: Record<KyNangLoi, string> = { doc: 'Reading', nghe: 'Listening', viet: 'Writing', noi: 'Speaking', tuvung: 'Từ vựng' };
+export const LY_DO_NHAN = (lg: Lg): Record<string, string> => ({
+  paraphrase: CHU[lg].lyParaphrase,
+  'so-tu': CHU[lg].lySoTu,
+  'chinh-ta': CHU[lg].lyChinhTa,
+  'ngu-phap': CHU[lg].lyNguPhap,
+  'ng-false': CHU[lg].lyNotGiven,
+  'doc-sot': CHU[lg].lyDocLuot,
+  'nghe-sot': CHU[lg].lyNgheSot,
+  'tu-vung': CHU[lg].lyKhongBietTu,
+  'het-gio': CHU[lg].lyHetGio,
+  khac: CHU[lg].lyKhac,
+});
+export const TEN_KY_NANG_LOI = (lg: Lg): Record<KyNangLoi, string> => ({ doc: 'Reading', nghe: 'Listening', viet: 'Writing', noi: 'Speaking', tuvung: CHU[lg].tuVung });
 
 /* ── Phòng thi máy tính ── */
 export type LuotThi = { id: number; deId: string; kyNang: string; cheDo: 'practice' | 'full'; dung: number | null; tong: number | null; band: number | null; giay: number; createdAt: string; chiTiet?: Record<string, unknown> | null };

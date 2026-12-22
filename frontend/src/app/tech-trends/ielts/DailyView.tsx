@@ -22,6 +22,8 @@ import { LIFE_EXERCISES } from './data/stage1';
 import { STAGES } from './data/bundles';
 import type { Exercise } from './data/types';
 import { isCorrect } from './check';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 const DAILY_KEY = 'ielts:s1:daily:v1';
 const SIZE = 15;
@@ -86,6 +88,7 @@ function wordToExercise(w: { en: string; vi: string; ipa: string }): Exercise {
 }
 
 export default function DailyView() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [today, setToday] = useState<string | null>(null);
   const [st, setSt] = useState<Streak>(EMPTY);
   const [hydrated, setHydrated] = useState(false);
@@ -187,10 +190,9 @@ export default function DailyView() {
             </span>
             <div>
               <p className="text-2xl font-bold text-text-primary leading-none">
-                {st.streak} <span className="text-sm font-normal text-text-secondary">ngày liên tiếp</span>
+                {st.streak} <span className="text-sm font-normal text-text-secondary">{tx.ngayLien}</span>
               </p>
-              <p className="text-xs text-text-muted mt-1">
-                Kỷ lục: {st.best} ngày · {alreadyToday ? 'Hôm nay đã xong ✓' : 'Hôm nay chưa làm'}
+              <p className="text-xs text-text-muted mt-1">{tx.kyLuc(st.best)}{' '}{alreadyToday ? tx.xongHomNay : tx.chuaHomNay}
               </p>
             </div>
           </div>
@@ -211,32 +213,23 @@ export default function DailyView() {
             ))}
           </div>
         </div>
-        <p className="text-xs text-text-secondary mt-3 leading-relaxed">
-          Mười lăm câu trộn từ ba nguồn: từ vựng (Việt → Anh), ngữ pháp trong bài học, và tiếng Anh đời
-          sống. Ôn xen kẽ như vậy nhớ lâu hơn hẳn ôn dồn từng loại. Bộ câu cố định theo ngày — mở lại
-          giữa chừng vẫn đúng bộ đang làm dở.
-        </p>
+        <p className="text-xs text-text-secondary mt-3 leading-relaxed">{tx.gioiThieuNgay}</p>
       </div>
 
       {/* Tiến độ */}
       <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
         <div className="flex items-center gap-2 text-sm text-text-secondary">
-          <CalendarDays className="w-4 h-4" />
-          Bộ câu ngày {today}
-          {variant > 0 && <span className="text-xs text-text-muted">(bộ thêm #{variant})</span>}
+          <CalendarDays className="w-4 h-4" />{tx.boNgay(today)}{variant > 0 && <span className="text-xs text-text-muted">{tx.boThem(variant)}</span>}
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-surface-hover)] text-text-secondary">
-            Đã làm {doneCount}/{items.length} · Đúng <b className="text-tone-emerald">{score}</b>
+          <span className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-surface-hover)] text-text-secondary">{tx.daLam(doneCount, items.length)}{' '}<b className="text-tone-emerald">{score}</b>
           </span>
           <button
             type="button"
             onClick={another}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-secondary hover:text-text-primary transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Bộ câu khác
-          </button>
+            <Sparkles className="w-3.5 h-3.5" />{tx.boKhac}</button>
         </div>
       </div>
 
@@ -269,7 +262,7 @@ export default function DailyView() {
                   {i + 1}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-text-primary text-sm leading-relaxed">{ex.q}</p>
+                  <p className="text-text-primary text-sm leading-relaxed">{lg === 'en' && ex.q === 'Từ này tiếng Anh là gì?' ? tx.tuNayGi : ex.q}</p>
                   {ex.hint && <p className="text-tone-sky text-sm mt-1 font-medium">{ex.hint}</p>}
                 </div>
                 {isChecked && (ok
@@ -320,9 +313,7 @@ export default function DailyView() {
                       type="button"
                       onClick={() => check(i)}
                       className="shrink-0 px-3 py-2 rounded-lg text-sm bg-amber-500/20 border border-amber-400/40 text-tone-amber hover:bg-amber-500/30 transition-colors"
-                    >
-                      Kiểm
-                    </button>
+                    >{tx.kiem}</button>
                   </div>
                 )}
               </div>
@@ -330,10 +321,9 @@ export default function DailyView() {
               {isChecked && (
                 <div className="mt-2.5 pt-2.5 border-t border-[var(--border-light)]">
                   {!ok && (
-                    <p className="text-xs text-tone-emerald mb-1">
-                      Đáp án: <b>{ex.answer}</b>
+                    <p className="text-xs text-tone-emerald mb-1">{tx.dapAn}{' '}<b>{ex.answer}</b>
                       {ex.alt && ex.alt.length > 0 && (
-                        <span className="text-text-muted"> (chấp nhận: {ex.alt.join(' · ')})</span>
+                        <span className="text-text-muted">{' '}{tx.chapNhan(ex.alt.join(' · '))}</span>
                       )}
                     </p>
                   )}
@@ -357,37 +347,30 @@ export default function DailyView() {
               <p className="text-2xl font-bold text-text-primary">{score}/{items.length}</p>
               <p className="text-text-secondary text-sm mt-2">
                 {score >= 13
-                  ? 'Rất tốt. Giữ nhịp này là chắc chắn qua chặng 1.'
+                  ? tx.ngayTot
                   : score >= 9
-                    ? 'Ổn. Đọc lại phần giải thích của những câu sai trước khi rời trang.'
-                    : 'Còn sai nhiều — nhưng làm đều mới là thứ quan trọng. Mai quay lại nhé.'}
+                    ? tx.ngayOn
+                    : tx.ngaySai}
               </p>
               <p className="text-tone-amber text-sm mt-3 flex items-center justify-center gap-1.5">
-                <Flame className="w-4 h-4" />
-                Chuỗi hiện tại: {st.streak} ngày
-              </p>
+                <Flame className="w-4 h-4" />{tx.chuoiNay(st.streak)}</p>
               <button
                 type="button"
                 onClick={another}
                 className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-primary text-sm hover:bg-[var(--bg-surface-active)] transition-colors"
               >
-                <RotateCcw className="w-4 h-4" />
-                Làm thêm một bộ nữa
-              </button>
+                <RotateCcw className="w-4 h-4" />{tx.lamThemBo}</button>
             </div>
           ) : (
             <button
               type="button"
               onClick={finish}
               className="w-full px-4 py-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-text-primary text-sm font-semibold hover:bg-emerald-500/30 transition-colors"
-            >
-              Hoàn thành buổi luyện hôm nay {alreadyToday ? '' : '(cộng 1 ngày vào chuỗi)'}
+            >{tx.hoanThanh}{' '}{alreadyToday ? '' : tx.cong1}
             </button>
           )
         ) : (
-          <p className="text-center text-xs text-text-muted">
-            Làm hết {items.length} câu rồi bấm hoàn thành để cộng vào chuỗi ngày.
-          </p>
+          <p className="text-center text-xs text-text-muted">{tx.lamHet(items.length)}</p>
         )}
       </div>
     </div>

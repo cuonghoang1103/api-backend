@@ -15,6 +15,8 @@
  * thì theo biến chủ đề (08/11/2026: trang không còn ép nền tối #0a0a0f).
  */
 import type { Figure, MapSpec } from './data/types';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 const PALETTE = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c'];
 
@@ -303,13 +305,14 @@ function TableFigure({ f }: { f: Figure }) {
 /* ────────────────────────── SƠ ĐỒ QUY TRÌNH ────────────────────────── */
 
 function ProcessFigure({ f }: { f: Figure }) {
+  const tx = CHU[useTranslation().locale];
   const steps = f.steps ?? [];
   return (
     <div className="flex flex-wrap items-stretch gap-2">
       {steps.map((s, i) => (
         <div key={i} className="flex items-stretch gap-2">
           <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2.5 min-w-[8.5rem] max-w-[13rem]">
-            <p className="text-[10px] text-tone-sky font-bold">BƯỚC {i + 1}</p>
+            <p className="text-[10px] text-tone-sky font-bold">{tx.buoc(i + 1)}</p>
             <p className="text-text-primary text-sm leading-snug mt-0.5">{s.label}</p>
             {s.note && <p className="text-text-secondary text-xs mt-1 leading-snug">{s.note}</p>}
           </div>

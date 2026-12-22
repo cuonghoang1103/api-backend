@@ -17,8 +17,11 @@ import {
 } from 'lucide-react';
 import type { StageBundle } from './data/bundles';
 import { isCorrect } from './check';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 export default function ReadingView({ d }: { d: StageBundle }) {
+  const tx = CHU[useTranslation().locale];
   const READINGS = d.readings;
   const [id, setId] = useState(READINGS[0].id);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -91,9 +94,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
                 ? 'bg-sky-500/20 border-sky-400/40 text-text-primary'
                 : 'bg-[var(--bg-surface-hover)] border-[var(--border-light)] text-text-secondary hover:text-text-primary'
             }`}
-          >
-            Bài {i + 1} · {r.titleVi}
-          </button>
+          >{tx.baiSo(i + 1, r.titleVi)}</button>
         ))}
       </div>
 
@@ -105,9 +106,9 @@ export default function ReadingView({ d }: { d: StageBundle }) {
             <p className="text-text-secondary text-sm mt-0.5">{passage.titleVi}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-text-muted">
               <span>{passage.level}</span>
-              <span>{passage.words} từ</span>
-              <span>{passage.questions.length} câu hỏi</span>
-              <span>Nên làm trong {passage.minutes} phút</span>
+              <span>{tx.soTu(passage.words)}</span>
+              <span>{tx.soCauHoi(passage.questions.length)}</span>
+              <span>{tx.nenLam(passage.minutes)}</span>
             </div>
           </div>
           <div className="shrink-0 flex items-center gap-2">
@@ -130,7 +131,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
               className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-tone-sky text-sm hover:bg-sky-500/25 transition-colors"
             >
               <Timer className="w-4 h-4" />
-              {secondsLeft === null ? 'Bấm giờ' : 'Bấm lại'}
+              {secondsLeft === null ? tx.bamGio : tx.bamLai}
             </button>
           </div>
         </div>
@@ -139,9 +140,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
       {/* Mẹo làm dạng câu hỏi có trong bài */}
       <details className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-4 mb-4">
         <summary className="cursor-pointer text-tone-amber text-sm font-semibold flex items-center gap-2">
-          <Lightbulb className="w-4 h-4" />
-          Mẹo làm bài này ({passage.strategy.length})
-        </summary>
+          <Lightbulb className="w-4 h-4" />{tx.meoLam(passage.strategy.length)}</summary>
         <ul className="mt-3 space-y-2">
           {passage.strategy.map((s, i) => (
             <li key={i} className="text-text-primary text-sm leading-relaxed flex gap-2">
@@ -156,9 +155,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
         {/* Bài đọc */}
         <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
           <p className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-3">
-            <BookOpen className="w-4 h-4 text-tone-sky" />
-            Bài đọc
-          </p>
+            <BookOpen className="w-4 h-4 text-tone-sky" />{tx.baiDoc}</p>
           <div className="space-y-3">
             {passage.paragraphs.map((p) => (
               <div key={p.label} className="flex gap-3">
@@ -172,7 +169,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
 
           {/* Từ khó */}
           <div className="mt-5 pt-4 border-t border-[var(--border-light)]">
-            <p className="text-xs text-text-muted mb-2">Từ khó trong bài</p>
+            <p className="text-xs text-text-muted mb-2">{tx.tuKho}</p>
             <div className="flex flex-wrap gap-2">
               {passage.glossary.map((g, i) => (
                 <span
@@ -200,7 +197,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
               }`}
             >
               {showTranslation ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              {graded ? (showTranslation ? 'Ẩn bản dịch' : 'Xem bản dịch') : 'Bản dịch mở sau khi chấm bài'}
+              {graded ? (showTranslation ? tx.anDich : tx.xemDich) : tx.dichSau}
             </button>
             {graded && showTranslation && (
               <p className="mt-3 text-text-secondary text-sm leading-relaxed whitespace-pre-line rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
@@ -213,7 +210,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
         {/* Câu hỏi */}
         <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-sm font-semibold text-text-primary">Câu hỏi</p>
+            <p className="text-sm font-semibold text-text-primary">{tx.cauHoi}</p>
             {graded && (
               <span
                 className={`text-sm px-3 py-1 rounded-lg ${
@@ -221,9 +218,7 @@ export default function ReadingView({ d }: { d: StageBundle }) {
                     ? 'bg-emerald-500/20 text-tone-emerald'
                     : 'bg-amber-500/20 text-tone-amber'
                 }`}
-              >
-                Đúng {correctCount}/{passage.questions.length}
-              </span>
+              >{tx.dungTren(correctCount, passage.questions.length)}</span>
             )}
           </div>
 
@@ -290,10 +285,9 @@ export default function ReadingView({ d }: { d: StageBundle }) {
                   {/* Giải thích sau khi chấm */}
                   {graded && (
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-light)] space-y-1.5">
-                      <p className="text-xs text-tone-emerald">
-                        Đáp án: <b>{q.answer}</b>
+                      <p className="text-xs text-tone-emerald">{tx.dapAn}{' '}<b>{q.answer}</b>
                         {q.alt && q.alt.length > 0 && (
-                          <span className="text-text-muted"> (chấp nhận: {q.alt.join(', ')})</span>
+                          <span className="text-text-muted">{' '}{tx.chapNhan(q.alt.join(', '))}</span>
                         )}
                       </p>
                       <p className="text-xs text-text-secondary leading-relaxed">{q.why}</p>
@@ -313,28 +307,21 @@ export default function ReadingView({ d }: { d: StageBundle }) {
                 type="button"
                 onClick={() => { setGraded(true); stopTimer(); }}
                 className="flex-1 px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-text-primary text-sm hover:bg-emerald-500/30 transition-colors"
-              >
-                Chấm bài
-              </button>
+              >{tx.chamBai}</button>
             ) : (
               <button
                 type="button"
                 onClick={reset}
                 className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-primary text-sm hover:bg-[var(--bg-surface-active)] transition-colors"
               >
-                <RotateCcw className="w-4 h-4" />
-                Làm lại từ đầu
-              </button>
+                <RotateCcw className="w-4 h-4" />{tx.lamLaiDau}</button>
             )}
           </div>
 
           {graded && (
             <p className="mt-3 text-xs text-text-muted leading-relaxed flex gap-2">
               <Languages className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              <span>
-                Đọc kỹ phần giải thích của những câu SAI trước, rồi mới xem bản dịch. Xem dịch trước thì
-                bạn chỉ nhớ nội dung bài chứ không nhớ cách làm dạng câu hỏi.
-              </span>
+              <span>{tx.docGiai}</span>
             </p>
           )}
         </div>

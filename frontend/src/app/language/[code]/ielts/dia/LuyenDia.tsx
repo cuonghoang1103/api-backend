@@ -13,11 +13,15 @@ import { loiGhi } from '../chung/api';
 import { cachLuyen, cauNhai, chonLuot, dungCau, manhDangDoc } from './cauLuyen';
 import k from '@/components/sach-hoc/vo/khoi.module.css';
 import s from './luyen.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
+import { tenBuoi } from '../ngonNgu';
 
 type TraLoi = Record<number, string>;
 
 export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, onVe, tiep: phanSau }: KhungLuyenProps) {
-  const cach = useMemo(() => cachLuyen(lessons), [lessons]);
+  const lg = useTranslation().locale, tx = CHU[lg];
+  const cach = useMemo(() => cachLuyen(lessons, lg), [lessons, lg]);
   const tatCa = useMemo(() => dungCau(lessons), [lessons]);
   const nhai = useMemo(() => cauNhai(lessons), [lessons]);
   const [luot, setLuot] = useState(0);
@@ -76,7 +80,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
     if (!t) return;
     const ix = course.vocabIndex;
     const v = [t, t.replace(/'s$/, ''), t.replace(/s$/, ''), t.replace(/es$/, ''), t.replace(/d$/, ''), t.replace(/ed$/, ''), t.replace(/ing$/, '')].map((x) => ix.get(x)).find(Boolean);
-    setThe({ t, ipa: v?.ipa ?? '', vi: v?.vi ?? 'Từ này chưa có trong danh sách từ của khoá. Bôi đen rồi hỏi CuongMini nhé.' });
+    setThe({ t, ipa: v?.ipa ?? '', vi: v?.vi ?? tx.chuaCoTu });
     void play({ text: t, voice: giong });
   };
 
@@ -97,29 +101,29 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
 
   const dangPhat = phat !== null;
   const loi = ma === 'nghe'
-    ? 'Chạm vào một từ để xem phiên âm và nghĩa.'
-    : het ? (sai.length ? `Đúng ngay ${cau.length - sai.length} trên ${cau.length} câu.${loggedIn ? ` Câu ${sai.map((i) => i + 1).join(', ')} đã vào sổ lỗi, mai làm lại.` : ' Đăng nhập thì câu sai được lưu vào sổ lỗi.'}` : `Đúng ngay cả ${cau.length} câu!`)
-      : dung ? `Đúng rồi. ${L.tuGoc}: ${L.tuVi}`
-        : tra[dong] ? `Chưa đúng: “${tra[dong]}”. Nghe lại câu và thử dải chữ khác nhé.` : 'Bấm Nghe câu, rồi kéo hoặc chạm dải chữ bạn nghe được vào chỗ trống.';
+    ? tx.chamTu
+    : het ? (sai.length ? tx.dungNgay(cau.length - sai.length, cau.length, loggedIn ? tx.vaoSoLoi(sai.map((i) => i + 1).join(', ')) : tx.dangNhapLuu) : tx.dungCa(cau.length))
+      : dung ? tx.dungRoi(L.tuGoc, L.tuVi)
+        : tra[dong] ? tx.chuaDung(tra[dong]) : tx.huongDan;
 
   return (
-    <section className={s.khung} aria-label={`Luyện: ${cach.find((c) => c.ma === ma)?.ten ?? ''}`}>
-      <div className={s.che} role="group" aria-label="Cách luyện">
+    <section className={s.khung} aria-label={tx.luyenTen(cach.find((c) => c.ma === ma)?.ten ?? '')}>
+      <div className={s.che} role="group" aria-label={tx.cachLuyen}>
         {cach.map((c) => <button key={c.ma} type="button" aria-pressed={c.ma === ma} onClick={() => onDoi(c.ma)}>{c.ten}</button>)}
       </div>
       <div className={s.to} data-rung={rung % 2 ? 'a' : rung ? 'b' : undefined}>
         <header>
-          <h2>Luyện {course.dayName(day.n).toLowerCase()}</h2>
+          <h2>{tx.luyen(tenBuoi(lg, course, day.n, true))}</h2>
           {ma !== 'nhai' && (
-            <div role="group" aria-label="Giọng đọc">
-              {([['uk-nu', 'Anh-Anh'], ['us-nu', 'Anh-Mỹ']] as [Voice, string][]).map(([g, t]) => <button key={g} type="button" aria-pressed={giong === g} onClick={() => { stopAudio(); setGiong(g); }}>{t}</button>)}
+            <div role="group" aria-label={tx.giongDoc}>
+              {([['uk-nu', tx.anhAnh], ['us-nu', tx.anhMy]] as [Voice, string][]).map(([g, t]) => <button key={g} type="button" aria-pressed={giong === g} onClick={() => { stopAudio(); setGiong(g); }}>{t}</button>)}
             </div>
           )}
         </header>
 
         {ma === 'nhai' ? (
           <div className={`${s.nhai} ${k.khoi}`}>
-            <p>Bấm “Nghe mẫu”, rồi “Đọc &amp; chấm” và đọc to đúng câu đó. Máy tô từng từ, từng âm. Trình duyệt sẽ hỏi quyền dùng micro.</p>
+            <p>{tx.huongDanNhai}</p>
             {nhai.map((x) => <CauPhatAm key={x.text} text={x.text} ro={x.ipa} vi={x.vi} />)}
           </div>
         ) : (
@@ -132,7 +136,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
                   <li key={c.cau} data-nay={nay || undefined}>
                     <div lang="en">
                       {c.tu.map((w, k) => {
-                        if (!ro && k >= c.o && k < c.o + c.dai) return k === c.o ? <span key={k} ref={nay ? oRef : undefined} className={s.trong} role="img" aria-label="chỗ trống">{'\u00a0'}</span> : null;
+                        if (!ro && k >= c.o && k < c.o + c.dai) return k === c.o ? <span key={k} ref={nay ? oRef : undefined} className={s.trong} role="img" aria-label={tx.choTrong}>{'\u00a0'}</span> : null;
                         const dan = ma === 'dien' && k >= c.o && k < c.o + c.dai;
                         if (ma === 'dien' && !nay) return <span key={k} className={dan ? s.dan : s.tu}>{w}</span>; // câu chưa tới hoặc đã qua: không thêm điểm dừng bàn phím
                         return <button key={k} type="button" className={dan ? s.dan : s.tu} data-to={phat === i && k <= den ? '' : undefined} onClick={() => xemTu(w)}>{w}</button>;
@@ -161,12 +165,12 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
             >{t}</button>
           );
         })}
-        {ma === 'dien' && !het && <button type="button" className={`${s.nhan} ${tra[dong] || dangPhat ? '' : s.do}`} onClick={() => { keu('cassette', { truocGiong: true }); if (dangPhat) stopAudio(); else nghe(dong); }}>{dangPhat ? 'Dừng' : dung ? 'Nghe lại' : 'Nghe câu'}</button>}
-        {ma === 'dien' && !het && dung && <button type="button" className={`${s.nhan} ${s.do}`} onClick={tiep}>{dong >= cau.length - 1 ? 'Xem kết quả' : 'Câu tiếp'}</button>}
-        {ma === 'nghe' && <button type="button" className={`${s.nhan} ${s.do}`} onClick={() => { keu('cassette', { truocGiong: true }); if (dangPhat) stopAudio(); else nghe(0, true); }}>{dangPhat ? 'Dừng' : 'Nghe cả 6 câu'}</button>}
-        {ma !== 'nhai' && (het || ma === 'nghe') && tatCa.length > cau.length && <button type="button" className={s.nhan} onClick={() => setLuot(luot + 1)}>Đổi 6 câu khác</button>}
-        {het && <button type="button" className={s.nhan} onClick={lamLai}>Làm lại</button>}
-        <button type="button" className={`${s.nhan} ${het && !phanSau ? s.do : ''}`} onClick={onVe}>Về bài học</button>
+        {ma === 'dien' && !het && <button type="button" className={`${s.nhan} ${tra[dong] || dangPhat ? '' : s.do}`} onClick={() => { keu('cassette', { truocGiong: true }); if (dangPhat) stopAudio(); else nghe(dong); }}>{dangPhat ? tx.dung : dung ? tx.ngheLai : tx.ngheCau}</button>}
+        {ma === 'dien' && !het && dung && <button type="button" className={`${s.nhan} ${s.do}`} onClick={tiep}>{dong >= cau.length - 1 ? tx.xemKetQua : tx.cauTiep}</button>}
+        {ma === 'nghe' && <button type="button" className={`${s.nhan} ${s.do}`} onClick={() => { keu('cassette', { truocGiong: true }); if (dangPhat) stopAudio(); else nghe(0, true); }}>{dangPhat ? tx.dung : tx.ngheCa6}</button>}
+        {ma !== 'nhai' && (het || ma === 'nghe') && tatCa.length > cau.length && <button type="button" className={s.nhan} onClick={() => setLuot(luot + 1)}>{tx.doi6}</button>}
+        {het && <button type="button" className={s.nhan} onClick={lamLai}>{tx.lamLai}</button>}
+        <button type="button" className={`${s.nhan} ${het && !phanSau ? s.do : ''}`} onClick={onVe}>{tx.veBai}</button>
         {phanSau && (het || ma !== 'dien') && <button type="button" className={`${s.nhan} ${het ? s.do : ''}`} onClick={phanSau.mo}>{phanSau.ten}</button>}
       </div>
     </section>

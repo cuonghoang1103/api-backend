@@ -16,6 +16,8 @@ import { TaiLieuIeltsBai } from '@/components/sach-goc/TaiLieuIelts';
 import { useVoGiaoDien } from '@/lib/useVoGiaoDien';
 import coDien from '@/components/sach-hoc/coDien.module.css';
 import khung from './khung.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 // 💿 Giao diện mới (22/12/2026): bàn đĩa than + trang bài lật từng trang. Nạp chậm, bản cũ không phải tải.
 const cho = khungCho('anh');
@@ -27,12 +29,12 @@ const Bai = (p: VoBaiProps) => <GiuVoMoi khoa="anh"><BaiDia {...p} /></GiuVoMoi>
 const VO_BAI: VoBai = { Bai, nhanBuoi: () => true };
 
 export function TrangIelts({ course, href, ten }: { course: Course; href: string; ten: string }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const code = String(useParams().code);
   const { vo, sanSang } = useVoGiaoDien('anh');
   if (code !== 'en') {
     return (
-      <div style={{ maxWidth: 560, margin: '96px auto', padding: 16, textAlign: 'center' }}>
-        IELTS chỉ có ở mục Tiếng Anh. <Link href={href} style={{ fontWeight: 600 }}>Mở {ten}</Link>
+      <div style={{ maxWidth: 560, margin: '96px auto', padding: 16, textAlign: 'center' }}>{tx.chiCoAnh}{' '}<Link href={href} style={{ fontWeight: 600 }}>{tx.mo(lg === 'en' ? ten.replace('Tập', 'Book') : ten)}</Link>
       </div>
     );
   }

@@ -25,18 +25,21 @@ import { isCorrect } from './check';
 import { play as phat, stopAudio, skipClip, type Voice, type Clip } from '@/components/sach-hoc/audio';
 import { dungLoiDan } from '@/components/sach-hoc/nghe';
 import { DemDocCau } from '@/components/sach-hoc/DemDocCau';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
 /** Mỗi người nói một giọng, theo thứ tự xuất hiện trong bài. */
 const GIONG: Voice[] = ['uk-nu', 'uk-nam', 'us-nu', 'us-nam'];
 
 /** Tốc độ đọc — chặng 1 mặc định chậm hơn tốc độ thi thật. */
-const RATES = [
-  { label: 'Chậm', value: 0.7 },
-  { label: 'Vừa', value: 0.85 },
-  { label: 'Như thi', value: 1 },
-];
+const RATES = (lg: Lg) => ([
+  { label: CHU[lg].cham, value: 0.7 },
+  { label: CHU[lg].vua, value: 0.85 },
+  { label: CHU[lg].nhuThi, value: 1 },
+]);
 
 export default function ListeningView({ d, supported }: { d: StageBundle; supported: boolean }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const LISTENINGS = d.listenings;
   const LISTENING_SOURCES = d.sources;
   const [id, setId] = useState(LISTENINGS[0].id);
@@ -118,17 +121,12 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
                 ? 'bg-sky-500/20 border-sky-400/40 text-text-primary'
                 : 'bg-[var(--bg-surface-hover)] border-[var(--border-light)] text-text-secondary hover:text-text-primary'
             }`}
-          >
-            Bài {i + 1} · {l.titleVi}
-          </button>
+          >{tx.baiSo(i + 1, l.titleVi)}</button>
         ))}
       </div>
 
       {!supported && (
-        <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-tone-amber leading-relaxed">
-          Trình duyệt này không có giọng đọc tiếng Anh nên phần phát tiếng sẽ không chạy. Bạn vẫn xem được
-          transcript và làm được câu hỏi. Thử mở bằng Chrome hoặc Safari bản mới.
-        </p>
+        <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-tone-amber leading-relaxed">{tx.khongGiong}</p>
       )}
 
       <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5 mb-4">
@@ -137,7 +135,7 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
         <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-text-muted">
           <span>{ex.kind}</span>
           <span>{ex.level}</span>
-          <span>{ex.questions.length} câu</span>
+          <span>{tx.soCau(ex.questions.length)}</span>
         </div>
         <p className="mt-3 text-text-secondary text-sm leading-relaxed rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
           {ex.context}
@@ -164,7 +162,7 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
             }`}
           >
             {playing ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-            {playing ? 'Phát lại từ đầu' : 'Phát bài nghe'}
+            {playing ? tx.phatLai : tx.phat}
           </button>
           {playing && (
             <button
@@ -172,15 +170,12 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
               onClick={stop}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm border transition-colors bg-rose-500/20 border-rose-400/40 text-tone-rose hover:bg-rose-500/30"
             >
-              <Square className="w-4 h-4" /> Dừng
-            </button>
+              <Square className="w-4 h-4" />{' '}{tx.dung}</button>
           )}
 
           <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
-            <Gauge className="w-3.5 h-3.5" />
-            Tốc độ
-          </span>
-          {RATES.map((r) => (
+            <Gauge className="w-3.5 h-3.5" />{tx.tocDo}</span>
+          {RATES(lg).map((r) => (
             <button
               key={r.value}
               type="button"
@@ -197,15 +192,13 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
 
           {playing && cho && <div className="w-full"><DemDocCau het={cho} onBoQua={skipClip} /></div>}
           {playing && lineIdx >= 0 && (
-            <span className="text-xs text-text-muted">
-              Đang đọc dòng {lineIdx + 1}/{ex.lines.length}
-            </span>
+            <span className="text-xs text-text-muted">{tx.dangDoc(lineIdx + 1, ex.lines.length)}</span>
           )}
         </div>
 
         {/* Từ khoá cần bắt */}
         <div className="mt-4">
-          <p className="text-xs text-text-muted mb-1.5">Nghe kỹ những chỗ này</p>
+          <p className="text-xs text-text-muted mb-1.5">{tx.ngheKy}</p>
           <div className="flex flex-wrap gap-2">
             {ex.listenFor.map((k, i) => (
               <span key={i} className="text-xs rounded-lg border border-violet-500/25 bg-violet-500/10 text-tone-violet px-2.5 py-1">
@@ -221,9 +214,7 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
         <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-              <Headphones className="w-4 h-4 text-tone-sky" />
-              Điền đáp án
-            </p>
+              <Headphones className="w-4 h-4 text-tone-sky" />{tx.dienDapAn}</p>
             {graded && (
               <span
                 className={`text-sm px-3 py-1 rounded-lg ${
@@ -231,9 +222,7 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
                     ? 'bg-emerald-500/20 text-tone-emerald'
                     : 'bg-amber-500/20 text-tone-amber'
                 }`}
-              >
-                Đúng {correctCount}/{ex.questions.length}
-              </span>
+              >{tx.dungTren(correctCount, ex.questions.length)}</span>
             )}
           </div>
 
@@ -271,10 +260,9 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
                   />
                   {graded && (
                     <div className="mt-2 pt-2 border-t border-[var(--border-light)]">
-                      <p className="text-xs text-tone-emerald">
-                        Đáp án: <b>{q.answer}</b>
+                      <p className="text-xs text-tone-emerald">{tx.dapAn}{' '}<b>{q.answer}</b>
                         {q.alt && q.alt.length > 0 && (
-                          <span className="text-text-muted"> (chấp nhận: {q.alt.join(', ')})</span>
+                          <span className="text-text-muted">{' '}{tx.chapNhan(q.alt.join(', '))}</span>
                         )}
                       </p>
                       <p className="text-xs text-text-secondary mt-1 leading-relaxed">{q.why}</p>
@@ -291,18 +279,14 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
                 type="button"
                 onClick={() => { setGraded(true); stop(); }}
                 className="w-full px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-text-primary text-sm hover:bg-emerald-500/30 transition-colors"
-              >
-                Chấm bài
-              </button>
+              >{tx.chamBai}</button>
             ) : (
               <button
                 type="button"
                 onClick={reset}
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-primary text-sm hover:bg-[var(--bg-surface-active)] transition-colors"
               >
-                <RotateCcw className="w-4 h-4" />
-                Nghe lại từ đầu
-              </button>
+                <RotateCcw className="w-4 h-4" />{tx.ngheLaiDau}</button>
             )}
           </div>
         </div>
@@ -323,7 +307,7 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
                 }`}
               >
                 {showScript ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                {graded ? (showScript ? 'Ẩn' : 'Hiện') : 'Mở sau khi chấm'}
+                {graded ? (showScript ? tx.an : tx.hien) : tx.moSauCham}
               </button>
             </div>
 
@@ -344,17 +328,15 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
             ) : (
               <p className="text-sm text-text-muted leading-relaxed">
                 {graded
-                  ? 'Bấm "Hiện" để đối chiếu. Chép chính tả xong mới mở transcript mới có tác dụng — xem bài 38 ở tab Bài học.'
-                  : 'Transcript mở sau khi bạn chấm bài. Nhìn chữ trong lúc nghe thì đang luyện đọc chứ không phải luyện nghe.'}
+                  ? tx.bamHien
+                  : tx.moSauChamMo}
               </p>
             )}
           </div>
 
           <div className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-4">
             <p className="flex items-center gap-2 text-tone-amber text-sm font-semibold mb-2">
-              <Lightbulb className="w-4 h-4" />
-              Mẹo cho bài này
-            </p>
+              <Lightbulb className="w-4 h-4" />{tx.meoBai}</p>
             <ul className="space-y-2">
               {ex.tips.map((t, i) => (
                 <li key={i} className="text-text-primary text-sm leading-relaxed flex gap-2">
@@ -370,14 +352,8 @@ export default function ListeningView({ d, supported }: { d: StageBundle; suppor
       {/* ── Nguồn nghe ngoài ── */}
       <div className="mt-8">
         <h3 className="flex items-center gap-2 text-lg font-bold text-text-primary mb-1">
-          <Youtube className="w-5 h-5 text-tone-rose" />
-          Nguồn nghe uy tín ({LISTENING_SOURCES.length})
-        </h3>
-        <p className="text-sm text-text-secondary mb-4 leading-relaxed">
-          Toàn bộ là kênh CHÍNH CHỦ của BBC Learning English, British Council và VOA — đã kiểm từng link
-          trước khi đưa lên. Dùng để nghe thêm mỗi ngày; phần bài tập có chấm điểm thì dùng{' '}
-          {d.listenings.length} bài ở trên.
-        </p>
+          <Youtube className="w-5 h-5 text-tone-rose" />{tx.nguonNghe(LISTENING_SOURCES.length)}</h3>
+        <p className="text-sm text-text-secondary mb-4 leading-relaxed">{tx.nguonNgheMo(d.listenings.length)}</p>
         <div className="grid gap-4 lg:grid-cols-2">
           {LISTENING_SOURCES.map((s) => (
             <div key={s.ytId} className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] overflow-hidden">

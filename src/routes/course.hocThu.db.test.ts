@@ -305,8 +305,9 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
 
   it('ghi lượt làm quiz: đúng cửa quyền của bài, chấm ở máy chủ, có giới hạn lượt', async () => {
     const DE = { questions: [{ id: 'q1', question: 'Q?', options: ['a', 'b'], correctIndex: 1, points: 1 }] };
-    const { quiz, thu1 } = khoa.paid!;
-    for (const id of [quiz, thu1]) await prisma.lesson.update({ where: { id }, data: { lessonType: 'QUIZ', details: { update: { quizData: DE } } } });
+    const { quiz } = khoa.paid!;
+    const quizFree = khoa.free!.quiz;
+    for (const id of [quiz, quizFree]) await prisma.lesson.update({ where: { id }, data: { lessonType: 'QUIZ', details: { update: { quizData: DE } } } });
     const goi = (id: number, viec: string, ai: Nguoi, b: unknown = {}) => call(`${C}/lessons/${id}/quiz/${viec}`, ai, b);
     for (const viec of ['start', 'submit']) {
       assert.equal((await goi(quiz, viec, 'khach')).status, 401);
@@ -314,7 +315,8 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
       assert.equal((await goi(khoa.nhap!.quiz, viec, 'thuong')).status, 404, 'khoá nháp');
     }
     assert.equal(await prisma.lessonQuizAttempt.count({ where: { lessonId: { in: [quiz, khoa.nhap!.quiz] } } }), 0, 'bị chặn thì không ghi hàng nào');
-    assert.equal((await goi(thu1, 'start', 'thuong')).status, 200, 'bài học thử làm được');
+    /* Bài quiz không bao giờ là bài học thử (hocThu.ts) ⇒ khoá trả phí thì 402; khoá miễn phí thì ai đăng nhập cũng làm được. */
+    assert.equal((await goi(quizFree, 'start', 'thuong')).status, 200, 'khoá miễn phí');
     assert.equal((await goi(quiz, 'start', 'daMua')).status, 200);
     const r = await goi(quiz, 'submit', 'daMua', { answers: { q1: [1] }, correct: 99, userId: uid.admin });
     assert.deepEqual([r.status, r.body.data.correct, r.body.data.total], [200, 1, 1]);

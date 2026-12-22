@@ -3246,13 +3246,13 @@ const gioiHanQuiz = rateLimit({
   keyGenerator: (req) => `quiz-bai:${(req as Request).userId}`,
   message: { success: false, message: 'Bạn thao tác hơi nhanh — đợi một chút nhé.', code: 'RATE_LIMIT_EXCEEDED' },
 });
-router.post('/lessons/:id(\d+)/quiz/start', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
+router.post('/lessons/:id(\\d+)/quiz/start', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
     res.json({ success: true, data: await batDauQuiz(req.userId!, Number(req.params.id)) });
   } catch (e) { next(e); }
 });
-router.post('/lessons/:id(\d+)/quiz/submit', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
+router.post('/lessons/:id(\\d+)/quiz/submit', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
     res.json({ success: true, data: await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers) });

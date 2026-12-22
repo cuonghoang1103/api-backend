@@ -376,12 +376,12 @@ const TU_VUNG: Lesson = {
   id: 'b5-tu-vung',
   kind: 'vocab',
   title: 'Từ vựng — 61 mục của danh sách Bài 5',
-  goal: 'Thuộc đủ 61 mục trong danh sách từ mới Bài 5 của cô, mỗi từ nói được trong một câu kể về ngày nghỉ (đã làm gì, thấy thế nào, muốn làm gì).',
+  goal: 'Thuộc đủ 61 mục trong danh sách từ mới Bài 5 của môn, mỗi từ nói được trong một câu kể về ngày nghỉ (đã làm gì, thấy thế nào, muốn làm gì).',
   minutes: 45,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **61 mục** theo đúng danh sách cô phát (sổ tra JPD123, Bài 5 mục 1–61 — gồm 59 từ và 2 câu mẫu), chia thành 6 nhóm để dễ nhớ. Câu ví dụ phần lớn ở **quá khứ** (～ました, ～かったです) vì đó là trọng tâm của bài, và chỉ dùng từ của Bài 1–5. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa và tự nói.',
+      text: 'Đủ **61 mục** theo đúng danh sách của môn (sổ tra JPD123, Bài 5 mục 1–61 — gồm 59 từ và 2 câu mẫu), chia thành 6 nhóm để dễ nhớ. Câu ví dụ phần lớn ở **quá khứ** (～ました, ～かったです) vì đó là trọng tâm của bài, và chỉ dùng từ của Bài 1–5. Cách học: bấm 🔊 → đọc to 3 lần → che nghĩa và tự nói.',
     },
     {
       t: 'note',
@@ -389,7 +389,7 @@ const TU_VUNG: Lesson = {
       items: [
         'Trường âm viết theo kana: きょう → **kyou**, しゅうまつ → **shuumatsu**, ゲーム → **geemu**, ルームメイト → **ruumumeito**.',
         'Âm ngắt っ viết đôi phụ âm: あさって → **asatte**. Trợ từ は → **wa**, を → **o**, へ → **e**.',
-        'Động từ ghi kèm **thể từ điển** và **nhóm** như danh sách của cô: {会|あ}います［{会|あ}う］1 = nhóm 1. Bài 5 chưa dùng thể từ điển — chỉ cần thuộc thể ます.',
+        'Động từ ghi kèm **thể từ điển** và **nhóm** như danh sách của môn: {会|あ}います［{会|あ}う］1 = nhóm 1. Bài 5 chưa dùng thể từ điển — chỉ cần thuộc thể ます.',
       ],
     },
 
@@ -514,7 +514,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: 'Từ thêm (sách có, danh sách của cô không có — chỉ cần nghe hiểu)' },
+    { t: 'h', text: 'Từ thêm (sách có, danh sách của môn không có — chỉ cần nghe hiểu)' },
     {
       t: 'table',
       head: ['Từ / câu', 'Romaji', 'Nghĩa'],

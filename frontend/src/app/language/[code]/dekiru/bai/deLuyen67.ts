@@ -14,7 +14,7 @@ export const DE_LUYEN_67: Lesson = {
   "blocks": [
     {
       "t": "p",
-      "text": "Đề luyện **đúng khuôn bài kiểm tra trên lớp** (như đề ôn Bài 4–5 của cô): **I. Từ vựng** · **II. Chữ Hán** (đáp án nhiễu là chữ na ná) · **III. Ngữ pháp**. Tự soạn mới, chỉ dùng từ và mẫu câu Bài 1–7. Làm hết một phần rồi mới xem giải thích; câu sai thì mở lại đúng ポイント trong bài."
+      "text": "Đề luyện **đúng khuôn bài kiểm tra trên lớp** (như đề ôn Bài 4–5 của môn): **I. Từ vựng** · **II. Chữ Hán** (đáp án nhiễu là chữ na ná) · **III. Ngữ pháp**. Tự soạn mới, chỉ dùng từ và mẫu câu Bài 1–7. Làm hết một phần rồi mới xem giải thích; câu sai thì mở lại đúng ポイント trong bài."
     },
     {
       "t": "note",

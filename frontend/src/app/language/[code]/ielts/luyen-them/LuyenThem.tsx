@@ -29,6 +29,7 @@ import type { StageBundle } from '@/app/tech-trends/ielts/data/bundleTypes';
 import { useDoc } from './useDoc';
 import { stopAudio } from '@/components/sach-hoc/audio';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import sang from './sang.module.css';
 import cs from '@/components/sach-hoc/course.module.css';
 
@@ -119,9 +120,12 @@ export default function LuyenThem() {
     <div className={cs.root}>
     <div className={`min-h-screen pt-8 pb-24 ${sang.sang}`}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <Link href="/language/en/ielts" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mb-6">
+        <div className="mb-6 flex flex-wrap items-center gap-4">
+        <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
+        <Link href="/language/en/ielts" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
           <ArrowLeft className="w-4 h-4" /> Khoá IELTS 15 ngày
         </Link>
+        </div>
 
         <header className="mb-6">
           <p className="text-sky-400 text-sm font-medium tracking-wide uppercase mb-2">Kho luyện thêm · 4 chặng band ≈ Tập 1–4 của lộ trình 5 tập · đích 8.0</p>

@@ -26,7 +26,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-2-websocket",
     "ten": "9.2 — WebSocket: nâng cấp, frame và nhịp tim",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -74,13 +74,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-2-volume",
     "ten": "7.2 — Volume, đào sâu",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong",
     "ten": "8.2 — Công bố cổng, và cái bẫy tường lửa",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-container",
@@ -103,7 +103,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -145,19 +145,19 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-2-4-chon-duong-va-dung-o-dau",
     "ten": "2.4 — Chọn đường vận chuyển, và dựng ở đâu",
     "nguon": "Deploy lên VPS · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-3-gia-co-may-chu",
     "ten": "11.3 — Gia cố một máy chủ: giờ đầu tiên, và nếp thường ngày sau đó",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-8-3-swap",
     "ten": "8.3 — Swap: mua được gì và trả giá gì",
     "nguon": "Deploy lên VPS · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=vps-memory",
@@ -177,7 +177,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -194,7 +194,7 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-11-2-xoay-khoa",
     "ten": "11.2 — Xoay một cái khoá mà không đá tất cả mọi người ra ngoài",
     "nguon": "Authentication · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -205,7 +205,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-6-health-check-canh-bao",
     "ten": "15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-9-0-slides",
@@ -217,7 +217,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -234,19 +234,19 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-3-4-trinh-quan-ly-dich-vu",
     "ten": "3.4 — Giữ cho nó chạy: một trình quản lý dịch vụ thay cho nohup",
     "nguon": "Deploy lên VPS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-4-job-chay-nen",
     "ten": "5.4 — Job, chạy nền, và sống sót khi terminal đóng lại",
     "nguon": "Linux & Bash · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-3-log-journalctl",
     "ten": "10.3 — Log: journalctl, /var/log và việc xoay vòng",
     "nguon": "Linux & Bash · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -343,13 +343,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -360,13 +360,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-nhan-webhook",
     "ten": "10.6 — Thiết kế webhook (2): bên nhận — body thô, phát lại, trả lời nhanh và thứ tự",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=webhook",
@@ -401,21 +401,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-3-gia-co-may-chu",
     "ten": "11.3 — Gia cố một máy chủ: giờ đầu tiên, và nếp thường ngày sau đó",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/daa401-design-and-secure-ai-system/learn?lessonSlug=daa401-5-1-llm-security",
-    "ten": "5.1 — Bảo mật LLM & GenAI",
-    "nguon": "Design and Secure AI System · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DAA401"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong",
     "ten": "8.2 — Công bố cổng, và cái bẫy tường lửa",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -432,19 +424,19 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-11-2-xoay-khoa",
     "ten": "11.2 — Xoay một cái khoá mà không đá tất cả mọi người ra ngoài",
     "nguon": "Authentication · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-4-4-bi-mat-trong-lich-su-git",
     "ten": "4.4 — Bí mật lỡ vào lịch sử git là bí mật ĐÃ LỘ",
     "nguon": "Deploy lên VPS · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -455,13 +447,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-3-ssh",
     "ten": "9.3 — SSH: khoá, file cấu hình và đường hầm",
     "nguon": "Linux & Bash · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -472,7 +464,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },

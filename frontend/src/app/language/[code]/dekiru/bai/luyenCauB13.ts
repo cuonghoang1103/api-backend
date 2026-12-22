@@ -169,7 +169,7 @@ const B1: DefBai = {
     { id: 'on113-cau-truc', label: '🧭 Ôn thi JPD113 — cấu trúc đề', vi: 'thi nói gồm gì, cách tính điểm' },
   ],
   thiGhi: [
-    'Thi nói JPD113: **Reading** (đọc to một đoạn tự giới thiệu — mỗi câu ở trên là một câu kiểu đề) + **Talking** 3 câu có tranh + 1 câu không tranh. Nhóm "Thi nói" và "Tả tranh" ở bộ câu trên đúng dạng hỏi của cô.',
+    'Thi nói JPD113: **Reading** (đọc to một đoạn tự giới thiệu — mỗi câu ở trên là một câu kiểu đề) + **Talking** 3 câu có tranh + 1 câu không tranh. Nhóm "Thi nói" và "Tả tranh" ở bộ câu trên đúng dạng hỏi trên lớp.',
     'Trả lời **trọn câu** (はい、FPTだいがくの{学生|がくせい}です), đừng chỉ "はい".',
   ],
 };
@@ -324,7 +324,7 @@ const B2: DefBai = {
     { id: 'lt-b2-noi-viet', label: '🗣️ Luyện thêm: Nói & viết Bài 2', vi: 'thẻ nhân vật có nước và giá' },
     { id: 'lt-b2-de-tong-hop', label: '📝 Đề tổng hợp Bài 2 (45 phút)' },
   ],
-  thiGhi: ['Câu hỏi có tranh Bài 2 của cô: スーパーは どこですか · 百円ショップは 三階ですか · くつやは 何階ですか · これは どこの 〜ですか · いくらですか — nhóm P9, P11, P13 ở trên luyện đúng các câu này.'],
+  thiGhi: ['Câu hỏi có tranh Bài 2 của môn: スーパーは どこですか · 百円ショップは 三階ですか · くつやは 何階ですか · これは どこの 〜ですか · いくらですか — nhóm P9, P11, P13 ở trên luyện đúng các câu này.'],
 };
 
 /* ══════════════════════════════ BÀI 3 — スケジュール ══════════════════════════════ */
@@ -479,7 +479,7 @@ const B3: DefBai = {
     { id: 'on113-loi-mat-diem', label: '🩺 Lỗi hay mất điểm khi thi nói' },
     { id: 'b3-noi', label: '🎤 Luyện nói Bài 3 (dạng thi)' },
   ],
-  thiGhi: ['Câu hỏi thi nói Bài 3 của cô: やすみの日、どこへ いきますか · どこで べんきょうしますか · まいにち おんがくを ききますか · なつやすみ くにへ かえりますか + tranh giờ mở cửa (〜から〜まで, ngày nghỉ) — có đủ trong nhóm "Thi nói" và P21.'],
+  thiGhi: ['Câu hỏi thi nói Bài 3 của môn: やすみの日、どこへ いきますか · どこで べんきょうしますか · まいにち おんがくを ききますか · なつやすみ くにへ かえりますか + tranh giờ mở cửa (〜から〜まで, ngày nghỉ) — có đủ trong nhóm "Thi nói" và P21.'],
 };
 
 /* ══════════════════ 📝 ĐỀ LUYỆN VIẾT JPD113 (Bài 1–3) — 2 đề ══════════════════ */

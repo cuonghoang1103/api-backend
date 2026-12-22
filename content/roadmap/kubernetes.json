@@ -23,6 +23,18 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Kubernetes là gì, ra đời thế nào, vì sao công ty dùng",
+    "nguon": "Kubernetes · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-0-2-kien-truc",
+    "ten": "0.2 — Kiến trúc cụm trong một hình",
+    "nguon": "Kubernetes · Mục 0",
+    "kieu": "video"
+   },
+   {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
@@ -81,13 +93,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-6-runc",
     "ten": "12.6 — Docker thật sự chạy gì: dockerd, containerd, shim, runc và config.json OCI — và vì sao đó không phải máy ảo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-5-ngan-xep-runtime",
     "ten": "1.5 — Ai thật sự chạy cái container",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-container",
@@ -99,19 +111,25 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-1-namespaces",
     "ten": "12.1 — Container là một tiến trình nhìn thế giới khác đi: từng namespace một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-2-cgroups",
     "ten": "12.2 — cgroup v2 bằng tay: memory.max, cpu.max, pids.max và io.max, chạm từng trần một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Giới thiệu & Kiến trúc › Custom Controllers": {
   "body": "**Controller** là vòng lặp điều khiển: liên tục đọc trạng thái mong muốn (spec) và trạng thái thực tế (status) của một loại đối tượng, rồi hành động để thu hẹp khoảng cách. Deployment, ReplicaSet, Job... đều là controller có sẵn. **Custom controller** là controller bạn tự viết cho **Custom Resource** (CRD) của riêng mình, và bộ đôi CRD cộng controller thường được gọi là **Operator**.\n\n### Cách hoạt động\n1. Controller \"watch\" API server để biết đối tượng nào thay đổi (qua informer và cache cục bộ, không hỏi liên tục).\n2. Mỗi thay đổi đưa một khoá (namespace/tên) vào hàng đợi.\n3. Hàm **reconcile** lấy khoá đó, đọc trạng thái mong muốn, so với thực tế, rồi tạo/sửa/xoá đối tượng con để khớp.\n4. Ghi kết quả vào `status` và làm lại khi có sự kiện tiếp theo hoặc khi lỗi.\n\n### Nguyên tắc viết reconcile\n- **Idempotent**: chạy lại nhiều lần cho cùng kết quả.\n- Dựa vào trạng thái hiện tại, không dựa vào \"sự kiện vừa xảy ra\" vì sự kiện có thể bị mất.\n- Dùng **finalizer** khi cần dọn tài nguyên bên ngoài trước khi đối tượng bị xoá.\n- Cập nhật `status.conditions` để người dùng biết chuyện gì đang diễn ra.\n\n### Công cụ\n`client-go` là thư viện gốc; **Kubebuilder** và **Operator SDK** (dựa trên `controller-runtime`) sinh sẵn khung dự án, CRD và webhook.\n\n### Lỗi hay gặp\n- Reconcile có tác dụng phụ không idempotent (tạo trùng tài nguyên).\n- Vòng lặp vô tận vì mỗi lần reconcile lại sửa chính đối tượng nó đang theo dõi.\n- Không xử lý lỗi tạm thời bằng retry có backoff.\n\n### Tự kiểm tra\n- Vì sao reconcile phải dựa vào trạng thái chứ không dựa vào sự kiện?\n- Finalizer dùng để làm gì?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-2-operator",
+    "ten": "12.2 — Operator: mẫu controller, vòng lặp đối soát và framework (Kubebuilder, Operator SDK, Kopf)",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -124,6 +142,12 @@
   "body": "**kube-scheduler** quyết định Pod chạy ở node nào. Nó làm hai bước: **lọc** (loại node không đủ tài nguyên, không khớp taint hay affinity) rồi **chấm điểm** (ưu tiên node phù hợp nhất) và gán Pod vào node điểm cao nhất.\n\n### Khi scheduler mặc định chưa đủ\nCó ba hướng mở rộng, từ nhẹ tới nặng:\n1. **Cấu hình scheduler mặc định** qua `KubeSchedulerConfiguration` với các profile và plugin (bật/tắt, đổi trọng số). Đây là cách thường đủ.\n2. **Scheduler extender**: scheduler mặc định gọi một webhook HTTP của bạn ở các bước lọc và chấm điểm. Dễ làm nhưng thêm độ trễ.\n3. **Scheduler riêng**: chạy một scheduler thứ hai (hoặc thay thế) và chọn nó trong Pod bằng `spec.schedulerName`. Hợp khi cần logic đặc thù như xếp theo chi phí, theo vị trí địa lý hoặc theo phần cứng đặc biệt.\n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: demo\nspec:\n  schedulerName: my-scheduler   # bỏ trống thì dùng default-scheduler\n  containers:\n  - name: app\n    image: nginx:1.27\n```\n\n### Vì sao cần biết\nHầu hết đội ngũ không bao giờ cần scheduler riêng; bạn nên dùng trước affinity, taint, topology spread và priority class. Biết cơ chế giúp hiểu vì sao Pod bị kẹt ở trạng thái `Pending`.\n\n### Vì sao cần biết\nBạn gặp scheduler hằng ngày mà không để ý: mỗi lần Pod ở trạng thái `Pending`, lý do gần như luôn nằm ở bước lọc của nó (\"0/3 nodes are available: Insufficient cpu\", \"node(s) had untolerated taint\"). Hiểu hai pha lọc rồi chấm điểm giúp bạn đọc đúng thông báo trong phần Events của `kubectl describe pod`.\n\n### Tình huống cần scheduler riêng\n- Xếp Pod theo giá điện hoặc giá máy spot, dồn Pod vào ít node nhất để tắt bớt máy (bin packing).\n- Xếp công việc batch theo nhóm (gang scheduling): cả nhóm Pod chạy cùng lúc hoặc không Pod nào chạy, như huấn luyện mô hình phân tán. Các dự án như Volcano, Kueue ra đời vì nhu cầu này.\n\n### Lỗi hay gặp\n- Viết scheduler riêng cho việc mà nodeSelector hoặc affinity làm được.\n- Chạy hai scheduler cùng tranh một Pod vì quên đặt `schedulerName`.\n\n### Tự kiểm tra\n- Hai pha của scheduler là gì?\n- Khi nào nên dùng extender thay vì viết scheduler riêng?\n- Pod chọn scheduler nào bằng trường nào?",
   "lessons": [
    {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-1-scheduler-hoat-dong",
+    "ten": "7.1 — Scheduler quyết định thế nào: lọc, chấm điểm và vì sao pod cứ Pending",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   },
+   {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
@@ -134,6 +158,18 @@
  "Giới thiệu & Kiến trúc › Kubernetes Extensions và APIs": {
   "body": "Kubernetes được thiết kế để mở rộng mà không phải sửa mã nguồn. Điểm mở rộng quan trọng nhất là **API** của nó.\n\n### Các điểm mở rộng\n- **CustomResourceDefinition (CRD)**: thêm loại tài nguyên mới (ví dụ `Certificate`, `PostgresCluster`) vào API server. Sau đó `kubectl get certificates` hoạt động như tài nguyên gốc. Thường đi kèm controller (Operator) để biến khai báo thành hành động thật.\n- **Aggregated API**: gắn hẳn một API server riêng vào API chính, dùng khi cần hành vi mà CRD không làm được.\n- **Admission controller và webhook**: chặn yêu cầu tạo/sửa đối tượng *sau* khi xác thực/phân quyền nhưng *trước* khi lưu. *Mutating* webhook sửa đối tượng (tự chèn sidecar), *validating* webhook từ chối đối tượng vi phạm chính sách. Kyverno và OPA Gatekeeper dựa trên cơ chế này.\n- **Device plugin**: cho kubelet biết về phần cứng đặc biệt như GPU, FPGA để Pod xin được qua `resources.limits`.\n- **CNI, CSI, CRI**: ba giao diện chuẩn cho mạng, lưu trữ và container runtime, cho phép thay thế từng mảnh.\n\n### Vì sao cần biết\nHầu hết công cụ trong hệ sinh thái (cert-manager, Istio, ArgoCD, Prometheus Operator) chính là CRD cộng controller. Hiểu cơ chế này giúp đọc được chúng.\n\n### Lỗi hay gặp\n- Webhook admission treo hoặc lỗi và chặn mọi thao tác tạo Pod: cần `failurePolicy`, timeout hợp lý và loại trừ namespace hệ thống.",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-1-crd",
+    "ten": "12.1 — Tài nguyên tự định nghĩa: CRD, schema và kubectl cho đối tượng của riêng bạn",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-11-3-admission",
+    "ten": "11.3 — Kiểm soát admission: plugin có sẵn, webhook và ValidatingAdmissionPolicy",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 11",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -157,7 +193,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -274,13 +310,61 @@
   ]
  },
  "Cài đặt Cluster › Cài đặt Control Plane": {
-  "body": "Control plane gồm `kube-apiserver`, `etcd`, `kube-scheduler`, `kube-controller-manager`. Cài thủ công từng binary là cách học kiến trúc sâu nhất (\"Kubernetes the Hard Way\"), còn thực tế người ta dùng **kubeadm**, công cụ tự dựng các thành phần này dưới dạng **static Pod** do kubelet quản lý.\n\n### Chuẩn bị mỗi máy\n- Linux với container runtime (containerd) và `kubelet`, `kubeadm`, `kubectl`.\n- **Tắt swap** (mặc định kubelet từ chối chạy khi swap bật).\n- Mở các cổng cần thiết: API server `6443`, etcd `2379-2380`, kubelet `10250`.\n- Bật module nhân và sysctl cho mạng (`br_netfilter`, `net.ipv4.ip_forward=1`).\n\n### Khởi tạo control plane với kubeadm\n```bash\nsudo kubeadm init --pod-network-cidr=10.244.0.0/16\nmkdir -p $HOME/.kube\nsudo cp /etc/kubernetes/admin.conf $HOME/.kube/config\nsudo chown $(id -u):$(id -g) $HOME/.kube/config\nkubectl get nodes        # NotReady cho tới khi cài CNI\n```\nSau đó cài một CNI (Flannel, Calico, Cilium) để Pod có mạng. Các manifest của thành phần control plane nằm ở `/etc/kubernetes/manifests`.\n\n### Những điều cần nhớ\n- **etcd** là dữ liệu sống còn: sao lưu bằng `etcdctl snapshot save`; production nên chạy nhiều bản (3 hoặc 5) để chịu lỗi.\n- Chứng chỉ TLS của cụm có hạn dùng; kubeadm cấp và có lệnh gia hạn, nhưng bạn phải để ý.\n- Control plane HA cần một địa chỉ cân bằng tải đứng trước nhiều API server.\n\n### Lỗi hay gặp\n- Quên tắt swap hoặc cấu hình cgroup driver của kubelet và runtime không khớp.\n- Không cài CNI nên node mãi `NotReady`.\n- Không backup etcd.\n\n### Tự kiểm tra\n- Vì sao `kubeadm init` chạy được trong khi chưa có cụm?\n- Static Pod khác Pod thường ở đâu?"
+  "body": "Control plane gồm `kube-apiserver`, `etcd`, `kube-scheduler`, `kube-controller-manager`. Cài thủ công từng binary là cách học kiến trúc sâu nhất (\"Kubernetes the Hard Way\"), còn thực tế người ta dùng **kubeadm**, công cụ tự dựng các thành phần này dưới dạng **static Pod** do kubelet quản lý.\n\n### Chuẩn bị mỗi máy\n- Linux với container runtime (containerd) và `kubelet`, `kubeadm`, `kubectl`.\n- **Tắt swap** (mặc định kubelet từ chối chạy khi swap bật).\n- Mở các cổng cần thiết: API server `6443`, etcd `2379-2380`, kubelet `10250`.\n- Bật module nhân và sysctl cho mạng (`br_netfilter`, `net.ipv4.ip_forward=1`).\n\n### Khởi tạo control plane với kubeadm\n```bash\nsudo kubeadm init --pod-network-cidr=10.244.0.0/16\nmkdir -p $HOME/.kube\nsudo cp /etc/kubernetes/admin.conf $HOME/.kube/config\nsudo chown $(id -u):$(id -g) $HOME/.kube/config\nkubectl get nodes        # NotReady cho tới khi cài CNI\n```\nSau đó cài một CNI (Flannel, Calico, Cilium) để Pod có mạng. Các manifest của thành phần control plane nằm ở `/etc/kubernetes/manifests`.\n\n### Những điều cần nhớ\n- **etcd** là dữ liệu sống còn: sao lưu bằng `etcdctl snapshot save`; production nên chạy nhiều bản (3 hoặc 5) để chịu lỗi.\n- Chứng chỉ TLS của cụm có hạn dùng; kubeadm cấp và có lệnh gia hạn, nhưng bạn phải để ý.\n- Control plane HA cần một địa chỉ cân bằng tải đứng trước nhiều API server.\n\n### Lỗi hay gặp\n- Quên tắt swap hoặc cấu hình cgroup driver của kubelet và runtime không khớp.\n- Không cài CNI nên node mãi `NotReady`.\n- Không backup etcd.\n\n### Tự kiểm tra\n- Vì sao `kubeadm init` chạy được trong khi chưa có cụm?\n- Static Pod khác Pod thường ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-2-kubeadm-init",
+    "ten": "2.2 — kubeadm init và join: token, mã băm discovery, và init thật sự ghi những gì",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-4-kubeadm-config",
+    "ten": "2.4 — Tệp cấu hình kubeadm: ClusterConfiguration, InitConfiguration, KubeletConfiguration",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-5-ha-control-plane",
+    "ten": "2.5 — Control plane sẵn sàng cao: etcd chung node vs etcd tách riêng, và control-plane endpoint",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "video"
+   }
+  ]
  },
  "Cài đặt Cluster › Thêm và quản lý Worker Nodes": {
-  "body": "Control plane chỉ ra quyết định, **worker node** mới chạy ứng dụng. Thêm node nghĩa là biến một máy thành thành viên cụm.\n\n### Thêm node\nTrên node mới đã cài runtime, kubelet, kubeadm (và tắt swap), chạy lệnh `join` do control plane in ra:\n\n```bash\n# trên control plane: tạo lại lệnh join nếu token hết hạn\nkubeadm token create --print-join-command\n\n# trên worker\nsudo kubeadm join <control-plane>:6443 --token <token>   --discovery-token-ca-cert-hash sha256:<hash>\n```\nKubelet khởi động, xin chứng chỉ, đăng ký node với API server. Mỗi node chạy **kubelet** (nhận và chạy Pod), **kube-proxy** (luật mạng cho Service) và container runtime.\n\n### Vòng đời node\n```bash\nkubectl get nodes -o wide\nkubectl describe node <tên>        # điều kiện, tài nguyên, Pod đang chạy\nkubectl cordon <tên>               # không xếp Pod mới vào\nkubectl drain <tên> --ignore-daemonsets --delete-emptydir-data   # đuổi Pod đi trước khi bảo trì\nkubectl uncordon <tên>\nkubectl delete node <tên>          # gỡ khỏi cụm\n```\n\n### Xử lý node `NotReady`\n1. `kubectl describe node` xem Conditions (MemoryPressure, DiskPressure, Ready).\n2. Trên node: `systemctl status kubelet`, `journalctl -u kubelet`.\n3. Kiểm tra runtime, đĩa đầy, mạng tới API server, chứng chỉ hết hạn.\nKhi node mất liên lạc đủ lâu, controller đánh dấu Pod là cần thay và xếp sang node khác (có thời gian chờ mặc định).\n\n### Lỗi hay gặp\n- Tắt máy bảo trì mà không `drain`, làm gián đoạn dịch vụ.\n- Token join hết hạn (mặc định 24 giờ) rồi tưởng cụm hỏng.\n- Pod có `emptyDir` hoặc không có controller nên `drain` bị chặn hoặc mất dữ liệu."
+  "body": "Control plane chỉ ra quyết định, **worker node** mới chạy ứng dụng. Thêm node nghĩa là biến một máy thành thành viên cụm.\n\n### Thêm node\nTrên node mới đã cài runtime, kubelet, kubeadm (và tắt swap), chạy lệnh `join` do control plane in ra:\n\n```bash\n# trên control plane: tạo lại lệnh join nếu token hết hạn\nkubeadm token create --print-join-command\n\n# trên worker\nsudo kubeadm join <control-plane>:6443 --token <token>   --discovery-token-ca-cert-hash sha256:<hash>\n```\nKubelet khởi động, xin chứng chỉ, đăng ký node với API server. Mỗi node chạy **kubelet** (nhận và chạy Pod), **kube-proxy** (luật mạng cho Service) và container runtime.\n\n### Vòng đời node\n```bash\nkubectl get nodes -o wide\nkubectl describe node <tên>        # điều kiện, tài nguyên, Pod đang chạy\nkubectl cordon <tên>               # không xếp Pod mới vào\nkubectl drain <tên> --ignore-daemonsets --delete-emptydir-data   # đuổi Pod đi trước khi bảo trì\nkubectl uncordon <tên>\nkubectl delete node <tên>          # gỡ khỏi cụm\n```\n\n### Xử lý node `NotReady`\n1. `kubectl describe node` xem Conditions (MemoryPressure, DiskPressure, Ready).\n2. Trên node: `systemctl status kubelet`, `journalctl -u kubelet`.\n3. Kiểm tra runtime, đĩa đầy, mạng tới API server, chứng chỉ hết hạn.\nKhi node mất liên lạc đủ lâu, controller đánh dấu Pod là cần thay và xếp sang node khác (có thời gian chờ mặc định).\n\n### Lỗi hay gặp\n- Tắt máy bảo trì mà không `drain`, làm gián đoạn dịch vụ.\n- Token join hết hạn (mặc định 24 giờ) rồi tưởng cụm hỏng.\n- Pod có `emptyDir` hoặc không có controller nên `drain` bị chặn hoặc mất dữ liệu.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-2-kubeadm-init",
+    "ten": "2.2 — kubeadm init và join: token, mã băm discovery, và init thật sự ghi những gì",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-3-4-them-bot-node",
+    "ten": "3.4 — Thêm, thay và gỡ node; vá hệ điều hành và khởi động lại",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 3",
+    "kieu": "video"
+   }
+  ]
  },
  "Cài đặt Cluster › Thiết lập Cluster (kubeadm / k3s)": {
-  "body": "**kubeadm** và **k3s** là hai cách dựng cụm thật (khác minikube/kind vốn chỉ để học thử).\n\n### kubeadm\nCông cụ chính thức để dựng cụm chuẩn trên máy bạn chuẩn bị sẵn: `kubeadm init` cho control plane, `kubeadm join` cho worker. Bạn tự chọn CNI, tự lo hạ tầng (máy, mạng, bộ cân bằng tải khi HA) và tự nâng cấp bằng `kubeadm upgrade`. Hợp khi cần cụm production tự quản lý hoặc để học kiến trúc.\n\n### k3s\nBản phân phối Kubernetes gọn của Rancher/SUSE, đã được chứng nhận tương thích. Gói thành một binary nhỏ, mặc định dùng SQLite (hoặc etcd nhúng / cơ sở dữ liệu ngoài), kèm sẵn containerd, Traefik và các thành phần cơ bản. Hợp cho edge, IoT, CI, máy yếu và homelab.\n\n```bash\n# server\ncurl -sfL https://get.k3s.io | sh -\nsudo k3s kubectl get nodes\n# agent\ncurl -sfL https://get.k3s.io | K3S_URL=https://<server>:6443 K3S_TOKEN=<token> sh -\n```\n\n### Khác biệt với minikube/kind\nminikube và kind dựng cụm trên một máy để học và thử nghiệm. kubeadm và k3s dựng cụm trên các máy thật, có nhiều node, dùng lâu dài.\n\n### Lỗi hay gặp\n- Chạy script cài đặt từ mạng mà không đọc nó trước.\n- Chạy cụm một control plane và coi đó là production chịu lỗi."
+  "body": "**kubeadm** và **k3s** là hai cách dựng cụm thật (khác minikube/kind vốn chỉ để học thử).\n\n### kubeadm\nCông cụ chính thức để dựng cụm chuẩn trên máy bạn chuẩn bị sẵn: `kubeadm init` cho control plane, `kubeadm join` cho worker. Bạn tự chọn CNI, tự lo hạ tầng (máy, mạng, bộ cân bằng tải khi HA) và tự nâng cấp bằng `kubeadm upgrade`. Hợp khi cần cụm production tự quản lý hoặc để học kiến trúc.\n\n### k3s\nBản phân phối Kubernetes gọn của Rancher/SUSE, đã được chứng nhận tương thích. Gói thành một binary nhỏ, mặc định dùng SQLite (hoặc etcd nhúng / cơ sở dữ liệu ngoài), kèm sẵn containerd, Traefik và các thành phần cơ bản. Hợp cho edge, IoT, CI, máy yếu và homelab.\n\n```bash\n# server\ncurl -sfL https://get.k3s.io | sh -\nsudo k3s kubectl get nodes\n# agent\ncurl -sfL https://get.k3s.io | K3S_URL=https://<server>:6443 K3S_TOKEN=<token> sh -\n```\n\n### Khác biệt với minikube/kind\nminikube và kind dựng cụm trên một máy để học và thử nghiệm. kubeadm và k3s dựng cụm trên các máy thật, có nhiều node, dùng lâu dài.\n\n### Lỗi hay gặp\n- Chạy script cài đặt từ mạng mà không đọc nó trước.\n- Chạy cụm một control plane và coi đó là production chịu lỗi.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-1-chuan-bi-node",
+    "ten": "2.1 — Chuẩn bị node: swap, module nhân, sysctl, containerd và cgroup driver",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-2-2-kubeadm-init",
+    "ten": "2.2 — kubeadm init và join: token, mã băm discovery, và init thật sự ghi những gì",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 2",
+    "kieu": "video"
+   }
+  ]
  },
  "Workload › Pods & ReplicaSets": {
   "body": "**Pod** là đơn vị nhỏ nhất bạn triển khai trong Kubernetes: một nhóm gồm một (thường) hoặc vài container chạy cùng nhau trên một node, **chung địa chỉ IP, mạng và volume**. Các container trong Pod nói chuyện nhau qua `localhost`. Nghĩ về nó như một \"căn hộ\" nhỏ: ở chung một địa chỉ nhưng mỗi người một phòng (container).\n\n**ReplicaSet** giữ cho số bản sao Pod luôn đúng bằng `replicas`. Pod bị xoá hay node chết thì ReplicaSet tạo Pod mới.\n\n### Vì sao cần biết\nPod là tạm thời: chết là mất, không tự sống lại. Vì vậy bạn gần như không tạo Pod trần mà để một controller (ReplicaSet, qua Deployment) quản lý.\n\n### Ý chính\n- Nhiều container trong một Pod chỉ khi chúng gắn chặt với nhau (ứng dụng chính cộng sidecar thu log, hoặc init container chuẩn bị dữ liệu).\n- Mỗi Pod có IP riêng, mất khi Pod bị thay.\n- ReplicaSet dùng **label selector** để biết Pod nào thuộc về nó.\n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: hello\n  labels:\n    app: hello\nspec:\n  containers:\n  - name: app\n    image: nginx:1.27\n    ports:\n    - containerPort: 80\n```\n```bash\nkubectl apply -f pod.yaml\nkubectl get pod hello -o wide\nkubectl logs hello\nkubectl exec -it hello -- sh\nkubectl describe pod hello      # đọc phần Events khi có sự cố\n```\n\n### Lỗi hay gặp\n- Gói cả web và database vào một Pod: chúng không scale độc lập được.\n- Tạo Pod trần cho ứng dụng thật, node chết là mất.\n- Đọc `kubectl get` mà không đọc `describe` khi Pod kẹt `Pending` hay `CrashLoopBackOff`.\n\n### Tự kiểm tra\n- Hai container cùng Pod chia sẻ những gì?\n- Vì sao bạn không nên tin vào IP của Pod?",
@@ -289,7 +373,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -321,12 +405,24 @@
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
     "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-1-deployment",
+    "ten": "2.1 — Deployment và ReplicaSet",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
    }
   ]
  },
  "Workload › StatefulSets": {
   "body": "**StatefulSet** dành cho ứng dụng **có trạng thái** như cơ sở dữ liệu, hàng đợi tin nhắn, nơi mỗi bản sao phải có danh tính và dữ liệu riêng. Deployment coi mọi Pod như nhau và thay thế được; StatefulSet thì không.\n\n### Điều StatefulSet bảo đảm\n- **Tên ổn định**: Pod tên `db-0`, `db-1`, `db-2`; khi Pod bị dựng lại vẫn mang đúng tên cũ.\n- **Danh tính mạng ổn định** qua một **headless Service**, ví dụ `db-0.db.default.svc`.\n- **Lưu trữ riêng cho từng Pod** qua `volumeClaimTemplates`: mỗi Pod có một PersistentVolumeClaim riêng, đi theo Pod khi dựng lại.\n- **Thứ tự**: mặc định tạo theo thứ tự `0, 1, 2...` và xoá ngược lại; chỉ tạo Pod kế tiếp khi Pod trước đã sẵn sàng.\n\n```yaml\napiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: db\nspec:\n  serviceName: db          # headless Service đã tạo trước\n  replicas: 3\n  selector:\n    matchLabels:\n      app: db\n  template:\n    metadata:\n      labels:\n        app: db\n    spec:\n      containers:\n      - name: db\n        image: postgres:16\n        volumeMounts:\n        - name: data\n          mountPath: /var/lib/postgresql/data\n  volumeClaimTemplates:\n  - metadata:\n      name: data\n    spec:\n      accessModes: [\"ReadWriteOnce\"]\n      resources:\n        requests:\n          storage: 5Gi\n```\n\n### Lỗi hay gặp\n- Tưởng StatefulSet tự lo sao chép dữ liệu: nó chỉ cho danh tính và ổ đĩa, còn replication là việc của phần mềm database (hoặc một Operator).\n- Xoá StatefulSet và nghĩ dữ liệu mất: PVC mặc định vẫn còn, cần xoá riêng.\n- Chạy database production bằng tay thay vì dùng Operator đã được kiểm chứng.\n\n### Tự kiểm tra\n- Vì sao database không hợp với Deployment?\n- Headless Service giúp gì cho StatefulSet?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-2-statefulset",
+    "ten": "5.2 — StatefulSet",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -348,13 +444,25 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-4-jobs",
+    "ten": "2.4 — Job và CronJob",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
    }
   ]
  },
  "Workload › DaemonSets": {
   "body": "**DaemonSet** bảo đảm mỗi node (hoặc một tập node bạn chọn) chạy **đúng một** bản sao của một Pod. Có node mới vào cụm thì Pod tự được thêm; node bị gỡ thì Pod biến mất theo.\n\n### Dùng cho gì\nNhững thứ cần có mặt trên mọi máy:\n- Thu log (Fluent Bit, Vector).\n- Giám sát (node-exporter).\n- Plugin mạng và lưu trữ (CNI, CSI node plugin).\n- Agent bảo mật.\n\n```yaml\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: log-agent\nspec:\n  selector:\n    matchLabels:\n      app: log-agent\n  template:\n    metadata:\n      labels:\n        app: log-agent\n    spec:\n      tolerations:\n      - operator: Exists          # cho phép chạy cả trên node có taint\n      containers:\n      - name: agent\n        image: busybox:1.36\n        command: [\"sh\",\"-c\",\"while true; do sleep 3600; done\"]\n        volumeMounts:\n        - name: varlog\n          mountPath: /var/log\n          readOnly: true\n      volumes:\n      - name: varlog\n        hostPath:\n          path: /var/log\n```\n\n### Ý chính\n- Giới hạn tập node bằng `nodeSelector` hoặc affinity.\n- Node control plane thường có taint nên cần `tolerations` nếu muốn chạy ở đó.\n- Cập nhật mặc định theo kiểu `RollingUpdate`, từng node một.\n\n### Vì sao cần biết\nMột số thành phần phải có mặt **trên từng máy** chứ không phải \"đâu đó trong cụm\": nếu thu log, bạn cần agent trên mọi node để đọc log của mọi Pod ở node đó. Deployment không đảm bảo điều này, DaemonSet thì có. Chính kube-proxy và nhiều CNI plugin trong cụm của bạn cũng chạy bằng DaemonSet (xem `kubectl get ds -A`).\n\n### Điều khiển vị trí chạy\nMặc định DaemonSet chạy trên mọi node không bị taint chặn. Muốn giới hạn, thêm `nodeSelector` (ví dụ chỉ node có GPU) hoặc node affinity. Muốn chạy cả trên control plane, thêm toleration cho taint `node-role.kubernetes.io/control-plane`.\n\n### Lỗi hay gặp\n- Dùng `hostPath` rộng quyền cho agent mà không cân nhắc rủi ro bảo mật.\n- Quên đặt request/limit khiến agent ngốn tài nguyên trên mọi node.\n\n### Tự kiểm tra\n- Thêm một node vào cụm thì DaemonSet làm gì?\n- Vì sao DaemonSet hợp với agent thu log hơn Deployment?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-5-static-daemonset",
+    "ten": "7.5 — Static pod và DaemonSet: mỗi node một pod, bằng hai đường khác nhau",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -366,6 +474,12 @@
  "Workload › Jobs — Tác vụ chạy đến hoàn thành": {
   "body": "**Job** tạo Pod chạy **đến khi hoàn thành thành công**, rồi dừng. Khác Deployment vốn muốn Pod sống mãi, Job coi \"chạy xong, thoát với mã 0\" là đích.\n\n### Các trường quan trọng\n- `completions`: cần bao nhiêu lần hoàn thành thành công (mặc định 1).\n- `parallelism`: chạy song song bao nhiêu Pod.\n- `backoffLimit`: số lần thử lại khi lỗi trước khi Job bị đánh dấu `Failed` (mặc định 6), giữa các lần thử có độ trễ tăng dần.\n- `activeDeadlineSeconds`: thời gian tối đa cả Job được chạy.\n- `ttlSecondsAfterFinished`: tự dọn Job và Pod sau khi xong.\n- `restartPolicy`: bắt buộc `Never` (tạo Pod mới khi lỗi) hoặc `OnFailure` (khởi động lại container trong cùng Pod).\n\n```bash\nkubectl apply -f job.yaml\nkubectl get jobs\nkubectl wait --for=condition=complete job/migrate --timeout=120s\nkubectl logs job/migrate\n```\n\n### Vì sao cần biết\nHiểu Job cho bạn chạy các việc \"làm một lần cho xong\" như migration cơ sở dữ liệu trước khi triển khai phiên bản mới, đúng cách: có thử lại, có giới hạn thời gian, có dọn dẹp, và có tín hiệu rõ ràng là xong hay hỏng.\n\n### Các mẫu dùng\n- **Một lần**: `completions: 1` (mặc định).\n- **Nhiều lần tuần tự hoặc song song**: `completions: 10`, `parallelism: 3` để xử lý 10 mảnh với tối đa 3 Pod cùng lúc.\n- **Indexed Job**: mỗi Pod nhận một chỉ số (`JOB_COMPLETION_INDEX`) để xử lý đúng một phần dữ liệu.\n\n### Khi Job thất bại\nPod lỗi được thử lại với độ trễ tăng dần; quá `backoffLimit` thì Job vào trạng thái `Failed` và bạn đọc `kubectl describe job` cùng log Pod cuối để biết vì sao.\n\n### Lỗi hay gặp\n- Công việc không idempotent mà để thử lại tự động, dẫn đến xử lý trùng.\n- Không đặt `ttlSecondsAfterFinished` nên Job cũ chất đống.\n- Dùng `restartPolicy: Always` rồi gặp lỗi validate.",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-4-jobs",
+    "ten": "2.4 — Job và CronJob",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -381,7 +495,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -398,19 +512,19 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-8-2-tu-ban-vao-chan",
     "ten": "8.2 — Lượt thăm dò liveness khởi động lại một dịch vụ khoẻ mạnh",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -461,7 +575,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -474,6 +588,18 @@
  "Workload › Ứng dụng Stateful": {
   "body": "Chạy database, message queue, hệ thống lưu trữ trên Kubernetes khác chạy web stateless vì mỗi bản sao có **dữ liệu và danh tính riêng**.\n\n### Những mảnh ghép\n- **StatefulSet**: tên Pod ổn định (`kafka-0`), thứ tự khởi động, ổ đĩa riêng cho từng Pod qua `volumeClaimTemplates`.\n- **Headless Service**: cho mỗi Pod một tên DNS riêng để các bản sao tìm thấy nhau.\n- **PersistentVolume / PersistentVolumeClaim / StorageClass**: PVC là \"đơn xin ổ đĩa\", StorageClass cấp ổ động từ hạ tầng (đĩa cloud, Ceph...).\n- **Probe và PodDisruptionBudget**: tránh bị tắt cùng lúc quá nhiều bản khi bảo trì.\n\n### Cân nhắc quan trọng\n- Sao chép và bầu chọn leader do phần mềm database lo; Kubernetes chỉ cho nền.\n- Sao lưu và khôi phục phải được kiểm tra thực sự.\n- Ổ đĩa thường gắn với một vùng khả dụng: Pod không chuyển vùng được dễ dàng.\n- Nhiều đội chọn database **managed ngoài cụm** (RDS, Cloud SQL...) hoặc dùng **Operator** đã trưởng thành thay vì tự viết YAML.\n\n### Vì sao cần biết\nNhiều người mới chạy database bằng Deployment rồi mất dữ liệu khi Pod chuyển node. Hiểu vì sao cần StatefulSet và PVC giúp bạn tránh sai lầm đắt giá nhất khi đưa dữ liệu lên Kubernetes.\n\n### Danh sách việc cần kiểm trước khi chạy stateful\n1. Phần mềm có hỗ trợ chạy cụm và có Operator tốt không (Postgres, MySQL, Kafka, Redis đều có)?\n2. StorageClass nào, đĩa loại gì, có snapshot và mở rộng dung lượng không?\n3. Kế hoạch **sao lưu và khôi phục** đã từng thử khôi phục thật chưa?\n4. Cập nhật thế nào: StatefulSet cập nhật từng Pod theo thứ tự ngược, có thể chia phân đoạn (`partition`) để canary.\n\n### Lỗi hay gặp\n- Xoá PVC hay namespace rồi mất dữ liệu: kiểm tra `reclaimPolicy` của PV.\n- Không đặt request/limit và ổ đĩa đủ lớn.\n\n### Tự kiểm tra\n- Pod `db-1` bị xoá, nó quay lại với tên và ổ đĩa nào?\n- Vì sao có người chọn database managed ngoài cụm?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-2-statefulset",
+    "ten": "5.2 — StatefulSet",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-3-postgres",
+    "ten": "5.3 — Chạy Postgres trên Kubernetes (và có nên không)",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -514,7 +640,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -527,6 +653,12 @@
  "Configuration Management › ConfigMaps": {
   "body": "Ứng dụng nên dùng **cùng một image** ở dev, staging và production; chỉ **cấu hình** thay đổi. **ConfigMap** là đối tượng Kubernetes lưu cấu hình không nhạy cảm dạng key-value hoặc cả file, tách khỏi image.\n\n### Tạo ConfigMap\n```bash\nkubectl create configmap app-config   --from-literal=LOG_LEVEL=info   --from-file=nginx.conf\n```\n```yaml\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app-config\ndata:\n  LOG_LEVEL: \"info\"\n  FEATURE_X: \"true\"\n```\n\n### Hai cách dùng\n**Làm biến môi trường:**\n```yaml\nenvFrom:\n- configMapRef:\n    name: app-config\n```\n**Mount thành file:**\n```yaml\nvolumes:\n- name: cfg\n  configMap:\n    name: app-config\ncontainers:\n- name: app\n  volumeMounts:\n  - name: cfg\n    mountPath: /etc/app\n```\n\n### Ý chính\n- ConfigMap có giới hạn kích thước khoảng 1 MiB.\n- Mount dạng volume tự cập nhật khi ConfigMap đổi (sau một khoảng trễ), còn biến môi trường chỉ đọc lúc Pod khởi động, muốn đổi phải restart Pod.\n- Không để mật khẩu hay token vào ConfigMap, hãy dùng Secret.\n\n### Vì sao cần biết\nNếu cấu hình nằm trong image, mỗi lần đổi một tham số là một lần build và đẩy image mới, và bạn có nhiều image khác nhau cho từng môi trường. ConfigMap giúp \"build một lần, chạy mọi nơi\" (một trong các nguyên tắc của ứng dụng 12-factor).\n\n### Cách chọn giữa env và volume\nTham số đơn giản, đọc một lần lúc khởi động: dùng biến môi trường. File cấu hình có cấu trúc hoặc cần cập nhật nóng: dùng volume. Khi đổi ConfigMap mà cần ứng dụng nhận ngay, hoặc ứng dụng đọc lại file khi thay đổi, hoặc bạn chạy `kubectl rollout restart` cho Deployment.\n\n### Lỗi hay gặp\n- Đổi ConfigMap mà không thấy ứng dụng đổi: ứng dụng dùng env cần `kubectl rollout restart`.\n- Mount cả ConfigMap vào thư mục có sẵn file khác làm che mất nội dung thư mục đó (dùng `subPath` có điều kiện).\n\n### Tự kiểm tra\n- Biến môi trường từ ConfigMap có cập nhật khi ConfigMap đổi không?\n- Vì sao không để mật khẩu vào ConfigMap?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-1-configmap",
+    "ten": "4.1 — ConfigMap",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -542,19 +674,37 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
     "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-2-secret",
+    "ten": "4.2 — Secret, và vì sao base64 không phải mã hoá",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
    }
   ]
  },
  "Configuration Management › ConfigMaps — Cấu hình ứng dụng": {
   "body": "**ConfigMap** là nơi giữ cấu hình thay đổi theo môi trường, để image không phải build lại mỗi lần đổi cấu hình. Bài này nhấn vào cách đặt tên key và tổ chức cấu hình.\n\n### Hai kiểu dữ liệu\n- **Key-value đơn giản**: `LOG_LEVEL=info`, `API_URL=https://api...`.\n- **Cả file**: key là tên file, value là nội dung (nginx.conf, application.yaml).\n```yaml\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: web-config\ndata:\n  LOG_LEVEL: \"info\"\n  app.properties: |\n    server.port=8080\n    cache.ttl=60\n```\n\n### Nhận vào Pod\n```yaml\nenv:\n- name: LOG_LEVEL\n  valueFrom:\n    configMapKeyRef:\n      name: web-config\n      key: LOG_LEVEL\n```\nHoặc `envFrom` để nạp cả ConfigMap, hoặc mount làm volume để ứng dụng đọc file.\n\n### Mẹo tổ chức\n- Mỗi môi trường một ConfigMap cùng tên, khác namespace, hoặc dùng Kustomize/Helm để thay giá trị.\n- Có thể đặt `immutable: true` để ngăn sửa nhầm và giảm tải cho API server; đổi cấu hình bằng cách tạo ConfigMap mới với tên mới.\n\n### Vì sao cần biết\nMột ứng dụng thường có vài chục tham số (URL dịch vụ, cờ tính năng, mức log) thay đổi theo môi trường. Tổ chức ConfigMap gọn gàng giúp việc đổi môi trường là đổi dữ liệu, không phải đổi mã.\n\n### Mẹo vận hành\n- Đặt tên key theo quy ước của ứng dụng (chữ hoa gạch dưới cho env, tên file cho file cấu hình).\n- Tách ConfigMap theo mục đích (một cho ứng dụng, một cho nginx) thay vì một ConfigMap khổng lồ.\n- Xem nội dung: `kubectl get configmap web-config -o yaml`.\n\n### Lỗi hay gặp\n- Quên rằng value luôn là chuỗi (đặt số hoặc boolean trong dấu nháy).\n- Tham chiếu ConfigMap chưa tồn tại làm Pod kẹt `CreateContainerConfigError`.\n\n### Tự kiểm tra\n- `immutable: true` giúp gì và đổi cấu hình thế nào khi dùng nó?\n- Khi nào dùng `configMapKeyRef`, khi nào dùng `envFrom`?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-1-configmap",
+    "ten": "4.1 — ConfigMap",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-4-4-kustomize",
+    "ten": "4.4 — Kustomize cho nhiều môi trường",
+    "nguon": "Kubernetes · Chương 4",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -570,7 +720,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-14-2-env-secrets",
@@ -600,6 +750,18 @@
     "ten": "14.2 — Biến môi trường và khoá bí mật",
     "nguon": "Nền tảng Lập trình Web · Chương 14",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-1-service",
+    "ten": "3.1 — Các loại Service",
+    "nguon": "Kubernetes · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-2-dns",
+    "ten": "3.2 — DNS trong cụm",
+    "nguon": "Kubernetes · Chương 3",
+    "kieu": "video"
    }
   ]
  },
@@ -610,7 +772,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -634,6 +796,12 @@
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
     "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-1-service",
+    "ten": "3.1 — Các loại Service",
+    "nguon": "Kubernetes · Chương 3",
+    "kieu": "video"
    }
   ]
  },
@@ -650,6 +818,12 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-3-ingress",
+    "ten": "3.3 — Ingress và TLS",
+    "nguon": "Kubernetes · Chương 3",
     "kieu": "bai-doc"
    }
   ]
@@ -661,13 +835,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-5-mang",
     "ten": "12.5 — Mạng container bằng tay: cặp veth, bridge, NAT và một cổng publish",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -684,7 +858,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-9-2-tra-cuu-dich-vu",
     "ten": "9.2 — Tra cứu một dịch vụ",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -697,6 +871,18 @@
  "Service & Networking › Headless Services": {
   "body": "**Headless Service** là Service có `clusterIP: None`: không có IP ảo và không có cân bằng tải. Thay vào đó, DNS trả về **trực tiếp IP của từng Pod** phía sau.\n\n```yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: db\nspec:\n  clusterIP: None\n  selector:\n    app: db\n  ports:\n  - port: 5432\n```\n`nslookup db` trả nhiều bản ghi A, mỗi Pod một IP. Khi dùng với **StatefulSet** (đặt `serviceName: db`), mỗi Pod còn có tên DNS riêng ổn định: `db-0.db.default.svc.cluster.local`.\n\n### Khi nào dùng\n- Ứng dụng stateful cần nói chuyện với **một bản sao cụ thể**: primary/replica, cụm Kafka, ZooKeeper, Elasticsearch.\n- Client tự cân bằng tải (gRPC client-side) hoặc tự phát hiện thành viên.\n\n### Vì sao cần biết\nVới ứng dụng stateless, cân bằng tải qua Service là đủ. Nhưng một cụm database có primary và replica thì client phải biết chính xác **ai là ai**; cân bằng tải ngẫu nhiên sẽ gửi ghi vào replica. Headless Service cùng StatefulSet cho từng bản sao một địa chỉ DNS riêng, ổn định.\n\n### Quan sát\n```bash\nkubectl run tmp --rm -it --image=busybox:1.36 -- nslookup db\n# Với StatefulSet: db-0.db, db-1.db, db-2.db đều phân giải được\n```\nỨng dụng có thể gọi `db-0.db` làm primary, hoặc truy vấn DNS để liệt kê mọi thành viên khi cần tự cấu hình cụm.\n\n### Lỗi hay gặp\n- Tưởng headless vẫn cân bằng tải: nó chỉ cung cấp danh sách IP.\n- Client cache DNS quá lâu nên giữ IP Pod đã thay.\n\n### Tự kiểm tra\n- `clusterIP: None` thay đổi điều gì so với Service thường?\n- Vì sao cụm Kafka hay ZooKeeper cần headless Service?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-3-1-service",
+    "ten": "3.1 — Các loại Service",
+    "nguon": "Kubernetes · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-2-statefulset",
+    "ten": "5.2 — StatefulSet",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -735,7 +921,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-6-5-ingress-gateway-van-hanh",
+    "ten": "6.5 — Cài và vận hành controller cho Ingress và Gateway API",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 6",
+    "kieu": "video"
    }
   ]
  },
@@ -746,7 +938,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-5-mang",
     "ten": "12.5 — Mạng container bằng tay: cặp veth, bridge, NAT và một cổng publish",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-0-slides",
@@ -775,7 +967,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -786,7 +978,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-5-mang",
     "ten": "12.5 — Mạng container bằng tay: cặp veth, bridge, NAT và một cổng publish",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-0-slides",
@@ -806,6 +998,18 @@
   "body": "**RBAC** (Role-Based Access Control) quyết định **ai được làm gì trên tài nguyên nào**. Mặc định gần như mọi thứ bị cấm; bạn cấp quyền bằng cách ghép ba mảnh: vai trò, đối tượng được cấp, và liên kết.\n\n### Các đối tượng\n- **Role**: tập quyền trong **một namespace** (ví dụ được `get`, `list` Pod).\n- **ClusterRole**: tập quyền toàn cụm hoặc cho tài nguyên không thuộc namespace (node, PV).\n- **RoleBinding**: gán Role cho user, nhóm hoặc **ServiceAccount** trong một namespace.\n- **ClusterRoleBinding**: gán ClusterRole trên toàn cụm.\n\n```yaml\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  namespace: dev\n  name: pod-reader\nrules:\n- apiGroups: [\"\"]\n  resources: [\"pods\"]\n  verbs: [\"get\", \"list\", \"watch\"]\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  namespace: dev\n  name: read-pods\nsubjects:\n- kind: ServiceAccount\n  name: app\n  namespace: dev\nroleRef:\n  kind: Role\n  name: pod-reader\n  apiGroup: rbac.authorization.k8s.io\n```\n```bash\nkubectl auth can-i list pods -n dev --as=system:serviceaccount:dev:app\n```\n\n### Ý chính\n- RBAC chỉ **cho phép** (cộng dồn), không có luật \"cấm\".\n- Cấp quyền tối thiểu cần thiết (least privilege).\n- Ứng dụng trong Pod dùng **ServiceAccount**, không dùng tài khoản người.\n\n### Vì sao cần biết\nKhông có RBAC chặt, một ứng dụng bị chiếm quyền có thể đọc mọi Secret hay xoá mọi Deployment trong cụm. RBAC là hàng rào chính của control plane, và gần như mọi chuẩn kiểm toán bảo mật đều hỏi về nó.\n\n### Quy trình thiết kế quyền\n1. Xác định **ai** (người dùng, nhóm, ServiceAccount).\n2. Liệt kê **việc** họ cần làm (động từ trên tài nguyên).\n3. Tạo Role/ClusterRole nhỏ nhất đủ dùng.\n4. Gán bằng RoleBinding (ưu tiên trong namespace).\n5. Kiểm bằng `kubectl auth can-i`.\nDùng các ClusterRole có sẵn (`view`, `edit`, `admin`) cho trường hợp phổ biến thay vì tự viết.\n\n### Lỗi hay gặp\n- Gán `cluster-admin` cho tiện.\n- Quên rằng quyền đọc Secret cũng là quyền đọc mật khẩu.\n\n### Tự kiểm tra\n- Role và ClusterRole khác nhau chỗ nào?\n- Vì sao RoleBinding có thể tham chiếu một ClusterRole?",
   "lessons": [
    {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac",
+    "ten": "8.1 — RBAC và service account",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-4-rbac-quan-tri",
+    "ten": "5.4 — RBAC cho quản trị viên: ClusterRole, gộp quyền, token service account và lối vào khẩn cấp",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
@@ -816,6 +1020,18 @@
  "Bảo mật › Network Policies": {
   "body": "Mặc định mọi Pod trong cụm nói chuyện được với mọi Pod khác. **NetworkPolicy** giống một \"firewall cấp Pod\": bạn khai báo Pod nào được nhận (ingress) hoặc gửi (egress) lưu lượng với ai.\n\nHai điểm quan trọng:\n- NetworkPolicy chỉ **có hiệu lực nếu CNI hỗ trợ** (Calico, Cilium...). Flannel thuần không thực thi nó.\n- Khi một Pod bị chọn bởi policy thuộc loại nào đó, mọi thứ không được cho phép rõ ràng của loại đó sẽ bị chặn.\n\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: db-allow-api\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels: { app: db }\n  policyTypes: [Ingress]\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels: { app: api }\n    ports:\n    - port: 5432\n```\nPolicy trên: database chỉ nhận kết nối từ Pod `app=api` ở cổng 5432.\n\n### Lỗi hay gặp\n- Viết policy mà CNI không thực thi nên tưởng đã an toàn.\n- Quên cho phép DNS (cổng 53) khi chặn egress.",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy",
+    "ten": "8.2 — NetworkPolicy",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-3-da-nguoi-thue",
+    "ten": "8.3 — Mẫu dùng chung cụm: mỗi đội một namespace, NetworkPolicy chặn mặc định, RBAC và quota cùng lúc",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -831,31 +1047,37 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-4-container-escape",
     "ten": "13.4 — Container nhìn từ bảo mật, và danh sách kiểm tra cứng hoá",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-9-7-capabilities",
     "ten": "9.7 — Vượt khỏi rwx: capabilities, ACL, người dùng trong container — và bốn sự cố về quyền",
     "nguon": "Operating Systems for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-3-pod-security",
+    "ten": "8.3 — Pod Security Standards",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -872,7 +1094,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-4-container-escape",
     "ten": "13.4 — Container nhìn từ bảo mật, và danh sách kiểm tra cứng hoá",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -885,6 +1107,18 @@
  "Bảo mật › RBAC chi tiết": {
   "body": "Bài này đi vào chi tiết của RBAC, đặc biệt ranh giới namespace và cụm, và ServiceAccount.\n\n### Phạm vi\n- **Role + RoleBinding**: trong một namespace.\n- **ClusterRole + ClusterRoleBinding**: toàn cụm, hoặc cho tài nguyên không thuộc namespace.\n- **ClusterRole + RoleBinding**: dùng lại một ClusterRole định nghĩa sẵn nhưng chỉ cấp **trong một namespace**; mẫu rất tiện (như `view`, `edit`, `admin` có sẵn).\n\n### Cấu trúc một rule\n- `apiGroups`: nhóm API (`\"\"` là core, `apps`, `batch`...).\n- `resources`: loại tài nguyên (`pods`, `deployments`, `pods/log`...).\n- `verbs`: `get, list, watch, create, update, patch, delete`...\n- `resourceNames`: giới hạn trên vài đối tượng cụ thể.\n\n### ServiceAccount\nDanh tính cho tiến trình trong Pod. Mỗi namespace có `default` ServiceAccount; hãy tạo ServiceAccount riêng cho mỗi ứng dụng và gán quyền tối thiểu. Với ứng dụng không gọi API Kubernetes, đặt `automountServiceAccountToken: false`.\n\n```yaml\napiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: reporter\n  namespace: ops\nautomountServiceAccountToken: false\n```\n\n### Vì sao cần biết\nSự cố điển hình: một ServiceAccount mặc định được gán quyền rộng \"cho chạy được\", rồi một Pod bị chiếm lấy token của nó. Hiểu phạm vi và ServiceAccount giúp bạn ngăn chuỗi tấn công này.\n\n### Các động từ và tài nguyên con\nQuyền có thể tới từng **subresource**: `pods/log` (đọc log), `pods/exec` (vào trong Pod, rất nhạy cảm), `deployments/scale`. Cấp `exec` nên rất hạn chế. Ngoài ra, có các quyền \"leo thang\" như `bind`, `escalate`, `impersonate`: ai có chúng gần như tự nâng quyền được, nên coi như quyền admin.\n\n### Lỗi hay gặp\n- Dùng `*` cho verbs hoặc resources.\n- Dùng ServiceAccount `default` cho mọi ứng dụng.\n- Quên rằng quyền `create pods` gần tương đương nhiều đặc quyền khác (có thể mount Secret, chạy bằng ServiceAccount mạnh hơn).\n\n### Tự kiểm tra\n- ClusterRole kết hợp RoleBinding cho kết quả ở phạm vi nào?\n- Vì sao nên tắt automount token cho Pod không gọi API?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-4-rbac-quan-tri",
+    "ten": "5.4 — RBAC cho quản trị viên: ClusterRole, gộp quyền, token service account và lối vào khẩn cấp",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-3-nguoi-dung-csr",
+    "ten": "5.3 — Cấp quyền cho một người: CertificateSigningRequest, context kubeconfig và RBAC",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "bai-doc"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -900,7 +1134,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-4-container-escape",
     "ten": "13.4 — Container nhìn từ bảo mật, và danh sách kiểm tra cứng hoá",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -912,7 +1146,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -926,6 +1160,24 @@
   "body": "Bài thực hành: viết quyền, cấp, rồi **kiểm chứng** bằng lệnh thay vì tin vào YAML.\n\n### Tình huống\nMột pipeline CI/CD cần xem Pod và cập nhật image của Deployment trong namespace `staging`, và không được làm gì khác.\n\n```bash\nkubectl create namespace staging\nkubectl create serviceaccount ci -n staging\n\nkubectl apply -n staging -f - <<'YAML'\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: deployer\nrules:\n- apiGroups: [\"\"]\n  resources: [\"pods\"]\n  verbs: [\"get\", \"list\", \"watch\"]\n- apiGroups: [\"apps\"]\n  resources: [\"deployments\"]\n  verbs: [\"get\", \"patch\"]\nYAML\nkubectl create rolebinding ci-deployer -n staging \\\n  --role=deployer --serviceaccount=staging:ci\n```\n\n### Kiểm chứng\n```bash\nkubectl auth can-i get pods -n staging --as=system:serviceaccount:staging:ci          # yes\nkubectl auth can-i patch deployments.apps -n staging --as=system:serviceaccount:staging:ci   # yes\nkubectl auth can-i delete pods -n staging --as=system:serviceaccount:staging:ci       # no\nkubectl auth can-i get secrets -n staging --as=system:serviceaccount:staging:ci       # no\nkubectl auth can-i get pods -n default --as=system:serviceaccount:staging:ci          # no\nkubectl auth can-i --list -n staging --as=system:serviceaccount:staging:ci\n```\n\n### Nguyên tắc\n- **Least privilege**: bắt đầu từ không có quyền, thêm từng cái khi bị `Forbidden`.\n- Dùng `resourceNames` khi chỉ một đối tượng cụ thể.\n- Rà soát: `kubectl get rolebindings,clusterrolebindings -A`.\n\n### Vì sao cần biết\nKiểm chứng quyền bằng lệnh là thói quen phân biệt người thật sự hiểu RBAC với người chép YAML. Một Role viết sai `apiGroups` hoặc `verbs` sẽ âm thầm cấp thiếu hay quá nhiều.\n\n### Quy trình để quyền \"vừa đủ\"\nBắt đầu với Role rỗng, chạy công việc thật bằng ServiceAccount đó, thấy `Forbidden` nào thì thêm đúng quyền đó. Cuối cùng chạy `kubectl auth can-i --list` để xem toàn bộ quyền hiệu lực và rà soát. Đừng quên dọn: RoleBinding cũ của người đã rời đội là rủi ro tồn đọng.\n\n### Lỗi hay gặp\n- Quên `apiGroups` đúng (Deployment nằm ở `apps`, không phải core).\n- Kiểm bằng tài khoản admin của bạn nên mọi thứ đều \"yes\".\n- Cho CI quyền xoá toàn namespace.\n\n### Tự kiểm tra\n- `--as=system:serviceaccount:<ns>:<tên>` dùng để làm gì?",
   "lessons": [
    {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-3-nguoi-dung-csr",
+    "ten": "5.3 — Cấp quyền cho một người: CertificateSigningRequest, context kubeconfig và RBAC",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-5-6-lab",
+    "ten": "5.6 — 🧪 Lab 5: Hồ sơ truy cập và bảo mật của cụm LabFlow + 🛠 Mốc dự án 5",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-5-lab",
+    "ten": "8.5 — 🧪 Lab 8: Khoá cửa LabFlow bằng RBAC, NetworkPolicy, Pod Security và cửa nhận ảnh",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "lab"
+   },
+   {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
@@ -936,6 +1188,18 @@
  "Bảo mật › Network Security Nâng cao": {
   "body": "NetworkPolicy là công cụ chính để chia cụm thành các vùng tin cậy, theo mô hình **zero trust**: mặc định từ chối, chỉ mở thứ cần.\n\n### Bước 1: từ chối tất cả\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny\n  namespace: shop\nspec:\n  podSelector: {}          # mọi Pod trong namespace\n  policyTypes: [Ingress, Egress]\n```\n\n### Bước 2: mở từng đường\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: api-rules\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels: { app: api }\n  policyTypes: [Ingress, Egress]\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels: { kubernetes.io/metadata.name: ingress-nginx }\n    ports:\n    - port: 8080\n  egress:\n  - to:\n    - podSelector:\n        matchLabels: { app: db }\n    ports:\n    - port: 5432\n  - to:                       # cho phép DNS\n    - namespaceSelector: {}\n      podSelector:\n        matchLabels: { k8s-app: kube-dns }\n    ports:\n    - { port: 53, protocol: UDP }\n    - { port: 53, protocol: TCP }\n```\n\n### Ý chính\n- Các policy **cộng dồn** (hợp của các cho phép).\n- `from`/`to` có thể chọn theo Pod, namespace hoặc khối IP (`ipBlock`).\n- Cần CNI hỗ trợ (Calico, Cilium...). Calico và Cilium còn có policy mở rộng riêng (cấp toàn cụm, theo tên miền).\n\n### Thử và kiểm chứng\nDùng Pod tạm gọi thử: đường được phép thông, đường khác timeout.\n\n### Vì sao cần biết\nKhông có NetworkPolicy, một Pod bị chiếm có thể quét mạng nội bộ và gọi tới database hay API quản trị. Chuyển sang mô hình mặc định từ chối giới hạn tầm với của kẻ tấn công.\n\n### Cách triển khai không gây sự cố\n1. Bắt đầu ở một namespace thử.\n2. Vẽ sơ đồ ai gọi ai (từ kiến trúc hoặc dữ liệu quan sát), rồi viết policy cho từng đường.\n3. Áp default-deny **sau cùng**, khi các đường mở đã sẵn.\n4. Kiểm bằng Pod tạm: đường đúng thông, đường sai bị chặn.\nCông cụ quan sát luồng mạng (như Hubble của Cilium) giúp thấy các kết nối thật trước khi chặn.\n\n### Lỗi hay gặp\n- Chặn egress mà quên DNS nên mọi thứ gãy.\n- Chọn namespace bằng label không tồn tại.\n- Chặn nhầm kết nối từ Ingress controller hoặc từ health check.\n\n### Tự kiểm tra\n- Vì sao đưa default-deny vào cuối quy trình?\n- Cần mở những cổng nào để Pod vẫn phân giải DNS?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy",
+    "ten": "8.2 — NetworkPolicy",
+    "nguon": "Kubernetes · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh",
+    "ten": "12.3 — Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -951,25 +1215,25 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-8-5-gioi-han",
     "ten": "8.5 — Giới hạn bộ nhớ cho Node, JVM, container và Kubernetes",
     "nguon": "Operating Systems for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-2-cgroups",
     "ten": "12.2 — cgroup v2 bằng tay: memory.max, cpu.max, pids.max và io.max, chạm từng trần một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -983,6 +1247,18 @@
   "body": "**Namespace** chia một cụm thành các vùng logic, thường theo team hoặc môi trường (`dev`, `staging`, `prod`). Tên tài nguyên chỉ cần duy nhất trong một namespace, và RBAC cùng policy có thể áp theo namespace. (Đừng nhầm với Linux namespace dùng để cách ly container: tên giống nhau nhưng là hai thứ khác.)\n\n**ResourceQuota** giới hạn **tổng** tài nguyên mà một namespace được dùng, để một team không nuốt hết cụm.\n```yaml\napiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: team-a\n  namespace: team-a\nspec:\n  hard:\n    requests.cpu: \"4\"\n    requests.memory: 8Gi\n    limits.cpu: \"8\"\n    limits.memory: 16Gi\n    pods: \"20\"\n```\nKhi namespace có quota về CPU/RAM, mọi Pod trong đó **bắt buộc khai request/limit** (hoặc dùng **LimitRange** để đặt giá trị mặc định).\n\n```bash\nkubectl create namespace team-a\nkubectl describe resourcequota -n team-a\n```\n\n### Lỗi hay gặp\n- Nghĩ namespace là ranh giới bảo mật hoàn chỉnh: mạng mặc định vẫn thông, cần NetworkPolicy và RBAC.\n- Đặt quota mà quên LimitRange nên Pod bị từ chối vì thiếu request.",
   "lessons": [
    {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-1-resource-quota",
+    "ten": "8.1 — ResourceQuota: giới hạn CPU, bộ nhớ và số đối tượng theo namespace",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-3-da-nguoi-thue",
+    "ten": "8.3 — Mẫu dùng chung cụm: mỗi đội một namespace, NetworkPolicy chặn mặc định, RBAC và quota cùng lúc",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   },
+   {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
@@ -993,6 +1269,18 @@
  "Resource Management & Scheduling › Taints, Tolerations & Node Affinity": {
   "body": "Mặc định scheduler chọn node đủ tài nguyên. Khi bạn muốn kiểm soát Pod chạy ở đâu, có hai phía: **node đẩy Pod ra** và **Pod chọn node**.\n\n### Taint và toleration (node đẩy ra)\n- **Taint** gắn lên node: \"đừng xếp Pod vào đây trừ khi nó chịu được\".\n- **Toleration** gắn lên Pod: \"tôi chịu được taint này\".\n```bash\nkubectl taint nodes gpu-1 gpu=true:NoSchedule\n```\n```yaml\ntolerations:\n- key: gpu\n  operator: Equal\n  value: \"true\"\n  effect: NoSchedule\n```\nCác effect: `NoSchedule` (không xếp mới), `PreferNoSchedule` (cố tránh), `NoExecute` (đuổi cả Pod đang chạy).\n\n### Node affinity (Pod chọn node)\nChọn theo label của node, mạnh hơn `nodeSelector`:\n```yaml\naffinity:\n  nodeAffinity:\n    requiredDuringSchedulingIgnoredDuringExecution:\n      nodeSelectorTerms:\n      - matchExpressions:\n        - key: disktype\n          operator: In\n          values: [ssd]\n```\n`required...` là bắt buộc; `preferred...` là ưu tiên mềm. Còn có **pod affinity/anti-affinity** (đặt gần hoặc xa Pod khác, ví dụ rải bản sao ra nhiều node) và **topologySpreadConstraints**.\n\n### Dành node riêng cho GPU\nGắn taint lên node GPU, rồi Pod cần GPU vừa có toleration vừa có nodeAffinity (hoặc nodeSelector) tới node đó. Chỉ taint thôi thì Pod khác không vào, nhưng Pod GPU cũng chưa chắc chọn đúng node GPU: cần cả hai.\n\n### Vì sao cần biết\nCụm thật thường không đồng nhất: node GPU đắt tiền, node SSD, node spot rẻ nhưng có thể bị thu hồi, node theo vùng khả dụng. Nếu không điều khiển, Pod bình thường chiếm node GPU, hoặc cả bản sao của một dịch vụ rơi vào cùng một node và chết cùng lúc.\n\n### Chọn công cụ thế nào\n- Muốn **bảo vệ** node khỏi Pod lạ: taint.\n- Muốn Pod **chọn** loại node: nodeSelector hoặc node affinity.\n- Muốn **rải** bản sao qua node hoặc vùng: pod anti-affinity hoặc topologySpreadConstraints.\n- Muốn chạy trên mọi node bất kể taint: DaemonSet cộng toleration.\n\n### Lỗi hay gặp\n- Chỉ có toleration mà không có affinity, Pod vẫn có thể rơi vào node khác.\n- Pod `Pending` vì không node nào khớp: `kubectl describe pod` đọc dòng Events để biết lý do.\n- `NoExecute` đuổi Pod hệ thống mà không để ý.\n\n### Tự kiểm tra\n- Taint effect `NoExecute` khác `NoSchedule` thế nào?\n- Vì sao dành node GPU cần cả toleration và affinity?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-2-taint-toleration",
+    "ten": "7.2 — Taint và toleration: đẩy workload ra khỏi node",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-3-affinity",
+    "ten": "7.3 — Node affinity, pod affinity và anti-affinity, topology spread constraints",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -1005,6 +1293,18 @@
   "body": "**Namespace** là cách chia một cụm Kubernetes thành nhiều \"phòng\" ảo: mỗi team, mỗi môi trường hay mỗi dự án có một namespace riêng, tên object chỉ cần duy nhất *trong* namespace đó. **ResourceQuota** là \"hạn mức chi tiêu\" gắn lên một namespace để team này không ăn hết tài nguyên của cả cụm.\n\n### Vì sao cần biết\nMột cụm dùng chung cho nhiều team sẽ sớm có chuyện: một Deployment viết sai `replicas: 500` hoặc quên giới hạn bộ nhớ là đủ làm các team khác không còn chỗ chạy. Namespace + quota là lớp rào đầu tiên để cụm dùng chung mà không giẫm chân nhau.\n\n### Ý chính\n- Cụm có sẵn các namespace `default`, `kube-system` (thành phần hệ thống), `kube-public`, `kube-node-lease`. Namespace **không lồng nhau**.\n- Namespace cô lập về *tên* và là phạm vi để gắn RBAC, quota, NetworkPolicy. Nó **không** tự cô lập mạng hay bảo mật: pod ở namespace khác vẫn gọi được nhau qua DNS `svc.namespace.svc.cluster.local` nếu không có NetworkPolicy.\n- Một số object không thuộc namespace nào (Node, PersistentVolume, StorageClass, Namespace).\n- ResourceQuota giới hạn **tổng** trong namespace: tổng `requests.cpu`, `limits.memory`, số `pods`, số `services`, số `persistentvolumeclaims`...\n- **LimitRange** giới hạn/đặt mặc định cho **từng** container hay pod (min, max, default). Quota nói \"cả phòng tối đa bao nhiêu\", LimitRange nói \"mỗi người tối đa/mặc định bao nhiêu\".\n\n```yaml\napiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: team-a-quota\n  namespace: team-a\nspec:\n  hard:\n    requests.cpu: \"4\"\n    requests.memory: 8Gi\n    limits.memory: 16Gi\n    pods: \"20\"\n```\n\n```bash\nkubectl create namespace team-a\nkubectl -n team-a describe resourcequota team-a-quota   # xem Used / Hard\n```\n\n### Lỗi hay gặp\n- Đặt quota CPU/memory mà pod không khai `requests/limits` thì pod bị **từ chối** (lỗi \"must specify limits.memory\"); giải bằng LimitRange có default.\n- Tưởng namespace là ranh giới bảo mật tuyệt đối; thực tế cần thêm RBAC và NetworkPolicy.\n- Quên `-n` nên kubectl thao tác nhầm `default`.\n\n### Tự kiểm tra\n1. Quota và LimitRange khác nhau ở điểm nào?\n2. Khi vượt quota, bạn thấy lỗi ở đâu: lúc `kubectl apply` hay ở events của ReplicaSet?",
   "lessons": [
    {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-1-resource-quota",
+    "ten": "8.1 — ResourceQuota: giới hạn CPU, bộ nhớ và số đối tượng theo namespace",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-2-limit-range",
+    "ten": "8.2 — LimitRange: giá trị mặc định và giới hạn cho mọi container",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
     "nguon": "Code Lab · luyện có chấm",
@@ -1013,11 +1313,37 @@
   ]
  },
  "Resource Management & Scheduling › Scheduling chi tiết": {
-  "body": "**Scheduler** là thành phần của control plane chọn Node cho mỗi Pod mới tạo mà chưa có chỗ chạy. Nó làm việc theo hai giai đoạn.\n\n### Hai giai đoạn\n1. **Filtering** (trước đây gọi là *predicates*): loại các Node không đủ điều kiện, ví dụ không đủ CPU/memory *request*, Node bị taint mà Pod không tolerate, không khớp `nodeSelector` hay node affinity, hết chỗ gắn volume.\n2. **Scoring** (trước đây gọi là *priorities*): chấm điểm các Node còn lại theo tiêu chí như cân bằng tài nguyên, ưu tiên Node đã có sẵn image, tuân theo affinity \"ưu tiên\". Node điểm cao nhất thắng; sau đó scheduler **bind** Pod vào Node.\n\nTừ phiên bản hiện đại, các bước này là các *plugin* trong *scheduling framework* (hàng đợi, filter, score, reserve, bind), nhưng ý tưởng lọc rồi chấm điểm vẫn nguyên.\n\n### Ý chính\n- Scheduler chỉ nhìn **requests**, không nhìn mức dùng thực. Node đang rảnh nhưng đã \"đặt chỗ\" hết request thì vẫn bị loại.\n- Công cụ điều hướng: `nodeSelector`, node affinity (`required...` / `preferred...DuringSchedulingIgnoredDuringExecution`), pod affinity/anti-affinity, taint + toleration, topology spread.\n- Không có Node hợp lệ thì Pod ở trạng thái `Pending`, và `kubectl describe pod` cho event `FailedScheduling` kiểu `0/3 nodes are available: 3 Insufficient memory`.\n\n```bash\nkubectl describe pod web-7d9 | sed -n '/Events/,$p'\nkubectl get pod web-7d9 -o wide        # xem Node được chọn\n```\n\n### Lỗi hay gặp\n- Quên khai requests nên pod nào cũng \"nhẹ\" trên giấy và bị dồn vào một Node.\n- Dùng anti-affinity `required` cho số replica lớn hơn số Node, khiến một phần Pod Pending mãi."
+  "body": "**Scheduler** là thành phần của control plane chọn Node cho mỗi Pod mới tạo mà chưa có chỗ chạy. Nó làm việc theo hai giai đoạn.\n\n### Hai giai đoạn\n1. **Filtering** (trước đây gọi là *predicates*): loại các Node không đủ điều kiện, ví dụ không đủ CPU/memory *request*, Node bị taint mà Pod không tolerate, không khớp `nodeSelector` hay node affinity, hết chỗ gắn volume.\n2. **Scoring** (trước đây gọi là *priorities*): chấm điểm các Node còn lại theo tiêu chí như cân bằng tài nguyên, ưu tiên Node đã có sẵn image, tuân theo affinity \"ưu tiên\". Node điểm cao nhất thắng; sau đó scheduler **bind** Pod vào Node.\n\nTừ phiên bản hiện đại, các bước này là các *plugin* trong *scheduling framework* (hàng đợi, filter, score, reserve, bind), nhưng ý tưởng lọc rồi chấm điểm vẫn nguyên.\n\n### Ý chính\n- Scheduler chỉ nhìn **requests**, không nhìn mức dùng thực. Node đang rảnh nhưng đã \"đặt chỗ\" hết request thì vẫn bị loại.\n- Công cụ điều hướng: `nodeSelector`, node affinity (`required...` / `preferred...DuringSchedulingIgnoredDuringExecution`), pod affinity/anti-affinity, taint + toleration, topology spread.\n- Không có Node hợp lệ thì Pod ở trạng thái `Pending`, và `kubectl describe pod` cho event `FailedScheduling` kiểu `0/3 nodes are available: 3 Insufficient memory`.\n\n```bash\nkubectl describe pod web-7d9 | sed -n '/Events/,$p'\nkubectl get pod web-7d9 -o wide        # xem Node được chọn\n```\n\n### Lỗi hay gặp\n- Quên khai requests nên pod nào cũng \"nhẹ\" trên giấy và bị dồn vào một Node.\n- Dùng anti-affinity `required` cho số replica lớn hơn số Node, khiến một phần Pod Pending mãi.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-1-scheduler-hoat-dong",
+    "ten": "7.1 — Scheduler quyết định thế nào: lọc, chấm điểm và vì sao pod cứ Pending",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-6-lab",
+    "ten": "7.6 — 🧪 Lab 7: Hồ sơ lập lịch của cụm LabFlow + 🛠 Mốc dự án 7",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "lab"
+   }
+  ]
  },
  "Resource Management & Scheduling › Gán Quota cho Namespace": {
   "body": "Bước này là phần thực hành của quota: tạo **ResourceQuota** và **LimitRange** trong một namespace rồi quan sát chúng chặn thế nào.\n\n### Làm thử\n```bash\nkubectl create namespace demo\nkubectl apply -n demo -f - <<'YAML'\napiVersion: v1\nkind: ResourceQuota\nmetadata: { name: q }\nspec:\n  hard:\n    requests.cpu: \"1\"\n    requests.memory: 1Gi\n    limits.cpu: \"2\"\n    limits.memory: 2Gi\n    pods: \"5\"\n---\napiVersion: v1\nkind: LimitRange\nmetadata: { name: defaults }\nspec:\n  limits:\n  - type: Container\n    defaultRequest: { cpu: 100m, memory: 128Mi }\n    default:        { cpu: 250m, memory: 256Mi }\n    max:            { cpu: \"1\",  memory: 512Mi }\nYAML\nkubectl -n demo create deployment web --image=nginx --replicas=3\nkubectl -n demo describe resourcequota q\n```\n\n### Ý chính\n- LimitRange **tiêm** request/limit mặc định vào container không khai, nên pod vẫn vào được dù namespace có quota CPU/memory.\n- `describe resourcequota` hiện cột `Used` và `Hard`: đây là chỗ nhìn xem còn dư bao nhiêu.\n- Tăng `--replicas` quá hạn mức: Deployment tạo được, nhưng ReplicaSet không dựng thêm pod, lỗi `exceeded quota` nằm ở **events của ReplicaSet** (`kubectl -n demo describe rs`).\n- Quota có thể đếm object: `count/deployments.apps`, `services.loadbalancers`, `persistentvolumeclaims`.\n\n### Lỗi hay gặp\n- Request của một container lớn hơn `max` của LimitRange thì bị từ chối ngay lúc tạo.\n- Dọn dẹp bằng `kubectl delete namespace demo` xoá luôn mọi thứ bên trong; đừng chạy nhầm namespace thật.\n\n### Vì sao cần biết\nQuota là thứ bạn gặp thật khi làm việc trên cụm dùng chung của công ty: deploy báo thành công mà Pod không lên, và nguyên nhân chỉ nằm ở một dòng event. Thực hành một lần ở đây giúp bạn nhận ra lỗi ngay lần sau.\n\n### Tự kiểm tra\n1. Vì sao pod không khai request vẫn tạo được dù namespace có quota CPU?\n2. Lệnh nào cho thấy phần quota đã dùng?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-1-resource-quota",
+    "ten": "8.1 — ResourceQuota: giới hạn CPU, bộ nhớ và số đối tượng theo namespace",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-2-limit-range",
+    "ten": "8.2 — LimitRange: giá trị mặc định và giới hạn cho mọi container",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "bai-doc"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -1027,13 +1353,43 @@
   ]
  },
  "Resource Management & Scheduling › Topology Spread Constraints": {
-  "body": "Mặc định scheduler có thể dồn mọi replica của một ứng dụng lên cùng một Node hoặc cùng một zone; Node đó hay zone đó chết là mất hết. **Topology Spread Constraints** cho bạn khai báo \"hãy rải đều các Pod này theo zone/Node\".\n\n### Cách khai báo\nTrong `spec` của Pod (hoặc template Deployment):\n```yaml\ntopologySpreadConstraints:\n- maxSkew: 1\n  topologyKey: topology.kubernetes.io/zone\n  whenUnsatisfiable: DoNotSchedule\n  labelSelector:\n    matchLabels: { app: web }\n```\n\n### Ý chính\n- `topologyKey` là **nhãn của Node** xác định một \"miền\" (domain): `topology.kubernetes.io/zone`, `topology.kubernetes.io/region`, `kubernetes.io/hostname` (mỗi Node một miền).\n- **Skew** là chênh lệch số Pod khớp selector giữa miền nhiều nhất và miền ít nhất. `maxSkew: 1` nghĩa là các miền lệch nhau tối đa 1 Pod.\n- `whenUnsatisfiable: DoNotSchedule` là ràng buộc cứng (Pod Pending nếu không thoả); `ScheduleAnyway` chỉ là ưu tiên mềm.\n- Có thể khai nhiều ràng buộc cùng lúc, ví dụ rải theo zone *và* theo Node.\n- Khác anti-affinity: anti-affinity chỉ nói \"đừng ở chung\"; spread kiểm soát được mức cân bằng với số replica bất kỳ.\n\n### Lỗi hay gặp\n- Thiếu nhãn topology trên Node (cụm tự dựng) thì Node bị bỏ qua hoặc ràng buộc không có tác dụng.\n- Scheduler chỉ cân bằng **lúc đặt Pod**; khi Pod bị xoá hay scale xuống, phân bố có thể lệch lại. Cần công cụ như Descheduler nếu muốn cân lại.\n- `labelSelector` không khớp nhãn Pod thì không đếm được gì.\n\n### Tự kiểm tra\nCó 3 zone và 5 replica, `maxSkew: 1`: phân bố nào hợp lệ?\n\n### Vì sao cần biết\nKhi một zone của cloud gặp sự cố, ứng dụng có đủ replica ở các zone còn lại hay không phụ thuộc đúng vào khai báo này. Với HPA, số replica đổi liên tục nên spread giúp phân bố luôn được ép theo cùng một luật thay vì may rủi.\n\n### Thực hành gợi ý\nDựng cụm kind nhiều worker, gắn nhãn `topology.kubernetes.io/zone` khác nhau cho từng Node, tạo Deployment 6 replica rồi dùng `kubectl get pods -o wide` để xem Pod có rải đều không; sau đó đặt `maxSkew: 1` với `DoNotSchedule` và scale lên thử."
+  "body": "Mặc định scheduler có thể dồn mọi replica của một ứng dụng lên cùng một Node hoặc cùng một zone; Node đó hay zone đó chết là mất hết. **Topology Spread Constraints** cho bạn khai báo \"hãy rải đều các Pod này theo zone/Node\".\n\n### Cách khai báo\nTrong `spec` của Pod (hoặc template Deployment):\n```yaml\ntopologySpreadConstraints:\n- maxSkew: 1\n  topologyKey: topology.kubernetes.io/zone\n  whenUnsatisfiable: DoNotSchedule\n  labelSelector:\n    matchLabels: { app: web }\n```\n\n### Ý chính\n- `topologyKey` là **nhãn của Node** xác định một \"miền\" (domain): `topology.kubernetes.io/zone`, `topology.kubernetes.io/region`, `kubernetes.io/hostname` (mỗi Node một miền).\n- **Skew** là chênh lệch số Pod khớp selector giữa miền nhiều nhất và miền ít nhất. `maxSkew: 1` nghĩa là các miền lệch nhau tối đa 1 Pod.\n- `whenUnsatisfiable: DoNotSchedule` là ràng buộc cứng (Pod Pending nếu không thoả); `ScheduleAnyway` chỉ là ưu tiên mềm.\n- Có thể khai nhiều ràng buộc cùng lúc, ví dụ rải theo zone *và* theo Node.\n- Khác anti-affinity: anti-affinity chỉ nói \"đừng ở chung\"; spread kiểm soát được mức cân bằng với số replica bất kỳ.\n\n### Lỗi hay gặp\n- Thiếu nhãn topology trên Node (cụm tự dựng) thì Node bị bỏ qua hoặc ràng buộc không có tác dụng.\n- Scheduler chỉ cân bằng **lúc đặt Pod**; khi Pod bị xoá hay scale xuống, phân bố có thể lệch lại. Cần công cụ như Descheduler nếu muốn cân lại.\n- `labelSelector` không khớp nhãn Pod thì không đếm được gì.\n\n### Tự kiểm tra\nCó 3 zone và 5 replica, `maxSkew: 1`: phân bố nào hợp lệ?\n\n### Vì sao cần biết\nKhi một zone của cloud gặp sự cố, ứng dụng có đủ replica ở các zone còn lại hay không phụ thuộc đúng vào khai báo này. Với HPA, số replica đổi liên tục nên spread giúp phân bố luôn được ép theo cùng một luật thay vì may rủi.\n\n### Thực hành gợi ý\nDựng cụm kind nhiều worker, gắn nhãn `topology.kubernetes.io/zone` khác nhau cho từng Node, tạo Deployment 6 replica rồi dùng `kubectl get pods -o wide` để xem Pod có rải đều không; sau đó đặt `maxSkew: 1` với `DoNotSchedule` và scale lên thử.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-3-affinity",
+    "ten": "7.3 — Node affinity, pod affinity và anti-affinity, topology spread constraints",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   }
+  ]
  },
  "Resource Management & Scheduling › Pod Priority và Preemption": {
-  "body": "Khi cụm hết chỗ, cần có luật cho \"ai quan trọng hơn\". **PriorityClass** gán độ ưu tiên cho Pod: Pod quan trọng được xếp lịch trước và có thể đẩy Pod ít quan trọng đi chỗ khác (**preemption**).\n\n### Cách dùng\n```yaml\napiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata: { name: quan-trong }\nvalue: 100000\nglobalDefault: false\ndescription: \"Dịch vụ phục vụ người dùng\"\n---\n# trong Pod/Deployment template:\n#   spec:\n#     priorityClassName: quan-trong\n```\n\n### Ý chính\n- `value` là số nguyên; càng lớn càng ưu tiên. Giá trị người dùng đặt tối đa khoảng 1 tỷ; dải lớn hơn dành cho `system-cluster-critical` và `system-node-critical`.\n- Hàng đợi scheduler xếp Pod priority cao lên trước.\n- **Preemption**: nếu Pod priority cao không có Node nào vừa, scheduler tìm một Node mà tắt bớt vài Pod priority thấp là đủ chỗ, rồi tắt chúng (có graceful termination) để xếp Pod mới vào.\n- `preemptionPolicy: Never` cho Pod được xếp trước nhưng không đi đuổi ai.\n- `globalDefault: true` áp cho Pod không khai class (chỉ một class được như vậy).\n\n### Lỗi hay gặp\n- Đặt mọi workload là priority cao thì hoá ra không ai ưu tiên; các job batch bị preempt liên tục và chạy lại từ đầu.\n- Nhầm priority với QoS: priority quyết định ai được xếp/bị đuổi *lúc xếp lịch*; QoS (từ requests/limits) quyết định ai bị evict *khi Node thiếu tài nguyên*.\n- Preemption không đảm bảo PDB tuyệt đối (chỉ cố gắng tôn trọng).\n\n### Vì sao cần biết\nTrên cụm dùng chung, dịch vụ phục vụ người dùng, job batch và công cụ nội bộ cùng tranh tài nguyên. Không có priority, thứ nào tới trước chiếm chỗ, và một job nặng có thể chen mất chỗ của dịch vụ chính.\n\n### Tự kiểm tra\n1. Preemption có đảm bảo Pod bị đuổi được chạy lại ngay không?\n2. `priorityClassName` và QoS class khác nhau thế nào?"
+  "body": "Khi cụm hết chỗ, cần có luật cho \"ai quan trọng hơn\". **PriorityClass** gán độ ưu tiên cho Pod: Pod quan trọng được xếp lịch trước và có thể đẩy Pod ít quan trọng đi chỗ khác (**preemption**).\n\n### Cách dùng\n```yaml\napiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata: { name: quan-trong }\nvalue: 100000\nglobalDefault: false\ndescription: \"Dịch vụ phục vụ người dùng\"\n---\n# trong Pod/Deployment template:\n#   spec:\n#     priorityClassName: quan-trong\n```\n\n### Ý chính\n- `value` là số nguyên; càng lớn càng ưu tiên. Giá trị người dùng đặt tối đa khoảng 1 tỷ; dải lớn hơn dành cho `system-cluster-critical` và `system-node-critical`.\n- Hàng đợi scheduler xếp Pod priority cao lên trước.\n- **Preemption**: nếu Pod priority cao không có Node nào vừa, scheduler tìm một Node mà tắt bớt vài Pod priority thấp là đủ chỗ, rồi tắt chúng (có graceful termination) để xếp Pod mới vào.\n- `preemptionPolicy: Never` cho Pod được xếp trước nhưng không đi đuổi ai.\n- `globalDefault: true` áp cho Pod không khai class (chỉ một class được như vậy).\n\n### Lỗi hay gặp\n- Đặt mọi workload là priority cao thì hoá ra không ai ưu tiên; các job batch bị preempt liên tục và chạy lại từ đầu.\n- Nhầm priority với QoS: priority quyết định ai được xếp/bị đuổi *lúc xếp lịch*; QoS (từ requests/limits) quyết định ai bị evict *khi Node thiếu tài nguyên*.\n- Preemption không đảm bảo PDB tuyệt đối (chỉ cố gắng tôn trọng).\n\n### Vì sao cần biết\nTrên cụm dùng chung, dịch vụ phục vụ người dùng, job batch và công cụ nội bộ cùng tranh tài nguyên. Không có priority, thứ nào tới trước chiếm chỗ, và một job nặng có thể chen mất chỗ của dịch vụ chính.\n\n### Tự kiểm tra\n1. Preemption có đảm bảo Pod bị đuổi được chạy lại ngay không?\n2. `priorityClassName` và QoS class khác nhau thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-4-priority",
+    "ten": "7.4 — PriorityClass và chiếm chỗ: ai bị đuổi khi cụm đầy",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   }
+  ]
  },
  "Resource Management & Scheduling › Evictions và Pod Disruption Budgets (PDB)": {
-  "body": "**Eviction** là việc Pod bị đuổi khỏi Node; **PodDisruptionBudget (PDB)** là cam kết \"dù bảo trì thế nào cũng phải còn tối thiểu bấy nhiêu bản chạy\".\n\n### Hai loại gián đoạn\n- **Tự nguyện** (voluntary): bạn hay hệ thống chủ động làm: `kubectl drain` để nâng cấp Node, cluster autoscaler gỡ Node. Các thao tác này đi qua **Eviction API** và **được PDB bảo vệ**.\n- **Không tự nguyện**: Node sập, kernel OOM, phần cứng hỏng. PDB không ngăn được.\n\n### Ý chính\n- **Node-pressure eviction**: kubelet tự đuổi Pod khi Node thiếu bộ nhớ/đĩa/PID (ngưỡng như `memory.available`, `nodefs.available`). Thứ tự ưu tiên đuổi: BestEffort, rồi Burstable dùng vượt request, rồi Guaranteed. Loại này **không** tôn trọng PDB.\n- PDB khai bằng `minAvailable` **hoặc** `maxUnavailable` (không cả hai) cùng `selector`:\n```yaml\napiVersion: policy/v1\nkind: PodDisruptionBudget\nmetadata: { name: web-pdb }\nspec:\n  minAvailable: 2\n  selector:\n    matchLabels: { app: web }\n```\n- Khi `drain` mà đuổi thêm sẽ vi phạm PDB, lệnh chờ/thử lại cho tới khi đủ replica ở nơi khác.\n- Kết hợp tốt: PDB + readiness probe + `terminationGracePeriodSeconds` + `preStop` để tắt êm.\n\n### Lỗi hay gặp\n- PDB `minAvailable` bằng đúng số replica (hoặc `maxUnavailable: 0`) làm `drain` kẹt vĩnh viễn.\n- Chỉ có 1 replica mà đặt PDB `minAvailable: 1`: không bao giờ bảo trì được Node đó.\n- Tưởng PDB chống được OOM hay Node chết.\n\n### Tự kiểm tra\nVì sao node-pressure eviction không đọc PDB?\n\n### Thực hành gợi ý\nTạo Deployment 3 replica kèm PDB `minAvailable: 2`, rồi chạy `kubectl drain <node> --ignore-daemonsets --delete-emptydir-data` và quan sát: Pod được dời lần lượt chứ không đuổi cùng lúc. Hạ `replicas` xuống 2 rồi drain lại để thấy lệnh bị chặn bởi PDB."
+  "body": "**Eviction** là việc Pod bị đuổi khỏi Node; **PodDisruptionBudget (PDB)** là cam kết \"dù bảo trì thế nào cũng phải còn tối thiểu bấy nhiêu bản chạy\".\n\n### Hai loại gián đoạn\n- **Tự nguyện** (voluntary): bạn hay hệ thống chủ động làm: `kubectl drain` để nâng cấp Node, cluster autoscaler gỡ Node. Các thao tác này đi qua **Eviction API** và **được PDB bảo vệ**.\n- **Không tự nguyện**: Node sập, kernel OOM, phần cứng hỏng. PDB không ngăn được.\n\n### Ý chính\n- **Node-pressure eviction**: kubelet tự đuổi Pod khi Node thiếu bộ nhớ/đĩa/PID (ngưỡng như `memory.available`, `nodefs.available`). Thứ tự ưu tiên đuổi: BestEffort, rồi Burstable dùng vượt request, rồi Guaranteed. Loại này **không** tôn trọng PDB.\n- PDB khai bằng `minAvailable` **hoặc** `maxUnavailable` (không cả hai) cùng `selector`:\n```yaml\napiVersion: policy/v1\nkind: PodDisruptionBudget\nmetadata: { name: web-pdb }\nspec:\n  minAvailable: 2\n  selector:\n    matchLabels: { app: web }\n```\n- Khi `drain` mà đuổi thêm sẽ vi phạm PDB, lệnh chờ/thử lại cho tới khi đủ replica ở nơi khác.\n- Kết hợp tốt: PDB + readiness probe + `terminationGracePeriodSeconds` + `preStop` để tắt êm.\n\n### Lỗi hay gặp\n- PDB `minAvailable` bằng đúng số replica (hoặc `maxUnavailable: 0`) làm `drain` kẹt vĩnh viễn.\n- Chỉ có 1 replica mà đặt PDB `minAvailable: 1`: không bao giờ bảo trì được Node đó.\n- Tưởng PDB chống được OOM hay Node chết.\n\n### Tự kiểm tra\nVì sao node-pressure eviction không đọc PDB?\n\n### Thực hành gợi ý\nTạo Deployment 3 replica kèm PDB `minAvailable: 2`, rồi chạy `kubectl drain <node> --ignore-daemonsets --delete-emptydir-data` và quan sát: Pod được dời lần lượt chứ không đuổi cùng lúc. Hạ `replicas` xuống 2 rồi drain lại để thấy lệnh bị chặn bởi PDB.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-4-pdb",
+    "ten": "6.4 — Ngân sách gián đoạn và tắt êm",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-3-3-drain-cordon",
+    "ten": "3.3 — cordon, drain và uncordon: đưa một node ra khỏi cụm an toàn",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 3",
+    "kieu": "video"
+   }
+  ]
  },
  "Resource Management & Scheduling › Thiết lập Resource Requests và Limits": {
   "body": "**Request** là lượng tài nguyên *đảm bảo* cho container; **limit** là *trần*. Hai con số này quyết định Pod được xếp ở đâu, bị chặn thế nào và bị đuổi lúc nào.\n\n### Vì sao cần biết\nThiếu requests thì scheduler xếp bừa, Node quá tải; limit bộ nhớ quá chặt thì container bị `OOMKilled` (exit code 137); limit CPU quá chặt thì ứng dụng chậm mà không báo lỗi.\n\n### Ý chính\n- CPU tính bằng core hoặc millicore (`500m` = nửa core); bộ nhớ dùng `Mi`, `Gi` (cẩn thận `M` khác `Mi`).\n- **Request**: scheduler dùng để chọn Node (tổng request trên Node không vượt allocatable).\n- **Limit CPU** là tài nguyên \"co giãn được\": vượt thì bị **throttle** (chậm đi), không bị giết.\n- **Limit memory** là cứng: vượt thì kernel giết container (OOMKilled).\n- **QoS class** suy ra từ requests/limits: `Guaranteed` (mọi container có request = limit cho cả CPU lẫn memory), `Burstable` (có request nhưng không đủ điều kiện trên), `BestEffort` (không khai gì). Khi Node thiếu bộ nhớ, BestEffort bị đuổi trước.\n\n```yaml\nresources:\n  requests: { cpu: 250m, memory: 256Mi }\n  limits:   { memory: 512Mi }\n```\n\n```bash\nkubectl top pod            # cần metrics-server\nkubectl describe pod web | grep -A3 \"Last State\"   # Reason: OOMKilled\n```\n\n### Lỗi hay gặp\n- Heap của runtime (Node, JVM) lớn hơn limit của container nên bị OOMKilled.\n- Đặt request bằng với limit \"cho chắc\" ở mọi nơi, nên cụm phình to và tốn tiền.\n- Dựa vào `kubectl top` lúc nhàn rỗi để đặt request, rồi sập khi có tải đỉnh.\n\n### Tự kiểm tra\nMột pod có request 100m, limit 1 core CPU và chiếm 3 core: chuyện gì xảy ra? Nếu là memory thì sao?",
@@ -1042,7 +1398,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-8-5-gioi-han",
     "ten": "8.5 — Giới hạn bộ nhớ cho Node, JVM, container và Kubernetes",
     "nguon": "Operating Systems for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/kubernetes",
@@ -1053,14 +1409,36 @@
   ]
  },
  "Resource Management & Scheduling › Gán Quota cho Namespaces": {
-  "body": "Nhìn từ góc quản trị cụm: bạn muốn mỗi namespace có \"ngân sách\" tài nguyên và các Pod trong đó không thể vô tình phá ngân sách. Đó là việc của **ResourceQuota** cộng **LimitRange**.\n\n### Hai lớp bảo vệ\n- **ResourceQuota** (cấp namespace): trần tổng. Có hai nhóm:\n  - tài nguyên tính toán: `requests.cpu`, `requests.memory`, `limits.cpu`, `limits.memory`;\n  - số lượng object: `pods`, `services`, `secrets`, `configmaps`, `persistentvolumeclaims`, hoặc dạng `count/<resource>.<group>`.\n- **LimitRange** (cấp namespace, áp cho từng container/Pod/PVC): `min`, `max`, `default`, `defaultRequest`, và `maxLimitRequestRatio`.\n\n### Ý chính\n- Khi namespace có quota cho CPU/memory, mọi Pod mới **bắt buộc** có request/limit tương ứng, nếu không bị từ chối. LimitRange với default giúp Pod \"tự có\" các giá trị này.\n- Kiểm tra quota diễn ra lúc *admission* (khi tạo object), không đuổi Pod đang chạy. Giảm quota xuống dưới mức đang dùng không giết gì, chỉ chặn cái mới.\n- Có thể giới hạn theo `scopes` hoặc `scopeSelector` (ví dụ chỉ tính Pod theo `PriorityClass`).\n- Kết hợp với RBAC: ai sửa được quota thì mới là chủ ngân sách; developer của team không nên sửa quota của chính họ.\n\n```bash\nkubectl get resourcequota -A\nkubectl -n team-a describe limitrange\n```\n\n### Lỗi hay gặp\n- Quota quá sát khiến rolling update bị kẹt: update cần thêm pod tạm (`maxSurge`), nên phải chừa dư.\n- Lỗi `exceeded quota` xuất hiện ở events của ReplicaSet/Job chứ không phải của Deployment, dễ tìm nhầm chỗ.\n\n### Tự kiểm tra\n1. Quota được kiểm tra ở thời điểm nào của vòng đời một Pod?\n2. Muốn giới hạn số PersistentVolumeClaim trong namespace thì khai khoá nào?\n\n### Gợi ý vận hành\nĐặt một quota mặc định cho mọi namespace mới bằng công cụ tự động (Helm, GitOps hoặc admission policy) để namespace nào cũng có trần ngay từ đầu, thay vì xử lý khi sự cố đã xảy ra."
+  "body": "Nhìn từ góc quản trị cụm: bạn muốn mỗi namespace có \"ngân sách\" tài nguyên và các Pod trong đó không thể vô tình phá ngân sách. Đó là việc của **ResourceQuota** cộng **LimitRange**.\n\n### Hai lớp bảo vệ\n- **ResourceQuota** (cấp namespace): trần tổng. Có hai nhóm:\n  - tài nguyên tính toán: `requests.cpu`, `requests.memory`, `limits.cpu`, `limits.memory`;\n  - số lượng object: `pods`, `services`, `secrets`, `configmaps`, `persistentvolumeclaims`, hoặc dạng `count/<resource>.<group>`.\n- **LimitRange** (cấp namespace, áp cho từng container/Pod/PVC): `min`, `max`, `default`, `defaultRequest`, và `maxLimitRequestRatio`.\n\n### Ý chính\n- Khi namespace có quota cho CPU/memory, mọi Pod mới **bắt buộc** có request/limit tương ứng, nếu không bị từ chối. LimitRange với default giúp Pod \"tự có\" các giá trị này.\n- Kiểm tra quota diễn ra lúc *admission* (khi tạo object), không đuổi Pod đang chạy. Giảm quota xuống dưới mức đang dùng không giết gì, chỉ chặn cái mới.\n- Có thể giới hạn theo `scopes` hoặc `scopeSelector` (ví dụ chỉ tính Pod theo `PriorityClass`).\n- Kết hợp với RBAC: ai sửa được quota thì mới là chủ ngân sách; developer của team không nên sửa quota của chính họ.\n\n```bash\nkubectl get resourcequota -A\nkubectl -n team-a describe limitrange\n```\n\n### Lỗi hay gặp\n- Quota quá sát khiến rolling update bị kẹt: update cần thêm pod tạm (`maxSurge`), nên phải chừa dư.\n- Lỗi `exceeded quota` xuất hiện ở events của ReplicaSet/Job chứ không phải của Deployment, dễ tìm nhầm chỗ.\n\n### Tự kiểm tra\n1. Quota được kiểm tra ở thời điểm nào của vòng đời một Pod?\n2. Muốn giới hạn số PersistentVolumeClaim trong namespace thì khai khoá nào?\n\n### Gợi ý vận hành\nĐặt một quota mặc định cho mọi namespace mới bằng công cụ tự động (Helm, GitOps hoặc admission policy) để namespace nào cũng có trần ngay từ đầu, thay vì xử lý khi sự cố đã xảy ra.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-1-resource-quota",
+    "ten": "8.1 — ResourceQuota: giới hạn CPU, bộ nhớ và số đối tượng theo namespace",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Resource Management & Scheduling › Pod Priorities": {
-  "body": "Hai ứng dụng cùng cần chỗ trong một cụm hết sức chứa: cái nào được chạy? **PriorityClass** là câu trả lời có kiểm soát thay vì \"ai tới trước\".\n\n### Ý chính\n- Tạo `PriorityClass` (object cấp cụm) với `value`, gắn vào Pod qua `priorityClassName`. Pod không gắn class sẽ lấy class `globalDefault` nếu có, nếu không thì priority 0.\n- Thứ tự xếp lịch: Pod priority cao được scheduler lấy ra khỏi hàng đợi trước.\n- **Preemption**: nếu Pod priority cao không vừa Node nào, scheduler có thể \"đề cử\" một Node và tắt các Pod priority thấp hơn ở đó. Pod bị đuổi nhận tín hiệu tắt bình thường (tôn trọng grace period).\n- `preemptionPolicy: Never` cho việc batch quan trọng nhưng không được phép đuổi ai.\n- Class hệ thống như `system-cluster-critical`/`system-node-critical` dành cho thành phần lõi (CoreDNS, kube-proxy).\n\n```yaml\napiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata: { name: batch-thap }\nvalue: 100\npreemptionPolicy: Never\n```\n\n### Thực hành gợi ý\nDựng cụm kind nhỏ, lấp đầy bằng Pod priority thấp có request lớn, rồi tạo Pod priority cao: dùng `kubectl get events -w` xem `Preempted`.\n\n### Lỗi hay gặp\n- Dùng priority để thay cho việc đặt requests đúng; cụm vẫn thiếu tài nguyên thật.\n- Pod bị preempt không tự \"nhớ\" gì, nên workload phải chịu được bị khởi động lại.\n- Hạn chế ai được dùng class cao bằng ResourceQuota theo `scopeSelector`, tránh team nào cũng chọn class cao nhất.\n\n### Vì sao cần biết\nPriority là công cụ để nói với cụm \"đây là thứ không được chết trước\" mà không cần mua thêm Node. Nó cũng là cách các thành phần hệ thống như CoreDNS được bảo vệ khỏi bị đẩy ra bởi workload thường.\n\n### Tự kiểm tra\nMột Pod `preemptionPolicy: Never` priority cao khi cụm đầy sẽ làm gì?"
+  "body": "Hai ứng dụng cùng cần chỗ trong một cụm hết sức chứa: cái nào được chạy? **PriorityClass** là câu trả lời có kiểm soát thay vì \"ai tới trước\".\n\n### Ý chính\n- Tạo `PriorityClass` (object cấp cụm) với `value`, gắn vào Pod qua `priorityClassName`. Pod không gắn class sẽ lấy class `globalDefault` nếu có, nếu không thì priority 0.\n- Thứ tự xếp lịch: Pod priority cao được scheduler lấy ra khỏi hàng đợi trước.\n- **Preemption**: nếu Pod priority cao không vừa Node nào, scheduler có thể \"đề cử\" một Node và tắt các Pod priority thấp hơn ở đó. Pod bị đuổi nhận tín hiệu tắt bình thường (tôn trọng grace period).\n- `preemptionPolicy: Never` cho việc batch quan trọng nhưng không được phép đuổi ai.\n- Class hệ thống như `system-cluster-critical`/`system-node-critical` dành cho thành phần lõi (CoreDNS, kube-proxy).\n\n```yaml\napiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata: { name: batch-thap }\nvalue: 100\npreemptionPolicy: Never\n```\n\n### Thực hành gợi ý\nDựng cụm kind nhỏ, lấp đầy bằng Pod priority thấp có request lớn, rồi tạo Pod priority cao: dùng `kubectl get events -w` xem `Preempted`.\n\n### Lỗi hay gặp\n- Dùng priority để thay cho việc đặt requests đúng; cụm vẫn thiếu tài nguyên thật.\n- Pod bị preempt không tự \"nhớ\" gì, nên workload phải chịu được bị khởi động lại.\n- Hạn chế ai được dùng class cao bằng ResourceQuota theo `scopeSelector`, tránh team nào cũng chọn class cao nhất.\n\n### Vì sao cần biết\nPriority là công cụ để nói với cụm \"đây là thứ không được chết trước\" mà không cần mua thêm Node. Nó cũng là cách các thành phần hệ thống như CoreDNS được bảo vệ khỏi bị đẩy ra bởi workload thường.\n\n### Tự kiểm tra\nMột Pod `preemptionPolicy: Never` priority cao khi cụm đầy sẽ làm gì?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-7-4-priority",
+    "ten": "7.4 — PriorityClass và chiếm chỗ: ai bị đuổi khi cụm đầy",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 7",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Horizontal Pod Autoscaler (HPA)": {
   "body": "**Horizontal Pod Autoscaler (HPA)** tự tăng giảm *số bản sao* của Deployment (hoặc StatefulSet) theo tải: CPU cao thì thêm Pod, rảnh thì bớt. \"Ngang\" vì thêm nhiều Pod chứ không làm Pod to hơn.\n\n### Vì sao cần biết\nTải web lên xuống theo giờ. Chạy cố định theo đỉnh thì tốn tiền; chạy theo mức thấp thì sập lúc cao điểm. HPA là cách chuẩn để co giãn ứng dụng phi trạng thái.\n\n### Ý chính\n- HPA kiểm tra định kỳ (mặc định mỗi 15 giây) và tính: `desiredReplicas = ceil(currentReplicas × currentMetric / targetMetric)`.\n- Với CPU/memory, cần **metrics-server** trong cụm, và Pod phải khai **requests**: phần trăm sử dụng được tính trên request.\n- Có `minReplicas`, `maxReplicas`; khi thu nhỏ có cửa sổ ổn định (mặc định 5 phút) để khỏi giật lên xuống.\n- API hiện tại là `autoscaling/v2` (hỗ trợ nhiều metric, metric tuỳ biến, `behavior`).\n\n```bash\nkubectl autoscale deployment web --cpu-percent=60 --min=2 --max=10\nkubectl get hpa -w\n```\n```yaml\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata: { name: web }\nspec:\n  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: web }\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target: { type: Utilization, averageUtilization: 60 }\n```\n\n### Lỗi hay gặp\n- Thấy `<unknown>/60%`: thiếu metrics-server hoặc Pod chưa khai CPU request.\n- Vừa dùng HPA vừa để `replicas` cố định trong manifest, mỗi lần apply lại bị ghi đè số bản sao.\n- HPA thêm Pod nhưng cụm không còn Node trống nên Pod Pending; cần cluster autoscaler.\n\n### Tự kiểm tra\nCó 4 Pod, CPU trung bình 90%, target 60%: HPA muốn bao nhiêu Pod?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-3-hpa",
+    "ten": "6.3 — Horizontal Pod Autoscaler",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "video"
+   },
    {
     "href": "/code-lab/kubernetes",
     "ten": "Kubernetes",
@@ -1070,37 +1448,155 @@
   ]
  },
  "Autoscaling & Storage › Vertical Pod Autoscaler & Cluster Autoscaler": {
-  "body": "Hai công cụ co giãn khác với HPA: **VPA** chỉnh *kích cỡ* mỗi Pod (request CPU/memory), còn **Cluster Autoscaler** thêm/bớt *Node* của cả cụm.\n\n### Ý chính\n- **VPA (Vertical Pod Autoscaler)** là add-on cài thêm, không có sẵn trong Kubernetes lõi. Nó quan sát mức dùng thực và đề xuất (hoặc áp) request phù hợp. Hợp với ứng dụng khó nhân bản (ví dụ một database nhỏ) hoặc để biết request nên đặt bao nhiêu.\n- **Cluster Autoscaler** thêm Node khi có Pod `Pending` vì thiếu tài nguyên, và gỡ Node dùng ít khi Pod của nó dời đi được. Hoạt động với nhóm Node (node group) của nhà cung cấp cloud.\n- Chuỗi co giãn thường gặp: tải tăng, HPA thêm Pod, Node đầy, Pod Pending, Cluster Autoscaler thêm Node.\n\n### Lưu ý\n- Không để VPA và HPA cùng điều khiển CPU/memory của một workload.\n- Cluster Autoscaler tôn trọng PDB khi gỡ Node."
+  "body": "Hai công cụ co giãn khác với HPA: **VPA** chỉnh *kích cỡ* mỗi Pod (request CPU/memory), còn **Cluster Autoscaler** thêm/bớt *Node* của cả cụm.\n\n### Ý chính\n- **VPA (Vertical Pod Autoscaler)** là add-on cài thêm, không có sẵn trong Kubernetes lõi. Nó quan sát mức dùng thực và đề xuất (hoặc áp) request phù hợp. Hợp với ứng dụng khó nhân bản (ví dụ một database nhỏ) hoặc để biết request nên đặt bao nhiêu.\n- **Cluster Autoscaler** thêm Node khi có Pod `Pending` vì thiếu tài nguyên, và gỡ Node dùng ít khi Pod của nó dời đi được. Hoạt động với nhóm Node (node group) của nhà cung cấp cloud.\n- Chuỗi co giãn thường gặp: tải tăng, HPA thêm Pod, Node đầy, Pod Pending, Cluster Autoscaler thêm Node.\n\n### Lưu ý\n- Không để VPA và HPA cùng điều khiển CPU/memory của một workload.\n- Cluster Autoscaler tôn trọng PDB khi gỡ Node.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-4-co-gian-cum",
+    "ten": "8.4 — Co giãn chính cái cụm: Cluster Autoscaler, Karpenter, metrics-server và VPA",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Persistent Volumes & PVC": {
-  "body": "Pod chết là dữ liệu trong container mất. Muốn dữ liệu sống lâu hơn Pod, Kubernetes tách \"ổ đĩa\" ra thành hai object: **PersistentVolume (PV)** là phần lưu trữ thật, và **PersistentVolumeClaim (PVC)** là lời xin cấp phát của ứng dụng.\n\n### Ví dụ đời thường\nPV giống phòng trọ có sẵn trong toà nhà; PVC là đơn \"tôi cần một phòng 10 người ở\". Hệ thống ghép đơn với phòng phù hợp (*bind*). Ứng dụng chỉ cần nhắc tên đơn, không cần biết đó là ổ đĩa nào.\n\n### Ý chính\n- PV là tài nguyên cấp cụm (disk cloud, NFS, Ceph...). PVC thuộc một namespace.\n- PVC khai `storage` cần, `accessModes` (`ReadWriteOnce`: một Node ghi; `ReadOnlyMany`; `ReadWriteMany`; `ReadWriteOncePod`) và `storageClassName`.\n- Pod mount PVC qua `volumes` + `volumeMounts`. Xoá Pod không xoá PVC, nên dữ liệu còn.\n- Chính sách thu hồi (`reclaimPolicy`) của PV: `Retain` (giữ dữ liệu) hoặc `Delete` (xoá cùng PVC).\n\n```yaml\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: { name: data }\nspec:\n  accessModes: [ReadWriteOnce]\n  resources: { requests: { storage: 5Gi } }\n```\n```bash\nkubectl get pvc,pv\n```\n\n### Lỗi hay gặp\n- PVC ở trạng thái `Pending`: không có StorageClass mặc định hoặc không PV nào khớp.\n- Dùng `ReadWriteOnce` cho nhiều replica trên nhiều Node khác nhau nên Pod không mount được.\n- Xoá PVC với `reclaimPolicy: Delete` là mất dữ liệu thật.\n\n### Tự kiểm tra\nXoá Pod có làm mất dữ liệu trên PVC không? Xoá PVC thì sao?\n\n### Vì sao cần biết\nMọi ứng dụng có trạng thái (database, hàng đợi, tệp tải lên) chạy trên Kubernetes đều dựa vào cặp object này. Hiểu rõ vòng đời PV/PVC là khác biệt giữa \"Pod chết mà dữ liệu vẫn còn\" và \"xoá nhầm một object là mất sạch\".\n\n### Thực hành gợi ý\nTạo PVC, mount vào một Pod ghi tệp, xoá Pod, tạo Pod mới mount lại cùng PVC rồi kiểm tra tệp vẫn còn."
+  "body": "Pod chết là dữ liệu trong container mất. Muốn dữ liệu sống lâu hơn Pod, Kubernetes tách \"ổ đĩa\" ra thành hai object: **PersistentVolume (PV)** là phần lưu trữ thật, và **PersistentVolumeClaim (PVC)** là lời xin cấp phát của ứng dụng.\n\n### Ví dụ đời thường\nPV giống phòng trọ có sẵn trong toà nhà; PVC là đơn \"tôi cần một phòng 10 người ở\". Hệ thống ghép đơn với phòng phù hợp (*bind*). Ứng dụng chỉ cần nhắc tên đơn, không cần biết đó là ổ đĩa nào.\n\n### Ý chính\n- PV là tài nguyên cấp cụm (disk cloud, NFS, Ceph...). PVC thuộc một namespace.\n- PVC khai `storage` cần, `accessModes` (`ReadWriteOnce`: một Node ghi; `ReadOnlyMany`; `ReadWriteMany`; `ReadWriteOncePod`) và `storageClassName`.\n- Pod mount PVC qua `volumes` + `volumeMounts`. Xoá Pod không xoá PVC, nên dữ liệu còn.\n- Chính sách thu hồi (`reclaimPolicy`) của PV: `Retain` (giữ dữ liệu) hoặc `Delete` (xoá cùng PVC).\n\n```yaml\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: { name: data }\nspec:\n  accessModes: [ReadWriteOnce]\n  resources: { requests: { storage: 5Gi } }\n```\n```bash\nkubectl get pvc,pv\n```\n\n### Lỗi hay gặp\n- PVC ở trạng thái `Pending`: không có StorageClass mặc định hoặc không PV nào khớp.\n- Dùng `ReadWriteOnce` cho nhiều replica trên nhiều Node khác nhau nên Pod không mount được.\n- Xoá PVC với `reclaimPolicy: Delete` là mất dữ liệu thật.\n\n### Tự kiểm tra\nXoá Pod có làm mất dữ liệu trên PVC không? Xoá PVC thì sao?\n\n### Vì sao cần biết\nMọi ứng dụng có trạng thái (database, hàng đợi, tệp tải lên) chạy trên Kubernetes đều dựa vào cặp object này. Hiểu rõ vòng đời PV/PVC là khác biệt giữa \"Pod chết mà dữ liệu vẫn còn\" và \"xoá nhầm một object là mất sạch\".\n\n### Thực hành gợi ý\nTạo PVC, mount vào một Pod ghi tệp, xoá Pod, tạo Pod mới mount lại cùng PVC rồi kiểm tra tệp vẫn còn.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-1-volume",
+    "ten": "5.1 — Volume, PV và PVC",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-2-pv-thu-cong",
+    "ten": "9.2 — PV tạo tay, chế độ truy cập, chính sách thu hồi và volume cục bộ",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › StorageClass & CSI Drivers": {
-  "body": "**StorageClass** mô tả \"loại ổ đĩa\" cụm có thể cấp tự động (SSD nhanh, HDD rẻ...). Khi một PVC trỏ tới StorageClass, **dynamic provisioning** tạo PV tương ứng mà không cần admin tạo tay. **CSI (Container Storage Interface)** là chuẩn để hãng lưu trữ viết driver cắm vào Kubernetes.\n\n### Ý chính\n- Một StorageClass có `provisioner` (thường là tên driver CSI, ví dụ `ebs.csi.aws.com`), `parameters` (loại đĩa), `reclaimPolicy`, `volumeBindingMode`, `allowVolumeExpansion`.\n- `volumeBindingMode: WaitForFirstConsumer` trì hoãn tạo đĩa tới khi Pod được xếp lịch, để đĩa nằm đúng zone với Node.\n- Đánh dấu một class làm mặc định bằng annotation `storageclass.kubernetes.io/is-default-class: \"true\"`; PVC không khai class sẽ dùng nó.\n- CSI thay các plugin lưu trữ \"in-tree\" cũ, giúp thêm/sửa driver không cần đổi code Kubernetes.\n\n```bash\nkubectl get storageclass\n```\n\n### Lỗi hay gặp\n- Cụm tự dựng (kind, kubeadm) không có provisioner nên PVC kẹt Pending.\n- Đĩa tạo ở zone khác Node chạy Pod: dùng `WaitForFirstConsumer`."
+  "body": "**StorageClass** mô tả \"loại ổ đĩa\" cụm có thể cấp tự động (SSD nhanh, HDD rẻ...). Khi một PVC trỏ tới StorageClass, **dynamic provisioning** tạo PV tương ứng mà không cần admin tạo tay. **CSI (Container Storage Interface)** là chuẩn để hãng lưu trữ viết driver cắm vào Kubernetes.\n\n### Ý chính\n- Một StorageClass có `provisioner` (thường là tên driver CSI, ví dụ `ebs.csi.aws.com`), `parameters` (loại đĩa), `reclaimPolicy`, `volumeBindingMode`, `allowVolumeExpansion`.\n- `volumeBindingMode: WaitForFirstConsumer` trì hoãn tạo đĩa tới khi Pod được xếp lịch, để đĩa nằm đúng zone với Node.\n- Đánh dấu một class làm mặc định bằng annotation `storageclass.kubernetes.io/is-default-class: \"true\"`; PVC không khai class sẽ dùng nó.\n- CSI thay các plugin lưu trữ \"in-tree\" cũ, giúp thêm/sửa driver không cần đổi code Kubernetes.\n\n```bash\nkubectl get storageclass\n```\n\n### Lỗi hay gặp\n- Cụm tự dựng (kind, kubeadm) không có provisioner nên PVC kẹt Pending.\n- Đĩa tạo ở zone khác Node chạy Pod: dùng `WaitForFirstConsumer`.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-1-storageclass-csi",
+    "ten": "9.1 — StorageClass, driver CSI và cấp phát động",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Cluster Autoscaler & VPA": {
-  "body": "Hai công cụ này giải hai bài toán khác nhau nhưng thường đi cùng nhau: **Cluster Autoscaler** co giãn *số Node*, **VPA** co giãn *kích cỡ request của Pod*.\n\n### Cluster Autoscaler\n- Kích hoạt khi có Pod `Pending` mà lý do là thiếu tài nguyên: nó thử xem thêm một Node mới trong node group có giải quyết được không, rồi yêu cầu cloud thêm Node.\n- Gỡ Node khi mức dùng (theo request) thấp kéo dài và mọi Pod trên đó có thể chuyển sang Node khác. Pod không dời được (PDB chặn, Pod không có controller, dùng local storage...) thì Node được giữ lại.\n- Quyết định dựa trên **requests**, không phải mức dùng thực.\n\n### VPA\n- Gồm recommender (tính khuyến nghị từ lịch sử dùng), updater (đuổi Pod để áp giá trị mới) và admission controller (đổi request lúc Pod tạo).\n- Dùng chế độ `Off` để chỉ xem khuyến nghị là cách an toàn nhất khi bắt đầu.\n\n### Lỗi hay gặp\n- Request quá lớn so với thực tế khiến Cluster Autoscaler thêm Node không cần thiết (tốn tiền).\n- Pod Pending vì lý do khác (nodeSelector sai, taint) mà Autoscaler không giải quyết được.\n\n### Vì sao cần biết\nCo giãn Node là nơi tiền thật chảy: Node thừa là tiền lãng phí, Node thiếu là Pod Pending và người dùng chờ. Hiểu hai cơ chế này giúp bạn đọc đúng hoá đơn cloud và đặt requests hợp lý.\n\n### Tự kiểm tra\n1. Cluster Autoscaler nhìn mức dùng thực hay request của Pod?\n2. Vì sao Pod không có controller (Pod trần) thường ngăn việc gỡ Node?"
+  "body": "Hai công cụ này giải hai bài toán khác nhau nhưng thường đi cùng nhau: **Cluster Autoscaler** co giãn *số Node*, **VPA** co giãn *kích cỡ request của Pod*.\n\n### Cluster Autoscaler\n- Kích hoạt khi có Pod `Pending` mà lý do là thiếu tài nguyên: nó thử xem thêm một Node mới trong node group có giải quyết được không, rồi yêu cầu cloud thêm Node.\n- Gỡ Node khi mức dùng (theo request) thấp kéo dài và mọi Pod trên đó có thể chuyển sang Node khác. Pod không dời được (PDB chặn, Pod không có controller, dùng local storage...) thì Node được giữ lại.\n- Quyết định dựa trên **requests**, không phải mức dùng thực.\n\n### VPA\n- Gồm recommender (tính khuyến nghị từ lịch sử dùng), updater (đuổi Pod để áp giá trị mới) và admission controller (đổi request lúc Pod tạo).\n- Dùng chế độ `Off` để chỉ xem khuyến nghị là cách an toàn nhất khi bắt đầu.\n\n### Lỗi hay gặp\n- Request quá lớn so với thực tế khiến Cluster Autoscaler thêm Node không cần thiết (tốn tiền).\n- Pod Pending vì lý do khác (nodeSelector sai, taint) mà Autoscaler không giải quyết được.\n\n### Vì sao cần biết\nCo giãn Node là nơi tiền thật chảy: Node thừa là tiền lãng phí, Node thiếu là Pod Pending và người dùng chờ. Hiểu hai cơ chế này giúp bạn đọc đúng hoá đơn cloud và đặt requests hợp lý.\n\n### Tự kiểm tra\n1. Cluster Autoscaler nhìn mức dùng thực hay request của Pod?\n2. Vì sao Pod không có controller (Pod trần) thường ngăn việc gỡ Node?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-4-co-gian-cum",
+    "ten": "8.4 — Co giãn chính cái cụm: Cluster Autoscaler, Karpenter, metrics-server và VPA",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › PersistentVolume & PersistentVolumeClaim": {
-  "body": "Mô hình lưu trữ của Kubernetes tách **người cung cấp** khỏi **người dùng**: admin lo PV, developer chỉ xin bằng PVC. Hiểu vòng đời của chúng giúp bạn không mất dữ liệu.\n\n### Vòng đời\n1. **Provisioning**: PV được tạo sẵn (static) hoặc tự tạo theo StorageClass (dynamic).\n2. **Binding**: PVC được ghép 1-1 với một PV đủ dung lượng và khớp access mode, StorageClass.\n3. **Using**: Pod mount PVC; Kubernetes bảo vệ PVC đang dùng khỏi bị xoá ngay (*storage object in use protection*).\n4. **Reclaiming**: PVC bị xoá, PV được xử lý theo `persistentVolumeReclaimPolicy`: `Retain` (PV chuyển `Released`, dữ liệu giữ nguyên, admin xử lý tay) hoặc `Delete` (xoá cả đĩa thật). `Recycle` đã bị loại bỏ.\n\n### Ý chính\n- PV không thuộc namespace; PVC thì có.\n- Mở rộng dung lượng: sửa `resources.requests.storage` của PVC, khi StorageClass có `allowVolumeExpansion: true`.\n- StatefulSet dùng `volumeClaimTemplates` để mỗi Pod có PVC riêng và giữ nó khi Pod tái tạo.\n\n```bash\nkubectl get pv\nkubectl describe pvc data     # xem Status, Volume, Events\n```\n\n### Lỗi hay gặp\n- PVC `Pending` vì không có provisioner hoặc nhầm `storageClassName`.\n- Dữ liệu quan trọng mà để `reclaimPolicy: Delete` không sao lưu.\n- Chỉ sao lưu manifest mà không sao lưu nội dung đĩa; xem công cụ như Velero.\n\n### Tự kiểm tra\n1. PVC bị xoá, PV `Retain` chuyển sang trạng thái nào và ai xử lý tiếp?\n2. Vì sao PVC thuộc namespace còn PV thì không?\n\n### Thực hành gợi ý\nTạo PVC với StorageClass mặc định, mount vào Pod, rồi chạy `kubectl get pv` để thấy PV được tự tạo và gắn với PVC (cột CLAIM). Xoá PVC và quan sát PV biến mất hay `Released` tuỳ `reclaimPolicy`."
+  "body": "Mô hình lưu trữ của Kubernetes tách **người cung cấp** khỏi **người dùng**: admin lo PV, developer chỉ xin bằng PVC. Hiểu vòng đời của chúng giúp bạn không mất dữ liệu.\n\n### Vòng đời\n1. **Provisioning**: PV được tạo sẵn (static) hoặc tự tạo theo StorageClass (dynamic).\n2. **Binding**: PVC được ghép 1-1 với một PV đủ dung lượng và khớp access mode, StorageClass.\n3. **Using**: Pod mount PVC; Kubernetes bảo vệ PVC đang dùng khỏi bị xoá ngay (*storage object in use protection*).\n4. **Reclaiming**: PVC bị xoá, PV được xử lý theo `persistentVolumeReclaimPolicy`: `Retain` (PV chuyển `Released`, dữ liệu giữ nguyên, admin xử lý tay) hoặc `Delete` (xoá cả đĩa thật). `Recycle` đã bị loại bỏ.\n\n### Ý chính\n- PV không thuộc namespace; PVC thì có.\n- Mở rộng dung lượng: sửa `resources.requests.storage` của PVC, khi StorageClass có `allowVolumeExpansion: true`.\n- StatefulSet dùng `volumeClaimTemplates` để mỗi Pod có PVC riêng và giữ nó khi Pod tái tạo.\n\n```bash\nkubectl get pv\nkubectl describe pvc data     # xem Status, Volume, Events\n```\n\n### Lỗi hay gặp\n- PVC `Pending` vì không có provisioner hoặc nhầm `storageClassName`.\n- Dữ liệu quan trọng mà để `reclaimPolicy: Delete` không sao lưu.\n- Chỉ sao lưu manifest mà không sao lưu nội dung đĩa; xem công cụ như Velero.\n\n### Tự kiểm tra\n1. PVC bị xoá, PV `Retain` chuyển sang trạng thái nào và ai xử lý tiếp?\n2. Vì sao PVC thuộc namespace còn PV thì không?\n\n### Thực hành gợi ý\nTạo PVC với StorageClass mặc định, mount vào Pod, rồi chạy `kubectl get pv` để thấy PV được tự tạo và gắn với PVC (cột CLAIM). Xoá PVC và quan sát PV biến mất hay `Released` tuỳ `reclaimPolicy`.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-1-volume",
+    "ten": "5.1 — Volume, PV và PVC",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-2-pv-thu-cong",
+    "ten": "9.2 — PV tạo tay, chế độ truy cập, chính sách thu hồi và volume cục bộ",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Horizontal Pod Autoscaler (HPA) Deep Dive": {
-  "body": "Bước này đi sâu vào *cách HPA ra quyết định* để chỉnh cho đúng thay vì chấp nhận giá trị mặc định.\n\n### Thuật toán\n`desiredReplicas = ceil(currentReplicas × currentMetricValue / desiredMetricValue)`. HPA bỏ qua thay đổi nhỏ trong vùng dung sai (mặc định 10%) để tránh dao động.\n\n### Ý chính\n- **Utilization** (phần trăm trên request) và **AverageValue/Value** (số tuyệt đối) cho kết quả khác nhau. Utilization phụ thuộc request nên request sai thì HPA sai theo.\n- Nhiều metric cùng lúc: HPA tính riêng từng metric và chọn **số replica lớn nhất**.\n- Loại metric: `Resource` (CPU/memory), `Pods` (metric tuỳ biến trên mỗi Pod), `Object`, `External` (ví dụ độ dài hàng đợi). Cần adapter như Prometheus Adapter hoặc KEDA cho nhóm tuỳ biến.\n- Trường `behavior` điều khiển tốc độ: `scaleUp`/`scaleDown` với `stabilizationWindowSeconds` (mặc định scale down 300 giây, scale up 0) và `policies` (tối đa bao nhiêu Pod hoặc phần trăm trong một khoảng).\n- Pod mới khởi động chưa sẵn sàng bị bỏ qua khi tính CPU, nên readiness và startup probe ảnh hưởng đến độ ổn định.\n\n```yaml\nbehavior:\n  scaleDown:\n    stabilizationWindowSeconds: 300\n    policies:\n    - { type: Percent, value: 50, periodSeconds: 60 }\n```\n\n### Lỗi hay gặp\n- Scale theo CPU cho ứng dụng bị nghẽn I/O, nên CPU thấp trong khi người dùng vẫn chậm.\n- `maxReplicas` thấp hơn nhu cầu nên HPA chạm trần mà không ai để ý.\n\n### Tự kiểm tra\n1. Khi hai metric cho hai số replica khác nhau, HPA chọn số nào?\n2. Tại sao scale down có cửa sổ ổn định dài hơn scale up?\n\n### Gợi ý\nBắt đầu với CPU và giá trị mặc định, chỉ chỉnh `behavior` khi đã thấy hiện tượng cụ thể (dao động, lên quá chậm) từ đồ thị `kubectl get hpa -w`."
+  "body": "Bước này đi sâu vào *cách HPA ra quyết định* để chỉnh cho đúng thay vì chấp nhận giá trị mặc định.\n\n### Thuật toán\n`desiredReplicas = ceil(currentReplicas × currentMetricValue / desiredMetricValue)`. HPA bỏ qua thay đổi nhỏ trong vùng dung sai (mặc định 10%) để tránh dao động.\n\n### Ý chính\n- **Utilization** (phần trăm trên request) và **AverageValue/Value** (số tuyệt đối) cho kết quả khác nhau. Utilization phụ thuộc request nên request sai thì HPA sai theo.\n- Nhiều metric cùng lúc: HPA tính riêng từng metric và chọn **số replica lớn nhất**.\n- Loại metric: `Resource` (CPU/memory), `Pods` (metric tuỳ biến trên mỗi Pod), `Object`, `External` (ví dụ độ dài hàng đợi). Cần adapter như Prometheus Adapter hoặc KEDA cho nhóm tuỳ biến.\n- Trường `behavior` điều khiển tốc độ: `scaleUp`/`scaleDown` với `stabilizationWindowSeconds` (mặc định scale down 300 giây, scale up 0) và `policies` (tối đa bao nhiêu Pod hoặc phần trăm trong một khoảng).\n- Pod mới khởi động chưa sẵn sàng bị bỏ qua khi tính CPU, nên readiness và startup probe ảnh hưởng đến độ ổn định.\n\n```yaml\nbehavior:\n  scaleDown:\n    stabilizationWindowSeconds: 300\n    policies:\n    - { type: Percent, value: 50, periodSeconds: 60 }\n```\n\n### Lỗi hay gặp\n- Scale theo CPU cho ứng dụng bị nghẽn I/O, nên CPU thấp trong khi người dùng vẫn chậm.\n- `maxReplicas` thấp hơn nhu cầu nên HPA chạm trần mà không ai để ý.\n\n### Tự kiểm tra\n1. Khi hai metric cho hai số replica khác nhau, HPA chọn số nào?\n2. Tại sao scale down có cửa sổ ổn định dài hơn scale up?\n\n### Gợi ý\nBắt đầu với CPU và giá trị mặc định, chỉ chỉnh `behavior` khi đã thấy hiện tượng cụ thể (dao động, lên quá chậm) từ đồ thị `kubectl get hpa -w`.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-3-hpa",
+    "ten": "6.3 — Horizontal Pod Autoscaler",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-5-lab",
+    "ten": "6.5 — 🧪 Lab 6: Probe, tài nguyên, co giãn và tắt không rơi request",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "lab"
+   }
+  ]
  },
  "Autoscaling & Storage › Vertical Pod Autoscaler (VPA)": {
-  "body": "**Vertical Pod Autoscaler (VPA)** quan sát mức dùng CPU/memory thực của container qua thời gian và đề xuất, hoặc tự áp, giá trị **request** phù hợp. Nó giúp thoát khỏi việc đoán số khi viết manifest.\n\n### Thành phần và chế độ\n- **Recommender** tính khuyến nghị; **Updater** đuổi Pod đang chạy lệch khuyến nghị; **Admission Controller** sửa request của Pod mới tạo.\n- `updateMode`: `Off` (chỉ tính, xem trong `status`), `Initial` (chỉ áp lúc Pod được tạo), `Recreate` và `Auto` (đuổi Pod để tạo lại với giá trị mới).\n\n```yaml\napiVersion: autoscaling.k8s.io/v1\nkind: VerticalPodAutoscaler\nmetadata: { name: web }\nspec:\n  targetRef: { apiVersion: apps/v1, kind: Deployment, name: web }\n  updatePolicy: { updateMode: \"Off\" }\n```\n```bash\nkubectl describe vpa web   # xem Recommendation: lower/target/upper\n```\n\n### Ý chính\n- VPA không có sẵn trong cụm; cần cài CRD và các thành phần riêng.\n- Với `Recreate/Auto`, đổi request thường nghĩa là **khởi động lại Pod**, nên cần nhiều replica và PDB.\n- Đừng để VPA và HPA cùng dựa trên CPU/memory cho một workload.\n- `resourcePolicy` cho phép đặt min/max, loại trừ container.\n\n### Lỗi hay gặp\n- Bật Auto cho workload một replica nên dịch vụ ngắt mỗi lần VPA điều chỉnh.\n- Quên rằng khuyến nghị dựa trên lịch sử ngắn; ứng dụng có đỉnh theo tuần cần thời gian quan sát dài.\n\n### Vì sao cần biết\nĐặt request bằng cảm tính là nguyên nhân phổ biến của cụm tốn tiền hoặc Pod bị OOMKilled. VPA ở chế độ `Off` biến việc đó thành một con số có căn cứ mà không rủi ro khởi động lại.\n\n### Tự kiểm tra\n1. Chế độ nào của VPA không bao giờ đụng vào Pod đang chạy?\n2. Vì sao không nên để VPA và HPA cùng theo CPU?"
+  "body": "**Vertical Pod Autoscaler (VPA)** quan sát mức dùng CPU/memory thực của container qua thời gian và đề xuất, hoặc tự áp, giá trị **request** phù hợp. Nó giúp thoát khỏi việc đoán số khi viết manifest.\n\n### Thành phần và chế độ\n- **Recommender** tính khuyến nghị; **Updater** đuổi Pod đang chạy lệch khuyến nghị; **Admission Controller** sửa request của Pod mới tạo.\n- `updateMode`: `Off` (chỉ tính, xem trong `status`), `Initial` (chỉ áp lúc Pod được tạo), `Recreate` và `Auto` (đuổi Pod để tạo lại với giá trị mới).\n\n```yaml\napiVersion: autoscaling.k8s.io/v1\nkind: VerticalPodAutoscaler\nmetadata: { name: web }\nspec:\n  targetRef: { apiVersion: apps/v1, kind: Deployment, name: web }\n  updatePolicy: { updateMode: \"Off\" }\n```\n```bash\nkubectl describe vpa web   # xem Recommendation: lower/target/upper\n```\n\n### Ý chính\n- VPA không có sẵn trong cụm; cần cài CRD và các thành phần riêng.\n- Với `Recreate/Auto`, đổi request thường nghĩa là **khởi động lại Pod**, nên cần nhiều replica và PDB.\n- Đừng để VPA và HPA cùng dựa trên CPU/memory cho một workload.\n- `resourcePolicy` cho phép đặt min/max, loại trừ container.\n\n### Lỗi hay gặp\n- Bật Auto cho workload một replica nên dịch vụ ngắt mỗi lần VPA điều chỉnh.\n- Quên rằng khuyến nghị dựa trên lịch sử ngắn; ứng dụng có đỉnh theo tuần cần thời gian quan sát dài.\n\n### Vì sao cần biết\nĐặt request bằng cảm tính là nguyên nhân phổ biến của cụm tốn tiền hoặc Pod bị OOMKilled. VPA ở chế độ `Off` biến việc đó thành một con số có căn cứ mà không rủi ro khởi động lại.\n\n### Tự kiểm tra\n1. Chế độ nào của VPA không bao giờ đụng vào Pod đang chạy?\n2. Vì sao không nên để VPA và HPA cùng theo CPU?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-4-co-gian-cum",
+    "ten": "8.4 — Co giãn chính cái cụm: Cluster Autoscaler, Karpenter, metrics-server và VPA",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Cluster Autoscaler": {
-  "body": "**Cluster Autoscaler** làm cho số Node của cụm bám theo nhu cầu thật: thêm khi Pod không có chỗ, bớt khi Node nhàn rỗi. Nó là cầu nối giữa Kubernetes và hạ tầng cloud.\n\n### Cách hoạt động\n- Chạy như một Deployment trong cụm, đọc node group (ví dụ Auto Scaling Group trên AWS, managed instance group trên GCP, node pool trên Azure) mà bạn khai min/max cho.\n- **Scale up**: thấy Pod `Pending` với lý do `FailedScheduling` do thiếu tài nguyên, nó mô phỏng xem node group nào giúp được rồi tăng kích thước nhóm.\n- **Scale down**: Node có mức dùng (tổng request / allocatable) dưới ngưỡng (mặc định 50%) trong một khoảng thời gian (mặc định ~10 phút) và mọi Pod dời được thì bị cordon, drain rồi xoá.\n\n### Ý chính\n- Không dời được Pod nào: Pod không thuộc controller, có local storage, bị PDB chặn, hoặc có annotation `cluster-autoscaler.kubernetes.io/safe-to-evict: \"false\"`.\n- Tính theo **request**, vì vậy cần khai requests chính xác.\n- Có lựa chọn thay thế như **Karpenter** (AWS) chọn thẳng loại instance phù hợp thay vì tăng node group cố định.\n- Node mới mất vài phút để sẵn sàng, nên đừng phụ thuộc nó cho đỉnh tải tức thời; có thể giữ \"Pod đệm\" priority thấp.\n\n### Lỗi hay gặp\n- `maxSize` của node group quá thấp so với nhu cầu.\n- Pod có nodeSelector/affinity mà không node group nào đáp ứng nên Autoscaler \"bất lực\".\n\n### Tự kiểm tra\n1. Pod Pending vì nodeSelector không khớp thì Cluster Autoscaler có thêm Node không?\n2. Điều gì ngăn một Node bị gỡ khi đang chạy Pod có PDB nghiêm ngặt?"
+  "body": "**Cluster Autoscaler** làm cho số Node của cụm bám theo nhu cầu thật: thêm khi Pod không có chỗ, bớt khi Node nhàn rỗi. Nó là cầu nối giữa Kubernetes và hạ tầng cloud.\n\n### Cách hoạt động\n- Chạy như một Deployment trong cụm, đọc node group (ví dụ Auto Scaling Group trên AWS, managed instance group trên GCP, node pool trên Azure) mà bạn khai min/max cho.\n- **Scale up**: thấy Pod `Pending` với lý do `FailedScheduling` do thiếu tài nguyên, nó mô phỏng xem node group nào giúp được rồi tăng kích thước nhóm.\n- **Scale down**: Node có mức dùng (tổng request / allocatable) dưới ngưỡng (mặc định 50%) trong một khoảng thời gian (mặc định ~10 phút) và mọi Pod dời được thì bị cordon, drain rồi xoá.\n\n### Ý chính\n- Không dời được Pod nào: Pod không thuộc controller, có local storage, bị PDB chặn, hoặc có annotation `cluster-autoscaler.kubernetes.io/safe-to-evict: \"false\"`.\n- Tính theo **request**, vì vậy cần khai requests chính xác.\n- Có lựa chọn thay thế như **Karpenter** (AWS) chọn thẳng loại instance phù hợp thay vì tăng node group cố định.\n- Node mới mất vài phút để sẵn sàng, nên đừng phụ thuộc nó cho đỉnh tải tức thời; có thể giữ \"Pod đệm\" priority thấp.\n\n### Lỗi hay gặp\n- `maxSize` của node group quá thấp so với nhu cầu.\n- Pod có nodeSelector/affinity mà không node group nào đáp ứng nên Autoscaler \"bất lực\".\n\n### Tự kiểm tra\n1. Pod Pending vì nodeSelector không khớp thì Cluster Autoscaler có thêm Node không?\n2. Điều gì ngăn một Node bị gỡ khi đang chạy Pod có PDB nghiêm ngặt?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-4-co-gian-cum",
+    "ten": "8.4 — Co giãn chính cái cụm: Cluster Autoscaler, Karpenter, metrics-server và VPA",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › CSI Drivers Chi tiết": {
-  "body": "**CSI (Container Storage Interface)** là giao diện chuẩn giữa Kubernetes và hệ thống lưu trữ. Mỗi hãng viết một driver CSI; Kubernetes không cần biết chi tiết bên trong.\n\n### Kiến trúc\n- **Controller Plugin**: thường là Deployment, xử lý thao tác cấp cụm như tạo/xoá volume, attach/detach, snapshot, resize. Nó đi kèm các sidecar chuẩn (`external-provisioner`, `external-attacher`, `external-snapshotter`, `external-resizer`) để dịch sự kiện Kubernetes thành lời gọi CSI.\n- **Node Plugin**: DaemonSet chạy trên mỗi Node, thực hiện stage/publish: format và mount volume vào đường dẫn mà kubelet chuẩn bị cho Pod. Sidecar `node-driver-registrar` đăng ký driver với kubelet.\n- Đối tượng `CSIDriver` khai báo khả năng của driver (cần attach hay không, hỗ trợ ephemeral volume...).\n\n### Tính năng nổi bật\n- **Volume snapshot**: `VolumeSnapshotClass`, `VolumeSnapshot`, `VolumeSnapshotContent`, để chụp và khôi phục dữ liệu (driver phải hỗ trợ).\n- **Volume expansion**, **cloning** từ PVC có sẵn, **topology** (volume biết zone).\n\n```bash\nkubectl get csidrivers\nkubectl get pods -n kube-system | grep csi\n```\n\n### Lỗi hay gặp\n- Pod kẹt `ContainerCreating` vì Node Plugin lỗi hoặc thiếu quyền IAM của driver cloud.\n- Giả định mọi driver đều hỗ trợ snapshot, resize hay `ReadWriteMany`.\n\n### Vì sao cần biết\nKhi dùng cloud, mọi `StorageClass` bạn khai đều trỏ tới một driver CSI. Biết driver gồm những phần nào giúp bạn chẩn đoán khi PVC kẹt Pending hay Pod kẹt ContainerCreating thay vì chỉ nhìn kubectl.\n\n### Tự kiểm tra\n1. Phần nào của CSI chạy trên mỗi Node và phần nào chạy tập trung?\n2. VolumeSnapshotClass đóng vai trò gì so với StorageClass?"
+  "body": "**CSI (Container Storage Interface)** là giao diện chuẩn giữa Kubernetes và hệ thống lưu trữ. Mỗi hãng viết một driver CSI; Kubernetes không cần biết chi tiết bên trong.\n\n### Kiến trúc\n- **Controller Plugin**: thường là Deployment, xử lý thao tác cấp cụm như tạo/xoá volume, attach/detach, snapshot, resize. Nó đi kèm các sidecar chuẩn (`external-provisioner`, `external-attacher`, `external-snapshotter`, `external-resizer`) để dịch sự kiện Kubernetes thành lời gọi CSI.\n- **Node Plugin**: DaemonSet chạy trên mỗi Node, thực hiện stage/publish: format và mount volume vào đường dẫn mà kubelet chuẩn bị cho Pod. Sidecar `node-driver-registrar` đăng ký driver với kubelet.\n- Đối tượng `CSIDriver` khai báo khả năng của driver (cần attach hay không, hỗ trợ ephemeral volume...).\n\n### Tính năng nổi bật\n- **Volume snapshot**: `VolumeSnapshotClass`, `VolumeSnapshot`, `VolumeSnapshotContent`, để chụp và khôi phục dữ liệu (driver phải hỗ trợ).\n- **Volume expansion**, **cloning** từ PVC có sẵn, **topology** (volume biết zone).\n\n```bash\nkubectl get csidrivers\nkubectl get pods -n kube-system | grep csi\n```\n\n### Lỗi hay gặp\n- Pod kẹt `ContainerCreating` vì Node Plugin lỗi hoặc thiếu quyền IAM của driver cloud.\n- Giả định mọi driver đều hỗ trợ snapshot, resize hay `ReadWriteMany`.\n\n### Vì sao cần biết\nKhi dùng cloud, mọi `StorageClass` bạn khai đều trỏ tới một driver CSI. Biết driver gồm những phần nào giúp bạn chẩn đoán khi PVC kẹt Pending hay Pod kẹt ContainerCreating thay vì chỉ nhìn kubectl.\n\n### Tự kiểm tra\n1. Phần nào của CSI chạy trên mỗi Node và phần nào chạy tập trung?\n2. VolumeSnapshotClass đóng vai trò gì so với StorageClass?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-1-storageclass-csi",
+    "ten": "9.1 — StorageClass, driver CSI và cấp phát động",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Cluster Autoscaling": {
-  "body": "Cluster Autoscaling là việc cụm tự điều chỉnh số Node theo nhu cầu. Điểm cần nhớ là nó **phản ứng với Pod Pending**, không phải với tải CPU của Node.\n\n### Ý chính\n- Thêm Node khi có Pod không xếp lịch được vì thiếu tài nguyên; bớt Node khi dư và Pod dời được.\n- Cần Pod khai **requests** đúng; nếu không Autoscaler không biết \"thiếu\" bao nhiêu.\n- Hay dùng cùng HPA: HPA tăng Pod, Autoscaler tăng Node để chứa chúng.\n- Đặt `min` và `max` cho node group để giới hạn chi phí.\n- Bảo vệ workload quan trọng khi gỡ Node bằng PDB và annotation `safe-to-evict`.\n\n### Lỗi hay gặp\n- Mong Autoscaler phản ứng tức thì: Node mới mất vài phút.\n- Cụm tự dựng (kind, kubeadm) không có tích hợp cloud nên không dùng được trực tiếp.\n\n### Vì sao cần biết\nVới cụm cloud, số Node trực tiếp quyết định hoá đơn. Cluster Autoscaling giúp trả tiền theo nhu cầu, nhưng chỉ hiệu quả khi workload khai báo requests đúng và chịu được việc bị dời.\n\n### Cách quan sát\n`kubectl get pods --field-selector=status.phase=Pending` cho thấy Pod chờ chỗ; `kubectl get nodes -w` cho thấy Node mới tham gia cụm. Log của Deployment cluster-autoscaler giải thích vì sao nó thêm hoặc không thêm Node.\n\n### Tự kiểm tra\nMột cụm có HPA nhưng không có Cluster Autoscaler sẽ gặp vấn đề gì khi tải tăng mạnh?"
+  "body": "Cluster Autoscaling là việc cụm tự điều chỉnh số Node theo nhu cầu. Điểm cần nhớ là nó **phản ứng với Pod Pending**, không phải với tải CPU của Node.\n\n### Ý chính\n- Thêm Node khi có Pod không xếp lịch được vì thiếu tài nguyên; bớt Node khi dư và Pod dời được.\n- Cần Pod khai **requests** đúng; nếu không Autoscaler không biết \"thiếu\" bao nhiêu.\n- Hay dùng cùng HPA: HPA tăng Pod, Autoscaler tăng Node để chứa chúng.\n- Đặt `min` và `max` cho node group để giới hạn chi phí.\n- Bảo vệ workload quan trọng khi gỡ Node bằng PDB và annotation `safe-to-evict`.\n\n### Lỗi hay gặp\n- Mong Autoscaler phản ứng tức thì: Node mới mất vài phút.\n- Cụm tự dựng (kind, kubeadm) không có tích hợp cloud nên không dùng được trực tiếp.\n\n### Vì sao cần biết\nVới cụm cloud, số Node trực tiếp quyết định hoá đơn. Cluster Autoscaling giúp trả tiền theo nhu cầu, nhưng chỉ hiệu quả khi workload khai báo requests đúng và chịu được việc bị dời.\n\n### Cách quan sát\n`kubectl get pods --field-selector=status.phase=Pending` cho thấy Pod chờ chỗ; `kubectl get nodes -w` cho thấy Node mới tham gia cụm. Log của Deployment cluster-autoscaler giải thích vì sao nó thêm hoặc không thêm Node.\n\n### Tự kiểm tra\nMột cụm có HPA nhưng không có Cluster Autoscaler sẽ gặp vấn đề gì khi tải tăng mạnh?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-8-4-co-gian-cum",
+    "ten": "8.4 — Co giãn chính cái cụm: Cluster Autoscaler, Karpenter, metrics-server và VPA",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 8",
+    "kieu": "video"
+   }
+  ]
  },
  "Autoscaling & Storage › Lưu trữ (Storage) và Volumes": {
-  "body": "Container có hệ thống tệp riêng và sẽ biến mất cùng container. **Volume** là cách gắn thêm một thư mục có vòng đời rõ ràng vào Pod.\n\n### Các loại phổ biến\n- `emptyDir`: thư mục rỗng tạo khi Pod được xếp lịch và mất khi Pod bị xoá khỏi Node. Dùng làm chỗ nháp hoặc chia sẻ tệp giữa các container trong Pod (có thể `medium: Memory`).\n- `hostPath`: gắn thư mục của Node vào Pod; tiện cho agent hệ thống nhưng rủi ro bảo mật và gắn chặt Pod với Node.\n- `configMap`, `secret`: đưa cấu hình/bí mật vào dưới dạng tệp.\n- `persistentVolumeClaim`: dữ liệu sống lâu hơn Pod (qua PV/PVC).\n\n```yaml\nspec:\n  containers:\n  - name: app\n    image: myapp\n    volumeMounts:\n    - { name: cache, mountPath: /cache }\n  volumes:\n  - name: cache\n    emptyDir: {}\n```\n\n### Lỗi hay gặp\n- Để dữ liệu quan trọng trong `emptyDir` rồi mất khi Pod bị đuổi.\n- Dùng `hostPath` để lưu database; Pod sang Node khác là dữ liệu \"biến mất\"."
+  "body": "Container có hệ thống tệp riêng và sẽ biến mất cùng container. **Volume** là cách gắn thêm một thư mục có vòng đời rõ ràng vào Pod.\n\n### Các loại phổ biến\n- `emptyDir`: thư mục rỗng tạo khi Pod được xếp lịch và mất khi Pod bị xoá khỏi Node. Dùng làm chỗ nháp hoặc chia sẻ tệp giữa các container trong Pod (có thể `medium: Memory`).\n- `hostPath`: gắn thư mục của Node vào Pod; tiện cho agent hệ thống nhưng rủi ro bảo mật và gắn chặt Pod với Node.\n- `configMap`, `secret`: đưa cấu hình/bí mật vào dưới dạng tệp.\n- `persistentVolumeClaim`: dữ liệu sống lâu hơn Pod (qua PV/PVC).\n\n```yaml\nspec:\n  containers:\n  - name: app\n    image: myapp\n    volumeMounts:\n    - { name: cache, mountPath: /cache }\n  volumes:\n  - name: cache\n    emptyDir: {}\n```\n\n### Lỗi hay gặp\n- Để dữ liệu quan trọng trong `emptyDir` rồi mất khi Pod bị đuổi.\n- Dùng `hostPath` để lưu database; Pod sang Node khác là dữ liệu \"biến mất\".",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-5-1-volume",
+    "ten": "5.1 — Volume, PV và PVC",
+    "nguon": "Kubernetes · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-1-storageclass-csi",
+    "ten": "9.1 — StorageClass, driver CSI và cấp phát động",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-9-4-lab",
+    "ten": "9.4 — 🧪 Lab 9: Hồ sơ lưu trữ của cụm LabFlow + 🛠 Mốc dự án 9",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 9",
+    "kieu": "lab"
+   }
+  ]
  },
  "Monitoring & Observability › Prometheus & Grafana": {
   "body": "**Prometheus** là hệ thống thu thập và lưu **metric** (số đo theo thời gian); **Grafana** vẽ các metric đó thành dashboard. Cặp đôi này gần như là chuẩn để quan sát Kubernetes.\n\n### Cách Prometheus làm việc\n- Mô hình **pull**: Prometheus định kỳ \"cào\" (scrape) endpoint HTTP `/metrics` của mỗi mục tiêu rồi lưu thành chuỗi thời gian.\n- Trong Kubernetes, nó tự tìm mục tiêu qua service discovery (hoặc qua `ServiceMonitor`/`PodMonitor` nếu dùng Prometheus Operator).\n- Truy vấn bằng **PromQL**, ví dụ CPU theo Pod trong 5 phút gần nhất:\n```promql\nsum(rate(container_cpu_usage_seconds_total{namespace=\"shop\"}[5m])) by (pod)\n```\n- Nguồn metric thường gặp: **cAdvisor** (tài nguyên container, có sẵn trong kubelet), **kube-state-metrics** (trạng thái object: số replica mong muốn/đang chạy), **node-exporter** (CPU, đĩa, mạng của Node), cùng `/metrics` do ứng dụng tự phát.\n\n### Cài đặt nhanh\nChart **kube-prometheus-stack** gom Prometheus, Alertmanager, Grafana và dashboard dựng sẵn:\n```bash\nhelm repo add prometheus-community https://prometheus-community.github.io/helm-charts\nhelm install mon prometheus-community/kube-prometheus-stack -n monitoring --create-namespace\n```\n\n### Lỗi hay gặp\n- Gắn nhãn có quá nhiều giá trị (user id, URL đầy đủ) làm số chuỗi nổ (cardinality) và ngốn bộ nhớ.\n- Prometheus không phải kho lưu dài hạn; muốn giữ nhiều tháng cần lưu trữ từ xa.\n- Chạy `kubectl top` thấy số khác Prometheus là do metrics-server và Prometheus lấy mẫu khác nhau.\n\n### Tự kiểm tra\n1. Prometheus kéo metric hay ứng dụng đẩy metric?\n2. Nhãn có quá nhiều giá trị gây hại gì?",
@@ -1109,13 +1605,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-4-metrics-prometheus",
     "ten": "15.4 — Metric, và cái nhãn ngốn 939MB",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-1-bon-loai-chi-so",
     "ten": "4.1 — Chỉ số là gì, và bốn loại của nó",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-2-log-metrics",
+    "ten": "9.2 — Log và chỉ số: Prometheus và Grafana",
+    "nguon": "Kubernetes · Chương 9",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -1126,12 +1628,26 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Monitoring & Observability › Monitoring & Optimizing Resource Usage": {
-  "body": "Giám sát tài nguyên không chỉ để xem đồ thị, mà để trả lời: Pod nào đang dùng bao nhiêu, request đặt đã hợp lý chưa, Node nào sắp đầy, và ta đang trả tiền cho tài nguyên không dùng.\n\n### Công cụ\n- `kubectl top nodes` / `kubectl top pods` (cần **metrics-server**): số dùng hiện tại, nhanh nhưng không có lịch sử.\n- **Prometheus + Grafana**: lịch sử và so sánh. Ví dụ `container_memory_working_set_bytes` (con số kubelet dùng để quyết định OOM/eviction) và `kube_pod_container_resource_requests` để đối chiếu request với mức dùng thực.\n\n### Ý chính\n- So **usage thực** với **request** theo thời gian (nhìn cả đỉnh, không chỉ trung bình). Chênh lệch lớn kéo dài nghĩa là request thừa, gây lãng phí và làm Node đầy \"ảo\".\n- Dấu hiệu thiếu: CPU throttling cao (`container_cpu_cfs_throttled_periods_total`), `OOMKilled`, restart tăng.\n- Dùng VPA ở chế độ `Off` để lấy khuyến nghị request.\n- Tối ưu theo vòng: đo, chỉnh request/limit, theo dõi lại.\n\n```bash\nkubectl top pod -n shop --sort-by=memory\n```\n\n### Lỗi hay gặp\n- Hạ request theo mức dùng lúc rảnh, rồi hết chỗ lúc cao điểm.\n- Nhìn `kubectl top node` và quên rằng scheduler đặt chỗ theo request chứ không theo mức dùng.\n\n### Tự kiểm tra\n1. Metric nào kubelet dùng để quyết định OOM: `working_set` hay `usage`?\n2. Làm sao biết một container đang bị throttle CPU dù mức dùng chưa chạm limit?"
+  "body": "Giám sát tài nguyên không chỉ để xem đồ thị, mà để trả lời: Pod nào đang dùng bao nhiêu, request đặt đã hợp lý chưa, Node nào sắp đầy, và ta đang trả tiền cho tài nguyên không dùng.\n\n### Công cụ\n- `kubectl top nodes` / `kubectl top pods` (cần **metrics-server**): số dùng hiện tại, nhanh nhưng không có lịch sử.\n- **Prometheus + Grafana**: lịch sử và so sánh. Ví dụ `container_memory_working_set_bytes` (con số kubelet dùng để quyết định OOM/eviction) và `kube_pod_container_resource_requests` để đối chiếu request với mức dùng thực.\n\n### Ý chính\n- So **usage thực** với **request** theo thời gian (nhìn cả đỉnh, không chỉ trung bình). Chênh lệch lớn kéo dài nghĩa là request thừa, gây lãng phí và làm Node đầy \"ảo\".\n- Dấu hiệu thiếu: CPU throttling cao (`container_cpu_cfs_throttled_periods_total`), `OOMKilled`, restart tăng.\n- Dùng VPA ở chế độ `Off` để lấy khuyến nghị request.\n- Tối ưu theo vòng: đo, chỉnh request/limit, theo dõi lại.\n\n```bash\nkubectl top pod -n shop --sort-by=memory\n```\n\n### Lỗi hay gặp\n- Hạ request theo mức dùng lúc rảnh, rồi hết chỗ lúc cao điểm.\n- Nhìn `kubectl top node` và quên rằng scheduler đặt chỗ theo request chứ không theo mức dùng.\n\n### Tự kiểm tra\n1. Metric nào kubelet dùng để quyết định OOM: `working_set` hay `usage`?\n2. Làm sao biết một container đang bị throttle CPU dù mức dùng chưa chạm limit?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-2-tai-nguyen",
+    "ten": "6.2 — Request, limit và OOMKilled",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-2-log-metrics",
+    "ten": "9.2 — Log và chỉ số: Prometheus và Grafana",
+    "nguon": "Kubernetes · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Monitoring & Observability › Logs": {
   "body": "Container ghi log ra **stdout/stderr**; kubelet và container runtime giữ các luồng đó thành tệp trên Node (thường dưới `/var/log/pods` và `/var/log/containers`). `kubectl logs` đọc từ đó.\n\n### Ý chính\n- Đọc nhanh: `kubectl logs pod`, `-f` (theo dõi), `--previous` (container đã crash trước đó), `-c tên` (chọn container), `-l app=web` (theo nhãn).\n- Log gắn với vòng đời Pod/Node: Pod bị xoá hoặc Node mất thì log mất, và tệp bị xoay vòng khi đầy. Vì vậy cần **thu gom tập trung**.\n- Mẫu phổ biến: một agent chạy dạng **DaemonSet** (mỗi Node một Pod) đọc tệp log của mọi container, gắn nhãn Kubernetes (namespace, pod) rồi đẩy tới kho như **Loki** hoặc Elasticsearch. Agent thường dùng: Fluent Bit, Fluentd, Promtail/Grafana Alloy.\n- Nên ghi log có cấu trúc (JSON) kèm trường như `trace_id`, mức log; ứng dụng không tự ghi vào tệp trong container.\n- Truy vấn trong Loki bằng LogQL: `{namespace=\"shop\", app=\"web\"} |= \"error\"`.\n\n### Lỗi hay gặp\n- Ghi log vào tệp bên trong container (mất khi Pod chết, đầy đĩa).\n- Gắn nhãn Loki bằng giá trị có quá nhiều biến thể làm chỉ mục phình.\n- Log chứa mật khẩu, token, dữ liệu cá nhân.\n\n### Tự kiểm tra\n1. Vì sao cần `--previous` khi Pod CrashLoopBackOff?\n2. Vì sao agent thu log chạy dạng DaemonSet?",
@@ -1140,13 +1656,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-4-logql",
     "ten": "2.4 — LogQL: hỏi một câu và nhận được câu trả lời",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1163,13 +1679,19 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-5-thu-thap-cai-gi",
     "ten": "4.5 — Thật ra thì nên thu thập chỉ số nào",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-4-metrics-prometheus",
     "ten": "15.4 — Metric, và cái nhãn ngốn 939MB",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-4",
+    "ten": "🧪 Lab 4 — Chỉ số LabFlow: histogram, chặn bùng nổ nhãn & Bốn tín hiệu vàng",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
+    "kieu": "lab"
    }
   ]
  },
@@ -1186,18 +1708,38 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-2-otel-trong-node",
     "ten": "6.2 — OpenTelemetry trong Node, và việc tự-đo-đạc thật ra làm gì",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-5-opentelemetry-trace",
     "ten": "15.5 — Trace: thời gian thật sự đi đâu",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-lab-6",
+    "ten": "🧪 Lab 6 — Trace phân tán, lấy mẫu, biểu đồ thác & trace của người nghèo",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
+    "kieu": "lab"
    }
   ]
  },
  "Monitoring & Observability › Resource Health": {
-  "body": "Trước khi hỏi \"ứng dụng có khoẻ không\" hãy hỏi \"Node có khoẻ không\". Nhiều lỗi Pod thực ra do Node thiếu tài nguyên.\n\n### Công cụ chính\n```bash\nkubectl get nodes\nkubectl describe node worker-1\nkubectl top nodes\n```\nTrong `describe node` chú ý:\n- **Conditions**: `Ready`, `MemoryPressure`, `DiskPressure`, `PIDPressure`, `NetworkUnavailable`. Pressure bằng `True` nghĩa là kubelet sắp (hoặc đang) đuổi Pod.\n- **Capacity** và **Allocatable**: tổng tài nguyên và phần còn dành cho Pod (đã trừ phần hệ thống).\n- **Allocated resources**: tổng requests/limits đang đặt trên Node, cho biết còn bao nhiêu chỗ.\n- **Events** và danh sách Pod trên Node.\n\n### Ý chính\n- Node `NotReady` nghĩa là kubelet ngừng báo cáo; Pod trên đó sẽ bị đánh dấu và dựng lại ở nơi khác sau một thời gian.\n- Bảo trì: `kubectl cordon` (ngừng xếp thêm), `kubectl drain` (dời Pod đi, tôn trọng PDB).\n- Với Pod: liveness/readiness/startup probe và `kubectl describe pod` cho biết sức khoẻ ứng dụng.\n\n### Lỗi hay gặp\n- `DiskPressure` do log hoặc image cũ chiếm đĩa; kubelet dọn image nhưng đừng chờ tới lúc đó.\n- Nhầm Allocatable với Capacity khi tính chỗ trống.\n\n### Tự kiểm tra\n1. Khác biệt giữa Capacity và Allocatable?\n2. Node có `MemoryPressure=True` thì kubelet làm gì với Pod?"
+  "body": "Trước khi hỏi \"ứng dụng có khoẻ không\" hãy hỏi \"Node có khoẻ không\". Nhiều lỗi Pod thực ra do Node thiếu tài nguyên.\n\n### Công cụ chính\n```bash\nkubectl get nodes\nkubectl describe node worker-1\nkubectl top nodes\n```\nTrong `describe node` chú ý:\n- **Conditions**: `Ready`, `MemoryPressure`, `DiskPressure`, `PIDPressure`, `NetworkUnavailable`. Pressure bằng `True` nghĩa là kubelet sắp (hoặc đang) đuổi Pod.\n- **Capacity** và **Allocatable**: tổng tài nguyên và phần còn dành cho Pod (đã trừ phần hệ thống).\n- **Allocated resources**: tổng requests/limits đang đặt trên Node, cho biết còn bao nhiêu chỗ.\n- **Events** và danh sách Pod trên Node.\n\n### Ý chính\n- Node `NotReady` nghĩa là kubelet ngừng báo cáo; Pod trên đó sẽ bị đánh dấu và dựng lại ở nơi khác sau một thời gian.\n- Bảo trì: `kubectl cordon` (ngừng xếp thêm), `kubectl drain` (dời Pod đi, tôn trọng PDB).\n- Với Pod: liveness/readiness/startup probe và `kubectl describe pod` cho biết sức khoẻ ứng dụng.\n\n### Lỗi hay gặp\n- `DiskPressure` do log hoặc image cũ chiếm đĩa; kubelet dọn image nhưng đừng chờ tới lúc đó.\n- Nhầm Allocatable với Capacity khi tính chỗ trống.\n\n### Tự kiểm tra\n1. Khác biệt giữa Capacity và Allocatable?\n2. Node có `MemoryPressure=True` thì kubelet làm gì với Pod?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-6-1-probe",
+    "ten": "6.1 — Probe liveness, readiness và startup",
+    "nguon": "Kubernetes · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-9-2-log-metrics",
+    "ten": "9.2 — Log và chỉ số: Prometheus và Grafana",
+    "nguon": "Kubernetes · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Monitoring & Observability › Observability Engines": {
   "body": "Một \"engine quan sát\" không phải một sản phẩm duy nhất, mà là bộ công cụ ghép lại cho cả ba trụ cột. Ngăn xếp mã nguồn mở phổ biến trên Kubernetes:\n\n### Ngăn xếp thường gặp\n- **Metrics**: Prometheus (thu thập, lưu, truy vấn) + Alertmanager (gửi cảnh báo) + Grafana (dashboard).\n- **Logs**: Loki (hoặc Elasticsearch/OpenSearch) với agent như Fluent Bit hay Promtail/Alloy.\n- **Traces**: Jaeger hoặc Tempo, nhận dữ liệu qua OpenTelemetry Collector.\n- **OpenTelemetry** làm lớp phát và vận chuyển dữ liệu chung, giúp đổi backend mà không sửa ứng dụng.\n- Grafana có thể nối cả ba để nhảy từ metric sang log và trace liên quan.\n\n### Chọn thế nào\n- Tự vận hành cho kiểm soát và chi phí, nhưng tốn công bảo trì, lưu trữ, nâng cấp.\n- Dịch vụ thương mại (Datadog, New Relic...) bớt việc vận hành, đổi lại tiền theo khối lượng dữ liệu.\n- Bắt đầu nhỏ: metrics + dashboard + vài cảnh báo trước, rồi mới thêm log tập trung và trace.\n\n### Lỗi hay gặp\n- Dựng đủ mọi thứ nhưng không có cảnh báo gắn với việc cần làm.\n- Quên chi phí lưu trữ và thời gian giữ dữ liệu.",
@@ -1206,19 +1748,19 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-3-trinh-thu-log",
     "ten": "2.3 — Trình thu log: đưa log rời khỏi cái máy",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-12-2-dung-cai-gi-truoc",
     "ten": "12.2 — Dựng cái gì trước",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1229,12 +1771,26 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Deployment Pattern & Ecosystem › Helm": {
-  "body": "**Helm** là trình quản lý gói cho Kubernetes. Thay vì giữ hàng chục tệp YAML và sửa tay từng giá trị cho mỗi môi trường, bạn đóng gói chúng thành một **chart** có tham số, rồi cài/nâng cấp/quay lui bằng một lệnh.\n\n### Vì sao cần biết\nHầu hết phần mềm hạ tầng (Prometheus, ingress-nginx, cert-manager, các database) phân phối dưới dạng Helm chart; và với ứng dụng của bạn, chart giúp cùng một bộ manifest chạy ở dev, staging, prod với giá trị khác nhau.\n\n### Ý chính\n- **Chart**: thư mục gồm `Chart.yaml` (tên, phiên bản), `values.yaml` (giá trị mặc định) và `templates/` (YAML có chỗ trống dạng Go template như `{{ .Values.image.tag }}`).\n- **Release**: một lần cài chart vào cụm, có tên và số revision. Helm 3 không cần thành phần Tiller trong cụm; thông tin release lưu trong Secret của namespace.\n- Ghi đè giá trị bằng `--set` hoặc `-f values-prod.yaml`.\n\n```bash\nhelm repo add bitnami https://charts.bitnami.com/bitnami\nhelm install db bitnami/postgresql -n data --create-namespace -f values.yaml\nhelm upgrade --install web ./chart -n shop --set image.tag=1.4.2\nhelm template web ./chart        # in YAML sau khi render, không cài\nhelm rollback web 1 -n shop\nhelm list -A\n```\n\n### Lỗi hay gặp\n- Cài chart mà không đọc `values.yaml` nên bỏ sót cấu hình quan trọng (mật khẩu, persistence).\n- Để mật khẩu trong tệp values đưa lên Git.\n- Template quá phức tạp, khó đọc; thử `helm lint` và `helm template` trước khi cài.\n\n### Tự kiểm tra\n`helm upgrade --install` khác `helm install` ở điểm nào? Làm sao xem YAML mà chart sẽ tạo mà không cài?"
+  "body": "**Helm** là trình quản lý gói cho Kubernetes. Thay vì giữ hàng chục tệp YAML và sửa tay từng giá trị cho mỗi môi trường, bạn đóng gói chúng thành một **chart** có tham số, rồi cài/nâng cấp/quay lui bằng một lệnh.\n\n### Vì sao cần biết\nHầu hết phần mềm hạ tầng (Prometheus, ingress-nginx, cert-manager, các database) phân phối dưới dạng Helm chart; và với ứng dụng của bạn, chart giúp cùng một bộ manifest chạy ở dev, staging, prod với giá trị khác nhau.\n\n### Ý chính\n- **Chart**: thư mục gồm `Chart.yaml` (tên, phiên bản), `values.yaml` (giá trị mặc định) và `templates/` (YAML có chỗ trống dạng Go template như `{{ .Values.image.tag }}`).\n- **Release**: một lần cài chart vào cụm, có tên và số revision. Helm 3 không cần thành phần Tiller trong cụm; thông tin release lưu trong Secret của namespace.\n- Ghi đè giá trị bằng `--set` hoặc `-f values-prod.yaml`.\n\n```bash\nhelm repo add bitnami https://charts.bitnami.com/bitnami\nhelm install db bitnami/postgresql -n data --create-namespace -f values.yaml\nhelm upgrade --install web ./chart -n shop --set image.tag=1.4.2\nhelm template web ./chart        # in YAML sau khi render, không cài\nhelm rollback web 1 -n shop\nhelm list -A\n```\n\n### Lỗi hay gặp\n- Cài chart mà không đọc `values.yaml` nên bỏ sót cấu hình quan trọng (mật khẩu, persistence).\n- Để mật khẩu trong tệp values đưa lên Git.\n- Template quá phức tạp, khó đọc; thử `helm lint` và `helm template` trước khi cài.\n\n### Tự kiểm tra\n`helm upgrade --install` khác `helm install` ở điểm nào? Làm sao xem YAML mà chart sẽ tạo mà không cài?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm",
+    "ten": "7.1 — Helm chart",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-11-1-addon-helm-kustomize",
+    "ten": "11.1 — Cài add-on cụm bằng Helm và Kustomize: phần nào quản trị viên chịu trách nhiệm",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 11",
+    "kieu": "video"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › Rolling Update / Blue-Green / Canary": {
   "body": "Triển khai phiên bản mới mà người dùng không thấy gián đoạn là bài toán kinh điển. Ba chiến lược hay gặp:\n\n### Ý chính\n- **Rolling update**: thay dần Pod cũ bằng Pod mới (mặc định của Deployment). Điều khiển bằng `maxSurge` (thêm tối đa bao nhiêu Pod dư) và `maxUnavailable` (cho phép thiếu tối đa bao nhiêu). Cần readiness probe đúng để Pod mới chưa sẵn sàng không nhận tải.\n- **Blue-green**: dựng song song hai môi trường (blue đang chạy, green phiên bản mới); thử green xong thì đổi traffic một lần, ví dụ đổi `selector` của Service. Quay lui nhanh bằng cách đổi lại; đổi lại cần gấp đôi tài nguyên tạm thời.\n- **Canary**: cho một phần nhỏ traffic (ví dụ 5%) đi vào bản mới, theo dõi lỗi/độ trễ rồi tăng dần. Cần cơ chế chia traffic (tỉ lệ replica, ingress có trọng số, service mesh, Argo Rollouts).\n\n### Chọn thế nào\nRolling là đủ cho đa số; blue-green khi cần chuyển tức thời và quay lui nhanh; canary khi rủi ro cao và có số đo để quyết định.\n\n```bash\nkubectl rollout status deploy/web\nkubectl rollout undo deploy/web\n```\n\n### Lỗi hay gặp\n- Phiên bản mới và cũ chạy cùng lúc nên schema database hay API phải tương thích hai chiều.\n- Không có readiness probe nên rolling update vẫn gây lỗi.",
@@ -1243,21 +1799,77 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan",
     "ten": "17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Deployment Pattern & Ecosystem › GitOps (Argo CD/FluxCD)": {
-  "body": "**GitOps** là cách vận hành trong đó **Git là nguồn sự thật** về trạng thái mong muốn của cụm. Một công cụ chạy trong cụm (**Argo CD** hoặc **Flux**) liên tục so sánh Git với cụm thật và đồng bộ chúng.\n\n### Vì sao cần biết\nThay vì pipeline CI \"đẩy\" `kubectl apply` vào cụm (cần cấp quyền cụm cho CI), GitOps để cụm tự *kéo* thay đổi. Mọi thay đổi là một commit có tác giả, review, lịch sử và quay lui bằng `git revert`.\n\n### Ý chính\n- Repo chứa manifest (YAML thuần, Helm hay Kustomize). Argo CD có object `Application` trỏ repo, đường dẫn và namespace đích.\n- Trạng thái: `Synced` hay `OutOfSync`, `Healthy` hay `Degraded`. Có thể bật đồng bộ tự động với `prune` (xoá thứ không còn trong Git) và `selfHeal` (sửa lại khi ai đó đổi tay trên cụm).\n```yaml\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata: { name: web, namespace: argocd }\nspec:\n  project: default\n  source: { repoURL: https://github.com/acme/deploy, path: apps/web, targetRevision: main }\n  destination: { server: https://kubernetes.default.svc, namespace: shop }\n  syncPolicy: { automated: { prune: true, selfHeal: true } }\n```\n- Quy trình điển hình: CI build image, cập nhật tag trong repo manifest, Argo CD đồng bộ.\n- Bí mật không để thô trong Git: dùng Sealed Secrets, SOPS hoặc External Secrets.\n\n### Lỗi hay gặp\n- Vừa sửa tay bằng kubectl vừa dùng GitOps; selfHeal sẽ ghi đè.\n- Để mã ứng dụng và manifest triển khai chung một nhánh khiến mỗi commit code kích hoạt đồng bộ ngoài ý muốn.\n\n### Tự kiểm tra\nKhác biệt giữa mô hình push (CI chạy kubectl) và pull (Argo CD) là gì? Ai cần quyền truy cập cụm?"
+  "body": "**GitOps** là cách vận hành trong đó **Git là nguồn sự thật** về trạng thái mong muốn của cụm. Một công cụ chạy trong cụm (**Argo CD** hoặc **Flux**) liên tục so sánh Git với cụm thật và đồng bộ chúng.\n\n### Vì sao cần biết\nThay vì pipeline CI \"đẩy\" `kubectl apply` vào cụm (cần cấp quyền cụm cho CI), GitOps để cụm tự *kéo* thay đổi. Mọi thay đổi là một commit có tác giả, review, lịch sử và quay lui bằng `git revert`.\n\n### Ý chính\n- Repo chứa manifest (YAML thuần, Helm hay Kustomize). Argo CD có object `Application` trỏ repo, đường dẫn và namespace đích.\n- Trạng thái: `Synced` hay `OutOfSync`, `Healthy` hay `Degraded`. Có thể bật đồng bộ tự động với `prune` (xoá thứ không còn trong Git) và `selfHeal` (sửa lại khi ai đó đổi tay trên cụm).\n```yaml\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata: { name: web, namespace: argocd }\nspec:\n  project: default\n  source: { repoURL: https://github.com/acme/deploy, path: apps/web, targetRevision: main }\n  destination: { server: https://kubernetes.default.svc, namespace: shop }\n  syncPolicy: { automated: { prune: true, selfHeal: true } }\n```\n- Quy trình điển hình: CI build image, cập nhật tag trong repo manifest, Argo CD đồng bộ.\n- Bí mật không để thô trong Git: dùng Sealed Secrets, SOPS hoặc External Secrets.\n\n### Lỗi hay gặp\n- Vừa sửa tay bằng kubectl vừa dùng GitOps; selfHeal sẽ ghi đè.\n- Để mã ứng dụng và manifest triển khai chung một nhánh khiến mỗi commit code kích hoạt đồng bộ ngoài ý muốn.\n\n### Tự kiểm tra\nKhác biệt giữa mô hình push (CI chạy kubectl) và pull (Argo CD) là gì? Ai cần quyền truy cập cụm?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops",
+    "ten": "7.2 — GitOps với Argo CD",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-11-4-gitops",
+    "ten": "11.4 — GitOps với Argo CD hoặc Flux: Git là nguồn sự thật cho cụm",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › CRDs & Custom Controllers": {
-  "body": "**CustomResourceDefinition (CRD)** cho phép thêm loại object mới vào API của Kubernetes (ví dụ `Certificate`, `PostgresCluster`, `Application`). Kèm theo một **controller** tự viết, đó là **operator pattern**: đưa kiến thức vận hành một phần mềm vào mã chạy trong cụm.\n\n### Ý chính\n- CRD chỉ khai báo *dữ liệu*: tên loại, schema, phạm vi. Hành vi nằm ở controller: nó theo dõi các custom resource và thực hiện việc cần làm để thực tế khớp với `spec`.\n- Sau khi cài CRD, bạn dùng `kubectl get`/`apply` với loại mới như object gốc.\n- Operator phổ biến: cert-manager, Prometheus Operator, Argo CD, các operator cho Postgres/Kafka. Cài chúng thường nghĩa là cài một nhóm CRD cộng một controller.\n- Khi nào nên viết riêng: có quy trình vận hành lặp lại và phức tạp cần tự động hoá, không đủ với Helm hay script.\n\n### Lỗi hay gặp\n- Xoá CRD sẽ xoá **mọi** custom resource thuộc loại đó.\n- Viết operator trong khi một công cụ có sẵn đã đủ dùng."
+  "body": "**CustomResourceDefinition (CRD)** cho phép thêm loại object mới vào API của Kubernetes (ví dụ `Certificate`, `PostgresCluster`, `Application`). Kèm theo một **controller** tự viết, đó là **operator pattern**: đưa kiến thức vận hành một phần mềm vào mã chạy trong cụm.\n\n### Ý chính\n- CRD chỉ khai báo *dữ liệu*: tên loại, schema, phạm vi. Hành vi nằm ở controller: nó theo dõi các custom resource và thực hiện việc cần làm để thực tế khớp với `spec`.\n- Sau khi cài CRD, bạn dùng `kubectl get`/`apply` với loại mới như object gốc.\n- Operator phổ biến: cert-manager, Prometheus Operator, Argo CD, các operator cho Postgres/Kafka. Cài chúng thường nghĩa là cài một nhóm CRD cộng một controller.\n- Khi nào nên viết riêng: có quy trình vận hành lặp lại và phức tạp cần tự động hoá, không đủ với Helm hay script.\n\n### Lỗi hay gặp\n- Xoá CRD sẽ xoá **mọi** custom resource thuộc loại đó.\n- Viết operator trong khi một công cụ có sẵn đã đủ dùng.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-1-crd",
+    "ten": "12.1 — Tài nguyên tự định nghĩa: CRD, schema và kubectl cho đối tượng của riêng bạn",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kubernetes-admin-cka/learn?lessonSlug=cka-11-2-crd-operator",
+    "ten": "11.2 — CRD và operator nhìn từ phía quản trị: cài, nâng cấp và gỡ an toàn",
+    "nguon": "Kubernetes Cluster Administration (CKA scope) · Chương 11",
+    "kieu": "video"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › Tích hợp CI/CD với Kubernetes": {
-  "body": "Tích hợp CI/CD với Kubernetes nghĩa là mỗi lần đẩy code, hệ thống tự build, kiểm thử, đóng gói ảnh và đưa phiên bản mới lên cụm mà không phải gõ lệnh tay.\n\n### Pipeline điển hình\n1. **Test và lint** mã nguồn.\n2. **Build image** và gắn tag có thể truy vết, thường là mã commit (`app:3f9a2c1`), không dùng `latest`.\n3. **Push** lên registry (GHCR, ECR, Docker Hub...).\n4. **Quét** image tìm lỗ hổng.\n5. **Triển khai**: một trong hai cách.\n   - *Push*: CI chạy `kubectl set image` / `helm upgrade --install` (CI cần credential của cụm).\n   - *Pull / GitOps*: CI chỉ cập nhật tag trong repo manifest; Argo CD hay Flux đồng bộ vào cụm.\n6. **Kiểm tra** sau triển khai bằng `kubectl rollout status` và smoke test; tự động quay lui khi lỗi.\n\n```bash\nkubectl set image deploy/web web=ghcr.io/acme/web:$GITHUB_SHA\nkubectl rollout status deploy/web --timeout=120s || kubectl rollout undo deploy/web\n```\n\n### Ý chính\n- Tách quyền: CI dùng ServiceAccount hoặc OIDC với quyền hẹp (RBAC) trên đúng namespace; không dán kubeconfig quản trị vào secret của CI.\n- Thăng cấp qua môi trường: dev, staging, prod, cùng một image, khác cấu hình.\n\n### Lỗi hay gặp\n- Dùng tag `latest` nên không biết đang chạy phiên bản nào và không quay lui được.\n- Pipeline báo xanh dù rollout thật sự kẹt vì không chờ `rollout status`.\n\n### Tự kiểm tra\n1. Vì sao không nên dùng tag `latest` trong pipeline?\n2. Ưu điểm lớn nhất của mô hình pull (GitOps) so với push là gì?"
+  "body": "Tích hợp CI/CD với Kubernetes nghĩa là mỗi lần đẩy code, hệ thống tự build, kiểm thử, đóng gói ảnh và đưa phiên bản mới lên cụm mà không phải gõ lệnh tay.\n\n### Pipeline điển hình\n1. **Test và lint** mã nguồn.\n2. **Build image** và gắn tag có thể truy vết, thường là mã commit (`app:3f9a2c1`), không dùng `latest`.\n3. **Push** lên registry (GHCR, ECR, Docker Hub...).\n4. **Quét** image tìm lỗ hổng.\n5. **Triển khai**: một trong hai cách.\n   - *Push*: CI chạy `kubectl set image` / `helm upgrade --install` (CI cần credential của cụm).\n   - *Pull / GitOps*: CI chỉ cập nhật tag trong repo manifest; Argo CD hay Flux đồng bộ vào cụm.\n6. **Kiểm tra** sau triển khai bằng `kubectl rollout status` và smoke test; tự động quay lui khi lỗi.\n\n```bash\nkubectl set image deploy/web web=ghcr.io/acme/web:$GITHUB_SHA\nkubectl rollout status deploy/web --timeout=120s || kubectl rollout undo deploy/web\n```\n\n### Ý chính\n- Tách quyền: CI dùng ServiceAccount hoặc OIDC với quyền hẹp (RBAC) trên đúng namespace; không dán kubeconfig quản trị vào secret của CI.\n- Thăng cấp qua môi trường: dev, staging, prod, cùng một image, khác cấu hình.\n\n### Lỗi hay gặp\n- Dùng tag `latest` nên không biết đang chạy phiên bản nào và không quay lui được.\n- Pipeline báo xanh dù rollout thật sự kẹt vì không chờ `rollout status`.\n\n### Tự kiểm tra\n1. Vì sao không nên dùng tag `latest` trong pipeline?\n2. Ưu điểm lớn nhất của mô hình pull (GitOps) so với push là gì?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-3-cicd",
+    "ten": "7.3 — CI/CD vào cụm",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-4-moi-truong",
+    "ten": "7.4 — Môi trường và thăng cấp",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › Helm Charts": {
-  "body": "Một **Helm chart** là gói mô tả cách cài một ứng dụng lên Kubernetes. Bước này tập trung vào cấu trúc chart và cách tự viết một chart cho ứng dụng của bạn.\n\n### Cấu trúc\n```text\nweb/\n  Chart.yaml        # name, version (phiên bản chart), appVersion (phiên bản app)\n  values.yaml       # giá trị mặc định\n  templates/\n    deployment.yaml\n    service.yaml\n    _helpers.tpl    # đoạn template dùng lại\n```\n\n### Ý chính\n- Template dùng cú pháp Go template: `{{ .Values.replicaCount }}`, `{{ .Release.Name }}`, `{{ include \"web.fullname\" . }}`, điều kiện `{{- if .Values.ingress.enabled }}`.\n- `values.yaml` là \"giao diện\" của chart: giữ ít khoá, đặt tên rõ ràng, có giá trị mặc định chạy được.\n- Quy trình phát triển: `helm create web`, sửa template, rồi\n```bash\nhelm lint ./web\nhelm template web ./web -f values-prod.yaml | less\nhelm install web ./web -n shop --dry-run\n```\n- Phụ thuộc chart khác khai trong `dependencies` của `Chart.yaml`.\n- Có thể đóng gói `helm package` và đẩy lên kho (HTTP repo hay OCI registry).\n- Hook (`helm.sh/hook`) cho phép chạy Job trước/sau khi cài, ví dụ migrate database.\n\n### Lỗi hay gặp\n- Quên indent khi dùng `toYaml` nên sinh YAML sai (dùng `| nindent 8`).\n- Đưa mọi trường thành giá trị cấu hình, chart trở nên khó dùng như viết lại YAML.\n\n### Tự kiểm tra\n1. `version` và `appVersion` trong Chart.yaml khác nhau thế nào?\n2. Lệnh nào kiểm tra chart mà không cài vào cụm?"
+  "body": "Một **Helm chart** là gói mô tả cách cài một ứng dụng lên Kubernetes. Bước này tập trung vào cấu trúc chart và cách tự viết một chart cho ứng dụng của bạn.\n\n### Cấu trúc\n```text\nweb/\n  Chart.yaml        # name, version (phiên bản chart), appVersion (phiên bản app)\n  values.yaml       # giá trị mặc định\n  templates/\n    deployment.yaml\n    service.yaml\n    _helpers.tpl    # đoạn template dùng lại\n```\n\n### Ý chính\n- Template dùng cú pháp Go template: `{{ .Values.replicaCount }}`, `{{ .Release.Name }}`, `{{ include \"web.fullname\" . }}`, điều kiện `{{- if .Values.ingress.enabled }}`.\n- `values.yaml` là \"giao diện\" của chart: giữ ít khoá, đặt tên rõ ràng, có giá trị mặc định chạy được.\n- Quy trình phát triển: `helm create web`, sửa template, rồi\n```bash\nhelm lint ./web\nhelm template web ./web -f values-prod.yaml | less\nhelm install web ./web -n shop --dry-run\n```\n- Phụ thuộc chart khác khai trong `dependencies` của `Chart.yaml`.\n- Có thể đóng gói `helm package` và đẩy lên kho (HTTP repo hay OCI registry).\n- Hook (`helm.sh/hook`) cho phép chạy Job trước/sau khi cài, ví dụ migrate database.\n\n### Lỗi hay gặp\n- Quên indent khi dùng `toYaml` nên sinh YAML sai (dùng `| nindent 8`).\n- Đưa mọi trường thành giá trị cấu hình, chart trở nên khó dùng như viết lại YAML.\n\n### Tự kiểm tra\n1. `version` và `appVersion` trong Chart.yaml khác nhau thế nào?\n2. Lệnh nào kiểm tra chart mà không cài vào cụm?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm",
+    "ten": "7.1 — Helm chart",
+    "nguon": "Kubernetes · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-11-2-helm-chart",
+    "ten": "11.2 — Đóng gói thành Helm chart",
+    "nguon": "Kubernetes · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › Chiến lược triển khai ứng dụng": {
   "body": "Mỗi chiến lược triển khai là một sự đánh đổi giữa **downtime**, **rủi ro** và **tài nguyên**.\n\n### So sánh\n- **Recreate**: tắt hết bản cũ rồi bật bản mới (`strategy.type: Recreate`). Đơn giản, có downtime; hợp khi hai phiên bản không thể chạy cùng lúc (ví dụ đổi schema không tương thích).\n- **Rolling update**: thay dần, mặc định. Gần như không downtime, tốn ít tài nguyên thêm (`maxSurge`), nhưng hai phiên bản cùng chạy một lúc; quay lui cũng là một lượt rolling.\n- **Blue-green**: hai môi trường đầy đủ, đổi traffic cùng lúc. Quay lui gần như tức thì, đổi lại tốn gấp đôi tài nguyên trong lúc chuyển.\n- **Canary**: một phần traffic đi vào bản mới và tăng dần theo số đo. Giảm rủi ro nhất, nhưng cần chia traffic và giám sát tốt.\n\n### Cách chọn\nHỏi bốn câu: chịu được downtime không? hai phiên bản có tương thích khi chạy song song không? quay lui cần nhanh đến đâu? có đủ giám sát để quyết định canary không?\n\n```yaml\nstrategy:\n  type: RollingUpdate\n  rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 }\n```\n\n### Lỗi hay gặp\n- Đổi schema database kiểu phá vỡ cùng lúc với đổi code; nên làm theo hai bước tương thích ngược (expand rồi contract).\n- Rolling nhưng thiếu readiness probe hoặc preStop nên vẫn rớt request.\n\n### Tự kiểm tra\nỨng dụng đổi schema database theo kiểu phá vỡ: nên dùng Recreate hay Rolling, và làm gì để tránh downtime?",
@@ -1272,7 +1884,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan",
     "ten": "17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1284,11 +1896,25 @@
     "ten": "14.2 — Hai máy sau bộ cân bằng tải: kiểm sức khoẻ, trạng thái, deploy lần lượt",
     "nguon": "Deploy lên VPS · Chương 14",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/aws-devops-pro/learn?lessonSlug=adp-2-4-chien-luoc",
+    "ten": "2.4 — So sánh chiến lược triển khai trên AWS: tại chỗ, cuốn chiếu, bất biến, blue/green, canary",
+    "nguon": "AWS DevOps in Depth (DevOps Professional & CloudOps scope) · Chương 2",
+    "kieu": "video"
    }
   ]
  },
  "Deployment Pattern & Ecosystem › Rolling Update và Rollback": {
-  "body": "Deployment cập nhật ứng dụng bằng **rolling update** và nhớ lịch sử các phiên bản để bạn **rollback** khi có sự cố.\n\n### Cách hoạt động\nKhi bạn đổi template của Pod (ví dụ tag image), Deployment tạo một **ReplicaSet mới**, tăng dần Pod mới và giảm dần Pod của ReplicaSet cũ theo `maxSurge` và `maxUnavailable`. ReplicaSet cũ được giữ lại (với 0 Pod) làm lịch sử, số lượng giữ lại theo `revisionHistoryLimit` (mặc định 10).\n\n```bash\nkubectl set image deploy/web web=myapp:1.5\nkubectl rollout status deploy/web\nkubectl rollout history deploy/web\nkubectl rollout undo deploy/web                 # về revision trước\nkubectl rollout undo deploy/web --to-revision=2\nkubectl rollout pause deploy/web                # tạm dừng giữa chừng\n```\n\n### Ý chính\n- Rollout chỉ chạy khi **Pod template** đổi; đổi `replicas` thì không.\n- `readinessProbe` quyết định Pod mới khi nào được coi là sẵn sàng; thiếu nó thì rollout \"xong\" quá sớm.\n- `progressDeadlineSeconds` (mặc định 600 giây): quá hạn mà không tiến triển thì rollout bị coi là thất bại (condition `ProgressDeadlineExceeded`), nhưng Kubernetes **không tự rollback**; bạn hoặc pipeline phải `undo`.\n- `rollout undo` hoàn tác Pod template, không hoàn tác ConfigMap, Secret hay database.\n\n### Lỗi hay gặp\n- Rollback sang revision dùng image đã bị xoá khỏi registry.\n- Dùng tag `latest` nên đổi image mà template không đổi, không có rollout.\n\n### Tự kiểm tra\n1. Điều gì kích hoạt một rollout mới?\n2. Rollout kẹt quá `progressDeadlineSeconds` thì Kubernetes có tự rollback không?"
+  "body": "Deployment cập nhật ứng dụng bằng **rolling update** và nhớ lịch sử các phiên bản để bạn **rollback** khi có sự cố.\n\n### Cách hoạt động\nKhi bạn đổi template của Pod (ví dụ tag image), Deployment tạo một **ReplicaSet mới**, tăng dần Pod mới và giảm dần Pod của ReplicaSet cũ theo `maxSurge` và `maxUnavailable`. ReplicaSet cũ được giữ lại (với 0 Pod) làm lịch sử, số lượng giữ lại theo `revisionHistoryLimit` (mặc định 10).\n\n```bash\nkubectl set image deploy/web web=myapp:1.5\nkubectl rollout status deploy/web\nkubectl rollout history deploy/web\nkubectl rollout undo deploy/web                 # về revision trước\nkubectl rollout undo deploy/web --to-revision=2\nkubectl rollout pause deploy/web                # tạm dừng giữa chừng\n```\n\n### Ý chính\n- Rollout chỉ chạy khi **Pod template** đổi; đổi `replicas` thì không.\n- `readinessProbe` quyết định Pod mới khi nào được coi là sẵn sàng; thiếu nó thì rollout \"xong\" quá sớm.\n- `progressDeadlineSeconds` (mặc định 600 giây): quá hạn mà không tiến triển thì rollout bị coi là thất bại (condition `ProgressDeadlineExceeded`), nhưng Kubernetes **không tự rollback**; bạn hoặc pipeline phải `undo`.\n- `rollout undo` hoàn tác Pod template, không hoàn tác ConfigMap, Secret hay database.\n\n### Lỗi hay gặp\n- Rollback sang revision dùng image đã bị xoá khỏi registry.\n- Dùng tag `latest` nên đổi image mà template không đổi, không có rollout.\n\n### Tự kiểm tra\n1. Điều gì kích hoạt một rollout mới?\n2. Rollout kẹt quá `progressDeadlineSeconds` thì Kubernetes có tự rollback không?",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout",
+    "ten": "2.2 — Cập nhật dần và quay lui",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › Triển khai Blue-Green": {
   "body": "**Blue-green** giữ hai môi trường giống hệt nhau: **blue** đang phục vụ người dùng, **green** chứa phiên bản mới. Thử green xong thì chuyển toàn bộ traffic sang nó trong một bước.\n\n### Cách làm đơn giản trên Kubernetes\nHai Deployment `web-blue` và `web-green` có nhãn `version` khác nhau; một Service chọn theo `version`:\n```bash\n# green đã chạy và đã được kiểm tra qua một Service thử riêng\nkubectl patch service web -p '{\"spec\":{\"selector\":{\"app\":\"web\",\"version\":\"green\"}}}'\n# quay lui:\nkubectl patch service web -p '{\"spec\":{\"selector\":{\"app\":\"web\",\"version\":\"blue\"}}}'\n```\n\n### Ý chính\n- Ưu điểm: chuyển và quay lui gần như tức thì; kiểm thử trên môi trường thật trước khi mở traffic.\n- Nhược điểm: tốn gấp đôi tài nguyên trong lúc chuyển; database và dịch vụ dùng chung phải tương thích với cả hai phiên bản.\n- Nên chờ green qua readiness và smoke test rồi mới đổi selector; sau khi ổn định thì hạ blue.\n- Các công cụ như Argo Rollouts hỗ trợ blue-green có sẵn quy trình xem trước và chuyển.\n\n### Lỗi hay gặp\n- Đổi selector khi green chưa sẵn sàng nên có khoảnh khắc mất dịch vụ.\n- Kết nối đang mở (keep-alive, websocket) vẫn đi vào Pod cũ sau khi đổi.",
@@ -1297,14 +1923,36 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan",
     "ten": "17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/aws-devops-pro/learn?lessonSlug=adp-2-4-chien-luoc",
+    "ten": "2.4 — So sánh chiến lược triển khai trên AWS: tại chỗ, cuốn chiếu, bất biến, blue/green, canary",
+    "nguon": "AWS DevOps in Depth (DevOps Professional & CloudOps scope) · Chương 2",
+    "kieu": "video"
    }
   ]
  },
  "Deployment Pattern & Ecosystem › Tạo Custom Controller": {
-  "body": "**Controller** là vòng lặp điều khiển: nó liên tục so sánh *trạng thái mong muốn* (`spec`) với *trạng thái thực tế* và hành động để thu hẹp khoảng cách. Deployment, ReplicaSet đều là controller; bạn có thể viết controller riêng cho custom resource.\n\n### Reconcile loop\n1. Lắng nghe sự kiện thay đổi của object (qua **informer**/cache, không hỏi API liên tục).\n2. Đưa key của object vào **work queue**.\n3. Hàm `Reconcile` đọc trạng thái hiện tại, so với `spec`, rồi tạo/sửa/xoá các object con cho khớp, cập nhật `status`.\n4. Lỗi thì thử lại với backoff.\n\n### Ý chính\n- Reconcile phải **idempotent** (chạy nhiều lần cùng kết quả) và dựa vào *trạng thái* chứ không dựa vào sự kiện cụ thể (\"level-triggered\").\n- Dùng **ownerReferences** để object con bị xoá theo cha; **finalizer** để dọn tài nguyên bên ngoài trước khi cha bị xoá.\n- Thư viện: `client-go` (mức thấp) và `controller-runtime`; khung dựng sẵn **Kubebuilder** hoặc Operator SDK sinh mã khung và CRD.\n- Chạy controller trong cụm như một Deployment với RBAC tối thiểu.\n\n### Lỗi hay gặp\n- Reconcile tạo object trùng vì không kiểm tra tồn tại.\n- Không cập nhật `status` nên người dùng không biết custom resource đang ở trạng thái nào."
+  "body": "**Controller** là vòng lặp điều khiển: nó liên tục so sánh *trạng thái mong muốn* (`spec`) với *trạng thái thực tế* và hành động để thu hẹp khoảng cách. Deployment, ReplicaSet đều là controller; bạn có thể viết controller riêng cho custom resource.\n\n### Reconcile loop\n1. Lắng nghe sự kiện thay đổi của object (qua **informer**/cache, không hỏi API liên tục).\n2. Đưa key của object vào **work queue**.\n3. Hàm `Reconcile` đọc trạng thái hiện tại, so với `spec`, rồi tạo/sửa/xoá các object con cho khớp, cập nhật `status`.\n4. Lỗi thì thử lại với backoff.\n\n### Ý chính\n- Reconcile phải **idempotent** (chạy nhiều lần cùng kết quả) và dựa vào *trạng thái* chứ không dựa vào sự kiện cụ thể (\"level-triggered\").\n- Dùng **ownerReferences** để object con bị xoá theo cha; **finalizer** để dọn tài nguyên bên ngoài trước khi cha bị xoá.\n- Thư viện: `client-go` (mức thấp) và `controller-runtime`; khung dựng sẵn **Kubebuilder** hoặc Operator SDK sinh mã khung và CRD.\n- Chạy controller trong cụm như một Deployment với RBAC tối thiểu.\n\n### Lỗi hay gặp\n- Reconcile tạo object trùng vì không kiểm tra tồn tại.\n- Không cập nhật `status` nên người dùng không biết custom resource đang ở trạng thái nào.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-2-operator",
+    "ten": "12.2 — Operator: mẫu controller, vòng lặp đối soát và framework (Kubebuilder, Operator SDK, Kopf)",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Deployment Pattern & Ecosystem › Custom Resource Definitions (CRDs)": {
-  "body": "**CRD** cho phép bạn khai báo một loại resource mới cho Kubernetes API mà không cần sửa hay viết lại API server: chỉ cần áp một manifest `CustomResourceDefinition`.\n\n### Ví dụ\n```yaml\napiVersion: apiextensions.k8s.io/v1\nkind: CustomResourceDefinition\nmetadata:\n  name: backups.example.com\nspec:\n  group: example.com\n  scope: Namespaced\n  names: { plural: backups, singular: backup, kind: Backup }\n  versions:\n  - name: v1\n    served: true\n    storage: true\n    schema:\n      openAPIV3Schema:\n        type: object\n        properties:\n          spec:\n            type: object\n            properties:\n              schedule: { type: string }\n```\nSau đó:\n```bash\nkubectl get crd\nkubectl apply -f my-backup.yaml     # kind: Backup, apiVersion: example.com/v1\nkubectl get backups\n```\n\n### Ý chính\n- `group`, `names.kind`, `scope` (`Namespaced` hoặc `Cluster`), và danh sách `versions`; mỗi version có schema OpenAPI v3 để API server kiểm tra dữ liệu.\n- Chỉ một version đặt `storage: true` (dạng lưu trong etcd).\n- Tự thân CRD không làm gì ngoài lưu và kiểm tra dữ liệu; để có hành vi cần controller.\n- Có thể thêm `subresources` (`status`, `scale`) và `additionalPrinterColumns` để `kubectl get` hiện đẹp.\n\n### Lỗi hay gặp\n- Xoá CRD là xoá luôn mọi custom resource của loại đó.\n- Thiếu schema (hoặc schema lỏng) nên dữ liệu sai lọt vào, controller xử lý lỗi sau."
+  "body": "**CRD** cho phép bạn khai báo một loại resource mới cho Kubernetes API mà không cần sửa hay viết lại API server: chỉ cần áp một manifest `CustomResourceDefinition`.\n\n### Ví dụ\n```yaml\napiVersion: apiextensions.k8s.io/v1\nkind: CustomResourceDefinition\nmetadata:\n  name: backups.example.com\nspec:\n  group: example.com\n  scope: Namespaced\n  names: { plural: backups, singular: backup, kind: Backup }\n  versions:\n  - name: v1\n    served: true\n    storage: true\n    schema:\n      openAPIV3Schema:\n        type: object\n        properties:\n          spec:\n            type: object\n            properties:\n              schedule: { type: string }\n```\nSau đó:\n```bash\nkubectl get crd\nkubectl apply -f my-backup.yaml     # kind: Backup, apiVersion: example.com/v1\nkubectl get backups\n```\n\n### Ý chính\n- `group`, `names.kind`, `scope` (`Namespaced` hoặc `Cluster`), và danh sách `versions`; mỗi version có schema OpenAPI v3 để API server kiểm tra dữ liệu.\n- Chỉ một version đặt `storage: true` (dạng lưu trong etcd).\n- Tự thân CRD không làm gì ngoài lưu và kiểm tra dữ liệu; để có hành vi cần controller.\n- Có thể thêm `subresources` (`status`, `scale`) và `additionalPrinterColumns` để `kubectl get` hiện đẹp.\n\n### Lỗi hay gặp\n- Xoá CRD là xoá luôn mọi custom resource của loại đó.\n- Thiếu schema (hoặc schema lỏng) nên dữ liệu sai lọt vào, controller xử lý lỗi sau.",
+  "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-12-1-crd",
+    "ten": "12.1 — Tài nguyên tự định nghĩa: CRD, schema và kubectl cho đối tượng của riêng bạn",
+    "nguon": "Kubernetes · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ]
  }
 }

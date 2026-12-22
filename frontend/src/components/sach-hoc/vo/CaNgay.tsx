@@ -1,12 +1,13 @@
 'use client';
 
 /** Tab đầu của một buổi: học tiếp ở đâu, có những phần nào, từ và ngữ pháp hôm nay, điểm từng bài tập, phần luyện. */
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { isReady } from '../course';
 import type { Lesson } from '../types';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
 import { fmtDate, schedule } from '../lichHoc';
+import { demDaLam } from '../nhoBaiLam';
 import { chiaTrang, demBenTrong, trangCuaKhoi } from './chiaTrang';
 import { ghiTruyVan } from '../moiTruong';
 import type { Ao, VoBaiProps } from './kieu';
@@ -16,6 +17,9 @@ const bo = (t: string) => t.replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1');
 
 export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, onMoBai, onTuKiem, onMoBaiTap, onSach, cacBai, luyen }: VoBaiProps & { ao: Ao; cacBai: Lesson[]; luyen: ReactNode }) {
   const sum = course.summary(day);
+  const tenPhan = (l: Lesson) => ao.tenPhan?.(course, l) ?? course.label(l.kind);
+  /** "Ngày" ⇒ hôm nay · ngày sau; "Bài" ⇒ của bài · bài sau. */
+  const theoNgay = course.unit === 'Ngày';
   const { ten, lang, nghia } = ao.tenNgay(course, day);
   const ngay = plan && sanSang ? schedule(plan, course.days.length)[day.n - 1] : null;
   const tiep = cacBai.find((l) => !done.includes(l.id)) ?? null;
@@ -26,6 +30,13 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
     return d.length ? Math.round(d.reduce((a, b) => a + b, 0) / d.length) : null;
   };
   const coYeu = sum.quizzes.some((q) => scores[q.id] != null && scores[q.id] < 80);
+  /** Bài chưa có điểm nhưng đang làm dở trên máy này ⇒ "Đang làm 2/10". Đọc localStorage nên chỉ sau lần vẽ đầu. */
+  const [dangLam, setDangLam] = useState<Record<string, number>>({});
+  useEffect(() => {
+    const ra: Record<string, number> = {};
+    for (const l of noiDung ?? []) for (const b of l.blocks ?? []) if ('id' in b && 'items' in b && b.id) ra[b.id] = demDaLam(course.storageKey, b.id, b.items);
+    setDangLam(ra);
+  }, [noiDung, course.storageKey]);
   /** Mở đúng trang của một điểm ngữ pháp: ghi ?trang= rồi mới mở bài, vỏ đọc lại lúc đổi bài. */
   const moNguPhap = (g: string) => {
     for (const l of noiDung ?? day.lessons) {
@@ -56,7 +67,7 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
       </header>
       <div className={s.hocTiep}>
         <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={() => onMoBai(tiep ?? cacBai[0])}>
-          {tiep ? `${daHoc ? 'Học tiếp' : 'Bắt đầu'}: ${course.label(tiep.kind)}, ${tiep.minutes} phút` : 'Ôn lại từ đầu'}
+          {tiep ? `${daHoc ? 'Học tiếp' : 'Bắt đầu'}: ${tenPhan(tiep)}, ${tiep.minutes} phút` : 'Ôn lại từ đầu'}
         </button>
         {intro && <button type="button" className={s.nut} onClick={() => onMoBai(intro)}>Mới vào khoá? {intro.title}</button>}
       </div>
@@ -68,9 +79,9 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
           return (
             <li key={l.id}>
               <button type="button" data-nay={tiep?.id === l.id || undefined} onClick={() => onMoBai(l)}>
-                <b className={s.phanSo}>{i + 1}</b>
+                {ao.hanPhan ? <b className={s.phanSo} lang={course.lang}>{ao.hanPhan(course, l)}</b> : <b className={s.phanSo}>{i + 1}</b>}
                 <span className={s.phanChu}>
-                  <strong>{course.label(l.kind)}</strong>
+                  <strong>{tenPhan(l)}</strong>
                   <span><Inline text={l.title} /></span>
                   <span>{nd ? demBenTrong(nd, course.videos?.[l.id]?.length ?? 0) : '\u00a0'}</span>
                 </span>
@@ -87,13 +98,13 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
 
       {sum.grammar.length > 0 && (
         <section className={s.luoiMuc}>
-          <h3>Ngữ pháp hôm nay</h3>
+          <h3>Ngữ pháp {theoNgay ? 'hôm nay' : 'của bài'}</h3>
           <div>{sum.grammar.map((g) => <button key={g} type="button" onClick={() => moNguPhap(g)}><b><Inline text={g} /></b></button>)}</div>
         </section>
       )}
       {sum.vocab.length > 0 && (
         <section className={s.luoiMuc}>
-          <h3>{sum.vocab.length} từ hôm nay, chạm để nghe</h3>
+          <h3>{sum.vocab.length} từ {theoNgay ? 'hôm nay' : 'của bài'}, chạm để nghe</h3>
           <div>
             {sum.vocab.map((v) => (
               <button key={v.w} type="button" onClick={() => play({ text: v.w })} aria-label={`Nghe từ ${bo(v.w)}: ${v.vi}`}>
@@ -114,7 +125,7 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
                 <li key={q.id}>
                   <button type="button" onClick={() => onMoBaiTap(q.lessonId, q.id)}>
                     <span><Inline text={q.title} /> <small>{q.count} câu</small></span>
-                    <b data-kq={d == null ? undefined : d < 80 ? 'yeu' : 'tot'}>{d == null ? 'Chưa làm' : d < 80 ? `${d}%, làm lại` : `${d}%, đạt`}</b>
+                    <b data-kq={d == null ? undefined : d < 80 ? 'yeu' : 'tot'}>{d == null ? (dangLam[q.id] ? `Đang làm ${Math.min(dangLam[q.id], q.count)}/${q.count}` : 'Chưa làm') : d < 80 ? `${d}%, làm lại` : `${d}%, đạt`}</b>
                   </button>
                 </li>
               );
@@ -123,7 +134,7 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
         </section>
       )}
       <div className={s.latTrang}>
-        <p>{coYeu ? 'Có bài dưới 80%. Làm lại bài đó trước khi sang ngày sau nhé.' : 'Phần nào dưới 80% thì nên làm lại trước khi sang ngày sau.'}</p>
+        <p>{coYeu ? `Có bài dưới 80%. Làm lại bài đó trước khi sang ${course.unit.toLowerCase()} sau nhé.` : `Phần nào dưới 80% thì nên làm lại trước khi sang ${course.unit.toLowerCase()} sau.`}</p>
         <button type="button" className={s.nut} onClick={onTuKiem}>Tự kiểm tra cả buổi với CuongMini</button>
         <button type="button" className={s.nut} onClick={onSach}>Bản sách cả {course.dayName(day.n).toLowerCase()} (in được)</button>
       </div>

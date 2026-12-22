@@ -24,15 +24,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-6-runc",
     "ten": "12.6 — Docker thật sự chạy gì: dockerd, containerd, shim, runc và config.json OCI — và vì sao đó không phải máy ảo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-3-1-virtualization-containers",
-    "ten": "3.1 — Ảo hoá & container",
-    "nguon": "Cloud Computing · Chapter 3",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "CLC301c"
+    "kieu": "video"
    }
   ]
  },
@@ -49,13 +41,19 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-1-namespaces",
     "ten": "12.1 — Container là một tiến trình nhìn thế giới khác đi: từng namespace một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-2-cgroups",
     "ten": "12.2 — cgroup v2 bằng tay: memory.max, cpu.max, pids.max và io.max, chạm từng trần một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-4-mini",
+    "ten": "12.4 — Tự dựng một mini container bằng tay: rootfs Alpine, overlayfs, một cgroup, sáu namespace và pivot_root",
+    "nguon": "Operating Systems for Developers · Chương 12",
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-14-1-ben-trong-nhan",
@@ -72,19 +70,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-2-tang-anh",
     "ten": "1.2 — Image là những chồng tầng",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-3-overlayfs",
     "ten": "12.3 — OverlayFS và các lớp ảnh: lower, upper, work — copy-up, whiteout và build cache",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-4-tang-ghi-duoc",
     "ten": "1.4 — Tầng ghi được, và vì sao dữ liệu của bạn biến mất",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-layers",
@@ -182,19 +180,19 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-1-namespaces",
     "ten": "12.1 — Container là một tiến trình nhìn thế giới khác đi: từng namespace một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-2-cgroups",
     "ten": "12.2 — cgroup v2 bằng tay: memory.max, cpu.max, pids.max và io.max, chạm từng trần một",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-4-mini",
     "ten": "12.4 — Tự dựng một mini container bằng tay: rootfs Alpine, overlayfs, một cgroup, sáu namespace và pivot_root",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -205,13 +203,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-5-ngan-xep-runtime",
     "ten": "1.5 — Ai thật sự chạy cái container",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-6-runc",
     "ten": "12.6 — Docker thật sự chạy gì: dockerd, containerd, shim, runc và config.json OCI — và vì sao đó không phải máy ảo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-0-slides",
@@ -228,13 +226,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-5-ngan-xep-runtime",
     "ten": "1.5 — Ai thật sự chạy cái container",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-6-runc",
     "ten": "12.6 — Docker thật sự chạy gì: dockerd, containerd, shim, runc và config.json OCI — và vì sao đó không phải máy ảo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -245,25 +243,25 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-3-vong-doi",
     "ten": "1.3 — Vòng đời một container, và PID 1",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-4-tang-ghi-duoc",
     "ten": "1.4 — Tầng ghi được, và vì sao dữ liệu của bạn biến mất",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-4-arg-env",
     "ten": "4.4 — ARG và ENV: lúc dựng so với lúc chạy",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-3-log",
     "ten": "11.3 — Log, xoay log, và cái đĩa đầy",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -286,7 +284,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-5-3-cache-mount",
     "ten": "5.3 — Cache mount: giữ lại phần đã tải giữa các lượt dựng",
     "nguon": "Docker · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -349,15 +347,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-2-goi-phan-mem",
     "ten": "10.2 — Gói phần mềm: apt, dnf, và thứ không nên cài toàn cục",
     "nguon": "Linux & Bash · Chương 10",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/los201-linux-and-open-source-platform/learn?lessonSlug=los201-5-1-package-management",
-    "ten": "5.1 — Quản lý gói & phần mềm",
-    "nguon": "Linux and Open Source Platform · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "LOS201"
+    "kieu": "video"
    }
   ]
  },
@@ -380,7 +370,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-3-vao-ben-trong",
     "ten": "2.3 — Vào bên trong, kể cả khi không có shell nào",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/linux-bash",
@@ -403,13 +393,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-5-script-hoan-chinh",
     "ten": "7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai",
     "nguon": "Linux & Bash · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-3-cmd-entrypoint",
     "ten": "4.3 — CMD, ENTRYPOINT và script entrypoint",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -443,19 +433,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-2-quan-sat",
     "ten": "2.2 — Quan sát một container đang chạy",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-3-vao-ben-trong",
     "ten": "2.3 — Vào bên trong, kể cả khi không có shell nào",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-2-han-muc-137",
     "ten": "11.2 — Hạn mức, và mã thoát 137",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -466,13 +456,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-5-don-dia",
     "ten": "3.5 — Giữ cho /var/lib/docker khỏi nuốt cả cái đĩa",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-5-dia-giam-sat",
     "ten": "11.5 — Đĩa, dọn dẹp, và biết trước người dùng",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -498,13 +488,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-2-quan-sat",
     "ten": "2.2 — Quan sát một container đang chạy",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-1-3-vong-doi",
     "ten": "1.3 — Vòng đời một container, và PID 1",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/docker",
@@ -544,19 +534,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-2-quan-sat",
     "ten": "2.2 — Quan sát một container đang chạy",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-2-han-muc-137",
     "ten": "11.2 — Hạn mức, và mã thoát 137",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-3-vao-ben-trong",
     "ten": "2.3 — Vào bên trong, kể cả khi không có shell nào",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -567,13 +557,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-3-cat-kich-thuoc",
     "ten": "6.3 — Tìm ra và cắt đi những megabyte",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-5-quet-chuoi-cung-ung",
     "ten": "6.5 — Quét lỗ hổng, SBOM và chuỗi cung ứng",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -596,19 +586,25 @@
     "href": "/courses/docker/learn?lessonSlug=dk-4-2-cac-chi-thi",
     "ten": "4.2 — Mọi chỉ thị, và nó thật sự làm gì",
     "nguon": "Docker · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/devsecops/learn?lessonSlug=dso-5-4-dockerfile",
+    "ten": "5.4 — Kiểm lỗi Dockerfile với Hadolint",
+    "nguon": "DevSecOps: Security in CI/CD · Chương 5",
     "kieu": "bai-doc"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-3-cmd-entrypoint",
     "ten": "4.3 — CMD, ENTRYPOINT và script entrypoint",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-5-cong-thuc",
     "ten": "4.5 — Công thức: Node, Next.js, Python, Go, trang tĩnh",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -625,13 +621,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-4-5-cong-thuc",
     "ten": "4.5 — Công thức: Node, Next.js, Python, Go, trang tĩnh",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-5-1-cache-quyet-dinh",
     "ten": "5.1 — Cache lúc dựng quyết định thế nào",
     "nguon": "Docker · Chương 5",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-1-registry",
+    "ten": "8.1 — Build ảnh và đẩy lên container registry của GitLab",
+    "nguon": "Jenkins & GitLab CI · Chương 8",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -654,7 +656,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-5-2-thu-tu",
     "ten": "5.2 — Thứ tự: biến bốn phút dựng lại thành sáu giây",
     "nguon": "Docker · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-layers",
@@ -666,7 +668,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-5-3-cache-mount",
     "ten": "5.3 — Cache mount: giữ lại phần đã tải giữa các lượt dựng",
     "nguon": "Docker · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -689,13 +691,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-2-chon-anh-nen",
     "ten": "6.2 — Chọn ảnh nền, và cái bẫy musl",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-3-cat-kich-thuoc",
     "ten": "6.3 — Tìm ra và cắt đi những megabyte",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/docker",
@@ -712,7 +714,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-2-tag-digest",
     "ten": "3.2 — Tag thì di chuyển, digest thì không",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-3-1-ten-anh",
@@ -741,19 +743,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-2-tag-digest",
     "ten": "3.2 — Tag thì di chuyển, digest thì không",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-5-quet-chuoi-cung-ung",
     "ten": "6.5 — Quét lỗ hổng, SBOM và chuỗi cung ứng",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -764,13 +766,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-3-vong-doi",
     "ten": "1.3 — Vòng đời một container, và PID 1",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-1-docker-run",
@@ -787,19 +789,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-9-3-thu-tu-khoi-dong",
     "ten": "9.3 — depends_on, healthcheck, thứ tự khởi động",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-4-2-cac-chi-thi",
     "ten": "4.2 — Mọi chỉ thị, và nó thật sự làm gì",
     "nguon": "Docker · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -816,13 +818,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-2-chon-anh-nen",
     "ten": "6.2 — Chọn ảnh nền, và cái bẫy musl",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-3-cat-kich-thuoc",
     "ten": "6.3 — Tìm ra và cắt đi những megabyte",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-1-multi-stage",
@@ -851,19 +853,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong",
     "ten": "8.2 — Công bố cổng, và cái bẫy tường lửa",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-3-goi-nhau",
     "ten": "8.3 — Container nói chuyện với nhau",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-4-toi-may-chu",
     "ten": "8.4 — localhost, máy chủ, và --network host",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -886,13 +888,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-2-volume",
     "ten": "7.2 — Volume, đào sâu",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-5-sao-luu",
     "ten": "7.5 — Sao lưu, khôi phục, di chuyển",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -903,7 +905,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-3-bind-mount",
     "ten": "7.3 — Bind mount, và bốn cái bẫy",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-1-ba-cach-gan",
@@ -915,6 +917,12 @@
     "href": "/courses/docker/learn?lessonSlug=dk-13-2-hot-reload-debug",
     "ten": "13.2 — Sửa mã thấy ngay: hot reload, compose watch và debugger trong container",
     "nguon": "Docker · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-9-6-mount",
+    "ten": "9.5 — Điểm gắn và bind mount: vì sao sed -i không tới được container",
+    "nguon": "Operating Systems for Developers · Chương 9",
     "kieu": "video"
    }
   ]
@@ -932,19 +940,25 @@
     "href": "/courses/docker/learn?lessonSlug=dk-8-3-goi-nhau",
     "ten": "8.3 — Container nói chuyện với nhau",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-8-5-chan-doan-mang",
     "ten": "8.5 — Chẩn đoán mạng container",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-3-nat",
+    "ten": "2.3 — NAT, dải IP riêng và mạng Docker",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-5-mang",
     "ten": "12.5 — Mạng container bằng tay: cặp veth, bridge, NAT và một cổng publish",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -955,7 +969,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-4-tang-ghi-duoc",
     "ten": "1.4 — Tầng ghi được, và vì sao dữ liệu của bạn biến mất",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-1-ba-cach-gan",
@@ -978,13 +992,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-8-3-goi-nhau",
     "ten": "8.3 — Container nói chuyện với nhau",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-9-2-tra-cuu-dich-vu",
     "ten": "9.2 — Tra cứu một dịch vụ",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -995,7 +1009,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-1-ba-cach-gan",
@@ -1018,7 +1032,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-8-4-toi-may-chu",
     "ten": "8.4 — localhost, máy chủ, và --network host",
     "nguon": "Docker · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1035,13 +1049,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-2-volume",
     "ten": "7.2 — Volume, đào sâu",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1064,7 +1078,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-5-mang",
     "ten": "12.5 — Mạng container bằng tay: cặp veth, bridge, NAT và một cổng publish",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1075,19 +1089,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-3-log",
     "ten": "11.3 — Log, xoay log, và cái đĩa đầy",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-2-han-muc-137",
     "ten": "11.2 — Hạn mức, và mã thoát 137",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1098,7 +1112,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -1127,19 +1141,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-2-volume",
     "ten": "7.2 — Volume, đào sâu",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-5-sao-luu",
     "ten": "7.5 — Sao lưu, khôi phục, di chuyển",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-10-2-tang-du-lieu",
     "ten": "10.2 — Tầng dữ liệu: Postgres và Redis",
     "nguon": "Docker · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1150,7 +1164,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-3-log",
     "ten": "11.3 — Log, xoay log, và cái đĩa đầy",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -1162,7 +1176,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-5-dia-giam-sat",
     "ten": "11.5 — Đĩa, dọn dẹp, và biết trước người dùng",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1185,13 +1199,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-9-2-tra-cuu-dich-vu",
     "ten": "9.2 — Tra cứu một dịch vụ",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-9-3-thu-tu-khoi-dong",
     "ten": "9.3 — depends_on, healthcheck, thứ tự khởi động",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-compose",
@@ -1225,7 +1239,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-9-5-nhieu-file",
     "ten": "9.5 — Nhiều file: dev với prod",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-13-2-hot-reload-debug",
@@ -1243,7 +1257,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-9-4-bien-profile",
     "ten": "9.4 — Biến, .env, và profile",
     "nguon": "Docker · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1282,7 +1296,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-3-bind-mount",
     "ten": "7.3 — Bind mount, và bốn cái bẫy",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1322,13 +1336,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-3-2-tag-digest",
     "ten": "3.2 — Tag thì di chuyển, digest thì không",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-16-3-ci-ghcr-deploy",
@@ -1345,7 +1359,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-13-2-registry-build-o-may-khac",
@@ -1362,7 +1376,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-16-3-ci-ghcr-deploy",
@@ -1379,7 +1393,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-3-registry",
     "ten": "3.3 — Registry: Hub, GHCR và của riêng bạn",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-13-2-registry-build-o-may-khac",
@@ -1396,19 +1410,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-3-2-tag-digest",
     "ten": "3.2 — Tag thì di chuyển, digest thì không",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-3-4-da-kien-truc",
     "ten": "3.4 — Ảnh đa kiến trúc và lỗi exec format error",
     "nguon": "Docker · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-5-quet-chuoi-cung-ung",
     "ten": "6.5 — Quét lỗ hổng, SBOM và chuỗi cung ứng",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1419,13 +1433,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-5-quet-chuoi-cung-ung",
     "ten": "6.5 — Quét lỗ hổng, SBOM và chuỗi cung ứng",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-0-slides",
@@ -1448,7 +1462,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -1460,13 +1474,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-4-container-escape",
     "ten": "13.4 — Container nhìn từ bảo mật, và danh sách kiểm tra cứng hoá",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-9-7-capabilities",
     "ten": "9.7 — Vượt khỏi rwx: capabilities, ACL, người dùng trong container — và bốn sự cố về quyền",
     "nguon": "Operating Systems for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1477,31 +1491,37 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-4-moi-truong-nguoi-dung",
     "ten": "2.4 — Môi trường, người dùng và tham số",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-3-bind-mount",
     "ten": "7.3 — Bind mount, và bốn cái bẫy",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-9-7-capabilities",
     "ten": "9.7 — Vượt khỏi rwx: capabilities, ACL, người dùng trong container — và bốn sự cố về quyền",
     "nguon": "Operating Systems for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-0-slides",
+    "ten": "4.0 — Slide Chương 4: quyền, người dùng và sudo bằng hình",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "slide"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-4-nguoi-dung-nhom-sudo",
     "ten": "4.4 — Người dùng, nhóm và sudo",
     "nguon": "Linux & Bash · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1518,19 +1538,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-2-han-muc-137",
     "ten": "11.2 — Hạn mức, và mã thoát 137",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-8-5-gioi-han",
     "ten": "8.5 — Giới hạn bộ nhớ cho Node, JVM, container và Kubernetes",
     "nguon": "Operating Systems for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=docker-container",
@@ -1547,7 +1567,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-3-swarm",
@@ -1559,7 +1579,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-4-moi-truong-nguoi-dung",
     "ten": "2.4 — Môi trường, người dùng và tham số",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-1-buildx-bake",
@@ -1588,19 +1608,19 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-4-tmpfs-bi-mat",
     "ten": "7.4 — tmpfs, gốc chỉ đọc, và bí mật",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-4-container-escape",
     "ten": "13.4 — Container nhìn từ bảo mật, và danh sách kiểm tra cứng hoá",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1617,7 +1637,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-6-4-chay-an-toan",
     "ten": "6.4 — Chạy một container cho an toàn",
     "nguon": "Docker · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -1629,13 +1649,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-13-4-container-escape",
     "ten": "13.4 — Container nhìn từ bảo mật, và danh sách kiểm tra cứng hoá",
     "nguon": "Operating Systems for Developers · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-9-7-capabilities",
     "ten": "9.7 — Vượt khỏi rwx: capabilities, ACL, người dùng trong container — và bốn sự cố về quyền",
     "nguon": "Operating Systems for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1646,7 +1666,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-3-log",
     "ten": "11.3 — Log, xoay log, và cái đĩa đầy",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-0-slides",
@@ -1664,7 +1684,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-3-overlayfs",
     "ten": "12.3 — OverlayFS và các lớp ảnh: lower, upper, work — copy-up, whiteout và build cache",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1687,13 +1707,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-3-vao-ben-trong",
     "ten": "2.3 — Vào bên trong, kể cả khi không có shell nào",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-2-quan-sat",
     "ten": "2.2 — Quan sát một container đang chạy",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-12-0-slides",
@@ -1710,7 +1730,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-5-4-cache-ci",
     "ten": "5.4 — Chia sẻ cache với CI",
     "nguon": "Docker · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-16-3-ci-ghcr-deploy",
@@ -1722,7 +1742,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-9-1-github-actions",
     "ten": "9.1 — Chạy test trong GitHub Actions",
     "nguon": "Testing · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-13-3-db-that-cho-test",
@@ -1745,13 +1765,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-2-quan-sat",
     "ten": "2.2 — Quan sát một container đang chạy",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-3-vao-ben-trong",
     "ten": "2.3 — Vào bên trong, kể cả khi không có shell nào",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-2-6-quiz",
@@ -1774,7 +1794,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-3-log",
     "ten": "11.3 — Log, xoay log, và cái đĩa đầy",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-2-1-docker-bat-log",
@@ -1803,7 +1823,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-4-3-testcontainers",
     "ten": "4.3 — Testcontainers cho Node: lần chạy test tự bật cơ sở dữ liệu",
     "nguon": "Testing · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1820,13 +1840,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-4-cap-nhat-quay-lui",
     "ten": "11.4 — Cập nhật, CI/CD, và quay lui",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-5-4-cache-ci",
     "ten": "5.4 — Chia sẻ cache với CI",
     "nguon": "Docker · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=cicd-pipeline",
@@ -1855,7 +1875,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-2-5-gioi-han-restart",
     "ten": "2.5 — Giới hạn, chính sách khởi động lại và healthcheck",
     "nguon": "Docker · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-1-restart",
@@ -1867,13 +1887,13 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-1-5-pid1",
     "ten": "1.5 — PID 1, hệ thống init và tiến trình trong container",
     "nguon": "Operating Systems for Developers · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-11-2-han-muc-137",
     "ten": "11.2 — Hạn mức, và mã thoát 137",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1915,7 +1935,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-7-2-volume",
     "ten": "7.2 — Volume, đào sâu",
     "nguon": "Docker · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-7-1-ba-cach-gan",
@@ -1944,13 +1964,13 @@
     "href": "/courses/docker/learn?lessonSlug=dk-1-5-ngan-xep-runtime",
     "ten": "1.5 — Ai thật sự chạy cái container",
     "nguon": "Docker · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-6-runc",
     "ten": "12.6 — Docker thật sự chạy gì: dockerd, containerd, shim, runc và config.json OCI — và vì sao đó không phải máy ảo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-2-rootless-podman",
@@ -1973,7 +1993,7 @@
     "href": "/courses/docker/learn?lessonSlug=dk-11-4-cap-nhat-quay-lui",
     "ten": "11.4 — Cập nhật, CI/CD, và quay lui",
     "nguon": "Docker · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-16-3-ci-ghcr-deploy",

@@ -34,6 +34,13 @@ const NGUON = new Set<Block['t']>(['listen', 'passage']);
 export const laBaiLuyen = (b: Block) => LUYEN.has(b.t);
 export const laNguon = (b: Block) => NGUON.has(b.t);
 
+/** Phần tử DOM đứng đầu mỗi trang khi cả bài nằm trên MỘT trang dài (phong cách Cổ điển): mốc `vt-<vị trí khối>` (sau tiêu đề, hoặc trước khối đầu trang), riêng bài tập dùng khung `bt-<id>` sẵn có. Trang đầu không cần mốc. */
+export const mocTrang = (trang: readonly Trang[]): (string | null)[] => trang.map((t, i) => {
+  if (!i) return null;
+  const d = t.blocks[0];
+  return t.viTriH === null && laBaiLuyen(d) && 'id' in d && d.id ? `bt-${d.id}` : `vt-${t.viTriH ?? t.viTri[0]}`;
+});
+
 /** Bỏ markup, số thứ tự và biểu tượng đứng đầu: "2. Thì **hiện tại**" → "Thì hiện tại". */
 export function tenGon(t: string): string {
   const x = tachBoSung(t).chu

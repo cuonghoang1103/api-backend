@@ -7,6 +7,7 @@
  */
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './cdt.module.css';
 
 export type TrangMenu = 'khoa' | 'tap-2' | 'tap-3' | 'tap-4' | 'tap-5' | 'grammar' | 'the-tu' | 'thi-may' | 'so-loi';
@@ -27,6 +28,7 @@ const MUC: { id: TrangMenu; href: string; ten: string }[] = [
 export function MenuTren({ dang, children }: { dang: TrangMenu; children?: React.ReactNode }) {
   return (
     <nav className={s.menu} aria-label="IELTS">
+      <NutDoiNgonNgu lop={s.doiNn} />
       <Link href="/language/en/ielts" className={s.logo}>
         <span className={s.logoO} aria-hidden>CT</span>
         <span>CuongThai <b>IELTS</b></span>

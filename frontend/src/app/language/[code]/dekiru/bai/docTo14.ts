@@ -403,7 +403,7 @@ const DOAN_B2: Doan[] = [
     ],
     meo: [
       '**八百円 = はっぴゃくえん** · **三百円 = さんびゃくえん** — ひゃく đổi thành ぴゃく / びゃく; đọc ひゃく là sai một chữ.',
-      '**一つ = ひとつ** (đếm đồ vật) — không いちつ · **注文 = ちゅうもん** (chu-u-mo-n: **ちゅう kéo dài**) — câu "ご注文、どうぞ" có trong đề mẫu của cô.',
+      '**一つ = ひとつ** (đếm đồ vật) — không いちつ · **注文 = ちゅうもん** (chu-u-mo-n: **ちゅう kéo dài**) — câu "ご注文、どうぞ" có trong đề mẫu của môn.',
       'いらっしゃいませ: có **っ** (i-ra-s-sha-i-ma-se) — đọc thiếu っ là sai một chữ.',
       'ジュース = jū-su · コーヒー = kō-hī (hai chỗ kéo dài) · ライス (ra-i-su) · カレー (ka-rē).',
     ],
@@ -799,7 +799,7 @@ function baiDocTo(n: number, c: CauHinh): Lesson {
       H(`3. Bẫy phát âm của ${n === 1 ? 'Bài 1' : `Bài ${n}`}`),
       TABLE(['Bẫy', 'Đọc đúng', 'Hay đọc sai thành', 'Gặp trong bài này'], c.bay),
       H(`4. ${c.doan.length} đoạn đọc kiểu đề — có furigana, máy chấm từng câu`),
-      P('Trong đề thật, **4 từ chữ Hán gạch chân không có furigana** — ở đây furigana chỉ để bạn học cách đọc; bấm nút tắt furigana của trang để tập như thi. Mỗi đoạn có đúng 4 từ chữ Hán (là 4 từ sẽ bị gạch chân) — phần còn lại viết kana như đề mẫu của cô.'),
+      P('Trong đề thật, **4 từ chữ Hán gạch chân không có furigana** — ở đây furigana chỉ để bạn học cách đọc; bấm nút tắt furigana của trang để tập như thi. Mỗi đoạn có đúng 4 từ chữ Hán (là 4 từ sẽ bị gạch chân) — phần còn lại viết kana như đề mẫu của môn.'),
       ...c.doan.flatMap((d, i) => khoiDoan(n, i + 1, d)),
       H('5. Đọc như thi thật — cả đoạn, KHÔNG furigana'),
       P('Mỗi mục là một đoạn trọn vẹn ở trên, hiện **chữ trần** như tờ đề. Làm đúng quy trình thi: nhìn **30 giây** → đọc to một lượt không dừng → bấm hiện cách đọc + nghe → đếm số chữ sai, tự trừ 0,2/ký tự. Hội thoại: đọc cả hai vai A/B.'),
@@ -911,7 +911,7 @@ export const DOC_TO_B3: Lesson = baiDocTo(3, {
     Q('「{五日|いつか}」 (ngày 5) đọc là…', 'いつか', 'ごにち | ごか | いつにち', 'Ngày 5 = **いつか**.'),
     Q('「{冬|ふゆ}」 đứng một mình đọc là…', 'ふゆ', 'とう | ふい | ふゆう', 'Chữ một mình → âm Kun **ふゆ**.'),
   ],
-  them: ['Bài 3 là bài nặng điểm nhất của JPD113 (giờ · thứ · động từ) — đoạn mẫu trong hướng dẫn ôn thi của cô cũng là dạng "một tuần của tôi". Làm đủ 7 đoạn.'],
+  them: ['Bài 3 là bài nặng điểm nhất của JPD113 (giờ · thứ · động từ) — đoạn mẫu trong hướng dẫn ôn thi của môn cũng là dạng "một tuần của tôi". Làm đủ 7 đoạn.'],
 });
 
 export const DOC_TO_B4: Lesson = baiDocTo(4, {

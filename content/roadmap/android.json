@@ -6,7 +6,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -38,7 +38,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -63,7 +63,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -71,7 +71,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -90,7 +90,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -109,7 +109,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -117,7 +117,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-1-2-first-app",
     "ten": "1.2 — Xây app đầu tiên: Activity + layout + R",
     "nguon": "Mobile Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -136,7 +136,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -144,7 +144,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-2-conditions-loops",
     "ten": "4.2 — Điều kiện và vòng lặp",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -155,7 +155,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -174,7 +174,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -182,7 +182,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    }
@@ -195,7 +195,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-flm-b002",
     "ten": "📑 Buổi 2 — Android Studio",
     "nguon": "Mobile Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "PRM392"
    },
@@ -204,14 +204,6 @@
     "ten": "1.1 — Nền tảng Android & cấu trúc dự án",
     "nguon": "Mobile Programming · Chương 1",
     "kieu": "lab",
-    "academy": true,
-    "ma": "PRM392"
-   },
-   {
-    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-cong-cu",
-    "ten": "0.4 — Công cụ & cài đặt (Exp Hub)",
-    "nguon": "Mobile Programming · Mục 0",
-    "kieu": "bai-doc",
     "academy": true,
     "ma": "PRM392"
    }
@@ -236,7 +228,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/git",
@@ -261,7 +253,7 @@
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-mang",
     "ten": "1.1 — Mảng & mảng động",
     "nguon": "Data Structures and Algorithms · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    },
@@ -286,7 +278,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-flm-b003",
     "ten": "📑 Buổi 3 — Android Application Structure",
     "nguon": "Mobile Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "PRM392"
    },
@@ -328,14 +320,6 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-flm-b002",
     "ten": "📑 Buổi 2 — Android Studio",
     "nguon": "Mobile Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
-    "academy": true,
-    "ma": "PRM392"
-   },
-   {
-    "href": "/courses/mobile-programming/learn?lessonSlug=prm392-cong-cu",
-    "ten": "0.4 — Công cụ & cài đặt (Exp Hub)",
-    "nguon": "Mobile Programming · Mục 0",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PRM392"
@@ -344,7 +328,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-1-2-first-app",
     "ten": "1.2 — Xây app đầu tiên: Activity + layout + R",
     "nguon": "Mobile Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -365,7 +349,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-flm-b003",
     "ten": "📑 Buổi 3 — Android Application Structure",
     "nguon": "Mobile Programming · FLM 1 · Buổi 1–5",
-    "kieu": "video",
+    "kieu": "bai-doc",
     "academy": true,
     "ma": "PRM392"
    }
@@ -378,7 +362,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-1-2-first-app",
     "ten": "1.2 — Xây app đầu tiên: Activity + layout + R",
     "nguon": "Mobile Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -399,7 +383,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-6-0-slides",
@@ -451,7 +435,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-1-2-cu-phap-java",
     "ten": "1.2 — Cú pháp Java cốt lõi (từ C sang Java)",
     "nguon": "Object-Oriented Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -459,7 +443,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-2-conditions-loops",
     "ten": "4.2 — Điều kiện và vòng lặp",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -486,7 +470,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-1-2-first-app",
     "ten": "1.2 — Xây app đầu tiên: Activity + layout + R",
     "nguon": "Mobile Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -499,7 +483,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-3-2-intents",
     "ten": "3.2 — Intent: điều hướng & truyền dữ liệu",
     "nguon": "Mobile Programming · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -528,7 +512,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -557,7 +541,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-5-2-room",
     "ten": "5.2 — Room ORM & ContentProvider",
     "nguon": "Mobile Programming · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -607,7 +591,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -662,7 +646,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -681,7 +665,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -694,7 +678,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-2-2-events-styles",
     "ten": "2.2 — Xử lý sự kiện, styles & themes",
     "nguon": "Mobile Programming · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -715,7 +699,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -741,7 +725,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-3-2-intents",
     "ten": "3.2 — Intent: điều hướng & truyền dữ liệu",
     "nguon": "Mobile Programming · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -765,7 +749,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -826,7 +810,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -839,7 +823,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -852,7 +836,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -942,7 +926,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-1-2-first-app",
     "ten": "1.2 — Xây app đầu tiên: Activity + layout + R",
     "nguon": "Mobile Programming · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -992,7 +976,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1019,7 +1003,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1061,7 +1045,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-3-1-dong-goi",
     "ten": "3.1 — Đóng gói & trừu tượng",
     "nguon": "Object-Oriented Programming · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -1069,7 +1053,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-1-ke-thua",
     "ten": "4.1 — Kế thừa",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -1077,7 +1061,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-4-2-da-hinh",
     "ten": "4.2 — Đa hình",
     "nguon": "Object-Oriented Programming · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    },
@@ -1085,7 +1069,7 @@
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-5-1-abstract-interface",
     "ten": "5.1 — Abstract class & interface",
     "nguon": "Object-Oriented Programming · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRO192"
    }
@@ -1098,7 +1082,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1117,7 +1101,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1138,7 +1122,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1151,7 +1135,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1193,7 +1177,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-4-1-creational",
     "ten": "4.1 — Pattern là gì? Nhóm creational",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1222,7 +1206,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-4-1-creational",
     "ten": "4.1 — Pattern là gì? Nhóm creational",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    }
@@ -1243,7 +1227,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-4-2-structural-behavioral",
     "ten": "4.2 — Nhóm structural & behavioral",
     "nguon": "Software Architecture and Design · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    }
@@ -1256,7 +1240,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1272,7 +1256,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1285,7 +1269,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc",
     "ten": "6.1 — Xác thực: session, JWT, API key, OAuth — tự dựng rồi tự tấn công",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi",
@@ -1302,7 +1286,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1315,7 +1299,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1339,7 +1323,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1389,7 +1373,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-5-2-room",
     "ten": "5.2 — Room ORM & ContentProvider",
     "nguon": "Mobile Programming · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1431,7 +1415,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-4-1-storage",
     "ten": "4.1 — Lưu dữ liệu: AsyncStorage, SQLite & Firebase",
     "nguon": "Multiplatform Mobile App Development · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -1489,7 +1473,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-4-1-storage",
     "ten": "4.1 — Lưu dữ liệu: AsyncStorage, SQLite & Firebase",
     "nguon": "Multiplatform Mobile App Development · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -1516,7 +1500,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-7-1-retrofit",
     "ten": "7.1 — Gọi REST API bằng Retrofit",
     "nguon": "Mobile Programming · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1543,7 +1527,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-8-1-architecture",
     "ten": "8.1 — MVC vs MVP vs MVVM + đồ án nhóm",
     "nguon": "Mobile Programming · Chương 8",
-    "kieu": "lab",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1572,7 +1556,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-2-java",
     "ten": "4.2 — Java: Thread, ExecutorService, CompletableFuture, parallelStream, virtual thread",
     "nguon": "Operating Systems for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1610,7 +1594,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-7-1-retrofit",
     "ten": "7.1 — Gọi REST API bằng Retrofit",
     "nguon": "Mobile Programming · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1631,7 +1615,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-7-1-retrofit",
     "ten": "7.1 — Gọi REST API bằng Retrofit",
     "nguon": "Mobile Programming · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    },
@@ -1650,7 +1634,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1661,7 +1645,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-4-2-notifications",
     "ten": "4.2 — Push notification",
     "nguon": "Multiplatform Mobile App Development · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -1682,7 +1666,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-4-2-notifications",
     "ten": "4.2 — Push notification",
     "nguon": "Multiplatform Mobile App Development · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    }
@@ -1703,7 +1687,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1733,7 +1717,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-6-2-fragments",
     "ten": "6.2 — Fragment, maps & broadcast receiver",
     "nguon": "Mobile Programming · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1782,7 +1766,7 @@
     "href": "/courses/software-development-project/learn?lessonSlug=swp391-5-3-unit-tests-junit",
     "ten": "5.3 — Unit test bằng JUnit 5 cho DAO và service (NetBeans, MySQL)",
     "nguon": "Software Development Project · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWP391"
    },
@@ -1790,7 +1774,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1846,7 +1830,7 @@
     "href": "/courses/software-development-project/learn?lessonSlug=swp391-5-3-unit-tests-junit",
     "ten": "5.3 — Unit test bằng JUnit 5 cho DAO và service (NetBeans, MySQL)",
     "nguon": "Software Development Project · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWP391"
    },
@@ -1854,7 +1838,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1878,7 +1862,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1891,7 +1875,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }
@@ -1904,7 +1888,7 @@
     "href": "/courses/mobile-programming/learn?lessonSlug=prm392-10-1-advanced",
     "ten": "10.1 — Kotlin, Jetpack Compose & phát hành Google Play ★",
     "nguon": "Mobile Programming · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "quiz",
     "academy": true,
     "ma": "PRM392"
    }

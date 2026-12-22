@@ -12,7 +12,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-0-2-go-dia-chi",
     "ten": "0.2 — Chuyện gì xảy ra khi bạn gõ một địa chỉ rồi Enter",
     "nguon": "Networking for Developers · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=ip-journey",
@@ -47,25 +47,25 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-2-http-methods",
     "ten": "6.2 — HTTP method: request định làm gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-3-status-codes",
     "ten": "6.3 — Mã trạng thái: máy chủ trả lời gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-2-http2",
     "ten": "7.2 — HTTP/2: ghép kênh, HPACK và vì sao server push bị bỏ",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-3-http3",
     "ten": "7.3 — HTTP/3 trên QUIC",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -88,7 +88,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/domains-dns-tls",
@@ -122,19 +122,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-3-ttl-cache",
     "ten": "3.3 — TTL, cache và vì sao đổi DNS lại chậm",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/domains-dns-tls",
@@ -163,13 +163,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-0-2-go-dia-chi",
     "ten": "0.2 — Chuyện gì xảy ra khi bạn gõ một địa chỉ rồi Enter",
     "nguon": "Networking for Developers · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events",
     "ten": "4.5 — DOM và sự kiện: làm trang tương tác",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop",
@@ -204,7 +204,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-1-bon-buoc",
     "ten": "0.1 — Bốn bước, và bốn kiểu hỏng",
     "nguon": "Deploy lên VPS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-20-1-build-vs-start",
@@ -250,7 +250,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-20-2-env-next-public",
     "ten": "20.2 — Biến môi trường và bẫy NEXT_PUBLIC",
     "nguon": "Next.js: The React Framework · Chương 20",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -261,13 +261,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
     "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-4-cdn-tep-tinh",
@@ -351,7 +351,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events",
     "ten": "4.5 — DOM và sự kiện: làm trang tương tác",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop",
@@ -386,7 +386,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-2-2-text-links-images",
     "ten": "2.2 — Chữ, liên kết và ảnh",
     "nguon": "Nền tảng Lập trình Web · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-html",
@@ -411,7 +411,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html",
     "ten": "2.3 — HTML ngữ nghĩa: ý nghĩa trước trang trí",
     "nguon": "Nền tảng Lập trình Web · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-html",
@@ -430,7 +430,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-2-4-forms",
     "ten": "2.4 — Biểu mẫu: cách web nhận dữ liệu",
     "nguon": "Nền tảng Lập trình Web · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-html-form",
@@ -447,6 +447,12 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "WED201c"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-3-2-react-hook-form",
+    "ten": "3.2 — React Hook Form + Zod: register, một schema cho luật và kiểu, và các mode kiểm",
+    "nguon": "React · Chương 3",
+    "kieu": "video"
    }
   ]
  },
@@ -457,7 +463,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-2-5-tables-media-a11y",
     "ten": "2.5 — Bảng, media và khả năng tiếp cận",
     "nguon": "Nền tảng Lập trình Web · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-8-4-a11y",
@@ -482,7 +488,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-3-seo",
     "ten": "17.3 — SEO: được máy tìm kiếm tìm thấy",
     "nguon": "Next.js: The React Framework · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -505,7 +511,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model",
     "ten": "3.2 — Mô hình hộp: mọi phần tử là một cái hộp",
     "nguon": "Nền tảng Lập trình Web · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-cascade",
@@ -530,13 +536,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox",
     "ten": "3.3 — Flexbox: bố cục một chiều",
     "nguon": "Nền tảng Lập trình Web · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid",
     "ten": "3.4 — CSS Grid: bố cục hai chiều",
     "nguon": "Nền tảng Lập trình Web · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-flexbox-grid",
@@ -561,7 +567,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive",
     "ten": "3.5 — Thiết kế responsive: một trang, mọi màn hình",
     "nguon": "Nền tảng Lập trình Web · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-responsive",
@@ -575,7 +581,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes",
     "ten": "3.5b — Wireframe cho lập trình viên: vẽ trang trước khi code",
     "nguon": "Nền tảng Lập trình Web · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -603,7 +609,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects",
     "ten": "4.4 — Mảng và object: dữ liệu thật",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-11-1-closure",
@@ -615,7 +621,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/javascript",
@@ -632,7 +638,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events",
     "ten": "4.5 — DOM và sự kiện: làm trang tương tác",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-dom",
@@ -665,19 +671,19 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-2-promises",
     "ten": "5.2 — Promise: giá trị đến sau",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await",
     "ten": "5.3 — async/await: mã bất đồng bộ đọc từ trên xuống",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-4-fetch-apis",
     "ten": "5.4 — fetch: lấy dữ liệu từ API",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-6-1-fetch",
@@ -704,13 +710,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-3-git",
     "ten": "1.3 — Git: cỗ máy thời gian cho mã của bạn",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-1-nhanh-la-gi",
@@ -722,7 +728,7 @@
     "href": "/courses/git/learn?lessonSlug=git-3-4-rebase-vs-merge",
     "ten": "3.4 — Rebase vs merge: phát lại thay vì nhập vào",
     "nguon": "Git & GitHub · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=git-flow",
@@ -739,7 +745,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
@@ -751,19 +757,19 @@
     "href": "/courses/git/learn?lessonSlug=git-11-1-issue-projects-gh",
     "ten": "11.1 — Issue, Projects & CLI gh",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "video"
+    "kieu": "lab"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
     "ten": "11.2 — GitHub Actions: CI từ số 0",
     "nguon": "Git & GitHub · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
     "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
     "nguon": "Git & GitHub · Chương 15",
-    "kieu": "video"
+    "kieu": "lab"
    }
   ]
  },
@@ -808,13 +814,13 @@
     "href": "/courses/git/learn?lessonSlug=git-1-2-commit-la-gi",
     "ten": "1.2 — Một commit thật sự là gì: ảnh chụp, mã băm & commit cha",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-3-git",
     "ten": "1.3 — Git: cỗ máy thời gian cho mã của bạn",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -825,19 +831,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-semver",
@@ -944,7 +950,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-5-full-stack-picture",
     "ten": "10.5 — Bức tranh full-stack, và điều tiếp theo",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/react",
@@ -975,13 +981,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-2-tailwind-nen-tang",
     "ten": "13.2 — Nền tảng Tailwind: utility, responsive, trạng thái",
     "nguon": "Next.js: The React Framework · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/tailwind-css/learn?lessonSlug=tw-0-1-trinh-sinh",
     "ten": "0.1 — Tailwind là một trình SINH, không phải một thư viện",
     "nguon": "Tailwind CSS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/tailwind-css",
@@ -1008,7 +1014,7 @@
     "href": "/courses/tailwind-css/learn?lessonSlug=tw-0-3-bon-bo-phan",
     "ten": "0.3 — Bốn bộ phận chuyển động, và cái nào hay hỏng",
     "nguon": "Tailwind CSS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1058,7 +1064,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-5-scale-va-bay-mau",
     "ten": "13.5 — Style ở quy mô lớn, và bẫy chữ đen trên nền đen",
     "nguon": "Next.js: The React Framework · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1094,7 +1100,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-2-vscode",
     "ten": "1.2 — VS Code: xưởng làm việc của bạn",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab1-static-analysis",
@@ -1113,7 +1119,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-2-vscode",
     "ten": "1.2 — VS Code: xưởng làm việc của bạn",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1170,7 +1176,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-15-3-isolated-modules",
     "ten": "15.3 — Tách kiểm kiểu khỏi transpile",
     "nguon": "TypeScript · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1181,7 +1187,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-15-3-isolated-modules",
     "ten": "15.3 — Tách kiểm kiểu khỏi transpile",
     "nguon": "TypeScript · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1204,7 +1210,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1221,7 +1227,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-5-5-es-modules",
     "ten": "5.5 — ES module: tách mã thành nhiều tệp",
     "nguon": "Nền tảng Lập trình Web · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1254,13 +1260,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-9-2-xss-va-sanitize",
     "ten": "9.2 — XSS: từ ghi chú của người lạ tới phiên đăng nhập của bạn",
     "nguon": "Node.js · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-4-5-cat-token-o-dau",
     "ten": "4.5 — Cất token ở đâu trong trình duyệt",
     "nguon": "Authentication · Chương 4",
     "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Bảo mật web là gì, và vì sao lập trình viên nào cũng phải biết",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "bai-doc"
    },
    {
     "href": "/courses/maw301-modern-web-application-security/learn?lessonSlug=maw301-quiz-3",
@@ -1279,18 +1291,24 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-5-https-cors",
     "ten": "7.5 — HTTPS và CORS",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-6-4-cors",
     "ten": "6.4 — CORS, CSRF và trình duyệt: đo trong Chromium thật",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-4-header-quan-trong",
     "ten": "7.4 — Các header đổi hành vi: cache, nén, CORS, bảo mật",
     "nguon": "Networking for Developers · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-5-2-cors",
+    "ten": "5.2 — Cấu hình CORS sai",
+    "nguon": "Web Security · Chương 5",
     "kieu": "bai-doc"
    }
   ]
@@ -1302,13 +1320,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-5-https-cors",
     "ten": "7.5 — HTTPS và CORS",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi",
     "ten": "6.3 — Chứng chỉ, chuỗi tin cậy và CA",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-5-lab-tls-labflow",
@@ -1325,7 +1343,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-4-header-quan-trong",
     "ten": "7.4 — Các header đổi hành vi: cache, nén, CORS, bảo mật",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -1343,7 +1361,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-6-3-owasp-api",
     "ten": "6.3 — OWASP API Security Top 10 (2023) trên LabFlow, thành bộ kiểm tự động",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1354,19 +1372,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-cache",
     "ten": "9.1 — Cache HTTP cho API: Cache-Control, ETag và 304",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-4-header-quan-trong",
     "ten": "7.4 — Các header đổi hành vi: cache, nén, CORS, bảo mật",
     "nguon": "Networking for Developers · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-3-nginx-nuot-header",
     "ten": "8.3 — Khi proxy ghi đè header cache của bạn",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-4-cdn-tep-tinh",
@@ -1402,7 +1420,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-0-1-kim-tu-thap",
     "ten": "0.2 — Kim tự tháp test (và chiếc cúp), đo thật trên LabFlow Lite",
     "nguon": "Testing · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-9-1-testing-library",
+    "ten": "9.1 — Testing Library căn bản: hỏi theo vai trò, user-event, jest-dom",
+    "nguon": "React · Chương 9",
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-1-vi-sao-test",
@@ -1431,7 +1455,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-2-unit-test-vitest",
     "ten": "19.2 — Unit test với Vitest",
     "nguon": "Next.js: The React Framework · Chương 19",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-0-2-cai-dat",
@@ -1443,7 +1467,7 @@
     "href": "/courses/testing/learn?lessonSlug=tst-1-1-cau-truc",
     "ten": "1.1 — Giải phẫu một test: chuẩn bị, hành động, khẳng định",
     "nguon": "Testing · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1454,7 +1478,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-a2-1-testing",
     "ten": "A2.1 — Jest & React Testing Library",
     "nguon": "Front-End Web Development with React · Nâng cao A2 — Kiểm thử React",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1462,13 +1486,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-3-1-phan-loai",
     "ten": "3.1 — Stub, mock, spy, fake: mỗi loại là gì",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-3-3-qua-da",
     "ten": "3.3 — Khi mock làm test vô giá trị: một bug được cài, một thay đổi vô hại",
     "nguon": "Testing · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-9-1-testing-library",
@@ -1485,25 +1509,25 @@
     "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
     "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-19-4-playwright-e2e",
     "ten": "19.4 — Test end-to-end với Playwright",
     "nguon": "Next.js: The React Framework · Chương 19",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-3-on-dinh",
     "ten": "7.3 — Làm test e2e ổn định",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-4-da-trinh-duyet",
     "ten": "7.4 — Nhiều trình duyệt, thiết bị và kiểm tra hình ảnh",
     "nguon": "Testing · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
@@ -1536,13 +1560,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-2-cookies-sessions",
     "ten": "7.2 — Cookie và phiên",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-3-jwt",
     "ten": "7.3 — JWT: token tự chứng minh",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-15-1-nen-tang-auth",
@@ -1554,7 +1578,7 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce",
     "ten": "8.2 — Luồng authorization code kèm PKCE, từng bước một",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1618,7 +1642,7 @@
     "href": "/courses/typescript/learn?lessonSlug=typescript-9-2-strict-mode",
     "ten": "9.2 — Chế độ strict",
     "nguon": "TypeScript · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-9-5-ts-in-practice",
@@ -1657,13 +1681,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-2-tinh-vs-dong",
     "ten": "17.2 — Tĩnh vs động trong App Router",
     "nguon": "Next.js: The React Framework · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-qa3-1-chua-quiz",
     "ten": "Chữa quiz Nâng cao A3 (1/2): Next.js là gì, SSR, SEO, định tuyến theo tệp — 8 câu FE thật",
     "nguon": "Front-End Web Development with React · Nâng cao A3 — TypeScript & Next.js",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    }
@@ -1688,7 +1712,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-8-2-cac-file-quy-uoc",
     "ten": "8.2 — Các file quy ước: page, layout, loading, error",
     "nguon": "Next.js: The React Framework · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-9-1-mac-dinh-la-server-component",
@@ -1739,7 +1763,7 @@
     "href": "/courses/front-end-web-development-with-react/learn?lessonSlug=fer202-9-1-router",
     "ten": "9.1 — Route, tham số & link",
     "nguon": "Front-End Web Development with React · Chương 9",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "FER202"
    },
@@ -1760,7 +1784,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-10-4-streaming-suspense",
     "ten": "10.4 — Streaming: loading.tsx, Suspense và bẫy waterfall",
     "nguon": "Next.js: The React Framework · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-12-1-suspense-use",
@@ -1772,7 +1796,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-1-polling-sse",
     "ten": "9.1 — Polling, long polling và Server-Sent Events",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1783,7 +1807,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/graphql",
@@ -1819,25 +1843,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-2-websocket",
     "ten": "9.2 — WebSocket: nâng cấp, frame và nhịp tim",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-11-1-websocket-co-ban",
     "ten": "11.1 — Từ hỏi đi hỏi lại tới được báo: WebSocket",
     "nguon": "Node.js · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-3-realtime",
     "ten": "10.4 — API thời gian thực: polling, SSE hay WebSocket — chọn hợp đồng",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-11-2-ws-vs-socketio-rooms",
     "ten": "11.2 — ws hay Socket.IO: cái giá của sự tiện nghi",
     "nguon": "Node.js · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1848,13 +1872,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-1-polling-sse",
     "ten": "9.1 — Polling, long polling và Server-Sent Events",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-3-realtime",
     "ten": "10.4 — API thời gian thực: polling, SSE hay WebSocket — chọn hợp đồng",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1865,7 +1889,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-2-cookies-sessions",
     "ten": "7.2 — Cookie và phiên",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-4-5-cat-token-o-dau",
@@ -1907,7 +1931,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-5-core-web-vitals",
     "ten": "17.5 — Core Web Vitals: Google đo \"tốt\" thế nào",
     "nguon": "Next.js: The React Framework · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-18-1-do-truoc",
@@ -1936,7 +1960,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-5-core-web-vitals",
     "ten": "17.5 — Core Web Vitals: Google đo \"tốt\" thế nào",
     "nguon": "Next.js: The React Framework · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-8-0-slides",
@@ -2012,13 +2036,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-2-tinh-vs-dong",
     "ten": "17.2 — Tĩnh vs động trong App Router",
     "nguon": "Next.js: The React Framework · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-11-2-generate-static-params",
     "ten": "11.2 — generateStaticParams: dựng sẵn route động",
     "nguon": "Next.js: The React Framework · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2046,13 +2070,13 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-2-tinh-vs-dong",
     "ten": "17.2 — Tĩnh vs động trong App Router",
     "nguon": "Next.js: The React Framework · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-11-2-generate-static-params",
     "ten": "11.2 — generateStaticParams: dựng sẵn route động",
     "nguon": "Next.js: The React Framework · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-17-6-quiz",
@@ -2087,7 +2111,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-1-1-core-components",
     "ten": "1.1 — Component cốt lõi & màn hình đầu tiên",
     "nguon": "Multiplatform Mobile App Development · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -2095,7 +2119,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-1-2-styling-flexbox",
     "ten": "1.2 — Styling với StyleSheet & Flexbox",
     "nguon": "Multiplatform Mobile App Development · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -2103,7 +2127,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-2-1-navigation",
     "ten": "2.1 — React Navigation & app nhiều màn hình",
     "nguon": "Multiplatform Mobile App Development · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    },
@@ -2118,22 +2142,6 @@
  "Mobile & Desktop Apps › Flutter": {
   "body": "Flutter là bộ công cụ UI của Google dùng ngôn ngữ **Dart** để dựng app cho Android, iOS, web và desktop từ một codebase. Khác React Native (dùng view native), Flutter **tự vẽ từng pixel** bằng engine riêng, nên giao diện giống hệt nhau trên mọi nền tảng.\n\n### Vì sao cần biết\nFlutter được dùng rộng rãi cho app đa nền tảng, đặc biệt khi cần giao diện tùy biến nhiều và hiệu năng animation ổn định. Hot reload giúp thấy thay đổi gần như tức thì khi đang viết UI.\n\n### Ý chính\n- Mọi thứ là **widget**: chữ, nút, padding, cả màn hình. Giao diện là một cây widget mô tả trạng thái hiện tại (UI khai báo).\n- `StatelessWidget` không đổi sau khi dựng; `StatefulWidget` giữ state và gọi `setState` để dựng lại.\n- Bố cục bằng `Column`, `Row`, `Stack`, `Container`, `Padding`, `ListView`.\n- Dart có null-safety: biến chỉ nhận `null` khi kiểu có dấu `?`.\n- Cho state phức tạp dùng Provider, Riverpod hoặc Bloc; gọi API thường dùng `http` hoặc `dio`.\n\n```dart\nclass Counter extends StatefulWidget {\n  const Counter({super.key});\n  @override\n  State<Counter> createState() => _CounterState();\n}\n\nclass _CounterState extends State<Counter> {\n  int n = 0;\n  @override\n  Widget build(BuildContext context) {\n    return Column(children: [\n      Text('Đã bấm $n lần'),\n      ElevatedButton(\n        onPressed: () => setState(() => n++),\n        child: const Text('Bấm thử'),\n      ),\n    ]);\n  }\n}\n```\n\nTạo dự án: `flutter create ten_app`, chạy: `flutter run`.\n\n### Cho người học frontend web\nBạn cần học thêm Dart (khá giống Java/TypeScript) và cách tư duy bằng widget thay vì HTML/CSS. Đổi lại, bạn không phải lo khác biệt hiển thị giữa các trình duyệt hay hệ điều hành.\n\n### Lỗi hay gặp\n- Gọi `setState` sau khi widget đã bị hủy (đã rời màn hình) → lỗi; kiểm tra `mounted`.\n- Lồng `ListView` trong `Column` mà không giới hạn chiều cao → lỗi layout \"unbounded height\".\n- Dựng lại cả cây widget không cần thiết; tách widget nhỏ và dùng `const`.",
   "lessons": [
-   {
-    "href": "/courses/prm393-mobile-programming/learn?lessonSlug=prm393-0-1-overview",
-    "ten": "Tổng quan: Di động với Flutter",
-    "nguon": "Mobile Programming · Course introduction",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRM393"
-   },
-   {
-    "href": "/courses/prm393-mobile-programming/learn?lessonSlug=prm393-1-1-dart-widgets",
-    "ten": "1.1 — Dart & cây widget",
-    "nguon": "Mobile Programming · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRM393"
-   },
    {
     "href": "/courses/restaurant-reservation-app/learn?lessonSlug=int608-flutter-client",
     "ten": "5.1 — Widget, state, lưu trữ an toàn & luồng đặt bàn",
@@ -2183,14 +2191,6 @@
     "kieu": "video",
     "academy": true,
     "ma": "MMA301"
-   },
-   {
-    "href": "/courses/prm393-mobile-programming/learn?lessonSlug=prm393-0-1-overview",
-    "ten": "Tổng quan: Di động với Flutter",
-    "nguon": "Mobile Programming · Course introduction",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRM393"
    },
    {
     "href": "/courses/restaurant-reservation-app/learn?lessonSlug=int608-tech-stack",
@@ -2256,7 +2256,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-5-full-stack-picture",
     "ten": "10.5 — Bức tranh full-stack, và điều tiếp theo",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-0-1-gioi-thieu",
@@ -2276,18 +2276,10 @@
   "body": "AI-assisted coding là dùng công cụ như Copilot, Cursor hay Claude Code để gợi ý, sinh và sửa mã. Nó đẩy nhanh việc lặp lại (component mẫu, test, chuyển đổi định dạng), nhưng bạn vẫn chịu trách nhiệm về đúng sai, bảo mật và trải nghiệm người dùng của mã cuối cùng.\n\n### Vì sao cần biết\nNgười hiểu nền tảng (HTML, CSS, JS, React, a11y) dùng AI nhanh gấp nhiều lần, vì biết hỏi đúng và nhìn ra chỗ sai. Người không hiểu thì chỉ nhận về mã trông hợp lý nhưng hỏng ngầm.\n\n### Ý chính\n- Giao việc nhỏ, rõ: mục tiêu, phiên bản framework, ràng buộc (TypeScript, Tailwind, không thêm thư viện), cách kiểm tra.\n- Cung cấp ngữ cảnh đúng: file liên quan, lỗi đầy đủ, hành vi mong đợi.\n- **Luôn đọc và chạy** mã sinh ra; ưu tiên có test, lint, type-check làm lưới an toàn.\n- Dùng AI để giải thích mã lạ, viết test, đổi tên, sinh dữ liệu mẫu, viết tài liệu.\n\n### Những thứ AI hay làm sai ở frontend\n- Dùng API cũ hoặc không tồn tại (hook, prop, gói bịa tên); kiểm tra tài liệu chính thức.\n- Bỏ qua khả năng truy cập (nhãn form, tương phản, điều khiển bằng bàn phím).\n- Mở lỗ bảo mật: `dangerouslySetInnerHTML` với dữ liệu người dùng, khóa API đặt ở client.\n- Giải quyết bề mặt: `useEffect` thừa, state trùng lặp, component quá lớn.\n\n### Lỗi hay gặp\n- Dán nguyên mã bí mật, token hoặc dữ liệu khách hàng vào prompt.\n- Chấp nhận thay đổi lớn một lần; hãy yêu cầu từng bước nhỏ và commit thường xuyên để dễ hoàn tác.\n- Phụ thuộc đến mức không còn hiểu code của chính mình.",
   "lessons": [
    {
-    "href": "/courses/swe202c-introduction-to-software-engineering/learn?lessonSlug=swe202c-1-2-genai",
-    "ten": "M1.2 — Generative AI xuyên SDLC",
-    "nguon": "Introduction to Software Engineering · Module 1 — SDLC & GenAI",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "SWE202c"
-   },
-   {
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-ai-prompt",
     "ten": "10.1 — Prompt engineering cho công việc Java web",
     "nguon": "Java Web Application Development · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRJ301"
    }
@@ -2300,7 +2292,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-5-1-gemini-ai",
     "ten": "5.1 — Tích hợp Gemini AI",
     "nguon": "Multiplatform Mobile App Development · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    }
@@ -2319,13 +2311,13 @@
     "href": "/courses/git/learn?lessonSlug=git-6-2-review",
     "ten": "6.2 — Review: cho và nhận phản hồi",
     "nguon": "Git & GitHub · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-10-3-review",
     "ten": "10.3 — Review test trong pull request",
     "nguon": "Testing · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2366,7 +2358,7 @@
     "href": "/courses/multiplatform-mobile-app-development/learn?lessonSlug=mma301-5-1-gemini-ai",
     "ten": "5.1 — Tích hợp Gemini AI",
     "nguon": "Multiplatform Mobile App Development · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "MMA301"
    }
@@ -2379,13 +2371,13 @@
     "href": "/courses/testing/learn?lessonSlug=tst-10-2-code-cu",
     "ten": "10.2 — Thêm test cho code cũ chưa có test",
     "nguon": "Testing · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/testing/learn?lessonSlug=tst-10-1-tdd",
     "ten": "10.1 — TDD trong thực tế: đỏ, xanh, refactor",
     "nguon": "Testing · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-1-4-chia-nho",
@@ -2422,7 +2414,7 @@
     "href": "/courses/java-web-application-development/learn?lessonSlug=prj301-ai-prompt",
     "ten": "10.1 — Prompt engineering cho công việc Java web",
     "nguon": "Java Web Application Development · Chương 10",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "PRJ301"
    }
@@ -2473,14 +2465,6 @@
     "kieu": "video",
     "academy": true,
     "ma": "MMA301"
-   },
-   {
-    "href": "/courses/prm393-mobile-programming/learn?lessonSlug=prm393-0-1-overview",
-    "ten": "Tổng quan: Di động với Flutter",
-    "nguon": "Mobile Programming · Course introduction",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRM393"
    }
   ]
  }

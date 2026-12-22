@@ -316,7 +316,7 @@ const SLOT_10: Lesson = {
         { q: 'A：{週末|しゅうまつ}、{映画|えいが}を{見|み}に{行|い}きませんか。 B：すみません。{週末|しゅうまつ}は（　）……。', options: ['ちょっと', 'いいですね', 'ぜひ', 'だいじょうぶです'], correct: 0, why: 'Từ chối khéo: **～は ちょっと…**. いいですね/ぜひ là nhận lời.' },
         { q: 'アルバイト（　）ありますから、{行|い}けません。', options: ['を', 'が', 'に', 'で'], correct: 1, why: 'あります đi với **が**: アルバイト**が**あります (ポイント 50).' },
         { q: '「ごはんを {食|た}べに（　）。」(rủ lịch sự)', options: ['いきますか', 'いきませんか', 'いきました', 'いきません'], correct: 1, why: 'Rủ = **いきませんか**. いきますか chỉ hỏi "bạn có đi không" (hỏi thông tin).' },
-        { q: '{勉強|べんきょう}します → rủ cùng làm:', options: ['べんきょうましょう', 'べんきょうしましょう', 'べんきょうしますましょう', 'べんきょうをましょう'], correct: 1, why: 'します → **しましょう** (slide của cô in thiếu し — đừng chép theo).' },
+        { q: '{勉強|べんきょう}します → rủ cùng làm:', options: ['べんきょうましょう', 'べんきょうしましょう', 'べんきょうしますましょう', 'べんきょうをましょう'], correct: 1, why: 'します → **しましょう** (slide của môn in thiếu し — đừng chép theo).' },
         { q: '「また（　）。」(Hẹn lần sau nhé)', options: ['こんど', 'こんばん', 'こんげつ', 'こんしゅう'], correct: 0, why: '**また こんど** = để dịp khác. Cố định, không đổi.' },
         { q: 'Câu nào là từ chối lịch sự?', options: ['いいえ、いきません。', 'いやです。', 'すみません。ちょっと……。', 'いきましょう。'], correct: 2, why: 'Chỉ câu 3 có xin lỗi + bỏ lửng đúng kiểu Nhật.' },
         { q: '「カラオケ」の{意味|いみ}は？', options: ['Hát karaoke', 'Bản đồ', 'Vé', 'Đồ bơi'], correct: 0, why: 'カラオケ = karaoke. ちず = bản đồ, チケット = vé, みずぎ = đồ bơi.' },
@@ -372,7 +372,7 @@ const SLOT_11: Lesson = {
     { t: 'h', text: 'Phần 1 — Test 1 (Bài 4+5): nên ôn gì cho kỳ thi 20%' },
     {
       t: 'note',
-      title: 'Bài kiểm tra 1 thường có (dạng của cô)',
+      title: 'Bài kiểm tra 1 thường có (dạng của môn)',
       items: [
         '**I. Từ vựng**: chọn từ hợp với câu (từ Bài 4–5: tính từ い/な, ăn uống, thời gian).',
         '**II. Chữ Hán** Bài 4–5: đọc hiragana chữ Hán trần (見 食 行 買 飲 休 物 週 先 午 毎 …).',
@@ -471,7 +471,7 @@ const SLOT_11: Lesson = {
     { t: 'h', text: 'チャレンジ 4 — びじゅつかんの チケットが ２まい あります  ·  ポイント 52' },
     {
       t: 'p',
-      text: 'Slide: **びじゅつかんの チケットが ２まい あります。** Khung "TRỢ SỐ TỪ 助数詞" của cô: **đi với số từ để xác định CHỦNG LOẠI của đối tượng**. Hai trợ số từ trong buổi này: **～つ** (đồ vật nói chung) và **～枚** (đồ vật mỏng, phẳng).',
+      text: 'Slide: **びじゅつかんの チケットが ２まい あります。** Khung "TRỢ SỐ TỪ 助数詞" của môn: **đi với số từ để xác định CHỦNG LOẠI của đối tượng**. Hai trợ số từ trong buổi này: **～つ** (đồ vật nói chung) và **～枚** (đồ vật mỏng, phẳng).',
     },
     {
       t: 'table',
@@ -535,7 +535,7 @@ const SLOT_11: Lesson = {
     { t: 'h', text: 'Slide "Dịch 5 câu" (cuối buổi) — đáp án mẫu' },
     {
       t: 'table',
-      caption: 'Năm câu cô cho dịch sang tiếng Nhật (đáp án do mình soạn — slide không in đáp án)',
+      caption: 'Năm câu cô cho dịch sang tiếng Nhật (đáp án soạn thêm, slide không in)',
       head: ['Tiếng Việt', 'Tiếng Nhật', 'Romaji'],
       rows: [
         ['1. Tôi đã mua 2 áo sơ mi đắt tiền.', '{高|たか}い シャツを ２まい かいました。', 'Takai shatsu o nimai kaimashita.'],
@@ -601,7 +601,7 @@ const SLOT_12: Lesson = {
   id: 'slot-12-l6-2-docchi',
   kind: 'grammar',
   title: 'Slot 12 — Bài 6.2「どちらがいいですか」: nhất · hơn · hỏi chọn 1 trong 2',
-  goal: 'Nói và hỏi so sánh đúng 3 mẫu của cô: N1で N2が いちばん A / N1と N2と どちらが A — N(の ほう)が A / N1は N2より A (ポイント 53–56).',
+  goal: 'Nói và hỏi so sánh đúng 3 mẫu của môn: N1で N2が いちばん A / N1と N2と どちらが A — N(の ほう)が A / N1は N2より A (ポイント 53–56).',
   minutes: 60,
   blocks: [
     {
@@ -1175,7 +1175,7 @@ const SLOT_14: Lesson = {
   id: 'slot-14-kanji6-on-l6-chua-b6',
   kind: 'review',
   title: 'Slot 14 — Chữ Hán bài 6 (15 chữ) · ôn tập Bài 6 · chữa bài tập Bài 6',
-  goal: 'Đọc đúng 15 chữ Hán bài 6 trên slide cùng từ ghép của cô, nhớ lại cả 13 ポイント của Bài 6 bằng bảng ôn một trang, và biết cô chữa bài tập bài 6 theo kiểu gì.',
+  goal: 'Đọc đúng 15 chữ Hán bài 6 trên slide cùng từ ghép của môn, nhớ lại cả 13 ポイント của Bài 6 bằng bảng ôn một trang, và biết cô chữa bài tập bài 6 theo kiểu gì.',
   minutes: 55,
   blocks: [
     {
@@ -1379,7 +1379,7 @@ const SLOT_15: Lesson = {
   id: 'slot-15-on-kanji6-l7-1',
   kind: 'grammar',
   title: 'Slot 15 — Ôn chữ Hán bài 6 · Bài 7.1「道がわかりません」: vị trí, あります/います, hỏi đường',
-  goal: 'Nói và hỏi vị trí đúng mẫu của cô: N1は N2に あります／います · N1に N2が あります／います + từ chỉ vị trí (ポイント 61–62).',
+  goal: 'Nói và hỏi vị trí đúng mẫu của môn: N1は N2に あります／います · N1に N2が あります／います + từ chỉ vị trí (ポイント 61–62).',
   minutes: 55,
   blocks: [
     {
@@ -1534,7 +1534,7 @@ const SLOT_15: Lesson = {
     { t: 'h', text: 'チャレンジ 2 — 「コンビニの 前に います」  ·  ポイント 61 (người / con vật)' },
     {
       t: 'p',
-      text: 'Slide: **A：どこに いますか。B：コンビニの まえに います。** Khung của cô: **(1) [Người/con vật] [có/tồn tại] [ở đâu] ～は ～に います** — "Trợ từ に: chỉ sự tồn tại ở đâu đó của **người/con vật**". Người/con vật dùng **います**, đồ vật dùng **あります**.',
+      text: 'Slide: **A：どこに いますか。B：コンビニの まえに います。** Khung của môn: **(1) [Người/con vật] [có/tồn tại] [ở đâu] ～は ～に います** — "Trợ từ に: chỉ sự tồn tại ở đâu đó của **người/con vật**". Người/con vật dùng **います**, đồ vật dùng **あります**.',
     },
     {
       t: 'table',
@@ -1576,7 +1576,7 @@ const SLOT_15: Lesson = {
     { t: 'h', text: 'チャレンジ 3 — 「ちかくに こうえんが あります」  ·  ポイント 62' },
     {
       t: 'p',
-      text: 'Slide: **A：ちかくに なにが ありますか。B：ちかくに こうえんが あります。** Khung (2) của cô: **[ở đâu] [có/tồn tại] [ai/cái gì] — ～に ～が あります／います** — "Trợ từ に: chỉ sự tồn tại ở đâu đó của người hay đồ vật". Khác チャレンジ 1: ở đây cái **đang hỏi** là **"có gì?"** nên dùng **が**; cái đã biết dùng **は**.',
+      text: 'Slide: **A：ちかくに なにが ありますか。B：ちかくに こうえんが あります。** Khung (2) của môn: **[ở đâu] [có/tồn tại] [ai/cái gì] — ～に ～が あります／います** — "Trợ từ に: chỉ sự tồn tại ở đâu đó của người hay đồ vật". Khác チャレンジ 1: ở đây cái **đang hỏi** là **"có gì?"** nên dùng **が**; cái đã biết dùng **は**.',
     },
     {
       t: 'table',
@@ -1743,7 +1743,7 @@ const SLOT_16: Lesson = {
     },
     {
       t: 'table',
-      caption: 'Ba nhóm động từ (đúng như khung của cô)',
+      caption: 'Ba nhóm động từ (đúng như khung của môn)',
       head: ['Nhóm', 'Dạng nhận biết', 'Ví dụ trên slide', 'Gốc (bỏ ます)'],
       rows: [
         ['**I**', '**V[i] ます** — trước ます là âm hàng い', 'あらいます · おきます (置きます) · かします · もちます · かきます · あそびます', 'あらい · おき · かし · もち · かき · あそび'],
@@ -2741,15 +2741,15 @@ const SLOT_19: Lesson = {
 const BT_B67: Lesson = {
   id: 'bt-tu-vung-ngu-phap-b6-7',
   kind: 'homework',
-  title: 'BT từ vựng & ngữ pháp Bài 6–7 — đáp án + giải thích (4 tệp BT của cô)',
-  goal: 'Làm lại đúng các đề trong thư mục BT của cô (BT Từ vựng 06, 07 · BT Ngữ pháp 06, 07), đối chiếu đáp án và hiểu vì sao đúng.',
+  title: 'BT từ vựng & ngữ pháp Bài 6–7 — đáp án + giải thích (4 tệp BT của môn)',
+  goal: 'Làm lại đúng các đề trong thư mục BT của môn (BT Từ vựng 06, 07 · BT Ngữ pháp 06, 07), đối chiếu đáp án và hiểu vì sao đúng.',
   minutes: 90,
   blocks: [
     {
       t: 'recap',
       title: 'Đọc trước khi làm',
       items: [
-        '4 tệp PDF của cô là **bản scan bài tập (không có đáp án in sẵn)**. **Toàn bộ đáp án dưới đây là TỰ GIẢI** — đối chiếu với từ vựng/ngữ pháp của chính các Slot (Slot 10–19) và các bài Bài 6, Bài 7 của khoá.',
+        '4 tệp PDF của môn là **bản scan bài tập (không có đáp án in sẵn)**. **Toàn bộ đáp án dưới đây là TỰ GIẢI** — đối chiếu với từ vựng/ngữ pháp của chính các Slot (Slot 10–19) và các bài Bài 6, Bài 7 của khoá.',
         'Câu nào **dựa vào hình** mà hình không đủ rõ để chắc 100% thì mình ghi **"(theo hình)"**; nếu nhiều đáp án đúng thì chấp nhận cách khác miễn đúng mẫu.',
         'Cách làm: che đáp án → tự làm trên giấy → mở xem → câu sai thì đọc lại **số ポイント** được ghi bên cạnh.',
         'Tổng: **Từ vựng Bài 6 (6 phần) · Từ vựng Bài 7 (5 phần) · Ngữ pháp Bài 6 (ポイントチェック 11 câu + 8 dạng bài + 練習) · Ngữ pháp Bài 7 (ポイントチェック 16 câu + 6 dạng bài + 練習 + hình công viên).**',
@@ -3397,7 +3397,7 @@ const TONG_HOP_B6: Lesson = {
   id: 'slide-tong-hop-b6',
   kind: 'review',
   title: 'Slide tổng hợp từ vựng & ngữ pháp Bài 6 (bộ slide cô dùng ôn thi) — đi đúng thứ tự slide',
-  goal: 'Có trong tay "bản tóm tắt thi" của Bài 6 đúng như bộ slide tổng hợp của cô: 3 phần (rủ · so sánh · hẹn), từ vựng gom theo phần, và những ví dụ riêng của bộ slide này.',
+  goal: 'Có trong tay "bản tóm tắt thi" của Bài 6 đúng như bộ slide tổng hợp của môn: 3 phần (rủ · so sánh · hẹn), từ vựng gom theo phần, và những ví dụ riêng của bộ slide này.',
   minutes: 40,
   blocks: [
     {
@@ -3531,7 +3531,7 @@ const TONG_HOP_B6: Lesson = {
       t: 'note',
       title: 'Lưu ý (きっぷ / チケット)',
       items: [
-        'Slide tổng hợp dùng **きっぷ** (vé tàu/xe) lẫn **チケット**: cả hai đều đếm bằng **まい**. Khi thi chọn **チケット** (từ trong danh sách của cô).',
+        'Slide tổng hợp dùng **きっぷ** (vé tàu/xe) lẫn **チケット**: cả hai đều đếm bằng **まい**. Khi thi chọn **チケット** (từ trong danh sách của môn).',
         'Hỏi số: **なんまい** (vật mỏng) · **いくつ** (vật chung). Ghi nhớ: 枚 **không đổi âm** (ichimai, nimai, sanmai…).',
       ],
     },
@@ -3688,7 +3688,7 @@ const TONG_HOP_B7: Lesson = {
   id: 'slide-tong-hop-b7',
   kind: 'review',
   title: 'Slide tổng hợp từ vựng & ngữ pháp Bài 7 (bộ slide cô dùng ôn thi) — đi đúng thứ tự slide',
-  goal: 'Có "bản tóm tắt thi" của Bài 7 đúng như bộ slide tổng hợp của cô: 3 phần (vị trí · chuẩn bị tiệc · vui tiệc), từ vựng gom theo phần và các ví dụ riêng của bộ này.',
+  goal: 'Có "bản tóm tắt thi" của Bài 7 đúng như bộ slide tổng hợp của môn: 3 phần (vị trí · chuẩn bị tiệc · vui tiệc), từ vựng gom theo phần và các ví dụ riêng của bộ này.',
   minutes: 45,
   blocks: [
     {
@@ -3900,7 +3900,7 @@ const TE_BT7: Lesson = {
   blocks: [
     {
       t: 'recap',
-      title: 'File bài tập của cô là gì',
+      title: 'File bài tập của môn là gì',
       items: [
         '"**Bài tập chia thể te bài 7**" (3 trang) là bảng 5 cột: **Số thứ tự · Bài · Động từ · Nhóm · Thể て**, gồm **49 động từ** lấy từ Bài 3 đến Bài 7. Hàng đầu **行きます · nhóm 1** được cô tô đỏ vì là **ngoại lệ**.',
         'Cô đã điền sẵn nhóm của vài hàng đầu (行きます 1, 帰ります 1, 飲みます 1, 食べます 2) làm mẫu — còn lại bạn tự điền. Đáp án đầy đủ ở bảng dưới (nhóm + て).',

@@ -84,6 +84,8 @@ export type CourseDef = {
   boTap?: { href: string; ten: string; mota: string }[];
   /** Mục lục các buổi. Buổi tải chậm: bài chỉ có metadata + `ready`, không có blocks. */
   days: Day[];
+  /** Buổi phụ (kho từ bổ sung…): có trong mục lục và lịch nhưng không tính vào "còn bao nhiêu bài" của lịch học. */
+  buoiPhu?: (d: Day) => boolean;
   /** Tóm tắt các buổi tải chậm, khoá theo `Day.n` (từ manifest.ts sinh tự động). */
   manifest?: CourseManifest;
   /**

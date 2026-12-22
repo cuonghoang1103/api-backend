@@ -560,7 +560,7 @@ const DOAN_CO: Record<number, Doan[]> = {
     },
     {
       ten: 'Nghỉ hè của tôi',
-      dang: 'Tháng trong năm: 〜から〜まで với tháng · đi đâu · làm gì (có từ ngoài bài như các đoạn ôn của cô).',
+      dang: 'Tháng trong năm: 〜から〜まで với tháng · đi đâu · làm gì (có từ ngoài bài như các đoạn ôn của môn).',
       cau: [
         ['{私|わたし} の がっこう の なつやすみ は {七月|しちがつ} から {九月|くがつ} まで です。', 'Kỳ nghỉ hè của trường tôi từ tháng 7 đến tháng 9.'],
         ['{七月|しちがつ} は くに へ かえります。 うみ で バーベキュー を します。', 'Tháng 7 tôi về nước. Tôi nướng thịt ngoài biển.'],
@@ -595,7 +595,7 @@ const DOAN_CO: Record<number, Doan[]> = {
     },
     {
       ten: 'Hoa — du học sinh',
-      dang: 'Kiểu "Bài đọc ôn thi nói cuối kỳ" của cô: có vài từ NGOÀI Bài 1–3 (ときどき, かぞく, せいかつ, たのしい) — gặp từ lạ vẫn đọc đều từng chữ.',
+      dang: 'Kiểu "Bài đọc ôn thi nói cuối kỳ" của môn: có vài từ NGOÀI Bài 1–3 (ときどき, かぞく, せいかつ, たのしい) — gặp từ lạ vẫn đọc đều từng chữ.',
       cau: [
         ['{私|わたし} は ^ホア です。 {四月|しがつ} から {日本|にほん} の {日本語学校|にほんごがっこう} の がくせい です。', 'Tôi là Hoa. Từ tháng 4 tôi là học sinh trường tiếng Nhật ở Nhật.'],
         ['まいにち ごぜん くじ から ごご さんじ まで べんきょう します。', 'Hằng ngày tôi học từ 9 giờ sáng đến 3 giờ chiều.'],
@@ -618,14 +618,14 @@ function docToCo(n: 1 | 2 | 3): Lesson {
   return {
     id: `co113-b${n}-doc-to-co`,
     kind: 'speaking',
-    title: `🎙️ Đọc to đúng khuôn đề của cô — Bài ${n}: ${ds.length} đoạn mới (4 chữ Hán gạch chân · 4 katakana · 70–80 hiragana)`,
+    title: `🎙️ Đọc to đúng khuôn đề của môn — Bài ${n}: ${ds.length} đoạn mới (4 chữ Hán gạch chân · 4 katakana · 70–80 hiragana)`,
     goal: `Đọc trôi chảy ${ds.length} đoạn 100–110 ký tự đúng khuôn phần READING, không sai từ chữ Hán nào trong phiếu "Ôn tập chữ Hán 113".`,
     minutes: 40,
     blocks: [
       RECAP('Mục này khác "Đọc to kiểu đề thi" sẵn có ở chỗ nào', [
-        'Từ gạch chân CHỈ lấy từ phiếu **"Ôn tập chữ Hán 113" của cô** — đúng những chữ giám thị được phép gạch chân.',
+        'Từ gạch chân CHỈ lấy từ phiếu **"Ôn tập chữ Hán 113" của môn** — đúng những chữ giám thị được phép gạch chân.',
         'Số liệu mỗi đoạn (4 từ Hán · 4 katakana · số chữ hiragana · tổng ký tự) do máy đếm từ chính câu chữ.',
-        n === 3 ? 'Đoạn cuối có vài từ ngoài bài như "Bài đọc ôn thi nói cuối kỳ" của cô — tập đọc đều khi gặp từ lạ.' : 'Đề thật có thể là đoạn kể HOẶC hội thoại A/B — bộ này có cả hai.',
+        n === 3 ? 'Đoạn cuối có vài từ ngoài bài như "Bài đọc ôn thi nói cuối kỳ" của môn — tập đọc đều khi gặp từ lạ.' : 'Đề thật có thể là đoạn kể HOẶC hội thoại A/B — bộ này có cả hai.',
       ]),
       ...THANG_READING,
       ...ds.flatMap((d, i) => khoiDoan(n, i + 1, d)),
@@ -852,7 +852,7 @@ function hanToCo(n: 1 | 2 | 3): Lesson {
   const ten = n === 1 ? 'tôi · tiếng Nhật · trường · học sinh · tuổi (〜才)' : n === 2 ? 'ngày trong tháng · trăm/nghìn/vạn · đếm người · tiền' : 'tháng · thứ · giờ · 何〜 · chữ đứng một mình';
   const blocks: Block[] = [
     RECAP(`Phần ${n}/3 của phiếu "Ôn tập chữ Hán 113" — ${ds.length} từ`, [
-      `Nhóm này: **${ten}**. Phiếu của cô không chia theo bài — web chia ra để học dần; gộp ba phần là đủ đúng từng từ trong phiếu (${n === 1 ? 'phần 私 … 二十一才, thêm 何才' : n === 2 ? 'phần 一日 … 二十四日, 三百 … 一万, 一人 … 四人, 円, お金' : 'phần 一月 … 五月, 月〜日曜日, 一時 … 八時, 何〜, 人 時間 年 月 木'}).`,
+      `Nhóm này: **${ten}**. Phiếu của môn không chia theo bài — web chia ra để học dần; gộp ba phần là đủ đúng từng từ trong phiếu (${n === 1 ? 'phần 私 … 二十一才, thêm 何才' : n === 2 ? 'phần 一日 … 二十四日, 三百 … 一万, 一人 … 四人, 円, お金' : 'phần 一月 … 五月, 月〜日曜日, 一時 … 八時, 何〜, 人 時間 年 月 木'}).`,
       'Thứ tự luyện: đọc bảng → chọn cách đọc → **gõ** cách đọc (không nhìn bảng) → chọn mặt chữ đúng → đọc câu không furigana → viết tay.',
       'Đề thi nói gạch chân 4 từ trong đúng danh sách này; đề trắc nghiệm hỏi đọc chữ Hán và chọn mặt chữ — sai một chữ là mất cả câu.',
     ]),
@@ -875,8 +875,8 @@ function hanToCo(n: 1 | 2 | 3): Lesson {
   return {
     id: `co113-b${n}-han-to-co`,
     kind: 'kanji',
-    title: `🈷️ Phiếu "Ôn tập chữ Hán 113" của cô — phần Bài ${n}: ${ds.map((h) => h.k).slice(0, 8).join(' ')}… (${ds.length} từ, đọc · gõ · chọn mặt chữ)`,
-    goal: `Đọc đúng, gõ đúng và nhận đúng mặt chữ của ${ds.length} từ phần Bài ${n} trong phiếu chữ Hán của cô — không còn sai ở các bẫy số đặc biệt.`,
+    title: `🈷️ Phiếu "Ôn tập chữ Hán 113" của môn — phần Bài ${n}: ${ds.map((h) => h.k).slice(0, 8).join(' ')}… (${ds.length} từ, đọc · gõ · chọn mặt chữ)`,
+    goal: `Đọc đúng, gõ đúng và nhận đúng mặt chữ của ${ds.length} từ phần Bài ${n} trong phiếu chữ Hán của môn — không còn sai ở các bẫy số đặc biệt.`,
     minutes: 35,
     blocks,
   };
@@ -1007,7 +1007,7 @@ function noiMau(n: 1 | 2 | 3): Lesson {
   return {
     id: `co113-b${n}-noi-mau`,
     kind: 'speaking',
-    title: `🗣️ Câu hỏi mẫu thi nói Lesson ${n} của cô — đủ ${ds.length} câu, trả lời mẫu + bẫy mất điểm + thi với AI`,
+    title: `🗣️ Câu hỏi mẫu thi nói Lesson ${n} của môn — đủ ${ds.length} câu, trả lời mẫu + bẫy mất điểm + thi với AI`,
     goal: `Trả lời trọn câu, đúng trợ từ cả ${ds.length} câu hỏi mẫu Lesson ${n} trong hướng dẫn thi nói, và ${tranh.length} câu hỏi theo tranh.`,
     minutes: 35,
     blocks: [
@@ -1044,11 +1044,11 @@ const DT = (q: string, ok: keyof typeof TRO, hint: string): FI => ({ q, answers:
 const ON_GIUA_KY: Lesson = {
   id: 'co113-b1-on-giua-ky',
   kind: 'review',
-  title: '📝 Ôn giữa kỳ JPD113 đúng dạng đề của cô — chào hỏi · trợ từ は/の/と/も/X · chữ Hán · số · dịch hai chiều',
+  title: '📝 Ôn giữa kỳ JPD113 đúng dạng đề của môn — chào hỏi · trợ từ は/の/と/も/X · chữ Hán · số · dịch hai chiều',
   goal: 'Làm quen đủ các dạng câu của bài ôn giữa kỳ (Bài 0–1) với câu hỏi mới: chọn câu chào đúng tình huống, điền trợ từ kể cả chỗ KHÔNG cần trợ từ, đọc và chọn mặt chữ Hán, đọc số, dịch Việt ⇄ Nhật.',
   minutes: 45,
   blocks: [
-    RECAP('Bài ôn giữa kỳ của cô có những dạng nào', [
+    RECAP('Bài ôn giữa kỳ của môn có những dạng nào', [
       '① Câu chào / câu nói trong lớp theo tình huống · ② trợ từ は・の・と・も và **X (không cần trợ từ)** · ③ đọc chữ Hán · ④ chọn mặt chữ (bẫy 学/字, 本/木, 日/目, 才/オ) · ⑤ đọc số tới hàng trăm nghìn · ⑥ dịch Việt → Nhật và Nhật → Việt.',
       'Câu hỏi dưới đây VIẾT MỚI theo đúng các dạng đó — không phải câu của đề.',
       'Làm hết một lượt rồi mới bấm kiểm tra; câu sai → mở bài được gợi ý ở cuối.',
@@ -1093,7 +1093,7 @@ const ON_GIUA_KY: Lesson = {
       DT('わたし（　）かいしゃいんじゃありません。', 'は', 'Chủ đề câu.'),
       DT('はじめまして。わたしは ホア（　）です。', 'X', 'Tên + です.'),
     ], 'は = chủ đề · の = của / thuộc · と = và (liệt kê) · も = cũng · X = không có trợ từ'),
-    MC('co113-b1-gk-nghe-nghiep', '③b Nghề nghiệp trong slide Slot 11 của cô (5 câu)', [
+    MC('co113-b1-gk-nghe-nghiep', '③b Nghề nghiệp trong slide Slot 11 của môn (5 câu)', [
       Q('"Bác sĩ" tiếng Nhật là:', 'いしゃ', 'きょうし | ぎんこういん | かいしゃいん', 'いしゃ = bác sĩ.'),
       Q('"Nhân viên ngân hàng" tiếng Nhật là:', 'ぎんこういん', 'ぎんこう | かいしゃいん | いしゃ', 'ぎんこう (ngân hàng) + いん (nhân viên).'),
       Q('Tự nói nghề của mình là giáo viên:', 'わたしは きょうしです。', 'わたしは せんせいです。 | わたしは いしゃです。 | わたしは がくせいです。', 'Nói nghề của MÌNH dùng きょうし; せんせい là từ gọi/kính trọng người khác.'),
@@ -1170,11 +1170,11 @@ const L = (who: string, voice: 'ja-nu' | 'ja-nam' | 'ja2-nu' | 'dan', text: stri
 const ON_CUOI_KY: Lesson = {
   id: 'co113-b3-on-cuoi-ky',
   kind: 'review',
-  title: '📝 Ôn cuối kỳ JPD113 đúng dạng đề của cô — trợ từ có X · từ để hỏi · đọc hiểu ①② · dịch · số tới 一億 · từ khác loại · sắp câu · nghe kiểu FE',
+  title: '📝 Ôn cuối kỳ JPD113 đúng dạng đề của môn — trợ từ có X · từ để hỏi · đọc hiểu ①② · dịch · số tới 一億 · từ khác loại · sắp câu · nghe kiểu FE',
   goal: 'Làm được mọi dạng câu trong bài ôn cuối kỳ Bài 1–3 và dạng đề FE theo slide Slot 30 (nghe 10–15 câu + trắc nghiệm có đọc hiểu) bằng câu hỏi mới.',
   minutes: 60,
   blocks: [
-    RECAP('Đề cuối kỳ theo slide Slot 30 của cô', [
+    RECAP('Đề cuối kỳ theo slide Slot 30 của môn', [
       '**Nghe** 10–15 phút, 10–15 câu, mỗi câu nghe **2 lần**: hỏi tuổi · nghề · quốc tịch · ngày sinh · **số điện thoại** · thứ · giờ phút; nghe số rồi chọn số đúng; nghe câu rồi chọn bản dịch đúng. Một nửa lấy trong sách Dekiru, một nửa bài ngoài.',
       '**Trắc nghiệm 50 phút**: từ vựng · ngữ pháp · chữ Hán 40–45 câu (1 điểm/câu) + **đọc hiểu 3–5 câu (3 điểm/câu)**.',
       'Qua môn: điểm cuối kỳ **≥ 4** và tổng môn **≥ 5**. Câu dưới đây viết mới theo đúng các dạng đó.',
@@ -1286,7 +1286,7 @@ const ON_CUOI_KY: Lesson = {
       { q: 'Gõ cách đọc **8.500** (yên):', answers: ['はっせんごひゃく', 'hassengohyaku', 'はっせんごひゃくえん', 'hassengohyakuen'], hint: '8.000 + 500.' },
       { q: 'Gõ cách đọc **300.000.000**:', answers: ['さんおく', 'san\'oku', 'sanoku'], hint: '3 ức.' },
     ]),
-    MC('co113-b3-ck-slide-co', '⑧b Chỗ có trong slide của cô mà dễ quên: 〜分まえ · ドル／ドン · カード · スマホ · ちがいます (8 câu)', [
+    MC('co113-b3-ck-slide-co', '⑧b Chỗ có trong slide của môn mà dễ quên: 〜分まえ · ドル／ドン · カード · スマホ · ちがいます (8 câu)', [
       Q('**8:50** nói kiểu "kém" là:', 'くじ じゅっぷん まえ', 'はちじ ごじゅっぷん まえ | くじ ごじゅっぷん | はちじ じゅっぷん まえ', '9 giờ kém 10 = くじ じゅっぷん まえ (cũng nói được はちじ ごじゅっぷん).'),
       Q('**しちじ ごふん まえ** là mấy giờ?', '6:55', '7:05 | 7:55 | 6:05', '7 giờ kém 5 = 6:55.'),
       Q('**じゅうにじ じゅうごふん まえ** là mấy giờ?', '11:45', '12:15 | 11:15 | 12:45', '12 giờ kém 15 = 11:45.'),
@@ -1389,11 +1389,11 @@ const ON_CUOI_KY: Lesson = {
 const SLOT_1_8: Lesson = {
   id: 'co113-b0-slot-1-8',
   kind: 'review',
-  title: '🔤 Slot 1–8 của cô — phần web còn thiếu: xin lỗi/xin phép · câu lệnh trong lớp · số tới いちおく · gõ tiếng Nhật trên máy tính',
+  title: '🔤 Slot 1–8 của môn — phần web còn thiếu: xin lỗi/xin phép · câu lệnh trong lớp · số tới いちおく · gõ tiếng Nhật trên máy tính',
   goal: 'Dùng đúng すみません／ごめんなさい／しつれいします／しつれいですが, hiểu mọi câu lệnh cô hay nói trong lớp, đọc số tới một trăm triệu và gõ được tiếng Nhật trên máy tính không sai ん, っ, を.',
   minutes: 35,
   blocks: [
-    RECAP('Slot 1–8 của cô dạy gì (bảng chữ + chào hỏi 1–4)', [
+    RECAP('Slot 1–8 của môn dạy gì (bảng chữ + chào hỏi 1–4)', [
       'Slot 1: giới thiệu môn, cách tính điểm, hiragana đầu · Slot 2: hiragana tiếp, âm đục/bán đục, chào hỏi 2 · Slot 3: âm ghép, **âm mũi ん**, chào hỏi 3, câu dùng trong lớp · Slot 4: trường âm, âm ngắt, **số đếm** · Slot 5: luyện hiragana, **gõ tiếng Nhật trên máy tính** · Slot 6–8: katakana (âm đục, trường âm ー, âm ngắt ッ, âm đặc biệt).',
       'Bảng chữ, âm đục, trường âm, âm ngắt đã có đủ ở các mục Bài 0 khác (nút ở cuối). Mục này chỉ bù **những thứ còn thiếu**.',
     ]),
@@ -1520,14 +1520,14 @@ const SLOT_THAT: [string, string, string][] = [
 const LO_TRINH_SLOT: Lesson = {
   id: 'co113-b0-lo-trinh-slot',
   kind: 'intro',
-  title: '🗺️ Học theo Slot 1–30 thật của cô (đối chiếu slide nhận 10/12/2026) — slot nào mở mục nào trên web + cách tính điểm + dạng đề cuối kỳ',
+  title: '🗺️ Lịch học theo từng buổi trên lớp (Slot 1–30): buổi nào mở mục nào, cách tính điểm, dạng đề cuối kỳ',
   goal: 'Biết slot nào trên lớp ứng với mục nào trên web, điểm môn tính thế nào và đề cuối kỳ gồm những phần gì — để chỉ cần học trên web vẫn đủ bài.',
   minutes: 15,
   blocks: [
     RECAP('Đọc trước', [
-      'Ngày 10/12/2026 đã có slide thật của cô (Slot 1–8, 10–14, 17–22, 24, 26–30). Bảng dưới ghép **từng slot** với mục trên web.',
-      'Các bộ "📽️ Slide 07–19" trên web là slide mình dựng theo đề cương, đánh số theo đề cương — nay đã ghi kèm **Slot thật của cô** ngay trong tên (vd "≈ Slot 10–11 của cô").',
-      'Mục có dấu **📌** là phần soạn THÊM sau khi đối chiếu tài liệu của cô: phiếu chữ Hán, đọc to đúng khuôn, câu hỏi mẫu thi nói, ôn giữa kỳ, ôn cuối kỳ.',
+      'Bảng dưới ghép **từng slot** với mục trên web.',
+      'Các bộ "📽️ Slide 07–19" trên web là slide dựng theo đề cương, đánh số theo đề cương — đã ghi kèm **số Slot trên lớp** ngay trong tên (vd "≈ Slot 10–11").',
+      'Mục có dấu **📌** là phần soạn THÊM sau khi đối chiếu tài liệu của môn: phiếu chữ Hán, đọc to đúng khuôn, câu hỏi mẫu thi nói, ôn giữa kỳ, ôn cuối kỳ.',
     ]),
     TABLE(['Đầu điểm (slide Slot 1)', 'Trọng số'], [
       ['Chuyên cần, tham gia giờ học', '10%'],
@@ -1539,7 +1539,7 @@ const LO_TRINH_SLOT: Lesson = {
       ['Nghe — 10–15 phút, 10–15 câu, nghe 2 lần', 'Nghe bài trong sách rồi trả lời (tuổi, nghề, quốc tịch, ngày sinh, số điện thoại, thứ, giờ phút) · nghe rồi chọn bản dịch đúng · nghe số rồi chọn số đúng. ½ từ sách Dekiru, ½ bài ngoài.'],
       ['Trắc nghiệm — 50 phút', 'Từ vựng, ngữ pháp, chữ Hán 40–45 câu (1 điểm/câu) + đọc hiểu 3–5 câu (3 điểm/câu).'],
       ['Thi nói (theo "Hướng dẫn ôn thi nói")', 'Reading 40 · Talking 55 · Presenting 5 — 5–7 phút/người.'],
-    ], 'Lưu ý: đề thử FE trên web (b3-thi-thu-113-*) dựng theo 14 đề FE cũ trong Phòng thi — 30 câu, 45 phút, không nghe. Slide Slot 30 của cô mô tả đề MỚI có nghe + đọc hiểu: ôn cả hai, ưu tiên mô tả của cô.'),
+    ], 'Lưu ý: đề thử FE trên web (b3-thi-thu-113-*) dựng theo 14 đề FE cũ trong Phòng thi — 30 câu, 45 phút, không nghe. Slide Slot 30 của môn mô tả đề MỚI có nghe + đọc hiểu: ôn cả hai, ưu tiên mô tả của môn.'),
     TABLE(['Slot', 'Cô dạy', 'Mở trên web'], SLOT_THAT),
     MO('Bài 0 — bảng chữ (Slot 1–9)', [
       ['b0-hiragana', 'Hiragana'], ['b0-katakana', 'Katakana'], ['b0-am-dac-biet', 'Âm đặc biệt'], ['co113-b0-slot-1-8', 'Phần Slot 1–8 còn thiếu'],

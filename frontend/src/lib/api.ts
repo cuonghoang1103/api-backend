@@ -489,19 +489,35 @@ export interface RoadmapNodeT {
   hasBody: boolean;
   /** Nhóm "chọn MỘT": các bước cùng khoá tính chung 1 bước. */
   nhomChon?: string | null;
+  /** Dữ liệu sơ đồ (22/12/2026, src/services/roadmap.soDo.ts). Tuỳ chọn: máy chủ cũ chưa trả. */
+  loaiBuoc?: 'hoc' | 'thuc-hanh' | 'kiem-tra' | 'du-an';
+  /** Phút ước tính. */
+  phut?: number;
+  batBuoc?: boolean;
+  /** ID các bước nên xong trước (cùng lộ trình, luôn đứng trước ⇒ không có vòng). */
+  canTruoc?: number[];
+  /** "Học xong làm được gì" — null thì dùng description. */
+  lamDuoc?: string | null;
 }
 export type RoadmapLessonKind = 'slide' | 'video' | 'bai-doc' | 'quiz' | 'lab' | 'mo-phong' | 'code-lab' | 'trang';
 export interface RoadmapLessonT { href: string; ten: string; nguon?: string; kieu: RoadmapLessonKind; academy?: boolean; ma?: string }
 export interface RoadmapNodeBodyT { id: number; body: string | null; lessons: RoadmapLessonT[] | null; resources: ResourceItemT[] | null }
-export interface RoadmapStageT { stage: number; stageLabel: string; nodes: RoadmapNodeT[]; }
+export interface RoadmapStageT { stage: number; stageLabel: string; /** Tên ngắn (≤ 28 ký tự) cho sơ đồ. */ tenNgan?: string; nodes: RoadmapNodeT[]; }
 export interface RoadmapListItemT {
   slug: string; title: string; type: string; description: string | null;
   icon: string | null; color: string | null; nodeCount: number;
   stageCount: number; linkedCount: number; bodyCount: number; doneCount: number;
+  /** Sơ đồ toàn cảnh: nhóm, slug lộ trình nên học trước, tổng phút ước tính của các bước bắt buộc. */
+  nhom?: RoadmapNhomT; truoc?: string[]; tongPhut?: number;
+  /** Ảnh bìa: `_bia` của content/roadmap-images/<slug>.json. */
+  bia?: unknown;
 }
+export type RoadmapNhomT = 'nen-tang' | 'nghe' | 'ky-nang' | 'di-lam' | 'san-pham';
 export interface RoadmapDetailT {
   slug: string; title: string; type: string; description: string | null; icon: string | null; color: string | null;
   stages: RoadmapStageT[]; doneNodeIds: number[]; total: number;
+  /** Hình minh hoạ: nguyên nội dung content/roadmap-images/<slug>.json. */
+  hinh?: Record<string, unknown>;
 }
 
 export const roadmapApi = {

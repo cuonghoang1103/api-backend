@@ -83,7 +83,8 @@ export function MucLucHocV2({
     const el = container.querySelector<HTMLElement>('[data-bai-dang-hoc="1"]');
     if (!el) return;
     daCuonBaiRef.current = currentLessonId;
-    container.scrollTop = Math.max(0, el.offsetTop - container.clientHeight / 3);
+    // KH-04: đo theo khung cuộn. `offsetTop` tính từ <ol> của CHƯƠNG (position: relative) nên bài ở chương 7 ra số rất nhỏ.
+    container.scrollTop += el.getBoundingClientRect().top - container.getBoundingClientRect().top - container.clientHeight / 3;
   }, [currentLessonId, expandedSections, khungCuonRef]);
 
   const nhanKieuBai = (kieu: LoaiBaiHocV2, thamKhao?: boolean): string => {

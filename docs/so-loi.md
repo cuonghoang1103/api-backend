@@ -40,6 +40,69 @@
 - **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
 - **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
 
+### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
+- **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
+- **Nguyên nhân:** test nạp `ielts/data.ts` ở tiến trình con; Node 22 (CI) qua tsx coi `.ts` là CommonJS nên `DAYS` nằm trong `default`, Node 26 trên Mac cho thẳng.
+- **Cách sửa:** `vo.test.ts › before` lấy `n.DAYS ? n : n.default`; chạy lại bằng Node 22.23 và Node 26 đều 14/14.
+- **Ảnh hưởng:** chỉ bộ kiểm trên GitHub, web không bị gì.
+- **Bài học:** kiểm trước khi đẩy phải chạy `npm test` bằng đúng Node 22 của dự án, không phải bản Node mặc định của máy.
+
+### 22/12/2026 — Web (ngoại ngữ, điện thoại) — thanh nhanh của trang bài bị thanh điều hướng web che (WEB-54)
+- **Triệu chứng:** dưới 640px, lúc mới mở và mỗi khi cuộn lên, thanh Mục lục / tốc độ / Hỏi nằm dưới thanh Trang chủ / Khoá học / Học tiếp; chỉ thấy khi cuộn xuống. Cuối trang còn dải trống khoảng 130px ngoài nền gỗ.
+- **Nguyên nhân:** `.duoi` trong `components/sach-hoc/vo/vo.module.css` là `sticky; bottom: 0`, không tính `--app-bottom-nav-h`; khoảng chừa cho thanh web nằm ở `.app-main`, ngoài nền của trang. Lúc soát dựng tĩnh, không có thanh web nên không thấy.
+- **Cách sửa:** thanh nhanh đứng trên thanh web, xuống đáy khi `html.chrome-hidden`; thanh nhạc đứng trên thanh nhanh, robot nổi nhường chỗ (trang bài có nút Hỏi riêng); trang có `data-nen-tran` tự chừa chỗ trong nền của mình (`ui-v2.css`).
+- **Ảnh hưởng:** trang bài tiếng Anh năm tập từ lượt sáu; tiếng Trung sửa trước khi lên web.
+- **Bài học:** mọi thứ dính đáy màn phải soát với thanh web thật, ở ba trạng thái: mới mở, cuộn xuống, cuộn lên.
+
+### 22/12/2026 — Web (tiếng Trung) — đáp án mất viền trái, nút cuối trang chìm vào nền tối (TRUNG2210)
+- **Triệu chứng:** đáp án đầu mỗi hàng không có cạnh trái; nền tối, nút "Phong cách học" cuối bài chữ đỏ đậm trên nâu đen.
+- **Nguyên nhân:** `ch/tu/ao.module.css` cắt ngang từng trang bằng `overflow-x: clip` và chừa bằng `overflow-clip-margin`; thuộc tính này không có tác dụng khi chỉ cắt một chiều, nên viền vẽ bằng `box-shadow` bị cắt. Nút nằm trên lớp phủ tối nhưng vẫn lấy màu mực của áo.
+- **Cách sửa:** chừa 20px bằng lề âm và đệm; nút trong `.nutVo` luôn theo bộ màu `--lh-*`. Cùng đợt: ô gõ câu rộng hết hàng, tập viết hai chữ một hàng, hàng nút trên cùng vuốt ngang, dấu "。" ra ngoài khối gỗ.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** viền vẽ bằng `box-shadow` nằm ngoài khung phần tử, khối cha nào cắt cũng phải chừa chỗ thật.
+
+### 22/12/2026 — Web (tiếng Nhật) — hai phong cách báo hai lịch khác nhau (WEB-55)
+- **Triệu chứng:** Nhà ga gợi ý 1 bài mỗi tuần, 19 giờ một bài; Cổ điển gợi ý 5 buổi mỗi tuần, 12 tuần, 60 tới 90 phút một buổi.
+- **Nguyên nhân:** mỗi trang tự đặt lịch mặc định và lời gợi ý; `KeHoach.tsx` ghi cứng câu viết cho khoá buổi ngắn.
+- **Cách sửa:** `lichHoc.ts › lichGoiY, khoiLuong, tinhVe` là cách tính duy nhất, số giờ cộng từ `minutes` của mục lục; kho từ bổ sung (`buoiPhu`) không tính.
+- **Ảnh hưởng:** người chưa lưu lịch ở Cổ điển, cả ba khoá. Lịch đã lưu không đổi.
+- **Bài học:** hai giao diện của một trang thì con số phải đến từ một hàm, có test cấm tự tính riêng.
+
+### 22/12/2026 — Web (tiếng Nhật) — ghi chú riêng của một người học hiện cho mọi người (WEB-56)
+- **Triệu chứng:** Bài 0 có mục "Học theo Slot 1–30 thật của cô (đối chiếu slide nhận 10/12/2026)"; nhiều tên mục, lời giải ghi "của cô", tên cô, ngày nhận tài liệu.
+- **Nguyên nhân:** nội dung soạn cho một người rồi mở cho mọi người, chữ hiển thị giữ nguyên lời ghi chú.
+- **Cách sửa:** đổi chữ hiển thị ở 45 tệp `dekiru` ("của môn", "trên lớp"), giữ id, đáp án, số slot, số trang, neo video. Bảng cũ và mới lưu ngoài repo.
+- **Ảnh hưởng:** ai mở Bài 0 tới 7 đều thấy. Bài tập có lời giải đổi chữ thì đáp án đang gõ dở trên máy bị quên một lần (dấu của đề đổi); điểm và tiến độ giữ nguyên.
+- **Bài học:** `tenChung.test.ts` soát mọi tệp bài của ba khoá, thấy ghi chú riêng là đỏ.
+
+### 22/12/2026 — Web (tiếng Anh) — sáu chỗ nhỏ ở hai phong cách (WEB-57)
+- **Triệu chứng:** ô "Day 01" chữ dính góc; đổi phong cách thì về đầu bài; tab đang mở nhấc lên khi rê chuột; bài làm dở ghi "Chưa làm"; thanh cuộn tím; dải trống cuối trang.
+- **Nguyên nhân:** `.root[data-khung] .dayBadge` ngang độ ưu tiên với `coDien` nên thắng hay thua tuỳ thứ tự nạp tệp; Cổ điển không đọc `?trang=`; bảng tự kiểm tra chỉ nhìn điểm.
+- **Cách sửa:** nâng độ ưu tiên; `mocTrang` nối số trang với chỗ cuộn, hai chiều; `demDaLam` đọc bản nhớ trên máy; màu thanh cuộn theo `data-vo-noi`.
+- **Ảnh hưởng:** cả ba khoá dùng chung khung nên cùng được sửa.
+- **Bài học:** hai tệp CSS module tranh nhau một thuộc tính thì phải hơn hẳn về độ ưu tiên, không dựa vào thứ tự nạp.
+
+### 22/12/2026 — Web (tiếng Anh, bàn đĩa than) — tờ danh sách bài mất chữ, tên bài cụt giữa chừng (GHIDIA2212)
+- **Triệu chứng:** đổi sang đĩa khác, tờ giấy kèm đĩa chỉ còn vài dòng chữ: có dòng kẻ mà không có tên bài, "Listening Part 2 — độc thoại bối…" bị cắt ngang. Người học gặp trên Cốc Cốc; dựng lại được 4/5 lần bằng Chrome thật có GPU, Chromium không màn hình thì không bao giờ thấy.
+- **Nguyên nhân:** không phải chiều cao cố định hay hiệu ứng: bố cục đo ra đủ chữ. `.ghi` mang `filter: drop-shadow` trên khối vừa xoay vừa có chữ thay đổi (`dia/ban.module.css`), Chromium vẽ lại sót từng ô của lớp đó.
+- **Cách sửa:** bóng đổ chuyển sang một lớp giấy riêng (`::before`), khối chữ không còn `filter`. Tờ "Lịch diễn" cũng vậy: bóng nằm ở ảnh. `tienDoBaKhoa.test.ts` giữ luật này.
+- **Ảnh hưởng:** mọi người dùng Chrome, Cốc Cốc, Edge trên máy có GPU, từ khi bàn đĩa than lên web (lượt sáu). Không mất dữ liệu.  Tờ giấy của "Tủ trăm chữ" (tiếng Trung) dùng cùng cách vẽ, đã sửa trước khi lên web.
+- **Bài học:** không đặt `filter` lên khối có chữ sẽ đổi. Soát giao diện có `filter`, `mix-blend-mode` thì chụp cả bằng Chrome thật (`channel: 'chrome'`, `--use-angle=metal`), chỉ Chromium không màn hình là chưa đủ.
+
+### 22/12/2026 — Web (ngoại ngữ) — vào khoá theo phong cách mới thì không có lối ra để học tiếng khác (LOIRA2212)
+- **Triệu chứng:** bàn đĩa than và trang bài mới không có nút nào về trang Ngoại ngữ; người học phải mở menu web hoặc bấm Back.
+- **Nguyên nhân:** trang tổng quan tràn màn (`tran`) bỏ thanh trên chung, mà mũi tên quay lại chỉ nằm trên thanh đó (`CoursePage.tsx`). Bảng đối chiếu chức năng lúc làm vỏ mới liệt kê khối bài học, không liệt kê thanh điều hướng.
+- **Cách sửa:** `components/language/loi-ra/NutDoiNgonNgu.tsx`, nút đầu tiên bên trái ở mọi khung của ba khoá, cả hai phong cách và các trang phụ (thi trên máy, thẻ từ, sổ lỗi, kho đề, sách gốc…).
+- **Ảnh hưởng:** tiếng Anh năm tập và mọi trang bài mới; tiếng Nhật chỉ có một mũi tên không chữ.
+- **Bài học:** thay vỏ thì đối chiếu cả lối vào, lối ra, không chỉ nội dung. Test giữ: mọi khung đều có nút này ở vị trí đầu.
+
+### 22/12/2026 — Web (trang học) — mở bài thì tên bài bị thanh trên che, mục lục đứng sai chỗ, sơ đồ tím hết (SODO2212)
+- **Triệu chứng:** mở `/learn?lessonId=51412` trang tự cuộn xuống, dòng đầu tên bài nằm dưới thanh trên; cột mục lục mở chương 7 nhưng bài 7.5 ở dưới mép; sơ đồ khoá học 0% mà cả 19 chương tô màu "Đang học".
+- **Nguyên nhân:** trình phát video gọi `focus()` lúc gắn vào trang (`LearnPageClient.tsx`, `CourseVideoPlayer`) nên trình duyệt cuộn tới nó. `MucLucHocV2.tsx` dùng `offsetTop`, mà `<ol>` của chương có `position: relative` nên số đo tính từ chương chứ không từ khung cuộn. `SoDoKhoa` tô mọi chương cùng một biến màu nhấn.
+- **Cách sửa:** `focus({ preventScroll: true })`; đo bằng `getBoundingClientRect` so với khung cuộn; chương chỉ tím khi chứa bài đang mở (`roadmapKhoa.ts`, có test).
+- **Ảnh hưởng:** mọi khoá và môn Academy có video. Không mất dữ liệu.
+- **Bài học:** `focus()` lúc mở trang luôn kèm `preventScroll`; `offsetTop` chỉ đúng khi biết chắc offsetParent là khung cuộn.
+
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
 - **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.
@@ -58,7 +121,7 @@
 - **Triệu chứng:** IELTS Tập 3 Ngày 21, bài đọc ở 390px: tên "Laura Chen", "Ingrid Halvorsen" nằm ngoài mép phải tới 204px; trên máy tính câu văn bị chia thành các cột hẹp.
 - **Nguyên nhân:** `.passagePara` là `display: flex` để đặt nhãn A, B, C cạnh chữ, nhưng chữ được đổ thẳng vào đó. Chỉ cần một cụm `**đậm**` hay `==dạ quang==` là đoạn văn tách thành nhiều phần tử flex.
 - **Cách sửa:** bọc cả đoạn chữ trong một thẻ (`Blocks2.tsx › Passage`). Áp cho mọi khoá, cả hai phong cách.
-- **Ảnh hưởng:** 9 đoạn trong 4 bài IELTS, có từ khi đoạn văn được phép in đậm; chữ không mất, chỉ sai chỗ.
+- **Ảnh hưởng:** 9 đoạn trong 4 bài IELTS, và mọi bài đọc của khoá tiếng Trung (chữ có pinyin là nhiều `<ruby>`, mỗi từ thành một cột; 390px tràn 356px). Chữ không mất, chỉ sai chỗ.
 - **Bài học:** thẻ flex chứa chữ có định dạng thì luôn bọc chữ trong một thẻ con. Quét mọi trang ở bề ngang điện thoại mới thấy; mẫu thử vài trang thì lọt.
 
 ### 22/12/2026 — Web (khoá tiếng Nhật) — bấm "Về giao diện cũ" rồi không tìm được đường quay lại (PHONGCACH2212)
@@ -4017,3 +4080,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ghép 11 bản `-tron` trên máy nhà, gắn link mới, cập nhật mốc phần theo mo-ta-chuong.txt, đo lại thời lượng, sinh lại phụ đề.
 - **Ảnh hưởng:** người học ba môn mở bài chỉ xem được 1/4 tới 1/7 đề mà không được báo.
 - **Bài học:** bài nhiều phần thì URL trong bản đồ phải là bản `-tron`; ghép lại mỗi khi đọc lại giọng một phần.
+
+## 22/12/2026 — Bốn khoá DevOps (CKA, Azure, DevSecOps, IaC): lab thiếu tệp, lệnh hỏng, quiz đoán được (SOAT4DEVOPS2212)
+- **Triệu chứng:** 73 bài CKA và 32 bài Azure bảo chạy `node chay/…` mà không in chương trình, người học kẹt ngay lệnh đầu; ~79% câu quiz có đáp án đúng là phương án dài nhất; `npm install js-yaml` kéo bản 5 (bỏ default export) làm bộ chấm chết.
+- **Nguyên nhân:** bộ kiểm máy chỉ so output với lần chạy trên máy soạn, không thử lại như người học từ thư mục trống; không đo độ dài phương án; không ghim phiên bản gói.
+- **Cách sửa:** gói tải `frontend/public/tai-lieu/<khoá>-tep-bai.zip` + hộp hướng dẫn trong bài; soát trọn 4 khoá, sửa lỗi kiến thức hai ngôn ngữ; cân lại quiz; ghim `js-yaml@4`; đổi `URL.pathname` sang `fileURLToPath`.
+- **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
+- **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.

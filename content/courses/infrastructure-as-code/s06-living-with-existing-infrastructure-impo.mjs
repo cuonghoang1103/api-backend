@@ -6375,7 +6375,7 @@ resource instance is still declared at main.tf:13,14.
             "options": [
               "Apply: prevent_destroy will still refuse the deletion at apply time|||Cứ apply: prevent_destroy vẫn sẽ chặn việc xoá lúc apply",
               "Put back only the import block, so the record is protected as imported|||Chỉ đặt lại khối import, để bản ghi được bảo vệ vì đã import",
-              "Apply, then import the record again right after Terraform has removed it|||Apply, rồi import lại bản ghi ngay sau khi Terraform xoá nó",
+              "Apply now, then import the same record again right after Terraform has removed it|||Cứ apply, rồi import lại đúng bản ghi đó ngay sau khi Terraform xoá xong nó",
               "Do not apply; run terraform state rm on the address, keep the block deleted|||Không apply; chạy terraform state rm cho địa chỉ đó, giữ khối đã xoá"
             ],
             "correctIndex": 3,
@@ -6410,8 +6410,8 @@ resource instance is still declared at main.tf:13,14.
             "question": "A check block asserts that the TLS certificate has more than 14 days left. The CI job runs the command below and turns red only when the exit code is not 0. This morning only 5 days are left.\n\n$ terraform plan -detailed-exitcode -out=p.tfplan\nNo changes. Your infrastructure matches the configuration.\nWarning: Check block assertion failed\n  Certificate expires in 14 days or less.\n\nWhat does the job show, and what is the fix?|||Một khối check (khẳng định được kiểm mỗi lần plan) đòi chứng chỉ TLS còn hơn 14 ngày. Job CI (máy chạy việc tự động) chạy lệnh dưới và chỉ đỏ khi mã thoát khác 0. Sáng nay chứng chỉ chỉ còn 5 ngày.\n\n$ terraform plan -detailed-exitcode -out=p.tfplan\nNo changes. Your infrastructure matches the configuration.\nWarning: Check block assertion failed\n  Certificate expires in 14 days or less.\n\nJob hiện màu gì, và sửa thế nào?",
             "options": [
               "Green; also read the checks field of terraform show -json p.tfplan and fail on it|||Xanh; đọc thêm trường checks của terraform show -json p.tfplan để cho job đỏ",
-              "Red; a failed check already returns exit code 1, so nothing needs to change|||Đỏ; check trượt đã trả mã thoát 1 sẵn, nên không cần sửa gì",
-              "Red; a failed check returns exit code 2 because it counts as a pending change|||Đỏ; check trượt trả mã 2 vì được tính là một thay đổi đang chờ",
+              "Red; a failed check already returns exit code 1, so nothing needs to change|||Đỏ; check trượt đã trả sẵn mã thoát 1, nên job này không cần sửa gì thêm",
+              "Red; a failed check returns exit code 2, because it counts as a change waiting for apply|||Đỏ; check trượt trả mã thoát 2, vì nó được tính là một thay đổi đang chờ apply",
               "Green; add -refresh-only so that the warning becomes a blocking error|||Xanh; thêm -refresh-only để cảnh báo biến thành lỗi chặn lại"
             ],
             "correctIndex": 0,
@@ -6423,7 +6423,7 @@ resource instance is still declared at main.tf:13,14.
             "options": [
               "Apply: there are two objects before and two after, so nothing is really lost|||Apply: trước có hai vật, sau vẫn hai vật, nên không mất gì cả",
               "Stop; link old and new addresses with moved, then plan until 0 to destroy|||Dừng; nối địa chỉ cũ với mới bằng moved, rồi plan tới khi 0 to destroy",
-              "Apply: validate already proved the new release is compatible with this state|||Apply: validate đã chứng minh bản mới tương thích với state này",
+              "Apply: validate already proved the new release is compatible with this state|||Apply: validate chạy qua đã chứng minh bản mới tương thích với state hiện có",
               "Delete the lock file and run init -upgrade again to get a clean plan|||Xoá tệp khoá rồi chạy init -upgrade lại để được plan sạch"
             ],
             "correctIndex": 1,
@@ -6436,7 +6436,7 @@ resource instance is still declared at main.tf:13,14.
               "Agree: serial is only a counter, and -force changes nothing except that number|||Đồng ý: serial chỉ là số đếm, -force không đổi gì ngoài con số đó",
               "Agree: then run apply, which brings api and ssh back with their old IDs|||Đồng ý: rồi apply, api và ssh sẽ quay lại đúng ID cũ",
               "No: that copy does not know api and ssh; keep current state and plan the way back|||Không: bản đó không biết api và ssh; giữ state hiện tại, lùi bằng code và plan",
-              "No: edit the serial inside before.tfstate to 6, then push it without -force|||Không: sửa serial trong before.tfstate thành 6 rồi push không cần -force"
+              "No: edit the serial inside before.tfstate to 6, then push it again without using -force|||Không: sửa serial bên trong before.tfstate thành 6, rồi push lại mà không cần -force"
             ],
             "correctIndex": 2,
             "points": 1,

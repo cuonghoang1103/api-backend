@@ -9,6 +9,7 @@
 import { MO_RONG } from './roadmap.seed.mo-rong.js';
 import { ROADMAP_MOI, themChangHoc } from './roadmap.seed.khoa-web.js';
 import { PHONG_VAN_JAVA } from './roadmap.seed.phong-van-java.js';
+import { ganTrangThai } from './roadmap.seed.trang-thai.js';
 
 export type SeedLink = { type: 'code-lab' | 'roadmap' | 'external' | 'course'; ref: string };
 export type SeedResource = { type: 'article' | 'video' | 'course' | 'official' | 'feed'; title: string; url: string; premium?: boolean };
@@ -775,7 +776,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
         { title: 'Svelte', icon: 'Zap', kind: 'alternative', side: 'left', description: 'Compiler thay vì virtual DOM — bundle nhỏ, runtime nhanh.', link: ext('https://svelte.dev/docs'),
           resources: [ off('Svelte Docs', 'https://svelte.dev/docs') ] },
         { title: 'Solid JS', kind: 'alternative', side: 'right', description: 'Reactivity kiểu fine-grained (giống signal), API giống React nhưng không có Virtual DOM.',
-          resources: [ off('SolidJS Docs', 'https://www.solidjs.com/guides/getting-started') ] },
+          resources: [ off('SolidJS — tài liệu chính thức', 'https://docs.solidjs.com/') ] },
         { title: 'Qwik', kind: 'alternative', side: 'left', description: 'Resumability — hoãn tải JS tới khi cần tương tác, TTI gần như tức thì.',
           resources: [ off('Qwik Docs', 'https://qwik.dev/docs/overview/') ] },
       ]},
@@ -787,7 +788,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
         { title: 'PostCSS', kind: 'alternative', side: 'left', description: 'Transform CSS bằng plugin JS — autoprefixer, nesting, tương lai CSS ngay hôm nay.',
           resources: [ off('PostCSS — GitHub', 'https://github.com/postcss/postcss') ] },
         { title: 'CSS Architecture — BEM', icon: 'Blocks', side: 'right', description: 'Block__Element--Modifier — quy ước đặt tên class tránh xung đột & dễ maintain.',
-          resources: [ off('BEM — Methodology', 'https://getbem.com/introduction/') ] },
+          resources: [ off('BEM — Quick start', 'https://en.bem.info/methodology/quick-start/') ] },
       ]},
       { label: 'Linter & Formatter', nodes: [
         { title: 'ESLint', icon: 'Check', description: 'Bắt lỗi & ép quy ước code JS/TS ngay lúc viết, tích hợp editor & CI.',
@@ -1812,7 +1813,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
         { title: 'pyproject.toml', icon: 'FileCode', side: 'right', description: 'File cấu hình chuẩn hiện đại — build system, dependency, tool config (thay setup.py).',
           resources: [ off('Python Packaging — pyproject.toml', 'https://packaging.python.org/en/latest/guides/writing-pyproject-toml/') ] },
         { title: 'Đóng gói & Docker', icon: 'Container', side: 'left', description: 'Đóng container app Python để triển khai.', link: cl('docker'),
-          resources: [ off('Docker — Python Guide', 'https://docs.docker.com/language/python/') ] },
+          resources: [ off('Docker — Language guides', 'https://docs.docker.com/guides/') ] },
       ]},
       { label: 'Tiếp tục học', nodes: [
         { title: 'NumPy / Pandas (Data)', kind: 'alternative', description: 'Xử lý số & bảng dữ liệu — nền cho Data Analyst/Scientist.', link: rm('data-analyst'),
@@ -2044,7 +2045,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
       ]},
       { label: 'Production', nodes: [
         { title: 'Docker & deploy', icon: 'Container', description: 'Đóng gói & triển khai app Node.', link: cl('docker'),
-          resources: [ off('Docker — Node.js Guide', 'https://docs.docker.com/language/nodejs/') ] },
+          resources: [ off('Docker — Building best practices', 'https://docs.docker.com/build/building/best-practices/') ] },
       ]},
     ],
   },
@@ -2402,7 +2403,7 @@ const BAN_VIET_TAY: SeedRoadmap[] = [
       ]},
       { label: 'Triển khai', nodes: [
         { title: 'Cross Compilation & Đóng gói Docker', icon: 'Container', description: 'GOOS/GOARCH build cho platform khác; binary tĩnh → image Docker cực nhỏ.', link: cl('docker'),
-          resources: [ off('Docker — Go Guide', 'https://docs.docker.com/language/golang/') ] },
+          resources: [ off('Docker — Multi-stage builds', 'https://docs.docker.com/build/building/multi-stage/') ] },
       ]},
     ],
   },
@@ -3645,4 +3646,5 @@ function gopMoRong(goc: SeedRoadmap[], them: Record<string, SeedStage[]>): SeedR
 
 // Lộ trình 6 nghề (01/10/2026): thêm data-engineer, cloud-architect và chặng "📚 Học trên cuongthai.com" — roadmap.seed.khoa-web.ts
 // Lộ trình "Phỏng vấn Java Backend" (30/11/2026) — roadmap.seed.phong-van-java.ts + content/roadmap/phong-van-java-backend.json
-export const ROADMAP_SEED: SeedRoadmap[] = themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG));
+// Khoá đang soạn / công cụ ít dùng (22/12/2026): chỉ đổi dòng phụ, nhánh, link — roadmap.seed.trang-thai.ts
+export const ROADMAP_SEED: SeedRoadmap[] = ganTrangThai(themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG)));

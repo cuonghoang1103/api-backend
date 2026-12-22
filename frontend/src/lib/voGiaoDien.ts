@@ -26,7 +26,7 @@ export const PHONG_CACH: Record<KhoaVo, readonly PhongCach[]> = {
 export const tenPhongCach = (khoa: KhoaVo, ma: Vo, nn: 'vi' | 'en' = 'vi'): string => PHONG_CACH[khoa].find((p) => p.ma === ma)?.ten[nn] ?? ma;
 
 /** Khoá nào thật sự có hai bản thì mới hiện ô chọn ở trang admin. */
-export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh'];
+export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh', 'trung'];
 /**
  * Bản dùng khi admin chưa đặt gì. Tiếng Anh thành 'moi' từ 22/12/2026, sau khi chủ web xem và đồng ý đưa cả năm tập lên.
  * Phải khớp GIAO_DIEN_MAC_DINH.voKhoa ở src/services/giaoDien/giaoDienWeb.ts.

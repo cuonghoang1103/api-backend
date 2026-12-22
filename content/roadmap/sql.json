@@ -18,7 +18,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-mo-hinh-quan-he",
     "ten": "2.1 — Bảng, khóa & mô hình quan hệ",
     "nguon": "Database Systems · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -72,7 +72,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-mo-hinh-quan-he",
     "ten": "2.1 — Bảng, khóa & mô hình quan hệ",
     "nguon": "Database Systems · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -94,7 +94,7 @@
     "href": "/courses/csi106-introduction-to-computer-science/learn?lessonSlug=csi106-11-1-database",
     "ten": "11.1 — Cơ sở dữ liệu & mô hình quan hệ",
     "nguon": "Introduction to Computer Science · Chapter 11",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSI106"
    }
@@ -136,7 +136,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-2-select",
     "ten": "8.2 — SELECT: đặt câu hỏi cho cơ sở dữ liệu",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-0-4-mo-hinh",
@@ -165,19 +165,19 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-4-chon-he-nao",
     "ten": "17.4 — Chọn hệ nào?",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -212,7 +212,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-kieu-du-lieu",
     "ten": "5.2 — Kiểu dữ liệu & những lựa chọn để lại hậu quả",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -233,7 +233,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-chuan-hoa",
     "ten": "4.1 — Phụ thuộc hàm & 1NF–BCNF",
     "nguon": "Database Systems · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -241,7 +241,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-chuan-hoa-vi-du",
     "ten": "4.4 — Một bảng, chuẩn hoá 1NF → BCNF từng bước",
     "nguon": "Database Systems · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -272,13 +272,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-1-bon-he-csdl",
     "ten": "17.1 — Bốn hệ cơ sở dữ liệu",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-2-cung-truy-van-ba-he",
     "ten": "17.2 — Cùng truy vấn trên ba máy chủ SQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -295,13 +295,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-1-bon-he-csdl",
     "ten": "17.1 — Bốn hệ cơ sở dữ liệu",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-csdl-dbms",
     "ten": "1.1 — Vì sao CSDL & DBMS làm gì",
     "nguon": "Database Systems · Chương 1",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -322,7 +322,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -355,7 +355,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-1-bon-he-csdl",
     "ten": "17.1 — Bốn hệ cơ sở dữ liệu",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-0-4-mo-hinh",
@@ -380,7 +380,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -417,7 +417,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -442,7 +442,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-rang-buoc-sql",
     "ten": "5.3 — Ràng buộc trong SQL Server & ALTER TABLE",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -450,7 +450,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -471,7 +471,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -518,7 +518,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-rang-buoc-sql",
     "ten": "5.3 — Ràng buộc trong SQL Server & ALTER TABLE",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -545,7 +545,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -553,7 +553,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-on-ch5",
     "ten": "5.4 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · SQL DDL: bảng, ràng buộc, ALTER & DROP",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
    }
@@ -572,7 +572,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -580,7 +580,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-rang-buoc-sql",
     "ten": "5.3 — Ràng buộc trong SQL Server & ALTER TABLE",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -607,7 +607,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -632,7 +632,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -640,7 +640,7 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-3-2-mot-nhieu",
     "ten": "3.2 — Một–nhiều, và năm hành vi `onDelete`",
     "nguon": "Prisma ORM · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -665,7 +665,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -684,7 +684,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -719,7 +719,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -750,7 +750,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-sql-ddl",
     "ten": "5.1 — CREATE TABLE, khóa & ràng buộc",
     "nguon": "Database Systems · Chương 5",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -775,7 +775,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-2-select",
     "ten": "8.2 — SELECT: đặt câu hỏi cho cơ sở dữ liệu",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-dbi7-3",
@@ -812,13 +812,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cap-nhat-du-lieu",
     "ten": "6.5 — INSERT, UPDATE, DELETE làm cho an toàn",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -868,7 +868,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-2-nap-truy-van-ct-shop",
@@ -891,7 +891,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cap-nhat-du-lieu",
     "ten": "6.5 — INSERT, UPDATE, DELETE làm cho an toàn",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -899,7 +899,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -916,7 +916,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cap-nhat-du-lieu",
     "ten": "6.5 — INSERT, UPDATE, DELETE làm cho an toàn",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -924,13 +924,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-4-5-xoa-mem",
     "ten": "4.5 — Xoá, và xoá mềm làm cho đúng",
     "nguon": "Prisma ORM · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1113,7 +1113,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-2-nap-truy-van-ct-shop",
@@ -1136,7 +1136,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cap-nhat-du-lieu",
     "ten": "6.5 — INSERT, UPDATE, DELETE làm cho an toàn",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1144,7 +1144,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1161,7 +1161,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cap-nhat-du-lieu",
     "ten": "6.5 — INSERT, UPDATE, DELETE làm cho an toàn",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1169,13 +1169,13 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-4-5-xoa-mem",
     "ten": "4.5 — Xoá, và xoá mềm làm cho đúng",
     "nguon": "Prisma ORM · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1198,7 +1198,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-truy-van-long",
     "ten": "6.4 — Truy vấn lồng: IN, EXISTS, ANY, ALL & lô-gic NULL",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1239,7 +1239,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-rang-buoc-quan-he",
     "ten": "2.4 — Ràng buộc trên quan hệ",
     "nguon": "Database Systems · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -1264,7 +1264,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-3-crud",
     "ten": "8.3 — INSERT, UPDATE, DELETE và giao dịch",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/edb201-database-application/learn?lessonSlug=edb201-4-1-dml-transaction",
@@ -1439,13 +1439,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-8-2-select",
     "ten": "8.2 — SELECT: đặt câu hỏi cho cơ sở dữ liệu",
     "nguon": "Nền tảng Lập trình Web · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-5-3-sap-xep-phan-trang",
     "ten": "5.3 — Sắp xếp, và phân trang sống sót được",
     "nguon": "Prisma ORM · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1510,13 +1510,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-3-1-offset",
     "ten": "3.1 — Phân trang offset và vấn đề của nó: limit, thứ tự ổn định, trùng dòng, trang sâu",
     "nguon": "API & System Design · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-5-3-sap-xep-phan-trang",
     "ten": "5.3 — Sắp xếp, và phân trang sống sót được",
     "nguon": "Prisma ORM · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1558,7 +1558,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-truy-van-long",
     "ten": "6.4 — Truy vấn lồng: IN, EXISTS, ANY, ALL & lô-gic NULL",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -1670,7 +1670,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-join-day-du",
     "ten": "6.2 — Toàn bộ các phép JOIN, kèm bảng kết quả",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1728,7 +1728,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-truy-van-long",
     "ten": "6.4 — Truy vấn lồng: IN, EXISTS, ANY, ALL & lô-gic NULL",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1780,7 +1780,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-join-day-du",
     "ten": "6.2 — Toàn bộ các phép JOIN, kèm bảng kết quả",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1818,7 +1818,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-select-join",
     "ten": "6.1 — SELECT, WHERE, JOIN",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1871,7 +1871,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-join-day-du",
     "ten": "6.2 — Toàn bộ các phép JOIN, kèm bảng kết quả",
     "nguon": "Database Systems · Chương 6",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -1912,7 +1912,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-view",
     "ten": "7.2 — View: bảng ảo che đi sự phức tạp",
     "nguon": "Database Systems · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -1920,13 +1920,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-3-view",
     "ten": "12.3 — View: một truy vấn có tên",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-4-materialized-view",
     "ten": "12.4 — Materialized view: đánh đổi độ tươi lấy tốc độ",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-5-quiz",
@@ -1988,7 +1988,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-proc-function",
     "ten": "7.3 — Thủ tục & hàm lưu trữ",
     "nguon": "Database Systems · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -2001,7 +2001,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-view",
     "ten": "7.2 — View: bảng ảo che đi sự phức tạp",
     "nguon": "Database Systems · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -2009,7 +2009,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-3-view",
     "ten": "12.3 — View: một truy vấn có tên",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2020,13 +2020,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-3-view",
     "ten": "12.3 — View: một truy vấn có tên",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-view",
     "ten": "7.2 — View: bảng ảo che đi sự phức tạp",
     "nguon": "Database Systems · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -2039,13 +2039,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-3-view",
     "ten": "12.3 — View: một truy vấn có tên",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-view",
     "ten": "7.2 — View: bảng ảo che đi sự phức tạp",
     "nguon": "Database Systems · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -2058,7 +2058,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-chi-muc",
     "ten": "8.1 — Chỉ mục & hiệu năng truy vấn",
     "nguon": "Database Systems · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -2109,7 +2109,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc",
     "ten": "11.2 — MVCC: vì sao người đọc không bao giờ chặn người ghi",
     "nguon": "PostgreSQL · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-6-dat-hang-an-toan-ct-shop",
@@ -2140,13 +2140,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-3-muc-co-lap",
     "ten": "11.3 — Các mức cô lập và những bất thường mỗi mức chặn được",
     "nguon": "PostgreSQL · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock",
     "ten": "11.4 — Khoá dòng, lost update và deadlock",
     "nguon": "PostgreSQL · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2201,7 +2201,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-transaction-acid",
     "ten": "8.3 — Giao dịch, ACID & mức cô lập",
     "nguon": "Database Systems · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    }
@@ -2314,7 +2314,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-execution-plan",
     "ten": "8.2 — Chỉ mục gom cụm vs không gom cụm & đọc kế hoạch",
     "nguon": "Database Systems · Chương 8",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -2378,7 +2378,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-chuan-hoa",
     "ten": "4.1 — Phụ thuộc hàm & 1NF–BCNF",
     "nguon": "Database Systems · Chương 4",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "DBI202"
    },
@@ -2548,19 +2548,19 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-13-2-gin-jsonb",
     "ten": "13.2 — Truy vấn JSONB và đánh chỉ mục bằng GIN",
     "nguon": "PostgreSQL · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-13-3-full-text-search",
     "ten": "13.3 — Full-text search: tsvector, tsquery và xếp hạng",
     "nguon": "PostgreSQL · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-13-4-trigram",
     "ten": "13.4 — Tìm bằng trigram: lỗi chính tả, tên gõ dở, và ILIKE bay được",
     "nguon": "PostgreSQL · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-7-jsonb-tim-kiem-ct-shop",
@@ -2802,19 +2802,19 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-1-bon-he-csdl",
     "ten": "17.1 — Bốn hệ cơ sở dữ liệu",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-4-chon-he-nao",
     "ten": "17.4 — Chọn hệ nào?",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs1-2",
@@ -2857,7 +2857,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập: 33 bài SQL phỏng vấn + thiết kế + 🗂 Thuật ngữ + 📌 Tóm tắt",
     "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
    }
@@ -2899,19 +2899,19 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-4-giam-sat",
     "ten": "14.4 — Giám sát: trả lời câu \"sao nó chậm thế?\"",
     "nguon": "PostgreSQL · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-3-vacuum-bloat",
     "ten": "14.3 — VACUUM, autovacuum và bloat",
     "nguon": "PostgreSQL · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-2-pool-pgbouncer",
     "ten": "14.2 — Pool: trong app, và đứng trước app",
     "nguon": "PostgreSQL · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-2-to-hop-covering",
@@ -3023,7 +3023,7 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-4-2-select-include",
     "ten": "4.2 — `select`, `include`, và nắn hình kết quả",
     "nguon": "Prisma ORM · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-n-plus-1",
@@ -3046,7 +3046,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-2-wal-pitr",
     "ten": "15.2 — WAL và khôi phục theo thời điểm",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
@@ -3058,7 +3058,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-10-3-noi-doi",
     "ten": "10.3 — Bản sao lưu HỎNG và cú phục hồi NÓI DỐI",
     "nguon": "Deploy lên VPS · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3069,7 +3069,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-2-wal-pitr",
     "ten": "15.2 — WAL và khôi phục theo thời điểm",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs2-2",
@@ -3088,7 +3088,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-2",
@@ -3102,7 +3102,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-2-wal-pitr",
     "ten": "15.2 — WAL và khôi phục theo thời điểm",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3113,7 +3113,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-4-phan-manh",
     "ten": "15.4 — Phân mảnh: một bảng, nhiều mảnh",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-slide-cs7-2",
@@ -3184,7 +3184,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-2-luoc-do-va-migration",
     "ten": "7.2 — Lược đồ, và migration sống sót được trên production",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-6-1-migration-la-gi",
@@ -3196,7 +3196,7 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-6-5-tren-production",
     "ten": "6.5 — Migration trên production",
     "nguon": "Prisma ORM · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-0-5-tu-sql-server-mysql",
@@ -3236,7 +3236,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập + 🗂 Thuật ngữ + 📌 Tóm tắt · SQL nâng cao",
     "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
    },
@@ -3283,7 +3283,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-16-4-capstone",
     "ten": "16.4 — Capstone: chẩn đoán bốn sự cố có thật",
     "nguon": "PostgreSQL · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3310,7 +3310,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc",
     "ten": "11.2 — MVCC: vì sao người đọc không bao giờ chặn người ghi",
     "nguon": "PostgreSQL · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -3321,13 +3321,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-3-vacuum-bloat",
     "ten": "14.3 — VACUUM, autovacuum và bloat",
     "nguon": "PostgreSQL · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-4-giam-sat",
     "ten": "14.4 — Giám sát: trả lời câu \"sao nó chậm thế?\"",
     "nguon": "PostgreSQL · Chương 14",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-1-pg-dump",
@@ -3395,7 +3395,7 @@
     "href": "/courses/introduction-to-databases/learn?lessonSlug=dbi202-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập + 🗂 Thuật ngữ + 📌 Tóm tắt · SQL nâng cao",
     "nguon": "Database Systems · ⭐ Chuyên sâu — Ngoài giáo trình: lịch sử",
-    "kieu": "bai-doc",
+    "kieu": "lab",
     "academy": true,
     "ma": "DBI202"
    }

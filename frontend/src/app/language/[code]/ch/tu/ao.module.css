@@ -77,6 +77,7 @@
 .ao.ao.ao [class*='_dich_'] { font-size: 20px; }
 .ao.ao.ao [class*='_latTrang_'], .ao.ao.ao [class*='_giay_'][data-trai] section[class*='_trang_'] + section[class*='_trang_'] { border-top: 5px double #b5251a; }
 .ao.ao.ao [class*='_nut_']:not([class*='_nutVo_']) { border-color: #b5251a; border-radius: 4px; color: var(--vo-do); font-weight: 700; }
+.ao.ao.ao.ao button[data-doi-ngon-ngu] { color: var(--vo-go-chu); } /* thẻ gỗ như các nút bên cạnh, không phải nút viền đỏ */
 .ao.ao.ao button[class*='_nut_'][aria-pressed='true'] { background: var(--vo-cam); color: #fff3dc; }
 /* bìa sách dọc ở trang trái, khối gỗ ở tab "Cả bài" */
 .ky { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 15px; align-items: start; }

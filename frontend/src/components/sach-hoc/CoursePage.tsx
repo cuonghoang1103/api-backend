@@ -499,6 +499,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   /* Đổi phong cách giữa bài: giữ đúng phần đang học. `?trang=` là số trang của vỏ mới; ở Cổ điển (một trang dài) nó đi theo chỗ đang cuộn. */
   const coHaiVo = !!nutVo;
   const moc = useMemo(() => (coHaiVo && full?.blocks ? mocTrang(chiaTrang(full.blocks)) : []), [coHaiVo, full]);
+  const mocKhoi = useMemo(() => { const h = new Set((full?.blocks ?? []).flatMap((b, i) => (b.t === 'h' ? [`vt-${i}`] : []))); return new Set(moc.filter((m): m is string => !!m && !h.has(m))); }, [moc, full]);
   const voTruoc = useRef(dungVoBai);
   useEffect(() => {
     const vuaDoi = voTruoc.current !== dungVoBai;
@@ -888,6 +889,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                     blocks={full.blocks ?? []}
                     framed={lesson.kind === 'grammar'}
                     sauTieuDe={coHaiVo ? (i) => <><span id={`vt-${i}`} className={s.mocTrang} />{sauTieuDe?.(i)}</> : sauTieuDe}
+                    moc={mocKhoi}
                   />
                 ) : loadErr === day?.n ? (
                   <div className={s.soonBox} role="alert">

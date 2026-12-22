@@ -174,20 +174,21 @@ test('khung cảnh: theo giờ và mùa ở Việt Nam, giá trị lạ về m�
   for (const x of ['document.hidden', 'oGo(document.activeElement)', 'dangCoLuotPhat()', 'dangGhiAm()', 'prefers-reduced-motion']) assert.ok(hat.includes(x), x);
 });
 
-test('thanh nhanh ở điện thoại đứng trên thanh web, robot và thanh nhạc đứng trên thanh nhanh (WEB-54)', () => {
+test('thanh nhanh ở điện thoại đứng trên thanh web, thanh nhạc đứng trên thanh nhanh, robot nổi nhường cho nút Hỏi (WEB-54)', () => {
   const css = readFileSync('frontend/src/components/sach-hoc/vo/vo.module.css', 'utf8');
   assert.match(css, /:global\(html:not\(\.chrome-hidden\)\) \.duoi \{ bottom: calc\(var\(--app-bottom-nav-h, 0px\) \+ env\(safe-area-inset-bottom/);
-  assert.match(css, /body:has\(\.duoi\) :global\(\.ai-robot-fab\) \{ bottom: calc\(var\(--app-bottom-nav-h, 0px\)/);
+  assert.match(css, /body\):has\(\.vo\) :global\(\.ai-robot-fab\) \{ display: none/);
   assert.match(css, /html\.chrome-hidden\) body:has\(\.duoi\) :global\(\.music-bar-fixed\)/);
   // Trang có nền tràn tự chừa chỗ trong nền của mình, không để dải trống dưới nền (WEB-57).
   assert.match(readFileSync('frontend/src/app/ui-v2.css', 'utf8'), /body:has\(\[data-nen-tran\]\) \.app-main \{ padding-bottom: 0 !important/);
   for (const f of ['components/sach-hoc/vo/VoBaiHoc.tsx', 'app/language/[code]/ielts/dia/BanDia.tsx', 'app/language/[code]/ch/tu/TuChu.tsx']) assert.match(readFileSync(`frontend/src/${f}`, 'utf8'), /data-nen-tran/, f);
 });
 
-test('đổi phong cách giữa bài: trang nào cũng có mốc ở Cổ điển, hoặc trang trước nó có (WEB-57)', () => {
+test('đổi phong cách giữa bài: trang nào cũng có mốc ở Cổ điển (WEB-57)', () => {
   const t = chiaTrang([{ t: 'p', text: 'a' }, { t: 'h', text: 'Mục 1' }, { t: 'p', text: 'b' }, { t: 'quiz', id: 'q1', title: 'x', kind: 'fill', items: [] }, { t: 'h', text: 'Mục 2' }, { t: 'p', text: 'c' }] as Block[]);
   const m = mocTrang(t);
   assert.equal(m.length, t.length);
   assert.equal(m[0], null);
   assert.ok(m.includes('vt-1') && m.includes('vt-4'), m.join());
+  assert.ok(m.slice(1).every(Boolean));
 });

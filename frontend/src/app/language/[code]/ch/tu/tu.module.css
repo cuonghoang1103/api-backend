@@ -161,11 +161,14 @@
   .hai { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .xa { justify-content: center; }
+  /* một hàng vuốt ngang như trang bài, mép phải mờ dần cho biết còn nút */
+  .xa { flex-wrap: nowrap; justify-content: flex-start; padding-right: 32px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+  .xa::-webkit-scrollbar { display: none; }
   .xa > div { display: contents; }
   .the { padding-inline: 13px; font-size: 15.5px; }
   .xa .the { padding-inline: 10px; font-size: 14.5px; }
-  .xa, .xa > div { gap: 8px 7px; }
+  .xa { gap: 7px; }
+  .xa .the { flex: none; }
   .phong { aspect-ratio: 880 / 2463; }
   .may { transform-origin: var(--gd, 50% 50%); }
   .may[data-gan] { transform: scale(2.3); }

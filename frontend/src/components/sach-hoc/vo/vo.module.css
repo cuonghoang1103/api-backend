@@ -161,6 +161,9 @@
 }
 .giay[data-trai] .haiThe, .banIn .haiThe { display: none; }
 
+/* Trang bài có CuongMini riêng (cột bên phải, nút "Hỏi" ở thanh nhanh): robot nổi chung đè lên nút Gửi và đáp án ở đúng góc đó. */
+:global(body):has(.vo) :global(.ai-robot-fab) { display: none; }
+
 /* cột gia sư: trên lớp phủ tối, theo bộ màu sáng/tối của khung khoá */
 .phai { position: sticky; top: calc(var(--app-nav-h, 64px) + 16px); z-index: 41; padding-top: 18px; }
 .phieu { height: calc(100vh - var(--app-nav-h, 64px) - 50px); }
@@ -188,9 +191,7 @@
   .phai { display: none; }
   .dau .toc, .chiRong { display: none; }
   /* Thanh nhanh. Điện thoại (< 640px) có thanh web cố định ở đáy (cao --app-bottom-nav-h, tự ẩn khi cuộn xuống: html.chrome-hidden)
-     ⇒ nằm sát trên nó, thanh web ẩn thì xuống đáy. Nút robot và thanh nhạc luôn đứng trên thanh nhanh (cao 66px). */
-  .khung { padding-bottom: 76px; }
-  :global(html.ui-v2) body:has(.duoi) :global(.ai-robot-fab) { bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 74px) !important; }
+     ⇒ nằm sát trên nó, thanh web ẩn thì xuống đáy. Thanh nhạc đứng trên thanh nhanh (cao 66px). */
   :global(html) body:has(.duoi) :global(.music-bar-fixed) { bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 66px) !important; }
   :global(html.chrome-hidden) body:has(.duoi) :global(.music-bar-fixed) { bottom: calc(env(safe-area-inset-bottom, 0px) + 66px) !important; }
   .duoi {
@@ -204,7 +205,7 @@
 }
 @media (max-width: 760px) {
   .vo { font-size: 18px; }
-  .khung { padding: 10px 6px 76px; }
+  .khung { padding: 10px 6px 24px; }
   /* Một hàng vuốt ngang: để nhiều hàng thì bài bị đẩy xuống quá nửa màn. Mép phải mờ dần cho biết còn nút. */
   .dau { flex-wrap: nowrap; gap: 8px; margin: 0 -6px 8px; padding: 2px 30px 8px 10px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
   .dau::-webkit-scrollbar { display: none; }

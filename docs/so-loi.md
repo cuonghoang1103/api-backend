@@ -8,7 +8,7 @@
 ### 22/12/2026 — Web (ngoại ngữ, điện thoại) — thanh nhanh của trang bài bị thanh điều hướng web che (WEB-54)
 - **Triệu chứng:** dưới 640px, lúc mới mở và mỗi khi cuộn lên, thanh Mục lục / tốc độ / Hỏi nằm dưới thanh Trang chủ / Khoá học / Học tiếp; chỉ thấy khi cuộn xuống. Cuối trang còn dải trống khoảng 130px ngoài nền gỗ.
 - **Nguyên nhân:** `.duoi` trong `components/sach-hoc/vo/vo.module.css` là `sticky; bottom: 0`, không tính `--app-bottom-nav-h`; khoảng chừa cho thanh web nằm ở `.app-main`, ngoài nền của trang. Lúc soát dựng tĩnh, không có thanh web nên không thấy.
-- **Cách sửa:** thanh nhanh đứng trên thanh web, xuống đáy khi `html.chrome-hidden`; robot và thanh nhạc đứng trên thanh nhanh; trang có `data-nen-tran` tự chừa chỗ trong nền của mình (`ui-v2.css`).
+- **Cách sửa:** thanh nhanh đứng trên thanh web, xuống đáy khi `html.chrome-hidden`; thanh nhạc đứng trên thanh nhanh, robot nổi nhường chỗ (trang bài có nút Hỏi riêng); trang có `data-nen-tran` tự chừa chỗ trong nền của mình (`ui-v2.css`).
 - **Ảnh hưởng:** trang bài tiếng Anh năm tập từ lượt sáu; tiếng Trung sửa trước khi lên web.
 - **Bài học:** mọi thứ dính đáy màn phải soát với thanh web thật, ở ba trạng thái: mới mở, cuộn xuống, cuộn lên.
 

@@ -709,14 +709,15 @@ REFRESH MATERIALIZED VIEW</div>
             points: 1,
           },
           {
-            question: 'A VOLATILE and an IMMUTABLE function are each called in a WHERE clause over 5 rows. How many times does each actually run?|||Một hàm VOLATILE và một hàm IMMUTABLE cùng được gọi trong mệnh đề WHERE trên 5 dòng. Mỗi cái THẬT SỰ chạy bao nhiêu lần?',
+            question: 'A VOLATILE and an IMMUTABLE function are each called with a constant argument in a WHERE clause over 5 rows. How many times does each actually run?|||Một hàm VOLATILE và một hàm IMMUTABLE cùng được gọi với tham số hằng trong mệnh đề WHERE trên 5 dòng. Mỗi cái THẬT SỰ chạy bao nhiêu lần?',
             options: [
-              'Both 5 times|||Cả hai 5 lần',
-              'VOLATILE 5 times (once per row); IMMUTABLE 1 time — the planner folds it into a constant|||VOLATILE 5 lần (mỗi dòng một lần); IMMUTABLE 1 lần — bộ lập kế hoạch gấp nó thành hằng số',
-              'Both 1 time|||Cả hai 1 lần',
-              'VOLATILE 1 time; IMMUTABLE 5 times|||VOLATILE 1 lần; IMMUTABLE 5 lần',
+              '`VOLATILE` runs 5 times and `IMMUTABLE` also runs 5 times|||`VOLATILE` chạy 5 lần và `IMMUTABLE` cũng chạy 5 lần',
+              '`VOLATILE` runs 5 times, while `IMMUTABLE` runs 1 time|||`VOLATILE` chạy 5 lần, còn `IMMUTABLE` chạy 1 lần',
+              '`VOLATILE` runs 1 time and `IMMUTABLE` also runs 1 time|||`VOLATILE` chạy 1 lần và `IMMUTABLE` cũng chạy 1 lần',
+              '`VOLATILE` runs 1 time, while `IMMUTABLE` runs 5 times|||`VOLATILE` chạy 1 lần trong khi `IMMUTABLE` chạy 5 lần',
             ],
             correctIndex: 1,
+            explanation: 'An `IMMUTABLE` function promises the same output for the same inputs, so with a constant argument the PostgreSQL planner evaluates it once and folds the result into a constant. A `VOLATILE` function makes no such promise and may have side effects, so it runs once per row, totaling 5 times. Running both 5 times overlooks constant folding on a constant input, running both 1 time violates `VOLATILE` semantics, and running `VOLATILE` once with `IMMUTABLE` 5 times reverses the two volatility labels.|||Hàm `IMMUTABLE` cam kết cùng đầu vào cho cùng kết quả, nên với tham số hằng, bộ lập kế hoạch PostgreSQL tính nó một lần rồi gấp thành hằng số. Hàm `VOLATILE` không có cam kết nào và có thể gây tác dụng phụ, nên phải chạy cho từng dòng, tổng cộng 5 lần. Chạy cả hai 5 lần là bỏ qua bước gấp hằng số với tham số hằng, chạy cả hai 1 lần sẽ phá vỡ ngữ nghĩa của `VOLATILE`, còn chạy `VOLATILE` 1 lần và `IMMUTABLE` 5 lần là hiểu ngược hai nhãn volatility.',
             points: 1,
           },
           {

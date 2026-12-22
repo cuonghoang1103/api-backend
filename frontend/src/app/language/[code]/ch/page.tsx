@@ -13,6 +13,8 @@ import { BaoLuiVo, GiuVoMoi, KhungChoVo, khungCho } from '@/components/language/
 import type { VoBaiProps } from '@/components/sach-hoc/vo/kieu';
 import { useVoGiaoDien } from '@/lib/useVoGiaoDien';
 import { CH } from './data';
+import { CH_EN } from './tenEn';
+import { useNgonNgu } from '@/components/sach-hoc/chu/nen';
 import khung from './tu/khung.module.css';
 
 // 🀄 Phong cách "Tủ trăm chữ" (tu/, 22/12/2026): tủ 21 ngăn + sách khâu chỉ. Nạp chậm, ai học kiểu Cổ điển thì không phải tải.
@@ -28,11 +30,12 @@ const VO_BAI: VoBai = { Bai, nhanBuoi: () => true };
 /** Khoá CH — tiếng Trung từ 0 đến HSK 6. Nội dung ở data.ts + bai/, bộ khung ở components/sach-hoc. */
 export default function ChPage() {
   const code = String(useParams().code);
+  const en = useNgonNgu() === 'en';
   const { vo, sanSang } = useVoGiaoDien('trung');
   if (code !== 'zh') {
     return (
       <div style={{ maxWidth: 560, margin: '96px auto', padding: 16, textAlign: 'center' }}>
-        Khoá CH chỉ có ở mục Tiếng Trung. <Link href="/language/zh/ch" style={{ fontWeight: 600 }}>Mở khoá</Link>
+        {en ? 'This course is in the Chinese section.' : 'Khoá CH chỉ có ở mục Tiếng Trung.'} <Link href="/language/zh/ch" style={{ fontWeight: 600 }}>{en ? 'Open the course' : 'Mở khoá'}</Link>
       </div>
     );
   }
@@ -45,6 +48,7 @@ export default function ChPage() {
     <BaoDoiPhongCach khoa="trung" />
     <CoursePage
       course={CH}
+      en={CH_EN}
       khung={moi ? khung.khung : `${coDien.coDien} ${coDien.trung}`}
       tongQuan={moi ? veTongQuan : undefined}
       tran={moi}

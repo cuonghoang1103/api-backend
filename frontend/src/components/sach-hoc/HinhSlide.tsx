@@ -16,6 +16,7 @@ import { play, ngonNguKhoa } from './audio';
 import { inKhung } from './inKhung';
 import s from './course.module.css';
 import h from './hinh.module.css';
+import { useChu } from './chu/useChu';
 
 /** Tên hình → URL ảnh. URL https đi thẳng; tên thì lấy bản WebP trên CDN của web. */
 export function anhUrl(anh: string): string {
@@ -31,25 +32,26 @@ function Anh({ anh, alt, className }: { anh: string; alt: string; className?: st
 }
 
 export function HinhTu({ b }: { b: Extract<Block, { t: 'hinh' }> }) {
+  const cx = useChu();
   const [che, setChe] = useState<'' | 'nghia' | 'chu'>('');
   const nn = ngonNguKhoa();
-  const tenTieng = nn === 'en' ? 'Anh' : nn === 'zh' ? 'Trung' : 'Nhật';
+  const tenTieng = cx.tieng(nn);
   return (
     <div className={h.khung}>
       <div className={h.dau}>
-        <div className={s.quizTitle}>🖼️ {b.title ?? 'Từ vựng bằng hình'}</div>
+        <div className={s.quizTitle}>🖼️ {b.title ?? cx.tuBangHinh}</div>
         <div className={h.nutNhom}>
           <button type="button" className={`${s.btnGhost} ${che === 'nghia' ? h.bat : ''}`} onClick={() => setChe(che === 'nghia' ? '' : 'nghia')}>
-            {che === 'nghia' ? <Eye size={14} /> : <EyeOff size={14} />} Che nghĩa
+            {che === 'nghia' ? <Eye size={14} /> : <EyeOff size={14} />} {cx.cheNghia}
           </button>
           <button type="button" className={`${s.btnGhost} ${che === 'chu' ? h.bat : ''}`} onClick={() => setChe(che === 'chu' ? '' : 'chu')}>
-            {che === 'chu' ? <Eye size={14} /> : <EyeOff size={14} />} Che chữ {tenTieng}
+            {che === 'chu' ? <Eye size={14} /> : <EyeOff size={14} />} {cx.cheChu(tenTieng)}
           </button>
         </div>
       </div>
       <div className={h.luoi}>
         {b.items.map((x, i) => (
-          <button key={i} type="button" className={h.the} onClick={() => play({ text: doc(x.w) })} title="Chạm để nghe">
+          <button key={i} type="button" className={h.the} onClick={() => play({ text: doc(x.w) })} title={cx.chamNghe}>
             <Anh anh={x.anh} alt={x.vi} className={h.anhThe} />
             <span className={`${h.chuNhat} ${che === 'chu' ? h.che : ''}`}><Inline text={x.w} /></span>
             <span className={`${s.ro} ${h.ro} ${che === 'chu' ? h.che : ''}`}>{x.ro}</span>
@@ -74,6 +76,7 @@ export function Canh({ b }: { b: Extract<Block, { t: 'canh' }> }) {
 }
 
 function MotSlide({ sl, so, tong, tieuDeBo }: { sl: Slide; so: number; tong: number; tieuDeBo: string }) {
+  const cx = useChu();
   const [moDap, setMoDap] = useState(false);
   useEffect(() => setMoDap(false), [sl]);
   const nhieuHinh = (sl.anh?.length ?? 0) > 0;
@@ -118,7 +121,7 @@ function MotSlide({ sl, so, tong, tieuDeBo }: { sl: Slide; so: number; tong: num
           <span className={h.hoiChu}><Inline text={sl.hoi} /></span>
           {sl.dap && (moDap
             ? <span className={h.dap}><Inline text={sl.dap} /></span>
-            : <button type="button" className={h.nutDap} onClick={() => setMoDap(true)}>Xem đáp án</button>)}
+            : <button type="button" className={h.nutDap} onClick={() => setMoDap(true)}>{cx.xemDapAn}</button>)}
         </div>
       )}
       <div className={h.slideChan}><span>{tieuDeBo}</span><span>{so}/{tong}</span></div>
@@ -127,6 +130,7 @@ function MotSlide({ sl, so, tong, tieuDeBo }: { sl: Slide; so: number; tong: num
 }
 
 export function BoSlide({ b }: { b: Extract<Block, { t: 'slides' }> }) {
+  const cx = useChu();
   const [i, setI] = useState(0);
   const [toan, setToan] = useState(false);
   const goc = useRef<HTMLDivElement>(null);
@@ -152,28 +156,28 @@ export function BoSlide({ b }: { b: Extract<Block, { t: 'slides' }> }) {
 
   const sl = b.slides[i];
   return (
-    <div ref={goc} className={`${h.boSlide} ${toan ? h.toanMan : ''}`} tabIndex={0} aria-roledescription="bộ slide" aria-label={b.title}>
+    <div ref={goc} className={`${h.boSlide} ${toan ? h.toanMan : ''}`} tabIndex={0} aria-roledescription={cx.boSlide} aria-label={b.title}>
       <div className={h.boDau}>
         <div className={s.quizTitle}>📽️ {b.title}</div>
         <div className={h.nutNhom}>
-          <button type="button" className={s.btnGhost} onClick={inSlide} title="In / lưu PDF cả bộ slide"><Printer size={14} /> In slide</button>
+          <button type="button" className={s.btnGhost} onClick={inSlide} title={cx.inSlideTip}><Printer size={14} /> {cx.inSlide}</button>
           <button type="button" className={s.btnGhost} onClick={() => setToan(!toan)}>
-            {toan ? <Minimize2 size={14} /> : <Maximize2 size={14} />} {toan ? 'Thu nhỏ' : 'Toàn màn hình'}
+            {toan ? <Minimize2 size={14} /> : <Maximize2 size={14} />} {toan ? cx.thuNho : cx.toanMan}
           </button>
         </div>
       </div>
       <div className={h.manChieu}>
         <MotSlide key={i} sl={sl} so={i + 1} tong={tong} tieuDeBo={b.title} />
       </div>
-      {sl.ghi && <div className={h.ghiGiang}><b>🧑‍🏫 Giảng:</b> <Inline text={sl.ghi} /></div>}
+      {sl.ghi && <div className={h.ghiGiang}><b>🧑‍🏫 {cx.giang}</b> <Inline text={sl.ghi} /></div>}
       <div className={h.dieuKhien}>
-        <button type="button" className={s.btnGhost} onClick={() => toi(-1)} disabled={i === 0}><ChevronLeft size={16} /> Trước</button>
-        <div className={h.cham} role="tablist" aria-label="Chọn slide">
+        <button type="button" className={s.btnGhost} onClick={() => toi(-1)} disabled={i === 0}><ChevronLeft size={16} /> {cx.truoc}</button>
+        <div className={h.cham} role="tablist" aria-label={cx.chonSlide}>
           {b.slides.map((_, k) => (
             <button key={k} type="button" role="tab" aria-selected={k === i} aria-label={`Slide ${k + 1}`} className={`${h.chamNut} ${k === i ? h.chamBat : ''}`} onClick={() => setI(k)} />
           ))}
         </div>
-        <button type="button" className={s.btn} onClick={() => toi(1)} disabled={i === tong - 1}>Sau <ChevronRight size={16} /></button>
+        <button type="button" className={s.btn} onClick={() => toi(1)} disabled={i === tong - 1}>{cx.sau} <ChevronRight size={16} /></button>
       </div>
       {/* Bản in: mọi slide, mỗi slide một trang ngang — chỉ hiện khi đang in bộ này. */}
       <div ref={banInRef} className={h.banIn} aria-hidden>

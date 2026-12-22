@@ -1,7 +1,7 @@
 /* Mục "Ôn tập bằng thẻ" (OnTapThe.tsx) — dùng biến --lh-* của khoá, tự theo theme sáng/tối. */
 
 .root { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
-.jp { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
+.jp { font-family: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
 
 /* Bộ lọc */
 .filters { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid var(--lh-line); border-radius: 14px; background: var(--lh-surface); }

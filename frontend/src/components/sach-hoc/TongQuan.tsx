@@ -5,11 +5,12 @@ import { Check, Volume2, PlayCircle } from 'lucide-react';
 import { isReady, type Course } from './course';
 import type { Day, Lesson } from './types';
 import { Inline } from './Blocks';
-import { fmtDate, schedule, todayIso, type Plan } from './useTienDo';
+import {schedule, todayIso, type Plan } from './useTienDo';
 import { play } from './audio';
 import { NhomHocList } from './NhomHocList';
 import { mucHocTiep, xepNhomHoc } from './nhomHoc';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 export type Common = {
   course: Course;
@@ -28,6 +29,7 @@ export function dayDone(d: Day, done: string[]) {
 /* ─────────────────────────── Tổng quan một buổi ─────────────────────────── */
 
 export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay }: Common & { day: Day; onAskDay: () => void }) {
+  const cx = useChu();
   const DAYS = course.days;
   const INTRO = course.intro;
   // Tóm tắt lấy từ mục lục (manifest) — không cần tải nội dung buổi.
@@ -50,31 +52,29 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
           <span className={s.dayNum}>{course.dayNum(day.n)}</span>
         </div>
         <div className="min-w-0">
-          <div className={s.dayKind}>Tổng quan · Overview</div>
+          <div className={s.dayKind}>{cx.tongQuanNhan}</div>
           <h1 className={s.h1}>{course.dayName(day.n)}</h1>
         </div>
       </header>
       <div className={s.goal}>
-        <b>Buổi này gói gọn:</b> {sum.grammar.length ? `${sum.grammar.length} điểm ngữ pháp, ` : ''}
-        {sum.vocab.length ? `${sum.vocab.length} từ & cụm từ, ` : ''}
-        {sum.skills.length} bài kỹ năng{sum.quizzes.length ? `, ${sum.quizzes.length} bài tập` : ''}. Khoảng {sum.minutes} phút.
-        {date && <> Lịch học: <b>{fmtDate(date)}</b>{date === todayIso() ? ' (hôm nay)' : ''}.</>}
+        <b>{cx.buoiGom}</b> {cx.buoiGomDs(sum.grammar.length, sum.vocab.length, sum.skills.length, sum.quizzes.length, sum.minutes)}
+        {date && <> {cx.lichHoc} <b>{cx.ngay(date)}</b>{date === todayIso() ? ` (${cx.homNayThuong})` : ''}.</>}
       </div>
 
       {!sum.ready ? (
         <div className={s.soonBox}>
-          Buổi này đang được soạn theo sách. Bài sẽ hiện ở đây khi soạn xong.
+          {cx.dangSoan}
         </div>
       ) : (
         <>
           {firstTodo && (
             <div className={s.nextBox}>
               <div className="min-w-0">
-                <div className={s.nextLabel}>Học tiếp{tiep ? <> · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</> : null}</div>
+                <div className={s.nextLabel}>{cx.hocTiep}{tiep ? <> · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</> : null}</div>
                 <div className={s.nextTitle}>{course.label(firstTodo.kind)}: <Inline text={firstTodo.title} /></div>
               </div>
               <button type="button" className={s.btn} onClick={() => onOpen(firstTodo)}>
-                <PlayCircle size={16} /> Vào học
+                <PlayCircle size={16} /> {cx.vaoHoc}
               </button>
             </div>
           )}
@@ -87,8 +87,8 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
             let so = 0;
             return (
               <section className={s.gbox}>
-                <div className={s.gboxTitle}><span className={s.emo} aria-hidden>🎬 </span>Học bằng video — xem theo thứ tự {tongSo} video{tongGiay ? ` (~${Math.round(tongGiay / 60)} phút)` : ''}</div>
-                <p className={s.quizSub} style={{ marginBottom: 8 }}>Xem lần lượt từ ① xuống; bấm một video để mở đúng bài chứa nó.</p>
+                <div className={s.gboxTitle}><span className={s.emo} aria-hidden>🎬 </span>{cx.hocVideo(tongSo, Math.round(tongGiay / 60))}</div>
+                <p className={s.quizSub} style={{ marginBottom: 8 }}>{cx.videoMo}</p>
                 {lt.map((g) => (
                   <div key={g.ten} style={{ marginBottom: 10 }}>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>{g.ten}</div>
@@ -101,7 +101,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
                           <button key={v.id} type="button" className={s.checkRow} onClick={() => l && onOpen(l)} disabled={!l}>
                             <span className={s.tocDot} style={{ fontSize: 10, fontWeight: 700, display: 'grid', placeItems: 'center' }}>{so}</span>
                             <span className="min-w-0 flex-1 text-left">
-                              <span className={s.tocKind}>{v.giay ? `${Math.round(v.giay / 60)} phút` : 'video'}</span>
+                              <span className={s.tocKind}>{v.giay ? cx.phut(Math.round(v.giay / 60)) : 'video'}</span>
                               {v.tieuDe}
                             </span>
                           </button>
@@ -115,7 +115,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
           })()}
 
           <section className={s.gbox}>
-            <div className={s.gboxTitle}>1. Các bài trong buổi</div>
+            <div className={s.gboxTitle}>{cx.cacBaiBuoi}</div>
             {(() => {
               const hang = (l: Lesson, so?: number) => {
                 const isDone = done.includes(l.id);
@@ -123,7 +123,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
                   <button key={l.id} type="button" className={s.checkRow} onClick={() => onOpen(l)} disabled={!isReady(l)}>
                     <span className={`${s.tocDot} ${isDone ? s.tocDotDone : ''} ${so != null && !isDone ? s.tocDotSo : ''}`}>{isDone ? <Check size={11} strokeWidth={3} /> : so ?? null}</span>
                     <span className="min-w-0 flex-1 text-left">
-                      <span className={s.tocKind}>{course.label(l.kind)} · ~{l.minutes} phút</span>
+                      <span className={s.tocKind}>{course.label(l.kind)} · ~{cx.phut(l.minutes)}</span>
                       <Inline text={l.title} />
                     </span>
                   </button>
@@ -138,8 +138,8 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
               return nhom.map((n) => (
                 <details key={n.key} open={!!n.batDau} className={s.tqNhom}>
                   <summary className={s.tqNhomHead}>
-                    <b>{n.ten}</b>{n.batDau ? <em> — ★ bắt đầu ở đây</em> : null}
-                    <small> · {n.lessons.filter((l) => done.includes(l.id)).length}/{n.lessons.length} mục</small>
+                    <b>{n.ten}</b>{n.batDau ? <em> — ★ {cx.batDauDayThuong}</em> : null}
+                    <small> · {cx.mucTren(n.lessons.filter((l) => done.includes(l.id)).length, n.lessons.length)}</small>
                   </summary>
                   <p className={s.tocNhomMota}>{n.mota}</p>
                   <div className={s.checklist}>{n.lessons.map((l) => hang(l))}</div>
@@ -150,7 +150,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
 
           {sum.grammar.length > 0 && (
             <section className={s.gbox}>
-              <div className={s.gboxTitle}>2. Ngữ pháp của buổi</div>
+              <div className={s.gboxTitle}>{cx.nguPhapBuoi}</div>
               <ul className={s.noteList}>
                 {sum.grammar.map((g, i) => <li key={i} className={s.noteItem}>{g}</li>)}
               </ul>
@@ -159,11 +159,11 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
 
           {sum.vocab.length > 0 && (
             <section className={s.gbox}>
-              <div className={s.gboxTitle}>3. Từ vựng của buổi ({sum.vocab.length})</div>
-              <p className={s.quizSub} style={{ marginBottom: 10 }}>Bấm một từ để nghe. Che nghĩa tiếng Việt đi và tự nhớ lại là cách ôn nhanh nhất.</p>
+              <div className={s.gboxTitle}>{cx.tuVungBuoi(sum.vocab.length)}</div>
+              <p className={s.quizSub} style={{ marginBottom: 10 }}>{cx.tuVungMo}</p>
               <div className={s.wordGrid}>
                 {sum.vocab.map((v) => (
-                  <button key={v.w} type="button" className={s.wordChip} onClick={() => play({ text: v.w })} aria-label={`Nghe từ ${v.w.replace(/\{([^|}]+)\|[^}]+\}/g, '$1')}: ${v.vi}`} title="Bấm để nghe">
+                  <button key={v.w} type="button" className={s.wordChip} onClick={() => play({ text: v.w })} aria-label={cx.ngheTu(v.w.replace(/\{([^|}]+)\|[^}]+\}/g, '$1'), v.vi)} title={cx.bamNghe}>
                     <Volume2 size={14} className={s.wordChipLoa} aria-hidden />
                     <span className={s.wordChipChu}>
                       <b><Inline text={v.w} /></b>
@@ -177,7 +177,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
 
           {sum.quizzes.length > 0 && (
             <section className={s.gbox}>
-              <div className={s.gboxTitle}>4. Bài tập & điểm</div>
+              <div className={s.gboxTitle}>{cx.baiTapDiem}</div>
               <div className={s.checklist}>
                 {sum.quizzes.map((q) => {
                   const sc = scores[q.id];
@@ -186,25 +186,25 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
                     <button key={q.id} type="button" className={s.checkRow} onClick={() => l && onOpen(l)}>
                       <span className="min-w-0 flex-1 text-left">
                         {q.title}
-                        <span className={s.tocKind}>{q.count} câu</span>
+                        <span className={s.tocKind}>{cx.soCau(q.count)}</span>
                       </span>
                       <span className={sc == null ? s.muted : sc >= 80 ? s.good : s.bad} style={{ fontWeight: 600, fontSize: 14 }}>
-                        {sc == null ? 'Chưa làm' : `${sc}%`}
+                        {sc == null ? cx.chuaLam : `${sc}%`}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className={s.quizSub} style={{ marginTop: 10 }}>Dưới 80% thì nên làm lại bài đó trước khi sang buổi sau.</p>
+              <p className={s.quizSub} style={{ marginTop: 10 }}>{cx.duoi80}</p>
             </section>
           )}
 
           <div className={s.nextBox} style={{ marginTop: 28 }}>
             <div className="min-w-0">
-              <div className={s.nextTitle}>Tự kiểm tra cả buổi</div>
-              <div className={s.quizSub}>Gia sư ra câu hỏi trộn ngữ pháp + từ vựng của buổi {day.n}.</div>
+              <div className={s.nextTitle}>{cx.tuKiemBuoi}</div>
+              <div className={s.quizSub}>{cx.giaSuRa(day.n)}</div>
             </div>
-            <button type="button" className={s.btnGhost} onClick={onAskDay}>Hỏi gia sư</button>
+            <button type="button" className={s.btnGhost} onClick={onAskDay}>{cx.hoiGiaSu}</button>
           </div>
         </>
       )}

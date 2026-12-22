@@ -11,7 +11,7 @@
 :global(html.theme-dark) .gi { --g: #fdba74; }
 :global(html.theme-dark) .gna { --g: #67e8f9; }
 
-.jp { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
+.jp { font-family: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
 .tail { color: var(--g); font-weight: 800; }
 
 /* Mục lục nhỏ đầu trang */

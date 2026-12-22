@@ -1,18 +1,18 @@
 /**
  * Chữ giao diện MỚI của phòng CuongMini (19/10/2026) — song ngữ vi/en.
- * Khoá học viết cho người Việt nên mặc định TIẾNG VIỆT; chỉ khi người dùng đã chọn
- * English (cookie `locale=en` của LocaleContext) mới đổi. Không dùng hook ngữ cảnh:
- * app desktop dựng lại component này ngoài LocaleProvider.
+ * Mặc định TIẾNG VIỆT; chỉ khi người dùng đã chọn English (cookie `locale=en` của LocaleContext) mới đổi.
+ * App desktop dựng lại component này ngoài LocaleProvider ⇒ tiếng Việt.
  */
 export type NgonNguUI = 'vi' | 'en';
 
+/**
+ * Ngôn ngữ của phòng luyện nói khi không có hook (hàm gọi ngoài component). 23/12/2026: cả khung khoá học nay có hai thứ tiếng nên
+ * phòng này theo đúng lựa chọn chung của trang (cookie `locale`); component dùng `useNgonNgu()` để đổi ngay khi bấm VN/EN.
+ * (21/12 từng khoá ở tiếng Việt vì lúc đó phần còn lại của khung chưa có bản tiếng Anh.)
+ */
 export function ngonNguUI(): NgonNguUI {
   if (typeof document === 'undefined') return 'vi';
-  // 21/12/2026 (mục 92): khung khoá học (bài giảng, gia sư, phụ đề, lời CuongMini) LUÔN tiếng Việt, nên cookie
-  // `locale=en` của trang chung làm phòng luyện nói xen "Pause / Resume / Sentence / Save to review / Session summary"
-  // giữa giao diện Việt. Nay chỉ đổi sang tiếng Anh khi người học CHỌN RIÊNG cho phòng luyện nói (localStorage
-  // `cuongmini:ui = en`), không theo locale của trang.
-  try { return localStorage.getItem('cuongmini:ui') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; }
+  return /(?:^|;\s*)locale=en(?:;|$)/.test(document.cookie) ? 'en' : 'vi';
 }
 
 const CHU = {

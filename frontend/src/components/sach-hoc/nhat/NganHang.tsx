@@ -23,18 +23,20 @@ import {
 } from './nganHangThuan';
 import DeThi50 from './DeThi50';
 import st from './nganhang.module.css';
+import { useChuNhat } from '../chu/useChuNhat';
 
 type CheDo = 'xao20' | 'het' | 'chua' | 'sai';
 type Phien = { ds: MucNH[]; i: number; kq: (boolean | null)[]; tuyChon: string[][]; manh: number[][] };
 
 export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }) {
+  const cx = useChuNhat();
   const [kho0, setKho0] = useState<Record<number, CauNH[]> | null>(null);
-  const [loi, setLoi] = useState('');
+  const [loi, setLoi] = useState(false);
   useEffect(() => {
     let song = true;
     import('@/app/language/[code]/dekiru/bai/nganHangB13')
       .then((m) => { if (song) setKho0(m.NGAN_HANG); })
-      .catch(() => { if (song) setLoi('Chưa tải được ngân hàng câu — kiểm tra mạng rồi tải lại trang.'); });
+      .catch(() => { if (song) setLoi(true); });
     return () => { song = false; };
   }, []);
   // Đề thi 50 câu: tải chậm riêng (chỉ Bài 1–2 có đề); hỏng ⇒ chỉ ẩn thẻ đề thi, ngân hàng vẫn chạy.
@@ -111,39 +113,39 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
     setPhien({ ...phien, kq });
   };
 
-  if (loi) return <div className={st.box}>{loi}</div>;
-  if (!kho0) return <div className={st.box} aria-busy="true">Đang tải ngân hàng câu…</div>;
+  if (loi) return <div className={st.box}>{cx.loiNganHang}</div>;
+  if (!kho0) return <div className={st.box} aria-busy="true">{cx.dangTaiNh}</div>;
 
   const hetPhien = phien && phien.i >= phien.ds.length;
 
   return (
-    <section className={st.root} aria-label={b.title ?? 'Ngân hàng câu luyện'}>
+    <section className={st.root} aria-label={b.title ?? cx.nganHangTen}>
       <div className={st.head}>
-        <div className={st.title}>🗂️ {b.title ?? 'Ngân hàng câu luyện'}</div>
-        <div className={st.sub}>{chiDe ? 'Đề thi 50 câu kiểu Socrative · tính giờ · nộp bài mới chấm · điểm thang 10' : `${tatCa.length} câu · mỗi câu có giải thích · tiến độ lưu trên máy này`}</div>
+        <div className={st.title}>🗂️ {b.title ?? cx.nganHangTen}</div>
+        <div className={st.sub}>{chiDe ? cx.de50Mo : cx.nhMo(tatCa.length)}</div>
       </div>
 
       {baiCoDe.length > 0 && !phien && !chiDe && (
-        <div className={st.tabs} role="tablist" aria-label="Kiểu luyện">
+        <div className={st.tabs} role="tablist" aria-label={cx.kieuLuyen}>
           <button type="button" role="tab" aria-selected={the === 'nh'} className={st.tab} onClick={() => setThe('nh')}>
-            🗂️ Ngân hàng câu<small>xáo · làm lại câu sai</small>
+            🗂️ {cx.nhTab}<small>{cx.nhTabPhu}</small>
           </button>
           <button type="button" role="tab" aria-selected={the === 'de'} className={st.tab} onClick={() => setThe('de')}>
-            📝 Đề thi 50 câu<small>như Socrative · {baiCoDe.reduce((t, n) => t + (deThi?.[n]?.length ?? 0), 0)} đề</small>
+            📝 {cx.deTab}<small>{cx.deTabPhu(baiCoDe.reduce((t, n) => t + (deThi?.[n]?.length ?? 0), 0))}</small>
           </button>
         </div>
       )}
 
       {(the === 'de' || chiDe) && deThi && baiCoDe.length > 0 ? <DeThi50 de={deThi} bai={baiCoDe} />
-        : chiDe ? <div className={st.box} aria-busy="true">Đang tải đề thi…</div> : (<>
+        : chiDe ? <div className={st.box} aria-busy="true">{cx.dangTaiDe}</div> : (<>
       <div className={st.stats}>
         <div className={st.statWide}>
           <b>{pt}%</b>
-          <small>đã thuộc {soThuoc}/{loc.length} câu đang chọn</small>
+          <small>{cx.thuocChon(soThuoc, loc.length)}</small>
           <div className={st.bar}><i style={{ width: `${pt}%` }} /></div>
         </div>
-        <div className={st.stat}><b>{soSai}</b><small>câu đang sai</small></div>
-        <div className={st.stat}><b>{loc.length - soThuoc}</b><small>chưa thuộc</small></div>
+        <div className={st.stat}><b>{soSai}</b><small>{cx.cauDangSai}</small></div>
+        <div className={st.stat}><b>{loc.length - soThuoc}</b><small>{cx.chuaThuocNho}</small></div>
       </div>
 
       {!phien && (
@@ -151,24 +153,24 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
           <div className={st.filters}>
             {b.bai.length > 1 && (
               <div className={st.fRow}>
-                <span className={st.fLbl}>Bài</span>
+                <span className={st.fLbl}>{cx.baiNhan}</span>
                 {b.bai.map((n) => (
                   <button key={n} type="button" className={st.chip} aria-pressed={chonBai.includes(n)}
                     onClick={() => setChonBai((x) => (x.includes(n) ? (x.length > 1 ? x.filter((y) => y !== n) : x) : [...x, n].sort()))}>
-                    Bài {n}
+                    {cx.bai(n)}
                   </button>
                 ))}
               </div>
             )}
             <div className={st.fRow}>
-              <span className={st.fLbl}>Loại câu</span>
-              <button type="button" className={st.chip} aria-pressed={!chonLoai.length} onClick={() => setChonLoai([])}>Tất cả</button>
+              <span className={st.fLbl}>{cx.loaiCau}</span>
+              <button type="button" className={st.chip} aria-pressed={!chonLoai.length} onClick={() => setChonLoai([])}>{cx.tatCa}</button>
               {THU_TU_LOAI.filter((l) => demLoai.has(l)).map((l) => {
                 const d = demLoai.get(l)!;
                 return (
                   <button key={l} type="button" className={st.chip} aria-pressed={chonLoai.includes(l)}
                     onClick={() => setChonLoai((x) => (x.includes(l) ? x.filter((y) => y !== l) : [...x, l]))}>
-                    {TEN_LOAI[l].icon} {TEN_LOAI[l].ten}<small>{d.thuoc}/{d.n}</small>
+                    {TEN_LOAI[l].icon} {cx.loaiNh[l]}<small>{d.thuoc}/{d.n}</small>
                   </button>
                 );
               })}
@@ -176,27 +178,27 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
           </div>
           <div className={st.modes}>
             <button type="button" className={st.mode} onClick={() => batDau('xao20')} disabled={!loc.length}>
-              <span>🎲</span>Xáo 20 câu<small>nhanh, mỗi ngày</small>
+              <span>🎲</span>{cx.xao20}<small>{cx.xao20Phu}</small>
             </button>
             <button type="button" className={st.mode} onClick={() => batDau('het')} disabled={!loc.length}>
-              <span>📚</span>Làm hết {loc.length}<small>thứ tự xáo</small>
+              <span>📚</span>{cx.lamHet(loc.length)}<small>{cx.lamHetPhu}</small>
             </button>
             <button type="button" className={st.mode} onClick={() => batDau('chua')} disabled={loc.length === soThuoc}>
-              <span>🎯</span>Câu chưa thuộc<small>{loc.length - soThuoc} câu</small>
+              <span>🎯</span>{cx.cauChuaThuoc}<small>{cx.soCau(loc.length - soThuoc)}</small>
             </button>
             <button type="button" className={st.mode} onClick={() => batDau('sai')} disabled={!soSai}>
-              <span>🔁</span>Làm lại câu sai<small>{soSai} câu</small>
+              <span>🔁</span>{cx.lamLaiCauSai}<small>{cx.soCau(soSai)}</small>
             </button>
           </div>
-          {pt === 100 && loc.length > 0 && <div className={`${st.res} ${st.resOk}`}>🎉 Đã thuộc 100% phần đang chọn! Làm "Xáo 20 câu" vài hôm một lần để giữ.</div>}
+          {pt === 100 && loc.length > 0 && <div className={`${st.res} ${st.resOk}`}>{cx.thuoc100}</div>}
           <div className={st.footRow}>
             <button type="button" className={st.ghost} onClick={() => {
-              if (!window.confirm('Xoá tiến độ của các câu đang chọn trên máy này?')) return;
+              if (!window.confirm(cx.xoaChonHoi)) return;
               const moi = { ...docKho() };
               for (const m of loc) delete moi[m.khoa];
               ghiKho(moi);
               setKho(moi);
-            }}><RotateCcw size={14} /> Xoá tiến độ phần đang chọn</button>
+            }}><RotateCcw size={14} /> {cx.xoaChon}</button>
           </div>
         </>
       )}
@@ -229,6 +231,7 @@ function TheCau({ m, so, tong, kq, tuyChon, manh, daTraLoi, onTraLoi, onTiep, on
   m: MucNH; so: number; tong: number; kq: (boolean | null)[]; tuyChon: string[]; manh: number[];
   daTraLoi: boolean | null; onTraLoi: (d: boolean) => void; onTiep: () => void; onThoat: () => void;
 }) {
+  const cx = useChuNhat();
   const c = m.c;
   const nghe = 'nghe' in c ? c.nghe : undefined;
   const [chon, setChon] = useState<string | null>(null);
@@ -250,7 +253,7 @@ function TheCau({ m, so, tong, kq, tuyChon, manh, daTraLoi, onTraLoi, onTiep, on
   const kiemGo = () => {
     if (c.k !== 'go' || xong) return;
     const r = chamCau(go, c.dap, c.alt ?? []);
-    setGhiGo(r.kq === 'gan' ? (r.ghi ?? 'Gần đúng') : '');
+    setGhiGo(r.kq === 'gan' ? (r.ghi ? cx.ghiCham[r.ghi] ?? r.ghi : cx.ganDung) : '');
     onTraLoi(r.kq === 'dung');
   };
   const kiemGhep = () => {
@@ -262,8 +265,8 @@ function TheCau({ m, so, tong, kq, tuyChon, manh, daTraLoi, onTraLoi, onTiep, on
   return (
     <div className={st.card}>
       <div className={st.cardHead}>
-        <span className={st.tag}>{TEN_LOAI[c.l].icon} {TEN_LOAI[c.l].ten}{c.pt ? ` · ポイント ${c.pt}` : ''} · Bài {m.bai}</span>
-        <span>Câu {so}/{tong}</span>
+        <span className={st.tag}>{TEN_LOAI[c.l].icon} {cx.loaiNh[c.l]}{c.pt ? ` · ポイント ${c.pt}` : ''} · {cx.bai(m.bai)}</span>
+        <span>{cx.cauTren(so, tong)}</span>
       </div>
       {tong <= 24 ? (
         <div className={st.dots} aria-hidden>
@@ -276,7 +279,7 @@ function TheCau({ m, so, tong, kq, tuyChon, manh, daTraLoi, onTraLoi, onTiep, on
       <div className={st.q}><Inline text={c.q} /></div>
       {nghe && (
         <div className={st.row}>
-          <button type="button" className={st.btn} onClick={() => play({ text: chuDoc(nghe) })}><Volume2 size={16} /> Nghe lại</button>
+          <button type="button" className={st.btn} onClick={() => play({ text: chuDoc(nghe) })}><Volume2 size={16} /> {cx.ngheLai}</button>
           {xong && <span className={st.jp}><Inline text={nghe} /></span>}
         </div>
       )}
@@ -301,19 +304,19 @@ function TheCau({ m, so, tong, kq, tuyChon, manh, daTraLoi, onTraLoi, onTiep, on
       {c.k === 'go' && (
         <form className={st.goRow} onSubmit={(e) => { e.preventDefault(); kiemGo(); }}>
           <input className={st.input} value={go} onChange={(e) => setGo(e.target.value)} disabled={xong}
-            placeholder="Gõ hiragana (hoặc romaji: hatsuka)" lang="ja" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-          <button type="submit" className={st.btn} disabled={xong || !go.trim()}>Kiểm tra</button>
+            placeholder={cx.goHiraO} lang="ja" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+          <button type="submit" className={st.btn} disabled={xong || !go.trim()}>{cx.kiemTra}</button>
         </form>
       )}
 
       {c.k === 'ghep' && (
         <div className={st.ghep}>
-          <div className={st.ghepKhay} aria-label="Câu bạn đang xếp">
+          <div className={st.ghepKhay} aria-label={cx.cauDangXep}>
             {xep.length ? xep.map((j, k) => (
               <button key={`${j}-${k}`} type="button" className={st.manh} disabled={xong} onClick={() => setXep((x) => x.filter((_, t) => t !== k))}>
                 <Inline text={c.chips[j]} />
               </button>
-            )) : <span className={st.mo}>Chạm các mảnh bên dưới theo đúng thứ tự…</span>}
+            )) : <span className={st.mo}>{cx.chamManh}</span>}
           </div>
           <div className={st.ghepNguon}>
             {manh.filter((j) => !xep.includes(j)).map((j) => (
@@ -322,31 +325,32 @@ function TheCau({ m, so, tong, kq, tuyChon, manh, daTraLoi, onTraLoi, onTiep, on
               </button>
             ))}
           </div>
-          {!xong && <button type="button" className={st.btn} disabled={xep.length !== c.chips.length} onClick={kiemGhep}>Kiểm tra</button>}
+          {!xong && <button type="button" className={st.btn} disabled={xep.length !== c.chips.length} onClick={kiemGhep}>{cx.kiemTra}</button>}
         </div>
       )}
 
       {xong && (
         <div className={`${st.res} ${daTraLoi ? st.resOk : st.resNo}`}>
-          {daTraLoi ? '✅ Đúng!' : '❌ Chưa đúng'}
+          {daTraLoi ? cx.dungEmo : cx.kqSai}
           {ghiGo && <span><Inline text={ghiGo} /></span>}
-          {c.k === 'go' && <span>Đáp án: <b className={st.jp}><Inline text={c.dap} /></b></span>}
-          {c.k === 'ghep' && <span>Câu đúng: <b className={st.jp}><Inline text={c.dap.join('')} /></b></span>}
+          {c.k === 'go' && <span>{cx.dapAn} <b className={st.jp}><Inline text={c.dap} /></b></span>}
+          {c.k === 'ghep' && <span>{cx.cauDung} <b className={st.jp}><Inline text={c.dap.join('')} /></b></span>}
           <span><Inline text={c.why} /></span>
         </div>
       )}
 
       <div className={st.row}>
-        <button type="button" className={st.ghost} onClick={onThoat}>Dừng</button>
+        <button type="button" className={st.ghost} onClick={onThoat}>{cx.dungLai}</button>
         <span className={st.flex} />
-        {!xong && c.k !== 'chon' && <button type="button" className={st.ghost} onClick={() => onTraLoi(false)}>Không biết — xem đáp án</button>}
-        {xong && <button type="button" className={st.btn} onClick={onTiep} autoFocus>Câu tiếp <ArrowRight size={15} /></button>}
+        {!xong && c.k !== 'chon' && <button type="button" className={st.ghost} onClick={() => onTraLoi(false)}>{cx.khongBiet}</button>}
+        {xong && <button type="button" className={st.btn} onClick={onTiep} autoFocus>{cx.cauTiep} <ArrowRight size={15} /></button>}
       </div>
     </div>
   );
 }
 
 function KetThuc({ phien, onLai, onVe }: { phien: Phien; onLai: (ds: MucNH[]) => void; onVe: () => void }) {
+  const cx = useChuNhat();
   const dung = phien.kq.filter((x) => x === true).length;
   const sai = phien.ds.filter((_, i) => phien.kq[i] === false);
   const tong = phien.ds.length;
@@ -355,14 +359,14 @@ function KetThuc({ phien, onLai, onVe }: { phien: Phien; onLai: (ds: MucNH[]) =>
     <div className={st.card}>
       <div className={st.ketQua}>
         <b>{dung}/{tong}</b>
-        <span>câu đúng · quy ra thang 10: <b>{String(diem).replace('.', ',')}</b></span>
+        <span>{cx.cauDungThang} <b>{cx.thap(diem)}</b></span>
       </div>
       <div className={`${st.res} ${dung === tong ? st.resOk : sai.length > tong / 3 ? st.resNo : st.resGan}`}>
-        {dung === tong ? '🎉 Đúng hết! Phần này bạn đã nắm.' : sai.length > tong / 3 ? 'Sai khá nhiều — đọc lại giải thích bên dưới rồi làm lại câu sai ngay.' : 'Gần đủ rồi — làm lại các câu sai một lượt nữa.'}
+        {dung === tong ? cx.kqNhHet : sai.length > tong / 3 ? cx.kqNhNhieu : cx.kqNhGan}
       </div>
       {sai.length > 0 && (
         <>
-          <div className={st.sub}>Câu sai trong lượt này ({sai.length}):</div>
+          <div className={st.sub}>{cx.saiLuotNay(sai.length)}</div>
           <ol className={st.saiList}>
             {sai.map((m) => (
               <li key={m.khoa}>
@@ -377,8 +381,8 @@ function KetThuc({ phien, onLai, onVe }: { phien: Phien; onLai: (ds: MucNH[]) =>
         </>
       )}
       <div className={st.row}>
-        {sai.length > 0 && <button type="button" className={st.btn} onClick={() => onLai(sai)}><RotateCcw size={14} /> Làm lại {sai.length} câu sai</button>}
-        <button type="button" className={st.ghost} onClick={onVe}>Về ngân hàng câu</button>
+        {sai.length > 0 && <button type="button" className={st.btn} onClick={() => onLai(sai)}><RotateCcw size={14} /> {cx.lamLaiSai(sai.length)}</button>}
+        <button type="button" className={st.ghost} onClick={onVe}>{cx.veNganHang}</button>
       </div>
     </div>
   );

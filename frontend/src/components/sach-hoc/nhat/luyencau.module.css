@@ -1,7 +1,7 @@
 /* Luyện câu 2 chiều (LuyenCau.tsx) + giấy viết tay (GiayViet.tsx) — dùng biến --lh-* của khoá, tự theo theme sáng/tối. */
 
 .root { display: flex; flex-direction: column; gap: 14px; margin: 18px 0 26px; }
-.jp { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
+.jp { font-family: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
 
 /* Dải thành tích */
 .stats {

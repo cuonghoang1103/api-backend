@@ -15,6 +15,10 @@ export type Plan = {
 /* ── Lịch học ─────────────────────────────────────────────────────────── */
 
 export const WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const THANG_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** Tên bảy thứ, Chủ nhật đứng đầu, theo ngôn ngữ giao diện. */
+export const tenThu = (l: 'vi' | 'en') => (l === 'vi' ? WEEKDAYS : WEEKDAYS_EN);
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const todayIso = () => iso(new Date());
@@ -75,11 +79,16 @@ export function khoiLuong(k: KhoaLich, done: readonly string[]): { conLai: numbe
 /** Dưới 5 giờ thì tới nửa giờ, từ 5 giờ thì tròn giờ. */
 const tronGio = (g: number) => (g < 5 ? Math.round(g * 2) / 2 : Math.round(g));
 
-export function fmtDate(isoDate: string) {
+/** "T2, 5/1" · "Mon, 5 Jan" */
+export function fmtDate(isoDate: string, l: 'vi' | 'en' = 'vi') {
   const [y, m, d] = isoDate.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
-  return `${WEEKDAYS[dt.getDay()]}, ${d}/${m}`;
+  return l === 'vi' ? `${WEEKDAYS[dt.getDay()]}, ${d}/${m}` : `${WEEKDAYS_EN[dt.getDay()]}, ${d} ${THANG_EN[m - 1]}`;
 }
+
+/** Chữ ghi trong tệp lịch. Không truyền ⇒ tiếng Việt. */
+export type ChuLich = { buoi: (n: number, ten: string) => string; mo: (url: string) => string; den: (khoa: string, n: number) => string };
+const CHU_LICH: ChuLich = { buoi: (n, ten) => `Buổi ${n}: ${ten}`, mo: (u) => `Mở bài học: ${u}`, den: (k, n) => `Đến giờ học ${k} — Buổi ${n}` };
 
 /**
  * File .ics cho ứng dụng Lịch (macOS, iPad, Google Calendar): mỗi buổi một sự
@@ -87,7 +96,7 @@ export function fmtDate(isoDate: string) {
  * web: nhắc nhở của Lịch chạy cả khi trình duyệt đang đóng, trên mọi máy đã
  * đồng bộ iCloud — đúng thứ người học trên laptop + iPad cần.
  */
-export function buildIcs(plan: Plan, sessions: { n: number; title: string }[], url: string, courseTitle: string, stage: string): string {
+export function buildIcs(plan: Plan, sessions: { n: number; title: string }[], url: string, courseTitle: string, stage: string, chu: ChuLich = CHU_LICH): string {
   const dates = schedule(plan, sessions.length);
   const [hh, mm] = plan.time.split(':');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
@@ -102,12 +111,12 @@ export function buildIcs(plan: Plan, sessions: { n: number; title: string }[], u
       `DTSTAMP:${stamp}`,
       `DTSTART:${d}T${hh}${mm}00`,
       `DTEND:${d}T${endH}${mm}00`,
-      `SUMMARY:${esc(`${courseTitle} · Buổi ${s.n}: ${s.title}`)}`,
-      `DESCRIPTION:${esc(`Mở bài học: ${url}`)}`,
+      `SUMMARY:${esc(`${courseTitle} · ${chu.buoi(s.n, s.title)}`)}`,
+      `DESCRIPTION:${esc(chu.mo(url))}`,
       `URL:${url}`,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
-      `DESCRIPTION:${esc(`Đến giờ học ${courseTitle} — Buổi ${s.n}`)}`,
+      `DESCRIPTION:${esc(chu.den(courseTitle, s.n))}`,
       'TRIGGER:-PT10M',
       'END:VALARM',
       'END:VEVENT',

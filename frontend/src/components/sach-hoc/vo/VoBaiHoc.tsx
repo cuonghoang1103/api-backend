@@ -25,15 +25,20 @@ import { useKhungCanh } from './khung-canh/useKhungCanh';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './vo.module.css';
 import k from './khoi.module.css';
+import { useChu } from '../chu/useChu';
+import { GhiChuTiengViet } from '../chu/GhiChuTiengViet';
+import { useNgonNgu } from '../chu/nen';
+import { soThap } from '../chu/so';
 
 const TOC_DO = [0.75, 1, 1.25];
-const soVn = (n: number) => String(n).replace('.', ',');
 const itChuyenDong = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
+  const cx = useChu();
+  const ngonNgu = useNgonNgu();
   const { course, day, lesson, full, onTrang, neoBaiTap, luotLam } = p;
   const cacBai = useMemo(() => day.lessons.filter(isReady), [day]);
-  const trang = useMemo(() => (full?.blocks ? chiaTrang(full.blocks) : []), [full]);
+  const trang = useMemo(() => (full?.blocks ? chiaTrang(full.blocks, cx.trangCt) : []), [full, cx]);
   const cot = useMemo(() => trang.map((t) => chiaCot(t.blocks)), [trang]);
   const [so, setSo] = useState(0);
   const [trai, setTrai] = useState(false);
@@ -115,24 +120,24 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
   };
   /** Nhóm bài đứng ngoài các buổi (mở đầu, tra cứu): không có tab đầu, tab mang tên bài. */
   const ngoai = day.n === 0;
-  const tenBuoi = ngoai ? 'mở đầu và tra cứu' : course.dayName(day.n).toLowerCase();
+  const tenBuoi = ngoai ? cx.phanMoDau : cx.tenBuoiThuong(course.dayName(day.n));
   const nhan = (l: Lesson) => (ngoai ? l.title : ao.tenPhan?.(course, l) ?? course.label(l.kind));
   const chuaHoc = cacBai.find((l) => !daHoc(l)) ?? null;
   const tiep = lesson
-    ? { ten: baiSau ? `Phần tiếp: ${nhan(baiSau)}` : ngoai ? ao.nhanVe : `Xem tổng kết ${tenBuoi}`, mo: () => { setLuyen(null); xongVaSang(); } }
-    : chuaHoc ? { ten: `Học tiếp: ${nhan(chuaHoc)}`, mo: () => { setLuyen(null); p.onMoBai(chuaHoc); } } : null;
+    ? { ten: baiSau ? `${cx.phanTiep} ${nhan(baiSau)}` : ngoai ? ao.nhanVe : cx.xemTongKetBuoi(tenBuoi), mo: () => { setLuyen(null); xongVaSang(); } }
+    : chuaHoc ? { ten: `${cx.hocTiep}: ${nhan(chuaHoc)}`, mo: () => { setLuyen(null); p.onMoBai(chuaHoc); } } : null;
   const kc = useKhungCanh();
   const TrangTri = ao.TrangTri;
   const Khung = ao.KhungLuyen;
   const dangLuyen = Khung && p.noiDung && cachLuyen.some((l) => l.ma === luyen) ? luyen : null;
 
   const nutToc = TOC_DO.map((r) => (
-    <button key={r} type="button" className={s.nhan} aria-pressed={p.rate === r} aria-label={`Tốc độ đọc ${soVn(r)}`} onClick={() => p.onRate(r)}>{soVn(r)}×</button>
+    <button key={r} type="button" className={s.nhan} aria-pressed={p.rate === r} aria-label={`${cx.tocDoDoc} ${soThap(r, ngonNgu)}`} onClick={() => p.onRate(r)}>{soThap(r, ngonNgu)}×</button>
   ));
   const theLuyen = cachLuyen.length > 0 && (
       <div className={s.theLuyen}>{cachLuyen.map((l) => <button key={l.ma} type="button" onClick={() => moLuyen(l.ma)}><b>{l.ten}</b><span>{l.mo}</span></button>)}</div>
   );
-  const luyenO = theLuyen && <section className={s.luyen}><h3>Luyện cho nhớ</h3>{theLuyen}</section>;
+  const luyenO = theLuyen && <section className={s.luyen}><h3>{cx.luyenNho}</h3>{theLuyen}</section>;
 
   return (
     <TutorCtx.Provider value={tutor}>
@@ -143,24 +148,24 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
           <NutDoiNgonNgu lop={s.nhan} />
           <button type="button" className={s.nhan} onClick={p.onVe}>{ao.nhanVe}</button>
           {lesson && !dangLuyen && (
-            <button type="button" className={s.nhan} aria-pressed={trai} onClick={() => { stopAudio(); setTrai(!trai); lenDau(); }}>{trai ? 'Lật từng trang' : 'Trải cả bài để in'}</button>
+            <button type="button" className={s.nhan} aria-pressed={trai} onClick={() => { stopAudio(); setTrai(!trai); lenDau(); }}>{trai ? cx.latTung : cx.traiCa}</button>
           )}
-          {haiCot && <button type="button" className={`${s.nhan} ${s.nutMuc}`} aria-expanded={menu} onClick={() => setMenu(!menu)}>Mục lục</button>}
+          {haiCot && <button type="button" className={`${s.nhan} ${s.nutMuc}`} aria-expanded={menu} onClick={() => setMenu(!menu)}>{cx.mucLuc}</button>}
           {trai && lesson && (
-            <button type="button" className={s.nhan} onClick={() => { const e = p.giayRef.current; if (e) inKhung(e, { lop: `${s.vo} ${ao.lop} ${s.banIn}`, tieuDe: `${course.title}: ${lesson.title}` }); }}>In ra giấy / PDF</button>
+            <button type="button" className={s.nhan} onClick={() => { const e = p.giayRef.current; if (e) inKhung(e, { lop: `${s.vo} ${ao.lop} ${s.banIn}`, tieuDe: `${course.title}: ${lesson.title}` }); }}>{cx.inGiay}</button>
           )}
           {p.nutChu?.map((n) => <button key={n.ten} type="button" className={s.nhan} onClick={n.doi}>{n.ten}</button>)}
-          {!giaSu && !ao.hoiOMucLuc && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={moHoi}>Hỏi CuongMini</button>}
+          {!giaSu && !ao.hoiOMucLuc && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={moHoi}>{cx.hoiMini}</button>}
           {p.nutPhongCach?.(s.nhan)}
           <NutKhungCanh kc={kc} lop={s.nhan} />
-          <div className={s.toc} role="group" aria-label="Tốc độ đọc"><span aria-hidden>Tốc độ</span>{nutToc}</div>
+          <div className={s.toc} role="group" aria-label={cx.tocDoDoc}><span aria-hidden>{cx.tocDo}</span>{nutToc}</div>
         </header>
 
-        <nav ref={tabRef} className={s.tab} aria-label={`Các phần của ${tenBuoi}`}>
-          {!ngoai && <button type="button" aria-current={lesson ? undefined : 'page'} onClick={p.onMoNgay}>{ao.nhanNgay}<small>{course.summary(day).minutes} phút</small></button>}
+        <nav ref={tabRef} className={s.tab} aria-label={cx.cacPhan(tenBuoi)}>
+          {!ngoai && <button type="button" aria-current={lesson ? undefined : 'page'} onClick={p.onMoNgay}>{ao.nhanNgay}<small>{cx.phut(course.summary(day).minutes)}</small></button>}
           {cacBai.map((l) => (
             <button key={l.id} type="button" aria-current={lesson?.id === l.id ? 'page' : undefined} onClick={() => p.onMoBai(l)}>
-              {ao.hanPhan && !ngoai && <b className={s.tabHan} lang={course.lang}>{ao.hanPhan(course, l)}</b>}{nhan(l)}<small>{l.minutes} phút{daHoc(l) ? ', đã học' : ''}</small>
+              {ao.hanPhan && !ngoai && <b className={s.tabHan} lang={course.lang}>{ao.hanPhan(course, l)}</b>}{nhan(l)}<small>{cx.phut(l.minutes)}{daHoc(l) ? `, ${cx.daHocNho}` : ''}</small>
             </button>
           ))}
         </nav>
@@ -168,7 +173,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
         <div className={s.ba} data-rong={giaSu ? undefined : ''} data-hai-cot={haiCot || undefined} data-muc={menu || undefined}>
           <aside className={s.trai} data-mo={menu || undefined}>
             {TrangTri && <div className={s.trangTri} aria-hidden><TrangTri course={course} day={day} /></div>}
-            <nav ref={mucRef} className={s.muc} aria-label="Mục lục trang">
+            <nav ref={mucRef} className={s.muc} aria-label={cx.mucLucTrang}>
               {lesson ? (
                 <ol>
                   {trang.map((t, i) => (
@@ -180,9 +185,9 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
                   ))}
                 </ol>
               ) : (
-                <p>Đã học {cacBai.filter(daHoc).length} trên {cacBai.length} phần. Học lần lượt từ trên xuống. Mở một phần thì mục lục của phần đó hiện ở đây.</p>
+                <p>{cx.daHocPhan(cacBai.filter(daHoc).length, cacBai.length)}</p>
               )}
-              {ao.hoiOMucLuc && !giaSu && <button type="button" className={`${s.nut} ${s.hoiMuc}`} onClick={moHoi}>Hỏi CuongMini</button>}
+              {ao.hoiOMucLuc && !giaSu && <button type="button" className={`${s.nut} ${s.hoiMuc}`} onClick={moHoi}>{cx.hoiMini}</button>}
             </nav>
           </aside>
 
@@ -191,14 +196,15 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
               <Khung ma={dangLuyen} course={course} day={day} lessons={p.noiDung} loggedIn={p.loggedIn} onDoi={setLuyen} onVe={veBai} tiep={tiep} />
             )}
             <article ref={p.giayRef} className={`${s.giay} ${k.khoi}`} hidden={!!dangLuyen} data-trai={trai || undefined} key={maBai ?? 'ngay'}>
-              <div ref={tieuDeRef} tabIndex={-1} className={s.diemDau} role="note" aria-label={lesson ? `${lesson.title}${nay ? `, trang ${mo + 1} trên ${trang.length}` : ''}` : ao.nhanNgay} />
+              <div ref={tieuDeRef} tabIndex={-1} className={s.diemDau} role="note" aria-label={lesson ? `${lesson.title}${nay ? `, ${cx.trangTren(mo + 1, trang.length).toLowerCase()}` : ''}` : ao.nhanNgay} />
               {!lesson && <CaNgay ao={ao} {...p} cacBai={cacBai} luyen={luyenO} />}
               {lesson && (
                 <>
                   <header className={s.dauBai} hidden={!trai && mo > 0}>
                     <p className={s.nhom}>{ngoai ? course.title : <ChuHan text={`${course.badgeWord} ${course.dayNum(day.n)} · ${course.en(lesson.kind)}`} />}</p>
                     <h1>{lesson.title}</h1>
-                    <p className={s.dich}><b>Mục tiêu (Aims):</b> <ChuHan text={lesson.goal} /> <span className={s.phut}>~{lesson.minutes} phút</span></p>
+                    <p className={s.dich}><b>{cx.mucTieuAims}</b> <ChuHan text={lesson.goal} /> <span className={s.phut}>~{cx.phut(lesson.minutes)}</span></p>
+                    <GhiChuTiengViet />
                     {p.dauBai}
                   </header>
                   {full ? trang.map((t, i) => (
@@ -210,28 +216,28 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
                         : <Blocks blocks={t.blocks} sauTieuDe={p.sauTieuDe ? (j) => p.sauTieuDe?.(t.viTri[j]) : undefined} />}
                     </section>
                   )) : p.loiTai ? (
-                    <p className={s.cho} role="alert">Không tải được nội dung bài (mạng chập chờn hoặc web vừa cập nhật). <button type="button" className={s.nut} onClick={p.onThuLai}>Thử lại</button></p>
-                  ) : <p className={s.cho} aria-busy="true">Đang tải bài…</p>}
+                    <p className={s.cho} role="alert">{cx.loiTaiNoiDung} <button type="button" className={s.nut} onClick={p.onThuLai}>{cx.thuLai}</button></p>
+                  ) : <p className={s.cho} aria-busy="true">{cx.dangTaiBai}</p>}
 
                   {full && (
                     <footer className={s.cuoi}>
                       {cuoi && theLuyen && tiep && (
                         <section className={s.luyen}>
-                          <h3>Hết phần này. Làm hai bước nữa nhé</h3>
-                          <p><b>1.</b> Luyện cho nhớ, khoảng 5 phút. Chọn một cách:</p>
+                          <h3>{cx.hetPhan}</h3>
+                          <p><b>1.</b> {cx.buoc1}</p>
                           {theLuyen}
-                          <p><b>2.</b> Rồi bấm “{tiep.ten}”. Phần này được đánh dấu đã học.</p>
+                          <p><b>2.</b> {cx.buoc2(tiep.ten)}</p>
                         </section>
                       )}
                       <div className={s.latTrang}>
-                        {!trai && mo > 0 && <button type="button" className={s.nut} onClick={() => lat(mo - 1)}>Trang trước</button>}
-                        {(trai || mo === 0) && baiTruocDo && <button type="button" className={s.nut} onClick={() => p.onMoBai(baiTruocDo)}>Phần trước: {nhan(baiTruocDo)}</button>}
-                        {!trai && <span className={s.viTri}>Trang {mo + 1} trên {trang.length}</span>}
-                        {!cuoi && <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={() => lat(mo + 1)}><span>Lật sang: <Inline text={trang[mo + 1].ten} /></span></button>}
+                        {!trai && mo > 0 && <button type="button" className={s.nut} onClick={() => lat(mo - 1)}>{cx.trangTruoc}</button>}
+                        {(trai || mo === 0) && baiTruocDo && <button type="button" className={s.nut} onClick={() => p.onMoBai(baiTruocDo)}>{cx.phanTruoc} {nhan(baiTruocDo)}</button>}
+                        {!trai && <span className={s.viTri}>{cx.trangTren(mo + 1, trang.length)}</span>}
+                        {!cuoi && <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={() => lat(mo + 1)}><span>{cx.latSang} <Inline text={trang[mo + 1].ten} /></span></button>}
                         {cuoi && (
                           <>
-                            <button type="button" className={s.nut} aria-pressed={daHoc(lesson)} onClick={() => danhDau(lesson.id, !daHoc(lesson))}>{daHoc(lesson) ? 'Đã học xong' : 'Đánh dấu đã học'}</button>
-                            {p.onXoaDiem && <button type="button" className={s.nut} onClick={p.onXoaDiem}>Xoá điểm và làm lại</button>}
+                            <button type="button" className={s.nut} aria-pressed={daHoc(lesson)} onClick={() => danhDau(lesson.id, !daHoc(lesson))}>{daHoc(lesson) ? cx.daHocXong : cx.danhDau}</button>
+                            {p.onXoaDiem && <button type="button" className={s.nut} onClick={p.onXoaDiem}>{cx.xoaDiem}</button>}
                             <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={xongVaSang}>{tiep?.ten}</button>
                           </>
                         )}
@@ -243,15 +249,15 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
             </article>
           </div>
 
-          {giaSu && <aside className={s.phai} aria-label="Hỏi CuongMini"><div className={s.phieu}>{giaSu}</div></aside>}
+          {giaSu && <aside className={s.phai} aria-label={cx.hoiMini}><div className={s.phieu}>{giaSu}</div></aside>}
         </div>
         {p.nutVo && <div className={s.nutVo}>{p.nutVo}</div>}
       </div>
 
-      <div className={s.duoi} role="group" aria-label="Thanh nhanh">
-        <button type="button" className={s.nhan} aria-expanded={menu} onClick={() => { setMenu(!menu); if (!menu) window.scrollTo({ top: 0, behavior: itChuyenDong() ? 'auto' : 'smooth' }); }}>Mục lục</button>
+      <div className={s.duoi} role="group" aria-label={cx.thanhNhanh}>
+        <button type="button" className={s.nhan} aria-expanded={menu} onClick={() => { setMenu(!menu); if (!menu) window.scrollTo({ top: 0, behavior: itChuyenDong() ? 'auto' : 'smooth' }); }}>{cx.mucLuc}</button>
         {nutToc}
-        <button type="button" className={`${s.nhan} ${s.do}`} onClick={p.onHoi}>Hỏi</button>
+        <button type="button" className={`${s.nhan} ${s.do}`} onClick={p.onHoi}>{cx.hoi}</button>
       </div>
       <div className={s.toi} aria-hidden />
     </div>

@@ -7,8 +7,9 @@
  */
 import { useEffect, useState } from 'react';
 import { chamBuoi, ghiNgayHoc, layChuoi, type KetQuaCham, type NgonNguGoi, type TuMoi } from './apiCuongMini';
-import { c, ngonNguUI } from './chu';
+import { c } from './chu';
 import s from '../course.module.css';
+import { useNgonNgu } from '../chu/nen';
 
 export interface ThongKeBuoi {
   batDau: number;
@@ -38,7 +39,7 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
   /** Đánh dấu đã ghi ngày học (để khi đóng phòng không ghi lần hai). */
   daGhiChuoi: () => void;
 }) {
-  const ui = ngonNguUI();
+  const ui = useNgonNgu();
   const en = ui === 'en';
   /** Mốc KẾT THÚC chốt một lần lúc mở tổng kết — mục 90: trước đây tính Date.now() mỗi lần vẽ lại ⇒ "Thời lượng" cứ tăng. */
   const [ketThucLuc] = useState(() => Date.now());
@@ -103,7 +104,7 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
               // Phòng hờ máy chủ cũ còn trả Phát âm: không hiện điểm phát âm khi không phân tích âm thanh (mục 90).
               const laPA = (ma: string) => /^(pr|p|pron|pronunciation|phat_am|phatam)$/i.test(ma);
               const tc = cham.tieuChi.filter((t) => !laPA(t.ma));
-              const khong = cham.khongCham ?? (cham.tieuChi.some((t) => laPA(t.ma)) ? [{ ma: 'PR', ten: 'Phát âm', lyDo: 'Cần phân tích âm thanh — buổi này chỉ có bản chữ.' }] : []);
+              const khong = cham.khongCham ?? (cham.tieuChi.some((t) => laPA(t.ma)) ? [{ ma: 'PR', ten: en ? 'Pronunciation' : 'Phát âm', lyDo: en ? 'Needs audio analysis. This session only has the transcript.' : 'Cần phân tích âm thanh — buổi này chỉ có bản chữ.' }] : []);
               const tong = tc.length === cham.tieuChi.length ? cham.tong
                 : cham.thang === 'band' ? Math.floor((tc.reduce((a, t) => a + t.diem, 0) / Math.max(1, tc.length)) * 2 + 0.5) / 2
                   : Math.round(tc.reduce((a, t) => a + t.diem, 0) / Math.max(1, tc.length));

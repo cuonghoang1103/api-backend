@@ -350,6 +350,7 @@
 /* bài tập */
 .quiz { margin: 24px 0; padding: 18px; border: 1px solid var(--lh-line); border-radius: 14px; background: var(--lh-surface); }
 .quizTitle { font-size: 16px; font-weight: 650; color: var(--lh-ink); }
+.ghiChuTiengViet { margin: 6px 0 0; font-size: 13.5px; color: var(--lh-ink-3); }
 .quizSub { margin-top: 2px; font-size: 13.5px; color: var(--lh-ink-3); }
 .qItem { padding: 14px 0; border-bottom: 1px solid var(--lh-line); }
 .qItem:last-of-type { border-bottom: none; }
@@ -1083,7 +1084,8 @@
 
 /* ═══════════ Tiếng Nhật (khoá Dekiru) ═══════════ */
 .ja { font-family: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif; }
-.ja .exEn, .ja .wordW, .ja .dText, .ja .qText { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', var(--font-inter), sans-serif; }
+/* Phông có đủ dấu tiếng Việt đứng TRƯỚC phông Nhật: câu trộn hai thứ tiếng mà để Hiragino trước thì "phố" vỡ thành "phô ´". */
+.ja .exEn, .ja .wordW, .ja .dText, .ja .qText { font-family: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
 .ja .wordW { font-size: 20px; }
 .ja .exEn, .ja .dText { font-size: 17px; line-height: 2; }
 .ruby rt { font-size: 0.55em; font-weight: 500; color: var(--lh-ink-3); letter-spacing: 0; }

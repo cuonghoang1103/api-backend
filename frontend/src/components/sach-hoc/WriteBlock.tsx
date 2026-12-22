@@ -23,6 +23,7 @@ import type { Block } from './types';
 import { useCourse, useTutor } from './tutorContext';
 import s from './course.module.css';
 import { AI_TIMEOUT, play } from './audio';
+import { useChu } from './chu/useChu';
 
 /* ── Dữ liệu thứ tự nét (tải một lần cho cả trang) ─────────────────────── */
 
@@ -154,6 +155,7 @@ function gridPainter(luoi: Luoi, data: StrokeMap | null | undefined, ghost: bool
 function KhungNet({ ch, paths, chay, onXong, className }: {
   ch: string; paths?: string[]; chay: boolean; onXong: () => void; className?: string;
 }) {
+  const cx = useChu();
   // step = số nét đã vẽ xong; `null` = đứng yên, hiện đủ nét.
   const [step, setStep] = useState<number | null>(null);
   const n = paths?.length ?? 0;
@@ -165,7 +167,7 @@ function KhungNet({ ch, paths, chay, onXong, className }: {
     else xongRef.current(); // chữ không có dữ liệu nét ⇒ qua luôn
   }, [chay, n]);
   return (
-    <svg viewBox="0 0 109 109" className={className ?? s.wModelSvg} aria-label={`Chữ mẫu ${ch}`} role="img">
+    <svg viewBox="0 0 109 109" className={className ?? s.wModelSvg} aria-label={cx.chuMau(ch)} role="img">
       <path d="M54.5 0V109M0 54.5H109" className={s.wGuide} />
       {paths ? (
         <>
@@ -203,6 +205,7 @@ function KhungNet({ ch, paths, chay, onXong, className }: {
  * thứ tự nét lần lượt từng chữ). `che` ⇒ giấu mẫu, chỉ còn gợi ý + 🔊 (tự nhớ ra từ).
  */
 function ModelCell({ muc, data, goi, che }: { muc: string; data: StrokeMap | null; goi?: string; che: boolean }) {
+  const cx = useChu();
   const ky = Array.from(muc);
   const laTu = ky.length > 1;
   // dang = chỉ số chữ đang chạy nét; null = đứng yên.
@@ -217,8 +220,8 @@ function ModelCell({ muc, data, goi, che }: { muc: string; data: StrokeMap | nul
           {goi && <span className={s.wGoi}>{goi}</span>}
         </div>
         <div className={s.wModelFoot}>
-          <button type="button" className={s.wPlay} onClick={nghe} aria-label="Nghe từ cần viết"><Volume2 size={12} /> Nghe</button>
-          <span className={s.wCount}>{ky.length} chữ</span>
+          <button type="button" className={s.wPlay} onClick={nghe} aria-label={cx.ngheTuViet}><Volume2 size={12} /> {cx.ngheNut}</button>
+          <span className={s.wCount}>{cx.soChu(ky.length)}</span>
         </div>
       </div>
     );
@@ -237,13 +240,13 @@ function ModelCell({ muc, data, goi, che }: { muc: string; data: StrokeMap | nul
       )}
       <div className={s.wModelFoot}>
         <span className={s.wModelCh}>{muc}</span>
-        {tong > 0 && <span className={s.wCount}>{tong} nét</span>}
+        {tong > 0 && <span className={s.wCount}>{cx.soNet(tong)}</span>}
         {tong > 0 && (
-          <button type="button" className={s.wPlay} onClick={() => setDang(0)} aria-label={`Xem thứ tự nét ${muc}`} disabled={dang !== null}>
-            <Play size={12} /> Thứ tự nét
+          <button type="button" className={s.wPlay} onClick={() => setDang(0)} aria-label={cx.xemNet(muc)} disabled={dang !== null}>
+            <Play size={12} /> {cx.thuTuNet}
           </button>
         )}
-        {laTu && <button type="button" className={s.wPlay} onClick={nghe} aria-label={`Nghe ${muc}`}><Volume2 size={12} /></button>}
+        {laTu && <button type="button" className={s.wPlay} onClick={nghe} aria-label={cx.nghe(muc)}><Volume2 size={12} /></button>}
       </div>
       {goi && <div className={s.wGoi}>{goi}</div>}
     </div>
@@ -276,12 +279,13 @@ function PracticeRow({
   strokes: Stroke[] | undefined; onChange: (s: Stroke[]) => void;
   onActive: () => void; register: (h: HandCanvasHandle | null) => void;
 }) {
+  const cx = useChu();
   const ref = useRef<HandCanvasHandle | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const near = useNear(box);
   const luoi = useMemo(() => luoiCua(ch), [ch]);
   const painter = useMemo(() => gridPainter(luoi, data, ghost), [luoi, data, ghost]);
-  const loai = luoi.laTu ? 'từ' : 'chữ';
+  const loai = cx.loaiO(!!luoi.laTu);
   return (
     <div className={s.wRow}>
       <ModelCell muc={ch} data={data} goi={goi} che={che} />
@@ -303,11 +307,11 @@ function PracticeRow({
           // 120 px thiết kế mỗi ô — nét dày bằng nhau dù hàng chữ hay hàng từ.
           designWidth={luoi.cot * 120}
           background={painter}
-          ariaLabel={`Ô tập viết ${loai} ${ch}`}
+          ariaLabel={cx.oTapViet(loai, ch)}
         />}
         <div className={s.wRowTools}>
-          <button type="button" className={s.wMini} onClick={() => ref.current?.undo()} aria-label={`Hoàn tác nét ${loai} ${ch}`} title="Hoàn tác"><Undo2 size={14} /></button>
-          <button type="button" className={s.wMini} onClick={() => ref.current?.clear()} aria-label={`Xoá hàng ${loai} ${ch}`} title="Xoá hàng này"><X size={14} /></button>
+          <button type="button" className={s.wMini} onClick={() => ref.current?.undo()} aria-label={cx.hoanTacNet(loai, ch)} title={cx.hoanTac}><Undo2 size={14} /></button>
+          <button type="button" className={s.wMini} onClick={() => ref.current?.clear()} aria-label={cx.xoaHangX(loai, ch)} title={cx.xoaHang}><X size={14} /></button>
         </div>
       </div>
     </div>
@@ -319,6 +323,7 @@ function PracticeRow({
 type Saved = { v: 1; ink: Record<string, Stroke[]> };
 
 export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> }) {
+  const cx = useChu();
   const course = useCourse();
   const tutor = useTutor();
   const data = useStrokeData();
@@ -363,7 +368,7 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
   const written = chars.filter((c) => ink[c]?.length);
 
   const clearAll = () => {
-    if (!written.length || !confirm('Xoá hết chữ đã viết trong khối này?')) return;
+    if (!written.length || !confirm(cx.xoaKhoiHoi)) return;
     inkRef.current = {};
     setInk({});
     save(null);
@@ -418,10 +423,10 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
       if (d?.ketQua) {
         setRes({ text: d.ketQua, diem: d.diem ?? null });
         if (typeof d.diem === 'number') tutor.report(b.id, Math.max(0, Math.min(100, Math.round(d.diem))));
-      } else setErr(d?.lyDo === 'ai_unavailable' ? 'AI xem chữ đang tạm tắt.' : 'AI chưa xem được, thử lại nhé.');
+      } else setErr(d?.lyDo === 'ai_unavailable' ? cx.aiXemTat : cx.aiChuaXem);
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-      setErr(m?.status === 401 ? 'Đăng nhập để AI xem chữ.' : m?.data?.message || 'Không kết nối được AI.');
+      setErr(m?.status === 401 ? cx.dangNhapXemChu : m?.data?.message || cx.khongNoiAi);
     } finally {
       setBusy(false);
     }
@@ -432,34 +437,34 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
       <div className={s.quizTitle}>✍️ {b.title}</div>
       <div className={s.quizSub}>
         {b.note ?? (coTu
-          ? 'Bấm ▶ để xem thứ tự nét, tô theo chữ mờ ở dòng trên rồi tự viết lại cả từ ở dòng dưới (mỗi ô một chữ). Bật "Che mẫu" để tự nhớ ra từ từ nghĩa + 🔊.'
-          : 'Bấm ▶ để xem thứ tự nét, rồi tô theo chữ mờ ở ô đầu và tự viết ở hai ô sau. Viết bằng Apple Pencil, chuột hoặc ngón tay.')}
+          ? cx.vietTuMo
+          : cx.vietChuMo)}
       </div>
 
       <InkTools tool={tool} setTool={setTool} color={color} setColor={setColor}
         onUndo={() => { const h = active.current ? handles.current[active.current] : null; h?.undo(); }}
-        onClear={clearAll} clearLabel="Xoá hết">
-        <button type="button" className={`${s.inkTool} ${ghost ? s.inkToolOn : ''}`} onClick={() => setGhost(!ghost)} aria-pressed={ghost} title="Chữ mờ ở ô đầu để tô theo">
-          {ghost ? <Eye size={16} /> : <EyeOff size={16} />} <span>Chữ mờ</span>
+        onClear={clearAll} clearLabel={cx.xoaHet}>
+        <button type="button" className={`${s.inkTool} ${ghost ? s.inkToolOn : ''}`} onClick={() => setGhost(!ghost)} aria-pressed={ghost} title={cx.chuMoTip}>
+          {ghost ? <Eye size={16} /> : <EyeOff size={16} />} <span>{cx.chuMo}</span>
         </button>
         {coCheMau && (
           <button type="button" className={`${s.inkTool} ${che ? s.inkToolOn : ''}`}
             onClick={() => { const v = !che; setChe(v); if (v) setGhost(false); }}
-            aria-pressed={che} title="Giấu mẫu — chỉ còn nghĩa + 🔊, tự nhớ ra rồi viết">
-            <EyeOff size={16} /> <span>Che mẫu</span>
+            aria-pressed={che} title={cx.cheMauTip}>
+            <EyeOff size={16} /> <span>{cx.cheMau}</span>
           </button>
         )}
       </InkTools>
 
       {pages > 1 && (
         <div className={s.wPager}>
-          <button type="button" className={s.wMini} disabled={page === 0} onClick={() => setPage(page - 1)} aria-label="Nhóm trước"><ChevronLeft size={16} /></button>
+          <button type="button" className={s.wMini} disabled={page === 0} onClick={() => setPage(page - 1)} aria-label={cx.nhomTruoc}><ChevronLeft size={16} /></button>
           {Array.from({ length: pages }, (_, i) => (
             <button key={i} type="button" className={`${s.wChip} ${i === page ? s.wChipOn : ''}`} onClick={() => setPage(i)}>
               {chars.slice(i * PAGE, i * PAGE + PAGE).join(coTu ? '・' : '')}
             </button>
           ))}
-          <button type="button" className={s.wMini} disabled={page >= pages - 1} onClick={() => setPage(page + 1)} aria-label="Nhóm sau"><ChevronRight size={16} /></button>
+          <button type="button" className={s.wMini} disabled={page >= pages - 1} onClick={() => setPage(page + 1)} aria-label={cx.nhomSau}><ChevronRight size={16} /></button>
         </div>
       )}
 
@@ -483,22 +488,22 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
       </div>
 
       <div className={s.quizFoot}>
-        <span className={s.score}>Đã viết {written.length}/{chars.length} {coTu ? 'mục' : 'chữ'}</span>
+        <span className={s.score}>{cx.daViet(written.length, chars.length, coTu)}</span>
         <button type="button" className={s.btn} disabled={busy || !written.length} onClick={askAI}>
-          <Sparkles size={15} /> {busy ? 'AI đang xem…' : 'AI xem chữ'}
+          <Sparkles size={15} /> {busy ? cx.aiDangXem : cx.aiXemChu}
         </button>
       </div>
-      {written.length > 16 && <div className={s.quizSub}>AI xem tối đa 16 {coTu ? 'mục' : 'chữ'} đầu đã viết mỗi lần.</div>}
+      {written.length > 16 && <div className={s.quizSub}>{cx.toiDa16(coTu)}</div>}
       {err && <div className={`${s.feedback} ${s.bad}`}>{err}</div>}
       {res && (
         <div className={`${s.turnA} ${s.essayResult}`}>
-          {res.diem !== null && <div className={s.wScore}>Điểm AI: <b>{res.diem}</b>/100</div>}
+          {res.diem !== null && <div className={s.wScore}>{cx.diemAi} <b>{res.diem}</b>/100</div>}
           <ChatMarkdown content={res.text} renderMath={false} />
-          <button type="button" className={s.linkBtn} onClick={() => setRes(null)}><RotateCcw size={13} className="inline" /> Đóng nhận xét</button>
+          <button type="button" className={s.linkBtn} onClick={() => setRes(null)}><RotateCcw size={13} className="inline" /> {cx.dongNhanXet}</button>
         </div>
       )}
       <div className={s.wCredit}>
-        Thứ tự nét: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noreferrer">KanjiVG</a> © Ulrich Apel,{' '}
+        {cx.thuTuNet}: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noreferrer">KanjiVG</a> © Ulrich Apel,{' '}
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>
       </div>
     </div>

@@ -28,6 +28,8 @@ export type GanNhomHoc = { nhomHoc: string; thuTuHoc: number };
 
 export type NhomHocKhoa = {
   ds: NhomHocDef[];
+  /** Nhóm cuối cho mục chưa xếp (mặc định tên tiếng Việt). */
+  khac?: NhomHocDef;
   /** Gán nhóm cho các mục của MỘT bài (khoá theo id mục). null = bài này để phẳng. */
   gan: (lessons: Lesson[]) => Record<string, GanNhomHoc> | null;
 };
@@ -48,7 +50,7 @@ export function xepNhomHoc(lessons: Lesson[], khoa?: NhomHocKhoa | null): NhomDa
   const nhom = new Map<string, { nhom: NhomHocDef; ds: { l: Lesson; t: number; i: number }[] }>();
   lessons.forEach((l, i) => {
     const g = gan[l.id];
-    const n = (g && theoId.get(g.nhomHoc)) || NHOM_KHAC;
+    const n = (g && theoId.get(g.nhomHoc)) || (khoa.khac ?? NHOM_KHAC);
     if (!nhom.has(n.id)) nhom.set(n.id, { nhom: n, ds: [] });
     nhom.get(n.id)!.ds.push({ l, t: g?.thuTuHoc ?? Number.MAX_SAFE_INTEGER, i });
   });

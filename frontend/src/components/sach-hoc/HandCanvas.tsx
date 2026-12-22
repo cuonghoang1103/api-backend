@@ -25,6 +25,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Eraser, PenLine, Trash2, Undo2 } from 'lucide-react';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 export type InkColor = 'k' | 'b' | 'r';
 /** Một nét. `p` = [x, y, lực, x, y, lực…] chuẩn hoá theo chiều rộng; `w` = độ dày gốc / chiều rộng. */
@@ -171,6 +172,7 @@ const HandCanvas = forwardRef<HandCanvasHandle, Props>(function HandCanvas(
   { aspect, strokes: strokesProp, onChange, tool = 'pen', color = 'k', penWidth = 4, designWidth = 600, background, className, ariaLabel, onActive },
   ref,
 ) {
+  const cx = useChu();
   const wrap = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const [W, setW] = useState(0);
@@ -391,7 +393,7 @@ const HandCanvas = forwardRef<HandCanvasHandle, Props>(function HandCanvas(
         className={`${s.inkCanvas} ${tool === 'eraser' ? s.inkErase : ''}`}
         style={{ width: W || '100%', height: W ? W * aspect : '100%' }}
         role="img"
-        aria-label={ariaLabel ?? 'Ô viết tay'}
+        aria-label={ariaLabel ?? cx.oVietTay}
       />
     </div>
   );
@@ -402,21 +404,23 @@ export default HandCanvas;
 /* ── Thanh công cụ ──────────────────────────────────────────────────── */
 
 export function InkTools({
-  tool, setTool, color, setColor, onUndo, onClear, clearLabel = 'Xoá', children,
+  tool, setTool, color, setColor, onUndo, onClear, clearLabel: nhanXoa, children,
 }: {
   tool: Tool; setTool: (t: Tool) => void;
   color: InkColor; setColor: (c: InkColor) => void;
   onUndo?: () => void; onClear?: () => void; clearLabel?: string;
   children?: React.ReactNode;
 }) {
-  const names: Record<InkColor, string> = { k: 'Mực đen', b: 'Mực xanh', r: 'Mực đỏ' };
+  const cx = useChu();
+  const clearLabel = nhanXoa ?? cx.xoa;
+  const names: Record<InkColor, string> = cx.muc;
   return (
-    <div className={s.inkTools} role="toolbar" aria-label="Công cụ viết">
-      <button type="button" className={`${s.inkTool} ${tool === 'pen' ? s.inkToolOn : ''}`} onClick={() => setTool('pen')} aria-pressed={tool === 'pen'} title="Bút">
-        <PenLine size={16} /> <span>Bút</span>
+    <div className={s.inkTools} role="toolbar" aria-label={cx.congCuViet}>
+      <button type="button" className={`${s.inkTool} ${tool === 'pen' ? s.inkToolOn : ''}`} onClick={() => setTool('pen')} aria-pressed={tool === 'pen'} title={cx.but}>
+        <PenLine size={16} /> <span>{cx.but}</span>
       </button>
-      <button type="button" className={`${s.inkTool} ${tool === 'eraser' ? s.inkToolOn : ''}`} onClick={() => setTool('eraser')} aria-pressed={tool === 'eraser'} title="Tẩy (xoá cả nét)">
-        <Eraser size={16} /> <span>Tẩy</span>
+      <button type="button" className={`${s.inkTool} ${tool === 'eraser' ? s.inkToolOn : ''}`} onClick={() => setTool('eraser')} aria-pressed={tool === 'eraser'} title={cx.tayTip}>
+        <Eraser size={16} /> <span>{cx.tay}</span>
       </button>
       <span className={s.inkSep} aria-hidden />
       {(['k', 'b', 'r'] as InkColor[]).map((c) => (
@@ -433,8 +437,8 @@ export function InkTools({
       ))}
       <span className={s.inkSep} aria-hidden />
       {onUndo && (
-        <button type="button" className={s.inkTool} onClick={onUndo} title="Hoàn tác nét vừa viết">
-          <Undo2 size={16} /> <span>Hoàn tác</span>
+        <button type="button" className={s.inkTool} onClick={onUndo} title={cx.hoanTacTip}>
+          <Undo2 size={16} /> <span>{cx.hoanTac}</span>
         </button>
       )}
       {onClear && (

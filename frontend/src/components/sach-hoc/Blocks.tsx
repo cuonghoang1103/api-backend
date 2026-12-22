@@ -12,17 +12,21 @@ import { anhUrl } from './HinhSlide';
 import { ChuHan, CongThuc, NgatDong, OBangTrung, useTrungMoi } from './vo/khoiTrung';
 import { cauDocDuoc, coSoRieng, tachBoSung } from './vo/chuBoSung';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import type { Chu } from './chu/chung';
+import { Dam } from './chu/nen';
 
 /* ── Đọc to: xem audio.ts (mp3 giọng Anh từ máy chủ, lùi về giọng trình duyệt). ── */
 export { play } from './audio';
 
 function SpeakBtn({ text, label }: { text: string; label?: string }) {
+  const cx = useChu();
   const [on, setOn] = useState(false);
   return (
     <button
       type="button"
       className={`${s.speak} ${on ? s.speakOn : ''}`}
-      aria-label={label ?? `Nghe: ${text}`}
+      aria-label={label ?? cx.nghe(text)}
       onClick={() => {
         // play() TRƯỚC: nó gọi onEnd của lượt cũ (có thể chính nút này) rồi mới bật đèn.
         play({ text }, () => setOn(false));
@@ -80,9 +84,10 @@ export function Inline({ text }: { text: string }) {
 
 /** Tiêu đề (hoặc đoạn) có câu "phần này sách chưa có": vỏ mới thay bằng nhãn nhỏ "Bổ sung"; bản cũ giữ nguyên văn. `tho` = in chữ thô, không hiểu markup (như bản cũ). */
 export function ChuBoSung({ text, tho }: { text: string; tho?: boolean }) {
+  const cx = useChu();
   const voMoi = useContext(VoMoiCtx);
   const x = voMoi ? tachBoSung(text) : { chu: text, co: false };
-  return <>{x.co && <span className={s.boSung}>Bổ sung</span>}{tho ? <ChuHan text={x.chu} /> : <Inline text={x.chu} />}</>;
+  return <>{x.co && <span className={s.boSung}>{cx.boSung}</span>}{tho ? <ChuHan text={x.chu} /> : <Inline text={x.chu} />}</>;
 }
 /** Ô bảng ở vỏ mới: câu tiếng Anh trọn vẹn thì có loa. */
 function OBang({ c }: { c: string }) {
@@ -101,9 +106,6 @@ function OBang({ c }: { c: string }) {
  */
 type RoleKey = 'S' | 'V' | 'O' | 'C' | 'A' | 'N' | 'adj' | 'aux';
 const ROLE: Record<RoleKey, string> = { S: s.rS, V: s.rV, O: s.rO, C: s.rC, A: s.rA, N: s.rN, adj: s.rAdj, aux: s.rAux };
-const ROLE_VI: Record<RoleKey, string> = {
-  S: 'chủ ngữ', V: 'động từ', O: 'tân ngữ', C: 'bổ ngữ', A: 'trạng ngữ / trạng từ', N: 'danh từ', adj: 'tính từ', aux: 'trợ động từ, to be',
-};
 const ROLE_SHOW: Record<RoleKey, string> = { S: 'S', V: 'V', O: 'O', C: 'C', A: 'A', N: 'N', adj: 'adj', aux: 'do/be' };
 const TOKEN = /(\bWh-|\bto V\b|\b[SVOCA](?:-ing|-ed|3|2)?(?:\([^)]*\))?(?![\w'-])|\bN(?:\([^)]*\))?(?![\w'-])|\badj\b|\badv\b|\b(?:[Dd]o|[Dd]oes|[Dd]id|[Dd]on't|[Dd]oesn't|[Dd]idn't|[Aa]m|[Ii]s|[Aa]re|[Ww]as|[Ww]ere|[Bb]e|not|[Ww]ill|won't|[Hh]as|[Hh]ave)\b(?!'))/;
 function roleOf(p: string): RoleKey | null {
@@ -150,6 +152,7 @@ export function Formula({ text }: { text: string }) {
 const looksLikeFormula = (c: string) => (/^(S|V|N|Do|Does|Did|Am|Is|Are|Was|Were)\b/.test(c) || c.startsWith("Wh-")) && / \+ /.test(c) && c.length < 60;
 
 function FormulaLegend({ texts }: { texts: string[] }) {
+  const cx = useChu();
   // Chú thích S/V/O là của ngữ pháp tiếng Anh — khoá tiếng Nhật không dùng.
   const v0 = useCourse()?.voice ?? '';
   const ja = v0.startsWith('ja') || v0.startsWith('zh');
@@ -158,7 +161,7 @@ function FormulaLegend({ texts }: { texts: string[] }) {
   return (
     <div className={s.legend}>
       {roles.map((r) => (
-        <span key={r} className={s.legendItem}><span className={`${s.role} ${ROLE[r]}`}>{ROLE_SHOW[r]}</span> {ROLE_VI[r]}</span>
+        <span key={r} className={s.legendItem}><span className={`${s.role} ${ROLE[r]}`}>{ROLE_SHOW[r]}</span> {cx.vai(r)}</span>
       ))}
     </div>
   );
@@ -228,13 +231,14 @@ const isRight = (given: string, answers: string[]) => answers.some((a) => norm(a
  * phải soạn một lần.
  */
 function Hint({ hint, grammar }: { hint?: string; grammar?: string }) {
+  const cx = useChu();
   const index = useCourse()?.vocabIndex;
   const words = (hint ?? '').split(/\s*[,/]\s*/).map((w) => w.trim()).filter(Boolean);
   return (
     <div className={s.hintBox}>
       {words.length > 0 && (
         <div>
-          <b>Từ vựng:</b>{' '}
+          <b>{cx.tuVungNhan}</b>{' '}
           {words.map((w, i) => {
             const v = index?.get(w.toLowerCase());
             return (
@@ -247,13 +251,14 @@ function Hint({ hint, grammar }: { hint?: string; grammar?: string }) {
           })}
         </div>
       )}
-      {grammar && <div style={{ marginTop: words.length ? 4 : 0 }}><b>Ngữ pháp:</b> {grammar}</div>}
+      {grammar && <div style={{ marginTop: words.length ? 4 : 0 }}><b>{cx.nguPhapNhan}</b> {grammar}</div>}
     </div>
   );
 }
 
 /* ── Bài điền / dịch ── */
 function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
+  const cx = useChu();
   const tutor = useTutor();
   const v0 = useCourse()?.voice ?? '';
   const ja = v0.startsWith('ja');
@@ -286,8 +291,8 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
       <div className={s.quizTitle}><ChuBoSung text={b.title} tho /></div>
       <div className={s.quizSub}>
         {b.kind === 'translate'
-          ? `Gõ câu tiếng ${ja ? 'Nhật (kana hoặc kanji đều được)' : zh ? 'Trung (gõ chữ Hán)' : 'Anh'}. Máy chỉ so với đáp án mẫu — dịch khác mà vẫn đúng thì bấm "Nhờ gia sư chấm" hoặc tự xác nhận để tính điểm.`
-          : voMoi ? 'Gõ đáp án rồi bấm Kiểm tra ở từng câu, hoặc làm hết rồi bấm Kiểm tra cả bài để lưu điểm.' : 'Gõ đáp án vào ô trống rồi bấm Kiểm tra.'}
+          ? cx.dichHuongDan(ja ? 'ja' : zh ? 'zh' : 'en')
+          : voMoi ? cx.dienTung : cx.dienO}
       </div>
       {b.items.map((it, i) => {
         const state = !xem(i) || !vals[i].trim() ? '' : results[i] ? s.inputGood : s.inputBad;
@@ -299,7 +304,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
               {b.kind === 'fill' && it.hint && <span className={s.qHint}> (<ChuHan text={it.hint} />)</span>}
               {(b.kind === 'translate' || b.grammar) && (it.hint || b.grammar) && (
                 <button type="button" className={s.hintBtn} onClick={() => setHints({ ...hints, [i]: !hints[i] })}>
-                  <Lightbulb size={13} /> Gợi ý
+                  <Lightbulb size={13} /> {cx.goiY}
                 </button>
               )}
             </div>
@@ -315,45 +320,45 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                   if (tung[i]) setTung({ ...tung, [i]: false });
                 }}
                 onKeyDown={voMoi ? (e) => { if (e.key === 'Enter' && vals[i].trim()) setTung({ ...tung, [i]: true }); } : undefined}
-                aria-label={voMoi ? `Câu ${i + 1}` : undefined}
-                placeholder={b.kind === 'translate' ? `Câu tiếng ${ja ? 'Nhật' : zh ? 'Trung' : 'Anh'} của bạn…` : 'Đáp án…'}
+                aria-label={voMoi ? cx.cauSo(i + 1) : undefined}
+                placeholder={b.kind === 'translate' ? cx.cauCuaBan(ja ? 'ja' : zh ? 'zh' : 'en') : cx.dapAnCho}
                 autoCapitalize="off"
                 autoCorrect="off"
                 spellCheck={false}
               />
-              {voMoi && <button type="button" className={s.btnGhost} aria-label={`Kiểm tra câu ${i + 1}`} disabled={!vals[i].trim() || xem(i)} onClick={() => setTung({ ...tung, [i]: true })}>Kiểm tra</button>}
+              {voMoi && <button type="button" className={s.btnGhost} aria-label={cx.kiemCau(i + 1)} disabled={!vals[i].trim() || xem(i)} onClick={() => setTung({ ...tung, [i]: true })}>{cx.kiemTra}</button>}
             </div>
             {xem(i) && vals[i].trim() && (
               <div className={s.feedback}>
                 {khopMau[i] ? (
                   <span>
-                    <span className={s.good}><Check size={14} className="inline" /> Đúng</span>
+                    <span className={s.good}><Check size={14} className="inline" /> {cx.dung}</span>
                     {it.why && <span className={s.loiGiai}><Inline text={it.why} /></span>}
                   </span>
                 ) : results[i] ? (
                   <span>
-                    <span className={s.good}><Check size={14} className="inline" /> Tính đúng (bạn tự xác nhận)</span>
-                    <span className={s.muted}> · Đáp án mẫu: <b><ChuHan text={it.answers[0]} /></b> · </span>
-                    <button type="button" className={s.linkBtn} onClick={() => { const x = { ...xacNhan }; delete x[i]; setXacNhan(x); }}>Bỏ xác nhận</button>
+                    <span className={s.good}><Check size={14} className="inline" /> {cx.tuXacNhan}</span>
+                    <span className={s.muted}> · {cx.dapAnMau} <b><ChuHan text={it.answers[0]} /></b> · </span>
+                    <button type="button" className={s.linkBtn} onClick={() => { const x = { ...xacNhan }; delete x[i]; setXacNhan(x); }}>{cx.boXacNhan}</button>
                   </span>
                 ) : (
                   <span>
                     {b.kind === 'translate' ? (
-                      <span className={s.chuaKhop}>Chưa khớp đáp án mẫu — chưa chắc là sai, câu dịch có thể đúng theo cách khác. </span>
+                      <span className={s.chuaKhop}>{cx.chuaKhopDich} </span>
                     ) : (
-                      <span className={s.bad}><X size={14} className="inline" /> Chưa khớp đáp án mẫu. </span>
+                      <span className={s.bad}><X size={14} className="inline" /> {cx.chuaKhop} </span>
                     )}
                     {shown[i] ? (
-                      <span className={s.muted}>Đáp án: <b><ChuHan text={it.answers[0]} /></b> </span>
+                      <span className={s.muted}>{cx.dapAn} <b><ChuHan text={it.answers[0]} /></b> </span>
                     ) : (
-                      <button type="button" className={s.linkBtn} onClick={() => setShown({ ...shown, [i]: true })}>Xem đáp án</button>
+                      <button type="button" className={s.linkBtn} onClick={() => setShown({ ...shown, [i]: true })}>{cx.xemDapAn}</button>
                     )}
                     {shown[i] && it.why && <span className={s.loiGiai}><Inline text={it.why} /></span>}
                     {b.kind === 'translate' && (
                       <>
                         {' · '}
                         {daHoi[i] === vals[i].trim() ? (
-                          <span className={s.muted}><Sparkles size={12} className="inline" /> Đã gửi gia sư — xem nhận xét ở khung CuongMini</span>
+                          <span className={s.muted}><Sparkles size={12} className="inline" /> {cx.daGuiGiaSu}</span>
                         ) : (
                           <button
                             type="button"
@@ -361,20 +366,20 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                             onClick={() => {
                               setDaHoi({ ...daHoi, [i]: vals[i].trim() });
                               tutor.ask({
-                                label: `Chấm câu ${i + 1}: “${vals[i].trim().slice(0, 60)}”`,
+                                label: cx.chamCau(i + 1, vals[i].trim().slice(0, 60)),
                                 chu: it.q,
                                 cauHoi: `Câu tiếng Việt: "${it.q}". Tôi dịch: "${vals[i].trim()}". Đáp án mẫu: "${it.answers[0]}". Câu của tôi có đúng ngữ pháp và đúng nghĩa không (khác đáp án mẫu vẫn có thể đúng)? Mở đầu bằng một dòng kết luận: ĐÚNG / SAI / CHƯA CHẮC, rồi giải thích ngắn và sửa nếu cần.`,
                               });
                             }}
                           >
-                            <Sparkles size={12} className="inline" /> Nhờ gia sư chấm
+                            <Sparkles size={12} className="inline" /> {cx.nhoGiaSu}
                           </button>
                         )}
                         {' · '}
                         <button
                           type="button"
                           className={s.linkBtn}
-                          title="Sau khi đối chiếu đáp án mẫu hoặc gia sư xác nhận câu của bạn đúng — câu này sẽ được tính điểm, ghi rõ là tự xác nhận"
+                          title={cx.tuXacNhanMo}
                           onClick={() => {
                             const nx = { ...xacNhan, [i]: vals[i].trim() };
                             setXacNhan(nx);
@@ -382,7 +387,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                             tutor.report(b.id, Math.round((sc / b.items.length) * 100));
                           }}
                         >
-                          Câu mình đúng — tính điểm
+                          {cx.cauMinhDung}
                         </button>
                       </>
                     )}
@@ -396,15 +401,15 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
       <div className={s.quizFoot}>
         {checked ? (
           <span className={s.score}>
-            Đúng {score}/{b.items.length}
-            {soChuaKhop > 0 && <span className={s.scorePhu}> · {soChuaKhop} chưa khớp mẫu</span>}
-            {soTrong > 0 && <span className={s.scorePhu}> · {soTrong} câu chưa làm</span>}
+            {cx.dungTren(score, b.items.length)}
+            {soChuaKhop > 0 && <span className={s.scorePhu}> · {cx.chuaKhopMau(soChuaKhop)}</span>}
+            {soTrong > 0 && <span className={s.scorePhu}> · {cx.cauChuaLam(soTrong)}</span>}
           </span>
         ) : <span />}
         <div className="flex gap-2">
           {(checked || Object.values(tung).some(Boolean)) && (
             <button type="button" className={s.btnGhost} onClick={() => { setVals(b.items.map(() => '')); setChecked(false); setShown({}); setXacNhan({}); setDaHoi({}); setTung({}); }}>
-              <RotateCcw size={14} /> Làm lại
+              <RotateCcw size={14} /> {cx.lamLai}
             </button>
           )}
           <button
@@ -415,7 +420,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
               tutor.report(b.id, Math.round((score / b.items.length) * 100));
             }}
           >
-            {voMoi ? 'Kiểm tra cả bài' : 'Kiểm tra'}
+            {voMoi ? cx.kiemCaBai : cx.kiemTra}
           </button>
         </div>
       </div>
@@ -431,12 +436,13 @@ function Mcq({ b }: { b: KhoiMcq }) {
 }
 
 function McqDanhSach({ b }: { b: KhoiMcq }) {
+  const cx = useChu();
   const voMoi = useContext(VoMoiCtx);
   const { pick, choose, done, score, lamLai } = useTracNghiem(b);
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}><ChuBoSung text={b.title} tho /></div>
-      <div className={s.quizSub}>Chọn một đáp án. Chọn xong sẽ thấy ngay đúng sai và lý do.</div>
+      <div className={s.quizSub}>{cx.chonMot}</div>
       {b.items.map((it, i) => {
         const chosen = pick[i];
         return (
@@ -452,7 +458,7 @@ function McqDanhSach({ b }: { b: KhoiMcq }) {
             })}
             {chosen !== undefined && (
               <div className={`${s.feedback} ${chosen === it.correct ? s.good : s.bad}`}>
-                {chosen === it.correct ? 'Đúng. ' : 'Chưa đúng. '}
+                {chosen === it.correct ? cx.dungCham : cx.chuaDung}{' '}
                 <span className={s.muted}><Inline text={it.why} /></span>
               </div>
             )}
@@ -460,9 +466,9 @@ function McqDanhSach({ b }: { b: KhoiMcq }) {
         );
       })}
       <div className={s.quizFoot}>
-        <span className={s.score}>{done ? `Đã làm ${done}/${b.items.length} câu · đúng ${score}` : ''}</span>
+        <span className={s.score}>{done ? cx.daLam(done, b.items.length, score) : ''}</span>
         {done > 0 && (
-          <button type="button" className={s.btnGhost} onClick={lamLai}><RotateCcw size={14} /> Làm lại</button>
+          <button type="button" className={s.btnGhost} onClick={lamLai}><RotateCcw size={14} /> {cx.lamLai}</button>
         )}
       </div>
     </div>
@@ -471,6 +477,7 @@ function McqDanhSach({ b }: { b: KhoiMcq }) {
 
 /* ── Nghe chép đánh vần ── */
 function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
+  const cx = useChu();
   const tutor = useTutor();
   const { cu, nho } = useBanNho<{ vals: string[]; checked: Record<number, boolean>; lanSai: Record<number, number>; lo: Record<number, boolean> }>(b.id, b.items);
   const [vals, setVals] = useState<string[]>(() => cu.vals ?? b.items.map(() => ''));
@@ -501,8 +508,8 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
   };
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}><ChuBoSung text={b.title ?? 'Nghe và chép lại'} tho /></div>
-      <div className={s.quizSub}>Trong phòng thi bạn chỉ được nghe một lần. Hãy cố nghe ít lần nhất.</div>
+      <div className={s.quizTitle}><ChuBoSung text={b.title ?? cx.ngheChep} tho /></div>
+      <div className={s.quizSub}>{cx.ngheChepMo}</div>
       {b.items.map((it, i) => {
         const ok = checked[i] ? same(vals[i], it) : null;
         return (
@@ -518,7 +525,7 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
                   play({ text: it.spell, kieu: 'danhvan', toc: 0.85 });
                 }}
               >
-                <Volume2 size={15} /> Nghe{plays[i] > 0 ? ` (${plays[i]})` : ''}
+                <Volume2 size={15} /> {cx.ngheNut}{plays[i] > 0 ? ` (${plays[i]})` : ''}
               </button>
               <span className={s.qHint}>{i + 1}. {it.label}</span>
             </div>
@@ -532,23 +539,23 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
                   setVals(v);
                 }}
                 onKeyDown={(e) => e.key === 'Enter' && grade(i)}
-                placeholder="Gõ lại điều bạn nghe…"
+                placeholder={cx.goLai}
                 autoCapitalize="off"
                 autoCorrect="off"
                 spellCheck={false}
               />
-              <button type="button" className={s.btn} onClick={() => grade(i)}>Chấm</button>
+              <button type="button" className={s.btn} onClick={() => grade(i)}>{cx.cham}</button>
             </div>
             {ok !== null && (
               <div className={`${s.feedback} ${ok ? s.good : s.bad}`}>
                 {ok ? (
-                  <>Chính xác.{lechHoa(vals[i], it) && <span className={s.muted}> Nhớ viết hoa như tên riêng: <b>{it.answer}</b> (trong bài thi IELTS, viết hoa hay thường đều được chấp nhận).</span>}</>
+                  <>{cx.chinhXac}{lechHoa(vals[i], it) && <span className={s.muted}> <Dam t={cx.vietHoa(it.answer)} /></span>}</>
                 ) : lo[i] || (lanSai[i] ?? 0) >= 2 ? (
-                  <>Chưa đúng. Đáp án: <b>{it.answer}</b></>
+                  <>{cx.chuaDung} {cx.dapAn} <b>{it.answer}</b></>
                 ) : (
                   <>
-                    Chưa đúng — bấm <b>Nghe</b> lại rồi sửa và Chấm lần nữa.{' '}
-                    <button type="button" className={s.linkBtn} onClick={() => setLo((x) => ({ ...x, [i]: true }))}>Xem đáp án</button>
+                    <Dam t={cx.chuaDungNghe} />{' '}
+                    <button type="button" className={s.linkBtn} onClick={() => setLo((x) => ({ ...x, [i]: true }))}>{cx.xemDapAn}</button>
                   </>
                 )}
               </div>
@@ -563,17 +570,19 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
 /* ── Từ vựng: danh sách + tự kiểm tra (che nghĩa / che từ) ── */
 type VocabMode = 'all' | 'hideVi' | 'hideW';
 function Masked({ on, onShow, children, label }: { on: boolean; onShow: () => void; children: React.ReactNode; label: string }) {
+  const cx = useChu();
   if (!on) return <>{children}</>;
   return (
     <button type="button" className={s.mask} onClick={onShow} aria-label={label}>
       <span className={s.maskInner} aria-hidden>{children}</span>
-      <span className={s.maskHint}>chạm để xem</span>
+      <span className={s.maskHint}>{cx.chamXem}</span>
     </button>
   );
 }
 function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
+  const cx = useChu();
   const v0 = useCourse()?.voice ?? '';
-  const lang = v0.startsWith('ja') ? 'Nhật' : v0.startsWith('zh') ? 'Trung' : 'Anh';
+  const lang = cx.tieng(v0.startsWith('ja') ? 'ja' : v0.startsWith('zh') ? 'zh' : 'en');
   const [mode, setMode] = useState<VocabMode>('all');
   const [open, setOpen] = useState<Record<number, boolean>>({});
   const pick = (m: VocabMode) => { setMode(m); setOpen({}); };
@@ -582,16 +591,16 @@ function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
     <div className={s.vocab}>
       {b.items.length >= 4 && (
         <div className={s.vocabBar}>
-          <span className={s.vocabBarLabel}>Tự kiểm tra:</span>
-          {([['all', 'Xem đủ'], ['hideVi', 'Che nghĩa'], ['hideW', `Che từ tiếng ${lang}`]] as [VocabMode, string][]).map(([m, l]) => (
+          <span className={s.vocabBarLabel}>{cx.tuKiemTra}</span>
+          {([['all', cx.xemDu], ['hideVi', cx.cheNghia], ['hideW', cx.cheTu(lang)]] as [VocabMode, string][]).map(([m, l]) => (
             <button key={m} type="button" className={`${s.chip} ${mode === m ? s.chipOn : ''}`} aria-pressed={mode === m} onClick={() => pick(m)}>{l}</button>
           ))}
-          {mode !== 'all' && <span className={s.vocabBarCount}>đã lật {opened}/{b.items.length}</span>}
+          {mode !== 'all' && <span className={s.vocabBarCount}>{cx.daLat(opened, b.items.length)}</span>}
         </div>
       )}
       {mode !== 'all' && (
         <div className={s.vocabHow}>
-          {mode === 'hideVi' ? `Nhìn từ tiếng ${lang}, nói to nghĩa tiếng Việt, rồi chạm vào ô mờ để kiểm tra.` : `Nhìn nghĩa tiếng Việt, nói to (hoặc viết ra giấy) từ tiếng ${lang}, rồi chạm để kiểm tra.`}
+          {mode === 'hideVi' ? cx.nhinTu(lang) : cx.nhinNghia(lang)}
         </div>
       )}
       {b.items.map((v, k) => {
@@ -603,12 +612,12 @@ function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
             {hideW ? <span className={s.speakGhost} aria-hidden /> : <SpeakBtn text={v.w} />}
             <div className="min-w-0">
               <div className={s.wordHead}>
-                <Masked on={hideW} onShow={show} label={`Hiện từ tiếng ${lang}`}>
+                <Masked on={hideW} onShow={show} label={cx.hienTu(lang)}>
                   <span className={s.wordW}><Inline text={v.w} /></span>
                 </Masked>
                 <span className={`${s.wordPos} ${POS_CLASS(v.pos)}`}>{v.pos}</span>
                 {!hideW && <span className={s.wordIpa}>{v.ipa}</span>}
-                <Masked on={hideVi} onShow={show} label="Hiện nghĩa">
+                <Masked on={hideVi} onShow={show} label={cx.hienNghia}>
                   <span className={s.wordVi}><Inline text={v.vi} /></span>
                 </Masked>
               </div>
@@ -635,7 +644,7 @@ function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
   );
 }
 
-function renderBlock(b: Block, i: number) {
+function renderBlock(b: Block, i: number, cx: Chu) {
         switch (b.t) {
           case 'h':
             return <h2 key={i} className={s.h2}><span className={s.pill}>{b.text}</span></h2>;
@@ -648,7 +657,7 @@ function renderBlock(b: Block, i: number) {
               <div key={i} className={s.tableWrap}>
                 <FormulaLegend texts={b.rows.map((r) => r.formula)} />
                 <table className={`${s.table} ${s.stackTable}`}>
-                  <thead><tr><th>Công thức (Formula)</th><th>Ví dụ</th></tr></thead>
+                  <thead><tr><th>{cx.congThucCot}</th><th>{cx.viDu}</th></tr></thead>
                   <tbody>
                     {b.rows.map((r) => (
                       <tr key={r.formula}>
@@ -709,7 +718,7 @@ function renderBlock(b: Block, i: number) {
                   <summary className={s.noteGonTom}>
                     <span className={s.noteIcon} aria-hidden>📌</span>
                     <span className={s.noteTitle}>{b.title}</span>
-                    <span className={s.noteGonGoi}>Làm xong rồi bấm để mở</span>
+                    <span className={s.noteGonGoi}>{cx.lamXongMo}</span>
                   </summary>
                   <ul className={s.noteList}>
                     {b.items.map((it, j) => <li key={j} className={s.noteItem}><Inline text={it} /></li>)}
@@ -752,7 +761,7 @@ function renderBlock(b: Block, i: number) {
           case 'recap':
             return (
               <div key={i} className={s.recap}>
-                <div className={s.recapTitle}><span aria-hidden>🎯</span> {b.title ?? 'Tóm tắt nhanh'}</div>
+                <div className={s.recapTitle}><span aria-hidden>🎯</span> {b.title ?? cx.tomTat}</div>
                 <ol className={s.recapList}>
                   {b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}
                 </ol>
@@ -761,7 +770,7 @@ function renderBlock(b: Block, i: number) {
           case 'rule':
             return (
               <div key={i} className={s.rule}>
-                <span className={s.ruleTag}>Công thức 1 dòng</span>
+                <span className={s.ruleTag}>{cx.congThuc1}</span>
                 <span className={`${s.formula} ${s.ruleFormula}`}><CongThuc text={b.formula}><Formula text={b.formula} /></CongThuc></span>
                 {b.vi && <span className={s.ruleVi}><Inline text={b.vi} /></span>}
               </div>
@@ -773,7 +782,7 @@ function renderBlock(b: Block, i: number) {
                   <div key={g.sound} className={s.abcRow}>
                     <span className={s.abcSound}>{g.sound}</span>
                     {g.letters.map((x) => (
-                      <button key={x.l} type="button" className={s.letter} onClick={() => play(x.doc ? { text: x.doc } : { text: x.l, kieu: 'danhvan' })} aria-label={`Nghe chữ ${x.l}`}>
+                      <button key={x.l} type="button" className={s.letter} onClick={() => play(x.doc ? { text: x.doc } : { text: x.l, kieu: 'danhvan' })} aria-label={cx.ngheChu(x.l)}>
                         <span className={s.letterL}>{x.l}</span>
                         <span className={s.letterIpa}><ChuHan text={x.ipa} /></span>
                       </button>
@@ -811,12 +820,13 @@ export function Blocks({ blocks, framed = false, sauTieuDe, moc }: {
   /** Mốc cuộn tới (id `vt-<i>`) đặt trước khối thứ i, dành cho khối không phải `h`. */
   moc?: ReadonlySet<string>;
 }) {
-  const ve = (b: Block, i: number) => (moc?.has(`vt-${i}`) ? <Fragment key={`moc-${i}`}><span id={`vt-${i}`} className={s.mocTrang} />{renderBlock(b, i)}</Fragment> : renderBlock(b, i));
+  const cx = useChu();
+  const ve = (b: Block, i: number) => (moc?.has(`vt-${i}`) ? <Fragment key={`moc-${i}`}><span id={`vt-${i}`} className={s.mocTrang} />{renderBlock(b, i, cx)}</Fragment> : renderBlock(b, i, cx));
   if (!framed) {
     if (!sauTieuDe) return <>{blocks.map(ve)}</>;
     return <>{blocks.flatMap((b, i) => {
       const them = b.t === 'h' ? sauTieuDe(i) : null;
-      return them ? [renderBlock(b, i), <Fragment key={`sau-${i}`}>{them}</Fragment>] : [ve(b, i)];
+      return them ? [renderBlock(b, i, cx), <Fragment key={`sau-${i}`}>{them}</Fragment>] : [ve(b, i)];
     })}</>;
   }
   const out: React.ReactNode[] = [];
@@ -839,7 +849,7 @@ export function Blocks({ blocks, framed = false, sauTieuDe, moc }: {
       if (them) box.items.push(<Fragment key={`sau-${i}`}>{them}</Fragment>);
     } else if (IS_EXERCISE.has(b.t)) {
       close();
-      out.push(renderBlock(b, i));
+      out.push(renderBlock(b, i, cx));
     } else if (box) {
       (box as { items: React.ReactNode[] }).items.push(ve(b, i));
     } else {

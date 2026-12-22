@@ -14,6 +14,7 @@ import { Inline } from './Blocks';
 import { play } from './audio';
 import { useCourse } from './tutorContext';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 type Item = { w: string; pos: string; ipa: string; vi: string; n: number };
 type Hide = 'all' | 'hideVi' | 'hideW';
@@ -34,6 +35,7 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 export default function TraTuVung() {
+  const cx = useChu();
   const course = useCourse();
   const all = useMemo<Item[]>(() => {
     if (!course) return [];
@@ -71,8 +73,8 @@ export default function TraTuVung() {
     return (
       <div className={s.flashWrap}>
         <div className={s.flashTop}>
-          <span className={s.muted}>Thẻ {card.i + 1}/{card.deck.length} · {name(it.n)}</span>
-          <button type="button" className={s.btnGhost} onClick={() => setCard(null)}>Về danh sách</button>
+          <span className={s.muted}>{cx.the(card.i + 1, card.deck.length)} · {name(it.n)}</span>
+          <button type="button" className={s.btnGhost} onClick={() => setCard(null)}>{cx.veDanhSach}</button>
         </div>
         <button type="button" className={`${s.flash} ${card.flip ? s.flashOn : ''}`} onClick={() => {
           if (!card.flip && !card.viFirst) play({ text: it.w });
@@ -86,16 +88,16 @@ export default function TraTuVung() {
               <span className={`${s.wordPos} ${POS_CLASS(it.pos)}`} style={{ marginLeft: 8 }}>{it.pos}</span>
             </span>
           ) : (
-            <span className={s.flashHint}>{card.viFirst ? 'Nói to từ tiếng Anh — rồi chạm để lật' : 'Nói to nghĩa tiếng Việt — rồi chạm để lật'}</span>
+            <span className={s.flashHint}>{card.viFirst ? cx.latTu : cx.latNghia}</span>
           )}
         </button>
         <div className={s.flashNav}>
-          <button type="button" className={s.btnGhost} disabled={card.i === 0} onClick={() => setCard({ ...card, i: card.i - 1, flip: false })}><ArrowLeft size={15} /> Trước</button>
-          <button type="button" className={s.btnGhost} onClick={() => play({ text: it.w })}><Volume2 size={15} /> Nghe</button>
+          <button type="button" className={s.btnGhost} disabled={card.i === 0} onClick={() => setCard({ ...card, i: card.i - 1, flip: false })}><ArrowLeft size={15} /> {cx.truoc}</button>
+          <button type="button" className={s.btnGhost} onClick={() => play({ text: it.w })}><Volume2 size={15} /> {cx.ngheNut}</button>
           {card.i < card.deck.length - 1 ? (
-            <button type="button" className={s.btn} onClick={() => setCard({ ...card, i: card.i + 1, flip: false })}>Tiếp <ArrowRight size={15} /></button>
+            <button type="button" className={s.btn} onClick={() => setCard({ ...card, i: card.i + 1, flip: false })}>{cx.tiep} <ArrowRight size={15} /></button>
           ) : (
-            <button type="button" className={s.btn} onClick={() => setCard({ ...card, deck: shuffle(card.deck), i: 0, flip: false })}><RotateCcw size={15} /> Trộn lại từ đầu</button>
+            <button type="button" className={s.btn} onClick={() => setCard({ ...card, deck: shuffle(card.deck), i: 0, flip: false })}><RotateCcw size={15} /> {cx.tronLai}</button>
           )}
         </div>
       </div>
@@ -109,14 +111,14 @@ export default function TraTuVung() {
           className={s.input}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt (gõ không dấu cũng được)…"
+          placeholder={cx.timTuO}
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          aria-label="Tìm từ"
+          aria-label={cx.timTu}
         />
         <div className={s.chips}>
-          <button type="button" className={`${s.chip} ${day === 0 ? s.chipOn : ''}`} onClick={() => setDay(0)}>Tất cả ({all.length})</button>
+          <button type="button" className={`${s.chip} ${day === 0 ? s.chipOn : ''}`} onClick={() => setDay(0)}>{cx.tatCa} ({all.length})</button>
           {days.map((n) => (
             <button key={n} type="button" className={`${s.chip} ${day === n ? s.chipOn : ''}`} onClick={() => setDay(n)}>
               {name(n)} ({all.filter((x) => x.n === n).length})
@@ -124,22 +126,22 @@ export default function TraTuVung() {
           ))}
         </div>
         <div className={s.vocabBar} style={{ border: 'none', padding: 0, background: 'none' }}>
-          <span className={s.vocabBarLabel}>Tự kiểm tra:</span>
-          {([['all', 'Xem đủ'], ['hideVi', 'Che nghĩa'], ['hideW', 'Che từ tiếng Anh']] as [Hide, string][]).map(([m, l]) => (
+          <span className={s.vocabBarLabel}>{cx.tuKiemTra}</span>
+          {([['all', cx.xemDu], ['hideVi', cx.cheNghia], ['hideW', cx.cheTuAnh]] as [Hide, string][]).map(([m, l]) => (
             <button key={m} type="button" className={`${s.chip} ${hide === m ? s.chipOn : ''}`} aria-pressed={hide === m} onClick={() => { setHide(m); setOpen({}); }}>{l}</button>
           ))}
           <span className={s.traSep} />
           <button type="button" className={s.btnGhost} disabled={!list.length} onClick={() => setCard({ deck: shuffle(list), i: 0, flip: false, viFirst: false })}>
-            <Shuffle size={14} /> Thẻ nhớ Anh → Việt
+            <Shuffle size={14} /> {cx.theAnhViet}
           </button>
           <button type="button" className={s.btnGhost} disabled={!list.length} onClick={() => setCard({ deck: shuffle(list), i: 0, flip: false, viFirst: true })}>
-            <Shuffle size={14} /> Thẻ nhớ Việt → Anh
+            <Shuffle size={14} /> {cx.theVietAnh}
           </button>
         </div>
       </div>
 
       <div className={s.muted} style={{ fontSize: 13.5, margin: '10px 2px' }}>
-        {list.length} từ{q ? ` khớp “${q}”` : ''}. Bấm 🔊 để nghe. Muốn xem câu ví dụ, mở bài của buổi đó.
+        {cx.dsTu(list.length, q)}
       </div>
 
       <div className={s.vocab}>
@@ -150,11 +152,11 @@ export default function TraTuVung() {
           return (
             <div key={`${v.n}-${v.w}`} className={s.traRow}>
               {hw ? <span className={s.speakGhost} aria-hidden /> : (
-                <button type="button" className={s.speak} aria-label={`Nghe: ${v.w}`} onClick={() => play({ text: v.w })}><Volume2 size={15} /></button>
+                <button type="button" className={s.speak} aria-label={cx.nghe(v.w)} onClick={() => play({ text: v.w })}><Volume2 size={15} /></button>
               )}
               <div className={s.traMain}>
                 {hw ? (
-                  <button type="button" className={s.mask} onClick={show}><span className={s.maskInner} aria-hidden><span className={s.wordW}><Inline text={v.w} /></span></span><span className={s.maskHint}>chạm để xem</span></button>
+                  <button type="button" className={s.mask} onClick={show}><span className={s.maskInner} aria-hidden><span className={s.wordW}><Inline text={v.w} /></span></span><span className={s.maskHint}>{cx.chamXem}</span></button>
                 ) : (
                   <span className={s.wordW}><Inline text={v.w} /></span>
                 )}
@@ -163,7 +165,7 @@ export default function TraTuVung() {
               </div>
               <div className={s.traVi}>
                 {hv ? (
-                  <button type="button" className={s.mask} onClick={show}><span className={s.maskInner} aria-hidden><span className={s.wordVi}><Inline text={v.vi} /></span></span><span className={s.maskHint}>chạm để xem</span></button>
+                  <button type="button" className={s.mask} onClick={show}><span className={s.maskInner} aria-hidden><span className={s.wordVi}><Inline text={v.vi} /></span></span><span className={s.maskHint}>{cx.chamXem}</span></button>
                 ) : (
                   <span className={s.wordVi}><Inline text={v.vi} /></span>
                 )}
@@ -172,7 +174,7 @@ export default function TraTuVung() {
             </div>
           );
         })}
-        {!list.length && <div className={s.soonBox} style={{ margin: 16 }}>Không có từ nào khớp. Thử gõ ngắn hơn, hoặc chọn “Tất cả”.</div>}
+        {!list.length && <div className={s.soonBox} style={{ margin: 16 }}>{cx.khongKhop}</div>}
       </div>
     </div>
   );

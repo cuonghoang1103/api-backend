@@ -7,8 +7,11 @@
  */
 import { useEffect, useState } from 'react';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import { Dam } from './chu/nen';
 
 export function DemDocCau({ het, onBoQua }: { het: number; onBoQua?: () => void }) {
+  const cx = useChu();
   const [con, setCon] = useState(() => Math.max(0, Math.ceil((het - Date.now()) / 1000)));
   useEffect(() => {
     const t = setInterval(() => setCon(Math.max(0, Math.ceil((het - Date.now()) / 1000))), 250);
@@ -16,8 +19,8 @@ export function DemDocCau({ het, onBoQua }: { het: number; onBoQua?: () => void 
   }, [het]);
   return (
     <div className={s.demDoc} role="timer" aria-live="polite">
-      <span>⏳ Thời gian đọc câu hỏi bên dưới: còn <b>{con}</b> giây — hết giờ bài nghe tự bắt đầu</span>
-      {onBoQua && <button type="button" className={s.btn} onClick={onBoQua}>▶ Nghe ngay</button>}
+      <span>⏳ <Dam t={cx.demDoc(con)} /></span>
+      {onBoQua && <button type="button" className={s.btn} onClick={onBoQua}>{cx.ngheNgay}</button>}
     </div>
   );
 }

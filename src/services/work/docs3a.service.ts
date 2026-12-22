@@ -346,7 +346,8 @@ export async function autofillPage(userId: number, projectId: number, num: numbe
   const filled = applyFill(doc, { changes, ...facts, raci: { ...facts.raci, mode: input.raciMode } }, input.sections);
   if (!filled.length) return { filled, page };
   const updated = await updatePage(userId, projectId, num, {
-    contentJson: doc, version: input.version ?? page.version,
+    // Chữ người đang gõ có thể vừa lưu xuống CSDL sau lúc đọc ở trên ⇒ gốc so phải là đúng bản đã đọc, không thì gộp tưởng là bị xoá.
+    contentJson: doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version,
     versionNote: `Filled from project data (${filled.join(', ')})`,
   });
   return { filled, page: updated };

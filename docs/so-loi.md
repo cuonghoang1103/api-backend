@@ -7,6 +7,21 @@
 
 
 
+### 22/12/2026 — CT Work Docs — bấm "Fill from project" làm mất chữ người khác vừa gõ (DOCSFILL2212)
+- **Triệu chứng:** test `work.ctwk3b` "Fill from project khi có người ĐANG GÕ" lúc đạt lúc hỏng, hỏng cả trên main `b6637daef`. Không phải test chập chờn: chữ `LIVE-NOTE` biến mất khỏi tài liệu của người đang gõ.
+- **Nguyên nhân:** `autofillPage` đọc trang, tính nội dung mới rồi gọi `updatePage`; `updatePage` lấy bản trong CSDL lúc ghi làm gốc để gộp ba chiều. Nếu chữ đang gõ được lưu xuống đúng khoảng giữa hai lần đọc thì gốc có chữ, bản mới không có, phép gộp hiểu là "bị xoá".
+- **Cách sửa:** `updatePage` nhận `computedFrom` (bản mà nội dung mới được tính từ đó, chỉ mã máy chủ truyền được); `docs3a.service.ts` truyền đúng bản đã đọc. Sau sửa chạy riêng 5/5 đạt.
+- **Ảnh hưởng:** ai đang gõ trong tài liệu mà người khác bấm tự điền đúng lúc đó. CHƯA sửa cùng mẫu này ở `sds`, `diagrams`, `srs`, `swr`, `dm5b`, `finalReport`, `aiDocs`, `specReview`.
+- **Bài học:** gộp ba chiều chỉ đúng khi gốc là bản mà phía sửa đã thật sự nhìn thấy; test chập chờn về dữ liệu người dùng thì phải tìm tới cùng.
+
+### 22/12/2026 — Hạ tầng test — `npm test` không bao giờ xong: tệp test xong hết phép kiểm mà tiến trình không thoát (TESTTREO2212)
+- **Triệu chứng:** `course.sapRaMat.db.test.ts` và `quyenKhoaHoc.db.test.ts` in đủ dấu đạt rồi đứng; `node --test` chờ mãi. Trên Mac có 6 tiến trình như vậy sống hơn 16 giờ. Treo sẵn trên main `874b2be41`. Kèm theo: `course.hocThu` lúc hỏng lúc không.
+- **Nguyên nhân:** nạp `payment.routes` là bộ đếm tạo đơn (`orderRateLimit.ts`) mở kết nối Redis ngay, không ai đóng; Redis tắt thì vòng nối lại chạy mãi. `course.hocThu` và `course.chuongTrinh` cùng tạo học kỳ `ordinal: 99` (cột duy nhất) nên chạy song song thì một bên vỡ.
+- **Cách sửa:** `config/redis.ts` và `quota.service.ts`: trong `node --test` (`NODE_TEST_CONTEXT`) thì `client.unref()`, thử nối 3 lần không được thì báo "Không có Redis để chạy test". Ba tệp test dùng `ordinal` ngẫu nhiên. `course.hocThu` và `course.sapRaMat` giữ cấu hình quyền mặc định trong tiến trình (`giuMacDinhChoTest`), vì `quyenKhoaHoc` chạy cùng lúc đang đổi cấu hình chung.
+- **Ảnh hưởng:** chỉ test; ngoài test, khác biệt duy nhất là nối Redis hỏng thì lần gọi sau được thử lại thay vì ôm lời hứa đã hỏng.
+- **Bài học:** kết nối mở lúc import thì test không thấy để đóng; hoặc mở lười, hoặc không cho nó giữ tiến trình.
+
+
 ### 22/12/2026 — Web (trang học) — API góp ý trả rỗng là cả trang học trắng (GOPY2212)
 - **Triệu chứng:** chạy trang học với API giả trả `data: null` ở `/courses/<slug>/suggestions` thì cả trang vỡ, không chỉ khối góp ý.
 - **Nguyên nhân:** `GopYNhanhBai.tsx` có `try/catch`, nhưng `d.items` nằm TRONG hàm cập nhật của `setDs(...)`. React chạy hàm đó lúc vẽ, ngoài tầm `catch`, nên lỗi bung lên tận gốc trang.
@@ -20,6 +35,15 @@
 - **Cách sửa:** dưới 400px thu lề, khoảng cách và cỡ chữ tên web; bốn nút giữ 38px.
 - **Ảnh hưởng:** mọi trang con ở máy hẹp, không riêng khoá ngoại ngữ. Không mất dữ liệu.
 - **Bài học:** soát máy hẹp ở cả hai trạng thái khách và đã đăng nhập.
+
+
+
+### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
+- **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
+- **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
+- **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
+- **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
+- **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
 
 ### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
 - **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
@@ -139,6 +163,7 @@
 - **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
 - **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
 - **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
+
 
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.

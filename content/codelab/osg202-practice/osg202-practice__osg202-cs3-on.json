@@ -411,8 +411,22 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 4",
-              "vi": "Ca ẩn 4"
+              "en": "The first free thread takes the job",
+              "vi": "Luồng rảnh trước nhận việc"
+            },
+            "goi": "latencies([400, 100, 200, 300, 50].map((cpu) => ({ at: 0, cpu, offload: true })))",
+            "mongDoi": [
+              400,
+              100,
+              200,
+              300,
+              150
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
             },
             "goi": "latencies([{ at: 0, cpu: 50 }, { at: 10, cpu: 30, offload: true }, { at: 20, cpu: 5 }])",
             "mongDoi": [
@@ -424,8 +438,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 5",
-              "vi": "Ca ẩn 5"
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
             },
             "goi": "latencies([{ at: 0, cpu: 10 }, { at: 100, cpu: 10 }])",
             "mongDoi": [
@@ -436,8 +450,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 6",
-              "vi": "Ca ẩn 6"
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
             },
             "goi": "latencies([1, 2, 3, 4, 5, 6].map((n) => ({ at: 0, cpu: n * 100, offload: true })))",
             "mongDoi": [

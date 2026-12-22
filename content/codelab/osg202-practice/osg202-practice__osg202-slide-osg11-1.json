@@ -424,6 +424,27 @@
             "goi": "resolve({ '/Device/HarddiskVolume1': { type: 'device' } }, '/Device')",
             "mongDoi": null,
             "an": true
+          },
+          {
+            "moTa": {
+              "en": "Exactly 8 links",
+              "vi": "Đúng 8 liên kết"
+            },
+            "goi": "resolve(Object.fromEntries([...Array(8).keys()].map((i) => ['/l' + i, { link: '/l' + (i + 1) }]).concat([['/l8', { type: 'device' }]])), '/l0/x')",
+            "mongDoi": {
+              "device": "/l8",
+              "rest": "/x"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "9 links are too many",
+              "vi": "9 liên kết là quá nhiều"
+            },
+            "goi": "resolve(Object.fromEntries([...Array(9).keys()].map((i) => ['/l' + i, { link: '/l' + (i + 1) }]).concat([['/l9', { type: 'device' }]])), '/l0/x')",
+            "mongDoi": null,
+            "an": true
           }
         ]
       },

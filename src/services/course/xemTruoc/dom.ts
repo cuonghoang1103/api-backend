@@ -51,7 +51,9 @@ function gom(n: Nut | { childNodes: Nut[] }, ma: boolean): string {
   return 'tagName' in n && KHOI.has(n.tagName) ? ` ${s} ` : s;
 }
 // "tệp .class", "mục :root": dấu chấm hay hai chấm mở đầu một tên thì khoảng trắng trước nó là của bài.
-const gon = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').replace(/ ([,;!?)]|[.:](?![\p{L}\p{N}_]))/gu, '$1').trim();
+// Đoạn mã giữa hai dấu ` thì để nguyên: `COPY . .` không được thành `COPY..`.
+const gon = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').split(/(`[^`]*`)/)
+  .map((x, i) => (i % 2 ? x : x.replace(/ ([,;!?)]|[.:](?![\p{L}\p{N}_]))/gu, '$1'))).join('').trim();
 /** Chữ một dòng, không đánh dấu mã. */
 export const chu = (n: The | { childNodes: Nut[] } | null | undefined): string => (n ? gon(gom(n, false)) : '');
 /** Chữ một dòng, mã trong câu nằm giữa hai dấu `…`. */

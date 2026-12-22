@@ -154,3 +154,7 @@ test('bài lab: dòng điểm bị bỏ, mục đánh số chỉ thành điều 
   assert.deepEqual([nhac.khaiNiem.length, nhac.namDuoc.map((x) => x.split(':')[0])], [0, ['Kết nối vượt 80% của max_connections', 'Idle in transaction quá 60 giây', 'Đĩa trống xuống dưới 20%']]);
   assert.deepEqual(rutXemTruoc('<h3>📌 Lab 1 summary</h3><ul><li>A process owns its memory.</li></ul>', { ngonNgu: 'en' }).namDuoc, ['A process owns its memory.']);
 });
+
+test('mã trong câu giữ nguyên dấu cách trước dấu chấm, chữ quanh nó vẫn được dọn', () => {
+  assert.deepEqual(rutXemTruoc('<h3>📌 Tóm tắt</h3><ul><li><code>COPY . .</code> , rồi <code>git add .</code> .</li></ul>').namDuoc, ['`COPY . .`, rồi `git add .`.']);
+});

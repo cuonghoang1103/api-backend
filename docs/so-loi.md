@@ -4365,3 +4365,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `content/courses/docker/s01-mo-hinh.mjs`, `s04-dockerfile.mjs`, `s05-cache.mjs` cả hai thứ tiếng: thêm `**/`, thay ví dụ bằng danh sách tầng đọc thật, sửa số byte, bỏ câu về bộ dựng cũ. Khoá Git: 3.1 thêm trường hợp nhánh nằm trong packed-refs, 5.1 bỏ câu "lệnh mạng duy nhất".
 - **Ảnh hưởng:** ai chép nguyên .gitignore sang kho có nhiều dự án con có thể gửi `.env` và `node_modules` của thư mục con vào ảnh. Cần seed lại khoá Docker và Git. Hai video Docker còn nói luật cũ, đã ghi vào danh sách video cần sửa.
 - **Bài học:** con số minh hoạ cũng phải đo hoặc cộng thử; hai tệp trông giống nhau thì vẫn phải đọc luật riêng của từng tệp.
+
+## 23/12/2026 — Bảng xem trước của bài: lệnh trong câu mất dấu cách, `COPY . .` thành `COPY..` (DAUCACHMA2312)
+- **Triệu chứng:** phần "Nhớ 6 điều" của bài Docker 4.1 hiện `COPY..`; chép ra chạy là hỏng.
+- **Nguyên nhân:** `gon()` trong `src/services/course/xemTruoc/dom.ts` xoá dấu cách trước dấu chấm, phẩy trên cả câu, kể cả đoạn mã nằm giữa hai dấu `.
+- **Cách sửa:** `gon()` chỉ dọn chữ ngoài đoạn mã; thêm một phép thử trong `rut.test.ts`.
+- **Ảnh hưởng:** 762 trên 93.640 lượt rút (`git add .`, `BEGIN ... COMMIT`, `node a.mjs ./b.mjs`…). Không chữ nào mất, chỉ khác dấu cách. Cần chạy lại bước đổ bảng xem trước.
+- **Bài học:** dọn dấu câu cho văn xuôi thì phải chừa đoạn mã ra trước.

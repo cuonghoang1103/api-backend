@@ -1,5 +1,6 @@
 'use client';
 
+import KhoiDuyetNhac from '@/components/music/KhoiDuyetNhac';
 import { useState, useEffect, useRef } from 'react';
 import {
   Music, Plus, Search, Trash2, Edit, X,
@@ -646,6 +647,8 @@ export default function AdminMusicPage() {
           className="w-full pl-9 pr-4 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
         />
       </div>
+
+      <div className="mb-6"><KhoiDuyetNhac /></div>
 
       {/* Table */}
       <div className="bg-darkcard border border-darkborder rounded-2xl overflow-hidden">

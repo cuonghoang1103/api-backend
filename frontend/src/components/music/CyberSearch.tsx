@@ -11,7 +11,7 @@
  */
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, CloudUpload, Link2, ListMusic, Loader2, Play, Search, X, Youtube } from 'lucide-react';
 import { useYouTubeSearch, musicKeys } from '@/hooks/useMusicQueries';
 import { useMusicStore } from '@/store/musicStore';
@@ -19,7 +19,10 @@ import { useAuthStore } from '@/store/authStore';
 import { loadYouTubeAPI } from '@/lib/youtube-player';
 import { maVideoCuaBai, phanLoaiTruyVan } from '@/lib/linkYouTube';
 import { useNhacAdmin, useNhacAdminStore, daLuuR2 } from '@/hooks/useNhacAdmin';
+import { musicApi } from '@/lib/api';
+import { phatDanhSach, tuBaiMo } from '@/lib/nhac/baiMo';
 import type { Track } from '@/types';
+import DongNhacMo from './DongNhacMo';
 import type { YouTubeSearchResult } from '@/hooks/useMusicQueries';
 
 const C = {
@@ -90,6 +93,8 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [ytQuery, setYtQuery] = useState('');
+  const [hetMo, setHetMo] = useState(false);
+  useEffect(() => setHetMo(false), [ytQuery]);
   const queryClient = useQueryClient();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { laAdmin, luuVeR2, luuTatCaVeR2 } = useNhacAdmin();
@@ -104,6 +109,14 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
     open && ytQuery.trim().length >= 2 && phanLoaiTruyVan(ytQuery).loai !== 'link-khac',
   );
 
+  // Nhóm "Tải được": nhạc giấy phép mở. Không tìm khi đang dán link.
+  const timMo = !laLink && loai.loai !== 'link-khac' && ytQuery.trim().length >= 2;
+  const { data: mo = [], isLoading: moLoading, isError: moError } = useQuery({
+    queryKey: ['music', 'nguon-mo', ytQuery.trim().toLowerCase()], queryFn: () => musicApi.timNhacMo(ytQuery.trim()),
+    enabled: open && timMo, staleTime: 30 * 60_000, retry: 1,
+  });
+  const dsMo = timMo && ytQuery.trim() === query.trim() ? mo : [];
+
   const handleQueryChange = useCallback((value: string) => {
     setQuery(value);
     // Nạp sẵn YouTube IFrame API ngay khi gõ — để cú bấm vào kết quả YouTube nằm trọn trong
@@ -113,7 +126,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
     const l = phanLoaiTruyVan(value).loai;
     // Link dán vào ⇒ hỏi ngay, không đợi gõ thêm.
     if (l === 'video' || l === 'playlist') { setYtQuery(value.trim()); return; }
-    debounceRef.current = setTimeout(() => setYtQuery(value), 300);
+    debounceRef.current = setTimeout(() => setYtQuery(value), 450);
   }, []);
 
   useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
@@ -278,7 +291,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
     ? 'Video trong link bạn dán'
     : loai.loai === 'playlist'
       ? `Danh sách phát YouTube${totalResults ? ` · ${totalResults} bài` : ''}`
-      : totalResults > 0 ? `${totalResults} kết quả` : 'Kết quả';
+      : 'Kết quả';
 
   /** Kết quả → Track (bài tạm `yt-<id>` nếu chưa có trong thư viện). */
   const thanhTrackTam = (r: KetQua): Track => r.track ?? {
@@ -355,6 +368,49 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
     </div>
   );
 
+  const dongKetQua = (ds: Array<readonly [KetQua, number]>) => (
+    <>
+      {ds.map(([r, idx]) => {
+                const chonDong = focusedIdx === idx;
+                return (
+                  <div
+                    key={r.key}
+                    role="option"
+                    aria-selected={chonDong}
+                    className="group flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors"
+                    style={{
+                      background: chonDong ? `${C.primary}14` : 'transparent',
+                      borderLeft: chonDong ? `2px solid ${C.primary}` : '2px solid transparent',
+                    }}
+                    onClick={() => chon(r)}
+                    onMouseEnter={() => setFocusedIdx(idx)}
+                  >
+                    <AnhBia src={r.thumbnail} ten={r.title} yt={r.loai === 'youtube'} />
+                    <div className="min-w-0 flex-1">
+                      <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug" style={{ color: C.text }} title={r.title}>{r.title}</p>
+                      <p className="truncate text-[11px]" style={{ color: C.textMuted }} title={r.artist}>
+                        {r.loai === 'thu-vien' ? 'Thư viện · ' : ''}{r.artist}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {nutLuu(r)}
+                      {r.loai === 'youtube' && <a className="nhac-nut-nho" href={`https://www.youtube.com/watch?v=${r.videoId}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Mở YouTube</a>}
+                      {r.duration && (
+                        <span className="w-10 text-right text-[11px] tabular-nums" style={{ color: C.textMuted }}>{r.duration}</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+    </>
+  );
+  const danhSo = results.map((r, i) => [r, i] as const).filter(([, i]) => loai.loai !== 'video' || i > 0);
+  const tuKho = danhSo.filter(([r]) => r.loai === 'thu-vien');
+  const tuYT = danhSo.filter(([r]) => r.loai === 'youtube');
+  const TenNhom = ({ children, ghi }: { children: React.ReactNode; ghi?: string }) => (
+    <p className="px-4 pb-1 pt-3 text-xs font-semibold" style={{ color: C.text }}>{children}{ghi && <span className="ml-1.5 font-normal" style={{ color: C.textMuted }}>{ghi}</span>}</p>
+  );
+
   const hienKhung = open && query.trim().length >= 1;
 
   return (
@@ -418,6 +474,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
         {hienKhung && (
           <motion.div
             id="ket-qua-tim-nhac"
+            data-tren-youtube
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -474,7 +531,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
                 </p>
               )}
 
-              {dangTim && totalResults === 0 && (
+              {dangTim && totalResults === 0 && laLink && (
                 <div className="space-y-2 px-4 py-3" aria-label="Đang tìm">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="flex items-center gap-3">
@@ -488,10 +545,10 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
                 </div>
               )}
 
-              {!dangTim && totalResults === 0 && loai.loai !== 'link-khac' && (
+              {!dangTim && !moLoading && totalResults === 0 && !dsMo.length && loai.loai !== 'link-khac' && (
                 <p className="px-4 py-8 text-center text-xs" style={{ color: C.textMuted }}>
                   {ytError
-                    ? 'Không tìm được trên YouTube lúc này — thử lại sau ít phút.'
+                    ? 'Không tìm được trên YouTube lúc này, thử lại sau ít phút.'
                     : laLink
                       ? 'Không mở được link này — có thể video riêng tư, bị chặn theo vùng hoặc đã bị xoá.'
                       : query.trim().length < 2 ? 'Gõ thêm chữ để tìm…' : `Không có bài nào khớp “${query.trim()}”.`}
@@ -500,38 +557,24 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
 
               {loai.loai === 'video' && results.length > 0 && theLink(results[0])}
 
-              {(loai.loai === 'video' ? results.slice(1) : results).map((r, idx0) => {
-                const idx = loai.loai === 'video' ? idx0 + 1 : idx0;
-                const chonDong = focusedIdx === idx;
-                return (
-                  <div
-                    key={r.key}
-                    role="option"
-                    aria-selected={chonDong}
-                    className="group flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors"
-                    style={{
-                      background: chonDong ? `${C.primary}14` : 'transparent',
-                      borderLeft: chonDong ? `2px solid ${C.primary}` : '2px solid transparent',
-                    }}
-                    onClick={() => chon(r)}
-                    onMouseEnter={() => setFocusedIdx(idx)}
-                  >
-                    <AnhBia src={r.thumbnail} ten={r.title} yt={r.loai === 'youtube'} />
-                    <div className="min-w-0 flex-1">
-                      <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug" style={{ color: C.text }} title={r.title}>{r.title}</p>
-                      <p className="truncate text-[11px]" style={{ color: C.textMuted }} title={r.artist}>
-                        {r.loai === 'thu-vien' ? 'Thư viện · ' : ''}{r.artist}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      {nutLuu(r)}
-                      {r.duration && (
-                        <span className="w-10 text-right text-[11px] tabular-nums" style={{ color: C.textMuted }}>{r.duration}</span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+              {laLink ? dongKetQua(danhSo) : (
+                <>
+                  {tuKho.length > 0 && <><TenNhom>Trong thư viện</TenNhom>{dongKetQua(tuKho)}</>}
+                  {timMo && (
+                    <>
+                      <TenNhom ghi="khoá màn hình vẫn nghe">Tải được</TenNhom>
+                      <div className="px-2">
+                        {moLoading ? <p className="px-2 py-2 text-xs" style={{ color: C.textMuted }}>Đang tìm trong kho nhạc mở…</p>
+                          : moError ? <p className="px-2 py-2 text-xs" style={{ color: C.textMuted }}>Kho nhạc mở chưa trả lời, thử lại sau.</p>
+                          : dsMo.length ? dsMo.slice(0, hetMo ? 40 : 5).map((b, k) => <DongNhacMo key={b.ma} bai={b} onPhat={() => phatDanhSach(dsMo.map(tuBaiMo), k)} />)
+                          : <p className="px-2 py-2 text-xs" style={{ color: C.textMuted }}>Không có bài giấy phép mở nào khớp. Kho này gắn tên tiếng Anh, thử gõ “piano”, “rain”.</p>}
+                        {!hetMo && dsMo.length > 5 && <button type="button" className="px-2 py-2 text-xs font-semibold underline" style={{ color: C.textMuted }} onClick={() => setHetMo(true)}>Xem thêm {dsMo.length - 5} bài</button>}
+                      </div>
+                    </>
+                  )}
+                  {(tuYT.length > 0 || dangTim) && <><TenNhom ghi="điện thoại khoá màn hình thì dừng">Trên YouTube</TenNhom>{dongKetQua(tuYT)}</>}
+                </>
+              )}
             </div>
 
             {totalResults > 0 && (

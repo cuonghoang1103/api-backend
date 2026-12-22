@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, ListMusic, Clock } from 'lucide-react';
 import type { PlaylistSummary } from '@/types';
@@ -12,24 +11,28 @@ const DEFAULT_COVER = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a
 interface PlaylistCardProps {
   playlist: PlaylistSummary;
   onClick: (playlist: PlaylistSummary) => void;
+  /** Thẻ nằm ngang, thấp. */
+  ngang?: boolean;
 }
 
-function PlaylistCard({ playlist, onClick }: PlaylistCardProps) {
+function PlaylistCard({ playlist, onClick, ngang = false }: PlaylistCardProps) {
   const [imgError, setImgError] = useState(false);
 
-  const coverSrc = !imgError && playlist.coverUrl ? playlist.coverUrl : DEFAULT_COVER;
   const previewTracks = playlist.tracks?.slice(0, 4) ?? [];
   const parseDurSec = (s?: number | null) => (typeof s === 'number' ? s : 0);
   const totalSec = previewTracks.reduce((acc, t) => acc + parseDurSec(t.durationSeconds), 0);
 
   return (
     <motion.div
-      whileHover={{ y: -4, scale: 1.02 }}
-      className="nhac-bg-phu backdrop-blur-sm border nhac-vien rounded-2xl overflow-hidden cursor-pointer group"
+      whileHover={{ y: -2 }}
+      className={`nhac-bg-phu backdrop-blur-sm border nhac-vien rounded-2xl overflow-hidden cursor-pointer group ${ngang ? 'flex items-center' : ''}`}
       onClick={() => onClick(playlist)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(playlist); } }}
     >
       {/* Cover grid */}
-      <div className="relative aspect-square overflow-hidden">
+      <div className={`relative aspect-square shrink-0 overflow-hidden ${ngang ? 'w-20' : ''}`}>
         {playlist.coverUrl && !imgError ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -73,11 +76,11 @@ function PlaylistCard({ playlist, onClick }: PlaylistCardProps) {
       </div>
 
       {/* Info */}
-      <div className="p-3">
+      <div className="min-w-0 flex-1 p-3">
         <p className="text-sm font-semibold nhac-c1 truncate">{playlist.name}</p>
         <div className="flex items-center justify-between mt-1">
           <p className="text-xs nhac-c2 truncate">
-            {playlist.trackCount} {playlist.trackCount === 1 ? 'track' : 'tracks'}
+            {playlist.trackCount} bài
           </p>
           {totalSec > 0 && (
             <p className="text-xs nhac-c3 flex items-center gap-1">
@@ -89,7 +92,7 @@ function PlaylistCard({ playlist, onClick }: PlaylistCardProps) {
         {/* Creator */}
         {playlist.user && (
           <p className="text-xs nhac-c3 mt-1 truncate">
-            by {playlist.user.username}
+            của {playlist.user.username}
           </p>
         )}
       </div>

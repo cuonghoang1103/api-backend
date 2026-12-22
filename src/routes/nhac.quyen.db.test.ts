@@ -17,7 +17,7 @@ const { prisma } = await import('../config/database.js');
 const { closeRedis } = await import('../config/redis.js');
 const { errorHandler } = await import('../middleware/errorHandler.js');
 const { getStorageProvider } = await import('../storage/StorageProvider.js');
-const { setMusicAccessMode, getMusicAccessMode } = await import('../services/musicAccess.service.js');
+const { __datMucChoTest, getMusicAccessMode } = await import('../services/musicAccess.service.js');
 const { taoVe, xoaSoVeChoTest } = await import('../services/nhac/veNghe.js');
 
 const RUN = await (async () => {
@@ -33,7 +33,7 @@ const TEP = Buffer.from(Array.from({ length: 5000 }, (_, i) => i % 251));
 type U = { id: number; token: string } | null;
 
 describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 'không có CSDL' : false }, () => {
-  let base = ''; let server: import('node:http').Server; let mucCu: Awaited<ReturnType<typeof getMusicAccessMode>>;
+  let base = ''; let server: import('node:http').Server;
   const U: Record<'khach' | 'thuong' | 'pro' | 'proHet' | 'duocCap' | 'admin', U> = { khach: null, thuong: null, pro: null, proHet: null, duocCap: null, admin: null };
   let bai = 0; let baiYT = 0; let khoa = ''; let songThuVien = 0; let songRieng = 0; let playlist = 0; let postId = 0;
   const ids: number[] = [];
@@ -71,8 +71,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
     app.use(errorHandler);
     server = app.listen(0);
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    mucCu = await getMusicAccessMode();
-    U.thuong = await taoNguoi('thuong');
+        U.thuong = await taoNguoi('thuong');
     U.pro = await taoNguoi('pro', { isPro: true });
     U.proHet = await taoNguoi('prohet', { isPro: true, proExpiresAt: new Date(Date.now() - 1000) });
     U.duocCap = await taoNguoi('duoccap', { musicAccess: true });
@@ -85,7 +84,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
 
     khoa = `audio/songs/u${U.admin!.id}/${tag}.mp3`;
     const luu = await getStorageProvider().put(khoa, TEP, 'audio/mpeg');
-    bai = (await prisma.musicTrack.create({ data: { title: `${tag} bí mật`, artist: 'Ca sĩ kín', localPath: khoa, publicId: 'https://www.youtube.com/watch?v=aaaaaaaaaaa' } })).id;
+    bai = (await prisma.musicTrack.create({ data: { title: `${tag} bí mật`, artist: 'Ca sĩ kín', localPath: khoa, publicId: 'https://www.youtube.com/watch?v=aaaaaaaaaaa', coQuyenPhat: true, nguonQuyen: 'tự làm' } })).id;
     baiYT = (await prisma.musicTrack.create({ data: { title: `${tag} yt`, artist: 'X', audioUrl: 'https://www.youtube.com/watch?v=bbbbbbbbbbb' } })).id;
     const rieng = await getStorageProvider().put(`audio/songs/${tag}-rieng.mp3`, TEP, 'audio/mpeg');
     songThuVien = (await prisma.song.create({ data: { title: `${tag} bí mật`, artist: 'Ca sĩ kín', audioUrl: luu.url, durationSec: 9, uploadedById: U.admin!.id } })).id;
@@ -96,7 +95,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
   });
   after(async () => {
     server?.close();
-    await setMusicAccessMode(mucCu);
+    __datMucChoTest(null);
     await prisma.socialPost.deleteMany({ where: { authorId: { in: ids } } });
     await prisma.song.deleteMany({ where: { id: { in: [songThuVien, songRieng] } } });
     await prisma.musicTrack.deleteMany({ where: { title: { startsWith: tag } } });
@@ -106,7 +105,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
     await closeRedis().catch(() => {});
   });
 
-  const DOC = () => [`/music/tracks?size=100&keyword=${tag}`, `/music/tracks/${bai}`, `/music/tracks/${bai}/lyrics`, '/music/playlists', `/music/playlists/${playlist}`, '/music/ve'];
+  const DOC = () => [`/music/tracks?size=100&keyword=${tag}`, `/music/tracks/${bai}`, `/music/tracks/${bai}/lyrics`, '/music/playlists', `/music/playlists/${playlist}`, '/music/ve', '/music/tam-trang'];
   const DOC_DANG_NHAP = ['/music/history', '/music/queue', '/music/likes', '/music/likes/ids', '/music/play-counts'];
   const loKhoa = (s: string) => s.includes(khoa) || s.includes(`${tag}.mp3`) || (config.r2.publicUrl && s.includes(config.r2.publicUrl));
 
@@ -119,7 +118,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
 
   for (const [muc, hang] of Object.entries(BANG) as Array<[keyof typeof BANG, (typeof BANG)[keyof typeof BANG]]>) {
     it(`mức ${muc}`, async () => {
-      await setMusicAccessMode(muc);
+      __datMucChoTest(muc);
       for (const [ten, duoc] of Object.entries(hang) as Array<[keyof typeof U, boolean]>) {
         const u = U[ten];
         const chan = u ? 403 : 401;
@@ -147,13 +146,16 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
   }
 
   it('mức SPECIFIC đã lưu từ trước được đọc thành PRO; mức lạ rơi về ADMIN_ONLY', async () => {
+    __datMucChoTest(null);
+    const cu = await prisma.appSetting.findUnique({ where: { key: 'music_access_mode' } });
     const dat = (value: string) => prisma.appSetting.upsert({ where: { key: 'music_access_mode' }, update: { value }, create: { key: 'music_access_mode', value } });
     await dat('SPECIFIC'); assert.equal(await getMusicAccessMode(), 'PRO');
     await dat('LINH_TINH'); assert.equal(await getMusicAccessMode(), 'ADMIN_ONLY');
+    if (cu) await dat(cu.value ?? "ADMIN_ONLY"); else await prisma.appSetting.delete({ where: { key: 'music_access_mode' } });
   });
 
   it('danh sách: người nghe nhận link phát có vé, chỉ quản trị thấy khoá tệp', async () => {
-    await setMusicAccessMode('PRO');
+    __datMucChoTest('PRO');
     const lay = async (u: U) => ((await goi(u, `/music/tracks?size=100&keyword=${tag}`)).data as any[]).find((t) => t.id === bai);
     const p = await lay(U.pro);
     assert.equal(p.localPath, null);
@@ -198,7 +200,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
   });
 
   it('không sửa được playlist của người khác', async () => {
-    await setMusicAccessMode('EVERYONE');
+    __datMucChoTest('EVERYONE');
     const r = await goi(U.thuong, `/music/playlists/${playlist}/tracks`, { method: 'POST', body: JSON.stringify({ trackId: baiYT }) });
     assert.equal(r.status, 403);
     assert.equal((await goi(U.thuong, `/music/playlists/${playlist}/tracks/${bai}`, { method: 'DELETE' })).status, 403);
@@ -206,7 +208,7 @@ describe('cổng trang nhạc — 4 loại người × 3 mức', { skip: !RUN ? 
   });
 
   it('app desktop cũ: link không vé chỉ phát đúng bài vừa được cấp, đúng IP, đúng dấu app', async () => {
-    await setMusicAccessMode('PRO');
+    __datMucChoTest('PRO');
     xoaSoVeChoTest();
     const app = { origin: 'app://cuongthai', 'x-forwarded-for': '9.9.9.9' };
     const phat = async (id: number, h: Record<string, string>) => (await goi(null, `/music/stream/${id}`, { headers: h })).status;

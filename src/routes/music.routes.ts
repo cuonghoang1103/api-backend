@@ -43,6 +43,11 @@ import { logger } from '../utils/logger.js';
 import type { ApiResponse } from '../types/index.js';
 import { guiLuongNhac } from '../services/nhac/guiLuong.js';
 import { loiKhongQuyenNhac } from '../middleware/congNhac.js';
+import { prisma } from '../config/database.js';
+import { CHON_QUYEN, duocNgheTep, laNhacHoc } from '../services/nhac/cachNghe.js';
+import { sachChu } from '../services/nhac/chuBai.js';
+import { doAmLuong } from '../services/nhac/amLuong.js';
+import { nguonPhat } from '../services/nhac/nguonPhat.js';
 import { VE_SONG_GIAY, kiemVe, nguoiTuAppCu, taoVe } from '../services/nhac/veNghe.js';
 import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { layIdVideoYouTube, layIdPlaylistYouTube } from '../utils/linkYouTube.js';
@@ -319,7 +324,16 @@ router.get('/stream/:id', optionalAuth, async (req: any, res: Response, next) =>
       nguoiId = nguoiTuAppCu(req, trackId);
       roleVersion = undefined;
     }
-    if (!(await quyenNhac(nguoiId, roleVersion)).duoc) throw loiKhongQuyenNhac(!!nguoiId);
+    const nguoi = await quyenNhac(nguoiId, roleVersion);
+    const bai = await prisma.musicTrack.findUnique({ where: { id: trackId }, select: CHON_QUYEN });
+    // Nhạc lúc học: chủ máy mở từng bài cho mọi người, không phụ thuộc mức của trang nhạc.
+    if (!(bai && laNhacHoc(bai))) {
+      if (!nguoi.duoc) throw loiKhongQuyenNhac(!!nguoiId);
+      // Bài của người khác: chỉ quản trị nghe bằng tệp, người khác nghe qua trình phát YouTube chính thức.
+      if (bai && !duocNgheTep(bai, nguoi) && !['youtube', 'ngoai'].includes(nguonPhat(bai)?.loai ?? '')) {
+        throw new AppError('Bài này nghe qua trình phát YouTube.', 403, 'NGHE_QUA_YOUTUBE');
+      }
+    }
 
     // ─── Step 2: Lấy Range header từ trình duyệt ───────
     // Browser gửi: Range: bytes=0-102400
@@ -464,11 +478,15 @@ router.post(
       // is a vestige of the pre-R2 design; renaming it would
       // require a migration). The streaming endpoint knows how
       // to interpret it as either a local path or an R2 key.
+      const am = audioFile ? await doAmLuong(audioFile.buffer) : null;
       const track = await musicService.createTrack({
         title: title.trim(),
         artist: artist.trim(),
         localPath: audioKey,
         coverImage: coverUrl,
+        nguoiThemId: req.userId,
+        // Tệp vừa qua loudnorm (đuôi -norm) thì đã về sẵn −14 LUFS; còn lại dùng số đo của tệp gốc.
+        ...(audioKey?.endsWith('-norm.mp3') ? { lufs: -14, dinhDb: -1.5 } : am ? { lufs: am.lufs, dinhDb: am.dinhDb } : {}),
         durationSeconds: durationSeconds
           ? parseInt(durationSeconds as string, 10)
           : undefined,
@@ -526,8 +544,8 @@ router.put(
       } = req.body;
 
       const track: any = await musicService.updateTrack(id, {
-        ...(title !== undefined && { title }),
-        ...(artist !== undefined && { artist }),
+        ...(title !== undefined && { title: sachChu(title) }),
+        ...(artist !== undefined && { artist: sachChu(artist) }),
         ...(coverImage !== undefined && { coverImage }),
         ...(durationSeconds !== undefined && { durationSeconds }),
         ...(active !== undefined && { active }),
@@ -637,7 +655,7 @@ async function rutBaiVeR2(id: number, userId: number | undefined): Promise<{ tra
     '../services/youtubeAudio.service.js'
   );
   try {
-    const { key, size } = await extractYoutubeAudioToR2(youtubeUrl, { userId, maxBytes: RUT_TOI_DA_BYTE });
+    const { key, size, amLuong } = await extractYoutubeAudioToR2(youtubeUrl, { userId, maxBytes: RUT_TOI_DA_BYTE });
 
     // Also copy the cover to R2 when it's still a YouTube thumbnail, so
     // the track is fully self-contained (cover never breaks if YouTube
@@ -648,7 +666,7 @@ async function rutBaiVeR2(id: number, userId: number | undefined): Promise<{ tra
       coverUrl = await downloadImageToR2(cover, { userId });
     }
 
-    const updated = await musicService.markTrackDownloaded(id, key, size, coverUrl, youtubeUrl);
+    const updated = await musicService.markTrackDownloaded(id, key, size, coverUrl, youtubeUrl, amLuong);
     return { track: serializeTrack(updated), daCo: false };
   } catch (e) {
     if (e instanceof YoutubeAudioError) {
@@ -1447,8 +1465,8 @@ router.post(
         );
       }
 
-      const trackTitle = (title?.trim() || snippet.title || 'Unknown').replace(/["\n\r]/g, ' ').trim();
-      const trackArtist = (artist?.trim() || snippet.channelTitle || 'Unknown Artist').replace(/["\n\r]/g, ' ').trim();
+      const trackTitle = (title?.trim() || sachChu(snippet.title) || 'Unknown').replace(/["\n\r]/g, ' ').trim();
+      const trackArtist = (artist?.trim() || sachChu(snippet.channelTitle) || 'Unknown Artist').replace(/["\n\r]/g, ' ').trim();
       const thumbnail =
         snippet.thumbnails?.maxres?.url
         || snippet.thumbnails?.high?.url
@@ -1692,7 +1710,8 @@ export { layIdVideoYouTube };
 
 /** Một dòng kết quả YouTube — tách "Ca sĩ - Tên bài" và bỏ đuôi "(Official Video)"… */
 function ketQuaYouTube(videoId: string, rawTitle: string, channelTitle: string | undefined, durationSeconds: number) {
-  let artistName = channelTitle || 'Unknown Artist';
+  rawTitle = sachChu(rawTitle, 500); // API tìm của YouTube trả tên đã mã HTML (`&#39;`)
+  let artistName = sachChu(channelTitle).replace(/\s+-\s+Topic$/i, '') || 'Không rõ';
   let trackTitle = rawTitle;
   // Common separators: " - ", " — ", " | " — usually artist first, title second.
   for (const sep of [' - ', ' — ', ' | ', ' – ', ' // ']) {
@@ -1710,8 +1729,8 @@ function ketQuaYouTube(videoId: string, rawTitle: string, channelTitle: string |
   ]) trackTitle = trackTitle.replace(pat, '').trim();
   return {
     id: videoId,
-    title: trackTitle,
-    artist: artistName,
+    title: sachChu(trackTitle),
+    artist: sachChu(artistName),
     // Ảnh dựng thẳng từ CDN i.ytimg.com theo mã video — URL trong API đôi khi bị
     // chặn hotlink theo từng video; hqdefault luôn tồn tại.
     thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,

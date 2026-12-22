@@ -34,7 +34,8 @@ import {
   type ListenState,
   type ListenTrackMeta,
 } from '@/lib/socket';
-import { formatDuration } from '@/hooks/useMusicQueries';
+import { api } from '@/lib/api';
+import { formatDuration, normalizeTrack } from '@/hooks/useMusicQueries';
 import type { Track } from '@/types';
 
 function metaToTrack(m: ListenTrackMeta): Track {
@@ -47,6 +48,19 @@ function metaToTrack(m: ListenTrackMeta): Track {
     duration: m.durationSeconds ? formatDuration(m.durationSeconds) : '0:00',
     durationSeconds: m.durationSeconds ?? undefined,
   } as Track;
+}
+
+/** Mỗi người trong phòng nghe bằng đường của CHÍNH họ (tệp hay YouTube) ⇒ lấy bài theo id, không dùng link của chủ phòng. */
+let dangLay = '';
+async function phatBaiCuaPhong(m: ListenTrackMeta) {
+  const id = String(m.id);
+  const co = useMusicStore.getState().tracks.find((t) => t.id === id);
+  if (co) { useMusicStore.getState().playTrack(co); return; }
+  if (!/^\d+$/.test(id)) { if (!id.startsWith('may-')) useMusicStore.getState().playTrack(metaToTrack(m)); else toast('Chủ phòng đang mở tệp riêng trên máy họ, bạn không nghe được bài này.'); return; }
+  if (dangLay === id) return;
+  dangLay = id;
+  try { useMusicStore.getState().playTrack(normalizeTrack((await api.get(`/music/tracks/${id}`)).data.data)); }
+  catch { toast.error(`Bạn chưa mở được “${m.title}”.`); } finally { dangLay = ''; }
 }
 
 function currentMeta(): ListenTrackMeta | null {
@@ -66,7 +80,7 @@ function applyRemote(state: ListenState) {
   const music = useMusicStore.getState();
   if (state.track) {
     if (music.currentTrack?.id !== String(state.track.id)) {
-      music.playTrack(metaToTrack(state.track));
+      void phatBaiCuaPhong(state.track);
     }
   }
   // Mirror play/pause.

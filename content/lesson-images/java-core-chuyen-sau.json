@@ -1,0 +1,226 @@
+{
+ "jvc-0-8-bat-dau-tai-day": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-0-8-bat-dau-tai-day-83ed8388fe.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-0-8-bat-dau-tai-day-83ed8388fe-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Căn bếp nhà sáng: tấm thẻ công thức để trống dựa vào lọ gia vị, bếp nấu ở giữa, hàng dụng cụ nấu ăn treo ngay ngắn trên tường.",
+   "en": "A bright home kitchen with a blank recipe card leaning on a spice jar, the stove in the middle and utensils hanging neatly on the wall."
+  },
+  "chuThich": {
+   "vi": "Công thức là mã Java bạn viết, căn bếp là JVM, dụng cụ treo tường là thư viện chuẩn. Khoá này đi sâu vào căn bếp.",
+   "en": "The recipe is the Java you write, the kitchen is the JVM, the tools on the wall are the standard library. This course goes deep into the kitchen."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Căn bếp nhà sáng: tấm thẻ công thức để trống dựa vào lọ gia vị, bếp nấu ở giữa, hàng dụng cụ nấu ăn treo ngay ngắn trên tường.\nVật chính: thẻ công thức, bếp và hàng dụng cụ. Chỉ một điểm nhấn màu đỏ ở tay cầm của một dụng cụ treo tường.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9eb29dd610"
+ },
+ "jvc-1-1-bytecode-javap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-1-1-bytecode-javap-332a3825d7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-1-1-bytecode-javap-332a3825d7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba kiếu bếp nhỏ khác nhau đặt cạnh nhau trên quầy sáng: bếp gas một lò, bếp điện tròn và bếp dã ngoại, trước mỗi bếp là cùng một tấm thẻ trống.",
+   "en": "Three different small stoves on a bright counter, a gas burner, an electric ring and a camping stove, each with the same blank card in front."
+  },
+  "chuThich": {
+   "vi": "Một bản dịch mà bếp nào cũng đọc được. javac dịch .java thành bytecode, máy nào có JVM phù hợp là chạy cùng một tệp .class.",
+   "en": "One translation every kitchen can read. javac turns .java into bytecode, and any machine with a suitable JVM runs the same .class file."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba kiếu bếp nhỏ khác nhau đặt cạnh nhau trên quầy sáng: bếp gas một lò, bếp điện tròn và bếp dã ngoại, trước mỗi bếp là cùng một tấm thẻ trống.\nVật chính: ba kiếu bếp và ba tấm thẻ giống hệt. Chỉ một điểm nhấn màu đỏ ở núm vặn của một chiếc bếp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "92413e9abc"
+ },
+ "jvc-1-4-gc-chuyen-sau": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-1-4-gc-chuyen-sau-d9d3eee0cb.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-1-4-gc-chuyen-sau-d9d3eee0cb-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng chờ nhỏ ở nhà ga ban ngày, ghế nào cũng bị vali chiếm kín, cánh cửa bên cạnh mở sang một phòng lớn hơn cũng đã có vài chiếc vali.",
+   "en": "A small station waiting room by day, every seat taken by suitcases, and an open door to a larger room that already holds a few."
+  },
+  "chuThich": {
+   "vi": "Phòng chờ chật thì khách mới đến cũng bị đẩy sang phòng lớn. Survivor quá nhỏ khiến đối tượng trẻ lên thế hệ già quá sớm.",
+   "en": "When the waiting room is full, even new arrivals go to the big room. A survivor space that is too small promotes young objects to the old generation too early."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng chờ nhỏ ở nhà ga ban ngày, ghế nào cũng bị vali chiếm kín, cánh cửa bên cạnh mở sang một phòng lớn hơn cũng đã có vài chiếc vali.\nVật chính: phòng chờ chật vali và cánh cửa sang phòng lớn. Chỉ một điểm nhấn màu đỏ ở một chiếc vali ở ngưỡng cửa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0ffe280916"
+ },
+ "jvc-1-5-jit": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-1-5-jit-f5601adffd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-1-5-jit-f5601adffd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn làm việc sáng: bên trái là chiếc điện thoại bàn dây xoắn, bên phải là bàn tính gỗ đặt sát tờ giấy nháp trống.",
+   "en": "A bright desk with a corded phone on the left and a wooden abacus right beside a blank scrap of paper on the right."
+  },
+  "chuThich": {
+   "vi": "Cộng hai số mà phải gọi điện hỏi thì lâu hơn tự cộng. JIT chép thân hàm nhỏ vào ngay chỗ gọi, gọi là inlining.",
+   "en": "Phoning a colleague to add two numbers takes longer than adding them yourself. The JIT copies small methods into the call site: that is inlining."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn làm việc sáng: bên trái là chiếc điện thoại bàn dây xoắn, bên phải là bàn tính gỗ đặt sát tờ giấy nháp trống.\nVật chính: chiếc điện thoại và bàn tính gỗ. Chỉ một điểm nhấn màu đỏ ở một hạt trên bàn tính.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3913f37ca9"
+ },
+ "jvc-2-1-primitive-wrapper": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-2-1-primitive-wrapper-9f60220d21.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-2-1-primitive-wrapper-9f60220d21-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn trắng, một đồng xu nằm trần bên trái, bên phải là hai phong bì mở nắp, một chiếc có đồng xu bên trong và một chiếc rỗng.",
+   "en": "On a white table a bare coin on the left and two open envelopes on the right, one with a coin inside and one empty."
+  },
+  "chuThich": {
+   "vi": "int là đồng xu cầm ngay trên tay. Integer là đồng xu trong phong bì: thêm một bước mở, và phong bì có thể rỗng, tức là null.",
+   "en": "An int is the coin in your hand. An Integer is a coin in an envelope: one more step to open, and the envelope may be empty, which is null."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn trắng, một đồng xu nằm trần bên trái, bên phải là hai phong bì mở nắp, một chiếc có đồng xu bên trong và một chiếc rỗng.\nVật chính: đồng xu nằm trần và hai phong bì. Chỉ một điểm nhấn màu đỏ ở mép nắp của phong bì rỗng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "31950fe8b3"
+ },
+ "jvc-2-2-string-ben-trong": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-2-2-string-ben-trong-1815603206.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-2-2-string-ben-trong-1815603206-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tấm thẻ nhựa trắng trơn đặt trước một tập hồ sơ dày trên bàn sáng, sợi dây mảnh nối từ lỗ trên thẻ tới tập hồ sơ.",
+   "en": "A blank white plastic card in front of a thick file on a bright desk, a thin cord running from the hole in the card to the file."
+  },
+  "chuThich": {
+   "vi": "Tấm thẻ nhỏ, hồ sơ mới dày. String chỉ là vỏ trỏ tới mảng byte[] chứa ký tự, nên trong bộ nhớ có hai vật chứ không phải một.",
+   "en": "The card is small, the file is thick. A String is a shell pointing at the byte[] that holds its characters, so memory has two objects, not one."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tấm thẻ nhựa trắng trơn đặt trước một tập hồ sơ dày trên bàn sáng, sợi dây mảnh nối từ lỗ trên thẻ tới tập hồ sơ.\nVật chính: tấm thẻ nhỏ nối dây tới tập hồ sơ dày. Chỉ một điểm nhấn màu đỏ ở sợi dây nối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "62166b5b2d"
+ },
+ "jvc-2-3-hop-dong-doi-tuong": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-2-3-hop-dong-doi-tuong-33d708b20c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-2-3-hop-dong-doi-tuong-33d708b20c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ gỗ nhiều ngăn trong thư viện sáng, mỗi ngăn dán một chấm màu nhạt, một ngăn mở ra có ba cuốn sách gáy trơn, phiếu trống có chấm cùng màu đặt phía trước.",
+   "en": "A wooden cabinet of compartments in a bright library, each with a pale dot, one open with three plain books and a slip with the matching dot in front."
+  },
+  "chuThich": {
+   "vi": "hashCode chỉ tới đúng ngăn tủ, equals mới so từng cuốn trong ngăn. Sửa một cái mà quên cái kia là tìm không ra.",
+   "en": "hashCode leads you to the right compartment, equals compares the books inside. Override one without the other and lookups fail."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ gỗ nhiều ngăn trong thư viện sáng, mỗi ngăn dán một chấm màu nhạt, một ngăn mở ra có ba cuốn sách gáy trơn, phiếu trống có chấm cùng màu đặt phía trước.\nVật chính: ngăn tủ mở có ba cuốn sách và tờ phiếu cùng chấm màu. Chỉ một điểm nhấn màu đỏ ở chấm màu trên ngăn mở và trên phiếu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1677eede7d"
+ },
+ "jvc-3-3-linkedhashmap-treemap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-3-3-linkedhashmap-treemap-7011b1a487.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-3-3-linkedhashmap-treemap-7011b1a487-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Dãy ô gỗ treo tường sáng, vài ô có đồ vật nhỏ, một sợi dây chạy nối từng món đồ theo đường zic zắc qua các ô.",
+   "en": "Wooden wall cubbies in a bright room, small objects in some of them, one cord zigzagging from item to item."
+  },
+  "chuThich": {
+   "vi": "Vẫn là dãy tủ như HashMap, thêm một sợi dây nhớ thứ tự cất đồ. LinkedHashMap tìm nhanh mà duyệt vẫn đúng thứ tự thêm vào.",
+   "en": "The same lockers as a HashMap plus a cord that remembers the order. LinkedHashMap finds fast and still iterates in insertion order."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Dãy ô gỗ treo tường sáng, vài ô có đồ vật nhỏ, một sợi dây chạy nối từng món đồ theo đường zic zắc qua các ô.\nVật chính: sợi dây nối các món đồ qua từng ô. Chỉ một điểm nhấn màu đỏ ở sợi dây.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "527312d41c"
+ },
+ "jvc-3-4-concurrenthashmap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-3-4-concurrenthashmap-d347016afe.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-3-4-concurrenthashmap-d347016afe-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai căn phòng thông nhau ban ngày, phòng nhỏ còn vài ngăn kéo, phòng lớn đã có kệ mới, hai đôi tay mỗi bên đang khiêng một ngăn kéo khác nhau sang.",
+   "en": "Two connected rooms by day, a few drawers left in the small one and new shelves in the larger, two pairs of hands each carrying a different drawer across."
+  },
+  "chuThich": {
+   "vi": "Dọn sang nhà lớn thì người tới sau cũng khuân giúp một dãy. ConcurrentHashMap khi nở bảng để nhiều luồng cùng chuyển từng khối ngăn.",
+   "en": "Moving to a bigger place, latecomers grab a section and help. When a ConcurrentHashMap resizes, several threads each move a block of bins."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai căn phòng thông nhau ban ngày, phòng nhỏ còn vài ngăn kéo, phòng lớn đã có kệ mới, hai đôi tay mỗi bên đang khiêng một ngăn kéo khác nhau sang.\nVật chính: hai ngăn kéo đang được khiêng cùng lúc. Chỉ một điểm nhấn màu đỏ ở chiếc khăn vắt trên một ngăn kéo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9b0e133cb0"
+ },
+ "jvc-4-1-generics-chuyen-sau": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-4-1-generics-chuyen-sau-7bb1355892.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-4-1-generics-chuyen-sau-7bb1355892-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai tờ đơn cùng bố cục trên bàn sáng: bản gốc có các ô tô màu nhạt, bản photocopy chỉ còn ô xám trắng.",
+   "en": "Two forms with the same layout on a bright desk, the original with pale coloured boxes and a photocopy with only grey ones."
+  },
+  "chuThich": {
+   "vi": "Photocopy xong thì mất màu, lúc chạy List<String> cũng chỉ còn là List. Bản gốc trong tệp class vẫn giữ chú thích để reflection đọc.",
+   "en": "The photocopy loses its colours, and at run time List<String> is just a List. The class file keeps the original notes, which reflection can read."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai tờ đơn cùng bố cục trên bàn sáng: bản gốc có các ô tô màu nhạt, bản photocopy chỉ còn ô xám trắng.\nVật chính: bản gốc ô màu và bản photocopy xám. Chỉ một điểm nhấn màu đỏ ở một ô màu trên bản gốc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b0965bae77"
+ },
+ "jvc-4-2-reflection-methodhandle": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-4-2-reflection-methodhandle-ddb6de146d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-4-2-reflection-methodhandle-ddb6de146d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang trường học ban ngày với dãy cửa gỗ giống nhau, đầu hành lang là quầy hướng dẫn nhỏ có tờ phiếu trống.",
+   "en": "A school corridor by day with a row of identical wooden doors and a small help desk with a blank slip at the near end."
+  },
+  "chuThich": {
+   "vi": "Biết số phòng thì gõ cửa luôn, không biết thì hỏi quầy theo tên. Reflection tìm lớp và hàm bằng chuỗi, nên gõ sai tên chỉ lộ ra lúc chạy.",
+   "en": "If you know the room you just knock; if not you ask the desk by name. Reflection finds classes and methods by string, so a typo only shows at run time."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang trường học ban ngày với dãy cửa gỗ giống nhau, đầu hành lang là quầy hướng dẫn nhỏ có tờ phiếu trống.\nVật chính: quầy hướng dẫn trước dãy cửa. Chỉ một điểm nhấn màu đỏ ở chiếc chuông trên quầy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "22aa8b9858"
+ },
+ "jvc-4-3-annotation-proxy": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-4-3-annotation-proxy-0fee214c9a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-4-3-annotation-proxy-0fee214c9a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Thùng bìa trơn trên bàn đóng gói sáng, một tờ nhãn không chữ vừa dán ở mặt bên, bên trong thùng hé lộ chiếc ly thuỷ tinh nằm giữa rơm.",
+   "en": "A plain cardboard box on a bright packing table with a blank label just stuck on its side and a glass nestled in straw inside."
+  },
+  "chuThich": {
+   "vi": "Tờ nhãn không làm ly bớt vỡ, người đọc nhãn mới nhẹ tay. @Transactional cũng cần Spring đọc và bọc proxy thì mới có giao dịch.",
+   "en": "The label does not protect the glass, the person who reads it does. @Transactional likewise needs Spring to read it and add a proxy."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Thùng bìa trơn trên bàn đóng gói sáng, một tờ nhãn không chữ vừa dán ở mặt bên, bên trong thùng hé lộ chiếc ly thuỷ tinh nằm giữa rơm.\nVật chính: chiếc thùng dán nhãn và ly thuỷ tinh bên trong. Chỉ một điểm nhấn màu đỏ ở tờ nhãn không chữ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "eebaf3e54c"
+ },
+ "jvc-5-1-exception-chuyen-sau": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-5-1-exception-chuyen-sau-8fb942ef0c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-5-1-exception-chuyen-sau-8fb942ef0c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bên dây chuyền nhà máy ban ngày, sợi dây dừng khẩn cấp treo dọc băng chuyền chở thùng bìa trơn, bìa kẹp biên bản trống móc bên cạnh.",
+   "en": "A factory line by day, an emergency stop cord above a conveyor of plain boxes and a clipboard with a blank report hanging beside it."
+  },
+  "chuThich": {
+   "vi": "Liếc nhãn thì rẻ, giật dây dừng rồi viết biên bản thì tốn. Dùng if cho chuyện thường ngày, để exception cho chuyện bất thường.",
+   "en": "A glance at the label is cheap, pulling the cord and writing a report is not. Use if for everyday cases and keep exceptions for the exceptional."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bên dây chuyền nhà máy ban ngày, sợi dây dừng khẩn cấp treo dọc băng chuyền chở thùng bìa trơn, bìa kẹp biên bản trống móc bên cạnh.\nVật chính: sợi dây dừng khẩn cấp và bìa kẹp biên bản. Chỉ một điểm nhấn màu đỏ ở tay nắm của sợi dây dừng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8c3c0de396"
+ },
+ "jvc-5-2-io-serialization": {
+  "url": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-5-2-io-serialization-ec1a273085.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/java-core-chuyen-sau/jvc-5-2-io-serialization-ec1a273085-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Dưới bồn rửa bếp sáng, ba lõi lọc nước trong suốt nối tiếp nhau bằng ống, cuối đường là vòi nước.",
+   "en": "Under a bright kitchen sink, three clear water filter cartridges joined in series by pipes leading to a tap."
+  },
+  "chuThich": {
+   "vi": "Mỗi lõi làm một việc rồi chuyền nước sang lõi sau. Luồng I/O trong Java cũng lồng nhau: đọc byte, thêm bộ đệm, rồi đổi thành ký tự.",
+   "en": "Each cartridge does one job and passes the water on. Java I/O streams wrap each other too: read bytes, add a buffer, then decode to characters."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Dưới bồn rửa bếp sáng, ba lõi lọc nước trong suốt nối tiếp nhau bằng ống, cuối đường là vòi nước.\nVật chính: ba lõi lọc nước nối tiếp. Chỉ một điểm nhấn màu đỏ ở van khoá trên đường ống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8c7afbb559"
+ }
+}

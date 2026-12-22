@@ -158,5 +158,581 @@
   },
   "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai căn bếp nhỏ nhìn cạnh nhau, cùng một loại bánh trên khay: bên trái nở cao, bên phải xẹp lép.\nVật chính: hai khay bánh, một nở một xẹp. Chỉ một điểm nhấn màu đỏ ở găng tay nướng cạnh khay bánh xẹp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
   "bamMoTa": "edf318a175"
+ },
+ "dbg-0-8-bat-dau-tai-day": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-0-8-bat-dau-tai-day-5cde538baf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-0-8-bat-dau-tai-day-5cde538baf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn phòng khám sáng có máy đo huyết áp cơ với vòng vải cuộn gọn và quả bóp cao su, cạnh là cuốn sổ khám đóng lại, lọ thuốc vẫn đậy nắp ở xa.",
+   "en": "A bright clinic desk with a manual blood pressure cuff and rubber bulb beside a closed notebook, a medicine bottle still shut further away."
+  },
+  "chuThich": {
+   "vi": "Bác sĩ giỏi hỏi và đo trước rồi mới kê đơn. Gỡ lỗi cũng đi từ triệu chứng tới nguyên nhân, đừng sửa khi chưa biết hỏng ở đâu.",
+   "en": "A good doctor asks and measures before prescribing. Debugging also goes from symptom to cause: do not fix what you have not located."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng khám sáng, trên bàn có máy đo huyết áp cơ với vòng vải cuộn gọn và quả bóp cao su, cạnh là cuốn sổ khám để trống, lọ thuốc vẫn đậy nắp ở xa.\nVật chính: máy đo huyết áp và cuốn sổ khám. Chỉ một điểm nhấn màu đỏ ở nắp của lọ thuốc ở xa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1ad378788b"
+ },
+ "dbg-1-2-tai-hien": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-1-2-tai-hien-44911fe90e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-1-2-tai-hien-44911fe90e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Buổi sáng lạnh trên con đường nhựa cũ có sương mỏng, bánh trước một chiếc ô tô trơn sắp lăn qua ổ gà đọng nước.",
+   "en": "A cold misty morning on an old road, the front wheel of a plain car about to roll over a water-filled pothole."
+  },
+  "chuThich": {
+   "vi": "Xe thỉnh thoảng kêu, thật ra là kêu khi trời lạnh, qua ổ gà, trên 40 km/h. Ghi đủ điều kiện là tái hiện được lỗi.",
+   "en": "The car only rattles sometimes, meaning on cold mornings, over potholes, above 40 km/h. Write down every condition and you can reproduce the bug."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Buổi sáng lạnh trên con đường nhựa cũ có sương mỏng, bánh trước một chiếc ô tô trơn sắp lăn qua ổ gà đọng nước.\nVật chính: bánh xe và ổ gà ngay trước nó. Chỉ một điểm nhấn màu đỏ ở chiếc lá rơi cạnh ổ gà.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ba5ce141a9"
+ },
+ "dbg-1-4-gia-thuyet": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-1-4-gia-thuyet-3d29aa8040.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-1-4-gia-thuyet-3d29aa8040-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trong khoang lái ô tô ban ngày, cuốn sổ hướng dẫn dày mở trang trống đặt trên vô lăng, phía sau mặt đồng hồ tối chỉ có đúng một chấm đèn sáng.",
+   "en": "Inside a parked car by day, a thick manual open on blank pages against the wheel and a dark dashboard with exactly one small light on."
+  },
+  "chuThich": {
+   "vi": "Đèn sáng thì đọc xem đèn gì đã, đừng mở nắp capo lục bừa. Thông báo lỗi đã thu hẹp phạm vi giúp bạn, hãy đọc hết.",
+   "en": "When a light comes on, find out which one before poking under the bonnet. The error message has already narrowed things down, so read all of it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trong khoang lái ô tô ban ngày, cuốn sổ hướng dẫn dày mở trang trống đặt trên vô lăng, phía sau mặt đồng hồ tối chỉ có đúng một chấm đèn sáng.\nVật chính: cuốn sổ hướng dẫn và chấm đèn báo. Chỉ một điểm nhấn màu đỏ ở chấm đèn báo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f942c8470d"
+ },
+ "dbg-10-1-nguyen-tac": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-1-nguyen-tac-a36f1f780f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-1-nguyen-tac-a36f1f780f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khay dụng cụ phẫu thuật bằng thép trên tấm khăn xanh trong phòng mổ sáng, dụng cụ xếp thẳng hàng ngay ngắn.",
+   "en": "A steel tray of surgical instruments on a blue drape in a bright operating room, every tool lined up neatly."
+  },
+  "chuThich": {
+   "vi": "Trên bàn mổ không ai thử xem sao. Gỡ lỗi ở production cũng vậy: tính trước từng bước, có người soát và ghi lại việc đã làm.",
+   "en": "No one tries things out on an operating table. Debugging production is the same: plan each step, have someone check it, write down what you did."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khay dụng cụ phẫu thuật bằng thép trên khăn xanh trong phòng mổ sáng, dụng cụ xếp thẳng hàng, có một chỗ trống đúng hình một dụng cụ đã lấy đi.\nVật chính: khay dụng cụ xếp thẳng hàng. Chỉ một điểm nhấn màu đỏ ở tay cầm của một dụng cụ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "05e3276751"
+ },
+ "dbg-10-2-log-de-debug": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-2-log-de-debug-cfefe4b04a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-2-log-de-debug-cfefe4b04a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân đỗ máy bay ban ngày, nắp động cơ dưới cánh một máy bay trắng trơn đang mở để kiểm tra, chiếc thang gấp và hộp dụng cụ bên dưới.",
+   "en": "An airport apron by day, the engine cover under the wing of a plain white aircraft open for inspection with a stepladder and toolbox below."
+  },
+  "chuThich": {
+   "vi": "Không ai chui vào động cơ giữa chuyến bay, nên máy bay ghi sẵn các số cần thiết. Log cũng phải đủ để dựng lại chuyện đã xảy ra.",
+   "en": "Nobody climbs into an engine mid-flight, so the plane records what matters. Your logs must also be enough to rebuild what happened."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân đỗ máy bay ban ngày, nắp động cơ dưới cánh một máy bay trắng trơn đang mở để kiểm tra, chiếc thang gấp và hộp dụng cụ bên dưới.\nVật chính: động cơ mở nắp và chiếc thang. Chỉ một điểm nhấn màu đỏ ở hộp dụng cụ dưới đất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f0e40c42e6"
+ },
+ "dbg-10-3-feature-flag": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-3-feature-flag-3867a0fc7f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-3-feature-flag-3867a0fc7f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ cầu dao điện trong nhà mở nắp ban ngày, hàng công tắc cùng gạt lên, riêng một cái gạt xuống, cạnh mỗi cái là nhãn để trống.",
+   "en": "A household breaker panel open by day, a row of switches all up except one flipped down, a blank label beside each."
+  },
+  "chuThich": {
+   "vi": "Ổ cắm bếp bốc khói thì gạt đúng cầu dao bếp. Feature flag cho tắt đúng một tính năng, miễn là bạn đã lắp và thử nó từ trước.",
+   "en": "Kitchen socket smoking? Flip the kitchen breaker only. A feature flag switches off one feature, provided you installed and tested it beforehand."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ cầu dao điện trong nhà mở nắp ban ngày, hàng công tắc cùng gạt lên, riêng một cái gạt xuống, cạnh mỗi cái là nhãn để trống.\nVật chính: hàng cầu dao với một cái gạt xuống. Chỉ một điểm nhấn màu đỏ ở chiếc cầu dao gạt xuống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d96cddc5dd"
+ },
+ "dbg-10-4-tu-canh-bao": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-4-tu-canh-bao-942774c62a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-10-4-tu-canh-bao-942774c62a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Dãy nhà phố lúc chạng vạng, cửa sổ nhà nào cũng sáng đèn vàng, riêng một căn ở giữa tối om.",
+   "en": "A row of town houses at dusk with warm light in every window except one dark house in the middle."
+  },
+  "chuThich": {
+   "vi": "Mất điện cả phố hay chỉ một nhà? Nhận cảnh báo thì hỏi phạm vi và thay đổi gần nhất trước, rồi khôi phục bằng thao tác nhỏ mà an toàn.",
+   "en": "Is the whole street out or just one house? When an alert fires, ask scope and latest change first, then restore with the smallest safe step."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Dãy nhà phố lúc chạng vạng, cửa sổ nhà nào cũng sáng đèn vàng, riêng một căn ở giữa tối om.\nVật chính: căn nhà tối giữa dãy nhà sáng đèn. Chỉ một điểm nhấn màu đỏ ở cánh cửa của căn nhà tối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "36f16716ae"
+ },
+ "dbg-11-1-bug-report": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-11-1-bug-report-f3d4bda50c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-11-1-bug-report-f3d4bda50c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tiệm sửa xe máy ven đường ban ngày, cận cảnh bánh trước và đĩa phanh của một chiếc xe tay ga trơn, cạnh là cặp má phanh mòn đặt trên khăn.",
+   "en": "A roadside motorbike workshop by day, a close view of a plain scooter's front wheel and brake disc with worn pads on a cloth."
+  },
+  "chuThich": {
+   "vi": "Nói xe em kêu thì thợ bảo mang qua xem. Nói phanh trước rít khi trên 40 km/h thì đoán ra ngay: báo lỗi tốt có đủ điều kiện.",
+   "en": "Say it makes a noise and you are told to bring it in. Say the front brake squeals above 40 km/h and they know: a good bug report has the conditions."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tiệm sửa xe máy ven đường ban ngày, cận cảnh bánh trước và đĩa phanh của một chiếc xe tay ga trơn, cạnh là cặp má phanh mòn đặt trên khăn.\nVật chính: đĩa phanh và cặp má phanh mòn. Chỉ một điểm nhấn màu đỏ ở chiếc khăn lau dưới má phanh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "78231b94de"
+ },
+ "dbg-11-2-ghi-lai-ban-sua": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-11-2-ghi-lai-ban-sua-474125f034.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-11-2-ghi-lai-ban-sua-474125f034-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn bác sĩ sáng, tập bệnh án dày bìa trơn để mở trang kẻ dòng trống, trên trang có cặp kính đọc sách gập lại.",
+   "en": "A doctor's bright desk with a thick plain patient file open on empty ruled pages and folded reading glasses on top."
+  },
+  "chuThich": {
+   "vi": "Bác sĩ kế tiếp đọc bệnh án trước khi đổi thuốc. Commit và PR là bệnh án của mã: ghi triệu chứng, nguyên nhân và vì sao chọn cách sửa này.",
+   "en": "The next doctor reads the file before changing the treatment. Commits and PRs are the code's file: symptom, cause, and why this fix."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn bác sĩ sáng, tập bệnh án dày bìa trơn để mở trang kẻ dòng trống, trên trang có cặp kính đọc sách gập lại.\nVật chính: tập bệnh án dày và cặp kính. Chỉ một điểm nhấn màu đỏ ở thẻ đánh dấu trang của tập bệnh án.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "501639688f"
+ },
+ "dbg-11-3-postmortem-nho": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-11-3-postmortem-nho-325c49b44f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-11-3-postmortem-nho-325c49b44f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đài kiểm soát không lưu lúc sáng sớm, xa xa một máy bay trắng trơn đang hạ cánh xuống đường băng dài.",
+   "en": "An airport control tower at early morning with a plain white aircraft landing on a long runway in the distance."
+  },
+  "chuThich": {
+   "vi": "Hàng không an toàn vì người ta dám báo lỗi của mình. Postmortem tìm lỗ hổng trong quy trình, không tìm người để trách.",
+   "en": "Flying is safe because people dare to report their own mistakes. A postmortem looks for the gap in the process, not for someone to blame."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đài kiểm soát không lưu lúc sáng sớm, xa xa một máy bay trắng trơn đang hạ cánh xuống đường băng dài.\nVật chính: đài kiểm soát và máy bay đang hạ cánh. Chỉ một điểm nhấn màu đỏ ở đèn trên đỉnh đài kiểm soát.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "afce19fae4"
+ },
+ "dbg-2-2-java": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-2-java-856ae8dcd4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-2-java-856ae8dcd4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa cuốn của một tiệm nhỏ đóng kín buổi sáng, cận cảnh ổ khoá móc rỉ nâu với chiếc chìa cắm vào mà không xoay được.",
+   "en": "The closed shutter of a small shop in the morning, a close view of a rusty brown padlock with a key stuck in it."
+  },
+  "chuThich": {
+   "vi": "Cửa hàng không mở, vì quản lý không vào được, vì ổ khoá rỉ. Mỗi Caused by là một chữ vì, cái cuối cùng mới là gốc.",
+   "en": "The shop is shut because the manager is locked out because the padlock rusted. Each Caused by is one more because; the last one is the root."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa cuốn của một tiệm nhỏ đóng kín buổi sáng, cận cảnh ổ khoá móc rỉ nâu với chiếc chìa cắm vào mà không xoay được.\nVật chính: ổ khoá móc bị rỉ và chiếc chìa. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc trên chìa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2a5d582965"
+ },
+ "dbg-2-3-javascript": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-3-javascript-aa71f441c4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-3-javascript-aa71f441c4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bậc thềm trước cửa nhà ban ngày, một kiện hàng bìa trơn rơi móp một góc nằm nghiêng trên bậc.",
+   "en": "A front doorstep by day with a plain cardboard parcel lying tilted on the step, one corner crushed."
+  },
+  "chuThich": {
+   "vi": "Biên bản chỉ ghi rơi trước cửa, không ghi đã qua tay ai. Callback là lần bàn giao không vào sổ, còn await thì Node ghi lại được.",
+   "en": "The report says dropped at the door, not whose hands it went through. A callback is an unrecorded handover; with await, Node keeps the record."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bậc thềm trước cửa nhà ban ngày, một kiện hàng bìa trơn rơi móp một góc nằm nghiêng trên bậc.\nVật chính: kiện hàng móp góc. Chỉ một điểm nhấn màu đỏ ở dải băng dính trên kiện hàng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "fc215ea9de"
+ },
+ "dbg-2-4-python": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-4-python-f0c4a2f758.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-4-python-f0c4a2f758-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cuốn nhật ký bìa vải mở trên bàn sáng, hai trang kẻ dòng để trống, dây đánh dấu nằm ở cuối trang bên phải.",
+   "en": "A cloth-bound diary open on a bright desk, both ruled pages blank, the ribbon resting near the bottom of the right page."
+  },
+  "chuThich": {
+   "vi": "Traceback Python kể như nhật ký: làm việc này, rồi việc này, rồi hỏng. Hãy đọc dòng cuối trước, sau đó mới lần ngược lên.",
+   "en": "A Python traceback reads like a diary: did this, then this, then it broke. Read the last line first, then work your way up."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cuốn nhật ký bìa vải mở ở trang cuối trên bàn sáng, các trang chỉ có vạch xám mờ thay cho chữ, dây đánh dấu nằm đúng dòng dưới cùng.\nVật chính: trang cuối của cuốn nhật ký. Chỉ một điểm nhấn màu đỏ ở dây đánh dấu trang.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3d83c9f56d"
+ },
+ "dbg-2-5-tra-cuu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-5-tra-cuu-ffcdaeb5aa.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-5-tra-cuu-ffcdaeb5aa-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Góc găng sửa ô tô ban ngày, nắp capo một chiếc xe đang mở, trên hộp dụng cụ là chiếc điện thoại bàn nhấc ống nghe và mẩu giấy để trống.",
+   "en": "A corner of a car workshop by day, a bonnet open and a desk phone off the hook on the toolbox beside a blank note."
+  },
+  "chuThich": {
+   "vi": "Nói đời xe và mã lỗi thì thợ đoán ra, kể xe đậu trước nhà em thì không. Tra lỗi cũng giữ phần ổn định, bỏ tên máy và giờ phút.",
+   "en": "Give the model and the fault code and the mechanic can help. When you search an error, keep the stable part and drop hostnames and timestamps."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Góc găng sửa ô tô ban ngày, nắp capo một chiếc xe đang mở, trên hộp dụng cụ là chiếc điện thoại bàn nhấc ống nghe và mẩu giấy để trống.\nVật chính: chiếc điện thoại nhấc máy trên hộp dụng cụ. Chỉ một điểm nhấn màu đỏ ở ống nghe điện thoại.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "bfb7e25a44"
+ },
+ "dbg-3-1-launch-json": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-1-launch-json-0cad1fe789.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-1-launch-json-0cad1fe789-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân gạch ban ngày, chiếc xe đồ chơi điều khiển từ xa đứng cạnh tay cầm điều khiển có cần ăng-ten, cả hai đều trơn.",
+   "en": "A brick yard by day with a plain remote-controlled toy car beside its handset with an aerial."
+  },
+  "chuThich": {
+   "vi": "Tay cầm phải ghép đôi với xe thì mới lái được. node --inspect bật bộ thu, VS Code hay Chrome DevTools là tay cầm.",
+   "en": "The handset must be paired with the car before you can drive. node --inspect turns the receiver on; VS Code or Chrome DevTools is the handset."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân gạch ban ngày, chiếc xe đồ chơi điều khiển từ xa đứng cạnh tay cầm điều khiển có cần ăng-ten, cả hai đều trơn.\nVật chính: xe đồ chơi và tay cầm điều khiển. Chỉ một điểm nhấn màu đỏ ở núm gạt trên tay cầm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4631259c30"
+ },
+ "dbg-3-3-buoc-va-quan-sat": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-3-buoc-va-quan-sat-e4c0006cfe.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-3-buoc-va-quan-sat-e4c0006cfe-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tấm bản đồ giấy không chữ trải trên bàn sáng, một sợi chỉ căng qua năm chiếc đinh ghim từ đầu này sang đầu kia, kính lúp đặt ở chiếc đinh thứ ba.",
+   "en": "An unlettered paper map on a bright table with a thread running through five pins and a magnifying glass over the third."
+  },
+  "chuThich": {
+   "vi": "Đi qua từng bưu cục là step over, vào soi trong một bưu cục là step into, xem đủ rồi ra đi tiếp là step out.",
+   "en": "Going past each post office is step over, searching inside one is step into, and leaving to see where it went next is step out."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tấm bản đồ giấy không chữ trải trên bàn sáng, một sợi chỉ căng qua năm chiếc đinh ghim từ đầu này sang đầu kia, kính lúp đặt ở chiếc đinh thứ ba.\nVật chính: sợi chỉ qua năm đinh ghim và kính lúp. Chỉ một điểm nhấn màu đỏ ở chiếc đinh ghim dưới kính lúp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e1a45328d4"
+ },
+ "dbg-3-4-attach": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-4-attach-19df063b6b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-4-attach-19df063b6b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cận cảnh khoang máy ô tô đang mở ngoài sân nắng, một bàn tay đeo găng áp ống nghe lên thân máy.",
+   "en": "A close view of an open car engine in a sunny yard, a gloved hand pressing a stethoscope against the block."
+  },
+  "chuThich": {
+   "vi": "Có tiếng kêu chỉ xuất hiện khi máy đang nổ. Attach gắn debugger vào tiến trình đang chạy, nhưng cổng đó không được để hở ra ngoài.",
+   "en": "Some noises only appear while the engine runs. Attach hooks a debugger to a live process, but never leave that port open to the outside."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cận cảnh khoang máy ô tô đang mở ngoài sân nắng, một bàn tay đeo găng áp đầu ống nghe kim loại vào thân máy.\nVật chính: đầu ống nghe áp vào thân máy. Chỉ một điểm nhấn màu đỏ ở đoạn dây của ống nghe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "be228d4cda"
+ },
+ "dbg-3-5-trinh-duyet": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-5-trinh-duyet-8226507f13.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-3-5-trinh-duyet-8226507f13-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn ăn nhà hàng ban ngày, một bàn tay đang rưới nước sốt từ cái âu sứ nhỏ lên đĩa món, phía xa là cửa bếp hé mở.",
+   "en": "A restaurant table by day, a hand pouring sauce from a small jug over a dish while the kitchen door stands ajar behind."
+  },
+  "chuThich": {
+   "vi": "Nước sốt sai thì phải biết nó làm trong bếp hay ở bàn. Với Next.js cũng vậy: lỗi chạy phía server hay trong trình duyệt?",
+   "en": "If the sauce is wrong, was it made in the kitchen or at the table? In Next.js ask the same: did the bug run on the server or in the browser?"
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn ăn nhà hàng ban ngày, một bàn tay đang rưới nước sốt từ cái âu sứ nhỏ lên đĩa món, phía xa là cửa bếp hé mở.\nVật chính: đĩa món đang được rưới nước sốt tại bàn. Chỉ một điểm nhấn màu đỏ ở quả cà chua bi trên đĩa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f8b48fde4b"
+ },
+ "dbg-4-1-co-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-1-co-ban-7d62dab0d2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-1-co-ban-7d62dab0d2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hộp đèn xem phim gắn tường trong phòng khám sáng, trên đó treo một tấm phim X-quang bàn tay rõ từng đốt xương.",
+   "en": "A light box on the wall of a bright clinic showing an X-ray film of a hand with every bone clear."
+  },
+  "chuThich": {
+   "vi": "Thêm println là hỏi một câu rồi chờ. Debugger là phim X-quang: dừng đúng một lúc và nhìn được mọi biến bên trong.",
+   "en": "Adding println is asking one question and waiting. A debugger is the X-ray: stop at one moment and see every variable inside."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hộp đèn xem phim gắn tường trong phòng khám sáng, trên đó treo một tấm phim X-quang bàn tay rõ từng đốt xương.\nVật chính: tấm phim X-quang bàn tay. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp giữ tấm phim.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a733dc1556"
+ },
+ "dbg-4-2-breakpoint-nang-cao": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-2-breakpoint-nang-cao-48ee573627.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-2-breakpoint-nang-cao-48ee573627-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đường hai làn ban ngày nhìn từ trên cao, một chiếc xe tấp vào lề cạnh hai cọc tiêu, các xe khác vẫn chạy bình thường.",
+   "en": "A two-lane road by day from above, one car pulled over beside two cones while the other cars drive on normally."
+  },
+  "chuThich": {
+   "vi": "Kiểm một xe thì vẫy xe đó vào lề, đừng chặn cả đường. Suspend Thread chỉ dừng một luồng, Suspend All dừng tất cả.",
+   "en": "To check one car, wave it aside rather than closing the road. Suspend Thread stops one thread, Suspend All stops everything."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đường hai làn ban ngày nhìn từ trên cao, một chiếc xe tấp vào lề cạnh hai cọc tiêu, các xe khác vẫn chạy bình thường.\nVật chính: chiếc xe tấp vào lề. Chỉ một điểm nhấn màu đỏ ở một chiếc cọc tiêu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cbb4587b20"
+ },
+ "dbg-4-3-stream-hotswap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-3-stream-hotswap-04fa3bd4af.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-3-stream-hotswap-04fa3bd4af-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Băng chuyền nhỏ phân loại thư ban ngày với ba trạm nối nhau, đầu vào nhiều phong bì trơn, đầu ra chỉ còn vài chiếc.",
+   "en": "A small letter-sorting conveyor by day with three stations, many plain envelopes going in and only a few coming out."
+  },
+  "chuThich": {
+   "vi": "Đứng xa chỉ thấy thư vào nhiều ra ít. Muốn biết trạm nào bỏ thư thì đứng ngay ở trạm đó: breakpoint trong lambda hay Stream Trace.",
+   "en": "From afar you only see many in, few out. To learn which station dropped a letter, stand at it: a breakpoint in the lambda, or Stream Trace."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Băng chuyền nhỏ phân loại thư ban ngày với ba trạm nối nhau, đầu vào nhiều phong bì trơn, đầu ra chỉ còn vài chiếc.\nVật chính: băng chuyền thư qua ba trạm. Chỉ một điểm nhấn màu đỏ ở chiếc đèn nhỏ ở trạm giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b7ac1c65f0"
+ },
+ "dbg-4-4-spring": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-4-spring-0f608175f6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-4-4-spring-0f608175f6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng tiếp khách sáng, hai chiếc ghế đối diện nhau đều trống, trên bàn là hai tách trà đầy chưa ai đụng, cánh cửa để mở.",
+   "en": "A bright meeting room with two empty chairs facing each other, two untouched full cups of tea and the door left open."
+  },
+  "chuThich": {
+   "vi": "Khách mãi không tới thì đừng ngồi chờ ở cửa phòng, hãy hỏi lễ tân. Request không vào controller thường đã bị chặn ở filter phía trước.",
+   "en": "If the guest never arrives, ask reception instead of waiting by your door. A request that misses the controller was often stopped by an earlier filter."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng tiếp khách sáng, hai chiếc ghế đối diện nhau đều trống, trên bàn là hai tách trà đầy chưa ai đụng, cánh cửa để mở.\nVật chính: hai tách trà và chiếc ghế trống. Chỉ một điểm nhấn màu đỏ ở chiếc đệm trên ghế khách.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e7b81a4eba"
+ },
+ "dbg-5-1-console": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-1-console-cbe29f4ee5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-1-console-cbe29f4ee5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cận cảnh bảng đồng hồ ô tô cũ trong bóng râm, một hàng chấm đèn tròn nhỏ màu vàng nhạt cùng sáng, riêng chấm đầu tiên khác màu, mặt đồng hồ không có vạch số.",
+   "en": "A close view of an old car dashboard in shade with a row of small round pale yellow lights on, the first one a different colour."
+  },
+  "chuThich": {
+   "vi": "Đèn sáng cả loạt thì hỏi đèn nào sáng trước. Trong Console cũng vậy, lỗi đầu tiên thường là thật, mấy dòng sau là hệ quả.",
+   "en": "When every light is on, ask which came first. In the Console the first error is usually the real one and the rest are its consequences."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cận cảnh bảng đồng hồ ô tô cũ trong bóng râm, một hàng chấm đèn tròn nhỏ màu vàng nhạt cùng sáng, riêng chấm đầu tiên khác màu, mặt đồng hồ không có vạch số.\nVật chính: hàng chấm đèn tròn trên bảng đồng hồ. Chỉ một điểm nhấn màu đỏ ở chấm đèn đầu tiên.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3797b682d1"
+ },
+ "dbg-5-2-network": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-2-network-b8d0975de0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-2-network-b8d0975de0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cổng xoay ở sảnh toà nhà văn phòng ban ngày, một kiện hàng trơn đặt trên bệ cạnh hộp liên lạc nội bộ gắn tường.",
+   "en": "Turnstiles in an office lobby by day, a plain parcel on a ledge beside a wall intercom."
+  },
+  "chuThich": {
+   "vi": "Bảo vệ bấm chuông hỏi trên lầu trước rồi mới cho gói hàng lên. Trong tab Network, yêu cầu OPTIONS đứng trước POST chính là cuộc hỏi đó.",
+   "en": "The guard buzzes upstairs before letting the parcel through. In the Network tab, the OPTIONS request ahead of your POST is that question."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng xoay ở sảnh toà nhà văn phòng ban ngày, một kiện hàng trơn đặt trên bệ cạnh hộp liên lạc nội bộ gắn tường.\nVật chính: kiện hàng và hộp liên lạc nội bộ. Chỉ một điểm nhấn màu đỏ ở nút bấm trên hộp liên lạc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0d3ea488a7"
+ },
+ "dbg-5-3-sources": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-3-sources-d013aaa403.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-3-sources-d013aaa403-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kệ gỗ trong tiệm đồ gốm ban ngày, riêng một chiếc bình được buộc sợi chỉ mảnh nối tới chiếc chuông đồng nhỏ treo trên kệ.",
+   "en": "A wooden shelf in a pottery shop by day where just one vase has a thin thread running up to a small brass bell."
+  },
+  "chuThich": {
+   "vi": "Ai chạm vào chiếc bình đó là chuông kêu ngay. DOM breakpoint cũng dừng đúng lúc có đoạn mã sửa phần tử bạn đang theo dõi.",
+   "en": "Touch that vase and the bell rings. A DOM breakpoint also stops at the exact moment some code changes the element you are watching."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kệ gỗ trong tiệm đồ gốm ban ngày, riêng một chiếc bình được buộc sợi chỉ mảnh nối tới chiếc chuông đồng nhỏ treo trên kệ.\nVật chính: chiếc bình buộc chỉ nối tới chuông. Chỉ một điểm nhấn màu đỏ ở sợi chỉ nối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b4d6f10b37"
+ },
+ "dbg-5-4-storage-react": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-4-storage-react-d9ac711137.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-5-4-storage-react-d9ac711137-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn gỗ sáng với chiếc ví da khép lại nhô ra vài tấm thẻ trơn, bên cạnh là cuốn sổ tay mở toang trang trống.",
+   "en": "A bright wooden table with a closed leather wallet showing the edges of plain cards and a notebook lying wide open on blank pages."
+  },
+  "chuThich": {
+   "vi": "Cookie HttpOnly là tấm thẻ nằm trong ví, script không đọc được. localStorage là cuốn sổ để mở, script nào trên trang cũng xem được.",
+   "en": "An HttpOnly cookie is the card inside the wallet, out of reach of scripts. localStorage is the open notebook any script on the page can read."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn gỗ sáng với chiếc ví da khép lại nhô ra vài tấm thẻ trơn, bên cạnh là cuốn sổ tay mở toang trang trống.\nVật chính: chiếc ví khép và cuốn sổ mở. Chỉ một điểm nhấn màu đỏ ở một tấm thẻ trong ví.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e68e15f3f4"
+ },
+ "dbg-6-1-phan-tang": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-6-1-phan-tang-0db805684e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-6-1-phan-tang-0db805684e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng thư tầng trệt ban ngày, một kiện hàng trơn bị trả về đặt trên bàn, một tờ giấy báo để trống được dán trên nắp.",
+   "en": "A ground-floor mailroom by day with a returned plain parcel on the table, a blank notice stuck on its lid."
+  },
+  "chuThich": {
+   "vi": "Gói hàng bị trả về thì xem ai viết tờ giấy báo. Lỗi mạng cũng vậy: DNS, TCP, TLS, nginx hay chính ứng dụng đang trả lời bạn?",
+   "en": "When a parcel comes back, check who wrote the notice. With network errors too: is it DNS, TCP, TLS, nginx or the app itself answering?"
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng thư tầng trệt ban ngày, một kiện hàng trơn bị trả về đặt trên bàn, một tờ giấy báo để trống được dán trên nắp.\nVật chính: kiện hàng bị trả về với tờ giấy báo. Chỉ một điểm nhấn màu đỏ ở mép tờ giấy báo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0223454f88"
+ },
+ "dbg-6-2-curl-postman": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-6-2-curl-postman-612b7f5fc9.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-6-2-curl-postman-612b7f5fc9-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Dải giấy điện tim dài kẻ ô nhỏ trải trên bàn khám sáng, đường nhịp tim vẽ liền mạch, một đoạn được khoanh bằng bút.",
+   "en": "A long strip of ECG graph paper on a bright examination desk with a continuous heartbeat trace, one stretch circled in pen."
+  },
+  "chuThich": {
+   "vi": "Thỉnh thoảng tim đập nhanh thì khó chẩn đoán, một bản ghi thì ai cũng đọc được. Dòng curl là bản ghi để ai cũng phát lại được yêu cầu lỗi.",
+   "en": "My heart races sometimes is hard to diagnose, a recording is not. A curl command is that recording: anyone can replay the failing request."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Dải giấy điện tim dài kẻ ô nhỏ trải trên bàn khám sáng, đường nhịp tim vẽ liền mạch, một đoạn được khoanh bằng bút.\nVật chính: dải giấy điện tim. Chỉ một điểm nhấn màu đỏ ở vòng khoanh trên dải giấy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "09b12be8d3"
+ },
+ "dbg-6-3-du-lieu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-6-3-du-lieu-f27af470f5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-6-3-du-lieu-f27af470f5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai tờ giấy đặt cạnh nhau trên bàn sáng: tờ bên trái có hàng chấm tròn đen rõ nét, tờ bên phải là bản sao mờ của cùng hàng chấm đó với vài chấm biến mất.",
+   "en": "Two sheets side by side on a bright desk, the left with crisp rows of black dots and the right a faded copy with some dots missing."
+  },
+  "chuThich": {
+   "vi": "Không ai nói dối, chỉ là mỗi bên một quy ước. Số quá lớn, múi giờ và bảng mã ký tự hay rơi mất đúng lúc dữ liệu qua ranh giới.",
+   "en": "Nobody lied, each side just used its own convention. Big numbers, time zones and text encodings get lost right when data crosses a boundary."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai tờ giấy đặt cạnh nhau trên bàn sáng: tờ bên trái có hàng chấm tròn đen rõ nét, tờ bên phải là bản sao mờ của cùng hàng chấm đó với vài chấm biến mất.\nVật chính: tờ gốc rõ nét và bản sao mất vài chấm. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp giấy trên tờ gốc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7cf0c6037c"
+ },
+ "dbg-7-1-sql-that": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-1-sql-that-223fddc216.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-1-sql-that-223fddc216-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy căng tin ban ngày, bên trái là một hộp cơm giấy đơn độc, bên phải là chiếc thùng lớn xếp đầy hộp cơm cùng loại.",
+   "en": "A canteen counter by day with a single paper lunch box on the left and a large crate packed with identical boxes on the right."
+  },
+  "chuThich": {
+   "vi": "Mua cơm cho 100 bạn mà đi 100 chuyến thì mất cả buổi. N+1 truy vấn là vậy, hãy gộp thành một lần hỏi có danh sách.",
+   "en": "Lunch for 100 friends in 100 trips takes all day. That is the N+1 query problem: send one request with the whole list."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy căng tin ban ngày, bên trái là một hộp cơm giấy đơn độc, bên phải là chiếc thùng lớn xếp đầy hộp cơm cùng loại.\nVật chính: một hộp cơm lẻ và thùng đầy hộp cơm. Chỉ một điểm nhấn màu đỏ ở dây buộc hộp cơm lẻ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a30a9d9f8d"
+ },
+ "dbg-7-2-ket-qua-sai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-2-ket-qua-sai-59cc865427.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-2-ket-qua-sai-59cc865427-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hòm phiếu gỗ mở nắp trên bàn lớp học sáng, phiếu đổ ra thành hai chồng có dấu tròn, riêng một chồng nhỏ là phiếu trắng nằm tách ra.",
+   "en": "A wooden ballot box open on a bright classroom table, ballots with round marks in two piles and a small separate pile of blank ones."
+  },
+  "chuThich": {
+   "vi": "Hỏi ai không bầu Lan, bạn có tính phiếu trắng không? NULL trong SQL là phiếu trắng, điều kiện <> sẽ lặng lẽ bỏ qua nó.",
+   "en": "Who did not vote for Lan, and did you count the blank ballots? NULL in SQL is a blank ballot, and a <> condition silently skips it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hòm phiếu gỗ mở nắp trên bàn lớp học sáng, phiếu đổ ra thành hai chồng có dấu tròn, riêng một chồng nhỏ là phiếu trắng nằm tách ra.\nVật chính: hòm phiếu và chồng phiếu trắng tách riêng. Chỉ một điểm nhấn màu đỏ ở miếng dán trên nắp hòm phiếu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "804477db8f"
+ },
+ "dbg-7-3-cham": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-3-cham-840598a76d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-3-cham-840598a76d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Lối đi rất dài trong hiệu sách cũ ban ngày, kệ cao hai bên đầy sách gáy trơn, một chiếc giỏ đặt giữa lối.",
+   "en": "A very long aisle in a second-hand bookshop by day, tall shelves of plain-spined books on both sides and a basket in the middle."
+  },
+  "chuThich": {
+   "vi": "Không có mục lục thì đi hết từng kệ, đó là Seq Scan. Có chỉ mục thì nhảy thẳng tới chỗ, miễn là bạn hỏi đúng cột đã xếp.",
+   "en": "Without an index you walk every shelf, a Seq Scan. With one you jump straight there, provided you ask by the column it is sorted on."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Lối đi rất dài trong hiệu sách cũ ban ngày, kệ cao hai bên đầy sách gáy trơn, một chiếc giỏ đặt giữa lối.\nVật chính: lối đi dài giữa hai kệ sách. Chỉ một điểm nhấn màu đỏ ở chiếc giỏ giữa lối đi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "66a6f6899c"
+ },
+ "dbg-7-4-khoa": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-4-khoa-537b1507dc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-7-4-khoa-537b1507dc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang nhà trọ sáng, cạnh cửa phòng tắm đóng là chiếc móc chìa khoá trống không, ba chiếc khăn tắm vắt thành hàng trên thanh treo chờ.",
+   "en": "A bright boarding-house corridor with an empty key hook beside a closed bathroom door and three towels waiting in a row on a rail."
+  },
+  "chuThich": {
+   "vi": "Người cầm chìa đi ăn trưa, cả nhà đứng chờ. Giao dịch mở rồi bỏ đó cũng giữ khoá như vậy, hãy tìm ai đang cầm chìa.",
+   "en": "Whoever has the key went to lunch and everyone waits. An open, idle transaction holds its lock the same way, so find who has the key."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang nhà trọ sáng, cạnh cửa phòng tắm đóng là chiếc móc chìa khoá trống không, ba chiếc khăn tắm vắt thành hàng trên thanh treo chờ.\nVật chính: chiếc móc chìa trống và ba chiếc khăn chờ. Chỉ một điểm nhấn màu đỏ ở chiếc khăn đầu hàng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4992b6edd5"
+ },
+ "dbg-8-3-cache": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-8-3-cache-cb38eebcfb.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-8-3-cache-cb38eebcfb-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mặt tiền quán cà phê ban ngày, trên cửa kính còn dán tờ thực đơn cũ ố vàng để trống, sau kính trên quầy là chồng thực đơn mới trắng tinh.",
+   "en": "A café front by day with a yellowed blank old menu still taped to the glass and a crisp white stack of new ones on the counter behind."
+  },
+  "chuThich": {
+   "vi": "Quán đổi giá rồi mà tờ cũ vẫn dán ngoài cửa. Sửa dữ liệu mới là một nửa, nửa kia là tìm mọi lớp cache còn giữ bản cũ.",
+   "en": "The price changed but the old menu is still on the door. Updating the data is half the job; the other half is finding every cache with the old copy."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mặt tiền quán cà phê ban ngày, trên cửa kính còn dán tờ thực đơn cũ ố vàng để trống, sau kính trên quầy là chồng thực đơn mới trắng tinh.\nVật chính: tờ thực đơn cũ trên cửa kính. Chỉ một điểm nhấn màu đỏ ở miếng băng dính giữ tờ thực đơn cũ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "38d9c760b5"
+ },
+ "dbg-8-4-bo-nho": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-8-4-bo-nho-2f8c44940b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-8-4-bo-nho-2f8c44940b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Căn bếp chung sáng, chiếc tủ lạnh mở cửa bị nhét chật cứng hộp nhựa và túi trơn, một hộp sắp rơi ra ngoài.",
+   "en": "A bright shared kitchen with the fridge door open, packed solid with plain containers and bags, one box about to fall out."
+  },
+  "chuThich": {
+   "vi": "Ai cũng cất vào, không ai vứt ra. Bộ thu gom rác chỉ dọn món không còn ai giữ, một tham chiếu bỏ quên là rò rỉ bộ nhớ.",
+   "en": "Everyone puts things in, nobody throws any out. The garbage collector only clears what no one holds, so one forgotten reference is a leak."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Căn bếp chung sáng, chiếc tủ lạnh mở cửa bị nhét chật cứng hộp nhựa và túi trơn, một hộp sắp rơi ra ngoài.\nVật chính: chiếc tủ lạnh nhét chật hộp. Chỉ một điểm nhấn màu đỏ ở nắp chiếc hộp sắp rơi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "757ad2c568"
+ },
+ "dbg-9-3-phu-thuoc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-9-3-phu-thuoc-b95131a715.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-9-3-phu-thuoc-b95131a715-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy tiệm bánh sáng: hai ổ bánh mì cùng khuôn nhưng một ổ nở đẹp một ổ xẹp lép, sau mỗi ổ là một bao bột trơn khác màu.",
+   "en": "A bright bakery counter with two loaves from the same tin, one well risen and one flat, a plain flour sack of a different shade behind each."
+  },
+  "chuThich": {
+   "vi": "Công thức y nguyên mà bánh khác hẳn, vì bột đã đổi lô. Lockfile ghi đúng số lô của từng thư viện để máy nào cài cũng giống nhau.",
+   "en": "Same recipe, different bread, because the flour batch changed. A lockfile records the exact batch of every library so all machines install the same."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy tiệm bánh sáng: hai ổ bánh mì cùng khuôn nhưng một ổ nở đẹp một ổ xẹp lép, sau mỗi ổ là một bao bột trơn khác màu.\nVật chính: ổ bánh nở và ổ bánh xẹp. Chỉ một điểm nhấn màu đỏ ở dây buộc miệng một bao bột.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "13521f4817"
  }
 }

@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/lap-trinh-co-ban/bia-e93604b75c.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/lap-trinh-co-ban/bia-e93604b75c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hiên nhà gỗ buổi sáng, một bộ khối gỗ mộc của trẻ em đang được xếp thành cây cầu nhỏ, vài khối còn nằm rải rác trên sàn.",
+   "en": "A wooden porch in the morning with plain building blocks being stacked into a small bridge, a few blocks still scattered on the floor."
+  },
+  "chuThich": {
+   "vi": "Chỉ vài kiểu khối gỗ mà xếp được cây cầu, ngôi nhà, toà tháp. Lập trình cũng bắt đầu từ vài khối cơ bản: biến, điều kiện, vòng lặp, hàm.",
+   "en": "A few kinds of block make a bridge, a house or a tower. Programming also starts from a few basic pieces: variables, conditions, loops, functions."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hiên nhà gỗ buổi sáng, một bộ khối gỗ mộc của trẻ em đang được xếp thành cây cầu nhỏ, vài khối còn nằm rải rác trên sàn.\nVật chính: cây cầu xếp từ khối gỗ. Chỉ một điểm nhấn màu đỏ ở khối gỗ trên đỉnh cầu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ae4ab5fe52"
+ }
+}

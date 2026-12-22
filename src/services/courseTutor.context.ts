@@ -18,7 +18,7 @@
  *    gì về nội dung. Dựng lại bài giữ nguyên id (để giữ tiến độ học viên) thì
  *    cache vẫn trả lời theo bài CŨ, mãi mãi. Nay: khoá cache mang vân tay nội dung.
  */
-import { RE_THE_HTML } from '../utils/boTheHtml.js';
+import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { createHash } from 'node:crypto';
 
 /** Trần ký tự nội dung bài (MỘT thứ tiếng) — xem mục 1 ở đầu file. */
@@ -28,12 +28,10 @@ export const TRAN_SO_CAU_QUIZ = 60;
 
 /** Bóc HTML về text thuần cho ngữ cảnh (không cần đẹp, chỉ cần đọc được). */
 export function plain(html: string | null | undefined, cap = 8000): string {
-  return String(html || '')
+  return giaiMaThucThe(String(html || '')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|pre|tr|div)>/gi, '\n')
-    .replace(RE_THE_HTML, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(RE_THE_HTML, ' '))
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
@@ -78,6 +76,13 @@ export function vanBanBai(html: string | null | undefined, english: boolean, cap
   return du.slice(0, cap) + (english
     ? '\n\n[… the rest of this lesson was cut for length]'
     : '\n\n[… phần sau của bài bị cắt vì quá dài]');
+}
+
+/** Bỏ mọi khối gập `<details>` (chỗ bài để lời giải / đáp án mở ra xem) — cho bài quiz người học CHƯA nộp. */
+export function boKhoiGap(html: string | null | undefined): string {
+  let s = String(html ?? '');
+  for (let i = 0; i < 6 && /<details\b/i.test(s); i++) s = s.replace(/<details\b[^>]*>(?:(?!<details\b)[\s\S])*?<\/details>/gi, ' ');
+  return s;
 }
 
 /** Chuỗi song ngữ "EN|||VI" → đúng một thứ tiếng (thiếu bản Việt thì lấy bản Anh). */

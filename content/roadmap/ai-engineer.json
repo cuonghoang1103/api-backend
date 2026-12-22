@@ -456,6 +456,12 @@
   "body": "LLM là mạng nơ-ron rất lớn được huấn luyện để làm một việc: nhìn một đoạn văn bản và dự đoán token tiếp theo. Lặp lại hàng nghìn tỷ lần trên văn bản từ sách, trang web, mã nguồn, mô hình học được ngữ pháp, kiến thức, cách suy luận và cả phong cách viết. Khi bạn đưa một câu hỏi, nó \"viết tiếp\" bằng cách chọn từng token, mỗi token dựa trên toàn bộ phần trước đó.\n\n### Vì sao cần biết\nHiểu LLM là mô hình dự đoán token giải thích hầu hết hành vi bạn thấy: vì sao nó trôi chảy, vì sao cách đặt prompt lại quan trọng, vì sao nó có thể bịa, vì sao cùng một câu hỏi có thể cho câu trả lời khác nhau.\n\n### Ý chính\n- **Token**: đơn vị văn bản mô hình xử lý, thường là một mảnh của từ. Chi phí, giới hạn và tốc độ đều tính theo token.\n- **Tiền huấn luyện** (học dự đoán token trên dữ liệu khổng lồ) rồi **huấn luyện theo chỉ dẫn và căn chỉnh** (làm cho mô hình làm theo yêu cầu, hữu ích và an toàn hơn).\n- **Quy mô** làm xuất hiện các khả năng như làm theo hướng dẫn, học từ ví dụ ngay trong prompt (*in-context learning*).\n- **Không phải cơ sở dữ liệu**: mô hình không tra cứu sự thật, nó tạo ra chữ có xác suất cao. Muốn dữ kiện đáng tin, hãy đưa nguồn vào ngữ cảnh.\n- **Giới hạn ngữ cảnh**: mô hình chỉ \"thấy\" một số token nhất định trong một lần gọi.\n\n### Ví dụ ngắn\nCho đầu vào \"Thủ đô của Việt Nam là\", mô hình gán xác suất cho từng token kế tiếp (ví dụ \"Hà\" có xác suất rất cao), chọn một token, nối vào, rồi lặp lại tới khi kết thúc.\n\n### Lỗi hay gặp\n- Hỏi về sự kiện sau ngày cắt dữ liệu mà không cung cấp nguồn.\n- Giao cho mô hình phép tính dài hoặc đếm chính xác mà không dùng công cụ.\n\n### Tự kiểm tra\n1. Mục tiêu huấn luyện cốt lõi của LLM là gì?\n2. Vì sao cùng một prompt có thể ra các câu trả lời khác nhau?\n3. Token khác ký tự và từ ở điểm nào?",
   "lessons": [
    {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — \"Ứng dụng LLM\" là gì, và vì sao nó không chỉ là một ô chat",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-9-1",
     "ten": "9.1 — AI tạo sinh hoạt động thế nào: token, dự đoán từ tiếp theo và nhiệt độ",
     "nguon": "AI and Big Data Analytics for Communications · Chương 9",
@@ -1199,6 +1205,18 @@
  "LLM API Providers › Claude Messages API": {
   "body": "**Messages API** là giao diện chính để gọi các model Claude của Anthropic. Thay vì một chuỗi prompt dài, bạn gửi một **mảng `messages`** mô tả hội thoại: mỗi phần tử có `role` (`user` hoặc `assistant`) và `content`. Model đọc toàn bộ mảng rồi sinh lượt `assistant` tiếp theo.\n\n### Vì sao cần biết\nHầu hết ứng dụng chat, trợ lý code hay agent dùng Claude đều nói chuyện qua API này. Hiểu cấu trúc request và response giúp bạn tự dựng backend thay vì phụ thuộc framework.\n\n### Ý chính\n- Endpoint là `POST /v1/messages`, xác thực bằng header `x-api-key`, kèm header `anthropic-version`.\n- Các trường chính của request: `model`, `max_tokens` (bắt buộc), `messages`, và `system` để đặt chỉ dẫn hệ thống. `system` là tham số **riêng**, không nằm trong mảng messages.\n- Tham số điều chỉnh sinh như `temperature` có sẵn; bật `stream: true` để nhận chữ chạy dần qua Server-Sent Events.\n- `content` có thể là chuỗi hoặc mảng các **khối** (block): văn bản, hình ảnh, kết quả công cụ... Response cũng trả về mảng khối, kèm `stop_reason` (vì sao dừng) và `usage` (số token vào và ra).\n- API không lưu hội thoại hộ bạn: mỗi lượt bạn gửi lại lịch sử cần thiết.\n- Hỗ trợ **tool use**: model đề xuất gọi hàm, bạn chạy hàm thật rồi gửi kết quả lại.\n\n```python\nimport anthropic\n\nclient = anthropic.Anthropic()  # đọc ANTHROPIC_API_KEY từ môi trường\nmsg = client.messages.create(\n    model=\"<ten-model-hien-hanh>\",\n    max_tokens=500,\n    system=\"Bạn là trợ lý trả lời ngắn gọn bằng tiếng Việt.\",\n    messages=[{\"role\": \"user\", \"content\": \"REST khác GraphQL ở điểm nào?\"}],\n)\nprint(msg.content[0].text, msg.usage.output_tokens)\n```\n\n### Lỗi hay gặp\n- Quên `max_tokens` hoặc đặt quá nhỏ nên câu trả lời bị cắt (`stop_reason` là `max_tokens`).\n- Để khóa API trong code chạy ở trình duyệt; luôn gọi qua backend của bạn.\n- Hardcode tên model rồi bị bỏ lại khi model cũ ngừng hỗ trợ; đưa tên model vào cấu hình.\n- Không xử lý lỗi 429 và 5xx bằng retry có backoff.\n\n### Tự kiểm tra\n- `system` nằm ở đâu trong request, và vì sao?\n- Làm sao giữ được ngữ cảnh qua nhiều lượt hội thoại?\n- `stop_reason` cho bạn biết điều gì?",
   "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-1-goi-api-dau-tien",
+    "ten": "0.1 — Lời gọi API đầu tiên tới một LLM",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-1-cau-truc-message",
+    "ten": "1.1 — Cấu trúc message và lịch sử hội thoại",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "bai-doc"
+   },
    {
     "href": "/courses/ai-study-assistant/learn?lessonSlug=int609-server-proxy",
     "ten": "2.1 — Route Handlers & proxy LLM phía server",

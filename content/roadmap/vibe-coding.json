@@ -658,6 +658,12 @@
   "body": "Debug cùng AI hiệu quả khi bạn cung cấp **đủ dữ kiện** để nó khoanh vùng đúng chỗ, thay vì nói \"không chạy\". Một báo cáo lỗi tốt cho AI cũng là một báo cáo lỗi tốt cho đồng nghiệp.\n\n### Vì sao cần biết\nLỗi là phần chiếm nhiều thời gian nhất của lập trình. AI mạnh ở việc đọc nhanh nhiều code và đối chiếu thông báo lỗi; nhưng nếu thiếu thông tin nó sẽ đoán, và đoán sai tốn thời gian của bạn.\n\n### Dữ kiện nên đưa\n1. **Hiện tượng**: mong đợi gì, thực tế thấy gì.\n2. **Bước tái hiện** ngắn nhất.\n3. **Thông báo lỗi và stack trace** nguyên văn.\n4. **Log** quanh thời điểm lỗi.\n5. **Môi trường**: phiên bản, hệ điều hành, thay đổi gần đây.\n6. **Đã thử gì** và kết quả.\n\n### Quy trình gợi ý\n- Tái hiện được lỗi trước (tốt nhất bằng một test).\n- Nhờ AI khoanh vùng và nêu **giả thuyết** kèm cách kiểm, chưa vội sửa.\n- Kiểm từng giả thuyết; sửa khi đã có bằng chứng.\n- Chạy lại các test, xem diff để chắc nó không sửa lan sang chỗ khác.\n\n### Ví dụ\n```text\nKhi bấm \"Lưu\" với ô tên trống, trang trắng. Console báo:\nTypeError: Cannot read properties of undefined (reading 'trim') at handleSave (Form.tsx:42)\nTôi vừa đổi schema form hôm qua. Hãy giải thích nguyên nhân khả dĩ và cách kiểm trước khi sửa.\n```\n\n### Lỗi hay gặp\n- Mô tả mơ hồ, không có lỗi gốc.\n- Chấp nhận bản vá che triệu chứng (bọc try/catch nuốt lỗi) thay vì sửa nguyên nhân.\n- Để AI sửa nhiều chỗ cùng lúc nên không biết thay đổi nào có tác dụng.\n\n### Tự kiểm tra\n1. Ba dữ kiện quan trọng nhất khi báo lỗi cho AI?\n2. Vì sao nên nhờ AI nêu giả thuyết trước khi sửa?\n3. Làm sao nhận ra bản vá chỉ che triệu chứng?",
   "lessons": [
    {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-1-quy-trinh",
+    "ten": "1.1 — Vòng lặp: tái hiện, khoanh vùng, giả thuyết, kiểm, sửa, chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-0-slides",
     "ten": "10.0 — Slide bài giảng: tư duy & gỡ lỗi trong 12 slide",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
@@ -675,14 +681,14 @@
   "body": "Thông báo lỗi và stack trace thường chứa phần lớn thông tin AI cần: loại lỗi, file, dòng, chuỗi gọi hàm. Hãy sao chép **nguyên văn**, đừng diễn đạt lại bằng lời.\n\n### Ý chính\n- Dán đủ phần đầu (loại lỗi, thông điệp) và các dòng stack thuộc code của bạn.\n- Nếu stack quá dài, giữ đầu và cuối, giữ mọi dòng nhắc tới file của dự án.\n- Kèm đoạn code quanh dòng bị lỗi và hành động gây ra lỗi.\n- Che các thông tin nhạy cảm (khoá, token, dữ liệu người dùng) trước khi dán.\n- Nếu công cụ chạy lệnh được, để agent tự chạy và đọc lỗi trực tiếp.\n\n### Lỗi hay gặp\nChỉ viết \"bị lỗi 500\"; dán ảnh chụp một phần thông báo; dán log hàng nghìn dòng không lọc.",
   "lessons": [
    {
-    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-2-reading-errors-debugging",
-    "ten": "10.2 — Đọc lỗi & vòng lặp gỡ lỗi",
-    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-4-gia-thuyet",
+    "ten": "1.4 — Giả thuyết, đọc kỹ thông báo lỗi trước, và biết lúc nào nên hỏi",
+    "nguon": "Debugging Methodically · Chương 1",
     "kieu": "video"
    },
    {
-    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-4-keep-learning",
-    "ten": "10.4 — Cách tiếp tục học",
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-2-reading-errors-debugging",
+    "ten": "10.2 — Đọc lỗi & vòng lặp gỡ lỗi",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
     "kieu": "video"
    }

@@ -46,6 +46,18 @@
   "body": "Một cụm Kubernetes (cluster) gồm hai nhóm máy: **control plane** (bộ não, ra quyết định) và các **worker node** (cơ bắp, chạy ứng dụng). Trên production, control plane thường chạy nhiều bản để chịu lỗi.\n\n### Các thành phần control plane\n- **kube-apiserver**: cửa duy nhất vào cụm. Mọi thứ (`kubectl`, kubelet, controller) đều nói chuyện qua REST API của nó. Nó xác thực, phân quyền (RBAC), kiểm tra hợp lệ rồi ghi vào etcd.\n- **etcd**: kho key-value nhất quán lưu toàn bộ trạng thái cụm. Mất etcd mà không có bản sao lưu là mất cụm, nên phải backup.\n- **kube-scheduler**: nhìn các Pod chưa có node và chọn node phù hợp dựa trên request tài nguyên, affinity, taint...\n- **kube-controller-manager**: chạy nhiều controller (Deployment, ReplicaSet, Node, Job...), mỗi cái là một vòng lặp \"so thực tế với mong muốn rồi sửa\".\n- **cloud-controller-manager** (nếu chạy trên cloud): nối cụm với API của nhà cung cấp (load balancer, volume).\n\n### Các thành phần trên mỗi node\n- **kubelet**: agent trên node, nhận danh sách Pod cần chạy và bảo container runtime chạy chúng, báo trạng thái ngược lên.\n- **Container runtime** (containerd, CRI-O): thực sự chạy container.\n- **kube-proxy**: cài luật mạng (iptables/IPVS) để Service chuyển được lưu lượng tới Pod.\n\n### Luồng một lệnh `kubectl apply`\n1. `kubectl` gửi manifest tới API server.\n2. API server xác thực, phân quyền rồi lưu vào etcd.\n3. Controller thấy đối tượng mới và tạo ReplicaSet, rồi Pod.\n4. Scheduler gán Pod vào một node.\n5. Kubelet của node đó kéo image và chạy container.\n\n### Lỗi hay gặp\n- Nghĩ rằng scheduler hay kubelet nói chuyện trực tiếp với nhau: thực tế tất cả đi qua API server.\n- Quên rằng etcd là điểm sống còn: không backup etcd là rủi ro lớn.\n\n### Tự kiểm tra\n- Thành phần nào duy nhất được ghi vào etcd?\n- Pod mới tạo chưa có node thì ai là người chọn node, và ai chạy container?\n- Vì sao nói Kubernetes là hệ thống \"reconciling\"?",
   "lessons": [
    {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-0-2-kien-truc",
+    "ten": "0.2 — Kiến trúc cụm trong một hình",
+    "nguon": "Kubernetes · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-1-1-pod",
+    "ten": "1.1 — Pod: một hay nhiều container",
+    "nguon": "Kubernetes · Chương 1",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-7-1-kubernetes",
     "ten": "7.1 — Kubernetes & điều phối",
     "nguon": "Cloud Computing · Chapter 7",
@@ -245,6 +257,18 @@
  "Cài đặt Cluster › Deploying First Application": {
   "body": "Cách nhanh nhất để hiểu luồng làm việc là đưa một ứng dụng đơn giản lên cluster cục bộ và sờ vào nó.\n\n### Luồng cơ bản\n1. Có image (ví dụ `nginx`) hoặc build và nạp image vào cluster.\n2. Viết manifest YAML mô tả **Deployment** (chạy mấy bản sao) và **Service** (địa chỉ ổn định).\n3. `kubectl apply -f` để gửi lên cluster.\n4. Quan sát và kiểm tra.\n\n```yaml\n# web.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n      - name: web\n        image: nginx:1.27\n        ports:\n        - containerPort: 80\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n  - port: 80\n    targetPort: 80\n```\n\n```bash\nkubectl apply -f web.yaml\nkubectl get deploy,pods,svc\nkubectl port-forward svc/web 8080:80     # rồi mở http://localhost:8080\nkubectl delete pod <tên-một-pod>          # xem nó được dựng lại\nkubectl delete -f web.yaml                # dọn dẹp\n```\n\n### Ý chính\n- `apply` là khai báo: chạy lại nhiều lần an toàn, đổi file rồi apply lại để cập nhật.\n- `labels` trong template phải khớp `selector`, nếu không API từ chối.\n\n### Vì sao cần biết\nĐây là chu trình bạn sẽ lặp lại hàng nghìn lần: sửa YAML, `apply`, quan sát, sửa tiếp. Làm quen sớm với việc đọc trạng thái (`get`, `describe`, `logs`) quan trọng hơn thuộc lòng trường YAML.\n\n### Đọc kết quả thế nào\n`kubectl get deploy` có các cột `READY`, `UP-TO-DATE`, `AVAILABLE`: khi `READY` là `2/2` nghĩa là cả hai bản sao đã sẵn sàng. Nếu Pod kẹt, chạy `kubectl describe pod <tên>` và đọc phần `Events` ở cuối: nó thường nói thẳng nguyên nhân (không kéo được image, không đủ tài nguyên...). Nhớ dọn bằng `kubectl delete -f web.yaml` để cụm cục bộ gọn gàng.\n\n### Lỗi hay gặp\n- Pod `ImagePullBackOff` do sai tên image hoặc image chỉ có trên máy bạn mà chưa nạp vào cluster (với kind: `kind load docker-image`).\n- Quên `---` giữa các tài liệu YAML.\n\n### Tự kiểm tra\n- Xoá một Pod của Deployment thì chuyện gì xảy ra, vì sao?",
   "lessons": [
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-1-3-yaml",
+    "ten": "1.3 — Đọc và viết manifest",
+    "nguon": "Kubernetes · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-2-1-deployment",
+    "ten": "2.1 — Deployment và ReplicaSet",
+    "nguon": "Kubernetes · Chương 2",
+    "kieu": "video"
+   },
    {
     "href": "/courses/docker/learn?lessonSlug=dk-15-4-kubernetes",
     "ten": "15.4 — Từ Compose tới Kubernetes — và khi nào bạn KHÔNG cần nó",

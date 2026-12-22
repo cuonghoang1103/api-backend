@@ -375,6 +375,12 @@
   "body": "High Availability (HA) là thiết kế để hệ thống tiếp tục hoạt động khi một thành phần hỏng. Disaster Recovery (DR) là kế hoạch khôi phục sau sự cố lớn (mất cả một AZ, một region, hoặc dữ liệu bị xoá). Hai khái niệm đo lường chính:\n\n- **RTO** (Recovery Time Objective): thời gian ngừng tối đa chấp nhận được.\n- **RPO** (Recovery Point Objective): lượng dữ liệu mất tối đa chấp nhận được, tính bằng thời gian.\n\n### Bốn chiến lược DR phổ biến\nĐi từ rẻ và chậm đến đắt và nhanh:\n1. **Backup and restore**: sao lưu định kỳ, khôi phục khi cần; RTO/RPO tính bằng giờ.\n2. **Pilot light**: giữ phần lõi (thường là dữ liệu) luôn chạy ở nơi dự phòng, bật phần còn lại khi sự cố.\n3. **Warm standby**: bản thu nhỏ của toàn hệ thống luôn chạy, nâng lên khi cần.\n4. **Multi-site active/active**: chạy đầy đủ ở nhiều nơi cùng lúc; RTO/RPO gần bằng không nhưng đắt nhất.\n\n### Ý chính\n- Chọn chiến lược theo RTO/RPO mà nghiệp vụ thật sự yêu cầu, đừng chọn mặc định cái đắt nhất.\n- Nhiều AZ giải quyết hỏng một trung tâm dữ liệu; nhiều region mới giải quyết sự cố cả khu vực.\n- **Bản sao lưu chưa từng thử khôi phục thì chưa phải bản sao lưu**: kiểm thử khôi phục định kỳ.\n- Nhân bản dữ liệu bảo vệ khỏi hỏng phần cứng nhưng không bảo vệ khỏi việc xoá nhầm, vì lệnh xoá cũng được nhân bản.\n\n### Lỗi hay gặp\n- Không bao giờ diễn tập DR, đến lúc thật mới phát hiện tài liệu hướng dẫn đã lỗi thời.\n- Tính sao lưu mà quên khôi phục cấu hình, bí mật và DNS.",
   "lessons": [
    {
+    "href": "/courses/aws-devops-pro/learn?lessonSlug=adp-9-4-du-lieu-da-vung",
+    "ten": "9.4 — Dữ liệu đa vùng và Auto Scaling đi sâu: Aurora Global Database, DynamoDB global tables, lifecycle hook và warm pool",
+    "nguon": "AWS DevOps in Depth (DevOps Professional & CloudOps scope) · Chương 9",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-2-hai-may-can-bang-tai",
     "ten": "14.2 — Hai máy sau bộ cân bằng tải: kiểm sức khoẻ, trạng thái, deploy lần lượt",
     "nguon": "Deploy lên VPS · Chương 14",

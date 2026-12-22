@@ -2349,6 +2349,18 @@
   "body": "Security Testing tìm các lỗ hổng cho phép kẻ xấu đọc, sửa hoặc phá dữ liệu và chức năng. **OWASP Top 10** là danh sách các rủi ro bảo mật ứng dụng web nghiêm trọng và phổ biến nhất do cộng đồng OWASP công bố; nó là điểm khởi đầu chuẩn cho kiểm thử bảo mật. (Phiên bản 2021 được dùng rộng rãi; hãy xem owasp.org để biết bản mới nhất.)\n\n### Các nhóm rủi ro nổi bật\n- **Broken Access Control**: truy cập dữ liệu hoặc chức năng không thuộc quyền (ví dụ đổi ID trên URL để xem đơn hàng người khác).\n- **Cryptographic Failures**: dữ liệu nhạy cảm không mã hoá, mật khẩu băm yếu.\n- **Injection**: dữ liệu người dùng bị hiểu thành lệnh (SQL injection, XSS, command injection).\n- **Insecure Design**, **Security Misconfiguration** (cấu hình mặc định, thông báo lỗi lộ chi tiết, header thiếu).\n- **Vulnerable and Outdated Components**: thư viện có lỗ hổng đã biết.\n- **Identification and Authentication Failures**: quản lý phiên và đăng nhập yếu.\n- **Software and Data Integrity Failures**, **Logging and Monitoring Failures**, **SSRF**.\n\n### Vulnerability scanning\n- **SAST**: quét mã nguồn tĩnh. **DAST**: quét ứng dụng đang chạy từ bên ngoài (OWASP ZAP, Burp Suite). **SCA / dependency scanning**: tìm thư viện có lỗ hổng (npm audit, Dependabot, Snyk).\n- Quét tự động giúp phủ nhanh các lỗi đã biết; còn lỗi logic nghiệp vụ và phân quyền cần kiểm tay.\n\n### Những kiểm tra QA làm được ngay\nThử nhập `' OR 1=1 --` và `<script>alert(1)</script>` vào các ô nhập (trên môi trường test) xem có bị xử lý như lệnh không; đổi ID trong URL/API; gọi API không kèm token; xem thông báo lỗi có lộ stack trace; kiểm header bảo mật và cookie (`HttpOnly`, `Secure`).\n\n### Quy tắc đạo đức và pháp lý\nChỉ kiểm thử hệ thống của bạn hoặc hệ thống bạn **được phép bằng văn bản**. Quét lỗ hổng trái phép là vi phạm pháp luật.\n\n### Lỗi hay gặp\nChỉ chạy công cụ quét rồi coi như xong; kết quả quét nhiều cảnh báo giả mà không ai phân loại; bỏ qua kiểm quyền truy cập.\n\n### Tự kiểm tra\n1. Khác biệt giữa SAST và DAST là gì?\n2. Cho ví dụ một kiểm tra Broken Access Control bằng tay.",
   "lessons": [
    {
+    "href": "/courses/web-security/learn?lessonSlug=sec-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Bảo mật web là gì, và vì sao lập trình viên nào cũng phải biết",
+    "nguon": "Web Security · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-10-2-cong-cu",
+    "ten": "10.2 — Công cụ quét: ZAP, Semgrep, CodeQL",
+    "nguon": "Web Security · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/maw301-modern-web-application-security/learn?lessonSlug=maw301-2-1-injection",
     "ten": "2.1 — Injection (SQL & lệnh)",
     "nguon": "Modern Web Application Security · Chapter 2",

@@ -42,6 +42,6 @@ it('dấu "đã xong" ở bước trùng cũ chuyển về bước giữ lại, 
 });
 
 it('lộ trình không có luật ⇒ đếm như cũ', () => {
-  const b = buocCua('docker');
-  assert.equal(demBuoc(b.map((x) => x.id), nhomLoTrinh('docker', b)), b.length);
+  const b = buocCua('java');
+  assert.equal(demBuoc(b.map((x) => x.id), nhomLoTrinh('java', b)), b.length);
 });

@@ -53,6 +53,18 @@
   "body": "**Latency** (độ trễ) là thời gian để hoàn tất một thao tác: từ lúc gửi request tới lúc nhận xong phản hồi, tính bằng mili giây. **Throughput** (thông lượng) là số thao tác hoàn tất trong một đơn vị thời gian, ví dụ request mỗi giây (RPS) hoặc MB mỗi giây.\n\nHình dung một đường cao tốc: latency là thời gian một chiếc xe chạy hết quãng đường; throughput là số xe qua trạm mỗi giờ. Mở thêm làn tăng throughput nhưng không làm mỗi xe đi nhanh hơn.\n\n### Vì sao cần biết\nHai chỉ số này kéo nhau theo hướng ngược lại khi hệ thống gần quá tải: đẩy throughput lên cao thì hàng đợi dài ra và latency tăng vọt. Biết cả hai giúp bạn đặt mục tiêu đúng (ví dụ \"p99 dưới 300 ms ở 2.000 RPS\").\n\n### Ý chính\n- Đừng nhìn trung bình: hãy nhìn phân vị. p50 (median) là người dùng điển hình, p99 là 1% chậm nhất. Trung bình dễ che giấu cái đuôi chậm.\n- Quan hệ gần đúng (định luật Little): số request đang xử lý đồng thời ≈ throughput × latency. Latency 200 ms ở 1.000 RPS nghĩa là khoảng 200 request cùng bay trong hệ thống.\n- Batching và pipelining thường tăng throughput nhưng đổi lại latency của từng phần tử.\n- Cache giảm latency; thêm máy và song song hóa tăng throughput.\n\n### Lỗi hay gặp\n- Báo cáo \"latency trung bình 80 ms\" trong khi p99 là 4 giây.\n- Đo latency của một request đơn lẻ rồi suy ra hệ thống chịu được tải cao.\n\n### Tự kiểm tra\n- Nếu mỗi request cần 50 ms và bạn có 10 worker chạy song song, throughput tối đa xấp xỉ bao nhiêu?\n- Vì sao latency tăng mạnh khi mức sử dụng CPU tiến gần 100%?",
   "lessons": [
    {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-1-do-tre",
+    "ten": "1.1 — Độ trễ: p50, p95, p99 và vì sao trung bình nói dối",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-2-thong-luong",
+    "ten": "1.2 — Thông lượng, độ đồng thời và định luật Little",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
     "nguon": "API & System Design · Chương 8",

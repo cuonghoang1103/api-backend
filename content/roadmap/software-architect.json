@@ -304,6 +304,18 @@
   "body": "Refactoring là cải thiện cấu trúc bên trong của code **mà không đổi hành vi bên ngoài**. Bạn dọn nhà chứ không đổi công năng căn nhà.\n\n### Vì sao cần\nCode luôn rối dần khi thêm tính năng. Nếu không dọn thường xuyên, chi phí thêm tính năng sau này tăng vọt - đó chính là nợ kỹ thuật. Refactor nhỏ, liên tục rẻ hơn nhiều so với \"viết lại tất cả\".\n\n### Quy trình an toàn\n1. Có test bao phủ hành vi hiện tại (không có thì viết test mô tả trước).\n2. Thực hiện **một thay đổi nhỏ**.\n3. Chạy test; xanh thì commit, đỏ thì quay lại.\n\n### Kỹ thuật hay dùng\n- Extract Method: tách đoạn code thành hàm có tên rõ.\n- Rename: đổi tên cho đúng ý định.\n- Move Method/Class: chuyển về nơi nó thuộc về.\n- Replace Conditional with Polymorphism: thay chuỗi `if/else` theo loại bằng đa hình.\n- Introduce Parameter Object: gom nhóm tham số hay đi cùng.\n\n### Lỗi hay gặp\n- Refactor lẫn với thêm tính năng trong cùng một commit - khó review và khó quay lại.\n- Refactor khi chưa có test.\n- Sửa cấu trúc quá lớn một lượt thay vì từng bước.",
   "lessons": [
    {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-1-co-ban",
+    "ten": "5.1 — Bước cơ bản: đổi tên, tách biến/hàm, gộp lại, đổi chữ ký hàm",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-5-5-nhip-refactor",
+    "ten": "5.5 — Nhịp và kỷ luật: không trộn refactor với đổi hành vi, refactor dọn đường",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 5",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-1-solid",
     "ten": "7.1 — Nguyên tắc SOLID & anti-pattern",
     "nguon": "Software Architecture and Design · Chương 7",
@@ -1360,6 +1372,18 @@
   "body": "Hai ý tưởng này hay đi cùng nhau nhưng độc lập. **Event-driven** nghĩa là các thành phần giao tiếp bằng cách phát và phản ứng với *sự kiện* (\"đơn hàng đã tạo\") thay vì gọi nhau trực tiếp. **Serverless** nghĩa là bạn không tự quản lý máy chủ: nhà cung cấp cloud chạy code của bạn khi cần và tính tiền theo lượng dùng. Ví dụ quen thuộc: người dùng tải ảnh lên kho lưu trữ, sự kiện \"có ảnh mới\" kích hoạt một hàm tạo ảnh thu nhỏ — bạn không cần một máy chạy sẵn cả ngày chờ việc đó.\n\n### Vì sao cần biết\nMô hình này hợp với tải thất thường (lúc rảnh gần như không có gì, lúc cao điểm tăng vọt), với các luồng xử lý nền và với việc tích hợp nhiều hệ thống lỏng lẻo. Nó cũng đổi cách bạn nghĩ về lỗi, thứ tự và dữ liệu.\n\n### Ý chính\n- **Producer – broker – consumer**: bên phát sự kiện không biết ai nhận; broker (hàng đợi, topic, bus) trung chuyển; consumer xử lý. Nhờ vậy thêm một consumer mới không phải sửa producer.\n- **Bất đồng bộ**: người gọi nhận phản hồi sớm, việc nặng chạy phía sau; đổi lại kết quả đến muộn và khó theo dõi một luồng xuyên suốt.\n- **Giao hàng ít nhất một lần (at-least-once)** là mặc định phổ biến, nên consumer phải **idempotent** — xử lý hai lần cùng một sự kiện vẫn cho kết quả đúng.\n- **Serverless (FaaS)** thường có cold start (lần gọi đầu chậm), giới hạn thời gian chạy và khó giữ trạng thái; tiền trả theo lần gọi nên rất rẻ khi tải thấp nhưng có thể đắt khi tải liên tục cao.\n- Thiết kế hợp đồng sự kiện (tên, payload, phiên bản) cẩn thận như thiết kế API.\n\n### Lỗi hay gặp\n- Coi sự kiện như lời gọi hàm và mong có đúng một kết quả ngay lập tức.\n- Không có hàng đợi thư chết (dead-letter queue) nên sự kiện lỗi biến mất hoặc chặn cả luồng.\n- Chia hàm quá nhỏ (\"nano-service\") khiến việc gỡ lỗi và triển khai rối hơn lợi ích.\n\n### Tự kiểm tra\nMột sự kiện \"thanh toán thành công\" bị gửi hai lần. Consumer cần được viết thế nào để không cộng tiền hai lần?",
   "lessons": [
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-4-space-serverless",
+    "ten": "4.4 — Kiến trúc space-based và serverless",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-3-event-driven-style",
+    "ten": "4.3 — Kiến trúc hướng sự kiện như một phong cách: topology broker và mediator",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/clc301c-cloud-computing/learn?lessonSlug=clc301c-6-1-cloud-native",
     "ten": "6.1 — Kiến trúc cloud-native",
     "nguon": "Cloud Computing · Chapter 6",
@@ -2380,6 +2404,18 @@
  "Mạng & Vận hành › Incident Management — Quản lý sự cố": {
   "body": "Sự cố là điều không tránh khỏi trong hệ thống phân tán; thứ phân biệt đội trưởng thành là họ xử lý ra sao. Quản lý sự cố là quy trình phát hiện, điều phối, khắc phục và rút kinh nghiệm, nhằm **khôi phục dịch vụ nhanh nhất** thay vì đi tìm nguyên nhân gốc ngay giữa lúc cháy.\n\n### Vòng đời một sự cố\n1. **Phát hiện**: từ cảnh báo giám sát (tốt nhất) hoặc từ khách hàng (kém hơn).\n2. **Phân loại mức độ** (SEV1–SEV3) theo ảnh hưởng tới người dùng; mức cao kích hoạt nhiều người và liên lạc thường xuyên hơn.\n3. **Điều phối**: chỉ định một **incident commander** điều hành, người xử lý kỹ thuật, người liên lạc; mở một kênh chung và ghi lại dòng thời gian.\n4. **Giảm thiểu trước**: rollback, tắt tính năng bằng cờ, chuyển lưu lượng, tăng tài nguyên — rồi mới sửa tận gốc.\n5. **Giải quyết và truyền thông** cho các bên liên quan.\n6. **Postmortem không đổ lỗi**: viết dòng thời gian, nguyên nhân, điều đã hiệu quả, và **hành động khắc phục có người chịu trách nhiệm và hạn**.\n\n### Chỉ số hay dùng\n**MTTD** (thời gian phát hiện), **MTTR** (thời gian khôi phục) và số sự cố theo mức độ. Cải thiện chúng bằng runbook, cảnh báo tốt và diễn tập.\n\n### Lỗi hay gặp\n- Nhiều người cùng thao tác không phối hợp, làm tình hình xấu hơn.\n- Postmortem tìm người có lỗi nên người ta giấu thông tin.\n- Hành động khắc phục không ai theo dõi nên sự cố lặp lại.\n\n### Tự kiểm tra\nVì sao ưu tiên \"rollback ngay\" hơn \"tìm ra bug rồi vá\" khi dịch vụ đang sập?",
   "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-3-postmortem-nho",
+    "ten": "11.3 — Postmortem nhỏ: dòng thời gian, 5 Whys, hành động, không đổ lỗi",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-4-postmortem",
+    "ten": "5.4 — Báo cáo sau sự cố (postmortem)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-11-1-nam-phut-dau",
     "ten": "11.1 — Năm phút đầu tiên",

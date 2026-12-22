@@ -69,10 +69,12 @@ export default function GiaoTrinh({ bai: b, ngon = 'vi', duongVe, daDangNhap = f
   const hacker = (b.chuyenThat ?? []).filter((x) => x.loai === 'hacker');
   const diLam = (b.chuyenThat ?? []).filter((x) => x.loai !== 'hacker');
   const coHinh = !!(b.hinh || b.lienTuong || b.moDau || b.noiLienTuong);
+  // Tên mục viết riêng cho bài chỉ dùng khi nó cùng thứ tiếng với giao diện.
+  const nhan = (p: PhanRa | undefined) => (b.ngonNgu === ngon ? p?.nhan : undefined);
   const ds = useMemo(() => ([
-    ['hinh', c.hinh, coHinh], ['dong', b.moXe?.nhan ?? c.moXe, b.moXe], ['mo', b.moPhong?.nhan ?? c.moPhong, b.moPhong], ['lenh', b.lenh?.nhan ?? c.lenh, b.lenh], ['that', hacker.length ? c.that : c.tDiLam, b.chuyenThat?.length],
+    ['hinh', c.hinh, coHinh], ['dong', nhan(b.moXe) ?? c.moXe, b.moXe], ['mo', nhan(b.moPhong) ?? c.moPhong, b.moPhong], ['lenh', nhan(b.lenh) ?? c.lenh, b.lenh], ['that', hacker.length ? c.that : c.tDiLam, b.chuyenThat?.length],
     ['nho', c.nho, b.namDuoc?.length || b.khaiNiem?.length], ['thu', b.cauHoi3?.length ? c.thu : c.thucHanh, b.cauHoi3?.length || b.thucHanh], ['nguon', c.nguon, b.nguon?.length],
-  ] as [string, string, unknown][]).filter((x) => x[2]), [b, c, coHinh, hacker.length]);
+  ] as [string, string, unknown][]).filter((x) => x[2]), [b, c, coHinh, hacker.length, ngon]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Cuộn khung chứa gần nhất sao cho tiêu đề nằm ngay dưới hàng mục lục (hàng này dính ở đầu, cao thấp tuỳ chỗ đặt). */
   const toi = (id: string) => {

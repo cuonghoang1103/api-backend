@@ -50,7 +50,11 @@ const RE = {
 };
 
 /** "Bước 2 — đọc free" ⇒ "Đọc free". */
-const tenDau = (s: string) => { const t = s.replace(/^(?:Bước|Step)\s*\d+\s*[—–:.-]\s*/i, '').trim(); return /^\p{Ll}[\p{L}]*\s/u.test(t) ? t[0]!.toUpperCase() + t.slice(1) : t; };
+const tenDau = (s: string) => hoaDau(s.replace(/^(?:Bước|Step)\s*\d+\s*[—–:.-]\s*/i, '').trim());
+/** Một dòng nói nguồn này để làm gì; thẻ nối môn học viết cả đoạn thì chỉ giữ câu đầu. */
+const gonDeLam = (s: string) => { const c = s.length > 140 ? haiBaCau(s, 1) : s; return c.length > 180 ? `${c.slice(0, 170).replace(/\s+\S*$/, '')}…` : c; };
+/** Viết hoa chữ đầu; tên lệnh, tên hàm (`grep-c`, `useState`) thì giữ nguyên. */
+const hoaDau = (s: string) => (/^\p{Ll}\p{Ll}*(?:[\s,:]|$)/u.test(s) && !/^(?:git|npm|docker|kubectl|curl|grep|awk|sed|ssh|sudo|psql|nginx|systemd|journald|journalctl|dmesg|logrotate|auditd|useradd|iptables|ufw|jq|less|tail|npx|node)\b/.test(s) ? s[0]!.toUpperCase() + s.slice(1) : s);
 
 /** Cắt còn 2–3 câu đầu. Dấu chấm trong `mã`, trong số, trong tên miền không phải hết câu. */
 export function haiBaCau(s: string, tran = 360): string {
@@ -169,7 +173,7 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
     const nhan = boBieuTuong(con('lc-title') || con('lc-t') || chu(a));
     // "(Nguồn)", "tại đây", "link": tên không nói được gì ⇒ lấy tên miền.
     const ten = /^\W*(?:nguồn|source|tại đây|ở đây|here|link|xem thêm|docs?)\W*$/i.test(nhan) ? url.replace(/^https?:\/\/(?:www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, '').slice(0, 60) : nhan;
-    return { ten, deLam: con('lc-sub') || con('lc-d'), url, ...(/^\/|\/\/(?:www\.)?cuongthai\.com/.test(url) ? { trong: true } : {}) };
+    return { ten, deLam: gonDeLam(con('lc-sub') || con('lc-d')), url, ...(/^\/|\/\/(?:www\.)?cuongthai\.com/.test(url) ? { trong: true } : {}) };
   };
   let nguon = the.filter((a) => coLop(a, 'link-card') && !coLop(a, 'codelab')).map(thanhNguon);
   if (!nguon.some((n) => !n.trong)) nguon = [...nguon, ...the.filter((a) => !coLop(a, 'link-card')).map(thanhNguon).filter((n) => !n.trong)];
@@ -188,9 +192,9 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
       const dauDam = conThe(e)[0];
       const toan = chuMa(e);
       const ten = dauDam && (dauDam.tagName === 'strong' || dauDam.tagName === 'b') && toan.startsWith(chuMa(dauDam)) ? chuMa(dauDam) : '';
-      const than = toan.slice(ten.length).replace(/^\s*[:—–.]\s*/, '').trim();
+      const than = toan.slice(ten.length).replace(/^\s*[:—–.→]\s*/, '').trim();
       if (!ten || than.length < 40 || (loai === 'hacker' && /^(?:Nếu|If|What if|Luật|Legal)\b|\?$/i.test(ten))) continue;
-      chuyenThat.push({ loai, ten: ten.replace(/[:.]$/, '').trim(), chu: haiBaCau(than, 480) });
+      chuyenThat.push({ loai, ten: ten.replace(/[:.]$/, '').trim(), chu: hoaDau(haiBaCau(than, 480)) });
       so2 += 1;
       if (so2 >= 3) break;
     }

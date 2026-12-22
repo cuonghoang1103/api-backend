@@ -88,3 +88,9 @@ test('bước seed nằm trước mốc cắt của deploy-nha.sh', () => {
   const s = fs.readFileSync(new URL('../../../../deploy.sh', import.meta.url), 'utf8');
   assert.ok(s.indexOf('xem-truoc-seed.mjs --apply') > 0 && s.indexOf('xem-truoc-seed.mjs --apply') < s.lastIndexOf('report_seed "IELTS seed"'));
 });
+
+test('chữ rút ra viết hoa đầu câu, tên lệnh thì giữ nguyên', () => {
+  const r = rutXemTruoc('<h3>Tình huống đời thật</h3><ul><li><strong>Deploy lúc OJT:</strong> deploy xong mà dịch vụ cứ lặp vòng khởi động lại mãi.</li><li><strong>Quên mật khẩu:</strong> → <code>journalctl</code> trên từng máy chủ rồi thu hẹp dần theo unit.</li></ul><h3>Bước 2 — mức: -p</h3><div class="out">$ ls\na</div><h3>Bước 3 — grep cho nhanh</h3><div class="out">$ ls -l\nb</div>');
+  assert.deepEqual(r.chuyenThat.map((c) => c.chu.slice(0, 12)), ['Deploy xong ', '`journalctl`']);
+  assert.deepEqual(r.lenh.map((l) => l.ten), ['Mức: -p', 'grep cho nhanh']);
+});

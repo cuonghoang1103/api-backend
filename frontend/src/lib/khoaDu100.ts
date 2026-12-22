@@ -45,9 +45,9 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'software-testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '95/95 bài có video giọng mới · SWT301 · Code Lab 77 bài · quiz 19 · 25 đề FE, 32 đề PE' },
   'typescript': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 83 bài · quiz 17 chương · đề FE/PE/PT' },
   'web-foundations': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · Code Lab 67 bài · quiz 16 · đề FE/PE/PT' },
-  'object-oriented-programming': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '23/12 bài có video giọng mới · PRO192 · Code Lab 52 bài, 155 đề · quiz 21 · 37 đề FE, 28 đề PE' },
-  'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '23/12 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },
-  'api-design': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '23/12 bài có video giọng mới · Code Lab 78 bài · quiz 13 chương · đề FE/PE/PT' },
+  'object-oriented-programming': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · PRO192 · Code Lab 52 bài, 155 đề · quiz 21 · 37 đề FE, 28 đề PE' },
+  'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },
+  'api-design': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 78 bài · quiz 13 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },

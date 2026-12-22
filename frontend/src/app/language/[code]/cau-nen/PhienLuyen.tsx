@@ -136,7 +136,7 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
 
 /* ── Nhờ CuongMini xem ── */
 function NutAi({ huong, cau, bai, onKq }: { huong: 'vi-en' | 'en-vi'; cau: Cau; bai: string; onKq: (k: AiKq) => void }) {
-  const tx = CHU[useTranslation().locale];
+  const giaoDien = useTranslation().locale, tx = CHU[giaoDien];
   const { isAuthenticated } = useLangUser();
   const [busy, setBusy] = useState(false);
   const [kq, setKq] = useState<AiKq | null>(null);
@@ -145,7 +145,7 @@ function NutAi({ huong, cau, bai, onKq }: { huong: 'vi-en' | 'en-vi'; cau: Cau; 
   const hoi = async () => {
     setBusy(true); setErr('');
     try {
-      const r = await api.post('/ielts/ai/cham-dich', { huong, vi: cau.vi, mau: [cau.en, ...(cau.alt ?? [])], bai, khung: cau.khung }, AI_TIMEOUT);
+      const r = await api.post('/ielts/ai/cham-dich', { huong, vi: cau.vi, mau: [cau.en, ...(cau.alt ?? [])], bai, khung: cau.khung, giaoDien }, AI_TIMEOUT);
       const d = r.data?.data as { ketQua: AiKq | null; lyDo?: string };
       if (d?.ketQua) { setKq(d.ketQua); onKq(d.ketQua); } else setErr(d?.lyDo === 'ai_unavailable' ? tx.aiNghi : tx.aiChua);
     } catch (e) {

@@ -346,7 +346,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
         st.current.imLien = 0;
         setLuot((x) => [...x, { ai: true, text: d.noi ?? '' }]);
         setPha('nghi');
-        const traLoi = api.post('/ielts/ai/goi-gia-su/hoi', { cauHoi: ngheDuoc, mau: d.mau?.text, chuDe, giong, ngonNgu }, AI_TIMEOUT);
+        const traLoi = api.post('/ielts/ai/goi-gia-su/hoi', { cauHoi: ngheDuoc, mau: d.mau?.text, chuDe, giong, ngonNgu, giaoDien: ui }, AI_TIMEOUT);
         const am0 = await layTieng(d);
         const dem = Array.isArray(am0) ? am0 : am0 ? [am0] : [];
         if (dem.length) play(dem.map((u) => ({ text: '', sfx: u })), () => { /* chờ câu trả lời */ });
@@ -421,7 +421,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
     try {
       const fd = new FormData();
       if (blob) fd.append('audio', blob, `noi.${/mp4|aac|m4a/.test(blob.type) ? 'mp4' : /ogg/.test(blob.type) ? 'ogg' : 'webm'}`);
-      fd.append('trangThai', JSON.stringify({ ngonNgu, chuDeId: chuDeIdRef.current, tenBai: chuDe, giong, lichSu: lichSuTC.current.slice(-10), ...(opt?.tiepTuc ? { tiepTuc: true } : {}) }));
+      fd.append('trangThai', JSON.stringify({ ngonNgu, giaoDien: ui, chuDeId: chuDeIdRef.current, tenBai: chuDe, giong, lichSu: lichSuTC.current.slice(-10), ...(opt?.tiepTuc ? { tiepTuc: true } : {}) }));
       await luongTroChuyen(fd, (e) => {
         if (st.current.dong || ctl.signal.aborted) return;
         if (e.type === 'nghe') {

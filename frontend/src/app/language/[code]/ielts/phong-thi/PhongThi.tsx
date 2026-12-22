@@ -226,14 +226,14 @@ function PhanDoc({ l, set, xem }: { l: Luot; set: (k: string, v: string) => void
 
 /* ── Phần Viết ───────────────────────────────────────────────────────── */
 function ChamViet({ d, bai }: { d: DeViet; bai: string }) {
-  const tx = CHU[useTranslation().locale];
+  const giaoDien = useTranslation().locale, tx = CHU[giaoDien];
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<string | null>(null);
   const [err, setErr] = useState('');
   const chamAI = async () => {
     setBusy(true); setErr('');
     try {
-      const r = await api.post('/ielts/ai/cham-viet', { bai, de: d.prompt, task: d.task.includes('1') ? 'Task 1' : 'Task 2' }, AI_TIMEOUT);
+      const r = await api.post('/ielts/ai/cham-viet', { bai, de: d.prompt, task: d.task.includes('1') ? 'Task 1' : 'Task 2', giaoDien }, AI_TIMEOUT);
       const x = r.data?.data as { ketQua: string | null; lyDo?: string };
       if (x?.ketQua) setRes(x.ketQua); else setErr(x?.lyDo === 'ai_unavailable' ? tx.aiTat : tx.loiCham);
     } catch (e) {

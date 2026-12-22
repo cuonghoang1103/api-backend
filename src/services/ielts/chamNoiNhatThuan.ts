@@ -139,17 +139,20 @@ export function docChamNhat(raw: string): KetQuaChamNhat | null {
 }
 
 /** Markdown cho khối 🎤 cũ (ChatMarkdown). */
-export function markdownChamNhat(k: KetQuaChamNhat): string {
+export function markdownChamNhat(k: KetQuaChamNhat, giaoDien: 'vi' | 'en' = 'vi'): string {
+  const en = giaoDien === 'en';
   const out: string[] = [];
-  out.push(`**Điểm: ${String(k.diem).replace('.', ',')}/10** · ${k.dungTrongTam ? '✅ Trả lời đúng câu hỏi' : '⚠️ Chưa trả lời đúng câu hỏi'}`);
+  out.push(en
+    ? `**Score: ${k.diem}/10** · ${k.dungTrongTam ? '✅ You answered the question' : '⚠️ That does not answer the question yet'}`
+    : `**Điểm: ${String(k.diem).replace('.', ',')}/10** · ${k.dungTrongTam ? '✅ Trả lời đúng câu hỏi' : '⚠️ Chưa trả lời đúng câu hỏi'}`);
   if (k.nhanXet) out.push('', k.nhanXet);
   if (k.loi.length) {
-    out.push('', '**🔧 Sửa:**');
+    out.push('', en ? '**🔧 Fix:**' : '**🔧 Sửa:**');
     for (const l of k.loi) out.push(`- ~~${l.goc}~~ → **${l.sua}**${l.vi ? ` — ${l.vi}` : ''}`);
   }
-  if (k.cauDung) out.push('', `**✅ Câu đúng:** ${k.cauDung}${k.cauDungRo ? `  \n*${k.cauDungRo}*` : ''}`);
-  if (k.cauNangCao) out.push('', `**🚀 Nói hay hơn:** ${k.cauNangCao}${k.cauNangCaoRo ? `  \n*${k.cauNangCaoRo}*` : ''}${k.nghiaNangCao ? `  \n${k.nghiaNangCao}` : ''}`);
-  out.push('', '⚠️ Điểm do AI ước lượng từ chữ máy nghe được — không phải điểm thi thật.');
+  if (k.cauDung) out.push('', `**✅ ${en ? 'Correct answer' : 'Câu đúng'}:** ${k.cauDung}${k.cauDungRo ? `  \n*${k.cauDungRo}*` : ''}`);
+  if (k.cauNangCao) out.push('', `**🚀 ${en ? 'A fuller answer' : 'Nói hay hơn'}:** ${k.cauNangCao}${k.cauNangCaoRo ? `  \n*${k.cauNangCaoRo}*` : ''}${k.nghiaNangCao ? `  \n${k.nghiaNangCao}` : ''}`);
+  out.push('', en ? '⚠️ An AI estimate from the transcript, not a real exam score.' : '⚠️ Điểm do AI ước lượng từ chữ máy nghe được — không phải điểm thi thật.');
   return out.join('\n');
 }
 

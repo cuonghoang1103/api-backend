@@ -12,6 +12,7 @@
  */
 import { isAiAvailable, llmComplete } from '../interview/llm/index.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
+import { docGiaoDien, theoGiaoDien, type GiaoDien } from './giaoDienEn.js';
 
 /** Những câu hỏi app đưa sẵn thành nút — mỗi câu một lời dặn riêng cho model. */
 const DAN_THEO_Y: Record<string, string> = {
@@ -62,9 +63,50 @@ const Y_DAI = new Set(['giang', 'huongdan', 'vidu', 'kiemtra']);
 
 export const CAC_Y = Object.keys(DAN_THEO_Y);
 
+/** Lời nhắc hệ thống của gia sư trong khoá: vai theo môn + lời dặn của nút + khuôn định dạng + ngôn ngữ trả lời theo giao diện web. */
+export function loiNhacGiaSu(o: { mon?: unknown; dan?: string; dai: boolean; coLichSu: boolean; giaoDien?: GiaoDien }): string {
+  return theoGiaoDien((o.mon === 'trung'
+    ? 'Bạn là gia sư TIẾNG TRUNG (tiếng phổ thông, chữ giản thể) cho người Việt học từ con số 0 theo chuẩn HSK. Trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n'
+      + 'Mọi chữ Hán trong câu tiếng Trung phải kèm pinyin CÓ DẤU THANH ngay sau, dạng 你好(nǐ hǎo). Câu ví dụ viết: `- *câu tiếng Trung* (pinyin) → nghĩa tiếng Việt`.\n'
+      + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `S + 是 + N`), nói rõ thanh điệu, biến điệu (不, 一, thanh 3 liền nhau), lượng từ, và lỗi người Việt hay mắc. Có thể nhắc âm Hán Việt khi nó giúp nhớ nghĩa. Không dùng IPA.\n'
+    : o.mon === 'jp'
+    ? 'Bạn là gia sư TIẾNG NHẬT cho người Việt học từ con số 0 tới N1 theo chuẩn JLPT. Trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n'
+      + 'Mọi chữ Hán trong câu tiếng Nhật phải kèm cách đọc ngay sau, dạng 漢字(かんじ). Câu ví dụ viết: `- *câu tiếng Nhật* (romaji) → nghĩa tiếng Việt`.\n'
+      + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `N1 は N2 です`), dùng từ vựng đúng cấp độ của bài, nói rõ trợ từ và lỗi người Việt hay mắc. Có thể nhắc âm Hán Việt của chữ Hán khi giúp nhớ. Không dùng IPA.\n'
+    : o.mon === 'nhat'
+    ? 'Bạn là gia sư TIẾNG NHẬT cho sinh viên Việt Nam học giáo trình できる日本語 (Dekiru Nihongo, môn JPD113/JPD123), trình độ mới bắt đầu. Trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n'
+      + 'Mọi chữ Hán trong câu tiếng Nhật phải kèm cách đọc ngay sau, dạng 漢字(かんじ). Câu ví dụ viết: `- *câu tiếng Nhật* (romaji) → nghĩa tiếng Việt`.\n'
+      + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `N1 は N2 です`), chỉ dùng từ vựng sơ cấp, nói rõ trợ từ và lỗi người Việt hay mắc. Không dùng IPA.\n'
+    : 'Bạn là gia sư IELTS, trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n')
+    + `${o.dan ?? 'Trả lời đúng câu người học hỏi, rõ ràng, tối đa 10 câu.'}\n`
+    + (!o.dan && o.coLichSu ? `${DAN_CAU_DANG_CHO}\n` : '')
+    + 'Không mở bài, không chúc, không nhắc lại câu hỏi.\n'
+    // Từ 19/09/2026 app DỰNG markdown thật (`NoiDungMarkdown`), nên ở đây
+    // KHÔNG cấm nữa — chữ đậm ở từ khoá và danh sách gạch đầu dòng làm câu
+    // trả lời dễ đọc hơn hẳn một khối chữ phẳng.
+    + (o.dai
+      // Câu trả lời dài hiện trong khung gia sư của web (ChatMarkdown có
+      // bảng GFM). Một khuôn CỐ ĐỊNH để mọi câu trả lời trông cùng một kiểu:
+      // người học quen mắt thì đọc nhanh hơn.
+      ? [
+        'Định dạng markdown, theo khuôn:',
+        '- Chia ý bằng tiêu đề nhỏ `### ` (tối đa 3 tiêu đề), dưới mỗi tiêu đề là gạch đầu dòng ngắn.',
+        '- **Đậm** từ khoá và cấu trúc ngữ pháp; công thức viết trong `code`, ví dụ `S + V(s/es) + O`.',
+        '- Ví dụ tiếng Anh viết đúng dạng: `- *English sentence.* → nghĩa tiếng Việt`.',
+        '- So sánh hai thứ (do/does, a/an, thì này/thì kia) thì dùng BẢNG markdown 2–3 cột.',
+        '- Mẹo nhớ hoặc lỗi hay sai đặt trong trích dẫn: `> 💡 ...` hoặc `> ⚠️ ...` (tối đa 2).',
+        '- Không viết đoạn văn dài quá 3 câu.',
+      ].join('\n') + '\n'
+      : 'Được dùng **đậm** cho từ khoá và gạch đầu dòng. Không dùng bảng.\n')
+    + 'Giữ nguyên từ tiếng Anh khi trích dẫn, đừng phiên âm kiểu Việt hoá.', o.giaoDien ?? 'vi');
+}
+
+/** Lời dặn của một nút có sẵn (cho bài kiểm). */
+export const danCuaY = (y: string): string | undefined => DAN_THEO_Y[y];
+
 export async function hoiVeChu(
   userId: number,
-  b: { chu?: string; y?: string; cauHoi?: string; boiCanh?: string; lichSu?: unknown; mon?: unknown },
+  b: { chu?: string; y?: string; cauHoi?: string; boiCanh?: string; lichSu?: unknown; mon?: unknown; giaoDien?: unknown },
 ) {
   const chu = String(b.chu ?? '').trim().slice(0, 2000);
   if (chu.length < 1) throw new BadRequestError('Chưa chọn chữ nào để hỏi');
@@ -96,40 +138,7 @@ export async function hoiVeChu(
     maxTokens: dai ? 2400 : 600,
     // Cùng một khung khoá học phục vụ cả IELTS lẫn tiếng Nhật (Dekiru, JPD113/123):
     // `mon` đổi vai và vài quy tắc riêng của từng môn.
-    system: (b.mon === 'trung'
-      ? 'Bạn là gia sư TIẾNG TRUNG (tiếng phổ thông, chữ giản thể) cho người Việt học từ con số 0 theo chuẩn HSK. Trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n'
-        + 'Mọi chữ Hán trong câu tiếng Trung phải kèm pinyin CÓ DẤU THANH ngay sau, dạng 你好(nǐ hǎo). Câu ví dụ viết: `- *câu tiếng Trung* (pinyin) → nghĩa tiếng Việt`.\n'
-        + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `S + 是 + N`), nói rõ thanh điệu, biến điệu (不, 一, thanh 3 liền nhau), lượng từ, và lỗi người Việt hay mắc. Có thể nhắc âm Hán Việt khi nó giúp nhớ nghĩa. Không dùng IPA.\n'
-      : b.mon === 'jp'
-      ? 'Bạn là gia sư TIẾNG NHẬT cho người Việt học từ con số 0 tới N1 theo chuẩn JLPT. Trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n'
-        + 'Mọi chữ Hán trong câu tiếng Nhật phải kèm cách đọc ngay sau, dạng 漢字(かんじ). Câu ví dụ viết: `- *câu tiếng Nhật* (romaji) → nghĩa tiếng Việt`.\n'
-        + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `N1 は N2 です`), dùng từ vựng đúng cấp độ của bài, nói rõ trợ từ và lỗi người Việt hay mắc. Có thể nhắc âm Hán Việt của chữ Hán khi giúp nhớ. Không dùng IPA.\n'
-      : b.mon === 'nhat'
-      ? 'Bạn là gia sư TIẾNG NHẬT cho sinh viên Việt Nam học giáo trình できる日本語 (Dekiru Nihongo, môn JPD113/JPD123), trình độ mới bắt đầu. Trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n'
-        + 'Mọi chữ Hán trong câu tiếng Nhật phải kèm cách đọc ngay sau, dạng 漢字(かんじ). Câu ví dụ viết: `- *câu tiếng Nhật* (romaji) → nghĩa tiếng Việt`.\n'
-        + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `N1 は N2 です`), chỉ dùng từ vựng sơ cấp, nói rõ trợ từ và lỗi người Việt hay mắc. Không dùng IPA.\n'
-      : 'Bạn là gia sư IELTS, trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n')
-      + `${dan ?? 'Trả lời đúng câu người học hỏi, rõ ràng, tối đa 10 câu.'}\n`
-      + (!dan && lichSu.length ? `${DAN_CAU_DANG_CHO}\n` : '')
-      + 'Không mở bài, không chúc, không nhắc lại câu hỏi.\n'
-      // Từ 19/09/2026 app DỰNG markdown thật (`NoiDungMarkdown`), nên ở đây
-      // KHÔNG cấm nữa — chữ đậm ở từ khoá và danh sách gạch đầu dòng làm câu
-      // trả lời dễ đọc hơn hẳn một khối chữ phẳng.
-      + (dai
-        // Câu trả lời dài hiện trong khung gia sư của web (ChatMarkdown có
-        // bảng GFM). Một khuôn CỐ ĐỊNH để mọi câu trả lời trông cùng một kiểu:
-        // người học quen mắt thì đọc nhanh hơn.
-        ? [
-          'Định dạng markdown, theo khuôn:',
-          '- Chia ý bằng tiêu đề nhỏ `### ` (tối đa 3 tiêu đề), dưới mỗi tiêu đề là gạch đầu dòng ngắn.',
-          '- **Đậm** từ khoá và cấu trúc ngữ pháp; công thức viết trong `code`, ví dụ `S + V(s/es) + O`.',
-          '- Ví dụ tiếng Anh viết đúng dạng: `- *English sentence.* → nghĩa tiếng Việt`.',
-          '- So sánh hai thứ (do/does, a/an, thì này/thì kia) thì dùng BẢNG markdown 2–3 cột.',
-          '- Mẹo nhớ hoặc lỗi hay sai đặt trong trích dẫn: `> 💡 ...` hoặc `> ⚠️ ...` (tối đa 2).',
-          '- Không viết đoạn văn dài quá 3 câu.',
-        ].join('\n') + '\n'
-        : 'Được dùng **đậm** cho từ khoá và gạch đầu dòng. Không dùng bảng.\n')
-      + 'Giữ nguyên từ tiếng Anh khi trích dẫn, đừng phiên âm kiểu Việt hoá.',
+    system: loiNhacGiaSu({ mon: b.mon, dan, dai, coLichSu: lichSu.length > 0, giaoDien: docGiaoDien(b.giaoDien) }),
     messages: [
       ...lichSu.flatMap((t) => [
         { role: 'user' as const, content: t.q },
@@ -189,7 +198,7 @@ export const demTu = (bai: string) => (bai.trim() ? bai.trim().split(/\s+/).leng
 
 export async function chamBaiViet(
   userId: number,
-  b: { bai?: string; de?: string; task?: string },
+  b: { bai?: string; de?: string; task?: string; giaoDien?: unknown },
 ) {
   const bai = String(b.bai ?? '').trim();
   if (bai.split(/\s+/).length < 20) {
@@ -205,7 +214,7 @@ export async function chamBaiViet(
     feature: 'chat',
     userId,
     maxTokens: 1400,
-    system: IELTS_WRITING_RUBRIC,
+    system: theoGiaoDien(IELTS_WRITING_RUBRIC, docGiaoDien(b.giaoDien)),
     messages: [{
       role: 'user',
       content: `Đề (${b.task ?? 'Task 2'}): ${String(b.de ?? '(không có đề)').slice(0, 1500)}\n`

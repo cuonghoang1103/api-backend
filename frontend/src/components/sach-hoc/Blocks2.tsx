@@ -29,7 +29,7 @@ import { ChuHan, ConDau, LoaDoan, useTrungMoi } from './vo/khoiTrung';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
 import type { Chu } from './chu/chung';
-import { Dam } from './chu/nen';
+import { Dam, useNgonNgu } from './chu/nen';
 
 // Công cụ chia động từ chỉ có ở một mục tra cứu — tách chunk riêng.
 /** Khung chờ của các gói tải chậm bên dưới. */
@@ -299,6 +299,7 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
 /* ── Viết + AI chấm ──────────────────────────────────────────────────── */
 
 function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
+  const giaoDien = useNgonNgu();
   const cx = useChu();
   const key = `ielts-v2:essay:${b.id}`;
   const [txt, setTxt] = useState('');
@@ -328,7 +329,7 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
     setBusy(true); setErr('');
     const banCham = txt;
     try {
-      const r = await api.post('/ielts/ai/cham-viet', { bai: banCham, de: b.prompt, task: b.task }, AI_TIMEOUT);
+      const r = await api.post('/ielts/ai/cham-viet', { bai: banCham, de: b.prompt, task: b.task, giaoDien }, AI_TIMEOUT);
       const d = r.data?.data as { ketQua: string | null; lyDo?: string };
       if (d?.ketQua) {
         setRes(d.ketQua); setResTxt(banCham);
@@ -446,6 +447,7 @@ function Chart({ b }: { b: Extract<Block, { t: 'chart' }> }) {
 /* ── Luyện nói: ghi âm + AI chấm ─────────────────────────────────────── */
 
 function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
+  const giaoDien = useNgonNgu();
   const cx = useChu();
   // Máy chấm: tiếng Anh ⇒ /ielts/ai/cham-noi (Whisper 'en' + tiêu chí IELTS); tiếng Nhật ⇒ /ielts/ai/cham-noi-nhat
   // (07/12/2026 — Whisper 'ja' + chấm /10 theo trình độ sơ cấp). Tiếng Trung chưa có máy chấm ⇒ chỉ ghi âm & nghe lại.
@@ -474,6 +476,7 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
       fd.append('cauHoi', q);
       fd.append('part', part);
       if (muc) fd.append('muc', muc);
+      fd.append('giaoDien', giaoDien);
       const r = await api.post(nn === 'ja' ? '/ielts/ai/cham-noi-nhat' : '/ielts/ai/cham-noi', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       if (my !== luot.current) return;
       const d = r.data?.data as { chu: string | null; ketQua: string | null; lyDo?: string };

@@ -18,6 +18,7 @@ import { useMicro } from '../useMicro';
 import { anhUrl } from '../HinhSlide';
 import { chuDoc } from './nganHangThuan';
 import st from './nganhang.module.css';
+import { useNgonNgu } from '../chu/nen';
 import { useChuNhat } from '../chu/useChuNhat';
 
 type Cham = {
@@ -121,6 +122,7 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
   c: CauNoiAi; so: number; tong: number; bai: number; anChu: boolean; hienVi: boolean; tuDoc: boolean; kq?: KetQua; best?: number;
   onKq: (r: KetQua) => void; onTiep: () => void; onLui?: () => void;
 }) {
+  const giaoDien = useNgonNgu();
   const cx = useChuNhat();
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
@@ -148,6 +150,7 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
       fd.append('mau', JSON.stringify(c.mau.map(chuDoc)));
       if (c.moTa || c.the?.length) fd.append('tranh', [c.moTa, c.the?.length ? `Thẻ: ${c.the.join(' · ')}` : ''].filter(Boolean).join(' | '));
       fd.append('bai', String(bai));
+      fd.append('giaoDien', giaoDien);
       const r = await api.post('/ielts/ai/cham-noi-nhat', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       if (my !== luot.current) return;
       const d = r.data?.data as { chu: string | null; tuGo?: boolean; cham: Cham | null; lyDo?: string };

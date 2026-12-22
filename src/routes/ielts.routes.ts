@@ -250,6 +250,7 @@ router.post('/ai/cham-noi', audioNoi.single('audio'), async (req, res: Response<
       cauHoi: req.body?.cauHoi ? String(req.body.cauHoi) : undefined,
       part: req.body?.part ? String(req.body.part) : undefined,
       muc: req.body?.muc === 'a0' ? 'a0' : undefined,
+      giaoDien: req.body?.giaoDien,
     }));
   } catch (e) { next(e); }
 });
@@ -277,6 +278,7 @@ router.post('/ai/cham-noi-nhat', gioiHanChamNhat, audioNoi.single('audio'), asyn
       mau: docMau(req.body?.mau),
       tranh: req.body?.tranh ? String(req.body.tranh) : undefined,
       bai: Number.isInteger(bai) && bai >= 1 && bai <= 60 ? bai : undefined,
+      giaoDien: req.body?.giaoDien,
     }));
   } catch (e) { next(e); }
 });

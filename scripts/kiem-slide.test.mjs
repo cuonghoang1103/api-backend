@@ -17,14 +17,11 @@ const ANH = /images\/((?:academy|courses)\/[^"'\\\s<>]+?)\/(\d{3})\.webp/g;
 
 /** Bộ còn lệch, đang sửa theo đợt trên nhánh noi-dung/xep-giang-2312. Sửa xong thì XOÁ khỏi đây (test đòi). */
 const DANG_SUA = new Set([
-  'academy/AUTH/v1/auth-08-3', 'academy/AUTH/v1/auth-08-4', 'academy/AUTH/v1/auth-08-5', 'academy/AUTH/v1/auth-09-1',
-  'academy/AUTH/v1/auth-09-2', 'academy/AUTH/v1/auth-09-3', 'academy/AUTH/v1/auth-09-4', 'academy/AUTH/v1/auth-09-5',
-  'academy/AUTH/v1/auth-10-1', 'academy/AUTH/v1/auth-10-2', 'academy/AUTH/v1/auth-10-3', 'academy/AUTH/v1/auth-10-4',
-  'academy/AUTH/v1/auth-10-5', 'academy/AUTH/v1/auth-11-1', 'academy/AUTH/v1/auth-11-2', 'academy/AUTH/v1/auth-11-3',
-  'academy/AUTH/v1/auth-11-4', 'academy/AUTH/v1/auth-11-5', 'academy/AUTH/v1/auth-12-1', 'academy/AUTH/v1/auth-12-2',
-  'academy/AUTH/v1/auth-12-3', 'academy/AUTH/v1/auth-12-4', 'academy/AUTH/v1/auth-12-5', 'academy/AUTH/v1/auth-lab-8',
-  'academy/TS/v1/ts-08-4', 'academy/TS/v1/ts-09-1', 'academy/TS/v1/ts-09-2', 'academy/TS/v1/ts-09-3',
-  'academy/TS/v1/ts-09-4',
+  'academy/AUTH/v1/auth-10-3', 'academy/AUTH/v1/auth-10-4', 'academy/AUTH/v1/auth-10-5', 'academy/AUTH/v1/auth-11-1',
+  'academy/AUTH/v1/auth-11-2', 'academy/AUTH/v1/auth-11-3', 'academy/AUTH/v1/auth-11-4', 'academy/AUTH/v1/auth-11-5',
+  'academy/AUTH/v1/auth-12-1', 'academy/AUTH/v1/auth-12-2', 'academy/AUTH/v1/auth-12-3', 'academy/AUTH/v1/auth-12-4',
+  'academy/AUTH/v1/auth-12-5', 'academy/AUTH/v1/auth-lab-8', 'academy/TS/v1/ts-08-4', 'academy/TS/v1/ts-09-1',
+  'academy/TS/v1/ts-09-2', 'academy/TS/v1/ts-09-3', 'academy/TS/v1/ts-09-4',
 ]);
 
 export function slideHong(chu, so = SO) {

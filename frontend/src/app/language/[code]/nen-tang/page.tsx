@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { KhoaPhu } from '@/components/language/vo/KhoaPhu';
 import khung from '../ielts/dia/khung.module.css';
 import { NEN_TANG } from './data';
+import { NEN_TANG_EN } from './tenEn';
 import { useChu } from '@/app/language/chu/chung';
 import { CHU_KHOA_PHU } from '@/app/language/chu/khoaPhu';
 
@@ -18,5 +19,5 @@ export default function NenTangPage() {
       </div>
     );
   }
-  return <KhoaPhu course={NEN_TANG} khoa="anh" mau={khung.khung} />;
+  return <KhoaPhu course={NEN_TANG} en={NEN_TANG_EN} khoa="anh" mau={khung.khung} />;
 }

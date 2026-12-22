@@ -29,8 +29,8 @@ export default {
     /* ── Phần 2 — Nhóm trưởng & admin dự án ── */
     'ctw-05-moi-nhom-phan-quyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-4f87f495.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-06-backlog-sprint-timeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-0d2ea806.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-07-docs-so-do-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-07-docs-so-do-hop-c5ac3dca.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-08-bao-cao-dong-gop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-fa796fad.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-07-docs-so-do-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-07-docs-so-do-hop-16178024.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-08-bao-cao-dong-gop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-cc52ba2c.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 3 — Giảng viên ── */
     'ctw-09-giang-vien-lop-hoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-3dab3a93.mp4' }, defaultVideoTrack: 'VI'},
@@ -39,7 +39,7 @@ export default {
     'ctw-10-cong-khach-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-6c6aeeb4.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 5 — Nâng cao: AI, agent, tích hợp ── */
-    'ctw-11-ai-agent-tich-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-b6b82e63.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-11-ai-agent-tich-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-c827c315.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-12-app-may-tinh-dien-thoai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-747c1dd2.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

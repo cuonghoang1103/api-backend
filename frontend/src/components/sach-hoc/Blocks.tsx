@@ -9,6 +9,7 @@ import { useBanNho } from './nhoBaiLam';
 import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
+import { ChuHan, CongThuc, NgatDong, OBangTrung, useTrungMoi } from './vo/khoiTrung';
 import { cauDocDuoc, coSoRieng, tachBoSung } from './vo/chuBoSung';
 import s from './course.module.css';
 
@@ -40,9 +41,13 @@ function SpeakBtn({ text, label }: { text: string; label?: string }) {
 const KJ_RUN = /([\u4e00-\u9fff\u3400-\u4dbf])/;
 /** Cụm không có dấu cách mà chứa ký hiệu phiên âm ("/ɪz/", "[ˈkɒment]") — bọc riêng để cả cụm dùng MỘT phông (phông tiêu đề của vỏ bài mới thiếu các ký hiệu này). */
 const IPA_RUN = /([^\s,;()“”"]*[ɪʊʌɒɔɑɜɛθʃʒɡŋðəˈˌː][^\s,;()“”"]*)/;
+/** Vỏ mới của tiếng Trung: cả cụm chữ Hán kèm dấu câu toàn khổ là một mảnh, để dấu câu to bằng chữ. */
+const CUM_TRUNG = /([\u3400-\u9fff，。！？、：；（）]+)/;
 export function Kj({ text }: { text: string }) {
-  if (IPA_RUN.test(text)) return <>{text.split(IPA_RUN).map((p, i) => (i % 2 ? <span key={i} data-ipa>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
-  if (!KJ_RUN.test(text)) return <>{text}</>;
+  const trung = useTrungMoi();
+  if (IPA_RUN.test(text)) return <>{text.split(IPA_RUN).map((p, i) => (i % 2 ? <span key={i} data-ipa>{p}</span> : p ? <Kj key={i} text={p} /> : null))}</>;
+  if (!(trung ? CUM_TRUNG : KJ_RUN).test(text)) return <>{text}</>;
+  if (trung) return <>{text.split(CUM_TRUNG).map((p, i) => (i % 2 ? <span key={i} data-kj={p}>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
   return <>{text.split(KJ_RUN).map((p, i) => (i % 2 ? <span key={i} data-kj={p}>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
 }
 
@@ -65,7 +70,7 @@ export function Inline({ text }: { text: string }) {
             : p.startsWith('==') ? <mark key={i} className={s.hl}><Inline text={p.slice(2, -2)} /></mark>
               // {漢字|かな}: chữ Hán có furigana (ẩn/hiện theo nút của trang).
               : p.startsWith('{') && p.includes('|') ? (
-                <ruby key={i} className={s.ruby}><Kj text={p.slice(1, p.indexOf('|'))} /><rt>{p.slice(p.indexOf('|') + 1, -1)}</rt></ruby>
+                <Fragment key={i}><NgatDong /><ruby className={s.ruby}><Kj text={p.slice(1, p.indexOf('|'))} /><rt>{p.slice(p.indexOf('|') + 1, -1)}</rt></ruby></Fragment>
               )
             : <Kj key={i} text={p} />,
       )}
@@ -77,7 +82,7 @@ export function Inline({ text }: { text: string }) {
 export function ChuBoSung({ text, tho }: { text: string; tho?: boolean }) {
   const voMoi = useContext(VoMoiCtx);
   const x = voMoi ? tachBoSung(text) : { chu: text, co: false };
-  return <>{x.co && <span className={s.boSung}>Bổ sung</span>}{tho ? x.chu : <Inline text={x.chu} />}</>;
+  return <>{x.co && <span className={s.boSung}>Bổ sung</span>}{tho ? <ChuHan text={x.chu} /> : <Inline text={x.chu} />}</>;
 }
 /** Ô bảng ở vỏ mới: câu tiếng Anh trọn vẹn thì có loa. */
 function OBang({ c }: { c: string }) {
@@ -291,7 +296,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
             <div className={s.qText}>
               {!(voMoi && coSoRieng(it.q)) && <span className={s.qNum}>{i + 1}</span>}
               <Inline text={it.q} />
-              {b.kind === 'fill' && it.hint && <span className={s.qHint}> ({it.hint})</span>}
+              {b.kind === 'fill' && it.hint && <span className={s.qHint}> (<ChuHan text={it.hint} />)</span>}
               {(b.kind === 'translate' || b.grammar) && (it.hint || b.grammar) && (
                 <button type="button" className={s.hintBtn} onClick={() => setHints({ ...hints, [i]: !hints[i] })}>
                   <Lightbulb size={13} /> Gợi ý
@@ -328,7 +333,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                 ) : results[i] ? (
                   <span>
                     <span className={s.good}><Check size={14} className="inline" /> Tính đúng (bạn tự xác nhận)</span>
-                    <span className={s.muted}> · Đáp án mẫu: <b>{it.answers[0]}</b> · </span>
+                    <span className={s.muted}> · Đáp án mẫu: <b><ChuHan text={it.answers[0]} /></b> · </span>
                     <button type="button" className={s.linkBtn} onClick={() => { const x = { ...xacNhan }; delete x[i]; setXacNhan(x); }}>Bỏ xác nhận</button>
                   </span>
                 ) : (
@@ -339,7 +344,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                       <span className={s.bad}><X size={14} className="inline" /> Chưa khớp đáp án mẫu. </span>
                     )}
                     {shown[i] ? (
-                      <span className={s.muted}>Đáp án: <b>{it.answers[0]}</b> </span>
+                      <span className={s.muted}>Đáp án: <b><ChuHan text={it.answers[0]} /></b> </span>
                     ) : (
                       <button type="button" className={s.linkBtn} onClick={() => setShown({ ...shown, [i]: true })}>Xem đáp án</button>
                     )}
@@ -648,7 +653,7 @@ function renderBlock(b: Block, i: number) {
                     {b.rows.map((r) => (
                       <tr key={r.formula}>
                         <td className={`${s.cell} ${s.formulaCell}`}>
-                          <span className={s.formula}>{JA.test(r.formula) || r.formula.includes('{') ? <Inline text={r.formula} /> : <Formula text={r.formula} />}</span>
+                          <span className={s.formula}><CongThuc text={r.formula}>{JA.test(r.formula) || r.formula.includes('{') ? <Inline text={r.formula} /> : <Formula text={r.formula} />}</CongThuc></span>
                           <span className={s.formulaVi}><Inline text={r.vi} /></span>
                         </td>
                         <td className={s.cell}>
@@ -678,14 +683,14 @@ function renderBlock(b: Block, i: number) {
             return (
               <div key={i} className={s.tableWrap}>
                 {b.caption && <div className={s.caption}><ChuBoSung text={b.caption} /></div>}
-                <table className={`${s.table} ${stack ? s.cardTable : ''}`}>
+                <table className={`${s.table} ${stack ? s.cardTable : ''}`} data-cot={b.head.length}>
                   <thead><tr>{b.head.map((h, j) => <th key={j}><Inline text={h} /></th>)}</tr></thead>
                   <tbody>
                     {b.rows.map((r, ri) => (
                       <tr key={ri}>
                         {r.map((c, ci) => (
-                          <td key={ci} className={`${s.cell} ${ci === 0 ? s.cellFirst : ''}`} data-label={stack && ci > 0 ? b.head[ci].replace(/\*\*|==|~~/g, '') : undefined}>
-                            {looksLikeFormula(c) ? <span className={s.formula}><Formula text={c} /></span> : <OBang c={c} />}
+                          <td key={ci} className={`${s.cell} ${ci === 0 ? s.cellFirst : ''}`} data-label={stack && ci > 0 ? b.head[ci].replace(/\*\*|==|~~/g, '') : undefined} data-nhan={b.head[ci]?.replace(/\*\*|==|~~/g, '').replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1')}>
+                            {looksLikeFormula(c) ? <span className={s.formula}><CongThuc text={c}><Formula text={c} /></CongThuc></span> : <OBangTrung text={c}><OBang c={c} /></OBangTrung>}
                           </td>
                         ))}
                       </tr>
@@ -757,7 +762,7 @@ function renderBlock(b: Block, i: number) {
             return (
               <div key={i} className={s.rule}>
                 <span className={s.ruleTag}>Công thức 1 dòng</span>
-                <span className={`${s.formula} ${s.ruleFormula}`}><Formula text={b.formula} /></span>
+                <span className={`${s.formula} ${s.ruleFormula}`}><CongThuc text={b.formula}><Formula text={b.formula} /></CongThuc></span>
                 {b.vi && <span className={s.ruleVi}><Inline text={b.vi} /></span>}
               </div>
             );
@@ -770,7 +775,7 @@ function renderBlock(b: Block, i: number) {
                     {g.letters.map((x) => (
                       <button key={x.l} type="button" className={s.letter} onClick={() => play(x.doc ? { text: x.doc } : { text: x.l, kieu: 'danhvan' })} aria-label={`Nghe chữ ${x.l}`}>
                         <span className={s.letterL}>{x.l}</span>
-                        <span className={s.letterIpa}>{x.ipa}</span>
+                        <span className={s.letterIpa}><ChuHan text={x.ipa} /></span>
                       </button>
                     ))}
                   </div>

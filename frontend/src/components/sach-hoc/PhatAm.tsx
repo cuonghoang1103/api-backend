@@ -14,6 +14,7 @@ import { Mic, Square, Volume2 } from 'lucide-react';
 import api from '@/lib/api';
 import { play, AI_TIMEOUT, ngonNguKhoa } from './audio';
 import { Inline } from './Blocks';
+import { ChuHan } from './vo/khoiTrung';
 import { blobToWav16k } from './wav';
 import { useMicro } from './useMicro';
 import type { Block } from './types';
@@ -109,7 +110,7 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
       <div className={s.paHead}>
         <div className="min-w-0">
           <div className={s.paText} lang={ngoai ? giong : undefined}><Inline text={it.text} /></div>
-          <div className={s.quizSub}>{ngoai ? it.ipa : `/${it.ipa}/`}{it.vi ? ` · ${it.vi}` : ''}</div>
+          <div className={s.quizSub}>{ngoai ? it.ipa : `/${it.ipa}/`}{it.vi ? <ChuHan text={` · ${it.vi}`} /> : ''}</div>
         </div>
         <div className={s.paBtns}>
           <button type="button" className={s.btnGhost} onClick={() => play({ text: it.text, voice: GIONG_MAU[giong] })}>
@@ -196,7 +197,7 @@ export default function PhatAm({ b }: { b: Extract<Block, { t: 'phatam' }> }) {
     <div className={s.quiz}>
       <div className={s.quizTitle}>🗣️ {b.title ?? 'Luyện phát âm — máy chấm từng âm'}</div>
       <div className={s.quizSub}>
-        {b.note ?? 'Bấm “Nghe mẫu”, rồi “Đọc & chấm” và đọc to đúng câu đó (tối đa 15 giây). Máy tô màu từng từ và từng âm: xanh là đúng, vàng là gần đúng, đỏ là cần sửa.'}
+        <ChuHan text={b.note ?? 'Bấm “Nghe mẫu”, rồi “Đọc & chấm” và đọc to đúng câu đó (tối đa 15 giây). Máy tô màu từng từ và từng âm: xanh là đúng, vàng là gần đúng, đỏ là cần sửa.'} />
       </div>
       {nn === 'en' && <div className={s.modeSwitch} role="tablist" aria-label="Chấm theo giọng">
         <button type="button" role="tab" aria-selected={giong === 'uk'} className={`${s.modeBtn} ${giong === 'uk' ? s.modeBtnOn : ''}`} onClick={() => chon('uk')}>🇬🇧 Giọng Anh (như bài học)</button>

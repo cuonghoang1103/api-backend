@@ -1,0 +1,100 @@
+/**
+ * Dữ liệu trang trí của tủ trăm chữ: chữ dán trên ngăn, câu của bài, ô trong ngăn, các chữ ghép được bằng hai khối gỗ. Hàm THUẦN.
+ * Nội dung học (bài, từ, đáp án) KHÔNG nằm ở đây — lấy từ `course`. Pinyin và nghĩa của chữ ghép lấy từ bảng "Chữ Hán" của bài.
+ */
+import type { Course } from '@/components/sach-hoc/course';
+import type { Block, Day, Lesson } from '@/components/sach-hoc/types';
+
+/** Chữ dán ngăn, theo thứ tự Bài 0 → 20. */
+const NGAN: readonly (readonly [chu: string, pin: string])[] = [
+  ['拼', 'pīn'], ['好', 'hǎo'], ['叫', 'jiào'], ['国', 'guó'], ['家', 'jiā'], ['数', 'shù'], ['号', 'hào'],
+  ['点', 'diǎn'], ['钱', 'qián'], ['茶', 'chá'], ['哪', 'nǎ'], ['去', 'qù'], ['学', 'xué'], ['会', 'huì'],
+  ['天', 'tiān'], ['做', 'zuò'], ['在', 'zài'], ['打', 'dǎ'], ['身', 'shēn'], ['我', 'wǒ'], ['考', 'kǎo'],
+];
+
+export type Ngan = { so: number; chu: string; pin: string; /** Câu tiếng Trung của bài ('' khi tên bài không có). */ cau: string; ten: string };
+
+/** "HSK 1 · 你好 — Chào hỏi, cảm ơn" → câu 你好 + tên "Chào hỏi, cảm ơn". */
+export function nganCua(course: Course, day: Day): Ngan {
+  const [chu, pin] = NGAN[day.n - 1] ?? ['字', 'zì'];
+  const t = (day.title ?? day.lessons[0]?.title ?? '').replace(/^HSK \d · /, '');
+  const i = t.indexOf(' — ');
+  const dau = i < 0 ? '' : t.slice(0, i), sau = i < 0 ? t : t.slice(i + 3);
+  const laHan = /^[\u3400-\u9fff…]+$/.test(dau);
+  return { so: course.shownNum ? course.shownNum(day.n) : day.n, chu, pin, cau: laHan ? dau : day.n === 1 ? '拼音' : '', ten: laHan || !dau ? sau : dau };
+}
+
+/** Tám phần của Bài 0 cùng loại "pinyin" ⇒ gọi theo tên riêng; bài khác dùng tên loại. */
+const O_BAI_0: Record<string, [chu: string, ten: string]> = {
+  'b0-thanh-mau': ['b p', 'Thanh mẫu'], 'b0-van-mau': ['a o', 'Vận mẫu'], 'b0-thanh-dieu': ['mǎ', 'Bốn thanh điệu'], 'b0-bien-dieu': ['不', 'Biến điệu'],
+  'b0-quy-tac': ['ü', 'Quy tắc viết'], 'b0-net-chu': ['女', 'Bộ thủ và nét'], 'b0-chao-hoi': ['再见', 'Câu chào'], 'b0-bai-tap': ['拼', 'Bài tập'],
+};
+export const tenPhan = (course: Course, l: Lesson) => O_BAI_0[l.id]?.[1] ?? course.label(l.kind);
+/** 会话 · 生词 · 语法… (nửa đầu của `kindEn`), Bài 0 thì chữ riêng của ô. */
+export const hanPhan = (course: Course, l: Lesson) => O_BAI_0[l.id]?.[0] ?? course.en(l.kind).split(' · ')[0];
+
+const SO = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+export const soHan = (n: number) => (n <= 10 ? SO[n] : n < 20 ? `十${SO[n - 10]}` : `${SO[Math.floor(n / 10)]}十${n % 10 ? SO[n % 10] : ''}`);
+
+/* ── Bốc chữ ── */
+
+/** Nghĩa của khối gỗ (bộ phận của chữ). Bộ phận chỉ góp âm thì ghi âm của nó. */
+export const KHOI: Record<string, string> = {
+  女: 'nữ', 子: 'con', 日: 'mặt trời', 月: 'mặt trăng', 木: 'cây', 亻: 'người', 口: 'miệng', 马: 'ngựa', 也: 'cũng', 门: 'cửa', 十: 'mười', 夕: 'buổi tối',
+  宀: 'mái nhà', 生: 'sinh', 讠: 'lời nói', 囗: 'vây quanh', 玉: 'ngọc', 那: 'kia', 尼: 'âm ní', 艹: 'cỏ', 央: 'ở giữa', 氵: 'nước', 去: 'đi', 我: 'tôi',
+  父: 'cha', 巴: 'âm bā', 可: 'có thể', 且: 'âm qiě', 未: 'chưa', 山: 'núi', 乍: 'âm zhà', 其: 'âm qí', 八: 'tám', 刀: 'dao', 广: 'mái hiên', 占: 'chiếm',
+  灬: 'lửa', 走: 'đi, chạy', 己: 'bản thân', 目: 'mắt', 尔: 'âm ěr', 乞: 'xin',
+};
+/**
+ * Chữ ghép đúng từ hai bộ phận viết rời, theo thứ tự viết. Chỉ gồm chữ đã dạy trong khoá; chữ không tách gọn thành hai khối
+ * (我, 很, 是, 学…) thì không đưa vào.
+ */
+export const GHEP: Record<string, readonly [string, string]> = {
+  好: ['女', '子'], 明: ['日', '月'], 休: ['亻', '木'], 林: ['木', '木'], 吗: ['口', '马'], 妈: ['女', '马'],
+  你: ['亻', '尔'], 他: ['亻', '也'], 她: ['女', '也'], 们: ['亻', '门'],
+  什: ['亻', '十'], 名: ['夕', '口'], 字: ['宀', '子'], 姓: ['女', '生'], 朋: ['月', '月'],
+  国: ['囗', '玉'], 哪: ['口', '那'], 呢: ['口', '尼'], 英: ['艹', '央'], 法: ['氵', '去'], 俄: ['亻', '我'],
+  爸: ['父', '巴'], 哥: ['可', '可'], 姐: ['女', '且'], 妹: ['女', '未'],
+  岁: ['山', '夕'], 多: ['夕', '夕'],
+  昨: ['日', '乍'], 星: ['日', '生'], 期: ['其', '月'], 回: ['囗', '口'],
+  分: ['八', '刀'], 早: ['日', '十'], 床: ['广', '木'], 点: ['占', '灬'], 起: ['走', '己'], 吃: ['口', '乞'],
+};
+/** Bài 0 chưa có bảng 12 chữ: sáu chữ mở đầu, dùng các bộ thủ vừa học. */
+const BAI_0: readonly [chu: string, pin: string, nghia: string][] = [
+  ['好', 'hǎo', 'tốt'], ['明', 'míng', 'sáng'], ['休', 'xiū', 'nghỉ'], ['林', 'lín', 'rừng'], ['吗', 'ma', 'từ để hỏi'], ['妈', 'mā', 'mẹ'],
+];
+
+export type ChuGhep = { chu: string; pin: string; nghia: string; khoi: readonly [string, string]; /** Chữ của bài trước, kéo lại cho đủ sáu. */ on?: boolean };
+
+type Bang = Extract<Block, { t: 'table' }>;
+/** Đọc pinyin + nghĩa từ bảng "12 chữ Hán" của bài (cột tìm theo tên, không theo vị trí). */
+export function chuTrongBai(lessons: readonly Lesson[]): { chu: string; pin: string; nghia: string }[] {
+  for (const l of lessons) {
+    if (l.kind !== 'kanji') continue;
+    for (const b of l.blocks ?? []) {
+      if (b.t !== 'table' || !(b as Bang).head.includes('Bộ thủ')) continue;
+      const h = b.head, c = h.indexOf('Chữ'), p = h.indexOf('Pinyin'), n = h.indexOf('Nghĩa');
+      if (c < 0 || p < 0 || n < 0) continue;
+      const tran = (t: string) => t.replace(/\*\*|==/g, '').replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1').trim();
+      return b.rows.map((r) => ({ chu: tran(r[c]), pin: tran(r[p]), nghia: tran(r[n]) })).filter((x) => [...x.chu].length === 1);
+    }
+  }
+  return [];
+}
+
+export function chuBoc(lessons: readonly Lesson[]): ChuGhep[] {
+  if (lessons.some((l) => l.id.startsWith('b0-'))) return BAI_0.map(([chu, pin, nghia]) => ({ chu, pin, nghia, khoi: GHEP[chu] }));
+  const ra: ChuGhep[] = chuTrongBai(lessons).flatMap((x) => (GHEP[x.chu] ? [{ ...x, khoi: GHEP[x.chu] }] : [])).slice(0, 6);
+  if (!ra.length) return [];
+  for (const [chu, pin, nghia] of BAI_0) if (ra.length < 6 && !ra.some((x) => x.chu === chu)) ra.push({ chu, pin, nghia, khoi: GHEP[chu], on: true });
+  return ra;
+}
+
+/** Khay tám khối cho câu thứ `i`: hai khối đúng + khối của các chữ khác, xáo cố định theo câu. */
+export function khayCua(ds: readonly ChuGhep[], i: number): string[] {
+  const dung = [...new Set(ds[i].khoi)];
+  const khac = [...new Set([...ds.flatMap((x) => x.khoi), '口', '女', '日', '木', '月', '亻', '子', '马'])].filter((k) => !dung.includes(k));
+  const lay = [...dung, ...khac.slice(0, 8 - dung.length)];
+  return lay.map((k, j) => ({ k, x: Math.sin((j + 1) * (i + 2) * 5.17) })).sort((a, b) => a.x - b.x).map((x) => x.k);
+}
+export const dungKhoi = (lay: readonly string[], khoi: readonly string[]) => [...lay].sort().join() === [...khoi].sort().join();

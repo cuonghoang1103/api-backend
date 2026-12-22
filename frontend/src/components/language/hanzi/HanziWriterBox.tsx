@@ -39,7 +39,15 @@ interface Props {
   onError?: (msg: string) => void;
   /** Nguồn nét riêng (vd luyện viết HSK: `/ctlanguage/zh-net/chu/:chu`). Vắng ⇒ `/my-language/hanzi-stroke`. */
   loadData?: (c: string) => Promise<CharacterJson>;
+  /** Kiểu giấy tập viết (vỏ bài mới của tiếng Trung): mực đen, ô mễ son, không bo góc. Vắng ⇒ màu cũ. */
+  kieu?: 'giay';
+  /** false ⇒ mở ra thấy chữ đứng yên, bấm mới chạy nét (người dùng tắt chuyển động). */
+  tuChay?: boolean;
 }
+
+const MAU_CU = { strokeColor: '#a78bfa', radicalColor: '#22d3ee', outlineColor: 'rgba(148,163,184,0.28)', drawingColor: '#22c55e', highlightColor: '#f59e0b' };
+/** Bộ thủ vẫn khác màu phần còn lại: đó là móc để nhớ chữ. */
+const MAU_GIAY = { strokeColor: '#1a0f0c', radicalColor: '#a01c10', outlineColor: 'rgba(60,30,20,0.2)', drawingColor: '#1a0f0c', highlightColor: '#c2392a' };
 
 // Data is immutable per character, so a character fetched once should never be
 // fetched again — even across remounts of this component.
@@ -63,7 +71,7 @@ async function loadChar(c: string, lang: 'ja' | 'zh', onError?: (m: string) => v
 }
 
 export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function HanziWriterBox(
-  { char, lang = 'ja', size = 260, mode, showOutline = true, showGrid = true, onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData },
+  { char, lang = 'ja', size = 260, mode, showOutline = true, showGrid = true, onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData, kieu, tuChay = true },
   ref,
 ) {
   const holder = useRef<HTMLDivElement | null>(null);
@@ -98,11 +106,8 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
           showCharacter: false,
           strokeAnimationSpeed: 1,
           delayBetweenStrokes: 180,
-          strokeColor: '#a78bfa',
-          radicalColor: '#22d3ee', // the radical in its own colour — it is the memory hook
-          outlineColor: 'rgba(148,163,184,0.28)',
-          drawingColor: '#22c55e',
-          highlightColor: '#f59e0b',
+          // The radical keeps its own colour — it is the memory hook.
+          ...(kieu === 'giay' ? MAU_GIAY : MAU_CU),
           drawingWidth: 22,
           // Beginners' strokes are rough; the library's default is unforgiving
           // enough that a correct stroke often reads as wrong.
@@ -133,7 +138,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
       try { (created as { cancelQuiz?: () => void } | null)?.cancelQuiz?.(); } catch { /* not quizzing */ }
       writer.current = null;
     };
-  }, [char, lang, size, showOutline]);
+  }, [char, lang, size, showOutline, kieu]);
 
   const animate = useCallback(() => {
     writer.current?.animateCharacter?.();
@@ -173,16 +178,22 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
   // Kick off whatever the mode implies, once the writer exists.
   useEffect(() => {
     if (loading) return;
-    if (mode === 'animate') animate();
+    if (mode === 'animate') { if (tuChay) animate(); else writer.current?.showCharacter?.({ duration: 0 }); }
     if (mode === 'quiz' || mode === 'trace') startQuiz();
-  }, [loading, mode, animate, startQuiz]);
+  }, [loading, mode, animate, startQuiz, tuChay]);
 
   return (
     <div
-      className="relative mx-auto rounded-2xl bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)]"
+      className={kieu === 'giay' ? 'relative mx-auto' : 'relative mx-auto rounded-2xl bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)]'}
       style={{ width: size, height: size }}
     >
-      {showGrid && (
+      {showGrid && kieu === 'giay' && (
+        <svg className="pointer-events-none absolute inset-0" viewBox="0 0 100 100" width={size} height={size} aria-hidden>
+          <path d="M1 1H99V99H1Z" fill="none" stroke="#b5251a" strokeWidth="1.2" />
+          <path d="M1 50H99M50 1V99M1 1L99 99M99 1L1 99" stroke="#b5251a" strokeWidth="0.5" strokeDasharray="2.4 2.2" opacity="0.5" />
+        </svg>
+      )}
+      {showGrid && kieu !== 'giay' && (
         // The 米 guide every Japanese practice sheet has — proportion is most of
         // what makes handwriting look right.
         <svg className="pointer-events-none absolute inset-0" width={size} height={size} aria-hidden>

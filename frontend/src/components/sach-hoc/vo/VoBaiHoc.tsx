@@ -17,6 +17,7 @@ import { keu } from '@/lib/amThanhHoc';
 import { chiaCot, chiaTrang, trangCuaBaiTap } from './chiaTrang';
 import { HaiCot } from './HaiCot';
 import { CaNgay } from './CaNgay';
+import { ChuHan } from './khoiTrung';
 import type { Ao, VoBaiProps } from './kieu';
 import { NenKhungCanh } from './khung-canh/NenKhungCanh';
 import { NutKhungCanh } from './khung-canh/NutKhungCanh';
@@ -114,7 +115,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
   /** Nhóm bài đứng ngoài các buổi (mở đầu, tra cứu): không có tab đầu, tab mang tên bài. */
   const ngoai = day.n === 0;
   const tenBuoi = ngoai ? 'mở đầu và tra cứu' : course.dayName(day.n).toLowerCase();
-  const nhan = (l: Lesson) => (ngoai ? l.title : course.label(l.kind));
+  const nhan = (l: Lesson) => (ngoai ? l.title : ao.tenPhan?.(course, l) ?? course.label(l.kind));
   const chuaHoc = cacBai.find((l) => !daHoc(l)) ?? null;
   const tiep = lesson
     ? { ten: baiSau ? `Phần tiếp: ${nhan(baiSau)}` : ngoai ? ao.nhanVe : `Xem tổng kết ${tenBuoi}`, mo: () => { setLuyen(null); xongVaSang(); } }
@@ -146,7 +147,8 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
           {trai && lesson && (
             <button type="button" className={s.nhan} onClick={() => { const e = p.giayRef.current; if (e) inKhung(e, { lop: `${s.vo} ${ao.lop} ${s.banIn}`, tieuDe: `${course.title}: ${lesson.title}` }); }}>In ra giấy / PDF</button>
           )}
-          {!giaSu && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={moHoi}>Hỏi CuongMini</button>}
+          {p.nutChu?.map((n) => <button key={n.ten} type="button" className={s.nhan} onClick={n.doi}>{n.ten}</button>)}
+          {!giaSu && !ao.hoiOMucLuc && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={moHoi}>Hỏi CuongMini</button>}
           {p.nutPhongCach?.(s.nhan)}
           <NutKhungCanh kc={kc} lop={s.nhan} />
           <div className={s.toc} role="group" aria-label="Tốc độ đọc"><span aria-hidden>Tốc độ</span>{nutToc}</div>
@@ -156,7 +158,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
           {!ngoai && <button type="button" aria-current={lesson ? undefined : 'page'} onClick={p.onMoNgay}>{ao.nhanNgay}<small>{course.summary(day).minutes} phút</small></button>}
           {cacBai.map((l) => (
             <button key={l.id} type="button" aria-current={lesson?.id === l.id ? 'page' : undefined} onClick={() => p.onMoBai(l)}>
-              {nhan(l)}<small>{l.minutes} phút{daHoc(l) ? ', đã học' : ''}</small>
+              {ao.hanPhan && !ngoai && <b className={s.tabHan} lang={course.lang}>{ao.hanPhan(course, l)}</b>}{nhan(l)}<small>{l.minutes} phút{daHoc(l) ? ', đã học' : ''}</small>
             </button>
           ))}
         </nav>
@@ -178,6 +180,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
               ) : (
                 <p>Đã học {cacBai.filter(daHoc).length} trên {cacBai.length} phần. Học lần lượt từ trên xuống. Mở một phần thì mục lục của phần đó hiện ở đây.</p>
               )}
+              {ao.hoiOMucLuc && !giaSu && <button type="button" className={`${s.nut} ${s.hoiMuc}`} onClick={moHoi}>Hỏi CuongMini</button>}
             </nav>
           </aside>
 
@@ -191,9 +194,9 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
               {lesson && (
                 <>
                   <header className={s.dauBai} hidden={!trai && mo > 0}>
-                    <p className={s.nhom}>{ngoai ? course.title : `${course.badgeWord} ${course.dayNum(day.n)} · ${course.en(lesson.kind)}`}</p>
+                    <p className={s.nhom}>{ngoai ? course.title : <ChuHan text={`${course.badgeWord} ${course.dayNum(day.n)} · ${course.en(lesson.kind)}`} />}</p>
                     <h1>{lesson.title}</h1>
-                    <p className={s.dich}><b>Mục tiêu (Aims):</b> {lesson.goal} <span className={s.phut}>~{lesson.minutes} phút</span></p>
+                    <p className={s.dich}><b>Mục tiêu (Aims):</b> <ChuHan text={lesson.goal} /> <span className={s.phut}>~{lesson.minutes} phút</span></p>
                     {p.dauBai}
                   </header>
                   {full ? trang.map((t, i) => (

@@ -1,0 +1,19 @@
+/* Khối riêng của tiếng Trung trong vỏ bài mới (khoiTrung.tsx). Màu, vân gỗ lấy từ biến của áo (ch/tu/ao.module.css). */
+.hang { display: flex; flex-wrap: wrap; gap: 7px 6px; align-items: center; line-height: 1.2; }
+.khoi {
+  display: inline-block; padding: 0.3em 0.6em 0.36em; border-radius: 4px; background: var(--vo-go, #b9794a); color: var(--vo-go-chu, #371406); font-weight: 700; line-height: 1.2;
+  box-shadow: 0 1px 0 rgba(255, 236, 205, 0.65) inset, 0 -2px 1px rgba(60, 20, 4, 0.5) inset, 0 3px 4px rgba(12, 4, 2, 0.4);
+}
+.khoi.son { background: var(--vo-son, #8f130e); color: #ffdf9c; }
+.noi { padding: 0 0.1em; font-weight: 800; white-space: pre-wrap; }
+.o { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px; align-items: start; }
+.nutLoa { position: relative; display: grid; place-items: center; width: 24px; height: 36px; color: var(--vo-cam); }
+.nutLoa::after, .docDoan::after { content: ''; position: absolute; inset: -4px -10px; }
+.nutLoa:hover, .docDoan:hover { color: var(--vo-muc); }
+.docDoan { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; margin-right: 6px; vertical-align: middle; color: var(--vo-cam); }
+.anDau {
+  display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 6px; background: #a01c10; color: #fff3dc; font-family: var(--vo-han); font-size: 27px; font-weight: 700; line-height: 1;
+  box-shadow: inset 0 0 0 3px #a01c10, inset 0 0 0 4.5px rgba(255, 243, 220, 0.75);
+}
+.anDen { background: #2a0f08; box-shadow: inset 0 0 0 3px #2a0f08, inset 0 0 0 4.5px rgba(255, 243, 220, 0.75); }
+@media (max-width: 560px) { .anDau { width: 42px; height: 42px; font-size: 23px; } }

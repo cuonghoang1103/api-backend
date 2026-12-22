@@ -49,6 +49,8 @@ export type TongQuanProps = {
   sanSang: boolean;
   furi: boolean;
   roma: boolean;
+  /** Bật/tắt chữ nhỏ trên chữ Hán (furigana / pinyin) — chung với nút trên thanh đầu trang bài. */
+  onFuri: () => void;
   onOpen: (l: Lesson) => void;
   onOpenDay: (n: number) => void;
   onMucLuc: () => void;
@@ -534,6 +536,10 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               giaSu={anGiaSu ? null : <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel="Ẩn gia sư (bài giảng rộng hơn)" />}
               onHoi={moGiaSu}
               onTuKiem={() => ask({ label: `Kiểm tra cả buổi ${dayVo.n}`, y: 'kiemtra', chu: `Buổi ${dayVo.n}` })}
+              nutChu={isZh ? [
+                { ten: furi ? 'Ẩn pinyin trên chữ' : 'Hiện pinyin trên chữ', doi: () => setFuri(!furi) },
+                { ten: roma ? 'Ẩn dòng pinyin' : 'Hiện dòng pinyin', doi: () => setRoma(!roma) },
+              ] : undefined}
               giayRef={articleRef}
               nutVo={nutVo}
               nutPhongCach={nutPhongCach}
@@ -767,6 +773,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               sanSang: tien.sanSang,
               furi,
               roma,
+              onFuri: () => setFuri((x) => !x),
               onOpen: open,
               onOpenDay: (n) => go({ t: 'day', n }),
               onMucLuc: () => setTocOpen(true),

@@ -12,7 +12,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, ChevronDown, Crosshair, Flag, GraduationCap, X, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { chiaPhan, gioChu, KT, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from '@/lib/soDoHoc';
+import { canHaiBen, chiaPhan, gioChu, KT, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from '@/lib/soDoHoc';
 import s from './soDoHoc.module.css';
 
 export type NguSoDo = 'vi' | 'en';
@@ -23,13 +23,13 @@ const CHU = {
     daHoc: 'Đã học', dangHoc: 'Đang học', chuaHoc: 'Chưa học', tuyChon: 'Tuỳ chọn', oDay: 'Bạn đang ở đây', xemTruoc: 'Xem trước',
     ve: (d: string) => `Về ${d} đang học`, batDau: 'Bắt đầu', dong: 'Đóng', nho: 'Thu nhỏ', to: 'Phóng to', ve100: 'Về 100%', vua: 'Vừa khung',
     khongCo: (q: string) => `Không có gì nhắc tới "${q}".`, canTruoc: 'cần biết trước', dungLai: 'dùng lại ở đây', chonMot: 'Chọn một', chonMotXong: 'Chọn một, đã xong',
-    toiChang: 'Tới từng chương', phan: (a: number, b: number) => `phần ${a}/${b}`, moHet: 'Mở hết', gonHet: 'Gọn lại', soHoc: (n: number) => `${n} bước học`, soLam: (n: number) => `${n} bước thực hành, kiểm tra`, ketThuc: 'Hoàn thành', kq: (n: number) => `${n} kết quả`,
+    toiChang: 'Tới từng chương', phan: (a: number, b: number) => `phần ${a}/${b}`, moHet: 'Mở hết', gonHet: 'Gọn lại', soHoc: (n: number) => `${n} bước học`, soLam: (n: number) => `${n} bước thực hành, kiểm tra`, soTuy: (n: number) => `${n} bước tuỳ chọn`, ketThuc: 'Hoàn thành', kq: (n: number) => `${n} kết quả`,
   },
   en: {
     daHoc: 'Done', dangHoc: 'In progress', chuaHoc: 'Not started', tuyChon: 'Optional', oDay: 'You are here', xemTruoc: 'Preview',
     ve: (d: string) => `Back to current ${d}`, batDau: 'Start', dong: 'Close', nho: 'Zoom out', to: 'Zoom in', ve100: 'Reset to 100%', vua: 'Fit',
     khongCo: (q: string) => `Nothing mentions "${q}".`, canTruoc: 'know first', dungLai: 'used again here', chonMot: 'Pick one', chonMotXong: 'Pick one, done',
-    toiChang: 'Jump to a chapter', phan: (a: number, b: number) => `part ${a}/${b}`, moHet: 'Open all', gonHet: 'Collapse', soHoc: (n: number) => `${n} learning steps`, soLam: (n: number) => `${n} practice and check steps`, ketThuc: 'Complete', kq: (n: number) => `${n} results`,
+    toiChang: 'Jump to a chapter', phan: (a: number, b: number) => `part ${a}/${b}`, moHet: 'Open all', gonHet: 'Collapse', soHoc: (n: number) => `${n} learning steps`, soLam: (n: number) => `${n} practice and check steps`, soTuy: (n: number) => `${n} optional`, ketThuc: 'Complete', kq: (n: number) => `${n} results`,
   },
 };
 
@@ -64,6 +64,8 @@ export interface SoDoHocProps {
   themDau?: ReactNode;
   /** Ô mà nút "Bắt đầu" mở; mặc định ô đầu tiên. */
   batDauId?: number;
+  /** Lộ trình: phần chặng chỉ có một loại bước thì chia hai bên cho cân. */
+  dongHaiBen?: boolean;
   tongQuan?: boolean;
   /** Hộp thoại phủ kín màn hình (khoá học). Không có ⇒ nằm trong trang, chiếm trọn chiều cao dưới thanh điều hướng. */
   toanMan?: boolean;
@@ -113,13 +115,25 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
   const danhDau = useMemo(() => new Map(dau.split(',').filter(Boolean).map((x) => { const [i, k] = x.split(':'); return [Number(i), k]; })), [dau]);
   const laDang = c.trangThai === 'dang';
   const The = bamDuoc ? 'button' : 'div';
-  const hoc = tomTat ? c.o.filter((o) => o.ben === 'trai') : [];
-  const lam = tomTat ? c.o.filter((o) => o.ben === 'phai') : [];
+  const theTom = useMemo(() => {
+    if (!tomTat) return [];
+    const loaiGoc = (o: OSoDo) => (o.ben === 'phai') !== Boolean(o.don);
+    const hoc = c.o.filter((o) => !loaiGoc(o)); const lam = c.o.filter(loaiGoc);
+    const ten = (ds: OSoDo[]) => ds.slice(0, 4).map((o) => o.ten).join(', ') + (ds.length > 4 ? '…' : '');
+    // Chỉ có một loại bước ⇒ thẻ thứ hai kể chặng mở đầu bằng gì, không để trống nửa hàng.
+    if (!hoc.length || !lam.length) {
+      const ds = hoc.length ? hoc : lam; const tuy = ds.filter((o) => o.tuyChon).length;
+      return [
+        { x: 0, b: (hoc.length ? t.soHoc : t.soLam)(ds.length), n: [gioChu(c.phut, lang), tuy ? t.soTuy(tuy) : ''].filter(Boolean).join(', ') || c.moTa },
+        ...(ds.length > 1 ? [{ x: KT.xPhai, b: ds[0].ten, n: ten(ds.slice(1)) }] : []),
+      ];
+    }
+    return [{ x: 0, b: t.soHoc(hoc.length), n: ten(hoc) }, { x: KT.xPhai, b: t.soLam(lam.length), n: ten(lam) }];
+  }, [tomTat, c, t, lang]);
   const phanSau = Boolean(c.phan && c.phan.thu > 1);
   const mauDay = (tt: string) => (tt === 'xong' ? 'var(--x)' : tt === 'dang' ? 'var(--nut)' : 'var(--n2)');
   const day = xep?.day ?? [
-    ...(hoc.length ? [{ khoa: 't', d: `M387,${giua}H350`, trangThai: c.trangThai }] : []),
-    ...(lam.length ? [{ khoa: 'p', d: `M617,${giua}H654`, trangThai: c.trangThai }] : []),
+    ...theTom.map((k) => ({ khoa: String(k.x), d: k.x ? `M617,${giua}H654` : `M387,${giua}H350`, trangThai: c.trangThai })),
   ];
   return (
     <section className={cn(s.khoi, dong && s.gap)} style={{ height: cao, containIntrinsicSize: `auto ${cao}px` }} aria-label={`${c.nhan}: ${c.ten}`} data-chang={c.id} data-phan={c.phan?.thu ?? 1}>
@@ -144,9 +158,9 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
         <em>{nutNguoi(c, lang, donVi)}</em>
         {bamDuoc && <ChevronDown size={18} aria-hidden="true" className={s.muiTen} style={dong ? undefined : { rotate: '180deg' }} />}
       </The>
-      {tomTat && ([[hoc, 0, t.soHoc], [lam, KT.xPhai, t.soLam]] as const).map(([ds, x, nhan]) => ds.length > 0 && (
-        <button key={x} type="button" className={s.tomTat} style={{ left: x, top: giua - 41 }} onClick={() => onDaoChang(c.id)}>
-          <b>{nhan(ds.length)}</b><small>{ds.slice(0, 4).map((o) => o.ten).join(', ')}{ds.length > 4 ? '…' : ''}</small>
+      {theTom.map((k) => (
+        <button key={k.x} type="button" className={s.tomTat} style={{ left: k.x, top: giua - 41 }} onClick={() => onDaoChang(c.id)}>
+          <b>{k.b}</b><small>{k.n}</small>
         </button>
       ))}
       {xep?.coAnh && c.anh && <AnhChang anh={c.anh} top={giua + KT.chuongCao / 2 + 8} />}
@@ -185,7 +199,7 @@ function OBai({ o, dau, style, lang, loai, onChon, lop }: { o: OSoDo; dau?: stri
   const t = CHU[lang];
   const xong = o.trangThai === 'xong';
   const Icon = xong ? Check : loai?.icon ?? Check;
-  const phu = [o.tuyChon ? t.tuyChon : '', o.phu || (o.ben === 'phai' ? loai?.nhan ?? '' : '')].filter(Boolean).join(' · ');
+  const phu = [o.tuyChon ? t.tuyChon : '', o.phu || (o.ben === 'phai' && !o.don ? loai?.nhan ?? '' : '')].filter(Boolean).join(' · ');
   // Tên dài mà không có phần phụ ⇒ cho hai dòng.
   const haiDong = !phu && o.ten.length > 30;
   const thoiGian = gioChu(o.phut, lang);
@@ -194,7 +208,7 @@ function OBai({ o, dau, style, lang, loai, onChon, lop }: { o: OSoDo; dau?: stri
       type="button" data-o={o.id} data-tt={o.thuTu} title={`${o.so ? `${o.so} ` : ''}${o.tenDu}`} style={style} onClick={() => onChon(o.id)}
       aria-label={[`${o.so ?? ''} ${o.tenDu}`.trim(), loai?.nhan, thoiGian, xong ? t.daHoc : t.chuaHoc, o.tuyChon ? t.tuyChon : '', dau === 'tr' ? t.canTruoc : dau === 'sa' ? t.dungLai : ''].filter(Boolean).join(', ')}
       aria-current={dau === 'xem' ? 'true' : undefined}
-      className={cn(s.bai, o.ben === 'phai' && s.phaiO, haiDong && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
+      className={cn(s.bai, (o.ben === 'phai') !== Boolean(o.don) && s.phaiO, haiDong && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
     >
       <Icon aria-hidden="true" strokeWidth={xong ? 2.6 : 2} />
       <b>{o.so ? `${o.so} ` : ''}{o.ten}</b>
@@ -223,7 +237,7 @@ function TheDangHoc({ o, the, style, lang, onChon, onHocTiep, lop }: { o: OSoDo;
 
 export default function SoDoHoc({
   ten, viTri, lang, donVi, goiYTim, chang, loai, dangId, the, onHocTiep, chonId, onChon, truoc, sau, bang, dauTrai, dauPhai, themDau, batDauId,
-  tongQuan = false, toanMan = false, onDong, onDoiHep, theTen: TheTen = 'h2',
+  tongQuan = false, dongHaiBen = false, toanMan = false, onDong, onDoiHep, theTen: TheTen = 'h2',
 }: SoDoHocProps) {
   const t = CHU[lang];
   const gocRef = useRef<HTMLDivElement>(null);
@@ -243,8 +257,8 @@ export default function SoDoHoc({
   const tatCa = useMemo(() => chang.flatMap((c) => c.o), [chang]);
   const changCua = useMemo(() => new Map(chang.flatMap((c) => c.o.map((o) => [o.id, c.id] as const))), [chang]);
   const khoi = useMemo(
-    () => chang.flatMap((c) => (tongQuan ? (mo.has(c.id) ? chiaPhan(c, dangId) : [c]) : [c])),
-    [chang, tongQuan, mo, dangId],
+    () => chang.flatMap((c) => (tongQuan && !mo.has(c.id) ? [c] : tongQuan ? chiaPhan(c, dangId, 14) : [c])).map((c) => (dongHaiBen ? canHaiBen(c) : c)),
+    [chang, tongQuan, dongHaiBen, mo, dangId],
   );
 
   useLayoutEffect(() => {

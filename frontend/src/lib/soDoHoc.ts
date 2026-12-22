@@ -24,6 +24,8 @@ export interface OSoDo {
   /** Vị trí trong thứ tự học toàn sơ đồ (0-based). */
   thuTu: number;
   tuyChon?: boolean;
+  /** Bước học được dồn sang cột phải cho cân (canHaiBen) — vẫn vẽ như bước học, không mang màu thực hành. */
+  don?: boolean;
   /** Nhóm "chọn một": các ô cùng khoá nằm trong một khung chung. */
   nhom?: string | null;
 }
@@ -130,6 +132,18 @@ export function chiaPhan(c: ChangSoDo, dangId: number | null, toiDa = 12): Chang
       trangThai: xong === o.length ? 'xong' : o.some((x) => x.id === dangId) ? 'dang' : 'chua', phan: { thu: i + 1, tong: khuc.length },
     };
   });
+}
+
+/**
+ * Chỉ dùng cho LỘ TRÌNH: phần chặng toàn bước học (hoặc toàn thực hành) thì chia đôi hai bên, đọc hết cột trái rồi sang phải, để
+ * không bỏ trống nửa màn hình. Khoá học KHÔNG dùng (KH-14: chương không có lab thì cột phải để trống).
+ */
+export function canHaiBen(c: ChangSoDo): ChangSoDo {
+  const cum = gomNhom(c.o);
+  if (cum.length < 4 || new Set(c.o.map((x) => x.ben)).size > 1) return c;
+  const nua = Math.ceil(c.o.length / 2);
+  let dem = 0;
+  return { ...c, o: cum.flatMap((g) => { const phai = dem >= nua; dem += g.length; return g.map((x) => ({ ...x, ben: phai ? 'phai' as const : 'trai' as const, don: phai !== (x.ben === 'phai') })); }) };
 }
 
 // ── Tên bài ─────────────────────────────────────────────────────────────────

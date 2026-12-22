@@ -91,7 +91,7 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
         key={slug} theTen="h1" ten={data.title} lang={lang} donVi={t.donVi} goiYTim={t.tim}
         viTri={soXong ? t.viTri(soXong, tong, gioChu(Math.max(0, conPhut - daPhut), lang)) : t.tong(tong, gioChu(conPhut, lang))}
         chang={chang} loai={loai} dangId={dangId} the={the} onHocTiep={() => { if (dangId != null) setActiveId(dangId); }}
-        chonId={activeId} onChon={setActiveId} truoc={lq.truoc} sau={lq.sau} tongQuan={phang.length > NGUONG_TONG_QUAN} onDoiHep={setHep}
+        chonId={activeId} onChon={setActiveId} truoc={lq.truoc} sau={lq.sau} dongHaiBen tongQuan={phang.length > NGUONG_TONG_QUAN} onDoiHep={setHep}
         bang={hep ? null : bang}
         themDau={(
           <>

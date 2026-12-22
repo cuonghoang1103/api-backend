@@ -1,7 +1,7 @@
 /** `npx tsx --test frontend/src/lib/soDoHoc.test.ts` — lõi sơ đồ dùng chung cho khoá học và lộ trình. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chiaPhan, danhSoBai, KT, lienQuan, mmss, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
+import { canHaiBen, chiaPhan, danhSoBai, KT, lienQuan, mmss, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
 import { dungSoDoLoTrinh, dungToanCanh, KTC, loaiBuoc, type BuocVao, type LoTrinhVao } from './soDoLoTrinh';
 
 const o = (id: number, p: Partial<OSoDo> = {}): OSoDo => ({ id, so: null, ten: `Bài ${id}`, phu: '', tenDu: `Bài ${id}`, moTa: '', loai: 'bai', ben: 'trai', trangThai: 'chua', phut: 10, thuTu: id, ...p });
@@ -56,6 +56,16 @@ test('chiaPhan: 72 bước ⇒ các phần đều ≤ 12, giữ đủ bước, k
   assert.equal(p.filter((x) => x.trangThai === 'dang').length, 1);
   assert.deepEqual(p[1].phan, { thu: 2, tong: p.length });
   assert.equal(chiaPhan(ch(ds.slice(0, 12)), null).length, 1);
+});
+
+test('canHaiBen: phần toàn bước học chia đôi hai bên, không xé nhóm; đã có hai loại thì giữ nguyên', () => {
+  const ds = [1, 2, 3, 4, 5, 6].map((i) => o(i, { nhom: i === 3 || i === 4 ? 'g' : null }));
+  const c = canHaiBen(ch(ds));
+  assert.deepEqual(c.o.map((x) => [x.id, x.ben, Boolean(x.don)]), [[1, 'trai', false], [2, 'trai', false], [3, 'trai', false], [4, 'trai', false], [5, 'phai', true], [6, 'phai', true]]);
+  assert.ok(xepChang(c, null).cao < xepChang(ch(ds), null).cao);
+  const lan = ch([...ds, o(7, { ben: 'phai' })]);
+  assert.equal(canHaiBen(lan), lan);
+  assert.equal(canHaiBen(ch(ds.slice(0, 2))).o.every((x) => x.ben === 'trai'), true);
 });
 
 test('tachTen: tách ở dấu hai chấm, Lab, ngoặc cuối; không tách ở giờ và ở "Bước 1"', () => {

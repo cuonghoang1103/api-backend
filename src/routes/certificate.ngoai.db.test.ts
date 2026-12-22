@@ -67,7 +67,8 @@ describe('kho chứng chỉ ngoài (HTTP + CSDL)', { skip: !RUN ? 'không có CS
     const n = await soTep(); const T = { ten: 'X' };
     assert.equal((await goi(A, 'POST', '/ngoai', don(T, { b: Buffer.from('<html>giả làm pdf</html>'), ten: 'a.pdf', loai: 'application/pdf' }))).status, 415);
     const lon = await goi(A, 'POST', '/ngoai', don(T, { b: Buffer.concat([PDF, Buffer.alloc(10 * 1024 * 1024)]), ten: 'a.pdf', loai: 'application/pdf' })); assert.equal(lon.status, 413); assert.equal(lon.j.code, 'EXT_CERT_TOO_BIG');
-    for (const o of [{ ten: ' ' }, { ten: 'x', ngayCap: '2026-05-01', ngayHetHan: '2026-04-01' }, { ten: 'x', ngayHetHan: '2026-02-30' }, { ten: 'x', duongDan: 'javascript:alert(1)' }, { ten: 'x', duongDan: 'https://a:b@c.com' }, { ten: 'y'.repeat(201) }]) assert.equal((await goi(A, 'POST', '/ngoai', don(o as Record<string, string>))).status, 400, JSON.stringify(o).slice(0, 60));
+    const sai: Record<string, string>[] = [{ ten: ' ' }, { ten: 'x', ngayCap: '2026-05-01', ngayHetHan: '2026-04-01' }, { ten: 'x', ngayHetHan: '2026-02-30' }, { ten: 'x', duongDan: 'javascript:alert(1)' }, { ten: 'x', duongDan: 'https://a:b@c.com' }, { ten: 'y'.repeat(201) }];
+    for (const o of sai) assert.equal((await goi(A, 'POST', '/ngoai', don(o))).status, 400, JSON.stringify(o).slice(0, 60));
     assert.equal(await soTep(), n); assert.equal((await goi(A, 'GET', '/ngoai')).data.length, 1);
   });
   it('đổi tệp thì xoá tệp cũ; bỏ tệp thì hết tệp', async () => {

@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
+- **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.
+- **Nguyên nhân:** dưới 820px `.side` (`nhan-xet-tuan/nhanXet.module.css`) chuyển sang hàng ngang để vuốt các tuần, nhưng nút, ô chọn và đoạn ghi chú cũng là con trực tiếp của nó.
+- **Cách sửa:** bọc riêng các tuần trong `.dsTuan`, chỉ hàng này vuốt ngang; phần còn lại xếp dọc đủ bề rộng.
+- **Ảnh hưởng:** mọi người mở trang này bằng điện thoại, có từ trước lượt tám.
+- **Bài học:** đo "không tràn ngang" không bắt được lỗi này; phải nhìn ảnh ở 390px.
+
 ### 23/12/2026 — Web (mọi trang) — trình phát YouTube đo màn hình 60 lần mỗi giây dù không nghe gì (KHUNGYT2312)
 - **Triệu chứng:** người soát mã thấy vòng `requestAnimationFrame` không bao giờ dừng ở mọi trang, kể cả khi chưa mở bài nào.
 - **Nguyên nhân:** `KhungYouTube.tsx` gắn ở layout gốc, vòng lặp chỉ thoát sớm từng nhịp chứ không tự dừng.

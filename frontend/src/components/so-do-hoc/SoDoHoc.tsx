@@ -12,7 +12,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, ChevronDown, Crosshair, Flag, GraduationCap, X, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { canHaiBen, chiaPhan, gioChu, KT, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from '@/lib/soDoHoc';
+import { canHaiBen, chiaPhan, gioChu, KT, nguCua, soNhieu, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from '@/lib/soDoHoc';
 import s from './soDoHoc.module.css';
 
 export type NguSoDo = 'vi' | 'en';
@@ -29,7 +29,7 @@ const CHU = {
     daHoc: 'Done', dangHoc: 'In progress', chuaHoc: 'Not started', tuyChon: 'Optional', oDay: 'You are here', xemTruoc: 'Preview',
     ve: (d: string) => `Back to current ${d}`, batDau: 'Start', dong: 'Close', nho: 'Zoom out', to: 'Zoom in', ve100: 'Reset to 100%', vua: 'Fit',
     khongCo: (q: string) => `Nothing mentions "${q}".`, canTruoc: 'know first', dungLai: 'used again here', chonMot: 'Pick one', chonMotXong: 'Pick one, done',
-    toiChang: 'Jump to a chapter', phan: (a: number, b: number) => `part ${a}/${b}`, moHet: 'Open all', gonHet: 'Collapse', soHoc: (n: number) => `${n} learning steps`, soLam: (n: number) => `${n} practice and check steps`, soTuy: (n: number) => `${n} optional`, ketThuc: 'Complete', kq: (n: number) => `${n} results`,
+    toiChang: 'Jump to a chapter', phan: (a: number, b: number) => `part ${a}/${b}`, moHet: 'Open all', gonHet: 'Collapse', soHoc: (n: number) => `${n} learning ${soNhieu(n, 'step')}`, soLam: (n: number) => `${n} practice and check ${soNhieu(n, 'step')}`, soTuy: (n: number) => `${n} optional`, ketThuc: 'Complete', kq: (n: number) => `${n} ${soNhieu(n, 'result')}`,
   },
 };
 
@@ -45,8 +45,8 @@ export interface SoDoHocProps {
   /** "Bài 52 trên 143, còn 24 giờ" */
   viTri?: string;
   lang: NguSoDo;
-  /** Danh từ gọi một ô: "bài" / "bước". */
-  donVi: string;
+  /** Danh từ gọi một ô, theo số lượng: "bài" / "bước" / "lesson" / "steps". Hàm ổn định (khai ngoài component). */
+  donVi: (n: number) => string;
   goiYTim: string;
   chang: ChangSoDo[];
   loai: Record<string, LoaiO>;
@@ -95,12 +95,12 @@ function duaRaGiua(khung: HTMLElement | null, el: HTMLElement | null | undefined
   });
 }
 
-function nutNguoi(c: ChangSoDo, lang: NguSoDo, donVi: string) {
-  return [`${c.xong}/${c.tong} ${donVi}`, gioChu(c.phut, lang)].filter(Boolean).join(', ');
+function nutNguoi(c: ChangSoDo, lang: NguSoDo, donVi: SoDoHocProps['donVi']) {
+  return [`${c.xong}/${c.tong} ${donVi(c.tong)}`, gioChu(c.phut, lang)].filter(Boolean).join(', ');
 }
 
 interface KhoiProps {
-  c: ChangSoDo; lang: NguSoDo; donVi: string; loai: Record<string, LoaiO>; dangId: number | null; the: TheDang | null;
+  c: ChangSoDo; lang: NguSoDo; donVi: SoDoHocProps['donVi']; loai: Record<string, LoaiO>; dangId: number | null; the: TheDang | null;
   /** "12:tr,15:sa,20:xem" — chuỗi để memo so sánh rẻ. */
   dau: string;
   dong: boolean; bamDuoc: boolean; tomTat: boolean;
@@ -136,7 +136,7 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
     ...theTom.map((k) => ({ khoa: String(k.x), d: k.x ? `M617,${giua}H654` : `M387,${giua}H350`, trangThai: c.trangThai })),
   ];
   return (
-    <section className={cn(s.khoi, dong && s.gap)} style={{ height: cao, containIntrinsicSize: `auto ${cao}px` }} aria-label={`${c.nhan}: ${c.ten}`} data-chang={c.id} data-phan={c.phan?.thu ?? 1}>
+    <section lang={nguCua(c.ten, lang)} className={cn(s.khoi, dong && s.gap)} style={{ height: cao, containIntrinsicSize: `auto ${cao}px` }} aria-label={`${c.nhan}: ${c.ten}`} data-chang={c.id} data-phan={c.phan?.thu ?? 1}>
       {/* Lớp trong chừa 10 px mỗi bên: content-visibility cắt mọi thứ vẽ ra ngoài mép chương (bóng thẻ, khung nhóm). */}
       <div className={s.trongKhoi}>
       <svg aria-hidden="true">
@@ -150,7 +150,7 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
       </svg>
       <The
         {...(bamDuoc ? { type: 'button' as const, onClick: () => onDaoChang(c.id), 'aria-expanded': !dong } : {})}
-        className={cn(s.chuong, c.trangThai === 'xong' && s.chuongXong, laDang && s.chuongDang, phanSau && s.phanSau)} style={{ top: giua }} title={c.moTa || undefined}
+        className={cn(s.chuong, c.trangThai === 'xong' && s.chuongXong, laDang && s.chuongDang, phanSau && s.phanSau)} style={{ top: giua }} title={[c.phu ? `${c.ten}: ${c.phu}` : c.ten, c.moTa === c.ten || nguCua(c.moTa, lang) ? '' : c.moTa].filter(Boolean).join('\n')} lang={nguCua(c.ten + c.phu, lang)}
       >
         <small>{c.trangThai === 'xong' && <Check size={13} strokeWidth={3} aria-hidden="true" />}{c.nhan}{c.phan ? `, ${t.phan(c.phan.thu, c.phan.tong)}` : ''}</small>
         <b>{c.ten}</b>
@@ -159,7 +159,7 @@ const KhoiChang = memo(function KhoiChang({ c, lang, donVi, loai, dangId, the, d
         {bamDuoc && <ChevronDown size={18} aria-hidden="true" className={s.muiTen} style={dong ? undefined : { rotate: '180deg' }} />}
       </The>
       {theTom.map((k) => (
-        <button key={k.x} type="button" className={s.tomTat} style={{ left: k.x, top: giua - 41 }} onClick={() => onDaoChang(c.id)}>
+        <button key={k.x} type="button" className={s.tomTat} style={{ left: k.x, top: giua - 41 }} title={`${k.b}\n${k.n}`} lang={nguCua(k.b + k.n, lang)} onClick={() => onDaoChang(c.id)}>
           <b>{k.b}</b><small>{k.n}</small>
         </button>
       ))}
@@ -208,7 +208,7 @@ function OBai({ o, dau, style, lang, loai, onChon, lop }: { o: OSoDo; dau?: stri
     <button
       type="button" data-o={o.id} data-tt={o.thuTu} title={`${o.so ? `${o.so} ` : ''}${o.tenDu}`} style={style} onClick={() => onChon(o.id)}
       aria-label={[`${o.so ?? ''} ${o.tenDu}`.trim(), loai?.nhan, thoiGian, xong ? t.daHoc : t.chuaHoc, o.tuyChon ? t.tuyChon : '', dau === 'tr' ? t.canTruoc : dau === 'sa' ? t.dungLai : ''].filter(Boolean).join(', ')}
-      aria-current={dau === 'xem' ? 'true' : undefined}
+      aria-current={dau === 'xem' ? 'true' : undefined} lang={nguCua(o.tenDu + o.phu, lang)}
       className={cn(s.bai, (o.ben === 'phai') !== Boolean(o.don) && s.phaiO, haiDong && !phu && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
     >
       <Icon aria-hidden="true" strokeWidth={xong ? 2.6 : 2} />
@@ -223,10 +223,10 @@ function OBai({ o, dau, style, lang, loai, onChon, lop }: { o: OSoDo; dau?: stri
 function TheDangHoc({ o, the, style, lang, onChon, onHocTiep, lop }: { o: OSoDo; the: TheDang; style: CSSProperties; lang: NguSoDo; onChon: (id: number) => void; onHocTiep: () => void; lop?: string }) {
   const t = CHU[lang];
   return (
-    <div className={cn(s.the, lop)} style={style} data-dang="1">
+    <div className={cn(s.the, lop)} style={style} data-dang="1" lang={nguCua(o.tenDu + o.phu, lang)}>
       <div className={s.o}><span>{t.oDay}</span><span>{the.con}</span></div>
       <button type="button" className={s.t} data-o={o.id} data-tt={o.thuTu} title={o.tenDu} aria-current="step" onClick={() => onChon(o.id)}>{o.so ? `${o.so} ` : ''}{o.ten}</button>
-      <p>{o.phu}</p>
+      <p title={o.tenDu}>{o.phu}</p>
       <div className={s.vach} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={the.phanTram} aria-label={o.ten}><div style={{ width: `${the.phanTram}%` }} /></div>
       <div className={s.nh}>
         <button type="button" className={s.chinh} onClick={onHocTiep}>{the.nut}</button>
@@ -408,7 +408,7 @@ export default function SoDoHoc({
       {...(toanMan ? { role: 'dialog', 'aria-modal': true } : { role: 'region' })} aria-label={ten}
     >
       <header className={s.dau}>
-        <TheTen className={s.ten} title={ten}>{ten}</TheTen>
+        <TheTen className={s.ten} title={ten} lang={nguCua(ten, lang)}>{ten}</TheTen>
         {viTri && <span className={s.viTri}>{viTri}</span>}
         <div className={s.tim} role="search">
           <input
@@ -425,7 +425,7 @@ export default function SoDoHoc({
           {coTim && (
             <div className={s.kq} id="so-do-ket-qua" role="listbox" aria-label={t.kq(kq.length)}>
               {kq.map((o, i) => (
-                <button key={o.id} id={`so-do-kq-${o.id}`} type="button" role="option" aria-selected={i === kqChon} tabIndex={-1} onClick={() => chonKq(o)}>
+                <button key={o.id} lang={nguCua(o.tenDu, lang)} id={`so-do-kq-${o.id}`} type="button" role="option" aria-selected={i === kqChon} tabIndex={-1} onClick={() => chonKq(o)}>
                   <b>{o.so ? `${o.so} ` : ''}{o.ten}</b><small>{[chang.find((c) => c.id === changCua.get(o.id))?.ten, o.phu].filter(Boolean).join(', ')}</small>
                 </button>
               ))}
@@ -440,7 +440,7 @@ export default function SoDoHoc({
         <div className={s.trai}>
           <nav className={s.dai} aria-label={t.toiChang}>
             {chang.map((c) => (
-              <button key={c.id} type="button" className={c.id === changDang ? s.doanDang : undefined} title={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}`} aria-label={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong} ${donVi}`}
+              <button key={c.id} type="button" lang={nguCua(c.ten, lang)} className={c.id === changDang ? s.doanDang : undefined} title={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}`} aria-label={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong} ${donVi(c.tong)}`}
                 onClick={() => moVaToi(c.id, `[data-chang="${c.id}"] .${CSS.escape(s.chuong)}`)}>
                 <i><u style={{ width: `${c.tong ? (100 * c.xong) / c.tong : 0}%` }} /></i>{c.so}
               </button>
@@ -485,7 +485,7 @@ export default function SoDoHoc({
                 <div className={cn(s.ketThuc, xongHet && s.ketThucXong)}><GraduationCap size={18} aria-hidden="true" />{t.ketThuc}</div>
               </div>
             </div>
-            {xaBai && dangId != null && <button type="button" className={s.ve} onClick={veBai}><Crosshair size={17} aria-hidden="true" />{t.ve(donVi)}</button>}
+            {xaBai && dangId != null && <button type="button" className={s.ve} onClick={veBai}><Crosshair size={17} aria-hidden="true" />{t.ve(donVi(1))}</button>}
           </div>
         </div>
         {hienBang && <>{hep && <div className={s.manChe} onClick={dongBang} aria-hidden="true" />}{bang}</>}

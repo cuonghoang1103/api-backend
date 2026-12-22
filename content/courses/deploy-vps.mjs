@@ -39,7 +39,7 @@ export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
   course: {
     slug: 'deploy-vps',
-    title: 'Deploy lên VPS',
+    title: 'Deploying to a VPS|||Deploy lên VPS',
     level: 'BEGINNER',
     language: 'Vietnamese',
     status: 'PUBLISHED',

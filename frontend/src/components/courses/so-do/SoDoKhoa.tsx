@@ -14,7 +14,7 @@ import { Code2, FileText, FlaskConical, Hammer, Layers, ListChecks, Play, Presen
 import { coursesApi } from '@/lib/api';
 import { dungRoadmap, NHAN_LOAI_NUT, type ChuongVao, type LoaiNut, type MetaRoadmap } from '@/lib/roadmapKhoa';
 import { baiHocDau } from '@/lib/hocNhanh';
-import { gioChu, lienQuan, mmss, tachTen, type ChangSoDo } from '@/lib/soDoHoc';
+import { chuSach, gioChu, lienQuan, mmss, nguCua, soNhieu, tachTen, type ChangSoDo } from '@/lib/soDoHoc';
 import SoDoHoc, { type LoaiO, type TheDang } from '@/components/so-do-hoc/SoDoHoc';
 import BangGiaoTrinh from '@/components/courses/giao-trinh/BangGiaoTrinh';
 import BangBai, { type RuotBai } from './BangBai';
@@ -26,14 +26,14 @@ const ICON: Record<LoaiNut, LucideIcon> = {
 };
 const T = {
   vi: {
-    tieuDe: 'Lộ trình khoá học', donVi: 'bài', tim: 'Tìm trong khoá', can: 'Cần có trước', xongKhoa: 'Học xong khoá này', hocTiep: 'Học tiếp', tu: (g: string) => `Học tiếp từ ${g}`,
+    tieuDe: 'Lộ trình khoá học', tim: 'Tìm trong khoá', can: 'Cần có trước', xongKhoa: 'Học xong khoá này', hocTiep: 'Học tiếp', tu: (g: string) => `Học tiếp từ ${g}`,
     vao: 'Vào học', xemLai: 'Xem lại', lamBai: 'Làm bài', con: (g: string) => `còn ${g}`, viTri: (i: number, n: number, g: string) => `Bài ${i} trên ${n}${g ? `, còn ${g}` : ''}`, tong: (n: number, g: string) => `${n} bài${g ? `, ${g}` : ''}`,
-    baiSo: 'Bài', daHoc: 'đã học', dangHoc: 'đang học', chuaHoc: 'chưa học', hocThu: 'học thử miễn phí',
+    chiViet: '', baiSo: 'Bài', daHoc: 'đã học', dangHoc: 'đang học', chuaHoc: 'chưa học', hocThu: 'học thử miễn phí',
   },
   en: {
-    tieuDe: 'Course map', donVi: 'lessons', tim: 'Search this course', can: 'Before you start', xongKhoa: 'After this course', hocTiep: 'Continue', tu: (g: string) => `Continue from ${g}`,
-    vao: 'Start lesson', xemLai: 'Review', lamBai: 'Take the quiz', con: (g: string) => `${g} left`, viTri: (i: number, n: number, g: string) => `Lesson ${i} of ${n}${g ? `, ${g} left` : ''}`, tong: (n: number, g: string) => `${n} lessons${g ? `, ${g}` : ''}`,
-    baiSo: 'Lesson', daHoc: 'done', dangHoc: 'in progress', chuaHoc: 'not started', hocThu: 'free preview',
+    tieuDe: 'Course map', tim: 'Search this course', can: 'Before you start', xongKhoa: 'After this course', hocTiep: 'Continue', tu: (g: string) => `Continue from ${g}`,
+    vao: 'Start lesson', xemLai: 'Review', lamBai: 'Take the quiz', con: (g: string) => `${g} left`, viTri: (i: number, n: number, g: string) => `Lesson ${i} of ${n}${g ? `, ${g} left` : ''}`, tong: (n: number, g: string) => `${n} ${soNhieu(n, 'lesson')}${g ? `, ${g}` : ''}`,
+    chiViet: 'Currently available in Vietnamese only.', baiSo: 'Lesson', daHoc: 'done', dangHoc: 'in progress', chuaHoc: 'not started', hocThu: 'free preview',
   },
 };
 
@@ -60,6 +60,7 @@ export interface SoDoKhoaProps {
 }
 
 const KHONG = () => false;
+const DON_VI = { vi: () => 'bài', en: (n: number) => soNhieu(n, 'lesson') };
 
 export default function SoDoKhoa({ slug, sections, tenKhoa, xong = KHONG, hienTai = null, giayDang, onVaoHoc, lang = 'vi', yeuCau, hocDuoc, nhanVao, onDong, ruot, duongXemTruoc }: SoDoKhoaProps) {
   const t = T[lang];
@@ -118,11 +119,14 @@ export default function SoDoKhoa({ slug, sections, tenKhoa, xong = KHONG, hienTa
   const conPhut = tatCa.filter((n) => n.trangThai !== 'xong').reduce((a, n) => a + n.thoiLuong, 0) / 60;
   const chon = chonId != null ? tatCa.find((n) => n.id === chonId) : undefined;
   const nut = (ds: number[]) => ds.map((i) => tatCa[viTri.get(i)!]);
-  const khoiChu = (tieuDe: string, ds?: string[]) => (ds?.length ? <><h3>{tieuDe}</h3><ul>{ds.slice(0, 4).map((y) => <li key={y}>{y}</li>)}</ul></> : null);
+  const khoiChu = (tieuDe: string, ds?: string[]) => {
+    const y = (ds ?? []).slice(0, 4).map(chuSach); const viet = y.some((x) => nguCua(x, lang));
+    return y.length ? <><h3>{tieuDe}</h3>{viet && <p>{t.chiViet}</p>}<ul lang={viet ? 'vi' : undefined}>{y.map((x) => <li key={x}>{x}</li>)}</ul></> : null;
+  };
 
   return createPortal(
     <SoDoHoc
-      ten={tenKhoa || t.tieuDe} lang={lang} donVi={t.donVi} goiYTim={t.tim} toanMan onDong={onDong}
+      ten={chuSach(tenKhoa) || t.tieuDe} lang={lang} donVi={DON_VI[lang]} goiYTim={t.tim} toanMan onDong={onDong}
       viTri={dang ? t.viTri(dang.thuTu + 1, tatCa.length, gioChu(conPhut, lang)) : t.tong(tatCa.length, gioChu(conPhut, lang))}
       chang={chang} loai={loai} dangId={dangId} the={the} onHocTiep={() => { if (dangId != null) onVaoHoc(dangId); }}
       batDauId={baiHocDau(tatCa)?.id} chonId={chonId} onChon={onChon} truoc={lq.truoc} sau={lq.sau}
@@ -130,7 +134,7 @@ export default function SoDoKhoa({ slug, sections, tenKhoa, xong = KHONG, hienTa
       bang={chon && (
         <BangBai
           n={chon} c={rd.chang.find((c) => c.nut.includes(chon))} lang={lang} ten={tachTen(chon.ten)} layConTro={tuBam}
-          meta={[chon.so ? `${t.baiSo} ${chon.so}` : '', NHAN_LOAI_NUT[chon.loai][lang].toLowerCase(), gioChu(chon.thoiLuong / 60, lang), chon.trangThai === 'xong' ? t.daHoc : chon.id === dangId ? t.dangHoc : t.chuaHoc, chon.hocThu ? t.hocThu : ''].filter(Boolean).join(', ')}
+          meta={[chon.so ? `${t.baiSo} ${chon.so}` : '', chon.loai === 'bai' && lang === 'en' ? '' : NHAN_LOAI_NUT[chon.loai][lang].toLowerCase(), gioChu(chon.thoiLuong / 60, lang), chon.trangThai === 'xong' ? t.daHoc : chon.id === dangId ? t.dangHoc : t.chuaHoc, chon.hocThu ? t.hocThu : ''].filter(Boolean).join(', ')}
           truoc={nut(lq.truoc)} sau={nut(lq.sau)} coLui={chon.thuTu > 0} coToi={chon.thuTu < tatCa.length - 1}
           onLui={() => onChon(tatCa[chon.thuTu - 1].id)} onToi={() => onChon(tatCa[chon.thuTu + 1].id)}
           onDong={() => onChon(null)} onChon={onChon} onVao={() => onVaoHoc(chon.id)} nut={nutVao(chon.id)} ruot={ruot ?? ruotMacDinh} xemDayDu={duongXemTruoc ? duongXemTruoc(chon.id, chon.slug) : `/courses/${slug}/giao-trinh/${encodeURIComponent(chon.slug)}`}

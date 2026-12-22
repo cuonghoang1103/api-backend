@@ -26,6 +26,7 @@ import StepPanel from './StepPanel';
 import { useUiV2 } from '@/lib/useUiV2';
 import TrangMotLoTrinhV2 from './v2/TrangMotLoTrinhV2';
 import SoDoLoTrinh from './so-do/SoDoLoTrinh';
+import { dichLoTrinh } from '@/lib/soDoLoTrinh';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 // Chặng dài hơn NGUONG bước thì mở sẵn MO_SAN bước, phần còn lại bấm mới hiện.
@@ -129,7 +130,9 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
   const lang: Lang = locale === 'vi' ? 'vi' : 'en';
   const s = T[lang] as Strings;
   const reduce = useReducedMotion();
-  const [data, setData] = useState<RoadmapDetailT | null>(null);
+  const [goc, setData] = useState<RoadmapDetailT | null>(null);
+  // Đổi VN/EN khi đang mở: dịch lại từ bản gốc, không tải lại ⇒ giữ nguyên bước đang mở và chỗ đang cuộn.
+  const data = useMemo(() => (goc ? dichLoTrinh(goc, lang) : null), [goc, lang]);
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Set<number>>(new Set());
   const [activeId, setActiveId] = useState<number | null>(null);
@@ -205,6 +208,8 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
     ].filter(Boolean).join('\n'),
     ngonNguTrang: lang === 'en' ? 'en' : 'vi',
   } : null);
+
+  useEffect(() => { if (data) document.title = `${data.title} · ${lang === 'vi' ? 'Lộ trình' : 'Roadmap'} | CuongThai`; }, [data, lang]);
 
   const khoa = tim.trim().toLowerCase();
   const chang: RoadmapStageT[] = useMemo(() => {

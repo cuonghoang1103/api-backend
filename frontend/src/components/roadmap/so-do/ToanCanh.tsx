@@ -7,15 +7,16 @@ import { ArrowRight, ArrowUp } from 'lucide-react';
 import type { RoadmapListItemT } from '@/lib/api';
 import { doiHinh, DUONG_CHINH, dungToanCanh, type LoTrinhVao, type NhomLoTrinhT } from '@/lib/soDoLoTrinh';
 import { cn } from '@/lib/utils';
+import { nguCua, soNhieu } from '@/lib/soDoHoc';
 import s from './toanCanh.module.css';
 
 const T = {
   vi: {
-    tieuDe: 'Toàn cảnh', phu: 'Đi theo mũi tên, bấm một ô để vào lộ trình. Trên máy tính, rê chuột hoặc Tab tới một ô sẽ thấy nên học gì trước và học xong đi tiếp đâu.', buoc: 'bước', gio: 'giờ', xong: 'xong', dang: 'đang học', chua: 'chưa học', truoc: 'Nên học trước', sau: 'Học tiếp được', dangTai: 'Đang tải sơ đồ các lộ trình',
+    tieuDe: 'Toàn cảnh', phu: 'Đi theo mũi tên, bấm một ô để vào lộ trình. Trên máy tính, rê chuột hoặc Tab tới một ô sẽ thấy nên học gì trước và học xong đi tiếp đâu.', buoc: () => 'bước', gio: 'giờ', xong: 'xong', dang: 'đang học', chua: 'chưa học', truoc: 'Nên học trước', sau: 'Học tiếp được', dangTai: 'Đang tải sơ đồ các lộ trình',
     nhom: { 'nen-tang': ['Nền tảng', 'Ai cũng cần, học trước'], 'ky-nang': ['Công nghệ, kỹ năng', 'Học khi nghề cần tới'], nghe: ['Nghề', 'Chọn một hướng'], 'di-lam': ['Đi làm', 'Phỏng vấn, làm việc'], 'san-pham': ['Sản phẩm riêng', 'Làm ra, đưa tới người dùng'] } as Record<NhomLoTrinhT, [string, string]>,
   },
   en: {
-    tieuDe: 'The big picture', phu: 'Follow the arrows and pick a box to open a roadmap. On a computer, hover or Tab to a box to see what to learn first and where it leads.', buoc: 'steps', gio: 'h', xong: 'done', dang: 'in progress', chua: 'not started', truoc: 'Learn first', sau: 'Leads to', dangTai: 'Loading the roadmap overview',
+    tieuDe: 'The big picture', phu: 'Follow the arrows and pick a box to open a roadmap. On a computer, hover or Tab to a box to see what to learn first and where it leads.', buoc: (n: number) => soNhieu(n, 'step'), gio: 'h', xong: 'done', dang: 'in progress', chua: 'not started', truoc: 'Learn first', sau: 'Leads to', dangTai: 'Loading the roadmap overview',
     nhom: { 'nen-tang': ['Foundations', 'Everyone needs these first'], 'ky-nang': ['Tools and skills', 'When your role needs them'], nghe: ['Careers', 'Pick one direction'], 'di-lam': ['Getting hired', 'Interviews and work'], 'san-pham': ['Your own product', 'Build it, reach users'] } as Record<NhomLoTrinhT, [string, string]>,
   },
 };
@@ -40,13 +41,14 @@ export default function ToanCanh({ ds, loading, lang }: { ds: RoadmapListItemT[]
           return (
             <Link
               key={o.slug} href={`/roadmap/${o.slug}`} onMouseEnter={() => setXem(o.slug)} onFocus={() => setXem(o.slug)} onBlur={() => setXem(null)}
-              aria-label={[o.ten, `${o.tong} ${t.buoc}`, tt, o.truoc.length ? `${t.truoc}: ${ten(o.truoc)}` : '', o.sau.length ? `${t.sau}: ${ten(o.sau)}` : ''].filter(Boolean).join('. ')}
+              aria-label={[o.ten, `${o.tong} ${t.buoc(o.tong)}`, tt, o.truoc.length ? `${t.truoc}: ${ten(o.truoc)}` : '', o.sau.length ? `${t.sau}: ${ten(o.sau)}` : ''].filter(Boolean).join('. ')}
+              title={o.ten} lang={nguCua(o.ten, lang)}
               className={cn(s.o, bia && s.coBia, o.trangThai === 'xong' && s.xong, o.trangThai === 'dang' && s.dang, o.slug === xem && s.xem, dangXem?.truoc.includes(o.slug) && s.truoc, dangXem?.sau.includes(o.slug) && s.sau)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh thu nhỏ R2, tải lười */}
               {bia && <img src={bia.url800 || bia.url} alt="" width={38} height={38} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
               <strong>{o.ten}</strong>
-              <small>{o.trangThai === 'dang' ? `${o.xong}/${o.tong} ${t.buoc}` : o.trangThai === 'xong' ? t.xong : [`${o.tong} ${t.buoc}`, o.phut ? `${Math.round(o.phut / 60)} ${t.gio}` : ''].filter(Boolean).join(', ')}</small>
+              <small>{o.trangThai === 'dang' ? `${o.xong}/${o.tong} ${t.buoc(o.tong)}` : o.trangThai === 'xong' ? t.xong : [`${o.tong} ${t.buoc(o.tong)}`, o.phut ? `${Math.round(o.phut / 60)} ${t.gio}` : ''].filter(Boolean).join(', ')}</small>
               {o.trangThai === 'dang' && <i style={{ width: `${(100 * o.xong) / o.tong}%` }} />}
             </Link>
           );

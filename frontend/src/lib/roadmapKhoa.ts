@@ -13,7 +13,7 @@
  * Hàm thuần (không React) ⇒ test được (`npx tsx --test frontend/src/lib/roadmapKhoa.test.ts`) và app dùng lại được.
  */
 
-import { danhSoBai } from './soDoHoc';
+import { catTu, chuSach, danhSoBai } from './soDoHoc';
 import { laChuongDeCuong } from './hocNhanh';
 
 export type LoaiNut =
@@ -78,9 +78,8 @@ export interface RoadmapDung {
 
 /** Tách "EN|||VI" theo ngôn ngữ (giống pickLang của web, nhưng không kéo cả utils vào). */
 export const chonNgu = (s: string | null | undefined, lang: 'vi' | 'en' = 'vi') => {
-  const p = String(s ?? '').split('|||');
-  if (p.length < 2) return p[0].trim();
-  return (lang === 'en' ? p[0] : p[1]).trim() || p[0].trim();
+  const p = String(s ?? '').split('|||').map(chuSach);
+  return (lang === 'en' ? p[0] : p[1]) || p[0] || p[1] || '';
 };
 
 /** Đoán loại nút từ slug / tiêu đề / lessonType (quét thật 14 khoá đủ chuẩn, 28/11/2026). */
@@ -110,12 +109,12 @@ export const LOAI_PHAI: ReadonlySet<LoaiNut> = new Set<LoaiNut>(['lab', 'code-la
 
 /** "3.2 — Khoá ngoại…" ⇒ số "3.2" + tên "Khoá ngoại…". "Lab 1 — CT Shop…" ⇒ "Lab 1". */
 export function tachSo(ten: string): { so: string | null; ten: string } {
-  const m = /^\s*((?:\d+(?:\.\d+)*[a-z]?|[A-Z]\.?\d*|\d+\.[A-Z]|Lab\s*\d+|PE\d+|FE\d+|PT\d+))\s*[—–:-]\s*(.+)$/u.exec(ten);
+  const m = /^\s*((?:\d+(?:\.\d+)*[a-z]?|KĐ\.\d+|[A-Z]\.?\d*|\d+\.[A-Z]|Lab\s*\d+|PE\d+|FE\d+|PT\d+))\s*[—–:-]\s*(.+)$/u.exec(ten);
   if (m && m[2].trim()) return { so: m[1].replace(/\s+/g, ' '), ten: m[2].trim() };
   return { so: null, ten: ten.trim() };
 }
 
-const cat = (s: string, n = 260) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const cat = (s: string, n = 260) => catTu(s, n);
 
 /**
  * Dựng sơ đồ. `xong(id)` = bài đã học xong; `hienTai` = id bài đang học (trang learn) hoặc null ⇒ tự lấy bài
@@ -170,16 +169,16 @@ export function dungRoadmap(
       const nutMoi: NutRoadmap = {
         id: b.id, slug: b.slug ?? String(b.id), ten: tenBai, so, loai, ben: LOAI_PHAI.has(loai) ? 'phai' : 'trai',
         thoiLuong: Math.max(0, Number(b.videoDurationSeconds) || 0), trangThai, hocThu: Boolean(b.isFreePreview), thuTu: thuTu++,
-        hoc: md?.hoc || moTa, moTa,
+        hoc: chuSach(md?.hoc) || moTa, moTa,
         // KH-06: không có dữ liệu thật thì để trống (bảng chi tiết ẩn mục), KHÔNG lấy bài liền trước/liền sau thay vào.
-        canBiet: md?.canBiet || '',
-        lamDuoc: md?.lamDuoc || '',
+        canBiet: chuSach(md?.canBiet),
+        lamDuoc: chuSach(md?.lamDuoc),
         ketHop: md?.ketHop || '',
         canBietBai: md?.nenHocTruoc?.length ? md.nenHocTruoc.map(lkId).filter((x): x is LienKetBai => Boolean(x)) : (md?.canBietBai ?? []).map(lk).filter((x): x is LienKetBai => Boolean(x)),
         ketHopBai: md?.dungLaiO?.length ? md.dungLaiO.map(lkId).filter((x): x is LienKetBai => Boolean(x)) : (md?.ketHopBai ?? []).map(lk).filter((x): x is LienKetBai => Boolean(x)),
         ketHopKhoa: (md?.ketHopKhoa ?? []).map((s) => ({ slug: s, ten: meta?.khoaTen?.[s] ?? s })),
         coMoTa: Boolean(md && !md.dangSoan),
-        xemTruoc: { cauHoi: md?.cauHoi, namDuoc: md?.namDuoc, khaiNiem: md?.khaiNiem, thucHanh: md?.thucHanh, nguon: md?.nguon },
+        xemTruoc: { cauHoi: md?.cauHoi, namDuoc: md?.namDuoc?.map(chuSach), khaiNiem: md?.khaiNiem?.map((k) => ({ ten: chuSach(k.ten), nghia: chuSach(k.nghia) })), thucHanh: md?.thucHanh, nguon: md?.nguon },
       };
       return nutMoi;
     });
@@ -187,7 +186,7 @@ export function dungRoadmap(
     const soXong = nut.filter((n) => n.trangThai === 'xong').length;
     return {
       id: c.id, so: ci, ten, nhan, moTa: cat(chonNgu(c.description, lang), 320),
-      hoc: mc.hoc || cat(chonNgu(c.description, lang), 320), lamDuoc: mc.lamDuoc || '',
+      hoc: mc.hoc || cat(chonNgu(c.description, lang), 900), lamDuoc: mc.lamDuoc || '',
       tenNgan: c.tenNgan?.trim() || null, nut, tong: nut.length, xong: soXong, thoiLuong: nut.reduce((t, n) => t + n.thoiLuong, 0),
       // KH-01: "đang học" = chương chứa bài đang mở, KHÔNG phải "có ít nhất một bài đã học".
       trangThai: soXong === nut.length ? 'xong' : nut.some((n) => n.id === nutHienTai) ? 'dang' : 'chua',

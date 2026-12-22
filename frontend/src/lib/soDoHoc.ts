@@ -146,6 +146,38 @@ export function canHaiBen(c: ChangSoDo): ChangSoDo {
   return { ...c, o: cum.flatMap((g) => { const phai = dem >= nua; dem += g.length; return g.map((x) => ({ ...x, ben: phai ? 'phai' as const : 'trai' as const, don: phai !== (x.ben === 'phai') })); }) };
 }
 
+/** Số nhiều tiếng Anh: soNhieu(1, 'step') ⇒ "step", soNhieu(2, 'step') ⇒ "steps". */
+export const soNhieu = (n: number, mot: string, nhieu = `${mot}s`): string => (n === 1 ? mot : nhieu);
+
+const THUC_THE: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rarr: '→', middot: '·', ge: '≥', le: '≤' };
+/**
+ * Chữ trong CSDL ⇒ chữ để IN: gỡ thực thể HTML, bỏ thẻ định dạng thật (`<b>`, `<br>`…) và dấu Markdown có cặp, chuẩn hoá NFC (dấu
+ * tiếng Việt tổ hợp rời làm phông vẽ lệch). Giữ nguyên thứ là NỘI DUNG: `<none>`, `<local1>`, `***`, `**** `.
+ */
+export function chuSach(v: string | null | undefined): string {
+  let s = String(v ?? '');
+  for (let i = 0; i < 2 && s.includes('&'); i++) {
+    s = s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (g, m: string) => {
+      if (m[0] !== '#') return THUC_THE[m.toLowerCase()] ?? g;
+      const n = m[1].toLowerCase() === 'x' ? parseInt(m.slice(2), 16) : Number(m.slice(1));
+      return n > 31 && n < 0x110000 ? String.fromCodePoint(n) : g;
+    });
+  }
+  return s.replace(/<\/?(?:b|i|u|em|strong|code|br|p|span|div|ul|ol|li|a|h[1-6]|small|mark|sub|sup)(?:\s[^<>]*)?\/?>/gi, ' ')
+    .replace(/(?<![*\w])\*\*(?![*\s])([^*]+?)\*\*(?!\*)/g, '$1').replace(/`/g, '')
+    .replace(/[ \t\u00a0]{2,}/g, ' ').normalize('NFC').trim();
+}
+/** Cắt ở ranh giới TỪ, không để dấu nối hay dấu phẩy treo trước "…". */
+export function catTu(s: string, n: number): string {
+  if (s.length <= n) return s;
+  const c = s.slice(0, n - 1); const k = c.lastIndexOf(' ');
+  return `${(k > n * 0.6 ? c.slice(0, k) : c).replace(/[\s,;:.·—–-]+$/u, '')}…`;
+}
+export const coChuViet = (s: string): boolean => /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|[áàãéèíìĩóòõúùũý]/i.test(s);
+
+/** Chữ lùi về tiếng Việt vì chưa có bản Anh: gắn `lang="vi"` để trình đọc đọc đúng giọng và bộ quét nhận ra là lùi có chủ ý. */
+export const nguCua = (s: string, lang: 'vi' | 'en'): 'vi' | undefined => (lang === 'en' && coChuViet(s) ? 'vi' : undefined);
+
 // ── Tên bài ─────────────────────────────────────────────────────────────────
 const boIcon = (s: string) => s.replace(/^(?:[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+\s*)+/u, '').trim();
 
@@ -215,6 +247,6 @@ export function mmss(giay: number): string {
 export function gioChu(phut: number, lang: 'vi' | 'en'): string {
   const p = Math.round(phut); if (p <= 0) return '';
   const h = Math.floor(p / 60); const m = p % 60;
-  if (lang === 'en') return h ? `${h}h${m ? ` ${m}m` : ''}` : `${m} min`;
+  if (lang === 'en') return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
   return h ? `${h} giờ${m ? ` ${m} phút` : ''}` : `${m} phút`;
 }

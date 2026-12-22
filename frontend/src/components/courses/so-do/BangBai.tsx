@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ChangRoadmap, NutRoadmap } from '@/lib/roadmapKhoa';
-import { tachTen } from '@/lib/soDoHoc';
+import { coChuViet, nguCua, tachTen } from '@/lib/soDoHoc';
 import { lopSoDo as s } from '@/components/so-do-hoc/SoDoHoc';
 
 const T = {
@@ -15,7 +15,7 @@ const T = {
   },
   en: {
     dong: 'Close', moRong: 'Expand', thuNho: 'Collapse', nam: 'After this lesson you can', hoc: 'What you learn', khai: 'Key terms', truoc: 'Know first', sau: 'Used again in', kem: 'Pairs with course', nguon: 'Sources',
-    lab: (p: number | null) => (p ? `Practice, ${p} min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', tiengViet: 'Content in Vietnamese', chuongHoc: 'In this chapter',
+    lab: (p: number | null) => (p ? `Practice, ${p} min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', tiengViet: 'The description below is currently available in Vietnamese only.', chuongHoc: 'In this chapter',
   },
 };
 
@@ -45,18 +45,18 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
   }, [n.id, layConTro]);
   const x = n.xemTruoc;
   // KH-15: web tiếng Anh mà nội dung chưa có bản dịch ⇒ nói rõ một nhãn, không để lẫn ngôn ngữ không giải thích.
-  const chuaDich = lang === 'en' && /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test([n.hoc, n.lamDuoc, ...(x.namDuoc ?? [])].join(' '));
+  const chuaDich = lang === 'en' && coChuViet([n.hoc, n.lamDuoc, ...(x.namDuoc ?? [])].join(' '));
   const lk = (ds: NutRoadmap[], tieuDe: string, lop: string) => ds.length > 0 && (
-    <><h3>{tieuDe}</h3><div className={cn(s.lq, lop)}>{ds.map((k) => <button key={k.id} type="button" onClick={() => onChon(k.id)}><i>{k.so ?? '•'}</i><span title={k.ten}>{tachTen(k.ten).ten}</span></button>)}</div></>
+    <><h3>{tieuDe}</h3><div className={cn(s.lq, lop)}>{ds.map((k) => <button key={k.id} type="button" onClick={() => onChon(k.id)}><i>{k.so ?? '•'}</i><span title={k.ten} lang={nguCua(k.ten, lang)}>{tachTen(k.ten).ten}</span></button>)}</div></>
   );
   const duPhong = (
     <>
-      {x.namDuoc?.length ? <><h3>{t.nam}</h3><ul className={s.cot}>{x.namDuoc.slice(0, 5).map((l) => <li key={l}>{l}</li>)}</ul></>
-        : n.lamDuoc ? <><h3>{t.nam}</h3><p className={s.doan}>{n.lamDuoc}</p></> : null}
-      {n.hoc && !x.namDuoc?.length && <><h3>{t.hoc}</h3><p className={s.doan}>{n.hoc}</p></>}
+      {x.namDuoc?.length ? <><h3>{t.nam}</h3><ul className={s.cot} lang={nguCua(x.namDuoc.join(' '), lang)}>{x.namDuoc.slice(0, 5).map((l) => <li key={l}>{l}</li>)}</ul></>
+        : n.lamDuoc ? <><h3>{t.nam}</h3><p className={s.doan} lang={nguCua(n.lamDuoc, lang)}>{n.lamDuoc}</p></> : null}
+      {n.hoc && !x.namDuoc?.length && <><h3>{t.hoc}</h3><p className={s.doan} lang={coChuViet(n.hoc) ? 'vi' : lang}>{n.hoc}</p></>}
       {x.khaiNiem?.length ? (
-        <><h3>{t.khai}</h3><div className={s.tn}>{x.khaiNiem.map((k, i) => <button key={k.ten} type="button" aria-pressed={i === kn} onClick={() => setKn(i)}>{k.ten}</button>)}</div>
-          <p className={s.nghia} aria-live="polite">{x.khaiNiem[Math.min(kn, x.khaiNiem.length - 1)].nghia}</p></>
+        <><h3>{t.khai}</h3><div className={s.tn} lang={nguCua(x.khaiNiem.map((k) => k.ten + k.nghia).join(' '), lang)}>{x.khaiNiem.map((k, i) => <button key={k.ten} type="button" aria-pressed={i === kn} onClick={() => setKn(i)}>{k.ten}</button>)}</div>
+          <p className={s.nghia} aria-live="polite" lang={nguCua(x.khaiNiem[Math.min(kn, x.khaiNiem.length - 1)].nghia, lang)}>{x.khaiNiem[Math.min(kn, x.khaiNiem.length - 1)].nghia}</p></>
       ) : null}
       {(x.thucHanh?.de?.length || x.thucHanh?.phut) ? <><h3>{t.lab(x.thucHanh.phut)}</h3>{x.thucHanh.de?.length ? <ul className={s.cot}>{x.thucHanh.de.map((d) => <li key={d}>{d}</li>)}</ul> : null}{x.thucHanh.dat && <p className={s.mo}>{t.dat}{x.thucHanh.dat}</p>}</> : null}
     </>
@@ -67,18 +67,18 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
         <button type="button" className={s.dongBang} onClick={onDong}>{t.dong}</button>
         {coGiaoTrinh && <button type="button" className={s.dongBang} aria-pressed={rong} onClick={() => setRong((v) => !v)}>{rong ? t.thuNho : t.moRong}</button>}
         <p className={s.mo}>{meta}</p>
-        <h2 ref={dauRef} tabIndex={-1}>{ten.ten}</h2>
-        {ten.phu && <p className={s.mo}>{ten.phu}</p>}
-        {chuaDich && !coGiaoTrinh && <p className={s.mo}>{t.tiengViet}</p>}
+        <h2 ref={dauRef} tabIndex={-1} lang={nguCua(ten.ten, lang)}>{ten.ten}</h2>
+        {ten.phu && <p className={s.mo} lang={nguCua(ten.phu, lang)}>{ten.phu}</p>}
+        {(chuaDich || (lang === 'en' && coChuViet(c?.hoc ?? '') && !n.coMoTa)) && !coGiaoTrinh && <p className={s.mo}>{t.tiengViet}</p>}
         {ruot ? ruot({ bai: n.id, duPhong, onCo: setCoGiaoTrinh }) : duPhong}
-        {n.canBiet && truoc.length === 0 && <><h3>{t.truoc}</h3><p className={s.doan}>{n.canBiet}</p></>}
+        {n.canBiet && truoc.length === 0 && <><h3>{t.truoc}</h3><p className={s.doan} lang={nguCua(n.canBiet, lang)}>{n.canBiet}</p></>}
         {lk(truoc, t.truoc, s.lqTruoc)}
         {lk(sau, t.sau, s.lqSau)}
         {n.ketHopKhoa.length > 0 && <><h3>{t.kem}</h3><div className={s.ng}>{n.ketHopKhoa.map((k) => <a key={k.slug} href={`/courses/${k.slug}`} target="_blank" rel="noopener noreferrer">{k.ten}</a>)}</div></>}
         {!coGiaoTrinh && x.nguon?.length ? (
           <><h3>{t.nguon}</h3><div className={s.ng}>{x.nguon.map((k) => <a key={k.url} href={k.url} target="_blank" rel="noopener noreferrer">{k.ten} <ExternalLink size={13} aria-hidden="true" style={{ display: 'inline' }} />{k.deLam && <small>{k.deLam}</small>}</a>)}</div></>
         ) : null}
-        {!n.coMoTa && c?.hoc && c.hoc !== n.hoc && <><h3>{t.chuongHoc}</h3><p className={cn(s.doan, s.mo)}>{c.hoc}</p></>}
+        {!n.coMoTa && c?.hoc && c.hoc !== n.hoc && <><h3>{t.chuongHoc}</h3><p className={cn(s.doan, s.mo)} lang={coChuViet(c.hoc) ? 'vi' : lang}>{c.hoc}</p></>}
         {xemDayDu && coGiaoTrinh && <div className={s.xemThem}><a className={s.vien} href={xemDayDu}>{t.xemDu}</a></div>}
       </div>
       <div className={s.chan}>

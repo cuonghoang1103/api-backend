@@ -4,7 +4,7 @@
  * ra từ dữ liệu cũ hoặc ẩn. Tiến độ người học vẫn là tập id bước, không đổi khoá.
  */
 import type { AnhSoDo, ChangSoDo, OSoDo } from './soDoHoc';
-import { tachTen } from './soDoHoc';
+import { chuSach, coChuViet, tachTen } from './soDoHoc';
 
 export type LoaiBuocT = 'hoc' | 'thuc-hanh' | 'kiem-tra' | 'du-an';
 export type NhomLoTrinhT = 'nen-tang' | 'nghe' | 'ky-nang' | 'di-lam' | 'san-pham';
@@ -15,7 +15,39 @@ export interface BuocVao {
   id: number; title: string; subtitle?: string | null; description?: string | null; kind: string; nhomChon?: string | null;
   loaiBuoc?: LoaiBuocT; phut?: number; batBuoc?: boolean; canTruoc?: number[]; lamDuoc?: string | null;
 }
-export interface ChangVao { stage: number; stageLabel: string; tenNgan?: string; nodes: BuocVao[] }
+export interface ChangVao { stage: number; stageLabel: string; tenNgan?: string; nodes: BuocVao[]; khoaHinh?: string }
+
+/**
+ * Bản tiếng Anh của dữ liệu lộ trình: API trả thêm `titleEn`, `descriptionEn`, `lamDuocEn` (bước) · `stageLabelEn`, `tenNganEn` (chặng) ·
+ * `titleEn` (tài nguyên) · `tenEn`, `nguonEn` (bài học). Thiếu bản Anh ⇒ giữ tiếng Việt. `subtitle` chưa có bản Anh nên ẩn khi nó là
+ * tiếng Việt. Làm MỘT chỗ ngay sau khi nhận dữ liệu ⇒ sơ đồ, bảng bước, trang kiểu cũ và ngữ cảnh CuongMini cùng một thứ tiếng.
+ */
+type Obj = Record<string, unknown>;
+const lay = (o: Obj, k: string): unknown => (typeof o[`${k}En`] === 'string' && (o[`${k}En`] as string).trim() ? o[`${k}En`] : o[k]);
+const doiChu = (o: Obj, khoa: string[], en: boolean): Obj => {
+  const r: Obj = { ...o };
+  for (const k of khoa) { const v = en ? lay(o, k) : o[k]; if (typeof v === 'string') r[k] = chuSach(v); }
+  return r;
+};
+export function dichLoTrinh<D extends { stages: unknown[] }>(d: D, lang: 'vi' | 'en'): D {
+  const en = lang === 'en';
+  const mang = (v: unknown, khoa: string[]) => (Array.isArray(v) ? v.map((x) => doiChu(x as Obj, khoa, en)) : v);
+  return {
+    ...(doiChu(d as unknown as Obj, ['title', 'description'], en) as unknown as D),
+    stages: (d.stages as Obj[]).map((st) => ({
+      ...doiChu(st, ['stageLabel', 'tenNgan'], en),
+      // Hình khai theo nhãn chặng gốc ⇒ giữ lại khoá gốc sau khi dịch.
+      khoaHinh: st.stageLabel,
+      nodes: (st.nodes as Obj[]).map((n) => ({
+        ...doiChu(n, ['title', 'subtitle', 'description', 'lamDuoc'], en),
+        ...(en && coViet(n.subtitle) ? { subtitle: null } : {}),
+        lessons: mang(n.lessons, ['ten', 'nguon']), resources: mang(n.resources, ['title']),
+      })),
+    })),
+  };
+}
+export const dichDanhSach = <R extends object>(ds: readonly R[], lang: 'vi' | 'en'): R[] => ds.map((r) => doiChu(r as unknown as Obj, ['title', 'description'], lang === 'en') as unknown as R);
+const coViet = (v: unknown) => typeof v === 'string' && coChuViet(v);
 
 /** Sơ đồ dài hơn mức này mở ra ở mức tổng quan (chỉ chặng + tiến độ); ngắn hơn thì hiện hết như khoá học. */
 export const NGUONG_TONG_QUAN = 40;
@@ -61,7 +93,7 @@ export function dungSoDoLoTrinh(
       id: st.stage, so: st.stage + 1, nhan: `${lang === 'en' ? 'Stage' : 'Chặng'} ${st.stage + 1}`,
       ten: st.tenNgan || ten.ten, phu: st.tenNgan ? '' : ten.phu, moTa: st.stageLabel, o, tong: khoa.size, xong: khoaXong.size, phut,
       trangThai: khoaXong.size === khoa.size ? 'xong' : o.some((x) => x.id === dangId) ? 'dang' : 'chua',
-      anh: doiHinh(hinh?.[st.stageLabel], lang),
+      anh: doiHinh(hinh?.[st.khoaHinh ?? st.stageLabel], lang),
     };
   });
   return { chang, canTruoc };

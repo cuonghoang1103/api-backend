@@ -5,6 +5,8 @@
  * web), ô tìm + tab Tất cả / Vai trò / Kỹ năng, hàng "Đang học dở" khi đã đăng nhập, rồi lưới thẻ có thanh tiến độ.
  * Chữ giao diện theo ngôn ngữ chung của web (LocaleContext), không còn nút EN/VI riêng của trang.
  */
+import { dichDanhSach } from '@/lib/soDoLoTrinh';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -82,8 +84,11 @@ export default function RoadmapLanding() {
   const { locale } = useLocaleContext();
   const lang: Lang = locale === 'vi' ? 'vi' : 'en';
   const s = T[lang] as Strings;
-  const [role, setRole] = useState<RoadmapListItemT[]>([]);
-  const [skill, setSkill] = useState<RoadmapListItemT[]>([]);
+  const [roleGoc, setRole] = useState<RoadmapListItemT[]>([]);
+  const [skillGoc, setSkill] = useState<RoadmapListItemT[]>([]);
+  const role = useMemo(() => dichDanhSach(roleGoc, lang), [roleGoc, lang]);
+  const skill = useMemo(() => dichDanhSach(skillGoc, lang), [skillGoc, lang]);
+  useTieuDeTab('Lộ trình học', 'Roadmaps');
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<Tab>('all');
   const [tim, setTim] = useState('');

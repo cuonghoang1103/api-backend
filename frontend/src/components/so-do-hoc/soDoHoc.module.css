@@ -114,10 +114,11 @@ button.chuong:hover { border-color: var(--n2); }
 .bai { position: absolute; width: 350px; height: 66px; border-radius: 11px; background: var(--m); border: 1.5px solid var(--v); padding: 0 14px 0 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 1px 10px; text-align: left; color: var(--c); }
 .bai:hover { border-color: var(--n2); }
 .bai > svg { position: absolute; left: 13px; top: 21px; width: 20px; height: 20px; color: var(--n2); }
-.bai b { font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bai small { grid-column: 1 / -1; font-size: 12.5px; color: var(--n2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Một dòng nhưng cắt ở ranh giới TỪ (line-clamp), không cắt giữa từ như text-overflow; tên đủ nằm ở title và bảng chi tiết. */
+.bai b { font-size: 15px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.bai small { grid-column: 1 / -1; font-size: 12.5px; color: var(--n2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .bai u { text-decoration: none; font-size: 12.5px; color: var(--n2); padding-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.haiDong b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.haiDong b { -webkit-line-clamp: 2; }
 .phaiO > svg { color: var(--s); }
 .roiO { background: var(--xn); border-color: transparent; }
 .roiO > svg { color: var(--x); }
@@ -130,9 +131,9 @@ button.chuong:hover { border-color: var(--n2); }
 
 .the { position: absolute; width: 350px; height: 158px; border-radius: 13px; background: var(--tn); border: 2px solid var(--nut); padding: 10px 16px 12px; display: flex; flex-direction: column; box-shadow: 0 8px 26px color-mix(in srgb, var(--nut) 22%, transparent); }
 .the .o { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--t); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.the .t { font-size: 17px; line-height: 1.3; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; flex: none; }
+.the .t { font-size: 17px; line-height: 1.3; font-weight: 700; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; text-align: left; flex: none; }
 .the .t:hover { text-decoration: underline; }
-.the p { font-size: 13px; line-height: 1.5; min-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--n2); }
+.the p { font-size: 13px; line-height: 1.5; min-height: 19px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: var(--n2); }
 .vach { flex: none; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--nut) 26%, transparent); margin: 7px 0 9px; overflow: hidden; }
 .vach div { height: 100%; border-radius: 3px; background: var(--nut); }
 .nh { display: flex; gap: 8px; margin-top: auto; }
@@ -145,7 +146,7 @@ button.chuong:hover { border-color: var(--n2); }
 /* Mức tổng quan của lộ trình dài: mỗi chặng một hàng, hai thẻ tóm tắt hai bên. */
 .tomTat { position: absolute; width: 350px; height: 82px; border-radius: 11px; border: 1.5px solid var(--v); background: var(--m); padding: 0 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; }
 .tomTat:hover { border-color: var(--n2); }
-.tomTat b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tomTat b { font-size: 15px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .tomTat small { font-size: 12.5px; line-height: 1.4; color: var(--n2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .ve { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 24px; background: var(--c); color: var(--n); font-weight: 600; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); white-space: nowrap; z-index: 4; }

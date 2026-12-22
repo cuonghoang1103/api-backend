@@ -9,7 +9,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, FlaskConical, Hammer, List, ListChecks } from 'lucide-react';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
-import { gioChu, lienQuan } from '@/lib/soDoHoc';
+import { gioChu, lienQuan, nguCua, soNhieu } from '@/lib/soDoHoc';
 import { doiHinh, dungSoDoLoTrinh, NGUONG_TONG_QUAN, type BuocVao, type HinhLoTrinh, type LoaiBuocT } from '@/lib/soDoLoTrinh';
 import SoDoHoc, { KhungChoSoDo, lopSoDo as s, type LoaiO, type TheDang } from '@/components/so-do-hoc/SoDoHoc';
 import { demTienDo } from '../roadmapUi';
@@ -19,16 +19,17 @@ import type { TrangMotLoTrinhV2Props } from '../v2/TrangMotLoTrinhV2';
 
 const T = {
   vi: {
-    donVi: 'bước', tim: 'Tìm trong lộ trình', ve: 'Tất cả lộ trình', kieuCu: 'Dạng danh sách', gioiThieu: 'Lộ trình này', khoa: 'Học trọn bằng khoá trên web', phu: (n: number) => `phủ ${n} bước`,
+    tim: 'Tìm trong lộ trình', ve: 'Tất cả lộ trình', kieuCu: 'Dạng danh sách', gioiThieu: 'Lộ trình này', khoa: 'Học trọn bằng khoá trên web', phu: (n: number) => `phủ ${n} bước`,
     mo: 'Mở bước này', xong: 'Đánh dấu xong', viTri: (a: number, b: number, g: string) => `Xong ${a} trên ${b} bước${g ? `, còn ${g}` : ''}`, tong: (b: number, g: string) => `${b} bước${g ? `, khoảng ${g}` : ''}`,
     dangNhap: 'Đăng nhập để lưu tiến độ', dangTai: 'Đang tải lộ trình', loai: { hoc: 'Bước học', 'thuc-hanh': 'Thực hành', 'kiem-tra': 'Kiểm tra', 'du-an': 'Dự án' },
   },
   en: {
-    donVi: 'steps', tim: 'Search this roadmap', ve: 'All roadmaps', kieuCu: 'List view', gioiThieu: 'About this roadmap', khoa: 'Courses here that cover it', phu: (n: number) => `covers ${n} steps`,
-    mo: 'Open this step', xong: 'Mark as done', viTri: (a: number, b: number, g: string) => `${a} of ${b} steps done${g ? `, ${g} left` : ''}`, tong: (b: number, g: string) => `${b} steps${g ? `, about ${g}` : ''}`,
+    tim: 'Search this roadmap', ve: 'All roadmaps', kieuCu: 'List view', gioiThieu: 'About this roadmap', khoa: 'Courses here that cover it', phu: (n: number) => `covers ${n} ${soNhieu(n, 'step')}`,
+    mo: 'Open this step', xong: 'Mark as done', viTri: (a: number, b: number, g: string) => `${a} of ${b} ${soNhieu(b, 'step')} done${g ? `, ${g} left` : ''}`, tong: (b: number, g: string) => `${b} ${soNhieu(b, 'step')}${g ? `, about ${g}` : ''}`,
     dangNhap: 'Sign in to save your progress', dangTai: 'Loading roadmap', loai: { hoc: 'Learn', 'thuc-hanh': 'Practice', 'kiem-tra': 'Check', 'du-an': 'Project' },
   },
 };
+const DON_VI = { vi: () => 'bước', en: (n: number) => soNhieu(n, 'step') };
 const ICON = { hoc: BookOpen, 'thuc-hanh': FlaskConical, 'kiem-tra': ListChecks, 'du-an': Hammer } as const;
 
 export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done, toggling, toggleDone, activeId, setActiveId, isAuthenticated, currentId, khoaPhu }: TrangMotLoTrinhV2Props) {
@@ -88,7 +89,7 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
   return (
     <div className="pt-[var(--app-nav-h,4rem)]">
       <SoDoHoc
-        key={slug} theTen="h1" ten={data.title} lang={lang} donVi={t.donVi} goiYTim={t.tim}
+        key={slug} theTen="h1" ten={data.title} lang={lang} donVi={DON_VI[lang]} goiYTim={t.tim}
         viTri={soXong ? t.viTri(soXong, tong, gioChu(Math.max(0, conPhut - daPhut), lang)) : t.tong(tong, gioChu(conPhut, lang))}
         chang={chang} loai={loai} dangId={dangId} the={the} onHocTiep={() => { if (dangId != null) setActiveId(dangId); }}
         chonId={activeId} onChon={setActiveId} truoc={lq.truoc} sau={lq.sau} dongHaiBen tongQuan={phang.length > NGUONG_TONG_QUAN} onDoiHep={setHep}
@@ -103,7 +104,7 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh R2 đã có sẵn bản 800 px */}
             {bia && <img src={bia.url800 || bia.url} alt={bia.alt} title={bia.chuThich} width={bia.rong} height={bia.cao} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true; }} style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 8, marginBottom: 10 }} />}
-            <h3>{t.gioiThieu}</h3>{data.description && <p>{data.description}</p>}
+            <h3>{t.gioiThieu}</h3>{data.description && <p lang={nguCua(data.description, lang)}>{data.description}</p>}
             {!isAuthenticated && <p style={{ marginTop: 8 }}><Link href={`/login?callbackUrl=${encodeURIComponent(`/roadmap/${slug}`)}`}>{t.dangNhap}</Link></p>}
           </>
         )}

@@ -1,8 +1,8 @@
 /** `npx tsx --test frontend/src/lib/soDoHoc.test.ts` — lõi sơ đồ dùng chung cho khoá học và lộ trình. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canHaiBen, chiaPhan, danhSoBai, KT, lienQuan, mmss, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
-import { dungSoDoLoTrinh, dungToanCanh, loaiBuoc, type BuocVao, type LoTrinhVao } from './soDoLoTrinh';
+import { canHaiBen, catTu, chiaPhan, chuSach, danhSoBai, gioChu, KT, lienQuan, mmss, soNhieu, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
+import { dichLoTrinh, dungSoDoLoTrinh, dungToanCanh, loaiBuoc, type BuocVao, type LoTrinhVao } from './soDoLoTrinh';
 
 const o = (id: number, p: Partial<OSoDo> = {}): OSoDo => ({ id, so: null, ten: `Bài ${id}`, phu: '', tenDu: `Bài ${id}`, moTa: '', loai: 'bai', ben: 'trai', trangThai: 'chua', phut: 10, thuTu: id, ...p });
 const ch = (ds: OSoDo[]): ChangSoDo => ({ id: 1, so: 1, nhan: 'Chương 1', ten: 'C', phu: '', moTa: '', o: ds, tong: ds.length, xong: 0, phut: 0, trangThai: 'chua' });
@@ -118,4 +118,34 @@ test('toàn cảnh: nhóm từ API thắng, thiếu thì suy theo slug; quan h�
   assert.deepEqual(t.get('nen-tang')![0].sau, ['react', 'frontend']);
   assert.deepEqual(t.get('ky-nang')![0].truoc, ['git']);
   assert.deepEqual([t.get('nghe')![0].trangThai, t.get('san-pham')![0].trangThai], ['dang', 'xong']);
+});
+
+test('chuSach: gỡ thực thể, thẻ định dạng, Markdown có cặp; giữ <none>, ***, NFC', () => {
+  assert.equal(chuSach('Bài &quot;object storage&quot; &amp; R2 &#8594; CDN'), 'Bài "object storage" & R2 → CDN');
+  assert.equal(chuSach('ảnh <none>, <local1> và <b>đậm</b><br/>hết'), 'ảnh <none>, <local1> và đậm hết');
+  assert.equal(chuSach('Khoá `on:` và **quan trọng**, che *** lọt ở đâu'), 'Khoá on: và quan trọng, che *** lọt ở đâu');
+  assert.equal(chuSach('Tiếng Việt: ế ộ ữ'.normalize('NFD')), 'Tiếng Việt: ế ộ ữ');
+  assert.equal(chuSach(null), '');
+});
+
+test('catTu: cắt ở ranh giới từ, không để dấu treo', () => {
+  assert.equal(catTu('một hai ba bốn năm', 14), 'một hai ba…');
+  assert.equal(catTu('cấu hình tự viết — và nhiều thứ khác', 20), 'cấu hình tự viết…');
+  assert.equal(catTu('ngắn', 14), 'ngắn');
+});
+
+test('tiếng Anh: thời lượng và số nhiều', () => {
+  assert.deepEqual([gioChu(19, 'en'), gioChu(116, 'en'), gioChu(120, 'en'), gioChu(0, 'en'), gioChu(116, 'vi')], ['19 min', '1 h 56 min', '2 h', '', '1 giờ 56 phút']);
+  assert.deepEqual([soNhieu(1, 'step'), soNhieu(2, 'step'), soNhieu(0, 'step')], ['step', 'steps', 'steps']);
+});
+
+test('dichLoTrinh: bản Anh thay chữ, thiếu thì lùi về tiếng Việt; id và hình không đổi', () => {
+  const d = { slug: 'x', title: 'Mạng', titleEn: 'Networking', description: 'Mô tả', stages: [{ stage: 0, stageLabel: 'Nền tảng', stageLabelEn: 'Basics', tenNgan: 'Nền', tenNganEn: 'Base', nodes: [
+    { id: 7, title: 'Địa chỉ IP', titleEn: 'IP addresses', subtitle: 'phụ đề', kind: 'primary', lessons: [{ ten: 'Bài 1', tenEn: 'Lesson 1', href: '/a' }], resources: [{ title: 'Sách', titleEn: 'Book', url: 'u' }] }, { id: 8, title: 'Chưa dịch', subtitle: 'OSI model', kind: 'primary' }] }] };
+  const en = dichLoTrinh(d, 'en') as typeof d; const n = en.stages[0].nodes;
+  assert.deepEqual([en.title, en.description, en.stages[0].stageLabel, en.stages[0].tenNgan], ['Networking', 'Mô tả', 'Basics', 'Base']);
+  assert.deepEqual([n[0].id, n[0].title, n[0].subtitle, n[0].lessons![0].ten, n[0].resources![0].title, n[1].title, n[1].subtitle], [7, 'IP addresses', null, 'Lesson 1', 'Book', 'Chưa dịch', 'OSI model']);
+  assert.equal(dichLoTrinh(d, 'vi').stages[0].nodes[0].title, 'Địa chỉ IP');
+  const h = { 'Nền tảng': { url: 'u.webp', rong: 16, cao: 9 } };
+  assert.equal(dungSoDoLoTrinh(en.stages, new Set(), null, 'en', h).chang[0].anh?.url, 'u.webp', 'hình tra theo nhãn gốc');
 });

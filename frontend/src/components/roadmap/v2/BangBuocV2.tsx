@@ -33,6 +33,7 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
+import { coChuViet } from '@/lib/soDoHoc';
 import { LESSON_KIND, RES_KIND, type Lang, type Strings } from '../roadmapUi';
 import { linkCu, type BoChuMotLoTrinhV2 } from './chuMotLoTrinhV2';
 import s from './motLoTrinhV2.module.css';
@@ -727,7 +728,14 @@ export default function BangBuocV2({
               {dangTai ? (
                 <KhungChoBaiDoc />
               ) : body ? (
-                <BaiDocBuocV2 content={body} />
+                <>
+                  {lang === 'en' && coChuViet(body) && (
+                    <p className="mb-3 text-ct-sm text-ct-text-2">This reading is currently available in Vietnamese only.</p>
+                  )}
+                  <div lang={coChuViet(body) ? 'vi' : lang}>
+                    <BaiDocBuocV2 content={body} />
+                  </div>
+                </>
               ) : (
                 <>
                   {node.description && (

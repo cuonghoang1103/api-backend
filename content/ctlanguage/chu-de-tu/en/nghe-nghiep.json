@@ -26,7 +26,7 @@
     {"chu":"coach","doc":"/kəʊtʃ/","nghia":"huấn luyện viên","loai":"n","cap":"A1","nhom":"Y tế & giáo dục","viDu":"The coach trains the football team.","viDuNghia":"Huấn luyện viên rèn luyện đội bóng đá.","anh":"ai-tu-huan-luyen-vien-bfba"},
     {"chu":"surgeon","doc":"/ˈsɜːdʒən/","nghia":"bác sĩ phẫu thuật","loai":"n","cap":"A1","nhom":"Y tế & giáo dục","viDu":"The surgeon helped save his life.","viDuNghia":"Bác sĩ phẫu thuật đã giúp cứu sống anh ấy.","anh":"health-worker"},
     {"chu":"headmaster","doc":"/ˌhedˈmæstər/","nghia":"hiệu trưởng","loai":"n","cap":"A1","nhom":"Y tế & giáo dục","viDu":"The headmaster welcomes new students.","viDuNghia":"Hiệu trưởng chào đón học sinh mới.","anh":"ai-tu-hieu-truong-2918"},
-    {"chu":"school counselor","nghia":"cố vấn học đường","loai":"n","cap":"B2","capUoc":true,"nhom":"Y tế & giáo dục"},
+    {"chu":"school counselor","nghia":"cố vấn học đường","loai":"n","cap":"B2","capUoc":true,"nhom":"Y tế & giáo dục","anh":"ai-tu-co-van-hoc-duong-1169"},
     {"chu":"paramedic","doc":"/ˌpærəˈmedɪk/","nghia":"nhân viên cấp cứu","loai":"n","cap":"B2","nhom":"Y tế & giáo dục","viDu":"A paramedic arrived within minutes.","viDuNghia":"Một nhân viên cấp cứu đến sau vài phút."},
     {"chu":"physical therapist","nghia":"chuyên viên vật lý trị liệu","loai":"n","cap":"B2","capUoc":true,"nhom":"Y tế & giáo dục"},
     {"chu":"chef","doc":"/ʃef/","nghia":"đầu bếp","loai":"n","cap":"A1","nhom":"Dịch vụ","viDu":"He is a chef in a restaurant.","viDuNghia":"Anh ấy là đầu bếp trong một nhà hàng.","anh":"cook"},

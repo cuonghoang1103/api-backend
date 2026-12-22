@@ -83,7 +83,7 @@
     {"chu":"提问","doc":"tíwèn","nghia":"đặt câu hỏi","loai":"v","cap":"HSK3","nhom":"Hoạt động học tập","viDu":"有问题可以提问。","viDuNghia":"Có thắc mắc thì có thể đặt câu hỏi.","anh":"person-raising-hand"},
     {"chu":"举手","doc":"jǔshǒu","nghia":"giơ tay","loai":"v","cap":"HSK2","nhom":"Hoạt động học tập","viDu":"想回答就举手。","viDuNghia":"Muốn trả lời thì giơ tay.","anh":"person-raising-hand"},
     {"chu":"练习","doc":"liànxí","nghia":"luyện tập","loai":"v","cap":"HSK2","nhom":"Hoạt động học tập","viDu":"每天要练习说汉语。","viDuNghia":"Mỗi ngày phải luyện nói tiếng Trung.","anh":"ai-tu-luyen-tap-5123"},
-    {"chu":"复习","doc":"fùxí","nghia":"ôn tập","loai":"v","cap":"HSK2","nhom":"Hoạt động học tập","viDu":"考试以前要好好复习。","viDuNghia":"Trước kỳ thi phải ôn tập cho tốt."},
+    {"chu":"复习","doc":"fùxí","nghia":"ôn tập","loai":"v","cap":"HSK2","nhom":"Hoạt động học tập","viDu":"考试以前要好好复习。","viDuNghia":"Trước kỳ thi phải ôn tập cho tốt.","anh":"ai-tu-on-tap-0b9b"},
     {"chu":"预习","doc":"yùxí","nghia":"chuẩn bị bài trước","loai":"v","cap":"HSK3","nhom":"Hoạt động học tập","viDu":"老师让我们预习明天的课。","viDuNghia":"Giáo viên bảo chúng tôi chuẩn bị trước bài học ngày mai."},
     {"chu":"朗读","doc":"lǎngdú","nghia":"đọc thành tiếng","loai":"v","cap":"HSK5","nhom":"Hoạt động học tập","viDu":"老师让我们朗读这篇课文。","viDuNghia":"Giáo viên bảo chúng tôi đọc to bài khóa này."},
     {"chu":"听写","doc":"tīngxiě","nghia":"nghe và viết chính tả","loai":"v","cap":"HSK1","nhom":"Hoạt động học tập","viDu":"今天听写。","viDuNghia":"Hôm nay có bài nghe viết."},

@@ -27,7 +27,7 @@
     {"chu":"进步","doc":"jìnbù","nghia":"tiến bộ","loai":"v","cap":"HSK3","nhom":"Điểm số & kết quả","viDu":"你的成绩进步了。","viDuNghia":"kết quả học tập của bạn đã tiến bộ"},
     {"chu":"录取","doc":"lù qǔ","nghia":"nhận vào học","loai":"v","cap":"HSK4","nhom":"Điểm số & kết quả","viDu":"她被北京大学录取了。","viDuNghia":"Cô ấy đã được Đại học Bắc Kinh nhận vào học."},
     {"chu":"落榜","doc":"luòbǎng","nghia":"thi trượt","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Điểm số & kết quả","anh":"ai-tu-thi-truot-8bf3"},
-    {"chu":"复习","doc":"fùxí","nghia":"ôn tập","loai":"v","cap":"HSK2","nhom":"Ôn tập","viDu":"考试以前要好好复习。","viDuNghia":"Trước kỳ thi phải ôn tập cho tốt."},
+    {"chu":"复习","doc":"fùxí","nghia":"ôn tập","loai":"v","cap":"HSK2","nhom":"Ôn tập","viDu":"考试以前要好好复习。","viDuNghia":"Trước kỳ thi phải ôn tập cho tốt.","anh":"ai-tu-on-tap-0b9b"},
     {"chu":"练习","doc":"liànxí","nghia":"luyện tập","loai":"v","cap":"HSK2","nhom":"Ôn tập","viDu":"每天要练习说汉语。","viDuNghia":"Mỗi ngày phải luyện nói tiếng Trung.","anh":"ai-tu-luyen-tap-5123"},
     {"chu":"学习","doc":"xué xí","nghia":"học","loai":"v","cap":"HSK1","nhom":"Ôn tập","viDu":"我学习中文。","viDuNghia":"Tôi học tiếng Trung."},
     {"chu":"预习","doc":"yùxí","nghia":"học trước bài mới","loai":"v","cap":"HSK3","nhom":"Ôn tập","viDu":"老师让我们预习明天的课。","viDuNghia":"Giáo viên bảo chúng tôi chuẩn bị trước bài học ngày mai."},

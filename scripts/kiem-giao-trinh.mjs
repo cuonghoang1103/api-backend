@@ -10,6 +10,7 @@
  *  • ĐỦ HAI THỨ TIẾNG: thiếu bản `en` là ĐỎ; bản `en` cùng khung với bản `vi` (cùng khối, bước, đáp án đúng), không sót chữ Việt,
  *    và đối chiếu với phần tiếng Anh của bài. Chữ do chương trình của bài in ra bằng tiếng Việt thì được dịch, nhưng phải kê
  *    `dichTu: { "dòng tiếng Anh": "dòng gốc" }` — dòng gốc có trong bài và hai dòng mang cùng những con số.
+ *    `dichTu: { "Lan": "Lan" }` — tên người hay tên biến giữ nguyên, đã có người xác nhận không phải quên dịch.
  *  • Chữ lỗi: thẻ thô, `&amp;`, `**`, ký tự thay thế, dấu ngược lẻ.
  */
 import fs from 'node:fs';
@@ -135,7 +136,7 @@ export function kiemBai(d, html, ngon = null) {
   const chuHien = (o, k) => (Array.isArray(o) ? o.flatMap((x) => chuHien(x, k)) : o && typeof o === 'object' ? Object.entries(o).flatMap(([a, v]) => (KHONG_HIEN.has(a) || v === 'duoc' || v === 'hong' ? [] : chuHien(v, a))) : typeof o === 'string' ? [[k, o]] : []);
   for (const [k, s] of chuHien(d)) {
     if (!['lenh', 'hien', 'dong', 'mau', 'ketQua', 't'].includes(k)) for (const x of loiChu(s)) loi.push(`${x} ở ${k}: ${s.slice(0, 80)}`);
-    const lot = ngon === 'en' && k !== 'lenh' ? chuVietLot(s, { ma: ['dong', 'mau', 'ketQua', 't'].includes(k) && s.length > 24 }) : [];
+    const lot = ngon === 'en' && k !== 'lenh' && d.dichTu?.[s.trim()] !== s.trim() ? chuVietLot(s, { ma: ['dong', 'mau', 'ketQua', 't'].includes(k) && s.length > 24 }) : [];
     if (lot.length) loi.push(`chữ Việt không dấu trong bản tiếng Anh, ${k}: ${lot.join(' ')} — "${s.slice(0, 80)}"`);
     if (ngon === 'en' && coDauViet(s)) loi.push(`còn chữ Việt trong bản tiếng Anh, ${k}: ${s.slice(0, 80)}`);
   }
@@ -147,7 +148,7 @@ export function kiemHaiNgon(b, html) {
   for (const n of ['vi', 'en']) {
     if (!b[n]) loi.push(`[${n}] thiếu bản này`); else loi.push(...kiemBai(b[n], html, n).map((x) => `[${n}] ${x}`));
   }
-  for (const x of giongHet(b.vi, b.en, [...KHONG_HIEN])) if (x.nghi && !/^(?:duoc|hong)$/.test(x.chu) && !/\.lenh$/.test(x.duong)) loi.push(`quên dịch ${x.duong}: "${x.chu}"`);
+  for (const x of giongHet(b.vi, b.en, [...KHONG_HIEN])) if (x.nghi && b.en.dichTu?.[x.chu.trim()] !== x.chu.trim() && !/^(?:duoc|hong)$/.test(x.chu) && !/\.lenh$/.test(x.duong)) loi.push(`quên dịch ${x.duong}: "${x.chu}"`);
   if (b.vi && b.en && khung(b.vi) !== khung(b.en)) loi.push('hai thứ tiếng khác khung (số khối, số bước, đáp án đúng hoặc màu)');
   return loi;
 }

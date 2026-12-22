@@ -4209,6 +4209,6091 @@
      }
     ]
    }
+  },
+  "postgresql-0-4-mo-hinh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "PostgreSQL không nằm trong code của bạn. Nó là một chương trình khác, và bạn chỉ gửi cho nó những dòng chữ. Hiểu chuyện này thì lỗi \"quá nhiều kết nối\" tự có lời giải.",
+    "moXe": {
+     "nhan": "Đọc câu lệnh",
+     "tieuDe": "Bạn nói gì, nó tự lo gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "SQL",
+         "mau": [
+          {
+           "v": "",
+           "t": "SELECT "
+          },
+          {
+           "v": "tu",
+           "t": "title"
+          },
+          {
+           "v": "",
+           "t": " FROM "
+          },
+          {
+           "v": "ca",
+           "t": "notes"
+          },
+          {
+           "v": "",
+           "t": " WHERE "
+          },
+          {
+           "v": "gv",
+           "t": "pinned = true"
+          },
+          {
+           "v": "",
+           "t": " ORDER BY "
+          },
+          {
+           "v": "ai",
+           "t": "created_at DESC"
+          },
+          {
+           "v": "",
+           "t": ";"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "title",
+           "nghia": "Cột muốn thấy."
+          },
+          {
+           "v": "gv",
+           "t": "pinned = true",
+           "nghia": "Điều kiện. Bạn không nói phải duyệt thế nào."
+          },
+          {
+           "v": "ai",
+           "t": "created_at DESC",
+           "nghia": "Thứ tự. Quét cả bảng hay dùng index là việc của máy chủ."
+          }
+         ]
+        },
+        {
+         "ten": "jsonb",
+         "mau": [
+          {
+           "v": "",
+           "t": " de9ac9ba-a4e4-4dd0-84cd-2efa8255cd4a | "
+          },
+          {
+           "v": "ca",
+           "t": "2026-08-09"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "3 days"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "2026-08-09",
+           "nghia": "Kiểu ngày thật, cộng trừ được."
+          },
+          {
+           "v": "gv",
+           "t": "3 days",
+           "nghia": "Một khoảng thời gian cũng là một kiểu."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một truy vấn là một chuyến đi",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "App của bạn",
+         "phu": "một tiến trình"
+        },
+        {
+         "id": "p",
+         "ten": "PostgreSQL",
+         "phu": "tiến trình khác"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "gửi chữ",
+         "dong": "SELECT title FROM notes WHERE pinned = true ORDER BY created_at DESC;"
+        },
+        {
+         "tu": "p",
+         "den": "a",
+         "nhan": "trả dòng",
+         "ketQua": "duoc",
+         "dong": "(1 row)"
+        }
+       ],
+       "ketLuan": "Tắt app thì dữ liệu vẫn còn, vì nó nằm trong tệp của PostgreSQL chứ không nằm trong bộ nhớ của app."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Vì sao app giữ sẵn kết nối",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho một truy vấn nhỏ",
+       "moTa": "Đo trong khoá Node.js. Mở kết nối mới tốn hơn chính truy vấn.",
+       "nhom": [
+        {
+         "ten": "một kết nối mới",
+         "ghiChu": "mở rồi mới hỏi",
+         "so": 8
+        },
+        {
+         "ten": "tái sử dụng",
+         "ghiChu": "lấy từ pool",
+         "so": 0.38
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lỗi `too many clients already` nghĩa là gì?",
+      "dapAn": [
+       "Quá nhiều người dùng web",
+       "Hết chỗ cho kết nối mới, mặc định là 100",
+       "Hết đĩa"
+      ],
+      "dung": 1,
+      "vi": "Dùng pool và giới hạn số kết nối của mỗi app."
+     },
+     {
+      "hoi": "Truy vấn chậm. Vì sao thường không cần viết lại SQL?",
+      "dapAn": [
+       "Vì SQL chỉ nói muốn gì, thêm index thì cách làm tự đổi",
+       "Vì PostgreSQL tự sửa SQL",
+       "Vì chậm là bình thường"
+      ],
+      "dung": 0,
+      "vi": "Cùng một câu, cách thực hiện khác."
+     },
+     {
+      "hoi": "Ghép chữ người dùng gõ vào câu SQL thì sao?",
+      "dapAn": [
+       "Không sao",
+       "Người ta gửi được lệnh của họ",
+       "Chỉ chậm"
+      ],
+      "dung": 1,
+      "vi": "Máy chủ nhận một chuỗi chữ và không biết phần nào của ai. Hãy dùng truy vấn có tham số."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "PostgreSQL is not part of your code. It is another program and you only send it text. Understand that and the \"too many connections\" error explains itself.",
+    "moXe": {
+     "nhan": "Read the statement",
+     "tieuDe": "What you say, what it decides",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "SQL",
+         "mau": [
+          {
+           "v": "",
+           "t": "SELECT "
+          },
+          {
+           "v": "tu",
+           "t": "title"
+          },
+          {
+           "v": "",
+           "t": " FROM "
+          },
+          {
+           "v": "ca",
+           "t": "notes"
+          },
+          {
+           "v": "",
+           "t": " WHERE "
+          },
+          {
+           "v": "gv",
+           "t": "pinned = true"
+          },
+          {
+           "v": "",
+           "t": " ORDER BY "
+          },
+          {
+           "v": "ai",
+           "t": "created_at DESC"
+          },
+          {
+           "v": "",
+           "t": ";"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "title",
+           "nghia": "The column you want."
+          },
+          {
+           "v": "gv",
+           "t": "pinned = true",
+           "nghia": "The condition. You never say how to search."
+          },
+          {
+           "v": "ai",
+           "t": "created_at DESC",
+           "nghia": "The order. Scanning the table or using an index is the server's business."
+          }
+         ]
+        },
+        {
+         "ten": "jsonb",
+         "mau": [
+          {
+           "v": "",
+           "t": " de9ac9ba-a4e4-4dd0-84cd-2efa8255cd4a | "
+          },
+          {
+           "v": "ca",
+           "t": "2026-08-09"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "3 days"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "2026-08-09",
+           "nghia": "A real date type you can do arithmetic on."
+          },
+          {
+           "v": "gv",
+           "t": "3 days",
+           "nghia": "A length of time is a type too."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "A query is a round trip",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Your app",
+         "phu": "one process"
+        },
+        {
+         "id": "p",
+         "ten": "PostgreSQL",
+         "phu": "another one"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "sends text",
+         "dong": "SELECT title FROM notes WHERE pinned = true ORDER BY created_at DESC;"
+        },
+        {
+         "tu": "p",
+         "den": "a",
+         "nhan": "rows",
+         "ketQua": "duoc",
+         "dong": "(1 row)"
+        }
+       ],
+       "ketLuan": "Stop the app and the data is still there: it lives in PostgreSQL's files, not in your app's memory."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Why apps keep connections open",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for a tiny query",
+       "moTa": "Measured in the Node.js course. Opening a connection costs more than the query itself.",
+       "nhom": [
+        {
+         "ten": "a fresh connection",
+         "ghiChu": "open, then ask",
+         "so": 8
+        },
+        {
+         "ten": "reused",
+         "ghiChu": "from the pool",
+         "so": 0.38
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `too many clients already` mean?",
+      "dapAn": [
+       "Too many visitors",
+       "No room for another connection, the default is 100",
+       "The disk is full"
+      ],
+      "dung": 1,
+      "vi": "Use a pool and cap the connections of each app."
+     },
+     {
+      "hoi": "A query is slow. Why is rewriting it often unnecessary?",
+      "dapAn": [
+       "SQL only says what you want, so an index changes how it is done",
+       "PostgreSQL fixes your SQL",
+       "Slow is normal"
+      ],
+      "dung": 0,
+      "vi": "Same sentence, different plan."
+     },
+     {
+      "hoi": "What if you glue user input into the SQL text?",
+      "dapAn": [
+       "It is fine",
+       "People can send their own commands",
+       "It is only slow"
+      ],
+      "dung": 1,
+      "vi": "The server gets one piece of text and cannot tell whose part is whose. Use parameters."
+     }
+    ]
+   }
+  },
+  "postgresql-0-5-tu-sql-server-mysql": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn đã biết SQL Server hoặc MySQL. Chín phần mười mang sang dùng được ngay. Bài này chỉ dành cho phần còn lại, chỗ mà câu lệnh quen tay sẽ báo lỗi.",
+    "moXe": {
+     "nhan": "Đọc lỗi",
+     "tieuDe": "Ba thói quen vấp ngay",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "TOP",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  syntax error at or near "
+          },
+          {
+           "v": "gv",
+           "t": "\"3\""
+          },
+          {
+           "v": "",
+           "t": "\nLINE 1: SELECT "
+          },
+          {
+           "v": "ca",
+           "t": "TOP 3"
+          },
+          {
+           "v": "",
+           "t": " sku FROM product;"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "TOP 3",
+           "nghia": "Chỉ có ở SQL Server. Ở đây viết `LIMIT 3` ở cuối câu."
+          },
+          {
+           "v": "gv",
+           "t": "\"3\"",
+           "nghia": "Nó báo ngay sau chỗ nó không hiểu."
+          }
+         ]
+        },
+        {
+         "ten": "BIT",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  operator does not exist: "
+          },
+          {
+           "v": "ca",
+           "t": "boolean = integer"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  No operator matches the given name and argument types. You might need to add explicit type casts."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "boolean = integer",
+           "nghia": "`is_active = 1` là so đúng sai với số. Viết `WHERE is_active` là đủ."
+          },
+          {
+           "v": "ok",
+           "t": "HINT",
+           "nghia": "Gợi ý đi kèm lỗi."
+          }
+         ]
+        },
+        {
+         "ten": "ISNULL",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  function "
+          },
+          {
+           "v": "ca",
+           "t": "isnull(text, unknown)"
+          },
+          {
+           "v": "",
+           "t": " does not exist"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "isnull(text, unknown)",
+           "nghia": "Dùng `COALESCE`. Nó chạy trên cả ba hệ, nên tập luôn thói quen này."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng một câu hỏi, cùng đáp án",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT sku, price * stock AS stock_value FROM product WHERE is_active ORDER BY stock_value DESC;",
+       "ketQua": [
+        [
+         "MAY-05  | 10350000.00"
+        ],
+        [
+         "BALO-04 |  3600000.00"
+        ]
+       ],
+       "nhan": "PostgreSQL",
+       "sac": "ok",
+       "giaiThich": "SQL Server và MySQL viết `WHERE is_active = 1` và ra đúng những con số này."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lọc theo 'ABC' có tìm ra 'abc' không?",
+      "dapAn": [
+       "Có, như SQL Server",
+       "Không, PostgreSQL phân biệt hoa thường",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Dùng `ILIKE` hoặc `lower()`."
+     },
+     {
+      "hoi": "Vì sao `SELECT * FROM \"Order note\"` báo không tồn tại?",
+      "dapAn": [
+       "Sai quyền",
+       "Có ngoặc kép thì phải đúng từng chữ hoa thường",
+       "Tên quá dài"
+      ],
+      "dung": 1,
+      "vi": "Đặt tên chữ thường, nối bằng gạch dưới, khỏi cần ngoặc."
+     },
+     {
+      "hoi": "Tương đương `OUTPUT inserted.id` của SQL Server là gì?",
+      "dapAn": [
+       "`RETURNING id`",
+       "`LAST_INSERT_ID()`",
+       "`GETDATE()`"
+      ],
+      "dung": 0,
+      "vi": "Đặt ở cuối câu INSERT, UPDATE hoặc DELETE."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You already know SQL Server or MySQL. Nine tenths of it carries over. This lesson is about the rest: the habits that will give you an error.",
+    "moXe": {
+     "nhan": "Read the error",
+     "tieuDe": "Three habits that trip you",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "TOP",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  syntax error at or near "
+          },
+          {
+           "v": "gv",
+           "t": "\"3\""
+          },
+          {
+           "v": "",
+           "t": "\nLINE 1: SELECT "
+          },
+          {
+           "v": "ca",
+           "t": "TOP 3"
+          },
+          {
+           "v": "",
+           "t": " sku FROM product;"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "TOP 3",
+           "nghia": "SQL Server only. Here you write `LIMIT 3` at the end."
+          },
+          {
+           "v": "gv",
+           "t": "\"3\"",
+           "nghia": "It points right after the part it did not understand."
+          }
+         ]
+        },
+        {
+         "ten": "BIT",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  operator does not exist: "
+          },
+          {
+           "v": "ca",
+           "t": "boolean = integer"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  No operator matches the given name and argument types. You might need to add explicit type casts."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "boolean = integer",
+           "nghia": "`is_active = 1` compares a boolean with a number. Just write `WHERE is_active`."
+          },
+          {
+           "v": "ok",
+           "t": "HINT",
+           "nghia": "The hint that comes with the error."
+          }
+         ]
+        },
+        {
+         "ten": "ISNULL",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  function "
+          },
+          {
+           "v": "ca",
+           "t": "isnull(text, unknown)"
+          },
+          {
+           "v": "",
+           "t": " does not exist"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "isnull(text, unknown)",
+           "nghia": "Use `COALESCE`. It works in all three systems, so make it your habit."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Same question, same answer",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT sku, price * stock AS stock_value FROM product WHERE is_active ORDER BY stock_value DESC;",
+       "ketQua": [
+        [
+         "MAY-05  | 10350000.00"
+        ],
+        [
+         "BALO-04 |  3600000.00"
+        ]
+       ],
+       "nhan": "PostgreSQL",
+       "sac": "ok",
+       "giaiThich": "SQL Server and MySQL write `WHERE is_active = 1` and get exactly these numbers."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does filtering by 'ABC' find 'abc'?",
+      "dapAn": [
+       "Yes, like SQL Server",
+       "No, PostgreSQL is case-sensitive",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Use `ILIKE` or `lower()`."
+     },
+     {
+      "hoi": "Why does `SELECT * FROM \"Order note\"` say it does not exist?",
+      "dapAn": [
+       "Permissions",
+       "With double quotes the case must match exactly",
+       "The name is too long"
+      ],
+      "dung": 1,
+      "vi": "Name things in lower case with underscores and you never need quotes."
+     },
+     {
+      "hoi": "What replaces `OUTPUT inserted.id` from SQL Server?",
+      "dapAn": [
+       "`RETURNING id`",
+       "`LAST_INSERT_ID()`",
+       "`GETDATE()`"
+      ],
+      "dung": 0,
+      "vi": "Put it at the end of an INSERT, UPDATE or DELETE."
+     }
+    ]
+   }
+  },
+  "postgresql-1-1-mo-hinh-quan-he": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cường đổi tên. Nếu tên anh nằm trong từng ghi chú, bạn phải sửa hàng nghìn dòng. Nếu nó chỉ nằm ở một chỗ, bạn sửa một dòng. Cả mô hình quan hệ bắt đầu từ đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mối nối chỉ là một con số",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Khai báo",
+         "mau": [
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "tu",
+           "t": "user_id"
+          },
+          {
+           "v": "",
+           "t": "  bigint NOT NULL "
+          },
+          {
+           "v": "ca",
+           "t": "REFERENCES"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "users(id)"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "user_id",
+           "nghia": "Ghi chú chỉ giữ số của chủ, không giữ tên."
+          },
+          {
+           "v": "ca",
+           "t": "REFERENCES",
+           "nghia": "Lời hứa: số này phải có thật bên kia."
+          },
+          {
+           "v": "ok",
+           "t": "users(id)",
+           "nghia": "Bảng và cột được trỏ tới."
+          }
+         ]
+        },
+        {
+         "ten": "Ghép lại",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "cuong"
+          },
+          {
+           "v": "",
+           "t": "    | Hoc PostgreSQL | "
+          },
+          {
+           "v": "gv",
+           "t": "t"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "cuong"
+          },
+          {
+           "v": "",
+           "t": "    | Mua ca phe     | f\n mai      | "
+          },
+          {
+           "v": "ok",
+           "t": "Doc tai lieu"
+          },
+          {
+           "v": "",
+           "t": "   | t"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "cuong",
+           "nghia": "Hiện hai lần, nhưng chỉ được lưu một lần trong bảng users."
+          },
+          {
+           "v": "gv",
+           "t": "t",
+           "nghia": "`true`: đã ghim."
+          }
+         ]
+        },
+        {
+         "ten": "Từ chối",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  insert or update on table \"notes\" violates foreign key constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"notes_user_id_fkey\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Key (user_id)=("
+          },
+          {
+           "v": "gv",
+           "t": "999"
+          },
+          {
+           "v": "",
+           "t": ") is not present in table \"users\"."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"notes_user_id_fkey\"",
+           "nghia": "Tên luật bị phạm."
+          },
+          {
+           "v": "gv",
+           "t": "999",
+           "nghia": "User này không có, nên ghi chú không được tạo."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Khoá chính bảo đảm hai điều gì?",
+      "dapAn": [
+       "Không trùng và không trống",
+       "Nhanh và nhỏ",
+       "Tự tăng và là số"
+      ],
+      "dung": 0,
+      "vi": "Nhờ vậy lúc nào cũng chỉ đúng được một dòng."
+     },
+     {
+      "hoi": "Lưu mọi thứ vào một tệp JSON thì thiếu gì trước tiên?",
+      "dapAn": [
+       "Màu sắc",
+       "Hai người ghi cùng lúc là hỏng",
+       "Tên tệp"
+      ],
+      "dung": 1,
+      "vi": "Và muốn hỏi gì cũng phải tự viết vòng lặp."
+     },
+     {
+      "hoi": "Vì sao không gộp hết vào một bảng lớn?",
+      "dapAn": [
+       "Vì PostgreSQL giới hạn số cột",
+       "Vì một thông tin nằm nhiều nơi sẽ có lúc mâu thuẫn",
+       "Vì khó đọc"
+      ],
+      "dung": 1,
+      "vi": "Mỗi sự thật một chỗ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Cuong changes his name. If it is written on every note you edit thousands of rows. If it lives in one place you edit one. The whole relational model starts there.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The link is just a number",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Declaration",
+         "mau": [
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "tu",
+           "t": "user_id"
+          },
+          {
+           "v": "",
+           "t": "  bigint NOT NULL "
+          },
+          {
+           "v": "ca",
+           "t": "REFERENCES"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "users(id)"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "user_id",
+           "nghia": "The note keeps the owner's number, not the name."
+          },
+          {
+           "v": "ca",
+           "t": "REFERENCES",
+           "nghia": "A promise: this number must exist over there."
+          },
+          {
+           "v": "ok",
+           "t": "users(id)",
+           "nghia": "The table and column it points to."
+          }
+         ]
+        },
+        {
+         "ten": "Put together",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "cuong"
+          },
+          {
+           "v": "",
+           "t": "    | Hoc PostgreSQL | "
+          },
+          {
+           "v": "gv",
+           "t": "t"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "cuong"
+          },
+          {
+           "v": "",
+           "t": "    | Mua ca phe     | f\n mai      | "
+          },
+          {
+           "v": "ok",
+           "t": "Doc tai lieu"
+          },
+          {
+           "v": "",
+           "t": "   | t"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "cuong",
+           "nghia": "Shown twice, stored once in the users table."
+          },
+          {
+           "v": "gv",
+           "t": "t",
+           "nghia": "`true`: pinned."
+          }
+         ]
+        },
+        {
+         "ten": "Refused",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  insert or update on table \"notes\" violates foreign key constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"notes_user_id_fkey\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Key (user_id)=("
+          },
+          {
+           "v": "gv",
+           "t": "999"
+          },
+          {
+           "v": "",
+           "t": ") is not present in table \"users\"."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"notes_user_id_fkey\"",
+           "nghia": "The rule that was broken."
+          },
+          {
+           "v": "gv",
+           "t": "999",
+           "nghia": "No such user, so the note is not created."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What two things does a primary key guarantee?",
+      "dapAn": [
+       "Unique and never null",
+       "Fast and small",
+       "Numeric and automatic"
+      ],
+      "dung": 0,
+      "vi": "So you can always point at exactly one row."
+     },
+     {
+      "hoi": "You store everything in one JSON file. What breaks first?",
+      "dapAn": [
+       "The colours",
+       "Two people writing at once corrupt it",
+       "The file name"
+      ],
+      "dung": 1,
+      "vi": "And every question needs a loop you write yourself."
+     },
+     {
+      "hoi": "Why not put it all in one big table?",
+      "dapAn": [
+       "PostgreSQL limits columns",
+       "A fact stored in many places will one day disagree with itself",
+       "It is hard to read"
+      ],
+      "dung": 1,
+      "vi": "One fact, one place."
+     }
+    ]
+   }
+  },
+  "postgresql-2-2-text": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`varchar(255)` nhanh hơn `text`? Không, trong PostgreSQL hai kiểu chạy như nhau. Con số đó chỉ có một tác dụng: từ chối chữ dài hơn.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba kiểu, ba cách cư xử",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "varchar(3)",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  value "
+          },
+          {
+           "v": "ca",
+           "t": "too long"
+          },
+          {
+           "v": "",
+           "t": " for type character varying("
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "too long",
+           "nghia": "Ghi vào cột thì bị từ chối. Tốt: không mất chữ nào."
+          },
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "Giới hạn bạn đặt, tính bằng ký tự."
+          }
+         ]
+        },
+        {
+         "ten": "char(5)",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "char5_bytes"
+          },
+          {
+           "v": "",
+           "t": " | text_bytes\n             "
+          },
+          {
+           "v": "xa",
+           "t": "9"
+          },
+          {
+           "v": "",
+           "t": " |          "
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "9",
+           "nghia": "Chữ hi trong `char(5)` tốn 9 byte: nó bị thêm khoảng trắng cho đủ 5 ký tự."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "Cùng chữ đó trong `text`."
+          }
+         ]
+        },
+        {
+         "ten": "Có dấu",
+         "mau": [
+          {
+           "v": "",
+           "t": " len_chars | len_bytes\n         "
+          },
+          {
+           "v": "ok",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ai",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "4",
+           "nghia": "'café' có 4 ký tự."
+          },
+          {
+           "v": "ai",
+           "t": "5",
+           "nghia": "Mà nặng 5 byte, vì é chiếm hai byte."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ép kiểu thì cắt mà không báo",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT 'abcdef'::varchar(3);",
+       "ketQua": [
+        [
+         "abc"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "cast",
+       "sac": "xa",
+       "giaiThich": "Cột thì từ chối, còn ép kiểu thì lặng lẽ bỏ ba ký tự cuối."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cột nội dung bài viết nên dùng gì?",
+      "dapAn": [
+       "`text`",
+       "`char(500)`",
+       "`varchar(255)`"
+      ],
+      "dung": 0,
+      "vi": "Không có luật độ dài thì đừng bịa ra một con số."
+     },
+     {
+      "hoi": "Khi nào dùng `varchar(n)`?",
+      "dapAn": [
+       "Để chạy nhanh",
+       "Khi độ dài là một luật thật, như mã sản phẩm",
+       "Luôn luôn"
+      ],
+      "dung": 1,
+      "vi": "Cơ sở dữ liệu là chốt chặn cuối cho luật đó."
+     },
+     {
+      "hoi": "Vì sao tránh `char(n)`?",
+      "dapAn": [
+       "Vì nó đệm khoảng trắng và làm bạn bất ngờ khi so sánh",
+       "Vì nó chậm",
+       "Vì nó đã bị bỏ"
+      ],
+      "dung": 0,
+      "vi": "Cả khi muốn đúng n ký tự, `text` kèm CHECK vẫn rõ ràng hơn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Is `varchar(255)` faster than `text`? No. In PostgreSQL they perform the same. The number does one thing only: it refuses longer text.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three types, three manners",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "varchar(3)",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  value "
+          },
+          {
+           "v": "ca",
+           "t": "too long"
+          },
+          {
+           "v": "",
+           "t": " for type character varying("
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "too long",
+           "nghia": "Writing to the column is refused. Good: nothing is lost."
+          },
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "The limit you set, in characters."
+          }
+         ]
+        },
+        {
+         "ten": "char(5)",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "char5_bytes"
+          },
+          {
+           "v": "",
+           "t": " | text_bytes\n             "
+          },
+          {
+           "v": "xa",
+           "t": "9"
+          },
+          {
+           "v": "",
+           "t": " |          "
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "9",
+           "nghia": "The word hi in a `char(5)` takes 9 bytes: spaces are added to reach 5 characters."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "The same word in `text`."
+          }
+         ]
+        },
+        {
+         "ten": "Accents",
+         "mau": [
+          {
+           "v": "",
+           "t": " len_chars | len_bytes\n         "
+          },
+          {
+           "v": "ok",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ai",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "4",
+           "nghia": "'café' has 4 characters."
+          },
+          {
+           "v": "ai",
+           "t": "5",
+           "nghia": "Yet it weighs 5 bytes, because the accented letter takes two."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A cast cuts without telling you",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT 'abcdef'::varchar(3);",
+       "ketQua": [
+        [
+         "abc"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "cast",
+       "sac": "xa",
+       "giaiThich": "The column refuses, while a cast quietly drops the last three characters."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which type for the body of a post?",
+      "dapAn": [
+       "`text`",
+       "`char(500)`",
+       "`varchar(255)`"
+      ],
+      "dung": 0,
+      "vi": "If there is no length rule, do not invent a number."
+     },
+     {
+      "hoi": "When is `varchar(n)` right?",
+      "dapAn": [
+       "For speed",
+       "When the length is a real rule, such as a product code",
+       "Always"
+      ],
+      "dung": 1,
+      "vi": "The database is the last line of defence for that rule."
+     },
+     {
+      "hoi": "Why avoid `char(n)`?",
+      "dapAn": [
+       "It pads with spaces and surprises you when comparing",
+       "It is slow",
+       "It was removed"
+      ],
+      "dung": 0,
+      "vi": "Even when you want exactly n characters, `text` with a CHECK is clearer."
+     }
+    ]
+   }
+  },
+  "postgresql-2-4-uuid-enum-array-jsonb": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bốn kiểu dữ liệu mà nhiều cơ sở dữ liệu khác không có. Dùng đúng thì bớt được cả một bảng. Dùng sai thì sáu tháng sau không ai biết trong đó có gì.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mỗi kiểu một ví dụ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "enum",
+         "mau": [
+          {
+           "v": "",
+           "t": "  2 | "
+          },
+          {
+           "v": "tu",
+           "t": "low"
+          },
+          {
+           "v": "",
+           "t": "\n  3 | "
+          },
+          {
+           "v": "tu",
+           "t": "medium"
+          },
+          {
+           "v": "",
+           "t": "\n  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "high"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  invalid input value for enum mood: "
+          },
+          {
+           "v": "xa",
+           "t": "\"urgent\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "low",
+           "nghia": "Sắp theo thứ tự bạn khai báo, không theo bảng chữ cái."
+          },
+          {
+           "v": "xa",
+           "t": "\"urgent\"",
+           "nghia": "Không có trong danh sách thì không vào được."
+          }
+         ]
+        },
+        {
+         "ten": "array",
+         "mau": [
+          {
+           "v": "",
+           "t": " element_2 | len | contains_30\n        "
+          },
+          {
+           "v": "gv",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "t"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "20",
+           "nghia": "Phần tử số 2. Mảng ở đây đếm từ 1, không từ 0."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "Độ dài."
+          },
+          {
+           "v": "ok",
+           "t": "t",
+           "nghia": "Có chứa số 30."
+          }
+         ]
+        },
+        {
+         "ten": "jsonb",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "tu",
+           "t": "\"db\""
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "t"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "Cuong",
+           "nghia": "`->>` lấy ra dạng chữ."
+          },
+          {
+           "v": "tu",
+           "t": "\"db\"",
+           "nghia": "`->` lấy ra vẫn là JSON, nên còn dấu ngoặc kép."
+          },
+          {
+           "v": "ok",
+           "t": "t",
+           "nghia": "`@>`: khối này có chứa khối kia."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trạng thái nào cũng có thể thêm bớt mỗi tháng. Dùng enum không?",
+      "dapAn": [
+       "Có",
+       "Không, dùng một bảng tra cứu",
+       "Dùng jsonb"
+      ],
+      "dung": 1,
+      "vi": "Bỏ một giá trị ra khỏi enum rất khó."
+     },
+     {
+      "hoi": "Trường nào cũng có và hay dùng để lọc thì để đâu?",
+      "dapAn": [
+       "Trong jsonb",
+       "Thành một cột riêng",
+       "Trong mảng"
+      ],
+      "dung": 1,
+      "vi": "Cột thì có kiểu, có NOT NULL, có khoá ngoại. Khối jsonb không có gì cả."
+     },
+     {
+      "hoi": "Khi nào chọn uuid thay cho bigint?",
+      "dapAn": [
+       "Luôn luôn",
+       "Khi id lộ ra ngoài hoặc được sinh ở nhiều nơi",
+       "Khi bảng nhỏ"
+      ],
+      "dung": 1,
+      "vi": "Đổi lại nó to hơn và index kém gọn hơn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Four types many databases do not have. Use them well and you save a whole table. Use them badly and six months later nobody knows what is inside.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One example each",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "enum",
+         "mau": [
+          {
+           "v": "",
+           "t": "  2 | "
+          },
+          {
+           "v": "tu",
+           "t": "low"
+          },
+          {
+           "v": "",
+           "t": "\n  3 | "
+          },
+          {
+           "v": "tu",
+           "t": "medium"
+          },
+          {
+           "v": "",
+           "t": "\n  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "high"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  invalid input value for enum mood: "
+          },
+          {
+           "v": "xa",
+           "t": "\"urgent\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "low",
+           "nghia": "Sorted in the order you declared, not alphabetically."
+          },
+          {
+           "v": "xa",
+           "t": "\"urgent\"",
+           "nghia": "Not on the list, so it cannot get in."
+          }
+         ]
+        },
+        {
+         "ten": "array",
+         "mau": [
+          {
+           "v": "",
+           "t": " element_2 | len | contains_30\n        "
+          },
+          {
+           "v": "gv",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "t"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "20",
+           "nghia": "Element 2. Arrays here count from 1, not 0."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "The length."
+          },
+          {
+           "v": "ok",
+           "t": "t",
+           "nghia": "It does contain 30."
+          }
+         ]
+        },
+        {
+         "ten": "jsonb",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "tu",
+           "t": "\"db\""
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "t"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "Cuong",
+           "nghia": "`->>` gives you text."
+          },
+          {
+           "v": "tu",
+           "t": "\"db\"",
+           "nghia": "`->` gives you JSON, so the quotes stay."
+          },
+          {
+           "v": "ok",
+           "t": "t",
+           "nghia": "`@>`: this one contains that one."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A list of states changes every month. Use an enum?",
+      "dapAn": [
+       "Yes",
+       "No, use a lookup table",
+       "Use jsonb"
+      ],
+      "dung": 1,
+      "vi": "Removing a value from an enum is hard."
+     },
+     {
+      "hoi": "A field is always present and you filter by it. Where does it go?",
+      "dapAn": [
+       "Inside jsonb",
+       "Its own column",
+       "In an array"
+      ],
+      "dung": 1,
+      "vi": "A column has a type, NOT NULL and foreign keys. A jsonb blob has none."
+     },
+     {
+      "hoi": "When is uuid better than bigint?",
+      "dapAn": [
+       "Always",
+       "When ids are public or created in several places",
+       "For small tables"
+      ],
+      "dung": 1,
+      "vi": "In return it is larger and the index is less compact."
+     }
+    ]
+   }
+  },
+  "postgresql-3-1-khoa-chinh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lấy email làm khoá chính nghe rất hợp lý: không trùng, không trống. Cho tới ngày người ta đổi email, và mọi bảng đang trỏ tới phải sửa theo.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai lời hứa của khoá chính",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không trùng",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  duplicate key value violates unique constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"tag_pkey\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Key ("
+          },
+          {
+           "v": "tu",
+           "t": "slug"
+          },
+          {
+           "v": "",
+           "t": ")=("
+          },
+          {
+           "v": "gv",
+           "t": "sql"
+          },
+          {
+           "v": "",
+           "t": ") already exists."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"tag_pkey\"",
+           "nghia": "Tên index mà PostgreSQL tự tạo cùng khoá chính."
+          },
+          {
+           "v": "gv",
+           "t": "sql",
+           "nghia": "Giá trị đã có người dùng."
+          }
+         ]
+        },
+        {
+         "ten": "Không trống",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  null value in column "
+          },
+          {
+           "v": "tu",
+           "t": "\"slug\""
+          },
+          {
+           "v": "",
+           "t": " of relation \"tag\" violates "
+          },
+          {
+           "v": "ca",
+           "t": "not-null constraint"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"slug\"",
+           "nghia": "Cột bị thiếu."
+          },
+          {
+           "v": "ca",
+           "t": "not-null constraint",
+           "nghia": "Bạn không hề viết NOT NULL. `PRIMARY KEY` đã bao gồm nó."
+          }
+         ]
+        },
+        {
+         "ten": "Khoá ghép",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  duplicate key value violates unique constraint \"note_tag_pkey\"\nDETAIL:  Key ("
+          },
+          {
+           "v": "ca",
+           "t": "note_id, tag_slug"
+          },
+          {
+           "v": "",
+           "t": ")=("
+          },
+          {
+           "v": "gv",
+           "t": "1, sql"
+          },
+          {
+           "v": "",
+           "t": ") already exists."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "note_id, tag_slug",
+           "nghia": "Hai cột cùng làm nên một khoá."
+          },
+          {
+           "v": "gv",
+           "t": "1, sql",
+           "nghia": "Cặp này đã có. Từng cột riêng thì được lặp thoải mái."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bảng nối ghi chú và thẻ nên có khoá chính là gì?",
+      "dapAn": [
+       "Một id tự tăng",
+       "Cặp hai cột id",
+       "Không cần"
+      ],
+      "dung": 1,
+      "vi": "Nó chặn luôn việc gắn một thẻ hai lần."
+     },
+     {
+      "hoi": "Mặc định cho bảng users, products là gì?",
+      "dapAn": [
+       "`bigint GENERATED ALWAYS AS IDENTITY`",
+       "Email",
+       "Tên"
+      ],
+      "dung": 0,
+      "vi": "Không mang ý nghĩa gì nên không bao giờ phải đổi."
+     },
+     {
+      "hoi": "Vậy email không trùng thì bảo đảm bằng gì?",
+      "dapAn": [
+       "Kiểm trong app",
+       "Ràng buộc UNIQUE",
+       "Không cần"
+      ],
+      "dung": 1,
+      "vi": "Kiểm trong app thì hai yêu cầu cùng lúc vẫn lọt."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Using the email as a primary key sounds perfect: unique, never empty. Until the day somebody changes their email and every table pointing at it has to follow.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two promises of a primary key",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Unique",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  duplicate key value violates unique constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"tag_pkey\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Key ("
+          },
+          {
+           "v": "tu",
+           "t": "slug"
+          },
+          {
+           "v": "",
+           "t": ")=("
+          },
+          {
+           "v": "gv",
+           "t": "sql"
+          },
+          {
+           "v": "",
+           "t": ") already exists."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"tag_pkey\"",
+           "nghia": "The index PostgreSQL creates along with the key."
+          },
+          {
+           "v": "gv",
+           "t": "sql",
+           "nghia": "The value somebody already has."
+          }
+         ]
+        },
+        {
+         "ten": "Not null",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  null value in column "
+          },
+          {
+           "v": "tu",
+           "t": "\"slug\""
+          },
+          {
+           "v": "",
+           "t": " of relation \"tag\" violates "
+          },
+          {
+           "v": "ca",
+           "t": "not-null constraint"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"slug\"",
+           "nghia": "The missing column."
+          },
+          {
+           "v": "ca",
+           "t": "not-null constraint",
+           "nghia": "You never wrote NOT NULL. `PRIMARY KEY` includes it."
+          }
+         ]
+        },
+        {
+         "ten": "Composite",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  duplicate key value violates unique constraint \"note_tag_pkey\"\nDETAIL:  Key ("
+          },
+          {
+           "v": "ca",
+           "t": "note_id, tag_slug"
+          },
+          {
+           "v": "",
+           "t": ")=("
+          },
+          {
+           "v": "gv",
+           "t": "1, sql"
+          },
+          {
+           "v": "",
+           "t": ") already exists."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "note_id, tag_slug",
+           "nghia": "Two columns together make one key."
+          },
+          {
+           "v": "gv",
+           "t": "1, sql",
+           "nghia": "This pair exists. Each column alone may repeat freely."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What should be the primary key of a table linking notes and tags?",
+      "dapAn": [
+       "An automatic id",
+       "The pair of id columns",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "It also stops the same tag being added twice."
+     },
+     {
+      "hoi": "What is the default for tables like users or products?",
+      "dapAn": [
+       "`bigint GENERATED ALWAYS AS IDENTITY`",
+       "The email",
+       "The name"
+      ],
+      "dung": 0,
+      "vi": "It carries no meaning, so it never has to change."
+     },
+     {
+      "hoi": "Then what keeps emails unique?",
+      "dapAn": [
+       "A check in the app",
+       "A UNIQUE constraint",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "A check in the app still lets two simultaneous requests through."
+     }
+    ]
+   }
+  },
+  "postgresql-3-3-rang-buoc-cot": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Giá âm, giảm 150%, sản phẩm không có giá. Bạn có thể kiểm trong app, trong script, trong công cụ nhập dữ liệu. Hoặc ghi luật một lần, ngay trên cột.",
+    "moXe": {
+     "nhan": "Đọc lỗi",
+     "tieuDe": "Bốn dòng xấu, bốn lần từ chối",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "UNIQUE",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  duplicate key value violates unique constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"product_sku_key\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Key (sku)=("
+          },
+          {
+           "v": "gv",
+           "t": "A1"
+          },
+          {
+           "v": "",
+           "t": ") already exists."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"product_sku_key\"",
+           "nghia": "Bảng, cột, loại luật, tất cả nằm trong cái tên."
+          },
+          {
+           "v": "gv",
+           "t": "A1",
+           "nghia": "Mã đã có."
+          }
+         ]
+        },
+        {
+         "ten": "CHECK",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation \"product\" violates check constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"product_discount_pct_check\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"product_discount_pct_check\"",
+           "nghia": "Phần trăm giảm phải từ 0 tới 100."
+          }
+         ]
+        },
+        {
+         "ten": "Cột tự tính",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot insert a non-DEFAULT value into column "
+          },
+          {
+           "v": "tu",
+           "t": "\"final_price\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Column \"final_price\" is a "
+          },
+          {
+           "v": "ca",
+           "t": "generated column"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"final_price\"",
+           "nghia": "Giá sau giảm, do cơ sở dữ liệu tính."
+          },
+          {
+           "v": "ca",
+           "t": "generated column",
+           "nghia": "Không ai ghi tay được nên nó không bao giờ sai."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai dòng, cột tự điền",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "INSERT INTO product (sku, name, price, discount_pct) VALUES ('A1','Keyboard',100,10);\nINSERT INTO product (sku, name, price)               VALUES ('A2','Mouse',49.99);",
+       "ketQua": [
+        [
+         "A1  | Keyboard | 100.00 |           10 |       90.00"
+        ],
+        [
+         "A2  | Mouse    |  49.99 |            0 |       49.99"
+        ]
+       ],
+       "nhan": "DEFAULT",
+       "sac": "ok",
+       "giaiThich": "Dòng thứ hai không nói gì tới giảm giá: mặc định 0. Giá cuối tự ra 90.00 và 49.99."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đã kiểm trong app rồi, có cần CHECK không?",
+      "dapAn": [
+       "Không",
+       "Cần, vì còn migration, script và người gõ psql",
+       "Chỉ khi app cũ"
+      ],
+      "dung": 1,
+      "vi": "App báo lỗi cho đẹp, còn cơ sở dữ liệu mới là chốt cuối."
+     },
+     {
+      "hoi": "Một sinh viên không được ghi danh cùng một khoá hai lần. Dùng gì?",
+      "dapAn": [
+       "`UNIQUE (student_id)`",
+       "`UNIQUE (student_id, course_id)`",
+       "`CHECK`"
+      ],
+      "dung": 1,
+      "vi": "Từng cột được lặp, chỉ cặp là không."
+     },
+     {
+      "hoi": "Vì sao nên tự đặt tên cho ràng buộc?",
+      "dapAn": [
+       "Cho đẹp",
+       "Để đọc lỗi là hiểu và để ORM gọi đúng tên",
+       "Bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "Đặt tên rồi thì mọi nơi phải dùng đúng tên đó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A negative price, 150% off, a product with no price. You can check in the app, in the script, in the import tool. Or write the rule once, on the column.",
+    "moXe": {
+     "nhan": "Read the error",
+     "tieuDe": "Four bad rows, four refusals",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "UNIQUE",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  duplicate key value violates unique constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"product_sku_key\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Key (sku)=("
+          },
+          {
+           "v": "gv",
+           "t": "A1"
+          },
+          {
+           "v": "",
+           "t": ") already exists."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"product_sku_key\"",
+           "nghia": "Table, column and kind of rule, all in the name."
+          },
+          {
+           "v": "gv",
+           "t": "A1",
+           "nghia": "The code already exists."
+          }
+         ]
+        },
+        {
+         "ten": "CHECK",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation \"product\" violates check constraint "
+          },
+          {
+           "v": "ca",
+           "t": "\"product_discount_pct_check\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"product_discount_pct_check\"",
+           "nghia": "The discount must be between 0 and 100."
+          }
+         ]
+        },
+        {
+         "ten": "Generated",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot insert a non-DEFAULT value into column "
+          },
+          {
+           "v": "tu",
+           "t": "\"final_price\""
+          },
+          {
+           "v": "",
+           "t": "\nDETAIL:  Column \"final_price\" is a "
+          },
+          {
+           "v": "ca",
+           "t": "generated column"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"final_price\"",
+           "nghia": "The price after discount, worked out by the database."
+          },
+          {
+           "v": "ca",
+           "t": "generated column",
+           "nghia": "Nobody can write it by hand, so it is never wrong."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Two rows, columns filling themselves",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "INSERT INTO product (sku, name, price, discount_pct) VALUES ('A1','Keyboard',100,10);\nINSERT INTO product (sku, name, price)               VALUES ('A2','Mouse',49.99);",
+       "ketQua": [
+        [
+         "A1  | Keyboard | 100.00 |           10 |       90.00"
+        ],
+        [
+         "A2  | Mouse    |  49.99 |            0 |       49.99"
+        ]
+       ],
+       "nhan": "DEFAULT",
+       "sac": "ok",
+       "giaiThich": "The second row never mentions a discount: it defaults to 0. The final prices work out to 90.00 and 49.99."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The app already checks. Do you still need CHECK?",
+      "dapAn": [
+       "No",
+       "Yes: there are migrations, scripts and people in psql",
+       "Only for old apps"
+      ],
+      "dung": 1,
+      "vi": "The app gives nice messages. The database is the last guard."
+     },
+     {
+      "hoi": "A student must not enrol in the same course twice. What do you use?",
+      "dapAn": [
+       "`UNIQUE (student_id)`",
+       "`UNIQUE (student_id, course_id)`",
+       "`CHECK`"
+      ],
+      "dung": 1,
+      "vi": "Each column may repeat, only the pair may not."
+     },
+     {
+      "hoi": "Why name a constraint yourself?",
+      "dapAn": [
+       "It looks nice",
+       "So errors are readable and the ORM can refer to it",
+       "It is required"
+      ],
+      "dung": 1,
+      "vi": "Once named, everything must use that exact name."
+     }
+    ]
+   }
+  },
+  "postgresql-3-4-alter-chuan-hoa": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng một khách mà ở hai thành phố. Không ai gõ sai cả, chỉ là thông tin đó được lưu ở hai dòng và người ta sửa một dòng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một người, hai thành phố",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chưa tách",
+         "mau": [
+          {
+           "v": "",
+           "t": "        1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "         | "
+          },
+          {
+           "v": "ok",
+           "t": "Saigon"
+          },
+          {
+           "v": "",
+           "t": "        | Keyboard | 100.00\n        2 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "         | "
+          },
+          {
+           "v": "xa",
+           "t": "Hanoi"
+          },
+          {
+           "v": "",
+           "t": "         | Mouse    |  50.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Saigon",
+           "nghia": "Đơn vừa được sửa."
+          },
+          {
+           "v": "xa",
+           "t": "Hanoi",
+           "nghia": "Đơn bị quên. Giờ hỏi \"Cường ở đâu\" thì có hai câu trả lời."
+          }
+         ]
+        },
+        {
+         "ten": "Đã tách",
+         "mau": [
+          {
+           "v": "",
+           "t": "  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "Saigon"
+          },
+          {
+           "v": "",
+           "t": " | Keyboard | 100.00\n  2 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "Saigon"
+          },
+          {
+           "v": "",
+           "t": " | Mouse    |  50.00\n  3 | Lan   | Danang | Monitor  | 300.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Saigon",
+           "nghia": "Sửa đúng một dòng trong bảng customer, cả hai đơn cùng thấy."
+          },
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Đơn hàng chỉ giữ số của khách."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Thêm cột bắt buộc vào bảng đang chạy",
+     "gioiThieu": "Bốn lệnh trên một bảng đã có hai dòng. Chỉ lệnh đầu bị từ chối: hai dòng cũ không có số điện thoại.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "Bạn",
+         "phu": "ALTER TABLE"
+        },
+        {
+         "id": "t",
+         "ten": "contact",
+         "phu": "2 dòng"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "NOT NULL",
+         "ketQua": "hong",
+         "dong": "ERROR:  column \"phone\" of relation \"contact\" contains null values"
+        },
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "cho trống",
+         "ketQua": "duoc",
+         "dong": "ALTER TABLE contact ADD COLUMN email text;"
+        },
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "DEFAULT",
+         "ketQua": "duoc",
+         "dong": "ALTER TABLE contact ADD COLUMN status text NOT NULL DEFAULT 'active';"
+        },
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "siết lại",
+         "ketQua": "duoc",
+         "dong": "ALTER TABLE contact ALTER COLUMN name SET NOT NULL;"
+        }
+       ],
+       "ketLuan": "Ba bước cho mọi cột bắt buộc: thêm vào nhưng cho trống, điền dữ liệu, rồi mới đặt NOT NULL."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dấu hiệu nào cho biết cần tách bảng?",
+      "dapAn": [
+       "Bảng dài",
+       "Bạn đang chép cùng một giá trị vào nhiều dòng",
+       "Có nhiều index"
+      ],
+      "dung": 1,
+      "vi": "Giá trị đó thuộc về một bảng riêng."
+     },
+     {
+      "hoi": "Giá lúc mua có nên lưu lại trong đơn hàng không?",
+      "dapAn": [
+       "Không, đó là lặp dữ liệu",
+       "Có, giá lúc mua là một sự thật khác với giá hôm nay",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Chuẩn hoá là mỗi sự thật một chỗ, không phải mỗi con số một chỗ."
+     },
+     {
+      "hoi": "Lệnh ALTER nào gần như tức thì dù bảng rất lớn?",
+      "dapAn": [
+       "Đổi kiểu cột",
+       "Thêm cột cho phép trống",
+       "Không lệnh nào"
+      ],
+      "dung": 1,
+      "vi": "Nó chỉ ghi vào phần mô tả bảng, không đụng tới từng dòng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One customer living in two cities. Nobody mistyped. The city was stored in two rows and someone updated one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One person, two cities",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Before",
+         "mau": [
+          {
+           "v": "",
+           "t": "        1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "         | "
+          },
+          {
+           "v": "ok",
+           "t": "Saigon"
+          },
+          {
+           "v": "",
+           "t": "        | Keyboard | 100.00\n        2 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "         | "
+          },
+          {
+           "v": "xa",
+           "t": "Hanoi"
+          },
+          {
+           "v": "",
+           "t": "         | Mouse    |  50.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Saigon",
+           "nghia": "The order that was updated."
+          },
+          {
+           "v": "xa",
+           "t": "Hanoi",
+           "nghia": "The one that was forgotten. Ask where Cuong lives and you get two answers."
+          }
+         ]
+        },
+        {
+         "ten": "After",
+         "mau": [
+          {
+           "v": "",
+           "t": "  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "Saigon"
+          },
+          {
+           "v": "",
+           "t": " | Keyboard | 100.00\n  2 | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "Saigon"
+          },
+          {
+           "v": "",
+           "t": " | Mouse    |  50.00\n  3 | Lan   | Danang | Monitor  | 300.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Saigon",
+           "nghia": "One row changed in customer, and both orders see it."
+          },
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Orders only keep the customer number."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Adding a required column to a live table",
+     "gioiThieu": "Four statements on a table that already has two rows. Only the first is refused: the old rows have no phone number.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "You",
+         "phu": "ALTER TABLE"
+        },
+        {
+         "id": "t",
+         "ten": "contact",
+         "phu": "2 rows"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "NOT NULL",
+         "ketQua": "hong",
+         "dong": "ERROR:  column \"phone\" of relation \"contact\" contains null values"
+        },
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "allow null",
+         "ketQua": "duoc",
+         "dong": "ALTER TABLE contact ADD COLUMN email text;"
+        },
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "DEFAULT",
+         "ketQua": "duoc",
+         "dong": "ALTER TABLE contact ADD COLUMN status text NOT NULL DEFAULT 'active';"
+        },
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "tighten",
+         "ketQua": "duoc",
+         "dong": "ALTER TABLE contact ALTER COLUMN name SET NOT NULL;"
+        }
+       ],
+       "ketLuan": "Three steps for any required column: add it as nullable, fill it in, then set NOT NULL."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What tells you a table should be split?",
+      "dapAn": [
+       "It is long",
+       "You are copying the same value into many rows",
+       "It has many indexes"
+      ],
+      "dung": 1,
+      "vi": "That value belongs in its own table."
+     },
+     {
+      "hoi": "Should an order keep the price at the time of purchase?",
+      "dapAn": [
+       "No, that is duplication",
+       "Yes, it is a different fact from today's price",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Normalising means one place per fact, not one place per number."
+     },
+     {
+      "hoi": "Which ALTER is almost instant even on a huge table?",
+      "dapAn": [
+       "Changing a column type",
+       "Adding a nullable column",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "It only updates the table description, not every row."
+     }
+    ]
+   }
+  },
+  "postgresql-4-3-order-limit-distinct": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trang 2 hiện lại một bài đã thấy ở trang 1. Không phải lỗi hiển thị. Bạn chưa nói cho cơ sở dữ liệu biết hai bài trùng giờ thì ai đứng trước.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mới nhất của từng người",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "DISTINCT ON",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  | "
+          },
+          {
+           "v": "ok",
+           "t": "Backup strategy"
+          },
+          {
+           "v": "",
+           "t": "   | "
+          },
+          {
+           "v": "gv",
+           "t": "2026-04-02"
+          },
+          {
+           "v": "",
+           "t": "\n Lan    | "
+          },
+          {
+           "v": "ok",
+           "t": "JSONB in practice"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "2026-03-05"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "   | "
+          },
+          {
+           "v": "ok",
+           "t": "Quick draft"
+          },
+          {
+           "v": "",
+           "t": "       | "
+          },
+          {
+           "v": "gv",
+           "t": "2026-04-10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Mỗi tác giả đúng một dòng."
+          },
+          {
+           "v": "ok",
+           "t": "Backup strategy",
+           "nghia": "Dòng đầu tiên của nhóm, theo thứ tự bạn đặt."
+          },
+          {
+           "v": "gv",
+           "t": "2026-04-02",
+           "nghia": "Vì sắp giảm dần theo ngày, dòng đầu là dòng mới nhất."
+          }
+         ]
+        },
+        {
+         "ten": "DISTINCT",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "date"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "ops"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "sql"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "xa",
+           "t": "4 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "sql",
+           "nghia": "Bốn ghi chú sql gộp thành một dòng."
+          },
+          {
+           "v": "xa",
+           "t": "4 rows",
+           "nghia": "Ba thẻ và một dòng trống: không có thẻ cũng tính là một giá trị."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Sắp theo hai khoá",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT title, author, views FROM note ORDER BY author ASC, views DESC;",
+       "ketQua": [
+        [
+         "Intro to SQL         | Cuong  |   120"
+        ],
+        [
+         "Indexes deep dive    | Cuong  |    90"
+        ],
+        [
+         "Backup strategy      | Cuong  |    12"
+        ],
+        [
+         "Timezones done right | Lan    |    45"
+        ]
+       ],
+       "nhan": "ORDER BY",
+       "giaiThich": "Theo tên trước. Cùng tên thì mới so lượt xem."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`LIMIT 3` mà không có ORDER BY thì ra ba dòng nào?",
+      "dapAn": [
+       "Ba dòng chèn đầu tiên",
+       "Ba dòng bất kỳ",
+       "Ba dòng mới nhất"
+      ],
+      "dung": 1,
+      "vi": "Hôm nay đúng, ngày mai có thể khác."
+     },
+     {
+      "hoi": "Làm sao để phân trang không bị lặp dòng?",
+      "dapAn": [
+       "Tăng LIMIT",
+       "Thêm id vào cuối ORDER BY",
+       "Dùng DISTINCT"
+      ],
+      "dung": 1,
+      "vi": "Khoá cuối không trùng thì thứ tự luôn xác định."
+     },
+     {
+      "hoi": "Vì sao OFFSET lớn thì chậm?",
+      "dapAn": [
+       "Vì phải đọc rồi vứt hết các dòng trước đó",
+       "Vì mạng chậm",
+       "Vì phải sắp hai lần"
+      ],
+      "dung": 0,
+      "vi": "Danh sách cuộn sâu thì hỏi \"sau dòng này\" thay cho \"bỏ qua bao nhiêu dòng\"."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Page 2 shows a post you already saw on page 1. It is not a display bug. You never told the database who goes first when two posts share a time.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The latest from each person",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "DISTINCT ON",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  | "
+          },
+          {
+           "v": "ok",
+           "t": "Backup strategy"
+          },
+          {
+           "v": "",
+           "t": "   | "
+          },
+          {
+           "v": "gv",
+           "t": "2026-04-02"
+          },
+          {
+           "v": "",
+           "t": "\n Lan    | "
+          },
+          {
+           "v": "ok",
+           "t": "JSONB in practice"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "2026-03-05"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "   | "
+          },
+          {
+           "v": "ok",
+           "t": "Quick draft"
+          },
+          {
+           "v": "",
+           "t": "       | "
+          },
+          {
+           "v": "gv",
+           "t": "2026-04-10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Exactly one row per author."
+          },
+          {
+           "v": "ok",
+           "t": "Backup strategy",
+           "nghia": "The first row of the group, in the order you set."
+          },
+          {
+           "v": "gv",
+           "t": "2026-04-02",
+           "nghia": "Sorted by date descending, so first means latest."
+          }
+         ]
+        },
+        {
+         "ten": "DISTINCT",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "date"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "ops"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "sql"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "xa",
+           "t": "4 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "sql",
+           "nghia": "Four sql notes collapse into one row."
+          },
+          {
+           "v": "xa",
+           "t": "4 rows",
+           "nghia": "Three tags and one empty row: having no tag counts as a value too."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Sort by two keys",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT title, author, views FROM note ORDER BY author ASC, views DESC;",
+       "ketQua": [
+        [
+         "Intro to SQL         | Cuong  |   120"
+        ],
+        [
+         "Indexes deep dive    | Cuong  |    90"
+        ],
+        [
+         "Backup strategy      | Cuong  |    12"
+        ],
+        [
+         "Timezones done right | Lan    |    45"
+        ]
+       ],
+       "nhan": "ORDER BY",
+       "giaiThich": "By name first. Views only decide between rows with the same name."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`LIMIT 3` without ORDER BY gives which three rows?",
+      "dapAn": [
+       "The first three inserted",
+       "Any three",
+       "The three newest"
+      ],
+      "dung": 1,
+      "vi": "Right today, different tomorrow."
+     },
+     {
+      "hoi": "How do you stop pages repeating rows?",
+      "dapAn": [
+       "Raise LIMIT",
+       "Add id at the end of ORDER BY",
+       "Use DISTINCT"
+      ],
+      "dung": 1,
+      "vi": "A unique last key makes the order fixed."
+     },
+     {
+      "hoi": "Why is a large OFFSET slow?",
+      "dapAn": [
+       "Every earlier row is read and thrown away",
+       "The network",
+       "It sorts twice"
+      ],
+      "dung": 0,
+      "vi": "For deep scrolling ask for \"after this row\" instead of \"skip this many\"."
+     }
+    ],
+    "dichTu": {
+     "Lan    |": "Lan    |"
+    }
+   }
+  },
+  "postgresql-5-1-inner-join": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bảng ghi chú chỉ có số của tác giả, bảng người dùng mới có tên. JOIN đặt hai bảng cạnh nhau và ghép những dòng khớp số. Ai không khớp thì biến mất.",
+    "moXe": {
+     "nhan": "Đọc câu lệnh",
+     "tieuDe": "Đọc một câu JOIN",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "JOIN",
+         "mau": [
+          {
+           "v": "",
+           "t": "SELECT "
+          },
+          {
+           "v": "gv",
+           "t": "n.title"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "gv",
+           "t": "u.name"
+          },
+          {
+           "v": "",
+           "t": " AS author, n.tag\nFROM "
+          },
+          {
+           "v": "tu",
+           "t": "note n"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "JOIN"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "app_user u"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "ON u.id = n.user_id"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "note n",
+           "nghia": "Bảng, kèm tên gọi tắt dùng trong cả câu."
+          },
+          {
+           "v": "ok",
+           "t": "ON u.id = n.user_id",
+           "nghia": "Luật ghép: số của người bằng số ghi trên ghi chú."
+          },
+          {
+           "v": "gv",
+           "t": "n.title",
+           "nghia": "Lấy cột nào từ bảng nào, nói rõ ra."
+          }
+         ]
+        },
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "",
+           "t": " Intro to SQL | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  | sql\n Indexes      | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  | sql\n Timezones    | Lan    | date\n Backup       | Minh   | ops\n("
+          },
+          {
+           "v": "xa",
+           "t": "4 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Hai ghi chú, nên tên hiện hai lần."
+          },
+          {
+           "v": "xa",
+           "t": "4 rows",
+           "nghia": "Có năm ghi chú. Cái thứ năm không có tác giả nên không vào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Điều kiện ON viết sai thành lúc nào cũng đúng thì sao?",
+      "dapAn": [
+       "Không có dòng nào",
+       "Mỗi dòng ghép với mọi dòng",
+       "Báo lỗi luôn"
+      ],
+      "dung": 1,
+      "vi": "Hai bảng nhỏ cũng ra số dòng khổng lồ."
+     },
+     {
+      "hoi": "Vì sao không ghép theo tên người?",
+      "dapAn": [
+       "Vì tên dài",
+       "Vì hai người trùng tên làm dòng nhân đôi",
+       "Vì chữ không so được"
+      ],
+      "dung": 1,
+      "vi": "Ghép theo khoá, đừng ghép theo thứ có thể trùng."
+     },
+     {
+      "hoi": "Muốn thấy cả người chưa viết ghi chú nào?",
+      "dapAn": [
+       "INNER JOIN",
+       "LEFT JOIN",
+       "DISTINCT"
+      ],
+      "dung": 1,
+      "vi": "Bài 5.2 nói đúng chuyện này."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The notes table only holds the author's number, the users table holds the name. JOIN lays them side by side and pairs the rows whose numbers match. Anyone without a match disappears.",
+    "moXe": {
+     "nhan": "Read the statement",
+     "tieuDe": "Reading a JOIN",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "JOIN",
+         "mau": [
+          {
+           "v": "",
+           "t": "SELECT "
+          },
+          {
+           "v": "gv",
+           "t": "n.title"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "gv",
+           "t": "u.name"
+          },
+          {
+           "v": "",
+           "t": " AS author, n.tag\nFROM "
+          },
+          {
+           "v": "tu",
+           "t": "note n"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "JOIN"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "app_user u"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "ON u.id = n.user_id"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "note n",
+           "nghia": "The table and a short name for the rest of the query."
+          },
+          {
+           "v": "ok",
+           "t": "ON u.id = n.user_id",
+           "nghia": "The matching rule: the person's id equals the one on the note."
+          },
+          {
+           "v": "gv",
+           "t": "n.title",
+           "nghia": "Which column from which table, spelled out."
+          }
+         ]
+        },
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "",
+           "t": " Intro to SQL | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  | sql\n Indexes      | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  | sql\n Timezones    | Lan    | date\n Backup       | Minh   | ops\n("
+          },
+          {
+           "v": "xa",
+           "t": "4 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Two notes, so the name shows twice."
+          },
+          {
+           "v": "xa",
+           "t": "4 rows",
+           "nghia": "There are five notes. The fifth has no author, so it is left out."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What if the ON condition is always true by mistake?",
+      "dapAn": [
+       "No rows",
+       "Every row pairs with every row",
+       "Always an error"
+      ],
+      "dung": 1,
+      "vi": "Even two small tables give a huge result."
+     },
+     {
+      "hoi": "Why not join on the person's name?",
+      "dapAn": [
+       "Names are long",
+       "Two people with the same name double the rows",
+       "Text cannot be compared"
+      ],
+      "dung": 1,
+      "vi": "Join on keys, never on something that may repeat."
+     },
+     {
+      "hoi": "You also want people without any notes?",
+      "dapAn": [
+       "INNER JOIN",
+       "LEFT JOIN",
+       "DISTINCT"
+      ],
+      "dung": 1,
+      "vi": "Lesson 5.2 is about exactly that."
+     }
+    ]
+   }
+  },
+  "postgresql-5-3-multi-self-join": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Lan bình luận trên bài của Cường.\" Một câu, hai con người, cùng nằm trong một bảng users. Vậy phải ghép bảng đó hai lần, mỗi lần một vai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một bảng, hai vai",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Câu lệnh",
+         "mau": [
+          {
+           "v": "",
+           "t": "JOIN note n      ON n.id = c.note_id\nJOIN app_user "
+          },
+          {
+           "v": "tu",
+           "t": "au"
+          },
+          {
+           "v": "",
+           "t": " ON "
+          },
+          {
+           "v": "tu",
+           "t": "au"
+          },
+          {
+           "v": "",
+           "t": ".id = "
+          },
+          {
+           "v": "ca",
+           "t": "n.user_id"
+          },
+          {
+           "v": "",
+           "t": "\nJOIN app_user "
+          },
+          {
+           "v": "ok",
+           "t": "cu"
+          },
+          {
+           "v": "",
+           "t": " ON "
+          },
+          {
+           "v": "ok",
+           "t": "cu"
+          },
+          {
+           "v": "",
+           "t": ".id = "
+          },
+          {
+           "v": "ca",
+           "t": "c.user_id"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "au",
+           "nghia": "Người viết ghi chú."
+          },
+          {
+           "v": "ok",
+           "t": "cu",
+           "nghia": "Người viết bình luận. Cùng bảng, khác tên gọi."
+          },
+          {
+           "v": "ca",
+           "t": "n.user_id",
+           "nghia": "Chỗ khác nhau duy nhất: lấy số của ai."
+          }
+         ]
+        },
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "",
+           "t": " Great intro! | Intro to SQL | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "       | "
+          },
+          {
+           "v": "ok",
+           "t": "Lan"
+          },
+          {
+           "v": "",
+           "t": "\n Thanks       | Intro to SQL | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "       | "
+          },
+          {
+           "v": "ok",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "\n Very clear   | Timezones    | Lan         | "
+          },
+          {
+           "v": "ok",
+           "t": "Cuong"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Chủ ghi chú."
+          },
+          {
+           "v": "ok",
+           "t": "Lan",
+           "nghia": "Người bình luận."
+          }
+         ]
+        },
+        {
+         "ten": "Tự ghép mình",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "    |\n Bob      | "
+          },
+          {
+           "v": "ok",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "\n Carol    | "
+          },
+          {
+           "v": "ok",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "\n Dave     | Bob"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Alice",
+           "nghia": "Sếp cao nhất, không có quản lý. LEFT JOIN giữ cô lại."
+          },
+          {
+           "v": "ok",
+           "t": "Alice",
+           "nghia": "Cùng một dòng, lần này trong vai quản lý."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Ghép cùng một bảng hai lần mà quên đặt tên gọi thì sao?",
+      "dapAn": [
+       "Chạy bình thường",
+       "Báo lỗi, vì không biết bạn nói bản nào",
+       "Lấy bản đầu"
+      ],
+      "dung": 1,
+      "vi": "Đặt tên theo vai: tác giả, người bình luận."
+     },
+     {
+      "hoi": "Dùng INNER JOIN để ghép nhân viên với quản lý thì mất ai?",
+      "dapAn": [
+       "Nhân viên mới",
+       "Người đứng đầu",
+       "Không ai"
+      ],
+      "dung": 1,
+      "vi": "Người đó không có quản lý để ghép."
+     },
+     {
+      "hoi": "Ghép nhiều bảng có luôn chậm không?",
+      "dapAn": [
+       "Có, mỗi bảng thêm một phần",
+       "Không, có index trên khoá thì rất nhanh",
+       "Chỉ nhanh khi dưới ba bảng"
+      ],
+      "dung": 1,
+      "vi": "Đo bằng EXPLAIN trước khi gộp bảng để tránh JOIN."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Lan commented on Cuong's post.\" One sentence, two people, both in the same users table. So you join that table twice, once per role.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One table, two roles",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The query",
+         "mau": [
+          {
+           "v": "",
+           "t": "JOIN note n      ON n.id = c.note_id\nJOIN app_user "
+          },
+          {
+           "v": "tu",
+           "t": "au"
+          },
+          {
+           "v": "",
+           "t": " ON "
+          },
+          {
+           "v": "tu",
+           "t": "au"
+          },
+          {
+           "v": "",
+           "t": ".id = "
+          },
+          {
+           "v": "ca",
+           "t": "n.user_id"
+          },
+          {
+           "v": "",
+           "t": "\nJOIN app_user "
+          },
+          {
+           "v": "ok",
+           "t": "cu"
+          },
+          {
+           "v": "",
+           "t": " ON "
+          },
+          {
+           "v": "ok",
+           "t": "cu"
+          },
+          {
+           "v": "",
+           "t": ".id = "
+          },
+          {
+           "v": "ca",
+           "t": "c.user_id"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "au",
+           "nghia": "The one who wrote the note."
+          },
+          {
+           "v": "ok",
+           "t": "cu",
+           "nghia": "The one who commented. Same table, another name."
+          },
+          {
+           "v": "ca",
+           "t": "n.user_id",
+           "nghia": "The only difference: whose number you follow."
+          }
+         ]
+        },
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "",
+           "t": " Great intro! | Intro to SQL | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "       | "
+          },
+          {
+           "v": "ok",
+           "t": "Lan"
+          },
+          {
+           "v": "",
+           "t": "\n Thanks       | Intro to SQL | "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "       | "
+          },
+          {
+           "v": "ok",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "\n Very clear   | Timezones    | Lan         | "
+          },
+          {
+           "v": "ok",
+           "t": "Cuong"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Owner of the note."
+          },
+          {
+           "v": "ok",
+           "t": "Lan",
+           "nghia": "The commenter."
+          }
+         ]
+        },
+        {
+         "ten": "Self-join",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "    |\n Bob      | "
+          },
+          {
+           "v": "ok",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "\n Carol    | "
+          },
+          {
+           "v": "ok",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "\n Dave     | Bob"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Alice",
+           "nghia": "The top boss with no manager. LEFT JOIN keeps her."
+          },
+          {
+           "v": "ok",
+           "t": "Alice",
+           "nghia": "The same row, this time as the manager."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You join a table twice and forget the aliases. What happens?",
+      "dapAn": [
+       "It works",
+       "An error, it cannot tell which one you mean",
+       "It uses the first"
+      ],
+      "dung": 1,
+      "vi": "Name them by role: author, commenter."
+     },
+     {
+      "hoi": "INNER JOIN employees with managers. Who goes missing?",
+      "dapAn": [
+       "New staff",
+       "The person at the top",
+       "Nobody"
+      ],
+      "dung": 1,
+      "vi": "There is no manager to match."
+     },
+     {
+      "hoi": "Are many joins always slow?",
+      "dapAn": [
+       "Yes, each table adds up",
+       "No, with indexes on the keys it is fast",
+       "Only under three tables"
+      ],
+      "dung": 1,
+      "vi": "Measure with EXPLAIN before you flatten tables to avoid joins."
+     }
+    ],
+    "dichTu": {
+     "cu": "cu",
+     "Lan": "Lan"
+    }
+   }
+  },
+  "postgresql-5-4-cross-join-traps": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Báo cáo doanh thu bỗng gấp ba. Phép cộng không sai, chỉ là mỗi đơn được cộng ba lần. Bài này cho thấy dòng thừa từ đâu ra.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Dòng nhân lên, người biến mất",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Nhân dòng",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "Intro to SQL"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "tu",
+           "t": "Great intro!"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "xa",
+           "t": "Intro to SQL"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "tu",
+           "t": "Thanks"
+          },
+          {
+           "v": "",
+           "t": "\n Timezones    | Very clear\n("
+          },
+          {
+           "v": "gv",
+           "t": "3 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Intro to SQL",
+           "nghia": "Một ghi chú, hai bình luận, nên hiện hai lần. Cộng lượt xem lúc này là cộng đôi."
+          },
+          {
+           "v": "gv",
+           "t": "3 rows",
+           "nghia": "Ba bình luận, không phải ba ghi chú."
+          }
+         ]
+        },
+        {
+         "ten": "WHERE",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | Intro to SQL\n Cuong | Indexes\n("
+          },
+          {
+           "v": "xa",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2 rows",
+           "nghia": "LEFT JOIN rồi `WHERE n.tag = 'sql'`: Lan, Minh, Ngọc biến mất."
+          }
+         ]
+        },
+        {
+         "ten": "ON",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | Intro to SQL\n Cuong | Indexes\n Lan   |\n Minh  |\n "
+          },
+          {
+           "v": "ok",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "  |\n("
+          },
+          {
+           "v": "ok",
+           "t": "5 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Ngoc",
+           "nghia": "Cùng điều kiện, chuyển vào `ON`: ai cũng còn, chỉ là ô bên phải trống."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba cỡ nhân hai màu",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT size, color FROM sz CROSS JOIN col ORDER BY size, color;",
+       "ketQua": [
+        [
+         "L    | Blue"
+        ],
+        [
+         "L    | Red"
+        ],
+        [
+         "M    | Blue"
+        ],
+        [
+         "M    | Red"
+        ],
+        [
+         "S    | Blue"
+        ],
+        [
+         "S    | Red"
+        ]
+       ],
+       "nhan": "CROSS JOIN",
+       "giaiThich": "Sáu dòng, đúng ý muốn. Cũng phép nhân đó với hai bảng 100.000 dòng là 10 tỉ dòng."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Con số trong báo cáo to bất thường. Kiểm gì trước?",
+      "dapAn": [
+       "Công thức SUM",
+       "Số dòng sau khi JOIN, bỏ hết hàm tổng hợp ra",
+       "Kiểu dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "Nhìn các dòng thô là thấy ngay dòng nào bị lặp."
+     },
+     {
+      "hoi": "Điều kiện của bảng bên phải trong LEFT JOIN đặt ở đâu?",
+      "dapAn": [
+       "WHERE",
+       "ON",
+       "HAVING"
+      ],
+      "dung": 1,
+      "vi": "Đặt trong WHERE là biến nó thành INNER JOIN."
+     },
+     {
+      "hoi": "Khi nào CROSS JOIN là đúng?",
+      "dapAn": [
+       "Không bao giờ",
+       "Khi cần mọi tổ hợp, như mỗi ngày với mỗi sản phẩm",
+       "Khi thiếu khoá"
+      ],
+      "dung": 1,
+      "vi": "Viết rõ CROSS JOIN để người đọc sau biết bạn cố ý."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The revenue report suddenly triples. The sum is right, but every order was added three times. This lesson shows where extra rows come from.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Rows multiply, people vanish",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Fan-out",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "Intro to SQL"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "tu",
+           "t": "Great intro!"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "xa",
+           "t": "Intro to SQL"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "tu",
+           "t": "Thanks"
+          },
+          {
+           "v": "",
+           "t": "\n Timezones    | Very clear\n("
+          },
+          {
+           "v": "gv",
+           "t": "3 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Intro to SQL",
+           "nghia": "One note, two comments, so it appears twice. Add up views now and you count them twice."
+          },
+          {
+           "v": "gv",
+           "t": "3 rows",
+           "nghia": "Three comments, not three notes."
+          }
+         ]
+        },
+        {
+         "ten": "WHERE",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | Intro to SQL\n Cuong | Indexes\n("
+          },
+          {
+           "v": "xa",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2 rows",
+           "nghia": "LEFT JOIN with `WHERE n.tag = 'sql'`: Lan, Minh and Ngoc vanish."
+          }
+         ]
+        },
+        {
+         "ten": "ON",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | Intro to SQL\n Cuong | Indexes\n Lan   |\n Minh  |\n "
+          },
+          {
+           "v": "ok",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "  |\n("
+          },
+          {
+           "v": "ok",
+           "t": "5 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Ngoc",
+           "nghia": "Same condition moved into `ON`: everyone stays, with an empty right side."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three sizes times two colours",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "SELECT size, color FROM sz CROSS JOIN col ORDER BY size, color;",
+       "ketQua": [
+        [
+         "L    | Blue"
+        ],
+        [
+         "L    | Red"
+        ],
+        [
+         "M    | Blue"
+        ],
+        [
+         "M    | Red"
+        ],
+        [
+         "S    | Blue"
+        ],
+        [
+         "S    | Red"
+        ]
+       ],
+       "nhan": "CROSS JOIN",
+       "giaiThich": "Six rows, just what we wanted. The same multiplication on two tables of 100,000 rows is 10 billion."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A number in a report is far too big. What do you check first?",
+      "dapAn": [
+       "The SUM",
+       "The row count after the JOIN, with every aggregate removed",
+       "The data type"
+      ],
+      "dung": 1,
+      "vi": "Look at the raw rows and the repeats are obvious."
+     },
+     {
+      "hoi": "In a LEFT JOIN, where does a condition on the right table go?",
+      "dapAn": [
+       "WHERE",
+       "ON",
+       "HAVING"
+      ],
+      "dung": 1,
+      "vi": "In WHERE it turns into an INNER JOIN."
+     },
+     {
+      "hoi": "When is CROSS JOIN right?",
+      "dapAn": [
+       "Never",
+       "When you want every combination, such as each day with each product",
+       "When there is no key"
+      ],
+      "dung": 1,
+      "vi": "Write CROSS JOIN explicitly so readers know it is on purpose."
+     }
+    ]
+   }
+  },
+  "postgresql-6-1-ham-tong-hop": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bảy ghi chú, `count(*)` nói 7, `count(views)` nói 6. Cả hai đều đúng. Khác nhau ở một ô trống, và ô trống đó cũng làm trung bình thay đổi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bảy dòng thành một dòng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "count(*)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "count(views)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "xa",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "count(DISTINCT user_id)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "avg(views)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "ok",
+           "t": "59.5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7",
+           "nghia": "`count(*)`: đếm dòng, trống hay không đều tính."
+          },
+          {
+           "v": "xa",
+           "t": "6",
+           "nghia": "`count(views)`: chỉ đếm ô có giá trị."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "`count(DISTINCT user_id)`: số người khác nhau."
+          },
+          {
+           "v": "ok",
+           "t": "59.5",
+           "nghia": "357 chia 6, không phải chia 7. Ô trống không được tính."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn coi ô trống là 0 khi tính trung bình?",
+      "dapAn": [
+       "`avg(views)`",
+       "`avg(coalesce(views,0))`",
+       "`sum(views)`"
+      ],
+      "dung": 1,
+      "vi": "Hai con số trả lời hai câu hỏi khác nhau. Chọn cho đúng."
+     },
+     {
+      "hoi": "Không có dòng nào khớp thì `sum` trả gì?",
+      "dapAn": [
+       "0",
+       "NULL",
+       "Lỗi"
+      ],
+      "dung": 1,
+      "vi": "Chỉ `count` trả 0. Vì vậy hay thấy `COALESCE(SUM(x), 0)`."
+     },
+     {
+      "hoi": "\"Bao nhiêu người đã viết bài\" dùng gì?",
+      "dapAn": [
+       "`count(*)`",
+       "`count(user_id)`",
+       "`count(DISTINCT user_id)`"
+      ],
+      "dung": 2,
+      "vi": "Hai cái đầu đếm bài, không đếm người."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Seven notes. `count(*)` says 7, `count(views)` says 6. Both are right. The difference is one empty cell, and that cell changes the average too.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Seven rows become one",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "count(*)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "count(views)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "xa",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "count(DISTINCT user_id)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "avg(views)"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "ok",
+           "t": "59.5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7",
+           "nghia": "`count(*)`: counts rows, empty or not."
+          },
+          {
+           "v": "xa",
+           "t": "6",
+           "nghia": "`count(views)`: only cells with a value."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "`count(DISTINCT user_id)`: different people."
+          },
+          {
+           "v": "ok",
+           "t": "59.5",
+           "nghia": "357 divided by 6, not 7. The empty cell is left out."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You want empty cells to count as 0 in the average?",
+      "dapAn": [
+       "`avg(views)`",
+       "`avg(coalesce(views,0))`",
+       "`sum(views)`"
+      ],
+      "dung": 1,
+      "vi": "The two numbers answer different questions. Pick the right one."
+     },
+     {
+      "hoi": "No rows match. What does `sum` return?",
+      "dapAn": [
+       "0",
+       "NULL",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Only `count` gives 0. That is why you see `COALESCE(SUM(x), 0)` so often."
+     },
+     {
+      "hoi": "\"How many people have posted\" needs which one?",
+      "dapAn": [
+       "`count(*)`",
+       "`count(user_id)`",
+       "`count(DISTINCT user_id)`"
+      ],
+      "dung": 2,
+      "vi": "The first two count posts, not people."
+     }
+    ]
+   }
+  },
+  "postgresql-6-2-group-by": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"column must appear in the GROUP BY clause\". Ai học SQL cũng gặp dòng này. Cách sửa dễ nhất thường là cách sai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mỗi nhóm một dòng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lỗi",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  column "
+          },
+          {
+           "v": "tu",
+           "t": "\"note.views\""
+          },
+          {
+           "v": "",
+           "t": " must appear in the "
+          },
+          {
+           "v": "ca",
+           "t": "GROUP BY clause"
+          },
+          {
+           "v": "",
+           "t": " or be used in an "
+          },
+          {
+           "v": "ok",
+           "t": "aggregate function"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"note.views\"",
+           "nghia": "Một thẻ có nhiều ghi chú, mỗi cái một số lượt xem. Lấy số nào?"
+          },
+          {
+           "v": "ca",
+           "t": "GROUP BY clause",
+           "nghia": "Thêm vào đây thì hết lỗi, nhưng nhóm bị chẻ nhỏ: câu hỏi đã đổi."
+          },
+          {
+           "v": "ok",
+           "t": "aggregate function",
+           "nghia": "Thường đây mới là ý bạn: tổng, lớn nhất, trung bình."
+          }
+         ]
+        },
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  |     "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ok",
+           "t": "210"
+          },
+          {
+           "v": "",
+           "t": "\n Lan    |     2 |         105\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "   |     2 |          42"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "Một dòng đại diện cho cả nhóm."
+          },
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "Số ghi chú trong nhóm."
+          },
+          {
+           "v": "ok",
+           "t": "210",
+           "nghia": "Tổng lượt xem của riêng nhóm đó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cắt cùng dữ liệu theo thẻ",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Lượt xem trung bình mỗi thẻ",
+       "moTa": "Cùng một bảng, chỉ đổi cột sau GROUP BY.",
+       "nhom": [
+        {
+         "ten": "sql",
+         "ghiChu": "4 ghi chú",
+         "so": 75.0
+        },
+        {
+         "ten": "date",
+         "ghiChu": "1 ghi chú",
+         "so": 45.0
+        },
+        {
+         "ten": "ops",
+         "ghiChu": "2 ghi chú",
+         "so": 12.0
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`GROUP BY city, tag` cho bao nhiêu dòng?",
+      "dapAn": [
+       "Bằng số thành phố",
+       "Mỗi cặp thành phố và thẻ có thật một dòng",
+       "Bằng số ghi chú"
+      ],
+      "dung": 1,
+      "vi": "Cặp không có ghi chú nào thì không hiện."
+     },
+     {
+      "hoi": "Ghi chú không có thẻ thì vào nhóm nào?",
+      "dapAn": [
+       "Bị bỏ",
+       "Một nhóm NULL riêng",
+       "Nhóm đầu"
+      ],
+      "dung": 1,
+      "vi": "GROUP BY gom mọi NULL vào chung một nhóm."
+     },
+     {
+      "hoi": "Gom theo tên người có an toàn không?",
+      "dapAn": [
+       "An toàn",
+       "Không, hai người trùng tên bị gộp làm một",
+       "Chỉ chậm"
+      ],
+      "dung": 1,
+      "vi": "Gom theo id, rồi hiện tên kèm theo."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"column must appear in the GROUP BY clause\". Everybody who learns SQL meets this line. The easiest fix is usually the wrong one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One row per group",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The error",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  column "
+          },
+          {
+           "v": "tu",
+           "t": "\"note.views\""
+          },
+          {
+           "v": "",
+           "t": " must appear in the "
+          },
+          {
+           "v": "ca",
+           "t": "GROUP BY clause"
+          },
+          {
+           "v": "",
+           "t": " or be used in an "
+          },
+          {
+           "v": "ok",
+           "t": "aggregate function"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"note.views\"",
+           "nghia": "One tag has many notes, each with its own views. Which one?"
+          },
+          {
+           "v": "ca",
+           "t": "GROUP BY clause",
+           "nghia": "Add it here and the error goes, but the groups split: you changed the question."
+          },
+          {
+           "v": "ok",
+           "t": "aggregate function",
+           "nghia": "Usually what you meant: a sum, a maximum, an average."
+          }
+         ]
+        },
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": "  |     "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "ok",
+           "t": "210"
+          },
+          {
+           "v": "",
+           "t": "\n Lan    |     2 |         105\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "   |     2 |          42"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Cuong",
+           "nghia": "One row stands for the whole group."
+          },
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "Notes in the group."
+          },
+          {
+           "v": "ok",
+           "t": "210",
+           "nghia": "Total views of that group alone."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Slice the same data by tag",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Average views per tag",
+       "moTa": "The same table, with a different column after GROUP BY.",
+       "nhom": [
+        {
+         "ten": "sql",
+         "ghiChu": "4 notes",
+         "so": 75.0
+        },
+        {
+         "ten": "date",
+         "ghiChu": "1 note",
+         "so": 45.0
+        },
+        {
+         "ten": "ops",
+         "ghiChu": "2 notes",
+         "so": 12.0
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How many rows does `GROUP BY city, tag` give?",
+      "dapAn": [
+       "One per city",
+       "One per city and tag pair that exists",
+       "One per note"
+      ],
+      "dung": 1,
+      "vi": "Pairs without any note do not show up."
+     },
+     {
+      "hoi": "Which group do notes without a tag join?",
+      "dapAn": [
+       "They are dropped",
+       "Their own NULL group",
+       "The first group"
+      ],
+      "dung": 1,
+      "vi": "GROUP BY puts all NULLs together."
+     },
+     {
+      "hoi": "Is it safe to group by a person's name?",
+      "dapAn": [
+       "Yes",
+       "No, two people with the same name merge",
+       "It is only slow"
+      ],
+      "dung": 1,
+      "vi": "Group by id and show the name with it."
+     }
+    ],
+    "dichTu": {
+     "Lan    |     2 |         105": "Lan    |     2 |         105"
+    }
+   }
+  },
+  "postgresql-6-3-having-filter": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lọc trước khi gom hay sau khi gom? Đặt nhầm chỗ thì báo lỗi, hoặc tệ hơn, ra một con số sai mà trông vẫn hợp lý.",
+    "moXe": {
+     "nhan": "Đọc câu lệnh",
+     "tieuDe": "Hai bộ lọc, hai thời điểm",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "WHERE + HAVING",
+         "mau": [
+          {
+           "v": "",
+           "t": "WHERE "
+          },
+          {
+           "v": "tu",
+           "t": "views IS NOT NULL"
+          },
+          {
+           "v": "",
+           "t": "\nGROUP BY "
+          },
+          {
+           "v": "ca",
+           "t": "tag"
+          },
+          {
+           "v": "",
+           "t": "\nHAVING "
+          },
+          {
+           "v": "ok",
+           "t": "sum(views) > 50"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "views IS NOT NULL",
+           "nghia": "Bỏ từng dòng, trước khi gom."
+          },
+          {
+           "v": "ca",
+           "t": "tag",
+           "nghia": "Gom những gì còn lại."
+          },
+          {
+           "v": "ok",
+           "t": "sum(views) > 50",
+           "nghia": "Bỏ cả nhóm, sau khi đã cộng xong."
+          }
+         ]
+        },
+        {
+         "ten": "FILTER",
+         "mau": [
+          {
+           "v": "",
+           "t": " total | sql_notes | pinned_notes | sql_views\n     "
+          },
+          {
+           "v": "gv",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "tu",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |            "
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "300"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7",
+           "nghia": "Mọi ghi chú."
+          },
+          {
+           "v": "tu",
+           "t": "4",
+           "nghia": "`FILTER (WHERE tag='sql')`: chỉ những ghi chú sql."
+          },
+          {
+           "v": "ca",
+           "t": "2",
+           "nghia": "Đã ghim."
+          },
+          {
+           "v": "ok",
+           "t": "300",
+           "nghia": "Lượt xem của riêng sql. Bốn con số, một lần đọc bảng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đường đi của các dòng",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "note",
+         "phu": "7 dòng"
+        },
+        {
+         "id": "w",
+         "ten": "WHERE",
+         "phu": "lọc dòng"
+        },
+        {
+         "id": "g",
+         "ten": "GROUP BY",
+         "phu": "gom"
+        },
+        {
+         "id": "h",
+         "ten": "HAVING",
+         "phu": "lọc nhóm"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "w",
+         "nhan": "đọc",
+         "dong": "FROM note"
+        },
+        {
+         "tu": "w",
+         "den": "g",
+         "nhan": "còn lại",
+         "dong": "GROUP BY tag"
+        },
+        {
+         "tu": "g",
+         "den": "h",
+         "nhan": "ba nhóm",
+         "ketQua": "duoc",
+         "dong": "HAVING sum(views) > 50"
+        }
+       ],
+       "ketLuan": "WHERE chạy lúc chưa có nhóm nào, nên nó không thể biết tổng là bao nhiêu."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tác giả có từ 3 ghi chú trở lên, điều kiện đặt ở đâu?",
+      "dapAn": [
+       "WHERE",
+       "HAVING",
+       "ORDER BY"
+      ],
+      "dung": 1,
+      "vi": "Số ghi chú chỉ có sau khi gom."
+     },
+     {
+      "hoi": "Chỉ tính ghi chú năm nay, điều kiện đặt ở đâu?",
+      "dapAn": [
+       "WHERE",
+       "HAVING",
+       "Đâu cũng được"
+      ],
+      "dung": 0,
+      "vi": "Bỏ dòng sớm thì đỡ phải gom thừa."
+     },
+     {
+      "hoi": "Trang quản trị cần tổng user, số admin, số đang hoạt động. Mấy truy vấn?",
+      "dapAn": [
+       "Ba",
+       "Một, dùng FILTER",
+       "Sáu"
+      ],
+      "dung": 1,
+      "vi": "Nhanh hơn, và ba con số cùng thuộc một thời điểm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Filter before grouping or after? Put it in the wrong place and you get an error or, worse, a wrong number that looks reasonable.",
+    "moXe": {
+     "nhan": "Read the statement",
+     "tieuDe": "Two filters, two moments",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "WHERE + HAVING",
+         "mau": [
+          {
+           "v": "",
+           "t": "WHERE "
+          },
+          {
+           "v": "tu",
+           "t": "views IS NOT NULL"
+          },
+          {
+           "v": "",
+           "t": "\nGROUP BY "
+          },
+          {
+           "v": "ca",
+           "t": "tag"
+          },
+          {
+           "v": "",
+           "t": "\nHAVING "
+          },
+          {
+           "v": "ok",
+           "t": "sum(views) > 50"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "views IS NOT NULL",
+           "nghia": "Drops single rows, before grouping."
+          },
+          {
+           "v": "ca",
+           "t": "tag",
+           "nghia": "Groups what is left."
+          },
+          {
+           "v": "ok",
+           "t": "sum(views) > 50",
+           "nghia": "Drops whole groups, after the sums are done."
+          }
+         ]
+        },
+        {
+         "ten": "FILTER",
+         "mau": [
+          {
+           "v": "",
+           "t": " total | sql_notes | pinned_notes | sql_views\n     "
+          },
+          {
+           "v": "gv",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "tu",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |            "
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "300"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7",
+           "nghia": "All notes."
+          },
+          {
+           "v": "tu",
+           "t": "4",
+           "nghia": "`FILTER (WHERE tag='sql')`: only the sql notes."
+          },
+          {
+           "v": "ca",
+           "t": "2",
+           "nghia": "The pinned ones."
+          },
+          {
+           "v": "ok",
+           "t": "300",
+           "nghia": "Views for sql alone. Four numbers, one pass over the table."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Where the rows go",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "note",
+         "phu": "7 rows"
+        },
+        {
+         "id": "w",
+         "ten": "WHERE",
+         "phu": "rows"
+        },
+        {
+         "id": "g",
+         "ten": "GROUP BY",
+         "phu": "groups"
+        },
+        {
+         "id": "h",
+         "ten": "HAVING",
+         "phu": "drops groups"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "w",
+         "nhan": "read",
+         "dong": "FROM note"
+        },
+        {
+         "tu": "w",
+         "den": "g",
+         "nhan": "the rest",
+         "dong": "GROUP BY tag"
+        },
+        {
+         "tu": "g",
+         "den": "h",
+         "nhan": "3 groups",
+         "ketQua": "duoc",
+         "dong": "HAVING sum(views) > 50"
+        }
+       ],
+       "ketLuan": "WHERE runs before any group exists, so it cannot know a total."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Authors with at least 3 notes: where does the condition go?",
+      "dapAn": [
+       "WHERE",
+       "HAVING",
+       "ORDER BY"
+      ],
+      "dung": 1,
+      "vi": "The count only exists after grouping."
+     },
+     {
+      "hoi": "Count only this year's notes: where does the condition go?",
+      "dapAn": [
+       "WHERE",
+       "HAVING",
+       "Either"
+      ],
+      "dung": 0,
+      "vi": "Drop rows early and there is less to group."
+     },
+     {
+      "hoi": "A dashboard needs total users, admins and active users. How many queries?",
+      "dapAn": [
+       "Three",
+       "One, using FILTER",
+       "Six"
+      ],
+      "dung": 1,
+      "vi": "Faster, and all three numbers belong to the same moment."
+     }
+    ]
+   }
+  },
+  "postgresql-6-4-tong-hop-tren-join": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Cường có 3 ghi chú, Minh không có trong danh sách.\" Con số 3 đúng, nhưng do tình cờ. Còn Minh thì có hai ghi chú.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng câu hỏi, hai câu trả lời",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Sai",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " |           "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |           "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "xa",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "Đang đếm bình luận, không đếm ghi chú."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "Lan có hai ghi chú, nhưng chỉ một cái có bình luận."
+          },
+          {
+           "v": "xa",
+           "t": "2 rows",
+           "nghia": "Minh không ai bình luận nên rơi mất."
+          }
+         ]
+        },
+        {
+         "ten": "Đúng",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong |     "
+          },
+          {
+           "v": "ok",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |     "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "  |     "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2",
+           "nghia": "`count(DISTINCT n.id)`: mỗi ghi chú tính một lần."
+          },
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "`count(c.id)` bỏ qua ô trống nên ra 0."
+          },
+          {
+           "v": "tu",
+           "t": "Minh",
+           "nghia": "LEFT JOIN đưa anh trở lại."
+          }
+         ]
+        },
+        {
+         "ten": "Ngoc",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "  |     "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "`count(n.id)`: đúng, cô chưa có ghi chú nào."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "`count(*)`: đếm cả dòng trống mà LEFT JOIN thêm vào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`SUM(order.total)` sau khi ghép với dòng hàng thì sao?",
+      "dapAn": [
+       "Đúng",
+       "Mỗi đơn bị cộng một lần cho mỗi dòng hàng",
+       "Bằng 0"
+      ],
+      "dung": 1,
+      "vi": "Gom dòng hàng thành một dòng mỗi đơn trước, rồi mới ghép."
+     },
+     {
+      "hoi": "Vì sao DISTINCT không phải thuốc chữa mọi trường hợp?",
+      "dapAn": [
+       "Vì chậm",
+       "Nó chỉ chữa con số bạn đang nhìn, các tổng khác vẫn phồng",
+       "Vì sai cú pháp"
+      ],
+      "dung": 1,
+      "vi": "Hai đơn có cùng tổng tiền cũng bị SUM(DISTINCT) gộp làm một."
+     },
+     {
+      "hoi": "Dấu hiệu nhanh nhất của nhân dòng là gì?",
+      "dapAn": [
+       "Truy vấn chậm",
+       "`count(*)` lớn hơn số đơn bạn biết",
+       "Có NULL"
+      ],
+      "dung": 1,
+      "vi": "Đếm dòng trước khi tin bất kỳ tổng nào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Cuong has 3 notes, Minh is not on the list.\" The 3 is right by accident. And Minh does have two notes.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Same question, two answers",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Wrong",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Cuong"
+          },
+          {
+           "v": "",
+           "t": " |           "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |           "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "xa",
+           "t": "2 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "This counts comments, not notes."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "Lan has two notes, but only one has a comment."
+          },
+          {
+           "v": "xa",
+           "t": "2 rows",
+           "nghia": "Nobody commented on Minh, so he fell out."
+          }
+         ]
+        },
+        {
+         "ten": "Right",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong |     "
+          },
+          {
+           "v": "ok",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |     "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "  |     "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2",
+           "nghia": "`count(DISTINCT n.id)`: each note counts once."
+          },
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "`count(c.id)` skips empty cells, so it is 0."
+          },
+          {
+           "v": "tu",
+           "t": "Minh",
+           "nghia": "LEFT JOIN brings him back."
+          }
+         ]
+        },
+        {
+         "ten": "Ngoc",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "  |     "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " |         "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "`count(n.id)`: correct, she has no notes."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "`count(*)`: counts the blank row LEFT JOIN added."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What about `SUM(order.total)` after joining the order lines?",
+      "dapAn": [
+       "Correct",
+       "Each order is added once per line",
+       "Zero"
+      ],
+      "dung": 1,
+      "vi": "Reduce the lines to one row per order first, then join."
+     },
+     {
+      "hoi": "Why is DISTINCT not a cure for everything?",
+      "dapAn": [
+       "It is slow",
+       "It fixes the number you look at while other sums stay inflated",
+       "It is a syntax error"
+      ],
+      "dung": 1,
+      "vi": "SUM(DISTINCT) would also merge two orders with the same total."
+     },
+     {
+      "hoi": "What is the quickest sign of fan-out?",
+      "dapAn": [
+       "A slow query",
+       "`count(*)` is larger than the number of orders you know",
+       "There are NULLs"
+      ],
+      "dung": 1,
+      "vi": "Count the rows before you trust any total."
+     }
+    ],
+    "dichTu": {
+     "Lan   |": "Lan   |"
+    }
+   }
   }
  }
 }

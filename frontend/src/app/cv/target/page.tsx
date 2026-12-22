@@ -18,6 +18,7 @@ import { cvApi } from '@/lib/cv-api';
 import type { CvJobSummary, CvCoverage, CvTailor, CvCoverageLevel } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const TONES = [{ v: 'DIRECT', get l() { return dn('Thẳng thắn'); } }, { v: 'FORMAL', get l() { return dn('Trang trọng'); } }, { v: 'WARM', get l() { return dn('Ấm áp'); } }];
 
@@ -33,6 +34,7 @@ const VERDICT_META: Record<string, { label: string; cls: string }> = {
 };
 
 export default function CvTargetPage() {
+  useTieuDeTab('Chỉnh CV theo tin tuyển dụng', 'Tailor a CV to a job');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [jobs, setJobs] = useState<CvJobSummary[]>([]);

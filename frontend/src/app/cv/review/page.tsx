@@ -19,6 +19,7 @@ import type { CvLintResult, CvSeverity, CvCritiqueResult } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
 import { dichSoat } from '@/app/cv/dichSoat';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const MARKETS = [
   { value: 'VN', get label() { return dn('Việt Nam'); } },
@@ -38,6 +39,7 @@ const BAND_META: Record<string, { label: string; cls: string }> = {
 };
 
 export default function CvReviewPage() {
+  useTieuDeTab('Soát CV', 'CV review');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [market, setMarket] = useState('VN');

@@ -15,6 +15,9 @@ import { z } from 'zod';
 import { prisma } from '../../config/database.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
 import type { CvItemKind, CvSkillCategory } from '@prisma/client';
+import { dauHieuCapDo } from './rules/conventions.js';
+import { CHI_LA_NOI, NOI_RE } from './diaDanh.js';
+import { BULLET_RE, tachMuc, timNgay } from './tachMuc.js';
 import { extractPdf, extractDocx, detectFileType } from './extract.service.js';
 
 // ─── The structured draft shape (what review UI renders + commit consumes) ──
@@ -75,20 +78,6 @@ type SectionKey = 'summary' | 'experience' | 'projects' | 'education' | 'skills'
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
 const PHONE_RE = /(?:(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?){2,4}\d{2,4})/;
 const URL_RE = /\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s,]*)?)/gi;
-const BULLET_RE = /^\s*[-•·*▪◦‣–]\s+/;
-// A date range like "2021 - Present", "03/2020 – 2022", "Jan 2019 - Dec 2021"
-const DATE_RANGE_RE = /((?:19|20)\d{2}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|thg|tháng)[a-z]*\.?\s*(?:19|20)?\d{2,4}|\d{1,2}\/\d{4})\s*(?:[-–—to→]+|đến)\s*((?:present|now|current|hiện tại|nay)|(?:19|20)\d{2}|\d{1,2}\/\d{4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:19|20)?\d{2,4})/i;
-
-/** 34 tỉnh/thành sau 07/2025, tên cũ vẫn hay gặp trong CV, và vài thành phố lớn. So không phân biệt hoa thường. */
-const NOI = ('hà nội|hồ chí minh|tp\\.? ?hcm|tphcm|hcmc|sài gòn|đà nẵng|hải phòng|cần thơ|huế|thừa thiên huế|an giang|bắc ninh|bắc giang|cà mau|cao bằng|đắk lắk|đắk nông|'
-  + 'điện biên|đồng nai|đồng tháp|gia lai|hà tĩnh|hưng yên|khánh hoà|khánh hòa|nha trang|lai châu|lâm đồng|đà lạt|lạng sơn|lào cai|yên bái|nghệ an|vinh|ninh bình|nam định|hà nam|phú thọ|'
-  + 'vĩnh phúc|hoà bình|hòa bình|quảng ngãi|quảng nam|quảng ninh|hạ long|quảng trị|quảng bình|sơn la|tây ninh|long an|thái nguyên|bắc kạn|thanh hoá|thanh hóa|tuyên quang|hà giang|vĩnh long|'
-  + 'bến tre|trà vinh|tiền giang|bình dương|thủ dầu một|bình phước|bình định|quy nhơn|phú yên|ninh thuận|bình thuận|phan thiết|bà rịa|vũng tàu|kiên giang|phú quốc|hậu giang|sóc trăng|bạc liêu|'
-  + 'hải dương|thái bình|kon tum|hoà lạc|hòa lạc|ha ?noi|ho chi minh(?: city)?|saigon|da ?nang|hai phong|can tho|hue|nha trang');
-const NOI_RE = new RegExp(`(?<![\\p{L}])(?:${NOI})(?![\\p{L}])`, 'iu');
-/** Đoạn chỉ gồm địa danh, kèm quận/huyện, quốc gia, "Remote"/"Hybrid" — không phải tên công ty có chữ "Hà Nội". */
-const CHI_LA_NOI = new RegExp(`^(?:(?:tp|tp\\.|thành phố|tỉnh)\\s*)?(?:${NOI})(?:\\s*,?\\s*(?:việt nam|vietnam|vn))?(?:\\s*[(-]?\\s*(?:remote|hybrid|onsite)\\)?)?$`, 'iu');
-
 /** Địa điểm trong khối đầu CV: có nhãn ("Địa chỉ: …") thì lấy nguyên, không thì đoạn có địa danh giữa các dấu ngăn. */
 function timDiaDiem(dongDau: string[]): string | null {
   for (const l of dongDau) {
@@ -103,23 +92,6 @@ function timDiaDiem(dongDau: string[]): string | null {
       return phan.slice(Math.max(0, i - 2)).join(', ').replace(/^(?:sđt|email|điện thoại)\s*:?/iu, '').trim();
     }
   }
-  return null;
-}
-
-/** Sau khi bỏ ngày / GPA khỏi dòng: dọn ngoặc rỗng, "từ tháng" cụt và dấu ngăn thừa. */
-const donDong = (s: string) => s
-  .replace(/[([{]\s*(?:từ|tháng|từ tháng)?\s*[,;|–—-]?\s*[)\]}]/giu, ' ')
-  .replace(/\s+(?:từ tháng|từ|tháng)\s*$/iu, '')
-  .replace(/\s+([,;)])/g, '$1').replace(/([,;|])(?:\s*[,;|])+/g, '$1').replace(/\s{2,}/g, ' ')
-  .replace(/^[\s|,;–—-]+|[\s|,;–—-]+$/g, '').trim();
-
-function normalizeMonth(raw: string): string | null {
-  const s = raw.trim().toLowerCase();
-  if (/^(present|now|current|hiện tại|nay)$/.test(s)) return null;
-  let m = s.match(/(\d{1,2})\/((?:19|20)\d{2})/);
-  if (m) return `${m[2]}-${m[1].padStart(2, '0')}`;
-  m = s.match(/((?:19|20)\d{2})/);
-  if (m) return m[1];
   return null;
 }
 
@@ -172,7 +144,7 @@ export function parseRawText(text: string): { draft: ParsedDraft; confidenceFlag
     if (nameLine.length <= 60 && !/[:@]/.test(nameLine)) {
       draft.contact.fullName = nameLine;
       const next = lines[firstReal + 1]?.trim();
-      if (next && next.length <= 80 && !EMAIL_RE.test(next) && !DATE_RANGE_RE.test(next)) {
+      if (next && next.length <= 80 && !EMAIL_RE.test(next) && !timNgay(next)) {
         draft.contact.headline = next;
       }
     } else {
@@ -260,55 +232,8 @@ function splitSections(lines: string[]): { key: SectionKey | 'header'; lines: st
   return out.filter((s) => s.key !== 'header'); // drop the pre-first-header block
 }
 
-/**
- * Parse an experience/project/education section body into items. A non-bullet,
- * non-empty line (especially one carrying a date range) starts a new item; its
- * title/org are split heuristically. Bullet lines attach to the current item.
- */
 function parseItems(body: string[], kind: CvItemKind, flags: ConfidenceFlag[]): DraftItem[] {
-  const items: DraftItem[] = [];
-  let cur: DraftItem | null = null;
-  const push = () => { if (cur) items.push(cur); };
-
-  for (const raw of body) {
-    const line = raw.trim();
-    if (!line) continue;
-    if (BULLET_RE.test(raw)) {
-      const text = raw.replace(BULLET_RE, '').trim();
-      if (!cur) cur = { kind, title: '(chưa rõ tiêu đề)', bullets: [] };
-      if (text) cur.bullets.push({ text });
-      continue;
-    }
-    // A standalone GPA line belongs to the current item, not a new one.
-    const gpaOnly = line.match(/^(?:gpa|điểm(?: trung bình| tb)?)[:\s]*([0-9.,]+(?:\s*\/\s*[0-9.,]+)?)\s*$/iu);
-    if (gpaOnly && cur) { cur.gpa = gpaOnly[1].replace(/\s/g, ''); continue; }
-    // Header line for a new item.
-    push();
-    cur = { kind, title: line, bullets: [] };
-    const dm = line.match(DATE_RANGE_RE);
-    if (dm) {
-      cur.startDate = normalizeMonth(dm[1]);
-      const end = normalizeMonth(dm[2]);
-      cur.endDate = end;
-      cur.isCurrent = /present|now|current|hiện tại|nay/i.test(dm[2]);
-      // Strip the date from the title, split remaining "Title — Org" / "Title, Org".
-      cur.title = donDong(line.replace(dm[0], '')) || line;
-    }
-    // GPA trên dòng học vấn có ô riêng ⇒ lấy ra khỏi tên trường (trước đây hiện hai lần).
-    const gpaTrong = kind === 'EDUCATION' ? cur.title.match(/[(\s,|–—-]*(?:gpa|điểm(?: trung bình| tb)?)[:\s]*([0-9]+(?:[.,][0-9]+)?(?:\s*\/\s*[0-9]+(?:[.,][0-9]+)?)?)\)?/iu) : null;
-    if (gpaTrong) { cur.gpa = gpaTrong[1].replace(/\s/g, ''); cur.title = donDong(cur.title.replace(gpaTrong[0], ' ')) || cur.title; }
-    const parts = cur.title.split(/\s+(?:[-–—|@]|at|tại)\s+/i);
-    if (parts.length >= 2) {
-      cur.title = parts[0].trim();
-      cur.organization = parts.slice(1).join(' ').trim();
-    }
-    // "Công ty Ví Dụ, Hà Nội" ⇒ địa điểm là của mục này, không phải của tên công ty.
-    for (const o of ['organization', 'title'] as const) {
-      const m = cur.location ? null : /^(.+?)\s*(?:[,|]|\()\s*([^,|()]+)\)?$/u.exec(cur[o] ?? '');
-      if (m && CHI_LA_NOI.test(m[2].trim())) { cur[o] = m[1].trim(); cur.location = m[2].trim(); }
-    }
-  }
-  push();
+  const items = tachMuc(body, kind);
   if (items.some((i) => i.title === '(chưa rõ tiêu đề)')) {
     flags.push({ field: `${kind.toLowerCase()}.title`, reason: 'Vài mục không rõ tiêu đề — kiểm tra lại' });
   }
@@ -569,7 +494,7 @@ export async function commitImport(userId: number, jobId: number, body: unknown)
   if (!job) throw new NotFoundError('Không tìm thấy phiên nhập');
   if (job.status === 'COMMITTED') throw new BadRequestError('Phiên nhập này đã được lưu rồi');
 
-  const profile = await prisma.cvProfile.upsert({ where: { userId }, update: {}, create: { userId }, select: { id: true } });
+  const profile = await prisma.cvProfile.upsert({ where: { userId }, update: {}, create: { userId }, select: { id: true, seniority: true, headline: true } });
   const profileId = profile.id;
 
   await prisma.$transaction(async (tx) => {
@@ -591,6 +516,10 @@ export async function commitImport(userId: number, jobId: number, body: unknown)
     if (applySummary && draft.summary) {
       await tx.cvProfile.update({ where: { userId }, data: { summary: draft.summary } });
     }
+
+    // Ô "Cấp độ" còn trống: điền theo chức danh trong CV, đúng cấp mà trang soát đang đoán. Đã chọn thì không đụng.
+    const capDo = profile.seniority ? null : dauHieuCapDo({ headline: (applyContact && c?.headline) || profile.headline, items: draft.items });
+    if (capDo) await tx.cvProfile.update({ where: { userId }, data: { seniority: capDo } });
 
     // Items + their bullets — always appended.
     let itemOrder = await tx.cvItem.count({ where: { profileId } });

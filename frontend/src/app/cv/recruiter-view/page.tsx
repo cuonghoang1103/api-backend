@@ -16,10 +16,12 @@ import { cvApi } from '@/lib/cv-api';
 import type { CvProfile } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 type Tab = 'six' | 'fpattern' | 'ats';
 
 export default function RecruiterViewPage() {
+  useTieuDeTab('Nhà tuyển dụng thấy gì trên CV', 'What recruiters see on your CV');
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
   const router = useRouter();
   const [profile, setProfile] = useState<CvProfile | null>(null);

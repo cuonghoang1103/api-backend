@@ -33,6 +33,13 @@
 - **Ảnh hưởng:** chỉ phòng thi; trang xem lại đã sửa ở WEB-47.
 - **Bài học:** một màu một nghĩa: màu "đã chọn" không dùng cho "đang trỏ vào".
 
+### 22/12/2026 — CV — ngày nằm ở dòng riêng thì một mục tách thành hai (WEB-53, CVNGAY2212)
+- **Triệu chứng:** "Thực tập sinh…" không có dòng nào, mục tên "06/2026" công ty "09/2026" ôm hết thành tích; trường và ngành thành hai mục.
+- **Nguyên nhân:** `import.service.ts › parseItems` coi mọi dòng không có dấu đầu dòng là mục mới, rồi tách "06/2026 - 09/2026" ở dấu gạch thành tên và công ty.
+- **Cách sửa (commit cùng mục này):** `services/cv/tachMuc.ts`: phân loại từng dòng (ngày, tiêu đề, tiêu đề kèm ngày, thành tích, thông tin phụ) rồi mới ghép, có nhìn dòng kế tiếp. Nhận ngày đứng trước/sau/cùng dòng, "Tháng 6/2026 – nay", "Jun 2026 - Present", dd/mm/yyyy; dòng công nghệ, đường dẫn, GPA vào đúng ô. Ô Cấp độ còn trống thì điền theo chức danh; nút thêm ngoại ngữ có tên.
+- **Ảnh hưởng:** 17 CV bịa (Việt, Anh; cả chữ tổ hợp và CRLF) và các CV thử cũ đều đúng. Dự án không ghi ngày, không có dấu đầu dòng, đứng liền nhau vẫn có thể gộp nhầm.
+- **Bài học:** đọc văn bản tự do thì phân loại dòng trước, ghép sau; quyết định từng dòng một là sai từ đầu.
+
 ### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
 - **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
 - **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.

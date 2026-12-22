@@ -72,7 +72,7 @@
     {"chu":"screw","doc":"/skruː/","nghia":"đinh vít","loai":"n","cap":"B1","nhom":"Dụng cụ & đồ sửa chữa","viDu":"This screw is too short.","viDuNghia":"Đinh vít này ngắn quá.","anh":"nut-and-bolt"},
     {"chu":"bolt","doc":"/bɒlt/","nghia":"bu lông","loai":"n","cap":"B1","nhom":"Dụng cụ & đồ sửa chữa","viDu":"Workers use bolts to secure metal parts together during assembly.","viDuNghia":"Công nhân sử dụng bu lông để cố định các bộ phận kim loại với nhau khi lắp ráp.","anh":"nut-and-bolt"},
     {"chu":"nut","doc":"/nʌt/","nghia":"đai ốc","loai":"n","cap":"A1","nhom":"Dụng cụ & đồ sửa chữa","viDu":"I like to eat nuts from trees.","viDuNghia":"Tôi thích ăn các loại hạt từ cây.","anh":"nut-and-bolt"},
-    {"chu":"tape measure","nghia":"thước dây","loai":"n","cap":"B1","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"Check the width with a tape measure.","viDuNghia":"Đo chiều rộng bằng thước dây."},
+    {"chu":"tape measure","nghia":"thước dây","loai":"n","cap":"B1","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"Check the width with a tape measure.","viDuNghia":"Đo chiều rộng bằng thước dây.","anh":"ai-tu-thuoc-day-48d1"},
     {"chu":"battery","doc":"/ˈbætəri/","nghia":"pin","loai":"n","cap":"A1","nhom":"Dụng cụ & đồ sửa chữa","viDu":"The battery is low.","viDuNghia":"Pin yếu","anh":"battery"},
     {"chu":"plug","doc":"/plʌɡ/","nghia":"phích cắm điện","loai":"n","cap":"A1","nhom":"Dụng cụ & đồ sửa chữa","viDu":"I need to plug in the lamp before using it.","viDuNghia":"Tôi cần cắm đèn vào ổ điện trước khi sử dụng.","anh":"electric-plug"},
     {"chu":"socket","doc":"/ˈsɒkɪt/","nghia":"ổ cắm điện","loai":"n","cap":"A1","nhom":"Dụng cụ & đồ sửa chữa","viDu":"I plug the lamp into the socket.","viDuNghia":"Tôi cắm đèn vào ổ cắm điện.","anh":"electric-plug"},
@@ -95,6 +95,6 @@
     {"chu":"clothes peg","doc":"/kləʊðz peɡ/","nghia":"kẹp phơi quần áo","loai":"n","cap":"A1","nhom":"Đồ gia dụng nhỏ","viDu":"She hangs the clothes with clothes pegs.","viDuNghia":"Cô ấy phơi quần áo bằng kẹp phơi.","anh":"ai-tu-kep-phoi-quan-ao-a9ba"},
     {"chu":"candle","doc":"/ˈkændəl/","nghia":"nến","loai":"n","cap":"A1","nhom":"Đồ gia dụng nhỏ","viDu":"She lit a candle in the dark room.","viDuNghia":"Cô ấy thắp một ngọn nến trong căn phòng tối.","anh":"candle"},
     {"chu":"laundry basket","doc":"/ˈlɔːndri ˈbæskɪt/","nghia":"giỏ đựng đồ giặt","loai":"n","cap":"A1","nhom":"Đồ gia dụng nhỏ","viDu":"I put dirty clothes in the laundry basket.","viDuNghia":"Tôi cho quần áo bẩn vào rổ đựng quần áo.","anh":"basket"},
-    {"chu":"spray bottle","nghia":"bình xịt","loai":"n","cap":"B1","capUoc":true,"nhom":"Đồ gia dụng nhỏ","viDu":"Fill the spray bottle with water.","viDuNghia":"Đổ nước vào bình xịt."},
+    {"chu":"spray bottle","nghia":"bình xịt","loai":"n","cap":"B1","capUoc":true,"nhom":"Đồ gia dụng nhỏ","viDu":"Fill the spray bottle with water.","viDuNghia":"Đổ nước vào bình xịt.","anh":"ai-tu-binh-xit-1b97"},
     {"chu":"cleaning cloth","nghia":"khăn lau","loai":"n","cap":"A2","capUoc":true,"nhom":"Đồ gia dụng nhỏ","viDu":"Wipe the table with a cleaning cloth.","viDuNghia":"Lau bàn bằng khăn lau.","anh":"ai-tu-khan-lau-f349"}
   ]}

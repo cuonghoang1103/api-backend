@@ -13,7 +13,7 @@ import path from 'node:path';
 
 export interface CauHienTai { id: number; kind: string; prompt: string; options: unknown; correctIndexes: number[] }
 export interface KetQuaCau { questionId: number; kind?: string; correct?: boolean; selected?: number[]; [k: string]: unknown }
-type Doi = 0 | 'k' | number[];
+type Doi = 0 | 'p' | 'k' | number[];
 export interface LichSu { h: string; d?: Array<[number, number, Record<string, Doi>]> }
 export type TinhTrang = 'DUNG' | 'KHONG_CHAC';
 export interface CauGhep { per: KetQuaCau | null; traLoi: unknown; tinhTrang: TinhTrang; suaDapAn: boolean }
@@ -48,7 +48,12 @@ export function ghepLuotCu(p: { cau: CauHienTai[]; perQuestion: KetQuaCau[]; cor
   const doi = lichSu?.d ?? [];
   const khongChac = (): CauGhep => ({ per: null, traLoi: null, tinhTrang: 'KHONG_CHAC', suaDapAn: false });
 
-  if (!per.length) return cau.map((q) => ({ per: null, traLoi: answers[String(q.id)] ?? null, tinhTrang: 'DUNG', suaDapAn: false }));
+  // Chưa chấm (hết giờ mà không nộp): chỉ có bài tự lưu theo mã câu. Vẫn phải qua cùng phép soát — mã câu có thể đã mang câu khác.
+  if (!per.length) {
+    const coTraLoi = cau.filter((q) => q.kind === 'MCQ' && Array.isArray(answers[String(q.id)]));
+    const gia = coTraLoi.length ? ghepLuotCu({ ...p, correctCount: undefined, perQuestion: coTraLoi.map((q) => ({ questionId: q.id, selected: answers[String(q.id)] as number[] })) }) : [];
+    return cau.map((q, i) => (coTraLoi.includes(q) ? { ...gia[i], per: null } : { per: null, traLoi: answers[String(q.id)] ?? null, tinhTrang: 'DUNG', suaDapAn: false }));
+  }
 
   if (!conMa) {
     // Số câu lúc nộp phải khớp số câu của bản đề khi đó, và số câu đúng đã lưu phải khớp từng câu.
@@ -58,23 +63,35 @@ export function ghepLuotCu(p: { cau: CauHienTai[]; perQuestion: KetQuaCau[]; cor
     if (!lichSu || !soLuc.has(per.length) || (p.correctCount != null && p.correctCount !== dung)) return cau.map(khongChac);
   }
 
+  // Câu còn đúng mã nhưng nội dung không phải bản nào trong lịch sử đề ⇒ đề sửa sau lần dựng cuối, không biết sửa gì.
+  // Seed giữ mã theo NỘI DUNG nên câu có thể đứng chỗ khác trong lịch sử: tra theo vân tay, không theo vị trí.
+  const vt = lichSu ? Array.from({ length: Math.floor(lichSu.h.length / 6) }, (_, k) => lichSu.h.slice(k * 6, k * 6 + 6)) : [];
+  const choTrongLichSu = (q: CauHienTai, i: number) => { const v = vanTay(q); return vt[i] === v ? i : vt.indexOf(v); };
+
   let lech = false;
   const ra = cau.map((q, i): CauGhep => {
     const x = conMa ? theoMa.get(q.id) : per[i];
     if (!x) return q.kind === 'MCQ' ? khongChac() : { per: null, traLoi: answers[String(q.id)] ?? null, tinhTrang: 'DUNG', suaDapAn: false }; // câu thêm sau lượt thi này
-    let ax: number[] | null = null; let suaDapAn = false; let mat = false;
-    for (const [t, , cs] of doi) {
-      const c = cs[i];
-      if (c === undefined || t <= luc - TRE) continue;
+    let ax: number[] | null = null; let suaDapAn = false; let mat = false; let khacCau = false;
+    const viTri = conMa && lichSu ? choTrongLichSu(q, i) : i;
+    if (viTri < 0) { mat = true; khacCau = true; }
+    for (const [t, soTruoc, cs] of doi) {
+      if (t <= luc - TRE) continue;
+      // Lúc đó đề chưa có tới chỗ này mà lượt thi lại có câu này ⇒ câu đã dời chỗ, lịch sử theo chỗ không nói được gì.
+      if (viTri >= soTruoc) { mat = true; khacCau = true; continue; }
+      const c = cs[viTri];
+      if (c === undefined) continue;
       if (c === 'k') { suaDapAn = true; continue; }
-      if (c === 0) { mat = true; continue; }
+      if (c === 0) { mat = true; khacCau = true; continue; }
+      if (c === 'p') { mat = true; continue; }
       if (conMa && t >= SEED_TU_DOI) continue;
       if (t <= luc + SOM) { mat = true; continue; } // không biết lúc nộp là bản nào
       ax = ax ? ax.map((y) => c[y]) : c;
     }
     // Đề sửa sau lần dựng lịch sử cuối: câu cũ mất mã thì không còn gì để tin.
-    if (!conMa && lichSu!.h.slice(i * 6, i * 6 + 6) !== vanTay(q)) mat = true;
-    const trong = q.kind === 'MCQ' && Array.isArray(x.selected) && !x.selected.length; // bỏ trống thì đề đổi gì cũng vẫn là bỏ trống
+    if (!conMa && lichSu!.h.slice(i * 6, i * 6 + 6) !== vanTay(q)) { mat = true; khacCau = true; }
+    // Bỏ trống thì phương án viết lại thế nào cũng vẫn là bỏ trống; nhưng chỗ đó nay là CÂU KHÁC thì không được nói bạn bỏ trống nó.
+    const trong = !khacCau && q.kind === 'MCQ' && Array.isArray(x.selected) && !x.selected.length;
     if (mat && !trong) return khongChac();
 
     if (q.kind !== 'MCQ' || (x.kind && x.kind !== 'MCQ')) {

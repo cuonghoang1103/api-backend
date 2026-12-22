@@ -66,7 +66,7 @@
     {"chu":"ペンチ","doc":"ペンチ","nghia":"kìm","loai":"n","cap":"N3","nhom":"Dụng cụ & đồ sửa chữa","viDu":"ペンチで針金を切る。","viDuDoc":"ペンチではりがねをきる。","viDuNghia":"dùng kìm cắt dây thép.","anh":"ai-tu-kim-0c39"},
     {"chu":"レンチ","doc":"レンチ","nghia":"cờ lê","loai":"n","cap":"N4","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"レンチでボルトを締め付けた。","viDuDoc":"レンチでボルトをしめつけた。","viDuNghia":"Tôi đã vặn bu-lông bằng cờ lê.","anh":"wrench"},
     {"chu":"のこぎり","doc":"のこぎり","nghia":"cưa","loai":"n","cap":"N2","nhom":"Dụng cụ & đồ sửa chữa","viDu":"のこぎりで木を切る。","viDuDoc":"のこぎりできをきる。","viDuNghia":"dùng cưa cắt gỗ.","anh":"carpentry-saw"},
-    {"chu":"メジャー","doc":"メジャー","nghia":"thước dây","loai":"n","cap":"N3","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"メジャーで長さを測る。","viDuDoc":"メジャーでながさをはかる。","viDuNghia":"dùng thước dây đo chiều dài."},
+    {"chu":"メジャー","doc":"メジャー","nghia":"thước dây","loai":"n","cap":"N3","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"メジャーで長さを測る。","viDuDoc":"メジャーでながさをはかる。","viDuNghia":"dùng thước dây đo chiều dài.","anh":"ai-tu-thuoc-day-48d1"},
     {"chu":"工具箱","doc":"こうぐばこ","nghia":"hộp dụng cụ","loai":"n","cap":"N2","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","anh":"toolbox"},
     {"chu":"はしご","doc":"はしご","nghia":"thang","loai":"n","cap":"N5","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"はしごに登る。","viDuDoc":"はしごにのぼる。","viDuNghia":"leo lên thang.","anh":"ladder"},
     {"chu":"カッター","doc":"カッター","nghia":"dao rọc giấy","loai":"n","cap":"N3","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa"},

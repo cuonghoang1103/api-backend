@@ -37,7 +37,7 @@
     {"chu":"跑鞋","doc":"pǎoxié","nghia":"giày chạy bộ","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Giày dép","anh":"running-shoe"},
     {"chu":"雨靴","doc":"yǔxuē","nghia":"ủng đi mưa","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Giày dép","viDu":"下雨了，穿雨靴吧。","viDuNghia":"Trời mưa rồi, đi ủng nhé.","anh":"womans-boot"},
     {"chu":"鞋带","doc":"xiédài","nghia":"dây giày","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Giày dép","viDu":"你的鞋带松了。","viDuNghia":"Dây giày của bạn bị lỏng rồi.","anh":"ai-tu-day-giay-9572"},
-    {"chu":"鞋底","doc":"xiédǐ","nghia":"đế giày","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Giày dép","viDu":"这双鞋的鞋底很软。","viDuNghia":"Đế đôi giày này rất mềm."},
+    {"chu":"鞋底","doc":"xiédǐ","nghia":"đế giày","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Giày dép","viDu":"这双鞋的鞋底很软。","viDuNghia":"Đế đôi giày này rất mềm.","anh":"ai-tu-de-giay-708b"},
     {"chu":"鞋跟","doc":"xiégēn","nghia":"gót giày","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Giày dép"},
     {"chu":"帽子","doc":"màozi","nghia":"mũ","loai":"n","cap":"HSK4","nhom":"Phụ kiện","viDu":"他戴着一顶帽子。","viDuNghia":"Anh ấy đội một chiếc mũ.","anh":"billed-cap"},
     {"chu":"包","doc":"bāo","nghia":"túi xách","loai":"n","cap":"HSK1","nhom":"Phụ kiện","viDu":"我的包里有一把伞。","viDuNghia":"Trong túi tôi có một chiếc ô.","anh":"handbag"},

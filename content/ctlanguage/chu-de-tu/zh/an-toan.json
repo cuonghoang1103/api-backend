@@ -17,7 +17,7 @@
     {"chu":"呼救","doc":"hū jiù","nghia":"kêu cứu","loai":"v","cap":"HSK6","nhom":"Tai nạn & sự cố","viDu":"他在废墟下大声呼救。","viDuNghia":"Anh ấy kêu cứu lớn tiếng bên dưới đống đổ nát."},
     {"chu":"脱险","doc":"tuō xiǎn","nghia":"thoát nạn","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Tai nạn & sự cố","viDu":"经过三个小时的努力，所有人都成功脱险。","viDuNghia":"Sau ba tiếng nỗ lực, tất cả mọi người đều thoát nạn thành công."},
     {"chu":"幸存","doc":"xìng cún","nghia":"sống sót","loai":"v","cap":"HSK6","nhom":"Tai nạn & sự cố","viDu":"这场空难只有两名乘客幸存。","viDuNghia":"Vụ tai nạn máy bay này chỉ có hai hành khách sống sót."},
-    {"chu":"自然灾害","doc":"zìrán zāihài","nghia":"thiên tai","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Thiên tai","viDu":"这个地区经常受到自然灾害的影响。","viDuNghia":"Khu vực này thường xuyên chịu ảnh hưởng của thiên tai."},
+    {"chu":"自然灾害","doc":"zìrán zāihài","nghia":"thiên tai","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Thiên tai","viDu":"这个地区经常受到自然灾害的影响。","viDuNghia":"Khu vực này thường xuyên chịu ảnh hưởng của thiên tai.","anh":"ai-tu-thien-tai-55aa"},
     {"chu":"地震","doc":"dì zhèn","nghia":"động đất","loai":"n","cap":"HSK5","nhom":"Thiên tai","viDu":"听说那个地方昨天发生了地震。","viDuNghia":"Nghe nói nơi đó hôm qua đã xảy ra động đất.","anh":"ai-tu-dong-dat-7fde"},
     {"chu":"余震","doc":"yúzhèn","nghia":"dư chấn","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Thiên tai","viDu":"地震后还有余震。","viDuNghia":"Sau động đất vẫn còn dư chấn."},
     {"chu":"洪水","doc":"hóngshuǐ","nghia":"lũ lụt","loai":"n","cap":"HSK6","nhom":"Thiên tai","viDu":"连续暴雨引发了洪水。","viDuNghia":"Mưa lớn liên tục đã gây ra lũ lụt.","anh":"water-wave"},

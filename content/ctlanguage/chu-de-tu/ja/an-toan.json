@@ -18,7 +18,7 @@
     {"chu":"崩れる","doc":"くずれる","nghia":"sụp đổ","loai":"v","cap":"N2","nhom":"Tai nạn & sự cố","viDu":"山が崩れました。","viDuDoc":"やまがくずれました。","viDuNghia":"Núi đã sụp đổ.","anh":"ai-tu-sup-do-95ca"},
     {"chu":"揺れる","doc":"ゆれる","nghia":"rung lắc","loai":"v","cap":"N4","nhom":"Tai nạn & sự cố","viDu":"地震で家が揺れました。","viDuDoc":"じしんでいえがゆれました。","viDuNghia":"Nhà bị rung lắc vì động đất."},
     {"chu":"異変","doc":"いへん","nghia":"dấu hiệu bất thường","loai":"n","cap":"N1","capUoc":true,"nhom":"Tai nạn & sự cố","viDu":"体の異変を感じたら、すぐに病院へ。","viDuDoc":"からだのいへんをかんじたら、すぐにびょういんへ。","viDuNghia":"Nếu cảm thấy cơ thể có điều bất thường, hãy đến bệnh viện ngay."},
-    {"chu":"災害","doc":"さいがい","nghia":"thiên tai; thảm họa","loai":"n","cap":"N1","nhom":"Thiên tai","viDu":"災害に備えましょう。","viDuDoc":"さいがいにそなえましょう。","viDuNghia":"Hãy chuẩn bị ứng phó thiên tai."},
+    {"chu":"災害","doc":"さいがい","nghia":"thiên tai; thảm họa","loai":"n","cap":"N1","nhom":"Thiên tai","viDu":"災害に備えましょう。","viDuDoc":"さいがいにそなえましょう。","viDuNghia":"Hãy chuẩn bị ứng phó thiên tai.","anh":"ai-tu-thien-tai-55aa"},
     {"chu":"地震","doc":"じしん","nghia":"động đất","loai":"n","cap":"N5","nhom":"Thiên tai","viDu":"地震が起きました。","viDuDoc":"じしんがおきました。","viDuNghia":"Đã xảy ra động đất.","anh":"ai-tu-dong-dat-7fde"},
     {"chu":"たいふう","doc":"たいふう","nghia":"bão","loai":"n","cap":"N4","capUoc":true,"nhom":"Thiên tai","viDu":"たいふうが来ています。旅行をひかえてください。","viDuDoc":"たいふうがきています。りょこうをひかえてください。","viDuNghia":"Bão đang đến. Xin hãy hạn chế đi du lịch.","anh":"cyclone"},
     {"chu":"津波","doc":"つなみ","nghia":"sóng thần","loai":"n","cap":"N1","nhom":"Thiên tai","viDu":"地震の後、津波警報が出されました。","viDuDoc":"じしんのあと、つなみけいほうがだされました。","viDuNghia":"Sau trận động đất, cảnh báo sóng thần đã được ban hành.","anh":"water-wave"},

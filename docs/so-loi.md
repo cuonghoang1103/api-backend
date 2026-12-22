@@ -26,6 +26,20 @@
 - **Ảnh hưởng:** chỉ một bài đổi câu; các bài khác chỉ thêm dấu. Mục sai dấu thì không nạp, hàng cũ trong CSDL giữ nguyên.
 - **Bài học:** hai bản của cùng một lời nói có thể trùng độ dài. Muốn biết có đúng phiên bản không thì so từng mốc, hoặc so danh tính (mã băm), đừng so một con số tổng.
 
+### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
+- **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
+- **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.
+- **Cách sửa:** chưa nộp thì trả mảng rỗng và null (giữ kiểu dữ liệu cho app cũ), không kèm `feedback`, thống kê. Trang xem lại của web và app desktop gặp bài chưa nộp thì về đúng phòng thi. Test ở `exam.xemLai.db.test.ts`.
+- **Ảnh hưởng:** không client nào dùng đường này lúc đang thi (tiếp tục bài đi qua `POST /:examId/attempts`). Phòng CuongMini và chế độ luyện vẫn xem đáp án từng câu như cũ.
+- **Bài học:** đường trả đáp án phải hỏi "đã nộp chưa" ở máy chủ, không dựa vào việc giao diện không gọi tới.
+
+### 22/12/2026 — Web (Phòng thi) — ghép lại lượt cũ vẫn có lúc gán lựa chọn sang câu khác (WEB47GHEP2212)
+- **Triệu chứng:** bắt được lúc soát, chưa lên web. Câu bị thay hẳn mà còn giữ mã: hiện lựa chọn cũ dưới câu mới. Bỏ một câu ở đầu đề: câu sau bị báo "bỏ trống" dù đã chọn. Lượt hết giờ chưa nộp thì không soát gì.
+- **Nguyên nhân:** lượt còn khớp mã câu chỉ được đối chiếu với lịch sử đề, không so vân tay; mọi câu bỏ trống được coi là chắc chắn; bài chưa chấm đi đường tắt; đề bài sửa chính tả cùng lúc đổi thứ tự phương án thì seed không đổi chỉ số mà trang xem lại lại tưởng đã đổi.
+- **Cách sửa:** `ghepLuotCu.ts` so vân tay theo nội dung cho cả lượt còn mã, chỉ giữ "bỏ trống" khi vẫn là câu đó (mã `p` mới trong lịch sử đề), soát cả lượt hết giờ, và lượt hết giờ từ nay cũng lưu ảnh chụp đề. Seed dùng chung phép so `soSanhCau` với lịch sử; ghép câu theo cặp giống nhất nên vừa chèn vừa sửa không xoá nhầm câu cũ (mất dấu trang).
+- **Ảnh hưởng:** chỉ phần xem lại và mã câu khi seed; điểm và đáp án đã lưu không đổi.
+- **Bài học:** hai nơi cùng quyết định "đây có còn là câu đó không" thì phải dùng chung một hàm.
+
 ### 22/12/2026 — Web (Phòng thi) — xem lại bài thi cũ không thấy mình đã chọn gì (WEB-47)
 - **Triệu chứng:** lượt thi 7/30 điểm nhưng trang xem lại không đánh dấu câu nào; 6 trong 40 lượt của một tài khoản như vậy.
 - **Nguyên nhân:** tới 09/11/2026 `academy-seed-exam.mjs` xoá rồi tạo lại câu mỗi deploy nên mã câu đổi, còn `answers` và `feedback.perQuestion` giữ mã cũ; `buildReview` tra theo mã nên ra null. Sau 09/11 seed ghép theo vị trí: chèn một câu ở đầu là mọi mã phía sau trỏ sang câu khác.
@@ -1784,7 +1798,6 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** 3 câu trong bản nội dung từ 318d06e39 (lời giải khó hiểu, đáp án chấm vẫn đúng).
 - **Bài học:** dữ liệu sẽ bị máy đảo thứ tự thì lời văn không được tham chiếu thứ tự — và phép chặn phải nằm TRONG công cụ đảo, không dựa vào một lần quét tay.
 
-
 ### 15/11/2026 — Object Storage Chương 7 (bài web 7.1–7.3) — số liệu chi phí và tính năng Cloudflare sai/bịa
 - **Triệu chứng:** bài 7.1 ghi "20 TB/tháng: S3 ~$1,842 vs R2 ~$306", "không egress thì hai bên trong 30%", "free tier S3 > R2"; bài 7.2 ghi dựng lại hằng tuần $30/hằng ngày $210, Instagram 8,4 triệu PUT, "srcset 3 biến thể ⇒ ×3 lượt GET"; bài 7.3 dạy "Billing → Notifications projected", "Cloudflare Analytics alarm cho R2", "R2 request log qua Logpush, giữ 30 ngày" + output forensic 4.217.880 bịa; quiz os-7-4 câu 3 trỏ Logpush.
 - **Nguyên nhân:** `content/courses/object-storage/s07-cost.mjs` (os-7-1/7-2/7-3) viết theo trí nhớ, không chạy phép tính, không đọc tài liệu: 20 TB thiếu giả định lưu trữ; tuần/ngày lấy sai cấp số ($0,63 × 4,33 = $2,73); cộng lượt dựng lại hai lần; srcset chỉ tải một ứng viên; R2 không có dataset Logpush, Data Access Logs giữ 7 ngày và bỏ mọi mã ≥ 400; budget alert là ngưỡng USD cả tài khoản, một email, không chặn dùng.
@@ -3190,7 +3203,6 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** chỉ khi bật giao diện 0.4 ở cửa sổ hẹp (MacBook 13" không phóng to); 0.3.1 tràn nhẹ 20 px ở hàng nút nhưng không có nền đè nên không thấy.
 - **Bài học:** ảnh chụp ở MỘT cỡ cửa sổ không chứng minh bố cục đúng — chụp thêm ở cỡ hẹp nhất hay dùng; con của grid cần `minmax(0,1fr)`/`min-width:0` mới co theo ô.
 
-
 ### 16/12/2026 — CT Lồng Tiếng (UI 0.4): ô chat Trợ lý AI bị đẩy khỏi màn hình
 - **Triệu chứng:** mở tab Trợ lý ở cửa sổ 1180×800 (cả 1600×1000) chỉ thấy chế độ + công thức + "Làm cho viral"; ô nhập + nút Gửi nằm dưới đáy, phải cuộn cả bảng phải hoặc bấm thu gọn mới gõ được.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TroLyAi.tsx` xếp chế độ/công thức/đề xuất/viral/dòng chat/ô nhập liền một cột trong `.bang-than` (`styles.css:181` `overflow-y:auto`); `.dong-chat` (`styles.css:829`) `min-height:240px` ⇒ tổng cao hơn panel, ô nhập là phần tử cuối nên luôn bị cuộn mất.
@@ -3837,3 +3849,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `/courses/:slug([^/.]+)`; test biên dịch matcher bằng chính `getMiddlewareMatchers` của Next.
 - **Ảnh hưởng:** chỉ SEO; trang vẫn hiện "Course not found" kèm noindex.
 - **Bài học:** test cấu hình của framework phải chạy qua đúng bộ biên dịch của framework; luôn xem `middleware-manifest.json` trên bản dựng thật.
+
+## 22/12/2026 — Backend mở thẳng cổng 3001 ra Internet (CONG30012212)
+- **Triệu chứng:** từ ngoài nối được thẳng tới cổng 3001 của VPS, bỏ qua nginx.
+- **Nguyên nhân:** `docker-compose.yml:200` khai `"3001:3001"` ⇒ docker-proxy nghe 0.0.0.0; Docker tự chèn luật iptables nên ufw không chặn. 5432/6379 cũng khai kiểu này nhưng đã có luật DROP trong DOCKER-USER (đã thử từ ngoài: đóng).
+- **Cách sửa:** `"127.0.0.1:3001:3001"`, áp khi tạo lại container backend. Tệp compose trên VPS phải sửa riêng vì `deploy-nha.sh` không đồng bộ nó.
+- **Ảnh hưởng:** né được giới hạn tốc độ và header của nginx; chưa thấy kết nối ngoài nào lúc kiểm.
+- **Bài học:** cổng chỉ dùng nội bộ thì ghi rõ 127.0.0.1; kiểm bằng cách nối TỪ NGOÀI, đừng tin ufw.

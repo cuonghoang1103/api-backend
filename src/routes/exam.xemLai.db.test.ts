@@ -110,6 +110,78 @@ describe('Xem lại bài thi khi đề đổi', { skip: !RUN ? 'cần CSDL tạm
     assert.deepEqual((sau.questions as Q[]).slice(0, 3).map((q) => q.banCu), [true, true, false]);
   });
 
+  it('seed lúc có người đang làm: câu bị thay nội dung được hoãn, nộp xong seed lại mới ghi; seed hai lần không đổi gì', async () => {
+    const { attemptId } = await call(`/${examId}/attempts`, 'POST', {});
+    const truoc = await cauDb();
+    const cauHoi = (q: (typeof truoc)[number]) => ({ kind: q.kind, prompt: q.prompt, options: q.options, correctIndexes: q.correctIndexes, points: Number(q.points), explanation: q.explanation });
+    const spec = (await import(path.resolve(`content/exams/${TEP}`))).default;
+    const ma = (await prisma.exam.findUnique({ where: { id: examId } }))!.code;
+    const e = structuredClone(spec.exams.find((x: any) => x.code === ma)); e.questions = truoc.map(cauHoi);
+    e.questions[4] = { ...e.questions[4], prompt: 'Một câu hoàn toàn khác về mạng máy tính', options: [{ text: 'TCP' }, { text: 'UDP' }, { text: 'IP' }, { text: 'ARP' }] };
+    const tep = path.join(tam, 'hoan.mjs'); writeFileSync(tep, `export default ${JSON.stringify({ course: spec.course, exams: [e] })};`);
+    const gon = (ds: typeof truoc) => ds.map((q) => [q.id, q.prompt, q.options, q.correctIndexes]);
+    seed(tep);
+    assert.deepEqual(gon(await cauDb()), gon(truoc), 'đang có người làm ⇒ chưa đụng câu bị thay');
+    const chon = Object.fromEntries(truoc.map((q) => [q.id, [0]]));
+    await call(`/attempts/${attemptId}/submit-fe`, 'POST', { answers: chon });
+    seed(tep);
+    const nay = await cauDb();
+    assert.equal(nay[4].prompt, 'Một câu hoàn toàn khác về mạng máy tính'); assert.equal(nay[4].id, truoc[4].id);
+    seed(tep);
+    assert.deepEqual(gon(await cauDb()), gon(nay));
+    const d = await call(`/attempts/${attemptId}`);
+    assert.equal(d.questions[4].prompt, truoc[4].prompt); assert.equal(d.questions[4].banCu, true);
+  });
+
+  it('đang thi dở: API xem lại không trả đáp án, lời giải, bài mẫu, tiêu chí; nộp xong mới có', async () => {
+    const LO = /MAT_LOI_GIAI|MAT_BAI_MAU|MAT_TIEU_CHI|MAT_NHAN_XET/;
+    const de = await prisma.exam.create({ data: { courseId, kind: 'FE', code: `${tag}-kin`, title: 'Kín', isPublished: true, questions: { create: [
+      { kind: 'MCQ', sortOrder: 0, prompt: 'Chọn hai', options: [{ text: 'a' }, { text: 'b' }, { text: 'c' }], correctIndexes: [0, 2], explanation: 'MAT_LOI_GIAI' },
+      { kind: 'WRITE', sortOrder: 1, prompt: 'Viết', sampleSolution: 'MAT_BAI_MAU', rubric: [{ criterion: 'MAT_TIEU_CHI', maxScore: 1 }], explanation: 'MAT_LOI_GIAI' }] } }, include: { questions: true } });
+    const mcq = de.questions.find((q) => q.kind === 'MCQ')!;
+    const kin = (d: any, ten: string) => {
+      assert.doesNotMatch(JSON.stringify(d), LO, ten);
+      for (const q of d.questions) assert.ok(!q.correctIndexes?.length, `${ten}: lộ đáp án câu ${q.id}`);
+    };
+    for (const aiAssisted of [false, true]) {
+      const bd = await call(`/${de.id}/attempts`, 'POST', { aiAssisted });
+      assert.doesNotMatch(JSON.stringify(bd), LO);
+      await call(`/attempts/${bd.attemptId}/progress`, 'PUT', { answers: { [mcq.id]: [1] }, flags: [], idx: 0 });
+      const d = await call(`/attempts/${bd.attemptId}`);
+      kin(d, aiAssisted ? 'CuongMini' : 'thi thật');
+      assert.deepEqual(d.attempt.feedback, {}); assert.equal(d.chapterStats, null);
+      assert.deepEqual(d.questions[0].myAnswer, [1], 'bài đang làm vẫn đọc lại được');
+      assert.ok(Array.isArray(d.questions[0].correctIndexes), 'app cũ cần đúng kiểu mảng');
+      const lai = await call(`/${de.id}/attempts`, 'POST', { aiAssisted });
+      assert.equal(lai.resumed, true); assert.deepEqual(lai.saved.answers, { [mcq.id]: [1] }); assert.doesNotMatch(JSON.stringify(lai), LO);
+      if (aiAssisted) assert.deepEqual((await call(`/attempts/${bd.attemptId}/ai/reveal`, 'POST', { questionId: mcq.id })).correctIndexes, [0, 2], 'phòng CuongMini vẫn xem đáp án từng câu');
+    }
+    kin(await call(`/${de.id}/take`), 'chi tiết đề');
+    assert.doesNotMatch(JSON.stringify(await call('/attempts/mine?status=IN_PROGRESS')), LO);
+
+    // Lượt mô phỏng đọc qua cùng đường.
+    const chung = { courseCode: 'FER202', thangDiem: 10, diemDat: 4 };
+    const papers = [
+      { ...chung, loai: 'FE', phanBo: [], cau: [{ id: -5, prompt: 'x', imageUrl: null, options: [{ text: 'a' }], correctIndexes: [0], explanation: 'MAT_LOI_GIAI', nhom: 'khac', nhomTen: '', clo: [], points: 1 }] },
+      { ...chung, loai: 'PE', title: 'PE', code: null, cau: [{ id: 1, prompt: 'x', imageUrl: null, points: 10, rubric: [{ id: 'a', criterion: 'MAT_TIEU_CHI', maxScore: 10 }], sampleSolution: 'MAT_BAI_MAU' }] },
+    ];
+    for (const paper of papers) {
+      const a = await prisma.examAttempt.create({ data: { userId, examId: de.id, status: 'IN_PROGRESS', mode: 'MOCK_EXAM', paper, feedback: { ghi: 'MAT_NHAN_XET' } } });
+      kin(await call(`/attempts/${a.id}`), `mô phỏng ${paper.loai}`);
+      await prisma.examAttempt.update({ where: { id: a.id }, data: { status: 'GRADED' } });
+      assert.match(JSON.stringify(await call(`/attempts/${a.id}`)), LO, `mô phỏng ${paper.loai} nộp rồi thì có`);
+    }
+
+    // Hết giờ không nộp: lượt đó được chụp đề, xem lại có đáp án.
+    const cu = await prisma.examAttempt.findFirst({ where: { examId: de.id, status: 'IN_PROGRESS', aiAssisted: false, mode: 'STANDARD' } });
+    await prisma.examAttempt.update({ where: { id: cu!.id }, data: { expiresAt: new Date(Date.now() - 1000) } });
+    await call(`/${de.id}/attempts`, 'POST', {});
+    await prisma.examQuestion.update({ where: { id: mcq.id }, data: { prompt: 'Nay là câu khác hẳn', options: [{ text: 'x' }, { text: 'y' }, { text: 'z' }] } });
+    const het = await call(`/attempts/${cu!.id}`);
+    assert.equal(het.attempt.status, 'EXPIRED'); assert.equal(het.questions[0].prompt, 'Chọn hai'); assert.deepEqual(het.questions[0].myAnswer, [1]);
+    assert.deepEqual(het.questions[0].correctIndexes, [0, 2]); assert.match(JSON.stringify(het), LO);
+  });
+
   it('danh sách lượt thi không kéo theo ảnh chụp đề', async () => {
     const ds = await call('/attempts/mine');
     assert.ok(ds.length >= 3); assert.ok(!JSON.stringify(ds).includes('deChup'));

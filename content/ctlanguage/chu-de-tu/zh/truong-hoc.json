@@ -15,7 +15,7 @@
     {"chu":"课桌","doc":"kèzhuō","nghia":"bàn học","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Trường & lớp","viDu":"请把书放在课桌上。","viDuNghia":"Hãy đặt sách lên bàn học.","anh":"ai-tu-ban-hoc-0b1c"},
     {"chu":"讲台","doc":"jiǎngtái","nghia":"bục giảng","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Trường & lớp","viDu":"老师站在讲台上讲课。","viDuNghia":"Thầy giáo đứng trên bục giảng để giảng bài."},
     {"chu":"校园","doc":"xiàoyuán","nghia":"khuôn viên trường","loai":"n","cap":"HSK2","nhom":"Trường & lớp","viDu":"校园里有很多花草树木。","viDuNghia":"Trong khuôn viên trường có nhiều hoa cỏ cây cối.","anh":"school"},
-    {"chu":"宿舍","doc":"sùshè","nghia":"ký túc xá","loai":"n","cap":"HSK5","nhom":"Trường & lớp","viDu":"我的宿舍离图书馆很近。","viDuNghia":"Ký túc xá của tôi rất gần thư viện."},
+    {"chu":"宿舍","doc":"sùshè","nghia":"ký túc xá","loai":"n","cap":"HSK5","nhom":"Trường & lớp","viDu":"我的宿舍离图书馆很近。","viDuNghia":"Ký túc xá của tôi rất gần thư viện.","anh":"ai-tu-ky-tuc-xa-589e"},
     {"chu":"实验室","doc":"shí yàn shì","nghia":"phòng thí nghiệm","loai":"n","cap":"HSK3","nhom":"Trường & lớp","viDu":"下午我们在实验室做实验。","viDuNghia":"Chiều nay chúng tôi làm thí nghiệm trong phòng thí nghiệm.","anh":"alembic"},
     {"chu":"开学","doc":"kāixué","nghia":"bắt đầu năm học","loai":"v","cap":"HSK2","nhom":"Trường & lớp","viDu":"九月一号开学。","viDuNghia":"Ngày mùng một tháng Chín khai giảng."},
     {"chu":"老师","doc":"lǎoshī","nghia":"giáo viên","loai":"n","cap":"HSK1","nhom":"Người trong trường","viDu":"李老师教中文。","viDuNghia":"Thầy Lịch dạy tiếng Trung.","anh":"teacher"},

@@ -49,7 +49,7 @@
     {"chu":"每月","doc":"měi yuè","nghia":"hằng tháng","loai":"adv","cap":"HSK3","capUoc":true,"nhom":"Ngày, tháng & năm","viDu":"我每月交房租。","viDuNghia":"Mỗi tháng tôi đều đóng tiền thuê nhà.","anh":"ai-tu-hang-thang-83a3"},
     {"chu":"每年","doc":"měinián","nghia":"hằng năm","loai":"adv","cap":"HSK3","capUoc":true,"nhom":"Ngày, tháng & năm","viDu":"每年春节我都回老家。","viDuNghia":"Mỗi năm Tết Nguyên Đán tôi đều về quê.","anh":"ai-tu-hang-nam-858d"},
     {"chu":"公历","doc":"gōnglì","nghia":"dương lịch","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Ngày, tháng & năm","viDu":"今天是公历三月五号。","viDuNghia":"Hôm nay là ngày 5 tháng 3 dương lịch."},
-    {"chu":"农历","doc":"nónglì","nghia":"âm lịch","loai":"n","cap":"HSK6","nhom":"Ngày, tháng & năm","viDu":"春节按农历来。","viDuNghia":"Tết Nguyên đán được tính theo âm lịch."},
+    {"chu":"农历","doc":"nónglì","nghia":"âm lịch","loai":"n","cap":"HSK6","nhom":"Ngày, tháng & năm","viDu":"春节按农历来。","viDuNghia":"Tết Nguyên đán được tính theo âm lịch.","anh":"ai-tu-am-lich-7407"},
     {"chu":"生日","doc":"shēngrì","nghia":"sinh nhật","loai":"n","cap":"HSK1","nhom":"Dịp đặc biệt","viDu":"你的生日是几月几号？","viDuNghia":"Sinh nhật của bạn là ngày mấy tháng mấy?","anh":"birthday-cake"},
     {"chu":"过生日","doc":"guò shēngrì","nghia":"đón sinh nhật","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"明天我过生日。","viDuNghia":"Ngày mai là sinh nhật tôi."},
     {"chu":"生日快乐","doc":"shēngrì kuàilè","nghia":"chúc mừng sinh nhật","loai":"phr","cap":"HSK2","capUoc":true,"nhom":"Dịp đặc biệt","viDu":"祝你生日快乐！","viDuNghia":"Chúc bạn sinh nhật vui vẻ!"},

@@ -19,7 +19,7 @@
  * exam's metadata and rewrites its questions IN PLACE, matching old and new questions by
  * content first and by position last (ghepCau in _exam-lich-su.mjs), so user bookmarks / comments / answers that point at question ids survive.
  * Câu chỉ ĐỔI THỨ TỰ phương án: lượt thi cũ lưu chỉ số ⇒ chỉ số được đổi theo trong cùng giao dịch
- * (scripts/_exam-hoan-vi.mjs). Đang có người làm dở đề đó ⇒ HOÃN các câu này tới lần seed sau.
+ * (scripts/_exam-hoan-vi.mjs). Đang có người làm dở đề đó ⇒ HOÃN các câu này, cùng các câu bị thay nội dung, tới lần seed sau.
  *
  * Usage:
  *   node scripts/academy-seed-exam.mjs --file ./content/exams/CEA201.mjs --apply
@@ -28,7 +28,7 @@
 import { PrismaClient, Prisma } from '@prisma/client';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ghepCau } from './_exam-lich-su.mjs';
+import { ghepCau, hoanViCuaSeed, soSanhCau } from './_exam-lich-su.mjs';
 import { coNguoiDangThi, ghiDoiThuTu, timHoanVi } from './_exam-hoan-vi.mjs';
 
 const prisma = new PrismaClient();
@@ -81,16 +81,20 @@ async function main() {
     const qs = Array.isArray(e.questions) ? e.questions : [];
     console.log(`  ${existing ? 'UPDATE' : 'CREATE'} exam [${e.kind}${e.peType ? '/' + e.peType : ''}] ${code || ''} — ${qs.length} question(s)`);
     const cuGoc = existing
-      ? await prisma.examQuestion.findMany({ where: { examId: existing.id }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, prompt: true, options: true } })
+      ? await prisma.examQuestion.findMany({ where: { examId: existing.id }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, kind: true, prompt: true, options: true, correctIndexes: true } })
       : [];
     const ghep = ghepCau(cuGoc, qs);
     const cu = ghep.map((j) => (j < 0 ? undefined : cuGoc[j])); // cu[i] = câu cũ của câu mới thứ i
     const doiCho = ghep.filter((j, i) => j >= 0 && j !== i).length;
     if (doiCho) console.log(`    ⇄ ${doiCho} câu đổi chỗ trong đề — giữ nguyên mã câu`);
-    // Chỉ coi là đổi thứ tự khi đề bài y nguyên — tránh nhầm hai câu khác nhau có cùng bộ phương án (Đúng/Sai).
-    const hoanVi = qs.map((q, i) => (cu[i] && cu[i].prompt === (q.prompt ?? '') ? timHoanVi(cu[i].options, q.options) : null));
-    const soDoi = hoanVi.filter(Boolean).length;
-    const dangThi = soDoi ? await coNguoiDangThi(prisma, existing.id) : [];
+    // Đổi thứ tự phương án: đề bài y nguyên, hoặc phép so của lịch sử đề nói vẫn là câu đó và đáp án đi theo.
+    const rut = (q) => ({ kind: q.kind ?? 'MCQ', prompt: q.prompt ?? '', options: (q.options ?? []).map((o) => String(o?.text ?? '')), key: q.correctIndexes ?? [] });
+    const hoanVi = qs.map((q, i) => (!cu[i] ? null : (cu[i].prompt === (q.prompt ?? '') ? timHoanVi(cu[i].options, q.options) : null) ?? hoanViCuaSeed(rut(cu[i]), rut(q))));
+    // Câu bị thay hoặc viết lại phương án: ai đang làm dở mà ghi đè thì đáp án họ đã chọn thành của câu khác.
+    const doiNghia = qs.map((q, i) => !!cu[i] && !hoanVi[i] && cu[i].kind === 'MCQ' && [0, 'p'].includes(soSanhCau(rut(cu[i]), rut(q))));
+    const soDoi = hoanVi.filter(Boolean).length; const soThay = doiNghia.filter(Boolean).length;
+    const dangThi = soDoi || soThay ? await coNguoiDangThi(prisma, existing.id) : [];
+    if (soThay && dangThi.length) console.log(`    ✎ ${soThay} câu thay nội dung — HOÃN: lượt ${dangThi.join(', ')} đang làm dở, chạy lại seed sau`);
     if (soDoi) console.log(`    ↻ ${soDoi} câu đổi thứ tự phương án${dangThi.length ? ` — HOÃN: lượt ${dangThi.join(', ')} đang làm dở, chạy lại seed sau` : ''}`);
     if (!APPLY) continue;
 
@@ -122,6 +126,7 @@ async function main() {
         speakingPrompts: J(q.speakingPrompts),
       };
       if (hoanVi[i]) { if (!dangThi.length) doiThuTu.push({ id: cu[i].id, anhXa: hoanVi[i], data: qd }); continue; }
+      if (doiNghia[i] && dangThi.length) continue;
       if (cu[i]) await prisma.examQuestion.update({ where: { id: cu[i].id }, data: qd });
       else await prisma.examQuestion.create({ data: { examId: exam.id, ...qd } });
     }

@@ -174,6 +174,13 @@ export async function getExamForTaking(examId: number, userId?: number) {
 }
 
 // ── Attempts ──────────────────────────────────────────────────────────
+/** Lúc bài làm được chốt (giây): lượt hết giờ thì là lần tự lưu cuối, không phải lúc hệ thống đánh dấu hết giờ. */
+function lucLamBai(a: { status: string; startedAt: Date; submittedAt: Date | null; expiresAt: Date | null; progress: unknown }): number {
+  const chuaNop = a.status === 'IN_PROGRESS' || a.status === 'EXPIRED';
+  const luu = Date.parse(String((a.progress as { savedAt?: string } | null)?.savedAt ?? ''));
+  return (chuaNop ? (luu || (a.expiresAt ?? a.startedAt).getTime()) : (a.submittedAt ?? a.startedAt).getTime()) / 1000;
+}
+
 export async function startAttempt(examId: number, userId: number, aiAssisted = false, daoThuTu = false) {
   const exam = await prisma.exam.findUnique({ where: { id: examId } });
   if (!exam || !exam.isPublished) throw new AppError('Không tìm thấy đề thi', 404);
@@ -199,9 +206,14 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
   }
   // An expired in-progress attempt is auto-submitted (empty) before a new one.
   if (existing) {
+    // Chụp đề cho lượt hết giờ, trừ khi đề đã đổi từ lần lưu bài cuối: khi đó ảnh chụp là đề MỚI, gắn vào bài làm cũ là sai.
+    const cau = await prisma.examQuestion.findMany({ where: { examId }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
+    const course = await prisma.course.findUnique({ where: { id: exam.courseId }, select: { courseCode: true, slug: true } });
+    const nguyen = ghepLuotCu({ cau, perQuestion: [], answers: (existing.answers ?? {}) as Record<string, unknown>, luc: lucLamBai(existing), lichSu: lichSuDe(course, exam.kind, exam.code) })
+      .every((x) => x.tinhTrang === 'DUNG');
     await prisma.examAttempt.update({
       where: { id: existing.id },
-      data: { status: 'EXPIRED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(existing) },
+      data: { status: 'EXPIRED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(existing), ...(nguyen ? { deChup: chupDe(cau) as unknown as object } : {}) },
     });
   }
 
@@ -365,6 +377,11 @@ export async function submitFinalExam(
 }
 
 // ── Review (post-submit): answers + keys + explanations ───────────────
+/**
+ * Lượt CHƯA NỘP thì `GET /attempts/:id` không được mang đáp án (22/12/2026: trước đó gọi thẳng API giữa giờ thi là thấy
+ * hết đáp án đúng, lời giải, bài mẫu, tiêu chí chấm). Giữ nguyên kiểu dữ liệu (mảng rỗng / null) để app cũ đọc được.
+ * Phòng CuongMini xem đáp án từng câu qua `/ai/reveal`, luyện mô phỏng qua `/fe/check` — hai lối đó có chủ ý, giữ nguyên.
+ */
 export async function buildReview(attemptId: number, userId: number) {
   const attempt = await loadOwnedAttempt(attemptId, userId);
   // Lượt "Phòng thi mô phỏng": đề nằm trong ảnh chụp `paper`, không phải exam.questions.
@@ -379,13 +396,14 @@ export async function buildReview(attemptId: number, userId: number) {
   const bmByQ = new Map(bm.map((b) => [b.questionId, b.note]));
 
   // Đề có thể đã đổi sau lượt thi này (WEB-47): lượt mới đọc ảnh chụp, lượt cũ ghép lại và nói rõ câu nào không chắc.
+  const daNop = attempt.status !== 'IN_PROGRESS';
   const chup = dungAnhChup(attempt.deChup, attempt.exam.questions);
   const per = (Array.isArray(feedback.perQuestion) ? feedback.perQuestion : []) as KetQuaCau[];
   const theoMa = new Map(per.map((x) => [x.questionId, x]));
-  const cu = chup ? null : ghepLuotCu({
+  const cu = chup || !daNop ? null : ghepLuotCu({
     cau: attempt.exam.questions, perQuestion: per, answers,
     correctCount: typeof feedback.correctCount === 'number' ? feedback.correctCount : undefined,
-    luc: (attempt.submittedAt ?? attempt.startedAt).getTime() / 1000,
+    luc: lucLamBai(attempt),
     lichSu: lichSuDe(attempt.exam.course, attempt.exam.kind, attempt.exam.code),
   });
   const ds = chup ?? attempt.exam.questions.map((q) => ({ q, banCu: false, conCau: true }));
@@ -394,11 +412,11 @@ export async function buildReview(attemptId: number, userId: number) {
     id: q.id, kind: q.kind as QuestionKind, sortOrder: q.sortOrder,
     points: num(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
     options: Array.isArray(q.options) ? q.options : null,
-    correctIndexes: Array.isArray(q.correctIndexes) ? q.correctIndexes : [],
-    explanation: q.explanation,
+    correctIndexes: daNop && Array.isArray(q.correctIndexes) ? q.correctIndexes : [],
+    explanation: daNop ? q.explanation : null,
     language: q.language, starterCode: q.starterCode,
-    sampleSolution: q.sampleSolution, expectedOutput: q.expectedOutput,
-    rubric: q.rubric ?? null,
+    sampleSolution: daNop ? q.sampleSolution : null, expectedOutput: q.expectedOutput,
+    rubric: daNop ? q.rubric ?? null : null,
     speakingPrompts: Array.isArray(q.speakingPrompts) ? q.speakingPrompts : null,
     // the candidate's own answer for this question
     myAnswer: cu ? cu[i].traLoi : (answers[String(q.id)] ?? theoMa.get(q.id)?.selected ?? null),
@@ -416,7 +434,7 @@ export async function buildReview(attemptId: number, userId: number) {
   // Thống kê theo chương/CLO cho đề FE thật đã nộp (câu đã được phân chương — sectionId). Có câu không ghép được thì
   // bỏ hẳn bảng: thiếu câu là số "đúng theo chương" sai.
   let chapterStats: ReturnType<typeof thongKeDeThat> = null;
-  if (attempt.exam.kind === 'FE' && attempt.status !== 'IN_PROGRESS' && perMoi.length && !soKhongKhoiPhuc) {
+  if (attempt.exam.kind === 'FE' && daNop && perMoi.length && !soKhongKhoiPhuc) {
     const sections = await prisma.courseSection.findMany({ where: { courseId: attempt.exam.courseId }, select: { id: true, title: true, sortOrder: true } });
     chapterStats = thongKeDeThat(ds.map((x) => x.q), perMoi as Array<{ questionId: number; correct?: boolean }>, sections, attempt.exam.course?.courseCode ?? null);
   }
@@ -429,7 +447,7 @@ export async function buildReview(attemptId: number, userId: number) {
       score: attempt.score == null ? null : num(attempt.score),
       maxScore: attempt.maxScore == null ? null : num(attempt.maxScore),
       passed: attempt.passed, gradingMode: attempt.gradingMode,
-      feedback: cu && per.length ? { ...feedback, perQuestion: perMoi } : feedback,
+      feedback: !daNop ? {} : cu && per.length ? { ...feedback, perQuestion: perMoi } : feedback,
     },
     mock: null,
     soKhongKhoiPhuc,

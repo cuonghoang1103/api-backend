@@ -12,7 +12,7 @@ import { authenticate, requireRole } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { quyenNhac } from '../services/musicAccess.service.js';
 import { goiYDao, sachChu } from '../services/nhac/chuBai.js';
-import { quyetGoiY, timGoiY } from '../services/nhac/goiYYouTube.js';
+import { quenKhongCo, quyetGoiY, timGoiY } from '../services/nhac/goiYYouTube.js';
 import { TAM_TRANG, laMaMo, laTamTrang, layBaiMo, luuBaiMo, moTepNguon, timNhacMo, type BaiMo } from '../services/nhac/nguonMo.js';
 import { linkPhat } from '../services/nhac/nguonPhat.js';
 import { maCuaBai } from '../services/nhac/cachNghe.js';
@@ -126,7 +126,7 @@ router.get('/tracks/:id/ban-youtube', authenticate, h(async (req, res) => {
   const id = so(req.params.id);
   const lay = () => prisma.musicYoutubeSuggestion.findFirst({ where: { trackId: id, trangThai: { not: 'BO' } }, orderBy: [{ diem: 'desc' }, { id: 'asc' }] });
   let g = await lay();
-  if (!g) { await timGoiY(id); g = await lay(); }
+  if (!g) { await timGoiY(id, req.userId!); g = await lay(); }
   res.json({ success: true, data: g ? { videoId: g.videoId, tieuDe: g.tieuDe, kenh: g.kenh, giay: g.giay } : null });
 }));
 
@@ -157,6 +157,7 @@ router.patch('/admin/tracks/:id/thong-tin', ...chu, h(async (req, res) => {
   if (coQuyen && !((d.nguonQuyen === undefined ? cu.nguonQuyen : d.nguonQuyen) as string | null)) throw new AppError('Ghi rõ vì sao bạn có quyền phát bài này (tự làm, đã mua, được cho phép…)', 400, 'THIEU_NGUON_QUYEN');
   if (!coQuyen) d.hocBai = false; // hết quyền phát thì cũng thôi mở cho mọi người lúc học
   const t = await prisma.musicTrack.update({ where: { id }, data: d });
+  if (t.title !== cu.title || t.artist !== cu.artist) await quenKhongCo(id); // tên mới thì đáng tìm lại trên YouTube
   res.json({ success: true, data: { ...t, fileSize: t.fileSize === null ? null : Number(t.fileSize) } });
 }));
 

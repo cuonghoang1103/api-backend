@@ -1,11 +1,13 @@
 /**
  * Tìm mã YouTube cho bài CHƯA có mã (71 bài lúc 22/12/2026). KHÔNG tự gán: chỉ cất gợi ý, chủ máy bấm duyệt từng bài ở
  * /admin/music. Người khác nghe bài chưa nối thì được mời nghe bản gợi ý đầu (ghi rõ là bản tìm được).
- * Mỗi lần tìm tốn 100 đơn vị quota YouTube ⇒ mỗi bài chỉ tìm một lần, trần 50 lượt/ngày cho cả hai đường.
+ * Mỗi lần tìm tốn 100 đơn vị quota YouTube ⇒ mỗi bài chỉ tìm một lần (kể cả khi không ra gì), trần 50 lượt/ngày cho cả hai
+ * đường, mỗi người nghe tối đa 10 lượt trong số đó.
  */
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { AppError } from '../../middleware/errorHandler.js';
+import { taoLuotNgay } from '../../utils/hangDoi.js';
 import { sachChu } from './chuBai.js';
 import { maCuaBai } from './cachNghe.js';
 
@@ -31,13 +33,31 @@ function xinLuot(): boolean {
 }
 const giayIso = (s: string | undefined) => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(s ?? ''); return m ? (+(m[1] ?? 0)) * 3600 + (+(m[2] ?? 0)) * 60 + +(m[3] ?? 0) : null; };
 
-export async function timGoiY(trackId: number): Promise<number> {
+const luotNguoi = taoLuotNgay(10);
+const dangTim = new Map<number, Promise<number>>();
+/**
+ * Dòng đánh dấu "đã tìm, không có": videoId rỗng, trạng thái BO nên không nơi nào hiện ra, mà `count` và `none` vẫn thấy.
+ * Đổi tên bài hay ca sĩ thì xoá dòng này (`quenKhongCo`) để tìm lại.
+ */
+const KHONG_CO = '';
+export const quenKhongCo = (trackId: number) => prisma.musicYoutubeSuggestion.deleteMany({ where: { trackId, videoId: KHONG_CO } });
+
+/** `nguoiNghe`: tính vào lượt của người đó; bỏ trống khi chủ máy tìm hàng loạt. */
+export function timGoiY(trackId: number, nguoiNghe?: number): Promise<number> {
+  const dang = dangTim.get(trackId);
+  if (dang) return dang;
+  const p = timMoi(trackId, nguoiNghe).finally(() => dangTim.delete(trackId));
+  dangTim.set(trackId, p);
+  return p;
+}
+async function timMoi(trackId: number, nguoiNghe?: number): Promise<number> {
   const t = await prisma.musicTrack.findUnique({ where: { id: trackId } });
   if (!t || !t.active) throw new AppError('Không có bài này', 404, 'TRACK_NOT_FOUND');
   if (maCuaBai(t)) return 0;
   if (await prisma.musicYoutubeSuggestion.count({ where: { trackId } })) return 0;
   if (!config.youtubeApiKey) throw new AppError('Chưa cấu hình YOUTUBE_API_KEY', 503, 'YOUTUBE_NOT_CONFIGURED');
-  if (!xinLuot()) throw new AppError('Hôm nay đã hết lượt tìm trên YouTube, mai thử lại.', 429, 'HET_LUOT_TIM');
+  if (nguoiNghe !== undefined && !luotNguoi.xin(nguoiNghe)) throw new AppError('Hôm nay bạn đã tìm đủ 10 bài chưa có bản YouTube, mai thử tiếp nhé.', 429, 'HET_LUOT_TIM');
+  if (!xinLuot()) { if (nguoiNghe !== undefined) luotNguoi.tra(nguoiNghe); throw new AppError('Hôm nay đã hết lượt tìm trên YouTube, mai thử lại.', 429, 'HET_LUOT_TIM'); }
   const g = (p: string, q: Record<string, string>) => {
     const u = new URL(`https://www.googleapis.com/youtube/v3/${p}`);
     for (const [k, v] of Object.entries({ ...q, key: config.youtubeApiKey! })) u.searchParams.set(k, v);
@@ -45,12 +65,14 @@ export async function timGoiY(trackId: number): Promise<number> {
   };
   const s = await g('search', { part: 'snippet', type: 'video', videoEmbeddable: 'true', maxResults: '6', q: `${sachChu(t.title)} ${sachChu(t.artist)}`.slice(0, 120) });
   const ids = ((s.items ?? []) as any[]).map((x) => x.id?.videoId).filter((x) => /^[\w-]{11}$/.test(x ?? ''));
-  if (!ids.length) return 0;
+  const khongCo = async () => { await prisma.musicYoutubeSuggestion.createMany({ data: [{ trackId, videoId: KHONG_CO, tieuDe: '', kenh: '', diem: 0, trangThai: 'BO' }], skipDuplicates: true }); return 0; };
+  if (!ids.length) return khongCo();
   const v = await g('videos', { part: 'snippet,contentDetails', id: ids.join(',') });
   const ds = ((v.items ?? []) as any[]).map((x) => {
     const m = { videoId: String(x.id), tieuDe: sachChu(x.snippet?.title, 300), kenh: sachChu(x.snippet?.channelTitle, 200), giay: giayIso(x.contentDetails?.duration) };
     return { ...m, trackId, diem: diemKhop({ title: t.title, artist: t.artist, giay: t.durationSeconds }, m) };
   }).sort((a, b) => b.diem - a.diem).slice(0, 3);
+  if (!ds.length) return khongCo();
   await prisma.musicYoutubeSuggestion.createMany({ data: ds, skipDuplicates: true });
   return ds.length;
 }

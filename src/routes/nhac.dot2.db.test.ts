@@ -30,7 +30,7 @@ globalThis.fetch = (async (vao: RequestInfo | URL, init?: RequestInit) => {
     const d = +m[1]!, c = m[2] ? +m[2] : TIENG.length - 1; const b = TIENG.subarray(d, c + 1);
     return new Response(b, { status: 206, headers: { 'content-type': 'audio/mpeg', 'content-length': String(b.length), 'content-range': `bytes ${d}-${c}/${TIENG.length}` } });
   }
-  if (u.pathname === '/youtube/v3/search') { soLanTimYT += 1; return j({ items: [{ id: { videoId: 'ccccccccccc' } }, { id: { videoId: 'ddddddddddd' } }] }); }
+  if (u.pathname === '/youtube/v3/search') { soLanTimYT += 1; if (/khongco/.test(u.searchParams.get('q') ?? '')) return j({ items: [] }); return j({ items: [{ id: { videoId: 'ccccccccccc' } }, { id: { videoId: 'ddddddddddd' } }] }); }
   if (u.pathname === '/youtube/v3/videos') return j({ items: [
     { id: 'ddddddddddd', snippet: { title: 'Bài khác hẳn', channelTitle: 'Z' }, contentDetails: { duration: 'PT9M' } },
     { id: 'ccccccccccc', snippet: { title: 'Trống Vắng - Người Hát', channelTitle: 'Người Hát' }, contentDetails: { duration: 'PT3M20S' } }] });
@@ -178,5 +178,20 @@ describe('trang nhạc đợt 2', { skip: !RUN ? 'không có CSDL' : false }, ()
     await goi(admin, `/admin/goi-y-youtube/${g[1].id}`, 'POST', { duyet: false }); assert.equal((await xem()).goiY.length, 1);
     await goi(admin, `/admin/goi-y-youtube/${g[0].id}`, 'POST', { duyet: true }); assert.equal(await xem(), undefined);
     const sau = (await goi(pro, `/tracks/${bai.trong}`)).data; assert.equal(sau.cachNghe, 'youtube'); assert.match(sau.audioUrl, /ccccccccccc/);
+  });
+
+  it('gợi ý YouTube: tìm không ra thì nhớ luôn, bấm dồn chỉ tốn một lượt, đổi tên bài thì tìm lại, mỗi người 10 lượt', async () => {
+    const tao = async (n: number) => { const t = await prisma.musicTrack.create({ data: { title: `khongco ${tag} ${n}`, artist: 'A', localPath: `nhac-rieng/${tag}/${n}.mp3` } }); bai[`kc${n}`] = t.id; return t.id; };
+    const a = await tao(0); soLanTimYT = 0;
+    const d = await Promise.all(Array.from({ length: 5 }, () => goi(pro, `/tracks/${a}/ban-youtube`))); assert.deepEqual(d.map((x) => [x.status, x.data]), Array(5).fill([200, null]));
+    await goi(admin, `/tracks/${a}/ban-youtube`); assert.equal(soLanTimYT, 1, 'đã biết là không có thì không hỏi lại');
+    const c = (await goi(admin, '/admin/goi-y-youtube')).data.find((t: any) => t.id === a); assert.deepEqual(c.goiY, [], 'dòng đánh dấu không hiện ở trang quản trị');
+    await goi(admin, `/admin/tracks/${a}/thong-tin`, 'PATCH', { title: `khongco ${tag} moi` }); await goi(admin, `/tracks/${a}/ban-youtube`); assert.equal(soLanTimYT, 2);
+    const ma: number[] = []; for (let i = 1; i <= 10; i++) ma.push((await goi(pro, `/tracks/${await tao(i)}/ban-youtube`)).status);
+    assert.equal(ma.filter((x) => x === 429).length, 2, 'hai lượt đã dùng cho bài trước'); assert.equal((await goi(admin, `/tracks/${bai.kc10}/ban-youtube`)).status, 200, 'người khác không bị vạ lây');
+  });
+
+  it('lưu nhạc mở: mã rác bị chặn trước, không tốn lượt tải', async () => {
+    goiNgoai.length = 0; assert.equal((await goi(pro, '/nguon-mo/luu', 'POST', { ma: 'la:1' })).status, 400); assert.equal(goiNgoai.length, 0);
   });
 });

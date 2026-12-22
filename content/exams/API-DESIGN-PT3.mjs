@@ -110,14 +110,14 @@ const Q25 = codeQ({
 <li>the timestamp (seconds) is not a whole number or is more than 300 seconds away from ${c('clock.s')}, in either direction: 401;</li>
 <li>no valid signature: 401. Compare with ${c('timingSafeEqual')}; a signature of another length must not throw;</li>
 <li>an id that was already handled: 200, nothing changes;</li>
-<li>otherwise apply the event with ${c('applyEvent')}, then remember the id: 202. When applying fails, let the error out: the id is not remembered, so the sender may try again.</li></ol>
+<li>otherwise apply the event with ${c('applyEvent')}, then remember the id: 202. When applying fails, let the error out: the id is not remembered, so the sender may try again. A signed body that is not JSON counts as such a failure: do not catch the error.</li></ol>
 <p>${c('applyEvent(event)')} is yours, too. ${c('event')} has ${c('booking')}, ${c('version')} and ${c('status')}. Messages may arrive in the wrong order: keep in ${c('STATE')}, for each booking, ${c('{ version, status }')} of the highest version seen.</p>`,
   vi: `<p><b>Câu 25. Nhận webhook cho an toàn.</b> Bên gửi ký ${c('id + "." + timestamp + "." + rawBody')} bằng HMAC-SHA256 và gửi chuỗi base64 trong ${c('webhook-signature: v1,<base64>')}. Header có thể chứa nhiều chữ ký cách nhau bằng dấu cách (lúc đang đổi bí mật); một chữ ký đúng là đủ. Viết ${c('receive(headers, raw)')}, trả về mã trạng thái:</p><ol>
 <li>thiếu header ${c('webhook-id')}, ${c('webhook-timestamp')} hoặc ${c('webhook-signature')}: 400;</li>
 <li>timestamp (giây) không phải số nguyên hoặc lệch quá 300 giây so với ${c('clock.s')}, theo cả hai phía: 401;</li>
 <li>không có chữ ký đúng: 401. So bằng ${c('timingSafeEqual')}; chữ ký có độ dài khác không được làm hàm ném lỗi;</li>
 <li>id đã xử lý rồi: 200, không đổi gì;</li>
-<li>còn lại thì áp dụng sự kiện bằng ${c('applyEvent')}, rồi nhớ id: 202. Áp dụng thất bại thì để lỗi bay ra: id không được nhớ, nên bên gửi được thử lại.</li></ol>
+<li>còn lại thì áp dụng sự kiện bằng ${c('applyEvent')}, rồi nhớ id: 202. Áp dụng thất bại thì để lỗi bay ra: id không được nhớ, nên bên gửi được thử lại. Body đã ký đúng mà không phải JSON cũng là một thất bại như thế: đừng bắt lỗi đó.</li></ol>
 <p>${c('applyEvent(event)')} cũng do bạn viết. ${c('event')} có ${c('booking')}, ${c('version')} và ${c('status')}. Tin có thể tới sai thứ tự: trong ${c('STATE')}, giữ cho mỗi lượt đặt ${c('{ version, status }')} của version cao nhất đã thấy.</p>`,
   cho: String.raw`
 'use strict';

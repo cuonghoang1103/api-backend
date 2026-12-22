@@ -24,7 +24,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events",
     "ten": "4.5 — DOM và sự kiện: làm trang tương tác",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/html-css",
@@ -41,7 +41,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events",
     "ten": "4.5 — DOM và sự kiện: làm trang tương tác",
     "nguon": "Nền tảng Lập trình Web · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/web-design/learn?lessonSlug=wed201c-events-validation",
@@ -66,25 +66,25 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-5-node-npm",
     "ten": "1.5 — Node & npm: chạy JS và cài thư viện",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-1-package-json",
     "ten": "4.1 — package.json và npm scripts",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
     "ten": "4.2 — Semver và lockfile",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-3-bao-mat-npm",
     "ten": "4.3 — An toàn chuỗi cung ứng",
     "nguon": "Node.js · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -101,7 +101,7 @@
     "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
     "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
     "nguon": "Git & GitHub · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-3-1-nhanh-la-gi",
@@ -113,7 +113,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-1-4-github",
     "ten": "1.4 — GitHub: mã của bạn trên đám mây",
     "nguon": "Nền tảng Lập trình Web · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
@@ -148,7 +148,7 @@
     "href": "/courses/nextjs/learn?lessonSlug=nextjs-13-2-tailwind-nen-tang",
     "ten": "13.2 — Nền tảng Tailwind: utility, responsive, trạng thái",
     "nguon": "Next.js: The React Framework · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/react",
@@ -194,19 +194,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-1-runtime-la-gi",
     "ten": "2.1 — Node.js thật ra là cái gì",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-3-1-path-fs",
     "ten": "3.1 — path và fs",
     "nguon": "Node.js · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-5-module",
     "ten": "1.5 — Module: CommonJS và ES Modules",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-practice",
@@ -258,19 +258,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-5-5-notes-api",
     "ten": "5.5 — Ráp thành Notes API hoàn chỉnh",
     "nguon": "Node.js · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-3-validate-schema",
     "ten": "6.3 — Kiểm tra dữ liệu bằng lược đồ",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-3-crud-transaction",
     "ten": "7.3 — CRUD, transaction, và đổi ruột Notes API sang PostgreSQL",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/nodejs-express",
@@ -328,7 +328,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-7-3-jwt",
     "ten": "7.3 — JWT: token tự chứng minh",
     "nguon": "Nền tảng Lập trình Web · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-4-1-giai-ma-bang-tay",
@@ -340,7 +340,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-8-2-jwt-access-refresh",
     "ten": "8.2 — JWT, refresh token và xoay vòng",
     "nguon": "Node.js · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=auth",
@@ -363,7 +363,7 @@
     "href": "/courses/redis/learn?lessonSlug=rd-0-3-nam-phut",
     "ten": "0.3 — Năm phút đầu tiên của bạn",
     "nguon": "Redis · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-2-2-het-han",
@@ -372,10 +372,16 @@
     "kieu": "video"
    },
    {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-13-2-redis-cache",
+    "ten": "13.2 — Redis làm cache: TTL và tuần tự hoá",
+    "nguon": "Spring Boot · Chương 13",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/redis",
@@ -392,7 +398,7 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-5-full-stack-picture",
     "ten": "10.5 — Bức tranh full-stack, và điều tiếp theo",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/react/learn?lessonSlug=rx-14-2-api-that",
@@ -441,40 +447,16 @@
   "body": "**AWS** (Amazon Web Services) cho thuê hạ tầng theo nhu cầu. Bốn dịch vụ nền tảng nhất để chạy một ứng dụng web: **EC2** (máy chủ ảo), **S3** (lưu file dạng object), **VPC** (mạng riêng ảo) và **Route 53** (DNS).\n\n### Vì sao cần biết\nNhiều công ty chạy trên AWS, và các nhà cung cấp khác (GCP, Azure, VPS thường) có khái niệm tương đương. Hiểu bốn thứ này là đủ để đưa một ứng dụng lên mạng một cách bài bản.\n\n### Ý chính\n- **EC2**: chọn loại instance (CPU/RAM), image hệ điều hành (AMI), cặp khoá SSH. **Security group** là tường lửa theo instance: mặc định chặn hết vào, bạn chỉ mở cổng cần thiết (22 cho SSH từ IP của bạn, 80/443 cho web).\n- **S3**: lưu file trong **bucket** theo khoá (key); rất bền, tính tiền theo dung lượng và lượt truy cập. Mặc định riêng tư; cấp quyền bằng IAM hoặc URL ký sẵn, không mở công khai nếu không cần.\n- **VPC**: mạng riêng chia thành **subnet** (dải CIDR như `10.0.1.0/24`). Subnet công khai có đường ra Internet Gateway; tài nguyên nhạy cảm như database nên nằm subnet riêng.\n- **Route 53**: trỏ tên miền về IP hay dịch vụ bằng bản ghi A/AAAA/CNAME; chú ý TTL khi đổi bản ghi.\n- **IAM**: cấp quyền tối thiểu cần thiết; không dùng khoá root cho công việc hằng ngày.\n\n```bash\n# kết nối vào EC2 bằng khoá riêng\nchmod 400 khoa.pem\nssh -i khoa.pem ubuntu@<dia-chi-public>\n```\n\n### Lỗi hay gặp\n- Mở bucket S3 hoặc cổng database ra toàn Internet.\n- Commit khoá truy cập AWS lên GitHub, nơi bot quét ra chỉ sau vài phút.\n- Quên tắt instance thử nghiệm nên hoá đơn phát sinh; hãy đặt cảnh báo ngân sách.\n\nLưu ý: nội dung web hiện chưa có bài thực hành riêng cho AWS; các bài gắn kèm dạy khái niệm compute, lưu trữ, mạng và DNS làm nền.",
   "lessons": [
    {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-1-1-compute",
-    "ten": "1.1 — Compute: EC2 & Lambda",
-    "nguon": "Cloud Computing · Chapter 1",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-2-1-storage",
-    "ten": "2.1 — Lưu trữ: S3 & EBS",
-    "nguon": "Cloud Computing · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-4-1-network-architecture",
-    "ten": "4.1 — Mạng & thiết kế well-architected",
-    "nguon": "Cloud Computing · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
-   },
-   {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-1-ipv4-cidr",
     "ten": "2.1 — IPv4, CIDR và chia subnet bằng tay",
     "nguon": "Networking for Developers · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -520,7 +502,7 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-1-bon-buoc",
     "ten": "0.1 — Bốn bước, và bốn kiểu hỏng",
     "nguon": "Deploy lên VPS · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-1-ten-mien-dns",
@@ -561,7 +543,7 @@
     "href": "/courses/github-actions/learn?lessonSlug=ga-0-3-doc-mot-workflow",
     "ten": "0.3 — Đọc một workflow THẬT, từng dòng một",
     "nguon": "GitHub Actions · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-15-1-ci-cho-pr",
@@ -608,6 +590,20 @@
     "title": "Terraform - Get Started (HashiCorp Developer)",
     "url": "https://developer.hashicorp.com/terraform/tutorials"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Infrastructure as Code là gì, lịch sử, và những sự cố do server dựng tay",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-2-4-vong-doi",
+    "ten": "2.4 — Vòng đời: init, plan, apply, destroy, và đọc một bản plan",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 2",
+    "kieu": "video"
+   }
   ]
  },
  "Tự động hoá & Hạ tầng › Checkpoint: CI/CD & Monitoring": {
@@ -623,13 +619,13 @@
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-9-4-bao-dong",
     "ten": "9.4 — Báo động theo XU HƯỚNG, không theo ngưỡng",
     "nguon": "Deploy lên VPS · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-8-5-kiem-tu-ben-ngoai",
     "ten": "8.5 — Kiểm từ bên ngoài, chỗ người dùng đứng",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",

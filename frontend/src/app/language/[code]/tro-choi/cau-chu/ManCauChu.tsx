@@ -16,6 +16,9 @@ import {
 } from '../khung';
 import type { ManProps } from '../TrangGame';
 import s from './cauchu.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from '../chu';
+import { chuLuc } from '../../../chuLuc';
 
 type TrangThaiCa = 'boi' | 'cuon' | 'giay' | 'tron' | 'sang';
 type Ca = {
@@ -98,6 +101,7 @@ export function CanhHoXemThu({ nn = 'ja' }: { nn?: NnGame }) {
 }
 
 export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: ManProps) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const de = deGoc as MucTroChoi[];
   const tinhGio = luaChon.cheDo !== 'vuot-chang';
   const cach = luaChon.cachHien;
@@ -218,7 +222,7 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       });
       capDs();
       if (cach !== 'chu') noi(dich);
-      if (vang) bao('✨ Cá vàng — từ khó, +15!', 1.3);
+      if (vang) bao(chuLuc(CHU).caVang, 1.3);
       dongBo();
     }
 
@@ -235,7 +239,7 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       tieng.dung(e.combo);
       datGau(e.combo >= 5 ? 'wow' : 'vui', 1);
       them({ loai: 'chu', x: c.x, y: c.y - 30, chu: `+${diem}${e.combo >= 3 ? ` · ×${e.combo}` : ''}`, mau: c.vang ? 'vang' : 'tot' });
-      bao(`${cau.muc.chu}${nn !== 'en' && coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}${hop >= 3 ? ' · 📈 nhớ khá' : ''}`, 1.2);
+      bao(`${cau.muc.chu}${nn !== 'en' && coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}${hop >= 3 ? chuLuc(CHU).nhoKha : ''}`, 1.2);
       if (cach === 'chu') noi(cau.muc);
       setGio((g) => [...g.slice(-11), cau.muc]);
       e.choCauMoi = 0.95;
@@ -257,7 +261,7 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       e.lo = true;
       tieng.sai();
       datGau('buon', 1.6);
-      bao(`${ly} Đáp án: ${cau.muc.chu}${nn !== 'en' && coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}`, 2.2);
+      bao(chuLuc(CHU).dapAn(ly, cau.muc.chu, nn !== 'en' && coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : '', cau.muc.nghia), 2.2);
       noi(cau.muc);
       e.choCauMoi = tinhGio ? 1.7 : 2.1;
       dongBo();
@@ -330,7 +334,7 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
           const dx = c.x - e.mocX, dy = c.y - e.mocY, d = Math.hypot(dx, dy), di = 1250 * tiLe() * 0.7 * dt;
           if (d <= Math.max(14, di)) {
             e.mocX = c.x; e.mocY = c.y;
-            if (c.laDich) trung(c); else matLuot(c, 'Nhầm cá rồi!');
+            if (c.laDich) trung(c); else matLuot(c, chuLuc(CHU).nhamCa);
           } else { e.mocX += (dx / d) * di; e.mocY += (dy / d) * di; }
         }
       } else if (e.day.k === 'cuon') {
@@ -362,12 +366,12 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       if (tinhGio) {
         const con = Math.max(0, 60 - e.tgChoi);
         if (Math.ceil(con) !== e.giayHien) { e.giayHien = Math.ceil(con); if (e.giayHien <= 5 && e.giayHien > 0) tieng.cham(); dongBo(); }
-        if (con <= 0) { ket('Hết giờ!'); return; }
+        if (con <= 0) { ket(chuLuc(CHU).hetGio); return; }
       }
       if (e.choCauMoi > 0) {
         e.choCauMoi -= dt;
         if (e.choCauMoi <= 0) {
-          if (!tinhGio && e.tim <= 0) { ket('Hết tim rồi!'); return; }
+          if (!tinhGio && e.tim <= 0) { ket(chuLuc(CHU).hetTim); return; }
           if (!tinhGio && e.cauTrongChang >= canChang()) {
             e.changQua = e.chang; e.diem += 20 * e.chang;
             if (e.chang % 3 === 0) e.tim = Math.min(3, e.tim + 1);
@@ -381,7 +385,7 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       }
       if (e.cau && e.day.k === 'nghi') {
         e.conGio = Math.max(0, e.conGio - dt / e.tongGio);
-        if (e.conGio <= 0) matLuot(null, 'Cá chán mồi rồi!');
+        if (e.conGio <= 0) matLuot(null, chuLuc(CHU).caChan);
       }
     }
 
@@ -453,7 +457,7 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
           <path ref={dayEl} className={s.dayCau} />
         </svg>
         <div className={s.gauChoi}><Gau phuKien="non" tamTrang={hud.gau} size={104} /></div>
-        <div className={s.gio} title="Giỏ cá của ván này">
+        <div className={s.gio} title={tx.gioCa}>
           <span>🧺</span><b>{hud.gio}</b>
           <div className={s.gioCa}>{gio.slice(-5).map((m, i) => <i key={`${m.k}-${i}`} lang={nn}>{m.chu.slice(0, nn === 'en' ? 5 : 3)}</i>)}</div>
         </div>
@@ -490,18 +494,18 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
 
         {/* HUD */}
         <div className={s.hud}>
-          <div className={s.hudO}><small>Điểm</small><b>{hud.diem}</b></div>
+          <div className={s.hudO}><small>{tx.diem}</small><b>{hud.diem}</b></div>
           {hud.combo >= 2 && <div className={`${s.hudO} ${s.hudCombo}`} key={hud.combo}><small>Combo</small><b>×{hud.combo}</b></div>}
           <div className={s.hudGian} />
           {tinhGio
-            ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>Còn</small><b>{hud.giay}s</b></div>
+            ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>{tx.con}</small><b>{hud.giay}s</b></div>
             : (
               <>
-                <div className={s.hudO}><small>Chặng {hud.chang}</small><div className={s.thanhChang}><i style={{ width: `${hud.tienChang * 100}%` }} /></div></div>
-                <div className={s.hudO} aria-label={`${hud.tim} tim`}><small>Tim</small><b className={s.tim}>{[1, 2, 3].map((i) => <span key={i} data-con={i <= hud.tim ? '1' : '0'}>♥</span>)}</b></div>
+                <div className={s.hudO}><small>{tx.chang(hud.chang)}</small><div className={s.thanhChang}><i style={{ width: `${hud.tienChang * 100}%` }} /></div></div>
+                <div className={s.hudO} aria-label={tx.soTim(hud.tim)}><small>{tx.tim}</small><b className={s.tim}>{[1, 2, 3].map((i) => <span key={i} data-con={i <= hud.tim ? '1' : '0'}>♥</span>)}</b></div>
               </>
             )}
-          <button type="button" className={s.hudNut} onClick={() => datTamDung(true)} aria-label="Tạm dừng">❚❚</button>
+          <button type="button" className={s.hudNut} onClick={() => datTamDung(true)} aria-label={tx.tamDung}>❚❚</button>
         </div>
 
         {/* Thẻ đề */}
@@ -513,39 +517,39 @@ export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: M
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {cau.muc.hienAnh && <img className={s.deAnh} src={anhTu(cau.muc.anh)} alt="" draggable={false} />}
                 <div className={s.deChu}>
-                  <small>Câu con cá mang {TEN_CHU[nn]} của</small>
+                  <small>{tx.cauChuCua(TEN_CHU(lg)[nn])}</small>
                   <b>{cau.muc.nghia}</b>
                 </div>
               </>
             )}
             {cach === 'chu' && (
               <div className={s.deChu}>
-                <small>Câu con cá mang nghĩa của</small>
+                <small>{tx.cauNghiaCua}</small>
                 <b className={s.deNhat}><ChuNhat jp={cau.muc.jp} kana={luaChon.kana} /></b>
                 {hud.lo && <em>{cau.muc.ro}</em>}
               </div>
             )}
             {cach === 'nghe' && (
               <div className={s.deChu}>
-                <small>Nghe rồi câu con cá mang đúng nghĩa</small>
+                <small>{tx.ngheCau}</small>
                 {hud.lo ? <b className={s.deNhat}><ChuNhat jp={cau.muc.jp} /></b> : <b className={s.deAn}>？？？</b>}
               </div>
             )}
-            <button type="button" className={`${s.deLoa} ${cach === 'nghe' ? s.deLoaTo : ''}`} onClick={() => noi(cau.muc)} aria-label="Nghe lại" disabled={cach === 'chu' && !hud.lo}>🔊</button>
+            <button type="button" className={`${s.deLoa} ${cach === 'nghe' ? s.deLoaTo : ''}`} onClick={() => noi(cau.muc)} aria-label={tx.ngheLai} disabled={cach === 'chu' && !hud.lo}>🔊</button>
             <div className={s.deGio}><div ref={gioEl} /></div>
           </div>
         )}
 
         {hud.bao && <div className={s.bao} key={hud.bao}>{hud.bao}</div>}
 
-        {hud.pha === 'dem' && <div className={s.phu}><div className={s.demSo} key={hud.dem}>{hud.dem}</div><p>Chạm vào con cá mang đáp án đúng</p></div>}
-        {hud.pha === 'chuyen' && <div className={s.phu}><div className={s.quaChang}>Qua chặng {hud.chang}! <small>+{20 * hud.chang} điểm{hud.chang % 3 === 0 ? ' · +1 ♥' : ''}</small></div></div>}
+        {hud.pha === 'dem' && <div className={s.phu}><div className={s.demSo} key={hud.dem}>{hud.dem}</div><p>{tx.chamCa}</p></div>}
+        {hud.pha === 'chuyen' && <div className={s.phu}><div className={s.quaChang}>{tx.quaChang(hud.chang)}{' '}<small>{tx.thuongDiem(20 * hud.chang, hud.chang % 3 === 0 ? ' · +1 ♥' : '')}</small></div></div>}
         {hud.tamDung && (
           <div className={`${s.phu} ${s.phuMo}`}>
             <div className={s.hop}>
-              <h3>Tạm dừng</h3>
-              <button type="button" className={s.nutTo} onClick={() => datTamDung(false)}>▶ Chơi tiếp</button>
-              <button type="button" className={s.nutNho} onClick={onThoat}>Thoát về sảnh</button>
+              <h3>{tx.tamDung}</h3>
+              <button type="button" className={s.nutTo} onClick={() => datTamDung(false)}>{tx.choiTiep}</button>
+              <button type="button" className={s.nutNho} onClick={onThoat}>{tx.thoatSanh}</button>
             </div>
           </div>
         )}

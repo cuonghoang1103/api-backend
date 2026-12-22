@@ -11,22 +11,25 @@ import { CanhLeHoiXemThu } from './tai-thinh/ManTaiThinh';
 import { CanhDoiDapXemThu } from './doi-dap/ManDoiDap';
 import { HOP_CAO_NHAT, TEN_HOP, TEN_NN, docChuoi, docKyLuc, docSoNho, docXu, laNnGame, useSoNho, type NnGame } from './khung';
 import s from './trochoi.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
-const NGUON: Record<NnGame, string> = {
-  ja: 'Dekiru Bài 1–10 · 49 chủ đề có ảnh · trắc nghiệm ngữ pháp đã soát',
-  zh: '~1.200 từ có ảnh theo 49 chủ đề · ngữ pháp HSK 1–6',
-  en: '~1.600 từ có ảnh theo chủ đề + tiếng Anh IT · ngữ pháp A1–C1',
-};
+const NGUON = (lg: Lg): Record<NnGame, string> => ({
+  ja: CHU[lg].nguonJa,
+  zh: CHU[lg].nguonZh,
+  en: CHU[lg].nguonEn,
+});
 
-const SAP_CO: Array<{ bieu: string; ten: string; moTa: string; nhan: string; nho: string }> = [
-  { bieu: '🏃', ten: 'Gấu Chạy Ghép Câu', moTa: 'Gấu chạy 3 làn, ăn đúng MẢNH tiếp theo của câu — ghép xong nhảy qua cổng, đọc to cả câu.', nhan: 'Đã có trên iOS', nho: 'Trật tự câu · trợ từ' },
-  { bieu: '🖌️', ten: 'Gấu Thư Pháp', moTa: 'Chữ trôi xuống — VIẾT TAY đúng chữ (Apple Pencil / ngón tay) để Gấu vung bút hạ.', nhan: 'Đã có trên iOS', nho: 'Kana · chữ Hán theo nét' },
-  { bieu: '🍜', ten: 'Bếp Gấu Bận Rộn', moTa: 'Khách gọi món kèm số đếm — kéo đúng món, đủ số lượng vào khay trước khi khách hết kiên nhẫn.', nhan: 'Đã có trên iOS', nho: 'Nghe hiểu · số đếm' },
-  { bieu: '☄️', ten: 'Gấu Canh Trời', moTa: 'Chữ rơi từ trời — gõ đúng cách đọc để Gấu bắn hạ trước khi chạm đất.', nhan: 'Đã có trên iOS', nho: 'Cách đọc · gõ' },
-];
+const SAP_CO = (lg: Lg): Array<{ bieu: string; ten: string; moTa: string; nhan: string; nho: string }> => ([
+  { bieu: '🏃', ten: CHU[lg].sap1, moTa: CHU[lg].sap1Mo, nhan: CHU[lg].coIos, nho: CHU[lg].sap1Nho },
+  { bieu: '🖌️', ten: CHU[lg].sap2, moTa: CHU[lg].sap2Mo, nhan: CHU[lg].coIos, nho: CHU[lg].sap2Nho },
+  { bieu: '🍜', ten: CHU[lg].sap3, moTa: CHU[lg].sap3Mo, nhan: CHU[lg].coIos, nho: CHU[lg].sap3Nho },
+  { bieu: '☄️', ten: CHU[lg].sap4, moTa: CHU[lg].sap4Mo, nhan: CHU[lg].coIos, nho: CHU[lg].sap4Nho },
+]);
 
 /** 🎮 Sảnh trò chơi CT Language — /language/<ja|zh|en>/tro-choi (29/11/2026). */
 export default function TroChoiPage() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const code = String(useParams().code);
   const nn = laNnGame(code) ? code : null;
   const [san, setSan] = useState(false);
@@ -46,25 +49,25 @@ export default function TroChoiPage() {
 
   if (!nn) return <ChuaCoNgonNgu code={code} />;
   const game = [
-    { g: GAME_CAU_CHU, canh: <CanhHoXemThu nn={nn} />, duong: 'cau-chu', nho: 'Từ vựng · nghe → chữ', nhan: 'Chung bảng điểm với iOS' },
-    { g: GAME_TAI_THINH, canh: <CanhLeHoiXemThu />, duong: 'tai-thinh', nho: 'Nghe → ảnh · tự gọi tên', nhan: 'Chung bảng điểm với iOS' },
-    { g: GAME_DOI_DAP, canh: <CanhDoiDapXemThu />, duong: 'doi-dap', nho: 'Phản xạ hỏi – đáp · ngữ pháp', nhan: 'Trò mới' },
+    { g: GAME_CAU_CHU[lg], canh: <CanhHoXemThu nn={nn} />, duong: 'cau-chu', nho: tx.nho1, nhan: tx.chungBang },
+    { g: GAME_TAI_THINH[lg], canh: <CanhLeHoiXemThu />, duong: 'tai-thinh', nho: tx.nho2, nhan: tx.chungBang },
+    { g: GAME_DOI_DAP[lg], canh: <CanhDoiDapXemThu />, duong: 'doi-dap', nho: tx.nho3, nhan: tx.troMoi },
   ];
   return (
-    <KhungTrang code={code} tieuDe="Sảnh">
+    <KhungTrang code={code} tieuDe={tx.sanh}>
       <header className={s.heroSanh}>
         <div className={s.heroChu}>
-          <div className={s.kicker}>CT Language · {TEN_NN[nn]} · {NGUON[nn]}</div>
-          <h1 className={s.h1}>Vừa chơi, vừa học, <em>vừa nhớ</em>.</h1>
-          <p className={s.khauHieu}>Mỗi ván 1–2 phút. Trò nào cũng dùng chung một <b>sổ nhớ</b>: từ sắp quên ra trước, từ vừa sai quay lại ngay trong ván.</p>
+          <div className={s.kicker}>CT Language · {TEN_NN(lg)[nn]} · {NGUON(lg)[nn]}</div>
+          <h1 className={s.h1}>{tx.h1a}{' '}<em>{tx.h1b}</em>.</h1>
+          <p className={s.khauHieu}>{tx.moiVan}{' '}<b>{tx.soNho}</b>{tx.moiVanSau}</p>
           <div className={s.daySo}>
-            <div><b>🔥 {chuoi.dem}</b><small>ngày liên tiếp{chuoi.homNay ? ' · hôm nay ✓' : ''}</small></div>
-            <div><b>🪙 {xu}</b><small>xu</small></div>
-            <div><b>{tk ? tk.thuoc : '—'}<i>/{tk?.tong ?? 0}</i></b><small>đã nhớ khá trở lên</small></div>
-            <div><b>{tk ? tk.toiHan : '—'}</b><small>tới hạn ôn</small></div>
+            <div><b>🔥 {chuoi.dem}</b><small>{tx.ngayLienTiep}{chuoi.homNay ? tx.homNay : ''}</small></div>
+            <div><b>🪙 {xu}</b><small>{tx.xu}</small></div>
+            <div><b>{tk ? tk.thuoc : '—'}<i>/{tk?.tong ?? 0}</i></b><small>{tx.daNhoKha}</small></div>
+            <div><b>{tk ? tk.toiHan : '—'}</b><small>{tx.toiHan}</small></div>
           </div>
         </div>
-        <div className={s.heroGau}><GauMua bieuCam="vui" dang="vayChao" skin={skinTheoNgonNgu(nn)} kichThuoc={176} nhan="Gấu CT vẫy chào" /></div>
+        <div className={s.heroGau}><GauMua bieuCam="vui" dang="vayChao" skin={skinTheoNgonNgu(nn)} kichThuoc={176} nhan={tx.gauVay} /></div>
       </header>
 
       <div className={s.luoiGame}>
@@ -76,8 +79,8 @@ export default function TroChoiPage() {
               <h2 className={s.h2}>{g.ten}</h2>
               <p className={s.mo}>{g.khauHieu}</p>
               <div className={s.theGameChan}>
-                <span className={s.mo}>Kỷ lục: <b>{san ? Math.max(docKyLuc(g.ma, '60-giay', nn), docKyLuc(g.ma, 'vuot-chang', nn)) || '—' : '—'}</b></span>
-                <span className={s.nutChoi}>Chơi ▶</span>
+                <span className={s.mo}>{tx.kyLuc}{' '}<b>{san ? Math.max(docKyLuc(g.ma, '60-giay', nn), docKyLuc(g.ma, 'vuot-chang', nn)) || '—' : '—'}</b></span>
+                <span className={s.nutChoi}>{tx.choi}</span>
               </div>
             </div>
           </Link>
@@ -86,22 +89,22 @@ export default function TroChoiPage() {
 
       {tk && (
         <section className={s.the} style={{ marginTop: 28 }}>
-          <h3 className={s.h3}>Sổ nhớ {TEN_NN[nn]} <span className={s.mo}>— {tk.tong} từ / câu đã gặp trong trò chơi</span></h3>
+          <h3 className={s.h3}>{tx.soNhoNn(TEN_NN(lg)[nn])}{' '}<span className={s.mo}>{tx.daGap(tk.tong)}</span></h3>
           <div className={s.soNho}>
             {tk.hop.map((n, i) => (
               <div key={i} className={s.soNhoO}>
                 <div className={s.soNhoCot}><i style={{ height: `${tk.tong ? Math.max(n ? 6 : 0, (n / tk.tong) * 100) : 0}%` }} data-h={i} /></div>
-                <b>{n}</b><small>{TEN_HOP[i]}</small>
+                <b>{n}</b><small>{TEN_HOP(lg)[i]}</small>
               </div>
             ))}
           </div>
-          <p className={s.mo}>Đúng ⇒ lên một hộp, hẹn gặp lại sau 10 phút → 1 → 3 → 7 → 16 ngày. Sai ⇒ về hộp “Vừa gặp”. <SoNhoDongBo />.</p>
+          <p className={s.mo}>{tx.giaiThichHopNgan}{' '}<SoNhoDongBo />.</p>
         </section>
       )}
 
-      <h3 className={s.h3} style={{ margin: '28px 4px 12px' }}>Sắp lên web <span className={s.mo}>— cùng khung, cùng bảng điểm với app</span></h3>
+      <h3 className={s.h3} style={{ margin: '28px 4px 12px' }}>{tx.sapLen}{' '}<span className={s.mo}>{tx.sapLenMo}</span></h3>
       <div className={s.luoiSap}>
-        {SAP_CO.map((x) => (
+        {SAP_CO(lg).map((x) => (
           <div key={x.ten} className={s.theSap}>
             <div className={s.theSapBieu}>{x.bieu}</div>
             <div>

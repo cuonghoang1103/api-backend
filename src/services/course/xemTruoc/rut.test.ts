@@ -137,7 +137,7 @@ test('không bỏ mục nào vì tên dài; bản Việt và bản Anh đủ nh�
     for (const ngonNgu of ['vi', 'en'] as const) assert.equal(rutXemTruoc(h, { ngonNgu }).khaiNiem.length, so, `${slug} ${ngonNgu}`);
   }
   const dai = 'Confused Deputy / Indirect Prompt Injection (Phó tướng bị lừa / tiêm chỉ dẫn gián tiếp)';
-  assert.equal(rutXemTruoc(`<h3>Thuật ngữ</h3><ul><li><strong>${dai}</strong>: lệnh độc giấu trong dữ liệu.</li></ul>`).khaiNiem[0]?.ten, dai);
+  assert.equal(rutXemTruoc(`<h3>Thuật ngữ</h3><div class="kv"><span class="k">${dai}</span><span class="v">Lệnh độc giấu trong dữ liệu.</span></div>`).khaiNiem[0]?.ten, dai);
 });
 
 test('câu nói sai trong ngoặc kép là điều cần nhớ, không phải thuật ngữ', () => {

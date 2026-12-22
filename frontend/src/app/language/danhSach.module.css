@@ -1,0 +1,12 @@
+/* Danh sách chữ thường. Màu lấy từ --ds-* của nơi đặt (con phố hoặc Cổ điển). */
+.cot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 36px 44px; }
+.cot h3 { padding-bottom: 8px; border-bottom: 2px solid var(--ds-muc); font: var(--ds-h3); }
+.cot ul { list-style: none; margin: 0; padding: 0; columns: 1; }
+.cot li a, .chinh { display: block; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--ds-ke); line-height: 1.45; }
+.cot b { display: block; font-size: 16.5px; font-weight: 650; color: var(--ds-muc); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+.cot span { display: block; font-size: 15px; color: var(--ds-muc-2); }
+.cot a:hover b { text-decoration-color: currentColor; }
+.chinh b { color: var(--ds-nhan); }
+.cot a:focus-visible { outline: 3px solid var(--ds-muc); outline-offset: 2px; }
+.cot li b, .cot li span { display: inline; }
+.cot li b { margin-right: 9px; }

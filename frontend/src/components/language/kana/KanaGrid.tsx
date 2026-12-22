@@ -171,7 +171,7 @@ function KanaCell({
         }}
         title={item.note ?? undefined}
         aria-label={`${item.character}${item.romanization ? ` (${item.romanization})` : ''} — nhấn để nghe, nhấn đúp để xem đầy đủ`}
-        className={`card group relative flex cursor-pointer select-none flex-col items-center justify-center gap-1 rounded-xl transition hover:border-neon-violet/50 hover:shadow-neon focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/50 ${
+        className={`card group relative flex cursor-pointer select-none flex-col items-center justify-center gap-1 rounded-xl transition hover:border-ao-nhan/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 ${
           isLong ? 'min-h-[6rem] p-2' : 'aspect-square p-1'
         }`}
       >
@@ -274,7 +274,7 @@ function KanaCellDetail({
           {item.character}
         </div>
         {item.romanization && (
-          <div className="mb-4 break-words text-lg font-medium text-neon-violet">{item.romanization}</div>
+          <div className="mb-4 break-words text-lg font-medium text-ao-nhan">{item.romanization}</div>
         )}
         {speakable && (
           <div className="mb-4 flex justify-center">
@@ -283,7 +283,7 @@ function KanaCellDetail({
               forceLang={speakable.lang}
               audioUrl={item.audioUrl}
               size={22}
-              className="h-12 w-12 bg-neon-violet/10 hover:bg-neon-violet/20"
+              className="h-12 w-12 bg-ao-nhan/10 hover:bg-ao-nhan/20"
             />
           </div>
         )}
@@ -358,7 +358,7 @@ export default function KanaGrid({
         {/* Vowel column headers */}
         <div className="mb-1.5 grid gap-2" style={{ gridTemplateColumns: cols }}>
           {order.map((v) => (
-            <div key={v} className="text-center text-[11px] font-semibold uppercase tracking-widest text-neon-violet/70">
+            <div key={v} className="text-center text-[11px] font-semibold uppercase tracking-widest text-ao-nhan/70">
               {v}
             </div>
           ))}

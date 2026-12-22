@@ -71,13 +71,13 @@ export function StagePicker({
                 aria-pressed={active}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium ring-1 transition ${
                   active
-                    ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40'
+                    ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
                     : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
                 }`}
               >
                 {active && <Check size={14} />}
                 {g.name}
-                <span className={active ? 'text-neon-violet/70' : 'text-text-muted'}>· {g.items.length}</span>
+                <span className={active ? 'text-ao-nhan/70' : 'text-text-muted'}>· {g.items.length}</span>
               </button>
             );
           })}
@@ -92,14 +92,14 @@ export function StagePicker({
             <button
               type="button"
               onClick={() => setAllStages(true)}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-text-secondary transition hover:text-neon-violet"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-text-secondary transition hover:text-ao-nhan"
             >
               <CheckCheck size={14} /> Tất cả
             </button>
             <button
               type="button"
               onClick={() => setAllStages(false)}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-text-secondary transition hover:text-neon-red"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-text-secondary transition hover:text-ao-sai"
             >
               <Square size={14} /> Bỏ hết
             </button>
@@ -118,8 +118,8 @@ export function StagePicker({
                 aria-pressed={active}
                 className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition ${
                   active
-                    ? 'border-neon-violet/50 bg-neon-violet/10'
-                    : 'border-[var(--border-color)] bg-[var(--bg-surface)] hover:border-neon-violet/30'
+                    ? 'border-ao-nhan/50 bg-ao-nhan/10'
+                    : 'border-[var(--border-color)] bg-[var(--bg-surface)] hover:border-ao-nhan/30'
                 }`}
               >
                 <span
@@ -137,7 +137,7 @@ export function StagePicker({
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition ${
                     active
-                      ? 'border-neon-violet bg-neon-violet text-white'
+                      ? 'border-ao-nhan bg-ao-nhan text-ao-tren'
                       : 'border-[var(--border-color)] text-transparent'
                   }`}
                 >
@@ -163,7 +163,7 @@ export function StagePicker({
                 aria-pressed={active}
                 className={`min-w-[3.5rem] rounded-xl px-4 py-2 text-sm font-semibold ring-1 transition ${
                   active
-                    ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40'
+                    ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
                     : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
                 }`}
               >
@@ -180,7 +180,7 @@ export function StagePicker({
           type="button"
           disabled={!canStart}
           onClick={onStart}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-neon-violet px-6 py-3.5 text-base font-bold text-white shadow-neon transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ao-nhan px-6 py-3.5 text-base font-bold text-ao-tren transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Play size={18} />
           Bắt đầu

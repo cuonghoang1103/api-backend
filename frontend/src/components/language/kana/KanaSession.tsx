@@ -83,7 +83,7 @@ export function KanaSession({
         <button
           type="button"
           onClick={onExit}
-          className="mt-3 rounded-xl bg-neon-violet px-4 py-2 text-sm font-semibold text-white"
+          className="mt-3 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren"
         >
           Quay lại cài đặt
         </button>
@@ -120,14 +120,14 @@ export function KanaSession({
         </p>
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-text-secondary ring-1 ring-[var(--border-color)]">
-            <StageIcon size={13} className="text-neon-violet" />
+            <StageIcon size={13} className="text-ao-nhan" />
             {meta.name}
           </span>
           <span className="text-sm font-semibold text-text-secondary">
             {index + 1} / {total}
           </span>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-neon-green">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-dung">
               <Check size={14} /> {score}
             </span>
             <button
@@ -139,7 +139,7 @@ export function KanaSession({
                 }
               }}
               aria-label="Thoát"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition hover:bg-neon-red/15 hover:text-neon-red"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition hover:bg-ao-sai/15 hover:text-ao-sai"
             >
               <LogOut size={16} />
             </button>
@@ -147,7 +147,7 @@ export function KanaSession({
         </div>
         <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[var(--bg-surface)]">
           <motion.div
-            className="h-full rounded-full bg-neon-violet"
+            className="h-full rounded-full bg-ao-nhan"
             initial={false}
             animate={{ width: `${progress}%` }}
             transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}

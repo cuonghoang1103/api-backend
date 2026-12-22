@@ -6,7 +6,6 @@
  */
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
@@ -20,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { notebookApi, type NotebookFolder, type NotebookEntrySummary, type NotebookEntry, type NotebookLanguage, type NotebookTree } from '@/lib/language-api';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import { SpeakerButton, BackButton } from '@/components/language/primitives';
 import { downloadPdf } from '@/lib/chatExport';
 
@@ -29,7 +29,7 @@ const KIND_LABEL: Record<string, string> = {
 
 export default function NotebookPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-24"><Loader2 className="mx-auto h-6 w-6 animate-spin text-neon-violet" /></div>}>
+    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-24"><Loader2 className="mx-auto h-6 w-6 animate-spin text-ao-nhan" /></div>}>
       <NotebookInner />
     </Suspense>
   );
@@ -205,13 +205,9 @@ function NotebookInner() {
   const flatFolders = tree?.folders ?? [];
 
   return (
-    <div className="mx-auto max-w-6xl px-3 pb-16 pt-20 sm:px-5 sm:pt-24">
-      <div className="mb-4 flex items-center gap-2 text-sm text-text-muted">
-        <BackButton />
-        <Link href="/language" className="inline-flex items-center gap-1 hover:text-neon-violet">My Language</Link>
-      </div>
-      <h1 className="mb-4 flex items-center gap-2.5 font-heading text-2xl font-bold text-text-primary sm:text-3xl">
-        <NotebookPen className="text-neon-violet" /> Sổ tay ngôn ngữ
+    <AoTieng code={code} rong>
+      <h1 className="mb-4 flex items-center gap-2.5 text-[28px] leading-tight text-text-primary sm:text-[38px]">
+        <BackButton className="-ml-2" /> <NotebookPen className="text-ao-nhan" aria-hidden /> Sổ tay ngôn ngữ
       </h1>
 
       {/* Language chips */}
@@ -220,17 +216,17 @@ function NotebookInner() {
           <button
             key={l.code}
             onClick={() => { setCode(l.code); setSelected('all'); }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition ${l.code === code ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'}`}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 text-[15px] font-semibold ring-1 transition ${l.code === code ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'}`}
           >
-            <span>{l.flagEmoji}</span> {l.name}
+            {l.name}
             {l.entryCount > 0 && <span className="text-xs text-text-muted">({l.entryCount})</span>}
-            {l.dueCount > 0 && <span className="rounded-full bg-neon-orange/20 px-1.5 py-0.5 text-[10px] font-bold text-neon-orange">{l.dueCount} đến hạn</span>}
+            {l.dueCount > 0 && <span className="rounded-full bg-ao-cam/20 px-1.5 py-0.5 text-[10px] font-bold text-ao-cam">{l.dueCount} đến hạn</span>}
           </button>
         ))}
       </div>
 
       {loading ? (
-        <div className="py-20 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-neon-violet" /></div>
+        <div className="py-20 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-ao-nhan" /></div>
       ) : (
         <DndContext sensors={dndSensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
         <div className="grid gap-4 md:grid-cols-[minmax(220px,280px)_1fr]">
@@ -238,14 +234,14 @@ function NotebookInner() {
           <aside className="card h-max p-3 shadow-[var(--shadow-md)]">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">Thư mục</span>
-              <button onClick={() => addFolder(null)} title="Tạo thư mục" className="rounded-lg p-1.5 text-text-muted hover:bg-[var(--bg-surface)] hover:text-neon-violet"><FolderPlus size={16} /></button>
+              <button onClick={() => addFolder(null)} title="Tạo thư mục" className="rounded-lg p-1.5 text-text-muted hover:bg-[var(--bg-surface)] hover:text-ao-nhan"><FolderPlus size={16} /></button>
             </div>
-            <button onClick={() => setSelected('all')} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${selected === 'all' ? 'bg-neon-violet/15 text-neon-violet' : 'text-text-secondary hover:bg-[var(--bg-surface)]'}`}>
+            <button onClick={() => setSelected('all')} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${selected === 'all' ? 'bg-ao-nhan/15 text-ao-nhan' : 'text-text-secondary hover:bg-[var(--bg-surface)]'}`}>
               <Layers size={15} /> Tất cả <span className="ml-auto text-xs text-text-muted">{tree?.entries.length ?? 0}</span>
             </button>
             <DropZone folderId={null}>
               {(isOver) => (
-                <button onClick={() => setSelected('root')} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${isOver ? 'bg-neon-violet/20 ring-1 ring-neon-violet/50' : selected === 'root' ? 'bg-neon-violet/15 text-neon-violet' : 'text-text-secondary hover:bg-[var(--bg-surface)]'}`}>
+                <button onClick={() => setSelected('root')} className={`mb-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${isOver ? 'bg-ao-nhan/20 ring-1 ring-ao-nhan/50' : selected === 'root' ? 'bg-ao-nhan/15 text-ao-nhan' : 'text-text-secondary hover:bg-[var(--bg-surface)]'}`}>
                   <FileText size={15} /> Chưa phân loại
                 </button>
               )}
@@ -266,14 +262,14 @@ function NotebookInner() {
                 {entries.length > 0 && (
                   <>
                     {dueEntries.length > 0 && (
-                      <button onClick={() => startReview(true)} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-neon-orange/15 px-3 py-1.5 text-sm font-medium text-neon-orange ring-1 ring-neon-orange/30 transition hover:bg-neon-orange/25 disabled:opacity-60"><Flame size={15} /> Ôn tập đến hạn ({dueEntries.length})</button>
+                      <button onClick={() => startReview(true)} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-ao-cam/15 px-3 py-1.5 text-sm font-medium text-ao-cam ring-1 ring-ao-cam/30 transition hover:bg-ao-cam/25 disabled:opacity-60"><Flame size={15} /> Ôn tập đến hạn ({dueEntries.length})</button>
                     )}
-                    <button onClick={() => startReview(false)} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-neon-violet disabled:opacity-60"><Layers size={15} /> Ôn tất cả</button>
-                    <button onClick={() => exportAll('md')} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-neon-violet disabled:opacity-60"><Download size={15} /> .md</button>
-                    <button onClick={() => exportAll('pdf')} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-neon-violet disabled:opacity-60"><FileText size={15} /> PDF</button>
+                    <button onClick={() => startReview(false)} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan disabled:opacity-60"><Layers size={15} /> Ôn tất cả</button>
+                    <button onClick={() => exportAll('md')} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan disabled:opacity-60"><Download size={15} /> .md</button>
+                    <button onClick={() => exportAll('pdf')} disabled={busyBulk} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan disabled:opacity-60"><FileText size={15} /> PDF</button>
                   </>
                 )}
-                <button onClick={() => setEditing({ id: null, title: '', body: '' })} className="inline-flex items-center gap-1.5 rounded-full bg-neon-violet/15 px-3 py-1.5 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/30 hover:bg-neon-violet/25"><Plus size={15} /> Mục mới</button>
+                <button onClick={() => setEditing({ id: null, title: '', body: '' })} className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-3 py-1.5 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/30 hover:bg-ao-nhan/25"><Plus size={15} /> Mục mới</button>
               </div>
             </div>
             {entries.length === 0 ? (
@@ -324,7 +320,7 @@ function NotebookInner() {
           <ReviewDeck review={review} setReview={setReview} code={code} onClose={() => { setReview(null); refresh(); }} />
         )}
       </AnimatePresence>
-    </div>
+    </AoTieng>
   );
 }
 
@@ -336,7 +332,7 @@ function SortableEntryCard({ e, onOpen }: { e: NotebookEntrySummary; onOpen: () 
       <button onClick={onOpen} {...listeners} {...attributes} className="card flex w-full flex-col items-start gap-1 p-3 text-left touch-none transition hover:-translate-y-0.5 shadow-[var(--shadow-md)]">
         <div className="flex w-full items-center gap-2">
           <span className="min-w-0 flex-1 truncate font-medium text-text-primary">{e.title}</span>
-          {due && e.nextReviewAt && <span className="h-2 w-2 shrink-0 rounded-full bg-neon-orange" title="Đến hạn ôn" />}
+          {due && e.nextReviewAt && <span className="h-2 w-2 shrink-0 rounded-full bg-ao-cam" title="Đến hạn ôn" />}
           <span className="shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-text-muted ring-1 ring-[var(--border-color)]">{KIND_LABEL[e.kind] ?? e.kind}</span>
         </div>
         {e.reading && <span className="text-xs text-text-muted">{e.reading}</span>}
@@ -366,10 +362,10 @@ function ReviewDeck({ review, setReview, code, onClose }: {
     advance();
   };
   const RATINGS: { label: string; q: number; cls: string }[] = [
-    { label: 'Lại', q: 2, cls: 'bg-neon-pink/20 text-neon-pink ring-neon-pink/40' },
-    { label: 'Khó', q: 3, cls: 'bg-neon-orange/20 text-neon-orange ring-neon-orange/40' },
-    { label: 'Được', q: 4, cls: 'bg-neon-cyan/20 text-neon-cyan ring-neon-cyan/40' },
-    { label: 'Dễ', q: 5, cls: 'bg-neon-green/20 text-neon-green ring-neon-green/40' },
+    { label: 'Lại', q: 2, cls: 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' },
+    { label: 'Khó', q: 3, cls: 'bg-ao-cam/20 text-ao-cam ring-ao-cam/40' },
+    { label: 'Được', q: 4, cls: 'bg-ao-phu/20 text-ao-phu ring-ao-phu/40' },
+    { label: 'Dễ', q: 5, cls: 'bg-ao-dung/20 text-ao-dung ring-ao-dung/40' },
   ];
   // Bàn phím (mục 85): Space/Enter lật · 1–4 tự đánh giá · Esc đóng.
   // Không mảng phụ thuộc: gắn lại mỗi lần vẽ để luôn dùng đúng thẻ/trạng thái hiện tại.
@@ -452,19 +448,19 @@ function FolderNode({ folder, depth, childrenOf, expanded, setExpanded, selected
   const { setNodeRef, isOver } = useDroppable({ id: `nb-drop-${folder.id}`, data: { folderId: folder.id } });
   return (
     <div>
-      <div ref={setNodeRef} className={`group flex items-center gap-1 rounded-lg pr-1 ${isOver ? 'bg-neon-violet/20 ring-1 ring-neon-violet/50' : selected === folder.id ? 'bg-neon-violet/15' : 'hover:bg-[var(--bg-surface)]'}`} style={{ paddingLeft: depth * 12 }}>
+      <div ref={setNodeRef} className={`group flex items-center gap-1 rounded-lg pr-1 ${isOver ? 'bg-ao-nhan/20 ring-1 ring-ao-nhan/50' : selected === folder.id ? 'bg-ao-nhan/15' : 'hover:bg-[var(--bg-surface)]'}`} style={{ paddingLeft: depth * 12 }}>
         <button onClick={kids.length ? toggle : undefined} className="p-1 text-text-muted">
           {kids.length ? (isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />) : <span className="inline-block w-[14px]" />}
         </button>
-        <button onClick={() => setSelected(folder.id)} className={`flex min-w-0 flex-1 items-center gap-1.5 py-1.5 text-left text-sm ${selected === folder.id ? 'text-neon-violet' : 'text-text-secondary'}`}>
+        <button onClick={() => setSelected(folder.id)} className={`flex min-w-0 flex-1 items-center gap-1.5 py-1.5 text-left text-sm ${selected === folder.id ? 'text-ao-nhan' : 'text-text-secondary'}`}>
           <Folder size={15} className="shrink-0" />
           <span className="min-w-0 truncate">{folder.icon ? `${folder.icon} ` : ''}{folder.name}</span>
           {count > 0 && <span className="text-xs text-text-muted">({count})</span>}
         </button>
         <div className="flex shrink-0 opacity-0 transition group-hover:opacity-100">
-          <button onClick={() => onAdd(folder.id)} title="Thư mục con" className="rounded p-1 text-text-muted hover:text-neon-violet"><Plus size={13} /></button>
-          <button onClick={() => onRename(folder)} title="Đổi tên" className="rounded p-1 text-text-muted hover:text-neon-cyan"><Pencil size={12} /></button>
-          <button onClick={() => onDelete(folder)} title="Xoá" className="rounded p-1 text-text-muted hover:text-neon-pink"><Trash2 size={12} /></button>
+          <button onClick={() => onAdd(folder.id)} title="Thư mục con" className="rounded p-1 text-text-muted hover:text-ao-nhan"><Plus size={13} /></button>
+          <button onClick={() => onRename(folder)} title="Đổi tên" className="rounded p-1 text-text-muted hover:text-ao-phu"><Pencil size={12} /></button>
+          <button onClick={() => onDelete(folder)} title="Xoá" className="rounded p-1 text-text-muted hover:text-ao-nhan"><Trash2 size={12} /></button>
         </div>
       </div>
       {isOpen && kids.map((k) => (
@@ -500,10 +496,10 @@ function EntryViewer({ entry, code, folders, onClose, onEdit, onDelete, onMove }
             {folders.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
           </select>
           <div className="ml-auto flex gap-2">
-            <button onClick={() => downloadMd(entry.title, entryMd(entry))} title="Tải .md" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] hover:text-neon-violet"><Download size={14} /> .md</button>
-            <button onClick={() => downloadPdf(entryMd(entry), `${entry.title.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.pdf`)} title="Tải PDF" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] hover:text-neon-violet"><FileText size={14} /> PDF</button>
-            <button onClick={onEdit} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] hover:text-neon-violet"><Pencil size={14} /> Sửa</button>
-            <button onClick={onDelete} className="inline-flex items-center gap-1.5 rounded-full bg-neon-pink/10 px-3 py-1.5 text-sm text-neon-pink ring-1 ring-neon-pink/30 hover:bg-neon-pink/20"><Trash2 size={14} /> Xoá</button>
+            <button onClick={() => downloadMd(entry.title, entryMd(entry))} title="Tải .md" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] hover:text-ao-nhan"><Download size={14} /> .md</button>
+            <button onClick={() => downloadPdf(entryMd(entry), `${entry.title.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.pdf`)} title="Tải PDF" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] hover:text-ao-nhan"><FileText size={14} /> PDF</button>
+            <button onClick={onEdit} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-secondary ring-1 ring-[var(--border-color)] hover:text-ao-nhan"><Pencil size={14} /> Sửa</button>
+            <button onClick={onDelete} className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/10 px-3 py-1.5 text-sm text-ao-nhan ring-1 ring-ao-nhan/30 hover:bg-ao-nhan/20"><Trash2 size={14} /> Xoá</button>
           </div>
         </div>
       </motion.div>
@@ -522,12 +518,12 @@ function EntryEditor({ value, onChange, onSave, onClose }: {
           <button onClick={onClose} className="rounded-full p-1.5 text-text-muted hover:bg-[var(--bg-surface)]"><X size={18} /></button>
         </div>
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
-          <input value={value.title} onChange={(e) => onChange({ ...value, title: e.target.value })} placeholder="Title" className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet/60" />
-          <textarea value={value.body} onChange={(e) => onChange({ ...value, body: e.target.value })} placeholder="Content (Markdown supported)…" rows={10} className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet/60" />
+          <input value={value.title} onChange={(e) => onChange({ ...value, title: e.target.value })} placeholder="Title" className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60" />
+          <textarea value={value.body} onChange={(e) => onChange({ ...value, body: e.target.value })} placeholder="Content (Markdown supported)…" rows={10} className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60" />
         </div>
         <div className="flex justify-end gap-2 border-t border-[var(--border-color)] px-4 py-3">
           <button onClick={onClose} className="rounded-full bg-[var(--bg-surface)] px-4 py-2 text-sm text-text-secondary ring-1 ring-[var(--border-color)]">Hủy</button>
-          <button onClick={onSave} className="rounded-full bg-neon-violet px-4 py-2 text-sm font-medium text-white hover:opacity-90">Lưu</button>
+          <button onClick={onSave} className="rounded-full bg-ao-nhan px-4 py-2 text-sm font-medium text-ao-tren hover:opacity-90">Lưu</button>
         </div>
       </motion.div>
     </motion.div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { KHOA_CHINH } from '@/lib/khoaChinh';
 import Link from 'next/link';
@@ -14,7 +14,6 @@ import {
   Newspaper,
   HelpCircle,
   BarChart3,
-  ArrowLeft,
   PenLine,
   Bot,
   NotebookPen,
@@ -39,6 +38,7 @@ import type { PracticeStateDto } from '@/lib/language-api';
 import { EmptyState, useLangUser } from '@/components/language/primitives';
 import { useMotion, useCountUp } from '@/lib/motion';
 import { GauMua, skinTheoNgonNgu } from '@/components/linh-vat';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './hub.module.css';
 
 /**
@@ -52,20 +52,20 @@ import s from './hub.module.css';
  * corner: a number that answered a question nobody asked.
  */
 const SECTIONS = [
-  { key: 'alphabet', label: 'Bảng chữ cái', desc: 'Chữ cái & phát âm', icon: Type, hue: '#6366f1' },
-  { key: 'hanzi', label: 'Luyện viết chữ Hán', desc: 'Nét mẫu, tô theo & viết', icon: PenTool, hue: '#e11d48' },
+  { key: 'alphabet', label: 'Bảng chữ cái', desc: 'Chữ cái & phát âm', icon: Type },
+  { key: 'hanzi', label: 'Luyện viết chữ Hán', desc: 'Nét mẫu, tô theo & viết', icon: PenTool },
   // ✍️ 29/11/2026 — chỉ tiếng Trung: 1.200 chữ HSK 1–4 theo nét (dữ liệu tĩnh, khách luyện được).
-  { key: 'viet-chu', label: 'Luyện viết chữ HSK', desc: 'HSK 1–4 · 1.200 chữ theo nét', icon: PenTool, hue: '#dc2626' },
-  { key: 'vocab', label: 'Từ vựng', desc: 'Học từ theo chủ đề', icon: BookOpen, hue: '#10b981' },
-  { key: 'grammar', label: 'Ngữ pháp', desc: 'Cấu trúc câu', icon: GraduationCap, hue: '#f59e0b' },
-  { key: 'listening', label: 'Nghe', desc: 'Luyện nghe & shadowing', icon: Headphones, hue: '#0ea5e9' },
-  { key: 'conversation', label: 'Giao tiếp', desc: 'Hội thoại hằng ngày', icon: MessagesSquare, hue: '#ec4899' },
-  { key: 'reading', label: 'Đọc', desc: 'Bài đọc & báo', icon: Newspaper, hue: '#f97316' },
-  { key: 'qna', label: 'Q&A', desc: 'Câu hỏi thường gặp', icon: HelpCircle, hue: '#14b8a6' },
-  { key: 'writing', label: 'Luyện viết', desc: 'AI chữa bài & chấm điểm', icon: PenLine, hue: '#8b5cf6' },
-  { key: 'roleplay', label: 'Hội thoại AI', desc: 'Nhập vai tình huống', icon: Bot, hue: '#d946ef' },
-  { key: 'translate', label: 'Dịch văn bản', desc: 'Dịch 2 chiều & giải thích', icon: Languages, hue: '#3b82f6' },
-  { key: 'grammar-check', label: 'Kiểm tra ngữ pháp', desc: 'Soi lỗi, chấm & sửa', icon: SpellCheck, hue: '#22c55e' },
+  { key: 'viet-chu', label: 'Luyện viết chữ HSK', desc: 'HSK 1–4 · 1.200 chữ theo nét', icon: PenTool },
+  { key: 'vocab', label: 'Từ vựng', desc: 'Học từ theo chủ đề', icon: BookOpen },
+  { key: 'grammar', label: 'Ngữ pháp', desc: 'Cấu trúc câu', icon: GraduationCap },
+  { key: 'listening', label: 'Nghe', desc: 'Luyện nghe & shadowing', icon: Headphones },
+  { key: 'conversation', label: 'Giao tiếp', desc: 'Hội thoại hằng ngày', icon: MessagesSquare },
+  { key: 'reading', label: 'Đọc', desc: 'Bài đọc & báo', icon: Newspaper },
+  { key: 'qna', label: 'Q&A', desc: 'Câu hỏi thường gặp', icon: HelpCircle },
+  { key: 'writing', label: 'Luyện viết', desc: 'AI chữa bài & chấm điểm', icon: PenLine },
+  { key: 'roleplay', label: 'Hội thoại AI', desc: 'Nhập vai tình huống', icon: Bot },
+  { key: 'translate', label: 'Dịch văn bản', desc: 'Dịch 2 chiều & giải thích', icon: Languages },
+  { key: 'grammar-check', label: 'Kiểm tra ngữ pháp', desc: 'Soi lỗi, chấm & sửa', icon: SpellCheck },
 ] as const;
 
 // Kanji/hanzi only exist in Japanese and Chinese — showing the tile on English
@@ -81,10 +81,10 @@ const AI_SECTIONS = new Set(['writing', 'roleplay', 'translate', 'grammar-check'
 const CTL_CODES = new Set(['en', 'ja', 'zh']);
 
 /** One stat, counted up on mount. Plain numbers — no emoji bubbles. */
-function Stat({ value, label, icon, hue }: { value: number; label: string; icon: React.ReactNode; hue: string }) {
+function Stat({ value, label, icon }: { value: number; label: string; icon: React.ReactNode }) {
   const n = useCountUp(value);
   return (
-    <div className={s.stat} style={{ '--c': hue } as CSSProperties}>
+    <div className={s.stat}>
       <div className={s.statValue}><span className={s.statIcon}>{icon}</span>{n}</div>
       <div className={s.statLabel}>{label}</div>
     </div>
@@ -92,13 +92,11 @@ function Stat({ value, label, icon, hue }: { value: number; label: string; icon:
 }
 
 /** Roadmap / Practice — the two primary entries. */
-function StartCard({ href, icon, title, desc, from, to }: {
+function StartCard({ href, icon, title, desc }: {
   href: string; icon: React.ReactNode; title: string; desc: string;
-  /** Hai đầu gradient của ô icon — mỗi lối vào một màu để nhận ra từ xa. */
-  from: string; to: string;
 }) {
   return (
-    <Link href={href} className={s.card} style={{ '--c1': from, '--c2': to } as CSSProperties}>
+    <Link href={href} className={s.card}>
       <span className={s.cardIcon}>{icon}</span>
       <div className="min-w-0">
         <h3 className={s.cardTitle}>{title}</h3>
@@ -128,7 +126,7 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
         {note && <span className={s.sectionNote}>{note}</span>}
       </div>
       <div className={s.list}>
-        {items.map((sec, i) => {
+        {items.map((sec) => {
           const Icon = sec.icon;
           const count = counts?.[sec.key] ?? 0;
           // Kỹ năng chưa có nội dung: vẫn bấm vào được (trang con tự giải thích),
@@ -141,7 +139,6 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
               href={`/language/${code}/${sec.key}`}
               className={s.row}
               data-trong={trong || undefined}
-              style={{ '--c': sec.hue, '--i': i } as CSSProperties}
             >
               <span className={s.rowIcon}>
                 <Icon size={19} strokeWidth={1.75} />
@@ -249,35 +246,18 @@ export default function LanguageHomePage() {
     ? `Có ${due} thẻ từ vựng đến hạn ôn. Ôn trước, rồi học tiếp bài mới — trí nhớ giữ lâu hơn theo thứ tự đó.`
     : 'Đi theo lộ trình nếu muốn có người dẫn đường, hoặc chọn thẳng một kỹ năng bên dưới.';
 
-  // padding-top on .root is deliberate: the bar below should abut the nav, and
-  // the notch is already covered by .app-main.
   return (
+    <AoTieng
+      code={code}
+      phai={isAuthenticated && (
+        <span className={s.barLinks}>
+          <Link href={`/language/notebook?code=${code}`} className={s.barLink}><NotebookPen size={16} aria-hidden /> Sổ tay</Link>
+          <Link href={`/language/${code}/stats`} className={s.barLink}><BarChart3 size={16} aria-hidden /> Thống kê</Link>
+        </span>
+      )}
+    >
     <div className={s.root}>
-      {/* The STUCK position is the part that needs the nav's real height. A
-          sticky element resolves `top` against the scrollport, so it never sees
-          .app-main's safe-area padding: at a hard top-16 this bar parked BEHIND
-          the nav on a notched PWA, where the nav is 4rem + inset. */}
-      <div className={s.bar}>
-        <div className={s.barInner}>
-          <Link href="/language" className={s.back} aria-label="Quay lại">
-            <ArrowLeft size={18} />
-          </Link>
-          <span className="text-lg leading-none">{lang?.flagEmoji ?? '🏳️'}</span>
-          <span className={s.barTitle}>{name}</span>
-          {isAuthenticated && (
-            <>
-              <Link href={`/language/notebook?code=${code}`} className={s.barLink}>
-                <NotebookPen size={16} /> <span className={s.barLinkText}>Sổ tay</span>
-              </Link>
-              <Link href={`/language/${code}/stats`} className={s.barLink}>
-                <BarChart3 size={16} /> <span className={s.barLinkText}>Thống kê</span>
-              </Link>
-            </>
-          )}
-        </div>
-      </div>
-
-      <motion.div variants={m.pageEnter} initial="hidden" animate="show" className={s.wrap}>
+      <motion.div variants={m.pageEnter} initial="hidden" animate="show">
         {/* ── Đầu trang: tiến độ của mình trước, rồi mới đến việc phải làm. ── */}
         <motion.header variants={m.childEnter} className={s.head}>
           <div className={s.chao}>
@@ -299,9 +279,9 @@ export default function LanguageHomePage() {
           </div>
           {isAuthenticated && st && (
             <div className={s.stats}>
-              <Stat value={st.streak} label="ngày liên tiếp" hue="#f97316" icon={<Flame size={18} />} />
-              <Stat value={st.xp} label="điểm XP" hue="#eab308" icon={<Zap size={18} />} />
-              <Stat value={st.hearts} label="tim còn lại" hue="#ef4444" icon={<Heart size={17} />} />
+              <Stat value={st.streak} label="ngày liên tiếp" icon={<Flame size={18} />} />
+              <Stat value={st.xp} label="điểm XP" icon={<Zap size={18} />} />
+              <Stat value={st.hearts} label="tim còn lại" icon={<Heart size={17} />} />
             </div>
           )}
         </motion.header>
@@ -332,8 +312,6 @@ export default function LanguageHomePage() {
                 icon={<GraduationCap size={22} strokeWidth={1.75} />}
                 title="Bắt đầu từ số 0 · Nền tảng A0"
                 desc="Chưa biết gì cũng học được: bảng chữ cái, phiên âm, âm người Việt hay sai, nói ngay câu đầu tiên — 28 ngày tới tự giới thiệu và phỏng vấn thực tập IT"
-                from="#16a34a"
-                to="#0ea5e9"
               />
             )}
             <StartCard
@@ -341,16 +319,12 @@ export default function LanguageHomePage() {
               icon={<Route size={22} strokeWidth={1.75} />}
               title="Lộ trình học"
               desc="Đi từng chặng từ cơ bản đến nâng cao"
-              from="#6366f1"
-              to="#8b5cf6"
             />
             <StartCard
               href={`/language/${code}/practice`}
               icon={<Dumbbell size={22} strokeWidth={1.75} />}
               title="Luyện tập"
               desc="Bài tập ngắn mỗi ngày, tính XP và chuỗi ngày"
-              from="#10b981"
-              to="#14b8a6"
             />
             {/* IELTS sống ở đây, không ở /tech-trends nữa: một chỗ học tiếng Anh. */}
             {/* Khoá theo giáo trình của trường: Dekiru Nihongo (JPD113/JPD123). */}
@@ -361,8 +335,6 @@ export default function LanguageHomePage() {
                 icon={<Target size={22} strokeWidth={1.75} />}
                 title="JP · Từ 0 đến N1"
                 desc="Lộ trình JLPT tự học: kana, hội thoại, ngữ pháp, chữ Hán, nghe, nói — luyện nói cùng CuongMini"
-                from="#db2777"
-                to="#8b5cf6"
               />
             )}
             {code === 'zh' && (
@@ -371,8 +343,6 @@ export default function LanguageHomePage() {
                 icon={<Target size={22} strokeWidth={1.75} />}
                 title="CH · Từ 0 đến HSK 6"
                 desc="Pinyin, thanh điệu, hội thoại, chữ Hán (xem nét, tập viết), nghe, nói — luyện nói cùng CuongMini"
-                from="#dc2626"
-                to="#f59e0b"
               />
             )}
             {code === 'ja' && (
@@ -381,8 +351,6 @@ export default function LanguageHomePage() {
                 icon={<BookOpen size={22} strokeWidth={1.75} />}
                 title="できる日本語 · Bài 0–15"
                 desc="Học từ con số 0 theo sách trên lớp: kana, ngữ pháp, từ vựng, nói, nghe"
-                from="#e11d48"
-                to="#f97316"
               />
             )}
             {code === 'en' && (
@@ -391,8 +359,6 @@ export default function LanguageHomePage() {
                 icon={<Target size={22} strokeWidth={1.75} />}
                 title="IELTS 0 → 8.0 · 5 tập"
                 desc="Từ mất gốc tới band 8.0: 129 ngày học, 12 đề thi trên máy, gia sư AI giảng từng trang"
-                from="#f97316"
-                to="#ef4444"
               />
             )}
             {code === 'en' && (
@@ -401,8 +367,6 @@ export default function LanguageHomePage() {
                 icon={<Languages size={22} strokeWidth={1.75} />}
                 title="1000 câu nền · dịch 2 chiều"
                 desc="Mất gốc? 30 ngày, 1000+ câu Việt ↔ Anh: mỗi ngày một khung câu, nghe – nhắc – dịch – viết tay – ôn lặp, hết dịch từng chữ"
-                from="#f97316"
-                to="#ec4899"
               />
             )}
             {code === 'en' && (
@@ -411,8 +375,6 @@ export default function LanguageHomePage() {
                 icon={<MessagesSquare size={22} strokeWidth={1.75} />}
                 title="Tiếng Anh giao tiếp"
                 desc="30 ngày A2 → B2: hội thoại đời sống, công sở, video call, kết bạn — nghe nhiều giọng, nói theo mẫu, nhập vai"
-                from="#0ea5e9"
-                to="#6366f1"
               />
             )}
             {code === 'en' && (
@@ -421,8 +383,6 @@ export default function LanguageHomePage() {
                 icon={<BarChart3 size={22} strokeWidth={1.75} />}
                 title="Nhận xét tuần của CuongMini"
                 desc="Số liệu thật 7 ngày qua: ngày học, bài xong, band, từ mới — 3 điểm yếu có bằng chứng + kế hoạch tuần sau theo ngày"
-                from="#0f766e"
-                to="#1d4f91"
               />
             )}
           </div>
@@ -442,32 +402,24 @@ export default function LanguageHomePage() {
                 icon={<Layers size={22} strokeWidth={1.75} />}
                 title="Học từ vựng"
                 desc={code === 'en' ? 'Lộ trình IELTS 0 → 8.0 theo ngày, 20 từ/ngày · theo chủ đề · chuyên ngành theo môn' : 'Theo cấp và theo chủ đề: thẻ từ, kiểm tra nhiều dạng, ôn lặp'}
-                from="#1d4f91"
-                to="#6d28d9"
               />
               <StartCard
                 href={`/language/${code}/podcast`}
                 icon={<Podcast size={22} strokeWidth={1.75} />}
                 title="Podcast theo cấp"
                 desc="Nghe từng câu bằng giọng thật, chạm từ để tra, song ngữ / che chữ, câu hỏi hiểu bài"
-                from="#22c55e"
-                to="#0e7490"
               />
               <StartCard
                 href={`/language/${code}/so-chuyen-nganh`}
                 icon={<Briefcase size={22} strokeWidth={1.75} />}
                 title="Sổ chuyên ngành"
                 desc={code === 'en' ? 'Từ theo đề thi các môn FPT + từ theo nghề, có câu ví dụ, lưu vào sổ' : 'Từ theo nghề cho người đi làm, du học — có câu ví dụ, lưu vào sổ'}
-                from="#d97706"
-                to="#b91c1c"
               />
               <StartCard
                 href={`/language/${code}/tro-choi`}
                 icon={<Gamepad2 size={22} strokeWidth={1.75} />}
                 title="Trò chơi"
                 desc={code === 'ja' ? 'Câu Chữ · Tai Thính · Đối Đáp — Dekiru Bài 1–10 + chủ đề có ảnh, sổ nhớ ôn lặp' : 'Câu Chữ · Tai Thính · Đối Đáp — từ có ảnh theo chủ đề, ngữ pháp theo cấp, sổ nhớ ôn lặp'}
-                from="#ff7a45"
-                to="#1c63c9"
               />
             </div>
           </motion.section>
@@ -496,5 +448,6 @@ export default function LanguageHomePage() {
         />
       </motion.div>
     </div>
+    </AoTieng>
   );
 }

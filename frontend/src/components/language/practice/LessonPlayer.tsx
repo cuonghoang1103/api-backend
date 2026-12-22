@@ -319,13 +319,13 @@ export default function LessonPlayer({
   );
 
   if (loading) {
-    return shell(<div className="flex flex-1 items-center justify-center"><Loader2 className="h-7 w-7 animate-spin text-neon-violet" /></div>);
+    return shell(<div className="flex flex-1 items-center justify-center"><Loader2 className="h-7 w-7 animate-spin text-ao-nhan" /></div>);
   }
   if (loadError) {
     return shell(
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="text-text-secondary">{loadError}</p>
-        <button onClick={onClose} className="rounded-full bg-neon-violet px-5 py-2 text-sm font-semibold text-white">Đóng</button>
+        <button onClick={onClose} className="rounded-full bg-ao-nhan px-5 py-2 text-sm font-semibold text-ao-tren">Đóng</button>
       </div>,
     );
   }
@@ -342,7 +342,7 @@ export default function LessonPlayer({
     );
   }
 
-  if (!ex) return shell(<div className="flex flex-1 items-center justify-center"><Loader2 className="h-7 w-7 animate-spin text-neon-violet" /></div>);
+  if (!ex) return shell(<div className="flex flex-1 items-center justify-center"><Loader2 className="h-7 w-7 animate-spin text-ao-nhan" /></div>);
 
   const progress = Math.round((index / total) * 100);
   const feedbackAnswer = ex.type === 'speak' ? (speakResult?.feedback ?? '') : 'answer' in ex ? ex.answer : '';
@@ -382,7 +382,7 @@ export default function LessonPlayer({
             </motion.span>
           )}
         </AnimatePresence>
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-neon-pink"><Heart size={18} className="fill-neon-pink" /> {hearts}</span>
+        <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Heart size={18} className="fill-ao-nhan" /> {hearts}</span>
       </div>
 
       {/* Body */}
@@ -415,7 +415,7 @@ export default function LessonPlayer({
                 <Mascot character={coach} emotion={phase === 'correct' ? (runStreak >= 3 ? 'cheer' : 'happy') : 'sad'} size={52} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className={`text-sm font-semibold ${phase === 'correct' ? 'text-neon-green' : 'text-neon-orange'}`}>
+                <p className={`text-sm font-semibold ${phase === 'correct' ? 'text-ao-dung' : 'text-ao-cam'}`}>
                   {coachLine || (phase === 'correct' ? 'Chính xác!' : 'Chưa đúng')}
                   {ex.type === 'speak' && speakResult ? ` · ${speakResult.score}/100` : ''}
                 </p>
@@ -435,7 +435,7 @@ export default function LessonPlayer({
                 Bỏ qua
               </button>
             ) : (
-              <button onClick={check} disabled={!canCheck} className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto inline-flex items-center gap-1.5 rounded-full bg-neon-violet px-8 py-3 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-40">
+              <button onClick={check} disabled={!canCheck} className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-8 py-3 text-sm font-bold text-ao-tren transition hover:opacity-90 disabled:opacity-40">
                 Kiểm tra
               </button>
             )
@@ -508,10 +508,10 @@ function StatCard({ icon, value, label, tone, variants }: {
   variants?: Variants;
 }) {
   const c = tone === 'violet'
-    ? 'bg-neon-violet/10 text-neon-violet ring-neon-violet/25'
+    ? 'bg-ao-nhan/10 text-ao-nhan ring-ao-nhan/25'
     : tone === 'green'
       ? 'bg-state-done/10 text-state-done ring-state-done/25'
-      : 'bg-neon-orange/10 text-neon-orange ring-neon-orange/25';
+      : 'bg-ao-cam/10 text-ao-cam ring-ao-cam/25';
   return (
     <motion.div variants={variants} className={`flex min-w-[5.5rem] flex-col items-center gap-0.5 rounded-2xl px-4 py-2.5 ring-1 ${c}`}>
       <span className="flex items-center gap-1.5 font-round text-xl font-extrabold leading-none">{icon}{value}</span>
@@ -547,7 +547,7 @@ function ExerciseView({
     return (
       <div className="flex flex-1 flex-col items-center text-center">
         <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Nghe và gõ lại từ</p>
-        <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-neon-violet/15 text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/25" aria-label="Nghe lại">
+        <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25" aria-label="Nghe lại">
           <Volume2 size={28} />
         </button>
         <input
@@ -558,7 +558,7 @@ function ExerciseView({
           onKeyDown={(e) => { if (e.key === 'Enter') onEnter(); }}
           placeholder="Type the word you heard…"
           className={`mt-6 w-full max-w-sm rounded-xl border bg-[var(--bg-surface)] px-4 py-3 text-center text-lg text-text-primary outline-none transition ${
-            locked ? (correctAns ? 'border-neon-green/50' : 'border-neon-orange/50') : 'border-[var(--border-color)] focus:border-neon-violet/60'
+            locked ? (correctAns ? 'border-ao-dung/50' : 'border-ao-cam/50') : 'border-[var(--border-color)] focus:border-ao-nhan/60'
           }`}
         />
       </div>
@@ -570,7 +570,7 @@ function ExerciseView({
       <div className="flex flex-1 flex-col">
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Điền từ còn thiếu</p>
         <p className="mb-1 text-lg leading-relaxed text-text-primary">
-          {ex.before} <span className="mx-1 inline-block min-w-[3rem] rounded-md border-b-2 border-dashed border-neon-violet/60 px-2 text-center align-middle text-neon-violet">{locked ? ex.answer : '____'}</span> {ex.after}
+          {ex.before} <span className="mx-1 inline-block min-w-[3rem] rounded-md border-b-2 border-dashed border-ao-nhan/60 px-2 text-center align-middle text-ao-nhan">{locked ? ex.answer : '____'}</span> {ex.after}
         </p>
         <p className="mb-5 text-sm text-text-muted">— {ex.word.meaningVi}</p>
         <OptionsGrid options={ex.options} answer={ex.answer} choice={choice} setChoice={setChoice} locked={locked} />
@@ -595,7 +595,7 @@ function ExerciseView({
             disabled={scoring || locked}
             aria-label={recording ? 'Dừng' : 'Ghi âm'}
             className={`mt-8 inline-flex h-20 w-20 items-center justify-center rounded-full ring-4 transition disabled:opacity-50 ${
-              recording ? 'animate-pulse bg-neon-pink/20 text-neon-pink ring-neon-pink/40' : 'bg-neon-violet/15 text-neon-violet ring-neon-violet/30 hover:bg-neon-violet/25'
+              recording ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/30 hover:bg-ao-nhan/25'
             }`}
           >
             {scoring ? <Loader2 size={30} className="animate-spin" /> : recording ? <Square size={28} /> : <Mic size={30} />}
@@ -619,12 +619,12 @@ function ExerciseView({
         <p className="mb-5 text-lg font-medium text-text-primary">{ex.word.word} <span className="text-sm text-text-muted">— {ex.word.meaningVi}</span></p>
         <div className="flex min-h-[52px] flex-wrap gap-2 rounded-xl border border-dashed border-[var(--border-color)] p-2.5">
           {builtTokens.map((t, i) => (
-            <button key={`b-${i}`} disabled={locked} onClick={() => setBuilt(built.filter((_, j) => j !== i))} className="rounded-lg bg-neon-violet/15 px-3 py-1.5 text-sm text-text-primary ring-1 ring-neon-violet/30">{t}</button>
+            <button key={`b-${i}`} disabled={locked} onClick={() => setBuilt(built.filter((_, j) => j !== i))} className="rounded-lg bg-ao-nhan/15 px-3 py-1.5 text-sm text-text-primary ring-1 ring-ao-nhan/30">{t}</button>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {remaining.map(({ t, i }) => (
-            <button key={`r-${i}`} disabled={locked} onClick={() => setBuilt([...built, tokenKey(ex.tokens, i)])} className="rounded-lg bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-primary ring-1 ring-[var(--border-color)] transition hover:ring-neon-violet/40 disabled:opacity-50">{t}</button>
+            <button key={`r-${i}`} disabled={locked} onClick={() => setBuilt([...built, tokenKey(ex.tokens, i)])} className="rounded-lg bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-text-primary ring-1 ring-[var(--border-color)] transition hover:ring-ao-nhan/40 disabled:opacity-50">{t}</button>
           ))}
         </div>
       </div>
@@ -655,7 +655,7 @@ function ExerciseView({
   ) : (
     <>
       <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Nghe và chọn từ đúng</p>
-      <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-neon-violet/15 text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/25" aria-label="Nghe lại">
+      <button type="button" onClick={() => void speakVocabEntry({ term: ex.word.word, reading: reading(ex.word) }, { forceLang })} className="mx-auto mt-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25" aria-label="Nghe lại">
         <Volume2 size={28} />
       </button>
     </>
@@ -679,10 +679,10 @@ function OptionsGrid({
       {options.map((opt) => {
         const selected = choice === opt;
         const isAnswer = opt === answer;
-        let cls = 'bg-[var(--bg-surface)] ring-[var(--border-color)] text-text-primary hover:ring-neon-violet/40';
-        if (locked && isAnswer) cls = 'bg-neon-green/15 ring-neon-green/40 text-neon-green';
-        else if (locked && selected && !isAnswer) cls = 'bg-neon-orange/15 ring-neon-orange/40 text-neon-orange';
-        else if (selected) cls = 'bg-neon-violet/15 ring-neon-violet/50 text-text-primary';
+        let cls = 'bg-[var(--bg-surface)] ring-[var(--border-color)] text-text-primary hover:ring-ao-nhan/40';
+        if (locked && isAnswer) cls = 'bg-ao-dung/15 ring-ao-dung/40 text-ao-dung';
+        else if (locked && selected && !isAnswer) cls = 'bg-ao-cam/15 ring-ao-cam/40 text-ao-cam';
+        else if (selected) cls = 'bg-ao-nhan/15 ring-ao-nhan/50 text-text-primary';
         return (
           <button key={opt} type="button" disabled={locked} onClick={() => setChoice(opt)} className={`rounded-xl px-4 py-3.5 text-left text-sm font-medium ring-1 transition disabled:cursor-default ${cls}`}>{opt}</button>
         );

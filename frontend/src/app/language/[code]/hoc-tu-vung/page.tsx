@@ -286,7 +286,7 @@ export default function HocTuVungPage() {
             </Vong>
             <div className={s.minh}>
               <div className={s.todayTag}>Hôm nay</div>
-              <div className={s.todayBig}>{x >= n ? 'Đạt mục tiêu! 🎉' : `Còn ${n - x} từ mới nữa`}</div>
+              <div className={s.todayBig}>{x >= n ? 'Đạt mục tiêu hôm nay!' : `Còn ${n - x} từ mới nữa`}</div>
               <div className={s.todaySub}>{baiKe ? `Bài kế: ${baiKe.ten}` : lt ? 'Bạn đã học hết lộ trình này' : loi ? 'Kiểm tra mạng rồi thử lại' : 'Đang tải lộ trình…'}</div>
               {dotKe ? (
                 <div className={s.todaySub} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -311,17 +311,17 @@ export default function HocTuVungPage() {
       {/* ── Thống kê ── */}
       <div className={s.section}>
         <div className={s.statGrid}>
-          <div className={s.statO} style={{ '--c': '#0ea5e9' } as CSSProperties}><BookOpenText size={17} className={s.statIco} /><div className={s.statSo}>{tatCaTu.length}</div><div className={s.statNhan}>đã học</div></div>
-          <div className={s.statO} style={{ '--c': '#16a34a' } as CSSProperties}><BadgeCheck size={17} className={s.statIco} /><div className={s.statSo}>{thuoc.length}</div><div className={s.statNhan}>đã thuộc</div></div>
-          <div className={s.statO} style={{ '--c': '#8b5cf6' } as CSSProperties}><RefreshCw size={17} className={s.statIco} /><div className={s.statSo}>{dangOn.length}</div><div className={s.statNhan}>đang ôn</div></div>
-          <div className={s.statO} style={{ '--c': '#f97316' } as CSSProperties}><Flame size={17} className={s.statIco} /><div className={s.statSo}>{chuoi ?? '—'}</div><div className={s.statNhan}>ngày liền</div></div>
+          <div className={s.statO}><BookOpenText size={17} className={s.statIco} /><div className={s.statSo}>{tatCaTu.length}</div><div className={s.statNhan}>đã học</div></div>
+          <div className={s.statO}><BadgeCheck size={17} className={s.statIco} /><div className={s.statSo}>{thuoc.length}</div><div className={s.statNhan}>đã thuộc</div></div>
+          <div className={s.statO}><RefreshCw size={17} className={s.statIco} /><div className={s.statSo}>{dangOn.length}</div><div className={s.statNhan}>đang ôn</div></div>
+          <div className={s.statO}><Flame size={17} className={s.statIco} /><div className={s.statSo}>{chuoi ?? '—'}</div><div className={s.statNhan}>ngày liền</div></div>
         </div>
         {tong > 0 ? (
           <div className={`${s.card} ${s.cardPad}`} style={{ marginTop: 10 }}>
             <div className={s.note}><b>{lt ? `Cả lộ trình ${tong.toLocaleString('vi-VN')} từ` : 'Từ của bạn'}</b> · thuộc {thuoc.length} · đang học {dangOn.length}</div>
             <div className={s.doan}>
-              <i style={{ width: `${(thuoc.length / tong) * 100}%`, background: '#16a34a' }} />
-              <i style={{ width: `${(dangOn.length / tong) * 100}%`, background: '#60a5fa' }} />
+              <i style={{ width: `${(thuoc.length / tong) * 100}%`, background: 'var(--lh-ok)' }} />
+              <i style={{ width: `${(dangOn.length / tong) * 100}%`, background: 'var(--lh-warn)' }} />
             </div>
             <div className={s.chips} style={{ marginTop: 12 }}>
               <button type="button" className={s.chip} disabled={!dangOn.length} onClick={() => moNhom('Học lại từ đã học', dangOn)}><RefreshCw size={14} /> Học lại từ đã học · {dangOn.length}</button>
@@ -333,7 +333,7 @@ export default function HocTuVungPage() {
             <div className={s.chips} style={{ marginTop: 10, alignItems: 'center' }}>
               <span className={s.note}>Thuộc theo cấp</span>
               {CAP[nn].map((c) => (
-                <span key={c} className={`${s.chip} ${s.chipNho}`} style={theoCap.get(c) ? { ...capCss(c), background: 'linear-gradient(135deg, var(--c1), var(--c2))', color: '#fff', borderColor: 'transparent' } : undefined}>
+                <span key={c} className={`${s.chip} ${s.chipNho}`} style={theoCap.get(c) ? { ...capCss(c), background: 'var(--c2)', color: '#fff', borderColor: 'transparent' } : undefined}>
                   {c.replace('HSK', 'HSK ')} <span className={s.chipSo}>{theoCap.get(c) ?? 0}</span>
                 </span>
               ))}
@@ -414,7 +414,7 @@ export default function HocTuVungPage() {
             <div key={g.ma} className={s.nhom} id={`nhom-${g.ma}`} style={{ scrollMarginTop: 72 }}>
               <button type="button" className={s.nhomHead} aria-expanded={dangMoNhom}
                 onClick={() => { const m = new Set(mo); if (m.has(g.ma)) m.delete(g.ma); else m.add(g.ma); setMo(m); }}>
-                <span className={s.loIco} style={xong === g.bai.length && xong ? { background: '#16a34a', color: '#fff' } : undefined}>
+                <span className={s.loIco} style={xong === g.bai.length && xong ? { background: 'var(--lh-ok)', color: 'var(--lh-accent-ink)' } : undefined}>
                   {xong === g.bai.length && xong ? <BadgeCheck size={20} /> : <BookOpenText size={20} />}
                 </span>
                 <span className={s.minh}>

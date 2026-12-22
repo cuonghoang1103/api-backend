@@ -64,7 +64,7 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
           <div className={s.phienNoiIn}>
             {t ? (
               <>
-                <div className={`${s.theTu} ${s.lat}`} onClick={() => setLat(true)} role="button" tabIndex={0} aria-label={lat ? 'Mặt sau' : 'Lật thẻ'}>
+                <div className={`${s.theTu} ${s.lat}`} data-lat={lat || undefined} onClick={() => setLat(true)} role="button" tabIndex={0} aria-label={lat ? 'Mặt sau' : 'Lật thẻ'}>
                   <div className={s.dangLabel}>Ôn lặp · {lat ? 'bạn nhớ tới đâu?' : 'nhớ nghĩa rồi lật thẻ'}</div>
                   <div className={s.theChu}>{t.muc.chu}</div>
                   <div onClick={(e) => e.stopPropagation()}><NutNghe chu={t.muc.chu} nn={nn} /></div>

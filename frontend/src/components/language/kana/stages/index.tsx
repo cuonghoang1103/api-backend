@@ -50,12 +50,12 @@ export const STAGE_ORDER: StageType[] = (Object.keys(STAGE_META) as StageType[])
 );
 
 export const ACCENT_TEXT: Record<Accent, string> = {
-  violet: 'text-neon-violet',
-  cyan: 'text-neon-cyan',
-  green: 'text-neon-green',
-  orange: 'text-neon-orange',
-  red: 'text-neon-red',
-  fuchsia: 'text-neon-fuchsia',
+  violet: 'text-ao-nhan',
+  cyan: 'text-ao-phu',
+  green: 'text-ao-dung',
+  orange: 'text-ao-cam',
+  red: 'text-ao-sai',
+  fuchsia: 'text-ao-nhan',
 };
 
 export function StageRenderer({ stage, ...props }: { stage: StageType } & StageProps) {

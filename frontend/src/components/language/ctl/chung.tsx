@@ -13,6 +13,7 @@ import { apiTuDien, type MucGon } from '@/lib/ctlanguage/api';
 import { luuTu, useSoTu } from '@/lib/ctlanguage/dongBo';
 import type { MucTuCTL, NnCTL } from '@/lib/ctlanguage/soTu';
 import { usePro } from '@/hooks/usePro';
+import { AoTieng } from '../ao/AoTieng';
 import s from './ctl.module.css';
 
 export { s as css };
@@ -20,11 +21,11 @@ export { s as css };
 export const GIONG_MAC_DINH: Record<NnCTL, Voice> = { en: 'us-nu', ja: 'ja-nu', zh: 'zh-nu' };
 export const TEN_NN: Record<NnCTL, string> = { en: 'Tiếng Anh', ja: 'Tiếng Nhật', zh: 'Tiếng Trung' };
 
-/** Màu theo cấp (app `MauCapPodcast`): dễ = xanh lá → khó = tím đậm, chung một thang cho ba ngôn ngữ. */
+/** Màu theo cấp (app `MauCapPodcast`): dễ = xanh lá → khó = đỏ mận, chung một thang cho ba ngôn ngữ. */
 export function mauCap(cap: string): [string, string] {
   const bac = ['A1', 'N5', 'HSK1'].includes(cap) ? 0 : ['A2', 'N4', 'HSK2'].includes(cap) ? 1 : ['B1', 'N3', 'HSK3'].includes(cap) ? 2
     : ['B2', 'N2', 'HSK4'].includes(cap) ? 3 : 4;
-  return [['#22c55e', '#15803d'], ['#14b8a6', '#0e7490'], ['#3b82f6', '#1d4ed8'], ['#8b5cf6', '#6d28d9'], ['#d946ef', '#7e22ce']][bac] as [string, string];
+  return [['#22c55e', '#15803d'], ['#14b8a6', '#0e7490'], ['#3b82f6', '#1d4ed8'], ['#d97706', '#9a4b00'], ['#be185d', '#8a1446']][bac] as [string, string];
 }
 export function moTaCap(cap: string): string {
   const m: Record<string, string> = {
@@ -52,21 +53,12 @@ export function KhungCTL({ code, dangO, quayVe, tieuDe, children, hep }: {
   // ⭐ Cầu Hán Việt (29/11/2026) — chỉ tiếng Nhật / tiếng Trung.
   const muc = code === 'ja' || code === 'zh' ? [...MUC, { ma: 'han-viet', ten: 'Cầu Hán Việt' } as const] : MUC;
   return (
-    <div className={s.root} data-ctl-root>
-      <div className={s.bar}>
-        <div className={s.barInner}>
-          <Link href={quayVe ?? `/language/${code}?hub=1`} className={s.back} aria-label="Quay lại"><ArrowLeft size={18} /></Link>
-          <span className={s.barTitle}>{tieuDe}</span>
-          {muc.map((m) => (
-            <Link key={m.ma} href={`/language/${code}/${m.ma}`} className={`${s.barLink} ${m.ma !== dangO ? s.anHep : ''}`} data-on={m.ma === dangO || undefined}>
-              {m.ten}
-            </Link>
-          ))}
-          <TrangThaiDongBo />
-        </div>
+    <AoTieng code={code} the={muc.map((m) => ({ href: `/language/${code}/${m.ma}`, ten: m.ten, dang: m.ma === dangO }))} phai={<TrangThaiDongBo />}>
+      <div className={s.root} data-ctl-root>
+        {quayVe && <Link href={quayVe} className={s.back}><ArrowLeft size={18} aria-hidden /> {tieuDe}</Link>}
+        <div className={hep ? s.wrapHep : undefined}>{children}</div>
       </div>
-      <div className={`${s.wrap} ${hep ? s.wrapHep : ''}`}>{children}</div>
-    </div>
+    </AoTieng>
   );
 }
 

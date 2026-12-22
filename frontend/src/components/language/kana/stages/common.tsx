@@ -10,9 +10,9 @@ import { Check, X, ArrowRight } from 'lucide-react';
 export type OptionState = 'idle' | 'correct' | 'wrong' | 'muted';
 
 const OPTION_CLS: Record<OptionState, string> = {
-  idle: 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-primary hover:border-neon-violet/50 hover:text-neon-violet',
-  correct: 'border-neon-green/60 bg-neon-green/15 text-neon-green',
-  wrong: 'border-neon-red/60 bg-neon-red/15 text-neon-red',
+  idle: 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-primary hover:border-ao-nhan/50 hover:text-ao-nhan',
+  correct: 'border-ao-dung/60 bg-ao-dung/15 text-ao-dung',
+  wrong: 'border-ao-sai/60 bg-ao-sai/15 text-ao-sai',
   muted: 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-muted opacity-60',
 };
 
@@ -70,20 +70,20 @@ export function AnswerBar({
       transition={{ duration: 0.2, ease: 'easeOut' }}
       className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 ${
         correct
-          ? 'border-neon-green/40 bg-neon-green/10'
-          : 'border-neon-red/40 bg-neon-red/10'
+          ? 'border-ao-dung/40 bg-ao-dung/10'
+          : 'border-ao-sai/40 bg-ao-sai/10'
       }`}
     >
       <div className="flex items-center gap-2.5">
         <span
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-            correct ? 'bg-neon-green/20 text-neon-green' : 'bg-neon-red/20 text-neon-red'
+            correct ? 'bg-ao-dung/20 text-ao-dung' : 'bg-ao-sai/20 text-ao-sai'
           }`}
         >
           {correct ? <Check size={18} /> : <X size={18} />}
         </span>
         <div className="leading-tight">
-          <p className={`text-sm font-semibold ${correct ? 'text-neon-green' : 'text-neon-red'}`}>
+          <p className={`text-sm font-semibold ${correct ? 'text-ao-dung' : 'text-ao-sai'}`}>
             {correct ? 'Chính xác!' : 'Chưa đúng'}
           </p>
           {!correct && solution && (
@@ -97,7 +97,7 @@ export function AnswerBar({
         ref={btnRef}
         type="button"
         onClick={onNext}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-neon-violet px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/50"
+        className="inline-flex items-center gap-1.5 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50"
       >
         Tiếp theo
         <ArrowRight size={16} />

@@ -34,14 +34,14 @@ export default function VietChuZhPage() {
   const code = String(useParams().code);
   if (code !== 'zh') {
     return (
-      <SectionShell code={code} title="Luyện viết chữ Hán tiếng Trung" icon={<PenTool className="text-neon-orange" />}>
+      <SectionShell code={code} title="Luyện viết chữ Hán tiếng Trung" icon={<PenTool className="text-ao-cam" />}>
         <EmptyState
           emoji="✍️"
           title="Trang này dành cho tiếng Trung (HSK)"
           hint="Luyện viết kanji tiếng Nhật ở mục Luyện viết chữ Hán của tiếng Nhật."
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Link href="/language/zh/viet-chu" className="rounded-full bg-neon-orange/15 px-4 py-2 text-sm font-semibold text-neon-orange ring-1 ring-neon-orange/40">Mở luyện viết HSK</Link>
+              <Link href="/language/zh/viet-chu" className="rounded-full bg-ao-cam/15 px-4 py-2 text-sm font-semibold text-ao-cam ring-1 ring-ao-cam/40">Mở luyện viết HSK</Link>
               {code === 'ja' && <Link href="/language/ja/hanzi" className="rounded-full px-4 py-2 text-sm font-semibold text-text-muted ring-1 ring-[var(--border-color)]">Kanji tiếng Nhật</Link>}
             </div>
           }
@@ -104,9 +104,9 @@ function VietChuZh() {
     <SectionShell
       code="zh"
       title="Luyện viết chữ Hán (HSK)"
-      icon={<PenTool className="text-neon-orange" />}
+      icon={<PenTool className="text-ao-cam" />}
       right={ds.length > 0 ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-neon-green/10 px-3 py-1.5 text-sm font-semibold text-neon-green ring-1 ring-neon-green/25">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ao-dung/10 px-3 py-1.5 text-sm font-semibold text-ao-dung ring-1 ring-ao-dung/25">
           <Trophy size={14} /> {nhoDuoc}/{ds.length} chữ HSK {cap} đã nhớ
         </span>
       ) : undefined}
@@ -119,7 +119,7 @@ function VietChuZh() {
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {CAP_ZH_NET.map((c) => (
           <button key={c} type="button" onClick={() => doiCap(c)} aria-pressed={cap === c}
-            className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${cap === c ? 'bg-neon-orange/15 text-neon-orange ring-neon-orange/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'}`}>
+            className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${cap === c ? 'bg-ao-cam/15 text-ao-cam ring-ao-cam/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'}`}>
             HSK {c}
           </button>
         ))}
@@ -145,7 +145,7 @@ function VietChuZh() {
       )}
 
       {dangTai ? (
-        <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-neon-orange" /></div>
+        <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-ao-cam" /></div>
       ) : loi ? (
         <EmptyState emoji="📡" title={loi} />
       ) : !loc.length ? (
@@ -157,9 +157,9 @@ function VietChuZh() {
             return (
               <button key={m.c} type="button" onClick={() => moChu(m.c)} aria-label={`Luyện viết ${m.c} ${m.py.join(', ')}`}
                 className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl ring-1 transition hover:-translate-y-0.5 ${
-                  chon === m.c ? 'ring-2 ring-neon-orange' : ''} ${
-                  t?.nho ? 'bg-neon-green/10 ring-neon-green/30' : t ? 'bg-neon-orange/10 ring-neon-orange/25' : 'bg-[var(--bg-surface)] ring-[var(--border-color)] hover:ring-neon-orange/40'}`}>
-                {t?.nho && <Check size={12} className="absolute right-1.5 top-1.5 text-neon-green" />}
+                  chon === m.c ? 'ring-2 ring-ao-cam' : ''} ${
+                  t?.nho ? 'bg-ao-dung/10 ring-ao-dung/30' : t ? 'bg-ao-cam/10 ring-ao-cam/25' : 'bg-[var(--bg-surface)] ring-[var(--border-color)] hover:ring-ao-cam/40'}`}>
+                {t?.nho && <Check size={12} className="absolute right-1.5 top-1.5 text-ao-dung" />}
                 <span className="font-serif text-3xl text-text-primary" lang="zh-CN">{m.c}</span>
                 <span className="mt-0.5 line-clamp-1 px-1 text-[10px] text-text-muted">{m.py[0] ?? ''}{m.hv[0] ? ` · ${m.hv[0]}` : ''}</span>
               </button>
@@ -224,7 +224,7 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
         <div className="mb-2 flex flex-wrap gap-1.5">
           {CHANG.map((x) => (
             <button key={x.id} type="button" onClick={() => batDau(x.id)} title={x.goi} aria-pressed={chang === x.id}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${chang === x.id ? 'bg-neon-violet/15 text-neon-violet ring-neon-violet/40' : 'text-text-muted ring-[var(--border-color)]'}`}>
+              className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${chang === x.id ? 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)]'}`}>
               {x.ten}
             </button>
           ))}
@@ -247,17 +247,17 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
         <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
           {chang === 'xem' ? (
             <>
-              <button type="button" onClick={() => box.current?.animate()} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold text-neon-violet ring-1 ring-neon-violet/40">
+              <button type="button" onClick={() => box.current?.animate()} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold text-ao-nhan ring-1 ring-ao-nhan/40">
                 <Play size={14} /> Chạy lại thứ tự nét
               </button>
-              <button type="button" onClick={() => batDau('to')} className="inline-flex items-center gap-1.5 rounded-full bg-neon-orange/15 px-3 py-1.5 font-semibold text-neon-orange ring-1 ring-neon-orange/40">
+              <button type="button" onClick={() => batDau('to')} className="inline-flex items-center gap-1.5 rounded-full bg-ao-cam/15 px-3 py-1.5 font-semibold text-ao-cam ring-1 ring-ao-cam/40">
                 Tô theo <ChevronRight size={14} />
               </button>
             </>
           ) : (
             <>
               <span className="text-text-muted" aria-live="polite">
-                Nét đúng <b className="text-neon-green">{dung}</b>/{soNet || '?'} · nét sai <b className={sai ? 'text-red-500' : ''}>{sai}</b>
+                Nét đúng <b className="text-ao-dung">{dung}</b>/{soNet || '?'} · nét sai <b className={sai ? 'text-ao-sai' : ''}>{sai}</b>
               </span>
               <button type="button" onClick={() => batDau(chang)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold text-text-muted ring-1 ring-[var(--border-color)]">
                 <RotateCcw size={14} /> Viết lại
@@ -266,7 +266,7 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
           )}
         </div>
         {ketQua !== null && (
-          <div className={`mt-2 rounded-2xl p-3 text-center text-sm ring-1 ${ketQua === 0 ? 'bg-neon-green/10 text-neon-green ring-neon-green/30' : 'bg-neon-orange/10 text-neon-orange ring-neon-orange/30'}`}>
+          <div className={`mt-2 rounded-2xl p-3 text-center text-sm ring-1 ${ketQua === 0 ? 'bg-ao-dung/10 text-ao-dung ring-ao-dung/30' : 'bg-ao-cam/10 text-ao-cam ring-ao-cam/30'}`}>
             {ketQua === 0 ? 'Đúng hết nét, đúng thứ tự!' : `Xong chữ — sai ${ketQua} lần. Viết lại để đúng hết nhé.`}
             {chang === 'to' && ketQua <= 1 && (
               <button type="button" onClick={() => batDau('nho')} className="ml-2 font-semibold underline">Thử viết từ trí nhớ →</button>
@@ -276,14 +276,14 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
             )}
           </div>
         )}
-        {loi && <div className="mt-2 text-center text-sm text-red-500">{loi}</div>}
+        {loi && <div className="mt-2 text-center text-sm text-ao-sai">{loi}</div>}
       </div>
 
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="font-serif text-6xl leading-none text-text-primary" lang="zh-CN">{muc.c}</div>
-            <div className="mt-2 flex items-center gap-2 text-lg font-semibold text-neon-violet">
+            <div className="mt-2 flex items-center gap-2 text-lg font-semibold text-ao-nhan">
               {muc.py.join(' · ') || '—'}
               <SpeakerButton text={muc.c} forceLang="zh-CN" label={`Nghe ${muc.c}`} />
             </div>
@@ -307,7 +307,7 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
               {tuGhep.map((t) => (
                 <li key={t.zh} className="flex flex-wrap items-baseline gap-x-2">
                   <span className="font-serif text-base text-text-primary" lang="zh-CN">{t.zh}</span>
-                  {t.py && <span className="text-neon-violet">{t.py}</span>}
+                  {t.py && <span className="text-ao-nhan">{t.py}</span>}
                   <span className="text-xs uppercase text-text-muted">{t.hv}</span>
                   {t.nghiaZh && <span className="text-text-secondary">— {t.nghiaZh}</span>}
                 </li>
@@ -315,7 +315,7 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
             </ul>
           </div>
         )}
-        <Link href={`/language/zh/han-viet?c=${encodeURIComponent(muc.c)}`} className="mt-3 inline-block text-xs font-semibold text-neon-violet underline">
+        <Link href={`/language/zh/han-viet?c=${encodeURIComponent(muc.c)}`} className="mt-3 inline-block text-xs font-semibold text-ao-nhan underline">
           Xem trong Cầu Hán Việt (Nhật · Trung · Hán Việt) →
         </Link>
       </div>

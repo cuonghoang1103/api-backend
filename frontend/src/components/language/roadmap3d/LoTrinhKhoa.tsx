@@ -37,7 +37,7 @@ export default function LoTrinhKhoa({ code }: { code: string }) {
   }, [code]);
   if (!course) {
     return (
-      <SectionShell code={code} title="Lộ trình" icon={<Route className="text-neon-violet" />}>
+      <SectionShell code={code} title="Lộ trình" icon={<Route className="text-ao-nhan" />}>
         <div className="flex items-center justify-center py-20 text-sm text-text-muted">Đang tải lộ trình…</div>
       </SectionShell>
     );
@@ -111,7 +111,7 @@ function Than({ code, course }: { code: string; course: Course }) {
     <SectionShell
       code={code}
       title="Lộ trình"
-      icon={<Route className="text-neon-violet" />}
+      icon={<Route className="text-ao-nhan" />}
       right={lt.tong > 0 ? (
         <div className="flex items-center gap-2.5">
           <ProgressRing value={lt.pct} size={44} label={`${lt.pct}`} />

@@ -61,11 +61,11 @@ function TypedAnswer({
             }
           }}
           placeholder={placeholder}
-          className={`min-w-0 flex-1 rounded-xl border bg-[var(--bg-surface)] px-4 py-3 text-lg text-text-primary outline-none transition placeholder:text-text-muted focus:border-neon-violet/60 ${
+          className={`min-w-0 flex-1 rounded-xl border bg-[var(--bg-surface)] px-4 py-3 text-lg text-text-primary outline-none transition placeholder:text-text-muted focus:border-ao-nhan/60 ${
             result === 'correct'
-              ? 'border-neon-green/60'
+              ? 'border-ao-dung/60'
               : result === 'wrong'
-                ? 'border-neon-red/60'
+                ? 'border-ao-sai/60'
                 : 'border-[var(--border-color)]'
           }`}
         />
@@ -74,7 +74,7 @@ function TypedAnswer({
             type="button"
             onClick={submit}
             disabled={!value.trim()}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-neon-violet px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-ao-nhan px-4 text-sm font-semibold text-ao-tren transition hover:opacity-90 disabled:opacity-40"
           >
             Kiểm tra
             <ArrowRight size={16} />
@@ -168,14 +168,14 @@ export function ListenStage({ target, onResult, onNext, reduced }: StageProps) {
         <button
           type="button"
           onClick={() => void play()}
-          className="inline-flex items-center gap-2 rounded-2xl bg-neon-violet/15 px-6 py-4 text-lg font-semibold text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/25 focus:outline-none focus-visible:ring-2"
+          className="inline-flex items-center gap-2 rounded-2xl bg-ao-nhan/15 px-6 py-4 text-lg font-semibold text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/25 focus:outline-none focus-visible:ring-2"
         >
           {busy ? <Loader2 size={22} className="animate-spin" /> : <Volume2 size={22} />}
           Nghe
         </button>
         <p className="mt-3 text-sm text-text-muted">Nghe rồi gõ romaji bạn nghe được</p>
         {missingVoice && (
-          <p className="mt-2 max-w-xs text-xs text-neon-orange">
+          <p className="mt-2 max-w-xs text-xs text-ao-cam">
             Trình duyệt chưa cài giọng tiếng Nhật — hãy cài gói giọng ja-JP để nghe được kana.
           </p>
         )}

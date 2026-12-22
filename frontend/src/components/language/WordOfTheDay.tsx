@@ -46,8 +46,8 @@ export default function WordOfTheDay({ languageCode = 'en' }: { languageCode?: s
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
       <div className="card relative overflow-hidden p-5">
-        <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-neon-violet/10 blur-2xl" aria-hidden />
-        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-neon-violet/15 px-2.5 py-1 text-[11px] font-semibold text-neon-violet">
+        <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-ao-nhan/10 blur-2xl" aria-hidden />
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-2.5 py-1 text-[11px] font-semibold text-ao-nhan">
           <Sparkles size={12} /> Từ của ngày
         </div>
         <div className="flex items-center gap-2">
@@ -55,19 +55,19 @@ export default function WordOfTheDay({ languageCode = 'en' }: { languageCode?: s
           <SpeakerButton text={word.word} reading={word.pronunciations?.[0]?.value} audioUrl={word.audioUrl} />
         </div>
         {word.pronunciations?.length > 0 && (
-          <p className="mt-0.5 text-sm text-neon-cyan">
+          <p className="mt-0.5 text-sm text-ao-phu">
             {word.pronunciations.map((p) => p.value).join(' · ')}
           </p>
         )}
         <p className="mt-1 text-text-secondary">{word.meaningVi}</p>
         {word.exampleSentence && (
-          <p className="mt-2 border-l-2 border-neon-violet/40 pl-3 text-sm italic text-text-muted">
+          <p className="mt-2 border-l-2 border-ao-nhan/40 pl-3 text-sm italic text-text-muted">
             {word.exampleSentence}
           </p>
         )}
         <Link
           href={`/language/${languageCode}/vocab`}
-          className="mt-3 inline-block text-sm font-medium text-neon-violet hover:underline"
+          className="mt-3 inline-block text-sm font-medium text-ao-nhan hover:underline"
         >
           Học thêm từ vựng →
         </Link>

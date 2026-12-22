@@ -11,9 +11,10 @@
 /** Mã lưu trên máy người học. 'cu' = Cổ điển, 'moi' = phong cách riêng của khoá. Thêm phong cách: thêm mã ở đây và một mục ở PHONG_CACH. */
 export const MA_VO = ['moi', 'cu'] as const;
 export type Vo = (typeof MA_VO)[number];
-export type KhoaVo = 'nhat' | 'anh' | 'trung';
+/** 'sanh' = trang Ngoại ngữ (/language), nơi chọn khoá. */
+export type KhoaVo = 'nhat' | 'anh' | 'trung' | 'sanh';
 
-export const TEN_KHOA_VO: Record<KhoaVo, string> = { nhat: 'Tiếng Nhật', anh: 'Tiếng Anh', trung: 'Tiếng Trung' };
+export const TEN_KHOA_VO: Record<KhoaVo, string> = { nhat: 'Tiếng Nhật', anh: 'Tiếng Anh', trung: 'Tiếng Trung', sanh: 'Trang Ngoại ngữ' };
 type HaiTieng = { vi: string; en: string };
 export type PhongCach = { ma: Vo; ten: HaiTieng; mo: HaiTieng };
 const CO_DIEN: PhongCach = { ma: 'cu', ten: { vi: 'Cổ điển', en: 'Classic' }, mo: { vi: 'Trang sách gọn, mục lục ở bên trái', en: 'A clean book page with contents on the left' } };
@@ -22,16 +23,17 @@ export const PHONG_CACH: Record<KhoaVo, readonly PhongCach[]> = {
   nhat: [{ ma: 'moi', ten: { vi: 'Nhà ga', en: 'Station' }, mo: { vi: 'Mỗi bài là một ga trên tuyến tàu', en: 'Every lesson is a stop on the line' } }, CO_DIEN],
   anh: [{ ma: 'moi', ten: { vi: 'Phòng đĩa than', en: 'Record room' }, mo: { vi: 'Mỗi ngày là một đĩa trên bàn học', en: 'Every day is a record on your desk' } }, CO_DIEN],
   trung: [{ ma: 'moi', ten: { vi: 'Tủ trăm chữ', en: 'Cabinet of characters' }, mo: { vi: 'Mỗi bài là một ngăn tủ gỗ', en: 'Every lesson is a wooden drawer' } }, CO_DIEN],
+  sanh: [{ ma: 'moi', ten: { vi: 'Con phố', en: 'The street' }, mo: { vi: 'Mỗi ngôn ngữ là một cửa tiệm', en: 'Every language is a shop' } }, { ...CO_DIEN, mo: { vi: 'Danh sách chữ trên giấy ấm', en: 'A plain list on warm paper' } }],
 };
 export const tenPhongCach = (khoa: KhoaVo, ma: Vo, nn: 'vi' | 'en' = 'vi'): string => PHONG_CACH[khoa].find((p) => p.ma === ma)?.ten[nn] ?? ma;
 
 /** Khoá nào thật sự có hai bản thì mới hiện ô chọn ở trang admin. */
-export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh', 'trung'];
+export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh', 'trung', 'sanh'];
 /**
  * Bản dùng khi admin chưa đặt gì. Tiếng Anh thành 'moi' từ 22/12/2026, sau khi chủ web xem và đồng ý đưa cả năm tập lên.
  * Phải khớp GIAO_DIEN_MAC_DINH.voKhoa ở src/services/giaoDien/giaoDienWeb.ts.
  */
-export const MAC_DINH_KHOA: Record<KhoaVo, Vo> = { nhat: 'moi', anh: 'moi', trung: 'moi' };
+export const MAC_DINH_KHOA: Record<KhoaVo, Vo> = { nhat: 'moi', anh: 'moi', trung: 'moi', sanh: 'moi' };
 export const khoaLuu = (khoa: KhoaVo) => `ct-vo-${khoa}`;
 
 export const docGiaTri = (v: unknown): Vo | null => ((MA_VO as readonly unknown[]).includes(v) ? (v as Vo) : null);

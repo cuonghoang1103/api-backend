@@ -145,6 +145,10 @@ model User {
   musicPlaylists          MusicPlaylist[]
   // Cyber-music Phase 1: per-user play queue (idempotent upsert).
   musicQueueItems         MusicQueueItem[]
+  khongGian               KhongGian?
+  phienTapTrung           PhienTapTrung[]
+  tapPodcast              TapPodcast[]
+  kenhPodcast             KenhPodcast[]
   // Cyber-music Phase 2a: per-user likes + play counts (additive).
   musicLikes              MusicLike[]
   musicPlayCounts         MusicPlayCount[]
@@ -18887,4 +18891,69 @@ model FbBotDailyUsage {
   updatedAt   DateTime @updatedAt @map("updated_at")
 
   @@map("fb_bot_daily_usage")
+}
+
+// ============================================================
+// KHÔNG GIAN (22/12/2026): cảnh, tiếng nền, phiên tập trung, podcast tự viết. src/services/khongGian/
+// ============================================================
+
+/// Cài đặt Không gian của một người: cảnh, giờ, thời tiết, mức từng lớp tiếng nền, bộ tự lưu, việc hôm nay (≤ 16 KB, zod kiểm).
+model KhongGian {
+  userId    Int      @id @map("user_id")
+  duLieu    Json     @map("du_lieu")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("khong_gian")
+}
+
+/// Một phiên tập trung đã xong. (userId, batDau) duy nhất ⇒ hai tab cùng báo hết giờ chỉ tính một lần.
+model PhienTapTrung {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  batDau    DateTime @map("bat_dau")
+  phut      Int
+  viec      String?  @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, batDau], map: "uk_phien_tap_trung")
+  @@map("phien_tap_trung")
+}
+
+/// Tập podcast tự viết, chỉ chủ của nó xem được. kieu: CHU (chỉ chữ) · THU (có tiếng) · CT (chờ giọng CT Studio).
+/// moc: giây bắt đầu của từng câu (null ⇒ trang ước lượng theo độ dài câu).
+model TapPodcast {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  ten       String   @db.VarChar(160)
+  loi       String   @db.Text
+  kieu      String   @default("CHU") @db.VarChar(8)
+  tiengKhoa String?  @map("tieng_khoa") @db.VarChar(300)
+  tiengByte Int      @default(0) @map("tieng_byte")
+  giay      Float?
+  moc       Json?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt], map: "idx_tap_podcast_user")
+  @@map("tap_podcast")
+}
+
+/// Kênh podcast theo link RSS. Chỉ lưu link và tên; tiếng phát thẳng từ nguồn.
+model KenhPodcast {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  url       String   @db.VarChar(1000)
+  ten       String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, url], map: "uk_kenh_podcast")
+  @@map("kenh_podcast")
 }

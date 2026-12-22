@@ -72,6 +72,8 @@ export type StorageCategory =
   | 'images/thumbnails'
   | 'audio/songs'
   | 'audio/notifications'
+  // Tiếng của tập podcast tự viết (Không gian): riêng tư, chỉ trả link ký có hạn.
+  | 'audio/podcast'
   | 'video'
   | 'videos/lesson'
   | 'documents/lesson'

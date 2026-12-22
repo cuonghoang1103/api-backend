@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Web (/roadmap, khoá học) — chữ "h" rơi xuống dòng riêng: "53 steps, 99 / h" (NGATDONVI2312)
+- **Triệu chứng:** ở 390px, ô lộ trình trong Toàn cảnh in "53 steps, 99" rồi chữ "h" đứng một mình ở dòng dưới.
+- **Nguyên nhân:** số và đơn vị nối bằng khoảng trắng thường ở `ToanCanh.tsx`, `gioChu`, `gioPhut` và các bảng chữ của lộ trình, khoá học.
+- **Cách sửa:** số + giờ/phút/bước (VI và EN) nối bằng `\u00a0`; `catVua` không tách từ ở khoảng trắng này.
+- **Ảnh hưởng:** chỉ là cách xuống dòng, số liệu không đổi.
+- **Bài học:** in số kèm đơn vị thì luôn dùng khoảng trắng không ngắt.
+
 ### 23/12/2026 — Web (/language) — ban đêm người mới thấy ba tiệm tối om như đóng cửa, robot đè lời gấu ở điện thoại (PHODEM2312)
 - **Triệu chứng:** khách chưa học mở trang buổi tối: cả ba tiệm gần như đen, nút "Vào học" chìm vào nền. Ở 390px nút robot CuongMini nằm đè lên chữ trong bong bóng của gấu.
 - **Nguyên nhân:** `pho.module.css` chỉ bật lớp đèn khi có thẻ đến hạn, mà người mới thì không bao giờ có. Bong bóng gấu kéo tới sát mép phải, đúng cột của nút robot.

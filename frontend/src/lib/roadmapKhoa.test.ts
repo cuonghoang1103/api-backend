@@ -33,8 +33,8 @@ test('tachSo — số bài và tên', () => {
   assert.deepEqual(tachSo('Lab 1 — CT Shop: từ ERD tới lược đồ'), { so: 'Lab 1', ten: 'CT Shop: từ ERD tới lược đồ' });
   assert.deepEqual(tachSo('1.B — 📑 Học theo slide'), { so: '1.B', ten: '📑 Học theo slide' });
   assert.deepEqual(tachSo('Quiz chương 1'), { so: null, ten: 'Quiz chương 1' });
-  assert.equal(thoiLuongChu(3900), '1 giờ 5 phút');
-  assert.equal(thoiLuongChu(30), '1 phút');
+  assert.equal(thoiLuongChu(3900), '1\u00a0giờ 5\u00a0phút');
+  assert.equal(thoiLuongChu(30), '1\u00a0phút');
   assert.equal(thoiLuongChu(0), '');
 });
 

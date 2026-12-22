@@ -176,10 +176,10 @@ export function dinhGio(giay: number, nn: NgonNgu): string {
   if (!giay || giay < 60) return '';
   if (giay < 3600) {
     const m = Math.round(giay / 60);
-    return nn === 'en' ? `${m} min` : `${m} phút`;
+    return nn === 'en' ? `${m}\u00a0min` : `${m}\u00a0phút`;
   }
   const h = Math.round((giay / 3600) * 10) / 10;
-  return nn === 'en' ? `${h.toLocaleString('en-US')} h` : `${h.toLocaleString('vi-VN')} giờ`;
+  return nn === 'en' ? `${h.toLocaleString('en-US')}\u00a0h` : `${h.toLocaleString('vi-VN')}\u00a0giờ`;
 }
 
 /** Bỏ dấu tiếng Việt + chữ thường — "lap trinh" khớp "Lập trình" (giống tìm kiếm của máy chủ). */

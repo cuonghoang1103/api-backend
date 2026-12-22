@@ -178,7 +178,7 @@ export function catTu(s: string, n: number): string {
  * `do_` = hàm đo bề rộng (canvas trong trình duyệt, giả lập trong test). Một từ dài hơn cả dòng thì để CSS lo.
  */
 export function catVua(s: string, rong: number, dong: number, do_: (t: string) => number): string {
-  const tu = s.split(/\s+/).filter(Boolean); const hang: string[] = [];
+  const tu = s.split(/[^\S\u00a0]+/).filter(Boolean); const hang: string[] = [];
   let cuoi = '';
   for (let i = 0; i < tu.length; i++) {
     const thu = cuoi ? `${cuoi} ${tu[i]}` : tu[i];
@@ -266,6 +266,6 @@ export function mmss(giay: number): string {
 export function gioChu(phut: number, lang: 'vi' | 'en'): string {
   const p = Math.round(phut); if (p <= 0) return '';
   const h = Math.floor(p / 60); const m = p % 60;
-  if (lang === 'en') return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
-  return h ? `${h} giờ${m ? ` ${m} phút` : ''}` : `${m} phút`;
+  if (lang === 'en') return h ? `${h}\u00a0h${m ? ` ${m}\u00a0min` : ''}` : `${m}\u00a0min`;
+  return h ? `${h}\u00a0giờ${m ? ` ${m}\u00a0phút` : ''}` : `${m}\u00a0phút`;
 }

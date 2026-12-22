@@ -16,6 +16,7 @@
  * Vùng thân (.nd) ≈ 1112 × 520 px. MỞ ẢNH RA NHÌN sau khi render.
  */
 import hljs from 'highlight.js';
+import { NE_VOI } from './_bia-voi.mjs';
 
 export const CSS = `<style>
 .pg{position:fixed;inset:0;z-index:50;background:#fff;font-family:Arial,"Helvetica Neue","Arial Unicode MS",sans-serif;
@@ -230,7 +231,7 @@ export function pg({ t, body = '', topic, bai = '', page, cover = false, sub = '
   khoa = 'API Design', duong = 'courses/api-design', bieuTuong = '🔌', khau = 'from zero to production APIs' }) {
   if (cover) {
     return `${CSS}<div class="pg bia">${LOGO}<div class="khoi">${nhan ? `<span class="nhan">${nhan}</span>` : ''}` +
-      `<h1>${t}</h1><div class="gach"></div>${sub ? `<div class="phu">${sub}</div>` : ''}</div><div class="voi">${bieuTuong}</div>` +
+      `<h1>${t}</h1><div class="gach"></div>${sub ? `<div class="phu">${sub}</div>` : ''}</div><div class="voi">${bieuTuong}</div>${NE_VOI}` +
       `<div class="dai">${khoa} — ${khau} · cuongthai.com</div></div>`;
   }
   return `${CSS}<div class="pg">${LOGO}${bai ? `<span class="bai">${bai}</span>` : ''}<h2>${t}</h2><hr>` +

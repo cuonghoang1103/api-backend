@@ -19,7 +19,8 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/SDN302';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'sdn-05-1': 'v2' }. */
-const VER = { 'sdn-05-2': 'v2' };   // v1/sdn-05-2/026 bị GET qua CDN trước khi lên R2 ⇒ 404 bị Cloudflare cache (08/11) ⇒ đẩy lại cả deck sang v2
+const VER = { 'sdn-05-2': 'v2', 'sdn-08-2': 'v2' };   // v1/sdn-05-2/026 bị GET qua CDN trước khi lên R2 ⇒ 404 bị Cloudflare cache (08/11) ⇒ đẩy lại cả deck sang v2
+// 23/12/2026: sdn-08-2: bìa bị biểu tượng che chữ ⇒ dựng lại trang 1
 
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');

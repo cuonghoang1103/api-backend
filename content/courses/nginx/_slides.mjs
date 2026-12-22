@@ -17,7 +17,8 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/NGX';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'ngx-01-1': 'v2' }. */
-const VER = { 'ngx-02-5': 'v2', 'ngx-04-5': 'v2', 'ngx-09-4': 'v2' };   // 12/11: slide 4 chữ đè (tiers) ⇒ dựng lại, đẩy NGX/v2
+const VER = { 'ngx-02-5': 'v2', 'ngx-04-5': 'v2', 'ngx-09-4': 'v2', 'ngx-02-4': 'v2', 'ngx-03-1': 'v2', 'ngx-03-3': 'v2', 'ngx-03-4': 'v2', 'ngx-04-1': 'v2', 'ngx-04-3': 'v2', 'ngx-05-2': 'v2', 'ngx-05-5': 'v2' };   // 12/11: slide 4 chữ đè (tiers) ⇒ dựng lại, đẩy NGX/v2
+// 23/12/2026: ngx-02-4, ngx-03-1, ngx-03-3, ngx-03-4, ngx-04-1, ngx-04-3, ngx-05-2, ngx-05-5: bìa bị biểu tượng che chữ ⇒ dựng lại trang 1
 
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');

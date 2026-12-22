@@ -1,10 +1,14 @@
 # Bìa slide bị biểu tượng che chữ, rà 23/12/2026
 
-Đo 1.463 bìa có nguồn trong `scripts/slides-src` bằng `scripts/_kiem-bia-slide.mjs`, rồi mở ảnh thật của 108 bìa bị nghi. 43 bìa có lỗi: 4 bìa Authentication đã dựng lại, **39 bìa còn lại ở dưới**. 65 bìa kia không chạm.
+Đo 1.463 bìa có nguồn trong `scripts/slides-src`, rồi mở ảnh thật của 108 bìa bị nghi. 43 bìa có lỗi, **đã dựng lại cả 43**. Đo lại toàn bộ sau khi sửa: 0 bìa bị đè.
 
 6.640 bộ slide khác không có nguồn trong kho (phần lớn là slide của trường), nên không nằm trong phép đo này.
 
-Cách sửa: `scripts/slides-src/_auth-chung.mjs` có tuỳ chọn `voiCao: true` cho bìa, đưa biểu tượng lên trên tiêu đề. Các khuôn khác (`_nfd-chung`, `_ngx-chung`, `_pr-chung`…) cần thêm cùng tuỳ chọn. Mỗi bộ chỉ dựng lại trang 001, giữ nguyên các trang khác, đẩy sang đường phiên bản mới, khai trong `VER` rồi chạy `npm run slide:ke-khai`.
+Nguyên nhân chung: tám khuôn `_*-chung.mjs` đặt biểu tượng ở một chỗ cố định bên phải, nên tiêu đề dài chạy vào dưới nó.
+
+Cách sửa: `scripts/slides-src/_bia-voi.mjs` cho biểu tượng tự lên trên tiêu đề khi chạm chữ. Bìa không chạm thì giữ nguyên. `scripts/_render-slides.mjs` nay báo đỏ (thoát 1) nếu bìa vừa dựng còn chữ bị đè hoặc lọt khung. Quét cả kho: `scripts/_kiem-bia-slide.mjs`.
+
+Mỗi bộ chỉ dựng lại trang 001, các trang khác giữ nguyên ảnh cũ, đẩy sang đường phiên bản mới (`v2`, riêng `pr-06-4` là `v3`).
 
 ## Mất chữ (27 bìa)
 

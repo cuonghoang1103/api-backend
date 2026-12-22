@@ -17,8 +17,8 @@
 ### 23/12/2026 — Khoá học — kiến thức sai về TIME_WAIT, fragment URL, bộ đếm passkey; slide có khối mã trống (SLIDEAUTH2312)
 - **Triệu chứng:** Networking 4.4 dạy `tcp_fin_timeout` giới hạn TIME_WAIT; Authentication 8.1 dạy token trong fragment rò qua Referer; 7.5 và đề Code Lab `counterOk` coi bộ đếm 0 rồi 0 là bản sao (làm theo là chặn mọi người dùng passkey đồng bộ); Nginx 9.4 nói TIME_WAIT nằm ở cả hai máy; hai slide có khung mã đen trống, 43 bìa bị biểu tượng che chữ.
 - **Nguyên nhân:** viết theo trí nhớ, không đối chiếu tài liệu gốc. Khối mã trống vì deck tìm dòng kết thúc từ đầu tệp nên trúng dòng cùng chữ ở phía trên (`created_at` của bảng khác, `next();` trong chú thích). Mọi bộ đo slide đều bỏ qua bìa.
-- **Cách sửa:** sửa bài, lời giảng, slide, đề Code Lab theo tài liệu kernel, RFC 9700, WebAuthn, RFC 9204; dựng lại 22 trang của 12 bộ ở đường `v2`; hộp đính chính cho ba video. `kiem-slide.test.mjs` báo đỏ khi khối mã trống; thêm `scripts/_kiem-bia-slide.mjs`.
-- **Ảnh hưởng:** người học nhớ sai một thiết lập kernel và viết phép kiểm passkey chặn nhầm người thật. Còn 39 bìa chờ dựng lại (`docs/bia-de-chu-2312.md`), 5 video chờ sửa (`docs/video-can-sua-2312.md`).
+- **Cách sửa:** sửa bài, lời giảng, slide, đề Code Lab theo tài liệu kernel, RFC 9700, WebAuthn, RFC 9204; dựng lại 22 trang của 12 bộ ở đường `v2`; hộp đính chính cho ba video. `kiem-slide.test.mjs` báo đỏ khi khối mã trống; thêm `scripts/_kiem-bia-slide.mjs`; biểu tượng bìa tự né tiêu đề (`_bia-voi.mjs`, tám khuôn dùng chung), `_render-slides.mjs` báo đỏ khi bìa còn bị đè. `_pr-chung.mjs` từng nạp khuôn bằng đường tuyệt đối tới kho chính, nên worktree khác dùng nhầm khuôn; đã đổi sang đường tương đối.
+- **Ảnh hưởng:** người học nhớ sai một thiết lập kernel và viết phép kiểm passkey chặn nhầm người thật. 43 bìa đã dựng lại (`docs/bia-de-chu-2312.md`); còn 5 video chờ sửa (`docs/video-can-sua-2312.md`).
 - **Bài học:** hai con số bằng nhau (60 và 60) không phải bằng chứng thiết lập này điều khiển thứ kia; câu nào nói "X làm Y" thì mở tài liệu gốc của X.
 
 ### 23/12/2026 — Khoá học — 179 link trong bài trỏ tới tệp chưa từng có trên kho (LINKHONG2312)

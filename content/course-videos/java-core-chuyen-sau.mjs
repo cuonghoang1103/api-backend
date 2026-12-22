@@ -72,5 +72,7 @@ export default {
     'jvc-11-3-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/11-design-patterns-inside-the-jdk/11-03-lab-f555b954.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-12-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/12-performance-and-production-diagnostics/12-06-lab-9db0c74f.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-13-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/13-java-core-interviews/13-06-lab-71fa1eb3.mp4' }, defaultVideoTrack: 'VI'},
+    'jvc-2-3-hop-dong-doi-tuong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/02-data-types-string-and-immutability/02-03-hop-dong-doi-tuong-d19dc13b.mp4' }, defaultVideoTrack: 'VI' },
+    'jvc-5-2-io-serialization': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/05-exceptions-i-o-and-nio/05-02-io-serialization-cfccdfe2.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

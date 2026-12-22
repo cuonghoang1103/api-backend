@@ -5,7 +5,9 @@
  * R2). Người được nghe nhận `audioUrl` = link phát có vé 10 phút.
  */
 import { config } from '../../config/env.js';
+import { prisma } from '../../config/database.js';
 import { getStorageProvider } from '../../storage/StorageProvider.js';
+import { CHON_NGHE, cachNghe, maCuaBai, type DongNghe } from './cachNghe.js';
 import { taoVe } from './veNghe.js';
 import type { NguoiNghe } from '../musicAccess.service.js';
 
@@ -45,27 +47,59 @@ export function linkPhat(trackId: number, ve: string): string {
 }
 
 const TRUONG_KIN = ['localPath', 'cloudinaryUrl', 'supabasePath'] as const;
+const laBai = (o: Record<string, unknown>) => 'audioUrl' in o || 'localPath' in o;
+const idCua = (o: Record<string, unknown>) => Number(o.trackId ?? o.id);
 
-/** Che khoá kho + ký link cho một object bài nhạc bất kỳ (MusicTrack, hoặc DTO có `trackId`). */
-export function cheMotBai(bai: Record<string, unknown>, nguoi: NguoiNghe, ve: string, daCap?: Set<number>): Record<string, unknown> {
-  const id = Number(bai.trackId ?? bai.id);
-  const n = nguonPhat(bai as { localPath?: string | null; audioUrl?: string | null });
+function duyet(x: unknown, gap: (o: Record<string, unknown>) => void): void {
+  if (Array.isArray(x)) { for (const v of x) duyet(v, gap); return; }
+  if (!x || typeof x !== 'object') return;
+  const p = Object.getPrototypeOf(x);
+  if (p !== Object.prototype && p !== null) return; // Date, Decimal, Buffer…
+  for (const v of Object.values(x)) duyet(v, gap);
+  if (laBai(x as Record<string, unknown>)) gap(x as Record<string, unknown>);
+}
+
+/** Che khoá kho + gắn đường nghe cho một bài, theo dòng CSDL thật (không tin các trường mà truy vấn lỡ chọn thiếu). */
+export function cheMotBai(bai: Record<string, unknown>, t: DongNghe | undefined, nguoi: NguoiNghe, ve: string): Record<string, unknown> {
   const ra: Record<string, unknown> = { ...bai };
-  if (!nguoi.laChu) for (const k of TRUONG_KIN) if (k in ra) ra[k] = null;
+  if (!nguoi.laChu || !t) for (const k of TRUONG_KIN) if (k in ra) ra[k] = null;
   if ('publicId' in ra && !maYouTube(ra.publicId as string | null)) ra.publicId = null;
-  if (n?.loai === 'youtube' || n?.loai === 'ngoai') ra.audioUrl = n.url;
-  else if (n && Number.isInteger(id) && id > 0) { ra.audioUrl = linkPhat(id, ve); daCap?.add(id); }
-  else ra.audioUrl = null;
+  if (!t) { ra.audioUrl = null; return ra; }
+  const cach = cachNghe(t, nguoi);
+  const ma = maCuaBai(t);
+  const n = nguonPhat(t);
+  ra.cachNghe = cach;
+  ra.audioUrl = cach === 'tep' ? linkPhat(t.id, ve) : ma ? `https://www.youtube.com/watch?v=${ma}` : n?.loai === 'ngoai' ? n.url : null;
+  ra.lufs = t.lufs; ra.dinhDb = t.dinhDb;
+  ra.giayPhep = t.giayPhep; ra.linkGiayPhep = t.linkGiayPhep; ra.linkNguon = t.linkNguon; ra.tamTrang = t.tamTrang;
+  if (nguoi.laChu) { ra.coQuyenPhat = t.coQuyenPhat; ra.nguonQuyen = t.nguonQuyen; ra.hocBai = t.hocBai; }
+  else for (const k of ['nguonQuyen', 'nguoiThemId', 'maNguon']) delete ra[k];
   return ra;
 }
 
-/** Đi khắp thân JSON trả về, che mọi object có `audioUrl`/`localPath` (`daCap` gom id những bài vừa cấp link). Chạy ở cổng ⇒ tuyến nhạc mới thêm cũng tự được che. */
-export function cheKhapNoi(x: unknown, nguoi: NguoiNghe, daCap?: Set<number>, ve = taoVe(nguoi.userId)): unknown {
-  if (Array.isArray(x)) return x.map((v) => cheKhapNoi(v, nguoi, daCap, ve));
-  if (!x || typeof x !== 'object') return x;
-  const p = Object.getPrototypeOf(x);
-  if (p !== Object.prototype && p !== null) return x; // Date, Decimal, Buffer…
-  const o: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(x as Record<string, unknown>)) o[k] = cheKhapNoi(v, nguoi, daCap, ve);
-  return 'audioUrl' in o || 'localPath' in o ? cheMotBai(o, nguoi, ve, daCap) : o;
+/**
+ * Đi khắp thân JSON trả về, che mọi object có `audioUrl`/`localPath`. Chạy ở cổng ⇒ tuyến nhạc mới thêm cũng tự được che.
+ * Một truy vấn cho cả lô. `daCap` gom id những bài vừa cấp link tệp.
+ */
+export async function cheKhapNoi(x: unknown, nguoi: NguoiNghe, daCap?: Set<number>): Promise<unknown> {
+  const ids = new Set<number>();
+  duyet(x, (o) => { const id = idCua(o); if (Number.isInteger(id) && id > 0) ids.add(id); });
+  let co = false; duyet(x, () => { co = true; });
+  if (!co) return x;
+  const dong = new Map<number, DongNghe>(ids.size
+    ? (await prisma.musicTrack.findMany({ where: { id: { in: [...ids] } }, select: CHON_NGHE })).map((t) => [t.id, t]) : []);
+  const ve = taoVe(nguoi.userId);
+  const di = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(di);
+    if (!v || typeof v !== 'object') return v;
+    const p = Object.getPrototypeOf(v);
+    if (p !== Object.prototype && p !== null) return v;
+    const o: Record<string, unknown> = {};
+    for (const [k, c] of Object.entries(v as Record<string, unknown>)) o[k] = di(c);
+    if (!laBai(o)) return o;
+    const id = idCua(o); const t = dong.get(id);
+    if (t && cachNghe(t, nguoi) === 'tep') daCap?.add(id);
+    return cheMotBai(o, t, nguoi, ve);
+  };
+  return di(x);
 }

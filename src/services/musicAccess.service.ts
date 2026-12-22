@@ -22,7 +22,12 @@ function isAdminRoles(roles: string[] | undefined | null): boolean {
 
 const quyMuc = (v: unknown): MusicAccessMode => (v === 'SPECIFIC' ? 'PRO' : v) as MusicAccessMode;
 
+let mucTest: MusicAccessMode | null = null;
+/** Chỉ cho test: đặt mức trong tiến trình này, không ghi CSDL — các tệp test chạy song song trên cùng một CSDL. */
+export function __datMucChoTest(m: MusicAccessMode | null): void { mucTest = m; }
+
 export async function getMusicAccessMode(): Promise<MusicAccessMode> {
+  if (mucTest) return mucTest;
   const row = await prisma.appSetting.findUnique({ where: { key: MODE_KEY } });
   const v = quyMuc(row?.value ?? 'ADMIN_ONLY');
   return VALID_MODES.includes(v) ? v : 'ADMIN_ONLY';

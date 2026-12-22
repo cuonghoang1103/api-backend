@@ -20,6 +20,7 @@ import { authenticate, optionalAuthConHan, requireAdmin } from '../middleware/au
 import { loiKhongQuyenNhac } from '../middleware/congNhac.js';
 import { quyenNhac } from '../services/musicAccess.service.js';
 import { musicService } from '../services/music.service.js';
+import { duocNgheTep } from '../services/nhac/cachNghe.js';
 import { guiLuongNhac } from '../services/nhac/guiLuong.js';
 import { nguonPhat } from '../services/nhac/nguonPhat.js';
 import { locSongs, songThuocThuVien, type DongSong } from '../services/nhac/nhacBaiViet.js';
@@ -111,7 +112,12 @@ router.get('/:id/phat', async (req, res, next) => {
     const ve = kiemVe(String(req.query.ve ?? ''), `s${id}`, id);
     if (!ve.ok) throw new AppError('Link nghe đã hết hạn', 401, ve.lyDo === 'het-han' ? 'VE_HET_HAN' : 'VE_SAI');
     const song = (await getSongById(id)) as DongSong;
-    if ((await songThuocThuVien([song])).has(id) && !(await quyenNhac(ve.userId)).duoc) throw loiKhongQuyenNhac(!!ve.userId);
+    const bai = (await songThuocThuVien([song])).get(id);
+    if (bai) {
+      const nguoi = await quyenNhac(ve.userId);
+      if (!nguoi.duoc) throw loiKhongQuyenNhac(!!ve.userId);
+      if (!duocNgheTep(bai, nguoi)) throw new AppError('Bài này nghe qua trình phát YouTube.', 403, 'NGHE_QUA_YOUTUBE');
+    }
     const range = req.headers.range;
     const kq = await musicService.moLuong(nguonPhat({ audioUrl: song.audioUrl }), range);
     guiLuongNhac(req, res, kq, song.title, range !== undefined);

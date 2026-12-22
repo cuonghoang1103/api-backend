@@ -3,7 +3,8 @@
  *
  * Trước đó chỉ trang web hỏi `/music/access` rồi tự rời trang; máy chủ vẫn trả danh sách + link mp3 cho khách không cookie.
  * Nay: không quyền ⇒ khách 401, đã đăng nhập 403; có quyền ⇒ thân JSON trả về được che khoá kho và ký link phát.
- * Hai tuyến tự lo quyền nên đi qua: `/access` (chỉ trả có/không) và `/stream/:id` (kiểm vé trong tuyến).
+ * Tuyến tự lo quyền nên đi qua: `/access` (chỉ trả có/không), `/stream/:id` + `/nguon-mo/phat/:ma` (kiểm vé trong tuyến) và
+ * `/hoc-bai` (nhạc lúc học, chủ máy mở cho mọi người từng bài).
  */
 import type { NextFunction, Request, Response } from 'express';
 import { AppError } from './errorHandler.js';
@@ -20,7 +21,7 @@ export const loiKhongQuyenNhac = (daDangNhap: boolean): AppError =>
     : new AppError('Đăng nhập để dùng trang nhạc.', 401, 'NHAC_CAN_DANG_NHAP');
 
 export function congNhac(req: ReqNhac, res: Response, next: NextFunction): void {
-  if (req.path === '/access' || /^\/stream\/[^/]+\/?$/.test(req.path)) { next(); return; }
+  if (req.path === '/access' || req.path === '/hoc-bai' || /^\/(stream|nguon-mo\/phat)\/[^/]+\/?$/.test(req.path)) { next(); return; }
   // `ConHan`: JWT hết hạn 24 giờ nhưng còn làm mới được ⇒ 401 để web/app tự gia hạn rồi gọi lại, không coi là khách.
   optionalAuthConHan(req, res, (loi?: unknown) => {
     if (loi) { next(loi); return; }
@@ -31,10 +32,13 @@ export function congNhac(req: ReqNhac, res: Response, next: NextFunction): void 
       res.json = ((than: unknown) => {
         // Thân có link riêng theo người ⇒ không bộ đệm chung nào được giữ.
         res.set('Cache-Control', 'private, no-store');
+        res.json = json; // lỗi lúc che ⇒ errorHandler trả thẳng, không quay lại đây
         const daCap = new Set<number>();
-        const ra = cheKhapNoi(than, nguoi, daCap);
-        if (nguoi.userId && daCap.size) nhoAppCu(req, nguoi.userId, daCap);
-        return json(ra);
+        cheKhapNoi(than, nguoi, daCap).then((ra) => {
+          if (nguoi.userId && daCap.size) nhoAppCu(req, nguoi.userId, daCap);
+          if (!res.headersSent && !res.destroyed) json(ra);
+        }).catch(next);
+        return res;
       }) as typeof res.json;
       next();
     }).catch(next);
